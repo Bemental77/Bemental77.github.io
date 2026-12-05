@@ -8,8 +8,14 @@
 //       - a player who was never told what Open to battles lists: the service's first-time disclosure, with one more sentence (what the Center adds);
 //       - a player who was told that, but never what the CENTER lists (they once answered the hub's switch; CENTER_SEEN_KEY is not set): THE CENTER'S OWN QUESTION (center_hub.js askIn):
 //         the same facts in the Center's words, then "Walk in?" YES / NO, NO highlighted. Whether their switch is on or off: the look and the cell are news to both.
-//     NO leaves the Center; nothing was switched on and nothing is remembered. YES is remembered (CENTER_SEEN_KEY), so it is asked once per browser. The room's own connection is opened only
-//     after the switch is on. Leaving takes the room down and puts the switch back as the browser's stored switch says.
+//     NO walks in OFFLINE; nothing was switched on. YES is remembered (CENTER_SEEN_KEY), so it is asked once per browser. The room's own connection is opened only after the switch is on.
+//     Leaving takes the room down and puts the switch back as the browser's stored switch says.
+//   * THE ANSWER IS THE PLAYER'S START CHOICE (CENTER_START_KEY, 2026-12-05): the game starts in the Center, so the question at its door would otherwise come at every start and every return.
+//     Every question whose answer is kept SAYS SO (center_hub.js WORDS.keep / WORDS.also / the nurse's). A NO that was ANSWERED (not a question dropped or withdrawn, not a visit that ended)
+//     is remembered: later visits walk in OFFLINE without asking. A YES is remembered too: later visits walk in ONLINE, and the chat says so in a line. The nurse offers GO ONLINE to an
+//     offline player and GO OFFLINE to an online one; either is remembered the same way, and GO OFFLINE switches Open to battles off (the stored switch too). Never asked: asked as before --
+//     including a player whose YES to the Center's question was given before it was a start choice (their switch off). The service's first-time disclosure keeps its own rule
+//     (hub_presence.js: NO marks nothing, so GO ONLINE still shows it the first time); a stored switch that is on walks in as before.
 //   * WHO IS IN THE ROOM. The room's walkers (center_net.js, topic version 2) and the board's open players (the service's players()) are handed to the model, which draws the first as
 //     walking trainers and the second at the spots. This page's own board id rides in its `here`, so the others know which listing is this walker's.
 //   * WHAT MUST HAPPEN IN A HIDDEN TAB runs on a timer or on the service's own events, never on the picture's frames (a browser stops those in a hidden tab): telling the room the board id,
@@ -48,6 +54,8 @@ import { createChat, CHAT_TOPIC, CHAT_CHANNEL, CHAT_NOT_SENT, TIMING as CHAT_TIM
 export const BEAT_MS = 500;
 /** localStorage: '1' once the player has said YES to a question that said WHAT THE CENTER LISTS (the service's disclosure with the Center's sentence, or the Center's own question). */
 export const CENTER_SEEN_KEY = 'arena.center.seen';
+/** localStorage: the player's START CHOICE, 'online' | 'offline': the last answer to the Center's door question (or the service's disclosure asked for it), or the last GO ONLINE / GO OFFLINE. */
+export const CENTER_START_KEY = 'arena.center.start';
 /**
  * The room's three sounds the music map (music_map.js) has no key for. index: the effect's place in the SoulGold ROM's own song table (pokemonarena/MUSIC_MAP.md: SE-WALL-HIT, SE-EXIT, SE-PC-ON),
  * played through the sound system's door for effects by index; key: what is played when another soundtrack is in use (its table has other numbers) or that door is not there.
@@ -81,7 +89,7 @@ export function createCtl(env) {
   let asked = null;           // the request id of the "<name> wants to battle you" the Center has made way for
   let away = 0;               // (a timer) the player is in the Team Builder they opened from the room
   let chat = null;            // the chat (chat_net.js): open while walking in ONLINE, or while Open to battles is on anywhere
-  let chatBooted = false, greeted = false, online = false;
+  let chatBooted = false, greeted = false, online = false, autoSaid = false;
   const wire = { sent: 0, heard: 0 };
   const chatWire = { sent: 0, heard: 0 };
 
@@ -103,6 +111,9 @@ export function createCtl(env) {
   /** Has this player said YES to what the Center lists? (A storage that is blocked remembers nothing: they are asked at every visit.) */
   const told = () => safe(() => !!env.storage && env.storage.getItem(CENTER_SEEN_KEY) === '1', false);
   const markTold = () => safe(() => { if (env.storage) env.storage.setItem(CENTER_SEEN_KEY, '1'); });
+  /** The remembered START CHOICE (CENTER_START_KEY): 'online' | 'offline' | null (never answered, or a storage that keeps nothing). */
+  const startChoice = () => safe(() => { const v = env.storage ? env.storage.getItem(CENTER_START_KEY) : null; return v === 'online' || v === 'offline' ? v : null; }, null);
+  const remember = (v) => safe(() => { if (env.storage) env.storage.setItem(CENTER_START_KEY, v); });
   /** THE LOOK IS THE TRAINER'S (INAPP.md TRAINER decision 5): the ACTIVE trainer's card.look when the ROM has such a sprite (copied to this browser's stored look, which stays the Center's copy),
    *  else this browser's stored look, else one picked now (and kept in the browser only: a look nobody chose is not written on a trainer card). */
   function myLook() {
@@ -247,6 +258,7 @@ export function createCtl(env) {
   /** The Center's own question, in the picture. -> a promise of the answer: true = YES. NO (the player walks in OFFLINE), a question that could not be put, and a visit that ended meanwhile are false. */
   function askIn() {
     return new Promise((res) => {
+      answered = false;
       if (entry) { const old = entry; entry = null; old(false); }
       if (!app.askIn()) { res(false); return; }
       entry = res;
@@ -268,29 +280,45 @@ export function createCtl(env) {
    * -> true (online) | false (NO, or it could not start: `why` says which) | null (this visit ended meanwhile)
    */
   let why = null, askingDisc = false;          // (askingDisc: the service's disclosure is up because THIS Center asked it: leave() withdraws it)
+  let answered = false;                         // the Center's own question was ANSWERED (YES or NO), not dropped, withdrawn or never put
+  let questioned = false;                       // the last goOnline put a question to the player (the Center's own, or the service's disclosure)
   async function goOnline(g) {
-    why = null;
+    why = null; questioned = false;
     const wasOn = svc.isOn();
     // the service's first-time disclosure is still to be asked: turnOn asks it, with the Center's sentence
     const generic = !wasOn && !!svc.mount && svc.mount.needsDisclosure();
-    // THE CENTER'S OWN QUESTION, for a player who was told what Open to battles lists but never what the CENTER lists. Nothing is switched on before YES
-    if (!generic && asksFirst && !told()) {
+    // THE CENTER'S OWN QUESTION, for a player who was told what Open to battles lists but never what the CENTER lists -- OR WHOSE YES TO IT WAS NOT A START CHOICE: said before the answer
+    // was kept for every start (CENTER_SEEN_KEY with no CENTER_START_KEY: that YES was for a visit they chose, when the Center was not where the game starts; review finding F7), while
+    // their switch is off (a switch that is on keeps working as it did: they are listed already). Nothing is switched on before YES
+    const toldNow = told() && (startChoice() !== null || wasOn);
+    if (!generic && asksFirst && !toldNow) {
+      questioned = true;
       const yes = await askIn();
       if (g !== gen) return null;
-      if (!yes) return false;                                            // NO: nothing was switched on, nothing is remembered
+      if (answered) remember(yes ? 'online' : 'offline');               // (the answer is the player's START CHOICE: the next visit is not asked again)
+      if (!yes) return false;                                            // NO: nothing was switched on
       markTold();
     }
     // (the first time this asks, in the picture: nothing is published before YES)
     askingDisc = generic;
+    if (generic) questioned = true;
+    // (whether the disclosure was really IN THE PICTURE: a NO to it is the player's start choice, a question the dialog layer would not take is no answer)
+    let shown = false;
+    const seeShown = () => { if (safe(() => svc.state().disclosure, null) === 'shown') shown = true; };
+    const offShown = generic ? safe(() => svc.onChange(seeShown), null) : null;
+    if (generic) seeShown();
     const on = await svc.turnOn({ persist: false, also: WORDS.also });
+    if (offShown) safe(() => offShown());
     if (g === gen) askingDisc = false;                                   // (a visit that ended meanwhile was already reset by leave(); a newer one owns the flag now)
     if (on && !wasOn) mine = true;
     // left while it was starting: put the switch back, unless the player is in the Center again already (that visit is in charge of it now)
     if (g !== gen) { if (!centerOpen()) putBack(); return null; }
     // NO to the disclosure (it still has to be asked): offline, without a word. Anything else: it could not start, and the chat says so
     const refused = generic && !!svc.mount && svc.mount.needsDisclosure();
+    if (!on && refused && shown) remember('offline');                   // (NO to the disclosure asked at the Center's door: the start choice; the disclosure itself marks nothing)
     if (!on) { why = refused ? null : 'noStart'; return false; }
     if (generic) markTold();                                             // (YES to the service's disclosure, which carried the Center's sentence)
+    if (generic) remember('online');
     return true;
   }
   /** The page has decided whether to greet a new player with the NEW TRAINER screens (boot.js), or a while has passed. Nothing of the Center's is asked before. */
@@ -317,22 +345,52 @@ export function createCtl(env) {
     if (g !== gen || !centerOpen()) return;
     if (!offSvc) offSvc = svc.onChange(onService);                       // (from here on: a player whose switch is on can be asked to battle before they have walked in)
     app.setShares(sharesNow());
-    const ok = await goOnline(g);
+    // THE START CHOICE (CENTER_START_KEY): a player who said NO walks in OFFLINE and is not asked again; anybody else goes on as before (a remembered YES is asked nothing: told())
+    const choice = startChoice();
+    let ok = false;
+    if (choice === 'offline') { why = null; questioned = false; }
+    else ok = await goOnline(g);
     if (ok === null) return;
     if (!app.walkIn(env.freshSeed())) return;
     if (ok) { online = true; app.setOnline(true); startRoom(); }
     else { app.setOnline(false); app.setNet('off'); syncChat(); }        // OFFLINE: the tutorial area, alone
     hello();
+    // ONLINE BECAUSE OF AN EARLIER YES, without a question now: the chat says so, once a page (the nurse's GO OFFLINE is the way out)
+    if (ok && !questioned && !autoSaid && (choice === 'online' || told())) { autoSaid = true; app.chatSay(WORDS.chatAuto); }
     redraw();
   }
-  /** The nurse's GO ONLINE (an offline player, inside the room): the same questions, then the room's connection. */
+  /**
+   * The nurse's GO ONLINE (an offline player, inside the room): the same questions, then the room's connection. ONE AT A TIME: a second GO ONLINE while one is under way (the switch can take
+   * seconds to start) starts nothing, and what is found after the await is checked again, so the room's connection is never opened twice (a second one would outlive leave() and keep
+   * announcing the player in the room).
+   */
+  let goingOn = 0;                              // the visit (gen) whose GO ONLINE is under way; 0: none
   async function goOnlineInside() {
-    if (online || !app.isIn()) return;
+    if (online || inside || goingOn === gen || !app.isIn()) return;
     const g = gen;
-    const ok = await goOnline(g);
-    if (g !== gen || !ok || !app.isIn()) { if (why === 'noStart') { app.chatSay(WORDS.noStart, 'err'); redraw(); } return; }
+    goingOn = g;
+    let ok = false;
+    try { ok = await goOnline(g); } finally { if (goingOn === g) goingOn = 0; }
+    if (g !== gen || !ok || online || inside || !app.isIn()) { if (why === 'noStart') { app.chatSay(WORDS.noStart, 'err'); redraw(); } return; }
+    remember('online');                                                  // (GO ONLINE is the player's start choice too)
     online = true; app.setOnline(true); startRoom();
     app.chatSay(WORDS.chatOnline);
+    redraw();
+  }
+  /**
+   * The nurse's GO OFFLINE (an ONLINE player, inside the room): the room's connection goes (bye: the others drop this trainer at once), OPEN TO BATTLES GOES OFF -- the listing comes down
+   * and the chat closes, as the words say -- and the player stays in the room, OFFLINE. Remembered as the start choice: the next visit walks in offline too. A player whose STORED switch was
+   * on has it switched off too (persisted): left on, it would keep them on the public board while the game says they are offline, and list them again at every start (review finding F7).
+   */
+  function goOffline() {
+    if (!online || !app.isIn()) return;
+    remember('offline');
+    const stored = safe(() => svc.stored(), false);
+    stopRoom();
+    mine = false;
+    safe(() => svc.turnOff({ persist: stored }));                       // (the chat follows the service: it closes when the switch has gone off, syncChat)
+    app.setOnline(false); app.setNet('off'); app.setRoster({ walkers: [], players: [] });
+    app.chatSay(WORDS.chatOffline);
     redraw();
   }
   function leave() {
@@ -384,13 +442,13 @@ export function createCtl(env) {
   const onShow = (e) => { if (e && e.persisted && safe(() => env.model.path(), '') === 'center') enter(); };
   safe(() => { win.addEventListener('pagehide', onHide); win.addEventListener('pageshow', onShow); });
 
-  if (env.hook) env.hook.center = { chat: () => (chat ? { sid: chat.sid, heard: { ...chat.heard }, wire: { ...chatWire } } : null), state: () => ({ inside, online, chatOpen: !!chat, mine, leaving, seam: seamName, net: center ? center.status() : 'off', sid: center ? center.sid : null, board: boardId, asking: !!chal, entering: !!entry, told: told(), roomError: roomError ? String(roomError.message || roomError) : null, lookWrite }), people: () => app.people(), me: () => app.me(), sid: () => (center ? center.sid : null), wire };
+  if (env.hook) env.hook.center = { chat: () => (chat ? { sid: chat.sid, heard: { ...chat.heard }, wire: { ...chatWire } } : null), state: () => ({ inside, online, chatOpen: !!chat, mine, leaving, seam: seamName, net: center ? center.status() : 'off', sid: center ? center.sid : null, board: boardId, asking: !!chal, entering: !!entry, told: told(), start: startChoice(), roomError: roomError ? String(roomError.message || roomError) : null, lookWrite }), people: () => app.people(), me: () => app.me(), sid: () => (center ? center.sid : null), wire };
 
   return {
     enter, leave,
     effect(eff) {
       if (!eff) return;
-      if (eff.type === 'dialog') { if (eff.id === DLG.enter) settleEntry(eff.value === 0); }          // the answer to the Center's own question (YES is option 0)
+      if (eff.type === 'dialog') { if (eff.id === DLG.enter) { answered = true; settleEntry(eff.value === 0); } }          // the answer to the Center's own question (YES is option 0)
       else if (eff.type === 'moved') { if (center) center.moved(); }
       else if (eff.type === 'look') { const w = keepLook(eff.code); if (center) center.update(); safe(() => svc.relist()); return w; }
       else if (eff.type === 'emote') { if (center && center.emote(eff.e)) { app.myEmote(eff.e); redraw(); } }
@@ -400,6 +458,7 @@ export function createCtl(env) {
       else if (eff.type === 'sound') roomSound(eff.what);
       else if (eff.type === 'chat') sayChat(eff);
       else if (eff.type === 'go-online') return goOnlineInside();
+      else if (eff.type === 'go-offline') goOffline();
       else if (eff.type === 'boot') { if (!chatBooted) { chatBooted = true; Promise.resolve(svc.ready).then(() => { safe(() => svc.onChange(() => syncChat())); syncChat(); }); } }
     },
     dispose() {

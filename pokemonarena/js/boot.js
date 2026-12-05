@@ -21,7 +21,7 @@
 import { loadVerifiedRom, romUrl, RomLoadError } from './romfetch.js';
 import { loadPack } from './tables.js';
 import { createBattleUi } from './battle_ui.js';
-import { createHubModel, SCREEN_W, SCREEN_H, PATHS, historySeedPlan, historyPlan, entryTrail, welcomePlan, WELCOME_KEY } from './hub_model.js';          // (historySeedPlan / historyPlan / entryTrail: how the browser's history is kept equal to the model's trail, for ANY hub path: the Tower's and every app's)
+import { createHubModel, SCREEN_W, SCREEN_H, PATHS, historySeedPlan, historyPlan, entryTrail, welcomePlan, WELCOME_KEY, isHubState, startPlan, returnRecord, returnFor, inArena, RETURN_KEY, entryPath } from './hub_model.js';          // (historySeedPlan / historyPlan / entryTrail: how the browser's history is kept equal to the model's trail, for ANY hub path: the Tower's and every app's)
 import { createHubScreen } from './hub_screen.js';
 import { APP_CTLS } from './hub_app_ctls.js';          // how each hub app's ctl is loaded (a function per app that imports the file when called: nothing is loaded here)
 import { readHubData, teamCodeFor, battleHref, pickMascot } from './hub_data.js';
@@ -212,7 +212,18 @@ async function main() {
   els.controls.addEventListener('click', (e) => { openControls(); if (e.detail > 0 && !dialogOpen) focusCanvas(); });
 
   /* ---- navigation ---- */
-  const navigate = (url) => { hook.navigated = url; if (typeof window.__arenaNavigate === 'function') window.__arenaNavigate(url); else location.assign(url); };
+  // BACK TO HUB IS BACK TO WHERE THE PLAYER WAS (INAPP.md "Contract 6"): every leave for another page of the Arena records that page's address with the screen it was left from (hub_model.js
+  // returnRecord, sessionStorage RETURN_KEY): from the main menu or a screen of it, the hub that page goes back to opens the main menu (startPlan), not the Center a bare address starts in;
+  // from the Trainer Center or a screen opened in it, it comes back the way it did before. The record is kept (never consumed), so Back / Forward onto that page later still finds it.
+  const markReturn = (url) => {
+    try {
+      const u = new URL(String(url), location.href);
+      if (u.origin !== location.origin || !session) return;
+      const rec = returnRecord(session.getItem(RETURN_KEY), u.pathname + u.search, location.pathname, model ? model.trail() : []);
+      if (rec) session.setItem(RETURN_KEY, rec);
+    } catch (_e) { /* storage blocked: the page comes back as a fresh start */ }
+  };
+  const navigate = (url) => { hook.navigated = url; markReturn(url); if (typeof window.__arenaNavigate === 'function') window.__arenaNavigate(url); else location.assign(url); };
   const freshSeed = () => { const a = new Uint32Array(1); if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(a); else a[0] = (Date.now() ^ 0x5bd1e995) >>> 0; return a[0] >>> 0; };
   const hashFor = (path) => (path === 'main' ? location.pathname + location.search : location.pathname + location.search + '#' + path);
 
@@ -280,7 +291,7 @@ async function main() {
   }
   window.addEventListener('popstate', (e) => {
     if (!model) return;
-    const path = pathFromHash(location.hash), ours = flying !== 0;
+    const path = entryPath(e.state, pathFromHash(location.hash)), ours = flying !== 0;          // (the START's own entry keeps the bare address: its state says it is the Center)
     hist = entryTrail(e.state, path); flying = 0;
     if (ours) syncHistory();                     // our own step back has landed: whatever is still to do from here (the entries to write after it, a move the model made meanwhile) is done now
     else run(model.arrive(path, hist));          // the browser's Back / Forward (or a typed address): the model follows the entry, with the trail it recorded
@@ -289,13 +300,17 @@ async function main() {
   // The page was OPENED at a screen other than the menu (the way back from a Tower fight lands on #tower-offer or #tower-last, and a link may name any screen). Its history then holds only that one entry, so B
   // (a step back) would leave the hub for the page that was just left. Give it the entries the screen would have had if it had been walked to from the menu: the menu's own, then each screen on the way.
   // ONLY on a fresh arrival (historySeedPlan): a reload, or a back / forward step onto an entry this page wrote, already stands on its trail (its history.state carries it), so nothing is added and the Forward entry is kept.
-  function seedHistory(path) {
+  // EVERY ENTRY THE PAGE STANDS ON IS MARKED, the one it booted on included: a reload (or a step back from another page) is then told from a START by its history.state (hub_model.js
+  // startPlan), so a reload of the main menu stays on the main menu. A START's own entry says it was one ({ start: true }) and KEEPS THE BARE ADDRESS (hub_model.js entryPath): the address
+  // bar never shows the invite link #center for it, so a reload, a bookmark or a copy of the address is a START too, and still offers the first-visit opening (review finding F9).
+  function seedHistory(path, start) {
     let state = null; try { state = history.state; } catch (_e) { state = null; }
     const plan = historySeedPlan(path, state);
+    if (!plan.write && !isHubState(state)) { try { history.replaceState(stateFor(plan.trail), '', location.pathname + location.search + location.hash); } catch (_e) { /* a sandboxed frame */ } }
     if (!plan.write) { hist = plan.trail.slice(); return; }          // (the entries the page stands on, either way)
     try {
       history.replaceState(stateFor([]), '', hashFor('main'));
-      for (let i = 0; i < plan.trail.length; i++) history.pushState(stateFor(plan.trail.slice(0, i + 1)), '', hashFor(plan.trail[i]));
+      for (let i = 0; i < plan.trail.length; i++) { const own = !!start && i === plan.trail.length - 1; history.pushState({ ...stateFor(plan.trail.slice(0, i + 1)), ...(own ? { start: true } : {}) }, '', own ? hashFor('main') : hashFor(plan.trail[i])); }
       hist = plan.trail.slice();
     } catch (_e) { /* a sandboxed frame: the model still walks its trail; only the browser's Back button does not follow */ }
   }
@@ -686,14 +701,21 @@ async function main() {
     if (errNav) { try { errNav.disable(); } catch (_e) { /* ignore */ } }
     els.status.textContent = 'ROM verified: Pokemon SoulGold v1.1.1 (SHA-256 ' + sha256.slice(0, 8) + '...). Everything on screen is drawn from it; nothing is uploaded.';
     touchPad = coarse();
-    // THE GAME STARTS IN THE TRAINER CENTER (2026-12-05, the owner: "the game should be loaded into the trainer center to start"): a page opened with no screen in its address opens the
-    // Center, the Arena's tutorial area (B from it is the main menu). The test rigs' switch (localStorage arena.welcome = 'off', tools/headless_cdp.mjs) keeps the main menu, as it keeps the
-    // first-visit opening away: a suite that is about the opening turns it on.
-    let openAt = pathFromHash(location.hash);
-    openedAt = openAt;                               // (the ADDRESS's screen: a bare address is `main` even when the page starts in the Center, so an invite link such as #center is never interrupted by the first-visit opening)
-    const bare = !String(location.hash || '').replace(/^#\/?/, '');
-    if (openAt === 'main' && bare && model.paths.includes('center')) { let off = null; try { off = storage ? storage.getItem(WELCOME_KEY) : null; } catch (_e) { off = null; } if (off !== 'off') openAt = 'center'; }
-    seedHistory(openAt);                             // the history entries the page stands on (`hist`): the ones a fresh arrival is given, or the ones the entry it came back to recorded
+    // THE GAME STARTS IN THE TRAINER CENTER (2026-12-05, the owner: "the game should be loaded into the trainer center to start"): a START -- a fresh load of the bare address -- opens the
+    // Center, the Arena's tutorial area (B from it is the main menu). hub_model.js startPlan has the whole rule: a reload or a step back keeps the screen the player was on (history.state),
+    // BACK TO HUB from a page the hub left from the main menu comes back to the main menu (the way back recorded for THE PAGE THAT SENT THIS ONE, document.referrer: returnFor; it is never
+    // consumed), and the test rigs' switch (localStorage arena.welcome = 'off', tools/headless_cdp.mjs) keeps the main menu, as it keeps the first-visit opening away: a suite that is about the
+    // opening turns it on.
+    const read = (s, k) => { try { return s ? s.getItem(k) : null; } catch (_e) { return null; } };
+    let state0 = null; try { state0 = history.state; } catch (_e) { state0 = null; }
+    const sender = (() => { try { const r = document.referrer ? new URL(document.referrer) : null; return r && r.origin === location.origin && inArena(r.pathname, location.pathname) ? r : null; } catch (_e) { return null; } })();
+    const fromArena = !!sender;
+    const back0 = sender ? returnFor(read(session, RETURN_KEY), sender.pathname + sender.search) : null;
+    const sp = startPlan({ path: pathFromHash(location.hash), bare: !String(location.hash || '').replace(/^#\/?/, ''), state: state0, back: back0, fromArena, off: read(storage, WELCOME_KEY), center: model.paths.includes('center') });
+    const openAt = sp.path;
+    openedAt = sp.openedAt;                          // (the ADDRESS's screen: a START is `main` even though the page starts in the Center, so an invite link such as #center is never interrupted by the first-visit opening)
+    hook.start = { ...sp, back: back0, fromArena };
+    seedHistory(openAt, sp.start);                   // the history entries the page stands on (`hist`): the ones a fresh arrival is given, or the ones the entry it came back to recorded
     const openFx = model.arrive(openAt, hist);       // the model opens the screen the address names, with that trail (B then walks it); openFx = what the screen's enter(path) asked for
     syncTitle();
     syncFamily();                                    // a page opened AT an app's screen loads that app's ctl now
