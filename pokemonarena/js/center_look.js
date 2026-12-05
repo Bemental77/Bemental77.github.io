@@ -8,6 +8,8 @@
 //   * an id that is not in that list draws the FIRST avatar (lookFor);
 //   * an OLD code (first character 0-5: the seven base-36 digits of the hand-drawn Trainer Center) draws the first avatar too, and is never stored again (loadLook reads it as "no look").
 //
+// THE LOOK'S COLOURS (schema 7) travel beside the code as `ap` (paintCode / paintOf below); the colours themselves are look_paint.js's, from the ROM's palettes.
+//
 // Pure ES module (browser + Node): no DOM, no ROM, no clock; storage is injected and every use of it is inside a try.
 
 /** localStorage: this browser's look (the key the first Trainer Center used; an old value under it reads as none). */
@@ -53,6 +55,29 @@ export function loadLook(storage) {
 export function saveLook(storage, code) {
   try { if (!storage || typeof code !== 'string' || !LOOK_RE.test(code)) return false; storage.setItem(LOOK_KEY, code); return storage.getItem(LOOK_KEY) === code; } catch (_e) { return false; }
 }
+/* ---------------------------------------------------------------------------------------------- THE LOOK'S COLOURS (profile schema 7: card.paint, card.hair; look_paint.js) */
+// They travel BESIDE the look, never inside it: a page of an older build checks a look code against the ROM's list (isLook) and would refuse a code that carried more, so the colours
+// are their own short string, `ap`, which an older page never reads (it draws the plain look). 'ap' = <paint in base 36>.<hair in base 36>, either side empty for "none": '3eb.' is
+// palette tag 0x1103 alone, '.' + (0x11035).toString(36) a hair colour alone. Which tags and colours a look can really take is the ROM's business (look_paint.js resolve): here only the SHAPE.
+export const PAINT_RE = /^[0-9a-z]{0,4}\.[0-9a-z]{0,4}$/;
+export const PAINT_LIMITS = Object.freeze({ paint: 0xffff, hair: 0xfffff });
+const okPart = (v, max) => Number.isInteger(v) && v >= 0 && v <= max;
+const given = (v) => v !== null && v !== undefined;
+/** { paint, hair } (each an integer or null) -> the `ap` string, or null when there is nothing to say (both null) or a value is out of range. */
+export function paintCode(o) {
+  if (!o || typeof o !== 'object') return null;
+  if ((given(o.paint) && !okPart(o.paint, PAINT_LIMITS.paint)) || (given(o.hair) && !okPart(o.hair, PAINT_LIMITS.hair))) return null;
+  if (!given(o.paint) && !given(o.hair)) return null;
+  return (given(o.paint) ? o.paint.toString(36) : '') + '.' + (given(o.hair) ? o.hair.toString(36) : '');
+}
+/** The `ap` string -> { paint, hair } (null where it says none), or null when it is not one (junk, too long, out of range, nothing in it). Never throws. */
+export function paintOf(code) {
+  if (typeof code !== 'string' || !PAINT_RE.test(code)) return null;
+  const [a, b] = code.split('.'), p = a ? parseInt(a, 36) : null, h = b ? parseInt(b, 36) : null;
+  if ((p !== null && !okPart(p, PAINT_LIMITS.paint)) || (h !== null && !okPart(h, PAINT_LIMITS.hair)) || (p === null && h === null)) return null;
+  return { paint: p, hair: h };
+}
+
 /** A look for a first visit: one of `avatars`, picked by `n` (any unsigned integer: the caller's random number). -> a code, or null when the list is empty. */
 export function pickLook(avatars, n) {
   const list = listOf(avatars);

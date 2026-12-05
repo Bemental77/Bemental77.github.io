@@ -898,6 +898,20 @@ async function runNode(jsDir, log, parts = { pure: true, ctl: true, block: null 
       ok(!none.length && N.roomRules({ emotes: 1e9 }).emotes === 64 && N.checkCenterMsg({ ...base, k: 'ask' }).ok, 'N3 with no room handed in, every position, look and emote is refused (rules never default to "anything goes"); a rule that throws or answers something that is not `true` refuses', J(none));
       const cleaned = c({ ...here, room: 'ABCD', extra: 'x', b: S2 });
       ok(cleaned.ok && Object.keys(cleaned.b).sort().join() === 'av,b,d,k,name,rec,s,x,y' && cleaned.b.name === 'Alice', 'N4 only the fields the room defines come out', J(cleaned));
+      {
+        // profile schema 7: `ap`, the look's colours (center_look.js paintCode). Kept when it is one; DROPPED (the trainer still heard) when it is not; a `here` without it comes out as before.
+        const goodAp = [K.paintCode({ paint: 0x1104, hair: null }), K.paintCode({ paint: null, hair: 0x11035 }), K.paintCode({ paint: 0x1110, hair: 0x11005 }), K.paintCode({ paint: 0xffff, hair: 0xfffff })];
+        const badAp = ['', '.', 'zz.zz!!', 'zzzz.', '.zzzz', 'A.1', '3eb', '1.2.3', 7, true, {}, ['3eb.']];
+        const kept = goodAp.map((ap) => c({ ...here, ap })), dropped = badAp.map((ap) => c({ ...here, ap }));
+        ok(goodAp.every((ap, i) => typeof ap === 'string' && kept[i].ok && kept[i].b.ap === ap && Object.keys(kept[i].b).sort().join() === 'ap,av,b,d,k,name,rec,s,x,y')
+          && dropped.every((r) => r.ok && !('ap' in r.b) && Object.keys(r.b).sort().join() === 'av,b,d,k,name,rec,s,x,y'),
+          'N4b a `here` with the colours of its look (`ap`, profile schema 7) keeps them; an `ap` that is not one is dropped and the trainer is still heard, as an older page would hear them', J([kept, dropped].map((l) => l.map((r) => r.ok && r.b.ap))));
+        const vals = ['3eb.', '.3eb', '3eb.k5', '.', '', '1lr.', '1ls.', '.lfls', '.lflt', '00000.', 'a.b.c', 'A.1', ' 1.', '0.0', 7, null, undefined, {}];
+        for (let p = 0; p < 0x10000; p += 97) vals.push(p.toString(36) + '.');
+        for (let h = 0; h < 0x100000; h += 997) vals.push('.' + h.toString(36) + '.', '.' + h.toString(36));
+        const disagree = vals.filter((v) => N.isPaintCode(v) !== (K.paintOf(v) !== null));
+        ok(!disagree.length, 'N4c center_net.js isPaintCode (the room\'s copy, so the room imports only netmatch.js) agrees with center_look.js paintOf on ' + vals.length + ' values', J(disagree.slice(0, 8)));
+      }
       const src = fs.readFileSync(path.join(jsDir, 'center_net.js'), 'utf8');
       ok(N.VERSION === 2 && N.CENTER_TOPIC === 'bemental/arena/center/2' && N.CENTER_CHANNEL === 'bemental-arena-center-2' && (src.match(/^import /gm) || []).length === 1 && /from '\.\/netmatch\.js'/.test(src),
         'N5 the room is version 2 (its topic, its same-browser channel, every message): a page of the first Trainer Center does not mix with this one; the module imports nothing of the ROM or the map', J([N.CENTER_TOPIC, N.CENTER_CHANNEL]));

@@ -5,9 +5,10 @@
 //
 // EVERY PIXEL IS THE ROM'S: the party-menu teal behind the screens (the welcome stands on the hub's terrain), the ROM's 6 px window ring, the ROM's party-menu chip (normal / selected / grey),
 // the ROM fonts and their cursor / arrow glyphs, the ROM message box, the ROM's overworld trainers (world_rom.js through center_world.js: the walk in place), the ROM's trainer FRONT and BACK
-// pictures and its 52 trainer heads (speciesgfx.js), the ROM's Pokemon front sprites (ui.sprite), and the shown TROPHY's ROM item icon (trophies_art.js) on a ROM chip in the card's
-// top-left corner (INAPP.md TROPHIES). No picture is made in code and nothing is ever scaled; a picture is drawn in its own ROM palette, except a back figure that is a palette VARIANT
-// (trainer_figures.js backFigurePicture: a ROM back picture in another palette the ROM holds, the one the battle draws it in).
+// pictures and its 52 trainer heads (speciesgfx.js), the ROM's Pokemon front sprites (ui.sprite), the ROM's battle backgrounds (ui.env: battle_ui.js envBackground), and the shown TROPHY's
+// ROM item icon (trophies_art.js) on a ROM chip in the card's top-left corner (INAPP.md TROPHIES). No picture is made in code and nothing is ever scaled. Two recolourings, both with
+// palettes the ROM holds: the look's colours and hair (profile schema 7) are look_paint.js's, a ROM sprite drawn with colours of the ROM's own sprite palettes; a back figure that is a palette
+// VARIANT (trainer_figures.js backFigurePicture: a ROM back picture in another palette the ROM holds, the one the battle draws it in).
 // Every picture is decoded the first time a frame shows it, and kept.
 //
 //   render(f, view)        draw a trainer view
@@ -21,6 +22,7 @@ import { bitmapToRGBA } from './gfxcodec.js';
 import { TG, listH, gridCell, picCells } from './trainer_geom.js';
 import { itemIcon } from './trophies_art.js';
 import { TROPHY_BY_ID } from './trophies.js';
+import { lookPaint } from './look_paint.js';
 
 export const FONTS = Object.freeze(['normal', 'narrow', 'smallNarrow']);
 
@@ -42,7 +44,13 @@ export function createScreen(ui, h) {
   const back = (i) => (Number.isInteger(i) && i >= 0 ? memo('b' + i, () => { const t = backFigurePicture(ui.rom, i); return t ? rgbaOf(t.frames[0], t.palette) : null; }) : null);
   const head = (i) => (Number.isInteger(i) && i >= 0 && i < TRAINER_HEAD_COUNT ? memo('h' + i, () => { const t = trainerHead(ui.rom, i); return rgbaOf(t.bitmap, t.palette); }) : null);
   let world = null;
-  const walker = (gfx, step) => (Number.isInteger(gfx) ? memo('w' + gfx + ':' + step, () => { if (!world) world = centerWorld(ui.rom).world; return world.ow.walker(gfx, 'down', step); }) : null);
+  // (ap: the look's colours { paint, hair } | null: look_paint.js draws them from the ROM's palettes; null, or colours the look cannot take: the ROM's own picture)
+  const walker = (gfx, step, ap) => (Number.isInteger(gfx) ? memo('w' + gfx + ':' + step + (ap ? ':' + ap.paint + ':' + ap.hair : ''), () => { if (!world) world = centerWorld(ui.rom).world; return ap ? lookPaint(world).walker(gfx, 'down', step, ap) : world.ow.walker(gfx, 'down', step); }) : null);
+  // a background of the card / the battles (a ROM battle environment, schema 7); none: the party-menu teal of before
+  const envOf = (i) => { if (!Number.isInteger(i) || i < 0) return null; try { const e = ui.env(i); return e && e.rgba ? e : null; } catch (_e) { return null; } };
+  /** The part of a background inside the card's window (the card is a window onto it): the same pixels, cut out once. */
+  const inCard = (i) => memo('c' + i, () => { const e = envOf(i), C = TG.card; if (!e) return null; const out = new Uint8Array(C.w * C.h * 4); for (let y = 0; y < C.h; y++) out.set(e.rgba.subarray(((C.y + y) * e.width + C.x) * 4, ((C.y + y) * e.width + C.x + C.w) * 4), y * C.w * 4); return { width: C.w, height: C.h, rgba: out }; });
+  const bgOf = (f, i) => { const e = envOf(i); if (e) f.blit(e.width, e.height, e.rgba, 0, 0); else bg(f); };
   const mon = (species) => (Number.isInteger(species) && species > 0 ? memo('m' + species, () => ui.sprite(species, 'foe', { frame: 0 })) : null);
   const trophy = (id) => (typeof id === 'string' && TROPHY_BY_ID[id] ? memo('t' + id, () => itemIcon(ui.rom, TROPHY_BY_ID[id].item)) : null);
   const put = (f, img, x, y) => { if (img && img.rgba) f.blit(img.width || 64, img.height || 64, img.rgba, x, y); return !!img; };
@@ -122,10 +130,10 @@ export function createScreen(ui, h) {
     bg(f); strip(f, v);
     const G = TG.grid;
     ui.drawWindow(f, G.x, G.y, G.w, G.h);
-    v.items.forEach((gfx, i) => {
-      const r = gridCell(i), on = i === v.cursor;
+    v.items.forEach((it, i) => {
+      const r = gridCell(i), on = i === v.cursor, o = it && typeof it === 'object';
       if (on) ui.panel(f, r.x + 2, r.y + 2, r.w - 4, r.h - 4, 'sel', true);
-      const s = walker(gfx, on ? v.walk | 0 : 0);
+      const s = walker(o ? it.gfx : it, on ? v.walk | 0 : 0, o ? it.ap : null);
       if (s) f.blit(s.width, s.height, s.rgba, r.x + Math.floor((r.w - s.width) / 2), r.y + Math.floor((r.h - s.height) / 2));
     });
     message(f, view);
@@ -143,17 +151,38 @@ export function createScreen(ui, h) {
     message(f, view);
   }
   function drawCard(f, v, view) {
-    bg(f);
+    bgOf(f, v.card && !v.empty ? v.card.cardBg : null);
+    cardBody(f, v);
+    for (const c of v.chips || []) chip(f, c);
+    message(f, view);
+    if (v.style) {
+      const W = TG.style, n = v.style.rows.length;
+      ui.drawWindow(f, W.x, W.y, W.w, n * W.pitch + 3);
+      v.style.rows.forEach((r, i) => {
+        const y = W.y + i * W.pitch + 1;
+        t(f, { s: r.label, x: W.x + 12, y, max: W.w - 14, fonts: FONTS, what: 'style row' });
+        if (i === v.style.cursor) t(f, { s: '{CURSOR}', x: W.x + 2, y, what: 'cursor' });
+      });
+    }
+    drawSwitch(f, v);
+  }
+  /** The card's window and what is on it (the card screen, the confirm step, the card background picker). */
+  function cardBody(f, v) {
     const C = TG.card;
     ui.drawWindow(f, C.x, C.y, C.w, C.h);
+    // a card with a background (schema 7): the background shows through the window, and the name and the record stand on the ROM's chip so that they read on it
+    const scene = v.card && !v.empty && Number.isInteger(v.card.cardBg) ? inCard(v.card.cardBg) : null;
+    if (scene) put(f, scene, C.x, C.y);
     if (v.empty || !v.card) {
       t(f, { s: 'NO TRAINER YET', x: C.x + C.w / 2, y: C.y + 32, align: 'centre', max: C.w - 8, fonts: FONTS, what: 'empty card' });
     } else {
       const c = v.card, hl = (id) => { if (v.focus !== id) return; const r = C[id]; ui.panel(f, r.x - 1, r.y - 1, r.w + 2, r.h + 2, 'sel', true); };
+      if (scene && v.focus !== 'name') ui.panel(f, C.name.x - 1, C.name.y - 1, C.name.w + 2, C.name.h + 2, 'normal', true);
+      if (scene && c.rec) { const w = h.width('small', ui.safeText(String(c.rec))) + 6; ui.panel(f, C.rec.right - w + 3, C.rec.y - 1, w, 12, 'normal', true); }
       for (const id of ['name', 'look', 'portrait', 'figure', 'partner']) hl(id);
       t(f, { s: c.name, x: C.name.x + 2, y: C.name.y - 1, max: C.name.w - 4, fonts: FONTS, what: 'card name' });
       if (c.rec) t(f, { s: c.rec, x: C.rec.right, y: C.rec.y, align: 'right', font: 'small', max: C.rec.w, fg: COL.line, what: 'card record' });
-      const s = walker(c.look, v.focus === 'look' ? v.walk | 0 : 0);
+      const s = walker(c.look, v.focus === 'look' ? v.walk | 0 : 0, c.ap || null);
       if (s) f.blit(s.width, s.height, s.rgba, C.walker.x, C.walker.y);
       put(f, head(c.head), C.portrait.x, C.portrait.y);
       put(f, front(c.front), C.figure.x, C.figure.y);
@@ -162,8 +191,8 @@ export function createScreen(ui, h) {
       // the TROPHY slot (the card screen's part, A opens the TROPHY CASE): the ROM chip, highlighted when it has the focus, with the shown trophy's ROM item icon on it
       if (c.slot || c.trophy) { const r = C.trophy; ui.panel(f, r.x, r.y, r.w, r.h, v.focus === 'trophy' ? 'sel' : 'normal', true); put(f, trophy(c.trophy), r.x, r.y); }
     }
-    for (const c of v.chips || []) chip(f, c);
-    message(f, view);
+  }
+  function drawSwitch(f, v) {
     if (v.sw) {
       const W = TG.switcher, n = v.sw.rows.length;
       ui.drawWindow(f, W.x, W.y, W.w, n * W.pitch + 3);
@@ -176,7 +205,17 @@ export function createScreen(ui, h) {
       if (v.sw.down) t(f, { s: '{DOWN}', x: W.x + W.w - 10, y: W.y + (n - 1) * W.pitch, what: 'arrow' });
     }
   }
-  const PAINT = Object.freeze({ welcome: drawWelcome, wait: drawWait, list: drawList, grid: drawGrid, pics: drawPics, card: drawCard });
+  /** A BACKGROUND picker (schema 7): the background is the whole picture (the card over it, for the card's); its label between the two arrows on the chip row. */
+  function drawScene(f, v, view) {
+    bgOf(f, v.bg);
+    if (v.card) cardBody(f, { card: v.card, empty: false, focus: null, walk: v.walk });
+    const L = TG.scene.label;
+    ui.panel(f, L.x, L.y, L.w, L.h, 'sel', true);
+    t(f, { s: v.line, x: L.x + L.w / 2, y: L.y - 1, align: 'centre', max: L.w - 6, fonts: FONTS, fg: TEXT.dark, sh: TEXT.shadow, what: 'scene label' });
+    for (const c of v.chips || []) chip(f, c);
+    message(f, view);
+  }
+  const PAINT = Object.freeze({ welcome: drawWelcome, wait: drawWait, list: drawList, grid: drawGrid, pics: drawPics, card: drawCard, scene: drawScene });
   function draw(f, view) {
     const v = view.trainer; if (!v) return;
     (PAINT[v.kind] || drawWait)(f, v, view);

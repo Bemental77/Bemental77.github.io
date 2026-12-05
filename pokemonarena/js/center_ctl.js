@@ -39,7 +39,7 @@ import { createCenter, roomRules, CENTER_TOPIC, CENTER_CHANNEL, TIMING as CTR_TI
 import { createLocalBus, createMqttBus, brokersFor, TIMING as BOARD_TIMING } from './openlobby.js';
 import { createGrid } from './center_room.js';
 import { centerWorld } from './center_world.js';
-import { isLook, loadLook, saveLook, pickLook } from './center_look.js';
+import { isLook, loadLook, saveLook, pickLook, paintCode } from './center_look.js';
 import { updateTrainer } from './trainer_store.js';          // (the LOOK is the trainer's: it is written to the active trainer's card too)
 import { cleanName } from './netmatch.js';
 import { WORDS, DLG } from './center_hub.js';
@@ -112,6 +112,8 @@ export function createCtl(env) {
     if (!look || !isLook(look, room.looks)) { look = pickLook(room.looks, env.freshSeed()); saveLook(env.storage, look); }
     return look;
   }
+  /** THE LOOK'S COLOURS (profile schema 7): the active trainer's card.paint / card.hair as the room's `ap` (center_look.js paintCode), or null. */
+  const myPaint = () => safe(() => { const a = env.model.active(), c = a && a.card; return c ? paintCode({ paint: c.paint, hair: c.hair }) : null; }, null);
   /** The player chose a LOOK here: this browser's copy, and the active trainer's card (trainer_store.js updateTrainer: the card's look alone), then the hub reads its data again. Never throws. */
   let lookWrite = null;          // the last card write: { id, ok, changed, code } (the test hook)
   async function keepLook(code) {
@@ -129,7 +131,7 @@ export function createCtl(env) {
   /** What the room is told about this page. */
   function meNow() {
     const m = app.me(), t = svc.trainer();
-    return { name: seamName || cleanName(t ? t.name : m.name, 'Player'), av: m.look, x: m.x, y: m.y, d: m.d, b: svc.boardId(), rec: t ? t.rec : m.rec };
+    return { name: seamName || cleanName(t ? t.name : m.name, 'Player'), av: m.look, ap: m.ap || undefined, x: m.x, y: m.y, d: m.d, b: svc.boardId(), rec: t ? t.rec : m.rec };
   }
   const netOf = (s) => (s === 'up' ? 'up' : s === 'down' ? 'down' : 'connecting');
   function push() {
@@ -303,7 +305,7 @@ export function createCtl(env) {
     online = false; app.setOnline(false);
     safe(() => env.sound.music('pokecenter'));
     if (!ensureRoom()) { run(app.kick('noStart')); return; }
-    app.setMe({ look: myLook(), name: seamName || undefined });
+    app.setMe({ look: myLook(), ap: myPaint(), name: seamName || undefined });
     app.setNet('off');
     redraw();
     await svc.ready;

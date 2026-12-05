@@ -8,7 +8,9 @@
 // THE PATHS
 //   trainer        THE TRAINER CARD of the active trainer (parent 'main'): the card is the menu. NAME / LOOK / PORTRAIT / FIGURE / PARTNER are its parts (A on one opens 'trainer-edit' on it),
 //                  and its TROPHY slot (INAPP.md TROPHIES: the shown trophy, A opens the TROPHY CASE, 'trophies'; the slot is on this screen only, not on the new-trainer screens' card),
-//                  the chip row under it: SWITCH (only with several trainers) / NEW TRAINER / BACK. No trainer: the card says so and offers NEW TRAINER. A read-only trainer: A on a part refuses, in words
+//                  the chip row under it: SWITCH (only with several trainers) / STYLE (with a trainer) / NEW TRAINER / BACK. No trainer: the card says so and offers NEW TRAINER. A read-only trainer: A on a part
+//                  (or STYLE) refuses, in words. STYLE (profile schema 7) opens a list over the card: COLOURS / HAIR / CARD BACKGROUND / BATTLE BACKGROUND, each opening 'trainer-edit' on that field
+//                  (the list is open again when the editor comes back). The card is drawn over its background (card.cardBg) and its look in its colours (card.paint, card.hair)
 //   trainer-new    THE NEW TRAINER screens (parent 'trainer'): ONE path, the step is state: WELCOME (the hub's dialog layer: LET'S GO / LATER), NAME, LOOK, FIGURE (front, then back), PORTRAIT,
 //                  PARTNER, the CARD ("Is this right?" YES / CHANGE). Every step opens on a default, so A, A, A ... makes a trainer. B = the step before; B on WELCOME = LATER
 //   trainer-edit   ONE choice again, opened from the card (which one is state: S.edit). A keeps it (an 'update' effect), B cancels. Opened by its address with no choice: steps back to the card
@@ -22,7 +24,8 @@
 //   begin(kind)                                the same for 'another' (what the card's NEW TRAINER does before it goes)
 //
 // THE CTL'S DOOR (trainer_ctl.js; a Node test plays the ctl)
-//   setChoices({ looks: [gfx], fronts: [{ pic, cls }], backs: [index], heads: n, species: [{ id, name }] })      what the pickers pick from (decoded from the ROM by the ctl)
+//   setChoices({ looks: [gfx], fronts: [{ pic, cls }], backs: [index], heads: n, species: [{ id, name }],      what the pickers pick from (decoded from the ROM by the ctl)
+//                paints: { gfx: [tag] }, hairs: { gfx: word }, dyes: [code], bgs: [environment] })            (schema 7: look_paint.js paints / hair / dyes; the battle environments the ROM draws, each once)
 //   setSeed(n)            a random unsigned integer: the default LOOK of a new trainer (center_look.js pickLook)
 //   setMascot(species)    the hub's mascot of the day: the default PARTNER
 //   setStoredLook(code)   this browser's look (center_look.js loadLook): the default LOOK when there is one
@@ -56,8 +59,13 @@ export const PATHS = Object.freeze(['trainer', 'trainer-new', 'trainer-edit']);
 export const parentOf = (path) => (path === 'trainer' ? 'main' : 'trainer');
 /** The new-trainer steps, in order. */
 export const STEPS = Object.freeze(['welcome', 'name', 'look', 'front', 'back', 'portrait', 'partner', 'card']);
-/** The steps of each part of the card (what 'trainer-edit' and the card's CHANGE open). */
-export const FIELDS = Object.freeze({ name: Object.freeze(['name']), look: Object.freeze(['look']), figure: Object.freeze(['front', 'back']), portrait: Object.freeze(['portrait']), partner: Object.freeze(['partner']) });
+/** The steps of each part of the card (what 'trainer-edit' and the card's CHANGE open). The last four (schema 7) are the STYLE list's: the look's COLOURS and HAIR, the card's and the battles' backgrounds. */
+export const FIELDS = Object.freeze({ name: Object.freeze(['name']), look: Object.freeze(['look']), figure: Object.freeze(['front', 'back']), portrait: Object.freeze(['portrait']), partner: Object.freeze(['partner']),
+  paint: Object.freeze(['paint']), hair: Object.freeze(['hair']), cardBg: Object.freeze(['cardBg']), battleBg: Object.freeze(['battleBg']) });
+/** The STYLE list on the card (schema 7): each row opens 'trainer-edit' on that field. */
+export const STYLE_ROWS = Object.freeze([['paint', 'COLOURS'], ['hair', 'HAIR'], ['cardBg', 'CARD BACKGROUND'], ['battleBg', 'BATTLE BACKGROUND']].map(([id, label]) => Object.freeze({ id, label })));
+/** In a draft, "the default, chosen" for the schema 7 fields (null there means "not chosen here": the stored value shows). Saved as null. */
+export const DEFAULT_PICK = -1;
 /** The ROM-style names offered beside NEW NAME (written by this site, as the games offer a few). */
 export const PRESET_NAMES = Object.freeze(['GOLD', 'ETHAN', 'LYRA', 'KRIS']);
 export const NAME_MAX = 10, SEARCH_MAX = 12;
@@ -69,7 +77,8 @@ export const LATER = Object.freeze({ key: 'arena.welcome', value: 'later' });
 const TITLE = 'Pokemon Arena - ';
 const TITLES = Object.freeze({ trainer: 'Trainer Card', 'trainer-new': 'New Trainer', 'trainer-edit': 'Change Trainer' });
 /** The names of the steps (the strip's title, the screen reader). */
-export const STEP_TITLES = Object.freeze({ welcome: 'WELCOME', name: 'YOUR NAME', look: 'YOUR LOOK', front: 'BATTLE FIGURE', back: 'FIGURE FROM BEHIND', portrait: 'PORTRAIT', partner: 'PARTNER', card: 'TRAINER CARD' });
+export const STEP_TITLES = Object.freeze({ welcome: 'WELCOME', name: 'YOUR NAME', look: 'YOUR LOOK', front: 'BATTLE FIGURE', back: 'FIGURE FROM BEHIND', portrait: 'PORTRAIT', partner: 'PARTNER', card: 'TRAINER CARD',
+  paint: 'COLOURS', hair: 'HAIR', cardBg: 'CARD BACKGROUND', battleBg: 'BATTLE BACKGROUND' });
 const PART_WORDS = Object.freeze({ name: 'NAME', look: 'LOOK', portrait: 'PORTRAIT', figure: 'BATTLE FIGURE', partner: 'PARTNER', trophy: 'TROPHY' });
 /** The card screen's TROPHY slot (INAPP.md TROPHIES): a part of the card screen only; A on it opens the TROPHY CASE. */
 export const TROPHY_PART = 'trophy', TROPHY_PATH = 'trophies';
@@ -112,6 +121,16 @@ export const WORDS = Object.freeze({
   cardKeys: 'A: change it   B: back',
   trophyNone: 'No trophy on your card yet.',
   trophyKeys: 'A: the TROPHY CASE   B: back',
+  // schema 7: the STYLE list and its four pickers
+  style: Object.freeze(['Your colours, hair and backgrounds.', 'A: choose   B: back']),
+  styleList: Object.freeze(['Change which?', 'A: this one   B: back']),
+  paint: 'Your colours in the TRAINER CENTER.',
+  paintOnly: 'This look has only its own colours.',
+  hair: Object.freeze({ HAIR: 'Your hair colour.', HAT: 'Your hat colour.', 'HAIR AND CAP': 'Your hair and cap: one colour.' }),
+  hairNone: 'This look has no hair to colour.',
+  cardBg: 'Behind your TRAINER CARD.',
+  battleBg: 'Where your own battles take place.',
+  battleAny: 'THE BATTLE CHOOSES',
   notKept: Object.freeze(['Saved for this visit only: this', 'browser is not keeping TRAINERS.']),
   failed: Object.freeze({
     readonly: Object.freeze(['This TRAINER is read-only here:', 'nothing was saved.']),
@@ -125,6 +144,7 @@ export const WORDS = Object.freeze({
 
 const FRESH = Object.freeze({ repeat: false });
 const isInt = (v) => Number.isInteger(v);
+const mapOf = (o, f) => { const out = Object.create(null); if (o && typeof o === 'object') for (const k of Object.keys(o)) { const v = f(o[k]); if (v !== null && /^\d+$/.test(k)) out[k] = v; } return out; };
 const avatarOf = (a) => (a && typeof a === 'object' && (a.kind === 'preset' || a.kind === 'mon') && isInt(a.id) ? { kind: a.kind, id: a.id } : null);
 const trophyOf = (id) => (typeof id === 'string' && Object.prototype.hasOwnProperty.call(TROPHY_BY_ID, id) ? id : null);
 
@@ -163,6 +183,8 @@ function createTrainerHub(ctx) {
     edit: null,               // the one-choice editor: { field, profileId, i, draft, cur }
     card: { focus: null },    // the card screen's highlighted part / chip
     sw: null,                 // SWITCH TRAINER's list: { cursor, off }
+    style: null,              // the STYLE list (schema 7): { cursor }
+    styleBack: false,         // the editor was opened from the STYLE list: the list is open again when the card comes back
     search: '',               // the partner picker's search word
     flash: null,              // { lines, bad, seq }: a note in the message box until the next input
     saving: null,             // { what: 'wiz' | 'edit' } while the ctl saves
@@ -178,6 +200,11 @@ function createTrainerHub(ctx) {
   const headCount = () => (S.choices ? S.choices.heads : 0);
   const allSpecies = () => (S.choices ? S.choices.species : []);
   const speciesName = (id) => { const s = allSpecies().find((x) => x.id === id); return s ? s.name : ''; };
+  // schema 7 (the ctl reads them from the ROM: look_paint.js, the battle backgrounds)
+  const paintsOf = (gfx) => (S.choices && isInt(gfx) && S.choices.paints[gfx] ? S.choices.paints[gfx] : []);
+  const hairWordOf = (gfx) => (S.choices && isInt(gfx) && typeof S.choices.hairs[gfx] === 'string' ? S.choices.hairs[gfx] : null);
+  const dyeList = () => (S.choices ? S.choices.dyes : []);
+  const bgList = () => (S.choices ? S.choices.bgs : []);
   const frontLabel = (pic) => { const c = fronts().find((x) => x.pic === pic); return c ? c.cls : ''; };
 
   function trainerList() {
@@ -194,15 +221,27 @@ function createTrainerHub(ctx) {
   const defBack = () => { const B = backs(); return B.includes(0) ? 0 : B.length ? B[0] : null; };
   const defLook = () => { const L = looks(), id = lookId(S.storedLook); return id !== null && L.includes(id) ? S.storedLook : pickLook(L, S.seed); };
   /** A draft with every unchosen part filled by its default (what the card shows and what YES saves). */
+  // (schema 7: a value the draft holds as DEFAULT_PICK, or nothing, is null: the default of before)
+  const opt = (v) => (isInt(v) && v >= 0 ? v : null);
   function resolved(d) {
-    return { name: d.name || '', look: d.look || defLook(), front: isInt(d.front) ? d.front : defFront(), back: isInt(d.back) ? d.back : defBack(), head: isInt(d.head) ? d.head : 0, partner: isInt(d.partner) ? d.partner : S.mascot };
+    return { name: d.name || '', look: d.look || defLook(), front: isInt(d.front) ? d.front : defFront(), back: isInt(d.back) ? d.back : defBack(), head: isInt(d.head) ? d.head : 0, partner: isInt(d.partner) ? d.partner : S.mascot,
+      paint: opt(d.paint), hair: opt(d.hair), cardBg: opt(d.cardBg), battleBg: opt(d.battleBg) };
   }
   /** A trainer's choices as a draft (the card's parts; the editor starts on them). */
   function draftOf(t) {
     const c = t ? cardOf({ card: t.card }) : cardOf(null), a = t ? avatarOf(t.avatar) : null;
-    return { name: t ? t.name : '', look: c.look, front: c.front, back: c.back, head: a && a.kind === 'preset' ? a.id : null, partner: c.partner };
+    return { name: t ? t.name : '', look: c.look, front: c.front, back: c.back, head: a && a.kind === 'preset' ? a.id : null, partner: c.partner, paint: c.paint, hair: c.hair, cardBg: c.cardBg, battleBg: c.battleBg };
   }
-  const EMPTY = Object.freeze({ name: '', look: null, front: null, back: null, head: null, partner: null });
+  const EMPTY = Object.freeze({ name: '', look: null, front: null, back: null, head: null, partner: null, paint: null, hair: null, cardBg: null, battleBg: null });
+  /** The graphics id a draft's look draws (center_look.js lookFor: the first look for one the ROM's list lacks). */
+  const gfxOfDraft = (r) => { const lk = lookFor(r.look, looks()); return lk === null ? lookId(r.look) : lk; };
+  /** The look's colours as they really apply to its sprite (a palette the look cannot take, a hair colour of a look with no hair: null, drawn as the ROM draws it). */
+  function apOf(r) {
+    const gfx = gfxOfDraft(r), P = paintsOf(gfx);
+    const paint = isInt(r.paint) && P.includes(r.paint) && r.paint !== P[0] ? r.paint : null;
+    const hair = isInt(r.hair) && hairWordOf(gfx) && dyeList().includes(r.hair) ? r.hair : null;
+    return paint === null && hair === null ? null : { paint, hair };
+  }
   /** The player's own choices (a draft: null = not chosen here) over a base (the profile's own values, read NOW: the store's full list may arrive after the screens opened). */
   function over(d, base) { const o = {}; for (const k of Object.keys(EMPTY)) o[k] = d[k] !== null && d[k] !== undefined && d[k] !== '' ? d[k] : base[k]; return o; }
 
@@ -235,6 +274,10 @@ function createTrainerHub(ctx) {
       case 'front': { const items = fronts().map((c) => c.pic); return { kind: 'pics', items, n: items.length, cols: TG.pics.per, per: TG.pics.per }; }
       case 'back': { const items = backs().slice(); return { kind: 'pics', items, n: items.length, cols: TG.pics.per, per: TG.pics.per }; }
       case 'portrait': { const n = headCount(), items = Array.from({ length: n }, (_, i) => i); return { kind: 'pics', items, n, cols: TG.pics.per, per: TG.pics.per }; }
+      // schema 7: the look's colours (its palettes, its own first) and its hair (its own, then every ROM hair colour when the look has hair), then the two backgrounds (one at a time, the whole picture)
+      case 'paint': { const items = paintsOf(gfxOfDraft(resolved(host.seen()))).slice(); return { kind: 'grid', items, n: items.length, cols: TG.grid.cols, per: TG.grid.cols * TG.grid.rows }; }
+      case 'hair': { const items = [DEFAULT_PICK].concat(hairWordOf(gfxOfDraft(resolved(host.seen()))) ? dyeList() : []); return { kind: 'grid', items, n: items.length, cols: TG.grid.cols, per: TG.grid.cols * TG.grid.rows }; }
+      case 'cardBg': case 'battleBg': { const items = [DEFAULT_PICK].concat(bgList()); return { kind: 'scene', items, n: items.length, cols: Math.max(1, items.length), per: 1 }; }          // (one row of them: left / right go round, L / R and the arrows stop at the ends)
       default: return null;
     }
   }
@@ -248,6 +291,8 @@ function createTrainerHub(ctx) {
       case 'front': return Math.max(0, pk.items.indexOf(r.front));
       case 'back': return Math.max(0, pk.items.indexOf(r.back));
       case 'portrait': return clamp(r.head, 0, Math.max(0, pk.n - 1));
+      case 'paint': return r.paint === null ? 0 : Math.max(0, pk.items.indexOf(r.paint));
+      case 'hair': case 'cardBg': case 'battleBg': return r[step] === null ? 0 : Math.max(0, pk.items.indexOf(r[step]));
       default: return 0;
     }
   }
@@ -271,6 +316,8 @@ function createTrainerHub(ctx) {
       case 'front': if (it === undefined) return []; host.draft.front = it; return host.take();
       case 'back': if (it === undefined) return []; host.draft.back = it; return host.take();
       case 'portrait': if (it === undefined) return []; host.draft.head = it; return host.take();
+      case 'paint': if (it === undefined) return []; host.draft.paint = i === 0 ? DEFAULT_PICK : it; return host.take();          // (the first is the look's own palette: kept as "not chosen")
+      case 'hair': case 'cardBg': case 'battleBg': if (it === undefined) return []; host.draft[step] = it; return host.take();
       default: return [];
     }
   }
@@ -308,9 +355,9 @@ function createTrainerHub(ctx) {
   function stepHit(step, host, x, y) {
     if (!ready(step)) return null;
     const pk = pickerOf(step, host), cur = curOf(step, host, pk), first = Math.floor(cur / pk.per) * pk.per, pages = Math.ceil(pk.n / pk.per);
-    if (pages > 1) for (const c of [TG.strip.pgup, TG.strip.pgdn]) if (inR(c, x, y)) return { kind: 'chip', id: c.id };
+    if (pages > 1) for (const c of pageChips(pk)) if (inR(c, x, y)) return { kind: 'chip', id: c.id };
     for (let i = 0; i < pk.per && first + i < pk.n; i++) {
-      const r = pk.kind === 'list' ? rowRect(TG.list, i) : pk.kind === 'grid' ? gridCell(i) : picCells()[i].cell;
+      const r = pk.kind === 'list' ? rowRect(TG.list, i) : pk.kind === 'grid' ? gridCell(i) : pk.kind === 'scene' ? TG.scene.label : picCells()[i].cell;
       if (inR(r, x, y)) return { kind: pk.kind === 'list' ? 'row' : 'cell', index: first + i };
     }
     return null;
@@ -319,12 +366,14 @@ function createTrainerHub(ctx) {
     if (!ready(step)) return [];
     const pk = pickerOf(step, host), cur = curOf(step, host, pk), first = Math.floor(cur / pk.per) * pk.per, out = [];
     for (let i = 0; i < pk.per && first + i < pk.n; i++) {
-      const r = pk.kind === 'list' ? rowRect(TG.list, i) : pk.kind === 'grid' ? gridCell(i) : picCells()[i].cell;
+      const r = pk.kind === 'list' ? rowRect(TG.list, i) : pk.kind === 'grid' ? gridCell(i) : pk.kind === 'scene' ? TG.scene.label : picCells()[i].cell;
       out.push({ x: r.x, y: r.y, w: r.w, h: r.h, kind: pk.kind === 'list' ? 'row' : 'cell', index: first + i });
     }
-    if (Math.ceil(pk.n / pk.per) > 1) for (const c of [TG.strip.pgup, TG.strip.pgdn]) out.push({ x: c.x, y: c.y, w: c.w, h: c.h, kind: 'chip', id: c.id });
+    if (Math.ceil(pk.n / pk.per) > 1) for (const c of pageChips(pk)) out.push({ x: c.x, y: c.y, w: c.w, h: c.h, kind: 'chip', id: c.id });
     return out;
   }
+  /** The page chips of a picker: the strip's two, or (a background picker, whose whole picture is the background) the two beside its label. */
+  const pageChips = (pk) => (pk.kind === 'scene' ? [TG.scene.prev, TG.scene.next] : [TG.strip.pgup, TG.strip.pgdn]);
   function stepPointer(step, host, ev) {
     if (!ready(step)) return [];
     const pk = pickerOf(step, host), cur = curOf(step, host, pk);
@@ -344,7 +393,7 @@ function createTrainerHub(ctx) {
   function stepView(step, host, tick) {
     if (!ready(step)) return { v: { kind: 'wait', title: STEP_TITLES[step], line: 'LOADING...' }, msg: WORDS.wait.slice() };
     const pk = pickerOf(step, host), cur = curOf(step, host, pk), first = Math.floor(cur / pk.per) * pk.per, pages = Math.ceil(pk.n / pk.per), page = Math.floor(first / pk.per);
-    const chips = pages > 1 ? [TG.strip.pgup, TG.strip.pgdn].map((c) => ({ id: c.id, label: c.id === 'pgup' ? '{UP}' : '{DOWN}', x: c.x, y: c.y, w: c.w, h: c.h, off: c.id === 'pgup' ? page === 0 : page >= pages - 1 })) : [];
+    const chips = pages > 1 ? pageChips(pk).map((c) => ({ id: c.id, label: pk.kind === 'scene' ? (c.id === 'pgup' ? '{LEFT}' : '{RIGHT}') : c.id === 'pgup' ? '{UP}' : '{DOWN}', x: c.x, y: c.y, w: c.w, h: c.h, off: pk.kind === 'scene' ? false : c.id === 'pgup' ? page === 0 : page >= pages - 1 })) : [];
     const keys = host.edit ? WORDS.editKeys : WORDS.keys, r = resolved(host.seen());
     const title = STEP_TITLES[step] + (pk.kind === 'list' && step === 'name' ? '' : ' ' + (step === 'partner' ? (cur > 0 ? cur + '/' + (pk.n - 1) : '(' + (pk.n - 1) + ')') : (cur + 1) + '/' + pk.n));
     if (pk.kind === 'list') {
@@ -361,8 +410,22 @@ function createTrainerHub(ctx) {
       }
       return { v: { kind: 'list', step, title, chips, rows, cursor: cur - first, up: first > 0, down: first + pk.per < pk.n, side }, msg };
     }
+    if (pk.kind === 'grid' && (step === 'paint' || step === 'hair')) {
+      // the trainer's own look, once in each of its palettes / hair colours (each drawn with the other choice as it stands): items { gfx, ap } (ap: look_paint.js { paint, hair } | null)
+      const gfx = gfxOfDraft(r), word = hairWordOf(gfx);
+      const items = pk.items.slice(first, first + pk.per).map((it, k) => ({ gfx, ap: step === 'paint' ? apOf({ ...r, paint: first + k === 0 ? null : it }) : apOf({ ...r, hair: it === DEFAULT_PICK ? null : it }) }));
+      const msg = step === 'paint' ? [pk.n > 1 ? WORDS.paint : WORDS.paintOnly, keys] : [word ? WORDS.hair[word] : WORDS.hairNone, keys];
+      return { v: { kind: 'grid', step, title: step === 'hair' && word && word !== 'HAIR' ? word + ' ' + (cur + 1) + '/' + pk.n : title, chips, items, cursor: cur - first, walk: [1, 0, 2, 0][((tick | 0) >> 3) & 3] }, msg };
+    }
     if (pk.kind === 'grid') {
       return { v: { kind: 'grid', step, title, chips, items: pk.items.slice(first, first + pk.per), cursor: cur - first, walk: [1, 0, 2, 0][((tick | 0) >> 3) & 3] }, msg: [WORDS.look, keys] };
+    }
+    if (pk.kind === 'scene') {
+      // a background, the whole picture: the card over it (the card's background), or the ROM's battle scene alone (the battles'); null = the default of before
+      const bg = pk.items[cur] === DEFAULT_PICK ? null : pk.items[cur];
+      const card = step === 'cardBg' ? cardView({ ...r, cardBg: bg === null ? DEFAULT_PICK : bg }, '', null) : null;
+      const line = bg === null ? (step === 'battleBg' ? WORDS.battleAny : 'DEFAULT') : 'BACKGROUND ' + cur + '/' + (pk.n - 1);
+      return { v: { kind: 'scene', step, title, chips, bg, card, line, walk: [1, 0, 2, 0][((tick | 0) >> 3) & 3] }, msg: [WORDS[step], keys] };
     }
     const what = step === 'portrait' ? 'head' : step;
     const used = step === 'front' ? r.front : step === 'back' ? r.back : r.head;
@@ -445,7 +508,9 @@ function createTrainerHub(ctx) {
   /** The card of a draft / trainer as trainer_screen.js draws it. */
   function cardView(d, rec, extra) {
     const r = resolved(d), lk = lookFor(r.look, looks());
-    return { name: r.name, rec: rec || '', look: lk === null ? lookId(r.look) : lk, head: isInt(r.head) ? r.head : null, front: r.front, partner: r.partner, partnerName: speciesName(r.partner), figure: frontLabel(r.front), ...(extra || {}) };
+    // (schema 7: ap = the look's colours as they apply to it; cardBg = a background the ROM's list has, else null: the party-menu teal of before)
+    return { name: r.name, rec: rec || '', look: lk === null ? lookId(r.look) : lk, head: isInt(r.head) ? r.head : null, front: r.front, partner: r.partner, partnerName: speciesName(r.partner), figure: frontLabel(r.front),
+      ap: apOf(r), cardBg: isInt(r.cardBg) && bgList().includes(r.cardBg) ? r.cardBg : null, ...(extra || {}) };
   }
   /** The record line of a card: what the trainer list carries, else what hub data gives (its battles). */
   function recText(t) {
@@ -485,7 +550,7 @@ function createTrainerHub(ctx) {
     if (parts && trophy) out.push({ ...cardRect(TROPHY_PART), kind: 'part', id: TROPHY_PART });
     return out;
   }
-  const withRects = (list) => { const rs = chipRow(list.length); return list.map((c, i) => ({ ...c, ...rs[i] })); };
+  const withRects = (list) => { const rs = chipRow(list.length, list.length >= 4 ? list.findIndex((c) => c.id === 'new') : undefined); return list.map((c, i) => ({ ...c, ...rs[i] })); };          // (four chips: NEW TRAINER is the wide one)
 
   // the confirm step
   const confirmChips = () => withRects([{ id: 'yes', label: 'YES' }, { id: 'change', label: 'CHANGE' }]);
@@ -509,6 +574,7 @@ function createTrainerHub(ctx) {
   function cardChips() {
     const t = active(), list = [];
     if (trainerList().length > 1) list.push({ id: 'switch', label: 'SWITCH' });
+    if (t) list.push({ id: 'style', label: 'STYLE' });          // (schema 7: the look's colours and hair, the card's and the battles' backgrounds)
     list.push({ id: 'new', label: 'NEW TRAINER' }, { id: 'back', label: 'BACK' });
     return withRects(list);
   }
@@ -519,7 +585,8 @@ function createTrainerHub(ctx) {
     if (id === 'new') { begin({ kind: 'another' }); return ctx.go('trainer-new'); }
     if (id === TROPHY_PART) return t ? ctx.go(TROPHY_PATH) : [];          // (the TROPHY CASE: a read-only trainer may look; the case refuses its changes)
     if (id === 'switch') { const L = trainerList(); if (L.length < 2) return []; S.sw = { cursor: Math.max(0, L.findIndex((x) => x.id === (t && t.id))), off: 0 }; fitSwitch(); return []; }
-    if (CARD_PARTS.includes(id)) {
+    if (id === 'style') { if (!t) return []; if (t.readOnly) return refuse(WORDS.readOnly); S.style = { cursor: S.style ? S.style.cursor : 0 }; return []; }
+    if (CARD_PARTS.includes(id) || STYLE_ROWS.some((r) => r.id === id)) {
       if (!t) return [];
       if (t.readOnly) return refuse(WORDS.readOnly);
       S.edit = { field: id, profileId: t.id, i: 0, draft: { ...EMPTY }, cur: {} };
@@ -527,6 +594,15 @@ function createTrainerHub(ctx) {
     }
     return [];
   }
+  // THE STYLE LIST (schema 7): over the card; A opens the editor on a row (and the list is open again when it comes back), B closes it
+  const styleRow = (i) => rowRect(TG.style, i);
+  function stylePress(action, info) {
+    if (action === 'a') { S.styleBack = true; return cardAct(STYLE_ROWS[S.style.cursor].id); }
+    if (action === 'b') { S.style = null; return []; }
+    if (action === 'up' || action === 'down') S.style.cursor = moveCursor(S.style.cursor, STYLE_ROWS.length, 1, TG.style.rows, action, !!(info && info.repeat));
+    return [];
+  }
+  function styleHit(x, y) { for (let i = 0; i < STYLE_ROWS.length; i++) if (inR(styleRow(i), x, y)) return { kind: 'style', index: i }; return null; }
   function fitSwitch() { const n = trainerList().length, R = TG.switcher.rows; S.sw.cursor = clamp(S.sw.cursor, 0, Math.max(0, n - 1)); if (S.sw.cursor < S.sw.off) S.sw.off = S.sw.cursor; if (S.sw.cursor >= S.sw.off + R) S.sw.off = S.sw.cursor - R + 1; S.sw.off = clamp(S.sw.off, 0, Math.max(0, n - R)); }
   function switchTake(i) {
     const L = trainerList(), t = L[i]; S.sw = null;
@@ -546,6 +622,7 @@ function createTrainerHub(ctx) {
   function switchHit(x, y) { const n = trainerList().length; for (let i = 0; i < TG.switcher.rows && S.sw.off + i < n; i++) if (inR(switchRow(i), x, y)) return { kind: 'trainer', index: S.sw.off + i }; return null; }
   function cardPress(action, info) {
     if (S.sw) return switchPress(action, info);
+    if (S.style) return stylePress(action, info);
     const t = active(), chips = cardChips(), focus = cardFocusNow();
     if (action === 'a') return cardAct(focus);
     if (action === 'b') return ctx.back();
@@ -571,12 +648,13 @@ function createTrainerHub(ctx) {
       case 'look': patch = { card: { look: r.look } }; break;
       case 'figure': patch = { card: { front: r.front, back: r.back } }; break;
       case 'portrait': patch = { avatar: { kind: 'preset', id: r.head } }; break;
+      case 'paint': case 'hair': case 'cardBg': case 'battleBg': patch = { card: { [e.field]: r[e.field] } }; break;          // (schema 7: null = the default of before, written as null)
       default: patch = { card: { partner: r.partner } };
     }
-    // nothing changed when the stored value is the one taken (a card value still null is a change: the default shown is then written down)
+    // nothing changed when the stored value is the one taken (a card value still null is a change: the default shown is then written down; for the schema 7 fields null IS the default)
     const c = cardOf({ card: t.card });
     const same = e.field === 'name' ? r.name === before.name : e.field === 'look' ? r.look === c.look : e.field === 'figure' ? r.front === c.front && r.back === c.back
-      : e.field === 'portrait' ? !!t.avatar && t.avatar.kind === 'preset' && t.avatar.id === r.head : r.partner === c.partner;
+      : e.field === 'portrait' ? !!t.avatar && t.avatar.kind === 'preset' && t.avatar.id === r.head : STYLE_ROWS.some((x) => x.id === e.field) ? r[e.field] === c[e.field] : r.partner === c.partner;
     if (same) return ctx.back();          // nothing changed: nothing to save
     S.saving = { what: 'edit' };
     return [{ app: ID, type: 'update', profileId: e.profileId, field: e.field, patch }];
@@ -614,7 +692,7 @@ function createTrainerHub(ctx) {
   function hit(path, x, y) {
     if (entry.isOpen()) return entry.hit(x, y);
     if (S.saving) return null;
-    if (path === 'trainer') { if (S.sw) return switchHit(x, y); return cardHit(x, y, cardChips(), !!active(), !!active()); }
+    if (path === 'trainer') { if (S.sw) return switchHit(x, y); if (S.style) return styleHit(x, y); return cardHit(x, y, cardChips(), !!active(), !!active()); }
     const step = stepNow(path);
     if (step === 'welcome') { if (!welcomeAsk()) return null; for (let i = 0; i < 2; i++) if (inR(askRect(i), x, y)) return { kind: 'ask', index: i }; return null; }
     if (step === 'card') return cardHit(x, y, confirmChips(), true);
@@ -634,6 +712,7 @@ function createTrainerHub(ctx) {
     if (!h) return [];
     if (path === 'trainer') {
       if (h.kind === 'trainer') { S.sw.cursor = h.index; fitSwitch(); return ev.kind === 'click' ? switchTake(h.index) : []; }
+      if (h.kind === 'style') { S.style.cursor = h.index; return ev.kind === 'click' ? stylePress('a') : []; }
       S.card.focus = h.id;
       return ev.kind === 'click' ? cardAct(h.id) : [];
     }
@@ -644,7 +723,7 @@ function createTrainerHub(ctx) {
   function rects(path) {
     if (entry.isOpen()) return entry.rects();
     if (S.saving) return [];
-    if (path === 'trainer') { if (S.sw) { const n = trainerList().length, out = []; for (let i = 0; i < TG.switcher.rows && S.sw.off + i < n; i++) out.push({ ...switchRow(i), kind: 'trainer', index: S.sw.off + i }); return out; } return cardRects(cardChips(), !!active(), !!active()); }
+    if (path === 'trainer') { if (S.sw) { const n = trainerList().length, out = []; for (let i = 0; i < TG.switcher.rows && S.sw.off + i < n; i++) out.push({ ...switchRow(i), kind: 'trainer', index: S.sw.off + i }); return out; } if (S.style) return STYLE_ROWS.map((_r, i) => ({ ...styleRow(i), kind: 'style', index: i })); return cardRects(cardChips(), !!active(), !!active()); }
     const step = stepNow(path);
     if (step === 'welcome') return welcomeAsk() ? [0, 1].map((i) => ({ ...askRect(i), kind: 'ask', index: i })) : [];
     if (step === 'card') return cardRects(confirmChips(), true);
@@ -658,13 +737,16 @@ function createTrainerHub(ctx) {
       const card = t ? cardView(draftOf(t), recText(t), { readOnly: !!t.readOnly, trophy: trophyOf(t.trophy), slot: true }) : null;
       let msg;
       if (S.sw) msg = WORDS.switchList.slice();
+      else if (S.style) msg = WORDS.styleList.slice();
+      else if (focus === 'style') msg = WORDS.style.slice();
       else if (!t) msg = focus === 'back' ? WORDS.backRow.slice() : focus === 'switch' ? WORDS.pick.slice() : trainerList().length ? WORDS.newTrainer.slice() : WORDS.none.slice();
       else if (focus === 'switch') msg = WORDS.switchT.slice();
       else if (focus === 'new') msg = WORDS.newTrainer.slice();
       else if (focus === 'back') msg = WORDS.backRow.slice();
       else msg = partWords(focus, card, t.readOnly ? WORDS.readOnly[1] : WORDS.cardKeys);
       const L = trainerList(), sw = S.sw ? { rows: L.slice(S.sw.off, S.sw.off + TG.switcher.rows).map((x) => ({ label: x.name || 'TRAINER' })), cursor: S.sw.cursor - S.sw.off, up: S.sw.off > 0, down: S.sw.off + TG.switcher.rows < L.length } : null;
-      return { v: { kind: 'card', screen: 'card', card, empty: !t, focus: S.sw ? null : focus, chips: chips.map((c) => ({ ...c, on: !S.sw && c.id === focus })), sw, walk: [1, 0, 2, 0][((tick | 0) >> 3) & 3], title: STEP_TITLES.card }, msg };
+      const style = S.style && !S.sw ? { rows: STYLE_ROWS.map((x) => ({ label: x.label })), cursor: S.style.cursor } : null;
+      return { v: { kind: 'card', screen: 'card', card, empty: !t, focus: S.sw || style ? null : focus, chips: chips.map((c) => ({ ...c, on: !S.sw && c.id === focus })), sw, style, walk: [1, 0, 2, 0][((tick | 0) >> 3) & 3], title: STEP_TITLES.card }, msg };
     }
     const step = stepNow(path);
     if (!step) return { v: { kind: 'wait', title: TITLES[path].toUpperCase(), line: '' }, msg: ['', ''] };
@@ -708,12 +790,14 @@ function createTrainerHub(ctx) {
       if (t.empty) says.push('No trainer yet.');
       else if (t.card) says.push('Name ' + t.card.name + '.', t.card.partnerName ? 'Partner ' + t.card.partnerName + '.' : '', t.card.figure ? 'Battle figure ' + t.card.figure + '.' : '', t.card.trophy ? 'Trophy ' + TROPHY_BY_ID[t.card.trophy].name + '.' : '');
       if (t.sw) says.push('Trainers: ' + t.sw.rows.map((r, i) => (i === t.sw.cursor ? 'selected ' : '') + r.label).join(', ') + '.');
+      else if (t.style) says.push('Style: ' + t.style.rows.map((r, i) => (i === t.style.cursor ? 'selected ' : '') + r.label.toLowerCase()).join(', ') + '.');
       else if (t.focus) { const c = (t.chips || []).find((x) => x.id === t.focus); says.push('Selected: ' + (c ? c.label : PART_WORDS[t.focus] || t.focus) + '.'); }
     } else if (t.kind === 'list') {
       const r = t.rows[t.cursor]; says.push(String(t.title).replace(/ \d+\/\d+$/, '') + '.', r ? 'Selected: ' + r.label + '.' : '');
     } else if (t.kind === 'pics') {
       const c = t.cells.find((x) => x.on); says.push(String(t.title).replace(/ \d+\/\d+$/, '') + '.', c ? 'Picture ' + (c.label || c.id + 1) + (c.used ? ', the one in use' : '') + '.' : '');
     } else if (t.kind === 'grid') says.push(String(t.title).replace(/ \d+\/\d+$/, '') + '. Trainer ' + (t.cursor + 1) + ' on this page.');
+    else if (t.kind === 'scene') says.push(String(t.title).replace(/ \d+\/\d+$/, '') + '. ' + String(t.line).toLowerCase() + '.');
     else if (t.kind === 'welcome') says.push('Welcome.');
     return says.concat((v.msg || []).filter(Boolean)).filter(Boolean).join(' ').replace(/\{E\}/g, 'E').replace(/\{MALE\}/g, ' male').replace(/\{FEMALE\}/g, ' female').replace(/\{[A-Z]+\}/g, '');
   }
@@ -729,7 +813,7 @@ function createTrainerHub(ctx) {
       else if (path === 'trainer-edit') { if (!S.edit) return ctx.go('trainer'); }
       // (no trainer known yet, e.g. the page opened AT #trainer before the store answered: the focus stays unset, so cardFocusNow() gives the name once the trainer arrives,
       // instead of keeping NEW TRAINER under the cursor of a player who has one)
-      else if (path === 'trainer') { S.sw = null; if (!S.card.focus && active()) S.card.focus = 'name'; }
+      else if (path === 'trainer') { S.sw = null; if (!S.styleBack) S.style = null; S.styleBack = false; if (!S.card.focus && active()) S.card.focus = 'name'; }
       return [{ app: ID, type: 'opened', path }];
     },
     leave(path) {
@@ -757,7 +841,7 @@ function createTrainerHub(ctx) {
         ready: !!S.choices, active: activeId() || null, trainers: trainerList().length,
         wiz: w ? { kind: w.kind, mode: w.mode, step: w.step, draft: wizSeen(), focus: w.step === 'card' ? w.cardFocus || 'yes' : null, cur: w.step !== 'welcome' && w.step !== 'card' && ready(w.step) ? curOf(w.step, wizHost(), pickerOf(w.step, wizHost())) : null } : null,
         edit: e ? { field: e.field, step: editStep(), draft: editSeen(), cur: ready(editStep()) ? curOf(editStep(), editHost(), pickerOf(editStep(), editHost())) : null } : null,
-        card: { focus: cardFocusNow(), sw: S.sw ? S.sw.cursor : null }, search: S.search, saving: S.saving ? S.saving.what : null, note: S.flash ? S.flash.lines.join(' ').slice(0, 80) : null,
+        card: { focus: cardFocusNow(), sw: S.sw ? S.sw.cursor : null, style: S.style ? S.style.cursor : null }, search: S.search, saving: S.saving ? S.saving.what : null, note: S.flash ? S.flash.lines.join(' ').slice(0, 80) : null,
         entry: entry.isOpen() ? entry.entry().state() : null,
       };
     },
@@ -772,6 +856,8 @@ function createTrainerHub(ctx) {
         looks: ints(c.looks), backs: ints(c.backs), heads: isInt(c.heads) && c.heads > 0 ? c.heads : 0,
         fronts: Array.isArray(c.fronts) ? c.fronts.filter((f) => f && isInt(f.pic)).map((f) => ({ pic: f.pic, cls: typeof f.cls === 'string' ? f.cls : '' })) : [],
         species: Array.isArray(c.species) ? c.species.filter((s) => s && isInt(s.id) && typeof s.name === 'string' && s.name).map((s) => ({ id: s.id, name: s.name })) : [],
+        // schema 7 (look_paint.js through the ctl): paints { gfx: [tag ...] } (its own first), hairs { gfx: 'HAIR' | 'HAT' | 'HAIR AND CAP' } (looks with hair the ROM lets us colour), dyes [code ...], bgs [environment ...]
+        paints: mapOf(c.paints, (v) => (Array.isArray(v) ? v.filter(isInt) : null)), hairs: mapOf(c.hairs, (v) => (typeof WORDS.hair[v] === 'string' ? v : null)), dyes: ints(c.dyes), bgs: ints(c.bgs),
       };
     },
     setSeed(n) { if (Number.isFinite(n)) S.seed = Math.abs(Math.floor(n)) >>> 0; },

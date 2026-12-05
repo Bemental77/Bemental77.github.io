@@ -1,11 +1,14 @@
 #!/usr/bin/env node
-// tools/pokemonarena_trainer_card_test.mjs -- PROFILE SCHEMA 6 (the trainer card) and the trainer app's save API, in Node, fast (no ROM, no browser).
+// tools/pokemonarena_trainer_card_test.mjs -- PROFILE SCHEMAS 6 AND 7 (the trainer card; schema 7: its colours, hair, backgrounds and trophy) and the trainer app's save API, in Node, fast (no ROM, no browser).
 //
 //   C  THE CARD        trainer_card.js: every key, every bad value of each, the strict check, the repair, the patch, cardOf on null / an old document / junk.
 //   M  THE MIGRATION   profile.js 5 -> 6: pure (never writes its input), a fixed point, real v5 fixtures migrate and validate with every other value kept, a junk `card`
 //                      of a v5 document is kept in the unknown bag, the strict check and the repair know `card` (code profile.card), unknown card keys survive
 //                      normalise -> export -> import, new / replace / merge carry the card as they carry the name and the portrait, createProfile(init.card),
 //                      and an OLDER build (one whose current version is 5) opens a v6 document read-only.
+//                      profile.js 6 -> 7 (M12..M16): pure, a fixed point, real v6 fixtures (profile-v6-current / profile-v6-tower) migrate and validate with every other value kept, a v6
+//                      card that already carried a schema 7 key keeps a valid value and bags a junk one, round trips of every schema 7 key, junk refused / repaired, an older v6 build
+//                      opens a v7 document read-only.
 //   E  THE EDITOR      editor_state.js { type: 'card', patch }: validated by checkCardPatch, undo / redo restore the card, a no-op is no edit, card._unknown is kept.
 //   H  THE HUB DATA    hub_data.js readHubData: each profile summary carries avatar { kind, id } and card.
 //   S  THE SAVE API    trainer_store.js against a memory-backed store: createTrainer (made active in the same transaction), updateTrainer (a patch; never touches teams,
@@ -38,7 +41,10 @@ const J = (x) => JSON.stringify(x);
 const clone = (x) => JSON.parse(JSON.stringify(x));
 const canon = (x) => { const walk = (v) => (Array.isArray(v) ? v.map(walk) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, walk(v[k])])) : v); return JSON.stringify(walk(x)); };
 const readFx = (n) => JSON.parse(fs.readFileSync(path.join(FX, n), 'utf8'));
-const FIX = { v5: readFx('profile-v5-current.json'), v5tower: readFx('profile-v5-tower.json'), v4: readFx('profile-v4-current.json'), v2: readFx('profile-v2-current.json') };
+const FIX = { v5: readFx('profile-v5-current.json'), v5tower: readFx('profile-v5-tower.json'), v4: readFx('profile-v4-current.json'), v2: readFx('profile-v2-current.json'), v6: readFx('profile-v6-current.json'), v6tower: readFx('profile-v6-tower.json') };
+/** The card schema 6 wrote (what MIGRATIONS[5] gives; its optional trophy left out); schema 7 adds paint, hair, cardBg, battleBg. */
+const V6EMPTY = Object.freeze({ made: false, look: null, front: null, back: null, partner: null });
+const V7NEW = Object.freeze(['paint', 'hair', 'cardBg', 'battleBg']);
 const imp = (dir, f, bust) => import(pathToFileURL(path.join(dir, f)).href + (bust ? '?m=' + bust : ''));
 async function loadStack(dir, bust) {
   const [C, P, S, H, E, T, TF] = await Promise.all(['trainer_card.js', 'profile.js', 'store.js', 'hub_data.js', 'editor_state.js', 'trainer_store.js', 'trainer_figures.js'].map((f) => imp(dir, f, bust)));
@@ -64,15 +70,20 @@ async function suite(X) {
     const store = await S.openStore({ adapter, channel: false, deps: deps() });
     return { store, inner, name, raw: (id) => inner.transact(['profiles'], 'readonly', (tx) => tx.get('profiles', id)), put: (doc) => inner.transact(['profiles'], 'readwrite', (tx) => tx.put('profiles', doc)), done: async () => { await store.close(); S.dropMemoryDb(name); } };
   };
-  const v6 = (over = {}) => { const o = P.openProfileDocument(clone(FIX.v5), { deps: deps() }); const p = o.profile; Object.assign(p, over); return p; };
+  /** A current profile (the v5 fixture opened, so migrated through every step), with `over` laid over it. */
+  const cur = (over = {}) => { const o = P.openProfileDocument(clone(FIX.v5), { deps: deps() }); const p = o.profile; Object.assign(p, over); return p; };
 
   /* ---------------------------------------------------------------------------------------------- C: the card */
   // (trophy: the OPTIONAL key of INAPP.md TROPHIES; the empty card leaves it out, so "back to the empty value" for it is "left out")
-  const GOOD = { made: [true, false], look: [null, 'w000000', 'wzzzzzz', 'w0a1b2c'], front: [null, 0, 7, 255], back: [null, 0, 1, 255], partner: [null, 1, 25, 65535], trophy: [null, 'a', 'tower_master', 'abcdefghijklmnopqrstuvwx'] };
-  const BAD = { made: [0, 1, 'true', null, undefined, {}], look: ['', 'w00000', 'w0000000', 'W000000', 'x000000', 'w00000A', 5, {}], front: [-1, 256, 1.5, '3', NaN, true, {}], back: [-1, 256, 0.5, '0', false], partner: [0, -1, 65536, 2.5, '25', true], trophy: ['', 'Tower', 'tower-master', 'abcdefghijklmnopqrstuvwxy', 5, true, {}, undefined] };
-  await check('C1 the empty card is { made: false, look: null, front: null, back: null, partner: null }, the keys are in that order, and it is a fresh object each time', () => {
+  const GOOD = { made: [true, false], look: [null, 'w000000', 'wzzzzzz', 'w0a1b2c'], front: [null, 0, 7, 255], back: [null, 0, 1, 7, 128, 255], partner: [null, 1, 25, 65535],
+    trophy: [null, 'a', '0', 'tower_master', 'gold_cup', 'tower_7_streak', 'abcdefghijklmnopqrstuvwx'], paint: [null, 0, 0x1103, 0xffff], hair: [null, 0, 0x11035, 0xfffff], cardBg: [null, 0, 9, 255], battleBg: [null, 0, 22, 255] };
+  const BAD = { made: [0, 1, 'true', null, undefined, {}], look: ['', 'w00000', 'w0000000', 'W000000', 'x000000', 'w00000A', 5, {}], front: [-1, 256, 1.5, '3', NaN, true, {}], back: [-1, 256, 0.5, '0', false], partner: [0, -1, 65536, 2.5, '25', true],
+    trophy: ['', 'A', 'Tower', 'Gold', 'tower-master', 'gold cup', 'abcdefghijklmnopqrstuvwxy', 5, true, {}, [], undefined, '\u00e9t\u00e9', 'a\n'],
+    paint: [-1, 0x10000, 1.5, '4355', true, {}], hair: [-1, 0x100000, 2.5, 'x', false], cardBg: [-1, 256, 0.5, '9', true, []], battleBg: [-1, 256, 1.5, '0', {}] };
+  await check('C1 the empty card is { made: false, look, front, back, partner, paint, hair, cardBg, battleBg: null } (the optional trophy left out), the keys are in that order (schema 6 first), and it is a fresh object each time', () => {
     const a = C.emptyCard(), b = C.emptyCard();
-    return J(a) === J({ made: false, look: null, front: null, back: null, partner: null }) && J(C.CARD_KEYS.filter((k) => !C.CARD_OPTIONAL_KEYS.includes(k))) === J(Object.keys(a)) && a !== b && C.cardIssues(a).length === 0 ? true : J(a);
+    return J(a) === J({ made: false, look: null, front: null, back: null, partner: null, paint: null, hair: null, cardBg: null, battleBg: null }) && J(C.CARD_KEYS.filter((k) => !C.CARD_OPTIONAL_KEYS.includes(k))) === J(Object.keys(a))
+      && J(C.CARD_KEYS_V6.filter((k) => !C.CARD_OPTIONAL_KEYS.includes(k))) === J(Object.keys(V6EMPTY)) && J(C.CARD_KEYS.slice(0, C.CARD_KEYS_V6.length)) === J(C.CARD_KEYS_V6) && J(C.CARD_OPTIONAL_KEYS) === J(['trophy']) && a !== b && C.cardIssues(a).length === 0 ? true : J(a);
   });
   await check('C2 every key takes every good value (the strict check and the patch agree)', () => {
     for (const k of C.CARD_KEYS) for (const v of GOOD[k]) {
@@ -97,27 +108,29 @@ async function suite(X) {
   });
   await check('C4 the strict check: a card that is not an object, a missing key, an unknown key are each refused; _unknown is allowed', () => {
     const notObj = [null, 5, 'x', [], undefined].every((v) => C.cardIssues(v).length === 1 && C.cardIssues(v)[0].path === 'card');
-    const miss = C.cardIssues({ made: false, look: null, front: null, back: null });
+    const m0 = C.emptyCard(); delete m0.partner; const miss = C.cardIssues(m0);
     const extra = C.cardIssues({ ...C.emptyCard(), glow: 1 });
     const bag = C.cardIssues({ ...C.emptyCard(), _unknown: { glow: 1 } });
-    return notObj && miss.length === 1 && miss[0].path === 'card.partner' && extra.length === 1 && extra[0].path === 'card.glow' && bag.length === 0 ? true : J([notObj, miss, extra, bag]);
+    const v6only = C.cardIssues({ ...V6EMPTY });          // (a schema 6 card is not a schema 7 one: the five new keys are missing)
+    return notObj && miss.length === 1 && miss[0].path === 'card.partner' && J(v6only.map((x) => x.path)) === J(V7NEW.map((k) => 'card.' + k)) && extra.length === 1 && extra[0].path === 'card.glow' && bag.length === 0 ? true : J([notObj, miss, extra, bag]);
   });
   await check('C5 the repair keeps every good value and reports only what it changed; junk in, the empty card out', () => {
-    const full = { made: true, look: 'w00001a', front: 12, back: 1, partner: 249 };
+    const full = { made: true, look: 'w00001a', front: 12, back: 1, partner: 249, paint: 0x1104, hair: 0x11008, cardBg: 9, battleBg: 22, trophy: 'gold_cup' };
     const r = C.repairCard(full), j = C.repairCard('junk'), part = C.repairCard({ made: true });
-    return J(r.card) === J(full) && r.repaired.length === 0 && J(j.card) === J(C.emptyCard()) && part.card.made === true && J(part.repaired) === J(['look', 'front', 'back', 'partner']) ? true : J([r, j, part]);
+    return J(r.card) === J(full) && r.repaired.length === 0 && J(j.card) === J(C.emptyCard()) && part.card.made === true && J(part.repaired) === J(['look', 'front', 'back', 'partner', 'paint', 'hair', 'cardBg', 'battleBg']) ? true : J([r, j, part]);          // (an absent optional trophy is not a repair)
   });
   await check('C6 a patch: only CARD_KEYS, each valid; an empty patch is ok; a non-object is refused; the patch is a copy holding exactly the keys given', () => {
     const e = C.checkCardPatch({}), n = C.checkCardPatch(null), a = C.checkCardPatch([]), u = C.checkCardPatch({ glow: 1 }), w = C.checkCardPatch({ _unknown: {} });
     const src = { front: 3, made: true }, g = C.checkCardPatch(src);
     return e.ok && J(e.patch) === '{}' && !n.ok && n.key === null && !a.ok && !u.ok && u.key === 'glow' && !w.ok && g.ok && g.patch !== src && J(g.patch) === J(src) ? true : J([e, n, a, u, w, g]);
   });
-  await check('C7 cardOf: no profile, a profile from before schema 6, a junk card -> the empty card; a good card -> its five keys (no _unknown); isMade', () => {
+  await check('C7 cardOf: no profile, a profile from before schema 6, a junk card -> the empty card; a good card -> its ten keys (no _unknown), a schema 6 card read with the five new ones null; isMade', () => {
     const empty = J(C.emptyCard());
     const ok1 = [null, undefined, {}, FIX.v5, { card: 'x' }, { card: null }, { card: [] }].every((p) => J(C.cardOf(p)) === empty);
     const good = { made: true, look: null, front: 5, back: 0, partner: null, _unknown: { z: 1 } };
     const c = C.cardOf({ card: good }), half = C.cardOf({ card: { made: true, front: 'x' } });
-    return ok1 && J(c) === J({ made: true, look: null, front: 5, back: 0, partner: null }) && half.made === true && half.front === null && C.isMade({ card: good }) && !C.isMade(FIX.v5) && !C.isMade(null) ? true : J([ok1, c, half]);
+    const old = C.cardOf({ card: { made: true, look: 'w000003', front: 5, back: 0, partner: 25 } });
+    return ok1 && J(c) === J({ ...C.emptyCard(), made: true, front: 5, back: 0 }) && J(old) === J({ ...C.emptyCard(), made: true, look: 'w000003', front: 5, back: 0, partner: 25 }) && half.made === true && half.front === null && C.isMade({ card: good }) && !C.isMade(FIX.v5) && !C.isMade(null) ? true : J([ok1, c, half]);
   });
   await check('C8 a card holds every back figure (trainer_figures.js BACK_FIGURE_COUNT: the ROM back pictures 0..7 and their palette variants after them, no schema change): each index passes the strict check, the patch and the repair, and keeps its value', () => {
     const n = TF.BACK_FIGURE_COUNT, bad = [];
@@ -126,12 +139,12 @@ async function suite(X) {
   });
 
   /* ---------------------------------------------------------------------------------------------- M: the migration and the schema */
-  await check('M1 the current schema is 6 and there is a migration out of every older one (1..5)', () => (P.SCHEMA_VERSION === 6 && J(Object.keys(P.MIGRATIONS)) === J(['1', '2', '3', '4', '5']) && typeof P.MIGRATIONS[5] === 'function' ? true : J([P.SCHEMA_VERSION, Object.keys(P.MIGRATIONS)])));
-  await check('M2 the 5 -> 6 migration is pure (its input is never written), adds the empty card, says 6, keeps every other value, and is a fixed point', () => {
+  await check('M1 the current schema is 7 and there is a migration out of every older one (1..6)', () => (P.SCHEMA_VERSION === 7 && J(Object.keys(P.MIGRATIONS)) === J(['1', '2', '3', '4', '5', '6']) && typeof P.MIGRATIONS[5] === 'function' && typeof P.MIGRATIONS[6] === 'function' ? true : J([P.SCHEMA_VERSION, Object.keys(P.MIGRATIONS)])));
+  await check('M2 the 5 -> 6 migration is pure (its input is never written), adds the (schema 6) empty card, says 6, keeps every other value, and is a fixed point', () => {
     const input = clone(FIX.v5), copy = clone(input), once = P.MIGRATIONS[5](input);
     const back = clone(once); delete back.card; back.schemaVersion = 5;
     const twice = P.MIGRATIONS[5]({ ...clone(once), schemaVersion: 5 });
-    return canon(input) === canon(copy) && once !== input && once.schemaVersion === 6 && J(once.card) === J(C.emptyCard()) && canon(back) === canon(FIX.v5) && canon(twice) === canon(once) ? true : J([once.schemaVersion, once.card]);
+    return canon(input) === canon(copy) && once !== input && once.schemaVersion === 6 && J(once.card) === J(V6EMPTY) && canon(back) === canon(FIX.v5) && canon(twice) === canon(once) ? true : J([once.schemaVersion, once.card]);
   });
   await check('M3 a v5 document that already holds a GOOD card keeps it; a JUNK card goes to the unknown bag (under a free name) and the card starts empty; non-object input never throws', () => {
     const good = { ...clone(FIX.v5), card: { made: true, look: null, front: 4, back: 0, partner: null } };
@@ -139,9 +152,9 @@ async function suite(X) {
     const junk = { ...clone(FIX.v5), card: { made: 'yes' } }, j = P.MIGRATIONS[5](junk);
     const taken = { ...clone(FIX.v5), card: 7, _unknown: { v5Card: 'mine' } }, t = P.MIGRATIONS[5](taken);
     const odd = [null, 5, 'x', []].map((v) => P.MIGRATIONS[5](v));
-    return J(g.card) === J(good.card) && J(j.card) === J(C.emptyCard()) && J(j._unknown.v5Card) === J({ made: 'yes' }) && t._unknown.v5Card === 'mine' && t._unknown.v5Card_2 === 7 && J(odd) === J([null, 5, 'x', []]) ? true : J([g.card, j._unknown, t._unknown, odd]);
+    return J(g.card) === J(good.card) && J(j.card) === J(V6EMPTY) && J(j._unknown.v5Card) === J({ made: 'yes' }) && t._unknown.v5Card === 'mine' && t._unknown.v5Card_2 === 7 && J(odd) === J([null, 5, 'x', []]) ? true : J([g.card, j._unknown, t._unknown, odd]);
   });
-  await check('M4 a REAL v5 profile (fixtures profile-v5-current / profile-v5-tower) opens as a valid v6 one: migrated from 5, nothing repaired, the card empty, every other value as it was', () => {
+  await check('M4 a REAL v5 profile (fixtures profile-v5-current / profile-v5-tower) opens as a valid current (v7) one: migrated from 5, nothing repaired, the card empty, every other value as it was', () => {
     for (const fx of [FIX.v5, FIX.v5tower]) {
       const o = P.openProfileDocument(clone(fx), { deps: deps() });
       if (!o.ok || o.migratedFrom !== 5 || o.readOnly || !o.changed || o.problems.length) return 'open ' + J({ ok: o.ok, mf: o.migratedFrom, p: o.problems });
@@ -153,80 +166,143 @@ async function suite(X) {
     }
     return true;
   });
-  await check('M5 the chain from v2 and v4 lands on 6 with the empty card (every older migration still runs as it did)', () => {
+  await check('M5 the chain from v2 and v4 lands on 7 with the empty card (every older migration still runs as it did)', () => {
     const a = P.openProfileDocument(clone(FIX.v2), { deps: deps() }), b = P.openProfileDocument(clone(FIX.v4), { deps: deps() });
-    return a.ok && b.ok && a.profile.schemaVersion === 6 && b.profile.schemaVersion === 6 && a.migratedFrom === 2 && b.migratedFrom === 4 && J(a.profile.card) === J(C.emptyCard()) && J(b.profile.card) === J(C.emptyCard()) && b.profile.tower && P.checkProfile(a.profile).length === 0 ? true : J([a.ok, b.ok, a.code, b.code]);
+    return a.ok && b.ok && a.profile.schemaVersion === 7 && b.profile.schemaVersion === 7 && a.migratedFrom === 2 && b.migratedFrom === 4 && J(a.profile.card) === J(C.emptyCard()) && J(b.profile.card) === J(C.emptyCard()) && b.profile.tower && P.checkProfile(a.profile).length === 0 ? true : J([a.ok, b.ok, a.code, b.code]);
   });
   await check('M6 the strict check knows `card`: missing, junk, a bad field, an unknown key, a non-object _unknown -> code profile.card (listed in PROFILE_CODES); a good card with a bag passes', () => {
     if (!P.PROFILE_CODES['profile.card']) return 'profile.card is not in PROFILE_CODES';
-    const base = v6();
+    const base = cur();
     const cases = [(p) => { delete p.card; }, (p) => { p.card = 'x'; }, (p) => { p.card.front = -1; }, (p) => { p.card.glow = 1; }, (p) => { p.card._unknown = 5; }, (p) => { delete p.card.made; }];
     for (const [i, f] of cases.entries()) { const p = clone(base); f(p); const is = P.checkProfile(p); if (!is.length || !is.every((x) => x.code === 'profile.card')) return 'case ' + i + ' ' + J(is); }
-    const good = clone(base); good.card = { made: true, look: 'w000003', front: 1, back: 1, partner: 6, _unknown: { glow: 1 } };
+    const good = clone(base); good.card = { made: true, look: 'w000003', front: 1, back: 1, partner: 6, paint: 0x1104, hair: 0x11005, cardBg: 3, battleBg: 9, trophy: 'gold_cup', _unknown: { glow: 1 } };
+    for (const k of V7NEW) { const p = clone(good); p.card[k] = k === 'trophy' ? 'Not An Id' : 256 * 4096; const is = P.checkProfile(p); if (is.length !== 1 || is[0].code !== 'profile.card' || is[0].path !== 'card.' + k) return 'new key ' + k + ' ' + J(is); }
     return P.checkProfile(good).length === 0 ? true : J(P.checkProfile(good));
   });
-  await check('M7 the repair (normalise) of a v6 document: a bad field becomes its empty value and is reported (profile.card, with the old value); a missing / junk card becomes the empty card; unknown card keys go to card._unknown; the result is a fixed point', () => {
-    const p = v6(); p.card = { made: true, look: 'nope', front: 7, back: 1, partner: 0, glow: 'x', _unknown: { old: 1 } };
+  await check('M7 the repair (normalise) of a current document: a bad field becomes its empty value and is reported (profile.card, with the old value); a missing / junk card becomes the empty card; unknown card keys go to card._unknown; the result is a fixed point', () => {
+    const p = cur(); p.card = { ...C.emptyCard(), made: true, look: 'nope', front: 7, back: 1, partner: 0, glow: 'x', _unknown: { old: 1 } };
     const n = P.normalizeProfile(clone(p), { deps: deps() });
     if (!n.ok) return 'not ok ' + J(n.problems);
     const c = n.profile.card, rep = n.problems.filter((x) => x.code === 'profile.card').map((x) => x.path).sort();
-    if (J({ ...c, _unknown: undefined }) !== J({ made: true, look: null, front: 7, back: 1, partner: null, _unknown: undefined }) || J(c._unknown) !== J({ old: 1, glow: 'x' })) return 'card ' + J(c);
+    if (J({ ...c, _unknown: undefined }) !== J({ ...C.emptyCard(), made: true, front: 7, back: 1, _unknown: undefined }) || J(c._unknown) !== J({ old: 1, glow: 'x' })) return 'card ' + J(c);
     if (J(rep) !== J(['card.look', 'card.partner'])) return 'reported ' + J(n.problems);
     const n2 = P.normalizeProfile(clone(n.profile), { deps: deps() });
-    const miss = v6(); delete miss.card; const m = P.normalizeProfile(miss, { deps: deps() });
-    const junk = v6(); junk.card = [1]; const jj = P.normalizeProfile(junk, { deps: deps() });
-    const wrapped = v6(); wrapped.card = { ...C.emptyCard(), _unknown: 'str' }; const ww = P.normalizeProfile(wrapped, { deps: deps() });
+    const miss = cur(); delete miss.card; const m = P.normalizeProfile(miss, { deps: deps() });
+    const junk = cur(); junk.card = [1]; const jj = P.normalizeProfile(junk, { deps: deps() });
+    const wrapped = cur(); wrapped.card = { ...C.emptyCard(), _unknown: 'str' }; const ww = P.normalizeProfile(wrapped, { deps: deps() });
     return n2.ok && n2.problems.length === 0 && canon(n2.profile) === canon(n.profile) && m.ok && J(m.profile.card) === J(C.emptyCard()) && m.problems.some((x) => x.code === 'profile.card' && x.path === 'card')
       && jj.ok && J(jj.profile.card) === J(C.emptyCard()) && ww.ok && J(ww.profile.card._unknown) === J({ _unknown: 'str' }) ? true : J([n2.problems, m.problems, jj.ok, ww.profile && ww.profile.card]);
   });
   await check('M8 createProfile: no init.card = the empty card; init.card is merged over the empty card; a bad or unknown card key throws ProfileError (profile.card)', () => {
     const a = P.createProfile({ trainerName: 'A' }, deps()), b = P.createProfile({ trainerName: 'B', card: { made: true, front: 3 } }, deps());
     const bad = [{ front: 'x' }, { glow: 1 }, 'x'].map((card) => { try { P.createProfile({ trainerName: 'C', card }, deps()); return 'no throw'; } catch (e) { return e.name === 'ProfileError' && e.problems.some((x) => x.code === 'profile.card') ? 'ok' : e.message; } });
-    return a.schemaVersion === 6 && J(a.card) === J(C.emptyCard()) && J(b.card) === J({ made: true, look: null, front: 3, back: null, partner: null }) && J(bad) === J(['ok', 'ok', 'ok']) ? true : J([a.card, b.card, bad]);
+    return a.schemaVersion === 7 && J(a.card) === J(C.emptyCard()) && J(b.card) === J({ ...C.emptyCard(), made: true, front: 3 }) && J(bad) === J(['ok', 'ok', 'ok']) ? true : J([a.card, b.card, bad]);
   });
   await check('M9 the card survives export -> import whole, its unknown keys too; new and replace carry the file\'s card (as the name and the portrait), merge keeps the profile\'s own', async () => {
-    const p = v6({ trainerName: 'CARDY' }); p.card = { made: true, look: 'w00000b', front: 9, back: 1, partner: 25, glow: 'x' };
+    const p = cur({ trainerName: 'CARDY' }); p.card = { made: true, look: 'w00000b', front: 9, back: 1, partner: 25, paint: 0x1105, hair: 0x1100b, cardBg: 12, battleBg: 4, trophy: 'first_win', glow: 'x' };
     const n = P.normalizeProfile(clone(p), { deps: deps() });
     const ex = P.serializeExport(P.buildExport(n.profile, { deps: deps() }));
     const im = await P.parseExport(ex, { deps: deps() });
     if (!im.ok) return 'import ' + J(im);
-    const want = { made: true, look: 'w00000b', front: 9, back: 1, partner: 25, _unknown: { glow: 'x' } };
+    const want = { made: true, look: 'w00000b', front: 9, back: 1, partner: 25, paint: 0x1105, hair: 0x1100b, cardBg: 12, battleBg: 4, trophy: 'first_win', _unknown: { glow: 'x' } };
     if (canon(im.profile.card) !== canon(want)) return 'imported card ' + J(im.profile.card);
-    const mine = v6({ trainerName: 'MINE' }); mine.card = { made: true, look: null, front: 2, back: 0, partner: null };
+    const mine = cur({ trainerName: 'MINE' }); mine.card = { ...C.emptyCard(), made: true, front: 2, back: 0, cardBg: 1 };
     const nw = P.planImport(null, im.profile, 'new', deps()), rp = P.planImport(mine, im.profile, 'replace', deps()), mg = P.planImport(mine, im.profile, 'merge', deps());
     return nw.ok && rp.ok && mg.ok && canon(nw.profile.card) === canon(want) && canon(rp.profile.card) === canon(want) && rp.profile.trainerName === 'CARDY' && canon(mg.profile.card) === canon(mine.card) && mg.profile.trainerName === 'MINE' ? true : J([nw.ok, rp.ok, mg.ok, mg.profile && mg.profile.card]);
   });
-  await check('M10 an OLDER build (current version 5) opens a v6 document READ-ONLY and leaves it untouched; this build opens a v7 one read-only too', () => {
-    const doc = v6(); doc.card.made = true;
-    const old = { ...P.MIGRATIONS }; delete old[5];
-    const r = P.migrateProfile(clone(doc), old, 5);
-    const fut = { ...clone(doc), schemaVersion: 7, card: 'a v7 card' }, f = P.openProfileDocument(fut, { deps: deps() });
-    return r.ok && r.readOnly === true && canon(r.profile) === canon(doc) && f.ok && f.readOnly && f.profile.card === 'a v7 card' ? true : J([r, f.readOnly]);
+  await check('M10 an OLDER build (current version 5) opens a v6 document READ-ONLY and leaves it untouched; one of version 6 a v7 document; this build opens a v8 one read-only too', () => {
+    const d6 = P.MIGRATIONS[5](clone(FIX.v5)); d6.card.made = true;
+    const old5 = { ...P.MIGRATIONS }; delete old5[5]; delete old5[6];
+    const r = P.migrateProfile(clone(d6), old5, 5);
+    const doc = cur(); doc.card.made = true; doc.card.paint = 0x1104;
+    const old6 = { ...P.MIGRATIONS }; delete old6[6];
+    const r6 = P.migrateProfile(clone(doc), old6, 6);
+    const fut = { ...clone(doc), schemaVersion: 8, card: 'a v8 card' }, f = P.openProfileDocument(fut, { deps: deps() });
+    return r.ok && r.readOnly === true && canon(r.profile) === canon(d6) && r6.ok && r6.readOnly === true && canon(r6.profile) === canon(doc) && f.ok && f.readOnly && f.profile.card === 'a v8 card' ? true : J([r, r6, f.readOnly]);
   });
 
   await check('M11 "Keep my edits here" (withStoredRecord) carries the STORED card as it carries the record: the builder\'s copy of an old card cannot undo the one chosen meanwhile; nothing is shared', () => {
-    const mine = v6({ trainerName: 'MINE' }), stored = v6({ trainerName: 'OTHER' }); stored.card = { made: true, look: 'w000004', front: 2, back: 1, partner: 25, _unknown: { z: 1 } };
+    const mine = cur({ trainerName: 'MINE' }), stored = cur({ trainerName: 'OTHER' }); stored.card = { made: true, look: 'w000004', front: 2, back: 1, partner: 25, _unknown: { z: 1 } };
     const out = P.withStoredRecord(mine, stored);
     return out.trainerName === 'MINE' && canon(out.card) === canon(stored.card) && out.card !== stored.card && J(mine.card) === J(C.emptyCard()) ? true : J(out.card);
   });
 
+  /* ---------------------------------------------------------------------------------------------- M12..M16: profile schema 7 (6 -> 7) */
+  await check('M12 the 6 -> 7 migration is pure (its input is never written), adds paint / hair / cardBg / battleBg as null after the schema 6 keys, says 7, keeps every other value (the card\'s bag too, and the optional trophy, present or absent, as it was), and is a fixed point', () => {
+    const input = clone(FIX.v6), copy = clone(input), once = P.MIGRATIONS[6](input);
+    const back = clone(once); for (const k of V7NEW) delete back.card[k]; back.schemaVersion = 6;
+    const twice = P.MIGRATIONS[6]({ ...clone(once), schemaVersion: 6 });
+    const bagged = P.MIGRATIONS[6]({ ...clone(FIX.v6), card: { made: true, look: 'w000003', front: 1, back: 2, partner: 25, _unknown: { glow: 'x' } } });
+    const withT = P.MIGRATIONS[6]({ ...clone(FIX.v6), card: { ...V6EMPTY, made: true, trophy: 'tower_master' } }), junkT = P.MIGRATIONS[6]({ ...clone(FIX.v6), card: { ...V6EMPTY, trophy: 'Not-One' } });
+    if (J(withT.card) !== J({ ...V6EMPTY, made: true, trophy: 'tower_master', paint: null, hair: null, cardBg: null, battleBg: null }) || junkT.card.trophy !== 'Not-One' || junkT.card._unknown) return 'trophy ' + J([withT.card, junkT.card]);
+    return canon(input) === canon(copy) && once !== input && once.schemaVersion === 7 && J(once.card) === J(C.emptyCard()) && J(Object.keys(once.card)) === J(C.CARD_KEYS.filter((k) => !C.CARD_OPTIONAL_KEYS.includes(k))) && !('trophy' in once.card) && canon(back) === canon(FIX.v6) && canon(twice) === canon(once)
+      && J(bagged.card) === J({ ...C.emptyCard(), made: true, look: 'w000003', front: 1, back: 2, partner: 25, _unknown: { glow: 'x' } }) ? true : J([once.schemaVersion, once.card, bagged.card]);
+  });
+  await check('M13 a REAL v6 profile (fixtures profile-v6-current / profile-v6-tower) opens as a valid v7 one: migrated from 6, nothing repaired, its card with the five new keys null (its bag kept), every other value as it was; then a fixed point', () => {
+    for (const fx of [FIX.v6, FIX.v6tower]) {
+      const o = P.openProfileDocument(clone(fx), { deps: deps() });
+      if (!o.ok || o.migratedFrom !== 6 || o.readOnly || !o.changed || o.problems.length) return 'open ' + fx.id + ' ' + J({ ok: o.ok, mf: o.migratedFrom, p: o.problems });
+      if (P.checkProfile(o.profile).length) return 'check ' + J(P.checkProfile(o.profile));
+      const back = clone(o.profile); for (const k of V7NEW) delete back.card[k]; back.schemaVersion = 6;
+      if (canon(back) !== canon(fx) || !V7NEW.every((k) => o.profile.card[k] === null)) return 'values changed for ' + fx.id + ' ' + J(o.profile.card);
+      const again = P.openProfileDocument(clone(o.profile), { deps: deps() });
+      if (!again.ok || again.changed || again.migratedFrom !== null) return 'not a fixed point';
+    }
+    return true;
+  });
+  await check('M14 a v6 card that ALREADY carries a schema 7 key (it was not valid v6): a valid v7 value is kept; junk goes to the card\'s bag under a free name (v6<key>, v6<key>_2 when taken) and the key starts null; a card that is not an object is left to the repair; non-object input never throws', () => {
+    const a = P.MIGRATIONS[6]({ ...clone(FIX.v6), card: { ...V6EMPTY, paint: 0x1104, trophy: 'gold_cup' } });
+    const b = P.MIGRATIONS[6]({ ...clone(FIX.v6), card: { ...V6EMPTY, hair: 'red', cardBg: 999, _unknown: { v6hair: 'mine' } } });
+    const c = P.MIGRATIONS[6]({ ...clone(FIX.v6), card: 'junk' }), co = P.openProfileDocument({ ...clone(FIX.v6), card: 'junk' }, { deps: deps() });
+    const odd = [null, 5, 'x', []].map((v) => P.MIGRATIONS[6](v));
+    return a.card.paint === 0x1104 && a.card.trophy === 'gold_cup' && !a.card._unknown && b.card.hair === null && b.card.cardBg === null && J(b.card._unknown) === J({ v6hair: 'mine', v6hair_2: 'red', v6cardBg: 999 })
+      && C.cardIssues(b.card).length === 0 && c.card === 'junk' && c.schemaVersion === 7 && co.ok && J(co.profile.card) === J(C.emptyCard()) && J(odd) === J([null, 5, 'x', []]) ? true : J([a.card, b.card, c.card, co.ok, odd]);
+  });
+  await check('M15 every schema 7 key ROUND-TRIPS (createProfile -> normalise -> export -> import -> normalise, unchanged); JUNK in any of them is refused by the strict check, by createProfile and by a card patch, and the repair makes it null and says so', async () => {
+    const card = { made: true, look: 'w00002h', front: 71, back: 7, partner: 155, paint: 0x1110, hair: 0x11035, cardBg: 21, battleBg: 9, trophy: 'tower_7_streak' };
+    const p = P.createProfile({ trainerName: 'LOOKS', card }, deps());
+    const n = P.normalizeProfile(clone(p), { deps: deps() });
+    const im = await P.parseExport(P.serializeExport(P.buildExport(n.profile, { deps: deps() })), { deps: deps() });
+    const n2 = im.ok ? P.normalizeProfile(clone(im.profile), { deps: deps() }) : null;
+    if (!n.ok || n.problems.length || !im.ok || canon(im.profile.card) !== canon(card) || !n2.ok || n2.problems.length || canon(n2.profile.card) !== canon(card)) return 'round trip ' + J([n.problems, im.ok, im.profile && im.profile.card]);
+    for (const k of V7NEW) for (const bad of BAD[k]) {
+      const q = clone(p); q.card[k] = bad;
+      const is = P.checkProfile(q);
+      if (is.length !== 1 || is[0].path !== 'card.' + k) return 'check ' + k + '=' + J(bad) + ' ' + J(is);
+      let threw = false; try { P.createProfile({ trainerName: 'X', card: { [k]: bad } }, deps()); } catch (e) { threw = e.name === 'ProfileError'; }
+      if (!threw) return 'create ' + k + '=' + J(bad);
+      const pt = C.checkCardPatch({ [k]: bad }); if (pt.ok || pt.key !== k) return 'patch ' + k + '=' + J(bad);
+      const r = P.normalizeProfile(clone(q), { deps: deps() });
+      if (!r.ok || r.profile.card[k] !== null || !r.problems.some((x) => x.code === 'profile.card' && x.path === 'card.' + k) || r.profile.card.paint !== (k === 'paint' ? null : card.paint)) return 'repair ' + k + '=' + J(bad) + ' ' + J(r.profile && r.profile.card);
+    }
+    return true;
+  });
+  await check('M16 an EXPORT FILE written by a schema 6 build imports here as a v7 profile with the five new keys null (and its old card kept); a schema 7 card imports into a schema 6 one by replace / merge as the other fields do', async () => {
+    const v6p = P.MIGRATIONS[5](clone(FIX.v5)); v6p.card = { ...V6EMPTY, made: true, look: 'w000004', front: 3 };
+    const file = P.serializeExport(P.buildExport(v6p, { deps: deps() }));
+    const im = await P.parseExport(file, { deps: deps() });
+    const mine = cur({ trainerName: 'MINE' }); mine.card = { ...C.emptyCard(), made: true, cardBg: 2, trophy: 'x' };
+    const rp = im.ok ? P.planImport(mine, im.profile, 'replace', deps()) : null, mg = im.ok ? P.planImport(mine, im.profile, 'merge', deps()) : null;
+    return im.ok && im.profile.schemaVersion === 7 && J(im.profile.card) === J({ ...C.emptyCard(), made: true, look: 'w000004', front: 3 }) && rp.ok && J(rp.profile.card) === J(im.profile.card) && mg.ok && J(mg.profile.card) === J(mine.card) ? true : J([im.ok, im.profile && im.profile.schemaVersion, im.profile && im.profile.card, rp && rp.ok, mg && mg.ok]);
+  });
+
   /* ---------------------------------------------------------------------------------------------- E: the editor's reducer */
   await check('E1 { type: card, patch } changes only the keys given, is one undo step labelled "change trainer card", and undo / redo restore the card', () => {
-    let s = E.initialState(v6());
+    let s = E.initialState(cur());
     s = E.reduce(s, { type: 'card', patch: { front: 5, made: true } }, {});
     if (s.error || s.profile.card.front !== 5 || s.profile.card.made !== true || s.profile.card.back !== null || s.undo.length !== 1 || s.undo[0].label !== 'change trainer card' || !E.isDirty(s)) return 'apply ' + J([s.error, s.profile.card, s.undo.length]);
     const u = E.reduce(s, { type: 'undo' }, {}), r = E.reduce(u, { type: 'redo' }, {});
     return J(u.profile.card) === J(C.emptyCard()) && r.profile.card.front === 5 && P.checkProfile(r.profile).length === 0 && P.checkProfile(u.profile).length === 0 ? true : J([u.profile.card, r.profile.card]);
   });
   await check('E2 a bad patch is REFUSED (the profile is the same object; card.value / card.key / card.shape) and a patch that changes nothing is no edit', () => {
-    const s = E.initialState(v6());
+    const s = E.initialState(cur());
     const a = E.reduce(s, { type: 'card', patch: { front: 999 } }, {}), b = E.reduce(s, { type: 'card', patch: { glow: 1 } }, {}), c = E.reduce(s, { type: 'card', patch: 'x' }, {}), d = E.reduce(s, { type: 'card', patch: { made: false } }, {});
     return a.profile === s.profile && a.error.code === 'card.value' && a.error.key === 'front' && b.profile === s.profile && b.error.code === 'card.key' && c.profile === s.profile && c.error.code === 'card.shape' && d.profile === s.profile && d.undo.length === 0 && !d.error ? true : J([a.error, b.error, c.error, d.undo.length]);
   });
   await check('E3 the card\'s unknown keys (a newer build\'s) are kept through a card edit; a read-only profile refuses it', () => {
-    const p = v6(); p.card = { ...C.emptyCard(), _unknown: { glow: 'x' } };
+    const p = cur(); p.card = { ...C.emptyCard(), _unknown: { glow: 'x' } };
     const s = E.reduce(E.initialState(p), { type: 'card', patch: { partner: 25 } }, {});
-    const ro = E.initialState(v6(), { readOnly: true }), r = E.reduce(ro, { type: 'card', patch: { partner: 25 } }, {});
+    const ro = E.initialState(cur(), { readOnly: true }), r = E.reduce(ro, { type: 'card', patch: { partner: 25 } }, {});
     return J(s.profile.card._unknown) === J({ glow: 'x' }) && s.profile.card.partner === 25 && r.profile === ro.profile && r.error && r.error.code === 'profile.readonly' ? true : J([s.profile.card, r.error]);
   });
 
@@ -235,10 +311,10 @@ async function suite(X) {
     const M = await memStore();
     try {
       const a = await M.store.createProfile({ trainerName: 'ASH', avatar: { kind: 'preset', id: 7 }, card: { made: true, front: 3 } });
-      await M.put({ ...v6({ id: 'p_newer', trainerName: 'NEWER' }), schemaVersion: 7, avatar: { kind: 'hat', id: 3 }, card: 'y' });
+      await M.put({ ...cur({ id: 'p_newer', trainerName: 'NEWER' }), schemaVersion: P.SCHEMA_VERSION + 1, avatar: { kind: 'hat', id: 3 }, card: 'y' });
       const d = await H.readHubData(M.store, PACK);
       const A = d.profiles.find((p) => p.id === a.id), N = d.profiles.find((p) => p.id === 'p_newer');
-      return A && N && J(A.avatar) === J({ kind: 'preset', id: 7 }) && J(A.card) === J({ made: true, look: null, front: 3, back: null, partner: null }) && N.readOnly && J(N.avatar) === J({ kind: 'preset', id: 0 }) && J(N.card) === J(C.emptyCard()) ? true : J(d.profiles.map((p) => [p.id, p.avatar, p.card]));
+      return A && N && J(A.avatar) === J({ kind: 'preset', id: 7 }) && J(A.card) === J({ ...C.emptyCard(), made: true, front: 3 }) && N.readOnly && J(N.avatar) === J({ kind: 'preset', id: 0 }) && J(N.card) === J(C.emptyCard()) ? true : J(d.profiles.map((p) => [p.id, p.avatar, p.card]));
     } finally { await M.done(); }
   });
 
@@ -248,7 +324,7 @@ async function suite(X) {
     try {
       const r = await T.createTrainer(M.store, { name: 'ASH', avatar: { kind: 'preset', id: 51 }, card: { look: 'w000001', made: true } });
       const raw = r.ok ? await M.raw(r.id) : null;
-      return r.ok && r.notSaved === false && (await M.store.getActiveId()) === r.id && raw && raw.trainerName === 'ASH' && J(raw.avatar) === J({ kind: 'preset', id: 51 }) && J(raw.card) === J({ made: true, look: 'w000001', front: null, back: null, partner: null }) && raw.rev === 1 && P.checkProfile(raw).length === 0 && r.profile.id === r.id ? true : J(r);
+      return r.ok && r.notSaved === false && (await M.store.getActiveId()) === r.id && raw && raw.trainerName === 'ASH' && J(raw.avatar) === J({ kind: 'preset', id: 51 }) && J(raw.card) === J({ ...C.emptyCard(), made: true, look: 'w000001' }) && raw.rev === 1 && P.checkProfile(raw).length === 0 && r.profile.id === r.id ? true : J(r);
     } finally { await M.done(); }
   });
   await check('S2 createTrainer refuses a bad name / portrait / card with codes name / avatar / card, and writes nothing', async () => {
@@ -268,12 +344,12 @@ async function suite(X) {
   await check('S4 updateTrainer: a card PATCH changes only its keys (the other choices on the card stay); name and portrait change; teams, box, stats, tower and identity are exactly as they were; one write (rev + 1), the old revision in history', async () => {
     const M = await memStore();
     try {
-      await M.put(v6({ rev: 3, card: { made: false, look: 'w000005', front: null, back: 1, partner: 9 } }));
+      await M.put(cur({ rev: 3, card: { ...C.emptyCard(), look: 'w000005', back: 1, partner: 9, cardBg: 5 } }));
       const id = FIX.v5.id, before = await M.raw(id);
       const r = await T.updateTrainer(M.store, id, { name: 'RED', avatar: { kind: 'preset', id: 9 }, card: { made: true, front: 4 } });
       const after = await M.raw(id), h = await M.store.listHistory(id);
       const same = ['teams', 'box', 'stats', 'tower', 'identity', 'settings', '_unknown', 'createdAt', 'romSha256'].every((k) => canon(after[k]) === canon(before[k]));
-      return r.ok && r.changed && same && after.rev === 4 && after.trainerName === 'RED' && J(after.avatar) === J({ kind: 'preset', id: 9 }) && J(after.card) === J({ made: true, look: 'w000005', front: 4, back: 1, partner: 9 }) && h.length === 1 && h[0].reason === 'trainer' && canon(r.profile) === canon(after) ? true : J([r.code, same, after.rev, h]);
+      return r.ok && r.changed && same && after.rev === 4 && after.trainerName === 'RED' && J(after.avatar) === J({ kind: 'preset', id: 9 }) && J(after.card) === J({ ...C.emptyCard(), made: true, look: 'w000005', front: 4, back: 1, partner: 9, cardBg: 5 }) && h.length === 1 && h[0].reason === 'trainer' && canon(r.profile) === canon(after) ? true : J([r.code, same, after.rev, h]);
     } finally { await M.done(); }
   });
   await check('S5 updateTrainer with nothing different writes NOTHING (changed: false, the revision does not move); a bad patch is refused before anything is read', async () => {
@@ -289,7 +365,7 @@ async function suite(X) {
   await check('S6 the card\'s and the portrait\'s unknown keys (a newer build\'s) survive an update', async () => {
     const M = await memStore();
     try {
-      const p = v6(); p.card = { ...C.emptyCard(), _unknown: { glow: 'x' } }; p.avatar = { kind: 'preset', id: 1, _unknown: { hat: 2 } };
+      const p = cur(); p.card = { ...C.emptyCard(), _unknown: { glow: 'x' } }; p.avatar = { kind: 'preset', id: 1, _unknown: { hat: 2 } };
       await M.put(p);
       const r = await T.updateTrainer(M.store, p.id, { card: { made: true }, avatar: { kind: 'preset', id: 2 } }), raw = await M.raw(p.id);
       return r.ok && J(raw.card._unknown) === J({ glow: 'x' }) && raw.card.made === true && J(raw.avatar) === J({ kind: 'preset', id: 2, _unknown: { hat: 2 } }) ? true : J([r, raw.card, raw.avatar]);
@@ -319,19 +395,19 @@ async function suite(X) {
   await check('S9 a profile saved by a NEWER build is refused (read-only) and no write is even attempted; it is listed (readOnly: true) and may be made active', async () => {
     const M = await memStore();
     try {
-      const fut = { ...v6({ id: 'p_fut' }), schemaVersion: P.SCHEMA_VERSION + 1, card: { made: true, sparkle: 1 } }; await M.put(fut);
+      const fut = { ...cur({ id: 'p_fut' }), schemaVersion: P.SCHEMA_VERSION + 1, card: { made: true, sparkle: 1 } }; await M.put(fut);
       let saves = 0;
       const spy = { get status() { return M.store.status; }, loadProfile: (id) => M.store.loadProfile(id), saveProfile: (p, o) => { saves++; return M.store.saveProfile(p, o); } };
       const r = await T.updateTrainer(spy, 'p_fut', { card: { made: true }, name: 'X' }), raw = await M.raw('p_fut');
       const list = await T.listTrainers(M.store), act = await T.setActiveTrainer(M.store, 'p_fut');
       const row = list.find((x) => x.id === 'p_fut');
-      return !r.ok && r.code === 'read-only' && saves === 0 && canon(raw) === canon(fut) && row && row.readOnly === true && J(row.card) === J({ made: true, look: null, front: null, back: null, partner: null }) && act.ok && (await M.store.getActiveId()) === 'p_fut' ? true : J([r, row, act]);
+      return !r.ok && r.code === 'read-only' && saves === 0 && canon(raw) === canon(fut) && row && row.readOnly === true && J(row.card) === J({ ...C.emptyCard(), made: true }) && act.ok && (await M.store.getActiveId()) === 'p_fut' ? true : J([r, row, act]);
     } finally { await M.done(); }
   });
   await check('S10 not-found and unreadable: no such id -> not-found (update and switch); a stored document that cannot be read -> unreadable (update and switch); neither is listed', async () => {
     const M = await memStore();
     try {
-      await M.put({ id: 'p_junk', schemaVersion: 'banana' }); await M.put({ ...v6({ id: 'p_badapp' }), app: 'other' });
+      await M.put({ id: 'p_junk', schemaVersion: 'banana' }); await M.put({ ...cur({ id: 'p_badapp' }), app: 'other' });
       const a = await T.updateTrainer(M.store, 'p_none', { name: 'X' }), b = await T.setActiveTrainer(M.store, 'p_none'), c = await T.updateTrainer(M.store, 'p_junk', { name: 'X' }), d = await T.setActiveTrainer(M.store, 'p_junk'), e = await T.updateTrainer(M.store, 'p_badapp', { name: 'X' }), f = await T.updateTrainer(M.store, '', { name: 'X' });
       const list = await T.listTrainers(M.store);
       return a.code === 'not-found' && b.code === 'not-found' && c.code === 'unreadable' && d.code === 'unreadable' && e.code === 'unreadable' && f.code === 'not-found' && list.length === 0 && (await M.store.getActiveId()) === null ? true : J([a.code, b.code, c.code, d.code, e.code, f.code, list]);
@@ -356,7 +432,7 @@ async function suite(X) {
       const r = await T.updateTrainer(M.store, FIX.v5.id, { card: { made: true, look: 'w000002' } });
       const raw = await M.raw(FIX.v5.id), h = (await M.inner.transact(['profileHistory'], 'readonly', (tx) => tx.list('profileHistory'))).sort((x, y) => x.rev - y.rev);
       const kept = ['teams', 'box', 'stats', 'tower', 'identity', 'trainerName', 'avatar'].every((k) => canon(raw[k]) === canon(FIX.v5[k]));
-      return r.ok && raw.schemaVersion === 6 && raw.card.made === true && raw.card.look === 'w000002' && kept && h.length === 2 && h[0].reason === 'migration' && h[0].doc.schemaVersion === 5 && canon(h[0].doc) === canon(FIX.v5) && h[1].reason === 'trainer' ? true : J([r.code, raw.schemaVersion, kept, h.map((x) => [x.reason, x.doc.schemaVersion])]);
+      return r.ok && raw.schemaVersion === P.SCHEMA_VERSION && raw.card.made === true && raw.card.look === 'w000002' && kept && h.length === 2 && h[0].reason === 'migration' && h[0].doc.schemaVersion === 5 && canon(h[0].doc) === canon(FIX.v5) && h[1].reason === 'trainer' ? true : J([r.code, raw.schemaVersion, kept, h.map((x) => [x.reason, x.doc.schemaVersion])]);
     } finally { await M.done(); }
   });
   await check('S13 listTrainers: every readable trainer with { id, name, avatar, card, readOnly, active }; setActiveTrainer switches; listTrainers of a broken store is [] (never throws)', async () => {
@@ -386,7 +462,7 @@ async function suite(X) {
       failNext = 1;
       const a = await T.updateTrainer(M.store, FIX.v5.id, { card: { made: true } }), raw1 = await M.raw(FIX.v5.id);
       const b = await T.updateTrainer(M.store, FIX.v5.id, { card: { made: true } }), raw2 = await M.raw(FIX.v5.id), h = await M.store.listHistory(FIX.v5.id);
-      return !a.ok && a.code === 'not-saved' && raw1.schemaVersion === 5 && canon(raw1) === canon(FIX.v5) && b.ok && raw2.schemaVersion === 6 && raw2.card.made === true && J(h.map((x) => x.reason).sort()) === J(['migration', 'trainer']) ? true : J([a.code, raw1.schemaVersion, b.code, raw2.schemaVersion, h]);
+      return !a.ok && a.code === 'not-saved' && raw1.schemaVersion === 5 && canon(raw1) === canon(FIX.v5) && b.ok && raw2.schemaVersion === P.SCHEMA_VERSION && raw2.card.made === true && J(h.map((x) => x.reason).sort()) === J(['migration', 'trainer']) ? true : J([a.code, raw1.schemaVersion, b.code, raw2.schemaVersion, h]);
     } finally { await M.done(); }
   });
   await check('S15 the store\'s createActiveProfile writes the profile and the active pointer in ONE transaction: a database that refuses writes gets neither', async () => {
@@ -416,12 +492,27 @@ const MUTANTS = [
   ['card-patch-any-key', 'trainer_card.js', "if (!CARD_KEYS.includes(k)) return { ok: false, key: k, message: 'unknown card key ' + k };", '', ['C6', 'E2', 'S2'], ['trainer_card.js', "default: return 'unknown card key ' + key;", 'default: return null;']],
   ['card-patch-any-value', 'trainer_card.js', "    if (why) return { ok: false, key: k, message: why };\n    out[k] = patch[k];", '    out[k] = patch[k];', ['C3', 'E2', 'S2']],
   ['cardOf-trusts-junk', 'trainer_card.js', 'return repairCard(c).card;', 'return c;', ['C7']],
+  ['card-v7-keys-unchecked', 'trainer_card.js', "case 'paint': case 'hair': case 'cardBg': case 'battleBg': return intOrNull(key, v);", "case 'paint': case 'hair': case 'cardBg': case 'battleBg': return null;", ['C3', 'M6', 'M15']],
+  ['card-bg-past-255', 'trainer_card.js', 'cardBg: 255, battleBg: 255 });', 'cardBg: 1000, battleBg: 1000 });', ['C3']],
+  ['card-trophy-any-string', 'trainer_card.js', "(typeof v === 'string' && CARD_TROPHY_RE.test(v))", "(typeof v === 'string')", ['C3', 'M15']],
+  ['card-no-trophy-key', 'trainer_card.js', "'partner', 'trophy', 'paint', 'hair', 'cardBg', 'battleBg']);", "'partner', 'paint', 'hair', 'cardBg', 'battleBg']);", ['C1', 'C2']],
+  ['v6-trophy-required', 'profile.js', "if (!CARD_OPTIONAL_KEYS.includes(k)) out.push('card.' + k + ' is missing');", "out.push('card.' + k + ' is missing');", ['M3']],
+  ['migration7-adds-an-absent-trophy', 'profile.js', 'for (const k of CARD_KEYS) if (hasOwn.call(o.card, k)) setOwn(ordered, k, o.card[k]);', 'for (const k of CARD_KEYS) setOwn(ordered, k, o.card[k]);', ['M12']],
   // profile.js
-  ['schema-still-5', 'profile.js', 'export const SCHEMA_VERSION = 6;', 'export const SCHEMA_VERSION = 5;', ['M1']],
-  ['no-migration-5', 'profile.js', ', 5: migrate5to6 });', ' });', ['M1', 'M4']],
-  ['migration-no-card', 'profile.js', '  } else o.card = emptyCard();\n  return o;\n}', '  }\n  return o;\n}', ['M2', 'M4']],
-  ['migration-overwrites-good-card', 'profile.js', '    if (cardIssues(o.card).length) {\n      let key', '    {\n      let key', ['M3']],
-  ['migration-loses-junk-card', 'profile.js', 'bagSet(o, key, o.card); o.card = emptyCard();', 'o.card = emptyCard();', ['M3']],
+  ['schema-still-6', 'profile.js', 'export const SCHEMA_VERSION = 7;', 'export const SCHEMA_VERSION = 6;', ['M1']],
+  ['no-migration-5', 'profile.js', ', 5: migrate5to6, 6: migrate6to7 });', ', 6: migrate6to7 });', ['M1', 'M4']],
+  ['migration-no-card', 'profile.js', '  } else o.card = emptyCardV6();\n  return o;\n}', '  }\n  return o;\n}', ['M2', 'M4']],
+  ['migration-overwrites-good-card', 'profile.js', '    if (cardIssuesV6(o.card).length) {\n      let key', '    {\n      let key', ['M3']],
+  ['migration-loses-junk-card', 'profile.js', 'bagSet(o, key, o.card); o.card = emptyCardV6();', 'o.card = emptyCardV6();', ['M3']],
+  // profile.js: 6 -> 7
+  ['no-migration-6', 'profile.js', ', 6: migrate6to7 });', ' });', ['M1', 'M13']],
+  ['migration7-no-new-keys', 'profile.js', '      } else if (!hasOwn.call(o.card, k)) setOwn(o.card, k, null);\n', '      }\n', ['M12', 'M13']],
+  ['migration7-says-6', 'profile.js', '  o.schemaVersion = 7;\n  if (isObj(o.card)) {', '  o.schemaVersion = 6;\n  if (isObj(o.card)) {', ['M12', 'M13']],
+  ['migration7-writes-its-input', 'profile.js', 'function migrate6to7(d) {\n  const o = clone(d);', 'function migrate6to7(d) {\n  const o = d;', ['M12']],
+  ['migration7-loses-junk', 'profile.js', '        bagSet(o.card, key, o.card[k]);\n', '', ['M14']],
+  ['migration7-keeps-junk-in-place', 'profile.js', '      if (hasOwn.call(o.card, k) && cardFieldIssue(k, o.card[k]) !== null) {', '      if (false) {', ['M14']],
+  ['migration7-bag-name-taken', 'profile.js', "for (let i = 2; (isObj(o.card._unknown) && hasOwn.call(o.card._unknown, key)) || hasOwn.call(o.card, key); i++) key = 'v6' + k + '_' + i;", "for (let i = 2; hasOwn.call(o.card, key); i++) key = 'v6' + k + '_' + i;", ['M14']],
+  ['migration7-drops-the-bag', 'profile.js', '    for (const k of Object.keys(o.card)) if (!CARD_KEYS.includes(k)) setOwn(ordered, k, o.card[k]);\n', '', ['M12', 'M13']],
   ['migration-card-key-ignores-the-bag', 'profile.js', "(isObj(o._unknown) && hasOwn.call(o._unknown, key)) || hasOwn.call(o, key); i++) key = 'v5Card_' + i;", "hasOwn.call(o, key); i++) key = 'v5Card_' + i;", ['M3']],
   ['migration-writes-its-input', 'profile.js', 'function migrate5to6(d) {\n  const o = clone(d);', 'function migrate5to6(d) {\n  const o = d;', ['M2']],
   ['migration-says-5', 'profile.js', '  o.schemaVersion = 6;\n  if (hasOwn.call(o, \'card\')) {', '  o.schemaVersion = 5;\n  if (hasOwn.call(o, \'card\')) {', ['M2', 'M4']],
@@ -490,6 +581,7 @@ async function runMutants() {
 
 /* ------------------------------------------------------------------------------------------------ B: real IndexedDB in a real Chrome */
 async function browserSuite() {
+  const { C, P } = await loadStack(SRC);          // what the page must agree with: the current schema and its empty card
   const net = await import('node:net'), { spawn } = await import('node:child_process'), { withBrowser } = await import('./headless_cdp.mjs');
   const PORT = Number(process.env.ARENA_PORT || 8141), CDP = Number(process.env.ARENA_CDP || 9341), BASE = 'http://localhost:' + PORT;
   const listening = (p) => new Promise((res) => { const s = net.connect(p, '127.0.0.1'); s.once('connect', () => { s.destroy(); res(true); }); s.once('error', () => res(false)); });
@@ -506,11 +598,11 @@ async function browserSuite() {
       // B1
       const b1 = await run('const store = await S.openStore({ dbName: ' + J(DBN) + ', channel: false }); await store.adapter.transact(["profiles"], "readwrite", (tx) => tx.put("profiles", ' + J(V5) + ')); const r1 = await store.loadProfile(' + J(V5.id) + '); const r2 = await store.loadProfile(' + J(V5.id) + '); const st = store.status; await store.close(); ' + readBack(DBN, V5.id) + ' return { mode: st.mode, notSaved: st.notSaved, r1: { ok: r1.ok, mf: r1.migratedFrom, rev: r1.profile && r1.profile.rev }, r2: { ok: r2.ok, mf: r2.migratedFrom, rev: r2.profile && r2.profile.rev }, raw, hist };');
       const h1 = b1.hist.filter((h) => h.id === V5.id);
-      results.push({ name: 'B1 REAL IndexedDB: a stored v5 profile is upgraded to 6 ONCE (the v5 document to history as "migration"), with the empty card; its teams, box, record, Tower record, name and portrait are kept', ok: b1.mode === 'indexeddb' && !b1.notSaved && b1.r1.ok && b1.r1.mf === 5 && b1.r1.rev === V5.rev + 1 && b1.r2.ok && b1.r2.mf === null && b1.r2.rev === V5.rev + 1 && b1.raw.schemaVersion === 6 && J(b1.raw.card) === J({ made: false, look: null, front: null, back: null, partner: null }) && h1.length === 1 && h1[0].reason === 'migration' && canon(h1[0].doc) === canon(V5) && keptOf(b1.raw).length === 0, detail: J({ mode: b1.mode, ns: b1.notSaved, r1: b1.r1, r2: b1.r2, sv: b1.raw && b1.raw.schemaVersion, hist: h1.map((h) => [h.rev, h.reason, h.doc.schemaVersion]), changed: b1.raw ? keptOf(b1.raw) : null }) });
+      results.push({ name: 'B1 REAL IndexedDB: a stored v5 profile is upgraded to the current schema (7) ONCE (the v5 document to history as "migration"), with the empty card; its teams, box, record, Tower record, name and portrait are kept', ok: b1.mode === 'indexeddb' && !b1.notSaved && b1.r1.ok && b1.r1.mf === 5 && b1.r1.rev === V5.rev + 1 && b1.r2.ok && b1.r2.mf === null && b1.r2.rev === V5.rev + 1 && b1.raw.schemaVersion === P.SCHEMA_VERSION && J(b1.raw.card) === J(C.emptyCard()) && h1.length === 1 && h1[0].reason === 'migration' && canon(h1[0].doc) === canon(V5) && keptOf(b1.raw).length === 0, detail: J({ mode: b1.mode, ns: b1.notSaved, r1: b1.r1, r2: b1.r2, sv: b1.raw && b1.raw.schemaVersion, hist: h1.map((h) => [h.rev, h.reason, h.doc.schemaVersion]), changed: b1.raw ? keptOf(b1.raw) : null }) });
       // B2: a reload, then the same database again
       await page.navigate(BASE + '/pokemonarena/js/trainer_card.js');
       const b2 = await run('const store = await S.openStore({ dbName: ' + J(DBN) + ', channel: false }); const r = await store.loadProfile(' + J(V5.id) + '); await store.close(); ' + readBack(DBN, V5.id) + ' return { mf: r.migratedFrom, rev: r.profile.rev, raw, hist };');
-      results.push({ name: 'B2 after a RELOAD the v6 profile is read as it is: not migrated again, the revision does not move, one history entry', ok: b2.mf === null && b2.rev === V5.rev + 1 && b2.raw.rev === V5.rev + 1 && b2.hist.filter((h) => h.id === V5.id).length === 1, detail: J({ mf: b2.mf, rev: b2.rev, hist: b2.hist.length }) });
+      results.push({ name: 'B2 after a RELOAD the upgraded profile is read as it is: not migrated again, the revision does not move, one history entry', ok: b2.mf === null && b2.rev === V5.rev + 1 && b2.raw.rev === V5.rev + 1 && b2.hist.filter((h) => h.id === V5.id).length === 1, detail: J({ mf: b2.mf, rev: b2.rev, hist: b2.hist.length }) });
       // B3: the trainer app's save API on real IndexedDB
       const b3 = await run('const store = await S.openStore({ dbName: ' + J(DBN) + ', channel: false }); const u = await TS.updateTrainer(store, ' + J(V5.id) + ', { card: { made: true, front: 4, look: "w000002" } }); const c = await TS.createTrainer(store, { name: "NEWBIE", card: { made: true } }); const act = await store.getActiveId(); const list = await TS.listTrainers(store); await store.close(); ' + readBack(DBN, V5.id) + ' await new Promise((r) => { const q = indexedDB.deleteDatabase(' + J(DBN) + '); q.onsuccess = q.onerror = q.onblocked = () => r(); }); return { u: { ok: u.ok, code: u.code }, c: { ok: c.ok, id: c.id, code: c.code }, act, list, raw, hist };');
       results.push({ name: 'B3 REAL IndexedDB: trainer_store.js writes the card of the upgraded profile (history: migration, trainer) without touching its teams or record, and createTrainer makes a new trainer the active one', ok: b3.u.ok && b3.c.ok && b3.act === b3.c.id && b3.raw.card.made === true && b3.raw.card.front === 4 && keptOf(b3.raw).length === 0 && J(b3.hist.filter((h) => h.id === V5.id).map((h) => h.reason)) === J(['migration', 'trainer']) && b3.list.length === 2 && b3.list.some((x) => x.id === b3.c.id && x.active && x.name === 'NEWBIE'), detail: J({ u: b3.u, c: b3.c, act: b3.act, card: b3.raw && b3.raw.card, hist: b3.hist && b3.hist.map((h) => h.reason), list: b3.list }) });
@@ -520,13 +612,13 @@ async function browserSuite() {
       await page.navigate(BASE + '/pokemonarena/');
       const probe = '(async () => { const S = await import("/pokemonarena/js/store.js"); ' + readBack('pokemonarena', 'p_hubv5') + ' return { sv: raw && raw.schemaVersion, rev: raw && raw.rev, raw, hist: hist.filter((h) => h.id === "p_hubv5").map((h) => ({ reason: h.reason, sv: h.doc.schemaVersion, doc: h.doc })) }; })()';
       let hub = null;
-      for (let i = 0; i < 120; i++) { try { hub = await page.eval(probe); } catch (_e) { hub = null; } if (hub && hub.sv === 6) break; await new Promise((r) => setTimeout(r, 500)); }
-      results.push({ name: 'B4 the REAL HUB PAGE upgrades a v5 profile stored in the real "pokemonarena" database to 6 when it reads it (the v5 document to history as "migration"), keeping its teams and record', ok: !!hub && hub.sv === 6 && hub.rev === HV5.rev + 1 && hub.hist.length === 1 && hub.hist[0].reason === 'migration' && hub.hist[0].sv === 5 && canon(hub.hist[0].doc) === canon(HV5) && canon(hub.raw.teams) === canon(HV5.teams) && canon(hub.raw.stats) === canon(HV5.stats) && canon(hub.raw.box) === canon(HV5.box), detail: J(hub && { sv: hub.sv, rev: hub.rev, hist: hub.hist.map((h) => [h.reason, h.sv]) }) });
+      for (let i = 0; i < 120; i++) { try { hub = await page.eval(probe); } catch (_e) { hub = null; } if (hub && hub.sv === P.SCHEMA_VERSION) break; await new Promise((r) => setTimeout(r, 500)); }
+      results.push({ name: 'B4 the REAL HUB PAGE upgrades a v5 profile stored in the real "pokemonarena" database to the current schema (7) when it reads it (the v5 document to history as "migration"), keeping its teams and record', ok: !!hub && hub.sv === P.SCHEMA_VERSION && hub.rev === HV5.rev + 1 && hub.hist.length === 1 && hub.hist[0].reason === 'migration' && hub.hist[0].sv === 5 && canon(hub.hist[0].doc) === canon(HV5) && canon(hub.raw.teams) === canon(HV5.teams) && canon(hub.raw.stats) === canon(HV5.stats) && canon(hub.raw.box) === canon(HV5.box), detail: J(hub && { sv: hub.sv, rev: hub.rev, hist: hub.hist.map((h) => [h.reason, h.sv]) }) });
       await page.navigate(BASE + '/pokemonarena/');
       await new Promise((r) => setTimeout(r, 6000));          // the hub reads its data again after the ROM loads
       const again = await page.eval(probe);
       const title = await page.eval('document.title');
-      results.push({ name: 'B5 a RELOAD of the hub reads the upgraded profile without migrating it again (same revision, still one history entry)', ok: again.sv === 6 && again.rev === HV5.rev + 1 && again.hist.length === 1, detail: J({ sv: again.sv, rev: again.rev, hist: again.hist.length, title }) });
+      results.push({ name: 'B5 a RELOAD of the hub reads the upgraded profile without migrating it again (same revision, still one history entry)', ok: again.sv === P.SCHEMA_VERSION && again.rev === HV5.rev + 1 && again.hist.length === 1, detail: J({ sv: again.sv, rev: again.rev, hist: again.hist.length, title }) });
     });
   } catch (e) {
     results.push({ name: 'B9 the browser part ran to the end', ok: false, detail: String(e && e.stack ? e.stack : e).slice(0, 400) });

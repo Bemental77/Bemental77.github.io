@@ -160,10 +160,10 @@ async function suite(M) {
       add('data/a-profile-whose-upgrade-cannot-be-written-is-still-listed-with-its-teams-and-its-record', p3 && p3.teams.length === v3.teams.length && p3.record.battles === 5 && p3.record.resettable === true && /BATTLES 5/.test(txt(p3.record.pages[0])) && dd.state === 'ready' ? true : J(dd.profiles.map((p) => p.id)) + ' ' + dd.state);
       failing = false;
       const dd2 = await HD.readHubData(full, pack, { tzMinutes: 0 });
-      add('data/...and-once-writes-work-again-it-is-upgraded-on-the-next-read', dd2.profiles.some((p) => p.id === v3.id && p.record.battles === 5) && (await inner.transact(['profiles'], 'readonly', (tx) => tx.get('profiles', v3.id))).schemaVersion === 6 ? true : 'not upgraded'); }
+      add('data/...and-once-writes-work-again-it-is-upgraded-on-the-next-read', dd2.profiles.some((p) => p.id === v3.id && p.record.battles === 5) && (await inner.transact(['profiles'], 'readonly', (tx) => tx.get('profiles', v3.id))).schemaVersion === 7 ? true : 'not upgraded'); }
     const futP = d.profiles.find((p) => p.id === fut.id);
     add('data/a-profile-of-a-newer-build-gets-the-read-only-notice-and-no-reset', !futP || (futP.record && futP.record.resettable === false && /newer version/.test(txt(futP.record.pages[0]))) ? true : J(futP));
-    function readFut() { const f = clone(FIXREC); f.id = 'p_future'; f.schemaVersion = 7; f.stats = { surprise: 1 }; return f; }        // one past the CURRENT schema (6 since the trainer card; 5 was the Tower)
+    function readFut() { const f = clone(FIXREC); f.id = 'p_future'; f.schemaVersion = 8; f.stats = { surprise: 1 }; return f; }        // one past the CURRENT schema (7 since the card's looks; 6 was the trainer card, 5 the Tower)
   });
 
   // ---------------------------------------------------------------------------------------------------------------------------- C. the model

@@ -69,6 +69,11 @@ async function runNode(jsDir, verbose) {
   const CH = TC.choicesOf(romBytes, pack);
   const tscreen = TS.createScreen(ui, screen.helpers);
   const W = TH.WORDS;
+  // (schema 7) the decoded world and its look colours; the first look of each kind the ROM gives: one in a shared NPC palette with hair, one with a hat, one with no hair the ROM lets us colour
+  const [CWm, LPm] = await Promise.all(['center_world.js', 'look_paint.js'].map(mod));
+  const worldOf = () => CWm.centerWorld(romBytes).world, lookPaintOf = () => LPm.lookPaint(worldOf());
+  const npcLook = (want) => CH.looks.find((g) => (CH.paints[g] || []).length === 4 && (want === null ? !CH.hairs[g] : CH.hairs[g] === want));
+  const LOOK_NPC = npcLook('HAIR'), LOOK_HAT = npcLook('HAT'), LOOK_BALD = npcLook(null);
 
   /* ---------------------------------------------------------------------------------------------- helpers */
   const prof = (id, name, o = {}) => ({ id, name, readOnly: !!o.readOnly, teams: [], record: o.record || null, avatar: o.avatar || { kind: 'preset', id: 0 }, card: o.card || { made: false, look: null, front: null, back: null, partner: null } });
@@ -398,14 +403,14 @@ async function runNode(jsDir, verbose) {
     const fx = m.hub.press('a');
     return v.trainer.empty === true && J(v.trainer.chips.map((c) => c.id)) === J(['new', 'back']) && v.trainer.focus === 'new' && J(v.msg) === J(W.none.slice()) && m.hub.path() === 'trainer-new' && J(m.hub.trail()) === J(['trainer', 'trainer-new']) && fx.length ? true : J([v.trainer, v.msg, m.hub.path()]);
   });
-  await check('E2 one trainer: the card shows it; the d-pad walks NAME, the four pictures and the chips (no SWITCH with one trainer)', () => {
+  await check('E2 one trainer: the card shows it; the d-pad walks NAME, the four pictures and the chips (STYLE, no SWITCH with one trainer)', () => {
     const m = mk({ state: 'ready', activeId: 'p1', profiles: [prof('p1', 'RED', { card: made, avatar: { kind: 'preset', id: 4 }, record: { battles: 12, resettable: true, pages: [{}] } })] });
     m.app.setTrainers({ activeId: 'p1', list: [{ id: 'p1', name: 'RED', avatar: { kind: 'preset', id: 4 }, card: made }] });
     m.hub.goto('trainer');
     const v = m.hub.view().trainer, seen = [v.focus];
     for (const a of ['down', 'right', 'right', 'right', 'down', 'right', 'right', 'up', 'up']) { m.hub.press(a); seen.push(m.st().card.focus); }
-    return v.card.name === 'RED' && v.card.head === 4 && v.card.front === 3 && v.card.partner === 6 && v.card.rec === 'BATTLES 12' && J(v.chips.map((c) => c.id)) === J(['new', 'back'])
-      && J(seen) === J(['name', 'portrait', 'figure', 'partner', 'look', 'new', 'back', 'new', 'portrait', 'name']) ? true : J([v.card, seen]);
+    return v.card.name === 'RED' && v.card.head === 4 && v.card.front === 3 && v.card.partner === 6 && v.card.rec === 'BATTLES 12' && J(v.chips.map((c) => c.id)) === J(['style', 'new', 'back'])
+      && J(seen) === J(['name', 'portrait', 'figure', 'partner', 'look', 'style', 'new', 'back', 'partner', 'name']) ? true : J([v.card, seen]);
   });
   await check('E3 the editor: A on LOOK opens trainer-edit on the look; A keeps another one (an update effect with the card patch) and goes back to the card when saved; B cancels', () => {
     const m = mk({ state: 'ready', activeId: 'p1', profiles: [prof('p1', 'RED', { card: made })] }, { list: true });
@@ -437,7 +442,7 @@ async function runNode(jsDir, verbose) {
     const same = m.hub.press('a');
     m.hub.press('a'); m.hub.press('down'); const fx = m.hub.press('a');
     m.hub.press('a'); m.hub.press('b'); const closed = m.st().card.sw;
-    return J(chips) === J(['switch', 'new', 'back']) && sw0 === 0 && same.length === 0 && has(fx, (e) => e.type === 'switch' && e.id === 'p2') && closed === null ? true : J([chips, sw0, same, fx, closed]);
+    return J(chips) === J(['switch', 'style', 'new', 'back']) && sw0 === 0 && same.length === 0 && has(fx, (e) => e.type === 'switch' && e.id === 'p2') && closed === null ? true : J([chips, sw0, same, fx, closed]);
   });
   await check('E7 trainer-edit opened by its address (no choice in hand) steps back to the card', () => {
     const m = mk({ state: 'ready', activeId: 'p1', profiles: [prof('p1', 'RED', { card: made })] }, { list: true });
@@ -486,6 +491,85 @@ async function runNode(jsDir, verbose) {
     m.app.setTrainers({ activeId: 'p1', list: [{ id: 'p1', name: 'RED', avatar: { kind: 'preset', id: 4 }, card: made }] });
     const v = m.hub.view();
     return before === 'new' && m.st().card.focus === 'name' && v.trainer.focus === 'name' ? true : J([before, m.st().card.focus, v.trainer.focus]);
+  });
+
+  /* ---------------------------------------------------------------------------------------------- Y: STYLE (profile schema 7: the look's colours and hair, the card's and the battles' backgrounds) */
+  const styleCard = (lk, extra) => ({ ...made, look: CL.lookCode(lk), paint: null, hair: null, cardBg: null, battleBg: null, trophy: null, ...(extra || {}) });
+  const styleMk = (card, o = {}) => { const m = mk({ state: 'ready', activeId: 'p1', profiles: [prof('p1', 'RED', { card, readOnly: !!o.readOnly })] }, { list: true }); m.hub.goto('trainer'); return m; };
+  const openStyle = (m, row) => { const c = m.hub.rects().find((x) => x.kind === 'chip' && x.id === 'style'); m.hub.pointer({ kind: 'move', x: c.x + 3, y: c.y + 3 }); m.hub.press('a'); for (let i = 0; i < row; i++) m.hub.press('down'); return m.hub.press('a'); };
+  await check('Y1 what the ROM offers (trainer_ctl.js choicesOf): every look has its palettes (its own first; the 102 looks in a shared NPC palette and the 3 player looks have more than one), the hair colours are 14 ROM ramps, the backgrounds are the ROM\'s environments each picture once', () => {
+    const LP = lookPaintOf(), multi = CH.looks.filter((g) => CH.paints[g].length > 1), own = CH.looks.every((g) => CH.paints[g][0] === worldOf().ow.info(g).paletteTag);
+    const npc = CH.looks.filter((g) => [0x1103, 0x1104, 0x1105, 0x1106].includes(worldOf().ow.info(g).paletteTag));
+    const pics = CH.bgs.map((i) => fnv(ui.env(i).rgba)), all = Array.from({ length: B.ENV_COUNT }, (_, i) => fnv(B.envBackground(romBytes, i).rgba));
+    return own && npc.length === 102 && multi.length === 105 && J(multi.filter((g) => !npc.includes(g))) === J([0, 89, 216]) && CH.dyes.length === 14 && J(CH.dyes) === J(LP.dyes().map((d) => d.code))
+      && new Set(pics).size === pics.length && new Set(all).size === pics.length && CH.bgs.length === 21 && CH.bgs.every((i) => Number.isInteger(i) && i >= 0 && i < B.ENV_COUNT) ? true : J([own, npc.length, multi.length, CH.dyes.length, CH.bgs, new Set(all).size]);
+  });
+  await check('Y2 every option is drawn from the ROM: each look in each of its palettes, each look with hair in each hair colour, each background (no throw, a picture of the look\'s own size, every colour drawn is a colour of a ROM sprite palette)', () => {
+    const LP = lookPaintOf(), w = worldOf(), romColours = new Set();
+    for (const t of [0x1100, 0x1110, 0x1103, 0x1104, 0x1105, 0x1106]) for (const c of w.ow.palette(t)) romColours.add(c);
+    const bad = [];
+    const rgb15 = (rgba, k) => ((rgba[k + 2] >> 3) << 10) | ((rgba[k + 1] >> 3) << 5) | (rgba[k] >> 3);
+    for (const g of CH.looks) {
+      const plain = w.ow.walker(g, 'down', 0);
+      const aps = CH.paints[g].slice(1).map((p) => ({ paint: p, hair: null })).concat(CH.hairs[g] ? CH.dyes.map((d) => ({ paint: null, hair: d })) : []);
+      for (const ap of aps) {
+        let s = null; try { s = LP.walker(g, 'down', 0, ap); } catch (e) { bad.push(g + ' ' + J(ap) + ' threw ' + e.message); continue; }
+        if (!s || s.width !== plain.width || s.height !== plain.height) { bad.push(g + ' ' + J(ap) + ' size'); continue; }
+        for (let k = 0; k < s.rgba.length; k += 4) if (s.rgba[k + 3] && !romColours.has(rgb15(s.rgba, k))) { bad.push(g + ' ' + J(ap) + ' colour ' + rgb15(s.rgba, k).toString(16)); break; }
+      }
+    }
+    for (const i of CH.bgs) { try { if (ui.env(i).rgba.length !== 240 * 160 * 4) bad.push('bg ' + i); } catch (e) { bad.push('bg ' + i + ' threw'); } }
+    return bad.length ? J(bad.slice(0, 8)) : true;
+  });
+  await check('Y3 an OLD card (schema 6: no colours, no backgrounds) is drawn exactly as before: the look is the ROM\'s own picture, the card stands on the party-menu teal; a value the ROM does not have (a palette the look cannot take, a hair colour on a look with no hair, an unknown background) is drawn as none', () => {
+    const v6 = { made: true, look: CL.lookCode(LOOK_NPC), front: 3, back: 1, partner: 6 };
+    const a = styleMk(v6), b = styleMk(styleCard(LOOK_NPC)), c = styleMk(styleCard(LOOK_NPC, { paint: 0x1100, hair: 7, cardBg: 200 })), d = styleMk(styleCard(LOOK_BALD, { hair: CH.dyes[0] }));
+    const ca = a.hub.view().trainer.card, cc = c.hub.view().trainer.card, cd = d.hub.view().trainer.card;
+    const fa = fnv(frame(a.hub).rgba), fb = fnv(frame(b.hub).rgba), fc = fnv(frame(c.hub).rgba);
+    return ca.ap === null && ca.cardBg === null && cc.ap === null && cc.cardBg === null && cd.ap === null && fa === fb && fb === fc ? true : J([ca, cc, cd, fa, fb, fc]);
+  });
+  await check('Y4 STYLE: the chip opens the list over the card (B closes it); COLOURS opens trainer-edit on the paint; a palette taken is an update { card: { paint } }; saved, the card is back WITH the list open; the look\'s own colours again writes null', () => {
+    const m = styleMk(styleCard(LOOK_NPC));
+    const c = m.hub.rects().find((x) => x.kind === 'chip' && x.id === 'style'); m.hub.pointer({ kind: 'move', x: c.x + 3, y: c.y + 3 });
+    const words = m.hub.view().msg.slice(); m.hub.press('a'); const open = m.st().card.style, list = m.hub.view().trainer.style; m.hub.press('b'); const closed = m.st().card.style;
+    openStyle(m, 0); const e0 = m.st().edit, path = m.hub.path(); m.hub.press('right'); const fx = fxOf(m.hub.press('a'), 'update');
+    m.app.saved({ ok: true }); const back = { path: m.hub.path(), style: m.st().card.style };
+    const m2 = styleMk(styleCard(LOOK_NPC, { paint: CH.paints[LOOK_NPC][2] })); openStyle(m2, 0); const cur2 = m2.st().edit.cur; for (let i = 0; i < cur2; i++) m2.hub.press('left'); const fx2 = fxOf(m2.hub.press('a'), 'update');
+    return J(words) === J(W.style.slice()) && open === 0 && J(list.rows.map((r) => r.label)) === J(TH.STYLE_ROWS.map((r) => r.label)) && closed === null && path === 'trainer-edit' && e0.field === 'paint' && e0.cur === 0
+      && fx && J(fx.patch) === J({ card: { paint: CH.paints[LOOK_NPC][1] } }) && back.path === 'trainer' && back.style === 0 && cur2 === 2 && fx2 && J(fx2.patch) === J({ card: { paint: null } }) ? true : J([words, open, closed, path, e0, fx, back, cur2, fx2]);
+  });
+  await check('Y5 HAIR: a look with hair offers its own and every ROM hair colour (the word is the ROM sprite\'s: HAIR, HAT, HAIR AND CAP); a look with none offers only its own and says so; a colour taken is { card: { hair } }; its own again is null; the one in use again saves nothing', () => {
+    const titleOf = (lk) => { const m = styleMk(styleCard(lk)); openStyle(m, 1); return { t: m.hub.view().trainer.title, n: m.hub.view().trainer.items.length, msg: m.hub.view().msg[0] }; };
+    const girl = titleOf(89), boy = titleOf(0), hat = titleOf(LOOK_HAT), bald = titleOf(LOOK_BALD);
+    const m = styleMk(styleCard(89)); openStyle(m, 1); m.hub.press('right'); m.hub.press('right'); const fx = fxOf(m.hub.press('a'), 'update');
+    const m2 = styleMk(styleCard(89, { hair: CH.dyes[3] })); openStyle(m2, 1); const at = m2.st().edit.cur; const fxSame = m2.hub.press('a'); if (m2.st().card.style !== null) m2.hub.press('b');
+    openStyle(m2, 1); m2.hub.press('l'); for (let i = 0; i < 20 && m2.st().edit.cur !== 0; i++) m2.hub.press('left'); const fxNull = fxOf(m2.hub.press('a'), 'update');
+    return /^CHANGE: HAIR 1\/15$/.test(girl.t) && girl.n === 15 && girl.msg === W.hair.HAIR && /^CHANGE: HAIR AND CAP 1\/15$/.test(boy.t) && boy.msg === W.hair['HAIR AND CAP'] && /^CHANGE: HAT 1\/15$/.test(hat.t) && hat.msg === W.hair.HAT
+      && bald.n === 1 && bald.msg === W.hairNone && fx && J(fx.patch) === J({ card: { hair: CH.dyes[1] } }) && at === 4 && !fxOf(fxSame, 'update') && fxNull && J(fxNull.patch) === J({ card: { hair: null } }) ? true : J([girl, boy, hat, bald, fx, at, fxSame, fxNull]);
+  });
+  await check('Y6 BACKGROUNDS: the card\'s and the battles\' pickers offer DEFAULT / THE BATTLE CHOOSES and every ROM background; left / right go round; the card is drawn over the one shown; a background taken is { card: { cardBg } } / { card: { battleBg } }; DEFAULT is null', () => {
+    const m = styleMk(styleCard(89)); openStyle(m, 2);
+    const v0 = m.hub.view().trainer; m.hub.press('left'); const vl = m.hub.view().trainer; m.hub.press('right'); m.hub.press('right'); const v1 = m.hub.view().trainer; const fx = fxOf(m.hub.press('a'), 'update');
+    const b = styleMk(styleCard(89, { battleBg: CH.bgs[4] })); openStyle(b, 3); const vb = b.hub.view().trainer; for (let i = 0; i < 5; i++) b.hub.press('left'); const vb0 = b.hub.view().trainer; const fxb = fxOf(b.hub.press('a'), 'update');
+    const tap = styleMk(styleCard(89)); openStyle(tap, 3); const nx = tap.hub.rects().find((x) => x.kind === 'chip' && x.id === 'pgdn'); tap.hub.pointer({ kind: 'click', x: nx.x + 3, y: nx.y + 3 }); const lb = tap.hub.rects().find((x) => x.kind === 'cell'); const fxt = fxOf(tap.hub.pointer({ kind: 'click', x: lb.x + 3, y: lb.y + 3 }), 'update');
+    return v0.kind === 'scene' && v0.bg === null && v0.line === 'DEFAULT' && v0.card && v0.card.cardBg === null && vl.bg === CH.bgs[CH.bgs.length - 1] && v1.bg === CH.bgs[0] && v1.card.cardBg === CH.bgs[0] && fx && J(fx.patch) === J({ card: { cardBg: CH.bgs[0] } })
+      && vb.bg === CH.bgs[4] && vb.card === null && vb0.bg === null && vb0.line === W.battleAny && fxb && J(fxb.patch) === J({ card: { battleBg: null } }) && fxt && J(fxt.patch) === J({ card: { battleBg: CH.bgs[0] } }) ? true : J([v0.line, vl.bg, v1.bg, fx, vb.bg, vb0.line, fxb, fxt]);
+  });
+  await check('Y7 a READ-ONLY trainer: STYLE is refused in words (the failure sound) and opens nothing; with no trainer there is no STYLE chip', () => {
+    const m = styleMk(styleCard(89), { readOnly: true });
+    const c = m.hub.rects().find((x) => x.kind === 'chip' && x.id === 'style'); m.hub.pointer({ kind: 'move', x: c.x + 3, y: c.y + 3 }); const fx = m.hub.press('a');
+    const none = mk(); none.hub.goto('trainer');
+    return m.st().card.style === null && m.hub.path() === 'trainer' && J(m.hub.view().msg) === J(W.readOnly.slice()) && has(fx, (e) => e.type === 'sfx' && e.key === 'se_failure') && !none.hub.view().trainer.chips.some((x) => x.id === 'style') ? true : J([m.st().card, fx]);
+  });
+  await check('Y8 the ctl writes a STYLE choice through updateTrainer (the card patch alone: the other choices and the look stay) and the trainer list shows it', async () => {
+    const M = await memStore();
+    try {
+      const a = await TST.createTrainer(M.store, { name: 'RED', card: { made: true, look: CL.lookCode(89), front: 3 } });
+      const m = mk(await HD.readHubData(M.store, pack)); const env = ctlFor(m, M.store); await env.ctl.refresh();
+      for (const patch of [{ card: { paint: 0x1100 } }, { card: { hair: CH.dyes[2] } }, { card: { cardBg: CH.bgs[3] } }, { card: { battleBg: CH.bgs[5] } }]) await env.ctl.effect({ app: 'trainer', type: 'update', profileId: a.id, field: Object.keys(patch.card)[0], patch });
+      const t = (await TST.listTrainers(M.store)).find((x) => x.id === a.id);
+      return t.card.paint === 0x1100 && t.card.hair === CH.dyes[2] && t.card.cardBg === CH.bgs[3] && t.card.battleBg === CH.bgs[5] && t.card.look === CL.lookCode(89) && t.card.front === 3 && !('trophy' in t.card) ? true : J(t.card);          // (the optional trophy, never chosen, stays left out)
+    } finally { await M.done(); }
   });
 
   /* ---------------------------------------------------------------------------------------------- the data-safety review (2026-11-19): each defect it reproduced, kept fixed */
@@ -631,6 +715,19 @@ async function runNode(jsDir, verbose) {
     m = mk({ state: 'ready', activeId: 'p3', profiles: many }, { list: true }); m.hub.goto('trainer'); { const c = m.hub.rects().find((x) => x.kind === 'chip' && x.id === 'switch'); m.hub.pointer({ kind: 'move', x: c.x + 3, y: c.y + 3 }); } look('card-switch-chip', m); m.hub.press('a'); if (m.st().card.sw === null) bad.push('the switch list did not open'); look('card-switch', m); for (let i = 0; i < 8; i++) m.hub.press('down'); look('card-switch-scrolled', m);
     // the editor
     m = mk({ state: 'ready', activeId: 'p1', profiles: [prof('p1', 'RED', { card: made })] }, { list: true }); m.hub.goto('trainer'); focus(m, 'figure'); m.hub.press('a'); look('edit-figure', m); m.hub.press('a'); look('edit-back', m);
+    // schema 7: the STYLE list and its four pickers (the look's colours; its hair: hair, a hat, the boy's hair and cap, none), the two backgrounds, and a card wearing them (the longest name and record)
+    const styled = (lk, extra) => { const s = mk({ state: 'ready', activeId: 'p1', profiles: [prof('p1', LONG_NAME, { card: { ...made, look: CL.lookCode(lk), ...(extra || {}) }, record: { battles: 99999, resettable: true, pages: [{}] } })] }, { list: true }); s.hub.goto('trainer'); return s; };
+    const styleTo = (s, row) => { const c = s.hub.rects().find((x) => x.kind === 'chip' && x.id === 'style'); s.hub.pointer({ kind: 'click', x: c.x + 3, y: c.y + 3 }); const r = s.hub.rects().find((x) => x.kind === 'style' && x.index === row); s.hub.pointer({ kind: 'click', x: r.x + 3, y: r.y + 3 }); };
+    m = styled(89); { const c = m.hub.rects().find((x) => x.kind === 'chip' && x.id === 'style'); m.hub.pointer({ kind: 'move', x: c.x + 3, y: c.y + 3 }); } look('card-style-chip', m); m.hub.press('a'); look('style-list', m);
+    m.hub.press('a'); look('style-paint-player', m); m.hub.press('right'); look('style-paint-player-2', m);
+    m = styled(LOOK_NPC); styleTo(m, 0); look('style-paint-npc', m); m.hub.press('right'); m.hub.press('right'); look('style-paint-npc-3', m);
+    m = styled(89); styleTo(m, 1); look('style-hair', m); for (let i = 0; i < 6; i++) m.hub.press('right'); look('style-hair-6', m);
+    m = styled(0); styleTo(m, 1); m.hub.press('right'); look('style-hair-and-cap', m);
+    m = styled(LOOK_HAT); styleTo(m, 1); m.hub.press('right'); look('style-hat', m);
+    m = styled(LOOK_BALD); styleTo(m, 1); look('style-no-hair', m);
+    m = styled(89); styleTo(m, 2); look('style-cardbg-default', m); m.hub.press('right'); look('style-cardbg-1', m); for (let i = 0; i < 9; i++) m.hub.press('right'); look('style-cardbg-10', m);
+    m = styled(89); styleTo(m, 3); look('style-battlebg-default', m); m.hub.press('left'); look('style-battlebg-last', m);
+    m = styled(0, { paint: 0x1110, hair: CH.dyes[5], cardBg: CH.bgs[9] }); look('card-styled', m); focus(m, 'look'); look('card-styled-look', m);
     // with no ROM choices yet (the ctl still loading)
     m = visit('new', null, { choices: false }); answer(m.hub, 0); m.hub.press('a'); look('loading', m);
     return bad.length ? J(bad) : true;

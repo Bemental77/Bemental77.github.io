@@ -2,7 +2,8 @@
 // POKEMONARENA BATTLE TRAINER TEST -- the battle page shows the TRAINER (INAPP.md "TRAINER", decision 3; "BATTLE: as built" there): the player's NAME and BACK figure from the profile that fights, and
 // an online opponent's FRONT figure. No browser; the real ROM.
 //
-//   A  THE PAGE'S CHOICES   battle_boot.js trainerShown(profile, backs) (the name fallback, the back mapping) and foeTrainerFor(rom, fig) (the foe-figure choice); trainer_figures.js backChoices(rom):
+//   A  THE PAGE'S CHOICES   battle_boot.js trainerShown(profile, backs) (the name fallback, the back mapping), battleEnvOf(profile) (profile schema 7: the battle background) and
+//                           foeTrainerFor(rom, fig) (the foe-figure choice); trainer_figures.js backChoices(rom):
 //                           59 back figures on this ROM (the table's 8 pictures, each followed by its palette variants), every index once.
 //   V  THE BACK FIGURES     trainer_figures.js backFigure / backFigurePicture / backLabel (INAPP.md "BACKS: as built"): back 0..7 are exactly the table's pictures as before; every variant is its
 //                           picture's frames in the palette of the ROM table entry it names; the variant rule re-derived from the ROM gives BACK_VARIANTS exactly; the labels; out-of-range.
@@ -68,6 +69,11 @@ async function suite(M, o = {}) {
   t('A4 back-choices: on this ROM ' + NB + ' back figures, every index 0..' + (NB - 1) + ' once: the ' + NT + ' pictures of its back table, each followed by its ' + NV + ' palette variants (per picture ' + perPicture.join('/') + ')',
     NB === 59 && NT === 8 && NV === 51 && J(perPicture) === J([11, 0, 0, 7, 15, 13, 5, 0]) && J(CH) === J(grouped) && J([...CH].sort((a, b) => a - b)) === J(Array.from({ length: NB }, (_v, i) => i)), J([NB, NV, perPicture, CH]));
   t('A4 back-choices: a ROM this was not measured on keeps the two genders', J(TF.backChoices(new Uint8Array(64))) === J([0, 1]) && J(TF.backChoices(null)) === J([0, 1]), J(TF.backChoices(new Uint8Array(64))));
+  // profile schema 7: card.battleBg, the background of the player's own battles against the CPU (a team, a Tower floor); an online battle keeps the pick both players share
+  const EB = (p) => BO.battleEnvOf(p), lastEnv = M.B.ENV_COUNT - 1;
+  t('A5 battle-background: the card\'s battleBg is the battle\'s background when the ROM has such an environment (0, 9, the last); none chosen, one past the ROM\'s table, junk, a card from before schema 7 and no profile give null (the battle picks its own, as before)',
+    M.B.ENV_COUNT === 23 && [0, 9, lastEnv].every((e) => EB({ card: card({ battleBg: e }) }) === e) && [null, lastEnv + 1, 255, -1, 2.5, '3'].every((e) => EB({ card: card({ battleBg: e }) }) === null) && EB({ card: card() }) === null && EB({ card: 'junk' }) === null && EB(null) === null,
+    J([M.B.ENV_COUNT, [0, 9, lastEnv, lastEnv + 1, '3'].map((e) => EB({ card: card({ battleBg: e }) }))]));
 
   /* ---- V. the back figures: what each one is ---- */
   {
@@ -242,10 +248,12 @@ const real = await loadStack(JS);
 const realFails = await suite(real);
 for (const x of realFails) ok(false, 'real tree: ' + x);
 pass += realFails.total - realFails.length;          // (each named check that held on the real tree counts as one pass)
-ok(realFails.length === 0 && realFails.total === 29, '1. every check passes on the real tree (' + (realFails.total - realFails.length) + ' of ' + realFails.total + ')');
+ok(realFails.length === 0 && realFails.total === 30, '1. every check passes on the real tree (' + (realFails.total - realFails.length) + ' of ' + realFails.total + ')');
 
 /* ---- D. mutants ---- */
 const MUTANTS = [
+  ['battle_boot.js', 'battle-background: any number is handed over, past the ROM\'s table too', '  return Number.isInteger(e) && e >= 0 && e < ENV_COUNT ? e : null;', '  return Number.isInteger(e) ? e : null;', 'A5 battle-background'],
+  ['battle_boot.js', 'battle-background: the card is never read (always the battle\'s own pick)', '  const e = cardOf(profile).battleBg;', '  const e = null;', 'A5 battle-background'],
   ['battle_boot.js', 'name-fallback: an empty name is shown as empty (no "You")', "return { name: n || 'You',", 'return { name: n,', 'A1 name-fallback'],
   ['battle_boot.js', 'name: a long name is not cut', '.trim().slice(0, TRAINER_NAME_MAX).trim()', '.trim()', 'A1 name: a name longer'],
   ['battle_boot.js', 'back-mapping: any back figure is handed over, drawable or not', '&& Array.isArray(backs) && backs.includes(b) ? b : null', '? b : null', 'A2 back-mapping: a figure the ROM cannot draw'],

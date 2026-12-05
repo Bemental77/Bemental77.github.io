@@ -13,7 +13,9 @@
 // center_look.js): this module is given them as RULES (roomRules) and holds nothing ROM-derived. Without rules every position, look and emote is refused.
 //
 //   ask   { s }                                   who is here? (a page that just came in; the others answer with `here`, after a little random wait)
-//   here  { s, name, av, x, y, d, b?, rec? }      I am here, this is me (every TIMING.hereMs, and after an ask); a trainer drops out of the room TIMING.ttlMs after their last one
+//   here  { s, name, av, x, y, d, b?, rec?, ap? }  I am here, this is me (every TIMING.hereMs, and after an ask); a trainer drops out of the room TIMING.ttlMs after their last one.
+//                                                 `ap` (profile schema 7): the look's colours, center_look.js paintCode (checked here by isPaintCode). A page of an older build ignores it (it draws
+//                                                 the plain look); an `ap` that is not one is DROPPED, not refused (the trainer is still heard, drawn in the look's own colours)
 //   mv    { s, x, y, d }                          I stepped onto (x, y) facing d (or turned on the spot)
 //   emo   { s, e }                                an emote (the ROM's emote icon number e) over my head for a moment
 //   bye   { s }                                   I left (the page closed, or went to a battle)
@@ -57,6 +59,13 @@ const HEX16 = /^[0-9a-f]{16}$/;
 const REC_MAX = 999999;
 const EMOTES_MAX = 64;
 const POS_MAX = 255;
+/** An `ap` (center_look.js PAINT_RE / PAINT_LIMITS / paintOf, repeated here so this module imports nothing but netmatch.js): '<paint base 36>.<hair base 36>', at least one of them, each in range. */
+const AP_RE = /^[0-9a-z]{0,4}\.[0-9a-z]{0,4}$/;
+export function isPaintCode(v) {
+  if (typeof v !== 'string' || !AP_RE.test(v)) return false;
+  const [a, b] = v.split('.');
+  return (a !== '' || b !== '') && (a === '' || parseInt(a, 36) <= 0xffff) && (b === '' || parseInt(b, 36) <= 0xfffff);
+}
 const bad = (why) => ({ ok: false, why });
 const isDir = (d) => DIRS.includes(d);
 
@@ -99,7 +108,9 @@ export function checkCenterMsg(m, rules = NO_ROOM) {
     if (!Array.isArray(m.rec) || m.rec.length !== 2 || !m.rec.every((n) => Number.isInteger(n) && n >= 0 && n <= REC_MAX)) return bad('record');
     rec = [m.rec[0], m.rec[1]];
   }
-  return { ok: true, b: { k: 'here', s, name: m.name, av: m.av, x: m.x, y: m.y, d: m.d, b: m.b || null, rec } };
+  const out = { k: 'here', s, name: m.name, av: m.av, x: m.x, y: m.y, d: m.d, b: m.b || null, rec };
+  if (isPaintCode(m.ap)) out.ap = m.ap;          // (dropped, not refused, when it is not one)
+  return { ok: true, b: out };
 }
 
 /**
@@ -118,12 +129,12 @@ export function createRoster({ now, ttlMs = TIMING.ttlMs, max = TIMING.maxWalker
       if (b.k === 'here') {
         if (!w) {
           if (walkers.size >= max) return false;
-          walkers.set(b.s, { s: b.s, name: b.name, av: b.av, x: b.x, y: b.y, d: b.d, b: b.b, rec: b.rec, first: t, seen: t, movedAt: t, emote: null });
+          walkers.set(b.s, { s: b.s, name: b.name, av: b.av, ap: b.ap || null, x: b.x, y: b.y, d: b.d, b: b.b, rec: b.rec, first: t, seen: t, movedAt: t, emote: null });
           return true;
         }
         const moved = w.x !== b.x || w.y !== b.y || w.d !== b.d;
-        const changed = moved || w.name !== b.name || w.av !== b.av || w.b !== b.b || JSON.stringify(w.rec) !== JSON.stringify(b.rec);
-        Object.assign(w, { name: b.name, av: b.av, x: b.x, y: b.y, d: b.d, b: b.b, rec: b.rec, seen: t });
+        const changed = moved || w.name !== b.name || w.av !== b.av || w.ap !== (b.ap || null) || w.b !== b.b || JSON.stringify(w.rec) !== JSON.stringify(b.rec);
+        Object.assign(w, { name: b.name, av: b.av, ap: b.ap || null, x: b.x, y: b.y, d: b.d, b: b.b, rec: b.rec, seen: t });
         if (moved) w.movedAt = t;
         return changed;
       }
@@ -155,7 +166,7 @@ const defaultRandom = (n) => { const a = new Uint8Array(n); globalThis.crypto.ge
 /**
  * This page in the room.
  *   bus     { send(obj), onMessage(fn), onStatus?(fn), status?(), close() }   openlobby.js createLocalBus / createMqttBus on CENTER_TOPIC / CENTER_CHANNEL
- *   me      () -> { name, av, x, y, d, b, rec }    read every time something is sent, so a new look, a new board id or a step is always what goes out
+ *   me      () -> { name, av, x, y, d, b, rec, ap? }    read every time something is sent, so a new look, a new board id or a step is always what goes out
  *   rules   roomRules({ walkable, look, emotes }): what a position, a look and an emote may be in THIS room (from the ROM, at run time). Left out, everything heard is refused
  * -> { sid, start(), moved(), emote(e), update(), list(), roster, watch(fn) -> off, status(), isIn(), close() }
  */
@@ -176,6 +187,7 @@ export function createCenter({ bus, me, rules = NO_ROOM, now, timers, random = d
     const o = { k: 'here', name: cleanName(m.name, 'Trainer'), av: m.av, x: m.x, y: m.y, d: m.d };
     if (m.b) o.b = m.b;
     if (m.rec) o.rec = m.rec;
+    if (isPaintCode(m.ap)) o.ap = m.ap;
     return o;
   };
   const sayHere = () => { if (started) send(hereMsg()); };

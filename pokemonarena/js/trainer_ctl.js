@@ -3,7 +3,8 @@
 // createCtl(env) (pokemonarena/INAPP.md "The app interface": env.app is this app's model, env.run carries out effects, env.refreshData re-reads the store for every screen).
 //
 // WHAT IT HANDS THE MODEL (when it is made, and again on every enter / 'opened'): setChoices (the ROM's looks: world.ow.avatars; the battle figures: trainer_figures.js frontChoices /
-// backChoices, always read, never a list of its own; the 52 trainer heads; the pack's legal species and their names), setSeed (env.freshSeed(): a new trainer's default look), setMascot
+// backChoices, always read, never a list of its own; the 52 trainer heads; the pack's legal species and their names; profile schema 7: each look's palettes and hair (look_paint.js), the hair
+// colours, and the battle backgrounds: battle_ui.js envBackground 0..ENV_COUNT-1, each picture once, as the ROM draws them), setSeed (env.freshSeed(): a new trainer's default look), setMascot
 // (hub_data.js pickMascot of today: the default partner), setStoredLook (center_look.js loadLook: this browser's look, the default look when there is one), setTrainers (trainer_store.js
 // listTrainers: every trainer with its name, portrait and card; and the ACTIVE one's shown trophy, activeTrophy below: INAPP.md TROPHIES).
 //
@@ -19,6 +20,8 @@
 // Storage keys: sessionStorage 'arena.welcome' (written 'later'), localStorage 'arena.avatar' (center_look.js LOOK_KEY). Every use is inside a try.
 
 import { centerWorld } from './center_world.js';
+import { lookPaint } from './look_paint.js';
+import { envBackground, ENV_COUNT } from './battle_ui.js';
 import { frontChoices, backChoices } from './trainer_figures.js';
 import { TRAINER_HEAD_COUNT } from './speciesgfx.js';
 import { pickMascot } from './hub_data.js';
@@ -43,12 +46,28 @@ export const speciesLabel = (name) => String(name || '').replace(/é/g, '{E}').r
 
 /** What the pickers pick from, decoded from the ROM and the pack. Never throws: what cannot be read is an empty list (the model then says it is loading / has nothing). */
 export function choicesOf(rom, pack) {
-  let looks = [], fronts = [], backs = [], species = [];
+  let looks = [], fronts = [], backs = [], species = [], paints = {}, hairs = {}, dyes = [];
   try { looks = centerWorld(rom).world.ow.avatars.slice(); } catch (_e) { looks = []; }
+  try { const lp = lookPaint(centerWorld(rom).world); for (const g of looks) { paints[g] = lp.paints(g).slice(); const h = lp.hair(g); if (h) hairs[g] = h.word; } dyes = lp.dyes().map((d) => d.code); } catch (_e) { paints = {}; hairs = {}; dyes = []; }
   try { fronts = frontChoices(rom).map((c) => ({ pic: c.pic, cls: classLabel(c.cls) })); } catch (_e) { fronts = []; }
   try { backs = backChoices(rom).slice(); } catch (_e) { backs = []; }
   try { species = (pack && Array.isArray(pack.species) ? pack.species : []).map((s, id) => (s && s.legal && s.name ? { id, name: speciesLabel(s.name) } : null)).filter(Boolean); } catch (_e) { species = []; }
-  return { looks, fronts, backs, heads: TRAINER_HEAD_COUNT, species };
+  return { looks, fronts, backs, heads: TRAINER_HEAD_COUNT, species, paints, hairs, dyes, bgs: bgChoices(rom) };
+}
+/** The battle backgrounds a player can choose: every environment record of the ROM (battle_ui.js envBackground 0..ENV_COUNT-1) whose picture is not the same as an earlier one's
+ *  (two of the ROM's records draw the same picture as another). Never throws; kept per ROM. */
+const bgMemo = new WeakMap();
+export function bgChoices(rom) {
+  if (rom && typeof rom === 'object' && bgMemo.has(rom)) return bgMemo.get(rom).slice();
+  const out = [], kept = [];
+  const same = (a, b) => { if (a.length !== b.length) return false; for (let k = 0; k < a.length; k++) if (a[k] !== b[k]) return false; return true; };
+  for (let i = 0; i < ENV_COUNT; i++) {
+    let px; try { px = envBackground(rom, i).rgba; } catch (_e) { continue; }
+    if (kept.some((q) => same(q, px))) continue;          // (byte for byte: a picture already offered)
+    kept.push(px); out.push(i);
+  }
+  if (rom && typeof rom === 'object') bgMemo.set(rom, out);
+  return out.slice();
 }
 
 /** trainer_store.js's refusal codes -> the model's words (trainer_hub.js WORDS.failed). */

@@ -29,6 +29,10 @@ export const TG = fz({
   chips: fz({ x: 8, y: 96, w: 224, h: 14, gap: 4 }),
   // the SWITCH TRAINER list: a ROM window over the card, up to eight names
   switcher: fz({ x: 64, y: 10, w: 112, pitch: 12, rows: 8 }),
+  // the STYLE list (profile schema 7): a ROM window over the card, one row per STYLE_ROWS entry of trainer_hub.js
+  style: fz({ x: 56, y: 26, w: 128, pitch: 14, rows: 4 }),
+  // a BACKGROUND picker: the whole picture is the background shown (the card over it for the card's); one row of chips on the card's chip row: the one before, what it is (A takes it), the next
+  scene: fz({ prev: fz({ id: 'pgup', x: 8, y: 96, w: 26, h: 14 }), label: fz({ x: 38, y: 96, w: 164, h: 14 }), next: fz({ id: 'pgdn', x: 206, y: 96, w: 26, h: 14 }) }),
   // the welcome: where the Pokemon stands (the middle of its 64x64 picture) over the hub's terrain
   stand: fz({ cx: 120, cy: 52 }),
   // the welcome's own options window (only when the hub's dialog layer could not show the question): above the message box at the right, as the dialog layer puts it
@@ -45,10 +49,16 @@ export function picCells() {
   const P = TG.pics;
   return P.cols.map((x) => ({ cell: { x: x - 6, y: P.y - 6, w: P.w + 12, h: P.chip.y + P.chip.h - P.y + 6 }, pic: { x, y: P.y, w: P.w, h: P.h }, chip: { x, y: P.chip.y, w: P.w, h: P.chip.h } }));
 }
-/** `n` chips sharing the card's chip row, left to right. */
-export function chipRow(n) {
-  const c = TG.chips, k = Math.max(1, n), w = Math.floor((c.w - (k - 1) * c.gap) / k);
-  return Array.from({ length: n }, (_, i) => ({ x: c.x + i * (w + c.gap), y: c.y, w, h: c.h }));
+/** `n` chips sharing the card's chip row, left to right: equal widths; or, given `wide` (the index of a chip with a longer label: four chips, NEW TRAINER among them), that chip
+ *  CHIP_WIDE px and the others sharing the rest equally (the last takes what rounding leaves). */
+export const CHIP_WIDE = 64;
+export function chipRow(n, wide) {
+  const c = TG.chips, k = Math.max(1, n), room = c.w - (k - 1) * c.gap;
+  if (!Number.isInteger(wide) || wide < 0 || wide >= n || n < 2) { const w = Math.floor(room / k); return Array.from({ length: n }, (_, i) => ({ x: c.x + i * (w + c.gap), y: c.y, w, h: c.h })); }
+  const rest = Math.floor((room - CHIP_WIDE) / (n - 1)), out = [];
+  let x = c.x;
+  for (let i = 0; i < n; i++) { const w = i === wide ? CHIP_WIDE : i === n - 1 ? c.x + c.w - x : rest; out.push({ x, y: c.y, w, h: c.h }); x += w + c.gap; }
+  return out;
 }
 /** The card's parts a pointer can take, by id: name, look, portrait, figure, partner. */
 export const CARD_PARTS = fz(['name', 'look', 'portrait', 'figure', 'partner']);

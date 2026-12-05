@@ -21,7 +21,7 @@
 
 import { loadVerifiedRom, romUrl, RomLoadError } from './romfetch.js';
 import { loadPack } from './tables.js';
-import { createBattleUi } from './battle_ui.js';
+import { createBattleUi, ENV_COUNT } from './battle_ui.js';
 import { loadBattleText } from './battle_text.js';
 import { createMatchController, randomTeam, teamFromMons, FORMATS, opensOnPreview } from './matchctl.js';
 import { createScene, GBA_FPS, RESULT_OPTIONS } from './scene.js';
@@ -107,6 +107,14 @@ export function trainerShown(profile, backs) {
   const n = profile && typeof profile.trainerName === 'string' ? profile.trainerName.trim().slice(0, TRAINER_NAME_MAX).trim() : '';
   const b = cardOf(profile).back;
   return { name: n || 'You', back: Number.isInteger(b) && Array.isArray(backs) && backs.includes(b) ? b : null };
+}
+/**
+ * THE BACKGROUND of the player's own battles (profile schema 7, card.battleBg): the ROM battle environment the card names when the ROM has such a record (0..ENV_COUNT-1), else null:
+ * the battle picks its own as before (the seed's). Used for the battles against the CPU (a team, a Tower floor); an online battle keeps the pick both players share. Pure: no ROM, no storage.
+ */
+export function battleEnvOf(profile) {
+  const e = cardOf(profile).battleBg;
+  return Number.isInteger(e) && e >= 0 && e < ENV_COUNT ? e : null;
 }
 /** The ROM trainer id whose picture shows an ONLINE opponent's battle figure (their hello's `fig`, a front picture index), or 0: none sent, or no ROM trainer uses that picture (the page keeps its own choice). */
 export function foeTrainerFor(rom, fig) { return Number.isInteger(fig) ? trainerForFront(rom, fig) : 0; }
@@ -371,7 +379,7 @@ async function main() {
     })();
     const profile = await Promise.race([read, new Promise((r) => { timer = setTimeout(() => r(null), TRAINER_READ_MS); })]);
     clearTimeout(timer);
-    return trainerShown(profile, backs);
+    return { ...trainerShown(profile, backs), env: battleEnvOf(profile) };
   }
   function recordCareer(info, via) {
     career.state = 'pending';
@@ -646,10 +654,10 @@ async function main() {
         const left = await towerFight.leaveUnrestorable(); resumeStore.clear(); hook.towerRefused = { status: 'abandoned', why: 'the saved fight could not be resumed' };
         towerError(left.message, 'The last fight was left'); return;
       }
-      // THE TRAINER (INAPP.md TRAINER decision 3): the name and the back figure of the profile that fights (a Tower fight: its run's profile). The foe stays the ROM trainer of the CPU level
+      // THE TRAINER (INAPP.md TRAINER decision 3): the name, the back figure and (schema 7) the battle background of the profile that fights (a Tower fight: its run's profile). The foe stays the ROM trainer of the CPU level
       const shown = await readTrainer(towerFight ? hook.towerProfile : null, backChoices(bytes));
       hook.trainer = { name: shown.name, back: shown.back, foeTrainer: null, oppFig: null };
-      const sceneOpts = { ui, pack: packRef, text, ctl, viewSide: 0, resultOptions: resultOptionsFor(), env: spec.seed % 9, textSpeed: params.speed, meta: spec.meta, trainer: spec.trainer, playerName: shown.name, ...(shown.back !== null ? { playerBack: shown.back } : {}), trainerChoices: trainerChoicesOf(), cpuLevel: spec.cpu, clock: () => performance.now(), sound: soundApi, quitLabel: towerFight ? 'LEAVE TOWER' : 'BACK TO HUB', leaveAsk: towerFight ? (kind, where) => towerFight.leaveAsk(kind, where) : undefined, open: towerFight ? undefined : openSwitch, anim: animCfg, style: styleCfg, animator: resuming ? null : animator, animSeed: spec.seed, hooks: mkHooks({ onResult: onResult, onMatchEnd: towerFight ? towerMatchEnd : recordCareer, onQuit: () => { if (resumeStore) resumeStore.clear(); if (towerFight) { towerFight.onQuit(); return; } whenCareerSettled(() => navigate(hubUrl())); } }) };
+      const sceneOpts = { ui, pack: packRef, text, ctl, viewSide: 0, resultOptions: resultOptionsFor(), env: shown.env !== null ? shown.env : spec.seed % 9, textSpeed: params.speed, meta: spec.meta, trainer: spec.trainer, playerName: shown.name, ...(shown.back !== null ? { playerBack: shown.back } : {}), trainerChoices: trainerChoicesOf(), cpuLevel: spec.cpu, clock: () => performance.now(), sound: soundApi, quitLabel: towerFight ? 'LEAVE TOWER' : 'BACK TO HUB', leaveAsk: towerFight ? (kind, where) => towerFight.leaveAsk(kind, where) : undefined, open: towerFight ? undefined : openSwitch, anim: animCfg, style: styleCfg, animator: resuming ? null : animator, animSeed: spec.seed, hooks: mkHooks({ onResult: onResult, onMatchEnd: towerFight ? towerMatchEnd : recordCareer, onQuit: () => { if (resumeStore) resumeStore.clear(); if (towerFight) { towerFight.onQuit(); return; } whenCareerSettled(() => navigate(hubUrl())); } }) };
       // (leaveAsk: LEAVE TOWER and FORFEIT say what leaving this fight costs NOW: nothing before the first choice, an Extra Life or one of the retries left after it, the climb when none is left)
       // the result buttons are read when the result screen comes up (scene.js startResult), so a Tower floor's can follow who won
       if (towerFight) Object.defineProperty(sceneOpts, 'resultOptions', { enumerable: true, get: () => resultOptionsFor() });

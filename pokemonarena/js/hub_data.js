@@ -6,7 +6,7 @@
 //
 //   const store = await openStore();
 //   const data = await readHubData(store, pack, { towerSummary });   // { state, profiles: [{ id, name, avatar: { kind, id }, card, readOnly, teams: [{ id, name, size, legal, problems, names, lead, ruleset }], record: { battles, resettable, pages }, tower }], activeId, notSaved }
-//      `avatar` is the portrait (profile.avatar; { kind: 'preset', id: 0 } when a newer build's document has none this build can read) and `card` the trainer card as trainer_card.js cardOf reads it (schema 6).
+//      `avatar` is the portrait (profile.avatar; { kind: 'preset', id: 0 } when a newer build's document has none this build can read) and `card` the trainer card as trainer_card.js cardOf reads it (schema 7).
 //      `towerSummary(towerRecord, pack)` (tower_session.js summarizeTower) is passed in by the page once the Tower's code has loaded, so the hub does not carry the engine just to list teams; until then `tower` is null.
 //   const r = await teamCodeFor(store, profileId, teamId); // { ok: true, code } | { ok: false, message }
 //   battleHref({ mode: 'team', code, format: '3v3', cpu: 'normal', seed })   // '/pokemonarena/battle.html?team=...'

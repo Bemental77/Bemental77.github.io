@@ -1578,6 +1578,7 @@ import { emptyCard, cardIssues, repairCard, checkCardPatch, cardOf, isMade, CARD
 ```
 `MIGRATIONS[5]` adds `emptyCard()` to every profile (pure, idempotent); `checkProfile` adds `cardIssues` under the code `profile.card`; normalize repairs with `repairCard` and keeps unknown
 card keys in `card._unknown`; export / import / merge carry it. `cardOf(profile)` is how every reader reads it (an older document reads as the empty card).
+Schema 7 (2026-12-05) adds `paint`, `hair`, `cardBg`, `battleBg`: see LOOKS: as built, at the end of this section.
 
 ### The figures: `js/trainer_figures.js` (written with this section)
 
@@ -1903,6 +1904,66 @@ Tests on the rebased tree (Node only; no browser was launched):
 **Not done here:** `trainer_card.js`'s comment on `back` still says "0..7 in this ROM" (the file belongs to the appearance work running in parallel; the validation itself already allows 0..255);
 the full `pokemonarena_anim_scene_test.mjs` run with its mutant half and its two ROM-oracle checks (see above); the hub and apps suites' browser sessions; a real browser or phone.
 
+### LOOKS: as built (profile schema 7, 2026-12-05, branch `arena-looks`)
+
+The owner: "we can add custimization of the characters, avatars, backgrounds - hairstyles - everything with the account and appearance is customizeable".
+
+**Every account and appearance attribute, and whether it is customizable (in the picture, from the TRAINER CARD):**
+
+| attribute | where it lives | customizable |
+|---|---|---|
+| trainer name | `profile.trainerName` | YES: NAME (the in-picture keyboard) |
+| portrait | `profile.avatar` | YES: PORTRAIT (the ROM's 52 trainer heads) |
+| overworld look (the Center) | `card.look` | YES: LOOK (the ROM's 138 overworld trainer sprites) |
+| battle figure (front) | `card.front` | YES: BATTLE FIGURE |
+| battle figure from behind | `card.back` | YES: the figure editor's second step (its picker is the back-portrait track's) |
+| partner | `card.partner` | YES: PARTNER |
+| the look's colours | `card.paint` (schema 7) | YES: STYLE > COLOURS |
+| the look's hair colour | `card.hair` (schema 7) | YES: STYLE > HAIR (HAT / HAIR AND CAP where that is what the ROM ramp draws) |
+| the card's background | `card.cardBg` (schema 7) | YES: STYLE > CARD BACKGROUND |
+| the background of the player's own battles | `card.battleBg` (schema 7) | YES: STYLE > BATTLE BACKGROUND (battles against the CPU: a team, a Tower floor) |
+| the trophy the card shows | `card.trophy` | YES: the TROPHY CASE (see TROPHIES) |
+| what the Trainer Center shows of a trainer | look + colours + name + record | YES: the look and its colours (`ap` below), the name |
+| what the online board lists | name, look code, record | name and look YES; the look's COLOURS are NOT on the board listing (not built) |
+| an online battle's background | the shared seed's pick | NO: both players must see the same battle; `battleBg` is not applied there |
+| the hub's main-menu background | `hub_model.js` | NO: not built (the integrator's file) |
+| profile id, identity key, record, Tower record, trophies earned | profile.js | NO: they are not appearance; the record and trophies are earned |
+
+**The data (`js/trainer_card.js`):** `CARD_KEYS = ['made', 'look', 'front', 'back', 'partner', 'trophy', 'paint', 'hair', 'cardBg', 'battleBg']`; `CARD_OPTIONAL_KEYS = ['trophy']`
+(kept exactly as TROPHIES landed it: absent = null, not in the empty card, a junk one left OUT by `repairCard` / `cardOf`); `CARD_KEYS_V6` = the first six. `paint` null or an
+integer 0..0xffff (a ROM overworld sprite palette TAG), `hair` null or 0..0xfffff (a ROM colour ramp: tag * 16 + first slot), `cardBg` / `battleBg` null or 0..255 (a ROM battle
+environment record); `back` takes 0..255. Only the SHAPE is checked there; which values exist is the ROM's (`look_paint.js`, `trainer_ctl.js bgChoices`), and a value the ROM does not
+have draws as null. null = not chosen = exactly what schema 6 drew (the look's own colours, the party-menu teal behind the card, the battle's own pick of background).
+
+**The migration (`js/profile.js`, `SCHEMA_VERSION = 7`, `MIGRATIONS[6]`):** adds the four keys, null, after the schema 6 keys; every other value is kept, `trophy` (present or
+absent) included; pure and a fixed point; a v6 card that already carried one of the four keys keeps a value that is valid v7 and has any other moved to `card._unknown` under a free
+name (`v6paint`, `v6paint_2`, ...); a `card` that is not an object is left to the repair. `MIGRATIONS[5]` still gives the schema 6 card (`emptyCardV6` / `cardIssuesV6`). A build
+that only knows v6 opens a v7 document read-only. A stored v6 profile is upgraded the first time this build loads it (the v6 one going to history). Fixtures, derived by editing the v6 JSON
+(never by running the code): `profile-v7-current`, `profile-v7-tower`, `profile-v1-full` / `v1-bad` / `v2-current` `.expected-v7`; `profile-v8-future` is the newer one.
+
+**What the ROM offers (read at run time, nothing ROM-derived in the repo; the numbers are this ROM's, measured 2026-12-05):**
+- HAIRSTYLES: the ROM's overworld trainers are whole pictures with the hair drawn into them; there is no separate hair layer. A hairstyle is chosen by choosing the LOOK (138 looks), and
+  its colour by HAIR. Nothing is drawn or composited here.
+- COLOURS (`js/look_paint.js`): 102 of the 138 looks are drawn in one of the four shared NPC palettes (tags 0x1103..0x1106: the four share skin and outline) and can be drawn in any of
+  the four; the three player looks (graphics 0, 89, 216) in either player palette (0x1100, 0x1110); the other 33 have a palette of their own and offer nothing. 105 looks have a choice.
+- HAIR: 14 dyes = the 12 ramps of the four NPC palettes (slots 5-7, 8-10, 11-13) + the two player hair ramps. Which ramp a look's hair is, is read from its own pixels (the back of the
+  head); 98 looks have one: 75 called HAIR, 21 HAT (`HAT_LOOKS`, looked at one by one), 2 HAIR AND CAP (the boy's pictures); 7 of the 102 are bald (nothing offered).
+- BACKGROUNDS: the ROM's battle environments (`battle_ui.js envBackground`, `ENV_COUNT` 23); two are byte-for-byte copies of others (11 = 10, 16 = 12), so 21 are offered:
+  CARD BACKGROUND = DEFAULT + 21, BATTLE BACKGROUND = THE BATTLE CHOOSES + 21.
+
+**The screens (`trainer_hub.js` / `trainer_screen.js` / `trainer_geom.js`):** the card's chip row is SWITCH (several trainers) / STYLE (with a trainer) / NEW TRAINER / BACK (four chips:
+NEW TRAINER is the wide one, `chipRow(n, wide)`); STYLE opens a ROM window over the card: COLOURS / HAIR / CARD BACKGROUND / BATTLE BACKGROUND, each opening `trainer-edit` on that field
+(A keeps, B cancels, the list is open again when it comes back); a read-only trainer is refused in words. The card is drawn over its background (the name and record on the ROM chip so they
+read) with the trophy slot in its top-left corner as TROPHIES placed it. The battle background picker shows the whole picture as the background.
+
+**The Center (`js/center_net.js`, `center_look.js`, `center_hub.js`, `center_screen.js`, `center_ctl.js`):** the room's `here` carries an optional `ap` = `center_look.js paintCode`
+(`'<paint base 36>.<hair base 36>'`); `center_net.js isPaintCode` checks it (the room still imports only `netmatch.js`); one that is not one is DROPPED, not refused (the trainer is still
+heard, drawn in the look's own colours), and a page of an older build ignores it. The topic stays `bemental/arena/center/2`.
+
+**Tests:** `pokemonarena_trainer_card_test.mjs` (C1..C7, M1..M16: the 6 -> 7 migration, round trips, junk; source mutants), `pokemonarena_trainer_test.mjs` Y1..Y8 (every option decodes
+from the ROM and draws with ROM colours; an old card draws as before; the STYLE flow; the ctl writes) and the G shots, `pokemonarena_center_test.mjs` N4b / N4c, `pokemonarena_battle_trainer_test.mjs`
+A5, and the schema pins of the profile / career / record / tower_profile / online page suites.
+
 ## TROPHIES (2026-12-05, branch `arena-trophies`)
 
 The owner: "there can be cosmetic trophies!" (in the same message as "everything with the account and appearance is customizeable").
@@ -1927,7 +1988,7 @@ The owner: "there can be cosmetic trophies!" (in the same message as "everything
 `js/trainer_card.js`: `trophy` is in `CARD_KEYS` and in the new `CARD_OPTIONAL_KEYS` (the empty card has no `trophy` key; a card without one is well formed); `cardFieldIssue('trophy')`
 takes `null` or `CARD_TROPHY_RE`; `repairCard` / `cardOf` leave a junk one OUT; `checkCardPatch` takes `{ trophy }`, so `trainer_store.js updateTrainer(id, { card: { trophy } })` saves it
 and nothing else of the profile. **No schema bump and no `profile.js` migration in this branch** (the appearance track owns schema 7); whoever merges decides whether `trophy` moves into
-schema 7's card and its migration. `tools/pokemonarena_trainer_card_test.mjs` got the `trophy` rows of its GOOD / BAD tables and C1 compares the REQUIRED keys with the empty card.
+schema 7's card and its migration. (Decided at the schema 7 merge, 2026-12-05: it stays exactly so, optional, and `MIGRATIONS[6]` does not touch it: TRAINER, LOOKS: as built.) `tools/pokemonarena_trainer_card_test.mjs` got the `trophy` rows of its GOOD / BAD tables and C1 compares the REQUIRED keys with the empty card.
 
 ### The trophies (`js/trophies.js`, in the case's order, eight to a row)
 

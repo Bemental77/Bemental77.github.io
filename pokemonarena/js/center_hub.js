@@ -154,7 +154,7 @@ const hashOf = (s) => { let h = 0x811c9dc5; for (const c of String(s)) h = Math.
 
 export function createCenterHub(ctx) {
   const menu = createMenu(CGEOM.menu);
-  const me = { x: 0, y: 0, d: 'up', mv: null, turn: 0, bump: 0, foot: 1, look: null, name: 'Player', rec: null, emote: null, placed: false };
+  const me = { x: 0, y: 0, d: 'up', mv: null, turn: 0, bump: 0, foot: 1, look: null, ap: null, name: 'Player', rec: null, emote: null, placed: false };          // (ap: the look's colours, center_look.js paintCode)
   const S = {
     room: null, grid: null, phase: 'closed', mode: 'room', net: 'off', why: null,
     walk: null,               // a tapped walk: { steps, face, after }
@@ -303,7 +303,7 @@ export function createCenterHub(ctx) {
       if (w.b) named.add(w.b);
       const g = w.b && !linked.has(w.b) ? byId.get(w.b) || null : null;
       if (g) linked.add(g.id);
-      out.push({ id: 'w:' + w.s, kind: 'walker', name: String(w.name).slice(0, 12), rec: recOf(w.rec) || (g ? recOf(g.rec) : null), gfx: gfxOf(w.av, w.s), x: w.x, y: w.y, d: w.d, listing: g, doing: !g ? 'arriving' : g.compatible ? 'here' : 'other', emote: w.emote && Number.isInteger(w.emote.e) ? w.emote.e : null });
+      out.push({ id: 'w:' + w.s, kind: 'walker', name: String(w.name).slice(0, 12), rec: recOf(w.rec) || (g ? recOf(g.rec) : null), gfx: gfxOf(w.av, w.s), ap: typeof w.ap === 'string' ? w.ap : null, x: w.x, y: w.y, d: w.d, listing: g, doing: !g ? 'arriving' : g.compatible ? 'here' : 'other', emote: w.emote && Number.isInteger(w.emote.e) ? w.emote.e : null });
     }
     const rest = [...byId.values()].filter((p) => !linked.has(p.id) && !named.has(p.id));
     const still = new Set(rest.map((p) => p.id));
@@ -653,9 +653,9 @@ export function createCenterHub(ctx) {
     view(path, base) {
       const c = { phase: S.phase, mode: S.mode, ready: !!S.room, people: [], hint: !S.room ? WORDS.noRoom : S.phase !== 'in' ? WORDS.starting : !S.online ? WORDS.away : S.net === 'connecting' ? WORDS.connecting : S.net === 'down' ? WORDS.offline : WORDS.hint, menu: null, look: null, emote: null, who: null, chat: null };
       if (inRoom()) {
-        const list = S.people.filter(inPicture).map((p) => { const v = dispOf(p); return { id: p.id, kind: p.kind, gfx: p.gfx, px: v.px, py: v.py, d: p.d, step: v.anim ? stepOf((v.anim - 1) % WALK.step, v.foot) : 0, name: p.name, emote: p.emote === null ? null : { e: p.emote, f: p.kind === 'walker' ? (S.tick >> 4) & 1 : 0 } }; });
+        const list = S.people.filter(inPicture).map((p) => { const v = dispOf(p); return { id: p.id, kind: p.kind, gfx: p.gfx, ap: p.ap || null, px: v.px, py: v.py, d: p.d, step: v.anim ? stepOf((v.anim - 1) % WALK.step, v.foot) : 0, name: p.name, emote: p.emote === null ? null : { e: p.emote, f: p.kind === 'walker' ? (S.tick >> 4) & 1 : 0 } }; });
         const v = VEC[me.mv ? me.mv.d : me.d], back = me.mv ? WALK.step - me.mv.t : 0;
-        list.push({ id: 'me', kind: 'me', gfx: lookFor(me.look, looks()), px: me.x * CELL - v[0] * back, py: me.y * CELL - v[1] * back, d: me.d, step: me.mv ? stepOf(me.mv.t, me.foot) : me.bump > WALK.bump - WALK.step / 2 ? me.foot : 0, name: me.name, emote: me.emote ? { e: me.emote.e, f: (S.tick >> 4) & 1 } : null });
+        list.push({ id: 'me', kind: 'me', gfx: lookFor(me.look, looks()), ap: me.ap, px: me.x * CELL - v[0] * back, py: me.y * CELL - v[1] * back, d: me.d, step: me.mv ? stepOf(me.mv.t, me.foot) : me.bump > WALK.bump - WALK.step / 2 ? me.foot : 0, name: me.name, emote: me.emote ? { e: me.emote.e, f: (S.tick >> 4) & 1 } : null });
         // top to bottom (the lower a trainer stands, the later they are drawn); on one row I am drawn last, so I am never hidden behind somebody on my own cell
         list.sort((a, b) => a.py - b.py || (a.kind === 'me' ? 1 : b.kind === 'me' ? -1 : 0) || a.px - b.px);
         c.people = list;
@@ -692,7 +692,7 @@ export function createCenterHub(ctx) {
     setRoom(room) { S.room = room || null; S.grid = room ? createGrid(room) : null; me.placed = false; },
     room: () => S.room,
     /** Who I am: { name, rec, look } (each optional; look: a look code). */
-    setMe(o) { if (!o) return; if (typeof o.name === 'string' && o.name) me.name = o.name.slice(0, 12); if ('rec' in o) me.rec = recOf(o.rec); if ('look' in o && (o.look === null || lookId(o.look) !== null)) me.look = o.look; },
+    setMe(o) { if (!o) return; if (typeof o.name === 'string' && o.name) me.name = o.name.slice(0, 12); if ('rec' in o) me.rec = recOf(o.rec); if ('look' in o && (o.look === null || lookId(o.look) !== null)) me.look = o.look; if ('ap' in o) me.ap = typeof o.ap === 'string' ? o.ap : null; },
     /** What the signs and the Center's own question say, from the ctl: a list of thoughts, a page each (or one string). Nothing: the words above. */
     setShares(text) { const list = Array.isArray(text) ? text.filter((c) => typeof c === 'string' && c) : typeof text === 'string' && text ? [text] : []; S.why = list.length ? list : null; },
     /**
@@ -721,7 +721,7 @@ export function createCenterHub(ctx) {
     /** The welcome of the tutorial area (the ctl asks once per browser). */
     tour() { if (inRoom()) note(WORDS.tour); },
     /** What the room is told about me: { name, rec, look, x, y, d }. */
-    me: () => ({ name: me.name, rec: me.rec, look: me.look, x: me.x, y: me.y, d: me.d }),
+    me: () => ({ name: me.name, rec: me.rec, look: me.look, ap: me.ap, x: me.x, y: me.y, d: me.d }),
     /** The people: walkers = center_net.js list(), players = hub_presence.js players() (names already safe text). */
     setRoster(o) {
       const r = o || {};

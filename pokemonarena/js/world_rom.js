@@ -890,7 +890,12 @@ export function loadWorld(romBytes) {
     return 'walker';
   }
 
-  function paletteOf(inf, paletteTag) {
+  function paletteOf(inf, paletteTag, colours) {
+    // (colours: 16 BGR555 values the CALLER composed from ROM palettes: look_paint.js, a trainer's COLOURS / HAIR. Checked for shape only.)
+    if (colours !== undefined && colours !== null) {
+      if (!colours || colours.length !== 16 || !Array.prototype.every.call(colours, (c) => Number.isInteger(c) && c >= 0 && c <= 0x7fff)) throw new WorldRomError('colours must be 16 BGR555 values');
+      return Uint16Array.from(colours);
+    }
     if (paletteTag !== undefined) {
       const p = paletteByTag(paletteTag);
       if (!p) throw new WorldRomError('no overworld sprite palette with tag 0x' + Number(paletteTag).toString(16));
@@ -922,15 +927,30 @@ export function loadWorld(romBytes) {
   }
 
   const frameCache = new Map();
-  function frameRGBA(id, f, flipX, paletteTag) {
+  function frameRGBA(id, f, flipX, paletteTag, colours) {
+    const inf = rawInfo(id);
+    if (colours !== undefined && colours !== null) {          // (not cached here: the caller keeps what it draws)
+      const d = frameData(inf, f);
+      return { width: inf.width, height: inf.height, rgba: spriteRGBA(d.buf, d.off, inf.width, inf.height, paletteOf(inf, undefined, colours), !!flipX) };
+    }
     const key = id + ':' + f + ':' + (flipX ? 1 : 0) + ':' + (paletteTag === undefined ? '' : paletteTag);
     let v = frameCache.get(key);
     if (v) return v;
-    const inf = rawInfo(id);
     const d = frameData(inf, f);
     v = { width: inf.width, height: inf.height, rgba: spriteRGBA(d.buf, d.off, inf.width, inf.height, paletteOf(inf, paletteTag), !!flipX) };
     frameCache.set(key, v);
     return v;
+  }
+  // one frame's PALETTE INDICES (0 = transparent), row by row, not flipped
+  function frameIndices(id, f) {
+    const inf = rawInfo(id), d = frameData(inf, f), w = inf.width, h = inf.height, tw = w >> 3, th = h >> 3;
+    if (d.off < 0 || d.off + tw * th * 32 > d.buf.length) throw new WorldRomError('sprite frame at 0x' + d.off.toString(16) + ' runs outside its data');
+    const out = new Uint8Array(w * h);
+    for (let ty = 0; ty < th; ty++) for (let tx = 0; tx < tw; tx++) {
+      const base = d.off + (ty * tw + tx) * 32;
+      for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { const b = d.buf[base + y * 4 + (x >> 1)]; out[(ty * 8 + y) * w + tx * 8 + x] = (x & 1) ? b >> 4 : b & 15; }
+    }
+    return { width: w, height: h, indices: out };
   }
 
   // inked (non-transparent) pixels of one frame
@@ -1052,7 +1072,8 @@ export function loadWorld(romBytes) {
      *  flipped, not checked: frame 3 of a three-picture sprite is the next sprite's art) */
     frame(id, f, opts) { return frameRGBA(id, f, false, opts && opts.paletteTag); },
     /**
-     * walker(id, dir, step, { paletteTag }?) -> { width, height, rgba, flipX, frame }
+     * walker(id, dir, step, { paletteTag, colours }?) -> { width, height, rgba, flipX, frame }
+     *   colours   16 BGR555 values to draw with instead of a tag's (look_paint.js composes them from ROM palettes only)
      *   dir   'down' | 'up' | 'left' | 'right'      step  0 standing, 1 and 2 the two walk frames
      * rgba is READY TO DRAW (already mirrored when the ROM's anim says so); flipX and frame say where it came from.
      * A walk cycle is step 1, 0, 2, 0 (8 game frames each in the ROM's walk anim).
@@ -1067,9 +1088,12 @@ export function loadWorld(romBytes) {
       const inf = walkQuality(rawInfo(id));
       if (!inf.steps) throw new WorldRomError('overworld graphics ' + id + ' is not a walker');
       const p = inf.steps[d][step];
-      const v = frameRGBA(id, p.frame, p.flipX, opts && opts.paletteTag);
+      const v = frameRGBA(id, p.frame, p.flipX, opts && opts.paletteTag, opts && opts.colours);
       return { width: v.width, height: v.height, rgba: v.rgba, flipX: p.flipX, frame: p.frame };
     },
+    /** indices(id, frameIndex) -> { width, height, indices: Uint8Array } the PALETTE INDEX of every pixel of a frame (0 = transparent), not flipped: what look_paint.js reads to find which
+     *  palette slots a person's hair is drawn in. walker(id, dir, step).frame says which frame a walker picture is. */
+    indices(id, f) { return frameIndices(id, f); },
     /** the trainers / people a player can look like, each LOOK once (the picture facing down, in the sprite's own
      *  colours): the player characters first (0 the boy, 89 the girl, 216 the boy in the girl's palette), then every
      *  NPC person in table order. 16x32, four directions, three DIFFERENT pictures per direction (standing and two

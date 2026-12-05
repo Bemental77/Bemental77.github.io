@@ -36,6 +36,13 @@
 //       `card` = the empty card (made: false, so the hub offers the new-trainer screens again, pre-filled) and keeps every other value; a v5 document that already had a `card` which is not a card (it was not valid
 //       v5) keeps it in the unknown bag first. Unknown keys INSIDE a card go to `card._unknown`. A build that only knows v5 opens a v6 document read-only until the page is reloaded with this build. NOTE for whoever
 //       deploys this: a stored v5 profile is upgraded the first time this build loads it (the v5 one going to history), as the v4 ones were.
+//   v7  the trainer's APPEARANCE: the card gains `paint` (the look's colours: a ROM sprite palette tag), `hair` (the look's hair colour: a ROM colour ramp), `cardBg` (the card's background) and `battleBg`
+//       (the background of the player's own battles), both ROM battle environment records. trainer_card.js has the shapes; every one is null = not chosen, which draws exactly what schema 6 drew.
+//       (`trophy`, the trophy the card shows, came in schema 6 without a bump as an OPTIONAL card key, INAPP.md TROPHIES; schema 7 keeps it exactly so and the migration does not touch it.)
+//       The migration adds the four keys, null, to a v6 card and keeps every other value; a v6 card that already carried one of those keys (it was not valid v6) keeps a value that is
+//       valid v7 and moves any other into `card._unknown` under a free name (`v6paint`, `v6paint_2`, ...); a `card` that is not an object is left to the repair, as in v6. A build that only knows v6 opens a v7
+//       document read-only until the page is reloaded with this build (it never writes it, never down-converts it). NOTE for whoever deploys this: a stored v6 profile is upgraded the first time this build
+//       loads it (the v6 one going to history), as the v5 ones were.
 // MIGRATIONS are pure functions of their input (they clone first and never throw on JSON input), run in order until
 // schemaVersion == CURRENT, and the whole chain is idempotent (a current document is returned unchanged). Fields the
 // next version does not model are NOT dropped: they are moved into the unknown-field bag `_unknown`.
@@ -60,14 +67,14 @@ import { defaultCodec } from './charset.js';
 import { PINNED, sha256Hex } from './rom.js';
 import { emptyCareer, CAREER_KEYS, checkCareer, normalizeCareer, foldMatch, matchIssue, battleCount } from './career_stats.js';
 import { emptyTower, checkTowerShape, normalizeTower, capBag, fitRejected } from './tower_record.js';
-import { emptyCard, cardIssues, repairCard, CARD_KEYS } from './trainer_card.js';
+import { emptyCard, cardIssues, repairCard, cardFieldIssue, CARD_KEYS, CARD_KEYS_V6, CARD_OPTIONAL_KEYS } from './trainer_card.js';
 
 // ---------------------------------------------------------------------------------------------
 // constants
 // ---------------------------------------------------------------------------------------------
 
 export const APP_ID = 'pokemonarena';
-export const SCHEMA_VERSION = 6;
+export const SCHEMA_VERSION = 7;
 export const EXPORT_FORMAT = 'pokemonarena-profile';
 export const EXPORT_VERSION = 1;
 export const EXPORT_MAX_BYTES = 8 * 1024 * 1024;
@@ -635,17 +642,53 @@ function migrate5to6(d) {
   if (!isObj(o)) return o;
   o.schemaVersion = 6;
   if (hasOwn.call(o, 'card')) {
-    if (cardIssues(o.card).length) {
+    if (cardIssuesV6(o.card).length) {
       let key = 'v5Card';          // a free name, as migrate4to5 does: the player's own unknown value of that name must not be written over
       for (let i = 2; (isObj(o._unknown) && hasOwn.call(o._unknown, key)) || hasOwn.call(o, key); i++) key = 'v5Card_' + i;
-      bagSet(o, key, o.card); o.card = emptyCard();
+      bagSet(o, key, o.card); o.card = emptyCardV6();
     }
-  } else o.card = emptyCard();
+  } else o.card = emptyCardV6();
+  return o;
+}
+/** The card schema 6 wrote (made, look, front, back, partner, and `trophy` when chosen: trainer_card.js CARD_KEYS_V6) and its strict check, which the 5 -> 6 step uses (the current check asks for the
+ *  schema 7 keys too). An optional key (trophy) is not in the empty card and may be left out, as in schema 6. */
+export function emptyCardV6() { const e = emptyCard(), o = {}; for (const k of CARD_KEYS_V6) if (!CARD_OPTIONAL_KEYS.includes(k)) o[k] = e[k]; return o; }
+export function cardIssuesV6(card) {
+  if (!isObj(card)) return ['card must be an object'];
+  const out = [];
+  for (const k of CARD_KEYS_V6) { if (!hasOwn.call(card, k)) { if (!CARD_OPTIONAL_KEYS.includes(k)) out.push('card.' + k + ' is missing'); } else { const why = cardFieldIssue(k, card[k]); if (why) out.push(why); } }
+  for (const k of Object.keys(card)) if (!CARD_KEYS_V6.includes(k) && k !== '_unknown') out.push('unexpected key ' + k);
+  return out;
+}
+
+/** v6 -> v7: the card gains the trainer's appearance (paint, hair, cardBg, battleBg), each null (= not chosen: what schema 6 drew). Every v6 key keeps its value (`trophy`, optional since schema 6, is
+ *  kept as it is, absent or not). A v6 card never carries those keys
+ *  (a v6 build files unknown card keys under card._unknown); one that does anyway keeps a value that is valid v7 (so a second run changes nothing) and has any other moved into the card's own unknown bag
+ *  under a free name (`v6<key>`, `v6<key>_2`, ...), the key starting null. A `card` that is not an object is left as it is (the repair makes it the empty card, as it did in v6). */
+function migrate6to7(d) {
+  const o = clone(d);
+  if (!isObj(o)) return o;
+  o.schemaVersion = 7;
+  if (isObj(o.card)) {
+    for (const k of CARD_KEYS) {
+      if (CARD_KEYS_V6.includes(k)) continue;
+      if (hasOwn.call(o.card, k) && cardFieldIssue(k, o.card[k]) !== null) {
+        let key = 'v6' + k;
+        for (let i = 2; (isObj(o.card._unknown) && hasOwn.call(o.card._unknown, key)) || hasOwn.call(o.card, key); i++) key = 'v6' + k + '_' + i;
+        bagSet(o.card, key, o.card[k]);
+        o.card[k] = null;
+      } else if (!hasOwn.call(o.card, k)) setOwn(o.card, k, null);
+    }
+    const ordered = {};          // the card's keys in CARD_KEYS order, then whatever else it holds (its bag) as it was
+    for (const k of CARD_KEYS) if (hasOwn.call(o.card, k)) setOwn(ordered, k, o.card[k]);          // (an optional key that is absent stays absent)
+    for (const k of Object.keys(o.card)) if (!CARD_KEYS.includes(k)) setOwn(ordered, k, o.card[k]);
+    o.card = ordered;
+  }
   return o;
 }
 
 /** version -> function taking a document of that version and returning one of the NEXT version. Pure; never throws. */
-export const MIGRATIONS = Object.freeze({ 1: migrate1to2, 2: migrate2to3, 3: migrate3to4, 4: migrate4to5, 5: migrate5to6 });
+export const MIGRATIONS = Object.freeze({ 1: migrate1to2, 2: migrate2to3, 3: migrate3to4, 4: migrate4to5, 5: migrate5to6, 6: migrate6to7 });
 
 /**
  * Bring a stored / imported document to CURRENT.

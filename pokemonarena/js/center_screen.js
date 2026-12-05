@@ -23,6 +23,8 @@
 import { centerWorld } from './center_world.js';
 import { CGEOM, WORDS, chatBox, chatInput } from './center_hub.js';
 import { CELL } from './center_room.js';
+import { paintOf } from './center_look.js';
+import { lookPaint } from './look_paint.js';
 
 /** A name tag: the font, how far below the top of the trainer's cell the plate begins (it laps over the soles: a name must not lie on the trainer in the next row), the plate's padding, the room between two
  *  plates, and how many of a plate's pixels across must stay under its own trainer's cell when it is moved aside. */
@@ -111,7 +113,8 @@ export function createScreen(ui, h) {
   const npcs = world.mapSprites(map).filter((s) => s.sprite && [...room.npcs, ...(room.guides || [])].some((n) => n.gfx === s.gfx && n.x === s.x && n.y === s.y))
     .map((s) => ({ x: s.px, y: s.py, w: s.sprite.width, h: s.sprite.height, rgba: s.sprite.rgba, feet: (s.y + 1) * CELL, order: 0 }));
   const pictures = new Map();
-  const walker = (gfx, d, step) => { const k = gfx + ':' + d + ':' + step; let v = pictures.get(k); if (!v) { v = world.ow.walker(gfx, d, step); pictures.set(k, v); } return v; };
+  // (ap: the look's colours, profile schema 7: look_paint.js draws them from the ROM's palettes; none, junk or colours the look cannot take: the ROM's own picture)
+  const walker = (gfx, d, step, ap) => { const k = gfx + ':' + d + ':' + step + ':' + (ap || ''); let v = pictures.get(k); if (!v) { v = ap ? lookPaint(world).walker(gfx, d, step, paintOf(ap)) : world.ow.walker(gfx, d, step); if (pictures.size > 600) pictures.delete(pictures.keys().next().value); pictures.set(k, v); } return v; };
   const emotes = world.emotes;
   const icon = (e, f) => { const m = emotes[e]; return m ? m.frames[f % m.frames.length] : null; };
   // a text's bitmap and the rows its letters really use (a font's cell is taller than its letters: the plate is as tall as the ink, not as the cell)
@@ -149,7 +152,7 @@ export function createScreen(ui, h) {
   function drawRoom(f, c) {
     f.blit(h.SCREEN_W, h.SCREEN_H, pic.under, 0, 0);
     const list = npcs.slice();
-    for (const p of c.people) { const s = walker(p.gfx, p.d, p.step); list.push({ x: p.px, y: p.py + CELL - s.height, w: s.width, h: s.height, rgba: s.rgba, feet: p.py + CELL, order: 1 }); }
+    for (const p of c.people) { const s = walker(p.gfx, p.d, p.step, p.ap); list.push({ x: p.px, y: p.py + CELL - s.height, w: s.width, h: s.height, rgba: s.rgba, feet: p.py + CELL, order: 1 }); }
     list.sort((a, b) => a.feet - b.feet || a.order - b.order);          // (the model already gave the trainers top to bottom: the sort is stable)
     for (const s of list) f.blit(s.w, s.h, s.rgba, s.x, s.y);
     f.blit(h.SCREEN_W, h.SCREEN_H, pic.over, 0, 0);
