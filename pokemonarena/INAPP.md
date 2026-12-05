@@ -1841,7 +1841,7 @@ and a screenshot lens), real phones, Safari, Firefox.
 
 ### BACKS: as built (2026-12-05)
 
-The owner: "we need significantly more back portraits for characgters also". Built on `arena-backs` (off prod `eca0087b`). Before: **8** back figures (the ROM's back table). After: **59**
+The owner: "we need significantly more back portraits for characgters also". Built on `arena-backs` (off prod `eca0087b`, rebased onto `d876ec10`, the TROPHIES commit: the trophy slot and the back picker share `trainer_hub.js` / `trainer_screen.js`; both kept). Before: **8** back figures (the ROM's back table). After: **59**
 (8 table entries + 0 untabled pictures + 51 palette variants). Everything drawn is the ROM's: its 8 back pictures, each in one of its own 16-colour palettes.
 
 **What the ROM holds: the 8 tabled pictures and NO untabled one.** The back table (`speciesgfx.js TRAINER_BACK_TABLE`, stride 24): every entry's frames are raw 64x64 4bpp at the data pointer, the palette at the
@@ -1885,15 +1885,17 @@ The 51 (label = back index: palette source @ ROM offset): 1B=8:head 22@0x5b489c 
 | the cache | the battle-state fingerprint includes the overlay, so a variant and its picture are two entries. Measured: after the intro (events 2 and 6) the two draw identical frames and palette RAM, so this costs one extra pre-roll and guards the cache's honesty; it does not fix a visible defect | `battle_sys.js fingerprint` |
 | the scene | `opts.playerBack` accepted below `BACK_FIGURE_COUNT` (was the table's 8) | `scene.js` |
 
-Tests (Node only; no browser was launched):
+Tests on the rebased tree (Node only; no browser was launched):
 - `pokemonarena_battle_trainer_test.mjs`: 54 passed, 0 failed, 23/23 mutants killed by their named check. New checks: A4 (59 = 8 + 51, grouped, every index once), V1 (back 0..7 identical to `trainerBack`),
   V2 (every variant decodes in the palette it names), V3 (the rule re-derived from the ROM gives `BACK_VARIANTS` exactly), V4 (labels), V5 (out of range), B1 / B2 (all 59 in the ROM's intro,
   standing, pixel-exact in their palette, nothing else changed), B4 (the throw: every frame of every picture, never the picture's own palette for a variant), B5 (the cache), B6 (a variant
   does not stay on a reused engine).
 - `pokemonarena_trainer_test.mjs --mutants`: 55 checks passed, 45/45 mutants killed. New: K5 (the BACK picker pages to all 59 with their labels; a variant taken is saved as its index);
-  goldens `back` and `edit-back` re-taken after looking at them (the picker's first page now shows 1, 1B, 1C; a saved `back: 1` still opens on picture 2, Lyra).
+  goldens `back` and `edit-back` re-taken after looking at them (the picker's first page now shows 1, 1B, 1C; a saved `back: 1` still opens on picture 2, Lyra). After the rebase the
+  merged `trainer.golden.json` (these two, TROPHIES' nine card screens) matched the render with no regeneration; the screens were looked at again.
 - `pokemonarena_trainer_card_test.mjs --mutants`: 39 passed, 0 failed, 55/55 mutants killed. New: C8 (a card holds every back figure).
-- `pokemonarena_hub_test.mjs --unit`: 90 passed, 0 failed. `pokemonarena_apps_test.mjs --unit`: 169 passed, 0 failed. Their browser sessions were not run.
+- `pokemonarena_hub_test.mjs --unit`: 91 passed, 0 failed. `pokemonarena_apps_test.mjs --unit`: 169 passed, 0 failed. Their browser sessions were not run.
+- `pokemonarena_trophies_test.mjs`: 37 passed, 0 failed.
 - `pokemonarena_anim_scene_test.mjs` with `ARENA_SKIP_MUTANTS=1` (stub animator): 40 passed, 2 failed. The 2 failures are the ROM-oracle checks 6 and 7: "Cannot find module
   gba/mgba/mgba_core.js". That file is in prod, but the sparse worktree this was built in does not check it out. The 5 TRAINER checks passed, including the two new ones (back 58 is handed
   over, 59 is not). The mutant half was not run, so the three TRAINER mutants were only checked to occur once in `scene.js`.
