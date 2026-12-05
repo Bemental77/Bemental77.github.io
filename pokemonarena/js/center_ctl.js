@@ -91,7 +91,9 @@ export function createCtl(env) {
       const w = centerWorld(env.rom);
       const grid = createGrid(w.room);
       room = w.room;
-      rules = roomRules({ walkable: grid.walkable, look: (c) => isLook(c, room.looks), emotes: room.emotes });
+      // a position the room takes is a cell a trainer can STAND on: a guide's cell (center_room.js grid.blocked) is refused like a wall, so a page of the build before the guides, which
+      // walks onto it, or a forged message, cannot put a trainer over a guide (center_net.js isPos)
+      rules = roomRules({ walkable: (x, y) => grid.walkable(x, y) && !grid.blocked(x, y), look: (c) => isLook(c, room.looks), emotes: room.emotes });
       app.setRoom(room);
     } catch (e) { roomError = e; safe(() => win.console.warn('[center] the room could not be read from the ROM', e)); }
     return !!room;
