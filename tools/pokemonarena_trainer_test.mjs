@@ -21,6 +21,7 @@
 //   C  the card step: YES, CHANGE, a part changed and back to the card, the figure's two pictures
 //   E  the card screen and the editor: no trainer, one, two (SWITCH), read-only refusals, an edit saved / unchanged / cancelled, the editor opened by its address
 //   F  failures: every refusal of the store said in words, the screen stays; nothing is pressed while saving
+//   Y  STYLE (profile schema 7): what the ROM offers, the four pickers, the ctl's writes; A on a picker's opening cell keeps what is stored (Y9, Y10: review finding L0)
 //   G  the pictures against trainer.golden.json; every text inside its room at the longest values; every front choice draws
 //   Z  a random walk of thousands of inputs: no fault, no text out of its room, the view stays plain JSON
 import fs from 'node:fs';
@@ -571,6 +572,65 @@ async function runNode(jsDir, verbose) {
       return t.card.paint === 0x1100 && t.card.hair === CH.dyes[2] && t.card.cardBg === CH.bgs[3] && t.card.battleBg === CH.bgs[5] && t.card.look === CL.lookCode(89) && t.card.front === 3 && !('trophy' in t.card) ? true : J(t.card);          // (the optional trophy, never chosen, stays left out)
     } finally { await M.done(); }
   });
+  // (review finding L0, 2026-12-05) A LOOK change keeps the stored hair colour and palette on purpose (its patch is { card: { look } }; apOf only stops drawing what the new look cannot
+  // show). The STYLE pickers then opened on DEFAULT and A, worded "A: keep it", wrote null over the stored choice. A stored background copy (11, 16) opened on THE BATTLE CHOOSES.
+  const LOOK_OWN = CH.looks.find((g) => (CH.paints[g] || []).length === 1);          // (a look with only its own palette)
+  const NPC_P = CH.paints[LOOK_NPC] || [];
+  const LOOK_TWIN = CH.looks.find((g) => g !== LOOK_NPC && (CH.paints[g] || []).length === 4 && CH.paints[g][0] === NPC_P[2]);          // (a look whose OWN palette is LOOK_NPC's third)
+  await check('Y9 A on a STYLE picker\'s OPENING cell keeps what is stored, the message box saying what this look cannot show (in its room): a hair colour on a look with no hair or one no ROM dye is, a palette this look cannot take (a look with only its own; an NPC look under a player palette) or that is its own, a stored background copy (opened on the record it draws like: 11 on 10, 16 on 12; the card drawn over it) and one this ROM does not draw, by A and by a tap; only a move to another cell, then A, changes it', () => {
+    const bad = [];
+    const say = (name, ok, what) => { if (!ok) bad.push(name + ' ' + J(what).slice(0, 300)); };
+    const openA = (card, row, moves) => {
+      const m = styleMk(card); openStyle(m, row);
+      for (const a of moves || []) m.hub.press(a);
+      const v = m.hub.view(), cur = m.st().edit.cur, fits = overflow(m.hub);
+      const fx = m.hub.press('a');
+      return { msg: v.msg, bg: v.trainer.bg, cur, fits, up: fxOf(fx, 'update'), path: m.hub.path() };
+    };
+    const kept = (r) => !r.up && r.path === 'trainer' && !r.fits.length;
+    // HAIR
+    const h1 = openA(styleCard(LOOK_BALD, { hair: CH.dyes[0] }), 1); say('hair on a look with no hair', kept(h1) && h1.cur === 0 && J(h1.msg) === J([W.hairHidden, W.editKeys]), h1);
+    const h2 = openA(styleCard(89, { hair: 7 }), 1); say('hair no ROM dye is', kept(h2) && h2.cur === 0 && J(h2.msg) === J([W.hairHidden, W.editKeys]), h2);
+    const h3 = openA(styleCard(89, { hair: 7 }), 1, ['right', 'left']); say('hair: away and back, then A', h3.up && J(h3.up.patch) === J({ card: { hair: null } }) && J(h3.msg) === J([W.hair.HAIR, W.editKeys]), h3);
+    const h4 = openA(styleCard(89, { hair: CH.dyes[3] }), 1); say('hair shown (control)', kept(h4) && h4.cur === 4 && h4.msg[0] === W.hair.HAIR, h4);
+    // COLOURS
+    say('the looks this check needs', LOOK_OWN !== undefined && LOOK_TWIN !== undefined && NPC_P.length === 4, [LOOK_OWN, LOOK_TWIN, NPC_P]);
+    const p1 = openA(styleCard(LOOK_OWN, { paint: NPC_P[2] }), 0); say('palette on a look with only its own', kept(p1) && p1.cur === 0 && J(p1.msg) === J([W.paintHidden, W.editKeys]), p1);
+    const p2 = openA(styleCard(LOOK_NPC, { paint: 0x1110 }), 0); say('a player palette on an NPC look', kept(p2) && p2.cur === 0 && J(p2.msg) === J([W.paintHidden, W.editKeys]), p2);
+    const p3 = openA(styleCard(LOOK_TWIN, { paint: NPC_P[2] }), 0); say('a palette that is this look\'s own', kept(p3) && p3.cur === 0 && p3.msg[0] === W.paint, p3);
+    const p4 = openA(styleCard(LOOK_NPC, { paint: 0x1110 }), 0, ['right', 'left']); say('palette: away and back, then A', p4.up && J(p4.up.patch) === J({ card: { paint: null } }) && p4.msg[0] === W.paint, p4);
+    // BACKGROUNDS: the copies found here from the ROM's own pictures (not from the ctl), then each opened in both pickers
+    const pic = (i) => fnv(B.envBackground(romBytes, i).rgba), copies = {};
+    for (let i = 0; i < B.ENV_COUNT; i++) if (!CH.bgs.includes(i)) { const j = CH.bgs.find((k) => pic(k) === pic(i)); if (j !== undefined) copies[i] = j; }
+    say('the copies (trainer_ctl.js bgCopies)', J(copies) === J({ 11: 10, 16: 12 }) && J(CH.bgSame) === J(copies), [copies, CH.bgSame]);
+    for (const [field, row] of [['cardBg', 2], ['battleBg', 3]]) {
+      for (const [src, dst] of Object.entries(copies)) { const r = openA(styleCard(89, { [field]: +src }), row); say(field + ' ' + src, kept(r) && r.bg === dst && r.cur === CH.bgs.indexOf(dst) + 1 && J(r.msg) === J([W[field], W.editKeys]), r); }
+      const u = openA(styleCard(89, { [field]: 200 }), row); say(field + ' 200 (not a ROM record)', kept(u) && u.cur === 0 && u.bg === null && J(u.msg) === J([W.bgHidden, W.editKeys]), u);
+      const mv = openA(styleCard(89, { [field]: 11 }), row, ['right', 'left']); say(field + ' 11: away and back, then A', mv.up && J(mv.up.patch) === J({ card: { [field]: 10 } }), mv);
+    }
+    const onCard = styleMk(styleCard(89, { cardBg: 11 })).hub.view().trainer.card; say('the card drawn over 10 for 11', onCard.cardBg === 10, onCard.cardBg);
+    // a TAP on the opening cell keeps too (a hover there first moves nothing)
+    const t = styleMk(styleCard(LOOK_BALD, { hair: CH.dyes[0] })); openStyle(t, 1);
+    const cell = t.hub.rects().find((x) => x.kind === 'cell' && x.index === 0); t.hub.pointer({ kind: 'move', x: cell.x + 3, y: cell.y + 3 });
+    const fxt = t.hub.pointer({ kind: 'click', x: cell.x + 3, y: cell.y + 3 }); say('a tap on the opening cell', !fxOf(fxt, 'update') && t.hub.path() === 'trainer', fxt);
+    return bad.length ? J(bad) : true;
+  });
+  await check('Y10 (finding L0, end to end: the ctl and trainer_store.js over a memory store) a hair colour and a palette chosen on one look survive LOOK changes to looks that cannot show them and A on STYLE > HAIR / COLOURS there: back on the first look, the stored card and the card drawn wear them again', async () => {
+    const M = await memStore();
+    try {
+      const a = await TST.createTrainer(M.store, { name: 'RED', card: { made: true, look: CL.lookCode(LOOK_NPC), front: 3 } });
+      const fresh = async () => { const m = mk(await HD.readHubData(M.store, pack)); const env = ctlFor(m, M.store); await env.ctl.refresh(); m.hub.goto('trainer'); return { m, env }; };
+      const upd = async (patch) => { const { env } = await fresh(); await env.ctl.effect({ app: 'trainer', type: 'update', profileId: a.id, field: Object.keys(patch.card)[0], patch }); };
+      const aOn = async (row) => { const { m, env } = await fresh(); openStyle(m, row); const u = fxOf(m.hub.press('a'), 'update'); if (u) await env.ctl.effect(u); return u; };
+      const dye = CH.dyes[2], paint = NPC_P[2];
+      await upd({ card: { hair: dye } }); await upd({ card: { paint } });
+      await upd({ card: { look: CL.lookCode(LOOK_BALD) } }); const u1 = await aOn(1);
+      await upd({ card: { look: CL.lookCode(LOOK_OWN) } }); const u2 = await aOn(0), u3 = await aOn(1);
+      await upd({ card: { look: CL.lookCode(LOOK_NPC) } });
+      const c = (await TST.listTrainers(M.store)).find((x) => x.id === a.id).card, ap = (await fresh()).m.hub.view().trainer.card.ap;
+      return !u1 && !u2 && !u3 && c.hair === dye && c.paint === paint && ap && ap.hair === dye && ap.paint === paint ? true : J([u1, u2, u3, c, ap]);
+    } finally { await M.done(); }
+  });
 
   /* ---------------------------------------------------------------------------------------------- the data-safety review (2026-11-19): each defect it reproduced, kept fixed */
   const notMade = { made: false, look: null, front: null, back: null, partner: null };
@@ -824,6 +884,16 @@ const NODE_MUTANTS = [
   { id: 'M44', file: 'profile.js', from: "if (!(isObj(incoming.card) && incoming.card.made === true) && isObj(existing.card) && existing.card.made === true) { p.card = clone(existing.card); report.card = 'kept'; } else report.card = 'replaced';", to: "report.card = 'replaced';", fails: 'D6' },
   { id: 'M45', file: 'trainer_hub.js', from: "step === 'back' ? backLabel(id) : String(id + 1)", to: 'String(id + 1)', fails: 'K5' },
   { id: 'M46', file: 'trainer_figures.js', from: "palette: f.kind === 'table' ? t.palette : readPalette(rom, f.palette - 0x08000000, 16) }", to: 'palette: t.palette }', fails: 'G3' },
+  // finding L0 (2026-12-05): A on a STYLE picker's opening cell keeps what is stored; each part of the fix reverted on its own
+  { id: 'M47', file: 'trainer_hub.js', from: '        if (keep) { host.draft[step] = null; return host.take(); }', to: '', fails: 'Y9' },
+  { id: 'M48', file: 'trainer_hub.js', from: '        if (keep) { host.draft[step] = null; return host.take(); }', to: '', fails: 'Y10' },
+  { id: 'M49', file: 'trainer_hub.js', from: '    if (onOpening(step, host) && i !== curOf(step, host, pk)) host.away[step] = true;', to: '', fails: 'Y9' },
+  { id: 'M50', file: 'trainer_hub.js', from: "const b = bgShown(r[step]); return b === null", to: "const b = bgList().includes(r[step]) ? r[step] : null; return b === null", fails: 'Y9' },
+  { id: 'M51', file: 'trainer_hub.js', from: '[hidden ? WORDS.hairHidden : word ?', to: '[word ?', fails: 'Y9' },
+  { id: 'M55', file: 'trainer_hub.js', from: '[hidden ? WORDS.paintHidden : pk.n > 1 ?', to: '[pk.n > 1 ?', fails: 'Y9' },
+  { id: 'M52', file: 'trainer_hub.js', from: 'msg: [hidden ? WORDS.bgHidden : WORDS[step], keys] };', to: 'msg: [WORDS[step], keys] };', fails: 'Y9' },
+  { id: 'M53', file: 'trainer_hub.js', from: 'ap: apOf(r), cardBg: bgShown(r.cardBg),', to: 'ap: apOf(r), cardBg: isInt(r.cardBg) && bgList().includes(r.cardBg) ? r.cardBg : null,', fails: 'Y9' },
+  { id: 'M54', file: 'trainer_ctl.js', from: 'bgs: bgChoices(rom), bgSame: bgCopies(rom) };', to: 'bgs: bgChoices(rom) };', fails: 'Y9' },
 ];
 async function runMutants() {
   let killed = 0, ran = 0;
