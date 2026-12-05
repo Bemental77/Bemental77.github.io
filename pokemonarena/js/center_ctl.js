@@ -11,9 +11,11 @@
 //     NO walks in OFFLINE; nothing was switched on. YES is remembered (CENTER_SEEN_KEY), so it is asked once per browser. The room's own connection is opened only after the switch is on.
 //     Leaving takes the room down and puts the switch back as the browser's stored switch says.
 //   * THE ANSWER IS THE PLAYER'S START CHOICE (CENTER_START_KEY, 2026-12-05): the game starts in the Center, so the question at its door would otherwise come at every start and every return.
-//     A NO that was ANSWERED (not a question dropped or withdrawn, not a visit that ended) is remembered: later visits walk in OFFLINE without asking. A YES is remembered too: later visits
-//     walk in ONLINE, and the chat says so in a line. The nurse offers GO ONLINE to an offline player and GO OFFLINE to an online one; either is remembered the same way. Never asked: asked as
-//     before. The service's first-time disclosure keeps its own rule (hub_presence.js: NO marks nothing, so GO ONLINE still shows it the first time); a stored switch that is on stays on.
+//     Every question whose answer is kept SAYS SO (center_hub.js WORDS.keep / WORDS.also / the nurse's). A NO that was ANSWERED (not a question dropped or withdrawn, not a visit that ended)
+//     is remembered: later visits walk in OFFLINE without asking. A YES is remembered too: later visits walk in ONLINE, and the chat says so in a line. The nurse offers GO ONLINE to an
+//     offline player and GO OFFLINE to an online one; either is remembered the same way, and GO OFFLINE switches Open to battles off (the stored switch too). Never asked: asked as before --
+//     including a player whose YES to the Center's question was given before it was a start choice (their switch off). The service's first-time disclosure keeps its own rule
+//     (hub_presence.js: NO marks nothing, so GO ONLINE still shows it the first time); a stored switch that is on walks in as before.
 //   * WHO IS IN THE ROOM. The room's walkers (center_net.js, topic version 2) and the board's open players (the service's players()) are handed to the model, which draws the first as
 //     walking trainers and the second at the spots. This page's own board id rides in its `here`, so the others know which listing is this walker's.
 //   * WHAT MUST HAPPEN IN A HIDDEN TAB runs on a timer or on the service's own events, never on the picture's frames (a browser stops those in a hidden tab): telling the room the board id,
@@ -281,8 +283,11 @@ export function createCtl(env) {
     const wasOn = svc.isOn();
     // the service's first-time disclosure is still to be asked: turnOn asks it, with the Center's sentence
     const generic = !wasOn && !!svc.mount && svc.mount.needsDisclosure();
-    // THE CENTER'S OWN QUESTION, for a player who was told what Open to battles lists but never what the CENTER lists. Nothing is switched on before YES
-    if (!generic && asksFirst && !told()) {
+    // THE CENTER'S OWN QUESTION, for a player who was told what Open to battles lists but never what the CENTER lists -- OR WHOSE YES TO IT WAS NOT A START CHOICE: said before the answer
+    // was kept for every start (CENTER_SEEN_KEY with no CENTER_START_KEY: that YES was for a visit they chose, when the Center was not where the game starts; review finding F7), while
+    // their switch is off (a switch that is on keeps working as it did: they are listed already). Nothing is switched on before YES
+    const toldNow = told() && (startChoice() !== null || wasOn);
+    if (!generic && asksFirst && !toldNow) {
       questioned = true;
       const yes = await askIn();
       if (g !== gen) return null;
@@ -369,14 +374,17 @@ export function createCtl(env) {
     redraw();
   }
   /**
-   * The nurse's GO OFFLINE (an ONLINE player, inside the room): the room's connection goes (bye: the others drop this trainer at once), Open to battles goes back to what the stored switch
-   * says, and the player stays in the room, OFFLINE. Remembered as the start choice: the next visit walks in offline too.
+   * The nurse's GO OFFLINE (an ONLINE player, inside the room): the room's connection goes (bye: the others drop this trainer at once), OPEN TO BATTLES GOES OFF -- the listing comes down
+   * and the chat closes, as the words say -- and the player stays in the room, OFFLINE. Remembered as the start choice: the next visit walks in offline too. A player whose STORED switch was
+   * on has it switched off too (persisted): left on, it would keep them on the public board while the game says they are offline, and list them again at every start (review finding F7).
    */
   function goOffline() {
     if (!online || !app.isIn()) return;
     remember('offline');
+    const stored = safe(() => svc.stored(), false);
     stopRoom();
-    putBack();
+    mine = false;
+    safe(() => svc.turnOff({ persist: stored }));                       // (the chat follows the service: it closes when the switch has gone off, syncChat)
     app.setOnline(false); app.setNet('off'); app.setRoster({ walkers: [], players: [] });
     app.chatSay(WORDS.chatOffline);
     redraw();

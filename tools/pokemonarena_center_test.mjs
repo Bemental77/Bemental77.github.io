@@ -613,15 +613,15 @@ async function runNode(jsDir, log, parts = { pure: true, ctl: true, block: null 
       // THE CENTER'S OWN QUESTION
       const w = mk({ outside: true }); w.hub.goto('center');
       const put = w.app.askIn(), q0 = w.dlg();
-      ok(put === true && q0 && q0.id === 'center:enter' && q0.armed === false && q0.pages === CH.WORDS.shares.length + 2 && w.st().phase === 'wait' && w.st().entering === true, 'M14a the Center\'s own question is put while the screen waits to be walked into, a page a thought (no sentence is cut in two by a page), and does not listen at once', J([put, q0, w.st()]));
+      ok(put === true && q0 && q0.id === 'center:enter' && q0.armed === false && q0.pages === CH.WORDS.shares.length + 3 && w.st().phase === 'wait' && w.st().entering === true, 'M14a the Center\'s own question is put while the screen waits to be walked into, a page a thought (no sentence is cut in two by a page), and does not listen at once', J([put, q0, w.st()]));
       w.press('a'); w.press('b');
       ok(w.dlg() && w.dlg().id === 'center:enter' && w.dlg().page === 0 && w.hub.path() === 'center', 'M14b ... for 0.6 s neither A nor B does anything (the A that opened the Center turns no page and answers nothing)', J(w.dlg()));
       w.tick(40);
       let words = ''; for (let i = 0; i < 20 && w.dlg() && w.dlg().more; i++) { words += ' ' + w.text(); w.press('a'); }
       const lastQ = w.dlg();
-      ok(/open to battles/.test(words) && /trainer name, record, look and where you stand/.test(words) && /public servers/.test(words) && /challenge you/.test(words) && /Nothing else is shared/.test(words) && /takes it all down/.test(words)
+      ok(/open to battles/.test(words) && /trainer name, record, look and where you stand/.test(words) && /public servers/.test(words) && /challenge you/.test(words) && /Nothing else is shared/.test(words) && /takes it all down/.test(words) && /answer is kept for every later start here/.test(words)
         && lastQ && lastQ.lines[0] === CH.WORDS.enterAsk && lastQ.choice && lastQ.choice.options.join() === 'YES,NO' && lastQ.choice.cursor === 1,
-        'M14c it says what walking in lists (the name, the record, the look, where you stand), where, that anyone can challenge, that nothing else is shared, and how it ends; then "Walk in?" YES / NO with NO highlighted', words + ' | ' + J(lastQ));
+        'M14c it says what walking in lists (the name, the record, the look, where you stand), where, that anyone can challenge, that nothing else is shared, how it ends, and that the answer is kept for every later start; then "Walk in?" YES / NO with NO highlighted', words + ' | ' + J(lastQ));
       const n0 = w.log.length; w.press('a');
       const ans = w.log.slice(n0);
       ok(w.hub.path() === 'center' && w.st().phase === 'wait' && w.st().entering === false && !w.dlg() && ans.some((e) => e.type === 'dialog' && e.id === 'center:enter' && e.value === 1 && e.app === 'center') && !ans.some((e) => e.type === 'screen'),
@@ -1415,6 +1415,8 @@ async function runCtl(jsDir, ok, guard, M) {
     // THE START CHOICE (2026-12-05; review findings F6, F7, F8). The game starts in the Center, so its door question came at every start and every return: the ANSWER is now remembered
     // (CENTER_START_KEY). NO: later visits walk in OFFLINE without asking. YES: later visits walk in ONLINE and the chat says so. The nurse offers GO ONLINE and GO OFFLINE, and either is
     // remembered. GO ONLINE is one at a time: a second press while the first is starting must not open a second room connection (which outlived leaving and kept saying "here").
+    // Second pass (F7): a YES given before the answer was a start choice is asked again (g), every kept answer says so before it is given (h), GO OFFLINE really goes offline for a
+    // player whose stored switch is on (i), and a browser that cannot remember is asked even with its switch on (j).
     spy.length = 0;
     const said = (n, k) => spy.filter((x) => x.ch === N.CENTER_CHANNEL && x.m.name === n && x.m.k === k);
     const lines = (w) => (w.hub.view().center.chat || { lines: [] }).lines.map((l) => l.text);
@@ -1452,21 +1454,18 @@ async function runCtl(jsDir, ok, guard, M) {
     const dUp = await settle(() => d.st().online === true && d.hook.center.state().inside, 6000);
     ok(start(c) === 'offline' && c.win.localStorage.getItem('arena.open.seen') === null && dOff && dnOpts === 'GO ONLINE,STAY OFFLINE' && dAsked && dUp && start(d) === 'online' && d.win.localStorage.getItem('arena.open.seen') === '1' && d.win.localStorage.getItem(CC.CENTER_SEEN_KEY) === '1',
       'K14b NO to the first-time disclosure is remembered the same way (a later start walks in offline, unasked), while the disclosure itself marks nothing: the nurse\'s GO ONLINE still shows it the first time, and YES there is remembered as ONLINE', J([start(c), dOff, dnOpts, dAsked, dUp, d.win.localStorage.store]));
-    // (c) a remembered YES: a later start walks in ONLINE, unasked, and the chat says so; so does a player who said YES before the choice was kept (told, nothing stored)
+    // (c) a remembered YES: a later start walks in ONLINE, unasked, and the chat says so (a player who said YES before the choice was kept is asked again: K14g)
     const e = page('?net=local&opendisc=1&ctrname=Eve&ctrav=' + lk(10), { local: { ...d.win.localStorage.store } });
     e.go('center');
     const eIn = await inRoom(e);
     await settle(() => said('Eve', 'here').length > 0);
-    const f = page('?net=local&opendisc=1&ctrname=Fay&ctrav=' + lk(11), { local: { 'arena.open.seen': '1', [CC.CENTER_SEEN_KEY]: '1' } });
-    f.go('center');
-    const fIn = await inRoom(f);
     // ... and YES at the door, to the first-time disclosure, is what is remembered (the player who answered it is asked nothing at the next start)
     const i = page('?net=local&opendisc=1&ctrname=Ida&ctrav=' + lk(14));
     i.go('center');
     await settle(() => i.dlg() && i.dlg().id === 'presence:disclosure'); i.read(); i.last(); i.press('up'); i.press('a');          // YES
     const iIn = await inRoom(i);
-    ok(eIn && !e.dlg() && e.st().online === true && said('Eve', 'here').length > 0 && lines(e).includes(CH.WORDS.chatAuto) && fIn && !f.dlg() && lines(f).includes(CH.WORDS.chatAuto) && iIn && start(i) === 'online' && !lines(i).includes(CH.WORDS.chatAuto),
-      'K14c YES is remembered (here: to the first-time disclosure at the door): a later start walks in ONLINE without asking, and the chat says so in a line (also for a player who said YES before the choice was kept); the visit that asked says nothing of the kind', J([eIn, e.dlg() && e.dlg().id, lines(e), fIn, lines(f), iIn, start(i), lines(i)]));
+    ok(eIn && !e.dlg() && e.st().online === true && said('Eve', 'here').length > 0 && lines(e).includes(CH.WORDS.chatAuto) && iIn && start(i) === 'online' && !lines(i).includes(CH.WORDS.chatAuto),
+      'K14c YES is remembered (here: to the first-time disclosure at the door): a later start walks in ONLINE without asking, and the chat says so in a line; the visit that asked says nothing of the kind', J([eIn, e.dlg() && e.dlg().id, lines(e), iIn, start(i), lines(i)]));
     // (d) the nurse's GO OFFLINE, to an online player: the room is told bye, the switch goes back, the player stays in the room OFFLINE, and it is remembered; GO ONLINE puts them back
     const g = page('?net=local&ctrname=Gus&ctrav=' + lk(12), { seed: 1 });
     g.go('center'); await inRoom(g);
@@ -1506,7 +1505,66 @@ async function runCtl(jsDir, ok, guard, M) {
     const ghost = spy.slice(n0).filter((x) => x.ch === N.CENTER_CHANNEL && x.m.name === 'Hal' && x.m.k === 'here');
     ok(hOff && sids.length === 1 && ghost.length === 0 && h.hook.center.state().inside === false,
       'K14e GO ONLINE pressed again while the first is starting opens ONE room connection, and after leaving nothing goes on saying "here" for the player', J([hOff, starts, sids, ghost.length]));
-    ok([a, b, c, d, e, f, g, h, i].every((x) => x.hub.faults().length === 0), 'K14f nothing threw', J([a, b, c, d, e, f, g, h, i].map((x) => x.hub.faults().length)));
+    // (g) A YES GIVEN BEFORE THE ANSWER WAS A START CHOICE (review finding F7, second pass): told what the Center lists (CENTER_SEEN_KEY) when the Center was only reached on purpose, no
+    // start choice kept, the switch off. A START must not list them unasked: the Center's question is put again, nothing is published before the answer, and the answer is kept from then
+    // on. A player whose stored switch is ON walks in as before (they are listed already: K5c)
+    const allWords = (w) => { let s = ''; for (let k = 0; k < 20 && w.dlg() && w.dlg().more; k++) { s += ' ' + w.text(); w.press('a'); } return s + ' ' + (w.text() || ''); };
+    const f = page('?net=local&opendisc=1&ctrname=Fay&ctrav=' + lk(11), { local: { 'arena.open.seen': '1', [CC.CENTER_SEEN_KEY]: '1' } });
+    f.go('center');
+    const fAsked = await settle(() => f.dlg() && f.dlg().id === 'center:enter');
+    await sleep(200);
+    const fQuiet = said('Fay', 'here').length === 0 && !f.svc.isOn() && f.st().phase === 'wait' && f.hook.center.wire.sent === 0;
+    f.read(); const fWords = allWords(f); f.press('up'); f.press('a');                               // YES (the question's last page is on the screen)
+    const fIn = await inRoom(f);
+    const f2 = page('?net=local&opendisc=1&ctrname=Fay&ctrav=' + lk(11), { local: { ...f.win.localStorage.store } });          // the next START of the game
+    f2.go('center');
+    const f2In = await inRoom(f2);
+    const sv = page('?net=local&opendisc=1&ctrname=Vic&ctrav=' + lk(12), { local: { 'arena.open': '1', 'arena.open.seen': '1', [CC.CENTER_SEEN_KEY]: '1' } });
+    await sv.svc.ready; await settle(() => sv.svc.isOn());
+    sv.go('center');
+    const svIn = await inRoom(sv);
+    ok(fAsked && fQuiet && fIn && start(f) === 'online' && said('Fay', 'here').length > 0 && f2In && !f2.dlg() && lines(f2).includes(CH.WORDS.chatAuto) && svIn && !sv.dlg() && sv.st().online === true,
+      'K14g a player who said YES to the Center\'s question BEFORE it was a start choice (told, nothing kept, switch off) is asked it again at a START, before anything is published; the answer is kept (the next start walks in ONLINE, with the line); a player whose stored switch is on walks in as before', J([fAsked, fQuiet, fIn, start(f), f2In, f2.dlg() && f2.dlg().id, lines(f2), svIn, sv.dlg() && sv.dlg().id]));
+    // (h) EVERY QUESTION WHOSE ANSWER IS KEPT SAYS SO, before it is answered: the Center's own question, the first-time disclosure asked at the door, and the nurse's GO ONLINE / GO OFFLINE
+    const j = page('?net=local&opendisc=1&ctrname=Jo&ctrav=' + lk(13));
+    j.go('center');
+    await settle(() => j.dlg() && j.dlg().id === 'presence:disclosure'); j.read();
+    const jWords = allWords(j); j.press('a');                                                        // NO (highlighted)
+    await walkedIn(j); await sleep(100);
+    // (the nurse's words from the first page on; B on the last page is the last option, STAY OFFLINE / STAY HERE, which changes nothing)
+    const nurseWords = async (w) => { w.click(room.nurse.x * 16 + 8, room.nurse.y * 16 + 8); w.tick(400); const up = await settle(() => w.dlg() && w.dlg().id === 'center:nurse', 6000); w.read(); const t = up ? allWords(w) : ''; w.press('b'); return t; };
+    const jnWords = await nurseWords(j);
+    const fnWords = await nurseWords(f2);
+    const kept = /answer is kept for every later start here/;
+    ok(kept.test(fWords) && /Walk in\?/.test(fWords) && kept.test(jWords) && /Go open to battles\?/.test(jWords) && /GO ONLINE is kept/.test(jnWords) && /GO OFFLINE switches OPEN TO BATTLES off/.test(fnWords) && /every later start walks you in offline/.test(fnWords),
+      'K14h every question whose answer is kept says so before it is answered: the Center\'s own question, the first-time disclosure asked at the door, the nurse\'s GO ONLINE (offline) and GO OFFLINE (online)', J([fWords.slice(-200), jWords.slice(-260), jnWords.slice(0, 200), fnWords.slice(0, 260)]));
+    // (i) GO OFFLINE FOR A PLAYER WHOSE STORED SWITCH IS ON (review finding F7, second pass): offline means offline -- the listing comes down, the stored switch goes off, the chat closes --
+    // so the game's "You are offline" is true; the next start walks in offline, unasked, with nothing listed
+    const so = page('?net=local&ctrname=Sol&ctrav=' + lk(14), { local: { 'arena.open': '1', 'arena.open.seen': '1' }, seed: 3 });
+    await so.svc.ready; await settle(() => so.svc.isOn());
+    so.go('center'); const soIn = await inRoom(so);
+    const soSeen = await settle(() => g.people().some((p) => p.name === 'Sol'), 3000);
+    const soOn = so.st().online === true && so.svc.isOn() && so.hook.center.state().chatOpen === true;
+    await nurse(so); so.press('up'); so.press('a');                                                 // GO OFFLINE (STAY HERE is highlighted)
+    const soOff = await settle(() => so.st().online === false && so.hook.center.state().inside === false && !so.svc.isOn() && so.hook.center.state().chatOpen === false, 3000);
+    const soGone = await settle(() => !g.people().some((p) => p.name === 'Sol'), 3000);
+    await sleep(100);
+    const so2 = page('?net=local&ctrname=Sol&ctrav=' + lk(14), { local: { ...so.win.localStorage.store }, seed: 3 });
+    await so2.svc.ready; await sleep(200);
+    so2.go('center'); const so2In = await walkedIn(so2); await sleep(150);
+    ok(soIn && soSeen && soOn && soOff && soGone && so.win.localStorage.getItem('arena.open') !== '1' && start(so) === 'offline' && lines(so).includes(CH.WORDS.chatOffline) && so2In && !so2.dlg() && so2.st().online === false && !so2.svc.isOn(),
+      'K14i GO OFFLINE for a player whose stored switch is on: Open to battles goes off (the stored switch too), the others stop seeing them, the chat closes, and the next start walks in offline with nothing listed', J([soIn, soSeen, soOn, soOff, soGone, so.svc.status(), so.win.localStorage.getItem('arena.open'), start(so), so2In, so2.st().online, so2.svc.status()]));
+    // (j) A BROWSER THAT CANNOT REMEMBER (storage blocked) was never told what the Center lists, so with Open to battles already on (switched on in this page) it is still asked at the door,
+    // before anything of the Center's is published: an on switch alone is no answer to the Center's question (review finding F7, second pass: toldNow needs told() AND a kept answer or the switch)
+    const ned = page('?net=local&opendisc=1&ctrname=Ned&ctrav=' + lk(15), { local: { 'arena.open.seen': '1' }, blocked: true });
+    await ned.svc.ready; await ned.svc.turnOn({ persist: false });
+    const nedOn = ned.svc.isOn();
+    ned.go('center');
+    const nedAsked = await settle(() => ned.dlg() && ned.dlg().id === 'center:enter');
+    await sleep(150);
+    ok(nedOn && nedAsked && said('Ned', 'here').length === 0 && ned.st().phase === 'wait' && !lines(ned).includes(CH.WORDS.chatAuto),
+      'K14j a browser that cannot remember the answer is asked at the door even with Open to battles already on, and nothing of the Center\'s is published before the answer', J([nedOn, nedAsked, said('Ned', 'here').length, ned.st().phase]));
+    ok([a, b, c, d, e, f, f2, sv, j, so, so2, g, h, i, ned].every((x) => x.hub.faults().length === 0), 'K14f nothing threw', J([a, b, c, d, e, f, f2, sv, j, so, so2, g, h, i, ned].map((x) => x.hub.faults().length)));
   });
 
   // two players in the room who can ask each other (a short answer time: 3 s in place of 25)
@@ -1768,7 +1826,7 @@ async function runCtl(jsDir, ok, guard, M) {
     const roomMsgs = world.published.filter((r) => r.m.t === N.KIND), boardMsgs = world.published.filter((r) => r.m.t !== N.KIND);
     ok(ain && roomMsgs.length > 0 && roomMsgs.every((r) => r.t === N.CENTER_TOPIC) && boardMsgs.length > 0 && boardMsgs.every((r) => r.t === 'bemental/arena/open/1') && N.CENTER_TOPIC === 'bemental/arena/center/2' && world.clients.every((c) => c.url === 'wss://double:1/mqtt'),
       'K10b after YES the room speaks on ITS OWN topic (bemental/arena/center/2) and the board on the board\'s: nothing of the room is ever published on the board\'s topic', J([roomMsgs.slice(0, 1), [...new Set(world.published.map((r) => r.t))]]));
-    const b = page(QM, { mqtt: mq, seed: 1, local: { 'arena.open.seen': '1', [CC.CENTER_SEEN_KEY]: '1' } });
+    const b = page(QM, { mqtt: mq, seed: 1, local: { 'arena.open.seen': '1', [CC.CENTER_SEEN_KEY]: '1', [CC.CENTER_START_KEY]: 'online' } });          // (YES at the door, kept as the start choice)
     b.go('center');
     const bin = await inRoom(b);
     await settle(() => a.people().some((p) => p.kind === 'walker' && p.doing === 'here') && b.people().some((p) => p.kind === 'walker' && p.doing === 'here'), 15000);
@@ -1881,11 +1939,11 @@ const NODE_MUTANTS = [
   { id: 'NN18', part: 'pure', file: 'center_net.js', from: "    if (m.rec) o.rec = m.rec;\n    return o;", to: "    if (m.rec) o.rec = m.rec;\n    if (m.team) o.team = m.team;\n    return o;", fails: 'N7a2' },
   { id: 'NC38', part: 'ctl', file: 'center_net.js', from: "    if (m.rec) o.rec = m.rec;\n    return o;", to: "    if (m.rec) o.rec = m.rec;\n    o.team = 'SECRET';\n    return o;", fails: 'K1g' },
   // ---- nothing is published before the player has said YES to what the CENTER lists
-  { id: 'NC20', part: 'ctl', file: 'center_ctl.js', from: "    if (!generic && asksFirst && !told()) {", to: "    if (false) {", fails: 'K7a' },
+  { id: 'NC20', part: 'ctl', file: 'center_ctl.js', from: "    if (!generic && asksFirst && !toldNow) {", to: "    if (false) {", fails: 'K7a' },
   { id: 'NC21', part: 'ctl', file: 'center_ctl.js', from: "      const yes = await askIn();\n", to: "      svc.turnOn({ persist: false }); const yes = await askIn();\n", fails: 'K7b' },
   { id: 'NC22', part: 'ctl', file: 'center_ctl.js', from: "      const yes = await askIn();\n", to: "      const yes = await askIn(); markTold();\n", fails: 'K7d' },
   { id: 'NC23', part: 'ctl', file: 'center_ctl.js', from: "      markTold();\n    }\n", to: "    }\n", fails: 'K7f' },
-  { id: 'NC24', part: 'ctl', file: 'center_ctl.js', from: "    if (!generic && asksFirst && !told()) {", to: "    if (!generic && asksFirst && !told() && !wasOn) {", fails: 'K7g' },
+  { id: 'NC24', part: 'ctl', file: 'center_ctl.js', from: "    if (!generic && asksFirst && !toldNow) {", to: "    if (!generic && asksFirst && !toldNow && !wasOn) {", fails: 'K7g' },
   { id: 'NC25', part: 'ctl', file: 'center_ctl.js', from: "    if (generic) markTold();", to: "    if (generic && false) markTold();", fails: 'K1h' },
   { id: 'NC26', part: 'ctl', file: 'center_ctl.js', from: "    await svc.ready;\n    await welcomeDecided();\n    if (g !== gen || !centerOpen()) return;\n", to: "    await svc.ready;\n    await welcomeDecided();\n", fails: 'K7j' },
   // 2026-12-05: the tutorial area, the guides, the chat
@@ -1896,7 +1954,7 @@ const NODE_MUTANTS = [
   { id: 'NC31', part: 'ctl', file: 'center_ctl.js', from: "    const want = (inside && online) || safe(() => svc.isOn(), false);", to: "    const want = inside && online;", fails: 'K11d' },
   { id: 'NC32', part: 'ctl', file: 'center_ctl.js', from: "    if (askingDisc) { askingDisc = false; safe(() => svc.withdrawDisclosure()); }", to: "", fails: 'K12a' },
   { id: 'NC40', part: 'ctl', file: 'center_ctl.js', from: "(safe(() => svc.stored(), false) ? WORDS.sharesStay : WORDS.sharesEnd)", to: "WORDS.sharesEnd", fails: 'K7h' },
-  { id: 'NC41', part: 'ctl', file: 'center_ctl.js', from: "safe(() => !!env.storage && env.storage.getItem(CENTER_SEEN_KEY) === '1', false);", to: "safe(() => !env.storage || env.storage.getItem(CENTER_SEEN_KEY) === '1', false);", fails: 'K7k' },
+  { id: 'NC41', part: 'ctl', file: 'center_ctl.js', from: "safe(() => !!env.storage && env.storage.getItem(CENTER_SEEN_KEY) === '1', false);", to: "safe(() => !env.storage || env.storage.getItem(CENTER_SEEN_KEY) === '1', false);", fails: 'K14j' },
   // ---- somebody asks: the Center's dialogs make way; one question at a time; two who ask each other
   { id: 'NC27', part: 'ctl', file: 'center_ctl.js', from: "    app.makeWay();\n", to: "", fails: 'K8a' },
   { id: 'NC28', part: 'ctl', file: 'center_ctl.js', from: "      const waits = mutual && String(svc.boardId()) > String(p.s);", to: "      const waits = mutual;", fails: 'K8d' },
@@ -1923,11 +1981,20 @@ NODE_MUTANTS.push(
   { id: 'NF5', part: 'ctl', file: 'center_ctl.js', from: "{ autoSaid = true; app.chatSay(WORDS.chatAuto); }", to: '{ autoSaid = true; }', fails: 'K14c' },
   { id: 'NF6', part: 'ctl', file: 'center_ctl.js', from: "      else if (eff.type === 'go-offline') goOffline();\n", to: '', fails: 'K14d' },
   { id: 'NF7', part: 'ctl', file: 'center_hub.js', from: "if (S.online && value === 1) return [eff('go-offline')]; ", to: '', fails: 'K14d' },
-  { id: 'NF8', part: 'ctl', file: 'center_ctl.js', from: "    remember('offline');\n    stopRoom();", to: '    stopRoom();', fails: 'K14d' },
+  { id: 'NF8', part: 'ctl', file: 'center_ctl.js', from: "    remember('offline');\n    const stored = safe(() => svc.stored(), false);", to: '    const stored = safe(() => svc.stored(), false);', fails: 'K14d' },
   { id: 'NF9', part: 'ctl', file: 'center_ctl.js', from: "    remember('online');                                                  // (GO ONLINE is the player's start choice too)\n", to: '', fails: 'K14d2' },
   { id: 'NF10', part: 'ctl', file: 'center_ctl.js',
     from: "    if (online || inside || goingOn === gen || !app.isIn()) return;\n    const g = gen;\n    goingOn = g;\n    let ok = false;\n    try { ok = await goOnline(g); } finally { if (goingOn === g) goingOn = 0; }\n    if (g !== gen || !ok || online || inside || !app.isIn()) {",
     to: "    if (online || !app.isIn()) return;\n    const g = gen;\n    const ok = await goOnline(g);\n    if (g !== gen || !ok || !app.isIn()) {", fails: 'K14e' },
+  // second pass (F7): each undoes one piece of it
+  { id: 'NF11', part: 'ctl', file: 'center_ctl.js', from: "    const toldNow = told() && (startChoice() !== null || wasOn);", to: '    const toldNow = told();', fails: 'K14g' },
+  { id: 'NF12', part: 'ctl', file: 'center_ctl.js', from: "    const toldNow = told() && (startChoice() !== null || wasOn);", to: '    const toldNow = told() && startChoice() !== null;', fails: 'K14g' },
+  { id: 'NF13', part: 'ctl', file: 'center_hub.js', from: "pages: [...sharePages(), ...pagesOf(WORDS.keep), [WORDS.enterAsk, '']]", to: "pages: [...sharePages(), [WORDS.enterAsk, '']]", fails: 'K14h' },
+  { id: 'NF14', part: 'ctl', file: 'center_hub.js', from: "listed too. ' + KEPT,", to: "listed too.',", fails: 'K14h' },
+  { id: 'NF15', part: 'ctl', file: 'center_hub.js', from: "pages: [...pagesOf(WORDS.nurseOnKept), ...pagesOf(WORDS.nurseOff)]", to: 'pages: pagesOf(WORDS.nurseOff)', fails: 'K14h' },
+  { id: 'NF16', part: 'ctl', file: 'center_hub.js', from: "...pagesOf(WORDS.nurse), ...pagesOf(WORDS.nurseOffKept), ...pagesOf(WORDS.nurseAsk)]", to: '...pagesOf(WORDS.nurse), ...pagesOf(WORDS.nurseAsk)]', fails: 'K14h' },
+  { id: 'NF17', part: 'ctl', file: 'center_ctl.js', from: "    safe(() => svc.turnOff({ persist: stored }));", to: '    putBack();', fails: 'K14i' },
+  { id: 'NF18', part: 'ctl', file: 'center_ctl.js', from: "    safe(() => svc.turnOff({ persist: stored }));", to: '    safe(() => svc.turnOff({ persist: false }));', fails: 'K14i' },
 );
 async function runNodeMutants() {
   let killed = 0, ran = 0;
@@ -2401,7 +2468,7 @@ const BROWSER_MUTANTS = [
   { id: 'BM3', file: '/pokemonarena/center.html', from: "      for (var i = 0; i < keep.length; i++) if (from.get(keep[i]) !== null) to.set(keep[i], from.get(keep[i]));", to: "      to = from;", fails: 'CB0a' },
   { id: 'BM4', file: '/pokemonarena/js/center_hub.js', from: "    else if (a.kind === 'thing') { if (S.grid.facing(me.x, me.y, me.d) === a.thing) fx.push(...use(a.thing)); }", to: "    else if (a.kind === 'thing') { /* nothing */ }", fails: 'CB9a' },
   { id: 'BM5', file: '/pokemonarena/js/center_ctl.js', from: "      win.setTimeout(() => { if (inside && !leaving && !svc.isOn()) { stopRoom(); run(app.kick('off')); } }, 0);", to: "", fails: 'CB10a' },
-  { id: 'BM6', file: '/pokemonarena/js/center_ctl.js', from: "    if (!generic && asksFirst && !told()) {", to: "    if (false) {", fails: 'CB13a' },
+  { id: 'BM6', file: '/pokemonarena/js/center_ctl.js', from: "    if (!generic && asksFirst && !toldNow) {", to: "    if (false) {", fails: 'CB13a' },
   { id: 'BM7', file: '/pokemonarena/js/center_ctl.js', from: "    app.makeWay();\n", to: "", fails: 'CB14a' },
 ];
 async function runBrowserMutants() {

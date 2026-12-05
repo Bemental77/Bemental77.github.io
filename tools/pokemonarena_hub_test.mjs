@@ -175,19 +175,40 @@ function checkModel(M) {
   // WHERE THE PAGE OPENS (startPlan; review findings F5, F6, F9 of 2026-12-05): START is a fresh load of the bare address, and nothing else is. (Each call is guarded, so a build without
   // the rule fails these checks BY NAME instead of on a TypeError.)
   const SP = (o) => { try { return M.startPlan({ path: 'main', bare: true, state: null, back: null, fromArena: false, off: null, center: true, ...(o || {}) }); } catch (err) { return { threw: String(err && err.message) }; } };
-  const RM = (...a) => { try { return M.returnMark(...a); } catch (err) { return 'threw'; } };
+  const RR = (...a) => { try { return M.returnRecord(...a); } catch (err) { return 'threw'; } };
+  const RF = (...a) => { try { return M.returnFor(...a); } catch (err) { return 'threw'; } };
+  const EP = (...a) => { try { return M.entryPath(...a); } catch (err) { return 'threw'; } };
   const IA = (...a) => { try { return M.inArena(...a); } catch (err) { return 'threw'; } };
   const HSt = (s) => { try { return M.isHubState(s); } catch (err) { return 'threw'; } };
   const SPo = (o) => ({ path: o.path, openedAt: o.openedAt, start: o.start });
+  const START_ENTRY = { arenaHub: 'center', trail: ['center'], start: true };
   t('start: a fresh load of the bare address is START: the Trainer Center, which the first-visit opening reads as the main menu', J(SP()) === J({ path: 'center', openedAt: 'main', start: true }), J(SP()));
   t('start: a RELOAD of the main menu (the entry the page marked) stays on the main menu, so its history keeps working (F5)', J(SP({ state: { arenaHub: 'main', trail: [] } })) === J({ path: 'main', openedAt: 'main', start: false }), J(SP({ state: { arenaHub: 'main', trail: [] } })));
-  t('start: a reload of the START\'s own entry (#center, marked start) is still read as the start: the first-visit opening is offered again (F9); a #center the page did not mark as one is an invite link', J(SP({ path: 'center', bare: false, state: { arenaHub: 'center', trail: ['center'], start: true } })) === J({ path: 'center', openedAt: 'main', start: false }) && J(SP({ path: 'center', bare: false, state: { arenaHub: 'center', trail: ['center'] } })) === J({ path: 'center', openedAt: 'center', start: false }) && J(SP({ path: 'center', bare: false })) === J({ path: 'center', openedAt: 'center', start: false }) && SP({ path: 'quick', bare: false, state: { arenaHub: 'quick', trail: ['quick'], start: true } }).openedAt === 'quick', J(SP({ path: 'center', bare: false, state: { arenaHub: 'center', trail: ['center'], start: true } })));
-  t('start: BACK TO HUB from a page the hub left from the main menu (arena.back = main, sent by a page of the Arena) opens the main menu (F6)', J(SP({ back: 'main', fromArena: true })) === J({ path: 'main', openedAt: 'main', start: false }), J(SP({ back: 'main', fromArena: true })));
-  t('start: a left-over arena.back = main does not turn a typed or linked bare address into the main menu (the sender is not the Arena), and a Trainer Center path in it is no return to the main menu', J(SPo(SP({ back: 'main', fromArena: false }))) === J({ path: 'center', openedAt: 'main', start: true }) && SP({ back: 'center', fromArena: true }).path === 'center' && SP({ back: 'main', fromArena: 'yes' }).path === 'center', J([SP({ back: 'main' }), SP({ back: 'center', fromArena: true })]));
+  t('start: the START\'s own entry keeps the BARE address and its state says it is the Center (entryPath): a reload of it opens the Center and is still read as the start, so the first-visit opening is offered again (F9); every other entry is the screen its address names',
+    J(SP({ state: START_ENTRY })) === J({ path: 'center', openedAt: 'main', start: false }) && EP(START_ENTRY, 'main') === 'center' && EP(START_ENTRY, 'quick') === 'quick' && EP({ arenaHub: 'center', trail: ['center'] }, 'main') === 'main' && EP(null, 'main') === 'main' && EP({ arenaHub: 'online', trail: ['online'], start: true }, 'main') === 'main'
+    && J(SP({ path: 'center', bare: false, state: START_ENTRY })) === J({ path: 'center', openedAt: 'main', start: false }) && J(SP({ path: 'center', bare: false, state: { arenaHub: 'center', trail: ['center'] } })) === J({ path: 'center', openedAt: 'center', start: false }) && J(SP({ path: 'center', bare: false })) === J({ path: 'center', openedAt: 'center', start: false }) && SP({ path: 'quick', bare: false, state: { arenaHub: 'quick', trail: ['quick'], start: true } }).openedAt === 'quick',
+    J([SP({ state: START_ENTRY }), EP(START_ENTRY, 'main')]));
+  t('start: BACK TO HUB from a page the hub left from the main menu (its way back is main, and the page that sent it is the Arena\'s) opens the main menu (F6)', J(SP({ back: 'main', fromArena: true })) === J({ path: 'main', openedAt: 'main', start: false }), J(SP({ back: 'main', fromArena: true })));
+  t('start: a way back of main does not turn a typed or linked bare address into the main menu (the sender is not the Arena), and a page left from the Trainer Center is no return to the main menu', J(SPo(SP({ back: 'main', fromArena: false }))) === J({ path: 'center', openedAt: 'main', start: true }) && SP({ back: 'center', fromArena: true }).path === 'center' && SP({ back: 'main', fromArena: 'yes' }).path === 'center', J([SP({ back: 'main' }), SP({ back: 'center', fromArena: true })]));
   t('start: the test rigs\' switch keeps the main menu; a build without the Center opens the main menu; an address that names a screen opens it', J(SP({ off: 'off' })) === J({ path: 'main', openedAt: 'main', start: false }) && J(SP({ center: false })) === J({ path: 'main', openedAt: 'main', start: false }) && J(SP({ path: 'quick', bare: false })) === J({ path: 'quick', openedAt: 'quick', start: false }) && SP({ bare: false }).path === 'main', J([SP({ off: 'off' }), SP({ center: false })]));
   t('start: a state somebody else wrote (no arenaHub) is no reload', SP({ state: { foo: 1 } }).start === true && SP({ state: 'x' }).start === true && HSt({ arenaHub: 'main', trail: [] }) === true && HSt(null) === false && HSt({ arenaHub: 3 }) === false, J(SP({ state: { foo: 1 } })));
-  t('return: leaving for another page of the Arena leaves arena.back = main (unless the Center wrote its own path first); the hub itself and other pages of the site are left alone', M.RETURN_KEY === 'arena.back' && RM('/pokemonarena/battle.html', '/pokemonarena/', null) === 'main' && RM('/pokemonarena/editor.html', '/pokemonarena/index.html', null) === 'main' && RM('/pokemonarena/battle.html', '/pokemonarena/', 'center') === null && RM('/pokemonarena/', '/pokemonarena/', null) === null && RM('/pokemonarena/index.html', '/pokemonarena/', null) === null && RM('/', '/pokemonarena/', null) === null && RM('/n64/', '/pokemonarena/', null) === null && IA('/pokemonarena/battle.html', '/pokemonarena/') === true && IA('/gba.html', '/pokemonarena/') === false && IA(null, '/pokemonarena/') === false, J([M.RETURN_KEY, RM('/pokemonarena/battle.html', '/pokemonarena/', null)]));
-  t('return: a page left from the main menu or a screen of it (QUICK BATTLE, the Tower) is given main; one left from the Trainer Center or a screen opened in it (its PC\'s Team Builder, a guide\'s QUICK BATTLE) is not: it comes back to the Center, as before', RM('/pokemonarena/battle.html', '/pokemonarena/', null, []) === 'main' && RM('/pokemonarena/battle.html', '/pokemonarena/', null, ['quick']) === 'main' && RM('/pokemonarena/battle.html', '/pokemonarena/', null, ['tower', 'tower-offer']) === 'main' && RM('/pokemonarena/battle.html', '/pokemonarena/', null, ['center']) === null && RM('/pokemonarena/battle.html', '/pokemonarena/', null, ['center', 'builder']) === null && RM('/pokemonarena/battle.html', '/pokemonarena/', null, ['center', 'quick']) === null, J([RM('/pokemonarena/battle.html', '/pokemonarena/', null, ['center', 'builder']), RM('/pokemonarena/battle.html', '/pokemonarena/', null, ['quick'])]));
+  // THE WAY BACK (returnRecord / returnFor; review finding F6, second pass): recorded per page the hub left for, never consumed, never trusted further than its shape
+  const B1 = '/pokemonarena/battle.html?format=3v3&cpu=normal&seed=1', B2 = '/pokemonarena/battle.html?format=3v3&cpu=normal&seed=2';
+  const r1 = RR(null, B1, '/pokemonarena/', []), r2 = RR(r1, B2, '/pokemonarena/', ['center', 'quick']);
+  t('return: a leave for another page of the Arena records that page with the screen it was left from: main from the main menu or a screen of it (QUICK BATTLE, the Tower), center from the Trainer Center or a screen opened in it; the hub itself and pages outside the Arena record nothing',
+    M.RETURN_KEY === 'arena.return' && RF(r1, B1) === 'main' && RF(r2, B2) === 'center' && RF(r2, B1) === 'main' && RF(RR(null, B1, '/pokemonarena/', ['quick']), B1) === 'main' && RF(RR(null, B1, '/pokemonarena/', ['tower', 'tower-offer']), B1) === 'main' && RF(RR(null, '/pokemonarena/editor.html', '/pokemonarena/index.html', ['center', 'builder']), '/pokemonarena/editor.html') === 'center'
+    && RR(null, '/pokemonarena/', '/pokemonarena/', []) === null && RR(null, '/pokemonarena/index.html', '/pokemonarena/', []) === null && RR(null, '/', '/pokemonarena/', []) === null && RR(null, '/n64/', '/pokemonarena/', []) === null && RR(null, '/pokemonarena/?np=AB', '/pokemonarena/', []) === null
+    && IA('/pokemonarena/battle.html', '/pokemonarena/') === true && IA('/gba.html', '/pokemonarena/') === false && IA(null, '/pokemonarena/') === false,
+    J([M.RETURN_KEY, RF(r1, B1), RF(r2, B2), RF(r2, B1)]));
+  t('return: a page\'s own address wins; a page that rewrote its address (a Tower fight names its try, a retry opens the next fight in its place) gets the newest leave for the same page; a page never left for has none',
+    RF(r2, '/pokemonarena/battle.html?tower=1&run=x&floor=2&try=1') === 'center' && RF(RR(r2, '/pokemonarena/battle.html?tower=1&run=x&floor=2&try=0', '/pokemonarena/', ['tower']), '/pokemonarena/battle.html?tower=1&run=x&floor=2&try=1') === 'main' && RF(r2, '/pokemonarena/editor.html') === null && RF(null, B1) === null && RF(r1, '') === null,
+    J([RF(r2, '/pokemonarena/battle.html?tower=1&run=x&floor=2&try=1'), RF(r2, '/pokemonarena/editor.html')]));
+  const junk = ['{', '[]', '{"pages":"x"}', '{"pages":[["/pokemonarena/battle.html","home"],[3,"main"],["","main"],["/pokemonarena/battle.html"]]}', 'null', JSON.stringify({ pages: [['/pokemonarena/battle.html', 'main', 'extra']] })];
+  let many = null; for (let k = 0; k < M.RETURN_MAX + 10; k++) many = RR(many, '/pokemonarena/battle.html?seed=' + k, '/pokemonarena/', []);
+  const manyN = (() => { try { return JSON.parse(many).pages.length; } catch (_e) { return -1; } })();
+  t('return: the stored way back is never trusted further than its shape (a value that is not main / center, a broken entry, JSON that is not a record: nothing), and it never grows past RETURN_MAX pages (the oldest go)',
+    junk.every((x) => RF(x, '/pokemonarena/battle.html') === null) && manyN === M.RETURN_MAX && RF(many, '/pokemonarena/battle.html?seed=0') === 'main' && RF(many, '/pokemonarena/battle.html?seed=' + (M.RETURN_MAX + 9)) === 'main' && J(M.readReturn(many)[0]) === J(['/pokemonarena/battle.html?seed=10', 'main']) && RF(RR(RR(null, B1, '/pokemonarena/', []), B1, '/pokemonarena/', ['center']), B1) === 'center',
+    J([junk.map((x) => RF(x, '/pokemonarena/battle.html')), manyN]));
   t('main: every app path is a hub path the address may name, and an unknown one is not', ['online', 'center', 'builder'].every((p) => M.PATHS.includes(p)) && !M.PATHS.includes('builder-nowhere'), J(M.PATHS));
   m = mk(); toRow(m, 'import'); e = m.press('a'); t('main: IMPORT SAVE navigates to the team builder save-import screen', e.length === 1 && e[0].type === 'navigate' && e[0].url === '/pokemonarena/editor.html#/import' && M.IMPORT_URL === e[0].url, J(e));
   m = mk(); toRow(m, 'controls'); e = m.press('a'); t('main: CONTROLS asks the page to open the Controls panel', e.length === 1 && e[0].type === 'controls', J(e));
@@ -318,14 +339,20 @@ const MUTANTS = [
   { name: 'welcome: a read-only profile is greeted', find: 'if (!p || p.readOnly || cardOf(p).made) return null;', replace: 'if (!p || cardOf(p).made) return null;', expect: 'a read-only active profile' },
   { name: 'active() hands out the model\'s own object', find: 'return p ? JSON.parse(JSON.stringify({ id: p.id, name: p.name, readOnly: p.readOnly, card: p.card, avatar: p.avatar })) : null;', replace: 'return p ? p : null;', expect: 'active(): the ACTIVE trainer' },
   { name: 'IMPORT SAVE row is dropped from the main menu', find: "  { id: 'import', label: 'IMPORT SAVE',", replace: "  { id: 'importX', label: 'IMPORT SAVE',", expect: 'IMPORT SAVE navigates to the team builder save-import screen' },
-  // WHERE THE PAGE OPENS (startPlan / returnMark; review findings F5, F6, F9)
+  // WHERE THE PAGE OPENS (startPlan / entryPath / returnRecord / returnFor; review findings F5, F6, F9, first and second pass)
   { name: 'start: a marked history.state does not win over the bare-address rule', find: "  if (isHubState(o.state)) return { path, openedAt: path === 'center' && o.state.start === true ? 'main' : path, start: false };\n", replace: '', expect: 'start: a RELOAD of the main menu' },
-  { name: 'start: the START mark of the #center entry is ignored', find: "openedAt: path === 'center' && o.state.start === true ? 'main' : path, start: false };", replace: 'openedAt: path, start: false };', expect: 'start: a reload of the START' },
-  { name: 'start: arena.back = main is not read', find: "  if (o.back === 'main' && o.fromArena === true) return { path: 'main', openedAt: 'main', start: false };\n", replace: '', expect: 'start: BACK TO HUB' },
-  { name: 'start: a left-over arena.back counts whoever sent the page', find: "if (o.back === 'main' && o.fromArena === true)", replace: "if (o.back === 'main')", expect: 'start: a left-over arena.back' },
-  { name: 'return: the hub leaves nothing in arena.back', find: "return rest && rest !== 'index.html' ? 'main' : null;", replace: 'return null;', expect: 'return: leaving for another page of the Arena' },
-  { name: 'return: the Center\'s own path is overwritten', find: "  if (kept || !inArena(to, hub) || (Array.isArray(trail) && trail.includes('center'))) return null;", replace: "  if (!inArena(to, hub) || (Array.isArray(trail) && trail.includes('center'))) return null;", expect: 'return: leaving for another page of the Arena' },
-  { name: 'return: a page left from the Center is sent back to the main menu', find: " || (Array.isArray(trail) && trail.includes('center'))) return null;", replace: ') return null;', expect: 'return: a page left from the main menu or a screen of it' },
+  { name: 'start: the START mark of its entry is ignored', find: "openedAt: path === 'center' && o.state.start === true ? 'main' : path, start: false };", replace: 'openedAt: path, start: false };', expect: 'start: the START\'s own entry keeps the BARE address' },
+  { name: 'start: the START\'s bare entry is read as the main menu', find: "  return isHubState(state) && state.start === true && state.arenaHub === 'center' && path === 'main' ? 'center' : path;", replace: '  return path;', expect: 'start: the START\'s own entry keeps the BARE address' },
+  { name: 'start: any marked start entry is the Center', find: "state.start === true && state.arenaHub === 'center' && path === 'main' ? 'center'", replace: "state.start === true && path === 'main' ? 'center'", expect: 'start: the START\'s own entry keeps the BARE address' },
+  { name: 'start: the way back is not read', find: "  if (o.back === 'main' && o.fromArena === true) return { path: 'main', openedAt: 'main', start: false };\n", replace: '', expect: 'start: BACK TO HUB' },
+  { name: 'start: a way back counts whoever sent the page', find: "if (o.back === 'main' && o.fromArena === true)", replace: "if (o.back === 'main')", expect: 'start: a way back of main does not turn' },
+  { name: 'return: the hub records nothing', find: "  pages.push([to, from]);\n", replace: '', expect: 'return: a leave for another page of the Arena records' },
+  { name: 'return: a page left from the Center is sent back to the main menu', find: "const from = Array.isArray(trail) && trail.includes('center') ? 'center' : 'main';", replace: "const from = 'main';", expect: 'return: a leave for another page of the Arena records' },
+  { name: 'return: the hub itself is recorded', find: "  if (!rest || rest === 'index.html') return null;\n", replace: '', expect: 'return: a leave for another page of the Arena records' },
+  { name: 'return: no page of the Arena is recorded but its exact address', find: "  for (let i = pages.length - 1; i >= 0; i--) if (pages[i][0].split('?')[0] === p) return pages[i][1];\n", replace: '', expect: 'return: a page\'s own address wins' },
+  { name: 'return: the newest leave for the page does not win over its own address', find: "  for (let i = pages.length - 1; i >= 0; i--) if (pages[i][0] === from) return pages[i][1];\n", replace: '', expect: 'return: a leave for another page of the Arena records' },
+  { name: 'return: the record grows for ever', find: "  return JSON.stringify({ pages: pages.slice(-RETURN_MAX) });", replace: '  return JSON.stringify({ pages });', expect: 'return: the stored way back is never trusted' },
+  { name: 'return: any value is trusted', find: "&& RETURN_VALUES.includes(e[1])).slice(-RETURN_MAX)", replace: ').slice(-RETURN_MAX)', expect: 'return: the stored way back is never trusted' },
 ];
 {
   const real = checkModel(HM);
@@ -337,44 +364,249 @@ const MUTANTS = [
   }
 }
 
-/* ================================================================================================ B. where the page opens, as boot.js wires it */
-// (boot.js is page code: the rule is hub_model.js startPlan / returnMark, proved above. What is proved here, in its source, is that start() hands the rule the right facts and opens what it
-// says, that every entry the page stands on is marked, and that every navigation of the hub leaves the way back. Review findings F5, F6, F9 of 2026-12-05.)
+/* ================================================================================================ B. where the page opens and how it comes back: boot.js's own code in a simulated tab */
+// boot.js is page code, but where the hub opens, its history and its way back are plain JavaScript over a few browser objects (history, location, sessionStorage, document.referrer, the
+// popstate event). The three blocks that do it are CUT FROM boot.js AS IT IS -- the navigation (navigate and the way back it records), the history mirror (syncHistory, the popstate
+// handler, seedHistory) and start()'s landing -- and run in a SIMULATED TAB: entries that keep their address, their state and their referrer; a Back / Forward onto another page that loads
+// it again or restores it from the back / forward cache; a reload; and the other pages' own ways home: the battle page's BACK TO HUB (battle_boot.js hubUrl, its line), the Team Builder
+// page's (editor_app.js: location.assign('/pokemonarena/')), a Tower fight's (tower_launch.js returnToHub). hub_presence.js's clearing of arena.back when the hub loads or comes back from
+// the cache is played too. Review findings F5, F6, F9 of 2026-12-05 (first and second pass). Each boot.js mutant below must trip the named scenario.
 const BOOT_SRC = fs.readFileSync(path.join(root, 'pokemonarena', 'js', 'boot.js'), 'utf8');
-function checkBootStart(src) {
-  const f = []; const t = (name, cond) => { if (!cond) f.push(name); };
-  const sh = src.slice(src.indexOf('function seedHistory'), src.indexOf('/* ---- the hub\'s APPS'));
-  t('boot: start() hands startPlan the entry\'s history.state, arena.back (read once, then removed), the sender and the rigs\' switch, and opens what it says',
-    /let state0 = null; try \{ state0 = history\.state; \}/.test(src) && /const back0 = read\(session, RETURN_KEY\);/.test(src) && /session\.removeItem\(RETURN_KEY\)/.test(src)
-    && /startPlan\(\{ path: pathFromHash\(location\.hash\), bare: [^\n]*?, state: state0, back: back0, fromArena, off: read\(storage, WELCOME_KEY\), center: model\.paths\.includes\('center'\) \}\)/.test(src)
-    && /const openAt = sp\.path;/.test(src) && /openedAt = sp\.openedAt;/.test(src) && /seedHistory\(openAt, sp\.start\);/.test(src) && /const openFx = model\.arrive\(openAt, hist\);/.test(src));
-  t('boot: the sender counts only when it is a page of the Arena on this origin (document.referrer)', /r\.origin === location\.origin && inArena\(r\.pathname, location\.pathname\)/.test(src));
-  const mark = sh.indexOf('if (!plan.write && !isHubState(state)) { try { history.replaceState(stateFor(plan.trail), \'\', location.pathname + location.search + location.hash); }');
-  t('boot: seedHistory marks the entry it boots on when nothing marks it (a reload of the main menu is then told from a START)', mark > 0 && mark < sh.indexOf('if (!plan.write) { hist = plan.trail.slice(); return; }'));
-  t('boot: the START\'s own entry is marked { start: true }', /function seedHistory\(path, start\)/.test(sh) && /history\.pushState\(\{ \.\.\.stateFor\(plan\.trail\.slice\(0, i \+ 1\)\), \.\.\.\(start && i === plan\.trail\.length - 1 \? \{ start: true \} : \{\}\) \}/.test(sh));
-  t('boot: every navigation of the hub leaves arena.back = main for another page of the Arena (returnMark), unless something is stored for this leave already',
-    /const navigate = \(url\) => \{ hook\.navigated = url; markReturn\(url\);/.test(src) && /const m = returnMark\(u\.pathname, location\.pathname, session\.getItem\(RETURN_KEY\), model \? model\.trail\(\) : \[\]\);\s*if \(m\) session\.setItem\(RETURN_KEY, m\);/.test(src) && /if \(u\.origin !== location\.origin \|\| !session\) return;/.test(src));
+const BB_SRC = fs.readFileSync(path.join(root, 'pokemonarena', 'js', 'battle_boot.js'), 'utf8');
+const HPm = await mod('hub_presence.js');
+const TLm = await mod('tower_launch.js');
+function simParts(src) {
+  const cut = (from, to, incl) => { const a = src.indexOf(from); if (a < 0) throw new Error('boot.js has no "' + from.slice(0, 48) + '"'); const b = src.indexOf(to, a + from.length); if (b < 0) throw new Error('boot.js has no "' + to.slice(0, 48) + '"'); return src.slice(a, incl ? b + to.length : b); };
+  const imp = /import \{([^}]*)\} from '\.\/hub_model\.js';/.exec(src);
+  return {
+    names: imp ? imp[1].split(',').map((x) => x.trim()).filter(Boolean) : [],
+    pathFromHash: cut('export function pathFromHash(hash) {', '\n}\n', true).replace('export function', 'function'),
+    nav: cut('  /* ---- navigation ---- */', '  function saveSettings()', false),
+    hist: cut('  const stateFor = (trail) =>', '  /* ---- the hub\'s APPS', false),
+    land: cut('    // THE GAME STARTS IN THE TRAINER CENTER', '    const openFx = model.arrive(openAt, hist);', true),
+  };
+}
+const hubUrlLine = (() => { const l = BB_SRC.split('\n').find((x) => x.includes('const hubUrl = () =>')); return l || null; })();
+const ORIGIN = 'https://arena.test';
+const noHash = (u) => { const x = new URL(u); x.hash = ''; return x.href; };
+const memStore = (init) => { const store = { ...(init || {}) }; return { store, getItem: (k) => (Object.prototype.hasOwnProperty.call(store, k) ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } }; };
+const clone = (s) => (s === null || s === undefined ? null : JSON.parse(JSON.stringify(s)));
+/** A browser tab running the hub page made from `src` (boot.js's text). */
+function makeTab(src) {
+  const P = simParts(src);
+  const body = ['let hist = [], flying = 0, openedAt = \'main\', dirty = false;', 'const syncTitle = () => {}, syncFamily = () => {};', P.pathFromHash, P.nav, P.hist,
+    'const land = () => {', P.land, 'return { openAt, openFx }; };',
+    'return { land, navigate, syncHistory, get hist() { return hist.slice(); }, get openedAt() { return openedAt; } };'].join('\n');
+  const factory = new Function('hook', 'session', 'storage', 'location', 'history', 'window', 'document', 'performance', 'model', 'run', ...P.names, body);
+  const tab = { entries: [], i: -1, seq: 0, pending: [], pages: new Map(), session: memStore(), local: memStore() };
+  tab.cur = () => tab.entries[tab.i];
+  function loadHub() {
+    const entry = tab.cur(), pops = [];
+    const loc = () => new URL(tab.cur().url);
+    const location = { get href() { return loc().href; }, get origin() { return loc().origin; }, get pathname() { return loc().pathname; }, get search() { return loc().search; }, get hash() { return loc().hash; }, assign: (u) => tab.assign(u) };
+    const history = {
+      get state() { return clone(tab.cur().state); },
+      replaceState(s, _t, u) { const c = tab.cur(); c.state = clone(s); if (u !== undefined && u !== null) c.url = new URL(u, c.url).href; },
+      pushState(s, _t, u) { const c = tab.cur(); tab.entries.splice(tab.i + 1); tab.entries.push({ url: u !== undefined && u !== null ? new URL(u, c.url).href : c.url, state: clone(s), referrer: c.referrer, doc: c.doc }); tab.i++; },
+      go(n) { tab.pending.push(n); },                                                   // (a step back lands LATER, as a popstate: tab.flush())
+    };
+    const win = { addEventListener: (type, f) => { if (type === 'popstate') pops.push(f); }, __arenaNavigate: (u) => { tab.assign(u); } };
+    const model = HM.createHubModel({ mascot: 25 });
+    const hook = {};
+    let api = null;
+    const run = (fx) => { for (const e of fx || []) if (e && e.type === 'screen') api.syncHistory(); else if (e && e.type === 'navigate') api.navigate(e.url); };
+    api = factory(hook, tab.session, tab.local, location, history, win, { referrer: entry.referrer }, globalThis.performance, model, run, ...P.names.map((n) => HM[n]));
+    const landed = api.land();
+    run(landed.openFx);
+    HPm.clearBack(tab.session);                                                         // hub_presence.js, loaded after start(): "the hub page is up"
+    const page = { kind: 'hub', doc: entry.doc, model, hook, api, pop: (state) => { for (const f of pops) f({ state }); }, act: (fx) => { run(fx); tab.flush(); return page; } };
+    tab.pages.set(entry.doc, page);
+    return page;
+  }
+  tab.open = () => {
+    const e = tab.cur(), u = new URL(e.url);
+    if (u.pathname === '/pokemonarena/' || u.pathname === '/pokemonarena/index.html') return loadHub();
+    const p = { kind: 'other', doc: e.doc, url: e.url };
+    tab.pages.set(e.doc, p);
+    return p;
+  };
+  tab.go = (url, referrer) => { tab.entries.splice(tab.i + 1); tab.entries.push({ url: new URL(url, tab.cur() ? tab.cur().url : ORIGIN + '/').href, state: null, referrer, doc: ++tab.seq }); tab.i++; return tab.open(); };
+  tab.assign = (url) => tab.go(url, tab.cur() ? noHash(tab.cur().url) : '');                 // a link or location.assign: the page that navigates is the referrer
+  tab.typed = (url) => tab.go(url, '');                                                   // a typed address, a bookmark: no referrer
+  tab.replace = (url) => { const from = tab.cur(); tab.pages.delete(from.doc); tab.entries[tab.i] = { url: new URL(url, from.url).href, state: null, referrer: noHash(from.url), doc: ++tab.seq }; return tab.open(); };
+  tab.reload = () => { const e = tab.cur(), old = e.doc, nd = ++tab.seq; for (const x of tab.entries) if (x.doc === old) x.doc = nd; tab.pages.delete(old); return tab.open(); };
+  /** The browser's Back (n < 0) / Forward. Another page's entry loads again, unless `bfcache` restores it as it was (the hub's presence service then clears arena.back: its pageshow). */
+  tab.traverse = (n, o = {}) => {
+    const j = tab.i + n;
+    if (j < 0 || j >= tab.entries.length) return null;
+    const from = tab.cur(); tab.i = j; const to = tab.cur();
+    if (to.doc === from.doc) { const p = tab.pages.get(to.doc); if (p && p.pop) p.pop(clone(to.state)); tab.flush(); return p || null; }
+    if (o.bfcache && tab.pages.has(to.doc)) { const p = tab.pages.get(to.doc); if (p.kind === 'hub') HPm.clearBack(tab.session); return p; }
+    const old = to.doc, nd = ++tab.seq; for (const x of tab.entries) if (x.doc === old) x.doc = nd;
+    tab.pages.delete(old);
+    return tab.open();
+  };
+  tab.flush = () => { for (let k = 0; k < 16 && tab.pending.length; k++) tab.traverse(tab.pending.shift()); };
+  /** The battle page's BACK TO HUB: battle_boot.js hubUrl(), its own line, over this tab's sessionStorage. */
+  tab.battleHome = () => tab.assign(new Function('window', 'readBack', 'HUB_PAGE_URL', hubUrlLine + '\nreturn hubUrl();')({ sessionStorage: tab.session }, HPm.readBack, TLm.HUB_PAGE_URL));
+  tab.entryOf = (needle) => tab.entries.findIndex((e) => e.url.includes(needle));
+  return tab;
+}
+const at = (p) => (p && p.kind === 'hub' ? p.model.path() : p ? 'not the hub: ' + p.url : 'nothing');
+const SITE = '/index.html', HUB_ADDR = '/pokemonarena/';
+const QB = (seed) => HD.battleHref({ mode: 'quick', format: '3v3', cpu: 'normal', seed });
+/** The scenarios, on the hub page made from `src`. -> the names of the ones that failed (with what was seen). */
+function simulate(src) {
+  const f = [];
+  const t = (name, cond, seen) => { if (!cond) f.push(name + ' :: ' + seen); };
+  const step = (name, fn) => { try { fn(); } catch (e) { f.push(name + ' :: threw ' + String(e && e.message ? e.message : e).slice(0, 160)); } };
+  step('P1', () => {
+    const tab = makeTab(src);
+    tab.typed(SITE);
+    const h = tab.assign(HUB_ADDR);                                                               // START
+    const addr = tab.cur().url;
+    const seen = tab.entries.slice(1).map((e) => [new URL(e.url).hash, e.state && e.state.arenaHub]);
+    t('P1 START opens the Trainer Center and KEEPS THE BARE ADDRESS: the address bar never shows the invite link #center for it; under it, the main menu\'s entry (F9)', at(h) === 'center' && new URL(addr).hash === '' && J(seen) === J([['', 'main'], ['', 'center']]) && tab.i === 2, J([at(h), addr, seen]));
+    // a copy or a bookmark of that address, opened by a NEW player in another tab: a START, which the first-visit opening greets
+    const tab2 = makeTab(src);
+    const h2 = tab2.typed(addr);
+    const plan = HM.welcomePlan({ state: 'ready', profiles: [], activeId: null }, { openedAt: h2.api.openedAt, path: h2.model.path(), stored: true });
+    t('P2 a copy or a bookmark of that address is a START too: a new player who opens it is greeted with the NEW TRAINER opening (F9)', at(h2) === 'center' && h2.api.openedAt === 'main' && !!plan && plan.kind === 'new', J([at(h2), h2.api.openedAt, plan]));
+    // a reload of the START's entry: the Center, still read as the start (the opening is offered again when it was not finished), and no entry is written
+    const n0 = tab.entries.length;
+    const h3 = tab.reload();
+    t('P3 a reload of the START\'s entry opens the Center, is still read as the start (the first-visit opening is offered again), and writes no entry (F9)', at(h3) === 'center' && h3.api.openedAt === 'main' && tab.entries.length === n0 && J(h3.api.hist) === J(['center']) && new URL(tab.cur().url).hash === '', J([at(h3), h3.api.openedAt, tab.entries.length, n0, h3.api.hist, tab.cur().url]));
+    // B in the Center: the main menu's entry under it. Forward: the START's entry, the Center again, and nothing is written
+    h3.act(h3.model.back());
+    const onMain = at(h3) === 'main' && tab.i === 1;
+    tab.traverse(+1);
+    t('P4 B from the START\'s Center steps back to the main menu\'s entry; Forward onto the START\'s entry (its address is bare) is the Center again, and nothing is written', onMain && at(h3) === 'center' && tab.i === 2 && tab.entries.length === n0 && J(h3.api.hist) === J(['center']), J([onMain, at(h3), tab.i, tab.entries.length, h3.api.hist]));
+  });
+  step('P5', () => {
+    const tab = makeTab(src);
+    tab.typed(SITE);
+    const h = tab.assign(HUB_ADDR);
+    h.act(h.model.back());                                                                    // B in the Center: the main menu
+    const h2 = tab.reload();
+    const onMain = at(h2) === 'main' && tab.i === 1 && J(h2.api.hist) === J([]);
+    h2.act(h2.model.goto('center'));                                                          // the Center again, from the menu ...
+    h2.act(h2.model.back());                                                                  // ... and B
+    t('P5 a reload of the main menu stays on the main menu, and its history keeps working: the Center opened from it and B come back to it, inside the Arena (F5)', onMain && at(h2) === 'main' && tab.i === 1 && new URL(tab.cur().url).pathname === HUB_ADDR, J([onMain, at(h2), tab.i, tab.cur().url]));
+  });
+  step('P6', () => {
+    const tab = makeTab(src);
+    tab.typed(SITE);
+    const h = tab.assign(HUB_ADDR);
+    h.act(h.model.back());                                                                    // the main menu
+    h.api.navigate(QB(101));                                                                  // QUICK BATTLE (boot.js startBattle: navigate(battleHref(...)))
+    const r1 = tab.battleHome();
+    t('P6 BACK TO HUB from a battle started from the main menu opens the main menu (F6)', at(r1) === 'main', J([at(r1), tab.session.store]));
+    const r1b = tab.reload();
+    t('P6b ... and a reload of it stays there', at(r1b) === 'main', at(r1b));
+    tab.traverse(-1);                                                                         // the browser's Back from that main menu: the finished battle page, loaded again
+    const r2 = tab.battleHome();
+    t('P7 ... and so does its BACK TO HUB after the browser\'s Back onto the finished battle page (F6, second pass)', at(r2) === 'main', J([at(r2), tab.session.store]));
+  });
+  step('P8', () => {
+    const tab = makeTab(src);
+    tab.typed(SITE);
+    const h = tab.assign(HUB_ADDR);
+    h.act(h.model.back());
+    h.api.navigate(QB(102));
+    const back = tab.traverse(-1);                                                            // Back to the hub (it loads again) ...
+    tab.traverse(+1);                                                                         // ... and Forward to the battle page
+    const r = tab.battleHome();
+    t('P8 BACK TO HUB after Back to the hub and Forward to the battle page still opens the main menu (F6, second pass)', at(back) === 'main' && at(r) === 'main', J([at(back), at(r), tab.session.store]));
+  });
+  step('P9', () => {
+    const tab = makeTab(src);
+    tab.typed(SITE);
+    const h = tab.assign(HUB_ADDR);
+    h.act(h.model.back());
+    h.api.navigate(QB(103));
+    const back = tab.traverse(-1, { bfcache: true });                                         // Back to the hub, restored from the back / forward cache (its presence service clears arena.back)
+    tab.traverse(+1, { bfcache: true });
+    const r = tab.battleHome();
+    t('P9 ... and after the hub was restored from the back / forward cache in between (F6, second pass)', back === h && at(r) === 'main', J([at(back), at(r), tab.session.store]));
+  });
+  step('P10', () => {
+    const tab = makeTab(src);
+    tab.typed(SITE);
+    const h = tab.assign(HUB_ADDR);
+    h.act(h.model.back());
+    h.api.navigate(HM.IMPORT_URL);                                                            // IMPORT SAVE: the Team Builder page
+    const r = tab.assign(HUB_ADDR);                                                                // its way home (editor_app.js: location.assign('/pokemonarena/'))
+    t('P10 B out of the Team Builder page opened from the main menu comes back to the main menu (F6)', at(r) === 'main', J([at(r), tab.session.store]));
+  });
+  step('P11', () => {
+    const tab = makeTab(src);
+    tab.typed(SITE);
+    const h = tab.assign(HUB_ADDR);
+    h.act(h.model.back());
+    h.act(h.model.goto('tower'));                                                             // the Tower, from the main menu
+    h.api.navigate('/pokemonarena/battle.html?tower=1&run=r1&floor=3&try=0');
+    tab.replace('/pokemonarena/battle.html?tower=1&run=r1&floor=3&try=1');                    // a retry opens the next fight in the page's place (launchFloorBattle through navigateReplacing)
+    let r = null; TLm.returnToHub({ navigate: (u) => { r = tab.assign(u); } });             // LEAVE TOWER / BACK TO HUB of a Tower fight
+    t('P11 BACK TO HUB from a Tower fight started from the Tower (under the main menu) opens the main menu, also after a retry replaced the page (F6)', at(r) === 'main', J([at(r), tab.session.store]));
+  });
+  step('P12', () => {
+    const tab = makeTab(src);
+    tab.typed(SITE);
+    const h = tab.assign(HUB_ADDR);                                                                // START: the Center
+    h.act(h.model.goto('quick'));                                                             // a guide's QUICK BATTLE: a screen opened in the Center
+    h.api.navigate(QB(201));
+    const r = tab.battleHome();
+    tab.session.setItem(HPm.BACK_KEY, 'center');                                              // a challenge accepted in the Center: hub_presence.js writes arena.back first ...
+    r.api.navigate('/pokemonarena/battle.html?np=ABCDE&join=1&meet=1');                      // ... then navigates
+    const r2 = tab.battleHome();
+    t('P12 a battle left for from the Trainer Center (a guide\'s QUICK BATTLE, an accepted challenge) comes back to the Center, as before', at(r) === 'center' && at(r2) === 'center', J([at(r), at(r2)]));
+  });
+  step('P13', () => {
+    // the way back is the PAGE's: a battle from the main menu, later one from the Center; the browser's Back to the first one still comes back to the main menu, the second to the Center
+    const tab = makeTab(src);
+    tab.typed(SITE);
+    const h = tab.assign(HUB_ADDR);
+    h.act(h.model.back());
+    h.api.navigate(QB(301));
+    const r = tab.battleHome();
+    const atR = at(r);
+    r.act(r.model.goto('center'));
+    r.act(r.model.goto('quick'));
+    r.api.navigate(QB(302));
+    tab.battleHome();
+    tab.traverse(tab.entryOf('seed=302') - tab.i);                                            // Back to the second battle (its BACK TO HUB drops the entries after it) ...
+    const b2 = tab.battleHome();
+    tab.traverse(tab.entryOf('seed=301') - tab.i);                                            // ... then further Back, to the first
+    const b1 = tab.battleHome();
+    const typed = tab.typed(HUB_ADDR);
+    t('P13 the way back belongs to the page: Back to a battle started from the main menu comes back to the main menu even after a later one from the Center (which comes back to the Center); a typed address is still a START', atR === 'main' && at(b1) === 'main' && at(b2) === 'center' && at(typed) === 'center' && typed.api.openedAt === 'main', J([atR, at(b1), at(b2), at(typed), tab.session.store]));
+  });
   return f;
 }
 const BOOT_MUTANTS = [
-  { name: 'the page does not hand startPlan its history.state', find: 'state: state0, back: back0,', replace: 'state: null, back: back0,', expect: 'boot: start() hands startPlan' },
-  { name: 'arena.back is not read', find: 'const back0 = read(session, RETURN_KEY);', replace: 'const back0 = null;', expect: 'boot: start() hands startPlan' },
-  { name: 'the page opens the address\'s screen whatever startPlan says', find: 'const openAt = sp.path;', replace: 'const openAt = pathFromHash(location.hash);', expect: 'boot: start() hands startPlan' },
-  { name: 'any sender counts', find: 'r.origin === location.origin && inArena(r.pathname, location.pathname)', replace: 'true', expect: 'boot: the sender counts' },
-  { name: 'the entry the page boots on is left unmarked', find: "    if (!plan.write && !isHubState(state)) { try { history.replaceState(stateFor(plan.trail), '', location.pathname + location.search + location.hash); } catch (_e) { /* a sandboxed frame */ } }\n", replace: '', expect: 'boot: seedHistory marks' },
-  { name: 'the START\'s entry carries no start mark', find: ', ...(start && i === plan.trail.length - 1 ? { start: true } : {}) }', replace: ' }', expect: 'boot: the START' },
-  { name: 'a navigation leaves no way back', find: 'hook.navigated = url; markReturn(url);', replace: 'hook.navigated = url;', expect: 'boot: every navigation' },
-  { name: 'the way back is written without the trail (a page left from the Center comes back to the main menu)', find: 'session.getItem(RETURN_KEY), model ? model.trail() : []);', replace: 'session.getItem(RETURN_KEY));', expect: 'boot: every navigation' },
+  { name: 'the START\'s entry is written at its screen\'s address (#center)', find: "own ? hashFor('main') : hashFor(plan.trail[i])", replace: 'hashFor(plan.trail[i])', expect: 'P1 ' },
+  { name: 'the popstate handler reads the address only', find: 'const path = entryPath(e.state, pathFromHash(location.hash)), ours', replace: 'const path = pathFromHash(location.hash), ours', expect: 'P4 ' },
+  { name: 'the START\'s entry carries no start mark', find: '...(own ? { start: true } : {}) }', replace: '}', expect: 'P3 ' },
+  { name: 'startPlan is handed no history.state', find: 'state: state0, back: back0,', replace: 'state: null, back: back0,', expect: 'P5 ' },
+  { name: 'a navigation records no way back', find: 'hook.navigated = url; markReturn(url);', replace: 'hook.navigated = url;', expect: 'P6 ' },
+  { name: 'the way back is consumed when the hub loads', find: '    const back0 = sender ? returnFor(read(session, RETURN_KEY), sender.pathname + sender.search) : null;', replace: '    const back0 = sender ? returnFor(read(session, RETURN_KEY), sender.pathname + sender.search) : null; try { session.removeItem(RETURN_KEY); } catch (_e) { /* */ }', expect: 'P8 ' },
+  { name: 'the way back is recorded without the trail', find: 'location.pathname, model ? model.trail() : []);', replace: 'location.pathname, []);', expect: 'P12 ' },
+  { name: 'the way back is looked up for the hub\'s own address', find: 'returnFor(read(session, RETURN_KEY), sender.pathname + sender.search)', replace: 'returnFor(read(session, RETURN_KEY), location.pathname + location.search)', expect: 'P6 ' },
+  { name: 'the way back is recorded for the page\'s path only', find: 'returnRecord(session.getItem(RETURN_KEY), u.pathname + u.search,', replace: 'returnRecord(session.getItem(RETURN_KEY), u.pathname,', expect: 'P13 ' },
 ];
 {
-  const real = checkBootStart(BOOT_SRC);
-  ok(real.length === 0, 'B. boot.js wires where the page opens (startPlan, the marked entries, the way back)', real.join('; '));
-  let hp = null; try { hp = await mod('hub_presence.js'); } catch (_e) { hp = null; }
-  ok(!!hp && HM.RETURN_KEY === hp.BACK_KEY, 'B. the hub reads and writes the very key hub_presence.js and the battle page use for the way back (INAPP.md "Contract 6")', J([HM.RETURN_KEY, hp && hp.BACK_KEY]));
+  let real;
+  try { real = simulate(BOOT_SRC); } catch (e) { real = ['the simulated tab could not be made: ' + String(e && e.message ? e.message : e)]; }
+  const names = ['P1 ', 'P2 ', 'P3 ', 'P4 ', 'P5 ', 'P6 ', 'P6b ', 'P7 ', 'P8 ', 'P9 ', 'P10 ', 'P11 ', 'P12 ', 'P13 '];
+  for (const n of names) { const hit = real.find((x) => x.startsWith(n)); ok(!hit, 'B. ' + n + '(boot.js in a simulated tab)', hit || ''); }
+  ok(real.every((x) => names.some((n) => x.startsWith(n))), 'B. the simulated tab ran every scenario (nothing threw outside them)', real.filter((x) => !names.some((n) => x.startsWith(n))).join(' || '));
+  ok(HM.RETURN_KEY !== HPm.BACK_KEY && HPm.BACK_KEY === 'arena.back', 'B. the hub\'s way back is its own key: the presence service clears arena.back whenever the hub loads (INAPP.md "Contract 6"), and the way back must outlive that', J([HM.RETURN_KEY, HPm.BACK_KEY]));
   for (const mu of BOOT_MUTANTS) {
     const n = BOOT_SRC.split(mu.find).length - 1;
-    const r = n === 1 ? checkBootStart(BOOT_SRC.replace(mu.find, () => mu.replace)) : ['the text to replace occurs ' + n + ' times (must be 1)'];
-    ok(r.some((x) => x.includes(mu.expect)), 'B. mutant "' + mu.name + '" trips the named check "' + mu.expect + '"', r.length ? r.join(' || ') : 'NOT CAUGHT');
+    let r;
+    if (n !== 1) r = ['the text to replace occurs ' + n + ' times (must be 1)'];
+    else { try { r = simulate(BOOT_SRC.replace(mu.find, () => mu.replace)); } catch (e) { r = ['threw ' + String(e && e.message)]; } }
+    ok(r.some((x) => x.startsWith(mu.expect)), 'B. mutant "' + mu.name + '" trips the named scenario "' + mu.expect.trim() + '"', r.length ? r.join(' || ').slice(0, 600) : 'NOT CAUGHT');
   }
 }
 

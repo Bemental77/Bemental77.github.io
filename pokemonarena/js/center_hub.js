@@ -88,10 +88,16 @@ export function chatCommand(line, chan) {
 }
 export const DLG = Object.freeze({ enter: 'center:enter', talk: 'center:talk', asking: 'center:asking', note: 'center:note', nurse: 'center:nurse', sign: 'center:sign', guide: 'center:guide' });
 export const MENU_ROWS = Object.freeze([['look', 'LOOK'], ['emote', 'EMOTE'], ['team', 'TEAM'], ['who', "WHO'S HERE"], ['chat', 'CHAT'], ['exit', 'MAIN MENU']].map(([id, label]) => Object.freeze({ id, kind: 'item', label })));
+// THE ANSWER AT THE DOOR IS KEPT (center_ctl.js CENTER_START_KEY): every question whose answer is remembered as the player's start choice says so before it is answered (review finding F7)
+const KEPT = 'Your answer is kept for every later start here; the nurse can change it.';
 /** Every sentence of the room that this site wrote (the ROM has no line for them); each is set in the ROM font and measured against its window by the tests. */
 export const WORDS = Object.freeze({
-  // one more sentence for the service's first-time disclosure (hub_presence.js turnOn({ also })), which has just said "Nothing else is shared": so it is said as the exception it is
-  also: 'The Trainer Center is the one exception: there your look and where you stand are listed too.',
+  // one more sentence for the service's first-time disclosure (hub_presence.js turnOn({ also })), which has just said "Nothing else is shared": so it is said as the exception it is; and that
+  // the answer is kept (hub_presence.js disclosurePages takes 200 characters of it)
+  also: 'The Trainer Center is the one exception: there your look and where you stand are listed too. ' + KEPT,
+  keep: KEPT,
+  nurseOnKept: 'GO ONLINE is kept: every later start walks you in online, until you choose GO OFFLINE.',
+  nurseOffKept: 'GO OFFLINE switches OPEN TO BATTLES off and takes you out of the room, and every later start walks you in offline.',
   // WHAT THE CENTER SHARES (the Center's own question before walking in, and the signs), A PAGE A THOUGHT: each entry of `shares` is one page of the message box, then how it ends
   // (`sharesEnd`; `sharesStay` for a player whose OPEN TO BATTLES switch is on: their listing does not go when they leave)
   shares: Object.freeze(['While you are in the TRAINER CENTER you are open to battles.', 'On public servers: your trainer name, record, look and where you stand.', 'Anyone can see them and challenge you. Nothing else is shared.']),
@@ -183,7 +189,7 @@ export function createCenterHub(ctx) {
   const sharePages = () => (S.why || [...WORDS.shares, WORDS.sharesEnd]).flatMap((c) => pagesOf(c));
   // THE CENTER'S OWN QUESTION: what walking in lists, then "Walk in?" YES / NO. NO is highlighted and is the last option (B is NO from any page); it listens after the arm delay, because it
   // appears by itself a moment after the screen opened (the A that opened the Center must not be the A that turns its first page)
-  const openEnter = () => ctx.dialog.open({ id: DLG.enter, pages: [...sharePages(), [WORDS.enterAsk, '']], choice: { options: ['YES', 'NO'], cursor: 1 }, armTicks: DIALOG_ARM_TICKS });
+  const openEnter = () => ctx.dialog.open({ id: DLG.enter, pages: [...sharePages(), ...pagesOf(WORDS.keep), [WORDS.enterAsk, '']], choice: { options: ['YES', 'NO'], cursor: 1 }, armTicks: DIALOG_ARM_TICKS });          // (WORDS.keep: the answer is the start choice)
   const inRoom = () => S.phase === 'in' && !!S.grid;
 
   /* ---------------------------------------------------------------- the chat */
@@ -359,8 +365,8 @@ export function createCenterHub(ctx) {
   function use(kind) {
     if (kind === 'nurse') {
       ctx.dialog.close(DLG.nurse);
-      if (!S.online) ctx.dialog.open({ id: DLG.nurse, pages: pagesOf(WORDS.nurseOff), choice: { options: [WORDS.goOnline, WORDS.stayOff], cursor: 0 } });
-      else ctx.dialog.open({ id: DLG.nurse, pages: [...pagesOf(WORDS.nurse), ...pagesOf(WORDS.nurseAsk)], choice: { options: ['PLAY ONLINE', WORDS.goOffline, 'STAY HERE'], cursor: 2 } });
+      if (!S.online) ctx.dialog.open({ id: DLG.nurse, pages: [...pagesOf(WORDS.nurseOnKept), ...pagesOf(WORDS.nurseOff)], choice: { options: [WORDS.goOnline, WORDS.stayOff], cursor: 0 } });
+      else ctx.dialog.open({ id: DLG.nurse, pages: [...pagesOf(WORDS.nurse), ...pagesOf(WORDS.nurseOffKept), ...pagesOf(WORDS.nurseAsk)], choice: { options: ['PLAY ONLINE', WORDS.goOffline, 'STAY HERE'], cursor: 2 } });          // (each says what is kept: GO ONLINE / GO OFFLINE are the start choice)
       return [];
     }
     if (kind === 'pc') { S.keep = true; return [SILENT, eff('sound', { what: 'pc' }), ...ctx.go('builder')]; }
