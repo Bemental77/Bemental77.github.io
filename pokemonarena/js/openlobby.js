@@ -372,6 +372,10 @@ export function loadMqttLib(win, timeoutMs = 12000) {
  * The board on the public MQTT brokers lib/netplay.js already uses. Every broker that answers is subscribed and published to (two people only meet on a broker they BOTH
  * reached, and behind a firewall that is a different subset of the list); a message that arrives over two of them is delivered once.
  * opts: { brokers: ['wss://host|user|pass', ...], lib: Promise<mqtt> | (() => Promise<mqtt>), topic, random, setTimeout, clearTimeout, timing }
+ * A KEPT SEND (the chat's): send(o, { keepMs, done(n) }) publishes on every broker that is connected now AND on every broker that connects (or connects again) in the next keepMs,
+ * once on each, in the order the messages were sent; then (or at close()) done(n) says on how many brokers it went. A plain send(o) is as it always was: the brokers connected now.
+ * (mqtt.js would queue a publish made while a client is not connected, with no bound and no expiry, and send it at its next connect: that queue is never used, a send only goes to a
+ * connected client.)
  */
 export function createMqttBus(win, opts = {}) {
   const brokers = (opts.brokers || []).slice();
@@ -388,6 +392,10 @@ export function createMqttBus(win, opts = {}) {
   const armDown = () => { clearT(downTimer); downTimer = setT(() => { downTimer = 0; if (!clients.some((c) => c.connected)) setStatus('down'); }, timing.mqttDownMs); };
   const update = () => { if (closed) return; if (clients.some((c) => c.connected)) { clearT(downTimer); downTimer = 0; setStatus('up'); } else if (status === 'up') { setStatus('connecting'); armDown(); } };
   if (brokers.length) armDown();
+  // the KEPT sends, oldest first: { wire, on: the clients it went on, done, timer }. A broker that connects gets every one it has not had (the same envelope id: a page on two brokers takes it once)
+  const kept = [];
+  const settle = (k) => { const j = kept.indexOf(k); if (j >= 0) kept.splice(j, 1); clearT(k.timer); k.timer = 0; if (k.done) { const f = k.done; k.done = null; try { f(k.on.size); } catch (_e) { /* ignore */ } } };
+  const catchUp = (c) => { for (const k of kept) if (!k.on.has(c) && c.connected) { try { c.publish(topic, k.wire, { retain: false, qos: 0 }); k.on.add(c); } catch (_e) { /* ignore */ } } };
 
   const deliver = (payload) => {
     if (closed || !cb) return;
@@ -417,7 +425,7 @@ export function createMqttBus(win, opts = {}) {
         }, B.username ? { username: B.username } : {}, B.password ? { password: B.password } : {}));
       } catch (_e) { continue; }
       clients.push(c);
-      c.on('connect', () => { if (closed) return; try { c.subscribe(topic, { qos: 0 }, () => {}); } catch (_e) { /* ignore */ } update(); });
+      c.on('connect', () => { if (closed) return; try { c.subscribe(topic, { qos: 0 }, () => {}); } catch (_e) { /* ignore */ } catchUp(c); update(); });
       c.on('close', update); c.on('offline', update);
       c.on('error', () => { /* one broker hiccuping is not news while another carries the board */ });
       c.on('message', (t, payload) => { if (t === topic) deliver(payload); });
@@ -427,14 +435,18 @@ export function createMqttBus(win, opts = {}) {
   return {
     kind: 'mqtt',
     get brokers() { return clients.map((c, i) => ({ url: parseBroker(brokers[i]).url, up: !!c.connected })); },
-    send(o) {
-      if (closed) return;
+    /** It can keep a send for brokers that connect later (send(o, { keepMs, done })). */
+    keeps: true,
+    send(o, keep) {
+      const k = keep && keep.keepMs > 0 ? { wire: '', on: new Set(), done: typeof keep.done === 'function' ? keep.done : null, timer: 0 } : null;
+      if (closed) { if (k) settle(k); return; }
       const wire = JSON.stringify({ ...o, i: randomHex(random, 8) });
-      for (const c of clients) if (c.connected) { try { c.publish(topic, wire, { qos: 0, retain: false }); } catch (_e) { /* ignore */ } }
+      for (const c of clients) if (c.connected) { try { c.publish(topic, wire, { qos: 0, retain: false }); if (k) k.on.add(c); } catch (_e) { /* ignore */ } }
+      if (k) { k.wire = wire; kept.push(k); k.timer = setT(() => settle(k), keep.keepMs); }
     },
     onMessage(f) { cb = f; },
     onStatus(f) { stCb = f; },
     status() { return status; },
-    close() { closed = true; clearT(downTimer); cb = null; for (const c of clients.splice(0)) { try { c.end(true); } catch (_e) { /* ignore */ } } },
+    close() { for (const k of kept.slice()) settle(k); closed = true; clearT(downTimer); cb = null; for (const c of clients.splice(0)) { try { c.end(true); } catch (_e) { /* ignore */ } } },
   };
 }

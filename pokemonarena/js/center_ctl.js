@@ -43,7 +43,7 @@ import { isLook, loadLook, saveLook, pickLook, paintCode } from './center_look.j
 import { updateTrainer } from './trainer_store.js';          // (the LOOK is the trainer's: it is written to the active trainer's card too)
 import { cleanName } from './netmatch.js';
 import { WORDS, DLG } from './center_hub.js';
-import { createChat, CHAT_TOPIC, CHAT_CHANNEL, TIMING as CHAT_TIMING } from './chat_net.js';
+import { createChat, CHAT_TOPIC, CHAT_CHANNEL, CHAT_NOT_SENT, TIMING as CHAT_TIMING } from './chat_net.js';
 
 export const BEAT_MS = 500;
 /** localStorage: '1' once the player has said YES to a question that said WHAT THE CENTER LISTS (the service's disclosure with the Center's sentence, or the Center's own question). */
@@ -214,8 +214,10 @@ export function createCtl(env) {
     const want = (inside && online) || safe(() => svc.isOn(), false);
     if (want && !chat) {
       const bus0 = local ? createLocalBus(win, CHAT_CHANNEL) : createMqttBus(win, { brokers: brokersFor(win), topic: CHAT_TOPIC, timing: { ...BOARD_TIMING, wireMax: CHAT_TIMING.wireMax } });
-      const bus = { send: (o) => { chatWire.sent++; return bus0.send(o); }, onMessage: (f) => bus0.onMessage((m) => { chatWire.heard++; f(m); }), onStatus: typeof bus0.onStatus === 'function' ? (f) => bus0.onStatus(f) : undefined, status: typeof bus0.status === 'function' ? () => bus0.status() : undefined, close: () => bus0.close() };
-      chat = createChat({ bus, me: () => ({ name: myName() }), accept: (c) => c === 'online' || inside, onLine: (l) => { app.chatLine(l); redraw(); } });
+      // (keeps / keep: the public bus also sends a line to the brokers that come up just after it is said, and says on how many it went: chat_net.js)
+      const bus = { send: (o, keep) => { chatWire.sent++; return bus0.send(o, keep); }, keeps: bus0.keeps === true, onMessage: (f) => bus0.onMessage((m) => { chatWire.heard++; f(m); }), onStatus: typeof bus0.onStatus === 'function' ? (f) => bus0.onStatus(f) : undefined, status: typeof bus0.status === 'function' ? () => bus0.status() : undefined, close: () => bus0.close() };
+      chat = createChat({ bus, me: () => ({ name: myName() }), accept: (c) => c === 'online' || inside, onLine: (l) => { app.chatLine(l); redraw(); },
+        onUnsent: (l) => { safe(() => app.chatSay(CHAT_NOT_SENT + l.text, 'err')); redraw(); } });          // (a line that went on no broker: said in red, so it never reads as said)
     } else if (!want && chat) { safe(() => chat.close()); chat = null; }
   }
   function sayChat(eff) {
