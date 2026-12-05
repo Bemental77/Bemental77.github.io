@@ -9,12 +9,16 @@
 //              is an empty grey chip with a "?". The highlighted one's name is on the window's foot line with how far it is (37/100) or whether it is on the card; the message box says its
 //              rule and what A does. The d-pad / a hover / the wheel move the highlight; A (or a tap) on an EARNED trophy puts it on the card (a 'show' effect), on the one ON the card
 //              takes it off (trophy null), on one not earned yet is refused in words with the failure sound. B goes back.
+//              OPENED, IT HOLDS NOTHING until the ctl has read the active trainer again (the words say it is opening): what it showed on its last visit may be another trainer's (a SWITCH
+//              since) or old, and an A on it would write to that trainer. And for DIALOG_ARM_TICKS (hub_dialog.js, 0.6 s) it ACTS on no A and no tap (the d-pad, a hover, the wheel and
+//              B work): the card's TROPHY slot lies over the case's first row, so the second tap of a double tap on the slot, or a second A, would land on a trophy and put it on the
+//              card (or take it off) -- the same arm delay a question nobody asked for waits (online_hub.js INVITE_ARM_TICKS).
 //
 // THE CTL'S DOOR (trophies_ctl.js; a Node test plays the ctl)
 //   setData(d)      d = { state: 'ready', profileId, name, readOnly, facts, stored } | { state: 'none' } (no trainer) | { state: 'unavailable' } (no storage) | null (loading)
 //                   facts: trophies.js trophyFacts(profile); stored: the card's trophy as stored (shown only while it is earned)
-//   saved(result)   the 'show' finished: { ok: true, trophy } | { ok: false, why: 'readonly' | 'notsaved' | 'conflict' | 'invalid' | 'nostore' | 'unearned' | 'failed' } -> effects. The words of
-//                   the outcome stay in the message box until the next input
+//   saved(result)   the 'show' finished: { ok: true, trophy } | { ok: false, why: 'readonly' | 'notsaved' | 'conflict' | 'invalid' | 'nostore' | 'unearned' | 'switched' | 'failed' } -> effects.
+//                   The words of the outcome stay in the message box until the next input ('switched': the trainer it was for is not the active one any more)
 //   saving()        is a save under way?
 //
 // EFFECTS (app: 'trophies', carried out by trophies_ctl.js)
@@ -23,8 +27,9 @@
 //   { type: 'data' }                               (from onData, once the ctl has handed data) read the trainer again: something was saved
 // A press decides its own sound only for a refusal ({ type: 'sfx', key: 'se_failure' }); everything else is the hub's menu sound.
 
-import { TROPHIES, TROPHY_BY_ID, cleanFacts, earnedFrom, progressOf, TROPHY_ID_RE } from './trophies.js';
+import { TROPHIES, trophyById, cleanFacts, earnedFrom, progressOf, TROPHY_ID_RE } from './trophies.js';
 import { moveCursor } from './trainer_hub.js';
+import { DIALOG_ARM_TICKS } from './hub_dialog.js';
 
 export const ID = 'trophies';
 export const PATHS = Object.freeze(['trophies']);
@@ -62,6 +67,7 @@ export const WORDS = fz({
     invalid: fz(['That could not be saved:', 'the card was refused.']),
     nostore: fz(['Storage could not be opened here:', 'nothing was saved.']),
     unearned: fz(['That trophy is not earned (any', 'more): nothing was saved.']),
+    switched: fz(['Another TRAINER is in use now:', 'nothing was saved.']),
     failed: fz(['That could not be saved.', 'Try again.']),
   }),
   footShown: 'ON YOUR CARD',
@@ -69,16 +75,19 @@ export const WORDS = fz({
 });
 
 const FRESH = fz({ repeat: false });
+const SILENT = fz([fz({ type: 'sfx', key: null })]);          // (an A or a tap the case does not act on yet: no sound either)
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
 function createTrophiesHub(ctx) {
-  const S = { data: null, loaded: false, cursor: null, flash: null, saving: false, input: 0 };
+  const S = { data: null, loaded: false, cursor: null, flash: null, saving: false, input: 0, arm: 0 };
 
   /* -------------------------------------------------------------------------------------------- what the ctl gave */
   const ready = () => !!S.data && S.data.state === 'ready';
+  /** Just opened: an A or a tap does not act yet (it is the one that opened the case, or the second of a double tap on the card's slot). */
+  const unarmed = () => S.arm > 0;
   const earned = () => (ready() ? earnedFrom(S.data.facts) : []);
   /** The trophy the card shows: the stored choice, while it is earned. */
-  const shown = () => { if (!ready()) return null; const id = S.data.stored; return id && TROPHY_BY_ID[id] && earned().includes(id) ? id : null; };
+  const shown = () => { if (!ready()) return null; const id = S.data.stored; return id && trophyById(id) && earned().includes(id) ? id : null; };
   const cur = () => { const n = TROPHIES.length; if (Number.isInteger(S.cursor)) return Math.max(0, Math.min(n - 1, S.cursor)); const s = shown(); return s ? TROPHIES.findIndex((t) => t.id === s) : 0; };
 
   /* -------------------------------------------------------------------------------------------- the message box */
@@ -130,7 +139,8 @@ function createTrophiesHub(ctx) {
 
   return {
     id: ID, paths: PATHS, parent: parentOf,
-    enter(path) { S.flash = null; S.cursor = null; return [{ app: ID, type: 'opened', path }]; },
+    // (what the last visit held is dropped: the ctl reads the ACTIVE trainer again on 'opened'; and the case is armed, see the header)
+    enter(path) { S.flash = null; S.cursor = null; S.data = null; S.arm = DIALOG_ARM_TICKS; return [{ app: ID, type: 'opened', path }]; },
     leave() { S.flash = null; },
     press(path, action, info) {
       S.input++;
@@ -138,7 +148,7 @@ function createTrophiesHub(ctx) {
       if (S.saving) return [];
       if (action === 'b') return ctx.back();
       if (!ready()) return [];
-      if (action === 'a') return act(cur());
+      if (action === 'a') return unarmed() ? SILENT.slice() : act(cur());
       const n = Math.min(PER, TROPHIES.length), to = moveCursor(cur(), n, TPG.grid.cols, PER, action, !!((info || FRESH).repeat));
       S.cursor = to;
       return [];
@@ -153,13 +163,14 @@ function createTrophiesHub(ctx) {
       const h = ev.x === undefined || ev.x === null ? null : hit(ev.x, ev.y);
       if (!h) return [];
       S.cursor = h.index;
-      return ev.kind === 'click' ? act(h.index) : [];
+      if (ev.kind !== 'click') return [];
+      return unarmed() ? SILENT.slice() : act(h.index);          // (the highlight follows a tap the case does not act on yet)
     },
     rects() {
       if (!ready() || S.saving) return [];
       return TROPHIES.slice(0, PER).map((t, i) => ({ ...cellRect(i), kind: 'trophy', index: i, id: t.id }));
     },
-    tick() { return []; },
+    tick() { if (S.arm > 0) S.arm--; return []; },          // (the hub ticks an app only while one of its screens is open: the arm delay counts while the case is seen)
     view, speak,
     onData() { return S.loaded ? [{ app: ID, type: 'data' }] : []; },
     wantsText: () => false,
@@ -167,7 +178,7 @@ function createTrophiesHub(ctx) {
     title: () => TITLE,
     state() {
       const r = ready();
-      return { state: S.data ? S.data.state : 'loading', profileId: r ? S.data.profileId : null, cursor: r ? cur() : null, earned: r ? earned().length : 0, shown: shown(), saving: S.saving, note: S.flash ? S.flash.lines.join(' ').slice(0, 80) : null };
+      return { state: S.data ? S.data.state : 'loading', profileId: r ? S.data.profileId : null, cursor: r ? cur() : null, earned: r ? earned().length : 0, shown: shown(), saving: S.saving, armed: !unarmed(), note: S.flash ? S.flash.lines.join(' ').slice(0, 80) : null };
     },
 
     /* ------------------------------------------------------------------------------------------ the ctl's door */
@@ -183,11 +194,11 @@ function createTrophiesHub(ctx) {
       S.saving = false;
       S.input++;
       if (r && r.ok) {
-        if (ready() && (r.trophy === null || (typeof r.trophy === 'string' && TROPHY_BY_ID[r.trophy]))) S.data.stored = r.trophy;
+        if (ready() && (r.trophy === null || trophyById(r.trophy))) S.data.stored = r.trophy;
         note(r.trophy ? WORDS.shown : WORDS.off);
         return [{ type: 'sfx', key: 'se_success' }];
       }
-      note(WORDS.failed[r && WORDS.failed[r.why] ? r.why : 'failed'], true);
+      note(WORDS.failed[r && typeof r.why === 'string' && Object.prototype.hasOwnProperty.call(WORDS.failed, r.why) ? r.why : 'failed'], true);
       return [{ type: 'sfx', key: 'se_failure' }];
     },
     saving: () => S.saving,

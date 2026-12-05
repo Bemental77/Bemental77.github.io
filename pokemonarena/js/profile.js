@@ -51,7 +51,10 @@
 //
 // THE UNKNOWN-FIELD BAG. Any key an object of the schema does not know is carried under `_unknown` on that same
 // object (profile root, a Pokemon record, a team, and the small fixed sub-objects), untouched by normalisation and
-// exported again where it was found. `_unknown` is present only when it holds something.
+// exported again where it was found. `_unknown` is present only when it holds something. One exception, the card's:
+// a key THIS build knows that an OLDER build filed in `card._unknown` because it did not (trainer_card.js CARD_KEYS_LATE:
+// `trophy`, which came without a schema bump, and the schema 7 keys) is taken back out onto the card when its value is
+// valid and the card holds nothing of its own for it (normalizeProfile says which).
 //
 // TWO KINDS OF "INVALID". (1) SHAPE: wrong type / out of range / unencodable text. A record that fails shape is moved
 // out of the box into the quarantine list with its raw JSON and the reasons, never silently repaired. (2) RULES:
@@ -67,7 +70,7 @@ import { defaultCodec } from './charset.js';
 import { PINNED, sha256Hex } from './rom.js';
 import { emptyCareer, CAREER_KEYS, checkCareer, normalizeCareer, foldMatch, matchIssue, battleCount } from './career_stats.js';
 import { emptyTower, checkTowerShape, normalizeTower, capBag, fitRejected } from './tower_record.js';
-import { emptyCard, cardIssues, repairCard, cardFieldIssue, CARD_KEYS, CARD_KEYS_V6, CARD_OPTIONAL_KEYS } from './trainer_card.js';
+import { emptyCard, cardIssues, repairCard, cardFieldIssue, CARD_KEYS, CARD_KEYS_V6, CARD_KEYS_LATE, CARD_OPTIONAL_KEYS } from './trainer_card.js';
 
 // ---------------------------------------------------------------------------------------------
 // constants
@@ -757,13 +760,26 @@ export function normalizeProfile(input, opts = {}) {
   if (isObj(input.card)) {
     const src = input.card, r = repairCard(src);
     out.card = r.card;
-    for (const k of r.repaired) P('repaired', 'profile.card', 'card.' + k, `card.${k} was missing or invalid; set to ${JSON.stringify(out.card[k])}`, { was: src[k] });
-    let bag = null;
+    let bag = null, wrapped = false;
     if (hasOwn.call(src, '_unknown')) {
       if (isObj(src._unknown)) bag = src._unknown;
-      else { bag = {}; setOwn(bag, '_unknown', src._unknown); P('repaired', 'profile.card', 'card._unknown', '_unknown was not an object; wrapped'); }
+      else { bag = {}; setOwn(bag, '_unknown', src._unknown); wrapped = true; }
     }
     bag = mergeBag(bag, unknownOf(src, CARD_KEYS));
+    // A KEY AN OLDER BUILD FILED IN THE BAG (trainer_card.js CARD_KEYS_LATE): a build that did not know it moved it into card._unknown (a pre-trophy schema 6 tab re-reading a profile a
+    // trophy build had just saved). It is taken back out when its value is valid and the card has nothing of its own for it: absent, not valid, or, for a key every card carries
+    // (the schema 7 ones), null (a null there is also what the 6 -> 7 migration fills in). An optional key the card holds, null included (the player took the trophy off), stays the card's.
+    const taken = [];
+    if (bag) for (const k of CARD_KEYS_LATE) {
+      if (!hasOwn.call(bag, k) || cardFieldIssue(k, bag[k]) !== null) continue;          // (a bagged value this build would refuse stays in the bag)
+      if (hasOwn.call(src, k) && cardFieldIssue(k, src[k]) === null && (CARD_OPTIONAL_KEYS.includes(k) || src[k] !== null)) continue;
+      out.card[k] = bag[k];
+      taken.push(k);
+    }
+    if (taken.length) { const rest = {}; for (const k of Object.keys(bag)) if (!taken.includes(k)) setOwn(rest, k, bag[k]); bag = rest; }
+    for (const k of r.repaired) if (!taken.includes(k)) P('repaired', 'profile.card', 'card.' + k, `card.${k} was missing or invalid; set to ${JSON.stringify(out.card[k])}`, { was: src[k] });
+    if (wrapped) P('repaired', 'profile.card', 'card._unknown', '_unknown was not an object; wrapped');
+    for (const k of taken) P('repaired', 'profile.card', 'card.' + k, `card.${k} was in card._unknown (an older build did not know it); taken back`, hasOwn.call(src, k) ? { was: src[k] } : {});
     if (bag && Object.keys(bag).length) out.card._unknown = bag;
   } else { out.card = emptyCard(); P('repaired', 'profile.card', 'card', 'card was missing or not an object; set to the empty card', { was: input.card }); }
 
