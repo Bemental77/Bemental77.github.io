@@ -23,6 +23,13 @@
 //   * SOUND. The hub's music key 'pokecenter' while the room is open (see pokemonarena/INAPP.md "CENTER: as built" for what that plays); three of the ROM's own effects by their place in the
 //     ROM's song table, which the music map has no key for: the wall bump, the door, the PC.
 //
+//   * THE START OF THE GAME AND THE TUTORIAL AREA (2026-12-05): the page opens in the Center (boot.js). Nothing is asked before the page has decided whether to greet a new player with the
+//     NEW TRAINER screens (hook.welcomeDecided). A player who says NO to what the Center lists walks in OFFLINE: nothing is switched on or published, the room's connection and the chat stay
+//     closed, and the nurse offers GO ONLINE (the same question, from inside the room). The first walk-in of a browser says what the Center is (CENTER_TOUR_KEY).
+//   * THE CHAT (chat_net.js, one topic for both channels): open while the player walks in the room ONLINE, and while Open to battles is on anywhere in the Arena (the ONLINE channel is
+//     everyone who is online), so a player who comes back to the Center finds what was said meanwhile. A ROOM line is shown only while walking in the room. ENTER or / on a real keyboard
+//     opens the line in the room (a capture listener of this file: the input layer would take Enter for A).
+//
 // Test seams, honoured ONLY with the same-browser transport (?net=local), so that two tabs of one browser profile can be two trainers: ctrname=<name>, ctrav=<look code>. That transport
 // publishes nothing anywhere, so it asks nothing first unless the address says opendisc=1 (presence_boot.js's own seam, for the same reason).
 // Test hook: window.__arenaHub.center = { state(), people(), me(), sid(), wire }.
@@ -36,6 +43,7 @@ import { isLook, loadLook, saveLook, pickLook } from './center_look.js';
 import { updateTrainer } from './trainer_store.js';          // (the LOOK is the trainer's: it is written to the active trainer's card too)
 import { cleanName } from './netmatch.js';
 import { WORDS, DLG } from './center_hub.js';
+import { createChat, CHAT_TOPIC, CHAT_CHANNEL, TIMING as CHAT_TIMING } from './chat_net.js';
 
 export const BEAT_MS = 500;
 /** localStorage: '1' once the player has said YES to a question that said WHAT THE CENTER LISTS (the service's disclosure with the Center's sentence, or the Center's own question). */
@@ -46,6 +54,10 @@ export const CENTER_SEEN_KEY = 'arena.center.seen';
  */
 export const ROOM_SOUNDS = Object.freeze({ bump: Object.freeze({ index: 7, key: null }), door: Object.freeze({ index: 9, key: 'se_back' }), pc: Object.freeze({ index: 4, key: 'se_select' }) });
 export const ROOM_SOUNDTRACK = 'soulgold';
+/** localStorage: '1' once the Center has welcomed this browser as the tutorial area (the notice is said once). */
+export const CENTER_TOUR_KEY = 'arena.center.tour';
+/** How long a walk-in waits for the page to decide whether to greet a new player first (boot.js hook.welcomeDecided), at most. */
+export const WELCOME_WAIT_MS = 6000;
 
 export function createCtl(env) {
   const win = env.win, app = env.app;
@@ -68,7 +80,10 @@ export function createCtl(env) {
   let entry = null;           // the Center's own question is on the screen: what its answer settles
   let asked = null;           // the request id of the "<name> wants to battle you" the Center has made way for
   let away = 0;               // (a timer) the player is in the Team Builder they opened from the room
+  let chat = null;            // the chat (chat_net.js): open while walking in ONLINE, or while Open to battles is on anywhere
+  let chatBooted = false, greeted = false, online = false;
   const wire = { sent: 0, heard: 0 };
+  const chatWire = { sent: 0, heard: 0 };
 
   function ensureRoom() {
     if (room || roomError) return !!room;
@@ -157,6 +172,7 @@ export function createCtl(env) {
   }
   function onService() {
     onAsked();
+    syncChat();
     if (!inside) return;
     if (!svc.isOn() && !leaving) {
       // NOT NOW: the switch also goes off in the instant the page is going away (presence_boot.js's own pagehide), which is no reason to walk anybody out. A turn later this page knows.
@@ -175,6 +191,7 @@ export function createCtl(env) {
     svc.watchPlayers(true);
     timer = win.setInterval(beat, BEAT_MS);
     inside = true;
+    syncChat();
     push();
   }
   function stopRoom() {
@@ -185,16 +202,47 @@ export function createCtl(env) {
     if (center) { safe(() => center.close()); center = null; }          // (says bye: the others drop this trainer at once)
     safe(() => svc.watchPlayers(false));
     boardId = null;
+    online = false;
+    safe(() => syncChat());
   }
+
+  /* ---- the chat ---- */
+  const myName = () => { const t = safe(() => svc.trainer(), null); return seamName || cleanName(t ? t.name : app.me().name, 'Player'); };
+  function syncChat() {
+    const want = (inside && online) || safe(() => svc.isOn(), false);
+    if (want && !chat) {
+      const bus0 = local ? createLocalBus(win, CHAT_CHANNEL) : createMqttBus(win, { brokers: brokersFor(win), topic: CHAT_TOPIC, timing: { ...BOARD_TIMING, wireMax: CHAT_TIMING.wireMax } });
+      const bus = { send: (o) => { chatWire.sent++; return bus0.send(o); }, onMessage: (f) => bus0.onMessage((m) => { chatWire.heard++; f(m); }), onStatus: typeof bus0.onStatus === 'function' ? (f) => bus0.onStatus(f) : undefined, status: typeof bus0.status === 'function' ? () => bus0.status() : undefined, close: () => bus0.close() };
+      chat = createChat({ bus, me: () => ({ name: myName() }), accept: (c) => c === 'online' || inside, onLine: (l) => { app.chatLine(l); redraw(); } });
+    } else if (!want && chat) { safe(() => chat.close()); chat = null; }
+  }
+  function sayChat(eff) {
+    if (!chat || !online && eff.chan === 'room') { app.chatSay(inside && online ? WORDS.chatNoRoom : WORDS.chatOffline, 'err'); redraw(); return; }
+    if (eff.chan === 'room' && !inside) { app.chatSay(WORDS.chatNoRoom, 'err'); redraw(); return; }
+    const r = chat.say(eff.chan, eff.text);
+    if (!r.ok) { if (r.why === 'fast') app.chatSay(WORDS.chatFast, 'err'); redraw(); }
+  }
+  // ENTER or / on a real keyboard, in the room: the line opens (the input layer would take Enter for A). Not while a text field, a page button or a DOM panel has the key
+  const textTarget = (t) => { try { const n = t && t.nodeName ? String(t.nodeName).toUpperCase() : ''; return n === 'INPUT' || n === 'TEXTAREA' || n === 'SELECT' || n === 'BUTTON' || n === 'A' || !!(t && t.isContentEditable); } catch (_e) { return false; } };
+  const onKey = (e) => {
+    if (!e || e.defaultPrevented || e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+    if (e.key !== 'Enter' && e.key !== '/') return;
+    if (!centerOpen() || textTarget(e.target) || safe(() => env.hook && typeof env.hook.dialogOpen === 'function' && env.hook.dialogOpen(), false)) return;
+    const fx = safe(() => app.openChat(e.key === '/' ? '/' : ''), null);
+    if (!fx) return;
+    e.preventDefault(); e.stopPropagation();
+    run(fx);
+  };
+  safe(() => win.addEventListener('keydown', onKey, true));
 
   const centerOpen = () => safe(() => env.model.path(), '') === 'center';
   /** On for this page only: when the Center is left, the switch goes back to what the browser's stored switch says. */
   function putBack() { if (mine && !svc.stored()) svc.turnOff({ persist: false }); mine = false; }
-  /** The Center's own question, in the picture. -> a promise of the answer: true = YES. NO (the model leaves the screen), a question that could not be put, and a visit that ended meanwhile are false. */
+  /** The Center's own question, in the picture. -> a promise of the answer: true = YES. NO (the player walks in OFFLINE), a question that could not be put, and a visit that ended meanwhile are false. */
   function askIn() {
     return new Promise((res) => {
       if (entry) { const old = entry; entry = null; old(false); }
-      if (!app.askIn()) { res(false); run(app.out()); return; }
+      if (!app.askIn()) { res(false); return; }
       entry = res;
       redraw();
     });
@@ -209,46 +257,83 @@ export function createCtl(env) {
     away = win.setInterval(() => { if (!safe(() => env.model.trail().includes('center'), false)) { app.forgetPlace(); stopAway(); } }, BEAT_MS);
   }
 
-  async function enter() {
-    const g = ++gen;
-    leaving = false;
-    stopAway();
-    if (inside) stopRoom();
-    safe(() => env.sound.music('pokecenter'));
-    if (!ensureRoom()) { run(app.kick('noStart')); return; }
-    app.setMe({ look: myLook(), name: seamName || undefined });
-    app.setNet('off');
-    redraw();
-    await svc.ready;
-    if (g !== gen) return;
-    if (!offSvc) offSvc = svc.onChange(onService);                       // (from here on: a player whose switch is on can be asked to battle before they have walked in)
-    app.setShares(sharesNow());
+  /**
+   * GOING ONLINE: what is asked first (the service's first-time disclosure with the Center's sentence, or the Center's own question), then Open to battles on for this page.
+   * -> true (online) | false (NO, or it could not start: `why` says which) | null (this visit ended meanwhile)
+   */
+  let why = null, askingDisc = false;          // (askingDisc: the service's disclosure is up because THIS Center asked it: leave() withdraws it)
+  async function goOnline(g) {
+    why = null;
     const wasOn = svc.isOn();
     // the service's first-time disclosure is still to be asked: turnOn asks it, with the Center's sentence
     const generic = !wasOn && !!svc.mount && svc.mount.needsDisclosure();
     // THE CENTER'S OWN QUESTION, for a player who was told what Open to battles lists but never what the CENTER lists. Nothing is switched on before YES
     if (!generic && asksFirst && !told()) {
       const yes = await askIn();
-      if (g !== gen || !yes) return;                                     // NO: the model has left the screen. Nothing was switched on, nothing is remembered
+      if (g !== gen) return null;
+      if (!yes) return false;                                            // NO: nothing was switched on, nothing is remembered
       markTold();
     }
     // (the first time this asks, in the picture: nothing is published before YES)
+    askingDisc = generic;
     const on = await svc.turnOn({ persist: false, also: WORDS.also });
-    const mine0 = on && !wasOn;
-    if (mine0) mine = true;
+    if (g === gen) askingDisc = false;                                   // (a visit that ended meanwhile was already reset by leave(); a newer one owns the flag now)
+    if (on && !wasOn) mine = true;
     // left while it was starting: put the switch back, unless the player is in the Center again already (that visit is in charge of it now)
-    if (g !== gen) { if (!centerOpen()) putBack(); return; }
-    // NO to the disclosure (it still has to be asked): out, without a word. Anything else: it could not start, and the picture says so
+    if (g !== gen) { if (!centerOpen()) putBack(); return null; }
+    // NO to the disclosure (it still has to be asked): offline, without a word. Anything else: it could not start, and the chat says so
     const refused = generic && !!svc.mount && svc.mount.needsDisclosure();
-    if (!on) { run(refused ? app.out() : app.kick('noStart')); return; }
+    if (!on) { why = refused ? null : 'noStart'; return false; }
     if (generic) markTold();                                             // (YES to the service's disclosure, which carried the Center's sentence)
+    return true;
+  }
+  /** The page has decided whether to greet a new player with the NEW TRAINER screens (boot.js), or a while has passed. Nothing of the Center's is asked before. */
+  const welcomeDecided = () => Promise.race([safe(() => env.hook && env.hook.welcomeDecided, null) || Promise.resolve(), new Promise((r) => win.setTimeout(r, WELCOME_WAIT_MS))]);
+  function hello() {
+    if (!greeted) { greeted = true; app.chatSay(WORDS.chatHello); app.chatSay(online ? WORDS.chatKeys : WORDS.chatOffline, online ? 'sys' : 'err'); }
+    if (why === 'noStart') app.chatSay(WORDS.noStart, 'err');
+    const seen = safe(() => !!env.storage && env.storage.getItem(CENTER_TOUR_KEY) === '1', false);
+    if (!seen && !local) { safe(() => { if (env.storage) env.storage.setItem(CENTER_TOUR_KEY, '1'); }); app.tour(); }
+  }
+  async function enter() {
+    const g = ++gen;
+    leaving = false;
+    stopAway();
+    if (inside) stopRoom();
+    online = false; app.setOnline(false);
+    safe(() => env.sound.music('pokecenter'));
+    if (!ensureRoom()) { run(app.kick('noStart')); return; }
+    app.setMe({ look: myLook(), name: seamName || undefined });
+    app.setNet('off');
+    redraw();
+    await svc.ready;
+    await welcomeDecided();
+    if (g !== gen || !centerOpen()) return;
+    if (!offSvc) offSvc = svc.onChange(onService);                       // (from here on: a player whose switch is on can be asked to battle before they have walked in)
+    app.setShares(sharesNow());
+    const ok = await goOnline(g);
+    if (ok === null) return;
     if (!app.walkIn(env.freshSeed())) return;
-    startRoom();
+    if (ok) { online = true; app.setOnline(true); startRoom(); }
+    else { app.setOnline(false); app.setNet('off'); syncChat(); }        // OFFLINE: the tutorial area, alone
+    hello();
+    redraw();
+  }
+  /** The nurse's GO ONLINE (an offline player, inside the room): the same questions, then the room's connection. */
+  async function goOnlineInside() {
+    if (online || !app.isIn()) return;
+    const g = gen;
+    const ok = await goOnline(g);
+    if (g !== gen || !ok || !app.isIn()) { if (why === 'noStart') { app.chatSay(WORDS.noStart, 'err'); redraw(); } return; }
+    online = true; app.setOnline(true); startRoom();
+    app.chatSay(WORDS.chatOnline);
+    redraw();
   }
   function leave() {
     ++gen;
     leaving = true;
     settleEntry(false);
+    if (askingDisc) { askingDisc = false; safe(() => svc.withdrawDisclosure()); }          // (its question goes with it, unanswered: the next screen's A must not answer it)
     if (offSvc) { safe(() => offSvc()); offSvc = null; }
     asked = null;
     stopRoom();
@@ -293,7 +378,7 @@ export function createCtl(env) {
   const onShow = (e) => { if (e && e.persisted && safe(() => env.model.path(), '') === 'center') enter(); };
   safe(() => { win.addEventListener('pagehide', onHide); win.addEventListener('pageshow', onShow); });
 
-  if (env.hook) env.hook.center = { state: () => ({ inside, mine, leaving, seam: seamName, net: center ? center.status() : 'off', sid: center ? center.sid : null, board: boardId, asking: !!chal, entering: !!entry, told: told(), roomError: roomError ? String(roomError.message || roomError) : null, lookWrite }), people: () => app.people(), me: () => app.me(), sid: () => (center ? center.sid : null), wire };
+  if (env.hook) env.hook.center = { chat: () => (chat ? { sid: chat.sid, heard: { ...chat.heard }, wire: { ...chatWire } } : null), state: () => ({ inside, online, chatOpen: !!chat, mine, leaving, seam: seamName, net: center ? center.status() : 'off', sid: center ? center.sid : null, board: boardId, asking: !!chal, entering: !!entry, told: told(), roomError: roomError ? String(roomError.message || roomError) : null, lookWrite }), people: () => app.people(), me: () => app.me(), sid: () => (center ? center.sid : null), wire };
 
   return {
     enter, leave,
@@ -307,13 +392,17 @@ export function createCtl(env) {
       else if (eff.type === 'join') goBattle(eff.room);
       else if (eff.type === 'cancel-ask') dropChal();
       else if (eff.type === 'sound') roomSound(eff.what);
+      else if (eff.type === 'chat') sayChat(eff);
+      else if (eff.type === 'go-online') return goOnlineInside();
+      else if (eff.type === 'boot') { if (!chatBooted) { chatBooted = true; Promise.resolve(svc.ready).then(() => { safe(() => svc.onChange(() => syncChat())); syncChat(); }); } }
     },
     dispose() {
       ++gen; leaving = true;
       settleEntry(false); stopAway();
       if (offSvc) { safe(() => offSvc()); offSvc = null; }
       stopRoom();
-      safe(() => { win.removeEventListener('pagehide', onHide); win.removeEventListener('pageshow', onShow); });
+      if (chat) { safe(() => chat.close()); chat = null; }
+      safe(() => { win.removeEventListener('pagehide', onHide); win.removeEventListener('pageshow', onShow); win.removeEventListener('keydown', onKey, true); });
     },
   };
 }

@@ -25,23 +25,37 @@
 //   at a time, first in first shown, so the Center's own must never stand in front of "<name> wants to battle you" (the service's question, which is a NO by itself after 25 s): makeWay() takes
 //   them off the screen the moment somebody asks, and a notice that only reports something (an answer, a cancel) goes by itself after NOTE_TICKS a page.
 //
+// THE START OF THE GAME (2026-12-05, the owner: "the game should be loaded into the trainer center to start ... This is the tutorial area - the tower would be outside"): the page opens here
+//   (boot.js), so the Center is the Arena's home and its TUTORIAL AREA. The map's own people are GUIDES (center_room.js guides): each explains one thing and offers to go there. THE DOOR
+//   LEADS OUTSIDE, TO THE TOWER (B there comes back in at the door). A player who says NO to going online still walks in, OFFLINE: nobody sees them, the chat is closed, and the nurse
+//   offers to go online. MAIN MENU (the menu's last row) is the hub's main menu.
+// THE CHAT (the owner: "need to add a chat like world of warcraft"): a panel in the lower left of the room, the room's own picture darkened behind it (as the GBA's brightness blend does),
+//   TABS (GENERAL: everything; ROOM: the people walking in this room; ONLINE: everyone who is online, wherever they are in the Arena), the lines in the ROM font in colours of the ROM's
+//   text palette (ROOM white, ONLINE orange, the Center's own lines green, a refusal red), and under it the line being typed. ENTER or / on a keyboard, SELECT, or a tap on the panel opens
+//   the line; a real keyboard types into it, Enter sends, Escape closes; A (or a tap on the line) opens the in-picture keyboard; L / R change the channel; up / down scroll. "/o" or "/1"
+//   sends to ONLINE, "/r" or "/s" to the ROOM. The lines fade out after CHAT_FADE frames without a new one. chat_net.js carries them.
 // EFFECTS for the ctl: { app: 'center', type: 'moved' } (I stepped or turned: tell the room) | 'look' { code } | 'emote' { e } | 'ask' { id, name } | 'join' { id, room } | 'cancel-ask' |
-//   'sound' { what: 'bump' | 'door' | 'pc' }. A press in the room names its own sound ({ type: 'sfx', key: null }: a step is silent; the menu opens with the ROM's window sound).
+//   'sound' { what: 'bump' | 'door' | 'pc' } | 'chat' { chan: 'room' | 'online', text } | 'go-online' | 'boot' (the first data refresh: the ctl starts with the page, for the ONLINE chat). A press in the room names its own sound ({ type: 'sfx', key: null }: a step is silent; the menu opens with the ROM's window sound).
 
 import { createMenu } from './hub_menu.js';
 import { wrapDialog, DIALOG_ARM_TICKS } from './hub_dialog.js';
 import { createGrid, ahead, VEC, CELL, STATUS_EMOTE } from './center_room.js';
 import { lookFor, lookCode, lookId } from './center_look.js';
+import { createEntrySlot, filterText } from './textentry.js';
 
 const ID = 'center';
 const PATHS = Object.freeze(['center']);
-const parent = () => 'online';
+const parent = () => 'main';          // (the Center is where the game starts: B, from a Center the page opened at, is the main menu. Opened from PLAY ONLINE it steps back there)
 
 /** Frames (the hub's clock, 59.7275 Hz): a cell, the turn before a walk, between two bump sounds, an emote over a head; and how far (px) a trainer may lag before they are simply put where they are. */
 export const WALK = Object.freeze({ step: 16, turn: 8, bump: 32, emote: 120, snap: 40 });
 /** How long a notice that only REPORTS something ("Bob said not now.", "Challenge cancelled.") stays when nobody presses A: frames a page (six seconds). It then goes by itself, so a player who
  *  walked away from one is not left standing behind it. */
 export const NOTE_TICKS = 360;
+/** The chat: frames a line stays in the panel when nobody is typing (20 s), the longest line, how many lines a page keeps. */
+export const CHAT_FADE = 1200;
+export const CHAT_MAX = 80;
+export const CHAT_KEEP = 120;
 /** The walk cycle within one cell: the first half shows a walk picture (alternating the ROM's two), the second half the standing one. */
 export const stepOf = (t, foot) => (t < WALK.step / 2 ? foot : 0);
 /** The room's rectangles besides the map itself (logical pixels). A window's numbers are its INTERIOR (the ROM ring is outside it). */
@@ -51,9 +65,29 @@ export const CGEOM = Object.freeze({
   look: Object.freeze({ x: 8, y: 8, w: 224, h: 96, top: 16, cols: 8, rows: 2, cw: 28, ch: 40 }),     // a title row, then 8 x 2 sprites of 16 x 32
   emote: Object.freeze({ x: 24, y: 32, w: 192, h: 64, top: 16, cols: 8, rows: 2, cw: 24, ch: 24 }),  // a title row, then 8 x 2 icons of 16 x 16
   who: Object.freeze({ x: 12, y: 8, w: 216, h: 96, top: 16, rows: 5, pitch: 16 }),                   // a title row, then five trainers
+  // THE CHAT PANEL: lines bottom-up from `bottom`, `pitch` apart, the tabs above them, the line being typed in the wall strip under the room. Narrow (left of the door mat) while walking,
+  // the whole width while typing.
+  chat: Object.freeze({ x: 2, w: 148, wideW: 236, lines: 4, wideLines: 7, pitch: 9, bottom: 144, tabH: 10, tabGap: 2, input: Object.freeze({ y: 146, h: 12 }) }),
 });
-export const DLG = Object.freeze({ enter: 'center:enter', talk: 'center:talk', asking: 'center:asking', note: 'center:note', nurse: 'center:nurse', sign: 'center:sign' });
-export const MENU_ROWS = Object.freeze([['look', 'LOOK'], ['emote', 'EMOTE'], ['team', 'TEAM'], ['who', "WHO'S HERE"], ['exit', 'EXIT']].map(([id, label]) => Object.freeze({ id, kind: 'item', label })));
+/** The chat's tabs (GENERAL shows every line) and what each shows. */
+export const CHAT_TABS = Object.freeze([Object.freeze({ id: 'general', label: 'GENERAL' }), Object.freeze({ id: 'room', label: 'ROOM' }), Object.freeze({ id: 'online', label: 'ONLINE' })]);
+const TAB_SHOWS = Object.freeze({ general: null, room: Object.freeze(['room', 'sys', 'err']), online: Object.freeze(['online', 'sys', 'err']) });
+/** Where a tab chip stands (the renderer and the hit test measure the same way: the label's width in the small font + 6). */
+export function chatTabs(measure, wide) {
+  const G = CGEOM.chat, top = G.bottom - (wide ? G.wideLines : G.lines) * G.pitch - G.tabH - G.tabGap;
+  let x = G.x;
+  return CHAT_TABS.map((t) => { const w = measure('small', t.label) + 6, r = { id: t.id, label: t.label, x, y: top, w, h: G.tabH }; x += w + 1; return r; });
+}
+export function chatBox(wide) { const G = CGEOM.chat, n = wide ? G.wideLines : G.lines; return { x: G.x, y: G.bottom - n * G.pitch - 1, w: wide ? G.wideW : G.w, h: n * G.pitch + 1, lines: n }; }
+export function chatInput(wide) { const G = CGEOM.chat; return { x: G.x, y: G.input.y, w: wide ? G.wideW : G.w, h: G.input.h }; }
+/** "/o hello" -> { chan: 'online', text: 'hello' }; "/r", "/s" the room; a line without a command goes to `chan`. An unknown command is said as it is. */
+export function chatCommand(line, chan) {
+  const m = /^\/(\w+)\s*(.*)$/.exec(String(line || '').trim());
+  if (m) { const c = m[1].toLowerCase(); if (['o', '1', 'online', 'g', 'general', 'all'].includes(c)) return { chan: 'online', text: m[2] }; if (['r', 's', 'say', 'room', '2'].includes(c)) return { chan: 'room', text: m[2] }; }
+  return { chan, text: String(line || '') };
+}
+export const DLG = Object.freeze({ enter: 'center:enter', talk: 'center:talk', asking: 'center:asking', note: 'center:note', nurse: 'center:nurse', sign: 'center:sign', guide: 'center:guide' });
+export const MENU_ROWS = Object.freeze([['look', 'LOOK'], ['emote', 'EMOTE'], ['team', 'TEAM'], ['who', "WHO'S HERE"], ['chat', 'CHAT'], ['exit', 'MAIN MENU']].map(([id, label]) => Object.freeze({ id, kind: 'item', label })));
 /** Every sentence of the room that this site wrote (the ROM has no line for them); each is set in the ROM font and measured against its window by the tests. */
 export const WORDS = Object.freeze({
   // one more sentence for the service's first-time disclosure (hub_presence.js turnOn({ also })), which has just said "Nothing else is shared": so it is said as the exception it is
@@ -64,7 +98,26 @@ export const WORDS = Object.freeze({
   sharesEnd: 'Leaving the TRAINER CENTER takes it all down.',
   sharesStay: 'When you leave you stay listed, because OPEN TO BATTLES is on.',
   enterAsk: 'Walk in?',
-  nurse: 'Welcome to the TRAINER CENTER! Everyone here is open to battles. Walk up to a trainer and press A.',
+  nurse: 'Welcome to the TRAINER CENTER! Everyone here is open to battles. Walk up to a trainer and press A. ENTER or SELECT opens the chat.',
+  nurseOff: 'You are offline: nobody can see you here, and the chat is closed. Go online to battle and chat with everyone?',
+  goOnline: 'GO ONLINE', stayOff: 'STAY OFFLINE', notNow: 'NOT NOW',
+  // THE GUIDES (the map's own people; center_room.js GUIDE_TOPICS): what each explains, a page a thought, and the place it offers to take the player to
+  guide: Object.freeze({
+    team: Object.freeze({ says: Object.freeze(['Teams are built at the PC up there: Pokemon, moves, items, natures, EVs and IVs.', 'Then battle with them from BATTLE WITH MY TEAM in the main menu.']), go: 'OPEN THE PC' }),
+    tower: Object.freeze({ says: Object.freeze(['The TOWER is outside! 30 floors of trainers, and you choose a buff after every floor.', 'Walk out of the door down there to climb it.']), go: 'GO TO THE TOWER' }),
+    battle: Object.freeze({ says: Object.freeze(['New here? A QUICK BATTLE gives both sides random teams against the computer.', 'B opens the menu here any time. MAIN MENU has everything else.']), go: 'QUICK BATTLE' }),
+    online: Object.freeze({ says: Object.freeze(['Everyone walking in here is online. Walk up to a trainer and press A to battle.', 'PLAY ONLINE invites a friend with a room code.']), go: 'PLAY ONLINE' }),
+  }),
+  tour: 'Welcome to the TRAINER CENTER! Talk to the people here to learn the Arena. The TOWER is outside. ENTER or SELECT chats with everyone here.',
+  chatHello: 'Welcome to the TRAINER CENTER.',
+  chatKeys: 'ENTER or SELECT: chat. A: talk. B: menu.',
+  chatOffline: 'You are offline. Talk to the nurse to go online and chat.',
+  chatOnline: 'You are online: everyone here can read the chat.',
+  chatFast: 'Slow down: wait a moment before the next line.',
+  chatNoRoom: 'The ROOM channel is for the people walking in here: go online first.',
+  chatPrompt: Object.freeze({ room: 'ROOM:', online: 'ONLINE:' }),
+  chatEntry: 'SAY:',
+  chatEmpty: 'Type, then ENTER.  A: keyboard  B: close',
   nurseAsk: 'To battle a friend, or anyone who is looking, use PLAY ONLINE. Go there now?',
   getting: 'is still getting ready to battle.',
   version: 'is on another version of the Arena. Reloading the page on both sides fixes it.',
@@ -77,7 +130,7 @@ export const WORDS = Object.freeze({
   cancelled: 'Challenge cancelled.',
   off: 'OPEN TO BATTLES was switched off, so you left the TRAINER CENTER.',
   noStart: 'OPEN TO BATTLES could not start, so the TRAINER CENTER is closed for now.',
-  hint: 'B: MENU', starting: 'GETTING READY...', connecting: 'CONNECTING...', offline: 'OFFLINE', noRoom: 'LOADING...',
+  hint: 'B: MENU', starting: 'GETTING READY...', connecting: 'CONNECTING...', offline: 'OFFLINE', noRoom: 'LOADING...', away: 'OFFLINE  B: MENU',
   lookMsg: Object.freeze(['Choose how you look.', 'A: this one   B: back']), emoteMsg: Object.freeze(['Choose an emote.', 'A: show it   B: back']), whoMsg: 'A: battle   B: back', whoNone: 'Nobody else is here yet.',
 });
 export const ANSWER_WORDS = Object.freeze({
@@ -111,12 +164,19 @@ export function createCenterHub(ctx) {
     entering: false,          // the Center's own question (DLG.enter) is waiting for its answer
     enterHeld: false,         // ... and was taken off the screen to make way for "<name> wants to battle you" (resume() puts it back)
     lookCur: 0, emoCur: 0, whoCur: 0, whoFrom: 'menu', tick: 0,
+    online: false,            // walked in ONLINE (the room's connection is up and the player is listed); false: walked in offline, or not in
+    guide: null,              // the guide whose question is on the screen
+    booted: false,            // the first data refresh asked for the ctl (it runs with the page: the ONLINE chat)
+    // THE CHAT: the lines kept (oldest first), the tab shown, the line being typed ({ text, caret, chan } | null), how many lines up the panel is scrolled, when the last line came (S.tick),
+    // the channel last said on (where GENERAL sends)
+    chat: { lines: [], tab: 'general', typing: null, scroll: 0, lastAt: -1e9, last: 'room', seq: 0 },
   };
+  const entry = createEntrySlot();          // the in-picture keyboard, for the chat line (A on the line, a tap on it)
   const looks = () => (S.room ? S.room.looks : []);
   const eff = (type, o) => ({ app: ID, type, ...(o || {}) });
   const px = ctx.msgPx - 14;                                           // (a page that is followed by another leaves room for the "more" arrow)
   const pagesOf = (text) => wrapDialog(text, ctx.measure, px);
-  const closeAll = () => { for (const id of [DLG.enter, DLG.talk, DLG.asking, DLG.nurse, DLG.sign, DLG.note]) ctx.dialog.close(id); S.entering = false; S.enterHeld = false; };
+  const closeAll = () => { for (const id of [DLG.enter, DLG.talk, DLG.asking, DLG.nurse, DLG.sign, DLG.note, DLG.guide]) ctx.dialog.close(id); S.entering = false; S.enterHeld = false; S.guide = null; };
   // a notice. It goes by itself after NOTE_TICKS a page unless `stay` (a state the player waits in: "accepted! Opening the battle...")
   const note = (text, stay) => { const pages = pagesOf(text); ctx.dialog.close(DLG.note); ctx.dialog.open({ id: DLG.note, pages, choice: null, ...(stay ? {} : { ticksLeft: NOTE_TICKS * pages.length }) }); };
   const sharePages = () => (S.why || [...WORDS.shares, WORDS.sharesEnd]).flatMap((c) => pagesOf(c));
@@ -124,6 +184,108 @@ export function createCenterHub(ctx) {
   // appears by itself a moment after the screen opened (the A that opened the Center must not be the A that turns its first page)
   const openEnter = () => ctx.dialog.open({ id: DLG.enter, pages: [...sharePages(), [WORDS.enterAsk, '']], choice: { options: ['YES', 'NO'], cursor: 1 }, armTicks: DIALOG_ARM_TICKS });
   const inRoom = () => S.phase === 'in' && !!S.grid;
+
+  /* ---------------------------------------------------------------- the chat */
+  const C = S.chat;
+  const tabShows = (tab, c) => { const l = TAB_SHOWS[tab]; return !l || l.includes(c); };
+  const fresh = () => !!C.typing || entry.isOpen() || S.tick - C.lastAt < CHAT_FADE;
+  const chanOf = () => (C.tab === 'online' ? 'online' : C.tab === 'room' ? 'room' : C.last);
+  function addLine(line) {
+    C.lines.push({ id: ++C.seq, c: line.c, name: line.name ? String(line.name).slice(0, 12) : '', text: String(line.text || '').slice(0, 120), mine: !!line.mine });
+    if (C.lines.length > CHAT_KEEP) C.lines.splice(0, C.lines.length - CHAT_KEEP);
+    if (C.scroll && tabShows(C.tab, line.c)) C.scroll++;          // (a player reading older lines stays on them)
+    C.lastAt = S.tick;
+  }
+  const sys = (text, kind) => addLine({ c: kind === 'err' ? 'err' : 'sys', text });
+  const shownLines = () => C.lines.filter((l) => tabShows(C.tab, l.c));
+  function openChat(text) {
+    if (!inRoom()) return [];
+    S.walk = null;
+    if (!C.typing) C.typing = { text: '', caret: 0, chan: chanOf() };
+    if (typeof text === 'string' && text) { C.typing.text = filterText('name', text).text.slice(0, CHAT_MAX); C.typing.caret = C.typing.text.length; }
+    C.lastAt = S.tick;
+    return [{ type: 'sfx', key: 'se_menu_open' }];
+  }
+  function closeChat() { C.typing = null; entry.close(); C.lastAt = S.tick; return []; }
+  /** Say the line: a command picks the channel ("/o", "/r"); the ctl sends it (chat_net.js). Offline, or the ROOM while not in it: a line in red says why, nothing is sent. */
+  function sendChat(raw) {
+    const t = C.typing; C.typing = null; C.lastAt = S.tick;
+    const cmd = chatCommand(raw, t ? t.chan : chanOf());
+    const text = filterText('name', cmd.text.replace(/\s+/g, ' ')).text.trim().slice(0, CHAT_MAX);
+    if (!text) return [];
+    if (!S.online) { sys(WORDS.chatOffline, 'err'); return []; }
+    C.last = cmd.chan;
+    return [eff('chat', { chan: cmd.chan, text })];
+  }
+  /** The in-picture keyboard, over the room, with the line typed so far: OK says it, CANCEL goes back to the line. */
+  function openKeyboard() {
+    const t = C.typing || { text: '', caret: 0, chan: chanOf() };
+    C.typing = t;
+    entry.open({ id: 'chat', title: WORDS.chatPrompt[t.chan] || WORDS.chatEntry, value: t.text, max: CHAT_MAX, charset: 'name', allowEmpty: true }, (r) => {
+      if (!r.ok) { C.lastAt = S.tick; return []; }
+      C.typing = { ...t, text: r.value };
+      return sendChat(r.value);
+    });
+    return [];
+  }
+  /** A real keyboard on the open line: letters go in, Enter says it, Escape closes it. */
+  function typeChat(input) {
+    const t = C.typing; if (!t || !input) return [];
+    if (typeof input.text === 'string') {
+      const add = filterText('name', input.text.replace(/\s+/g, ' ')).text;
+      const room = CHAT_MAX - t.text.length;
+      if (add && room > 0) { const a = add.slice(0, room); t.text = t.text.slice(0, t.caret) + a + t.text.slice(t.caret); t.caret += a.length; }
+      return [];
+    }
+    switch (input.key) {
+      case 'enter': return sendChat(t.text);
+      case 'escape': return closeChat();
+      case 'backspace': if (t.caret > 0) { t.text = t.text.slice(0, t.caret - 1) + t.text.slice(t.caret); t.caret--; } return [];
+      case 'delete': if (t.caret < t.text.length) t.text = t.text.slice(0, t.caret) + t.text.slice(t.caret + 1); return [];
+      case 'left': t.caret = Math.max(0, t.caret - 1); return [];
+      case 'right': t.caret = Math.min(t.text.length, t.caret + 1); return [];
+      case 'home': t.caret = 0; return [];
+      case 'end': t.caret = t.text.length; return [];
+      default: return [];
+    }
+  }
+  const scrollChat = (d) => { const n = shownLines().length; C.scroll = Math.max(0, Math.min(Math.max(0, n - 1), C.scroll + d)); C.lastAt = S.tick; };
+  function cycleChan(d) {
+    const t = C.typing; if (!t) return;
+    t.chan = t.chan === 'room' ? 'online' : 'room';
+    if (d) { /* (two channels: either way is the other one) */ }
+  }
+  function setTab(id) { if (CHAT_TABS.some((t) => t.id === id)) { C.tab = id; C.scroll = 0; C.lastAt = S.tick; if (C.typing && id !== 'general') C.typing.chan = id; } }
+  /** The press of a button while the line is open (a pad, the on-screen buttons, the up / down arrows: a real keyboard's letters arrive as type()). */
+  function pressChat(action) {
+    if (action === 'a' || action === 'select') return openKeyboard();
+    if (action === 'b') return closeChat();
+    if (action === 'start') return sendChat(C.typing.text);
+    if (action === 'up') { scrollChat(1); return []; }
+    if (action === 'down') { scrollChat(-1); return []; }
+    if (action === 'l' || action === 'r') { cycleChan(action === 'r' ? 1 : -1); return []; }
+    if (action === 'left') return typeChat({ key: 'left' });
+    if (action === 'right') return typeChat({ key: 'right' });
+    return [];
+  }
+  const wideChat = () => !!C.typing;
+  // THE CHAT TAKES NO TAP FROM THE ROOM (WoW's chat frame: its lines are see-through to the world, its tabs fade out when it is idle): the lines and the tabs sit over floor cells,
+  // and a busy room keeps the lines up all the time, so a tap there walks. Only the OPEN line takes taps: its tabs and its text (the keyboard). It is opened with ENTER, SELECT or MENU > CHAT.
+  function chatHit(x, y) {
+    if (!C.typing) return null;
+    for (const t of chatTabs(ctx.measure, true)) if (inR(t, x, y)) return { kind: 'tab', id: t.id };
+    if (inR(chatInput(true), x, y)) return { kind: 'chat-line' };
+    return null;
+  }
+  function chatView() {
+    const wide = wideChat(), n = (wide ? CGEOM.chat.wideLines : CGEOM.chat.lines) + 4;
+    const list = shownLines(), end = Math.max(0, list.length - C.scroll);
+    return {
+      tab: C.tab, tabs: chatTabs(ctx.measure, wide), wide, fresh: fresh(), scroll: C.scroll, offline: !S.online,
+      lines: list.slice(Math.max(0, end - n), end).map((l) => ({ id: l.id, c: l.c, name: l.name, text: l.text, mine: l.mine })),
+      typing: C.typing ? { chan: C.typing.chan, text: C.typing.text, caret: C.typing.caret, prompt: WORDS.chatPrompt[C.typing.chan] } : null,
+    };
+  }
 
   /* ---------------------------------------------------------------- who is in the room */
   // the sprite a code draws: the ROM sprite it names; the first avatar for an old code, junk or an id the ROM's list lacks (INAPP.md "Contract 4"); for a player who lists NO look, one picked by their id
@@ -175,8 +337,31 @@ export function createCenterHub(ctx) {
     ctx.dialog.open({ id: DLG.talk, pages: [[who, where], ...pagesOf(join ? WORDS.joinDoes(fmtText(g.fmt)) : WORDS.askDoes)], choice: { options: [join ? 'JOIN THEIR BATTLE' : 'ASK TO BATTLE', 'CANCEL'], cursor: 0 } });
     return fx;
   }
+  const guideAhead = () => { const f = ahead(me.x, me.y, me.d); return S.grid.guideAt(f.x, f.y); };
+  function talkGuide(g) {
+    const fx = [];
+    const dx = g.x - me.x, dy = g.y - me.y;
+    if (Math.abs(dx) + Math.abs(dy) === 1) { const want = dx < 0 ? 'left' : dx > 0 ? 'right' : dy < 0 ? 'up' : 'down'; if (want !== me.d) { me.d = want; fx.push(eff('moved')); } }
+    const w = WORDS.guide[g.topic] || WORDS.guide.battle;
+    S.guide = g;
+    ctx.dialog.close(DLG.guide);
+    ctx.dialog.open({ id: DLG.guide, pages: w.says.flatMap((c) => pagesOf(c)), choice: { options: [w.go, WORDS.notNow], cursor: 1 } });
+    return fx;
+  }
+  /** Where a guide's YES goes: the PC (the Team Builder), the TOWER (out of the door: the player comes back in at it), a quick battle, PLAY ONLINE. */
+  function guideGo(topic) {
+    if (topic === 'team') { S.keep = true; return [eff('sound', { what: 'pc' }), ...ctx.go('builder')]; }
+    if (topic === 'tower') return outside();
+    if (topic === 'battle') return ctx.go('quick');
+    return ctx.go('online');
+  }
   function use(kind) {
-    if (kind === 'nurse') { ctx.dialog.close(DLG.nurse); ctx.dialog.open({ id: DLG.nurse, pages: [...pagesOf(WORDS.nurse), ...pagesOf(WORDS.nurseAsk)], choice: { options: ['PLAY ONLINE', 'STAY HERE'], cursor: 1 } }); return []; }
+    if (kind === 'nurse') {
+      ctx.dialog.close(DLG.nurse);
+      if (!S.online) ctx.dialog.open({ id: DLG.nurse, pages: pagesOf(WORDS.nurseOff), choice: { options: [WORDS.goOnline, WORDS.stayOff], cursor: 0 } });
+      else ctx.dialog.open({ id: DLG.nurse, pages: [...pagesOf(WORDS.nurse), ...pagesOf(WORDS.nurseAsk)], choice: { options: ['PLAY ONLINE', 'STAY HERE'], cursor: 1 } });
+      return [];
+    }
     if (kind === 'pc') { S.keep = true; return [SILENT, eff('sound', { what: 'pc' }), ...ctx.go('builder')]; }
     if (kind === 'map') { openWho('room'); return []; }
     if (kind === 'sign') { ctx.dialog.close(DLG.sign); ctx.dialog.open({ id: DLG.sign, pages: sharePages(), choice: null }); return []; }
@@ -191,6 +376,8 @@ export function createCenterHub(ctx) {
     const f = ahead(me.x, me.y, me.d);
     const p = personAt(f.x, f.y);
     if (p) return talk(p);
+    const g = guideAhead();
+    if (g) return talkGuide(g);
     const kind = S.grid.facing(me.x, me.y, me.d);
     if (kind) return use(kind);
     const under = personAt(me.x, me.y);
@@ -198,13 +385,17 @@ export function createCenterHub(ctx) {
   }
 
   /* ---------------------------------------------------------------- walking */
-  const exit = () => [SILENT, eff('sound', { what: 'door' }), ...ctx.back()];
+  /** OUT OF THE DOOR: outside is the TOWER. The player comes back in on the door mat, facing into the room (the cell is kept for the way back, as for the PC). */
+  function outside() {
+    S.walk = null; S.keep = true; me.x = S.room.door.x; me.y = S.room.door.y; me.d = 'up'; me.mv = null;
+    return [SILENT, eff('sound', { what: 'door' }), ...ctx.go('tower')];
+  }
   function step(dir, fx) {
     const turned = me.d !== dir;
     me.d = dir;
-    if (S.grid.isDoor(me.x, me.y) && S.room.door.d === dir) { S.walk = null; fx.push(...exit()); return; }          // off the mat, the way the mat points: out
+    if (S.grid.isDoor(me.x, me.y) && S.room.door.d === dir) { S.walk = null; fx.push(...outside()); return; }          // off the mat, the way the mat points: OUTSIDE, to the Tower
     const n = ahead(me.x, me.y, dir);
-    if (S.grid.walkable(n.x, n.y)) { me.x = n.x; me.y = n.y; me.mv = { d: dir, t: 0 }; me.foot = me.foot === 1 ? 2 : 1; me.bump = 0; fx.push(eff('moved')); return; }          // (one message a step: the cell and the facing together)
+    if (S.grid.walkable(n.x, n.y) && !S.grid.blocked(n.x, n.y)) { me.x = n.x; me.y = n.y; me.mv = { d: dir, t: 0 }; me.foot = me.foot === 1 ? 2 : 1; me.bump = 0; fx.push(eff('moved')); return; }          // (one message a step: the cell and the facing together)
     S.walk = null;
     if (turned) fx.push(eff('moved'));
     if (me.bump <= 0) { me.bump = WALK.bump; fx.push(eff('sound', { what: 'bump' })); }
@@ -222,6 +413,7 @@ export function createCenterHub(ctx) {
     const a = w.after;
     if (!a) return;
     if (a.kind === 'person') { const p = S.people.find((q) => q.id === a.id); if (p && inPicture(p) && Math.abs(p.x - me.x) + Math.abs(p.y - me.y) <= 1) fx.push(...talk(p)); }
+    else if (a.kind === 'guide') { const g = S.grid.guideAt(a.x, a.y); if (g && Math.abs(g.x - me.x) + Math.abs(g.y - me.y) === 1) fx.push(...talkGuide(g)); }
     else if (a.kind === 'thing') { if (S.grid.facing(me.x, me.y, me.d) === a.thing) fx.push(...use(a.thing)); }
     else if (a.kind === 'exit') { if (S.grid.isDoor(me.x, me.y)) step(S.room.door.d, fx); }
   }
@@ -264,18 +456,23 @@ export function createCenterHub(ctx) {
     const id = r.row.id;
     if (id === 'look') { S.mode = 'look'; S.lookCur = lookIndex(); return []; }
     if (id === 'emote') { S.mode = 'emote'; return []; }
+    if (id === 'chat') { S.mode = 'room'; return openChat(); }
     if (id === 'team') { S.keep = true; S.mode = 'room'; return ctx.go('builder'); }
     if (id === 'who') { openWho('menu'); return []; }
-    if (id === 'exit') { S.mode = 'room'; return [eff('sound', { what: 'door' }), ...ctx.back()]; }
+    if (id === 'exit') { S.mode = 'room'; return ctx.go('main'); }
     return [];
   }
 
   /* ---------------------------------------------------------------- what the pointer can take */
   function roomTarget(x, y) {
     if (inR(CGEOM.hint, x, y)) return { kind: 'menu' };
+    const ch = chatHit(x, y);
+    if (ch) return ch;
     const hit = S.people.filter(inPicture).map((p) => ({ p, v: dispOf(p) })).filter(({ v }) => x >= v.px && x < v.px + CELL && y >= v.py - CELL && y < v.py + CELL).sort((a, b) => b.v.py - a.v.py)[0];
     if (hit) return { kind: 'person', id: hit.p.id };
     const cx = Math.floor(x / CELL), cy = Math.floor(y / CELL);
+    const gd = S.grid.guideAt(cx, cy);          // (its own cell: the cell above a guide, where its head is drawn, stays a floor cell to walk to)
+    if (gd) return { kind: 'guide', x: gd.x, y: gd.y };
     const t = S.grid.thingAt(cx, cy);
     if (t) return { kind: 'thing', thing: t.kind, use: t.use };
     if (S.grid.isDoor(cx, cy)) return { kind: 'exit', x: cx, y: cy };
@@ -288,6 +485,7 @@ export function createCenterHub(ctx) {
   }
   function hitOf(x, y) {
     if (!inRoom()) return null;
+    if (entry.isOpen()) return entry.hit(x, y);
     if (S.mode === 'room') return roomTarget(x, y);
     if (S.mode === 'menu') return menu.hit(x, y, MENU_ROWS);
     if (S.mode === 'look') return inR(LOOK_PREV, x, y) ? { kind: 'page', dir: -1 } : inR(LOOK_NEXT, x, y) ? { kind: 'page', dir: 1 } : pickerHit(CGEOM.look, looks().length, S.lookCur, x, y);
@@ -299,10 +497,12 @@ export function createCenterHub(ctx) {
   return {
     id: ID, paths: PATHS, parent,
     enter() { S.phase = 'wait'; S.mode = 'room'; S.walk = null; S.talk = null; S.asking = null; me.mv = null; me.turn = 0; me.bump = 0; me.emote = null; S.people = []; S.disp.clear(); S.spotOf.clear(); return []; },
-    leave() { closeAll(); S.phase = 'closed'; S.mode = 'room'; S.walk = null; S.talk = null; S.asking = null; me.mv = null; me.emote = null; },
+    leave() { closeAll(); C.typing = null; entry.close(); S.online = false; S.phase = 'closed'; S.mode = 'room'; S.walk = null; S.talk = null; S.asking = null; me.mv = null; me.emote = null; },
     press(_path, action, info) {
       const repeat = !!(info && info.repeat);
       if (!inRoom()) return action === 'b' && !repeat ? ctx.back() : [];
+      { const fx = entry.press(action); if (fx) return fx; }
+      if (C.typing) return repeat && action !== 'up' && action !== 'down' && action !== 'left' && action !== 'right' ? [SILENT] : [SILENT, ...pressChat(action)];
       if (S.mode === 'room') {
         if (VEC[action]) {
           if (repeat) return [SILENT];
@@ -315,6 +515,8 @@ export function createCenterHub(ctx) {
         if (action === 'b' || action === 'start') return openMenu();
         if (action === 'x') { S.mode = 'emote'; S.walk = null; return [{ type: 'sfx', key: 'se_menu_open' }]; }
         if (action === 'y') { S.mode = 'look'; S.walk = null; S.lookCur = lookIndex(); return [{ type: 'sfx', key: 'se_menu_open' }]; }
+        if (action === 'select') return openChat();
+        if (action === 'l' || action === 'r') { const i = CHAT_TABS.findIndex((t) => t.id === C.tab); setTab(CHAT_TABS[(i + (action === 'r' ? 1 : CHAT_TABS.length - 1)) % CHAT_TABS.length].id); return [SILENT]; }
         return [SILENT];
       }
       if (S.mode === 'menu') return action === 'start' ? menuAct({ kind: 'back' }) : menuAct(menu.press(action, MENU_ROWS));
@@ -340,17 +542,23 @@ export function createCenterHub(ctx) {
     hit: (_path, x, y) => hitOf(x, y),
     pointer(_path, ev) {
       if (!ev || !inRoom()) return [];
+      { const fx = entry.pointer(ev); if (fx) return fx; }
       if (S.mode === 'menu') { if (ev.kind === 'click' && !menu.hit(ev.x, ev.y, MENU_ROWS)) return menuAct({ kind: 'back' }); return menuAct(menu.pointer(ev, MENU_ROWS)); }
       if (ev.kind === 'wheel') {
         const s = ev.steps || 0;
         if (S.mode === 'look' && s) S.lookCur = gridMove(S.lookCur, looks().length, CGEOM.look, s > 0 ? 'r' : 'l');
         if (S.mode === 'who') { const n = whoRows().length; if (n) S.whoCur = Math.max(0, Math.min(n - 1, S.whoCur + (s > 0 ? 1 : -1))); }
+        if (S.mode === 'room' && s) scrollChat(s > 0 ? -1 : 1);          // (in the room the wheel scrolls the chat: down is newer)
         return [];
       }
       const h = ev.x === undefined || ev.x === null ? null : hitOf(ev.x, ev.y);
       if (S.mode === 'room') {
         if (ev.kind !== 'click' || !h) return [];
         if (h.kind === 'menu') return openMenu();
+        if (h.kind === 'tab') { setTab(h.id); return [SILENT]; }
+        if (h.kind === 'chat-line') return openKeyboard();
+        if (h.kind === 'guide') { const g = S.grid.guideAt(h.x, h.y); if (!g) return [SILENT]; if (!me.mv && Math.abs(g.x - me.x) + Math.abs(g.y - me.y) === 1) return talkGuide(g); walkTo({ x: g.x, y: g.y }, { kind: 'guide', x: g.x, y: g.y }, { adjacent: true }); return [SILENT]; }
+        if (C.typing) return closeChat();
         if (h.kind === 'person') { const p = S.people.find((q) => q.id === h.id); return p ? approach(p) : [SILENT]; }
         if (h.kind === 'thing') {
           if (!me.mv && me.x === h.use.x && me.y === h.use.y) { const fx = []; if (me.d !== 'up') { me.d = 'up'; fx.push(eff('moved')); } return fx.concat(use(h.thing)); }
@@ -373,6 +581,7 @@ export function createCenterHub(ctx) {
     },
     rects() {
       if (!inRoom()) return [];
+      if (entry.isOpen()) return entry.rects();
       if (S.mode === 'menu') return menu.rects(MENU_ROWS);
       if (S.mode === 'look') { const n = looks().length, pp = perPage(CGEOM.look), base = Math.floor(S.lookCur / pp) * pp, out = []; for (let i = 0; i < pp && base + i < n; i++) out.push({ ...cellRect(CGEOM.look, i), kind: 'look', index: base + i }); return out.concat([{ ...LOOK_PREV, kind: 'page', dir: -1 }, { ...LOOK_NEXT, kind: 'page', dir: 1 }]); }
       if (S.mode === 'emote') { const out = []; for (let i = 0; i < S.room.emotes; i++) out.push({ ...cellRect(CGEOM.emote, i), kind: 'emote', index: i }); return out; }
@@ -383,7 +592,9 @@ export function createCenterHub(ctx) {
       for (const t of S.room.map) out.push(cell(t, 'map'));
       for (const t of S.room.signs) out.push(cell(t, 'sign'));
       if (S.room.nurse) out.push(cell(S.room.nurse, 'nurse'));
+      for (const g of S.room.guides || []) out.push({ x: g.x * CELL, y: g.y * CELL, w: CELL, h: CELL, kind: 'guide', topic: g.topic });
       out.push(cell(S.room.door, 'exit'), { ...CGEOM.hint, kind: 'menu' });
+      if (C.typing) { for (const t of chatTabs(ctx.measure, true)) out.push({ x: t.x, y: t.y, w: t.w, h: t.h, kind: 'tab', id: t.id }); out.push({ ...chatInput(true), kind: 'chat-line' }); }
       return out;
     },
     tick(_path, held) {
@@ -406,7 +617,7 @@ export function createCenterHub(ctx) {
       if (me.mv && ++me.mv.t >= WALK.step) { me.mv = null; flowing = true; }
       if (me.mv) return fx;
       if (me.bump > 0) me.bump--;
-      const manual = S.mode === 'room' ? heldDir(held) : null;
+      const manual = S.mode === 'room' && !C.typing && !entry.isOpen() ? heldDir(held) : null;
       if (manual) {
         S.walk = null;
         if (me.d !== manual && !flowing) { me.d = manual; me.turn = WALK.turn; fx.push(eff('moved')); return fx; }          // standing: turn first. At the end of a step the new direction is walked at once
@@ -415,10 +626,10 @@ export function createCenterHub(ctx) {
         return fx;
       }
       me.turn = 0;
-      if (S.walk) { if (S.walk.steps.length) step(S.walk.steps.shift(), fx); else arrive(fx); }
+      if (S.walk && !C.typing) { if (S.walk.steps.length) step(S.walk.steps.shift(), fx); else arrive(fx); }
       return fx;
     },
-    onData: () => [],
+    onData() { if (S.booted) return []; S.booted = true; return [eff('boot')]; },
     onDialog(id, value) {
       if (id === DLG.talk) {
         const t = S.talk; S.talk = null;
@@ -431,15 +642,16 @@ export function createCenterHub(ctx) {
         return [eff('ask', { id: t.id, name: t.name })];
       }
       if (id === DLG.asking) { if (!S.asking) return []; S.asking = null; note(WORDS.cancelled); return [eff('cancel-ask')]; }
-      if (id === DLG.nurse) return value === 0 ? ctx.go('online') : [];
-      // the Center's own question: YES is heard by the ctl (it is the dialog's answer), which switches Open to battles on and walks in; anything else leaves, without a word
-      if (id === DLG.enter) { S.entering = false; S.enterHeld = false; return value === 0 || S.phase !== 'wait' ? [] : ctx.back(); }
+      if (id === DLG.nurse) { if (value !== 0) return []; return S.online ? ctx.go('online') : [eff('go-online')]; }
+      if (id === DLG.guide) { const g = S.guide; S.guide = null; return value === 0 && g ? guideGo(g.topic) : []; }
+      // the Center's own question: the answer is the ctl's (YES switches Open to battles on and walks in ONLINE; anything else walks in OFFLINE: this is the tutorial area)
+      if (id === DLG.enter) { S.entering = false; S.enterHeld = false; return []; }
       return [];
     },
-    wantsText: () => false,
-    type: () => [],
+    wantsText: () => inRoom() && (entry.isOpen() || !!C.typing),
+    type(_path, input) { if (entry.isOpen()) return entry.type(input) || []; return C.typing ? typeChat(input) : []; },
     view(path, base) {
-      const c = { phase: S.phase, mode: S.mode, ready: !!S.room, people: [], hint: !S.room ? WORDS.noRoom : S.phase !== 'in' ? WORDS.starting : S.net === 'connecting' ? WORDS.connecting : S.net === 'down' ? WORDS.offline : WORDS.hint, menu: null, look: null, emote: null, who: null };
+      const c = { phase: S.phase, mode: S.mode, ready: !!S.room, people: [], hint: !S.room ? WORDS.noRoom : S.phase !== 'in' ? WORDS.starting : !S.online ? WORDS.away : S.net === 'connecting' ? WORDS.connecting : S.net === 'down' ? WORDS.offline : WORDS.hint, menu: null, look: null, emote: null, who: null, chat: null };
       if (inRoom()) {
         const list = S.people.filter(inPicture).map((p) => { const v = dispOf(p); return { id: p.id, kind: p.kind, gfx: p.gfx, px: v.px, py: v.py, d: p.d, step: v.anim ? stepOf((v.anim - 1) % WALK.step, v.foot) : 0, name: p.name, emote: p.emote === null ? null : { e: p.emote, f: p.kind === 'walker' ? (S.tick >> 4) & 1 : 0 } }; });
         const v = VEC[me.mv ? me.mv.d : me.d], back = me.mv ? WALK.step - me.mv.t : 0;
@@ -450,9 +662,10 @@ export function createCenterHub(ctx) {
         if (S.mode === 'menu') c.menu = menu.view(MENU_ROWS);
         if (S.mode === 'look') { const L = looks(), pp = perPage(CGEOM.look), page = Math.floor(S.lookCur / pp); c.look = { page, pages: lookPages(), cursor: S.lookCur - page * pp, items: L.slice(page * pp, page * pp + pp), step: [1, 0, 2, 0][(S.tick >> 3) & 3] }; }
         if (S.mode === 'emote') c.emote = { cursor: S.emoCur, count: S.room.emotes, f: (S.tick >> 4) & 1 };
+        if (S.mode === 'room') c.chat = chatView();
         if (S.mode === 'who') { const rows = whoRows(), n = rows.length, top = whoTop(n), cur = n ? Math.min(S.whoCur, n - 1) : 0; c.who = { total: n, top, cursor: cur - top, rows: rows.slice(top, top + CGEOM.who.rows).map((p) => ({ name: p.name, rec: recText(p.rec), doing: DOING[p.doing] || '' })), up: top > 0, down: top + CGEOM.who.rows < n }; }
       }
-      return { ...base, screen: path, app: ID, mascot: null, center: c };
+      return { ...base, screen: path, app: ID, mascot: null, center: c, entry: entry.view() };
     },
     // (no position and no step in the words: the page reads them out whenever they CHANGE)
     speak(v) {
@@ -464,11 +677,15 @@ export function createCenterHub(ctx) {
       if (c.who) return "Who's here: " + (c.who.total ? c.who.rows.map((r, i) => (i === c.who.cursor ? 'selected ' : '') + r.name + (r.rec ? ' ' + r.rec : '') + ', ' + r.doing.toLowerCase()).join('; ') + '. A battles, B goes back.' : WORDS.whoNone + ' B goes back.');
       const others = S.people.map((p) => p.name);
       const f = ahead(me.x, me.y, me.d), p = personAt(f.x, f.y), kind = p ? null : S.grid.facing(me.x, me.y, me.d);
-      const front = p ? ' In front of you: ' + p.name + '.' : kind ? ' In front of you: ' + ({ nurse: 'the nurse', pc: 'the PC, which opens the Team Builder', map: "the wall map, which lists who's here", sign: 'a sign' })[kind] + '.' : '';
-      return 'Trainer Center. ' + (others.length ? others.length + (others.length === 1 ? ' other trainer is here: ' : ' other trainers are here: ') + others.join(', ') + '.' : WORDS.whoNone) + front + ' The arrows walk, A talks, B opens the menu.';
+      const g = p ? null : guideAhead();
+      const last = C.lines.length ? C.lines[C.lines.length - 1] : null;
+      const said = last ? ' Chat: ' + (last.name ? last.name + (last.c === 'online' ? ' to everyone online' : '') + ' says ' : '') + last.text + '.' : '';
+      if (c.chat && c.chat.typing) return 'Chat, ' + c.chat.typing.chan + ' channel. Type a line, Enter says it, Escape closes.' + said;
+      const front = p ? ' In front of you: ' + p.name + '.' : g ? ' In front of you: a guide.' : kind ? ' In front of you: ' + ({ nurse: 'the nurse', pc: 'the PC, which opens the Team Builder', map: "the wall map, which lists who's here", sign: 'a sign' })[kind] + '.' : '';
+      return 'Trainer Center. ' + (others.length ? others.length + (others.length === 1 ? ' other trainer is here: ' : ' other trainers are here: ') + others.join(', ') + '.' : WORDS.whoNone) + front + ' The arrows walk, A talks, B opens the menu, Enter chats.' + (S.online ? '' : ' You are offline.') + said;
     },
     title: () => 'Pokemon Arena - Trainer Center',
-    state: () => ({ phase: S.phase, mode: S.mode, x: me.x, y: me.y, d: me.d, moving: !!me.mv, walking: S.walk ? S.walk.steps.length + 1 : 0, look: me.look, emote: me.emote ? me.emote.e : null, people: S.people.length, cursor: S.mode === 'menu' ? menu.cursor() : S.mode === 'look' ? S.lookCur : S.mode === 'emote' ? S.emoCur : S.mode === 'who' ? S.whoCur : null, asking: S.asking ? S.asking.id : null, entering: S.entering, net: S.net }),
+    state: () => ({ phase: S.phase, mode: S.mode, x: me.x, y: me.y, d: me.d, moving: !!me.mv, walking: S.walk ? S.walk.steps.length + 1 : 0, look: me.look, emote: me.emote ? me.emote.e : null, people: S.people.length, cursor: S.mode === 'menu' ? menu.cursor() : S.mode === 'look' ? S.lookCur : S.mode === 'emote' ? S.emoCur : S.mode === 'who' ? S.whoCur : null, asking: S.asking ? S.asking.id : null, entering: S.entering, net: S.net, online: S.online, chat: { tab: C.tab, lines: C.lines.length, typing: C.typing ? C.typing.text : null, chan: C.typing ? C.typing.chan : null, keyboard: entry.isOpen(), scroll: C.scroll } }),
 
     /* ================================================================ FOR THE CTL (center_ctl.js) and the tests ================================================================ */
     /** The ROM's room (center_room.js roomFromWorld). Until it is handed in there is nothing to walk on. */
@@ -491,6 +708,18 @@ export function createCenterHub(ctx) {
     },
     /** Am I walking in the room? */
     isIn: () => inRoom(),
+    /** Walked in ONLINE (true) or OFFLINE (false: nobody sees the player, the chat is closed). */
+    setOnline(on) { S.online = !!on; },
+    isOnline: () => S.online,
+    /** A chat line heard or said (chat_net.js onLine): { c: 'room' | 'online', name, text, mine }. */
+    chatLine(line) { if (line && (line.c === 'room' || line.c === 'online') && typeof line.text === 'string') addLine(line); },
+    /** One of the Center's own lines in the chat: kind 'sys' (green) or 'err' (red, a refusal). */
+    chatSay(text, kind) { if (typeof text === 'string' && text) sys(text, kind); },
+    /** A real keyboard's ENTER or / in the room (the ctl hears the key): open the line, with '/' already typed for /. -> effects, or null when the room cannot take it now. */
+    openChat(text) { if (!inRoom() || S.mode !== 'room' || C.typing || entry.isOpen() || ctx.dialog.current()) return null; return openChat(text); },
+    chatOpen: () => !!C.typing || entry.isOpen(),
+    /** The welcome of the tutorial area (the ctl asks once per browser). */
+    tour() { if (inRoom()) note(WORDS.tour); },
     /** What the room is told about me: { name, rec, look, x, y, d }. */
     me: () => ({ name: me.name, rec: me.rec, look: me.look, x: me.x, y: me.y, d: me.d }),
     /** The people: walkers = center_net.js list(), players = hub_presence.js players() (names already safe text). */
@@ -519,7 +748,7 @@ export function createCenterHub(ctx) {
      * THE CENTER'S OWN QUESTION, asked before anything is switched on or published (the ctl decides when: a player who has not yet said YES to what the Center lists). The answer is the
      * dialog's: YES (0) goes to the ctl, anything else leaves the Center. -> false when it could not be asked (the screen is not waiting to be walked into, or the dialog layer is full).
      */
-    askIn() { if (S.phase !== 'wait') return false; ctx.dialog.close(DLG.enter); S.enterHeld = false; S.entering = !!openEnter(); return S.entering; },
+    askIn() { if (S.phase === 'closed') return false; ctx.dialog.close(DLG.enter); S.enterHeld = false; S.entering = !!openEnter(); return S.entering; },
     /**
      * SOMEBODY ASKS ME TO BATTLE: the service's question is in the dialog layer, which shows one dialog at a time, first in first shown. Everything of the Center's own that stands in front of
      * it goes: a notice, a sign, the nurse, the question about a trainer (they are over: the player can open them again), and the Center's own question (put away: resume() asks it again).
@@ -534,7 +763,7 @@ export function createCenterHub(ctx) {
      * That question is gone (answered NO, withdrawn, timed out): the Center's own question, if it was put away for it, is asked again from its first page.
      * -> false only when it had to be asked again and could not be (the dialog layer is full): the ctl then takes that for a NO.
      */
-    resume() { if (!S.enterHeld) return true; S.enterHeld = false; if (S.entering && S.phase === 'wait') S.entering = !!openEnter(); return S.entering || S.phase !== 'wait'; },
+    resume() { if (!S.enterHeld) return true; S.enterHeld = false; if (S.entering && S.phase !== 'closed') S.entering = !!openEnter(); return S.entering || S.phase === 'closed'; },
     /** Does the next walk-in keep the cell the player stood on (they left through the PC or TEAM)? forgetPlace(): no more (they went somewhere the Center is not on the way back from). */
     keepsPlace: () => S.keep,
     forgetPlace() { S.keep = false; },

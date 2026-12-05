@@ -12,7 +12,9 @@
 //   door        { x, y, d }   the door mat (the map's warp): stepping `d` (down) off it leaves
 //   nurse       { x, y, talk: { x, y } } | null     the nurse, and the cell she is addressed from ACROSS the counter, facing up
 //   pc, map, signs   [{ x, y, use: { x, y } }]      the PC, the wall map and the signs (the map's BG events): each is used from the cell below it, facing up
-//   npcs        [{ gfx, x, y, d }]   the map's own people that are drawn: the nurse and the Pokemon beside her. The map's other people are not (INAPP.md, Wave 2 decision 8)
+//   npcs        [{ gfx, x, y, d }]   the map's own people that are drawn: the nurse and the Pokemon beside her
+//   guides      [{ gfx, x, y, d, topic }]   THE MAP'S OTHER PEOPLE, where the ROM puts them, as the TRAINER CENTER's guides (the Center is the Arena's tutorial area): each explains one thing
+//               and offers to go there (GUIDE_TOPICS). A guide's cell cannot be walked onto (grid.blocked) and is no spot
 //   spots       [{ x, y, d }]        where the players who are open elsewhere stand, in the order they are given out
 //   spawns      [{ x, y, d }]        where a trainer who walks in appears
 //   looks       the graphics ids a player can look like (world.ow.avatars), in the ROM's order
@@ -48,6 +50,11 @@ export const SPOTS = Object.freeze([
  */
 export const STATUS_EMOTE = Object.freeze({ menu: 10, looking: 2, waiting: 0, other: 3 });
 /** Where a trainer who walks in appears: just inside the door, facing the counter (one is picked, so two who come in together do not stand on one cell). */
+/**
+ * WHAT THE GUIDES TEACH (the Center is the tutorial area): the map's other people, each given the topic of the thing it stands nearest to, in this order: 'team' (nearest the PC: the Team
+ * Builder), 'tower' (nearest the door: the TOWER is outside), 'battle' (a quick battle against the computer); a fourth guide and after: 'online'.
+ */
+export const GUIDE_TOPICS = Object.freeze(['team', 'tower', 'battle', 'online']);
 export const SPAWNS = Object.freeze([[7, 7], [6, 7], [8, 7], [7, 6], [5, 7], [9, 7], [6, 6], [8, 6]].map(([x, y]) => Object.freeze({ x, y, d: 'up' })));
 
 const key = (x, y) => x + ',' + y;
@@ -61,6 +68,21 @@ export function roomNpcs(objects, nurseGfx, monFlag) {
   const nurse = list.find((o) => o.gfx === nurseGfx) || null;
   if (!nurse) return [];
   return list.filter((o) => o === nurse || ((o.gfx & monFlag) !== 0 && o.y === nurse.y && Math.abs(o.x - nurse.x) === 1));
+}
+
+/** The guides (GUIDE_TOPICS): each topic in turn goes to the person nearest its place (the PC, the door; the rest in the map's order). -> [{ gfx, x, y, d, topic }] */
+export function guidesOf(people, places) {
+  const left = people.slice(), out = [];
+  const dist = (o, p) => (p ? Math.abs(o.x - p.x) + Math.abs(o.y - p.y) : 0);
+  for (const topic of GUIDE_TOPICS) {
+    if (!left.length) break;
+    const place = topic === 'team' ? places.pc : topic === 'tower' ? places.door : null;
+    let best = 0;
+    for (let i = 1; i < left.length; i++) if (dist(left[i], place) < dist(left[best], place)) best = i;
+    const o = left.splice(best, 1)[0];
+    out.push(freeze({ gfx: o.gfx, x: o.x, y: o.y, d: o.facing, topic }));
+  }
+  return out;
 }
 
 /**
@@ -93,13 +115,16 @@ export function roomFromWorld(world, consts) {
   for (const t of [...pc, ...map, ...signs]) special.add(key(t.use.x, t.use.y));
   let nurse = null;
   if (info.nurse && info.nurseTalk && ok(info.nurseTalk.x, info.nurseTalk.y)) { nurse = freeze({ x: info.nurse.x, y: info.nurse.y, talk: freeze({ x: info.nurseTalk.x, y: info.nurseTalk.y }) }); special.add(key(nurse.talk.x, nurse.talk.y)); }
-  const npcs = roomNpcs(m.events.objects, consts.GFX.NURSE, consts.GFX.MON).map((o) => freeze({ gfx: o.gfx, x: o.x, y: o.y, d: o.facing }));
+  const drawn = roomNpcs(m.events.objects, consts.GFX.NURSE, consts.GFX.MON);
+  const npcs = drawn.map((o) => freeze({ gfx: o.gfx, x: o.x, y: o.y, d: o.facing }));
+  const guides = guidesOf(m.events.objects.filter((o) => !drawn.includes(o) && (o.gfx & consts.GFX.MON) === 0 && ok(o.x, o.y) && isDir(o.facing)), { pc: pc[0] || null, door: d0 });
+  for (const g of guides) special.add(key(g.x, g.y));
   const stand = (list) => list.filter((s) => ok(s.x, s.y) && !special.has(key(s.x, s.y)));
   const emotes = world.emotes;
   return freeze({
     w: ROOM_W, h: ROOM_H, rows: freeze(rows),
     door: freeze({ x: d0.x, y: d0.y, d: doorDir(d0.behavior, consts.MB) }),
-    nurse, pc: freeze(pc), map: freeze(map), signs: freeze(signs), npcs: freeze(npcs),
+    nurse, pc: freeze(pc), map: freeze(map), signs: freeze(signs), npcs: freeze(npcs), guides: freeze(guides),
     spots: freeze(stand(SPOTS)), spawns: freeze(stand(SPAWNS)),
     looks: freeze(world.ow.avatars.slice()), emotes: emotes.length, emoteFrames: freeze(emotes.map((e) => e.frames.length)),
     music: m.music,
@@ -119,6 +144,11 @@ export function createGrid(room) {
   const w = R.w, h = R.h;
   const walkable = (x, y) => Number.isInteger(x) && Number.isInteger(y) && x >= 0 && y >= 0 && x < w && y < h && typeof R.rows[y] === 'string' && R.rows[y][x] === '.';
   const isDoor = (x, y) => !!R.door && R.door.x === x && R.door.y === y;
+  const guideCells = new Map();
+  for (const g of R.guides || []) guideCells.set(key(g.x, g.y), g);
+  /** A guide stands there: a trainer cannot step onto it (the ROM's people block; the players do not block each other). */
+  const blocked = (x, y) => guideCells.has(key(x, y));
+  const guideAt = (x, y) => guideCells.get(key(x, y)) || null;
   const things = new Map();
   const put = (kind, list) => { for (const t of list || []) things.set(key(t.x, t.y), freeze({ kind, use: t.use })); };
   put('pc', R.pc); put('map', R.map); put('sign', R.signs);
@@ -141,7 +171,7 @@ export function createGrid(room) {
    */
   function findPath(from, to, { adjacent = false } = {}) {
     if (!from || !to || !walkable(from.x, from.y)) return null;
-    const passable = (x, y) => walkable(x, y) && (!isDoor(x, y) || (x === to.x && y === to.y && !adjacent));
+    const passable = (x, y) => walkable(x, y) && !blocked(x, y) && (!isDoor(x, y) || (x === to.x && y === to.y && !adjacent));
     const targets = new Map();                              // 'x,y' -> the direction to face once there (null: the target itself)
     if (passable(to.x, to.y) && !adjacent) targets.set(key(to.x, to.y), null);
     else for (const d of DIRS) { const v = VEC[d], nx = to.x - v[0], ny = to.y - v[1]; if (passable(nx, ny)) targets.set(key(nx, ny), d); }          // standing on (nx, ny) and facing d looks at `to`
@@ -165,5 +195,5 @@ export function createGrid(room) {
     }
     return null;
   }
-  return { w, h, walkable, isDoor, thingAt, facing, findPath, cells: () => { const out = []; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (walkable(x, y)) out.push({ x, y }); return out; } };
+  return { w, h, walkable, isDoor, blocked, guideAt, thingAt, facing, findPath, cells: () => { const out = []; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (walkable(x, y)) out.push({ x, y }); return out; } };
 }

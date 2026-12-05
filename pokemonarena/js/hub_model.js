@@ -149,7 +149,8 @@ export const WELCOME_KEY = 'arena.welcome';          // localStorage 'off' = the
  */
 export function welcomePlan(data, o = {}) {
   if (!data || data.state !== 'ready' || data.notSaved || !o.stored) return null;
-  if (o.openedAt !== 'main' || o.path !== 'main') return null;
+  // (a bare address starts in the TRAINER CENTER, boot.js start(): its page is opened at `main` and stands on `center`; an address that names a screen, #center included, is never interrupted)
+  if (o.openedAt !== 'main' || (o.path !== 'main' && o.path !== 'center')) return null;
   if (o.off === 'off' || o.later === 'later') return null;
   const ps = Array.isArray(data.profiles) ? data.profiles : [];
   if (!ps.length) return { kind: 'new' };

@@ -779,11 +779,51 @@ protocol moved: `js/netmatch.js`, `js/online_match.js`, `js/openlobby.js`, `js/m
 
 This section is the state AFTER the review of the first build (its three blocking findings and the cheap minor ones are fixed here; what was left, and why, is under "Known limits").
 
+### 2026-12-05: the game starts here, the tutorial area, the Tower outside, the chat
+
+The owner, 2026-12-05: "need to add a room chat to pokemon arena trainer cetner- the game should be loaded into the trainer center to start - the trainer center needs to be imporoved. This is
+the tutorial area - the tower would be outside. We need a chat for all the people who get online too", then "need to add a chat like world of warcraft" (with a picture of WoW's chat frame).
+
+- **The game starts in the Center.** A page opened with no screen in its address (`/pokemonarena/`, `#`, `#/`) opens `center` (`js/boot.js` `start()`); the parent of `center` is now `main`
+  (MAIN MENU in its menu, B while it gets ready, and a kick all go to the main menu), and its arrival trail is `['center']`. The test rigs' switch (`localStorage arena.welcome = 'off'`,
+  `tools/headless_cdp.mjs`) keeps the main menu, as it keeps the first-visit opening away. For a new player the NEW TRAINER screens come first: the ctl waits for `hook.welcomeDecided`
+  (a promise `boot.js` settles once the first-visit opening was decided, or 6 s, `WELCOME_WAIT_MS`), and `hub_model.js` `welcomePlan` takes a page opened at `center` as a first visit too.
+- **The tutorial area: nobody has to go online to walk in.** NO to the disclosure (or to the Center's own question) now walks the player in OFFLINE: the room as the ROM draws it, the
+  guides, the nurse, the PC, the menu, nobody else, nothing published, the corner says `OFFLINE  B: MENU`. The nurse says so and offers GO ONLINE / STAY OFFLINE (effect `go-online`:
+  the ctl asks the disclosure again and, on YES, starts the room around the player where they stand). Walked in online, everything is as before.
+- **The guides** are the map's own three other people, where the ROM's event table puts them (`center_room.js` `roomFromWorld` `guides`; they were left out before): each stands on its
+  cell (`createGrid` `blocked` / `guideAt`: a trainer cannot step onto one, a walk goes round), and A facing one (or a tap, which walks up to it) explains a part of the Arena and offers to
+  go there, NOT NOW highlighted: the one nearest the PC the TEAM BUILDER (`OPEN THE PC`), the one nearest the door the TOWER (`GO TO THE TOWER`), the third QUICK BATTLE
+  (`guidesOf`, `GUIDE_TOPICS`; a fourth topic, PLAY ONLINE, is ready for a map with a fourth person). Their words are checked against the code they describe (30 floors:
+  `tower_config.js` `floors`; a buff after every floor: `tower_hub.js`).
+- **The Tower is outside.** Stepping down off the door mat (or a tap on it) goes to `tower` ON TOP OF the Center (trail `center,tower`), with the door's sound; B there comes back in
+  through the door, on the mat, facing into the room.
+- **The menu** is LOOK, EMOTE, TEAM, WHO'S HERE, CHAT, MAIN MENU.
+- **THE CHAT** (`js/chat_net.js`, the model's `chat` state, the screen's `drawChat`), as WoW's: the lower left of the picture, over the room, its tabs GENERAL / ROOM / ONLINE above the
+  lines, a line `NAME: text` per message in the ROM's small font, white for ROOM, orange for ONLINE, light green for the Center's own notices, red for a refusal; the box behind the lines
+  is the room's own pixels darkened (3/8), so the room shows through. Lines fade after 20 s without a new one (`CHAT_FADE` = 1200 frames) and the tabs fade with them, leaving the room as
+  the ROM draws it; the lines and the tabs take NO tap from the room (a busy room keeps them up, and they sit over floor cells): only the OPEN line takes taps, on its tabs and on its text.
+  - Two channels on ONE topic (`bemental/arena/chat/1`; same-browser: `bemental-arena-chat-1`): **ROOM** is heard by the people walking in the room, **ONLINE** by every page that is
+    OPEN TO BATTLES anywhere in the Arena (the ctl starts with the page through the first data refresh's `boot` effect, so a player on the main menu hears it; the lines wait in the
+    model's history until the Center is opened). An offline player has no chat connection at all; their line is refused here with a red line saying how to go online.
+  - Open the line: ENTER or `/` on a real keyboard (`center_ctl.js` `onKey`, a capture listener that only acts while the Center is open and no DOM panel has the key), SELECT, MENU > CHAT.
+    Type on the real keyboard; A opens the in-picture keyboard (`textentry.js`, charset `name`, 80 characters) for a pad or a touch screen. ENTER / START says it, B / ESC closes it,
+    L / R switch its channel, a tap on a tab picks the tab and the channel, up / down (and the wheel) scroll. `/o` `/1` `/online` `/g` say it ONLINE, `/r` `/s` `/say` `/2` in the ROOM;
+    the next line opens on the channel said on last. L / R in the room turn the tabs.
+  - The protocol (`chat_net.js`): `{ t: 'arenachat', v: 1, s, k: 'say', c: 'room' | 'online', n: name, x: text, q: number }`. The line's number is **`q`, never `i`**: the public
+    transport (`openlobby.js` `createMqttBus`) overwrites `i` with its own envelope id and deletes it on delivery, so a line numbered in `i` reaches nobody (caught by the MQTT round trip,
+    `pokemonarena_chat_test.mjs` C9; the same-browser transport does not do this). Every line passes a strict check (the text must be what the ROM font draws, single spaces, 1..80
+    characters; the name what the board's `cleanName` leaves); one sender is heard at most 3 lines a second and 30 a minute, the topic 60 a second; the same line once however many
+    brokers deliver it; this page says at most one line per 0.7 s and 5 per 10 s (`TIMING`), and is told to slow down otherwise.
+  - **Known limits:** the chat is unmoderated (only the caps and the text rule; anybody can say anything under any name, as on the board); there is no mute / ignore yet; the panel is drawn
+    only in the Center (the ONLINE lines heard elsewhere wait there); real phones and Safari are not verified.
+
 ### What exists
 
 | File | What |
 |---|---|
-| `js/center_hub.js` | the app's pure model (`APP`, `createCenterHub`, `WALK`, `NOTE_TICKS`, `CGEOM`, `DLG`, `MENU_ROWS`, `WORDS`, `ANSWER_WORDS`, `DOING`, `stepOf`). One path, `center`, parent `online` |
+| `js/center_hub.js` | the app's pure model (`APP`, `createCenterHub`, `WALK`, `NOTE_TICKS`, `CGEOM`, `DLG`, `MENU_ROWS`, `WORDS`, `ANSWER_WORDS`, `DOING`, `stepOf`). One path, `center`, parent `main` (2026-12-05; it was `online`) |
+| `js/chat_net.js` | THE CHAT's protocol (2026-12-05): `createChat`, `checkChatMsg`, `cleanChat`, `CHAT_TOPIC`, `CHAT_CHANNEL`, `TIMING`; pure, `tools/pokemonarena_chat_test.mjs` |
 | `js/center_screen.js` | the pure renderer (`createScreen(ui, h)`, `TAG`, `BUBBLE_UP`, `layoutTags`): the map's lower layers, the nurse and her Pokemon and every trainer top to bottom, the map's top layer, the bubbles, the names (last: a name always reads), the mode's window |
 | `js/center_ctl.js` | the side effects (`createCtl(env)`, `CENTER_SEEN_KEY`, `ROOM_SOUNDS`, `ROOM_SOUNDTRACK`, `BEAT_MS`): the room read from the ROM, who is asked before walking in, the presence service, the room's network, a challenge, somebody asking this player, the sounds |
 | `js/center_room.js` | THE ROOM as plain data (pure, no import): `roomFromWorld(world, { GFX, MB })`, `createGrid(room)`, `SPOTS`, `SPAWNS`, `STATUS_EMOTE`, `ahead`, `VEC`, `DIRS`, `OPPOSITE`, `CELL`, `ROOM_W`, `ROOM_H`, `TRAINER_ELEVATION`, `roomNpcs` |

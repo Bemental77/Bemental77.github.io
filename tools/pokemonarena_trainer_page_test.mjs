@@ -144,7 +144,7 @@ const GROUPS = {
       await until(page, `${H}.model.path() === 'trainer-new'`, 8000);
       const g = await page.eval(`({ path: ${H}.model.path(), plan: ${H}.welcome && ${H}.welcome.plan, opened: ${H}.welcome && ${H}.welcome.opened, key: localStorage.getItem('arena.welcome'), dlg: ${H}.dialog.current(), hash: location.hash, trail: ${H}.model.trail(), title: document.title })`);
       ok(up && g.path === 'trainer-new' && g.opened === true && g.plan && g.plan.kind === 'new' && g.key === null && g.dlg && g.dlg.id === 'trainer:welcome', 'E1 an empty browser that opens /pokemonarena/ is GREETED in the picture: the NEW TRAINER screens open by themselves and ask (trainer:welcome)', J(g));
-      ok(g.hash === '#trainer-new' && J(g.trail) === J(['trainer', 'trainer-new']) && /Trainer/.test(g.title), 'E1b the greeting is a real screen: its address, its trail and its title', J({ hash: g.hash, trail: g.trail, title: g.title }));
+      ok(g.hash === '#trainer-new' && J(g.trail) === J(['center', 'trainer-new']) && /Trainer/.test(g.title), 'E1b the greeting is a real screen: its address, its trail (over the TRAINER CENTER, where the game starts since 2026-12-05) and its title', J({ hash: g.hash, trail: g.trail, title: g.title }));
       await shot(page, 'trainer_E1_greeting');
       const greetedControls = await controls(page);
       // the question is armed: the A that was on its way to the main menu cannot answer it
@@ -173,11 +173,14 @@ const GROUPS = {
       const saved = await until(page, `${madeCount} === 1`, 15000);
       const st = await storeRead(page), p = st.list[0] || {};
       ok(saved && st.list.length === 1 && p.name === 'Casey' && p.card && p.card.made === true && p.card.partner === draft.partner && p.card.look === draft.look && p.card.front === draft.front && st.active === p.id, 'E4 YES makes the trainer in IndexedDB: the typed name, card.made, the look / figure / partner chosen, and it is the ACTIVE one', J({ st, draft }));
-      // a fresh visit: the main menu, the name and the partner, no greeting
+      // a fresh visit: the TRAINER CENTER (the game starts there since 2026-12-05), no greeting; then the main menu, the name and the partner
       await openHub(page, base);
       await sleep(300);
+      const m0 = await page.eval(`({ path: ${H}.model.path(), plan: ${H}.welcome && ${H}.welcome.plan })`);
+      ok(m0.path === 'center' && m0.plan === null, 'E5a the next visit starts in the TRAINER CENTER and nothing is asked', J(m0));
+      await page.eval(`location.hash = '#main'`);
+      await until(page, `${H}.model.path() === 'main'`, 6000); await sleep(200);
       const m = await page.eval(`({ path: ${H}.model.path(), plan: ${H}.welcome && ${H}.welcome.plan, name: ${H}.view().trainer, mascot: (${H}.view().mascot || {}).species })`);
-      ok(m.path === 'main' && m.plan === null, 'E5a the next visit lands on the MAIN MENU and nothing is asked', J(m));
       ok(m.name === 'Casey' && m.mascot === p.card.partner && m.mascot !== dayMascot, 'E5 the main menu names the trainer and the PARTNER stands where the day\'s mascot stood', J({ m, partner: p.card && p.card.partner, dayMascot }));
       const menuControls = await controls(page);
       ok(greetedControls === menuControls, 'E1c everything the greeting asked was in the picture: the page showed the same controls while greeting as on the main menu (no form, field, button or dialog of its own)', J({ greetedControls, menuControls }));
@@ -200,7 +203,7 @@ const GROUPS = {
       await openHub(page, base);
       await sleep(400);
       const b = await page.eval(`({ path: ${H}.model.path(), plan: ${H}.welcome && ${H}.welcome.plan })`);
-      ok(b.path === 'main' && b.plan === null, 'L2 the same tab opened again is not asked again', J(b));
+      ok(b.path === 'center' && b.plan === null, 'L2 the same tab opened again is not asked again (it starts in the TRAINER CENTER)', J(b));
       const tab = await page.openTab({ width: 1100, height: 760 });
       await openHub(tab, base);
       await until(tab, `${H}.model.path() === 'trainer-new'`, 8000);
@@ -261,8 +264,11 @@ const GROUPS = {
       const st = await storeRead(page);
       ok(saved && st.list.length === 1 && st.list[0].name === 'GOLD' && st.list[0].card.made === true, 'P3 a tap on YES makes the trainer', J(st));
       await openHub(page, base); await sleep(300);
+      const p0 = await page.eval(`${H}.model.path()`);
+      await page.eval(`location.hash = '#main'`);
+      await until(page, `${H}.model.path() === 'main'`, 6000); await sleep(200);
       const m = await page.eval(`({ path: ${H}.model.path(), name: ${H}.view().trainer })`);
-      ok(m.path === 'main' && m.name === 'GOLD', 'P4 the phone then lands on the main menu with the trainer named', J(m));
+      ok(p0 === 'center' && m.path === 'main' && m.name === 'GOLD', 'P4 the phone then starts in the TRAINER CENTER, and the main menu names the trainer', J({ p0, m }));
     });
   },
 

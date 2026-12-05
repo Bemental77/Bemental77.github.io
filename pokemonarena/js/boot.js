@@ -90,6 +90,8 @@ async function main() {
   const held = new Set();                        // the actions whose press the hub took and that are still down: what an app's tick(path, held) is told
   let model = null, screen = null, ui = null, pack = null, romBytes = null, store = null, touchPad = false, dialogOpen = false, errNav = null;
   let openedAt = 'main', welcomed = false;      // the path the page was opened at, and whether the first-visit opening was decided (it is, ONCE, at the first data refresh)
+  // (the Trainer Center, where the page starts, asks nothing before the first-visit opening is decided: it waits for this)
+  let welcomeDone = null; hook.welcomeDecided = new Promise((res) => { welcomeDone = res; });
   const storage = (() => { try { return window.localStorage; } catch (_e) { return null; } })();
   const session = (() => { try { return window.sessionStorage; } catch (_e) { return null; } })();
   // WHO holds the "a DOM panel is up" state (the hub ignores its own keys and pointer while it is true): the Sound panel, the Controls dialog and the audio bar's music list can be up TOGETHER,
@@ -483,14 +485,15 @@ async function main() {
     const read = (s) => { try { return s ? s.getItem(WELCOME_KEY) : null; } catch (_e) { return null; } };
     const plan = welcomePlan(d, { openedAt, path: model.path(), later: read(session), off: read(storage), stored: !!store && !(store.status && store.status.notSaved) });
     hook.welcome = { plan, opened: false };
-    if (!plan || !model.paths.includes('trainer-new')) return;
+    if (!plan || !model.paths.includes('trainer-new')) { welcomeDone(); return; }
     try { const t = model.app('trainer'); if (t && typeof t.welcome === 'function') t.welcome({ kind: plan.kind, name: plan.name || '', profileId: plan.profileId || null }); } catch (e) { console.warn('[trainer] welcome() threw', e); }
     run(model.goto('trainer-new'));
     hook.welcome.opened = model.path() === 'trainer-new';
+    welcomeDone();
   }
   async function openProfiles() {
     try { store = await openStore(); hook.store = store.status && store.status.notSaved ? 'memory' : 'indexeddb'; try { store.on('external', () => refreshData()); store.on('status', () => refreshData()); } catch (_e) { /* optional */ } }
-    catch (e) { store = null; hook.store = 'unavailable'; storeIsOpen(null); run(model.setData({ state: 'unavailable', profiles: [], note: 'Storage could not be opened.' })); dirty = true; return; }
+    catch (e) { store = null; hook.store = 'unavailable'; storeIsOpen(null); run(model.setData({ state: 'unavailable', profiles: [], note: 'Storage could not be opened.' })); dirty = true; welcomeDone(); return; }
     storeIsOpen(store);
     await refreshData();
   }
@@ -683,7 +686,13 @@ async function main() {
     if (errNav) { try { errNav.disable(); } catch (_e) { /* ignore */ } }
     els.status.textContent = 'ROM verified: Pokemon SoulGold v1.1.1 (SHA-256 ' + sha256.slice(0, 8) + '...). Everything on screen is drawn from it; nothing is uploaded.';
     touchPad = coarse();
-    const openAt = pathFromHash(location.hash); openedAt = openAt;
+    // THE GAME STARTS IN THE TRAINER CENTER (2026-12-05, the owner: "the game should be loaded into the trainer center to start"): a page opened with no screen in its address opens the
+    // Center, the Arena's tutorial area (B from it is the main menu). The test rigs' switch (localStorage arena.welcome = 'off', tools/headless_cdp.mjs) keeps the main menu, as it keeps the
+    // first-visit opening away: a suite that is about the opening turns it on.
+    let openAt = pathFromHash(location.hash);
+    openedAt = openAt;                               // (the ADDRESS's screen: a bare address is `main` even when the page starts in the Center, so an invite link such as #center is never interrupted by the first-visit opening)
+    const bare = !String(location.hash || '').replace(/^#\/?/, '');
+    if (openAt === 'main' && bare && model.paths.includes('center')) { let off = null; try { off = storage ? storage.getItem(WELCOME_KEY) : null; } catch (_e) { off = null; } if (off !== 'off') openAt = 'center'; }
     seedHistory(openAt);                             // the history entries the page stands on (`hist`): the ones a fresh arrival is given, or the ones the entry it came back to recorded
     const openFx = model.arrive(openAt, hist);       // the model opens the screen the address names, with that trail (B then walks it); openFx = what the screen's enter(path) asked for
     syncTitle();

@@ -12,11 +12,16 @@
 // The plates of one row are laid side by side instead, each still under its own trainer; when a row is too crowded for that, the trainers farthest from the player go without a plate
 // (their names are in WHO'S HERE and in the question A opens). A plate never lies on the line that says what B does either.
 //
+// THE CHAT PANEL (center_hub.js CGEOM.chat, chatTabs, chatBox, chatInput) is drawn last in the room, over the names: the tabs on the ROM's party-menu chips (the selected chip for the tab
+// shown), and, while there are lines to show, THE ROOM'S OWN PICTURE DARKENED behind them (CHAT_SHADE: what the GBA's brightness blend does to a layer; no colour is added) with the lines
+// in the ROM font, coloured from the ROM's text palette (ui.assets.textColors(): ROOM white, ONLINE orange, the Center's own lines light green, a refusal red), and the line being typed in
+// the wall strip under the room, its caret the ROM's small up-arrow (as textentry_screen.js draws it).
+//
 // Pure ES module (browser + Node): no DOM, no timers. createScreen is called once, the first time the Center is drawn: it decodes the room and keeps it; a trainer's pictures are decoded the
 // first time they are needed and kept.
 
 import { centerWorld } from './center_world.js';
-import { CGEOM, WORDS } from './center_hub.js';
+import { CGEOM, WORDS, chatBox, chatInput } from './center_hub.js';
 import { CELL } from './center_room.js';
 
 /** A name tag: the font, how far below the top of the trainer's cell the plate begins (it laps over the soles: a name must not lie on the trainer in the next row), the plate's padding, the room between two
@@ -91,6 +96,10 @@ export function layoutTags(tags, width) {
 }
 /** Where a bubble sits over a 16 x 32 trainer: this far above the top of the sprite's cell pair (it overlaps the sprite's empty top rows). */
 export const BUBBLE_UP = 13;
+/** The chat panel: how much of the room's own light is left behind the lines (out of 8). */
+export const CHAT_SHADE = 3;
+/** The chat's font, and where its ink begins in a glyph cell (the small font's letters use rows 4..11 of its 16). */
+export const CHAT_FONT = Object.freeze({ font: 'small', inkTop: 4 });
 
 export function createScreen(ui, h) {
   const TEXT = ui.TEXT, A = ui.assets;
@@ -98,7 +107,8 @@ export function createScreen(ui, h) {
   const map = world.center;
   const pic = world.renderView(map, 0, 0, h.SCREEN_W, h.SCREEN_H);
   // the map's own people that are drawn: the nurse and the Pokemon beside her (INAPP.md, Wave 2 decision 8)
-  const npcs = world.mapSprites(map).filter((s) => s.sprite && room.npcs.some((n) => n.gfx === s.gfx && n.x === s.x && n.y === s.y))
+  // ... and THE GUIDES: the map's other people, where the ROM puts them (center_room.js guides: the Center is the tutorial area)
+  const npcs = world.mapSprites(map).filter((s) => s.sprite && [...room.npcs, ...(room.guides || [])].some((n) => n.gfx === s.gfx && n.x === s.x && n.y === s.y))
     .map((s) => ({ x: s.px, y: s.py, w: s.sprite.width, h: s.sprite.height, rgba: s.sprite.rgba, feet: (s.y + 1) * CELL, order: 0 }));
   const pictures = new Map();
   const walker = (gfx, d, step) => { const k = gfx + ':' + d + ':' + step; let v = pictures.get(k); if (!v) { v = world.ow.walker(gfx, d, step); pictures.set(k, v); } return v; };
@@ -153,6 +163,53 @@ export function createScreen(ui, h) {
     }
   }
 
+  /* ---------------------------------------------------------------- the chat */
+  const pal = (() => { try { return ui.assets.textColors(); } catch (_e) { return null; } })();
+  const CHAT_COL = Object.freeze({
+    room: TEXT.white, online: TEXT.orange,
+    sys: pal && pal[5] ? pal[5] : TEXT.white, err: TEXT.red, dim: pal && pal[7] ? pal[7] : TEXT.white,
+  });
+  /** The room's own pixels in a rectangle, darkened (CHAT_SHADE / 8 of their light is left). */
+  function shade(f, r) {
+    const x0 = Math.max(0, r.x | 0), y0 = Math.max(0, r.y | 0), x1 = Math.min(h.SCREEN_W, (r.x + r.w) | 0), y1 = Math.min(h.SCREEN_H, (r.y + r.h) | 0);
+    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const i = (y * h.SCREEN_W + x) * 4; f.rgba[i] = (f.rgba[i] * CHAT_SHADE) >> 3; f.rgba[i + 1] = (f.rgba[i + 1] * CHAT_SHADE) >> 3; f.rgba[i + 2] = (f.rgba[i + 2] * CHAT_SHADE) >> 3; }
+  }
+  const lineText = (l) => (l.name ? l.name + ': ' : '') + l.text;
+  /** The panel's lines, newest at the bottom, each wrapped to the panel: [{ text, col }] (at most `n`, the newest). */
+  function chatRows(ch, px, n) {
+    const out = [];
+    for (let i = ch.lines.length - 1; i >= 0 && out.length < n; i--) {
+      const l = ch.lines[i], parts = h.wrap(CHAT_FONT.font, lineText(l), px) || [lineText(l)];
+      for (let k = parts.length - 1; k >= 0 && out.length < n; k--) out.push({ text: parts[k], col: CHAT_COL[l.c] || TEXT.white });
+    }
+    return out.reverse();
+  }
+  function drawChat(f, ch) {
+    const G = CGEOM.chat, box = chatBox(ch.wide), font = CHAT_FONT.font;
+    // (the tabs fade with the lines, as WoW's do: an idle chat leaves the room as the ROM draws it)
+    if (ch.typing || (ch.fresh && ch.lines.length)) for (const t of ch.tabs) { ui.panel(f, t.x, t.y, t.w, t.h, t.id === ch.tab ? 'sel' : 'normal', true); h.text(f, font, t.label, t.x + 3, t.y + 1 - CHAT_FONT.inkTop, TEXT.dark, null); }
+    if (ch.fresh && (ch.lines.length || ch.typing)) {
+      shade(f, box);
+      const rows = chatRows(ch, box.w - 4, box.lines);
+      rows.forEach((r, i) => h.text(f, font, r.text, box.x + 2, G.bottom - (rows.length - i) * G.pitch + 1 - CHAT_FONT.inkTop, r.col, TEXT.dark));
+    }
+    if (!ch.typing) return;
+    const r = chatInput(true);
+    shade(f, r);
+    const prompt = ch.typing.prompt || '', col = ch.typing.chan === 'online' ? CHAT_COL.online : CHAT_COL.room;
+    const y = r.y + 2 - CHAT_FONT.inkTop;
+    h.text(f, font, prompt, r.x + 2, y, col, TEXT.dark);
+    const x0 = r.x + 4 + h.width(font, prompt), room = r.x + r.w - 4 - x0;
+    if (!ch.typing.text) { h.text(f, font, WORDS.chatEmpty, x0, y, CHAT_COL.dim, TEXT.dark); return; }
+    // the part of the line that fits, around the caret: what is typed last stays in sight
+    let a = 0, b = ch.typing.text.length; const c = ch.typing.caret;
+    while (a < c && h.width(font, ch.typing.text.slice(a, Math.max(c, Math.min(b, c + 1)))) > room) a++;
+    while (b > c && h.width(font, ch.typing.text.slice(a, b)) > room) b--;
+    const shown = ch.typing.text.slice(a, b);
+    h.text(f, font, shown, x0, y, col, TEXT.dark);
+    if ((((ch.tick | 0) >> 5) & 1) === 0) h.text(f, font, '{UP}', x0 + h.width(font, ch.typing.text.slice(a, c)) - 3, y + 6, TEXT.red, TEXT.dark);
+  }
+
   const cellOf = (G, i) => ({ x: G.x + (i % G.cols) * G.cw, y: G.y + G.top + Math.floor(i / G.cols) * G.ch });
   function drawLook(f, L) {
     const G = CGEOM.look;
@@ -204,6 +261,7 @@ export function createScreen(ui, h) {
     render(f, view) {
       const c = view.center; if (!c) return;
       drawRoom(f, c);
+      if (c.chat) drawChat(f, { ...c.chat, tick: view.tick });
       if (c.menu) h.drawMenu(f, c.menu);
       if (c.look) drawLook(f, c.look);
       if (c.emote) drawEmote(f, c.emote);
@@ -214,7 +272,8 @@ export function createScreen(ui, h) {
       const c = view.center, out = [];
       if (!c) return out;
       const add = (what, font, s, max) => out.push({ what, font, px: h.width(font, s), max });
-      add('hint', 'small', c.hint, CGEOM.hint.w - 2);
+      add('hint', 'small', c.hint, h.SCREEN_W - 4 - (CGEOM.chat.x + CGEOM.chat.w));
+      if (c.chat) { for (const t of c.chat.tabs) add('chat tab ' + t.label, CHAT_FONT.font, t.label, t.w - 4); if (c.chat.typing) add('chat prompt', CHAT_FONT.font, c.chat.typing.prompt || '', 40); }
       for (const p of c.people) { const t = tagOf(p); out.push({ what: 'tag ' + p.name, font: t.font, px: t.w, max: TAG.maxPx + 2 * TAG.padX }); }
       if (c.menu) for (const r of c.menu.rows) add('menu ' + r.label, 'normal', r.label, c.menu.w - 16);
       if (c.look) { add('look title', 'normal', 'YOUR LOOK', CGEOM.look.w - 80); add('look page', 'normal', (c.look.page + 1) + '/' + c.look.pages, 44); for (const ln of WORDS.lookMsg) add('look msg', 'normal', ln, ui.R.msg.w - 4); }

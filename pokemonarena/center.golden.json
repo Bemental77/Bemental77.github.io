@@ -3,12 +3,12 @@
   "hashes": {
     "room.under": "82b2303c",
     "room.over": "174638f7",
-    "frame.wait": "a350897c",
-    "frame.alone": "df2d0831",
-    "frame.eight": "db14e25d",
-    "frame.menu": "064fd946",
-    "frame.look": "2d9af720",
-    "frame.emote": "95a78815",
-    "frame.who": "da04597a"
+    "frame.wait": "73ae242a",
+    "frame.alone": "1ecbadb7",
+    "frame.eight": "cfc92d72",
+    "frame.menu": "e41f5f9e",
+    "frame.look": "d6bba31d",
+    "frame.emote": "e9677e03",
+    "frame.who": "5dcdc4e8"
   }
 }

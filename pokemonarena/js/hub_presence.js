@@ -320,6 +320,9 @@ export function createHubPresence(env) {
     /** What the browser's STORED switch says (localStorage 'arena.open'), whatever this page is doing: a screen that switched on for this page only (turnOn({ persist: false })) switches off again when it
      *  leaves if this is false, and leaves the listing alone if it is true. */
     stored: () => isOpen(safe(() => win.localStorage, null)),
+    /** Take the first-time disclosure down UNANSWERED: the screen that asked it was left before it was answered (the Trainer Center, where the game starts, asks it at once). Whoever waits for
+     *  its answer (turnOn) hears "no"; nothing is switched on or remembered. A no-op when it is not being asked. */
+    withdrawDisclosure() { if (asks.disclosure) drop('disclosure'); },
     /** What the Open switch does when it is pressed. -> Promise<boolean>: is it on afterwards */
     toggle() { return ready.then(() => (isOn() ? turnOff().then((off) => !off) : turnOn())); },
     /** Call fn() whenever something a screen may draw has changed: the switch, the board connection, the list of players, a question put or answered. -> unsubscribe */

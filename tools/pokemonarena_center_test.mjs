@@ -107,9 +107,14 @@ async function runNode(jsDir, log, parts = { pure: true, ctl: true, block: null 
       const near = []; room.spots.forEach((a, i) => room.spots.forEach((b, j) => { if (i < j && Math.abs(a.x - b.x) <= 1 && Math.abs(a.y - b.y) < 3) near.push([a, b]); }));
       const pic = world.renderView(m, 0, 0, 240, 160);
       const covered = room.spots.filter((s) => { let n = 0; for (let y = (s.y - 1) * 16; y < (s.y + 1) * 16; y++) for (let x = s.x * 16; x < s.x * 16 + 16; x++) if (pic.over[(y * 240 + x) * 4 + 3]) n++; return n > 24; });
-      ok(room.spots.length === R.SPOTS.length && room.spots.length >= 8 && standOk(room.spots) && room.spawns.length === R.SPAWNS.length && standOk(room.spawns) && !near.length && !covered.length && room.spots.every((s) => !(s.y === 8 && s.x >= 11)),
+      const onGuide = (c) => (room.guides || []).some((g) => g.x === c.x && g.y === c.y);
+      ok(room.spots.length === R.SPOTS.filter((c) => !onGuide(c)).length && room.spots.length >= 8 && !room.spots.some(onGuide) && standOk(room.spots) && room.spawns.length === R.SPAWNS.length && standOk(room.spawns) && !near.length && !covered.length && room.spots.every((s) => !(s.y === 8 && s.x >= 11)),
         'R3 the spots and the cells a trainer appears on are floor the ROM lets a trainer stand on, away from the door and the things; no two spots are near each other, none is under a plant or in the corner that says what B does', J([near, covered]));
       ok(room.npcs.length === 2 && room.npcs[0].gfx === W.GFX.NURSE && (room.npcs[1].gfx & W.GFX.MON) !== 0 && m.events.objects.length === 5, 'R4 of the map\'s own five people only the nurse and the Pokemon beside her are in the room', J(room.npcs));
+      const objs = m.events.objects, others = objs.filter((o) => !room.npcs.some((n) => n.x === o.x && n.y === o.y));
+      ok(room.guides.length === 3 && others.length === 3 && room.guides.every((g) => others.some((o) => o.gfx === g.gfx && o.x === g.x && o.y === g.y && o.facing === g.d) && grid.walkable(g.x, g.y) && grid.blocked(g.x, g.y) && R.GUIDE_TOPICS.includes(g.topic))
+        && new Set(room.guides.map((g) => g.topic)).size === 3 && room.guides.find((g) => g.topic === 'team').x === 12 && room.guides.find((g) => g.topic === 'tower').x === 2,
+        'R7 the TUTORIAL AREA: the map\'s other three people are guides, where the ROM puts them, each with its own topic (the one nearest the PC the Team Builder, the one nearest the door the TOWER); a trainer cannot step onto them', J(room.guides));
       ok(room.emotes === world.emotes.length && room.emotes === 16 && room.looks.length === world.ow.avatars.length && room.music === m.music, 'R5 the looks, the emotes and the song number are the ROM\'s', J([room.emotes, room.looks.length, room.music]));
       const names = world.emotes.map((e) => e.name);
       ok(names[R.STATUS_EMOTE.menu] === 'pensive' && names[R.STATUS_EMOTE.looking] === 'doubleExclaim' && names[R.STATUS_EMOTE.waiting] === 'exclaim' && names[R.STATUS_EMOTE.other] === 'cross', 'R6 the icons that say what a player at a spot is doing are the ROM icons meant', J(names));
@@ -168,7 +173,7 @@ async function runNode(jsDir, log, parts = { pure: true, ctl: true, block: null 
       };
       if (!o.noRoom) app.setRoom(room);
       app.setMe({ name: 'CASEY', rec: [12, 3], look: lk(0) });
-      if (!o.outside) w.enter(o.spawn || 0);
+      if (!o.outside) { w.enter(o.spawn || 0); if (!o.offline) app.setOnline(true); }
       return w;
     };
     const walker = (c, name, i, x, y, o = {}) => ({ s: S16(c), name, av: lk(i), x, y, d: 'down', b: null, rec: null, emote: null, ...o });
@@ -178,11 +183,11 @@ async function runNode(jsDir, log, parts = { pure: true, ctl: true, block: null 
       const w = mk({ outside: true });
       w.hub.goto('center');
       const v0 = w.hub.view().center;
-      ok(w.st().phase === 'wait' && v0.people.length === 0 && v0.hint === CH.WORDS.starting && w.hub.trail().join() === 'online,center', 'M1a the screen is open, the player has not walked in: nobody is drawn and the picture says it is getting ready', J([w.st(), v0.hint]));
+      ok(w.st().phase === 'wait' && v0.people.length === 0 && v0.hint === CH.WORDS.starting && w.hub.trail().join() === 'center', 'M1a the screen is open, the player has not walked in: nobody is drawn and the picture says it is getting ready', J([w.st(), v0.hint]));
       w.press('a'); w.press('left'); w.tick(40, ['left']); w.click(100, 100);
       ok(w.st().phase === 'wait' && w.of('moved').length === 0 && w.log.every((e) => e.app !== 'center'), 'M1b nothing can be walked, said or asked before walking in', J(w.log));
       w.press('b');
-      ok(w.hub.path() === 'online', 'M1c B goes back from there', w.hub.path());
+      ok(w.hub.path() === 'main', 'M1c B goes back from there (the main menu: the Center is where the game starts)', w.hub.path());
       const none = mk({ noRoom: true, outside: true }); none.hub.goto('center');
       ok(none.app.walkIn(0) === false && none.st().phase === 'wait' && none.hub.view().center.hint === CH.WORDS.noRoom, 'M1d without the ROM\'s room there is nothing to walk into', J(none.st()));
       const a = mk({ spawn: 0 }), b = mk({ spawn: 3 }), c = mk({ spawn: room.spawns.length + 1 });
@@ -232,10 +237,10 @@ async function runNode(jsDir, log, parts = { pure: true, ctl: true, block: null 
       const wrong = [];
       for (const c of grid.cells()) {
         for (const d of R.DIRS) {
-          if (grid.isDoor(c.x, c.y)) continue;                                                              // (the mat: M5)
+          if (grid.isDoor(c.x, c.y) || grid.blocked(c.x, c.y)) continue;                                   // (the mat: M5; a guide's cell is never stood on: R7)
           if (w.st().x !== c.x || w.st().y !== c.y) { w.cell(c.x, c.y); w.idle(); }
           if (w.st().x !== c.x || w.st().y !== c.y) { wrong.push('cannot reach ' + c.x + ',' + c.y); continue; }
-          const n = R.ahead(c.x, c.y, d), want = world.center.canEnter(n.x, n.y, 3) && n.x < 15 && grid.walkable(n.x, n.y);
+          const n = R.ahead(c.x, c.y, d), want = world.center.canEnter(n.x, n.y, 3) && n.x < 15 && grid.walkable(n.x, n.y) && !grid.blocked(n.x, n.y);
           if (grid.isDoor(n.x, n.y)) continue;
           const before = w.log.length;
           w.walk(d); w.idle();
@@ -243,7 +248,7 @@ async function runNode(jsDir, log, parts = { pure: true, ctl: true, block: null 
           if (moved !== want || bumped === want) wrong.push([c.x, c.y, d, moved, want, bumped].join(' '));
         }
       }
-      ok(!wrong.length, 'M3a walls, the counter, the table and the plants stop a trainer exactly where the ROM\'s collision does (every cell, every direction), with the bump', J(wrong.slice(0, 6)));
+      ok(!wrong.length, 'M3a walls, the counter, the table, the plants and the guides stop a trainer exactly where the ROM\'s collision (and its people) do (every cell, every direction), with the bump', J(wrong.slice(0, 6)));
       const b = mk();
       b.cell(7, 4); b.idle();
       const n0 = b.sounds().length;
@@ -280,11 +285,13 @@ async function runNode(jsDir, log, parts = { pure: true, ctl: true, block: null 
       const n0 = w.log.length;
       w.tick(8, ['down']);
       const fx = w.log.slice(n0);
-      ok(w.hub.path() === 'online' && fx.some((e) => e.type === 'screen') && fx.some((e) => e.app === 'center' && e.type === 'sound' && e.what === 'door') && w.st().phase === 'closed', 'M5c stepping down off the mat leaves the Center, back to where the player came from, with the door\'s sound', J(fx));
+      ok(w.hub.path() === 'tower' && w.hub.trail().join() === 'center,tower' && fx.some((e) => e.type === 'screen') && fx.some((e) => e.app === 'center' && e.type === 'sound' && e.what === 'door') && w.st().phase === 'closed', 'M5c stepping down off the mat goes OUTSIDE, to the TOWER (on top of the Center), with the door\'s sound', J(fx));
+      w.hub.press('b'); w.app.walkIn(3);
+      ok(w.hub.path() === 'center' && w.st().x === room.door.x && w.st().y === room.door.y && w.st().d === 'up', 'M5g B in the Tower comes back in at the door, facing into the room', J(w.st()));
       // a tap on the mat walks there and out
       const t = mk();
       t.cell(room.door.x, room.door.y); t.tick(40);
-      ok(t.hub.path() === 'online', 'M5d a tap on the mat walks onto it and out', t.hub.path());
+      ok(t.hub.path() === 'tower', 'M5d a tap on the mat walks onto it and out, to the Tower', t.hub.path());
       // the mat only leaves the way it points
       const s = mk();
       s.walk('down'); s.walk('left');
@@ -315,7 +322,7 @@ async function runNode(jsDir, log, parts = { pure: true, ctl: true, block: null 
       p.press('up'); p.tick(2);
       const n0 = p.log.length; p.press('a');
       const fx = p.log.slice(n0);
-      ok(p.hub.path() === 'builder' && p.hub.trail().join() === 'online,center,builder' && fx.some((e) => e.app === 'center' && e.type === 'sound' && e.what === 'pc') && fx.some((e) => e.type === 'sfx' && e.key === null), 'M6h A at the PC opens the Team Builder on top of the Center, with the PC\'s sound', J([p.hub.trail(), fx]));
+      ok(p.hub.path() === 'builder' && p.hub.trail().join() === 'center,builder' && fx.some((e) => e.app === 'center' && e.type === 'sound' && e.what === 'pc') && fx.some((e) => e.type === 'sfx' && e.key === null), 'M6h A at the PC opens the Team Builder on top of the Center, with the PC\'s sound', J([p.hub.trail(), fx]));
       p.hub.press('b');
       ok(p.hub.path() === 'center' && p.st().phase === 'wait', 'M6i B in the Team Builder comes back to the Center', J([p.hub.path(), p.st().phase]));
       p.app.walkIn(5);
@@ -423,7 +430,7 @@ async function runNode(jsDir, log, parts = { pure: true, ctl: true, block: null 
       const w = mk();
       const open = w.press('b');
       const mv = w.hub.view().center.menu;
-      ok(w.st().mode === 'menu' && open.some((e) => e.type === 'sfx' && e.key === 'se_menu_open') && mv.rows.map((r) => r.label).join() === "LOOK,EMOTE,TEAM,WHO'S HERE,EXIT" && mv.cursor === 0, 'M9a B opens the menu (with the ROM\'s window sound): LOOK, EMOTE, TEAM, WHO\'S HERE, EXIT', J(mv));
+      ok(w.st().mode === 'menu' && open.some((e) => e.type === 'sfx' && e.key === 'se_menu_open') && mv.rows.map((r) => r.label).join() === "LOOK,EMOTE,TEAM,WHO'S HERE,CHAT,MAIN MENU" && mv.cursor === 0, 'M9a B opens the menu (with the ROM\'s window sound): LOOK, EMOTE, TEAM, WHO\'S HERE, CHAT, MAIN MENU', J(mv));
       w.tick(30, ['left']);
       ok(w.st().x === 7 && w.st().mode === 'menu', 'M9b nobody walks while the menu is open', J(w.st()));
       w.press('b');
@@ -469,7 +476,7 @@ async function runNode(jsDir, log, parts = { pure: true, ctl: true, block: null 
       ok(w.hub.path() === 'builder', 'M9p TEAM opens the Team Builder', w.hub.path());
       w.hub.press('b'); w.app.walkIn(0);
       w.press('b'); w.press('up'); const n2 = w.log.length; w.press('a');
-      ok(w.hub.path() === 'online' && w.log.slice(n2).some((e) => e.app === 'center' && e.type === 'sound' && e.what === 'door'), 'M9q EXIT leaves the Center', w.hub.path());
+      ok(w.hub.path() === 'main' && w.hub.trail().length === 0, 'M9q MAIN MENU is the main menu', w.hub.path());
       // a tap beside the menu closes it; a tap on the corner opens it
       const t = mk();
       t.click(CH.CGEOM.hint.x + 10, CH.CGEOM.hint.y + 5); const o1 = t.st().mode; t.click(20, 120);
@@ -575,7 +582,7 @@ async function runNode(jsDir, log, parts = { pure: true, ctl: true, block: null 
       const front = sp.app.speak(sp.hub.view());
       sp.press('b'); const sm = sp.app.speak(sp.hub.view()); sp.press('a'); const sl = sp.app.speak(sp.hub.view()); sp.press('b'); sp.press('down'); sp.press('a'); const se = sp.app.speak(sp.hub.view()); sp.press('b'); sp.press('down'); sp.press('down'); sp.press('a'); const sw = sp.app.speak(sp.hub.view());
       const wait = mk({ outside: true }); wait.hub.goto('center');
-      ok(/In front of you: the nurse/.test(front) && /menu: selected LOOK, EMOTE, TEAM, WHO'S HERE, EXIT/.test(sm) && /Your look\. Trainer 1 of \d+/.test(sl) && /Emote 1 of 16/.test(se) && /Who's here: selected RED/.test(sw) && /Getting ready/.test(wait.app.speak(wait.hub.view())),
+      ok(/In front of you: the nurse/.test(front) && /menu: selected LOOK, EMOTE, TEAM, WHO'S HERE, CHAT, MAIN MENU/.test(sm) && /Your look\. Trainer 1 of \d+/.test(sl) && /Emote 1 of 16/.test(se) && /Who's here: selected RED/.test(sw) && /Getting ready/.test(wait.app.speak(wait.hub.view())),
         'M12c ... and say what is faced, the menu, the pickers and the list', J([front, sm, sl, se, sw]));
       ok(w.hub.faults().length === 0 && sp.hub.faults().length === 0, 'M12d nothing threw', J(w.hub.faults().concat(sp.hub.faults())));
     });
@@ -591,13 +598,13 @@ async function runNode(jsDir, log, parts = { pure: true, ctl: true, block: null 
       const fx = k.app.kick('off');
       k.hub.press('x');
       const line = (k.hub.view().dialog || { lines: [] }).lines.join(' ');
-      ok(fx.some((e) => e.type === 'screen') && k.hub.path() === 'online' && /OPEN TO BATTLES was switched off/.test(line), 'M13b walked out because Open went off: back to where the player came from, with a line saying why', J([k.hub.path(), line]));
+      ok(fx.some((e) => e.type === 'screen') && k.hub.path() === 'main' && /OPEN TO BATTLES was switched off/.test(line), 'M13b walked out because Open went off: back to where the player came from, with a line saying why', J([k.hub.path(), line]));
       const o = mk(); o.app.out();
-      ok(o.hub.path() === 'online' && !o.hub.view().dialog, 'M13c out after NO to the disclosure: back, without a word', o.hub.path());
+      ok(o.hub.path() === 'main' && !o.hub.view().dialog, 'M13c out after NO to the disclosure: back, without a word', o.hub.path());
       const st = mk().st();
-      ok(J(Object.keys(st).sort()) === J(['asking', 'cursor', 'd', 'emote', 'entering', 'look', 'mode', 'moving', 'net', 'people', 'phase', 'walking', 'x', 'y']) && J(st).length < 220, 'M13d state() is small plain JSON', J(st));
+      ok(J(Object.keys(st).sort()) === J(['asking', 'chat', 'cursor', 'd', 'emote', 'entering', 'look', 'mode', 'moving', 'net', 'online', 'people', 'phase', 'walking', 'x', 'y']) && J(st).length < 400, 'M13d state() is small plain JSON', J(st));
       const reg = HM.createHubModel({});
-      ok(reg.apps.center.id === 'center' && reg.apps.center.paths.join() === 'center' && reg.apps.center.parent('center') === 'online' && HM.arrivalTrail('center').join() === 'online,center', 'M13e the app is the registry\'s `center`, one path, opened from PLAY ONLINE', '');
+      ok(reg.apps.center.id === 'center' && reg.apps.center.paths.join() === 'center' && reg.apps.center.parent('center') === 'main' && HM.arrivalTrail('center').join() === 'center', 'M13e the app is the registry\'s `center`, one path, under the main menu (where the game starts)', '');
     });
 
     await guard('M14', () => {
@@ -616,15 +623,16 @@ async function runNode(jsDir, log, parts = { pure: true, ctl: true, block: null 
         'M14c it says what walking in lists (the name, the record, the look, where you stand), where, that anyone can challenge, that nothing else is shared, and how it ends; then "Walk in?" YES / NO with NO highlighted', words + ' | ' + J(lastQ));
       const n0 = w.log.length; w.press('a');
       const ans = w.log.slice(n0);
-      ok(w.hub.path() === 'online' && w.st().phase === 'closed' && w.st().entering === false && !w.dlg() && ans.some((e) => e.type === 'dialog' && e.id === 'center:enter' && e.value === 1 && e.app === 'center') && ans.some((e) => e.type === 'screen'),
-        'M14d NO leaves the Center without a word, and the ctl is told the answer', J(ans));
+      ok(w.hub.path() === 'center' && w.st().phase === 'wait' && w.st().entering === false && !w.dlg() && ans.some((e) => e.type === 'dialog' && e.id === 'center:enter' && e.value === 1 && e.app === 'center') && !ans.some((e) => e.type === 'screen'),
+        'M14d NO does not leave: the ctl is told the answer (and walks the player in OFFLINE: the Center is the tutorial area)', J(ans));
       const b = mk({ outside: true }); b.hub.goto('center'); b.app.askIn(); b.tick(40); b.press('b');
       const y = mk({ outside: true }); y.hub.goto('center'); y.app.askIn(); y.tick(40); y.last(); y.press('up');
       const n1 = y.log.length; y.press('a');
-      ok(b.hub.path() === 'online' && y.hub.path() === 'center' && y.st().phase === 'wait' && y.st().entering === false && !y.dlg() && y.log.slice(n1).some((e) => e.type === 'dialog' && e.id === 'center:enter' && e.value === 0 && e.app === 'center') && !y.log.slice(n1).some((e) => e.type === 'screen'),
+      ok(b.hub.path() === 'center' && y.hub.path() === 'center' && y.st().phase === 'wait' && y.st().entering === false && !y.dlg() && y.log.slice(n1).some((e) => e.type === 'dialog' && e.id === 'center:enter' && e.value === 0 && e.app === 'center') && !y.log.slice(n1).some((e) => e.type === 'screen'),
         'M14e B is NO from the first page; YES stays on the screen and is told to the ctl (which then switches Open to battles on and walks in)', J([b.hub.path(), y.st(), y.log.slice(n1)]));
       const inn = mk(), shut = mk({ outside: true });
-      ok(inn.app.askIn() === false && !inn.dlg() && shut.app.askIn() === false && !shut.dlg(), 'M14f the question is only put on a screen that waits to be walked into (not in the room, not on a closed screen)', '');
+      const innOff = mk({ offline: true });
+      ok(innOff.app.askIn() === true && innOff.dlg() && innOff.dlg().id === 'center:enter' && shut.app.askIn() === false && !shut.dlg(), 'M14f the question is put while the screen waits and in the room (an OFFLINE player going online: the nurse), never on a closed screen', '');
       const l = mk({ outside: true }); l.hub.goto('center'); l.app.askIn(); l.hub.goto('main');
       ok(!l.hub.view().dialog && l.st().entering === false, 'M14g leaving the screen takes the question with it', J(l.hub.view().dialog));
       // SOMEBODY ASKS ME: what the Center has in the dialog layer makes way
@@ -703,6 +711,73 @@ async function runNode(jsDir, log, parts = { pure: true, ctl: true, block: null 
       ok([w, b, y, k, e, t, s, far, mw].every((x) => x.hub.faults().length === 0), 'M14s nothing threw', '');
     });
 
+    await guard('M15', () => {
+      // THE CHAT, in the model: the line, the channels, the commands, the tabs, the keyboard, the fade; then THE TUTORIAL AREA: the nurse for an offline player, the guides
+      const w = mk();
+      const o = w.press('select');
+      const c0 = w.st().chat, v0 = w.hub.view().center.chat;
+      ok(c0.typing === '' && c0.chan === 'room' && w.hub.wantsText() === true && v0.typing && v0.typing.prompt === 'ROOM:' && o.some((e) => e.type === 'sfx' && e.key === 'se_menu_open'), 'M15a SELECT opens the chat line, on the ROOM channel; a real keyboard now types into it', J([c0, v0.typing]));
+      w.hub.type({ text: 'hi   all{' }); w.hub.type({ key: 'backspace' }); w.hub.type({ text: 'l' });
+      const typed = w.st().chat.typing;
+      w.tick(30, ['left']);
+      ok(typed === 'hi all' && w.st().x === 7 && !w.st().moving, 'M15b what is typed is what the ROM font draws (a run of spaces is one space, no braces); backspace works; nobody walks while the line is open', J([typed, w.st()]));
+      const s1 = w.hub.type({ key: 'enter' });
+      const said = s1.filter((e) => e.app === 'center' && e.type === 'chat');
+      ok(said.length === 1 && said[0].chan === 'room' && said[0].text === 'hi all' && w.st().chat.typing === null && w.hub.wantsText() === false, 'M15c ENTER says it: the ctl is told the channel and the text, and the line closes', J(s1));
+      w.press('select'); w.hub.type({ text: '/o anyone for 6v6?' }); const s2 = w.hub.type({ key: 'enter' });
+      w.press('select'); const ch2 = w.st().chat.chan; w.hub.type({ text: '/r back here' }); const s3 = w.hub.type({ key: 'enter' });
+      const e2 = s2.find((e) => e.type === 'chat'), e3 = s3.find((e) => e.type === 'chat');
+      ok(e2 && e2.chan === 'online' && e2.text === 'anyone for 6v6?' && ch2 === 'online' && e3 && e3.chan === 'room' && e3.text === 'back here', 'M15d /o says it to EVERYONE ONLINE, /r to the room; the next line opens on the channel said on last', J([e2, ch2, e3]));
+      w.press('select'); w.press('r'); const c4 = w.st().chat.chan; w.press('l'); const c5 = w.st().chat.chan; w.press('b');
+      ok(c4 === 'online' && c5 === 'room' && w.st().chat.typing === null && w.st().mode === 'room', 'M15e L / R switch the open line\'s channel; B closes the line (it does not open the menu)', J([c4, c5, w.st().mode]));
+      w.app.chatLine({ c: 'room', name: 'MISTY', text: 'room line' }); w.app.chatLine({ c: 'online', name: 'BROCK', text: 'online line' }); w.app.chatSay('a notice', 'sys');
+      const tabs = [];
+      for (let i = 0; i < 3; i++) { w.press('r'); tabs.push(w.st().chat.tab + ':' + w.hub.view().center.chat.lines.map((l) => l.text).join('|')); }
+      ok(J(tabs) === J(['room:room line|a notice', 'online:online line|a notice', 'general:room line|online line|a notice']), 'M15f the tabs, as in WoW: ROOM shows the room\'s lines, ONLINE everyone\'s, GENERAL both; the Center\'s own notices are on every tab (R and L turn them)', J(tabs));
+      const fa = mk(), fb = mk(); fa.app.chatLine({ c: 'room', name: 'MISTY', text: 'hello there' });
+      const bx = CH.chatBox(false), tb = CH.chatTabs(screen.measureFont, false), top = Math.min(...tb.map((t) => t.y)), right = Math.max(bx.x + bx.w, ...tb.map((t) => t.x + t.w));
+      const diffs = (x, y) => { const out = []; for (let i = 0; i < x.length; i += 4) if (x[i] !== y[i] || x[i + 1] !== y[i + 1] || x[i + 2] !== y[i + 2]) out.push([(i / 4) % 240, Math.floor(i / 4 / 240)]); return out; };
+      const d0 = diffs(screen.render(fa.hub.view()).rgba, screen.render(fb.hub.view()).rgba);
+      fa.tick(CH.CHAT_FADE + 1); fb.tick(CH.CHAT_FADE + 1);
+      const d1 = diffs(screen.render(fa.hub.view()).rgba, screen.render(fb.hub.view()).rgba);
+      ok(d0.length > 200 && d0.every(([x, y]) => x < right && y >= top && y < bx.y + bx.h) && d1.length === 0 && CH.CHAT_FADE === 1200,
+        'M15g a new line shows the chat in the lower left (its tabs, the lines over the room\'s own darkened pixels) and nowhere else; twenty seconds later it has faded and the picture is the room\'s again', J([d0.length, d0.find(([x, y]) => !(x < right && y >= top && y < bx.y + bx.h)), d1.length]));
+      const ct = mk(); ct.app.chatLine({ c: 'room', name: 'MISTY', text: 'tap through me' });
+      ct.click(bx.x + 20, bx.y + bx.h - 4); ct.idle();
+      ok(ct.st().x === 1 && ct.st().y === 8 && ct.st().chat.typing === null, 'M15h the lines are see-through to the room, as WoW\'s are: a tap on them walks to the floor under them', J(ct.st()));
+      ct.press('select'); const tabR = CH.chatTabs(screen.measureFont, true).find((t) => t.id === 'online'); ct.click(tabR.x + 2, tabR.y + 2);
+      ok(ct.st().chat.tab === 'online' && ct.st().chat.chan === 'online', 'M15i with the line open, a tap on a tab shows that tab and says the line on its channel', J(ct.st().chat));
+      ct.press('a'); const kb = ct.st().chat.keyboard, ev = ct.hub.view().entry;
+      ok(kb === true && !!ev, 'M15j A on the open line opens the in-picture keyboard (a pad or a touch screen types there)', J([kb, !!ev]));
+      const mm = mk(); mm.press('b'); for (let i = 0; i < 4; i++) mm.press('down'); mm.press('a');
+      ok(mm.st().mode === 'room' && mm.st().chat.typing === '', 'M15k MENU > CHAT opens the line', J(mm.st()));
+      const oc = mk(); const r1 = oc.app.openChat('/'); const t1 = oc.st().chat.typing; const r2 = oc.app.openChat('');
+      oc.press('b'); oc.press('b'); const r3 = oc.app.openChat('');
+      ok(Array.isArray(r1) && t1 === '/' && r2 === null && oc.st().mode === 'menu' && r3 === null, 'M15l ENTER or / on a real keyboard opens the line (/ already typed, for a command); not twice, not over the menu', J([r1, t1, r2, r3]));
+      const off = mk({ offline: true }); off.press('select'); off.hub.type({ text: 'hello?' }); const so = off.hub.type({ key: 'enter' });
+      const lastLine = off.hub.view().center.chat.lines.slice(-1)[0];
+      ok(!so.some((e) => e.type === 'chat') && lastLine && lastLine.c === 'err' && lastLine.text === CH.WORDS.chatOffline, 'M15m an OFFLINE player\'s line is not sent: a red line says how to go online', J([so, lastLine]));
+      off.cell(room.nurse.x, room.nurse.y); off.tick(400);
+      const nd = off.dlg(); const nall = off.allText(); const nq = off.dlg();
+      ok(nd && nd.id === 'center:nurse' && /You are offline/.test(nall) && nq && nq.choice && nq.choice.options.join() === 'GO ONLINE,STAY OFFLINE' && nq.choice.cursor === 0, 'M15n the nurse, to an OFFLINE player: says so, and offers GO ONLINE (highlighted) or STAY OFFLINE', J([nall, nq && nq.choice]));
+      const ng = off.press('a');
+      ok(ng.some((e) => e.app === 'center' && e.type === 'go-online') && off.hub.path() === 'center', 'M15o GO ONLINE asks the ctl to go online, without leaving the room', J(ng));
+      const gw = mk(), tower = room.guides.find((g) => g.topic === 'tower');
+      gw.cell(tower.x, tower.y - 1); gw.idle(); gw.press('down'); gw.tick(2); gw.press('a');
+      const gd = gw.dlg(); const gall = gw.allText(); const gq = gw.dlg();
+      ok(gd && gd.id === 'center:guide' && /TOWER is outside/.test(gall) && gq && gq.choice && gq.choice.options.join() === 'GO TO THE TOWER,NOT NOW' && gq.choice.cursor === 1, 'M15p A facing a guide: it explains its part of the Arena (this one: the TOWER, outside) and offers to go there, NOT NOW highlighted', J([gall, gq && gq.choice]));
+      gw.press('up'); gw.press('a');
+      ok(gw.hub.path() === 'tower' && gw.hub.trail().join() === 'center,tower', 'M15q ... and GO TO THE TOWER goes out to the Tower', J(gw.hub.trail()));
+      const tg = mk(), team = room.guides.find((g) => g.topic === 'team');
+      tg.cell(team.x, team.y); tg.tick(400);
+      const td = tg.dlg(); tg.last(); tg.press('up'); tg.press('a');
+      ok(td && td.id === 'center:guide' && tg.hub.path() === 'builder' && tg.hub.trail().join() === 'center,builder', 'M15r a tap on a guide walks up to it and talks; the PC\'s guide opens the Team Builder on top of the Center', J([td && td.id, tg.hub.trail()]));
+      const bg = mk(), bt = room.guides.find((g) => g.topic === 'battle'); bg.cell(bt.x, bt.y); bg.tick(400); bg.last(); bg.press('up'); bg.press('a');
+      const nn = mk(); nn.cell(bt.x, bt.y); nn.tick(400); nn.last(); nn.press('a');
+      ok(bg.hub.path() === 'quick' && nn.hub.path() === 'center' && !nn.dlg(), 'M15s QUICK BATTLE opens QUICK BATTLE; NOT NOW stays in the room', J([bg.hub.path(), nn.hub.path()]));
+      ok([w, fa, fb, ct, mm, oc, off, gw, tg, bg, nn].every((x) => x.hub.faults().length === 0), 'M15t nothing threw', J(w.hub.faults()));
+    });
+
     /* ---------------------------------------------------------------- S the renderer */
     await guard('S', () => {
       const cs = screen.app('center');
@@ -729,7 +804,7 @@ async function runNode(jsDir, log, parts = { pure: true, ctl: true, block: null 
       let strange = 0, topShown = 0, topTotal = 0;
       for (let y = 0; y < 144; y++) for (let x = 0; x < 240; x++) {
         const o = (y * 240 + x) * 4, top = O[o + 3] > 0;
-        const inNpc = x >= 7 * 16 && x < 10 * 16 && y >= 0 && y < 3 * 16;
+        const inNpc = (x >= 7 * 16 && x < 10 * 16 && y >= 0 && y < 3 * 16) || room.guides.some((g) => x >= g.x * 16 && x < g.x * 16 + 16 && y >= (g.y - 1) * 16 && y < (g.y + 1) * 16);
         if (top) { topTotal++; if (same(px(fw, x, y), px(O, x, y))) topShown++; }
         else if (!inNpc && !same(px(fw, x, y), px(U, x, y))) strange++;
       }
@@ -1010,10 +1085,11 @@ async function runCtl(jsDir, ok, guard, M) {
     const last = a.dlg();
     ok(/your look and where you stand are listed too/.test(words.replace(/\s+/g, ' ')) && /trainer name/.test(words) && last.choice && last.choice.options.join() === 'YES,NO' && last.choice.cursor === 1, 'K1c the disclosure says what the Center adds (the look, where you stand), and NO is highlighted', words.slice(-200));
     a.press('a');
-    await settle(() => a.hub.path() !== 'center');
+    await settle(() => a.st().phase === 'in');
     await sleep(200);
-    ok(a.hub.path() === 'online' && a.st().phase === 'closed' && spy.length === 0 && !a.svc.isOn() && a.win.localStorage.getItem('arena.open.seen') === null && a.win.localStorage.getItem('arena.open') === null && !a.dlg(),
-      'K1d NO leaves the Center, without a word; nothing was published and nothing is remembered', J([a.hub.path(), spy.length, a.dlg()]));
+    ok(a.hub.path() === 'center' && a.st().phase === 'in' && a.st().online === false && a.hook.center.state().inside === false && spy.length === 0 && !a.svc.isOn() && a.win.localStorage.getItem('arena.open.seen') === null && a.win.localStorage.getItem('arena.open') === null && !a.dlg(),
+      'K1d NO walks in OFFLINE (the tutorial area), without a word; nothing was published and nothing is remembered', J([a.hub.path(), a.st().phase, spy.length, a.dlg()]));
+    a.go('main'); await sleep(100);
     a.go('center');
     await settle(() => a.dlg() && a.dlg().id === 'presence:disclosure');
     for (let i = 0; i < 20 && a.dlg() && a.dlg().more; i++) a.press('a');
@@ -1145,7 +1221,7 @@ async function runCtl(jsDir, ok, guard, M) {
     await settle(() => a.hub.path() !== 'center');
     await sleep(100);
     const line = (a.hub.view().dialog || { lines: [] }).lines.join(' ');
-    ok(a.hub.path() === 'online' && /OPEN TO BATTLES was switched off/.test(line) && a.st().phase === 'closed', 'K5a Open to battles switched off elsewhere walks the player out, with a line saying why', J([a.hub.path(), line]));
+    ok(a.hub.path() === 'main' && /OPEN TO BATTLES was switched off/.test(line) && a.st().phase === 'closed', 'K5a Open to battles switched off elsewhere walks the player out, with a line saying why', J([a.hub.path(), line]));
     await settle(() => b.people().length === 0, 2000);
     ok(b.people().length === 0 && a.hook.center.state().inside === false, 'K5b ... and the others stop seeing them', J(b.people()));
     // a player whose stored switch is on: walking in asks nothing, and leaving leaves the switch on
@@ -1160,13 +1236,21 @@ async function runCtl(jsDir, ok, guard, M) {
     ok(!b.svc.isOn() && b.win.localStorage.getItem('arena.open') === null, 'K5d a player who was not open is not open after leaving, and the stored switch was never touched', J([b.svc.status(), b.win.localStorage.store]));
     // leaving while Open to battles is still starting leaves nothing behind
     const q = page('?net=local&ctrname=Quin&ctrav=' + lk(9));
-    q.go('center'); await q.svc.ready; q.go('main');          // (the switch is on its way on when the player leaves)
+    // (the player leaves AT THE MOMENT the switch is on its way on: the ctl's turnOn has been called and has not answered. Leaving after `await svc.ready` no longer hits that moment:
+    // the Center now also waits for the first-visit opening to be decided before it goes online, so a plain race would pass without ever testing this)
+    let qStarted = false;
+    const qOn = q.svc.turnOn; q.svc.turnOn = (o) => { q.svc.turnOn = qOn; const p = qOn(o); qStarted = true; q.go('main'); return p; };
+    q.go('center');
     await sleep(700);
+    ok(qStarted, 'K5e0 (the case reached the moment it is about: Open to battles was starting when the player left)', '');
     ok(!q.svc.isOn() && q.st().phase === 'closed' && q.hook.center.state().inside === false, 'K5e leaving while it was still starting leaves nothing on and nobody in the room', J([q.svc.status(), q.hook.center.state()]));
     // ... and coming straight back in: the visit that was given up must not switch Open off under the one that followed it
     const r = page('?net=local&ctrname=Rae&ctrav=' + lk(9));
-    r.go('center'); await r.svc.ready; r.go('main'); r.go('center');
+    let rStarted = false;
+    const rOn = r.svc.turnOn; r.svc.turnOn = (o) => { r.svc.turnOn = rOn; const p = rOn(o); rStarted = true; r.go('main'); r.go('center'); return p; };
+    r.go('center');
     await inRoom(r); await sleep(800);
+    ok(rStarted, 'K5h0 (the case reached the moment it is about: the player left and came back while Open to battles was starting)', '');
     ok(r.st().phase === 'in' && r.svc.isOn() && r.hub.path() === 'center' && !r.hub.view().dialog && r.hook.center.state().inside && r.hook.center.state().mine === true, 'K5h leaving and coming straight back while it was starting: the player is in, open, and not walked out by the visit that was given up', J([r.st().phase, r.svc.status(), r.hub.path(), r.hook.center.state()]));
     r.go('main'); await sleep(150);
     ok(!r.svc.isOn() && r.win.localStorage.getItem('arena.open') === null, 'K5i ... and when that visit ends the switch is put back', r.svc.status());
@@ -1196,7 +1280,7 @@ async function runCtl(jsDir, ok, guard, M) {
     a.go('center'); await inRoom(a);
     a.press('left'); a.tick(8 + 16 * 8, ['left']);                        // along the row to the wall
     a.tick(40, ['left']);
-    ok(played.length >= 1 && played.every((i) => i === CC.ROOM_SOUNDS.bump.index) && !a.sound.some((k) => /^se_/.test(k)) && a.app.me().x === 1, 'K6a walking is silent (no menu blip on a step); a bump is the wall-hit sound of the ROM', J([played, a.sound]));
+    ok(played.length >= 1 && played.every((i) => i === CC.ROOM_SOUNDS.bump.index) && !a.sound.some((k) => /^se_/.test(k)) && a.app.me().x === 3, 'K6a walking is silent (no menu blip on a step); a bump (here: the guide at the end of the row) is the wall-hit sound of the ROM', J([played, a.sound]));
     a.ctl.effect({ app: 'center', type: 'sound', what: 'pc' }); a.ctl.effect({ app: 'center', type: 'sound', what: 'door' }); a.ctl.effect({ app: 'center', type: 'sound', what: 'nope' });
     ok(played.slice(-2).join() === [CC.ROOM_SOUNDS.pc.index, CC.ROOM_SOUNDS.door.index].join(), 'K6b the PC and the door are sounds of the ROM too', J(played.slice(-3)));
     const u = page('?net=local&ctrname=Uma&ctrav=' + lk(7), { system: sys('ultraviolet') });
@@ -1259,9 +1343,10 @@ async function runCtl(jsDir, ok, guard, M) {
     ok(/trainer name, record, look and where you stand/.test(words) && /public servers/.test(words) && /takes it all down/.test(words) && last && last.lines[0] === CH.WORDS.enterAsk && last.choice && last.choice.options.join() === 'YES,NO' && last.choice.cursor === 1,
       'K7c it says what walking in lists: the name, the record, THE LOOK and WHERE YOU STAND, on public servers, and how it ends; NO is highlighted', words.slice(0, 400));
     a.press('a');                                               // A on the highlighted NO
-    await settle(() => a.hub.path() !== 'center'); await sleep(200);
-    ok(a.hub.path() === 'online' && a.st().phase === 'closed' && spy.length === 0 && !a.svc.isOn() && a.win.localStorage.getItem(CC.CENTER_SEEN_KEY) === null && a.win.localStorage.getItem('arena.open') === null && !a.dlg(),
-      'K7d NO leaves the Center without a word: nothing was published, nothing is remembered', J([a.hub.path(), spy.length, a.win.localStorage.store]));
+    await settle(() => a.st().phase === 'in'); await sleep(200);
+    ok(a.hub.path() === 'center' && a.st().phase === 'in' && a.st().online === false && spy.length === 0 && !a.svc.isOn() && a.win.localStorage.getItem(CC.CENTER_SEEN_KEY) === null && a.win.localStorage.getItem('arena.open') === null && !a.dlg(),
+      'K7d NO walks in OFFLINE, without a word: nothing was published, nothing is remembered', J([a.hub.path(), spy.length, a.win.localStorage.store]));
+    a.go('main'); await sleep(100);
     a.go('center');
     await settle(() => a.dlg() && a.dlg().id === 'center:enter'); a.read(); a.last(); a.press('up'); a.press('a');
     const went = await inRoom(a);
@@ -1281,10 +1366,11 @@ async function runCtl(jsDir, ok, guard, M) {
     s.read();
     let sw = ''; for (let i = 0; i < 20 && s.dlg() && s.dlg().more; i++) { sw += ' ' + s.text(); s.press('a'); }
     s.press('b');                                               // B is NO
-    await settle(() => s.hub.path() !== 'center'); await sleep(200);
-    ok(sq && sq.id === 'center:enter' && s.hub.path() === 'online' && s.svc.isOn() && !spy.some((x) => x.ch === N.CENTER_CHANNEL && x.m.name === 'Sam') && s.win.localStorage.getItem(CC.CENTER_SEEN_KEY) === null && s.hook.center.state().inside === false,
+    await settle(() => s.st().phase === 'in'); await sleep(200);
+    ok(sq && sq.id === 'center:enter' && s.hub.path() === 'center' && s.st().online === false && s.svc.isOn() && !spy.some((x) => x.ch === N.CENTER_CHANNEL && x.m.name === 'Sam') && s.win.localStorage.getItem(CC.CENTER_SEEN_KEY) === null && s.hook.center.state().inside === false,
       'K7g a player whose switch is ON is asked too (the look and the cell are news to them); NO leaves them listed as they were and puts nothing of them in the room', J([sq && sq.id, s.hub.path(), s.svc.status()]));
     ok(/stay listed/.test(sw) && /OPEN TO BATTLES is on/.test(sw) && !/takes it all down/.test(sw) && /look and where you stand/.test(sw), 'K7h ... and their question says how it ends for THEM: leaving takes them out of the room, the listing stays', sw.slice(-260));
+    s.go('main'); await sleep(100);
     s.go('center'); await settle(() => s.dlg() && s.dlg().id === 'center:enter'); s.read(); s.last(); s.press('up'); s.press('a');
     const sin = await inRoom(s);
     s.go('main'); await sleep(150);
@@ -1466,6 +1552,70 @@ async function runCtl(jsDir, ok, guard, M) {
     }
   });
 
+  await block('K11', async () => {
+    // THE CHAT between pages (the ctl): ROOM lines between the people walking in the room, ONLINE lines to every page that is open to battles wherever it is, nothing from an offline page
+    const chatSpy = [], cc = new globalThis.BroadcastChannel('bemental-arena-chat-1'); cc.onmessage = (e) => chatSpy.push(e.data);
+    try {
+      const a = page('?net=local&ctrname=Alice&ctrav=' + lk(6), { seed: 0 }), b = page('?net=local&ctrname=Bob&ctrav=' + lk(7), { seed: 1 });
+      a.go('center'); b.go('center'); await inRoom(a); await inRoom(b);
+      const say = (w, text) => { w.press('select'); w.hub.type({ text }); w.run(w.hub.type({ key: 'enter' })); };
+      const lines = (w) => (w.hub.view().center.chat || { lines: [] }).lines;
+      await settle(() => a.hook.center.state().chatOpen && b.hook.center.state().chatOpen);
+      const hello = lines(a).map((l) => l.text);
+      ok(a.hook.center.state().chatOpen && hello.includes(CH.WORDS.chatHello) && hello.includes(CH.WORDS.chatKeys), 'K11a walking in online opens the chat, which says hello and the keys', J(hello));
+      say(a, 'hi bob');
+      const heard = await settle(() => lines(b).some((l) => l.text === 'hi bob' && l.name === 'Alice' && l.c === 'room'));
+      ok(heard && lines(a).filter((l) => l.text === 'hi bob').length === 1 && lines(a).find((l) => l.text === 'hi bob').mine === true && chatSpy.some((m) => m.x === 'hi bob' && m.c === 'room'), 'K11b a line said in the room is heard by the other walker under the speaker\'s name; the speaker sees it once, as their own', J(lines(b).slice(-2)));
+      say(a, 'again');
+      const slow = await settle(() => lines(a).some((l) => l.text === CH.WORDS.chatFast && l.c === 'err'));
+      await sleep(150);
+      ok(slow && !lines(b).some((l) => l.text === 'again') && !chatSpy.some((m) => m.x === 'again'), 'K11c a page that talks too fast is told to slow down, and that line is not sent', J(lines(a).slice(-2)));
+      const c = page('?net=local&ctrname=Cat&ctrav=' + lk(8), { local: { 'arena.open': '1', 'arena.open.seen': '1' }, seed: 2 });
+      await c.svc.ready; await settle(() => c.svc.isOn());
+      c.ctl.effect({ app: 'center', type: 'boot' });          // (boot.js hands the Center's ctl the first data refresh's 'boot' effect, loading it then; this harness made its model before its ctl)
+      const cOpen = await settle(() => c.hook.center.state().chatOpen);
+      await sleep(100);
+      say(b, '/o anyone online?');
+      await settle(() => c.st().chat.lines >= 1);
+      await sleep(800); say(a, 'room only');
+      await settle(() => lines(b).some((l) => l.text === 'room only')); await sleep(150);
+      const cHad = c.st().chat.lines;
+      c.go('center'); await inRoom(c);
+      const ct = lines(c).map((l) => l.text);
+      ok(cOpen && cHad === 1 && ct.includes('anyone online?') && !ct.includes('room only') && !ct.includes('hi bob'), 'K11d a page that is OPEN TO BATTLES hears the ONLINE channel wherever it is (here: on the main menu, before ever walking in); ROOM lines reach only the people walking in the room', J([cOpen, cHad, ct]));
+      const d = page('?net=local&opendisc=1&ctrname=Dan&ctrav=' + lk(9));
+      d.go('center'); await settle(() => d.dlg() && d.dlg().id === 'presence:disclosure'); await sleep(300);
+      d.last(); d.press('a');
+      await settle(() => d.st().phase === 'in'); await sleep(100);
+      const n0 = chatSpy.length;
+      say(d, 'can anyone hear me'); await sleep(200);
+      ok(d.st().online === false && d.hook.center.state().chatOpen === false && lines(d).some((l) => l.text === CH.WORDS.chatOffline && l.c === 'err') && chatSpy.length === n0 && !lines(a).some((l) => l.text === 'can anyone hear me'),
+        'K11e a player who said NO walks in OFFLINE: no chat connection is made, their line goes nowhere, and a red line says how to go online', J([d.st().online, d.hook.center.state().chatOpen, lines(d).slice(-2)]));
+      d.click(room.nurse.x * 16 + 8, room.nurse.y * 16 + 8); d.tick(400);          // (a cell is 16 px: center_room.js CELL; the walk up to the counter needs frames)
+      await settle(() => d.dlg() && d.dlg().id === 'center:nurse', 6000); d.read(); d.last(); d.press('a');
+      await settle(() => d.dlg() && /presence:disclosure|center:enter/.test(d.dlg().id)); const asked = d.dlg() && d.dlg().id; d.read(); d.last(); d.press('up'); d.press('a');
+      const up = await settle(() => d.st().online === true && d.hook.center.state().chatOpen && d.hook.center.state().inside, 6000);
+      ok(up && asked && d.svc.isOn(), 'K11f ... the nurse\'s GO ONLINE asks first and, on YES, puts them online in the room, chat and all', J([asked, d.st().online, d.hook.center.state()]));
+      ok([a, b, c, d].every((x) => x.hub.faults().length === 0), 'K11g nothing threw', J(a.hub.faults()));
+    } finally { cc.close(); }
+  });
+
+  await block('K12', async () => {
+    // LEFT WHILE ITS DISCLOSURE IS UP (2026-12-05: the game starts in the Center, so a first visit is asked at once): the question goes with the Center, unanswered, and nothing is switched on
+    spy.length = 0;
+    const a = page('?net=local&opendisc=1&ctrname=Alice&ctrav=' + lk(6));
+    a.go('center');
+    await settle(() => a.dlg() && a.dlg().id === 'presence:disclosure');
+    const asked = a.dlg() && a.dlg().id;
+    a.go('main'); await sleep(200);
+    ok(asked === 'presence:disclosure' && a.hub.path() === 'main' && !a.dlg() && !a.svc.isOn() && spy.length === 0 && a.win.localStorage.getItem('arena.open.seen') === null,
+      'K12a a player who leaves the Center while its disclosure is up does not find the question on the next screen (where the next A would answer it): it is withdrawn unanswered, nothing is switched on, published or remembered', J([asked, a.hub.path(), a.dlg(), a.svc.status()]));
+    a.go('center');
+    const again = await settle(() => a.dlg() && a.dlg().id === 'presence:disclosure');
+    ok(again, 'K12b ... and coming back asks it again', J(a.dlg()));
+    ok(a.hub.faults().length === 0, 'K12c nothing threw', J(a.hub.faults()));
+  });
+
   await block('K10', async () => {
     // THE PUBLIC TRANSPORT (no ?net=local): a double of the MQTT library stands for the brokers; everything above it is the page's own code (openlobby.js createMqttBus, presence_boot.js, the ctl)
     const world = { clients: [], published: [] };
@@ -1514,7 +1664,8 @@ const NODE_MUTANTS = [
   { id: 'NL3', part: 'pure', file: 'center_look.js', from: "return typeof v === 'string' && LOOK_RE.test(v) ? v : null; }", to: "return typeof v === 'string' ? v : null; }", fails: 'L4' },
   { id: 'NR1', part: 'pure', file: 'center_room.js', from: "  const ok = (x, y) => reach.has(key(x, y));", to: "  const ok = (x, y) => open(x, y);", fails: 'R1' },
   { id: 'NR2', part: 'pure', file: 'center_room.js', from: "    return t && t.use.x === x && t.use.y === y ? t.kind : null;", to: "    return t ? t.kind : null;", fails: 'G4' },
-  { id: 'NR3', part: 'pure', file: 'center_room.js', from: "    const passable = (x, y) => walkable(x, y) && (!isDoor(x, y) || (x === to.x && y === to.y && !adjacent));", to: "    const passable = (x, y) => walkable(x, y);", fails: 'G2' },
+  { id: 'NR3', part: 'pure', file: 'center_room.js', from: "    const passable = (x, y) => walkable(x, y) && !blocked(x, y) && (!isDoor(x, y) || (x === to.x && y === to.y && !adjacent));", to: "    const passable = (x, y) => walkable(x, y) && !blocked(x, y);", fails: 'G2' },
+  { id: 'NR3b', part: 'pure', file: 'center_room.js', from: "    const passable = (x, y) => walkable(x, y) && !blocked(x, y) && (!isDoor(x, y) || (x === to.x && y === to.y && !adjacent));", to: "    const passable = (x, y) => walkable(x, y) && (!isDoor(x, y) || (x === to.x && y === to.y && !adjacent));", fails: 'M3a' },
   { id: 'NR4', part: 'pure', file: 'center_room.js', from: "  return list.filter((o) => o === nurse || ((o.gfx & monFlag) !== 0 && o.y === nurse.y && Math.abs(o.x - nurse.x) === 1));", to: "  return list.slice();", fails: 'R4' },
   { id: 'NR5', part: 'pure', file: 'center_room.js', from: "    if (d !== 'up') return null;\n", to: "", fails: 'G4' },
   { id: 'NN1', part: 'pure', file: 'center_net.js', from: "  if (!isPos(rules, m.x, m.y)) return bad('position');", to: "  if (!Number.isInteger(m.x) || !Number.isInteger(m.y)) return bad('position');", fails: 'N2' },
@@ -1535,15 +1686,16 @@ const NODE_MUTANTS = [
   { id: 'NT1', part: 'pure', file: 'presence.js', from: "    return t.room === room.toUpperCase() && age <= maxAgeMs && age >= -5000;", to: "    return age <= maxAgeMs && age >= -5000;", fails: 'T2' },
   { id: 'NT2', part: 'pure', file: 'presence.js', from: "    storage.removeItem(MEET_KEY);\n    if (storage.getItem(MEET_KEY) !== null) return false;", to: "    storage.removeItem(MEET_KEY);", fails: 'T5' },
   { id: 'NT3', part: 'pure', file: 'online.js', from: "meet: q.get('meet') === '1' && join && room !== null };", to: "meet: q.get('meet') === '1' };", fails: 'T6' },
-  { id: 'NM1', part: 'pure', file: 'center_hub.js', from: "    if (S.grid.walkable(n.x, n.y)) { me.x = n.x; me.y = n.y; me.mv = { d: dir, t: 0 };", to: "    if (n.x >= 0 && n.y >= 0 && n.x < 15 && n.y < 10) { me.x = n.x; me.y = n.y; me.mv = { d: dir, t: 0 };", fails: 'M3a' },
-  { id: 'NM2', part: 'pure', file: 'center_hub.js', from: "    if (S.grid.isDoor(me.x, me.y) && S.room.door.d === dir) { S.walk = null; fx.push(...exit()); return; }", to: "    if (S.grid.isDoor(me.x, me.y)) { S.walk = null; fx.push(...exit()); return; }", fails: 'M5e' },
+  { id: 'NM1', part: 'pure', file: 'center_hub.js', from: "    if (S.grid.walkable(n.x, n.y) && !S.grid.blocked(n.x, n.y)) { me.x = n.x; me.y = n.y; me.mv = { d: dir, t: 0 };", to: "    if (n.x >= 0 && n.y >= 0 && n.x < 15 && n.y < 10) { me.x = n.x; me.y = n.y; me.mv = { d: dir, t: 0 };", fails: 'M3a' },
+  { id: 'NM1b', part: 'pure', file: 'center_hub.js', from: "    if (S.grid.walkable(n.x, n.y) && !S.grid.blocked(n.x, n.y)) { me.x = n.x; me.y = n.y; me.mv = { d: dir, t: 0 };", to: "    if (S.grid.walkable(n.x, n.y)) { me.x = n.x; me.y = n.y; me.mv = { d: dir, t: 0 };", fails: 'M3a' },
+  { id: 'NM2', part: 'pure', file: 'center_hub.js', from: "    if (S.grid.isDoor(me.x, me.y) && S.room.door.d === dir) { S.walk = null; fx.push(...outside()); return; }", to: "    if (S.grid.isDoor(me.x, me.y)) { S.walk = null; fx.push(...outside()); return; }", fails: 'M5e' },
   { id: 'NM3', part: 'pure', file: 'center_hub.js', from: "          if (!me.mv && me.d !== action) { me.d = action; me.turn = WALK.turn; return [SILENT, eff('moved')]; }", to: "          if (!me.mv && me.d !== action) { me.d = action; me.turn = 0; return [SILENT, eff('moved')]; }", fails: 'M2i' },
   { id: 'NM4', part: 'pure', file: 'center_hub.js', from: "      if (me.mv && ++me.mv.t >= WALK.step) { me.mv = null; flowing = true; }", to: "      if (me.mv && ++me.mv.t >= WALK.step / 2) { me.mv = null; flowing = true; }", fails: 'M2d' },
   { id: 'NM5', part: 'pure', file: 'center_hub.js', from: "      const g = w.b && !linked.has(w.b) ? byId.get(w.b) || null : null;", to: "      const g = w.b ? byId.get(w.b) || null : null;", fails: 'M7a' },
   { id: 'NM6', part: 'pure', file: 'center_hub.js', from: "    const rest = [...byId.values()].filter((p) => !linked.has(p.id) && !named.has(p.id));", to: "    const rest = [...byId.values()].filter((p) => !linked.has(p.id) || p.name === 'RED');", fails: 'M7a' },
-  { id: 'NM7', part: 'pure', file: 'center_hub.js', from: "choice: { options: ['PLAY ONLINE', 'STAY HERE'], cursor: 1 } }); return []; }", to: "choice: { options: ['PLAY ONLINE', 'STAY HERE'], cursor: 0 } }); return []; }", fails: 'M6d' },
+  { id: 'NM7', part: 'pure', file: 'center_hub.js', from: "choice: { options: ['PLAY ONLINE', 'STAY HERE'], cursor: 1 } });", to: "choice: { options: ['PLAY ONLINE', 'STAY HERE'], cursor: 0 } });", fails: 'M6d' },
   { id: 'NM8', part: 'pure', file: 'center_hub.js', from: "choice: { options: ['CANCEL'], cursor: 0 }, armTicks: DIALOG_ARM_TICKS });", to: "choice: { options: ['CANCEL'], cursor: 0 } });", fails: 'M8d' },
-  { id: 'NM9', part: 'pure', file: 'center_hub.js', from: "    leave() { closeAll(); S.phase = 'closed';", to: "    leave() { S.phase = 'closed';", fails: 'M13a' },
+  { id: 'NM9', part: 'pure', file: 'center_hub.js', from: "    leave() { closeAll(); C.typing = null;", to: "    leave() { C.typing = null;", fails: 'M13a' },
   { id: 'NM10', part: 'pure', file: 'center_hub.js', from: "        list.sort((a, b) => a.py - b.py || (a.kind === 'me' ? 1 : b.kind === 'me' ? -1 : 0) || a.px - b.px);", to: "        list.sort((a, b) => b.py - a.py || a.px - b.px);", fails: 'M11c' },
   { id: 'NM11', part: 'pure', file: 'center_hub.js', from: "(code === null || code === undefined) && L.length ? L[hashOf(id) % L.length] : lookFor(code, L); };", to: "L.length ? L[hashOf(id) % L.length] : lookFor(code, L); };", fails: 'M7d' },
   { id: 'NM12', part: 'pure', file: 'center_hub.js', from: "    enter() { S.phase = 'wait';", to: "    enter() { S.phase = S.grid ? 'in' : 'wait';", fails: 'M1a' },
@@ -1556,18 +1708,18 @@ const NODE_MUTANTS = [
   { id: 'NS2', part: 'pure', file: 'center_screen.js', from: "list.push({ x: p.px, y: p.py + CELL - s.height, w: s.width,", to: "list.push({ x: p.px, y: p.py, w: s.width,", fails: 'S3' },
   { id: 'NS3', part: 'pure', file: 'center_screen.js', from: "    list.sort((a, b) => a.feet - b.feet || a.order - b.order);", to: "    list.sort((a, b) => b.feet - a.feet || a.order - b.order);", fails: 'S4' },
   { id: 'NC1', part: 'ctl', file: 'center_ctl.js', from: "    const on = await svc.turnOn({ persist: false, also: WORDS.also });", to: "    startRoom(); const on = await svc.turnOn({ persist: false, also: WORDS.also });", fails: 'K1b' },
-  { id: 'NC2', part: 'ctl', file: 'center_ctl.js', from: "    if (!on) { run(refused ? app.out() : app.kick('noStart')); return; }", to: "    if (!on) return;", fails: 'K1d' },
+  { id: 'NC2', part: 'ctl', file: 'center_ctl.js', from: "    if (!on) { why = refused ? null : 'noStart'; return false; }", to: "    if (!on) { why = null; return true; }", fails: 'K1d' },
   { id: 'NC3', part: 'ctl', file: 'center_ctl.js', from: "    const on = await svc.turnOn({ persist: false, also: WORDS.also });", to: "    const on = await svc.turnOn({ persist: true, also: WORDS.also });", fails: 'K1e' },
   { id: 'NC4', part: 'ctl', file: 'center_ctl.js', from: "  function putBack() { if (mine && !svc.stored()) svc.turnOff({ persist: false }); mine = false; }", to: "  function putBack() { mine = false; }", fails: 'K2h' },
   { id: 'NC5', part: 'ctl', file: 'center_ctl.js', from: "      win.setTimeout(() => { if (inside && !leaving && !svc.isOn()) { stopRoom(); run(app.kick('off')); } }, 0);", to: "", fails: 'K5a' },
   { id: 'NC6', part: 'ctl', file: 'center_ctl.js', from: "    if (center) { safe(() => center.close()); center = null; }", to: "    center = null;", fails: 'K2h' },
   { id: 'NC7', part: 'ctl', file: 'center_ctl.js', from: "x: m.x, y: m.y, d: m.d, b: svc.boardId(), rec:", to: "x: m.x, y: m.y, d: m.d, b: null, rec:", fails: 'K2b' },
-  { id: 'NC8', part: 'ctl', file: 'center_ctl.js', from: "{ saveLook(env.storage, eff.code); if (center) center.update(); safe(() => svc.relist()); }", to: "{ saveLook(env.storage, eff.code); }", fails: 'K2d' },
+  { id: 'NC8', part: 'ctl', file: 'center_ctl.js', from: "{ const w = keepLook(eff.code); if (center) center.update(); safe(() => svc.relist()); return w; }", to: "{ const w = keepLook(eff.code); return w; }", fails: 'K2d' },
   { id: 'NC9', part: 'ctl', file: 'center_ctl.js', from: "    if (svc.goBattle('join', code)) return true;", to: "    if (svc.goBattle('join', code, { back: null })) return true;", fails: 'K4d' },
   { id: 'NC10', part: 'ctl', file: 'center_ctl.js', from: "    center = createCenter({ bus, me: meNow, rules });", to: "    center = createCenter({ bus, me: meNow });", fails: 'K2a' },
-  { id: 'NC11', part: 'ctl', file: 'center_ctl.js', from: "    const mine0 = on && !wasOn;\n", to: "    const mine0 = false;\n", fails: 'K5d' },
-  { id: 'NC17', part: 'ctl', file: 'center_ctl.js', from: "    if (g !== gen) { if (!centerOpen()) putBack(); return; }", to: "    if (g !== gen) { putBack(); return; }", fails: 'K5h' },
-  { id: 'NC19', part: 'ctl', file: 'center_ctl.js', from: "    if (g !== gen) { if (!centerOpen()) putBack(); return; }", to: "    if (g !== gen) return;", fails: 'K5e' },
+  { id: 'NC11', part: 'ctl', file: 'center_ctl.js', from: "    if (on && !wasOn) mine = true;\n", to: "\n", fails: 'K5d' },
+  { id: 'NC17', part: 'ctl', file: 'center_ctl.js', from: "    if (g !== gen) { if (!centerOpen()) putBack(); return null; }", to: "    if (g !== gen) { putBack(); return null; }", fails: 'K5h' },
+  { id: 'NC19', part: 'ctl', file: 'center_ctl.js', from: "    if (g !== gen) { if (!centerOpen()) putBack(); return null; }", to: "    if (g !== gen) return null;", fails: 'K5e' },
   { id: 'NC18', part: 'ctl', file: 'center_ctl.js', from: "  function putBack() { if (mine && !svc.stored()) svc.turnOff({ persist: false }); mine = false; }", to: "  function putBack() { if (mine) svc.turnOff({ persist: false }); mine = false; }", fails: 'K5j' },
   { id: 'NC12', part: 'ctl', file: 'center_ctl.js', from: "  const onHide = () => { leaving = true; stopRoom(); };", to: "  const onHide = () => { leaving = true; };", fails: 'K5f' },
   { id: 'NC13', part: 'ctl', file: 'center_ctl.js', from: "    leaving = true;                                                      // (the page is leaving", to: "    leaving = false;                                                     // (the page is leaving", fails: 'K4e' },
@@ -1575,13 +1727,13 @@ const NODE_MUTANTS = [
   { id: 'NC15', part: 'ctl', file: 'center_ctl.js', from: "    if (byIndex) { safe(() => sys.director.playEffectIndex(s.index, 0)); return; }", to: "    if (sys) { safe(() => sys.director.playEffectIndex(s.index, 0)); return; }", fails: 'K6c' },
   { id: 'NC16', part: 'ctl', file: 'center_ctl.js', from: "    if (!look || !isLook(look, room.looks)) { look = pickLook(room.looks, env.freshSeed()); saveLook(env.storage, look); }", to: "    if (!look || !isLook(look, room.looks)) { look = pickLook(room.looks, env.freshSeed()); }", fails: 'K6e' },
   // ---- what is faced before a trainer underfoot; the Center's own question; making way; notices; guards a review's mutants walked through
-  { id: 'NM18', part: 'pure', file: 'center_hub.js', from: "    const p = personAt(f.x, f.y);\n    if (p) return talk(p);\n    const kind = S.grid.facing(me.x, me.y, me.d);\n    if (kind) return use(kind);\n    const under = personAt(me.x, me.y);\n    return under ? talk(under) : [SILENT];", to: "    const p = personAt(f.x, f.y) || personAt(me.x, me.y);\n    if (p) return talk(p);\n    const kind = S.grid.facing(me.x, me.y, me.d);\n    return kind ? use(kind) : [SILENT];", fails: 'M11g' },
+  { id: 'NM18', part: 'pure', file: 'center_hub.js', from: "    const p = personAt(f.x, f.y);\n    if (p) return talk(p);\n    const g = guideAhead();\n    if (g) return talkGuide(g);\n    const kind = S.grid.facing(me.x, me.y, me.d);\n    if (kind) return use(kind);\n    const under = personAt(me.x, me.y);\n    return under ? talk(under) : [SILENT];", to: "    const p = personAt(f.x, f.y) || personAt(me.x, me.y);\n    if (p) return talk(p);\n    const g = guideAhead();\n    if (g) return talkGuide(g);\n    const kind = S.grid.facing(me.x, me.y, me.d);\n    return kind ? use(kind) : [SILENT];", fails: 'M11g' },
   { id: 'NM19', part: 'pure', file: 'center_hub.js', from: "[WORDS.enterAsk, '']], choice: { options: ['YES', 'NO'], cursor: 1 },", to: "[WORDS.enterAsk, '']], choice: { options: ['YES', 'NO'], cursor: 0 },", fails: 'M14c' },
   { id: 'NM20', part: 'pure', file: 'center_hub.js', from: "choice: { options: ['YES', 'NO'], cursor: 1 }, armTicks: DIALOG_ARM_TICKS });", to: "choice: { options: ['YES', 'NO'], cursor: 1 } });", fails: 'M14b' },
-  { id: 'NM21', part: 'pure', file: 'center_hub.js', from: "return value === 0 || S.phase !== 'wait' ? [] : ctx.back(); }", to: "return []; }", fails: 'M14d' },
+  { id: 'NM21', part: 'pure', file: 'center_hub.js', from: "      if (id === DLG.enter) { S.entering = false; S.enterHeld = false; return []; }", to: "      if (id === DLG.enter) { S.entering = false; S.enterHeld = false; return value === 0 ? [] : ctx.back(); }", fails: 'M14d' },
   { id: 'NM22', part: 'pure', file: 'center_hub.js', from: "      for (const id of [DLG.note, DLG.sign, DLG.nurse, DLG.talk]) ctx.dialog.close(id);\n      S.talk = null;", to: "      for (const id of [DLG.sign, DLG.nurse, DLG.talk]) ctx.dialog.close(id);\n      S.talk = null;", fails: 'M14h' },
   { id: 'NM23', part: 'pure', file: 'center_hub.js', from: "choice: null, ...(stay ? {} : { ticksLeft: NOTE_TICKS * pages.length }) }); };", to: "choice: null }); };", fails: 'M14k' },
-  { id: 'NM24', part: 'pure', file: 'center_hub.js', from: "if (S.entering && S.phase === 'wait') S.entering = !!openEnter(); return S.entering || S.phase !== 'wait'; },", to: "return true; },", fails: 'M14j' },
+  { id: 'NM24', part: 'pure', file: 'center_hub.js', from: "if (S.entering && S.phase !== 'closed') S.entering = !!openEnter(); return S.entering || S.phase === 'closed'; },", to: "return true; },", fails: 'M14j' },
   { id: 'NM25', part: 'pure', file: 'center_hub.js', from: "if (!a) return null; S.asking = null; ctx.dialog.close(DLG.asking); if (say) note(WORDS.withdrawn(a.name)); return a.name; },", to: "if (!a) return null; S.asking = null; if (say) note(WORDS.withdrawn(a.name)); return a.name; },", fails: 'M14i' },
   { id: 'NM26', part: 'pure', file: 'center_hub.js', from: "    if (me.mv) return [SILENT];\n    const f = ahead(me.x, me.y, me.d);", to: "    const f = ahead(me.x, me.y, me.d);", fails: 'M14m' },
   { id: 'NM27', part: 'pure', file: 'center_hub.js', from: "    kick(why) { if (S.phase === 'closed') return []; ctx.notify(", to: "    kick(why) { ctx.notify(", fails: 'M14n' },
@@ -1611,7 +1763,14 @@ const NODE_MUTANTS = [
   { id: 'NC23', part: 'ctl', file: 'center_ctl.js', from: "      markTold();\n    }\n", to: "    }\n", fails: 'K7f' },
   { id: 'NC24', part: 'ctl', file: 'center_ctl.js', from: "    if (!generic && asksFirst && !told()) {", to: "    if (!generic && asksFirst && !told() && !wasOn) {", fails: 'K7g' },
   { id: 'NC25', part: 'ctl', file: 'center_ctl.js', from: "    if (generic) markTold();", to: "    if (generic && false) markTold();", fails: 'K1h' },
-  { id: 'NC26', part: 'ctl', file: 'center_ctl.js', from: "    await svc.ready;\n    if (g !== gen) return;\n", to: "    await svc.ready;\n", fails: 'K7j' },
+  { id: 'NC26', part: 'ctl', file: 'center_ctl.js', from: "    await svc.ready;\n    await welcomeDecided();\n    if (g !== gen || !centerOpen()) return;\n", to: "    await svc.ready;\n    await welcomeDecided();\n", fails: 'K7j' },
+  // 2026-12-05: the tutorial area, the guides, the chat
+  { id: 'NM30', part: 'pure', file: 'center_hub.js', from: "function talkGuide(g) {", to: "function talkGuide(g) { return [SILENT];", fails: 'M15p' },
+  { id: 'NM31', part: 'pure', file: 'center_hub.js', from: "    if (!C.typing) return null;\n    for (const t of chatTabs(ctx.measure, true))", to: "    for (const t of chatTabs(ctx.measure, true))", fails: 'M3a' },
+  { id: 'NM32', part: 'pure', file: 'center_hub.js', from: "    if (!S.online) { sys(WORDS.chatOffline, 'err'); return []; }\n", to: "\n", fails: 'M15m' },
+  { id: 'NC30', part: 'ctl', file: 'center_ctl.js', from: "accept: (c) => c === 'online' || inside,", to: "accept: () => true,", fails: 'K11d' },
+  { id: 'NC31', part: 'ctl', file: 'center_ctl.js', from: "    const want = (inside && online) || safe(() => svc.isOn(), false);", to: "    const want = inside && online;", fails: 'K11d' },
+  { id: 'NC32', part: 'ctl', file: 'center_ctl.js', from: "    if (askingDisc) { askingDisc = false; safe(() => svc.withdrawDisclosure()); }", to: "", fails: 'K12a' },
   { id: 'NC40', part: 'ctl', file: 'center_ctl.js', from: "(safe(() => svc.stored(), false) ? WORDS.sharesStay : WORDS.sharesEnd)", to: "WORDS.sharesEnd", fails: 'K7h' },
   { id: 'NC41', part: 'ctl', file: 'center_ctl.js', from: "safe(() => !!env.storage && env.storage.getItem(CENTER_SEEN_KEY) === '1', false);", to: "safe(() => !env.storage || env.storage.getItem(CENTER_SEEN_KEY) === '1', false);", fails: 'K7k' },
   // ---- somebody asks: the Center's dialogs make way; one question at a time; two who ask each other
@@ -1740,10 +1899,12 @@ async function browserCases(origin, cdp, only) {
     await shot(a, 'cb1_disclosure');
     await front(a);
     await L.key(a, 'b');                                                                              // B is NO, from any page
-    await a.waitFor('location.hash !== "#center"', { timeoutMs: 10000 }).catch(() => {});
+    await a.waitFor(`${H}.apps.state().center.phase === "in"`, { timeoutMs: 15000 }).catch(() => {});
     await sleep(500);
-    const no = { hash: await a.eval('location.hash'), trail: await a.eval(`${H}.trail()`), n: await spy.eval('window.__room.length + window.__board.length'), seen: await a.eval('localStorage.getItem("arena.open.seen")'), d: await dlg(a) };
-    ok(no.hash === '#online' && no.trail.join() === 'online' && no.n === 0 && no.seen === null && !no.d, 'CB1c NO leaves the Center (back to PLAY ONLINE): nothing was published, nothing is remembered', J(no));
+    const no = { hash: await a.eval('location.hash'), trail: await a.eval(`${H}.trail()`), n: await spy.eval('window.__room.length + window.__board.length'), seen: await a.eval('localStorage.getItem("arena.open.seen")'), d: await dlg(a), st: await st(a) };
+    ok(no.hash === '#center' && no.trail.join() === 'center' && no.st.phase === 'in' && no.st.online === false && no.n === 0 && no.seen === null && !no.d, 'CB1c NO walks in OFFLINE (the tutorial area, 2026-12-05): nothing was published, nothing is remembered', J(no));
+    await shot(a, 'cb1_offline');
+    await a.eval(`${H}.goto("main")`); await sleep(300);                                       // (leaving and coming back asks again: Node K1)
     await a.eval(`${H}.goto("center")`);
     await a.waitFor(`!!${H}.view().dialog && ${H}.view().dialog.id === "presence:disclosure"`, { timeoutMs: 15000 }).catch(() => {});
     await lastPage(a); await press(a, 'up'); await press(a, 'a');
@@ -1835,7 +1996,7 @@ async function browserCases(origin, cdp, only) {
     await a.waitFor('location.hash === "#builder"', { timeoutMs: 15000 }).catch(() => {});
     const inB = { hash: await a.eval('location.hash'), trail: await a.eval(`${H}.trail()`) };
     const leftRoom = await until(async () => !(await people(b)).some((p) => p.name === 'Alice' && p.kind === 'walker'), 4000);
-    ok(inB.hash === '#builder' && inB.trail.join() === 'online,center,builder' && !!leftRoom, 'CB9a a click on the PC walks up to it and opens the Team Builder on top of the Center (the room stops showing the player meanwhile)', J(inB));
+    ok(inB.hash === '#builder' && inB.trail.join() === 'center,builder' && !!leftRoom, 'CB9a a click on the PC walks up to it and opens the Team Builder on top of the Center (the room stops showing the player meanwhile)', J(inB));
     await L.key(a, 'b');
     await a.waitFor(`location.hash === "#center" && ${inside}`, { timeoutMs: 20000 }).catch(() => {});
     const backAt = await me(a);
@@ -1844,17 +2005,17 @@ async function browserCases(origin, cdp, only) {
     // CB8: the door mat leaves
     await front(b);
     await L.clickLogical(b, canvas, room.door.x * CELL + 8, room.door.y * CELL + 8);
-    await b.waitFor('location.hash === "#online"', { timeoutMs: 15000 }).catch(() => {});
+    await b.waitFor('location.hash === "#tower"', { timeoutMs: 15000 }).catch(() => {});
     const out = { hash: await b.eval('location.hash'), on: await b.eval(`${H}.presence.isOn()`), stored: await b.eval('localStorage.getItem("arena.open")') };
     const dropped = await until(async () => !(await people(a)).some((p) => p.name === 'Bob'), 4000);
-    ok(out.hash === '#online' && out.on === false && out.stored === null && !!dropped, 'CB8a walking onto the door mat and off it leaves the Center: back to where the player came from, no longer open, and gone from the room of the others', J(out));
+    ok(out.hash === '#tower' && out.on === false && out.stored === null && !!dropped, 'CB8a walking onto the door mat and off it goes OUTSIDE, to the TOWER (2026-12-05): no longer open, and gone from the room of the others', J(out));
 
     // CB10: Open to battles switched off elsewhere walks the player out
     await c.eval('localStorage.setItem("arena.open", "1"); localStorage.removeItem("arena.open"); true');
     await a.waitFor('location.hash !== "#center"', { timeoutMs: 10000 }).catch(() => {});
     await sleep(400);
     const kicked = { hash: await a.eval('location.hash'), d: await dlg(a), inside: await a.eval(`${H}.center.state().inside`) };
-    ok(kicked.hash === '#online' && kicked.d && /OPEN TO BATTLES was switched off/.test(kicked.d.lines.join(' ')) && kicked.inside === false, 'CB10a Open to battles switched off in another tab walks the player out, with a line saying why', J(kicked));
+    ok(kicked.hash === '' && kicked.d && /OPEN TO BATTLES was switched off/.test(kicked.d.lines.join(' ')) && kicked.inside === false, 'CB10a Open to battles switched off in another tab walks the player out to the main menu (its address is the bare /pokemonarena/), with a line saying why', J(kicked));
     await shot(a, 'cb10_walked_out');
     ok(!errs(a).length && !errs(b).length && !errs(c).length, 'CB10b no page errors in the three tabs', J(errs(a).concat(errs(b), errs(c))).slice(0, 400));
   });
@@ -1946,10 +2107,10 @@ async function browserCases(origin, cdp, only) {
     ok(nurse && nurse.id === 'center:nurse' && !(await dlg(p)) && (await p.eval('location.hash')) === '#center', 'CB12e a tap on the nurse walks to the counter and talks to her; the on-screen B stays', J(nurse));
     await L.tapLogical(p, canvas, 196 + 20, 150); await sleep(250);
     const byCorner = (await st(p)).mode;
-    const exitRow = await p.eval(`(() => { const v = ${H}.view().center.menu; const i = v.rows.findIndex((r) => r.label === "EXIT"); return { x: v.x + 30, y: v.y + i * 16 + 8 }; })()`);
+    const exitRow = await p.eval(`(() => { const v = ${H}.view().center.menu; const i = v.rows.findIndex((r) => r.label === "MAIN MENU"); return { x: v.x + 30, y: v.y + i * 16 + 8 }; })()`);
     await L.tapLogical(p, canvas, exitRow.x, exitRow.y);
-    await p.waitFor('location.hash === "#online"', { timeoutMs: 8000 }).catch(() => {});
-    ok(byCorner === 'menu' && (await p.eval('location.hash')) === '#online', 'CB12f a tap on "B: MENU" opens the menu too, and EXIT leaves', J([byCorner, await p.eval('location.hash')]));
+    await p.waitFor('location.hash === ""', { timeoutMs: 8000 }).catch(() => {});
+    ok(byCorner === 'menu' && (await p.eval('location.hash')) === '', 'CB12f a tap on "B: MENU" opens the menu too, and MAIN MENU goes to the main menu', J([byCorner, await p.eval('location.hash')]));
     ok(!errs(p).length, 'CB12g no page errors on the phone', J(errs(p)).slice(0, 300));
 
     // a controller (a scripted standard gamepad): walk, the menu with START, the looks, B back
@@ -2000,10 +2161,11 @@ async function browserCases(origin, cdp, only) {
     ok(/trainer name, record, look and where you stand/.test(words.replace(/\s+/g, ' ')) && /public servers/.test(words) && last && last.choice && last.choice.options.join() === 'YES,NO' && last.choice.cursor === 1, 'CB13c it says what the Center lists (the name, the record, the look, where you stand, on public servers) and asks "Walk in?" with NO highlighted', words);
     await shot(a, 'cb13_walk_in');
     await L.key(a, 'b');                                                                              // B is NO
-    await a.waitFor('location.hash !== "#center"', { timeoutMs: 10000 }).catch(() => {});
+    await a.waitFor(`${H}.apps.state().center.phase === "in"`, { timeoutMs: 15000 }).catch(() => {});
     await sleep(500);
-    const no = { hash: await a.eval('location.hash'), n: await said(), told: await a.eval('localStorage.getItem("arena.center.seen")'), on: await a.eval(`${H}.presence.isOn()`), d: await dlg(a) };
-    ok(no.hash === '#online' && no.n === 0 && no.told === null && no.on === false && !no.d, 'CB13d NO (the B key) leaves the Center: nothing was published, nothing is remembered', J(no));
+    const no = { hash: await a.eval('location.hash'), n: await said(), told: await a.eval('localStorage.getItem("arena.center.seen")'), on: await a.eval(`${H}.presence.isOn()`), d: await dlg(a), online: (await st(a)).online };
+    ok(no.hash === '#center' && no.online === false && no.n === 0 && no.told === null && no.on === false && !no.d, 'CB13d NO (the B key) walks in OFFLINE (2026-12-05): nothing was published, nothing is remembered', J(no));
+    await a.eval(`${H}.goto("main")`); await sleep(300);                                       // (leaving and coming back asks again: Node K7)
     await a.eval(`${H}.goto("center")`);
     await a.waitFor(`!!${H}.view().dialog && ${H}.view().dialog.id === "center:enter" && ${H}.view().dialog.armed`, { timeoutMs: 15000 }).catch(() => {});
     await lastPage(a); await press(a, 'up');
@@ -2065,6 +2227,31 @@ async function browserCases(origin, cdp, only) {
     await b.waitFor(`!!${H}.view().dialog && ${H}.view().dialog.id === "center:note"`, { timeoutMs: 15000 }).catch(() => {});
     ok(/said not now/.test(((await dlg(b)) || { lines: [] }).lines.join(' ')) && (await a.eval('location.pathname')) === '/pokemonarena/' && (await b.eval('location.pathname')) === '/pokemonarena/', 'CB14d ... and their NO is told to the one who asked; both stay in the Center', J(await dlg(b)));
     ok(!errs(a).length && !errs(b).length, 'CB14e no page errors', J(errs(a).concat(errs(b))).slice(0, 400));
+  });
+
+  /* ---- CB15: THE CHAT on real keys (2026-12-05) ---- */
+  if (want('CB15')) await withBrowser({ port: cdp + 5, width: 1000, height: 900, lock: false, args: NO_THROTTLE }, async (a) => {
+    await a.navigate(HUB('Alice', lk(6)));
+    await walkIn(a).catch(() => {});
+    const b = await a.openTab({ width: 1000, height: 900 });
+    await b.navigate(HUB('Bob', lk(7)));
+    await walkIn(b).catch(() => {});
+    await a.waitFor(`${H}.center.state().chatOpen && ${H}.apps.state().center.online`, { timeoutMs: 20000 }).catch(() => {});
+    await b.waitFor(`${H}.center.state().chatOpen`, { timeoutMs: 20000 }).catch(() => {});
+    await front(a);
+    await L.key(a, 'a');                                                                              // ENTER: in the room it opens the chat line (WoW's key)
+    const open = await st(a);
+    const vk = (c) => (c === ' ' ? [' ', 'Space', 32] : [c, 'Key' + c.toUpperCase(), c.toUpperCase().charCodeAt(0)]);
+    for (const c of 'hi bob nm') { const [k, code, v] = vk(c); await a.press(k, code, v, 20); }
+    const typed = (await st(a)).chat.typing;
+    await shot(a, 'cb15_typing');
+    await L.key(a, 'a');                                                                              // ENTER says it
+    const heard = await until(() => b.eval(`(${H}.view().center.chat || { lines: [] }).lines.some((l) => l.text === "hi bob nm" && l.name === "Alice" && l.c === "room")`), 10000);
+    const after = await st(a);
+    ok(open.chat && open.chat.typing === '' && typed === 'hi bob nm' && !!heard && after.chat.typing === null && after.x === open.x && after.y === open.y,
+      'CB15a ENTER in the room opens the chat line; the real keyboard types into it (B, M and N are letters there, not buttons); ENTER says it, and the other tab hears it', J([open.chat, typed, heard, after.chat]));
+    await front(b); await shot(b, 'cb15_heard');
+    ok(!errs(a).length && !errs(b).length, 'CB15b no page errors', J(errs(a).concat(errs(b))).slice(0, 400));
   });
 }
 
