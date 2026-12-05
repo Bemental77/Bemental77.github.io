@@ -47,7 +47,7 @@ The owner's words: *"a pokemon tower to try and beat trainers - as you beat trai
 | Everything is a **function of the run seed**: trainers, offers, rarity rolls and the Gambler's coin. | The same seed gives the same Tower, so a reload cannot re-roll an offer or a trainer, a run can be stored as seed + picks, and the stored form is re-derived and checked on load (`F16`, `F20`). No `Math.random`, no clock. |
 | **Four rarities - green, blue, purple, gold - are one stacking rule**, not four separate item classes. | One sentence the player can learn: *taking a family you already hold adds the points of the ball you took (green 1, blue 2, purple 4, gold 8), up to 16; a family's colour is the highest threshold its power has reached.* So two greens make a blue, two blues a purple, two purples a gold, and a gold stacks past gold. |
 | The player **chooses** after each floor (3 balls, 5 after a boss, skipping allowed). | The owner asked for choice. A skip is a real option (some achievements are about restraint) and is configurable (`cfg.offer.allowSkip`). |
-| **Never offer a dead ball.** With the ROM pack known, a buff that would change nothing for this team is not offered (a Bug-type lesson for a team with no Bug, 31 IVs for a team that already has them). | A ball that does nothing is a wasted choice. Tested both ways (`E11`: with the filter no dead ball appears; without it they do). |
+| **Never offer a dead ball.** With the ROM pack known, a buff that would change nothing for this team is not offered (a Bug-type lesson for a team with no Bug, 31 IVs for a team that already has them), **nor one that would change nothing for the opponent or the run** (since 2026-12-05: Defang green to blue takes one move either way, Wider Choice green to blue shows one ball either way, Mundane Foes changes no trainer until purple). | A ball that does nothing is a wasted choice. Tested both ways (`E11` for the team; `U2` for the opponent and the run, measured on the real fights still to come: with the filter no dead ball appears; without it they do). |
 | **Every floor starts at full health.** HP, PP and status do not carry between floors. | The engine's records carry no HP (`engine.js:108-123`), so attrition would need an engine hook (section 14). The pressure comes from build strength against a trainer that scales, and from a floor's retries running out. |
 | **A LOSS NO LONGER ENDS THE CLIMB AT ONCE: EVERY FLOOR HAS THREE RETRIES** (decided 2026-11-17). After a lost floor the run stays on that floor, with everything it holds, and the player may retry it up to `cfg.retriesPerFloor` (3) times on that floor: four tries of a floor in all. The count of retries used on a floor starts again at 0 on every new floor. | The owner's words: *"need to be able to save progress in the tower too, and retry and have counted # of retries"*; asked whether retries should be capped ("say three per floor, or a fixed number per climb"), the answer was *"three"*. It is read as three per floor. **Both caps are config values** (`tower_config.js`): `retriesPerFloor: 3, retriesPerRun: null` (no cap on the whole climb) is the rule in force; the other reading, three for the whole climb, is `retriesPerFloor: null, retriesPerRun: 3`, and every rule, screen text and test follows it (`R11`, `R12`, `S13`-`S16`); `retriesPerFloor: 0` is exactly the rule before, a loss ends the run, and every check that was written for that rule still runs under it with its expectations unchanged (groups F, K, L, Q; `R10`). A cap that is not a whole number from 0 or `null` reads as 0, never as "no limit" (`R14`), and with no cap at all one run still counts at most 300 retries (`R13`). |
 | **A run ends** when it is WON (floor 30 cleared), GIVEN UP (NEW RUN over it, DROP THIS RUN), or LOST with no retry left on the floor and no Extra Life to spend. Nothing else ends it. | A lost try, a fight that was left, a closed tab: each leaves the run on its floor (`R1`, `R3`, `S4`-`S10`). The loss that does end it ends it exactly as a loss always did (phase `over`, folded into the record once). |
@@ -142,7 +142,7 @@ Nothing here is random in the language sense: the same `(seed, format, floor, bu
 
 **Power points.** `green = 1, blue = 2, purple = 4, gold = 8`. Taking a ball adds its points to that family's power, up to the family's cap (16 = two golds; the five gold-only build-definers cap at 8; Scouting Report caps at 1). A family's **colour** is the highest threshold its power has reached: `>= 1` green, `>= 2` blue, `>= 4` purple, `>= 8` gold. Tested against the real `takeBuff`: `1 + green = 2`, `2 + blue = 4`, `4 + purple = 8`, `8 + gold = 16`, `16 + gold = 16` (`E12`).
 
-**Magnitude.** Every amount that scales is written as four anchors `[green, blue, purple, gold]`, reached exactly at power 1, 2, 4 and 8, with a fifth anchor at the cap of `gold x 1.25` (`capBonusPm = 1250`). Between anchors the amount is interpolated linearly:
+**Magnitude.** Every amount that scales is written as four anchors `[green, blue, purple, gold]`, reached exactly at power 1, 2, 4 and 8, with a fifth anchor at the cap of `gold x 1.25` (`capBonusPm = 1250`); for an amount whose anchors FALL (Stunted Growth's IV cap `[20, 15, 10, 5]`: lower is stronger) the cap anchor is gold moved the same distance further down (5 -> 4), so a second gold never weakens a buff (before 2026-12-05 it went 5 -> 6: `U3`). Between anchors the amount is interpolated linearly:
 
 ```
 amount(p) = v[i] + roundDiv((v[i+1] - v[i]) * (p - a[i]), a[i+1] - a[i])        a = [1, 2, 4, 8, 16]
@@ -265,19 +265,19 @@ The 70 general families, in the order they appear in the code. *Offered as* is t
 | Boss Bounty | meta | blue - gold | 16 | economy | boss offers show +1 ball(s)  ->  boss offers show +2 ball(s) |
 | Extra Life | meta | purple - gold | 16 | economy, recovery | 1 extra life: a lost floor spends it instead of a retry  ->  2 extra lives: a lost floor spends one instead of a retry |
 | Scouting Report | meta | green only | 1 | economy | the next trainer is revealed |
-| Glass Cannon (curse) | risk | green - gold | 16 | risk, offense | team EVs: best attacking stat +60; team: HP EVs set to 0; team: Defense EVs set to 0; team: Sp. Def EVs set to 0  ->  team EVs: best attacking stat +220; team: HP EVs set to 0; team: Defense EVs set to 0; team: Sp. Def EVs set to 0 |
-| Tank Mode (curse) | risk | green - gold | 16 | risk, bulk | team EVs: HP +60, Defense +60, Sp. Def +60; team: Attack EVs set to 0; team: Sp. Atk EVs set to 0  ->  team EVs: HP +255, Defense +255, Sp. Def +255; team: Attack EVs set to 0; team: Sp. Atk EVs set to 0 |
+| Glass Cannon (curse) | risk | green - gold | 16 | risk, offense | team EVs: best attacking stat +60; team: HP, Defense and Sp. Def EVs set to 0  ->  team EVs: best attacking stat +220; team: HP, Defense and Sp. Def EVs set to 0 |
+| Tank Mode (curse) | risk | green - gold | 16 | risk, bulk | team EVs: HP +60, Defense +60, Sp. Def +60; team: Attack and Sp. Atk EVs set to 0  ->  team EVs: HP +255, Defense +255, Sp. Def +255; team: Attack and Sp. Atk EVs set to 0 |
 | Devil's Bargain (curse) | risk | blue - gold | 16 | risk, offense | team EVs: best attacking stat +100; Opponent EVs: every stat +36  ->  team EVs: best attacking stat +240; Opponent EVs: every stat +56 |
 | High Stakes (curse) | risk | green - gold | 16 | risk, speed | team: held items removed; team EVs: best attacking stat +60, Speed +40  ->  team: held items removed; team EVs: best attacking stat +220, Speed +160 |
 | Gambler (curse) | risk | green - gold | 16 | risk | A coin each floor: heads, team EVs: best attacking stat +80; tails, Opponent EVs: best attacking stat +60  ->  A coin each floor: heads, team EVs: best attacking stat +255; tails, Opponent EVs: best attacking stat +130 |
 | Double or Nothing (curse) | risk | blue - gold | 16 | risk, evs | team: every EV x1.50; Trainers bring 1 more Pokemon  ->  team: every EV x2.00; Trainers bring 1 more Pokemon |
-| Berserker (curse) | risk | green - gold | 16 | risk, offense, speed | team EVs: best attacking stat +50, Speed +50; team: Defense EVs set to 0; team: Sp. Def EVs set to 0  ->  team EVs: best attacking stat +200, Speed +200; team: Defense EVs set to 0; team: Sp. Def EVs set to 0 |
+| Berserker (curse) | risk | green - gold | 16 | risk, offense, speed | team EVs: best attacking stat +50, Speed +50; team: Defense and Sp. Def EVs set to 0  ->  team EVs: best attacking stat +200, Speed +200; team: Defense and Sp. Def EVs set to 0 |
 | Policy Gamble (curse) | risk | blue - gold | 16 | risk, items | team: hold Weakness Policy; team EVs: best attacking stat +40  ->  team: hold Weakness Policy; team EVs: best attacking stat +140 |
 | Apex Predator | training | gold only | 8 | offense, items, genes, nature | team: best attacking stat EVs set to 255; team: IVs set to 31; team: hold Life Orb; team: an attacking nature |
-| Fortress | training | gold only | 8 | bulk, items, recovery | team: HP EVs set to 255; team: Defense EVs set to 255; team: Sp. Def EVs set to 255; team: hold Leftovers |
-| Titan Training | training | gold only | 8 | offense, bulk, speed, evs | team: HP EVs set to 255; team: Attack EVs set to 255; team: Defense EVs set to 255; team: Sp. Atk EVs set to 255; team: Sp. Def EVs set to 255; team: Speed EVs set to 255 |
+| Fortress | training | gold only | 8 | bulk, items, recovery | team: HP, Defense and Sp. Def EVs set to 255; team: hold Leftovers |
+| Titan Training | training | gold only | 8 | offense, bulk, speed, evs | team: HP, Attack, Defense, Sp. Atk, Sp. Def and Speed EVs set to 255 |
 | Overwhelming Force | foe | gold only | 8 | foe, economy | Trainers bring 2 fewer Pokemon; Trainer EVs cut by 40% |
-| Grandmaster Tutor | move | gold only | 8 | tutor, offense, priority | team: learn a coverage attack if they can; team: learn a strong same-type attack if they can; team: learn a priority attack if they can |
+| Grandmaster Tutor | move | gold only | 8 | tutor, offense, priority | team: learn a coverage attack, a strong same-type attack and a priority attack if they can |
 <!-- END gen:families -->
 
 **Type-themed families (54 = 3 mechanics x 18 types).** For every type there is a *Training* family (EVs for members of that type), a *Gear* family (the matching type-boosting item) and a *Lessons* family (a move of that type). They only ever affect Pokemon that have the type, and they are what the per-type synergies are built on. Fire is shown; the other seventeen types are the same with another type:
@@ -286,8 +286,8 @@ The 70 general families, in the order they appear in the code. *Offered as* is t
 | Family (Fire shown; 18 types) | Offered as | Effect (green -> gold) |
 | --- | --- | --- |
 | Fire Training | green - gold | Fire members EVs: best attacking stat +24  ->  Fire members EVs: best attacking stat +100, HP +40 |
-| Fire Gear | green - gold | Fire members: hold a matching type item  ->  Fire members: hold a matching type item; Fire members EVs: Speed +56 |
-| Fire Lessons | green - gold | Fire members: learn a move of its type if they can  ->  Fire members: learn a move of its type if they can; PP Ups 3 on every move |
+| Fire Gear | green - gold | Fire members: hold the Fire-type item  ->  Fire members: hold the Fire-type item; Fire members EVs: Speed +56 |
+| Fire Lessons | green - gold | Fire members: learn a move of its type if they can  ->  Fire members: learn a move of its type if they can; Fire members: PP Ups 3 on every move |
 <!-- END gen:typefamilies -->
 
 **Curses (8)** buy a bigger effect with a real cost (Glass Cannon zeroes your bulk, Devil's Bargain strengthens the trainer, Double or Nothing adds a trainer Pokemon, High Stakes strips your items, Gambler flips a coin each floor that helps either you or the trainer - never both, never neither: `C19`). Three curses in one run is an achievement.
@@ -303,19 +303,19 @@ A synergy has a visible name and a one-line description wherever it is shown. A 
 <!-- BEGIN gen:tagsets -->
 | Synergy (level 1 / level 2) | Needs | Effect |
 | --- | --- | --- |
-| Tempo / Blitz | any 3 / 5 "speed" families | Speed EVs +40 on every Pokemon  //  Speed EVs +80 and Attack EVs +30 |
+| Tempo / Blitz | any 3 / 5 "speed" families | Speed EVs +40 on every Pokemon  //  Speed EVs +80 and best attacking stat EVs +30 |
 | Bastion / Citadel | any 3 / 5 "bulk" families | HP EVs +40 on every Pokemon  //  HP, Defense and Special Defense EVs +60 |
 | Onslaught / Annihilation | any 3 / 5 "offense" families | Best attacking stat EVs +40  //  Best attacking stat EVs +90 |
 | Full Kit / Walking Armoury | any 3 / 5 "items" families | HP EVs +30  //  HP EVs +50 and PP Ups on every move |
 | Scholar / Professor | any 3 / 5 "tutor" families | PP Ups +2 on every move  //  PP Ups +3 and best attacking stat EVs +50 |
 | Second Wind / Lifeline | any 3 / 5 "recovery" families | HP EVs +40  //  HP EVs +80 and Special Defense EVs +40 |
 | Keen Edge / Executioner | any 2 / 3 "crit" families | Best attacking stat EVs +30  //  Best attacking stat EVs +70 and Speed +30 |
-| Intimidator / Dominator | any 3 / 5 "foe" families | Every trainer: EVs cut by 10%  //  Every trainer brings one Pokemon fewer |
-| Windfall / Jackpot | any 3 / 5 "economy" families | Every offer shows one more ball  //  Boss offers show one more ball and Fortune is stronger |
+| Intimidator / Dominator | any 3 / 5 "foe" families | Every trainer: EVs cut by 10%  //  Every trainer brings one Pokemon fewer and their EVs are cut by 10% |
+| Windfall / Jackpot | any 3 / 5 "economy" families | Every offer shows one more ball  //  Every offer shows one more ball (a boss offer two more) and Fortune is stronger |
 | Daredevil / Death Wish | any 2 / 3 "risk" families | Best attacking stat EVs +40  //  Best attacking stat EVs +100 and Speed +60 |
 | Study Hall / Honours Class | any 2 / 3 "genes" families | IVs raised to at least 20  //  IVs raised to 31 |
 | Overtrained / Peak Condition | any 4 / 6 "evs" families | EVs +15 in every stat  //  EVs +30 in every stat |
-| <Type> Affinity / <Type> Mastery (18 types) | 2 / 3 families of that type (e.g. fire: 2 / 3) | <Type> Pokemon: best attacking stat EVs +30 and Speed +20  //  <Type> Pokemon: best attacking stat EVs +70, HP +40 and a favourable nature |
+| <Type> Affinity / <Type> Mastery (18 types) | 2 / 3 families of that type (e.g. fire: 2 / 3) | <Type> Pokemon: best attacking stat EVs +30 and Speed +20  //  <Type> Pokemon: best attacking stat EVs +70, HP +40, Speed +20 and a favourable nature |
 <!-- END gen:tagsets -->
 
 **Named combos** - hold exactly these families:
@@ -323,7 +323,7 @@ A synergy has a visible name and a one-line description wherever it is shown. A 
 <!-- BEGIN gen:combos -->
 | Combo | Families needed (all of them) | Effect |
 | --- | --- | --- |
-| Hit and Run | Speed Training + Priority Lessons | Speed EVs +40 and Attack EVs +30 |
+| Hit and Run | Speed Training + Priority Lessons | Speed EVs +40 and best attacking stat EVs +30 |
 | Iron Fortress | Iron Wall + Mind Shield | HP EVs +60 |
 | Glass and Steel | Glass Cannon + Life Orb Squad | Best attacking stat EVs +60 |
 | Cornered Rat | Sash Brigade + Protect Lessons | Speed EVs +50 and HP +30 |
@@ -344,12 +344,12 @@ A synergy has a visible name and a one-line description wherever it is shown. A 
 <!-- BEGIN gen:mults -->
 | Multiplier | Switches on with | Effect |
 | --- | --- | --- |
-| Adrenaline | 2 "speed" families | Offense families are 25% stronger |
-| Bulwark | 2 "bulk" families | Recovery families are 30% stronger |
-| Precision | 2 "crit" families | Setup families are 25% stronger |
-| Quartermaster | 3 "items" families | Tutor families are 20% stronger |
-| Overconfidence | 2 "risk" families | Offense families are 30% stronger |
-| Methodical | 3 "evs" families | Genetic families are 25% stronger |
+| Adrenaline | 2 "speed" families | Offense families give 25% more EVs |
+| Bulwark | 2 "bulk" families | Recovery families give 30% more EVs |
+| Precision | 2 "crit" families | Setup families give 25% more EVs |
+| Quartermaster | 3 "items" families | Tutor families give 20% more EVs |
+| Overconfidence | 2 "risk" families | Offense families give 30% more EVs |
+| Methodical | 3 "evs" families | Genetic families give 25% more EVs |
 <!-- END gen:mults -->
 
 Reachability is proved, not assumed: for **every one of the 80 synergy levels** a bot using only the real `offerFor` / `takeBuff` reaches it in a legal run (`I1`; the hardest needed 24 seeds and no more than 6 picks), and every family shows up in real offers for real teams (`I2`).
@@ -551,7 +551,7 @@ The profile is at schema 4 (`profile.js:60`, `SCHEMA_VERSION = 4`) with a fixed 
 ## 12. Hub screens (Phase 2: built, except the codex and the grade filter)
 
 1. **Tower home:** the current run (Continue / Give up), Start a run (pick a saved legal team and a format), the record (best floor per format, runs, wins).
-2. **Floor screen:** the floor and the trainer (name, team size, CPU level; the team itself only with Scouting Report), what you hold, a *Fight* button.
+2. **Floor screen:** the floor and the trainer (name, team size, CPU level; the team itself only with Scouting Report), what you hold, a *Fight* button. *Built 2026-12-05 for Scouting Report:* while it is held the home has a **SCOUTING REPORT** row under FIGHT; A opens a window with the next trainer's Pokemon (its species only, as ROM party icons over their names; moves and EVs are not shown), A or B closes it (section 18).
 3. **Offer screen** (section 10).
 4. **Held buffs / synergies list:** every family you hold with its colour and effect, the active synergies, and the ones within reach.
 5. **Run result:** floors cleared, what you built, the achievements this run earned, *New run*.
@@ -627,7 +627,7 @@ What this does and does not say. Under the old rule a team with no buffs died ar
 2. **Leaving a Tower battle mid-fight** (closing the tab): **built as recommended; WHAT A LEFT FIGHT COSTS WAS SUPERSEDED 2026-11-17** by the same words of the owner. Wherever the text below says "counts as a loss", read "is a lost try": it spends an Extra Life if one is held, else costs one retry of the floor, and ends the run only when none is left. And the pause menu's LEAVE TOWER before the first choice now costs nothing on any floor (below it is described as dropping a run that had cleared no floor and as a lost floor on a later one: that is how it was). And where it says that a reload or a typed address after the engine's end shows "the result is already counted": that is what a WON floor or an ended run shows; after a lost try that did not end the run it opens the next try of the floor (and writes nothing either way). What a left fight is, and that it can be neither dodged nor suffered unfairly, is unchanged. (The review of 2026-11-17 found one way it WAS suffered unfairly once retries existed: the browser's Back in the middle of a retry landed on the lost try's battle page, which counted the fight as left. Section 9, "The page behind a retry", says what was done: Back now counts nothing, there as everywhere.) The fight BEGINS at the player's first choice (`ctl.onLocalChoice`); from then on leaving it counts as a loss (an Extra Life is spent if held). A reload resumes the same fight (`battle_resume.js` carries a `tag` = `tower:<seed>:<floor>:<livesUsed>:<hash of what is held>` that must match, so a record from another run or another set of buffs is refused); a reload that finds the fight marked and NOTHING to resume it from (the saved choices are gone, or no longer replay) counts it as left, a loss, never a free restart at the preview. Arriving at a begun fight any other way (a typed address, a link) is a loss. Looking at a floor and closing the page before the first choice costs nothing. The pause menu's LEAVE TOWER before the first choice drops a run that has cleared no floor (counted as nothing) and, on a run that has cleared floors, counts as a lost floor (an Extra Life is spent if held); section 11. **The Tower hears the match the moment the engine ends it** (`watchEngine`, on `ctl.onEnd`), not when the result screen comes up, so closing or reloading the page during the end-of-battle text can neither dodge a loss nor turn a won fight into one; a reload or a typed address after that shows "the result is already counted" and writes nothing. What remains: the few milliseconds of the write itself (an IndexedDB transaction already started when the page is killed); a fight that was won at engine level and lost to a kill inside that window counts as left.
 3. **30 floors, bosses at 10 / 20 / 30, formats 3v3 and 6v6?** Recommended: keep; every one is a config value.
 4. **Achievements are cosmetic only** (a badge and a stamp on the profile), nothing that touches regular play. Recommended: yes.
-5. **Scouting Report** needs a trainer-preview line on the floor screen. Recommended: show the trainer's species only, not moves or EVs.
+5. **Scouting Report** needs a trainer-preview line on the floor screen. Recommended: show the trainer's species only, not moves or EVs. **Built as recommended 2026-12-05** (it had been a no-op: the buff set `reveal` and nothing read it; section 18).
 6. **A daily shared seed** (everyone climbs the same Tower) - free to add later because a run is `seed + picks`. Recommended: after the first version is played.
 
 ## 17. Phase 2: how it is wired
@@ -661,3 +661,29 @@ What this does and does not say. Under the old rule a team with no buffs died ar
 - *Addresses.* An address with `p`, `run`, `floor`, `try` or `life` and no `tower=1` is a regular address and they are ignored, as the build before the Tower ignored every parameter it did not know; with `tower=1` every hostile value is still refused. `battle_boot.js` and `boot.js` spell out no hub or Tower address: they use `HUB_PAGE_URL`, `TOWER_HUB_URL`, `launchFloorBattle` and `returnToTower` from `tower_launch.js` (test `M7` scans both pages).
 - *The second review's residual items* (eight; each has a test that fails without it and a named mutant). A reloaded duplicate tab no longer takes over the first tab's fight (the tab-local resume record carries the attempt). Attempt numbers compare as unsigned 32-bit numbers. LEAVE TOWER before any choice dropped a run that cleared nothing (since 2026-11-17 it changes nothing at all: section 11). A refused pick's note clears on the next cursor move or when the question opens, and never hides an open question. The buff question pins the offer it was opened on. A reload or a back / forward arrival adds nothing to the history. One START at a time on the whole page. A huge reject no longer pushes the record's own unknown values out of the bag.
 - *Not changed, deliberately.* The first load after the deploy writes the pre-migration document into the five-revision undo ring (as the v3 -> v4 migration did) and sets `updatedAt` to the migration time. A 2,000-Pokemon box made a Tower step cost about 350 ms in the review (the result screen waits at most 1.5 s for the write; a slower phone could cross it, as `recordMatch` already can). A browser holding an old `store.js` next to the new `profile.js` for one cache lifetime restores a revision without the Tower record (the opposite mix is safe). The names this round added across modules (`createStartGuard` and `historySeedPlan` in `tower_hub.js`, `fitRejected` in `tower_record.js`) are imported by `boot.js` and `profile.js` like the ones before them: a page that gets the new importer next to a cached older copy of the module it imports fails to link until the cache revalidates (I did not make that mix safe, and did not measure how long a visitor can be in it).
+
+## 18. Sets, and the buff audit (2026-12-05)
+
+The owner: *"I have seen issues with the buffs when playing the tower - there should be like pokemon sets to choose from as well as random as an option. Coded like teams - like gym masters, or famos teams of pokemon"*.
+
+**Sets.** NEW RUN's TEAM row keeps its arrows (a random team, then the saved standard-rules teams, and the set last chosen from the list on this visit); **A on it opens the TEAM list**, a window of four rows a page (up / down a row, left / right a page, A chooses, B closes): RANDOM, the saved teams, then the sets. Each row is who it is over what it is (a class, a game, YOUR TEAM, SIX AT RANDOM) and the team's Pokemon as ROM party icons; the message box says what the team is. A set is an ordinary team (profile-style mons: `teamcode.js` encodes it like any team card) and a run started with one keeps it as its team snapshot, with its id in `run.team.set` (`SET_ID_RE`; absent for a random or saved team and in every run made before sets: an old build's deep parser does not look at the team's keys, so it reads such a run).
+
+- *From the ROM* (`tower_sets.js GYM_SETS`: trainer-table indexes only, nothing ROM-derived is committed): the eight Johto leaders, the eight Kanto leaders, the Elite Four and the two champions, each the party the ROM gives that trainer: species, levels, moves, items, natures, abilities, EVs, IVs, read when the hub's data is made. The class is checked to be Leader / Elite Four / Champion; a ROM whose class table is not this one gives no gym sets. What the Arena cannot run is LEFT OUT and the message says what and how many (*"Left out: <the Pokemon's name>, 1 item."*): a species the engine cannot play, a second Pokemon of one Pokedex number, a move that is not legal or not supported, an item the engine does not know. A Pokemon the party gives no moves has the last four it learns by level up at its level (*"Level-up moves: 2."*). A species of both genders is shown male and friendship is 70: the party does not say, and the message claims only the Pokemon, moves and items.
+- *Famous* (`FAMOUS_SETS`, written by name, resolved to this ROM's ids): Red on Mt. Silver (Gold/Silver), Cynthia (Diamond/Pearl), Giovanni's gym (Red/Blue), Bruno, Karen (Gold/Silver Elite Four), Drake (Ruby/Sapphire Elite Four). The species and their order are that game's (written from knowledge of the games; not checked against a source when they were written); the moves, items, natures, abilities and EVs are the Arena's, and the message says so (*"Moves and items: the Arena's."*). Teams with a species the Arena cannot play on this ROM were not written (three such were tried and dropped).
+- Tests: `V` of `tools/pokemonarena_tower_test.mjs` (every set legal, encodes and decodes as a team card, nothing of a famous team left out, the left-out counts true, a run records its set and keeps it through a parse and a stored record, an old run parses), and the TEAM list checks of `tools/pokemonarena_tower_hub_test.mjs`.
+
+**The buff audit.** Each item: what it was, the test that failed before the fix.
+
+| What was wrong | Fixed | Test |
+| --- | --- | --- |
+| Scouting Report did nothing: `reveal` was set and nothing read it | the summary carries the next trainer's species; the SCOUTING REPORT window shows them | `U1`, hub test |
+| Families that act on the opponent or the run were always counted useful, so dead balls were offered (34 of 88 in held states) | the filter compares the fights still to come, floor by floor, and the run's effects | `U2` |
+| A cap anchor ran the wrong way for a falling amount (Stunted Growth 5 -> 6 at the cap) | the cap anchor moves the way the anchors move | `U3` |
+| The offer's info box cut every text past two lines with "..." (Titan Training lost five of its six stats) | four rows, a smaller font when needed, the text never cut | hub test |
+| Blitz and Hit and Run said "Attack EVs" for the best attacking stat; Dominator did not say it cuts EVs too | the words say what the records get | `U5` |
+| Jackpot dropped Windfall's extra ball on every offer; Mastery dropped Affinity's Speed +20 | a higher level keeps what the lower gave | `U6` |
+| Type Gear gave the item of the Pokemon's FIRST type (Fire Gear on Volcarona: Silver Powder) | the item of the family's type | `U7` |
+| PP Ups missed a move a tutor taught later | PP Ups are given after every other change | `U8` |
+| PP words did not say who gets them ("PP Ups 1 on every move" for Fire Lessons) | "Fire members: PP Ups 1 on every move" | `U9` |
+| Multipliers also strengthened Devil's Bargain's curse (the opponent's EVs); "N% stronger" was said of families they do not touch | a multiplier scales the player's EV gains only; the words say "give N% more EVs" | `U10` |
+| Texts showed EV changes above 255 ("+319"), which no record can hold | shown as at most 255 | `U11` |

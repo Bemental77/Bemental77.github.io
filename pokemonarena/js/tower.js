@@ -15,7 +15,7 @@ import { randomTeam, FORMATS } from './matchctl.js';
 import { validateTeam } from './rules.js';
 import { CONFIG, TIERS } from './tower_config.js';
 import { emptyTower, TOWER_VERSION, TOWER_LIMITS, checkTowerShape, RUN_KEYS, RUN_KEYS_OPTIONAL, sanitiseStamp, retriesOf, floorRetriesOf, tryNumber, fewestRetriesOf } from './tower_record.js';
-import { FAMILIES, FAMILY_BY_ID, SYNERGIES, capOf, applyTeam, applyFoe, foeMods, runEffects, synergyState, describeOps, tierOfPower, mulPm } from './tower_buffs.js';
+import { FAMILIES, FAMILY_BY_ID, SYNERGIES, capOf, applyTeam, applyFoe, foeMods, foeSig, runEffects, synergyState, describeOps, tierOfPower, mulPm } from './tower_buffs.js';
 
 export const RUN_VERSION = 1;
 export { emptyTower, TOWER_VERSION, retriesOf, floorRetriesOf, tryNumber, fewestRetriesOf };               // the stored record's layout lives in tower_record.js (light: profile.js imports it); re-exported so the Tower's callers need one import
@@ -57,7 +57,7 @@ export function floorTrainer(pack, { seed, format, floor }, cfg = CONFIG, mods =
   const band = spec.cpu;
   const name = spec.boss ? (BOSSES[floor] || 'Tower Boss ' + floor) : TITLES[band][rng(TITLES[band].length)] + ' ' + FIRST[rng(FIRST.length)];
   const size = clamp(spec.size + m.sizeAdd, cfg.minFoe[format], 6);
-  const team = randomTeam(pack, mix(seed, floor, 0x7ea3), 6, cfg.ruleset);
+  const team = floorTeam(pack, mix(seed, floor, 0x7ea3), cfg.ruleset);
   const pm = clamp(Math.floor(spec.evPm * (1000 - m.cutPm) / 1000), 0, 1000);
   const bonus = spec.boss ? Math.floor(spec.evBonus * (1000 - m.reliefPm) / 1000) : spec.evBonus;
   const ivCap = Math.min(spec.ivCap, m.ivCap);
@@ -68,14 +68,25 @@ export function floorTrainer(pack, { seed, format, floor }, cfg = CONFIG, mods =
     if (m.noItems || spec.itemMode === 'none' || (spec.itemMode === 'half' && (i + rng(2)) % 2 === 1)) c.item = 0;
     return c;
   });
-  return { floor, name, boss: spec.boss, cpu: { level: spec.cpu, seed: mix(seed, floor, 0xc0de) }, spec: { ...spec, size, evPm: pm, evBonus: bonus, ivCap }, recs, meta: team.meta.slice(0, size) };
+  return { floor, name, boss: spec.boss, cpu: { level: spec.cpu, seed: mix(seed, floor, 0xc0de) }, spec: { ...spec, size, evPm: pm, evBonus: bonus, ivCap }, recs, meta: clone(team.meta.slice(0, size)) };
+}
+/** randomTeam(pack, seed, 6, ruleset), remembered per pack (the last 256): a floor's team is a pure function of its seed, and the dead-ball filter asks for every remaining floor's. Never handed out to be changed. */
+const teamMemo = new WeakMap();
+function floorTeam(pack, seed, ruleset) {
+  let m = teamMemo.get(pack); if (!m) { m = new Map(); teamMemo.set(pack, m); }
+  const key = seed + ':' + ruleset; let t = m.get(key);
+  if (!t) { t = randomTeam(pack, seed, 6, ruleset); m.set(key, t); if (m.size > 256) m.delete(m.keys().next().value); }
+  return t;
 }
 
 /* ---------------------------------------------------------------------------------------------- the run */
 
 const baseRun = (o) => ({ v: RUN_VERSION, seed: o.seed >>> 0, format: o.format, ruleset: o.ruleset, floor: 1, phase: 'battle', team: o.team, types: o.types, held: [], offer: null, history: [], skips: 0, livesUsed: 0, folded: false, fighting: false, earned: [], attempt: 0 });
 
-/** Start a run on floor 1. team = { name, recs, meta } is a SNAPSHOT of a legal saved team. Throws RangeError for a team that cannot play the format. */
+/** What a run's `team.set` looks like: the id of the Tower set it started with (tower_sets.js), absent for a random team, a saved team, and every run made before sets existed. */
+export const SET_ID_RE = /^[a-z0-9-]{1,24}$/;
+
+/** Start a run on floor 1. team = { name, recs, meta, set? } is a SNAPSHOT of a legal team (a saved one, a random one, or a Tower set: `set` is its id, kept with the run). Throws RangeError for a team that cannot play the format. */
 export function newRun({ pack, seed, format, team, cfg = CONFIG }) {
   if (!cfg.formats.includes(format)) throw new RangeError('format must be one of ' + cfg.formats.join(', '));
   if (!team || !Array.isArray(team.recs) || team.recs.length < 1 || team.recs.length > 6) throw new RangeError('a team of 1..6 Pokemon is needed');
@@ -85,7 +96,8 @@ export function newRun({ pack, seed, format, team, cfg = CONFIG }) {
   const recs = clone(team.recs).map((r) => ({ ...r, moves: r.moves.map((m) => (typeof m === 'number' ? { id: m, ppUps: 0 } : { id: m.id, ppUps: m.ppUps || 0 })) }));
   const meta = (team.meta && team.meta.length === recs.length ? clone(team.meta) : recs.map(() => ({ gender: null, shiny: false }))).map((m) => ({ gender: m && (m.gender === 'M' || m.gender === 'F') ? m.gender : null, shiny: !!(m && m.shiny) }));
   const types = recs.map((r) => { const t = pack.species[r.species].types; return t[0] === t[1] ? [t[0], t[0]] : [t[0], t[1]]; });
-  return baseRun({ seed, format, ruleset: cfg.ruleset, team: { name: String(team.name || 'Team').slice(0, 24), recs, meta }, types });
+  const set = typeof team.set === 'string' && SET_ID_RE.test(team.set) ? { set: team.set } : {};
+  return baseRun({ seed, format, ruleset: cfg.ruleset, team: { name: String(team.name || 'Team').slice(0, 24), recs, meta, ...set }, types });
 }
 
 export const livesLeft = (run, cfg = CONFIG) => Math.max(0, cfg.lives + runEffects(run.held, { cfg }).lives - run.livesUsed);
@@ -146,7 +158,28 @@ function isUseful(pack, run, f, tier, cfg, memo) {
   const held1 = p0 ? run.held.map((h) => (h.id === f.id ? { id: h.id, p: p1 } : h)) : run.held.concat([{ id: f.id, p: p1 }]);
   if (memo.before === undefined) memo.before = JSON.stringify(applyTeam(pack, run.team.recs, run.held, { cfg }));
   if (memo.before !== JSON.stringify(applyTeam(pack, run.team.recs, held1, { cfg }))) return true;
-  return f.ops.some((op) => op.op !== 'ev' && op.op !== 'iv' && op.op !== 'nature' && op.op !== 'ability' && op.op !== 'item' && op.op !== 'pp' && op.op !== 'move');
+  // ... or the opponent, or the run. (Before 2026-12-05 any family with one op that is not about the team counted as useful, so 34 of 88 such balls in held states were dead: Defang green -> blue is
+  // one move either way, Wider Choice green -> blue one ball either way, Mundane Foes changes nothing until purple.)
+  if (JSON.stringify(runEffects(run.held, { cfg })) !== JSON.stringify(runEffects(held1, { cfg }))) return true;
+  const gamble = hasGamble(held1);
+  if (gamble !== hasGamble(run.held)) return true;
+  if (memo.foe === undefined) memo.foe = foeSig(run.held, { cfg });
+  if (!gamble && memo.foe === foeSig(held1, { cfg })) return false;          // no amount aimed at the opponent changed: nothing to build
+  // THE FIGHTS STILL TO COME, floor by floor until one differs: the trainer as its team will be built (size, EVs, IVs, items, then its records edited), and the player's team where a gamble decides it per
+  // floor. Records, not amounts: an upgrade whose numbers change and whose records cannot (an EV cut at its cap, a team at its smallest, both sides of a gamble at 255) is dead.
+  if (memo.mods === undefined) { memo.mods = foeMods(run.held, { cfg }); memo.fight = {}; }
+  const mods1 = foeMods(held1, { cfg });
+  for (let fl = run.floor; fl <= cfg.floors; fl++) {
+    if (memo.fight[fl] === undefined) memo.fight[fl] = fightAt(pack, run, run.held, memo.mods, gamble, fl, cfg);
+    if (memo.fight[fl] !== fightAt(pack, run, held1, mods1, gamble, fl, cfg)) return true;
+  }
+  return false;
+}
+const hasGamble = (held) => held.some((h) => FAMILY_BY_ID[h.id] && FAMILY_BY_ID[h.id].ops.some((op) => op.op === 'gamble'));
+/** One floor's fight as a held list makes it (battleSetup's two teams, the player's only where a gamble decides it per floor), as a string. */
+function fightAt(pack, run, held, mods, gamble, floor, cfg) {
+  const salt = mix(run.seed, floor, 0x5a17), tr = floorTrainer(pack, { seed: run.seed, format: run.format, floor }, cfg, mods);
+  return JSON.stringify(applyFoe(pack, tr.recs, held, { cfg, salt })) + (gamble ? '|' + JSON.stringify(applyTeam(pack, run.team.recs, held, { cfg, salt })) : '');
 }
 
 /**
@@ -304,6 +337,7 @@ export function parseRun(input, { pack = null, cfg = CONFIG } = {}) {
   if (!Array.isArray(r.earned) || r.earned.length > 200 || !r.earned.every((x) => typeof x === 'string' && /^[a-z0-9][a-z0-9-]{0,39}$/.test(x)) || new Set(r.earned).size !== r.earned.length) return bad('earned');
   if (!isObj(r.team) || typeof r.team.name !== 'string' || r.team.name.length > 24 || !Array.isArray(r.team.recs) || r.team.recs.length < 1 || r.team.recs.length > 6 || !r.team.recs.every(checkRec)) return bad('team');
   if (FORMATS[r.format].pick && r.team.recs.length < FORMATS[r.format].pick) return bad('team too small for the format');
+  if (r.team.set !== undefined && !(typeof r.team.set === 'string' && SET_ID_RE.test(r.team.set))) return bad('team set');          // (absent: a run that started with no set, or before sets existed)
   if (!Array.isArray(r.team.meta) || r.team.meta.length !== r.team.recs.length || !r.team.meta.every((m) => isObj(m) && (m.gender === null || m.gender === 'M' || m.gender === 'F') && typeof m.shiny === 'boolean')) return bad('team meta');
   if (!Array.isArray(r.types) || r.types.length !== r.team.recs.length || !r.types.every((t) => Array.isArray(t) && t.length === 2 && t.every((x) => isInt(x, 0, 30)))) return bad('types');
   if (!Array.isArray(r.held) || r.held.length > FAMILIES.length || !r.held.every((h) => isObj(h) && Object.keys(h).length === 2 && FAMILY_BY_ID[h.id] && isInt(h.p, 1, capOf(FAMILY_BY_ID[h.id], cfg))) || new Set(r.held.map((h) => h.id)).size !== r.held.length) return bad('held');

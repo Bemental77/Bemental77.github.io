@@ -56,7 +56,7 @@ async function suite(S, tag, opt = {}) {
   const t = (s) => (tag ? '[' + tag + '] ' : '') + s;
   const grp = (g) => !opt.groups || opt.groups.includes(g);
   const N = (full, fast) => (opt.fast ? fast : full);                  // loop sizes: the full suite, and the lighter run each mutant gets
-  const teams = ['C', 'D', 'E', 'F', 'H', 'I', 'K', 'L', 'N', 'Q', 'R', 'S', 'O'].some(grp) ? teamsFor(S) : [];
+  const teams = ['C', 'D', 'E', 'F', 'H', 'I', 'K', 'L', 'N', 'Q', 'R', 'S', 'O', 'U', 'V'].some(grp) ? teamsFor(S) : [];
   const fid = (id) => B.FAMILY_BY_ID[id];
   const best = (rec) => { const b = PACK.species[rec.species].baseStats; return b.atk >= b.spa ? 'atk' : 'spa'; };
   const item = (name) => PACK.items.find((i) => i.name === name).id;
@@ -251,7 +251,9 @@ async function suite(S, tag, opt = {}) {
         seen++;
         const h = run.held.find((x) => x.id === o.id), p1 = Math.min(B.capOf(f), (h ? h.p : 0) + C.TIERS[o.tier].points);
         const held1 = h ? run.held.map((x) => (x.id === o.id ? { id: x.id, p: p1 } : x)) : run.held.concat([{ id: o.id, p: p1 }]);
-        if (J(B.applyTeam(PACK, base.team.recs, held1)) === J(B.applyTeam(PACK, base.team.recs, run.held))) dead++;
+        // (with a Gambler held, the team differs floor by floor: "changes nothing" must hold on every floor still to come, each with its own coin; 2026-12-05: a ball that a heads at 255 hid on one floor is not dead)
+        const salts = held1.some((x) => fid(x.id).ops.some((op) => op.op === 'gamble')) ? Array.from({ length: CFG.floors - run.floor + 1 }, (_, k) => T.mix(run.seed, run.floor + k, 0x5a17)) : [0];
+        if (salts.every((salt) => J(B.applyTeam(PACK, base.team.recs, held1, { salt })) === J(B.applyTeam(PACK, base.team.recs, run.held, { salt })))) dead++;
       }
       for (const o of O(run, null)) { const f = fid(o.id); if (!f.ops.every((op) => TEAM_OPS.includes(op.op))) continue; const h = run.held.find((x) => x.id === o.id), p1 = Math.min(B.capOf(f), (h ? h.p : 0) + C.TIERS[o.tier].points); const held1 = h ? run.held.map((x) => (x.id === o.id ? { id: x.id, p: p1 } : x)) : run.held.concat([{ id: o.id, p: p1 }]); if (J(B.applyTeam(PACK, base.team.recs, held1)) === J(B.applyTeam(PACK, base.team.recs, run.held))) deadWithout++; }
     }
@@ -283,6 +285,257 @@ async function suite(S, tag, opt = {}) {
       for (const o of off) if (capped.some((h) => h.id === o.id)) leak = o.id + ' at floor ' + floor;
     }
     ok(!leak && !short, t('E19 with a hundred families already at their power cap, none of them is ever offered again and an offer can still be filled from the rest'), leak + ' short=' + short);
+  }
+
+  /* U. THE BUFF AUDIT (2026-12-05). The owner: "I have seen issues with the buffs when playing the tower". Each case below is one defect found by reading every buff's words against what it does to the
+     records, playing runs, and measuring the offer box in the ROM's font; each case failed on the tree before its fix (eca0087b). */
+  if (grp('U')) {
+    const T0 = teams[0].recs, sp = (name) => PACK.species.findIndex((x) => x && x.legal && x.name === name);
+    // U1 Scouting Report said "the next trainer is revealed": runEffects computed `reveal` and nothing read it
+    {
+      const base = mkTeamRun(4242, '3v3');
+      const mkScout = (pick) => ({ ...clone(base), floor: 2, phase: 'battle', held: pick ? [{ id: pick, p: 1 }] : [], skips: pick ? 0 : 1, history: W(1, () => ({ pick: pick ? { id: pick, tier: 0 } : null })) });
+      const sum = (run) => SS.summarizeTower({ ...T.emptyTower(), current: run }, PACK);
+      const withIt = sum(mkScout('scouting-report')), without = sum(mkScout(null)), other = sum(mkScout('power-training'));
+      const tr = T.floorTrainer(PACK, { seed: base.seed, format: '3v3', floor: 2 }, CFG, B.foeMods([{ id: 'scouting-report', p: 1 }]));
+      ok(!!withIt.run && !!withIt.run.trainer && J(withIt.run.trainer.species) === J(tr.recs.map((r) => r.species)) && tr.recs.length >= 3, t('U1 Scouting Report reveals the next trainer: the Tower summary carries the species of the floor\'s trainer, exactly the ones the fight will bring (' + tr.recs.length + ')'), J(withIt.run && withIt.run.trainer));
+      ok(!!without.run.trainer && without.run.trainer.species === undefined && other.run.trainer.species === undefined, t('U1b ... and without it the trainer\'s team stays hidden (the name, size and CPU only)'), J(without.run.trainer));
+    }
+    // U2 a ball that changes NOTHING was offered when its family acts on the opponent or the run: the dead-ball filter compared only the team (Defang green -> blue: one move either way; Wider Choice
+    // green -> blue: one ball either way; Mundane Foes before purple ...)
+    {
+      // what a pick changes, measured on the REAL fights it reaches: every remaining floor's battle exactly as battleSetup builds it (both teams, the run's effects), and the next floor's two teams under
+      // eight salts (a gamble lands both ways among them)
+      const SALTS = [0, 1, 2, 3, 4, 5, 6, 7];
+      const effectOf = (run, held) => {
+        const r = { ...run, held, phase: 'battle' }, floors = []; for (let f = run.floor; f <= CFG.floors; f++) floors.push(f);
+        const tr = T.floorTrainer(PACK, { seed: run.seed, format: run.format, floor: run.floor }, CFG, B.foeMods(held));
+        return J([floors.map((f) => { const s = T.battleSetup(PACK, { ...r, floor: f }); return [s.player.recs, s.foe.recs, s.effects]; }), SALTS.map((salt) => [B.applyTeam(PACK, run.team.recs, held, { salt }), B.applyFoe(PACK, tr.recs, held, { salt })])]);
+      };
+      const base = mkTeamRun(4242, '3v3'), at = (floor, held, seed) => ({ ...clone(base), floor, phase: 'offer', held, seed });
+      const nonTeam = B.FAMILIES.filter((f) => !f.ops.every((op) => TEAM_OPS.includes(op.op)));
+      let dead = 0, deadWithout = 0, seen = 0; const deadIds = new Set();
+      for (let s = 1; s <= 90; s++) {          // (the same 90 states in the lighter run: fewer find no dead ball even without the filter, and then the control proves nothing)
+        // a state that already HOLDS many of these families at some power (so most of their balls are upgrades: where a dead one hides), beside a few random others
+        const held = randHeld(rr(4)).filter((h) => !nonTeam.some((f) => f.id === h.id)).concat(nonTeam.filter(() => rr(3) > 0).map((f) => ({ id: f.id, p: 1 + rr(B.capOf(f)) })));
+        const run = at(2 + rr(28), held, s), before = effectOf(run, run.held);
+        for (const [pk, count] of [[PACK, (id) => { dead++; deadIds.add(id); }], [null, () => { deadWithout++; }]]) {
+          for (const o of T.offerFor(run, { pack: pk })) {
+            const f = fid(o.id); if (f.ops.every((op) => TEAM_OPS.includes(op.op))) continue;          // (team-only families: E11)
+            if (pk) seen++;
+            const h = run.held.find((x) => x.id === o.id), p1 = Math.min(B.capOf(f), (h ? h.p : 0) + C.TIERS[o.tier].points);
+            const held1 = h ? run.held.map((x) => (x.id === o.id ? { id: x.id, p: p1 } : x)) : run.held.concat([{ id: o.id, p: p1 }]);
+            if (effectOf(run, held1) === before) count(o.id + ' ' + (h ? h.p : 0) + '->' + p1);
+          }
+        }
+      }
+      ok(dead === 0 && seen > 40 && deadWithout > 0, t('U2 no ball that changes nothing is offered, for the families that act on the opponent or the run too (' + seen + ' such balls checked; without the filter ' + deadWithout + ' dead ones appear)'), dead + ' dead: ' + [...deadIds].slice(0, 6).join(', '));
+    }
+    // U3 the power cap's anchor (gold x 1.25) ran the WRONG WAY for an amount that falls as the buff grows: Stunted Growth caps the trainer's IVs at 5 at gold and at 6 at power 16, so a second gold weakened it
+    {
+      const amts = []; const walk = (ops, id) => { for (const o of ops) { for (const k of Object.keys(o)) { const v = o[k]; if (Array.isArray(v) && typeof v[0] === 'number') amts.push([id, k, v]); else if (v && typeof v === 'object' && !Array.isArray(v) && (k === 'add' || k === 'set')) for (const [k2, q] of Object.entries(v)) if (Array.isArray(q)) amts.push([id, k + '.' + k2, q]); } if (o.op === 'gamble') { walk(o.then, id); walk(o.else, id); } } };
+      for (const f of B.FAMILIES) walk(f.ops, f.id);
+      const wrong = [];
+      for (const [id, k, v] of amts) { const d = Math.sign(v[3] - v[0]) || 1; for (let p = 1; p < 16; p++) if ((B.scaleAt(v, p + 1) - B.scaleAt(v, p)) * d < 0) { wrong.push(id + ' ' + k + ' ' + p + '->' + (p + 1) + ': ' + B.scaleAt(v, p) + '->' + B.scaleAt(v, p + 1)); break; } }
+      const ivc = (p) => B.foeMods([{ id: 'stunted-growth', p }]).ivCap;
+      ok(wrong.length === 0 && ivc(16) < ivc(8) && B.scaleAt([24, 40, 64, 100], 16) === 125 && B.scaleAt([-1, -1, -2, -3], 16) === -4, t('U3 every amount keeps moving the way its anchors run all the way to the cap (a falling IV cap falls further: Stunted Growth caps at ' + ivc(8) + ' at gold, ' + ivc(16) + ' at power 16; rising amounts still end at gold x 1.25)'), wrong.slice(0, 3).join('; '));
+    }
+    // U5 synergy words that did not say what the ops do: Blitz and Hit and Run said "Attack EVs +30" and add to the BEST attacking stat (Sp. Atk for a special attacker); Dominator did not say it keeps the
+    // Intimidator's 10% EV cut
+    {
+      const W1 = { hp: /\bHP\b/, atk: /(?<!Sp\. )\bAttack\b/, def: /\bDefense\b/, spa: /Sp\. Atk|Special Attack/, spd: /Sp\. Def|Special Defense/, spe: /\bSpeed\b/, best: /best attacking stat/i, all: /every stat/i };
+      const bad = [];
+      const check = (name, text, ops) => {
+        const keys = new Set();
+        for (const op of ops) {
+          if (op.op === 'ev' && op.add) for (const [k, n] of Object.entries(op.add)) { keys.add(k); if (!W1[k].test(text)) bad.push(name + ': no word for ' + k); if (!text.includes('+' + n)) bad.push(name + ': no +' + n); }
+          if (op.op === 'foe-ev-cut' && !(/cut/.test(text) && text.includes(op.cut / 10 + '%'))) bad.push(name + ': the ' + op.cut / 10 + '% EV cut is not in its words');
+          if (op.op === 'foe-size' && !/fewer/.test(text)) bad.push(name + ': the smaller team is not in its words');
+          if (op.op === 'run') { if (op.offer !== undefined && !/every offer/i.test(text)) bad.push(name + ': the extra ball on every offer is not in its words'); if (op.bossOffer !== undefined && !/boss offer/i.test(text)) bad.push(name + ': boss offers'); if (op.fortune !== undefined && !/Fortune/.test(text)) bad.push(name + ': Fortune'); }
+          if (op.op === 'foe-relief' && !/boss/i.test(text)) bad.push(name + ': bosses');
+          if (op.op === 'pp' && !/PP/.test(text)) bad.push(name + ': PP');
+          if (op.op === 'iv' && !/IV/.test(text)) bad.push(name + ': IVs');
+          if (op.op === 'nature' && !/nature/i.test(text)) bad.push(name + ': nature');
+        }
+        if (W1.atk.test(text) && !keys.has('atk')) bad.push(name + ': says Attack, adds to ' + [...keys].join('/'));
+      };
+      for (const s of B.SYNERGIES) { if (s.kind === 'tag') for (const l of s.levels) check(l.name, l.text, l.ops); else if (s.kind === 'combo') check(s.name, s.text, s.ops); }
+      ok(bad.length === 0, t('U5 every synergy\'s words name each stat, amount and effect its ops have, and none says "Attack" where the ops add to the best attacking stat'), bad.slice(0, 4).join('; '));
+    }
+    // U6 a tag synergy's higher level took away part of the lower one (only the highest level is active): Jackpot dropped Windfall's extra ball on every ordinary offer, Mastery dropped Affinity's Speed +20
+    {
+      const strength = (ops) => { const s = {}; const add = (k, v) => { s[k] = (s[k] || 0) + v; };
+        for (const op of ops) {
+          if (op.op === 'ev' && op.add) for (const [k, v] of Object.entries(op.add)) add('ev:' + (op.who || 'all') + ':' + k, v);
+          else if (op.op === 'run') { for (const k of ['offer', 'bossOffer', 'fortune', 'lives']) if (op[k] !== undefined) add('run:' + k, op[k]); if (op.reveal) add('run:reveal', 1); }
+          else if (op.op === 'foe-ev-cut') add('cut', op.cut); else if (op.op === 'foe-size') add('fewer', -op.add); else if (op.op === 'pp') s.pp = Math.max(s.pp || 0, op.ups);
+          else if (op.op === 'iv') s.iv = Math.max(s.iv || 0, op.set !== undefined ? op.set : op.min); else if (op.op === 'nature') add('nature:' + op.who + ':' + op.rule, 1);
+        }
+        return s; };
+      const lost = [];
+      for (const s of B.SYNERGIES.filter((x) => x.kind === 'tag')) for (let j = 1; j < s.levels.length; j++) for (let i = 0; i < j; i++) {
+        const lo = strength(s.levels[i].ops), hi = strength(s.levels[j].ops);
+        for (const k of Object.keys(lo)) if (!((hi[k] || 0) >= lo[k])) lost.push(s.levels[j].name + ' loses ' + k + ' ' + lo[k] + ' of ' + s.levels[i].name);
+      }
+      ok(lost.length === 0, t('U6 reaching a synergy\'s higher level never takes away anything its lower level gave (only the highest level is active, so the higher one must hold all of the lower one)'), lost.slice(0, 4).join('; '));
+    }
+    // U7 Type Gear gave the item of a Pokemon's FIRST type: Fire Gear on Volcarona (Bug / Fire) gave Silver Powder, Flying Gear on Gyarados (Water / Flying) gave Mystic Water
+    {
+      const one = (name, fam) => { const id = sp(name); return id > 0 ? B.applyTeam(PACK, [{ ...clone(T0[0]), species: id, item: 0 }], [{ id: fam, p: 1 }])[0].item : -1; };
+      const got = [one('Volcarona', 'type-gear-fire'), one('Gyarados', 'type-gear-flying'), one('Charizard', 'type-gear-flying')];
+      ok(got[0] === item('Charcoal') && got[1] === item('Sharp Beak') && got[2] === item('Sharp Beak') && /Fire/.test(B.familyText('type-gear-fire', 1)), t('U7 a type\'s Gear holds THAT type\'s item, whatever the Pokemon\'s first type (Fire Gear: Charcoal on Volcarona; Flying Gear: Sharp Beak on Gyarados and Charizard), and its words name the type'), got.map((x) => (PACK.items[x] ? PACK.items[x].name : x)).join(', ') + ' | ' + B.familyText('type-gear-fire', 1));
+    }
+    // U8 PP Boost said "PP Ups N on every move", and a move a tutor taught LATER (a family taken after it) came with no PP Up at all
+    {
+      let taught = 0, short = 0;
+      for (const tm of teams) {
+        const out = B.applyTeam(PACK, tm.recs, [{ id: 'pp-boost', p: 4 }, { id: 'stab-tutor', p: 8 }, { id: 'coverage-tutor', p: 8 }]);
+        out.forEach((r, i) => { for (const m of r.moves) { if (!tm.recs[i].moves.some((x) => x.id === m.id)) taught++; if (m.ppUps < 3) short++; } });
+      }
+      ok(taught > 3 && short === 0, t('U8 PP Ups reach every move, also one a tutor taught after PP Boost was taken (' + taught + ' taught moves)'), short + ' moves below 3 PP Ups');
+    }
+    // U9 the PP words named no Pokemon: Fire Lessons said "PP Ups 1 on every move" and gives them to its Fire Pokemon only
+    ok(/Fire members: PP Ups 1 on every move/.test(B.familyText('type-lessons-fire', 2)) && /^PP Ups 1 on every move/.test(B.familyText('pp-boost', 1)), t('U9 the PP words say whose moves get them (a type family\'s: its type\'s members)'), B.familyText('type-lessons-fire', 2));
+    // U10 a multiplier ("Offense families are 30% stronger") also made a curse stronger: Overconfidence raised the EVs Devil's Bargain GIVES THE OPPONENT; and "stronger" was untrue of the boosted
+    // families with no EV amount (Apex Predator, Titan Training, the Lessons): the multiplier only ever scales EV amounts
+    {
+      const foeT = matchctl.randomTeam(PACK, 41, 6).recs, H2 = [{ id: 'devils-bargain', p: 2 }, { id: 'high-stakes', p: 1 }];
+      const boosted = B.synergyState(H2).boost['devils-bargain'] === 1300;
+      const curse1 = B.applyFoe(PACK, foeT, [{ id: 'devils-bargain', p: 2 }]), curse2 = B.applyFoe(PACK, foeT, H2);
+      const lowEv = T0.map((r) => ({ ...clone(r), evs: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 } }));
+      const gain1 = B.applyTeam(PACK, lowEv, [{ id: 'devils-bargain', p: 2 }]), gain2 = B.applyTeam(PACK, lowEv, H2);
+      const gainUp = gain2.some((r, i) => r.evs[best(T0[i])] > gain1[i].evs[best(T0[i])]);
+      const words = B.SYNERGIES.filter((s) => s.kind === 'mult').filter((s) => !new RegExp('give ' + (s.boost.pm - 1000) / 10 + '% more EVs').test(s.text) || /stronger/.test(s.text)).map((s) => s.name + ': ' + s.text);
+      ok(boosted && J(curse1) === J(curse2) && gainUp && words.length === 0, t('U10 a multiplier scales a boosted family\'s EV GAINS and never its curse (Overconfidence on Devil\'s Bargain: the opponent\'s EVs stay the same), and its words say exactly that ("give N% more EVs")'), J({ boosted, curseSame: J(curse1) === J(curse2), gainUp, words: words.slice(0, 2) }));
+    }
+    // U11 the words showed EV changes no record can hold: "best attacking stat +319" (Gambler at power 16), "+275" (Glass Cannon); an EV is at most 255
+    {
+      const big = [];
+      for (const f of B.FAMILIES) for (let p = 1; p <= B.capOf(f); p++) for (const pm of [1000, 1250, 1300, 1625]) { const m = B.describeOps(f.ops, p, { pm }).match(/[+-]\d+/g) || []; if (m.some((x) => Math.abs(Number(x)) > 255)) { big.push(f.id + '@' + p); break; } }
+      ok(big.length === 0, t('U11 no buff\'s words show an EV change above 255, the most an EV can be'), big.slice(0, 5).join(', '));
+    }
+  }
+
+  /* V. THE TOWER'S SETS (2026-12-05). The owner: "there should be like pokemon sets to choose from as well as random as an option. Coded like teams - like gym masters, or famos teams of pokemon".
+        A set is an ordinary team; a gym master's set is the party the ROM gives that trainer, read at run time (only the trainer's index is in the code); a famous team is written in the code by name.
+        Every check here reads the ROM's trainer table itself (its own offsets, written below) to hold the sets' words to what the ROM says. */
+  if (grp('V')) {
+    const SD = opt.dir || SRC, [SETS, TC] = await Promise.all([imp(SD, 'tower_sets.js'), imp(SD, 'teamcode.js')]);
+    const rom = new Uint8Array(romBytes.buffer, romBytes.byteOffset, romBytes.length);
+    const u16 = (o) => rom[o] | (rom[o + 1] << 8), u32 = (o) => (rom[o] | (rom[o + 1] << 8) | (rom[o + 2] << 16) | (rom[o + 3] << 24)) >>> 0;
+    const TT = { at: 0x497FBC, stride: 52 }, CT = { at: 0x43B03C, stride: 16 };          // (the trainer table and the class names, as tools/pokemonarena_hub_lib.mjs and trainer_figures.js find them on this ROM)
+    const { decodeText } = await imp(SD, 'charset.js');
+    const romStr = (o, n) => { const b = []; for (let i = 0; i < n && rom[o + i] !== 0xff; i++) b.push(rom[o + i]); return decodeText(Uint8Array.from(b)).trim(); };
+    const rawParty = (tid) => {          // the party as the ROM writes it: 40 bytes a member
+      const o = TT.at + tid * TT.stride, n = rom[o + 43], at = u32(o + 8) - 0x08000000;
+      return { cls: romStr(CT.at + rom[o + 28] * CT.stride, 13), who: romStr(o + 31, 12), mons: Array.from({ length: n }, (_, i) => { const m = at + i * 40; return { species: u16(m + 20), level: rom[m + 28], item: u16(m + 22), ability: u16(m + 26), moves: [0, 1, 2, 3].map((k) => u16(m + 12 + 2 * k)).filter(Boolean) }; }) };
+    };
+    const list = SETS.setList(PACK, { rom }), byId = new Map(list.map((s) => [s.id, s]));
+    const roms = list.filter((s) => s.kind === 'rom'), fams = list.filter((s) => s.kind === 'famous');
+    const pl = (n, one, many) => n + ' ' + (n === 1 ? one : many);
+    const WIN = (floor) => ({ floor, result: 'w', turns: 5, faints: 0 }), LOSS = (floor) => ({ floor, result: 'l', turns: 7, faints: 3 });
+    // V1 every gym master named in the code is found on this ROM, as a Leader, an Elite Four member or a Champion, and every set is a LEGAL team under the Tower's rules
+    {
+      const missing = SETS.GYM_SETS.filter((tid) => !byId.has('rom-' + tid)), illegal = list.filter((s) => !TC.validateDecodedTeam({ ruleset: CFG.ruleset, mons: SETS.setMons(PACK, s.id, { rom }).mons }, PACK).ok).map((s) => s.id);
+      const classes = roms.map((s) => rawParty(Number(s.id.slice(4))).cls), names = roms.filter((s) => { const r = rawParty(Number(s.id.slice(4))); return s.name !== (r.cls + ' ' + r.who).slice(0, 16) || s.who !== r.who || s.tag !== r.cls.toUpperCase(); }).map((s) => s.id);
+      const ids = list.map((s) => s.id);
+      ok(roms.length === SETS.GYM_SETS.length && roms.length === 22 && fams.length === SETS.FAMOUS_SETS.length && fams.length === 6 && !missing.length && !illegal.length && classes.every((c) => ['Leader', 'Elite Four', 'Champion'].includes(c)) && !names.length && new Set(ids).size === ids.length && ids.every((id) => SETS.SET_ID_RE.test(id) && T.SET_ID_RE.test(id)) && String(SETS.SET_ID_RE) === String(T.SET_ID_RE),
+        t('V1 all 22 gym masters named in the code (8 Johto + 8 Kanto leaders, the Elite Four, 2 champions) are read from this ROM\'s trainer table, each a Leader / Elite Four / Champion with the ROM\'s own name; with the 6 famous teams, every one of the 28 sets is a legal team'), J({ n: list.length, missing, illegal, classes: [...new Set(classes)], names }));
+    }
+    // V2 A GYM SET'S WORDS ARE TRUE: its Pokemon, levels, moves and items are the ROM's (a move or item the Arena cannot use is left out, never replaced), and its message says exactly what was left out
+    {
+      const bad = [];
+      for (const s of roms) {
+        const tid = Number(s.id.slice(4)), raw = rawParty(tid), set = SETS.setMons(PACK, s.id, { rom });
+        let j = 0, outMons = [], moves = 0, items = 0, abil = 0, filled = 0;
+        for (const r of raw.mons) {
+          const m = set.mons[j];
+          if (!m || m.species !== r.species) { outMons.push((PACK.species[r.species] && PACK.species[r.species].name) || '#' + r.species); continue; }
+          j++;
+          if (m.level !== r.level) bad.push(s.id + ' level ' + m.level + ' vs ' + r.level);
+          if (m.heldItem !== r.item) { if (m.heldItem === 0 && r.item) items++; else bad.push(s.id + ' item ' + m.heldItem + ' vs ' + r.item); }
+          const got = m.moves.map((x) => x.id);
+          if (r.moves.length) { if (got.some((id) => !r.moves.includes(id))) bad.push(s.id + ' a move not in the ROM party'); moves += new Set(r.moves).size - got.length; }
+          else filled++;
+          const want = r.ability ? PACK.species[r.species].abilities.indexOf(r.ability) : 0;
+          if (m.abilitySlot !== want) abil++;
+        }
+        if (j !== set.mons.length) bad.push(s.id + ' a Pokemon not in the ROM party');
+        const left = [...outMons.map((n) => (set.left.mons.includes('a second ' + n) ? 'a second ' + n : n)), ...(moves ? [pl(moves, 'move', 'moves')] : []), ...(items ? [pl(items, 'item', 'items')] : [])];
+        const line2 = (left.length ? 'Left out: ' + left.join(', ') + '.' : 'Nothing left out.');
+        if (s.lines[0] !== "The game's own Pokemon, moves, items.") bad.push(s.id + ' line 1 ' + s.lines[0]);
+        if (!s.lines[1].startsWith(line2)) bad.push(s.id + ' says "' + s.lines[1] + '", the ROM gives "' + line2 + '"');
+        if ((abil > 0) !== new RegExp(pl(abil, 'ability', 'abilities').replace(/^./, (c) => c.toUpperCase()) + ' changed|' + pl(abil, 'ability', 'abilities') + ' changed').test(s.lines[1])) bad.push(s.id + ' abilities ' + abil + ' vs "' + s.lines[1] + '"');
+        if ((filled > 0) !== /evel-up moves: /.test(s.lines[1]) || (filled && !s.lines[1].includes('evel-up moves: ' + filled))) bad.push(s.id + ' filled ' + filled + ' vs "' + s.lines[1] + '"');
+      }
+      ok(!bad.length, t('V2 a gym master\'s set is the ROM\'s party: every Pokemon, level, move and item kept is the one the ROM gives, nothing is swapped in, and the message names exactly what was left out (Pokemon by name, moves and items by count) and how many abilities changed'), bad.slice(0, 6).join('; '));
+    }
+    // V3 a famous team is the code's: every Pokemon, move, item, ability and nature written for it is legal here, so NOTHING is left out and the message's "Moves and items: the Arena's." is the whole story
+    {
+      const bad = [];
+      for (const f of SETS.FAMOUS_SETS) {
+        const s = byId.get(f.id), m = SETS.setMons(PACK, f.id, { rom });
+        if (!s || !m) { bad.push(f.id + ' missing'); continue; }
+        const l = m.left;
+        if (l.mons.length || l.moves || l.items || l.abilities || l.natures || l.filled) bad.push(f.id + ' left ' + J(l));
+        if (J(s.names) !== J(f.team.map((x) => x[0]))) bad.push(f.id + ' names ' + s.names.join());
+        if (J(m.mons.map((x) => x.moves.length)) !== J(f.team.map((x) => x[4].length))) bad.push(f.id + ' moves');
+        if (s.lines[1] !== "Moves and items: the Arena's." || !/^[A-Z].*\.$/.test(s.lines[0]) || s.name.length > TC.TEAM_NAME_MAX) bad.push(f.id + ' words ' + J(s.lines));
+      }
+      ok(!bad.length, t('V3 each of the 6 famous teams resolves whole on this ROM (every species, move, item, ability and nature written for it), in the order written, and its message says the moves and items are the Arena\'s'), bad.join('; '));
+    }
+    // V4 a set IS a team: every one encodes as a team card (teamcode.js) and decodes to the same Pokemon, so the Team Builder and the online code could carry it like any team
+    {
+      const bad = [];
+      for (const s of list) {
+        const m = SETS.setMons(PACK, s.id, { rom });
+        try {
+          const bytes = TC.encodeTeamBinary({ name: s.name, ruleset: CFG.ruleset, mons: m.mons }), d = TC.decodeTeamBinary(bytes);
+          if (!d.ok || d.team.name !== s.name || canon(d.team.mons.map(TC.battleView)) !== canon(m.mons.map(TC.battleView)) || !TC.validateDecodedTeam(d.team, PACK).ok) bad.push(s.id);
+        } catch (e) { bad.push(s.id + ' ' + e.message); }
+      }
+      ok(!bad.length, t('V4 every set encodes as an Arena team card and decodes to the same Pokemon (species, level, nature, ability, item, moves, EVs, IVs, gender, shiny), still legal'), bad.join('; '));
+    }
+    // V5 the run records its set: newRun keeps `team.set`, the stored run parses with it, a bad set id is refused, and a run made before sets (no `set`) still parses and reads as no set
+    {
+      const team = SETS.setTeam(PACK, 'rom-891', { rom }), run = T.newRun({ pack: PACK, seed: 4242, format: '3v3', team });
+      const back = T.parseRun(T.serializeRun(run), { pack: PACK }), noSet = clone(run); delete noSet.team.set;
+      const badIds = ['', 'Rom-891', 'x'.repeat(25), 7, null, 'a b'].map((v) => { const r = clone(run); r.team.set = v; return T.parseRun(r, { pack: PACK }).why; });
+      const plain = T.newRun({ pack: PACK, seed: 4243, format: '3v3', team: { name: 'Me', recs: teams[0].recs, meta: teams[0].meta } });
+      const junk = T.newRun({ pack: PACK, seed: 4244, format: '3v3', team: { ...team, set: 'NOT AN ID' } });
+      const sum = (r) => SS.summarizeTower({ ...T.emptyTower(), current: r }, PACK).run;
+      ok(run.team.set === 'rom-891' && J(run.team.recs.map((r) => r.species)) === J(SETS.setMons(PACK, 'rom-891', { rom }).mons.map((m) => m.species)) && back.ok && back.run.team.set === 'rom-891' && T.parseRun(noSet, { pack: PACK }).ok && badIds.every((w) => w === 'team set') && !('set' in plain.team) && !('set' in junk.team) && sum(run).set === 'rom-891' && sum(noSet).set === null && sum(plain).set === null && sum(run).teamName === team.name,
+        t('V5 a run started with a set keeps its id in `team.set` (and the set\'s Pokemon); the stored run parses back with it; a set id that is not one is refused ("team set"); a run without one (random, a saved team, any run before sets) parses and summarizes as set null'), J({ set: run.team.set, back: back.why, badIds, sum: sum(run).set }));
+    }
+    // V6 the hub's START names a set as 'set:<id>': teamSnapshot builds it from the pack (never from the profile), and a set that is not there is refused before a run is made
+    {
+      SETS.useRom(rom);
+      const snap = SS.teamSnapshot({ teams: [], box: [] }, SS.SET_PREFIX + 'drake-rs', PACK), gym = SS.teamSnapshot({ teams: [], box: [] }, 'set:rom-878', PACK);
+      const throws = (id) => { try { SS.teamSnapshot({ teams: [], box: [] }, id, PACK); return false; } catch (e) { return e instanceof RangeError; } };
+      ok(snap.set === 'drake-rs' && snap.name === 'Drake (R/S)' && snap.recs.length === 5 && gym.set === 'rom-878' && /Steven/.test(gym.name) && throws('set:nope') && throws('set:') && throws('set:rom-1') && SS.summarizeTower(T.emptyTower(), PACK).sets.length === list.length,
+        t('V6 teamSnapshot(profile, "set:<id>") is the set (a famous team, a gym master\'s party) as a run takes it; an unknown set throws RangeError; the hub\'s summary lists every set'), J({ snap: snap.name, gym: gym.name }));
+    }
+    // V7 A SET RUN IS A TOWER RUN: floors, buffs, a lost try and the record work exactly as for any team, and the set id stays with the run from the first floor to the fold
+    {
+      let tw = SS.reduceStart(T.emptyTower(), { pack: PACK, seed: 5151, format: '3v3', team: SETS.setTeam(PACK, 'cynthia-dp', { rom }), now: 1 }).tower;
+      const seen = [tw.current.team.set];
+      tw = SS.reduceFinishFloor(tw, { floor: 1, seed: 5151, result: WIN(1), pack: PACK, now: 2, tries: T.tryNumber(tw.current) }).tower; seen.push(tw.current.team.set);
+      const offer = tw.current.offer, id = offer && offer.length ? offer[0].id : null;
+      tw = SS.reducePick(tw, { seed: 5151, id, floor: 2, offer: SS.offerKey(tw.current), now: 3 }).tower; seen.push(tw.current.team.set);
+      const setup = T.battleSetup(PACK, tw.current), want = B.applyTeam(PACK, tw.current.team.recs, tw.current.held);
+      tw = SS.reduceFinishFloor(tw, { floor: 2, seed: 5151, result: LOSS(2), pack: PACK, now: 4, tries: T.tryNumber(tw.current) }).tower; seen.push(tw.current && tw.current.team.set);
+      const retries = T.retriesOf(tw.current), parsed = T.parseRun(tw.current, { pack: PACK });
+      const gaveUp = SS.reduceGiveUp(tw, { seed: 5151, now: 5 }).tower;
+      ok(id && seen.every((s) => s === 'cynthia-dp') && tw.current.held.length === 1 && J(setup.player.recs) === J(want) && J(setup.player.recs.map((r) => r.species)) === J(tw.current.team.recs.map((r) => r.species)) && retries === 1 && parsed.ok && T.checkTower(tw, { pack: PACK }).length === 0 && gaveUp.current === null && gaveUp.runs === 1 && gaveUp.last && T.checkTower(gaveUp, { pack: PACK }).length === 0,
+        t('V7 a run started with a set plays like any run: floor 1 won, a buff taken (and applied to the set\'s Pokemon in the battle), a lost try counted as a retry, the run checked, then given up and folded into the record; the set id is on the run at every step'), J({ seen, held: tw.current && tw.current.held.length, retries }));
+    }
+    // V8 no wrong gym sets: with no ROM, or a ROM whose class table is not this one, the list is the famous teams only
+    {
+      const none = SETS.setList(PACK, { rom: new Uint8Array(64) }), other = Uint8Array.from(rom);
+      for (let i = 0; i < 13; i++) other[CT.at + 38 * CT.stride + i] = 0xff;          // (class 38 is "Champion" on this ROM: blank it and the table is not recognised)
+      const notThis = SETS.setList(PACK, { rom: other });
+      ok(none.length === 6 && none.every((s) => s.kind === 'famous') && notThis.length === 6 && notThis.every((s) => s.kind === 'famous'), t('V8 without the ROM (or with a ROM whose class table is not this one) the TEAM list has the 6 famous teams and no gym set: nothing is read from bytes it does not recognise'), J({ none: none.length, notThis: notThis.length }));
+    }
   }
 
   /* F. the run machine */
@@ -584,9 +837,12 @@ async function suite(S, tag, opt = {}) {
       'profile.js': ['./tower_record.js'], 'hub_model.js': ['./tower_hub.js'], 'hub_screen.js': ['./tower_screen.js'], 'tower_screen.js': ['./tower_hub.js'],
       'boot.js': ['./tower_launch.js', './tower_session.js', './tower_hub.js'], 'battle_boot.js': ['./tower_launch.js', './tower_session.js', './tower_fight.js'],
     };
-    const MODULES = ['tower.js', 'tower_buffs.js', 'tower_config.js', 'tower_record.js', 'achievements.js', 'tower_session.js', 'tower_fight.js', 'tower_launch.js', 'tower_hub.js', 'tower_screen.js'];
+    const MODULES = ['tower.js', 'tower_buffs.js', 'tower_config.js', 'tower_record.js', 'achievements.js', 'tower_session.js', 'tower_fight.js', 'tower_launch.js', 'tower_hub.js', 'tower_screen.js', 'tower_sets.js', 'tower_rom.js'];
     const towerImports = (f) => { const c = code(rd(f)); return [...imports(rd(f)), ...[...c.matchAll(/\bimport\s*\(\s*['"]([^'"]+)['"]/g)].map((m) => m[1])].filter((i) => /tower|achievements/.test(i)); };
-    const TOWER2 = { 'tower_session.js': ['./tower_config.js', './tower.js', './tower_buffs.js', './achievements.js', './matchctl.js', './tower_record.js', './teamcode.js'], 'tower_fight.js': ['./tower_session.js', './tower_config.js'], 'tower_launch.js': ['./editor_links.js', './tower_config.js'], 'tower_hub.js': [], 'tower_screen.js': ['./tower_hub.js', './hub_model.js'] };
+    // (2026-12-05: the Tower's SETS. tower_sets.js reads the gym parties from the ROM and builds the famous teams; it is loaded by the session only. tower_rom.js, which imports nothing, is how the hub's
+    //  screen hands the ROM's bytes on without loading the engine that tower_sets.js needs.)
+    const TOWER2 = { 'tower_session.js': ['./tower_config.js', './tower.js', './tower_buffs.js', './achievements.js', './matchctl.js', './tower_record.js', './teamcode.js', './tower_sets.js'], 'tower_fight.js': ['./tower_session.js', './tower_config.js'], 'tower_launch.js': ['./editor_links.js', './tower_config.js'], 'tower_hub.js': [], 'tower_screen.js': ['./tower_hub.js', './hub_model.js', './tower_rom.js'],
+      'tower_sets.js': ['./trainer_figures.js', './charset.js', './rules.js', './stats.js', './teamcode.js', './matchctl.js', './tower_config.js', './tower_rom.js'], 'tower_rom.js': [] };
     const bad8c = [];
     for (const [f, allowed] of Object.entries(TOWER2)) {
       const txt = rd(f), c2 = code(txt).replace(/now = \(\) => Date\.now\(\)/g, '');          // (the caller's clock defaults to the real one in two signatures; nothing else reads it)
@@ -1733,6 +1989,12 @@ async function suite(S, tag, opt = {}) {
       const [OR, OT, OS, OF, OP, OST] = await Promise.all(['tower_record.js', 'tower.js', 'tower_session.js', 'tower_fight.js', 'profile.js', 'store.js'].map((f) => imp(oldDir, f)));
       const P = await imp(from, 'profile.js');
       ok(J(fixed.sort()) === J(['achievements.js', 'tower.js', 'tower_fight.js', 'tower_record.js', 'tower_session.js']) && !('retriesOf' in OR) && !OR.RUN_KEYS.includes('retries') && typeof OT.retryInfo === 'undefined', t('O0 (fixture) the old build is the five Tower modules as they stood before retries: it knows no retry'), fixed.join());
+      // (0b) a run started with a SET (2026-12-05: `team.set`) is still a run to the old build: its parser reads the team's name, records and meta and no other key of it, so a deploy back to that build keeps the climb
+      {
+        const SETS = await imp(from, 'tower_sets.js'), setRuns = ['drake-rs', 'rom-891'].map((id, i) => SS.reduceStart(T.emptyTower(), { pack: PACK, seed: 3131 + i, format: '3v3', team: SETS.setTeam(PACK, id, { rom: romBytes }), now: 1 }).tower);
+        const oldOk = setRuns.map((tw) => !!tw.current.team.set && OT.parseRun(tw.current, { pack: PACK }).ok && OR.checkTowerShape(tw).length === 0 && J(OT.checkTower(tw, { pack: PACK })) === '[]' && OS.summarizeTower(tw, PACK).run.broken !== true);
+        ok(oldOk.every(Boolean), t('O0b the old build reads a run that started with a set (a famous team, a gym master\'s party): its parser, its record check and its summary accept it as an ordinary run'), J(oldOk));
+      }
       // (1) a climb that has not used a retry is, byte for byte, what the old build wrote: it reads it and plays it by its own rule
       const clean = (() => { let tw = skipT(winT(startT()).tower); tw = SS.reduceGiveUp(tw, { seed: 777, now: 5 }).tower; tw = SS.reduceStart(tw, startArgs({ seed: 778 })).tower; return skipT(winT(tw).tower); })();          // one finished run (given up after floor 1) and a run under way on floor 2: no retry anywhere
       const oldLoss = clean ? OS.reduceFinishFloor(clean, { floor: 2, seed: 778, result: LOSS(2), pack: PACK, now: 9 }) : null;
@@ -1765,6 +2027,22 @@ async function suite(S, tag, opt = {}) {
 /* ------------------------------------------------------------------------------------------------ the mutants */
 // Each mutant breaks ONE guarantee in a private copy of pokemonarena/js. The groups named must then fail at least one case; if none does, the suite is not testing that guarantee.
 const MUTANTS = [
+  // (2026-12-05) the buff audit (group U) and the Tower's sets (group V): each reverts one fix, or breaks one promise of the sets
+  { id: 'scout-reveals-nothing', why: 'Scouting Report is held and the summary shows no species (the buff did nothing before the audit)', file: 'tower_session.js', from: '...(runEffects(r.held, { cfg }).reveal ? {', to: '...(false ? {', groups: ['U'] },
+  { id: 'dead-ball-for-the-opponent', why: 'a family that changes neither the team nor the run counts as useful whatever it does to the opponent (the old filter: dead balls offered)', file: 'tower.js', from: '  if (!gamble && memo.foe === foeSig(held1, { cfg })) return false;', to: '  return true;', groups: ['U', 'E'] },
+  { id: 'cap-anchor-wrong-way', why: 'a falling amount\'s cap anchor goes UP (Stunted Growth 5 -> 6 at the cap)', file: 'tower_buffs.js', from: 'falls ? amt[3] - (mulPm(g, cfg.capBonusPm) - g) : mulPm(amt[3], cfg.capBonusPm)', to: 'mulPm(amt[3], cfg.capBonusPm)', groups: ['U'] },
+  { id: 'type-gear-first-type', why: 'Type Gear gives the item of the Pokemon\'s first type, not of the family\'s', file: 'tower_buffs.js', from: "item(who, 'plate', { type: t })", to: "item(who, 'plate')", groups: ['U'] },
+  { id: 'pp-before-the-tutor', why: 'PP Ups are given in buff order, so a move taught later has none', file: 'tower_buffs.js', from: "      if (op.op === 'pp') { pp.push([op, src.p, src.pm, tier]); continue; }\n", to: '', groups: ['U'] },
+  { id: 'multiplier-boosts-the-curse', why: 'a multiplier also scales the opponent\'s EVs (Overconfidence on Devil\'s Bargain)', file: 'tower_buffs.js', from: "const n = op.op === 'foe-ev' ? N(op.add[k]) : A(op.add[k]); for (const s of statKeys", to: 'const n = A(op.add[k]); for (const s of statKeys', groups: ['U'] },
+  { id: 'jackpot-drops-windfall', why: 'Jackpot replaces Windfall and loses its extra ball on every offer', file: 'tower_buffs.js', from: "[{ op: 'run', offer: 1, bossOffer: 1, fortune:", to: "[{ op: 'run', bossOffer: 1, fortune:", groups: ['U'] },
+  { id: 'ev-words-past-255', why: 'the words show an EV change no record can hold ("+319")', file: 'tower_buffs.js', from: 'const EV_SHOWN = (n) => clamp(n, -255, 255);', to: 'const EV_SHOWN = (n) => n;', groups: ['U'] },
+  { id: 'gym-says-nothing-left', why: 'a gym set says "Nothing left out." when the ROM\'s party lost a Pokemon, a move or an item', file: 'tower_sets.js', from: "(out.length ? 'Left out: ' + out.join(', ') + '.' : 'Nothing left out.')", to: "'Nothing left out.'", groups: ['V'] },
+  { id: 'gym-swaps-in-moves', why: 'a gym Pokemon gets level-up moves instead of the moves the ROM gives it', file: 'tower_sets.js', from: '    if (!raw.length) { raw = levelUpMoves(sp, level); left.filled++; }', to: '    raw = levelUpMoves(sp, level);', groups: ['V'] },
+  { id: 'gym-drops-items-silently', why: 'an item the engine does not know is dropped and the message does not say so', file: 'tower_sets.js', from: 'if (item && !(C.sup.items.has(item) && !C.R.banned.items.includes(item))) { item = 0; left.items++; }', to: 'if (item && !(C.sup.items.has(item) && !C.R.banned.items.includes(item))) { item = 0; }', groups: ['V'] },
+  { id: 'gym-table-not-recognised', why: 'the gym sets are read from a ROM whose class table is not this one', file: 'tower_sets.js', from: 'if (rom && tableOk(rom)) for', to: 'if (rom) for', groups: ['V'] },
+  { id: 'run-forgets-its-set', why: 'a run started with a set does not record which', file: 'tower.js', from: "const set = typeof team.set === 'string' && SET_ID_RE.test(team.set) ? { set: team.set } : {};", to: 'const set = {};', groups: ['V'] },
+  { id: 'parse-takes-any-set', why: 'a stored run\'s set id is not checked', file: 'tower.js', from: "  if (r.team.set !== undefined && !(typeof r.team.set === 'string' && SET_ID_RE.test(r.team.set))) return bad('team set');", to: '', groups: ['V'] },
+  { id: 'snapshot-ignores-sets', why: 'START with a set looks for a saved team of that id', file: 'tower_session.js', from: "  if (typeof teamId === 'string' && teamId.startsWith(SET_PREFIX)) {", to: '  if (false) {', groups: ['V'] },
   // exact arithmetic
   { id: 'roundDiv-floors', why: 'rounding goes down instead of half up', file: 'tower_buffs.js', from: 'export const roundDiv = (n, d) => Math.floor((2 * n + d) / (2 * d));', to: 'export const roundDiv = (n, d) => Math.floor(n / d);', groups: ['B'] },
   { id: 'tier-threshold', why: 'gold starts at power 9, not 8', file: 'tower_buffs.js', from: 'export const tierOfPower = (p) => (p >= 8 ? 3 :', to: 'export const tierOfPower = (p) => (p >= 9 ? 3 :', groups: ['B'] },

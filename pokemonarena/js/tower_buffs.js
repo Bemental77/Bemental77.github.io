@@ -34,10 +34,12 @@ export const roundDiv = (n, d) => Math.floor((2 * n + d) / (2 * d));
 /** v * pm / 1000, rounded half up. */
 export const mulPm = (v, pm) => roundDiv(v * pm, 1000);
 export const tierOfPower = (p) => (p >= 8 ? 3 : p >= 4 ? 2 : p >= 2 ? 1 : 0);
-/** An amount at a power: a number is itself; [green, blue, purple, gold] is interpolated at power 1 / 2 / 4 / 8, with a fifth anchor at the cap of gold * capBonusPm / 1000. */
+/** An amount at a power: a number is itself; [green, blue, purple, gold] is interpolated at power 1 / 2 / 4 / 8, with a fifth anchor at the cap: gold * capBonusPm / 1000 for an amount that rises with the
+ *  tier, and for one that FALLS (an IV cap: lower is stronger) gold moved the same distance further down, so a second gold never weakens a buff (the 2026-12-05 audit: Stunted Growth's cap went 5 -> 6). */
 export function scaleAt(amt, power, cfg = CONFIG) {
   if (typeof amt === 'number') return amt;
-  const pts = POWER_ANCHORS, vals = [amt[0], amt[1], amt[2], amt[3], mulPm(amt[3], cfg.capBonusPm)];
+  const falls = amt[3] < amt[0], g = Math.abs(amt[3]);
+  const pts = POWER_ANCHORS, vals = [amt[0], amt[1], amt[2], amt[3], falls ? amt[3] - (mulPm(g, cfg.capBonusPm) - g) : mulPm(amt[3], cfg.capBonusPm)];
   const p = Math.max(1, Math.min(cfg.powerCap, power | 0));
   for (let i = 0; i < pts.length - 1; i++) if (p <= pts[i + 1]) return vals[i] + roundDiv((vals[i + 1] - vals[i]) * (p - pts[i]), pts[i + 1] - pts[i]);
   return vals[4];
@@ -138,7 +140,7 @@ fam('grandmaster-tutor', 'Grandmaster Tutor', 'move', ['tutor', 'offense', 'prio
 for (const t of TYPE_IDS) {
   const tag = typeTag(t), nm = TYPE_NAMES[t], who = 'type:' + t;
   fam('type-training-' + tag, nm + ' Training', 'type', [tag, 'type', 'offense', 'evs'], [ev(who, { best: [24, 40, 64, 100], hp: [0, 10, 20, 40] })]);
-  fam('type-gear-' + tag, nm + ' Gear', 'type', [tag, 'type', 'items'], [item(who, 'plate'), ev(who, { spe: [0, 16, 32, 56] })]);
+  fam('type-gear-' + tag, nm + ' Gear', 'type', [tag, 'type', 'items'], [item(who, 'plate', { type: t }), ev(who, { spe: [0, 16, 32, 56] })]);          // (the item of THIS type, not of the Pokemon's first type: Fire Gear on Volcarona is Charcoal)
   fam('type-lessons-' + tag, nm + ' Lessons', 'type', [tag, 'type', 'tutor'], [mv(who, 'type', { type: t }), { op: 'pp', who, ups: [0, 1, 2, 3] }]);
 }
 
@@ -156,23 +158,23 @@ const comboSyn = (id, name, needs, text, ops) => SYN.push(Object.freeze({ id, ki
 const multSyn = (id, name, whenTag, min, boostTag, pm, text) => SYN.push(Object.freeze({ id, kind: 'mult', name, when: Object.freeze({ tag: whenTag, min }), boost: Object.freeze({ tag: boostTag, pm }), text }));
 const lv = (need, name, text, ops) => ({ need, name, text, ops });
 
-tagSyn('tempo', 'speed', [lv(3, 'Tempo', 'Speed EVs +40 on every Pokemon', [ev('all', { spe: 40 })]), lv(5, 'Blitz', 'Speed EVs +80 and Attack EVs +30', [ev('all', { spe: 80, best: 30 })])]);
+tagSyn('tempo', 'speed', [lv(3, 'Tempo', 'Speed EVs +40 on every Pokemon', [ev('all', { spe: 40 })]), lv(5, 'Blitz', 'Speed EVs +80 and best attacking stat EVs +30', [ev('all', { spe: 80, best: 30 })])]);
 tagSyn('bastion', 'bulk', [lv(3, 'Bastion', 'HP EVs +40 on every Pokemon', [ev('all', { hp: 40 })]), lv(5, 'Citadel', 'HP, Defense and Special Defense EVs +60', [ev('all', { hp: 60, def: 60, spd: 60 })])]);
 tagSyn('onslaught', 'offense', [lv(3, 'Onslaught', 'Best attacking stat EVs +40', [ev('all', { best: 40 })]), lv(5, 'Annihilation', 'Best attacking stat EVs +90', [ev('all', { best: 90 })])]);
 tagSyn('full-kit', 'items', [lv(3, 'Full Kit', 'HP EVs +30', [ev('all', { hp: 30 })]), lv(5, 'Walking Armoury', 'HP EVs +50 and PP Ups on every move', [ev('all', { hp: 50 }), { op: 'pp', who: 'all', ups: 3 }])]);
 tagSyn('scholar', 'tutor', [lv(3, 'Scholar', 'PP Ups +2 on every move', [{ op: 'pp', who: 'all', ups: 2 }]), lv(5, 'Professor', 'PP Ups +3 and best attacking stat EVs +50', [{ op: 'pp', who: 'all', ups: 3 }, ev('all', { best: 50 })])]);
 tagSyn('second-wind', 'recovery', [lv(3, 'Second Wind', 'HP EVs +40', [ev('all', { hp: 40 })]), lv(5, 'Lifeline', 'HP EVs +80 and Special Defense EVs +40', [ev('all', { hp: 80, spd: 40 })])]);
 tagSyn('keen-edge', 'crit', [lv(2, 'Keen Edge', 'Best attacking stat EVs +30', [ev('all', { best: 30 })]), lv(3, 'Executioner', 'Best attacking stat EVs +70 and Speed +30', [ev('all', { best: 70, spe: 30 })])]);
-tagSyn('dominator', 'foe', [lv(3, 'Intimidator', 'Every trainer: EVs cut by 10%', [{ op: 'foe-ev-cut', cut: 100 }]), lv(5, 'Dominator', 'Every trainer brings one Pokemon fewer', [{ op: 'foe-size', add: -1 }, { op: 'foe-ev-cut', cut: 100 }])]);
-tagSyn('windfall', 'economy', [lv(3, 'Windfall', 'Every offer shows one more ball', [{ op: 'run', offer: 1 }]), lv(5, 'Jackpot', 'Boss offers show one more ball and Fortune is stronger', [{ op: 'run', bossOffer: 1, fortune: 1 }])]);
+tagSyn('dominator', 'foe', [lv(3, 'Intimidator', 'Every trainer: EVs cut by 10%', [{ op: 'foe-ev-cut', cut: 100 }]), lv(5, 'Dominator', 'Every trainer brings one Pokemon fewer and their EVs are cut by 10%', [{ op: 'foe-size', add: -1 }, { op: 'foe-ev-cut', cut: 100 }])]);
+tagSyn('windfall', 'economy', [lv(3, 'Windfall', 'Every offer shows one more ball', [{ op: 'run', offer: 1 }]), lv(5, 'Jackpot', 'Every offer shows one more ball (a boss offer two more) and Fortune is stronger', [{ op: 'run', offer: 1, bossOffer: 1, fortune: 1 }])]);
 tagSyn('daredevil', 'risk', [lv(2, 'Daredevil', 'Best attacking stat EVs +40', [ev('all', { best: 40 })]), lv(3, 'Death Wish', 'Best attacking stat EVs +100 and Speed +60', [ev('all', { best: 100, spe: 60 })])]);
 tagSyn('study-hall', 'genes', [lv(2, 'Study Hall', 'IVs raised to at least 20', [{ op: 'iv', who: 'all', min: 20 }]), lv(3, 'Honours Class', 'IVs raised to 31', [{ op: 'iv', who: 'all', set: 31 }])]);
 tagSyn('overtrained', 'evs', [lv(4, 'Overtrained', 'EVs +15 in every stat', [ev('all', { all: 15 })]), lv(6, 'Peak Condition', 'EVs +30 in every stat', [ev('all', { all: 30 })])]);
 for (const t of TYPE_IDS) {
   const tag = typeTag(t), nm = TYPE_NAMES[t], who = 'type:' + t;
-  tagSyn('affinity-' + tag, tag, [lv(2, nm + ' Affinity', nm + ' Pokemon: best attacking stat EVs +30 and Speed +20', [ev(who, { best: 30, spe: 20 })]), lv(3, nm + ' Mastery', nm + ' Pokemon: best attacking stat EVs +70, HP +40 and a favourable nature', [ev(who, { best: 70, hp: 40 }), { op: 'nature', who, rule: 'attacker' }])]);
+  tagSyn('affinity-' + tag, tag, [lv(2, nm + ' Affinity', nm + ' Pokemon: best attacking stat EVs +30 and Speed +20', [ev(who, { best: 30, spe: 20 })]), lv(3, nm + ' Mastery', nm + ' Pokemon: best attacking stat EVs +70, HP +40, Speed +20 and a favourable nature', [ev(who, { best: 70, hp: 40, spe: 20 }), { op: 'nature', who, rule: 'attacker' }])]);
 }
-comboSyn('hit-and-run', 'Hit and Run', ['speed-training', 'priority-tutor'], 'Speed EVs +40 and Attack EVs +30', [ev('all', { spe: 40, best: 30 })]);
+comboSyn('hit-and-run', 'Hit and Run', ['speed-training', 'priority-tutor'], 'Speed EVs +40 and best attacking stat EVs +30', [ev('all', { spe: 40, best: 30 })]);
 comboSyn('iron-fortress', 'Iron Fortress', ['iron-wall', 'mind-shield'], 'HP EVs +60', [ev('all', { hp: 60 })]);
 comboSyn('glass-and-steel', 'Glass and Steel', ['glass-cannon', 'life-orb-squad'], 'Best attacking stat EVs +60', [ev('all', { best: 60 })]);
 comboSyn('sash-and-protect', 'Cornered Rat', ['focus-sash-all', 'protect-tutor'], 'Speed EVs +50 and HP +30', [ev('all', { spe: 50, hp: 30 })]);
@@ -186,12 +188,12 @@ comboSyn('lucky-seven', 'Lucky Streak', ['fortune', 'wider-choice', 'scouting-re
 comboSyn('all-in', 'All In', ['devils-bargain', 'double-or-nothing', 'berserker'], 'Best attacking stat and Speed EVs +80', [ev('all', { best: 80, spe: 80 })]);
 comboSyn('coverage-king', 'Coverage King', ['coverage-tutor', 'stab-tutor', 'power-tutor'], 'Best attacking stat EVs +60 and PP Ups on every move', [ev('all', { best: 60 }), { op: 'pp', who: 'all', ups: 3 }]);
 comboSyn('cold-open', 'Cold Open', ['hazard-tutor', 'status-tutor'], 'Lead Pokemon: HP and Speed EVs +60', [ev('slot0', { hp: 60, spe: 60 })]);
-multSyn('adrenaline', 'Adrenaline', 'speed', 2, 'offense', 1250, 'Offense families are 25% stronger');
-multSyn('bulwark', 'Bulwark', 'bulk', 2, 'recovery', 1300, 'Recovery families are 30% stronger');
-multSyn('precision', 'Precision', 'crit', 2, 'setup', 1250, 'Setup families are 25% stronger');
-multSyn('quartermaster', 'Quartermaster', 'items', 3, 'tutor', 1200, 'Tutor families are 20% stronger');
-multSyn('overconfidence', 'Overconfidence', 'risk', 2, 'offense', 1300, 'Offense families are 30% stronger');
-multSyn('methodical', 'Methodical', 'evs', 3, 'genes', 1250, 'Genetic families are 25% stronger');
+multSyn('adrenaline', 'Adrenaline', 'speed', 2, 'offense', 1250, 'Offense families give 25% more EVs');
+multSyn('bulwark', 'Bulwark', 'bulk', 2, 'recovery', 1300, 'Recovery families give 30% more EVs');
+multSyn('precision', 'Precision', 'crit', 2, 'setup', 1250, 'Setup families give 25% more EVs');
+multSyn('quartermaster', 'Quartermaster', 'items', 3, 'tutor', 1200, 'Tutor families give 20% more EVs');
+multSyn('overconfidence', 'Overconfidence', 'risk', 2, 'offense', 1300, 'Offense families give 30% more EVs');
+multSyn('methodical', 'Methodical', 'evs', 3, 'genes', 1250, 'Genetic families give 25% more EVs');
 
 export const SYNERGIES = Object.freeze(SYN);
 export const SYNERGY_BY_ID = Object.freeze(Object.fromEntries(SYN.map((s) => [s.id, s])));
@@ -222,6 +224,9 @@ export function synergyState(held) {
 const clone = (x) => JSON.parse(JSON.stringify(x));
 const supCache = new WeakMap();
 const supOf = (pack) => { let s = supCache.get(pack); if (!s) { s = engineSupports(pack); supCache.set(pack, s); } return s; };
+const legalCache = new WeakMap();
+/** rules.js legalMoves, remembered per pack (a species' legal moves at a level never change; the tutors and Defang ask for them on every floor of every fight the dead-ball filter builds). Callers only read it. */
+const legalOf = (pack, species, level, R) => { let m = legalCache.get(pack); if (!m) { m = new Map(); legalCache.set(pack, m); } const k = species + ':' + level + ':' + (typeof R === 'string' ? R : JSON.stringify(R)); let v = m.get(k); if (!v) { v = legalMoves(pack, species, level, R); m.set(k, v); } return v; };
 const nameCache = new WeakMap();
 const nameIndex = (pack, key, list) => { let c = nameCache.get(pack); if (!c) { c = {}; nameCache.set(pack, c); } if (!c[key]) { const m = new Map(); for (const x of list) if (x && x.name && !m.has(x.name)) m.set(x.name, x.id); c[key] = m; } return c[key]; };
 const itemId = (pack, name) => nameIndex(pack, 'items', pack.items).get(name);
@@ -265,11 +270,11 @@ function statKeys(pack, rec, k) {
 
 const FIXED_ITEMS = { leftovers: 'Leftovers', 'life-orb': 'Life Orb', 'focus-sash': 'Focus Sash', sitrus: 'Sitrus Berry', 'razor-claw': 'Razor Claw', lum: 'Lum Berry', 'scope-lens': 'Scope Lens', 'rocky-helmet': 'Rocky Helmet', 'weakness-policy': 'Weakness Policy', 'shell-bell': 'Shell Bell', 'quick-claw': 'Quick Claw', boots: 'Heavy-Duty Boots', balloon: 'Air Balloon', vest: 'Assault Vest' };
 const TYPE_ITEMS = { 1: ['Silk Scarf'], 2: ['Black Belt'], 3: ['Sharp Beak'], 4: ['Poison Barb'], 5: ['Soft Sand'], 6: ['Hard Stone'], 7: ['Silver Powder'], 8: ['Spell Tag'], 9: ['Metal Coat'], 11: ['Charcoal'], 12: ['Mystic Water'], 13: ['Miracle Seed'], 14: ['Magnet'], 15: ['Twisted Spoon'], 16: ['Never-Melt Ice'], 17: ['Dragon Fang'], 18: ['Black Glasses', 'BlackGlasses'], 19: ['Pixie Plate', 'Fairy Feather'] };
-/** The item id a rule gives this Pokemon, or 0 when there is none (the engine can not run it, or the pack lacks it). */
-export function itemFor(pack, rec, rule) {
+/** The item id a rule gives this Pokemon, or 0 when there is none (the engine can not run it, or the pack lacks it). `type` (the 'plate' rule): the type whose item it is; without it, the Pokemon's first type. */
+export function itemFor(pack, rec, rule, type) {
   const sup = supOf(pack);
   const names = rule === 'choice' ? [bestAttack(pack, rec) === 'atk' ? 'Choice Band' : 'Choice Specs'] : rule === 'power-band' ? [bestAttack(pack, rec) === 'atk' ? 'Muscle Band' : 'Wise Glasses']
-    : rule === 'pinch' ? [bestAttack(pack, rec) === 'atk' ? 'Liechi Berry' : 'Petaya Berry'] : rule === 'plate' ? (TYPE_ITEMS[typesOf(pack, rec)[0]] || []) : [FIXED_ITEMS[rule]];
+    : rule === 'pinch' ? [bestAttack(pack, rec) === 'atk' ? 'Liechi Berry' : 'Petaya Berry'] : rule === 'plate' ? (TYPE_ITEMS[type !== undefined ? type : typesOf(pack, rec)[0]] || []) : [FIXED_ITEMS[rule]];
   for (const n of names) { const id = n && itemId(pack, n); if (id && sup.items.has(id)) return id; }
   return 0;
 }
@@ -298,7 +303,7 @@ const hasStab = (pack, rec, id) => typesOf(pack, rec).includes(pack.moves[id].ty
 
 function pickTutor(pack, R, rec, kind, typeId) {
   const sup = supOf(pack), have = new Set(rec.moves.map((m) => m.id));
-  const legal = legalMoves(pack, rec.species, rec.level, R).filter((id) => sup.moves.has(id) && !have.has(id));
+  const legal = legalOf(pack, rec.species, rec.level, R).filter((id) => sup.moves.has(id) && !have.has(id));
   const byName = (list) => { for (const n of list) { const id = moveId(pack, n); if (id && legal.includes(id)) return id; } return null; };
   const best = (pred) => { let b = null, bs = -1; for (const id of legal) { const m = pack.moves[id]; if (!isAttack(m) || !pred(m, id)) continue; const s = moveScore(m) * (hasStab(pack, rec, id) ? 3 : 2); if (s > bs || (s === bs && id < b)) { b = id; bs = s; } } return b; };
   const curTypes = new Set(rec.moves.map((m) => pack.moves[m.id]).filter(isAttack).map((m) => m.type));
@@ -339,7 +344,7 @@ function applyOp(ctx, recs, op, power, pm, tierNow) {
       for (const i of select(pack, recs, op.who || 'all')) {
         const r = recs[i];
         if (op.set) for (const k of Object.keys(op.set)) for (const s of statKeys(pack, r, k)) r.evs[s] = clamp(op.set[k], 0, 255);
-        if (op.add) for (const k of Object.keys(op.add)) { const n = A(op.add[k]); for (const s of statKeys(pack, r, k)) r.evs[s] = clamp(r.evs[s] + n, 0, 255); }
+        if (op.add) for (const k of Object.keys(op.add)) { const n = op.op === 'foe-ev' ? N(op.add[k]) : A(op.add[k]); for (const s of statKeys(pack, r, k)) r.evs[s] = clamp(r.evs[s] + n, 0, 255); }          // (a multiplier scales the player's gains: never the EVs a curse gives the opponent)
         if (op.mul) { const f = N(op.mul); for (const s of STATS) r.evs[s] = clamp(mulPm(r.evs[s], f), 0, 255); }
       }
       return;
@@ -347,7 +352,7 @@ function applyOp(ctx, recs, op, power, pm, tierNow) {
     case 'iv': for (const i of select(pack, recs, op.who || 'all')) { const r = recs[i]; for (const s of STATS) r.ivs[s] = op.set !== undefined ? clamp(op.set, 0, 31) : clamp(Math.max(r.ivs[s], N(op.min)), 0, 31); } return;
     case 'nature': for (const i of select(pack, recs, op.who || 'all')) { const n = natureFor(pack, recs[i], op.rule); if (n !== null) recs[i].nature = n; } return;
     case 'ability': for (const i of select(pack, recs, op.who || 'all')) { const sp = spOf(pack, recs[i]), a = sp.abilities[op.slot]; if (a && supOf(pack).abilities.has(a)) recs[i].abilitySlot = op.slot; } return;
-    case 'item': for (const i of select(pack, recs, op.who || 'all')) { const r = recs[i]; if (op.strip) { r.item = 0; continue; } if (op.empty && r.item) continue; const id = itemFor(pack, r, op.give); if (id) r.item = id; } return;
+    case 'item': for (const i of select(pack, recs, op.who || 'all')) { const r = recs[i]; if (op.strip) { r.item = 0; continue; } if (op.empty && r.item) continue; const id = itemFor(pack, r, op.give, op.type); if (id) r.item = id; } return;
     case 'pp': for (const i of select(pack, recs, op.who || 'all')) { const u = clamp(N(op.ups), 0, 3); for (const m of recs[i].moves) m.ppUps = Math.max(m.ppUps || 0, u); } return;
     case 'move': for (const i of select(pack, recs, op.who || 'all')) {
       const r = recs[i], id = pickTutor(pack, ctx.R, r, op.kind, op.type);
@@ -376,13 +381,16 @@ const srcId = (src) => (src.fam ? src.fam.id : src.syn.id);
 /** The player's team after every held buff: a NEW array of NEW records (the input is never touched). */
 export function applyTeam(pack, recs, held, o = {}) {
   const ctx = ctxOf(pack, o), out = clone(recs);
+  const pp = [];          // PP Ups are given LAST: "PP Ups N on every move" includes a move a tutor taught after the PP family was taken (they only ever raise a move's PP Ups, so order among them is moot)
   for (const src of sources(held, ctx.cfg)) {
     const tier = tierOfPower(src.p);
     for (const op of src.ops) {
       if (op.op === 'gamble') { const branch = gambleRoll(ctx, srcId(src)) < op.pm ? op.then : op.else; for (const b of branch) if (sideOf(b) === 'team') applyOp(ctx, out, b, src.p, src.pm, tier); continue; }
+      if (op.op === 'pp') { pp.push([op, src.p, src.pm, tier]); continue; }
       if (sideOf(op) === 'team') applyOp(ctx, out, op, src.p, src.pm, tier);
     }
   }
+  for (const [op, p, pm, tier] of pp) applyOp(ctx, out, op, p, pm, tier);
   return out;
 }
 
@@ -421,7 +429,7 @@ export function applyFoe(pack, recs, held, o = {}) {
           const atk = r.moves.map((m, i) => ({ i, m: pack.moves[m.id] })).filter((x) => isAttack(x.m)).sort((a, b) => moveScore(b.m) - moveScore(a.m) || a.i - b.i);
           if (atk.length < 2) break;
           const cap = Math.floor(moveScore(atk[0].m) * 0.6), sup = supOf(pack), have = new Set(r.moves.map((m) => m.id));
-          const weaker = legalMoves(pack, r.species, r.level, ctx.R).filter((id) => sup.moves.has(id) && !have.has(id) && isAttack(pack.moves[id]) && pack.moves[id].power >= 40 && moveScore(pack.moves[id]) <= cap);
+          const weaker = legalOf(pack, r.species, r.level, ctx.R).filter((id) => sup.moves.has(id) && !have.has(id) && isAttack(pack.moves[id]) && pack.moves[id].power >= 40 && moveScore(pack.moves[id]) <= cap);
           if (weaker.length) r.moves[atk[0].i] = { id: weaker[ctx.rng(weaker.length)], ppUps: 0 };
         }
       }
@@ -429,6 +437,26 @@ export function applyFoe(pack, recs, held, o = {}) {
     for (const op of src.ops) run(op);
   }
   return out;
+}
+
+/**
+ * What a held list does to the OPPONENT, in amounts (no records built): foeMods, and the amount of every op that edits the opponent's records, a gamble's both branches included. Two held lists with the same
+ * string build the same trainers; tower.js reads it to drop a dead ball without building a fight (a different string still needs the fights to tell: a cut at its cap, a team at its smallest).
+ */
+export function foeSig(held, o = {}) {
+  const cfg = o.cfg || CONFIG, foeOps = [];
+  for (const src of sources(held, cfg)) {
+    const tier = tierOfPower(src.p), id = srcId(src);
+    const walk = (op, branch) => {
+      if (op.tier !== undefined && tier < op.tier) return;
+      if (op.op === 'gamble') { foeOps.push(id + ':gamble:' + op.pm); for (const b of op.then) walk(b, 'then'); for (const b of op.else) walk(b, 'else'); return; }
+      if (op.op === 'foe-ev') foeOps.push(id + ':' + branch + ':foe-ev:' + (op.who || 'all') + ':' + Object.keys(op.add).map((k) => k + scaleAt(op.add[k], src.p, cfg)).join());
+      else if (op.op === 'foe-defang') foeOps.push(id + ':defang:' + scaleAt(op.n, src.p, cfg));
+      else if (op.op === 'foe-ability0' || op.op === 'foe-neutral') foeOps.push(op.op);          // (once is all it can do: two families that both reset natures are one reset)
+    };
+    for (const op of src.ops) walk(op, null);
+  }
+  return JSON.stringify([foeMods(held, { cfg }), [...new Set(foeOps)].sort()]);
 }
 
 /** Does this config hand out retries at all? (The words of Extra Life say what a life is spent INSTEAD of: a retry where there are retries, the end of the run where there are none.) */
@@ -462,27 +490,36 @@ const STAT_WORD = { best: 'best attacking stat', worst: 'weaker attacking stat',
 const WHO_WORD = (w) => (w === 'all' ? 'team' : w === 'slot0' ? 'lead' : w === 'last' ? 'last member' : w === 'weakest' ? 'weakest member' : w === 'strongest' ? 'strongest member' : w === 'attacks3' ? 'attackers' : w.startsWith('type:') ? TYPE_NAMES[Number(w.slice(5))] + ' members' : w);
 const NATURE_WORD = { attacker: 'an attacking', swift: 'a Speed-boosting', sturdy: 'a bulk-boosting', neutral: 'a neutral' };
 const KIND_WORD = { coverage: 'a coverage attack', stab: 'a strong same-type attack', power: 'a powerful attack', crit: 'a high-critical-hit attack', heal: 'a healing move', protect: 'Protect', priority: 'a priority attack', status: 'a status move', setup: 'a setup move', hazard: 'an entry hazard', type: 'a move of its type' };
+const EV_SHOWN = (n) => clamp(n, -255, 255);          // an EV is 0..255: a larger change is shown as what a record can take (the 2026-12-05 audit: "+319")
+const listWords = (ws) => (ws.length < 2 ? ws.join('') : ws.slice(0, -1).join(', ') + ' and ' + ws[ws.length - 1]);
 const ITEM_WORD = { leftovers: 'Leftovers', 'life-orb': 'Life Orb', 'focus-sash': 'Focus Sash', sitrus: 'a Sitrus Berry', 'razor-claw': 'Razor Claw', lum: 'a Lum Berry', 'scope-lens': 'Scope Lens', 'rocky-helmet': 'Rocky Helmet', 'weakness-policy': 'Weakness Policy', 'shell-bell': 'Shell Bell', 'quick-claw': 'Quick Claw', boots: 'Heavy-Duty Boots', balloon: 'an Air Balloon', vest: 'Assault Vest', choice: 'a matching Choice item', 'power-band': 'a matching Muscle Band / Wise Glasses', pinch: 'a matching pinch berry', plate: 'a matching type item' };
 /** One line for what a list of ops does at a power (numbers are the exact ones the interpreter uses, multiplier included). */
 export function describeOps(ops, power, o = {}) {
   const cfg = o.cfg || CONFIG, pm = o.pm || 1000, tier = tierOfPower(power), A = (v) => mulPm(scaleAt(v, power, cfg), pm), N = (v) => scaleAt(v, power, cfg), out = [];
   const sgn = (n) => (n >= 0 ? '+' + n : String(n));
+  let taught = null;          // the moves taught by the ops just before, for one who: "team: learn a coverage attack, a strong same-type attack and a priority attack if they can"
   const each = (op) => {
+    if (op.op !== 'move' || (op.tier !== undefined && tier < op.tier)) { if (op.tier === undefined || tier >= op.tier) taught = null; }
     if (op.tier !== undefined && tier < op.tier) return;
     switch (op.op) {
       case 'ev': case 'foe-ev': {
         const who = op.op === 'foe-ev' ? 'Opponent' : WHO_WORD(op.who || 'all');
-        if (op.set) for (const k of Object.keys(op.set)) out.push(who + ': ' + STAT_WORD[k] + ' EVs set to ' + op.set[k]);
-        if (op.add) { const parts = Object.keys(op.add).map((k) => ({ k, n: A(op.add[k]) })).filter((x) => x.n !== 0).map((x) => STAT_WORD[x.k] + ' ' + sgn(x.n)); if (parts.length) out.push(who + ' EVs: ' + parts.join(', ')); }
+        if (op.set) { const by = new Map(); for (const k of Object.keys(op.set)) { const v = op.set[k]; if (!by.has(v)) by.set(v, []); by.get(v).push(STAT_WORD[k]); } for (const [v, ws] of by) out.push(who + ': ' + listWords(ws) + ' EVs set to ' + v); }          // (stats set to one number are one sentence: "HP, Defense and Sp. Def EVs set to 0")
+        if (op.add) { const parts = Object.keys(op.add).map((k) => ({ k, n: EV_SHOWN(op.op === 'foe-ev' ? N(op.add[k]) : A(op.add[k])) })).filter((x) => x.n !== 0).map((x) => STAT_WORD[x.k] + ' ' + sgn(x.n)); if (parts.length) out.push(who + ' EVs: ' + parts.join(', ')); }
         if (op.mul) out.push(who + ': every EV x' + (N(op.mul) / 1000).toFixed(2));
         return;
       }
       case 'iv': out.push(WHO_WORD(op.who || 'all') + ': IVs ' + (op.set !== undefined ? 'set to ' + op.set : 'at least ' + N(op.min))); return;
       case 'nature': out.push(WHO_WORD(op.who || 'all') + ': ' + (NATURE_WORD[op.rule] || 'a ' + op.rule) + ' nature'); return;
       case 'ability': out.push(WHO_WORD(op.who || 'all') + ': hidden ability'); return;
-      case 'item': out.push(op.strip ? WHO_WORD(op.who || 'all') + ': held items removed' : WHO_WORD(op.who || 'all') + ': hold ' + (ITEM_WORD[op.give] || op.give) + (op.empty ? ' (if empty-handed)' : '')); return;
-      case 'pp': { const u = clamp(N(op.ups), 0, 3); if (u) out.push('PP Ups ' + u + ' on every move'); return; }
-      case 'move': out.push(WHO_WORD(op.who || 'all') + ': learn ' + (KIND_WORD[op.kind] || op.kind) + ' if they can'); return;
+      case 'item': out.push(op.strip ? WHO_WORD(op.who || 'all') + ': held items removed' : WHO_WORD(op.who || 'all') + ': hold ' + (op.give === 'plate' && TYPE_NAMES[op.type] ? 'the ' + TYPE_NAMES[op.type] + '-type item' : (ITEM_WORD[op.give] || op.give)) + (op.empty ? ' (if empty-handed)' : '')); return;
+      case 'pp': { const u = clamp(N(op.ups), 0, 3); if (u) out.push((op.who && op.who !== 'all' ? WHO_WORD(op.who) + ': ' : '') + 'PP Ups ' + u + ' on every move'); return; }
+      case 'move': {
+        const who = WHO_WORD(op.who || 'all'), kind = KIND_WORD[op.kind] || op.kind;
+        if (taught && taught.who === who) taught.kinds.push(kind); else { taught = { who, kinds: [kind], at: out.length }; out.push(''); }
+        out[taught.at] = who + ': learn ' + listWords(taught.kinds) + ' if they can';
+        return;
+      }
       case 'gamble': out.push('A coin each floor: heads, ' + (describeOps(op.then, power, o) || 'nothing') + '; tails, ' + (describeOps(op.else, power, o) || 'nothing')); return;
       case 'foe-size': out.push('Trainers bring ' + (N(op.add) < 0 ? Math.abs(N(op.add)) + ' fewer' : N(op.add) + ' more') + ' Pokemon'); return;
       case 'foe-ev-cut': { const c = mulPm(N(op.cut), pm); if (c) out.push('Trainer EVs cut by ' + c / 10 + '%'); return; }

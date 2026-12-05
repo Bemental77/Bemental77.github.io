@@ -38,12 +38,15 @@ export const TGEOM = Object.freeze({
   list: Object.freeze({ x: 12, y: 10, w: 216, pitch: 12, rows: 7, top: 14 }),                // the buff / achievement lists: a header line, then 7 rows at the main menu's own row pitch
   detail: Object.freeze({ x: 12, y: 12, w: 216, h: 92 }),
   balls: Object.freeze({ cy: 31, lift: 5, sheet: 32 }),
-  info: Object.freeze({ x: 12, y: 54, w: 216, h: 50 }),
+  info: Object.freeze({ x: 12, y: 50, w: 216, h: 56 }),                                       // the offer's info window: the name, then FOUR rows (tower_screen.js offerInfo), its ring clear of the balls above and the message box below
   skip: Object.freeze({ x: 182, y: 1, w: 50, h: 14 }),
   yes: Object.freeze({ x: 152, y: 119, w: 36, h: 16 }),
   no: Object.freeze({ x: 192, y: 119, w: 36, h: 16 }),
   msg: Object.freeze({ x: 0, y: 112, w: 240, h: 48 }),                                         // the message box: a tap on it turns the page of a long text
+  sets: Object.freeze({ x: 12, y: 6, w: 216, h: 100, top: 12, pitch: 22, rows: 4, name: 64, icons: 76, iconPitch: 23 }),       // NEW RUN's TEAM list: a header line, then 4 rows of who over what (a class, a game), and the team's ROM icons
+  scout: Object.freeze({ x: 12, y: 12, w: 216, h: 92, top: 17, cell: 72, row: 37 }),           // the SCOUTING REPORT window: the trainer's name, then its Pokemon three to a row, a ROM icon over each name
 });
+const SET = 'set:';          // the prefix of a team id that names a Tower set (tower_session.js SET_PREFIX: the page builds the team from it)
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
 /** The screens to walk through to reach `path` from the main menu, outermost first ('tower-offer' -> ['tower', 'tower-offer']; the main menu -> []). The page seeds the browser's history with these, so a Tower screen the page was
@@ -130,10 +133,13 @@ export function speakTower(v) {
     if (t.kind === 'tower' && t.status) parts.push(('Floor ' + t.status.floor + ' of ' + t.status.floors + '. ' + (said && !msg.includes(said) ? said : '') + (t.status.lives > 0 ? ' Extra lives: ' + t.status.lives + '.' : '')).replace(/\s+/g, ' ').trim());
     if (msg) parts.push(msg);
   }
+  if (t.scout) parts.push('Scouting report, ' + t.scout.name + (t.scout.boss ? ', a boss' : '') + ': ' + t.scout.names.join(', ') + '.');
+  if (t.sets) { const r = t.sets.rows[t.sets.cursor]; if (r) parts.push('Team ' + (t.sets.abs + 1) + ' of ' + t.sets.total + ': ' + r.name + ', ' + KIND_SAYS[r.kind] + (r.names && r.names.length ? ': ' + r.names.join(', ') : '') + '.'); }
   if (t.balls) parts.push('Buffs: ' + t.balls.map((b, i) => (i === t.cursor ? 'selected ' : '') + b.rarity + ' ' + b.name + ': ' + b.effectText).join('; ') + '.');
   if (v.menu) parts.push(v.menu.rows.map((r, i) => (i === v.menu.cursor ? 'selected ' : '') + r.label + (r.value !== undefined ? ' ' + r.value : '')).join(', ') + '.');
   return parts.join(' ');
 }
+const KIND_SAYS = { random: 'a random team of six', team: 'one of your saved teams', rom: 'a party from this game', famous: 'a famous team' };
 /** Row spacing of a menu of n rows: the same rule as hub_model.js menuPitch (a test pins that they agree; importing it would make a cycle). */
 export const pitchFor = (n) => (n > 7 ? 12 : n > 6 ? 14 : 16);
 const cycle = (list, cur, dir) => list[(list.indexOf(cur) + dir + list.length) % list.length];
@@ -177,12 +183,13 @@ export function createTowerHub(env) {
   const S = {
     profileId: null,
     cursor: { tower: 0, 'tower-new': 0 },
-    nw: { team: 'random', format: '3v3', formatTouched: false, token: 0 },
+    nw: { team: 'random', format: '3v3', formatTouched: false, token: 0, picked: null },          // (picked: the set last chosen from the TEAM list on this visit; the arrows keep it in their round)
     offer: { cursor: 0, confirm: null },
     buffs: { tab: 0, cursor: 0, offset: 0, detail: false, pageKey: '', page: 0 },
     ach: { cursor: 0, offset: 0, pageKey: '', page: 0 },
     confirm: null,                      // { kind: 'giveup', cursor } on the home screen
     hover: null, autoDone: false, flash: null,
+    overlay: null,                      // a window over the menu: { kind: 'scout' } on the home (the next trainer's Pokemon), { kind: 'sets', cursor } on NEW RUN (the TEAM list)
     tokenSeq: 0,                        // numbers the visits to NEW RUN (the START effect carries the visit's number)
   };
   const measureText = (s) => (typeof env.measure === 'function' ? env.measure(String(s)) : String(s).length * 7);
@@ -198,9 +205,25 @@ export function createTowerHub(env) {
   const writable = () => { const p = prof(); return !!p && !p.readOnly; };
   const teamsOf = (p) => (p ? p.teams.filter((t) => t.legal && t.ruleset === TOWER_RULESET && t.size >= 1) : []);
 
+  const setsOf = () => { const t = tw(); return t && Array.isArray(t.sets) ? t.sets : []; };
+  const chosenSet = () => (typeof S.nw.picked === 'string' ? setsOf().find((s) => SET + s.id === S.nw.picked) || null : null);
+  /** What the arrows of the TEAM row cycle through: a random team, the saved teams, and the set chosen from the list (when one is). */
   function teamChoices() {
+    const p = prof(), cs = chosenSet();
+    return [{ id: 'random', name: 'RANDOM TEAM', size: 6 }].concat(teamsOf(p).map((t) => ({ id: t.id, name: t.name, size: t.size })), cs ? [{ id: SET + cs.id, name: cs.name, size: cs.size }] : []);
+  }
+  /** The TEAM list (A on the TEAM row): a random team, the saved teams, then every Tower set (tower_sets.js, in the Tower's data). */
+  function listChoices() {
     const p = prof();
-    return [{ id: 'random', name: 'RANDOM TEAM', size: 6 }].concat(teamsOf(p).map((t) => ({ id: t.id, name: t.name, size: t.size })));
+    return [{ id: 'random', name: 'RANDOM TEAM', who: 'RANDOM', tag: 'SIX AT RANDOM', size: 6, kind: 'random', species: [], shiny: [], names: [] }]
+      .concat(teamsOf(p).map((t) => ({ id: t.id, name: t.name, who: t.name, tag: 'YOUR TEAM', size: t.size, kind: 'team', species: t.lead && t.lead.species ? [t.lead.species] : [], shiny: [], names: (t.names || []).slice() })))
+      .concat(setsOf().map((s) => ({ id: SET + s.id, name: s.name, who: s.who || s.name, tag: s.tag || '', size: s.size, kind: s.kind, species: s.species.slice(), shiny: (s.shiny || []).slice(), names: (s.names || []).slice(), lines: (s.lines || [s.text || '', '']).slice(0, 2) })));
+  }
+  /** The message for a choice of the TEAM list (and for the TEAM row): what the team is. */
+  function choiceWords(c) {
+    if (!c || c.id === 'random') return ['A random legal team of six.', 'A: choose a team or a set.'];
+    if (c.kind === 'team' || !c.lines) return [c.name + ' (' + c.size + ' Pokemon).', 'One of your saved teams.'];
+    return [c.lines[0] || '', c.lines[1] || ''];
   }
   function allowedFormats() { const c = teamChoices().find((t) => t.id === S.nw.team); return c && c.size < 3 ? ['6v6'] : FORMATS; }
   function normaliseNew() {
@@ -216,6 +239,7 @@ export function createTowerHub(env) {
     if (r && r.broken) rows.push({ id: 'drop', kind: 'item', label: 'DROP THIS RUN' });
     else if (r && r.phase === 'offer') rows.push({ id: 'offer', kind: 'item', label: 'CHOOSE A BUFF' });
     else if (r) rows.push({ id: 'fight', kind: 'item', label: (r.lostTry ? 'RETRY FLOOR ' : 'FIGHT: FLOOR ') + r.floor });          // (the same row and the same effect: the last try of this floor was lost, so the fight that waits is a try again)
+    if (scouted()) rows.push({ id: 'scout', kind: 'item', label: 'SCOUTING REPORT' });          // (Scouting Report held: who the next trainer brings, in a window of their ROM icons)
     if (r && !r.broken) rows.push({ id: 'buffs', kind: 'item', label: 'MY BUFFS' });
     rows.push({ id: 'new', kind: 'item', label: 'NEW RUN', disabled: !writable() || !t });
     if (t && t.last) rows.push({ id: 'last', kind: 'item', label: 'LAST RUN' });
@@ -224,6 +248,7 @@ export function createTowerHub(env) {
     rows.push({ id: 'back', kind: 'button', label: 'BACK' });
     return rows;
   }
+  const scouted = () => { const r = run(); return !!r && !r.broken && r.phase === 'battle' && !!r.trainer && Array.isArray(r.trainer.species) && r.trainer.species.length > 0; };
   function newRows() {
     normaliseNew();
     const c = teamChoices().find((x) => x.id === S.nw.team);
@@ -252,6 +277,7 @@ export function createTowerHub(env) {
         if (r.lostTry) return t.saved === false ? ['This climb is NOT being saved:', 'this browser keeps no profiles.'] : ['The climb is saved on floor ' + r.floor + '.', retryWords(r.retry)];
         return r.trainer ? ['Next: ' + r.trainer.name + (r.trainer.boss ? ' (BOSS)' : ''), r.trainer.size + ' Pokemon, CPU ' + r.trainer.cpu.toUpperCase() + '. A to fight.'] : ['Floor ' + r.floor + ' is waiting.', 'A to fight.'];
       case 'offer': return ['Floor ' + (r.floor - 1) + ' is cleared!', 'Choose one buff to take along.'];
+      case 'scout': return ['Scouting Report: the Pokemon', 'the next trainer brings. A shows them.'];
       case 'drop': return ['This run cannot be read.', 'A gives it up so you can start again.'];
       case 'buffs': return ['What you hold, and how the', 'buffs combine with each other.'];
       case 'new': {
@@ -272,7 +298,7 @@ export function createTowerHub(env) {
     if (S.flash) return S.flash;
     const c = teamChoices().find((x) => x.id === S.nw.team);
     switch (row && row.id) {
-      case 'team': return S.nw.team === 'random' ? ['A random legal team of six.', 'Or pick one of your saved teams.'] : [(c ? c.name : '') + ' (' + (c ? c.size : 0) + ' Pokemon).', 'Standard rules only.'];
+      case 'team': { if (S.nw.team === 'random') return choiceWords(null); const lc = listChoices().find((x) => x.id === S.nw.team); return lc && lc.kind !== 'team' ? choiceWords(lc) : [(c ? c.name : '') + ' (' + (c ? c.size : 0) + ' Pokemon).', 'Standard rules only.']; }
       case 'format': return S.nw.format === '3v3' ? ['3v3: you pick 3 of your team', 'at each floor.'] : ['6v6: your whole team fights.', 'Smaller teams play this one.'];
       case 'start': return ['A starts the climb.', 'Floor 1 is next.'];
       default: return ['Back to the Tower.', ''];
@@ -332,9 +358,20 @@ export function createTowerHub(env) {
       out.menu = { rows: rs.map(({ values, ...r }) => r), cursor: cur };
       out.msg = S.confirm && path === 'tower' ? [S.confirm.kind === 'giveup' ? 'Give up this climb?' : '', S.confirm.kind === 'giveup' ? 'The run counts as over.' : ''] : (path === 'tower' ? helpHome(row) : helpNew(row));
       const lr = liveRun();
-      out.tower = { kind: path, panel: { lines: path === 'tower' ? panelLines() : panelLines() }, confirm: S.confirm && path === 'tower' ? { cursor: S.confirm.cursor } : null, state: loading ? 'loading' : ready ? 'ready' : 'unavailable',
+      out.tower = { kind: path, panel: { lines: path === 'tower' ? panelLines() : panelLines() }, confirm: S.confirm && path === 'tower' ? { cursor: S.confirm.cursor } : null, state: loading ? 'loading' : ready ? 'ready' : 'unavailable', scout: null, sets: null,
         // the climb's status in plain values (the status window draws its lines; the screen reader says these)
         status: path === 'tower' && lr ? { floor: lr.floor, floors: lr.floors, lostTry: lr.lostTry || null, retry: lr.retry ? { ...lr.retry } : null, lives: lr.lives, saved: !tw() || tw().saved !== false } : null };
+      // the window over the menu: the next trainer's Pokemon (home), or the TEAM list (NEW RUN)
+      if (path === 'tower' && S.overlay && S.overlay.kind === 'scout' && scouted()) {
+        const tr = run().trainer;
+        out.tower.scout = { floor: run().floor, name: tr.name, boss: !!tr.boss, size: tr.size, species: tr.species.slice(), names: (tr.names || []).slice(), shiny: (tr.shiny || []).slice() };
+        out.msg = ['Floor ' + run().floor + ': ' + tr.name + (tr.boss ? ' (BOSS)' : ''), 'A or B closes this.'];
+      }
+      if (path === 'tower-new' && S.overlay && S.overlay.kind === 'sets') {
+        const list = listChoices(), n = list.length, c = clamp(S.overlay.cursor, 0, n - 1), rows = TGEOM.sets.rows, off = Math.floor(c / rows) * rows;
+        out.tower.sets = { cursor: c - off, abs: c, offset: off, total: n, page: off / rows + 1, pages: Math.ceil(n / rows), rows: list.slice(off, off + rows).map((x) => ({ id: x.id, name: x.name, who: x.who, tag: x.tag, kind: x.kind, size: x.size, species: x.species.slice(), shiny: x.shiny.slice(), names: x.names.slice(), chosen: x.id === S.nw.team })) };
+        out.msg = choiceWords(list[c]);
+      }
       return out;
     }
     const r = liveRun();
@@ -377,10 +414,10 @@ export function createTowerHub(env) {
 
   /* ------------------------------------------------------------------------------------------ transitions */
   function enter(path) {
-    S.flash = null; S.confirm = null; S.hover = null;
+    S.flash = null; S.confirm = null; S.hover = null; S.overlay = null;
     if (path !== 'tower') S.autoDone = true;                 // only the HOME screen opens a pending offer by itself, and once: a player who has been on any other Tower screen has chosen where to be (B from the offer must not bounce back into it)
     if (path === 'tower') { const p = prof(); S.profileId = p ? p.id : S.profileId; }
-    if (path === 'tower-new') { S.nw = { team: 'random', format: '3v3', formatTouched: false, token: ++S.tokenSeq }; S.cursor['tower-new'] = 0; normaliseNew(); }
+    if (path === 'tower-new') { S.nw = { team: 'random', format: '3v3', formatTouched: false, token: ++S.tokenSeq, picked: null }; S.cursor['tower-new'] = 0; normaliseNew(); }
     if (path === 'tower-offer') S.offer = { cursor: 0, confirm: null };
     if (path === 'tower-buffs') S.buffs = { tab: 0, cursor: 0, offset: 0, detail: false, pageKey: '', page: 0 };
     if (path === 'tower-ach') S.ach = { cursor: 0, offset: 0, pageKey: '', page: 0 };
@@ -404,6 +441,8 @@ export function createTowerHub(env) {
     if (path === 'tower-buffs' && t && !r) return env.back();
     if (path === 'tower-last' && t && !t.last) return env.back();
     if (path === 'tower-new') normaliseNew();
+    if (path === 'tower' && S.overlay && S.overlay.kind === 'scout' && !scouted()) S.overlay = null;          // (the fight it was about is over)
+    if (path === 'tower-new' && S.overlay && S.overlay.kind === 'sets') S.overlay.cursor = clamp(S.overlay.cursor, 0, listChoices().length - 1);
     return [];
   }
 
@@ -418,6 +457,7 @@ export function createTowerHub(env) {
     switch (row.id) {
       case 'fight': return r && !r.broken ? [{ type: 'tower-fight', profileId: p.id, seed: r.seed, floor: r.floor }] : [];
       case 'offer': return env.go('tower-offer');
+      case 'scout': if (scouted()) S.overlay = { kind: 'scout' }; return [];
       case 'buffs': return env.go('tower-buffs');
       case 'drop': S.confirm = { kind: 'giveup', cursor: 1 }; return [];
       case 'new':
@@ -432,6 +472,7 @@ export function createTowerHub(env) {
     }
   }
   function pressHome(a) {
+    if (S.overlay && S.overlay.kind === 'scout') { if (a === 'a' || a === 'b' || a === 'start') S.overlay = null; return []; }
     if (S.confirm) {
       const c = S.confirm;
       if (a === 'left' || a === 'right' || a === 'up' || a === 'down') { c.cursor ^= 1; return []; }
@@ -456,7 +497,22 @@ export function createTowerHub(env) {
       default: return [];
     }
   }
+  /** The TEAM list: up / down a row, left / right a page, A chooses, B closes it with the choice as it was. */
+  function pressSets(a) {
+    const list = listChoices(), n = list.length, o = S.overlay, page = TGEOM.sets.rows;
+    switch (a) {
+      case 'up': o.cursor = (o.cursor + n - 1) % n; return [];
+      case 'down': o.cursor = (o.cursor + 1) % n; return [];
+      case 'left': case 'l': o.cursor = clamp(o.cursor - page, 0, n - 1); return [];
+      case 'right': case 'r': o.cursor = clamp(o.cursor + page, 0, n - 1); return [];
+      case 'a': { const c = list[clamp(o.cursor, 0, n - 1)]; S.overlay = null; if (c) { if (c.id.startsWith(SET)) S.nw.picked = c.id; S.nw.team = c.id; normaliseNew(); } return []; }
+      case 'b': case 'start': S.overlay = null; return [];
+      default: return [];
+    }
+  }
+  function openSets() { const list = listChoices(); S.flash = null; S.overlay = { kind: 'sets', cursor: Math.max(0, list.findIndex((c) => c.id === S.nw.team)) }; }
   function pressNew(a) {
+    if (S.overlay && S.overlay.kind === 'sets') return pressSets(a);
     const rs = newRows(), cur = S.cursor['tower-new'], row = rs[cur];
     const change = (dir) => {
       if (!row) return [];
@@ -471,6 +527,7 @@ export function createTowerHub(env) {
       case 'right': return change(1);
       case 'a':
         if (!row) return [];
+        if (row.id === 'team') { openSets(); return []; }          // (the list of every team and set; the arrows still cycle the random team and the saved ones)
         if (row.kind === 'choice') return change(1);
         if (row.id === 'back') return env.back();
         { const p = prof(); if (env.dataState() !== 'ready') return []; return [{ type: 'tower-new', profileId: p ? p.id : null, teamId: S.nw.team === 'random' ? null : S.nw.team, format: S.nw.format, token: S.nw.token }]; }
@@ -538,6 +595,12 @@ export function createTowerHub(env) {
 
   /* ------------------------------------------------------------------------------------------ pointer */
   function hit(path, x, y) {
+    if ((path === 'tower' || path === 'tower-new') && S.overlay) {
+      if (S.overlay.kind === 'scout') return { kind: 'overlay' };
+      const g = TGEOM.sets, y0 = g.y + g.top, n = listChoices().length, off = Math.floor(clamp(S.overlay.cursor, 0, n - 1) / g.rows) * g.rows, shown = Math.min(g.rows, n - off);
+      if (x >= g.x && x < g.x + g.w && y >= y0 && y < y0 + shown * g.pitch) return { kind: 'set', index: off + Math.floor((y - y0) / g.pitch) };
+      return { kind: 'overlay' };
+    }
     if (path === 'tower' || path === 'tower-new') {
       if (path === 'tower' && S.confirm) return inR(TGEOM.yes, x, y) ? { kind: 'yes' } : inR(TGEOM.no, x, y) ? { kind: 'no' } : null;
       const rs = menuRows(path), m = TGEOM.menu, pitch = pitchFor(rs.length);
@@ -573,6 +636,12 @@ export function createTowerHub(env) {
     const h = ev.x === undefined || ev.x === null ? null : hit(path, ev.x, ev.y);
     if (!h) { if (ev.kind === 'move') S.hover = null; return []; }
     const moving = ev.kind === 'move' || ev.kind === 'down';
+    if ((path === 'tower' || path === 'tower-new') && (h.kind === 'overlay' || h.kind === 'set')) {
+      if (h.kind === 'overlay') return ev.kind === 'click' && S.overlay && S.overlay.kind === 'scout' ? press(path, 'a') : [];          // (a tap closes the scouting window; outside the TEAM list's rows it does nothing)
+      const same = S.overlay.cursor === h.index;
+      S.overlay.cursor = h.index;
+      return ev.kind === 'click' && same ? press(path, 'a') : [];          // (a row is chosen by a tap on the row already selected, as the Tower's lists do)
+    }
     if (path === 'tower' || path === 'tower-new') {
       if (h.kind === 'yes' || h.kind === 'no') { if (moving) { if (S.confirm) S.confirm.cursor = h.kind === 'yes' ? 0 : 1; return []; } if (S.confirm) S.confirm.cursor = h.kind === 'yes' ? 0 : 1; return press(path, 'a'); }
       if (moving) { if (S.cursor[path] !== h.index) S.flash = null; S.cursor[path] = h.index; return []; }
@@ -622,6 +691,11 @@ export function createTowerHub(env) {
   }
 
   function rects(path) {
+    if ((path === 'tower' || path === 'tower-new') && S.overlay) {
+      if (S.overlay.kind === 'scout') return [{ ...TGEOM.scout }];
+      const g = TGEOM.sets, n = listChoices().length, off = Math.floor(clamp(S.overlay.cursor, 0, n - 1) / g.rows) * g.rows;
+      return Array.from({ length: Math.min(g.rows, n - off) }, (_, i) => ({ x: g.x, y: g.y + g.top + i * g.pitch, w: g.w, h: g.pitch }));
+    }
     if (path === 'tower' || path === 'tower-new') { const m = TGEOM.menu, rs = menuRows(path), pitch = pitchFor(rs.length); return rs.map((_, i) => ({ x: m.x - 4, y: m.y + i * pitch, w: m.w + 8, h: pitch })); }
     if (path === 'tower-offer') { const cs = ballCentres(offerBalls().length), h = TGEOM.balls.sheet; return cs.map((c) => ({ x: c.x - h / 2, y: c.y - h / 2, w: h, h })).concat([{ ...TGEOM.skip }]); }
     return [];
@@ -629,7 +703,7 @@ export function createTowerHub(env) {
 
   return {
     paths: TOWER_PATHS, enter, onData, view, press, pointer, hit, rects, menuRows,
-    state: () => JSON.parse(JSON.stringify({ profileId: prof() ? prof().id : null, cursor: S.cursor, nw: S.nw, offer: S.offer, buffs: S.buffs, ach: S.ach, confirm: S.confirm, autoDone: S.autoDone })),
+    state: () => JSON.parse(JSON.stringify({ profileId: prof() ? prof().id : null, cursor: S.cursor, nw: S.nw, offer: S.offer, buffs: S.buffs, ach: S.ach, confirm: S.confirm, autoDone: S.autoDone, overlay: S.overlay })),
     notify(lines) { S.flash = Array.isArray(lines) ? lines.slice(0, 2).map(String) : [String(lines), '']; },
     selectedProfileId: () => (prof() ? prof().id : null),
     setProfile(id) { S.profileId = id; },

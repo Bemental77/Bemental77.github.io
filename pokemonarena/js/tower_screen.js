@@ -9,6 +9,7 @@
 
 import { TGEOM, ballCentres } from './tower_hub.js';
 import { SCREEN_W, SCREEN_H } from './hub_model.js';
+import { useRom } from './tower_rom.js';
 
 const hex = (c) => { const n = parseInt(String(c).slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
 const ink = (c) => hex(c).map((v) => Math.round(v * 0.68));                  // the rarity colour darkened so that it reads on a white window
@@ -18,6 +19,7 @@ const GRADE_HEX = { green: '#4caf50', blue: '#42a5f5', purple: '#ab47bc', gold: 
 export function createTowerScreen(ui, h) {
   const { text, textRight, textCentre, width } = h;
   const TEXT = ui.TEXT, COL = ui.COL;
+  useRom(ui.rom);          // (the gym leaders' parties of the Tower's sets are read from these bytes: tower_sets.js)
   const scaled = new Map();
 
   /** The ROM ball sprite `index`, frame `fr`, doubled (nearest neighbour): { w: 32, h: 32, rgba }. */
@@ -73,6 +75,26 @@ export function createTowerScreen(ui, h) {
   }
 
   /* ------------------------------------------------------------------------------------------ the offer */
+  // THE INFO WINDOW under the balls: the ball's name, then INFO_ROWS rows of the small fonts. The effect text is shown WHOLE, never cut (before 2026-12-05 it was cut at two lines of 'small' with '...': 64 texts
+  // lost a clause, Titan Training five of its six stats): in 'small' when that fits the rows left, else in 'smallNarrow'. YOU HOLD IT (what the ball turns a held buff into) always has its row; the synergy
+  // it counts towards has one when a row is left (the full list is in MY BUFFS and in the message of the buff's own page).
+  const INFO_TOP = 14, INFO_PITCH = 10, INFO_ROWS = 4, INFO_FONTS = ['small', 'smallNarrow'];
+  /** The rows of the info window for a ball: { rows: [{ kind: 'effect' | 'stack' | 'synergy', font, text, x, y, px, max, bottom }], floor, effectLines } (the tests read it: every row fits, the effect reads back whole). */
+  function offerInfo(b) {
+    const G = TGEOM.info, max = G.w - 8, eff = String(b.effectText || '');
+    const stack = b.stacksInto ? 'YOU HOLD IT: ' + GRADE[b.stacksInto.from.tier].toUpperCase() + ' TO ' + GRADE[b.stacksInto.to.tier].toUpperCase() : null;
+    const sp = b.synergyProgress && b.synergyProgress[0];
+    const syn = sp ? (sp.gained ? 'NEW: ' : '') + sp.name.toUpperCase() + ' ' + sp.have + '/' + sp.need : null;
+    const room = INFO_ROWS - (stack ? 1 : 0);
+    // the first font in which the text leaves a row for the synergy; else the first in which it fits at all; else the one with the fewest lines (no text does: the tests check every one)
+    const cand = INFO_FONTS.map((fo) => ({ font: fo, lines: eff ? wrap(fo, eff, max) : [] }));
+    const pick = cand.find((c) => c.lines.length <= room - (syn ? 1 : 0)) || cand.find((c) => c.lines.length <= room) || cand.reduce((a, c) => (c.lines.length < a.lines.length ? c : a));
+    const font = pick.font, lines = pick.lines;
+    const rows = lines.map((s) => ({ kind: 'effect', font, text: s }));
+    if (stack) rows.push({ kind: 'stack', font: 'small', text: stack });
+    if (syn && rows.length < INFO_ROWS) rows.push({ kind: 'synergy', font: 'small', text: fitText('small', syn, max) });
+    return { rows: rows.map((r, i) => ({ ...r, x: G.x + 2, y: G.y + INFO_TOP + i * INFO_PITCH, px: width(r.font, r.text), max, bottom: G.y + INFO_TOP + i * INFO_PITCH + INFO_PITCH })), floor: G.y + G.h + 2, effectLines: lines };
+  }
   function drawOffer(f, t, tick) {
     f.rect(0, 0, SCREEN_W, SCREEN_H, ui.partyArt().bg);
     text(f, 'normal', 'THE TOWER  FLOOR ' + t.floor + ' CLEARED', 8, -2, TEXT.white, TEXT.dark);
@@ -86,16 +108,11 @@ export function createTowerScreen(ui, h) {
       const nm = h.fitFont(b.name, 150, ['normal', 'narrow', 'smallNarrow']);
       text(f, nm, fitText(nm, b.name, 150), G.info.x + 2, G.info.y + 1, b.curse ? COL.red : TEXT.dark);
       textRight(f, 'normal', b.rarity.toUpperCase(), G.info.x + G.info.w - 3, G.info.y + 1, ink(b.color), TEXT.shadow);
-      const eff = wrap('small', b.effectText || '', G.info.w - 8, 2);
-      eff.forEach((ln, i) => text(f, 'small', ln, G.info.x + 2, G.info.y + 16 + i * 10));
-      let y = G.info.y + 16 + eff.length * 10 + 2;
-      if (b.stacksInto) { text(f, 'small', 'YOU HOLD IT: ' + GRADE[b.stacksInto.from.tier].toUpperCase() + ' TO ' + GRADE[b.stacksInto.to.tier].toUpperCase(), G.info.x + 2, y, ink(GRADE_HEX[GRADE[b.stacksInto.to.tier]])); y += 10; }
-      const sp = b.synergyProgress && b.synergyProgress[0];
-      if (sp && y < G.info.y + G.info.h - 8) text(f, 'small', fitText('small', (sp.gained ? 'NEW: ' : '') + sp.name.toUpperCase() + ' ' + sp.have + '/' + sp.need, G.info.w - 8), G.info.x + 2, y, sp.gained ? COL.green : TEXT.dark);
+      for (const r of offerInfo(b).rows) text(f, r.font, r.text, r.x, r.y, r.kind === 'stack' ? ink(GRADE_HEX[GRADE[b.stacksInto.to.tier]]) : r.kind === 'synergy' && b.synergyProgress[0].gained ? COL.green : TEXT.dark);
     } else {
       text(f, 'normal', 'SKIP', G.info.x + 2, G.info.y + 1, TEXT.dark);
-      text(f, 'small', 'Take nothing from this offer.', G.info.x + 2, G.info.y + 16);
-      text(f, 'small', 'It will not come back.', G.info.x + 2, G.info.y + 26);
+      text(f, 'small', 'Take nothing from this offer.', G.info.x + 2, G.info.y + INFO_TOP);
+      text(f, 'small', 'It will not come back.', G.info.x + 2, G.info.y + INFO_TOP + INFO_PITCH);
     }
     chip(f, G.skip, 'SKIP', cur === n && !t.confirm);
     cs.forEach((c, i) => {
@@ -104,6 +121,36 @@ export function createTowerScreen(ui, h) {
       if (sel) outline(f, c.x - 19, c.y - 19 - lift, 38, 38, hex(bl.color), 2);
     });
     if (t.confirm) drawConfirm(f, t.confirm);
+  }
+
+  /* ------------------------------------------------------------------------------------------ the windows over the menu */
+  // NEW RUN's TEAM LIST: a page of four rows; each a name over what it is, and the team's Pokemon as their ROM party icons (the icons the party screens draw, clipped to the row)
+  function drawSets(f, s) {
+    const G = TGEOM.sets;
+    ui.drawWindow(f, G.x, G.y, G.w, G.h);
+    text(f, 'small', 'CHOOSE A TEAM', G.x + 10, G.y, TEXT.dark);
+    textRight(f, 'small', 'PAGE ' + s.page + '/' + s.pages, G.x + G.w - 3, G.y, TEXT.dark);
+    s.rows.forEach((row, i) => {
+      const y = G.y + G.top + i * G.pitch, sel = i === s.cursor;
+      if (sel) text(f, 'normal', '{CURSOR}', G.x + 1, y + 3, TEXT.dark);
+      const nf = h.fitFont(row.who, G.name, ['small', 'smallNarrow']);
+      text(f, nf, fitText(nf, row.who, G.name), G.x + 10, y + 1, row.chosen ? ink(GRADE_HEX.green) : TEXT.dark);          // (the team chosen now is green)
+      const kf = h.fitFont(row.tag, G.name, ['small', 'smallNarrow']);
+      text(f, kf, fitText(kf, row.tag, G.name), G.x + 10, y + 11, COL.line);
+      row.species.slice(0, 6).forEach((sp, k) => ui.drawIcon(f, sp, G.x + G.icons + k * G.iconPitch, y, { shiny: !!row.shiny[k], clip: [y, y + G.pitch], centerIn: [y, y + G.pitch] }));
+    });
+  }
+  // the SCOUTING REPORT: the next trainer's name, then its Pokemon three to a row, each a ROM party icon over its name
+  function drawScout(f, sc) {
+    const G = TGEOM.scout;
+    ui.drawWindow(f, G.x, G.y, G.w, G.h);
+    text(f, 'normal', fitText('normal', sc.name, G.w - 50), G.x + 2, G.y + 1, TEXT.dark);
+    if (sc.boss) textRight(f, 'normal', 'BOSS', G.x + G.w - 3, G.y + 1, COL.red, TEXT.shadow);
+    sc.species.slice(0, 6).forEach((sp, k) => {
+      const cx = G.x + (k % 3) * G.cell, cy = G.y + G.top + Math.floor(k / 3) * G.row;
+      ui.drawIcon(f, sp, cx + G.cell / 2 - 16, cy, { shiny: !!sc.shiny[k], clip: [cy, cy + 26], centerIn: [cy, cy + 26] });
+      textCentre(f, 'small', fitText('small', sc.names[k] || '', G.cell - 2), cx + G.cell / 2, cy + 26, TEXT.dark);
+    });
   }
 
   /* ------------------------------------------------------------------------------------------ the lists */
@@ -177,6 +224,8 @@ export function createTowerScreen(ui, h) {
         if (view.menu) h.drawMenu(f, view.menu);
         drawPanel(f, t.panel.lines);
         if (t.confirm) drawConfirm(f, t.confirm);
+        if (t.scout) drawScout(f, t.scout);
+        if (t.sets) drawSets(f, t.sets);
       } else if (t.kind === 'tower-offer') drawOffer(f, tt, view.tick | 0);
       else {
         f.rect(0, 0, SCREEN_W, SCREEN_H, ui.partyArt().bg);
@@ -188,6 +237,13 @@ export function createTowerScreen(ui, h) {
     /** What the tests measure: the status window's lines (panelWidths) and the LAST RUN window's two lines (lastWidths), each with the room it has. */
     panelWidths,
     lastWidths: (l) => lastLines(l).map((ln, i) => ({ what: 'last line ' + (i + 1), px: width('small', ln), max: TGEOM.detail.w - 8 })),
-    ball2x, wrap,
+    ball2x, wrap, offerInfo,
+    /** What the tests measure of the windows over the menu: every text of the TEAM list's page / of the scouting window, with the room it has. */
+    overlayWidths(t) {
+      const out = [];
+      if (t && t.sets) { const G = TGEOM.sets; out.push({ what: 'sets page', px: width('small', 'CHOOSE A TEAM') + 12 + width('small', 'PAGE ' + t.sets.page + '/' + t.sets.pages), max: G.w - 13 }); for (const r of t.sets.rows) { out.push({ what: 'set who ' + r.who, px: width(h.fitFont(r.who, G.name, ['small', 'smallNarrow']), r.who), max: G.name, cut: r.kind === 'team' }); out.push({ what: 'set tag ' + r.tag, px: width(h.fitFont(r.tag, G.name, ['small', 'smallNarrow']), r.tag), max: G.name }); } }
+      if (t && t.scout) { const G = TGEOM.scout; out.push({ what: 'scout name', px: width('normal', t.scout.name), max: G.w - 50 }); t.scout.names.forEach((n) => out.push({ what: 'scout ' + n, px: width('small', n), max: G.cell - 2 })); }
+      return out;
+    },
   };
 }

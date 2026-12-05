@@ -32,12 +32,13 @@
 
 import { CONFIG, TIERS } from './tower_config.js';
 import { newRun, battleSetup, recordFloorResult, takeBuff, markFighting, abandonRun, foldRunInto, offerView, floorTrainer, livesLeft, mix, parseRun, isBoss, retryInfo } from './tower.js';
-import { FAMILY_BY_ID, synergyState, describeOps, foeMods, tierOfPower, capOf } from './tower_buffs.js';
+import { FAMILY_BY_ID, synergyState, describeOps, foeMods, runEffects, tierOfPower, capOf } from './tower_buffs.js';
 import { evaluate, unlock, ACHIEVEMENTS, ACHIEVEMENT_BY_ID } from './achievements.js';
 import { randomTeam } from './matchctl.js';
 import { emptyTower, tryNumber, fewestRetriesOf } from './tower_record.js';
 import { teamFromProfile } from './teamcode.js';
 import { teamFromMons } from './matchctl.js';
+import { setList, setTeam, usePack, lastPack } from './tower_sets.js';
 
 const clone = (x) => JSON.parse(JSON.stringify(x));
 const refuse = (why, extra) => ({ applied: false, why, ...(extra || {}) });
@@ -192,8 +193,16 @@ export function reduceGiveUp(tower, { seed = null, now = 0, cfg = CONFIG }) {
   return { tower: c.tower, applied: true, run: c.run, events: [{ type: 'run-over', floor: cur.floor, gaveUp: true }], next: { step: 'over', floor: cur.floor }, newIds: c.newIds, finished: true };
 }
 
-/** A saved team as a Tower run keeps it: { name, recs, meta } in the engine's own record form (a snapshot: later edits to the saved team do not reach the run). Throws RangeError for a team that is not there. */
-export function teamSnapshot(profile, teamId) {
+/** The prefix of a team id that names a Tower set (tower_hub.js START: teamId 'set:' + the set's id). */
+export const SET_PREFIX = 'set:';
+/** A saved team as a Tower run keeps it: { name, recs, meta } in the engine's own record form (a snapshot: later edits to the saved team do not reach the run). Throws RangeError for a team that is not there.
+ *  A Tower set ('set:<id>'): { name, recs, meta, set } built from `pack` (by default the one the hub's data was last made with). */
+export function teamSnapshot(profile, teamId, pack = lastPack()) {
+  if (typeof teamId === 'string' && teamId.startsWith(SET_PREFIX)) {          // a Tower set (tower_hub.js sends 'set:<id>'): built from the pack (and the ROM, for a gym leader's party), never from the profile
+    const t = setTeam(pack, teamId.slice(SET_PREFIX.length));
+    if (!t) throw new RangeError('no set ' + teamId);
+    return t;
+  }
   const t = teamFromProfile(profile, teamId), r = teamFromMons(t.mons, t.ruleset);
   return { name: String(t.name).slice(0, 24), recs: r.recs, meta: r.meta };
 }
@@ -242,6 +251,7 @@ export function storePersist(store, profileId) {
 /* ---------------------------------------------------------------------------------------------- the session */
 
 export function createTowerSession({ pack, persist, now = () => Date.now(), cfg = CONFIG }) {
+  usePack(pack);
   const run = (fn) => persist.update(fn).then((r) => r.result);
   const api = {
     cfg, pack, persist,
@@ -318,6 +328,7 @@ const achView = (tower) => ACHIEVEMENTS.map((a) => ({ id: a.id, name: a.name, de
  * `saved` is false when the caller says the store is not keeping profiles (hub_data.js passes store.status.notSaved): the screens must then not say that the climb is saved.
  */
 export function summarizeTower(tower, pack, { cfg = CONFIG, saved = true } = {}) {
+  usePack(pack);          // (the pack the hub's data was made with: a set chosen from this summary is built with it, tower_sets.js)
   const fewest = {}; for (const f of cfg.formats) fewest[f] = fewestRetriesOf(tower, f);
   const record = { best: { ...tower.best }, winsByFormat: { ...tower.winsByFormat }, runs: tower.runs, wins: tower.wins, floors: tower.floors, bosses: tower.bosses, buffsSeen: Object.keys(tower.buffsSeen).length, retries: Number.isInteger(tower.retries) ? tower.retries : 0, fewestRetries: fewest };
   let run = null;
@@ -328,9 +339,9 @@ export function summarizeTower(tower, pack, { cfg = CONFIG, saved = true } = {})
     else {
       const r = parsed.run, syn = synergyState(r.held);
       let trainer = null;
-      if (r.phase === 'battle' && pack) { try { const tr = floorTrainer(pack, { seed: r.seed, format: r.format, floor: r.floor }, cfg, foeMods(r.held, { cfg })); trainer = { name: tr.name, boss: tr.boss, cpu: tr.cpu.level, size: tr.recs.length }; } catch (_e) { trainer = null; } }
+      if (r.phase === 'battle' && pack) { try { const tr = floorTrainer(pack, { seed: r.seed, format: r.format, floor: r.floor }, cfg, foeMods(r.held, { cfg })); trainer = { name: tr.name, boss: tr.boss, cpu: tr.cpu.level, size: tr.recs.length, ...(runEffects(r.held, { cfg }).reveal ? { species: tr.recs.map((x) => x.species), names: tr.recs.map((x) => (pack.species[x.species] && pack.species[x.species].name) || '?'), shiny: tr.meta.map((m) => !!(m && m.shiny)) } : {}) }; } catch (_e) { trainer = null; } }          // (Scouting Report: the species the fight will bring, and only those: TOWER.md 16 q5)
       run = {
-        seed: r.seed, format: r.format, floor: r.floor, floors: cfg.floors, phase: r.phase, fighting: r.fighting, teamName: r.team.name, teamSize: r.team.recs.length,
+        seed: r.seed, format: r.format, floor: r.floor, floors: cfg.floors, phase: r.phase, fighting: r.fighting, teamName: r.team.name, teamSize: r.team.recs.length, set: r.team.set || null,
         lives: livesLeft(r, cfg), livesUsed: r.livesUsed, retry: retryInfo(r, cfg), lostTry: lostTry(r), tries: tryNumber(r), skips: r.skips, boss: isBoss(r.floor, cfg), cleared: r.history.filter((h) => h.result === 'w').length,
         held: heldView(r, cfg), synergies: syn.active.map((s) => ({ id: s.id, name: s.name, text: s.text, kind: s.kind })), trainer,
         offer: r.phase === 'offer' ? { ...offerView(r, { pack, cfg }), key: offerKey(r) } : null, earned: r.earned.slice(),
@@ -344,5 +355,5 @@ export function summarizeTower(tower, pack, { cfg = CONFIG, saved = true } = {})
       held: heldView({ held: l.held }, cfg), earned: l.earned.filter((id) => ACHIEVEMENT_BY_ID[id]).map((id) => ({ id, name: ACHIEVEMENT_BY_ID[id].name, grade: ACHIEVEMENT_BY_ID[id].grade })) };
   }
   const achievements = achView(tower);
-  return { record, run, last, achievements, earned: achievements.filter((a) => a.at !== null).length, total: achievements.length, saved: saved !== false };
+  return { record, run, last, achievements, earned: achievements.filter((a) => a.at !== null).length, total: achievements.length, saved: saved !== false, sets: pack ? setList(pack) : [] };
 }

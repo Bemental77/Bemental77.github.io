@@ -34,6 +34,12 @@ const FR = {
   left: SS.summarizeTower(markOf(rawRetry), pack), leftLast: SS.summarizeTower(markOf(rawLastTry), pack),                                                       // a fight that was begun and left, with two retries in hand / with none
   record: SS.summarizeTower(rawRecord, pack),                                                                                                                  // no run: a record with retries (14 in all, a 3v3 climb won with 2, a last run with 5)
 };
+// THE SETS (2026-12-05): the Tower's data as the hub gets it once the ROM is known (tower_screen.js hands the hub's ROM to tower_rom.js): the 22 gym masters' parties read from it and the 6 famous teams
+const TSETS = await L.mod('tower_sets.js'), CFG_FORMATS = (await L.mod('tower_config.js')).CONFIG.formats;
+const FS = { ...clone(F.none), sets: TSETS.setList(pack, { rom }) };
+// SCOUTING REPORT held (in place of the fight fixture's third pick): the summary the game's own summarizeTower makes of that run, with the next trainer's species
+const FSC = (() => { const raw = clone(F.raw.fight), c = raw.current; c.held[2] = { id: 'scouting-report', p: 1 }; c.history[2].pick = { id: 'scouting-report', tier: 0 }; return SS.summarizeTower(raw, pack); })();
+if (!FSC.run || !FSC.run.trainer || !Array.isArray(FSC.run.trainer.species)) throw new Error('the scouting fixture has no revealed trainer');
 
 const mkData = (towers, o = {}) => ({ state: 'ready', activeId: 'p1', profiles: towers.map((tw, i) => ({ id: 'p' + (i + 1), name: ['RED', 'BLUE', 'GREEN'][i], readOnly: !!(o.readOnly && o.readOnly[i]), tower: tw,
   teams: [{ id: 't' + (i + 1) + 'a', name: 'Kanto Squad', size: 3, legal: true, problems: 0, names: ['A', 'B', 'C'], lead: { species: 25 }, ruleset: 'arena-gen3-standard' }, { id: 't' + (i + 1) + 'b', name: 'Big Six', size: 6, legal: true, problems: 0, names: ['A', 'B', 'C', 'D', 'E', 'F'], lead: { species: 6 }, ruleset: 'arena-gen3-standard' },
@@ -160,6 +166,58 @@ function checkModelBody(HM0, f, TH) {
   t('new: with no profile START sends profileId null (the page makes one)', () => (e.length === 1 && e[0].profileId === null && e[0].teamId === null), () => (J(e)));
   m = mk(D(F.none)); tower(m); toRow(m, 'new'); m.press('a'); press(m, 'down', 'down', 'down'); e = m.press('a');
   t('new: BACK returns to the Tower screen', () => (m.path() === 'tower' && e[0].path === 'tower' && e[0].back === true), () => (J(e)));
+  // ---- THE TEAM LIST AND THE SETS (2026-12-05; the owner: "there should be like pokemon sets to choose from as well as random as an option"): A on TEAM opens a list of RANDOM, the saved teams and
+  //      every set; the arrows of the TEAM row still cycle RANDOM and the saved teams (and the set chosen from the list)
+  {
+    let v;
+    const nSets = FS.sets.length, N = 1 + 3 + nSets, gym = FS.sets.find((s) => s.id === 'rom-891'), fam = FS.sets.find((s) => s.id === 'drake-rs');
+    m = mk(D(FS)); tower(m); toRow(m, 'new'); m.press('a'); e = m.press('a'); v = m.view();
+    t('sets: A on TEAM opens the TEAM list and sends nothing: RANDOM, the 3 saved teams, then every set (' + nSets + '), four rows a page, the current choice marked', () => (nSets === 28 && e.length === 0 && m.path() === 'tower-new' && v.tower.sets && v.tower.sets.total === N && v.tower.sets.rows.length === 4 && v.tower.sets.page === 1 && v.tower.sets.pages === Math.ceil(N / 4) && J(v.tower.sets.rows.map((r) => r.id)) === J(['random', 't1a', 't1b', 't1c']) && v.tower.sets.rows[0].chosen === true && J(v.msg) === J(['A random legal team of six.', 'A: choose a team or a set.'])), () => J(v.tower.sets));
+    press(m, 'down'); t('sets: down moves a row and the message says what that team is', () => (m.view().tower.sets.abs === 1 && J(m.view().msg) === J(['Kanto Squad (3 Pokemon).', 'One of your saved teams.'])), () => J(m.view().msg));
+    press(m, 'right'); v = m.view(); t('sets: right turns a page (the cursor moves four rows) and the message is the set\'s own two lines', () => (v.tower.sets.abs === 5 && v.tower.sets.page === 2 && v.tower.sets.rows[0].id === 'set:' + FS.sets[0].id && J(v.msg) === J(FS.sets[1].lines) && v.tower.sets.rows[1].species.length === FS.sets[1].size), () => J({ abs: v.tower.sets.abs, msg: v.msg }));
+    press(m, 'left'); t('sets: left turns back a page', () => (m.view().tower.sets.abs === 1 && m.view().tower.sets.page === 1), () => J(m.view().tower.sets.abs));
+    m = mk(D(FS)); tower(m); toRow(m, 'new'); m.press('a'); m.press('a'); press(m, 'up'); v = m.view();
+    t('sets: up from the first row wraps to the last set, on the last page', () => (v.tower.sets.abs === N - 1 && v.tower.sets.page === v.tower.sets.pages && v.tower.sets.rows[v.tower.sets.cursor].id === 'set:' + FS.sets[nSets - 1].id), () => J({ abs: v.tower.sets.abs }));
+    // choose a gym master's party
+    m = mk(D(FS)); tower(m); toRow(m, 'new'); m.press('a'); m.press('a'); press(m, 'down', 'down', 'down', 'down'); e = m.press('a'); v = m.view();
+    t('sets: A chooses (a gym master\'s party from the ROM): the list closes, the TEAM row names the set, the message says what it is and what was left out', () => (e.length === 0 && v.tower.sets === null && v.menu.rows[0].value === gym.name && J(v.msg) === J(gym.lines) && /game's own/.test(v.msg[0])), () => J({ row: v.menu.rows[0], msg: v.msg }));
+    toRow(m, 'start'); e = m.press('a');
+    t('sets: START asks the page for a run with that set: teamId "set:<id>" (tower_session.js teamSnapshot builds it), nothing else', () => (e.length === 1 && e[0].type === 'tower-new' && e[0].teamId === 'set:rom-891' && e[0].profileId === 'p1' && CFG_FORMATS.includes(e[0].format)), () => J(e));
+    // a famous team, by a tap: the first tap selects a row, a second tap on it chooses it
+    m = mk(D(FS)); tower(m); toRow(m, 'new'); m.press('a'); m.press('a');
+    const famAt = 1 + 3 + FS.sets.findIndex((s) => s.id === 'drake-rs');
+    for (let g = 0; g < 12 && m.view().tower.sets && m.view().tower.sets.offset + 4 <= famAt; g++) m.press('right');          // (bounded: a list that does not reach the row must fail the check below, not hang)
+    const rowY = TH.TGEOM.sets.y + TH.TGEOM.sets.top + (famAt - m.view().tower.sets.offset) * TH.TGEOM.sets.pitch + 5;
+    const e1 = m.pointer({ kind: 'click', x: 60, y: rowY }), sel = m.view().tower.sets && m.view().tower.sets.abs; const e2 = m.pointer({ kind: 'click', x: 60, y: rowY }); v = m.view();
+    t('sets: a tap on a row selects it and a second tap chooses it (a famous team from the code)', () => (e1.length === 0 && sel === famAt && e2.length === 0 && v.tower.sets === null && v.menu.rows[0].value === fam.name && J(v.msg) === J(fam.lines) && /Arena's/.test(v.msg[1])), () => J({ sel, famAt, row: v.menu.rows[0] }));
+    press(m, 'right'); t('sets: with a set chosen, the TEAM row\'s arrows go on round RANDOM, the saved teams and that set', () => (m.view().menu.rows[0].value === 'RANDOM TEAM' && (press(m, 'left'), m.view().menu.rows[0].value === fam.name)), () => J(m.view().menu.rows[0]));
+    // B closes the list and keeps the choice as it was
+    m = mk(D(FS)); tower(m); toRow(m, 'new'); m.press('a'); m.press('a'); press(m, 'down', 'down', 'down', 'down'); e = m.press('b'); v = m.view();
+    const keptSet = v.menu.rows[0].value; m.press('a'); press(m, 'down'); m.press('b'); const keptTeam = m.view().menu.rows[0].value;
+    t('sets: B closes the list and keeps the team that was chosen (RANDOM TEAM), whether the cursor was on a set or on a saved team', () => (e.length === 0 && v.tower.sets === null && m.path() === 'tower-new' && keptSet === 'RANDOM TEAM' && keptTeam === 'RANDOM TEAM'), () => J({ keptSet, keptTeam }));
+    e = m.press('b'); t('sets: ... and a second B leaves NEW RUN as it always did', () => (m.path() === 'tower' && e[0].back === true), () => J(e));
+    // the list is in the screen's state, and a refresh of the data keeps the cursor inside the list
+    m = mk(D(FS)); tower(m); toRow(m, 'new'); m.press('a'); m.press('a'); press(m, 'up');
+    const st = m.state().tower; m.setData(D(F.none)); v = m.view();
+    t('sets: the open list is in state(); new data with fewer sets keeps its cursor inside the list', () => (st.overlay && st.overlay.kind === 'sets' && st.overlay.cursor === N - 1 && v.tower.sets && v.tower.sets.abs === v.tower.sets.total - 1 && v.tower.sets.total === 1 + 3 + F.none.sets.length), () => J({ st: st.overlay, abs: v.tower.sets && v.tower.sets.abs }));
+    // a profile with no saved team: the list is RANDOM and the sets
+    m = mk((() => { const d = D(FS); d.profiles[0].teams = []; return d; })()); tower(m); toRow(m, 'new'); m.press('a'); m.press('a');
+    t('sets: with no saved team the list is RANDOM and the sets', () => (m.view().tower.sets.total === 1 + nSets && m.view().tower.sets.rows[1].kind === 'rom'), () => J(m.view().tower.sets.rows.map((r) => r.id)));
+  }
+  // ---- SCOUTING REPORT (it was a no-op before 2026-12-05): its row, its window
+  {
+    let v;
+    m = mk(D(F.fight)); tower(m);
+    t('scout: without Scouting Report the home has no SCOUTING REPORT row', () => (!m.rows().some((r) => r.id === 'scout')), () => J(m.rows().map((r) => r.id)));
+    m = mk(D(FSC)); tower(m);
+    t('scout: holding it, the home has a SCOUTING REPORT row under the FIGHT row', () => (m.rows()[0].id === 'fight' && m.rows()[1].id === 'scout' && m.rows()[1].label === 'SCOUTING REPORT'), () => J(m.rows().map((r) => r.id)));
+    toRow(m, 'scout'); e = m.press('a'); v = m.view();
+    t('scout: A opens a window with the next trainer\'s Pokemon (the species the fight brings, from the summary) and sends nothing', () => (e.length === 0 && v.tower.scout && J(v.tower.scout.species) === J(FSC.run.trainer.species) && v.tower.scout.name === FSC.run.trainer.name && v.msg[0] === 'Floor ' + FSC.run.floor + ': ' + FSC.run.trainer.name + (FSC.run.trainer.boss ? ' (BOSS)' : '')), () => J({ e, scout: v.tower.scout }));
+    e = m.press('down'); t('scout: the window keeps the keys while it is open (down moves nothing)', () => (m.view().tower.scout && curOf(m) === 1), () => J(curOf(m)));
+    m.press('b'); t('scout: B closes it and the home is as it was', () => (m.view().tower.scout === null && m.path() === 'tower' && curOf(m) === 1), () => J(m.view().tower.scout));
+    m.press('a'); m.press('a'); t('scout: A opens it and A closes it', () => (m.view().tower.scout === null && m.path() === 'tower'), () => '');
+    m.press('a'); m.pointer({ kind: 'click', x: 120, y: 60 }); t('scout: a tap closes it', () => (m.view().tower.scout === null), () => '');
+  }
   // ---- two trainers
   m = mk(mkData([F.fight, F.none])); tower(m);
   t('trainer: with two profiles there is a TRAINER row; right switches to the other climb', () => (labels(m).includes('TRAINER') && (toRow(m, 'trainer'), m.press('right'), labels(m)[0] === 'NEW RUN' && m.view().menu.rows.find((r) => r.id === 'trainer').value === 'BLUE')), () => (J(labels(m))));
@@ -353,15 +411,26 @@ function checkModelBody(HM0, f, TH) {
   m = mk(D(F.offer3)); tower(m); m.press('a'); t('views are plain JSON (no undefined, no functions)', () => (plainOk(m.view()).length === 0 && J(JSON.parse(J(m.view()))) === J(m.view())), () => (plainOk(m.view()).join(',')));
   m = mk(D(F.fight)); tower(m); const st1 = J(m.state()); t('state() is plain JSON and carries the Tower\'s', () => (J(JSON.parse(st1)) === st1 && JSON.parse(st1).tower.profileId === 'p1'), () => (st1.slice(0, 60)));
   // ---- the main menu scrolls: any number of rows
-  m = mk(D(F.fight)); t('main: the menu shows eight of its ten rows, scrolled so the cursor is visible, with arrows for what is hidden', () => (m.view().menu.rows.length === 8 && m.view().menu.total === 10 && m.view().menu.down === true && m.view().menu.up === false && (press(m, 'up'), m.view().menu.up === true && m.view().menu.down === false && m.view().menu.offset === 2 && m.view().menu.rows[7].label === 'ABOUT')), () => (J(m.view().menu)));
+  // (2026-12-05: the menu has had eleven rows since the trainer app's TRAINER row; the check said ten and failed on the tree this branch started from. It reads the count off the model now, as hub_model.js
+  //  MAIN_VISIBLE's own comment promises: "a row added later needs no change here".)
+  const mainN = mk(D(F.fight)).rows().length;
+  m = mk(D(F.fight)); t('main: the menu shows eight of its ' + mainN + ' rows, scrolled so the cursor is visible, with arrows for what is hidden', () => (mainN > 8 && m.view().menu.rows.length === 8 && m.view().menu.total === mainN && m.view().menu.down === true && m.view().menu.up === false && (press(m, 'up'), m.view().menu.up === true && m.view().menu.down === false && m.view().menu.offset === mainN - 8 && m.view().menu.rows[7].label === 'ABOUT')), () => (J(m.view().menu)));
   m = mk(D(F.fight)); press(m, 'up'); e = m.pointer({ kind: 'click', x: 60, y: 10 + 7 * 12 + 4 });
   t('main: a click on the last visible row of a scrolled menu is that row (ABOUT), not the one the window started at', () => (m.path() === 'about'), () => (m.path()));
-  m = mk(D(F.fight)); press(m, 'up'); m.pointer({ kind: 'move', x: 60, y: 10 + 3 * 12 + 4 }); t('main: hovering a row of a scrolled menu moves the cursor to that row of the whole list', () => (m.state().cursor.main === 2 + 3), () => (String(m.state().cursor.main)));          // (the window starts at row 2 of the ten: its fourth row is row 5)
+  m = mk(D(F.fight)); press(m, 'up'); m.pointer({ kind: 'move', x: 60, y: 10 + 3 * 12 + 4 }); t('main: hovering a row of a scrolled menu moves the cursor to that row of the whole list', () => (m.state().cursor.main === mainN - 8 + 3), () => (String(m.state().cursor.main)));          // (the window starts at row mainN - 8: its fourth row is 3 below it)
 }
 
 /* ================================================================================================ the mutants */
 const THS = fs.readFileSync(path.join(SRC, 'tower_hub.js'), 'utf8'), HMS = fs.readFileSync(path.join(SRC, 'hub_model.js'), 'utf8');
 const MUTANTS = [
+  // (2026-12-05) the TEAM list, the sets and Scouting Report
+  { file: 'tower_hub.js', name: 'A on TEAM does not open the TEAM list', find: "        if (row.id === 'team') { openSets(); return []; }", replace: "        if (row.id === 'team') { return []; }", expect: 'sets: A on TEAM opens the TEAM list' },
+  { file: 'tower_hub.js', name: 'A in the TEAM list does not choose', find: "if (c) { if (c.id.startsWith(SET)) S.nw.picked = c.id; S.nw.team = c.id; normaliseNew(); }", replace: "if (c) { normaliseNew(); }", expect: 'sets: A chooses' },
+  { file: 'tower_hub.js', name: 'a set chosen leaves the arrows\' round', find: "if (c) { if (c.id.startsWith(SET)) S.nw.picked = c.id; S.nw.team = c.id; normaliseNew(); }", replace: "if (c) { S.nw.team = c.id; normaliseNew(); }", expect: 'sets: A chooses' },
+  { file: 'tower_hub.js', name: 'the TEAM list does not turn pages', find: "      case 'right': case 'r': o.cursor = clamp(o.cursor + page, 0, n - 1); return [];", replace: "      case 'right': case 'r': o.cursor = clamp(o.cursor + 1, 0, n - 1); return [];", expect: 'sets: right turns a page' },
+  { file: 'tower_hub.js', name: 'B in the TEAM list chooses the row', find: "      case 'b': case 'start': S.overlay = null; return [];", replace: "      case 'b': case 'start': { const c = list[clamp(o.cursor, 0, n - 1)]; S.overlay = null; if (c) { if (c.id.startsWith(SET)) S.nw.picked = c.id; S.nw.team = c.id; normaliseNew(); } return []; }", expect: 'sets: B closes the list and keeps' },
+  { file: 'tower_hub.js', name: 'the TEAM list leaves out the sets', find: "      .concat(setsOf().map((s) => ({ id: SET + s.id,", replace: "      .concat([].map((s) => ({ id: SET + s.id,", expect: 'sets: A on TEAM opens the TEAM list' },
+  { file: 'tower_hub.js', name: 'Scouting Report has no row', find: "    if (scouted()) rows.push({ id: 'scout', kind: 'item', label: 'SCOUTING REPORT' });", replace: '', expect: 'scout: holding it, the home has a SCOUTING REPORT row' },
   { file: 'tower_hub.js', name: 'FIGHT does not ask the page to fight', find: "case 'fight': return r && !r.broken ? [{ type: 'tower-fight', profileId: p.id, seed: r.seed, floor: r.floor }] : [];", replace: "case 'fight': return [];", expect: 'A on FIGHT asks the page' },
   { file: 'tower_hub.js', name: 'NEW RUN over a run does not ask first', find: "if (r) { S.confirm = { kind: 'giveup', cursor: 1, then: 'new' }; return []; }", replace: "if (false) { S.confirm = { kind: 'giveup', cursor: 1, then: 'new' }; return []; }", expect: 'with a run under way A asks first' },
   { file: 'tower_hub.js', name: 'the give-up question is answered YES by default', find: "S.confirm = { kind: 'giveup', cursor: 1, then: 'new' }; return []; }\n        return env.go('tower-new');", replace: "S.confirm = { kind: 'giveup', cursor: 0, then: 'new' }; return []; }\n        return env.go('tower-new');", expect: 'NO is chosen' },
@@ -386,11 +455,11 @@ const MUTANTS = [
   { file: 'tower_hub.js', name: 'START works while the data is loading', find: "if (env.dataState() !== 'ready') return [];", replace: "", expect: 'START while the profiles are still being read does nothing' },
   { file: 'tower_hub.js', name: 'B from a Tower screen goes to the main menu', find: "const PARENT = Object.freeze({ tower: 'main', 'tower-new': 'tower', 'tower-offer': 'tower', 'tower-buffs': 'tower', 'tower-ach': 'tower', 'tower-last': 'tower' });", replace: "const PARENT = Object.freeze({ tower: 'main', 'tower-new': 'main', 'tower-offer': 'main', 'tower-buffs': 'main', 'tower-ach': 'main', 'tower-last': 'main' });", expect: 'a screen opened by address has the entries it would have had if walked to' },          // (B walks the hub's TRAIL now, so a Tower screen WALKED to returns to the Tower menu whatever its parent is; the parents still decide the trail of a screen opened by its address, which is where this defect shows)
   { file: 'hub_model.js', name: 'the TOWER row opens nothing', find: "        case 'tower': return go('tower');\n", replace: "", expect: 'the TOWER row is the fourth row (PLAY ONLINE joined the menu above it) and opens the Tower screen' },
-  { file: 'hub_model.js', name: 'the main menu does not scroll', find: "    let off = clamp(S.offset.main, 0, Math.max(0, n - MAIN_VISIBLE));\n    if (cur < off) off = cur; else if (cur >= off + MAIN_VISIBLE) off = cur - MAIN_VISIBLE + 1;", replace: "    let off = 0;", expect: 'the menu shows eight of its ten rows' },
+  { file: 'hub_model.js', name: 'the main menu does not scroll', find: "    let off = clamp(S.offset.main, 0, Math.max(0, n - MAIN_VISIBLE));\n    if (cur < off) off = cur; else if (cur >= off + MAIN_VISIBLE) off = cur - MAIN_VISIBLE + 1;", replace: "    let off = 0;", expect: 'the menu shows eight of its' },
   { file: 'hub_model.js', name: 'a step back is not reported as one', find: "(e.type === 'screen' && up !== 'main' ? { ...e, back: true } : e)", replace: "e", expect: 'BACK returns to the Tower screen' },
   { file: 'hub_model.js', name: 'a click on a scrolled menu hits the wrong row', find: "const index = (win ? win.off : 0) + Math.floor((y - m.y) / pitch);", replace: "const index = Math.floor((y - m.y) / pitch);", expect: 'a click on the last visible row of a scrolled menu' },
   { file: 'hub_model.js', name: 'setData forgets the Tower', find: "      const towerFx = tower.onData();", replace: "      const towerFx = [];", expect: 'when the offer has been taken' },          // (the line changed with the apps: setData now returns the Tower's effects and then every app's)
-  { file: 'hub_model.js', name: 'the Tower data is not kept', find: "readOnly: !!p.readOnly, tower: p.tower && typeof p.tower === 'object' ? JSON.parse(JSON.stringify(p.tower)) : null })) : [],", replace: "readOnly: !!p.readOnly, tower: null })) : [],", expect: 'a run waiting for its fight shows FIGHT' },
+  { file: 'hub_model.js', name: 'the Tower data is not kept', find: "tower: p.tower && typeof p.tower === 'object' ? JSON.parse(JSON.stringify(p.tower)) : null })) : [],", replace: "tower: null })) : [],",          /* (2026-12-05: the line has carried card and avatar between readOnly and tower since the trainer card; the old text no longer occurred) */ expect: 'a run waiting for its fight shows FIGHT' },
   { file: 'tower_hub.js', name: 'B on the offer asks to skip again', find: "      case 'b': return env.back();          // the Tower menu: the offer is still waiting there (CHOOSE A BUFF), and MY BUFFS is the row under it\n", replace: "      case 'b': if (o.cursor !== n) { o.cursor = n; return []; } o.confirm = { kind: 'skip', cursor: 1 }; return [];\n", expect: 'offer: B steps back to the Tower menu' },
   { file: 'tower_hub.js', name: 'a pick forgets which offer it answers', find: ", floor: c.floor, offer: c.key }];", replace: ", floor: c.floor }];", expect: 'offer: the pick carries the floor and the key' },
   // ---- the second review's residual defects: the note, the pinned question, one start at a time, the history seeded once
@@ -413,7 +482,7 @@ const MUTANTS = [
   { file: 'tower_hub.js', name: 'a data refresh drops the note', find: "    if (keep && fx.length) S.flash = keep;\n", replace: "", expect: 'note: a note set before the data refresh' },
   { file: 'tower_hub.js', name: 'the home opens the offer again after another Tower screen', find: "    if (path !== 'tower') S.autoDone = true;", replace: "", expect: 'data: after B from an offer the player opened by address' },
   { file: 'tower_hub.js', name: 'START carries no token', find: "format: S.nw.format, token: S.nw.token }]; }", replace: "format: S.nw.format }]; }", expect: 'new: START carries a token' },
-  { file: 'tower_hub.js', name: 'every visit to NEW RUN has the same token', find: "token: ++S.tokenSeq };", replace: "token: S.tokenSeq };", expect: 'new: a new visit to NEW RUN has a new token' },
+  { file: 'tower_hub.js', name: 'every visit to NEW RUN has the same token', find: "token: ++S.tokenSeq, picked: null };", replace: "token: S.tokenSeq, picked: null };", expect: 'new: a new visit to NEW RUN has a new token' },
   { file: 'tower_hub.js', name: 'the once-gate lets a repeat through', find: "if (seen.has(token)) return false; seen.add(token); return true; },", replace: "seen.add(token); return true; },", expect: 'gate: a token goes through once' },
   { file: 'tower_hub.js', name: 'a released token stays used', find: "release(token) { seen.delete(token); },", replace: "release(token) { },", expect: 'gate: a token goes through once' },
   { file: 'tower_hub.js', name: 'a screen opened by address has no trail', find: "for (let p = path, n = 0; p && p !== 'main' && n < 6; p = PARENT[p] || 'main', n++) out.unshift(p);", replace: "", expect: 'trail: a screen opened by address' },
@@ -506,6 +575,10 @@ const GO = ['down', 'down', 'down', 'a'];                 // TOWER (the fourth r
   // the retries: the home with RETRY FLOOR (one retry used, the last try), a fight that was left, the browser that keeps nothing, the record with retries, the last run with retries
   add('home retry', D(FR.retry), GO); add('home last try', D(FR.lastTry), GO); add('home left', D(FR.left), GO); add('home left last', D(FR.leftLast), GO); add('home unsaved', D(FR.unsaved), GO);
   add('home record retries', D(FR.record), GO); add('home record new', D(FR.record), [...GO, 'down']); add('last retries', D(FR.record), [...GO, 'down', 'a']);
+  // THE TEAM LIST (2026-12-05): every page of it (RANDOM, the saved teams, the 22 gym masters' parties read from the ROM, the 6 famous teams), a set chosen on NEW RUN; SCOUTING REPORT's row and window
+  { const N = 1 + 3 + FS.sets.length; for (let pg = 0; pg < Math.ceil(N / 4); pg++) add('sets page ' + (pg + 1), D(FS), [...GO, 'a', 'a', ...Array(pg).fill('right')]); }
+  add('sets row 3', D(FS), [...GO, 'a', 'a', 'down', 'down', 'down']); add('new with a gym set', D(FS), [...GO, 'a', 'a', 'down', 'down', 'down', 'down', 'a']); add('new with a famous set', D(FS), [...GO, 'a', 'a', 'up', 'a']);
+  add('home scout row', D(FSC), [...GO, 'down']); add('scout window', D(FSC), [...GO, 'down', 'a']);
   const bad = [], w = [];
   for (const [label, v] of views) {
     const f = screen.render(v);
@@ -532,6 +605,41 @@ const GO = ['down', 'down', 'down', 'a'];                 // TOWER (the fourth r
   }
   ok(views.length >= 44 && bad.length === 0, 'R. all ' + views.length + ' Tower views draw a full opaque 240x160 frame', bad.slice(0, 3).join('; '));
   ok(w.length === 0, 'R. every help line and message of every Tower view fits its window, every line of the status window fits its width and its height, and the LAST RUN lines fit theirs', w.slice(0, 4).join('; '));
+  // THE TEAM LIST AND THE SCOUTING WINDOW: every text in them fits its room (a saved team's own name may be cut with "...", as the TEAM row cuts it; nothing of a set is), every set's two message lines fit
+  // the message window, and the scouting window holds six of the widest species names; the views above draw every page of the list
+  {
+    const over = [], seenSets = new Set();
+    for (const [label, v] of views) if (v.tower && (v.tower.sets || v.tower.scout)) {
+      for (const x of screen.tower.overlayWidths(v.tower)) if (x.px > x.max && !x.cut) over.push(label + ': ' + x.what + ' ' + x.px + ' > ' + x.max);
+      if (v.tower.sets) for (const r of v.tower.sets.rows) seenSets.add(r.id);
+    }
+    for (const s of FS.sets) for (const ln of s.lines) if (screen.measure(ln) > screen.msgPx) over.push(s.id + ': "' + ln + '" ' + screen.measure(ln) + ' > ' + screen.msgPx);
+    const widest = pack.roster.filter((id, i, all) => pack.species[id] && pack.species[id].legal && all.findIndex((x) => pack.species[x] && pack.species[x].name === pack.species[id].name) === i).sort((a, b) => screen.measureFont('small', pack.species[b].name) - screen.measureFont('small', pack.species[a].name)).slice(0, 6);
+    const big = clone(FSC); big.run.trainer = { ...big.run.trainer, name: 'Cooltrainer Alexandra', boss: true, size: 6, species: widest, names: widest.map((id) => pack.species[id].name), shiny: widest.map(() => false) };
+    const bv = at(D(big), [...GO, 'down', 'a']).view(); screen.render(bv);
+    for (const x of screen.tower.overlayWidths(bv.tower)) if (x.px > x.max) over.push('six widest: ' + x.what + ' ' + x.px + ' > ' + x.max);
+    for (const x of screen.widths(bv)) if (x.px > x.max) over.push('six widest msg ' + x.px);
+    ok(over.length === 0 && FS.sets.every((s) => seenSets.has('set:' + s.id)) && bv.tower.scout.species.length === 6, 'R. the TEAM list\'s pages (all ' + FS.sets.length + ' sets drawn), every set\'s two message lines, and the scouting window (even six of the widest names: ' + widest.map((id) => pack.species[id].name).join(', ') + ') fit their windows', over.slice(0, 4).join('; '));
+    // the window and its icons are ROM art: drawn over the menu, they change the picture; the list's rows show each set's Pokemon (a gym page and the famous page differ)
+    const nv = at(D(FS), [...GO, 'a']).view(), lv = at(D(FS), [...GO, 'a', 'a']).view();
+    ok(frameHash(nv) !== frameHash(lv) && frameHash(at(D(FSC), [...GO, 'down']).view()) !== frameHash(at(D(FSC), [...GO, 'down', 'a']).view()), 'R. opening the TEAM list, or the scouting window, changes the picture');
+  }
+  // THE OFFER'S INFO WINDOW shows a buff's words WHOLE (before 2026-12-05 it cut every text past two lines with "...": 64 texts lost a clause, Titan Training five of its six stats): for every family at every
+  // power, with and without YOU HOLD IT, with and without the widest synergy line, every row fits the window's width and height and the effect's rows read back as the effect exactly
+  {
+    const BF = await L.mod('tower_buffs.js'), bad = []; let n = 0, narrow = 0;
+    const synNames = []; for (const s of BF.SYNERGIES) { if (s.kind === 'tag') for (const l of s.levels) synNames.push(l.name); else synNames.push(s.name); }
+    const widestSyn = synNames.sort((a, b) => screen.measureFont('small', b.toUpperCase()) - screen.measureFont('small', a.toUpperCase()))[0];
+    for (const f of BF.FAMILIES) for (let p = 1; p <= BF.capOf(f); p++) for (const stack of [null, { from: { tier: 2 }, to: { tier: 2 } }, { from: { tier: 0 }, to: { tier: 3 } }]) for (const syn of [null, { name: widestSyn, have: 14, need: 15, gained: true }]) {
+      const text = BF.familyText(f.id, p), info = screen.tower.offerInfo({ effectText: text, stacksInto: stack, synergyProgress: syn ? [syn] : [] }); n++;
+      if (info.effectLines.join(' ') !== text.replace(/\s+/g, ' ').trim()) bad.push(f.id + '@' + p + ': the effect does not read back');
+      for (const r of info.rows) { if (r.px > r.max) bad.push(f.id + '@' + p + ' ' + r.kind + ' ' + r.px + ' > ' + r.max); if (r.bottom > info.floor) bad.push(f.id + '@' + p + ' ' + r.kind + ' below the window'); }
+      if (stack && !info.rows.some((r) => r.kind === 'stack')) bad.push(f.id + '@' + p + ': YOU HOLD IT is missing');
+      if (info.rows.some((r) => r.kind === 'synergy' && r.text !== (syn.gained ? 'NEW: ' : '') + syn.name.toUpperCase() + ' ' + syn.have + '/' + syn.need)) bad.push(f.id + '@' + p + ': the synergy row is cut');
+      if (info.rows[0] && info.rows[0].font === 'smallNarrow') narrow++;
+    }
+    ok(n > 4000 && bad.length === 0, 'R. the offer\'s info window holds every buff text whole: ' + n + ' cases (every family at every power, with and without YOU HOLD IT, with and without the widest synergy, ' + widestSyn + '), every row inside the window, the effect read back exactly (' + narrow + ' in the narrow font)', bad.slice(0, 4).join('; '));
+  }
   // every buff, synergy and achievement text is word-wrapped by the REAL font to the message window, paged two lines at a time, and no word is ever cut or lost (the old box cut 844 of 1929 buff texts mid-word)
   {
     const BF = await L.mod('tower_buffs.js'), AC = await L.mod('achievements.js');
