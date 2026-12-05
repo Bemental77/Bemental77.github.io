@@ -14,6 +14,7 @@
 //   trainer-new    THE NEW TRAINER screens (parent 'trainer'): ONE path, the step is state: WELCOME (the hub's dialog layer: LET'S GO / LATER), NAME, LOOK, FIGURE (front, then back), PORTRAIT,
 //                  PARTNER, the CARD ("Is this right?" YES / CHANGE). Every step opens on a default, so A, A, A ... makes a trainer. B = the step before; B on WELCOME = LATER
 //   trainer-edit   ONE choice again, opened from the card (which one is state: S.edit). A keeps it (an 'update' effect), B cancels. Opened by its address with no choice: steps back to the card
+//                  A picker that a TAP opened (on a card part, a STYLE row, a part of the new-trainer card) takes no tap for DIALOG_ARM_TICKS: the second tap of a double tap lands on its cells (tapOpened)
 //
 // THE PUBLIC METHOD THE SHELL CALLS (before it opens 'trainer-new' on a first visit):
 //   welcome({ kind: 'new' | 'back', name, profileId? })   'new': nobody is here yet (a new trainer is CREATED); 'back': a profile from before schema 6 (`profileId`, else the active one: its
@@ -189,6 +190,7 @@ function createTrainerHub(ctx) {
     flash: null,              // { lines, bad, seq }: a note in the message box until the next input
     saving: null,             // { what: 'wiz' | 'edit' } while the ctl saves
     input: 0,
+    tapArm: 0,                // ticks left in which a tap takes nothing on the picker a TAP on a card just opened (tapOpened)
   };
   const entry = createEntrySlot();
   const PX = ctx.msgPx - 12;
@@ -387,7 +389,17 @@ function createTrainerHub(ctx) {
     if (!h) return [];
     if (h.kind === 'chip') { if (ev.kind === 'click') host.cur[step] = moveCursor(cur, pk.n, pk.cols, pk.per, h.id === 'pgup' ? (pk.cols === 1 ? 'left' : 'l') : (pk.cols === 1 ? 'right' : 'r'), true); return []; }
     host.cur[step] = h.index;
+    if (ev.kind === 'click' && S.tapArm > 0) return [{ type: 'sfx', key: null }];          // (the picker a tap on a card just opened: the highlight follows, nothing is taken, no sound; tapOpened)
     return ev.kind === 'click' ? takeAt(step, host, h.index) : [];
+  }
+  // A TAP THAT OPENS A PICKER (review F15): a tap on a part of the TRAINER CARD or on a STYLE row opens the editor, a tap on a part of the new-trainer CARD opens that step, and the
+  // picker's cells lie under the card's parts (LOOK's grid under LOOK, the portraits under PORTRAIT ...): the second tap of a double tap took whatever cell it landed on, and the editor
+  // wrote it (another look, another portrait). So for DIALOG_ARM_TICKS (hub_dialog.js, the arm delay of a question nobody asked for; the TROPHY CASE arms itself the same way,
+  // trophies_hub.js) a tap on such a picker takes nothing: the highlight follows it, the keys and B work, and A on the cell the editor opened on keeps the stored value, so A A writes
+  // nothing either. -> fx, unchanged.
+  function tapOpened(fx) {
+    if ((ctx.path() === 'trainer-edit' && S.edit) || (ctx.path() === 'trainer-new' && S.wiz && isPicker(S.wiz.step))) S.tapArm = DIALOG_ARM_TICKS;
+    return fx;
   }
   /** The screen of a step: { kind, title, chips, ...what trainer_screen.js draws } and the message box's two lines. */
   function stepView(step, host, tick) {
@@ -712,12 +724,12 @@ function createTrainerHub(ctx) {
     if (!h) return [];
     if (path === 'trainer') {
       if (h.kind === 'trainer') { S.sw.cursor = h.index; fitSwitch(); return ev.kind === 'click' ? switchTake(h.index) : []; }
-      if (h.kind === 'style') { S.style.cursor = h.index; return ev.kind === 'click' ? stylePress('a') : []; }
+      if (h.kind === 'style') { S.style.cursor = h.index; return ev.kind === 'click' ? tapOpened(stylePress('a')) : []; }
       S.card.focus = h.id;
-      return ev.kind === 'click' ? cardAct(h.id) : [];
+      return ev.kind === 'click' ? tapOpened(cardAct(h.id)) : [];
     }
     if (step === 'welcome') { S.wiz.ask = h.index; return ev.kind === 'click' ? (h.index === 0 ? letsGo() : later()) : []; }
-    if (step === 'card') { S.wiz.cardFocus = h.id; return ev.kind === 'click' ? confirmAct(h.id) : []; }
+    if (step === 'card') { S.wiz.cardFocus = h.id; return ev.kind === 'click' ? tapOpened(confirmAct(h.id)) : []; }
     return [];
   }
   function rects(path) {
@@ -818,12 +830,13 @@ function createTrainerHub(ctx) {
     },
     leave(path) {
       entry.close();
+      S.tapArm = 0;          // (the arm belongs to the picker a tap opened: whatever screen comes next starts unarmed, tapOpened arms it again)
       if (path === 'trainer-new') { ctx.dialog.close(DIALOG_ID); S.wiz = null; if (S.saving && S.saving.what === 'wiz') S.saving = null; }
       if (path === 'trainer-edit') { S.edit = null; if (S.saving && S.saving.what === 'edit') S.saving = null; }
       if (path === 'trainer') S.sw = null;
     },
     press, hit: (path, x, y) => hit(path, x, y) || null, pointer, rects,
-    tick() { return []; },
+    tick() { if (S.tapArm > 0) S.tapArm--; return []; },          // (the hub ticks the app only while one of its screens is open: the arm counts while the picker is seen)
     view, speak,
     /** A data refresh (another tab, another app wrote a trainer): a ctl that has handed the store's list (so it is loaded) is asked to read it again. Before that, nothing (the ctl stays unloaded). */
     onData() { return S.trainers ? [{ app: ID, type: 'data' }] : []; },

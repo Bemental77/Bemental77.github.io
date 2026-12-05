@@ -54,7 +54,8 @@
 // exported again where it was found. `_unknown` is present only when it holds something. One exception, the card's:
 // a key THIS build knows that an OLDER build filed in `card._unknown` because it did not (trainer_card.js CARD_KEYS_LATE:
 // `trophy`, which came without a schema bump, and the schema 7 keys) is taken back out onto the card when its value is
-// valid and the card holds nothing of its own for it (normalizeProfile says which).
+// valid and the card as stored holds no value of its own for it, with the player's LAST choice of it: the newest earlier
+// revision in the store's history ring that held it as its own, else the bagged value (lateCardValue says why).
 //
 // TWO KINDS OF "INVALID". (1) SHAPE: wrong type / out of range / unencodable text. A record that fails shape is moved
 // out of the box into the quarantine list with its raw JSON and the reasons, never silently repaired. (2) RULES:
@@ -720,11 +721,39 @@ export function migrateProfile(doc, migrations = MIGRATIONS, current = SCHEMA_VE
 // normalisation: a CURRENT-version document -> a well-formed one, quarantining what cannot be repaired
 // ---------------------------------------------------------------------------------------------
 
+/** Does this card hold `k` as its OWN key, with a value this build accepts (null included: "none" is a choice too)? */
+const ownCardValue = (card, k) => isObj(card) && hasOwn.call(card, k) && cardFieldIssue(k, card[k]) === null;
+const revOf = (doc) => (Number.isInteger(doc.rev) ? doc.rev : -1);
+/**
+ * A key of trainer_card.js CARD_KEYS_LATE that an OLDER build filed in card._unknown because it did not know it: -> { value, from: 'history' | 'bag', rev? } (what the card takes back), or null (it
+ * stays where it is). It stays when the bagged value is one this build would refuse, and when the card AS STORED (`stored`: before the 6 -> 7 migration filled the schema 7 keys with null) holds
+ * the key as its own: that value is the player's choice, null included (a trophy taken off, the default colours). Otherwise the card takes the player's LAST choice of it by a build that knew it:
+ * the value in the NEWEST earlier revision of this profile (`history`, the stored documents store.js keeps in its ring) whose card holds the key as its own. Not the bagged one: an older
+ * build's mergeBag keeps the FIRST value it bagged and drops every later one, so after a second pick (or a pick taken off) in a newer tab the bag holds a choice the player replaced. Only
+ * with no such revision kept (none handed over, or the ring has moved past it) is it the bagged value.
+ */
+function lateCardValue(k, bag, stored, history, id) {
+  if (!hasOwn.call(bag, k) || cardFieldIssue(k, bag[k]) !== null || ownCardValue(stored, k)) return null;
+  let last = null;
+  for (const h of Array.isArray(history) ? history : []) if (isObj(h) && h.id === id && ownCardValue(h.card, k) && (last === null || revOf(h) > revOf(last))) last = h;
+  return last ? { value: last.card[k], from: 'history', rev: revOf(last) } : { value: bag[k], from: 'bag' };
+}
+/**
+ * Does opening this STORED document want the profile's history ring (store.js reads the ring only then and hands it over as openProfileDocument's `history`)? true when its card's bag holds a
+ * CARD_KEYS_LATE key with a value this build accepts that the card does not hold as its own (lateCardValue then looks for the player's last choice of it). Never throws.
+ */
+export function cardNeedsHistory(doc) {
+  const c = isObj(doc) ? doc.card : null;
+  return isObj(c) && isObj(c._unknown) && CARD_KEYS_LATE.some((k) => hasOwn.call(c._unknown, k) && cardFieldIssue(k, c._unknown[k]) === null && !ownCardValue(c, k));
+}
+
 /**
  * Normalise a document already at SCHEMA_VERSION.
  * { ok:true, profile, problems, quarantined } | { ok:false, code, problems }
  *   problems     [{ severity: 'repaired'|'quarantined'|'error', code, path, message }]
  *   quarantined  [{ kind: 'mon'|'team', index, raw, problems }]   raw JSON of what was removed, as it stood after migration
+ * opts: { deps, history, storedCard }   history: this profile's earlier stored documents (store.js's ring; any order), storedCard: the card as it was stored, before migration
+ *   (openProfileDocument passes both on). Only a card key an older build filed in card._unknown reads them (lateCardValue); without them the card itself is what was stored.
  * Idempotent: normalising its own output returns the same profile and no problems.
  */
 export function normalizeProfile(input, opts = {}) {
@@ -767,19 +796,22 @@ export function normalizeProfile(input, opts = {}) {
     }
     bag = mergeBag(bag, unknownOf(src, CARD_KEYS));
     // A KEY AN OLDER BUILD FILED IN THE BAG (trainer_card.js CARD_KEYS_LATE): a build that did not know it moved it into card._unknown (a pre-trophy schema 6 tab re-reading a profile a
-    // trophy build had just saved). It is taken back out when its value is valid and the card has nothing of its own for it: absent, not valid, or, for a key every card carries
-    // (the schema 7 ones), null (a null there is also what the 6 -> 7 migration fills in). An optional key the card holds, null included (the player took the trophy off), stays the card's.
+    // trophy build had just saved). lateCardValue says whether it is taken back and with WHICH value: the player's last choice of it, which the history ring may hold (the bag may not).
     const taken = [];
     if (bag) for (const k of CARD_KEYS_LATE) {
-      if (!hasOwn.call(bag, k) || cardFieldIssue(k, bag[k]) !== null) continue;          // (a bagged value this build would refuse stays in the bag)
-      if (hasOwn.call(src, k) && cardFieldIssue(k, src[k]) === null && (CARD_OPTIONAL_KEYS.includes(k) || src[k] !== null)) continue;
-      out.card[k] = bag[k];
-      taken.push(k);
+      const late = lateCardValue(k, bag, isObj(opts.storedCard) ? opts.storedCard : src, opts.history, input.id);
+      if (!late) continue;
+      out.card[k] = late.value;
+      taken.push({ k, late, bagged: bag[k] });
     }
-    if (taken.length) { const rest = {}; for (const k of Object.keys(bag)) if (!taken.includes(k)) setOwn(rest, k, bag[k]); bag = rest; }
-    for (const k of r.repaired) if (!taken.includes(k)) P('repaired', 'profile.card', 'card.' + k, `card.${k} was missing or invalid; set to ${JSON.stringify(out.card[k])}`, { was: src[k] });
+    const takenKeys = taken.map((t) => t.k);
+    if (taken.length) { const rest = {}; for (const k of Object.keys(bag)) if (!takenKeys.includes(k)) setOwn(rest, k, bag[k]); bag = rest; }
+    for (const k of r.repaired) if (!takenKeys.includes(k)) P('repaired', 'profile.card', 'card.' + k, `card.${k} was missing or invalid; set to ${JSON.stringify(out.card[k])}`, { was: src[k] });
     if (wrapped) P('repaired', 'profile.card', 'card._unknown', '_unknown was not an object; wrapped');
-    for (const k of taken) P('repaired', 'profile.card', 'card.' + k, `card.${k} was in card._unknown (an older build did not know it); taken back`, hasOwn.call(src, k) ? { was: src[k] } : {});
+    for (const { k, late, bagged } of taken) {
+      const how = late.from === 'history' ? `set to ${JSON.stringify(late.value)}, its last value stored (revision ${late.rev})` : 'taken back';
+      P('repaired', 'profile.card', 'card.' + k, `card.${k} was in card._unknown (an older build did not know it); ${how}`, { ...(hasOwn.call(src, k) ? { was: src[k] } : {}), bagged, from: late.from });
+    }
     if (bag && Object.keys(bag).length) out.card._unknown = bag;
   } else { out.card = emptyCard(); P('repaired', 'profile.card', 'card', 'card was missing or not an object; set to the empty card', { was: input.card }); }
 
@@ -967,7 +999,7 @@ function normalizeTeam(raw, boxIds, path, P) {
   return { team: problems.length ? null : t, problems };
 }
 
-/** Open a stored document for use: migrate (if older), normalise, report. Never throws on any input.
+/** Open a stored document for use: migrate (if older), normalise, report. Never throws on any input. opts: { deps, history } (history: see normalizeProfile; the card as stored is passed on here).
  *  { ok:true, profile, readOnly, migratedFrom|null, changed, problems, quarantined }  |  { ok:false, code, message, problems } */
 export function openProfileDocument(doc, opts = {}) {
   let mig;
@@ -975,7 +1007,7 @@ export function openProfileDocument(doc, opts = {}) {
   if (!mig.ok) return { ok: false, code: mig.code, message: mig.message, problems: [{ severity: 'error', code: mig.code, path: 'schemaVersion', message: mig.message }] };
   if (mig.readOnly) return { ok: true, profile: mig.profile, readOnly: true, migratedFrom: null, changed: false, problems: [], quarantined: [] };
   let norm;
-  try { norm = normalizeProfile(mig.profile, opts); } catch (e) { return { ok: false, code: 'profile.normalize', message: 'normalisation threw: ' + (e && e.message), problems: [] }; }
+  try { norm = normalizeProfile(mig.profile, { ...opts, storedCard: doc.card }); } catch (e) { return { ok: false, code: 'profile.normalize', message: 'normalisation threw: ' + (e && e.message), problems: [] }; }
   if (!norm.ok) return { ok: false, code: norm.code, message: norm.problems[0] ? norm.problems[0].message : 'invalid profile', problems: norm.problems };
   const changed = mig.changed || norm.problems.length > 0 || canonicalJSON(norm.profile) !== canonicalJSON(doc);
   return { ok: true, profile: norm.profile, readOnly: false, migratedFrom: mig.changed ? mig.from : null, changed, problems: norm.problems, quarantined: norm.quarantined };

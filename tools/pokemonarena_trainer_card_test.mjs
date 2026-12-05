@@ -9,8 +9,9 @@
 //                      profile.js 6 -> 7 (M12..M16): pure, a fixed point, real v6 fixtures (profile-v6-current / profile-v6-tower) migrate and validate with every other value kept, a v6
 //                      card that already carried a schema 7 key keeps a valid value and bags a junk one, round trips of every schema 7 key, junk refused / repaired, an older v6 build
 //                      opens a v7 document read-only.
-//                      M17: a CARD_KEYS_LATE key (trophy, the schema 7 keys) that an OLDER build filed under card._unknown is taken back onto the card on load when the card holds
-//                      nothing of its own for it (review finding F13: a pre-trophy schema 6 tab re-reading a card that held a trophy).
+//                      M17: a CARD_KEYS_LATE key (trophy, the schema 7 keys) that an OLDER build filed under card._unknown is taken back onto the card on load when the card as
+//                      stored holds no value of its own for it (review finding F13: a pre-trophy schema 6 tab re-reading a card that held a trophy).
+//                      M18: taken back with the player's LAST choice of it (the newest revision of the store's history ring that held it as its own), not the bag's first one.
 //   E  THE EDITOR      editor_state.js { type: 'card', patch }: validated by checkCardPatch, undo / redo restore the card, a no-op is no edit, card._unknown is kept.
 //   H  THE HUB DATA    hub_data.js readHubData: each profile summary carries avatar { kind, id } and card.
 //   S  THE SAVE API    trainer_store.js against a memory-backed store: createTrainer (made active in the same transaction), updateTrainer (a patch; never touches teams,
@@ -288,7 +289,7 @@ async function suite(X) {
     return im.ok && im.profile.schemaVersion === 7 && J(im.profile.card) === J({ ...C.emptyCard(), made: true, look: 'w000004', front: 3 }) && rp.ok && J(rp.profile.card) === J(im.profile.card) && mg.ok && J(mg.profile.card) === J(mine.card) ? true : J([im.ok, im.profile && im.profile.schemaVersion, im.profile && im.profile.card, rp && rp.ok, mg && mg.ok]);
   });
 
-  await check('M17 a card key an OLDER build filed under card._unknown (CARD_KEYS_LATE: trophy, paint, hair, cardBg, battleBg) is TAKEN BACK when the card has nothing of its own for it (absent / invalid / a carried key\'s null), reported, the input never written; the card\'s own value (an optional one\'s null too) and a bagged junk value stay where they are; a fixed point; the store writes the taken-back card', async () => {
+  await check('M17 a card key an OLDER build filed under card._unknown (CARD_KEYS_LATE: trophy, paint, hair, cardBg, battleBg) is TAKEN BACK when the card AS STORED holds no value of its own for it (absent / invalid; a v6 card stored without the schema 7 keys), reported, the input never written; the card\'s own value (null too: a trophy taken off, the default colours) and a bagged junk value stay where they are; a fixed point; the store writes the taken-back card', async () => {
     // EXACTLY what the pre-trophy schema 6 build (b419342b, CARD_KEYS made..partner) wrote back after re-reading a card holding trophy 'win_1' (review finding F13's reproduction)
     const oldWrote = { ...clone(FIX.v6), card: { made: true, look: null, front: null, back: null, partner: null, _unknown: { trophy: 'win_1' } } };
     const copy = clone(oldWrote), o = P.openProfileDocument(oldWrote, { deps: deps() });
@@ -296,21 +297,24 @@ async function suite(X) {
     if (!o.ok || o.profile.card.trophy !== 'win_1' || o.profile.card._unknown !== undefined || !o.changed || !o.problems.some((x) => x.code === 'profile.card' && x.path === 'card.trophy')) return 'old-build card ' + J([o.ok, o.profile && o.profile.card, o.problems]);
     const again = P.openProfileDocument(clone(o.profile), { deps: deps() });
     if (!again.ok || again.changed || again.problems.length || canon(again.profile) !== canon(o.profile)) return 'not a fixed point ' + J(again.problems);
-    // every late key at once, from a v7 card whose carried keys are null; an unknown key of the bag stays in it
-    const all = cur(); all.card = { ...C.emptyCard(), made: true, _unknown: { trophy: 'tower_master', paint: 0x1104, hair: 0x11035, cardBg: 9, battleBg: 22, glow: 'x' } };
-    const a = P.normalizeProfile(clone(all), { deps: deps() });
+    // every late key at once, from a STORED v6 card (it holds none of the schema 7 keys: the 6 -> 7 migration fills them with null, and that null is not the player's); an unknown key of the bag stays in it
+    const all = { ...clone(FIX.v6), card: { ...V6EMPTY, made: true, _unknown: { trophy: 'tower_master', paint: 0x1104, hair: 0x11035, cardBg: 9, battleBg: 22, glow: 'x' } } };
+    const a = P.openProfileDocument(clone(all), { deps: deps() });
     if (!a.ok || canon({ ...a.profile.card, _unknown: null }) !== canon({ ...C.emptyCard(), made: true, paint: 0x1104, hair: 0x11035, cardBg: 9, battleBg: 22, trophy: 'tower_master', _unknown: null }) || J(a.profile.card._unknown) !== J({ glow: 'x' })
       || J(a.problems.filter((x) => x.code === 'profile.card').map((x) => x.path).sort()) !== J(['card.battleBg', 'card.cardBg', 'card.hair', 'card.paint', 'card.trophy']) || P.checkProfile(a.profile).length) return 'all keys ' + J([a.profile && a.profile.card, a.problems]);
     // an invalid value of the card's own gives way to a valid bagged one (reported with the old value)
     const inv = cur(); inv.card = { ...C.emptyCard(), paint: 'red', trophy: 'Not-One', _unknown: { paint: 5, trophy: 'win_1' } };
     const iv = P.normalizeProfile(clone(inv), { deps: deps() });
     if (!iv.ok || iv.profile.card.paint !== 5 || iv.profile.card.trophy !== 'win_1' || iv.profile.card._unknown !== undefined || !iv.problems.some((x) => x.path === 'card.paint' && x.was === 'red')) return 'invalid own ' + J([iv.profile && iv.profile.card, iv.problems]);
-    // the card's OWN valid value wins (and the bagged one is kept, not dropped): a chosen trophy, an optional trophy taken off (null), a chosen colour
-    for (const own of [{ trophy: 'battle_1' }, { trophy: null }, { paint: 7 }]) {
+    // the card's OWN valid value wins (and the bagged one is kept, not dropped): a chosen trophy, an optional trophy taken off (null), a chosen colour, a schema 7 card's own null (the default
+    // colours: every v7 card holds paint, so its bagged paint stays bagged whatever the trophy does); a trophy the card does not hold is taken back beside them
+    for (const own of [{ trophy: 'battle_1' }, { trophy: null }, { paint: 7 }, { paint: null }]) {
       const q = cur(); q.card = { ...C.emptyCard(), made: true, ...own, _unknown: { trophy: 'win_1', paint: 5 } };
-      const n = P.normalizeProfile(clone(q), { deps: deps() });
-      const k = Object.keys(own)[0], other = k === 'trophy' ? 'paint' : 'trophy', kept = k === 'trophy' ? 'win_1' : 5;
-      if (!n.ok || n.profile.card[k] !== own[k] || !n.profile.card._unknown || n.profile.card._unknown[k] !== kept || n.profile.card[other] !== (other === 'trophy' ? 'win_1' : 5) || n.profile.card._unknown[other] !== undefined) return 'own ' + J(own) + ' -> ' + J(n.profile && n.profile.card);
+      for (const n of [P.normalizeProfile(clone(q), { deps: deps() }), P.openProfileDocument(clone(q), { deps: deps() })]) {
+        const k = Object.keys(own)[0], kept = k === 'trophy' ? 'win_1' : 5, paintAfter = k === 'paint' ? own.paint : null, trophyAfter = k === 'trophy' ? own.trophy : 'win_1';
+        if (!n.ok || n.profile.card[k] !== own[k] || !n.profile.card._unknown || n.profile.card._unknown[k] !== kept || n.profile.card.paint !== paintAfter || n.profile.card._unknown.paint !== 5
+          || n.profile.card.trophy !== trophyAfter || n.profile.card._unknown.trophy !== (k === 'trophy' ? 'win_1' : undefined)) return 'own ' + J(own) + ' -> ' + J(n.profile && n.profile.card);
+      }
     }
     // a bagged value this build would refuse is left in the bag (never put on the card)
     const junk = cur(); junk.card = { ...C.emptyCard(), _unknown: { trophy: 'Not-One', hair: 'red', cardBg: 999 } };
@@ -325,6 +329,50 @@ async function suite(X) {
       const row = list.find((x) => x.id === oldWrote.id);
       return l.ok && l.profile.card.trophy === 'win_1' && raw.schemaVersion === 7 && raw.card.trophy === 'win_1' && raw.card._unknown === undefined && raw.rev === oldWrote.rev + 1 && row && row.card.trophy === 'win_1' ? true : J([l.ok, l.profile && l.profile.card, raw && raw.card, raw && raw.rev, row && row.card]);
     } finally { await M.done(); }
+  });
+
+  await check('M18 WHICH value is taken back (review finding F13, second pass): the player\'s LAST choice, from the newest revision in the history ring whose card held the key as its own (a later pick, a trophy taken off = null), not the bag\'s (the older build\'s mergeBag keeps the FIRST value it bagged); another profile\'s or a junk revision decides nothing; no such revision kept -> the bagged value; through store.loadProfile and store.resetRecord, which hand the ring over only when the card needs it', async () => {
+    // the documents a d876ec10 tab (trophy, schema 6) and a pre-trophy tab (b419342b) leave, as both builds wrote them (rev order; the scratch reproduction of the finding's scenario C / D)
+    const base = clone(FIX.v6), id = base.id, card = (c) => ({ ...base, card: { ...V6EMPTY, made: true, ...c } });
+    const rev = (r, c) => ({ ...card(c), rev: r });
+    const bagged = { _unknown: { trophy: 'card_made' } };
+    const ringC = [rev(3, { trophy: 'card_made' }), rev(4, bagged), rev(5, { trophy: 'battle_1', ...bagged })], liveC = rev(6, bagged);          // picked card_made, bagged; picked battle_1, the old tab bagged... nothing new
+    const ringD = ringC.concat([rev(6, bagged), rev(7, { trophy: null, ...bagged })]), liveD = rev(8, bagged);                                    // ... then took it off (null), the old tab re-read
+    const open = (live, history) => P.openProfileDocument(clone(live), { deps: deps(), history: history === undefined ? undefined : clone(history) });
+    const bad = [];
+    const oc = open(liveC, ringC), od = open(liveD, ringD);
+    if (!oc.ok || oc.profile.card.trophy !== 'battle_1' || oc.profile.card._unknown !== undefined || !oc.problems.some((x) => x.path === 'card.trophy' && x.from === 'history' && x.bagged === 'card_made')) bad.push('C ' + J([oc.profile && oc.profile.card, oc.problems]));
+    if (!od.ok || od.profile.card.trophy !== null || od.profile.card._unknown !== undefined) bad.push('D (taken off) ' + J(od.profile && od.profile.card));
+    { const s = open(liveC, ringC.slice().reverse()); if (s.profile.card.trophy !== 'battle_1') bad.push('the ring out of order ' + s.profile.card.trophy); }
+    { const s = open(liveC, ringC.concat([{ ...rev(99, { trophy: 'win_1' }), id: 'someone-else' }])); if (s.profile.card.trophy !== 'battle_1') bad.push("another profile's revision decided " + s.profile.card.trophy); }
+    { const s = open(rev(7, bagged), ringC.concat([rev(6, { trophy: 'Not-One', ...bagged }), { ...rev(0, { trophy: 'win_1' }), rev: 'x' }])); if (s.profile.card.trophy !== 'battle_1') bad.push('a junk revision (or one with no revision number) decided ' + s.profile.card.trophy); }
+    for (const h of [undefined, [], ringC.filter((x) => x.rev === 4), 'junk', [null, 5, 'x']]) { const s = open(liveC, h); if (!s.ok || s.profile.card.trophy !== 'card_made' || !s.problems.some((x) => x.path === 'card.trophy' && x.from === 'bag')) bad.push('no revision kept ' + J(h) + ' -> ' + J(s.profile && s.profile.card)); }
+    // the card's own value still stands whatever the ring says (only a key the card does not hold is decided there)
+    { const s = open(rev(6, { trophy: 'win_1', ...bagged }), ringC); if (s.profile.card.trophy !== 'win_1' || J(s.profile.card._unknown) !== J({ trophy: 'card_made' })) bad.push('own value ' + J(s.profile.card)); }
+    // the same for a schema 7 key (a v6 card stored without it, filed in the bag; the ring's v7 revision held 7 as its own)
+    { const s = open(rev(6, { _unknown: { paint: 5 } }), [{ ...rev(5, { paint: 7 }), schemaVersion: 7 }]); if (s.profile.card.paint !== 7 || s.profile.card._unknown !== undefined) bad.push('schema 7 key ' + J(s.profile.card)); }
+    const again = P.openProfileDocument(clone(oc.profile), { deps: deps(), history: clone(ringC) });
+    if (!again.ok || again.changed || again.problems.length) bad.push('not a fixed point ' + J(again.problems));
+    // when the store reads the ring: only for a card holding a late key in its bag and not as its own (with a value this build accepts)
+    if (typeof P.cardNeedsHistory !== 'function') bad.push('no profile.js cardNeedsHistory');
+    else {
+      const needs = [liveC, liveD].map(P.cardNeedsHistory), not = [rev(6, { trophy: 'win_1', ...bagged }), rev(6, { _unknown: { trophy: 'Not-One' } }), rev(6, {}), rev(6, { _unknown: 'x' }), { ...base, card: 'x' }, null, 5].map(P.cardNeedsHistory);
+      if (J(needs) !== J([true, true]) || not.some(Boolean)) bad.push('cardNeedsHistory ' + J([needs, not]));
+    }
+    // through the store, the ring as the store keeps it
+    for (const [tag, live, ring, want] of [['C', liveC, ringC, 'battle_1'], ['D', liveD, ringD, null]]) {
+      for (const how of ['load', 'reset']) {
+        const M = await memStore();
+        try {
+          await M.put(clone(live));
+          await M.inner.transact(['profileHistory'], 'readwrite', async (tx) => { for (const h of ring) await tx.put('profileHistory', { hkey: S.historyKey(id, h.rev), id, rev: h.rev, savedAt: NOW, reason: 'repair', doc: clone(h) }); });
+          if (how === 'load') { const l = await M.store.loadProfile(id); if (!l.ok || l.profile.card.trophy !== want) bad.push(tag + ' loadProfile ' + J(l.profile && l.profile.card)); } else await M.store.resetRecord(id);
+          const raw = await M.raw(id);
+          if (raw.card.trophy !== want || raw.card._unknown !== undefined || raw.schemaVersion !== 7 || raw.rev !== live.rev + 1) bad.push(tag + ' ' + how + ' stored ' + J([raw.card, raw.rev]));
+        } finally { await M.done(); }
+      }
+    }
+    return bad.length ? J(bad) : true;
   });
 
   /* ---------------------------------------------------------------------------------------------- E: the editor's reducer */
@@ -561,15 +609,22 @@ const MUTANTS = [
   ['check-ignores-card-bag', 'profile.js', "if (isObj(p.card) && hasOwn.call(p.card, '_unknown') && !isObj(p.card._unknown)) add(", 'if (false) add(', ['M6']],
   ['card-code-unlisted', 'profile.js', "  'profile.card': 'card is not a well-formed trainer card", "  'profile.cardx': 'card is not a well-formed trainer card", ['M6']],
   ['repair-drops-card-bag', 'profile.js', '    if (bag && Object.keys(bag).length) out.card._unknown = bag;\n', '', ['M7', 'M9', 'S6']],
-  ['repair-silent', 'profile.js', "    for (const k of r.repaired) if (!taken.includes(k)) P('repaired', 'profile.card',", "    for (const k of []) if (!taken.includes(k)) P('repaired', 'profile.card',", ['M7']],
-  // profile.js: a late card key an older build filed under card._unknown is taken back (review finding F13)
-  ['late-key-stays-bagged', 'profile.js', '    if (bag) for (const k of CARD_KEYS_LATE) {', '    if (bag) for (const k of []) {', ['M17']],
-  ['late-key-list-without-trophy', 'trainer_card.js', "export const CARD_KEYS_LATE = Object.freeze(['trophy', 'paint',", "export const CARD_KEYS_LATE = Object.freeze(['paint',", ['M17']],
-  ['late-key-over-the-cards-own', 'profile.js', "      if (hasOwn.call(src, k) && cardFieldIssue(k, src[k]) === null && (CARD_OPTIONAL_KEYS.includes(k) || src[k] !== null)) continue;\n", '', ['M17']],
-  ['late-key-over-a-taken-off-trophy', 'profile.js', '(CARD_OPTIONAL_KEYS.includes(k) || src[k] !== null)) continue;', '(src[k] !== null)) continue;', ['M17']],
-  ['late-key-junk-lifted', 'profile.js', "      if (!hasOwn.call(bag, k) || cardFieldIssue(k, bag[k]) !== null) continue;", "      if (!hasOwn.call(bag, k)) continue;", ['M17']],
-  ['late-key-copied-not-moved', 'profile.js', "    if (taken.length) { const rest = {}; for (const k of Object.keys(bag)) if (!taken.includes(k)) setOwn(rest, k, bag[k]); bag = rest; }\n", '', ['M17']],
-  ['late-key-silent', 'profile.js', "    for (const k of taken) P('repaired', 'profile.card',", "    for (const k of []) P('repaired', 'profile.card',", ['M17']],
+  ['repair-silent', 'profile.js', "    for (const k of r.repaired) if (!takenKeys.includes(k)) P('repaired', 'profile.card',", "    for (const k of []) if (!takenKeys.includes(k)) P('repaired', 'profile.card',", ['M7']],
+  // profile.js: a late card key an older build filed under card._unknown is taken back (review finding F13), with the player's last choice of it (F13, second pass)
+  ['late-key-stays-bagged', 'profile.js', '    if (bag) for (const k of CARD_KEYS_LATE) {', '    if (bag) for (const k of []) {', ['M17', 'M18']],
+  ['late-key-list-without-trophy', 'trainer_card.js', "export const CARD_KEYS_LATE = Object.freeze(['trophy', 'paint',", "export const CARD_KEYS_LATE = Object.freeze(['paint',", ['M17', 'M18']],
+  ['late-key-over-the-cards-own', 'profile.js', "cardFieldIssue(k, bag[k]) !== null || ownCardValue(stored, k)) return null;", "cardFieldIssue(k, bag[k]) !== null) return null;", ['M17', 'M18']],
+  ['late-key-null-is-not-own', 'profile.js', 'hasOwn.call(card, k) && cardFieldIssue(k, card[k]) === null;', 'hasOwn.call(card, k) && cardFieldIssue(k, card[k]) === null && card[k] !== null;', ['M17', 'M18']],
+  ['late-key-junk-lifted', 'profile.js', "  if (!hasOwn.call(bag, k) || cardFieldIssue(k, bag[k]) !== null || ownCardValue", "  if (!hasOwn.call(bag, k) || ownCardValue", ['M17']],
+  ['late-key-copied-not-moved', 'profile.js', "    if (taken.length) { const rest = {}; for (const k of Object.keys(bag)) if (!takenKeys.includes(k)) setOwn(rest, k, bag[k]); bag = rest; }\n", '', ['M17', 'M18']],
+  ['late-key-silent', 'profile.js', '    for (const { k, late, bagged } of taken) {', '    for (const { k, late, bagged } of []) {', ['M17', 'M18']],
+  ['late-key-judged-after-migration', 'profile.js', 'normalizeProfile(mig.profile, { ...opts, storedCard: doc.card });', 'normalizeProfile(mig.profile, opts);', ['M17']],
+  ['late-key-from-the-bag-not-the-ring', 'profile.js', "  return last ? { value: last.card[k], from: 'history', rev: revOf(last) } : { value: bag[k], from: 'bag' };", "  return { value: bag[k], from: 'bag' };", ['M18']],
+  ['late-key-oldest-revision', 'profile.js', '(last === null || revOf(h) > revOf(last))', '(last === null || revOf(h) < revOf(last))', ['M18']],
+  ['late-key-any-profiles-ring', 'profile.js', 'if (isObj(h) && h.id === id && ownCardValue(h.card, k)', 'if (isObj(h) && ownCardValue(h.card, k)', ['M18']],
+  ['late-key-ring-never-needed', 'profile.js', '  return isObj(c) && isObj(c._unknown) && CARD_KEYS_LATE.some(', '  return false && CARD_KEYS_LATE.some(', ['M18']],
+  ['store-load-no-ring', 'store.js', 'history: r === undefined ? null : await ringFor(tx, id, r) };', 'history: null };', ['M18']],
+  ['store-reset-no-ring', 'store.js', 'openProfileDocument(raw, { deps: this.deps, history: await ringFor(tx, id, raw) });', 'openProfileDocument(raw, { deps: this.deps });', ['M18']],
   ['keep-mine-drops-the-stored-card', 'profile.js', ', ...(stored.card === undefined ? {} : { card: clone(stored.card) }) };', ' };', ['M11']],
   ['keep-mine-shares-the-card', 'profile.js', '{ card: clone(stored.card) }) };', '{ card: stored.card }) };', ['M11']],
   ['create-ignores-init-card', 'profile.js', 'card: init.card === undefined ? emptyCard() : isObj(init.card) ? { ...emptyCard(), ...init.card } : init.card,', 'card: emptyCard(),', ['M8', 'S1']],

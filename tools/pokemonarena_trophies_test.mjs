@@ -7,7 +7,9 @@
 //   A  THE ART        trophies_art.js's item table is tables.js LAYOUT.items; every trophy's ROM icon decodes (24x24, not empty, all different); its ROM item name and icon match
 //                     pokemonarena/trophies.golden.json (FNV-1a HASHES ONLY); a record that holds no icon is refused, never guessed; the case draws nothing for an icon it cannot decode
 //   K  THE CASE       the registry; opening it from the card's slot; keys (d-pad, A, B), taps, hovers, the wheel; saving; the words of every outcome; the empty states; the screen reader;
-//                     K10: the press that opened the case (a double tap on the card's slot, A A) does not act on it (the arm delay)
+//                     K10: the press that opened the case (a double tap on the card's slot, A A) does not act on it (the arm delay, DIALOG_ARM_TICKS long: one tick short it still holds)
+//                     K11: the same for the card's OTHER parts: a tap on NAME / LOOK / PORTRAIT / FIGURE / PARTNER, a STYLE row or a part of the new-trainer card opens a picker (trainer_hub.js
+//                          tapOpened), and the second tap of a double tap takes nothing on it for DIALOG_ARM_TICKS (end to end: the stored look is not rewritten)
 //   C  THE CARD       the trophy slot: in the focus walk, tapped, its words; the shown trophy on the card
 //   S  SHOWING ONE    end to end against a memory store: the case's A -> trophies_ctl.js -> trainer_store.js -> the stored card.trophy -> the TRAINER CARD; taking it off; nothing else changes;
 //                     S4: nothing is written to a trainer that is not the active one (the case re-reads on opening; the ctl refuses 'switched'; the newest read wins)
@@ -449,13 +451,95 @@ await check('K10 THE PRESS THAT OPENED THE CASE does not act on it (review findi
       if (hub.state().apps.trainer.card.focus !== 'trophy') bad.push(stored + ' focus ' + hub.state().apps.trainer.card.focus);
       const k1 = await runFx(hub.press('a')), k2 = await runFx(hub.press('a'));
       if (hub.path() !== 'trophies' || !k1.some((e) => e.type === 'opened') || shows(k2).length || J(k2) !== J([{ type: 'sfx', key: null }]) || (await M.raw(id)).card.trophy !== stored) bad.push(stored + ' A A ' + J([k1, k2]));
-      // after the arm delay the same tap acts (and the ctl writes it)
-      armCase(hub);
+      // the arm delay is DIALOG_ARM_TICKS long, not shorter: one tick before it ends the same tap still does nothing (silent, nothing written); one tick later it acts (and the ctl writes it)
+      { const t = hub.view().tick; for (let i = 0; i < HDL.DIALOG_ARM_TICKS - 1; i++) hub.tick(); hub.setTick(t); }
+      const early = await tap();
+      if (hub.apps.trophies.state().armed || shows(early).length || J(early) !== J([{ type: 'sfx', key: null }]) || (await M.raw(id)).card.trophy !== stored) bad.push(stored + ' acted ' + (HDL.DIALOG_ARM_TICKS - 1) + ' ticks after opening ' + J(early));
+      { const t = hub.view().tick; hub.tick(); hub.setTick(t); }
       if (!hub.apps.trophies.state().armed) bad.push(stored + ' still not armed after ' + HDL.DIALOG_ARM_TICKS + ' ticks');
       const fx3 = await tap(), want = stored === 'card_made' ? null : 'card_made';
       if (J(shows(fx3).map((e) => e.trophy)) !== J([want]) || (await M.raw(id)).card.trophy !== want) bad.push(stored + ' armed tap ' + J([fx3, (await M.raw(id)).card.trophy]));
     }
   } finally { await M.done(); }
+  return bad.length ? J(bad) : true;
+});
+
+await check('K11 THE TAP THAT OPENS A PICKER FROM A CARD does not let the next one take a choice (review F15, the card\'s other parts): a double tap at every point (4 px apart) of every TRAINER CARD part (NAME, LOOK, PORTRAIT, FIGURE, PARTNER), on each STYLE row, and on each part of the new-trainer card takes nothing on the picker it opened (no update, the step and the draft unchanged, no text entry, no sound, the highlight follows); the keys still work; DIALOG_ARM_TICKS - 1 ticks later a tap still takes nothing, one tick later it does; end to end through trainer_ctl.js and a memory store a double tap on LOOK writes nothing', async () => {
+  const bad = [], took = {};
+  const tap2 = (hub, x, y) => [...hub.pointer({ kind: 'move', x, y }), ...hub.pointer({ kind: 'click', x, y })];
+  const upd = (fx) => fx.some((e) => e.app === 'trainer' && e.type === 'update');
+  const editOf = (hub) => { const e = hub.state().apps.trainer.edit; return e ? J({ field: e.field, step: e.step, draft: e.draft }) : null; };
+  const wizOf = (hub) => { const w = hub.state().apps.trainer.wiz; return w ? J({ step: w.step, draft: w.draft }) : null; };
+  const pts = (r, d) => { const out = []; for (let y = r.y; y < r.y + r.h; y += d) for (let x = r.x; x < r.x + r.w; x += d) out.push([x, y]); return out; };
+  // the TRAINER CARD's parts -> the editor
+  const parts = cardHub(null).rects().filter((r) => r.kind === 'part' && r.id !== 'trophy');          // (the TROPHY slot opens the case: K10)
+  if (J(parts.map((r) => r.id).sort()) !== J(TG.CARD_PARTS.slice().sort())) bad.push('parts ' + J(parts.map((r) => r.id)));
+  for (const part of parts) {
+    for (const [x, y] of pts(part, 4)) {
+      const hub = cardHub(null), f1 = tap2(hub, x, y);
+      if (hub.path() !== 'trainer-edit') continue;          // (a point a neighbour's rectangle takes)
+      const e1 = editOf(hub), f2 = tap2(hub, x, y);
+      if (J(f2) === J([{ type: 'sfx', key: null }])) took[part.id] = (took[part.id] || 0) + 1;          // (it landed on a cell of the picker: what the second tap used to take)
+      if (upd(f1) || upd(f2) || hub.path() !== 'trainer-edit' || editOf(hub) !== e1 || hub.wantsText() || (f2.length && J(f2) !== J([{ type: 'sfx', key: null }]))) { bad.push(part.id + ' ' + x + ',' + y + ' ' + J([f2, e1, editOf(hub), hub.path()])); break; }
+    }
+  }
+  if (!(took.look > 0 && took.portrait > 0)) bad.push('no second tap landed on a LOOK / PORTRAIT cell: the check would prove nothing ' + J(took));
+  // each STYLE row (the list opened by a tap on STYLE) -> the editor on that field
+  for (let row = 0; row < TRH.STYLE_ROWS.length; row++) {
+    const probe = cardHub(null), chip = probe.rects().find((r) => r.kind === 'chip' && r.id === 'style'); tap2(probe, chip.x + 3, chip.y + 3);
+    const rr = probe.rects().find((r) => r.kind === 'style' && r.index === row);
+    for (const [x, y] of [[rr.x + 2, rr.y + 2], [rr.x + (rr.w >> 1), rr.y + (rr.h >> 1)], [rr.x + rr.w - 3, rr.y + rr.h - 3]]) {
+      const hub = cardHub(null), c = hub.rects().find((r) => r.kind === 'chip' && r.id === 'style'); tap2(hub, c.x + 3, c.y + 3);
+      const f1 = tap2(hub, x, y), e1 = editOf(hub);
+      if (hub.path() !== 'trainer-edit' || !e1) { bad.push('style row ' + row + ' did not open the editor ' + J(f1)); continue; }
+      const f2 = tap2(hub, x, y);
+      if (upd(f2) || hub.path() !== 'trainer-edit' || editOf(hub) !== e1) bad.push('style row ' + row + ' ' + x + ',' + y + ' ' + J([f2, e1, editOf(hub)]));
+    }
+  }
+  // the new-trainer card ("Is this right?"): a part opens its step there
+  const cparts = confirmHub('another', null).rects().filter((r) => r.kind === 'part');
+  if (!cparts.length) bad.push('no parts on the new-trainer card');
+  for (const part of cparts) {
+    for (const [x, y] of pts(part, 6)) {
+      const hub = confirmHub('another', null), d0 = wizOf(hub), f1 = tap2(hub, x, y), w1 = hub.state().apps.trainer.wiz;
+      if (!w1 || w1.step === 'card') continue;
+      const f2 = tap2(hub, x, y);
+      if (upd(f2) || hub.state().apps.trainer.wiz.step !== w1.step || J(hub.state().apps.trainer.wiz.draft) !== J(JSON.parse(d0).draft) || hub.wantsText()) { bad.push('new-trainer card ' + part.id + ' ' + x + ',' + y + ' ' + J([f1, f2, w1.step, hub.state().apps.trainer.wiz])); break; }
+    }
+  }
+  // the keys are not held: tap LOOK open, right, A takes the next look at once
+  { const hub = cardHub(null), lk = parts.find((r) => r.id === 'look'); tap2(hub, lk.x + (lk.w >> 1), lk.y + (lk.h >> 1)); hub.press('right'); const fx = hub.press('a'); if (!upd(fx)) bad.push('keys after a tap-open ' + J(fx)); }
+  // the arm's length: DIALOG_ARM_TICKS - 1 ticks after the tap that opened LOOK a tap on another cell takes nothing; one tick later it takes it
+  {
+    const hub = cardHub(null), lk = parts.find((r) => r.id === 'look'); tap2(hub, lk.x + (lk.w >> 1), lk.y + (lk.h >> 1));
+    const cur = hub.state().apps.trainer.edit.cur, cell = hub.rects().find((r) => r.kind === 'cell' && r.index !== cur), at = [cell.x + (cell.w >> 1), cell.y + (cell.h >> 1)];
+    const t = hub.view().tick; for (let i = 0; i < HDL.DIALOG_ARM_TICKS - 1; i++) hub.tick(); hub.setTick(t);
+    const early = tap2(hub, ...at);
+    hub.tick();
+    const late = tap2(hub, ...at), u = late.find((e) => e.type === 'update');
+    if (upd(early) || J(early) !== J([{ type: 'sfx', key: null }]) || !u || u.field !== 'look') bad.push('arm length ' + J([early, late]));
+  }
+  // end to end: the real trainer ctl and a memory store; a double tap on LOOK leaves the stored look and revision as they were
+  {
+    const HD = await mod('hub_data.js'), CL = await mod('center_look.js'), M = await memStore();
+    try {
+      const code = CL.lookCode(CHOICES.looks[3]);
+      const r = await TST.createTrainer(M.store, { name: 'ASH', card: { made: true, look: code } }); if (!r.ok) throw new Error('createTrainer ' + J(r));
+      await TST.setActiveTrainer(M.store, r.id);
+      const before = (await M.store.loadProfile(r.id)).profile;
+      const hub = makeHub(); hub.setData(await HD.readHubData(M.store, pack));
+      const mapStorage = () => { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) }; };
+      const env = { win: {}, doc: {}, hook: {}, model: hub, app: hub.apps.trainer, store: () => M.store, whenStore: async () => M.store, pack, rom, ui, navigate: () => {}, input: null, storage: mapStorage(), session: mapStorage(),
+        async refreshData() { hub.setData(await HD.readHubData(M.store, pack)); }, redraw() {}, run() {}, freshSeed: () => 12345, sound: { sfx: () => {}, music: () => {}, system: () => null } };
+      const ctl = TRC.createCtl(env); await ctl.refresh();
+      hub.goto('trainer');
+      const lk = hub.rects().find((x) => x.kind === 'part' && x.id === 'look'), x = lk.x + 4, y = lk.y + 10;
+      const run = async (fx) => { for (const e of fx.filter((q) => q.app === 'trainer')) await ctl.effect(e); return fx; };
+      const f1 = await run(tap2(hub, x, y)), f2 = await run(tap2(hub, x, y));
+      const after = (await M.store.loadProfile(r.id)).profile;
+      if (!before.card.look || after.card.look !== before.card.look || after.rev !== before.rev || upd(f2)) bad.push('end to end ' + J([f1.map((e) => e.type), f2, before.card.look, after.card.look, before.rev, after.rev]));
+    } finally { await M.done(); }
+  }
   return bad.length ? J(bad) : true;
 });
 
