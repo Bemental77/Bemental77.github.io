@@ -9,7 +9,8 @@
 //   K  THE CASE       the registry; opening it from the card's slot; keys (d-pad, A, B), taps, hovers, the wheel; saving; the words of every outcome; the empty states; the screen reader;
 //                     K10: the press that opened the case (a double tap on the card's slot, A A) does not act on it (the arm delay, DIALOG_ARM_TICKS long: one tick short it still holds)
 //                     K11: the same for the card's OTHER parts: a tap on NAME / LOOK / PORTRAIT / FIGURE / PARTNER, a STYLE row or a part of the new-trainer card opens a picker (trainer_hub.js
-//                          tapOpened), and the second tap of a double tap takes nothing on it for DIALOG_ARM_TICKS (end to end: the stored look is not rewritten)
+//                          tapOpened), and the second tap of a double tap (within TAP_SLOP of the first) takes nothing on it for DIALOG_ARM_TICKS (end to end: the stored look is not
+//                          rewritten); a pointer aimed farther away acts at once
 //   C  THE CARD       the trophy slot: in the focus walk, tapped, its words; the shown trophy on the card
 //   S  SHOWING ONE    end to end against a memory store: the case's A -> trophies_ctl.js -> trainer_store.js -> the stored card.trophy -> the TRAINER CARD; taking it off; nothing else changes;
 //                     S4: nothing is written to a trainer that is not the active one (the case re-reads on opening; the ctl refuses 'switched'; the newest read wins)
@@ -464,7 +465,7 @@ await check('K10 THE PRESS THAT OPENED THE CASE does not act on it (review findi
   return bad.length ? J(bad) : true;
 });
 
-await check('K11 THE TAP THAT OPENS A PICKER FROM A CARD does not let the next one take a choice (review F15, the card\'s other parts): a double tap at every point (4 px apart) of every TRAINER CARD part (NAME, LOOK, PORTRAIT, FIGURE, PARTNER), on each STYLE row, and on each part of the new-trainer card takes nothing on the picker it opened (no update, the step and the draft unchanged, no text entry, no sound, the highlight follows); the keys still work; DIALOG_ARM_TICKS - 1 ticks later a tap still takes nothing, one tick later it does; end to end through trainer_ctl.js and a memory store a double tap on LOOK writes nothing', async () => {
+await check('K11 THE TAP THAT OPENS A PICKER FROM A CARD does not let the next one take a choice (review F15, the card\'s other parts): a double tap at every point (4 px apart) of every TRAINER CARD part (NAME, LOOK, PORTRAIT, FIGURE, PARTNER), on each STYLE row, and on each part of the new-trainer card takes nothing on the picker it opened (no update, the step and the draft unchanged, no text entry, no sound, the highlight follows); the keys still work; DIALOG_ARM_TICKS - 1 ticks later a tap there still takes nothing, one tick later it does; a tap within TAP_SLOP of the opening one is held, one a pixel farther (or after the pointer went farther: a mouse slid across) acts at once; the hold ends when the picker is left; end to end through trainer_ctl.js and a memory store a double tap on LOOK writes nothing', async () => {
   const bad = [], took = {};
   const tap2 = (hub, x, y) => [...hub.pointer({ kind: 'move', x, y }), ...hub.pointer({ kind: 'click', x, y })];
   const upd = (fx) => fx.some((e) => e.app === 'trainer' && e.type === 'update');
@@ -509,15 +510,46 @@ await check('K11 THE TAP THAT OPENS A PICKER FROM A CARD does not let the next o
   }
   // the keys are not held: tap LOOK open, right, A takes the next look at once
   { const hub = cardHub(null), lk = parts.find((r) => r.id === 'look'); tap2(hub, lk.x + (lk.w >> 1), lk.y + (lk.h >> 1)); hub.press('right'); const fx = hub.press('a'); if (!upd(fx)) bad.push('keys after a tap-open ' + J(fx)); }
-  // the arm's length: DIALOG_ARM_TICKS - 1 ticks after the tap that opened LOOK a tap on another cell takes nothing; one tick later it takes it
+  // the arm's length: DIALOG_ARM_TICKS - 1 ticks after the tap that opened LOOK a tap on the same spot takes nothing; one tick later it takes the cell there
+  const SLOP = TRH.TAP_SLOP, lk = parts.find((r) => r.id === 'look'), P = [lk.x + (lk.w >> 1), lk.y + (lk.h >> 1)];
+  const held = (hub, fx) => J(fx) === J([{ type: 'sfx', key: null }]) && hub.path() === 'trainer-edit';
+  const acted = (hub, fx) => upd(fx) || hub.path() !== 'trainer-edit';          // (a take writes, or (the cell it opened on) keeps and goes back to the card)
+  const cellAt = (hub, x, y) => hub.rects().find((r) => r.kind === 'cell' && x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h);
+  if (!(Number.isInteger(SLOP) && SLOP >= 8 && SLOP < TG.TG.list.pitch)) bad.push('TAP_SLOP is not a whole number from 8 to under a list row ' + J([SLOP, TG.TG.list.pitch]));
   {
-    const hub = cardHub(null), lk = parts.find((r) => r.id === 'look'); tap2(hub, lk.x + (lk.w >> 1), lk.y + (lk.h >> 1));
-    const cur = hub.state().apps.trainer.edit.cur, cell = hub.rects().find((r) => r.kind === 'cell' && r.index !== cur), at = [cell.x + (cell.w >> 1), cell.y + (cell.h >> 1)];
+    const hub = cardHub(null); tap2(hub, ...P);
+    if (!cellAt(hub, ...P)) bad.push('the LOOK part\'s centre is not over a cell of the LOOK picker ' + J(P));
     const t = hub.view().tick; for (let i = 0; i < HDL.DIALOG_ARM_TICKS - 1; i++) hub.tick(); hub.setTick(t);
-    const early = tap2(hub, ...at);
+    const early = tap2(hub, ...P), heldEarly = held(hub, early);
     hub.tick();
-    const late = tap2(hub, ...at), u = late.find((e) => e.type === 'update');
-    if (upd(early) || J(early) !== J([{ type: 'sfx', key: null }]) || !u || u.field !== 'look') bad.push('arm length ' + J([early, late]));
+    const late = tap2(hub, ...P);
+    if (!heldEarly || upd(early) || !acted(hub, late)) bad.push('arm length ' + J([early, late, hub.path()]));
+  }
+  // a tap within TAP_SLOP of the opening one (either way) is held; one a pixel farther, or after the pointer went farther and came back, is aimed and acts at once
+  for (const [what, moves, at, want] of [
+    ['near, +SLOP +SLOP', [], [P[0] + SLOP, P[1] + SLOP], 'held'], ['near, -SLOP +SLOP', [], [P[0] - SLOP, P[1] + SLOP], 'held'],
+    ['a pixel farther, +SLOP+1 across', [], [P[0] + SLOP + 1, P[1]], 'acts'], ['a pixel farther, +SLOP+1 down', [], [P[0], P[1] + SLOP + 1], 'acts'],
+    ['slid far away and back', [[P[0] + 60, P[1]], [P[0] + 30, P[1]]], P, 'acts'],
+  ]) {
+    const hub = cardHub(null); tap2(hub, ...P);
+    if (!cellAt(hub, ...at)) { bad.push('slop ' + what + ': ' + J(at) + ' is not over a cell'); continue; }
+    for (const [x, y] of moves) hub.pointer({ kind: 'move', x, y });
+    const fx = tap2(hub, ...at);
+    if (want === 'held' ? !held(hub, fx) : !acted(hub, fx)) bad.push('slop ' + what + ' (' + want + ') ' + J([at, fx, hub.path()]));
+  }
+  // the mouse slid from LOOK to another look and clicked at once: it takes that look (a click there is aimed, not a double tap's second)
+  {
+    const hub = cardHub(null); tap2(hub, ...P);
+    const cell = hub.rects().find((r) => r.kind === 'cell' && r.index === 5), at = [cell.x + (cell.w >> 1), cell.y + (cell.h >> 1)];
+    for (let x = P[0]; x < at[0]; x += 4) hub.pointer({ kind: 'move', x, y: P[1] });
+    const fx = tap2(hub, ...at), u = fx.find((e) => e.type === 'update');          // (the editor then waits for the ctl's save: the path stays until it is saved)
+    if (!u || u.field !== 'look' || hub.state().apps.trainer.saving !== 'edit') bad.push('slid to look 5 and clicked ' + J([fx, hub.state().apps.trainer.saving]));
+  }
+  // the hold belongs to the picker the tap opened: B back to the card at once, A opens LOOK again by the keys, and a tap on the spot is taken at once
+  {
+    const hub = cardHub(null); tap2(hub, ...P); hub.press('b');
+    const back = hub.path(), focus = hub.state().apps.trainer.card.focus, f1 = hub.press('a'), opened = hub.path(), fx = tap2(hub, ...P);
+    if (back !== 'trainer' || focus !== 'look' || opened !== 'trainer-edit' || !acted(hub, fx)) bad.push('left and opened again by the keys ' + J([back, focus, f1, opened, fx, hub.path()]));
   }
   // end to end: the real trainer ctl and a memory store; a double tap on LOOK leaves the stored look and revision as they were
   {
