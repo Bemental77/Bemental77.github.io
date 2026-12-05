@@ -7,6 +7,7 @@
 //
 // THE PATHS
 //   trainer        THE TRAINER CARD of the active trainer (parent 'main'): the card is the menu. NAME / LOOK / PORTRAIT / FIGURE / PARTNER are its parts (A on one opens 'trainer-edit' on it),
+//                  and its TROPHY slot (INAPP.md TROPHIES: the shown trophy, A opens the TROPHY CASE, 'trophies'; the slot is on this screen only, not on the new-trainer screens' card),
 //                  the chip row under it: SWITCH (only with several trainers) / NEW TRAINER / BACK. No trainer: the card says so and offers NEW TRAINER. A read-only trainer: A on a part refuses, in words
 //   trainer-new    THE NEW TRAINER screens (parent 'trainer'): ONE path, the step is state: WELCOME (the hub's dialog layer: LET'S GO / LATER), NAME, LOOK, FIGURE (front, then back), PORTRAIT,
 //                  PARTNER, the CARD ("Is this right?" YES / CHANGE). Every step opens on a default, so A, A, A ... makes a trainer. B = the step before; B on WELCOME = LATER
@@ -25,7 +26,8 @@
 //   setSeed(n)            a random unsigned integer: the default LOOK of a new trainer (center_look.js pickLook)
 //   setMascot(species)    the hub's mascot of the day: the default PARTNER
 //   setStoredLook(code)   this browser's look (center_look.js loadLook): the default LOOK when there is one
-//   setTrainers({ activeId, list: [{ id, name, readOnly, avatar: { kind, id } | null, card, rec: { wins, losses } | null }] } | null)     the store's trainers (null: use hub data)
+//   setTrainers({ activeId, list: [{ id, name, readOnly, avatar: { kind, id } | null, card, rec: { wins, losses } | null, trophy? }] } | null)     the store's trainers (null: use hub data)
+//                         trophy: the trophy the card SHOWS (trophies.js shownTrophy: the stored choice, only while earned), or null. Hub data cannot say what is earned, so without the list: none
 //   saved(result)         a save finished: { ok: true, notSaved? (then a notice says it is for this visit only) } | { ok: false, why: 'readonly' | 'notsaved' | 'conflict' | 'invalid' | 'nostore' | 'failed', message? } -> effects (env.run): on ok the
 //                         screen goes back (the card, or where NEW TRAINER was opened from); on a failure the words stay in the message box and the screen stays
 //   saving()              is a save under way?
@@ -45,6 +47,7 @@ import { wrapDialog, DIALOG_ARM_TICKS } from './hub_dialog.js';
 import { cardOf } from './trainer_card.js';
 import { lookCode, lookId, lookFor, pickLook } from './center_look.js';
 import { TG, inR, clamp, rowRect, gridCell, picCells, chipRow, CARD_PARTS, cardRect } from './trainer_geom.js';
+import { TROPHY_BY_ID } from './trophies.js';
 
 export const ID = 'trainer';
 export const PATHS = Object.freeze(['trainer', 'trainer-new', 'trainer-edit']);
@@ -66,7 +69,9 @@ const TITLE = 'Pokemon Arena - ';
 const TITLES = Object.freeze({ trainer: 'Trainer Card', 'trainer-new': 'New Trainer', 'trainer-edit': 'Change Trainer' });
 /** The names of the steps (the strip's title, the screen reader). */
 export const STEP_TITLES = Object.freeze({ welcome: 'WELCOME', name: 'YOUR NAME', look: 'YOUR LOOK', front: 'BATTLE FIGURE', back: 'FIGURE FROM BEHIND', portrait: 'PORTRAIT', partner: 'PARTNER', card: 'TRAINER CARD' });
-const PART_WORDS = Object.freeze({ name: 'NAME', look: 'LOOK', portrait: 'PORTRAIT', figure: 'BATTLE FIGURE', partner: 'PARTNER' });
+const PART_WORDS = Object.freeze({ name: 'NAME', look: 'LOOK', portrait: 'PORTRAIT', figure: 'BATTLE FIGURE', partner: 'PARTNER', trophy: 'TROPHY' });
+/** The card screen's TROPHY slot (INAPP.md TROPHIES): a part of the card screen only; A on it opens the TROPHY CASE. */
+export const TROPHY_PART = 'trophy', TROPHY_PATH = 'trophies';
 const PART_STEP = Object.freeze({ name: 'name', look: 'look', portrait: 'portrait', figure: 'front', partner: 'partner' });
 const STEP_PART = Object.freeze({ name: 'name', look: 'look', front: 'figure', back: 'figure', portrait: 'portrait', partner: 'partner' });
 /** Every sentence of the app (the ones with a name in them are made by the functions below). Each line fits the message box (the tests measure them at the longest values). */
@@ -104,6 +109,8 @@ export const WORDS = Object.freeze({
   made: Object.freeze(['Your TRAINER CARD is ready!', 'A: on to the main menu']),
   pick: Object.freeze(['Which of your TRAINERS are you?', 'A: choose   B: back']),
   cardKeys: 'A: change it   B: back',
+  trophyNone: 'No trophy on your card yet.',
+  trophyKeys: 'A: the TROPHY CASE   B: back',
   notKept: Object.freeze(['Saved for this visit only: this', 'browser is not keeping TRAINERS.']),
   failed: Object.freeze({
     readonly: Object.freeze(['This TRAINER is read-only here:', 'nothing was saved.']),
@@ -118,6 +125,7 @@ export const WORDS = Object.freeze({
 const FRESH = Object.freeze({ repeat: false });
 const isInt = (v) => Number.isInteger(v);
 const avatarOf = (a) => (a && typeof a === 'object' && (a.kind === 'preset' || a.kind === 'mon') && isInt(a.id) ? { kind: a.kind, id: a.id } : null);
+const trophyOf = (id) => (typeof id === 'string' && Object.prototype.hasOwnProperty.call(TROPHY_BY_ID, id) ? id : null);
 
 /* ---------------------------------------------------------------------------------------------- moving a cursor */
 /** One step of a cursor over `n` things laid out `cols` across, `per` to a page. Lists (cols 1): up / down wrap, left / right turn the page. Grids: left / right wrap, up / down a row. */
@@ -173,7 +181,7 @@ function createTrainerHub(ctx) {
 
   function trainerList() {
     if (S.trainers) return S.trainers.list;
-    return (ctx.profiles() || []).map((p) => ({ id: p.id, name: String(p.name || ''), readOnly: !!p.readOnly, avatar: avatarOf(p.avatar), card: cardOf(p), rec: p.record ? { battles: p.record.battles | 0 } : null }));
+    return (ctx.profiles() || []).map((p) => ({ id: p.id, name: String(p.name || ''), readOnly: !!p.readOnly, avatar: avatarOf(p.avatar), card: cardOf(p), rec: p.record ? { battles: p.record.battles | 0 } : null, trophy: null }));
   }
   const activeId = () => (S.trainers ? S.trainers.activeId : ctx.activeId());
   // the store's active trainer, else the ONLY one there is (hub_model.js activeOf): the card, the title, the Center and the greeting agree on who "you" are. With several trainers
@@ -447,11 +455,11 @@ function createTrainerHub(ctx) {
     return isInt(c.battles) ? 'BATTLES ' + c.battles : '';
   }
   /** The rows of the card's focus grid: the name; the four pictures; the chips. */
-  function cardGrid(chips, parts) { const g = []; if (parts) { g.push(['name'], ['look', 'portrait', 'figure', 'partner']); } g.push(chips.map((c) => c.id)); return g; }
-  const centreOf = (id, chips) => { const c = chips.find((x) => x.id === id); const r = c || (CARD_PARTS.includes(id) ? cardRect(id) : null); return r ? r.x + r.w / 2 : 120; };
+  function cardGrid(chips, parts, trophy) { const g = []; if (parts) { g.push(trophy ? [TROPHY_PART, 'name'] : ['name'], ['look', 'portrait', 'figure', 'partner']); } g.push(chips.map((c) => c.id)); return g; }
+  const centreOf = (id, chips) => { const c = chips.find((x) => x.id === id); const r = c || (CARD_PARTS.includes(id) || id === TROPHY_PART ? cardRect(id) : null); return r ? r.x + r.w / 2 : 120; };
   /** Move the card's focus (up / down between the rows, to the nearest across; left / right along a row, wrapping). */
-  function cardMove(focus, action, chips, parts) {
-    const g = cardGrid(chips, parts);
+  function cardMove(focus, action, chips, parts, trophy) {
+    const g = cardGrid(chips, parts, trophy);
     let ri = g.findIndex((row) => row.includes(focus));
     if (ri < 0) return g[g.length - 1][0];
     const row = g[ri], ci = row.indexOf(focus);
@@ -464,14 +472,16 @@ function createTrainerHub(ctx) {
     for (const id of g[ri]) if (Math.abs(centreOf(id, chips) - x) < Math.abs(centreOf(best, chips) - x)) best = id;
     return best;
   }
-  function cardHit(x, y, chips, parts) {
+  function cardHit(x, y, chips, parts, trophy) {
     for (const c of chips) if (inR(c, x, y)) return { kind: 'chip', id: c.id };
+    if (parts && trophy && inR(cardRect(TROPHY_PART), x, y)) return { kind: 'part', id: TROPHY_PART };
     if (parts) for (const id of CARD_PARTS) if (inR(cardRect(id), x, y)) return { kind: 'part', id };
     return null;
   }
-  function cardRects(chips, parts) {
+  function cardRects(chips, parts, trophy) {
     const out = chips.map((c) => ({ x: c.x, y: c.y, w: c.w, h: c.h, kind: 'chip', id: c.id }));
     if (parts) for (const id of CARD_PARTS) out.push({ ...cardRect(id), kind: 'part', id });
+    if (parts && trophy) out.push({ ...cardRect(TROPHY_PART), kind: 'part', id: TROPHY_PART });
     return out;
   }
   const withRects = (list) => { const rs = chipRow(list.length); return list.map((c, i) => ({ ...c, ...rs[i] })); };
@@ -501,11 +511,12 @@ function createTrainerHub(ctx) {
     list.push({ id: 'new', label: 'NEW TRAINER' }, { id: 'back', label: 'BACK' });
     return withRects(list);
   }
-  function cardFocusNow() { const t = active(), chips = cardChips(), ids = (t ? CARD_PARTS.slice() : []).concat(chips.map((c) => c.id)); return ids.includes(S.card.focus) ? S.card.focus : t ? 'name' : ids.includes('switch') ? 'switch' : 'new'; }
+  function cardFocusNow() { const t = active(), chips = cardChips(), ids = (t ? CARD_PARTS.concat([TROPHY_PART]) : []).concat(chips.map((c) => c.id)); return ids.includes(S.card.focus) ? S.card.focus : t ? 'name' : ids.includes('switch') ? 'switch' : 'new'; }
   function cardAct(id) {
     const t = active();
     if (id === 'back') return ctx.back();
     if (id === 'new') { begin({ kind: 'another' }); return ctx.go('trainer-new'); }
+    if (id === TROPHY_PART) return t ? ctx.go(TROPHY_PATH) : [];          // (the TROPHY CASE: a read-only trainer may look; the case refuses its changes)
     if (id === 'switch') { const L = trainerList(); if (L.length < 2) return []; S.sw = { cursor: Math.max(0, L.findIndex((x) => x.id === (t && t.id))), off: 0 }; fitSwitch(); return []; }
     if (CARD_PARTS.includes(id)) {
       if (!t) return [];
@@ -537,7 +548,7 @@ function createTrainerHub(ctx) {
     const t = active(), chips = cardChips(), focus = cardFocusNow();
     if (action === 'a') return cardAct(focus);
     if (action === 'b') return ctx.back();
-    S.card.focus = cardMove(focus, action, chips, !!t);
+    S.card.focus = cardMove(focus, action, chips, !!t, !!t);
     return [];
   }
 
@@ -602,7 +613,7 @@ function createTrainerHub(ctx) {
   function hit(path, x, y) {
     if (entry.isOpen()) return entry.hit(x, y);
     if (S.saving) return null;
-    if (path === 'trainer') { if (S.sw) return switchHit(x, y); return cardHit(x, y, cardChips(), !!active()); }
+    if (path === 'trainer') { if (S.sw) return switchHit(x, y); return cardHit(x, y, cardChips(), !!active(), !!active()); }
     const step = stepNow(path);
     if (step === 'welcome') { if (!welcomeAsk()) return null; for (let i = 0; i < 2; i++) if (inR(askRect(i), x, y)) return { kind: 'ask', index: i }; return null; }
     if (step === 'card') return cardHit(x, y, confirmChips(), true);
@@ -632,7 +643,7 @@ function createTrainerHub(ctx) {
   function rects(path) {
     if (entry.isOpen()) return entry.rects();
     if (S.saving) return [];
-    if (path === 'trainer') { if (S.sw) { const n = trainerList().length, out = []; for (let i = 0; i < TG.switcher.rows && S.sw.off + i < n; i++) out.push({ ...switchRow(i), kind: 'trainer', index: S.sw.off + i }); return out; } return cardRects(cardChips(), !!active()); }
+    if (path === 'trainer') { if (S.sw) { const n = trainerList().length, out = []; for (let i = 0; i < TG.switcher.rows && S.sw.off + i < n; i++) out.push({ ...switchRow(i), kind: 'trainer', index: S.sw.off + i }); return out; } return cardRects(cardChips(), !!active(), !!active()); }
     const step = stepNow(path);
     if (step === 'welcome') return welcomeAsk() ? [0, 1].map((i) => ({ ...askRect(i), kind: 'ask', index: i })) : [];
     if (step === 'card') return cardRects(confirmChips(), true);
@@ -643,7 +654,7 @@ function createTrainerHub(ctx) {
   function screenView(path, tick, hubMascot) {
     if (path === 'trainer') {
       const t = active(), chips = cardChips(), focus = cardFocusNow();
-      const card = t ? cardView(draftOf(t), recText(t), { readOnly: !!t.readOnly }) : null;
+      const card = t ? cardView(draftOf(t), recText(t), { readOnly: !!t.readOnly, trophy: trophyOf(t.trophy), slot: true }) : null;
       let msg;
       if (S.sw) msg = WORDS.switchList.slice();
       else if (!t) msg = focus === 'back' ? WORDS.backRow.slice() : focus === 'switch' ? WORDS.pick.slice() : trainerList().length ? WORDS.newTrainer.slice() : WORDS.none.slice();
@@ -663,7 +674,7 @@ function createTrainerHub(ctx) {
     }
     if (step === 'card') {
       const w = S.wiz, chips = confirmChips(), focus = w.cardFocus || 'yes';
-      const card = cardView(wizSeen(), '', null);
+      const tw = w.mode === 'update' ? trainerList().find((x) => x.id === w.profileId) : null, card = cardView(wizSeen(), '', tw && trophyOf(tw.trophy) ? { trophy: tw.trophy } : null);
       const msg = focus === 'yes' ? WORDS.confirm.slice() : focus === 'change' ? WORDS.change.slice() : two('Change your ' + PART_WORDS[focus] + '?', 'A: change it   B: back');
       return { v: { kind: 'card', screen: 'confirm', card, empty: false, focus, chips: chips.map((c) => ({ ...c, on: c.id === focus })), sw: null, walk: [1, 0, 2, 0][((tick | 0) >> 3) & 3], title: STEP_TITLES.card }, msg };
     }
@@ -678,6 +689,7 @@ function createTrainerHub(ctx) {
       case 'look': return [WORDS.look, keys];
       case 'portrait': return [WORDS.portrait, keys];
       case 'figure': return [WORDS.front, keys];
+      case TROPHY_PART: return card.trophy ? two('Your trophy: ' + TROPHY_BY_ID[card.trophy].name + '.', WORDS.trophyKeys) : [WORDS.trophyNone, WORDS.trophyKeys];
       default: return card.partnerName ? two('Your partner: ' + card.partnerName + '.', keys) : [WORDS.partner, keys];
     }
   }
@@ -693,7 +705,7 @@ function createTrainerHub(ctx) {
     if (t.kind === 'card') {
       says.push(t.screen === 'confirm' ? 'Your new trainer card.' : 'Trainer card.');
       if (t.empty) says.push('No trainer yet.');
-      else if (t.card) says.push('Name ' + t.card.name + '.', t.card.partnerName ? 'Partner ' + t.card.partnerName + '.' : '', t.card.figure ? 'Battle figure ' + t.card.figure + '.' : '');
+      else if (t.card) says.push('Name ' + t.card.name + '.', t.card.partnerName ? 'Partner ' + t.card.partnerName + '.' : '', t.card.figure ? 'Battle figure ' + t.card.figure + '.' : '', t.card.trophy ? 'Trophy ' + TROPHY_BY_ID[t.card.trophy].name + '.' : '');
       if (t.sw) says.push('Trainers: ' + t.sw.rows.map((r, i) => (i === t.sw.cursor ? 'selected ' : '') + r.label).join(', ') + '.');
       else if (t.focus) { const c = (t.chips || []).find((x) => x.id === t.focus); says.push('Selected: ' + (c ? c.label : PART_WORDS[t.focus] || t.focus) + '.'); }
     } else if (t.kind === 'list') {
@@ -766,7 +778,7 @@ function createTrainerHub(ctx) {
     setStoredLook(code) { S.storedLook = typeof code === 'string' && lookId(code) !== null ? code : null; },
     setTrainers(d) {
       if (!d || !Array.isArray(d.list)) { S.trainers = null; return; }
-      S.trainers = { activeId: typeof d.activeId === 'string' ? d.activeId : null, list: d.list.filter((t) => t && typeof t.id === 'string').map((t) => ({ id: t.id, name: String(t.name || ''), readOnly: !!t.readOnly, avatar: avatarOf(t.avatar), card: cardOf({ card: t.card }), rec: t.rec && typeof t.rec === 'object' ? { wins: isInt(t.rec.wins) ? t.rec.wins : undefined, losses: isInt(t.rec.losses) ? t.rec.losses : undefined, battles: isInt(t.rec.battles) ? t.rec.battles : undefined } : null })) };
+      S.trainers = { activeId: typeof d.activeId === 'string' ? d.activeId : null, list: d.list.filter((t) => t && typeof t.id === 'string').map((t) => ({ id: t.id, name: String(t.name || ''), readOnly: !!t.readOnly, avatar: avatarOf(t.avatar), card: cardOf({ card: t.card }), trophy: trophyOf(t.trophy), rec: t.rec && typeof t.rec === 'object' ? { wins: isInt(t.rec.wins) ? t.rec.wins : undefined, losses: isInt(t.rec.losses) ? t.rec.losses : undefined, battles: isInt(t.rec.battles) ? t.rec.battles : undefined } : null })) };
     },
     saved(r) {
       if (!S.saving) return [];

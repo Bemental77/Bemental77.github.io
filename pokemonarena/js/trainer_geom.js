@@ -22,8 +22,9 @@ export const TG = fz({
   grid: fz({ x: 8, y: 20, w: 224, h: 82, cols: 8, rows: 2, cw: 28, ch: 40, top: 1 }),
   // the PICTURE pickers (battle figure front and back, portrait): three 64x64 pictures in three ROM windows, a chip under each (the Team Builder's portrait picker's places)
   pics: fz({ per: 3, cols: fz([12, 88, 164]), y: 20, w: 64, h: 64, chip: fz({ y: 93, h: 14 }) }),
-  // THE TRAINER CARD: one ROM window; the name on its top line (the record at its right), then the look (a 16x32 walker) and three 64x64 pictures: the portrait, the battle figure, the partner
-  card: fz({ x: 8, y: 8, w: 224, h: 80, name: fz({ x: 32, y: 8, w: 132, h: 15 }), rec: fz({ right: 230, y: 10, w: 64 }), look: fz({ x: 9, y: 23, w: 22, h: 64 }),
+  // THE TRAINER CARD: one ROM window; the name on its top line (the record at its right), then the look (a 16x32 walker) and three 64x64 pictures: the portrait, the battle figure, the partner.
+  // In the top-left corner, over the look, the TROPHY slot (INAPP.md TROPHIES): a ROM chip holding the shown trophy's 24x24 ROM item icon; the look's column starts under it
+  card: fz({ x: 8, y: 8, w: 224, h: 80, name: fz({ x: 32, y: 8, w: 132, h: 15 }), rec: fz({ right: 230, y: 10, w: 64 }), trophy: fz({ x: 8, y: 8, w: 24, h: 24 }), look: fz({ x: 9, y: 33, w: 22, h: 54 }),
     walker: fz({ x: 12, y: 39 }), portrait: fz({ x: 34, y: 23, w: 64, h: 64 }), figure: fz({ x: 101, y: 23, w: 64, h: 64 }), partner: fz({ x: 168, y: 23, w: 64, h: 64 }) }),
   chips: fz({ x: 8, y: 96, w: 224, h: 14, gap: 4 }),
   // the SWITCH TRAINER list: a ROM window over the card, up to eight names

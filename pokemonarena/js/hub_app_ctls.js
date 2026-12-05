@@ -10,4 +10,5 @@ export const APP_CTLS = Object.freeze({
   center: () => import('./center_ctl.js'),
   builder: () => import('./builder_ctl.js'),
   trainer: () => import('./trainer_ctl.js'),
+  trophies: () => import('./trophies_ctl.js'),
 });

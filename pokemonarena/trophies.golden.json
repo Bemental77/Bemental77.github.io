@@ -1,0 +1,138 @@
+{
+  "note": "tools/pokemonarena_trophies_test.mjs --update: FNV-1a hashes of each trophy's ROM item name and decoded ROM icon, and of the trophy screens rendered from the ROM. Hashes and item indexes only, never names or pixels.",
+  "items": {
+    "card_made": {
+      "item": 756,
+      "name": "2bad8eae",
+      "icon": "4d91e541"
+    },
+    "battle_1": {
+      "item": 716,
+      "name": "1a77297f",
+      "icon": "34e2447b"
+    },
+    "battles_25": {
+      "item": 157,
+      "name": "350a3879",
+      "icon": "ffe3b4ca"
+    },
+    "battles_100": {
+      "item": 158,
+      "name": "0578e60d",
+      "icon": "83a48ec1"
+    },
+    "battles_500": {
+      "item": 159,
+      "name": "835acc0a",
+      "icon": "52ac3f1e"
+    },
+    "win_1": {
+      "item": 135,
+      "name": "18b2ae43",
+      "icon": "8f7d5de1"
+    },
+    "wins_50": {
+      "item": 136,
+      "name": "8d023f65",
+      "icon": "da0238b1"
+    },
+    "wins_250": {
+      "item": 465,
+      "name": "e53eba09",
+      "icon": "b5b29458"
+    },
+    "streak_5": {
+      "item": 133,
+      "name": "529f8571",
+      "icon": "4b54f9ce"
+    },
+    "streak_15": {
+      "item": 134,
+      "name": "57ba6c0d",
+      "icon": "8d938b4b"
+    },
+    "hard_1": {
+      "item": 469,
+      "name": "fc5e7afa",
+      "icon": "1e3117e6"
+    },
+    "hard_25": {
+      "item": 431,
+      "name": "cfe59e35",
+      "icon": "d53ec611"
+    },
+    "both_formats": {
+      "item": 226,
+      "name": "a5342502",
+      "icon": "b90f49ed"
+    },
+    "online_1": {
+      "item": 18,
+      "name": "8513fa5a",
+      "icon": "bc7579fc"
+    },
+    "online_win": {
+      "item": 693,
+      "name": "fefecc0b",
+      "icon": "e7d0ac8c"
+    },
+    "online_25": {
+      "item": 804,
+      "name": "85ecb24f",
+      "icon": "af9242e3"
+    },
+    "six_ko": {
+      "item": 144,
+      "name": "aa528183",
+      "icon": "83cb6d0e"
+    },
+    "fast_win": {
+      "item": 145,
+      "name": "f2aff143",
+      "icon": "be5dbc8f"
+    },
+    "tower_gate": {
+      "item": 160,
+      "name": "f5fef6b5",
+      "icon": "2e6b9d8c"
+    },
+    "tower_warden": {
+      "item": 162,
+      "name": "903105c4",
+      "icon": "7e4357be"
+    },
+    "tower_master": {
+      "item": 163,
+      "name": "c5ab392f",
+      "icon": "e0a49b99"
+    },
+    "tower_streak": {
+      "item": 769,
+      "name": "9e878bbd",
+      "icon": "7747c2bb"
+    },
+    "tower_floors": {
+      "item": 161,
+      "name": "dffdf293",
+      "icon": "e7cc7109"
+    },
+    "achiever": {
+      "item": 880,
+      "name": "1a145f04",
+      "icon": "b0cf860b"
+    }
+  },
+  "shots": {
+    "card-trophy": "8db12a14",
+    "card-trophy-focus": "7d1a0030",
+    "confirm-update": "6d27537b",
+    "card-empty-slot": "dcfad240",
+    "case-loading": "280984ec",
+    "case-none": "4c44d2bd",
+    "case-some": "a1308720",
+    "case-refused": "a0f68620",
+    "case-saving": "d9492d36",
+    "case-shown": "96c72afc",
+    "case-all": "618fce5e"
+  }
+}

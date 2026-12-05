@@ -5,7 +5,8 @@
 //
 // EVERY PIXEL IS THE ROM'S: the party-menu teal behind the screens (the welcome stands on the hub's terrain), the ROM's 6 px window ring, the ROM's party-menu chip (normal / selected / grey),
 // the ROM fonts and their cursor / arrow glyphs, the ROM message box, the ROM's overworld trainers (world_rom.js through center_world.js: the walk in place), the ROM's trainer FRONT and BACK
-// pictures and its 52 trainer heads (speciesgfx.js), the ROM's Pokemon front sprites (ui.sprite). No picture is made in code, nothing is recoloured, and nothing is ever scaled.
+// pictures and its 52 trainer heads (speciesgfx.js), the ROM's Pokemon front sprites (ui.sprite), and the shown TROPHY's ROM item icon (trophies_art.js) on a ROM chip in the card's
+// top-left corner (INAPP.md TROPHIES). No picture is made in code, nothing is recoloured, and nothing is ever scaled.
 // Every picture is decoded the first time a frame shows it, and kept.
 //
 //   render(f, view)        draw a trainer view
@@ -16,6 +17,8 @@ import { centerWorld } from './center_world.js';
 import { trainerFront, trainerBack, trainerHead, TRAINER_FRONT_COUNT, TRAINER_BACK_COUNT, TRAINER_HEAD_COUNT } from './speciesgfx.js';
 import { bitmapToRGBA } from './gfxcodec.js';
 import { TG, listH, gridCell, picCells } from './trainer_geom.js';
+import { itemIcon } from './trophies_art.js';
+import { TROPHY_BY_ID } from './trophies.js';
 
 export const FONTS = Object.freeze(['normal', 'narrow', 'smallNarrow']);
 
@@ -39,6 +42,7 @@ export function createScreen(ui, h) {
   let world = null;
   const walker = (gfx, step) => (Number.isInteger(gfx) ? memo('w' + gfx + ':' + step, () => { if (!world) world = centerWorld(ui.rom).world; return world.ow.walker(gfx, 'down', step); }) : null);
   const mon = (species) => (Number.isInteger(species) && species > 0 ? memo('m' + species, () => ui.sprite(species, 'foe', { frame: 0 })) : null);
+  const trophy = (id) => (typeof id === 'string' && TROPHY_BY_ID[id] ? memo('t' + id, () => itemIcon(ui.rom, TROPHY_BY_ID[id].item)) : null);
   const put = (f, img, x, y) => { if (img && img.rgba) f.blit(img.width || 64, img.height || 64, img.rgba, x, y); return !!img; };
 
   /* ---------------------------------------------------------------------------------------- text: EVERY text goes through t() (so measure() sees each one with its room) */
@@ -153,6 +157,8 @@ export function createScreen(ui, h) {
       put(f, front(c.front), C.figure.x, C.figure.y);
       const sp = mon(c.partner);
       if (sp) f.blit(64, 64, sp.rgba, C.partner.x, C.partner.y);
+      // the TROPHY slot (the card screen's part, A opens the TROPHY CASE): the ROM chip, highlighted when it has the focus, with the shown trophy's ROM item icon on it
+      if (c.slot || c.trophy) { const r = C.trophy; ui.panel(f, r.x, r.y, r.w, r.h, v.focus === 'trophy' ? 'sel' : 'normal', true); put(f, trophy(c.trophy), r.x, r.y); }
     }
     for (const c of v.chips || []) chip(f, c);
     message(f, view);

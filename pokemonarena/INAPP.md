@@ -1838,3 +1838,87 @@ Run on the merged tree before the push (all 0 failures): `pokemonarena_trainer_c
 `pokemonarena_apps_test.mjs` 365, `pokemonarena_netmatch_test.mjs --mutants` 344 and 45/45 mutants, `pokemonarena_input_test.mjs --unit` 364, `pokemonarena_builder_test.mjs --no-mutants` 45.
 **Not run on the merged tree before the push:** the journey, online page, Tower page, Center, devices, fullscreen and full anim_scene suites, the planned review pass (a data-safety lens
 and a screenshot lens), real phones, Safari, Firefox.
+
+## TROPHIES (2026-12-05, branch `arena-trophies`)
+
+The owner: "there can be cosmetic trophies!" (in the same message as "everything with the account and appearance is customizeable").
+
+### What a trophy is (decisions; do not reopen)
+
+- **Earned by playing, DERIVED, never stored.** Whether a trophy is earned is computed every time from what the profile already keeps: `card.made`, the battle record `stats`
+  (`career_stats.js`) and the Tower's record `tower` (`tower_record.js`) with its achievements `tower.achievements` (`achievements.js`). Nothing is written when one is earned, so a
+  trophy can never disagree with the record it comes from. On purpose: the RECORD screen's RESET (`profile.js resetRecord` empties `stats`, not `tower`) takes the record's trophies away
+  with the record; the Tower's trophies and TRAINER CARD stay.
+- **Cosmetic.** Nothing of the battle engine, the Tower or online play imports a trophy module (`tools/pokemonarena_trophies_test.mjs` R7 scans `js/`).
+- **Built on the achievements, not a copy of them.** Four trophies read Tower achievements by id (`gatekeeper`, `warden`, `tower-master`, `hat-trick`; R6 checks each exists in
+  `achievements.js`), one counts them (ACHIEVER: 25), one reads the Tower record's `floors`. `trophies.js` does not import `achievements.js` (it pulls the buff tables and the rules in).
+- **The one stored choice** is which trophy the card shows: `profile.card.trophy`, `null` or a string matching `/^[a-z0-9_]{1,24}$/`. It is shown only while it is EARNED
+  (`trophies.js shownTrophy`); a stored id that is not earned (any more), or that this build does not know, shows nothing and is kept (it shows again once earned again).
+- **Only ROM art.** Every trophy's picture is the ROM's own ITEM ICON of the item it names, decoded at runtime (`trophies_art.js`); the chips, windows, fonts and message box are the
+  ROM's. A trophy not earned is the ROM's grey chip with the ROM font's "?". Nothing is drawn in code; nothing ROM-derived is committed (`trophies.golden.json` holds item indexes and
+  FNV-1a hashes of each item's ROM name and decoded icon, never a name or a pixel).
+
+### The data: `card.trophy` (this branch's part of the schema)
+
+`js/trainer_card.js`: `trophy` is in `CARD_KEYS` and in the new `CARD_OPTIONAL_KEYS` (the empty card has no `trophy` key; a card without one is well formed); `cardFieldIssue('trophy')`
+takes `null` or `CARD_TROPHY_RE`; `repairCard` / `cardOf` leave a junk one OUT; `checkCardPatch` takes `{ trophy }`, so `trainer_store.js updateTrainer(id, { card: { trophy } })` saves it
+and nothing else of the profile. **No schema bump and no `profile.js` migration in this branch** (the appearance track owns schema 7); whoever merges decides whether `trophy` moves into
+schema 7's card and its migration. `tools/pokemonarena_trainer_card_test.mjs` got the `trophy` rows of its GOOD / BAD tables and C1 compares the REQUIRED keys with the empty card.
+
+### The trophies (`js/trophies.js`, in the case's order, eight to a row)
+
+Item = the index in the ROM's item table (`tables.js LAYOUT.items`: record at `0x7451c4 + item * 0x2c`; the record's word at `+0x24` points at the icon picture, `+0x28` at its palette).
+
+| id | Name | Rule (the message box line) | Reads | Need | Item |
+|---|---|---|---|---|---|
+| `card_made` | TRAINER CARD | Finish your NEW TRAINER card. | `card.made` | 1 | 756 |
+| `battle_1` | FIRST BATTLE | Finish a battle. | wins + losses + draws + forfeits | 1 | 716 |
+| `battles_25` | REGULAR | Finish 25 battles. | same | 25 | 157 |
+| `battles_100` | VETERAN | Finish 100 battles. | same | 100 | 158 |
+| `battles_500` | LEGEND | Finish 500 battles. | same | 500 | 159 |
+| `win_1` | FIRST WIN | Win a battle. | `stats.wins` | 1 | 135 |
+| `wins_50` | WINNER | Win 50 battles. | same | 50 | 136 |
+| `wins_250` | CHAMPION | Win 250 battles. | same | 250 | 465 |
+| `streak_5` | ON A ROLL | Win 5 battles in a row. | `stats.best` | 5 | 133 |
+| `streak_15` | UNSTOPPABLE | Win 15 battles in a row. | same | 15 | 134 |
+| `hard_1` | TOUGH WIN | Beat the HARD CPU. | `stats.byCpu.hard.w` | 1 | 469 |
+| `hard_25` | HARD MASTER | Beat the HARD CPU 25 times. | same | 25 | 431 |
+| `both_formats` | TWO FORMATS | Win a 3v3 and a 6v6 battle. | `byFormat['3v3'].w > 0`, `byFormat['6v6'].w > 0` | 2 | 226 |
+| `online_1` | ONLINE DEBUT | Finish a battle with a person. | `byCpu.online` w + l + dr + f | 1 | 18 |
+| `online_win` | ONLINE WIN | Beat a person online. | `byCpu.online.w` | 1 | 693 |
+| `online_25` | ONLINE ACE | Beat people online 25 times. | same | 25 | 804 |
+| `six_ko` | SIX IN A ROW | KO 6 POK{E}MON in a row in a battle. | `stats.bests.koStreak` | 6 | 144 |
+| `fast_win` | LIGHTNING | Win a battle in 3 turns or fewer. | `stats.bests.fastestWin.turns <= 3` | 1 | 145 |
+| `tower_gate` | GATEKEEPER | Beat the TOWER's floor 10 boss. | achievement `gatekeeper` | 1 | 160 |
+| `tower_warden` | WARDEN | Beat the TOWER's floor 20 boss. | achievement `warden` | 1 | 162 |
+| `tower_master` | TOWER MASTER | Clear the TOWER's top floor. | achievement `tower-master` | 1 | 163 |
+| `tower_streak` | HAT TRICK | Earn the TOWER's HAT TRICK. | achievement `hat-trick` | 1 | 769 |
+| `tower_floors` | TOWER VETERAN | Clear 100 TOWER floors in all. | `tower.floors` | 100 | 161 |
+| `achiever` | ACHIEVER | Earn 25 TOWER achievements. | ids in `tower.achievements` | 25 | 880 |
+
+Junk in any of these reads as nothing (`trophyFacts`: a counter that is not a safe whole number >= 0 is 0), so junk can never earn a trophy.
+
+### Where it is shown
+
+- **THE TROPHY CASE**, hub app `trophies` (path `trophies`, parent `trainer`): `js/trophies_hub.js` (model), `trophies_screen.js` (renderer), `trophies_ctl.js` (reads the ACTIVE
+  trainer's profile, saves the choice). All 24 on ROM party-menu chips, 8x3, in one ROM window; the strip says `TROPHY CASE` and `earned/24`; the window's foot line the highlighted one's
+  name and `EARNED` / `ON YOUR CARD` / its progress (`37/100`); the message box its rule and what A does. D-pad / hover / wheel move; **A or a tap on an earned trophy puts it on the
+  card** (`{ app: 'trophies', type: 'show', profileId, trophy }`; the ctl re-reads the profile, refuses one not earned, then `updateTrainer`, `env.refreshData()`, `saved()` once), on
+  the one on the card takes it off (`trophy: null`), on one not earned is refused in words with the failure sound; a read-only trainer may look and is refused in words. B: back to the card.
+- **THE TRAINER CARD** (`trainer` screen): a 24x24 slot in the card window's top-left corner (`trainer_geom.js TG.card.trophy`; the LOOK column now starts under it at y 33) holding the
+  shown trophy's ROM icon on a ROM chip. It is a part of the card screen: in the focus walk (left from NAME, up from LOOK), tappable, its words `Your trophy: <NAME>.` /
+  `No trophy on your card yet.` and `A: the TROPHY CASE   B: back`. The trainer ctl hands the active trainer's shown trophy with its list (`trainer_ctl.js activeTrophy`); hub data
+  alone cannot say what is earned, so until that list arrives the slot is empty.
+- **Wherever the card appears**: the card is drawn by `trainer_screen.js drawCard` only, on the card screen and the new-trainer screens' confirm step; the confirm step of an EXISTING
+  trainer (update mode) shows its shown trophy, a new trainer's has none (and no slot to focus). The update-mode save writes the card's five keys only, so it never touches `trophy`.
+
+### Tests (this tree)
+
+`node tools/pokemonarena_trophies_test.mjs` (Node only, no browser; `--update` rewrites `trophies.golden.json`, `TROPHIES_SHOTS=<dir>` writes the PNGs): R the rules (each trophy on a
+profile that earns it and one that does not, junk, a fresh profile, RESET, the achievements, cosmetic), A the art (the table agrees with `tables.js`, every icon decodes and differs, the
+golden hashes, refusals, nothing drawn where the ROM has no icon), K the case (registry, opening from the slot, keys, saving, every refusal's words, taps / hover / wheel, empty states,
+read-only, the screen reader), C the card's slot, S showing one end to end against a memory store, J junk in `card.trophy`, U an unearned trophy cannot be shown, W every text fits in the
+ROM font, G the pictures. The trainer suite's `trainer.golden.json` changed for the nine card-screen shots only (the slot), and its mutant M1 names the registry line that now
+ends `TRAINER, TROPHIES]`. Run on this tree (Node only, all 0 failures): trophies 37, `pokemonarena_trainer_card_test.mjs --mutants` 38 and 54/54 mutants,
+`pokemonarena_trainer_test.mjs --mutants` 54 and 43/43 mutants, `pokemonarena_hub_test.mjs --unit` 90, `pokemonarena_apps_test.mjs --unit` 169 (and once, by mistake, in full with its
+headless muted Chrome sessions: 365). **Not run:** any browser session of the trophy screens, the full anim_scene run, real phones.

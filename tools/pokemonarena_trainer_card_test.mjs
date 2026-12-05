@@ -67,11 +67,12 @@ async function suite(X) {
   const v6 = (over = {}) => { const o = P.openProfileDocument(clone(FIX.v5), { deps: deps() }); const p = o.profile; Object.assign(p, over); return p; };
 
   /* ---------------------------------------------------------------------------------------------- C: the card */
-  const GOOD = { made: [true, false], look: [null, 'w000000', 'wzzzzzz', 'w0a1b2c'], front: [null, 0, 7, 255], back: [null, 0, 1, 255], partner: [null, 1, 25, 65535] };
-  const BAD = { made: [0, 1, 'true', null, undefined, {}], look: ['', 'w00000', 'w0000000', 'W000000', 'x000000', 'w00000A', 5, {}], front: [-1, 256, 1.5, '3', NaN, true, {}], back: [-1, 256, 0.5, '0', false], partner: [0, -1, 65536, 2.5, '25', true] };
+  // (trophy: the OPTIONAL key of INAPP.md TROPHIES; the empty card leaves it out, so "back to the empty value" for it is "left out")
+  const GOOD = { made: [true, false], look: [null, 'w000000', 'wzzzzzz', 'w0a1b2c'], front: [null, 0, 7, 255], back: [null, 0, 1, 255], partner: [null, 1, 25, 65535], trophy: [null, 'a', 'tower_master', 'abcdefghijklmnopqrstuvwx'] };
+  const BAD = { made: [0, 1, 'true', null, undefined, {}], look: ['', 'w00000', 'w0000000', 'W000000', 'x000000', 'w00000A', 5, {}], front: [-1, 256, 1.5, '3', NaN, true, {}], back: [-1, 256, 0.5, '0', false], partner: [0, -1, 65536, 2.5, '25', true], trophy: ['', 'Tower', 'tower-master', 'abcdefghijklmnopqrstuvwxy', 5, true, {}, undefined] };
   await check('C1 the empty card is { made: false, look: null, front: null, back: null, partner: null }, the keys are in that order, and it is a fresh object each time', () => {
     const a = C.emptyCard(), b = C.emptyCard();
-    return J(a) === J({ made: false, look: null, front: null, back: null, partner: null }) && J(C.CARD_KEYS) === J(Object.keys(a)) && a !== b && C.cardIssues(a).length === 0 ? true : J(a);
+    return J(a) === J({ made: false, look: null, front: null, back: null, partner: null }) && J(C.CARD_KEYS.filter((k) => !C.CARD_OPTIONAL_KEYS.includes(k))) === J(Object.keys(a)) && a !== b && C.cardIssues(a).length === 0 ? true : J(a);
   });
   await check('C2 every key takes every good value (the strict check and the patch agree)', () => {
     for (const k of C.CARD_KEYS) for (const v of GOOD[k]) {

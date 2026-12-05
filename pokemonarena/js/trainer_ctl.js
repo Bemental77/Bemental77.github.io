@@ -5,7 +5,7 @@
 // WHAT IT HANDS THE MODEL (when it is made, and again on every enter / 'opened'): setChoices (the ROM's looks: world.ow.avatars; the battle figures: trainer_figures.js frontChoices /
 // backChoices, always read, never a list of its own; the 52 trainer heads; the pack's legal species and their names), setSeed (env.freshSeed(): a new trainer's default look), setMascot
 // (hub_data.js pickMascot of today: the default partner), setStoredLook (center_look.js loadLook: this browser's look, the default look when there is one), setTrainers (trainer_store.js
-// listTrainers: every trainer with its name, portrait and card).
+// listTrainers: every trainer with its name, portrait and card; and the ACTIVE one's shown trophy, activeTrophy below: INAPP.md TROPHIES).
 //
 // EFFECTS IT CARRIES OUT (app 'trainer'):
 //   'opened'   hand the model what it needs (above)
@@ -25,6 +25,14 @@ import { pickMascot } from './hub_data.js';
 import { loadLook, saveLook } from './center_look.js';
 import { createTrainer, updateTrainer, setActiveTrainer, listTrainers } from './trainer_store.js';
 import { LATER } from './trainer_hub.js';
+import { shownTrophy } from './trophies.js';
+
+/** The trophy the ACTIVE trainer's card shows (INAPP.md TROPHIES: trophies.js shownTrophy, the stored choice only while it is earned), read from its profile; null for anything else. Never throws. */
+export async function activeTrophy(store, list) {
+  const act = list.find((t) => t.active) || (list.length === 1 ? list[0] : null);
+  if (!act) return { id: null, trophy: null };
+  try { const r = await store.loadProfile(act.id); return { id: act.id, trophy: r && r.ok ? shownTrophy(r.profile) : null }; } catch (_e) { return { id: act.id, trophy: null }; }
+}
 
 /** How a ROM class name is shown on a chip: the ROM font has no {PK}{MN} token here, so it is spelt; the sex signs and the accent become the font's own tokens. */
 export function classLabel(cls) {
@@ -66,8 +74,8 @@ export function createCtl(env) {
     const store = await storeNow();
     if (!store) { app.setTrainers(null); env.redraw(); return; }
     const list = await listTrainers(store);
-    const act = list.find((t) => t.active);
-    app.setTrainers({ activeId: act ? act.id : null, list: list.map((t) => ({ id: t.id, name: t.name, readOnly: t.readOnly, avatar: t.avatar, card: t.card })) });
+    const act = list.find((t) => t.active), shown = await activeTrophy(store, list);
+    app.setTrainers({ activeId: act ? act.id : null, list: list.map((t) => ({ id: t.id, name: t.name, readOnly: t.readOnly, avatar: t.avatar, card: t.card, trophy: t.id === shown.id ? shown.trophy : null })) });
     env.redraw();
   }
   async function afterWrite(look, ok) {

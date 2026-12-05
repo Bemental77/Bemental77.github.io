@@ -661,7 +661,7 @@ async function runNode(jsDir, verbose) {
 
 /* ================================================================================================ mutants: one defect at a time, each must fail the check it names */
 const NODE_MUTANTS = [
-  { id: 'M1', file: 'hub_apps.js', from: 'export const APPS = Object.freeze([ONLINE, CENTER, BUILDER, TRAINER]);', to: 'export const APPS = Object.freeze([ONLINE, CENTER, BUILDER]);', fails: 'R1' },
+  { id: 'M1', file: 'hub_apps.js', from: 'export const APPS = Object.freeze([ONLINE, CENTER, BUILDER, TRAINER, TROPHIES]);', to: 'export const APPS = Object.freeze([ONLINE, CENTER, BUILDER, TROPHIES]);', fails: 'R1' },
   { id: 'M2', file: 'trainer_hub.js', from: "armTicks: w.auto ? DIALOG_ARM_TICKS : 0 });", to: 'armTicks: 0 });', fails: 'W2' },
   { id: 'M3', file: 'trainer_hub.js', from: "return [{ app: ID, type: 'later', kind }].concat(kind === 'another' ? ctx.back() : ctx.go('main'));", to: "return [{ app: ID, type: 'later', kind }].concat(ctx.back());", fails: 'W3' },
   { id: 'M4', file: 'trainer_hub.js', from: "      if (action === 'b') return later();\n      if (action === 'up'", to: "      if (action === 'b') return ctx.back();\n      if (action === 'up'", fails: 'W7' },
