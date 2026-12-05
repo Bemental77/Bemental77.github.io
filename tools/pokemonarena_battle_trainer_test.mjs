@@ -2,13 +2,17 @@
 // POKEMONARENA BATTLE TRAINER TEST -- the battle page shows the TRAINER (INAPP.md "TRAINER", decision 3; "BATTLE: as built" there): the player's NAME and BACK figure from the profile that fights, and
 // an online opponent's FRONT figure. No browser; the real ROM.
 //
-//   A  THE PAGE'S CHOICES   battle_boot.js trainerShown(profile, backs) (the name fallback, the back mapping) and foeTrainerFor(rom, fig) (the foe-figure choice); trainer_figures.js backChoices(rom).
-//   B  THE ROM DRAWS IT     the ROM's own trainer intro (move_anim.js / battle_sys.js, the real engine) with the save block's gender byte at every index backChoices gives: the player's back picture is
-//                           speciesgfx.js trainerBack(rom, i) PIXEL-EXACT (every opaque pixel, its own palette) where the two genders stand, no other back picture is, and nothing else of the
-//                           picture differs from index 0; 'M' / 'F' are 0 / 1; an index outside the ROM's table is written as 0. (The measurement behind backChoices: INAPP.md.)
+//   A  THE PAGE'S CHOICES   battle_boot.js trainerShown(profile, backs) (the name fallback, the back mapping) and foeTrainerFor(rom, fig) (the foe-figure choice); trainer_figures.js backChoices(rom):
+//                           59 back figures on this ROM (the table's 8 pictures, each followed by its palette variants), every index once.
+//   V  THE BACK FIGURES     trainer_figures.js backFigure / backFigurePicture / backLabel (INAPP.md "BACKS: as built"): back 0..7 are exactly the table's pictures as before; every variant is its
+//                           picture's frames in the palette of the ROM table entry it names; the variant rule re-derived from the ROM gives BACK_VARIANTS exactly; the labels; out-of-range.
+//   B  THE ROM DRAWS IT     the ROM's own trainer intro (move_anim.js / battle_sys.js, the real engine) with every back figure backChoices gives: the player's back picture is its frames PIXEL-EXACT
+//                           (every opaque pixel, in ITS palette: a variant's is the ROM palette it names) where the two genders stand, no other back figure is, and nothing else of the picture
+//                           differs from figure 0; during the throw every frame of the picture is drawn in that palette and a variant's picture never in its own; 'M' / 'F' are 0 / 1; an index
+//                           outside the figures is written as 0; the battle-state cache keeps a variant apart from its picture. (The measurement behind backChoices: INAPP.md.)
 //   C  THE NAME IN THE BATTLE  a battle played to its result with a 10-letter name of the widest ROM-font letters: the sentence that names the player ("<mon> went back to <name>!") wraps inside the
 //                           message box, the result screen's label and every recap cell that holds it are set without a cut and inside the window; no name = 'You' as before.
-//   D  MUTANTS              one-snippet defects of battle_boot.js / trainer_figures.js / battle_sys.js / scene.js (in a temp copy of the module tree), each of which must trip a NAMED check.
+//   D  MUTANTS              one-snippet defects of battle_boot.js / trainer_figures.js / battle_sys.js / anim_ram.js / scene.js (in a temp copy of the module tree), each of which must trip a NAMED check.
 //
 //   node tools/pokemonarena_battle_trainer_test.mjs          ARENA_SKIP_MUTANTS=1 skips D; ARENA_VERBOSE=1 lists every check
 // Pure ASCII. Writes only a temp copy of pokemonarena/js (for the mutants). Nothing decoded from the ROM is written anywhere.
@@ -57,34 +61,126 @@ async function suite(M, o = {}) {
   let unused = -1; for (let p = 0; p < 256 && unused < 0; p++) if (!fronts.some((c) => c.pic === p)) unused = p;
   t('A3 foe-figure: an opponent\'s figure maps to the ROM trainer that shows it (trainerForFront), for three pictures of ' + fronts.length, sample.length === 3 && sample.every((c) => BO.foeTrainerFor(rom, c.pic) === c.trainerId && c.trainerId > 0), J(sample.map((c) => [c.pic, c.trainerId, BO.foeTrainerFor(rom, c.pic)])));
   t('A3 foe-figure: no figure (null, absent), a non-integer, or a picture no ROM trainer uses gives 0 (the page keeps its own choice)', [null, undefined, '5', 2.5, -1].every((x) => BO.foeTrainerFor(rom, x) === 0) && unused >= 0 && BO.foeTrainerFor(rom, unused) === 0, 'unused ' + unused);
-  t('A4 back-choices: on this ROM every index of its back table (0..' + (SG.TRAINER_BACK_COUNT - 1) + ') is a choice', J(TF.backChoices(rom)) === J(Array.from({ length: SG.TRAINER_BACK_COUNT }, (_v, i) => i)), J(TF.backChoices(rom)));
+  const CH = TF.backChoices(rom), NB = TF.BACK_FIGURE_COUNT, NT = SG.TRAINER_BACK_COUNT, NV = TF.BACK_VARIANTS.length;
+  t('A2 back-mapping: with this ROM\'s back choices a palette variant is handed over (' + NT + ', ' + (NB - 1) + '), one past the back figures (' + NB + ') is not', [NT, NB - 1].every((b) => S({ card: card({ back: b }) }, CH).back === b) && S({ card: card({ back: NB }) }, CH).back === null, J([NT, NB - 1, NB].map((b) => S({ card: card({ back: b }) }, CH).back)));
+  const grouped = []; for (let p = 0; p < NT; p++) { grouped.push(p); TF.BACK_VARIANTS.forEach((v, k) => { if (v[0] === p) grouped.push(NT + k); }); }
+  const perPicture = Array.from({ length: NT }, (_v, p) => TF.BACK_VARIANTS.filter((v) => v[0] === p).length);
+  t('A4 back-choices: on this ROM ' + NB + ' back figures, every index 0..' + (NB - 1) + ' once: the ' + NT + ' pictures of its back table, each followed by its ' + NV + ' palette variants (per picture ' + perPicture.join('/') + ')',
+    NB === 59 && NT === 8 && NV === 51 && J(perPicture) === J([11, 0, 0, 7, 15, 13, 5, 0]) && J(CH) === J(grouped) && J([...CH].sort((a, b) => a - b)) === J(Array.from({ length: NB }, (_v, i) => i)), J([NB, NV, perPicture, CH]));
   t('A4 back-choices: a ROM this was not measured on keeps the two genders', J(TF.backChoices(new Uint8Array(64))) === J([0, 1]) && J(TF.backChoices(null)) === J([0, 1]), J(TF.backChoices(new Uint8Array(64))));
+
+  /* ---- V. the back figures: what each one is ---- */
+  {
+    const u32 = (o) => (rom[o] | (rom[o + 1] << 8) | (rom[o + 2] << 16) | (rom[o + 3] << 24)) >>> 0;
+    const sameFrames = (a, b) => a.length === b.length && a.every((fr, k) => fr.width === b[k].width && fr.height === b[k].height && fr.pixels.length === b[k].pixels.length && fr.pixels.every((v, i) => v === b[k].pixels[i]));
+    const samePal = (a, b) => a.length === 16 && b.length === 16 && a.every((v, i) => v === b[i]);
+    const ownPtr = (p) => u32(SG.TRAINER_BACK_TABLE + p * SG.TRAINER_BACK_STRIDE + 12);
+    const old = [];
+    for (let i = 0; i < NT; i++) {
+      const f = TF.backFigure(rom, i), pic = TF.backFigurePicture(rom, i), tb = SG.trainerBack(rom, i);
+      if (!f || f.kind !== 'table' || f.picture !== i || f.patch !== null || f.palette !== ownPtr(i) || !pic || !sameFrames(pic.frames, tb.frames) || !samePal(pic.palette, tb.palette) || TF.backLabel(i) !== String(i + 1)) old.push(i);
+    }
+    t('V1 old-backs: back 0..' + (NT - 1) + ' (every saved profile before the variants) are still the table\'s own pictures: kind table, no patch, the ROM\'s own palette pointer, frames and palette identical to speciesgfx.js trainerBack, labels 1..' + NT, old.length === 0, J(old));
+    const fronts = new Map(), heads = new Map();
+    const srcPal = (src, i) => { const m = src === 'front' ? fronts : heads; if (!m.has(i)) m.set(i, (src === 'front' ? SG.trainerFront(rom, i) : SG.trainerHead(rom, i)).palette); return m.get(i); };
+    const srcPtr = (src, i) => (src === 'front' ? u32(SG.TRAINER_FRONT_TABLE + i * SG.TRAINER_FRONT_STRIDE + 12) : u32(SG.TRAINER_HEAD_TABLE + i * SG.TRAINER_HEAD_STRIDE + 4));
+    const badV = [];
+    TF.BACK_VARIANTS.forEach(([p, src, si], k) => {
+      const i = NT + k, f = TF.backFigure(rom, i), pic = TF.backFigurePicture(rom, i);
+      const okF = !!f && f.kind === 'variant' && f.picture === p && f.source === src && f.sourceIndex === si && f.palette === srcPtr(src, si) && f.palette !== ownPtr(p)
+        && !!f.patch && f.patch.at === SG.TRAINER_BACK_TABLE + p * SG.TRAINER_BACK_STRIDE + 12 && f.patch.value === f.palette;
+      if (!okF || !pic || pic.picture !== p || !sameFrames(pic.frames, SG.trainerBack(rom, p).frames) || !samePal(pic.palette, srcPal(src, si))) badV.push(i);
+    });
+    t('V2 variant-decode: every palette variant (' + NV + ') decodes: its picture\'s frames (trainerBack) in the palette of the ROM table entry it names (trainerFront / trainerHead), patching the back table\'s palette pointer of that picture only', badV.length === 0, J(badV));
+    // V3: the rule, re-derived from the ROM (trainer_figures.js header): FIT = pixel-weighted Pearson correlation of brightness ranks; greedy by FIT; distance from the own palette and every kept one
+    const rgb = (c) => [(c & 31) << 3, ((c >> 5) & 31) << 3, ((c >> 10) & 31) << 3];
+    const lum = (c) => { const [r, g, b] = rgb(c); return 0.299 * r + 0.587 * g + 0.114 * b; };
+    const rank = (xs) => { const s = xs.map((v, i) => [v, i]).sort((a, b) => a[0] - b[0] || a[1] - b[1]); const r = new Array(xs.length); s.forEach(([, i], k) => { r[i] = k; }); return r; };
+    const pool = []; for (let i = 0; i < SG.TRAINER_FRONT_COUNT; i++) pool.push(['front', i]); for (let i = 0; i < SG.TRAINER_HEAD_COUNT; i++) pool.push(['head', i]);
+    const derived = [], droppedFit = [], bestFit = [];
+    for (let p = 0; p < NT; p++) {
+      const tb = SG.trainerBack(rom, p), cnt = new Array(16).fill(0);
+      for (const fr of tb.frames) for (const v of fr.pixels) cnt[v]++;
+      const used = []; for (let u = 1; u < 16; u++) if (cnt[u]) used.push(u);
+      const W = used.reduce((s, u) => s + cnt[u], 0);
+      const dist = (a, b) => { let s = 0; for (const u of used) { const x = rgb(a[u]), y = rgb(b[u]); s += cnt[u] * Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]); } return s / W; };
+      const rP = rank(used.map((u) => lum(tb.palette[u])));
+      const fit = (pal) => {
+        const rQ = rank(used.map((u) => lum(pal[u])));
+        let mx = 0, my = 0; used.forEach((u, k) => { mx += cnt[u] * rP[k]; my += cnt[u] * rQ[k]; }); mx /= W; my /= W;
+        let sxy = 0, sxx = 0, syy = 0; used.forEach((u, k) => { const w = cnt[u]; sxy += w * (rP[k] - mx) * (rQ[k] - my); sxx += w * (rP[k] - mx) ** 2; syy += w * (rQ[k] - my) ** 2; });
+        return sxy / Math.sqrt(sxx * syy || 1);
+      };
+      const cands = []; let best = 0;
+      for (const [src, i] of pool) {
+        const pal = srcPal(src, i), c = fit(pal); if (c > best) best = c;
+        const dropped = TF.BACK_VARIANT_DROPPED.some((d) => d[0] === p && d[1] === src && d[2] === i);
+        if (dropped) { droppedFit.push(c >= TF.BACK_VARIANT_RULE.fit ? 1 : 0); continue; }
+        if (c >= TF.BACK_VARIANT_RULE.fit) cands.push({ src, i, c, pal });
+      }
+      bestFit.push(Math.round(best * 1000) / 1000);
+      cands.sort((a, b) => b.c - a.c || (a.src === b.src ? a.i - b.i : a.src === 'front' ? -1 : 1));
+      const kept = [];
+      for (const q of cands) { if (dist(q.pal, tb.palette) < TF.BACK_VARIANT_RULE.distance || kept.some((k) => dist(q.pal, k.pal) < TF.BACK_VARIANT_RULE.distance)) continue; kept.push(q); derived.push([p, q.src, q.i]); }
+    }
+    t('V3 variant-rule: the rule (FIT >= ' + TF.BACK_VARIANT_RULE.fit + ', greedy, distance >= ' + TF.BACK_VARIANT_RULE.distance + ') re-derived from the ROM gives BACK_VARIANTS exactly, in order; each of the ' + TF.BACK_VARIANT_DROPPED.length + ' dropped by eye did pass FIT; best FIT of Lyra 0.689, Lance 0.604',
+      J(derived) === J(TF.BACK_VARIANTS) && droppedFit.length === TF.BACK_VARIANT_DROPPED.length && droppedFit.every((x) => x === 1) && bestFit[1] === 0.689 && bestFit[7] === 0.604, J([derived.length, droppedFit, bestFit]));
+    const labels = CH.map((i) => TF.backLabel(i));
+    t('V4 back-labels: every back figure has its own picker label (the picture\'s number, then B, C ... for its variants: 8 is 1B, 18 is 1L, 19 is 4B); none past the figures',
+      new Set(labels).size === NB && labels.every((l) => /^[1-8][B-Z]?$/.test(l)) && TF.backLabel(NT) === '1B' && TF.backLabel(18) === '1L' && TF.backLabel(19) === '4B' && TF.backLabel(NB) === '' && TF.backLabel(-1) === '' && TF.backLabel(2.5) === '', J(labels));
+    t('V5 back-figure: nothing past the figures, nothing that is not a whole number, and no variant on a ROM this was not measured on', [NB, -1, 2.5, '8', null].every((i) => TF.backFigure(rom, i) === null && TF.backFigurePicture(rom, i) === null) && TF.backFigure(new Uint8Array(64), NT) === null && TF.backFigure(null, 0) === null, J([NB, -1].map((i) => TF.backFigure(rom, i))));
+  }
 
   /* ---- B. the ROM draws it ---- */
   {
     const an = await M.MA.createMoveAnimator({ rom });
-    const AT = 48, STAND = 100;          // where (x, y) and when (frame) the player's trainer stands in the opening (measured: frames 44..188 at 48,48 for every index)
-    const backs = Array.from({ length: SG.TRAINER_BACK_COUNT }, (_v, i) => { const b = SG.trainerBack(rom, i); return b.frames.map((fr) => { const px = []; for (let y = 0; y < fr.height; y++) for (let x = 0; x < fr.width; x++) { const v = fr.pixels[y * fr.width + x]; if (v) { const c = b.palette[v]; px.push([x, y, c & 31, (c >> 5) & 31, (c >> 10) & 31]); } } return px; }); });
-    const drawn = (img, px) => px.every(([x, y, r, g, b]) => { const p = ((AT + y) * 240 + AT + x) * 4; return (img[p] >> 3) === r && (img[p + 1] >> 3) === g && (img[p + 2] >> 3) === b; });
+    const AT = 48, STAND = 100, THROW = [186, 232];          // where (x, y) and when (frames) the player's trainer stands in the opening (measured: frames 44..188 at 48,48 for every index) and throws
+    const pixOf = (pic) => pic.frames.map((fr) => { const px = []; for (let y = 0; y < fr.height; y++) for (let x = 0; x < fr.width; x++) { const v = fr.pixels[y * fr.width + x]; if (v) { const c = pic.palette[v]; px.push([x, y, c & 31, (c >> 5) & 31, (c >> 10) & 31]); } } return px; });
+    const figs = new Map(CH.map((i) => { const pic = TF.backFigurePicture(rom, i); return [i, pic ? pixOf(pic) : []]; }));
+    const drawnAt = (img, px, X, Y) => { let n = 0; for (const [x, y, r, g, b] of px) { const sx = X + x, sy = Y + y; if (sx < 0 || sx >= 240 || sy < 0 || sy >= 160) continue; n++; const p = (sy * 240 + sx) * 4; if ((img[p] >> 3) !== r || (img[p + 1] >> 3) !== g || (img[p + 2] >> 3) !== b) return false; } return n >= 200; };
     const fnvMasked = (a) => { let h = 0x811c9dc5; for (let i = 0; i < a.length; i++) { const p = i >> 2, x = p % 240, y = (p / 240) | 0; const v = x < 120 && y >= 40 && y < 112 ? 0 : a[i]; h = Math.imul(h ^ v, 16777619) >>> 0; } return h; };
     const fnv = (a) => { let h = 0x811c9dc5; for (let i = 0; i < a.length; i++) h = Math.imul(h ^ a[i], 16777619) >>> 0; return h; };
-    const shot = (gender) => { try { return shot0(gender); } catch (e) { return { obj: new Uint8Array(240 * 160 * 4), full: -1, outside: -1, frame: -1, err: String(e && e.message ? e.message : e).slice(0, 80) }; } };
-    const shot0 = (gender) => {
+    // one run of the ROM's own trainer intro with the save block's gender byte from `gender`; `watch`: [figure pixels to find during the throw, figure pixels that must never be drawn]
+    const shot = (gender, watch) => { try { return shot0(gender, watch); } catch (e) { return { obj: new Uint8Array(240 * 160 * 4), full: -1, outside: -1, frame: -1, thrown: [], foreign: -1, err: String(e && e.message ? e.message : e).slice(0, 80) }; } };
+    const shot0 = (gender, watch) => {
       const run = an.start('system', 1, { foe: { species: 19, level: 5 }, player: { species: 4, level: 5 }, seed: 5, maxFrames: 900, ...(gender !== undefined ? { gender } : {}) });
       for (let i = 0; i < STAND && !run.done; i++) run.step();
       const obj = Uint8Array.from(run.draw(null, { layers: 0x10 })), all = Uint8Array.from(run.draw(null));
-      const r = { obj, full: fnv(all), outside: fnvMasked(all), frame: run.frame };
+      const r = { obj, full: fnv(all), outside: fnvMasked(all), frame: run.frame, thrown: [], foreign: 0 };
+      if (watch) {
+        const [mine, never] = watch, seen = new Set();
+        const look = (img) => { for (let X = -64; X <= 120; X++) { mine.forEach((px, k) => { if (!seen.has(k) && drawnAt(img, px, X, AT)) seen.add(k); }); if (never) for (const px of never) if (drawnAt(img, px, X, AT)) r.foreign++; } };
+        look(obj);
+        while (!run.done && run.frame < THROW[1]) { run.step(); if (run.frame >= THROW[0]) look(run.draw(null, { layers: 0x10 })); }
+        r.thrown = [...seen].sort((a, b) => a - b);
+      }
       if (typeof run.dispose === 'function') run.dispose();
       return r;
     };
-    const idx = TF.backChoices(rom);
-    const shots = idx.map((i) => shot(i));
-    const seenAs = shots.map((s) => backs.map((fr, j) => fr.some((px) => drawn(s.obj, px)) ? j : -1).filter((j) => j >= 0));
-    t('B1 rom-back: every back choice (' + idx.join(',') + ') draws its own trainerBack picture pixel-exact, in its own palette, where the genders stand, and no other one', shots.every((s) => s.frame === STAND) && seenAs.every((js, k) => js.length === 1 && js[0] === idx[k]), J(seenAs));
-    t('B2 rom-back: nothing else of the picture changes with the back figure (outside the trainer\'s area every index is index 0)', shots.every((s) => s.outside === shots[0].outside) && new Set(shots.map((s) => s.full)).size === idx.length, J(shots.map((s) => [s.outside.toString(16), s.full.toString(16)])));
-    const sM = shot('M'), sF = shot('F'), s8 = shot(SG.TRAINER_BACK_COUNT), sNeg = shot(-1), sNone = shot(undefined);
-    t('B3 rom-back: "M" and "F" are indexes 0 and 1; no gender is 0', sM.full === shots[0].full && sF.full === shots[1].full && sNone.full === shots[0].full);
-    t('B3 rom-back: an index outside the ROM\'s back table (' + SG.TRAINER_BACK_COUNT + ', -1) is written as 0, never read past the table', s8.full === shots[0].full && sNeg.full === shots[0].full, J([s8.full, sNeg.full, shots[0].full]));
+    const ownOf = (i) => { const f = TF.backFigure(rom, i); return f && f.kind === 'variant' ? figs.get(f.picture) : null; };
+    // the throw is searched for every figure on the real tree; a mutant / twin run (o.quiet) searches the table's 8 and the first and last variant of each picture (every one is checked standing)
+    const picOf = (i) => { const f = TF.backFigure(rom, i); return f ? f.picture : -1; };
+    const watched = o.quiet ? CH.filter((i, k) => i < NT || picOf(CH[k - 1]) !== picOf(i) || k + 1 === CH.length || picOf(CH[k + 1]) !== picOf(i)) : CH;
+    const shots = new Map(CH.map((i) => [i, shot(i, watched.includes(i) ? [figs.get(i), ownOf(i)] : null)]));
+    const sh = (i) => { if (!shots.has(i)) shots.set(i, shot(i)); return shots.get(i); };          // an index the checks below compare with, shot when the choices lack it (a mutant)
+    const seenAs = CH.map((i) => CH.filter((j) => figs.get(j).some((px) => drawnAt(sh(i).obj, px, AT, AT))));
+    t('B1 rom-back: every back choice (' + CH.length + ': ' + CH.join(',') + ') draws its own picture pixel-exact, in ITS palette (a variant: the ROM palette it names), where the genders stand, and no other back figure', CH.every((i) => sh(i).frame === STAND) && seenAs.every((js, k) => js.length === 1 && js[0] === CH[k]), J(seenAs));
+    t('B2 rom-back: nothing else of the picture changes with the back figure (outside the trainer\'s area every figure is figure 0), and no two figures draw the same picture', CH.every((i) => sh(i).outside === sh(0).outside) && new Set(CH.map((i) => sh(i).full)).size === CH.length, J(CH.map((i) => [i, sh(i).outside.toString(16), sh(i).full.toString(16)])));
+    const badThrow = watched.filter((i) => { const s = sh(i); return s.thrown.length !== figs.get(i).length || s.foreign !== 0; });
+    t('B4 rom-back-throw: during the throw (frames ' + THROW.join('..') + ') every frame of the picture of every back choice searched (' + watched.length + ') is drawn pixel-exact in its palette, and a variant\'s picture never appears in its own palette', badThrow.length === 0, J(badThrow.map((i) => [i, sh(i).thrown, figs.get(i).length, sh(i).foreign])));
+    const sM = shot('M'), sF = shot('F'), sOut = shot(NB), sNeg = shot(-1), sNone = shot(undefined);
+    t('B3 rom-back: "M" and "F" are indexes 0 and 1; no gender is 0', sM.full === sh(0).full && sF.full === sh(1).full && sNone.full === sh(0).full);
+    t('B3 rom-back: an index outside the back figures (' + NB + ', -1) is written as 0, never read past the table', sOut.full === sh(0).full && sNeg.full === sh(0).full, J([sOut.full, sNeg.full, sh(0).full]));
+    // B6: one engine, a variant then its own picture (the pool above has three engines, so a run rarely follows a variant of its own picture on the same one)
+    const an3 = await M.MA.createMoveAnimator({ rom, systemEngines: 1 });
+    const at = (gender) => { const run = an3.start('system', 1, { foe: { species: 19, level: 5 }, player: { species: 4, level: 5 }, seed: 5, maxFrames: 900, gender }); for (let i = 0; i < STAND && !run.done; i++) run.step(); const h = fnv(run.draw(null)); if (typeof run.dispose === 'function') run.dispose(); return h; };
+    const r1 = at(NT), r2 = at(0);
+    t('B6 rom-back-reuse: on ONE engine, picture 0 right after its variant ' + NT + ' is drawn exactly as on its own (a variant\'s palette does not stay for the next run)', r1 === sh(NT).full && r2 === sh(0).full, J([r1, sh(NT).full, r2, sh(0).full]));
+    // B5: the battle-state cache (battle_sys.js fingerprint) keeps a variant's state apart from its picture's: the variant's palette is read from the ROM, not from RAM
+    const an2 = await M.MA.createMoveAnimator({ rom });
+    const ev = (gender) => { const run = an2.start('system', 2, { foe: { species: 19, level: 5 }, player: { species: 4, level: 5 }, seed: 5, maxFrames: 400, gender }); let h = 0x811c9dc5, n = 0; while (!run.done && n < 400) { run.step(); const a = run.draw(null); for (let i = 0; i < a.length; i += 61) h = Math.imul(h ^ a[i], 16777619) >>> 0; n++; } if (typeof run.dispose === 'function') run.dispose(); return h + '/' + n; };
+    const e0 = ev(0), e8 = ev(NT), e0b = ev(0), e8b = ev(NT);
+    t('B5 rom-back-cache: a palette variant (' + NT + ') and its picture (0) are two battle states in the cache (two misses, then two hits), and a run restored from it draws what the first one drew', an2.system.cacheMisses === 2 && an2.system.cacheHits === 2 && e0 === e0b && e8 === e8b, J([an2.system.cacheMisses, an2.system.cacheHits, e0, e8, e0b, e8b]));
   }
 
   /* ---- C. the name in the battle ---- */
@@ -146,7 +242,7 @@ const real = await loadStack(JS);
 const realFails = await suite(real);
 for (const x of realFails) ok(false, 'real tree: ' + x);
 pass += realFails.total - realFails.length;          // (each named check that held on the real tree counts as one pass)
-ok(realFails.length === 0 && realFails.total === 20, '1. every check passes on the real tree (' + (realFails.total - realFails.length) + ' of ' + realFails.total + ')');
+ok(realFails.length === 0 && realFails.total === 29, '1. every check passes on the real tree (' + (realFails.total - realFails.length) + ' of ' + realFails.total + ')');
 
 /* ---- D. mutants ---- */
 const MUTANTS = [
@@ -158,8 +254,18 @@ const MUTANTS = [
   ['battle_boot.js', 'foe-figure: the picture index itself is handed over as a trainer id', 'return Number.isInteger(fig) ? trainerForFront(rom, fig) : 0;', 'return Number.isInteger(fig) ? fig : 0;', 'A3 foe-figure'],
   ['trainer_figures.js', 'back-choices: stays the two genders', '  if (!frontChoices(rom).length) return [0, 1];\n', '  return [0, 1];\n', 'A4 back-choices: on this ROM'],
   ['trainer_figures.js', 'back-choices: an unmeasured ROM gets every index too', '  if (!frontChoices(rom).length) return [0, 1];\n', '', 'A4 back-choices: a ROM this was not measured on'],
-  ['battle_sys.js', 'rom-back: only F is written (the byte is 0 or 1, the old rule)', "ctx.gender === 'F' ? 1 : Number.isInteger(ctx.gender) && ctx.gender >= 0 && ctx.gender < TRAINER_BACK_COUNT ? ctx.gender : 0", "ctx.gender === 'F' || ctx.gender === 1 ? 1 : 0", 'B1 rom-back'],
-  ['battle_sys.js', 'rom-back: an index past the ROM table is written as it is', '&& ctx.gender >= 0 && ctx.gender < TRAINER_BACK_COUNT ? ctx.gender : 0', '? ctx.gender & 255 : 0', 'B3 rom-back: an index outside'],
+  ['trainer_figures.js', 'back-choices: the palette variants are not offered', "      BACK_VARIANTS.forEach((e, k) => { if (e[0] === p && backFigure(rom, TRAINER_BACK_COUNT + k)) out.push(TRAINER_BACK_COUNT + k); });\n", '', 'A4 back-choices: on this ROM'],
+  ['trainer_figures.js', 'back-choices: the variants come after all eight pictures, not each after its own', "      BACK_VARIANTS.forEach((e, k) => { if (e[0] === p && backFigure(rom, TRAINER_BACK_COUNT + k)) out.push(TRAINER_BACK_COUNT + k); });\n    }\n", "    }\n    BACK_VARIANTS.forEach((e, k) => { if (backFigure(rom, TRAINER_BACK_COUNT + k)) out.push(TRAINER_BACK_COUNT + k); });\n", 'A4 back-choices: on this ROM'],
+  ['trainer_figures.js', 'variant-decode: a front-table palette is read from the picture pointer (+4), not the palette pointer (+12)', 'count: TRAINER_FRONT_COUNT, at: 12 }', 'count: TRAINER_FRONT_COUNT, at: 4 }', 'V2 variant-decode'],
+  ['trainer_figures.js', 'old-backs: a table entry is patched like a variant (its palette pointer is re-read)', "return palOk(rom, palette) ? { index, picture: index, kind: 'table', palette, source: 'back', sourceIndex: index, patch: null } : null;", "return palOk(rom, palette) ? { index, picture: index, kind: 'table', palette, source: 'back', sourceIndex: index, patch: { at: 0, value: palette } } : null;", 'V1 old-backs'],
+  ['trainer_figures.js', 'variant-rule: a variant dropped by eye is listed after all', "  [5, 'front', 46], [5, 'front', 88],\n", "  [5, 'front', 46], [5, 'front', 88], [0, 'front', 81],\n", 'V3 variant-rule'],
+  ['trainer_figures.js', 'back-labels: a variant is labelled with its index, not its picture and letter', "  return String(picture + 1) + String.fromCharCode(66 + n);", '  return String(index + 1);', 'V4 back-labels'],
+  ['battle_sys.js', 'rom-back: only F is written (the byte is 0 or 1, the old rule)', "const fig = backFigure(rom, ctx.gender === 'F' ? 1 : ctx.gender);", "const fig = backFigure(rom, ctx.gender === 'F' || ctx.gender === 1 ? 1 : 0);", 'B1 rom-back'],
+  ['battle_sys.js', 'rom-back: an index past the back figures is written as it is', 'mem.write8(SYS.sb2 + 8, fig ? fig.picture : 0);', 'mem.write8(SYS.sb2 + 8, fig ? fig.picture : Number.isInteger(ctx.gender) ? ctx.gender & 255 : 0);', 'B3 rom-back: an index outside'],
+  ['battle_sys.js', 'rom-back: a variant is drawn in its picture\'s own palette (the palette pointer is not re-read)', 'mem.romWords = fig && fig.patch ? new Map([[fig.patch.at, fig.patch.value]]) : null;', 'mem.romWords = null;', 'B1 rom-back'],
+  ['battle_sys.js', 'rom-back: a variant\'s palette stays for the runs after it (never cleared)', 'mem.romWords = fig && fig.patch ? new Map([[fig.patch.at, fig.patch.value]]) : null;', 'if (fig && fig.patch) mem.romWords = new Map([[fig.patch.at, fig.patch.value]]);', 'B6 rom-back-reuse'],
+  ['battle_sys.js', 'rom-back-cache: a variant shares its picture\'s cached battle state', "\n      + (m.romWords ? JSON.stringify([...m.romWords]) : '');", ';', 'B5 rom-back-cache'],
+  ['anim_ram.js', 'rom-back: the ROM-word overlay is never read', '        if (this.romWords !== null) { const w = this.romWords.get(o); if (w !== undefined) return w; }\n', '', 'B1 rom-back'],
   ['scene.js', 'name-result: the result screen labels the player YOU whatever the name', "mineLabel: playerName.toUpperCase(), foeLabel: trainer.toUpperCase(), ...(r.recap", "mineLabel: 'YOU', foeLabel: trainer.toUpperCase(), ...(r.recap", 'C2 name-result'],
   ['scene.js', 'name-recap: the recap labels the player YOU whatever the name', "mineLabel: playerName.toUpperCase(), foeLabel: trainer.toUpperCase() });", "mineLabel: 'YOU', foeLabel: trainer.toUpperCase() });", 'C3 name-recap: the recap the scene builds'],
   ['scene.js', 'name-fallback: the scene\'s own default name is gone', "const playerName = opts.playerName || 'You';", "const playerName = opts.playerName || '';", 'C4 name-fallback'],

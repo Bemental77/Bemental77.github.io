@@ -62,6 +62,10 @@ export class GbaMem {
     this.openBus = null;             // optional (kind, address) -> value for a READ of unmapped memory: the real chip returns the bus's last value (the prefetched instruction), see move_anim.js
     this.pcProbe = null; this.lrProbe = null;   // set by the harness: current / link register, recorded with the first unmapped access
     this.ioTap = null;               // optional (offset, value) tap on every register write (discovery / tests)
+    // optional Map(ROM offset, 4-aligned -> u32): a 32-bit READ of the cartridge at that offset returns the value instead of the ROM's word (the ROM itself is never written: every engine
+    // shares one buffer). battle_sys.js sets it per run for a back-figure palette variant (trainer_figures.js backFigure().patch): the back table's palette pointer reads as another ROM palette,
+    // so the ROM's own sprite code loads and fades it. null (the default) costs one comparison per 32-bit cartridge read and changes nothing.
+    this.romWords = null;
   }
 
   /* ----------------------------------------------------------------------------------------------- faults */
@@ -120,7 +124,9 @@ export class GbaMem {
       case 6: return this.vrDv.getUint32(this._vi(al), true);
       case 7: return this.oamDv.getUint32(al & 0x3ff, true);
       case 8: case 9: case 10: case 11: case 12: case 13: {
-        const o = al & this.romMask; return o + 4 <= this.rom.length ? this.romDv.getUint32(o, true) : 0;
+        const o = al & this.romMask;
+        if (this.romWords !== null) { const w = this.romWords.get(o); if (w !== undefined) return w; }
+        return o + 4 <= this.rom.length ? this.romDv.getUint32(o, true) : 0;
       }
       default: return this._miss('r32', a);
     }

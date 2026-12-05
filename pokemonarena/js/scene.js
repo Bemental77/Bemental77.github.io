@@ -62,7 +62,7 @@ import { createTypewriter, TEXT_SPEED } from './textfx.js';
 import { GENERAL, STATUS, SPECIAL, STATUS_ANIM_OF, WEATHER_ANIM_OF, statAnimArg, speciesAnimInfo, frontFrameAt, ballGfx } from './anim_mon.js';
 import { SYS, LAYERS_NO_TEXT, partySpec, eventId, sysPlayable, pickTrainer } from './anim_sys.js';
 import { summarizeMatch } from './match_stats.js';
-import { TRAINER_BACK_COUNT } from './speciesgfx.js';
+import { BACK_FIGURE_COUNT } from './trainer_figures.js';
 import { buildRecapPages } from './recap_model.js';
 
 export const GBA_FPS = 59.7275;
@@ -850,11 +850,12 @@ export function createScene(opts) {
   const pspec = (m, o) => partySpec(m, o, expOf);
   // round 4: the foe trainer's ROM picture follows the CPU level (opts.cpuLevel, opts.trainerChoices from anim_sys.js trainerChoices(rom)) and is the same for the whole battle; the player's back sprite follows opts.playerGender
   // TRAINER (INAPP.md, 2026-11-18): opts.foeTrainer, a ROM trainer id the page chose (an online opponent's battle figure: trainer_figures.js trainerForFront), takes the place of the CPU level's pick;
-  // opts.playerBack, a ROM trainer BACK picture index (trainer_figures.js backChoices: the save block's gender byte, which the ROM's battle code draws as that back picture), takes the place of opts.playerGender
+  // opts.playerBack, a back figure (trainer_figures.js backChoices / backFigure: a ROM trainer BACK picture, or one in another ROM palette; battle_sys.js writes its picture as the save block's gender
+  // byte, which the ROM's battle code draws as that back picture, and reads the variant's palette in place of the table's), takes the place of opts.playerGender
   let trainerMemo;
   const foeTrainerOk = (t) => Number.isInteger(t) && t > 0 && t <= 0xffff;
   const trainerId = () => (trainerMemo !== undefined ? trainerMemo : (trainerMemo = foeTrainerOk(opts.foeTrainer) ? opts.foeTrainer : pickTrainer(opts.trainerChoices, opts.cpuLevel, A.seed)));
-  const playerBack = Number.isInteger(opts.playerBack) && opts.playerBack >= 0 && opts.playerBack < TRAINER_BACK_COUNT ? opts.playerBack : opts.playerGender === 'F' || opts.playerGender === 'M' ? opts.playerGender : undefined;
+  const playerBack = Number.isInteger(opts.playerBack) && opts.playerBack >= 0 && opts.playerBack < BACK_FIGURE_COUNT ? opts.playerBack : opts.playerGender === 'F' || opts.playerGender === 'M' ? opts.playerGender : undefined;
   const SYS_KIND = { shake: 'hit', faint: 'faint', slidein: 'sendout', slideout: 'recall' };         // scene step -> system event
   const monCopy = (d) => (d ? { species: d.species, name: d.name, level: d.level, gender: d.gender, hp: d.hp, maxHp: d.maxHp, status: d.status, shiny: d.shiny } : null);
   function wireSys(run) {

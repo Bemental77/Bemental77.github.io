@@ -41,8 +41,8 @@ const readFx = (n) => JSON.parse(fs.readFileSync(path.join(FX, n), 'utf8'));
 const FIX = { v5: readFx('profile-v5-current.json'), v5tower: readFx('profile-v5-tower.json'), v4: readFx('profile-v4-current.json'), v2: readFx('profile-v2-current.json') };
 const imp = (dir, f, bust) => import(pathToFileURL(path.join(dir, f)).href + (bust ? '?m=' + bust : ''));
 async function loadStack(dir, bust) {
-  const [C, P, S, H, E, T] = await Promise.all(['trainer_card.js', 'profile.js', 'store.js', 'hub_data.js', 'editor_state.js', 'trainer_store.js'].map((f) => imp(dir, f, bust)));
-  return { C, P, S, H, E, T };
+  const [C, P, S, H, E, T, TF] = await Promise.all(['trainer_card.js', 'profile.js', 'store.js', 'hub_data.js', 'editor_state.js', 'trainer_store.js', 'trainer_figures.js'].map((f) => imp(dir, f, bust)));
+  return { C, P, S, H, E, T, TF };
 }
 const NOW = 1700000999999;
 let counter = 0;
@@ -56,7 +56,7 @@ async function check(name, fn) {
 }
 
 async function suite(X) {
-  const { C, P, S, H, E, T } = X;
+  const { C, P, S, H, E, T, TF } = X;
   const memStore = async (o = {}) => {
     const name = 'tc-' + (++counter) + '-' + Math.random().toString(36).slice(2);
     const inner = S.createMemoryAdapter({ name, durable: o.durable !== false });
@@ -118,6 +118,11 @@ async function suite(X) {
     const good = { made: true, look: null, front: 5, back: 0, partner: null, _unknown: { z: 1 } };
     const c = C.cardOf({ card: good }), half = C.cardOf({ card: { made: true, front: 'x' } });
     return ok1 && J(c) === J({ made: true, look: null, front: 5, back: 0, partner: null }) && half.made === true && half.front === null && C.isMade({ card: good }) && !C.isMade(FIX.v5) && !C.isMade(null) ? true : J([ok1, c, half]);
+  });
+  await check('C8 a card holds every back figure (trainer_figures.js BACK_FIGURE_COUNT: the ROM back pictures 0..7 and their palette variants after them, no schema change): each index passes the strict check, the patch and the repair, and keeps its value', () => {
+    const n = TF.BACK_FIGURE_COUNT, bad = [];
+    for (let b = 0; b < n; b++) { const card = { ...C.emptyCard(), made: true, back: b }; if (C.cardIssues(card).length || !C.checkCardPatch({ back: b }).ok || C.repairCard(card).card.back !== b || C.cardOf({ card }).back !== b) bad.push(b); }
+    return n > 8 && n - 1 <= C.CARD_LIMITS.back && !bad.length ? true : J([n, C.CARD_LIMITS.back, bad]);
   });
 
   /* ---------------------------------------------------------------------------------------------- M: the migration and the schema */
@@ -403,6 +408,7 @@ const MUTANTS = [
   ['card-look-any-string', 'trainer_card.js', "(typeof v === 'string' && CARD_LOOK_RE.test(v))", "(typeof v === 'string')", ['C3']],
   ['card-front-unbounded', 'trainer_card.js', "case 'front': return v === null || isInt(v, 0, CARD_LIMITS.front)", "case 'front': return v === null || Number.isFinite(v)", ['C3']],
   ['card-back-unbounded', 'trainer_card.js', "case 'back': return v === null || isInt(v, 0, CARD_LIMITS.back)", "case 'back': return v === null || typeof v !== 'string'", ['C3']],
+  ['card-back-table-only', 'trainer_card.js', "case 'back': return v === null || isInt(v, 0, CARD_LIMITS.back)", "case 'back': return v === null || isInt(v, 0, 7)", ['C8']],
   ['card-partner-zero', 'trainer_card.js', "isInt(v, 1, CARD_LIMITS.partner)", "isInt(v, 0, CARD_LIMITS.partner)", ['C3']],
   ['card-missing-key-ok', 'trainer_card.js', "if (!Object.prototype.hasOwnProperty.call(card, k)) { out.push({ path: 'card.' + k, message: 'card.' + k + ' is missing' }); continue; }", "if (!Object.prototype.hasOwnProperty.call(card, k)) continue;", ['C4', 'M6']],
   ['card-unknown-key-ok', 'trainer_card.js', "for (const k of Object.keys(card)) if (!CARD_KEYS.includes(k) && k !== '_unknown') out.push(", "for (const k of Object.keys(card)) if (false) out.push(", ['C4', 'M6']],

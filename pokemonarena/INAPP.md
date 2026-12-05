@@ -1839,6 +1839,68 @@ Run on the merged tree before the push (all 0 failures): `pokemonarena_trainer_c
 **Not run on the merged tree before the push:** the journey, online page, Tower page, Center, devices, fullscreen and full anim_scene suites, the planned review pass (a data-safety lens
 and a screenshot lens), real phones, Safari, Firefox.
 
+### BACKS: as built (2026-12-05)
+
+The owner: "we need significantly more back portraits for characgters also". Built on `arena-backs` (off prod `eca0087b`). Before: **8** back figures (the ROM's back table). After: **59**
+(8 table entries + 0 untabled pictures + 51 palette variants). Everything drawn is the ROM's: its 8 back pictures, each in one of its own 16-colour palettes.
+
+**What the ROM holds: the 8 tabled pictures and NO untabled one.** The back table (`speciesgfx.js TRAINER_BACK_TABLE`, stride 24): every entry's frames are raw 64x64 4bpp at the data pointer, the palette at the
+palette pointer (+12):
+
+| back | label | who | entry | frames | data | palette |
+|---|---|---|---|---|---|---|
+| 0 | 1 | Ethan | 0x6e1b28 | 4 | 0x6f1e40 | 0x6ff414 |
+| 1 | 2 | Lyra | 0x6e1b40 | 4 | 0x6efe40 | 0x6ff13c |
+| 2 | 3 | Red | 0x6e1b58 | 5 | 0x6ed640 | 0x6e2e00 |
+| 3 | 4 | Leaf | 0x6e1b70 | 5 | 0x6eae40 | 0x6e2de0 |
+| 4 | 5 | Brendan | 0x6e1b88 | 4 | 0x6e8e40 | 0x6fbe38 |
+| 5 | 6 | May | 0x6e1ba0 | 4 | 0x6e6e40 | 0x6fbbec |
+| 6 | 7 | a long-haired trainer | 0x6e1bb8 | 4 | 0x6e4e40 | 0x6ff700 |
+| 7 | 8 | Lance | 0x6e1bd0 | 4 | 0x6e2e40 | 0x6e2e20 |
+
+The search for more (scratch scans; what each found is in `trainer_figures.js`'s header): the entry shape anywhere in the ROM (the 8 above), `{ pointer, 0x800, relativeFrames }` frame images,
+`{ pointer, 0x800 }` frame arrays of 3+ frames (55: overworld objects), every LZ77 / smol picture of 1..6 64x64 frames (2690; the 183 of 3..6 frames and the 212 of 1..2 that no species /
+front / head table points at were drawn and looked at), horizontal frame sheets (69 groups: none a back), and a back-shape detector calibrated on the table's 34 frames (1913 hit groups, drawn and looked at). No
+other trainer back picture exists in this ROM.
+
+**What else counts as a distinct back figure built only from ROM data: one of the 8 pictures in another palette of the ROM.** The pool is the palettes of the trainer FRONT table (134 drawable
+entries, +12) and HEAD table (52, +4). The rule (`trainer_figures.js BACK_VARIANT_RULE`, re-derived from the ROM by the battle test V3): FIT = the pixel-weighted Pearson correlation of the
+brightness ranks over the colours the picture's frames use (the variant keeps the picture's shading) >= 0.85; nine that passed were dropped by eye (`BACK_VARIANT_DROPPED`: green / blue /
+grey faces, a green outline, purple hair); the rest kept greedily by FIT when the pixel-weighted mean RGB distance is >= 28 from the picture's own palette and every variant kept before. Per
+picture: Ethan 11, Lyra 0 (best FIT 0.689), Red 0 (its only fit, front 124 at 0.886, dropped), Leaf 7, Brendan 15, May 13, the long-haired trainer 5, Lance 0 (best 0.604).
+
+The 51 (label = back index: palette source @ ROM offset): 1B=8:head 22@0x5b489c 1C=9:h37@0x5b2f24 1D=10:front 102@0x6fa0c0 1E=11:f49@0x703040 1F=12:f18@0x7081fc 1G=13:f67@0x6ffe9c
+1H=14:f28@0x706680 1I=15:h10@0x5b5d6c 1J=16:h12@0x5b5a6c 1K=17:f101@0x6fa3a0 1L=18:h20@0x5b4c1c; 4B=19:f17@0x7083a0 4C=20:f92@0x6fbbec 4D=21:f84@0x6fcf7c 4E=22:f12@0x709394
+4F=23:f2@0x70afc4 4G=24:f36@0x705204 4H=25:f104@0x6f9b88; 5B=26:f36@0x705204 5C=27:f17@0x7083a0 5D=28:f1@0x70b22c 5E=29:f42@0x704288 5F=30:f75@0x6fe9b4 5G=31:f86@0x6fca58
+5H=32:f82@0x6fd5c4 5I=33:f38@0x704d0c 5J=34:f87@0x6fc7f4 5K=35:f104@0x6f9b88 5L=36:f88@0x6fc558 5M=37:f46@0x7036bc 5N=38:f45@0x703a68 5O=39:f63@0x700988 5P=40:f37@0x704fc4;
+6B=41:f23@0x7075c8 6C=42:f1@0x70b22c 6D=43:f39@0x704a18 6E=44:f41@0x704514 6F=45:f37@0x704fc4 6G=46:f86@0x6fca58 6H=47:f13@0x70911c 6I=48:f32@0x705c38 6J=49:f74@0x6fec10
+6K=50:f42@0x704288 6L=51:f82@0x6fd5c4 6M=52:f46@0x7036bc 6N=53:f88@0x6fc558; 7B=54:f115@0x6f7c00 7C=55:f0@0x70b4b4 7D=56:f8@0x709fdc 7E=57:f76@0x6fe764 7F=58:f131@0x6f4f6c.
+
+| What | How | Where |
+|---|---|---|
+| the index | `card.back` 0..7 = the table's pictures, UNCHANGED (an old profile shows exactly what it showed: the battle test V1 / B1 / B2); 8 + k = `BACK_VARIANTS[k]`, APPEND ONLY. `CARD_LIMITS.back` was already 255: no schema change, no validation change | `trainer_figures.js` |
+| what a figure is | `backFigure(rom, i)` -> `{ picture, kind: 'table' \| 'variant', palette (GBA address), patch }`; `backFigurePicture` decodes it; `backLabel`: '1'..'8', then '1B', '1C' ... | `trainer_figures.js` |
+| the picker | `backChoices(rom)`: each picture, then its variants (59); the existing 3-a-page picker pages it (L / R, the page chips); each chip labelled by `backLabel` | `trainer_hub.js` (the label), `trainer_screen.js` (draws `backFigurePicture`) |
+| the battle | `seed()` writes the figure's PICTURE as the save block's gender byte (as before) and, for a variant, sets `mem.romWords`: a 32-bit read of the back table entry's palette pointer (+12) returns the variant's ROM palette pointer. The ROM's own code then loads, fades and animates it: standing, the throw, sliding out (all 59 measured pixel-exact, every frame). The overlay is per run (cleared for a non-variant), covers that one 4-byte word of table data (32-bit reads only; a probe of the intro saw the ROM read +12 that way, once, at PC 0x08246bd0), and the ROM buffer is never written | `battle_sys.js`, `anim_ram.js GbaMem.read32` |
+| the cache | the battle-state fingerprint includes the overlay, so a variant and its picture are two entries. Measured: after the intro (events 2 and 6) the two draw identical frames and palette RAM, so this costs one extra pre-roll and guards the cache's honesty; it does not fix a visible defect | `battle_sys.js fingerprint` |
+| the scene | `opts.playerBack` accepted below `BACK_FIGURE_COUNT` (was the table's 8) | `scene.js` |
+
+Tests (Node only; no browser was launched):
+- `pokemonarena_battle_trainer_test.mjs`: 54 passed, 0 failed, 23/23 mutants killed by their named check. New checks: A4 (59 = 8 + 51, grouped, every index once), V1 (back 0..7 identical to `trainerBack`),
+  V2 (every variant decodes in the palette it names), V3 (the rule re-derived from the ROM gives `BACK_VARIANTS` exactly), V4 (labels), V5 (out of range), B1 / B2 (all 59 in the ROM's intro,
+  standing, pixel-exact in their palette, nothing else changed), B4 (the throw: every frame of every picture, never the picture's own palette for a variant), B5 (the cache), B6 (a variant
+  does not stay on a reused engine).
+- `pokemonarena_trainer_test.mjs --mutants`: 55 checks passed, 45/45 mutants killed. New: K5 (the BACK picker pages to all 59 with their labels; a variant taken is saved as its index);
+  goldens `back` and `edit-back` re-taken after looking at them (the picker's first page now shows 1, 1B, 1C; a saved `back: 1` still opens on picture 2, Lyra).
+- `pokemonarena_trainer_card_test.mjs --mutants`: 39 passed, 0 failed, 55/55 mutants killed. New: C8 (a card holds every back figure).
+- `pokemonarena_hub_test.mjs --unit`: 90 passed, 0 failed. `pokemonarena_apps_test.mjs --unit`: 169 passed, 0 failed. Their browser sessions were not run.
+- `pokemonarena_anim_scene_test.mjs` with `ARENA_SKIP_MUTANTS=1` (stub animator): 40 passed, 2 failed. The 2 failures are the ROM-oracle checks 6 and 7: "Cannot find module
+  gba/mgba/mgba_core.js". That file is in prod, but the sparse worktree this was built in does not check it out. The 5 TRAINER checks passed, including the two new ones (back 58 is handed
+  over, 59 is not). The mutant half was not run, so the three TRAINER mutants were only checked to occur once in `scene.js`.
+
+**Not done here:** `trainer_card.js`'s comment on `back` still says "0..7 in this ROM" (the file belongs to the appearance work running in parallel; the validation itself already allows 0..255);
+the full `pokemonarena_anim_scene_test.mjs` run with its mutant half and its two ROM-oracle checks (see above); the hub and apps suites' browser sessions; a real browser or phone.
+
 ## TROPHIES (2026-12-05, branch `arena-trophies`)
 
 The owner: "there can be cosmetic trophies!" (in the same message as "everything with the account and appearance is customizeable").

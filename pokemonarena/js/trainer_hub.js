@@ -48,6 +48,7 @@ import { cardOf } from './trainer_card.js';
 import { lookCode, lookId, lookFor, pickLook } from './center_look.js';
 import { TG, inR, clamp, rowRect, gridCell, picCells, chipRow, CARD_PARTS, cardRect } from './trainer_geom.js';
 import { TROPHY_BY_ID } from './trophies.js';
+import { backLabel } from './trainer_figures.js';          // the back figures' chip labels: '1' .. '8' (the ROM's back pictures, as before), '1B' ... (their palette variants)
 
 export const ID = 'trainer';
 export const PATHS = Object.freeze(['trainer', 'trainer-new', 'trainer-edit']);
@@ -365,7 +366,7 @@ function createTrainerHub(ctx) {
     }
     const what = step === 'portrait' ? 'head' : step;
     const used = step === 'front' ? r.front : step === 'back' ? r.back : r.head;
-    const cells = pk.items.slice(first, first + pk.per).map((id, i) => ({ id, label: step === 'front' ? frontLabel(id) : String(id + 1), on: first + i === cur, used: id === used }));
+    const cells = pk.items.slice(first, first + pk.per).map((id, i) => ({ id, label: step === 'front' ? frontLabel(id) : step === 'back' ? backLabel(id) : String(id + 1), on: first + i === cur, used: id === used }));
     return { v: { kind: 'pics', step, title, chips, what, cells }, msg: [WORDS[step], keys] };
   }
 

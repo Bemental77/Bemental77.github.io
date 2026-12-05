@@ -40,8 +40,8 @@ console.log('pokemonarena anim-scene test; ROM', ROM_PATH, rom.length, 'B; node'
 
 async function loadStack(dir, bust = '') {
   const u = (f) => pathToFileURL(path.join(dir, f)).href + bust;
-  const [BT, AI, MC, SC, BO, B, T, AM, AS, SG] = await Promise.all(['battle_text.js', 'ai.js', 'matchctl.js', 'scene.js', 'battle_boot.js', 'battle_ui.js', 'tables.js', 'anim_mon.js', 'anim_settings.js', 'speciesgfx.js'].map((f) => import(u(f))));
-  return { BT, AI, MC, SC, BO, B, T, AM, AS, SG, dir };
+  const [BT, AI, MC, SC, BO, B, T, AM, AS, SG, TF] = await Promise.all(['battle_text.js', 'ai.js', 'matchctl.js', 'scene.js', 'battle_boot.js', 'battle_ui.js', 'tables.js', 'anim_mon.js', 'anim_settings.js', 'speciesgfx.js', 'trainer_figures.js'].map((f) => import(u(f))));
+  return { BT, AI, MC, SC, BO, B, T, AM, AS, SG, TF, dir };
 }
 
 /* ================================================================================================ the stub animator (the contract, invented behaviour) */
@@ -593,9 +593,12 @@ async function core(M, opts = {}) {
         const intro = st.calls.sysStarts[0].ctx, later = st.calls.sysStarts.slice(1);
         t('system: TRAINER back-figure: playerBack 5 reaches the opening and every event as the gender byte (ahead of playerGender F)', intro.gender === 5 && later.length > 0 && later.every((x) => x.ctx.gender === 5), JSON.stringify([intro.gender, later.map((x) => x.ctx.gender).slice(0, 4)]));
         t('system: TRAINER foe-figure: foeTrainer 77 is the opening\'s trainer and that of ids 8 / 9, ahead of the CPU level\'s pick', intro.trainer === 77 && later.filter((x) => x.id >= 8).every((x) => x.ctx.trainer === 77) && later.filter((x) => x.id < 8).every((x) => x.ctx.trainer === 0), JSON.stringify([intro.trainer, later.filter((x) => x.id >= 8).map((x) => x.ctx.trainer)]));
-        const bad = await runWith({ trainerChoices: pools, cpuLevel: 'normal', playerGender: 'F', playerBack: 8, foeTrainer: 0 });
+        const NB = M.TF.BACK_FIGURE_COUNT, NT = M.SG.TRAINER_BACK_COUNT;
+        const vr = await runWith({ playerGender: 'F', playerBack: NB - 1 }), vi = vr.st.calls.sysStarts[0].ctx;
+        t('system: TRAINER back-figure: a palette variant (the last back figure, ' + (NB - 1) + ', past the ROM table\'s ' + NT + ') is handed over as the gender (battle_sys.js draws it)', NB > NT && vi.gender === NB - 1, JSON.stringify({ g: vi.gender, NB, NT }));
+        const bad = await runWith({ trainerChoices: pools, cpuLevel: 'normal', playerGender: 'F', playerBack: NB, foeTrainer: 0 });
         const bi = bad.st.calls.sysStarts[0].ctx;
-        t('system: TRAINER back-figure: a back index outside the ROM table (8) is not handed over: playerGender F stays; foe-figure: a foe trainer of 0 leaves the level\'s pick', bi.gender === 'F' && pools.normal.includes(bi.trainer), JSON.stringify({ g: bi.gender, t: bi.trainer }));
+        t('system: TRAINER back-figure: a back index outside the back figures (' + NB + ') is not handed over: playerGender F stays; foe-figure: a foe trainer of 0 leaves the level\'s pick', bi.gender === 'F' && pools.normal.includes(bi.trainer), JSON.stringify({ g: bi.gender, t: bi.trainer }));
         const none = await runWith({ playerBack: -1, foeTrainer: 2.5 }), ni = none.st.calls.sysStarts[0].ctx;
         t('system: TRAINER: a negative back index and a fractional foe trainer are ignored (the ROM defaults stay)', ni.gender === undefined && ni.trainer === undefined, JSON.stringify({ g: ni.gender, t: ni.trainer }));
       }
@@ -1346,8 +1349,9 @@ if (process.env.ARENA_SKIP_MUTANTS !== '1') {
     ['scene.js', 'SYSTEM: the trainer of the later events is not the opening\'s (a second pick)', (s) => s.replace('trainer: id >= 8 ? (trainerId() > 1 ? trainerId() : 1) : 0,', 'trainer: id >= 8 ? (pickTrainer(opts.trainerChoices, opts.cpuLevel, A.seed + A.n) || 1) : 0,')],
     ['scene.js', 'SYSTEM: the player\'s gender is not given to the opening', (s) => s.replace("playerBack !== undefined ? { gender: playerBack } : {}, opts.sysClock", '{}, opts.sysClock')],
     ['scene.js', 'SYSTEM: the player\'s gender is not given to the events', (s) => s.replace("    if (playerBack !== undefined) ctx.gender = playerBack;\n    if (opts.sysClock) ctx.clock", '    if (opts.sysClock) ctx.clock')],
-    ['scene.js', 'TRAINER: the player\'s back figure (opts.playerBack) is ignored, only playerGender is read', (s) => s.replace('const playerBack = Number.isInteger(opts.playerBack) && opts.playerBack >= 0 && opts.playerBack < TRAINER_BACK_COUNT ? opts.playerBack : ', 'const playerBack = ')],
-    ['scene.js', 'TRAINER: a back figure outside the ROM\'s back table is handed to the ROM', (s) => s.replace('opts.playerBack >= 0 && opts.playerBack < TRAINER_BACK_COUNT ? opts.playerBack', 'opts.playerBack >= 0 ? opts.playerBack')],
+    ['scene.js', 'TRAINER: the player\'s back figure (opts.playerBack) is ignored, only playerGender is read', (s) => s.replace('const playerBack = Number.isInteger(opts.playerBack) && opts.playerBack >= 0 && opts.playerBack < BACK_FIGURE_COUNT ? opts.playerBack : ', 'const playerBack = ')],
+    ['scene.js', 'TRAINER: a back figure outside the back figures is handed to the ROM', (s) => s.replace('opts.playerBack >= 0 && opts.playerBack < BACK_FIGURE_COUNT ? opts.playerBack', 'opts.playerBack >= 0 ? opts.playerBack')],
+    ['scene.js', 'TRAINER: only the ROM table\'s back pictures are handed over (no palette variant)', (s) => s.replace('opts.playerBack >= 0 && opts.playerBack < BACK_FIGURE_COUNT ? opts.playerBack', 'opts.playerBack >= 0 && opts.playerBack < 8 ? opts.playerBack')],
     ['scene.js', 'TRAINER: the foe trainer the page chose (opts.foeTrainer) is ignored, the CPU level picks', (s) => s.replace('(trainerMemo = foeTrainerOk(opts.foeTrainer) ? opts.foeTrainer : pickTrainer(', '(trainerMemo = pickTrainer(')],
     ['scene.js', 'TRAINER: a foe trainer of 0 (none known) is handed to the ROM instead of the CPU level\'s pick', (s) => s.replace('const foeTrainerOk = (t) => Number.isInteger(t) && t > 0 && t <= 0xffff;', 'const foeTrainerOk = (t) => Number.isInteger(t);')],
     ['scene.js', 'SYSTEM: the scene draws its own Pokemon and healthboxes over the system run', (s) => s.replace('if (sys) v.fxSys = true;', '')],

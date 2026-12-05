@@ -6,7 +6,8 @@
 // EVERY PIXEL IS THE ROM'S: the party-menu teal behind the screens (the welcome stands on the hub's terrain), the ROM's 6 px window ring, the ROM's party-menu chip (normal / selected / grey),
 // the ROM fonts and their cursor / arrow glyphs, the ROM message box, the ROM's overworld trainers (world_rom.js through center_world.js: the walk in place), the ROM's trainer FRONT and BACK
 // pictures and its 52 trainer heads (speciesgfx.js), the ROM's Pokemon front sprites (ui.sprite), and the shown TROPHY's ROM item icon (trophies_art.js) on a ROM chip in the card's
-// top-left corner (INAPP.md TROPHIES). No picture is made in code, nothing is recoloured, and nothing is ever scaled.
+// top-left corner (INAPP.md TROPHIES). No picture is made in code and nothing is ever scaled; a picture is drawn in its own ROM palette, except a back figure that is a palette VARIANT
+// (trainer_figures.js backFigurePicture: a ROM back picture in another palette the ROM holds, the one the battle draws it in).
 // Every picture is decoded the first time a frame shows it, and kept.
 //
 //   render(f, view)        draw a trainer view
@@ -14,7 +15,8 @@
 //                          check "every text fits its window" with it, at the longest values
 
 import { centerWorld } from './center_world.js';
-import { trainerFront, trainerBack, trainerHead, TRAINER_FRONT_COUNT, TRAINER_BACK_COUNT, TRAINER_HEAD_COUNT } from './speciesgfx.js';
+import { trainerFront, trainerHead, TRAINER_FRONT_COUNT, TRAINER_HEAD_COUNT } from './speciesgfx.js';
+import { backFigurePicture } from './trainer_figures.js';
 import { bitmapToRGBA } from './gfxcodec.js';
 import { TG, listH, gridCell, picCells } from './trainer_geom.js';
 import { itemIcon } from './trophies_art.js';
@@ -37,7 +39,7 @@ export function createScreen(ui, h) {
   }
   const rgbaOf = (bm, pal) => ({ width: bm.width, height: bm.height, rgba: bitmapToRGBA(bm, pal, { transparent0: true }) });
   const front = (pic) => (Number.isInteger(pic) && pic >= 0 && pic < TRAINER_FRONT_COUNT ? memo('f' + pic, () => { const t = trainerFront(ui.rom, pic); return rgbaOf(t.bitmap, t.palette); }) : null);
-  const back = (i) => (Number.isInteger(i) && i >= 0 && i < TRAINER_BACK_COUNT ? memo('b' + i, () => { const t = trainerBack(ui.rom, i); return rgbaOf(t.frames[0], t.palette); }) : null);
+  const back = (i) => (Number.isInteger(i) && i >= 0 ? memo('b' + i, () => { const t = backFigurePicture(ui.rom, i); return t ? rgbaOf(t.frames[0], t.palette) : null; }) : null);
   const head = (i) => (Number.isInteger(i) && i >= 0 && i < TRAINER_HEAD_COUNT ? memo('h' + i, () => { const t = trainerHead(ui.rom, i); return rgbaOf(t.bitmap, t.palette); }) : null);
   let world = null;
   const walker = (gfx, step) => (Number.isInteger(gfx) ? memo('w' + gfx + ':' + step, () => { if (!world) world = centerWorld(ui.rom).world; return world.ow.walker(gfx, 'down', step); }) : null);

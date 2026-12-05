@@ -300,6 +300,27 @@ async function runNode(jsDir, verbose) {
     for (let i = 0; i < 80; i++) m.hub.press('left', { repeat: true });
     return end === 51 && m.st().wiz.cur === 0 ? true : J([end, m.st().wiz.cur]);
   });
+  await check('K5 the BACK picker reaches every back figure of the ROM (' + TF.BACK_FIGURE_COUNT + ': the 8 pictures, each followed by its palette variants): R pages three at a time to the last, every cell labelled (trainer_figures.js backLabel) and drawn; a variant taken is saved as its index', () => {
+    const m = visit('new'); answer(m.hub, 0); m.hub.press('a'); m.hub.press('a'); m.hub.press('a');
+    if (step(m) !== 'back') return 'not on BACK: ' + step(m);
+    const seen = [], labels = [], undrawn = [];
+    for (let page = 0; page < 40; page++) {
+      const v = m.hub.view().trainer;
+      for (const c of v.cells) if (!seen.includes(c.id)) { seen.push(c.id); labels.push(c.label); }
+      const fr = frame(m.hub); if (fr.fault) return 'render fault ' + J(fr.fault);
+      const before = m.st().wiz.cur; m.hub.press('r'); if (m.st().wiz.cur === before) break;
+    }
+    for (const id of seen) if (!TF.backFigurePicture(romBytes, id)) undrawn.push(id);
+    const last = CH.backs[CH.backs.length - 1], variant = CH.backs.find((id) => id >= SG.TRAINER_BACK_COUNT && TF.backFigure(romBytes, id).picture === 6);
+    while (m.st().wiz.cur > 0) m.hub.press('left', { repeat: true });
+    while (CH.backs[m.st().wiz.cur] !== variant && m.st().wiz.cur < CH.backs.length - 1) m.hub.press('right', { repeat: true });
+    m.hub.press('a'); const took = m.st().wiz.draft.back, after = step(m);
+    m.hub.press('a'); m.hub.press('a');
+    const yes = m.hub.rects().find((x) => x.kind === 'chip' && x.id === 'yes'); if (yes) m.hub.pointer({ kind: 'move', x: yes.x + 3, y: yes.y + 3 });
+    const fx = m.hub.press('a'), save = fxOf(fx, 'save');
+    return CH.backs.length === TF.BACK_FIGURE_COUNT && J(seen) === J(CH.backs) && J(labels) === J(CH.backs.map((id) => TF.backLabel(id))) && new Set(labels).size === labels.length && !undrawn.length && last === 7
+      && took === variant && after === 'portrait' && save && save.card.back === variant ? true : J([CH.backs.length, seen.length, labels.slice(0, 14), undrawn, variant, took, after, save && save.card]);
+  });
 
   /* ---------------------------------------------------------------------------------------------- N: the name */
   await check('N1 NEW NAME opens the in-picture keyboard (charset name, max 10); a real keyboard types; START keeps it and goes on to LOOK', () => {
@@ -704,6 +725,8 @@ const NODE_MUTANTS = [
   { id: 'M42', file: 'trainer_hub.js', from: "    if (trainerList().length > 1) list.push({ id: 'switch'", to: "    if (active() && trainerList().length > 1) list.push({ id: 'switch'", fails: 'D4' },
   { id: 'M43', file: 'trainer_ctl.js', from: "    try { res = await work((r) => { res = r; }); } catch (e) { console.warn('[trainer] a save threw:', e); }", to: '    res = await work((r) => { res = r; });', fails: 'D5' },
   { id: 'M44', file: 'profile.js', from: "if (!(isObj(incoming.card) && incoming.card.made === true) && isObj(existing.card) && existing.card.made === true) { p.card = clone(existing.card); report.card = 'kept'; } else report.card = 'replaced';", to: "report.card = 'replaced';", fails: 'D6' },
+  { id: 'M45', file: 'trainer_hub.js', from: "step === 'back' ? backLabel(id) : String(id + 1)", to: 'String(id + 1)', fails: 'K5' },
+  { id: 'M46', file: 'trainer_figures.js', from: "palette: f.kind === 'table' ? t.palette : readPalette(rom, f.palette - 0x08000000, 16) }", to: 'palette: t.palette }', fails: 'G3' },
 ];
 async function runMutants() {
   let killed = 0, ran = 0;
