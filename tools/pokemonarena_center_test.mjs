@@ -17,14 +17,16 @@
 //   R  the room read from the ROM: the collision, the door, the nurse, the PC, the wall map, the signs, the spots; the pictures against hashes
 //   G  the grid: what is faced from where, the shortest walk, the door mat
 //   M  the model: walking in, GBA walking, the ROM's collision, taps, every interaction from the right cell and facing only (what is faced before a trainer underfoot), the menu, the
-//      pickers, WHO'S HERE, the people, the words; M14: the Center's own question, its dialogs making way for "wants to battle you", notices that go by themselves
+//      pickers, WHO'S HERE, the people, the words; M14: the Center's own question, its dialogs making way for "wants to battle you", notices that go by themselves; M16: the open chat
+//      line takes every tap (anything but its tabs and its text only closes it), and a guide's cell is the guide's
 //   S  the renderer: the layers, the depth order, feet on the cell, every text against its window, no art in the source; S5: the name plates (the ROM's chip, none on another)
 //   N  the room's messages and roster: version 2, the guards (a position, a look, an emote, a name), what a `here` carries, the two caps
 //   T  the one-time MEET token and the battle page's address
 //   K  the ctl on two and three pages: nothing published before YES, seeing each other, a step, a look, an emote, a hub player at a spot, a challenge declined and one accepted,
 //      the switch going off elsewhere, the switch put back, the sounds (K1-K6); K7 THE CENTER'S OWN QUESTION (a player who once answered the hub's disclosure is still asked before
 //      anything is switched on); K8 a challenge that arrives over a notice, a sign, the nurse, a question, the waiting line; two players who ask each other; K9 CANCEL and leaving
-//      withdraw a challenge; K10 the public transport, on a double of the MQTT library (the room's own topic; not even a connection before YES)
+//      withdraw a challenge; K10 the public transport, on a double of the MQTT library (the room's own topic; not even a connection before YES); K13 a position on a guide's cell
+//      (a page of the build before the guides, a forged message) is refused
 // BROWSER (real Chrome through tools/headless_cdp.mjs: headless, a throwaway profile, muted; the tabs share one profile, which is what lets ?net=local pair them; everything is read and
 // driven through window.__arenaHub, real keys, real taps and a scripted controller): CB0-CB14, listed where they are.
 import fs from 'node:fs';
@@ -776,6 +778,85 @@ async function runNode(jsDir, log, parts = { pure: true, ctl: true, block: null 
       const nn = mk(); nn.cell(bt.x, bt.y); nn.tick(400); nn.last(); nn.press('a');
       ok(bg.hub.path() === 'quick' && nn.hub.path() === 'center' && !nn.dlg(), 'M15s QUICK BATTLE opens QUICK BATTLE; NOT NOW stays in the room', J([bg.hub.path(), nn.hub.path()]));
       ok([w, fa, fb, ct, mm, oc, off, gw, tg, bg, nn].every((x) => x.hub.faults().length === 0), 'M15t nothing threw', J(w.hub.faults()));
+    });
+
+    await guard('M16', () => {
+      // THE OPEN LINE TAKES EVERY TAP (review F10, F11): a tap on its tabs or its text is the line's; ANY OTHER TAP CLOSES IT AND DOES NOTHING ELSE (no menu, no walk, no guide, no trainer,
+      // no door, no nurse). Then A GUIDE'S CELL IS THE GUIDE'S (review F12): a trainer standing on it, or whose head is drawn over it, does not take A or a tap away from the guide.
+      const guides = room.guides, tower = guides.find((g) => g.topic === 'tower');
+      const people = { walkers: [walker('1', 'RED', 1, 6, 5, { b: S16('a') }), walker('2', 'LOW', 2, tower.x, tower.y + 1)], players: [player('a', 'RED', 'menu'), player('b', 'GOLD', 'menu')] };
+      const opened = (o) => { const w = mk(o); w.app.setRoster(people); w.press('select'); w.hub.type({ text: 'half typed' }); w.log.length = 0; return w; };
+      const inside = (r, x, y) => x >= r.x && y >= r.y && x < r.x + r.w && y < r.y + r.h;
+      const hint = CH.CGEOM.hint, line = CH.chatInput(true);
+      // M16a: the open line runs under the corner that says what B does (the empty prompt draws "B: close" there): a tap on that part of the line is the LINE (the keyboard), never the menu
+      const kinds = [], wrong = [];
+      for (const [x, y, empty] of [[205, 151, false], [hint.x, line.y + 5, false], [line.x + line.w - 1, line.y + line.h - 1, false], [205, 151, true]]) {
+        const w = opened(); if (empty) { w.press('b'); w.press('select'); }
+        const before = w.hub.hit(x, y), at = w.hub.rects().filter((r) => inside(r, x, y)).map((r) => r.kind);
+        const fx = w.click(x, y), s = w.st();
+        kinds.push(J([before && before.kind, at]));
+        if (!(inside(hint, x, y) && before && before.kind === 'chat-line' && J(at) === J(['chat-line']) && s.mode === 'room' && s.chat.keyboard === true && s.chat.typing === (empty ? '' : 'half typed') && !w.hub.view().center.menu && !fx.some((e) => e.type === 'sfx' && e.key === 'se_menu_open') && !!w.hub.view().entry))
+          wrong.push(J([x, y, empty, s.mode, s.chat, before]));
+      }
+      ok(!wrong.length, 'M16a the part of the open chat line under the "B: MENU" corner (where "B: close" is drawn) is the line: a tap there opens the in-picture keyboard and never the menu (which would hide the line while it still took the keys and ENTER)', J([wrong, kinds]));
+      // M16b: EVERY point of the picture, every 4 px, with the line open, the room full (trainers walking, a player at a spot, a walker under a guide, the guides, the nurse, the PC, the door)
+      const bad = []; let onLine = 0, onTab = 0, closed = 0;
+      const pts = [[hint.x + 25, hint.y], [hint.x + 25, hint.y + hint.h - 1], [hint.x + hint.w - 1, hint.y + 7]];          // (the corner's own pixels the line does not cover)
+      for (let y = 1; y < 160; y += 4) for (let x = 1; x < 240; x += 4) pts.push([x, y]);
+      for (const [x, y] of pts) {
+        const w = opened();
+        const before = w.hub.hit(x, y), fx = w.click(x, y), s = w.st(), v = w.hub.view();
+        const quiet = !w.dlg() && w.hub.path() === 'center' && s.mode === 'room' && !s.walking && !s.moving && s.x === 7 && s.y === 7 && !fx.some((e) => e && (e.app === 'center' || e.type === 'screen' || e.type === 'dialog' || (e.type === 'sfx' && e.key)));
+        // (the line that takes the keys is the line that is drawn: never a hidden line under a menu)
+        const drawn = w.hub.wantsText() === (!!(v.center.chat && v.center.chat.typing) || !!v.entry);
+        let good;
+        if (before && before.kind === 'chat-line') { onLine++; good = quiet && s.chat.keyboard && s.chat.typing === 'half typed'; }
+        else if (before && before.kind === 'tab') { onTab++; good = quiet && !s.chat.keyboard && s.chat.typing === 'half typed' && s.chat.tab === before.id; }
+        else { closed++; good = before === null && quiet && s.chat.typing === null && !s.chat.keyboard && w.hub.wantsText() === false; }
+        if (!good || !drawn) bad.push(J([x, y, before, s.mode, s.walking, s.chat.typing, w.dlg() && w.dlg().id, fx.map((e) => e.type + ':' + (e.key || e.what || ''))]));
+      }
+      ok(!bad.length && onLine > 100 && onTab > 10 && closed > 2000, 'M16b with the line open, a tap ANYWHERE that is not its tabs or its text closes it and does nothing else: no menu, no walk queued, no guide, no trainer, no door, no nurse, no sound; and what the pointer points at (hit: the hand cursor, the A blip) is only the line\'s ' + pts.length + ' points', J([bad.length, bad.slice(0, 4), onLine, onTab, closed]));
+      // M16c: the reported walk: the line open, a tap on a guide (all three sit under the wide panel), the line then said or closed (ENTER, ESCAPE, the pad's B): the trainer stays where they are
+      const walked = [];
+      for (const g of guides) {
+        for (const how of ['enter', 'escape', 'b']) {
+          const w = opened();
+          w.cell(g.x, g.y);
+          const queued = w.st().walking, left = w.st().chat.typing;
+          if (left === null) { w.press('select'); w.hub.type({ text: 'hello' }); }          // (the tap closed the line: the player opens it again and goes on typing)
+          if (how === 'b') w.press('b'); else w.hub.type({ key: how });
+          w.tick(400);
+          if (queued || left !== null || w.st().x !== 7 || w.st().y !== 7 || w.dlg() || w.st().walking || w.st().chat.typing !== null) walked.push(J([g.topic, how, queued, left, w.st().x, w.st().y, w.dlg() && w.dlg().id]));
+        }
+      }
+      ok(!walked.length, 'M16c a tap on a guide while the line is open queues no walk: once the line is said or closed (ENTER, ESCAPE, B) the trainer does not walk off to the guide and its question does not open', J(walked));
+      // M16d: already beside the guide: the tap does not open its question over the open line
+      const ad = mk(); ad.cell(tower.x + 1, tower.y); ad.idle(); ad.press('left'); ad.tick(2); ad.press('select'); ad.hub.type({ text: 'abc' });
+      const adFx = ad.cell(tower.x, tower.y);
+      ok(ad.st().x === tower.x + 1 && !ad.dlg() && ad.st().chat.typing === null && ad.hub.textUnder() === false && ad.hub.wantsText() === false && !adFx.some((e) => e.app === 'center'), 'M16d beside a guide, a tap on it with the line open only closes the line: its question does not open over the line (where the line would swallow M and N)', J([ad.st(), ad.dlg() && ad.dlg().id]));
+      // M16e (F12): a trainer reported ON a guide's cell (a page of the build before the guides walks there; a forged message names it): A facing the guide, and a tap on it, are the guide's
+      const on = mk(); on.cell(tower.x + 1, tower.y); on.idle(); on.press('left'); on.tick(2);
+      on.app.setRoster({ walkers: [walker('3', 'OLDPAGE', 3, tower.x, tower.y)], players: [] });
+      on.press('a'); const byA = on.dlg() && on.dlg().id; on.clear();
+      on.cell(tower.x, tower.y); const byTap = on.dlg() && on.dlg().id; on.clear();
+      const far = mk(); far.app.setRoster({ walkers: [walker('3', 'OLDPAGE', 3, tower.x, tower.y)], players: [] }); far.cell(tower.x, tower.y); far.tick(400);
+      const byWalk = far.dlg() && far.dlg().id, saidAll = far.allText();
+      ok(byA === 'center:guide' && byTap === 'center:guide' && byWalk === 'center:guide' && /TOWER is outside/.test(saidAll), 'M16e a trainer standing on a guide\'s cell does not take the guide away: A facing it, a tap on it beside it and a tap on it across the room all reach the guide', J([byA, byTap, byWalk, saidAll.slice(0, 60)]));
+      // M16f: a trainer one cell BELOW a guide is drawn with their head over the guide's cell (a sprite is two cells tall): a tap on the guide's own cell is still the guide's. Here: a walker,
+      // and the player the board stands at the spot below the tower guide (no forged message needed for that one)
+      const below = mk(); below.app.setRoster({ walkers: [walker('4', 'UNDER', 4, tower.x, tower.y + 1)], players: [] });
+      const hb = below.hub.hit(tower.x * CELL + 8, tower.y * CELL + 8);
+      const spotIdx = room.spots.findIndex((s) => s.x === tower.x && s.y === tower.y + 1), spotPl = [];
+      for (let i = 0; i <= spotIdx; i++) spotPl.push(player(String.fromCharCode(97 + i), 'P' + i, 'menu'));
+      const sp = mk(); sp.app.setRoster({ walkers: [], players: spotPl });
+      const stands = sp.app.people().some((p) => p.kind === 'spot' && p.x === tower.x && p.y === tower.y + 1);
+      const hs = sp.hub.hit(tower.x * CELL + 8, tower.y * CELL + 8); sp.cell(tower.x, tower.y); sp.tick(400);
+      ok(spotIdx >= 0 && stands && hb && hb.kind === 'guide' && hs && hs.kind === 'guide' && sp.dlg() && sp.dlg().id === 'center:guide', 'M16f a trainer below a guide (their head drawn over its cell), a walker or a player at the spot there, does not take a tap on the guide\'s own cell', J([spotIdx, stands, hb, hs, sp.dlg() && sp.dlg().id]));
+      // M16g: the screen reader says what A does
+      const sr = mk(); sr.cell(tower.x + 1, tower.y); sr.idle(); sr.press('left'); sr.tick(2); sr.app.setRoster({ walkers: [walker('3', 'OLDPAGE', 3, tower.x, tower.y)], players: [] });
+      const words = sr.app.speak(sr.hub.view());
+      ok(/In front of you: a guide\./.test(words) && !/In front of you: OLDPAGE/.test(words), 'M16g ... and the screen reader says the guide is in front, as A does', words);
+      ok([ad, on, far, below, sp, sr].every((x) => x.hub.faults().length === 0), 'M16h nothing threw', J(ad.hub.faults()));
     });
 
     /* ---------------------------------------------------------------- S the renderer */
@@ -1630,6 +1711,37 @@ async function runCtl(jsDir, ok, guard, M) {
     ok(a.hub.faults().length === 0, 'K12c nothing threw', J(a.hub.faults()));
   });
 
+  await block('K13', async () => {
+    // A GUIDE'S CELL IS NO PLACE TO STAND (review F12): a page of the build before the guides walks onto one (it checks walkability only, on the same topic and version), and a forged message
+    // can name one. The room refuses that position as it refuses a wall's, so nobody is drawn over a guide and A and taps on it stay the guide's.
+    const a = page('?net=local&ctrname=Alice&ctrav=' + lk(6), { seed: 0 });
+    a.go('center');
+    const went = await inRoom(a);
+    const bc = new globalThis.BroadcastChannel(N.CENTER_CHANNEL);
+    try {
+      const msg = (c, o) => ({ t: N.KIND, v: N.VERSION, s: S16(c), ...o });
+      const guides = room.guides, tower = guides.find((g) => g.topic === 'tower'), team = guides.find((g) => g.topic === 'team');
+      const floor = { x: tower.x + 1, y: tower.y - 1 };          // (a plain floor cell, for the control)
+      guides.forEach((g, i) => bc.postMessage(msg(String(i + 1), { k: 'here', name: 'OLD' + (i + 1), av: lk(3), x: g.x, y: g.y, d: 'down' })));
+      bc.postMessage(msg('4', { k: 'here', name: 'CTRL', av: lk(4), x: floor.x, y: floor.y, d: 'down' }));
+      const heard = await sees(a, 'CTRL');
+      const onGuide = a.people().filter((p) => guides.some((g) => g.x === p.x && g.y === p.y)).map((p) => p.name + '@' + p.x + ',' + p.y);
+      // a step onto a guide's cell from a trainer who is in the room: refused (they stay where they were); a new trainer after it says the step was heard and dropped
+      bc.postMessage(msg('4', { k: 'mv', x: team.x, y: team.y, d: 'left' }));
+      bc.postMessage(msg('5', { k: 'here', name: 'MARK', av: lk(5), x: floor.x, y: floor.y + 1, d: 'down' }));
+      const marked = await sees(a, 'MARK');
+      const ctrl = a.people().find((p) => p.name === 'CTRL');
+      ok(went && heard && marked && !onGuide.length && !a.people().some((p) => /^OLD/.test(p.name)) && ctrl && ctrl.x === floor.x && ctrl.y === floor.y,
+        'K13a a `here` on any of the guides\' cells and a step onto one are refused (the same message on a floor cell is taken): nobody is put over a guide', J([went, heard, marked, onGuide, a.people().map((p) => [p.name, p.x, p.y])]));
+      // the guide still answers: a tap on it walks up and talks, and A facing it talks
+      a.click(tower.x * 16 + 8, tower.y * 16 + 8); a.tick(400);          // (a cell is 16 px: center_room.js CELL)
+      const byTap = a.dlg() && a.dlg().id; a.clear(); a.press('a');
+      const byA = a.dlg() && a.dlg().id;
+      ok(byTap === 'center:guide' && byA === 'center:guide', 'K13b ... so the guide is the one a tap on it and A in front of it reach', J([byTap, byA, a.app.me()]));
+      ok(a.hub.faults().length === 0, 'K13c nothing threw', J(a.hub.faults()));
+    } finally { bc.close(); }
+  });
+
   await block('K10', async () => {
     // THE PUBLIC TRANSPORT (no ?net=local): a double of the MQTT library stands for the brokers; everything above it is the page's own code (openlobby.js createMqttBus, presence_boot.js, the ctl)
     const world = { clients: [], published: [] };
@@ -1741,7 +1853,7 @@ const NODE_MUTANTS = [
   { id: 'NC15', part: 'ctl', file: 'center_ctl.js', from: "    if (byIndex) { safe(() => sys.director.playEffectIndex(s.index, 0)); return; }", to: "    if (sys) { safe(() => sys.director.playEffectIndex(s.index, 0)); return; }", fails: 'K6c' },
   { id: 'NC16', part: 'ctl', file: 'center_ctl.js', from: "    if (!look || !isLook(look, room.looks)) { look = pickLook(room.looks, env.freshSeed()); saveLook(env.storage, look); }", to: "    if (!look || !isLook(look, room.looks)) { look = pickLook(room.looks, env.freshSeed()); }", fails: 'K6e' },
   // ---- what is faced before a trainer underfoot; the Center's own question; making way; notices; guards a review's mutants walked through
-  { id: 'NM18', part: 'pure', file: 'center_hub.js', from: "    const p = personAt(f.x, f.y);\n    if (p) return talk(p);\n    const g = guideAhead();\n    if (g) return talkGuide(g);\n    const kind = S.grid.facing(me.x, me.y, me.d);\n    if (kind) return use(kind);\n    const under = personAt(me.x, me.y);\n    return under ? talk(under) : [SILENT];", to: "    const p = personAt(f.x, f.y) || personAt(me.x, me.y);\n    if (p) return talk(p);\n    const g = guideAhead();\n    if (g) return talkGuide(g);\n    const kind = S.grid.facing(me.x, me.y, me.d);\n    return kind ? use(kind) : [SILENT];", fails: 'M11g' },
+  { id: 'NM18', part: 'pure', file: 'center_hub.js', from: "    const p = personAt(f.x, f.y);\n    if (p) return talk(p);\n    const kind = S.grid.facing(me.x, me.y, me.d);\n    if (kind) return use(kind);\n    const under = personAt(me.x, me.y);\n    return under ? talk(under) : [SILENT];", to: "    const p = personAt(f.x, f.y) || personAt(me.x, me.y);\n    if (p) return talk(p);\n    const kind = S.grid.facing(me.x, me.y, me.d);\n    return kind ? use(kind) : [SILENT];", fails: 'M11g' },
   { id: 'NM19', part: 'pure', file: 'center_hub.js', from: "[WORDS.enterAsk, '']], choice: { options: ['YES', 'NO'], cursor: 1 },", to: "[WORDS.enterAsk, '']], choice: { options: ['YES', 'NO'], cursor: 0 },", fails: 'M14c' },
   { id: 'NM20', part: 'pure', file: 'center_hub.js', from: "choice: { options: ['YES', 'NO'], cursor: 1 }, armTicks: DIALOG_ARM_TICKS });", to: "choice: { options: ['YES', 'NO'], cursor: 1 } });", fails: 'M14b' },
   { id: 'NM21', part: 'pure', file: 'center_hub.js', from: "      if (id === DLG.enter) { S.entering = false; S.enterHeld = false; return []; }", to: "      if (id === DLG.enter) { S.entering = false; S.enterHeld = false; return value === 0 ? [] : ctx.back(); }", fails: 'M14d' },
@@ -1782,6 +1894,15 @@ const NODE_MUTANTS = [
   { id: 'NM30', part: 'pure', file: 'center_hub.js', from: "function talkGuide(g) {", to: "function talkGuide(g) { return [SILENT];", fails: 'M15p' },
   { id: 'NM31', part: 'pure', file: 'center_hub.js', from: "    if (!C.typing) return null;\n    for (const t of chatTabs(ctx.measure, true))", to: "    for (const t of chatTabs(ctx.measure, true))", fails: 'M3a' },
   { id: 'NM32', part: 'pure', file: 'center_hub.js', from: "    if (!S.online) { sys(WORDS.chatOffline, 'err'); return []; }\n", to: "\n", fails: 'M15m' },
+  // ---- review F10 / F11: the open chat line takes every tap; F12: a guide's cell is the guide's
+  { id: 'NI1', part: 'pure', file: 'center_hub.js', from: "        if (C.typing) return closeChat();\n        if (!h) return [];\n", to: "        if (!h) return [];\n", fails: 'M16b' },
+  { id: 'NI2', part: 'pure', file: 'center_hub.js', from: "    if (ch) return ch;\n    if (C.typing) return null;\n", to: "    if (ch) return ch;\n", fails: 'M16b' },
+  { id: 'NI3', part: 'pure', file: 'center_hub.js', from: "    const ch = chatHit(x, y);\n    if (ch) return ch;\n    if (C.typing) return null;\n    if (inR(CGEOM.hint, x, y)) return { kind: 'menu' };\n", to: "    if (inR(CGEOM.hint, x, y)) return { kind: 'menu' };\n    const ch = chatHit(x, y);\n    if (ch) return ch;\n    if (C.typing) return null;\n", fails: 'M16a' },
+  { id: 'NI4', part: 'pure', file: 'center_hub.js', from: "    const gd = S.grid.guideAt(cx, cy);\n", to: "    const gd = S.people.some((p) => inPicture(p) && p.x === cx && (p.y === cy || p.y === cy + 1)) ? null : S.grid.guideAt(cx, cy);\n", fails: 'M16e' },
+  { id: 'NI5', part: 'pure', file: 'center_hub.js', from: "    if (g) return talkGuide(g);\n    const p = personAt(f.x, f.y);\n    if (p) return talk(p);\n", to: "    const p = personAt(f.x, f.y);\n    if (p) return talk(p);\n    if (g) return talkGuide(g);\n", fails: 'M16e' },
+  { id: 'NI6', part: 'ctl', file: 'center_ctl.js', from: "rules = roomRules({ walkable: (x, y) => grid.walkable(x, y) && !grid.blocked(x, y),", to: "rules = roomRules({ walkable: grid.walkable,", fails: 'K13a' },
+  { id: 'NI7', part: 'pure', file: 'center_hub.js', from: "      if (C.typing) return chatTabs(ctx.measure, true).map(", to: "      if (false) return chatTabs(ctx.measure, true).map(", fails: 'M16a' },
+  { id: 'NI8', part: 'pure', file: 'center_hub.js', from: "p = g ? null : personAt(f.x, f.y),", to: "p = personAt(f.x, f.y),", fails: 'M16g' },
   { id: 'NC30', part: 'ctl', file: 'center_ctl.js', from: "accept: (c) => c === 'online' || inside,", to: "accept: () => true,", fails: 'K11d' },
   { id: 'NC31', part: 'ctl', file: 'center_ctl.js', from: "    const want = (inside && online) || safe(() => svc.isOn(), false);", to: "    const want = inside && online;", fails: 'K11d' },
   { id: 'NC32', part: 'ctl', file: 'center_ctl.js', from: "    if (askingDisc) { askingDisc = false; safe(() => svc.withdrawDisclosure()); }", to: "", fails: 'K12a' },
