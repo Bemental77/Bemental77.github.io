@@ -116,6 +116,18 @@ export function battleEnvOf(profile) {
   const e = cardOf(profile).battleBg;
   return Number.isInteger(e) && e >= 0 && e < ENV_COUNT ? e : null;
 }
+/**
+ * THE BACKGROUND a battle is drawn on, for createScene: { env, envFixed }. envFixed = the background HOLDS from the opening to the end, every send-out and recall included: for a Leader or Champion foe
+ * the ROM's own battle code draws its own record (12 / 19) in those runs, and envFixed makes the chosen one win there (scene.js envFixed, battle_sys.js fixedEnvironmentWords).
+ *   a battle against the CPU (a team, a Tower floor): `chosen` (battleEnvOf of the profile that fights) when the player chose one, held; none chosen ("THE BATTLE CHOOSES"): the seed's pick,
+ *     and the ROM's Leader / Champion backgrounds stay as they always were.
+ *   an online battle (online = true): the seed's pick (the match's seed: the same on both machines), held: both players see the same background from start to end, whatever either one's figure is.
+ * Pure: no ROM, no storage.
+ */
+export function battleBackground(chosen, seed, online = false) {
+  if (!online && Number.isInteger(chosen)) return { env: chosen, envFixed: true };
+  return { env: seed % 9, envFixed: !!online };
+}
 /** The ROM trainer id whose picture shows an ONLINE opponent's battle figure (their hello's `fig`, a front picture index), or 0: none sent, or no ROM trainer uses that picture (the page keeps its own choice). */
 export function foeTrainerFor(rom, fig) { return Number.isInteger(fig) ? trainerForFront(rom, fig) : 0; }
 
@@ -579,7 +591,7 @@ async function main() {
         const foeTr = foeTrainerFor(bytes, info.oppFig);
         hook.trainer = { name: shownMe.name, back: shownMe.back, foeTrainer: foeTr || null, oppFig: Number.isInteger(info.oppFig) ? info.oppFig : null };
         scene = createScene({
-          ui, pack: packRef, text, ctl: c, viewSide: info.mySide, resultOptions: resultOptionsFor(), env: info.seed % 9, textSpeed: params.speed, meta: c.netMeta.meta,
+          ui, pack: packRef, text, ctl: c, viewSide: info.mySide, resultOptions: resultOptionsFor(), ...battleBackground(null, info.seed, true), textSpeed: params.speed, meta: c.netMeta.meta,
           trainer: info.oppName, playerName: shownMe.name, ...(shownMe.back !== null ? { playerBack: shownMe.back } : {}), ...(foeTr ? { foeTrainer: foeTr } : {}),
           trainerChoices: trainerChoicesOf(), cpuLevel: 'normal', clock: () => performance.now(), sound: soundApi, quitLabel: 'BACK TO HUB',
           anim: animCfg, animator: resuming ? null : animator, animSeed: info.seed,
@@ -661,6 +673,8 @@ async function main() {
       // (leaveAsk: LEAVE TOWER and FORFEIT say what leaving this fight costs NOW: nothing before the first choice, an Extra Life or one of the retries left after it, the climb when none is left)
       // the result buttons are read when the result screen comes up (scene.js startResult), so a Tower floor's can follow who won
       if (towerFight) Object.defineProperty(sceneOpts, 'resultOptions', { enumerable: true, get: () => resultOptionsFor() });
+      // the background (the same env as above) and whether it HOLDS against a Leader / Champion foe: it does when the player chose it, the ROM's own choice stays when they did not (battleBackground)
+      Object.assign(sceneOpts, battleBackground(shown.env, spec.seed));
       scene = createScene(sceneOpts);
       scene.begin();
       if (resuming) { hook.resume.frames = scene.catchUp(); resuming = false; scene.setAnimator(animator); }

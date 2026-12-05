@@ -856,6 +856,9 @@ export function createScene(opts) {
   const foeTrainerOk = (t) => Number.isInteger(t) && t > 0 && t <= 0xffff;
   const trainerId = () => (trainerMemo !== undefined ? trainerMemo : (trainerMemo = foeTrainerOk(opts.foeTrainer) ? opts.foeTrainer : pickTrainer(opts.trainerChoices, opts.cpuLevel, A.seed)));
   const playerBack = Number.isInteger(opts.playerBack) && opts.playerBack >= 0 && opts.playerBack < BACK_FIGURE_COUNT ? opts.playerBack : opts.playerGender === 'F' || opts.playerGender === 'M' ? opts.playerGender : undefined;
+  // opts.envFixed (battle_boot.js battleBackground): opts.env HOLDS for the whole battle. Every system run gets ctx.environmentFixed, so the ROM's own code draws opts.env for a Leader / Champion foe too
+  // (it would draw record 12 / 19: battle_sys.js fixedEnvironmentWords) in the opening and the foe's send-outs and recalls, as the scene draws it between them. Without it the ROM's choice stays.
+  const envFixed = opts.envFixed === true;
   const SYS_KIND = { shake: 'hit', faint: 'faint', slidein: 'sendout', slideout: 'recall' };         // scene step -> system event
   const monCopy = (d) => (d ? { species: d.species, name: d.name, level: d.level, gender: d.gender, hp: d.hp, maxHp: d.maxHp, status: d.status, shiny: d.shiny } : null);
   function wireSys(run) {
@@ -953,6 +956,7 @@ export function createScene(opts) {
     if (pmOther ? !!pmOther.down : downNow(other)) ctx.absent = [other === viewSide ? 'player' : 'foe'];
     if (kind === 'sendout') ctx.switchIn = pspec(st.mon);
     if (playerBack !== undefined) ctx.gender = playerBack;
+    if (envFixed) ctx.environmentFixed = true;
     if (opts.sysClock) ctx.clock = opts.sysClock;
     return ctx;
   }
@@ -1028,13 +1032,14 @@ export function createScene(opts) {
   function startSysIntro(st) {
     st.n = 0; st.msg = 0; st.tw = null; st.hold = 0; st.waitN = 0; st.shown = null; st.keyLeft = 0; st.msgQ = []; st.fb = false; st.ackA = false; st.ackGap = 0; st.kind = 'system'; st.id = SYS.introTrainer; st.run = null; st.P = null;
     if (sysOn(SYS.introTrainer)) {
-      const ctx = Object.assign({ foe: pspec(st.foe), player: pspec(st.player), environment: opts.env | 0, keys: null, seed: animMix(A.seed, ++A.n), maxFrames: SYS_MAX }, trainerId() > 1 ? { trainer: trainerId() } : {}, playerBack !== undefined ? { gender: playerBack } : {}, opts.sysClock ? { clock: opts.sysClock } : {});
+      const ctx = Object.assign({ foe: pspec(st.foe), player: pspec(st.player), environment: opts.env | 0, keys: null, seed: animMix(A.seed, ++A.n), maxFrames: SYS_MAX }, trainerId() > 1 ? { trainer: trainerId() } : {}, playerBack !== undefined ? { gender: playerBack } : {}, envFixed ? { environmentFixed: true } : {}, opts.sysClock ? { clock: opts.sysClock } : {});
       st.P = newPrep(SYS.introTrainer, ctx, false);
       if (st.P) {
         if (st.P.run) beginIntro(st, st.P.run);
         // the first events of the battle start from these two Pokemon at full HP: pre-roll that state while the opening plays (same ctx as the events, so the first hit of turn 1 finds it cached)
         const wctx = { foe: pspec(st.foe), player: pspec(st.player), environment: opts.env | 0, trainer: 0, seed: sysSeed(), maxFrames: SYS_MAX };
         if (playerBack !== undefined) wctx.gender = playerBack;
+        if (envFixed) wctx.environmentFixed = true;
         if (opts.sysClock) wctx.clock = opts.sysClock;
         newPrep('battle', wctx, true);
         return;

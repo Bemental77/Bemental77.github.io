@@ -62,7 +62,7 @@ export const SYS = Object.freeze({
   fonts: 0x0203dbf8, fontTable: 0x0911ab64,          // gFonts and the ROM's font table it points at (SetFontsPointer(&gFontInfos) runs at the game's boot, not in the battle)
   timeOfDay: 0x03001d4c,                  // GetTimeOfDay()'s variable (0x0822c7f5 returns it): 0..3
   createTrainerMon: 0x081ece55,           // the ROM's CreateMon-with-EV-spread (mon*, species, level, ...): CB2_InitBattleInternal calls it once per Pokemon of the trainer's ROM party (return address 0x0808cca3)
-  getBattleEnvironment: 0x0805ac75,       // returns the index into the terrain table (0x08430470, 41 entries); it reads gBattleTerrain, which the real game derives from the player's map tile
+  getBattleEnvironment: 0x0805ac75,       // returns the index into the terrain table (0x08430470, 41 entries); it reads gBattleTerrain, which the real game derives from the player's map tile (a Leader / Champion foe: 12 / 19 first, see fixedEnvironmentWords)
   textPrinterHead: 0x0203dbec,            // head of the text-printer list (0 = none active)
   battlePutText: 0x08094b9d,              // BattlePutTextOnWindow(string*, window)
   actionSelect: 0x0808f0dd, actionMenuController: 0x08061b9d, intro: 0x0808b9d1,
@@ -76,6 +76,28 @@ const u32 = (b, o) => (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 
 const w16 = (b, o, v) => { b[o] = v & 255; b[o + 1] = (v >>> 8) & 255; };
 const w32 = (b, o, v) => { b[o] = v & 255; b[o + 1] = (v >>> 8) & 255; b[o + 2] = (v >>> 16) & 255; b[o + 3] = (v >>> 24) & 255; };
 const field = (str, width) => { const bare = encodeText(str, { terminate: false }); return bare.length >= width ? encodeText(str, { terminate: false, width }) : encodeText(str, { terminate: true, width }); };
+
+/* ---------------------------------------------------------------------------------------- the background of a Leader / Champion battle */
+// GetBattleEnvironment (SYS.getBattleEnvironment, ROM 0x0805ac74) chooses the background record BY THE FOE TRAINER'S CLASS before it looks at gBattleTerrain. In a trainer battle it reads the class byte
+// of the opponent's trainer record (`ldrb r3, [r0, #28]` at 0x0805ad80; the record is gTrainers + id * 52, gTrainerBattleOpponent_A at 0x02002398 + 2) and compares it: class 32 (Leader,
+// `cmp r3, #32` at 0x0805ad82) answers `mov r0, #12` (0x0805ae0e), class 38 (Champion, `cmp r3, #38` at 0x0805ad86) answers `mov r0, #19` (0x0805ad8a); every other class goes on (0x0805ad0c)
+// and, in these runs, returns gBattleTerrain (`ldrb r0` at 0x0805acdc), which the environment hook below writes (measured: with a foe of another class BG3 shows the environment's own picture, for each of the
+// 23). So with a Leader / Champion foe the opening, the foe's send-out and its recall drew record 12 / 19 whatever ctx.environment was (measured: every sampled BG3 frame that matched a record
+// matched 12 / 19), while the scene drew the chosen background between the runs.
+// ctx.environmentFixed = true makes the chosen environment win THERE: for that run the two answers read as `mov r0, #<environment>` (mem.romWords; the ROM image is never written), so the ROM's own
+// code loads the chosen record exactly as it does for a foe of any other class. Without it the ROM's own choice stays.
+export const ENV_BY_CLASS = Object.freeze({ leader: 0x0805ae0e, champion: 0x0805ad8a });
+/** [[ROM offset, u32], ...] for mem.romWords: GetBattleEnvironment's Leader and Champion answers read as `mov r0, #env` (THUMB 0x2000 | env). null when env is not 0..255, or when the ROM does not hold
+ *  the code this was measured on (the class compares 32 / 38 and the two answers 12 / 19): the ROM's own choice then stays. */
+export function fixedEnvironmentWords(rom, env) {
+  if (!Number.isInteger(env) || env < 0 || env > 255 || !rom || rom.length < 0x5ae10) return null;
+  const h16 = (a) => { const o = a & 0x01ffffff; return rom[o] | (rom[o + 1] << 8); };
+  if (h16(0x0805ad82) !== 0x2b20 || h16(0x0805ad86) !== 0x2b26 || h16(ENV_BY_CLASS.leader) !== 0x200c || h16(ENV_BY_CLASS.champion) !== 0x2013) return null;
+  return [ENV_BY_CLASS.leader, ENV_BY_CLASS.champion].map((a) => {
+    const o = a & 0x01ffffff, w = o & ~3, sh = (o & 2) << 3;
+    return [w, ((u32(rom, w) & ~(0xffff << sh)) | ((0x2000 | env) << sh)) >>> 0];
+  });
+}
 
 /** A personality value for a wanted gender / shininess (this hack's rule, measured on the real game: tid ^ sid ^ pid.hi ^ pid.lo below 256 renders shiny; a low byte below the
  *  species' gender ratio is female). */
@@ -269,7 +291,11 @@ export class SystemRun {
     // anything else is 0 and reads nothing past the table)
     const fig = backFigure(rom, ctx.gender === 'F' ? 1 : ctx.gender);
     put(SYS.sb2, field(ctx.playerName || 'Nova', 8)); mem.write8(SYS.sb2 + 8, fig ? fig.picture : 0);
-    mem.romWords = fig && fig.patch ? new Map([[fig.patch.at, fig.patch.value]]) : null;
+    const words = fig && fig.patch ? [[fig.patch.at, fig.patch.value]] : [];
+    // ctx.environmentFixed: the chosen environment holds for a Leader / Champion foe too (fixedEnvironmentWords above); set per run like the figure's palette, so nothing stays for the next run
+    const fixedEnv = ctx.environmentFixed === true ? fixedEnvironmentWords(rom, eng.environment) : null;
+    if (fixedEnv) words.push(...fixedEnv);
+    mem.romWords = words.length ? new Map(words) : null;
     w16(tmp, 0, tid); w16(tmp, 2, sid); put(SYS.sb2 + 0xa, tmp.subarray(0, 4));
     mem.write8(SYS.sb2 + 0x14, 0x02); mem.write8(SYS.sb2 + 0x15, 0x03);
     mem.write8(SYS.sb2 + 0x16, ctx.sb2Option16 === undefined ? 0x30 : ctx.sb2Option16); mem.write8(SYS.sb1 + 0x19c3, ctx.sb1Flag19c3 === undefined ? 0x40 : ctx.sb1Flag19c3);
@@ -568,7 +594,7 @@ export class SystemRun {
     for (let i = 0; i < w.length; i++) { const v = w[i]; h1 = Math.imul(h1 ^ v, 0x01000193); h2 = (Math.imul(h2 + v, 0x85ebca6b) ^ (h2 >>> 13)) | 0; }
     const foe = this.eng.foeBytes; let fh = 0; if (foe) for (let i = 0; i < foe.length; i++) fh = Math.imul(fh ^ foe[i], 16777619);
     return (h1 >>> 0).toString(16) + (h2 >>> 0).toString(16) + JSON.stringify([this.eng.hour, this.eng.environment, this.cryModel, this.cryLatency, this.seExtra, this.eng.keepTrainerParty, fh >>> 0, this.keyPolicy])
-      + (m.romWords ? JSON.stringify([...m.romWords]) : '');      // a back-figure palette variant (seed()): the RAM is that of its picture, the palette is not
+      + (m.romWords ? JSON.stringify([...m.romWords]) : '');      // a back-figure palette variant and a fixed environment (seed()): the RAM is that of the run without them, the ROM words it reads are not
   }
   captureCached() {
     const eng = this.eng, m = eng.mem;

@@ -13,6 +13,11 @@
 //                           outside the figures is written as 0; the battle-state cache keeps a variant apart from its picture. (The measurement behind backChoices: INAPP.md.)
 //   C  THE NAME IN THE BATTLE  a battle played to its result with a 10-letter name of the widest ROM-font letters: the sentence that names the player ("<mon> went back to <name>!") wraps inside the
 //                           message box, the result screen's label and every recap cell that holds it are set without a cut and inside the window; no name = 'You' as before.
+//   E  THE BACKGROUND HOLDS (review findings L1 / L2)  the ROM's GetBattleEnvironment answers a Leader foe with record 12 and a Champion with 19 whatever the environment: battle_sys.js
+//                           fixedEnvironmentWords makes those two answers read as the chosen record (E0); the ROM's own opening / send-out / recall then draw BG3 frame for frame as for a foe of
+//                           another class (E1), the ROM's choice stays when nothing is held (E2), the cache keeps the two apart (E3); the page holds a chosen CPU background and every online one
+//                           (battle_boot.js battleBackground, E4); a CPU battle's scene against a Leader opens on the chosen background (E5); two pages of one online battle, one figure a Leader /
+//                           Champion picture, open on the same BG3 frames (E6); the overlay itself, every read size (anim_ram.js romWords, E7).
 //   D  MUTANTS              one-snippet defects of battle_boot.js / trainer_figures.js / battle_sys.js / anim_ram.js / scene.js (in a temp copy of the module tree), each of which must trip a NAMED check.
 //
 //   node tools/pokemonarena_battle_trainer_test.mjs          ARENA_SKIP_MUTANTS=1 skips D; ARENA_VERBOSE=1 lists every check
@@ -36,8 +41,8 @@ function ok(cond, name, detail) { if (cond) { pass++; if (process.env.ARENA_VERB
 
 async function loadStack(dir, bust = '') {
   const u = (f) => import(pathToFileURL(path.join(dir, f)).href + bust);
-  const [BO, TF, SG, MA, BS, T, MC, AI, SC, B, BT, RC, PD, TX] = await Promise.all(['battle_boot.js', 'trainer_figures.js', 'speciesgfx.js', 'move_anim.js', 'battle_sys.js', 'tables.js', 'matchctl.js', 'ai.js', 'scene.js', 'battle_ui.js', 'battle_text.js', 'recap_model.js', 'page_draw.js', 'textfx.js'].map(u));
-  return { BO, TF, SG, MA, BS, T, MC, AI, SC, B, BT, RC, PD, TX, dir };
+  const [BO, TF, SG, MA, BS, T, MC, AI, SC, B, BT, RC, PD, TX, AS, RAM] = await Promise.all(['battle_boot.js', 'trainer_figures.js', 'speciesgfx.js', 'move_anim.js', 'battle_sys.js', 'tables.js', 'matchctl.js', 'ai.js', 'scene.js', 'battle_ui.js', 'battle_text.js', 'recap_model.js', 'page_draw.js', 'textfx.js', 'anim_sys.js', 'anim_ram.js'].map(u));
+  return { BO, TF, SG, MA, BS, T, MC, AI, SC, B, BT, RC, PD, TX, AS, RAM, dir };
 }
 
 /* =================================================================================================== the checks (any module tree) -> [failed check names] */
@@ -239,6 +244,109 @@ async function suite(M, o = {}) {
     const plain = play(undefined), pres = plain.mode === 'result' ? plain.view().result : null;
     t('C4 name-fallback: a scene given no name still says YOU (the battle before profiles had names)', !!pres && pres.mineLabel === 'YOU', J(pres && pres.mineLabel));
   }
+
+  /* ---- E. THE BACKGROUND HOLDS (review findings L1 / L2): the ROM's GetBattleEnvironment answers a Leader foe with record 12 and a Champion with 19 (battle_sys.js fixedEnvironmentWords) ---- */
+  {
+    const { AS, MA, BS, BO: BOE, SC, MC, B, T, BT } = M;
+    const ui = B.createBattleUi(rom);
+    const clsOf = (id) => rom[0x497FBC + id * 52 + 28];          // anim_sys.js TRAINERS: gTrainers at 0x497FBC, 52 bytes a trainer, the class at +28
+    const choices = AS.trainerChoices(rom);
+    const LEADER = choices.normal.find((id) => clsOf(id) === 32), CHAMP = choices.hard.find((id) => clsOf(id) === 38), OTHER = choices.normal.find((id) => clsOf(id) !== 32 && clsOf(id) !== 38);
+    const fnv32 = (a) => { let h = 0x811c9dc5; for (let i = 0; i < a.length; i++) h = Math.imul(h ^ a[i], 16777619) >>> 0; return h; };
+    // the share of rows 0..111 (above the text box) whose pixels equal environment record i's picture (battle_ui.js envBackground, 5 bits a channel), and the record it equals best
+    const score = (a, b) => { let same = 0; for (let y = 0; y < 112; y++) for (let x = 0; x < 240; x++) { const p = (y * 240 + x) * 4; if ((a[p] >> 3) === (b[p] >> 3) && (a[p + 1] >> 3) === (b[p + 1] >> 3) && (a[p + 2] >> 3) === (b[p + 2] >> 3)) same++; } return same / (112 * 240); };
+    const best = (bg) => { let bi = -1, bs = -1; for (let i = 0; i < B.ENV_COUNT; i++) { const s = score(bg, ui.env(i).rgba); if (s > bs) { bs = s; bi = i; } } return [bi, Math.round(bs * 100)]; };
+    const X = 3;          // the chosen background of the checks below (the finding's example)
+    // E0: the two ROM words
+    const W = typeof BS.fixedEnvironmentWords === 'function' ? BS.fixedEnvironmentWords : () => null;
+    const romWord = (o) => (rom[o] | (rom[o + 1] << 8) | (rom[o + 2] << 16) | (rom[o + 3] << 24)) >>> 0;
+    const wordsOk = (env) => { const w = W(rom, env); return Array.isArray(w) && w.length === 2 && J(w.map((e) => e[0])) === J([0x5ae0c, 0x5ad88]) && w.every(([o, v]) => (v & 0xffff) === (romWord(o) & 0xffff) && (v >>> 16) === (0x2000 | env)); };
+    t('E0 bg-words: GetBattleEnvironment\'s Leader / Champion answers (ROM 0x0805ae0e `mov r0, #12`, 0x0805ad8a `mov r0, #19`) read as `mov r0, #env` for env 0, ' + X + ' and 22 (the other halfword of each word is the ROM\'s); no words for -1, 256, 2.5, \'3\' or a ROM without that code',
+      (romWord(0x5ae0c) >>> 16) === 0x200c && (romWord(0x5ad88) >>> 16) === 0x2013 && wordsOk(0) && wordsOk(X) && wordsOk(22) && [-1, 256, 2.5, '3'].every((e) => W(rom, e) === null) && W(new Uint8Array(0x60000), X) === null, J(W(rom, X)));
+    // E7: the overlay itself (anim_ram.js romWords): every read size of an overridden word gives its bytes, the word next to it and the ROM buffer stay the ROM's, null gives the ROM back
+    {
+      const mem = new M.RAM.GbaMem(rom), A0 = 0x0805ad88, V = 0x20031234, before = [mem.read32(A0), mem.read32(A0 + 4), rom[0x5ad88]];
+      mem.romWords = new Map([[0x5ad88, V]]);
+      const got = [mem.read32(A0), mem.read16(A0), mem.read16(A0 + 2), mem.read8(A0), mem.read8(A0 + 1), mem.read8(A0 + 2), mem.read8(A0 + 3), mem.read32(0x0a05ad88), mem.read32(A0 + 4), mem.read16(A0 + 4), mem.read8(A0 - 1)];
+      mem.romWords = null;
+      const back = [mem.read32(A0), mem.read16(A0 + 2), mem.read8(A0 + 3)];
+      t('E7 bg-overlay: a word of mem.romWords is read as its value by 32-, 16- (an instruction fetch) and 8-bit reads, in every mirror; the next word, the byte before and the ROM buffer stay the ROM\'s; romWords = null reads the ROM again',
+        J(got) === J([V, 0x1234, 0x2003, 0x34, 0x12, 0x03, 0x20, V, before[1], before[1] & 0xffff, rom[0x5ad87]]) && rom[0x5ad88] === before[2] && J(back) === J([before[0], before[0] >>> 16, before[0] >>> 24]), J([got, back, before]));
+    }
+    // E1 / E2 / E3: the ROM's own runs, BG3 alone, every frame (the opening without keys: 240 frames; the events to their end)
+    const an = await MA.createMoveAnimator({ rom });
+    const bgRun = (anim, id, trainer, env, fixed) => {
+      const run = anim.start('system', id, { foe: { species: 19, level: 5 }, player: { species: 4, level: 5 }, seed: 5, maxFrames: id === 1 ? 240 : 600, environment: env, trainer, ...(id === 1 ? { keys: null } : {}), ...(fixed ? { environmentFixed: true } : {}) });
+      const seq = []; let last = null;
+      while (!run.done) { run.step(); last = Uint8Array.from(run.draw(null, { layers: 0x08 })); seq.push(fnv32(last)); }
+      if (typeof run.dispose === 'function') run.dispose();
+      return { seq: seq.join(','), n: seq.length, end: best(last) };
+    };
+    const IDS = [1, 8, 9];
+    const ctrl = IDS.map((id) => bgRun(an, id, OTHER, X, true));
+    const lead = IDS.map((id) => bgRun(an, id, LEADER, X, true)), champ = IDS.map((id) => bgRun(an, id, CHAMP, X, true));
+    t('E1 bg-holds: with ctx.environmentFixed the ROM\'s opening (1), the foe\'s send-out (8) and its recall (9) against a Leader (trainer ' + LEADER + ', class ' + clsOf(LEADER) + ') and a Champion (' + CHAMP + ', class ' + clsOf(CHAMP) + ') draw BG3 frame for frame as against a foe of another class (' + OTHER + ', class ' + clsOf(OTHER) + '), ending on record ' + X,
+      clsOf(LEADER) === 32 && clsOf(CHAMP) === 38 && ctrl.every((r) => r.end[0] === X && r.end[1] >= 90 && r.n > 20) && IDS.every((_id, k) => lead[k].seq === ctrl[k].seq && champ[k].seq === ctrl[k].seq),
+      J({ ctrl: ctrl.map((r) => [r.n, r.end]), lead: lead.map((r, k) => [r.n, r.end, r.seq === ctrl[k].seq]), champ: champ.map((r, k) => [r.n, r.end, r.seq === ctrl[k].seq]) }));
+    const own = [bgRun(an, 1, LEADER, X, false), bgRun(an, 8, LEADER, X, false), bgRun(an, 1, CHAMP, X, false), bgRun(an, 8, CHAMP, X, false), bgRun(an, 1, OTHER, X, false)];
+    t('E2 bg-rom-choice: without ctx.environmentFixed ("THE BATTLE CHOOSES") the ROM\'s own choice stays: a Leader\'s opening and send-out end on record 12, a Champion\'s on 19, another class\'s on the environment (' + X + ')',
+      own[0].end[0] === 12 && own[1].end[0] === 12 && own[2].end[0] === 19 && own[3].end[0] === 19 && own[4].end[0] === X && own.every((r) => r.end[1] >= 90) && own[4].seq === ctrl[0].seq, J(own.map((r) => [r.n, r.end])));
+    const anC = await MA.createMoveAnimator({ rom }), one = await MA.createMoveAnimator({ rom, systemEngines: 1 });
+    const c1 = bgRun(anC, 8, LEADER, X, false), c2 = bgRun(anC, 8, LEADER, X, true), c3 = bgRun(anC, 8, LEADER, X, true);
+    const o1 = bgRun(one, 8, LEADER, X, true), o2 = bgRun(one, 8, LEADER, X, false);
+    t('E3 bg-cache: the battle-state cache keeps a held background apart from the ROM\'s choice (a Leader\'s send-out: the ROM\'s choice, then held twice: 12, ' + X + ', ' + X + ', two misses then a hit), and on ONE engine a held run leaves nothing for the next (held, then not: ' + X + ', 12)',
+      c1.end[0] === 12 && c2.end[0] === X && c3.end[0] === X && c3.seq === c2.seq && anC.system.cacheMisses === 2 && anC.system.cacheHits === 1 && o1.end[0] === X && o2.end[0] === 12, J([c1.end, c2.end, c3.end, anC.system.cacheMisses, anC.system.cacheHits, o1.end, o2.end]));
+    // E4: the page's choice (battle_boot.js battleBackground; before it the page passed env alone: `shown.env !== null ? shown.env : spec.seed % 9`, and online `info.seed % 9`)
+    const bgOf = typeof BOE.battleBackground === 'function' ? BOE.battleBackground : (c, s, on) => ({ env: !on && Number.isInteger(c) ? c : s % 9 });
+    t('E4 bg-page: a CPU battle holds the chosen background (0, ' + X + ', 22); one with none chosen takes the seed\'s pick and leaves the ROM its choice; an online battle takes the seed\'s pick and HOLDS it, whatever this player chose',
+      typeof BOE.battleBackground === 'function' && [0, X, 22].every((e) => J(bgOf(e, 1000)) === J({ env: e, envFixed: true })) && J(bgOf(null, 1000)) === J({ env: 1000 % 9, envFixed: false })
+      && J(bgOf(null, 4242, true)) === J({ env: 4242 % 9, envFixed: true }) && [0, 7, 22].every((e) => e !== 4242 % 9 && J(bgOf(e, 4242, true)) === J({ env: 4242 % 9, envFixed: true })),
+      J([bgOf(X, 1000), bgOf(null, 1000), bgOf(null, 4242, true), bgOf(7, 4242, true)]));          // (a chosen background other than the seed's pick: 4242 % 9 is 3, the same as X)
+    // E5 / E6: the scene the page builds, with the ROM animator: the opening's BG3 every tick it is on screen (its distinct frames, in order), and every system ctx the scene hands over
+    const pack = T.loadPack(rom, { verify: 'header', dexText: false }), text = BT.loadBattleText(rom, manifest);
+    const animOn = () => { const c = { on: true, speed: 1, skip: false }; return { get: () => Object.assign({}, c), set(p) { Object.assign(c, p); return Object.assign({}, c); } }; };
+    const opening = (seed, viewSide, sceneOpts, untilEvent) => {
+      const ctxs = [], handles = []; let cur = null;
+      const wrapped = { available: (k, i) => an.available(k, i),
+        start: (k, i, c) => { const r = an.start(k, i, c); if (k === 'system') { ctxs.push({ id: i, c }); cur = r; handles.push(r); } return r; },
+        prepare: (k, i, c) => {
+          const h = an.prepare(k, i, c); if (k !== 'system') return h;
+          ctxs.push({ id: i, c }); handles.push(h);
+          return { advance: (ms) => h.advance(ms), begin: () => { cur = h.begin(); return cur; }, dispose: () => h.dispose(), get ready() { return h.ready; }, get phase() { return h.phase; }, get error() { return h.error; }, get profile() { return h.profile; }, get cache() { return h.cache; } };
+        } };
+      const tA = MC.randomTeam(pack, seed * 1000 + 1, 6), tB = MC.randomTeam(pack, seed * 1000 + 2, 6);
+      const ctl = MC.createMatchController({ pack, teams: [tA.recs, tB.recs], seed, pick: 0, names: ['A', 'B'], sides: [{ kind: 'cpu', level: 'normal', seed: 11 }, { kind: 'cpu', level: 'normal', seed: 22 }] });
+      const scene = SC.createScene({ ui, pack, text, ctl, viewSide, textSpeed: 'fast', meta: [tA.meta, tB.meta], trainer: viewSide ? 'A' : 'B', playerName: viewSide ? 'B' : 'A', trainerChoices: choices, cpuLevel: 'normal', anim: animOn(), animator: wrapped, animSeed: seed, sysClock: (cpu) => cpu.icount / 1000, ...sceneOpts });
+      ctl.start(); scene.begin(); if (scene.mode === 'steps') scene.tick();
+      const frames = [], seen = new Set(); let state = 0;
+      for (let n = 0; n < 6000 && state < 2; n++) {
+        scene.tick();
+        const c = scene.S.cur; if (scene.mode === 'steps' && c && c.t === 'text') scene.press('a');
+        const v = scene.view(), open = !!(v.fxSys && v.fx && v.fx.id === 'system:1' && cur);
+        if (open) { state = 1; const bg = Uint8Array.from(cur.draw(null, { layers: 0x08 })); const h = fnv32(bg); if (!seen.has(h)) { seen.add(h); frames.push({ h, b: best(bg) }); } }
+        else if (state === 1 && (!untilEvent || ctxs.some((x) => x.id >= 2 && x.id <= 9))) state = 2;
+      }
+      for (const h of handles) { try { h.dispose(); } catch (_e) { /* a finished run */ } }
+      const settled = frames.filter((x) => x.b[1] >= 50).map((x) => x.b[0]);
+      return { foe: scene.trainerInfo().foeTrainer, frames, list: frames.map((x) => x.h).join(','), settled, ctxs: ctxs.map((x) => ({ id: x.id, env: x.c.environment, fixed: x.c.environmentFixed })) };
+    };
+    let cseed = 1; while (clsOf(AS.pickTrainer(choices, 'normal', cseed)) !== 32) cseed++;           // a CPU battle at the default level whose foe is a Leader
+    const held = opening(cseed, 0, bgOf(X, cseed), true), rc = opening(cseed, 0, bgOf(null, cseed), false);
+    t('E5 bg-scene-cpu: a CPU battle (Normal, seed ' + cseed + ', a Leader foe) with BATTLE BACKGROUND ' + X + ': the opening shows record ' + X + ', never 12, and the opening, its pre-roll and the first event are all handed over held; with none chosen the ROM\'s Leader background (12) stays and nothing is held',
+      clsOf(held.foe) === 32 && held.settled.length >= 10 && held.settled.every((e) => e === X) && held.ctxs.some((x) => x.id === 'battle') && held.ctxs.some((x) => x.id >= 2 && x.id <= 9) && held.ctxs.every((x) => x.env === X && x.fixed === true)
+      && rc.settled.length >= 10 && rc.settled.every((e) => e === 12) && rc.ctxs.length >= 2 && rc.ctxs.every((x) => x.fixed === undefined),
+      J({ held: [held.foe, held.settled.length, [...new Set(held.settled)], held.ctxs], none: [[...new Set(rc.settled)], rc.ctxs.map((x) => x.fixed)] }));
+    // E6 (L2): two pages of ONE online battle, built as battle_boot.js mountOnlineScene builds them (the match's seed, its background, foeTrainer = foeTrainerFor(the other player's figure)): page A's
+    // opponent shows a figure of another class, page B's a Leader picture, page B2's a Champion picture. Both players must see the same background: the openings draw the same BG3 frames.
+    const fronts = M.TF.frontChoices(rom), picOf = (pred) => (fronts.find((c) => pred(clsOf(c.trainerId))) || {}).pic;
+    const leaderPic = picOf((c) => c === 32), champPic = picOf((c) => c === 38), otherPic = picOf((c) => c !== 32 && c !== 38);
+    const oseed = 4242, onl = bgOf(null, oseed, true);
+    const pg = (side, fig) => opening(oseed, side, { ...onl, foeTrainer: BOE.foeTrainerFor(rom, fig) }, false);
+    const pA = pg(0, otherPic), pB = pg(1, leaderPic), pB2 = pg(1, champPic);
+    t('E6 bg-online-both: an online battle where one player\'s figure is a Leader picture (' + leaderPic + ') or a Champion picture (' + champPic + '): both players\' openings draw the same BG3 frames, the seed\'s background (' + (oseed % 9) + '), never 12 / 19',
+      clsOf(pB.foe) === 32 && clsOf(pB2.foe) === 38 && clsOf(pA.foe) !== 32 && clsOf(pA.foe) !== 38 && pA.frames.length >= 10 && pA.list === pB.list && pA.list === pB2.list && pA.settled.length >= 10 && pA.settled.every((e) => e === oseed % 9),
+      J({ foes: [pA.foe, pB.foe, pB2.foe], frames: [pA.frames.length, pB.frames.length, pB2.frames.length], same: [pA.list === pB.list, pA.list === pB2.list], settled: [[...new Set(pA.settled)], [...new Set(pB.settled)], [...new Set(pB2.settled)]] }));
+  }
   return f;
 }
 
@@ -248,7 +356,7 @@ const real = await loadStack(JS);
 const realFails = await suite(real);
 for (const x of realFails) ok(false, 'real tree: ' + x);
 pass += realFails.total - realFails.length;          // (each named check that held on the real tree counts as one pass)
-ok(realFails.length === 0 && realFails.total === 30, '1. every check passes on the real tree (' + (realFails.total - realFails.length) + ' of ' + realFails.total + ')');
+ok(realFails.length === 0 && realFails.total === 38, '1. every check passes on the real tree (' + (realFails.total - realFails.length) + ' of ' + realFails.total + ')');
 
 /* ---- D. mutants ---- */
 const MUTANTS = [
@@ -270,10 +378,24 @@ const MUTANTS = [
   ['trainer_figures.js', 'back-labels: a variant is labelled with its index, not its picture and letter', "  return String(picture + 1) + String.fromCharCode(66 + n);", '  return String(index + 1);', 'V4 back-labels'],
   ['battle_sys.js', 'rom-back: only F is written (the byte is 0 or 1, the old rule)', "const fig = backFigure(rom, ctx.gender === 'F' ? 1 : ctx.gender);", "const fig = backFigure(rom, ctx.gender === 'F' || ctx.gender === 1 ? 1 : 0);", 'B1 rom-back'],
   ['battle_sys.js', 'rom-back: an index past the back figures is written as it is', 'mem.write8(SYS.sb2 + 8, fig ? fig.picture : 0);', 'mem.write8(SYS.sb2 + 8, fig ? fig.picture : Number.isInteger(ctx.gender) ? ctx.gender & 255 : 0);', 'B3 rom-back: an index outside'],
-  ['battle_sys.js', 'rom-back: a variant is drawn in its picture\'s own palette (the palette pointer is not re-read)', 'mem.romWords = fig && fig.patch ? new Map([[fig.patch.at, fig.patch.value]]) : null;', 'mem.romWords = null;', 'B1 rom-back'],
-  ['battle_sys.js', 'rom-back: a variant\'s palette stays for the runs after it (never cleared)', 'mem.romWords = fig && fig.patch ? new Map([[fig.patch.at, fig.patch.value]]) : null;', 'if (fig && fig.patch) mem.romWords = new Map([[fig.patch.at, fig.patch.value]]);', 'B6 rom-back-reuse'],
+  ['battle_sys.js', 'rom-back: a variant is drawn in its picture\'s own palette (the palette pointer is not re-read)', 'const words = fig && fig.patch ? [[fig.patch.at, fig.patch.value]] : [];', 'const words = [];', 'B1 rom-back'],
+  ['battle_sys.js', 'rom-back: a variant\'s palette stays for the runs after it (never cleared)', 'mem.romWords = words.length ? new Map(words) : null;', 'if (words.length) mem.romWords = new Map(words);', 'B6 rom-back-reuse'],
   ['battle_sys.js', 'rom-back-cache: a variant shares its picture\'s cached battle state', "\n      + (m.romWords ? JSON.stringify([...m.romWords]) : '');", ';', 'B5 rom-back-cache'],
-  ['anim_ram.js', 'rom-back: the ROM-word overlay is never read', '        if (this.romWords !== null) { const w = this.romWords.get(o); if (w !== undefined) return w; }\n', '', 'B1 rom-back'],
+  ['anim_ram.js', 'rom-back: the ROM-word overlay is never read', '        if (this.romPages[o >>> 12] !== 0) { const w = this._romWords.get(o); if (w !== undefined) return w; }\n', '', 'B1 rom-back'],
+  ['anim_ram.js', 'bg-holds: a 16-bit read (a THUMB instruction fetch) does not see the ROM-word overlay', '        if (this.romPages[o >>> 12] !== 0) { const w = this._romWords.get(o & ~3); if (w !== undefined) return (o & 2) ? w >>> 16 : w & 0xffff; }\n', '', 'E1 bg-holds'],
+  ['anim_ram.js', 'bg-overlay: an 8-bit read does not see the ROM-word overlay', '        if (this.romPages[o >>> 12] !== 0) { const w = this._romWords.get(o & ~3); if (w !== undefined) return (w >>> ((o & 3) << 3)) & 255; }\n', '', 'E7 bg-overlay'],
+  ['anim_ram.js', 'bg-overlay: romWords = null leaves the old words flagged and read (the setter never clears)', '    if (this._romWords !== null) for (const o of this._romWords.keys()) this.romPages[(o & this.romMask) >>> 12] = 0;\n    this._romWords = m instanceof Map && m.size > 0 ? m : null;', '    if (m instanceof Map && m.size > 0) this._romWords = m;', 'E7 bg-overlay'],
+  ['anim_ram.js', 'bg-holds: an overlay word\'s page is never flagged (the overlay is set but never read)', '    if (this._romWords !== null) for (const o of this._romWords.keys()) this.romPages[(o & this.romMask) >>> 12] = 1;\n', '', 'E1 bg-holds'],
+  ['battle_sys.js', 'bg-holds: the held environment is never put in the overlay', '    if (fixedEnv) words.push(...fixedEnv);\n', '', 'E1 bg-holds'],
+  ['battle_sys.js', 'bg-holds: only the Leader\'s answer is replaced (a Champion still draws record 19)', '  return [ENV_BY_CLASS.leader, ENV_BY_CLASS.champion].map((a) => {', '  return [ENV_BY_CLASS.leader].map((a) => {', 'E0 bg-words'],
+  ['battle_sys.js', 'bg-holds: the answer replaced in the wrong half of its word', '    const o = a & 0x01ffffff, w = o & ~3, sh = (o & 2) << 3;', '    const o = a & 0x01ffffff, w = o & ~3, sh = 16 - ((o & 2) << 3);', 'E0 bg-words'],
+  ['battle_sys.js', 'bg-rom-choice: every battle holds its environment (THE BATTLE CHOOSES loses the ROM\'s Leader / Champion backgrounds)', '    const fixedEnv = ctx.environmentFixed === true ? fixedEnvironmentWords(rom, eng.environment) : null;', '    const fixedEnv = fixedEnvironmentWords(rom, eng.environment);', 'E2 bg-rom-choice'],
+  ['scene.js', 'bg-scene: the opening is handed over without environmentFixed', 'envFixed ? { environmentFixed: true } : {}, opts.sysClock', '{}, opts.sysClock', 'E5 bg-scene-cpu'],
+  ['scene.js', 'bg-scene: the opening\'s pre-roll of the first events is handed over without environmentFixed', '        if (envFixed) wctx.environmentFixed = true;\n', '', 'E5 bg-scene-cpu'],
+  ['scene.js', 'bg-scene: the events (hits, faints, send-outs, recalls) are handed over without environmentFixed', '    if (envFixed) ctx.environmentFixed = true;\n', '', 'E5 bg-scene-cpu'],
+  ['battle_boot.js', 'bg-page: a CPU battle\'s chosen background is not held', '  if (!online && Number.isInteger(chosen)) return { env: chosen, envFixed: true };', '  if (!online && Number.isInteger(chosen)) return { env: chosen, envFixed: false };', 'E5 bg-scene-cpu'],
+  ['battle_boot.js', 'bg-page: an online battle\'s background is not held', '  return { env: seed % 9, envFixed: !!online };', '  return { env: seed % 9, envFixed: false };', 'E6 bg-online-both'],
+  ['battle_boot.js', 'bg-page: an online battle takes this player\'s own chosen background (the two screens differ)', '  if (!online && Number.isInteger(chosen)) return', '  if (Number.isInteger(chosen)) return', 'E4 bg-page'],
   ['scene.js', 'name-result: the result screen labels the player YOU whatever the name', "mineLabel: playerName.toUpperCase(), foeLabel: trainer.toUpperCase(), ...(r.recap", "mineLabel: 'YOU', foeLabel: trainer.toUpperCase(), ...(r.recap", 'C2 name-result'],
   ['scene.js', 'name-recap: the recap labels the player YOU whatever the name', "mineLabel: playerName.toUpperCase(), foeLabel: trainer.toUpperCase() });", "mineLabel: 'YOU', foeLabel: trainer.toUpperCase() });", 'C3 name-recap: the recap the scene builds'],
   ['scene.js', 'name-fallback: the scene\'s own default name is gone', "const playerName = opts.playerName || 'You';", "const playerName = opts.playerName || '';", 'C4 name-fallback'],
