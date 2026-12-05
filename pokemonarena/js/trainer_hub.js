@@ -14,7 +14,7 @@
 //   trainer-new    THE NEW TRAINER screens (parent 'trainer'): ONE path, the step is state: WELCOME (the hub's dialog layer: LET'S GO / LATER), NAME, LOOK, FIGURE (front, then back), PORTRAIT,
 //                  PARTNER, the CARD ("Is this right?" YES / CHANGE). Every step opens on a default, so A, A, A ... makes a trainer. B = the step before; B on WELCOME = LATER
 //   trainer-edit   ONE choice again, opened from the card (which one is state: S.edit). A keeps it (an 'update' effect), B cancels. Opened by its address with no choice: steps back to the card.
-//                  A STYLE picker opens on the stored value; A there, before the cursor has moved off it, writes nothing, even a value this look cannot show (STYLE_STEPS, below)
+//                  A STYLE picker opens on the stored value; A on that cell writes nothing, whatever the cursor did before, even a value this look cannot show (STYLE_STEPS, below)
 //
 // THE PUBLIC METHOD THE SHELL CALLS (before it opens 'trainer-new' on a first visit):
 //   welcome({ kind: 'new' | 'back', name, profileId? })   'new': nobody is here yet (a new trainer is CREATED); 'back': a profile from before schema 6 (`profileId`, else the active one: its
@@ -186,7 +186,7 @@ function createTrainerHub(ctx) {
     choices: null, seed: 0, mascot: 25, mascotSet: false, storedLook: null, trainers: null,          // (mascotSet: the ctl said which; until then the welcome shows the hub's own)
     pending: null,            // what welcome() / begin() said, for the next enter('trainer-new')
     wiz: null,                // the new-trainer screens: { kind, mode, profileId, step, draft, cur, ret, auto, asked }
-    edit: null,               // the one-choice editor: { field, profileId, i, draft, cur, away (the STYLE steps whose cursor left the cell it opened on) }
+    edit: null,               // the one-choice editor: { field, profileId, i, draft, cur }
     card: { focus: null },    // the card screen's highlighted part / chip
     sw: null,                 // SWITCH TRAINER's list: { cursor, off }
     style: null,              // the STYLE list (schema 7): { cursor }
@@ -262,7 +262,8 @@ function createTrainerHub(ctx) {
 
   /* -------------------------------------------------------------------------------------------- THE STEPS: one picker each, shared by the new-trainer screens and the editor */
   // A HOST is what a step works for: { draft (the player's choices: written by A), seen() (the draft over the profile's values: what is shown), cur, edit (bool), take() -> effects,
-  // back() -> effects }. The step reads seen(), writes draft and host.cur[step] (its cursor), and calls take / back.
+  // back() -> effects; the editor's also stored(): the profile's own values, where its STYLE pickers open and what A there keeps }. The step reads seen(), writes draft and host.cur[step]
+  // (its cursor), and calls take / back.
   function nameRows(host) {
     const rows = [{ id: 'new', label: 'NEW NAME' }], own = host.seen().name;
     if (own && !PRESET_NAMES.includes(own)) rows.push({ id: 'own', label: own });
@@ -307,21 +308,23 @@ function createTrainerHub(ctx) {
     }
   }
   const curOf = (step, host, pk) => clamp(isInt(host.cur[step]) ? host.cur[step] : defIndex(step, host, pk), 0, Math.max(0, pk.n - 1));
-  // THE STYLE PICKERS KEEP WHAT IS STORED (schema 7): the editor opens on the cell that shows the stored value. While the cursor has not left that cell, A keeps the stored value as it
-  // is: nothing is written, even when the cell cannot show it (a hair colour on a look with no hair, a palette this look cannot take, a background this ROM does not draw: a LOOK
-  // change keeps those on purpose, apOf just stops drawing them) and the message box says so. Only a move to another cell, then A, changes it (coming back to the first cell then takes it).
+  // THE STYLE PICKERS KEEP WHAT IS STORED (schema 7). The editor's cursor opens on the OPENING CELL: the cell that shows the trainer's STORED value (a stored background copy: the record it
+  // draws like; a stored value this look cannot show: the first cell). A on the opening cell keeps the stored value as it is, whenever it is pressed: nothing is written, whatever the
+  // cursor did before (a mouse sliding over other cells on its way, the d-pad or the wheel going away and back). Only A on ANOTHER cell changes it. The opening cell is worked out from the
+  // stored values (host.stored), never from the draft or the cursor's path, so nothing the cursor does, and no draft a refused save left behind, can move it. A value this look cannot show
+  // (a hair colour on a look with no hair, a palette this look cannot take, a background this ROM does not draw: a LOOK change keeps those on purpose, apOf just stops drawing them) is said
+  // in the message box whenever the cursor is on the opening cell, so the player knows A keeps something they cannot see here.
   const STYLE_STEPS = Object.freeze(['paint', 'hair', 'cardBg', 'battleBg']);
-  /** Is a STYLE step's cursor still on the cell it opened on (the editor's host only: host.away is its record of the steps whose cursor left that cell)? */
-  const onOpening = (step, host) => !!host.away && STYLE_STEPS.includes(step) && !host.away[step];
-  /** Put a step's cursor on `i` (every cursor move of the pickers goes through here, so the STYLE steps know when the cursor left the cell it opened on). */
-  function setCur(step, host, pk, i) {
-    if (onOpening(step, host) && i !== curOf(step, host, pk)) host.away[step] = true;
-    host.cur[step] = i;
+  /** The opening cell of an editor's STYLE step (from the stored values: defIndex over host.stored); null for every other step, and for the new-trainer screens. */
+  function openingOf(step, host, pk) {
+    if (!host.edit || typeof host.stored !== 'function' || !STYLE_STEPS.includes(step)) return null;
+    return clamp(defIndex(step, { seen: host.stored }, pk), 0, Math.max(0, pk.n - 1));
   }
-  /** The stored value of a STYLE step that the picker cannot show (r: the editor's values, the stored one while the cursor is on the opening cell). */
-  function hiddenStored(step, r, pk) {
-    const v = r[step];
-    if (!isInt(v)) return false;
+  /** Is the cursor (at `i`) on the opening cell while the stored value is one this picker cannot show? (Then the message box says so.) */
+  function hiddenAt(step, host, pk, i) {
+    if (openingOf(step, host, pk) !== i) return false;
+    const v = opt(host.stored()[step]);
+    if (v === null) return false;
     return step === 'paint' || step === 'hair' ? !pk.items.includes(v) : bgShown(v) === null;
   }
   const ready = (step) => step === 'name' || (S.choices && pickerOf(step, { draft: EMPTY, seen: () => EMPTY, cur: {} }).n > 0) || (step === 'partner' && !!S.choices);
@@ -329,8 +332,8 @@ function createTrainerHub(ctx) {
   /** A takes the highlighted thing of a step. -> effects. */
   function takeAt(step, host, i) {
     const pk = pickerOf(step, host), it = pk.items[i];
-    const keep = onOpening(step, host) && i === curOf(step, host, pk);          // (A on the STYLE cell the editor opened on: the stored value stays, see STYLE_STEPS)
-    setCur(step, host, pk, i);
+    const keep = openingOf(step, host, pk) === i;          // (A on a STYLE step's opening cell: the stored value stays, see STYLE_STEPS)
+    host.cur[step] = i;
     switch (step) {
       case 'name':
         if (!it) return [];
@@ -377,7 +380,8 @@ function createTrainerHub(ctx) {
     if (action === 'a') return takeAt(step, host, cur);
     if (action === 'b') return host.back();
     if (action === 'y' && step === 'partner') return openSearch();
-    setCur(step, host, pk, moveCursor(cur, pk.n, pk.cols, pk.per, action, !!(info && info.repeat)));
+    const to = moveCursor(cur, pk.n, pk.cols, pk.per, action, !!(info && info.repeat));
+    host.cur[step] = to;
     return [];
   }
   /** What a pointer at (x, y) is over on a step: { kind: 'row' | 'cell', index } | { kind: 'chip', id } | null. */
@@ -410,12 +414,12 @@ function createTrainerHub(ctx) {
       const k = Math.abs(ev.steps | 0), dir = (ev.steps | 0) > 0 ? 1 : -1;
       let c = cur;
       for (let i = 0; i < k; i++) c = pk.kind === 'list' ? moveCursor(c, pk.n, 1, pk.per, dir > 0 ? 'down' : 'up', true) : moveCursor(c, pk.n, pk.cols, pk.per, dir > 0 ? 'r' : 'l', true);
-      setCur(step, host, pk, c); return [];
+      host.cur[step] = c; return [];
     }
     const h = ev.x === undefined || ev.x === null ? null : stepHit(step, host, ev.x, ev.y);
     if (!h) return [];
-    if (h.kind === 'chip') { if (ev.kind === 'click') setCur(step, host, pk, moveCursor(cur, pk.n, pk.cols, pk.per, h.id === 'pgup' ? (pk.cols === 1 ? 'left' : 'l') : (pk.cols === 1 ? 'right' : 'r'), true)); return []; }
-    setCur(step, host, pk, h.index);
+    if (h.kind === 'chip') { if (ev.kind === 'click') host.cur[step] = moveCursor(cur, pk.n, pk.cols, pk.per, h.id === 'pgup' ? (pk.cols === 1 ? 'left' : 'l') : (pk.cols === 1 ? 'right' : 'r'), true); return []; }
+    host.cur[step] = h.index;
     return ev.kind === 'click' ? takeAt(step, host, h.index) : [];
   }
   /** The screen of a step: { kind, title, chips, ...what trainer_screen.js draws } and the message box's two lines. */
@@ -443,7 +447,7 @@ function createTrainerHub(ctx) {
       // the trainer's own look, once in each of its palettes / hair colours (each drawn with the other choice as it stands): items { gfx, ap } (ap: look_paint.js { paint, hair } | null)
       const gfx = gfxOfDraft(r), word = hairWordOf(gfx);
       const items = pk.items.slice(first, first + pk.per).map((it, k) => ({ gfx, ap: step === 'paint' ? apOf({ ...r, paint: first + k === 0 ? null : it }) : apOf({ ...r, hair: it === DEFAULT_PICK ? null : it }) }));
-      const hidden = onOpening(step, host) && hiddenStored(step, r, pk);          // (the stored colour is kept by A here, and this look cannot show it: said, not pretended away)
+      const hidden = hiddenAt(step, host, pk, cur);          // (the stored colour is kept by A here, and this look cannot show it: said, not pretended away)
       const msg = step === 'paint' ? [hidden ? WORDS.paintHidden : pk.n > 1 ? WORDS.paint : WORDS.paintOnly, keys] : [hidden ? WORDS.hairHidden : word ? WORDS.hair[word] : WORDS.hairNone, keys];
       return { v: { kind: 'grid', step, title: step === 'hair' && word && word !== 'HAIR' ? word + ' ' + (cur + 1) + '/' + pk.n : title, chips, items, cursor: cur - first, walk: [1, 0, 2, 0][((tick | 0) >> 3) & 3] }, msg };
     }
@@ -455,7 +459,7 @@ function createTrainerHub(ctx) {
       const bg = pk.items[cur] === DEFAULT_PICK ? null : pk.items[cur];
       const card = step === 'cardBg' ? cardView({ ...r, cardBg: bg === null ? DEFAULT_PICK : bg }, '', null) : null;
       const line = bg === null ? (step === 'battleBg' ? WORDS.battleAny : 'DEFAULT') : 'BACKGROUND ' + cur + '/' + (pk.n - 1);
-      const hidden = onOpening(step, host) && hiddenStored(step, r, pk);
+      const hidden = hiddenAt(step, host, pk, cur);
       return { v: { kind: 'scene', step, title, chips, bg, card, line, walk: [1, 0, 2, 0][((tick | 0) >> 3) & 3] }, msg: [hidden ? WORDS.bgHidden : WORDS[step], keys] };
     }
     const what = step === 'portrait' ? 'head' : step;
@@ -620,7 +624,7 @@ function createTrainerHub(ctx) {
     if (CARD_PARTS.includes(id) || STYLE_ROWS.some((r) => r.id === id)) {
       if (!t) return [];
       if (t.readOnly) return refuse(WORDS.readOnly);
-      S.edit = { field: id, profileId: t.id, i: 0, draft: { ...EMPTY }, cur: {}, away: {} };
+      S.edit = { field: id, profileId: t.id, i: 0, draft: { ...EMPTY }, cur: {} };
       return ctx.go('trainer-edit');
     }
     return [];
@@ -664,8 +668,10 @@ function createTrainerHub(ctx) {
   /* -------------------------------------------------------------------------------------------- THE EDITOR (one choice of the active trainer) */
   const editStep = () => FIELDS[S.edit.field][S.edit.i];
   /** The editor's choice as shown: the player's over the trainer's own values. */
-  function editSeen() { const t = trainerList().find((x) => x.id === S.edit.profileId); return over(S.edit.draft, t ? draftOf(t) : { ...EMPTY }); }
-  const editHost = () => ({ draft: S.edit.draft, seen: editSeen, cur: S.edit.cur, away: S.edit.away, edit: true, take: () => editNext(), back: () => editBack() });
+  function editSeen() { return over(S.edit.draft, editStored()); }
+  /** The trainer's own values as the store has them NOW (what the STYLE pickers keep: their opening cell is worked out from these, never from the draft). */
+  function editStored() { const t = trainerList().find((x) => x.id === S.edit.profileId); return t ? draftOf(t) : { ...EMPTY }; }
+  const editHost = () => ({ draft: S.edit.draft, seen: editSeen, stored: editStored, cur: S.edit.cur, edit: true, take: () => editNext(), back: () => editBack() });
   function editNext() {
     const e = S.edit, steps = FIELDS[e.field];
     if (e.i < steps.length - 1) { e.i++; return []; }
