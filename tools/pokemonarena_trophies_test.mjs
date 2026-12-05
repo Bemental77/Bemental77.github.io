@@ -6,10 +6,16 @@
 //                     trophies and keeps the Tower's and TRAINER CARD; the Tower achievements named exist in achievements.js; nothing in the engine imports a trophy module
 //   A  THE ART        trophies_art.js's item table is tables.js LAYOUT.items; every trophy's ROM icon decodes (24x24, not empty, all different); its ROM item name and icon match
 //                     pokemonarena/trophies.golden.json (FNV-1a HASHES ONLY); a record that holds no icon is refused, never guessed; the case draws nothing for an icon it cannot decode
-//   K  THE CASE       the registry; opening it from the card's slot; keys (d-pad, A, B), taps, hovers, the wheel; saving; the words of every outcome; the empty states; the screen reader
+//   K  THE CASE       the registry; opening it from the card's slot; keys (d-pad, A, B), taps, hovers, the wheel; saving; the words of every outcome; the empty states; the screen reader;
+//                     K10: the press that opened the case (a double tap on the card's slot, A A) does not act on it (the arm delay, DIALOG_ARM_TICKS long: one tick short it still holds)
+//                     K11: the same for the card's OTHER parts: a tap on NAME / LOOK / PORTRAIT / FIGURE / PARTNER, a STYLE row or a part of the new-trainer card opens a picker (trainer_hub.js
+//                          tapOpened), and the second tap of a double tap (within TAP_SLOP of the first) takes nothing on it for DIALOG_ARM_TICKS (end to end: the stored look is not
+//                          rewritten); a pointer aimed farther away acts at once
 //   C  THE CARD       the trophy slot: in the focus walk, tapped, its words; the shown trophy on the card
-//   S  SHOWING ONE    end to end against a memory store: the case's A -> trophies_ctl.js -> trainer_store.js -> the stored card.trophy -> the TRAINER CARD; taking it off; nothing else changes
-//   J  JUNK           in card.trophy: trainer_card.js refuses / repairs it, profile.js and the store open such a profile, the card and the case show nothing
+//   S  SHOWING ONE    end to end against a memory store: the case's A -> trophies_ctl.js -> trainer_store.js -> the stored card.trophy -> the TRAINER CARD; taking it off; nothing else changes;
+//                     S4: nothing is written to a trainer that is not the active one (the case re-reads on opening; the ctl refuses 'switched'; the newest read wins)
+//   J  JUNK           in card.trophy: trainer_card.js refuses / repairs it, profile.js and the store open such a profile, the card and the case show nothing;
+//                     J4: 'constructor', '__proto__' ... are not trophies (own lookups only; isEarned / shownTrophy never throw)
 //   U  UNEARNED       a trophy not earned can never be shown: the case refuses it, the ctl refuses it, a stored one is not shown, and a RESET stops showing a record trophy
 //   W  WORDS          every text of the case and of the card's slot fits its room in the ROM font
 //   G  PICTURES       the screens draw without a fault and match trophies.golden.json (hashes only)
@@ -59,6 +65,10 @@ const deps = () => ({ now: () => NOW, randomBytes: (n) => Uint8Array.from({ leng
 
 /* ================================================================================================ the hub, as the game makes it */
 function makeHub() { return HM.createHubModel({ mascot: 25, env: 0, measure: screen.measure, msgPx: screen.msgPx, measureFont: screen.measureFont }); }
+/** Let the open case's arm delay (trophies_hub.js: DIALOG_ARM_TICKS after it opened, an A or a tap does not act) run out; the hub's frame counter is put back, so a picture is the same. */
+function armCase(hub) { const t = hub.view().tick; for (let i = 0; i < HDL.DIALOG_ARM_TICKS; i++) hub.tick(); hub.setTick(t); return hub; }
+/** Open the case (goto) and let its arm delay run out. -> the effects of opening it. */
+function openCase(hub) { const fx = hub.goto('trophies'); armCase(hub); return fx; }
 const CARD = { made: true, look: null, front: 71, back: 0, partner: 157 };
 const hubData = (o = {}) => ({ state: 'ready', activeId: 'p1', profiles: [{ id: 'p1', name: 'CASEY', readOnly: !!o.readOnly, teams: [], record: { battles: 142, resettable: true, pages: [{}] }, tower: null, card: { ...CARD }, avatar: { kind: 'preset', id: 3 } }] });
 const ready = (facts, stored, o = {}) => ({ state: 'ready', profileId: 'p1', name: 'CASEY', readOnly: !!o.readOnly, facts, stored });
@@ -228,7 +238,7 @@ await check('R7 COSMETIC: only the trophy app, the trainer app and the three reg
   const own = fs.readFileSync(path.join(SRC, 'trophies.js'), 'utf8');
   if (/^\s*import\b/m.test(own)) bad.push('trophies.js imports');
   const hubSrc = fs.readFileSync(path.join(SRC, 'trophies_hub.js'), 'utf8'), hubImports = [...hubSrc.matchAll(/from '\.\/([a-z_]+\.js)'/g)].map((m) => m[1]).sort();
-  if (J(hubImports) !== J(['trainer_hub.js', 'trophies.js'])) bad.push('trophies_hub.js imports ' + J(hubImports));
+  if (J(hubImports) !== J(['hub_dialog.js', 'trainer_hub.js', 'trophies.js'])) bad.push('trophies_hub.js imports ' + J(hubImports));          // (hub_dialog.js: DIALOG_ARM_TICKS, the case's arm delay; it imports nothing)
   return bad.length ? J(bad) : true;
 });
 
@@ -332,7 +342,7 @@ await check('K3 keys: the highlight starts on the trophy the card shows (else th
   return bad.length ? J(bad) : true;
 });
 await check('K4 A on an EARNED trophy asks the ctl to show it ({ app, type: "show", profileId, trophy }); input waits while it saves; saved({ ok }) plays the success sound, says so, and the case shows it ON YOUR CARD; A on it again asks to take it off (trophy null); saved() answers once', () => {
-  const bad = [], hub = makeHub(); hub.setData(hubData()); hub.goto('trophies'); const m = hub.apps.trophies;
+  const bad = [], hub = makeHub(); hub.setData(hubData()); openCase(hub); const m = hub.apps.trophies;
   m.setData(ready(SOME_FACTS, null));
   hub.pointer({ kind: 'move', ...centre(IDS.indexOf('hard_1')) });
   const fx = hub.press('a');
@@ -350,20 +360,20 @@ await check('K4 A on an EARNED trophy asks the ctl to show it ({ app, type: "sho
   hub.press('left'); if (J(hub.view().msg) === J(TH.WORDS.off)) bad.push('the words stayed after the next input');
   return bad.length ? J(bad) : true;
 });
-await check('K5 a refused save says why in words for every refusal (readonly / notsaved / conflict / invalid / nostore / unearned / failed, an unknown one as failed) with the failure sound, and the card keeps what it showed', () => {
-  const bad = [], hub = makeHub(); hub.setData(hubData()); hub.goto('trophies'); const m = hub.apps.trophies;
+await check('K5 a refused save says why in words for every refusal (readonly / notsaved / conflict / invalid / nostore / unearned / switched / failed, an unknown one -- \'constructor\' and \'__proto__\' too -- as failed) with the failure sound, and the card keeps what it showed', () => {
+  const bad = [], hub = makeHub(); hub.setData(hubData()); openCase(hub); const m = hub.apps.trophies;
   m.setData(ready(SOME_FACTS, 'tower_gate'));
-  for (const why of ['readonly', 'notsaved', 'conflict', 'invalid', 'nostore', 'unearned', 'failed', 'what', undefined]) {
+  for (const why of ['readonly', 'notsaved', 'conflict', 'invalid', 'nostore', 'unearned', 'switched', 'failed', 'what', undefined, 'constructor', '__proto__']) {
     hub.pointer({ kind: 'move', ...centre(IDS.indexOf('win_1')) });
     hub.press('a'); if (!m.saving()) { bad.push('no save for ' + why); continue; }
     const s = m.saved({ ok: false, why });
-    if (J(s) !== J([{ type: 'sfx', key: 'se_failure' }]) || J(hub.view().msg) !== J(TH.WORDS.failed[TH.WORDS.failed[why] ? why : 'failed']) || m.state().shown !== 'tower_gate' || !hub.view().trophies.bad) bad.push(why + ' ' + J([s, hub.view().msg]));
+    if (J(s) !== J([{ type: 'sfx', key: 'se_failure' }]) || J(hub.view().msg) !== J(TH.WORDS.failed[Object.prototype.hasOwnProperty.call(TH.WORDS.failed, why === undefined ? '' : why) ? why : 'failed']) || m.state().shown !== 'tower_gate' || !hub.view().trophies.bad) bad.push(why + ' ' + J([s, hub.view().msg]));
   }
   if (m.saved(null).length) bad.push('saved with nothing under way');
   return bad.length ? J(bad) : true;
 });
 await check('K6 taps: each of the 24 cells is a target (hit and rects agree with cellRect); a hover moves the highlight and does nothing else; a click acts (show / refuse); the wheel moves a row; outside the grid nothing; B goes back to the card', () => {
-  const bad = [], hub = makeHub(); hub.setData(hubData()); hub.goto('trainer'); hub.goto('trophies'); const m = hub.apps.trophies;
+  const bad = [], hub = makeHub(); hub.setData(hubData()); hub.goto('trainer'); openCase(hub); const m = hub.apps.trophies;
   m.setData(ready(SOME_FACTS, null));
   const rs = hub.rects();
   if (rs.length !== 24) bad.push('rects ' + rs.length);
@@ -398,7 +408,7 @@ await check('K7 the empty states: no trainer ("none") and no storage ("unavailab
   return bad.length ? J(bad) : true;
 });
 await check('K8 a READ-ONLY trainer may look at its trophies; A on an earned one is refused in words, no save is asked for', () => {
-  const hub = makeHub(); hub.setData(hubData({ readOnly: true })); hub.goto('trophies'); const m = hub.apps.trophies;
+  const hub = makeHub(); hub.setData(hubData({ readOnly: true })); openCase(hub); const m = hub.apps.trophies;
   m.setData(ready(SOME_FACTS, null, { readOnly: true }));
   hub.pointer({ kind: 'move', ...centre(IDS.indexOf('win_1')) });
   const keys = hub.view().msg[1];
@@ -411,6 +421,158 @@ await check('K9 the screen reader is told the case in words: how many are earned
   hub.pointer({ kind: 'move', ...centre(IDS.indexOf('tower_floors')) }); const s2 = hub.speak(hub.view());
   hub.pointer({ kind: 'move', ...centre(IDS.indexOf('six_ko')) }); const s3 = hub.speak(hub.view());
   return /Trophy case\./.test(s1) && s1.includes(SOME.length + ' of 24 earned') && /GATEKEEPER, on your card/.test(s1) && /TOWER VETERAN, not earned yet, 37 of 100/.test(s2) && /KO 6 POKEMON/.test(s3) && ![s1, s2, s3].some((s) => /[{}]/.test(s)) ? true : J([s1, s2, s3]);
+});
+
+await check('K10 THE PRESS THAT OPENED THE CASE does not act on it (review finding F15): on a RETURN visit, with the ctl answering between the taps, the second tap of a double tap on the card\'s TROPHY slot (which lies over the case\'s first trophy) and a second A write nothing and play no sound; the highlight follows the tap, the d-pad and B work; after DIALOG_ARM_TICKS the same tap and A act', async () => {
+  const bad = [], S0 = TG.TG.card.trophy, c0 = TH.cellRect(0), P0 = { x: 20, y: 20 };
+  const inR = (r) => P0.x >= r.x && P0.x < r.x + r.w && P0.y >= r.y && P0.y < r.y + r.h;
+  if (!inR(S0) || !inR(c0) || IDS[0] !== 'card_made') return 'the point is not on both the slot and the first trophy ' + J([S0, c0, IDS[0]]);
+  const M = await memStore();
+  try {
+    for (const stored of ['win_1', 'card_made']) {          // (card_made is the first trophy: a second tap would take it OFF)
+      const id = await trainerWith(M, 'ASH', (p) => { someRecord(p); p.card.trophy = stored; });
+      await TST.setActiveTrainer(M.store, id);
+      const hub = cardHub(stored), { env, log } = ctlEnv(M, hub), ctl = TC.createCtl(env);
+      const runFx = async (fx) => { for (const e of fx.filter((x) => x.app === 'trophies')) await ctl.effect(e); return fx; };
+      const tap = async () => { hub.pointer({ kind: 'move', ...P0 }); return runFx(hub.pointer({ kind: 'click', ...P0 })); };
+      const shows = (fx) => fx.filter((e) => e.app === 'trophies' && e.type === 'show');
+      // visit 1: the slot opens the case, the ctl answers, B back to the card
+      await tap(); await ctl.refresh(); armCase(hub);
+      if (hub.path() !== 'trophies' || hub.apps.trophies.state().state !== 'ready' || hub.apps.trophies.state().profileId !== id) { bad.push(stored + ' visit 1 ' + J(hub.apps.trophies.state())); continue; }
+      hub.press('b'); if (hub.path() !== 'trainer') bad.push(stored + ' B ' + hub.path());
+      // the double tap: tap 1 opens (its 'opened' read lands), tap 2 lands on the first trophy
+      const fx1 = await tap(), fx2 = await tap();
+      const st = hub.apps.trophies.state();
+      if (hub.path() !== 'trophies' || !fx1.some((e) => e.type === 'opened') || shows(fx2).length || J(fx2) !== J([{ type: 'sfx', key: null }]) || st.state !== 'ready' || st.saving || st.cursor !== 0 || st.armed) bad.push(stored + ' double tap ' + J([fx1, fx2, st]));
+      if ((await M.raw(id)).card.trophy !== stored || log.saved) bad.push(stored + ' written by the double tap: ' + (await M.raw(id)).card.trophy);
+      // the d-pad and B work meanwhile
+      hub.press('right'); if (hub.apps.trophies.state().cursor !== 1) bad.push(stored + ' d-pad while armed ' + hub.apps.trophies.state().cursor);
+      hub.press('b'); if (hub.path() !== 'trainer') bad.push(stored + ' B while armed ' + hub.path());
+      // the keyboard: A on the slot opens the case, a second A does nothing
+      if (hub.state().apps.trainer.card.focus !== 'trophy') bad.push(stored + ' focus ' + hub.state().apps.trainer.card.focus);
+      const k1 = await runFx(hub.press('a')), k2 = await runFx(hub.press('a'));
+      if (hub.path() !== 'trophies' || !k1.some((e) => e.type === 'opened') || shows(k2).length || J(k2) !== J([{ type: 'sfx', key: null }]) || (await M.raw(id)).card.trophy !== stored) bad.push(stored + ' A A ' + J([k1, k2]));
+      // the arm delay is DIALOG_ARM_TICKS long, not shorter: one tick before it ends the same tap still does nothing (silent, nothing written); one tick later it acts (and the ctl writes it)
+      { const t = hub.view().tick; for (let i = 0; i < HDL.DIALOG_ARM_TICKS - 1; i++) hub.tick(); hub.setTick(t); }
+      const early = await tap();
+      if (hub.apps.trophies.state().armed || shows(early).length || J(early) !== J([{ type: 'sfx', key: null }]) || (await M.raw(id)).card.trophy !== stored) bad.push(stored + ' acted ' + (HDL.DIALOG_ARM_TICKS - 1) + ' ticks after opening ' + J(early));
+      { const t = hub.view().tick; hub.tick(); hub.setTick(t); }
+      if (!hub.apps.trophies.state().armed) bad.push(stored + ' still not armed after ' + HDL.DIALOG_ARM_TICKS + ' ticks');
+      const fx3 = await tap(), want = stored === 'card_made' ? null : 'card_made';
+      if (J(shows(fx3).map((e) => e.trophy)) !== J([want]) || (await M.raw(id)).card.trophy !== want) bad.push(stored + ' armed tap ' + J([fx3, (await M.raw(id)).card.trophy]));
+    }
+  } finally { await M.done(); }
+  return bad.length ? J(bad) : true;
+});
+
+await check('K11 THE TAP THAT OPENS A PICKER FROM A CARD does not let the next one take a choice (review F15, the card\'s other parts): a double tap at every point (4 px apart) of every TRAINER CARD part (NAME, LOOK, PORTRAIT, FIGURE, PARTNER), on each STYLE row, and on each part of the new-trainer card takes nothing on the picker it opened (no update, the step and the draft unchanged, no text entry, no sound, the highlight follows); the keys still work; DIALOG_ARM_TICKS - 1 ticks later a tap there still takes nothing, one tick later it does; a tap within TAP_SLOP of the opening one is held, one a pixel farther (or after the pointer went farther: a mouse slid across) acts at once; the hold ends when the picker is left; end to end through trainer_ctl.js and a memory store a double tap on LOOK writes nothing', async () => {
+  const bad = [], took = {};
+  const tap2 = (hub, x, y) => [...hub.pointer({ kind: 'move', x, y }), ...hub.pointer({ kind: 'click', x, y })];
+  const upd = (fx) => fx.some((e) => e.app === 'trainer' && e.type === 'update');
+  const editOf = (hub) => { const e = hub.state().apps.trainer.edit; return e ? J({ field: e.field, step: e.step, draft: e.draft }) : null; };
+  const wizOf = (hub) => { const w = hub.state().apps.trainer.wiz; return w ? J({ step: w.step, draft: w.draft }) : null; };
+  const pts = (r, d) => { const out = []; for (let y = r.y; y < r.y + r.h; y += d) for (let x = r.x; x < r.x + r.w; x += d) out.push([x, y]); return out; };
+  // the TRAINER CARD's parts -> the editor
+  const parts = cardHub(null).rects().filter((r) => r.kind === 'part' && r.id !== 'trophy');          // (the TROPHY slot opens the case: K10)
+  if (J(parts.map((r) => r.id).sort()) !== J(TG.CARD_PARTS.slice().sort())) bad.push('parts ' + J(parts.map((r) => r.id)));
+  for (const part of parts) {
+    for (const [x, y] of pts(part, 4)) {
+      const hub = cardHub(null), f1 = tap2(hub, x, y);
+      if (hub.path() !== 'trainer-edit') continue;          // (a point a neighbour's rectangle takes)
+      const e1 = editOf(hub), f2 = tap2(hub, x, y);
+      if (J(f2) === J([{ type: 'sfx', key: null }])) took[part.id] = (took[part.id] || 0) + 1;          // (it landed on a cell of the picker: what the second tap used to take)
+      if (upd(f1) || upd(f2) || hub.path() !== 'trainer-edit' || editOf(hub) !== e1 || hub.wantsText() || (f2.length && J(f2) !== J([{ type: 'sfx', key: null }]))) { bad.push(part.id + ' ' + x + ',' + y + ' ' + J([f2, e1, editOf(hub), hub.path()])); break; }
+    }
+  }
+  if (!(took.look > 0 && took.portrait > 0)) bad.push('no second tap landed on a LOOK / PORTRAIT cell: the check would prove nothing ' + J(took));
+  // each STYLE row (the list opened by a tap on STYLE) -> the editor on that field
+  for (let row = 0; row < TRH.STYLE_ROWS.length; row++) {
+    const probe = cardHub(null), chip = probe.rects().find((r) => r.kind === 'chip' && r.id === 'style'); tap2(probe, chip.x + 3, chip.y + 3);
+    const rr = probe.rects().find((r) => r.kind === 'style' && r.index === row);
+    for (const [x, y] of [[rr.x + 2, rr.y + 2], [rr.x + (rr.w >> 1), rr.y + (rr.h >> 1)], [rr.x + rr.w - 3, rr.y + rr.h - 3]]) {
+      const hub = cardHub(null), c = hub.rects().find((r) => r.kind === 'chip' && r.id === 'style'); tap2(hub, c.x + 3, c.y + 3);
+      const f1 = tap2(hub, x, y), e1 = editOf(hub);
+      if (hub.path() !== 'trainer-edit' || !e1) { bad.push('style row ' + row + ' did not open the editor ' + J(f1)); continue; }
+      const f2 = tap2(hub, x, y);
+      if (upd(f2) || hub.path() !== 'trainer-edit' || editOf(hub) !== e1) bad.push('style row ' + row + ' ' + x + ',' + y + ' ' + J([f2, e1, editOf(hub)]));
+    }
+  }
+  // the new-trainer card ("Is this right?"): a part opens its step there
+  const cparts = confirmHub('another', null).rects().filter((r) => r.kind === 'part');
+  if (!cparts.length) bad.push('no parts on the new-trainer card');
+  for (const part of cparts) {
+    for (const [x, y] of pts(part, 6)) {
+      const hub = confirmHub('another', null), d0 = wizOf(hub), f1 = tap2(hub, x, y), w1 = hub.state().apps.trainer.wiz;
+      if (!w1 || w1.step === 'card') continue;
+      const f2 = tap2(hub, x, y);
+      if (upd(f2) || hub.state().apps.trainer.wiz.step !== w1.step || J(hub.state().apps.trainer.wiz.draft) !== J(JSON.parse(d0).draft) || hub.wantsText()) { bad.push('new-trainer card ' + part.id + ' ' + x + ',' + y + ' ' + J([f1, f2, w1.step, hub.state().apps.trainer.wiz])); break; }
+    }
+  }
+  // the keys are not held: tap LOOK open, right, A takes the next look at once
+  { const hub = cardHub(null), lk = parts.find((r) => r.id === 'look'); tap2(hub, lk.x + (lk.w >> 1), lk.y + (lk.h >> 1)); hub.press('right'); const fx = hub.press('a'); if (!upd(fx)) bad.push('keys after a tap-open ' + J(fx)); }
+  // the arm's length: DIALOG_ARM_TICKS - 1 ticks after the tap that opened LOOK a tap on the same spot takes nothing; one tick later it takes the cell there
+  const SLOP = TRH.TAP_SLOP, lk = parts.find((r) => r.id === 'look'), P = [lk.x + (lk.w >> 1), lk.y + (lk.h >> 1)];
+  const held = (hub, fx) => J(fx) === J([{ type: 'sfx', key: null }]) && hub.path() === 'trainer-edit';
+  const acted = (hub, fx) => upd(fx) || hub.path() !== 'trainer-edit';          // (a take writes, or (the cell it opened on) keeps and goes back to the card)
+  const cellAt = (hub, x, y) => hub.rects().find((r) => r.kind === 'cell' && x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h);
+  if (!(Number.isInteger(SLOP) && SLOP >= 8 && SLOP < TG.TG.list.pitch)) bad.push('TAP_SLOP is not a whole number from 8 to under a list row ' + J([SLOP, TG.TG.list.pitch]));
+  {
+    const hub = cardHub(null); tap2(hub, ...P);
+    if (!cellAt(hub, ...P)) bad.push('the LOOK part\'s centre is not over a cell of the LOOK picker ' + J(P));
+    const t = hub.view().tick; for (let i = 0; i < HDL.DIALOG_ARM_TICKS - 1; i++) hub.tick(); hub.setTick(t);
+    const early = tap2(hub, ...P), heldEarly = held(hub, early);
+    hub.tick();
+    const late = tap2(hub, ...P);
+    if (!heldEarly || upd(early) || !acted(hub, late)) bad.push('arm length ' + J([early, late, hub.path()]));
+  }
+  // a tap within TAP_SLOP of the opening one (either way) is held; one a pixel farther, or after the pointer went farther and came back, is aimed and acts at once
+  for (const [what, moves, at, want] of [
+    ['near, +SLOP +SLOP', [], [P[0] + SLOP, P[1] + SLOP], 'held'], ['near, -SLOP +SLOP', [], [P[0] - SLOP, P[1] + SLOP], 'held'],
+    ['a pixel farther, +SLOP+1 across', [], [P[0] + SLOP + 1, P[1]], 'acts'], ['a pixel farther, +SLOP+1 down', [], [P[0], P[1] + SLOP + 1], 'acts'],
+    ['slid far away and back', [[P[0] + 60, P[1]], [P[0] + 30, P[1]]], P, 'acts'],
+  ]) {
+    const hub = cardHub(null); tap2(hub, ...P);
+    if (!cellAt(hub, ...at)) { bad.push('slop ' + what + ': ' + J(at) + ' is not over a cell'); continue; }
+    for (const [x, y] of moves) hub.pointer({ kind: 'move', x, y });
+    const fx = tap2(hub, ...at);
+    if (want === 'held' ? !held(hub, fx) : !acted(hub, fx)) bad.push('slop ' + what + ' (' + want + ') ' + J([at, fx, hub.path()]));
+  }
+  // the mouse slid from LOOK to another look and clicked at once: it takes that look (a click there is aimed, not a double tap's second)
+  {
+    const hub = cardHub(null); tap2(hub, ...P);
+    const cell = hub.rects().find((r) => r.kind === 'cell' && r.index === 5), at = [cell.x + (cell.w >> 1), cell.y + (cell.h >> 1)];
+    for (let x = P[0]; x < at[0]; x += 4) hub.pointer({ kind: 'move', x, y: P[1] });
+    const fx = tap2(hub, ...at), u = fx.find((e) => e.type === 'update');          // (the editor then waits for the ctl's save: the path stays until it is saved)
+    if (!u || u.field !== 'look' || hub.state().apps.trainer.saving !== 'edit') bad.push('slid to look 5 and clicked ' + J([fx, hub.state().apps.trainer.saving]));
+  }
+  // the hold belongs to the picker the tap opened: B back to the card at once, A opens LOOK again by the keys, and a tap on the spot is taken at once
+  {
+    const hub = cardHub(null); tap2(hub, ...P); hub.press('b');
+    const back = hub.path(), focus = hub.state().apps.trainer.card.focus, f1 = hub.press('a'), opened = hub.path(), fx = tap2(hub, ...P);
+    if (back !== 'trainer' || focus !== 'look' || opened !== 'trainer-edit' || !acted(hub, fx)) bad.push('left and opened again by the keys ' + J([back, focus, f1, opened, fx, hub.path()]));
+  }
+  // end to end: the real trainer ctl and a memory store; a double tap on LOOK leaves the stored look and revision as they were
+  {
+    const HD = await mod('hub_data.js'), CL = await mod('center_look.js'), M = await memStore();
+    try {
+      const code = CL.lookCode(CHOICES.looks[3]);
+      const r = await TST.createTrainer(M.store, { name: 'ASH', card: { made: true, look: code } }); if (!r.ok) throw new Error('createTrainer ' + J(r));
+      await TST.setActiveTrainer(M.store, r.id);
+      const before = (await M.store.loadProfile(r.id)).profile;
+      const hub = makeHub(); hub.setData(await HD.readHubData(M.store, pack));
+      const mapStorage = () => { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) }; };
+      const env = { win: {}, doc: {}, hook: {}, model: hub, app: hub.apps.trainer, store: () => M.store, whenStore: async () => M.store, pack, rom, ui, navigate: () => {}, input: null, storage: mapStorage(), session: mapStorage(),
+        async refreshData() { hub.setData(await HD.readHubData(M.store, pack)); }, redraw() {}, run() {}, freshSeed: () => 12345, sound: { sfx: () => {}, music: () => {}, system: () => null } };
+      const ctl = TRC.createCtl(env); await ctl.refresh();
+      hub.goto('trainer');
+      const lk = hub.rects().find((x) => x.kind === 'part' && x.id === 'look'), x = lk.x + 4, y = lk.y + 10;
+      const run = async (fx) => { for (const e of fx.filter((q) => q.app === 'trainer')) await ctl.effect(e); return fx; };
+      const f1 = await run(tap2(hub, x, y)), f2 = await run(tap2(hub, x, y));
+      const after = (await M.store.loadProfile(r.id)).profile;
+      if (!before.card.look || after.card.look !== before.card.look || after.rev !== before.rev || upd(f2)) bad.push('end to end ' + J([f1.map((e) => e.type), f2, before.card.look, after.card.look, before.rev, after.rev]));
+    } finally { await M.done(); }
+  }
+  return bad.length ? J(bad) : true;
 });
 
 /* ================================================================================================ C: the card's slot */
@@ -466,7 +628,7 @@ await check('S1 end to end: the case\'s A on an earned trophy -> trophies_ctl.js
   try {
     const id = await trainerWith(M, 'ASH', someRecord);
     const before = (await M.store.loadProfile(id)).profile;
-    const hub = makeHub(); hub.setData(hubData()); hub.goto('trainer'); const fx0 = hub.goto('trophies');
+    const hub = makeHub(); hub.setData(hubData()); hub.goto('trainer'); const fx0 = openCase(hub);
     const { env, log } = ctlEnv(M, hub), ctl = TC.createCtl(env);
     for (const e of fx0.filter((x) => x.app === 'trophies')) await ctl.effect(e);
     await ctl.refresh();
@@ -487,13 +649,60 @@ await check('S2 taking it off: A on the shown trophy stores card.trophy null, an
   const M = await memStore();
   try {
     const id = await trainerWith(M, 'ASH', (p) => { someRecord(p); p.card.trophy = 'tower_gate'; });
-    const hub = makeHub(); hub.setData(hubData()); hub.goto('trophies');
+    const hub = makeHub(); hub.setData(hubData()); openCase(hub);
     const { env, log } = ctlEnv(M, hub), ctl = TC.createCtl(env); await ctl.refresh();
     const start = curId(hub);
     for (const e of hub.press('a').filter((x) => x.app === 'trophies')) await ctl.effect(e);
     const after = (await M.store.loadProfile(id)).profile, shown = await TRC.activeTrophy(M.store, await TST.listTrainers(M.store));
     return start === 'tower_gate' && after.card.trophy === null && shown.trophy === null && log.saved === 1 && J(hub.view().msg) === J(TH.WORDS.off) ? true : J([start, after.card, shown, log]);
   } finally { await M.done(); }
+});
+await check('S4 NOTHING IS WRITTEN TO A TRAINER THAT IS NOT THE ACTIVE ONE (review finding F16): re-opened after a SWITCH the case holds nothing of the last trainer until the ctl has read the active one (loading, no target, A and a tap do nothing); showTrophy for another trainer says "switched" and writes nothing (taking off too); a stale "show" that reaches the ctl writes nothing, the case is handed the active trainer and says so; a read asked for earlier that answers later is not handed over', async () => {
+  const bad = [], M = await memStore();
+  try {
+    const ash = await trainerWith(M, 'ASH', (p) => { someRecord(p); p.card.trophy = 'win_1'; }), bob = await trainerWith(M, 'BOB', someRecord);
+    await TST.setActiveTrainer(M.store, ash);
+    const hub = makeHub(); hub.setData(hubData()); hub.goto('trainer');
+    const { env, log } = ctlEnv(M, hub), ctl = TC.createCtl(env);
+    const runFx = async (fx) => { for (const e of fx.filter((x) => x.app === 'trophies')) await ctl.effect(e); return fx; };
+    await runFx(openCase(hub)); await ctl.refresh();
+    if (hub.apps.trophies.state().profileId !== ash || hub.apps.trophies.state().shown !== 'win_1') return 'ASH first ' + J(hub.apps.trophies.state());
+    hub.press('b'); await TST.setActiveTrainer(M.store, bob);
+    // (1) the case opened again: nothing of ASH's before the ctl reads (the arm delay over, so only the missing data holds A back)
+    const fxo = openCase(hub), s1 = hub.apps.trophies.state();
+    if (s1.state !== 'loading' || s1.profileId !== null || s1.shown !== null || hub.rects().length || J(hub.view().msg) !== J(TH.WORDS.loading)) bad.push('re-opened before the read ' + J(s1));
+    const a1 = hub.press('a'), c1 = hub.pointer({ kind: 'click', ...centre(IDS.indexOf('win_1')) });
+    if ([...a1, ...c1].some((e) => e.type === 'show')) bad.push('acted before the read ' + J([a1, c1]));
+    await runFx(fxo);
+    if (hub.apps.trophies.state().profileId !== bob || hub.apps.trophies.state().shown !== null) bad.push('after the read ' + J(hub.apps.trophies.state()));
+    // (2) the ctl: a 'show' for ASH (no longer the active trainer) writes nothing, whatever it asks
+    const revA = (await M.raw(ash)).rev, revB = (await M.raw(bob)).rev;
+    for (const t of [null, 'win_1', 'card_made']) { const r = await TC.showTrophy(M.store, ash, t); if (r.ok || r.why !== 'switched') bad.push('showTrophy ASH ' + J(t) + ' ' + J(r)); }
+    if ((await M.raw(ash)).rev !== revA || (await M.raw(ash)).card.trophy !== 'win_1' || (await M.raw(bob)).rev !== revB) bad.push('showTrophy wrote');
+    // (3) a stale 'show' that reaches the ctl anyway (the case handed ASH's data by a read that landed late): nothing written, BOB's case shown, the words say why
+    hub.apps.trophies.setData({ state: 'ready', profileId: ash, name: 'ASH', readOnly: false, facts: TR.trophyFacts((await M.store.loadProfile(ash)).profile), stored: 'win_1' });
+    hub.pointer({ kind: 'move', ...centre(IDS.indexOf('win_1')) });
+    const fxs = hub.press('a');
+    if (!fxs.some((e) => e.type === 'show' && e.profileId === ash && e.trophy === null)) bad.push('no stale show was asked for ' + J(fxs));
+    await runFx(fxs);
+    const after = await M.raw(ash), st = hub.apps.trophies.state();
+    if (after.card.trophy !== 'win_1' || after.rev !== revA || (await M.raw(bob)).rev !== revB || st.profileId !== bob || st.saving || J(hub.view().msg) !== J(TH.WORDS.failed.switched) || !log.run.some((e) => e.key === 'se_failure')) bad.push('stale show ' + J([after.card.trophy, st, hub.view().msg]));
+    // (4) a read asked for EARLIER that answers LATER (it read ASH, a SWITCH and a newer read came between) is dropped
+    await TST.setActiveTrainer(M.store, ash);
+    let holdOnce = false, release = null, hit = null;
+    const gate = new Promise((r) => { release = r; }), reached = new Promise((r) => { hit = r; });
+    const W = Object.create(M.store);
+    W.loadProfile = async (pid) => { const r = await M.store.loadProfile(pid); if (holdOnce) { holdOnce = false; hit(); await gate; } return r; };
+    const ctl2 = TC.createCtl({ ...env, store: () => W }); await ctl2.refresh();
+    if (hub.apps.trophies.state().profileId !== ash) bad.push('ctl2 first read ' + J(hub.apps.trophies.state()));
+    holdOnce = true;
+    const early = ctl2.refresh(); await reached;
+    await TST.setActiveTrainer(M.store, bob); await ctl2.refresh();
+    const mid = hub.apps.trophies.state().profileId;
+    release(); await early;
+    if (mid !== bob || hub.apps.trophies.state().profileId !== bob) bad.push('the earlier read was handed over after the newer one: ' + J([mid, hub.apps.trophies.state().profileId === ash ? 'ASH' : hub.apps.trophies.state().profileId]));
+  } finally { await M.done(); }
+  return bad.length ? J(bad) : true;
 });
 await check('S3 trophies_ctl.js readTrophies: no store -> unavailable; no trainer -> none; two trainers and none active -> none; the active one -> ready with its facts and stored choice', async () => {
   const M = await memStore();
@@ -561,9 +770,47 @@ await check('J3 junk handed to the models shows nothing: the trainer app\'s list
   return bad.length ? J(bad) : true;
 });
 
+await check('J4 OWN ids only (review finding F14): \'constructor\', \'__proto__\', \'tostring\', \'valueof\', \'hasownproperty\' (each has the stored shape) and \'toString\' are not trophies: no TROPHY_BY_ID entry, trophyById null, isEarned false and shownTrophy null WITHOUT THROWING on a profile that earns everything; earnedOn / progressOf of a non-trophy; showTrophy says invalid and writes nothing; the case and the trainer ctl show none', async () => {
+  const bad = [];
+  const rich = { card: { made: true }, stats: { wins: 300, losses: 300, best: 20, byCpu: { hard: { w: 30 }, online: { w: 30 } }, byFormat: { '3v3': { w: 1 }, '6v6': { w: 1 } }, bests: { koStreak: 6, fastestWin: { turns: 2, at: NOW } } }, tower: { floors: 200, achievements: Object.fromEntries(ACH.ACHIEVEMENTS.map((a) => [a.id, NOW])) } };
+  if (TR.earnedTrophies(rich).length !== 24) bad.push('the rich profile earns ' + TR.earnedTrophies(rich).length);
+  const run = (what, fn) => { try { return fn(); } catch (e) { bad.push(what + ' THREW ' + e.message); return 'threw'; } };
+  for (const id of ['constructor', '__proto__', 'tostring', 'valueof', 'hasownproperty', 'toString', 'hasOwnProperty', 'isPrototypeOf']) {
+    if (TR.TROPHY_BY_ID[id] !== undefined) bad.push('TROPHY_BY_ID[' + id + '] is something');
+    if (run('trophyById ' + id, () => TR.trophyById(id)) !== null) bad.push('trophyById ' + id);
+    if (run('isEarned ' + id, () => TR.isEarned(rich, id)) !== false) bad.push('isEarned ' + id);
+    if (run('shownTrophy ' + id, () => TR.shownTrophy({ ...rich, card: { made: true, trophy: id } })) !== null) bad.push('shownTrophy ' + id);
+  }
+  for (const x of [null, undefined, 5, 'win_1', {}, Object, { id: 'win_1', need: 1, have: () => 1 }]) {
+    if (run('earnedOn ' + J(x), () => TR.earnedOn(x, TR.trophyFacts(rich))) !== false) bad.push('earnedOn ' + J(x));
+    const pr = run('progressOf ' + J(x), () => TR.progressOf(x, TR.trophyFacts(rich)));
+    if (J(pr) !== J({ have: 0, need: 1 })) bad.push('progressOf ' + J(x) + ' ' + J(pr));
+  }
+  if (run('trophyById win_1', () => TR.trophyById('win_1')) !== TR.TROPHIES[IDS.indexOf('win_1')] || !TR.isEarned(rich, 'win_1') || TR.shownTrophy({ ...rich, card: { made: true, trophy: 'win_1' } }) !== 'win_1') bad.push('a real trophy is no longer found');
+  // the stored id goes through the store, the ctl, the trainer ctl and the case
+  const M = await memStore();
+  try {
+    for (const id of ['constructor', '__proto__']) {
+      const pid = await trainerWith(M, 'PROTO', (p) => { someRecord(p); p.card.trophy = id; });
+      const rev = (await M.raw(pid)).rev, l = await M.store.loadProfile(pid);
+      if (!l.ok || l.profile.card.trophy !== id) bad.push('the store did not keep ' + id + ' ' + J(l.profile && l.profile.card));
+      const s = await TC.showTrophy(M.store, pid, id);
+      if (s.ok || s.why !== 'invalid' || (await M.raw(pid)).rev !== rev) bad.push('showTrophy ' + id + ' ' + J(s));
+      const r = await TC.readTrophies(M.store), a = await TRC.activeTrophy(M.store, await TST.listTrainers(M.store));
+      if (r.stored !== id || a.trophy !== null) bad.push('read ' + id + ' ' + J([r.stored, a]));
+      const hub = makeHub(); hub.setData(hubData()); openCase(hub); hub.apps.trophies.setData(ready(ALL_FACTS, id));
+      if (hub.apps.trophies.state().shown !== null || hub.apps.trophies.saved({ ok: true, trophy: id }).length) bad.push('case ' + id);
+      hub.pointer({ kind: 'move', ...centre(0) }); hub.press('a');
+      hub.apps.trophies.saved({ ok: true, trophy: id });
+      if (hub.apps.trophies.state().shown !== null || hub.faults().length) bad.push('case after a save answered ' + id + ' ' + J(hub.apps.trophies.state()));
+    }
+  } finally { await M.done(); }
+  return bad.length ? J(bad) : true;
+});
+
 /* ================================================================================================ U: an unearned trophy cannot be shown */
 await check('U1 the case never asks to show a trophy that is not earned: A and a click on each of the 24 with no facts are refused with the failure sound', () => {
-  const bad = [], hub = makeHub(); hub.setData(hubData()); hub.goto('trophies'); const m = hub.apps.trophies;
+  const bad = [], hub = makeHub(); hub.setData(hubData()); openCase(hub); const m = hub.apps.trophies;
   m.setData(ready(NO_FACTS, null));
   for (let i = 0; i < 24; i++) {
     hub.pointer({ kind: 'move', ...centre(i) });
@@ -650,6 +897,7 @@ await check('G1 every screen draws without a fault: the card with a trophy, its 
   hub.press('a'); shoot('case-loading', hub);
   const h2 = makeHub(); h2.setData(hubData()); h2.goto('trophies'); h2.apps.trophies.setData({ state: 'none' }); shoot('case-none', h2);
   hub.apps.trophies.setData(ready(SOME_FACTS, 'tower_gate')); shoot('case-some', hub);
+  armCase(hub);
   hub.pointer({ kind: 'click', ...centre(IDS.indexOf('tower_floors')) }); shoot('case-refused', hub);
   hub.pointer({ kind: 'click', ...centre(IDS.indexOf('online_win')) }); shoot('case-saving', hub);
   hub.apps.trophies.saved({ ok: true, trophy: 'online_win' }); shoot('case-shown', hub);

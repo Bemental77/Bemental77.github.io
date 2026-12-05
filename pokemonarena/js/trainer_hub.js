@@ -11,7 +11,9 @@
 //                  the chip row under it: SWITCH (only with several trainers) / STYLE (with a trainer) / NEW TRAINER / BACK. No trainer: the card says so and offers NEW TRAINER. A read-only trainer: A on a part
 //                  (or STYLE) refuses, in words. STYLE (profile schema 7) opens a list over the card: COLOURS / HAIR / CARD BACKGROUND / BATTLE BACKGROUND, each opening 'trainer-edit' on that field
 //                  (the list is open again when the editor comes back). The card is drawn over its background (card.cardBg) and its look in its colours (card.paint, card.hair)
-//   trainer-new    THE NEW TRAINER screens (parent 'trainer'): ONE path, the step is state: WELCOME (the hub's dialog layer: LET'S GO / LATER), NAME, LOOK, FIGURE (front, then back), PORTRAIT,
+//                  A picker that a TAP opened (on a card part, a STYLE row, a part of the new-trainer card) takes no tap near that one (TAP_SLOP) for DIALOG_ARM_TICKS: the second tap of a double
+//                  tap lands on its cells (tapOpened)
+//   trainer-new   THE NEW TRAINER screens (parent 'trainer'): ONE path, the step is state: WELCOME (the hub's dialog layer: LET'S GO / LATER), NAME, LOOK, FIGURE (front, then back), PORTRAIT,
 //                  PARTNER, the CARD ("Is this right?" YES / CHANGE). Every step opens on a default, so A, A, A ... makes a trainer. B = the step before; B on WELCOME = LATER
 //   trainer-edit   ONE choice again, opened from the card (which one is state: S.edit). A keeps it (an 'update' effect), B cancels. Opened by its address with no choice: steps back to the card
 //
@@ -64,6 +66,9 @@ export const FIELDS = Object.freeze({ name: Object.freeze(['name']), look: Objec
   paint: Object.freeze(['paint']), hair: Object.freeze(['hair']), cardBg: Object.freeze(['cardBg']), battleBg: Object.freeze(['battleBg']) });
 /** The STYLE list on the card (schema 7): each row opens 'trainer-edit' on that field. */
 export const STYLE_ROWS = Object.freeze([['paint', 'COLOURS'], ['hair', 'HAIR'], ['cardBg', 'CARD BACKGROUND'], ['battleBg', 'BATTLE BACKGROUND']].map(([id, label]) => Object.freeze({ id, label })));
+/** How far (logical px of the 240x160 picture, either way) a tap may land from the tap that opened a picker and still be HELD as the second tap of a double tap (tapOpened). A pointer
+ *  that goes farther is aimed at the picker (a mouse slid across it to a cell): the hold ends there. A little under half a LOOK cell (28 px) and a list row (14 px). */
+export const TAP_SLOP = 12;
 /** In a draft, "the default, chosen" for the schema 7 fields (null there means "not chosen here": the stored value shows). Saved as null. */
 export const DEFAULT_PICK = -1;
 /** The ROM-style names offered beside NEW NAME (written by this site, as the games offer a few). */
@@ -189,6 +194,8 @@ function createTrainerHub(ctx) {
     flash: null,              // { lines, bad, seq }: a note in the message box until the next input
     saving: null,             // { what: 'wiz' | 'edit' } while the ctl saves
     input: 0,
+    tapArm: 0,                // ticks left in which a tap takes nothing on the picker a TAP on a card just opened (tapOpened) ...
+    tapAt: null,              // ... near { x, y }, where that tap was (TAP_SLOP)
   };
   const entry = createEntrySlot();
   const PX = ctx.msgPx - 12;
@@ -375,6 +382,7 @@ function createTrainerHub(ctx) {
   /** The page chips of a picker: the strip's two, or (a background picker, whose whole picture is the background) the two beside its label. */
   const pageChips = (pk) => (pk.kind === 'scene' ? [TG.scene.prev, TG.scene.next] : [TG.strip.pgup, TG.strip.pgdn]);
   function stepPointer(step, host, ev) {
+    tapAway(ev);
     if (!ready(step)) return [];
     const pk = pickerOf(step, host), cur = curOf(step, host, pk);
     if (ev.kind === 'wheel') {
@@ -387,7 +395,22 @@ function createTrainerHub(ctx) {
     if (!h) return [];
     if (h.kind === 'chip') { if (ev.kind === 'click') host.cur[step] = moveCursor(cur, pk.n, pk.cols, pk.per, h.id === 'pgup' ? (pk.cols === 1 ? 'left' : 'l') : (pk.cols === 1 ? 'right' : 'r'), true); return []; }
     host.cur[step] = h.index;
+    if (ev.kind === 'click' && S.tapArm > 0) return [{ type: 'sfx', key: null }];          // (the picker a tap on a card just opened: the highlight follows, nothing is taken, no sound; tapOpened)
     return ev.kind === 'click' ? takeAt(step, host, h.index) : [];
+  }
+  // A TAP THAT OPENS A PICKER (review F15): a tap on a part of the TRAINER CARD or on a STYLE row opens the editor, a tap on a part of the new-trainer CARD opens that step, and the
+  // picker's cells lie under the card's parts (LOOK's grid under LOOK, the portraits under PORTRAIT ...): the second tap of a double tap took whatever cell it landed on, and the editor
+  // wrote it (another look, another portrait). So for DIALOG_ARM_TICKS (hub_dialog.js, the arm delay of a question nobody asked for; the TROPHY CASE arms itself the same way,
+  // trophies_hub.js) a tap on such a picker within TAP_SLOP of that first tap takes nothing: the highlight follows it, and the keys and B work as before (the keys are not held: A that
+  // opened the editor and A again is two presses, as it always was). A pointer that goes farther than TAP_SLOP has been aimed (a mouse slid across the picker to a cell): the hold
+  // ends there (tapAway). -> fx, unchanged.
+  function tapOpened(fx, ev) {
+    if ((ctx.path() === 'trainer-edit' && S.edit) || (ctx.path() === 'trainer-new' && S.wiz && isPicker(S.wiz.step))) { S.tapArm = DIALOG_ARM_TICKS; S.tapAt = { x: ev.x, y: ev.y }; }
+    return fx;
+  }
+  /** A pointer event with a place: when it is farther than TAP_SLOP (either way) from the tap that opened the picker, the hold of tapOpened ends. */
+  function tapAway(ev) {
+    if (S.tapArm > 0 && S.tapAt && ev && Number.isFinite(ev.x) && Number.isFinite(ev.y) && (Math.abs(ev.x - S.tapAt.x) > TAP_SLOP || Math.abs(ev.y - S.tapAt.y) > TAP_SLOP)) S.tapArm = 0;
   }
   /** The screen of a step: { kind, title, chips, ...what trainer_screen.js draws } and the message box's two lines. */
   function stepView(step, host, tick) {
@@ -712,12 +735,12 @@ function createTrainerHub(ctx) {
     if (!h) return [];
     if (path === 'trainer') {
       if (h.kind === 'trainer') { S.sw.cursor = h.index; fitSwitch(); return ev.kind === 'click' ? switchTake(h.index) : []; }
-      if (h.kind === 'style') { S.style.cursor = h.index; return ev.kind === 'click' ? stylePress('a') : []; }
+      if (h.kind === 'style') { S.style.cursor = h.index; return ev.kind === 'click' ? tapOpened(stylePress('a'), ev) : []; }
       S.card.focus = h.id;
-      return ev.kind === 'click' ? cardAct(h.id) : [];
+      return ev.kind === 'click' ? tapOpened(cardAct(h.id), ev) : [];
     }
     if (step === 'welcome') { S.wiz.ask = h.index; return ev.kind === 'click' ? (h.index === 0 ? letsGo() : later()) : []; }
-    if (step === 'card') { S.wiz.cardFocus = h.id; return ev.kind === 'click' ? confirmAct(h.id) : []; }
+    if (step === 'card') { S.wiz.cardFocus = h.id; return ev.kind === 'click' ? tapOpened(confirmAct(h.id), ev) : []; }
     return [];
   }
   function rects(path) {
@@ -818,12 +841,13 @@ function createTrainerHub(ctx) {
     },
     leave(path) {
       entry.close();
+      S.tapArm = 0; S.tapAt = null;          // (the arm belongs to the picker a tap opened: whatever screen comes next starts unarmed, tapOpened arms it again)
       if (path === 'trainer-new') { ctx.dialog.close(DIALOG_ID); S.wiz = null; if (S.saving && S.saving.what === 'wiz') S.saving = null; }
       if (path === 'trainer-edit') { S.edit = null; if (S.saving && S.saving.what === 'edit') S.saving = null; }
       if (path === 'trainer') S.sw = null;
     },
     press, hit: (path, x, y) => hit(path, x, y) || null, pointer, rects,
-    tick() { return []; },
+    tick() { if (S.tapArm > 0) S.tapArm--; return []; },          // (the hub ticks the app only while one of its screens is open: the arm counts while the picker is seen)
     view, speak,
     /** A data refresh (another tab, another app wrote a trainer): a ctl that has handed the store's list (so it is loaded) is asked to read it again. Before that, nothing (the ctl stays unloaded). */
     onData() { return S.trainers ? [{ app: ID, type: 'data' }] : []; },

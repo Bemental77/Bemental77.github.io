@@ -23,7 +23,9 @@
 // null always means "not chosen": every reader falls back to the default it had before (the first avatar, the ROM's default back picture, the day's mascot, the look's own colours,
 // the party-menu teal behind the card, the battle's own pick of background, no trophy ...). WHICH values exist is the ROM's business, never this file's: here only the SHAPE is checked,
 // as profile.js checks `avatar`. A value the ROM does not have is drawn as null would be. Unknown keys inside `card` are kept by profile.js in `card._unknown` (the bag convention of
-// every other block), so a newer build's card survives a round trip through this one.
+// every other block), so a newer build's card survives a round trip through this one. The other way round: a key of CARD_KEYS_LATE that an OLDER build filed there (it did not know
+// it) is taken back out by profile.js when the card as stored holds no value of its own for it, so the choice is not stranded in the bag; and it is taken back with the player's LAST
+// choice of it (the newest revision in the store's history that held it), not the bag's, which is the FIRST one that build filed (profile.js lateCardValue).
 //
 // Pure ES module (browser + Node): no DOM, no ROM, no clock, no storage, no randomness.
 
@@ -33,6 +35,9 @@ export const CARD_KEYS = Object.freeze(['made', 'look', 'front', 'back', 'partne
 export const CARD_OPTIONAL_KEYS = Object.freeze(['trophy']);
 /** The keys a schema 6 card has (`trophy` optional: it came without a schema bump); profile.js MIGRATIONS[6] adds the others, null. */
 export const CARD_KEYS_V6 = Object.freeze(['made', 'look', 'front', 'back', 'partner', 'trophy']);
+/** The keys the card's FIRST build did not know (it had made, look, front, back, partner): `trophy` (no schema bump, so a schema 6 build from before it reads a card holding it and
+ *  files it under card._unknown as any unknown key) and the schema 7 keys. profile.js normalizeProfile takes such a key back out of card._unknown when the card has no value of its own for it. */
+export const CARD_KEYS_LATE = Object.freeze(['trophy', 'paint', 'hair', 'cardBg', 'battleBg']);
 /** A look code (center_look.js LOOK_RE, repeated here so this file imports nothing). */
 export const CARD_LOOK_RE = /^w[0-9a-z]{6}$/;
 /** A trophy id (trophies.js TROPHY_ID_RE, repeated here so this file imports nothing). */

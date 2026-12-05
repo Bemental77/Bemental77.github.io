@@ -31,7 +31,7 @@
 // lets IndexedDB auto-commit the transaction underneath you. Compute first, then write.
 
 import {
-  SCHEMA_VERSION, checkProfile, openProfileDocument, createProfile, buildExport, defaultDeps, newId, planImport, recordMatch, resetRecord,
+  SCHEMA_VERSION, checkProfile, openProfileDocument, createProfile, buildExport, defaultDeps, newId, planImport, recordMatch, resetRecord, cardNeedsHistory,
 } from './profile.js';
 
 export const DB_NAME = 'pokemonarena';
@@ -64,6 +64,9 @@ const hasOwn = Object.prototype.hasOwnProperty;
 const describe = (e) => (e && (e.name ? e.name + ': ' : '') + (e.message || '')) || String(e);
 export const historyKey = (id, rev) => `${id}:${String(rev).padStart(10, '0')}`;
 const historyRange = (id) => ({ gte: `${id}:`, lt: `${id};` }); // ';' is ':' + 1
+/** The stored documents of profile `id`'s history ring when opening `raw` needs them (profile.js cardNeedsHistory: a card key an older build filed in card._unknown is taken back with the player's
+ *  LAST value of it, which only the ring still holds), else null. Inside a transaction that covers 'profileHistory'. */
+const ringFor = async (tx, id, raw) => (cardNeedsHistory(raw) ? (await tx.list('profileHistory', historyRange(id))).map((h) => h.doc) : null);
 
 // ---------------------------------------------------------------------------------------------
 // memory adapter
@@ -464,9 +467,9 @@ export class ArenaStore {
    */
   async loadProfile(id) {
     for (let attempt = 0; attempt < 4; attempt++) {
-      const raw = await this._tx(['profiles'], 'readonly', (tx) => tx.get('profiles', id));
+      const { raw, history } = await this._tx(['profiles', 'profileHistory'], 'readonly', async (tx) => { const r = await tx.get('profiles', id); return { raw: r, history: r === undefined ? null : await ringFor(tx, id, r) }; });
       if (raw === undefined) return { ok: false, code: 'store.not-found', message: `no profile ${id}`, problems: [] };
-      const opened = openProfileDocument(raw, { deps: this.deps });
+      const opened = openProfileDocument(raw, { deps: this.deps, history });
       if (!opened.ok) {
         const qid = newId('q', this.deps);
         try { await this._tx(['quarantine'], 'readwrite', (tx) => tx.put('quarantine', { qid, at: this.deps.now(), profileId: id, kind: 'document', index: -1, raw, problems: opened.problems })); } catch (_e) { /* best effort */ }
@@ -620,7 +623,7 @@ export class ArenaStore {
     const saved = await this._tx(['profiles', 'profileHistory', 'meta'], 'readwrite', async (tx) => {
       const raw = await tx.get('profiles', id);
       if (raw === undefined) throw new NotFoundError(`no profile ${id}`, { id });
-      const opened = openProfileDocument(raw, { deps: this.deps });
+      const opened = openProfileDocument(raw, { deps: this.deps, history: await ringFor(tx, id, raw) });
       if (!opened.ok) throw new ValidationError(`profile ${id} cannot be read: ${opened.message}`, opened.problems || []);
       if (opened.readOnly) throw new ReadOnlyError(`profile ${id} was saved by a newer build and is read-only here`, { id });
       const next = resetRecord(opened.profile);

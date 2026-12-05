@@ -64,7 +64,11 @@ add('achiever', 'ACHIEVER', 'Earn 25 TOWER achievements.', 880, 'tower', 25, (f)
 
 /** Every trophy, in the order the TROPHY CASE shows them (eight to a row). */
 export const TROPHIES = Object.freeze(T);
-export const TROPHY_BY_ID = Object.freeze(Object.fromEntries(T.map((t) => [t.id, t])));
+/** id -> trophy. It has NO prototype: 'constructor', '__proto__', 'toString' ... (each has the shape of a stored id) are not trophies, and a lookup of one is undefined. */
+export const TROPHY_BY_ID = Object.freeze(Object.assign(Object.create(null), Object.fromEntries(T.map((t) => [t.id, t]))));
+const hasOwn = Object.prototype.hasOwnProperty;
+/** The trophy of this id, or null: an OWN entry of the catalogue only (whatever `id` is: a string that names no trophy, a non-string). Never throws. */
+export const trophyById = (id) => (typeof id === 'string' && hasOwn.call(TROPHY_BY_ID, id) ? TROPHY_BY_ID[id] : null);
 /** The Tower achievements (achievements.js ids) the trophies above read by name. */
 export const TROPHY_ACHIEVEMENTS = Object.freeze(['gatekeeper', 'warden', 'tower-master', 'hat-trick']);
 
@@ -102,20 +106,22 @@ export function cleanFacts(f) {
   return out;
 }
 
-/** How far a trophy is: { have, need } (have is capped at need). */
-export function progressOf(trophy, facts) { const h = nat(trophy.have(cleanFacts(facts))); return { have: Math.min(h, trophy.need), need: trophy.need }; }
-/** Is this trophy earned on these facts? */
-export const earnedOn = (trophy, facts) => nat(trophy.have(cleanFacts(facts))) >= trophy.need;
+/** A trophy of THIS catalogue (the object itself, not a look-alike: only its rules are trusted). */
+const isTrophy = (trophy) => !!trophy && typeof trophy.id === 'string' && trophyById(trophy.id) === trophy;
+/** How far a trophy is: { have, need } (have is capped at need). Anything that is not a trophy of this list: { have: 0, need: 1 } (never throws). */
+export function progressOf(trophy, facts) { if (!isTrophy(trophy)) return { have: 0, need: 1 }; const h = nat(trophy.have(cleanFacts(facts))); return { have: Math.min(h, trophy.need), need: trophy.need }; }
+/** Is this trophy earned on these facts? (anything that is not a trophy of this list: no; never throws) */
+export const earnedOn = (trophy, facts) => isTrophy(trophy) && nat(trophy.have(cleanFacts(facts))) >= trophy.need;
 /** The ids of every trophy earned on these facts, in catalogue order. */
 export function earnedFrom(facts) { const f = cleanFacts(facts); return T.filter((t) => nat(t.have(f)) >= t.need).map((t) => t.id); }
 /** The ids of every trophy this profile has earned. */
 export const earnedTrophies = (profile) => earnedFrom(trophyFacts(profile));
-/** Has this profile earned this trophy? (an unknown id: no) */
-export const isEarned = (profile, id) => !!TROPHY_BY_ID[id] && earnedOn(TROPHY_BY_ID[id], trophyFacts(profile));
+/** Has this profile earned this trophy? (an id that names no trophy of this list -- 'constructor', '__proto__', a newer build's, junk -- : no; never throws) */
+export const isEarned = (profile, id) => { const t = trophyById(id); return !!t && earnedOn(t, trophyFacts(profile)); };
 /** The stored choice of a card (`card.trophy`) when it has the shape of a trophy id, else null. Says nothing about whether it is earned. */
 export const storedTrophy = (card) => (isObj(card) && typeof card.trophy === 'string' && TROPHY_ID_RE.test(card.trophy) ? card.trophy : null);
-/** The trophy a profile's card SHOWS: its stored choice when that is a trophy of this list and the profile has earned it; else null. */
+/** The trophy a profile's card SHOWS: its stored choice when that is a trophy of this list and the profile has earned it; else null (never throws). */
 export function shownTrophy(profile) {
   const id = storedTrophy(isObj(profile) ? profile.card : null);
-  return id && TROPHY_BY_ID[id] && isEarned(profile, id) ? id : null;
+  return id && trophyById(id) && isEarned(profile, id) ? id : null;
 }
