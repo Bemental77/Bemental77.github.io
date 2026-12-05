@@ -11,10 +11,10 @@
 //                  the chip row under it: SWITCH (only with several trainers) / STYLE (with a trainer) / NEW TRAINER / BACK. No trainer: the card says so and offers NEW TRAINER. A read-only trainer: A on a part
 //                  (or STYLE) refuses, in words. STYLE (profile schema 7) opens a list over the card: COLOURS / HAIR / CARD BACKGROUND / BATTLE BACKGROUND, each opening 'trainer-edit' on that field
 //                  (the list is open again when the editor comes back). The card is drawn over its background (card.cardBg) and its look in its colours (card.paint, card.hair)
-//   trainer-new    THE NEW TRAINER screens (parent 'trainer'): ONE path, the step is state: WELCOME (the hub's dialog layer: LET'S GO / LATER), NAME, LOOK, FIGURE (front, then back), PORTRAIT,
+//                  A picker that a TAP opened (on a card part, a STYLE row, a part of the new-trainer card) takes no tap for DIALOG_ARM_TICKS: the second tap of a double tap lands on its cells (tapOpened)
+//   trainer-new   THE NEW TRAINER screens (parent 'trainer'): ONE path, the step is state: WELCOME (the hub's dialog layer: LET'S GO / LATER), NAME, LOOK, FIGURE (front, then back), PORTRAIT,
 //                  PARTNER, the CARD ("Is this right?" YES / CHANGE). Every step opens on a default, so A, A, A ... makes a trainer. B = the step before; B on WELCOME = LATER
 //   trainer-edit   ONE choice again, opened from the card (which one is state: S.edit). A keeps it (an 'update' effect), B cancels. Opened by its address with no choice: steps back to the card
-//                  A picker that a TAP opened (on a card part, a STYLE row, a part of the new-trainer card) takes no tap for DIALOG_ARM_TICKS: the second tap of a double tap lands on its cells (tapOpened)
 //
 // THE PUBLIC METHOD THE SHELL CALLS (before it opens 'trainer-new' on a first visit):
 //   welcome({ kind: 'new' | 'back', name, profileId? })   'new': nobody is here yet (a new trainer is CREATED); 'back': a profile from before schema 6 (`profileId`, else the active one: its
