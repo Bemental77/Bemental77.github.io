@@ -2231,7 +2231,16 @@ async function browserCases(origin, cdp, only) {
     const no = { hash: await a.eval('location.hash'), trail: await a.eval(`${H}.trail()`), n: await spy.eval('window.__room.length + window.__board.length'), seen: await a.eval('localStorage.getItem("arena.open.seen")'), d: await dlg(a), st: await st(a) };
     ok(no.hash === '#center' && no.trail.join() === 'center' && no.st.phase === 'in' && no.st.online === false && no.n === 0 && no.seen === null && !no.d, 'CB1c NO walks in OFFLINE (the tutorial area, 2026-12-05): nothing was published, nothing is remembered', J(no));
     await shot(a, 'cb1_offline');
-    await a.eval(`${H}.goto("main")`); await sleep(300);                                       // (leaving and coming back asks again: Node K1)
+    // the NO is REMEMBERED (the start choice, review findings F6 / F7): coming back walks in offline and asks nothing (Node K14)
+    await a.eval(`${H}.goto("main")`); await sleep(300);
+    await a.eval(`${H}.goto("center")`);
+    await a.waitFor(`${H}.apps.state().center.phase === "in"`, { timeoutMs: 15000 }).catch(() => {});
+    await sleep(500);
+    const kept = { d: await dlg(a), st: await st(a), n: await spy.eval('window.__room.length + window.__board.length'), choice: await a.eval('localStorage.getItem("arena.center.start")') };
+    ok(!kept.d && kept.st.phase === 'in' && kept.st.online === false && kept.n === 0 && kept.choice === 'offline', 'CB1c2 the NO is remembered: coming back walks in OFFLINE without asking again, and nothing is published', J(kept));
+    // a player whose choice is not stored (another browser, cleared storage) is asked as the first time
+    await a.eval(`${H}.goto("main")`); await sleep(300);
+    await a.eval('localStorage.removeItem("arena.center.start"); true');
     await a.eval(`${H}.goto("center")`);
     await a.waitFor(`!!${H}.view().dialog && ${H}.view().dialog.id === "presence:disclosure"`, { timeoutMs: 15000 }).catch(() => {});
     await lastPage(a); await press(a, 'up'); await press(a, 'a');
@@ -2491,8 +2500,18 @@ async function browserCases(origin, cdp, only) {
     await a.waitFor(`${H}.apps.state().center.phase === "in"`, { timeoutMs: 15000 }).catch(() => {});
     await sleep(500);
     const no = { hash: await a.eval('location.hash'), n: await said(), told: await a.eval('localStorage.getItem("arena.center.seen")'), on: await a.eval(`${H}.presence.isOn()`), d: await dlg(a), online: (await st(a)).online };
-    ok(no.hash === '#center' && no.online === false && no.n === 0 && no.told === null && no.on === false && !no.d, 'CB13d NO (the B key) walks in OFFLINE (2026-12-05): nothing was published, nothing is remembered', J(no));
-    await a.eval(`${H}.goto("main")`); await sleep(300);                                       // (leaving and coming back asks again: Node K7)
+    no.choice = await a.eval('localStorage.getItem("arena.center.start")');
+    ok(no.hash === '#center' && no.online === false && no.n === 0 && no.told === null && no.on === false && !no.d && no.choice === 'offline', 'CB13d NO (the B key) walks in OFFLINE (2026-12-05): nothing was published; only the start choice OFFLINE is remembered (review F6 / F7)', J(no));
+    // the remembered NO: coming back walks in offline and asks nothing (Node K14)
+    await a.eval(`${H}.goto("main")`); await sleep(300);
+    await a.eval(`${H}.goto("center")`);
+    await a.waitFor(`${H}.apps.state().center.phase === "in"`, { timeoutMs: 15000 }).catch(() => {});
+    await sleep(500);
+    const kept13 = { d: await dlg(a), online: (await st(a)).online, n: await said() };
+    ok(!kept13.d && kept13.online === false && kept13.n === 0, 'CB13d2 ... and coming back walks in OFFLINE without asking again', J(kept13));
+    // with the choice not stored (another browser, cleared storage) the Center asks again
+    await a.eval(`${H}.goto("main")`); await sleep(300);
+    await a.eval('localStorage.removeItem("arena.center.start"); true');
     await a.eval(`${H}.goto("center")`);
     await a.waitFor(`!!${H}.view().dialog && ${H}.view().dialog.id === "center:enter" && ${H}.view().dialog.armed`, { timeoutMs: 15000 }).catch(() => {});
     await lastPage(a); await press(a, 'up');
