@@ -172,6 +172,22 @@ function checkModel(M) {
   t('welcome: a bare address starts in the TRAINER CENTER (opened at main, standing on center): that is the first visit\'s page too, and it is greeted', M.welcomePlan(none, { ...W0, openedAt: 'main', path: 'center' }) !== null && M.welcomePlan(none, { ...W0, openedAt: 'main', path: 'main' }) !== null);
   t('welcome: a read-only active profile (a newer build saved it) is not greeted (nothing could be saved to it)', M.welcomePlan({ ...old, profiles: [{ ...old.profiles[0], readOnly: true }] }, W0) === null);
   t('welcome: the ACTIVE profile decides, not the first one', (M.welcomePlan({ ...made, activeId: 'p2', profiles: [made.profiles[0], { id: 'p2', name: 'BLUE', teams: [] }] }, W0) || {}).name === 'BLUE' && M.welcomePlan({ ...old, activeId: 'p2', profiles: [old.profiles[0], { id: 'p2', name: 'BLUE', teams: [], card: card() }] }, W0) === null);
+  // WHERE THE PAGE OPENS (startPlan; review findings F5, F6, F9 of 2026-12-05): START is a fresh load of the bare address, and nothing else is. (Each call is guarded, so a build without
+  // the rule fails these checks BY NAME instead of on a TypeError.)
+  const SP = (o) => { try { return M.startPlan({ path: 'main', bare: true, state: null, back: null, fromArena: false, off: null, center: true, ...(o || {}) }); } catch (err) { return { threw: String(err && err.message) }; } };
+  const RM = (...a) => { try { return M.returnMark(...a); } catch (err) { return 'threw'; } };
+  const IA = (...a) => { try { return M.inArena(...a); } catch (err) { return 'threw'; } };
+  const HSt = (s) => { try { return M.isHubState(s); } catch (err) { return 'threw'; } };
+  const SPo = (o) => ({ path: o.path, openedAt: o.openedAt, start: o.start });
+  t('start: a fresh load of the bare address is START: the Trainer Center, which the first-visit opening reads as the main menu', J(SP()) === J({ path: 'center', openedAt: 'main', start: true }), J(SP()));
+  t('start: a RELOAD of the main menu (the entry the page marked) stays on the main menu, so its history keeps working (F5)', J(SP({ state: { arenaHub: 'main', trail: [] } })) === J({ path: 'main', openedAt: 'main', start: false }), J(SP({ state: { arenaHub: 'main', trail: [] } })));
+  t('start: a reload of the START\'s own entry (#center, marked start) is still read as the start: the first-visit opening is offered again (F9); a #center the page did not mark as one is an invite link', J(SP({ path: 'center', bare: false, state: { arenaHub: 'center', trail: ['center'], start: true } })) === J({ path: 'center', openedAt: 'main', start: false }) && J(SP({ path: 'center', bare: false, state: { arenaHub: 'center', trail: ['center'] } })) === J({ path: 'center', openedAt: 'center', start: false }) && J(SP({ path: 'center', bare: false })) === J({ path: 'center', openedAt: 'center', start: false }) && SP({ path: 'quick', bare: false, state: { arenaHub: 'quick', trail: ['quick'], start: true } }).openedAt === 'quick', J(SP({ path: 'center', bare: false, state: { arenaHub: 'center', trail: ['center'], start: true } })));
+  t('start: BACK TO HUB from a page the hub left from the main menu (arena.back = main, sent by a page of the Arena) opens the main menu (F6)', J(SP({ back: 'main', fromArena: true })) === J({ path: 'main', openedAt: 'main', start: false }), J(SP({ back: 'main', fromArena: true })));
+  t('start: a left-over arena.back = main does not turn a typed or linked bare address into the main menu (the sender is not the Arena), and a Trainer Center path in it is no return to the main menu', J(SPo(SP({ back: 'main', fromArena: false }))) === J({ path: 'center', openedAt: 'main', start: true }) && SP({ back: 'center', fromArena: true }).path === 'center' && SP({ back: 'main', fromArena: 'yes' }).path === 'center', J([SP({ back: 'main' }), SP({ back: 'center', fromArena: true })]));
+  t('start: the test rigs\' switch keeps the main menu; a build without the Center opens the main menu; an address that names a screen opens it', J(SP({ off: 'off' })) === J({ path: 'main', openedAt: 'main', start: false }) && J(SP({ center: false })) === J({ path: 'main', openedAt: 'main', start: false }) && J(SP({ path: 'quick', bare: false })) === J({ path: 'quick', openedAt: 'quick', start: false }) && SP({ bare: false }).path === 'main', J([SP({ off: 'off' }), SP({ center: false })]));
+  t('start: a state somebody else wrote (no arenaHub) is no reload', SP({ state: { foo: 1 } }).start === true && SP({ state: 'x' }).start === true && HSt({ arenaHub: 'main', trail: [] }) === true && HSt(null) === false && HSt({ arenaHub: 3 }) === false, J(SP({ state: { foo: 1 } })));
+  t('return: leaving for another page of the Arena leaves arena.back = main (unless the Center wrote its own path first); the hub itself and other pages of the site are left alone', M.RETURN_KEY === 'arena.back' && RM('/pokemonarena/battle.html', '/pokemonarena/', null) === 'main' && RM('/pokemonarena/editor.html', '/pokemonarena/index.html', null) === 'main' && RM('/pokemonarena/battle.html', '/pokemonarena/', 'center') === null && RM('/pokemonarena/', '/pokemonarena/', null) === null && RM('/pokemonarena/index.html', '/pokemonarena/', null) === null && RM('/', '/pokemonarena/', null) === null && RM('/n64/', '/pokemonarena/', null) === null && IA('/pokemonarena/battle.html', '/pokemonarena/') === true && IA('/gba.html', '/pokemonarena/') === false && IA(null, '/pokemonarena/') === false, J([M.RETURN_KEY, RM('/pokemonarena/battle.html', '/pokemonarena/', null)]));
+  t('return: a page left from the main menu or a screen of it (QUICK BATTLE, the Tower) is given main; one left from the Trainer Center or a screen opened in it (its PC\'s Team Builder, a guide\'s QUICK BATTLE) is not: it comes back to the Center, as before', RM('/pokemonarena/battle.html', '/pokemonarena/', null, []) === 'main' && RM('/pokemonarena/battle.html', '/pokemonarena/', null, ['quick']) === 'main' && RM('/pokemonarena/battle.html', '/pokemonarena/', null, ['tower', 'tower-offer']) === 'main' && RM('/pokemonarena/battle.html', '/pokemonarena/', null, ['center']) === null && RM('/pokemonarena/battle.html', '/pokemonarena/', null, ['center', 'builder']) === null && RM('/pokemonarena/battle.html', '/pokemonarena/', null, ['center', 'quick']) === null, J([RM('/pokemonarena/battle.html', '/pokemonarena/', null, ['center', 'builder']), RM('/pokemonarena/battle.html', '/pokemonarena/', null, ['quick'])]));
   t('main: every app path is a hub path the address may name, and an unknown one is not', ['online', 'center', 'builder'].every((p) => M.PATHS.includes(p)) && !M.PATHS.includes('builder-nowhere'), J(M.PATHS));
   m = mk(); toRow(m, 'import'); e = m.press('a'); t('main: IMPORT SAVE navigates to the team builder save-import screen', e.length === 1 && e[0].type === 'navigate' && e[0].url === '/pokemonarena/editor.html#/import' && M.IMPORT_URL === e[0].url, J(e));
   m = mk(); toRow(m, 'controls'); e = m.press('a'); t('main: CONTROLS asks the page to open the Controls panel', e.length === 1 && e[0].type === 'controls', J(e));
@@ -302,6 +318,14 @@ const MUTANTS = [
   { name: 'welcome: a read-only profile is greeted', find: 'if (!p || p.readOnly || cardOf(p).made) return null;', replace: 'if (!p || cardOf(p).made) return null;', expect: 'a read-only active profile' },
   { name: 'active() hands out the model\'s own object', find: 'return p ? JSON.parse(JSON.stringify({ id: p.id, name: p.name, readOnly: p.readOnly, card: p.card, avatar: p.avatar })) : null;', replace: 'return p ? p : null;', expect: 'active(): the ACTIVE trainer' },
   { name: 'IMPORT SAVE row is dropped from the main menu', find: "  { id: 'import', label: 'IMPORT SAVE',", replace: "  { id: 'importX', label: 'IMPORT SAVE',", expect: 'IMPORT SAVE navigates to the team builder save-import screen' },
+  // WHERE THE PAGE OPENS (startPlan / returnMark; review findings F5, F6, F9)
+  { name: 'start: a marked history.state does not win over the bare-address rule', find: "  if (isHubState(o.state)) return { path, openedAt: path === 'center' && o.state.start === true ? 'main' : path, start: false };\n", replace: '', expect: 'start: a RELOAD of the main menu' },
+  { name: 'start: the START mark of the #center entry is ignored', find: "openedAt: path === 'center' && o.state.start === true ? 'main' : path, start: false };", replace: 'openedAt: path, start: false };', expect: 'start: a reload of the START' },
+  { name: 'start: arena.back = main is not read', find: "  if (o.back === 'main' && o.fromArena === true) return { path: 'main', openedAt: 'main', start: false };\n", replace: '', expect: 'start: BACK TO HUB' },
+  { name: 'start: a left-over arena.back counts whoever sent the page', find: "if (o.back === 'main' && o.fromArena === true)", replace: "if (o.back === 'main')", expect: 'start: a left-over arena.back' },
+  { name: 'return: the hub leaves nothing in arena.back', find: "return rest && rest !== 'index.html' ? 'main' : null;", replace: 'return null;', expect: 'return: leaving for another page of the Arena' },
+  { name: 'return: the Center\'s own path is overwritten', find: "  if (kept || !inArena(to, hub) || (Array.isArray(trail) && trail.includes('center'))) return null;", replace: "  if (!inArena(to, hub) || (Array.isArray(trail) && trail.includes('center'))) return null;", expect: 'return: leaving for another page of the Arena' },
+  { name: 'return: a page left from the Center is sent back to the main menu', find: " || (Array.isArray(trail) && trail.includes('center'))) return null;", replace: ') return null;', expect: 'return: a page left from the main menu or a screen of it' },
 ];
 {
   const real = checkModel(HM);
@@ -310,6 +334,47 @@ const MUTANTS = [
   for (const mu of MUTANTS) {
     let r; try { const M = await loadModel(mu); r = checkModel(M); } catch (e) { r = ['threw: ' + e.message]; }
     ok(r.length > 0 && r.some((x) => x.includes(mu.expect)), 'M. mutant "' + mu.name + '" trips the named check "' + mu.expect + '"', r.length ? r.slice(0, 3).join(' || ') : 'NOT CAUGHT');
+  }
+}
+
+/* ================================================================================================ B. where the page opens, as boot.js wires it */
+// (boot.js is page code: the rule is hub_model.js startPlan / returnMark, proved above. What is proved here, in its source, is that start() hands the rule the right facts and opens what it
+// says, that every entry the page stands on is marked, and that every navigation of the hub leaves the way back. Review findings F5, F6, F9 of 2026-12-05.)
+const BOOT_SRC = fs.readFileSync(path.join(root, 'pokemonarena', 'js', 'boot.js'), 'utf8');
+function checkBootStart(src) {
+  const f = []; const t = (name, cond) => { if (!cond) f.push(name); };
+  const sh = src.slice(src.indexOf('function seedHistory'), src.indexOf('/* ---- the hub\'s APPS'));
+  t('boot: start() hands startPlan the entry\'s history.state, arena.back (read once, then removed), the sender and the rigs\' switch, and opens what it says',
+    /let state0 = null; try \{ state0 = history\.state; \}/.test(src) && /const back0 = read\(session, RETURN_KEY\);/.test(src) && /session\.removeItem\(RETURN_KEY\)/.test(src)
+    && /startPlan\(\{ path: pathFromHash\(location\.hash\), bare: [^\n]*?, state: state0, back: back0, fromArena, off: read\(storage, WELCOME_KEY\), center: model\.paths\.includes\('center'\) \}\)/.test(src)
+    && /const openAt = sp\.path;/.test(src) && /openedAt = sp\.openedAt;/.test(src) && /seedHistory\(openAt, sp\.start\);/.test(src) && /const openFx = model\.arrive\(openAt, hist\);/.test(src));
+  t('boot: the sender counts only when it is a page of the Arena on this origin (document.referrer)', /r\.origin === location\.origin && inArena\(r\.pathname, location\.pathname\)/.test(src));
+  const mark = sh.indexOf('if (!plan.write && !isHubState(state)) { try { history.replaceState(stateFor(plan.trail), \'\', location.pathname + location.search + location.hash); }');
+  t('boot: seedHistory marks the entry it boots on when nothing marks it (a reload of the main menu is then told from a START)', mark > 0 && mark < sh.indexOf('if (!plan.write) { hist = plan.trail.slice(); return; }'));
+  t('boot: the START\'s own entry is marked { start: true }', /function seedHistory\(path, start\)/.test(sh) && /history\.pushState\(\{ \.\.\.stateFor\(plan\.trail\.slice\(0, i \+ 1\)\), \.\.\.\(start && i === plan\.trail\.length - 1 \? \{ start: true \} : \{\}\) \}/.test(sh));
+  t('boot: every navigation of the hub leaves arena.back = main for another page of the Arena (returnMark), unless something is stored for this leave already',
+    /const navigate = \(url\) => \{ hook\.navigated = url; markReturn\(url\);/.test(src) && /const m = returnMark\(u\.pathname, location\.pathname, session\.getItem\(RETURN_KEY\), model \? model\.trail\(\) : \[\]\);\s*if \(m\) session\.setItem\(RETURN_KEY, m\);/.test(src) && /if \(u\.origin !== location\.origin \|\| !session\) return;/.test(src));
+  return f;
+}
+const BOOT_MUTANTS = [
+  { name: 'the page does not hand startPlan its history.state', find: 'state: state0, back: back0,', replace: 'state: null, back: back0,', expect: 'boot: start() hands startPlan' },
+  { name: 'arena.back is not read', find: 'const back0 = read(session, RETURN_KEY);', replace: 'const back0 = null;', expect: 'boot: start() hands startPlan' },
+  { name: 'the page opens the address\'s screen whatever startPlan says', find: 'const openAt = sp.path;', replace: 'const openAt = pathFromHash(location.hash);', expect: 'boot: start() hands startPlan' },
+  { name: 'any sender counts', find: 'r.origin === location.origin && inArena(r.pathname, location.pathname)', replace: 'true', expect: 'boot: the sender counts' },
+  { name: 'the entry the page boots on is left unmarked', find: "    if (!plan.write && !isHubState(state)) { try { history.replaceState(stateFor(plan.trail), '', location.pathname + location.search + location.hash); } catch (_e) { /* a sandboxed frame */ } }\n", replace: '', expect: 'boot: seedHistory marks' },
+  { name: 'the START\'s entry carries no start mark', find: ', ...(start && i === plan.trail.length - 1 ? { start: true } : {}) }', replace: ' }', expect: 'boot: the START' },
+  { name: 'a navigation leaves no way back', find: 'hook.navigated = url; markReturn(url);', replace: 'hook.navigated = url;', expect: 'boot: every navigation' },
+  { name: 'the way back is written without the trail (a page left from the Center comes back to the main menu)', find: 'session.getItem(RETURN_KEY), model ? model.trail() : []);', replace: 'session.getItem(RETURN_KEY));', expect: 'boot: every navigation' },
+];
+{
+  const real = checkBootStart(BOOT_SRC);
+  ok(real.length === 0, 'B. boot.js wires where the page opens (startPlan, the marked entries, the way back)', real.join('; '));
+  let hp = null; try { hp = await mod('hub_presence.js'); } catch (_e) { hp = null; }
+  ok(!!hp && HM.RETURN_KEY === hp.BACK_KEY, 'B. the hub reads and writes the very key hub_presence.js and the battle page use for the way back (INAPP.md "Contract 6")', J([HM.RETURN_KEY, hp && hp.BACK_KEY]));
+  for (const mu of BOOT_MUTANTS) {
+    const n = BOOT_SRC.split(mu.find).length - 1;
+    const r = n === 1 ? checkBootStart(BOOT_SRC.replace(mu.find, () => mu.replace)) : ['the text to replace occurs ' + n + ' times (must be 1)'];
+    ok(r.some((x) => x.includes(mu.expect)), 'B. mutant "' + mu.name + '" trips the named check "' + mu.expect + '"', r.length ? r.join(' || ') : 'NOT CAUGHT');
   }
 }
 

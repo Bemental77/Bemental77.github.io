@@ -102,9 +102,52 @@ export function entryTrail(state, path, apps = APPS) {
  * trail = the entries the page stands on when it is done: the ones a fresh arrival is given (write: true), or the ones the entry it came back to already recorded (entryTrail).
  */
 export function historySeedPlan(path, state, apps = APPS) {
-  const marked = !!state && typeof state === 'object' && typeof state.arenaHub === 'string';
+  const marked = isHubState(state);
   const trail = marked ? entryTrail(state, path, apps) : arrivalTrail(path, apps);
   return { trail, write: trail.length > 0 && !marked };
+}
+/** Is this history.state one the hub page wrote ({ arenaHub: path, trail })? Such an entry is a screen the player was ON (a reload, a step back from another page), never a fresh start. */
+export function isHubState(state) { return !!state && typeof state === 'object' && typeof state.arenaHub === 'string'; }
+
+/** sessionStorage: the hub screen a page of the Arena comes back to (INAPP.md "Contract 6"; hub_presence.js BACK_KEY holds Trainer Center paths). The hub writes 'main' here when it leaves for
+ *  another page of the Arena from anywhere else (returnMark), and reads it once when it loads (startPlan). */
+export const RETURN_KEY = 'arena.back';
+/**
+ * WHERE THE HUB PAGE OPENS (boot.js start()). The owner (2026-12-05): "the game should be loaded into the trainer center to start", and START is a fresh load of the bare address. Nothing else is
+ * a start, so nothing else is sent to the Center:
+ *   - an entry the page wrote itself (history.state marked: a reload, the browser's Back onto the hub) opens the screen ITS ADDRESS names: the bare one is the main menu (a reload of the main
+ *     menu stays on the main menu, and its history keeps working);
+ *   - an address that names a screen opens that screen (an invite link such as #center included);
+ *   - the bare address coming back from a page of the Arena the hub left from the main menu (arena.back = 'main' AND the page that sent it is the Arena's) opens the main menu: BACK TO HUB
+ *     from a battle, the Team Builder or a Tower fight started there comes back there;
+ *   - the test rigs' switch (localStorage arena.welcome = 'off') keeps the main menu;
+ *   - anything else bare is START: the Trainer Center (when the build has it).
+ * o: { path: the address's screen (boot.js pathFromHash), bare: the address names no screen at all, state: history.state, back: sessionStorage arena.back as stored, fromArena: the page that
+ *      sent this one is a page of the Arena (document.referrer, same origin, inArena), off: localStorage arena.welcome, center: the hub has the Trainer Center }
+ * -> { path: the screen to open, openedAt: the screen the first-visit opening reads as the address (hub_model.js welcomePlan: 'main' for a START, which stands on the Center), start: a START }
+ * A START's own entry (#center) is marked { start: true } by the page, so a reload of it is still read as the start it was (the NEW TRAINER screens are offered again if they were not finished).
+ * (Why the sender is looked at: arena.back lives as long as the tab. One left behind by a page that went on elsewhere must not turn a later typed or linked bare address into the main menu.)
+ */
+export function startPlan(o = {}) {
+  const path = typeof o.path === 'string' ? o.path : 'main';
+  if (isHubState(o.state)) return { path, openedAt: path === 'center' && o.state.start === true ? 'main' : path, start: false };
+  if (!o.bare || path !== 'main' || !o.center) return { path, openedAt: path, start: false };
+  if (o.back === 'main' && o.fromArena === true) return { path: 'main', openedAt: 'main', start: false };
+  if (o.off === 'off') return { path: 'main', openedAt: 'main', start: false };
+  return { path: 'center', openedAt: 'main', start: true };
+}
+const arenaDir = (hub) => (typeof hub === 'string' ? hub.slice(0, hub.lastIndexOf('/') + 1) : '');
+/** Is the pathname `p` a page of the Arena: in the folder of the hub, whose own pathname is `hub`? */
+export function inArena(p, hub) { const dir = arenaDir(hub); return !!dir && typeof p === 'string' && p.startsWith(dir); }
+/**
+ * What the hub leaves in arena.back as it navigates to `to` (the pathname it goes to; the hub's own is `hub`; `trail` = the model's trail): 'main' when that is ANOTHER page of the Arena (a
+ * battle, the Team Builder, a Tower fight) and nothing is stored for this leave yet (the Trainer Center's leave writes its own path first: hub_presence.js), else null (nothing to write).
+ * A page left from the Trainer Center or from a screen opened in it (its PC's Team Builder, a guide's QUICK BATTLE) is not given 'main': it comes back the way it did before, to the Center.
+ */
+export function returnMark(to, hub, kept, trail) {
+  if (kept || !inArena(to, hub) || (Array.isArray(trail) && trail.includes('center'))) return null;
+  const rest = to.slice(arenaDir(hub).length);
+  return rest && rest !== 'index.html' ? 'main' : null;
 }
 /**
  * How the page gets its browser history from the entry it stands on (whose trail is `have`) to the one the model is on (`want` = hub.trail()). -> { back, write }

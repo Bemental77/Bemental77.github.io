@@ -35,7 +35,7 @@
 //   the line; a real keyboard types into it, Enter sends, Escape closes; A (or a tap on the line) opens the in-picture keyboard; L / R change the channel; up / down scroll. "/o" or "/1"
 //   sends to ONLINE, "/r" or "/s" to the ROOM. The lines fade out after CHAT_FADE frames without a new one. chat_net.js carries them.
 // EFFECTS for the ctl: { app: 'center', type: 'moved' } (I stepped or turned: tell the room) | 'look' { code } | 'emote' { e } | 'ask' { id, name } | 'join' { id, room } | 'cancel-ask' |
-//   'sound' { what: 'bump' | 'door' | 'pc' } | 'chat' { chan: 'room' | 'online', text } | 'go-online' | 'boot' (the first data refresh: the ctl starts with the page, for the ONLINE chat). A press in the room names its own sound ({ type: 'sfx', key: null }: a step is silent; the menu opens with the ROM's window sound).
+//   'sound' { what: 'bump' | 'door' | 'pc' } | 'chat' { chan: 'room' | 'online', text } | 'go-online' | 'go-offline' | 'boot' (the first data refresh: the ctl starts with the page, for the ONLINE chat). A press in the room names its own sound ({ type: 'sfx', key: null }: a step is silent; the menu opens with the ROM's window sound).
 
 import { createMenu } from './hub_menu.js';
 import { wrapDialog, DIALOG_ARM_TICKS } from './hub_dialog.js';
@@ -100,7 +100,7 @@ export const WORDS = Object.freeze({
   enterAsk: 'Walk in?',
   nurse: 'Welcome to the TRAINER CENTER! Everyone here is open to battles. Walk up to a trainer and press A. ENTER or SELECT opens the chat.',
   nurseOff: 'You are offline: nobody can see you here, and the chat is closed. Go online to battle and chat with everyone?',
-  goOnline: 'GO ONLINE', stayOff: 'STAY OFFLINE', notNow: 'NOT NOW',
+  goOnline: 'GO ONLINE', stayOff: 'STAY OFFLINE', notNow: 'NOT NOW', goOffline: 'GO OFFLINE',
   // THE GUIDES (the map's own people; center_room.js GUIDE_TOPICS): what each explains, a page a thought, and the place it offers to take the player to
   guide: Object.freeze({
     team: Object.freeze({ says: Object.freeze(['Teams are built at the PC up there: Pokemon, moves, items, natures, EVs and IVs.', 'Then battle with them from BATTLE WITH MY TEAM in the main menu.']), go: 'OPEN THE PC' }),
@@ -113,6 +113,7 @@ export const WORDS = Object.freeze({
   chatKeys: 'ENTER or SELECT: chat. A: talk. B: menu.',
   chatOffline: 'You are offline. Talk to the nurse to go online and chat.',
   chatOnline: 'You are online: everyone here can read the chat.',
+  chatAuto: 'You walked in ONLINE, as you chose before. The nurse can take you offline.',
   chatFast: 'Slow down: wait a moment before the next line.',
   chatNoRoom: 'The ROOM channel is for the people walking in here: go online first.',
   chatPrompt: Object.freeze({ room: 'ROOM:', online: 'ONLINE:' }),
@@ -359,7 +360,7 @@ export function createCenterHub(ctx) {
     if (kind === 'nurse') {
       ctx.dialog.close(DLG.nurse);
       if (!S.online) ctx.dialog.open({ id: DLG.nurse, pages: pagesOf(WORDS.nurseOff), choice: { options: [WORDS.goOnline, WORDS.stayOff], cursor: 0 } });
-      else ctx.dialog.open({ id: DLG.nurse, pages: [...pagesOf(WORDS.nurse), ...pagesOf(WORDS.nurseAsk)], choice: { options: ['PLAY ONLINE', 'STAY HERE'], cursor: 1 } });
+      else ctx.dialog.open({ id: DLG.nurse, pages: [...pagesOf(WORDS.nurse), ...pagesOf(WORDS.nurseAsk)], choice: { options: ['PLAY ONLINE', WORDS.goOffline, 'STAY HERE'], cursor: 2 } });
       return [];
     }
     if (kind === 'pc') { S.keep = true; return [SILENT, eff('sound', { what: 'pc' }), ...ctx.go('builder')]; }
@@ -642,7 +643,7 @@ export function createCenterHub(ctx) {
         return [eff('ask', { id: t.id, name: t.name })];
       }
       if (id === DLG.asking) { if (!S.asking) return []; S.asking = null; note(WORDS.cancelled); return [eff('cancel-ask')]; }
-      if (id === DLG.nurse) { if (value !== 0) return []; return S.online ? ctx.go('online') : [eff('go-online')]; }
+      if (id === DLG.nurse) { if (S.online && value === 1) return [eff('go-offline')]; if (value !== 0) return []; return S.online ? ctx.go('online') : [eff('go-online')]; }          // (GO OFFLINE: the ctl takes the room down and remembers it)
       if (id === DLG.guide) { const g = S.guide; S.guide = null; return value === 0 && g ? guideGo(g.topic) : []; }
       // the Center's own question: the answer is the ctl's (YES switches Open to battles on and walks in ONLINE; anything else walks in OFFLINE: this is the tutorial area)
       if (id === DLG.enter) { S.entering = false; S.enterHeld = false; return []; }

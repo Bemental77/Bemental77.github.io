@@ -24,7 +24,8 @@
 //   K  the ctl on two and three pages: nothing published before YES, seeing each other, a step, a look, an emote, a hub player at a spot, a challenge declined and one accepted,
 //      the switch going off elsewhere, the switch put back, the sounds (K1-K6); K7 THE CENTER'S OWN QUESTION (a player who once answered the hub's disclosure is still asked before
 //      anything is switched on); K8 a challenge that arrives over a notice, a sign, the nurse, a question, the waiting line; two players who ask each other; K9 CANCEL and leaving
-//      withdraw a challenge; K10 the public transport, on a double of the MQTT library (the room's own topic; not even a connection before YES)
+//      withdraw a challenge; K10 the public transport, on a double of the MQTT library (the room's own topic; not even a connection before YES); K14 THE START CHOICE (the answer at the
+//      door is remembered: NO walks in offline unasked, YES online with a line in the chat; the nurse's GO ONLINE / GO OFFLINE; one GO ONLINE at a time; mutants NF*)
 // BROWSER (real Chrome through tools/headless_cdp.mjs: headless, a throwaway profile, muted; the tabs share one profile, which is what lets ?net=local pair them; everything is read and
 // driven through window.__arenaHub, real keys, real taps and a scripted controller): CB0-CB14, listed where they are.
 import fs from 'node:fs';
@@ -309,10 +310,10 @@ async function runNode(jsDir, log, parts = { pure: true, ctl: true, block: null 
       const d = w.dlg();
       ok(d && d.id === 'center:nurse' && /TRAINER CENTER/.test(d.lines.join(' ')), 'M6c A across the counter: the nurse welcomes the player', J(d));
       const all = w.allText(), q = w.dlg();
-      ok(/open to battles/.test(all) && /PLAY ONLINE/.test(all) && q.choice && q.choice.options.join() === 'PLAY ONLINE,STAY HERE' && q.choice.cursor === 1, 'M6d ... says how to battle someone who is not in the room, and asks, with STAY HERE highlighted', J([all, q.choice]));
+      ok(/open to battles/.test(all) && /PLAY ONLINE/.test(all) && q.choice && q.choice.options.join() === 'PLAY ONLINE,GO OFFLINE,STAY HERE' && q.choice.cursor === 2, 'M6d ... says how to battle someone who is not in the room, and asks, with STAY HERE highlighted (GO OFFLINE between: an online player can go offline here)', J([all, q.choice]));
       w.press('b');
       ok(w.dlg() === null && w.hub.path() === 'center', 'M6e B stays', w.hub.path());
-      w.press('a'); w.allText(); w.press('up'); w.press('a');
+      w.press('a'); w.allText(); w.press('up'); w.press('up'); w.press('a');
       ok(w.hub.path() === 'online' && w.st().phase === 'closed', 'M6f PLAY ONLINE opens the PLAY ONLINE menu', w.hub.path());
       // the PC
       const p = mk();
@@ -1101,18 +1102,22 @@ async function runCtl(jsDir, ok, guard, M) {
     a.press('a');
     await settle(() => a.st().phase === 'in');
     await sleep(200);
-    ok(a.hub.path() === 'center' && a.st().phase === 'in' && a.st().online === false && a.hook.center.state().inside === false && spy.length === 0 && !a.svc.isOn() && a.win.localStorage.getItem('arena.open.seen') === null && a.win.localStorage.getItem('arena.open') === null && !a.dlg(),
-      'K1d NO walks in OFFLINE (the tutorial area), without a word; nothing was published and nothing is remembered', J([a.hub.path(), a.st().phase, spy.length, a.dlg()]));
+    ok(a.hub.path() === 'center' && a.st().phase === 'in' && a.st().online === false && a.hook.center.state().inside === false && spy.length === 0 && !a.svc.isOn() && a.win.localStorage.getItem('arena.open.seen') === null && a.win.localStorage.getItem('arena.open') === null && !a.dlg() && a.win.localStorage.getItem(CC.CENTER_START_KEY) === 'offline',
+      'K1d NO walks in OFFLINE (the tutorial area), without a word; nothing was published, the disclosure marks nothing (it is asked again the first time the player goes online), and the NO is remembered as the start choice', J([a.hub.path(), a.st().phase, spy.length, a.dlg(), a.win.localStorage.store]));
+    // (2026-12-05: that NO is the player's START CHOICE, so the next visit walks in offline without asking (K14); the nurse's GO ONLINE asks the disclosure, and YES puts them online)
     a.go('main'); await sleep(100);
     a.go('center');
-    await settle(() => a.dlg() && a.dlg().id === 'presence:disclosure');
+    await settle(() => a.st().phase === 'in'); await sleep(100);
+    a.click(room.nurse.x * 16 + 8, room.nurse.y * 16 + 8); a.tick(400);
+    await settle(() => a.dlg() && a.dlg().id === 'center:nurse', 6000); a.read(); a.last(); a.press('a');
+    await settle(() => a.dlg() && a.dlg().id === 'presence:disclosure'); a.read();
     for (let i = 0; i < 20 && a.dlg() && a.dlg().more; i++) a.press('a');
     a.press('up'); a.press('a');
     const went = await inRoom(a);
     await settle(() => spy.some((s) => s.ch === N.CENTER_CHANNEL && s.m.k === 'here') && spy.some((s) => s.ch !== N.CENTER_CHANNEL && s.m.k === 'open'));
     const here = spy.find((s) => s.ch === N.CENTER_CHANNEL && s.m.k === 'here'), open = spy.find((s) => s.ch !== N.CENTER_CHANNEL && s.m.k === 'open');
     ok(went && a.svc.isOn() && here && here.m.name === 'Alice' && here.m.av === lk(6) && here.m.v === 2 && open && a.win.localStorage.getItem('arena.open') === null,
-      'K1e YES walks in: Open to battles is on FOR THIS PAGE ONLY (the stored switch is untouched), the room hears who walked in and the board lists them', J([went, here && here.m, a.win.localStorage.store]));
+      'K1e YES (to the disclosure, asked again by the nurse\'s GO ONLINE) puts them online in the room: Open to battles is on FOR THIS PAGE ONLY (the stored switch is untouched), the room hears who walked in and the board lists them', J([went, here && here.m, a.win.localStorage.store]));
     ok(a.sound.includes('music:pokecenter') && a.hub.faults().length === 0, 'K1f the hub is told the screen is the Pokemon Center (for its music); nothing threw', J([a.sound, a.hub.faults()]));
     const heres = spy.filter((s) => s.ch === N.CENTER_CHANNEL && s.m.k === 'here'), want = ['av', 'b', 'd', 'k', 'name', 's', 't', 'v', 'x', 'y'];
     const extra = heres.map((s) => Object.keys(s.m).filter((k) => !want.includes(k) && k !== 'rec')).flat();
@@ -1358,15 +1363,19 @@ async function runCtl(jsDir, ok, guard, M) {
       'K7c it says what walking in lists: the name, the record, THE LOOK and WHERE YOU STAND, on public servers, and how it ends; NO is highlighted', words.slice(0, 400));
     a.press('a');                                               // A on the highlighted NO
     await settle(() => a.st().phase === 'in'); await sleep(200);
-    ok(a.hub.path() === 'center' && a.st().phase === 'in' && a.st().online === false && spy.length === 0 && !a.svc.isOn() && a.win.localStorage.getItem(CC.CENTER_SEEN_KEY) === null && a.win.localStorage.getItem('arena.open') === null && !a.dlg(),
-      'K7d NO walks in OFFLINE, without a word: nothing was published, nothing is remembered', J([a.hub.path(), spy.length, a.win.localStorage.store]));
+    ok(a.hub.path() === 'center' && a.st().phase === 'in' && a.st().online === false && spy.length === 0 && !a.svc.isOn() && a.win.localStorage.getItem(CC.CENTER_SEEN_KEY) === null && a.win.localStorage.getItem('arena.open') === null && !a.dlg() && a.win.localStorage.getItem(CC.CENTER_START_KEY) === 'offline',
+      'K7d NO walks in OFFLINE, without a word: nothing was published, the Center is not marked as told, and the NO is remembered as the start choice', J([a.hub.path(), spy.length, a.win.localStorage.store]));
+    // (2026-12-05: the NO is the player's START CHOICE, so the next visit walks in offline without asking (K14); the nurse's GO ONLINE puts the Center's question again)
     a.go('main'); await sleep(100);
     a.go('center');
+    await settle(() => a.st().phase === 'in'); await sleep(100);
+    a.click(room.nurse.x * 16 + 8, room.nurse.y * 16 + 8); a.tick(400);
+    await settle(() => a.dlg() && a.dlg().id === 'center:nurse', 6000); a.read(); a.last(); a.press('a');
     await settle(() => a.dlg() && a.dlg().id === 'center:enter'); a.read(); a.last(); a.press('up'); a.press('a');
     const went = await inRoom(a);
     await settle(() => spy.some((s) => s.ch === N.CENTER_CHANNEL && s.m.k === 'here'));
     ok(went && a.svc.isOn() && a.win.localStorage.getItem(CC.CENTER_SEEN_KEY) === '1' && a.win.localStorage.getItem('arena.open') === null && spy.some((s) => s.ch === N.CENTER_CHANNEL && s.m.k === 'here' && s.m.name === 'Alice'),
-      'K7e YES walks in (open for this page only: the stored switch stays off), and is remembered', J([went, a.win.localStorage.store]));
+      'K7e YES (to the question the nurse\'s GO ONLINE puts again) puts them online in the room (open for this page only: the stored switch stays off), and is remembered', J([went, a.win.localStorage.store]));
     a.go('main'); await sleep(150);
     a.go('center');
     const again = await inRoom(a);
@@ -1385,10 +1394,13 @@ async function runCtl(jsDir, ok, guard, M) {
       'K7g a player whose switch is ON is asked too (the look and the cell are news to them); NO leaves them listed as they were and puts nothing of them in the room', J([sq && sq.id, s.hub.path(), s.svc.status()]));
     ok(/stay listed/.test(sw) && /OPEN TO BATTLES is on/.test(sw) && !/takes it all down/.test(sw) && /look and where you stand/.test(sw), 'K7h ... and their question says how it ends for THEM: leaving takes them out of the room, the listing stays', sw.slice(-260));
     s.go('main'); await sleep(100);
-    s.go('center'); await settle(() => s.dlg() && s.dlg().id === 'center:enter'); s.read(); s.last(); s.press('up'); s.press('a');
+    s.go('center'); await settle(() => s.st().phase === 'in'); await sleep(100);
+    s.click(room.nurse.x * 16 + 8, room.nurse.y * 16 + 8); s.tick(400);
+    await settle(() => s.dlg() && s.dlg().id === 'center:nurse', 6000); s.read(); s.last(); s.press('a');
+    await settle(() => s.dlg() && s.dlg().id === 'center:enter'); s.read(); s.last(); s.press('up'); s.press('a');
     const sin = await inRoom(s);
     s.go('main'); await sleep(150);
-    ok(sin && s.svc.isOn() && s.win.localStorage.getItem('arena.open') === '1' && s.win.localStorage.getItem(CC.CENTER_SEEN_KEY) === '1', 'K7i YES walks them in; leaving leaves their switch on', J([sin, s.svc.status()]));
+    ok(sin && s.svc.isOn() && s.win.localStorage.getItem('arena.open') === '1' && s.win.localStorage.getItem(CC.CENTER_SEEN_KEY) === '1', 'K7i YES (the nurse\'s GO ONLINE: their NO was remembered) puts them in the room; leaving leaves their switch on', J([sin, s.svc.status()]));
     // a browser that cannot remember (storage blocked) is asked at every visit
     const nb = page('?net=local&opendisc=1&ctrname=Nob&ctrav=' + lk(10), { local: { 'arena.open.seen': '1' }, blocked: true });
     nb.go('center'); await settle(() => nb.dlg() && nb.dlg().id === 'center:enter'); nb.read(); nb.last(); nb.press('up'); nb.press('a');
@@ -1397,6 +1409,104 @@ async function runCtl(jsDir, ok, guard, M) {
     const nb2 = await settle(() => nb.dlg() && nb.dlg().id === 'center:enter');
     ok(nb1 && nb2 && nb.st().phase === 'wait', 'K7k a browser that cannot remember the answer asks at every visit (it never walks anybody in unasked)', J([nb1, nb2]));
     ok([a, s, nb].every((x) => x.hub.faults().length === 0), 'K7l nothing threw', J(a.hub.faults()));
+  });
+
+  await block('K14', async () => {
+    // THE START CHOICE (2026-12-05; review findings F6, F7, F8). The game starts in the Center, so its door question came at every start and every return: the ANSWER is now remembered
+    // (CENTER_START_KEY). NO: later visits walk in OFFLINE without asking. YES: later visits walk in ONLINE and the chat says so. The nurse offers GO ONLINE and GO OFFLINE, and either is
+    // remembered. GO ONLINE is one at a time: a second press while the first is starting must not open a second room connection (which outlived leaving and kept saying "here").
+    spy.length = 0;
+    const said = (n, k) => spy.filter((x) => x.ch === N.CENTER_CHANNEL && x.m.name === n && x.m.k === k);
+    const lines = (w) => (w.hub.view().center.chat || { lines: [] }).lines.map((l) => l.text);
+    const nurse = async (w) => { w.click(room.nurse.x * 16 + 8, room.nurse.y * 16 + 8); w.tick(400); await settle(() => w.dlg() && w.dlg().id === 'center:nurse', 6000); w.read(); return w.last(); };
+    const walkedIn = (w, ms = 3000) => settle(() => w.st().phase === 'in', ms);
+    const start = (w) => w.win.localStorage.getItem(CC.CENTER_START_KEY);
+    // (a) NO to the Center's own question
+    const a = page('?net=local&opendisc=1&ctrname=Ann&ctrav=' + lk(6), { local: { 'arena.open.seen': '1' } });
+    a.go('center');
+    await settle(() => a.dlg() && a.dlg().id === 'center:enter'); a.read(); a.last(); a.press('a');          // A on the highlighted NO
+    await walkedIn(a); await sleep(100);
+    const a1 = start(a);
+    a.go('main'); await sleep(100); a.go('center');
+    const aIn = await walkedIn(a); await sleep(150);
+    const b = page('?net=local&opendisc=1&ctrname=Bea&ctrav=' + lk(7), { local: { ...a.win.localStorage.store } });          // a LATER START: a new page of the same browser
+    b.go('center');
+    const bIn = await walkedIn(b); await sleep(150);
+    ok(a1 === 'offline' && aIn && !a.dlg() && a.st().online === false && a.hook.center.state().start === 'offline' && bIn && !b.dlg() && b.st().online === false && b.hook.center.state().inside === false && !b.svc.isOn()
+      && said('Ann', 'here').length === 0 && said('Bea', 'here').length === 0 && b.win.localStorage.getItem(CC.CENTER_SEEN_KEY) === null,
+      'K14a NO to the Center\'s question is remembered: coming back, and a later start of the game, walk in OFFLINE without asking it again (nothing is switched on or published)', J([a1, aIn, a.dlg() && a.dlg().id, bIn, b.dlg() && b.dlg().id, b.st().online]));
+    // (b) NO to the service's first-time disclosure (asked at the door with the Center's sentence)
+    const c = page('?net=local&opendisc=1&ctrname=Cal&ctrav=' + lk(8));
+    c.go('center');
+    await settle(() => c.dlg() && c.dlg().id === 'presence:disclosure'); c.read(); c.last(); c.press('a');          // NO
+    await walkedIn(c); await sleep(100);
+    const d = page('?net=local&opendisc=1&ctrname=Dee&ctrav=' + lk(9), { local: { ...c.win.localStorage.store } });
+    d.go('center');
+    const dIn = await walkedIn(d); await sleep(150);
+    const dOff = dIn && !d.dlg() && d.st().online === false && !d.svc.isOn();
+    const dn = await nurse(d);
+    const dnOpts = dn && dn.choice ? dn.choice.options.join() : null;
+    d.press('a');                                                                                     // GO ONLINE (highlighted)
+    const dAsked = await settle(() => d.dlg() && d.dlg().id === 'presence:disclosure');
+    d.read(); d.last(); d.press('up'); d.press('a');                                                  // YES
+    const dUp = await settle(() => d.st().online === true && d.hook.center.state().inside, 6000);
+    ok(start(c) === 'offline' && c.win.localStorage.getItem('arena.open.seen') === null && dOff && dnOpts === 'GO ONLINE,STAY OFFLINE' && dAsked && dUp && start(d) === 'online' && d.win.localStorage.getItem('arena.open.seen') === '1' && d.win.localStorage.getItem(CC.CENTER_SEEN_KEY) === '1',
+      'K14b NO to the first-time disclosure is remembered the same way (a later start walks in offline, unasked), while the disclosure itself marks nothing: the nurse\'s GO ONLINE still shows it the first time, and YES there is remembered as ONLINE', J([start(c), dOff, dnOpts, dAsked, dUp, d.win.localStorage.store]));
+    // (c) a remembered YES: a later start walks in ONLINE, unasked, and the chat says so; so does a player who said YES before the choice was kept (told, nothing stored)
+    const e = page('?net=local&opendisc=1&ctrname=Eve&ctrav=' + lk(10), { local: { ...d.win.localStorage.store } });
+    e.go('center');
+    const eIn = await inRoom(e);
+    await settle(() => said('Eve', 'here').length > 0);
+    const f = page('?net=local&opendisc=1&ctrname=Fay&ctrav=' + lk(11), { local: { 'arena.open.seen': '1', [CC.CENTER_SEEN_KEY]: '1' } });
+    f.go('center');
+    const fIn = await inRoom(f);
+    // ... and YES at the door, to the first-time disclosure, is what is remembered (the player who answered it is asked nothing at the next start)
+    const i = page('?net=local&opendisc=1&ctrname=Ida&ctrav=' + lk(14));
+    i.go('center');
+    await settle(() => i.dlg() && i.dlg().id === 'presence:disclosure'); i.read(); i.last(); i.press('up'); i.press('a');          // YES
+    const iIn = await inRoom(i);
+    ok(eIn && !e.dlg() && e.st().online === true && said('Eve', 'here').length > 0 && lines(e).includes(CH.WORDS.chatAuto) && fIn && !f.dlg() && lines(f).includes(CH.WORDS.chatAuto) && iIn && start(i) === 'online' && !lines(i).includes(CH.WORDS.chatAuto),
+      'K14c YES is remembered (here: to the first-time disclosure at the door): a later start walks in ONLINE without asking, and the chat says so in a line (also for a player who said YES before the choice was kept); the visit that asked says nothing of the kind', J([eIn, e.dlg() && e.dlg().id, lines(e), fIn, lines(f), iIn, start(i), lines(i)]));
+    // (d) the nurse's GO OFFLINE, to an online player: the room is told bye, the switch goes back, the player stays in the room OFFLINE, and it is remembered; GO ONLINE puts them back
+    const g = page('?net=local&ctrname=Gus&ctrav=' + lk(12), { seed: 1 });
+    g.go('center'); await inRoom(g);
+    const gSaw = await settle(() => g.people().some((p) => p.name === 'Eve'));
+    const en = await nurse(e);
+    const enOpts = en && en.choice ? [en.choice.options.join(), en.choice.cursor] : null;
+    e.press('up'); e.press('a');                                                                      // GO OFFLINE
+    const eOff = await settle(() => e.st().online === false && e.hook.center.state().inside === false && !e.svc.isOn() && e.hook.center.state().chatOpen === false);
+    const gLost = await settle(() => !g.people().some((p) => p.name === 'Eve'), 2000);
+    await sleep(100);
+    ok(gSaw && J(enOpts) === J(['PLAY ONLINE,GO OFFLINE,STAY HERE', 2]) && eOff && gLost && spy.some((x) => x.ch === N.CENTER_CHANNEL && x.m.k === 'bye' && said('Eve', 'here').some((y) => y.m.s === x.m.s)) && e.hub.path() === 'center' && e.st().phase === 'in' && !e.svc.isOn() && e.win.localStorage.getItem('arena.open') === null && start(e) === 'offline' && e.hook.center.state().chatOpen === false,
+      'K14d the nurse offers an ONLINE player GO OFFLINE (STAY HERE highlighted): the room is told bye, Open to battles goes back off, the chat closes, the player stays in the room offline, and the choice is remembered', J([gSaw, enOpts, eOff, gLost, e.svc.status(), start(e)]));
+    const en2 = await nurse(e);
+    const en2Opts = en2 && en2.choice ? en2.choice.options.join() : null;
+    e.press('a');                                                                                     // GO ONLINE (told: nothing to ask)
+    const eBack = await settle(() => e.st().online === true && e.hook.center.state().inside, 6000);
+    const gAgain = await settle(() => g.people().some((p) => p.name === 'Eve'));
+    ok(en2Opts === 'GO ONLINE,STAY OFFLINE' && eBack && gAgain && start(e) === 'online', 'K14d2 ... and GO ONLINE puts them back online, remembered as ONLINE', J([en2Opts, eBack, gAgain, start(e)]));
+    // (e) GO ONLINE twice while the first is still starting: ONE room connection, and nothing of the player is left in the room after leaving
+    const h = page('?net=local&ctrname=Hal&ctrav=' + lk(13), { seed: 2 });
+    const hOn = h.svc.turnOn;
+    h.svc.turnOn = () => Promise.resolve(false);                                                       // (the first start fails: Hal walks in OFFLINE, as after "could not start")
+    h.go('center');
+    await walkedIn(h); await sleep(100);
+    const hOff = h.st().online === false && h.hook.center.state().inside === false;
+    let starts = 0;
+    h.svc.turnOn = (o) => { starts++; return new Promise((r) => setTimeout(() => r(hOn(o)), 300)); };          // a slow start (presence_boot.js reads the trainer and loads the engine first)
+    const p1 = h.ctl.effect({ app: 'center', type: 'go-online' });
+    await sleep(50);
+    const p2 = h.ctl.effect({ app: 'center', type: 'go-online' });          // pressed again before the first has answered
+    await Promise.all([p1, p2]);
+    await settle(() => h.hook.center.state().inside); await sleep(400);
+    const sids = [...new Set(said('Hal', 'here').map((x) => x.m.s))];
+    h.go('main'); await sleep(100);
+    const n0 = spy.length;
+    await sleep(N.TIMING.hereMs + 500);
+    const ghost = spy.slice(n0).filter((x) => x.ch === N.CENTER_CHANNEL && x.m.name === 'Hal' && x.m.k === 'here');
+    ok(hOff && sids.length === 1 && ghost.length === 0 && h.hook.center.state().inside === false,
+      'K14e GO ONLINE pressed again while the first is starting opens ONE room connection, and after leaving nothing goes on saying "here" for the player', J([hOff, starts, sids, ghost.length]));
+    ok([a, b, c, d, e, f, g, h, i].every((x) => x.hub.faults().length === 0), 'K14f nothing threw', J([a, b, c, d, e, f, g, h, i].map((x) => x.hub.faults().length)));
   });
 
   // two players in the room who can ask each other (a short answer time: 3 s in place of 25)
@@ -1707,7 +1817,7 @@ const NODE_MUTANTS = [
   { id: 'NM4', part: 'pure', file: 'center_hub.js', from: "      if (me.mv && ++me.mv.t >= WALK.step) { me.mv = null; flowing = true; }", to: "      if (me.mv && ++me.mv.t >= WALK.step / 2) { me.mv = null; flowing = true; }", fails: 'M2d' },
   { id: 'NM5', part: 'pure', file: 'center_hub.js', from: "      const g = w.b && !linked.has(w.b) ? byId.get(w.b) || null : null;", to: "      const g = w.b ? byId.get(w.b) || null : null;", fails: 'M7a' },
   { id: 'NM6', part: 'pure', file: 'center_hub.js', from: "    const rest = [...byId.values()].filter((p) => !linked.has(p.id) && !named.has(p.id));", to: "    const rest = [...byId.values()].filter((p) => !linked.has(p.id) || p.name === 'RED');", fails: 'M7a' },
-  { id: 'NM7', part: 'pure', file: 'center_hub.js', from: "choice: { options: ['PLAY ONLINE', 'STAY HERE'], cursor: 1 } });", to: "choice: { options: ['PLAY ONLINE', 'STAY HERE'], cursor: 0 } });", fails: 'M6d' },
+  { id: 'NM7', part: 'pure', file: 'center_hub.js', from: "choice: { options: ['PLAY ONLINE', WORDS.goOffline, 'STAY HERE'], cursor: 2 } });", to: "choice: { options: ['PLAY ONLINE', WORDS.goOffline, 'STAY HERE'], cursor: 0 } });", fails: 'M6d' },
   { id: 'NM8', part: 'pure', file: 'center_hub.js', from: "choice: { options: ['CANCEL'], cursor: 0 }, armTicks: DIALOG_ARM_TICKS });", to: "choice: { options: ['CANCEL'], cursor: 0 } });", fails: 'M8d' },
   { id: 'NM9', part: 'pure', file: 'center_hub.js', from: "    leave() { closeAll(); C.typing = null;", to: "    leave() { C.typing = null;", fails: 'M13a' },
   { id: 'NM10', part: 'pure', file: 'center_hub.js', from: "        list.sort((a, b) => a.py - b.py || (a.kind === 'me' ? 1 : b.kind === 'me' ? -1 : 0) || a.px - b.px);", to: "        list.sort((a, b) => b.py - a.py || a.px - b.px);", fails: 'M11c' },
@@ -1804,6 +1914,21 @@ const NODE_MUTANTS = [
   { id: 'NC36', part: 'ctl', file: 'center_ctl.js', from: "    if (!app.keepsPlace()) return;\n", to: "    return;\n", fails: 'K6i' },
   { id: 'NC37', part: 'ctl', file: 'center_ctl.js', from: "brokers: brokersFor(win), topic: CENTER_TOPIC,", to: "brokers: brokersFor(win), topic: 'bemental/arena/open/1',", fails: 'K10b' },
 ];
+// K14: THE START CHOICE and the nurse's GO ONLINE / GO OFFLINE (review findings F6, F7, F8, 2026-12-05). Each one undoes a piece of that fix; NF10 is the GO ONLINE of c3d06fb9, word for word
+NODE_MUTANTS.push(
+  { id: 'NF1', part: 'ctl', file: 'center_ctl.js', from: "      if (answered) remember(yes ? 'online' : 'offline');", to: '', fails: 'K14a' },
+  { id: 'NF2', part: 'ctl', file: 'center_ctl.js', from: "    if (choice === 'offline') { why = null; questioned = false; }\n    else ok = await goOnline(g);", to: '    ok = await goOnline(g);', fails: 'K14a' },
+  { id: 'NF3', part: 'ctl', file: 'center_ctl.js', from: "    if (!on && refused && shown) remember('offline');", to: '', fails: 'K14b' },
+  { id: 'NF4', part: 'ctl', file: 'center_ctl.js', from: "    if (generic) remember('online');\n", to: '', fails: 'K14c' },
+  { id: 'NF5', part: 'ctl', file: 'center_ctl.js', from: "{ autoSaid = true; app.chatSay(WORDS.chatAuto); }", to: '{ autoSaid = true; }', fails: 'K14c' },
+  { id: 'NF6', part: 'ctl', file: 'center_ctl.js', from: "      else if (eff.type === 'go-offline') goOffline();\n", to: '', fails: 'K14d' },
+  { id: 'NF7', part: 'ctl', file: 'center_hub.js', from: "if (S.online && value === 1) return [eff('go-offline')]; ", to: '', fails: 'K14d' },
+  { id: 'NF8', part: 'ctl', file: 'center_ctl.js', from: "    remember('offline');\n    stopRoom();", to: '    stopRoom();', fails: 'K14d' },
+  { id: 'NF9', part: 'ctl', file: 'center_ctl.js', from: "    remember('online');                                                  // (GO ONLINE is the player's start choice too)\n", to: '', fails: 'K14d2' },
+  { id: 'NF10', part: 'ctl', file: 'center_ctl.js',
+    from: "    if (online || inside || goingOn === gen || !app.isIn()) return;\n    const g = gen;\n    goingOn = g;\n    let ok = false;\n    try { ok = await goOnline(g); } finally { if (goingOn === g) goingOn = 0; }\n    if (g !== gen || !ok || online || inside || !app.isIn()) {",
+    to: "    if (online || !app.isIn()) return;\n    const g = gen;\n    const ok = await goOnline(g);\n    if (g !== gen || !ok || !app.isIn()) {", fails: 'K14e' },
+);
 async function runNodeMutants() {
   let killed = 0, ran = 0;
   for (const m of NODE_MUTANTS) {
