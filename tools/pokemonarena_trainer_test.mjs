@@ -709,6 +709,59 @@ async function runNode(jsDir, verbose) {
     } finally { await M.done(); }
   });
 
+  // (third pass, L0's variant) FIGURE and PORTRAIT keep a stored picture their list cannot show, the same way the STYLE pickers do (KEEP_STEPS)
+  const FRONT_OFF = (() => { const on = new Set(CH.fronts.map((c) => c.pic)); for (let i = 0; i < 4096; i++) if (!on.has(i)) return i; return null; })();
+  await check('Y12 (review L0, third pass) PORTRAIT and FIGURE keep a stored picture their list cannot show: a Pokemon\'s portrait or a head past the list, A on the opening cell (by key, or a click after the mouse slid over other cells) writes nothing and the message box says so in its room, no head marked as in use; a figure the list does not offer, A, A writes nothing and keeps it when only the back changes; A on another cell changes it; a preset head and an offered figure behave as before', () => {
+    const bad = [];
+    const say = (name, ok, what) => { if (!ok) bad.push(name + ' ' + J(what).slice(0, 300)); };
+    const open = (avatar, card, part) => { const m = mk({ state: 'ready', activeId: 'p1', profiles: [prof('p1', 'RED', { avatar, card: card || made })] }, { list: true }); m.hub.goto('trainer'); focus(m, part); m.hub.press('a'); return m; };
+    const cellRects = (m) => m.hub.rects().filter((x) => x.kind === 'cell');
+    for (const av of [{ kind: 'mon', id: 25 }, { kind: 'preset', id: 60000 }]) {
+      const m = open(av, null, 'portrait'), v = m.hub.view(), msg = v.msg.slice(), fits = overflow(m.hub), at = m.st().edit.cur;
+      say('portrait ' + J(av) + ' opens on its words', m.st().edit.field === 'portrait' && msg[0] === W.portraitHidden && fits.length === 0 && v.trainer.cells.filter((c) => c.used).length === 0, [msg, fits, v.trainer.cells.filter((c) => c.used)]);
+      const u = fxOf(m.hub.press('a'), 'update');
+      say('portrait ' + J(av) + ' A keeps', !u && m.hub.path() === 'trainer', [u, m.hub.path()]);
+      const m2 = open(av, null, 'portrait'), rs = cellRects(m2), mine = rs.find((x) => x.index === at);
+      for (const r of rs.filter((x) => x !== mine).slice(0, 3)) m2.hub.pointer({ kind: 'move', x: r.x + 3, y: r.y + 3 });
+      m2.hub.pointer({ kind: 'move', x: mine.x + 3, y: mine.y + 3 });
+      const u2 = fxOf(m2.hub.pointer({ kind: 'click', x: mine.x + 3, y: mine.y + 3 }), 'update');
+      say('portrait ' + J(av) + ' slid then clicked keeps', !u2, u2);
+      const m3 = open(av, null, 'portrait'); m3.hub.press(at > 0 ? 'left' : 'right'); const want = at > 0 ? at - 1 : 1;
+      const u3 = fxOf(m3.hub.press('a'), 'update');
+      say('portrait ' + J(av) + ' another head is written', !!u3 && J(u3.patch) === J({ avatar: { kind: 'preset', id: want } }), u3);
+    }
+    { const m = open({ kind: 'preset', id: 7 }, null, 'portrait'); const msg = m.hub.view().msg.slice(), used = m.hub.view().trainer.cells.filter((c) => c.used).map((c) => c.id); const u = fxOf(m.hub.press('a'), 'update');
+      const m2 = open({ kind: 'preset', id: 7 }, null, 'portrait'); m2.hub.press('right'); const u2 = fxOf(m2.hub.press('a'), 'update');
+      say('preset head as before', msg[0] === W.portrait && J(used) === J([7]) && !u && !!u2 && u2.patch.avatar.id === 8, [msg, used, u, u2]); }
+    if (FRONT_OFF === null) bad.push('every front picture 0..4095 is offered: no case to test');
+    else {
+      const card = { ...made, front: FRONT_OFF };
+      const m = open(null, card, 'figure'), msg = m.hub.view().msg.slice(), fits = overflow(m.hub);
+      const f1 = m.hub.press('a'); const msgBack = m.hub.view().msg.slice(); const u = fxOf(m.hub.press('a'), 'update');
+      say('figure not offered: A, A keeps', !fxOf(f1, 'update') && !u && m.hub.path() === 'trainer' && msg[0] === W.figureHidden && msgBack[0] === W.back && fits.length === 0, [msg, msgBack, u, fits]);
+      const m2 = open(null, card, 'figure'); m2.hub.press('a'); m2.hub.press('right'); const u2 = fxOf(m2.hub.press('a'), 'update');
+      say('figure: only the back changed keeps the front', !!u2 && u2.patch.card.front === FRONT_OFF && u2.patch.card.back !== made.back, u2);
+      const m3 = open(null, card, 'figure'); m3.hub.press('right'); m3.hub.press('a'); const u3 = fxOf(m3.hub.press('a'), 'update');
+      say('figure: another front is written', !!u3 && u3.patch.card.front === CH.fronts[1].pic && u3.patch.card.back === made.back, u3);
+    }
+    { const m = open(null, made, 'figure'); const msg = m.hub.view().msg.slice(); m.hub.press('a'); const u = fxOf(m.hub.press('a'), 'update');
+      say('offered figure as before', msg[0] === W.front && !u, [msg, u]); }
+    return bad.length ? bad.join(' | ') : true;
+  });
+  await check('Y13 (review L0, third pass, end to end: the ctl and trainer_store.js over a memory store) a Pokemon\'s portrait survives PORTRAIT then A, and a figure the list does not offer survives FIGURE then A, A: the stored trainer still has them', async () => {
+    const M = await memStore();
+    try {
+      const card = { made: true, look: CL.lookCode(LOOK_NPC), front: FRONT_OFF === null ? 3 : FRONT_OFF, back: 1 };
+      const a = await TST.createTrainer(M.store, { name: 'RED', avatar: { kind: 'mon', id: 25 }, card });
+      const fresh = async () => { const m = mk(await HD.readHubData(M.store, pack)); const env = ctlFor(m, M.store); await env.ctl.refresh(); m.hub.goto('trainer'); return { m, env }; };
+      const run = async (part, presses) => { const { m, env } = await fresh(); focus(m, part); m.hub.press('a'); let u = null; for (const k of presses) u = u || fxOf(m.hub.press(k), 'update'); if (u) await env.ctl.effect(u); return u; };
+      const before = (await TST.listTrainers(M.store)).find((x) => x.id === a.id);
+      const u1 = await run('portrait', ['a']), u2 = await run('figure', ['a', 'a']);
+      const t = (await TST.listTrainers(M.store)).find((x) => x.id === a.id);
+      return FRONT_OFF !== null && J(before.avatar) === J({ kind: 'mon', id: 25 }) && before.card.front === FRONT_OFF && !u1 && !u2 && J(t.avatar) === J({ kind: 'mon', id: 25 }) && t.card.front === FRONT_OFF && t.card.back === 1 ? true : J([FRONT_OFF, before.avatar, before.card, u1, u2, t.avatar, t.card]);
+    } finally { await M.done(); }
+  });
+
   /* ---------------------------------------------------------------------------------------------- the data-safety review (2026-11-19): each defect it reproduced, kept fixed */
   const notMade = { made: false, look: null, front: null, back: null, partner: null };
   /** Through a 'back' greeting to YES, with `onPortrait` run on the portrait step. -> the save effect. */
@@ -976,6 +1029,14 @@ const NODE_MUTANTS = [
   { id: 'M52', file: 'trainer_hub.js', from: 'msg: [hidden ? WORDS.bgHidden : WORDS[step], keys] };', to: 'msg: [WORDS[step], keys] };', fails: 'Y9' },
   { id: 'M53', file: 'trainer_hub.js', from: 'ap: apOf(r), cardBg: bgShown(r.cardBg),', to: 'ap: apOf(r), cardBg: isInt(r.cardBg) && bgList().includes(r.cardBg) ? r.cardBg : null,', fails: 'Y9' },
   { id: 'M54', file: 'trainer_ctl.js', from: 'bgs: bgChoices(rom), bgSame: bgCopies(rom) };', to: 'bgs: bgChoices(rom) };', fails: 'Y9' },
+  // (third pass, L0's variant: FIGURE and PORTRAIT keep)
+  { id: 'M60', file: 'trainer_hub.js', from: "!KEEP_STEPS.includes(step)) return null;", to: "!STYLE_STEPS.includes(step)) return null;", fails: 'Y12' },
+  { id: 'M61', file: 'trainer_hub.js', from: "!KEEP_STEPS.includes(step)) return null;", to: "!STYLE_STEPS.includes(step)) return null;", fails: 'Y13' },
+  { id: 'M62', file: 'trainer_hub.js', from: "host.draft[step === 'portrait' ? 'head' : step] = keep ? null : it;", to: "host.draft[step === 'portrait' ? 'head' : step] = it;", fails: 'Y12' },
+  { id: 'M63', file: 'trainer_hub.js', from: "e.field === 'portrait' ? e.draft.head === null || (", to: "e.field === 'portrait' ? (", fails: 'Y13' },
+  { id: 'M64', file: 'trainer_hub.js', from: "msg: [hidden ? (step === 'portrait' ? WORDS.portraitHidden : WORDS.figureHidden) : WORDS[step], keys] };", to: "msg: [WORDS[step], keys] };", fails: 'Y12' },
+  { id: 'M65', file: 'trainer_hub.js', from: "isInt(seenHead) ? r.head : null;", to: "r.head;", fails: 'Y12' },
+  { id: 'M66', file: 'trainer_hub.js', from: "    if (step === 'front' || step === 'back') return !pk.items.includes(v);\n", to: '', fails: 'Y12' },
 ];
 async function runMutants() {
   let killed = 0, ran = 0;

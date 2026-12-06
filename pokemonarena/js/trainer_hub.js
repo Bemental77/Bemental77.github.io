@@ -16,7 +16,7 @@
 //   trainer-new   THE NEW TRAINER screens (parent 'trainer'): ONE path, the step is state: WELCOME (the hub's dialog layer: LET'S GO / LATER), NAME, LOOK, FIGURE (front, then back), PORTRAIT,
 //                  PARTNER, the CARD ("Is this right?" YES / CHANGE). Every step opens on a default, so A, A, A ... makes a trainer. B = the step before; B on WELCOME = LATER
 //   trainer-edit   ONE choice again, opened from the card (which one is state: S.edit). A keeps it (an 'update' effect), B cancels. Opened by its address with no choice: steps back to the card.
-//                  A STYLE picker opens on the stored value; A on that cell writes nothing, whatever the cursor did before, even a value this look cannot show (STYLE_STEPS, below)
+//                  A STYLE picker, FIGURE and PORTRAIT open on the stored value; A on that cell writes nothing, whatever the cursor did before, even a value the list cannot show (KEEP_STEPS, below)
 //
 // THE PUBLIC METHOD THE SHELL CALLS (before it opens 'trainer-new' on a first visit):
 //   welcome({ kind: 'new' | 'back', name, profileId? })   'new': nobody is here yet (a new trainer is CREATED); 'back': a profile from before schema 6 (`profileId`, else the active one: its
@@ -142,6 +142,8 @@ export const WORDS = Object.freeze({
   paintHidden: 'This look cannot show your colours.',
   hairHidden: 'This look cannot show your hair colour.',
   bgHidden: 'Your background cannot be shown here.',
+  portraitHidden: 'Your portrait cannot be shown here.',
+  figureHidden: 'Your figure cannot be shown here.',
   notKept: Object.freeze(['Saved for this visit only: this', 'browser is not keeping TRAINERS.']),
   failed: Object.freeze({
     readonly: Object.freeze(['This TRAINER is read-only here:', 'nothing was saved.']),
@@ -322,16 +324,21 @@ function createTrainerHub(ctx) {
   // (a hair colour on a look with no hair, a palette this look cannot take, a background this ROM does not draw: a LOOK change keeps those on purpose, apOf just stops drawing them) is said
   // in the message box whenever the cursor is on the opening cell, so the player knows A keeps something they cannot see here.
   const STYLE_STEPS = Object.freeze(['paint', 'hair', 'cardBg', 'battleBg']);
+  // FIGURE (front, back) and PORTRAIT keep the same way (review L0, third pass): a stored picture the list does not offer (an imported figure, a Pokemon's portrait or a head past the 52)
+  // opens on the first cell (a head past them: the last) and A there keeps it, as the new-trainer screens already do (wizSave); only A on ANOTHER cell changes it
+  const KEEP_STEPS = Object.freeze([...STYLE_STEPS, 'front', 'back', 'portrait']);
   /** The opening cell of an editor's STYLE step (from the stored values: defIndex over host.stored); null for every other step, and for the new-trainer screens. */
   function openingOf(step, host, pk) {
-    if (!host.edit || typeof host.stored !== 'function' || !STYLE_STEPS.includes(step)) return null;
+    if (!host.edit || typeof host.stored !== 'function' || !KEEP_STEPS.includes(step)) return null;
     return clamp(defIndex(step, { seen: host.stored }, pk), 0, Math.max(0, pk.n - 1));
   }
   /** Is the cursor (at `i`) on the opening cell while the stored value is one this picker cannot show? (Then the message box says so.) */
   function hiddenAt(step, host, pk, i) {
     if (openingOf(step, host, pk) !== i) return false;
+    if (step === 'portrait') { const h = host.stored().head; return !(isInt(h) && h >= 0 && h < pk.n); }          // (a Pokemon's portrait: no head stored; or a head past the list)
     const v = opt(host.stored()[step]);
     if (v === null) return false;
+    if (step === 'front' || step === 'back') return !pk.items.includes(v);
     return step === 'paint' || step === 'hair' ? !pk.items.includes(v) : bgShown(v) === null;
   }
   const ready = (step) => step === 'name' || (S.choices && pickerOf(step, { draft: EMPTY, seen: () => EMPTY, cur: {} }).n > 0) || (step === 'partner' && !!S.choices);
@@ -351,9 +358,9 @@ function createTrainerHub(ctx) {
         if (it.id === 'search') return openSearch();
         host.draft.partner = it.species; return host.take();
       case 'look': if (it === undefined) return []; host.draft.look = lookCode(it); return host.take();
-      case 'front': if (it === undefined) return []; host.draft.front = it; return host.take();
-      case 'back': if (it === undefined) return []; host.draft.back = it; return host.take();
-      case 'portrait': if (it === undefined) return []; host.draft.head = it; return host.take();
+      case 'front': case 'back': case 'portrait':
+        if (it === undefined) return [];
+        host.draft[step === 'portrait' ? 'head' : step] = keep ? null : it; return host.take();          // (kept: null in the draft, the stored picture; see KEEP_STEPS)
       case 'paint': case 'hair': case 'cardBg': case 'battleBg':
         if (it === undefined) return [];
         if (keep) { host.draft[step] = null; return host.take(); }          // (null in a draft: not chosen here, the stored value: the editor sees nothing changed and writes nothing)
@@ -486,9 +493,10 @@ function createTrainerHub(ctx) {
       return { v: { kind: 'scene', step, title, chips, bg, card, line, walk: [1, 0, 2, 0][((tick | 0) >> 3) & 3] }, msg: [hidden ? WORDS.bgHidden : WORDS[step], keys] };
     }
     const what = step === 'portrait' ? 'head' : step;
-    const used = step === 'front' ? r.front : step === 'back' ? r.back : r.head;
+    const hidden = hiddenAt(step, host, pk, cur), seenHead = host.seen().head;
+    const used = step === 'front' ? r.front : step === 'back' ? r.back : isInt(seenHead) ? r.head : null;          // (a Pokemon's portrait marks no head as in use)
     const cells = pk.items.slice(first, first + pk.per).map((id, i) => ({ id, label: step === 'front' ? frontLabel(id) : step === 'back' ? backLabel(id) : String(id + 1), on: first + i === cur, used: id === used }));
-    return { v: { kind: 'pics', step, title, chips, what, cells }, msg: [WORDS[step], keys] };
+    return { v: { kind: 'pics', step, title, chips, what, cells }, msg: [hidden ? (step === 'portrait' ? WORDS.portraitHidden : WORDS.figureHidden) : WORDS[step], keys] };
   }
 
   /* -------------------------------------------------------------------------------------------- THE NEW TRAINER SCREENS */
@@ -714,7 +722,8 @@ function createTrainerHub(ctx) {
     // nothing changed when the stored value is the one taken (a card value still null is a change: the default shown is then written down; for the schema 7 fields null IS the default)
     const c = cardOf({ card: t.card });
     const same = e.field === 'name' ? r.name === before.name : e.field === 'look' ? r.look === c.look : e.field === 'figure' ? r.front === c.front && r.back === c.back
-      : e.field === 'portrait' ? !!t.avatar && t.avatar.kind === 'preset' && t.avatar.id === r.head : STYLE_ROWS.some((x) => x.id === e.field) ? r[e.field] === c[e.field] : r.partner === c.partner;
+      : e.field === 'portrait' ? e.draft.head === null || (!!t.avatar && t.avatar.kind === 'preset' && t.avatar.id === r.head) :          // (head null in the draft: A kept the stored portrait)
+        STYLE_ROWS.some((x) => x.id === e.field) ? r[e.field] === c[e.field] : r.partner === c.partner;
     if (same) return ctx.back();          // nothing changed: nothing to save
     S.saving = { what: 'edit' };
     return [{ app: ID, type: 'update', profileId: e.profileId, field: e.field, patch }];
