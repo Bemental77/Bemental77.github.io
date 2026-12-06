@@ -64,8 +64,8 @@ export class GbaMem {
     this.ioTap = null;               // optional (offset, value) tap on every register write (discovery / tests)
     // romWords: optional Map(ROM offset, 4-aligned -> u32): a READ of the cartridge inside that word (32, 16 or 8 bits, an instruction fetch too) returns the value's bytes instead of the ROM's
     // (the ROM itself is never written: every engine shares one buffer). battle_sys.js sets it per run: for a back-figure palette variant (trainer_figures.js backFigure().patch) the back
-    // table's palette pointer reads as another ROM palette, so the ROM's own sprite code loads and fades it; for a fixed battle environment (battle_sys.js fixedEnvironmentWords) the two
-    // instructions with which GetBattleEnvironment answers a Leader / Champion foe read as the chosen record. null (the default) changes nothing. Cost: a cartridge read tests the flag of its
+    // table's palette pointer reads as another ROM palette, so the ROM's own sprite code loads and fades it; for a held battle background (battle_sys.js fixedEnvironmentWords) the first
+    // two instructions of GetBattleEnvironment read as `mov r0, #record; bx lr`. null (the default) changes nothing. Cost: a cartridge read tests the flag of its
     // 4 KiB page (romPages) and looks the word up only in a page that holds an overridden word.
     this.romPages = new Uint8Array(0x2000);
     this._romWords = null;

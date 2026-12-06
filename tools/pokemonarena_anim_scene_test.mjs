@@ -609,15 +609,26 @@ async function core(M, opts = {}) {
       const picks = new Set(); for (const sd of [1, 2, 3, 4, 5, 6, 7, 8]) { const st = await makeAnimator({ system: true }); playBattle(M, { seed: sd, cfg: mkCfg(onSys), animator: st, sceneOpts: { trainerChoices: pools, cpuLevel: 'hard' }, maxFrames: 200 }); picks.add(st.calls.sysStarts[0].ctx.trainer); }
       t('system: different battles of one level show different trainers (' + [...picks].join(',') + ')', picks.size >= 2, '');
       // THE BACKGROUND HOLDS (review findings L1 / L2; battle_boot.js battleBackground): opts.envFixed reaches EVERY system ctx the scene hands over (the opening, its pre-roll, every event, the
-      // foe's send-outs / recalls included) as environmentFixed beside the environment, so the ROM keeps the chosen background against a Leader / Champion too (battle_sys.js fixedEnvironmentWords);
-      // without it no ctx carries it (the ROM's own choice stays)
+      // foe's send-outs / recalls included) as environmentFixed = the battle's record beside the environment, so the ROM keeps that background against a Leader / Champion / Groudon too
+      // (battle_sys.js fixedEnvironmentWords); the record is opts.env, or what opts.envOf answers for the battle's foe trainer ("THE BATTLE CHOOSES": the ROM's own pick for a Leader / Champion;
+      // an answer outside 0..255 is not taken); without envFixed no ctx carries it (the ROM's own choice stays) and envOf is not asked
       {
         const fx = await runWith({ trainerChoices: pools, cpuLevel: 'normal', env: 5, envFixed: true }), nf = await runWith({ trainerChoices: pools, cpuLevel: 'normal', env: 5 });
         const all = (st) => [...st.calls.sysStarts, ...st.calls.sysWarm], ids = (st) => [...new Set(st.calls.sysStarts.map((x) => x.id))].sort((a, b) => a - b);
         t('system: BACKGROUND HOLDS: with envFixed the opening, its pre-roll and every event (ids ' + ids(fx.st).join('/') + ', ' + fx.st.calls.sysStarts.length + ' runs) carry environmentFixed with the environment (5); without it none does, and nothing else of the battle changes',
-          ids(fx.st).includes(1) && ids(fx.st).includes(8) && ids(fx.st).some((i) => i >= 2 && i <= 7) && fx.st.calls.sysWarm.length >= 1 && all(fx.st).every((x) => x.ctx.environmentFixed === true && x.ctx.environment === 5)
+          ids(fx.st).includes(1) && ids(fx.st).includes(8) && ids(fx.st).some((i) => i >= 2 && i <= 7) && fx.st.calls.sysWarm.length >= 1 && all(fx.st).every((x) => x.ctx.environmentFixed === 5 && x.ctx.environment === 5)
           && all(nf.st).length === all(fx.st).length && all(nf.st).every((x) => x.ctx.environmentFixed === undefined && x.ctx.environment === 5) && fx.r.tokens === nf.r.tokens && fx.r.digest === nf.r.digest,
           JSON.stringify({ fx: all(fx.st).map((x) => (x.id === undefined ? 'w' : x.id) + ':' + x.ctx.environmentFixed).slice(0, 12), nf: all(nf.st).filter((x) => x.ctx.environmentFixed !== undefined).length, same: [fx.r.tokens === nf.r.tokens, fx.r.digest === nf.r.digest] }));
+        const asked = [], envOf = (tr) => { asked.push(tr); return pools.normal.includes(tr) ? 12 : 300; };
+        const of = await runWith({ trainerChoices: pools, cpuLevel: 'normal', env: 5, envFixed: true, envOf }), tr0 = of.st.calls.sysStarts[0].ctx.trainer;
+        const askedOf = [...new Set(asked)];
+        asked.length = 0;
+        const off = await runWith({ trainerChoices: pools, cpuLevel: 'normal', env: 5, envOf }), askedOff = asked.length;
+        const big = await runWith({ trainerChoices: pools, cpuLevel: 'normal', env: 5, envFixed: true, envOf: () => 300 });
+        t('system: BACKGROUND HOLDS: THE BATTLE CHOOSES: opts.envOf is asked about the battle\'s foe trainer (' + tr0 + ') and its answer (12) is every ctx\'s environmentFixed, the environment staying 5; an answer outside 0..255 holds opts.env; without envFixed envOf is never asked',
+          pools.normal.includes(tr0) && JSON.stringify(askedOf) === JSON.stringify([tr0]) && all(of.st).length === all(fx.st).length && all(of.st).every((x) => x.ctx.environmentFixed === 12 && x.ctx.environment === 5)
+          && all(big.st).every((x) => x.ctx.environmentFixed === 5) && askedOff === 0 && all(off.st).every((x) => x.ctx.environmentFixed === undefined),
+          JSON.stringify({ tr0, askedOf, of: [...new Set(all(of.st).map((x) => x.ctx.environmentFixed + '/' + x.ctx.environment))], big: [...new Set(all(big.st).map((x) => x.ctx.environmentFixed))], askedOff }));
       }
     }
     // round 7: A HIT OR A FAINT PLAYS FOR THE POKEMON THAT IS ON SCREEN WHEN IT PLAYS. Reported by the player: "when pokemon get hit, faint, or after they switch out and the new pokemon gets hit, it shows the old
@@ -1383,9 +1394,12 @@ if (process.env.ARENA_SKIP_MUTANTS !== '1') {
     ['scene.js', 'SYSTEM/absent: a fainted Pokemon that is not replaced is never named absent (it stands beside the other side\'s send-out / recall / faint, the round 10 report)', (s) => s.replace("    if (pmOther ? !!pmOther.down : downNow(other)) ctx.absent = [other === viewSide ? 'player' : 'foe'];", '')],
     ['scene.js', 'SYSTEM/absent: a faint queued ahead of the event is not projected (prepared without absent, prepared again at start)', (s) => s.replace("else if (t === 'faint' || k === 'faint') {", 'else if (false) {')],
     ['scene.js', 'SYSTEM/absent: the re-check at start does not compare ctx.absent (a Pokemon that went down unforeseen is drawn)', (s) => s.replace(', ...(ctx.absent ? [ctx.absent] : [])]', ']')],
-    ['scene.js', 'BACKGROUND HOLDS: the events (the foe\'s send-outs / recalls included) are handed over without environmentFixed', (s) => s.replace('    if (envFixed) ctx.environmentFixed = true;\n', '')],
-    ['scene.js', 'BACKGROUND HOLDS: the opening is handed over without environmentFixed', (s) => s.replace('envFixed ? { environmentFixed: true } : {}, opts.sysClock', '{}, opts.sysClock')],
-    ['scene.js', 'BACKGROUND HOLDS: the pre-roll of the first events is handed over without environmentFixed', (s) => s.replace('        if (envFixed) wctx.environmentFixed = true;\n', '')],
+    ['scene.js', 'BACKGROUND HOLDS: the events (the foe\'s send-outs / recalls included) are handed over without environmentFixed', (s) => s.replace('    if (envFixed) ctx.environmentFixed = bgRecord();\n', '')],
+    ['scene.js', 'BACKGROUND HOLDS: the opening is handed over without environmentFixed', (s) => s.replace('envFixed ? { environmentFixed: bgRecord() } : {}, opts.sysClock', '{}, opts.sysClock')],
+    ['scene.js', 'BACKGROUND HOLDS: the pre-roll of the first events is handed over without environmentFixed', (s) => s.replace('        if (envFixed) wctx.environmentFixed = bgRecord();\n', '')],
+    ['scene.js', 'BACKGROUND HOLDS: the events are handed `true` (the terrain), not the battle\'s record', (s) => s.replace('    if (envFixed) ctx.environmentFixed = bgRecord();\n', '    if (envFixed) ctx.environmentFixed = true;\n')],
+    ['scene.js', 'BACKGROUND HOLDS: THE BATTLE CHOOSES: opts.envOf is never asked', (s) => s.replace("if (envFixed && typeof opts.envOf === 'function') {", 'if (false) {')],
+    ['scene.js', 'BACKGROUND HOLDS: THE BATTLE CHOOSES: an envOf answer outside 0..255 is taken', (s) => s.replace('if (Number.isInteger(r) && r >= 0 && r <= 255) e = r;', 'if (Number.isInteger(r)) e = r;')],
     ['scene.js', 'BACKGROUND HOLDS: every battle holds its background (none chosen: the ROM loses its own Leader / Champion choice)', (s) => s.replace('const envFixed = opts.envFixed === true;', 'const envFixed = true;')],
     ['anim_settings.js', 'speed accepts anything', (s) => s.replace("if (patch && ANIM_SPEEDS.includes(patch.speed)) cur.speed = patch.speed;", 'if (patch && patch.speed) cur.speed = patch.speed;')],
     ['anim_settings.js', 'default is OFF', (s) => s.replace('return { v: ANIM_VERSION, on: true, speed: 1, skip: false };', 'return { v: ANIM_VERSION, on: false, speed: 1, skip: false };')],

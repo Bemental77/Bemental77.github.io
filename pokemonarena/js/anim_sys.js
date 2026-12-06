@@ -100,3 +100,28 @@ export function pickTrainer(choices, level, seed) {
   let h = Math.imul((seed >>> 0) ^ 0x9e3779b9, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16;
   return list[(h >>> 0) % list.length];
 }
+
+// ---- the battle background the ROM's own code picks (review findings L1 / L2) ----
+// GetBattleEnvironment (ROM 0x0805ac74, THUMB; battle_sys.js SYS.getBattleEnvironment) answers the record of the background table every system run draws on BG3. Read from its code:
+//   gBattleTypeFlags & 0x023f0902 (link and the like)  -> 10;  the flag 0x2000 (not set by the runs) -> answers by the foe's species
+//   no trainer (flag 8 clear: a hit, a faint, the player's own send-out / recall): the enemy party's first Pokemon is species 383 or 955 (both Groudon) -> 33 (`mov r0, #33` at 0x0805ada0);
+//     else the map's battle scene (none in the system runs) or gBattleTerrain
+//   a trainer (the opening, the foe's send-out / recall): the record of gTrainerBattleOpponent_A (its bank function 0x08126038 answers 1 while the save block's option byte has no bit 3, and the
+//     runs write 0x30 there, so the record is 0x0848934c + 1 * 0xec70 + id * 52 = TRAINERS.offset + id * 52): class 32 (Leader, `cmp r3, #32` at 0x0805ad82) -> 12 (`mov r0, #12` at
+//     0x0805ae0e), class 38 (Champion, `cmp r3, #38` at 0x0805ad86) -> 19 (`mov r0, #19` at 0x0805ad8a), any other class -> the map's battle scene (none) or gBattleTerrain.
+// ENV_CODE says where; envCodeOk(rom): this ROM holds that code (the halfwords it was read from). A ROM that does not keeps everything the ROM's: nothing is held (battle_sys.js
+// fixedEnvironmentWords), nothing is mirrored (trainerEnvironment).
+export const ENV_CODE = Object.freeze({ entry: 0x0805ac74, leaderCmp: 0x0805ad82, championCmp: 0x0805ad86, leader: 0x0805ae0e, champion: 0x0805ad8a, groudon: 0x0805ada0 });
+const ENV_HALFWORDS = Object.freeze([[ENV_CODE.entry, 0xb5f0], [ENV_CODE.entry + 2, 0x46c6], [ENV_CODE.leaderCmp, 0x2b20], [ENV_CODE.championCmp, 0x2b26], [ENV_CODE.leader, 0x200c], [ENV_CODE.champion, 0x2013], [ENV_CODE.groudon, 0x2021]]);
+export function envCodeOk(rom) {
+  if (!rom || rom.length < (ENV_CODE.leader & 0x01ffffff) + 2) return false;
+  return ENV_HALFWORDS.every(([a, h]) => { const o = a & 0x01ffffff; return (rom[o] | (rom[o + 1] << 8)) === h; });
+}
+/** THE BACKGROUND THE ROM PICKS for a battle against ROM trainer `trainer` on terrain `terrain` (gBattleTerrain), as the system runs set a trainer battle up (battle_sys.js seed: flag 8, no map):
+ *  a Leader's record (12), a Champion's (19), any other trainer's `terrain`. The class is read from the trainer's ROM record, the two answers from the ROM's code (the immediates of its
+ *  `mov r0, #n`). What this does not know (a ROM without that code, an id outside the table) answers `terrain`. Checked against the ROM's own function for every trainer id (battle_trainer E9). */
+export function trainerEnvironment(rom, trainer, terrain) {
+  if (!Number.isInteger(trainer) || trainer < 1 || trainer >= TRAINERS.count || !envCodeOk(rom) || rom.length < TRAINERS.offset + TRAINERS.stride * TRAINERS.count) return terrain;
+  const cls = rom[TRAINERS.offset + trainer * TRAINERS.stride + TRAINERS.classAt], imm = (a) => rom[a & 0x01ffffff];
+  return cls === imm(ENV_CODE.leaderCmp) ? imm(ENV_CODE.leader) : cls === imm(ENV_CODE.championCmp) ? imm(ENV_CODE.champion) : terrain;
+}
