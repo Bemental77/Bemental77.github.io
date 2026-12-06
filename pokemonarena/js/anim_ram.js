@@ -62,10 +62,19 @@ export class GbaMem {
     this.openBus = null;             // optional (kind, address) -> value for a READ of unmapped memory: the real chip returns the bus's last value (the prefetched instruction), see move_anim.js
     this.pcProbe = null; this.lrProbe = null;   // set by the harness: current / link register, recorded with the first unmapped access
     this.ioTap = null;               // optional (offset, value) tap on every register write (discovery / tests)
-    // optional Map(ROM offset, 4-aligned -> u32): a 32-bit READ of the cartridge at that offset returns the value instead of the ROM's word (the ROM itself is never written: every engine
-    // shares one buffer). battle_sys.js sets it per run for a back-figure palette variant (trainer_figures.js backFigure().patch): the back table's palette pointer reads as another ROM palette,
-    // so the ROM's own sprite code loads and fades it. null (the default) costs one comparison per 32-bit cartridge read and changes nothing.
-    this.romWords = null;
+    // romWords: optional Map(ROM offset, 4-aligned -> u32): a READ of the cartridge inside that word (32, 16 or 8 bits, an instruction fetch too) returns the value's bytes instead of the ROM's
+    // (the ROM itself is never written: every engine shares one buffer). battle_sys.js sets it per run: for a back-figure palette variant (trainer_figures.js backFigure().patch) the back
+    // table's palette pointer reads as another ROM palette, so the ROM's own sprite code loads and fades it; for a held battle background (battle_sys.js fixedEnvironmentWords) the first
+    // two instructions of GetBattleEnvironment read as `mov r0, #record; bx lr`. null (the default) changes nothing. Cost: a cartridge read tests the flag of its
+    // 4 KiB page (romPages) and looks the word up only in a page that holds an overridden word.
+    this.romPages = new Uint8Array(0x2000);
+    this._romWords = null;
+  }
+  get romWords() { return this._romWords; }
+  set romWords(m) {
+    if (this._romWords !== null) for (const o of this._romWords.keys()) this.romPages[(o & this.romMask) >>> 12] = 0;
+    this._romWords = m instanceof Map && m.size > 0 ? m : null;
+    if (this._romWords !== null) for (const o of this._romWords.keys()) this.romPages[(o & this.romMask) >>> 12] = 1;
   }
 
   /* ----------------------------------------------------------------------------------------------- faults */
@@ -92,7 +101,9 @@ export class GbaMem {
       case 6: return this.vram[this._vi(a)];
       case 7: return this.oam[a & 0x3ff];
       case 8: case 9: case 10: case 11: case 12: case 13: {
-        const o = a & this.romMask; return o < this.rom.length ? this.rom[o] : 0;
+        const o = a & this.romMask;
+        if (this.romPages[o >>> 12] !== 0) { const w = this._romWords.get(o & ~3); if (w !== undefined) return (w >>> ((o & 3) << 3)) & 255; }
+        return o < this.rom.length ? this.rom[o] : 0;
       }
       default: return this._miss('r8', a);
     }
@@ -108,7 +119,9 @@ export class GbaMem {
       case 6: return this.vrDv.getUint16(this._vi(al), true);
       case 7: return this.oamDv.getUint16(al & 0x3ff, true);
       case 8: case 9: case 10: case 11: case 12: case 13: {
-        const o = al & this.romMask; return o + 2 <= this.rom.length ? this.romDv.getUint16(o, true) : 0;
+        const o = al & this.romMask;
+        if (this.romPages[o >>> 12] !== 0) { const w = this._romWords.get(o & ~3); if (w !== undefined) return (o & 2) ? w >>> 16 : w & 0xffff; }
+        return o + 2 <= this.rom.length ? this.romDv.getUint16(o, true) : 0;
       }
       default: return this._miss('r16', a);
     }
@@ -125,7 +138,7 @@ export class GbaMem {
       case 7: return this.oamDv.getUint32(al & 0x3ff, true);
       case 8: case 9: case 10: case 11: case 12: case 13: {
         const o = al & this.romMask;
-        if (this.romWords !== null) { const w = this.romWords.get(o); if (w !== undefined) return w; }
+        if (this.romPages[o >>> 12] !== 0) { const w = this._romWords.get(o); if (w !== undefined) return w; }
         return o + 4 <= this.rom.length ? this.romDv.getUint32(o, true) : 0;
       }
       default: return this._miss('r32', a);

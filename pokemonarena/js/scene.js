@@ -856,6 +856,22 @@ export function createScene(opts) {
   const foeTrainerOk = (t) => Number.isInteger(t) && t > 0 && t <= 0xffff;
   const trainerId = () => (trainerMemo !== undefined ? trainerMemo : (trainerMemo = foeTrainerOk(opts.foeTrainer) ? opts.foeTrainer : pickTrainer(opts.trainerChoices, opts.cpuLevel, A.seed)));
   const playerBack = Number.isInteger(opts.playerBack) && opts.playerBack >= 0 && opts.playerBack < BACK_FIGURE_COUNT ? opts.playerBack : opts.playerGender === 'F' || opts.playerGender === 'M' ? opts.playerGender : undefined;
+  // THE BACKGROUND (battle_boot.js battleBackground). opts.env is the battle's terrain: gBattleTerrain of every system run (ctx.environment) and a move animation's terrain. bgRecord() is the
+  // background record the scene draws (view.env):
+  //   opts.envFixed: the background HOLDS from the opening to the end. Every system run gets ctx.environmentFixed = bgRecord(), so the ROM's own code draws that record whatever the foe (it would
+  //     draw a Leader's 12 / a Champion's 19 in the opening and the foe's send-outs and recalls, Groudon's 33 in a hit or a faint beside it: battle_sys.js fixedEnvironmentWords), as the scene
+  //     draws it between the runs. The record: opts.envOf(the foe trainer of the runs) when given ("THE BATTLE CHOOSES": the record the ROM's own code picks for that trainer on opts.env,
+  //     anim_sys.js trainerEnvironment: a Leader's 12, a Champion's 19, any other trainer's opts.env), else opts.env. Fixed once: the trainer is the same for the whole battle.
+  //   without it: opts.env, and the ROM's runs pick their own (as before).
+  const envFixed = opts.envFixed === true;
+  let bgMemo;
+  const runTrainer = () => (trainerId() > 1 ? trainerId() : 1);          // the trainer the system runs are given (the opening without one: battle_sys.js's default, 1)
+  const bgRecord = () => {
+    if (bgMemo !== undefined) return bgMemo;
+    let e = opts.env | 0;
+    if (envFixed && typeof opts.envOf === 'function') { const r = opts.envOf(runTrainer()); if (Number.isInteger(r) && r >= 0 && r <= 255) e = r; }
+    return (bgMemo = e);
+  };
   const SYS_KIND = { shake: 'hit', faint: 'faint', slidein: 'sendout', slideout: 'recall' };         // scene step -> system event
   const monCopy = (d) => (d ? { species: d.species, name: d.name, level: d.level, gender: d.gender, hp: d.hp, maxHp: d.maxHp, status: d.status, shiny: d.shiny } : null);
   function wireSys(run) {
@@ -953,6 +969,7 @@ export function createScene(opts) {
     if (pmOther ? !!pmOther.down : downNow(other)) ctx.absent = [other === viewSide ? 'player' : 'foe'];
     if (kind === 'sendout') ctx.switchIn = pspec(st.mon);
     if (playerBack !== undefined) ctx.gender = playerBack;
+    if (envFixed) ctx.environmentFixed = bgRecord();
     if (opts.sysClock) ctx.clock = opts.sysClock;
     return ctx;
   }
@@ -1028,13 +1045,14 @@ export function createScene(opts) {
   function startSysIntro(st) {
     st.n = 0; st.msg = 0; st.tw = null; st.hold = 0; st.waitN = 0; st.shown = null; st.keyLeft = 0; st.msgQ = []; st.fb = false; st.ackA = false; st.ackGap = 0; st.kind = 'system'; st.id = SYS.introTrainer; st.run = null; st.P = null;
     if (sysOn(SYS.introTrainer)) {
-      const ctx = Object.assign({ foe: pspec(st.foe), player: pspec(st.player), environment: opts.env | 0, keys: null, seed: animMix(A.seed, ++A.n), maxFrames: SYS_MAX }, trainerId() > 1 ? { trainer: trainerId() } : {}, playerBack !== undefined ? { gender: playerBack } : {}, opts.sysClock ? { clock: opts.sysClock } : {});
+      const ctx = Object.assign({ foe: pspec(st.foe), player: pspec(st.player), environment: opts.env | 0, keys: null, seed: animMix(A.seed, ++A.n), maxFrames: SYS_MAX }, trainerId() > 1 ? { trainer: trainerId() } : {}, playerBack !== undefined ? { gender: playerBack } : {}, envFixed ? { environmentFixed: bgRecord() } : {}, opts.sysClock ? { clock: opts.sysClock } : {});
       st.P = newPrep(SYS.introTrainer, ctx, false);
       if (st.P) {
         if (st.P.run) beginIntro(st, st.P.run);
         // the first events of the battle start from these two Pokemon at full HP: pre-roll that state while the opening plays (same ctx as the events, so the first hit of turn 1 finds it cached)
         const wctx = { foe: pspec(st.foe), player: pspec(st.player), environment: opts.env | 0, trainer: 0, seed: sysSeed(), maxFrames: SYS_MAX };
         if (playerBack !== undefined) wctx.gender = playerBack;
+        if (envFixed) wctx.environmentFixed = bgRecord();
         if (opts.sysClock) wctx.clock = opts.sysClock;
         newPrep('battle', wctx, true);
         return;
@@ -1851,7 +1869,7 @@ export function createScene(opts) {
     if (S.weather && WX_TAG[S.weather]) tags.push(WX_TAG[S.weather]);
     if (S.terrain && TN_TAG[S.terrain]) tags.push(TN_TAG[S.terrain]);
     if (S.gravity) tags.push('GRAVITY');
-    const v = { env: opts.env | 0, foe: monView(S.disp[foeSide], false), player: monView(S.disp[viewSide], true), box: boxFor(), tags, overlay: ov };
+    const v = { env: bgRecord(), foe: monView(S.disp[foeSide], false), player: monView(S.disp[viewSide], true), box: boxFor(), tags, overlay: ov };
     // The opening's run is not prepared yet: the real game's first frames are BLACK (then the wipe-in). Drawing the scene's own field here would show the terrain with the strip the text box
     // covers (hot pink in the ROM's art, 240x48) for the 10 ticks the pre-roll takes.
     if (S.cur && S.cur.t === 'sysintro' && !S.cur.run) v.blank = true;

@@ -20,6 +20,7 @@ import { cryFrames, songInfo, defaultIsSEPlaying } from './anim_sound.js';
 import { encodeText, decodeText } from './charset.js';
 import { speciesRecord, SPECIES_TABLE, SPECIES_STRIDE } from './speciesgfx.js';
 import { backFigure } from './trainer_figures.js';
+import { ENV_CODE, envCodeOk } from './anim_sys.js';
 
 /** System-animation ids of `animator.start('system', id, ctx)`. */
 export const SYS_ID = Object.freeze({ intro: 0, introTrainer: 1, sendOutPlayer: 2, recallPlayer: 3, faintPlayer: 4, faintFoe: 5, hitPlayer: 6, hitFoe: 7, sendOutFoe: 8, recallFoe: 9 });
@@ -62,7 +63,7 @@ export const SYS = Object.freeze({
   fonts: 0x0203dbf8, fontTable: 0x0911ab64,          // gFonts and the ROM's font table it points at (SetFontsPointer(&gFontInfos) runs at the game's boot, not in the battle)
   timeOfDay: 0x03001d4c,                  // GetTimeOfDay()'s variable (0x0822c7f5 returns it): 0..3
   createTrainerMon: 0x081ece55,           // the ROM's CreateMon-with-EV-spread (mon*, species, level, ...): CB2_InitBattleInternal calls it once per Pokemon of the trainer's ROM party (return address 0x0808cca3)
-  getBattleEnvironment: 0x0805ac75,       // returns the index into the terrain table (0x08430470, 41 entries); it reads gBattleTerrain, which the real game derives from the player's map tile
+  getBattleEnvironment: 0x0805ac75,       // returns the index into the terrain table (0x08430470, 41 entries); it reads gBattleTerrain, which the real game derives from the player's map tile (a Leader / Champion / Groudon foe: its own record first, see fixedEnvironmentWords)
   textPrinterHead: 0x0203dbec,            // head of the text-printer list (0 = none active)
   battlePutText: 0x08094b9d,              // BattlePutTextOnWindow(string*, window)
   actionSelect: 0x0808f0dd, actionMenuController: 0x08061b9d, intro: 0x0808b9d1,
@@ -76,6 +77,25 @@ const u32 = (b, o) => (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 
 const w16 = (b, o, v) => { b[o] = v & 255; b[o + 1] = (v >>> 8) & 255; };
 const w32 = (b, o, v) => { b[o] = v & 255; b[o + 1] = (v >>> 8) & 255; b[o + 2] = (v >>> 16) & 255; b[o + 3] = (v >>> 24) & 255; };
 const field = (str, width) => { const bare = encodeText(str, { terminate: false }); return bare.length >= width ? encodeText(str, { terminate: false, width }) : encodeText(str, { terminate: true, width }); };
+
+/* ---------------------------------------------------------------------------------------- the background HOLDS (review findings L1 / L2) */
+// Every system run draws BG3 from the record GetBattleEnvironment (SYS.getBattleEnvironment, ROM 0x0805ac74) answers, and that function does NOT always answer gBattleTerrain (the environment hook
+// below writes it from ctx.environment): read from its code (anim_sys.js ENV_CODE), a TRAINER battle against a Leader (class 32) answers record 12 and against a Champion (class 38) 19, and a run
+// with NO trainer (a hit, a faint, the player's own send-out / recall) whose foe is species 383 or 955 (Groudon) answers 33, whatever gBattleTerrain is (measured: every sampled BG3 frame of such
+// a run matched 12 / 19 / 33). So the opening, the foe's send-outs and recalls of a Leader / Champion battle, and every hit or faint beside a Groudon foe drew another background than the scene
+// drew between the runs.
+// ctx.environmentFixed holds ONE record for the run: the function's first two instructions (`push {r4-r7, lr}; mov lr, r8`) read as `mov r0, #record; bx lr` (mem.romWords, the way a back
+// figure's palette is read; the ROM image is never written), so EVERY branch of it (class, species, link, map) answers that record and the ROM's own code loads it as it loads any other.
+// The environment hook still runs first (gBattleTerrain = ctx.environment), and what the function skips writes nothing but its own stack frame (measured: after a call every changed byte of
+// EWRAM / IWRAM lies below the caller's stack pointer), so a run whose held record is the one the ROM would answer draws the ROM's own frames, every layer (battle_trainer E2).
+//   ctx.environmentFixed === true: the record is ctx.environment; an integer 0..255: that record (gBattleTerrain stays ctx.environment: scene.js "THE BATTLE CHOOSES" holds a Leader's 12 on
+//   the battle's own terrain, so the opening and the foe's send-outs are the ROM's own frames, bit for bit); anything else: the ROM's own choice.
+/** [[ROM offset, u32]] for mem.romWords: GetBattleEnvironment answers `record` at once (THUMB `mov r0, #record` (0x2000 | record) then `bx lr` (0x4770)). null when record is not 0..255, or when the
+ *  ROM does not hold the code this was read from (anim_sys.js envCodeOk): the ROM's own choice then stays. */
+export function fixedEnvironmentWords(rom, record) {
+  if (!Number.isInteger(record) || record < 0 || record > 255 || !envCodeOk(rom)) return null;
+  return [[ENV_CODE.entry & 0x01ffffff, ((0x4770 << 16) | 0x2000 | record) >>> 0]];
+}
 
 /** A personality value for a wanted gender / shininess (this hack's rule, measured on the real game: tid ^ sid ^ pid.hi ^ pid.lo below 256 renders shiny; a low byte below the
  *  species' gender ratio is female). */
@@ -269,7 +289,13 @@ export class SystemRun {
     // anything else is 0 and reads nothing past the table)
     const fig = backFigure(rom, ctx.gender === 'F' ? 1 : ctx.gender);
     put(SYS.sb2, field(ctx.playerName || 'Nova', 8)); mem.write8(SYS.sb2 + 8, fig ? fig.picture : 0);
-    mem.romWords = fig && fig.patch ? new Map([[fig.patch.at, fig.patch.value]]) : null;
+    const words = fig && fig.patch ? [[fig.patch.at, fig.patch.value]] : [];
+    // ctx.environmentFixed: this run's background is held whatever the foe (fixedEnvironmentWords above: true = ctx.environment, an integer = that record); set per run like the figure's palette,
+    // so nothing stays for the next run
+    const held = ctx.environmentFixed === true ? eng.environment : Number.isInteger(ctx.environmentFixed) ? ctx.environmentFixed : null;
+    const fixedEnv = held !== null ? fixedEnvironmentWords(rom, held) : null;
+    if (fixedEnv) words.push(...fixedEnv);
+    mem.romWords = words.length ? new Map(words) : null;
     w16(tmp, 0, tid); w16(tmp, 2, sid); put(SYS.sb2 + 0xa, tmp.subarray(0, 4));
     mem.write8(SYS.sb2 + 0x14, 0x02); mem.write8(SYS.sb2 + 0x15, 0x03);
     mem.write8(SYS.sb2 + 0x16, ctx.sb2Option16 === undefined ? 0x30 : ctx.sb2Option16); mem.write8(SYS.sb1 + 0x19c3, ctx.sb1Flag19c3 === undefined ? 0x40 : ctx.sb1Flag19c3);
@@ -568,7 +594,7 @@ export class SystemRun {
     for (let i = 0; i < w.length; i++) { const v = w[i]; h1 = Math.imul(h1 ^ v, 0x01000193); h2 = (Math.imul(h2 + v, 0x85ebca6b) ^ (h2 >>> 13)) | 0; }
     const foe = this.eng.foeBytes; let fh = 0; if (foe) for (let i = 0; i < foe.length; i++) fh = Math.imul(fh ^ foe[i], 16777619);
     return (h1 >>> 0).toString(16) + (h2 >>> 0).toString(16) + JSON.stringify([this.eng.hour, this.eng.environment, this.cryModel, this.cryLatency, this.seExtra, this.eng.keepTrainerParty, fh >>> 0, this.keyPolicy])
-      + (m.romWords ? JSON.stringify([...m.romWords]) : '');      // a back-figure palette variant (seed()): the RAM is that of its picture, the palette is not
+      + (m.romWords ? JSON.stringify([...m.romWords]) : '');      // a back-figure palette variant and a fixed environment (seed()): the RAM is that of the run without them, the ROM words it reads are not
   }
   captureCached() {
     const eng = this.eng, m = eng.mem;
