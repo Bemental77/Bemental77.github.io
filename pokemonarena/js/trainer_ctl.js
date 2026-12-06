@@ -4,7 +4,7 @@
 //
 // WHAT IT HANDS THE MODEL (when it is made, and again on every enter / 'opened'): setChoices (the ROM's looks: world.ow.avatars; the battle figures: trainer_figures.js frontChoices /
 // backChoices, always read, never a list of its own; the 52 trainer heads; the pack's legal species and their names; profile schema 7: each look's palettes and hair (look_paint.js), the hair
-// colours, and the battle backgrounds: battle_ui.js envBackground 0..ENV_COUNT-1, each picture once, as the ROM draws them), setSeed (env.freshSeed(): a new trainer's default look), setMascot
+// colours, and the battle backgrounds: battle_ui.js envBackground 0..ENV_COUNT-1, each picture once, as the ROM draws them, with bgSame: which left-out record draws like which), setSeed (env.freshSeed(): a new trainer's default look), setMascot
 // (hub_data.js pickMascot of today: the default partner), setStoredLook (center_look.js loadLook: this browser's look, the default look when there is one), setTrainers (trainer_store.js
 // listTrainers: every trainer with its name, portrait and card; and the ACTIVE one's shown trophy, activeTrophy below: INAPP.md TROPHIES).
 //
@@ -52,23 +52,29 @@ export function choicesOf(rom, pack) {
   try { fronts = frontChoices(rom).map((c) => ({ pic: c.pic, cls: classLabel(c.cls) })); } catch (_e) { fronts = []; }
   try { backs = backChoices(rom).slice(); } catch (_e) { backs = []; }
   try { species = (pack && Array.isArray(pack.species) ? pack.species : []).map((s, id) => (s && s.legal && s.name ? { id, name: speciesLabel(s.name) } : null)).filter(Boolean); } catch (_e) { species = []; }
-  return { looks, fronts, backs, heads: TRAINER_HEAD_COUNT, species, paints, hairs, dyes, bgs: bgChoices(rom) };
+  return { looks, fronts, backs, heads: TRAINER_HEAD_COUNT, species, paints, hairs, dyes, bgs: bgChoices(rom), bgSame: bgCopies(rom) };
 }
 /** The battle backgrounds a player can choose: every environment record of the ROM (battle_ui.js envBackground 0..ENV_COUNT-1) whose picture is not the same as an earlier one's
  *  (two of the ROM's records draw the same picture as another). Never throws; kept per ROM. */
 const bgMemo = new WeakMap();
-export function bgChoices(rom) {
-  if (rom && typeof rom === 'object' && bgMemo.has(rom)) return bgMemo.get(rom).slice();
-  const out = [], kept = [];
+function bgScan(rom) {
+  if (rom && typeof rom === 'object' && bgMemo.has(rom)) return bgMemo.get(rom);
+  const out = [], kept = [], copies = {};
   const same = (a, b) => { if (a.length !== b.length) return false; for (let k = 0; k < a.length; k++) if (a[k] !== b[k]) return false; return true; };
   for (let i = 0; i < ENV_COUNT; i++) {
     let px; try { px = envBackground(rom, i).rgba; } catch (_e) { continue; }
-    if (kept.some((q) => same(q, px))) continue;          // (byte for byte: a picture already offered)
+    const k = kept.findIndex((q) => same(q, px));
+    if (k >= 0) { copies[i] = out[k]; continue; }          // (byte for byte: a picture already offered; kept[k] is out[k]'s picture)
     kept.push(px); out.push(i);
   }
-  if (rom && typeof rom === 'object') bgMemo.set(rom, out);
-  return out.slice();
+  const r = { out, copies };
+  if (rom && typeof rom === 'object') bgMemo.set(rom, r);
+  return r;
 }
+export function bgChoices(rom) { return bgScan(rom).out.slice(); }
+/** The records bgChoices leaves out because they draw the same picture as one it offers: { record: the offered record it draws like } (environment indexes only; this ROM: 11 -> 10,
+ *  16 -> 12). A card that stores one (an imported profile) is shown on the one it draws like. Never throws. */
+export function bgCopies(rom) { return Object.assign({}, bgScan(rom).copies); }
 
 /** trainer_store.js's refusal codes -> the model's words (trainer_hub.js WORDS.failed). */
 export const WHY = Object.freeze({ 'read-only': 'readonly', 'not-saved': 'notsaved', conflict: 'conflict', name: 'invalid', avatar: 'invalid', card: 'invalid', 'not-found': 'failed', unreadable: 'failed', store: 'failed' });

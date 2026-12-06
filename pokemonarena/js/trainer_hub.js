@@ -15,7 +15,8 @@
 //                  tap lands on its cells (tapOpened)
 //   trainer-new   THE NEW TRAINER screens (parent 'trainer'): ONE path, the step is state: WELCOME (the hub's dialog layer: LET'S GO / LATER), NAME, LOOK, FIGURE (front, then back), PORTRAIT,
 //                  PARTNER, the CARD ("Is this right?" YES / CHANGE). Every step opens on a default, so A, A, A ... makes a trainer. B = the step before; B on WELCOME = LATER
-//   trainer-edit   ONE choice again, opened from the card (which one is state: S.edit). A keeps it (an 'update' effect), B cancels. Opened by its address with no choice: steps back to the card
+//   trainer-edit   ONE choice again, opened from the card (which one is state: S.edit). A keeps it (an 'update' effect), B cancels. Opened by its address with no choice: steps back to the card.
+//                  A STYLE picker opens on the stored value; A on that cell writes nothing, whatever the cursor did before, even a value this look cannot show (STYLE_STEPS, below)
 //
 // THE PUBLIC METHOD THE SHELL CALLS (before it opens 'trainer-new' on a first visit):
 //   welcome({ kind: 'new' | 'back', name, profileId? })   'new': nobody is here yet (a new trainer is CREATED); 'back': a profile from before schema 6 (`profileId`, else the active one: its
@@ -27,7 +28,8 @@
 //
 // THE CTL'S DOOR (trainer_ctl.js; a Node test plays the ctl)
 //   setChoices({ looks: [gfx], fronts: [{ pic, cls }], backs: [index], heads: n, species: [{ id, name }],      what the pickers pick from (decoded from the ROM by the ctl)
-//                paints: { gfx: [tag] }, hairs: { gfx: word }, dyes: [code], bgs: [environment] })            (schema 7: look_paint.js paints / hair / dyes; the battle environments the ROM draws, each once)
+//                paints: { gfx: [tag] }, hairs: { gfx: word }, dyes: [code], bgs: [environment],              (schema 7: look_paint.js paints / hair / dyes; the battle environments the ROM draws, each once;
+//                bgSame: { environment: environment } })                                                      bgSame: a record left out of bgs because it draws the same picture as the one named)
 //   setSeed(n)            a random unsigned integer: the default LOOK of a new trainer (center_look.js pickLook)
 //   setMascot(species)    the hub's mascot of the day: the default PARTNER
 //   setStoredLook(code)   this browser's look (center_look.js loadLook): the default LOOK when there is one
@@ -136,6 +138,10 @@ export const WORDS = Object.freeze({
   cardBg: 'Behind your TRAINER CARD.',
   battleBg: 'Where your own battles take place.',
   battleAny: 'THE BATTLE CHOOSES',
+  // a stored choice the picker cannot show (another look's colour, a background this ROM does not draw): A on the cell the picker opened on keeps it (nothing is written)
+  paintHidden: 'This look cannot show your colours.',
+  hairHidden: 'This look cannot show your hair colour.',
+  bgHidden: 'Your background cannot be shown here.',
   notKept: Object.freeze(['Saved for this visit only: this', 'browser is not keeping TRAINERS.']),
   failed: Object.freeze({
     readonly: Object.freeze(['This TRAINER is read-only here:', 'nothing was saved.']),
@@ -212,6 +218,9 @@ function createTrainerHub(ctx) {
   const hairWordOf = (gfx) => (S.choices && isInt(gfx) && typeof S.choices.hairs[gfx] === 'string' ? S.choices.hairs[gfx] : null);
   const dyeList = () => (S.choices ? S.choices.dyes : []);
   const bgList = () => (S.choices ? S.choices.bgs : []);
+  const bgCopyOf = (v) => (S.choices && isInt(v) && isInt(S.choices.bgSame[v]) ? S.choices.bgSame[v] : null);
+  /** The background a stored record is drawn as: itself when the pickers offer it, else the offered record it is a byte-for-byte copy of (trainer_ctl.js bgCopies: 11 draws as 10), else null (none). */
+  const bgShown = (v) => (!isInt(v) ? null : bgList().includes(v) ? v : bgList().includes(bgCopyOf(v)) ? bgCopyOf(v) : null);
   const frontLabel = (pic) => { const c = fronts().find((x) => x.pic === pic); return c ? c.cls : ''; };
 
   function trainerList() {
@@ -260,7 +269,8 @@ function createTrainerHub(ctx) {
 
   /* -------------------------------------------------------------------------------------------- THE STEPS: one picker each, shared by the new-trainer screens and the editor */
   // A HOST is what a step works for: { draft (the player's choices: written by A), seen() (the draft over the profile's values: what is shown), cur, edit (bool), take() -> effects,
-  // back() -> effects }. The step reads seen(), writes draft and host.cur[step] (its cursor), and calls take / back.
+  // back() -> effects; the editor's also stored(): the profile's own values, where its STYLE pickers open and what A there keeps }. The step reads seen(), writes draft and host.cur[step]
+  // (its cursor), and calls take / back.
   function nameRows(host) {
     const rows = [{ id: 'new', label: 'NEW NAME' }], own = host.seen().name;
     if (own && !PRESET_NAMES.includes(own)) rows.push({ id: 'own', label: own });
@@ -299,16 +309,37 @@ function createTrainerHub(ctx) {
       case 'back': return Math.max(0, pk.items.indexOf(r.back));
       case 'portrait': return clamp(r.head, 0, Math.max(0, pk.n - 1));
       case 'paint': return r.paint === null ? 0 : Math.max(0, pk.items.indexOf(r.paint));
-      case 'hair': case 'cardBg': case 'battleBg': return r[step] === null ? 0 : Math.max(0, pk.items.indexOf(r[step]));
+      case 'hair': return r.hair === null ? 0 : Math.max(0, pk.items.indexOf(r.hair));
+      case 'cardBg': case 'battleBg': { const b = bgShown(r[step]); return b === null ? 0 : Math.max(0, pk.items.indexOf(b)); }          // (a stored copy opens on the record it draws like)
       default: return 0;
     }
   }
   const curOf = (step, host, pk) => clamp(isInt(host.cur[step]) ? host.cur[step] : defIndex(step, host, pk), 0, Math.max(0, pk.n - 1));
+  // THE STYLE PICKERS KEEP WHAT IS STORED (schema 7). The editor's cursor opens on the OPENING CELL: the cell that shows the trainer's STORED value (a stored background copy: the record it
+  // draws like; a stored value this look cannot show: the first cell). A on the opening cell keeps the stored value as it is, whenever it is pressed: nothing is written, whatever the
+  // cursor did before (a mouse sliding over other cells on its way, the d-pad or the wheel going away and back). Only A on ANOTHER cell changes it. The opening cell is worked out from the
+  // stored values (host.stored), never from the draft or the cursor's path, so nothing the cursor does, and no draft a refused save left behind, can move it. A value this look cannot show
+  // (a hair colour on a look with no hair, a palette this look cannot take, a background this ROM does not draw: a LOOK change keeps those on purpose, apOf just stops drawing them) is said
+  // in the message box whenever the cursor is on the opening cell, so the player knows A keeps something they cannot see here.
+  const STYLE_STEPS = Object.freeze(['paint', 'hair', 'cardBg', 'battleBg']);
+  /** The opening cell of an editor's STYLE step (from the stored values: defIndex over host.stored); null for every other step, and for the new-trainer screens. */
+  function openingOf(step, host, pk) {
+    if (!host.edit || typeof host.stored !== 'function' || !STYLE_STEPS.includes(step)) return null;
+    return clamp(defIndex(step, { seen: host.stored }, pk), 0, Math.max(0, pk.n - 1));
+  }
+  /** Is the cursor (at `i`) on the opening cell while the stored value is one this picker cannot show? (Then the message box says so.) */
+  function hiddenAt(step, host, pk, i) {
+    if (openingOf(step, host, pk) !== i) return false;
+    const v = opt(host.stored()[step]);
+    if (v === null) return false;
+    return step === 'paint' || step === 'hair' ? !pk.items.includes(v) : bgShown(v) === null;
+  }
   const ready = (step) => step === 'name' || (S.choices && pickerOf(step, { draft: EMPTY, seen: () => EMPTY, cur: {} }).n > 0) || (step === 'partner' && !!S.choices);
 
   /** A takes the highlighted thing of a step. -> effects. */
   function takeAt(step, host, i) {
     const pk = pickerOf(step, host), it = pk.items[i];
+    const keep = openingOf(step, host, pk) === i;          // (A on a STYLE step's opening cell: the stored value stays, see STYLE_STEPS)
     host.cur[step] = i;
     switch (step) {
       case 'name':
@@ -323,8 +354,10 @@ function createTrainerHub(ctx) {
       case 'front': if (it === undefined) return []; host.draft.front = it; return host.take();
       case 'back': if (it === undefined) return []; host.draft.back = it; return host.take();
       case 'portrait': if (it === undefined) return []; host.draft.head = it; return host.take();
-      case 'paint': if (it === undefined) return []; host.draft.paint = i === 0 ? DEFAULT_PICK : it; return host.take();          // (the first is the look's own palette: kept as "not chosen")
-      case 'hair': case 'cardBg': case 'battleBg': if (it === undefined) return []; host.draft[step] = it; return host.take();
+      case 'paint': case 'hair': case 'cardBg': case 'battleBg':
+        if (it === undefined) return [];
+        if (keep) { host.draft[step] = null; return host.take(); }          // (null in a draft: not chosen here, the stored value: the editor sees nothing changed and writes nothing)
+        host.draft[step] = step === 'paint' && i === 0 ? DEFAULT_PICK : it; return host.take();          // (the first palette is the look's own: kept as "not chosen")
       default: return [];
     }
   }
@@ -437,7 +470,8 @@ function createTrainerHub(ctx) {
       // the trainer's own look, once in each of its palettes / hair colours (each drawn with the other choice as it stands): items { gfx, ap } (ap: look_paint.js { paint, hair } | null)
       const gfx = gfxOfDraft(r), word = hairWordOf(gfx);
       const items = pk.items.slice(first, first + pk.per).map((it, k) => ({ gfx, ap: step === 'paint' ? apOf({ ...r, paint: first + k === 0 ? null : it }) : apOf({ ...r, hair: it === DEFAULT_PICK ? null : it }) }));
-      const msg = step === 'paint' ? [pk.n > 1 ? WORDS.paint : WORDS.paintOnly, keys] : [word ? WORDS.hair[word] : WORDS.hairNone, keys];
+      const hidden = hiddenAt(step, host, pk, cur);          // (the stored colour is kept by A here, and this look cannot show it: said, not pretended away)
+      const msg = step === 'paint' ? [hidden ? WORDS.paintHidden : pk.n > 1 ? WORDS.paint : WORDS.paintOnly, keys] : [hidden ? WORDS.hairHidden : word ? WORDS.hair[word] : WORDS.hairNone, keys];
       return { v: { kind: 'grid', step, title: step === 'hair' && word && word !== 'HAIR' ? word + ' ' + (cur + 1) + '/' + pk.n : title, chips, items, cursor: cur - first, walk: [1, 0, 2, 0][((tick | 0) >> 3) & 3] }, msg };
     }
     if (pk.kind === 'grid') {
@@ -448,7 +482,8 @@ function createTrainerHub(ctx) {
       const bg = pk.items[cur] === DEFAULT_PICK ? null : pk.items[cur];
       const card = step === 'cardBg' ? cardView({ ...r, cardBg: bg === null ? DEFAULT_PICK : bg }, '', null) : null;
       const line = bg === null ? (step === 'battleBg' ? WORDS.battleAny : 'DEFAULT') : 'BACKGROUND ' + cur + '/' + (pk.n - 1);
-      return { v: { kind: 'scene', step, title, chips, bg, card, line, walk: [1, 0, 2, 0][((tick | 0) >> 3) & 3] }, msg: [WORDS[step], keys] };
+      const hidden = hiddenAt(step, host, pk, cur);
+      return { v: { kind: 'scene', step, title, chips, bg, card, line, walk: [1, 0, 2, 0][((tick | 0) >> 3) & 3] }, msg: [hidden ? WORDS.bgHidden : WORDS[step], keys] };
     }
     const what = step === 'portrait' ? 'head' : step;
     const used = step === 'front' ? r.front : step === 'back' ? r.back : r.head;
@@ -531,9 +566,9 @@ function createTrainerHub(ctx) {
   /** The card of a draft / trainer as trainer_screen.js draws it. */
   function cardView(d, rec, extra) {
     const r = resolved(d), lk = lookFor(r.look, looks());
-    // (schema 7: ap = the look's colours as they apply to it; cardBg = a background the ROM's list has, else null: the party-menu teal of before)
+    // (schema 7: ap = the look's colours as they apply to it; cardBg = a background the ROM's list has, or the one of the list a stored copy draws like (bgShown), else null: the party-menu teal of before)
     return { name: r.name, rec: rec || '', look: lk === null ? lookId(r.look) : lk, head: isInt(r.head) ? r.head : null, front: r.front, partner: r.partner, partnerName: speciesName(r.partner), figure: frontLabel(r.front),
-      ap: apOf(r), cardBg: isInt(r.cardBg) && bgList().includes(r.cardBg) ? r.cardBg : null, ...(extra || {}) };
+      ap: apOf(r), cardBg: bgShown(r.cardBg), ...(extra || {}) };
   }
   /** The record line of a card: what the trainer list carries, else what hub data gives (its battles). */
   function recText(t) {
@@ -656,8 +691,10 @@ function createTrainerHub(ctx) {
   /* -------------------------------------------------------------------------------------------- THE EDITOR (one choice of the active trainer) */
   const editStep = () => FIELDS[S.edit.field][S.edit.i];
   /** The editor's choice as shown: the player's over the trainer's own values. */
-  function editSeen() { const t = trainerList().find((x) => x.id === S.edit.profileId); return over(S.edit.draft, t ? draftOf(t) : { ...EMPTY }); }
-  const editHost = () => ({ draft: S.edit.draft, seen: editSeen, cur: S.edit.cur, edit: true, take: () => editNext(), back: () => editBack() });
+  function editSeen() { return over(S.edit.draft, editStored()); }
+  /** The trainer's own values as the store has them NOW (what the STYLE pickers keep: their opening cell is worked out from these, never from the draft). */
+  function editStored() { const t = trainerList().find((x) => x.id === S.edit.profileId); return t ? draftOf(t) : { ...EMPTY }; }
+  const editHost = () => ({ draft: S.edit.draft, seen: editSeen, stored: editStored, cur: S.edit.cur, edit: true, take: () => editNext(), back: () => editBack() });
   function editNext() {
     const e = S.edit, steps = FIELDS[e.field];
     if (e.i < steps.length - 1) { e.i++; return []; }
@@ -882,6 +919,7 @@ function createTrainerHub(ctx) {
         species: Array.isArray(c.species) ? c.species.filter((s) => s && isInt(s.id) && typeof s.name === 'string' && s.name).map((s) => ({ id: s.id, name: s.name })) : [],
         // schema 7 (look_paint.js through the ctl): paints { gfx: [tag ...] } (its own first), hairs { gfx: 'HAIR' | 'HAT' | 'HAIR AND CAP' } (looks with hair the ROM lets us colour), dyes [code ...], bgs [environment ...]
         paints: mapOf(c.paints, (v) => (Array.isArray(v) ? v.filter(isInt) : null)), hairs: mapOf(c.hairs, (v) => (typeof WORDS.hair[v] === 'string' ? v : null)), dyes: ints(c.dyes), bgs: ints(c.bgs),
+        bgSame: mapOf(c.bgSame, (v) => (isInt(v) ? v : null)),          // (a record left out of bgs -> the one of bgs it draws like: a card storing it is shown and picked there)
       };
     },
     setSeed(n) { if (Number.isFinite(n)) S.seed = Math.abs(Math.floor(n)) >>> 0; },
