@@ -14,7 +14,7 @@ app.registerScreen('main', {
       logo ? app.imgEl(logo.src, { cls: 'menu-logo', short: 'title art missing:' }) : null,
       item('Single Player', 'adventure story + classic', () => app.go('single'), { 'data-nav-default': true }),
       item('Smash (VS)', '2-4 players', () => app.go('select')),
-      app.screens.football ? item('Football', 'vs CPU, 2 players, online', () => app.go('football')) : null,
+      item('Backyard Football', 'the real game: vs CPU or online', () => { location.href = '../backyardfootball/'; }),
       item('Online', 'play anyone who is online', () => app.go('lobby')),
       item('Test Lab', 'every kid / anim / costume', () => app.go('testlab')),
       item('Profiles', 'create / switch / stats', () => app.go('profiles')),
