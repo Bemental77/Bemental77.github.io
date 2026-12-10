@@ -16,7 +16,7 @@ export class Lockstep {
     this.mine = new Map();               // frame -> my int (kept for resend)
     this.myHashes = new Map(); this.theirHashes = new Map();
     this.desync = null; this.peerLeft = false; this.closed = false;
-    this.onDesync = null; this.onPeerLeft = null; this.onMessage = null;   // onMessage: non-lockstep messages from the peer (chat, pause request...)
+    this.onDesync = null; this.onPeerLeft = null; this._onMessage = null; this._backlog = [];   // onMessage: non-lockstep messages from the peer (chat, pause request...)
     this._stallSince = 0; this._lastNeed = 0; this._maxFrame = -1; this.lastRecvAt = Date.now();
     for (let f = 0; f < delay; f++) this.inputs.set(f, new Array(slots).fill(0));
     this._offMsg = session.onMessage(m => this._on(m));
@@ -75,8 +75,11 @@ export class Lockstep {
     } else if (m.t === 'need') {
       const f = m.f | 0; if (this.mine.size) { const hi = Math.max(...this.mine.keys()); this._sendRecent(Math.min(hi, f + this.redundancy + 4)); }
     } else if (m.t === 'hash') { this.theirHashes.set(m.f | 0, m.h >>> 0); this._cmp(m.f | 0); }
-    else if (this.onMessage) this.onMessage(m);
+    else if (this._onMessage) this._onMessage(m);
+    else if (this._backlog.length < 50) this._backlog.push(m);       // arrived before any screen listened: replayed when onMessage is set
   }
+  get onMessage() { return this._onMessage; }
+  set onMessage(fn) { this._onMessage = fn; if (fn && this._backlog.length) { const q = this._backlog; this._backlog = []; for (const m of q) { try { fn(m); } catch (e) { console.error(e); } } } }
   close() { this.closed = true; try { this._offMsg && this._offMsg(); this._offClose && this._offClose(); } catch (e) { /* ignore */ } try { this.session.close(); } catch (e) { /* ignore */ } }
 
   /** a connected pair of in-memory sessions, for tests: { a, b }. opts: { latencyMs, dropRate } (messages are delivered asynchronously) */

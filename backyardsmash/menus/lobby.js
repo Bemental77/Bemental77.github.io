@@ -206,7 +206,7 @@ app.registerScreen('lobby', {
       handle = null; closeDialog();
       if (!app.screens[target]) { try { ev.session.close(); } catch (e) { /* ignore */ } online.setBusy(false); updateQuick(); setMsg('The ' + GAME_NAME[ev.game] + ' online screen (' + target + ') is not installed yet.', 'bad'); return; }
       routing = true; online.setBusy(true, ev.game);
-      if (ev.game === 'football') app.go('football-game', { online: { net: new Lockstep(ev.session, { localSlot: ev.slot, delay: ev.delay || 4 }), slot: ev.slot, seed: ev.seed, peer: ev.peer, opts: ev.opts } });
+      if (ev.game === 'football') app.go('football', { online: { net: new Lockstep(ev.session, { localSlot: ev.slot, delay: ev.delay || 4 }), slot: ev.slot, seed: ev.seed, peer: ev.peer, opts: ev.opts } });
       else app.go('onlinesmash', { session: ev.session, slot: ev.slot, seed: ev.seed, peer: ev.peer, opts: ev.opts, delay: ev.delay || 4 });
     }));
 

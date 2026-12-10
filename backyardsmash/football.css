@@ -1,0 +1,147 @@
+/* football.css -- styles for the Football mode (menus/football.js, menus/footballpad.js, menus/footballhud.js). Loaded by index.html after style.css. */
+
+/* ================================================================ setup screen */
+.screen.screen-football { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+.fbs-body { display: flex; gap: 12px; flex: 1; min-height: 0; }
+.fbs-opts { flex: 0 0 230px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; padding: 10px; align-self: stretch; }
+.fbs-opts .stepper { justify-content: space-between; padding: 5px 8px; }
+.fbs-opts .stepper b { flex: 0 0 62px; }
+.fbs-opts .stepper .v { flex: 1; min-width: 0; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fbs-teams { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; min-height: 0; }
+.fbs-tabs { display: flex; gap: 6px; align-items: center; flex: none; flex-wrap: wrap; }
+.fbs-tab.on { background: #3a8d4f; border-color: #7be39a; }
+.fbs-lineup { display: flex; gap: 10px; align-items: center; flex: none; }
+.fbs-chips { display: grid; grid-template-columns: repeat(6, 54px); gap: 5px; flex: none; }
+.fbs-chip { position: relative; height: 60px; border-radius: 7px; overflow: hidden; border: 2px solid #3f7a50; background: #1b3524; cursor: pointer; }
+.fbs-chip.empty { border-style: dashed; border-color: #2f6b3f; cursor: default; display: grid; place-items: center; }
+.fbs-chip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.fbs-chip .img-missing { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fbs-chip .plus { font-size: 22px; color: #4c8a5c; font-weight: 900; }
+.fbs-chip i { position: absolute; font-style: normal; font-weight: 900; font-size: 9px; background: #000b; padding: 0 4px; border-radius: 3px; }
+.fbs-chip .role { left: 2px; bottom: 5px; color: #fff; }
+.fbs-chip .pro { right: 2px; top: 2px; background: #ffd23f; color: #000; }
+.fbs-chip .jersey { left: 0; right: 0; bottom: 0; height: 4px; padding: 0; border-radius: 0; }
+.fbs-tools { display: flex; gap: 6px; flex: 1; flex-wrap: wrap; min-width: 0; }
+.fbs-grid { flex: 1; min-height: 60px; }
+.screen-football .pro-tag { position: absolute; right: 1px; top: 1px; background: #ffd23f; color: #000; font-size: 8px; font-weight: 900; padding: 0 3px; border-radius: 3px; }
+.screen-football .kcell.sel { outline: 3px solid #ffd23f; outline-offset: -3px; }
+.screen-football .kcell.used { opacity: .35; }
+.screen-football .kcell.nav-focus { outline: 3px solid #fff; outline-offset: -3px; }
+.fbs-foot { display: flex; align-items: center; gap: 10px; flex: none; padding-top: 6px; padding-right: 116px; }
+.fbs-foot .hint { font-size: 11px; line-height: 1.2; }
+@media (max-height: 520px) {
+  .fbs-opts { flex-basis: 268px; gap: 5px; padding: 6px 8px; }
+  .fbs-opts .stepper { padding: 3px 6px; gap: 4px; }
+  .fbs-opts .stepper b { flex-basis: 50px; font-size: 10px; }
+  .fbs-opts .stepper .v { font-size: 13px; min-width: 0; }
+  .fbs-opts .stepper .ar { padding: 0 7px; }
+  .fbs-chip { height: 60px; }
+  .screen-football .kid-grid { grid-template-columns: repeat(auto-fill, minmax(50px, 1fr)); }
+  .screen-football .kid-grid-wrap { padding: 3px; }
+  .fbs-foot .btn.big { min-height: 40px; font-size: 16px; padding: 4px 18px; }
+  .fbs-foot .hint { max-height: 36px; overflow: hidden; }
+}
+@media (max-width: 640px) {
+  .screen.screen-football { overflow-y: auto; }
+  .screen.screen-football > * { flex-shrink: 0; }
+  .fbs-body { flex-direction: column; flex: none; }
+  .fbs-opts { flex: none; display: grid; grid-template-columns: 1fr 1fr; overflow: visible; }
+  .fbs-opts .stepper b { flex-basis: auto; }
+  .fbs-grid { max-height: 44vh; min-height: 200px; flex: none; }
+  .fbs-lineup { flex-direction: column; align-items: stretch; }
+  .fbs-chips { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .fbs-chip { height: 64px; }
+  .screen-football .kid-grid { grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); }
+  .screen.screen-football .fbs-foot { position: sticky; bottom: 0; background: #0d1a11f0; padding: 6px 116px 4px 0; z-index: 5; flex-wrap: wrap; }
+}
+
+/* ================================================================ game screen */
+.screen.screen-football-game { padding: 0; background: #000; }
+.screen.screen-football-game::before { display: none; }
+.fbg-wrap { position: absolute !important; inset: 0; background: #000; }
+.fbg-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.fbg-load { position: absolute !important; inset: 0; display: grid; place-items: center; color: var(--dim); font-size: 20px; z-index: 8; }
+.fbg-pause { position: absolute !important; z-index: 8; top: max(env(safe-area-inset-top, 0px), 8px); right: max(env(safe-area-inset-right, 0px), 10px); width: 52px; height: 44px; border-radius: 10px; background: #000a; border: 2px solid #fff8; color: #fff; font: 900 18px system-ui; cursor: pointer; }
+.fbg-pause[hidden] { display: none; }
+.fbg-keys { position: absolute !important; left: 8px; top: 8px; font-size: 11px; color: #fffc; background: #0009; padding: 3px 9px; border-radius: 7px; z-index: 5; pointer-events: none; max-width: 24vw; line-height: 1.25; }
+.fbg-tip { position: absolute !important; left: 50%; bottom: max(10px, env(safe-area-inset-bottom)); transform: translateX(-50%); background: #000b; border: 1px solid #ffffff44; border-radius: 999px; padding: 5px 14px; font-size: 12px; font-weight: 800; z-index: 5; pointer-events: none; white-space: nowrap; max-width: 44vw; overflow: hidden; text-overflow: ellipsis; }
+.fbg-tip[hidden] { display: none; }
+.fbg-stall { position: absolute !important; left: 50%; top: 44%; transform: translate(-50%, -50%); background: #000d; border: 2px solid var(--accent); border-radius: 999px; padding: 8px 22px; font-weight: 900; z-index: 9; pointer-events: none; }
+.fbg-stall[hidden] { display: none; }
+
+/* keep the corner buttons clear: fullscreen goes (the pause menu has it), mute moves left of the pause button like in battle */
+body[data-screen="football-game"] .fs-btn { display: none; }
+body[data-screen="football-game"] .mute-btn { bottom: auto; top: max(8px, env(safe-area-inset-top)); right: calc(max(10px, env(safe-area-inset-right)) + 62px); width: 40px; height: 40px; opacity: .8; }
+@media (orientation: portrait) { body[data-touch="1"][data-screen="football-game"] .rotate-hint { display: flex; align-items: center; gap: 8px; animation: rh-fade 7s forwards; } }
+
+/* ---------------- play call panel */
+.fbg-calls { position: absolute !important; left: 0; right: 0; bottom: max(6px, env(safe-area-inset-bottom)); z-index: 7; display: flex; gap: 8px; justify-content: center; padding: 0 max(8px, env(safe-area-inset-left)); pointer-events: none; }
+.fbg-calls[hidden] { display: none; }
+.fbh { pointer-events: auto; background: #0b1a10ee; border: 2px solid #2f6b3f; border-radius: 12px; padding: 5px 7px 7px; width: min(100%, 860px); touch-action: manipulation; }
+.fbh[hidden] { display: none; }
+.fbg-calls.two .fbh { flex: 1 1 0; width: auto; min-width: 0; }
+.fbh-head { display: flex; align-items: center; gap: 6px; font-size: 12px; margin-bottom: 4px; min-height: 18px; }
+.fbh-head i { flex: none; width: 12px; height: 12px; border-radius: 50%; border: 1px solid #000a; }
+.fbh-head b { font-weight: 900; letter-spacing: .05em; white-space: nowrap; }
+.fbh-sub { color: var(--dim); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fbh-t { font-style: normal; font-weight: 900; color: var(--accent); margin-left: auto; }
+.fbh-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); gap: 5px; }
+.fbh-card { position: relative; background: #14301c; border: 2px solid #2f6b3f; border-radius: 8px; padding: 3px; text-align: center; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.fbh-card:active { background: #1f4a2c; }
+.fbh-dia { width: 100%; aspect-ratio: 76 / 52; height: auto; display: block; border-radius: 5px; }
+.fbh-name { font-size: 10px; font-weight: 800; margin-top: 2px; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fbh-key { position: absolute; top: 3px; left: 3px; background: #000b; color: var(--accent); font-weight: 900; font-size: 10px; padding: 0 4px; border-radius: 4px; }
+.fbh-card.cur { outline: 3px solid #fff; outline-offset: -1px; }
+.fbh-card.pick { border-color: var(--accent); background: #3f5a1c; }
+.fbh.locked .fbh-card:not(.pick) { opacity: .35; }
+.fbh.compact .fbh-row { grid-template-columns: repeat(auto-fit, minmax(60px, 1fr)); }
+.fbh.compact .fbh-name { font-size: 9px; }
+
+/* ---------------- result / message boxes + pause box */
+.fbg-final, .fbg-msg { position: absolute !important; inset: 0; z-index: 12; background: #000c; display: flex; align-items: center; justify-content: center; padding: 8px; overflow: auto; }
+.fbg-fbox, .fbg-msg > .panel { background: #0f2216; border: 3px solid var(--accent); border-radius: 14px; padding: 10px 22px 12px; display: flex; flex-direction: column; gap: 6px; align-items: center; max-width: 96vw; max-height: 96%; overflow: auto; text-align: center; }
+.fbg-fbox h1 { color: var(--accent); font-size: 30px; }
+.fbg-score { display: flex; gap: 16px; }
+.fbg-score .tm { border: 3px solid; border-radius: 10px; padding: 3px 16px; display: flex; flex-direction: column; align-items: center; min-width: 130px; background: #0008; }
+.fbg-score .tm b { font-size: 13px; text-transform: uppercase; }
+.fbg-score .tm span { font-size: 38px; font-weight: 900; line-height: 1.05; }
+.fbg-stats { border-collapse: collapse; font-size: 12px; }
+.fbg-stats th { color: var(--dim); font-weight: 700; padding: 0 16px; text-transform: uppercase; font-size: 10px; }
+.fbg-stats td { text-align: center; font-weight: 800; min-width: 60px; }
+.fbg-btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 4px; }
+.fbg-pausebox .btn.big { min-width: 240px; }
+.fbg-pk { text-align: center; font-size: 11px; }
+@media (max-height: 520px) {
+  .fbg-pausebox { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 8px 14px; max-height: 96vh; overflow: auto; }
+  .fbg-pausebox h2, .fbg-pausebox .hint { grid-column: 1 / -1; }
+  .fbg-pausebox .btn.big { min-height: 42px; font-size: 15px; padding: 4px 10px; min-width: 0; }
+  .fbg-fbox h1 { font-size: 24px; }
+  .fbg-stats { font-size: 11px; }
+  .fbg-score .tm span { font-size: 30px; }
+}
+
+/* ---------------- the on-screen controller (menus/footballpad.js) */
+.fbp { --u: calc(clamp(40px, 11vmin, 74px) * var(--tps, 1)); position: absolute !important; inset: 0; z-index: 6; pointer-events: none; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.fbp * { touch-action: none; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+.fbp-zone { position: absolute; left: 0; top: 0; bottom: 0; width: 46%; pointer-events: auto; }
+.fbp-base { position: absolute; width: calc(var(--u) * 3.3); height: calc(var(--u) * 3.3); border-radius: 50%; opacity: .32; transition: opacity .12s; pointer-events: none;
+  left: calc(max(env(safe-area-inset-left, 0px), 8px) + var(--u) * .5); bottom: calc(max(env(safe-area-inset-bottom, 0px), 6px) + var(--u) * .4);
+  background: radial-gradient(circle, #ffffff12 0, #ffffff30 100%); border: 3px solid #ffffff77; }
+.fbp-base.float { left: auto; bottom: auto; }
+.fbp-base.on { opacity: .9; }
+.fbp-knob { position: absolute; left: 50%; top: 50%; width: 46%; height: 46%; margin: -23% 0 0 -23%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #cfd9d2); opacity: .85; box-shadow: 0 3px 8px #0008; pointer-events: none; }
+.fbp-cluster { position: absolute; right: max(env(safe-area-inset-right, 0px), 8px); bottom: max(env(safe-area-inset-bottom, 0px), 6px); width: calc(var(--u) * 5.2); height: calc(var(--u) * 4.5); pointer-events: none; }
+.fbp-btn { position: absolute; pointer-events: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; text-align: center;
+  width: calc(var(--d) * var(--u)); height: calc(var(--d) * var(--u)); right: calc((var(--dx) - var(--d) / 2) * var(--u)); bottom: calc((var(--dy) - var(--d) / 2) * var(--u));
+  border-radius: 50%; background: rgba(14, 30, 20, .34); border: 3px solid var(--bc, #ffffff88); color: #fff; font-weight: 900; text-shadow: 0 2px 0 #000a; opacity: .85; transition: transform .05s, background .05s, opacity .12s; }
+.fbp-btn.on { background: rgba(255, 255, 255, .4); transform: scale(.92); opacity: 1; }
+.fbp-lbl { font-size: calc(var(--u) * .3); letter-spacing: .02em; }
+.fbp-sub { font-size: calc(var(--u) * .17); margin-top: calc(var(--u) * .05); opacity: .85; text-transform: uppercase; }
+.fbp-btn.big .fbp-lbl { font-size: calc(var(--u) * .46); }
+.fbp-btn.long .fbp-lbl { font-size: calc(var(--u) * .24); }
+.fbp-btn.big.long .fbp-lbl { font-size: calc(var(--u) * .3); }
+.fbp-a { --bc: #ff6b5b; } .fbp-b { --bc: #5aa7ff; } .fbp-c { --bc: #ffd23f; } .fbp-d { --bc: #62e08a; }
+.fbp.idle .fbp-btn { opacity: .0; pointer-events: none; }
+.fbp.nostick .fbp-zone { display: none; }
+@media (orientation: portrait) { .fbg-tip { bottom: 236px; max-width: 92vw; } }
+.fbp.idle .fbp-base:not(.on) { opacity: 0; }
