@@ -1,5 +1,5 @@
 {
- "build": "4ba628b8f9",
+ "build": "c5fc52d0db",
  "files": {
   "app.js": "f1b465c836",
   "engine/ai.js": "2fc674df83",
@@ -31,8 +31,8 @@
   "menus/testlab.js": "df81a7ae98",
   "menus/title.js": "0b4bf014f2",
   "mobile.js": "070dbc3b96",
-  "profiles.css": "3d0e04605d",
+  "profiles.css": "ea176b6c42",
   "profiles.js": "fe1832f77d",
-  "style.css": "83c6e973a4"
+  "style.css": "d2b42be38d"
  }
 }

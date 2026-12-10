@@ -178,3 +178,24 @@
 
 @media (max-width: 1150px) { .tl-main { grid-template-columns: 200px minmax(0, 1fr) 280px; } .tl-left .pf-kids { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 900px) { .pf-edit { grid-template-columns: 1fr; overflow-y: auto; } .tl-main { grid-template-columns: 1fr; overflow-y: auto; } }
+
+/* ---- test lab / profiles on a phone: stack the columns at their natural height and let the screen scroll (the grid used to squeeze them into each other) */
+@media (max-width: 900px) {
+  .screen-testlab { padding: 8px 10px; }
+  .tl-main { display: flex; flex-direction: column; overflow-y: auto; overflow-x: hidden; gap: 12px; padding-bottom: 12px; -webkit-overflow-scrolling: touch; }
+  .tl-left, .tl-center, .tl-right { flex: none; min-height: auto; overflow: visible; }
+  .tl-left .pf-kids { flex: none; max-height: 232px; grid-template-columns: repeat(4, 1fr); }
+  .tl-canvaswrap { flex: none; height: min(300px, 46vw); min-height: 170px; }
+  .tl-animlist { max-height: 96px; }
+  .tl-panel { flex: none; overflow: visible; }
+  .tl-moves b { flex-basis: 70px; }
+  .tl-bottom { flex: none; }
+}
+@media (max-width: 520px) {
+  .tl-ctl { grid-template-columns: 1fr; }
+  .tl-ctl .full { grid-column: auto; }
+  .tl-left .pf-kids { grid-template-columns: repeat(3, 1fr); }
+  .screen-testlab .topbar h1, .screen-profiles .topbar h1, .screen-profile-edit .topbar h1 { font-size: 24px; }
+}
+/* keyboard-only hint lines have no use under a thumb and eat the last rows of the screen */
+body[data-touch="1"] .screen-testlab .pf-foot, body[data-touch="1"] .screen-profiles .pf-foot, body[data-touch="1"] .screen-profile-edit .pf-foot { display: none; }

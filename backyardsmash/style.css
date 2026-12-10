@@ -345,3 +345,43 @@ body[data-touch="1"] .nav-focus { box-shadow: none; transform: none; }
   .story-fighters .vs { font-size: 18px; }
   .single-card .btn { min-height: 40px; }
 }
+
+/* ---- PORTRAIT PHONE (width <= 600): one slot per row, scrolling screens, footers that wrap, nothing clipped at the right edge.
+   Keeps the fixed fullscreen button (44px, bottom-right) from covering the last row of buttons. */
+@media (max-width: 600px) {
+  .screen { padding-bottom: max(64px, calc(env(safe-area-inset-bottom) + 56px)); }
+  .screen-select, .screen-results, .screen-stages, .screen-options, .screen-controls, .screen-credits, .screen-profiles, .screen-profile-edit { overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+  .screen-battle { padding: 0; }
+  /* fighter select */
+  .slots { grid-template-columns: 1fr; gap: 6px; margin: 6px 0; }
+  .slot { min-height: 0; }
+  .slot-body { gap: 8px; }
+  .slot-art { width: 92px; }
+  .slot-art .portrait, .slot-art .img-missing { width: 92px; height: 92px; }
+  .slot-art canvas { width: 80px; height: 80px; }
+  .slot-empty { flex-direction: row; flex-wrap: wrap; padding: 8px; gap: 6px 10px; }
+  .slot-empty .row { flex-wrap: nowrap; }
+  .kid-grid-wrap { flex: none; min-height: 210px; max-height: 44vh; }
+  .kid-grid { grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); }
+  .sel-foot { flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .sel-foot .hint.grow { display: none; }
+  .sel-foot .btn { min-height: 44px; }
+  .sel-top .hint { display: none; }
+  /* results */
+  .res-head h1 { font-size: 34px; }
+  .res-list { flex: none; flex-wrap: wrap; overflow: visible; }
+  .res-card { flex: 1 1 150px; min-width: 150px; }
+  .res-card .portrait { width: 110px; height: 120px; }
+  /* pause: the controls help is a desktop thing, it was one word per line */
+  .pause-box { min-width: 0; width: min(94vw, 420px); padding: 16px 18px; }
+  .pause-box.wide { width: min(94vw, 420px); }
+  .pause-cols { flex-direction: column; gap: 10px; }
+  .pause-menu { flex: none; width: 100%; }
+  .pause-help { display: none; }
+  /* title/menus */
+  .screen-main { flex-direction: column; gap: 12px; }
+}
+@media (max-width: 600px) {
+  /* START / BACK stay reachable while the fighter list scrolls */
+  .screen-select .sel-foot { position: sticky; bottom: calc(-1 * max(64px, calc(env(safe-area-inset-bottom) + 56px))); z-index: 5; margin: 0 -4px; padding: 8px 56px 8px 4px; background: linear-gradient(#0d1a1100, #0d1a11f2 28%); }
+}
