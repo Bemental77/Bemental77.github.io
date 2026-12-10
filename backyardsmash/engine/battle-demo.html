@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Backyard Smash - battle demo (engine stand-alone)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; background: #0b0e14; color: #dfe6f3; font: 13px/1.35 Arial, sans-serif; }
+  #wrap { max-width: 1000px; margin: 0 auto; padding: 8px; }
+  canvas { width: 100%; max-width: 960px; aspect-ratio: 16 / 9; background: #000; display: block; margin: 0 auto; image-rendering: pixelated; border: 2px solid #26324a; }
+  #bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; align-items: center; }
+  .slot { background: #151b29; border: 2px solid #26324a; padding: 4px 6px; border-radius: 4px; }
+  .slot b { margin-right: 4px; }
+  select, button, input { background: #1d2538; color: #dfe6f3; border: 1px solid #3a4968; padding: 3px 6px; border-radius: 3px; font: inherit; }
+  button { cursor: pointer; } button:hover { background: #2a3655; }
+  #status { font-family: monospace; color: #9fb0d0; margin: 4px 0; white-space: pre; }
+  #help { color: #9fb0d0; font-size: 12px; }
+  kbd { background: #1d2538; border: 1px solid #3a4968; border-radius: 3px; padding: 0 4px; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="c" width="960" height="540" tabindex="0"></canvas>
+  <div id="bar"></div>
+  <div id="status">loading...</div>
+  <div id="help">
+    <b>kb0</b>: <kbd>WASD</kbd> move, <kbd>J</kbd> attack, <kbd>K</kbd> special, <kbd>L</kbd> shield, <kbd>U</kbd> grab, <kbd>I</kbd> taunt, <kbd>Space</kbd> jump, <kbd>Enter</kbd> pause &nbsp;|&nbsp;
+    <b>kb1</b>: <kbd>Arrows</kbd>, <kbd>,</kbd> atk, <kbd>.</kbd> special, <kbd>/</kbd> shield, <kbd>;</kbd> grab, <kbd>'</kbd> taunt, <kbd>RShift</kbd> jump, <kbd>Backspace</kbd> pause &nbsp;|&nbsp;
+    Smash attack: tap direction and attack together (within 0.1 s), or flick the right stick. Hold shield + direction = roll. <kbd>F3</kbd> debug.
+  </div>
+</div>
+<script type="module">
+import { createBattle } from './battle.js';
+import { loadJSON } from './sprites.js';
+
+const $ = (id) => document.getElementById(id);
+const canvas = $('c'), ctx = canvas.getContext('2d');
+const params = new URLSearchParams(location.search);
+
+// ---------- input: use engine/input.js when present, else a tiny built-in poller ----------
+let im = null;
+try { const m = await import('./input.js'); if (m.InputManager) im = new m.InputManager(); } catch (e) { console.warn('[demo] engine/input.js not usable, using built-in keyboard/gamepad poller'); }
+const keys = new Set();
+const latch = new Set();   // a key tapped between two polls still counts for one poll
+addEventListener('keydown', (e) => { keys.add(e.code); latch.add(e.code); if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Slash', 'Quote'].includes(e.code)) e.preventDefault(); if (e.code === 'F3') { if (window.__battle) window.__battle.debug = !window.__battle.debug; e.preventDefault(); } });
+addEventListener('keyup', (e) => keys.delete(e.code));
+addEventListener('blur', () => keys.clear());
+const K = (c) => keys.has(c) || latch.has(c);
+function kbPoll() {
+  const mk = (l, r, u, d, atk, spc, sh, gr, ta, jp, st) => ({ x: (K(r) ? 1 : 0) - (K(l) ? 1 : 0), y: (K(d) ? 1 : 0) - (K(u) ? 1 : 0), cx: 0, cy: 0, atk: K(atk), spc: K(spc), shield: K(sh), grab: K(gr), taunt: K(ta), jump: K(jp), start: K(st) });
+  return {
+    kb0: mk('KeyA', 'KeyD', 'KeyW', 'KeyS', 'KeyJ', 'KeyK', 'KeyL', 'KeyU', 'KeyI', 'Space', 'Enter'),
+    kb1: mk('ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Comma', 'Period', 'Slash', 'Semicolon', 'Quote', 'ShiftRight', 'Backspace'),
+  };
+}
+function padPoll(out) {
+  const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+  for (let i = 0; i < 4; i++) {
+    const p = pads[i]; if (!p) continue;
+    const b = (n) => !!(p.buttons[n] && p.buttons[n].pressed);
+    const dz = (v) => (Math.abs(v) < 0.28 ? 0 : v);
+    out['pad' + i] = { x: dz(p.axes[0] || 0), y: dz(p.axes[1] || 0), cx: dz(p.axes[2] || 0), cy: dz(p.axes[3] || 0), atk: b(0), spc: b(1) || b(2), jump: b(3), shield: b(4) || b(5) || b(6) || b(7), grab: b(10), taunt: b(12), start: b(9) };
+  }
+}
+const inject = (window.__inject = {});   // test hook: __inject.kb0 = {x:1,...} overrides the polled input of that controller
+function poll() {
+  let out;
+  if (im && im.poll) { try { out = im.poll(); } catch (e) { out = null; } }
+  if (!out) { out = kbPoll(); padPoll(out); }
+  latch.clear();
+  for (const k in inject) out[k] = Object.assign({ x: 0, y: 0, cx: 0, cy: 0, atk: false, spc: false, jump: false, shield: false, grab: false, taunt: false, start: false }, inject[k]);
+  return out;
+}
+
+// ---------- assets / config UI ----------
+const kidsJson = await loadJSON('kids.json');
+const stagesJson = await loadJSON('stages.json');
+const kidList = kidsJson && kidsJson.kids && kidsJson.kids.length ? kidsJson.kids.map((k) => ({ id: k.id, label: (k.name || k.label || k.id) })) : Array.from({ length: 8 }, (_, i) => ({ id: 'kid' + String(i + 1).padStart(2, '0'), label: 'Kid ' + String(i + 1).padStart(2, '0') + ' (placeholder)' }));
+const stageList = stagesJson && stagesJson.stages && stagesJson.stages.length ? stagesJson.stages : [null];
+const CONTROLLERS = ['kb0', 'kb1', 'pad0', 'pad1', 'pad2', 'pad3', 'cpu', 'off'];
+const defCtl = (params.get('p') || 'kb0,cpu,cpu,cpu').split(',');
+const defKid = (params.get('kids') || '').split(',');
+const state = { slots: [], stage: +(params.get('stage') || 0), stocks: +(params.get('stocks') || 3), time: +(params.get('time') || 0), cpu: +(params.get('cpu') || 5) };
+for (let i = 0; i < 4; i++) state.slots.push({ ctl: defCtl[i] || 'off', kid: defKid[i] || kidList[i % kidList.length].id, set: +((params.get('sets') || '').split(',')[i] || 0) });
+const bar = $('bar');
+function opt(list, sel) { return list.map((o) => `<option value="${o.v}"${o.v == sel ? ' selected' : ''}>${o.t}</option>`).join(''); }
+bar.innerHTML = state.slots.map((s, i) => `<span class="slot"><b style="color:${['#ff5a5a', '#5aa0ff', '#ffd84a', '#5adf7a'][i]}">P${i + 1}</b>
+  <select id="ctl${i}">${opt(CONTROLLERS.map((c) => ({ v: c, t: c })), s.ctl)}</select>
+  <select id="kid${i}">${opt(kidList.map((k) => ({ v: k.id, t: k.label })), s.kid)}</select>
+  <input id="set${i}" type="number" min="0" max="20" value="${s.set}" style="width:38px" title="colour set (0 = default)"></span>`).join('') +
+  `<span class="slot">stage <select id="stage">${opt(stageList.map((s, i) => ({ v: i, t: s ? s.name || s.id : 'placeholder' })), state.stage)}</select>
+  stocks <input id="stocks" type="number" min="1" max="99" value="${state.stocks}" style="width:42px"> time(s) <input id="time" type="number" min="0" max="999" value="${state.time}" style="width:48px">
+  <button id="restart">Restart</button> <button id="dbg">Debug</button></span>`;
+function readUI() {
+  for (let i = 0; i < 4; i++) { state.slots[i].ctl = $('ctl' + i).value; state.slots[i].kid = $('kid' + i).value; state.slots[i].set = +$('set' + i).value || 0; }
+  state.stage = +$('stage').value; state.stocks = +$('stocks').value || 3; state.time = +$('time').value || 0;
+}
+let battle = null, paused = false;
+function start() {
+  readUI();
+  const players = [];
+  state.slots.forEach((s, i) => { if (s.ctl !== 'off') players.push({ slot: i, kidId: s.kid, colorSet: s.set, controller: s.ctl, cpuLevel: state.cpu, team: null, name: (s.ctl === 'cpu' ? 'CPU ' : 'Player ') + (i + 1) }); });
+  if (players.length < 2) { $('status').textContent = 'need at least 2 players'; return; }
+  battle = createBattle({ stage: stageList[state.stage] || undefined, stocks: state.stocks, time: state.time || null, items: false, players });
+  battle.onPause = () => { paused = true; };
+  window.__battle = battle;
+  paused = false;
+}
+$('restart').onclick = () => { start(); canvas.focus(); };
+$('dbg').onclick = () => { if (battle) battle.debug = !battle.debug; canvas.focus(); };
+for (const id of ['stage']) $(id).onchange = () => start();
+start(); canvas.focus();
+
+// ---------- fixed 60 Hz loop ----------
+let last = performance.now(), acc = 0, steps = 0, frames = 0, fpsT = performance.now(), sps = 0, fps = 0;
+const STEP = 1000 / 60;
+let prevStart = {};
+function frame(now) {
+  requestAnimationFrame(frame);
+  acc += Math.min(100, now - last); last = now;
+  if (!battle) return;
+  const polled = poll();
+  if (paused) {
+    for (const k of Object.keys(polled)) { if (polled[k].start && !prevStart[k]) { paused = false; battle.resume(); } prevStart[k] = polled[k].start; }
+  } else {
+    prevStart = {}; for (const k of Object.keys(polled)) prevStart[k] = polled[k].start;
+    while (acc >= STEP) { battle.stepPolled(polled); acc -= STEP; steps++; if (battle.paused) { paused = true; } }
+  }
+  battle.draw(ctx, canvas.width, canvas.height);
+  frames++;
+  if (now - fpsT >= 1000) {
+    sps = steps; fps = frames; steps = 0; frames = 0; fpsT = now;
+    const b = battle;
+    $('status').textContent = `fps ${fps}  steps/s ${sps}  state ${b.state}${b.finishing ? ' (finishing)' : ''}  stage ${b.stage.id || '?'}  ` + b.fighters.map((f) => `P${f.slot + 1}:${f.kidId} ${f.state} ${Math.floor(f.pct)}% x${f.stocks}`).join(' | ') + (b.results ? '\nRESULTS ' + JSON.stringify(b.results.map((r) => ({ s: r.slot, p: r.placement, kos: r.kos, falls: r.falls, dmg: r.damageDealt, st: r.stocksLeft }))) : '');
+  }
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

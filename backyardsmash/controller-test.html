@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Backyard Smash — Controller Test</title>
+<style>
+  html,body{margin:0;height:100%;background:#0d1b12;color:#e8f3ea;font:14px system-ui,sans-serif;overflow:hidden}
+  #wrap{display:flex;flex-direction:column;height:100%}
+  header{padding:6px 12px;display:flex;gap:16px;align-items:center;background:#132a1b;flex-wrap:wrap}
+  header b{font-size:16px}
+  canvas{flex:1;display:block;width:100%;min-height:0;background:#7ec8e3}
+  #pads{font:12px ui-monospace,monospace;padding:6px 12px;background:#132a1b;display:flex;gap:18px;flex-wrap:wrap;min-height:60px}
+  .pad{white-space:pre}
+  button{background:#2f6b3f;color:#fff;border:0;padding:5px 10px;border-radius:4px;cursor:pointer}
+  kbd{background:#24452e;padding:0 4px;border-radius:3px}
+</style>
+</head>
+<body>
+<div id="wrap">
+<header>
+  <b>Backyard Smash — controller test build</b>
+  <span>Plug in a controller and press any button to join. Keyboard = P1 fallback: <kbd>←→</kbd> move, <kbd>↑</kbd>/<kbd>Space</kbd> jump, <kbd>↓</kbd> crouch/fast-fall, <kbd>J</kbd> attack, <kbd>K</kbd> special, <kbd>L</kbd> shield/airdodge</span>
+  <button id="reset">Reset match (Start)</button>
+</header>
+<canvas id="c"></canvas>
+<div id="pads"></div>
+</div>
+<script>
+'use strict';
+// ---- Placeholder fighters: original shapes only. Real character art comes later from the user's own assets.
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const W = 1280, H = 720;
+function fit(){ const r = cv.getBoundingClientRect(); cv.width = r.width*devicePixelRatio; cv.height = r.height*devicePixelRatio; }
+addEventListener('resize', fit); fit();
+
+const STAGE = { x: 290, y: 520, w: 700, h: 40 };
+const PLATS = [ {x:380,y:410,w:170}, {x:730,y:410,w:170}, {x:555,y:310,w:170} ];
+const BLAST = { l:-260, r:W+260, t:-300, b:H+220 };
+const COLORS = ['#e74c3c','#3498db','#f1c40f','#2ecc71'];
+
+// ---- Input: standard-mapping Gamepad API + keyboard
+const DZ = 0.28;
+const keys = new Set();
+addEventListener('keydown', e => { keys.add(e.code); if (['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)) e.preventDefault(); });
+addEventListener('keyup', e => keys.delete(e.code));
+function readPad(p){
+  const b = i => !!(p.buttons[i] && (p.buttons[i].pressed || p.buttons[i].value > 0.5));
+  const ax = p.axes[0]||0, ay = p.axes[1]||0, cx = p.axes[2]||0, cy = p.axes[3]||0;
+  let x = Math.abs(ax) > DZ ? ax : 0, y = Math.abs(ay) > DZ ? ay : 0;
+  if (b(14)) x = -1; if (b(15)) x = 1; if (b(12)) y = -1; if (b(13)) y = 1;
+  return { x, y, cx: Math.abs(cx)>0.5?cx:0, cy: Math.abs(cy)>0.5?cy:0,
+    atk: b(0), spc: b(1) || b(2), jump: b(3) || b(2) && false, jumpAlt: b(3),
+    shield: b(4)||b(5)||b(6)||b(7), start: b(9) };
+}
+function readKeys(){
+  const k = c => keys.has(c);
+  return { x:(k('ArrowRight')||k('KeyD'))-(k('ArrowLeft')||k('KeyA')), y:(k('ArrowDown')||k('KeyS'))-(k('ArrowUp')&&false),
+    up: k('ArrowUp')||k('KeyW'), cx:0, cy:0, atk:k('KeyJ'), spc:k('KeyK'), jump:k('Space')||k('ArrowUp')||k('KeyW'), shield:k('KeyL'), start:k('Enter') };
+}
+
+// ---- Fighters
+const slots = []; // {src:'pad'|'kb', idx}
+let fighters = [], projs = [], hitstop = 0, frame = 0;
+function mkFighter(i){
+  return { i, x: STAGE.x + 120 + i*150, y: STAGE.y, vx:0, vy:0, face: i%2? -1:1, ground:true, jumps:1,
+    pct:0, stocks:4, state:'idle', t:0, move:null, hitstun:0, shield:60, shieldOn:false, inv:0, fastfall:false,
+    prev:{}, jumpHeld:0, platDrop:0, hitBy:new Set(), dead:0, lag:0 };
+}
+function join(src, idx){ if (slots.length>=4 || slots.some(s=>s.src===src&&s.idx===idx)) return; slots.push({src,idx}); fighters.push(mkFighter(fighters.length)); }
+function reset(){ fighters = slots.map((_,i)=>mkFighter(i)); projs=[]; }
+document.getElementById('reset').onclick = reset;
+addEventListener('gamepadconnected', e => console.log('[bys] gamepad connected', e.gamepad.index, e.gamepad.id, e.gamepad.mapping));
+
+// Move table: frames at 60fps. hb = hitbox relative to fighter facing right: x,y (up negative), r
+const MOVES = {
+  jab:   { start:3, active:3, end:10, dmg:3,  ang:40, bkb:12, kbg:0.4, hb:{x:34,y:-40,r:20} },
+  ftilt: { start:6, active:4, end:16, dmg:9,  ang:35, bkb:22, kbg:0.9, hb:{x:46,y:-38,r:24} },
+  utilt: { start:5, active:6, end:14, dmg:7,  ang:88, bkb:26, kbg:0.8, hb:{x:6,y:-92,r:28} },
+  dtilt: { start:5, active:3, end:12, dmg:6,  ang:75, bkb:20, kbg:0.6, hb:{x:42,y:-10,r:20} },
+  dash:  { start:6, active:8, end:20, dmg:8,  ang:50, bkb:28, kbg:0.8, hb:{x:30,y:-34,r:26}, lunge:7 },
+  fsmash:{ start:14,active:4, end:28, dmg:16, ang:38, bkb:34, kbg:1.25,hb:{x:56,y:-40,r:30} },
+  usmash:{ start:11,active:6, end:26, dmg:15, ang:90, bkb:32, kbg:1.15,hb:{x:4,y:-100,r:34} },
+  dsmash:{ start:10,active:5, end:26, dmg:13, ang:25, bkb:30, kbg:1.1, hb:{x:50,y:-10,r:26}, both:true },
+  nair:  { start:4, active:10,end:12, dmg:9,  ang:45, bkb:20, kbg:0.8, hb:{x:0,y:-40,r:38}, air:true, ll:7 },
+  fair:  { start:8, active:4, end:18, dmg:12, ang:40, bkb:26, kbg:1.0, hb:{x:42,y:-40,r:28}, air:true, ll:12 },
+  bair:  { start:6, active:4, end:16, dmg:12, ang:140,bkb:26, kbg:1.0, hb:{x:-42,y:-38,r:26}, air:true, ll:10 },
+  uair:  { start:5, active:5, end:14, dmg:9,  ang:85, bkb:24, kbg:0.9, hb:{x:0,y:-88,r:28}, air:true, ll:8 },
+  dair:  { start:12,active:4, end:20, dmg:13, ang:270,bkb:22, kbg:0.9, hb:{x:0,y:8,r:26}, air:true, ll:16 },
+  nspc:  { start:12,active:1, end:22, proj:true },
+  uspc:  { start:4, active:16,end:30, dmg:6,  ang:80, bkb:30, kbg:0.6, hb:{x:0,y:-50,r:32}, recover:true },
+  sspc:  { start:10,active:10,end:24, dmg:10, ang:30, bkb:30, kbg:0.9, hb:{x:30,y:-40,r:30}, sdash:true },
+  dspc:  { start:4, active:12,end:18, dmg:8,  ang:65, bkb:26, kbg:0.7, hb:{x:0,y:-30,r:46} },
+};
+const P = { walk:4.2, run:7.2, air:4.6, aaccel:0.45, grav:0.62, fall:9.5, ffall:14, jumpV:-13.2, hopV:-8.6, djV:-12.5, fric:0.75, weight:100 };
+
+function startMove(f, name){ f.move = name; f.state='attack'; f.t=0; f.hitBy = new Set(); }
+function onPlatOrStage(f){
+  if (f.x > STAGE.x && f.x < STAGE.x+STAGE.w && Math.abs(f.y-STAGE.y) < 0.5) return 'stage';
+  for (const p of PLATS) if (f.x>p.x && f.x<p.x+p.w && Math.abs(f.y-p.y)<0.5) return 'plat';
+  return null;
+}
+
+function stepFighter(f, inp){
+  const pr = f.prev; const pressed = k => inp[k] && !pr[k];
+  f.prev = {...inp};
+  if (f.dead){ if(--f.dead===0 && f.stocks>0){ f.x=W/2; f.y=150; f.vx=f.vy=0; f.ground=false; f.inv=120; f.pct=0; f.state='idle'; } return; }
+  if (f.inv) f.inv--;
+  if (f.lag){ f.lag--; f.vx*=P.fric; return; }
+  // shield regen
+  if (!f.shieldOn) f.shield = Math.min(60, f.shield+0.12);
+
+  if (f.hitstun > 0){
+    f.hitstun--; f.state='hurt';
+    f.vx += inp.x*0.12; // light DI drift
+    f.vy = Math.min(f.vy + P.grav, P.ffall); f.vx *= 0.985;
+    move(f); return;
+  }
+  if (f.state==='hurt') f.state='idle';
+
+  // attack in progress
+  if (f.state==='attack'){
+    const m = MOVES[f.move]; f.t++;
+    if (m.lunge && f.t < m.start+m.active) f.vx = f.face*m.lunge;
+    if (m.sdash && f.t>=m.start && f.t<m.start+m.active) { f.vx = f.face*11; f.vy = Math.min(f.vy, 0.5); }
+    if (m.recover && f.t===m.start){ f.vy = -15; f.vx = inp.x*4; f.jumps=0; f.helpless=true; }
+    if (m.proj && f.t===m.start) projs.push({ x:f.x+f.face*30, y:f.y-44, vx:f.face*9, vy:-1.5, owner:f, life:90 });
+    if (!f.ground){ f.vx += inp.x*0.2; f.vx = Math.max(-P.air,Math.min(P.air,f.vx)); f.vy=Math.min(f.vy+P.grav, f.fastfall?P.ffall:P.fall); if (inp.y>0.6 && f.vy>0 && !pr.ffArm) f.fastfall=true; }
+    else if (!m.lunge && !m.sdash) f.vx *= P.fric;
+    const total = m.start+m.active+m.end;
+    const wasAir = !f.ground; move(f);
+    if (wasAir && f.ground && m.air){ f.lag = (f.t < m.start+m.active+m.end) ? (inp.shield? Math.ceil(m.ll/2): m.ll) : 0; f.state='idle'; f.move=null; return; } // L-cancel: hold shield on landing
+    if (f.t >= total){ f.state='idle'; f.move=null; }
+    return;
+  }
+  if (f.state==='airdodge'){ f.t++; if (f.t>=30){ f.state='idle'; f.helpless=true; } f.vx*=0.9; f.vy*=0.9; move(f); if (f.ground){ f.state='idle'; f.lag=10; } return; }
+  if (f.state==='jumpsquat'){ f.t++; if (f.t>=4){ f.vy = f.jumpHeld>=3 ? P.jumpV : P.hopV; f.ground=false; f.state='idle'; } f.jumpHeld += inp.jump?1:0; move(f); return; }
+
+  // shield
+  f.shieldOn = false;
+  if (f.ground && inp.shield && !(inp.jump && !pr.jump)){
+    f.shieldOn = true; f.shield -= 0.28; f.vx *= P.fric;
+    if (f.shield <= 0){ f.shield = 30; f.hitstun = 180; f.vy = -12; f.ground=false; }
+    return;
+  }
+  // airdodge (directional = wavedash when into ground)
+  if (!f.ground && pressed('shield') && !f.helpless){
+    let dx = inp.x, dy = inp.y; const l = Math.hypot(dx,dy) || 1;
+    f.state='airdodge'; f.t=0; f.inv=20; f.vx = dx/l*10 * (dx||dy?1:0); f.vy = dy/l*10*(dx||dy?1:0); return;
+  }
+
+  // jump
+  if (pressed('jump')){
+    if (f.ground){ f.state='jumpsquat'; f.t=0; f.jumpHeld=1; return; }
+    if (f.jumps>0 && !f.helpless){ f.jumps--; f.vy=P.djV; f.vx = inp.x*P.air; f.fastfall=false; }
+  }
+  // attacks
+  const c = inp.cx||inp.cy;
+  if (pressed('atk') || (c && !(pr.cx||pr.cy))){
+    const x = inp.cx||inp.x, y = inp.cy||inp.y, smash = !!c || (Math.abs(x)>0.9 && !pr.x) ;
+    if (f.ground){
+      if (Math.abs(x)>0.3) f.face = Math.sign(x);
+      if (y < -0.5) startMove(f, smash?'usmash':'utilt');
+      else if (y > 0.5) startMove(f, smash?'dsmash':'dtilt');
+      else if (Math.abs(x)>0.3) startMove(f, smash? 'fsmash' : (Math.abs(f.vx)>P.walk+0.5?'dash':'ftilt'));
+      else startMove(f,'jab');
+    } else {
+      if (y < -0.5) startMove(f,'uair'); else if (y > 0.5) startMove(f,'dair');
+      else if (Math.abs(x)>0.3) startMove(f, Math.sign(x)===f.face?'fair':'bair'); else startMove(f,'nair');
+    }
+    return;
+  }
+  if (pressed('spc') && !f.helpless){
+    if (inp.y < -0.5) startMove(f,'uspc'); else if (inp.y>0.5) startMove(f,'dspc');
+    else if (Math.abs(inp.x)>0.3){ f.face=Math.sign(inp.x); startMove(f,'sspc'); } else startMove(f,'nspc');
+    return;
+  }
+  // movement
+  if (f.ground){
+    if (inp.y>0.6 && onPlatOrStage(f)==='plat' && !(pr.y>0.6)) { f.platDrop = 8; f.ground=false; f.y += 2; }
+    const tgt = inp.x * (Math.abs(inp.x)>0.85 ? P.run : P.walk);
+    if (inp.x) { f.vx += (tgt - f.vx)*0.35; f.face = Math.sign(inp.x); } else f.vx *= P.fric;
+    f.state = Math.abs(f.vx)>0.5 ? (Math.abs(f.vx)>P.walk+0.5?'run':'walk') : (inp.y>0.6?'crouch':'idle');
+  } else {
+    f.vx += inp.x*P.aaccel; f.vx = Math.max(-P.air,Math.min(P.air,f.vx)); if(!inp.x) f.vx*=0.98;
+    if (inp.y>0.6 && !(pr.y>0.6) && f.vy>-2) f.fastfall = true;
+    f.vy = Math.min(f.vy + P.grav, f.fastfall?P.ffall:P.fall); if (f.fastfall) f.vy = Math.max(f.vy, P.ffall*0.98);
+    f.state='air';
+  }
+  move(f);
+}
+
+function move(f){
+  const oy = f.y; f.x += f.vx; f.y += f.vy;
+  if (f.platDrop) f.platDrop--;
+  f.ground = false;
+  if (f.vy >= 0){
+    if (f.x>STAGE.x && f.x<STAGE.x+STAGE.w && oy<=STAGE.y+0.5 && f.y>=STAGE.y){ land(f, STAGE.y); }
+    else if (!f.platDrop) for (const p of PLATS) if (f.x>p.x && f.x<p.x+p.w && oy<=p.y+0.5 && f.y>=p.y){ land(f,p.y); break; }
+  }
+  // stage side walls
+  if (f.y>STAGE.y+2 && f.y<STAGE.y+STAGE.h+60 && f.x>STAGE.x-14 && f.x<STAGE.x+STAGE.w+14){
+    f.x = f.x < STAGE.x+STAGE.w/2 ? STAGE.x-14 : STAGE.x+STAGE.w+14; f.vx = 0;
+  }
+  if (f.x<BLAST.l||f.x>BLAST.r||f.y>BLAST.b||f.y<BLAST.t) ko(f);
+}
+function land(f, y){ f.y=y; if (f.state==='hurt' && f.vy>6){ f.vy*=-0.4; f.y=y-1; return; } f.vy=0; f.ground=true; f.jumps=1; f.fastfall=false; f.helpless=false; if(f.state==='airdodge'){ f.state='idle'; f.lag=10; } }
+function ko(f){ f.stocks--; f.dead = f.stocks>0 ? 90 : -1; f.state='idle'; f.move=null; f.hitstun=0; f.vx=f.vy=0; f.x=W/2; f.y=-9999; }
+
+function knock(def, m, dir, atk){
+  if (def.inv || def.dead) return;
+  if (def.shieldOn){ def.shield -= m.dmg*0.9; def.lag = Math.round(m.dmg*0.45)+2; def.vx = dir*m.dmg*0.25; hitstop = 4; return; }
+  def.pct += m.dmg;
+  // genre-standard percent knockback shape (simplified)
+  const p = def.pct, d = m.dmg;
+  const kb = ((((p/10 + p*d/20) * 200/(P.weight+100) * 1.4) + 18) * m.kbg) + m.bkb;
+  let ang = m.ang * Math.PI/180;
+  if (m.ang===270 && def.ground) ang = 80*Math.PI/180;
+  const sp = kb * 0.09;
+  def.vx = Math.cos(ang)*sp*dir; def.vy = -Math.sin(ang)*sp;
+  def.hitstun = Math.floor(kb*0.4); def.ground = def.vy>=0 && def.ground; if (def.vy<0) def.ground=false;
+  def.state='hurt'; def.move=null; def.fastfall=false;
+  hitstop = Math.min(14, Math.floor(d/3)+3);
+  if (navigator.getGamepads && atk) rumble(def, Math.min(1, kb/150));
+}
+function rumble(f, s){
+  const s0 = slots[f.i]; if (!s0 || s0.src!=='pad') return;
+  const p = navigator.getGamepads()[s0.idx]; const a = p && p.vibrationActuator;
+  if (a && a.playEffect) a.playEffect('dual-rumble',{duration:120,strongMagnitude:s,weakMagnitude:s}).catch(()=>{});
+}
+
+function hitboxes(f){
+  if (f.state!=='attack') return [];
+  const m = MOVES[f.move]; if (!m.hb || f.t<m.start || f.t>=m.start+m.active) return [];
+  const out = [{x:f.x+m.hb.x*f.face, y:f.y+m.hb.y, r:m.hb.r, dir:f.face, m}];
+  if (m.both) out.push({x:f.x-m.hb.x*f.face, y:f.y+m.hb.y, r:m.hb.r, dir:-f.face, m});
+  return out;
+}
+function collide(){
+  for (const a of fighters) for (const h of hitboxes(a)) for (const d of fighters){
+    if (d===a || a.hitBy.has(d.i) || d.dead) continue;
+    if (Math.hypot(h.x-d.x, h.y-(d.y-40)) < h.r+26){ a.hitBy.add(d.i); knock(d, h.m, h.m.ang>90&&h.m.ang<180? -h.dir : (h.m.ang===140? -h.dir: h.dir), a); }
+  }
+  for (const p of projs){
+    p.x+=p.vx; p.vy+=0.12; p.y+=p.vy; p.life--;
+    if (p.y>STAGE.y && p.x>STAGE.x && p.x<STAGE.x+STAGE.w){ p.y=STAGE.y; p.vy*=-0.6; }
+    for (const d of fighters) if (d!==p.owner && !d.dead && Math.hypot(p.x-d.x,p.y-(d.y-40))<38){ knock(d,{dmg:5,ang:45,bkb:14,kbg:0.5}, Math.sign(p.vx), p.owner); p.life=0; }
+  }
+  projs = projs.filter(p=>p.life>0);
+}
+
+// ---- Loop (fixed 60 Hz step)
+let acc = 0, last = performance.now();
+function poll(){
+  const pads = navigator.getGamepads ? [...navigator.getGamepads()] : [];
+  pads.forEach((p,idx)=>{ if (p && p.buttons.some(b=>b.pressed)) join('pad', idx); });
+  if ([...keys].length && !slots.some(s=>s.src==='kb')) join('kb',0);
+  return slots.map(s => {
+    if (s.src==='kb') return readKeys();
+    const p = pads[s.idx]; return p ? readPad(p) : {x:0,y:0,cx:0,cy:0};
+  });
+}
+function tick(){
+  const ins = poll();
+  ins.forEach((inp,i)=>{ inp.jump = inp.jump || inp.jumpAlt; if (inp.start && !(fighters[i]&&fighters[i].prev.start)) { reset(); } });
+  if (hitstop>0){ hitstop--; ins.forEach((inp,i)=>{ if(fighters[i]) fighters[i].prev = {...inp}; }); return; }
+  fighters.forEach((f,i)=>stepFighter(f, ins[i]||{}));
+  collide(); frame++;
+}
+function loop(now){
+  acc += Math.min(100, now-last); last = now;
+  while (acc >= 1000/60){ tick(); acc -= 1000/60; }
+  draw(); drawPads(); requestAnimationFrame(loop);
+}
+
+// ---- Draw
+function draw(){
+  const s = Math.min(cv.width/W, cv.height/H); const ox = (cv.width-W*s)/2, oy=(cv.height-H*s)/2;
+  g.setTransform(1,0,0,1,0,0); g.fillStyle='#7ec8e3'; g.fillRect(0,0,cv.width,cv.height);
+  g.setTransform(s,0,0,s,ox,oy);
+  // backyard: grass + fence
+  g.fillStyle='#a8dcef'; g.fillRect(-400,0,W+800,H);
+  g.fillStyle='#c9a26b'; for (let x=-400;x<W+400;x+=36) g.fillRect(x,360,28,140);
+  g.fillStyle='#4f9a3a'; g.fillRect(STAGE.x,STAGE.y,STAGE.w,STAGE.h); g.fillStyle='#6b4a2b'; g.fillRect(STAGE.x+20,STAGE.y+STAGE.h,STAGE.w-40,90);
+  g.fillStyle='#fff'; for (let x=STAGE.x+50;x<STAGE.x+STAGE.w;x+=100) g.fillRect(x,STAGE.y+4,4,STAGE.h-8);
+  g.fillStyle='#8b5a2b'; for (const p of PLATS) g.fillRect(p.x,p.y,p.w,10);
+  for (const p of projs){ g.fillStyle='#7b3f1d'; g.beginPath(); g.ellipse(p.x,p.y,14,9,frame*0.3,0,7); g.fill(); }
+  for (const f of fighters){
+    if (f.dead) continue;
+    g.globalAlpha = f.inv && (frame>>2)&1 ? 0.5 : 1;
+    const col = COLORS[f.i];
+    const sq = f.state==='crouch'?0.7:1, hgt = 70*sq;
+    g.fillStyle = f.hitstun? '#fff' : col;
+    g.beginPath(); g.roundRect(f.x-22, f.y-hgt, 44, hgt, 14); g.fill();
+    g.fillStyle='#f5d0a9'; g.beginPath(); g.arc(f.x, f.y-hgt-14, 16, 0, 7); g.fill();
+    g.fillStyle='#000'; g.fillRect(f.x+f.face*6-2, f.y-hgt-18, 4, 4);
+    if (f.shieldOn){ g.globalAlpha=0.35; g.fillStyle=col; g.beginPath(); g.arc(f.x,f.y-42,20+f.shield*0.6,0,7); g.fill(); }
+    g.globalAlpha = 1;
+    for (const h of hitboxes(f)){ g.fillStyle='rgba(255,0,0,.45)'; g.beginPath(); g.arc(h.x,h.y,h.r,0,7); g.fill(); }
+    g.fillStyle='#000'; g.font='bold 14px system-ui'; g.textAlign='center'; g.fillText('P'+(f.i+1)+(f.move?' '+f.move:''), f.x, f.y-hgt-36);
+  }
+  g.globalAlpha=1;
+  // HUD
+  fighters.forEach((f,i)=>{
+    const x = 200 + i*240; g.fillStyle='rgba(0,0,0,.55)'; g.fillRect(x-80,H-80,180,70);
+    g.fillStyle=COLORS[i]; g.font='bold 34px system-ui'; g.textAlign='left';
+    g.fillText(f.stocks>0? Math.floor(f.pct)+'%' : 'OUT', x-64, H-36);
+    g.font='14px system-ui'; g.fillStyle='#fff'; g.fillText('P'+(i+1)+'  stocks '+Math.max(0,f.stocks), x-64, H-16);
+  });
+  if (!fighters.length){ g.fillStyle='#000'; g.font='bold 40px system-ui'; g.textAlign='center'; g.fillText('Press any button on a controller to join', W/2, 220); }
+}
+const padsEl = document.getElementById('pads');
+let padTick = 0;
+function drawPads(){
+  if (++padTick % 6) return;
+  const pads = navigator.getGamepads ? [...navigator.getGamepads()].filter(Boolean) : [];
+  padsEl.innerHTML = pads.length ? pads.map(p => {
+    const slot = slots.findIndex(s=>s.src==='pad'&&s.idx===p.index);
+    return `<div class="pad">#${p.index} ${slot>=0?'= P'+(slot+1):'(press a button to join)'}  ${p.id.slice(0,48)}  mapping:${p.mapping||'none'}\naxes ${p.axes.map(a=>a.toFixed(2)).join(' ')}\nbtns ${p.buttons.map((b,i)=>b.pressed?i:'·').join(' ')}</div>`;
+  }).join('') : '<div class="pad">No controller detected yet — plug one in and press a button (browsers only expose pads after a button press).</div>';
+}
+padsEl.insertAdjacentHTML('afterend','');
+const help = document.createElement('div');
+help.style.cssText='position:fixed;right:10px;top:46px;background:rgba(0,0,0,.6);padding:8px 10px;border-radius:6px;font:12px system-ui;white-space:pre;pointer-events:none';
+help.textContent = 'Controller (standard layout)\nLeft stick / D-pad  move · tap down = fast-fall / drop platform\nA  attack (tilts by direction, aerials in air)\nB or X  special (neutral / side / up = recovery / down)\nY  jump (tap = short hop, hold = full hop)\nBumpers/Triggers  shield · in air = air dodge (into ground = wavedash)\nhold shield on landing = L-cancel\nRight stick  smash attacks\nStart  reset match';
+document.body.appendChild(help);
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

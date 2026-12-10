@@ -1,0 +1,39 @@
+// menus/title.js — title screen: logo (ui.json "title" art or code-drawn text), press any key / click / button.
+import { app, h } from '../app.js';
+
+let cleanup = [];
+app.registerScreen('title', {
+  title: 'Title',
+  noHistory: true,
+  mount(el) {
+    el.classList.add('screen-title');
+    let done = false;
+    const go = () => { if (done) return; done = true; app.sfx('uiSelect'); app.go('main', {}, { stack: [] }); };
+    const logo = app.ui('title');
+    const art = logo ? app.imgEl(logo.src, { cls: 'title-logo', alt: 'Backyard Kids Smash', short: 'title art missing:' }) : null;
+    el.append(
+      h('div', { class: 'title-text' }, 'Backyard Kids', h('br'), 'Smash', h('small', { text: '4-player Smash-style brawler' })),
+      art ? h('div', { style: { marginTop: '14px' } }, art) : (app.assets.ui ? null : h('div', { class: 'bad', text: 'asset missing: ui.json (title art)' })),
+      h('div', { class: 'press', text: 'PRESS ANY KEY / BUTTON / CLICK' }),
+      h('div', { class: 'title-foot', text: 'Characters, art, sound: extracted from Backyard Football (Humongous Entertainment) for local testing - not included in this public build' }),
+    );
+    el.setAttribute('data-nav', ''); el.setAttribute('data-nav-default', '');
+    el.addEventListener('click', go);
+    const key = e => { if (e.ctrlKey || e.altKey || e.metaKey || e.key === 'Escape' || e.key === 'F5' || e.key === 'F12' || /^F\d+$/.test(e.key)) return; if (['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return; e.preventDefault(); go(); };
+    addEventListener('keydown', key);
+    // gamepad: any button
+    let raf = 0, base = null;
+    const pad = () => {
+      raf = requestAnimationFrame(pad);
+      const ps = navigator.getGamepads ? [...navigator.getGamepads()].filter(Boolean) : [];
+      const now = ps.map(p => p.buttons.some(b => b.pressed));
+      if (!base) { base = now; return; }
+      if (now.some((v, i) => v && !base[i])) go();
+      base = now;
+    };
+    raf = requestAnimationFrame(pad);
+    cleanup = [() => removeEventListener('keydown', key), () => cancelAnimationFrame(raf)];
+    app.music('title');
+  },
+  unmount() { cleanup.forEach(f => f()); cleanup = []; },
+});

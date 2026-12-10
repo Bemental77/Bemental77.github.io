@@ -1,0 +1,49 @@
+// menus/options.js — volumes, stocks, time, default CPU level, items, fullscreen. Persists via app.saveSettings().
+import { app, h } from '../app.js';
+
+const TIMES = [null, 60, 120, 180, 240, 300, 420, 600];
+const timeLabel = t => (t == null ? 'Off' : (t / 60) + ' min');
+
+app.registerScreen('options', {
+  title: 'Options',
+  mount(el) {
+    const s = app.settings;
+    const rows = [];
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    function row(label, get, set, kind, extra = {}) {
+      const num = h('span', { class: 'num' });
+      const bar = kind === 'vol' ? h('div', { class: 'bar' }, h('i')) : null;
+      const left = h('span', { class: 'ar', text: '<' }), right = h('span', { class: 'ar', text: '>' });
+      const r = h('div', { class: 'orow', 'data-nav': true, 'data-nav-adjust': true, role: 'slider' }, h('b', { text: label }), h('div', { class: 'val' }, left, bar, num, right));
+      const paint = () => { const v = get(); num.textContent = extra.fmt ? extra.fmt(v) : String(v); if (bar) bar.firstChild.style.width = Math.round(v * 100) + '%'; };
+      const change = d => { set(d); app.saveSettings(); paint(); if (extra.after) extra.after(); };
+      r.addEventListener('nav-adjust', e => change(e.detail.dir));
+      left.addEventListener('click', e => { e.stopPropagation(); change(-1); });
+      right.addEventListener('click', e => { e.stopPropagation(); change(1); });
+      r.addEventListener('click', e => {
+        if (bar && bar.contains(e.target)) { const b = bar.getBoundingClientRect(); const f = clamp((e.clientX - b.left) / b.width, 0, 1); set(null, Math.round(f * 20) / 20); app.saveSettings(); paint(); if (extra.after) extra.after(); }
+        else if (!left.contains(e.target) && !right.contains(e.target)) change(extra.clickDir || 1);
+      });
+      paint(); rows.push(r); return r;
+    }
+    const vol = (label, key, ch) => row(label, () => s[key], (d, abs) => { s[key] = abs != null ? abs : clamp(Math.round((s[key] + d * 0.05) * 100) / 100, 0, 1); }, 'vol', { fmt: v => Math.round(v * 100) + '%', after: () => { app.sfx(ch); } });
+    vol('Music volume', 'musicVol', 'uiMove');
+    vol('SFX volume', 'sfxVol', 'uiSelect');
+    vol('Voice volume', 'voiceVol', 'uiMove');
+    row('Stocks', () => s.stocks, d => { s.stocks = clamp(s.stocks + d, 1, 99); }, 'n');
+    row('Time limit', () => s.time, d => { const i = TIMES.indexOf(s.time); s.time = TIMES[(Math.max(0, i) + d + TIMES.length) % TIMES.length]; }, 'n', { fmt: timeLabel });
+    row('Default CPU level', () => s.cpuLevel, d => { s.cpuLevel = clamp(s.cpuLevel + d, 1, 9); }, 'n');
+    row('Items', () => s.items, () => { s.items = !s.items; }, 'n', { fmt: v => (v ? 'On' : 'Off') });
+    row('Fullscreen', () => !!document.fullscreenElement, () => { app.toggleFullscreen(); }, 'n', { fmt: v => (v ? 'On' : 'Off'), after: () => setTimeout(() => { const n = el.querySelector('[data-fs] .num'); if (n) n.textContent = document.fullscreenElement ? 'On' : 'Off'; }, 250) }).setAttribute('data-fs', '');
+    rows[0].setAttribute('data-nav-default', '');
+    el.append(
+      h('div', { class: 'topbar' }, h('h1', { text: 'Options' }), h('div', { class: 'grow' }), h('div', { class: 'hint', html: '<kbd>Left</kbd>/<kbd>Right</kbd> change &nbsp; <kbd>Esc</kbd> back' })),
+      h('div', { class: 'opt-list' }, ...rows,
+        h('div', { class: 'btn', 'data-nav': true, onclick: () => app.go('controls'), text: 'Controls (view mapping)' }),
+        h('div', { class: 'btn danger', 'data-nav': true, onclick: () => { Object.assign(app.settings, { musicVol: 0.6, sfxVol: 0.8, voiceVol: 0.8, stocks: 3, time: null, items: false, cpuLevel: 5 }); app.saveSettings(); app.go('options', {}, { replace: true }); app.toast('Options reset to defaults'); }, text: 'Reset options to defaults' }),
+        h('div', { class: 'btn', 'data-nav': true, onclick: () => app.back(), text: 'Back' }),
+      ),
+    );
+    app.music('menu');
+  },
+});

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Backyard Smash - input demo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  body{font:14px system-ui,sans-serif;background:#10161c;color:#e8eef3;margin:0;padding:14px 18px 40px}
+  h1{font-size:20px;margin:0 0 4px} h2{font-size:15px;margin:18px 0 6px;border-bottom:1px solid #2c3a46;padding-bottom:3px}
+  .pads{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+  .pad{background:#18212a;border-radius:6px;padding:8px 10px;opacity:.45} .pad.on{opacity:1;outline:1px solid #2f6fb0}
+  .pad b{font-size:15px}
+  .stick{position:relative;width:64px;height:64px;border:1px solid #3a4a58;border-radius:50%;display:inline-block;margin:4px 8px 4px 0;vertical-align:middle}
+  .dot{position:absolute;width:10px;height:10px;border-radius:50%;background:#5fd08a;left:27px;top:27px}
+  .dot.c{background:#e0a850}
+  .btns{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}
+  .btn{padding:1px 6px;border-radius:3px;background:#27333f;color:#7d92a3;font-size:12px} .btn.d{background:#2f6fb0;color:#fff} .btn.p{outline:2px solid #ffd24a}
+  .n{color:#8aa0b2;font-size:12px}
+  table{border-collapse:collapse;font-size:13px} td,th{border:1px solid #2c3a46;padding:2px 8px;text-align:left} th{background:#18212a}
+  #log{white-space:pre-wrap;font:12px ui-monospace,Consolas,monospace;background:#0b0f13;padding:8px;border-radius:5px;height:150px;overflow:auto}
+  button{background:#2f6fb0;color:#fff;border:0;border-radius:4px;padding:3px 9px;cursor:pointer;font:inherit}
+  input[type=text]{background:#0b0f13;color:#e8eef3;border:1px solid #2c3a46;border-radius:4px;padding:2px 6px}
+</style></head><body>
+<h1>Backyard Kids Smash - input demo</h1>
+<div class="n">Press keys / gamepad buttons. Keyboard 1 = WASD+J K L U I Space Enter, Keyboard 2 = arrows + , . / ; ' Right-Shift Backspace. Gamepads appear after you press a button on them (browser rule). Yellow outline = pressed this frame (edge).</div>
+<h2>Controllers</h2>
+<div class="pads" id="pads"></div>
+<h2>Menu input (all controllers merged: arrows, WASD, Enter/Space, Esc/Backspace, every pad)</h2>
+<div id="menu" class="btns"></div>
+<h2>Events <button id="clr">clear</button> <label class="n"><input type="checkbox" id="rum" checked> rumble test on pad "atk" press</label> <span class="n"> typing test: <input type="text" id="typing" placeholder="keys here are ignored by the game"></span></h2>
+<div id="log"></div>
+<h2>Controls table (what the Controls screen shows)</h2>
+<div id="table"></div>
+<script type="module">
+import { InputManager, controlsTable, FIELDS, BUTTONS, MENU_FIELDS } from './input.js';
+const $ = (s) => document.querySelector(s);
+const input = new InputManager();
+window.demo = { input };
+const logEl = $('#log'); window.__log = [];
+const log = (m) => { window.__log.push(m); logEl.textContent += m + '\n'; logEl.scrollTop = logEl.scrollHeight; };
+$('#clr').onclick = () => { logEl.textContent = ''; window.__log.length = 0; };
+input.on('connect', (id, info) => log('CONNECT ' + id + '  ' + info.id + ' [' + info.mapping + ', ' + info.style + ']'));
+input.on('disconnect', (id) => log('DISCONNECT ' + id));
+input.onAnyButton((id, name) => { log('BUTTON ' + id + ' ' + name); if (id.startsWith('pad') && name === 'atk' && $('#rum').checked) input.rumble(id, 0.6, 150); });
+
+const ids = ['kb0', 'kb1', 'pad0', 'pad1', 'pad2', 'pad3'];
+const padsEl = $('#pads');
+const cards = {};
+for (const id of ids) {
+  const d = document.createElement('div'); d.className = 'pad';
+  d.innerHTML = `<b>${id}</b> <span class="n" data-i="info"></span><br><span class="stick"><span class="dot" data-d="move"></span></span><span class="stick"><span class="dot c" data-d="c"></span></span><span class="n" data-i="axes"></span><div class="btns" data-i="btns"></div>`;
+  padsEl.appendChild(d); cards[id] = d;
+  const bt = d.querySelector('[data-i=btns]');
+  for (const f of [...BUTTONS, ...MENU_FIELDS]) { const s = document.createElement('span'); s.className = 'btn'; s.textContent = f; s.dataset.f = f; bt.appendChild(s); }
+}
+const menuEl = $('#menu');
+for (const f of MENU_FIELDS) { const s = document.createElement('span'); s.className = 'btn'; s.textContent = f; s.dataset.f = f; menuEl.appendChild(s); }
+
+function frame() {
+  const st = input.poll();
+  const conn = input.connected();
+  for (const id of ids) {
+    const s = st[id], d = cards[id];
+    d.classList.toggle('on', conn.includes(id));
+    const info = id.startsWith('pad') ? input.padInfo(id) : null;
+    d.querySelector('[data-i=info]').textContent = id.startsWith('pad') ? (info ? info.id.slice(0, 44) + ' [' + info.mapping + ']' : 'not connected') : 'keyboard';
+    d.querySelector('[data-d=move]').style.transform = `translate(${s.x * 27}px,${s.y * 27}px)`;
+    d.querySelector('[data-d=c]').style.transform = `translate(${s.cx * 27}px,${s.cy * 27}px)`;
+    d.querySelector('[data-i=axes]').textContent = `x ${s.x.toFixed(2)} y ${s.y.toFixed(2)} | cx ${s.cx.toFixed(2)} cy ${s.cy.toFixed(2)}`;
+    for (const b of d.querySelectorAll('.btn')) { const f = b.dataset.f; b.classList.toggle('d', !!s[f]); b.classList.toggle('p', input.pressed(id, f)); }
+  }
+  for (const b of menuEl.querySelectorAll('.btn')) { const f = b.dataset.f; b.classList.toggle('d', input.menuHeld(f)); b.classList.toggle('p', !!input.menuPressed(f)); }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+const t = controlsTable('xbox');
+$('#table').innerHTML = '<table><tr><th>Action</th><th>Keyboard 1</th><th>Keyboard 2</th><th>Gamepad</th></tr>' + t.map((r) => `<tr><td>${r.action}</td><td>${r.kb0}</td><td>${r.kb1}</td><td>${r.pad}</td></tr>`).join('') + '</table>';
+</script></body></html>
