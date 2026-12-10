@@ -3,7 +3,8 @@ import { Nav } from './menus/nav.js';
 
 const BASE = new URL('.', import.meta.url).href;
 const SETTINGS_KEY = 'bys.settings.v1';
-const DEFAULT_SETTINGS = { musicVol: 0.6, sfxVol: 0.8, voiceVol: 0.8, stocks: 3, time: null, items: false, cpuLevel: 5 };
+// tapJump: gamepads only - flicking the stick up jumps (config.tapJump -> engine). Keyboards always use the jump key.
+const DEFAULT_SETTINGS = { musicVol: 0.6, sfxVol: 0.8, voiceVol: 0.8, stocks: 3, time: null, cpuLevel: 5, tapJump: true };
 const ASSET_FILES = ['kids', 'colors', 'stages', 'ui', 'audio'];
 
 // ---------------------------------------------------------------- tiny DOM helper
@@ -194,7 +195,7 @@ const app = {
   },
   async loadModules() {
     const want = [
-      ['engine/audio.js', 'audio'], ['engine/input.js', 'input'], ['engine/sprites.js', 'sprites'], ['engine/battle.js', 'battle'], ['profiles.js', 'profiles'],
+      ['engine/audio.js', 'audio'], ['engine/input.js', 'input'], ['engine/sprites.js', 'sprites'], ['engine/stagedata.js', 'stagedata'], ['engine/stagedraw.js', 'stagedraw'], ['engine/battle.js', 'battle'], ['profiles.js', 'profiles'],
       ['menus/profiles.js', 'profilesScreen'], ['menus/profile-edit.js', 'profileEdit'], ['menus/testlab.js', 'testlab'],
     ];
     let changed = false;
@@ -228,7 +229,7 @@ const app = {
   // The "Re-check assets" button on the main menu still re-checks on demand.
   startPolling() {
     if (app._poll) return;
-    const want = ['audio', 'input', 'sprites', 'battle', 'profiles', 'profilesScreen', 'profileEdit', 'testlab'];
+    const want = ['audio', 'input', 'sprites', 'stagedata', 'stagedraw', 'battle', 'profiles', 'profilesScreen', 'profileEdit', 'testlab'];
     const POLL_IDLE_LIMIT = 5;
     let idle = 0, busy = false;
     app._poll = setInterval(async () => {
@@ -254,6 +255,8 @@ const app = {
     let s = {};
     try { s = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') || {}; } catch (e) { s = {}; }
     app.settings = { ...DEFAULT_SETTINGS, ...s };
+    delete app.settings.items;  // items are not built: drop the old saved flag
+    app.settings.tapJump = app.settings.tapJump !== false;
     return app.settings;
   },
   saveSettings() { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(app.settings)); } catch (e) { /* ignore */ } app.applyVolumes(); },
@@ -315,7 +318,32 @@ const app = {
   },
 
   // ---- matches
-  startMatch(config) { app.lastConfig = config; app.go('battle', { config }); },
+  /** true for a platform-fighter Stage (engine/stagedata.js shape), false for an old stages.json entry / {id} stub / nothing */
+  isEngineStage(st) { return !!(st && Array.isArray(st.solids) && Array.isArray(st.plats) && st.blast); },
+  /** engine/stagedata.js namespace (STAGES, getStage, ...) or null if it cannot be loaded */
+  async stageData() {
+    const m = app.mods.stagedata || await app.softImport('engine/stagedata.js', 'stagedata');
+    return m && Array.isArray(m.STAGES) && m.STAGES.length ? m : null;
+  },
+  /** Any stage-ish value -> a real engine Stage from STAGES: a Stage is returned as is, an {id} is looked up, anything else (Test Lab hands over stages.json entries) gets a random STAGES entry. null if stagedata.js is not available. */
+  async resolveStage(stage) {
+    const m = await app.stageData();
+    if (!m) return null;
+    if (app.isEngineStage(stage)) return stage;
+    const byId = stage && stage.id && typeof m.getStage === 'function' ? m.getStage(stage.id) : null;
+    return byId || m.STAGES[Math.floor(Math.random() * m.STAGES.length)];
+  },
+  /** config.tapJump for the current Options. The engine reads config.tapJump (when not null) as an override for EVERY controller, so a plain `true` would also turn on stick-up-to-jump for keyboards (W / Up arrow would jump). So: Off -> false (nobody), On -> undefined = the engine default (gamepads on, keyboards off). */
+  tapJumpConfig() { return app.settings && app.settings.tapJump === false ? false : undefined; },
+  /** Starts a match. config.stage is normalised to an engine Stage (so every caller - stage select, Test Lab quick fight, rematch - is valid); config.tapJump follows the current Options and items is forced off. */
+  startMatch(config) {
+    const run = cfg => {
+      const c = { ...cfg, items: false, tapJump: app.tapJumpConfig() };
+      app.lastConfig = c; app.go('battle', { config: c });
+    };
+    if (app.isEngineStage(config.stage)) { run(config); return; }
+    app.resolveStage(config.stage).then(st => run(st ? { ...config, stage: st } : config), e => { console.error('[shell] resolveStage', e); run(config); });
+  },
 
   // ---- toast
   toast(text, ms = 2400) {

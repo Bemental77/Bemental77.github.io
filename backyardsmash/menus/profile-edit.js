@@ -199,7 +199,6 @@ function register(app) {
       cycleRow('Controller', ctrl, () => draft.controller, (v) => { draft.controller = v; }, 'cy-ctrl'),
       cycleRow('Stocks', inh([1, 2, 3, 4, 5, 7, 10]), () => (draft.settings.stocks == null ? 'inherit' : draft.settings.stocks), (v) => setSetting('stocks', v), 'cy-stocks'),
       cycleRow('CPU level', inh([1, 2, 3, 4, 5, 6, 7, 8, 9]), () => (draft.settings.cpuLevel == null ? 'inherit' : draft.settings.cpuLevel), (v) => setSetting('cpuLevel', v), 'cy-cpu'),
-      cycleRow('Items', inh([false, true], (v) => (v ? 'On' : 'Off')), () => (draft.settings.items == null ? 'inherit' : draft.settings.items), (v) => setSetting('items', v), 'cy-items'),
       cycleRow('Time limit', inh([null, 120, 180, 300, 480], (v) => (v === null ? 'None' : v / 60 + ' min')), () => (!('time' in draft.settings) ? 'inherit' : draft.settings.time), (v) => setSetting('time', v), 'cy-time'));
   }
 

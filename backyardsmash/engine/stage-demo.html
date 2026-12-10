@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stage demo - Backyard Kids Smash</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #101018; overflow: hidden; font: 12px/1.35 Consolas, "Courier New", monospace; color: #e8e8f0; }
+  canvas#c { display: block; width: 100vw; height: 100vh; cursor: grab; }
+  canvas#c.drag { cursor: grabbing; }
+  #hud { position: fixed; left: 8px; top: 8px; background: rgba(8,8,20,.72); padding: 6px 9px; border-radius: 6px; max-width: 520px; white-space: pre; pointer-events: none; }
+  #help { position: fixed; right: 8px; top: 8px; background: rgba(8,8,20,.72); padding: 6px 9px; border-radius: 6px; white-space: pre; pointer-events: none; }
+  #tabs { position: fixed; left: 8px; bottom: 8px; display: flex; gap: 4px; flex-wrap: wrap; }
+  #tabs button { font: inherit; background: rgba(8,8,20,.8); color: #e8e8f0; border: 1px solid #55557a; border-radius: 4px; padding: 3px 7px; cursor: pointer; }
+  #tabs button.on { background: #ffd23c; color: #1a1a2a; border-color: #ffd23c; }
+  body.clean #hud, body.clean #help, body.clean #tabs { display: none; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"></div>
+<div id="help">drag = pan   wheel = zoom
+1..8 or [ ] = stage
+O = overlays (surfaces / ledges / blast / spawns)
+F = frame the whole stage   G = game-like camera
+T = thumbnails grid   Space = pause time
+H = hide UI   K = kids move (arrows + Z jump)</div>
+<div id="tabs"></div>
+<script type="module">
+import { STAGES, getStage, platRect, validateStage, stageExtents } from './stagedata.js';
+import * as draw from './stagedraw.js';
+
+const q = new URLSearchParams(location.search);
+const cv = document.getElementById('c'), hud = document.getElementById('hud'), tabs = document.getElementById('tabs');
+const ctx = cv.getContext('2d');
+let stage = getStage(q.get('stage')) || STAGES[0];
+let overlay = q.get('overlay') === '1', paused = q.get('pause') === '1', showThumbs = q.get('thumbs') === '1', playKids = q.get('kids') === '1';
+let t = +(q.get('t') || 0);
+const cam = { cx: 0, cy: 25, pxPerU: 4.6 };
+const COLORS = ['#ff5a5a', '#4aa8ff', '#ffd23c', '#5fe08a'];
+if (q.get('clean') === '1') document.body.classList.add('clean');
+
+// test kids (simple rectangles) : spawn positions
+let kids = [];
+function resetKids() {
+  kids = stage.spawns.map((s, i) => ({ x: s.x, y: s.y, vx: 0, vy: 0, face: s.face, c: COLORS[i], h: 9.2, hw: 3.3, ground: true }));
+}
+function frame() {
+  const ext = stageExtents(stage), W = cv.width, H = cv.height;
+  const xSpan = ext.x1 - ext.x0 + 70;
+  cam.pxPerU = Math.min(W / xSpan, H / (Math.max(ext.y1 + 55, 80)));
+  cam.cx = (ext.x0 + ext.x1) / 2; cam.cy = (H / 2 / cam.pxPerU) + ext.y0 - 12;
+}
+function gameCam() { cam.pxPerU = Math.max(stage.cam.zoomMin, 0.75) * 6.25; cam.cx = 0; cam.cy = 24; }
+function setStage(id) {
+  stage = getStage(id) || stage; history.replaceState(null, '', `?stage=${stage.id}` + (overlay ? '&overlay=1' : ''));
+  resetKids(); buildTabs();
+  if (q.get('zoom')) { cam.pxPerU = +q.get('zoom') * 6.25; cam.cx = +(q.get('cx') || 0); cam.cy = +(q.get('cy') || 24); } else gameCam();
+  const errs = validateStage(stage); window.__stageErrors = errs;
+}
+function buildTabs() {
+  tabs.innerHTML = '';
+  STAGES.forEach((s, i) => { const b = document.createElement('button'); b.textContent = `${i + 1} ${s.id}`; if (s === stage) b.className = 'on'; b.onclick = () => setStage(s.id); tabs.appendChild(b); });
+}
+function size() { const d = Math.min(window.devicePixelRatio || 1, 2); cv.width = Math.round(innerWidth * (q.get('dpr') ? +q.get('dpr') : 1)); cv.height = Math.round(innerHeight * (q.get('dpr') ? +q.get('dpr') : 1)); }
+addEventListener('resize', size); size();
+
+// pan / zoom
+let drag = null;
+cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, cx: cam.cx, cy: cam.cy }; cv.classList.add('drag'); cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove', e => { if (!drag) return; const k = cv.width / cv.clientWidth; cam.cx = drag.cx - (e.clientX - drag.x) * k / cam.pxPerU; cam.cy = drag.cy + (e.clientY - drag.y) * k / cam.pxPerU; });
+cv.addEventListener('pointerup', () => { drag = null; cv.classList.remove('drag'); });
+cv.addEventListener('wheel', e => {
+  e.preventDefault();
+  const k = cv.width / cv.clientWidth, mx = e.offsetX * k, my = e.offsetY * k;
+  const wx = cam.cx + (mx - cv.width / 2) / cam.pxPerU, wy = cam.cy - (my - cv.height / 2) / cam.pxPerU;
+  cam.pxPerU = Math.max(1.2, Math.min(14, cam.pxPerU * Math.exp(-e.deltaY * 0.0015)));
+  cam.cx = wx - (mx - cv.width / 2) / cam.pxPerU; cam.cy = wy + (my - cv.height / 2) / cam.pxPerU;
+}, { passive: false });
+const keys = {};
+addEventListener('keydown', e => {
+  keys[e.key] = true; const n = +e.key;
+  if (n >= 1 && n <= STAGES.length) setStage(STAGES[n - 1].id);
+  else if (e.key === '[' || e.key === ']') { const i = STAGES.indexOf(stage); setStage(STAGES[(i + (e.key === ']' ? 1 : STAGES.length - 1)) % STAGES.length].id); }
+  else if (e.key === 'o' || e.key === 'O') overlay = !overlay;
+  else if (e.key === 'f' || e.key === 'F') frame();
+  else if (e.key === 'g' || e.key === 'G') gameCam();
+  else if (e.key === 't' || e.key === 'T') showThumbs = !showThumbs;
+  else if (e.key === 'h' || e.key === 'H') document.body.classList.toggle('clean');
+  else if (e.key === 'k' || e.key === 'K') playKids = !playKids;
+  else if (e.key === ' ') { paused = !paused; e.preventDefault(); }
+});
+addEventListener('keyup', e => { keys[e.key] = false; });
+
+// ---- tiny kid physics (demo only): lets you walk/jump kid 1 around to look at ledges and platforms
+function stepKids() {
+  if (!playKids) return;
+  const k = kids[0], G = 0.095, ax = (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0);
+  k.vx = ax * 1.1; if (ax) k.face = ax;
+  if ((keys.z || keys.Z) && k.ground) { k.vy = 2.3; k.ground = false; } else if ((keys.z || keys.Z) && !k.dj && !k.ground && !k.zHeld) { k.vy = 2.2; k.dj = true; }
+  k.zHeld = !!(keys.z || keys.Z); k.vy = Math.max(-1.7, k.vy - (k.ground ? 0 : G)); const py = k.y;
+  k.x += k.vx; k.y += k.vy; k.ground = false;
+  const drop = keys.ArrowDown;
+  for (const s of stage.solids) { // walls & tops
+    if (k.x + k.hw > s.x0 && k.x - k.hw < s.x1 && k.y < s.top && k.y + k.h > s.bottom) {
+      if (py >= s.top - 0.01 && k.vy <= 0) { k.y = s.top; k.vy = 0; k.ground = true; k.dj = false; }
+      else if (py + k.h <= s.bottom + 0.01) { k.y = s.bottom - k.h; k.vy = 0; }
+      else { if (k.x < (s.x0 + s.x1) / 2) k.x = s.x0 - k.hw; else k.x = s.x1 + k.hw; }
+    }
+  }
+  for (const p of stage.plats) {
+    const r = platRect(p, t);
+    if (!drop && k.vy <= 0 && k.x > r.x0 && k.x < r.x1 && py >= r.y - r.vy - 0.01 && k.y <= r.y) { k.y = r.y; k.vy = 0; k.ground = true; k.dj = false; }
+    if (k.ground && Math.abs(k.y - r.y) < 0.01 && k.x > r.x0 && k.x < r.x1) { k.x += r.vx; k.y = r.y; }
+  }
+  if (k.y < stage.blast.b || k.y > stage.blast.t || k.x < stage.blast.l || k.x > stage.blast.r) { const s = stage.spawns[0]; k.x = s.x; k.y = s.y + 20; k.vy = 0; }
+}
+
+function drawOverlay() {
+  const W = cv.width, H = cv.height, S = cam.pxPerU, sx = x => W / 2 + (x - cam.cx) * S, sy = y => H / 2 - (y - cam.cy) * S;
+  ctx.save(); ctx.lineWidth = 2; ctx.font = '12px Consolas, monospace';
+  for (const s of stage.solids) {
+    ctx.strokeStyle = '#18e0ff'; ctx.strokeRect(sx(s.x0), sy(s.top), (s.x1 - s.x0) * S, (s.top - s.bottom) * S);
+    for (const side of ['L', 'R']) if (s['ledge' + side]) {
+      const x = side === 'L' ? s.x0 : s.x1; ctx.fillStyle = '#ff8a1a'; ctx.beginPath(); ctx.arc(sx(x), sy(s.top), 5, 0, 7); ctx.fill();
+      // grab box sketch: 14u outside, [-4,+10] vertical from the corner (contract hint)
+      ctx.strokeStyle = 'rgba(255,138,26,.8)'; ctx.setLineDash([4, 3]); const gx0 = side === 'L' ? s.x0 - 14 : s.x0 + (s.x1 - s.x0); ctx.strokeRect(sx(side === 'L' ? x - 14 : x), sy(s.top + 10), 14 * S, 14 * S); ctx.setLineDash([]);
+      ctx.fillStyle = '#ffcf99'; ctx.fillText(`${s.id}:${side}`, sx(x) + 6, sy(s.top) - 8);
+    }
+  }
+  for (const p of stage.plats) {
+    const r = platRect(p, t); ctx.strokeStyle = p.move ? '#ff3df0' : '#ffe23c'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(sx(r.x0), sy(r.y)); ctx.lineTo(sx(r.x1), sy(r.y)); ctx.stroke(); ctx.lineWidth = 2;
+    ctx.fillStyle = ctx.strokeStyle; ctx.fillText(p.id + (p.move ? ` ${p.move.ax}±${p.move.amp}` : ''), sx(r.x0) + 3, sy(r.y) - 5);
+  }
+  const B = stage.blast; ctx.strokeStyle = '#ff3b3b'; ctx.setLineDash([10, 6]); ctx.strokeRect(sx(B.l), sy(B.t), (B.r - B.l) * S, (B.t - B.b) * S);
+  const C = stage.cam; ctx.strokeStyle = '#5fe08a'; ctx.strokeRect(sx(C.minX), sy(C.maxY), (C.maxX - C.minX) * S, (C.maxY - C.minY) * S); ctx.setLineDash([]);
+  stage.spawns.forEach((s, i) => { ctx.strokeStyle = COLORS[i]; ctx.beginPath(); ctx.arc(sx(s.x), sy(s.y), 6, 0, 7); ctx.stroke(); ctx.fillStyle = COLORS[i]; ctx.fillText('P' + (i + 1), sx(s.x) - 7, sy(s.y) + 18); });
+  const R = stage.respawn; ctx.strokeStyle = '#fff'; ctx.strokeRect(sx(R.x - 8), sy(R.y), 16 * S, 2 * S); ctx.fillStyle = '#fff'; ctx.fillText('respawn', sx(R.x) - 20, sy(R.y) - 6);
+  // 28u full-hop ruler from the main surface
+  ctx.strokeStyle = '#fff'; ctx.setLineDash([2, 3]); ctx.beginPath(); const m = stage.solids[0]; ctx.moveTo(sx(m.x0 - 8), sy(0)); ctx.lineTo(sx(m.x0 - 8), sy(27.8)); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = '#fff'; ctx.fillText('hop 27.8u', sx(m.x0 - 8) - 62, sy(27.8));
+  ctx.restore();
+}
+
+let acc = 0, last = performance.now(), ms = 0, frames = 0, fpsT = performance.now(), fps = 0;
+function loop(now) {
+  const dt = Math.min(100, now - last); last = now; acc += dt;
+  while (acc >= 1000 / 60) { acc -= 1000 / 60; if (!paused) { t++; } stepKids(); }
+  const W = cv.width, H = cv.height;
+  const t0 = performance.now();
+  const camObj = { cx: cam.cx, cy: cam.cy, pxPerU: cam.pxPerU, w: W, h: H, sx: x => W / 2 + (x - cam.cx) * cam.pxPerU, sy: y => H / 2 - (y - cam.cy) * cam.pxPerU };
+  draw.drawStageBack(ctx, stage, camObj, t, W, H);
+  draw.drawStageFront(ctx, stage, camObj, t, W, H);   // same order as render.js: back, front, then the fighters on top
+  // test kids
+  const S = cam.pxPerU;
+  kids.forEach((k, i) => {
+    if (!playKids && stage) { /* stationary at spawn but ride moving plats */ }
+    const x = camObj.sx(k.x), y = camObj.sy(k.y);
+    ctx.fillStyle = k.c; ctx.globalAlpha = 0.92; ctx.fillRect(x - k.hw * S, y - k.h * S, 2 * k.hw * S, k.h * S); ctx.globalAlpha = 1;
+    ctx.fillStyle = '#0008'; ctx.fillRect(x + (k.face > 0 ? 0.5 : -1.7) * S, y - 7.4 * S, 1.2 * S, 1.2 * S);
+    ctx.strokeStyle = '#000a'; ctx.lineWidth = 1.5; ctx.strokeRect(x - k.hw * S, y - k.h * S, 2 * k.hw * S, k.h * S);
+  });
+  const dtDraw = performance.now() - t0; ms = ms * 0.95 + dtDraw * 0.05;
+  if (overlay) drawOverlay();
+  if (showThumbs) {
+    const pad = 10, tw = 256, th = 144, cols = Math.max(1, Math.floor((W - pad) / (tw + pad)));
+    ctx.fillStyle = 'rgba(0,0,0,.65)'; ctx.fillRect(0, 0, W, H);
+    STAGES.forEach((s, i) => { const x = pad + (i % cols) * (tw + pad), y = 40 + Math.floor(i / cols) * (th + 36); ctx.drawImage(draw.makeThumb(s), x, y); ctx.fillStyle = '#fff'; ctx.font = '14px Consolas'; ctx.fillText(s.name, x, y + th + 16); ctx.strokeStyle = '#fff6'; ctx.strokeRect(x, y, tw, th); });
+  }
+  frames++; if (now - fpsT > 500) { fps = frames * 1000 / (now - fpsT); frames = 0; fpsT = now; }
+  const errs = window.__stageErrors || [];
+  hud.textContent = `${stage.name} [${stage.id}]  ${stage.blurb}\nvalidate: ${errs.length ? errs.join(' | ') : 'ok'}\ndraw ${ms.toFixed(2)} ms/frame (avg)  ${fps.toFixed(0)} fps  t=${t}  zoom=${(cam.pxPerU / 6.25).toFixed(2)} (px/u ${cam.pxPerU.toFixed(2)})  cam=${cam.cx.toFixed(0)},${cam.cy.toFixed(0)}  canvas ${W}x${H}`;
+  window.__drawMs = ms;
+  requestAnimationFrame(loop);
+}
+// keep kids standing on moving platforms in the non-play mode too
+const _step = stepKids;
+setStage(stage.id);
+if (q.get('frame') === '1') frame();
+requestAnimationFrame(loop);
+window.__demo = { cam, get stage() { return stage; }, setStage, STAGES, draw, frame, gameCam, setT: v => { t = v; }, set overlay(v) { overlay = v; }, set paused(v) { paused = v; }, set thumbs(v) { showThumbs = v; } };
+</script>
+</body>
+</html>

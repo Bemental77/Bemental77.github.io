@@ -1,153 +1,218 @@
-// engine/battle.js — Smash-style brawler on a 2.5D ground plane (x,y) + height z. 2..4 fighters, humans and CPUs.
-// Public API (see CONTRACT.md): createBattle(config) -> Battle; battle.step(inputsArray) @60Hz; battle.draw(ctx,w,h);
-// battle.state 'countdown'|'fight'|'ended'; battle.results; battle.pause()/resume(). Extra: prepareBattle(config), battle.ready, stepPolled(polled).
-import { loadKid, loadImage, loadJSON, loadColors, colorsFor, getColored, getSilhouette, frameFor, frameForProgress, drawFrame, frameBox, dirFromVector, vectorFromDir, DIRS } from './sprites.js';
-import { loadMoveData, buildMoveset, moveDataSync, KB_SCALE } from './moves.js';
+// engine/battle.js - Melee-style SIDE-VIEW 2D PLATFORM FIGHTER sim + glue. Owner: CORE agent. Spec: build/CONTRACT-2D.md section 6.
+// World: x right, y UP (feet), units "u" ~ Melee units, fixed 60 Hz (battle.step() = 1 tick). No DOM at module level: runs in plain node
+// (config.headless=true, or no `document`). The sim is deterministic: the only randomness is battle.rng() (mulberry32 seeded by config.seed).
+//
+// Public API (unchanged for the shell): createBattle(config), async prepareBattle(config), battle.step(inputs), battle.draw(ctx,w,h),
+// battle.state 'countdown'|'fight'|'ended', battle.results, pause()/resume(), onPause, ready, loaded, t, timeLeft, winnerSlot,
+// fighters[], projectiles[], stage, events[], rng().  Extras: stepPolled(polled), on(fn), debug flag (render draws boxes).
+//
+// ---- file map ------------------------------------------------------------------------------------------------------------------
+//  1 helpers/constants   2 Battle: ctor/load/api/step   3 input reading (flicks, buffers, C-stick)   4 per-state handlers (ground)
+//  5 air (jump/drift/aerials/air dodge/special fall)   6 shield & dodges   7 ledge   8 hit detection, shield hits, launch, DI/SDI
+//  9 hitstun/tech/knockdown/getup   10 grab/pummel/throw   11 specials+projectiles   12 KO/respawn/end/results   13 anim hints/publish
+// Event payload notes (deviations/clarifications are listed in the report): hit {att,vic} are player SLOTS (+attIdx,vicIdx), hit.slot is
+// the MOVE slot name; block/dodge/etc use `slot` = player slot.
 import * as P from './physics.js';
-import { Camera, FX } from './fx.js';
+import { loadMoveData, buildMoveset, moveDataSync } from './moves.js';
+import { getStage, platRect } from './stagedata.js';
+import { loadKid, loadImage, loadJSON, loadColors, colorsFor, getColored, frameFor, frameBox } from './sprites.js';
 
 export const PLAYER_COLORS = ['#ff5a5a', '#5aa0ff', '#ffd84a', '#5adf7a'];
 const PNAME = ['P1', 'P2', 'P3', 'P4'];
 const TICK_HZ = 60;
-const COUNTDOWN_TICKS = 210;        // 3 s of "3 2 1" + 0.5 s of "GO!" overlap
 const GO_AT = 180;
 const FINISH_TICKS = 130;
-const AIR_ACTIONABLE = { jump: 1, fall: 1 };
-const GROUND_ACTIONABLE = { idle: 1, run: 1 };
+const BUF = 7;                    // input buffer (ticks)
+const REF_H = 9.2;                // move geometry reference height
 
-let aiFn = null, aiTried = false;
-function ensureAI() {
-  if (aiTried) return; aiTried = true;
-  import('./ai.js').then((m) => { aiFn = m.cpuInput || null; }).catch(() => { console.warn('[battle] engine/ai.js not available yet: CPU players stand still'); });
+// Melee-ish numbers that are not part of Attrs (tuned by the feel tests)
+const K = {
+  dashFrames: 20, dashDanceWindow: 14, turnFrames: 2, walkDeadzone: 0.2, dashThresh: 0.79, crouchThresh: 0.62, tiltThresh: 0.3,
+  flickWindow: 6, techWindow: 20, techLockout: 20, techInvuln: 20, techLen: 26,
+  airDodgeDecay: 0.9, airDodgeIntang: [4, 29], wavedashLag: 10, helplessLagUp: 30, helplessLagDodge: 10, helplessDrift: 0.3,
+  shieldDecay: 0.28, shieldRegen: 0.07, shieldRelease: 6, powerShieldWindow: 3, shieldMin: 0.1,
+  rollIntang: [4, 19], spotIntang: [3, 17],
+  groundLaunchKB: 32, flinchTumbleKB: 55, knockdownKB: 40, bounceSpeed: 2.4, bounceMul: 0.8,
+  knockdownLie: 34, knockdownAuto: 50, getupStandLen: 25, getupRollLen: 30,
+  respawnWaitMax: 270, respawnActAfter: 30, respawnInvuln: 150, respawnDelay: 80, koCredit: 360,
+  grabBase: 120, grabMin: 40, mashReduce: 12,
+  hitlagCap: 20,
+};
+
+const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+const sgn = (v) => (v > 0 ? 1 : v < 0 ? -1 : 0);
+const approach = (v, target, step) => (v < target ? Math.min(target, v + step) : Math.max(target, v - step));
+const num = (v, d) => (typeof v === 'number' && isFinite(v) ? v : d);
+function mulberry32(a) {
+  return function () { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
 
-const clamp = P.clamp;
+const ATTR_DEFAULT = {
+  weight: 100, gravity: 0.095, terminal: 1.7, fastFall: 2.1, walkMax: 0.8, walkAccel: 0.1, dashInit: 1.6, runMax: 1.6, runAccel: 0.1, traction: 0.06,
+  skidFrames: 12, airMax: 0.86, airAccel: 0.06, airFriction: 0.02, jumpsquat: 4, fullHopV: 2.3, shortHopV: 1.7, airJumpV: 2.2, airJumps: 1,
+  jumpMomentum: 0.8, crouchFrames: 6, landing: 4, rollSpeed: 1.0, rollFrames: 30, spotFrames: 21, airDodgeFrames: 49, airDodgeSpeed: 3.1,
+  shieldMax: 60, height: 9.2, size: 1, powerMul: 1, speedMul: 1,
+};
+
+// a harmless fallback move so a missing slot can never crash the sim
+const FALLBACK_MOVE = { slot: 'jab', kind: 'jab', anim: 'attack1', name: 'Jab', startup: 3, hitEnd: 5, total: 16, dmg: 3, angle: 361, bkb: 20, kbg: 100, boxes: [{ x: 7, y: 5, r: 4.5 }] };
+
 const NEUTRAL = Object.freeze({ x: 0, y: 0, cx: 0, cy: 0, atk: false, spc: false, jump: false, shield: false, grab: false, taunt: false, start: false });
+// shell/input.js: y DOWN +1.  The sim works with y UP, so y and cy are negated here.
 function readInput(raw) {
   const i = raw || NEUTRAL;
   let x = +i.x || 0, y = +i.y || 0;
   if (!x && !y && (i.left || i.right || i.up || i.down)) { x = (i.right ? 1 : 0) - (i.left ? 1 : 0); y = (i.down ? 1 : 0) - (i.up ? 1 : 0); }
   const m = Math.hypot(x, y); if (m > 1) { x /= m; y /= m; }
-  return { x, y, cx: clamp(+i.cx || 0, -1, 1), cy: clamp(+i.cy || 0, -1, 1), atk: !!i.atk, spc: !!i.spc, jump: !!i.jump, shield: !!i.shield, grab: !!i.grab, taunt: !!i.taunt, start: !!i.start };
+  let cx = +i.cx || 0, cy = +i.cy || 0; const cm = Math.hypot(cx, cy); if (cm > 1) { cx /= cm; cy /= cm; }
+  return { x, y: -y, cx, cy: -cy, atk: !!i.atk, spc: !!i.spc, jump: !!i.jump, shield: !!i.shield, grab: !!i.grab, taunt: !!i.taunt, start: !!i.start };
 }
-function sector(x, y) {
-  if (Math.hypot(x, y) < 0.4) return 'n';
-  const a = Math.abs((Math.atan2(x, -y) * 180) / Math.PI);
-  return a <= 38 ? 'up' : a >= 142 ? 'down' : 'side';
+const BLANK_IN = readInput(null);
+
+function sfxCall(key, o) { try { if (typeof window === 'undefined') return; const a = window.app && window.app.audio; if (a && a.playSfx) a.playSfx(key, o); } catch (e) { /* ignore */ } }
+function voiceCall(id) { try { if (typeof window === 'undefined') return; const a = window.app && window.app.audio; if (a && a.playVoice) a.playVoice(id); } catch (e) { /* ignore */ } }
+
+let aiFn = null, aiPromise = null;
+function ensureAI() {
+  if (aiPromise) return aiPromise;
+  aiPromise = import('./ai.js').then((m) => { aiFn = m.cpuInput || null; }).catch(() => { aiFn = null; console.warn('[battle] engine/ai.js not available: CPU players stand still'); });
+  return aiPromise;
 }
 
-function sfxCall(key, o) { try { const a = window.app && window.app.audio; if (a && a.playSfx) a.playSfx(key, o); } catch (e) { /* ignore */ } }
-function voiceCall(id) { try { const a = window.app && window.app.audio; if (a && a.playVoice) a.playVoice(id); } catch (e) { /* ignore */ } }
-
-function fallbackStage() { return { id: 'placeholder', name: 'Placeholder Yard', bg: null, w: 640, h: 420, arena: { x: 70, y: 130, w: 500, h: 230 } }; }
+function tapJumpDefault(config, controller) {
+  if (config && config.tapJump != null) return !!config.tapJump;
+  return typeof controller === 'string' && controller.indexOf('pad') === 0;
+}
 
 export class Battle {
   constructor(config) {
-    ensureAI();
-    this.config = config;
-    const st = Object.assign({}, config.stage || fallbackStage());
-    if (!st.arena) st.arena = null;
-    this.stage = st;
+    const cfg = this.config = config || {};
+    this.headless = !!cfg.headless || (typeof document === 'undefined' && typeof window === 'undefined');
+    this.stage = this._resolveStage(cfg.stage);
     this.state = 'countdown';
-    this.results = null;
-    this.winnerSlot = null;
-    this.paused = false;
-    this.onPause = null;
-    this.loaded = false;
-    this.debug = false;
-    this.showArena = true;
-    this.pauseOverlay = config.pauseOverlay !== false;   // set false when the shell draws its own pause menu
-    this.t = 0; this.countT = 0; this.goT = 0; this.finishT = 0; this.finishing = false;
-    this.timeLimit = config.time ? Math.round(config.time * TICK_HZ) : null;
+    this.results = null; this.winnerSlot = null;
+    this.paused = false; this.onPause = null; this.loaded = false; this.debug = false;
+    this.pauseOverlay = cfg.pauseOverlay !== false;
+    this.t = 0; this.countT = 0; this.goT = 0; this.finishT = 0; this.finishing = false; this.endReason = null;
+    this.timeLimit = cfg.time ? Math.round(cfg.time * TICK_HZ) : null;
     this.timeLeft = this.timeLimit;
-    this.stocks = clamp(config.stocks | 0 || 3, 1, 99);
-    this.items = !!config.items;
-    this.fighters = []; this.projectiles = []; this.events = []; this.listeners = []; this.elimCount = 0;
-    this.fx = new FX();
-    this.cam = null; this.bg = null; this.kbScale = KB_SCALE; this.fieldScale = 1;
-    this.viewW = 960; this.viewH = 540;
-    const ps = (config.players || []).slice(0, 4);
-    ps.forEach((p, i) => this.fighters.push(this._makeFighter(p, i, ps.length)));
+    this.stocks = clamp((cfg.stocks | 0) || 3, 1, 99);
+    this.items = false;
+    this.seed = cfg.seed != null ? cfg.seed | 0 : (this.headless ? 12345 : (Date.now() & 0x7fffffff));
+    this._rng = mulberry32(this.seed);
+    this.fighters = []; this.projectiles = []; this.events = []; this.listeners = []; this.elimCount = 0; this.seq = 0;
     this.portraits = new Map();
-    this.ready = this._load();
+    this.moveData = cfg.moveData || null;
+    const ps = (cfg.players || []).slice(0, 4);
+    ps.forEach((p, i) => this.fighters.push(this._makeFighter(p, i, ps.length)));
+    if (this.headless) {
+      this.loaded = true;
+      this.ready = (async () => {
+        if (!this.moveData) { try { const d = await loadMoveData(); if (d && this.countT === 0 && this.t === 0) { this.moveData = d; this._rebuildMovesets(); } } catch (e) { /* archetype fallback */ } }
+        if (this.fighters.some((f) => f.controller === 'cpu')) await ensureAI();
+        return this;
+      })();
+    }
+    else this.ready = this._load();
+  }
+  rng() { return this._rng(); }
+
+  _resolveStage(s) {
+    if (s && Array.isArray(s.solids) && s.solids.length) return s;
+    return (s && s.id && getStage(s.id)) || getStage('backyard');
   }
 
   // ---------- setup ----------
+  _buildMs(p) {
+    const info = p.kidInfo || { id: p.kidId, stats: p.stats };
+    const data = this.moveData || moveDataSync();
+    return { info, ms: buildMoveset(info, data) };
+  }
   _makeFighter(p, i, n) {
     const slot = p.slot != null ? p.slot : i;
-    const ms = buildMoveset({ id: p.kidId, stats: p.stats }, moveDataSync());
+    const { info, ms } = this._buildMs(p);
+    const attrs = Object.assign({}, ATTR_DEFAULT, ms.attrs || {});
+    const ctl = p.controller || 'cpu';
     const f = {
       idx: i, slot, kidId: p.kidId, name: p.name || PNAME[slot] || 'P' + (slot + 1), colorSet: p.colorSet || 0,
-      controller: p.controller || 'cpu', cpuLevel: clamp(p.cpuLevel | 0 || 5, 1, 9), team: p.team == null ? null : p.team,
-      color: PLAYER_COLORS[slot % 4], kid: null, canvas: null, info: p.kidInfo || null,
-      ms, attrs: ms.attrs, moves: ms.moves, radius: ms.attrs.radius,
-      x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, face: [0, 1], dir: 'S',
-      pct: 0, stocks: this.stocks, kos: 0, falls: 0, damageDealt: 0, selfDestructs: 0,
-      state: 'idle', stateT: 0, animT: 0, move: null, moveT: 0, hitSet: new Map(), charge: 0, charging: false, nextJab: false,
-      hitlag: 0, stun: 0, invuln: 0, lag: 0, grounded: true, below: false, dead: false, out: false, respawnT: 0, invincible: false,
-      shieldHP: 1, shield: 0, jumpsLeft: 1, upUsed: false, airDodgeUsed: false, techBuf: 0, launchKB: 0, rot: 0, spin: 0,
-      held: null, heldBy: null, holdT: 0, escape: 0, dodgeDir: [0, 0], dodgeT: 0, squat: 0, shortHop: false, tauntIdx: 0, voiceCool: 0,
-      lastHitBy: null, lastHitT: -999, flashT: 0, collides: true, busy: false, elimOrder: 0, comboHits: 0,
-      inp: readInput(null), prev: readInput(null), buf: { atk: 0, spc: 0, jump: 0, grab: 0, taunt: 0, shield: 0 }, bufSmash: false, hist: [0, 0, 0, 0, 0, 0], flickT: 99, cFlickT: 99, cPrev: 0, age: 0,
+      controller: ctl, cpuLevel: clamp(p.cpuLevel | 0 || 5, 1, 9), team: p.team == null ? null : p.team,
+      color: PLAYER_COLORS[slot % 4], info, ms, attrs, moves: ms.moves || {}, kid: null, canvas: null,
+      x: 0, y: 0, vx: 0, vy: 0, face: 1, grounded: true, surf: null, onPlat: false,
+      height: attrs.height || REF_H, halfW: 0, scaleU: 0.2, crouch: 0,
+      state: 'idle', stateT: 0, move: null, moveT: 0, moveSlot: null, charge: 0, chargeHeld: false,
+      pct: 0, stocks: this.stocks, kos: 0, falls: 0, selfDestructs: 0, damageDealt: 0,
+      shield: 1, invincible: false, intangible: false, hitlag: 0, stun: 0, launchKB: 0,
+      jumpsLeft: attrs.airJumps, airJumps: attrs.airJumps, fastFall: false, helpless: false, upUsed: false, ledge: null, ledgeT: 0, held: null, heldBy: null,
+      dead: false, out: false, respawnT: 0, lastHitBy: null, lastHitT: -9999, flashT: 0, comboHits: 0,
+      anim: { name: 'idle', t: 0, p: 0 }, inp: BLANK_IN, prev: BLANK_IN, pr: { atk: false, spc: false, jump: false, shield: false, grab: false, taunt: false },
+      // ---- internals (not part of the public contract, but harmless to read) ----
+      mvx: 0, mvy: 0, kx: 0, ky: 0, gravMul: 1, landT: 0, lagT: 0, squatT: 0, skidDir: 0, skidDecel: 0.1, dashDir: 0, jumpedAir: false,
+      shieldHP: attrs.shieldMax, shieldT: 99, shieldStun: 0, shieldLock: 0, dodgeDx: 0, dodgeDy: 0, dodgeSp: 0, airDodgeUsed: false, rollDir: 0, helplessLag: 30,
+      pend: null, hitSet: new Map(), buf: { atk: 0, spc: 0, jump: 0, grab: 0, shield: 0, taunt: 0 }, atkSmash: null, cBuf: 0, cdx: 0, cdy: 0, cSmash: false,
+      xHist: [0, 0, 0], yHist: [0, 0, 0], cmPrev: 0, fxT: 99, fxDir: 0, fyT: 99, fyDir: 0, sdiMark: -1,
+      techBuf: 0, techLock: 0, techKind: null, techWall: 0, knockT: 0, getupKind: null, getupDir: 0, climb: null, ledgeCount: 0, ledgeLockId: null, ledgeLockT: 0,
+      ledgeInv: 0, dropT: 0, downHeld: 0, holdT: 0, pummelCool: 0, mashN: 0, dizzyT: 0, tauntIdx: 0, respawnWait: 0, respawnPlat: null, elimOrder: 0, invuln: 0,
+      tapJump: ctl === 'cpu' ? false : tapJumpDefault(this.config, ctl), age: 0, lastLandT: -99, voiceCool: 0, sideUsed: false, throwDir: 0, spawn: null,
+      fxCond: 0, fyCond: 0, turnT: 0, noLedgeT: 0, skidFrom: null, squatRel: false, bounced: false, techDir: 0, recoverEnd: 0, chargeDone: false, hitBoxes: null, ledgeFrom: null, hang: null,
     };
-    f.jumpsLeft = f.attrs.airJumps;
-    const a = this._arena();
-    const n2 = Math.max(1, n);
-    const sp = Math.min(a.w / (n2 + 1), 230);
-    f.x = a.x + a.w / 2 + (i - (n2 - 1) / 2) * sp;
-    f.y = a.y + a.h * (i % 2 ? 0.62 : 0.4);
-    const toC = P.norm(a.x + a.w / 2 - f.x, a.y + a.h / 2 - f.y, 0, 1);
-    f.face = toC; f.dir = dirFromVector(toC[0], toC[1]);
+    f.halfW = 0.36 * f.height;
+    const sp = this._spawnPoint(i, n);
+    f.x = sp.x; f.y = sp.y; f.face = sp.face || 1; f.spawn = sp;
+    f.surf = P.surfaceAt(this.stage, 0, f.x, f.y, { tol: 0.6 });
+    f.onPlat = !!(f.surf && f.surf.kind === 'plat');
+    this._setAnim(f);
     return f;
   }
-  _arena() {
-    const s = this.stage;
-    if (!s.arena) s.arena = { x: s.w * 0.1, y: s.h * 0.25, w: s.w * 0.8, h: s.h * 0.55 };
-    return s.arena;
+  _rebuildMovesets() {
+    for (let i = 0; i < this.fighters.length; i++) {
+      const f = this.fighters[i], p = this.config.players[i], { info, ms } = this._buildMs(p);
+      f.info = info; f.ms = ms; f.attrs = Object.assign({}, ATTR_DEFAULT, ms.attrs || {}); f.moves = ms.moves || {};
+      f.jumpsLeft = f.attrs.airJumps; f.airJumps = f.attrs.airJumps; f.shieldHP = f.attrs.shieldMax;
+    }
+  }
+  _spawnPoint(i, n) {
+    const sp = this.stage.spawns && this.stage.spawns.length ? this.stage.spawns : [{ x: -20, y: 0, face: 1 }, { x: 20, y: 0, face: -1 }];
+    const L = sp.length;
+    const map = n <= 2 ? [1, 2] : n === 3 ? [0, 2, 3] : [0, 1, 2, 3];
+    return sp[map[i] % L] || sp[i % L];
   }
   async _load() {
     try {
-      const [, mv, kidsJson] = await Promise.all([loadColors(), loadMoveData(), this._kidsJson()]);
-      const bgP = this.stage.bg ? loadImage(this.stage.bg) : Promise.resolve(null);
-      const kidsP = Promise.all(this.fighters.map((f) => loadKid(f.kidId)));
-      const [bg, kids] = await Promise.all([bgP, kidsP]);
-      this.bg = bg;
-      if (bg) { this.stage.w = this.stage.w || bg.naturalWidth; this.stage.h = this.stage.h || bg.naturalHeight; }
-      if (!this.stage.w) { this.stage.w = 640; this.stage.h = 420; }
-      const a = this._arena();
-      this.fieldScale = clamp(a.w / 900, 1, 1.5);
-      this.kbScale = Math.sqrt(Math.max(60, a.w / 2 - 20) / 1.8) / 222;
+      const [, mv, kidsJson] = await Promise.all([loadColors(), loadMoveData(), this._kidsJson(), ensureAI()]);
+      if (mv) this.moveData = mv;
+      const kids = await Promise.all(this.fighters.map((f) => loadKid(f.kidId)));
       this.fighters.forEach((f, i) => {
-        const info = f.info || (kidsJson && kidsJson.kids && kidsJson.kids.find((k) => k.id === f.kidId)) || { id: f.kidId };
+        const info = (kidsJson && kidsJson.kids && kidsJson.kids.find((k) => k.id === f.kidId)) || f.info || { id: f.kidId };
         f.info = info;
-        if (f.name === PNAME[f.slot] && info.label && false) f.name = info.label;
-        f.ms = buildMoveset(info, mv); f.attrs = f.ms.attrs; f.attrs.run *= this.fieldScale; f.attrs.walk *= this.fieldScale; f.attrs.airSpeed *= this.fieldScale; f.attrs.groundAccel *= Math.sqrt(this.fieldScale); f.moves = f.ms.moves; f.radius = f.attrs.radius; f.jumpsLeft = f.attrs.airJumps;
+        f.ms = buildMoveset(info, mv || moveDataSync()); f.attrs = Object.assign({}, ATTR_DEFAULT, f.ms.attrs || {}); f.moves = f.ms.moves || {};
+        f.jumpsLeft = f.attrs.airJumps; f.airJumps = f.attrs.airJumps; f.shieldHP = f.attrs.shieldMax;
         f.kid = kids[i];
         f.canvas = getColored(f.kid, colorsFor(f.kidId, f.colorSet));
+        let px = 48;
+        try { const fr = frameFor(f.kid, 'idle', 'E', 0); px = frameBox(f.kid, fr.frameIdx).h || 48; } catch (e) { /* placeholder */ }
+        f.height = clamp(REF_H * Math.pow(px / 48, 0.6), 7.6, 11.5); f.halfW = 0.36 * f.height; f.scaleU = f.height / px;
         const pp = info.icon || info.portrait;
         if (pp) loadImage(pp).then((im) => { if (im) this.portraits.set(f.kidId, im); });
       });
-      this.cam = new Camera(this.stage);
       this.loaded = true;
     } catch (e) {
       console.error('[battle] load failed', e);
-      this.stage.w = this.stage.w || 640; this.stage.h = this.stage.h || 420;
-      this.cam = new Camera(this.stage); this.loaded = true;
+      this.loaded = true;
     }
     return this;
   }
   async _kidsJson() {
-    const k = window.app && window.app.assets && window.app.assets.kids;
-    if (k) return k;
+    try { const k = typeof window !== 'undefined' && window.app && window.app.assets && window.app.assets.kids; if (k) return k; } catch (e) { /* ignore */ }
     return loadJSON('kids.json');
   }
 
   on(fn) { this.listeners.push(fn); }
-  emit(type, data = {}) {
-    const e = Object.assign({ t: this.t, type }, data);
-    this.events.push(e); if (this.events.length > 300) this.events.shift();
+  emit(type, data) {
+    const e = Object.assign({ seq: ++this.seq, t: this.t, type }, data || null);
+    this.events.push(e); if (this.events.length > 400) this.events.shift();
     for (const l of this.listeners) { try { l(e); } catch (err) { console.error(err); } }
     try { if (this.config.onEvent) this.config.onEvent(e); } catch (err) { console.error(err); }
+    return e;
   }
   pause() { this.paused = true; }
   resume() { this.paused = false; }
@@ -155,674 +220,1278 @@ export class Battle {
   // ---------- main tick ----------
   stepPolled(polled) { return this.step(this.fighters.map((f) => polled && polled[f.controller])); }
   step(inputs) {
-    if (!this.loaded || this.paused || this.state === 'ended') return;
-    const ins = this.fighters.map((f, i) => {
+    if (!this.loaded || this.state === 'ended') return;
+    const ins = [];
+    for (let i = 0; i < this.fighters.length; i++) {
+      const f = this.fighters[i];
       let raw = null;
       if (Array.isArray(inputs)) raw = inputs[i];
       else if (inputs) raw = inputs[f.controller] || inputs[f.slot];
       if (f.controller === 'cpu') {
         raw = null;
-        if (aiFn && this.state === 'fight' && !f.dead) { try { raw = aiFn(f, this, f.cpuLevel); } catch (e) { if (!this._aiWarned) { this._aiWarned = 1; console.error('[battle] cpuInput threw', e); } } }
+        if (aiFn && this.state === 'fight' && !f.dead && !f.out) { try { raw = aiFn(f, this, f.cpuLevel); } catch (e) { if (!this._aiWarned) { this._aiWarned = 1; console.error('[battle] cpuInput threw', e); } } }
       }
-      return readInput(raw);
-    });
-    // pause hook (start button edge)
-    for (let i = 0; i < ins.length; i++) {
-      if (ins[i].start && !this.fighters[i].prev.start && this.state === 'fight' && !this.finishing) { this.paused = true; this.pausedBy = this.fighters[i].slot; if (this.onPause) this.onPause(this.fighters[i].slot); this.emit('pause', { slot: this.fighters[i].slot }); }
+      ins.push(readInput(raw));
     }
-    if (this.paused) { this.fighters.forEach((f, i) => { f.prev = ins[i]; }); return; }
-
-    this.fighters.forEach((f, i) => this._readIn(f, ins[i]));
+    for (let i = 0; i < ins.length; i++) {
+      const f = this.fighters[i];
+      if (ins[i].start && !f.inp.start && this.state === 'fight' && !this.finishing && !this.paused) {
+        this.paused = true; this.pausedBy = f.slot; this.emit('pause', { slot: f.slot });
+        if (this.onPause) { try { this.onPause(f.slot); } catch (e) { console.error(e); } }
+      }
+    }
+    if (this.paused) { this.fighters.forEach((f, i) => { f.inp = Object.assign({}, f.inp, { start: ins[i].start }); }); return; }
+    for (let i = 0; i < ins.length; i++) this._readIn(this.fighters[i], ins[i]);
     if (this.state === 'countdown') {
       this.countT++;
       if (this.countT === 1) sfxCall('ready');
       if (this.countT === GO_AT) { this.state = 'fight'; this.goT = 36; sfxCall('whistle'); sfxCall('go'); this.emit('go'); }
-      this.fighters.forEach((f) => { this._idleSettle(f); });
+      for (const f of this.fighters) { f.stateT++; this._setAnim(f); }
     } else {
-      this.t++;
-      if (this.goT > 0) this.goT--;
-      for (const f of this.fighters) this._stepFighter(f);
-      this._stepProjectiles();
-      const live = this.fighters.filter((f) => f.collides && !f.dead);
-      P.separate(live);
-      for (const f of live) if (f.grounded && (GROUND_ACTIONABLE[f.state] || f.state === 'shield')) P.clampToArena(f, this._arena(), 4);
-      for (const f of this.fighters) this._checkKO(f);
-      this._checkEnd();
-      if (this.timeLeft != null && !this.finishing) { this.timeLeft--; if (this.timeLeft <= 0) this._endMatch('time'); }
+      this._tick();
     }
-    this.fx.update();
-    if (this.cam) this.cam.update(this.fighters, this.viewW, this.viewH, this.projectiles);
-    if (this.finishing) { this.finishT++; if (this.finishT >= FINISH_TICKS) { this.state = 'ended'; } }
-    this.fighters.forEach((f) => { f.prev = f.inp; });
+    if (this.finishing) { this.finishT++; if (this.finishT >= FINISH_TICKS) this.state = 'ended'; }
+  }
+  _tick() {
+    this.t++;
+    if (this.goT > 0) this.goT--;
+    for (const f of this.fighters) this._stepFighter(f);
+    for (const f of this.fighters) this._doHits(f);
+    this._stepProjectiles();
+    for (const f of this.fighters) this._checkKO(f);
+    this._checkEnd();
+    if (this.timeLeft != null && !this.finishing && this.state === 'fight') { this.timeLeft--; if (this.timeLeft <= 0) { this.timeLeft = 0; this._endMatch('time'); } }
   }
 
+  // ---------- drawing (render.js owns the visuals) ----------
+  draw(ctx, w, h) {
+    if (typeof document === 'undefined') return;
+    if (!this._render && !this._renderLoading) {
+      this._renderLoading = import('./render.js').then((m) => { this._render = m; }).catch((e) => { this._renderErr = e; console.error('[battle] render.js failed to load', e); });
+    }
+    if (!this._render || !this.loaded) {
+      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#10141c'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 28px Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(this._renderErr ? 'render.js failed to load (see console)' : 'Loading...', w / 2, h / 2); ctx.restore();
+      return;
+    }
+    this._render.drawBattle(this, ctx, w, h);
+  }
+
+  // =================================================================================================================================
+  // 3. input reading: edges, stick flicks, C-stick flick, 7-tick buffers
+  // =================================================================================================================================
   _readIn(f, inp) {
-    const prev = f.prev;
-    f.inp = inp;
-    const pr = { atk: inp.atk && !prev.atk, spc: inp.spc && !prev.spc, jump: inp.jump && !prev.jump, shield: inp.shield && !prev.shield, grab: inp.grab && !prev.grab, taunt: inp.taunt && !prev.taunt };
-    f.pr = pr;
-    // flick detection (stick went from rest to far in a few ticks)
-    const mag = Math.hypot(inp.x, inp.y);
-    f.flickT++;
-    if (mag > 0.66 && Math.min(...f.hist) < 0.3) f.flickT = 0;
-    f.hist.shift(); f.hist.push(mag);
+    const prev = f.inp;
+    f.prev = prev; f.inp = inp;
+    const pr = f.pr;
+    pr.atk = inp.atk && !prev.atk; pr.spc = inp.spc && !prev.spc; pr.jump = inp.jump && !prev.jump; pr.shield = inp.shield && !prev.shield;
+    pr.grab = inp.grab && !prev.grab; pr.taunt = inp.taunt && !prev.taunt;
+    // stick flicks: the stick crossed the threshold coming from (near) neutral or the other side within the last 3 ticks
+    if (f.fxT < 99) f.fxT++;
+    if (f.fyT < 99) f.fyT++;
+    const xh = f.xHist, yh = f.yHist;
+    // a flick is timed from the FIRST tick of the crossing (fxCond latches while the history still shows the swing), so a held stick ages out of the smash window
+    let cx = 0, cy = 0;
+    if (Math.abs(inp.x) >= K.dashThresh) { const d = sgn(inp.x); if (xh[0] * d < 0.3 || xh[1] * d < 0.3 || xh[2] * d < 0.3) { cx = d; if (f.fxCond !== d) { f.fxT = 0; f.fxDir = d; } } }
+    if (Math.abs(inp.y) >= 0.7) { const d = sgn(inp.y); if (yh[0] * d < 0.3 || yh[1] * d < 0.3 || yh[2] * d < 0.3) { cy = d; if (f.fyCond !== d) { f.fyT = 0; f.fyDir = d; } } }
+    f.fxCond = cx; f.fyCond = cy;
+    xh[2] = xh[1]; xh[1] = xh[0]; xh[0] = inp.x; yh[2] = yh[1]; yh[1] = yh[0]; yh[0] = inp.y;
+    // C-stick: a flick is an attack input in that direction (smash on the ground, aerial in the air)
     const cm = Math.hypot(inp.cx, inp.cy);
-    f.cFlickT++;
-    if (cm > 0.6 && f.cPrev < 0.35) f.cFlickT = 0;
-    f.cPrev = cm;
-    for (const k of ['atk', 'spc', 'jump', 'grab', 'taunt', 'shield']) { if (pr[k]) f.buf[k] = 7; else if (f.buf[k] > 0) f.buf[k]--; }
-    if (pr.atk) f.bufSmash = f.flickT <= 6;
+    if (cm >= 0.55 && f.cmPrev < 0.4) { f.cBuf = BUF; f.cdx = inp.cx; f.cdy = inp.cy; }
+    else { if (f.cBuf > 0) { f.cBuf--; if (f.cBuf >= BUF - 2 && cm >= 0.55) { f.cdx = inp.cx; f.cdy = inp.cy; } } }
+    f.cmPrev = cm;
+    // tap-jump (stick up flick) acts as a jump press
+    if (f.tapJump && f.fyT === 0 && f.fyDir > 0 && !(f.fxT === 0)) pr.jump = true;
+    const b = f.buf;
+    b.atk = pr.atk ? BUF : (b.atk > 0 ? b.atk - 1 : 0);
+    b.spc = pr.spc ? BUF : (b.spc > 0 ? b.spc - 1 : 0);
+    b.jump = pr.jump ? BUF : (b.jump > 0 ? b.jump - 1 : 0);
+    b.grab = pr.grab ? BUF : (b.grab > 0 ? b.grab - 1 : 0);
+    b.shield = pr.shield ? BUF : (b.shield > 0 ? b.shield - 1 : 0);
+    b.taunt = pr.taunt ? BUF : (b.taunt > 0 ? b.taunt - 1 : 0);
+    if (pr.atk) f.atkSmash = this._smashDir(f, inp);
+    if (pr.shield) f.shieldT = -1;      // incremented at the end of this tick: 0 when the hit lands on the press tick
   }
-  _idleSettle(f) { f.animT++; f.vx = f.vy = 0; f.state = 'idle'; }
+  // 'side'|'up'|'down'|null: was the stick flicked in that direction within the last 6 ticks (and still pushed)?
+  _smashDir(f, inp) {
+    const fx = f.fxT <= K.flickWindow && Math.abs(inp.x) >= 0.6 && sgn(inp.x) === f.fxDir;
+    const fy = f.fyT <= K.flickWindow && Math.abs(inp.y) >= 0.6 && sgn(inp.y) === f.fyDir;
+    if (fx && fy) return f.fyT < f.fxT ? (f.fyDir > 0 ? 'up' : 'down') : 'side';
+    if (fx) return 'side';
+    if (fy) return f.fyDir > 0 ? 'up' : 'down';
+    return null;
+  }
+  _sector(x, y, th = 0.45) {
+    const ax = Math.abs(x), ay = Math.abs(y);
+    if (Math.hypot(x, y) < K.tiltThresh) return 'n';
+    if (ay > th && ay >= ax * 0.8) return y > 0 ? 'up' : 'down';
+    if (ax > K.tiltThresh) return 'side';
+    return 'n';
+  }
 
-  // ---------- fighter state machine ----------
-  _setState(f, s) { if (f.state !== s) { f.state = s; f.stateT = 0; f.animT = 0; } }
-  _want(f, k) { return f.buf[k] > 0; }
-  _eat(f, k) { f.buf[k] = 0; }
+  // =================================================================================================================================
+  // 4. fighter stepping + ground states
+  // =================================================================================================================================
+  _set(f, s) { f.state = s; f.stateT = 0; this._redo = true; }
+  _mv(f, slot) {
+    const m = f.moves[slot];
+    if (m) return m;
+    if (slot === 'jab2') return f.moves.jab || FALLBACK_MOVE;
+    if (slot === 'dashGrab') return f.moves.grab || FALLBACK_MOVE;
+    return f.moves.jab || FALLBACK_MOVE;
+  }
+  _hostile(a, b) { return a !== b && !(a.team != null && a.team === b.team); }
+  _friction(f, mul = 1) { f.mvx = approach(f.mvx, 0, f.attrs.traction * mul); }
 
   _stepFighter(f) {
     f.age++;
-    if (f.dead) { this._stepDead(f); return; }
-    f.stateT++; f.animT++;
-    if (f.invuln > 0) f.invuln--;
-    if (f.voiceCool > 0) f.voiceCool--;
+    if (f.state === 'dead') { this._stepDead(f); this._publish(f); return; }
     if (f.flashT > 0) f.flashT--;
-    f.invincible = f.invuln > 0;
-    if (f.hitlag > 0) { f.hitlag--; this._publish(f); return; }
-    if (f.state !== 'shield' && f.shieldHP < 1) f.shieldHP = Math.min(1, f.shieldHP + 0.0013);
-    if (f.techBuf > 0) f.techBuf--;
+    if (f.invuln > 0) f.invuln--;
+    if (f.ledgeLockT > 0) f.ledgeLockT--;
+    if (f.techLock > 0) f.techLock--;
+    if (f.dropT > 0) f.dropT--;
+    if (f.voiceCool > 0) f.voiceCool--;
+    if (f.shieldLock > 0) f.shieldLock--;
+    if (f.hitlag > 0) { this._hitlagTick(f); this._publish(f); return; }
+    f.gravMul = 1;
     const a = f.attrs;
-    switch (f.state) {
-      case 'idle': case 'run': this._ground(f); break;
-      case 'jumpsquat': this._jumpsquat(f); break;
-      case 'jump': case 'fall': this._air(f); break;
-      case 'attack': case 'smash': case 'aerial': case 'special': case 'grab': case 'throw': case 'taunt': this._moveStep(f); break;
-      case 'hold': this._hold(f); break;
-      case 'grabbed': this._grabbed(f); break;
-      case 'shield': this._shield(f); break;
-      case 'dodge': this._dodge(f); break;
-      case 'hitstun': case 'launch': this._hitstun(f); break;
-      case 'knockdown': this._knockdown(f); break;
-      case 'getup': this._getup(f); break;
-      case 'dizzy': this._dizzy(f); break;
-      case 'respawn': this._respawn(f); break;
-      case 'celebrate': f.vx *= 0.8; f.vy *= 0.8; break;
-      default: this._setState(f, 'idle');
-    }
+    if (f.state !== 'shield' && f.state !== 'shieldstun') f.shieldHP = Math.min(a.shieldMax, f.shieldHP + K.shieldRegen);
+    if (f.shieldT < 99) f.shieldT++;
+    let guard = 0;
+    do { this._redo = false; f.stateT++; this._dispatch(f); } while (this._redo && ++guard < 4);
     this._integrate(f);
     this._publish(f);
-    f.busy = !(GROUND_ACTIONABLE[f.state] || AIR_ACTIONABLE[f.state]);
+  }
+  _dispatch(f) {
+    switch (f.state) {
+      case 'idle': case 'walk': case 'turn': case 'crouch': this._hFree(f); break;
+      case 'land': this._hLand(f); break;
+      case 'dash': this._hDash(f); break;
+      case 'run': this._hRun(f); break;
+      case 'skid': this._hSkid(f); break;
+      case 'jumpsquat': this._hJumpsquat(f); break;
+      case 'jump': case 'fall': case 'helpless': this._hAir(f); break;
+      case 'airdodge': this._hAirDodge(f); break;
+      case 'attack': case 'aerial': case 'special': case 'grab': case 'throw': case 'pummel': case 'taunt': this._hMove(f); break;
+      case 'hold': this._hHold(f); break;
+      case 'grabbed': this._hGrabbed(f); break;
+      case 'shield': case 'shieldstun': this._hShield(f); break;
+      case 'roll': case 'spotdodge': this._hDodge(f); break;
+      case 'hitstun': case 'tumble': this._hHitstun(f); break;
+      case 'knockdown': this._hKnockdown(f); break;
+      case 'getup': this._hGetup(f); break;
+      case 'tech': this._hTech(f); break;
+      case 'ledge': this._hLedge(f); break;
+      case 'ledgeclimb': this._hLedgeClimb(f); break;
+      case 'dizzy': this._hDizzy(f); break;
+      case 'rebirth': this._hRebirth(f); break;
+      case 'celebrate': this._friction(f, 2); break;
+      default: this._set(f, f.grounded ? 'idle' : 'fall');
+    }
+  }
+
+  // ---- actions available whenever a grounded fighter is free (idle/walk/dash/run/skid/crouch/after landing lag) ----
+  _groundActions(f) {
+    const inp = f.inp, b = f.buf, a = f.attrs, s = f.state;
+    if (b.jump > 0) { b.jump = 0; this._startJumpsquat(f); return true; }
+    if (inp.shield && f.shieldLock <= 0 && f.shieldHP > 1) { this._startShield(f); return true; }
+    const running = s === 'dash' || s === 'run' || (s === 'skid' && f.skidFrom === 'run');
+    if (f.cBuf > 0) {
+      f.cBuf = 0; b.atk = 0;
+      const dir = Math.abs(f.cdx) > Math.abs(f.cdy) ? 'side' : (f.cdy > 0 ? 'up' : 'down');
+      if (dir === 'side') f.face = sgn(f.cdx) || f.face;
+      this._startMove(f, dir === 'side' ? 'forwardSmash' : dir === 'up' ? 'upSmash' : 'downSmash', { fromC: true });
+      return true;
+    }
+    if (b.atk > 0) {
+      b.atk = 0;
+      let slot;
+      if (running) slot = 'dashAttack';
+      else if (f.atkSmash === 'side') { if (Math.abs(inp.x) > 0.2) f.face = sgn(inp.x); slot = 'forwardSmash'; }
+      else if (f.atkSmash === 'up') slot = 'upSmash';
+      else if (f.atkSmash === 'down') slot = 'downSmash';
+      else {
+        const sec = this._sector(inp.x, inp.y);
+        if (sec === 'up') slot = 'upTilt'; else if (sec === 'down') slot = 'downTilt';
+        else if (sec === 'side') { f.face = sgn(inp.x) || f.face; slot = 'forwardTilt'; } else slot = 'jab';
+      }
+      f.atkSmash = null;
+      this._startMove(f, slot, {});
+      return true;
+    }
+    if (b.grab > 0) { b.grab = 0; this._startMove(f, running ? 'dashGrab' : 'grab', {}); return true; }
+    if (b.spc > 0) { b.spc = 0; if (this._startSpecial(f)) return true; }
+    if (b.taunt > 0 && (s === 'idle' || s === 'walk' || s === 'turn')) { b.taunt = 0; this._startTaunt(f); return true; }
+    void a;
+    return false;
+  }
+
+  _hFree(f) {
+    const inp = f.inp, a = f.attrs;
+    f.crouch = 0;
+    if (!f.grounded) { this._set(f, 'fall'); return; }
+    if (this._groundActions(f)) return;
+    // drop through a platform: stick down held >= 4 ticks while standing on one
+    if (f.onPlat && f.fyT <= 2 && f.fyDir < 0 && inp.y <= -0.7) { this._dropThrough(f); return; }      // stick-down flick drops at once
+    if (f.onPlat && inp.y <= -K.crouchThresh) { f.downHeld++; if (f.downHeld >= 4) { this._dropThrough(f); return; } } else f.downHeld = 0;
+    if (inp.y <= -K.crouchThresh) {
+      if (f.state !== 'crouch') this._set(f, 'crouch');
+      f.crouch = 1; this._friction(f, 1.5); return;
+    }
+    // dash: flick
+    if (f.fxT <= 1 && Math.abs(inp.x) >= K.dashThresh && sgn(inp.x) === f.fxDir) { this._startDash(f, f.fxDir); return; }
+    if (Math.abs(inp.x) > K.walkDeadzone) {
+      const d = sgn(inp.x);
+      if (d !== f.face) { f.face = d; f.turnT = K.turnFrames; }
+      const target = d * a.walkMax * Math.min(1, Math.abs(inp.x) / 0.8);
+      const step = Math.abs(f.mvx) > Math.abs(target) ? a.traction : a.walkAccel;
+      f.mvx = approach(f.mvx, target, step);
+      const ns = f.turnT > 0 ? 'turn' : 'walk';
+      if (f.turnT > 0) f.turnT--;
+      if (f.state !== ns) { f.state = ns; f.stateT = 0; }
+    } else {
+      this._friction(f);
+      if (f.state !== 'idle') { f.state = 'idle'; f.stateT = 0; }
+      f.turnT = 0;
+    }
+  }
+  _dropThrough(f) {
+    f.grounded = false; f.surf = null; f.onPlat = false; f.dropT = 12; f.mvy = -0.3; f.y -= 0.05; f.fastFall = false; f.downHeld = 0;
+    f.jumpedAir = false;
+    this._set(f, 'fall');
+  }
+
+  _startDash(f, dir) {
+    const a = f.attrs;
+    f.face = dir; f.dashDir = dir; f.mvx = dir * a.dashInit; f.fxT = 99; f.turnT = 0;
+    this._set(f, 'dash');
+    this.emit('dash', { x: f.x, y: f.y, slot: f.slot, dir });
+  }
+  _hDash(f) {
+    const inp = f.inp, a = f.attrs;
+    f.crouch = 0;
+    // dash dance: reverse the stick inside the first 14 ticks restarts the dash the other way
+    if (f.stateT <= K.dashDanceWindow && f.fxT <= 1 && f.fxDir === -f.dashDir && Math.abs(inp.x) >= K.dashThresh) { this._startDash(f, f.fxDir); return; }
+    if (this._groundActions(f)) return;
+    if (Math.abs(inp.x) > K.walkDeadzone && sgn(inp.x) === f.dashDir) f.mvx = approach(f.mvx, f.dashDir * a.runMax * Math.max(0.6, Math.min(1, Math.abs(inp.x))), a.runAccel);
+    else f.mvx = approach(f.mvx, 0, a.traction * 1.4);
+    if (f.stateT > K.dashFrames) {
+      if (Math.abs(inp.x) > K.walkDeadzone && sgn(inp.x) === f.dashDir) { f.skidFrom = 'run'; this._set(f, 'run'); this.emit('run', { x: f.x, y: f.y, slot: f.slot, dir: f.dashDir }); } else this._set(f, 'idle');
+    }
+  }
+  _hRun(f) {
+    const inp = f.inp, a = f.attrs;
+    f.crouch = 0;
+    if (this._groundActions(f)) return;
+    const x = inp.x;
+    if (Math.abs(x) < K.walkDeadzone) { this._startSkid(f, 0); return; }
+    if (sgn(x) !== f.face && Math.abs(x) >= 0.6) { this._startSkid(f, sgn(x)); return; }
+    f.mvx = approach(f.mvx, f.face * a.runMax * Math.max(0.6, Math.min(1, Math.abs(x))), a.runAccel);
+    if (inp.y <= -K.crouchThresh) { this._set(f, 'crouch'); }
+  }
+  _startSkid(f, dir) {
+    const a = f.attrs;
+    f.skidDir = dir; f.skidFrom = 'run';
+    f.skidDecel = dir ? Math.max(a.traction * 1.5, Math.abs(f.mvx) / Math.max(4, a.skidFrames)) : a.traction * 2;
+    this._set(f, 'skid');
+    this.emit('skid', { x: f.x, y: f.y, slot: f.slot, dir: f.face });
+  }
+  _hSkid(f) {
+    const inp = f.inp, a = f.attrs;
+    f.crouch = 0;
+    if (this._groundActions(f)) return;
+    f.mvx = approach(f.mvx, 0, f.skidDecel);
+    const x = inp.x;
+    if (f.skidDir !== 0) {
+      if (f.stateT > a.skidFrames) {
+        if (Math.abs(x) >= 0.3 && sgn(x) === f.skidDir) { f.face = f.skidDir; if (Math.abs(x) >= K.dashThresh) this._startDash(f, f.skidDir); else this._set(f, 'walk'); }
+        else this._set(f, 'idle');
+      }
+    } else {
+      if (Math.abs(x) >= 0.5 && sgn(x) === f.face) { this._set(f, 'run'); return; }
+      if (Math.abs(x) >= K.dashThresh && sgn(x) !== f.face && f.fxT <= 2) { this._startDash(f, sgn(x)); return; }
+      if (Math.abs(f.mvx) < 0.05 || f.stateT > a.skidFrames) this._set(f, 'idle');
+    }
+  }
+
+  _startJumpsquat(f) {
+    f.squatRel = false; f.fxT = f.fxT; this._set(f, 'jumpsquat');
+  }
+  _hJumpsquat(f) {
+    const inp = f.inp, a = f.attrs;
+    this._friction(f);
+    const held = inp.jump || (f.tapJump && inp.y >= 0.6);
+    if (!held) f.squatRel = true;
+    if (f.stateT < a.jumpsquat) return;
+    const sh = f.squatRel;
+    f.mvy = sh ? a.shortHopV : a.fullHopV;
+    let vx = f.mvx * a.jumpMomentum + inp.x * a.airMax * 0.55;
+    const cap = Math.max(a.airMax * 1.05, Math.abs(f.mvx) * a.jumpMomentum);
+    f.mvx = clamp(vx, -cap, cap);
+    f.grounded = false; f.surf = null; f.onPlat = false; f.fastFall = false; f.jumpedAir = false; f.kx = 0; f.ky = 0;
+    this.emit('jump', { x: f.x, y: f.y, slot: f.slot, air: false, short: sh });
+    sfxCall('jump', { vol: 0.5 });
+    this._set(f, 'jump');
+  }
+
+  _hLand(f) {
+    f.crouch = 0;
+    this._friction(f);
+    if (f.stateT >= f.landT) { this._set(f, 'idle'); }
+  }
+
+  // =================================================================================================================================
+  // physics integration (wraps physics.js)
+  // =================================================================================================================================
+  _integrate(f) {
+    switch (f.state) {
+      case 'ledge': case 'ledgeclimb': case 'rebirth': case 'grabbed': case 'dead': return;
+      default:
+    }
+    if (f.grounded) this._moveGroundStep(f); else this._moveAirStep(f);
+  }
+  _moveGroundStep(f) {
+    f.vx = f.mvx; f.vy = 0;
+    if (f.mvx === 0 && (!f.surf || (!f.surf.vx && !f.surf.vy))) {
+      // standing still: re-sample the surface (handles moving platforms and platforms leaving from under us)
+      const s = P.surfaceAt(this.stage, this.t, f.x, f.y, { tol: 1.2 });
+      if (s) { f.surf = s; f.y = s.y; f.onPlat = s.kind === 'plat'; } else this._walkOff(f);
+      return;
+    }
+    const r = P.moveGround(f, this.stage, this.t - 1, f.surf);
+    if (r && r.surf) { f.surf = r.surf; f.y = r.surf.y; f.onPlat = r.surf.kind === 'plat'; }
+    if (r && r.hitWall) f.mvx = 0;
+    if (r && (r.walkedOff || !r.surf)) this._walkOff(f);
+  }
+  _walkOff(f) {
+    f.grounded = false; f.surf = null; f.onPlat = false; f.mvy = Math.min(f.mvy, 0); f.fastFall = false;
+    switch (f.state) {
+      case 'hitstun': case 'tumble': case 'dizzy': case 'tech': {
+        // keep the state; the slide becomes a flight
+        f.kx += f.mvx; f.mvx = 0; return;
+      }
+      case 'hold': case 'throw': case 'pummel': case 'grab': this._cancelMove(f); this._set(f, 'fall'); return;
+      default:
+        if (f.move) this._cancelMove(f);
+        f.noLedgeT = 10;
+        this._set(f, 'fall');
+    }
+  }
+  _moveAirStep(f) {
+    const a = f.attrs;
+    if (f.kx !== 0 || f.ky !== 0) {
+      const sp = Math.hypot(f.kx, f.ky), ns = Math.max(0, sp - P.KB_DECAY);
+      if (ns <= 0) { f.kx = 0; f.ky = 0; } else { const k = ns / sp; f.kx *= k; f.ky *= k; }
+    }
+    const pvx = f.mvx + f.kx, pvy = f.mvy + f.ky;
+    f.vx = pvx; f.vy = pvy;
+    const r = P.moveAir(f, this.stage, this.t - 1, { dropThroughPlat: f.dropT > 0 });
+    f.vx = pvx; f.vy = pvy;
+    // gravity acts AFTER the move (Melee order): a jump launched this tick moves by its full initial velocity first
+    if (f.gravMul > 0 && !r.landed) {
+      const term = f.fastFall ? a.fastFall : a.terminal;
+      const nv = f.mvy - a.gravity * f.gravMul;
+      f.mvy = nv < -term ? Math.min(f.mvy, -term) : nv;
+      if (f.mvy < -term) f.mvy = -term;
+    }
+    if (r) {
+      if (r.hitCeil) this._hitCeil(f, pvx, pvy);
+      if (r.hitWall) this._hitWall(f, pvx, pvy);
+      if (r.landed) this._land(f, r.landed, pvx, pvy);
+    }
+    if (!f.grounded) this._airPost(f);
+  }
+  _hitWall(f, pvx, pvy) {
+    const inStun = (f.state === 'hitstun' || f.state === 'tumble') && f.stun > 0;
+    const sp = Math.hypot(pvx, pvy);
+    if (inStun && sp > K.bounceSpeed) {
+      if (f.techBuf > 0 && f.techLock <= 0) { this._startTech(f, 'wall', sgn(pvx)); return; }
+      f.kx = -f.kx * K.bounceMul; f.mvx = -f.mvx * K.bounceMul;
+      this.emit('bounce', { x: f.x, y: f.y + f.height * 0.5, wall: true }); sfxCall('hitLight', { vol: 0.6 });
+      return;
+    }
+    f.mvx = 0; f.kx = 0;
+  }
+  _hitCeil(f, pvx, pvy) {
+    const inStun = (f.state === 'hitstun' || f.state === 'tumble') && f.stun > 0;
+    const sp = Math.hypot(pvx, pvy);
+    if (inStun && sp > K.bounceSpeed) {
+      if (f.techBuf > 0 && f.techLock <= 0) { this._startTech(f, 'ceil', 0); return; }
+      f.ky = -f.ky * K.bounceMul; f.mvy = -f.mvy * K.bounceMul;
+      this.emit('bounce', { x: f.x, y: f.y + f.height, ceil: true }); sfxCall('hitLight', { vol: 0.6 });
+      return;
+    }
+    if (f.mvy > 0) f.mvy = 0;
+    if (f.ky > 0) f.ky = 0;
+  }
+  // after moving in the air: ledge snap, jump/fall label
+  _airPost(f) {
+    if (f.state === 'jump' || f.state === 'fall') {
+      const ns = f.mvy + f.ky > 0 ? 'jump' : 'fall';
+      if (f.state !== ns) { f.state = ns; f.stateT = 0; }
+    }
+    this._ledgeCheck(f);
+  }
+
+  _land(f, surf, pvx, pvy) {
+    const a = f.attrs, s = f.state;
+    f.grounded = true; f.surf = surf; f.onPlat = surf.kind === 'plat'; f.y = surf.y;
+    f.jumpsLeft = a.airJumps; f.upUsed = false; f.airDodgeUsed = false; f.fastFall = false; f.helpless = false; f.sideUsed = false;
+    f.ledgeCount = 0; f.dropT = 0; f.jumpedAir = false; f.lastLandT = this.t; f.mvy = 0; f.noLedgeT = 0;
+    if (s === 'hitstun' || s === 'tumble') { this._landHitstun(f, pvx, pvy); return; }
+    f.mvx += f.kx; f.kx = 0; f.ky = 0;
+    const hard = pvy < -1.2;
+    this.emit('land', { x: f.x, y: f.y, slot: f.slot, hard });
+    sfxCall('land', { vol: 0.35 });
+    switch (s) {
+      case 'dizzy': f.mvx *= 0.5; return;
+      case 'tech': return;
+      case 'aerial': {
+        const m = f.move; let lag = a.landing;
+        if (m && m.kind === 'aerial') {
+          const t = f.moveT, ac = m.autoCancel;
+          const auto = ac && (t <= num(ac.before, 0) || t >= num(ac.after, 9999));
+          if (!auto) {
+            lag = Math.max(a.landing, num(m.landLag, 8));
+            if (f.buf.shield > 0) { lag = Math.floor(lag / 2); f.buf.shield = 0; this.emit('lcancel', { x: f.x, y: f.y, slot: f.slot }); }
+          }
+        }
+        this._cancelMove(f); f.landT = lag; this._set(f, 'land'); return;
+      }
+      case 'airdodge': {
+        const sp = Math.abs(f.mvx);
+        f.landT = K.wavedashLag; this._set(f, 'land');
+        if (sp >= 0.6) this.emit('wavedash', { x: f.x, y: f.y, slot: f.slot, speed: sp });
+        return;
+      }
+      case 'helpless': f.landT = f.helplessLag; this._set(f, 'land'); return;
+      case 'special': {
+        const m = f.move; let lag = a.landing;
+        if (m && m.kind === 'recover' && m.helplessAfter !== false && f.moveT > m.startup + 2) lag = K.helplessLagUp;
+        else if (m && num(m.landLag, 0) > 0) lag = Math.max(a.landing, m.landLag);
+        this._cancelMove(f); f.landT = lag; this._set(f, 'land'); return;
+      }
+      case 'attack': case 'grab': case 'throw': case 'pummel': case 'taunt': this._cancelMove(f); f.landT = a.landing; this._set(f, 'land'); return;
+      default:
+        f.landT = a.landing; this._set(f, 'land');
+    }
+  }
+
+  // =================================================================================================================================
+  // 5. air: drift, double jump, fast fall, aerials, air dodge, special fall
+  // =================================================================================================================================
+  _drift(f, scale = 1) {
+    const a = f.attrs, x = f.inp.x, mx = a.airMax * scale;
+    if (Math.abs(x) > K.walkDeadzone) {
+      const tgt = x * mx;
+      if (f.mvx * sgn(x) < Math.abs(tgt)) f.mvx = approach(f.mvx, tgt, a.airAccel);
+      else f.mvx = approach(f.mvx, tgt, a.airFriction);
+    } else f.mvx = approach(f.mvx, 0, a.airFriction);
+  }
+  _fastFallCheck(f) {
+    const a = f.attrs, inp = f.inp;
+    if (!f.fastFall && f.mvy + f.ky <= 0.05 && f.fyT <= 2 && f.fyDir < 0 && inp.y <= -K.crouchThresh && f.hitlag <= 0) { f.fastFall = true; f.mvy = -a.fastFall; f.ky = 0; }
+  }
+  _hAir(f) {
+    const inp = f.inp, a = f.attrs, b = f.buf;
+    f.crouch = 0;
+    if (f.grounded) { this._set(f, 'idle'); return; }
+    if (f.state === 'helpless') { this._drift(f, K.helplessDrift); return; }
+    if (b.shield > 0 && !f.airDodgeUsed) { b.shield = 0; this._startAirDodge(f); return; }
+    if (b.jump > 0 && f.jumpsLeft > 0) { b.jump = 0; this._doubleJump(f); return; }
+    if (f.cBuf > 0) { f.cBuf = 0; b.atk = 0; this._startAerial(f, f.cdx, f.cdy); return; }
+    if (b.atk > 0) { b.atk = 0; this._startAerial(f, inp.x, inp.y); return; }
+    if (b.spc > 0) { b.spc = 0; if (this._startSpecial(f)) return; }
+    this._fastFallCheck(f);
+    this._drift(f);
     void a;
   }
-  _publish(f) {
-    f.shield = Math.max(0, f.shieldHP); f.shielding = f.state === 'shield'; f.airJumps = f.attrs.airJumps; f.specialUsed = f.upUsed; f.reach = 38;
-    f.invincible = f.invuln > 0 || (f.state === 'dodge' && f.dodgeT >= 3 && f.dodgeT <= 17);
-    f.collides = !f.dead && !['launch', 'hitstun', 'dodge', 'respawn', 'grabbed', 'knockdown'].includes(f.state);
+  _doubleJump(f) {
+    const a = f.attrs, inp = f.inp;
+    f.jumpsLeft--; f.mvy = a.airJumpV; f.fastFall = false; f.jumpedAir = true;
+    if (Math.abs(inp.x) > 0.3) f.mvx = inp.x * a.airMax; else f.mvx *= 0.6;
+    this.emit('jump', { x: f.x, y: f.y, slot: f.slot, air: true });
+    sfxCall('jump', { vol: 0.5 });
+    this._set(f, 'jump');
   }
-
-  _face(f, x, y) { const [nx, ny] = P.norm(x, y, f.face[0], f.face[1]); f.face = [nx, ny]; f.dir = dirFromVector(nx, ny); }
-
-  // grounded, actionable
-  _ground(f) {
-    const inp = f.inp, a = f.attrs, pr = f.pr;
-    if (f.lag > 0) { f.lag--; f.vx *= 0.7; f.vy *= 0.7; return; }
-    if (f.charging) f.charging = false;
-    // actions (priority order)
-    if (inp.shield && f.shieldHP > 0.04) { this._setState(f, 'shield'); f.vx *= 0.3; f.vy *= 0.3; this._eat(f, 'shield'); sfxCall('shield', { vol: 0.5 }); return; }
-    if (this._want(f, 'jump')) { this._eat(f, 'jump'); this._setState(f, 'jumpsquat'); f.squat = a.jumpsquat; f.shortHop = false; return; }
-    if (f.cFlickT <= 5 && Math.hypot(inp.cx, inp.cy) > 0.5) { f.cFlickT = 99; this._startSmash(f, inp.cx, inp.cy, true); return; }
-    if (this._want(f, 'atk')) {
-      this._eat(f, 'atk');
-      const s = sector(inp.x, inp.y);
-      if (f.bufSmash && s !== 'n') { this._startSmash(f, inp.x, inp.y, false); return; }
-      if (f.state === 'run' && Math.hypot(f.vx, f.vy) > a.run * 0.7) { this._startMove(f, 'dashAttack', { aimX: f.face[0], aimY: f.face[1] }); return; }
-      if (s === 'n') this._startMove(f, 'jab', { aimX: f.face[0], aimY: f.face[1] });
-      else if (s === 'up') this._startMove(f, 'upTilt', { aimX: 0, aimY: -1 });
-      else if (s === 'down') this._startMove(f, 'downTilt', { aimX: 0, aimY: 1 });
-      else this._startMove(f, 'forwardTilt', { aimX: inp.x, aimY: inp.y });
-      return;
+  _startAerial(f, dx, dy) {
+    const rx = dx * f.face, ax = Math.abs(rx), ay = Math.abs(dy);
+    let slot = 'neutralAir';
+    if (Math.hypot(dx, dy) >= K.tiltThresh) {
+      if (ay > 0.45 && ay >= ax * 0.8) slot = dy > 0 ? 'upAir' : 'downAir';
+      else if (rx > K.tiltThresh) slot = 'forwardAir';
+      else if (rx < -K.tiltThresh) slot = 'backAir';
     }
-    if (this._want(f, 'grab')) { this._eat(f, 'grab'); this._startMove(f, 'grab', { aimX: f.face[0], aimY: f.face[1] }); return; }
-    if (this._want(f, 'spc')) { this._eat(f, 'spc'); this._startSpecial(f); return; }
-    if (this._want(f, 'taunt')) { this._eat(f, 'taunt'); this._startTaunt(f); return; }
-    // movement
+    this._startMove(f, slot, {});
+  }
+  _startAirDodge(f) {
+    const a = f.attrs, inp = f.inp;
+    f.airDodgeUsed = true; f.fastFall = false; f.kx = 0; f.ky = 0;
     const mag = Math.hypot(inp.x, inp.y);
-    let tx = 0, ty = 0;
-    if (mag > 0.12) {
-      const sp = mag > 0.72 ? a.run : a.walk + (a.run - a.walk) * clamp((mag - 0.3) / 0.42, 0, 1);
-      tx = (inp.x / mag) * sp * Math.min(1, mag * 1.15); ty = (inp.y / mag) * sp * Math.min(1, mag * 1.15) * P.Y_SQUASH;
-      this._face(f, inp.x, inp.y);
-    }
-    const acc = a.groundAccel * (mag > 0.12 ? 1 : 0.8);
-    f.vx = approach(f.vx, tx, mag > 0.12 ? acc : a.friction);
-    f.vy = approach(f.vy, ty, mag > 0.12 ? acc : a.friction);
-    const sp = Math.hypot(f.vx, f.vy);
-    this._setState(f, sp > 0.6 ? 'run' : 'idle');
-    if (f.state === 'run' && f.stateT % 14 === 1 && sp > a.run * 0.7) this.fx.dust(f.x, f.y, 1);
-    if (f.state === 'run') f.animT = f.animT; // anim speed is handled in draw from speed
-    // walking into the arena rim stops you
-    if (f.grounded) P.clampToArena(f, this._arena(), P.WALK_INSET);
+    if (mag > 0.3) { f.dodgeDx = inp.x / mag; f.dodgeDy = inp.y / mag; f.dodgeSp = a.airDodgeSpeed; } else { f.dodgeDx = 0; f.dodgeDy = 0; f.dodgeSp = 0; }
+    f.mvx = f.dodgeDx * f.dodgeSp; f.mvy = f.dodgeDy * f.dodgeSp;
+    this._set(f, 'airdodge');
+    this.emit('airdodge', { x: f.x, y: f.y, slot: f.slot, dx: f.dodgeDx, dy: f.dodgeDy });
+    sfxCall('whoosh', { vol: 0.4 });
+  }
+  _hAirDodge(f) {
+    const a = f.attrs, t = f.stateT;
+    f.gravMul = 0; f.crouch = 0;
+    if (f.dodgeSp > 0) { if (t > 1) { f.mvx *= K.airDodgeDecay; f.mvy *= K.airDodgeDecay; } }
+    else { f.mvx = 0; f.mvy = 0; }
+    if (t > a.airDodgeFrames) { f.helpless = true; f.helplessLag = K.helplessLagDodge; this._set(f, 'helpless'); }
   }
 
-  _jumpsquat(f) {
-    f.vx *= 0.8; f.vy *= 0.8;
-    if (!f.inp.jump) f.shortHop = true;
-    if (--f.squat > 0) return;
-    f.vz = f.shortHop ? f.attrs.shortV : f.attrs.jumpV;
-    f.z = 0.5; f.grounded = false; f.jumpsLeft = f.attrs.airJumps; f.upUsed = false; f.airDodgeUsed = false;
-    f.vx += f.inp.x * 1.2; f.vy += f.inp.y * 1.0;
-    this._setState(f, 'jump'); sfxCall('jump'); this.fx.dust(f.x, f.y, 3);
-  }
-
-  _air(f) {
-    const inp = f.inp, a = f.attrs;
-    this._setState(f, f.vz > 0 ? 'jump' : 'fall');
-    // air drift
-    const mag = Math.hypot(inp.x, inp.y);
-    if (mag > 0.15) { f.vx += inp.x * a.airAccel; f.vy += inp.y * a.airAccel * P.Y_SQUASH; const sp = Math.hypot(f.vx, f.vy); const mx = a.airSpeed; if (sp > mx) { f.vx *= mx / sp; f.vy *= mx / sp; } this._face(f, inp.x, inp.y); }
-    else { f.vx *= 0.97; f.vy *= 0.97; }
-    if (f.cFlickT <= 5 && Math.hypot(inp.cx, inp.cy) > 0.5) { f.cFlickT = 99; this._startAerial(f, inp.cx, inp.cy, true); return; }
-    if (this._want(f, 'atk')) { this._eat(f, 'atk'); this._startAerial(f, inp.x, inp.y, false); return; }
-    if (this._want(f, 'spc')) { this._eat(f, 'spc'); this._startSpecial(f); return; }
-    if (this._want(f, 'jump') && f.jumpsLeft > 0) {
-      this._eat(f, 'jump'); f.jumpsLeft--; f.vz = a.airJumpV;
-      if (mag > 0.3) { f.vx = inp.x * a.airSpeed * 0.9; f.vy = inp.y * a.airSpeed * 0.8 * 0.9; }
-      this._setState(f, 'jump'); this.fx.ring(f.x, f.y, f.z, '#fff', 6, 3, 10); sfxCall('jump');
-      return;
+  // =================================================================================================================================
+  // moves: start / step / end (ground attacks, aerials, specials, taunt)
+  // =================================================================================================================================
+  _startMove(f, slot, o) {
+    const m = this._mv(f, slot);
+    f.move = m; f.moveT = 0; f.moveSlot = slot; f.hitSet.clear(); f.charge = 0; f.chargeHeld = false; f.chargeDone = false; f.cSmash = !!(o && o.fromC);
+    f.crouch = 0; f.fxT = f.fxT;
+    let st;
+    switch (m.kind) {
+      case 'aerial': st = 'aerial'; break;
+      case 'projectile': case 'rush': case 'recover': case 'burst': st = 'special'; break;
+      case 'grab': st = 'grab'; break;
+      case 'throw': st = 'throw'; break;
+      case 'pummel': st = 'pummel'; break;
+      case 'taunt': st = 'taunt'; break;
+      default: st = 'attack';
     }
-    if (this._want(f, 'shield') && !f.airDodgeUsed) {
-      this._eat(f, 'shield'); f.airDodgeUsed = true;
-      const [dx, dy] = mag > 0.3 ? P.norm(inp.x, inp.y) : [0, 0];
-      f.dodgeDir = [dx, dy]; f.dodgeT = 0; f.airDodge = true; this._setState(f, 'dodge'); f.invuln = Math.max(f.invuln, 22); sfxCall('whoosh', { vol: 0.5 });
-      return;
-    }
-    if (this._want(f, 'grab')) this._eat(f, 'grab');
-  }
-
-  // ---------- attacks ----------
-  _autoAim(f, aimX, aimY) {
-    let ax = aimX, ay = aimY;
-    const m = Math.hypot(ax, ay); if (m < 0.05) { ax = f.face[0]; ay = f.face[1]; } else { ax /= m; ay /= m; }
-    let best = null, bd = 120;
-    for (const o of this.fighters) {
-      if (o === f || o.dead || !this._hostile(f, o)) continue;
-      const d = Math.hypot(o.x - f.x, (o.y - f.y) / P.Y_SQUASH);
-      if (d < bd) { const [ux, uy] = P.norm(o.x - f.x, o.y - f.y); const dot = ux * ax + uy * ay; if (dot > 0.6) { best = [ux, uy]; bd = d; } }
-    }
-    return best || [ax, ay];
-  }
-  _hostile(a, b) { return a !== b && !(a.team != null && a.team === b.team); }
-
-  _startMove(f, slot, o = {}) {
-    const m = f.moves[slot];
-    if (!m) return false;
-    f.move = m; f.moveT = 0; f.hitSet = new Map(); f.charge = 0; f.charging = false; f.nextJab = false; f.moveSlot = slot;
-    let ax = o.aimX, ay = o.aimY;
-    if (m.kind !== 'taunt' && m.kind !== 'burst') { [ax, ay] = this._autoAim(f, ax, ay); this._face(f, ax, ay); }
-    f.state = m.kind === 'smash' ? 'smash' : m.kind === 'aerial' ? 'aerial' : m.kind === 'taunt' ? 'taunt' : m.kind === 'grab' ? 'grab' : m.kind === 'throw' ? 'throw'
-      : ['projectile', 'rush', 'recover', 'burst'].includes(m.kind) ? 'special' : 'attack';
-    f.stateT = 0; f.animT = 0;
-    f.moveFlip = slot === 'backAir' || slot === 'backThrow';
-    if (!(m.kind === 'dash' || m.kind === 'rush' || m.kind === 'aerial' || m.kind === 'recover')) { f.vx *= 0.3; f.vy *= 0.3; }
+    if (m.kind === 'recover') f.upUsed = true;
+    if (m.kind === 'smash' && f.voiceCool <= 0 && this.rng() < 0.5) { voiceCall(f.kidId); f.voiceCool = 150; }
+    this._set(f, st);
     return true;
-  }
-  _startSmash(f, x, y, fromC) {
-    this._eat(f, 'atk');
-    const s = sector(x, y);
-    if (s === 'n') { return this._startMove(f, 'jab', {}); }
-    const slot = s === 'up' ? 'upSmash' : s === 'down' ? 'downSmash' : 'forwardSmash';
-    const [ax, ay] = s === 'up' ? [0, -1] : s === 'down' ? [0, 1] : [x, y];
-    f.cSmash = fromC; f.cDir = [x, y];
-    this._startMove(f, slot, { aimX: ax, aimY: ay });
-    if (f.voiceCool <= 0 && Math.random() < 0.5) { voiceCall(f.kidId); f.voiceCool = 150; }
-    return true;
-  }
-  _startAerial(f, x, y, fromC) {
-    const s = sector(x, y);
-    let slot = 'neutralAir', ax = f.face[0], ay = f.face[1];
-    if (s === 'up') slot = 'upAir'; else if (s === 'down') slot = 'downAir';
-    else if (s === 'side') {
-      const d = x * f.face[0] + y * f.face[1];
-      if (d >= -0.2) { slot = 'forwardAir'; ax = x; ay = y; } else { slot = 'backAir'; ax = x; ay = y; }
-    }
-    this._startMove(f, slot, { aimX: ax, aimY: ay });
   }
   _startSpecial(f) {
-    const inp = f.inp, s = sector(inp.x, inp.y);
-    if (s === 'up') { if (f.upUsed) { return; } return this._startMove(f, 'upSpecial', { aimX: inp.x, aimY: inp.y || -1 }); }
-    if (s === 'down') return this._startMove(f, 'downSpecial', { aimX: f.face[0], aimY: f.face[1] });
-    if (s === 'side') return this._startMove(f, 'sideSpecial', { aimX: inp.x, aimY: inp.y });
-    return this._startMove(f, 'neutralSpecial', { aimX: f.face[0], aimY: f.face[1] });
+    const inp = f.inp;
+    const sec = this._sector(inp.x, inp.y, 0.55);
+    let slot = 'neutralSpecial';
+    if (sec === 'up') { if (f.upUsed && !f.grounded) return false; slot = 'upSpecial'; }
+    else if (sec === 'down') slot = 'downSpecial';
+    else if (sec === 'side') { slot = 'sideSpecial'; f.face = sgn(inp.x) || f.face; }
+    this._startMove(f, slot, {});
+    return true;
   }
   _startTaunt(f) {
     const slot = ['taunt1', 'taunt2', 'taunt3'][f.tauntIdx++ % 3];
     this._startMove(f, slot, {});
-    voiceCall(f.kidId); this.fx.text(f.x, f.y, f.z + 62, f.move.name, '#fff', 11, 70);
+    voiceCall(f.kidId);
+    this.emit('taunt', { x: f.x, y: f.y, slot: f.slot });
   }
-
+  _cancelMove(f) {
+    f.move = null; f.moveSlot = null; f.moveT = 0; f.chargeHeld = false; f.charge = 0;
+    if (f.held) this._releaseHold(f, false, true);
+  }
   _endMove(f) {
-    const m = f.move; f.move = null; f.charging = false;
-    if (m && m.kind === 'aerial' && f.grounded) f.lag = Math.max(f.lag, 4);
-    if (f.z > 0 || !f.grounded) this._setState(f, f.vz > 0 ? 'jump' : 'fall');
-    else this._setState(f, 'idle');
+    const m = f.move;
+    f.move = null; f.moveSlot = null; f.chargeHeld = false; f.charge = 0;
+    if (f.grounded) this._set(f, 'idle');
+    else if (m && m.kind === 'recover' && m.helplessAfter !== false) { f.helpless = true; f.helplessLag = K.helplessLagUp; this._set(f, 'helpless'); }
+    else this._set(f, f.mvy + f.ky > 0 ? 'jump' : 'fall');
   }
+  _finishMove(f, m) {
+    if (m.kind === 'pummel' && f.held) { f.move = null; f.moveSlot = null; this._set(f, 'hold'); return; }
+    if (m.kind === 'throw') { if (f.held) this._releaseHold(f, false, true); }
+    this._endMove(f);
+  }
+  _chargeHold(f) { return f.cSmash ? Math.hypot(f.inp.cx, f.inp.cy) > 0.45 : f.inp.atk; }
 
-  _moveStep(f) {
+  _hMove(f) {
     const m = f.move, inp = f.inp, a = f.attrs;
-    if (!m) { this._setState(f, f.grounded ? 'idle' : 'fall'); return; }
-    // smash charge
-    if (m.kind === 'smash' && f.moveT === 3 && !f.charging && f.charge === 0 && (inp.atk || (f.cSmash && Math.hypot(inp.cx, inp.cy) > 0.45))) f.charging = true;
-    if (f.charging) {
-      const hold = inp.atk || (f.cSmash && Math.hypot(inp.cx, inp.cy) > 0.45);
-      if (hold && f.charge < 60) { f.charge++; if (f.charge % 6 === 0) this.fx.ring(f.x, f.y, f.z + 10, '#ffe066', 14, -0.6, 8); return; }
-      f.charging = false;
+    f.crouch = 0;
+    if (!m) { this._set(f, f.grounded ? 'idle' : 'fall'); return; }
+    const kind = m.kind;
+    // ---- smash charge: hold the button at the charge frame ----
+    if (kind === 'smash') {
+      const cf = Math.max(1, Math.min(3, m.startup - 1));
+      if (f.moveT === cf && !f.chargeDone && !f.chargeHeld) { if (this._chargeHold(f)) f.chargeHeld = true; else f.chargeDone = true; }
+      if (f.chargeHeld) {
+        if (this._chargeHold(f) && f.charge < 60) { f.charge++; if (f.grounded) this._friction(f); return; }
+        f.chargeHeld = false; f.chargeDone = true;
+      }
     }
     f.moveT++;
     const t = f.moveT;
-    // air physics while attacking in the air (reduced control)
-    if (!f.grounded) {
-      if (Math.hypot(inp.x, inp.y) > 0.2) { f.vx += inp.x * a.airAccel * 0.5; f.vy += inp.y * a.airAccel * 0.4; }
-      f.vx *= 0.985; f.vy *= 0.985;
-    } else if (m.kind !== 'dash' && m.kind !== 'rush') { f.vx *= 0.82; f.vy *= 0.82; }
-    if (t === m.startup && m.kind !== 'taunt' && m.kind !== 'grab' && m.kind !== 'throw') this._onActivate(f);
     const active = t >= m.startup && t <= m.hitEnd;
-    if (m.kind === 'dash' || m.kind === 'rush') {
-      const lg = m.lunge * this.fieldScale;
-      if (active && f.grounded) { f.vx = f.face[0] * lg; f.vy = f.face[1] * lg * P.Y_SQUASH; if (t % 5 === 0) this.fx.dust(f.x, f.y, 1); }
-      else if (active) { f.vx = f.face[0] * lg * 0.8; f.vy = f.face[1] * lg * 0.6; f.vz = Math.max(f.vz, 0) * 0.7; }
-      else if (t > m.hitEnd) { f.vx *= 0.8; f.vy *= 0.8; }
+    // ---- movement while the move runs ----
+    if (kind === 'recover') this._recoverMotion(f, m, t);
+    else if (kind === 'dash' || kind === 'rush') {
+      const lg = num(m.lunge, Math.max(Math.abs(f.mvx), a.runMax * 0.9));
+      if (active) { f.mvx = f.face * lg; if (!f.grounded && kind === 'rush') { f.mvy = 0; f.gravMul = 0; } }
+      else if (t > m.hitEnd) { if (f.grounded) this._friction(f, 2); else this._drift(f, 0.5); }
+      else if (f.grounded) this._friction(f, 0.5);
+      if (!f.grounded && kind === 'rush' && t < m.startup) f.gravMul = 0.3;
+    } else if (f.grounded) this._friction(f);
+    else {
+      if (kind === 'aerial') { this._fastFallCheck(f); this._drift(f); } else this._drift(f, 0.6);
     }
-    if (m.kind === 'recover' && t >= m.startup && t <= m.hitEnd) {
-      const mag = Math.hypot(inp.x, inp.y);
-      if (mag > 0.2) { f.vx = approach(f.vx, inp.x * a.airSpeed * 1.5, 0.5); f.vy = approach(f.vy, inp.y * a.airSpeed * 1.2, 0.5); }
-      else { f.vx = approach(f.vx, f.face[0] * 1.2, 0.3); f.vy = approach(f.vy, f.face[1] * 1.0, 0.3); }
-    }
-    if (active && (m.kind === 'jab' || m.kind === 'tilt' || m.kind === 'smash' || m.kind === 'dash' || m.kind === 'aerial' || m.kind === 'rush' || m.kind === 'recover' || m.kind === 'burst')) this._hitCheck(f, m);
-    if (m.kind === 'grab' && active) this._grabCheck(f, m);
-    if (m.kind === 'throw' && t === (m.release || m.startup)) this._doThrow(f, m);
+    if (kind === 'recover' && !f.upUsed) f.upUsed = true;
+    if (t === m.startup) this._onActivate(f, m);
+    if (kind === 'throw' && t === num(m.release, m.startup)) this._throwRelease(f, m);
+    if (kind === 'pummel' && t === m.startup) this._pummelHit(f, m);
     // jab combo
-    if (m.slot === 'jab' && t === m.hitEnd + 1 && f.buf.atk > 0 && f.moves.jab2) { this._eat(f, 'atk'); const [ax, ay] = this._autoAim(f, f.face[0], f.face[1]); this._startMove(f, 'jab2', { aimX: ax, aimY: ay }); return; }
-    if (t >= m.total) { if (m.kind === 'throw') { f.held = null; } this._endMove(f); }
+    if (m.slot === 'jab' && f.moves.jab2 && t >= m.hitEnd && f.buf.atk > 0) { f.buf.atk = 0; this._startMove(f, 'jab2', {}); return; }
+    if (f.move !== m) return;
+    if (kind === 'recover' && f.recoverEnd && t > f.recoverEnd) { f.mvy = Math.min(f.mvy, 0.3); this._endMove(f); return; }
+    if (t >= m.total) this._finishMove(f, m);
   }
-  _onActivate(f) {
-    const m = f.move;
-    sfxCall(m.kind === 'smash' || m.kind === 'recover' ? 'whoosh' : 'whoosh', { vol: 0.55 });
-    if (m.kind === 'projectile') this._spawnProjectile(f, m);
-    else if (m.kind === 'recover') {
-      f.upUsed = true; f.z = Math.max(f.z, 0.5); f.grounded = false; f.vz = m.rise; this.fx.ring(f.x, f.y, f.z, '#9ff', 8, 4, 12);
-      this.fx.text(f.x, f.y, f.z + 62, m.name, '#9ff', 11, 50);
-    } else if (m.kind === 'burst') this.fx.ring(f.x, f.y, f.z + 4, f.color, 10, 5, 16);
-    else if (m.kind === 'rush' || m.kind === 'smash') this.fx.text(f.x, f.y, f.z + 62, m.name, '#ffe066', 11, 46);
-    if (m.kind === 'projectile') this.fx.text(f.x, f.y, f.z + 62, m.name, '#ffe066', 11, 46);
+  _recoverMotion(f, m, t) {
+    const a = f.attrs, inp = f.inp;
+    const rise = num(m.rise, 2.2);
+    f.recoverEnd = m.hitEnd;
+    if (t < m.startup) { f.gravMul = 0; f.mvy = 0; f.mvx *= 0.85; return; }
+    if (t <= f.recoverEnd) {
+      f.gravMul = 0; f.mvy = rise;
+      const tx = Math.abs(inp.x) > K.walkDeadzone ? inp.x * a.airMax * 1.5 : 0;
+      f.mvx = approach(f.mvx, tx, 0.22);
+      if (f.fastFall) f.fastFall = false;
+    }
+  }
+  _onActivate(f, m) {
+    sfxCall('whoosh', { vol: 0.5 });
+    switch (m.kind) {
+      case 'projectile': this._spawnProjectile(f, m); break;
+      case 'recover':
+        f.upUsed = true; f.fastFall = false; f.kx = 0; f.ky = 0;
+        if (f.grounded) { f.grounded = false; f.surf = null; f.onPlat = false; f.y += 0.05; }
+        break;
+      default:
+    }
   }
 
+  // ---- projectiles ----
   _spawnProjectile(f, m) {
-    const sp = m.proj.speed * this.fieldScale;
-    this.projectiles.push({ owner: f, m, x: f.x + f.face[0] * 20, y: f.y + f.face[1] * 16, z: f.z + 18, vx: f.face[0] * sp, vy: f.face[1] * sp * 0.85, life: m.proj.life, radius: m.proj.radius, rot: 0, hit: false });
-    sfxCall('throw', { vol: 0.7 });
+    const pj = m.proj || {};
+    const sc = f.height / REF_H;
+    const hm = Object.assign({}, m, { kind: 'projectile', boxes: [], dmg: num(pj.dmg, m.dmg), angle: num(pj.angle, m.angle), bkb: num(pj.bkb, m.bkb), kbg: num(pj.kbg, m.kbg), setKb: pj.setKb != null ? pj.setKb : m.setKb });
+    const p = {
+      owner: f, move: hm, slot: m.slot, x: f.x + f.face * num(pj.dx, 6) * sc, y: f.y + num(pj.y, 5) * sc, vx: f.face * num(pj.speed, 2.2), vy: num(pj.vy, 0),
+      r: num(pj.r, 2.6) * sc, life: num(pj.life, 90), grav: num(pj.gravity, 0), bounces: num(pj.bounces, 0), face: f.face, hitSet: new Set(), rot: 0, dead: false, reflected: false,
+    };
+    this.projectiles.push(p);
+    this.emit('proj', { x: p.x, y: p.y, vx: p.vx, owner: f.slot });
+    sfxCall('throw', { vol: 0.6 });
   }
   _stepProjectiles() {
+    if (!this.projectiles.length) return;
+    const st = this.stage;
     for (const p of this.projectiles) {
-      p.x += p.vx; p.y += p.vy; p.life--; p.rot += 0.35;
+      p.x += p.vx; p.y += p.vy; p.vy -= p.grav; p.life--; p.rot += 0.35;
       if (p.life <= 0) { p.dead = true; continue; }
-      const a = this._arena();
-      if (P.inBlast(a, p.x, p.y)) { p.dead = true; continue; }
-      for (const v of this.fighters) {
-        if (v === p.owner || v.dead || !this._hostile(p.owner, v)) continue;
-        if (Math.abs(v.z + 16 - p.z) > 36) continue;
-        if (Math.hypot(v.x - p.x, (v.y - p.y) / P.Y_SQUASH) < p.radius + v.radius * 0.7) {
-          if (this._applyHit(p.owner, v, p.m, { px: p.x, py: p.y, face: P.norm(p.vx, p.vy), noHitlagAtk: true })) { p.dead = true; break; }
+      if (P.blastZone(st, p.x, p.y)) { p.dead = true; continue; }
+      // solids: inside a block = hit the wall/top (bounce off tops if it still has bounces)
+      for (const s of st.solids) {
+        if (p.x + p.r > s.x0 && p.x - p.r < s.x1 && p.y - p.r < s.top && p.y + p.r > s.bottom) {
+          if (p.bounces > 0 && p.vy < 0 && p.y - p.vy - p.r >= s.top - 0.5) { p.y = s.top + p.r; p.vy = Math.abs(p.vy) * 0.9 + 0.2; p.bounces--; }
+          else p.dead = true;
+          break;
         }
+      }
+      if (p.dead) continue;
+      if (p.bounces > 0 && p.vy < 0) {
+        for (const pl of st.plats) {
+          const r = platRect(pl, this.t);
+          if (p.x > r.x0 && p.x < r.x1 && p.y - p.r <= r.y && p.y - p.r - p.vy >= r.y - 0.5) { p.y = r.y + p.r; p.vy = Math.abs(p.vy) * 0.9 + 0.2; p.bounces--; break; }
+        }
+      }
+      for (const v of this.fighters) {
+        if (p.dead) break;
+        if (v === p.owner || v.dead || v.out || !this._hostile(p.owner, v) || v.invincible || v.heldBy || p.hitSet.has(v.idx)) continue;
+        const hr = P.hurtRect(v);
+        let hit = P.circleVsRect(p.x, p.y, p.r, hr.x0, hr.y0, hr.x1, hr.y1);
+        const shielding = v.state === 'shield' || v.state === 'shieldstun';
+        if (!hit && shielding) { const sc = this._shieldCircle(v); hit = (p.x - sc.x) * (p.x - sc.x) + (p.y - sc.y) * (p.y - sc.y) <= (sc.r + p.r) * (sc.r + p.r); }
+        if (!hit) continue;
+        const ok = this._applyHit(p.owner, v, p.move, { cx: p.x, cy: p.y, proj: p, face: p.vx >= 0 ? 1 : -1, ox: p.x, noAttLag: true, mult: 1, box: null });
+        if (ok) { p.hitSet.add(v.idx); if (p.keep) p.keep = false; else p.dead = true; }
       }
     }
     this.projectiles = this.projectiles.filter((p) => !p.dead);
   }
 
-  _hitCheck(f, m) {
-    const rch = m.kind === 'aerial' && m.slot === 'neutralAir' ? m.reach * 0.6 : m.reach;
-    const cx = f.x + f.face[0] * rch, cy = f.y + f.face[1] * rch * 0.85;
-    f.hbox = { x: cx, y: cy, z: f.z, r: m.radius };
-    for (const v of this.fighters) {
-      if (v === f || v.dead || !this._hostile(f, v)) continue;
-      if (f.hitSet.has(v.idx)) continue;
-      if (Math.abs(v.z - f.z) > m.zr + (m.slot.startsWith('up') ? 22 : 0)) continue;
-      if (Math.hypot(v.x - cx, (v.y - cy) / P.Y_SQUASH) > m.radius + v.radius * 0.7) continue;
-      const mult = m.kind === 'smash' ? 1 + ((m.chargeMax || 1.4) - 1) * (f.charge / 60) : 1;
-      if (this._applyHit(f, v, m, { mult, radial: m.kind === 'burst' })) f.hitSet.set(v.idx, this.t);
-    }
+  // =================================================================================================================================
+  // 6. shield, power shield, shield break, roll, spot dodge
+  // =================================================================================================================================
+  _shieldCircle(f) {
+    const hp01 = clamp(f.shieldHP / f.attrs.shieldMax, 0, 1);
+    let r = P.shieldRadius(hp01, f.attrs);
+    if (!(r > 0)) r = f.height * (0.45 + 0.35 * hp01);
+    return { x: f.x, y: f.y + f.height * 0.5, r };
   }
-
-  // returns true if the hit connected (or was blocked)
-  _applyHit(att, vic, m, o = {}) {
-    if (vic.dead || vic.invuln > 0 || vic.state === 'respawn' || vic.heldBy) return false;
-    if (vic.state === 'dodge' && vic.dodgeT >= 3 && vic.dodgeT <= 17) return false;
-    if (vic.state === 'dodge' && vic.airDodge) return false;
-    const dmg = m.dmg * (o.mult || 1);
-    const ax = o.px != null ? o.px : att.x, ay = o.py != null ? o.py : att.y;
-    const toV = P.norm(vic.x - ax, vic.y - ay, att.face[0], att.face[1]);
-    const face = o.face || att.face;
-    if (vic.state === 'shield') {
-      vic.shieldHP -= dmg * 0.0125 + 0.012;
-      const push = P.norm(toV[0], toV[1]);
-      vic.vx += push[0] * Math.min(2.5, 0.8 + dmg * 0.1); vic.vy += push[1] * Math.min(2.5, 0.8 + dmg * 0.1) * 0.7;
-      const hs = P.hitstopFor(dmg, false) - 1;
-      vic.hitlag = Math.max(vic.hitlag, hs); if (!o.noHitlagAtk) att.hitlag = Math.max(att.hitlag, hs);
-      this.fx.ring(vic.x, vic.y, vic.z + 20, vic.color, 10, 3, 10); sfxCall('shield');
-      this.emit('block', { by: vic.slot, from: att.slot, dmg });
-      if (vic.shieldHP <= 0) this._shieldBreak(vic);
-      return true;
+  _startShield(f) {
+    f.shieldStun = 0; f.fastFall = false;
+    this._set(f, 'shield');
+    sfxCall('shield', { vol: 0.35 });
+  }
+  _hShield(f) {
+    const a = f.attrs, inp = f.inp, b = f.buf;
+    f.crouch = 0;
+    f.mvx = approach(f.mvx, 0, a.traction * 1.5);
+    if (!f.grounded) { this._set(f, 'fall'); return; }
+    f.shieldHP -= K.shieldDecay;
+    if (f.shieldHP <= 0) { this._shieldBreak(f); return; }
+    if (f.state === 'shieldstun') {
+      if (--f.shieldStun <= 0) { f.state = 'shield'; f.stateT = 0; }
+      return;
     }
-    vic.pct = Math.min(999, vic.pct + dmg);
-    att.damageDealt += dmg;
-    let ang = m.angle;
-    if (att.moveFlip && o.px == null) ang = ang == null || ang === 361 ? 361 : 180 - ang;
-    const L = P.launchFor({ kbScale: this.kbScale, pctAfter: vic.pct, dmg, weight: vic.attrs.weight, bkb: m.bkb, kbg: m.kbg, angle: ang, face, toVictim: toV, victimGrounded: vic.grounded, radial: !!o.radial });
-    const heavy = L.kb >= 70;
-    const hs = P.hitstopFor(dmg, heavy);
-    vic.hitlag = hs; if (!o.noHitlagAtk) att.hitlag = hs;
-    vic.flashT = Math.min(hs, 4);
-    vic.lastHitBy = att; vic.lastHitT = this.t;
-    // victim reacts
-    this._cancelMove(vic);
-    if (vic.heldBy) { vic.heldBy = null; }
-    if (vic.held) { vic.held.heldBy = null; vic.held = null; }
-    this._face(vic, ax - vic.x, ay - vic.y);
-    vic.launchKB = L.kb; vic.stun = L.stun; vic.escape = 0;
-    if (L.flinch) {
-      this._setState(vic, 'hitstun'); vic.vx = L.vx; vic.vy = L.vy; vic.vz = vic.grounded ? 0 : Math.max(vic.vz, 0.5);
-      if (!vic.grounded) { vic.vx = L.vx * 1.5; vic.vy = L.vy * 1.5; }
-      vic.stun = Math.max(8, Math.round(L.kb * 0.35));
+    if (!inp.shield) { f.landT = K.shieldRelease; this._set(f, 'land'); return; }
+    if (b.jump > 0) { b.jump = 0; this._startJumpsquat(f); return; }
+    if (b.atk > 0 || b.grab > 0) { b.atk = 0; b.grab = 0; this._startMove(f, 'grab', {}); return; }
+    if (f.fxT <= 2 && Math.abs(inp.x) >= K.dashThresh && sgn(inp.x) === f.fxDir) { this._startRoll(f, f.fxDir); return; }
+    if (f.fyT <= 2 && f.fyDir < 0 && inp.y <= -0.7) { this._startSpotDodge(f); return; }
+  }
+  _startRoll(f, dir) {
+    f.rollDir = dir; f.face = dir; f.fxT = 99; f.fyT = 99;
+    this._set(f, 'roll');
+    this.emit('dodge', { x: f.x, y: f.y, slot: f.slot, kind: 'roll', dir });
+    sfxCall('whoosh', { vol: 0.4 });
+  }
+  _startSpotDodge(f) {
+    f.fxT = 99; f.fyT = 99;
+    this._set(f, 'spotdodge');
+    this.emit('dodge', { x: f.x, y: f.y, slot: f.slot, kind: 'spot', dir: 0 });
+    sfxCall('whoosh', { vol: 0.3 });
+  }
+  _hDodge(f) {
+    const a = f.attrs, t = f.stateT;
+    f.crouch = 0;
+    if (f.state === 'roll') {
+      const N = a.rollFrames, s0 = K.rollIntang[0], s1 = K.rollIntang[1];
+      if (t >= s0 && t <= s1) f.mvx = f.rollDir * a.rollSpeed * 2.0 * (1 - 0.3 * (t - s0) / Math.max(1, s1 - s0));
+      else f.mvx = approach(f.mvx, 0, a.traction * 4);
+      if (t > N) this._set(f, 'idle');
     } else {
-      this._setState(vic, 'launch');
-      vic.vx = L.vx; vic.vy = L.vy; vic.vz = L.vz;
-      if (vic.grounded && L.vz > 0.5) { vic.grounded = false; vic.z = 0.6; }
-      else if (vic.grounded && L.vz <= 0.5) { vic.vz = 0; }
-      vic.spin = L.speed > 7 ? (L.vx >= 0 ? 1 : -1) * 0.3 : 0;
+      f.mvx = approach(f.mvx, 0, a.traction * 3);
+      if (t > a.spotFrames) this._set(f, 'idle');
     }
-    this.fx.spark(vic.x, vic.y, vic.z + 22, Math.min(2.2, L.kb / 60), att.color);
-    if (heavy) { this.fx.addShake(Math.min(10, 2 + L.kb / 25)); this.fx.ring(vic.x, vic.y, vic.z + 22, att.color, 8, 6, 14); }
-    sfxCall(L.kb >= 62 ? 'hitHeavy' : 'hitLight');
-    this.emit('hit', { from: att.slot, to: vic.slot, dmg, kb: Math.round(L.kb), pct: Math.round(vic.pct * 10) / 10, move: m.slot });
-    return true;
   }
-  _cancelMove(f) { f.move = null; f.charging = false; f.charge = 0; f.moveT = 0; if (f.held) { f.held.heldBy = null; f.held = null; } }
-
   _shieldBreak(f) {
     f.shieldHP = 0; this._cancelMove(f);
-    this._setState(f, 'dizzy'); f.stun = 170; f.vz = 7; f.grounded = false; f.z = 1; f.vx = 0; f.vy = 0;
-    this.fx.spark(f.x, f.y, f.z + 24, 2, '#fff'); this.fx.addShake(8); this.fx.text(f.x, f.y, f.z + 70, 'SHIELD BREAK!', '#ff8', 12, 70);
-    sfxCall('ko', { vol: 0.5 }); this.emit('shieldbreak', { slot: f.slot });
+    f.mvx = 0; f.kx = 0; f.ky = 0; f.mvy = 3.2; f.grounded = false; f.surf = null; f.onPlat = false; f.fastFall = false;
+    f.dizzyT = 360; f.shieldStun = 0;
+    this._setHit(f, 'dizzy');
+    this.emit('shieldbreak', { x: f.x, y: f.y, slot: f.slot });
+    sfxCall('ko', { vol: 0.5 });
+  }
+  _hDizzy(f) {
+    const pr = f.pr;
+    f.crouch = 0;
+    f.dizzyT--;
+    if (pr.atk || pr.spc || pr.jump || pr.shield || pr.grab || f.fxT === 0 || f.fyT === 0) f.dizzyT -= 5;
+    if (f.grounded) this._friction(f, 2);
+    if (f.dizzyT <= 0) { f.shieldHP = f.attrs.shieldMax * 0.5; f.shieldLock = 0; this._set(f, f.grounded ? 'idle' : 'fall'); }
   }
 
-  // ---------- grab / throw ----------
-  _grabCheck(f, m) {
-    const cx = f.x + f.face[0] * m.reach, cy = f.y + f.face[1] * m.reach * 0.85;
+  // =================================================================================================================================
+  // 7. ledges
+  // =================================================================================================================================
+  _lockedLedges(f) {
+    const out = [];
+    if (f.ledgeLockT > 0 && f.ledgeLockId) out.push(f.ledgeLockId);
+    for (const o of this.fighters) if (o !== f && o.ledge && (o.state === 'ledge' || o.state === 'ledgeclimb')) out.push(o.ledge.id);
+    return out;
+  }
+  _ledgeCheck(f) {
+    if (f.grounded || f.hitlag > 0 || f.ledge) return;
+    if (f.noLedgeT > 0) { f.noLedgeT--; return; }
+    const s = f.state;
+    const ok = s === 'fall' || (s === 'jump' && f.mvy + f.ky <= 0) || s === 'helpless' ||
+      (s === 'special' && f.move && f.move.kind === 'recover' && f.moveT > f.move.startup);
+    if (!ok) return;
+    if (f.inp.y <= -K.crouchThresh) return;
+    const led = P.findLedge(this.stage, this.t, f, { lockedLedgeIds: this._lockedLedges(f) });
+    if (led) this._grabLedge(f, led);
+  }
+  _grabLedge(f, led) {
+    const a = f.attrs;
+    if (f.move) { f.move = null; f.moveSlot = null; f.chargeHeld = false; }
+    f.ledge = led; f.grounded = false; f.surf = null; f.onPlat = false; f.helpless = false; f.fastFall = false; f.airDodgeUsed = false;
+    f.jumpsLeft = a.airJumps; f.upUsed = false; f.mvx = 0; f.mvy = 0; f.kx = 0; f.ky = 0;
+    f.face = led.side === 'L' ? 1 : -1;
+    f.ledgeCount++;
+    const intang = P.ledgeIntangibleFrames(f.ledgeCount - 1);
+    f.ledgeInv = P.LEDGE.catchFrames + intang;
+    f.invuln = Math.max(f.invuln, f.ledgeInv);
+    f.ledgeFrom = { x: f.x, y: f.y };
+    f.hang = P.hangPos(led, f);
+    f.buf.jump = 0; f.buf.atk = 0; f.buf.shield = 0; f.buf.spc = 0; f.buf.grab = 0;
+    this._set(f, 'ledge');
+    this.emit('ledge', { x: led.x, y: led.y, slot: f.slot, count: f.ledgeCount, inv: f.ledgeInv });
+    sfxCall('catch', { vol: 0.35 });
+  }
+  _hLedge(f) {
+    const a = f.attrs, inp = f.inp, b = f.buf, led = f.ledge;
+    f.crouch = 0; f.mvx = 0; f.mvy = 0; f.gravMul = 0;
+    if (!led) { this._set(f, 'fall'); return; }
+    const C = P.LEDGE.catchFrames, t = f.stateT;
+    f.ledgeT = t;
+    const h = f.hang;
+    if (t <= C) { const k = t / C; f.x = f.ledgeFrom.x + (h.x - f.ledgeFrom.x) * k; f.y = f.ledgeFrom.y + (h.y - f.ledgeFrom.y) * k; return; }
+    f.x = h.x; f.y = h.y;
+    if (t > P.LEDGE.maxHang) { this._dropLedge(f, 0); return; }
+    const toward = led.side === 'L' ? 1 : -1;
+    if (b.jump > 0) { b.jump = 0; this._ledgeJump(f, toward); return; }
+    if (b.atk > 0) { b.atk = 0; this._startClimb(f, 'attack', toward); return; }
+    if (b.shield > 0 || (Math.abs(inp.x) >= 0.7 && sgn(inp.x) === toward)) { b.shield = 0; this._startClimb(f, 'roll', toward); return; }
+    if (inp.y >= 0.6) { this._startClimb(f, 'getup', toward); return; }
+    if (inp.y <= -K.crouchThresh || (Math.abs(inp.x) >= 0.7 && sgn(inp.x) === -toward)) { this._dropLedge(f, toward); return; }
+    void a;
+  }
+  _dropLedge(f, toward) {
+    const led = f.ledge;
+    if (led) { f.ledgeLockId = led.id; f.ledgeLockT = P.LEDGE.regrabLock; }
+    f.ledge = null; f.grounded = false; f.mvx = -toward * 0.25; f.mvy = 0; f.fxT = 99;
+    this._set(f, 'fall');
+  }
+  _ledgeJump(f, toward) {
+    const a = f.attrs, led = f.ledge;
+    if (led) { f.ledgeLockId = led.id; f.ledgeLockT = P.LEDGE.regrabLock; }
+    f.ledge = null; f.grounded = false;
+    f.mvy = a.fullHopV * 0.9; f.mvx = toward * 0.6 + f.inp.x * 0.3; f.jumpedAir = false;
+    this.emit('jump', { x: f.x, y: f.y, slot: f.slot, air: false, ledge: true });
+    sfxCall('jump', { vol: 0.4 });
+    this._set(f, 'jump');
+  }
+  _startClimb(f, kind, toward) {
+    const led = f.ledge, h = f.hang;
+    const N = kind === 'getup' ? 40 : kind === 'roll' ? 45 : 30;
+    const gp = P.ledgeGetupPos(led, f);
+    const to = { x: gp.x + (kind === 'roll' ? toward * 18 : 0), y: gp.y };
+    f.climb = { kind, t: 0, N, from: { x: h.x, y: h.y }, to, toward };
+    f.invuln = Math.max(f.invuln, kind === 'roll' ? 30 : 20);
+    f.fxT = 99;
+    this._set(f, 'ledgeclimb');
+  }
+  _hLedgeClimb(f) {
+    const c = f.climb;
+    f.crouch = 0; f.mvx = 0; f.mvy = 0;
+    if (!c) { this._set(f, 'fall'); return; }
+    c.t++;
+    const e = c.t / c.N;
+    const ky = clamp(e * 2, 0, 1), kx = clamp(e * 2 - 0.5, 0, 1);
+    f.x = c.from.x + (c.to.x - c.from.x) * kx;
+    f.y = c.from.y + (c.to.y - c.from.y) * ky;
+    if (c.t < c.N) return;
+    // arrive on the stage
+    const s = P.surfaceAt(this.stage, this.t, c.to.x, c.to.y, { tol: 1.5 });
+    f.climb = null; f.ledge = null; f.ledgeCount = 0;
+    if (!s) { f.grounded = false; this._set(f, 'fall'); return; }
+    f.x = c.to.x; f.y = s.y; f.grounded = true; f.surf = s; f.onPlat = s.kind === 'plat';
+    f.face = c.toward;
+    if (c.kind === 'attack') { this._startMove(f, 'ledgeAttack', {}); f.invuln = Math.max(f.invuln, 8); }
+    else this._set(f, 'idle');
+  }
+
+  // =================================================================================================================================
+  // 8. hit detection, shield hits, damage/knockback, hitlag + SDI + DI, launch
+  // =================================================================================================================================
+  _setHit(f, s) { f.state = s; f.stateT = 0; }   // state change that does not request a same-tick re-dispatch
+  _hittable(v) { return !v.dead && !v.out && !v.invincible && v.state !== 'rebirth' && v.state !== 'dead' && !v.heldBy; }
+
+  _doHits(f) {
+    if (f.hitlag > 0 || f.dead || f.out) return;
+    const m = f.move;
+    if (!m) return;
+    const s = f.state;
+    if (s !== 'attack' && s !== 'aerial' && s !== 'special' && s !== 'grab') return;
+    const t = f.moveT;
+    if (t < m.startup || t > m.hitEnd || f.chargeHeld) return;
+    const kind = m.kind;
+    if (kind === 'grab') { this._grabCheck(f, m); return; }
+    if (kind === 'throw' || kind === 'pummel' || kind === 'taunt' || kind === 'projectile') return;
+    const boxes = m.boxes;
+    if (!boxes || !boxes.length) return;
+    const sc = f.height / REF_H, dt = t - m.startup, face = f.face, dr = m.drift;
+    const wb = this._wb || (this._wb = []);
+    wb.length = 0;
+    for (let i = 0; i < boxes.length; i++) {
+      const b = boxes[i];
+      if ((b.t0 != null && t < b.t0) || (b.t1 != null && t > b.t1)) continue;
+      const bx = (b.x + (dr ? dr.vx * dt : 0)) * sc, by = (b.y + (dr ? dr.vy * dt : 0)) * sc, br = b.r * sc;
+      wb.push({ x: f.x + face * bx, y: f.y + by, r: br, b });
+      if (m.hitsBehind) wb.push({ x: f.x - face * bx, y: f.y + by, r: br, b });
+    }
+    f.hitBoxes = wb.slice();     // debug draw
     for (const v of this.fighters) {
-      if (v === f || v.dead || !this._hostile(f, v) || v.heldBy || v.held) continue;
-      if (v.invuln > 0 || ['respawn', 'launch', 'hitstun', 'dodge', 'knockdown', 'getup'].includes(v.state)) continue;
-      if (Math.abs(v.z - f.z) > 30) continue;
-      if (Math.hypot(v.x - cx, (v.y - cy) / P.Y_SQUASH) > m.radius + v.radius * 0.7) continue;
-      this._cancelMove(v);
-      v.heldBy = f; f.held = v; f.move = null; f.moveT = 0;
-      this._setState(v, 'grabbed'); this._setState(f, 'hold');
-      f.holdT = Math.round(clamp(130 - v.pct * 0.45, 50, 130)); v.escape = 0; f.pummelCool = 0;
-      f.vx = f.vy = v.vx = v.vy = 0;
-      sfxCall('catch'); this.fx.ring(v.x, v.y, v.z + 20, '#fff', 8, 3, 10); this.emit('grab', { by: f.slot, to: v.slot });
+      if (v === f || !this._hostile(f, v) || !this._hittable(v)) continue;
+      const last = f.hitSet.get(v.idx);
+      if (last !== undefined && (!m.rehit || t - last < m.rehit)) continue;
+      const hr = P.hurtRect(v);
+      const sh = v.state === 'shield' || v.state === 'shieldstun' ? this._shieldCircle(v) : null;
+      let best = null, bs = -1;
+      for (let i = 0; i < wb.length; i++) {
+        const w = wb[i];
+        let hit = P.circleVsRect(w.x, w.y, w.r, hr.x0, hr.y0, hr.x1, hr.y1);
+        if (!hit && sh) { const dx = w.x - sh.x, dy = w.y - sh.y, rr = sh.r + w.r; hit = dx * dx + dy * dy <= rr * rr; }
+        if (hit) { const sc2 = (w.b.sweet ? 100 : 0) + num(w.b.dmgMul, 1); if (sc2 > bs) { bs = sc2; best = w; } }
+      }
+      if (!best) continue;
+      const chmax = m.charge && typeof m.charge === 'object' ? num(m.charge.max, 1.4) : 1.4;
+      const mult = kind === 'smash' ? 1 + (chmax - 1) * (f.charge / 60) : 1;
+      const cx = clamp(best.x, hr.x0, hr.x1), cy = clamp(best.y, hr.y0, hr.y1);
+      if (this._applyHit(f, v, m, { box: best.b, mult, cx, cy })) f.hitSet.set(v.idx, t);
+    }
+  }
+
+  // returns true if the hit connected or was blocked
+  _applyHit(att, vic, m, o) {
+    const box = o.box || null;
+    const dmg = num(m.dmg, 1) * (box ? num(box.dmgMul, 1) : 1) * (o.mult || 1) * (m.fromData ? clamp(num(att.attrs.powerMul, 1), 0.85, 1.2) : 1);   // archetype moves are already power-scaled in moves.js
+    const shielding = vic.state === 'shield' || vic.state === 'shieldstun';
+    if (shielding && !o.throw) return this._shieldHit(att, vic, m, dmg, o);
+    const bkb = num(m.bkb, 0) * (box ? num(box.bkbMul, 1) : 1), kbg = num(m.kbg, 100) * (box ? num(box.kbgMul, 1) : 1);
+    vic.pct = Math.min(999, vic.pct + dmg);
+    att.damageDealt += dmg;
+    const cc = vic.grounded && vic.state === 'crouch' && !o.throw;
+    let kb = P.knockback({ percentAfter: vic.pct, damage: dmg, weight: vic.attrs.weight, bkb, kbg, setKnockback: num(m.setKb, 0) });
+    if (cc) kb *= 0.67;
+    const ang = P.launchAngle({ angle: box && typeof box.angle === 'number' ? box.angle : num(m.angle, 361), kb, grounded: vic.grounded });
+    const rad = ang * Math.PI / 180;
+    let af = o.face != null ? o.face : att.face;
+    if (m.away && !o.throw) { const side = sgn(vic.x - (o.ox != null ? o.ox : att.x)) || att.face; af = (Math.cos(rad) >= 0 ? 1 : -1) * side; }
+    else if (!o.throw && Math.cos(rad) > 0.05) { const ref = o.ox != null ? o.ox : att.x; const side = sgn(vic.x - ref); if (side !== 0 && side !== af) af = -af; }
+    const vec = P.launchVector({ speed: P.launchSpeed(kb), angleDeg: ang, attackerFace: af, reverse: false });
+    let air = !vic.grounded || (vec.vy > 0.01 && kb >= K.groundLaunchKB);
+    if (cc && kb < 100) air = false;
+    const stun = Math.max(1, P.hitstunFrames(kb));
+    // hitlag (throws and projectiles do not freeze the attacker; throws freeze nobody)
+    const lag = Math.min(K.hitlagCap, P.hitlagFrames(dmg, { electric: !!m.electric }));
+    const vlag = o.noLag ? 0 : (cc ? Math.min(K.hitlagCap, P.hitlagFrames(dmg, { electric: !!m.electric, crouchCancel: true })) : lag);
+    if (!o.noLag && !o.noAttLag) att.hitlag = Math.max(att.hitlag, lag);
+    const prevHit = vic.lastHitBy === att && this.t - vic.lastHitT < 50;
+    this._interrupt(vic);
+    vic.fastFall = false; vic.upUsed = false; vic.helpless = false; vic.ledgeCount = 0; vic.shieldStun = 0; vic.crouch = 0; vic.bounced = false;
+    vic.mvx = 0; vic.mvy = 0; vic.kx = 0; vic.ky = 0; vic.techBuf = 0;
+    vic.pend = { vx: vec.vx, vy: vec.vy, kb, air, angle: ang };
+    vic.stun = stun; vic.launchKB = kb; vic.hitlag = vlag; vic.flashT = Math.max(vlag, 3);
+    vic.comboHits = prevHit ? vic.comboHits + 1 : 1;
+    vic.lastHitBy = att; vic.lastHitT = this.t;
+    const toA = (o.ox != null ? o.ox : att.x) - vic.x;
+    if (Math.abs(toA) > 0.01) vic.face = sgn(toA);
+    this._setHit(vic, air && kb >= K.flinchTumbleKB ? 'tumble' : 'hitstun');
+    if (vic.hitlag <= 0) this._launch(vic);
+    const sp = Math.hypot(vec.vx, vec.vy) || 1;
+    const heavy = kb >= 70;
+    this.emit('hit', { x: o.cx, y: o.cy, att: att.slot, vic: vic.slot, attIdx: att.idx, vicIdx: vic.idx, dmg, kb, angle: ang, dirX: vec.vx / sp, dirY: vec.vy / sp, heavy, slot: m.slot, projectile: !!o.proj, cc });
+    sfxCall(heavy ? 'hitHeavy' : 'hitLight');
+    return true;
+  }
+  // clear anything the victim was doing (hit out of moves, grabs, ledge...)
+  _interrupt(v) {
+    if (v.held) this._releaseHold(v, false, true);
+    if (v.heldBy) {
+      const h = v.heldBy; h.held = null; v.heldBy = null;
+      if (h.state === 'hold' || h.state === 'pummel' || h.state === 'throw') { h.move = null; h.moveSlot = null; this._setHit(h, 'idle'); }
+    }
+    v.move = null; v.moveSlot = null; v.moveT = 0; v.chargeHeld = false; v.charge = 0; v.moveActive = false;
+    if (v.ledge) { v.ledgeLockId = v.ledge.id; v.ledgeLockT = P.LEDGE.regrabLock; v.ledge = null; }
+    v.climb = null; v.getupKind = null; v.techKind = null;
+  }
+  _shieldHit(att, vic, m, dmg, o) {
+    const power = vic.shieldT <= K.powerShieldWindow;
+    const lag = Math.min(K.hitlagCap, P.hitlagFrames(dmg, { electric: !!m.electric }));
+    if (!o.noAttLag) att.hitlag = Math.max(att.hitlag, lag);
+    vic.hitlag = Math.max(vic.hitlag, lag);
+    this.emit('block', { x: o.cx, y: o.cy, vic: vic.slot, att: att.slot, dmg, power });
+    sfxCall('shield', { vol: 0.6 });
+    const pdir = sgn(vic.x - (o.ox != null ? o.ox : att.x)) || -att.face;
+    if (power) {
+      if (o.proj) {
+        const p = o.proj; p.owner = vic; p.vx = -p.vx; p.vy = p.vy; p.face = -p.face; p.hitSet.clear(); p.hitSet.add(vic.idx); p.life += 40; p.reflected = true; p.keep = true;
+        p.move = Object.assign({}, p.move, { dmg: p.move.dmg * 1.2 });
+      }
+      vic.shieldT = 99;
+      return true;
+    }
+    vic.shieldHP -= P.shieldDamage(dmg);
+    vic.shieldStun = Math.max(1, P.shieldStunFrames(dmg));
+    vic.mvx = pdir * P.shieldPushback(dmg);
+    if (vic.state === 'shield') { vic.state = 'shieldstun'; vic.stateT = 0; }
+    if (vic.shieldHP <= 0) this._shieldBreak(vic);
+    return true;
+  }
+
+  _hitlagTick(f) {
+    f.hitlag--;
+    if (f.pr.shield && f.pend && f.techLock <= 0 && f.techBuf <= 0) f.techBuf = K.techWindow;     // a tech pressed during hitlag counts
+    if (f.pend) {
+      const inp = f.inp;
+      if (f.fxT === 0 || f.fyT === 0) {
+        const sd = P.sdiOffset(inp.x, inp.y, true);
+        if (sd && (sd.dx || sd.dy)) this._shift(f, sd.dx, sd.dy);
+      }
+      if (f.hitlag <= 0) this._launch(f);
+    }
+  }
+  _shift(f, dx, dy) {
+    if (f.grounded) dy = 0;
+    const tryAt = (nx, ny) => {
+      const x0 = nx - f.halfW, x1 = nx + f.halfW, y0 = ny, y1 = ny + f.height;
+      for (const s of this.stage.solids) if (x1 > s.x0 && x0 < s.x1 && y1 > s.bottom + 0.01 && y0 < s.top - 0.01) return false;
+      return true;
+    };
+    if (tryAt(f.x + dx, f.y + dy)) { f.x += dx; f.y += dy; }
+    else if (dx && tryAt(f.x + dx, f.y)) f.x += dx;
+    else if (dy && tryAt(f.x, f.y + dy)) f.y += dy;
+  }
+  _launch(f) {
+    const p = f.pend; f.pend = null;
+    if (!p) return;
+    if (!p.air) { f.mvx = p.vx; f.kx = 0; f.ky = 0; return; }
+    const v = P.applyDI({ vx: p.vx, vy: p.vy }, f.inp.x, f.inp.y);
+    f.kx = v.vx; f.ky = v.vy; f.mvx = 0; f.mvy = 0;
+    if (f.grounded) { f.grounded = false; f.surf = null; f.onPlat = false; f.y += 0.02; }
+  }
+
+  // =================================================================================================================================
+  // 9. hitstun, tech, knockdown, getup
+  // =================================================================================================================================
+  _hHitstun(f) {
+    const a = f.attrs;
+    f.crouch = 0;
+    f.stun--;
+    if (f.pr.shield && f.techLock <= 0 && f.techBuf <= 0) f.techBuf = K.techWindow;
+    else if (f.techBuf > 0) { f.techBuf--; if (f.techBuf === 0) f.techLock = K.techLockout; }
+    if (f.grounded) f.mvx = approach(f.mvx, 0, a.traction * 2);
+    if (f.stun <= 0) {
+      f.stun = 0;
+      if (f.grounded) this._set(f, 'idle');
+      else this._set(f, f.mvy + f.ky > 0 ? 'jump' : 'fall');
+    }
+  }
+  _landHitstun(f, pvx, pvy) {
+    f.mvx += f.kx; f.kx = 0; f.ky = 0; f.mvy = 0;
+    this.emit('land', { x: f.x, y: f.y, slot: f.slot, hard: true, hit: true });
+    if (f.techBuf > 0 && f.techLock <= 0) { this._startTech(f, 'floor', Math.abs(f.inp.x) > 0.4 ? sgn(f.inp.x) : 0); return; }
+    const kb = f.launchKB;
+    if ((kb >= K.knockdownKB && f.stun > 0) || f.bounced) {
+      if (!f.bounced && pvy <= -1.6) {
+        // floor bounce for hard downward launches (a spike): hop once (stays in hitstun until it lands again), then lie
+        f.bounced = true; f.stun = Math.max(f.stun, 34); f.grounded = false; f.surf = null; f.onPlat = false; f.y += 0.02; f.mvy = Math.min(1.25, -pvy * 0.25); f.mvx *= 0.7;
+        this.emit('bounce', { x: f.x, y: f.y, floor: true }); sfxCall('hitHeavy', { vol: 0.5 });
+        return;
+      }
+      f.mvx *= 0.5; f.knockT = 0; f.stun = 0;
+      this._setHit(f, 'knockdown');
+      sfxCall('land', { vol: 0.6 });
+      return;
+    }
+    f.mvx *= 0.6;
+  }
+  _startTech(f, where, dir) {
+    f.techBuf = 0; f.techLock = 0; f.stun = 0; f.pend = null;
+    f.techKind = where === 'floor' ? (dir === 0 ? 'neutral' : dir < 0 ? 'left' : 'right') : where;
+    f.techDir = dir;
+    f.invuln = Math.max(f.invuln, K.techInvuln);
+    f.kx = 0; f.ky = 0; f.mvx = 0; f.mvy = 0;
+    this._set(f, 'tech');
+    this.emit('tech', { x: f.x, y: f.y, slot: f.slot, kind: f.techKind });
+    sfxCall('land', { vol: 0.5 });
+  }
+  _hTech(f) {
+    const a = f.attrs, t = f.stateT;
+    f.crouch = 0;
+    if (f.techKind === 'wall' || f.techKind === 'ceil') {
+      f.gravMul = 0; f.mvx = 0; f.mvy = 0;
+      if (t >= 14) { if (f.techKind === 'wall') f.mvx = -(f.techDir || 1) * 0.9; this._set(f, 'fall'); }
+      return;
+    }
+    if (!f.grounded) { this._set(f, 'fall'); return; }
+    if (f.techDir && t >= 3 && t <= 16) f.mvx = f.techDir * 1.5; else this._friction(f, 3);
+    if (t >= K.techLen) this._set(f, 'idle');
+    void a;
+  }
+  _hKnockdown(f) {
+    const inp = f.inp, b = f.buf, t = f.stateT;
+    f.crouch = 0;
+    this._friction(f, 3);
+    if (!f.grounded) { this._set(f, 'fall'); return; }
+    if (t < K.knockdownLie) return;
+    if (b.atk > 0) { b.atk = 0; this._startGetup(f, 'attack', 0); return; }
+    if (Math.abs(inp.x) >= 0.6) { this._startGetup(f, 'roll', sgn(inp.x)); return; }
+    if (inp.y >= 0.5 || b.jump > 0 || b.shield > 0) { b.jump = 0; b.shield = 0; this._startGetup(f, 'stand', 0); return; }
+    if (t >= K.knockdownAuto) this._startGetup(f, 'stand', 0);
+  }
+  _startGetup(f, kind, dir) {
+    f.getupKind = kind; f.getupDir = dir;
+    f.invuln = Math.max(f.invuln, kind === 'roll' ? 24 : kind === 'attack' ? 10 : 15);
+    if (kind === 'roll') f.face = dir;
+    if (kind === 'attack') { this._startMove(f, 'getupAttack', {}); return; }
+    this._set(f, 'getup');
+  }
+  _hGetup(f) {
+    const t = f.stateT;
+    f.crouch = 0;
+    if (f.getupKind === 'roll') {
+      if (t >= 4 && t <= 22) f.mvx = f.getupDir * 1.9; else this._friction(f, 3);
+      if (t > K.getupRollLen) this._set(f, 'idle');
+    } else {
+      this._friction(f, 3);
+      if (t > K.getupStandLen) this._set(f, 'idle');
+    }
+  }
+
+  // =================================================================================================================================
+  // 10. grab / pummel / throw / escape
+  // =================================================================================================================================
+  _grabCheck(f, m) {
+    if (f.held || !f.grounded) return;
+    const boxes = m.boxes || [];
+    const sc = f.height / REF_H, face = f.face;
+    for (const v of this.fighters) {
+      if (v === f || !this._hostile(f, v) || !this._hittable(v) || v.held) continue;
+      const s = v.state;
+      if (s === 'hitstun' || s === 'tumble' || s === 'grabbed' || s === 'ledge' || s === 'ledgeclimb' || s === 'knockdown' || s === 'dizzy' && false) continue;
+      const hr = P.hurtRect(v);
+      let hit = false;
+      for (const b of boxes) { if (P.circleVsRect(f.x + face * b.x * sc, f.y + b.y * sc, b.r * sc, hr.x0, hr.y0, hr.x1, hr.y1)) { hit = true; break; } }
+      if (!hit) continue;
+      this._grabSuccess(f, v);
       return;
     }
   }
-  _hold(f) {
-    const v = f.held, inp = f.inp;
-    if (!v || v.dead || v.heldBy !== f) { f.held = null; this._setState(f, 'idle'); return; }
-    f.vx = f.vy = 0;
+  _grabSuccess(att, v) {
+    this._interrupt(v);
+    v.pend = null; v.stun = 0; v.hitlag = 0; v.shieldStun = 0;
+    v.heldBy = att; att.held = v;
+    att.move = null; att.moveSlot = null; att.moveT = 0; att.mvx = 0;
+    att.holdT = Math.max(K.grabMin, Math.round(K.grabBase - v.pct * 0.7));
+    att.pummelCool = 0; v.mashN = 0; v.mvx = v.mvy = v.kx = v.ky = 0;
+    this._setHit(att, 'hold'); this._setHit(v, 'grabbed');
+    this._placeHeld(att, v);
+    this.emit('grab', { x: v.x, y: v.y + v.height * 0.5, slot: att.slot, vic: v.slot });
+    sfxCall('catch', { vol: 0.6 });
+  }
+  _placeHeld(h, v) {
+    v.x = h.x + h.face * (h.halfW + v.halfW * 0.9); v.y = h.y; v.grounded = h.grounded; v.surf = h.surf; v.onPlat = h.onPlat; v.face = -h.face;
+    v.mvx = v.mvy = v.kx = v.ky = 0;
+  }
+  _hHold(f) {
+    const v = f.held, inp = f.inp, b = f.buf;
+    f.crouch = 0; f.mvx = 0;
+    if (!v || v.heldBy !== f || v.dead || v.out) { f.held = null; this._set(f, 'idle'); return; }
+    this._placeHeld(f, v);
     f.holdT--;
     if (f.pummelCool > 0) f.pummelCool--;
-    const place = () => { v.x = f.x + f.face[0] * (f.radius + v.radius - 2); v.y = f.y + f.face[1] * (f.radius + v.radius - 2) * 0.8; v.z = f.z; v.vx = v.vy = v.vz = 0; };
-    place();
-    if (v.escape >= 6 + Math.floor(v.pct / 30)) { this._release(f, v, true); return; }
-    if (f.holdT <= 0) { this._release(f, v, false); return; }
-    if (this._want(f, 'atk') && f.pummelCool <= 0) {
-      this._eat(f, 'atk'); f.pummelCool = 14; const pm = f.moves.pummel;
-      v.pct += pm.dmg; f.damageDealt += pm.dmg; v.hitlag = 3; f.hitlag = 3; f.holdT -= 3;
-      this.fx.spark(v.x, v.y, v.z + 20, 0.5, f.color); sfxCall('hitLight', { vol: 0.5 }); this.emit('pummel', { from: f.slot, to: v.slot });
-      f.animT = 0;
-      return;
+    if (f.holdT <= 0) { this._releaseHold(f, v.mashN > 0, false); return; }
+    let slot = null;
+    if (f.cBuf > 0) {
+      f.cBuf = 0;
+      if (Math.abs(f.cdx) > Math.abs(f.cdy)) slot = sgn(f.cdx) === f.face ? 'forwardThrow' : 'backThrow'; else slot = f.cdy > 0 ? 'upThrow' : 'downThrow';
+    } else if (f.fxT === 0 && Math.abs(inp.x) >= 0.7) slot = sgn(inp.x) === f.face ? 'forwardThrow' : 'backThrow';
+    else if (f.fyT === 0 && Math.abs(inp.y) >= 0.7) slot = f.fyDir > 0 ? 'upThrow' : 'downThrow';
+    else if (b.grab > 0 || b.shield > 0) {
+      b.grab = 0; b.shield = 0;
+      const sec = this._sector(inp.x, inp.y, 0.5);
+      slot = sec === 'up' ? 'upThrow' : sec === 'down' ? 'downThrow' : sec === 'side' && sgn(inp.x) !== f.face ? 'backThrow' : 'forwardThrow';
     }
-    const throwWanted = this._want(f, 'grab') || f.flickT === 0 || this._want(f, 'jump') || (f.cFlickT <= 5 && Math.hypot(inp.cx, inp.cy) > 0.5);
-    if (throwWanted) {
-      this._eat(f, 'grab'); this._eat(f, 'jump');
-      let x = inp.x, y = inp.y;
-      if (f.cFlickT <= 5 && Math.hypot(inp.cx, inp.cy) > 0.5) { x = inp.cx; y = inp.cy; f.cFlickT = 99; }
-      const s = sector(x, y);
-      let slot = 'forwardThrow', ax = f.face[0], ay = f.face[1];
-      if (s === 'up') slot = 'upThrow'; else if (s === 'down') slot = 'downThrow';
-      else if (s === 'side') { const d = x * f.face[0] + y * f.face[1]; if (d < -0.2) { slot = 'backThrow'; ax = x; ay = y; } }
-      const hold = f.held;
-      this._startMove(f, slot, { aimX: ax, aimY: ay });
-      f.held = hold; // _startMove does not clear 'held'
-      if (slot === 'backThrow') { v.vx = v.vy = 0; }
-    }
+    if (slot) { b.atk = 0; this._startMove(f, slot, {}); return; }
+    if (b.atk > 0 && f.pummelCool <= 0) { b.atk = 0; f.pummelCool = 6; this._startMove(f, 'pummel', {}); }
   }
-  _doThrow(f, m) {
+  _pummelHit(f, m) {
     const v = f.held; if (!v) return;
-    v.heldBy = null; f.held = null; v.invuln = 0;
-    this._applyHit(f, v, m, { radial: false });
-    this.emit('throw', { by: f.slot, to: v.slot, move: m.slot });
+    const dmg = num(m.dmg, 2);
+    v.pct = Math.min(999, v.pct + dmg); f.damageDealt += dmg;
+    f.hitlag = Math.max(f.hitlag, 3); v.hitlag = Math.max(v.hitlag, 3); v.flashT = 4;
+    f.lastHitBy = null;
+    v.lastHitBy = f; v.lastHitT = this.t;
+    this.emit('pummel', { x: v.x, y: v.y + v.height * 0.5, slot: f.slot, vic: v.slot, dmg });
+    sfxCall('hitLight', { vol: 0.5 });
   }
-  _release(f, v, escaped) {
+  _throwRelease(f, m) {
+    const v = f.held;
+    if (!v || v.heldBy !== f) return;
     v.heldBy = null; f.held = null;
-    const away = P.norm(v.x - f.x, v.y - f.y, f.face[0], f.face[1]);
-    v.vx = away[0] * 3; v.vy = away[1] * 2; v.invuln = 20;
-    f.vx = -away[0] * 2; f.vy = -away[1] * 1.2; f.lag = escaped ? 20 : 14;
-    this._setState(v, 'idle'); this._setState(f, 'idle'); this.emit('release', { by: f.slot, escaped });
+    this._applyHit(f, v, m, { throw: true, noLag: true, cx: v.x, cy: v.y + v.height * 0.5, box: null, mult: 1 });
+    this.emit('throw', { x: v.x, y: v.y + v.height * 0.5, slot: f.slot, vic: v.slot, move: m.slot });
+    sfxCall('throw', { vol: 0.6 });
   }
-  _grabbed(f) {
+  // end a hold: escaped (victim mashed out), timed out, or quiet (caller handles the holder's state)
+  _releaseHold(h, escaped, quiet) {
+    const v = h.held;
+    h.held = null;
+    if (v) {
+      v.heldBy = null;
+      if (v.state === 'grabbed') {
+        v.invuln = Math.max(v.invuln, 10);
+        v.mvx = sgn(v.x - h.x || h.face) * 1.2;
+        this._setHit(v, v.grounded ? 'idle' : 'fall');
+      }
+    }
+    if (!quiet && (h.state === 'hold' || h.state === 'pummel' || h.state === 'throw')) {
+      h.move = null; h.moveSlot = null;
+      h.mvx = -h.face * 0.5; h.landT = escaped ? 18 : 14;
+      this._set(h, 'land');
+    }
+  }
+  _hGrabbed(f) {
     const h = f.heldBy;
-    if (!h || h.dead || h.held !== f) { f.heldBy = null; this._setState(f, f.grounded ? 'idle' : 'fall'); return; }
+    f.crouch = 0;
+    if (!h || h.held !== f || h.dead) { f.heldBy = null; this._set(f, f.grounded ? 'idle' : 'fall'); return; }
     const pr = f.pr;
-    if (pr.atk || pr.spc || pr.jump || pr.shield || pr.grab || f.flickT === 0) f.escape++;
-    this._face(f, h.x - f.x, h.y - f.y);
-    f.vx = f.vy = 0;
+    if (pr.atk || pr.spc || pr.jump || pr.shield || pr.grab || f.fxT === 0 || f.fyT === 0 || f.cBuf === BUF) { f.mashN++; h.holdT -= K.mashReduce; }
+    f.mvx = 0; f.mvy = 0;
   }
 
-  // ---------- shield / dodge ----------
-  _shield(f) {
-    const inp = f.inp;
-    f.vx *= 0.6; f.vy *= 0.6;
-    f.shieldHP -= 0.0028;
-    if (f.shieldHP <= 0) { this._shieldBreak(f); return; }
-    if (!inp.shield) { this._setState(f, 'idle'); f.lag = 3; return; }
-    if (this._want(f, 'jump')) { this._eat(f, 'jump'); this._setState(f, 'jumpsquat'); f.squat = f.attrs.jumpsquat; f.shortHop = false; return; }
-    if (this._want(f, 'grab') || this._want(f, 'atk')) { this._eat(f, 'grab'); this._eat(f, 'atk'); this._startMove(f, 'grab', { aimX: f.face[0], aimY: f.face[1] }); return; }
-    if (f.flickT === 0 && Math.hypot(inp.x, inp.y) > 0.6) {
-      f.dodgeDir = P.norm(inp.x, inp.y); f.dodgeT = 0; f.airDodge = false; this._setState(f, 'dodge'); f.shieldHP -= 0.05; sfxCall('whoosh', { vol: 0.5 });
-    }
-  }
-  _dodge(f) {
-    f.dodgeT++;
-    const t = f.dodgeT;
-    if (f.airDodge) {
-      const sp = t < 10 ? 4.4 : 1.0;
-      if (t === 1) { f.vx = f.dodgeDir[0] * 4.6 * this.fieldScale; f.vy = f.dodgeDir[1] * 3.6 * this.fieldScale; f.vz = Math.max(f.vz * 0.2, 0); }
-      else if (t > 8) { f.vx *= 0.88; f.vy *= 0.88; }
-      void sp;
-      f.vz *= 0.8;
-      if (t >= 24) { f.airDodge = false; this._setState(f, 'fall'); }
-      return;
-    }
-    if (t < 20) { const k = t < 4 ? 0.3 : 1; f.vx = f.dodgeDir[0] * 4.2 * this.fieldScale * k * (1 - t / 26); f.vy = f.dodgeDir[1] * 3.4 * this.fieldScale * k * (1 - t / 26); }
-    else { f.vx *= 0.6; f.vy *= 0.6; }
-    if (f.grounded) P.clampToArena(f, this._arena(), P.WALK_INSET);
-    if (t >= 26) { this._setState(f, f.inp.shield ? 'shield' : 'idle'); f.lag = 2; }
-  }
-
-  // ---------- hitstun / knockdown ----------
-  _hitstun(f) {
-    const inp = f.inp;
-    f.stun--;
-    f.vx *= P.LAUNCH_DRAG; f.vy *= P.LAUNCH_DRAG;
-    if (f.state === 'launch') { f.vx += inp.x * 0.07; f.vy += inp.y * 0.05; } // DI
-    if (f.pr.shield || this._want(f, 'shield')) f.techBuf = 10;
-    if (f.spin && Math.abs(f.vz) + Math.hypot(f.vx, f.vy) > 4) f.rot += f.spin; else f.rot *= 0.8;
-    if (f.grounded) { f.vx *= 0.9; f.vy *= 0.9; }
-    if (f.stun <= 0) {
-      f.rot = 0; f.spin = 0;
-      if (!f.grounded) { f.state = 'fall'; f.stateT = 0; f.animT = 0; }
-      else this._setState(f, 'idle');
-    }
-  }
-  _knockdown(f) {
-    f.vx *= 0.8; f.vy *= 0.8;
-    if (f.stateT >= 38) { this._setState(f, 'getup'); f.invuln = Math.max(f.invuln, 26); }
-  }
-  _getup(f) {
-    f.vx *= 0.8; f.vy *= 0.8;
-    if (f.stateT >= 22) { this._setState(f, 'idle'); }
-  }
-  _dizzy(f) {
-    f.stun--; f.vx *= 0.9; f.vy *= 0.9;
-    if (f.stateT % 14 === 2) this.fx.ring(f.x, f.y, f.z + 52, '#ff8', 6, 0.3, 10);
-    if (f.stun <= 0) { f.shieldHP = 0.4; this._setState(f, f.grounded ? 'idle' : 'fall'); }
-  }
-  _onLand(f) {
-    f.grounded = true; f.z = 0; f.jumpsLeft = f.attrs.airJumps; f.upUsed = false; f.airDodgeUsed = false; f.airDodge = false; f.rot = 0; f.spin = 0;
-    this.fx.dust(f.x, f.y, 4); sfxCall('land', { vol: 0.5 });
-    const s = f.state;
-    if (s === 'launch' || s === 'hitstun') {
-      if (f.techBuf > 0) { f.techBuf = 0; f.invuln = 14; this._setState(f, 'getup'); f.vx *= 0.3; f.vy *= 0.3; this.fx.ring(f.x, f.y, 4, '#fff', 8, 4, 10); return; }
-      if (f.launchKB >= 52 && f.vz < -2.5) { f.vz = 0; this._setState(f, 'knockdown'); f.vx *= 0.5; f.vy *= 0.5; this.fx.addShake(3); this.emit('knockdown', { slot: f.slot }); return; }
-      if (f.stun <= 0) this._setState(f, 'idle'); else f.vz = 0;
-      return;
-    }
-    if (s === 'dizzy') { f.vz = 0; return; }
-    if (s === 'aerial' || s === 'special') {
-      const m = f.move;
-      if (m && s === 'aerial' && f.moveT < m.total) { f.lag = clamp(Math.round((m.total - f.moveT) * 0.4), 5, 16); }
-      this._cancelMove(f); this._setState(f, 'idle'); return;
-    }
-    if (s === 'dodge') { f.airDodge = false; this._setState(f, 'idle'); f.lag = 6; return; }
-    if (s === 'jump' || s === 'fall') { this._setState(f, 'idle'); f.lag = 2; return; }
-    if (s === 'respawn') return;
-  }
-
-  // ---------- physics integration ----------
-  _integrate(f) {
-    const a = f.attrs, arena = this._arena();
-    if (f.state === 'grabbed' || f.state === 'hold' && false) return;
-    const nearTop = false; void nearTop;
-    f.x += f.vx; f.y += f.vy;
-    const inside = P.inArena(arena, f.x, f.y);
-    const wasGround = f.grounded;
-    // gravity / vertical
-    if (f.state === 'respawn') { f.z += f.vz; f.grounded = false; return; }
-    if (f.grounded && inside && f.z === 0 && f.vz <= 0) {
-      // standing / sliding on the floor
-      const unclamped = f.state === 'launch' || (f.state === 'hitstun' && f.launchKB >= 30);
-      if (!unclamped && !(f.state === 'dodge')) { P.clampToArena(f, arena, 3); }
-      if (!P.inArena(arena, f.x, f.y)) { f.grounded = false; }
-      return;
-    }
-    if (f.grounded && !inside) { f.grounded = false; f.vz = Math.min(f.vz, 0); }
-    // airborne (or outside = no floor)
-    let g = a.gravity;
-    if (f.state === 'launch' || f.state === 'hitstun') g *= P.GRAVITY_LAUNCH;
-    f.vz = Math.max(-a.terminal * (f.state === 'launch' ? 1.5 : 1), f.vz - g);
-    f.z += f.vz;
-    const insideNow = P.inArena(arena, f.x, f.y);
-    if (!insideNow) {
-      if (f.z < -3) f.below = true;
-      this._edgeAssist(f, arena);
-    } else if (f.below) {
-      // fell below the floor level outside, now under the stage: hit the side wall and bounce out
-      if (f.z < 0) {
-        const e = P.edgeInfo(arena, f.x, f.y);
-        const cx = arena.x + arena.w / 2, cy = arena.y + arena.h / 2;
-        const dx = f.x - cx, dy = f.y - cy;
-        // push out through the nearest side
-        const sx = arena.w / 2 - Math.abs(dx), sy = arena.h / 2 - Math.abs(dy);
-        if (sx < sy) { f.x = cx + Math.sign(dx || 1) * (arena.w / 2 + 1); f.vx = Math.sign(dx || 1) * Math.abs(f.vx) * 0.5; }
-        else { f.y = cy + Math.sign(dy || 1) * (arena.h / 2 + 1); f.vy = Math.sign(dy || 1) * Math.abs(f.vy) * 0.5; }
-        void e;
-      } else f.below = false;
-    }
-    if (f.z <= 0 && f.vz <= 0 && P.inArena(arena, f.x, f.y) && !f.below) { f.z = 0; f.vz = Math.min(0, f.vz); this._onLandFromAir(f, wasGround); }
-    else if (f.z > 0) f.grounded = false;
-    if (f.z >= 0 && f.below && !P.inArena(arena, f.x, f.y)) f.below = false;
-  }
-  _onLandFromAir(f, wasGround) {
-    if (f.grounded && wasGround) return;
-    const vzHit = f.vz;
-    f.vz = 0;
-    this._onLand(f);
-    void vzHit;
-  }
-  _edgeAssist(f, arena) {
-    // forgiving ledge catch so recovery is possible: close to the rim, not too deep, moving toward the stage
-    if (!(AIR_ACTIONABLE[f.state] || f.state === 'special' || f.state === 'aerial')) return;
-    if (f.z < -46 || f.z > 40) return;
-    const e = P.edgeInfo(arena, f.x, f.y);
-    if (e.d > 22 || e.d === 0) return;
-    const inp = f.inp;
-    const toA = P.norm(e.nx - f.x, e.ny - f.y);
-    if (inp.x * toA[0] + inp.y * toA[1] < 0.35 && !(f.state === 'special' && f.move && f.move.kind === 'recover')) return;
-    const inx = arena.x + arena.w / 2, iny = arena.y + arena.h / 2;
-    const back = P.norm(inx - e.nx, iny - e.ny);
-    f.x = e.nx + back[0] * 8; f.y = e.ny + back[1] * 6; f.z = 0; f.vz = 0; f.vx = back[0] * 1.2; f.vy = back[1] * 0.9;
-    f.below = false; f.grounded = true; f.invuln = Math.max(f.invuln, 26);
-    this._cancelMove(f); this._onLand(f); this._setState(f, 'idle'); f.lag = 4;
-    this.fx.text(f.x, f.y, 50, 'SAVED!', '#9ff', 10, 40); this.emit('edge', { slot: f.slot });
-  }
-
-  // ---------- KO / respawn ----------
+  // =================================================================================================================================
+  // 12. KO / respawn / end of match
+  // =================================================================================================================================
   _checkKO(f) {
-    if (f.dead || f.out) return;
-    const arena = this._arena();
-    let reason = null;
-    if (P.inBlast(arena, f.x, f.y)) reason = 'blast';
-    else if (f.z < -P.FALL_KO_DEPTH) reason = 'fall';
-    else if (f.z > P.SKY_KO) reason = 'sky';
-    if (!reason) return;
-    this._ko(f, reason);
+    if (f.dead || f.out || f.state === 'dead' || f.state === 'rebirth') return;
+    const side = P.blastZone(this.stage, f.x, f.y);
+    if (side) this._ko(f, side);
   }
-  _ko(f, reason) {
-    const arena = this._arena();
-    f.dead = true; f.falls++; f.stocks--; f.respawnT = 80; this._cancelMove(f); f.collides = false;
-    const att = f.lastHitBy && this.t - f.lastHitT < 360 && f.lastHitBy !== f ? f.lastHitBy : null;
+  _ko(f, side) {
+    const att = f.lastHitBy && this.t - f.lastHitT <= K.koCredit && this._hostile(f.lastHitBy, f) ? f.lastHitBy : null;
+    f.falls++; f.stocks--;
     if (att) att.kos++; else f.selfDestructs++;
-    // blast point projected into the view
-    let ex = clamp(f.x, arena.x - 40, arena.x + arena.w + 40), ey = clamp(f.y, arena.y - 40, arena.y + arena.h + 40);
-    if (this.cam) { const hw = this.viewW / this.cam.zoom / 2 - 110, hh = this.viewH / this.cam.zoom / 2 - 90; ex = clamp(ex, this.cam.cx - hw, this.cam.cx + hw); ey = clamp(ey, this.cam.cy - hh, this.cam.cy + hh); }
-    this.fx.koBlast(ex, ey, reason === 'sky' ? 180 : 20, f.color);
-    this.fx.text(ex, ey, 60, f.name + ' KO!', f.color, 16, 70);
-    sfxCall('ko'); sfxCall('cheer', { vol: 0.5 }); this.fx.addShake(10);
-    this.emit('ko', { slot: f.slot, by: att ? att.slot : null, reason, stocks: f.stocks, pct: Math.round(f.pct) });
+    const st = this.stage.blast;
+    const bx = clamp(f.x, st.l, st.r), by = clamp(f.y, st.b, st.t);
+    this.emit('ko', { x: f.x, y: f.y, bx, by, slot: f.slot, side, vx: f.vx, vy: f.vy, pct: f.pct, by_: att ? att.slot : null, killer: att ? att.slot : null, stocks: f.stocks });
+    sfxCall('ko'); sfxCall('cheer', { vol: 0.5 });
+    // release anyone holding / held by this fighter
+    if (f.held) this._releaseHold(f, false, false);
+    if (f.heldBy) { const h = f.heldBy; this._releaseHold(h, false, false); }
+    this._interrupt(f);
+    f.dead = true; f.invincible = false; f.pend = null; f.hitlag = 0; f.stun = 0; f.mvx = f.mvy = f.kx = f.ky = 0; f.vx = f.vy = 0;
+    f.grounded = false; f.surf = null; f.fastFall = false; f.helpless = false; f.ledge = null;
+    f.respawnT = K.respawnDelay;
+    this._setHit(f, 'dead');
     if (f.stocks <= 0) { f.out = true; f.elimOrder = ++this.elimCount; this.emit('eliminated', { slot: f.slot }); }
-    f.state = 'dead'; f.vx = f.vy = f.vz = 0; f.held = null; f.heldBy = null;
-    // release anyone holding / held
-    for (const o of this.fighters) { if (o.held === f) { o.held = null; this._setState(o, 'idle'); } if (o.heldBy === f) { o.heldBy = null; this._setState(o, 'idle'); } }
+    for (const p of this.projectiles) if (p.owner === f) p.dead = true;
   }
   _stepDead(f) {
     f.invincible = false;
-    if (f.out) return;
-    if (this.finishing) return;
+    if (f.out || this.finishing) return;
     if (--f.respawnT > 0) return;
-    const a = this._arena();
-    f.dead = false; f.pct = 0; f.x = a.x + a.w / 2 + (f.idx - (this.fighters.length - 1) / 2) * 46; f.y = a.y + a.h * 0.45; f.z = 150; f.vx = f.vy = 0; f.vz = 0;
-    f.grounded = false; f.below = false; f.shieldHP = 1; f.invuln = 200; f.jumpsLeft = f.attrs.airJumps; f.upUsed = false; f.rot = 0; f.spin = 0; f.lag = 0;
-    f.lastHitBy = null; f.respawnWait = 150;
-    f.face = [0, 1]; f.dir = 'S';
-    this._setState(f, 'respawn');
-    this.emit('respawn', { slot: f.slot });
+    const r = this.stage.respawn || { x: 0, y: 40 };
+    const a = f.attrs;
+    f.dead = false; f.pct = 0; f.x = r.x; f.y = r.y; f.mvx = f.mvy = f.kx = f.ky = 0; f.grounded = false; f.surf = null;
+    f.shieldHP = a.shieldMax; f.jumpsLeft = a.airJumps; f.upUsed = false; f.airDodgeUsed = false; f.helpless = false; f.fastFall = false; f.ledgeCount = 0;
+    f.invuln = K.respawnInvuln; f.respawnWait = K.respawnWaitMax; f.respawnPlat = { x: r.x, y: r.y };
+    f.lastHitBy = null; f.comboHits = 0; f.techBuf = 0; f.stun = 0; f.hitlag = 0;
+    f.face = r.x > 0 ? -1 : (r.x < 0 ? 1 : f.face);
+    f.buf.atk = f.buf.spc = f.buf.jump = f.buf.grab = f.buf.shield = f.buf.taunt = 0; f.cBuf = 0;
+    this._set(f, 'rebirth');
+    this.emit('respawn', { x: f.x, y: f.y, slot: f.slot });
   }
-  _respawn(f) {
-    f.vz = 0; f.vx = f.vy = 0;
+  _hRebirth(f) {
+    const a = f.attrs, inp = f.inp, pr = f.pr;
+    f.mvx = f.mvy = 0; f.gravMul = 0; f.crouch = 0; f.grounded = false;
+    const r = f.respawnPlat; if (r) { f.x = r.x; f.y = r.y; }
     f.respawnWait--;
-    const act = f.pr.atk || f.pr.spc || f.pr.jump || f.pr.shield || f.pr.grab || Math.hypot(f.inp.x, f.inp.y) > 0.5;
-    f.animT++;
-    if (act && f.respawnWait < 130 || f.respawnWait <= 0) { this._setState(f, 'fall'); f.vz = -0.5; f.jumpsLeft = f.attrs.airJumps; }
+    const act = pr.atk || pr.spc || pr.jump || pr.shield || pr.grab || Math.abs(inp.x) > 0.5 || Math.abs(inp.y) > 0.5;
+    if ((f.stateT >= K.respawnActAfter && act) || f.respawnWait <= 0) {
+      f.respawnPlat = null; f.jumpsLeft = a.airJumps; f.invuln = Math.max(f.invuln, K.respawnInvuln);   // 150 ticks of invincibility once it leaves the platform
+      f.mvy = -0.2; f.mvx = Math.abs(inp.x) > 0.3 ? inp.x * 0.4 : 0;
+      this._set(f, 'fall');
+    }
   }
-
-  // ---------- end of match ----------
   _checkEnd() {
     if (this.finishing || this.state !== 'fight') return;
     const alive = this.fighters.filter((f) => !f.out);
@@ -832,7 +1501,6 @@ export class Battle {
   _endMatch(reason) {
     if (this.finishing) return;
     this.finishing = true; this.finishT = 0; this.endReason = reason;
-    // rank
     const key = (f) => (f.out ? f.elimOrder : 1000 + f.stocks * 100000 - f.pct);
     const sorted = this.fighters.slice().sort((a, b) => key(b) - key(a));
     const teamBest = new Map();
@@ -844,248 +1512,72 @@ export class Battle {
       if (k !== lastKey) { place = shown; lastKey = k; }
       res.push({ f, placement: place });
     }
-    // team games: every member shares the best placement of the team
     for (const r of res) if (r.f.team != null) { const b = teamBest.get(r.f.team); if (b == null || r.placement < b) teamBest.set(r.f.team, r.placement); }
     this.results = res.map((r) => ({
       slot: r.f.slot, idx: r.f.idx, kidId: r.f.kidId, name: r.f.name, colorSet: r.f.colorSet, controller: r.f.controller, team: r.f.team,
-      placement: r.f.team != null ? 1 + [...teamBest.values()].filter((v) => v < teamBest.get(r.f.team)).length : r.placement, kos: r.f.kos, falls: r.f.falls, damageDealt: Math.round(r.f.damageDealt * 10) / 10,
-      stocksLeft: Math.max(0, r.f.stocks), percent: Math.round(r.f.pct * 10) / 10, selfDestructs: r.f.selfDestructs,
+      placement: r.f.team != null ? 1 + [...teamBest.values()].filter((v) => v < teamBest.get(r.f.team)).length : r.placement, kos: r.f.kos, falls: r.f.falls,
+      damageDealt: Math.round(r.f.damageDealt * 10) / 10, stocksLeft: Math.max(0, r.f.stocks), percent: Math.round(r.f.pct * 10) / 10, selfDestructs: r.f.selfDestructs,
     }));
     const winners = this.results.filter((r) => r.placement === 1);
     this.winnerSlot = winners.length === 1 ? winners[0].slot : null;
-    for (const f of this.fighters) if (!f.dead && winners.some((w) => w.slot === f.slot) && !f.out) { this._cancelMove(f); this._setState(f, 'celebrate'); f.vx = f.vy = 0; }
+    for (const f of this.fighters) {
+      if (!f.dead && !f.out && winners.some((w) => w.slot === f.slot)) {
+        this._interrupt(f); f.pend = null; f.hitlag = 0; f.stun = 0;
+        if (f.grounded) { f.mvx = 0; this._setHit(f, 'celebrate'); }
+      }
+    }
     sfxCall('whistle'); sfxCall('winner'); sfxCall('cheer');
-    this.fx.text(this.stage.arena.x + this.stage.arena.w / 2, this.stage.arena.y + this.stage.arena.h / 2, 80, reason === 'time' ? 'TIME!' : 'GAME!', '#fff', 30, 110);
     this.emit('end', { reason, winner: this.winnerSlot });
   }
 
-  // =====================================================================================================
-  // ----------------------------------------------- DRAW -----------------------------------------------
-  // =====================================================================================================
-  draw(ctx, w, h) {
-    this.viewW = w; this.viewH = h;
-    ctx.save();
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.fillStyle = '#10141c'; ctx.fillRect(0, 0, w, h);
-    if (!this.loaded || !this.cam) { this._drawText(ctx, 'Loading...', w / 2, h / 2, 28, '#fff'); ctx.restore(); return; }
-    const cam = this.cam;
-    const live = this.fighters.filter((f) => !f.dead && !f.out);
-    if (cam.vw !== w || cam.vh !== h) { cam.snap = true; cam.update(this.fighters, w, h, this.projectiles); }
-    const sh = this.fx.shake;
-    ctx.translate((Math.random() - 0.5) * sh * 2, (Math.random() - 0.5) * sh * 2);
-    this._drawStage(ctx, cam, w, h);
-    // sprites sorted by depth
-    const items = [];
-    for (const f of this.fighters) if (!f.dead) items.push({ y: f.y, d: () => this._drawFighter(ctx, cam, f), s: () => this._drawShadow(ctx, cam, f) });
-    for (const p of this.projectiles) items.push({ y: p.y, d: () => this._drawProjectile(ctx, cam, p), s: () => {} });
-    items.sort((a, b) => a.y - b.y);
-    for (const it of items) it.s();
-    for (const it of items) it.d();
-    this.fx.draw(ctx, cam);
-    if (this.debug) this._drawDebug(ctx, cam);
-    for (const f of this.fighters) if (!f.dead) this._drawTag(ctx, cam, f);
-    ctx.restore();
-    if (this.fx.flash > 0) { ctx.save(); ctx.globalAlpha = this.fx.flash; ctx.fillStyle = this.fx.flashColor; ctx.fillRect(0, 0, w, h); ctx.restore(); }
-    this._drawHUD(ctx, w, h);
-    this._drawOverlay(ctx, w, h);
-    void live;
+  // =================================================================================================================================
+  // 13. published fields + logical animation hints
+  // =================================================================================================================================
+  _publish(f) {
+    const a = f.attrs, s = f.state, t = f.stateT;
+    f.shield = clamp(f.shieldHP / a.shieldMax, 0, 1);
+    let intang = false;
+    if (s === 'airdodge') intang = t >= K.airDodgeIntang[0] && t <= K.airDodgeIntang[1];
+    else if (s === 'roll') intang = t >= K.rollIntang[0] && t <= K.rollIntang[1];
+    else if (s === 'spotdodge') intang = t >= K.spotIntang[0] && t <= K.spotIntang[1];
+    f.intangible = intang;
+    f.invincible = intang || f.invuln > 0 || s === 'rebirth';
+    f.vx = f.mvx + f.kx; f.vy = f.mvy + f.ky;
+    f.helpless = s === 'helpless';
+    f.crouch = s === 'crouch' ? 1 : 0;
+    f.chargeHeld = !!f.chargeHeld;
+    this._setAnim(f);
   }
-  _drawText(ctx, str, x, y, size, color, stroke = '#000') {
-    ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.font = `bold ${size}px "Arial Black", Impact, sans-serif`;
-    ctx.lineWidth = Math.max(3, size / 6); ctx.strokeStyle = stroke; ctx.lineJoin = 'round'; ctx.strokeText(str, x, y);
-    ctx.fillStyle = color; ctx.fillText(str, x, y); ctx.restore();
-  }
-  _drawStage(ctx, cam, w, h) {
-    const s = this.stage, z = cam.zoom, a = this._arena();
-    ctx.imageSmoothingEnabled = false;
-    if (this.bg) ctx.drawImage(this.bg, cam.sx(0), cam.sy(0), s.w * z, s.h * z);
-    else {
-      const x0 = cam.sx(0), y0 = cam.sy(0);
-      const g = ctx.createLinearGradient(0, y0, 0, y0 + s.h * z); g.addColorStop(0, '#2c6b36'); g.addColorStop(1, '#3f8a45');
-      ctx.fillStyle = g; ctx.fillRect(x0, y0, s.w * z, s.h * z);
-      ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.lineWidth = 2;
-      for (let i = 0; i <= 10; i++) { const x = cam.sx(a.x + (a.w * i) / 10); ctx.beginPath(); ctx.moveTo(x, cam.sy(a.y)); ctx.lineTo(x, cam.sy(a.y + a.h)); ctx.stroke(); }
-    }
-    if (this.showArena) {
-      ctx.save();
-      ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 2; ctx.setLineDash([10, 8]);
-      ctx.strokeRect(cam.sx(a.x), cam.sy(a.y), a.w * z, a.h * z);
-      ctx.restore();
-    }
-  }
-  _drawShadow(ctx, cam, f) {
-    if (f.z < -2 && !P.inArena(this._arena(), f.x, f.y)) return;
-    const z = cam.zoom, k = clamp(1 - f.z / 260, 0.35, 1);
-    ctx.save(); ctx.globalAlpha = 0.38 * k; ctx.fillStyle = '#000';
-    ctx.beginPath(); ctx.ellipse(cam.sx(f.x), cam.sy(f.y), (f.radius + 2) * z * k, (f.radius * 0.5 + 1) * z * k, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-    if (f.state === 'respawn') {
-      ctx.save(); ctx.strokeStyle = f.color; ctx.lineWidth = 3; ctx.globalAlpha = 0.9;
-      ctx.beginPath(); ctx.ellipse(cam.sx(f.x), cam.sy(f.y, f.z), 26 * z, 13 * z, 0, 0, Math.PI * 2); ctx.stroke();
-      ctx.fillStyle = f.color; ctx.globalAlpha = 0.25; ctx.fill(); ctx.restore();
-    }
-  }
-  _animFor(f) {
-    const s = f.state;
-    const m = f.move;
+  _setAnim(f) {
+    const s = f.state, an = f.anim, a = f.attrs, t = f.stateT;
+    let name = s, p = 0;
     switch (s) {
-      case 'run': return { a: 'run', tick: f.animT * clamp(Math.hypot(f.vx, f.vy) / f.attrs.run, 0.5, 1.3) };
-      case 'idle': return { a: 'idle', tick: f.animT };
-      case 'jumpsquat': return { a: 'jump', p: 0 };
-      case 'jump': return { a: 'jump', tick: f.animT };
-      case 'fall': case 'respawn': return { a: s === 'respawn' ? 'idle' : 'fall', tick: f.animT };
-      case 'attack': case 'smash': case 'aerial': case 'special': case 'grab': case 'throw':
-        if (m) return { a: m.anim, p: clamp((f.moveT + (f.charging ? 0 : 0)) / m.total, 0, 1) };
-        return { a: 'idle', tick: f.animT };
-      case 'taunt': return { a: 'taunt', p: m ? clamp(f.moveT / m.total, 0, 0.999) : 0 };
-      case 'hold': return { a: 'throw', p: 0.45 };
-      case 'grabbed': case 'hitstun': case 'launch': return { a: 'hurt', tick: f.animT };
-      case 'knockdown': return { a: 'knockdown', p: clamp(f.stateT / 18, 0, 1) };
-      case 'getup': return { a: 'getup', p: clamp(f.stateT / 22, 0, 1) };
-      case 'shield': return { a: 'shield', tick: f.animT };
-      case 'dodge': return { a: 'run', tick: f.animT * 1.6 };
-      case 'dizzy': return { a: 'hurt', tick: f.animT };
-      case 'celebrate': return { a: 'celebrate', tick: f.animT };
-      default: return { a: 'idle', tick: f.animT };
+      case 'idle': case 'walk': case 'dash': case 'run': case 'skid': case 'turn': case 'crouch': case 'helpless': case 'shield': case 'shieldstun': case 'knockdown': case 'ledge': case 'dizzy': case 'grabbed': case 'rebirth': case 'celebrate': break;
+      case 'jumpsquat': p = clamp(t / Math.max(1, a.jumpsquat), 0, 1); break;
+      case 'jump': name = f.jumpedAir ? 'jump2' : 'jump'; break;
+      case 'fall': name = f.fastFall ? 'fastfall' : 'fall'; break;
+      case 'land': p = clamp(t / Math.max(1, f.landT), 0, 1); break;
+      case 'airdodge': p = clamp(t / Math.max(1, a.airDodgeFrames), 0, 1); break;
+      case 'roll': p = clamp(t / Math.max(1, a.rollFrames), 0, 1); break;
+      case 'spotdodge': p = clamp(t / Math.max(1, a.spotFrames), 0, 1); break;
+      case 'hitstun': name = 'hit'; break;
+      case 'tumble': name = 'tumble'; break;
+      case 'getup': p = clamp(t / (f.getupKind === 'roll' ? K.getupRollLen : K.getupStandLen), 0, 1); break;
+      case 'tech': p = clamp(t / K.techLen, 0, 1); break;
+      case 'ledgeclimb': name = 'ledgeclimb'; p = f.climb ? f.climb.t / f.climb.N : 1; break;
+      case 'hold': name = 'hold'; break;
+      case 'pummel': name = 'pummel'; p = f.move ? clamp(f.moveT / Math.max(1, f.move.total), 0, 1) : 0; break;
+      case 'throw': name = 'throw'; p = f.move ? clamp(f.moveT / Math.max(1, f.move.total), 0, 1) : 0; break;
+      case 'taunt': name = 'taunt'; p = f.move ? clamp(f.moveT / Math.max(1, f.move.total), 0, 1) : 0; break;
+      case 'attack': case 'aerial': case 'special': case 'grab':
+        name = 'move:' + (f.moveSlot || 'jab'); p = f.move ? clamp(f.moveT / Math.max(1, f.move.total), 0, 1) : 0; break;
+      case 'dead': name = 'idle'; break;
+      default:
     }
-  }
-  _drawFighter(ctx, cam, f) {
-    if (!f.kid || !f.canvas) return;
-    const z = cam.zoom, an = this._animFor(f);
-    const fr = an.p != null ? frameForProgress(f.kid, an.a, f.dir, an.p) : frameFor(f.kid, an.a, f.dir, an.tick);
-    let sx = cam.sx(f.x), sy = cam.sy(f.y, f.z);
-    let alpha = 1;
-    if (f.z < 0 && !P.inArena(this._arena(), f.x, f.y)) alpha = clamp(1 + f.z / (P.FALL_KO_DEPTH * 1.1), 0.25, 1);
-    if (f.invuln > 0 && f.state !== 'respawn' && f.state !== 'getup' && f.state !== 'dodge') alpha *= this.t % 6 < 3 ? 0.45 : 0.9;
-    if (f.state === 'respawn') alpha *= 0.85;
-    if (f.state === 'dodge') alpha *= 0.5;
-    const opts = { flip: fr.flip, scale: z, alpha, rot: f.rot };
-    if (f.charging) { sx += (Math.random() - 0.5) * 2 * z; }
-    if (f.state === 'dizzy') sx += Math.sin(f.animT * 0.5) * 2 * z;
-    if (f.state === 'shield') { this._drawShield(ctx, cam, f); }
-    drawFrame(ctx, f.kid, f.canvas, fr.frameIdx, sx, sy, opts);
-    if (f.flashT > 0 && f.hitlag > 0) {
-      drawFrame(ctx, f.kid, getSilhouette(f.kid, [255, 255, 255]), fr.frameIdx, sx, sy, { flip: fr.flip, scale: z, alpha: 0.65, rot: f.rot });
-    }
-    if (f.charging) {
-      drawFrame(ctx, f.kid, getSilhouette(f.kid, [255, 230, 90]), fr.frameIdx, sx, sy, { flip: fr.flip, scale: z, alpha: 0.25 + 0.25 * Math.sin(f.charge * 0.6), rot: f.rot });
-    }
-  }
-  _drawShield(ctx, cam, f) {
-    const z = cam.zoom, r = (16 + 15 * f.shieldHP) * z;
-    ctx.save();
-    ctx.globalAlpha = 0.28 + 0.2 * f.shieldHP; ctx.fillStyle = f.color;
-    ctx.beginPath(); ctx.ellipse(cam.sx(f.x), cam.sy(f.y, f.z + 22), r, r * 1.15, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.globalAlpha = 0.8; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
-    ctx.restore();
-  }
-  _drawProjectile(ctx, cam, p) {
-    const z = cam.zoom, x = cam.sx(p.x), y = cam.sy(p.y, p.z);
-    ctx.save(); ctx.translate(x, y); ctx.rotate(p.rot);
-    ctx.fillStyle = '#8a4b1f'; ctx.beginPath(); ctx.ellipse(0, 0, 11 * z, 6.5 * z, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#e8d8c0'; ctx.lineWidth = Math.max(1, 1.6 * z); ctx.beginPath(); ctx.moveTo(-4 * z, 0); ctx.lineTo(4 * z, 0); ctx.stroke();
-    for (let i = -2; i <= 2; i += 2) { ctx.beginPath(); ctx.moveTo(i * 1.6 * z, -2 * z); ctx.lineTo(i * 1.6 * z, 2 * z); ctx.stroke(); }
-    ctx.restore();
-    ctx.save(); ctx.globalAlpha = 0.3; ctx.fillStyle = '#000'; ctx.beginPath(); ctx.ellipse(cam.sx(p.x), cam.sy(p.y), 8 * z, 4 * z, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-  }
-  _drawTag(ctx, cam, f) {
-    const z = cam.zoom;
-    if (f.z < 0 && !P.inArena(this._arena(), f.x, f.y)) { if (f.z < -80) return; }
-    let top = -44;
-    if (f.kid) { const an = this._animFor(f); const fr = an.p != null ? frameForProgress(f.kid, an.a, f.dir, an.p) : frameFor(f.kid, an.a, f.dir, an.tick); const b = frameBox(f.kid, fr.frameIdx); top = b.oy; }
-    const x = cam.sx(f.x), y = cam.sy(f.y, f.z) + (top - 12) * z;
-    ctx.save();
-    ctx.fillStyle = f.color; ctx.strokeStyle = '#000'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(x, y + 2); ctx.lineTo(x - 6, y - 8); ctx.lineTo(x + 6, y - 8); ctx.closePath(); ctx.stroke(); ctx.fill();
-    ctx.font = 'bold 12px Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
-    const label = (f.controller === 'cpu' ? 'CPU' : PNAME[f.slot]);
-    ctx.lineWidth = 3; ctx.strokeStyle = '#000'; ctx.strokeText(label, x, y - 9); ctx.fillStyle = f.color; ctx.fillText(label, x, y - 9);
-    ctx.restore();
-  }
-  _drawDebug(ctx, cam) {
-    ctx.save(); ctx.font = '10px monospace'; ctx.fillStyle = '#fff';
-    for (const f of this.fighters) {
-      if (f.dead) continue;
-      const x = cam.sx(f.x), y = cam.sy(f.y, f.z);
-      ctx.strokeStyle = '#0f0'; ctx.beginPath(); ctx.ellipse(x, cam.sy(f.y), f.radius * cam.zoom, f.radius * cam.zoom * 0.6, 0, 0, Math.PI * 2); ctx.stroke();
-      if (f.hbox && f.move && f.moveT >= f.move.startup && f.moveT <= f.move.hitEnd) { ctx.strokeStyle = '#f33'; ctx.beginPath(); ctx.ellipse(cam.sx(f.hbox.x), cam.sy(f.hbox.y, f.hbox.z), f.hbox.r * cam.zoom, f.hbox.r * cam.zoom * 0.8, 0, 0, Math.PI * 2); ctx.stroke(); }
-      ctx.fillText(`${f.state} z${f.z.toFixed(0)} v${f.vx.toFixed(1)},${f.vy.toFixed(1)},${f.vz.toFixed(1)}`, x - 30, y + 12);
-    }
-    ctx.restore();
-  }
-
-  _drawHUD(ctx, w, h) {
-    const n = this.fighters.length;
-    const pw = Math.min(236, (w - 24) / n - 10), ph = 76, gap = 10;
-    const total = n * pw + (n - 1) * gap;
-    const x0 = (w - total) / 2, y0 = h - ph - 10;
-    this.fighters.forEach((f, i) => {
-      const x = x0 + i * (pw + gap), y = y0;
-      ctx.save();
-      ctx.globalAlpha = f.out ? 0.5 : 1;
-      ctx.fillStyle = 'rgba(8,10,16,0.78)'; ctx.fillRect(x, y, pw, ph);
-      ctx.fillStyle = f.color; ctx.fillRect(x, y, pw, 5);
-      ctx.strokeStyle = f.color; ctx.lineWidth = 1.5; ctx.strokeRect(x + 0.5, y + 0.5, pw - 1, ph - 1);
-      // portrait
-      const ps = 56, px = x + 8, py = y + 12;
-      ctx.fillStyle = '#222'; ctx.fillRect(px, py, ps, ps);
-      const im = this.portraits.get(f.kidId);
-      if (im) {
-        ctx.imageSmoothingEnabled = true;
-        const sc = Math.min(ps / im.naturalWidth, ps / im.naturalHeight);
-        const dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
-        ctx.save(); ctx.beginPath(); ctx.rect(px, py, ps, ps); ctx.clip();
-        ctx.drawImage(im, px + (ps - dw) / 2, py + (ps - dh) / 2, dw, dh); ctx.restore();
-      } else if (f.kid && f.canvas) {
-        const fr = f.kid.frames[frameFor(f.kid, 'idle', 'S', 0).frameIdx]; if (fr) { ctx.imageSmoothingEnabled = false; const sc = Math.min((ps - 4) / fr.w, (ps - 4) / fr.h); ctx.drawImage(f.canvas, fr.x, fr.y, fr.w, fr.h, px + (ps - fr.w * sc) / 2, py + (ps - fr.h * sc) / 2, fr.w * sc, fr.h * sc); }
-      }
-      ctx.strokeStyle = f.color; ctx.lineWidth = 2; ctx.strokeRect(px, py, ps, ps);
-      // tag
-      ctx.fillStyle = f.color; ctx.fillRect(px, py + ps - 14, 26, 14);
-      ctx.fillStyle = '#000'; ctx.font = 'bold 11px Arial, sans-serif'; ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
-      ctx.fillText(f.controller === 'cpu' ? 'CPU' : PNAME[f.slot], px + 13, py + ps - 7);
-      // name
-      ctx.textAlign = 'left'; ctx.fillStyle = '#fff'; ctx.font = 'bold 13px Arial, sans-serif'; ctx.textBaseline = 'top';
-      const nm = (f.name || '').slice(0, 14);
-      ctx.fillText(nm, px + ps + 8, y + 10);
-      // percent
-      const pc = Math.floor(f.pct);
-      const t = clamp(pc / 180, 0, 1);
-      const col = `rgb(255,${Math.round(255 - 200 * t)},${Math.round(255 - 230 * t)})`;
-      ctx.font = 'bold 30px "Arial Black", Impact, sans-serif'; ctx.textBaseline = 'alphabetic';
-      ctx.lineWidth = 4; ctx.strokeStyle = '#000'; ctx.lineJoin = 'round';
-      const pt = f.out ? 'OUT' : pc + '%';
-      ctx.strokeText(pt, px + ps + 8, y + 56); ctx.fillStyle = f.out ? '#888' : col; ctx.fillText(pt, px + ps + 8, y + 56);
-      // stocks
-      const sx0 = px + ps + 8, sy0 = y + 63;
-      const stk = Math.max(0, f.stocks);
-      if (stk <= 5) for (let k = 0; k < stk; k++) { ctx.fillStyle = f.color; ctx.strokeStyle = '#000'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(sx0 + 6 + k * 15, sy0 + 5, 5.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
-      else { ctx.fillStyle = f.color; ctx.beginPath(); ctx.arc(sx0 + 6, sy0 + 5, 5.5, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = 'bold 12px Arial'; ctx.fillText('x' + stk, sx0 + 15, sy0 - 1); }
-      ctx.restore();
-    });
-    if (this.timeLeft != null) {
-      const sec = Math.max(0, Math.ceil(this.timeLeft / TICK_HZ));
-      this._drawText(ctx, Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'), w / 2, 26, 26, sec <= 10 ? '#ff6b6b' : '#fff');
-    }
-  }
-  _drawOverlay(ctx, w, h) {
-    if (this.state === 'countdown') {
-      const c = this.countT;
-      const n = c < 60 ? '3' : c < 120 ? '2' : c < 180 ? '1' : 'GO!';
-      const ph = c < 180 ? (c % 60) / 60 : 0;
-      this._drawText(ctx, n, w / 2, h * 0.38, 110 * (1.25 - 0.25 * ph) * (h / 540), '#ffe066');
-    } else if (this.goT > 0) {
-      this._drawText(ctx, 'GO!', w / 2, h * 0.3, 84 * (h / 540) * (1 + (36 - this.goT) / 140), '#7dff7d');
-    }
-    if (this.paused && this.pauseOverlay !== false) { ctx.save(); ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fillRect(0, 0, w, h); ctx.restore(); this._drawText(ctx, 'PAUSED', w / 2, h / 2, 60, '#fff'); }
-    if (this.finishing) {
-      const a = clamp(this.finishT / 20, 0, 1);
-      ctx.save(); ctx.globalAlpha = a; this._drawText(ctx, this.endReason === 'time' ? 'TIME!' : 'GAME!', w / 2, h * 0.36, 120 * (h / 540), '#fff'); ctx.restore();
-    }
+    an.name = name; an.t = t; an.p = p;
   }
 }
 
-function approach(v, target, step) { return v < target ? Math.min(target, v + step) : Math.max(target, v - step); }
-
 export function createBattle(config) { return new Battle(config); }
 export async function prepareBattle(config) { const b = new Battle(config); await b.ready; return b; }
+

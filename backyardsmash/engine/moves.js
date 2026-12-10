@@ -1,30 +1,110 @@
-// engine/moves.js — per-kid move tables.
-// Real kids (kids.json rosterId set) use design/movesets/<rosterId>.json, compacted by
-// tools/asset-pipeline/engine-movesets.mjs into assets/movesets.json (this file's normalizeMoveset() does the parsing in both places).
-// Every other kid gets the shared archetype scaled by kids.json `stats`.
-// No DOM use at module level: safe to import from node.
-import { loadJSON } from './sprites.js';
+// engine/moves.js — per-kid attributes and move tables for the 2D (side-view) platform fighter. Melee-style numbers.
+//
+//  * Real kids (kids.json `rosterId`, 29 of the 67) use design/movesets/<rosterId>.json, compacted by
+//    tools/asset-pipeline/engine-movesets.mjs into assets/movesets.json (normalizeMoveset() does the parsing in both places).
+//  * Every other kid gets the shared archetype scaled by kids.json `stats` (speed -> frame data, power -> damage / knockback).
+//  * All 67 kids end up with all 30 SLOTS. Values from the movesets are clamped per slot (see SPEC.lim) so a free-text typo
+//    can never make a broken move, but the character stays: heavy hitters hit harder, fast kids are faster.
+//  * No DOM, no fetch at module level: safe to import from node (loadMoveData has a node/injected path).
+//
+// Geometry: Move.boxes are circles in u relative to the FEET origin, facing +1 (x forward, y up), authored for a 9.2u tall kid.
+// The sim scales them by height/9.2 (contract 6.3). Frame numbers are "ticks since move start, first tick = 1".
+//
+// Fields beyond the bare contract (all optional; a sim that ignores them still plays sensibly, "strongest box wins"):
+//   box.angle      launch angle of THIS box (degrees, same convention as Move.angle). Boxes without it use Move.angle.
+//                  Move.angle is always the NON-spike angle of the move; a spike (dair / some fair sweet spots) lives on the sweet box.
+//   box.t0/box.t1  move ticks (inclusive) between which this box is live (default startup..hitEnd). Clean/late windows.
+//   Move.drift     {vx,vy} per-tick motion of every box while active (swings).
+//   Move.away      true: horizontal launch direction is "away from the attacker's centre" (nair, burst, dsmash back hit, getup).
+//   Move.landLag   aerial / special landing lag, Move.autoCancel {before,after}: landing at move tick t < before or t > after costs only `landing` lag.
+//   Move.lunge     u/tick forward velocity during startup..hitEnd (dash attack, side special).
+//   Move.rise      u/tick vertical velocity during startup..hitEnd (up special); helplessAfter:true leaves special-fall.
+//   Move.proj      { speed, life, r, gravity, bounces, y, dx, vy, dmg, angle, bkb, kbg } (neutral special; spawned on tick `startup`)
+//   Move.noFlinch  down special whose moveset describes armor.
+//   Move.release   throws: tick the victim is thrown (== startup == hitEnd).
+//
+// Angles are relative to the attacker's facing AT MOVE START. backAir / backThrow are already mirrored (> 90) so they point behind.
 
 export const SLOTS = ['jab', 'jab2', 'dashAttack', 'forwardTilt', 'upTilt', 'downTilt', 'forwardSmash', 'upSmash', 'downSmash',
   'neutralAir', 'forwardAir', 'backAir', 'upAir', 'downAir', 'neutralSpecial', 'sideSpecial', 'upSpecial', 'downSpecial',
-  'grab', 'pummel', 'forwardThrow', 'backThrow', 'upThrow', 'downThrow', 'taunt1', 'taunt2', 'taunt3'];
+  'grab', 'dashGrab', 'pummel', 'forwardThrow', 'backThrow', 'upThrow', 'downThrow', 'getupAttack', 'ledgeAttack', 'taunt1', 'taunt2', 'taunt3'];
 
-// ---------------- parsing helpers (tolerant of the free-text fields in the movesets) ----------------
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const isNum = (x) => typeof x === 'number' && isFinite(x);
+const rn = (x, p = 2) => { const m = Math.pow(10, p); return Math.round(x * m) / m; };
+
+// ======================================================================================
+// 1. Parsing (tolerant of the free-text fields in design/movesets/*.json)
+// ======================================================================================
+function firstNum(s) {
+  const m = /\d+(?:\.\d+)?/.exec(s);
+  return m ? parseFloat(m[0]) : null;
+}
 function num(x) {
   if (x == null) return null;
   if (typeof x === 'number') return isFinite(x) ? x : null;
+  if (Array.isArray(x)) return num(x[0]);
   if (typeof x === 'object') return num(x.value);
-  const m = String(x).match(/-?\d+(?:\.\d+)?/);
-  return m ? parseFloat(m[0]) : null;
+  return firstNum(String(x));
 }
-function range(x) {
-  if (x == null) return null;
-  if (Array.isArray(x)) return [num(x[0]), num(x[x.length - 1])];
-  if (typeof x === 'number') return [x, x];
-  const m = String(x).match(/(\d+)\s*[-–]\s*(\d+)/);
-  if (m) return [parseInt(m[1], 10), parseInt(m[2], 10)];
-  const n = num(x);
-  return n == null ? null : [n, n];
+// "jab1 2% (3% tip)" -> numbers only from the part that is not a label / frame count / parenthetical
+function stripJunk(s) {
+  return String(s).replace(/\([^)]*\)/g, ' ').replace(/\[[^\]]*\]/g, ' ')
+    .replace(/\b[A-Za-z]+\d+(?:\.\d+)?\b/g, ' ')         // jab1, J2, x3, x1.4
+    .replace(/\b\d+(?:\.\d+)?-[A-Za-z]+\b/g, ' ')        // 3-layer, 5-frame
+    .replace(/\b(?:spin|hit|jab|part|stage|phase|step|swing|kick|punch|pass|bounce|loop|cycle|word|page|dot|slice|slap|stroke|strike|knee|tap|press|pip|layer|input|wave|stab|bump|slide|jump|lap)\s+\d+\b/gi, ' ')   // "Spin 1 5%"
+    .replace(/\b\d+(?:\.\d+)?\s*(?:frames?|f)\b/gi, ' ');
+}
+const CHARGE_CUT = /(?<!un)charged|\bfull(?:y)?\b|\bmax(?:imum)?\b|\bup to\b|\bto\s+\d/i;
+const CHARGED_VALUE = /^\W*\d+(?:\.\d+)?\s*%?\s*(?:fully|full|max|(?<!un)charged)/i;
+const SKIP_KEY = /(?<!un)charged|full|max|amplif|per[A-Z]|roll|fill|bonus|shield/i;
+
+function pieces(x) {
+  if (x == null) return [];
+  if (typeof x === 'number') return [x];
+  if (Array.isArray(x)) return x.flatMap(pieces);
+  if (typeof x === 'object') {
+    if ('value' in x) return pieces(x.value);
+    const out = [];
+    for (const [k, v] of Object.entries(x)) { if (SKIP_KEY.test(k)) continue; out.push(...pieces(v).slice(0, 1)); }
+    return out;
+  }
+  return String(x).split(/\s*[\/;|]\s*|\s*,\s+(?=[A-Za-z])/);
+}
+// ordered list of the numbers of a "jab1 2% / jab2 2.5% / finisher 3%"-style field (charged variants dropped)
+function segs(x, multi, pct) {
+  const out = [];
+  for (const p of pieces(x)) {
+    if (typeof p === 'number') { if (isFinite(p)) out.push(p); continue; }
+    for (const part of multi ? String(p).split('+') : [String(p)]) {
+      let s = part.replace(/\([^)]*\)/g, ' ');
+      if (CHARGED_VALUE.test(s)) continue;
+      const cut = CHARGE_CUT.exec(s);
+      if (cut) s = s.slice(0, cut.index);
+      const times = multi ? /\bx\s*(\d+)\b/i.exec(s) : null;
+      const clean = stripJunk(s);
+      const pm = pct ? /(\d+(?:\.\d+)?)\s*%/.exec(clean) : null;      // damage: prefer the number that carries a %
+      const n = pm ? parseFloat(pm[1]) : firstNum(clean);
+      if (n != null) out.push(times ? n * parseInt(times[1], 10) : n);
+    }
+  }
+  return out;
+}
+// "4-7 (clean), 8-24 (late)" -> [[4,7],[8,24]]; "4-25 (clean 4-7, late 8-25)" -> [[4,7],[8,25]]
+function rangesOf(x) {
+  if (x == null) return [];
+  if (Array.isArray(x)) {
+    if (x.length === 2 && x.every(isNum)) return [[x[0], x[1]]];
+    return x.flatMap(rangesOf);
+  }
+  if (typeof x === 'number') return [[x, x]];
+  const s = String(x);
+  const scan = (t) => { const o = []; for (const m of t.matchAll(/(\d+)\s*[-–]\s*(\d+)/g)) { const a = +m[1], b = +m[2]; if (b >= a) o.push([a, b]); } return o; };
+  const outer = scan(s.replace(/\([^)]*\)/g, ' '));
+  const inner = [];
+  for (const m of s.matchAll(/\(([^)]*)\)/g)) inner.push(...scan(m[1]));
+  if (outer.length === 1 && inner.length >= 2 && inner.every(([a, b]) => a >= outer[0][0] && b <= outer[0][1])) return inner;
+  return outer.length ? outer : inner;
 }
 function pickHit(m) {
   if (!m) return null;
@@ -37,16 +117,18 @@ function pickHit(m) {
   for (const l of lists) for (const h of l) { const d = num(h.damage); if (d != null && (!best || d > num(best.damage))) best = h; }
   return best;
 }
+
 const attrNames = {
-  w: ['weight'], walk: ['walkMaxSpeed', 'walkSpeed'], run: ['runSpeed'], air: ['airMaxSpeed', 'airSpeed'], grav: ['gravity'],
-  term: ['terminalVelocity', 'fallSpeed'], hop: ['fullHopHeight'], sh: ['shortHopHeight'], ajh: ['airJumpHeight', 'doubleJumpHeight'],
+  w: ['weight'], walk: ['walkMaxSpeed', 'walkSpeed'], run: ['runSpeed'], dash: ['initialDashSpeed', 'initialDash'],
+  fric: ['groundFriction', 'traction'], air: ['airMaxSpeed', 'airSpeed'], aa: ['airAccel', 'airAcceleration'], af: ['airFriction'],
+  grav: ['gravity'], term: ['terminalVelocity', 'fallSpeed'], ff: ['fastFallVelocity', 'fastFallSpeed'],
+  hop: ['fullHopHeight'], sh: ['shortHopHeight'], ajh: ['airJumpHeight', 'doubleJumpHeight', 'midairJumpHeight'],
   aj: ['airJumps', 'midairJumps'], js: ['jumpsquat', 'jumpsquatFrames'],
 };
 function attrOf(a, key) {
   for (const n of attrNames[key]) { const v = num(a && a[n]); if (v != null) return v; }
   return null;
 }
-
 function sizeOf(sc) {
   const small = /small/.test(sc), med = /medium/.test(sc), big = /large|tall/.test(sc);
   if (small && med) return 0.5;
@@ -54,6 +136,125 @@ function sizeOf(sc) {
   if (med && big) return 1.5;
   if (big) return 2;
   return 1;
+}
+
+const ALIAS = {
+  jab: ['jab', 'rapidJab'], taunt1: ['taunt1', 'taunt'], dashGrab: ['dashGrab'],
+  getupAttack: ['getupAttack', 'getUpAttack', 'getUpAttackFaceUp', 'getUpAttackFaceDown', 'getUpAttackTrip'],
+  ledgeAttack: ['ledgeAttack', 'ledgeAttackSlow'],
+};
+const MULTI_RE = /final|finisher|\d\s*%?\s*x\s*\d|\d\s*%?\s*\+\s*\d|hit\d|\blink|multi/i;
+const SPIKE = (a) => a >= 225 && a <= 315;
+const NO_MULTI = new Set(['neutralSpecial', 'sideSpecial', 'upSpecial', 'downSpecial', 'grab', 'dashGrab', 'pummel', 'taunt1', 'taunt2', 'taunt3']);
+
+// One move of a movesets/<id>.json -> compact entry. Keys: n name, c concept, d/g/b/k = damage/angle/bkb/kbg of the representative hit
+// (multi-hit moves: total damage + the finisher's knockback), d2/g2/b2/k2 = second distinct hit (sourspot / late hit),
+// f = [d,g,b,k] jab finisher, s startup, a0/a1 first active range, A all active ranges (when more than one), t total, el endlag,
+// ll landing lag, ac [before,after] autocancel, rel release frame, cm charge max, p projectile {v,vy,l,r,g}, ru rise distance, ar armor.
+function parseMove(slot, m) {
+  const src = slot === 'jab' && m.jab1 ? { ...m, ...m.jab1 } : m;
+  const fr = src.frames && typeof src.frames === 'object' && !Array.isArray(src.frames) ? src.frames : {};
+  const get = (...ks) => { for (const k of ks) { if (src[k] != null) return src[k]; if (fr[k] != null) return fr[k]; } return undefined; };
+  const thr = src.throw && typeof src.throw === 'object' ? src.throw : null;
+  const e = { n: m.name || slot };
+  if (m.concept) e.c = String(m.concept).slice(0, 160);
+
+  const dRaw = thr && thr.damage != null ? thr.damage : get('damage');
+  const gRaw = thr && thr.angle != null ? thr.angle : get('angle');
+  const bRaw = thr && thr.bkb != null ? thr.bkb : get('bkb', 'BKB');
+  const kRaw = thr && thr.kbg != null ? thr.kbg : get('kbg', 'KBG');
+  const dText = typeof dRaw === 'string' ? dRaw : JSON.stringify(dRaw == null ? '' : dRaw);
+  const isJab = slot === 'jab' || slot === 'jab2';
+  const multi = !isJab && !NO_MULTI.has(slot) && (MULTI_RE.test(dText.replace(/\([^)]*\)/g, ' ')) || /\d\s*%?\s*total/i.test(dText));
+
+  let D = segs(dRaw, multi, true), G = segs(gRaw), B = segs(bRaw), K = segs(kRaw);
+  const h = pickHit(src);
+  if (!D.length && h && num(h.damage) != null) D = [num(h.damage)];
+  if (!G.length && h && num(h.angle) != null) G = [num(h.angle)];
+  if (!B.length && h && num(h.bkb) != null) B = [num(h.bkb)];
+  if (!K.length && h && num(h.kbg) != null) K = [num(h.kbg)];
+
+  const at = (arr, i) => (arr.length ? arr[Math.min(i, arr.length - 1)] : null);
+  if (multi && D.length > 1) {
+    const tot = /(\d+(?:\.\d+)?)\s*%?\s*total/i.exec(dText) || /total\s*(\d+(?:\.\d+)?)/i.exec(dText) || /=\s*(\d+(?:\.\d+)?)/.exec(dText);
+    e.d = tot ? Math.max(parseFloat(tot[1]), D[0]) : D.reduce((x, y) => x + y, 0);
+    // several hits collapse into one: total damage, the finisher's angle / bkb, and 90% of its kbg (the summed damage already adds knockback)
+    e.g = at(G, G.length - 1); e.b = at(B, B.length - 1); e.k = at(K, K.length - 1);
+    if (e.k != null) e.k = Math.round(e.k * 0.9);
+  } else {
+    e.d = D.length ? D[0] : null; e.g = at(G, 0); e.b = at(B, 0); e.k = at(K, 0);
+    if (D.length > 1) { e.d2 = D[1]; e.g2 = G.length > 1 ? G[1] : null; e.b2 = at(B, 1); e.k2 = at(K, 1); }
+  }
+  if (isJab && D.length > 1) {          // jab finisher = the LAST listed hit (jab3 / finisher / shove)
+    const li = D.length - 1;
+    e.f = [D[li], at(G, G.length > li ? li : G.length - 1), at(B, li), at(K, li)];
+  }
+  for (const k of ['d', 'g', 'b', 'k', 'd2', 'g2', 'b2', 'k2']) if (e[k] == null) delete e[k];
+
+  const startupRaw = get('startup');
+  const st = startupRaw == null ? null : firstNum(stripJunk(typeof startupRaw === 'object' ? JSON.stringify(startupRaw) : startupRaw));
+  const aRaw = get('active', 'activeFrames');
+  let ranges = rangesOf(aRaw);
+  if (!ranges.length && h && Array.isArray(h.frames)) ranges = rangesOf(h.frames);
+  if (!ranges.length && typeof aRaw === 'number') ranges = [[st != null ? st : aRaw, Math.max(aRaw, st != null ? st : aRaw)]];
+  if (st != null && st > 0) e.s = st;
+  else if (ranges.length) e.s = ranges[0][0];
+  if (ranges.length) {
+    e.a0 = ranges[0][0]; e.a1 = ranges[0][1];
+    if (ranges.length > 1) e.A = ranges.slice(0, 4);
+  }
+  const lastActive = num(get('lastActiveFrame'));
+  const tf = num(get('totalFrames'));
+  const el = num(get('endlag'));
+  if (el != null) e.el = el;
+  if (tf != null) e.t = tf;
+  else if (el != null && (lastActive != null || ranges.length)) {
+    const end = Math.max(lastActive != null ? lastActive : 0, ranges.length ? Math.max(...ranges.map((r) => r[1])) : 0);
+    if (end > 0) e.t = end + el;
+  }
+  if (thr && num(thr.releaseFrame) != null) e.rel = num(thr.releaseFrame);
+  else if (num(src.releaseFrame) != null) e.rel = num(src.releaseFrame);
+
+  // landing lag: "16 / 8" (normal / L-cancelled), "16 (8 L-cancelled)", "L-cancelled 7 / normal 15" -> the larger = normal
+  const llRaw = get('landingLag');
+  if (llRaw != null) {
+    const ns = (String(llRaw).match(/\d+(?:\.\d+)?/g) || []).map(parseFloat);
+    if (ns.length) e.ll = ns.length > 1 ? Math.max(ns[0], ns[1]) : ns[0];
+  }
+  const llc = num(get('lCancelledLandingLag', 'lCancelLandingLag', 'lCancelledLanding', 'lCancelLanding'));
+  if (llc != null) e.ll = Math.max(e.ll || 0, llc * 2);
+  const acRaw = get('autoCancel', 'autocancelWindows');
+  if (acRaw != null) {
+    const nums = (JSON.stringify(acRaw).match(/\d+/g) || []).map(Number);
+    if (nums.length >= 3) e.ac = [nums[1] + 1, nums[2] - 1];     // "frames 1-3 and 26+" -> land with short lag when t < 4 or t > 25
+  }
+
+  const ch = src.chargeable && typeof src.chargeable === 'object' ? src.chargeable : null;
+  if (ch && num(ch.maxMult)) e.cm = num(ch.maxMult);
+  const notes = String(get('hitboxNotes') || '');
+  if (src.armor || (/armor/i.test(notes) && !/no armor|not armor/i.test(notes))) e.ar = 1;
+
+  // projectile data (neutral special): structured entry or text
+  const pr = Array.isArray(src.projectiles) && src.projectiles[0] ? src.projectiles[0] : null;
+  const actText = typeof aRaw === 'string' ? aRaw : '';
+  const lifeM = /(?:lives?|lasts?|lifetime|flies|travels?|rolls?|projectile)[^0-9]{0,26}(\d{2,3})\s*(?:frames|f\b)/i.exec(actText) || /(\d{2,3})\s*frames/i.exec(actText);
+  if (pr || lifeM) {
+    const p = {};
+    if (pr) {
+      const vel = pr.velocity;
+      if (Array.isArray(vel)) { p.v = num(vel[0]); p.vy = num(vel[1]); } else if (num(vel) != null) p.v = num(vel);
+      if (num(pr.lifetime) != null) p.l = num(pr.lifetime);
+      if (num(pr.gravity) != null) p.g = num(pr.gravity);
+      if (pr.hitbox && num(pr.hitbox.radius) != null) p.r = num(pr.hitbox.radius);
+    }
+    if (p.l == null && lifeM) p.l = parseInt(lifeM[1], 10);
+    if (p.r == null && h && num(h.radius) != null) p.r = num(h.radius);
+    for (const k of Object.keys(p)) if (p[k] == null) delete p[k];
+    if (Object.keys(p).length) e.p = p;
+  }
+  const rise = /rises?\s+(?:about\s+)?(\d+(?:\.\d+)?)\s*(?:u\b|units?)/i.exec(notes + ' ' + String(m.concept || ''));
+  if (rise) e.ru = parseFloat(rise[1]);
+  return e;
 }
 
 // Parse one movesets/<id>.json into a compact, runtime-friendly object.
@@ -65,207 +266,363 @@ export function normalizeMoveset(j) {
   out.a.size = sizeOf(sc);
   const byslot = {};
   for (const m of j.moves || []) byslot[m.slot] = m;
-  const alias = { taunt1: ['taunt1', 'taunt'], jab: ['jab', 'rapidJab'] };
   for (const slot of SLOTS) {
     let m = null;
-    for (const s of alias[slot] || [slot]) if (byslot[s]) { m = byslot[s]; break; }
-    if (slot === 'jab2') { m = byslot.jab2 || (byslot.jab && byslot.jab.jab2 ? { ...byslot.jab, ...byslot.jab.jab2, slot: 'jab2', name: byslot.jab.name } : null); }
-    if (!m) continue;
-    const src = slot === 'jab' && m.jab1 ? { ...m, ...m.jab1 } : m;
-    const e = { n: m.name || slot };
-    if (m.concept) e.c = String(m.concept).slice(0, 160);
-    const h = pickHit(src);
-    const topDmg = num(src.damage), topAng = num(src.angle), topB = num(src.BKB != null ? src.BKB : src.bkb), topK = num(src.KBG != null ? src.KBG : src.kbg);
-    const thr = src.throw && typeof src.throw === 'object' ? src.throw : null;
-    const pick = (hv, tv, thv) => (thr && thv != null ? thv : hv != null ? hv : tv);
-    e.d = pick(h ? num(h.damage) : null, topDmg, thr ? num(thr.damage) : null);
-    e.g = pick(h ? num(h.angle) : null, topAng, thr ? num(thr.angle) : null);
-    e.b = pick(h ? num(h.bkb) : null, topB, thr ? num(thr.bkb) : null);
-    e.k = pick(h ? num(h.kbg) : null, topK, thr ? num(thr.kbg) : null);
-    if (h && num(h.radius) != null) e.r = num(h.radius);
-    if (h && Array.isArray(h.offset)) e.o = num(h.offset[0]);
-    const st = num(src.startup);
-    const act = range(src.active) || (h && range(h.frames)) || null;
-    if (st != null) e.s = st;
-    if (act) { e.a0 = act[0]; e.a1 = act[1]; }
-    const tf = num(src.totalFrames);
-    const el = num(src.endlag);
-    if (tf != null) e.t = tf; else if (act && el != null) e.t = act[1] + el;
-    if (thr && num(thr.releaseFrame) != null) e.rel = num(thr.releaseFrame);
-    else if (num(src.releaseFrame) != null) e.rel = num(src.releaseFrame);
-    const ch = src.chargeable && typeof src.chargeable === 'object' ? src.chargeable : null;
-    if (ch && num(ch.maxMult)) e.cm = num(ch.maxMult);
-    if (Array.isArray(src.projectiles) && src.projectiles[0]) {
-      const p = src.projectiles[0];
-      const sp = num(p.velocity), life = num(p.lifetime);
-      e.p = { v: sp, l: life, r: p.hitbox && num(p.hitbox.radius) };
+    for (const s of ALIAS[slot] || [slot]) if (byslot[s]) { m = byslot[s]; break; }
+    if (slot === 'jab2') m = byslot.jab2 || (byslot.jab && byslot.jab.jab2 ? { ...byslot.jab, ...byslot.jab.jab2, slot: 'jab2', name: byslot.jab.name } : null);
+    if (!m && /^taunt[123]$/.test(slot) && Array.isArray(j.taunts)) {
+      const t = j.taunts.find((x) => x && x.slot === slot) || j.taunts[+slot[5] - 1];
+      if (t) m = { slot, name: t.name, concept: t.concept };
     }
-    if (e.d == null && e.g == null && e.b == null && slot !== 'taunt1' && slot !== 'taunt2' && slot !== 'taunt3') { /* no numbers parsed: archetype fills in */ }
-    out.m[slot] = e;
+    if (!m) continue;
+    out.m[slot] = parseMove(slot, m);
   }
   return out;
 }
 
-// ---------------- archetype (shared moves for kids without a moveset) ----------------
-// [startup, hitEnd, total, dmg, angle, bkb, kbg, reach, radius]   (ticks, %, degrees, px)
-const ARCH = {
-  jab:          [3, 6, 20, 3, 361, 8, 30, 22, 17],
-  jab2:         [4, 7, 26, 4, 40, 30, 50, 24, 18],
-  dashAttack:   [8, 18, 40, 8, 50, 40, 75, 26, 20],
-  forwardTilt:  [7, 11, 28, 9, 361, 25, 80, 28, 19],
-  upTilt:       [6, 11, 28, 8, 80, 25, 90, 24, 21],
-  downTilt:     [5, 9, 24, 6, 75, 18, 70, 28, 18],
-  forwardSmash: [14, 19, 48, 16, 38, 35, 102, 32, 23],
-  upSmash:      [12, 18, 48, 15, 82, 30, 100, 26, 26],
-  downSmash:    [10, 17, 46, 14, 28, 30, 90, 30, 28],
-  neutralAir:   [5, 19, 30, 7, 361, 15, 70, 14, 24],
-  forwardAir:   [9, 15, 32, 10, 45, 30, 85, 26, 20],
-  backAir:      [7, 13, 30, 11, 140, 30, 92, 26, 20],
-  upAir:        [6, 12, 28, 8, 85, 25, 85, 18, 22],
-  downAir:      [11, 17, 34, 9, 270, 20, 70, 14, 20],
-  neutralSpecial: [12, 14, 32, 7, 361, 20, 45, 24, 14],
-  sideSpecial:  [10, 26, 44, 11, 40, 30, 90, 22, 22],
-  upSpecial:    [5, 26, 42, 5, 82, 40, 60, 16, 24],
-  downSpecial:  [8, 15, 36, 9, 361, 30, 80, 6, 36],
-  grab:         [6, 9, 32, 0, 0, 0, 0, 24, 16],
-  pummel:       [2, 4, 12, 2, 0, 0, 0, 0, 0],
-  forwardThrow: [8, 8, 30, 8, 40, 55, 60, 0, 0],
-  backThrow:    [9, 9, 32, 9, 145, 55, 65, 0, 0],
-  upThrow:      [8, 8, 30, 7, 88, 60, 60, 0, 0],
-  downThrow:    [6, 6, 28, 5, 80, 40, 50, 0, 0],
-  taunt1:       [0, 0, 72, 0, 0, 0, 0, 0, 0],
-  taunt2:       [0, 0, 72, 0, 0, 0, 0, 0, 0],
-  taunt3:       [0, 0, 72, 0, 0, 0, 0, 0, 0],
+// ======================================================================================
+// 2. Archetype + per-slot limits (Melee frame data)
+// ======================================================================================
+// a = [startup, hitEnd, total, dmg, angle, bkb, kbg]; lim = [sMin,sMax, actMin,actMax, tMin,tMax, dMin,dMax, bMin,bMax, kMin,kMax]
+// sour = [dmgMul, kbgMul, bkbMul] of the non-sweet box.
+const SPEC = {
+  jab:        { kind: 'jab',   anim: 'attack1',    name: 'Quick Jab',      a: [3, 5, 16, 3, 361, 8, 40],      lim: [2, 4, 2, 3, 13, 21, 1.5, 4, 0, 14, 20, 60] },
+  jab2:       { kind: 'jab',   anim: 'attack2',    name: 'Follow-Up',      a: [3, 5, 21, 4, 40, 25, 65],      lim: [2, 5, 2, 4, 16, 28, 2, 6, 10, 40, 40, 90] },
+  dashAttack: { kind: 'dash',  anim: 'attack2',    name: 'Dash Tackle',    a: [6, 15, 38, 8.5, 45, 40, 75],   lim: [5, 9, 5, 14, 28, 46, 6, 14, 20, 60, 55, 95] },
+  forwardTilt: { kind: 'tilt', anim: 'attack1',    name: 'Stiff Arm',      a: [6, 9, 26, 9.5, 361, 18, 95],   lim: [5, 9, 3, 5, 20, 32, 7, 12, 5, 40, 70, 110], sour: [0.8, 0.92, 0.9] },
+  upTilt:     { kind: 'tilt',  anim: 'attack1',    name: 'Uppercut',       a: [5, 10, 24, 8, 85, 25, 100],    lim: [4, 8, 4, 7, 19, 30, 5, 11, 10, 45, 70, 115], sour: [0.85, 0.92, 0.9] },
+  downTilt:   { kind: 'tilt',  anim: 'attack1',    name: 'Low Sweep',      a: [5, 8, 22, 6.5, 25, 20, 80],    lim: [4, 8, 3, 5, 16, 26, 4, 9, 5, 40, 40, 95], sour: [0.85, 0.92, 0.9] },
+  forwardSmash: { kind: 'smash', anim: 'attack2',  name: 'Power Shove',    a: [14, 17, 46, 17, 38, 30, 100],  lim: [11, 20, 2, 5, 38, 62, 13, 24, 22, 42, 85, 112], sour: [0.78, 0.92, 0.85] },
+  upSmash:    { kind: 'smash', anim: 'attack2',    name: 'Sky Hook',       a: [11, 16, 44, 15, 88, 30, 100],  lim: [9, 16, 3, 7, 36, 56, 12, 22, 22, 42, 85, 112], sour: [0.8, 0.92, 0.85] },
+  downSmash:  { kind: 'smash', anim: 'kick_swing', name: 'Ground Sweep',   a: [8, 12, 44, 14, 28, 30, 90],    lim: [7, 14, 3, 8, 36, 56, 11, 20, 18, 40, 70, 100], sour: [0.9, 0.95, 0.9] },
+  neutralAir: { kind: 'aerial', anim: 'attack1',   name: 'Spin Kick',      a: [5, 19, 31, 8, 361, 15, 85],    lim: [3, 7, 6, 24, 20, 42, 6, 12, 0, 28, 70, 100], sour: [0.62, 0.85, 0.45] },
+  forwardAir: { kind: 'aerial', anim: 'attack2',   name: 'Air Punch',      a: [9, 13, 32, 11.5, 40, 28, 92],  lim: [6, 13, 3, 8, 24, 44, 8, 16, 15, 35, 80, 105], sour: [0.8, 0.92, 0.9] },
+  backAir:    { kind: 'aerial', anim: 'kick',      name: 'Back Kick',      a: [7, 11, 30, 12.5, 140, 25, 100], lim: [5, 10, 3, 7, 20, 36, 8, 16, 10, 32, 85, 108], sour: [0.7, 0.88, 0.6] },
+  upAir:      { kind: 'aerial', anim: 'attack1',   name: 'Head Butt',      a: [6, 11, 26, 8, 85, 25, 95],     lim: [4, 8, 3, 8, 18, 34, 5, 12, 10, 38, 70, 110], sour: [0.8, 0.92, 0.9] },
+  downAir:    { kind: 'aerial', anim: 'kick_swing', name: 'Stomp',         a: [11, 16, 38, 10, 361, 25, 85],  lim: [10, 16, 3, 12, 30, 52, 8, 16, 15, 35, 70, 100], sour: [0.75, 0.9, 0.9] },
+  neutralSpecial: { kind: 'projectile', anim: 'throw', name: 'Football Throw', a: [14, 14, 38, 5, 361, 20, 35], lim: [10, 24, 1, 1, 30, 54, 3, 10, 10, 35, 20, 60] },
+  sideSpecial: { kind: 'rush', anim: 'attack2',    name: 'Charge Rush',    a: [10, 27, 46, 9, 40, 40, 70],    lim: [6, 14, 10, 24, 34, 60, 6, 13, 25, 55, 50, 90] },
+  upSpecial:  { kind: 'recover', anim: 'attack2',  name: 'Super Leap',     a: [6, 26, 46, 7, 85, 40, 95],     lim: [5, 10, 21, 21, 32, 56, 5, 12, 25, 50, 60, 105] },
+  downSpecial: { kind: 'burst', anim: 'attack2',    name: 'Ground Pound',   a: [6, 12, 36, 9, 361, 35, 80],    lim: [4, 12, 4, 14, 28, 50, 6, 14, 20, 50, 50, 95] },
+  grab:       { kind: 'grab',  anim: 'throw',      name: 'Grab',           a: [7, 8, 30, 0, 0, 0, 0],         lim: [6, 10, 1, 3, 26, 48, 0, 0, 0, 0, 0, 0] },
+  dashGrab:   { kind: 'grab',  anim: 'throw',      name: 'Dash Grab',      a: [9, 10, 38, 0, 0, 0, 0],        lim: [8, 12, 1, 3, 32, 56, 0, 0, 0, 0, 0, 0] },
+  pummel:     { kind: 'pummel', anim: 'attack1',   name: 'Pummel',         a: [3, 4, 14, 2, 361, 0, 100],     lim: [2, 4, 1, 2, 8, 24, 1, 3, 0, 10, 0, 120] },
+  forwardThrow: { kind: 'throw', anim: 'throw',    name: 'Forward Toss',   a: [14, 14, 34, 8, 38, 55, 60],    lim: [8, 30, 1, 1, 22, 56, 5, 12, 35, 75, 35, 90] },
+  backThrow:  { kind: 'throw', anim: 'throw',      name: 'Back Toss',      a: [15, 15, 36, 11, 140, 65, 72],  lim: [8, 30, 1, 1, 22, 56, 7, 14, 45, 80, 45, 95] },
+  upThrow:    { kind: 'throw', anim: 'throw',      name: 'Up Toss',        a: [12, 12, 32, 7, 90, 55, 60],    lim: [8, 30, 1, 1, 20, 52, 4, 11, 35, 75, 35, 85] },
+  downThrow:  { kind: 'throw', anim: 'throw',      name: 'Pile Driver',    a: [14, 14, 34, 5, 80, 45, 45],    lim: [8, 30, 1, 1, 20, 52, 3, 9, 25, 65, 25, 65] },
+  getupAttack: { kind: 'getup', anim: 'attack1',   name: 'Getup Attack',   a: [14, 18, 36, 7, 361, 40, 50],   lim: [10, 20, 2, 6, 28, 52, 5, 9, 25, 55, 25, 70] },
+  ledgeAttack: { kind: 'ledge', anim: 'attack2',   name: 'Ledge Attack',   a: [22, 26, 46, 8, 361, 40, 55],   lim: [16, 28, 2, 6, 34, 60, 5, 11, 25, 55, 25, 75] },
+  taunt1:     { kind: 'taunt', anim: 'taunt',      name: 'Taunt',          a: [0, 0, 66, 0, 0, 0, 0],         lim: [0, 0, 1, 1, 48, 110, 0, 0, 0, 0, 0, 0] },
+  taunt2:     { kind: 'taunt', anim: 'taunt',      name: 'Taunt',          a: [0, 0, 74, 0, 0, 0, 0],         lim: [0, 0, 1, 1, 48, 110, 0, 0, 0, 0, 0, 0] },
+  taunt3:     { kind: 'taunt', anim: 'taunt',      name: 'Taunt',          a: [0, 0, 82, 0, 0, 0, 0],         lim: [0, 0, 1, 1, 48, 110, 0, 0, 0, 0, 0, 0] },
 };
-const ARCH_NAMES = {
-  jab: 'Quick Jab', jab2: 'Follow-Up', dashAttack: 'Dash Tackle', forwardTilt: 'Stiff Arm', upTilt: 'Uppercut', downTilt: 'Low Sweep',
-  forwardSmash: 'Power Shove', upSmash: 'Sky Hook', downSmash: 'Ground Sweep', neutralAir: 'Spin Kick', forwardAir: 'Air Punch',
-  backAir: 'Back Kick', upAir: 'Head Butt', downAir: 'Stomp', neutralSpecial: 'Football Throw', sideSpecial: 'Charge Rush',
-  upSpecial: 'Super Leap', downSpecial: 'Ground Pound', grab: 'Grab', pummel: 'Pummel', forwardThrow: 'Forward Toss',
-  backThrow: 'Back Toss', upThrow: 'Up Toss', downThrow: 'Pile Driver', taunt1: 'Taunt', taunt2: 'Taunt', taunt3: 'Taunt',
+// aerial landing lag default / fraction of the endlag after which the move autocancels
+const AIR_DEF = { neutralAir: [8, 0.45], forwardAir: [16, 0.55], backAir: [13, 0.5], upAir: [11, 0.5], downAir: [20, 0.7] };
+// hitbox positions (x forward, y up, radius) for a 9.2u kid. w = sweet / tip box, s = sour / base box, b = behind
+const GEO = {
+  jab: [[7, 5, 4.5]], jab2: [[8, 5.5, 4.8]], dashAttack: [[6, 4.5, 6]],
+  forwardTilt: { w: [13, 6, 4.5], s: [8, 6, 5.5] },
+  upTilt: { w: [2, 15, 7], s: [7, 11, 5] },
+  downTilt: { w: [11.5, 2.2, 4], s: [7, 2.5, 5] },
+  forwardSmash: { w: [16, 7, 5.5], s: [10.5, 7, 7.5] },
+  upSmash: { w: [0, 16, 7.5], s: [4, 11, 8.5] },
+  downSmash: { w: [10, 2.5, 6.5], b: [-10, 2.5, 6.5] },
+  neutralAir: { w: [0, 7, 10], s: [0, 7, 9] },
+  forwardAir: { w: [12, 7, 5.5], s: [7.5, 7.5, 7], spike: [11, 1.5, 4.5] },
+  backAir: { w: [-12.5, 7, 5.5], s: [-7.5, 7, 7] },
+  upAir: { w: [0.5, 16, 6.5], s: [3, 11.5, 7.5] },
+  downAir: { w: [0, -1.5, 5.5], s: [0, 4, 7.5] },
+  neutralSpecial: [[8, 6.2, 2.2]], sideSpecial: [[5, 5, 6.5]],
+  upSpecial: { w: [3, 8, 7], s: [0, 10, 6.5] },
+  downSpecial: [[0, 5, 11]],
+  grab: [[9, 6, 4.5]], dashGrab: [[11, 6, 4.8]], pummel: [[8, 6, 4.5]],
+  forwardThrow: [[9, 6, 4.5]], backThrow: [[9, 6, 4.5]], upThrow: [[9, 6, 4.5]], downThrow: [[9, 6, 4.5]],
+  getupAttack: { w: [9, 2.5, 6], b: [-9, 2.5, 6] }, ledgeAttack: [[10, 3.5, 7]],
+  taunt1: [[0, 4, 0.5]], taunt2: [[0, 4, 0.5]], taunt3: [[0, 4, 0.5]],
 };
+const DRIFT = { forwardSmash: { vx: 0.5, vy: 0 }, forwardAir: { vx: 0.35, vy: -0.45 }, backAir: { vx: -0.35, vy: -0.45 }, upAir: { vx: 0, vy: 0.3 }, upSmash: { vx: 0.15, vy: 0.2 } };
+const AWAY = new Set(['neutralAir', 'downSpecial', 'downSmash', 'getupAttack']);
+const UP_SLOTS = new Set(['upTilt', 'upSmash', 'upAir', 'upThrow', 'upSpecial']);
+const AIR_SLOTS = new Set(['neutralAir', 'forwardAir', 'backAir', 'upAir', 'downAir']);
 
-const KIND = {
-  jab: 'jab', jab2: 'jab', dashAttack: 'dash', forwardTilt: 'tilt', upTilt: 'tilt', downTilt: 'tilt',
-  forwardSmash: 'smash', upSmash: 'smash', downSmash: 'smash',
-  neutralAir: 'aerial', forwardAir: 'aerial', backAir: 'aerial', upAir: 'aerial', downAir: 'aerial',
-  neutralSpecial: 'projectile', sideSpecial: 'rush', upSpecial: 'recover', downSpecial: 'burst',
-  grab: 'grab', pummel: 'pummel', forwardThrow: 'throw', backThrow: 'throw', upThrow: 'throw', downThrow: 'throw',
-  taunt1: 'taunt', taunt2: 'taunt', taunt3: 'taunt',
-};
-// which AKOS animation each move plays
-const ANIM = {
-  jab: 'attack1', jab2: 'attack1', dashAttack: 'attack2', forwardTilt: 'attack1', upTilt: 'attack1', downTilt: 'attack1',
-  forwardSmash: 'attack2', upSmash: 'attack2', downSmash: 'attack2', neutralAir: 'attack1', forwardAir: 'attack1', backAir: 'attack2',
-  upAir: 'attack1', downAir: 'attack2', neutralSpecial: 'throw', sideSpecial: 'attack2', upSpecial: 'attack2', downSpecial: 'attack2',
-  grab: 'throw', pummel: 'attack1', forwardThrow: 'throw', backThrow: 'throw', upThrow: 'throw', downThrow: 'throw',
-  taunt1: 'taunt', taunt2: 'taunt', taunt3: 'taunt',
-};
-
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const U = 3.0; // px per movesets "u"
-
-function finalizeMove(slot, arch, e, stats, sizeMul) {
-  // arch = defaults [startup, hitEnd, total, dmg, angle, bkb, kbg, reach, radius]; e = parsed data (may be undefined)
-  const kind = KIND[slot];
-  const m = { slot, kind, anim: ANIM[slot] || 'attack1', name: (e && e.n) || ARCH_NAMES[slot] || slot, flavor: (e && e.c) || '', fromData: !!e };
-  let [s, h1, t, d, g, b, k, reach, rad] = arch;
-  if (e) {
-    if (e.s != null && e.s > 0) { const delta = e.s - s; s = e.s; h1 += delta; t += delta; }
-    if (e.a1 != null && e.a1 >= s) h1 = e.a1;
-    if (e.t != null && e.t >= h1 + 4) t = e.t; else if (t < h1 + 6) t = h1 + 6;
-    if (e.d != null) d = e.d;
-    if (e.g != null) g = e.g;
-    if (e.b != null) b = e.b;
-    if (e.k != null) k = e.k;
-    if (e.r != null) rad = clamp(rad * (0.8 + e.r / 12), rad * 0.85, rad * 1.3);
-    if (e.cm) m.chargeMax = e.cm;
-    if (e.rel) m.release = e.rel;
-    if (e.p) m.projData = e.p;
+function fixAngle(slot, a, arch) {
+  if (!isNum(a)) return arch;
+  a = clamp(a, 0, 361);
+  if (UP_SLOTS.has(slot)) return a >= 55 && a <= 125 ? a : arch;
+  if (slot === 'backAir' || slot === 'backThrow') {
+    if (a >= 361 || a === 0) return arch;
+    if (a <= 90) return 180 - a;
+    return a < 270 ? a : arch;
   }
-  // readability clamps (movesets have 2-frame jabs; players need to see a wind-up)
-  const spd = clamp(stats.speed || 1, 0.7, 1.4);
-  s = clamp(Math.round(s / Math.sqrt(spd)), kind === 'jab' ? 3 : 4, 40);
-  h1 = Math.max(s + 2, Math.round(h1 / Math.sqrt(spd)));
-  t = clamp(Math.round(t / Math.sqrt(spd)), h1 + 6, kind === 'smash' ? 90 : 120);
-  if (kind === 'taunt') { s = 0; h1 = 0; t = clamp(t, 48, 110); }
-  const pw = clamp(stats.power || 1, 0.7, 1.4);
-  if (kind !== 'grab' && kind !== 'taunt') {
-    d = clamp(d * pw, 1, 40);
-    k = clamp(k * Math.sqrt(pw), 0, 220);
-  }
-  Object.assign(m, { startup: s, hitEnd: h1, total: t, dmg: d, angle: g, bkb: b, kbg: k,
-    reach: reach * sizeMul, radius: rad * sizeMul, zr: kind === 'aerial' ? 56 : kind === 'smash' ? 46 : 42 });
-  if (kind === 'smash') m.chargeMax = m.chargeMax || 1.4;
-  if (kind === 'projectile') {
-    const pd = m.projData || {};
-    m.proj = { speed: clamp((pd.v != null ? pd.v * 1.5 : 6.5), 4.5, 9), life: clamp(pd.l != null ? pd.l + 10 : 55, 34, 80), radius: clamp(10 + (pd.r || 2) * 1.2, 10, 18) };
-    delete m.projData;
-  }
-  if (kind === 'rush') m.lunge = 8 + 2.2 * (stats.run || 1);      // px per tick during active frames
-  if (kind === 'dash') m.lunge = 5.6 * (stats.run || 1);
-  if (kind === 'recover') m.rise = 9.2;                           // vz applied
-  return m;
+  if (slot === 'downThrow') return a >= 30 && a <= 100 ? a : arch;
+  if (slot === 'forwardThrow') return a >= 15 && a <= 60 ? a : arch;
+  if (AIR_SLOTS.has(slot)) return a > 100 && a < 225 ? arch : a;      // spikes (225..315) are allowed on aerials
+  return a > 100 && a < 315 ? arch : a;                                // backward / spike angles make no sense on ground moves and specials
 }
 
-// Convert movesets attributes (u units) and kids.json stats (1.0-neutral multipliers) into px/tick physics numbers.
+// ======================================================================================
+// 3. Building one Move
+// ======================================================================================
+const mkBox = (g, extra) => ({ x: rn(g[0]), y: rn(g[1]), r: rn(g[2]), dmgMul: 1, kbgMul: 1, bkbMul: 1, ...extra });
+
+function buildMove(slot, e, ctx) {
+  const sp = SPEC[slot];
+  const [as, ah, at, ad, ag, ab, ak] = sp.a;
+  const L = sp.lim;
+  const has = !!e;
+  const kind = sp.kind;
+  const fs = has ? 1 : ctx.fs;            // frame scale (archetype fill-ins only)
+  const pw = has ? 1 : ctx.pw;            // power scale for knockback growth (archetype fill-ins only; damage is scaled by attrs.powerMul in the sim)
+  const isTaunt = kind === 'taunt';
+
+  // --- frames
+  let s = has && e.s != null && e.s > 0 ? e.s : has && e.a0 != null && e.a0 > 0 ? e.a0 : as * fs;
+  s = isTaunt ? 0 : clamp(Math.round(s), L[0], L[1]);
+  let end = has && e.a1 != null && e.a1 >= s ? e.a1 : s + (ah - as) * fs;
+  if (has && e.A && (AIR_SLOTS.has(slot) || kind === 'recover')) end = Math.max(end, ...e.A.map((r) => r[1]));
+  const act = clamp(Math.round(end - s + 1), L[2], L[3]);
+  const hitEnd = isTaunt ? 0 : s + act - 1;
+  let t;
+  if (has && e.t != null && e.t > 0) t = e.t;
+  else if (has && e.el != null && e.a1 != null) t = e.a1 + e.el;
+  else t = at * fs;
+  t = clamp(Math.round(t), L[4], L[5]);
+  t = Math.max(t, hitEnd + (kind === 'pummel' ? 4 : 5), 1);
+
+  // --- numbers
+  const sane = (v, lo, hi, dflt) => (isNum(v) ? clamp(v, lo, hi) : dflt);
+  let dmg = has && isNum(e.d) ? e.d : ad;
+  dmg = ad === 0 ? 0 : clamp(dmg, L[6], L[7]);
+  let angle = fixAngle(slot, has ? e.g : null, ag);
+  const bkb = sane(has ? e.b : null, L[8], L[9], clamp(ab, L[8], L[9]));
+  const kbg = sane(has ? e.k : null, L[10], L[11], clamp(ak * Math.sqrt(pw), L[10], L[11]));
+
+  // sour / late hit (second distinct value in the data, else the archetype ratio)
+  const sour = sp.sour || [0.8, 0.92, 0.85];
+  let sDm = sour[0], sKm = sour[1], sBm = sour[2], sAng = angle;
+  if (has && isNum(e.d2) && isNum(e.d) && e.d2 > 0 && e.d2 < e.d) sDm = clamp(e.d2 / e.d, 0.4, 0.95);
+  if (has && isNum(e.k2) && isNum(e.k) && e.k > 0 && e.k2 > 0) sKm = clamp(e.k2 / e.k, 0.6, 1.05);
+  if (has && isNum(e.b2) && isNum(e.b) && e.b > 0) sBm = clamp(e.b2 / e.b, 0.45, 1.6);
+  if (has && isNum(e.g2)) sAng = fixAngle(slot, e.g2, angle);
+
+  const mv = {
+    slot, kind, anim: sp.anim, name: (has && e.n) || sp.name, flavor: (has && e.c) || '',
+    fromData: has && (e.d != null || e.s != null || e.t != null || isTaunt),
+    startup: s, hitEnd, total: t, dmg: rn(dmg), angle: Math.round(angle), bkb: rn(bkb), kbg: rn(kbg), boxes: [],
+  };
+
+  // --- boxes
+  const geo = GEO[slot];
+  if (Array.isArray(geo)) {
+    mv.boxes = geo.map((g) => mkBox(g, { angle: mv.angle }));
+  } else {
+    // spike sweet spot: dair always, fair when its data says so. The move-level angle stays the non-spike one.
+    let spikeAng = null;
+    if (slot === 'downAir' || slot === 'forwardAir') {
+      const gs = has ? [e.g, e.g2].filter(isNum) : [];
+      const sp0 = gs.find(SPIKE);
+      if (slot === 'downAir' || sp0 != null) {
+        spikeAng = sp0 != null ? clamp(Math.round(sp0), 250, 295) : 270;
+        const nb = gs.find((x) => !SPIKE(x));
+        angle = fixAngle(slot, nb != null ? nb : null, slot === 'downAir' ? 361 : 45);
+        sAng = angle; mv.angle = Math.round(angle);
+      }
+    }
+    const wb = mkBox(spikeAng != null && geo.spike ? geo.spike : geo.w, { sweet: true, angle: spikeAng != null ? spikeAng : mv.angle });
+    if (geo.b) {                                  // two-sided (down smash, getup attack): same hit both sides, back a bit weaker
+      const bm = has && isNum(e.d2) && isNum(e.d) && e.d2 < e.d ? sDm : 0.95;
+      mv.boxes = [wb, mkBox(geo.b, { dmgMul: rn(bm), angle: mv.angle })];
+      mv.hitsBehind = true;
+    } else {
+      const sb = mkBox(geo.s, { dmgMul: rn(sDm), kbgMul: rn(sKm), bkbMul: rn(sBm), angle: Math.round(sAng) });
+      const A = has && e.A && e.A.length >= 2 ? e.A : null;      // clean/late or sweet/sour windows from the data
+      if (A && A[0][1] < hitEnd) {
+        wb.t0 = s; wb.t1 = Math.max(s, A[0][1]);
+        if (slot === 'neutralAir') { sb.t0 = Math.min(hitEnd, wb.t1 + 1); sb.t1 = hitEnd; }
+      }
+      if (slot === 'upSpecial') {                 // strong first frames, weaker rising hit
+        sb.dmgMul = 0.5; sb.kbgMul = 0.55; sb.bkbMul = 0.8; sb.angle = 90;
+        wb.t0 = s; wb.t1 = Math.min(hitEnd, s + 3);
+      }
+      mv.boxes = [wb, sb];
+    }
+  }
+  if (DRIFT[slot]) mv.drift = { ...DRIFT[slot] };
+  if (AWAY.has(slot)) mv.away = true;
+
+  // --- kind specifics
+  switch (kind) {
+    case 'dash': mv.lunge = rn(clamp(0.9 * ctx.runMax, 1.1, 1.9)); break;
+    case 'smash': mv.charge = { max: has && e.cm ? clamp(e.cm, 1.2, 1.6) : 1.4 }; break;
+    case 'aerial': {
+      const [dl, dfrac] = AIR_DEF[slot];
+      const ll = has && isNum(e.ll) && e.ll > 0 ? e.ll : dl * (has ? 1 : Math.sqrt(fs));
+      mv.landLag = clamp(Math.round(ll), 6, 30);
+      let before = clamp(s - 1, 2, 5), after = Math.round(hitEnd + dfrac * (t - hitEnd));
+      if (has && e.ac) { before = e.ac[0]; after = e.ac[1]; }
+      mv.autoCancel = { before: clamp(Math.round(before), 2, Math.max(2, s)), after: clamp(Math.round(after), hitEnd, t - 1) };
+      break;
+    }
+    case 'projectile': {
+      const p = has && e.p ? e.p : {};
+      const speed = isNum(p.v) && p.v > 0 ? clamp(p.v * 0.85, 1.9, 3.1) : 2.6;
+      let life = isNum(p.l) && p.l > 0 ? clamp(Math.round(p.l * 0.7), 30, 64) : 44;
+      if (speed * life > 130) life = Math.floor(130 / speed);
+      if (speed * life < 70) life = Math.ceil(70 / speed);
+      const grav = isNum(p.g) && p.g > 0 ? clamp(p.g * 0.5, 0.02, 0.08) : 0;
+      mv.proj = {
+        speed: rn(speed), life, r: rn(clamp(isNum(p.r) ? 1.6 + p.r * 0.35 : 2.6, 2.2, 3.6)), gravity: rn(grav, 3), bounces: grav > 0 ? 1 : 0,
+        y: 6.2, dx: 8, vy: 0, dmg: mv.dmg, angle: mv.angle, bkb: mv.bkb, kbg: mv.kbg,
+      };
+      mv.total = Math.max(mv.total, mv.hitEnd + 14);
+      break;
+    }
+    case 'rush': {                                  // ~30u under power + the slide out (measured ~40-45u in the sim), further for fast runners
+      const dist = 30 * clamp(ctx.runMax / 1.6, 0.85, 1.25);
+      mv.lunge = rn(clamp(dist / (mv.hitEnd - mv.startup + 1), 1.3, 2.2));
+      mv.helplessAfter = false; mv.landLag = 12;
+      break;
+    }
+    case 'recover': {
+      const dist = clamp((has && isNum(e.ru) ? e.ru * 0.8 : 40) * ctx.hopN, 32, 52);
+      mv.rise = rn(clamp(dist / (mv.hitEnd - mv.startup + 1), 1.4, 2.8));   // active window = the 21 ticks the sim rises for
+      mv.helplessAfter = true; mv.landLag = 30;
+      mv.total = Math.max(mv.total, mv.hitEnd + 16);
+      break;
+    }
+    case 'burst': mv.landLag = 16; if (has && e.ar) mv.noFlinch = true; break;
+    case 'grab': mv.dmg = 0; mv.angle = 0; mv.bkb = 0; mv.kbg = 0; break;
+    case 'throw': {
+      const rel = clamp(Math.round(has && isNum(e.rel) ? e.rel : has && isNum(e.s) ? e.s : as), L[0], L[1]);
+      mv.startup = rel; mv.hitEnd = rel; mv.release = rel;
+      mv.total = Math.max(mv.total, rel + 8);
+      break;
+    }
+    case 'taunt': mv.dmg = 0; mv.angle = 0; mv.bkb = 0; mv.kbg = 0; mv.boxes = [mkBox(geo[0], { dmgMul: 0 })]; break;
+    default: break;
+  }
+  return mv;
+}
+
+// ======================================================================================
+// 4. Attributes
+// ======================================================================================
+// a = normalized moveset attributes (or null), stats = kids.json stats (1.0-neutral multipliers).
 export function buildAttrs(a, stats) {
   const st = Object.assign({ weight: 1, run: 1, air: 1, jump: 1, fall: 1, power: 1, speed: 1 }, stats || {});
-  const runN = a && a.run != null ? clamp(a.run / 1.75, 0.7, 1.45) : clamp(st.run, 0.7, 1.45);
-  const walkN = a && a.walk != null ? clamp(a.walk / 1.0, 0.7, 1.4) : runN;
-  const airN = a && a.air != null ? clamp(a.air / 1.0, 0.75, 1.4) : clamp(st.air, 0.75, 1.4);
-  const hopN = a && a.hop != null ? clamp(a.hop / 32, 0.8, 1.2) : clamp(st.jump, 0.8, 1.25);
-  const gravN = a && a.grav != null ? clamp(a.grav / 0.095, 0.75, 1.3) : clamp(st.fall, 0.75, 1.3);
-  const termN = a && a.term != null ? clamp(a.term / 1.6, 0.8, 1.3) : clamp(st.fall, 0.8, 1.3);
-  const weight = a && a.w != null ? clamp(a.w / 100, 0.6, 1.3) : clamp(st.weight, 0.6, 1.3);
-  const size = a && a.size != null ? a.size : 1;
-  const grav = 0.46 * gravN;
-  const jumpH = 72 * hopN;                                                // full-hop height in px
+  for (const k of Object.keys(st)) if (!isNum(st[k])) st[k] = 1;
+  const A = a || {};
+  const has = (k) => isNum(A[k]);
+  const blend = (dn, sn) => (dn == null ? sn : 0.7 * dn + 0.3 * sn);       // moveset attribute 70% / kids.json stat 30%
+  const sw = clamp(st.weight, 0.7, 1.3), fall = clamp(st.fall, 0.7, 1.3);
+
+  const runN = blend(has('run') ? A.run / 1.75 : null, clamp(st.run, 0.7, 1.4));
+  const walkN = blend(has('walk') ? A.walk / 1.1 : null, clamp(st.run, 0.7, 1.4));
+  const airN = blend(has('air') ? A.air : null, clamp(st.air, 0.7, 1.3));
+  const gravN = blend(has('grav') ? A.grav / 0.095 : null, Math.pow(fall, 0.9) * (1 + 0.3 * (sw - 1)));
+  const termN = blend(has('term') ? A.term / 1.7 : null, Math.pow(fall, 0.6) * (1 + 0.25 * (sw - 1)));
+  const hopN = blend(has('hop') ? A.hop / 33 : null, clamp(st.jump, 0.8, 1.25));
+
+  const gravity = clamp(0.095 * gravN, 0.07, 0.15);
+  const terminal = clamp(1.7 * termN, 1.3, 2.5);
+  const ffRatio = has('ff') && has('term') ? clamp(A.ff / A.term, 1.15, 1.4) : 1.235;
+  const fastFall = clamp(terminal * ffRatio, terminal * 1.1, 3.0);
+  const runMax = clamp(1.6 * runN, 1.2, 2.2);
+  const dashRatio = has('dash') && has('run') ? clamp(A.dash / A.run, 0.9, 1.15) : 1;
+  const apex = clamp(27.84 * hopN, 25, 34);                                   // full-hop apex height (u)
+  const shortRatio = has('sh') && has('hop') ? clamp((A.sh / A.hop) / 0.45, 0.85, 1.15) : 1;
+  const shortApex = clamp(apex * 0.5463 * shortRatio, 12.5, 17.5);
+  const djApex = has('ajh') ? clamp(A.ajh * 0.84, 22.5, 32) : clamp(apex * 0.915, 22.5, 32);
+  const weight = has('w') ? 0.75 * A.w + 0.25 * 100 * Math.pow(sw, 1.4) : 100 * Math.pow(sw, 1.4);
+  const size = has('size') ? A.size : 1;
+  const height = 9.2 * (0.96 + 0.04 * size);
+  const jumpsquat = has('js') ? A.js : Math.round(4 - (st.speed - 1) * 8);
+
   return {
-    weight, size, radius: 13 + size * 2,
-    walk: 2.3 * walkN, run: 4.7 * runN, groundAccel: 0.62, friction: 0.5,
-    airSpeed: 3.0 * airN, airAccel: 0.26,
-    gravity: grav, terminal: 9.5 * termN,
-    jumpV: Math.sqrt(2 * grav * jumpH), shortV: Math.sqrt(2 * grav * jumpH * 0.45),
-    airJumpV: Math.sqrt(2 * grav * jumpH * 0.88),
-    airJumps: a && a.aj != null ? Math.max(1, Math.round(a.aj)) : 1,
-    jumpsquat: clamp(Math.round(a && a.js != null ? a.js : 4), 3, 6),
-    power: st.power, speed: st.speed, stats: st,
+    weight: rn(clamp(weight, 60, 130)),
+    gravity: rn(gravity, 4), terminal: rn(terminal), fastFall: rn(fastFall),
+    walkMax: rn(clamp(0.8 * walkN, 0.5, 1.2)), walkAccel: rn(0.1 * clamp(Math.pow(walkN, 0.5), 0.8, 1.25), 3),
+    dashInit: rn(clamp(runMax * dashRatio, 1.2, 2.4)), runMax: rn(runMax), runAccel: rn(0.1 * clamp(Math.pow(runN, 0.7), 0.8, 1.3), 3),
+    traction: rn(has('fric') ? clamp(A.fric, 0.035, 0.095) : clamp(0.06 * (1 + 0.5 * (sw - 1)), 0.04, 0.08), 3),
+    skidFrames: 12,
+    airMax: rn(clamp(0.86 * airN, 0.62, 1.15)),
+    airAccel: rn(has('aa') ? clamp(A.aa, 0.035, 0.1) : clamp(0.06 * Math.pow(airN, 1.3), 0.04, 0.085), 3),
+    airFriction: has('af') ? clamp(A.af, 0.01, 0.04) : 0.02,
+    jumpsquat: clamp(Math.round(jumpsquat), 3, 6),
+    fullHopV: rn(clamp(Math.sqrt(2 * gravity * apex), 2.0, 2.8), 3),
+    shortHopV: rn(clamp(Math.sqrt(2 * gravity * shortApex), 1.4, 2.1), 3),
+    airJumpV: rn(clamp(Math.sqrt(2 * gravity * djApex), 1.9, 2.7), 3),
+    airJumps: has('aj') ? clamp(Math.round(A.aj), 1, 2) : 1,
+    jumpMomentum: 0.8, crouchFrames: 6,
+    landing: clamp(Math.round(4 - (st.speed - 1) * 6), 3, 5),
+    rollSpeed: rn(clamp(Math.pow(runN, 0.5), 0.9, 1.15)), rollFrames: 30, spotFrames: 21,
+    airDodgeFrames: 49, airDodgeSpeed: 3.1, shieldMax: 60,
+    height: rn(height), halfW: rn(0.36 * height), size,
+    // the sim multiplies damage by powerMul: moveset kids already carry their strength in the move data, so theirs is halved
+    powerMul: rn(a ? 1 + (clamp(st.power, 0.8, 1.3) - 1) * 0.5 : clamp(st.power, 0.8, 1.3)), speedMul: rn(clamp(st.speed, 0.8, 1.3)),
   };
 }
 
+// ======================================================================================
+// 5. buildMoveset
+// ======================================================================================
 // kidInfo = kids.json entry {id, rosterId, name, label, stats}; data = loaded movesets.json table ({rosterId: normalized}) or null
 export function buildMoveset(kidInfo, data) {
   const info = kidInfo || {};
   const nm = data && info.rosterId && data[info.rosterId] ? data[info.rosterId] : null;
   const stats = Object.assign({ weight: 1, run: 1, air: 1, jump: 1, fall: 1, power: 1, speed: 1 }, info.stats || {});
   const attrs = buildAttrs(nm ? nm.a : null, stats);
-  const sizeMul = clamp(0.88 + attrs.size * 0.12, 0.88, 1.15);
+  const sp = clamp(stats.speed, 0.8, 1.3), pwr = clamp(stats.power, 0.8, 1.3);
+  const hopN = clamp((attrs.fullHopV * attrs.fullHopV) / (2 * attrs.gravity) / 27.84, 0.85, 1.2);
+  const ctx = { fs: 1 / Math.pow(sp, 0.9), pw: pwr, runMax: attrs.runMax, hopN };
+  const E = nm ? nm.m : {};
   const moves = {};
   for (const slot of SLOTS) {
-    const e = nm && nm.m[slot];
-    moves[slot] = finalizeMove(slot, ARCH[slot], e, stats, sizeMul);
+    let e = E[slot] || null;
+    if (slot === 'jab2' && !e && E.jab && E.jab.f) {       // jab chain: jab1 -> the data's finisher
+      const j = E.jab, f = j.f;
+      e = { n: (j.n || 'Jab') + ' (2)', d: f[0], g: f[1], b: f[2], k: f[3], s: j.s, a0: j.a0, a1: j.a1, t: (j.t || 18) + 4 };
+      for (const k of ['d', 'g', 'b', 'k']) if (e[k] == null) delete e[k];
+    }
+    if (/^taunt[23]$/.test(slot) && !e && E.taunt1) e = { n: E.taunt1.n, c: E.taunt1.c, t: E.taunt1.t };
+    moves[slot] = buildMove(slot, e, ctx);
   }
-  // taunts: if the kid has fewer than 3, reuse taunt1
-  for (const s of ['taunt2', 'taunt3']) if (!(nm && nm.m[s])) { moves[s] = moves.taunt1; }
-  return { id: info.id, rosterId: (nm && info.rosterId) || null, source: nm ? 'moveset:' + info.rosterId : 'archetype', name: info.name || info.label || info.id,
-    nickname: nm ? nm.nick : null, attrs, moves };
+  return {
+    id: info.id, rosterId: (nm && info.rosterId) || null, source: nm ? 'moveset:' + info.rosterId : 'archetype',
+    name: info.name || info.label || info.id, nickname: nm ? nm.nick : null, attrs, moves,
+  };
 }
 
-// ---------------- loading ----------------
+// u a move reaches in front of / behind the feet origin (helper for AI / render)
+export function moveReach(m) {
+  let forward = 0, back = 0;
+  for (const b of (m && m.boxes) || []) { forward = Math.max(forward, b.x + b.r); back = Math.max(back, -(b.x - b.r)); }
+  return { forward, back };
+}
+
+// ======================================================================================
+// 6. Loading
+// ======================================================================================
 let dataPromise = null;
 let dataSync = null;
-export function loadMoveData() {
-  if (!dataPromise) dataPromise = loadJSON('movesets.json').then((d) => { dataSync = d; return d; });
+// Browser: fetches assets/movesets.json through sprites.loadJSON. Node / tests: pass the parsed JSON, or let it read assets/movesets.json from disk.
+export function loadMoveData(injected) {
+  if (injected && typeof injected === 'object') { dataSync = injected; dataPromise = Promise.resolve(injected); return dataPromise; }
+  if (!dataPromise) {
+    if (typeof window === 'undefined' && typeof process !== 'undefined' && process.versions && process.versions.node) {
+      dataPromise = (async () => {
+        try {
+          const fs = await import('node:fs');
+          dataSync = JSON.parse(fs.readFileSync(new URL('../assets/movesets.json', import.meta.url), 'utf8'));
+        } catch (err) { dataSync = null; }
+        return dataSync;
+      })();
+    } else {
+      dataPromise = import('./sprites.js').then((m) => m.loadJSON('movesets.json')).then((d) => { dataSync = d; return d; }).catch(() => null);
+    }
+  }
   return dataPromise;
 }
 export function moveDataSync() { return dataSync; }
 export function getMoveset(kidInfo) { return buildMoveset(kidInfo, dataSync); }
-
-// ---------------- knockback (Smash 4 style, tuned to this engine's px/tick units) ----------------
-export const KB_SCALE = 0.072;       // launch speed (px/tick) per knockback unit (battle.js scales it by arena size)
-export function knockbackUnits(percentAfter, damage, weight, bkb, kbg) {
-  const w = weight * 100;
-  const base = ((percentAfter / 10 + (percentAfter * damage) / 20) * (200 / (w + 100)) * 1.4 + 18) * (kbg / 100) + bkb;
-  return base;
-}
