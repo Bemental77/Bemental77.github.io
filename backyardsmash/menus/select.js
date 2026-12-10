@@ -253,7 +253,7 @@ function buildGrid() {
   st.gridWrap.replaceChildren();
   const list = kids();
   if (!list.length) {
-    st.gridWrap.append(h('div', { class: 'missing-note' }, h('div', { text: 'asset missing: ' + (app.assets.kids ? 'kids.json has no kids' : 'kids.json') }), h('div', { class: 'hint', text: 'The game data could not be loaded. Public builds ship without the extracted art, sound and data; the local build has them.' })));
+    st.gridWrap.append(h('div', { class: 'missing-note' }, h('div', { text: 'asset missing: ' + (app.assets.kids ? 'kids.json has no kids' : 'kids.json') }), h('div', { class: 'hint', text: 'The game data (kids.json) could not be loaded.' })));
     st.grid = null; return;
   }
   const grid = h('div', { class: 'kid-grid' });

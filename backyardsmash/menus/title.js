@@ -15,7 +15,7 @@ app.registerScreen('title', {
       h('div', { class: 'title-text' }, 'Backyard Kids', h('br'), 'Smash', h('small', { text: '4-player Smash-style brawler' })),
       art ? h('div', { style: { marginTop: '14px' } }, art) : (app.assets.ui ? null : h('div', { class: 'bad', text: 'asset missing: ui.json (title art)' })),
       h('div', { class: 'press', text: 'PRESS ANY KEY / BUTTON / CLICK' }),
-      h('div', { class: 'title-foot', text: 'Characters, art, sound: extracted from Backyard Football (Humongous Entertainment) for local testing - not included in this public build' }),
+      h('div', { class: 'title-foot', text: 'Characters, art, sound: extracted from Backyard Football (Humongous Entertainment) for testing' }),
     );
     el.setAttribute('data-nav', ''); el.setAttribute('data-nav-default', '');
     el.addEventListener('click', go);
