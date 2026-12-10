@@ -1,0 +1,18 @@
+html,body{margin:0;height:100%;background:#000;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font-family:system-ui,sans-serif}
+#canvas{position:fixed;left:0;top:0;width:640px;height:480px;image-rendering:pixelated;image-rendering:crisp-edges;outline:none;background:#000;touch-action:none}
+.ui{position:fixed;top:max(6px,env(safe-area-inset-top));right:max(6px,env(safe-area-inset-right));display:flex;gap:6px;z-index:5;opacity:.75}
+.ui:hover{opacity:1}
+.btn{min-width:40px;height:40px;box-sizing:border-box;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;background:#10203ccc;color:#fff;border:2px solid #fff6;border-radius:10px;font:600 14px system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:active{background:#2a4a90}
+.rotate{position:fixed;left:8px;right:8px;top:56px;z-index:6;background:#ffd23fee;color:#222;padding:8px 10px;border-radius:8px;font:600 14px system-ui,sans-serif;text-align:center}
+.rotate button{margin-left:8px;font:inherit;padding:2px 10px}
+.gate{position:fixed;inset:0;z-index:10;background:radial-gradient(#27602f,#0b2a12);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:12px;box-sizing:border-box;overflow:auto}
+.gate h1{margin:0;font-size:clamp(24px,6vw,48px);text-shadow:0 3px 0 #000}
+.gate .sub{margin:0;opacity:.85}
+#bar{width:min(480px,80vw);height:16px;border:2px solid #fff;border-radius:9px;overflow:hidden;background:#0007}
+#fill{height:100%;width:0;background:#ffd23f;transition:width .15s}
+#msg{font:14px system-ui,sans-serif;min-height:1.2em}
+.play{font:800 28px system-ui,sans-serif;padding:10px 46px;border-radius:14px;border:3px solid #fff;background:#d6291f;color:#fff;cursor:pointer}
+#err{background:#600;border:2px solid #f88;padding:8px 12px;border-radius:8px;max-width:min(600px,90vw);font:14px system-ui,sans-serif;white-space:pre-wrap;text-align:left}
+.help{max-width:min(640px,92vw);font:12px/1.5 system-ui,sans-serif;opacity:.85}
+@media (max-height:420px){.gate{gap:5px}.help{display:none}.gate h1{font-size:22px}.gate .sub{display:none}}

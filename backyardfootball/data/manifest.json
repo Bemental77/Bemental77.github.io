@@ -1,0 +1,83 @@
+{
+ "chunk": 67108864,
+ "files": [
+  {
+   "name": "FOOTBALL.HE0",
+   "size": 77769,
+   "sha256": "5fbec205047ce8da3d42b2c48652183ef30bcf0d3e1aa233cda9745317bbb59d",
+   "chunks": [
+    {
+     "name": "d00.bin",
+     "size": 77769
+    }
+   ]
+  },
+  {
+   "name": "FOOTBALL.INF",
+   "size": 4997,
+   "sha256": "301cf38b06cd1f94691834f69395df43b1e4deb388779dc10498099380dfaf28",
+   "chunks": [
+    {
+     "name": "d01.bin",
+     "size": 4997
+    }
+   ]
+  },
+  {
+   "name": "FOOTBALL.(B)",
+   "size": 3614878,
+   "sha256": "42cf15534b9a707ec1cec54a09d30211da07b226a084e802c3b049701751a2f1",
+   "chunks": [
+    {
+     "name": "d02.bin",
+     "size": 3614878
+    }
+   ]
+  },
+  {
+   "name": "football.he4",
+   "size": 19112847,
+   "sha256": "e6f0f9a41d4e96b3a67d74bbe338ff847446d6af75235717b48380a67cd4db7e",
+   "chunks": [
+    {
+     "name": "d03.bin",
+     "size": 19112847
+    }
+   ]
+  },
+  {
+   "name": "FOOTBALL.HE2",
+   "size": 124481242,
+   "sha256": "fc5ab3c7d917eaaa9cb2e7cee6ca73bef0958d939e6349498bb17ae752f691ef",
+   "chunks": [
+    {
+     "name": "d04.bin",
+     "size": 67108864
+    },
+    {
+     "name": "d05.bin",
+     "size": 57372378
+    }
+   ]
+  },
+  {
+   "name": "FOOTBALL.(A)",
+   "size": 197867294,
+   "sha256": "4d406cbe8243f84bac39a743495b6377879afc9d7a187e203d7f58cd8bc59742",
+   "chunks": [
+    {
+     "name": "d06.bin",
+     "size": 67108864
+    },
+    {
+     "name": "d07.bin",
+     "size": 67108864
+    },
+    {
+     "name": "d08.bin",
+     "size": 63649566
+    }
+   ]
+  }
+ ]
+}

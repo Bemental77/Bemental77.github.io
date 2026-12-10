@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Backyard Football</title>
+<link rel="stylesheet" href="css/bf.css">
+</head><body>
+<canvas id="canvas" tabindex="0" oncontextmenu="return false"></canvas>
+
+<div id="ui" class="ui">
+  <a id="back" class="btn" href="../" title="Back to the main menu">&larr; Menu</a>
+  <button id="mute" class="btn" title="Mute (M)" aria-label="Mute">
+    <svg viewBox="0 0 24 24" width="22" height="22"><path id="spk" d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><g id="wave" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><path d="M15 9a4 4 0 0 1 0 6"/><path d="M17.5 6.5a8 8 0 0 1 0 11"/></g><path id="slash" d="M4 4l16 16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="display:none"/></svg>
+  </button>
+  <button id="fs" class="btn" title="Fullscreen (F)" aria-label="Fullscreen">
+    <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</div>
+
+<div id="rotate" class="rotate" hidden>Rotate your phone to landscape for a bigger picture. <button id="rotx">OK</button></div>
+
+<div id="gate" class="gate">
+  <h1>Backyard Football</h1>
+  <p class="sub">The real 1999 game, running in your browser</p>
+  <div id="bar"><div id="fill"></div></div>
+  <div id="msg">Starting...</div>
+  <button id="play" class="play" hidden>PLAY</button>
+  <div id="err" hidden></div>
+  <div class="help">
+    <b>Mouse</b>: point and click &middot;
+    <b>Touch</b>: tap = click, drag = move, hold or 2nd finger = right click &middot;
+    <b>Keyboard</b>: arrows/WASD move, Enter/Space click, X right click, Esc skip, F5 menu, M mute, F fullscreen, K = send arrows/Enter/Space straight to the game &middot;
+    <b>Gamepad</b>: stick/D-pad move, A click, B right click, Start menu, Back = Esc
+  </div>
+</div>
+<script src="js/bf.js"></script>
+</body></html>
