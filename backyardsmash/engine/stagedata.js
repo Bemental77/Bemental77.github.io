@@ -24,14 +24,15 @@
 // cam.zoom: zoom 1 = 0.16 u per screen px (pxPerU = zoom / 0.16). zoomMin 0.46 on a 1280 px canvas shows ~445u of world.
 // theme: palette + flags used by stagedraw.js (free-form; stagedraw only reads what it needs).
 
+import { sin as dsin, cos as dcos } from "./dmath.js";   // deterministic math (identical in every JS engine: needed for online lockstep)
 const TAU = Math.PI * 2;
 
 export function platRect(p, t = 0) {
   const m = p.move;
   if (!m) return { x0: p.x0, x1: p.x1, y: p.y, vx: 0, vy: 0 };
   const a = TAU * (t / m.period + (m.phase || 0));
-  const off = m.amp * Math.sin(a);
-  const d = m.amp * (TAU / m.period) * Math.cos(a);
+  const off = m.amp * dsin(a);
+  const d = m.amp * (TAU / m.period) * dcos(a);
   return m.ax === 'x'
     ? { x0: p.x0 + off, x1: p.x1 + off, y: p.y, vx: d, vy: 0 }
     : { x0: p.x0, x1: p.x1, y: p.y + off, vx: 0, vy: d };

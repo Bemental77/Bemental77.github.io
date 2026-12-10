@@ -1,5 +1,8 @@
 // menus/battle.js — the battle screen: canvas + fixed 60 Hz loop around engine/battle.js createBattle(config).
 // app.startMatch(config) -> app.go('battle', {config}); when the battle ends -> app.go('results', {results, config, durationSec}).
+// ONLINE (config.net = a Lockstep, config.localSlot, config.online = { finish(info), leave(why) } from menus/onlinesmash.js): the SAME battle runs on both machines;
+// the fixed step is driven by smashnet.js NetStepper (submit my input int, wait for both, step, report battle.hash() every 30 ticks). There is NO pause online:
+// Esc / the pause button open a small menu that does not stop the sim. A missing input stalls the sim (never guessed); the screen keeps drawing.
 import { app, h } from '../app.js';
 import { createPauseMenu, focusPause } from './pause.js';
 
@@ -26,6 +29,7 @@ function showMsg(el, title, lines, withRetry) {
 
 function pause(on) {
   if (!S || S.ended) return;
+  if (S.net) { onlineMenu(on); return; }
   if (on === S.paused) return;
   S.paused = on;
   if (S.touch) S.touch.setVisible(!on);
@@ -69,6 +73,70 @@ async function mountTouch(my, el, config) {
   }
 }
 
+// ---------------------------------------------------------------- online (lockstep) helpers
+function onlineMenu(on) {
+  if (!S || !S.net || S.over) return;
+  on = on === undefined ? !S.menuEl : !!on;
+  if (on === !!S.menuEl) return;
+  if (!on) { S.menuEl.remove(); S.menuEl = null; return; }
+  let armed = false;
+  const leaveBtn = h('div', { class: 'btn big danger', text: 'Leave match (forfeit)', onclick: () => { if (!armed) { armed = true; leaveBtn.textContent = 'Tap again: you lose'; return; } leaveOnline('forfeit'); } });
+  S.menuEl = h('div', { class: 'sn-menu' },
+    h('div', { class: 'pause-box sn-box' },
+      h('h2', { text: 'Online match' }),
+      h('div', { class: 'hint', style: { textAlign: 'center' }, text: 'The match keeps running (no pause online).' }),
+      h('div', { class: 'btn big go', text: 'Resume', onclick: () => onlineMenu(false) }),
+      leaveBtn));
+  S.el.append(S.menuEl);
+  app.sfx('uiSelect');
+}
+function leaveOnline(why) {
+  if (!S) return;
+  const on = S.config.online;
+  cancelAnimationFrame(S.raf); S.over = true;
+  if (on && on.leave) on.leave(why); else app.go('lobby');
+}
+/** the sim stopped for good (desync / opponent left): a message box over the frozen frame */
+function onlineOver(kind, title, lines) {
+  if (!S || S.over) return;
+  S.over = kind; S.ended = true;
+  if (S.menuEl) { S.menuEl.remove(); S.menuEl = null; }
+  if (S.stallEl) S.stallEl.hidden = true;
+  if (S.touch) S.touch.setVisible(false);
+  if (S.pauseBtn) S.pauseBtn.hidden = true;
+  const box = h('div', { class: 'battle-msg sn-over' },
+    h('div', { class: 'panel' }, h('h2', { text: title }), ...lines.map(l => h('p', { class: kind === 'desync' ? 'warn' : '', text: l })),
+      h('div', { style: { display: 'flex', gap: '10px', justifyContent: 'center', marginTop: '10px' } },
+        h('div', { class: 'btn big go', 'data-nav': true, 'data-nav-default': true, text: 'Back to lobby', onclick: () => leaveOnline(kind) }))));
+  S.el.append(box);
+  app.nav.setEnabled(true); app.nav.ensureFocus();
+}
+function netFrame(now) {
+  const b = S.battle;
+  if (!b.loaded) { S.last = now; S.acc = 0; try { b.draw(S.ctx, W, H); } catch (e) { fail(e); } return; }
+  if (!S.over) {
+    S.acc += Math.min(100, now - S.last);
+    let n = 0, stalled = false;
+    while (S.acc >= STEP && n < 5) {
+      let r;
+      try { r = S.stepper.tryStep(); } catch (e) { fail(e); return; }
+      if (r === 'stalled') { stalled = true; S.acc = Math.min(S.acc, STEP); break; }
+      S.acc -= STEP; n++; S.ticks = S.stepper.frame;
+      if (b.state === 'ended' && !S.ended) { S.ended = true; S.endTick = S.ticks; if (S.menuEl) onlineMenu(false); }
+      if (r === 'done') { finish(); return; }
+    }
+    if (stalled) { if (!S.stallAt) { S.stalls++; S.stallAt = now; } } else { S.stallAt = 0; }     // counts stall EPISODES
+    const showWait = stalled && S.net.stalledMs && S.net.stalledMs() > 400;
+    if (S.stallEl) {
+      if (showWait) { const nm = S.peerName; const t = (S.net.stalledMs() > 4000 ? 'Connection is slow' : 'Waiting for ' + nm) + '...'; if (S.stallEl.textContent !== t) S.stallEl.textContent = t; }
+      S.stallEl.hidden = !showWait;
+    }
+    if (S.hudEl && (S.ticks & 15) === 0) S.hudEl.textContent = 'vs ' + S.peerName + ' - delay ' + S.net.delay + ' - tick ' + S.ticks + (S.stalls ? ' - waits ' + S.stalls : '');
+  }
+  S.last = now;
+  try { b.draw(S.ctx, W, H); } catch (e) { fail(e); }
+}
+
 function inputsFor(polled) {
   const cfg = S.config;
   const arr = cfg.players.map(p => {
@@ -83,6 +151,7 @@ function inputsFor(polled) {
 function frame(now) {
   if (!S) return;
   S.raf = requestAnimationFrame(frame);
+  if (S.net) { netFrame(now); return; }
   const b = S.battle;
   if (!S.paused) {
     S.acc += Math.min(100, now - S.last);
@@ -118,6 +187,12 @@ function finish() {
   const cfg = S.config, results = S.battle.results || [];
   const durationSec = Math.round(S.ticks / 60);
   cancelAnimationFrame(S.raf);
+  if (S.net) {
+    const on = cfg.online, info = { results, durationSec, config: cfg, frames: S.ticks, hash: S.battle.hash(), winnerSlot: S.battle.winnerSlot };
+    window.__snLast = info; S.over = 'finished';
+    if (on && on.finish) on.finish(info); else app.go('lobby');
+    return;
+  }
   if (cfg.story && app.storyHook && app.storyHook(results, cfg, durationSec)) return;   // single player: the story screens take over
   app.go('results', { results, config: cfg, durationSec }, { noPush: true });
 }
@@ -144,8 +219,31 @@ app.registerScreen('battle', {
     if (S !== my) return;
     // the engine also pauses itself on a Start edge: take over with our own pause menu and keep the engine unpaused (its draw would add a second PAUSED overlay)
     my.battle.onPause = () => { try { my.battle.resume(); } catch (e) { /* ignore */ } pause(true); };
+    if (config.net) {
+      // ONLINE: lockstep. Nobody but the local slot's controller is read from hardware; the other fighter is driven by the opponent's decoded ints.
+      const net = my.net = config.net, me = (config.players || []).find(p => p.slot === config.localSlot) || config.players[0], peer = (config.players || []).find(p => p !== me) || {};
+      my.peerName = peer.name || 'opponent'; my.stalls = 0; my.stallAt = 0; my.over = false; my.menuEl = null;
+      const ctrl = me.controller;
+      let NetStepper; try { ({ NetStepper } = await import('../smashnet.js')); } catch (e) { console.error(e); showMsg(el, 'Online play is not available', [String(e && e.message || e)], true); return; }   // loaded only for online matches, so single player never depends on it
+      if (S !== my) return;
+      my.stepper = new NetStepper({ battle: my.battle, net, localSlot: config.localSlot | 0, readLocal: () => {
+        let polled = {}; try { polled = app.input.poll(); } catch (e) { /* ignore */ }
+        const st = polled[ctrl] || null;
+        const on = !!(st && st.start);
+        if (on && !my.prevOnlineStart) onlineMenu();      // Start / the touch pause button toggles the small menu (the sim keeps running)
+        my.prevOnlineStart = on;
+        return st;
+      } });
+      net.onDesync = d => { console.error('[battle] OUT OF SYNC', d); window.__snDesync = d; let parts = ''; try { parts = JSON.stringify(my.battle.hashParts()); } catch (e) { /* ignore */ } console.error('[battle] my hash parts at frame ' + my.ticks, parts); onlineOver('desync', 'Out of sync (frame ' + d.frame + ')', ['The two games stopped agreeing, so the match was ended.', 'Your hash ' + (d.mine >>> 0).toString(16) + ' / theirs ' + (d.theirs >>> 0).toString(16)]); };
+      net.onPeerLeft = () => { if (my.over === 'finished') return; onlineOver('left', 'Opponent left: you win', [my.peerName + ' left the match.']); };
+      if (config.link) { my.offMsg = config.link.onMessage(m => { if (m && (m.t === 'forfeit' || m.t === 'bye') && !my.over) onlineOver('left', 'Opponent left: you win', [my.peerName + ' ' + (m.t === 'forfeit' ? 'forfeited' : 'left the match') + '.']); }); }
+      my.stallEl = h('div', { class: 'sn-stall', hidden: true, text: 'Waiting for ' + my.peerName + '...' });
+      my.hudEl = h('div', { class: 'sn-hud', text: '' });
+      el.append(my.stallEl, my.hudEl);
+      window.__snNet = { battle: my.battle, net, stepper: my.stepper };
+    }
     try { app._music = null; const m = config.stage && config.stage.music; app.audio.playMusic(m || 'battle', { loop: true, fade: 300 }); app._music = 'battle'; } catch (e) { /* ignore */ }
-    my.onKey = e => { if (e.key === 'Escape' && !e.repeat && !my.ended && !my.paused && !e.defaultPrevented) { e.preventDefault(); pause(true); } }; // while paused, Esc is handled by Nav (nav-back -> resume)
+    my.onKey = e => { if (e.key === 'Escape' && !e.repeat && !my.ended && !e.defaultPrevented && (my.net || !my.paused)) { e.preventDefault(); if (my.net) onlineMenu(); else pause(true); } }; // while paused, Esc is handled by Nav (nav-back -> resume)
     addEventListener('keydown', my.onKey);
     await mountTouch(my, el, config);
     if (S !== my) return;
@@ -153,10 +251,11 @@ app.registerScreen('battle', {
     my.last = performance.now(); my.raf = requestAnimationFrame(frame);
     window.battle = my.battle; // handy for debugging in the console
   },
-  onBack() { if (S && S.battle && !S.ended && !S.failed) { pause(!S.paused); return true; } return false; },
+  onBack() { if (S && S.battle && !S.ended && !S.failed) { if (S.net) { onlineMenu(); return true; } pause(!S.paused); return true; } return false; },
   unmount() {
     if (!S) return;
-    cancelAnimationFrame(S.raf); removeEventListener('keydown', S.onKey); S.off && S.off();
+    cancelAnimationFrame(S.raf); removeEventListener('keydown', S.onKey); S.off && S.off(); S.offMsg && S.offMsg();
+    if (S.net) { S.net.onDesync = null; S.net.onPeerLeft = null; }
     if (S.touch) { try { app.input.detachTouch && app.input.detachTouch(S.touch); S.touch.unmount(); } catch (e) { /* ignore */ } }
     try { app.keepAwake(false); } catch (e) { /* ignore */ }
     S = null; app.nav.setEnabled(true);

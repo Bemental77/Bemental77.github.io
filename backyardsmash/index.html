@@ -36,7 +36,7 @@
     for (const f in v.files) if (f.endsWith('.js')) imports[base + f] = base + f + q(f);
     const m = document.createElement('script'); m.type = 'importmap'; m.textContent = JSON.stringify({ imports }); document.head.append(m);
   }
-  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = base + 'style.css' + q('style.css'); document.head.append(css);
+  for (const c of ['style.css', 'football.css', 'online.css', 'smashnet.css']) { if (c !== 'style.css' && !(v && v.files && v.files[c])) continue; const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = base + c + q(c); document.head.append(css); }
   const s = document.createElement('script'); s.type = 'module'; s.src = base + 'main.js' + q('main.js'); document.body.append(s);
 })();
 </script>

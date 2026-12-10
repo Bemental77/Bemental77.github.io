@@ -21,6 +21,7 @@
 //   moveAir/moveGround write f.vx = 0 on a wall hit and f.vy = 0 on a ceiling/landing: copy the velocity you need (res.impactVx/Vy has it).
 //
 // SHAPES
+//   (imports only ./dmath.js: deterministic sin/cos/hypot, identical in every JS engine, for online lockstep play)
 //   Stage   = CONTRACT-2D section 3.  Used: solids[{id,x0,x1,top,bottom,ledgeL,ledgeR}], plats[{id,x0,x1,y,move?}], blast{l,r,t,b}.
 //   Surface = { kind:'solid'|'plat', id, y, x0, x1, vx, vy, ledgeL?, ledgeR? }   y = standing height; vx,vy = per-tick platform velocity
 //             (0 for solids); ledgeL/ledgeR only on solids.  A fresh plain object every call (safe to store in f.surf).
@@ -126,6 +127,7 @@ export const LEDGE = {
 };
 export const SHIELD = { max: 60, decay: 0.28, regen: 0.07, powerWindow: 3, minFrac: 0.22 };
 
+import { sin as dsin, cos as dcos, hypot as dhypot } from "./dmath.js";   // deterministic math (identical in every JS engine: needed for online lockstep)
 const TAU = Math.PI * 2;
 const EPS = 1e-6;            // geometric comparison epsilon (also the depenetration slack: keep them equal)
 const TOP_EPS = GROUND_EPS;  // feet may be this far below a top and still count as standing on / landing on it
@@ -158,20 +160,20 @@ export function launchAngle({ angle = 361, kb = 0, grounded = false } = {}) {
 export function launchVector({ speed = 0, angleDeg = 0, attackerFace = 1 } = {}) {
   const a = (angleDeg * Math.PI) / 180;
   const face = attackerFace < 0 ? -1 : 1;
-  return { vx: Math.cos(a) * speed * face, vy: Math.sin(a) * speed };
+  return { vx: dcos(a) * speed * face, vy: dsin(a) * speed };
 }
 export function applyDI(v, stickX, stickY) {
-  const sl = Math.hypot(stickX, stickY);
-  const sp = Math.hypot(v.vx, v.vy);
+  const sl = dhypot(stickX, stickY);
+  const sp = dhypot(v.vx, v.vy);
   if (sl < 0.2 || sp < 1e-9) return { vx: v.vx, vy: v.vy };
   const dx = v.vx / sp, dy = v.vy / sp;
   const perp = clamp(dx * stickY - dy * stickX, -1, 1);          // + = stick is counter-clockwise of the launch direction
   const a = ((DI_MAX_DEG * Math.PI) / 180) * perp;
-  const c = Math.cos(a), s = Math.sin(a);
+  const c = dcos(a), s = dsin(a);
   return { vx: v.vx * c - v.vy * s, vy: v.vx * s + v.vy * c };
 }
 export function sdiOffset(stickX, stickY, flicked) {
-  const sl = Math.hypot(stickX, stickY);
+  const sl = dhypot(stickX, stickY);
   if (!flicked || sl < 0.2) return { dx: 0, dy: 0 };
   return { dx: (stickX / sl) * SDI_DIST, dy: (stickY / sl) * SDI_DIST };
 }
@@ -215,8 +217,8 @@ export function platRect(p, t = 0) {
   const m = p.move;
   if (!m) return { x0: p.x0, x1: p.x1, y: p.y, vx: 0, vy: 0 };
   const a = TAU * (t / m.period + (m.phase || 0));
-  const off = m.amp * Math.sin(a);
-  const d = m.amp * (TAU / m.period) * Math.cos(a);
+  const off = m.amp * dsin(a);
+  const d = m.amp * (TAU / m.period) * dcos(a);
   return m.ax === 'x'
     ? { x0: p.x0 + off, x1: p.x1 + off, y: p.y, vx: d, vy: 0 }
     : { x0: p.x0, x1: p.x1, y: p.y + off, vx: 0, vy: d };
@@ -513,7 +515,7 @@ export function findLedge(stage, t, f, opts) {
     if (out < 0 || out > LEDGE.reachOut) continue;
     const dy = hy - l.y;
     if (dy < -LEDGE.reachBelow || dy > LEDGE.reachAbove) continue;
-    const d = Math.hypot(out, dy);
+    const d = dhypot(out, dy);
     if (d < bd) { bd = d; best = l; }
   }
   return best;

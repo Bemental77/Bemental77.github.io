@@ -15,6 +15,7 @@
 import * as P from './physics.js';
 import { loadMoveData, buildMoveset, moveDataSync } from './moves.js';
 import { getStage, platRect } from './stagedata.js';
+import { cos as dcos, hypot as dhypot, pow as dpow } from './dmath.js';   // deterministic math: identical results in every JS engine (online lockstep)
 import { loadKid, loadImage, loadJSON, loadColors, colorsFor, getColored, frameFor, frameBox } from './sprites.js';
 
 export const PLAYER_COLORS = ['#ff5a5a', '#5aa0ff', '#ffd84a', '#5adf7a'];
@@ -43,8 +44,12 @@ const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const sgn = (v) => (v > 0 ? 1 : v < 0 ? -1 : 0);
 const approach = (v, target, step) => (v < target ? Math.min(target, v + step) : Math.max(target, v - step));
 const num = (v, d) => (typeof v === 'number' && isFinite(v) ? v : d);
+// the generator's whole state is ONE int32 (fn.state()), so Battle.hash() can include it and a desync is caught the moment the sequences diverge
 function mulberry32(a) {
-  return function () { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  let st = a | 0;
+  const fn = function () { st = (st + 0x6D2B79F5) | 0; let t = Math.imul(st ^ (st >>> 15), 1 | st); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  fn.state = () => st;
+  return fn;
 }
 
 const ATTR_DEFAULT = {
@@ -63,8 +68,8 @@ function readInput(raw) {
   const i = raw || NEUTRAL;
   let x = +i.x || 0, y = +i.y || 0;
   if (!x && !y && (i.left || i.right || i.up || i.down)) { x = (i.right ? 1 : 0) - (i.left ? 1 : 0); y = (i.down ? 1 : 0) - (i.up ? 1 : 0); }
-  const m = Math.hypot(x, y); if (m > 1) { x /= m; y /= m; }
-  let cx = +i.cx || 0, cy = +i.cy || 0; const cm = Math.hypot(cx, cy); if (cm > 1) { cx /= cm; cy /= cm; }
+  const m = dhypot(x, y); if (m > 1) { x /= m; y /= m; }
+  let cx = +i.cx || 0, cy = +i.cy || 0; const cm = dhypot(cx, cy); if (cm > 1) { cx /= cm; cy /= cm; }
   return { x, y: -y, cx, cy: -cy, atk: !!i.atk, spc: !!i.spc, jump: !!i.jump, shield: !!i.shield, grab: !!i.grab, taunt: !!i.taunt, start: !!i.start };
 }
 const BLANK_IN = readInput(null);
@@ -79,9 +84,21 @@ function ensureAI() {
   return aiPromise;
 }
 
+// p.tapJump (per player) wins when set: online play needs both machines to agree on every fighter's tap-jump flag, whatever controller each one uses
 function tapJumpDefault(config, controller) {
   if (config && config.tapJump != null) return !!config.tapJump;
   return typeof controller === 'string' && (controller.indexOf('pad') === 0 || controller.indexOf('touch') === 0);
+}
+
+// FNV-1a over 32-bit words (floats by their exact bits). One instance per Battle; reset() before each use.
+class StateHasher {
+  constructor() { this.h = 0x811c9dc5; this._dv = new DataView(new ArrayBuffer(8)); }
+  reset() { this.h = 0x811c9dc5; }
+  u(w) { let h = this.h; h = Math.imul((h ^ (w & 0xff)) >>> 0, 16777619); h = Math.imul((h ^ ((w >>> 8) & 0xff)) >>> 0, 16777619); h = Math.imul((h ^ ((w >>> 16) & 0xff)) >>> 0, 16777619); this.h = Math.imul((h ^ ((w >>> 24) & 0xff)) >>> 0, 16777619); }
+  i(v) { this.u(v | 0); }
+  b(v) { this.u(v ? 1 : 0); }
+  n(v) { if (typeof v !== 'number') v = v == null ? 0 : +v; if (v !== v) { this.u(0x7ff80000); this.u(0); return; } this._dv.setFloat64(0, v); this.u(this._dv.getUint32(0)); this.u(this._dv.getUint32(4)); }
+  s(str) { const t = String(str); this.u(t.length); for (let k = 0; k < t.length; k++) this.u(t.charCodeAt(k)); }
 }
 
 export class Battle {
@@ -116,6 +133,49 @@ export class Battle {
     else this.ready = this._load();
   }
   rng() { return this._rng(); }
+
+  // ---------- state hash (online lockstep: both machines compare this every 30 ticks) ----------
+  // FNV-1a (32 bit) over everything the simulation reads on the next tick. Floats are hashed by their exact IEEE-754 bits, so a 1-bit
+  // difference between two machines is caught. Cosmetic state (render, fx, sfx, events, camera) is NOT part of it.
+  hash() { return this._hash(null); }
+  /** like hash() but fills `parts` with the running hash after each section ('g','rng','p0','p1',..,'proj'): the first one that differs between two machines names the part that diverged */
+  hashParts() { const o = {}; this._hash(o); return o; }
+  _hash(parts) {
+    const hh = this._hh || (this._hh = new StateHasher());
+    hh.reset();
+    hh.i(this.t); hh.i(this.countT); hh.i(this.goT); hh.i(this.finishT); hh.b(this.finishing); hh.s(this.state); hh.i(this.timeLeft == null ? -1 : this.timeLeft);
+    hh.i(this.elimCount); hh.i(this.stocks); hh.i(this.seed); hh.i(this.fighters.length);
+    if (parts) parts.g = hh.h >>> 0;
+    hh.i(this._rng.state());
+    if (parts) parts.rng = hh.h >>> 0;
+    for (const f of this.fighters) {
+      hh.i(f.idx); hh.i(f.slot); hh.s(f.kidId); hh.s(f.state); hh.s(f.moveSlot || ''); hh.s(f.techKind || ''); hh.s(f.getupKind || ''); hh.s(f.ledge ? f.ledge.id : '');
+      hh.s(f.surf ? f.surf.kind + ':' + f.surf.id : '');
+      hh.n(f.x); hh.n(f.y); hh.n(f.vx); hh.n(f.vy); hh.n(f.mvx); hh.n(f.mvy); hh.n(f.kx); hh.n(f.ky);
+      hh.n(f.pct); hh.n(f.shieldHP); hh.n(f.height); hh.n(f.halfW); hh.n(f.launchKB); hh.n(f.damageDealt); hh.n(f.charge); hh.n(f.holdT);
+      hh.n(f.dodgeDx); hh.n(f.dodgeDy); hh.n(f.dodgeSp); hh.n(f.cdx); hh.n(f.cdy); hh.n(f.cmPrev); hh.n(f.skidDecel);
+      hh.i(f.face); hh.i(f.stateT); hh.i(f.moveT); hh.i(f.stocks); hh.i(f.kos); hh.i(f.falls); hh.i(f.selfDestructs); hh.i(f.elimOrder);
+      hh.i(f.hitlag); hh.i(f.stun); hh.i(f.invuln); hh.i(f.jumpsLeft); hh.i(f.respawnT); hh.i(f.respawnWait); hh.i(f.shieldT); hh.i(f.shieldStun); hh.i(f.shieldLock);
+      hh.i(f.techBuf); hh.i(f.techLock); hh.i(f.ledgeCount); hh.i(f.ledgeT); hh.i(f.ledgeLockT); hh.i(f.dropT); hh.i(f.downHeld); hh.i(f.fxT); hh.i(f.fyT);
+      hh.i(f.fxDir); hh.i(f.fyDir); hh.i(f.fxCond); hh.i(f.fyCond); hh.i(f.cBuf); hh.i(f.turnT); hh.i(f.noLedgeT); hh.i(f.landT); hh.i(f.dizzyT); hh.i(f.mashN);
+      hh.i(f.pummelCool); hh.i(f.flashT); hh.i(f.comboHits); hh.i(f.lastHitT); hh.i(f.tauntIdx); hh.i(f.voiceCool); hh.i(f.age); hh.i(f.skidDir); hh.i(f.dashDir);
+      hh.i(f.rollDir); hh.i(f.helplessLag); hh.i(f.recoverEnd); hh.i(f.techDir); hh.i(f.getupDir); hh.i(f.throwDir);
+      hh.b(f.grounded); hh.b(f.onPlat); hh.b(f.fastFall); hh.b(f.helpless); hh.b(f.upUsed); hh.b(f.jumpedAir); hh.b(f.dead); hh.b(f.out); hh.b(f.chargeHeld);
+      hh.b(f.chargeDone); hh.b(f.airDodgeUsed); hh.b(f.bounced); hh.b(f.squatRel); hh.b(f.intangible); hh.b(f.invincible); hh.b(f.tapJump); hh.b(f.cSmash);
+      const b = f.buf; hh.i(b.atk); hh.i(b.spc); hh.i(b.jump); hh.i(b.grab); hh.i(b.shield); hh.i(b.taunt);
+      hh.s(f.atkSmash || '');
+      const inp = f.inp; hh.n(inp.x); hh.n(inp.y); hh.n(inp.cx); hh.n(inp.cy); hh.b(inp.atk); hh.b(inp.spc); hh.b(inp.jump); hh.b(inp.shield); hh.b(inp.grab); hh.b(inp.taunt);
+      hh.n(f.xHist[0]); hh.n(f.xHist[1]); hh.n(f.xHist[2]); hh.n(f.yHist[0]); hh.n(f.yHist[1]); hh.n(f.yHist[2]);
+      hh.i(f.held ? f.held.idx : -1); hh.i(f.heldBy ? f.heldBy.idx : -1); hh.i(f.lastHitBy ? f.lastHitBy.idx : -1);
+      if (f.pend) { hh.b(true); hh.n(f.pend.vx); hh.n(f.pend.vy); hh.n(f.pend.kb); hh.b(f.pend.air); } else hh.b(false);
+      if (f.climb) { hh.b(true); hh.s(f.climb.kind); hh.i(f.climb.t); hh.i(f.climb.N); } else hh.b(false);
+      if (parts) parts['p' + f.idx] = hh.h >>> 0;
+    }
+    hh.i(this.projectiles.length);
+    for (const p of this.projectiles) { hh.i(p.owner ? p.owner.idx : -1); hh.s(p.slot || ''); hh.n(p.x); hh.n(p.y); hh.n(p.vx); hh.n(p.vy); hh.n(p.r); hh.i(p.life); hh.i(p.bounces); hh.i(p.face); hh.b(p.reflected); hh.b(p.dead); }
+    if (parts) parts.proj = hh.h >>> 0;
+    return hh.h >>> 0;
+  }
 
   _resolveStage(s) {
     if (s && Array.isArray(s.solids) && s.solids.length) return s;
@@ -152,7 +212,7 @@ export class Battle {
       xHist: [0, 0, 0], yHist: [0, 0, 0], cmPrev: 0, fxT: 99, fxDir: 0, fyT: 99, fyDir: 0, sdiMark: -1,
       techBuf: 0, techLock: 0, techKind: null, techWall: 0, knockT: 0, getupKind: null, getupDir: 0, climb: null, ledgeCount: 0, ledgeLockId: null, ledgeLockT: 0,
       ledgeInv: 0, dropT: 0, downHeld: 0, holdT: 0, pummelCool: 0, mashN: 0, dizzyT: 0, tauntIdx: 0, respawnWait: 0, respawnPlat: null, elimOrder: 0, invuln: 0,
-      tapJump: ctl === 'cpu' ? false : tapJumpDefault(this.config, ctl), age: 0, lastLandT: -99, voiceCool: 0, sideUsed: false, throwDir: 0, spawn: null,
+      tapJump: ctl === 'cpu' ? false : (p.tapJump != null ? !!p.tapJump : tapJumpDefault(this.config, ctl)), age: 0, lastLandT: -99, voiceCool: 0, sideUsed: false, throwDir: 0, spawn: null,
       fxCond: 0, fyCond: 0, turnT: 0, noLedgeT: 0, skidFrom: null, squatRel: false, bounced: false, techDir: 0, recoverEnd: 0, chargeDone: false, hitBoxes: null, ledgeFrom: null, hang: null,
     };
     f.halfW = 0.36 * f.height;
@@ -190,7 +250,7 @@ export class Battle {
         f.canvas = getColored(f.kid, colorsFor(f.kidId, f.colorSet));
         let px = 48;
         try { const fr = frameFor(f.kid, 'idle', 'E', 0); px = frameBox(f.kid, fr.frameIdx).h || 48; } catch (e) { /* placeholder */ }
-        f.height = clamp(REF_H * Math.pow(px / 48, 0.6), 7.6, 11.5); f.halfW = 0.36 * f.height; f.scaleU = f.height / px;
+        f.height = clamp(REF_H * dpow(px / 48, 0.6), 7.6, 11.5); f.halfW = 0.36 * f.height; f.scaleU = f.height / px;
         const pp = info.icon || info.portrait;
         if (pp) loadImage(pp).then((im) => { if (im) this.portraits.set(f.kidId, im); });
       });
@@ -298,7 +358,7 @@ export class Battle {
     f.fxCond = cx; f.fyCond = cy;
     xh[2] = xh[1]; xh[1] = xh[0]; xh[0] = inp.x; yh[2] = yh[1]; yh[1] = yh[0]; yh[0] = inp.y;
     // C-stick: a flick is an attack input in that direction (smash on the ground, aerial in the air)
-    const cm = Math.hypot(inp.cx, inp.cy);
+    const cm = dhypot(inp.cx, inp.cy);
     if (cm >= 0.55 && f.cmPrev < 0.4) { f.cBuf = BUF; f.cdx = inp.cx; f.cdy = inp.cy; }
     else { if (f.cBuf > 0) { f.cBuf--; if (f.cBuf >= BUF - 2 && cm >= 0.55) { f.cdx = inp.cx; f.cdy = inp.cy; } } }
     f.cmPrev = cm;
@@ -325,7 +385,7 @@ export class Battle {
   }
   _sector(x, y, th = 0.45) {
     const ax = Math.abs(x), ay = Math.abs(y);
-    if (Math.hypot(x, y) < K.tiltThresh) return 'n';
+    if (dhypot(x, y) < K.tiltThresh) return 'n';
     if (ay > th && ay >= ax * 0.8) return y > 0 ? 'up' : 'down';
     if (ax > K.tiltThresh) return 'side';
     return 'n';
@@ -583,7 +643,7 @@ export class Battle {
   _moveAirStep(f) {
     const a = f.attrs;
     if (f.kx !== 0 || f.ky !== 0) {
-      const sp = Math.hypot(f.kx, f.ky), ns = Math.max(0, sp - P.KB_DECAY);
+      const sp = dhypot(f.kx, f.ky), ns = Math.max(0, sp - P.KB_DECAY);
       if (ns <= 0) { f.kx = 0; f.ky = 0; } else { const k = ns / sp; f.kx *= k; f.ky *= k; }
     }
     const pvx = f.mvx + f.kx, pvy = f.mvy + f.ky;
@@ -606,7 +666,7 @@ export class Battle {
   }
   _hitWall(f, pvx, pvy) {
     const inStun = (f.state === 'hitstun' || f.state === 'tumble') && f.stun > 0;
-    const sp = Math.hypot(pvx, pvy);
+    const sp = dhypot(pvx, pvy);
     if (inStun && sp > K.bounceSpeed) {
       if (f.techBuf > 0 && f.techLock <= 0) { this._startTech(f, 'wall', sgn(pvx)); return; }
       f.kx = -f.kx * K.bounceMul; f.mvx = -f.mvx * K.bounceMul;
@@ -617,7 +677,7 @@ export class Battle {
   }
   _hitCeil(f, pvx, pvy) {
     const inStun = (f.state === 'hitstun' || f.state === 'tumble') && f.stun > 0;
-    const sp = Math.hypot(pvx, pvy);
+    const sp = dhypot(pvx, pvy);
     if (inStun && sp > K.bounceSpeed) {
       if (f.techBuf > 0 && f.techLock <= 0) { this._startTech(f, 'ceil', 0); return; }
       f.ky = -f.ky * K.bounceMul; f.mvy = -f.mvy * K.bounceMul;
@@ -720,7 +780,7 @@ export class Battle {
   _startAerial(f, dx, dy) {
     const rx = dx * f.face, ax = Math.abs(rx), ay = Math.abs(dy);
     let slot = 'neutralAir';
-    if (Math.hypot(dx, dy) >= K.tiltThresh) {
+    if (dhypot(dx, dy) >= K.tiltThresh) {
       if (ay > 0.45 && ay >= ax * 0.8) slot = dy > 0 ? 'upAir' : 'downAir';
       else if (rx > K.tiltThresh) slot = 'forwardAir';
       else if (rx < -K.tiltThresh) slot = 'backAir';
@@ -730,7 +790,7 @@ export class Battle {
   _startAirDodge(f) {
     const a = f.attrs, inp = f.inp;
     f.airDodgeUsed = true; f.fastFall = false; f.kx = 0; f.ky = 0;
-    const mag = Math.hypot(inp.x, inp.y);
+    const mag = dhypot(inp.x, inp.y);
     if (mag > 0.3) { f.dodgeDx = inp.x / mag; f.dodgeDy = inp.y / mag; f.dodgeSp = a.airDodgeSpeed; } else { f.dodgeDx = 0; f.dodgeDy = 0; f.dodgeSp = 0; }
     f.mvx = f.dodgeDx * f.dodgeSp; f.mvy = f.dodgeDy * f.dodgeSp;
     this._set(f, 'airdodge');
@@ -799,7 +859,7 @@ export class Battle {
     if (m.kind === 'throw') { if (f.held) this._releaseHold(f, false, true); }
     this._endMove(f);
   }
-  _chargeHold(f) { return f.cSmash ? Math.hypot(f.inp.cx, f.inp.cy) > 0.45 : f.inp.atk; }
+  _chargeHold(f) { return f.cSmash ? dhypot(f.inp.cx, f.inp.cy) > 0.45 : f.inp.atk; }
 
   _hMove(f) {
     const m = f.move, inp = f.inp, a = f.attrs;
@@ -1153,8 +1213,8 @@ export class Battle {
     const ang = P.launchAngle({ angle: box && typeof box.angle === 'number' ? box.angle : num(m.angle, 361), kb, grounded: vic.grounded });
     const rad = ang * Math.PI / 180;
     let af = o.face != null ? o.face : att.face;
-    if (m.away && !o.throw) { const side = sgn(vic.x - (o.ox != null ? o.ox : att.x)) || att.face; af = (Math.cos(rad) >= 0 ? 1 : -1) * side; }
-    else if (!o.throw && Math.cos(rad) > 0.05) { const ref = o.ox != null ? o.ox : att.x; const side = sgn(vic.x - ref); if (side !== 0 && side !== af) af = -af; }
+    if (m.away && !o.throw) { const side = sgn(vic.x - (o.ox != null ? o.ox : att.x)) || att.face; af = (dcos(rad) >= 0 ? 1 : -1) * side; }
+    else if (!o.throw && dcos(rad) > 0.05) { const ref = o.ox != null ? o.ox : att.x; const side = sgn(vic.x - ref); if (side !== 0 && side !== af) af = -af; }
     const vec = P.launchVector({ speed: P.launchSpeed(kb), angleDeg: ang, attackerFace: af, reverse: false });
     let air = !vic.grounded || (vec.vy > 0.01 && kb >= K.groundLaunchKB);
     if (cc && kb < 100) air = false;
@@ -1175,7 +1235,7 @@ export class Battle {
     if (Math.abs(toA) > 0.01) vic.face = sgn(toA);
     this._setHit(vic, air && kb >= K.flinchTumbleKB ? 'tumble' : 'hitstun');
     if (vic.hitlag <= 0) this._launch(vic);
-    const sp = Math.hypot(vec.vx, vec.vy) || 1;
+    const sp = dhypot(vec.vx, vec.vy) || 1;
     const heavy = kb >= 70;
     this.emit('hit', { x: o.cx, y: o.cy, att: att.slot, vic: vic.slot, attIdx: att.idx, vicIdx: vic.idx, dmg, kb, angle: ang, dirX: vec.vx / sp, dirY: vec.vy / sp, heavy, slot: m.slot, projectile: !!o.proj, cc });
     sfxCall(heavy ? 'hitHeavy' : 'hitLight');

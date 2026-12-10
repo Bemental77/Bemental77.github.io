@@ -25,13 +25,15 @@
 //
 // Angles are relative to the attacker's facing AT MOVE START. backAir / backThrow are already mirrored (> 90) so they point behind.
 
+import { pow as dpow } from './dmath.js';   // deterministic pow (identical in every JS engine: online lockstep)
+
 export const SLOTS = ['jab', 'jab2', 'dashAttack', 'forwardTilt', 'upTilt', 'downTilt', 'forwardSmash', 'upSmash', 'downSmash',
   'neutralAir', 'forwardAir', 'backAir', 'upAir', 'downAir', 'neutralSpecial', 'sideSpecial', 'upSpecial', 'downSpecial',
   'grab', 'dashGrab', 'pummel', 'forwardThrow', 'backThrow', 'upThrow', 'downThrow', 'getupAttack', 'ledgeAttack', 'taunt1', 'taunt2', 'taunt3'];
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const isNum = (x) => typeof x === 'number' && isFinite(x);
-const rn = (x, p = 2) => { const m = Math.pow(10, p); return Math.round(x * m) / m; };
+const rn = (x, p = 2) => { const m = dpow(10, p); return Math.round(x * m) / m; };
 
 // ======================================================================================
 // 1. Parsing (tolerant of the free-text fields in design/movesets/*.json)
@@ -520,8 +522,8 @@ export function buildAttrs(a, stats) {
   const runN = blend(has('run') ? A.run / 1.75 : null, clamp(st.run, 0.7, 1.4));
   const walkN = blend(has('walk') ? A.walk / 1.1 : null, clamp(st.run, 0.7, 1.4));
   const airN = blend(has('air') ? A.air : null, clamp(st.air, 0.7, 1.3));
-  const gravN = blend(has('grav') ? A.grav / 0.095 : null, Math.pow(fall, 0.9) * (1 + 0.3 * (sw - 1)));
-  const termN = blend(has('term') ? A.term / 1.7 : null, Math.pow(fall, 0.6) * (1 + 0.25 * (sw - 1)));
+  const gravN = blend(has('grav') ? A.grav / 0.095 : null, dpow(fall, 0.9) * (1 + 0.3 * (sw - 1)));
+  const termN = blend(has('term') ? A.term / 1.7 : null, dpow(fall, 0.6) * (1 + 0.25 * (sw - 1)));
   const hopN = blend(has('hop') ? A.hop / 33 : null, clamp(st.jump, 0.8, 1.25));
 
   const gravity = clamp(0.095 * gravN, 0.07, 0.15);
@@ -534,7 +536,7 @@ export function buildAttrs(a, stats) {
   const shortRatio = has('sh') && has('hop') ? clamp((A.sh / A.hop) / 0.45, 0.85, 1.15) : 1;
   const shortApex = clamp(apex * 0.5463 * shortRatio, 12.5, 17.5);
   const djApex = has('ajh') ? clamp(A.ajh * 0.84, 22.5, 32) : clamp(apex * 0.915, 22.5, 32);
-  const weight = has('w') ? 0.75 * A.w + 0.25 * 100 * Math.pow(sw, 1.4) : 100 * Math.pow(sw, 1.4);
+  const weight = has('w') ? 0.75 * A.w + 0.25 * 100 * dpow(sw, 1.4) : 100 * dpow(sw, 1.4);
   const size = has('size') ? A.size : 1;
   const height = 9.2 * (0.96 + 0.04 * size);
   const jumpsquat = has('js') ? A.js : Math.round(4 - (st.speed - 1) * 8);
@@ -542,12 +544,12 @@ export function buildAttrs(a, stats) {
   return {
     weight: rn(clamp(weight, 60, 130)),
     gravity: rn(gravity, 4), terminal: rn(terminal), fastFall: rn(fastFall),
-    walkMax: rn(clamp(0.8 * walkN, 0.5, 1.2)), walkAccel: rn(0.1 * clamp(Math.pow(walkN, 0.5), 0.8, 1.25), 3),
-    dashInit: rn(clamp(runMax * dashRatio, 1.2, 2.4)), runMax: rn(runMax), runAccel: rn(0.1 * clamp(Math.pow(runN, 0.7), 0.8, 1.3), 3),
+    walkMax: rn(clamp(0.8 * walkN, 0.5, 1.2)), walkAccel: rn(0.1 * clamp(dpow(walkN, 0.5), 0.8, 1.25), 3),
+    dashInit: rn(clamp(runMax * dashRatio, 1.2, 2.4)), runMax: rn(runMax), runAccel: rn(0.1 * clamp(dpow(runN, 0.7), 0.8, 1.3), 3),
     traction: rn(has('fric') ? clamp(A.fric, 0.035, 0.095) : clamp(0.06 * (1 + 0.5 * (sw - 1)), 0.04, 0.08), 3),
     skidFrames: 12,
     airMax: rn(clamp(0.86 * airN, 0.62, 1.15)),
-    airAccel: rn(has('aa') ? clamp(A.aa, 0.035, 0.1) : clamp(0.06 * Math.pow(airN, 1.3), 0.04, 0.085), 3),
+    airAccel: rn(has('aa') ? clamp(A.aa, 0.035, 0.1) : clamp(0.06 * dpow(airN, 1.3), 0.04, 0.085), 3),
     airFriction: has('af') ? clamp(A.af, 0.01, 0.04) : 0.02,
     jumpsquat: clamp(Math.round(jumpsquat), 3, 6),
     fullHopV: rn(clamp(Math.sqrt(2 * gravity * apex), 2.0, 2.8), 3),
@@ -556,7 +558,7 @@ export function buildAttrs(a, stats) {
     airJumps: has('aj') ? clamp(Math.round(A.aj), 1, 2) : 1,
     jumpMomentum: 0.8, crouchFrames: 6,
     landing: clamp(Math.round(4 - (st.speed - 1) * 6), 3, 5),
-    rollSpeed: rn(clamp(Math.pow(runN, 0.5), 0.9, 1.15)), rollFrames: 30, spotFrames: 21,
+    rollSpeed: rn(clamp(dpow(runN, 0.5), 0.9, 1.15)), rollFrames: 30, spotFrames: 21,
     airDodgeFrames: 49, airDodgeSpeed: 3.1, shieldMax: 60,
     height: rn(height), halfW: rn(0.36 * height), size,
     // the sim multiplies damage by powerMul: moveset kids already carry their strength in the move data, so theirs is halved
@@ -575,7 +577,7 @@ export function buildMoveset(kidInfo, data) {
   const attrs = buildAttrs(nm ? nm.a : null, stats);
   const sp = clamp(stats.speed, 0.8, 1.3), pwr = clamp(stats.power, 0.8, 1.3);
   const hopN = clamp((attrs.fullHopV * attrs.fullHopV) / (2 * attrs.gravity) / 27.84, 0.85, 1.2);
-  const ctx = { fs: 1 / Math.pow(sp, 0.9), pw: pwr, runMax: attrs.runMax, hopN };
+  const ctx = { fs: 1 / dpow(sp, 0.9), pw: pwr, runMax: attrs.runMax, hopN };
   const E = nm ? nm.m : {};
   const moves = {};
   for (const slot of SLOTS) {

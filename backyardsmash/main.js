@@ -1,7 +1,7 @@
 // main.js — boot: load assets/modules, register shell screens, show the title.
 import { app } from './app.js';
 
-const SCREENS = ['title', 'main', 'select', 'stages', 'battle', 'pause', 'results', 'options', 'controls', 'credits', 'story'];
+const SCREENS = ['title', 'main', 'select', 'stages', 'battle', 'pause', 'results', 'options', 'controls', 'credits', 'story', 'football', 'lobby', 'onlinesmash'];
 
 (async () => {
   try {

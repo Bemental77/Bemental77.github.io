@@ -22,7 +22,7 @@ export function h(tag, attrs, ...kids) {
 }
 
 export function ensureCss() {
-  if (document.querySelector('link[href$="profiles.css"]')) return;
+  if (document.querySelector('link[href*="profiles.css"]')) return;
   document.head.append(h('link', { rel: 'stylesheet', href: new URL('../profiles.css', import.meta.url).href }));
 }
 
