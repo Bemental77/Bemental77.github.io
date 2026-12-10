@@ -4,7 +4,7 @@ import { Nav } from './menus/nav.js';
 const BASE = new URL('.', import.meta.url).href;
 const SETTINGS_KEY = 'bys.settings.v1';
 // tapJump: gamepads only - flicking the stick up jumps (config.tapJump -> engine). Keyboards always use the jump key.
-const DEFAULT_SETTINGS = { musicVol: 0.6, sfxVol: 0.8, voiceVol: 0.8, stocks: 3, time: null, cpuLevel: 5, tapJump: true, touchUI: 'auto', touchSize: 1 };
+const DEFAULT_SETTINGS = { musicVol: 0.6, sfxVol: 0.8, voiceVol: 0.8, stocks: 3, time: null, cpuLevel: 5, tapJump: true, touchUI: 'auto', touchSize: 1, muted: false };
 const ASSET_FILES = ['kids', 'colors', 'stages', 'ui', 'audio'];
 
 // ---------------------------------------------------------------- tiny DOM helper
@@ -258,12 +258,14 @@ const app = {
     delete app.settings.items;  // items are not built: drop the old saved flag
     app.settings.tapJump = app.settings.tapJump !== false;
     if (!['auto', 'on', 'off'].includes(app.settings.touchUI)) app.settings.touchUI = 'auto';
+    app.settings.muted = app.settings.muted === true;
     if (!(app.settings.touchSize >= 0.7 && app.settings.touchSize <= 1.6)) app.settings.touchSize = 1;
     return app.settings;
   },
   saveSettings() { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(app.settings)); } catch (e) { /* ignore */ } app.applyVolumes(); },
   applyVolumes() {
     const s = app.settings; if (!s) return;
+    try { app.audio.setVolume('master', s.muted ? 0 : 1); } catch (e) { /* ignore */ }
     try { app.audio.setVolume('music', s.musicVol); app.audio.setVolume('sfx', s.sfxVol); app.audio.setVolume('voice', s.voiceVol); } catch (e) { /* ignore */ }
   },
   sfx(key, opts) { try { app.audio.playSfx(key, opts); } catch (e) { /* ignore */ } },

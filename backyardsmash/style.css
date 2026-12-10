@@ -385,3 +385,11 @@ body[data-touch="1"] .nav-focus { box-shadow: none; transform: none; }
   /* START / BACK stay reachable while the fighter list scrolls */
   .screen-select .sel-foot { position: sticky; bottom: calc(-1 * max(64px, calc(env(safe-area-inset-bottom) + 56px))); z-index: 5; margin: 0 -4px; padding: 8px 56px 8px 4px; background: linear-gradient(#0d1a1100, #0d1a11f2 28%); }
 }
+
+/* MUTE button: on every screen. Bottom-right (left of the fullscreen button when that is shown); in a battle it moves to the top, left of the pause button. */
+.mute-btn { position: fixed; bottom: max(8px, env(safe-area-inset-bottom)); right: max(8px, env(safe-area-inset-right)); z-index: 61; width: 44px; height: 44px; padding: 0; display: grid; place-items: center;
+  border-radius: 10px; background: #000b; border: 2px solid #ffffff66; color: #fff; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.mute-btn[data-muted="1"] { color: #ff8a80; border-color: #ff8a80; }
+body[data-touch="1"] .mute-btn { right: calc(max(8px, env(safe-area-inset-right)) + 52px); }
+body[data-screen="battle"] .mute-btn { bottom: auto; top: max(8px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); width: 40px; height: 40px; opacity: .8; }
+body[data-touch="1"][data-screen="battle"] .mute-btn { right: calc(max(10px, env(safe-area-inset-right)) + 62px); }

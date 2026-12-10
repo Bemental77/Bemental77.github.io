@@ -78,6 +78,38 @@ export function initMobile(app) {
   }
   doc.addEventListener('fullscreenchange', updateFsButton);
   doc.addEventListener('webkitfullscreenchange', updateFsButton);
+  // ------------------------------------------------------------ MUTE: a speaker button on every screen (like Pokemon Arena's audio bar), and the M key. Saved in settings.muted.
+  const SPK_ON = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.2 9.2a4 4 0 0 1 0 5.6"/><path d="M18.8 6.6a8 8 0 0 1 0 10.8"/></svg>';
+  const SPK_OFF = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9.5l5 5"/><path d="M22 9.5l-5 5"/></svg>';
+  const muteBtn = doc.createElement('button');
+  muteBtn.type = 'button'; muteBtn.className = 'mute-btn';
+  function paintMute() {
+    const m = !!(app.settings && app.settings.muted);
+    muteBtn.innerHTML = m ? SPK_OFF : SPK_ON;
+    muteBtn.dataset.muted = m ? '1' : '0';
+    muteBtn.setAttribute('aria-label', m ? 'Unmute sound' : 'Mute sound');
+    muteBtn.setAttribute('aria-pressed', m ? 'true' : 'false');
+    muteBtn.title = (m ? 'Unmute' : 'Mute') + ' (M)';
+  }
+  app.toggleMute = () => {
+    if (!app.settings) return false;
+    app.settings.muted = !app.settings.muted;
+    try { app.audio.unlock && app.audio.unlock(); } catch (e) { /* ignore */ }
+    app.saveSettings(); paintMute();
+    try { app.toast && app.toast(app.settings.muted ? 'Sound muted (M)' : 'Sound on (M)'); } catch (e) { /* ignore */ }
+    return app.settings.muted;
+  };
+  muteBtn.addEventListener('click', e => { e.stopPropagation(); app.toggleMute(); });
+  muteBtn.addEventListener('pointerdown', e => e.stopPropagation());
+  muteBtn.addEventListener('touchstart', e => e.stopPropagation(), { passive: true });
+  body.append(muteBtn);
+  doc.addEventListener('keydown', e => {
+    if (e.code !== 'KeyM' || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '')) return;
+    app.toggleMute();
+  });
+  paintMute();
+
   // a rotate hint for a phone held upright during a battle (CSS shows it only then)
   const rot = doc.createElement('div');
   rot.className = 'rotate-hint'; rot.innerHTML = '<span class="rh-ico">&#8635;</span> Turn your phone sideways';

@@ -1,7 +1,7 @@
 {
- "build": "c5fc52d0db",
+ "build": "38a2c1214e",
  "files": {
-  "app.js": "f1b465c836",
+  "app.js": "e23cf2c648",
   "engine/ai.js": "2fc674df83",
   "engine/audio.js": "910e4a3892",
   "engine/battle.js": "63a391f5e4",
@@ -30,9 +30,9 @@
   "menus/story.js": "e03f15377f",
   "menus/testlab.js": "df81a7ae98",
   "menus/title.js": "0b4bf014f2",
-  "mobile.js": "070dbc3b96",
+  "mobile.js": "39af11b453",
   "profiles.css": "ea176b6c42",
   "profiles.js": "fe1832f77d",
-  "style.css": "d2b42be38d"
+  "style.css": "fca6354264"
  }
 }
