@@ -13,7 +13,7 @@
 <title>Backyard Kids Smash</title>
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23173524'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%23ffd23f'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<style>html,body{background:#0d1a11;color:#f3fbe9;margin:0}</style>
 </head>
 <body data-screen="boot">
 <div id="app">
@@ -21,6 +21,24 @@
   <div id="toasts"></div>
 </div>
 <noscript>Backyard Kids Smash needs JavaScript.</noscript>
-<script type="module" src="main.js"></script>
+<script>
+// Loader: GitHub Pages serves every file with max-age=600, so a phone can hold an OLD app.js next to NEW menus/*.js and crash.
+// version.json (fetched fresh each load, written by tools/stamp-version.mjs) lists a content hash per file; an import map makes every module
+// load as <file>?v=<hash>, so all files always come from the same build. No import-map support -> plain load, as before.
+(async () => {
+  const base = new URL('.', location.href).href;
+  let v = null;
+  try { const r = await fetch(base + 'version.json?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) v = await r.json(); } catch (e) { /* offline or missing: plain load */ }
+  window.__bysVer = v;
+  const q = f => (v && v.files && v.files[f] ? '?v=' + v.files[f] : '');
+  if (v && v.files && window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('importmap')) {
+    const imports = {};
+    for (const f in v.files) if (f.endsWith('.js')) imports[base + f] = base + f + q(f);
+    const m = document.createElement('script'); m.type = 'importmap'; m.textContent = JSON.stringify({ imports }); document.head.append(m);
+  }
+  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = base + 'style.css' + q('style.css'); document.head.append(css);
+  const s = document.createElement('script'); s.type = 'module'; s.src = base + 'main.js' + q('main.js'); document.body.append(s);
+})();
+</script>
 </body>
 </html>

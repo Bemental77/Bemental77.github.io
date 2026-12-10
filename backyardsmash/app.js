@@ -387,7 +387,7 @@ const app = {
     app.indexAssets();
     await app.loadModules();
     // profiles.css belongs to the PROFILES/LAB agent; add it if it exists
-    try { const r = await fetch(new URL('profiles.css', BASE), { method: 'HEAD' }); if (r.ok) document.head.append(h('link', { rel: 'stylesheet', href: 'profiles.css' })); } catch (e) { /* ignore */ }
+    try { const r = await fetch(new URL('profiles.css', BASE), { method: 'HEAD' }); if (r.ok) { const pv = window.__bysVer && window.__bysVer.files && window.__bysVer.files['profiles.css']; document.head.append(h('link', { rel: 'stylesheet', href: 'profiles.css' + (pv ? '?v=' + pv : '') })); } } catch (e) { /* ignore */ }
     app.applyVolumes();
     try { (await import('./mobile.js')).initMobile(app); } catch (e) { console.error('[shell] mobile.js', e); }
     const unlock = () => { try { app.audio.unlock(); } catch (e) { /* ignore */ } if (app.current && app.current.id) app.emit('unlock'); };
