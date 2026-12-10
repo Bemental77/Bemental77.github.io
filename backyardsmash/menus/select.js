@@ -49,6 +49,23 @@ function setKid(s, kidId, keepSet) {
 }
 function randomKid() { const l = kids(); return l.length ? l[Math.floor(Math.random() * l.length)].id : null; }
 
+/** the first controller id nobody has taken yet: the touch screen first on a touch device, then the two keyboards */
+function freeCtrl() {
+  const order = [app.defaultCtrl(), ...(app.touchMode() ? ['touch0'] : []), 'kb0', 'kb1'];
+  return order.find(c => !lobby().slots.some(x => x.ctrl === c));
+}
+const joinLabel = () => { const c = freeCtrl(); return c === 'touch0' ? 'Join (touch)' : c && c.startsWith('pad') ? 'Join (gamepad)' : 'Join (keyboard)'; };
+/** You must be in your own match: if nobody has joined yet, put the player in (touch / gamepad / Keyboard 1) before a CPU is added. */
+function ensureHuman(avoidIdx) {
+  const L = lobby();
+  if (L.slots.some(s => s.kind === 'human')) return true;
+  const ctrl = freeCtrl(), slot = L.slots.find(s => s.kind === 'none' && s.i !== avoidIdx);
+  if (!ctrl || !slot) return false;
+  const j = joinHuman(ctrl, slot.i);
+  if (j) { st.mouse = j.i; app.toast('You are P' + (j.i + 1) + ' on ' + app.ctrlName(ctrl) + ': pick your fighter, then READY', 3200); }
+  return !!j;
+}
+
 function joinHuman(ctrl, idx) {
   const L = lobby();
   const s = idx != null ? L.slots[idx] : L.slots.find(x => x.kind === 'none');
@@ -165,6 +182,9 @@ function act(s, a, ctrl) {
 }
 
 function tryStart() {
+  const hum = lobby().slots.filter(s => s.kind === 'human');
+  if (!hum.length) { app.toast('You are not in this match yet: tap Join (or press a button on your controller) first'); app.sfx('uiBack'); return false; }
+  if (!hum.some(s => s.phase === 'ready')) { app.toast('You are in as P' + (hum[0].i + 1) + ': pick your fighter, then READY'); app.sfx('uiBack'); return false; }
   const r = readySlots();
   if (r.length < 2) { app.toast('Need at least 2 ready players (' + r.length + ' ready)'); app.sfx('uiBack'); return false; }
   if (!app.kidList().length) { app.toast('asset missing: kids.json'); return false; }
@@ -205,11 +225,11 @@ function renderSlot(i) {
   let body;
   if (s.kind === 'none') {
     body = h('div', { class: 'slot-empty' },
-      h('div', { class: 'join', text: 'Press any button to join' }),
-      h('div', { class: 'hint', text: 'gamepad / WASD+J / arrows+,' }),
+      h('div', { class: 'join', text: app.touchMode() ? 'Tap Join to play' : 'Press any button to join' }),
+      h('div', { class: 'hint', text: app.touchMode() ? 'or press a button on a gamepad' : 'gamepad / WASD+J / arrows+,' }),
       h('div', { class: 'row' },
-        h('div', { class: 'btn small', text: 'Join (keyboard)', onclick: e => { e.stopPropagation(); const free = ['kb0', 'kb1'].find(c => !lobby().slots.some(x => x.ctrl === c)); if (free) { const j = joinHuman(free, i); if (j) st.mouse = i; } else app.toast('Both keyboards are in use'); st.dirty = true; } }),
-        h('div', { class: 'btn small', text: '+ CPU', onclick: e => { e.stopPropagation(); addCpu(i); st.dirty = true; } })));
+        h('div', { class: 'btn small', text: joinLabel(), onclick: e => { e.stopPropagation(); const free = freeCtrl(); if (free) { const j = joinHuman(free, i); if (j) st.mouse = i; } else app.toast(app.touchMode() ? 'The touch screen and both keyboards are in use' : 'Both keyboards are in use'); st.dirty = true; } }),
+        h('div', { class: 'btn small', text: '+ CPU', onclick: e => { e.stopPropagation(); ensureHuman(i); addCpu(i); st.dirty = true; } })));
   } else {
     const kid = app.kid(s.kidId), p = s.kind === 'human' ? profileById(s.profileId) : null;
     const rows = s.phase === 'setup' ? rowsFor(s) : null;
@@ -222,7 +242,8 @@ function renderSlot(i) {
       rowEl('Costume', `${(s.colorSet || 0) + 1} / ${setCount(s.kidId)}`, rows && rows[s.row] === 'costume', d => { changeRow(s, 'costume', d); st.dirty = true; }),
       rowEl('Team', s.team == null ? 'Off' : TEAMS[s.team].name, rows && rows[s.row] === 'team', d => { changeRow(s, 'team', d); st.dirty = true; }),
       s.kind === 'cpu' ? rowEl('Level', String(s.level), rows && rows[s.row] === 'level', d => { changeRow(s, 'level', d); st.dirty = true; }) : null,
-      h('div', { class: 'slot-state' + (s.phase === 'ready' ? ' ready' : ''), text: s.phase === 'ready' ? 'READY' : s.phase === 'profile' ? 'choose profile' : s.phase === 'kid' ? (st.adoptedBy(s) ? 'editing CPU: pick fighter' : 'pick a fighter') : 'costume / team: press OK when done' }),
+      h('div', { class: 'slot-state' + (s.phase === 'ready' ? ' ready' : '') + (s.kind === 'human' ? ' tappable' : ''), text: s.phase === 'ready' ? 'READY' : s.phase === 'profile' ? (app.touchMode() ? 'tap to choose' : 'choose profile') : s.phase === 'kid' ? (st.adoptedBy(s) ? 'editing CPU: pick fighter' : 'pick a fighter') : (app.touchMode() ? 'TAP WHEN READY' : 'costume / team: press OK when done'),
+        onclick: e => { if (s.kind !== 'human') return; e.stopPropagation(); st.mouse = s.i; if (s.phase === 'setup') makeReady(s); else if (s.phase === 'ready') { s.phase = 'setup'; s.row = 0; app.sfx('uiBack'); } else if (s.phase === 'profile') { s.phase = 'kid'; s._kidSeeded = false; enterKidPhase(s); app.sfx('uiSelect'); } st.dirty = true; } }),
     );
     if (s.team != null) head.style.background = TEAMS[s.team].c;
     body = h('div', { class: 'slot-body' }, h('div', { class: 'slot-art' }, ref.canvas), info);
@@ -243,8 +264,9 @@ function renderGrid() {
 }
 function renderFoot() {
   const n = readySlots().length, a = activeSlots().length;
-  st.startBtn.textContent = n >= 2 ? `START (${n} ready)` : `NEED 2 READY (${n})`;
-  st.startBtn.classList.toggle('disabled', n < 2);
+  const hum = lobby().slots.filter(s => s.kind === 'human'), humReady = hum.some(s => s.phase === 'ready'), can = n >= 2 && humReady;
+  st.startBtn.textContent = can ? `START (${n} ready)` : !hum.length ? 'JOIN FIRST' : !humReady ? 'READY UP FIRST' : `NEED 2 READY (${n})`;
+  st.startBtn.classList.toggle('disabled', !can);
   st.status.textContent = `${a} player${a === 1 ? '' : 's'} in, ${n} ready. Not-ready players sit out.`;
 }
 function renderAll() { for (let i = 0; i < 4; i++) renderSlot(i); renderGrid(); renderFoot(); st.dirty = false; }
@@ -259,7 +281,7 @@ function buildGrid() {
   const grid = h('div', { class: 'kid-grid' });
   list.forEach((k, idx) => {
     const cell = h('div', { class: 'kcell', 'data-kid': k.id, title: app.kidName(k), onclick: () => clickCell(idx) },
-      app.imgEl(k.portrait, { alt: app.kidName(k), short: '?' }), h('div', { class: 'pins' }), h('div', { class: 'kn', text: k.label || app.kidName(k) }));
+      app.imgEl(k.portrait, { alt: app.kidName(k), short: '?' }), h('div', { class: 'pins' }), k.isNflPro ? h('div', { class: 'pro-tag', text: 'PRO' }) : null, h('div', { class: 'kn', text: k.label || app.kidName(k) }));
     grid.append(cell);
   });
   st.gridWrap.append(grid); st.grid = grid;
@@ -272,7 +294,7 @@ function mouseSlotIdx() {
 }
 function clickCell(idx) {
   let si = mouseSlotIdx();
-  if (si == null) { const free = ['kb0', 'kb1'].find(c => !lobby().slots.some(x => x.ctrl === c)); const j = free ? joinHuman(free) : null; if (!j) { app.toast('Join a slot first (press a button) or click + CPU'); return; } si = j.i; }
+  if (si == null) { const free = freeCtrl(); const j = free ? joinHuman(free) : null; if (!j) { app.toast(app.touchMode() ? 'Tap Join first, or tap + CPU' : 'Join a slot first (press a button) or click + CPU'); return; } si = j.i; }
   const s = lobby().slots[si]; st.mouse = si;
   if (s.phase === 'profile') { s.phase = 'kid'; s._kidSeeded = true; }
   setKid(s, kids()[idx].id);
@@ -376,14 +398,15 @@ app.registerScreen('select', {
     st.status = h('div', { class: 'hint grow' });
     const foot = h('div', { class: 'sel-foot' },
       h('div', { class: 'btn', text: 'Back', onclick: () => app.back() }),
-      h('div', { class: 'btn', text: '+ CPU', onclick: () => { addCpu(); st.dirty = true; } }),
-      h('div', { class: 'btn', text: 'Fill with CPUs', onclick: () => { let n = 0; while (lobby().slots.some(s => s.kind === 'none')) { addCpu(); n++; } if (!n) app.toast('All 4 slots are taken'); st.dirty = true; } }),
+      h('div', { class: 'btn', text: '+ CPU', onclick: () => { ensureHuman(); addCpu(); st.dirty = true; } }),
+      h('div', { class: 'btn', text: 'Fill with CPUs', onclick: () => { ensureHuman(); let n = 0; while (lobby().slots.some(s => s.kind === 'none')) { addCpu(); n++; } if (!n) app.toast('All 4 slots are taken'); st.dirty = true; } }),
       h('div', { class: 'btn', text: 'Clear CPUs', onclick: () => { lobby().slots.filter(s => s.kind === 'cpu').forEach(clearSlot); st.dirty = true; } }),
+      h('div', { class: 'btn', text: 'Pros', title: 'Jump to the pro players (Dan Marino, Barry Sanders, ...)', onclick: () => { const c = st.grid && st.grid.querySelector('.pro-tag'); if (c) c.parentElement.scrollIntoView({ block: 'center' }); } }),
       h('div', { class: 'btn', text: 'Random fighter', onclick: () => { const si = mouseSlotIdx(); if (si == null) { app.toast('Join a slot first'); return; } setKid(lobby().slots[si], randomKid()); st.dirty = true; } }),
       st.status, st.startBtn);
     el.append(
       h('div', { class: 'sel-top' }, h('h2', { text: 'Choose your fighters' }),
-        h('div', { class: 'hint', html: 'Join with any button. <kbd>A</kbd>/<kbd>J</kbd>/<kbd>,</kbd> OK &nbsp; <kbd>B</kbd>/<kbd>K</kbd>/<kbd>.</kbd> back &nbsp; <kbd>Y</kbd>/<kbd>I</kbd>/<kbd>\'</kbd> add CPU &nbsp; <kbd>RB</kbd>/<kbd>U</kbd>/<kbd>;</kbd> edit CPU (while ready) &nbsp; <kbd>Start</kbd>/<kbd>Enter</kbd>/<kbd>Backspace</kbd> go &nbsp; <kbd>Esc</kbd> menu' })),
+        h('div', { class: 'hint', html: app.touchMode() ? 'Tap <b>Join (touch)</b>, tap a fighter, then tap <b>TAP WHEN READY</b>. Tap <b>START</b> when 2 or more are ready. Gamepads join with any button.' : 'Join with any button. <kbd>A</kbd>/<kbd>J</kbd>/<kbd>,</kbd> OK &nbsp; <kbd>B</kbd>/<kbd>K</kbd>/<kbd>.</kbd> back &nbsp; <kbd>Y</kbd>/<kbd>I</kbd>/<kbd>\'</kbd> add CPU &nbsp; <kbd>RB</kbd>/<kbd>U</kbd>/<kbd>;</kbd> edit CPU (while ready) &nbsp; <kbd>Start</kbd>/<kbd>Enter</kbd>/<kbd>Backspace</kbd> go &nbsp; <kbd>Esc</kbd> menu' })),
       slotsEl, st.gridWrap, foot);
     st.cols = () => { const g = st.grid; if (!g) return 12; return Math.max(1, getComputedStyle(g).gridTemplateColumns.split(' ').length); };
     buildGrid();

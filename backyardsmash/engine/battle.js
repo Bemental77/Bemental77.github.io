@@ -81,7 +81,7 @@ function ensureAI() {
 
 function tapJumpDefault(config, controller) {
   if (config && config.tapJump != null) return !!config.tapJump;
-  return typeof controller === 'string' && controller.indexOf('pad') === 0;
+  return typeof controller === 'string' && (controller.indexOf('pad') === 0 || controller.indexOf('touch') === 0);
 }
 
 export class Battle {

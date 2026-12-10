@@ -18,6 +18,7 @@ export const C_STICK_THRESHOLD = 0.5;  // right stick (smash direction), same as
 export const MENU_THRESHOLD = 0.5;     // left stick as a menu direction
 export const PAD_IDS = ['pad0', 'pad1', 'pad2', 'pad3'];
 export const KB_IDS = ['kb0', 'kb1'];
+export const TOUCH_IDS = ['touch0'];   // the on-screen controller (engine/touch.js)
 export const BUTTONS = ['atk', 'spc', 'jump', 'shield', 'grab', 'taunt', 'start'];
 export const MENU_FIELDS = ['up', 'down', 'left', 'right', 'confirm', 'back'];
 export const FIELDS = ['x', 'y', 'cx', 'cy', ...BUTTONS, ...MENU_FIELDS];
@@ -63,6 +64,8 @@ const KEY_ANY = (() => {
   for (const id of KB_IDS) for (const n of BUTTONS) for (const c of KEYMAPS[id][n]) if (!m[c]) m[c] = { id, name: n };
   return m;
 })();
+
+import { TOUCH_LABELS } from './touch.js';
 
 const num = (v) => (typeof v === 'number' && isFinite(v) ? v : 0);
 const clamp1 = (v) => (v > 1 ? 1 : v < -1 ? -1 : v);
@@ -157,7 +160,9 @@ export class InputManager {
     this.keys = new Set();
     this._slots = [null, null, null, null];   // slot -> { index, id }
     this._pads = [null, null, null, null];    // slot -> latest gamepad object
-    this._tr = {}; for (const id of [...KB_IDS, ...PAD_IDS, 'menu']) this._tr[id] = new EdgeTracker();
+    this._tr = {}; for (const id of [...KB_IDS, ...PAD_IDS, ...TOUCH_IDS, 'menu']) this._tr[id] = new EdgeTracker();
+    this.touchPad = null;          // the mounted TouchPad (menus/battle.js), or null
+    this.touchAvailable = false;   // the app says a touch screen is in use: 'touch0' is listed as a controller
     this._rawPrev = [[], [], [], []];
     this._snap = null; this._snapT = -1e9; this._snapMenu = neutralState('menu', true);
     this._listeners = { connect: new Set(), disconnect: new Set(), button: new Set() };
@@ -186,6 +191,10 @@ export class InputManager {
     const a = KEY_ANY[code];
     if (a) this._emit('button', a.id, a.name);
   }
+  /** the battle screen hands over / takes back its on-screen controller */
+  attachTouch(pad) { this.touchPad = pad || null; }
+  detachTouch(pad) { if (!pad || this.touchPad === pad) this.touchPad = null; }
+
   /** subscribe: 'connect' (id, info) | 'disconnect' (id, info) | 'button' (id, name). Returns an unsubscribe fn. */
   on(type, cb) {
     const set = this._listeners[type];
@@ -256,6 +265,7 @@ export class InputManager {
       // (a press seen on first sight counts too: browsers only expose a pad after a button press)
       for (let i = 0; i < 12; i++) if (cur[i] && !prev[i]) this._emit('button', id, PAD_ANY[i]);
     }
+    out.touch0 = this.touchPad ? this.touchPad.read() : neutralState('touch0', this.touchAvailable);
     // aggregated menu state: arrows+WASD+Enter/Space/Esc and every pad, regardless of which keyboard is bound in-game
     const menu = neutralState('menu', true);
     for (const id of Object.keys(out)) for (const f of MENU_FIELDS) if (out[id][f]) menu[f] = true;
@@ -269,7 +279,7 @@ export class InputManager {
   /** ['kb0','kb1', 'pad0'.. for each connected gamepad] */
   connected() {
     if (!this._snap) this.poll(true);
-    return [...KB_IDS, ...PAD_IDS.filter((id, s) => !!this._slots[s])];
+    return [...(this.touchAvailable ? TOUCH_IDS : []), ...KB_IDS, ...PAD_IDS.filter((id, s) => !!this._slots[s])];
   }
   /** latest state of one controller (no new poll) */
   state(id) { return this._snap && this._snap[id] ? { ...this._snap[id] } : neutralState(id, false); }
@@ -313,6 +323,7 @@ export class InputManager {
 
   // ---------- labels for the Controls screen
   labels(id) {
+    if (id === 'touch0') return { ...TOUCH_LABELS };
     if (id === 'kb0' || id === 'kb1') return KB_LABELS[id] ? { ...KB_LABELS[id] } : {};
     const s = PAD_IDS.indexOf(id);
     const sl = s >= 0 ? this._slots[s] : null;

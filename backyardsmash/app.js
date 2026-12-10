@@ -4,7 +4,7 @@ import { Nav } from './menus/nav.js';
 const BASE = new URL('.', import.meta.url).href;
 const SETTINGS_KEY = 'bys.settings.v1';
 // tapJump: gamepads only - flicking the stick up jumps (config.tapJump -> engine). Keyboards always use the jump key.
-const DEFAULT_SETTINGS = { musicVol: 0.6, sfxVol: 0.8, voiceVol: 0.8, stocks: 3, time: null, cpuLevel: 5, tapJump: true };
+const DEFAULT_SETTINGS = { musicVol: 0.6, sfxVol: 0.8, voiceVol: 0.8, stocks: 3, time: null, cpuLevel: 5, tapJump: true, touchUI: 'auto', touchSize: 1 };
 const ASSET_FILES = ['kids', 'colors', 'stages', 'ui', 'audio'];
 
 // ---------------------------------------------------------------- tiny DOM helper
@@ -214,7 +214,7 @@ const app = {
         if (typeof C === 'function') { const a = new C(app.assets.audio); app.audio = a; app.applyVolumes(); }
       } else if (key === 'input') {
         const C = m.InputManager || m.default;
-        if (typeof C === 'function') app.input = new C();
+        if (typeof C === 'function') { app.input = new C(); try { app.input.touchAvailable = app.touchMode(); } catch (e) { /* ignore */ } }
       } else if (key === 'profiles') {
         const P = m.profiles || m.store || m.default || m;
         const inst = typeof P === 'function' ? new P() : (typeof m.createProfiles === 'function' ? m.createProfiles() : P);
@@ -257,6 +257,8 @@ const app = {
     app.settings = { ...DEFAULT_SETTINGS, ...s };
     delete app.settings.items;  // items are not built: drop the old saved flag
     app.settings.tapJump = app.settings.tapJump !== false;
+    if (!['auto', 'on', 'off'].includes(app.settings.touchUI)) app.settings.touchUI = 'auto';
+    if (!(app.settings.touchSize >= 0.7 && app.settings.touchSize <= 1.6)) app.settings.touchSize = 1;
     return app.settings;
   },
   saveSettings() { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(app.settings)); } catch (e) { /* ignore */ } app.applyVolumes(); },
@@ -339,7 +341,9 @@ const app = {
   startMatch(config) {
     const run = cfg => {
       const c = { ...cfg, items: false, tapJump: app.tapJumpConfig() };
-      app.lastConfig = c; app.go('battle', { config: c });
+      app.lastConfig = c;
+      if (app.touchMode() && app.canFullscreen && app.canFullscreen() && !app.isFullscreen()) app.enterFullscreen();
+      app.go('battle', { config: c });
     };
     if (app.isEngineStage(config.stage)) { run(config); return; }
     app.resolveStage(config.stage).then(st => run(st ? { ...config, stage: st } : config), e => { console.error('[shell] resolveStage', e); run(config); });
@@ -353,14 +357,23 @@ const app = {
   },
 
   // ---- helpers
-  toggleFullscreen() {
+  toggleFullscreen() { // replaced by mobile.js at boot; this fallback only runs if that file failed to load
     try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); } catch (e) { /* ignore */ }
   },
+  touchMode() { return false; },
+  /** the controller a single human uses when they did not pick one: the touch screen on a touch device, else a connected gamepad, else Keyboard 1 */
+  defaultCtrl() {
+    if (app.touchMode()) return 'touch0';
+    try { const p = (app.input.connected() || []).find(c => /^pad/.test(c)); if (p) return p; } catch (e) { /* ignore */ }
+    return 'kb0';
+  },
+  keepAwake() {},
   /** all four slot colours (P1..P4) */
   slotColors: ['#e74c3c', '#3d8bfd', '#f1c40f', '#2ecc71'],
   ctrlName(id) {
     if (!id) return '-';
     if (id === 'cpu') return 'CPU';
+    if (id === 'touch0') return 'Touch screen';
     if (id === 'kb0') return 'Keyboard 1 (WASD)';
     if (id === 'kb1') return 'Keyboard 2 (Arrows)';
     if (/^pad\d$/.test(id)) return 'Gamepad ' + (+id.slice(3) + 1);
@@ -376,8 +389,9 @@ const app = {
     // profiles.css belongs to the PROFILES/LAB agent; add it if it exists
     try { const r = await fetch(new URL('profiles.css', BASE), { method: 'HEAD' }); if (r.ok) document.head.append(h('link', { rel: 'stylesheet', href: 'profiles.css' })); } catch (e) { /* ignore */ }
     app.applyVolumes();
+    try { (await import('./mobile.js')).initMobile(app); } catch (e) { console.error('[shell] mobile.js', e); }
     const unlock = () => { try { app.audio.unlock(); } catch (e) { /* ignore */ } if (app.current && app.current.id) app.emit('unlock'); };
-    ['pointerdown', 'keydown'].forEach(ev => addEventListener(ev, unlock, { once: false, capture: true }));
+    ['pointerdown', 'touchend', 'click', 'keydown'].forEach(ev => addEventListener(ev, unlock, { once: false, capture: true }));
     app.startPolling();
     return app;
   },

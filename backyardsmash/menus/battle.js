@@ -28,11 +28,14 @@ function pause(on) {
   if (!S || S.ended) return;
   if (on === S.paused) return;
   S.paused = on;
+  if (S.touch) S.touch.setVisible(!on);
+  if (S.pauseBtn) S.pauseBtn.hidden = on;
   if (on) {
     S.pauseEl = createPauseMenu({
       onResume: () => pause(false),
       onRestart: () => { const c = { ...S.config, startedAt: Date.now() }; app.startMatch(c); },
-      onSelect: () => app.go('select', {}, { stack: ['main'] }),
+      onSelect: () => (S.config.story ? app.go('single', {}, { stack: ['main'] }) : app.go('select', {}, { stack: ['main'] })),
+      selectLabel: S.config.story ? 'Quit to Single Player' : null,
       onQuit: () => app.go('main', {}, { stack: [] }),
       info: S.config.stage ? S.config.stage.name : '',
     });
@@ -42,6 +45,27 @@ function pause(on) {
     if (S.pauseEl) S.pauseEl.remove(); S.pauseEl = null;
     app.nav.setEnabled(false);
     S.prevStart = {}; S.acc = 0; S.last = performance.now();
+  }
+}
+
+/** On a touch screen: the on-screen controller if a player uses 'touch0', else only a small pause button. */
+async function mountTouch(my, el, config) {
+  if (!app.touchMode()) return;
+  const uses = config.players.some(p => p.controller === 'touch0');
+  if (!uses) {
+    my.pauseBtn = h('button', { class: 'tp-pause-only', type: 'button', 'aria-label': 'Pause', text: 'II', onclick: () => pause(true) });
+    el.append(my.pauseBtn); return;
+  }
+  try {
+    const { TouchPad } = await import('../engine/touch.js');
+    if (S !== my) return;
+    my.touch = new TouchPad({ size: app.settings.touchSize || 1, getFacing: () => { const f = (my.battle.fighters || []).find(x => x.controller === 'touch0'); return f ? f.face : 1; } });
+    my.touch.mount(el);
+    if (app.input.attachTouch) app.input.attachTouch(my.touch);
+  } catch (e) {
+    console.error('[battle] touch controller', e);
+    my.pauseBtn = h('button', { class: 'tp-pause-only', type: 'button', 'aria-label': 'Pause', text: 'II', onclick: () => pause(true) });
+    el.append(my.pauseBtn);
   }
 }
 
@@ -94,6 +118,7 @@ function finish() {
   const cfg = S.config, results = S.battle.results || [];
   const durationSec = Math.round(S.ticks / 60);
   cancelAnimationFrame(S.raf);
+  if (cfg.story && app.storyHook && app.storyHook(results, cfg, durationSec)) return;   // single player: the story screens take over
   app.go('results', { results, config: cfg, durationSec }, { noPush: true });
 }
 
@@ -122,6 +147,9 @@ app.registerScreen('battle', {
     try { app._music = null; const m = config.stage && config.stage.music; app.audio.playMusic(m || 'battle', { loop: true, fade: 300 }); app._music = 'battle'; } catch (e) { /* ignore */ }
     my.onKey = e => { if (e.key === 'Escape' && !e.repeat && !my.ended && !my.paused && !e.defaultPrevented) { e.preventDefault(); pause(true); } }; // while paused, Esc is handled by Nav (nav-back -> resume)
     addEventListener('keydown', my.onKey);
+    await mountTouch(my, el, config);
+    if (S !== my) return;
+    try { app.keepAwake(true); } catch (e) { /* ignore */ }
     my.last = performance.now(); my.raf = requestAnimationFrame(frame);
     window.battle = my.battle; // handy for debugging in the console
   },
@@ -129,6 +157,8 @@ app.registerScreen('battle', {
   unmount() {
     if (!S) return;
     cancelAnimationFrame(S.raf); removeEventListener('keydown', S.onKey); S.off && S.off();
+    if (S.touch) { try { app.input.detachTouch && app.input.detachTouch(S.touch); S.touch.unmount(); } catch (e) { /* ignore */ } }
+    try { app.keepAwake(false); } catch (e) { /* ignore */ }
     S = null; app.nav.setEnabled(true);
   },
 });

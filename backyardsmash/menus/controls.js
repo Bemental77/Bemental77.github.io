@@ -55,6 +55,7 @@ app.registerScreen('controls', {
     const tap = app.settings.tapJump !== false;
     const kbTap = ['Tap jump', 'Not on keyboards: use the jump key'];
     const padTap = ['Tap jump', tap ? 'On: flick the stick up to jump (Options)' : 'Off: use the jump button (Options)'];
+    if (app.touchMode()) mk('touch0', 'Touch screen (on-screen controller)', ['Tap jump', 'Flick the stick up to jump, or use the JUMP button']);
     mk('kb0', 'Keyboard 1 (P1 default)', kbTap);
     mk('kb1', 'Keyboard 2', kbTap);
     const pads = connected.filter(c => /^pad/.test(c));
@@ -62,7 +63,7 @@ app.registerScreen('controls', {
     else mk('pad0', 'Gamepad (none connected - plug one in and press a button)', padTap);
     left.append(h('div', { class: 'panel ctl-card', 'data-nav': true }, h('h3', { text: 'Menus' }),
       h('table', null, h('tbody', null,
-        ...[['Move', 'Arrows / WASD / D-pad / left stick'], ['OK', 'Enter / Space / A / Start'], ['Back', 'Esc / Backspace / B'], ['Select screen', 'Join: press any button. A / J / , = OK. B / K / . = back. Start / Enter / Backspace = go to stage select (2+ ready)'], ['Add CPU', 'I (kb1: \') or gamepad Y, while ready - or the + CPU buttons'], ['Edit a CPU', 'U (kb1: ;) or gamepad RB, while ready; I / Y removes it while editing'], ['In battle', 'Start / Enter / Backspace / Esc pauses']].map(([a, b]) => h('tr', null, h('td', { text: a }), h('td', { text: b })))))));
+        ...[['Move', 'Arrows / WASD / D-pad / left stick'], ['OK', 'Enter / Space / A / Start'], ['Back', 'Esc / Backspace / B'], ['Select screen', 'Join: press any button. A / J / , = OK. B / K / . = back. Start / Enter / Backspace = go to stage select (2+ ready)'], ['Add CPU', 'I (kb1: \') or gamepad Y, while ready - or the + CPU buttons'], ['Edit a CPU', 'U (kb1: ;) or gamepad RB, while ready; I / Y removes it while editing'], ['In battle', 'Start / Enter / Backspace / Esc pauses (touch: the II button, top right)'], ['Touch screen', 'Tap anything. Select screen: tap Join (touch), tap a fighter, tap TAP WHEN READY, then START']].map(([a, b]) => h('tr', null, h('td', { text: a }), h('td', { text: b })))))));
     right.append(
       h('div', { class: 'panel ctl-card', 'data-nav': true }, h('h3', { text: 'How it plays' }), h('div', { class: 'hint', text: 'Side-view platform fighter: damage % builds up and hits send you further. Get knocked past the edge of the blast zone and you lose a stock.' }), list(MOVES)),
       h('div', { class: 'panel ctl-card', 'data-nav': true }, h('h3', { text: 'Tips' }), list(TIPS)));

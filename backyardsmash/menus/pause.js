@@ -31,7 +31,7 @@ function controlLines() {
 }
 
 /** createPauseMenu({ onResume, onRestart, onQuit, onSelect, info }) -> overlay element (append it inside the screen element). */
-export function createPauseMenu({ onResume, onRestart, onQuit, onSelect, info }) {
+export function createPauseMenu({ onResume, onRestart, onQuit, onSelect, info, selectLabel }) {
   const item = (t, fn, def) => h('div', { class: 'btn big', 'data-nav': true, 'data-nav-default': def ? true : null, onclick: fn, text: t });
   const ctl = controlLines();
   const ov = h('div', { class: 'pause-ov' },
@@ -42,7 +42,8 @@ export function createPauseMenu({ onResume, onRestart, onQuit, onSelect, info })
         h('div', { class: 'pause-menu' },
           item('Resume', onResume, true),
           item('Restart match', onRestart),
-          onSelect ? item('Change characters', onSelect) : null,
+          onSelect ? item(selectLabel || 'Change characters', onSelect) : null,
+          app.touchMode() && app.canFullscreen && app.canFullscreen() ? item(app.isFullscreen() ? 'Exit full screen' : 'Full screen', () => { app.toggleFullscreen(); }) : null,
           item('Quit to main menu', onQuit)),
         h('div', { class: 'pause-help' },
           h('h3', { text: 'Controls' }),

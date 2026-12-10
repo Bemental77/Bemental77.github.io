@@ -34,13 +34,15 @@ app.registerScreen('options', {
     row('Time limit', () => s.time, d => { const i = TIMES.indexOf(s.time); s.time = TIMES[(Math.max(0, i) + d + TIMES.length) % TIMES.length]; }, 'n', { fmt: timeLabel });
     row('Default CPU level', () => s.cpuLevel, d => { s.cpuLevel = clamp(s.cpuLevel + d, 1, 9); }, 'n');
     row('Tap jump', () => s.tapJump !== false, () => { s.tapJump = !(s.tapJump !== false); }, 'n', { fmt: v => (v ? 'On' : 'Off'), sub: 'Gamepad: stick up = jump (keyboard uses the jump key)' });
+    row('Touch controls', () => s.touchUI, d => { const L = ['auto', 'on', 'off']; s.touchUI = L[(Math.max(0, L.indexOf(s.touchUI)) + d + L.length) % L.length]; }, 'n', { fmt: v => ({ auto: 'Auto', on: 'On', off: 'Off' })[v] || v, sub: 'On-screen stick and buttons. Auto = on for phones and tablets', after: () => { app.refreshTouch && app.refreshTouch(); } });
+    row('Touch button size', () => s.touchSize, d => { const L = [0.8, 1, 1.2, 1.4]; let i = L.findIndex(x => Math.abs(x - s.touchSize) < 0.05); if (i < 0) i = 1; s.touchSize = L[(i + d + L.length) % L.length]; }, 'n', { fmt: v => ({ 0.8: 'Small', 1: 'Medium', 1.2: 'Large', 1.4: 'Extra large' })[v] || String(v), sub: 'Size of the on-screen buttons in a match' });
     row('Fullscreen', () => !!document.fullscreenElement, () => { app.toggleFullscreen(); }, 'n', { fmt: v => (v ? 'On' : 'Off'), after: () => setTimeout(() => { const n = el.querySelector('[data-fs] .num'); if (n) n.textContent = document.fullscreenElement ? 'On' : 'Off'; }, 250) }).setAttribute('data-fs', '');
     rows[0].setAttribute('data-nav-default', '');
     el.append(
       h('div', { class: 'topbar' }, h('h1', { text: 'Options' }), h('div', { class: 'grow' }), h('div', { class: 'hint', html: '<kbd>Left</kbd>/<kbd>Right</kbd> change &nbsp; <kbd>Esc</kbd> back' })),
       h('div', { class: 'opt-list' }, ...rows,
         h('div', { class: 'btn', 'data-nav': true, onclick: () => app.go('controls'), text: 'Controls (view mapping)' }),
-        h('div', { class: 'btn danger', 'data-nav': true, onclick: () => { Object.assign(app.settings, { musicVol: 0.6, sfxVol: 0.8, voiceVol: 0.8, stocks: 3, time: null, cpuLevel: 5, tapJump: true }); app.saveSettings(); app.go('options', {}, { replace: true }); app.toast('Options reset to defaults'); }, text: 'Reset options to defaults' }),
+        h('div', { class: 'btn danger', 'data-nav': true, onclick: () => { Object.assign(app.settings, { musicVol: 0.6, sfxVol: 0.8, voiceVol: 0.8, stocks: 3, time: null, cpuLevel: 5, tapJump: true, touchUI: 'auto', touchSize: 1 }); app.saveSettings(); app.go('options', {}, { replace: true }); app.toast('Options reset to defaults'); }, text: 'Reset options to defaults' }),
         h('div', { class: 'btn', 'data-nav': true, onclick: () => app.back(), text: 'Back' }),
       ),
     );

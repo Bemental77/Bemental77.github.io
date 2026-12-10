@@ -8,13 +8,13 @@ app.registerScreen('title', {
   mount(el) {
     el.classList.add('screen-title');
     let done = false;
-    const go = () => { if (done) return; done = true; app.sfx('uiSelect'); app.go('main', {}, { stack: [] }); };
+    const go = () => { if (done) return; done = true; app.sfx('uiSelect'); if (app.touchMode() && app.canFullscreen && app.canFullscreen() && !app.isFullscreen()) app.enterFullscreen(); app.go('main', {}, { stack: [] }); };
     const logo = app.ui('title');
     const art = logo ? app.imgEl(logo.src, { cls: 'title-logo', alt: 'Backyard Kids Smash', short: 'title art missing:' }) : null;
     el.append(
       h('div', { class: 'title-text' }, 'Backyard Kids', h('br'), 'Smash', h('small', { text: '4-player Smash-style brawler' })),
       art ? h('div', { style: { marginTop: '14px' } }, art) : (app.assets.ui ? null : h('div', { class: 'bad', text: 'asset missing: ui.json (title art)' })),
-      h('div', { class: 'press', text: 'PRESS ANY KEY / BUTTON / CLICK' }),
+      h('div', { class: 'press', text: app.touchMode() ? 'TAP TO START' : 'PRESS ANY KEY / BUTTON / CLICK' }),
       h('div', { class: 'title-foot', text: 'Characters, art, sound: extracted from Backyard Football (Humongous Entertainment) for testing' }),
     );
     el.setAttribute('data-nav', ''); el.setAttribute('data-nav-default', '');

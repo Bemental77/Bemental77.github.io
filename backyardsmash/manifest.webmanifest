@@ -1,0 +1,23 @@
+{
+  "name": "Backyard Kids Smash",
+  "short_name": "Kids Smash",
+  "description": "A 4-player Smash-style platform fighter with Backyard Sports kids.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "orientation": "landscape",
+  "background_color": "#0d1a11",
+  "theme_color": "#0d1a11",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
