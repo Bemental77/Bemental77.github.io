@@ -389,7 +389,7 @@ function frame(now) {
   my.raf = requestAnimationFrame(frame);
   const dt = Math.min(100, now - my.last); my.last = now;
   const sim = my.sim;
-  if (!my.paused && !my.ended) {
+  if (!my.paused && !my.ended && !my.stopped) {
     my.acc += dt;
     let n = 0, stalled = false;
     while (my.acc >= STEP && n < 5) {
@@ -397,7 +397,8 @@ function frame(now) {
       try { ok = stepOnce(); } catch (e) { fail(e); return; }
       if (!ok) { stalled = true; my.acc = Math.min(my.acc, STEP); break; }
       my.acc -= STEP; n++;
-      if (sim.over && !my.over) { my.over = 'finished'; my.finalAt = now + 2600; }
+      // after the final whistle both machines simulate EXACTLY 150 more steps (the celebration), then stop together, so their final states are identical
+      if (sim.over) { if (!my.over) my.over = 'finished'; my.postOver = (my.postOver | 0) + 1; if (my.postOver >= 150) { my.stopped = true; break; } }
     }
     if (my.net) {
       if (stalled) { if (!my.stallAt) my.stallAt = now; } else my.stallAt = 0;
@@ -407,7 +408,7 @@ function frame(now) {
       my.stallEl.hidden = !wait;
     }
   } else my.acc = 0;
-  if (my.over === 'finished' && !my.finalShown && now >= my.finalAt) showFinal();
+  if (my.over === 'finished' && !my.finalShown && my.stopped) showFinal();
   if (my.keyHint && now - my.keyHintT > 9000) { my.keyHint.remove(); my.keyHint = null; }
   try { updateUI(); my.rend.draw(sim, now, { humans: my.humans.map((v, i) => !!v && (my.mode !== 'online' || i === my.slot)), showTargets: my.myTeams.includes(sim.off) && !my.paused }); } catch (e) { fail(e); }
 }

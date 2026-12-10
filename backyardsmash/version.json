@@ -1,5 +1,5 @@
 {
- "build": "6726f6a76c",
+ "build": "79c1eba5db",
  "files": {
   "app.js": "e23cf2c648",
   "engine/ai.js": "2fc674df83",
@@ -24,7 +24,7 @@
   "menus/battle.js": "7cf0bd6a71",
   "menus/controls.js": "2f55f538c3",
   "menus/credits.js": "77727fd093",
-  "menus/football.js": "0ae6196c67",
+  "menus/football.js": "74d4339e55",
   "menus/footballhud.js": "0ccd135ed4",
   "menus/footballpad.js": "19dab6f3c5",
   "menus/lobby.js": "96bb73f390",
