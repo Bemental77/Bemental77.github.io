@@ -21,8 +21,13 @@
 <div id="gate" class="gate">
   <h1>Backyard Football</h1>
   <p class="sub">The real 1999 game, running in your browser</p>
-  <div id="bar"><div id="fill"></div></div>
-  <div id="msg">Starting...</div>
+  <div id="choose" class="choose">
+    <button id="modeSingle" class="play">PLAY (vs CPU)</button>
+    <button id="modeOnline" class="play online">PLAY ONLINE</button>
+  </div>
+  <div id="lobby" class="lobby" hidden></div>
+  <div id="bar" hidden><div id="fill"></div></div>
+  <div id="msg">Choose how to play</div>
   <button id="play" class="play" hidden>PLAY</button>
   <div id="err" hidden></div>
   <div class="help">
@@ -32,5 +37,6 @@
     <b>Gamepad</b>: stick/D-pad move, A click, B right click, Start menu, Back = Esc
   </div>
 </div>
+<script src="js/bso-bridge.js"></script>
 <script src="js/bf.js"></script>
 </body></html>
