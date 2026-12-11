@@ -19,7 +19,7 @@
   const PW_KEY = 'bf_signin_pw::';
   const coachOf = s => (String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '') || 'coach').slice(0, 8);
   const S = { phase: 'idle', creds: null, expect: null, attempt: 0, maxAttempts: 4, loginSeen: null, loginOK: false, manual: false, cancel: false, restart: false, steps: [], peerSync: {}, esc: 0, mismatches: 0, note: '' };
-  let barEl = null, stEl = null, runId = 0;
+  let barEl = null, stEl = null, runId = 0, loggedIn = false; // loggedIn: the game's login was accepted on this page; after that no sign-in step ever runs again (no Escape, no clicks) unless Retry is pressed
 
   // ---------- who signs in ----------
   async function resolveCreds(lobbyName) {
@@ -80,7 +80,7 @@
     row.append(mk('siManual', 'I will sign in myself', () => manual()), mk('siRetry', 'Retry', () => retry()), mk('siHide', 'Hide', () => { barEl.hidden = true; }));
     barEl.append(stEl, row); document.body.append(barEl); return barEl;
   }
-  function status(t, show) { S.note = t; ui(); stEl.textContent = t; if (show !== false) barEl.hidden = false; S.steps.push(Math.round(performance.now()) + ' ' + t); if (S.steps.length > 80) S.steps.shift(); }
+  function status(t, show) { S.note = t; ui(); stEl.textContent = t; if (show === true) barEl.hidden = false; S.steps.push(Math.round(performance.now()) + ' ' + t); if (S.steps.length > 80) S.steps.shift(); }
   function manual() {
     S.manual = true; S.cancel = true; S.phase = 'manual'; ui(); barEl.hidden = false;
     const c = S.creds || { coach: '?', pw: '?' };
@@ -88,7 +88,7 @@
     S.note = stEl.textContent; document.getElementById('siManual').hidden = true;
     try { root.bf.toast && root.bf.toast('Auto sign-in stopped. You are in control.'); } catch (e) {}
   }
-  function retry() { S.manual = false; S.cancel = false; S.restart = true; ui(); document.getElementById('siManual').hidden = false; status('Trying the sign-in again...'); if (S.phase === 'manual' || S.phase === 'failed') { S.phase = 'idle'; run({ lobbyName: S.lobbyName }); } }
+  function retry() { loggedIn = false; S.manual = false; S.cancel = false; S.restart = true; ui(); document.getElementById('siManual').hidden = false; status('Trying the sign-in again...', true); if (S.phase === 'manual' || S.phase === 'failed') { S.phase = 'idle'; run({ lobbyName: S.lobbyName }); } }
 
   // ---------- input helpers (the same synthetic mouse / keys the player's own input uses) ----------
   const B = () => root.bf;
@@ -102,7 +102,7 @@
 
   // ---------- one attempt: from wherever the game is to 'login sent' ----------
   async function attempt(id) {
-    const dead = () => id !== runId || S.cancel || S.loginOK;
+    const dead = () => id !== runId || S.cancel || S.loginOK || loggedIn;
     const t0 = Date.now(), DEADLINE = 150000; let lastPhone = 0, unknown = 0, lastEsc = 0, lastNew = 0, scr = '', same = 0, prev = '', viaList = false;
     S.phase = 'finding the sign-in screen';
     if (S.rejected) { status('The game refused that sign-in; waiting for its sign-in screen...'); await root.BFScreens.waitFor(['signin', 'club'], 12000); S.rejected = false; } // the game still shows the old screen for a moment after a refused login
@@ -152,17 +152,18 @@
   function onLogin(j) {
     const e = S.expect; const rec = { user: j && j.user, pass: j && j.pass, at: Date.now() };
     S.loginSeen = rec; S.logins = (S.logins || []).concat([rec]).slice(-8);
-    if (S.manual || !e) { S.loginOK = true; rec.accepted = 'manual'; status('Signed in as ' + String(j && j.user || '?') + '.'); return null; }
+    if (S.manual || !e) { S.loginOK = loggedIn = true; rec.accepted = 'manual'; status('Signed in as ' + String(j && j.user || '?') + '.'); return null; }
     const goodU = String(j.user || '') === e.user, goodP = String(j.pass || '') === e.pass; rec.goodU = goodU; rec.goodP = goodP;
-    if (goodU && goodP) { S.loginOK = true; rec.accepted = true; status('Signed in as ' + e.user + ' (the game received the right coach name and password).'); return null; }
+    if (goodU && goodP) { S.loginOK = loggedIn = true; rec.accepted = true; status('Signed in as ' + e.user + ' (the game received the right coach name and password).'); return null; }
     S.mismatches++;
     if (S.attempt < S.maxAttempts) { rec.accepted = false; S.rejected = true; status('The game received "' + rec.user + '" instead of "' + e.user + '" - trying again (' + S.attempt + ').'); return { reject: true, code: 1, reason: 'Wrong coach name or password' }; }
-    S.loginOK = true; rec.accepted = 'forced'; status('Signed in as ' + rec.user + ' (not exactly ' + e.user + '; use "I will sign in myself" if that matters).'); return null;
+    S.loginOK = loggedIn = true; rec.accepted = 'forced'; status('Signed in as ' + rec.user + ' (not exactly ' + e.user + '; use "I will sign in myself" if that matters).'); return null;
   }
   function onSync(m) { if (m && m.tag) S.peerSync[m.tag] = Date.now(); }
 
   async function run(o) {
-    o = o || {}; const id = ++runId; S.lobbyName = o.lobbyName; S.cancel = false; S.manual = false; S.loginOK = false; S.loginSeen = null; S.attempt = 0; S.esc = 0; S.mismatches = 0; S.restart = false;
+    o = o || {}; if (loggedIn && !o.force) { S.phase = 'signed in'; S.skippedRun = (S.skippedRun || 0) + 1; return 'ok'; }
+    const id = ++runId; S.lobbyName = o.lobbyName; S.cancel = false; S.manual = false; S.loginOK = false; S.loginSeen = null; S.attempt = 0; S.esc = 0; S.mismatches = 0; S.restart = false;
     S.phase = 'starting'; S.creds = await resolveCreds(o.lobbyName); const c = S.creds;
     S.expect = { user: c.coach.toUpperCase(), pass: c.pw.toUpperCase() };
     root.bf.signin = S; if (typeof root.__bfSignInTest === 'function') { try { root.__bfSignInTest(S, POS); } catch (e) {} } // test hook (a rig makes the first try go wrong on purpose)
@@ -171,7 +172,7 @@
       while (S.attempt < S.maxAttempts && !S.loginOK && !S.cancel && id === runId) {
         S.attempt++;
         try { await attempt(id); } catch (e) {
-          S.lastError = String(e && e.message || e); status('Sign-in step failed: ' + S.lastError + (S.attempt < S.maxAttempts ? ' - retrying.' : ''));
+          S.lastError = String(e && e.message || e); status('Sign-in step failed: ' + S.lastError + (S.attempt < S.maxAttempts ? ' - retrying.' : ''), S.attempt >= S.maxAttempts);
           if (S.attempt < S.maxAttempts) { try { await bksp(24); } catch (x) {} await sleep(800); }
         }
       }
@@ -180,10 +181,10 @@
     }
     if (id !== runId) return 'manual';
     if (S.manual || S.cancel) return 'manual';
-    if (!S.loginOK) { S.phase = 'failed'; status('Could not sign in automatically (' + (S.lastError || 'unknown') + '). Press Retry, or "I will sign in myself".'); return 'failed'; }
+    if (!S.loginOK) { S.phase = 'failed'; status('Could not sign in automatically (' + (S.lastError || 'unknown') + '). Press Retry, or "I will sign in myself".', true); return 'failed'; }
     S.phase = 'signed in';
     const hub = await root.BFScreens.waitFor(['jrsn'], 20000); // the game answers the login by loading its hub screen
-    if (!hub) { S.phase = 'failed'; S.lastError = 'the game did not reach the JrSN hub'; status('The game did not reach the JrSN hub. Press Retry.'); return 'failed'; }
+    if (!hub) { S.phase = 'failed'; S.lastError = 'the game did not reach the JrSN hub'; status('The game did not reach the JrSN hub. Press Retry.', true); return 'failed'; }
     status('Signed in as ' + S.expect.user + '.'); setTimeout(() => { if (barEl && S.phase === 'signed in') barEl.hidden = true; }, 6000);
     return 'ok';
   }
