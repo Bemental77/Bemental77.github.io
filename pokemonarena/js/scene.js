@@ -1066,7 +1066,7 @@ export function createScene(opts) {
       beginSysRun(st);
     }
     const r = st.run;
-    try { r.step(); } catch (e) { A.log.push('system ' + st.id + ' step() threw: ' + String(e && e.message ? e.message : e).slice(0, 80)); finishSysEvent(st); return true; }
+    try { r.step(); if (st.side !== viewSide && (st.kind === 'recall' || st.kind === 'sendout') && !r.done) { r.step(); st.n++; } } catch (e) { A.log.push('system ' + st.id + ' step() threw: ' + String(e && e.message ? e.message : e).slice(0, 80)); finishSysEvent(st); return true; }
     st.n++;
     if (r.done || st.n >= SYS_MAX) { if (!r.done) A.log.push('cut system ' + st.id + ' after ' + st.n + ' frames'); finishSysEvent(st); return true; }
     return false;
