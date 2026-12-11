@@ -61,14 +61,17 @@ export function topics(board) {
 }
 
 // ---------------------------------------------------------------- the board (presence heartbeats)
-/** one presence heartbeat -> { id, name, game, busy, q, t } or null. The id inside must equal the id in the topic. */
+/** the online record a player shows beside the name: 'W-L' (two whole numbers, at most 5 digits each) or '' (untrusted: display only) */
+export const RECORD_RE = /^\d{1,5}-\d{1,5}$/;
+export const cleanRecord = v => (typeof v === 'string' && RECORD_RE.test(v) ? v : '');
+/** one presence heartbeat -> { id, name, game, busy, q, t, rec } or null. The id inside must equal the id in the topic. */
 export function parsePresence(text, topicId) {
   if (typeof text !== 'string' || text.length > 400) return null;
   let d; try { d = JSON.parse(text); } catch (e) { return null; }
   if (!d || typeof d !== 'object' || Array.isArray(d) || d.v !== 1) return null;
   if (typeof d.id !== 'string' || !ID_RE.test(d.id) || d.id !== topicId) return null;
   const name = cleanName(d.n); if (!name) return null;
-  return { id: d.id, name, game: GAMES.includes(d.g) ? d.g : 'lobby', busy: d.b === 1, q: GAMES.includes(d.q) ? d.q : '', t: Number.isFinite(d.t) && d.t > 0 && d.t < 4e12 ? d.t : 0 };
+  return { id: d.id, name, rec: cleanRecord(d.r), game: GAMES.includes(d.g) ? d.g : 'lobby', busy: d.b === 1, q: GAMES.includes(d.q) ? d.q : '', t: Number.isFinite(d.t) && d.t > 0 && d.t < 4e12 ? d.t : 0 };
 }
 export class Board {
   constructor({ staleMs = TM.staleMs, max = TM.maxPlayers } = {}) { this.staleMs = staleMs; this.max = max; this.m = new Map(); }
@@ -78,8 +81,8 @@ export class Board {
     let t = rec.t; if (t > now + 300000) t = 0;                                  // a sender claiming to be 5 minutes in the future gets no say in ordering
     if (old && t && old.t && t <= old.t) return false;                           // a duplicate (same message from another broker) or an older one
     const seen = now - Math.max(0, Math.min(ageMs, this.staleMs));
-    const e = { id: rec.id, name: rec.name, game: rec.game, busy: rec.busy, q: rec.q, t, seen, since: old ? old.since : now };
-    const changed = !old || old.name !== e.name || old.game !== e.game || old.busy !== e.busy || old.q !== e.q;
+    const e = { id: rec.id, name: rec.name, rec: rec.rec || '', game: rec.game, busy: rec.busy, q: rec.q, t, seen, since: old ? old.since : now };
+    const changed = !old || old.name !== e.name || old.game !== e.game || old.busy !== e.busy || old.q !== e.q || old.rec !== e.rec;
     this.m.set(rec.id, e);
     if (!old && this.m.size > this.max) { let ok = null, os = Infinity; for (const [k, v] of this.m) if (v.seen < os) { os = v.seen; ok = k; } if (ok) this.m.delete(ok); }
     return changed;
@@ -90,7 +93,7 @@ export class Board {
   /** the others on the board, fresh ones only, never including selfId */
   list(now, selfId) {
     const out = [];
-    for (const v of this.m.values()) if (v.id !== selfId && now - v.seen <= this.staleMs) out.push({ id: v.id, name: v.name, game: v.game, busy: v.busy, q: v.q, since: v.since });
+    for (const v of this.m.values()) if (v.id !== selfId && now - v.seen <= this.staleMs) out.push({ id: v.id, name: v.name, rec: v.rec || '', game: v.game, busy: v.busy, q: v.q, since: v.since });
     out.sort((a, b) => (a.busy - b.busy) || (a.since - b.since) || (a.id < b.id ? -1 : 1));
     return out;
   }

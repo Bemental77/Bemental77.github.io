@@ -92,9 +92,32 @@ function startChapter() { if (app.run) app.startMatch(buildConfig(app.run)); }
 function persist() {
   const r = app.run; if (!r) return;
   const s = load();
-  s[r.mode] = { idx: r.idx, kidId: r.kidId, colorSet: r.colorSet, ctrl: undefined, chapters: r.mode === 'classic' ? r.chapters : undefined, cleared: (s[r.mode] && s[r.mode].cleared) || false };
+  s[r.mode] = { idx: r.idx, kidId: r.kidId, colorSet: r.colorSet, ctrl: undefined, chapters: r.mode === 'classic' ? r.chapters : undefined, cleared: (s[r.mode] && s[r.mode].cleared) || false, active: true, at: Date.now() };
   save(s);
 }
+
+// a saved run can be continued while it is ACTIVE (started and not finished). Saves from before the flag: continuable once past chapter 1.
+function chaptersOf(mode, sv) { return mode === 'adventure' ? ADVENTURE : (sv && sv.chapters) || []; }
+export function canContinue(mode, sv) {
+  if (!sv || !sv.kidId || !app.kid(sv.kidId)) return false;
+  const total = chaptersOf(mode, sv).length;
+  if (!total || sv.idx >= total || (mode === 'classic' && !sv.chapters)) return false;
+  return sv.active === undefined ? sv.idx > 0 : !!sv.active;
+}
+export function continueRun(mode, sv) {
+  app.run = { mode, idx: sv.idx, kidId: sv.kidId, colorSet: sv.colorSet || 0, ctrl: app.defaultCtrl(), chapters: sv.chapters };
+  app.go('story-card', {}, { stack: ['main'] });
+}
+/** [{ mode, at, sub, run() }] for every run that can be continued (menus/main.js Continue, resume.js) */
+app.storyContinue = () => {
+  const S = load(), out = [];
+  for (const mode of ['adventure', 'classic']) {
+    const sv = S[mode]; if (!canContinue(mode, sv)) continue;
+    const list = chaptersOf(mode, sv), ch = list[sv.idx];
+    out.push({ mode, at: sv.at || 1, sub: (mode === 'adventure' ? 'Chapter ' : 'Round ') + (sv.idx + 1) + ' of ' + list.length + (ch ? ': ' + ch.title : '') + ' - ' + fullName(app.kid(sv.kidId)), run: () => continueRun(mode, sv) });
+  }
+  return out;
+};
 
 // the match is over: win -> next chapter, loss -> try again
 app.storyHook = (results, cfg) => {
@@ -107,6 +130,8 @@ app.storyHook = (results, cfg) => {
 
 const portrait = (kid, cls = 'portrait') => (kid ? app.imgEl(kid.portrait, { cls, alt: fullName(kid) }) : h('div', { class: 'img-missing ' + cls, text: '?' }));
 const btn = (text, fn, extra = {}) => h('div', { class: 'btn', 'data-nav': true, role: 'button', text, onclick: fn, ...extra });
+/** SKIP button for story cards and dialog on a touch screen (engine/touch.js skipBar: top right, 48 px, buzzes; removes itself when the screen changes). Keyboards and pads already have Enter / A. */
+const skipBtn = (el, fn, label) => { try { if (app.touch && app.touch.skipBar) app.touch.skipBar(fn, { parent: el, label: label || 'SKIP' }); } catch (e) { console.error('[story] skip', e); } };
 const paras = lines => lines.map(t => h('p', { class: 'story-line', text: t }));
 
 // ------------------------------------------------------------------ single player menu
@@ -117,16 +142,13 @@ app.registerScreen('single', {
     const S = load();
     const mkMode = (mode, title, blurb) => {
       const total = mode === 'adventure' ? ADVENTURE.length : (S.classic && S.classic.chapters ? S.classic.chapters.length : 7);
-      const sv = S[mode], canContinue = sv && sv.kidId && sv.idx > 0 && sv.idx < total;
+      const sv = S[mode], canCont = canContinue(mode, sv);
       const list = mode === 'adventure' ? ADVENTURE : (sv && sv.chapters) || [];
       return h('div', { class: 'panel single-card' },
         h('h2', { text: title }), h('p', { class: 'story-line', text: blurb }),
         sv && sv.cleared ? h('div', { class: 'good', text: 'Cleared!' }) : null,
-        canContinue ? btn('Continue - ' + (list[sv.idx] ? 'chapter ' + (sv.idx + 1) + ': ' + list[sv.idx].title : 'chapter ' + (sv.idx + 1)), () => {
-          app.run = { mode, idx: sv.idx, kidId: sv.kidId, colorSet: sv.colorSet || 0, ctrl: app.defaultCtrl(), chapters: sv.chapters };
-          app.go('story-card');
-        }, { 'data-nav-default': true }) : null,
-        btn(canContinue ? 'New game' : 'Start', () => app.go('story-pick', { mode }), canContinue ? {} : { 'data-nav-default': true }));
+        canCont ? btn('Continue - ' + (list[sv.idx] ? 'chapter ' + (sv.idx + 1) + ': ' + list[sv.idx].title : 'chapter ' + (sv.idx + 1)), () => { app.run = { mode, idx: sv.idx, kidId: sv.kidId, colorSet: sv.colorSet || 0, ctrl: app.defaultCtrl(), chapters: sv.chapters }; app.go('story-card'); }, { 'data-nav-default': true }) : null,
+        btn(canCont ? 'New game' : 'Start', () => app.go('story-pick', { mode }), canCont ? {} : { 'data-nav-default': true }));
     };
     el.append(
       h('div', { class: 'topbar' }, h('h1', { text: 'Single Player' }), h('div', { class: 'grow' }), h('div', { class: 'hint', text: 'You are P1. Win each fight to move on.' })),
@@ -162,7 +184,7 @@ app.registerScreen('story-pick', {
           h('span', { class: 'ar', text: '<', onclick: () => { sel.colorSet--; draw(); } }), h('span', { class: 'v', text: (set && set.name ? set.name + ' ' : '') + (sel.colorSet + 1) + '/' + n }), h('span', { class: 'ar', text: '>', onclick: () => { sel.colorSet++; draw(); } })),
         h('div', { class: 'btn big go', 'data-nav': true, text: mode === 'adventure' ? 'Start the Adventure' : 'Start Classic', onclick: () => {
           const run = { mode, idx: 0, kidId: kid.id, colorSet: sel.colorSet, ctrl: app.defaultCtrl(), chapters: mode === 'classic' ? buildClassic(kid.id) : undefined };
-          app.run = run; persist(); app.sfx('uiSelect'); try { app.audio.playVoice && app.audio.playVoice(kid.id); } catch (e) { /* ignore */ }
+          app.run = run; persist(); app.sfx('uiSelect'); try { app.audio.playVoice && app.audio.playVoice(kid.id, { card: true }); } catch (e) { /* ignore */ }
           app.go('story-card');
         } }),
         h('div', { class: 'hint', text: ctrlText() }));
@@ -204,6 +226,7 @@ app.registerScreen('story-card', {
       h('div', { class: 'sel-foot', style: { justifyContent: 'center' } },
         h('div', { class: 'btn big go', 'data-nav': true, 'data-nav-default': true, text: 'Fight!', onclick: () => { app.sfx('uiSelect'); startChapter(); } }),
         btn('Quit', () => app.go('single', {}, { stack: ['main'] }))));
+    skipBtn(el, () => { app.sfx('uiSelect'); startChapter(); });   // skip the story text: straight to the fight
     app.music('menu');
   },
 });
@@ -219,7 +242,7 @@ app.registerScreen('story-after', {
     if (params && params.win) {
       run.idx++;
       const last = run.idx >= chs.length;
-      if (last) { const s = load(); s[run.mode] = { ...(s[run.mode] || {}), idx: 0, kidId: run.kidId, colorSet: run.colorSet, cleared: true }; save(s); }
+      if (last) { const s = load(); s[run.mode] = { ...(s[run.mode] || {}), idx: 0, kidId: run.kidId, colorSet: run.colorSet, cleared: true, active: false, at: Date.now() }; save(s); }
       else persist();
       el.append(
         h('div', { class: 'topbar' }, h('h1', { text: 'Chapter cleared!' })),
@@ -230,6 +253,7 @@ app.registerScreen('story-after', {
           h('div', { class: 'btn big go', 'data-nav': true, 'data-nav-default': true, text: last ? 'Continue' : 'Next chapter', onclick: () => app.go(last ? 'story-end' : 'story-card', {}, { noPush: true }) }),
           btn('Quit', () => app.go('single', {}, { stack: ['main'] }))));
       try { app.sfx('cheer'); } catch (e) { /* ignore */ }
+      skipBtn(el, () => app.go(last ? 'story-end' : 'story-card', {}, { noPush: true }));
     } else {
       el.append(
         h('div', { class: 'topbar' }, h('h1', { text: 'Knocked out!' })),
@@ -239,6 +263,7 @@ app.registerScreen('story-after', {
           h('div', { class: 'btn big go', 'data-nav': true, 'data-nav-default': true, text: 'Try again', onclick: () => startChapter() }),
           btn('Pick another fighter', () => app.go('story-pick', { mode: run.mode }, { stack: ['main', 'single'] })),
           btn('Quit', () => app.go('single', {}, { stack: ['main'] }))));
+      skipBtn(el, () => startChapter(), 'TRY AGAIN');
     }
     app.music('results');
   },
@@ -260,6 +285,7 @@ app.registerScreen('story-end', {
         h('div', { class: 'btn big go', 'data-nav': true, 'data-nav-default': true, text: 'Single Player menu', onclick: () => app.go('single', {}, { stack: ['main'] }) }),
         btn('Credits', () => app.go('credits'))));
     try { app.sfx('cheer'); } catch (e) { /* ignore */ }
+    skipBtn(el, () => app.go('single', {}, { stack: ['main'] }));
     app.music('results');
   },
 });

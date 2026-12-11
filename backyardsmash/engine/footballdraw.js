@@ -1,5 +1,6 @@
 // engine/footballdraw.js -- canvas renderer for the Football mode. Reads a FootballSim (engine/football.js) and draws a scrolling 3/4 view field,
-// the kids (real Backyard Football sprites, team-coloured through the slot palette), the ball, scoreboard and pop-up text. Everything but the kids is drawn in code.
+// the kids (real Backyard Football sprites, team-coloured through the slot palette), the ball, scoreboard and pop-up text. Everything on screen is Backyard Football ISO art
+// (field backdrop = field-art bitmaps, ball/shadows/buttons = kid-stuff fx costumes, scoreboard/banners/lettering = overview-art); see engine/footballart.js.
 //
 //   const r = new FootballRenderer(canvas);   await r.init(sim);      // loads colors.json + the 12 kid atlases
 //   r.resize(cssW, cssH, dpr);                                         // call on layout changes
@@ -7,26 +8,28 @@
 //   r.hits  -> [{ id, slot (0..2), x, y, r }] receiver tap targets in CSS px (valid after draw())
 import * as spr from './sprites.js';
 import { ST, FIELD } from './football.js';
+import { FbArt, FIELD_IDS } from './footballart.js';
 
 const LH = 360, PPY = 26, FIELD_TOP = 72, KY = 8.8, FW = FIELD.w, FL = FIELD.len, EZ = FIELD.ez;
 const SPR_SCALE = 0.86;
-const FONT = '"Trebuchet MS", "Segoe UI", system-ui, sans-serif';
-const BTN_COL = ['#ff6b5b', '#5aa7ff', '#ffd23f'];
-const BTN_LBL = ['1', '2', '3'];
+// the field bitmap (field-art image125..160, 1600x640): white-line rectangle x 96..1522, y 230..602 = the 120 x 30 yd field (stages.json arena)
+const SRC_X0 = 96, SRC_PX = (1522 - 96) / FL, SRC_Y0 = 230, SRC_PY = (602 - 230) / FW, SRC_W = 1600, SRC_H = 640;
 const luma = (c) => c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11;
 const rgbs = (c, a) => (a == null ? 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')' : 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')');
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
-const ORD = ['1st', '2nd', '3rd', '4th'];
 
-function rng32(seed) { let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+// the ISO fields whose bitmap has clearly painted yard lines (the sand / dirt fields only have faint ones, so they are not picked automatically; any field can be set with setStage)
+const LINED_FIELDS = ['dmitri_dome', 'phillips_phield', 'playground_commons', 'parks_dept_field_3', 'metro_civic_playfield', 'highland_greens'];
+// home field: one of the lined ISO fields picked from the home team's name (stable for a given matchup)
+function fieldFor(sim) { let h = 0; const n = String((sim.tm && sim.tm[0] && sim.tm[0].name) || ''); for (let i = 0; i < n.length; i++) h = (h * 31 + n.charCodeAt(i)) >>> 0; return LINED_FIELDS[h % LINED_FIELDS.length]; }
 
 export class FootballRenderer {
   constructor(canvas) {
     this.canvas = canvas; this.g = canvas.getContext('2d');
     this.W = 640; this.H = 360; this.scale = 1; this.offY = 0; this.cssW = 640; this.cssH = 360; this.dpr = 1;
     this.cam = 60; this.camInit = false; this.colors = null; this.tables = new Map(); this.anim = new Map();
-    this.popups = []; this.lastEv = 0; this.shake = 0; this.flash = null; this.last = 0; this.hits = []; this.parts = [];
-    this.crowd = null; this.teamCol = [[220, 60, 50], [60, 120, 230]];
+    this.popups = []; this.lastEv = 0; this.shake = 0; this.flash = null; this.last = 0; this.hits = [];
+    this.art = new FbArt(); this.stage = null; this.stageId = ''; this.teamCol = [[220, 60, 50], [60, 120, 230]];
   }
   async init(sim) {
     this.colors = await spr.loadColors();
@@ -34,7 +37,11 @@ export class FootballRenderer {
     await Promise.all([...ids].map(id => spr.loadKid(id)));
     this.setTeams(sim);
     this.lastEv = sim.evId;
+    await this.art.load();
+    await this.setStage(this.stageId || fieldFor(sim));
   }
+  // field backdrop = the ISO field-art bitmap (assets/stages/<id>[_rain|_snow].png); weather: '' | 'rain' | 'snow'
+  async setStage(id, weather = '') { this.stageId = id; this.stage = await spr.loadImage('stages/' + id + (weather ? '_' + weather : '') + '.png'); }
   setTeams(sim) {
     this.schemes = sim.tm.map(t => t.colorSet | 0);
     const S = this.colors && this.colors.teamSchemes ? this.colors.teamSchemes : null;
@@ -49,7 +56,6 @@ export class FootballRenderer {
     const sH = c.height / LH, sW = c.width / 520;
     this.scale = Math.min(sH, sW);
     this.W = c.width / this.scale; this.H = c.height / this.scale; this.offY = Math.max(0, (this.H - LH) / 2);
-    this.crowd = null;
   }
 
   // ---------------------------------------------------------------- colours
@@ -78,12 +84,10 @@ export class FootballRenderer {
     for (const e of sim.ev) {
       if (e.n <= this.lastEv) continue; this.lastEv = e.n;
       if (e.type === 'popup') this.popups.push({ text: e.text, sub: e.sub, col: e.col, big: !!e.big, t0: this.last || performance.now(), slot: Math.min(2, this.popups.length) });   // slot: a second message that arrives while one is showing sits below it
-      else if (e.type === 'tackle') { this.shake = Math.max(this.shake, 4); const p = sim.players[e.id]; this._puff(p.x, p.y, 7); }
+      else if (e.type === 'tackle') { this.shake = Math.max(this.shake, 4); }
       else if (e.type === 'score' && e.pts >= 6) { this.flash = { t0: this.last, col: '#ffd23f' }; }
-      else if (e.type === 'whiff') { const p = sim.players[e.id]; this._puff(p.x, p.y, 3); }
     }
   }
-  _puff(x, y, n) { for (let i = 0; i < n; i++) this.parts.push({ x, y, z: 0.3, vx: (Math.sin(i * 2.3 + x) * 2.2), vy: (Math.cos(i * 1.7 + y) * 1.2), vz: 1.5 + (i % 3) * 0.6, life: 0.5 + (i % 4) * 0.1, age: 0 }); }
 
   // ---------------------------------------------------------------- main draw
   draw(sim, now, opts = {}) {
@@ -98,116 +102,69 @@ export class FootballRenderer {
       if (hold) tx = hold.x + (hold.vx > 0.5 ? 2.5 : hold.vx < -0.5 ? -2.5 : 0); else if (b.st === 'air' || b.st === 'kick') tx = b.x + (b.x1 - b.x0) * 0.12; else tx = b.x;
     } else tx = sim.los + sim.dirO * 4;
     const halfV = (this.W / 2) / (PPY * 0.84);
-    tx = clamp(tx, halfV - 8, FL - halfV + 8);
+    tx = clamp(tx, halfV - 6, FL - halfV + 6);   // the field bitmap has ~8 yd of margin each side
     if (!this.camInit) { this.cam = tx; this.camInit = true; }
     this.cam += (tx - this.cam) * Math.min(1, dt * (sim.phase === 'live' ? 5.5 : 3.5));
     const s = this.scale;
-    g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#05080a'; g.fillRect(0, 0, this.canvas.width, this.canvas.height);
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, this.canvas.width, this.canvas.height);   // the ISO field bitmap covers the whole view
     let shx = 0, shy = 0;
     if (this.shake > 0.2) { shx = Math.sin(now * 0.09) * this.shake; shy = Math.cos(now * 0.11) * this.shake * 0.6; this.shake *= Math.pow(0.02, dt); }
     g.setTransform(s, 0, 0, s, shx * s, shy * s);
     this._field(g, sim, now);
     this._markers(g, sim);
     this._entities(g, sim, now, dt, opts);
-    this._particles(g, dt);
     g.setTransform(s, 0, 0, s, 0, 0);
     this._scoreboard(g, sim, now);
     this._popups(g, now);
-    if (this.flash) { const a = 1 - (now - this.flash.t0) / 700; if (a <= 0) this.flash = null; else { g.fillStyle = this.flash.col; g.globalAlpha = a * 0.35; g.fillRect(0, 0, this.W, this.H); g.globalAlpha = 1; } }
+    if (this.flash && now - this.flash.t0 > 700) this.flash = null;   // (the old full-screen colour flash is gone: the ISO TOUCHDOWN banner is the score cue)
   }
 
   // ---------------------------------------------------------------- field
-  _crowdImg() {
-    if (this.crowd) return this.crowd;
-    const c = document.createElement('canvas'); const w = 1400, h = 86; c.width = w; c.height = h; const k = c.getContext('2d'); const r = rng32(1234567);
-    const grd = k.createLinearGradient(0, 0, 0, h); grd.addColorStop(0, '#0a1020'); grd.addColorStop(1, '#1c2236'); k.fillStyle = grd; k.fillRect(0, 0, w, h);
-    const cols = ['#c0392b', '#2e86de', '#f1c40f', '#ecf0f1', '#27ae60', '#e67e22', '#8e44ad', '#ff9ff3', '#1abc9c', '#bdc3c7'];
-    for (let row = 0; row < 7; row++) {
-      const y = 8 + row * 11;
-      for (let x = (row % 2) * 4; x < w; x += 8) {
-        const col = cols[Math.floor(r() * cols.length)];
-        k.fillStyle = '#2a2f45'; k.fillRect(x - 1, y + 3, 7, 8);        // shoulders
-        k.fillStyle = col; k.fillRect(x, y + 4, 5, 7);                  // shirt
-        k.fillStyle = r() < 0.5 ? '#f2c9a0' : r() < 0.5 ? '#c68642' : '#8d5524'; k.beginPath(); k.arc(x + 2.5, y + 1.8, 2.4, 0, 6.3); k.fill();
-      }
-    }
-    k.fillStyle = '#00000055'; k.fillRect(0, h - 10, w, 10);
-    this.crowd = c; return c;
+  // The whole field -- stands, grass, yard lines, hash marks, numbers, goal posts, sideline -- is the ISO bitmap, drawn in thin horizontal strips so each strip
+  // gets the same perspective scale as the players (_sx). Nothing here is drawn by code.
+  _band(g, img, sy0, sy1, dy0, dy1, ps) {
+    const W = this.W, z = PPY * ps / SRC_PX, sc = SRC_X0 + this.cam * SRC_PX, half = (W / 2) / z; let s0 = sc - half, s1 = sc + half, d0 = 0, d1 = W;
+    if (s0 < 0) { d0 = -s0 * z; s0 = 0; } if (s1 > SRC_W) { d1 = W - (s1 - SRC_W) * z; s1 = SRC_W; }
+    if (d1 <= d0 || dy1 <= dy0) return; g.drawImage(img, s0, sy0, s1 - s0, Math.max(0.01, sy1 - sy0), d0, dy0, d1 - d0, dy1 - dy0);
   }
   _field(g, sim, now) {
-    const W = this.W, H = this.H;
-    // stands
-    const top = this.offY + FIELD_TOP - 8 * KY * 0 - 74;
-    g.fillStyle = '#0a1020'; g.fillRect(0, 0, W, this.offY + FIELD_TOP);
-    const crowd = this._crowdImg(); const off = -((this.cam * 5) % 1400);
-    for (let i = 0; i < 3; i++) g.drawImage(crowd, off + i * 1400, this.offY + FIELD_TOP - 86 + 2);
-    // far wall / ad board
-    g.fillStyle = '#10231a'; g.fillRect(0, this.offY + FIELD_TOP - 8, W, 8);
-    g.fillStyle = '#ffd23f'; g.font = '800 7px ' + FONT; g.textAlign = 'left';
-    for (let x = ((-this.cam * 22) % 220) - 220; x < W; x += 220) g.fillText('BACKYARD KIDS SMASH  FOOTBALL', x, this.offY + FIELD_TOP - 2);
-    // grass
-    const x0 = clamp(Math.floor(this.cam - (W / 2) / (PPY * 0.84) - 2), 0, FL), x1 = clamp(Math.ceil(this.cam + (W / 2) / (PPY * 0.84) + 2), 0, FL);
-    const quad = (xa, xb, col) => { g.fillStyle = col; g.beginPath(); g.moveTo(this._sx(xa, 0), this._sy(0)); g.lineTo(this._sx(xb, 0), this._sy(0)); g.lineTo(this._sx(xb, FW), this._sy(FW)); g.lineTo(this._sx(xa, FW), this._sy(FW)); g.closePath(); g.fill(); };
-    // outside the field: dark grass band left and right
-    g.fillStyle = '#1d4d2b'; g.fillRect(0, this.offY + FIELD_TOP, W, FW * KY);
-    for (let x = Math.floor(x0 / 5) * 5; x < x1; x += 5) {
-      if (x < 0 || x >= FL) continue;
-      if (x < EZ || x >= FL - EZ) { const t = x < EZ ? 0 : 1; quad(x, x + 5, rgbs(this.teamCol[t].map(v => Math.round(v * 0.42 + 30)))); }
-      else quad(x, x + 5, ((x / 5) | 0) % 2 ? '#2f8a3a' : '#35963f');
+    const img = this.stage; if (!img) return;
+    const W = this.W, H = this.H, topY = this.offY + FIELD_TOP, zy = KY / SRC_PY, step = 0.5;
+    g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'low';
+    // above the field (stands / fence / scenery): as many source rows as fit; any rest above is the bitmap's top row stretched
+    const rows = Math.min(SRC_Y0, topY / zy), y0 = topY - rows * zy;
+    if (y0 > 0) this._band(g, img, 0, 1, 0, Math.ceil(y0) + 1, this._ps(0));
+    this._band(g, img, SRC_Y0 - rows, SRC_Y0, Math.floor(y0), topY + 1, this._ps(0));
+    // the playing field, strip by strip
+    for (let yd = 0; yd < FW; yd += step) {
+      const dy0 = Math.floor(topY + yd * KY), dy1 = Math.ceil(topY + (yd + step) * KY);
+      this._band(g, img, SRC_Y0 + yd * SRC_PY, SRC_Y0 + (yd + step) * SRC_PY, dy0, dy1, this._ps(yd + step / 2));
     }
-    // end zone text
-    for (let t = 0; t < 2; t++) {
-      const cx = t === 0 ? EZ / 2 : FL - EZ / 2; const sx = this._sx(cx, FW / 2);
-      if (sx < -80 || sx > W + 80) continue;
+    // below the field (near sideline / border): the bitmap rows under the field, then its last row stretched to the bottom of the view
+    const by = Math.floor(topY + FW * KY), bh = Math.min(SRC_H - (SRC_Y0 + FW * SRC_PY), (H - (by - this.offY)) / zy + 1);
+    this._band(g, img, SRC_Y0 + FW * SRC_PY, SRC_Y0 + FW * SRC_PY + bh, by, Math.ceil(by + bh * zy), this._ps(FW));
+    const fy = Math.ceil(by + bh * zy) - 1; if (fy < this.canvas.height / this.scale) this._band(g, img, SRC_H - 1, SRC_H, fy, Math.ceil(this.canvas.height / this.scale) + 2, this._ps(FW));
+    // end-zone team names: ISO lettering, rotated along the end zone (custom names have no ISO art, so they use the game's own glyphs)
+    const art = this.art;
+    if (art.ok) for (let t = 0; t < 2; t++) {
+      const cx = t === 0 ? EZ / 2 : FL - EZ / 2, sx = this._sx(cx, FW / 2); if (sx < -80 || sx > W + 80) continue;
+      const nm = sim.tm[t].name.toUpperCase().slice(0, 16), sc = Math.max(1, Math.min(2, Math.floor(236 / Math.max(1, art.textW(nm, 1)))));
       g.save(); g.translate(sx, this._sy(FW / 2)); g.rotate(t === 0 ? -Math.PI / 2 : Math.PI / 2); g.scale(1, 0.62);
-      const nm = sim.tm[t].name.toUpperCase().slice(0, 16); let fz = 30; g.font = '900 ' + fz + 'px ' + FONT; while (fz > 12 && g.measureText(nm).width > 236) { fz -= 2; g.font = '900 ' + fz + 'px ' + FONT; }
-      g.textAlign = 'center'; g.fillStyle = rgbs(this.teamTrim[t], 0.55); g.strokeStyle = '#0006'; g.lineWidth = 3;
-      g.strokeText(nm, 0, 10); g.fillText(nm, 0, 10); g.restore();
-    }
-    // lines
-    g.lineCap = 'butt';
-    const line = (x, w, col) => { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(this._sx(x, 0), this._sy(0)); g.lineTo(this._sx(x, FW), this._sy(FW)); g.stroke(); };
-    for (let x = Math.max(EZ, Math.floor(x0 / 5) * 5); x <= Math.min(FL - EZ, x1); x += 5) line(x, x === EZ || x === FL - EZ ? 3 : x % 10 === 0 ? 2 : 1.4, 'rgba(255,255,255,.85)');
-    line(0, 3, '#fff'); line(FL, 3, '#fff');
-    // hash marks + numbers
-    g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 1;
-    for (let x = Math.max(EZ + 1, x0); x < Math.min(FL - EZ, x1); x++) {
-      for (const y of [0.4, 11.5, 18.5, FW - 1.2]) { g.beginPath(); g.moveTo(this._sx(x, y), this._sy(y)); g.lineTo(this._sx(x, y + 0.8), this._sy(y + 0.8)); g.stroke(); }
-    }
-    g.fillStyle = 'rgba(255,255,255,.7)'; g.font = '900 16px ' + FONT; g.textAlign = 'center';
-    for (let x = 20; x <= 100; x += 10) {
-      if (x < x0 - 2 || x > x1 + 2) continue;
-      const n = Math.min(x - EZ, FL - EZ - x), txt = String(n);
-      for (const y of [4, FW - 4.5]) { g.save(); g.translate(this._sx(x, y), this._sy(y)); g.scale(1, 0.62); g.fillText(txt, 0, 6); g.restore(); }
-    }
-    // sidelines
-    g.strokeStyle = '#fff'; g.lineWidth = 2.5;
-    for (const y of [0, FW]) { g.beginPath(); g.moveTo(this._sx(x0, y), this._sy(y)); g.lineTo(this._sx(x1, y), this._sy(y)); g.stroke(); }
-    // near sideline strip: benches / coaches / pylons
-    const yb = this._sy(FW);
-    g.fillStyle = '#16301f'; g.fillRect(0, yb, W, H - yb);
-    g.fillStyle = '#0c1a12'; g.fillRect(0, yb + 14, W, H - yb);
-    for (let x = Math.floor(this.cam / 12) * 12 - 40; x < this.cam + 50; x += 12) { const sx = this._sx(x, FW); g.fillStyle = '#5a3b1f'; g.fillRect(sx - 20, yb + 6, 40, 6); g.fillStyle = '#7b5230'; g.fillRect(sx - 20, yb + 4, 40, 3); }
-    // goal posts
-    for (const gx of [0, FL]) {
-      const sx = this._sx(gx, FW / 2); if (sx < -60 || sx > W + 60) continue;
-      const sy = this._sy(FW / 2), sc = PPY * 0.9;
-      g.strokeStyle = '#ffd23f'; g.lineWidth = 2.5; g.lineCap = 'round';
-      g.beginPath(); g.moveTo(sx, sy); g.lineTo(sx, sy - 3.2 * sc); g.stroke();
-      g.beginPath(); g.moveTo(sx - 3.1 * PPY * 0.2 * 3, sy - 3.2 * sc); g.lineTo(sx + 3.1 * PPY * 0.2 * 3, sy - 3.2 * sc); g.stroke();
-      g.beginPath(); g.moveTo(sx - 3.1 * PPY * 0.2 * 3, sy - 3.2 * sc); g.lineTo(sx - 3.1 * PPY * 0.2 * 3, sy - 7.4 * sc); g.moveTo(sx + 3.1 * PPY * 0.2 * 3, sy - 3.2 * sc); g.lineTo(sx + 3.1 * PPY * 0.2 * 3, sy - 7.4 * sc); g.stroke();
-      g.lineCap = 'butt';
+      art.text(g, nm, 0, -8 * sc, { sc, col: rgbs(this.teamTrim[t]), align: 'c', shade: '#000', alpha: 0.6 }); g.restore();
     }
   }
+  _pixel(col) { let c = this._pix && this._pix.get(col); if (c) return c; if (!this._pix) this._pix = new Map(); c = document.createElement('canvas'); c.width = c.height = 1; const k = c.getContext('2d'); k.fillStyle = col; k.fillRect(0, 0, 1, 1); this._pix.set(col, c); return c; }
+  // line of scrimmage / first-down line: plain lines in the game's own blue and yellow (sampled from the ISO scoreboard glyphs)
   _markers(g, sim) {
     if (sim.phase === 'intro' || sim.phase === 'gameover' || sim.phase === 'between') return;
-    const d = sim.dirO;
+    const d = sim.dirO, art = this.art;
     const fdLine = (sim.fd - sim.los) * d > 0.01 && sim.fd > EZ - 0.01 && sim.fd < FL - EZ + 0.01;
-    const draw = (x, col, w) => { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(this._sx(x, 0), this._sy(0)); g.lineTo(this._sx(x, FW), this._sy(FW)); g.stroke(); };
-    if (sim.phase !== 'live' || true) {
-      if (!sim.conv) draw(sim.los, 'rgba(60,140,255,.9)', 3);
-      if (fdLine && !sim.conv) draw(sim.fd, 'rgba(255,214,0,.95)', 3.2);
-    }
+    const draw = (x, col, w) => {   // one pixel of the ISO scoreboard art (its colour) stretched along the line: no stroke / path drawing
+      const x0 = this._sx(x, 0), y0 = this._sy(0), x1 = this._sx(x, FW), y1 = this._sy(FW), px = this._pixel(col); if (!px) return;
+      g.save(); g.globalAlpha = 0.9; g.translate(x0, y0); g.rotate(Math.atan2(y1 - y0, x1 - x0)); g.imageSmoothingEnabled = false; g.drawImage(px, 0, -w / 2, Math.hypot(x1 - x0, y1 - y0), w); g.restore();
+    };
+    if (!sim.conv) draw(sim.los, art.colorOf('digitsBlue', (r, g, b) => b > r + 60 && b > g + 40), 3);
+    if (fdLine && !sim.conv) draw(sim.fd, art.colorOf('digitsLed', (r, g, b) => r > 200 && g > 180 && b < 120), 3.2);
   }
 
   // ---------------------------------------------------------------- entities
@@ -250,14 +207,7 @@ export class FootballRenderer {
     // shadows first
     for (const e of ents) {
       const p = e.p, sx = this._sx(p.x, p.y), sy = this._sy(p.y), sc = this._ps(p.y);
-      g.fillStyle = 'rgba(0,0,0,.28)'; g.beginPath(); g.ellipse(sx, sy, 9 * sc, 3.6 * sc, 0, 0, 6.3); g.fill();
-    }
-    // controlled-player rings
-    for (let t = 0; t < 2; t++) {
-      if (!opts.humans || !opts.humans[t]) continue; const id = sim.ctl[t]; if (id < 0) continue;
-      const p = sim.players[id], sx = this._sx(p.x, p.y), sy = this._sy(p.y), sc = this._ps(p.y);
-      g.strokeStyle = rgbs(this.teamCol[t].map(v => Math.min(255, v + 60))); g.lineWidth = 2.5; g.beginPath(); g.ellipse(sx, sy, 13 * sc, 5.4 * sc, 0, 0, 6.3); g.stroke();
-      g.strokeStyle = '#ffffffaa'; g.lineWidth = 1; g.beginPath(); g.ellipse(sx, sy, 15.5 * sc, 6.4 * sc, 0, 0, 6.3); g.stroke();
+      this.art.shadow(g, sx, sy, 20 * sc, 8 * sc, 0.3);
     }
     this._ballShadow(g, sim);
     let ballDrawn = false;
@@ -276,18 +226,16 @@ export class FootballRenderer {
   _ballShadow(g, sim) {
     const b = sim.ball; if (!this._ballFree(sim)) return;
     const sx = this._sx(b.x, b.y), sy = this._sy(clamp(b.y, -3, FW + 3)), k = 1 / (1 + Math.max(0, b.z) * 0.12);
-    g.fillStyle = 'rgba(0,0,0,.35)'; g.beginPath(); g.ellipse(sx, sy, 5 * k, 2.2 * k, 0, 0, 6.3); g.fill();
+    this.art.shadow(g, sx, sy, 11 * k, 4.4 * k, 0.35);
   }
+  // the ISO football (kid-stuff costume69): spiral frames in flight (anim 6), tumbling frames when loose (anim 10), resting frame otherwise
   _ball(g, sim, now) {
     const b = sim.ball, sc = this._ps(b.y), sx = this._sx(b.x, b.y), sy = this._sy(clamp(b.y, -3, FW + 3)) - Math.max(0, b.z) * 17 * sc;
-    let ang = 0;
-    if (b.st === 'air' || b.st === 'kick') { const dx = (b.x1 - b.x0), dy = (b.y1 - b.y0) * 0.5; ang = Math.atan2(dy, dx) - (b.u < 1 ? (0.6 - b.u * 1.2) : 0) * Math.sign(dx || 1); }
-    else if (b.st === 'loose') ang = now * 0.012;
-    g.save(); g.translate(sx, sy); g.rotate(ang);
-    g.fillStyle = '#7a3b12'; g.beginPath(); g.ellipse(0, 0, 6.2 * sc, 3.7 * sc, 0, 0, 6.3); g.fill();
-    g.strokeStyle = '#e6c9a0'; g.lineWidth = 1; g.beginPath(); g.moveTo(-2.2 * sc, 0); g.lineTo(2.2 * sc, 0); g.moveTo(-1 * sc, -1.2 * sc); g.lineTo(-1 * sc, 1.2 * sc); g.moveTo(1 * sc, -1.2 * sc); g.lineTo(1 * sc, 1.2 * sc); g.stroke();
-    g.fillStyle = '#ffffff44'; g.beginPath(); g.ellipse(-1.5 * sc, -1.2 * sc, 2.2 * sc, 0.9 * sc, 0, 0, 6.3); g.fill();
-    g.restore();
+    let kind = 'rest', dx = 1, dy = 0;
+    if (b.st === 'air' || b.st === 'kick') { kind = 'fly'; dx = b.x1 - b.x0; dy = (b.y1 - b.y0) * 0.5; }
+    else if (b.st === 'loose') { kind = 'tumble'; dx = b.vx; dy = b.vy * 0.5; }
+    const dir = spr.dirFromVector(dx, dy), fi = this.art.ballFrame(kind, dir, now * 0.018);
+    if (fi < 0 || !this.art.fxFrame(g, 'fx69', fi, sx, sy, 0.7 * sc)) return;
   }
   _player(g, sim, p, now, dt, opts) {
     const sx = this._sx(p.x, p.y), sy = this._sy(p.y), sc = this._ps(p.y);
@@ -305,98 +253,93 @@ export class FootballRenderer {
     if (p.dive > 0 && p.st !== ST.LUNGE) lift = Math.sin((14 - p.dive) / 14 * 3.1416) * 7;
     spr.drawFrame(g, kid, canvas, f.frameIdx, sx, sy - lift, { flip: f.flip, scale: SPR_SCALE * sc });
   }
-  _fallbackPlayer(g, p, sx, sy, sc) {
-    g.fillStyle = rgbs(this.teamCol[p.team]); g.beginPath(); g.ellipse(sx, sy - 14 * sc, 7 * sc, 12 * sc, 0, 0, 6.3); g.fill();
-    g.fillStyle = '#f1c9a0'; g.beginPath(); g.arc(sx, sy - 28 * sc, 5 * sc, 0, 6.3); g.fill();
-  }
+  // the kid atlas is the only player art; until it loads nothing is drawn for the player (no code-drawn stand-in)
+  _fallbackPlayer(g, p, sx, sy, sc) { /* intentionally empty */ }
   _overlays(g, sim, now, opts) {
-    const P = sim.play;
-    // receiver buttons for the human offense during a pass
+    const P = sim.play, art = this.art;
+    // receiver buttons for the human offense during a pass: the ISO pass-target buttons (kid-stuff costume71) numbered with the ISO lettering
     if (opts.showTargets && P && sim.phase === 'live' && sim.ball.st === 'held' && sim.ball.holder === P.qb && !P.thrown && (P.kind === 'pass' || (P.kind === 'trick' && P.fleaStage === 3))) {
+      const BTN = [{ f: 2, cx: -4 }, { f: 6, cx: -4 }, { f: 0, cx: 5 }];   // purple / cyan / purple round buttons (circle centre relative to the anchor)
       P.recv.forEach((id, i) => {
-        const p = sim.players[id], sx = this._sx(p.x, p.y), sc = this._ps(p.y), y = this._sy(p.y) - 46 * sc;
-        g.fillStyle = BTN_COL[i]; g.strokeStyle = '#000b'; g.lineWidth = 2; g.beginPath(); g.arc(sx, y, 10, 0, 6.3); g.fill(); g.stroke();
-        g.fillStyle = '#101010'; g.font = '900 12px ' + FONT; g.textAlign = 'center'; g.fillText(BTN_LBL[i], sx, y + 4.2);
-        g.fillStyle = BTN_COL[i]; g.beginPath(); g.moveTo(sx - 4, y + 9); g.lineTo(sx + 4, y + 9); g.lineTo(sx, y + 14); g.fill();
-        // CSS px hit target (generous)
-        const k = this.scale / this.dpr;
+        const p = sim.players[id], sx = this._sx(p.x, p.y), sc = this._ps(p.y), y = this._sy(p.y) - 48 * sc, k = this.scale / this.dpr, b = BTN[i] || BTN[0], z = 0.62;
+        if (art.fxFrame(g, 'fx71', b.f, sx - b.cx * z, y, z)) art.text(g, String(i + 1), sx, y - 5, { sc: 0.6, col: '#ffffff', align: 'c', shade: '#000' });
         this.hits.push({ id, slot: i, x: sx * k, y: (y + 10) * k, r: 34 });
       });
     }
-    // defensive marker for the human defense: a small arrow over the controlled player
+    // marker over the human-controlled player: the ISO triangle marker (overview-art image357 cyan / 358 green; frame 0 = "1", 1 = "2")
+    const both = opts.humans && opts.humans[0] && opts.humans[1];
     for (let t = 0; t < 2; t++) {
       if (!opts.humans || !opts.humans[t]) continue; const id = sim.ctl[t]; if (id < 0) continue;
-      const p = sim.players[id], sx = this._sx(p.x, p.y), sc = this._ps(p.y), y = this._sy(p.y) - 44 * sc + Math.sin(now * 0.008) * 2;
-      g.fillStyle = rgbs(this.teamCol[t].map(v => Math.min(255, v + 80))); g.strokeStyle = '#000b'; g.lineWidth = 1.6;
-      g.beginPath(); g.moveTo(sx, y + 7); g.lineTo(sx - 6, y - 3); g.lineTo(sx + 6, y - 3); g.closePath(); g.fill(); g.stroke();
-      const lab = opts.humans[0] && opts.humans[1] ? 'P' + (t + 1) : '';
-      if (lab) { g.fillStyle = '#fff'; g.font = '900 9px ' + FONT; g.textAlign = 'center'; g.fillText(lab, sx, y - 6); }
+      const p = sim.players[id], sx = this._sx(p.x, p.y), sc = this._ps(p.y), y = this._sy(p.y) - 56 * sc + Math.sin(now * 0.008) * 2, im = art.img[t ? 'markerTri2' : 'markerTri'];
+      if (im) art.frame(g, t ? 'markerTri2' : 'markerTri', both ? t : 0, sx - 12, y - 10, 0.5, im);
     }
-    // landing spot of the ball in the air
+    // landing spot of the ball in the air: the ISO dotted ring of the play-calling board (makeplay-res image1828)
     const b = sim.ball;
     if (b.st === 'air' && !b.auto && b.u < 1) {
-      const sx = this._sx(b.x1, b.y1), sy = this._sy(clamp(b.y1, -2, FW + 2)), r = 9 * (1 - b.u * 0.4);
-      g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 2; g.beginPath(); g.ellipse(sx, sy, r * 1.3, r * 0.55, 0, 0, 6.3); g.stroke();
-    }
-  }
-  _particles(g, dt) {
-    for (let i = this.parts.length - 1; i >= 0; i--) {
-      const q = this.parts[i]; q.age += dt; if (q.age >= q.life) { this.parts.splice(i, 1); continue; }
-      q.x += q.vx * dt; q.y += q.vy * dt; q.vz -= 9 * dt; q.z = Math.max(0, q.z + q.vz * dt);
-      const sx = this._sx(q.x, q.y), sy = this._sy(q.y) - q.z * 12, a = 1 - q.age / q.life;
-      g.fillStyle = 'rgba(230,220,190,' + (a * 0.6).toFixed(2) + ')'; g.beginPath(); g.arc(sx, sy, 2.4 + (1 - a) * 2, 0, 6.3); g.fill();
+      const sx = this._sx(b.x1, b.y1), sy = this._sy(clamp(b.y1, -2, FW + 2)), r = 9 * (1 - b.u * 0.4), ring = this.art.img.ring;
+      if (ring) { g.save(); g.imageSmoothingEnabled = false; g.drawImage(ring, sx - r * 1.3, sy - r * 0.55, r * 2.6, r * 1.1); g.restore(); }
     }
   }
 
   // ---------------------------------------------------------------- HUD
-  _rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+  // Scoreboard = the ISO JSN scoreboard frame (overview-art image406, 157x92) filled with the ISO LED digits (image410), blue digits (image414),
+  // labels (image407 QTR, 408 DOWN &, 416 OPP./OWN) and the ISO lettering (image423) for team names. Pinned to the top-left corner.
   _scoreboard(g, sim, now) {
-    const W = this.W, y0 = this.offY + 6, bw = 340, bh = 40, x0 = W / 2 - bw / 2;
-    g.fillStyle = 'rgba(8,14,10,.82)'; this._rr(g, x0, y0, bw, bh, 9); g.fill(); g.strokeStyle = '#2f6b3f'; g.lineWidth = 2; g.stroke();
-    // team blocks
-    for (let t = 0; t < 2; t++) {
-      const left = t === 0, bx = left ? x0 + 4 : x0 + bw - 4 - 112;
-      g.fillStyle = rgbs(this.teamCol[t]); this._rr(g, bx, y0 + 4, 112, bh - 8, 6); g.fill();
-      g.fillStyle = '#fff'; g.font = '900 11px ' + FONT; g.textAlign = left ? 'left' : 'right';
-      const nm = sim.tm[t].name.toUpperCase().slice(0, 14);
-      let fs = 11; g.font = '900 ' + fs + 'px ' + FONT; while (fs > 7 && g.measureText(nm).width > 76) { fs -= 0.5; g.font = '900 ' + fs + 'px ' + FONT; }
-      g.save(); g.shadowColor = '#000'; g.shadowBlur = 3;
-      g.fillText(nm, left ? bx + 7 : bx + 105, y0 + 17);
-      g.font = '900 20px ' + FONT; g.textAlign = left ? 'right' : 'left'; g.fillText(String(sim.tm[t].score), left ? bx + 105 : bx + 7, y0 + 31);
-      g.restore();
-      // possession football + timeouts
-      if (sim.off === t && sim.phase !== 'gameover') { g.fillStyle = '#7a3b12'; g.beginPath(); g.ellipse(left ? bx + 13 : bx + 99, y0 + 28, 6, 3.6, 0, 0, 6.3); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1; g.beginPath(); g.moveTo(left ? bx + 10 : bx + 96, y0 + 28); g.lineTo(left ? bx + 16 : bx + 102, y0 + 28); g.stroke(); }
-      for (let i = 0; i < sim.tm[t].to; i++) { g.fillStyle = '#ffd23f'; g.fillRect((left ? bx + 8 : bx + 90) + i * 8, y0 + 35, 6, 2.4); }
-    }
-    // centre: quarter + clock
+    const art = this.art; if (!art.ok || !art.img.scoreboard) return;
+    const X = 4, Y = this.offY + 4;
+    g.save(); g.translate(X, Y); g.imageSmoothingEnabled = false;
+    art.frame(g, 'scoreboard', 0, 0, 0);
+    // clock + quarter (top band)
     const secs = Math.ceil(sim.clock / 60), mm = Math.floor(secs / 60), ss = secs % 60;
-    g.textAlign = 'center'; g.fillStyle = '#ffd23f'; g.font = '900 10px ' + FONT; g.fillText('Q' + sim.qs, W / 2, y0 + 14);
-    g.fillStyle = '#fff'; g.font = '900 18px ' + FONT; g.fillText(mm + ':' + (ss < 10 ? '0' : '') + ss, W / 2, y0 + 32);
-    // down & distance strip
+    art.digits(g, String(mm % 10), 111, 11, { set: 'digitsBlue', gap: 1 });
+    art.digits(g, String(Math.floor(ss / 10)) + String(ss % 10), 122, 11, { set: 'digitsBlue', gap: 1 });
+    art.frame(g, 'labelQtr', 0, 62, 10); art.digits(g, String(Math.min(9, sim.qs)), 84, 10, { set: 'digitsBlue' });
+    // team rows: colour tab, name (ISO lettering), possession ball, timeouts, score (LED digits)
+    for (let t = 0; t < 2; t++) {
+      const ry = 27 + t * 24;
+      art.text(g, sim.tm[t].name.toUpperCase().slice(0, 9), 11, ry + 2, { col: rgbs(this.teamCol[t].map(v => Math.min(255, v + 70))), shade: '#000' });   // the team colour rides on the ISO lettering (no painted tab)
+      if (sim.off === t && sim.phase !== 'gameover') art.fxFrame(g, 'fx69', art.ballFrame('rest', 'E', 0), 97, ry + 11, 0.7);
+      for (let k = 0; k < sim.tm[t].to; k++) art.fxFrame(g, 'fx69', art.ballFrame('rest', 'E', 0), 14 + k * 8, ry + 21, 0.32);   // timeouts left = small ISO footballs
+      art.digits(g, String(sim.tm[t].score), 150, ry + 5, { set: 'digitsLed', align: 'r', gap: 1 });
+    }
+    // down & distance strip (bottom band)
     if (sim.phase !== 'gameover') {
       const goal = (sim.fd === (sim.off === 0 ? FL - EZ : EZ));
-      const yl = sim._yl(sim.off, sim.los); const spot = yl < 50 ? 'OWN ' + Math.round(yl) : yl === 50 ? 'MIDFIELD' : 'OPP ' + Math.round(100 - yl);
+      const yl = sim._yl(sim.off, sim.los), side = yl < 50 ? 'labelOpp' : 'labelOpp', sideFr = yl < 50 ? 1 : 0, yn = Math.round(yl < 50 ? yl : 100 - yl);
       const calm = sim.phase !== 'live' && sim.phase !== 'dead';          // down & distance is only re-read between plays (a turnover flips the possession mid-play)
-      let txt = sim.conv ? 'CONVERSION' : ORD[sim.down - 1] + ' & ' + (goal ? 'GOAL' : sim.ydsToGo) + '  at ' + spot;
-      if (calm || !this._dd) this._dd = txt; else txt = this._dd;
-      g.font = '800 11px ' + FONT; const tw = g.measureText(txt).width + 22;
-      g.fillStyle = 'rgba(8,14,10,.82)'; this._rr(g, W / 2 - tw / 2, y0 + bh + 3, tw, 17, 8); g.fill();
-      g.fillStyle = '#e8f6e0'; g.fillText(txt, W / 2, y0 + bh + 15.5);
+      const st = { conv: !!sim.conv, down: sim.down, dist: goal ? -1 : sim.ydsToGo, yn, sideFr, mid: yl === 50 };
+      if (calm || !this._dd) this._dd = st; const d = this._dd;
+      if (d.conv) art.text(g, 'CONVERSION', 6, 74, { col: '#ffffff', shade: '#202080' });
+      else {
+        art.digits(g, String(Math.min(4, d.down)), 6, 76, { set: 'digitsBlue' });
+        art.frame(g, 'labelDown', 0, 16, 76);
+        if (d.dist < 0) art.frame(g, 'digitsBlue', 11, 16 + 47, 76); else art.digits(g, String(d.dist), 16 + 47, 76, { set: 'digitsBlue' });
+        if (!d.mid) art.frame(g, 'labelOpp', d.sideFr, 90, 76);
+        art.digits(g, String(d.yn), d.mid ? 90 : 113, 76, { set: 'digitsBlue' });
+      }
     }
+    g.restore();
+  }
+  // Pop-ups: the ISO banners where the game has one (TOUCHDOWN, SAFETY, FUMBLE!, INTERCEPTION!, RECOVERED, INCOMPLETE PASS, TURNOVER ON DOWNS), everything else in the ISO lettering.
+  _banner(text) {
+    const t = String(text).toUpperCase();
+    if (t === 'TOUCHDOWN!') return ['tdBanner', 0]; if (t === 'SAFETY!') return ['safetyBanner', 0]; if (t === 'FUMBLE!') return ['fumble', 0];
+    if (t === 'INTERCEPTED!') return ['fumble', 1]; if (t === 'FUMBLE RECOVERED!') return ['fumble', 2]; if (t === 'INCOMPLETE') return ['incBanner', 0]; if (t === 'TURNOVER ON DOWNS') return ['downsBanner', 0];
+    return null;
   }
   _popups(g, now) {
-    const W = this.W, cy = this.offY + FIELD_TOP + FW * KY * 0.42;
+    const W = this.W, cy = this.offY + FIELD_TOP + FW * KY * 0.42, art = this.art; if (!art.ok) return;
     for (let i = this.popups.length - 1; i >= 0; i--) {
       const q = this.popups[i], age = (now - q.t0) / 1000, life = q.big ? 2.6 : 1.5;
       if (age > life) { this.popups.splice(i, 1); continue; }
       const k = age < 0.18 ? age / 0.18 : 1, a = age > life - 0.4 ? (life - age) / 0.4 : 1;
-      const sc = (q.big ? 1.25 : 0.85) * (0.6 + 0.4 * (k < 1 ? 1 + (1 - k) * 0.6 : 1));
-      g.save(); g.globalAlpha = clamp(a, 0, 1); g.translate(W / 2, cy + q.slot * 50 - (q.big ? 0 : 38)); g.scale(sc, sc);
-      g.font = '900 36px ' + FONT; g.textAlign = 'center'; g.lineJoin = 'round'; g.lineWidth = 8; g.strokeStyle = '#000d';
-      g.strokeText(q.text, 0, 0);
-      const col = q.col === 0 || q.col === 1 ? this.teamCol[q.col].map(v => Math.min(255, v + 70)) : [255, 214, 80];
-      g.fillStyle = rgbs(col); g.fillText(q.text, 0, 0);
-      if (q.sub) { g.font = '900 16px ' + FONT; g.lineWidth = 5; g.strokeText(q.sub, 0, 24); g.fillStyle = '#fff'; g.fillText(q.sub, 0, 24); }
+      const slide = k < 1 ? (1 - k) * 14 : 0, y0 = cy + q.slot * 56 - (q.big ? 0 : 38) - slide;
+      g.save(); g.globalAlpha = clamp(a, 0, 1); g.imageSmoothingEnabled = false;
+      const bn = this._banner(q.text); let y = y0;
+      const col = q.col === 0 || q.col === 1 ? rgbs(this.teamCol[q.col].map(v => Math.min(255, v + 70))) : rgbs([255, 214, 80]);
+      if (bn) { const [w, h] = art.size(bn[0], bn[1]); const sc = bn[0] === 'downsBanner' ? 0.5 : 1; art.frame(g, bn[0], bn[1], Math.round(W / 2 - w * sc / 2), Math.round(y0 - h * sc / 2), sc); y = y0 + h * sc / 2 + 4; }
+      else { const sc = art.textW(q.text, 2) <= W - 24 ? 2 : 1; art.text(g, q.text, W / 2, y0 - 8 * sc, { sc, col, align: 'c', shade: '#000' }); y = y0 + 8 * sc + 4; }
+      if (q.sub) art.text(g, q.sub, W / 2, y, { sc: 1, col: '#ffffff', align: 'c', shade: '#000' });
       g.restore();
     }
   }

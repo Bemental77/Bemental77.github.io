@@ -7,7 +7,13 @@
 //   audio.playVoice('kid07', {vol})     random line from audio.json voice.kid07
 //   audio.playMusic('battle' | 'audio/music/x.wav', {loop:true, fade:300, vol})   crossfades from the current track
 //   audio.stopMusic({fade}) · audio.setVolume('music'|'sfx'|'voice'|'master', 0..1) · audio.preload(keysOrSrcs)
+//   audio.setMuted(bool) · audio.muted     MUTE IS NOT A VOLUME: it ramps the master gain to exactly 0 and back, so the master slider keeps its position.
 // Categories: music; sfx (audio.json "sfx"); voice (audio.json "voice" AND "announcer" = spoken lines).
+//
+// MASTER BUS: setVolume('master', p) takes the master SLIDER POSITION p (0..1, what the Master slider shows), not a gain. masterGain(p) is the law (the same as pokemonarena's
+//   audio_mixer.js gainFor): 0 at 0, a square law up to MASTER_UNITY (0.7 = gain 1.0, the loudness the game always had before there was a Master slider), then a straight climb to
+//   +3 dB at 100%. Graph:  sources -> music/sfx/voice buses -> master gain -> SOFT LIMITER (WaveShaper: identity to 0.8, then saturating toward 0.95, so the +3 dB and a pile of
+//   simultaneous hits never clip) -> speakers.   Every gain change (volumes, mute) is a 30 ms linear ramp from where the parameter is now: click-free.
 // Missing keys / files / no WebAudio => silent no-op (one console.warn per distinct missing item).
 
 const AC = typeof globalThis !== 'undefined' ? (globalThis.AudioContext || globalThis.webkitAudioContext) : null;
@@ -15,6 +21,19 @@ const CATS = ['music', 'sfx', 'voice'];
 const SECTION_CAT = { sfx: 'sfx', announcer: 'voice', voice: 'voice', music: 'music' };
 const LATE_SFX_MS = 450;     // a sound whose file finishes loading later than this after the request is dropped (it would feel wrong)
 const MIN_RETRIGGER_MS = 25; // same file twice within this window = one (stops machine-gun doubling on multi-hits)
+export const RAMP_MS = 30;           // every gain change is a linear ramp this long (click-free, still feels instant)
+export const MASTER_UNITY = 0.7;     // master slider position whose gain is exactly 1.0 (the old fixed level)
+export const GAIN_MAX = Math.pow(10, 3 / 20);   // +3 dB at master position 1.0
+export const LIMIT_KNEE = 0.8, LIMIT_CEIL = 0.95;
+const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
+/** master slider position (0..1) -> linear gain */
+export function masterGain(pos) {
+  const x = clamp01(Number(pos) || 0);
+  return x <= MASTER_UNITY ? (x / MASTER_UNITY) * (x / MASTER_UNITY) : 1 + (GAIN_MAX - 1) * ((x - MASTER_UNITY) / (1 - MASTER_UNITY));
+}
+/** soft limiter transfer curve over input -1..1: identity up to LIMIT_KNEE, then saturating toward LIMIT_CEIL (never reaches full scale) */
+export function limit(x) { const a = Math.abs(x); if (a <= LIMIT_KNEE) return x; const y = LIMIT_KNEE + (LIMIT_CEIL - LIMIT_KNEE) * Math.tanh((a - LIMIT_KNEE) / (LIMIT_CEIL - LIMIT_KNEE)); return x < 0 ? -y : y; }
+export function limiterCurve(n = 4097) { const c = typeof Float32Array !== 'undefined' ? new Float32Array(n) : new Array(n); for (let i = 0; i < n; i++) c[i] = limit(-1 + (2 * i) / (n - 1)); return c; }
 
 let defaultBase = '';
 try { defaultBase = new URL('../assets/', import.meta.url).href; } catch (e) { defaultBase = '/backyardsmash/assets/'; }
@@ -41,7 +60,8 @@ export class AudioManager {
     this._fetch = opts.fetch || (typeof fetch === 'function' ? (u) => fetch(u) : null);
     this._ACClass = opts.AudioContext || AC;
     this.ctx = opts.ctx || null;
-    this.vol = { master: 1, music: 0.7, sfx: 0.9, voice: 1, ...(opts.volumes || {}) };
+    this.vol = { master: MASTER_UNITY, music: 0.7, sfx: 0.9, voice: 1, ...(opts.volumes || {}) };
+    this.muted = !!opts.muted;
     this.maxVoices = opts.maxVoices || 28;
     this.warn = opts.warn || ((m) => console.warn('[audio] ' + m));
     this.maxWarnings = opts.maxWarnings ?? 8;
@@ -57,6 +77,7 @@ export class AudioManager {
     this._wanted = null;        // music requested while still locked
     this._graph = null;
     this.stats = { requested: 0, loaded: 0, failed: 0 };
+    this.overrides = null;
     this._unlockHook = null;
     this.setIndex(index);
     if (opts.autoUnlock !== false && typeof window !== 'undefined') this._hookUnlock();
@@ -66,6 +87,8 @@ export class AudioManager {
   setIndex(index) {
     this.index = index && typeof index === 'object' ? index : null;
   }
+  /** Per-stage sound sets (stages.json "sfx": key -> [src,...]), e.g. the ISO's ball-hits-ground sounds per surface. A key present here wins over audio.json (an empty list = silent). null clears. */
+  setSfxOverrides(map) { this.overrides = map && typeof map === 'object' ? map : null; }
   get available() { return !!this.index; }
   get state() { return this.ctx ? this.ctx.state : 'none'; }
   get nowPlaying() { return this._music ? this._music.src : null; }
@@ -81,13 +104,27 @@ export class AudioManager {
   }
   _buildGraph() {
     const c = this.ctx; if (!c || this._graph) return;
-    const master = c.createGain(); master.connect(c.destination);
-    const g = { master };
+    const master = c.createGain();
+    // master -> soft limiter -> speakers (a context without createWaveShaper keeps master -> speakers)
+    let out = c.destination, limiter = null;
+    if (typeof c.createWaveShaper === 'function') { try { limiter = c.createWaveShaper(); limiter.curve = limiterCurve(); limiter.oversample = 'none'; limiter.connect(c.destination); out = limiter; } catch (e) { limiter = null; out = c.destination; } }
+    master.connect(out);
+    const g = { master, limiter };
     for (const k of CATS) { g[k] = c.createGain(); g[k].connect(master); }
     this._graph = g;
-    master.gain.value = this.vol.master;
+    master.gain.value = this._masterTarget();
     for (const k of CATS) g[k].gain.value = this.vol[k];
     if (c.addEventListener) c.addEventListener('statechange', () => { if (c.state !== 'running') this._hookUnlock(); });
+  }
+  _masterTarget() { return this.muted ? 0 : masterGain(this.vol.master); }
+  /** click-free move of an AudioParam to v: a RAMP_MS linear ramp from where it is now (a double without automation methods just gets the value) */
+  _ramp(param, v) {
+    const ctx = this.ctx; if (!param) return;
+    try {
+      const t = ctx.currentTime, now = param.value;
+      if (typeof param.cancelAndHoldAtTime === 'function') param.cancelAndHoldAtTime(t); else param.cancelScheduledValues(t);
+      param.setValueAtTime(now, t); param.linearRampToValueAtTime(v, t + RAMP_MS / 1000);
+    } catch (e) { try { param.value = v; } catch (e2) { /* ignore */ } }
   }
   /** Create/resume the AudioContext. Call from a user gesture (it is also hooked to the first pointer/key/touch automatically). */
   async unlock() {
@@ -115,6 +152,7 @@ export class AudioManager {
   /** key -> { srcs:[...], category, name } or null. Accepts 'hitLight', 'sfx.hitLight', 'announcer.go', 'voice.kid07', 'music.battle' or a path. */
   resolve(key, defaultCategory = 'sfx') {
     if (typeof key !== 'string' || !key) return null;
+    if (this.overrides) { const k = key.startsWith('sfx.') ? key.slice(4) : key; const o = this.overrides[k]; if (Array.isArray(o)) return { srcs: o.map(srcOf).filter(Boolean), category: 'sfx', name: key }; }
     const ix = this.index;
     if (ix) {
       const sec = (s, k) => { const v = ix[s] && ix[s][k]; return Array.isArray(v) ? v : null; };
@@ -253,9 +291,10 @@ export class AudioManager {
     const src = this._pick(r.name, r.srcs);
     return this.playSrc(src, { ...opts, category: opts.category || r.category });
   }
-  /** a random voice line of one kid (audio.json voice.<kidId>) */
+  /** a random voice line of one kid (audio.json voice.<kidId>; with { card: true } the card lines voice.<kidId>_card if that kid has any) */
   playVoice(kidId, opts = {}) {
-    const v = this.index && this.index.voice && this.index.voice[kidId];
+    const vx = this.index && this.index.voice;
+    const v = vx && ((opts.card && vx[kidId + '_card'] && vx[kidId + '_card'].length) ? vx[kidId + '_card'] : vx[kidId]);   // opts.card: the kid's spoken card lines ("Hi, I'm Kimmy.") when it has them
     const srcs = Array.isArray(v) ? v.map(srcOf).filter(Boolean) : [];
     if (!srcs.length) { if (this.index) this._warnOnce('no voice lines for ' + kidId); return null; }
     return this.playSrc(this._pick('voice:' + kidId, srcs), { ...opts, category: 'voice' });
@@ -319,16 +358,20 @@ export class AudioManager {
   }
 
   // ------------------------------------------------------------------ volume
+  /** master: v is the slider position 0..1 (see masterGain); music / sfx / voice: v is the bus gain 0..1 */
   setVolume(category, v) {
     const k = category === 'announcer' ? 'voice' : category;
     if (!(k in this.vol)) return;
     const n = Math.max(0, Math.min(1, Number(v)));
     this.vol[k] = isFinite(n) ? n : this.vol[k];
-    if (this._graph && this.ctx) {
-      const p = this._graph[k].gain; try { p.cancelScheduledValues(this.ctx.currentTime); p.setTargetAtTime(this.vol[k], this.ctx.currentTime, 0.015); } catch (e) { p.value = this.vol[k]; }
-    }
+    if (this._graph && this.ctx) this._ramp(this._graph[k].gain, k === 'master' ? this._masterTarget() : this.vol[k]);
   }
   getVolume(category) { return this.vol[category === 'announcer' ? 'voice' : category]; }
+  /** mute / unmute: the master gain ramps to exactly 0 (and back to the slider's level); the slider position is untouched */
+  setMuted(on) {
+    this.muted = !!on;
+    if (this._graph && this.ctx) this._ramp(this._graph.master.gain, this._masterTarget());
+  }
   /** stop every one-shot (not the music) */
   stopAll(fadeMs = 0) { for (const h of [...this._active]) h.stop(fadeMs); }
 }

@@ -3,19 +3,37 @@
 (function () {
   const $ = id => document.getElementById(id);
   const cv = $('canvas'), qs = new URLSearchParams(location.search);
-  const bf = window.bf = { events: [], mode: null, muted: false };
+  const bf = window.bf = { events: [], mode: null, muted: false, volume: 1 };
+  // keep the WebGL drawing buffer readable so the page can LOOK at the game screen (js/bf-screens.js): the real game's online sign-in waits for screens instead of guessing with timers
+  { const gc = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, a) { if (this === cv && /webgl/i.test(String(t))) a = Object.assign({}, a, { preserveDrawingBuffer: true }); return gc.call(this, t, a); }; }
 
   // ScummVM clamps its window to the display size; on phones that shrinks the 640x480 game. Report a large screen to SDL.
   for (const k of ['width', 'height', 'availWidth', 'availHeight']) { try { const real = screen[k]; Object.defineProperty(screen, k, { get: () => Math.max(real, k.endsWith('idth') ? 1920 : 1080), configurable: true }); } catch (e) {} }
 
-  // ---------- audio master gain (mute) : installed BEFORE the engine creates its AudioContext ----------
+  // ---------- audio master gain (volume slider + mute) : installed BEFORE the engine creates its AudioContext ----------
+  // One volume for both games: the value is kept in 'bf_volume' AND as masterVol / muted inside Smash's settings object (bys.settings.v1), and read back from
+  // there first, so what is set here applies in Backyard Kids Smash and the other way round (Smash merges unknown fields; see NEEDS in the report).
+  const SET_KEY = 'bys.settings.v1', clamp01 = v => Math.max(0, Math.min(1, v));
+  function readShared() {
+    const r = { v: null, m: null };
+    try { const s = JSON.parse(localStorage.getItem(SET_KEY) || '{}') || {}; if (typeof s.masterVol === 'number' && isFinite(s.masterVol)) r.v = clamp01(s.masterVol); if (typeof s.muted === 'boolean') r.m = s.muted; } catch (e) {}
+    return r;
+  }
+  function writeShared() {
+    try { localStorage.setItem('bf_volume', String(bf.volume)); localStorage.setItem('bf_muted', bf.muted ? '1' : '0'); } catch (e) {}
+    try { // merge into Smash's settings (never replaces other fields; leaves a corrupt value alone)
+      const raw = localStorage.getItem(SET_KEY); let s = {}; if (raw) { s = JSON.parse(raw); if (!s || typeof s !== 'object' || Array.isArray(s)) return; }
+      s.masterVol = bf.volume; s.muted = bf.muted; localStorage.setItem(SET_KEY, JSON.stringify(s));
+    } catch (e) {}
+  }
   const masters = new WeakMap(); bf.audio = { ctxs: [] };
   const origConnect = AudioNode.prototype.connect;
+  const target = () => bf.muted ? 0 : bf.volume;
   function masterFor(ctx) {
     let m = masters.get(ctx);
     if (!m) {
       const g = ctx.createGain(), an = ctx.createAnalyser(), post = ctx.createAnalyser();
-      g.gain.value = bf.muted ? 0 : 1;
+      g.gain.value = target();
       origConnect.call(g, post); origConnect.call(post, ctx.destination); origConnect.call(g, an);
       m = { g, post }; masters.set(ctx, m); bf.audio.ctxs.push({ ctx, g, post });
     }
@@ -26,16 +44,26 @@
       return origConnect.call(this, masterFor(this.context).g, a, b), dest;
     return origConnect.call(this, dest, a, b);
   };
-  function applyMute() {
-    for (const c of bf.audio.ctxs) c.g.gain.value = bf.muted ? 0 : 1;
-    $('wave').style.display = bf.muted ? 'none' : ''; $('slash').style.display = bf.muted ? '' : 'none';
-    $('mute').setAttribute('aria-pressed', bf.muted);
-    try { localStorage.setItem('bf_muted', bf.muted ? '1' : '0'); } catch (e) {}
+  function paintVolume() {
+    const p = Math.round(bf.volume * 100), r = $('volume');
+    if (String(r.value) !== String(p)) r.value = String(p);
+    $('volpct').textContent = (bf.muted ? 'MUTE' : p + '%'); r.setAttribute('aria-valuetext', p + ' percent' + (bf.muted ? ', muted' : ''));
+    $('spkTxt').textContent = bf.muted ? 'MUTE' : 'SND';
+    $('mute').setAttribute('aria-pressed', bf.muted); $('mute').title = bf.muted ? 'Unmute (M)' : 'Mute (M)';
+    $('vol').dataset.muted = bf.muted ? '1' : '0';
   }
-  try { bf.muted = localStorage.getItem('bf_muted') === '1'; } catch (e) {}
+  function applyMute(persist = true) {
+    for (const c of bf.audio.ctxs) { try { c.g.gain.setTargetAtTime(target(), c.ctx.currentTime, 0.01); } catch (e) { c.g.gain.value = target(); } }
+    paintVolume(); if (persist) writeShared();
+  }
+  { const sh = readShared(); let v = sh.v; if (v === null) { try { const x = parseFloat(localStorage.getItem('bf_volume')); if (isFinite(x)) v = clamp01(x); } catch (e) {} } bf.volume = v === null ? 1 : v;
+    let m = sh.m; if (m === null) { try { m = localStorage.getItem('bf_muted') === '1'; } catch (e) { m = false; } } bf.muted = !!m; }
   bf.setMuted = v => { bf.muted = !!v; applyMute(); };
   bf.toggleMute = () => bf.setMuted(!bf.muted);
-  // measured output level (RMS 0..1) before and after mute gain, for testing
+  bf.setVolume = v => { bf.volume = clamp01(Math.round(Number(v) * 100) / 100 || 0); if (bf.volume > 0 && bf.muted) bf.muted = false; applyMute(); }; // dragging the volume up while muted brings the sound back
+  // another tab or the other game changed the shared value: follow it
+  addEventListener('storage', e => { if (e.key === SET_KEY || e.key === 'bf_volume' || e.key === 'bf_muted' || e.key === null) { const sh = readShared(); if (sh.v !== null) bf.volume = sh.v; if (sh.m !== null) bf.muted = sh.m; applyMute(false); } });
+  // measured output level (RMS 0..1) before and after the master gain, for testing
   bf.level = () => bf.audio.ctxs.map(c => { const a = new Float32Array(c.post.fftSize); c.post.getFloatTimeDomainData(a); let s = 0; for (const x of a) s += x * x; return { state: c.ctx.state, gain: c.g.gain.value, rmsAfterGain: Math.sqrt(s / a.length) }; });
 
   // ---------- layout: 4:3 letterboxed, crisp ----------
@@ -58,8 +86,12 @@
     else if (reqFs) { try { const p = reqFs.call(fsEl); p && p.catch && p.catch(() => {}); } catch (e) {} }
   }
   if (!reqFs) $('fs').style.display = 'none';
-  $('fs').onclick = toggleFs; $('mute').onclick = () => { bf.toggleMute(); };
-  applyMute();
+  $('fs').onclick = toggleFs; $('mute').onclick = () => { bf.toggleMute(); $('mute').blur(); if (gate.style.display === 'none') cv.focus(); };
+  { const r = $('volume'), back = () => { setTimeout(() => { r.blur(); if (gate.style.display === 'none') cv.focus(); }, 0); };
+    r.addEventListener('input', () => bf.setVolume(r.value / 100));
+    r.addEventListener('pointerup', back); r.addEventListener('pointercancel', back); // after a pointer use the keyboard goes back to the game (arrows would keep moving the slider)
+    r.addEventListener('wheel', e => { e.preventDefault(); bf.setVolume(Math.max(0, Math.min(1, bf.volume + (e.deltaY < 0 ? 0.05 : -0.05)))); }, { passive: false }); }
+  applyMute(false);
 
   // ---------- data loading ----------
   const gate = $('gate'), msg = $('msg'), fill = $('fill');
@@ -132,24 +164,107 @@
     return out;
   };
 
+  // ---------- saves + records panel ----------
+  const fmtT = t => { try { return new Date(t).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' }); } catch (e) { return ''; } };
+  const fmtSize = n => n < 1024 ? n + ' B' : (n / 1024).toFixed(1) + ' KB';
+  const panel = $('panel');
+  function paintSaves() {
+    const list = BFSave.list(), L = $('saveList'); L.replaceChildren();
+    $('saveInfo').textContent = 'The game\'s own saves (coaches, seasons, record book, hall of fame) are kept in this browser (' + (BFSave.backend === 'indexeddb' ? 'IndexedDB' : BFSave.backend === 'localstorage' ? 'localStorage' : 'NOT SAVED: storage unavailable') + ') and come back after a reload. Export them to keep a copy or move them to another device.' + (BFSave.error ? ' (' + BFSave.error + ')' : '');
+    if (!list.length) { const d = document.createElement('div'); d.className = 'dim'; d.textContent = 'No saved files yet. Save inside the game (coach / season) and they appear here.'; L.append(d); }
+    for (const f of list) { const r = document.createElement('div'); r.className = 'srow'; const a = document.createElement('span'); a.textContent = f.name; const b = document.createElement('span'); b.textContent = fmtSize(f.size) + (f.t ? ' - ' + fmtT(f.t) : ''); r.append(a, b); L.append(r); }
+  }
+  const sm = t => { $('saveMsg').textContent = t; };
+  function paintRecords() {
+    const R = $('pRecords'); R.replaceChildren(); const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
+    const pf = BFRecords.profile(), s = BFRecords.stats(), pct = s.matches ? Math.round(s.wins / s.matches * 100) + '%' : '-';
+    R.append(el('p', 'dim', 'Records for ' + pf.name + (pf.id === 'guest' ? ' (pick a profile in Backyard Kids Smash to keep records under your name)' : '') + '. Counted from every finished match: online matches (the score the game itself reports) '
+      + (bf.offlineResults ? 'and matches against the computer.' : 'only; the real game does not report the result of a match against the computer to the page, so those are not counted (see Records note).')));
+    const grid = el('div', 'rgrid');
+    const cell = (k, v) => { const c = el('div', 'rcell'); c.append(el('b', '', v), el('small', '', k)); grid.append(c); };
+    cell('Played', s.matches); cell('Won', s.wins); cell('Lost', s.losses); cell('Tied', s.ties); cell('Win rate', pct);
+    cell('Points for', s.pf); cell('Points against', s.pa); cell('Win streak', s.streak); cell('Best streak', s.bestStreak); cell('Biggest win', s.bestMargin ? '+' + s.bestMargin : '-');
+    cell('ONLINE W-L-T', s.online.w + '-' + s.online.l + '-' + s.online.t); cell('CPU W-L-T', s.cpu.w + '-' + s.cpu.l + '-' + s.cpu.t);
+    R.append(grid); R.append(el('b', '', 'Recent matches'));
+    if (!s.history.length) R.append(el('div', 'dim', 'None yet.'));
+    for (const h of s.history.slice(0, 12)) R.append(el('div', 'srow', '')), R.lastChild.append(el('span', '', (h.res === 'W' ? 'WIN ' : h.res === 'L' ? 'LOSS ' : 'TIE ') + h.my + '-' + h.their + ' vs ' + (h.opp || 'CPU')), el('span', '', (h.mode === 'online' ? 'ONLINE ' : 'CPU ') + fmtT(h.t)));
+    const rs = el('button', 'lbtn red', 'Reset my football records'); rs.onclick = () => { if (confirm('Erase the football records of ' + pf.name + '?')) { BFRecords.reset(pf.id); paintRecords(); } };
+    R.append(rs);
+  }
+  function openPanel(tab) { panel.hidden = false; showTab(tab || 'saves'); }
+  function showTab(t) { $('pSaves').hidden = t !== 'saves'; $('pRecords').hidden = t !== 'records'; $('tabSaves').classList.toggle('on', t === 'saves'); $('tabRecords').classList.toggle('on', t === 'records'); if (t === 'saves') paintSaves(); else paintRecords(); }
+  function closePanel() { panel.hidden = true; if (gate.style.display === 'none') cv.focus(); }
+  $('savesBtn').onclick = () => openPanel('saves'); $('gateSaves').onclick = () => openPanel('saves'); $('pclose').onclick = closePanel;
+  $('tabSaves').onclick = () => showTab('saves'); $('tabRecords').onclick = () => showTab('records');
+  panel.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') closePanel(); }); panel.addEventListener('keyup', e => e.stopPropagation());
+  panel.addEventListener('pointerdown', e => { if (e.target === panel) closePanel(); });
+  $('ui').addEventListener('click', e => { if (e.detail > 0 && gate.style.display === 'none' && e.target.closest('button,a') && panel.hidden) setTimeout(() => { try { document.activeElement.blur(); } catch (x) {} cv.focus(); }, 0); });
+  $('saveExport').onclick = async () => {
+    await BFSave.flush(); const list = BFSave.list(); if (!list.length) { sm('Nothing to export yet.'); return; }
+    const blob = new Blob([BFSave.exportJSON()], { type: 'application/json' }), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'backyard-football-saves-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    sm('Exported ' + list.length + ' file(s).');
+  };
+  $('saveImport').onclick = () => $('saveFile').click();
+  $('saveFile').onchange = async () => {
+    const f = $('saveFile').files[0]; $('saveFile').value = ''; if (!f) return;
+    try {
+      if (f.size > 40 << 20) throw new Error('That file is too big to be a save export.');
+      const r = BFSave.importJSON(await f.text(), FSref); await r.pending;
+      sm('Imported ' + r.count + ' file(s).' + (bf.started ? ' Reload this page so the game loads them.' : ' They load when you start the game.')); paintSaves();
+    } catch (e) { sm('Import failed: ' + (e && e.message || e)); }
+  };
+  BFSave.on(ev => { if (!panel.hidden && !$('pSaves').hidden) paintSaves(); if (ev.type === 'saved') { bf.savedAt = Date.now(); bf.savedNames = ev.names; try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {} } });
+  BFRecords.on(() => { if (!panel.hidden && !$('pRecords').hidden) paintRecords(); });
+  bf.openPanel = openPanel;
+
+  // ---------- records: which profile, and the match results the game reports ----------
+  // The profile is the one active in the shared profile store (backyardsmash/profiles.js, P1 slot), else Guest. Entries are kept in bf-records.js (bf.records.v1); if the shared store
+  // offers recordGame(game, profileId, entry) it is called too (see NEEDS_FROM_OTHERS in the report), so the profile page can show them.
+  import('../../backyardsmash/profiles.js').then(m => {
+    const P = m.profiles || m.default; if (!P || !P.activeProfile) return; bf.profiles = P;
+    const upd = () => { let a = null; try { a = P.activeProfile(0); } catch (e) {} BFRecords.setProfile(a && a.id && !a.guest && a.id !== 'g' && a.id !== 'guest' ? { id: a.id, name: a.name } : null); };
+    upd(); P.addEventListener('change', upd);
+  }).catch(e => { bf.profileError = String(e && e.message || e); });
+  // The game's own end-of-match report (HE script matchup.scu, online games only): kludge 2001 2225 <user> <array> -> BYOnline 'game_results' {user, fields[32]}, sent once for each of the two players.
+  //   fields[0] = 1 if that player's team has the higher points, fields[1] = that team's points (stat 15 of lsc2079, the one the winner is decided by), fields[27] = the other team's points.
+  // We read my message (user === my id) and cross-check with the opponent's (its fields[1] must be my fields[27]).
+  const pendRes = {}; let pendT = null, resN = 0;
+  function finishResults(ev, ids) {
+    clearTimeout(pendT); const me = pendRes.me, pe = pendRes.peer; pendRes.me = pendRes.peer = null; if (!me && !pe) return;
+    const my = me ? me[1] : pe[27], their = me ? me[27] : pe[1];
+    const agree = me && pe ? (me[1] === pe[27] && me[27] === pe[1]) : null;
+    const out = BFRecords.record({ id: 'on:' + ev.peer.id + ':' + (bf.bridgeAt | 0) + ':' + (++resN), mode: 'online', opp: ev.peer.name, my, their });
+    bf.lastResult = { my, their, agree, dup: out.dup, mine: me, theirs: pe };
+    try { const P = bf.profiles, pr = BFRecords.profile(); if (!out.dup && P && typeof P.recordGame === 'function') P.recordGame('football', pr.id, Object.assign({ online: true }, out.entry)); } catch (e) {}
+    toast((my > their ? 'You won ' : my < their ? 'You lost ' : 'Tied ') + my + '-' + their + ' vs ' + ev.peer.name + '. Online record ' + BFRecords.line() + '.');
+  }
+  function onResults(ev, j, ids) {
+    if (!j || !Array.isArray(j.fields) || j.fields.length < 28) { (bf.blog = bf.blog || []).push('game_results ignored (bad shape)'); return; }
+    const f = j.fields.map(x => Number(x) | 0); pendRes[Number(j.user) === ids.myId ? 'me' : 'peer'] = f;
+    clearTimeout(pendT); if (pendRes.me && pendRes.peer) finishResults(ev, ids); else pendT = setTimeout(() => finishResults(ev, ids), 2500);
+  }
+
   // ---------- engine (booted after the player picks single player or online) ----------
   let startEv = null, bridge = null, onlineMod = null, booted = false;
   function boot(isOnline) {
     if (booted) return; booted = true; bf.online = !!isOnline;
     $('bar').hidden = false; $('choose').hidden = true;
     window.Module = {
-      canvas: cv, noInitialRun: true, print: t => console.log(t), printErr: t => console.log('E:' + t),
-      onExit: c => { bf.exitCode = c; if (c !== 0) fail(new Error('Game exited with code ' + c)); else { gate.style.display = ''; msg.textContent = 'Game closed. Reload to play again.'; $('play').hidden = true; } },
+      canvas: cv, noInitialRun: true, print: t => { console.log(t); bf.onEngineText && bf.onEngineText(t); }, printErr: t => { console.log('E:' + t); bf.onEngineText && bf.onEngineText(t); },
+      onExit: c => { bf.exitCode = c; if (c !== 0) fail(new Error('Game exited with code ' + c)); else { bf.sess.clear(); gate.style.display = ''; msg.textContent = 'Game closed. Reload to play again.'; $('play').hidden = true; } },
       onAbort: w => fail(new Error('Engine aborted: ' + w)),
       preRun: [function () {
         Module.addRunDependency('data'); FSref = Module.FS;
         loadData(Module.FS).then(() => {
+          return BFSave.ready.then(() => { try { bf.restored = BFSave.restore(Module.FS); BFSave.watch(Module.FS); } catch (e) { console.error('saves', e); bf.restoreError = String(e); } });
+        }).then(() => {
           Module.FS.writeFile('/scummvm.ini', '[scummvm]\nfullscreen=false\ngfx_mode=1x\naspect_ratio=false\nconfirm_exit=false\nsavepath=/saves\n');
           try { Module.FS.mkdir('/saves'); } catch (e) {}
           Module.removeRunDependency('data');
         }).catch(fail);
       }],
-      onRuntimeInitialized() { ready = true; fill.style.width = '100%'; bf.readyAt = performance.now(); if (isOnline) { msg.textContent = startEv ? 'Starting match...' : 'Game loaded. Waiting in the lobby.'; tryStartOnline(); } else { msg.textContent = 'Ready'; $('play').hidden = false; } }
+      onRuntimeInitialized() { ready = true; fill.style.width = '100%'; bf.readyAt = performance.now(); if (isOnline) { msg.textContent = startEv ? 'Starting match...' : 'Game loaded. Waiting in the lobby.'; tryStartOnline(); } else { msg.textContent = 'Ready'; $('play').hidden = false; if (bf.resume && bf.resume.mode === 'single') { msg.textContent = 'Welcome back, coach!'; setTimeout(callMain, 50); } } }
     };
     if (!window.WebAssembly) fail(new Error('This browser has no WebAssembly.'));
     else { const sc = document.createElement('script'); sc.src = (isOnline ? 'engine-online/' : 'engine/') + 'scummvm.js'; sc.onerror = () => fail(new Error('Could not load ' + sc.src)); document.body.appendChild(sc); }
@@ -162,16 +277,27 @@
   $('play').onclick = callMain;
   bf.resumeAudio = () => bf.audio.ctxs.forEach(c => c.ctx.state === 'suspended' && c.ctx.resume().catch(() => {}));
   addEventListener('pointerdown', bf.resumeAudio, true); addEventListener('keydown', bf.resumeAudio, true);
-  $('modeSingle').onclick = () => { msg.textContent = 'Starting...'; boot(false); };
-  $('modeOnline').onclick = () => { $('choose').hidden = true; msg.textContent = ''; boot(true); openLobby(); };
+  // REFRESH: this tab remembers it was in a game (sessionStorage 'bf.session.v1'; the last one also in localStorage 'bf.last.v1') and boots straight back into it after F5 / the refresh button.
+  // The "Start screen" button (gate.js) clears it. ?mode=... in the URL wins over the memory.
+  const SESS = 'bf.session.v1';
+  bf.sess = { get() { try { return JSON.parse(sessionStorage.getItem(SESS) || 'null'); } catch (e) { return null; } },
+    set(o) { try { sessionStorage.setItem(SESS, JSON.stringify(o)); } catch (e) {} try { localStorage.setItem('bf.last.v1', JSON.stringify(o)); } catch (e) {} },
+    clear() { try { sessionStorage.removeItem(SESS); } catch (e) {} } };
+  bf.resume = qs.has('mode') ? null : bf.sess.get();
+  $('modeSingle').onclick = () => { bf.sess.set({ mode: 'single' }); msg.textContent = 'Starting...'; boot(false); };
+  $('modeOnline').onclick = () => { bf.sess.set({ mode: 'online' }); $('choose').hidden = true; msg.textContent = ''; boot(true); openLobby(); };
   if (qs.get('mode') === 'single') setTimeout(() => $('modeSingle').click(), 0);
   if (qs.get('mode') === 'online') setTimeout(() => $('modeOnline').click(), 0);
+  if (bf.resume && (bf.resume.mode === 'single' || bf.resume.mode === 'online')) { gate.classList.add('resuming'); msg.textContent = 'Welcome back, coach! Returning to your game...'; setTimeout(() => $(bf.resume.mode === 'online' ? 'modeOnline' : 'modeSingle').click(), 0); }
 
   // ---------- online: the site lobby (backyardsmash/online.js) + the BSO bridge ----------
   function tryStartOnline() {
     if (!ready || !startEv || bridge) return;
     const ev = startEv, mine = onlineMod.online.me.name;
-    bridge = BSOBridge.attach(Module, ev.session, { slot: ev.slot, name: mine, peerName: ev.peer.name, log: t => { (bf.blog = bf.blog || []).push(t); if (bf.blog.length > 300) bf.blog.shift(); } });
+    bf.bridgeAt = Date.now(); bridge = BSOBridge.attach(Module, ev.session, { slot: ev.slot, name: mine, peerName: ev.peer.name,
+      meta: { name: mine, rec: BFRecords.line() }, onLogin: j => window.BFSignIn && BFSignIn.onLogin(j), onSync: m => window.BFSignIn && BFSignIn.onSync(m), onPeerMeta: m => { bf.peerMeta = m; if (m && typeof m.rec === 'string' && /^\d{1,5}-\d{1,5}$/.test(m.rec)) toast(ev.peer.name + ' online record: ' + m.rec); },
+      onGameResults: (j, ids) => onResults(ev, j, ids), onGameStarted: j => { bf.matchStarted = Date.now(); }, onGameFinished: j => { bf.matchFinished = Date.now(); },
+      log: t => { (bf.blog = bf.blog || []).push(t); if (bf.blog.length > 300) bf.blog.shift(); } });
     bf.bridge = bridge; callMain(); autoPilot(ev);
   }
   async function openLobby() {
@@ -183,13 +309,14 @@
       L.replaceChildren();
       const input = el('input', { type: 'text', maxLength: 16, value: online.me.name, autocomplete: 'off', spellcheck: false });
       const enter = el('button', { className: 'lbtn', textContent: 'ENTER LOBBY' });
-      enter.onclick = () => { online.setName(input.value); online.start(); entered = true; render(); };
+      enter.onclick = () => { online.setName(input.value); bf.sess.set({ mode: 'online', name: online.me.name, entered: true }); online.start(); entered = true; render(); };
       input.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') enter.click(); };
       if (!entered) { L.append(el('b', { textContent: 'Online lobby' }), el('div', {}, 'Your name: ', input), el('div', { className: 'dim', textContent: 'Your display name and a random id are visible to everyone in the lobby. Nothing else is shared.' }), enter); return; }
       const st = online.status, ps = online.players();
       L.append(el('div', { className: 'chip', textContent: st === 'ready' ? 'Online: ' + (ps.length + 1) + ' in the lobby (you are ' + online.me.name + ')' : st === 'error' ? 'Offline: could not reach the lobby board' : 'Connecting...' }));
       const q = el('button', { className: 'lbtn' + (handle ? ' on' : ''), textContent: handle ? 'Searching... CANCEL' : 'QUICK MATCH', disabled: st !== 'ready' });
       q.onclick = () => { if (handle) { handle.cancel(); handle = null; setMsg('Search cancelled.'); } else { handle = online.findMatch('football', {}); setMsg('Searching for another Football player...'); } render(); };
+      L.append(el('div', { className: 'rec', textContent: 'Your online record: ' + BFRecords.line() + (BFRecords.profile().id === 'guest' ? ' (Guest)' : ' (' + BFRecords.profile().name + ')') }));
       L.append(q);
       if (inc) { const d = el('div', { className: 'dlg' }, el('b', { textContent: inc.from.name + ' wants to play Football' }));
         const a = el('button', { className: 'lbtn', textContent: 'Accept' }), n = el('button', { className: 'lbtn red', textContent: 'Decline' });
@@ -202,12 +329,13 @@
         b.onclick = async () => { if (handle) { handle.cancel(); handle = null; } pending = p; setMsg('Waiting for ' + p.name + ' to answer...'); render();
           let r; try { r = await online.challenge(p.id, 'football', {}); } catch (e) { r = { accepted: false, reason: 'offline' }; }
           pending = null; setMsg(r.accepted ? 'Connecting to ' + p.name + '...' : p.name + ': ' + r.reason); render(); };
-        L.append(el('div', { className: 'row' }, el('div', {}, p.name, el('small', { textContent: p.busy ? (p.game === 'football' ? 'in a Football match' : 'busy') : p.searching ? 'searching for a match' : 'in the lobby' })), b));
+        L.append(el('div', { className: 'row' }, el('div', {}, p.name, p.record ? el('span', { className: 'rec', textContent: '  ' + p.record }) : '', el('small', { textContent: p.busy ? (p.game === 'football' ? 'in a Football match' : 'busy') : p.searching ? 'searching for a match' : 'in the lobby' })), b));
       }
       L.append(msgEl);
     };
     let entered = online.status !== 'off', handle = null, pending = null, inc = null; const msgEl = el('div', { className: 'dim' });
     const setMsg = t => { msgEl.textContent = t; };
+    if (typeof online.setRecord === 'function') { const pub = () => { try { const o = BFRecords.stats().online; online.setRecord(o.w, o.l); } catch (e) {} }; pub(); BFRecords.on(pub); }
     online.on('players', () => entered && render()); online.on('status', () => entered && render());
     online.on('challenge', c => { if (c.game !== 'football' || inc) return online.decline(c.id); inc = c; render(); });
     online.on('cancelled', () => { inc = null; setMsg('The challenge was withdrawn or timed out.'); render(); });
@@ -220,6 +348,7 @@
     render();
     if (qs.has('name')) { online.setName(qs.get('name')); }
     if (qs.has('autoenter')) { online.setName(qs.get('name') || online.me.name); online.start(); entered = true; render(); }
+    else if (bf.resume && bf.resume.mode === 'online' && bf.resume.entered && !entered) { online.setName(bf.resume.name || online.me.name); bf.sess.set({ mode: 'online', name: online.me.name, entered: true }); online.start(); entered = true; render(); } // refresh: back into the lobby under the same name
   }
   bf.autoStatus = '';
   // AUTO-CONNECT: the game's own online mode wants a sign-in, the neighborhood map, a phone call and a team draft. This replays those clicks
@@ -234,7 +363,10 @@
     const C = (who, x, y, after) => ({ who, run: () => clk(x, y), after });
     const W = ms => ({ who: '', run: null, after: ms });
     const steps = [
-      { who: '*', run: async () => { await sl(8000); await esc(); await sl(1500); await esc(); await sl(6000); await clk(345, 190); await sl(4000); await clk(200, 105); await sl(1500); await typ(nm); await clk(390, 341); await sl(500); await typ('pw'); await sl(400); await clk(565, 421); await sl(7000); await clk(600, 440); await sl(4000); await clk(195, 162); await sl(5000); await clk(280, 188); await sl(6000); }, after: 0 },
+      { who: '*', run: async () => { // the sign-in is made from the PROFILE and waits for each screen it needs (js/bf-signin.js); both players then start the fixed-timing clicks below together (barrier)
+        const r = window.BFSignIn ? await BFSignIn.run({ lobbyName: onlineMod.online.me.name }) : 'failed';
+        if (r !== 'ok') { bf.auto.abort = r; toast(r === 'manual' ? 'Auto sign-in stopped: you are in control.' : 'Auto sign-in did not finish: use Retry in the sign-in bar, or sign in yourself.'); return; }
+        await BFSignIn.barrier('signed-in', 60000); await sl(1500); await clk(600, 440); await sl(4000); await clk(195, 162); await sl(5000); await clk(280, 188); await sl(6000); }, after: 0 },
       { who: 'a', run: async () => { await clk(500, 195); await sl(2500); await clk(215, 440); await sl(3000); }, after: 0, dur: 6800 },
       { who: 'b', run: async () => { await clk(215, 440); await sl(3000); await clk(615, 440); await sl(10000); }, after: 0, dur: 14300 },
       C('a', 625, 440, 0), C('b', 625, 440, 4000), C('b', 255, 420, 8000), C('b', 440, 170, 3500), C('b', 308, 423, 3500),
@@ -247,7 +379,7 @@
     toast('Auto-connecting you to your opponent... then pick your players yourself. (?auto=0 = do it by hand)');
     (async () => {
       for (let i = 0; i < steps.length; i++) {
-        const s = steps[i]; bf.auto.step = i;
+        if (bf.auto.abort) break; const s = steps[i]; bf.auto.step = i;
         if (s.run && (s.who === '*' || s.who === me)) { try { await s.run(); } catch (e) { bf.auto.err = String(e); } if (s.who !== '*') await sl(s.after); }
         else await sl(s.dur || (s.after + (s.run ? 700 : 0)));
       }
@@ -271,19 +403,20 @@
   }
   function moveTo(x, y) { cur.x = Math.max(0, Math.min(GW() - 1, x)); cur.y = Math.max(0, Math.min(GH() - 1, y)); fire('mousemove'); }
   const click = (b = 0) => { fire('mousedown', b); setTimeout(() => fire('mouseup', b), 60); };
-  bf.cur = cur; bf.moveTo = moveTo; bf.click = click;
+  bf.cur = cur; bf.moveTo = moveTo; bf.click = click; bf.fire = fire; bf.toast = toast;
   // real mouse keeps the virtual cursor in sync (native events go straight to the engine)
   addEventListener('mousemove', e => { if (e.isTrusted) { const p = fromClient(e.clientX, e.clientY); cur.x = p[0]; cur.y = p[1]; } }, true);
 
   // TOUCH: tap = click, drag = move, hold / second finger = right click
-  const T = { id: null, sx: 0, sy: 0, t0: 0, moved: false, hold: null, right: false, ids: new Set() };
-  const onUi = e => e.target.closest && e.target.closest('.ui,.gate,.rotate');
+  const T = { id: null, sx: 0, sy: 0, t0: 0, moved: false, hold: null, right: false, out: false, ids: new Set() }; bf.T = T;
+  const onUi = e => e.target.closest && e.target.closest('.ui,.gate,.rotate,.tc,.tc-show,.tc-legend,.si,.panel');
   addEventListener('touchstart', e => {
     if (onUi(e)) return; e.preventDefault(); bf.resumeAudio();
     for (const t of e.changedTouches) {
       if (T.id === null) {
         T.id = t.identifier; T.sx = t.clientX; T.sy = t.clientY; T.t0 = performance.now(); T.moved = false; T.right = false;
-        const p = fromClient(t.clientX, t.clientY); moveTo(p[0], p[1]);
+        const rc = cv.getBoundingClientRect(); T.out = t.clientX < rc.left || t.clientX > rc.right || t.clientY < rc.top || t.clientY > rc.bottom; // a tap in the black side area (outside the picture) clicks where the pointer already is: tap anywhere to advance a dialog
+        if (!T.out) { const p = fromClient(t.clientX, t.clientY); moveTo(p[0], p[1]); }
         T.hold = setTimeout(() => { if (!T.moved && T.id !== null) { T.right = true; click(2); } }, 550);
       } else if (!T.right) { T.right = true; clearTimeout(T.hold); click(2); } // second finger = right click
     }
@@ -292,14 +425,14 @@
     if (onUi(e)) return; e.preventDefault();
     for (const t of e.changedTouches) if (t.identifier === T.id) {
       if (Math.hypot(t.clientX - T.sx, t.clientY - T.sy) > 10) { T.moved = true; clearTimeout(T.hold); }
-      if (T.moved) { const p = fromClient(t.clientX, t.clientY); moveTo(p[0], p[1]); }
+      if (T.moved && !T.out) { const p = fromClient(t.clientX, t.clientY); moveTo(p[0], p[1]); }
     }
   }, { passive: false });
   const tend = e => {
     if (onUi(e)) return; e.preventDefault();
     for (const t of e.changedTouches) if (t.identifier === T.id) {
       clearTimeout(T.hold);
-      if (e.type === 'touchend' && !T.right && !T.moved) click(0);
+      if (e.type === 'touchend' && !T.right && !T.moved) { const rb = bf.armRight; if (rb) { bf.armRight = false; try { bf.onArm && bf.onArm(); } catch (x) {} } click(rb ? 2 : 0); } // armRight = the RIGHT-CLICK button of the touch bar: the next tap is a right click
       T.id = null;
     }
   };
@@ -309,11 +442,26 @@
   const keys = new Set(), MOVE = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1], KeyA: [-1, 0], KeyD: [1, 0], KeyW: [0, -1], KeyS: [0, 1] };
   const syn = (type, key, code, kc) => document.dispatchEvent(new KeyboardEvent(type, { key, code, keyCode: kc, which: kc, bubbles: true, cancelable: true }));
   bf.key = syn;
+  // REFRESH: the engine (SDL) swallows F5 / Ctrl+R before the browser sees them. Catch them first (window capture runs before the engine's listeners) and reload ourselves; plus a visible refresh button for phones (no pull-to-refresh here).
+  const doReload = () => { try { location.reload(); } catch (e) { location.href = location.href; } };
+  addEventListener('keydown', e => { if (e.key === 'F5' || ((e.ctrlKey || e.metaKey) && (e.code === 'KeyR'))) { if (!e.isTrusted) return; e.stopImmediatePropagation(); e.preventDefault(); doReload(); } }, true);
+  $('reload').onclick = doReload;
+  // The game's own script error (e.g. "Local script 2093 is not in room 30") drops ScummVM into its debugger console, which covers the top of the screen. Type "exit" + Enter into it so play continues.
+  bf.debuggerCloses = 0; let dbgBusy = false;
+  bf.onEngineText = async t => {
+    if (dbgBusy || !/Debugger started|type 'exit' to return/i.test(String(t))) return;
+    dbgBusy = true; bf.debuggerCloses++;
+    const sl = ms => new Promise(r => setTimeout(r, ms));
+    try { await sl(300); for (const ch of 'exit') { const up = ch.toUpperCase(), kc = up.charCodeAt(0); syn('keydown', ch, 'Key' + up, kc); await sl(30); syn('keyup', ch, 'Key' + up, kc); await sl(60); } syn('keydown', 'Enter', 'Enter', 13); await sl(40); syn('keyup', 'Enter', 'Enter', 13); } catch (e) {}
+    await sl(1500); dbgBusy = false;
+  };
   bf.kbMode = 'cursor';
   function toast(t) { let d = $('toast'); if (!d) { d = document.createElement('div'); d.id = 'toast'; d.className = 'rotate'; d.style.top = 'auto'; d.style.bottom = '10px'; document.body.appendChild(d); } d.textContent = t; d.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => d.hidden = true, t.length > 90 ? 9000 : 2200); }
+  const inUi = e => e.target && e.target.closest && e.target.closest('.ui,.panel');
   const handled = c => MOVE[c] || c === 'Enter' || c === 'Space' || c === 'NumpadEnter' || c === 'KeyX' || c === 'KeyQ';
   addEventListener('keydown', e => {
     if (!e.isTrusted && !e.__bf) return;
+    if (inUi(e)) return; // the volume slider / saves panel keep their own keys (arrows move the slider)
     if (gate.style.display === 'none' && e.code === 'KeyK' && !e.ctrlKey && !e.altKey && !e.metaKey) { if (!e.repeat) { bf.kbMode = bf.kbMode === 'cursor' ? 'game' : 'cursor'; keys.clear(); toast(bf.kbMode === 'cursor' ? 'Keyboard: cursor mode (arrows/WASD move, Enter/Space click). K = game keys' : 'Keyboard: game keys mode (keys go straight to the game). K = cursor mode'); } e.stopImmediatePropagation(); return; }
     if (bf.kbMode === 'game' && handled(e.code)) return;
     if (gate.style.display === 'none' && handled(e.code) && !e.ctrlKey && !e.altKey && !e.metaKey) e.stopImmediatePropagation();
@@ -326,6 +474,7 @@
     else if ((e.code === 'KeyX' || e.code === 'KeyQ') && !e.repeat) { fire('mousedown', 2); }
   }, true);
   addEventListener('keyup', e => {
+    if (inUi(e)) return;
     if (bf.kbMode === 'game' && handled(e.code)) return;
     if (gate.style.display === 'none' && handled(e.code)) e.stopImmediatePropagation();
     if (MOVE[e.code]) keys.delete(e.code);

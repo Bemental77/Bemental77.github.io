@@ -3,74 +3,114 @@
 //   p.setChoices(list, side)      list = plays from engine/footballplays.js (offChoices(...) or DEF_PLAYS), side 'off' | 'def'; cheap to call every frame (redraws only on a change)
 //   p.setState({ locked, picked, cursor, secs, head })      p.destroy()
 import { OFF_PLAYS } from '../engine/footballplays.js';
+import { loadImage } from '../engine/sprites.js';
+import { tinted, ensureFonts, fontsReady, FONT } from '../engine/hudart.js';
+import { loadIsoFx, isoFxReady, drawRing, drawRingDash, drawStar } from '../engine/isofx.js';
 
 const BASE_OFF_POS = OFF_PLAYS[3].pos;      // the plain formation (the Short Pass uses it unchanged)
 
-const COL = { WR1: '#ff6b5b', WR2: '#5aa7ff', RB: '#ffd23f', QB: '#ffffff', C: '#cfd8d0', G: '#cfd8d0' };
+const COL = { WR1: '#fc7474', WR2: '#7c7cfc', RB: '#f8f000', QB: '#ffffff', C: '#d0cccc', G: '#d0cccc' };   // the game's own player colours (6-digit hex: the ISO art is tinted with them)
 const W = 76, H = 52, LOS_Y = 33, SY = 1.72, SX = 2.35;      // logical px; 1 yard of depth = SY px, 1 yard across = SX px
 
 const px = (lat) => W / 2 + lat * SX;
 const py = (fwd) => LOS_Y - fwd * SY;
 
-function arrow(g, x0, y0, x1, y1, col, w = 1.6) {
-  g.strokeStyle = col; g.fillStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round';
-  g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
-  const a = Math.atan2(y1 - y0, x1 - x0), s = 3.6;
-  g.beginPath(); g.moveTo(x1, y1); g.lineTo(x1 - s * Math.cos(a - 0.5), y1 - s * Math.sin(a - 0.5)); g.lineTo(x1 - s * Math.cos(a + 0.5), y1 - s * Math.sin(a + 0.5)); g.closePath(); g.fill();
+// ---- ISO art for the diagram. EVERY pixel comes from the Backyard Football ISO (nothing is stroked / filled by code):
+//   background  assets/stages/dmitri_dome.png  field-art bitmap (grass + yard lines), cropped and turned so the field runs up the card
+//   players     engine/isofx drawRing          makeplay-res image1828 dotted ring, tinted to the role colour
+//   zones       engine/isofx drawRingDash      makeplay-res image1844 yellow dashed ring
+//   routes      engine/isofx drawStar          teamname-res image998 star mask, stamped along the path (dotted trail), + the cursors/moveUpWhite arrow as the arrow head
+//   lettering   assets/ui/fonts/bysbody.ttf    (kick cards)
+// Cards are drawn once the art has loaded (they repaint themselves when it arrives).
+const ISO = { p: null, ok: false, field: null, arrow: null };
+const waiting = new Set();
+function ensureIso() {
+  if (ISO.p) return ISO.p;
+  ISO.p = Promise.all([loadImage('stages/dmitri_dome.png'), loadImage('ui/cursors/moveUpWhite.png'), loadIsoFx(), ensureFonts()]).then(([f, a]) => {
+    ISO.field = f; ISO.arrow = a; ISO.ok = !!(f && isoFxReady());
+    const fns = [...waiting]; waiting.clear(); for (const fn of fns) { try { fn(); } catch (e) { /* ignore */ } }
+  }).catch((e) => { console.warn('[footballhud] ISO art failed to load', e); });
+  return ISO.p;
 }
-function path(g, pts, col, w = 1.6, dash) {
-  g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; g.setLineDash(dash || []);
-  g.beginPath(); pts.forEach((p, i) => { if (i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); }); g.stroke(); g.setLineDash([]);
-  if (pts.length > 1) { const a = pts[pts.length - 2], b = pts[pts.length - 1]; arrow(g, a[0] + (b[0] - a[0]) * 0.55, a[1] + (b[1] - a[1]) * 0.55, b[0], b[1], col, w); }
+const hexOf = (c) => (/^#[0-9a-f]{6}$/i.test(c) ? c : '#ffffff');
+
+function arrowHead(g, x1, y1, ang, col, size, alpha) {
+  const t = tinted(ISO.arrow, hexOf(col)); if (!t) return;
+  g.save(); g.globalAlpha *= alpha; g.imageSmoothingEnabled = false; g.translate(x1, y1); g.rotate(ang + Math.PI / 2);
+  g.drawImage(t, -size / 2, -size * 0.85, size, size); g.restore();
 }
+// dotted trail of ISO stars along a polyline; `step` bigger = sparser (dashed look)
+function trail(g, pts, col, size, step, alpha) {
+  let carry = 0;
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1], b = pts[i], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy); if (L < 0.01) continue;
+    for (let d = carry; d <= L; d += step) drawStar(g, a[0] + dx * d / L, a[1] + dy * d / L, size, hexOf(col), 0, alpha);
+    carry = ((carry - L) % step + step) % step;
+  }
+}
+function arrow(g, x0, y0, x1, y1, col, w = 1.6, alpha = 1, dash = 0) {
+  const a = Math.atan2(y1 - y0, x1 - x0), back = 3;   // the trail stops under the arrow head
+  trail(g, [[x0, y0], [x1 - back * Math.cos(a), y1 - back * Math.sin(a)]], col, Math.max(2, w * 1.5), dash ? 5 : 2.4, alpha);
+  arrowHead(g, x1, y1, a, col, 3 + w * 2.4, alpha);
+}
+function path(g, pts, col, w = 1.6, dash, alpha = 1) {
+  if (pts.length < 2) return;
+  const n = pts.length, last = pts[n - 1], prev = pts[n - 2], a = Math.atan2(last[1] - prev[1], last[0] - prev[0]), back = 3;
+  const body = pts.slice(0, n - 1).concat([[last[0] - back * Math.cos(a), last[1] - back * Math.sin(a)]]);
+  trail(g, body, col, Math.max(2, w * 1.5), dash ? 5 : 2.4, alpha);
+  arrowHead(g, last[0], last[1], a, col, 3 + w * 2.4, alpha);
+}
+function field(g) {
+  const im = ISO.field; if (!im) return;
+  g.save(); g.imageSmoothingEnabled = true; g.translate(W, 0); g.rotate(Math.PI / 2);   // field x -> card y (up = forward), 50-yard line sits on the line of scrimmage
+  g.drawImage(im, 680 - LOS_Y * 2.63, 312, H * 2.63, W * 2.63, 0, 0, H, W); g.restore();   // rows 312..512: plain grass + hash marks, between the yard-number rows
+}
+const ring = (g, x, y, d, col, alpha = 1) => drawRing(g, x, y, d, d, hexOf(col), alpha);
 
 /** draw one play into a canvas (it is sized for the device pixel ratio here) */
 export function drawDiagram(canvas, play, side) {
   const dpr = Math.min(2, (typeof devicePixelRatio === 'number' && devicePixelRatio) || 1);
   canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
   const g = canvas.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
-  g.fillStyle = '#1f6a31'; g.fillRect(0, 0, W, H);
-  g.fillStyle = '#ffffff12'; for (let i = 0; i < 6; i++) g.fillRect(0, i * 10, W, 5);
-  g.strokeStyle = '#4aa3ff'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(0, LOS_Y); g.lineTo(W, LOS_Y); g.stroke();
-  const dot = (x, y, col, r = 3, ring) => { g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, 6.3); g.fill(); g.strokeStyle = ring || '#000a'; g.lineWidth = 1; g.stroke(); };
+  if (!ISO.ok) { waiting.add(() => drawDiagram(canvas, play, side)); ensureIso(); return; }
+  field(g);
   if (!play || !play.pos) { // kicks
-    g.fillStyle = '#fff'; g.font = '800 9px system-ui, sans-serif'; g.textAlign = 'center';
     const L = { punt: 'PUNT', fg: 'FIELD GOAL', xp: 'KICK IT' }[play && play.kind] || '?';
-    g.strokeStyle = '#ffd23f'; g.lineWidth = 1.6;
-    g.beginPath(); g.moveTo(W / 2 - 9, 16); g.lineTo(W / 2 - 9, 8); g.moveTo(W / 2 + 9, 16); g.lineTo(W / 2 + 9, 8); g.moveTo(W / 2 - 9, 16); g.lineTo(W / 2 + 9, 16); g.moveTo(W / 2, 16); g.lineTo(W / 2, LOS_Y - 8); g.stroke();
-    dot(W / 2, LOS_Y - 3, '#fff'); dot(W / 2, LOS_Y + 11, '#fff', 3); g.fillText(L, W / 2, 28);
+    arrow(g, W / 2, LOS_Y - 8, W / 2, 10, '#f8f000', 1.6);
+    ring(g, W / 2, LOS_Y - 3, 6, '#ffffff'); ring(g, W / 2, LOS_Y + 11, 6, '#ffffff');
+    if (fontsReady()) { g.fillStyle = '#ffffff'; g.font = '19px ' + FONT.body; g.textAlign = 'center'; g.fillText(L, W / 2, 28); }
     return;
   }
   if (side === 'def') {
     // light offense for context
-    for (const k of ['QB', 'RB', 'WR1', 'WR2', 'C', 'G']) { const p = BASE_OFF_POS[k]; dot(px(p[1]), py(p[0]), '#ffffff55', 2.2, '#0006'); }
+    for (const k of ['QB', 'RB', 'WR1', 'WR2', 'C', 'G']) { const p = BASE_OFF_POS[k]; ring(g, px(p[1]), py(p[0]), 5, '#ffffff', 0.45); }
     for (const [role, a] of Object.entries(play.asg)) {
       const p = play.pos[role], x = px(p[1]), y = py(p[0]);
-      if (a.t === 'zone') { g.fillStyle = '#ffd23f22'; g.strokeStyle = '#ffd23f99'; g.lineWidth = 1; g.beginPath(); g.ellipse(px(a.l), py(a.f), a.r * SX * 0.9, a.r * SY * 0.9, 0, 0, 6.3); g.fill(); g.stroke(); arrow(g, x, y, px(a.l), py(a.f) + 2, '#ffd23faa', 1.1); }
-      else if (a.t === 'man') { const tg = ['WR1', 'WR2', 'RB'][a.r]; const q = BASE_OFF_POS[tg]; path(g, [[x, y], [px(q[1]), py(q[0] + 1.5)]], '#ff9f43', 1.4, [2, 2]); }
-      else if (a.t === 'rush') arrow(g, x, y, px(play.pos.DL1 === play.pos[role] ? -1 : 1), py(-4), '#ff5a4a', 1.8);
-      else if (a.t === 'spy') path(g, [[x, y], [W / 2, py(-1)]], '#c58bff', 1.5, [2, 2]);
-      else if (a.t === 'contain') arrow(g, x, y, x + (p[1] >= 0 ? 7 : -7), py(-2), '#ff5a4a', 1.6);
+      if (a.t === 'zone') { drawRingDash(g, px(a.l), py(a.f), a.r * SX * 1.8, a.r * SY * 1.8, 0.8); arrow(g, x, y, px(a.l), py(a.f) + 2, '#fdcf0c', 1.1, 0.8); }
+      else if (a.t === 'man') { const tg = ['WR1', 'WR2', 'RB'][a.r]; const q = BASE_OFF_POS[tg]; path(g, [[x, y], [px(q[1]), py(q[0] + 1.5)]], '#e0a864', 1.4, true); }
+      else if (a.t === 'rush') arrow(g, x, y, px(play.pos.DL1 === play.pos[role] ? -1 : 1), py(-4), '#fc0000', 1.8);
+      else if (a.t === 'spy') path(g, [[x, y], [W / 2, py(-1)]], '#b4bcf0', 1.5, true);
+      else if (a.t === 'contain') arrow(g, x, y, x + (p[1] >= 0 ? 7 : -7), py(-2), '#fc0000', 1.6);
     }
-    for (const [role, p] of Object.entries(play.pos)) { const x = px(p[1]), y = py(p[0]); g.strokeStyle = '#ff8a7a'; g.lineWidth = 2; g.beginPath(); g.moveTo(x - 2.6, y - 2.6); g.lineTo(x + 2.6, y + 2.6); g.moveTo(x + 2.6, y - 2.6); g.lineTo(x - 2.6, y + 2.6); g.stroke(); }
+    for (const p of Object.values(play.pos)) ring(g, px(p[1]), py(p[0]), 6, '#fc7474');
     return;
   }
   // offense
   for (const [role, a] of Object.entries(play.asg)) {
-    const p = play.pos[role], x = px(p[1]), y = py(p[0]), col = COL[role] || '#fff';
+    const p = play.pos[role], x = px(p[1]), y = py(p[0]), col = COL[role] || '#ffffff';
     if (a.t === 'route' || a.t === 'carry') {
       const pts = [[x, y], ...a.pts.map(q => [px(q[1]), py(q[0])])];
-      path(g, pts, a.t === 'carry' ? '#ffd23f' : col, a.t === 'carry' ? 2.2 : 1.7);
-    } else if (a.t === 'drop') path(g, [[x, y], [x, y + a.d * SY * 0.7]], '#ffffffaa', 1.2, [2, 2]);
-    else if (a.t === 'handoff') path(g, [[x, y], [px(play.pos.RB[1]), py(play.pos.RB[0]) - 1]], '#ffffffaa', 1.2, [2, 2]);
-    else if (a.t === 'flea') path(g, [[x, y], [x, y + 5]], '#ffffffaa', 1.2, [2, 2]);
-    else if (a.t === 'lead') path(g, [[x, y], [x + (p[1] >= 0 ? 7 : -7), py(1.5)]], '#cfd8d088', 1.3);
+      path(g, pts, a.t === 'carry' ? '#f8f000' : col, a.t === 'carry' ? 2.2 : 1.7);
+    } else if (a.t === 'drop') path(g, [[x, y], [x, y + a.d * SY * 0.7]], '#ffffff', 1.2, true, 0.67);
+    else if (a.t === 'handoff') path(g, [[x, y], [px(play.pos.RB[1]), py(play.pos.RB[0]) - 1]], '#ffffff', 1.2, true, 0.67);
+    else if (a.t === 'flea') path(g, [[x, y], [x, y + 5]], '#ffffff', 1.2, true, 0.67);
+    else if (a.t === 'lead') path(g, [[x, y], [x + (p[1] >= 0 ? 7 : -7), py(1.5)]], '#d0cccc', 1.3, false, 0.55);
   }
-  for (const [role, p] of Object.entries(play.pos)) dot(px(p[1]), py(p[0]), COL[role] || '#fff', role === 'QB' ? 3.2 : 2.8);
+  for (const [role, p] of Object.entries(play.pos)) ring(g, px(p[1]), py(p[0]), role === 'QB' ? 7 : 6.2, COL[role] || '#ffffff');
 }
 
 export class CallPanel {
-  constructor({ title = '', color = '#ffd23f', onPick = null, compact = false } = {}) {
+  constructor({ title = '', color = '#f8f000', onPick = null, compact = false } = {}) {
     this.onPick = onPick; this.key = ''; this.cards = []; this.list = []; this.state = {};
     const d = document;
     this.el = d.createElement('div'); this.el.className = 'fbh' + (compact ? ' compact' : '');

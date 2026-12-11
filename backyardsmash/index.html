@@ -7,13 +7,14 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Kids Smash">
-<meta name="theme-color" content="#0d1a11">
+<meta name="theme-color" content="#007400">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="robots" content="noindex,nofollow">
 <title>Backyard Kids Smash</title>
 <meta name="color-scheme" content="dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23173524'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%23ffd23f'/%3E%3C/svg%3E">
-<style>html,body{background:#0d1a11;color:#f3fbe9;margin:0}</style>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>@font-face{font-family:bysmid;src:url(assets/ui/fonts/bysmid.ttf) format("truetype");font-display:block}html,body{background:#007400;color:#f8f8f8;margin:0;font:27px bysmid}</style>
 </head>
 <body data-screen="boot">
 <div id="app">
@@ -36,7 +37,7 @@
     for (const f in v.files) if (f.endsWith('.js')) imports[base + f] = base + f + q(f);
     const m = document.createElement('script'); m.type = 'importmap'; m.textContent = JSON.stringify({ imports }); document.head.append(m);
   }
-  for (const c of ['style.css', 'football.css', 'online.css', 'smashnet.css']) { if (c !== 'style.css' && !(v && v.files && v.files[c])) continue; const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = base + c + q(c); document.head.append(css); }
+  for (const c of ['style.css', 'football.css', 'online.css', 'smashnet.css', 'touch.css', 'audiobar.css', 'isoui.css']) { if (c !== 'style.css' && c !== 'isoui.css' && !(v && v.files && v.files[c])) continue; const css = document.createElement('link'); css.rel = 'stylesheet'; if (c === 'touch.css') css.setAttribute('data-touch-css', '1'); if (c === 'audiobar.css') css.dataset.audiobarCss = '1'; css.href = base + c + q(c); document.head.append(css); }
   const s = document.createElement('script'); s.type = 'module'; s.src = base + 'main.js' + q('main.js'); document.body.append(s);
 })();
 </script>

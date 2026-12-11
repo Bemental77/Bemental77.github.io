@@ -3,7 +3,7 @@
 // Start when >= 2 slots are ready. Every control is also clickable with the mouse.
 import { app, h } from '../app.js';
 
-const TEAMS = [{ name: 'Red', c: '#e74c3c' }, { name: 'Blue', c: '#3d8bfd' }, { name: 'Green', c: '#2ecc71' }, { name: 'Yellow', c: '#f1c40f' }];
+const TEAMS = [{ name: 'Red', c: '#fc0000' }, { name: 'Blue', c: '#7c7cfc' }, { name: 'Green', c: '#00a700' }, { name: 'Yellow', c: '#f8f000' }];
 const BTN = ['atk', 'spc', 'jump', 'shield', 'grab', 'taunt', 'start', 'confirm', 'back'];
 const PREVIEW_DIRS = ['S', 'SE', 'E', 'NE', 'N', 'NW', 'W', 'SW'];
 
@@ -126,7 +126,7 @@ function makeReady(s) {
   s.phase = 'ready';
   if (s.kind === 'human') { try { app.profiles && app.profiles.setKidPrefs && s.profileId !== 'guest' && app.profiles.setKidPrefs(s.profileId, s.kidId, { colorSet: s.colorSet }); } catch (e) { /* ignore */ } }
   for (const k in st.adopt) if (st.adopt[k] === s.i) delete st.adopt[k];
-  app.sfx('uiSelect'); try { app.audio.playVoice && app.audio.playVoice(s.kidId); } catch (e) { /* ignore */ }
+  app.sfx('uiSelect'); try { app.audio.playVoice && app.audio.playVoice(s.kidId, { card: true }); } catch (e) { /* ignore */ }
 }
 function moveCursor(s, dx, dy) {
   const n = kids().length; if (!n) return;
@@ -146,7 +146,7 @@ function act(s, a, ctrl) {
     case 'kid':
       if (a === 'left') moveCursor(s, -1, 0); else if (a === 'right') moveCursor(s, 1, 0);
       else if (a === 'up') moveCursor(s, 0, -1); else if (a === 'down') moveCursor(s, 0, 1);
-      else if (a === 'confirm') { s.phase = 'setup'; s.row = 0; app.sfx('uiSelect'); try { app.audio.playVoice && app.audio.playVoice(s.kidId); } catch (e) { /* ignore */ } }
+      else if (a === 'confirm') { s.phase = 'setup'; s.row = 0; app.sfx('uiSelect'); try { app.audio.playVoice && app.audio.playVoice(s.kidId, { card: true }); } catch (e) { /* ignore */ } }
       else if (a === 'back') {
         if (s.kind === 'cpu') { s.phase = 'ready'; for (const k in st.adopt) if (st.adopt[k] === s.i) delete st.adopt[k]; app.sfx('uiBack'); }
         else if (profileList().length > 1) { s.phase = 'profile'; app.sfx('uiBack'); }
@@ -299,7 +299,7 @@ function clickCell(idx) {
   if (s.phase === 'profile') { s.phase = 'kid'; s._kidSeeded = true; }
   setKid(s, kids()[idx].id);
   if (s.kind === 'human' && (s.phase === 'kid' || s.phase === 'ready')) { s.phase = 'setup'; s.row = 0; }
-  app.sfx('uiSelect'); try { app.audio.playVoice && app.audio.playVoice(s.kidId); } catch (e) { /* ignore */ }
+  app.sfx('uiSelect'); try { app.audio.playVoice && app.audio.playVoice(s.kidId, { card: true }); } catch (e) { /* ignore */ }
   st.dirty = true;
 }
 
@@ -309,15 +309,15 @@ function drawPreviews(now) {
   lobby().slots.forEach(s => {
     const ref = st.refs[s.i]; if (!ref || s.kind === 'none' || !s.kidId) return;
     const c = ref.canvas, g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height); g.imageSmoothingEnabled = false;
-    if (!sp) { g.fillStyle = '#9db8a3'; g.font = '9px sans-serif'; g.fillText('sprites.js missing', 4, 36); return; }
+    if (!sp) return;   // nothing is painted until sprites.js is up (no placeholder text)
     try {
       const kid = sp.getKidSync(s.kidId);
-      if (!kid) { sp.loadKid(s.kidId); g.fillStyle = '#9db8a3'; g.font = '10px sans-serif'; g.fillText('loading...', 8, 36); return; }
+      if (!kid) { sp.loadKid(s.kidId); return; }
       const rgb = sp.colorsFor(s.kidId, s.colorSet || 0), canvas = sp.getColored(kid, rgb);
       const dir = s.phase === 'setup' || s.phase === 'ready' ? PREVIEW_DIRS[Math.floor(now / 1100) % 8] : 'S';
       const f = sp.frameFor(kid, s.phase === 'ready' ? 'taunt' : 'idle', dir, Math.floor(now / 16.67));
       sp.drawFrame(g, kid, canvas, f.frameIdx, 36, 66, { flip: f.flip });
-    } catch (e) { g.fillStyle = '#ff6b6b'; g.font = '9px sans-serif'; g.fillText('preview error', 4, 36); if (!st.warned) { st.warned = true; console.warn('[select] preview', e); } }
+    } catch (e) { if (!st.warned) { st.warned = true; console.warn('[select] preview', e); } }
   });
 }
 

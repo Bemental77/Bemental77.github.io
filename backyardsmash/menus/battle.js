@@ -5,6 +5,7 @@
 // Esc / the pause button open a small menu that does not stop the sim. A missing input stalls the sim (never guessed); the screen keeps drawing.
 import { app, h } from '../app.js';
 import { createPauseMenu, focusPause } from './pause.js';
+import { Resume } from '../resume.js';   // save / resume of a match in progress (resume.js, engine/battle.js "save / resume")
 
 const W = 1280, H = 720, STEP = 1000 / 60;
 const NEUTRAL = { x: 0, y: 0, cx: 0, cy: 0, atk: false, spc: false, jump: false, shield: false, grab: false, taunt: false, start: false };
@@ -41,7 +42,11 @@ function pause(on) {
       onSelect: () => (S.config.story ? app.go('single', {}, { stack: ['main'] }) : app.go('select', {}, { stack: ['main'] })),
       selectLabel: S.config.story ? 'Quit to Single Player' : null,
       onQuit: () => app.go('main', {}, { stack: [] }),
-      info: S.config.stage ? S.config.stage.name : '',
+      info: (S.config.stage ? S.config.stage.name : '') + (S.resumedFrom != null ? ' - resumed from your save (' + S.resumedFrom + ' steps replayed and checked)' : ''),
+      // JOB D hooks for pause.js (JOB A draws the rows): Controls opens the rebinding panel over the pause menu, Forfeit asks YES / NO first, Sound opens the volume panel when it exists
+      onControls: () => app.openControls && app.openControls(),
+      onForfeit: forfeitMatch,
+      onSound: app.openSound ? () => app.openSound() : null,
     });
     S.el.append(S.pauseEl); focusPause(S.pauseEl);
     app.sfx('uiSelect');
@@ -52,12 +57,51 @@ function pause(on) {
   }
 }
 
+/** FORFEIT (pause menu): asks YES / NO; YES = the pausing player (every human if unknown) gives up, the match ends as a loss for them (engine battle.forfeit, logged so a resumed match replays it). */
+async function forfeitMatch() {
+  if (!S || !S.battle || S.ended || S.net) return;
+  const my = S;
+  const yes = await app.yesNo('Forfeit this match? It counts as a loss.', { title: 'Forfeit?', yes: 'YES, FORFEIT', no: 'NO, KEEP PLAYING' });
+  if (!yes || S !== my || my.ended) return;
+  const b = my.battle, humans = my.config.players.filter(p => p.controller !== 'cpu');
+  if (b.state !== 'fight') { Resume.clear(); app.go(my.config.story ? 'single' : 'select', {}, { stack: ['main'] }); return; }   // the 3-2-1 has not finished: nothing to lose, just leave
+  const slots = my.pausedBy != null && humans.some(p => p.slot === my.pausedBy) ? [my.pausedBy] : humans.map(p => p.slot);
+  for (const s of slots) b.forfeit(s);
+  try { app.announce && app.announce('You forfeited the match.'); } catch (e) { /* ignore */ }
+  pause(false);
+}
+app.battlePause = () => { if (S && S.battle && !S.ended && !S.failed) pause(true); };   // browser Back during a match = pause (main.js history)
+
+/** RESUME: replay the saved inputs into the fresh battle (progress bar), check it equals the saved state. true = ready to play (paused), false = a message is up */
+async function doResume(my, el, rec) {
+  my.resuming = true;
+  if (rec.run) app.run = { ...rec.run, ctrl: app.defaultCtrl() };
+  const bar = h('progress', { max: 1, value: 0, style: { width: '100%' } });
+  const box = h('div', { class: 'battle-msg' }, h('div', { class: 'panel' }, h('h2', { text: 'Resuming your match' }), h('p', { class: 'hint', text: 'Rebuilding it from your saved inputs and checking it equals the saved state...' }), bar));
+  el.append(box);
+  const r = await Resume.restore(my.battle, rec, { onProgress: p => { bar.value = p; }, alive: () => S === my });
+  if (S !== my) return false;
+  box.remove(); my.resuming = false;
+  if (!r.ok) {
+    Resume.clear(); console.error('[resume] verification failed', r);
+    const cfg = { ...my.config, seed: undefined, startedAt: Date.now() };
+    el.append(h('div', { class: 'battle-msg' }, h('div', { class: 'panel' }, h('h2', { text: 'Could not resume the match' }), h('p', { class: 'warn', text: 'Reason: ' + r.reason }), h('p', { class: 'hint', text: 'The saved match was discarded. You can start the same match again from the beginning.' }),
+      h('div', { style: { display: 'flex', gap: '10px', justifyContent: 'center', marginTop: '10px' } },
+        h('div', { class: 'btn', 'data-nav': true, 'data-nav-default': true, text: 'Start it again', onclick: () => app.startMatch(cfg) }),
+        h('div', { class: 'btn', 'data-nav': true, text: 'Main menu', onclick: () => app.go('main', {}, { stack: [] }) })))));
+    app.nav.setEnabled(true); app.nav.ensureFocus();
+    return false;
+  }
+  my.ticks = rec.snap.frames; my.resumedFrom = rec.snap.frames;
+  return true;
+}
+
 /** On a touch screen: the on-screen controller if a player uses 'touch0', else only a small pause button. */
 async function mountTouch(my, el, config) {
   if (!app.touchMode()) return;
   const uses = config.players.some(p => p.controller === 'touch0');
   if (!uses) {
-    my.pauseBtn = h('button', { class: 'tp-pause-only', type: 'button', 'aria-label': 'Pause', text: 'II', onclick: () => pause(true) });
+    my.pauseBtn = h('button', { class: 'tp-pause-only', type: 'button', 'aria-label': 'Pause', text: 'PAUSE', onclick: () => pause(true) });
     el.append(my.pauseBtn); return;
   }
   try {
@@ -68,7 +112,7 @@ async function mountTouch(my, el, config) {
     if (app.input.attachTouch) app.input.attachTouch(my.touch);
   } catch (e) {
     console.error('[battle] touch controller', e);
-    my.pauseBtn = h('button', { class: 'tp-pause-only', type: 'button', 'aria-label': 'Pause', text: 'II', onclick: () => pause(true) });
+    my.pauseBtn = h('button', { class: 'tp-pause-only', type: 'button', 'aria-label': 'Pause', text: 'PAUSE', onclick: () => pause(true) });
     el.append(my.pauseBtn);
   }
 }
@@ -79,8 +123,7 @@ function onlineMenu(on) {
   on = on === undefined ? !S.menuEl : !!on;
   if (on === !!S.menuEl) return;
   if (!on) { S.menuEl.remove(); S.menuEl = null; return; }
-  let armed = false;
-  const leaveBtn = h('div', { class: 'btn big danger', text: 'Leave match (forfeit)', onclick: () => { if (!armed) { armed = true; leaveBtn.textContent = 'Tap again: you lose'; return; } leaveOnline('forfeit'); } });
+  const leaveBtn = h('div', { class: 'btn big danger', text: 'Leave match (forfeit)', onclick: async () => { if (await app.yesNo('Leave this online match? It counts as a loss and cannot be rejoined.', { title: 'Forfeit?', yes: 'YES, FORFEIT', no: 'NO, KEEP PLAYING' })) leaveOnline('forfeit'); } });
   S.menuEl = h('div', { class: 'sn-menu' },
     h('div', { class: 'pause-box sn-box' },
       h('h2', { text: 'Online match' }),
@@ -164,13 +207,13 @@ function frame(now) {
       for (const p of S.config.players) {
         if (p.controller === 'cpu') continue;
         const on = !!(polled[p.controller] && polled[p.controller].start);
-        if (on && !S.prevStart[p.controller] && !S.ended) { S.prevStart[p.controller] = on; pause(true); break; }
+        if (on && !S.prevStart[p.controller] && !S.ended) { S.prevStart[p.controller] = on; S.pausedBy = p.slot; pause(true); break; }
         S.prevStart[p.controller] = on;
       }
       if (S.paused) break;
       try { b.step(inputsFor(polled)); } catch (e) { fail(e); return; }
       S.ticks++;
-      if (b.state === 'ended' && !S.ended) { S.ended = true; S.endTick = S.ticks; }
+      if (b.state === 'ended' && !S.ended) { S.ended = true; S.endTick = S.ticks; Resume.clear(); }   // a finished match is never offered for resume
       if (S.ended && S.ticks - S.endTick > 60) { finish(); return; }
     }
   }
@@ -184,6 +227,7 @@ function fail(e) {
   showMsg(S.el, 'Battle engine error', [String(e && e.message || e), 'See the console for the stack trace.'], true);
 }
 function finish() {
+  Resume.clear();
   const cfg = S.config, results = S.battle.results || [];
   const durationSec = Math.round(S.ticks / 60);
   cancelAnimationFrame(S.raf);
@@ -202,7 +246,8 @@ app.registerScreen('battle', {
   nav: false,
   noHistory: true,
   async mount(el, params) {
-    const config = (params && params.config) || app.lastConfig;
+    let config = (params && params.config) || app.lastConfig;
+    if (params && params.resume && config && config.stage && !app.isEngineStage(config.stage)) { try { const st = await app.resolveStage(config.stage); if (st) config = { ...config, stage: st }; } catch (e) { /* the engine resolves {id} itself */ } }
     const my = S = { el, config, battle: null, paused: false, ended: false, ticks: 0, acc: 0, last: performance.now(), prevStart: {}, raf: 0 };
     if (!config || !config.players || config.players.length < 2) { showMsg(el, 'No match to run', ['Start a match from Smash (VS) first.'], false); return; }
     const canvas = h('canvas', { width: W, height: H });
@@ -219,6 +264,11 @@ app.registerScreen('battle', {
     if (S !== my) return;
     // the engine also pauses itself on a Start edge: take over with our own pause menu and keep the engine unpaused (its draw would add a second PAUSED overlay)
     my.battle.onPause = () => { try { my.battle.resume(); } catch (e) { /* ignore */ } pause(true); };
+    if (!config.net) {
+      my.battle.startRecording();                       // the humans' inputs are logged from the first step: that log + the seed IS the save
+      Resume.rememberLast(config);
+      if (params && params.resume) { const ok = await doResume(my, el, params.resume); if (S !== my || !ok) return; }
+    }
     if (config.net) {
       // ONLINE: lockstep. Nobody but the local slot's controller is read from hardware; the other fighter is driven by the opponent's decoded ints.
       const net = my.net = config.net, me = (config.players || []).find(p => p.slot === config.localSlot) || config.players[0], peer = (config.players || []).find(p => p !== me) || {};
@@ -242,13 +292,16 @@ app.registerScreen('battle', {
       el.append(my.stallEl, my.hudEl);
       window.__snNet = { battle: my.battle, net, stepper: my.stepper };
     }
-    try { app._music = null; const m = config.stage && config.stage.music; app.audio.playMusic(m || 'battle', { loop: true, fade: 300 }); app._music = 'battle'; } catch (e) { /* ignore */ }
+    // The ISO plays NO music on the field (overview.scu / matchup.scu run scr4 0 = "killing music"): stop the menu music, then loop the stage ambience (stages.json ambience, else the ISO default field ambience).
+    try { const st = config.stage || {}; const A = app.audio, ix = A.index || {}; A.stopMusic({ fade: 300 }); A.setSfxOverrides && A.setSfxOverrides(st.sfx || null); const amb = st.ambience || (ix.sfx && ix.sfx.fieldAmbienceDefault && ix.sfx.fieldAmbienceDefault[0]); if (amb) A.playMusic(amb, { loop: true, fade: 300, vol: 1 }); app._music = 'field'; } catch (e) { /* ignore */ }
     my.onKey = e => { if (e.key === 'Escape' && !e.repeat && !my.ended && !e.defaultPrevented && (my.net || !my.paused)) { e.preventDefault(); if (my.net) onlineMenu(); else pause(true); } }; // while paused, Esc is handled by Nav (nav-back -> resume)
     addEventListener('keydown', my.onKey);
     await mountTouch(my, el, config);
     if (S !== my) return;
     try { app.keepAwake(true); } catch (e) { /* ignore */ }
     my.last = performance.now(); my.raf = requestAnimationFrame(frame);
+    if (!config.net) { Resume.attach(() => S); if (my.resumedFrom != null) pause(true); }   // autosave every second; a resumed match starts paused so you can get ready
+    else Resume.markOnline({ vs: my.peerName });
     window.battle = my.battle; // handy for debugging in the console
   },
   onBack() { if (S && S.battle && !S.ended && !S.failed) { if (S.net) { onlineMenu(); return true; } pause(!S.paused); return true; } return false; },
@@ -258,6 +311,8 @@ app.registerScreen('battle', {
     if (S.net) { S.net.onDesync = null; S.net.onPeerLeft = null; }
     if (S.touch) { try { app.input.detachTouch && app.input.detachTouch(S.touch); S.touch.unmount(); } catch (e) { /* ignore */ } }
     try { app.keepAwake(false); } catch (e) { /* ignore */ }
+    try { app.audio.setSfxOverrides && app.audio.setSfxOverrides(null); } catch (e) { /* ignore */ }
+    Resume.detach(); if (S.net) Resume.markOnline(null); else Resume.clear();   // leaving a match on purpose (quit, restart, finish) drops its save; a page RELOAD never gets here, which is what keeps it
     S = null; app.nav.setEnabled(true);
   },
 });

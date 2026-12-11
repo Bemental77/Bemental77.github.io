@@ -12,8 +12,8 @@ app.registerScreen('title', {
     const logo = app.ui('title');
     const art = logo ? app.imgEl(logo.src, { cls: 'title-logo', alt: 'Backyard Kids Smash', short: 'title art missing:' }) : null;
     el.append(
-      h('div', { class: 'title-text' }, 'Backyard Kids', h('br'), 'Smash', h('small', { text: '4-player Smash-style brawler' })),
       art ? h('div', { style: { marginTop: '14px' } }, art) : (app.assets.ui ? null : h('div', { class: 'bad', text: 'asset missing: ui.json (title art)' })),
+      h('div', { class: 'title-text', text: 'Kids Smash' }),
       h('div', { class: 'press', text: app.touchMode() ? 'TAP TO START' : 'PRESS ANY KEY / BUTTON / CLICK' }),
       h('div', { class: 'title-foot', text: 'Characters, art, sound: extracted from Backyard Football (Humongous Entertainment) for testing' }),
     );
@@ -33,6 +33,8 @@ app.registerScreen('title', {
     };
     raf = requestAnimationFrame(pad);
     cleanup = [() => removeEventListener('keydown', key), () => cancelAnimationFrame(raf)];
+    // ISO logo sounds (helogo.scu lsc2048 / enter: sound3 plays, then sound2 once sound3 is done), once per session, only when the browser already allows audio (a fresh page load is locked until the first click).
+    try { const A = app.audio, lg = A && A.unlocked && !app._logoSounds && A.index && A.index.sfx && A.index.sfx.logo; if (lg && lg.length === 2) { app._logoSounds = true; const a = A.playSrc(lg[1], { category: 'music' }); if (a) a.ended.then(() => { try { A.playSrc(lg[0], { category: 'music' }); } catch (e) { /* ignore */ } }); } } catch (e) { /* ignore */ }
     app.music('title');
   },
   unmount() { cleanup.forEach(f => f()); cleanup = []; },

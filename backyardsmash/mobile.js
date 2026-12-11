@@ -1,5 +1,5 @@
 // mobile.js — phone / tablet support for the app shell: touch detection (app.touchMode), fullscreen button + landscape lock,
-// gesture guards (no pinch / double-tap zoom, no long-press menu, no pull-to-refresh), screen wake lock during battles.
+// gesture guards (no pinch / double-tap zoom, no long-press menu, no pull-to-refresh), screen wake lock during battles; starts the audio bar (audiobar.js).
 // initMobile(app) is called once from app.boot(). Everything is optional: if a browser lacks an API the feature is skipped.
 //
 // URL overrides for testing on a desktop:  ?touch=1 (force the on-screen controls)   ?touch=0 (never show them)
@@ -63,8 +63,8 @@ export function initMobile(app) {
   };
   app.toggleFullscreen = () => (fsEl() ? app.exitFullscreen() : app.enterFullscreen());
 
-  const ICON_IN = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
-  const ICON_OUT = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+  const ICON_IN = '<span class="iso-ico">FULL</span>';
+  const ICON_OUT = '<span class="iso-ico">EXIT</span>';
   const fsBtn = doc.createElement('button');
   fsBtn.type = 'button'; fsBtn.className = 'fs-btn'; fsBtn.setAttribute('aria-label', 'Toggle full screen');
   fsBtn.addEventListener('click', e => { e.stopPropagation(); app.toggleFullscreen(); });
@@ -75,44 +75,17 @@ export function initMobile(app) {
     fsBtn.innerHTML = full ? ICON_OUT : ICON_IN;
     fsBtn.title = full ? 'Exit full screen' : 'Full screen';
     fsBtn.hidden = !app.touchMode() || standalone();
+    body.dataset.fsbtn = fsBtn.hidden ? '0' : '1';       // the audio bar (audiobar.css) sits left of this button when it is shown
   }
   doc.addEventListener('fullscreenchange', updateFsButton);
   doc.addEventListener('webkitfullscreenchange', updateFsButton);
-  // ------------------------------------------------------------ MUTE: a speaker button on every screen (like Pokemon Arena's audio bar), and the M key. Saved in settings.muted.
-  const SPK_ON = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.2 9.2a4 4 0 0 1 0 5.6"/><path d="M18.8 6.6a8 8 0 0 1 0 10.8"/></svg>';
-  const SPK_OFF = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9.5l5 5"/><path d="M22 9.5l-5 5"/></svg>';
-  const muteBtn = doc.createElement('button');
-  muteBtn.type = 'button'; muteBtn.className = 'mute-btn';
-  function paintMute() {
-    const m = !!(app.settings && app.settings.muted);
-    muteBtn.innerHTML = m ? SPK_OFF : SPK_ON;
-    muteBtn.dataset.muted = m ? '1' : '0';
-    muteBtn.setAttribute('aria-label', m ? 'Unmute sound' : 'Mute sound');
-    muteBtn.setAttribute('aria-pressed', m ? 'true' : 'false');
-    muteBtn.title = (m ? 'Unmute' : 'Mute') + ' (M)';
-  }
-  app.toggleMute = () => {
-    if (!app.settings) return false;
-    app.settings.muted = !app.settings.muted;
-    try { app.audio.unlock && app.audio.unlock(); } catch (e) { /* ignore */ }
-    app.saveSettings(); paintMute();
-    try { app.toast && app.toast(app.settings.muted ? 'Sound muted (M)' : 'Sound on (M)'); } catch (e) { /* ignore */ }
-    return app.settings.muted;
-  };
-  muteBtn.addEventListener('click', e => { e.stopPropagation(); app.toggleMute(); });
-  muteBtn.addEventListener('pointerdown', e => e.stopPropagation());
-  muteBtn.addEventListener('touchstart', e => e.stopPropagation(), { passive: true });
-  body.append(muteBtn);
-  doc.addEventListener('keydown', e => {
-    if (e.code !== 'KeyM' || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
-    if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '')) return;
-    app.toggleMute();
-  });
-  paintMute();
+  // ------------------------------------------------------------ SOUND: the always-visible volume bar (slider + mute + NN% + Sound panel button) and the M key live in audiobar.js; app.toggleMute / app.setMuted / app.setMasterVolume are set there.
+  // A module of its own, so a fault in it cannot take the rest of the mobile support down.
+  import('./audiobar.js').then(m => m.initAudioBar(app)).catch(e => console.error('[shell] audiobar.js', e));
 
   // a rotate hint for a phone held upright during a battle (CSS shows it only then)
   const rot = doc.createElement('div');
-  rot.className = 'rotate-hint'; rot.innerHTML = '<span class="rh-ico">&#8635;</span> Turn your phone sideways';
+  rot.className = 'rotate-hint'; rot.innerHTML = 'Turn your phone sideways';
   body.append(rot);
 
   // ------------------------------------------------------------ gesture guards

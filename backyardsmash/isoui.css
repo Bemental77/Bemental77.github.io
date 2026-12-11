@@ -1,0 +1,140 @@
+/* isoui.css -- the shell's button / panel / input / bar chrome, all of it Backyard Football ISO art (nothing here is drawn with CSS borders or radii).
+   Sheets are in assets/ui/nine/ (tools/asset-pipeline/ui-nine-build.mjs copies them out of the ISO bitmaps: the JrSN grey metal panel + green LCD
+   (net-art image607), the JrSN LCD slot (net-art image681), the options-room "Back" button (3 art states), the JrSN YES / NO pills, the poll radio bullet).
+   Each rule paints the sheet with border-image (9-slice, `fill` for the middle) and image-rendering: pixelated. Loaded last, so these rules win; the layout
+   widths (border: Npx solid transparent) still come from the older stylesheets, the art is drawn over the padding area on top of them.
+   Hover / focus = the "Back" art's own second frame (btnB) or a plain brightness filter. Pressed = the third frame (btnC).
+   Where the ISO has nothing to fit (a dim behind a modal, a text divider) the plain fill is a flat ISO-sampled colour from palette.json. */
+:root {
+  --n-panel: url(assets/ui/nine/panel.png);    /* JrSN grey frame + LCD: slice 16 */
+  --n-inset: url(assets/ui/nine/inset.png);    /* JrSN LCD slot: slice 12 */
+  --n-insetS: url(assets/ui/nine/insetS.png);  /* the same slot at half size: slice 6 */
+  --n-btn: url(assets/ui/nine/btn.png); --n-btnB: url(assets/ui/nine/btnB.png); --n-btnC: url(assets/ui/nine/btnC.png);   /* "Back" button: slice 11 12 */
+  --n-go: url(assets/ui/nine/btnGo.png); --n-bad: url(assets/ui/nine/btnBad.png);                                         /* YES / NO pills: slice 17 9 */
+  --n-knob: url(assets/ui/nine/knob.png);
+  --n-ball: url(assets/ui/icons/footballSmall.png);
+}
+
+/* ---------------------------------------------------------------- PANELS (grey metal frame, green LCD) */
+.panel, .pause-box, .cred .box, .snd-box, .pf-modal, .pf-tcard, .tl-panel, .tl-canvaswrap, .res-card, .sn-vscard,
+.screen-lobby .lb-dlg-box, .fbg-fbox, .fbg-msg > .panel, .ctl-ov .ctl-box, .fbh {
+  border-style: solid !important; border-color: transparent !important; background: none !important; image-rendering: pixelated;
+  border-image: var(--n-panel) 16 fill / 16px stretch !important;
+  padding-left: max(18px, 1px); padding-right: max(18px, 1px);
+}
+.pause-box, .snd-box, .pf-modal, .fbg-fbox, .ctl-ov .ctl-box { padding: 24px 26px; }
+.res-card, .sn-vscard, .tl-canvaswrap, .fbh { border-width: 6px !important; padding: 18px 16px; }
+.tl-canvaswrap { padding: 16px; }
+.fbh { padding: 14px 12px; }
+
+/* ---------------------------------------------------------------- CARDS / ITEMS (the LCD slot at half size) */
+.stepper, .pf-cycle, .slot, .stage-card, .kid-grid-wrap, .pf-card, .pf-tile, .pf-ach, .pf-trophy, .pf-prevbox, .pf-kids, .tl-animlist, .tl-stage, .sn-card, .pf-item, .pf-row2, .pf-empty,
+.missing-note, .fbh-card, .fbs-chip, .kcell, .pf-kcell, .ip-conflict, .tl-miss, .pf-banner, .ctl-card, .lb-disc {
+  border-style: solid !important; border-color: transparent !important; background: none !important; image-rendering: pixelated;
+  border-image: var(--n-insetS) 6 fill / 6px stretch !important;
+}
+.slot, .stage-card, .kid-grid-wrap, .pf-card, .pf-kids, .sn-card, .fbs-chip, .kcell, .pf-kcell { border-width: 4px !important; }
+.stepper, .pf-cycle { border-width: 3px !important; }
+.pf-item, .pf-row2, .pf-tile, .pf-ach, .pf-trophy, .pf-prevbox, .pf-banner, .ctl-card, .missing-note, .pf-empty { border-width: 6px !important; }
+.kcell, .pf-kcell { border-width: 3px !important; border-image-width: 4px !important; }
+.kcell > img, .pf-kcell > .pf-portrait { inset: 0; }
+.kcell:hover { filter: brightness(1.25); }
+.kcell.cur, .kcell.sel, .pf-kcell.on, .pf-kcell.sel { filter: brightness(1.5); }
+.stage-card.chosen, .fbh-card.pick { filter: brightness(1.4); }
+.stage-card.bad { filter: saturate(.4); }
+.stage-card { padding: 0; }
+.fbh-card { border-width: 4px !important; }
+.fbh-card.cur { filter: brightness(1.35); }
+.slot-state.tappable, body[data-touch="1"] .slot-state.tappable { border-style: solid !important; border-color: transparent !important; border-image: var(--n-insetS) 6 fill / 6px stretch !important; border-width: 4px !important; image-rendering: pixelated; background: none !important; }
+.screen-football .kcell.used { opacity: .35; }
+
+/* ---------------------------------------------------------------- ROWS / INPUTS / CHIPS / TOASTS (the LCD slot) */
+.orow, .pf-chip, .pf-namebox input, .pf-orow input, .screen-lobby .lb-input, .gate .lobby input, .screen-lobby .lb-msg, .screen-lobby .lb-row,
+.screen-lobby .lb-chip, .sn-chip, .toast, .audiobar, .rotate-hint, .fbg-tip, .fbg-stall, .sn-stall, .tpc-read, .tp-toast, .ip-readout, .ip-chip, .ip-x, .fbg-keys, .fbg-score .tm,
+.tp .tp-legend, .tpc-btn, .tpc-segb, input[type=text], input[type=search], input[type=number], input[type=password], select, textarea {
+  border-style: solid !important; border-color: transparent !important; background: none !important; image-rendering: pixelated;
+  border-image: var(--n-inset) 12 fill / 12px stretch !important;
+}
+.orow, .pf-chip, .tpc-btn, .tpc-segb, .tp .tp-legend, .fbg-score .tm { border-width: 5px !important; }
+.orow { padding: 10px 18px; }
+.pf-namebox input, .pf-orow input, .screen-lobby .lb-input, .gate .lobby input, input[type=text], input[type=search], input[type=number], input[type=password], select, textarea { border-width: 5px !important; padding: 8px 18px; user-select: text; -webkit-user-select: text; }
+.screen-lobby .lb-chip, .sn-chip, .toast, .audiobar, .rotate-hint, .fbg-tip, .fbg-stall, .sn-stall, .tpc-read, .tp-toast, .ip-readout, .ip-chip, .ip-x, .fbg-keys, .screen-lobby .lb-msg, .screen-lobby .lb-row { border-width: 4px !important; }
+.toast, .rotate-hint, .fbg-tip, .fbg-stall, .sn-stall, .tp-toast, .tpc-read, .fbg-keys { padding: 8px 22px; color: var(--accent); }
+.tpc-read, .tp-toast, .fbg-tip, .fbg-keys { color: var(--text); }
+.tp-toast { color: var(--accent); }
+.audiobar { padding: 4px 14px; }
+.screen-lobby .lb-chip, .sn-chip { padding: 4px 18px; }
+.screen-lobby .lb-msg, .screen-lobby .lb-row { padding: 6px 16px; }
+.orow:hover, .stepper:hover, .pf-cycle:hover, .pf-chip:hover, .tpc-segb:hover { filter: brightness(1.25); }
+.tpc-segb.on, .pf-chip.on, .pf-chip[aria-pressed="true"] { border-image: var(--n-go) 17 9 17 9 fill / 17px 9px 17px 9px stretch !important; color: var(--ink); filter: none; }
+.orow.on { filter: brightness(1.6); }
+.pf-namebox input:focus, .pf-orow input:focus, .screen-lobby .lb-input:focus, .gate .lobby input:focus, input[type=text]:focus, select:focus { outline: none; filter: brightness(1.5); }
+.tpc-btn.danger { filter: saturate(.7); }
+.tpc-btn.go { border-image: var(--n-go) 17 9 17 9 fill / 17px 9px 17px 9px stretch !important; color: var(--ink); }
+.tpc-btn, .tpc-segb { color: var(--text); }
+.tpc-btn.sq { min-width: 46px; }
+.fbg-keys { padding: 6px 18px; }
+
+/* the stick base / aim rings: the JrSN radio bullet (dark dome with a black rim) */
+.tp-base, .fbp-base { background: var(--n-knob) center / contain no-repeat !important; image-rendering: pixelated; border: 0 !important; }
+
+/* ---------------------------------------------------------------- BARS (tracks = LCD slot, fill = flat ISO colour) */
+.orow .bar, .pf-bar, .tl-stat .bar, .tl-prog, .screen-lobby .lb-bar {
+  border-style: solid !important; border-color: transparent !important; border-width: 3px !important; background: none !important; image-rendering: pixelated;
+  border-image: var(--n-insetS) 6 fill / 6px stretch !important; height: 16px; padding: 0 2px;
+}
+.pf-bar { height: 14px; width: 90px; } .pf-trophy .pf-bar { width: 70px; height: 14px; }
+.tl-stat .bar, .tl-prog, .screen-lobby .lb-bar { height: 14px; }
+.orow .bar i, .pf-bar i, .tl-stat .bar i, .tl-prog i, .screen-lobby .lb-bar i { margin: 0; }
+
+/* range sliders (audio bar, touch-controls panel, football page): track = LCD slot, thumb = the ISO football icon */
+input[type=range] { -webkit-appearance: none; appearance: none; background: transparent; accent-color: auto; }
+input[type=range]::-webkit-slider-runnable-track { height: 16px; border-style: solid; border-color: transparent; border-width: 3px; border-image: var(--n-insetS) 6 fill / 6px stretch; image-rendering: pixelated; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 24px; height: 24px; margin-top: -8px; border: 0; background: var(--n-ball) center / contain no-repeat; image-rendering: pixelated; cursor: pointer; }
+input[type=range]::-moz-range-track { height: 10px; border: 3px solid transparent; border-image: var(--n-insetS) 6 fill / 6px stretch; image-rendering: pixelated; }
+input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border: 0; background: var(--n-ball) center / contain no-repeat; image-rendering: pixelated; }
+input[type=range]:focus { outline: none; filter: brightness(1.4); }
+
+/* ---------------------------------------------------------------- BUTTONS ("Back" art; YES / NO pills for go / danger) */
+.btn, .fs-btn, .tp-mini, .tp-pause-only, .tp-skip-btn, .fbg-pause, .ab-btn, .ab-mini, kbd, .gate .play, .gate .lbtn2, .gate .lobby .lbtn, .ctl-ov .btn, .slot-head .x {
+  border-style: solid !important; border-color: transparent !important; background: none !important; image-rendering: pixelated; color: var(--ink);
+  border-image: var(--n-btn) 11 12 11 12 fill / 11px 12px 11px 12px stretch !important;
+}
+.btn:hover, .tp-skip-btn:hover, .ab-btn:hover, .fbg-pause:hover, .gate .play:hover, .gate .lbtn2:hover, .gate .lobby .lbtn:hover { border-image: var(--n-btnB) 11 12 11 12 fill / 11px 12px 11px 12px stretch !important; }
+.btn.nav-focus, .btn:focus-visible, .ab-btn:focus-visible, .ab-btn[aria-expanded="true"], .tp-skip-btn:focus-visible { border-image: var(--n-btnB) 11 12 11 12 fill / 11px 12px 11px 12px stretch !important; filter: brightness(1.15); }
+.btn:active, .tp-skip-btn:active, .ab-btn:active, .fbg-pause:active, .tp-mini.on, .gate .play:active, .gate .lbtn2:active, .gate .lobby .lbtn:active { border-image: var(--n-btnC) 11 12 11 12 fill / 11px 12px 11px 12px stretch !important; }
+.btn.go, .gate .play.go, .fbs-tab.on, .ip-seg .btn[aria-checked="true"], .btn.on, .btn[aria-selected="true"], .btn[aria-pressed="true"] {
+  border-image: var(--n-go) 17 9 17 9 fill / 17px 9px 17px 9px stretch !important; color: var(--ink);
+}
+.btn.danger, .gate .lobby .lbtn.red { border-image: var(--n-bad) 17 9 17 9 fill / 17px 9px 17px 9px stretch !important; color: var(--text); }
+.btn.go.nav-focus, .btn.danger.nav-focus, .btn.go:hover, .btn.danger:hover { filter: brightness(1.2); }
+.btn.nav-focus { color: var(--ink); } .btn.go.nav-focus { color: var(--ink); } .btn.danger.nav-focus { color: var(--text); }
+.btn[data-nav-disabled], .btn.disabled, .gate .lobby .lbtn[disabled] { filter: saturate(.3); }
+.btn { padding-left: 22px; padding-right: 22px; } .btn.small { padding-left: 16px; padding-right: 16px; }
+.btn.small { border-image-width: 8px 9px 8px 9px !important; }
+.fs-btn, .tp-mini, .tp-pause-only, .ab-btn, .fbg-pause { border-width: 3px !important; padding: 0 12px; }
+.ab-mini { border-width: 3px !important; padding: 0 !important; }
+kbd { border-width: 3px !important; border-image-width: 6px 6px 6px 6px !important; padding: 0 9px; }
+.slot-head .x { border-width: 1px !important; border-image-width: 6px 6px 6px 6px !important; padding: 0 8px; }
+.tp .tp-mini, .ab-btn, .ab-mini { color: var(--ink) !important; }
+.audiobar[data-muted="1"] .ab-mute { color: var(--bad) !important; }
+.tp-skip-btn { padding: 8px 22px; }
+.iso-tri, .ar.iso-tri, .btn.iso-tri { border-image: none !important; border: 0 !important; background-color: transparent !important; }
+.tp-btn:not(.tp-mini), .fbp-btn { border-image: none !important; }
+.nav-focus { filter: brightness(1.3); }
+.btn.nav-focus.go, .btn.nav-focus.danger { filter: brightness(1.3); }
+.pro-tag, .pin, .pf-tag, .pf-onc, .fbs-chip i { border: 0; }
+.pf-badge { border: 0; min-width: 22px; background: var(--accent2); }
+.sw i { border: 0; }
+.fbh-head i, .screen-lobby .lb-chip i { border: 0; }
+
+/* scroll bars: LCD slot track, "Back"-button thumb */
+::-webkit-scrollbar { width: 20px; height: 20px; background: transparent; }
+::-webkit-scrollbar-track { border: 6px solid transparent; border-image: var(--n-insetS) 6 fill / 6px stretch; image-rendering: pixelated; }
+::-webkit-scrollbar-thumb { min-height: 40px; border: 6px solid transparent; border-image: var(--n-btn) 11 12 11 12 fill / 6px stretch; image-rendering: pixelated; }
+::-webkit-scrollbar-corner { background: transparent; }
+
+/* READY bar in a fighter slot = the green YES pill; a waiting slot is an LCD slot */
+.slot-state { border: 3px solid transparent; }
+.slot-state.ready { border-style: solid !important; border-color: transparent !important; background: none !important; image-rendering: pixelated; color: var(--ink);
+  border-image: var(--n-go) 17 9 17 9 fill / 14px 9px 14px 9px stretch !important; }

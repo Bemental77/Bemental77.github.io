@@ -1,0 +1,93 @@
+{
+ "note": "Colours sampled by reading ISO pixels (readBmp / PNG): the dominant colours of the named source art.",
+ "colors": {
+  "menuGreen": {
+   "hex": "#007400",
+   "src": "cards/room.bmp (dominant, footballPattern.png)"
+  },
+  "menuGreenDark": {
+   "hex": "#006000",
+   "src": "cards/room.bmp"
+  },
+  "panelGreen": {
+   "hex": "#044000",
+   "src": "net-art/image607 (jsnSystemMessage.png, dominant)"
+  },
+  "frameGray": {
+   "hex": "#7c767b",
+   "src": "net-art/image607 frame"
+  },
+  "brown": {
+   "hex": "#542818",
+   "src": "records/room.bmp (recordsPattern.png)"
+  },
+  "paper": {
+   "hex": "#ececec",
+   "src": "options-res/image1364 (back.png button fill)"
+  },
+  "white": {
+   "hex": "#f8f8f8",
+   "src": "options-res/image1364"
+  },
+  "yellow": {
+   "hex": "#f8f000",
+   "src": "hallfame-res image2043 (arrowRightYellow.png)"
+  },
+  "gold": {
+   "hex": "#f8cc08",
+   "src": "arrowRightYellow.png / done.png"
+  },
+  "dim": {
+   "hex": "#d0cccc",
+   "src": "dugout-res image1726 (done.png)"
+  },
+  "red": {
+   "hex": "#fc0000",
+   "src": "strategy-res image1269-1272 (kick.png)"
+  },
+  "roseRed": {
+   "hex": "#fc7474",
+   "src": "kick.png"
+  },
+  "darkRed": {
+   "hex": "#a80000",
+   "src": "kick.png"
+  },
+  "redDeep": {
+   "hex": "#9c0808",
+   "src": "clubhous-res/image1756 (bfl.png)"
+  },
+  "blue": {
+   "hex": "#0000fc",
+   "src": "run.png"
+  },
+  "lightBlue": {
+   "hex": "#7c7cfc",
+   "src": "run.png"
+  },
+  "paleBlue": {
+   "hex": "#b4bcf0",
+   "src": "run.png"
+  },
+  "royal": {
+   "hex": "#2910f7",
+   "src": "clubhous-res/image1756"
+  },
+  "green": {
+   "hex": "#00a700",
+   "src": "standing-res image1488 (leagueStandings.png)"
+  },
+  "tan": {
+   "hex": "#e0a864",
+   "src": "coachnam clipboard (coachClipboard.png)"
+  },
+  "sky": {
+   "hex": "#68d0f4",
+   "src": "pickteam/room.bmp (bleachers.png)"
+  },
+  "black": {
+   "hex": "#000000",
+   "src": "every ISO button outline"
+  }
+ }
+}

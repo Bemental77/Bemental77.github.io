@@ -1,0 +1,43 @@
+// node tools/tests-records/page-mobile.mjs [port] [outdir]  -- the profile screens and the lobby on a PHONE-sized touch viewport (headless, muted Chrome); the lobby list shows a record beside a name.
+import { withBrowser } from '../headless_cdp.mjs';
+import fs from 'node:fs';
+const PORT = process.argv[2] || '8147', OUT = process.argv[3] || 'C:/Users/Admin/AppData/Local/Temp/claude/s/035193321785/scratchpad';
+const URL_ = `http://localhost:${PORT}/backyardsmash/`;
+const results = []; let failed = 0;
+const ok = (name, cond, extra) => { results.push((cond ? 'PASS ' : 'FAIL ') + name + (extra !== undefined ? '  -> ' + JSON.stringify(extra).slice(0, 300) : '')); if (!cond) failed++; };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+await withBrowser({ port: 9349, width: 390, height: 780, mobile: true, autoplay: false, lock: false }, async (page) => {
+  await page.navigate(URL_);
+  await page.waitFor('window.app && app.screens && app.screens.title && app.profiles', { timeoutMs: 30000 });
+  await page.eval(`localStorage.clear(); true`);
+  await page.navigate(URL_);
+  await page.waitFor('window.app && app.screens && app.screens.title', { timeoutMs: 30000 });
+  await sleep(1200);
+  const click = (sel) => page.eval(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); if (!e) return false; e.click(); return true; })()`);
+  const text = (sel) => page.eval(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); return e ? e.innerText : null; })()`);
+  const shot = async (n) => { try { await page.screenshot(OUT + '/m_' + n + '.png'); } catch (e) { /* ignore */ } };
+  ok('phone arm is touch', (await page.eval(`matchMedia('(pointer: coarse)').matches`)) === true);
+  await page.eval(`(() => { const P = app.profiles; const a = P.create('Mia'); P.setActive(0, a.id); for (let i = 0; i < 4; i++) P.recordResult(a.id, { id: 'm' + i, at: Date.now() - i * 1000, game: 'smash', mode: 'online', opp: 'Zed', res: i === 3 ? 'l' : 'w', durationSec: 80, kidId: 'kid03', kos: 2, falls: 1, damage: 90 }); return true; })()`);
+  await page.eval(`app.go('profiles')`); await sleep(800); await shot('list');
+  await click('.pf-card[data-pid]'); await sleep(500);
+  await click('[data-key="tab-records"]'); await sleep(400); await click('[data-key="rec-1"]'); await sleep(300); await shot('records');
+  ok('Records fit the phone width (no horizontal overflow)', (await page.eval(`document.documentElement.scrollWidth <= window.innerWidth + 2 && document.querySelector('.pf-tabbody').scrollWidth <= document.querySelector('.pf-tabbody').clientWidth + 2`)) === true);
+  await click('[data-key="tab-trophies"]'); await sleep(400); await shot('trophies');
+  await click('[data-key="tab-card"]'); await sleep(400); await shot('card');
+  ok('Card fits the phone width', (await page.eval(`document.querySelector('.pf-tabbody').scrollWidth <= document.querySelector('.pf-tabbody').clientWidth + 2`)) === true);
+  await page.eval(`app.go('profile-edit', { id: app.profiles.listProfiles()[0].id })`); await sleep(800); await shot('edit');
+  ok('Edit screen on a phone shows coach name + password inputs', (await page.eval(`!!document.querySelector('[data-key="coach"]') && !!document.querySelector('[data-key="pw"]')`)) === true);
+  // lobby: a record beside a player's name
+  await page.eval(`app.go('lobby')`); await sleep(600);
+  await page.eval(`(() => { const o = window.bysOnline; o.players = () => [{ id: 'abcd1234', name: 'Zed', record: '5-2', game: 'lobby', busy: false, searching: null, since: 1 }, { id: 'efgh5678', name: 'Quinn', record: '', game: 'smash', busy: true, searching: null, since: 2 }]; o.start = () => Promise.resolve('ready'); Object.defineProperty(o, 'status', { get: () => 'ready', configurable: true }); return true; })()`);
+  await click('.lb-enter .btn.go'); await sleep(600);
+  const rows = await page.eval(`[...document.querySelectorAll('.lb-row .pn')].map(e => e.innerText)`);
+  ok('Lobby list shows the online record beside the name', rows.length === 2 && /Zed\s+5-2/.test(rows[0]) && rows[1].trim() === 'Quinn', rows);
+  ok('Lobby "You" line shows my name and record', /Mia\s+3-1/.test(await text('.lb-you')), await text('.lb-you'));
+  await shot('lobby');
+  results.push('console errors: ' + JSON.stringify(page.errors.slice(0, 6)));
+});
+fs.writeFileSync(OUT + '/m_page_result.txt', results.join('\n'));
+console.log(results.join('\n'));
+console.log(failed ? failed + ' FAILED' : 'ALL PASSED');
+process.exit(failed ? 1 : 0);

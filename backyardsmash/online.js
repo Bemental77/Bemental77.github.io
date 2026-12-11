@@ -51,7 +51,7 @@ function loadMe() {
   if (!id || !ID_RE.test(id)) { id = rid(8); try { sessionStorage.setItem(ID_KEY, id); } catch (e) { /* ignore */ } }
   let name = ''; try { name = cleanName(localStorage.getItem(NAME_KEY) || ''); } catch (e) { /* ignore */ }
   if (!name) name = 'Kid' + String(Math.floor(Math.random() * 1000)).padStart(3, '0');
-  return { id, name };
+  return { id, name, rec: '' };
 }
 const me = loadMe();
 
@@ -270,7 +270,7 @@ function evalStatus() {
 function beat() {
   if (!S.started || !S.mq) return;
   S.lastT = Math.max(Date.now(), S.lastT + 1);
-  S.mq.publish(TP.pres(me.id), JSON.stringify({ v: 1, id: me.id, n: me.name, g: S.busy ? S.game : 'lobby', b: isBusy() ? 1 : 0, q: S.search ? S.search.game : '', t: S.lastT }), true);
+  S.mq.publish(TP.pres(me.id), JSON.stringify({ v: 1, id: me.id, n: me.name, ...(me.rec ? { r: me.rec } : {}), g: S.busy ? S.game : 'lobby', b: isBusy() ? 1 : 0, q: S.search ? S.search.game : '', t: S.lastT }), true);
 }
 function beatSoon() { if (S.beatT || !S.started) return; S.beatT = setTimeout(() => { S.beatT = 0; beat(); }, 120); }
 function changed() { if (S.chT || !S.started) return; S.chT = setTimeout(() => { S.chT = 0; emit('players', online.players()); }, 150); }
@@ -403,6 +403,8 @@ export const online = {
   status: 'off', brokers: 0,
   debug,
   setName(n) { const c = cleanName(n); if (c) { me.name = c; try { localStorage.setItem(NAME_KEY, c); } catch (e) { /* ignore */ } beatSoon(); } return me.name; },
+  /** my online record, shown beside my name in everybody's lobby (display only; both numbers whole, 0..99999). -> 'W-L' */
+  setRecord(w, l) { const n = v => Math.max(0, Math.min(99999, Math.floor(Number(v) || 0))); const r = n(w) + '-' + n(l); if (r !== me.rec) { me.rec = r; beatSoon(); } return me.rec; },
   /** join the board. Idempotent. Returns a promise for the first settled status ('ready' | 'error'). */
   start() {
     if (S.started) return Promise.resolve(online.status);
@@ -436,7 +438,7 @@ export const online = {
     S.downSince = 0; online.status = 'off'; online.brokers = 0; S.status = 'off';
     emit('status', { status: 'off', brokers: 0 }); emit('players', []);
   },
-  players() { return S.board ? S.board.list(Date.now(), me.id).map(p => ({ id: p.id, name: p.name, game: p.game, busy: p.busy || p.game !== 'lobby', since: p.since, searching: p.q || null })) : []; },
+  players() { return S.board ? S.board.list(Date.now(), me.id).map(p => ({ id: p.id, name: p.name, record: p.rec || '', game: p.game, busy: p.busy || p.game !== 'lobby', since: p.since, searching: p.q || null })) : []; },
   /** true while in a match (others see 'in a match' and cannot challenge). game: which match it is. */
   setBusy(b, game) { S.busy = !!b; S.game = b ? (GAMES.includes(game) ? game : (S.game !== 'lobby' ? S.game : 'lobby')) : 'lobby'; beat(); },
   on(evt, fn) { (L[evt] || (L[evt] = new Set())).add(fn); return () => L[evt].delete(fn); },

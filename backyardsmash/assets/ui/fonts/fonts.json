@@ -1,0 +1,42 @@
+{
+ "bysbody": {
+  "src": "cards/charset5.bin",
+  "note": "cards-res charset5, 19px line",
+  "lineHeight": 19,
+  "baseline": 19,
+  "glyphs": 222,
+  "colorGlyphs": 221,
+  "ttf": "ui/fonts/bysbody.ttf",
+  "atlas": "ui/fonts/bysbody.png"
+ },
+ "bysui": {
+  "src": "records-res/charset8.bin",
+  "note": "records-res charset8, 21px line",
+  "lineHeight": 21,
+  "baseline": 21,
+  "glyphs": 222,
+  "colorGlyphs": 221,
+  "ttf": "ui/fonts/bysui.ttf",
+  "atlas": "ui/fonts/bysui.png"
+ },
+ "bysmid": {
+  "src": "cards/charset4.bin",
+  "note": "cards-res charset4, 27px line",
+  "lineHeight": 27,
+  "baseline": 27,
+  "glyphs": 222,
+  "colorGlyphs": 221,
+  "ttf": "ui/fonts/bysmid.ttf",
+  "atlas": "ui/fonts/bysmid.png"
+ },
+ "bysbig": {
+  "src": "create-player-res/charset13.bin",
+  "note": "create-player-res charset13, 38px line",
+  "lineHeight": 38,
+  "baseline": 37,
+  "glyphs": 222,
+  "colorGlyphs": 221,
+  "ttf": "ui/fonts/bysbig.ttf",
+  "atlas": "ui/fonts/bysbig.png"
+ }
+}

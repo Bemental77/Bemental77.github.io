@@ -3,6 +3,10 @@
 // Registered by the shell via `register(app)` (also the default export).
 import { Nav } from './nav.js';
 import defaultStore, { ACHIEVEMENTS, MAX_PROFILES, GUEST_ID, KID_COUNT, formatPlayTime } from '../profiles.js';
+import { buildRecordPages, onlineRecord, durText, dateText, MODE_LABEL } from '../records.js';
+import { trophyCase, gradeCounts, shownTrophy, trophyById, TROPHIES, GRADE_COLORS, GRADE_NAMES } from '../trophies.js';
+import { CARD_BGS, CARD_TRIMS, cardColors, cardOf } from '../trainercard.js';
+import { bytesText } from '../storekit.js';
 
 // ------------------------------------------------------------------ tiny DOM helper (same semantics as app.h)
 export function h(tag, attrs, ...kids) {
@@ -70,7 +74,7 @@ export function swatchColors(app, rgb, kidId) {
     let slot = per ? per.indexOf(r) : -1;
     if (slot < 1) { const s = slots.find((x) => x.role === r); slot = s ? s.slot : fall[i]; }
     const c = rgb && rgb[slot];
-    return c ? 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')' : '#555';
+    return c ? 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')' : '#607878';
   });
 }
 export function colorSetsOf(app, kidId) { return app && typeof app.colorSets === 'function' ? app.colorSets(kidId) : []; }
@@ -202,7 +206,9 @@ function register(app) {
         h('button', { class: 'btn go', type: 'button', 'data-nav': true, 'data-key': 'btn-new', onclick: () => newProfile(), text: 'New profile' }),
         h('button', { class: 'btn', type: 'button', 'data-nav': true, 'data-key': 'btn-export', onclick: () => doExport(), text: 'Export' }),
         h('button', { class: 'btn', type: 'button', 'data-nav': true, 'data-key': 'btn-import', onclick: () => doImport(), text: 'Import' }),
+        h('button', { class: 'btn', type: 'button', 'data-nav': true, 'data-key': 'btn-data', onclick: () => dataPanel(), text: 'My data' }),
         h('button', { class: 'btn', type: 'button', 'data-nav': true, 'data-key': 'btn-back', onclick: () => app.back(), text: 'Back' })),
+      storageBanner(),
       h('div', { class: 'pf-grid-wrap pf-scroll', style: { flex: '1' } }, grid),
       footer(['Enter / A', 'open'], ['Esc / B', 'back'], ['X', 'edit'], ['Y', 'new profile']),
     ];
@@ -210,7 +216,7 @@ function register(app) {
   function footer(...pairs) { return h('div', { class: 'pf-foot' }, pairs.map(([k, t]) => h('span', {}, h('b', { text: k }), ' ' + t))); }
 
   // ---------------- detail view
-  const TABS = [['overview', 'Overview'], ['history', 'History'], ['kids', 'Kids'], ['badges', 'Badges']];
+  const TABS = [['overview', 'Overview'], ['records', 'Records'], ['trophies', 'Trophies'], ['card', 'Card'], ['online', 'Online'], ['history', 'History'], ['kids', 'Kids'], ['badges', 'Badges']];
   function tile(label, value, sub, wide) {
     return h('div', { class: 'pf-tile' + (wide ? ' wide' : '') }, h('b', { text: label }), h('div', { class: 'v' }, value), sub != null ? h('div', { class: 's' }, sub) : null);
   }
@@ -225,11 +231,13 @@ function register(app) {
         [0, 1, 2, 3].map((s) => h('button', { class: 'btn small' + (slots[s] === p.id ? ' on' : ''), type: 'button', 'data-nav': true, 'data-key': 'd-slot' + s, title: slots[s] === p.id ? 'Active in player ' + (s + 1) + ' (click to clear)' : 'Use in player slot ' + (s + 1),
           onclick: () => { P().setActive(s, slots[s] === p.id ? null : p.id); }, text: 'P' + (s + 1) })),
         h('button', { class: 'btn', type: 'button', 'data-nav': true, 'data-key': 'd-reset', onclick: () => resetStats(p), text: 'Reset stats' }),
+        h('button', { class: 'btn', type: 'button', 'data-nav': true, 'data-key': 'd-export', onclick: () => exportOne(p), text: 'Export' }),
+        h('button', { class: 'btn', type: 'button', 'data-nav': true, 'data-key': 'd-revs', onclick: () => revisions(p), text: 'Earlier versions' }),
         h('button', { class: 'btn danger', type: 'button', 'data-nav': true, 'data-key': 'd-del', onclick: () => deleteProfile(p), text: 'Delete' }),
         h('button', { class: 'btn', type: 'button', 'data-nav': true, 'data-key': 'd-back', onclick: () => showList(), text: 'All profiles' })));
     const tabs = h('div', { class: 'pf-tabs' }, TABS.map(([id, label]) => h('button', { class: 'btn' + (tab === id ? ' go' : ''), type: 'button', 'data-nav': true, 'data-key': 'tab-' + id, onclick: () => { tab = id; render('tab-' + id); }, text: label })));
-    const body = h('div', { class: 'pf-tabbody' }, tab === 'history' ? tabHistory(p) : tab === 'kids' ? tabKids(p) : tab === 'badges' ? tabBadges(p) : tabOverview(p));
-    return [head, tabs, body, footer(['Enter / A', 'select'], ['Esc / B', 'all profiles'], ['X', 'edit'])];
+    const body = h('div', { class: 'pf-tabbody' }, tab === 'history' ? tabHistory(p) : tab === 'kids' ? tabKids(p) : tab === 'badges' ? tabBadges(p) : tab === 'records' ? tabRecords(p) : tab === 'trophies' ? tabTrophies(p) : tab === 'card' ? tabCard(p) : tab === 'online' ? tabOnline(p) : tabOverview(p));
+    return [head, storageBanner(), tabs, body, footer(['Enter / A', 'select'], ['Esc / B', 'all profiles'], ['X', 'edit'])];
   }
   function tabOverview(p) {
     const s = p.stats, d = p.derived;
@@ -241,7 +249,10 @@ function register(app) {
         tile('KOs', num(s.kos)), tile('Falls', num(s.falls)), tile('Damage dealt', num(s.damageDealt) + '%'),
         tile('Win streak', num(s.winStreak), 'Best: ' + s.bestStreak), tile('Play time', formatPlayTime(s.playTimeSec)),
         most ? tile('Most played', most.matches + ' matches', [portrait(app, most.kidId, 26), kidName(app, most.kidId)], true) : tile('Most played', '-', 'Play a match to find out', true),
-        tile('Badges', Object.keys(p.badges).length + ' / ' + ACHIEVEMENTS.length, null)),
+        tile('Badges', Object.keys(p.badges).length + ' / ' + ACHIEVEMENTS.length, null),
+        tile('Trophies', trophyCase(p).filter((r) => r.earned).length + ' / ' + TROPHIES.length, null),
+        tile('Online', onlineRecord(s).w + 'W - ' + onlineRecord(s).l + 'L', onlineRecord(s).f ? onlineRecord(s).f + ' forfeit' + (onlineRecord(s).f === 1 ? '' : 's') : 'vs people'),
+        s.draws || s.forfeits ? tile('Draws / forfeits', (s.draws | 0) + ' / ' + (s.forfeits | 0), null) : null),
       h('h3', { class: 'pf-h2', text: 'Preferences' }),
       h('div', { class: 'pf-tiles' },
         tile('Favourite kid', p.favKid ? kidName(app, p.favKid) : '-', p.favKid ? [portrait(app, p.favKid, 26), 'Colours: ' + colorSetName(app, p.favKid, p.favColorSet)] : 'Set it in Edit', true),
@@ -251,14 +262,18 @@ function register(app) {
       p.history.length ? h('div', { class: 'pf-list' }, p.history.slice(0, 3).map(historyRow)) : h('div', { class: 'pf-empty', text: 'No matches yet. Play a Smash match with this profile in a player slot.' }),
     ];
   }
+  const RES_LABEL = { w: 'WIN', l: 'LOSS', d: 'DRAW', f: 'FORFEIT' };
   function historyRow(e) {
+    const fb = e.game === 'football';
+    const res = e.res || (e.win ? 'w' : 'l');
+    const modeTxt = (e.mode === 'online' ? 'ONLINE' + (e.opp ? ' vs ' + e.opp : '') : e.mode === 'local' ? 'LOCAL VS' : fb ? 'VS CPU' : e.story ? 'SINGLE PLAYER' : 'VS CPU') + (fb ? '  FOOTBALL' : '') + (e.conceded ? '  (opponent left)' : '');
     return h('div', { class: 'pf-item', 'data-nav': true, tabindex: '-1' },
-      h('div', { class: 'c res ' + (e.win ? 'win' : 'loss') }, (e.win ? 'WIN ' : 'LOSS ') + ordinal(e.placement)),
-      h('div', { class: 'c' }, portrait(app, e.kidId, 34), h('div', {}, kidName(app, e.kidId), h('div', { class: 'stat', text: colorSetName(app, e.kidId, e.colorSet) }))),
-      h('div', { class: 'c vs' }, h('span', { class: 'stat', text: 'vs' }), e.opponents.map((o) => { const el = portrait(app, o.kidId, 30, { title: (o.name || '') + (o.cpu ? ' (CPU)' : '') }); if (o.cpu) el.classList.add('cpu'); return el; })),
+      h('div', { class: 'c res ' + (res === 'w' ? 'win' : 'loss') }, (RES_LABEL[res] || 'LOSS') + (fb || res === 'f' ? '' : ' ' + ordinal(e.placement))),
+      fb ? h('div', { class: 'c' }, h('div', {}, e.score ? e.score[0] + ' - ' + e.score[1] : 'Football', h('div', { class: 'stat', text: modeTxt }))) : h('div', { class: 'c' }, portrait(app, e.kidId, 34), h('div', {}, kidName(app, e.kidId), h('div', { class: 'stat', text: colorSetName(app, e.kidId, e.colorSet) }))),
+      fb ? null : h('div', { class: 'c vs' }, h('span', { class: 'stat', text: 'vs' }), e.opponents.map((o) => { const el = portrait(app, o.kidId, 30, { title: (o.name || '') + (o.cpu ? ' (CPU)' : '') }); if (o.cpu) el.classList.add('cpu'); return el; })),
       h('div', { class: 'pf-grow' }),
-      h('div', { class: 'stat' }, h('b', { text: String(e.kos) }), ' KO  ', h('b', { text: String(e.falls) }), ' falls  ', h('b', { text: String(e.damage) + '%' }), ' dmg'),
-      h('div', { class: 'stat' }, (e.stage ? e.stage + '  ' : '') + (e.duration ? formatPlayTime(e.duration) + '  ' : '') + fmtDate(e.t)));
+      fb ? null : h('div', { class: 'stat' }, h('b', { text: String(e.kos) }), ' KO  ', h('b', { text: String(e.falls) }), ' falls  ', h('b', { text: String(e.damage) + '%' }), ' dmg'),
+      h('div', { class: 'stat' }, (fb ? '' : modeTxt + '  ') + (e.stage ? e.stage + '  ' : '') + (e.duration ? formatPlayTime(e.duration) + '  ' : '') + fmtDate(e.t)));
   }
   function tabHistory(p) {
     if (!p.history.length) return h('div', { class: 'pf-empty', text: 'No match history yet (the last 20 matches are kept).' });
@@ -288,6 +303,192 @@ function register(app) {
       }))];
   }
 
+  // ---------------- storage health: NOT SAVED banner, keep-my-data, where the data lives
+  let persistNote = '';
+  function storageBanner() {
+    const st = P().storageStatus ? P().storageStatus() : null;
+    if (!st || !st.notSaved) return h('div', { class: 'pf-hide' });
+    const why = st.reason === 'newer' ? 'These profiles were saved by a NEWER version of the game. They are shown, but this version will not change them.'
+      : st.reason === 'no-storage' ? 'This browser gives the game no place to keep data (private window, or storage blocked). Profiles last only until you close this page. Export them to keep a copy.'
+      : 'The last save did not work' + (st.lastError && st.lastError.message ? ' (' + String(st.lastError.message).slice(0, 80) + ')' : '') + '. Your newest changes are NOT SAVED. Free some space, then press TRY AGAIN, or Export a copy.';
+    return h('div', { class: 'pf-banner bad', role: 'alert' }, h('b', { text: 'NOT SAVED' }), h('span', { text: why }),
+      st.reason === 'write-failed' ? h('button', { class: 'btn small', type: 'button', 'data-nav': true, 'data-key': 'bn-retry', text: 'Try again', onclick: () => { const ok = P().retrySave(); toast(app, ok ? 'Saved.' : 'Still not saved.'); render(); } }) : null,
+      st.reason !== 'newer' ? h('button', { class: 'btn small', type: 'button', 'data-nav': true, 'data-key': 'bn-export', text: 'Export a copy', onclick: () => doExport() }) : null);
+  }
+  async function keepMyData() {
+    const r = await P().requestPersist();
+    persistNote = !r.supported ? 'This browser cannot be asked to keep the data. Use Export for a copy.' : r.granted ? 'Done: the browser will keep your profiles even when it is short of space.' : 'The browser said not now. It usually says yes once you have used the site a few times (or added it to the home screen).';
+    toast(app, persistNote); if (rootEl) render();
+  }
+  async function dataPanel() {
+    try { await P().checkPersisted(); } catch (e) { /* ignore */ }
+    const st = P().storageStatus(), est = P().estimate ? await P().estimate() : null;
+    const bk = P().getBackup ? P().getBackup() : null, dead = P().listDeleted ? P().listDeleted() : [];
+    const line = (a, b) => h('div', { class: 'pf-kv' }, h('b', { text: a }), h('span', { text: b }));
+    const body = h('div', { class: 'pf-data' },
+      line('Where it lives', st.kind === 'localStorage' ? 'In this browser (localStorage, key ' + st.key + '), on this device only. Nothing is sent anywhere.' : 'In memory only: lost when you close the page.'),
+      line('State', st.notSaved ? 'NOT SAVED (' + (st.reason || 'see above') + ')' : 'Saved' + (st.persisted === true ? ', protected from clean-up' : st.persisted === false ? ', not yet protected from clean-up' : '')),
+      line('Size', bytesText(st.bytes) + (est ? '  (this site uses ' + bytesText(est.usage) + ' of ' + bytesText(est.quota) + ')' : '')),
+      line('Profiles', P().listProfiles().length + ' of ' + MAX_PROFILES),
+      line('Backup', bk ? 'A backup of ' + bk.profiles + ' profile' + (bk.profiles === 1 ? '' : 's') + (bk.story ? ' and the Single Player progress' : '') + ' was made ' + fmtDate(bk.at) + ' (' + bk.reason + ').' : 'None yet. One is made automatically before every import and before Delete everything.'),
+      persistNote ? line('Keep my data', persistNote) : null,
+      dead.length ? line('Deleted profiles', dead.map((d) => d.name + ' (' + d.matches + ' matches)').join(', ') + '. Restore them below.') : null);
+    const buttons = [{ label: 'Close', value: 'close', focus: true }];
+    if (st.persisted !== true) buttons.push({ label: 'Keep my data', value: 'persist' });
+    buttons.push({ label: 'Export all', value: 'export' }, { label: 'Import', value: 'import' });
+    if (bk) buttons.push({ label: 'Undo (use the backup)', value: 'undo' });
+    for (const d of dead.slice(0, 3)) buttons.push({ label: 'Restore ' + d.name, value: 'restore:' + d.id });
+    buttons.push({ label: 'Delete everything', value: 'wipe', danger: true });
+    const v = await modal(rootEl, { title: 'My data', body, buttons, cancel: 'close' });
+    if (v === 'persist') { await keepMyData(); dataPanel(); }
+    else if (v === 'export') doExport();
+    else if (v === 'import') doImport();
+    else if (v === 'undo') undoBackup();
+    else if (v === 'wipe') deleteEverything();
+    else if (typeof v === 'string' && v.startsWith('restore:')) { const ok = P().restoreRevision(v.slice(8), 0); toast(app, ok ? 'Profile restored.' : 'Could not restore it (profile limit?).'); render(); }
+  }
+  async function undoBackup() {
+    const ok = await confirmBox(rootEl, { title: 'Go back?', text: 'Put back everything as it was before the last import or delete-everything? What you have now is replaced.', ok: 'Yes, go back', cancel: 'No' });
+    if (!ok) return;
+    const r = P().undoBackup();
+    toast(app, r.ok ? 'Back to how it was.' : (r.error || 'Could not undo.')); view = 'list'; detailId = null; render(null);
+  }
+  async function deleteEverything() {
+    const n = P().listProfiles().length;
+    const a = await confirmBox(rootEl, { title: 'Delete everything?', text: 'This deletes ALL ' + n + ' profile' + (n === 1 ? '' : 's') + ' with their records, trophies, badges, online passwords and the Single Player progress from this browser. A backup is kept so you can still go back with My data > Undo.', ok: 'Delete everything', danger: true });
+    if (!a) return;
+    const b = await confirmBox(rootEl, { title: 'Really delete everything?', text: 'Last chance. Everything listed above will be removed.', ok: 'YES, delete it all', cancel: 'NO, keep it', danger: true });
+    if (!b) return;
+    const ok = P().deleteEverything();
+    toast(app, ok ? 'Everything deleted. My data > Undo brings it back.' : 'Could not delete (read-only).');
+    view = 'list'; detailId = null; render(null);
+  }
+  /** the last 5 versions kept of a profile (before every edit, reset, import and delete): put one back */
+  async function revisions(p) {
+    const list = P().listHistory ? P().listHistory(p.id) : [];
+    if (!list.length) { await modal(rootEl, { title: 'Earlier versions', body: 'No earlier versions of ' + p.name + ' yet. One is kept just before every edit, reset, import and delete (the last 5).' }); return; }
+    const body = h('div', { class: 'pf-data' }, list.map((r) => h('div', { class: 'pf-kv' }, h('b', { text: '#' + (r.index + 1) }), h('span', { text: fmtDate(r.at) + '  -  ' + (/^before/.test(r.reason) ? r.reason : 'before ' + r.reason) + '  -  ' + r.name + ', ' + r.matches + ' matches' }))),
+      h('div', { class: 'pf-note', text: 'Restoring puts that version back. The version you have now is kept too, so you can go forward again.' }));
+    const v = await modal(rootEl, { title: 'Earlier versions of ' + p.name, body, buttons: [{ label: 'Close', value: null, focus: true }, ...list.map((r) => ({ label: 'Restore #' + (r.index + 1), value: r.index }))], cancel: null });
+    if (v === null || v === undefined) return;
+    const ok = P().restoreRevision(p.id, v);
+    toast(app, ok ? 'Restored version #' + (v + 1) + ' of ' + p.name + '.' : 'Could not restore it.');
+    render(null);
+  }
+  function exportOne(p) {
+    const name = 'backyardsmash-profile-' + (p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'player') + '-' + stampDay() + '.json';
+    try { downloadText(name, P().exportProfile(p.id)); toast(app, 'Exported ' + p.name + ' to ' + name); } catch (e) { toast(app, 'Export failed: ' + (e && e.message || e)); }
+  }
+  const stampDay = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+
+  // ---------------- RECORDS tab (pages of records.js buildRecordPages)
+  let recPage = 0;
+  function tabRecords(p) {
+    const pages = buildRecordPages(p, { kidName: (id) => kidName(app, id) });
+    if (recPage >= pages.length) recPage = 0;
+    const pg = pages[recPage];
+    const nav = h('div', { class: 'pf-pager' },
+      h('button', { class: 'btn small', type: 'button', 'data-nav': true, 'data-key': 'rec-prev', text: '<', onclick: () => { recPage = (recPage + pages.length - 1) % pages.length; render('rec-prev'); } }),
+      pages.map((q, i) => h('button', { class: 'btn small' + (i === recPage ? ' go' : ''), type: 'button', 'data-nav': true, 'data-key': 'rec-' + i, text: q.id === 'recent' ? 'Recent ' + q.title.replace('RECENT ', '') : q.title[0] + q.title.slice(1).toLowerCase(), onclick: () => { recPage = i; render('rec-' + i); } })),
+      h('button', { class: 'btn small', type: 'button', 'data-nav': true, 'data-key': 'rec-next', text: '>', onclick: () => { recPage = (recPage + 1) % pages.length; render('rec-next'); } }));
+    const out = [nav, h('h3', { class: 'pf-h2', text: pg.title })];
+    if (pg.rows.length) out.push(h('div', { class: 'pf-rows' }, pg.rows.map((r) => h('div', { class: 'pf-row2 ' + (r.tone || '') }, h('span', { class: 'k', text: r.label }), h('span', { class: 'v', text: r.value })))));
+    if (pg.recent) out.push(pg.recent.length ? h('div', { class: 'pf-list' }, pg.recent.map(historyRow)) : h('div', { class: 'pf-empty', text: 'No recent matches.' }));
+    if (pg.note) out.push(h('div', { class: 'pf-note', text: pg.note }));
+    if (pg.resettable) out.push(h('div', { class: 'pf-yn' },
+      h('button', { class: 'btn go', type: 'button', 'data-nav': true, 'data-nav-default': true, 'data-key': 'rec-no', text: 'NO, keep my record', onclick: () => { recPage = 0; render('rec-0'); } }),
+      h('button', { class: 'btn danger', type: 'button', 'data-nav': true, 'data-key': 'rec-yes', text: 'YES, reset my record', onclick: async () => { await resetStats(p, true); recPage = 0; render('rec-0'); } })));
+    return out;
+  }
+
+  // ---------------- TROPHIES tab (derived from the record, never stored; only the card's chosen trophy is stored)
+  function medal(t, earned, big) { return h('span', { class: 'pf-medal' + (big ? ' lg' : '') + (earned ? '' : ' locked'), style: earned ? { '--g': GRADE_COLORS[t.grade] } : null, title: earned ? t.name : 'Locked', text: earned ? t.icon : '?' }); }
+  function tabTrophies(p) {
+    const c = trophyCase(p), got = c.filter((r) => r.earned).length, gc = gradeCounts(p), shown = shownTrophy(p);
+    return [
+      h('div', { class: 'pf-count', style: { marginBottom: '8px' }, text: got + ' of ' + c.length + ' earned   (green ' + gc[1] + ', blue ' + gc[2] + ', purple ' + gc[3] + ', gold ' + gc[4] + ')' }),
+      h('div', { class: 'pf-note', text: 'Trophies are worked out from your record, so they can never disagree with it (a reset takes them away). Pick one to show on your Trainer Card.' }),
+      h('div', { class: 'pf-trophies' }, c.map((r) => {
+        const t = r.trophy;
+        return h('button', { class: 'pf-trophy' + (r.earned ? '' : ' locked') + (shown === t.id ? ' shown' : ''), type: 'button', 'data-nav': true, 'data-key': 'tr-' + t.id, title: t.rule,
+          onclick: () => { if (!r.earned) { toast(app, t.name + ': ' + t.rule + ' (' + r.have + '/' + r.need + ')'); return; } const r2 = P().setCard(p.id, { trophy: shown === t.id ? null : t.id }); toast(app, r2.ok ? (shown === t.id ? 'Trophy removed from your card.' : t.name + ' is on your card.') : r2.message); } },
+          medal(t, r.earned), h('div', { class: 'trn' }, h('b', { text: r.earned ? t.name : '???' }), h('span', { class: 'trd', text: t.rule }),
+            h('span', { class: 'trp' }, h('span', { class: 'pf-bar' }, h('i', { style: { width: Math.round(100 * r.have / r.need) + '%' } })), ' ' + r.have + '/' + r.need + (r.earned ? '  ' + GRADE_NAMES[t.grade] : ''))),
+          shown === t.id ? h('span', { class: 'pf-onc', text: 'ON CARD' }) : null);
+      })),
+    ];
+  }
+
+  // ---------------- TRAINER CARD tab
+  function cycler(label, options, getV, setV, key) {
+    const idx = () => Math.max(0, options.findIndex((o) => o.v === getV()));
+    const vEl = h('span', { class: 'v' });
+    const el = h('button', { class: 'pf-cycle', type: 'button', 'data-nav': true, 'data-nav-adjust': true, 'data-key': key }, h('b', { text: label }), h('span', { class: 'ar', 'data-d': '-1', text: '<' }), vEl, h('span', { class: 'ar', 'data-d': '1', text: '>' }));
+    const show = () => { vEl.textContent = options[idx()].label; };
+    const step = (d) => { setV(options[(idx() + d + options.length) % options.length].v); show(); };
+    el.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('.ar'); step(a ? +a.dataset.d : 1); });
+    el.addEventListener('nav-adjust', (e) => { e.stopPropagation(); step(e.detail.dir); });
+    show();
+    return el;
+  }
+  function trainerCard(p) {
+    const card = cardOf(p), col = cardColors(card), tid = shownTrophy(p), t = tid ? trophyById(tid) : null;
+    const partner = card.partner || p.favKid, o = onlineRecord(p.stats), s = p.stats;
+    return h('div', { class: 'pf-tcard', style: { '--bg': col.bg.c, '--trim': col.trim.c } },
+      h('div', { class: 'tc-top' }, h('b', { text: 'BACKYARD TRAINER CARD' }), h('span', { text: card.made ? 'FINISHED' : 'DRAFT' })),
+      h('div', { class: 'tc-main' },
+        portrait(app, p.avatarKid, 92),
+        h('div', { class: 'tc-info' }, h('div', { class: 'tc-name', text: p.name }),
+          h('div', { text: s.wins + 'W  ' + s.losses + 'L' + (s.draws ? '  ' + s.draws + 'D' : '') + (s.forfeits ? '  ' + s.forfeits + 'F' : '') + '   (' + s.matches + ' matches)' }),
+          h('div', { text: 'Online ' + o.w + 'W  ' + o.l + 'L' + (o.f ? '  ' + o.f + 'F' : '') }),
+          h('div', { text: 'Best streak ' + (s.bestStreak | 0) + '   Badges ' + Object.keys(p.badges).length })),
+        h('div', { class: 'tc-side' }, partner ? h('div', { class: 'tc-partner' }, portrait(app, partner, 56), h('small', { text: 'PARTNER' })) : null,
+          t ? h('div', { class: 'tc-trophy' }, medal(t, true, true), h('small', { text: t.name })) : h('div', { class: 'tc-trophy' }, medal({ grade: 0, icon: '' }, false, true), h('small', { text: 'no trophy' })))));
+  }
+  function tabCard(p) {
+    const card = cardOf(p), earned = trophyCase(p).filter((r) => r.earned).map((r) => r.trophy);
+    const set = (patch) => { const r = P().setCard(p.id, patch); if (!r.ok) toast(app, r.message || 'Could not change the card.'); };
+    const kids = kidList(app);
+    return [
+      trainerCard(p),
+      h('div', { class: 'pf-cycles', style: { marginTop: '10px' } },
+        cycler('Background', CARD_BGS.map((b, i) => ({ v: i, label: b.name })), () => card.bg == null ? 0 : card.bg, (v) => set({ bg: v }), 'cd-bg'),
+        cycler('Trim', CARD_TRIMS.map((b, i) => ({ v: i, label: b.name })), () => card.trim == null ? 0 : card.trim, (v) => set({ trim: v }), 'cd-trim'),
+        cycler('Partner', [{ v: null, label: p.favKid ? 'Favourite (' + kidName(app, p.favKid) + ')' : 'None' }, ...kids.map((k) => ({ v: k.id, label: kidName(app, k.id) }))], () => card.partner, (v) => set({ partner: v }), 'cd-partner'),
+        cycler('Trophy', [{ v: null, label: 'None' }, ...earned.map((t) => ({ v: t.id, label: t.name }))], () => (shownTrophy(p) || null), (v) => set({ trophy: v }), 'cd-trophy')),
+      h('div', { class: 'pf-yn' },
+        h('button', { class: 'btn' + (card.made ? '' : ' go'), type: 'button', 'data-nav': true, 'data-key': 'cd-made', text: card.made ? 'Card finished (press to reopen it)' : 'Finish my card', onclick: () => { set({ made: !card.made }); toast(app, card.made ? 'Card reopened.' : 'Card finished. You earned the TRAINER CARD trophy.'); } })),
+      h('div', { class: 'pf-note', text: 'The card shows on your profile. Your avatar, favourite kid and costume picks come from Edit.' }),
+    ];
+  }
+
+  // ---------------- ONLINE tab (coach name + password; edit them in Edit)
+  let showPw = false;
+  function credsOf(p) {
+    try {
+      const i = P().activeSlots().indexOf(p.id);
+      const c = i >= 0 ? P().onlineCreds(i) : null;
+      if (c && c.profileId === p.id) return c;
+      const live = P().get(p.id);
+      return { name: (live && live.online && live.online.coach) || p.name, pw: (live && live.online && live.online.pw) || '(made when you first sign in)' };
+    } catch (e) { return { name: p.name, pw: '' }; }
+  }
+  function tabOnline(p) {
+    const o = onlineRecord(p.stats), cr = credsOf(p);
+    const mine = P().onlineProfileId && P().onlineProfileId() === p.id;
+    return [
+      h('div', { class: 'pf-tiles' },
+        tile('Online record', o.w + 'W - ' + o.l + 'L', o.f ? o.f + ' forfeit' + (o.f === 1 ? '' : 's') + ' (not a loss)' : 'vs people, in the lobby'),
+        tile('Coach name', cr.name, 'What other players see'),
+        tile('Password', showPw ? cr.pw : '\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022', 'For the Football coach sign-in')),
+      h('div', { class: 'pf-yn' },
+        h('button', { class: 'btn', type: 'button', 'data-nav': true, 'data-key': 'on-show', text: showPw ? 'Hide password' : 'Show password', onclick: () => { showPw = !showPw; render('on-show'); } }),
+        h('button', { class: 'btn', type: 'button', 'data-nav': true, 'data-key': 'on-edit', text: 'Edit name / password', onclick: () => goEdit(p.id) }),
+        h('button', { class: 'btn' + (mine ? ' on' : ' go'), type: 'button', 'data-nav': true, 'data-key': 'on-use', text: mine ? 'Records my online matches' : 'Use for my online matches', onclick: () => { P().setOnlineProfile(p.id); toast(app, p.name + ' records your online matches now.'); render('on-use'); } })),
+      h('div', { class: 'pf-note', text: 'Your coach name starts as your profile name and your password is made for you. The lobby shows your coach name and your online record (wins-losses) beside it. Online matches against people are recorded under the profile marked above; a forfeit is its own count.' }),
+    ];
+  }
+
   // ---------------- actions
   function goEdit(id) {
     const inDetail = view === 'detail';
@@ -306,25 +507,24 @@ function register(app) {
     modal(rootEl, { title: 'Guest', body: 'Guest is a stand-in player for quick games. It has no name, stats or history and is never saved. Create a profile to keep your record, badges and costume picks.', buttons: [{ label: 'OK', value: true, focus: true }] });
   }
   async function deleteProfile(p) {
-    const ok = await confirmBox(rootEl, { title: 'Delete profile?', text: 'Delete "' + p.name + '" with its ' + p.stats.matches + ' recorded matches, ' + Object.keys(p.badges).length + ' badges and all costume picks? This cannot be undone.', ok: 'Delete', danger: true });
+    const ok = await confirmBox(rootEl, { title: 'Delete profile?', text: 'Delete "' + p.name + '" with its ' + p.stats.matches + ' recorded matches, ' + Object.keys(p.badges).length + ' badges, trophies and all costume picks? You can bring it back from My data.', ok: 'Delete', danger: true });
     if (!ok) return;
     P().remove(p.id);
     toast(app, 'Deleted ' + p.name);
     view = 'list'; detailId = null; render(null);
   }
-  async function resetStats(p) {
-    const ok = await confirmBox(rootEl, { title: 'Reset stats?', text: 'Clear the record, history and badges of "' + p.name + '"? The name, avatar and costume picks stay. This cannot be undone.', ok: 'Reset', danger: true });
+  async function resetStats(p, already) {
+    const ok = already ? true : await confirmBox(rootEl, { title: 'Reset stats?', text: 'Clear the record, history, badges and trophies of "' + p.name + '"? The name, avatar, card and costume picks stay. You can bring it back from My data.', ok: 'Reset', danger: true });
     if (!ok) return;
     P().resetStats(p.id);
-    toast(app, 'Stats reset for ' + p.name);
+    toast(app, 'Record reset for ' + p.name);
   }
   function doExport() {
     const list = P().listProfiles();
     if (!list.length) { toast(app, 'Nothing to export: no profiles yet.'); return; }
     const d = new Date(), stamp = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     const name = 'backyardsmash-profiles-' + stamp + '.json';
-    downloadText(name, P().exportAll());
-    toast(app, 'Exported ' + list.length + ' profile' + (list.length === 1 ? '' : 's') + ' to ' + name);
+    try { downloadText(name, P().exportAll()); toast(app, 'Exported ' + list.length + ' profile' + (list.length === 1 ? '' : 's') + ' and your Single Player progress to ' + name); } catch (e) { toast(app, 'Export failed: ' + (e && e.message === 'size' ? 'the file would be too large' : e && e.message || e)); }
   }
   function doImport() {
     const input = h('input', { type: 'file', accept: '.json,application/json', class: 'pf-hide', 'data-pf-import': true });
@@ -339,22 +539,31 @@ function register(app) {
   async function importFile(file) {
     if (busy) return; busy = true;
     try {
-      if (file.size > 3_000_000) { await modal(rootEl, { title: 'Import failed', body: 'That file is too large to be a profile file.' }); return; }
+      if (file.size > 4 * 1024 * 1024) { await modal(rootEl, { title: 'Import failed', body: 'That file is too large to be a profile file (more than 4 MB).' }); return; }
       const text = await file.text();
-      let parsed;
-      try { parsed = JSON.parse(text); } catch (e) { await modal(rootEl, { title: 'Import failed', body: 'That file is not valid JSON.' }); return; }
-      const arr = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.profiles) ? parsed.profiles : (parsed && typeof parsed === 'object' && parsed.profiles ? Object.values(parsed.profiles) : (parsed && parsed.name ? [parsed] : [])));
-      if (!arr.length) { await modal(rootEl, { title: 'Import failed', body: 'No profiles found in "' + file.name + '".' }); return; }
-      const cur = P().listProfiles().length;
-      const mode = await modal(rootEl, {
-        title: 'Import profiles', cancel: null,
-        body: h('p', {}, '"' + file.name + '" contains ' + arr.length + ' profile' + (arr.length === 1 ? '' : 's') + '. You have ' + cur + ' now.', h('br'), h('b', { text: 'Merge' }), ' adds new profiles and updates ones with the same id (max ' + MAX_PROFILES + '). ', h('b', { text: 'Replace all' }), ' deletes your current profiles first.'),
-        buttons: [{ label: 'Cancel', value: null, focus: true }, { label: 'Merge', value: 'merge', primary: true }, { label: 'Replace all', value: 'replace', danger: true }],
-      });
-      if (!mode) return;
-      const r = P().importAll(text, { mode });
+      let mode = 'merge', ignore = false;
+      for (;;) {
+        const pv = P().previewImport(text, { mode });
+        if (!pv.ok) { await modal(rootEl, { title: 'Import failed', body: pv.errors.join('\n') || 'Unknown error.' }); return; }
+        const bad = pv.checksum === 'mismatch';
+        const body = h('div', { class: 'pf-data' },
+          h('div', { class: 'pf-kv' }, h('b', { text: 'File' }), h('span', { text: file.name + '  (' + bytesText(pv.bytes) + ')' })),
+          h('div', { class: 'pf-kv' }, h('b', { text: 'Check' }), h('span', { class: bad ? 'bad' : pv.checksum === 'ok' ? 'good' : '', text: pv.checksum === 'ok' ? 'Checksum OK: the file is exactly as it was exported.' : bad ? 'CHECKSUM DOES NOT MATCH: the file was changed or damaged after it was exported.' : 'No checksum (an older file).' })),
+          h('div', { class: 'pf-kv' }, h('b', { text: 'Mode' }), h('span', { text: mode === 'merge' ? 'MERGE: adds new profiles, replaces ones with the same id. Yours: ' + P().listProfiles().length + '.' : 'REPLACE ALL: your ' + pv.willRemove + ' current profile' + (pv.willRemove === 1 ? ' is' : 's are') + ' removed first.' })),
+          h('div', { class: 'pf-kv' }, h('b', { text: 'Profiles' }), h('span', { text: pv.profiles.map((r) => r.name + ' (' + r.matches + ' matches) ' + (r.status === 'new' ? 'NEW' : r.status === 'replaces' ? 'REPLACES ' + r.current.name + ' (' + r.current.matches + ' matches)' : 'SKIPPED: profile limit')).join('\n'), style: { whiteSpace: 'pre-line' } })),
+          h('div', { class: 'pf-kv' }, h('b', { text: 'Single Player' }), h('span', { text: pv.story ? 'Progress is in the file and is imported too.' : 'No Single Player progress in the file.' })),
+          h('div', { class: 'pf-note', text: 'A backup of everything you have now is made first, so you can still go back (My data > Undo).' }));
+        const buttons = [{ label: 'Cancel', value: null, focus: true }, mode === 'merge' ? { label: 'Switch to Replace all', value: 'toreplace' } : { label: 'Switch to Merge', value: 'tomerge' }];
+        buttons.push(bad ? { label: 'Import anyway', value: 'go', danger: true } : { label: mode === 'merge' ? 'Merge' : 'Replace all', value: 'go', primary: mode === 'merge', danger: mode === 'replace' });
+        const v = await modal(rootEl, { title: 'Import preview', body, buttons, cancel: null });
+        if (v === 'toreplace') { mode = 'replace'; continue; }
+        if (v === 'tomerge') { mode = 'merge'; continue; }
+        if (v !== 'go') return;
+        ignore = bad; break;
+      }
+      const r = P().importAll(text, { mode, ignoreChecksum: ignore });
       if (!r.ok) { await modal(rootEl, { title: 'Import failed', body: r.errors.join('\n') || 'Unknown error.' }); return; }
-      toast(app, 'Imported: ' + r.added + ' added, ' + r.replaced + ' updated' + (r.skipped ? ', ' + r.skipped + ' skipped' : ''));
+      toast(app, 'Imported: ' + r.added + ' added, ' + r.replaced + ' updated' + (r.skipped ? ', ' + r.skipped + ' skipped' : '') + (r.story ? ', Single Player progress too' : '') + '. My data > Undo goes back.');
       if (r.errors.length) await modal(rootEl, { title: 'Import notes', body: h('pre', { text: r.errors.join('\n') }) });
     } finally { busy = false; }
   }
@@ -367,6 +576,7 @@ function register(app) {
       rootEl = el; busy = false;
       view = params.id && P().get(params.id) && params.id !== GUEST_ID ? 'detail' : 'list';
       detailId = view === 'detail' ? params.id : null; tab = 'overview';
+      try { if (P().probeStorage) P().probeStorage(); if (P().checkPersisted) P().checkPersisted().catch(() => {}); } catch (e) { /* ignore */ }
       const onChange = () => { if (rootEl) render(); };
       P().addEventListener('change', onChange);
       offs.push(() => P().removeEventListener('change', onChange));

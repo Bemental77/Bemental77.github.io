@@ -1,0 +1,602 @@
+{
+ "font": {
+  "fr": [
+   [
+    8,
+    16
+   ],
+   [
+    8,
+    16
+   ],
+   [
+    8,
+    16
+   ],
+   [
+    8,
+    16
+   ],
+   [
+    7,
+    16
+   ],
+   [
+    7,
+    16
+   ],
+   [
+    8,
+    16
+   ],
+   [
+    8,
+    16
+   ],
+   [
+    3,
+    16
+   ],
+   [
+    8,
+    16
+   ],
+   [
+    8,
+    16
+   ],
+   [
+    6,
+    16
+   ],
+   [
+    10,
+    16
+   ],
+   [
+    9,
+    16
+   ],
+   [
+    8,
+    16
+   ],
+   [
+    8,
+    16
+   ],
+   [
+    8,
+    16
+   ],
+   [
+    8,
+    16
+   ],
+   [
+    8,
+    16
+   ],
+   [
+    7,
+    16
+   ],
+   [
+    8,
+    16
+   ],
+   [
+    8,
+    16
+   ],
+   [
+    10,
+    16
+   ],
+   [
+    8,
+    16
+   ],
+   [
+    9,
+    16
+   ],
+   [
+    8,
+    16
+   ],
+   [
+    5,
+    16
+   ],
+   [
+    8,
+    16
+   ],
+   [
+    8,
+    16
+   ],
+   [
+    8,
+    16
+   ],
+   [
+    8,
+    16
+   ],
+   [
+    8,
+    16
+   ],
+   [
+    8,
+    16
+   ],
+   [
+    8,
+    16
+   ],
+   [
+    8,
+    16
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    5,
+    3
+   ]
+  ],
+  "src": "football/font.png",
+  "n": 37,
+  "fw": 10,
+  "fh": 16,
+  "w": 370,
+  "h": 16,
+  "from": "overview-art/image423"
+ },
+ "digitsLed": {
+  "fr": [
+   [
+    9,
+    13
+   ],
+   [
+    5,
+    13
+   ],
+   [
+    9,
+    13
+   ],
+   [
+    9,
+    13
+   ],
+   [
+    9,
+    13
+   ],
+   [
+    9,
+    13
+   ],
+   [
+    9,
+    13
+   ],
+   [
+    9,
+    13
+   ],
+   [
+    9,
+    13
+   ],
+   [
+    9,
+    13
+   ]
+  ],
+  "src": "football/digitsLed.png",
+  "n": 10,
+  "fw": 9,
+  "fh": 13,
+  "w": 90,
+  "h": 13,
+  "from": "overview-art/image410"
+ },
+ "digitsBlue": {
+  "fr": [
+   [
+    6,
+    11
+   ],
+   [
+    5,
+    11
+   ],
+   [
+    6,
+    11
+   ],
+   [
+    6,
+    11
+   ],
+   [
+    6,
+    11
+   ],
+   [
+    6,
+    11
+   ],
+   [
+    6,
+    11
+   ],
+   [
+    6,
+    11
+   ],
+   [
+    6,
+    11
+   ],
+   [
+    6,
+    11
+   ],
+   [
+    12,
+    11
+   ],
+   [
+    11,
+    11
+   ],
+   [
+    6,
+    3
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "src": "football/digitsBlue.png",
+  "n": 14,
+  "fw": 12,
+  "fh": 11,
+  "w": 168,
+  "h": 11,
+  "from": "overview-art/image414"
+ },
+ "labelQtr": {
+  "fr": [
+   [
+    17,
+    11
+   ]
+  ],
+  "src": "football/labelQtr.png",
+  "n": 1,
+  "fw": 17,
+  "fh": 11,
+  "w": 17,
+  "h": 11,
+  "from": "overview-art/image407"
+ },
+ "labelDown": {
+  "fr": [
+   [
+    70,
+    11
+   ]
+  ],
+  "src": "football/labelDown.png",
+  "n": 1,
+  "fw": 70,
+  "fh": 11,
+  "w": 70,
+  "h": 11,
+  "from": "overview-art/image408"
+ },
+ "labelOpp": {
+  "fr": [
+   [
+    21,
+    11
+   ],
+   [
+    21,
+    11
+   ]
+  ],
+  "src": "football/labelOpp.png",
+  "n": 2,
+  "fw": 21,
+  "fh": 11,
+  "w": 42,
+  "h": 11,
+  "from": "overview-art/image416"
+ },
+ "scoreboard": {
+  "fr": [
+   [
+    157,
+    92
+   ]
+  ],
+  "src": "football/scoreboard.png",
+  "n": 1,
+  "fw": 157,
+  "fh": 92,
+  "w": 157,
+  "h": 92,
+  "from": "overview-art/image406"
+ },
+ "fumble": {
+  "fr": [
+   [
+    84,
+    61
+   ],
+   [
+    128,
+    61
+   ],
+   [
+    114,
+    61
+   ]
+  ],
+  "src": "football/fumble.png",
+  "n": 3,
+  "fw": 128,
+  "fh": 61,
+  "w": 384,
+  "h": 61,
+  "from": "overview-art/image430"
+ },
+ "markerTri": {
+  "fr": [
+   [
+    48,
+    40
+   ],
+   [
+    48,
+    40
+   ],
+   [
+    48,
+    40
+   ]
+  ],
+  "src": "football/markerTri.png",
+  "n": 3,
+  "fw": 48,
+  "fh": 40,
+  "w": 144,
+  "h": 40,
+  "from": "overview-art/image357"
+ },
+ "markerTri2": {
+  "fr": [
+   [
+    48,
+    40
+   ],
+   [
+    48,
+    40
+   ],
+   [
+    48,
+    40
+   ]
+  ],
+  "src": "football/markerTri2.png",
+  "n": 3,
+  "fw": 48,
+  "fh": 40,
+  "w": 144,
+  "h": 40,
+  "from": "overview-art/image358"
+ },
+ "live": {
+  "fr": [
+   [
+    100,
+    30
+   ]
+  ],
+  "src": "football/live.png",
+  "n": 1,
+  "fw": 100,
+  "fh": 30,
+  "w": 100,
+  "h": 30,
+  "from": "overview-art/image436"
+ },
+ "tdBanner": {
+  "fr": [
+   [
+    255,
+    48
+   ]
+  ],
+  "src": "football/tdBanner.png",
+  "n": 1,
+  "fw": 255,
+  "fh": 48,
+  "w": 255,
+  "h": 48,
+  "from": "overview-art/costume151"
+ },
+ "safetyBanner": {
+  "fr": [
+   [
+    226,
+    66
+   ]
+  ],
+  "src": "football/safetyBanner.png",
+  "n": 1,
+  "fw": 226,
+  "fh": 66,
+  "w": 226,
+  "h": 66,
+  "from": "overview-art/costume151"
+ },
+ "incBanner": {
+  "fr": [
+   [
+    236,
+    87
+   ]
+  ],
+  "src": "football/incBanner.png",
+  "n": 1,
+  "fw": 236,
+  "fh": 87,
+  "w": 236,
+  "h": 87,
+  "from": "overview-art/costume150"
+ },
+ "downsBanner": {
+  "fr": [
+   [
+    244,
+    166
+   ]
+  ],
+  "src": "football/downsBanner.png",
+  "n": 1,
+  "fw": 244,
+  "fh": 166,
+  "w": 244,
+  "h": 166,
+  "from": "overview-art/costume150"
+ },
+ "ring": {
+  "fr": [
+   [
+    35,
+    35
+   ]
+  ],
+  "src": "football/ring.png",
+  "n": 1,
+  "fw": 35,
+  "fh": 35,
+  "w": 35,
+  "h": 35,
+  "from": "makeplay-res/image1828"
+ },
+ "star": {
+  "fr": [
+   [
+    48,
+    48
+   ],
+   [
+    48,
+    48
+   ]
+  ],
+  "src": "football/star.png",
+  "n": 2,
+  "fw": 48,
+  "fh": 48,
+  "w": 96,
+  "h": 48,
+  "from": "teamname-res/image998"
+ },
+ "ringDash": {
+  "fr": [
+   [
+    87,
+    87
+   ],
+   [
+    87,
+    87
+   ],
+   [
+    87,
+    87
+   ]
+  ],
+  "src": "football/ringDash.png",
+  "n": 3,
+  "fw": 87,
+  "fh": 87,
+  "w": 261,
+  "h": 87,
+  "from": "makeplay-res/image1844"
+ },
+ "dust": {
+  "fr": [
+   [
+    98,
+    105
+   ],
+   [
+    105,
+    121
+   ],
+   [
+    136,
+    120
+   ],
+   [
+    147,
+    123
+   ],
+   [
+    146,
+    113
+   ],
+   [
+    185,
+    52
+   ],
+   [
+    209,
+    102
+   ],
+   [
+    201,
+    93
+   ]
+  ],
+  "src": "football/dust.png",
+  "n": 8,
+  "fw": 209,
+  "fh": 123,
+  "w": 1672,
+  "h": 123,
+  "from": "overview-art/costume187"
+ },
+ "swoosh": {
+  "fr": [
+   [
+    37,
+    10
+   ]
+  ],
+  "src": "football/swoosh.png",
+  "n": 1,
+  "fw": 37,
+  "fh": 10,
+  "w": 37,
+  "h": 10,
+  "from": "overview-art/costume149"
+ }
+}

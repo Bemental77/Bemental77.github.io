@@ -1,7 +1,7 @@
 // menus/stages.js — stage select for the 2D platform fighter.
-// Lists STAGES from engine/stagedata.js (code-drawn stages, no ISO art) with makeThumb() thumbnails from engine/stagedraw.js,
+// Lists STAGES from engine/stagedata.js (each drawn from a Backyard Football ISO field bitmap) with makeThumb() thumbnails from engine/stagedraw.js,
 // a Random card and Stocks / Time steppers. Picking a stage starts the match: config.stage = the Stage object.
-// If stagedraw.js cannot be loaded the thumbnails fall back to a layout sketch drawn here from the stage's solids / plats.
+// If stagedraw.js cannot be loaded the thumbnails stay empty (nothing that is not ISO art is drawn).
 import { app, h } from '../app.js';
 import { lobby, readySlots, slotName } from './select.js';
 
@@ -20,25 +20,9 @@ export function buildConfig(stage) {
 // ---------------------------------------------------------------- thumbnails
 const thumbCache = new Map(); // stage.id -> canvas from stagedraw.makeThumb (only real ones are cached)
 
-/** layout sketch used when makeThumb is unavailable: sky, solid blocks, one-way platforms */
+/** only used when makeThumb is unavailable: an empty canvas (no layout sketch is painted: it would not be ISO art) */
 function sketchThumb(stage, W = 256, H = 144) {
   const c = document.createElement('canvas'); c.width = W; c.height = H;
-  const g = c.getContext('2d');
-  const sky = g.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#27496f'); sky.addColorStop(1, '#6d9fc4');
-  g.fillStyle = sky; g.fillRect(0, 0, W, H);
-  const xs = [], ys = [];
-  for (const s of stage.solids || []) { xs.push(s.x0, s.x1); ys.push(s.top, s.bottom); }
-  for (const p of stage.plats || []) { xs.push(p.x0, p.x1); ys.push(p.y); }
-  if (!xs.length) return c;
-  const minX = Math.min(...xs) - 16, maxX = Math.max(...xs) + 16, minY = Math.max(Math.min(...ys), Math.max(...ys) - 120) - 8, maxY = Math.max(...ys) + 16;
-  const k = Math.min(W / (maxX - minX), H / (maxY - minY)), cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
-  const X = x => W / 2 + (x - cx) * k, Y = y => H / 2 - (y - cy) * k;
-  for (const s of stage.solids || []) {
-    g.fillStyle = '#4a3a2a'; g.fillRect(X(s.x0), Y(s.top), (s.x1 - s.x0) * k, Math.max(2, (s.top - s.bottom) * k));
-    g.fillStyle = '#5f9a45'; g.fillRect(X(s.x0), Y(s.top), (s.x1 - s.x0) * k, Math.max(3, 3 * k));
-  }
-  g.fillStyle = '#e8d8a8';
-  for (const p of stage.plats || []) g.fillRect(X(p.x0), Y(p.y), (p.x1 - p.x0) * k, Math.max(2, 1.8 * k));
   return c;
 }
 function thumbFor(stage, draw, fallbacks) {
@@ -124,7 +108,7 @@ app.registerScreen('stages', {
         grid.append(card);
       }
       if (!grid.querySelector('[data-nav-default]')) random.setAttribute('data-nav-default', '');
-      info.textContent = 'Pick a stage to start the match' + (!mods.draw ? ' (engine/stagedraw.js not loaded: layout sketches shown)' : fallbacks.n ? ' (makeThumb failed for ' + fallbacks.n + ' stage' + (fallbacks.n > 1 ? 's' : '') + ': layout sketches shown, see console)' : '');
+      info.textContent = 'Pick a stage to start the match' + (!mods.draw ? ' (engine/stagedraw.js not loaded: no thumbnails)' : fallbacks.n ? ' (makeThumb failed for ' + fallbacks.n + ' stage' + (fallbacks.n > 1 ? 's' : '') + ': layout sketches shown, see console)' : '');
       const def = grid.querySelector('[data-nav-default]');
       if (def && app.nav) app.nav.focus(def, { scroll: false });
     }

@@ -37,7 +37,7 @@ export const PAD_MAP = {
   dpad: { up: 12, down: 13, left: 14, right: 15 },
 };
 // raw button index -> name reported by onAnyButton (d-pad is excluded: it is used to navigate menus)
-const PAD_ANY = { 0: 'atk', 1: 'spc', 2: 'spc', 3: 'jump', 4: 'shield', 5: 'grab', 6: 'shield', 7: 'shield', 8: 'back', 9: 'start', 10: 'other', 11: 'taunt' };
+const padAnyName = (i) => { if (i === 8) return PAD_MAP.back.includes(8) ? 'back' : 'other'; for (const n of BUTTONS) if (PAD_MAP[n].includes(i)) return n; return 'other'; };   // follows rebinding
 
 // Keyboard maps by KeyboardEvent.code (layout independent). Directions: u/d/l/r move, c* = smash direction ("C-stick").
 export const KEYMAPS = {
@@ -59,13 +59,14 @@ export const KEYMAPS = {
 const PREVENT = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'Slash', 'Quote', 'Backspace',
   'Numpad0', 'Numpad1', 'Numpad2', 'Numpad3', 'Numpad4', 'Numpad5', 'Numpad6', 'Numpad8']);
 // keydown code -> {id,name} for the "press any button" helper (movement/C-stick keys excluded)
-const KEY_ANY = (() => {
-  const m = {};
-  for (const id of KB_IDS) for (const n of BUTTONS) for (const c of KEYMAPS[id][n]) if (!m[c]) m[c] = { id, name: n };
-  return m;
-})();
+const keyAny = (code) => { for (const id of KB_IDS) for (const n of BUTTONS) if (KEYMAPS[id][n].includes(code)) return { id, name: n }; return null; };   // follows rebinding
 
 import { TOUCH_LABELS } from './touch.js';
+import { installBindings, isDefaultKey, isDefaultPad, getKeys, getPadButtons, getPadStyle, keyLabel, padButtonLabel } from './inputbind.js';
+
+// rebinding (engine/inputbind.js): loads the saved bindings into KEYMAPS / PAD_MAP in place (Controls screen + panel change them; see menus/ctlpanel.js)
+installBindings(KEYMAPS, PAD_MAP);
+export * from './inputbind.js';
 
 const num = (v) => (typeof v === 'number' && isFinite(v) ? v : 0);
 const clamp1 = (v) => (v > 1 ? 1 : v < -1 ? -1 : v);
@@ -188,7 +189,7 @@ export class InputManager {
     if (this.opts.preventDefault && PREVENT.has(code) && e.preventDefault) e.preventDefault();
     if (this.keys.has(code)) return;
     this.keys.add(code);
-    const a = KEY_ANY[code];
+    const a = keyAny(code);
     if (a) this._emit('button', a.id, a.name);
   }
   /** the battle screen hands over / takes back its on-screen controller */
@@ -263,7 +264,7 @@ export class InputManager {
       }
       this._rawPrev[s] = cur;
       // (a press seen on first sight counts too: browsers only expose a pad after a button press)
-      for (let i = 0; i < 12; i++) if (cur[i] && !prev[i]) this._emit('button', id, PAD_ANY[i]);
+      for (let i = 0; i < 12; i++) if (cur[i] && !prev[i]) this._emit('button', id, padAnyName(i));
     }
     out.touch0 = this.touchPad ? this.touchPad.read() : neutralState('touch0', this.touchAvailable);
     // aggregated menu state: arrows+WASD+Enter/Space/Esc and every pad, regardless of which keyboard is bound in-game
@@ -324,20 +325,32 @@ export class InputManager {
   // ---------- labels for the Controls screen
   labels(id) {
     if (id === 'touch0') return { ...TOUCH_LABELS };
-    if (id === 'kb0' || id === 'kb1') return KB_LABELS[id] ? { ...KB_LABELS[id] } : {};
+    if (id === 'kb0' || id === 'kb1') return kbLabels(id);
     const s = PAD_IDS.indexOf(id);
     const sl = s >= 0 ? this._slots[s] : null;
     return padLabels(sl ? padStyle(sl.id) : 'xbox', this.opts.dpadUpTaunt);
   }
 }
 
-const KB_LABELS = {
+const KB_DEFAULT_LABELS = {
   kb0: { move: 'W A S D', smash: 'T F G H', atk: 'J', spc: 'K', jump: 'Space', shield: 'L', grab: 'U', taunt: 'I', start: 'Enter', confirm: 'J / Enter / Space', back: 'K / Esc' },
   kb1: { move: 'Arrow keys', smash: 'Numpad 8 4 5 6', atk: ', (comma)', spc: '. (period)', jump: 'Right Shift', shield: '/ (slash)', grab: '; (semicolon)', taunt: "' (quote)", start: 'Backspace', confirm: ', / Numpad Enter', back: '. / Backspace' },
 };
 
-/** 'xbox' | 'ps' | 'nintendo' guessed from Gamepad.id (labels only; the mapping is identical) */
+/** labels of one keyboard: the original wording while its keys are the defaults, else built from the (rebound) keys */
+export function kbLabels(id) {
+  const km = KEYMAPS[id], def = KB_DEFAULT_LABELS[id], out = {};
+  const L = (a) => km[a].map(keyLabel).join(' / ');
+  const dirs = (u, l, d, r) => (isDefaultKey(id, u) && isDefaultKey(id, l) && isDefaultKey(id, d) && isDefaultKey(id, r)) ? null : [u, l, d, r].map((a) => km[a][0]).map(keyLabel).join(' ');
+  out.move = dirs('u', 'l', 'd', 'r') || def.move;
+  out.smash = dirs('cu', 'cl', 'cd', 'cr') || def.smash;
+  for (const a of ['atk', 'spc', 'jump', 'shield', 'grab', 'taunt', 'start', 'confirm', 'back']) out[a] = isDefaultKey(id, a) ? def[a] : L(a);
+  return out;
+}
+
+/** 'xbox' | 'ps' | 'nintendo' guessed from Gamepad.id (labels only; the mapping is identical). The Controls panel can force one (getPadStyle). */
 export function padStyle(id = '') {
+  const forced = getPadStyle(); if (forced !== 'auto') return forced;
   const s = String(id).toLowerCase();
   if (/054c|playstation|dualshock|dualsense|ps4|ps5|sony/.test(s)) return 'ps';
   if (/057e|nintendo|switch|pro controller|joy-con/.test(s)) return 'nintendo';
@@ -350,6 +363,12 @@ const PAD_NAMES = {
 };
 export function padLabels(style = 'xbox', dpadUpTaunt = true) {
   const n = PAD_NAMES[style] || PAD_NAMES.xbox;
+  const o = defaultPadLabels(style, dpadUpTaunt, n);
+  const L = (a) => PAD_MAP[a].map((i) => padButtonLabel(i, style)).join(' / ');
+  for (const a of ['atk', 'spc', 'jump', 'shield', 'grab', 'taunt', 'start', 'confirm', 'back']) if (!isDefaultPad(a)) o[a] = L(a) + (a === 'taunt' && dpadUpTaunt ? ' or D-pad Up' : '');
+  return o;
+}
+function defaultPadLabels(style, dpadUpTaunt, n) {
   return {
     move: dpadUpTaunt ? 'Left stick / D-pad left, right, down' : 'Left stick / D-pad', smash: 'Right stick',
     atk: n.a, spc: `${n.b} or ${n.x}`, jump: n.y, shield: `${n.lb} / ${n.lt} / ${n.rt}`, grab: n.rb,
@@ -360,8 +379,8 @@ export function padLabels(style = 'xbox', dpadUpTaunt = true) {
 
 /** Rows for the Controls screen: [{action, kb0, kb1, pad}] (pad column uses the given style). */
 export function controlsTable(style = 'xbox', dpadUpTaunt = true) {
-  const p = padLabels(style, dpadUpTaunt);
+  const p = padLabels(style, dpadUpTaunt), kbl0 = kbLabels('kb0'), kbl1 = kbLabels('kb1');
   const rows = [['Move (8-way)', 'move'], ['Smash direction', 'smash'], ['Attack', 'atk'], ['Special', 'spc'], ['Jump', 'jump'],
     ['Shield / dodge', 'shield'], ['Grab', 'grab'], ['Taunt', 'taunt'], ['Start / pause', 'start'], ['Menu: confirm', 'confirm'], ['Menu: back', 'back']];
-  return rows.map(([action, k]) => ({ action, key: k, kb0: KB_LABELS.kb0[k], kb1: KB_LABELS.kb1[k], pad: p[k] }));
+  return rows.map(([action, k]) => ({ action, key: k, kb0: kbl0[k], kb1: kbl1[k], pad: p[k] }));
 }

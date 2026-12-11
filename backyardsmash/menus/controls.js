@@ -1,6 +1,8 @@
 // menus/controls.js — the platform-fighter control scheme (CONTRACT-2D.md section 2): per-controller button map from
 // app.input.labels(controllerId) (pressed buttons light up live), then a readable list of what the buttons do and short tips.
 import { app, h } from '../app.js';
+import { mountControlsPanel } from './ctlpanel.js';
+import { onBindingsChange } from '../engine/input.js';
 
 const NAMES = { move: 'Move (stick)', smash: 'C-stick (smash / aerials)', atk: 'Attack', spc: 'Special', jump: 'Jump', shield: 'Shield / air dodge', grab: 'Grab', taunt: 'Taunt', start: 'Pause', confirm: 'Menu OK', back: 'Menu back', cx: 'C-stick X', cy: 'C-stick Y', up: 'Up', down: 'Down', left: 'Left', right: 'Right' };
 
@@ -28,7 +30,7 @@ export const TIPS = [
   ['Knocked down', 'Stick up or neutral = stand up, left / right = roll, attack = get-up attack.'],
 ];
 
-let raf = 0;
+let raf = 0, panelObj = null, offBind = null;
 
 const list = rows => h('ul', { class: 'tips' }, rows.map(([a, b]) => h('li', null, h('b', { text: a }), ' ' + b)));
 
@@ -36,6 +38,9 @@ app.registerScreen('controls', {
   title: 'Controls',
   mount(el) {
     const left = h('div', { class: 'ctl-col' });
+    const panelBox = h('div', { class: 'panel ctl-card ctl-rebind' });
+    const cards = h('div', { class: 'ctl-cards' });   // the per-controller maps with live highlight (rebuilt when a binding changes)
+    left.append(panelBox, cards);
     const right = h('div', { class: 'ctl-col' });
     const live = {}; // ctrlId -> { action: <tr> }
     const mk = (id, heading, note) => {
@@ -49,8 +54,10 @@ app.registerScreen('controls', {
       }
       if (note) tb.append(h('tr', null, h('td', { text: note[0] }), h('td', { text: note[1] })));
       live[id] = rows;
-      left.append(h('div', { class: 'panel ctl-card', 'data-nav': true }, h('h3', { text: heading }), err ? h('div', { class: 'bad', text: 'labels() error: ' + err }) : h('table', null, tb)));
+      cards.append(h('div', { class: 'panel ctl-card', 'data-nav': true }, h('h3', { text: heading }), err ? h('div', { class: 'bad', text: 'labels() error: ' + err }) : h('table', null, tb)));
     };
+    const buildCards = () => {
+    cards.replaceChildren(); for (const k in live) delete live[k];
     const connected = (() => { try { return app.input.connected(); } catch (e) { return ['kb0', 'kb1']; } })();
     const tap = app.settings.tapJump !== false;
     const kbTap = ['Tap jump', 'Not on keyboards: use the jump key'];
@@ -61,14 +68,18 @@ app.registerScreen('controls', {
     const pads = connected.filter(c => /^pad/.test(c));
     if (pads.length) pads.forEach(p => mk(p, app.ctrlName(p) + ' (connected)', padTap));
     else mk('pad0', 'Gamepad (none connected - plug one in and press a button)', padTap);
-    left.append(h('div', { class: 'panel ctl-card', 'data-nav': true }, h('h3', { text: 'Menus' }),
+    cards.append(h('div', { class: 'panel ctl-card', 'data-nav': true }, h('h3', { text: 'Menus' }),
       h('table', null, h('tbody', null,
         ...[['Move', 'Arrows / WASD / D-pad / left stick'], ['OK', 'Enter / Space / A / Start'], ['Back', 'Esc / Backspace / B'], ['Select screen', 'Join: press any button. A / J / , = OK. B / K / . = back. Start / Enter / Backspace = go to stage select (2+ ready)'], ['Add CPU', 'I (kb1: \') or gamepad Y, while ready - or the + CPU buttons'], ['Edit a CPU', 'U (kb1: ;) or gamepad RB, while ready; I / Y removes it while editing'], ['In battle', 'Start / Enter / Backspace / Esc pauses (touch: the II button, top right)'], ['Touch screen', 'Tap anything. Select screen: tap Join (touch), tap a fighter, tap TAP WHEN READY, then START']].map(([a, b]) => h('tr', null, h('td', { text: a }), h('td', { text: b })))))));
+    };
+    buildCards();
+    panelObj = mountControlsPanel(panelBox);
+    offBind = onBindingsChange(() => { buildCards(); });
     right.append(
       h('div', { class: 'panel ctl-card', 'data-nav': true }, h('h3', { text: 'How it plays' }), h('div', { class: 'hint', text: 'Side-view platform fighter: damage % builds up and hits send you further. Get knocked past the edge of the blast zone and you lose a stock.' }), list(MOVES)),
       h('div', { class: 'panel ctl-card', 'data-nav': true }, h('h3', { text: 'Tips' }), list(TIPS)));
     el.append(
-      h('div', { class: 'topbar' }, h('h1', { text: 'Controls' }), h('div', { class: 'grow' }), h('div', { class: 'hint', text: 'Press buttons: pressed ones light up. Up / down scrolls the panels. Gamepads: standard mapping.' })),
+      h('div', { class: 'topbar' }, h('h1', { text: 'Controls' }), h('div', { class: 'grow' }), h('div', { class: 'hint', text: 'Choose a key or button, then press the new one. Pressed buttons light up in the maps below. Gamepads: standard mapping.' })),
       h('div', { class: 'ctl-wrap' }, left, right),
       h('div', { class: 'btn', 'data-nav': true, 'data-nav-default': true, onclick: () => app.back(), text: 'Back', style: { alignSelf: 'flex-start', marginTop: '8px' } }),
     );
@@ -86,5 +97,5 @@ app.registerScreen('controls', {
     raf = requestAnimationFrame(tick);
     app.music('menu');
   },
-  unmount() { cancelAnimationFrame(raf); },
+  unmount() { cancelAnimationFrame(raf); if (panelObj) panelObj.destroy(); panelObj = null; if (offBind) offBind(); offBind = null; },
 });

@@ -1,27 +1,56 @@
 // menus/main.js — main menu + "Dev" corner (controller test link, asset/module status).
 import { app, h } from '../app.js';
+import { Resume } from '../resume.js';
 
-let offs = [];
+let offs = [], helpObs = null;
+
+// one help line under the rows (like Pokemon Arena's per-row help): it follows whichever row has the focus (keyboard, pad or mouse)
+const css = document.createElement('style');
+css.textContent = '.screen-main .menu-col { overflow-y: auto; gap: 6px; padding-right: 4px; justify-content: flex-start; } .screen-main .menu-col .menu-logo { flex: none; max-height: 56px; } .screen-main .menu-col .btn { min-height: 42px; padding-top: 4px; padding-bottom: 4px; font-size: 27px; font-family: bysmid; flex: none; } .screen-main .menu-col h1 { font-size: 38px; } .menu-help { flex: none; min-height: 34px; padding: 6px 10px; border-left: 4px solid var(--accent); background: #044000; color: var(--text); font-size: 19px; font-family: bysbody; line-height: 1.15; border-radius: 0; position: sticky; bottom: 0; }';
+document.head.append(css);
+
+const HELP = {
+  continue: 'Pick up where you left off: a match in progress, the Adventure or Classic at your saved chapter, or the last VS setup.',
+  single: 'Adventure: a story in 7 chapters up to Dan the Man. Classic: a gauntlet of fights. Your progress is saved in this browser.',
+  smash: 'Up to 4 players on keyboards, gamepads or touch, with CPUs to fill the slots. Pick fighters, then a stage.',
+  football: 'The real Backyard Football, in its own page: play the CPU, or play online against whoever is in the lobby.',
+  online: 'Play Smash against anyone who is online and agrees. Online matches cannot be resumed after a reload.',
+  testlab: 'Look at every kid, animation and costume, or start a quick test fight.',
+  profiles: 'Create or switch profiles, and see your wins, records and badges.',
+  options: 'Volume, stocks, time limit, CPU level and touch controls.',
+  controls: 'Change keys and buttons: choose one, then press the new one. F1 opens this panel on any screen.',
+  about: 'How the game works, and where your saves, profiles and settings are kept (YOUR DATA).',
+  credits: 'Who made what.',
+};
 app.registerScreen('main', {
   title: 'Main menu',
   noHistory: false,
   mount(el) {
     el.classList.add('screen-main');
     const item = (label, sub, fn, extra = {}) => h('div', { class: 'btn', 'data-nav': true, role: 'button', onclick: fn, ...extra }, label, sub ? h('small', { text: sub }) : null);
+    const opts = Resume.options();
+    const cont = opts.length ? item('Continue', opts[0].id === 'match' ? 'match in progress' : opts[0].id === 'last' ? 'last VS setup' : opts[0].title.replace('Continue ', '').replace('the ', '') + ': ' + opts[0].sub.split(' - ')[0], () => { if (opts.length === 1) opts[0].run(); else app.go('resume'); }, { 'data-help': 'continue', 'data-nav-default': true }) : null;
+    const help = h('div', { class: 'menu-help', role: 'note', text: '' });
     const logo = app.ui('title');
     const menu = h('div', { class: 'menu-col' },
-      h('h1', { text: 'Backyard Kids Smash' }),
-      logo ? app.imgEl(logo.src, { cls: 'menu-logo', short: 'title art missing:' }) : null,
-      item('Single Player', 'adventure story + classic', () => app.go('single'), { 'data-nav-default': true }),
-      item('Smash (VS)', '2-4 players', () => app.go('select')),
-      item('Backyard Football', 'the real game: vs CPU or online', () => { location.href = '../backyardfootball/'; }),
-      item('Online', 'play anyone who is online', () => app.go('lobby')),
-      item('Test Lab', 'every kid / anim / costume', () => app.go('testlab')),
-      item('Profiles', 'create / switch / stats', () => app.go('profiles')),
-      item('Options', 'volume, stocks, time', () => app.go('options')),
-      item('Controls', 'keyboard + gamepad map', () => app.go('controls')),
-      item('Credits', '', () => app.go('credits')),
+      logo ? app.imgEl(logo.src, { cls: 'menu-logo', alt: 'Backyard Kids Smash', short: 'title art missing:' }) : h('h1', { text: 'Backyard Kids Smash' }),
+      cont,
+      item('Single Player', 'adventure story + classic', () => app.go('single'), { 'data-help': 'single', ...(cont ? {} : { 'data-nav-default': true }) }),
+      item('Smash (VS)', '2-4 players', () => app.go('select'), { 'data-help': 'smash' }),
+      item('Backyard Football', 'the real game: vs CPU or online', () => { location.href = '../backyardfootball/'; }, { 'data-help': 'football' }),
+      item('Online', 'play anyone who is online', () => app.go('lobby'), { 'data-help': 'online' }),
+      item('Test Lab', 'every kid / anim / costume', () => app.go('testlab'), { 'data-help': 'testlab' }),
+      item('Profiles', 'create / switch / stats', () => app.go('profiles'), { 'data-help': 'profiles' }),
+      item('Options', 'volume, stocks, time', () => app.go('options'), { 'data-help': 'options' }),
+      item('Controls', 'change keys and buttons', () => app.go('controls'), { 'data-help': 'controls' }),
+      item('About', 'how it works / your data', () => app.go('about'), { 'data-help': 'about' }),
+      item('Credits', '', () => app.go('credits'), { 'data-help': 'credits' }),
+      help,
     );
+    const showHelp = () => { const f = menu.querySelector('.nav-focus[data-help]'); if (f) { const t = HELP[f.dataset.help] || ''; if (help.textContent !== t) help.textContent = t; } };
+    helpObs = new MutationObserver(showHelp); helpObs.observe(menu, { attributes: true, subtree: true, attributeFilter: ['class'] });
+    menu.addEventListener('mouseover', showHelp);
+    setTimeout(showHelp, 60);
     const statusList = h('ul');
     const dev = h('div', { class: 'panel dev' },
       h('h3', { text: 'Dev' }),
@@ -53,6 +82,6 @@ app.registerScreen('main', {
     offs = [app.on('status', refresh), app.on('assets', refresh), app.on('modules', refresh), app.on('missing', refresh)];
     app.music('menu');
   },
-  unmount() { offs.forEach(f => f()); offs = []; },
+  unmount() { offs.forEach(f => f()); offs = []; if (helpObs) helpObs.disconnect(); helpObs = null; },
   backTo: 'title',
 });

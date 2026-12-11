@@ -10,6 +10,7 @@ import { FootballRenderer } from '../engine/footballdraw.js';
 import { DEF_PLAYS, offChoices } from '../engine/footballplays.js';
 import { FootballPad } from './footballpad.js';
 import { CallPanel } from './footballhud.js';
+import { onlineMatchId, localMatchId, calloutText } from '../records.js';
 
 // index.html only links football.css when version.json lists it (stamp-version.mjs); make sure it is there either way
 (() => {
@@ -112,12 +113,12 @@ app.registerScreen('football', {
           k ? app.imgEl(k.portrait, { alt: app.kidName(k), short: '?' }) : h('span', { class: 'plus', text: '+' }),
           h('i', { class: 'role', text: full ? ROLE_TAG[i] : String(i + 1) }),
           k && k.isNflPro ? h('i', { class: 'pro', text: 'PRO' }) : null,
-          h('i', { class: 'jersey', style: { background: sc ? rgb(sc.jersey) : '#888' } }));
+          h('i', { class: 'jersey', style: { background: sc ? rgb(sc.jersey) : '#7c767b' } }));
       }));
       grid.querySelectorAll('.kcell').forEach(c => {
         const id = c.dataset.kid, i = list.indexOf(id), j = other(S.tab).indexOf(id);
         c.classList.toggle('sel', i >= 0); c.classList.toggle('used', i < 0 && j >= 0 && needTabs());
-        const pins = c.querySelector('.pins'); pins.replaceChildren(...(i >= 0 ? [h('span', { class: 'pin', style: { background: '#ffd23f' }, text: String(i + 1) })] : []));
+        const pins = c.querySelector('.pins'); pins.replaceChildren(...(i >= 0 ? [h('span', { class: 'pin', style: { background: '#f8f000' }, text: String(i + 1) })] : []));
       });
     }
 
@@ -228,11 +229,12 @@ app.registerScreen('football-game', {
     my.tipEl = h('div', { class: 'fbg-tip', hidden: true });
     my.loadEl = h('div', { class: 'fbg-load', text: 'Loading the kids...' });
     my.stallEl = h('div', { class: 'fbg-stall', hidden: true, text: '' });
-    my.pauseBtn = h('button', { class: 'fbg-pause', type: 'button', 'aria-label': 'Pause', text: 'II', onclick: () => pause(true) });
+    my.pauseBtn = h('button', { class: 'fbg-pause', type: 'button', 'aria-label': 'Pause', text: 'PAUSE', onclick: () => pause(true) });
     el.append(h('div', { class: 'fbg-wrap' }, canvas), my.callsEl, my.tipEl, my.stallEl, my.pauseBtn, my.loadEl);
 
     const S = buildSetup(params);
     my.mode = S.mode; my.humans = S.humans; my.online = S.online;
+    my.cfgSeed = S.cfg.seed; my.t0 = Date.now(); my.diff = S.cfg.difficulty; my.recorded = {};
     my.myTeams = S.mode === 'online' ? [S.online.slot | 0] : [0, 1].filter(t => S.humans[t]);
     my.solo = S.mode !== '2p';                            // one human on this device: every key works for him
     my.touch = app.touchMode() && my.myTeams.length > 0;
@@ -293,7 +295,8 @@ app.registerScreen('football-game', {
       net.onPeerLeft = () => { if (my.over === 'finished') return; onlineOver('left', 'Opponent left', [my.peerName + ' left the match: you win.']); };
     }
 
-    try { app.music('battle'); } catch (e) { /* ignore */ }
+    // No music on the field in the ISO (scr4 0 = "killing music"): stop the menu music and loop the ISO field ambience instead.
+    try { const A = app.audio, ix = A.index || {}; A.stopMusic({ fade: 300 }); A.setSfxOverrides && A.setSfxOverrides(null); const amb = ix.sfx && ix.sfx.fieldAmbienceDefault && ix.sfx.fieldAmbienceDefault[0]; if (amb) A.playMusic(amb, { loop: true, fade: 300, vol: 1 }); app._music = 'field'; } catch (e) { /* ignore */ }
     try { app.keepAwake(true); } catch (e) { /* ignore */ }
     my.last = performance.now();
     window.__fbGame = my;
@@ -514,7 +517,7 @@ function sounds() {
       case 'quarter': case 'half': say('quarterOver', 2); break;
       case 'whistle': if (e.res === 'oob') say('outOfBounds', 1); else if (e.res === 'incomplete') say('incomplete', 1); else if (e.res === 'fg_good') { say('fieldGoalGood', 3); app.sfx('cheer'); } else if (e.res === 'fg_miss') say('fieldGoalMiss', 3); break;
       case 'score':
-        if (e.pts >= 6) { say('touchdown', 5); app.sfx('cheer'); const id = sim.res && sim.res.id; const p = id != null && sim.players[id], vo = app.audio && app.audio.index && app.audio.index.voice; if (p && vo && vo[p.kid] && vo[p.kid].length) { try { app.audio.playVoice(p.kid, { vol: 0.9 }); } catch (err) { /* ignore */ } } }
+        if (e.pts >= 6) { say('touchdown', 5); app.sfx('cheer'); const id = sim.res && sim.res.id; const p = id != null && sim.players[id], vo = app.audio && app.audio.index && app.audio.index.voice; if (p && vo && vo[p.kid] && vo[p.kid].length) { try { app.audio.playVoice(p.kid, { vol: 0.9 }); } catch (err) { /* ignore */ } } const jg = p && app.audio && app.audio.index && app.audio.index.extra && app.audio.index.extra.touchdownByKid && app.audio.index.extra.touchdownByKid[p.kid]; if (jg) { try { app.audio.playSrc(jg, { category: 'music' }); } catch (err) { /* ignore */ } } }
         break;
       case 'popup': if (e.text === 'FIRST DOWN') say('firstDown', 2); else if (e.text === 'TURNOVER ON DOWNS') say('turnoverOnDowns', 3); break;
       case 'kickoff': app.sfx('crowd', { vol: 0.5 }); break;
@@ -522,6 +525,39 @@ function sounds() {
       default: break;
     }
   }
+}
+
+// ---------------------------------------------------------------- RECORDING (records.js / profiles.js): one entry per human team, once per match id
+const DIFF_LEVEL = { easy: 1, normal: 5, hard: 8 };
+/** res: 'final' = judged from the score | 'f' = I gave up an online match. Smash-mode Football: team 0 is the profile in player slot P1, team 1 (two players on one device) is P2; online: the profile picked for online play. */
+function recordFootball(res) {
+  const my = G; if (!my || !my.sim) return [];
+  const P = app.profiles; if (!P || typeof P.recordResult !== 'function' || P.stub) return [];
+  const sim = my.sim, T = sim.tm, out = [];
+  const online = my.mode === 'online';
+  if (res !== 'f' && !sim.over) return [];
+  for (const t of my.myTeams) {
+    const pid = online ? (P.onlineProfileId && P.onlineProfileId()) : (P.getActive ? P.getActive(t) : null);
+    if (!pid || pid === 'guest' || pid === 'cpu' || my.recorded[t]) continue;
+    const mine = T[t], other = T[1 - t], st = mine.st || {};
+    const r = res === 'f' ? 'f' : sim.winner < 0 ? 'd' : sim.winner === t ? 'w' : 'l';
+    const id = online ? onlineMatchId({ game: 'football', lobbySeed: (my.online && my.online.seed) >>> 0, mid: 0, seed: my.cfgSeed >>> 0 }) : localMatchId({ game: 'football', startedAt: my.t0, salt: 't' + t });
+    const m = {
+      id, game: 'football', mode: online ? 'online' : my.humans[0] && my.humans[1] ? 'local' : 'cpu', res: r, durationSec: Math.round((my.frame || 0) / 60), cpuLevel: DIFF_LEVEL[my.diff] || 5,
+      opp: online ? my.peerName : '', score: [mine.score | 0, other.score | 0], stage: '',
+      fb: { tds: st.tds | 0, pass: st.pass | 0, rush: st.rush | 0, sacks: st.sacks | 0, ints: st.ints | 0, pointsFor: mine.score | 0, pointsAgainst: other.score | 0 },
+    };
+    const row = P.recordResult(pid, m);
+    if (!row) continue;
+    my.recorded[t] = true; out.push(row);
+    if (!row.duplicate) {
+      (row.newBadges || []).forEach(b => app.toast('Badge unlocked for ' + row.name + ': ' + b.name, 4200));
+      (row.newTrophies || []).forEach(x => app.toast('Trophy for ' + row.name + ': ' + x.name, 4200));
+      (row.callouts || []).forEach(c => app.toast(row.name + ': ' + calloutText(c), 4200));
+    }
+  }
+  if (online) { try { const o = window.bysOnline, l = P.onlineLine && P.onlineLine(); if (o && o.setRecord && l) o.setRecord(l.w, l.l + l.f); } catch (e) { /* display only */ } }
+  return out;
 }
 
 // ---------------------------------------------------------------- pause / final / online menus
@@ -553,6 +589,7 @@ function pause(on) {
 function leaveOnline(why) {
   const my = G; if (!my) return;
   const on = my.online;
+  if (why === 'forfeit' && my.over !== 'finished' && my.over !== 'dead') { try { recordFootball('f'); } catch (e) { console.error('[football] record', e); } }   // I gave up a running match: my own count (a desync / a lost connection is never recorded)
   cancelAnimationFrame(my.raf); my.ended = true;
   try { if (my.net) my.net.close(); } catch (e) { /* ignore */ }
   if (on && on.leave && why !== 'finished') on.leave(why);
@@ -584,6 +621,9 @@ function showFinal() {
   my.finalShown = true; my.ended = true; if (my.net) my.over = 'finished'; my.pauseBtn.hidden = true; my.callsEl.hidden = true; my.tipEl.hidden = true;
   if (my.pad) my.pad.setVisible(false);
   const win = sim.winner, T = sim.tm;
+  let rec = [];
+  try { rec = recordFootball('final'); } catch (e) { console.error('[football] record', e); }
+  const recTxt = rec.length ? rec.map(r => (r.duplicate ? 'Already counted for ' : 'Recorded for ') + r.name + ' (' + ({ w: 'win', l: 'loss', d: 'tie', f: 'forfeit' }[r.res] || '') + ')' + (r.callouts && r.callouts.length ? ': ' + r.callouts.map(calloutText).join(', ') : '')).join('   ') : 'No profile in this match: not recorded (Guest and CPU are not).';
   const title = win < 0 ? 'TIE GAME' : (my.mode === 'cpu' && my.myTeams.length === 1 ? (my.myTeams.includes(win) ? 'YOU WIN!' : 'YOU LOSE') : T[win].name.toUpperCase() + ' WIN');
   const col = (t) => rgbs(my.rend.teamCol[t]);
   const row = (label, f) => h('tr', null, h('td', { text: f(0) }), h('th', { text: label }), h('td', { text: f(1) }));
@@ -598,6 +638,7 @@ function showFinal() {
     h('div', { class: 'fbg-score' },
       h('div', { class: 'tm', style: { borderColor: col(0) } }, h('b', { text: T[0].name }), h('span', { text: String(T[0].score) })),
       h('div', { class: 'tm', style: { borderColor: col(1) } }, h('b', { text: T[1].name }), h('span', { text: String(T[1].score) }))),
+    h('div', { class: 'hint', style: { textAlign: 'center' }, text: recTxt }),
     h('table', { class: 'fbg-stats' },
       row('Touchdowns', t => st(t).tds), row('Pass yds', t => st(t).pass + '  (' + st(t).comp + '/' + st(t).att + ')'), row('Rush yds', t => st(t).rush), row('First downs', t => st(t).fd),
       row('Sacks', t => st(t).sacks), row('Interceptions', t => st(t).ints), row('Fumbles', t => st(t).fum)),

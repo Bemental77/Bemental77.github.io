@@ -4,7 +4,7 @@
   "Names/weathers come from the game intro-commentary script (matchup.scu lsc2099); mapping field/weather -> image from matchup.scu scr143.",
   "White crowd-placeholder silhouettes (palette index >=160, the slots the game paints spectator sprites into) are retouched by mirror-filling each row from the nearest real pixels; count per stage in crowdPlaceholderPxRetouched.",
   "arena = inside of the white field lines at their narrowest extent: x 96..1522, y 230..602 (lines measured on the sunny images; all 12 fields share this layout, beach/dirt fields have only faint lines so the same rectangle is reused).",
-  "music = suggested battle track (best effort: the original game has no in-field music, picked among the more energetic room loops). ambience = per-field ambient sound id used by the game (scr143).",
+  "No music field: the ISO plays no music on the field (overview.scu:18008 / matchup.scu:26986 run scr4 0 = killing music). ambience = per-field/weather loop the game starts (matchup.scu scr143, helogo.scu scr8). sfx = per-field/weather sound sets from overview.scu lsc2186 (ball hits ground by surface, ball-flight launch by weather, goal-post hits, crowd cheers per field group; fields 0-4 have no crowd sounds in the ISO, so their cheer lists are empty).",
   "spawns = 4 suggested start positions (x at 20/40/60/80% of the arena, y = 55% of arena height)."
  ],
  "fields": [
@@ -145,8 +145,36 @@
     "h": 372
    },
    "thumb": "stages/dmitri_dome_thumb.png",
-   "music": "audio/music/music_8023.wav",
    "ambience": "audio/sfx/room_sound88.wav",
+   "sfx": {
+    "bounce": [
+     "audio/sfx/room_sound30.wav",
+     "audio/sfx/room_sound31.wav",
+     "audio/sfx/room_sound32.wav"
+    ],
+    "land": [
+     "audio/sfx/room_sound30.wav",
+     "audio/sfx/room_sound31.wav",
+     "audio/sfx/room_sound32.wav"
+    ],
+    "throw": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "whoosh": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "postHit": [
+     "audio/sfx/room_sound4365.wav",
+     "audio/sfx/room_sound4366.wav"
+    ],
+    "cheer": [],
+    "crowdReact": [],
+    "cheerLong": []
+   },
    "spawns": [
     {
      "x": 381,
@@ -183,8 +211,36 @@
     "h": 372
    },
    "thumb": "stages/phillips_phield_thumb.png",
-   "music": "audio/music/music_8013.wav",
    "ambience": "audio/sfx/room_sound100.wav",
+   "sfx": {
+    "bounce": [
+     "audio/sfx/room_sound30.wav",
+     "audio/sfx/room_sound31.wav",
+     "audio/sfx/room_sound32.wav"
+    ],
+    "land": [
+     "audio/sfx/room_sound30.wav",
+     "audio/sfx/room_sound31.wav",
+     "audio/sfx/room_sound32.wav"
+    ],
+    "throw": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "whoosh": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "postHit": [
+     "audio/sfx/room_sound4365.wav",
+     "audio/sfx/room_sound4366.wav"
+    ],
+    "cheer": [],
+    "crowdReact": [],
+    "cheerLong": []
+   },
    "spawns": [
     {
      "x": 381,
@@ -221,8 +277,36 @@
     "h": 372
    },
    "thumb": "stages/sandy_flats_thumb.png",
-   "music": "audio/music/music_8036.wav",
    "ambience": "audio/sfx/room_sound91.wav",
+   "sfx": {
+    "bounce": [
+     "audio/sfx/room_sound33.wav",
+     "audio/sfx/room_sound34.wav",
+     "audio/sfx/room_sound35.wav"
+    ],
+    "land": [
+     "audio/sfx/room_sound33.wav",
+     "audio/sfx/room_sound34.wav",
+     "audio/sfx/room_sound35.wav"
+    ],
+    "throw": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "whoosh": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "postHit": [
+     "audio/sfx/room_sound4369.wav",
+     "audio/sfx/room_sound4370.wav"
+    ],
+    "cheer": [],
+    "crowdReact": [],
+    "cheerLong": []
+   },
    "spawns": [
     {
      "x": 381,
@@ -259,8 +343,36 @@
     "h": 372
    },
    "thumb": "stages/playground_commons_thumb.png",
-   "music": "audio/music/music_8014.wav",
    "ambience": "audio/sfx/room_sound97.wav",
+   "sfx": {
+    "bounce": [
+     "audio/sfx/room_sound30.wav",
+     "audio/sfx/room_sound31.wav",
+     "audio/sfx/room_sound32.wav"
+    ],
+    "land": [
+     "audio/sfx/room_sound30.wav",
+     "audio/sfx/room_sound31.wav",
+     "audio/sfx/room_sound32.wav"
+    ],
+    "throw": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "whoosh": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "postHit": [
+     "audio/sfx/room_sound4365.wav",
+     "audio/sfx/room_sound4366.wav"
+    ],
+    "cheer": [],
+    "crowdReact": [],
+    "cheerLong": []
+   },
    "spawns": [
     {
      "x": 381,
@@ -297,8 +409,36 @@
     "h": 372
    },
    "thumb": "stages/dirt_yards_thumb.png",
-   "music": "audio/music/music_8163.wav",
    "ambience": "audio/sfx/room_sound94.wav",
+   "sfx": {
+    "bounce": [
+     "audio/sfx/room_sound36.wav",
+     "audio/sfx/room_sound37.wav",
+     "audio/sfx/room_sound32.wav"
+    ],
+    "land": [
+     "audio/sfx/room_sound36.wav",
+     "audio/sfx/room_sound37.wav",
+     "audio/sfx/room_sound32.wav"
+    ],
+    "throw": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "whoosh": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "postHit": [
+     "audio/sfx/room_sound4367.wav",
+     "audio/sfx/room_sound4368.wav"
+    ],
+    "cheer": [],
+    "crowdReact": [],
+    "cheerLong": []
+   },
    "spawns": [
     {
      "x": 381,
@@ -335,8 +475,44 @@
     "h": 372
    },
    "thumb": "stages/parks_dept_field_3_thumb.png",
-   "music": "audio/music/music_8010.wav",
    "ambience": "audio/sfx/room_sound70.wav",
+   "sfx": {
+    "bounce": [
+     "audio/sfx/room_sound30.wav",
+     "audio/sfx/room_sound31.wav",
+     "audio/sfx/room_sound32.wav"
+    ],
+    "land": [
+     "audio/sfx/room_sound30.wav",
+     "audio/sfx/room_sound31.wav",
+     "audio/sfx/room_sound32.wav"
+    ],
+    "throw": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "whoosh": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "postHit": [
+     "audio/sfx/room_sound4365.wav",
+     "audio/sfx/room_sound4366.wav"
+    ],
+    "cheer": [
+     "audio/sfx/room_sound79.wav",
+     "audio/sfx/room_sound80.wav"
+    ],
+    "crowdReact": [
+     "audio/sfx/room_sound73.wav",
+     "audio/sfx/room_sound76.wav"
+    ],
+    "cheerLong": [
+     "audio/sfx/room_sound85.wav"
+    ]
+   },
    "spawns": [
     {
      "x": 381,
@@ -373,8 +549,44 @@
     "h": 372
    },
    "thumb": "stages/skyway_municipal_park_thumb.png",
-   "music": "audio/music/music_8020.wav",
    "ambience": "audio/sfx/room_sound70.wav",
+   "sfx": {
+    "bounce": [
+     "audio/sfx/room_sound30.wav",
+     "audio/sfx/room_sound31.wav",
+     "audio/sfx/room_sound32.wav"
+    ],
+    "land": [
+     "audio/sfx/room_sound30.wav",
+     "audio/sfx/room_sound31.wav",
+     "audio/sfx/room_sound32.wav"
+    ],
+    "throw": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "whoosh": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "postHit": [
+     "audio/sfx/room_sound4369.wav",
+     "audio/sfx/room_sound4370.wav"
+    ],
+    "cheer": [
+     "audio/sfx/room_sound79.wav",
+     "audio/sfx/room_sound80.wav"
+    ],
+    "crowdReact": [
+     "audio/sfx/room_sound73.wav",
+     "audio/sfx/room_sound76.wav"
+    ],
+    "cheerLong": [
+     "audio/sfx/room_sound85.wav"
+    ]
+   },
    "spawns": [
     {
      "x": 381,
@@ -411,8 +623,44 @@
     "h": 372
    },
    "thumb": "stages/metro_civic_playfield_thumb.png",
-   "music": "audio/music/music_8008.wav",
    "ambience": "audio/sfx/room_sound70.wav",
+   "sfx": {
+    "bounce": [
+     "audio/sfx/room_sound30.wav",
+     "audio/sfx/room_sound31.wav",
+     "audio/sfx/room_sound32.wav"
+    ],
+    "land": [
+     "audio/sfx/room_sound30.wav",
+     "audio/sfx/room_sound31.wav",
+     "audio/sfx/room_sound32.wav"
+    ],
+    "throw": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "whoosh": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "postHit": [
+     "audio/sfx/room_sound4365.wav",
+     "audio/sfx/room_sound4366.wav"
+    ],
+    "cheer": [
+     "audio/sfx/room_sound79.wav",
+     "audio/sfx/room_sound80.wav"
+    ],
+    "crowdReact": [
+     "audio/sfx/room_sound73.wav",
+     "audio/sfx/room_sound76.wav"
+    ],
+    "cheerLong": [
+     "audio/sfx/room_sound85.wav"
+    ]
+   },
    "spawns": [
     {
      "x": 381,
@@ -449,8 +697,44 @@
     "h": 372
    },
    "thumb": "stages/highland_greens_thumb.png",
-   "music": "audio/music/music_8009.wav",
    "ambience": "audio/sfx/room_sound70.wav",
+   "sfx": {
+    "bounce": [
+     "audio/sfx/room_sound30.wav",
+     "audio/sfx/room_sound31.wav",
+     "audio/sfx/room_sound32.wav"
+    ],
+    "land": [
+     "audio/sfx/room_sound30.wav",
+     "audio/sfx/room_sound31.wav",
+     "audio/sfx/room_sound32.wav"
+    ],
+    "throw": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "whoosh": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "postHit": [
+     "audio/sfx/room_sound4365.wav",
+     "audio/sfx/room_sound4366.wav"
+    ],
+    "cheer": [
+     "audio/sfx/room_sound79.wav",
+     "audio/sfx/room_sound80.wav"
+    ],
+    "crowdReact": [
+     "audio/sfx/room_sound73.wav",
+     "audio/sfx/room_sound76.wav"
+    ],
+    "cheerLong": [
+     "audio/sfx/room_sound85.wav"
+    ]
+   },
    "spawns": [
     {
      "x": 381,
@@ -487,8 +771,44 @@
     "h": 372
    },
    "thumb": "stages/ps_132_thumb.png",
-   "music": "audio/music/music_8004.wav",
    "ambience": "audio/sfx/room_sound71.wav",
+   "sfx": {
+    "bounce": [
+     "audio/sfx/room_sound30.wav",
+     "audio/sfx/room_sound31.wav",
+     "audio/sfx/room_sound32.wav"
+    ],
+    "land": [
+     "audio/sfx/room_sound30.wav",
+     "audio/sfx/room_sound31.wav",
+     "audio/sfx/room_sound32.wav"
+    ],
+    "throw": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "whoosh": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "postHit": [
+     "audio/sfx/room_sound4365.wav",
+     "audio/sfx/room_sound4366.wav"
+    ],
+    "cheer": [
+     "audio/sfx/room_sound81.wav",
+     "audio/sfx/room_sound82.wav"
+    ],
+    "crowdReact": [
+     "audio/sfx/room_sound74.wav",
+     "audio/sfx/room_sound77.wav"
+    ],
+    "cheerLong": [
+     "audio/sfx/room_sound86.wav"
+    ]
+   },
    "spawns": [
     {
      "x": 381,
@@ -525,8 +845,44 @@
     "h": 372
    },
    "thumb": "stages/tech_state_u_thumb.png",
-   "music": "audio/music/music_8034.wav",
    "ambience": "audio/sfx/room_sound71.wav",
+   "sfx": {
+    "bounce": [
+     "audio/sfx/room_sound30.wav",
+     "audio/sfx/room_sound31.wav",
+     "audio/sfx/room_sound32.wav"
+    ],
+    "land": [
+     "audio/sfx/room_sound30.wav",
+     "audio/sfx/room_sound31.wav",
+     "audio/sfx/room_sound32.wav"
+    ],
+    "throw": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "whoosh": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "postHit": [
+     "audio/sfx/room_sound4365.wav",
+     "audio/sfx/room_sound4366.wav"
+    ],
+    "cheer": [
+     "audio/sfx/room_sound81.wav",
+     "audio/sfx/room_sound82.wav"
+    ],
+    "crowdReact": [
+     "audio/sfx/room_sound74.wav",
+     "audio/sfx/room_sound77.wav"
+    ],
+    "cheerLong": [
+     "audio/sfx/room_sound86.wav"
+    ]
+   },
    "spawns": [
     {
      "x": 381,
@@ -563,8 +919,44 @@
     "h": 372
    },
    "thumb": "stages/king_sized_dome_thumb.png",
-   "music": "audio/music/music_8035.wav",
    "ambience": "audio/sfx/room_sound72.wav",
+   "sfx": {
+    "bounce": [
+     "audio/sfx/room_sound30.wav",
+     "audio/sfx/room_sound31.wav",
+     "audio/sfx/room_sound32.wav"
+    ],
+    "land": [
+     "audio/sfx/room_sound30.wav",
+     "audio/sfx/room_sound31.wav",
+     "audio/sfx/room_sound32.wav"
+    ],
+    "throw": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "whoosh": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "postHit": [
+     "audio/sfx/room_sound4365.wav",
+     "audio/sfx/room_sound4366.wav"
+    ],
+    "cheer": [
+     "audio/sfx/room_sound83.wav",
+     "audio/sfx/room_sound84.wav"
+    ],
+    "crowdReact": [
+     "audio/sfx/room_sound75.wav",
+     "audio/sfx/room_sound78.wav"
+    ],
+    "cheerLong": [
+     "audio/sfx/room_sound87.wav"
+    ]
+   },
    "spawns": [
     {
      "x": 381,
@@ -601,8 +993,36 @@
     "h": 372
    },
    "thumb": "stages/dmitri_dome_rain_thumb.png",
-   "music": "audio/music/music_8023.wav",
    "ambience": "audio/sfx/room_sound89.wav",
+   "sfx": {
+    "bounce": [
+     "audio/sfx/room_sound41.wav",
+     "audio/sfx/room_sound42.wav",
+     "audio/sfx/room_sound43.wav"
+    ],
+    "land": [
+     "audio/sfx/room_sound41.wav",
+     "audio/sfx/room_sound42.wav",
+     "audio/sfx/room_sound43.wav"
+    ],
+    "throw": [
+     "audio/sfx/room_sound27.wav",
+     "audio/sfx/room_sound28.wav",
+     "audio/sfx/room_sound29.wav"
+    ],
+    "whoosh": [
+     "audio/sfx/room_sound27.wav",
+     "audio/sfx/room_sound28.wav",
+     "audio/sfx/room_sound29.wav"
+    ],
+    "postHit": [
+     "audio/sfx/room_sound4365.wav",
+     "audio/sfx/room_sound4366.wav"
+    ],
+    "cheer": [],
+    "crowdReact": [],
+    "cheerLong": []
+   },
    "spawns": [
     {
      "x": 381,
@@ -639,8 +1059,36 @@
     "h": 372
    },
    "thumb": "stages/phillips_phield_rain_thumb.png",
-   "music": "audio/music/music_8013.wav",
    "ambience": "audio/sfx/room_sound101.wav",
+   "sfx": {
+    "bounce": [
+     "audio/sfx/room_sound41.wav",
+     "audio/sfx/room_sound42.wav",
+     "audio/sfx/room_sound43.wav"
+    ],
+    "land": [
+     "audio/sfx/room_sound41.wav",
+     "audio/sfx/room_sound42.wav",
+     "audio/sfx/room_sound43.wav"
+    ],
+    "throw": [
+     "audio/sfx/room_sound27.wav",
+     "audio/sfx/room_sound28.wav",
+     "audio/sfx/room_sound29.wav"
+    ],
+    "whoosh": [
+     "audio/sfx/room_sound27.wav",
+     "audio/sfx/room_sound28.wav",
+     "audio/sfx/room_sound29.wav"
+    ],
+    "postHit": [
+     "audio/sfx/room_sound4365.wav",
+     "audio/sfx/room_sound4366.wav"
+    ],
+    "cheer": [],
+    "crowdReact": [],
+    "cheerLong": []
+   },
    "spawns": [
     {
      "x": 381,
@@ -677,8 +1125,36 @@
     "h": 372
    },
    "thumb": "stages/sandy_flats_rain_thumb.png",
-   "music": "audio/music/music_8036.wav",
    "ambience": "audio/sfx/room_sound92.wav",
+   "sfx": {
+    "bounce": [
+     "audio/sfx/room_sound41.wav",
+     "audio/sfx/room_sound42.wav",
+     "audio/sfx/room_sound43.wav"
+    ],
+    "land": [
+     "audio/sfx/room_sound41.wav",
+     "audio/sfx/room_sound42.wav",
+     "audio/sfx/room_sound43.wav"
+    ],
+    "throw": [
+     "audio/sfx/room_sound27.wav",
+     "audio/sfx/room_sound28.wav",
+     "audio/sfx/room_sound29.wav"
+    ],
+    "whoosh": [
+     "audio/sfx/room_sound27.wav",
+     "audio/sfx/room_sound28.wav",
+     "audio/sfx/room_sound29.wav"
+    ],
+    "postHit": [
+     "audio/sfx/room_sound4369.wav",
+     "audio/sfx/room_sound4370.wav"
+    ],
+    "cheer": [],
+    "crowdReact": [],
+    "cheerLong": []
+   },
    "spawns": [
     {
      "x": 381,
@@ -715,8 +1191,36 @@
     "h": 372
    },
    "thumb": "stages/playground_commons_rain_thumb.png",
-   "music": "audio/music/music_8014.wav",
    "ambience": "audio/sfx/room_sound98.wav",
+   "sfx": {
+    "bounce": [
+     "audio/sfx/room_sound41.wav",
+     "audio/sfx/room_sound42.wav",
+     "audio/sfx/room_sound43.wav"
+    ],
+    "land": [
+     "audio/sfx/room_sound41.wav",
+     "audio/sfx/room_sound42.wav",
+     "audio/sfx/room_sound43.wav"
+    ],
+    "throw": [
+     "audio/sfx/room_sound27.wav",
+     "audio/sfx/room_sound28.wav",
+     "audio/sfx/room_sound29.wav"
+    ],
+    "whoosh": [
+     "audio/sfx/room_sound27.wav",
+     "audio/sfx/room_sound28.wav",
+     "audio/sfx/room_sound29.wav"
+    ],
+    "postHit": [
+     "audio/sfx/room_sound4365.wav",
+     "audio/sfx/room_sound4366.wav"
+    ],
+    "cheer": [],
+    "crowdReact": [],
+    "cheerLong": []
+   },
    "spawns": [
     {
      "x": 381,
@@ -753,8 +1257,36 @@
     "h": 372
    },
    "thumb": "stages/dirt_yards_rain_thumb.png",
-   "music": "audio/music/music_8163.wav",
    "ambience": "audio/sfx/room_sound95.wav",
+   "sfx": {
+    "bounce": [
+     "audio/sfx/room_sound41.wav",
+     "audio/sfx/room_sound42.wav",
+     "audio/sfx/room_sound43.wav"
+    ],
+    "land": [
+     "audio/sfx/room_sound41.wav",
+     "audio/sfx/room_sound42.wav",
+     "audio/sfx/room_sound43.wav"
+    ],
+    "throw": [
+     "audio/sfx/room_sound27.wav",
+     "audio/sfx/room_sound28.wav",
+     "audio/sfx/room_sound29.wav"
+    ],
+    "whoosh": [
+     "audio/sfx/room_sound27.wav",
+     "audio/sfx/room_sound28.wav",
+     "audio/sfx/room_sound29.wav"
+    ],
+    "postHit": [
+     "audio/sfx/room_sound4367.wav",
+     "audio/sfx/room_sound4368.wav"
+    ],
+    "cheer": [],
+    "crowdReact": [],
+    "cheerLong": []
+   },
    "spawns": [
     {
      "x": 381,
@@ -791,8 +1323,44 @@
     "h": 372
    },
    "thumb": "stages/parks_dept_field_3_rain_thumb.png",
-   "music": "audio/music/music_8010.wav",
    "ambience": "audio/sfx/room_sound70.wav",
+   "sfx": {
+    "bounce": [
+     "audio/sfx/room_sound41.wav",
+     "audio/sfx/room_sound42.wav",
+     "audio/sfx/room_sound43.wav"
+    ],
+    "land": [
+     "audio/sfx/room_sound41.wav",
+     "audio/sfx/room_sound42.wav",
+     "audio/sfx/room_sound43.wav"
+    ],
+    "throw": [
+     "audio/sfx/room_sound27.wav",
+     "audio/sfx/room_sound28.wav",
+     "audio/sfx/room_sound29.wav"
+    ],
+    "whoosh": [
+     "audio/sfx/room_sound27.wav",
+     "audio/sfx/room_sound28.wav",
+     "audio/sfx/room_sound29.wav"
+    ],
+    "postHit": [
+     "audio/sfx/room_sound4365.wav",
+     "audio/sfx/room_sound4366.wav"
+    ],
+    "cheer": [
+     "audio/sfx/room_sound79.wav",
+     "audio/sfx/room_sound80.wav"
+    ],
+    "crowdReact": [
+     "audio/sfx/room_sound73.wav",
+     "audio/sfx/room_sound76.wav"
+    ],
+    "cheerLong": [
+     "audio/sfx/room_sound85.wav"
+    ]
+   },
    "spawns": [
     {
      "x": 381,
@@ -829,8 +1397,44 @@
     "h": 372
    },
    "thumb": "stages/skyway_municipal_park_rain_thumb.png",
-   "music": "audio/music/music_8020.wav",
    "ambience": "audio/sfx/room_sound70.wav",
+   "sfx": {
+    "bounce": [
+     "audio/sfx/room_sound41.wav",
+     "audio/sfx/room_sound42.wav",
+     "audio/sfx/room_sound43.wav"
+    ],
+    "land": [
+     "audio/sfx/room_sound41.wav",
+     "audio/sfx/room_sound42.wav",
+     "audio/sfx/room_sound43.wav"
+    ],
+    "throw": [
+     "audio/sfx/room_sound27.wav",
+     "audio/sfx/room_sound28.wav",
+     "audio/sfx/room_sound29.wav"
+    ],
+    "whoosh": [
+     "audio/sfx/room_sound27.wav",
+     "audio/sfx/room_sound28.wav",
+     "audio/sfx/room_sound29.wav"
+    ],
+    "postHit": [
+     "audio/sfx/room_sound4369.wav",
+     "audio/sfx/room_sound4370.wav"
+    ],
+    "cheer": [
+     "audio/sfx/room_sound79.wav",
+     "audio/sfx/room_sound80.wav"
+    ],
+    "crowdReact": [
+     "audio/sfx/room_sound73.wav",
+     "audio/sfx/room_sound76.wav"
+    ],
+    "cheerLong": [
+     "audio/sfx/room_sound85.wav"
+    ]
+   },
    "spawns": [
     {
      "x": 381,
@@ -867,8 +1471,44 @@
     "h": 372
    },
    "thumb": "stages/metro_civic_playfield_rain_thumb.png",
-   "music": "audio/music/music_8008.wav",
    "ambience": "audio/sfx/room_sound70.wav",
+   "sfx": {
+    "bounce": [
+     "audio/sfx/room_sound41.wav",
+     "audio/sfx/room_sound42.wav",
+     "audio/sfx/room_sound43.wav"
+    ],
+    "land": [
+     "audio/sfx/room_sound41.wav",
+     "audio/sfx/room_sound42.wav",
+     "audio/sfx/room_sound43.wav"
+    ],
+    "throw": [
+     "audio/sfx/room_sound27.wav",
+     "audio/sfx/room_sound28.wav",
+     "audio/sfx/room_sound29.wav"
+    ],
+    "whoosh": [
+     "audio/sfx/room_sound27.wav",
+     "audio/sfx/room_sound28.wav",
+     "audio/sfx/room_sound29.wav"
+    ],
+    "postHit": [
+     "audio/sfx/room_sound4365.wav",
+     "audio/sfx/room_sound4366.wav"
+    ],
+    "cheer": [
+     "audio/sfx/room_sound79.wav",
+     "audio/sfx/room_sound80.wav"
+    ],
+    "crowdReact": [
+     "audio/sfx/room_sound73.wav",
+     "audio/sfx/room_sound76.wav"
+    ],
+    "cheerLong": [
+     "audio/sfx/room_sound85.wav"
+    ]
+   },
    "spawns": [
     {
      "x": 381,
@@ -905,8 +1545,44 @@
     "h": 372
    },
    "thumb": "stages/highland_greens_rain_thumb.png",
-   "music": "audio/music/music_8009.wav",
    "ambience": "audio/sfx/room_sound70.wav",
+   "sfx": {
+    "bounce": [
+     "audio/sfx/room_sound41.wav",
+     "audio/sfx/room_sound42.wav",
+     "audio/sfx/room_sound43.wav"
+    ],
+    "land": [
+     "audio/sfx/room_sound41.wav",
+     "audio/sfx/room_sound42.wav",
+     "audio/sfx/room_sound43.wav"
+    ],
+    "throw": [
+     "audio/sfx/room_sound27.wav",
+     "audio/sfx/room_sound28.wav",
+     "audio/sfx/room_sound29.wav"
+    ],
+    "whoosh": [
+     "audio/sfx/room_sound27.wav",
+     "audio/sfx/room_sound28.wav",
+     "audio/sfx/room_sound29.wav"
+    ],
+    "postHit": [
+     "audio/sfx/room_sound4365.wav",
+     "audio/sfx/room_sound4366.wav"
+    ],
+    "cheer": [
+     "audio/sfx/room_sound79.wav",
+     "audio/sfx/room_sound80.wav"
+    ],
+    "crowdReact": [
+     "audio/sfx/room_sound73.wav",
+     "audio/sfx/room_sound76.wav"
+    ],
+    "cheerLong": [
+     "audio/sfx/room_sound85.wav"
+    ]
+   },
    "spawns": [
     {
      "x": 381,
@@ -943,8 +1619,44 @@
     "h": 372
    },
    "thumb": "stages/ps_132_rain_thumb.png",
-   "music": "audio/music/music_8004.wav",
    "ambience": "audio/sfx/room_sound71.wav",
+   "sfx": {
+    "bounce": [
+     "audio/sfx/room_sound41.wav",
+     "audio/sfx/room_sound42.wav",
+     "audio/sfx/room_sound43.wav"
+    ],
+    "land": [
+     "audio/sfx/room_sound41.wav",
+     "audio/sfx/room_sound42.wav",
+     "audio/sfx/room_sound43.wav"
+    ],
+    "throw": [
+     "audio/sfx/room_sound27.wav",
+     "audio/sfx/room_sound28.wav",
+     "audio/sfx/room_sound29.wav"
+    ],
+    "whoosh": [
+     "audio/sfx/room_sound27.wav",
+     "audio/sfx/room_sound28.wav",
+     "audio/sfx/room_sound29.wav"
+    ],
+    "postHit": [
+     "audio/sfx/room_sound4365.wav",
+     "audio/sfx/room_sound4366.wav"
+    ],
+    "cheer": [
+     "audio/sfx/room_sound81.wav",
+     "audio/sfx/room_sound82.wav"
+    ],
+    "crowdReact": [
+     "audio/sfx/room_sound74.wav",
+     "audio/sfx/room_sound77.wav"
+    ],
+    "cheerLong": [
+     "audio/sfx/room_sound86.wav"
+    ]
+   },
    "spawns": [
     {
      "x": 381,
@@ -981,8 +1693,44 @@
     "h": 372
    },
    "thumb": "stages/tech_state_u_rain_thumb.png",
-   "music": "audio/music/music_8034.wav",
    "ambience": "audio/sfx/room_sound71.wav",
+   "sfx": {
+    "bounce": [
+     "audio/sfx/room_sound41.wav",
+     "audio/sfx/room_sound42.wav",
+     "audio/sfx/room_sound43.wav"
+    ],
+    "land": [
+     "audio/sfx/room_sound41.wav",
+     "audio/sfx/room_sound42.wav",
+     "audio/sfx/room_sound43.wav"
+    ],
+    "throw": [
+     "audio/sfx/room_sound27.wav",
+     "audio/sfx/room_sound28.wav",
+     "audio/sfx/room_sound29.wav"
+    ],
+    "whoosh": [
+     "audio/sfx/room_sound27.wav",
+     "audio/sfx/room_sound28.wav",
+     "audio/sfx/room_sound29.wav"
+    ],
+    "postHit": [
+     "audio/sfx/room_sound4365.wav",
+     "audio/sfx/room_sound4366.wav"
+    ],
+    "cheer": [
+     "audio/sfx/room_sound81.wav",
+     "audio/sfx/room_sound82.wav"
+    ],
+    "crowdReact": [
+     "audio/sfx/room_sound74.wav",
+     "audio/sfx/room_sound77.wav"
+    ],
+    "cheerLong": [
+     "audio/sfx/room_sound86.wav"
+    ]
+   },
    "spawns": [
     {
      "x": 381,
@@ -1019,8 +1767,44 @@
     "h": 372
    },
    "thumb": "stages/king_sized_dome_rain_thumb.png",
-   "music": "audio/music/music_8035.wav",
    "ambience": "audio/sfx/room_sound72.wav",
+   "sfx": {
+    "bounce": [
+     "audio/sfx/room_sound41.wav",
+     "audio/sfx/room_sound42.wav",
+     "audio/sfx/room_sound43.wav"
+    ],
+    "land": [
+     "audio/sfx/room_sound41.wav",
+     "audio/sfx/room_sound42.wav",
+     "audio/sfx/room_sound43.wav"
+    ],
+    "throw": [
+     "audio/sfx/room_sound27.wav",
+     "audio/sfx/room_sound28.wav",
+     "audio/sfx/room_sound29.wav"
+    ],
+    "whoosh": [
+     "audio/sfx/room_sound27.wav",
+     "audio/sfx/room_sound28.wav",
+     "audio/sfx/room_sound29.wav"
+    ],
+    "postHit": [
+     "audio/sfx/room_sound4365.wav",
+     "audio/sfx/room_sound4366.wav"
+    ],
+    "cheer": [
+     "audio/sfx/room_sound83.wav",
+     "audio/sfx/room_sound84.wav"
+    ],
+    "crowdReact": [
+     "audio/sfx/room_sound75.wav",
+     "audio/sfx/room_sound78.wav"
+    ],
+    "cheerLong": [
+     "audio/sfx/room_sound87.wav"
+    ]
+   },
    "spawns": [
     {
      "x": 381,
@@ -1057,8 +1841,36 @@
     "h": 372
    },
    "thumb": "stages/dmitri_dome_snow_thumb.png",
-   "music": "audio/music/music_8023.wav",
    "ambience": "audio/sfx/room_sound90.wav",
+   "sfx": {
+    "bounce": [
+     "audio/sfx/room_sound38.wav",
+     "audio/sfx/room_sound39.wav",
+     "audio/sfx/room_sound40.wav"
+    ],
+    "land": [
+     "audio/sfx/room_sound38.wav",
+     "audio/sfx/room_sound39.wav",
+     "audio/sfx/room_sound40.wav"
+    ],
+    "throw": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "whoosh": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "postHit": [
+     "audio/sfx/room_sound4365.wav",
+     "audio/sfx/room_sound4366.wav"
+    ],
+    "cheer": [],
+    "crowdReact": [],
+    "cheerLong": []
+   },
    "spawns": [
     {
      "x": 381,
@@ -1095,8 +1907,36 @@
     "h": 372
    },
    "thumb": "stages/phillips_phield_snow_thumb.png",
-   "music": "audio/music/music_8013.wav",
    "ambience": "audio/sfx/room_sound102.wav",
+   "sfx": {
+    "bounce": [
+     "audio/sfx/room_sound38.wav",
+     "audio/sfx/room_sound39.wav",
+     "audio/sfx/room_sound40.wav"
+    ],
+    "land": [
+     "audio/sfx/room_sound38.wav",
+     "audio/sfx/room_sound39.wav",
+     "audio/sfx/room_sound40.wav"
+    ],
+    "throw": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "whoosh": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "postHit": [
+     "audio/sfx/room_sound4365.wav",
+     "audio/sfx/room_sound4366.wav"
+    ],
+    "cheer": [],
+    "crowdReact": [],
+    "cheerLong": []
+   },
    "spawns": [
     {
      "x": 381,
@@ -1133,8 +1973,36 @@
     "h": 372
    },
    "thumb": "stages/sandy_flats_snow_thumb.png",
-   "music": "audio/music/music_8036.wav",
    "ambience": "audio/sfx/room_sound93.wav",
+   "sfx": {
+    "bounce": [
+     "audio/sfx/room_sound38.wav",
+     "audio/sfx/room_sound39.wav",
+     "audio/sfx/room_sound40.wav"
+    ],
+    "land": [
+     "audio/sfx/room_sound38.wav",
+     "audio/sfx/room_sound39.wav",
+     "audio/sfx/room_sound40.wav"
+    ],
+    "throw": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "whoosh": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "postHit": [
+     "audio/sfx/room_sound4369.wav",
+     "audio/sfx/room_sound4370.wav"
+    ],
+    "cheer": [],
+    "crowdReact": [],
+    "cheerLong": []
+   },
    "spawns": [
     {
      "x": 381,
@@ -1171,8 +2039,36 @@
     "h": 372
    },
    "thumb": "stages/playground_commons_snow_thumb.png",
-   "music": "audio/music/music_8014.wav",
    "ambience": "audio/sfx/room_sound99.wav",
+   "sfx": {
+    "bounce": [
+     "audio/sfx/room_sound38.wav",
+     "audio/sfx/room_sound39.wav",
+     "audio/sfx/room_sound40.wav"
+    ],
+    "land": [
+     "audio/sfx/room_sound38.wav",
+     "audio/sfx/room_sound39.wav",
+     "audio/sfx/room_sound40.wav"
+    ],
+    "throw": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "whoosh": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "postHit": [
+     "audio/sfx/room_sound4365.wav",
+     "audio/sfx/room_sound4366.wav"
+    ],
+    "cheer": [],
+    "crowdReact": [],
+    "cheerLong": []
+   },
    "spawns": [
     {
      "x": 381,
@@ -1209,8 +2105,36 @@
     "h": 372
    },
    "thumb": "stages/dirt_yards_snow_thumb.png",
-   "music": "audio/music/music_8163.wav",
    "ambience": "audio/sfx/room_sound96.wav",
+   "sfx": {
+    "bounce": [
+     "audio/sfx/room_sound38.wav",
+     "audio/sfx/room_sound39.wav",
+     "audio/sfx/room_sound40.wav"
+    ],
+    "land": [
+     "audio/sfx/room_sound38.wav",
+     "audio/sfx/room_sound39.wav",
+     "audio/sfx/room_sound40.wav"
+    ],
+    "throw": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "whoosh": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "postHit": [
+     "audio/sfx/room_sound4367.wav",
+     "audio/sfx/room_sound4368.wav"
+    ],
+    "cheer": [],
+    "crowdReact": [],
+    "cheerLong": []
+   },
    "spawns": [
     {
      "x": 381,
@@ -1247,8 +2171,44 @@
     "h": 372
    },
    "thumb": "stages/parks_dept_field_3_snow_thumb.png",
-   "music": "audio/music/music_8010.wav",
    "ambience": "audio/sfx/room_sound70.wav",
+   "sfx": {
+    "bounce": [
+     "audio/sfx/room_sound38.wav",
+     "audio/sfx/room_sound39.wav",
+     "audio/sfx/room_sound40.wav"
+    ],
+    "land": [
+     "audio/sfx/room_sound38.wav",
+     "audio/sfx/room_sound39.wav",
+     "audio/sfx/room_sound40.wav"
+    ],
+    "throw": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "whoosh": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "postHit": [
+     "audio/sfx/room_sound4365.wav",
+     "audio/sfx/room_sound4366.wav"
+    ],
+    "cheer": [
+     "audio/sfx/room_sound79.wav",
+     "audio/sfx/room_sound80.wav"
+    ],
+    "crowdReact": [
+     "audio/sfx/room_sound73.wav",
+     "audio/sfx/room_sound76.wav"
+    ],
+    "cheerLong": [
+     "audio/sfx/room_sound85.wav"
+    ]
+   },
    "spawns": [
     {
      "x": 381,
@@ -1285,8 +2245,44 @@
     "h": 372
    },
    "thumb": "stages/skyway_municipal_park_snow_thumb.png",
-   "music": "audio/music/music_8020.wav",
    "ambience": "audio/sfx/room_sound70.wav",
+   "sfx": {
+    "bounce": [
+     "audio/sfx/room_sound38.wav",
+     "audio/sfx/room_sound39.wav",
+     "audio/sfx/room_sound40.wav"
+    ],
+    "land": [
+     "audio/sfx/room_sound38.wav",
+     "audio/sfx/room_sound39.wav",
+     "audio/sfx/room_sound40.wav"
+    ],
+    "throw": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "whoosh": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "postHit": [
+     "audio/sfx/room_sound4369.wav",
+     "audio/sfx/room_sound4370.wav"
+    ],
+    "cheer": [
+     "audio/sfx/room_sound79.wav",
+     "audio/sfx/room_sound80.wav"
+    ],
+    "crowdReact": [
+     "audio/sfx/room_sound73.wav",
+     "audio/sfx/room_sound76.wav"
+    ],
+    "cheerLong": [
+     "audio/sfx/room_sound85.wav"
+    ]
+   },
    "spawns": [
     {
      "x": 381,
@@ -1323,8 +2319,44 @@
     "h": 372
    },
    "thumb": "stages/metro_civic_playfield_snow_thumb.png",
-   "music": "audio/music/music_8008.wav",
    "ambience": "audio/sfx/room_sound70.wav",
+   "sfx": {
+    "bounce": [
+     "audio/sfx/room_sound38.wav",
+     "audio/sfx/room_sound39.wav",
+     "audio/sfx/room_sound40.wav"
+    ],
+    "land": [
+     "audio/sfx/room_sound38.wav",
+     "audio/sfx/room_sound39.wav",
+     "audio/sfx/room_sound40.wav"
+    ],
+    "throw": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "whoosh": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "postHit": [
+     "audio/sfx/room_sound4365.wav",
+     "audio/sfx/room_sound4366.wav"
+    ],
+    "cheer": [
+     "audio/sfx/room_sound79.wav",
+     "audio/sfx/room_sound80.wav"
+    ],
+    "crowdReact": [
+     "audio/sfx/room_sound73.wav",
+     "audio/sfx/room_sound76.wav"
+    ],
+    "cheerLong": [
+     "audio/sfx/room_sound85.wav"
+    ]
+   },
    "spawns": [
     {
      "x": 381,
@@ -1361,8 +2393,44 @@
     "h": 372
    },
    "thumb": "stages/highland_greens_snow_thumb.png",
-   "music": "audio/music/music_8009.wav",
    "ambience": "audio/sfx/room_sound70.wav",
+   "sfx": {
+    "bounce": [
+     "audio/sfx/room_sound38.wav",
+     "audio/sfx/room_sound39.wav",
+     "audio/sfx/room_sound40.wav"
+    ],
+    "land": [
+     "audio/sfx/room_sound38.wav",
+     "audio/sfx/room_sound39.wav",
+     "audio/sfx/room_sound40.wav"
+    ],
+    "throw": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "whoosh": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "postHit": [
+     "audio/sfx/room_sound4365.wav",
+     "audio/sfx/room_sound4366.wav"
+    ],
+    "cheer": [
+     "audio/sfx/room_sound79.wav",
+     "audio/sfx/room_sound80.wav"
+    ],
+    "crowdReact": [
+     "audio/sfx/room_sound73.wav",
+     "audio/sfx/room_sound76.wav"
+    ],
+    "cheerLong": [
+     "audio/sfx/room_sound85.wav"
+    ]
+   },
    "spawns": [
     {
      "x": 381,
@@ -1399,8 +2467,44 @@
     "h": 372
    },
    "thumb": "stages/ps_132_snow_thumb.png",
-   "music": "audio/music/music_8004.wav",
    "ambience": "audio/sfx/room_sound71.wav",
+   "sfx": {
+    "bounce": [
+     "audio/sfx/room_sound38.wav",
+     "audio/sfx/room_sound39.wav",
+     "audio/sfx/room_sound40.wav"
+    ],
+    "land": [
+     "audio/sfx/room_sound38.wav",
+     "audio/sfx/room_sound39.wav",
+     "audio/sfx/room_sound40.wav"
+    ],
+    "throw": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "whoosh": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "postHit": [
+     "audio/sfx/room_sound4365.wav",
+     "audio/sfx/room_sound4366.wav"
+    ],
+    "cheer": [
+     "audio/sfx/room_sound81.wav",
+     "audio/sfx/room_sound82.wav"
+    ],
+    "crowdReact": [
+     "audio/sfx/room_sound74.wav",
+     "audio/sfx/room_sound77.wav"
+    ],
+    "cheerLong": [
+     "audio/sfx/room_sound86.wav"
+    ]
+   },
    "spawns": [
     {
      "x": 381,
@@ -1437,8 +2541,44 @@
     "h": 372
    },
    "thumb": "stages/tech_state_u_snow_thumb.png",
-   "music": "audio/music/music_8034.wav",
    "ambience": "audio/sfx/room_sound71.wav",
+   "sfx": {
+    "bounce": [
+     "audio/sfx/room_sound38.wav",
+     "audio/sfx/room_sound39.wav",
+     "audio/sfx/room_sound40.wav"
+    ],
+    "land": [
+     "audio/sfx/room_sound38.wav",
+     "audio/sfx/room_sound39.wav",
+     "audio/sfx/room_sound40.wav"
+    ],
+    "throw": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "whoosh": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "postHit": [
+     "audio/sfx/room_sound4365.wav",
+     "audio/sfx/room_sound4366.wav"
+    ],
+    "cheer": [
+     "audio/sfx/room_sound81.wav",
+     "audio/sfx/room_sound82.wav"
+    ],
+    "crowdReact": [
+     "audio/sfx/room_sound74.wav",
+     "audio/sfx/room_sound77.wav"
+    ],
+    "cheerLong": [
+     "audio/sfx/room_sound86.wav"
+    ]
+   },
    "spawns": [
     {
      "x": 381,
@@ -1475,8 +2615,44 @@
     "h": 372
    },
    "thumb": "stages/king_sized_dome_snow_thumb.png",
-   "music": "audio/music/music_8035.wav",
    "ambience": "audio/sfx/room_sound72.wav",
+   "sfx": {
+    "bounce": [
+     "audio/sfx/room_sound38.wav",
+     "audio/sfx/room_sound39.wav",
+     "audio/sfx/room_sound40.wav"
+    ],
+    "land": [
+     "audio/sfx/room_sound38.wav",
+     "audio/sfx/room_sound39.wav",
+     "audio/sfx/room_sound40.wav"
+    ],
+    "throw": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "whoosh": [
+     "audio/sfx/room_sound24.wav",
+     "audio/sfx/room_sound25.wav",
+     "audio/sfx/room_sound26.wav"
+    ],
+    "postHit": [
+     "audio/sfx/room_sound4365.wav",
+     "audio/sfx/room_sound4366.wav"
+    ],
+    "cheer": [
+     "audio/sfx/room_sound83.wav",
+     "audio/sfx/room_sound84.wav"
+    ],
+    "crowdReact": [
+     "audio/sfx/room_sound75.wav",
+     "audio/sfx/room_sound78.wav"
+    ],
+    "cheerLong": [
+     "audio/sfx/room_sound87.wav"
+    ]
+   },
    "spawns": [
     {
      "x": 381,

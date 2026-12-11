@@ -2,7 +2,8 @@
 // avatar (any of the 67 kid portraits), favourite kid + preferred colour set, per-kid costume picks,
 // controller preference and per-profile match settings. (PROFILES/LAB agent)
 import { Nav } from './nav.js';
-import { MAX_NAME, KID_COUNT, CONTROLLER_CHOICES, cleanName } from '../profiles.js';
+import { drawShadow as drawIsoShadow } from '../engine/isofx.js';
+import { MAX_NAME, KID_COUNT, CONTROLLER_CHOICES, cleanName, makeOnlinePassword, ONLINE_PW_RE, ONLINE_PW_MIN, ONLINE_PW_MAX, gameCoachName } from '../profiles.js';
 import { h, ensureCss, storeOf, portrait, kidList, kidName, kidIdOf, colorChip, colorSetsOf, colorSetName, toast, confirmBox } from './profiles.js';
 
 const OSK_ROWS = ['ABCDEFGHIJ', 'KLMNOPQRST', 'UVWXYZ0123', "456789-_.'"];
@@ -15,6 +16,7 @@ function register(app) {
 
   // ---- per-screen state
   let editId = null, draft = null, initial = null, mode = 'avatar', costumeKid = null, shift = true;
+  let target = 'name', coachInput = null, pwInput = null, pwShown = false;
   let nameInput, errEl, gridEl, infoEl, avatarPrevEl, modeBtns = {}, cellByKid = {}, oskBtns = [], previewCanvas = null, prev = { kid: null, set: 0, obj: null };
 
   const clone = (o) => JSON.parse(JSON.stringify(o));
@@ -24,16 +26,16 @@ function register(app) {
     const p = params && params.id ? P().get(params.id) : null;
     if (p) {
       editId = p.id;
-      draft = { name: p.name, avatarKid: p.avatarKid, favKid: p.favKid, favColorSet: p.favColorSet, controller: p.controller, settings: clone(p.settings || {}), kidPrefs: clone(p.kidPrefs || {}) };
+      draft = { name: p.name, avatarKid: p.avatarKid, favKid: p.favKid, favColorSet: p.favColorSet, controller: p.controller, settings: clone(p.settings || {}), kidPrefs: clone(p.kidPrefs || {}), coach: (p.online && p.online.coach) || '', pw: (p.online && p.online.pw) || makeOnlinePassword() };
     } else {
       editId = null;
       const kids = kidList(app);
       const rnd = kids[Math.floor(Math.random() * kids.length)];
-      draft = { name: '', avatarKid: rnd ? rnd.id : 'kid01', favKid: null, favColorSet: 0, controller: 'auto', settings: {}, kidPrefs: {} };
+      draft = { name: '', avatarKid: rnd ? rnd.id : 'kid01', favKid: null, favColorSet: 0, controller: 'auto', settings: {}, kidPrefs: {}, coach: '', pw: makeOnlinePassword() };
     }
     initial = clone(draft);
     costumeKid = draft.favKid || draft.avatarKid;
-    mode = 'avatar'; shift = draft.name ? false : 'once';
+    mode = 'avatar'; shift = draft.name ? false : 'once'; target = 'name'; pwShown = !p;
   }
 
   // ---- name entry
@@ -43,13 +45,24 @@ function register(app) {
     errEl.textContent = '';
     updateOskLabels();
   }
+  function setOnline(key, v, fromInput) {
+    draft[key] = key === 'pw' ? String(v).replace(/[^A-Za-z0-9]/g, '').slice(0, ONLINE_PW_MAX) : String(v).replace(/\s+/g, ' ').slice(0, MAX_NAME);
+    const el = key === 'pw' ? pwInput : coachInput;
+    if (!fromInput && el) el.value = draft[key];
+    errEl.textContent = '';
+  }
   function typeChar(c) {
+    if (target === 'coach' || target === 'pw') {
+      if (target === 'pw' && !/[A-Za-z0-9]/.test(c)) { errEl.textContent = 'The password is letters and digits only.'; return; }
+      if ((draft[target] || '').length >= (target === 'pw' ? ONLINE_PW_MAX : MAX_NAME)) { errEl.textContent = 'That is the longest it can be.'; return; }
+      setOnline(target, (draft[target] || '') + c); if (shift === 'once' && /[A-Za-z]/.test(c)) shift = false; updateOskLabels(); return;
+    }
     if (draft.name.length >= MAX_NAME) { errEl.textContent = 'Names are at most ' + MAX_NAME + ' characters.'; return; }
     setName(draft.name + c);
     if (shift && /[A-Za-z]/.test(c) && shift === 'once') shift = false;
     updateOskLabels();
   }
-  function backspace() { setName(draft.name.slice(0, -1)); }
+  function backspace() { if (target === 'coach' || target === 'pw') setOnline(target, (draft[target] || '').slice(0, -1)); else setName(draft.name.slice(0, -1)); }
   function updateOskLabels() {
     for (const b of oskBtns) {
       const base = b.dataset.ch;
@@ -70,7 +83,7 @@ function register(app) {
     keys.push(oskKey('Shift', 'wide2', () => { shift = shift ? false : 'once'; updateOskLabels(); }, 'osk-shift'));
     keys.push(oskKey('Space', 'wide3', () => typeChar(' '), 'osk-space'));
     keys.push(oskKey('Del', 'wide2', () => backspace(), 'osk-del'));
-    keys.push(oskKey('Clear', 'wide3', () => { setName(''); shift = 'once'; updateOskLabels(); }, 'osk-clear'));
+    keys.push(oskKey('Clear', 'wide3', () => { if (target === 'coach' || target === 'pw') setOnline(target, ''); else setName(''); shift = 'once'; updateOskLabels(); }, 'osk-clear'));
     return h('div', { class: 'pf-osk' }, keys);
   }
 
@@ -173,7 +186,7 @@ function register(app) {
       const rgb = sprites.colorsFor(prev.kid, prev.set);
       const fr = k.frames[f.frameIdx];
       const sc = fr ? Math.max(1, Math.min(4, Math.floor(100 / Math.max(1, fr.h)))) : 2;
-      ctx.fillStyle = '#0006'; ctx.beginPath(); ctx.ellipse(56, 118, 26, 7, 0, 0, 6.3); ctx.fill();
+      drawIsoShadow(ctx, 56, 118, 52, 14, 0.4);   // the ISO kid-stuff ground-shadow oval (fx68)
       sprites.drawFrame(ctx, k, sprites.getColored(k, rgb), f.frameIdx, 56, 118, { flip: f.flip, scale: sc });
     } catch (e) { /* never break the screen for a preview */ }
   }
@@ -209,6 +222,7 @@ function register(app) {
     const clash = P().listProfiles().find((p) => p.id !== editId && p.name.toLowerCase() === name.toLowerCase());
     if (clash) return 'Another profile is already called "' + clash.name + '".';
     if (!editId && !P().canCreate()) return 'Profile limit reached. Delete a profile first.';
+    if (!ONLINE_PW_RE.test(draft.pw || '')) { target = 'pw'; return 'The online password is ' + ONLINE_PW_MIN + ' to ' + ONLINE_PW_MAX + ' letters and digits (or press New password).'; }
     return '';
   }
   function save() {
@@ -216,14 +230,14 @@ function register(app) {
     if (err) { errEl.textContent = err; Nav.focus(nameInput); return; }
     const name = cleanName(draft.name, '');
     try {
-      const patch = { name, avatarKid: draft.avatarKid, favKid: draft.favKid, favColorSet: draft.favColorSet, controller: draft.controller, settings: {} };
+      const patch = { name, avatarKid: draft.avatarKid, favKid: draft.favKid, favColorSet: draft.favColorSet, controller: draft.controller, settings: {}, online: { coach: cleanName(draft.coach, ''), pw: draft.pw } };
       // settings: send explicit values, and 'inherit' for keys that were cleared
       const was = initial.settings || {};
       for (const k of Object.keys(draft.settings)) patch.settings[k] = draft.settings[k];
       for (const k of Object.keys(was)) if (!(k in draft.settings)) patch.settings[k] = 'inherit';
       let id = editId;
       if (id) P().update(id, patch);
-      else { const p = P().create(name, patch); id = p.id; P().update(id, { settings: patch.settings }); }
+      else { const p = P().create(name, patch); id = p.id; P().update(id, { settings: patch.settings, online: patch.online }); }
       for (const kid of Object.keys(draft.kidPrefs)) {
         const a = draft.kidPrefs[kid], b = initial.kidPrefs[kid];
         if (!b || b.colorSet !== a.colorSet) P().setKidPrefs(id, kid, { colorSet: a.colorSet });
@@ -242,6 +256,29 @@ function register(app) {
     app.back();
   }
 
+  // ---- online sign-in: the coach name (default = the profile name) and the auto-generated password
+  function buildOnlineFields() {
+    coachInput = h('input', { type: 'text', maxlength: String(MAX_NAME), placeholder: draft.name || 'Same as the profile name', 'data-nav': true, 'data-key': 'coach', spellcheck: 'false', autocomplete: 'off', 'aria-label': 'Online coach name' });
+    coachInput.value = draft.coach || '';
+    coachInput.addEventListener('input', () => setOnline('coach', coachInput.value, true));
+    coachInput.addEventListener('focus', () => { target = 'coach'; });
+    coachInput.addEventListener('click', () => { target = 'coach'; });
+    pwInput = h('input', { type: pwShown ? 'text' : 'password', maxlength: String(ONLINE_PW_MAX), 'data-nav': true, 'data-key': 'pw', spellcheck: 'false', autocomplete: 'new-password', autocapitalize: 'off', 'aria-label': 'Online password' });
+    pwInput.value = draft.pw || '';
+    pwInput.addEventListener('input', () => setOnline('pw', pwInput.value, true));
+    pwInput.addEventListener('focus', () => { target = 'pw'; });
+    pwInput.addEventListener('click', () => { target = 'pw'; });
+    nameInput && nameInput.addEventListener('focus', () => { target = 'name'; });
+    nameInput && nameInput.addEventListener('click', () => { target = 'name'; });
+    return h('div', { class: 'pf-field pf-online' },
+      h('b', { text: 'Online sign-in (for the lobby and the Football coach screen)' }),
+      h('div', { class: 'pf-orow' }, h('label', { text: 'Coach name' }), coachInput),
+      h('div', { class: 'pf-orow' }, h('label', { text: 'Password' }), pwInput,
+        h('button', { class: 'btn small', type: 'button', 'data-nav': true, 'data-key': 'pw-show', text: pwShown ? 'Hide' : 'Show', onclick: (e) => { pwShown = !pwShown; pwInput.type = pwShown ? 'text' : 'password'; e.currentTarget.textContent = pwShown ? 'Hide' : 'Show'; } }),
+        h('button', { class: 'btn small', type: 'button', 'data-nav': true, 'data-key': 'pw-new', text: 'New password', onclick: () => { setOnline('pw', makeOnlinePassword()); pwShown = true; pwInput.type = 'text'; } })),
+      h('div', { class: 'tl-note', text: 'The coach name starts as the profile name. The password is made for you; it stays with this profile in an export and an import. In the Football game the coach name is cut to ' + 8 + ' letters and digits (' + gameCoachName(draft.coach || draft.name) + ').' }));
+  }
+
   // ---- screen
   function build() {
     nameInput = h('input', { type: 'text', maxlength: String(MAX_NAME), placeholder: 'Name', 'data-nav': true, 'data-nav-default': true, 'data-key': 'name', spellcheck: 'false', autocomplete: 'off', 'aria-label': 'Profile name' });
@@ -258,7 +295,8 @@ function register(app) {
     const left = h('div', { class: 'pf-col pf-scroll' },
       h('div', { class: 'pf-field' }, h('b', { text: 'Name' }), h('div', { class: 'pf-namebox' }, avatarPrevEl, nameInput)),
       errEl,
-      h('div', { class: 'pf-field' }, h('b', { text: 'On-screen keyboard (gamepad friendly)' }), buildOsk()),
+      buildOnlineFields(),
+      h('div', { class: 'pf-field' }, h('b', { text: 'On-screen keyboard (gamepad friendly): types into the box you touched last' }), buildOsk()),
       h('div', { class: 'pf-field' }, h('b', { text: 'Preferences' }), buildCycles()));
     const right = h('div', { class: 'pf-col pf-scroll' },
       h('div', { class: 'pf-field' }, h('b', { text: 'Pick from all ' + KID_COUNT + ' kids' }), modeBar),
@@ -294,8 +332,8 @@ function register(app) {
       const setModeUi = () => { for (const k in modeBtns) modeBtns[k].classList.toggle('go', k === mode); updateInfo(); updateCells(); };
       if (typeof app.on === 'function') offs.push(app.on('assets', onAssets));
       el.addEventListener('nav-back', (e) => { if (el.querySelector('.pf-modal-back')) return; e.preventDefault(); cancel(); });
-      el.addEventListener('nav-x', () => { if (!el.querySelector('.pf-modal-back') && Nav.current !== nameInput) backspace(); });
-      el.addEventListener('nav-y', () => { if (!el.querySelector('.pf-modal-back') && Nav.current !== nameInput) typeChar(' '); });
+      el.addEventListener('nav-x', () => { if (!el.querySelector('.pf-modal-back') && Nav.current !== nameInput && Nav.current !== coachInput && Nav.current !== pwInput) backspace(); });
+      el.addEventListener('nav-y', () => { if (!el.querySelector('.pf-modal-back') && Nav.current !== nameInput && Nav.current !== coachInput && Nav.current !== pwInput) typeChar(' '); });
       rebuild(null);
       loadSprites();
       raf = requestAnimationFrame(frame);

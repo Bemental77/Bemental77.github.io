@@ -223,8 +223,7 @@ export function drawFrame(ctx, kid, canvas, frameIdx, x, y, opts = {}) {
   const fr = kid && kid.frames && kid.frames[frameIdx];
   const scale = opts.scale || 1;
   if (!fr || !canvas) {
-    warnOnce('draw:' + (kid && kid.id), 'cannot draw frame ' + frameIdx + ' of ' + (kid && kid.id));
-    ctx.save(); ctx.fillStyle = '#f0f'; ctx.fillRect(x - 10 * scale, y - 34 * scale, 20 * scale, 34 * scale); ctx.restore();
+    warnOnce('draw:' + (kid && kid.id), 'cannot draw frame ' + frameIdx + ' of ' + (kid && kid.id));   // nothing is painted for a missing frame (no placeholder art that is not from the ISO)
     return;
   }
   const sx = (opts.sx || 1) * scale, sy = (opts.sy || 1) * scale;

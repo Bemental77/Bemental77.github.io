@@ -20,9 +20,10 @@
 //   surfaceUnder(stage, t, x, yFeet, tol)  highest standing surface under (x, yFeet) within tol above / unlimited below, or null
 //
 // Stage = { id, name, blurb, solids[], plats[], blast{l,r,t,b}, cam{minX,maxX,minY,maxY,zoomMin,zoomMax}, spawns[4], respawn{x,y},
-//           music, theme }.   solids: { id, x0, x1, top, bottom, ledgeL, ledgeR }   plats: { id, x0, x1, y, move? }
+//           theme }.   (no music: the ISO plays none on the field)   solids: { id, x0, x1, top, bottom, ledgeL, ledgeR }   plats: { id, x0, x1, y, move? }
 // cam.zoom: zoom 1 = 0.16 u per screen px (pxPerU = zoom / 0.16). zoomMin 0.46 on a 1280 px canvas shows ~445u of world.
-// theme: palette + flags used by stagedraw.js (free-form; stagedraw only reads what it needs).
+// theme: flat colours SAMPLED from the stage's ISO field bitmap (tools/asset-pipeline/stages-side-colors.mjs): used only for plain outlines / fallbacks.
+// Each stage is drawn from a real Backyard Football field bitmap (see ART in stagedraw.js); stage ids are kept, names / blurbs are the ISO field names.
 
 import { sin as dsin, cos as dcos } from "./dmath.js";   // deterministic math (identical in every JS engine: needed for online lockstep)
 const TAU = Math.PI * 2;
@@ -82,7 +83,7 @@ function camFor(blast, zoomMin, zoomMax, extra) {
 }
 
 const BACKYARD = {
-  id: 'backyard', name: 'Backyard Bash', blurb: 'Sunny fence-line classic: one stage, three platforms, no tricks.',
+  id: 'backyard', name: "Dmitri Dome", blurb: 'Dmitri Dome backyard: one stage, three platforms, no tricks.',
   solids: [{ id: 'main', x0: -68.4, x1: 68.4, top: 0, bottom: -34, ledgeL: true, ledgeR: true }],
   plats: [
     { id: 'left', x0: -57.6, x1: -20, y: 27 },
@@ -92,25 +93,23 @@ const BACKYARD = {
   blast: { l: -224, r: 224, t: 200, b: -108 },
   spawns: [{ x: -48, y: 0, face: 1 }, { x: -16, y: 0, face: 1 }, { x: 16, y: 0, face: -1 }, { x: 48, y: 0, face: -1 }],
   respawn: { x: 0, y: 44 },
-  music: 'battle',
-  theme: { kind: 'backyard', sky: ['#4aa8f0', '#a9dcff', '#e9f7ff'], accent: '#ffd23c', grass: '#59b83a', soil: '#7a4b26', wood: '#c88a4a', woodDark: '#7a4a22' },
+  theme: { kind: 'backyard', sky: ['#005208', '#005208', '#005208'], turf: '#005208', grass: '#005208', soil: '#000000', wood: '#f4f2f0', woodDark: '#000000', accent: '#f4f2f0', line: '#f4f2f0', ink: '#000000', dust: '#f4f2f0' },
 };
 BACKYARD.cam = camFor(BACKYARD.blast, 0.46, 1.25);
 
 const ENDZONE = {
-  id: 'endzone', name: 'End Zone', blurb: 'Flat night-game field under the lights. Nowhere to hide.',
+  id: 'endzone', name: "King Sized Dome", blurb: 'Flat King Sized Dome field. Nowhere to hide.',
   solids: [{ id: 'main', x0: -85.7, x1: 85.7, top: 0, bottom: -38, ledgeL: true, ledgeR: true }],
   plats: [],
   blast: { l: -246, r: 246, t: 188, b: -140 },
   spawns: [{ x: -60, y: 0, face: 1 }, { x: -20, y: 0, face: 1 }, { x: 20, y: 0, face: -1 }, { x: 60, y: 0, face: -1 }],
   respawn: { x: 0, y: 46 },
-  music: 'battle',
-  theme: { kind: 'endzone', sky: ['#050a22', '#0d1b4a', '#1b2d6b'], accent: '#ffe27a', grass: '#2f8a3e', grassDark: '#26702f', stripe: '#f4f4f4', wall: '#25314f', zone: '#c0392b' },
+  theme: { kind: 'endzone', sky: ['#105a08', '#105a08', '#105a08'], turf: '#105a08', grass: '#105a08', soil: '#000000', wood: '#ebefef', woodDark: '#000000', accent: '#ebefef', line: '#ebefef', ink: '#000000', dust: '#ebefef' },
 };
 ENDZONE.cam = camFor(ENDZONE.blast, 0.42, 1.2);
 
 const TREEHOUSE = {
-  id: 'treehouse', name: 'Treehouse', blurb: 'Small leafy deck up in the branches. Tight and fast.',
+  id: 'treehouse', name: "Skyway Municipal Park", blurb: 'Small turf deck in Skyway Municipal Park. Tight and fast.',
   solids: [{ id: 'main', x0: -56, x1: 56, top: 0, bottom: -28, ledgeL: true, ledgeR: true }],
   plats: [
     { id: 'left', x0: -50, x1: -24, y: 23 },
@@ -120,13 +119,12 @@ const TREEHOUSE = {
   blast: { l: -200, r: 200, t: 184, b: -104 },
   spawns: [{ x: -40, y: 0, face: 1 }, { x: -14, y: 0, face: 1 }, { x: 14, y: 0, face: -1 }, { x: 40, y: 0, face: -1 }],
   respawn: { x: 0, y: 50 },
-  music: 'battle',
-  theme: { kind: 'treehouse', sky: ['#2f8f5a', '#7fcf8f', '#d9f2b8'], accent: '#ffe14d', bark: '#6b4423', barkLight: '#9b6a3a', leaf: '#2f9a45', leafLight: '#6fd25a', plank: '#c8894a' },
+  theme: { kind: 'treehouse', sky: ['#316b31', '#316b31', '#316b31'], turf: '#316b31', grass: '#316b31', soil: '#081008', wood: '#efece5', woodDark: '#081008', accent: '#efece5', line: '#efece5', ink: '#081008', dust: '#efece5' },
 };
 TREEHOUSE.cam = camFor(TREEHOUSE.blast, 0.5, 1.35);
 
 const ROOFTOP = {
-  id: 'rooftop', name: 'Rooftop', blurb: 'Dusk over the city: wide roof, three ledges to hop between.',
+  id: 'rooftop', name: "Playground Commons", blurb: 'Playground Commons: wide field, three ledges to hop between.',
   solids: [{ id: 'main', x0: -77, x1: 77, top: 0, bottom: -36, ledgeL: true, ledgeR: true }],
   plats: [
     { id: 'left', x0: -70, x1: -42, y: 22 },
@@ -136,13 +134,12 @@ const ROOFTOP = {
   blast: { l: -236, r: 236, t: 196, b: -112 },
   spawns: [{ x: -52, y: 0, face: 1 }, { x: -18, y: 0, face: 1 }, { x: 18, y: 0, face: -1 }, { x: 52, y: 0, face: -1 }],
   respawn: { x: 0, y: 56 },
-  music: 'battle',
-  theme: { kind: 'rooftop', sky: ['#2c1b5a', '#c4477a', '#ffb066'], accent: '#ffcf6a', roof: '#4a4f63', roofTop: '#7a8199', brick: '#8a4b3a', steel: '#9aa7bd', neon: '#59e0ff' },
+  theme: { kind: 'rooftop', sky: ['#105a21', '#105a21', '#105a21'], turf: '#105a21', grass: '#105a21', soil: '#103110', wood: '#eeefef', woodDark: '#103110', accent: '#eeefef', line: '#eeefef', ink: '#103110', dust: '#eeefef' },
 };
 ROOFTOP.cam = camFor(ROOFTOP.blast, 0.46, 1.25);
 
 const MOUNDPIT = {
-  id: 'moundpit', name: "Pitcher's Mound", blurb: 'Stepped infield dirt with a raised mound: walls, steps and sneaky ledges.',
+  id: 'moundpit', name: "Dirt Yards", blurb: 'Stepped Dirt Yards ground with a raised mound: walls, steps and sneaky ledges.',
   solids: [
     { id: 'lgnd', x0: -92, x1: -30, top: 0, bottom: -32, ledgeL: true, ledgeR: false },
     { id: 'mound', x0: -30, x1: 30, top: 10, bottom: -32, ledgeL: false, ledgeR: false },
@@ -155,13 +152,12 @@ const MOUNDPIT = {
   blast: { l: -240, r: 240, t: 192, b: -118 },
   spawns: [{ x: -68, y: 0, face: 1 }, { x: -14, y: 10, face: 1 }, { x: 14, y: 10, face: -1 }, { x: 68, y: 0, face: -1 }],
   respawn: { x: 0, y: 50 },
-  music: 'battle',
-  theme: { kind: 'moundpit', sky: ['#78c4ee', '#bfe6ff', '#f3fbff'], accent: '#ff5a3c', dirt: '#b9794a', dirtDark: '#8a5530', dirtLight: '#d79a66', chalk: '#f5f5f0', grass: '#4fae4b', plank: '#d9d3c2', steel: '#6f7f95' },
+  theme: { kind: 'moundpit', sky: ['#f7ce94', '#f7ce94', '#f7ce94'], turf: '#f7ce94', grass: '#f7ce94', soil: '#001810', wood: '#eedaa8', woodDark: '#001810', accent: '#eedaa8', line: '#eedaa8', ink: '#001810', dust: '#eedaa8' },
 };
 MOUNDPIT.cam = camFor(MOUNDPIT.blast, 0.44, 1.25);
 
 const SKATEPARK = {
-  id: 'skatepark', name: 'Skate Park', blurb: 'Concrete slab with two moving boards: one rides up and down, one slides across.',
+  id: 'skatepark', name: "Metro Civic Playfield", blurb: 'Metro Civic Playfield slab with two moving boards: one rides up and down, one slides across.',
   solids: [{ id: 'main', x0: -76, x1: 76, top: 0, bottom: -30, ledgeL: true, ledgeR: true }],
   plats: [
     { id: 'lift', x0: -58, x1: -30, y: 24, move: { ax: 'y', amp: 11, period: 300, phase: 0 } },
@@ -170,13 +166,12 @@ const SKATEPARK = {
   blast: { l: -230, r: 230, t: 190, b: -112 },
   spawns: [{ x: -52, y: 0, face: 1 }, { x: -18, y: 0, face: 1 }, { x: 18, y: 0, face: -1 }, { x: 52, y: 0, face: -1 }],
   respawn: { x: 0, y: 52 },
-  music: 'battle',
-  theme: { kind: 'skatepark', sky: ['#1a2a5e', '#5a4aa0', '#ff8a5a'], accent: '#ff3d81', concrete: '#9a9aa6', concreteDark: '#6c6c7a', concreteLight: '#c4c4cf', rail: '#e8e8f0', ramp: '#7f8091', graffiti: ['#ff3d81', '#35e0c8', '#ffe14d', '#7a5cff'], wood: '#c78a46' },
+  theme: { kind: 'skatepark', sky: ['#006308', '#006308', '#006308'], turf: '#006308', grass: '#006308', soil: '#000000', wood: '#e7e9e5', woodDark: '#000000', accent: '#e7e9e5', line: '#e7e9e5', ink: '#000000', dust: '#e7e9e5' },
 };
 SKATEPARK.cam = camFor(SKATEPARK.blast, 0.46, 1.25);
 
 const SNOWFORT = {
-  id: 'snowfort', name: 'Snow Fort', blurb: 'Two packed-snow forts with a gap between them and a bridge board overhead.',
+  id: 'snowfort', name: "Dmitri Dome (Snowy)", blurb: 'Two snowy turf blocks with a gap between them and a bridge board overhead.',
   solids: [
     { id: 'blockL', x0: -90, x1: -20, top: 0, bottom: -34, ledgeL: true, ledgeR: true },
     { id: 'blockR', x0: 20, x1: 90, top: 0, bottom: -34, ledgeL: true, ledgeR: true },
@@ -185,13 +180,12 @@ const SNOWFORT = {
   blast: { l: -230, r: 230, t: 190, b: -118 },
   spawns: [{ x: -64, y: 0, face: 1 }, { x: -38, y: 0, face: 1 }, { x: 38, y: 0, face: -1 }, { x: 64, y: 0, face: -1 }],
   respawn: { x: 0, y: 46 },
-  music: 'battle',
-  theme: { kind: 'snowfort', sky: ['#7fa6d8', '#c4dcf2', '#f4f9ff'], accent: '#7fd6ff', snow: '#f4f8ff', snowShade: '#c4d6ee', snowDeep: '#9ab4d6', ice: '#a9e3ff', plank: '#b98a58' },
+  theme: { kind: 'snowfort', sky: ['#adcede', '#adcede', '#adcede'], turf: '#adcede', grass: '#adcede', soil: '#000000', wood: '#f8fbfb', woodDark: '#000000', accent: '#f8fbfb', line: '#f8fbfb', ink: '#000000', dust: '#f8fbfb' },
 };
 SNOWFORT.cam = camFor(SNOWFORT.blast, 0.45, 1.25);
 
 const DOCK = {
-  id: 'dock', name: 'Pond Dock', blurb: 'Long, thin wooden dock over the pond. Low risers, high centre, deep water.',
+  id: 'dock', name: "Sandy Flats", blurb: 'Long, thin strip of Sandy Flats. Low risers, high centre, deep drop.',
   solids: [{ id: 'main', x0: -94, x1: 94, top: 0, bottom: -14, ledgeL: true, ledgeR: true }],
   plats: [
     { id: 'left', x0: -74, x1: -48, y: 20 },
@@ -201,8 +195,7 @@ const DOCK = {
   blast: { l: -250, r: 250, t: 195, b: -150 },
   spawns: [{ x: -60, y: 0, face: 1 }, { x: -20, y: 0, face: 1 }, { x: 20, y: 0, face: -1 }, { x: 60, y: 0, face: -1 }],
   respawn: { x: 0, y: 48 },
-  music: 'battle',
-  theme: { kind: 'dock', sky: ['#ff9a5a', '#ffd89a', '#cdeafc'], accent: '#7fe0ff', water: '#2f7fa8', waterDeep: '#143e5c', wood: '#a8733f', woodDark: '#6a4524', reed: '#5a8a3a', waterY: -22 },
+  theme: { kind: 'dock', sky: ['#efd694', '#efd694', '#efd694'], turf: '#efd694', grass: '#efd694', soil: '#4a3110', wood: '#f7f3b0', woodDark: '#4a3110', accent: '#f7f3b0', line: '#f7f3b0', ink: '#4a3110', dust: '#f7f3b0' },
 };
 DOCK.cam = camFor(DOCK.blast, 0.42, 1.2, { minY: -80 });
 
@@ -221,7 +214,6 @@ export function validateStage(stage) {
   if (typeof stage.id !== 'string' || !stage.id) err('id missing');
   if (typeof stage.name !== 'string' || !stage.name) err('name missing');
   if (typeof stage.blurb !== 'string' || !stage.blurb) err('blurb missing');
-  if (typeof stage.music !== 'string' || !stage.music) err('music missing');
   if (!stage.theme || typeof stage.theme !== 'object') err('theme missing');
   if (!Array.isArray(stage.solids) || !stage.solids.length) { err('no solids'); return E; }
   if (!Array.isArray(stage.plats)) { err('plats is not an array'); return E; }

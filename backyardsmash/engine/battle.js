@@ -17,6 +17,7 @@ import { loadMoveData, buildMoveset, moveDataSync } from './moves.js';
 import { getStage, platRect } from './stagedata.js';
 import { cos as dcos, hypot as dhypot, pow as dpow } from './dmath.js';   // deterministic math: identical results in every JS engine (online lockstep)
 import { loadKid, loadImage, loadJSON, loadColors, colorsFor, getColored, frameFor, frameBox } from './sprites.js';
+import { drawLoading } from './hudart.js';
 
 export const PLAYER_COLORS = ['#ff5a5a', '#5aa0ff', '#ffd84a', '#5adf7a'];
 const PNAME = ['P1', 'P2', 'P3', 'P4'];
@@ -74,8 +75,18 @@ function readInput(raw) {
 }
 const BLANK_IN = readInput(null);
 
-function sfxCall(key, o) { try { if (typeof window === 'undefined') return; const a = window.app && window.app.audio; if (a && a.playSfx) a.playSfx(key, o); } catch (e) { /* ignore */ } }
-function voiceCall(id) { try { if (typeof window === 'undefined') return; const a = window.app && window.app.audio; if (a && a.playVoice) a.playVoice(id); } catch (e) { /* ignore */ } }
+let SILENT = 0;   // >0 while a saved match is being replayed at full speed (resume): no sound
+/** one human input as the 5 numbers readInput() starts from (fallback arrows applied), so a saved input replays to the identical sim input */
+function packIn(raw) {
+  const i = raw || NEUTRAL;
+  let x = +i.x || 0, y = +i.y || 0;
+  if (!x && !y && (i.left || i.right || i.up || i.down)) { x = (i.right ? 1 : 0) - (i.left ? 1 : 0); y = (i.down ? 1 : 0) - (i.up ? 1 : 0); }
+  return [x, y, +i.cx || 0, +i.cy || 0, (i.atk ? 1 : 0) | (i.spc ? 2 : 0) | (i.jump ? 4 : 0) | (i.shield ? 8 : 0) | (i.grab ? 16 : 0) | (i.taunt ? 32 : 0) | (i.start ? 64 : 0)];
+}
+function unpackIn(a) { const b = a[4] | 0; return { x: a[0], y: a[1], cx: a[2], cy: a[3], atk: !!(b & 1), spc: !!(b & 2), jump: !!(b & 4), shield: !!(b & 8), grab: !!(b & 16), taunt: !!(b & 32), start: !!(b & 64) }; }
+const PACK0 = [0, 0, 0, 0, 0];
+function sfxCall(key, o) { try { if (typeof window === 'undefined' || SILENT) return; const a = window.app && window.app.audio; if (a && a.playSfx) a.playSfx(key, o); } catch (e) { /* ignore */ } }
+function voiceCall(id) { try { if (typeof window === 'undefined' || SILENT) return; const a = window.app && window.app.audio; if (a && a.playVoice) a.playVoice(id); } catch (e) { /* ignore */ } }
 
 let aiFn = null, aiPromise = null;
 function ensureAI() {
@@ -277,10 +288,77 @@ export class Battle {
   pause() { this.paused = true; }
   resume() { this.paused = false; }
 
+  // ---------- save / resume (menus/battle.js + resume.js) ----------
+  // The sim is a pure function of (config incl. seed, the HUMAN inputs of every step()). So a match is saved as that input log (run-length coded: only the
+  // steps where a human's input changed) plus battle.hash() of the state it led to; resume builds a fresh Battle with the same config and replays the log
+  // at full speed (silent), then compares the hash. Same idea as pokemonarena/js/battle_resume.js. CPU fighters are never logged (the AI is deterministic).
+  /** start logging human inputs (call once, right after the Battle is created) */
+  startRecording() { this._rec = { n: 0, last: {}, log: [] }; }
+  get recording() { return !!this._rec; }
+  _record(inputs) {
+    const R = this._rec;
+    for (let i = 0; i < this.fighters.length; i++) {
+      const f = this.fighters[i];
+      if (f.controller === 'cpu') continue;
+      let raw = null;
+      if (Array.isArray(inputs)) raw = inputs[i]; else if (inputs) raw = inputs[f.controller] || inputs[f.slot];
+      const p = packIn(raw), l = R.last[i] || PACK0;
+      if (p[0] !== l[0] || p[1] !== l[1] || p[2] !== l[2] || p[3] !== l[3] || p[4] !== l[4]) { R.log.push([R.n, i, p[0], p[1], p[2], p[3], p[4]]); R.last[i] = p; }
+    }
+    R.n++;
+  }
+  /** a player gives up: they are out (no KO counted); the match goes on for the others, or ends if one team is left. Logged, so a resumed match replays it. */
+  forfeit(slot) {
+    const f = this.fighters.find((x) => x.slot === slot);
+    if (!f || f.out || this.finishing || this.state !== 'fight') return false;
+    if (this._rec) this._rec.log.push([this._rec.n, slot]);
+    if (f.held) this._releaseHold(f, false, false);
+    if (f.heldBy) { const h = f.heldBy; this._releaseHold(h, false, false); }
+    this._interrupt(f);
+    f.stocks = 0; f.out = true; f.elimOrder = ++this.elimCount; f.dead = true; f.invincible = false; f.pend = null; f.hitlag = 0; f.stun = 0;
+    f.mvx = f.mvy = f.kx = f.ky = 0; f.vx = f.vy = 0; f.grounded = false; f.surf = null; f.fastFall = false; f.helpless = false; f.ledge = null;
+    this._setHit(f, 'dead');
+    for (const p of this.projectiles) if (p.owner === f) p.dead = true;
+    this.emit('eliminated', { slot: f.slot, forfeit: true });
+    this._checkEnd();
+    if (!this.finishing && !this.fighters.some((x) => !x.out && x.controller !== 'cpu')) this._endMatch('forfeit');   // no human left: the match is over (the CPUs do not play on alone)
+    return true;
+  }
+  /** what a save needs (a plain JSON-able object): the input log, the seed, the hash of the state, and a readable summary of it */
+  snapshot() {
+    const R = this._rec;
+    return { frames: R ? R.n : 0, log: R ? R.log.map((e) => e.slice()) : [], seed: this.seed, hash: this.hash(), t: this.t, countT: this.countT, state: this.state, timeLeft: this.timeLeft,
+      fighters: this.fighters.map((f) => ({ slot: f.slot, kidId: f.kidId, x: Math.round(f.x * 100) / 100, y: Math.round(f.y * 100) / 100, pct: Math.round(f.pct * 10) / 10, stocks: f.stocks, state: f.state, out: !!f.out })) };
+  }
+  /** begin a replay of snapshot().log into THIS (fresh, loaded) battle; returns the cursor for stepReplay */
+  beginReplay(snap) {
+    if (!this._rec) this.startRecording();
+    return { log: snap.log, frames: snap.frames | 0, pos: 0, n: 0, cur: {} };
+  }
+  /** run up to `count` of the saved steps, silently (no sound). Returns true when the whole log has been replayed. */
+  stepReplay(rp, count) {
+    const prevPause = this.onPause; this.onPause = () => { this.resume(); };      // a logged Start press paused the sim and the shell resumed it at once: do the same
+    SILENT++;
+    try {
+      const end = Math.min(rp.frames, rp.n + count);
+      while (rp.n < end) {
+        while (rp.pos < rp.log.length && rp.log[rp.pos][0] <= rp.n) {
+          const e = rp.log[rp.pos++];
+          if (e.length === 2) this.forfeit(e[1]); else rp.cur[e[1]] = [e[2], e[3], e[4], e[5], e[6]];
+        }
+        this.step(this.fighters.map((f, i) => (f.controller === 'cpu' ? null : unpackIn(rp.cur[i] || PACK0))));
+        rp.n++;
+      }
+      if (rp.n >= rp.frames) while (rp.pos < rp.log.length && rp.log[rp.pos][0] <= rp.n) { const e = rp.log[rp.pos++]; if (e.length === 2) this.forfeit(e[1]); }   // a forfeit made after the last step
+    } finally { SILENT--; this.onPause = prevPause; }
+    return rp.n >= rp.frames;
+  }
+
   // ---------- main tick ----------
   stepPolled(polled) { return this.step(this.fighters.map((f) => polled && polled[f.controller])); }
   step(inputs) {
     if (!this.loaded || this.state === 'ended') return;
+    if (this._rec) this._record(inputs);
     const ins = [];
     for (let i = 0; i < this.fighters.length; i++) {
       const f = this.fighters[i];
@@ -330,9 +408,7 @@ export class Battle {
       this._renderLoading = import('./render.js').then((m) => { this._render = m; }).catch((e) => { this._renderErr = e; console.error('[battle] render.js failed to load', e); });
     }
     if (!this._render || !this.loaded) {
-      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#10141c'; ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = '#fff'; ctx.font = 'bold 28px Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(this._renderErr ? 'render.js failed to load (see console)' : 'Loading...', w / 2, h / 2); ctx.restore();
+      drawLoading(ctx, w, h);   // ISO football-pattern background + the ISO spinning football (engine/hudart.js); no invented text, a render.js load failure is logged to the console
       return;
     }
     this._render.drawBattle(this, ctx, w, h);
@@ -670,7 +746,7 @@ export class Battle {
     if (inStun && sp > K.bounceSpeed) {
       if (f.techBuf > 0 && f.techLock <= 0) { this._startTech(f, 'wall', sgn(pvx)); return; }
       f.kx = -f.kx * K.bounceMul; f.mvx = -f.mvx * K.bounceMul;
-      this.emit('bounce', { x: f.x, y: f.y + f.height * 0.5, wall: true }); sfxCall('hitLight', { vol: 0.6 });
+      this.emit('bounce', { x: f.x, y: f.y + f.height * 0.5, wall: true }); sfxCall('bounce', { vol: 0.6 });
       return;
     }
     f.mvx = 0; f.kx = 0;
@@ -681,7 +757,7 @@ export class Battle {
     if (inStun && sp > K.bounceSpeed) {
       if (f.techBuf > 0 && f.techLock <= 0) { this._startTech(f, 'ceil', 0); return; }
       f.ky = -f.ky * K.bounceMul; f.mvy = -f.mvy * K.bounceMul;
-      this.emit('bounce', { x: f.x, y: f.y + f.height, ceil: true }); sfxCall('hitLight', { vol: 0.6 });
+      this.emit('bounce', { x: f.x, y: f.y + f.height, ceil: true }); sfxCall('bounce', { vol: 0.6 });
       return;
     }
     if (f.mvy > 0) f.mvy = 0;
@@ -1238,7 +1314,7 @@ export class Battle {
     const sp = dhypot(vec.vx, vec.vy) || 1;
     const heavy = kb >= 70;
     this.emit('hit', { x: o.cx, y: o.cy, att: att.slot, vic: vic.slot, attIdx: att.idx, vicIdx: vic.idx, dmg, kb, angle: ang, dirX: vec.vx / sp, dirY: vec.vy / sp, heavy, slot: m.slot, projectile: !!o.proj, cc });
-    sfxCall(heavy ? 'hitHeavy' : 'hitLight');
+    sfxCall(heavy ? 'hitHeavy' : 'hitLight', heavy ? undefined : { vol: 0.6 });
     return true;
   }
   // clear anything the victim was doing (hit out of moves, grabs, ledge...)

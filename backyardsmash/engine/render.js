@@ -6,7 +6,7 @@
 // ============================================================ LOGICAL ANIM -> REAL KID SPRITE ANIM (E / W only) =====================
 // The kid sprites are the ISO's 3/4 field-view kids; every kid has these anims (frame counts E: idle 1, walk 4, run 6, run_reach 6,
 // jump 6, fall 1, shield 5, attack1 5, attack2 5-6, throw 7, kick 11, kick_swing 9, hurt 2, knockdown 6-7, getup 5, getup_dive 5,
-// celebrate 20, taunt 20). Chosen by LOOKING at recoloured E sheets of kid01 (engine/render-demo.html?sheet=kid01):
+// celebrate 20, taunt 20). Chosen by LOOKING at recoloured E sheets of kid01 (dev-pages/render-demo.html?sheet=kid01, outside the deployed tree, served by serve-local.mjs at /dev-pages/):
 //   idle 1f stand.  walk 4f.  run 6f (arms out, leaning).  run_reach 6f = run with arms reaching forward (used for dash).
 //   jump 6f: f0 crouch-ish, f1-2 rising, f3 BIG stretch with arms straight UP, f4-5 apex/tuck.   fall 1f = jump f4 pose.
 //   shield 5f hunched.  attack1 5f quick stiff-arm jab (f1-3 arm out).  attack2 5f/6f DIVE/tackle (f1-3 horizontal in the air).
@@ -49,6 +49,8 @@
 
 import { frameFor, frameForProgress, frameBox, getSilhouette, loadImage, animInfo } from './sprites.js';
 import { FX } from './fx.js';
+import { drawStar, drawRing, drawRingDash, drawSwoosh, drawShadow, drawBall, drawHelmet } from './isofx.js';   // ISO effect sprites (star / ring / swoosh / shadow / ball / helmet); nothing in-world is drawn by code
+import { FONT, ensureFonts, fontsReady, ensureArt, drawPlate, plateMetrics, drawRing as drawHudRing, drawArrow, drawLoading } from './hudart.js';   // ISO fonts + ISO HUD art only
 
 export const PLAYER_COLORS = ['#ff5a5a', '#5aa0ff', '#ffd84a', '#5adf7a'];
 const PNAME = ['P1', 'P2', 'P3', 'P4'];
@@ -386,7 +388,7 @@ function fighterPick(battle, ev, key) {
   if (i != null && battle.fighters[i]) return battle.fighters[i];
   return fighterBySlot(battle, v);
 }
-function dustColor(stage) { return (stage && stage.theme && stage.theme.dust) || (stage && stage.theme && stage.theme.kind === 'snowfort' ? '#f4f8ff' : '#dcd5bf'); }
+function dustColor(stage) { return (stage && stage.theme && stage.theme.dust) || (stage && stage.theme && stage.theme.kind === 'snowfort' ? '#f8fbfb' : '#f4f2f0'); }
 function gate(R, key, t, gap) { const last = R.dustGate[key]; if (last != null && t - last < gap) return false; R.dustGate[key] = t; return true; }
 
 function handleEvents(R, battle) {
@@ -562,38 +564,6 @@ function runTick(R, battle) {
 }
 
 // ================================================================ DRAW: stage
-function fallbackBack(ctx, stage, cam, t, w, h) {
-  const sky = (stage && stage.theme && stage.theme.sky) || ['#4aa8f0', '#a9dcff', '#e9f7ff'];
-  const g = ctx.createLinearGradient(0, 0, 0, h);
-  g.addColorStop(0, sky[0]); g.addColorStop(0.6, sky[1] || sky[0]); g.addColorStop(1, sky[2] || sky[1] || sky[0]);
-  ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-  // soft parallax hills + clouds so motion reads even without the real stage art
-  ctx.fillStyle = 'rgba(255,255,255,0.35)';
-  for (let i = 0; i < 6; i++) {
-    const wx = ((i * 97 + (t * 0.05) % 600) % 600) - 100, x = cam.sx(wx * 0.6 - 120) * 0.5 + w * 0.25, y = h * (0.15 + 0.06 * (i % 3));
-    ctx.beginPath(); ctx.ellipse(x + i * 140, y, 70, 18, 0, 0, TAU); ctx.fill();
-  }
-}
-function fallbackFront(ctx, stage, cam, t) {
-  const k = cam.pxPerU, th = (stage && stage.theme) || {};
-  const solids = stage.solids || [], plats = stage.plats || [];
-  for (const s of solids) {
-    const x = cam.sx(s.x0), y = cam.sy(s.top), wd = (s.x1 - s.x0) * k, hd = Math.max(8, (s.top - s.bottom) * k);
-    ctx.fillStyle = th.soil || '#7a4b26'; ctx.fillRect(x, y, wd, hd);
-    ctx.fillStyle = th.grass || '#59b83a'; ctx.fillRect(x, y, wd, Math.max(4, 3 * k));
-    ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.fillRect(x, y, wd, Math.max(1, 0.5 * k));
-    if (s.ledgeL) { ctx.fillStyle = th.accent || '#ffd23c'; ctx.beginPath(); ctx.arc(x, y, Math.max(3, 1.1 * k), 0, TAU); ctx.fill(); }
-    if (s.ledgeR) { ctx.fillStyle = th.accent || '#ffd23c'; ctx.beginPath(); ctx.arc(x + wd, y, Math.max(3, 1.1 * k), 0, TAU); ctx.fill(); }
-  }
-  for (const p of plats) {
-    const r = platRectLocal(p, t);
-    const x = cam.sx(r.x0), y = cam.sy(r.y), wd = (r.x1 - r.x0) * k;
-    ctx.fillStyle = th.wood || '#c88a4a'; ctx.fillRect(x, y, wd, Math.max(4, 1.8 * k));
-    ctx.fillStyle = th.woodDark || '#7a4a22'; ctx.fillRect(x, y + Math.max(4, 1.8 * k) - 2, wd, 2);
-    ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.fillRect(x, y, wd, 1);
-  }
-}
-
 // ---- silhouettes (white flash, port colour afterimages, dodge/ledge/charge tints) are built from the full atlas on first use (~15 ms each);
 // build them one per frame during the countdown so the first hit / dodge / charge never hitches.
 const WARM_COLORS = ['#ffffff', null, '#66ccff', '#aee4ff', '#ffe14d', '#ff5a3a'];
@@ -622,11 +592,7 @@ function shieldRadiusU(f) {
   return (f.height || 9.2) * (0.3 + 0.45 * hp) + 0.5;
 }
 function placeholder(ctx, x, y, hpx, color, flip) {
-  ctx.save(); ctx.translate(x, y); if (flip) ctx.scale(-1, 1);
-  ctx.fillStyle = color; ctx.strokeStyle = '#000'; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.ellipse(0, -hpx * 0.4, hpx * 0.22, hpx * 0.4, 0, 0, TAU); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(hpx * 0.08, -hpx * 0.62, hpx * 0.07, 0, TAU); ctx.fill();
-  ctx.restore();
+  drawHelmet(ctx, x, y, hpx * 0.7, flip);   // stand-in body = the ISO football helmet icon (only while a kid sprite is missing)
 }
 function shadowFor(ctx, R, battle, view, f) {
   if (f.dead || f.out || f.state === 'ledge' || f.state === 'ledgeclimb') return;
@@ -639,78 +605,51 @@ function shadowFor(ctx, R, battle, view, f) {
   const ppu = view.pxPerU, hw = (f.halfW || 3.3) * 1.35 * k;
   // keep the blob on the surface even near the edge: clamp its x range to the surface
   const cx = clamp(f.x, surf.x0 + hw * 0.4, surf.x1 - hw * 0.4);
-  ctx.save();
-  ctx.globalAlpha = 0.34 * k;
-  ctx.fillStyle = '#000';
-  ctx.beginPath(); ctx.ellipse(view.sx(cx), view.sy(surf.y) + 1, Math.max(2, hw * ppu), Math.max(1, 0.55 * ppu * k + 0.5), 0, 0, TAU); ctx.fill();
-  ctx.restore();
+  drawShadow(ctx, view.sx(cx), view.sy(surf.y) + 1, Math.max(4, hw * ppu * 2), Math.max(2, 1.1 * ppu * k + 1), 0.34 * k);   // ISO fx68 shadow oval
 }
 function drawRespawnPlatform(ctx, view, f, tNow) {
+  // no ISO platform art exists: the plate is the ISO shadow oval + the ISO yellow dashed ring, with ISO dotted rings in the player colour
   const ppu = view.pxPerU, col = colorOf(f), x = view.sx(f.x), y = view.sy(f.y - 0.5), pulse = 0.5 + 0.5 * Math.sin(tNow * 0.15);
   const rx = 8.5 * ppu, ry = 1.9 * ppu;
-  ctx.save();
-  // halo glow
-  const g = ctx.createRadialGradient(x, y - 4 * ppu, 1, x, y - 4 * ppu, 12 * ppu);
-  g.addColorStop(0, rgba(col, 0.38 + 0.12 * pulse)); g.addColorStop(1, rgba(col, 0));
-  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y - 4 * ppu, 12 * ppu, 0, TAU); ctx.fill();
-  // plate
-  ctx.fillStyle = '#d7dde6'; ctx.beginPath(); ctx.ellipse(x, y + 0.5 * ppu, rx, ry, 0, 0, TAU); ctx.fill();
-  ctx.fillStyle = '#8c97a8'; ctx.beginPath(); ctx.ellipse(x, y + 1.2 * ppu, rx * 0.96, ry * 0.9, 0, 0, Math.PI); ctx.fill();
-  ctx.strokeStyle = col; ctx.lineWidth = Math.max(2, 0.45 * ppu); ctx.beginPath(); ctx.ellipse(x, y + 0.4 * ppu, rx * 0.86, ry * 0.7, 0, 0, TAU); ctx.stroke();
-  ctx.strokeStyle = rgba('#ffffff', 0.5 + 0.4 * pulse); ctx.lineWidth = Math.max(1, 0.2 * ppu); ctx.beginPath(); ctx.ellipse(x, y + 0.2 * ppu, rx * 0.7, ry * 0.5, 0, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke();
-  // halo ring around the fighter
-  ctx.strokeStyle = rgba(col, 0.55 + 0.3 * pulse); ctx.lineWidth = Math.max(2, 0.4 * ppu);
-  ctx.beginPath(); ctx.ellipse(x, y - 5 * ppu, 6.2 * ppu, 8 * ppu, 0, 0, TAU); ctx.stroke();
-  ctx.restore();
+  drawShadow(ctx, x, y + 0.7 * ppu, rx * 2.1, ry * 2.4, 0.5);
+  drawRingDash(ctx, x, y + 0.4 * ppu, rx * 2, ry * 2.4, 0.95);
+  drawRing(ctx, x, y + 0.3 * ppu, rx * 1.55, ry * 1.8, col, 0.55 + 0.4 * pulse);
+  drawRing(ctx, x, y - 5 * ppu, 12.4 * ppu, 16 * ppu, col, 0.55 + 0.3 * pulse);   // halo around the fighter
 }
 function drawLedgeHighlight(ctx, view, f, tNow) {
   const l = f.ledge; if (!l || l.x == null) return;
   const ppu = view.pxPerU, x = view.sx(l.x), y = view.sy(l.y), col = colorOf(f), pulse = 0.5 + 0.5 * Math.sin(tNow * 0.2);
-  ctx.save();
-  const g = ctx.createRadialGradient(x, y, 1, x, y, 5.5 * ppu);
-  g.addColorStop(0, rgba('#ffffff', 0.75)); g.addColorStop(0.4, rgba(col, 0.5)); g.addColorStop(1, rgba(col, 0));
-  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 5.5 * ppu, 0, TAU); ctx.fill();
-  ctx.strokeStyle = rgba('#fff', 0.7 + 0.3 * pulse); ctx.lineWidth = Math.max(2, 0.35 * ppu);
-  ctx.beginPath(); ctx.arc(x, y, (1.4 + 0.5 * pulse) * ppu, 0, TAU); ctx.stroke();
-  ctx.restore();
+  const d = (2.8 + 1.0 * pulse) * 2 * ppu;
+  drawRing(ctx, x, y, d, d, col, 0.7 + 0.3 * pulse);
+  drawStar(ctx, x, y, 2.4 * ppu, '#ffffff', tNow * 0.06, 0.6 + 0.4 * pulse);   // ISO star glint on the ledge
 }
 function drawShield(ctx, view, f, pf, tNow) {
+  // the bubble is the ISO dotted ring (outer + inner) in the player colour (red when low); the old radial-gradient fill was removed (no ISO equivalent)
   const ppu = view.pxPerU, col = colorOf(f), hp = clamp(f.shield != null ? f.shield : 1, 0, 1);
   const r = shieldRadiusU(f) * ppu, cx = view.sx(f.x), cy = view.sy(f.y + (f.height || 9.2) * 0.52);
   const low = hp < 0.28, blink = low && tNow % 6 < 3;
   const stun = f.state === 'shieldstun' || (f.anim && f.anim.name === 'shieldstun');
-  ctx.save();
-  const base = blink ? '#ff4a4a' : col;
-  ctx.globalAlpha = (0.3 + 0.22 * hp) * (stun ? (tNow % 4 < 2 ? 1.25 : 0.8) : 1) + (pf.shieldFlash > 0 ? 0.3 : 0);
-  const g = ctx.createRadialGradient(cx - r * 0.25, cy - r * 0.3, r * 0.1, cx, cy, r);
-  g.addColorStop(0, '#ffffff'); g.addColorStop(0.55, base); g.addColorStop(1, base);
-  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.fill();
-  ctx.globalAlpha = 0.9; ctx.strokeStyle = pf.shieldFlash > 0 ? '#fff' : lighten(base, 0.55); ctx.lineWidth = Math.max(2, 0.28 * ppu);
-  ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.stroke();
-  ctx.globalAlpha = 0.55; ctx.strokeStyle = '#fff'; ctx.lineWidth = Math.max(1, 0.2 * ppu);
-  ctx.beginPath(); ctx.arc(cx, cy, r * 0.78, Math.PI * 1.05, Math.PI * 1.45); ctx.stroke();
-  ctx.restore();
+  const base = blink ? '#ff4a4a' : col, flash = pf.shieldFlash > 0;
+  const a = clamp(0.55 + 0.35 * hp + (stun ? (tNow % 4 < 2 ? 0.1 : -0.1) : 0) + (flash ? 0.3 : 0), 0.3, 1);
+  drawRing(ctx, cx, cy, r * 2, r * 2, flash ? '#ffffff' : base, a);
+  drawRing(ctx, cx, cy, r * 1.56, r * 1.56, lighten(base, 0.55), a * 0.55);
 }
 function drawStars(ctx, view, f, tNow) {
+  // dizzy stars: three ISO yellow stars orbiting the head
   const ppu = view.pxPerU, cx = view.sx(f.x), cy = view.sy(f.y + (f.height || 9.2) + 1.2);
-  ctx.save(); ctx.fillStyle = '#ffe14d'; ctx.strokeStyle = '#a07800'; ctx.lineWidth = 1;
   for (let i = 0; i < 3; i++) {
-    const a = tNow * 0.14 + (i * TAU) / 3, x = cx + Math.cos(a) * 3.6 * ppu, y = cy + Math.sin(a) * 1.1 * ppu, r = 0.9 * ppu;
-    ctx.beginPath();
-    for (let k = 0; k < 10; k++) { const rr = k % 2 ? r * 0.45 : r, aa = -Math.PI / 2 + (k * Math.PI) / 5; ctx.lineTo(x + Math.cos(aa) * rr, y + Math.sin(aa) * rr); }
-    ctx.closePath(); ctx.fill(); ctx.stroke();
+    const a = tNow * 0.14 + (i * TAU) / 3, x = cx + Math.cos(a) * 3.6 * ppu, y = cy + Math.sin(a) * 1.1 * ppu;
+    drawStar(ctx, x, y, 2.3 * ppu, '#ffffff', 0, 1, true);
   }
-  ctx.restore();
 }
 function drawBurstRing(ctx, view, f, tNow) {
   const m = f.move; if (!m) return;
   const ppu = view.pxPerU, T = f.moveT || 0, k = clamp((T - (m.startup || 0)) / Math.max(1, (m.hitEnd || 10) - (m.startup || 0) + 4), 0, 1);
   const r0 = ((m.boxes && m.boxes[0] && m.boxes[0].r) || 8) * (f.height || 9.2) / 9.2;
-  ctx.save(); ctx.strokeStyle = rgba('#ffffff', 0.9 * (1 - k)); ctx.lineWidth = Math.max(2, 0.8 * ppu * (1 - k * 0.6));
-  ctx.beginPath(); ctx.arc(view.sx(f.x), view.sy(f.y + (f.height || 9.2) * 0.5), r0 * ppu * (0.5 + 0.7 * k), 0, TAU); ctx.stroke();
-  ctx.strokeStyle = rgba(colorOf(f), 0.7 * (1 - k)); ctx.lineWidth = Math.max(2, 1.6 * ppu * (1 - k));
-  ctx.beginPath(); ctx.arc(view.sx(f.x), view.sy(f.y + (f.height || 9.2) * 0.5), r0 * ppu * (0.4 + 0.5 * k), 0, TAU); ctx.stroke();
-  ctx.restore();
+  const x = view.sx(f.x), y = view.sy(f.y + (f.height || 9.2) * 0.5);
+  const d1 = 2 * r0 * ppu * (0.5 + 0.7 * k), d2 = 2 * r0 * ppu * (0.4 + 0.5 * k);
+  drawRing(ctx, x, y, d1, d1, '#ffffff', 0.9 * (1 - k));            // ISO dotted rings
+  drawRing(ctx, x, y, d2, d2, colorOf(f), 0.7 * (1 - k));
 }
 
 function drawFighterBody(ctx, R, battle, view, f, pf, tNow) {
@@ -769,33 +708,20 @@ function drawSlash(ctx, R, view, f, pf, tNow) {
   const age = clamp(((f.moveT || 0) - m.startup) / Math.max(1, m.hitEnd - m.startup + 1), 0, 1);
   const fade = 1 - age * 0.55;
   const h = f.height || 9.2, c0x = view.sx(f.x), c0y = view.sy(f.y + h * 0.5);
-  ctx.save();
-  ctx.lineCap = 'round';
   for (let i = 0; i < cur.length; i++) {
     const b = cur[i], bx = view.sx(b.x), by = view.sy(b.y), r = b.r * ppu;
     const dx = bx - c0x, dy = by - c0y, d = Math.hypot(dx, dy);
-    // faint hit-area disc
-    const g = ctx.createRadialGradient(bx, by, r * 0.1, bx, by, r);
-    g.addColorStop(0, rgba('#ffffff', 0.22 * fade)); g.addColorStop(1, rgba(col, 0));
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(bx, by, r, 0, TAU); ctx.fill();
-    // swoosh: arc around the body, brightest at the leading edge (the box), tail fading into the player colour
+    // swoosh: three ISO whoosh crescents along the arc around the body (leading edge at the box, tail fading), tangent to the arc.
+    // (the hit-area disc gradient and the stroked arcs were removed: no ISO equivalent)
     const arcR = Math.max(d, r * 0.9) + r * 0.22;
     const head = d > r * 0.45 ? Math.atan2(dy, dx) : (face > 0 ? -0.35 : Math.PI + 0.35);
     const sw = (0.7 + 1.25 * (0.3 + 0.7 * age)) * (m.kind === 'aerial' && d < r * 0.45 ? 1.6 : 1);
-    const N = 8;
-    for (let k = 0; k < N; k++) {
-      const t0 = k / N, t1 = (k + 1) / N;
-      const a0 = head - face * sw * (1 - t0), a1 = head - face * sw * (1 - t1);
-      const q = Math.pow(t1, 1.15);
-      ctx.strokeStyle = b.sweet ? rgba('#ffe14d', 0.9 * q * fade) : k > N - 3 ? rgba('#ffffff', 0.95 * q * fade) : rgba(mix(col, '#ffffff', 0.35 + 0.5 * q), 0.8 * q * fade);
-      ctx.lineWidth = Math.max(2.5, r * (0.12 + 0.5 * q));
-      ctx.beginPath(); ctx.arc(c0x, c0y, arcR, a0, a1, face < 0); ctx.stroke();
+    for (let k = 2; k >= 0; k--) {
+      const a = head - face * sw * 0.5 * k, q = 1 - k * 0.3;
+      drawSwoosh(ctx, c0x + Math.cos(a) * arcR, c0y + Math.sin(a) * arcR, Math.max(10, r * 1.7), a + face * Math.PI / 2, k === 0 ? (b.sweet ? '#ffe14d' : null) : (b.sweet ? '#ffe14d' : col), fade * q, 1.7, face < 0);
     }
-    // bright tip
-    ctx.fillStyle = rgba('#ffffff', 0.85 * fade);
-    ctx.beginPath(); ctx.arc(c0x + Math.cos(head) * arcR, c0y + Math.sin(head) * arcR, Math.max(2, r * 0.18), 0, TAU); ctx.fill();
+    drawStar(ctx, c0x + Math.cos(head) * arcR, c0y + Math.sin(head) * arcR, Math.max(5, r * 0.5), b.sweet ? '#ffe14d' : '#ffffff', 0, 0.85 * fade);   // ISO star at the tip
   }
-  ctx.restore();
 }
 
 function drawFighters(ctx, R, battle, view, tNow) {
@@ -823,34 +749,21 @@ function drawFighters(ctx, R, battle, view, tNow) {
 }
 
 function drawProjectiles(ctx, R, battle, view, tNow) {
+  // projectiles are the ISO football in flight (kid-stuff costume69 side-view ball frames) with ISO shadow and a player-colour silhouette trail
   const ps = battle.projectiles || [];
   const ppu = view.pxPerU;
   for (let i = 0; i < ps.length; i++) {
     const p = ps[i];
     if (!p || !isFinite(p.x) || !isFinite(p.y)) continue;
-    const r = (p.r || 2.2), len = Math.max(2.6, r * 2.5) * ppu, wid = len * 0.52;
+    const r = (p.r || 2.2), len = Math.max(2.6, r * 2.5) * ppu;
     const vx = p.vx || 0, vy = p.vy || 0, ang = Math.atan2(-vy, vx || (p.face || 1) * 0.001);
     const owner = fighterBySlot(battle, p.owner != null ? p.owner : p.slot) || fighterOf(battle, p.ownerIdx), oc = owner ? colorOf(owner) : '#ffb04a';
-    const x = view.sx(p.x), y = view.sy(p.y);
-    ctx.save();
-    // blob shadow below
+    const x = view.sx(p.x), y = view.sy(p.y), step = ((tNow / 3) | 0) + i;
     const sf = surfaceBelow(battle.stage, battle.t || 0, p.x, p.y);
-    if (sf) { ctx.globalAlpha = 0.25; ctx.fillStyle = '#000'; ctx.beginPath(); ctx.ellipse(x, view.sy(sf.y) + 1, len * 0.4, Math.max(1, 0.4 * ppu), 0, 0, TAU); ctx.fill(); ctx.globalAlpha = 1; }
-    // motion trail
-    for (let k = 3; k >= 1; k--) {
-      ctx.globalAlpha = 0.12 * (4 - k);
-      ctx.fillStyle = oc; ctx.beginPath(); ctx.ellipse(x - vx * k * 2.2 * ppu, y + vy * k * 2.2 * ppu, len * 0.46, wid * 0.46, ang, 0, TAU); ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-    ctx.translate(x, y); ctx.rotate(-ang);
-    const spin = Math.sin(tNow * 0.5 + i) * 0.18;
-    ctx.fillStyle = '#8a4b1f'; ctx.strokeStyle = '#2a1408'; ctx.lineWidth = Math.max(1.5, 0.25 * ppu);
-    ctx.beginPath(); ctx.ellipse(0, 0, len * 0.5, wid * (0.5 + spin), 0, 0, TAU); ctx.fill(); ctx.stroke();
-    ctx.strokeStyle = '#e8d8c0'; ctx.lineWidth = Math.max(1, 0.16 * ppu);
-    ctx.beginPath(); ctx.moveTo(-len * 0.17, 0); ctx.lineTo(len * 0.17, 0); ctx.stroke();
-    for (let k = -1; k <= 1; k++) { ctx.beginPath(); ctx.moveTo(k * len * 0.09, -wid * 0.12); ctx.lineTo(k * len * 0.09, wid * 0.12); ctx.stroke(); }
-    ctx.strokeStyle = rgba(oc, 0.9); ctx.lineWidth = Math.max(1.5, 0.22 * ppu); ctx.beginPath(); ctx.ellipse(0, 0, len * 0.56, wid * 0.62, 0, 0, TAU); ctx.stroke();
-    ctx.restore();
+    if (sf) drawShadow(ctx, x, view.sy(sf.y) + 1, len * 0.8, Math.max(2, 0.8 * ppu), 0.25);
+    for (let k = 3; k >= 1; k--) drawBall(ctx, step + k, x - vx * k * 2.2 * ppu, y + vy * k * 2.2 * ppu, len * 0.92, ang, 0.12 * (4 - k), oc);
+    drawBall(ctx, step, x, y, len * 1.16, ang, 0.85, oc);   // player-colour outline (silhouette behind)
+    drawBall(ctx, step, x, y, len, ang, 1);
   }
 }
 
@@ -861,57 +774,25 @@ function drawTags(ctx, view, R, battle) {
     const x = view.sx(f.x), y = view.sy(f.y + (f.height || 9.2)) - 10 * sc - (f.state === 'rebirth' ? 6 * sc : 0);
     if (x < -30 || x > view.w + 30 || y < -30 || y > view.h + 30) continue;
     const col = colorOf(f), label = f.controller === 'cpu' ? 'CPU' : PNAME[(f.slot || 0) % 4];
-    ctx.save();
-    ctx.font = `bold ${Math.round(12 * sc)}px Arial, sans-serif`;
-    const tw = ctx.measureText(label).width + 10 * sc, th = 15 * sc;
-    ctx.fillStyle = col; ctx.strokeStyle = '#000'; ctx.lineWidth = Math.max(1.5, 1.5 * sc);
-    ctx.beginPath(); ctx.moveTo(x - 5 * sc, y + 1); ctx.lineTo(x + 5 * sc, y + 1); ctx.lineTo(x, y + 8 * sc); ctx.closePath(); ctx.stroke(); ctx.fill();
-    ctx.beginPath(); ctx.rect(x - tw / 2, y - th + 2, tw, th); ctx.stroke(); ctx.fill();
-    ctx.fillStyle = '#000'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(label, x, y - th / 2 + 2.5);
-    ctx.restore();
+    // ISO name tag: the label in the ISO bysui font (player colour, black outline) over the ISO up-arrow cursor turned to point down at the fighter (player colour)
+    drawArrow(ctx, x, y + 4 * sc, Math.PI / 2, 14 * sc, col, false);
+    isoText(ctx, label, x, y - 12 * sc, 21 * sc, '#ffffff', { stroke: 0.14, shadow: false });
   }
-}
-
-// ================================================================ DRAW: debug
-function drawDebug(ctx, battle, view, tNow) {
-  const ppu = view.pxPerU, st = battle.stage || {};
-  ctx.save(); ctx.lineWidth = 1.5; ctx.font = '11px monospace';
-  // surfaces + ledges
-  ctx.strokeStyle = 'rgba(0,255,255,0.9)';
-  for (const s of st.solids || []) {
-    ctx.strokeRect(view.sx(s.x0), view.sy(s.top), (s.x1 - s.x0) * ppu, (s.top - s.bottom) * ppu);
-    ctx.fillStyle = '#ff0';
-    if (s.ledgeL) { ctx.beginPath(); ctx.arc(view.sx(s.x0), view.sy(s.top), 4, 0, TAU); ctx.fill(); ctx.strokeRect(view.sx(s.x0 - 14), view.sy(s.top + 10), 14 * ppu, 14 * ppu); }
-    if (s.ledgeR) { ctx.beginPath(); ctx.arc(view.sx(s.x1), view.sy(s.top), 4, 0, TAU); ctx.fill(); ctx.strokeRect(view.sx(s.x1), view.sy(s.top + 10), 14 * ppu, 14 * ppu); }
-  }
-  for (const p of st.plats || []) { const r = platRectLocal(p, battle.t || 0); ctx.beginPath(); ctx.moveTo(view.sx(r.x0), view.sy(r.y)); ctx.lineTo(view.sx(r.x1), view.sy(r.y)); ctx.stroke(); }
-  if (st.blast) { ctx.strokeStyle = 'rgba(255,80,80,0.8)'; ctx.setLineDash([8, 6]); ctx.strokeRect(view.sx(st.blast.l), view.sy(st.blast.t), (st.blast.r - st.blast.l) * ppu, (st.blast.t - st.blast.b) * ppu); ctx.setLineDash([]); }
-  for (const f of battle.fighters || []) {
-    if (!f || f.dead) continue;
-    const hh = (f.crouch ? 0.62 : 1) * (f.height || 9.2), hw = f.halfW || 3.3;
-    ctx.strokeStyle = '#3f3'; ctx.strokeRect(view.sx(f.x - hw), view.sy(f.y + hh), hw * 2 * ppu, hh * ppu);
-    const sb = slashBoxes(f);
-    if (sb) { ctx.strokeStyle = '#f33'; for (const b of sb) { ctx.beginPath(); ctx.arc(view.sx(b.x), view.sy(b.y), b.r * ppu, 0, TAU); ctx.stroke(); } }
-    ctx.fillStyle = '#fff'; ctx.fillText(`${f.state} ${(f.anim && f.anim.name) || ''} v${(f.vx || 0).toFixed(2)},${(f.vy || 0).toFixed(2)}`, view.sx(f.x) - 40, view.sy(f.y) + 14);
-  }
-  ctx.restore();
 }
 
 // ================================================================ HUD
-function bigText(ctx, str, x, y, size, fill, opts = {}) {
+// all canvas text uses the ISO's own fonts (assets/ui/fonts, loaded by hudart.ensureFonts); nothing is drawn until they are loaded, so no system font ever shows.
+// family: FONT.big (38 px line, the big headline charset) / FONT.mid / FONT.ui / FONT.body
+function isoText(ctx, str, x, y, size, fill, opts = {}) {
+  if (!fontsReady()) return;
   ctx.save();
   ctx.textAlign = opts.align || 'center'; ctx.textBaseline = opts.base || 'middle'; ctx.lineJoin = 'round';
-  ctx.font = `900 ${Math.round(size)}px "Arial Black", Impact, sans-serif`;
-  if (opts.shadow !== false) { ctx.fillStyle = 'rgba(0,0,0,0.4)'; ctx.fillText(str, x + size * 0.04, y + size * 0.06); }
-  ctx.lineWidth = Math.max(3, size * (opts.stroke || 0.16)); ctx.strokeStyle = opts.outline || '#14101f'; ctx.strokeText(str, x, y);
-  if (opts.grad) { const g = ctx.createLinearGradient(0, y - size * 0.5, 0, y + size * 0.5); g.addColorStop(0, '#ffffff'); g.addColorStop(1, fill); ctx.fillStyle = g; } else ctx.fillStyle = fill;
-  ctx.fillText(str, x, y);
+  ctx.font = `${Math.round(size)}px ${opts.font || FONT.ui}`;
+  ctx.fillStyle = fill; ctx.fillText(str, x, y);
   ctx.restore();
 }
-function rrect(ctx, x, y, w, h, r) {
-  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.arcTo(x + w, y, x + w, y + r, r); ctx.lineTo(x + w, y + h - r); ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
-  ctx.lineTo(x + r, y + h); ctx.arcTo(x, y + h, x, y + h - r, r); ctx.lineTo(x, y + r); ctx.arcTo(x, y, x + r, y, r); ctx.closePath();
-}
+function bigText(ctx, str, x, y, size, fill, opts = {}) { isoText(ctx, str, x, y, size, fill, Object.assign({ font: FONT.big }, opts)); }
+function textW(ctx, str, size, font) { ctx.save(); ctx.font = `${Math.round(size)}px ${font || FONT.big}`; const w = ctx.measureText(str).width; ctx.restore(); return w; }
 const PCT_STOPS = [[0, [255, 255, 255]], [35, [255, 244, 150]], [70, [255, 200, 60]], [110, [255, 120, 40]], [150, [240, 50, 36]], [200, [190, 20, 24]], [300, [120, 8, 24]]];
 function pctColor(p) {
   if (p <= 0) return 'rgb(255,255,255)';
@@ -939,7 +820,7 @@ function drawPortrait(ctx, R, f, cx, cy, r, dim, kind) {
   const im = portraitOf(R, f, kind);
   ctx.save();
   ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.clip();
-  ctx.fillStyle = '#2a2f3d'; ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+  if (dim && 'filter' in ctx) ctx.filter = 'brightness(' + (1 - dim) + ')';   // KO / out: plain brightness filter, no painted dim
   if (im && im.naturalWidth && kind === 'icon') {
     ctx.imageSmoothingEnabled = true;
     ctx.drawImage(im, 0, 0, im.naturalWidth, im.naturalHeight, cx - r, cy - r, r * 2, r * 2);
@@ -953,7 +834,6 @@ function drawPortrait(ctx, R, f, cx, cy, r, dim, kind) {
       if (fr) { ctx.imageSmoothingEnabled = false; const sc = (r * 2.1) / Math.max(fr.w, fr.h * 0.8); ctx.drawImage(f.canvas, fr.x, fr.y, fr.w, fr.h * 0.6, cx - fr.w * sc / 2, cy - r * 0.95, fr.w * sc, fr.h * 0.6 * sc); }
     } catch (e) { /* ignore */ }
   }
-  if (dim) { ctx.fillStyle = 'rgba(10,12,20,' + dim + ')'; ctx.fillRect(cx - r, cy - r, r * 2, r * 2); }
   ctx.restore();
 }
 function drawHUD(ctx, R, battle, w, h) {
@@ -969,40 +849,28 @@ function drawHUD(ctx, R, battle, w, h) {
     ctx.save();
     ctx.translate(shx, 0);
     ctx.globalAlpha = out ? 0.5 : 1;
-    // plate
-    const g = ctx.createLinearGradient(0, y0, 0, y0 + ph);
-    g.addColorStop(0, rgba(col, out ? 0.12 : 0.34)); g.addColorStop(0.5, 'rgba(12,14,24,0.78)'); g.addColorStop(1, 'rgba(8,10,18,0.9)');
-    rrect(ctx, x0, y0, pw, ph, 12 * s); ctx.fillStyle = g; ctx.fill();
-    ctx.lineWidth = 2.5 * s; ctx.strokeStyle = rgba(col, 0.95); ctx.stroke();
-    // tag chip + name
-    const tag = f.controller === 'cpu' ? 'CPU' : PNAME[(f.slot || 0) % 4];
-    ctx.font = `bold ${Math.round(12 * s)}px Arial, sans-serif`;
-    const tw = ctx.measureText(tag).width + 12 * s;
-    ctx.fillStyle = col; rrect(ctx, x0 + 10 * s, y0 - 9 * s, tw, 18 * s, 5 * s); ctx.fill();
-    ctx.lineWidth = 1.5 * s; ctx.strokeStyle = '#000'; ctx.stroke();
-    ctx.fillStyle = '#000'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(tag, x0 + 10 * s + tw / 2, y0 + 0.5 * s);
-    ctx.textAlign = 'left'; ctx.fillStyle = '#fff'; ctx.font = `bold ${Math.round(13 * s)}px Arial, sans-serif`;
+    // plate: the ISO scoreboard frame (assets/football/scoreboard.png) cut 3x3; its blue footer strip is palette-swapped to the player colour
+    const k = 1.3 * s, pm = plateMetrics(k), dt = y0 + pm.top, db = y0 + ph - pm.bottom, dh = db - dt;
+    drawPlate(ctx, x0, y0, pw, ph, k, col);
+    // footer strip: tag + name in the ISO bysui font
+    const tag = f.controller === 'cpu' ? 'CPU' : PNAME[(f.slot || 0) % 4], fy = y0 + ph - pm.bottom / 2 - 1 * s;
+    const tw = textW(ctx, tag, 21 * s, FONT.ui) + 8 * s;
+    isoText(ctx, tag, x0 + 12 * s, fy, 21 * s, '#ffffff', { align: 'left', font: FONT.ui, stroke: 0.2, shadow: false });
     const nm = String(f.name || f.kidId || '').slice(0, 13);
-    ctx.lineWidth = 3 * s; ctx.strokeStyle = '#000'; ctx.strokeText(nm, x0 + 16 * s + tw, y0 + 0.5 * s); ctx.fillText(nm, x0 + 16 * s + tw, y0 + 0.5 * s);
-    // portrait
-    const pr = 31 * s, pcx = x0 + 15 * s + pr + 3 * s, pcy = y0 + ph * 0.56;
+    isoText(ctx, nm, x0 + 12 * s + tw, fy, 21 * s, '#ffffff', { align: 'left', font: FONT.ui, stroke: 0.2, shadow: false });
+    // portrait + ISO ring (assets/football/ring.png) tinted to the player colour
+    const pr = 28 * s, pcx = x0 + pm.side + 6 * s + pr, pcy = dt + dh * 0.5;
     drawPortrait(ctx, R, f, pcx, pcy, pr, out ? 0.6 : ko ? 0.4 : 0);
-    ctx.lineWidth = 4 * s; ctx.strokeStyle = col; ctx.beginPath(); ctx.arc(pcx, pcy, pr + 1.5 * s, 0, TAU); ctx.stroke();
-    ctx.lineWidth = 1.5 * s; ctx.strokeStyle = '#000'; ctx.beginPath(); ctx.arc(pcx, pcy, pr + 4 * s, 0, TAU); ctx.stroke();
+    drawHudRing(ctx, pcx, pcy, pr + 3 * s, col);
     // percent
-    const rx = x0 + pw - 12 * s, base = y0 + ph * 0.64;
+    const rx = x0 + pw - 12 * s, base = dt + dh * 0.5 + 14 * s;
     if (out) {
-      bigText(ctx, 'OUT', rx - 40 * s, base - 14 * s, 34 * s, '#9aa0aa', { grad: false });
+      bigText(ctx, 'OUT', rx - 40 * s, base - 14 * s, 34 * s, '#9aa0aa');
     } else {
       const pct = Math.max(0, f.pct || 0), ip = Math.floor(pct), tenth = Math.floor((pct - ip) * 10);
-      const bounce = pf.bounce, sizeBase = 52 * s * (1 + 0.34 * bounce + (bounce > 0.4 ? 0.05 * Math.sin(R.frame * 1.5) : 0));
+      const bounce = pf.bounce, sizeBase = 46 * s * (1 + 0.34 * bounce + (bounce > 0.4 ? 0.05 * Math.sin(R.frame * 1.5) : 0));
       const colr = pctColor(pct), txt = String(ip);
-      ctx.save();
-      ctx.font = `900 ${Math.round(sizeBase)}px "Arial Black", Impact, sans-serif`;
-      const wInt = ctx.measureText(txt).width;
-      ctx.font = `900 ${Math.round(sizeBase * 0.42)}px "Arial Black", Impact, sans-serif`;
-      const wDec = ctx.measureText('.' + tenth).width, wPct = ctx.measureText('%').width;
-      ctx.restore();
+      const wInt = textW(ctx, txt, sizeBase), wDec = textW(ctx, '.' + tenth, sizeBase * 0.42), wPct = textW(ctx, '%', sizeBase * 0.42);
       const totalW = wInt + wDec + wPct;
       let px = rx - totalW;
       const by = base - 14 * s - bounce * 6 * s;
@@ -1011,22 +879,21 @@ function drawHUD(ctx, R, battle, w, h) {
       bigText(ctx, '%', px + wInt + wDec, by + sizeBase * 0.2, sizeBase * 0.42, '#ffffff', { align: 'left', stroke: 0.2 });
     }
     // stocks
-    const stk = Math.max(0, f.stocks | 0), sy0 = y0 + ph - 15 * s, sx0 = x0 + 78 * s, ir = 7.2 * s;
+    const stk = Math.max(0, f.stocks | 0), sy0 = db - 11 * s, sx0 = pcx + pr + 10 * s, ir = 7.2 * s;
     if (!out) {
       if (stk <= 5) {
         for (let k = 0; k < stk; k++) {
           const ix = sx0 + k * (ir * 2.35) + ir;
           drawPortrait(ctx, R, f, ix, sy0, ir, 0);
-          ctx.lineWidth = 2 * s; ctx.strokeStyle = col; ctx.beginPath(); ctx.arc(ix, sy0, ir + 0.5 * s, 0, TAU); ctx.stroke();
+          drawHudRing(ctx, ix, sy0, ir + 1.5 * s, col);
         }
-        if (pf.stockPop > 0) {   // the stock just lost pops and fades
+        if (pf.stockPop > 0) {   // the stock just lost pops and fades (ISO ring, white)
           const k = 1 - pf.stockPop / 40, ix = sx0 + stk * (ir * 2.35) + ir;
-          ctx.save(); ctx.globalAlpha = 1 - k; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2 * s;
-          ctx.beginPath(); ctx.arc(ix, sy0 - k * 10 * s, ir * (1 + k * 0.8), 0, TAU); ctx.stroke(); ctx.restore();
+          drawHudRing(ctx, ix, sy0 - k * 10 * s, ir * (1 + k * 0.8) + 1.5 * s, '#ffffff', 1 - k);
         }
       } else {
         drawPortrait(ctx, R, f, sx0 + ir, sy0, ir, 0);
-        ctx.lineWidth = 2 * s; ctx.strokeStyle = col; ctx.beginPath(); ctx.arc(sx0 + ir, sy0, ir + 0.5 * s, 0, TAU); ctx.stroke();
+        drawHudRing(ctx, sx0 + ir, sy0, ir + 1.5 * s, col);
         bigText(ctx, 'x' + stk, sx0 + ir * 2.6, sy0, 15 * s, '#ffffff', { align: 'left', stroke: 0.2 });
       }
     }
@@ -1039,7 +906,7 @@ function drawHUD(ctx, R, battle, w, h) {
     const low = sec <= 10, pulse = low ? 1 + 0.08 * Math.sin(R.frame * 0.5) : 1;
     ctx.save();
     const tw = 112 * s, th = 40 * s;
-    rrect(ctx, w / 2 - tw / 2, 10 * s, tw, th, 10 * s); ctx.fillStyle = 'rgba(8,10,18,0.72)'; ctx.fill(); ctx.lineWidth = 2 * s; ctx.strokeStyle = low ? '#ff6b6b' : 'rgba(255,255,255,0.55)'; ctx.stroke();
+    drawPlate(ctx, w / 2 - tw / 2, 10 * s, tw, th, 1.1 * s, null, false);   // ISO scoreboard plate (no footer)
     bigText(ctx, `${mm}:${ss}`, w / 2, 10 * s + th / 2 + 1 * s, 28 * s * pulse, low ? '#ff6b6b' : '#ffffff', { stroke: 0.14 });
     ctx.restore();
   }
@@ -1075,13 +942,11 @@ function drawIndicators(ctx, R, battle, view, w, h) {
   for (const L of list) {
     const f = L.f, col = colorOf(f), r = L.r;
     ctx.save();
-    ctx.translate(L.px, L.py); ctx.rotate(L.ang);
-    ctx.fillStyle = col; ctx.strokeStyle = '#000'; ctx.lineWidth = 2.5 * s; ctx.lineJoin = 'round';
-    ctx.beginPath(); ctx.moveTo(r + 15 * s * L.scale, 0); ctx.lineTo(r - 1 * s, -10 * s * L.scale); ctx.lineTo(r - 1 * s, 10 * s * L.scale); ctx.closePath(); ctx.stroke(); ctx.fill();
-    ctx.rotate(-L.ang);
-    ctx.fillStyle = 'rgba(10,12,20,0.85)'; ctx.beginPath(); ctx.arc(0, 0, r + 3 * s, 0, TAU); ctx.fill();
+    ctx.translate(L.px, L.py);
+    // ISO yellow up-arrow cursor (assets/ui/cursors/moveUpYellow.png) turned toward the fighter, then the ISO portrait icon inside an ISO ring tinted to the player colour
+    drawArrow(ctx, Math.cos(L.ang) * (r + 12 * s * L.scale), Math.sin(L.ang) * (r + 12 * s * L.scale), L.ang, 30 * s * L.scale, null, true);
     drawPortrait(ctx, R, f, 0, 0, r, 0, 'icon');
-    ctx.lineWidth = 3.5 * s; ctx.strokeStyle = col; ctx.beginPath(); ctx.arc(0, 0, r + 1 * s, 0, TAU); ctx.stroke();
+    drawHudRing(ctx, 0, 0, r + 3 * s, col);
     ctx.restore();
   }
 }
@@ -1104,10 +969,7 @@ function drawOverlays(ctx, R, battle, w, h) {
     const g = R.goT > 0 ? R.goT : battle.goT, k = 1 - g / 36;
     ctx.save();
     ctx.globalAlpha = clamp(g / 18, 0, 1);
-    // sunburst rays
-    ctx.translate(w / 2, h * 0.34); ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 8 * s;
-    for (let i = 0; i < 16; i++) { const a = (i / 16) * TAU + k * 0.5, r0 = 70 * s + k * 120 * s, r1 = r0 + (80 + 100 * (1 - k)) * s; ctx.beginPath(); ctx.moveTo(Math.cos(a) * r0, Math.sin(a) * r0); ctx.lineTo(Math.cos(a) * r1, Math.sin(a) * r1); ctx.stroke(); }
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    // (the old code-drawn sunburst rays are removed: the ISO has no text-free burst sprite for them)
     bigText(ctx, 'GO!', w / 2, h * 0.34, 150 * s * (1 + k * 0.4), '#7dff7d', { grad: true, stroke: 0.1 });
     ctx.restore();
   }
@@ -1120,7 +982,6 @@ function drawOverlays(ctx, R, battle, w, h) {
     ctx.restore();
   }
   if (battle.paused && battle.pauseOverlay !== false) {
-    ctx.save(); ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fillRect(0, 0, w, h); ctx.restore();
     bigText(ctx, 'PAUSED', w / 2, h / 2, 76 * s, '#ffffff', { stroke: 0.1 });
   }
 }
@@ -1133,13 +994,13 @@ export function drawBattle(battle, ctx, w, h) {
   const t0 = typeof performance !== 'undefined' ? performance.now() : 0;
   ctx.save();
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.fillStyle = '#10141c'; ctx.fillRect(0, 0, w, h);
-  if (!battle || !battle.fighters || !battle.stage) {
-    bigText(ctx, 'Loading...', w / 2, h / 2, 34, '#ffffff', { stroke: 0.12 });
+  ensureFonts(); ensureArt();   // ISO fonts + ISO HUD art (engine/hudart.js); async, text/plates simply wait until loaded
+  ctx.clearRect(0, 0, w, h);
+  if (!battle || !battle.fighters || !battle.stage || battle.loaded === false) {
+    drawLoading(ctx, w, h);   // ISO football-pattern background + the ISO spinning football, no text
     ctx.restore();
     return;
   }
-  if (battle.loaded === false) { bigText(ctx, 'Loading...', w / 2, h / 2, 34, '#ffffff', { stroke: 0.12 }); ctx.restore(); return; }
   const R = getR(battle), view = R.view, fx = R.fx;
   // ---- timing: FX/render state advance once per sim tick (when the sim is running) or per wall-clock tick otherwise
   const now = t0 || Date.now();
@@ -1170,14 +1031,13 @@ export function drawBattle(battle, ctx, w, h) {
   guard(R, 'stage', () => timed('stage', () => {
     if (stagedraw && stagedraw.drawStageBack) {
       try { stagedraw.drawStageBack(ctx, st, cam, bt, w, h); stagedraw.drawStageFront(ctx, st, cam, bt, w, h); }
-      catch (e) { if (!R.errors.stagedraw) { R.errors.stagedraw = String(e && e.stack || e); console.warn('[render] stagedraw failed, using fallback: ' + (e && e.message)); } fallbackBack(ctx, st, cam, bt, w, h); fallbackFront(ctx, st, cam, bt); }
-    } else { fallbackBack(ctx, st, cam, bt, w, h); fallbackFront(ctx, st, cam, bt); }
+      catch (e) { if (!R.errors.stagedraw) { R.errors.stagedraw = String(e && e.stack || e); console.warn('[render] stagedraw failed (no non-ISO fallback is drawn): ' + (e && e.message)); } }
+    }
   }));
   ctx.imageSmoothingEnabled = !zoomed;
   guard(R, 'fighters', () => timed('fighters', () => drawFighters(ctx, R, battle, view, tNow)));
   guard(R, 'projectiles', () => timed('projectiles', () => drawProjectiles(ctx, R, battle, view, tNow)));
   guard(R, 'fx', () => timed('fx', () => fx.draw(ctx, view)));
-  if (battle.debug) guard(R, 'debug', () => drawDebug(ctx, battle, view, tNow));
   guard(R, 'tags', () => timed('tags', () => drawTags(ctx, view, R, battle)));
   // ---- screen space
   guard(R, 'flash', () => fx.drawScreen(ctx, w, h));

@@ -7,7 +7,7 @@ import { app, h } from '../app.js';
 import { online } from '../online.js';
 import { Lockstep } from '../lockstep.js';
 
-export const DISCLOSURE = 'Your display name and a random id are visible to everyone in the lobby. Nothing else is shared.';
+export const DISCLOSURE = 'Your display name, your online record (wins-losses) and a random id are visible to everyone in the lobby. Nothing else is shared.';
 const ALL_GAMES = [{ id: 'football', label: 'FOOTBALL', name: 'Football' }, { id: 'smash', label: 'SMASH VS', name: 'Smash VS' }];
 // a game is offered only when its match screen is installed (Football appears as soon as menus/football.js is shipped)
 const gamesOffered = () => ALL_GAMES.filter(g => g.id === 'smash' ? !!(app.screens && app.screens.onlinesmash) : !!(app.screens && app.screens['football-game']));
@@ -21,6 +21,11 @@ const REASONS = {
   game: n => n + ' cannot play that game', cancelled: () => 'Challenge cancelled', crossed: n => n + ' challenged you at the same moment',
 };
 
+// the profile that signs in and records my online matches (profiles.js): its coach name is the lobby name, its online record shows beside the name
+const PF = () => (app.profiles && typeof app.profiles.onlineLine === 'function' && !app.profiles.stub ? app.profiles : null);
+const recText = l => (l ? l.w + '-' + (l.l + l.f) : '');
+function syncRecord() { try { const P = PF(), l = P && P.onlineLine(); if (typeof online.setRecord === 'function') { if (l) online.setRecord(l.w, l.l + l.f); else online.setRecord(0, 0); } } catch (e) { /* display only */ } }
+
 app.registerScreen('lobby', {
   title: 'Online Lobby',
   backTo: 'main',
@@ -29,6 +34,10 @@ app.registerScreen('lobby', {
     let routing = false, handle = null, pendingTo = null, dlg = null, msgEl = null, listEl = null, chipEl = null, quickEl = null, countEl = null, emptyEl = null, nameEl = null, youEl = null;
     const GAMES = gamesOffered(); let game = GAMES.length ? GAMES[0].id : 'smash'; try { const g = localStorage.getItem(GAME_KEY); if (g && GAME_NAME[g] && GAMES.some(x => x.id === g)) game = g; } catch (e) { /* ignore */ }
     const rows = new Map();
+    // the lobby name comes from the profile (its coach name) so the sign-in lives in Profiles; a name typed here lasts for this visit
+    const applyProfileName = () => { try { const P = PF(), c = P && P.onlineCreds(); if (c && !c.guest && !online.me._typed) online.setName(c.name); } catch (e) { /* ignore */ } };
+    applyProfileName(); syncRecord();
+    try { const P = PF(); if (P) { const f = () => { syncRecord(); if (youEl && nameEl) paintYou(); }; P.addEventListener('change', f); offs.push(() => P.removeEventListener('change', f)); } } catch (e) { /* ignore */ }
     const root = h('div', { class: 'lb-root', style: { display: 'flex', flexDirection: 'column', flex: '1', minHeight: '0' } });
     el.append(root);
     online.setBusy(false);
@@ -42,12 +51,13 @@ app.registerScreen('lobby', {
       root.replaceChildren();
       const input = h('input', { class: 'lb-input', type: 'text', maxlength: 16, value: online.me.name, autocomplete: 'off', spellcheck: 'false', 'aria-label': 'Your name', 'data-nav': true });
       input.value = online.me.name;
-      const enter = () => { online.setName(input.value); online.start(); renderBoard(); };
+      const enter = () => { if (input.value.trim() && input.value.trim() !== online.me.name) online.me._typed = true; online.setName(input.value); online.start(); syncRecord(); renderBoard(); };
       input.addEventListener('click', () => input.focus());
       input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); enter(); } });
       root.append(
         h('div', { class: 'lb-head' }, h('h1', { text: 'Online Lobby' })),
         h('div', { class: 'panel lb-enter' },
+          profileRow(() => { input.value = online.me.name; }),
           h('label', { text: 'Your name' }), input,
           h('div', { class: 'lb-disc', text: DISCLOSURE }),
           btn('Enter lobby', enter, { class: 'btn go big', 'data-nav-default': true })),
@@ -55,12 +65,30 @@ app.registerScreen('lobby', {
       );
     }
 
+    // the profile that signs in: cycles through the profiles and 'nobody' (not recorded)
+    function profileRow(after) {
+      const P = PF(); if (!P) return h('div', { class: 'hint', text: 'Profiles are not loaded: matches will not be recorded.' });
+      const wrap = h('div', { class: 'lb-prof' });
+      const paint = () => {
+        const l = P.onlineLine(), list = P.listProfiles();
+        wrap.replaceChildren(
+          h('span', { class: 'hint', text: 'Playing as' }),
+          h('b', { class: 'lb-profname', text: l ? l.name : 'nobody (not recorded)' }),
+          ...(l ? [h('span', { class: 'lb-rec', text: 'online ' + l.w + 'W-' + l.l + 'L' + (l.f ? ' ' + l.f + 'F' : '') })] : []),
+          list.length ? btn(l ? 'Change profile' : 'Pick a profile', () => { const ids = ['none', ...list.map(p => p.id)]; const i = ids.indexOf(l ? l.profileId : 'none'); const nx = ids[(i + 1) % ids.length]; P.setOnlineProfile(nx); online.me._typed = false; applyProfileName(); syncRecord(); paint(); if (after) after(); }, { class: 'btn small' }) : h('span', { class: 'hint', text: 'Create a profile (Profiles) to keep an online record.' }));
+      };
+      paint();
+      return wrap;
+    }
+    function paintYou() { const l = PF() && PF().onlineLine(); if (nameEl) nameEl.textContent = online.me.name + (l ? '  ' + recText(l) : ''); }
+
     // ------------------------------------------------------------ step 2
     function renderBoard() {
       rows.clear(); root.replaceChildren();
       chipEl = h('div', { class: 'lb-chip connecting' }, h('i'), h('span', { text: 'Connecting…' }));
       quickEl = btn('Find a match', toggleQuick, { class: 'btn lb-quick', 'data-nav-default': true });
       nameEl = h('div', { class: 'nm', text: online.me.name });
+      paintYou();
       youEl = h('div', { class: 'lb-you' }, h('span', { class: 'hint', text: 'You:' }), nameEl, btn('Change', editName, { class: 'btn small' }));
       msgEl = h('div', { class: 'lb-msg', 'aria-live': 'polite' });
       const seg = h('div', { class: 'lb-seg', role: 'radiogroup', 'aria-label': 'Game' }, GAMES.map(g => h('div', { class: 'btn' + (g.id === game ? ' on' : ''), 'data-nav': true, role: 'radio', 'aria-checked': g.id === game ? 'true' : 'false', 'data-game': g.id, text: g.label, onclick: () => pickGame(g.id) })));
@@ -91,7 +119,7 @@ app.registerScreen('lobby', {
     function editName() {
       const input = h('input', { class: 'lb-input', type: 'text', maxlength: 16, autocomplete: 'off', spellcheck: 'false', 'aria-label': 'Your name', 'data-nav': true });
       input.value = online.me.name;
-      const done = () => { online.setName(input.value); youEl.replaceChildren(h('span', { class: 'hint', text: 'You:' }), nameEl = h('div', { class: 'nm', text: online.me.name }), btn('Change', editName, { class: 'btn small' })); };
+      const done = () => { online.setName(input.value); online.me._typed = true; youEl.replaceChildren(h('span', { class: 'hint', text: 'You:' }), nameEl = h('div', { class: 'nm', text: online.me.name }), btn('Change', editName, { class: 'btn small' })); paintYou(); };
       input.addEventListener('click', () => input.focus());
       input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); done(); } });
       youEl.replaceChildren(input, btn('Save', done, { class: 'btn small go' }));
@@ -135,7 +163,8 @@ app.registerScreen('lobby', {
           rows.set(p.id, r);
         }
         r.p = p;
-        r.name.textContent = p.name; r.sub.textContent = subText(p);
+        r.name.textContent = p.name; if (p.record) r.name.append(h('span', { class: 'lb-rec', title: 'online record: wins-losses', text: '  ' + p.record }));
+        r.sub.textContent = subText(p);
         r.el.classList.toggle('busy', p.busy);
         const dis = p.busy || !!pendingTo || locked() || online.status !== 'ready';
         r.b.textContent = 'Challenge';

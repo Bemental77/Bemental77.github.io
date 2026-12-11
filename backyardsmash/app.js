@@ -4,7 +4,9 @@ import { Nav } from './menus/nav.js';
 const BASE = new URL('.', import.meta.url).href;
 const SETTINGS_KEY = 'bys.settings.v1';
 // tapJump: gamepads only - flicking the stick up jumps (config.tapJump -> engine). Keyboards always use the jump key.
-const DEFAULT_SETTINGS = { musicVol: 0.6, sfxVol: 0.8, voiceVol: 0.8, stocks: 3, time: null, cpuLevel: 5, tapJump: true, touchUI: 'auto', touchSize: 1, muted: false };
+// masterVol = the Master slider position (0.7 = the loudness the game had before the slider existed, see engine/audio.js masterGain). muted is a separate flag: muting never moves a slider.
+const DEFAULT_SETTINGS = { masterVol: 0.7, musicVol: 0.6, sfxVol: 0.8, voiceVol: 0.8, stocks: 3, time: null, cpuLevel: 5, tapJump: true, touchUI: 'auto', touchSize: 1, muted: false };
+const AUDIO_KEYS = ['masterVol', 'musicVol', 'sfxVol', 'voiceVol'];
 const ASSET_FILES = ['kids', 'colors', 'stages', 'ui', 'audio'];
 
 // ---------------------------------------------------------------- tiny DOM helper
@@ -22,14 +24,17 @@ export function h(tag, attrs, ...kids) {
     else el.setAttribute(k, v);
   }
   for (const c of kids.flat(Infinity)) { if (c == null || c === false) continue; el.append(c.nodeType ? c : document.createTextNode(String(c))); }
+  // stepper arrows are the ISO yellow triangles (matchup-res image1522/1523), not typed < > characters (style.css .iso-tri)
+  if (attrs && (attrs.text === '<' || attrs.text === '>') && /\b(ar|btn)\b/.test(attrs.class || '')) { el.textContent = ''; el.dataset.dir = attrs.text === '<' ? 'l' : 'r'; el.classList.add('iso-tri'); if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', attrs.text === '<' ? 'Previous' : 'Next'); }
   return el;
 }
 
 // ---------------------------------------------------------------- fallbacks (used only until the real modules exist)
 class StubAudio {
-  constructor() { this.stub = true; this.vol = { music: 0.6, sfx: 0.8, voice: 0.8 }; }
+  constructor() { this.stub = true; this.vol = { master: 0.7, music: 0.6, sfx: 0.8, voice: 0.8 }; this.muted = false; }
   unlock() {} playSfx() {} playSrc() {} playVoice() {} playMusic() {} stopMusic() {} preload() {}
   setVolume(k, v) { this.vol[k] = v; }
+  setMuted(m) { this.muted = !!m; }
 }
 class StubProfiles {
   constructor() { this.stub = true; }
@@ -172,7 +177,7 @@ const app = {
     return img;
   },
   applyBackground() {
-    const b = app.ui('menu') || app.ui('menuBg') || app.ui('title_bg') || app.uiAll('backgrounds')[0] || app.uiAll('menuBg')[0];
+    const b = app.ui('footballPattern') || app.ui('menu') || app.ui('menuBg') || app.ui('title_bg') || app.uiAll('backgrounds')[0] || app.uiAll('menuBg')[0];
     document.documentElement.style.setProperty('--menu-bg', b && b.src ? `url("${app.url(b.src)}")` : 'none');
   },
 
@@ -259,14 +264,29 @@ const app = {
     app.settings.tapJump = app.settings.tapJump !== false;
     if (!['auto', 'on', 'off'].includes(app.settings.touchUI)) app.settings.touchUI = 'auto';
     app.settings.muted = app.settings.muted === true;
+    for (const k of AUDIO_KEYS) { const v = app.settings[k]; app.settings[k] = typeof v === 'number' && isFinite(v) ? Math.round(Math.max(0, Math.min(1, v)) * 100) / 100 : DEFAULT_SETTINGS[k]; }
     if (!(app.settings.touchSize >= 0.7 && app.settings.touchSize <= 1.6)) app.settings.touchSize = 1;
+    // another tab changed the volume / mute: follow it (the object is updated IN PLACE, screens keep their reference), so every open tab shows and plays the same level
+    if (!app._storageHooked && typeof addEventListener === 'function') {
+      app._storageHooked = true;
+      addEventListener('storage', e => {
+        if (e.key !== SETTINGS_KEY && e.key !== null) return;
+        let j = {}; try { j = JSON.parse(e.newValue || localStorage.getItem(SETTINGS_KEY) || '{}') || {}; } catch (err) { return; }
+        const s = app.settings; if (!s) return;
+        for (const k of AUDIO_KEYS) if (typeof j[k] === 'number' && isFinite(j[k])) s[k] = Math.round(Math.max(0, Math.min(1, j[k])) * 100) / 100;
+        if (typeof j.muted === 'boolean') s.muted = j.muted;
+        app.applyVolumes();
+      });
+    }
     return app.settings;
   },
   saveSettings() { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(app.settings)); } catch (e) { /* ignore */ } app.applyVolumes(); },
   applyVolumes() {
     const s = app.settings; if (!s) return;
-    try { app.audio.setVolume('master', s.muted ? 0 : 1); } catch (e) { /* ignore */ }
+    // master = the slider position; mute is its own flag (the audio engine ramps the master gain to 0 and back), so muting never overwrites the slider
+    try { app.audio.setVolume('master', s.masterVol); if (app.audio.setMuted) app.audio.setMuted(s.muted); } catch (e) { /* ignore */ }
     try { app.audio.setVolume('music', s.musicVol); app.audio.setVolume('sfx', s.sfxVol); app.audio.setVolume('voice', s.voiceVol); } catch (e) { /* ignore */ }
+    app.emit('volume');
   },
   sfx(key, opts) { try { app.audio.playSfx(key, opts); } catch (e) { /* ignore */ } },
   music(key, opts) { try { if (app._music !== key) { app._music = key; app.audio.playMusic(key, { loop: true, fade: 300, ...opts }); } } catch (e) { /* ignore */ } },
@@ -296,6 +316,7 @@ const app = {
     } catch (e) { app.screenError(el, id, e); }
     Nav.mount(el, { enabled: def.nav !== false });
     app.emit('screen', id);
+    try { if (prev) app.announce((def.title || id) + (def.title ? '' : ' screen')); } catch (e) { /* ignore */ }
   },
   back() {
     const c = app.current; if (!c) return;
@@ -352,6 +373,14 @@ const app = {
   },
 
   // ---- toast
+  /** screen-reader announcement (aria-live=polite region, created on first use); also used by the YES/NO dialog, About pages, the Controls panel, forfeit */
+  announce(text) {
+    let r = document.getElementById('live-region');
+    if (!r) { r = h('div', { id: 'live-region', class: 'sr-only', role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' }); document.body.append(r); }
+    r.textContent = ''; setTimeout(() => { r.textContent = String(text || ''); }, 30);
+  },
+  /** boot progress: the text under the Loading line (main.js shows it; the Retry button appears on a failure) */
+  bootStatus(text) { const e = document.getElementById('boot-status'); if (e) e.textContent = text; app.bootText = text; },
   toast(text, ms = 2400) {
     const t = h('div', { class: 'toast', text });
     document.getElementById('toasts').append(t);
@@ -371,7 +400,7 @@ const app = {
   },
   keepAwake() {},
   /** all four slot colours (P1..P4) */
-  slotColors: ['#e74c3c', '#3d8bfd', '#f1c40f', '#2ecc71'],
+  slotColors: ['#fc0000', '#7c7cfc', '#f8f000', '#00a700'],  // ISO: kick.png red, run.png blue, arrowRightYellow yellow, leagueStandings green
   ctrlName(id) {
     if (!id) return '-';
     if (id === 'cpu') return 'CPU';
@@ -382,12 +411,18 @@ const app = {
     return id;
   },
   async boot() {
+    app.bootStatus('Loading settings...');
     app.loadSettings();
     window.app = app;
-    app.input = new MiniInput();
+    if (!app.input) app.input = new MiniInput();   // (a Retry after a failed boot runs boot() again)
+    app.bootStatus('Loading kids, stages and sounds (' + ASSET_FILES.length + ' files)...');
     await app.loadAssets();
     app.indexAssets();
+    // the kids list is the one thing no screen can work without: say so now (main.js shows a Retry button) instead of opening a menu with nothing in it
+    if (!app.assets.kids) { const st = app.assetState.kids || {}; throw new Error('kids.json could not be loaded (' + (st.error || 'unknown error') + '). Check your connection.'); }
+    app.bootStatus('Loading the game engine...');
     await app.loadModules();
+    app.bootStatus('Starting...');
     // profiles.css belongs to the PROFILES/LAB agent; add it if it exists
     try { const r = await fetch(new URL('profiles.css', BASE), { method: 'HEAD' }); if (r.ok) { const pv = window.__bysVer && window.__bysVer.files && window.__bysVer.files['profiles.css']; document.head.append(h('link', { rel: 'stylesheet', href: 'profiles.css' + (pv ? '?v=' + pv : '') })); } } catch (e) { /* ignore */ }
     app.applyVolumes();

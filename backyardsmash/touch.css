@@ -1,0 +1,102 @@
+/* touch.css — everything for the touch controls (engine/touch.js loads this itself the first time a pad, a SKIP bar or the panel is made).
+   It is loaded AFTER style.css, so it overrides the older .tp rules there (every rule below is prefixed to win on specificity too). */
+
+/* ---------------- the pad in a fight */
+.tp { --u: calc(clamp(40px, 11vmin, 74px) * var(--tps, 1)); --tp-safe-l: max(env(safe-area-inset-left, 0px), 8px); --tp-safe-r: max(env(safe-area-inset-right, 0px), 8px); --tp-safe-b: max(env(safe-area-inset-bottom, 0px), 6px); --tp-safe-t: max(env(safe-area-inset-top, 0px), 8px); }
+.tp .tp-zone { left: 0; right: auto; width: 46%; }
+.tp.lefty .tp-zone { left: auto; right: 0; }
+.tp .tp-base { left: calc(var(--tp-safe-l) + var(--sx, .6) * var(--u)); right: auto; bottom: calc(var(--tp-safe-b) + var(--sy, .5) * var(--u)); opacity: calc(var(--tpo, .8) * .4); }
+.tp.lefty .tp-base { left: auto; right: calc(var(--tp-safe-r) + var(--sx, .6) * var(--u)); }
+.tp .tp-base.on { opacity: .9; }
+.tp.fixed .tp-base { opacity: calc(var(--tpo, .8) * .75); }
+.tp .tp-cluster { right: var(--tp-safe-r); left: auto; }
+.tp.lefty .tp-cluster { right: auto; left: var(--tp-safe-l); }
+.tp .tp-btn { opacity: var(--tpo, .8); }
+.tp .tp-btn.on { opacity: 1; }
+.tp.lefty .tp-cluster .tp-btn { right: auto; left: calc((var(--dx) - var(--d) / 2) * var(--u)); }
+.tp.nohints .tp-sub { display: none; }
+.tp .tp-btn:focus { outline: none; }
+
+/* the two corners: bigger than before, never under the cluster, always the topmost thing in the pad */
+.tp .tp-mini { position: absolute; z-index: 3; right: auto; bottom: auto; top: calc(var(--tp-safe-t) + var(--my, 0) * var(--u));
+  width: max(56px, calc(var(--u) * 1.5 * var(--ms, 1))); height: max(46px, calc(var(--u) * 1.05 * var(--ms, 1))); border: 3px solid transparent; background: var(--paper); color: var(--ink);
+  opacity: max(var(--tpo, .8), .7); font-size: calc(var(--u) * .24); }
+.tp .tp-mini.tp-taunt { left: max(env(safe-area-inset-left, 0px), calc(10px + var(--mx, 0) * var(--u))); right: auto; }
+.tp .tp-mini.tp-pause { right: max(env(safe-area-inset-right, 0px), calc(10px + var(--mx, 0) * var(--u))); left: auto; font-size: calc(var(--u) * .3); }
+.tp .tp-mini.on { opacity: 1; }
+
+/* first-use legend: never takes a touch */
+.tp .tp-legend { position: absolute; z-index: 4; left: 50%; top: calc(var(--tp-safe-t) + 4px); transform: translateX(-50%); max-width: min(56%, 480px); pointer-events: none; opacity: 0; transition: opacity .25s;
+  background: #000d; border: 2px solid transparent; padding: 6px 12px 7px; color: #fff; font: 19px / 1.2 bysbody; text-align: left; }
+.tp .tp-legend.show { opacity: 1; }
+.tp .tp-lg-h { font-weight: 900; letter-spacing: .12em; color: #f8f000; font-size: 1.05em; }
+.tp .tp-lg-k { display: inline-block; min-width: 3.4em; margin-right: .6em; color: #f8f000; }
+.tp .tp-lg-f { margin-top: 3px; opacity: .75; font-weight: 600; }
+
+/* the layout editor */
+.tp.editing .tp-btn { filter: brightness(1.35); opacity: 1; cursor: move; }
+.tp.editing .tp-btn.sel, .tp.editing .tp-base.sel { filter: brightness(1.35); }
+.tp.editing .tp-base { pointer-events: auto; opacity: .75; filter: brightness(1.35); cursor: move; }
+.tp.editing .tp-zone { pointer-events: none; }
+
+/* ---------------- the SKIP button (story cards, cutscenes, dialog) */
+.tp-skip { position: fixed; z-index: 90; top: max(env(safe-area-inset-top, 0px), 10px); right: max(env(safe-area-inset-right, 0px), 10px); display: none; }
+.tp-skip.inpar { position: absolute; }
+body[data-touch="1"] .tp-skip, .tp-skip.always { display: block; }
+.tp-skip-btn { min-width: 84px; min-height: 48px; padding: 8px 16px; border: 3px solid transparent; background: var(--paper); color: var(--ink); font-family: bysbody; font-size: 19px; font-family: bysbody; letter-spacing: .06em;
+  display: inline-flex; align-items: center; gap: 8px; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.tp-skip-btn:active { background: #f8f000; color: #000000; }
+.tp-skip-ico { display: inline-block; width: 40px; height: 16px; background: url(assets/ui/buttons/arrowRightYellow.png) left center / 20px 16px repeat-x; image-rendering: pixelated; }
+
+/* ---------------- menu gestures */
+.tp-edge { position: fixed; left: 0; top: 0; bottom: 0; width: 20px; z-index: 55; touch-action: none; display: none; }
+body[data-touch="1"]:not([data-screen="battle"]):not([data-screen^="football-game"]) .tp-edge { display: block; }
+.tp-toast { position: fixed; z-index: 120; pointer-events: none; font-family: bysbody; font-size: 19px; font-family: bysbody; color: #000000; background: #f8f000; padding: 10px 18px 10px 12px; left: 0; top: 50%; animation: tp-toast .5s ease-out forwards; }
+@keyframes tp-toast { 0% { transform: translateX(-100%); opacity: 1; } 25% { transform: translateX(0); } 80% { opacity: 1; } 100% { transform: translateX(0); opacity: 0; } }
+body[data-touch="1"].tp-navving .nav-focus { }
+
+/* ---------------- the Touch controls panel */
+.tpc { position: fixed; inset: 0; z-index: 300; display: flex; flex-direction: column; background: #044000; color: #f8f8f8; font-family: bysbody;
+  padding: max(env(safe-area-inset-top, 0px), 10px) max(env(safe-area-inset-right, 0px), 14px) max(env(safe-area-inset-bottom, 0px), 10px) max(env(safe-area-inset-left, 0px), 14px); touch-action: manipulation; }
+.tpc-top { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+.tpc-title { margin: 0; font-size: 27px; font-family: bysmid; color: #f8f000; }
+.tpc-grow { flex: 1; }
+.tpc-body { flex: 1; min-height: 0; overflow-y: auto; touch-action: pan-y; display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; padding: 8px 2px 14px; align-items: start; }
+.tpc-col { min-width: 0; }
+.tpc-h { margin: 10px 0 6px; font-size: 19px; font-family: bysbody; letter-spacing: .1em; text-transform: uppercase; color: #f8f000; }
+.tpc-row { display: flex; gap: 10px; align-items: baseline; padding: 6px 0; font-size: 19px; font-family: bysbody; line-height: 1.35; }
+.tpc-n { flex: 0 0 104px; padding-left: 8px; font-size: 19px; font-family: bysbody; }
+.tpc-d { flex: 1; opacity: .92; }
+.tpc-btn { min-height: 46px; padding: 8px 16px; border: 2px solid transparent; background: #006000; color: #fff; font-family: bysbody; font-size: 19px; font-family: bysbody; cursor: pointer; touch-action: manipulation; }
+.tpc-btn.go { background: #f8f000; color: #000000; }
+.tpc-btn.danger { color: #d0cccc; }
+.tpc-btn.sq { min-width: 46px; padding: 8px 0; font-size: 19px; font-family: bysbody; }
+.tpc-set { display: grid; grid-template-columns: 130px 1fr auto; gap: 10px; align-items: center; padding: 6px 0; }
+.tpc-sl { font-weight: 800; font-size: 19px; font-family: bysbody; }
+.tpc-v { min-width: 44px; text-align: right; font-variant-numeric: tabular-nums; color: #f8f000; font-weight: 800; font-size: 19px; font-family: bysbody; }
+.tpc input[type=range] { width: 100%; height: 36px; accent-color: #f8f000; touch-action: pan-y; }
+.tpc-seg { grid-column: 2 / 4; display: flex; gap: 6px; flex-wrap: wrap; }
+.tpc-segb { flex: 1 1 0; min-height: 44px; padding: 6px 10px; border: 2px solid transparent; background: #044000; color: #fff; font-family: bysbody; font-size: 19px; font-family: bysbody; cursor: pointer; touch-action: manipulation; }
+.tpc-segb.on { background: #f8f000; color: #000000; }
+.tpc-acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.tpc-note { margin-top: 10px; font-size: 19px; font-family: bysbody; opacity: .7; }
+
+/* the practice stage: the real pad, full screen */
+.tpc-stage { position: fixed; inset: 0; z-index: 310; background: #007400 url(assets/ui/backgrounds/footballPattern.png) center / cover; image-rendering: pixelated; touch-action: none; user-select: none; -webkit-user-select: none; }
+.tpc-stage .tp { z-index: 1; }
+.tpc-bar { position: absolute; z-index: 5; left: 50%; top: max(env(safe-area-inset-top, 0px), 8px); transform: translateX(-50%); display: flex; gap: 6px; align-items: center; flex-wrap: nowrap; max-width: calc(100% - 300px); }
+.tpc-bar .tpc-btn { min-height: 44px; padding: 6px 12px; font-size: 19px; font-family: bysbody; white-space: nowrap; }
+.tpc-sel { font-family: bysbody; font-size: 19px; font-family: bysbody; color: #f8f000; white-space: nowrap; }
+.tpc-read { position: absolute; z-index: 2; left: 50%; top: calc(max(env(safe-area-inset-top, 0px), 8px) + 62px); transform: translateX(-50%); font-family: bysbody; font-size: 19px; font-family: bysbody; color: var(--ink); background: var(--paper); padding: 4px 10px; pointer-events: none; white-space: nowrap; }
+
+@media (max-width: 720px), (max-height: 420px) {
+  .tpc-body { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tpc-row { font-size: 19px; font-family: bysbody; padding: 4px 0; }
+  .tpc-n { flex-basis: 84px; }
+  .tpc-set { grid-template-columns: 96px 1fr auto; padding: 3px 0; }
+  .tpc-title { font-size: 19px; font-family: bysbody; }
+}
+@media (max-width: 560px) and (orientation: portrait) { .tpc-body { grid-template-columns: 1fr; } .tpc-bar { max-width: calc(100% - 20px); flex-wrap: wrap; top: 60px; } }
+
+/* the SKIP button is 48 px tall in the top right corner: keep a story screen's own top-bar text out from under it */
+body[data-touch="1"] .screen-story .topbar { padding-right: 130px; }

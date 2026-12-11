@@ -3,40 +3,77 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Backyard Football</title>
 <link rel="stylesheet" href="css/bf.css">
+<link rel="stylesheet" href="css/bf-touch.css">
+<link rel="stylesheet" href="css/gate.css">
+<link rel="stylesheet" href="css/isoui-bf.css">
 </head><body>
 <canvas id="canvas" tabindex="0" oncontextmenu="return false"></canvas>
 
 <div id="ui" class="ui">
-  <a id="back" class="btn" href="../" title="Back to the main menu">&larr; Menu</a>
-  <button id="mute" class="btn" title="Mute (M)" aria-label="Mute">
-    <svg viewBox="0 0 24 24" width="22" height="22"><path id="spk" d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><g id="wave" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><path d="M15 9a4 4 0 0 1 0 6"/><path d="M17.5 6.5a8 8 0 0 1 0 11"/></g><path id="slash" d="M4 4l16 16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="display:none"/></svg>
-  </button>
+  <a id="back" class="btn" href="../" title="Back to the main menu">&lt; Menu</a>
+  <div class="vol" id="vol" role="group" aria-label="Sound">
+    <button id="mute" class="btn" title="Mute (M)" aria-label="Mute" aria-pressed="false">
+      <span id="spkTxt">SND</span>
+    </button>
+    <input id="volume" type="range" min="0" max="100" step="5" value="100" aria-label="Volume" title="Volume">
+    <output id="volpct" for="volume" aria-hidden="true">100%</output>
+  </div>
+  <button id="savesBtn" class="btn" title="Saves and records" aria-label="Saves and records">Saves</button>
+  <button id="toGate" class="btn" title="Back to the Backyard Football start screen" aria-label="Start screen">Start screen</button>
+  <button id="reload" class="btn" title="Refresh the page (F5)" aria-label="Refresh">Reload</button>
   <button id="fs" class="btn" title="Fullscreen (F)" aria-label="Fullscreen">
-    <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    FULL
   </button>
 </div>
 
 <div id="rotate" class="rotate" hidden>Rotate your phone to landscape for a bigger picture. <button id="rotx">OK</button></div>
 
-<div id="gate" class="gate">
-  <h1>Backyard Football</h1>
-  <p class="sub">The real 1999 game, running in your browser</p>
-  <div id="choose" class="choose">
-    <button id="modeSingle" class="play">PLAY (vs CPU)</button>
-    <button id="modeOnline" class="play online">PLAY ONLINE</button>
+<div id="panel" class="panel" role="dialog" aria-modal="true" aria-label="Saves and records" hidden>
+  <div class="pbox">
+    <div class="ptabs"><button id="tabSaves" class="ptab on">Saves</button><button id="tabRecords" class="ptab">Records</button><button id="pclose" class="ptab x" aria-label="Close">Close</button></div>
+    <div id="pSaves">
+      <p class="dim" id="saveInfo"></p>
+      <div id="saveList" class="slist"></div>
+      <div class="prow"><button id="saveExport" class="lbtn">Export saves</button><button id="saveImport" class="lbtn">Import saves</button><input id="saveFile" type="file" accept=".json,application/json" hidden></div>
+      <p class="dim" id="saveMsg" role="status"></p>
+    </div>
+    <div id="pRecords" hidden></div>
   </div>
-  <div id="lobby" class="lobby" hidden></div>
-  <div id="bar" hidden><div id="fill"></div></div>
-  <div id="msg">Choose how to play</div>
-  <button id="play" class="play" hidden>PLAY</button>
-  <div id="err" hidden></div>
-  <div class="help">
-    <b>Mouse</b>: point and click &middot;
-    <b>Touch</b>: tap = click, drag = move, hold or 2nd finger = right click &middot;
-    <b>Keyboard</b>: arrows/WASD move, Enter/Space click, X right click, Esc skip, F5 menu, M mute, F fullscreen, K = send arrows/Enter/Space straight to the game &middot;
-    <b>Gamepad</b>: stick/D-pad move, A click, B right click, Start menu, Back = Esc
+</div>
+
+<div id="gate" class="gate">
+  <div class="gwrap">
+    <div class="gposter" aria-hidden="true"><img src="art/bfl.png" alt="" width="640" height="480" decoding="async"></div>
+    <div class="gpanel">
+      <h1 class="gtitle"><img src="art/title.png" alt="Backyard Football" width="581" height="85"></h1>
+      <p class="sub">The real 1999 game, running in your browser</p>
+      <div id="choose" class="choose">
+        <button id="modeSingle" class="play"><img src="art/playFootball.png" alt="" width="120" height="80"><span class="pt">PLAY<small>vs the computer</small></span></button>
+        <button id="modeOnline" class="play online"><img src="art/vsBurst2.png" alt="" width="80" height="80"><span class="pt">PLAY ONLINE<small>vs people in the lobby</small></span></button>
+      </div>
+      <div class="choose solo"><button id="gateSaves" class="lbtn2">Saves &amp; records</button></div>
+      <div id="lobby" class="lobby" hidden></div>
+      <div id="bar" hidden><div id="fill"></div></div>
+      <div id="msg">Choose how to play</div>
+      <button id="play" class="play go" hidden><span class="pt">PLAY</span></button>
+      <div id="err" hidden></div>
+      <details class="help"><summary>How to play (mouse, touch, keyboard, gamepad)</summary>
+        <b>Mouse</b>: point and click &middot;
+        <b>Touch</b>: tap = click, drag = move, hold or 2nd finger = right click, SKIP button = Esc (skips cutscenes and dialog), MENU button = the game menu, RIGHT button = next tap is a right click, tap the black side area = click at the pointer (all in the button bar; ? = every control) &middot;
+        <b>Keyboard</b>: arrows/WASD move, Enter/Space click, X right click, Esc skip, F10 game menu, F1 all controls, F5 / Ctrl+R refresh the page, M mute, volume slider (top right), F fullscreen, K = send arrows/Enter/Space straight to the game &middot;
+        <b>Gamepad</b>: stick/D-pad move, A click, B right click, Start menu, Back = Esc
+      </details>
+    </div>
+    <div class="groster" id="roster" aria-hidden="true"></div>
   </div>
 </div>
 <script src="js/bso-bridge.js"></script>
+<script src="js/bf-save.js"></script>
+<script src="js/bf-records.js"></script>
 <script src="js/bf.js"></script>
+<script src="js/bf-screens.js"></script>
+<script src="js/bf-screens-refs.js"></script>
+<script src="js/bf-signin.js"></script>
+<script src="js/bf-touch.js"></script>
+<script src="js/gate.js"></script>
 </body></html>

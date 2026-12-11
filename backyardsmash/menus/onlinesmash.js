@@ -14,6 +14,7 @@
 // checked against this build's data, names are cleaned.
 import { app, h } from '../app.js';
 import { SessionLink, buildOnlineConfig, chooseDelay, describeResult } from '../smashnet.js';
+import { onlineMatchId, calloutText, onlineRecord } from '../records.js';
 
 const KEY_KID = 'bys.online.kid.v1';
 const READY_TIMEOUT_MS = 30000;
@@ -71,6 +72,39 @@ function drawFighter(canvas, kidId, colorSet, mode, now) {
   } catch (e) { /* preview only */ }
 }
 
+// ---------------------------------------------------------------- RECORDING (records.js / profiles.js): every finished online match is folded once, by match id
+/** the id both machines agree on: lobby seed + match number + the match seed (the host's cfg), so a replayed results screen or a second tab cannot count it twice */
+function matchIdNow() { const c = OS && OS.cfgMsg; return onlineMatchId({ game: 'smash', lobbySeed: OS ? OS.seed : 0, mid: c ? c.mid | 0 : (OS ? OS.mid : 0), seed: c ? c.seed | 0 : 0 }); }
+function publishRecord() { try { const P = app.profiles, o = window.bysOnline; if (P && o && typeof o.setRecord === 'function' && P.onlineLine) { const l = P.onlineLine(); if (l) o.setRecord(l.w, l.l + l.f); } } catch (e) { /* display only */ } }
+/**
+ * res: 'w' | 'l' | 'd' | 'f'. info = the battle's finish info (results...) or null (a forfeit / a conceded win has no results).
+ * A match that was stopped (desync, a closed connection, a plain leave) is NOT recorded; only a finished match, my own forfeit and the opponent's explicit forfeit are.
+ */
+function recordOnline(res, info, extra = {}) {
+  try {
+    const P = app.profiles; if (!OS || !P || typeof P.recordResult !== 'function' || P.stub) return null;
+    const pid = P.onlineProfileId && P.onlineProfileId(); if (!pid) return null;
+    if (window.__snDesync) return null;
+    const rows = (info && info.results) || [], mine = rows.find(r => r.slot === OS.slot) || null, theirs = rows.find(r => r.slot !== OS.slot) || null;
+    const cfg = (info && info.config) || app.lastConfig || {};
+    const secs = info ? info.durationSec | 0 : Math.max(0, Math.round((Date.now() - (OS.playStart || Date.now())) / 1000));
+    const m = {
+      id: matchIdNow(), game: 'smash', mode: 'online', res, durationSec: secs, kidId: OS.mine.kidId, colorSet: OS.mine.colorSet, stage: cfg.stage ? (cfg.stage.name || cfg.stage.id || '') : '', players: 2,
+      placement: mine ? mine.placement : (res === 'w' ? 1 : 2), kos: mine ? mine.kos : 0, falls: mine ? mine.falls : 0, damage: mine ? Math.round(mine.damageDealt || 0) : 0, stocksLeft: mine ? mine.stocksLeft : 0,
+      startStocks: OS.cfgMsg ? OS.cfgMsg.stocks | 0 : 0, opp: OS.peer.name, conceded: !!extra.conceded,
+      opponents: [{ kidId: OS.theirs.kidId, name: OS.peer.name, cpu: false, placement: theirs ? theirs.placement : (res === 'w' ? 2 : 1) }],
+    };
+    const row = P.recordResult(pid, m);
+    if (row && !row.duplicate) {
+      (row.newBadges || []).forEach(b => app.toast('Badge unlocked for ' + row.name + ': ' + b.name, 4200));
+      (row.newTrophies || []).forEach(t => app.toast('Trophy for ' + row.name + ': ' + t.name, 4200));
+      (row.callouts || []).forEach(c => app.toast(row.name + ': ' + calloutText(c), 4200));
+    }
+    publishRecord();
+    return row;
+  } catch (e) { console.error('[onlinesmash] record', e); return null; }
+}
+
 // ---------------------------------------------------------------- the online session state
 function startSession(p) {
   if (OS && OS.link) { try { OS.link.close(); } catch (e) { /* ignore */ } }
@@ -93,7 +127,7 @@ function startSession(p) {
   announce();
   OS.pingTimer = setInterval(() => { if (!OS || OS.link !== link || OS.gone) return; if (!OS.theirs.hello) announce(); link.send({ t: 'ping', n: ++OS.pingN, ts: Date.now() }); }, 2000);
   link.send({ t: 'ping', n: ++OS.pingN, ts: Date.now() });
-  window.__snOS = () => OS;
+  window.__snOS = () => OS; window.__snFinish = (info) => onMatchFinished(info); window.__snLeave = (why) => leave(why);
 }
 /** tell the peer where I am (also re-sent until the peer's hello arrives: its page may have mounted a moment after mine, and nothing is buffered on the wire) */
 function announce() {
@@ -110,6 +144,7 @@ function endSession(why) {
   OS = null;
 }
 function leave(why) {
+  if (OS && why === 'forfeit' && OS.phase === 'playing') recordOnline('f', null);       // I gave up a running match: my own count (not a loss), never a stopped one
   if (V && V.timer) { clearInterval(V.timer); }
   endSession(why);
   app.go('lobby', {}, { noPush: true });
@@ -126,14 +161,14 @@ function setReady(on) {
   if (on && OS.buildBad) { app.toast('Different game versions: reload the page on both devices', 3500); return; }
   if (on && !kidOk(OS.mine.kidId)) { app.toast('Pick a fighter first'); return; }
   OS.mine.ready = !!on;
-  if (on) { rememberKid(); OS.link.send({ t: 'ready', kidId: OS.mine.kidId, colorSet: OS.mine.colorSet, tapJump: tapJumpFor(myCtrl()), build: buildId() }); app.sfx('uiSelect'); try { app.audio.playVoice && app.audio.playVoice(OS.mine.kidId); } catch (e) { /* ignore */ } }
+  if (on) { rememberKid(); OS.link.send({ t: 'ready', kidId: OS.mine.kidId, colorSet: OS.mine.colorSet, tapJump: tapJumpFor(myCtrl()), build: buildId() }); app.sfx('uiSelect'); try { app.audio.playVoice && app.audio.playVoice(OS.mine.kidId, { card: true }); } catch (e) { /* ignore */ } }
   else { OS.link.send({ t: 'unready' }); app.sfx('uiBack'); }
   derivePhase(); updateDeadline(); refresh();
 }
 function pickKid(id) {
   if (!OS || OS.mine.ready || !kidOk(id)) return;
   OS.mine.kidId = id; OS.mine.colorSet = Math.min(OS.mine.colorSet, setCount(id) - 1); sendPick(); app.sfx('uiMove');
-  try { app.audio.playVoice && app.audio.playVoice(id); } catch (e) { /* ignore */ }
+  try { app.audio.playVoice && app.audio.playVoice(id, { card: true }); } catch (e) { /* ignore */ }
   refresh();
 }
 function costume(d) {
@@ -157,7 +192,9 @@ function onMsg(m) {
     case 'rematch': OS.rematch.them = !!m.v; maybeRematch(); break;
     case 'ping': OS.link.send({ t: 'pong', n: m.n, ts: m.ts }); return;
     case 'pong': { const d = Date.now() - (+m.ts || 0); if (m.n > 1 && d >= 0 && d < 10000) {   /* the very first round trip also waits for the other page to mount */ OS.rtt.push(d); if (OS.rtt.length > 7) OS.rtt.shift(); } break; }
-    case 'bye': case 'forfeit': OS.gone = true; OS.goneWhy = m.t; break;
+    case 'bye': case 'forfeit':
+      if (m.t === 'forfeit' && OS.phase === 'playing') { OS.lastRec = recordOnline('w', null, { conceded: true }); }   // an explicit forfeit hands me the win; a plain leave / closed connection is not recorded
+      OS.gone = true; OS.goneWhy = m.t; break;
     default: return;
   }
   refresh();
@@ -200,7 +237,7 @@ async function launch(m) {
     localSlot: OS.slot, localCtrl: ctrl, net, link: OS.link,
     online: { peer: OS.peer, finish: onMatchFinished, leave: (why) => leave(why === 'forfeit' ? 'forfeit' : 'bye') },
   });
-  OS.cfgMsg = m; OS.phase = 'playing'; OS.rematch = { me: false, them: false }; OS.mid = (m.mid | 0);
+  OS.cfgMsg = m; OS.phase = 'playing'; OS.rematch = { me: false, them: false }; OS.mid = (m.mid | 0); OS.playStart = Date.now(); OS.lastRec = null; window.__snDesync = null;
   app.lastConfig = cfg;
   try { if (app.touchMode() && app.canFullscreen && app.canFullscreen() && !app.isFullscreen()) app.enterFullscreen(); } catch (e) { /* ignore */ }
   app.go('battle', { config: cfg });
@@ -208,6 +245,10 @@ async function launch(m) {
 }
 function onMatchFinished(info) {
   if (!OS) { app.go('lobby', {}, { noPush: true }); return; }
+  try {
+    const rows = (info && info.results) || [], me = rows.find(r => r.slot === OS.slot), other = rows.find(r => r.slot !== OS.slot);
+    if (me) OS.lastRec = recordOnline(me.placement === 1 && other && other.placement === 1 ? 'd' : me.placement === 1 ? 'w' : 'l', info);
+  } catch (e) { console.error('[onlinesmash] finish record', e); }
   OS.lastInfo = info; OS.phase = 'results'; OS.launching = false; OS.mid = OS.mid + 1;
   app.go('onlinesmash', { resume: true }, { noPush: true });
 }
@@ -362,7 +403,7 @@ function buildResults(root) {
   const players = cfg.players || [];
   const d = describeResult(info.results, players);
   const title = !d.rows.length ? 'Match over' : d.tie ? 'Draw!' : d.winnerSlot === OS.slot ? 'You win!' : (d.winnerName || 'Opponent') + ' wins!';
-  const sc = i => app.slotColors[i] || '#888';
+  const sc = i => app.slotColors[i] || '#7c767b';
   const cards = d.rows.map(r => {
     const p = players.find(x => x.slot === r.slot) || {}, kid = app.kid(r.kidId || p.kidId);
     const card = h('div', { class: 'res-card' + (r.placement === 1 ? ' first' : '') },
@@ -376,9 +417,14 @@ function buildResults(root) {
   const sync = info.hash != null ? 'sync check ' + (info.hash >>> 0).toString(16).padStart(8, '0') + ' @ tick ' + info.frames : '';
   const rem = OS.rematch;
   const rbtn = h('div', { class: 'btn big go' + (rem.me ? ' on' : '') + (OS.gone ? ' disabled' : ''), 'data-nav': true, 'data-nav-default': true, text: OS.gone ? 'Rematch' : rem.me ? 'Waiting for ' + OS.peer.name + '...' : rem.them ? OS.peer.name + ' wants a rematch!' : 'Rematch', onclick: () => { if (!OS.gone) wantRematch(!rem.me); } });
+  const rr = OS.lastRec, P = app.profiles, line = P && P.onlineLine ? P.onlineLine() : null;
+  const recTxt = rr ? (rr.duplicate ? 'This match is already in your record.' : 'Recorded for ' + rr.name + ' (' + ({ w: 'win', l: 'loss', d: 'draw', f: 'forfeit' }[rr.res] || '') + ').') + (line ? '  Online record ' + line.w + 'W - ' + line.l + 'L' + (line.f ? ' - ' + line.f + ' forfeit' + (line.f === 1 ? '' : 's') : '') : '')
+    : line === null ? 'No profile is set to record online matches (Profiles > Online).' : 'This match was not recorded.';
   root.append(
     h('div', { class: 'res-head' }, h('h1', { text: title }), h('div', { class: 'hint', text: (cfg.stage ? cfg.stage.name + ' - ' : '') + 'match length ' + Math.floor(secs / 60) + ':' + String(secs % 60).padStart(2, '0') + (sync ? ' - ' + sync : '') })),
     h('div', { class: 'res-list sn-res' }, cards),
+    h('div', { class: 'hint', style: { textAlign: 'center', padding: '4px' }, text: recTxt }),
+    rr && !rr.duplicate && (rr.callouts || []).length ? h('div', { style: { textAlign: 'center', color: 'var(--accent, #f8f000)', fontWeight: '900' } }, rr.callouts.map(c => h('div', { text: calloutText(c) }))) : null,
     h('div', { class: 'sel-foot sn-foot center' }, rbtn, h('div', { class: 'btn big', 'data-nav': true, text: 'Leave', onclick: () => leave('bye') })));
 }
 

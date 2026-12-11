@@ -1,4 +1,4 @@
-// engine/fx.js — world-space effects for the side-view platform fighter. Code-drawn, no assets.
+// engine/fx.js — world-space effects for the side-view platform fighter. Every pixel is an ISO sprite (engine/isofx.js: star / ring / dust / swoosh from the Backyard Football ISO, text in the ISO bysbig face); nothing is drawn by code.
 // All positions are WORLD units (u, y UP). The renderer advances the system once per sim tick (update()) and draws it every frame.
 //   const fx = new FX();
 //   fx.spark(x,y,power,color,dirX,dirY)   hit spark: star flash + streak lines + ring (+ long slash line for heavy hits)
@@ -8,25 +8,17 @@
 //   fx.koBlast(x,y,angleRad,color,power)  KO star-blast: anchored at the world point (the blast-zone edge) and clamped to the screen edge at draw time
 //   fx.debris(x,y,color,n)                shield-break shards   fx.shake(mag)  fx.flash(alpha,color)  fx.punch(z)  (camera zoom kick)
 //   fx.update()  — 1 tick   fx.draw(ctx, view)  — view = { sx(x), sy(y), pxPerU, w, h }   fx.drawScreen(ctx,w,h) — full-screen flash
+// Effects that have no ISO sprite were REMOVED (full-screen flash, gradient KO beam, plain lines/dots/arcs); see isofx.js for the art list.
 // Nothing here touches the DOM at import time.
+
+import { drawStar, drawRing, drawSwoosh, drawDust, DUST_FRAMES, isoFont } from './isofx.js';
 
 const TAU = Math.PI * 2;
 const rnd = Math.random;
 const MAX_LINES = 420, MAX_DOTS = 360, MAX_RINGS = 90, MAX_STARS = 40, MAX_TEXTS = 24, MAX_KOS = 6;
 
+const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 function cap(arr, n) { if (arr.length > n) arr.splice(0, arr.length - n); }
-
-// n-point star path centred on 0,0
-function starPath(ctx, r, inner, pts, rot) {
-  ctx.beginPath();
-  for (let i = 0; i < pts * 2; i++) {
-    const a = rot + (i * Math.PI) / pts;
-    const rr = i % 2 ? r * inner : r;
-    const x = Math.cos(a) * rr, y = Math.sin(a) * rr;
-    if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
-  }
-  ctx.closePath();
-}
 
 export class FX {
   constructor() {
@@ -85,7 +77,7 @@ export class FX {
   }
   // sparkle motes (respawn halo, charge)
   motes(x, y, color = '#fff', n = 5, spreadX = 4, spreadY = 4, up = 0.12) {
-    for (let i = 0; i < n; i++) this.dots.push({ x: x + (rnd() - 0.5) * 2 * spreadX, y: y + (rnd() - 0.5) * 2 * spreadY, vx: (rnd() - 0.5) * 0.06, vy: up * (0.6 + rnd() * 0.8), r: 0.3 + rnd() * 0.3, dr: -0.008, life: 18 + ((rnd() * 10) | 0), max: 28, c: color, g: 0, drag: 0.98, a0: 0.95 });
+    for (let i = 0; i < n; i++) this.dots.push({ x: x + (rnd() - 0.5) * 2 * spreadX, y: y + (rnd() - 0.5) * 2 * spreadY, vx: (rnd() - 0.5) * 0.06, vy: up * (0.6 + rnd() * 0.8), r: 0.3 + rnd() * 0.3, dr: -0.008, life: 18 + ((rnd() * 10) | 0), max: 28, c: color, g: 0, drag: 0.98, a0: 0.95, mote: true });
     cap(this.dots, MAX_DOTS);
   }
   text(x, y, str, color = '#fff', size = 3.2, life = 46) {
@@ -146,47 +138,35 @@ export class FX {
   draw(ctx, view) {
     const k = view.pxPerU, sx = view.sx, sy = view.sy;
     ctx.save();
-    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    // dust / motes (behind the bright stuff)
+    // dirt puffs (ISO dirt-cloud frames, behind the bright stuff) and sparkle motes (ISO star)
     for (const p of this.dots) {
-      const f = p.life / p.max;
-      ctx.globalAlpha = Math.min(1, f * 1.6) * p.a0;
-      ctx.fillStyle = p.c;
-      const r = Math.max(0.8, p.r * k);
-      ctx.beginPath(); ctx.arc(sx(p.x), sy(p.y), r, 0, TAU); ctx.fill();
+      const f = p.life / p.max, a = Math.min(1, f * 1.6) * p.a0;
+      if (p.mote) { drawStar(ctx, sx(p.x), sy(p.y), Math.max(4, p.r * k * 4.5), p.c, p.life * 0.15, a); continue; }
+      drawDust(ctx, (1 - f) * (DUST_FRAMES - 0.01), sx(p.x), sy(p.y) + p.r * k, Math.max(0.05, (p.r * k * 3.2) / 120), a);
     }
-    // rings
+    // rings (ISO dotted ring)
     for (const p of this.rings) {
-      const f = p.life / p.max;
-      ctx.globalAlpha = Math.min(1, f * 1.5) * (p.a == null ? 1 : p.a);
-      ctx.strokeStyle = p.c; ctx.lineWidth = Math.max(1, p.w * k * (0.4 + 0.6 * f));
-      ctx.beginPath(); ctx.arc(sx(p.x), sy(p.y), Math.max(1, p.r * k), 0, TAU); ctx.stroke();
+      const f = p.life / p.max, d = Math.max(3, p.r * k * 2);
+      drawRing(ctx, sx(p.x), sy(p.y), d, d, p.c, Math.min(1, f * 1.5) * (p.a == null ? 1 : p.a));
     }
-    // streak lines
+    // streaks (ISO whoosh crescent along the travel direction)
     for (const p of this.lines) {
-      const f = p.life / p.max;
-      ctx.globalAlpha = Math.min(1, f * 1.8) * (p.a0 || 1);
-      ctx.strokeStyle = p.c; ctx.lineWidth = Math.max(1, p.w * k * (0.5 + 0.5 * f));
-      const L = p.len * (0.35 + 0.65 * f);
-      const x1 = sx(p.x), y1 = sy(p.y);
-      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 - p.ux * L * k, y1 + p.uy * L * k); ctx.stroke();
+      const f = p.life / p.max, L = p.len * (0.35 + 0.65 * f) * k;
+      drawSwoosh(ctx, sx(p.x) - p.ux * L * 0.5, sy(p.y) + p.uy * L * 0.5, Math.max(5, L), Math.atan2(-p.uy, p.ux), p.c, Math.min(1, f * 1.8) * (p.a0 || 1), clamp(0.5 + p.w, 0.7, 1.8));
     }
-    // stars (hit flash)
+    // stars (hit flash: ISO star tinted, two layers)
     for (const p of this.stars) {
-      const f = p.life / p.max, r = p.r * k * (0.55 + 0.7 * f);
-      ctx.save(); ctx.translate(sx(p.x), sy(p.y)); ctx.globalAlpha = Math.min(1, f * 2);
-      starPath(ctx, r, p.inner, p.pts, p.rot); ctx.fillStyle = p.c; ctx.fill();
-      starPath(ctx, r * 0.62, p.inner + 0.08, p.pts, p.rot + 0.2); ctx.fillStyle = p.c2; ctx.fill();
-      ctx.restore();
+      const f = p.life / p.max, r = p.r * k * (0.55 + 0.7 * f), a = Math.min(1, f * 2);
+      drawStar(ctx, sx(p.x), sy(p.y), r * 2.2, p.c, p.rot, a);
+      drawStar(ctx, sx(p.x), sy(p.y), r * 1.35, p.c2, p.rot + 0.2, a);
     }
-    // floating text
+    // floating text (ISO bysbig face; nothing is drawn until the face has loaded)
     if (this.texts.length) {
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       for (const p of this.texts) {
-        ctx.globalAlpha = Math.min(1, (p.life / p.max) * 2.2);
-        const px = Math.max(10, Math.round(p.size * k));
-        ctx.font = `bold ${px}px "Arial Black", Impact, sans-serif`;
-        ctx.lineWidth = Math.max(3, px / 5); ctx.strokeStyle = '#000'; ctx.strokeText(p.s, sx(p.x), sy(p.y));
+        const px = Math.max(10, Math.round(p.size * k * 1.15)), font = isoFont(px);
+        if (!font) continue;
+        ctx.globalAlpha = Math.min(1, (p.life / p.max) * 2.2); ctx.font = font;
         ctx.fillStyle = p.c; ctx.fillText(p.s, sx(p.x), sy(p.y));
       }
     }
@@ -201,37 +181,26 @@ export class FX {
       const t = 1 - p.life / p.max;                       // 0 -> 1
       const m = 46 * sc;
       const ax = Math.max(m, Math.min(w - m, view.sx(p.x))), ay = Math.max(m, Math.min(h - m * 2.6, view.sy(p.y)));
-      const dx = Math.cos(p.ang), dy = -Math.sin(p.ang);  // screen direction of the exit (y down)
       const ex = 1 - Math.pow(1 - Math.min(1, t * 2.2), 3);  // ease-out expand
-      const fade = t < 0.55 ? 1 : 1 - (t - 0.55) / 0.45;
+      const fade = Math.max(0, t < 0.55 ? 1 : 1 - (t - 0.55) / 0.45);
       ctx.save();
-      ctx.globalAlpha = Math.max(0, fade);
-      ctx.translate(ax, ay);
-      // light beam pointing back along the flight path (into the screen)
-      const bl = (120 + 520 * ex) * sc * p.power, bw = (46 * (1 - t * 0.7)) * sc;
-      const g = ctx.createLinearGradient(0, 0, -dx * bl, -dy * bl);
-      g.addColorStop(0, '#fff'); g.addColorStop(0.35, p.c); g.addColorStop(1, 'rgba(255,255,255,0)');
-      ctx.strokeStyle = g; ctx.lineCap = 'round'; ctx.lineWidth = bw;
-      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-dx * bl, -dy * bl); ctx.stroke();
-      // ring
-      ctx.strokeStyle = p.c; ctx.lineWidth = Math.max(1, 18 * sc * (1 - t));
-      ctx.beginPath(); ctx.arc(0, 0, (30 + 250 * ex) * sc * p.power, 0, TAU); ctx.stroke();
-      // star (two layers)
+      ctx.globalAlpha = fade;
+      // ring (ISO dotted ring)
+      const d = (30 + 250 * ex) * sc * p.power * 1.1;
+      drawRing(ctx, ax, ay, d, d, p.c, 1);
+      // star (ISO star, two layers)
       const r = (26 + 120 * ex) * sc * p.power;
-      starPath(ctx, r, 0.32, 8, p.seed + t * 1.4); ctx.fillStyle = p.c; ctx.fill();
-      starPath(ctx, r * 0.6, 0.36, 8, p.seed - t * 2.1); ctx.fillStyle = '#fff'; ctx.fill();
-      // rays
-      ctx.strokeStyle = '#fff'; ctx.lineWidth = Math.max(1.5, 5 * sc * (1 - t));
+      drawStar(ctx, ax, ay, r * 2.2, p.c, p.seed + t * 1.4, 1);
+      drawStar(ctx, ax, ay, r * 1.3, '#ffffff', p.seed - t * 2.1, 1);
+      // rays (ISO whoosh crescents radiating from the star)
       for (let i = 0; i < 14; i++) {
-        const a = p.seed + (i / 14) * TAU;
-        const r0 = (40 + 100 * ex) * sc * p.power, r1 = r0 + (30 + 70 * (1 - t)) * sc;
-        ctx.beginPath(); ctx.moveTo(Math.cos(a) * r0, Math.sin(a) * r0); ctx.lineTo(Math.cos(a) * r1, Math.sin(a) * r1); ctx.stroke();
+        const a = p.seed + (i / 14) * TAU, r0 = (40 + 100 * ex) * sc * p.power, len = (30 + 70 * (1 - t)) * sc;
+        drawSwoosh(ctx, ax + Math.cos(a) * (r0 + len * 0.5), ay + Math.sin(a) * (r0 + len * 0.5), Math.max(8, len * 1.4), a, null, 1);
       }
       ctx.restore();
     }
   }
 
-  drawScreen(ctx, w, h) {
-    if (this.flashA > 0.01) { ctx.save(); ctx.globalAlpha = Math.min(0.8, this.flashA); ctx.fillStyle = this.flashColor; ctx.fillRect(0, 0, w, h); ctx.restore(); }
-  }
+  // the full-screen colour flash that used to be drawn here was removed: the ISO has no such art (flash() / flashA stay as inert state)
+  drawScreen() {}
 }

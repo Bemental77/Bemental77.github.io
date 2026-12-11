@@ -1,13 +1,16 @@
 // menus/testlab.js - TEST LAB: browse and test ALL kids, animations, directions, costumes, stages, audio and asset health.
 // (PROFILES/LAB agent). Registered by the shell via register(app).
 import { Nav } from './nav.js';
+import { drawShadow as drawIsoShadow } from '../engine/isofx.js';
 import { h, ensureCss, kidList, findKid, kidName, kidIdOf, portrait, colorChip, colorSetsOf, colorSetName, assetUrl, toast, storeOf } from './profiles.js';
 
 const DIRS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
 const REQUIRED_ANIMS = ['idle', 'run', 'jump', 'fall', 'attack1', 'attack2', 'throw', 'hurt', 'knockdown', 'getup', 'celebrate', 'taunt', 'shield'];
 const SPEEDS = [0, 0.1, 0.25, 0.5, 1, 2];
 const ZOOMS = [1, 2, 3, 4, 5, 6, 8];
-const BGS = ['checker', 'dark', 'light', 'grass', 'stage'];
+// backgrounds are all ISO art: the football pattern / records pattern of the menu screens (ui/backgrounds) or a stage's ISO field bitmap
+const BGS = ['football pattern', 'records pattern', 'stage'];
+const BG_ART = { 'football pattern': 'ui/backgrounds/footballPattern.png', 'records pattern': 'ui/backgrounds/recordsPattern.png' };
 const STAT_KEYS = ['weight', 'run', 'air', 'jump', 'fall', 'power', 'speed'];
 
 function register(app) {
@@ -112,27 +115,28 @@ function register(app) {
     if (!e) { e = { img: new Image(), ok: false, err: false }; e.img.onload = () => { e.ok = true; }; e.img.onerror = () => { e.err = true; }; e.img.src = assetUrl(app, st.bg); stageImgs.set(st.id, e); }
     return e.ok ? e.img : (e.err ? false : null);
   }
+  const artImgs = new Map();
+  function artImg(rel) {
+    let e = artImgs.get(rel);
+    if (!e) { e = { img: new Image(), ok: false }; e.img.onload = () => { e.ok = true; }; e.img.src = assetUrl(app, rel); artImgs.set(rel, e); }
+    return e.ok ? e.img : null;
+  }
   function drawBg(ctx, W, H, ax, ay, z) {
     const bg = BGS[bgIdx];
-    if (bg === 'checker') {
-      const s = 12;
-      for (let y = 0; y < H; y += s) for (let x = 0; x < W; x += s) { ctx.fillStyle = ((x / s + y / s) & 1) ? '#26352b' : '#1d2a21'; ctx.fillRect(x, y, s, s); }
-    } else if (bg === 'dark') { ctx.fillStyle = '#0b0f0c'; ctx.fillRect(0, 0, W, H); }
-    else if (bg === 'light') { ctx.fillStyle = '#d9e2dc'; ctx.fillRect(0, 0, W, H); }
-    else if (bg === 'grass') { ctx.fillStyle = '#3c8d3c'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = '#ffffff22'; ctx.fillRect(0, ay, W, 2); }
-    else {
+    ctx.clearRect(0, 0, W, H);
+    if (BG_ART[bg]) {
+      const img = artImg(BG_ART[bg]);
+      if (img) { ctx.imageSmoothingEnabled = false; for (let y = 0; y < H; y += img.naturalHeight) for (let x = 0; x < W; x += img.naturalWidth) ctx.drawImage(img, x, y); }
+    } else {
       const st = stages()[stageIdx];
       const img = stageImg(st);
-      ctx.fillStyle = '#111'; ctx.fillRect(0, 0, W, H);
       if (img) {
         const ar = st.arena || { x: 0, y: 0, w: img.naturalWidth, h: img.naturalHeight };
         const wx = ar.x + ar.w / 2, wy = ar.y + ar.h * 0.55;
         ctx.imageSmoothingEnabled = false;
         ctx.drawImage(img, ax - wx * z, ay - wy * z, img.naturalWidth * z, img.naturalHeight * z);
-        ctx.strokeStyle = '#ffd23f88'; ctx.lineWidth = 1;
-        ctx.strokeRect(ax - wx * z + ar.x * z, ay - wy * z + ar.y * z, ar.w * z, ar.h * z);
       } else {
-        ctx.fillStyle = '#9db8a3'; ctx.font = '13px sans-serif';
+        ctx.fillStyle = '#d0cccc'; ctx.font = '19px bysbody';
         ctx.fillText(st ? (img === false ? 'stage image missing: ' + st.bg : 'loading ' + st.bg + ' ...') : 'no stages.json yet', 12, 24);
       }
     }
@@ -152,7 +156,7 @@ function register(app) {
     const ax = Math.round(W / 2), ay = Math.round(H * 0.78);
     drawBg(ctx, W, H, ax, ay, z);
     // ground shadow
-    ctx.fillStyle = '#0005'; ctx.beginPath(); ctx.ellipse(ax, ay, 10 * z, 3.5 * z, 0, 0, 6.3); ctx.fill();
+    drawIsoShadow(ctx, ax, ay, 20 * z, 7 * z, 0.35);   // ISO fx68 ground-shadow oval
     const f = currentFrame(now);
     let cap = kidId + '  ' + kidName(app, kidId);
     if (!sprites) cap += '\n' + (spritesErr || 'loading engine/sprites.js ...');
@@ -163,15 +167,9 @@ function register(app) {
         const colored = sprites.getColored(kidObj, rgb);
         sprites.drawFrame(ctx, kidObj, colored, f.frameIdx, ax, ay, { flip: f.flip, scale: z });
         const fr = kidObj.frames[f.frameIdx];
-        if (showAnchor) {
-          if (fr) {
-            ctx.strokeStyle = '#4cf0ff'; ctx.lineWidth = 1;
-            const bx = f.flip ? ax - (fr.ox + fr.w) * z : ax + fr.ox * z;
-            ctx.strokeRect(Math.round(bx) + 0.5, Math.round(ay + fr.oy * z) + 0.5, fr.w * z, fr.h * z);
-          }
-          ctx.strokeStyle = '#ff3d6e'; ctx.lineWidth = 1;
-          ctx.beginPath(); ctx.moveTo(ax - 14, ay + 0.5); ctx.lineTo(ax + 14, ay + 0.5); ctx.moveTo(ax + 0.5, ay - 14); ctx.lineTo(ax + 0.5, ay + 14); ctx.stroke();
-          ctx.fillStyle = '#ff3d6e'; ctx.fillRect(ax - 2, ay - 2, 5, 5);
+        if (showAnchor) {   // feet point = the ISO cross cursor (ui/cursors/cross.png)
+          const cr = artImg('ui/cursors/cross.png');
+          if (cr) { ctx.imageSmoothingEnabled = false; ctx.drawImage(cr, ax - cr.naturalWidth / 2, ay - cr.naturalHeight / 2); }
         }
         cap += '\n' + (animMode === 'raw' ? 'raw akos ' : '') + f.name + '  dir ' + f.dir + (dirIdx === 8 ? ' (auto)' : '') + '  frame ' + (f.n ? (f.i + 1) + '/' + f.n : '-') + ' (atlas #' + f.frameIdx + (fr ? ', ' + fr.w + 'x' + fr.h + ', ox ' + fr.ox + ' oy ' + fr.oy : ', no such frame') + ')';
         cap += '\ncostume ' + setIdx + ': ' + colorSetName(app, kidId, setIdx) + '   x' + z + '   ' + (speed() === 0 ? 'paused' : speed() + 'x speed');
@@ -223,7 +221,7 @@ function register(app) {
         if (BGS[bgIdx] === 'stage' && stages().length > 1 && ((d > 0 && stageIdx < stages().length - 1) || (d < 0 && stageIdx > 0))) stageIdx += d;
         else { bgIdx = wrap(bgIdx, d, BGS.length); if (BGS[bgIdx] === 'stage') stageIdx = d < 0 ? Math.max(0, stages().length - 1) : 0; }
       }, 'cy-bg'),
-      cyc('Anchor', () => (showAnchor ? 'Shown (feet point + frame box)' : 'Hidden'), () => { showAnchor = !showAnchor; }, 'cy-anchor'));
+      cyc('Anchor', () => (showAnchor ? 'Shown (feet point)' : 'Hidden'), () => { showAnchor = !showAnchor; }, 'cy-anchor'));
   }
   function stepKid(d) {
     const l = kidList(app); if (!l.length) return;
@@ -323,7 +321,7 @@ function register(app) {
     if (!l.length) return [h('div', { class: 'pf-empty', text: 'stages.json is not available yet (no stages to preview).' })];
     return [h('div', { class: 'tl-note', text: l.length + ' stages. Click one to use it as the Test Lab background.' }),
       h('div', { class: 'tl-stages' }, l.map((s, i) => h('button', { class: 'tl-stage' + (BGS[bgIdx] === 'stage' && stageIdx === i ? ' sel' : ''), type: 'button', 'data-nav': true, title: s.id + '  ' + s.w + 'x' + s.h + (s.music ? '  music ' + s.music : ''),
-        onclick: () => { stageIdx = i; bgIdx = BGS.indexOf('stage'); refreshAll(); if (s.music) { try { labMusic = true; app.audio.playMusic(s.music, { loop: true }); } catch (e) { /* ignore */ } } } },
+        onclick: () => { stageIdx = i; bgIdx = BGS.indexOf('stage'); refreshAll(); if (s.ambience) { try { labMusic = true; app.audio.playMusic(s.ambience, { loop: true, vol: 1 }); } catch (e) { /* ignore */ } } } },
       h('div', { class: 'th' }, app.imgEl ? app.imgEl(s.thumb || s.bg, { alt: s.name, short: 'thumb missing' }) : h('span', { text: 'thumb' })), h('span', { text: s.name || s.id })))),
       h('div', { class: 'tl-note', text: 'Choosing a stage also plays its suggested music. Stop it in the Audio tab.' })];
   }

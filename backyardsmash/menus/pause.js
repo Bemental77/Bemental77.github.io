@@ -1,8 +1,10 @@
 // menus/pause.js — pause overlay used by the battle screen (resume / restart / quit) with a short reminder of the
 // platform-fighter controls for the controllers in this match. Also exposes screen id 'pause'
 // (app.go('pause') just returns to the battle that is running, or the main menu).
+// The menu carries a Volume slider row (the same Master setting as the bar at the bottom of every screen, with a mute button) and a Sound button that opens the Sound panel.
 import { app, h } from '../app.js';
 import { Nav } from './nav.js';
+import { sliderRow, openSoundPanel, toggleMute, SPK_ON, SPK_OFF } from '../soundpanel.js';
 
 const TIPS = [
   ['L-cancel', 'press shield just before you land from an aerial: half the landing lag.'],
@@ -13,6 +15,20 @@ const TIPS = [
 ];
 
 /** one line per human controller in the running match: "P1 Keyboard 1 (WASD)  Move W A S D - C-stick T F G H - Attack J ..." */
+/** the pause menu's sound controls: Volume (data-nav-adjust: Left / Right, a drag, - / +) with a mute button, and 'Sound' -> the Sound panel. Exported so other pause menus can use the same two items. */
+export function soundItems() {
+  const mini = h('span', { class: 'ab-mini', role: 'button', 'aria-label': 'Mute sound' });
+  const paint = () => { const m = !!(app.settings && app.settings.muted); mini.innerHTML = m ? SPK_OFF : SPK_ON; mini.title = (m ? 'Unmute' : 'Mute') + ' (M)'; mini.setAttribute('aria-pressed', m ? 'true' : 'false'); };
+  mini.addEventListener('pointerdown', e => e.stopPropagation());
+  mini.addEventListener('click', e => { e.stopPropagation(); toggleMute(); paint(); });
+  const row = sliderRow({ key: 'masterVol', label: 'Volume', extra: mini });
+  paint();
+  let seen = false;
+  const off = app.on('volume', () => { if (row.isConnected) { seen = true; paint(); } else if (seen) off(); });
+  const btn = h('div', { class: 'btn big', 'data-nav': true, onclick: e => openSoundPanel(e.currentTarget), text: 'Sound' });
+  return [row, btn];
+}
+
 function controlLines() {
   const cfg = app.lastConfig, out = [], seen = new Set();
   if (!cfg || !Array.isArray(cfg.players)) return out;
@@ -31,7 +47,7 @@ function controlLines() {
 }
 
 /** createPauseMenu({ onResume, onRestart, onQuit, onSelect, info }) -> overlay element (append it inside the screen element). */
-export function createPauseMenu({ onResume, onRestart, onQuit, onSelect, info, selectLabel }) {
+export function createPauseMenu({ onResume, onRestart, onQuit, onSelect, info, selectLabel, onControls }) {
   const item = (t, fn, def) => h('div', { class: 'btn big', 'data-nav': true, 'data-nav-default': def ? true : null, onclick: fn, text: t });
   const ctl = controlLines();
   const ov = h('div', { class: 'pause-ov' },
@@ -43,8 +59,10 @@ export function createPauseMenu({ onResume, onRestart, onQuit, onSelect, info, s
           item('Resume', onResume, true),
           item('Restart match', onRestart),
           onSelect ? item(selectLabel || 'Change characters', onSelect) : null,
+          ...soundItems(),
+          item('Controls', () => { (onControls || (() => app.openControls && app.openControls()))(); }),
           app.touchMode() && app.canFullscreen && app.canFullscreen() ? item(app.isFullscreen() ? 'Exit full screen' : 'Full screen', () => { app.toggleFullscreen(); }) : null,
-          item('Quit to main menu', onQuit)),
+          item('Quit to main menu', async () => { let ok = true; try { if (app.yesNo) ok = await app.yesNo('Quit this match? You forfeit it and it cannot be brought back.', { yes: 'YES, QUIT', no: 'NO' }); } catch (e) {} if (ok) onQuit(); })),
         h('div', { class: 'pause-help' },
           h('h3', { text: 'Controls' }),
           ...(ctl.length ? ctl : [h('div', { class: 'hint', text: 'CPU match: no human controllers.' })]),

@@ -1,0 +1,85 @@
+/* audiobar.css — the AUDIO BAR (audiobar.js) and the SOUND panel (soundpanel.js). Mirrors pokemonarena/audiobar.css: one rule per size.
+
+   WHERE THE BAR LIVES
+     menus, wide                     bottom-right, floating:  [mute] [slider 110 px] 70% [sound]. Every screen keeps a strip free under its content (--ab-h) so nothing sits behind it.
+                                     On a touch screen it sits left of the full screen button (body[data-fsbtn="1"], set by mobile.js).
+     narrower than 760 px / short    compact: a 72 px slider, no percent
+     phone held upright (<= 600 px)  the bar spans the bottom, the slider stretches, the percent is back
+     in a match                      (body[data-screen="battle"], and the football game: .fbg-wrap) the bar moves to the TOP RIGHT beside the pause button, smaller and see-through
+   Every target is 40 css px, 44 on a touch screen. Colours are the shell's own custom properties (style.css :root). */
+
+body { --ab-h: 54px; --ab-btn: 40px; }
+body[data-touch="1"] { --ab-h: 62px; --ab-btn: 44px; }
+
+.audiobar { position: fixed; z-index: 62; bottom: max(6px, env(safe-area-inset-bottom)); right: max(8px, env(safe-area-inset-right)); display: flex; align-items: center; gap: 6px; padding: 3px 6px; box-sizing: border-box;
+  background: #000b; border: 2px solid transparent; color: var(--text, #f8f8f8); font-family: inherit; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+.audiobar * { box-sizing: border-box; }
+body[data-fsbtn="1"] .audiobar { right: calc(max(8px, env(safe-area-inset-right)) + 54px); }
+
+/* every screen keeps the strip under its content free (the battle and the football game are full-bleed and have their own HUD, so they are left alone) */
+body:not([data-screen="battle"]):not(:has(.fbg-wrap)) .screen:not(.screen-battle) { padding-bottom: calc(max(8px, env(safe-area-inset-bottom)) + var(--ab-h)); }
+body:not([data-screen="battle"]):not(:has(.fbg-wrap)) .title-foot { bottom: calc(max(8px, env(safe-area-inset-bottom)) + var(--ab-h)) !important; }
+
+.ab-btn { height: var(--ab-btn); min-width: var(--ab-btn); padding: 0 6px; flex: 0 0 auto; display: inline-grid; place-items: center; font: inherit; color: var(--text, #f8f8f8); background: var(--panel2, #006000);
+  border: 2px solid transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.ab-btn:hover { background: #007400; }
+.ab-btn:focus-visible, .ab-vol:focus-visible { filter: brightness(1.35); }
+.ab-btn[aria-expanded="true"] { background: #007400; }
+.audiobar[data-muted="1"] .ab-mute { color: #fc7474; }
+.audiobar[data-muted="1"] .ab-vol { opacity: .5; }
+.audiobar .ab-vol { width: 110px; height: var(--ab-btn); margin: 0; flex: 0 0 auto; accent-color: var(--accent, #f8f000); cursor: pointer; touch-action: none; background: transparent; }
+.ab-val { flex: 0 0 auto; min-width: 42px; text-align: right; font-weight: 900; font-size: 19px; font-family: bysbody; font-variant-numeric: tabular-nums; color: var(--text, #f8f8f8); }
+.audiobar[data-muted="1"] .ab-val { color: #fc7474; }
+
+/* ---- narrower than a desktop, and phones held sideways: the same bar, a shorter slider, no percent ---- */
+@media (max-width: 760px), (max-height: 500px) {
+  .audiobar .ab-vol { width: 72px; }
+  .ab-val { display: none; }
+}
+/* ---- a phone held upright: the bar spans the bottom, the slider stretches ---- */
+@media (max-width: 600px) and (min-height: 501px) {
+  .audiobar { left: max(8px, env(safe-area-inset-left)); }
+  .audiobar .ab-vol { flex: 1 1 auto; width: auto; min-width: 0; }
+  .ab-val { display: block; }
+}
+
+/* ---- in a match: top right, beside the pause button, smaller and see-through ---- */
+body[data-screen="battle"] .audiobar, body:has(.fbg-wrap) .audiobar { bottom: auto; top: max(8px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); left: auto; opacity: .82; padding: 2px 4px; gap: 4px; }
+body[data-screen="battle"] .audiobar:hover, body:has(.fbg-wrap) .audiobar:hover, body[data-screen="battle"] .audiobar:focus-within, body:has(.fbg-wrap) .audiobar:focus-within { opacity: 1; }
+body[data-touch="1"][data-screen="battle"] .audiobar, body[data-touch="1"]:has(.fbg-wrap) .audiobar { right: calc(max(10px, env(safe-area-inset-right)) + 62px); }   /* the pause button is 52 px wide at the right edge */
+body[data-screen="battle"] .audiobar .ab-vol, body:has(.fbg-wrap) .audiobar .ab-vol { width: 72px; flex: 0 0 auto; min-width: 0; }
+body[data-screen="battle"] .ab-val, body:has(.fbg-wrap) .ab-val { display: none; }
+
+/* ---- the SOUND panel ---- */
+.snd-ov { position: fixed; inset: 0; z-index: 2100; background: #000b; display: flex; align-items: center; justify-content: center; padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); overflow-y: auto; }
+.snd-box { width: min(94vw, 560px); max-height: 100%; overflow-y: auto; margin: auto; background: #044000; border: 3px solid transparent; padding: 16px 20px; display: flex; flex-direction: column; gap: 8px; color: var(--text, #f8f8f8); }
+.snd-box h2 { text-align: center; color: var(--accent, #f8f000); margin: 0 0 2px; }
+.snd-note { margin: 0; min-height: 18px; text-align: center; font-size: 19px; font-family: bysbody; color: var(--dim, #d0cccc); }
+.snd-note[data-tone="warn"] { color: var(--accent, #f8f000); }
+.snd-box .orow b { flex: 0 0 130px; }
+.snd-box .hint { text-align: center; }
+.snd-line { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.snd-line .btn svg { flex: none; }
+.snd-box .btn[data-muted="1"] { color: #fc7474; }
+.vrow[data-muted="1"] .bar { opacity: .45; }
+@media (max-width: 520px) { .snd-box { padding: 12px; } .snd-box .orow { gap: 8px; padding: 6px 8px; } .snd-box .orow b { flex: 0 0 82px; font-size: 19px; font-family: bysbody; } .snd-box .orow .num { min-width: 46px; font-size: 19px; font-family: bysbody; } }
+/* a phone held sideways: everything fits without scrolling */
+@media (max-height: 520px) {
+  .snd-box { padding: 6px 14px 8px; gap: 3px; }
+  .snd-box h2 { font-size: 19px; font-family: bysbody; margin: 0; }
+  .snd-box .hint, .snd-note:not([data-tone="warn"]) { display: none; }
+  body .snd-box .orow { min-height: 40px; padding: 1px 8px; }
+  .snd-box .btn { min-height: 38px; padding: 4px 14px; }
+  body[data-touch="1"] .snd-box .btn { min-height: 42px; }
+}
+/* a row inside the pause menu */
+.pause-menu .orow.vrow { min-height: 46px; padding: 4px 8px; gap: 8px; }
+.pause-menu .orow.vrow b { flex: 0 0 auto; font-size: 19px; font-family: bysbody; }
+.pause-menu .orow.vrow .val { gap: 6px; min-width: 0; }
+.pause-menu .orow.vrow .bar { min-width: 40px; }
+.pause-menu .orow.vrow .ar { padding: 2px 8px; }
+.pause-menu .orow.vrow .num { min-width: 44px; font-size: 19px; font-family: bysbody; }
+.pause-menu .vrow .ab-mini { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border: 2px solid transparent; background: #0005; color: var(--text, #f8f8f8); cursor: pointer; }
+.pause-menu .vrow[data-muted="1"] .ab-mini { color: #fc7474; }
+@media (prefers-reduced-motion: reduce) { .audiobar *, .snd-ov * { transition: none !important; animation: none !important; } }
+.pause-menu .orow.vrow { grid-column: 1 / -1; }

@@ -1,5 +1,6 @@
-// menus/options.js — volumes, stocks, time, default CPU level, tap jump (gamepads), fullscreen. Persists via app.saveSettings().
+// menus/options.js — Master / Music / SFX / Voice volume, mute, a Sound panel button, stocks, time, default CPU level, tap jump (gamepads), fullscreen. Persists via app.saveSettings().
 import { app, h } from '../app.js';
+import { openSoundPanel, sliderRow } from '../soundpanel.js';
 
 const TIMES = [null, 60, 120, 180, 240, 300, 420, 600];
 const timeLabel = t => (t == null ? 'Off' : (t / 60) + ' min');
@@ -16,6 +17,7 @@ app.registerScreen('options', {
       const left = h('span', { class: 'ar', text: '<' }), right = h('span', { class: 'ar', text: '>' });
       const r = h('div', { class: 'orow', 'data-nav': true, 'data-nav-adjust': true, role: 'slider' }, h('b', null, label, extra.sub ? h('small', { text: extra.sub }) : null), h('div', { class: 'val' }, left, bar, num, right));
       const paint = () => { const v = get(); num.textContent = extra.fmt ? extra.fmt(v) : String(v); if (bar) bar.firstChild.style.width = Math.round(v * 100) + '%'; };
+      r._paint = paint;
       const change = d => { set(d); app.saveSettings(); paint(); if (extra.after) extra.after(); };
       r.addEventListener('nav-adjust', e => change(e.detail.dir));
       left.addEventListener('click', e => { e.stopPropagation(); change(-1); });
@@ -27,9 +29,12 @@ app.registerScreen('options', {
       paint(); rows.push(r); return r;
     }
     const vol = (label, key, ch) => row(label, () => s[key], (d, abs) => { s[key] = abs != null ? abs : clamp(Math.round((s[key] + d * 0.05) * 100) / 100, 0, 1); }, 'vol', { fmt: v => Math.round(v * 100) + '%', after: () => { app.sfx(ch); } });
+    // MASTER first: the same row (and the same stored setting) as the always-visible volume bar and the Sound panel. Muting never moves it; moving it up while muted unmutes.
+    rows.push(sliderRow({ key: 'masterVol', label: 'Master volume', sub: 'Same as the bar at the bottom of every screen' }));
     vol('Music volume', 'musicVol', 'uiMove');
     vol('SFX volume', 'sfxVol', 'uiSelect');
     vol('Voice volume', 'voiceVol', 'uiMove');
+    row('Sound', () => !!s.muted, () => { s.muted = !s.muted; }, 'n', { fmt: v => (v ? 'Muted' : 'On'), sub: 'Mute without moving any slider (M key on every screen)' });
     row('Stocks', () => s.stocks, d => { s.stocks = clamp(s.stocks + d, 1, 99); }, 'n');
     row('Time limit', () => s.time, d => { const i = TIMES.indexOf(s.time); s.time = TIMES[(Math.max(0, i) + d + TIMES.length) % TIMES.length]; }, 'n', { fmt: timeLabel });
     row('Default CPU level', () => s.cpuLevel, d => { s.cpuLevel = clamp(s.cpuLevel + d, 1, 9); }, 'n');
@@ -41,11 +46,15 @@ app.registerScreen('options', {
     el.append(
       h('div', { class: 'topbar' }, h('h1', { text: 'Options' }), h('div', { class: 'grow' }), h('div', { class: 'hint', html: '<kbd>Left</kbd>/<kbd>Right</kbd> change &nbsp; <kbd>Esc</kbd> back' })),
       h('div', { class: 'opt-list' }, ...rows,
+        h('div', { class: 'btn', 'data-nav': true, onclick: e => openSoundPanel(e.currentTarget), text: 'Sound panel (Master, Music, Effects, Voices, tests)' }),
         h('div', { class: 'btn', 'data-nav': true, onclick: () => app.go('controls'), text: 'Controls (view mapping)' }),
-        h('div', { class: 'btn danger', 'data-nav': true, onclick: () => { Object.assign(app.settings, { musicVol: 0.6, sfxVol: 0.8, voiceVol: 0.8, stocks: 3, time: null, cpuLevel: 5, tapJump: true, touchUI: 'auto', touchSize: 1 }); app.saveSettings(); app.go('options', {}, { replace: true }); app.toast('Options reset to defaults'); }, text: 'Reset options to defaults' }),
+        h('div', { class: 'btn danger', 'data-nav': true, onclick: () => { Object.assign(app.settings, { masterVol: 0.7, muted: false, musicVol: 0.6, sfxVol: 0.8, voiceVol: 0.8, stocks: 3, time: null, cpuLevel: 5, tapJump: true, touchUI: 'auto', touchSize: 1 }); app.saveSettings(); app.go('options', {}, { replace: true }); app.toast('Options reset to defaults'); }, text: 'Reset options to defaults' }),
         h('div', { class: 'btn', 'data-nav': true, onclick: () => app.back(), text: 'Back' }),
       ),
     );
     app.music('menu');
+    // the bar, the M key, another tab or the Sound panel moved a volume: show it
+    this._off = app.on('volume', () => { for (const r of rows) if (r._paint && r.isConnected) r._paint(); });
   },
+  unmount() { if (this._off) { this._off(); this._off = null; } },
 });
