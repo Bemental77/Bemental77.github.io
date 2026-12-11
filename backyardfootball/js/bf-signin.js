@@ -206,7 +206,11 @@
     if (S.manual || S.cancel) return 'manual';
     if (!S.loginOK) { S.phase = 'failed'; status('Could not sign in automatically (' + (S.lastError || 'unknown') + '). Press Retry, or "I will sign in myself".', true); return 'failed'; }
     S.phase = 'signed in';
-    const hub = await root.BFScreens.waitFor(['jrsn'], 20000); // the game answers the login by loading its hub screen
+    let hub = await root.BFScreens.waitFor(['jrsn'], 20000); // the game answers the login by loading its hub screen
+    if (!hub) { // a returning coach's hub (own profile card, record, customised face) does not look like the reference: the game accepted the login, so if it has left its sign-in screens, count that as the hub
+      let n = {}; try { n = root.BFScreens.now(); } catch (e) {} S.hubScores = n.all || null; S.hubScreen = n.name || '';
+      if (n.name !== 'signin' && n.name !== 'reg') { hub = 'guess'; S.hubGuess = true; }
+    }
     if (!hub) { S.phase = 'failed'; S.lastError = 'the game did not reach the JrSN hub'; status('The game did not reach the JrSN hub. Press Retry.', true); return 'failed'; }
     S.hubAt = Date.now(); status('Signed in as ' + S.expect.user + '.'); setTimeout(() => { if (barEl && S.phase === 'signed in') barEl.hidden = true; }, 6000);
     return 'ok';

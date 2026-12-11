@@ -62,7 +62,7 @@
       while (!dead() && C('>game0:enter_area') === e0) {
         const s = scr(), t = Date.now(); if (s !== lastScr) { lastScr = s; since = t; }
         if (t - since > 600 && (s !== clickedOn || t - lastClick > 6500)) { // act on a screen that has stayed for a moment; the same screen again only after 6.5 s (the click did not take), a new screen at once
-          if (s === 'jrsn') { L('click hub'); await click(575, 438); lastClick = Date.now(); clickedOn = s; }
+          if (s === 'jrsn' || (s === '' && window.BFSignIn && BFSignIn.state.hubGuess)) { L('click hub' + (s ? '' : ' (screen not recognised, signed in)')); await click(575, 438); lastClick = Date.now(); clickedOn = s; }
           else if (s === 'world') { L('click Easy Streets'); await click(195, 162); lastClick = Date.now(); clickedOn = s; }
           else if (s === 'easy') { L('click Mountain Aire'); await click(250, 186); lastClick = Date.now(); clickedOn = s; }
         }
