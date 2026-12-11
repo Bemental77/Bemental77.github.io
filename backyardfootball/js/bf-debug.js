@@ -93,7 +93,7 @@
       else if (!bf.bridge) s = 'Match found, loading the game';
       else if (bf.matchStarted) { s = 'Match in progress'; show = Date.now() - bf.matchStarted < 6000; }
       else if (S && S.phase && S.phase !== 'signed in' && S.phase !== 'idle' && !(bf.auto && bf.auto.abort)) s = 'Signing in: ' + (S.note || S.phase).slice(0, 90);
-      else if (bf.auto && !bf.auto.done && !bf.auto.abort) s = 'Starting match (step ' + bf.auto.step + '/' + bf.auto.total + ')';
+      else if (bf.auto && !bf.auto.done && !bf.auto.abort) s = (bf.auto.label || 'Starting match') + ' (step ' + bf.auto.step + '/' + bf.auto.total + ')';
       else if (bf.auto && bf.auto.abort) { s = 'Auto start stopped (' + bf.auto.abort + ')'; bad = true; }
       else if (bf.auto && bf.auto.done) { s = 'Match in progress'; show = Date.now() - (bf.auto.doneAt || 0) < 6000; } // the sign-in clicks are finished and the game is running: do not keep a red "Starting match [300s]" on screen for the whole match (the opponent's game does not always send game_started)
       else s = 'Starting match';

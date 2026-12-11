@@ -281,11 +281,14 @@
 
   // ---------- engine (booted after the player picks single player or online) ----------
   let startEv = null, bridge = null, onlineMod = null, booted = false;
+  // the online engine runs with --debuglevel=0 so the game's own print-debug lines ('DEBUG: ...') reach the page: js/bf-flow.js reads them to know where the game is. Most of them are noise (about 3 a second):
+  // only the few that matter go into the console / debug log.
+  const dbgNoise = t => { t = String(t); return t.charCodeAt(0) === 68 && t.startsWith('DEBUG:') && !/RUNNING-PLAY|PLAY-OVER|setting up kickoff|playbook array|play name|Hit Esc|Received challenge|button sound 66|Peer connected/.test(t); };
   function boot(isOnline) {
     if (booted) return; booted = true; bf.online = !!isOnline;
     $('bar').hidden = false; $('choose').hidden = true;
     window.Module = {
-      canvas: cv, noInitialRun: true, print: t => { console.log(t); bf.onEngineText && bf.onEngineText(t); }, printErr: t => { console.log('E:' + t); bf.onEngineText && bf.onEngineText(t); },
+      canvas: cv, noInitialRun: true, print: t => { if (!dbgNoise(t)) console.log(t); bf.onEngineText && bf.onEngineText(t); }, printErr: t => { if (!dbgNoise(t)) console.log('E:' + t); bf.onEngineText && bf.onEngineText(t); },
       onExit: c => { bf.exitCode = c; if (c !== 0) fail(new Error('Game exited with code ' + c)); else { bf.sess.clear(); gate.style.display = ''; msg.textContent = 'Game closed. Reload to play again.'; $('play').hidden = true; } },
       onAbort: w => fail(new Error('Engine aborted: ' + w)),
       preRun: [function () {
@@ -308,7 +311,7 @@
     if (mainCalled) return; mainCalled = true;
     if (bf.warmP && !(bf.warm && bf.warm.finished)) { msg.textContent = 'Loading game data (' + bf.warm.done + '/' + bf.warm.total + ')...'; const iv = setInterval(() => { msg.textContent = 'Loading game data (' + bf.warm.done + '/' + bf.warm.total + ')...'; }, 300); await Promise.race([bf.warmP, sleepMs(90000)]); clearInterval(iv); } // the gate stays up (with its progress bar) until the data for the first frame is here
     gate.style.display = 'none'; layout(); cv.focus(); watchFirstFrame();
-    setTimeout(() => { bf.started = true; try { Module.callMain(['--config=/scummvm.ini', '--path=/game'].concat(qs.has('dbg') ? ['--debuglevel=5'] : []).concat(qs.has('launcher') ? [] : ['football'])); } catch (e) { fail(e); gate.style.display = ''; } }, 30);
+    setTimeout(() => { bf.started = true; try { Module.callMain(['--config=/scummvm.ini', '--path=/game'].concat(qs.has('dbg') ? ['--debuglevel=5'] : bf.online ? ['--debuglevel=0'] : []).concat(qs.has('launcher') ? [] : ['football'])); } catch (e) { fail(e); gate.style.display = ''; } }, 30);
     bf.resumeAudio();
   }
   // the canvas is black until the engine draws; say so on screen (and in the debug log) instead of leaving a silent black page
@@ -391,7 +394,7 @@
       log: t => { (bf.blog = bf.blog || []).push(((Date.now() - bf.bridgeAt) / 1000).toFixed(1) + 's ' + t); if (bf.blog.length > 300) bf.blog.shift(); } });
     bf.bridge = bridge;
     // the engine is initialised but main() has not run: write the profile's coach into the game's coach list first (bf-signin.js seed), then start
-    Promise.resolve(window.BFSignIn && BFSignIn.seed ? BFSignIn.seed(Module.FS, mine) : null).catch(e => { bf.seedError = String(e && e.message || e); }).then(() => callMain()).then(() => autoPilot(ev));
+    Promise.resolve(window.BFSignIn && BFSignIn.seed ? BFSignIn.seed(Module.FS, mine, { cheat: ev.slot === 0 && qs.get('draft') !== '1' }) : null).catch(e => { bf.seedError = String(e && e.message || e); }).then(() => callMain()).then(() => autoPilot(ev));
   }
   async function openLobby(inv) {
     inv = inv || (bf.resume && bf.resume.join ? { code: bf.resume.join, host: !!bf.resume.host } : null);
@@ -490,69 +493,12 @@
     else if (bf.resume && bf.resume.mode === 'online' && bf.resume.entered && !entered) { const nm0 = online.me.name; online.setName(bf.resume.name || nm0); if (bf.resume.name && bf.resume.name !== nm0) online.me._typed = true; bf.sess.set({ mode: 'online', name: online.me.name, entered: true }); online.start(); entered = true; render(); } // refresh: back into the lobby under the same name
   }
   bf.autoStatus = '';
-  // AUTO-CONNECT: the game's own online mode wants a sign-in, the neighborhood map, a phone call and a team draft. This replays those clicks
-  // (same input path as a mouse) so both players land in the same match without clicking. ?auto=0 turns it off. Slot 0 calls, slot 1 answers.
+  // AUTO-CONNECT: the game's own online mode wants a sign-in, the neighborhood map, a phone call and then the game's own screens up to the kickoff. js/bf-flow.js does all of it with NO clicks from the
+  // player: closed-loop (it waits for what the game sent / printed / drew before the next step; see the notes at the top of that file). ?auto=0 turns it off. Slot 0 calls, slot 1 answers.
   function autoPilot(ev) {
     if (qs.get('auto') === '0') return;
-    const slot = ev.slot, me = slot === 0 ? 'a' : 'b', nm = (onlineMod.online.me.name.toLowerCase().replace(/[^a-z0-9]/g, '') || 'coach').slice(0, 8);
-    const sl = ms => new Promise(r => setTimeout(r, ms));
-    const clk = async (x, y) => { moveTo(x - 30, y); await sl(500); fire('mousedown', 0); await sl(150); fire('mouseup', 0); };
-    const esc = async () => { syn('keydown', 'Escape', 'Escape', 27); await sl(40); syn('keyup', 'Escape', 'Escape', 27); };
-    const typ = async s => { for (const ch of s) { const up = ch.toUpperCase(), kc = up.charCodeAt(0); syn('keydown', ch, 'Key' + up, kc); await sl(40); syn('keyup', ch, 'Key' + up, kc); await sl(250); } };
-    // SETTLE: instead of sleeping a fixed time after a click, wait until the game screen (canvas thumbnail, js/bf-screens.js) has CHANGED from before the click and then stayed
-    // still for STILL ms. Never longer than `cap` (the old fixed sleep), never shorter than FLOOR. needChange=false = just wait for the screen to be still.
-    // The menus are animated (crowd, cursor), so "the whole screen is still" never happens. What is reliable: a click that does something makes a SPIKE in how much of the picture changes
-    // between two samples (>8% of the thumbnail cells in 100 ms; ambient animation stays under about 6%). Settled = a spike was seen and then 1 s without another. A click with no spike
-    // (a highlight only) waits NOSPIKE ms. Never longer than cap, never shorter than FLOOR.
-    const FLOOR = 400, STILL = 1000, POLL = 100, SPIKE = 0.08, NOSPIKE = 1200;
-    const diff = (a, b) => { if (!a || !b) return 0; let n = 0, d = 0; for (let i = 0; i < a.length; i += 4) { n++; if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 60) d++; } return d / n; };
-    const snap = () => { try { const t = window.BFScreens && BFScreens.thumb(); return t ? new Uint8ClampedArray(t) : null; } catch (e) { return null; } };
-    const settle = async (cap, base, needSpike) => {
-      const t0 = Date.now(); cap = Math.max(cap, FLOOR); let prev = snap(), seen = false, last = t0; const L = (bf.auto.sl = bf.auto.sl || []);
-      for (;;) {
-        await sl(POLL); const now = Date.now(), cur2 = snap(), el = now - t0;
-        if (cur2 && prev) { const dp = diff(prev, cur2); if (dp > SPIKE || (!seen && base && diff(base, cur2) > 0.12)) { seen = true; last = now; } prev = cur2; }
-        if (seen && now - last >= STILL && el >= FLOOR) { L.push(['spike', cap, el]); return 'spike'; }
-        if (!seen && el >= Math.min(cap, needSpike ? NOSPIKE : FLOOR + 400)) { L.push(['quiet', cap, el]); return 'quiet'; }
-        if (el >= cap) { L.push(['cap', cap, el]); return 'cap'; }
-      }
-    };
-    const clkS = async (x, y, cap) => { const base = snap(); await clk(x, y); return settle(cap, base, true); };
-    const br = () => window.bf && bf.bridge;
-    const sync = async tag => { try { br().sendSync(tag); await sl(250); br().sendSync(tag); } catch (e) {} };
-    const waitPeer = async (tag, cap) => { const t0 = Date.now(), P = () => (window.BFSignIn && BFSignIn.state.peerSync || {})[tag]; while (!P() && Date.now() - t0 < cap && !bf.auto.abort) await sl(100); const got = !!P(); await settle(2500, null, false); return got; };
-    // each step: who acts, the clicks [x, y, cap = the old sleep after that click], and capPeer = how long the other player waits for the acting player's sync (the old fixed wait + 4 s of slack)
-    const A = (who, acts, capPeer) => ({ who, acts, capPeer: capPeer + 4000 });
-    const steps = [
-      { who: '*' },
-      A('a', [[500, 195, 2500], [215, 440, 3000]], 6800),
-      A('b', [[215, 440, 3000], [615, 440, 10000]], 14300),
-      A('a', [[625, 440, 400]], 700), A('b', [[625, 440, 4000]], 4700), A('b', [[255, 420, 8000]], 8700), A('b', [[440, 170, 3500]], 4200), A('b', [[308, 423, 3500]], 4200),
-      A('a', [[240, 190, 2500]], 3200), A('a', [[308, 423, 3500]], 4200), A('b', [[180, 190, 2500]], 3200), A('b', [[308, 423, 3500]], 4200),
-    ];
-    for (const p of [[130, 200], [400, 190], [520, 215], [580, 215]]) steps.push(A('a', [[p[0], p[1], 2200]], 2900), A('a', [[308, 423, 3000]], 3700), A('b', [[p[0], p[1], 2200]], 2900), A('b', [[308, 423, 3000]], 3700));
-    for (const [pa, pb] of [[[310, 110], [250, 180]], [[450, 260], [380, 280]], [[590, 170], [640, 200]]]) steps.push(A('a', [[pa[0], pa[1], 2000]], 2700), A('a', [[308, 423, 2800]], 3500), A('b', [[pb[0], pb[1], 2000]], 2700), A('b', [[308, 423, 2800]], 3500));
-    steps.push({ who: '', wait: 35000 }, A('a', [[615, 435, 400]], 700), A('b', [[615, 435, 3000]], 3700));
-    bf.auto = { me, name: nm, step: 0, total: steps.length, done: false, log: [], t0: Date.now() };
-    toast('Auto-connecting you to your opponent... then pick your players yourself. (?auto=0 = do it by hand)');
-    (async () => {
-      for (let i = 0; i < steps.length; i++) {
-        if (bf.auto.abort) break; const s = steps[i]; bf.auto.step = i; const ts = Date.now();
-        try {
-          if (s.who === '*') { // the sign-in is made from the PROFILE and waits for each screen it needs (js/bf-signin.js); both players then do the same first clicks together
-            const r = window.BFSignIn ? await BFSignIn.run({ lobbyName: onlineMod.online.me.name }) : 'failed';
-            if (r !== 'ok') { bf.auto.abort = r; toast(r === 'manual' ? 'Auto sign-in stopped: you are in control.' : 'Auto sign-in did not finish: use Retry in the sign-in bar, or sign in yourself.'); return; }
-            await BFSignIn.barrier('signed-in', 60000); await settle(1500, null, false); await clkS(600, 440, 4000); await clkS(195, 162, 5000); await clkS(280, 188, 6000);
-            await BFSignIn.barrier('s0', 60000);
-          } else if (s.wait) { // the game loads / animates by itself (35 s before): wait for the screen to be still, both players, then line up
-            await settle(s.wait, null, false); await sl(300); await BFSignIn.barrier('w' + i, 60000);
-          } else if (s.who === me) { for (const [x, y, cap] of s.acts) await clkS(x, y, cap); await sync('s' + i); }
-          else await waitPeer('s' + i, s.capPeer);
-        } catch (e) { bf.auto.err = String(e); }
-        bf.auto.log.push(i + ':' + (Date.now() - ts));
-      }
-      bf.auto.done = true; bf.auto.doneAt = Date.now();
-    })();
+    if (!window.BFFlow) { bf.auto = { abort: 'bf-flow.js missing', step: 0, total: 6, done: false, log: [] }; return; }
+    BFFlow.run(ev, { lobbyName: onlineMod.online.me.name }).catch(e => { bf.auto = Object.assign(bf.auto || {}, { abort: 'error: ' + String(e && e.message || e) }); (bf.blog = bf.blog || []).push('flow error ' + String(e && e.stack || e).slice(0, 300)); });
   }
 
   // ---------- input: one virtual cursor in game coordinates, synthesized mouse events ----------

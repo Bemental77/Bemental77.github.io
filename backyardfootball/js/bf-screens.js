@@ -30,6 +30,7 @@
     let n = 0, ok = 0;
     for (let cy = 0; cy < TH; cy++) for (let cx = 0; cx < TW; cx++) {
       if (ref.mask && masked(ref.mask, cx, cy)) continue;
+      if (ref.only && !masked(ref.only, cx, cy)) continue; // 'only' = compare just these rectangles (a screen whose background changes: Today's Game)
       const i = (cy * TW + cx) * 4, j = (cy * TW + cx) * 3; n++;
       if (Math.max(Math.abs(t[i] - ref.rgb[j]), Math.abs(t[i + 1] - ref.rgb[j + 1]), Math.abs(t[i + 2] - ref.rgb[j + 2])) <= TOL) ok++;
     }
@@ -60,7 +61,35 @@
       for (let i = 0, j = 0; i < t.length; i += 4) { rgb[j++] = t[i]; rgb[j++] = t[i + 1]; rgb[j++] = t[i + 2]; }
       let s = ''; for (let i = 0; i < rgb.length; i++) s += String.fromCharCode(rgb[i]); return btoa(s);
     },
-    addRef(name, b64, mask) { const s = atob(b64), rgb = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) rgb[i] = s.charCodeAt(i); refs[name] = { rgb, mask: mask || [] }; },
+    addRef(name, b64, mask, only) { const s = atob(b64), rgb = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) rgb[i] = s.charCodeAt(i); refs[name] = { rgb, mask: mask || [], only: only && only.length ? only : null }; },
+    // findBox(x, y, w, h, bw, bh, minWhite, minDark): look at the game picture at FULL resolution inside the rectangle (x, y, w, h) (game coordinates) for the bw x bh window that holds the most near-white pixels
+    // (r, g, b all >= 238 and nearly equal) and also some dark ones: the HIKE! sign. -> { x, y, white, dark } (centre of the window, game coordinates) or null.
+    // crop(x, y, w, h): the game picture at full resolution in that rectangle as { w, h, rgb: Uint8Array } (tests / reference making)
+    crop(x, y, w, h) { const cv = document.getElementById('canvas'); if (!cv || !cv.width) return null; const k = cv.width / GW, c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.drawImage(cv, x * k, y * k, w * k, h * k, 0, 0, w, h); const d = g.getImageData(0, 0, w, h).data, rgb = new Uint8Array(w * h * 3); for (let i = 0, j = 0; i < d.length; i += 4) { rgb[j++] = d[i]; rgb[j++] = d[i + 1]; rgb[j++] = d[i + 2]; } return { w, h, rgb }; },
+    // findHike(): the HIKE! sign (a 32 x 12 pixel box in the game picture: a black frame line on top and bottom, 11 rows apart, white with black letters between). The stadium floor is full of white lines, so a
+    // 'white box' search finds the sideline; this looks for the two long black frame lines instead. -> { x, y } (centre, game coordinates) or null.
+    findHike() {
+      const X = 430, Y = 40, w = 210, h = 290, c = api.crop(X, Y, w, h); if (!c) return null; const d = c.rgb;
+      const dark = (i, j) => { const p = (j * w + i) * 3; return Math.max(d[p], d[p + 1], d[p + 2]) < 72; };
+      const white = (i, j) => { const p = (j * w + i) * 3, r = d[p], g = d[p + 1], b = d[p + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b); return mn >= 225 && mx - mn <= 20; };
+      const runs = j => { const o = []; let s = -1; for (let i = 0; i <= w; i++) { const dk = i < w && dark(i, j); if (dk && s < 0) s = i; else if (!dk && s >= 0) { if (i - s >= 26 && i - s <= 42) o.push([s, i - s]); s = -1; } } return o; };
+      const R = []; for (let j = 0; j < h; j++) R.push(runs(j));
+      for (let j = 0; j + 12 < h; j++) for (const [x0, L] of R[j]) for (let dy = 10; dy <= 12; dy++) for (const [x1, L1] of R[j + dy]) {
+        if (Math.abs(x1 - x0) > 2 || Math.abs(L1 - L) > 3) continue;
+        let n = 0, tot = 0; for (let y = j + 2; y < j + dy - 1; y++) for (let x = x0 + 1; x < x0 + L - 1; x++) { tot++; if (white(x, y)) n++; }
+        if (tot && n / tot >= 0.4) return { x: X + x0 + L / 2, y: Y + j + dy / 2, white: n, tot };
+      }
+      return null;
+    },
+    findBox(x, y, w, h, bw, bh, minWhite, minDark) {
+      const cv = document.getElementById('canvas'); if (!cv || !cv.width) return null; const k = cv.width / GW; let d;
+      try { if (!api._fc) { api._fc = document.createElement('canvas'); api._fx = api._fc.getContext('2d', { willReadFrequently: true }); } const c = api._fc; if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } api._fx.drawImage(cv, x * k, y * k, w * k, h * k, 0, 0, w, h); d = api._fx.getImageData(0, 0, w, h).data; } catch (e) { return null; }
+      const W = w + 1, iw = new Int32Array(W * (h + 1)), id = new Int32Array(W * (h + 1));
+      for (let j = 0; j < h; j++) { let rw = 0, rd = 0; for (let i = 0; i < w; i++) { const p = (j * w + i) * 4, r = d[p], g = d[p + 1], b = d[p + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b); if (mn >= 238 && mx - mn <= 16) rw++; else if (mx < 72) rd++; iw[(j + 1) * W + i + 1] = iw[j * W + i + 1] + rw; id[(j + 1) * W + i + 1] = id[j * W + i + 1] + rd; } }
+      let best = null; const sum = (a, i, j) => a[(j + bh) * W + i + bw] - a[j * W + i + bw] - a[(j + bh) * W + i] + a[j * W + i];
+      for (let j = 0; j + bh <= h; j += 2) for (let i = 0; i + bw <= w; i += 2) { const wh = sum(iw, i, j); if (wh >= minWhite && (!best || wh > best.white)) { const dk = sum(id, i, j); if (dk >= minDark) best = { x: x + i + bw / 2, y: y + j + bh / 2, white: wh, dark: dk }; } }
+      return best;
+    },
     GW, GH,
   };
   root.BFScreens = api;

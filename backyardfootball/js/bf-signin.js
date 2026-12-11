@@ -50,7 +50,8 @@
   // The game keeps its signed-in coach names in /saves/football-football.ini ([Football] _NetCoachNames=ARCO and a [ARCO] section); it keeps NO password. Pressing NEW with a name that is
   // already in that list makes the game print "ARCO is already in your list of coaches and will not be appended." and hang (it never sends get_profile). So the list is rewritten to
   // contain exactly the profile's coach: the sign-in screen then shows it as the first row and the page just taps it (no NEW, no name typing), on a first and on every repeat sign-in.
-  async function seed(FS, lobbyName) {
+  async function seed(FS, lobbyName, opts) {
+    opts = opts || {};
     const c = await resolveCreds(lobbyName), COACH = c.coach.toUpperCase(), path = '/saves/football-football.ini';
     let txt = '', buf = null; try { buf = FS.readFile(path); } catch (e) {}
     // ScummVM writes savefiles gzip-compressed (1f 8b); it reads plain text just as well, so the rewritten ini below is plain
@@ -73,9 +74,9 @@
     try {
       if (root.bf && root.bf.qs && root.bf.qs.get('autologin') === '0') throw new Error('autologin=0 in the address (test switch)');
       let ini = ''; try { ini = new TextDecoder().decode(FS.readFile('/scummvm.ini')); } catch (e) {}
-      ini = ini.replace(/^(EnterRoomOnStartUp|Name|Pswd)=.*\r?\n/gmi, '');
+      ini = ini.replace(/^(EnterRoomOnStartUp|Name|Pswd|CheatingEnabled)=.*\r?\n/gmi, '');
       if (!/^\[scummvm\]/m.test(ini)) ini = '[scummvm]\n' + ini;
-      ini = ini.replace(/^\[scummvm\]\r?\n/m, '[scummvm]\nEnterRoomOnStartUp=1\nName=' + COACH + '\nPswd=' + String(c.pw).toUpperCase().slice(0, 15) + '\n');
+      ini = ini.replace(/^\[scummvm\]\r?\n/m, '[scummvm]\nEnterRoomOnStartUp=1\n' + (opts.cheat ? 'CheatingEnabled=1\n' : '') + 'Name=' + COACH + '\nPswd=' + String(c.pw).toUpperCase().slice(0, 15) + '\n');
       FS.writeFile('/scummvm.ini', ini); S.autoLogin = true;
     } catch (e) { S.autoLogin = false; S.autoLoginError = String(e && e.message || e); }
     S.seeded = COACH; S.seedCreds = c; return COACH;
