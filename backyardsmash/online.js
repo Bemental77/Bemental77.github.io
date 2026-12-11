@@ -68,8 +68,8 @@ class Mq {
     if (b.password) o.password = b.password;
     let c; try { c = mqtt.connect(b.url, o); } catch (e) { return; }
     const st = { c, b, fails: 0 }; this.cl.push(st);
-    c.on('error', () => {});
-    c.on('connect', () => { st.fails = 0; c.options.reconnectPeriod = 4000; for (const t of this.subs) { try { c.subscribe(t, { qos: 0 }); } catch (e) { /* ignore */ } } this.h.onChange(true); });
+    c.on('error', e => { st.err = String(e && e.message || e).slice(0, 120); st.errAt = Date.now(); });
+    c.on('connect', () => { st.okAt = Date.now(); st.fails = 0; c.options.reconnectPeriod = 4000; for (const t of this.subs) { try { c.subscribe(t, { qos: 0 }); } catch (e) { /* ignore */ } } this.h.onChange(true); });
     c.on('close', () => { st.fails++; c.options.reconnectPeriod = Math.min(30000, 4000 * 2 ** Math.min(st.fails, 3)); this.h.onChange(false); });
     c.on('message', (topic, payload, packet) => {
       if (this.closed) return;
@@ -480,3 +480,4 @@ export const online = {
 };
 if (typeof window !== 'undefined') window.bysOnline = online;
 export default online;
+online.debug = () => ({ started: S.started, status: S.status, brokers: S.mq ? S.mq.connected() : 0, brokerList: S.mq ? S.mq.cl.map(s => ({ url: s.b.url, connected: !!s.c.connected, fails: s.fails, err: s.err || '', errAt: s.errAt || 0, okAt: s.okAt || 0 })) : [], busy: S.busy, game: S.game, search: S.search ? { game: S.search.game } : null, hasOut: !!S.out, hasInc: !!S.inc, sessions: [...S.sessions].map(s => s.kind), errored: S.errored, downSince: S.downSince, boardCount: S.board ? S.board.list(Date.now(), me.id).length : 0 });
