@@ -44,13 +44,15 @@ export class FX {
       const s = (1.0 + rnd() * 1.8) * (0.7 + power * 0.45);
       this.lines.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, ux: Math.cos(a), uy: Math.sin(a), len: 2.4 + rnd() * 3.2 + power, w: 0.55, life: 9 + ((rnd() * 7) | 0), max: 16, c: i % 3 === 0 ? color : '#fff', drag: 0.88, g: 0 });
     }
-    const r = 3.4 + power * 2.7;
-    this.stars.push({ x, y, r, rot: rnd() * 1.6, drot: 0.05, life: 7 + Math.min(4, power | 0), max: 9, c: color, c2: '#fff', pts: power > 1.6 ? 10 : 8, inner: 0.3 });
+    // the flash is about the size of the hitbox, NOT of the fighter: r = 1.6 + 0.9*power (power capped at 2.4) -> outer diameter 0.6 .. 0.9 body heights (was 3.4 + 2.7*power = up to 1.9 bodies, opaque from frame 1)
+    // it grows in over 3 ticks (age) and is gone in 6-7 so the victim stays readable
+    const r = 1.6 + Math.min(power, 2.4) * 0.9;
+    this.stars.push({ x, y, r, rot: rnd() * 1.6, drot: 0.05, life: 6 + Math.min(1, power | 0), max: 7, age: 0, c: color, c2: '#fff', pts: power > 1.6 ? 10 : 8, inner: 0.3 });
     this.rings.push({ x, y, r: 1, dr: (4.2 + power * 2.6) / 9, life: 9, max: 9, c: '#fff', w: 0.5 + power * 0.25, a: 0.9 });
     if (power >= 1.5 && hasDir) { // long slash line along the hit direction (heavy hits)
-      const L = 8 + power * 5;
-      this.lines.push({ x: x + dx * 2, y: y + dy * 2, vx: dx * 1.4, vy: dy * 1.4, ux: dx, uy: dy, len: L, w: 0.9 + power * 0.2, life: 9, max: 9, c: '#fff', drag: 0.9, g: 0 });
-      this.lines.push({ x: x - dx * 2, y: y - dy * 2, vx: -dx * 0.6, vy: -dy * 0.6, ux: -dx, uy: -dy, len: L * 0.55, w: 0.7, life: 8, max: 8, c: color, drag: 0.9, g: 0 });
+      const L = 4.5 + power * 2.2;   // was 8 + power*5 (up to 20 u = 2 bodies of white swoosh over the victim)
+      this.lines.push({ x: x + dx * 2, y: y + dy * 2, vx: dx * 1.4, vy: dy * 1.4, ux: dx, uy: dy, len: L, w: 0.4 + power * 0.1, life: 7, max: 7, c: '#fff', drag: 0.9, g: 0 });
+      this.lines.push({ x: x - dx * 2, y: y - dy * 2, vx: -dx * 0.6, vy: -dy * 0.6, ux: -dx, uy: -dy, len: L * 0.55, w: 0.4, life: 6, max: 6, c: color, drag: 0.9, g: 0 });
     }
     cap(this.lines, MAX_LINES); cap(this.stars, MAX_STARS); cap(this.rings, MAX_RINGS);
     // FEEL PASS (hit feedback): every real hit now kicks the screen, scaled by the hit's power (render.js passes power = 0.5 + kb/120 (+0.4 heavy)).
@@ -125,14 +127,14 @@ export class FX {
     }
     const D = this.dots;
     for (let i = D.length - 1; i >= 0; i--) {
-      const p = D[i]; p.x += p.vx; p.y += p.vy; p.vx *= p.drag; p.vy = p.vy * p.drag + (p.g || 0); p.r = Math.max(0.05, p.r + p.dr); if (--p.life <= 0) D.splice(i, 1);
+      const p = D[i]; p.age = (p.age || 0) + 1; p.x += p.vx; p.y += p.vy; p.vx *= p.drag; p.vy = p.vy * p.drag + (p.g || 0); p.r = Math.max(0.05, p.r + p.dr); if (--p.life <= 0) D.splice(i, 1);
     }
     const R = this.rings;
     for (let i = R.length - 1; i >= 0; i--) {
       const p = R[i]; p.r += p.ease ? p.dr * (0.35 + 1.3 * (p.life / p.max)) : p.dr; if (!p.ease) p.dr *= 0.93; if (--p.life <= 0) R.splice(i, 1);
     }
     const S = this.stars;
-    for (let i = S.length - 1; i >= 0; i--) { const p = S[i]; p.rot += p.drot; if (--p.life <= 0) S.splice(i, 1); }
+    for (let i = S.length - 1; i >= 0; i--) { const p = S[i]; p.rot += p.drot; p.age = (p.age || 0) + 1; if (--p.life <= 0) S.splice(i, 1); }
     const T = this.texts;
     for (let i = T.length - 1; i >= 0; i--) { const p = T[i]; p.y += p.vy; p.vy *= 0.95; if (--p.life <= 0) T.splice(i, 1); }
     const K = this.kos;
@@ -148,7 +150,7 @@ export class FX {
     ctx.save();
     // dirt puffs (ISO dirt-cloud frames, behind the bright stuff) and sparkle motes (ISO star)
     for (const p of this.dots) {
-      const f = p.life / p.max, a = Math.min(1, f * 1.6) * p.a0;
+      const f = p.life / p.max, a = Math.min(1, f * 1.6) * p.a0 * Math.min(1, ((p.age || 0) + 1) / 3);   // puffs fade IN over 3 ticks as well as out
       if (p.mote) { drawStar(ctx, sx(p.x), sy(p.y), Math.max(4, p.r * k * 4.5), p.c, p.life * 0.15, a); continue; }
       drawDust(ctx, (1 - f) * (DUST_FRAMES - 0.01), sx(p.x), sy(p.y) + p.r * k, Math.max(0.05, (p.r * k * 3.2) / 120), a);
     }
@@ -164,7 +166,7 @@ export class FX {
     }
     // stars (hit flash: ISO star tinted, two layers)
     for (const p of this.stars) {
-      const f = p.life / p.max, r = p.r * k * (0.55 + 0.7 * f), a = Math.min(1, f * 2);
+      const f = p.life / p.max, grow = Math.min(1, ((p.age || 0) + 1) / 3), r = p.r * k * (0.35 + 0.65 * grow) * (0.7 + 0.3 * f), a = Math.min(1, f * 2.2) * (0.4 + 0.6 * grow);   // scale-in + fade-in, then shrink and fade
       drawStar(ctx, sx(p.x), sy(p.y), r * 2.2, p.c, p.rot, a);
       drawStar(ctx, sx(p.x), sy(p.y), r * 1.35, p.c2, p.rot + 0.2, a);
     }
@@ -190,19 +192,19 @@ export class FX {
       const m = 46 * sc;
       const ax = Math.max(m, Math.min(w - m, view.sx(p.x))), ay = Math.max(m, Math.min(h - m * 2.6, view.sy(p.y)));
       const ex = 1 - Math.pow(1 - Math.min(1, t * 2.2), 3);  // ease-out expand
-      const fade = Math.max(0, t < 0.55 ? 1 : 1 - (t - 0.55) / 0.45);
+      const fade = Math.max(0, t < 0.35 ? 1 : 1 - (t - 0.35) / 0.65);
       ctx.save();
       ctx.globalAlpha = fade;
       // ring (ISO dotted ring)
-      const d = (30 + 250 * ex) * sc * p.power * 1.1;
+      const d = (30 + 190 * ex) * sc * p.power * 1.1;
       drawRing(ctx, ax, ay, d, d, p.c, 1);
       // star (ISO star, two layers)
-      const r = (26 + 120 * ex) * sc * p.power;
+      const r = (22 + 64 * ex) * sc * p.power;   // was 26 + 120*ex: a 250 px blob clamped half off the corner; now at most ~0.9 body heights
       drawStar(ctx, ax, ay, r * 2.2, p.c, p.seed + t * 1.4, 1);
       drawStar(ctx, ax, ay, r * 1.3, '#ffffff', p.seed - t * 2.1, 1);
       // rays (ISO whoosh crescents radiating from the star)
       for (let i = 0; i < 14; i++) {
-        const a = p.seed + (i / 14) * TAU, r0 = (40 + 100 * ex) * sc * p.power, len = (30 + 70 * (1 - t)) * sc;
+        const a = p.seed + (i / 14) * TAU, r0 = (40 + 80 * ex) * sc * p.power, len = (24 + 50 * (1 - t)) * sc;
         drawSwoosh(ctx, ax + Math.cos(a) * (r0 + len * 0.5), ay + Math.sin(a) * (r0 + len * 0.5), Math.max(8, len * 1.4), a, null, 1);
       }
       ctx.restore();

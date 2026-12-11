@@ -78,6 +78,7 @@ function hexRGB(hex) {
   return c;
 }
 function rgba(hex, a) { const c = hexRGB(hex); return `rgba(${c[0]},${c[1]},${c[2]},${a})`; }
+function rgbHex(c) { const m = /rgb\((\d+),(\d+),(\d+)\)/.exec(c); return m ? '#' + [m[1], m[2], m[3]].map((v) => (+v).toString(16).padStart(2, '0')).join('') : '#ffffff'; }
 function mix(hexA, hexB, k) { const a = hexRGB(hexA), b = hexRGB(hexB); return `rgb(${Math.round(lerp(a[0], b[0], k))},${Math.round(lerp(a[1], b[1], k))},${Math.round(lerp(a[2], b[2], k))})`; }
 function lighten(hex, k) { return mix(hex, '#ffffff', k); }
 function colorOf(f) { return f.color || PLAYER_COLORS[(f.slot || 0) % 4]; }
@@ -111,7 +112,7 @@ export class View {
     this.w = 1280; this.h = 720;
     this.shx = 0; this.shy = 0;      // current shake offset (px)
     this.kickZ = 0;                  // transient zoom kick (fraction)
-    this.snap = true;
+    this.snap = true; this.hold = 0;
     this._tz = 0.8; this._tx = 0; this._ty = 20;
     this.sx = (x) => this.w * 0.5 + (x - this.cx) * this.pxPerU + this.shx;
     this.sy = (y) => this.h * 0.5 - (y - this.cy) * this.pxPerU + this.shy;
@@ -129,6 +130,7 @@ export class View {
   bounds() { const k = this.pxPerU, hw = this.w / k / 2, hh = this.h / k / 2; return { x0: this.cx - hw, x1: this.cx + hw, y0: this.cy - hh, y1: this.cy + hh }; }
   update(battle, w, h, dt = 1) {
     this.w = w; this.h = h;
+    if (this.hold > 0 && !this.snap) { this.hold -= dt; this.pxPerU = (this.zoom * (1 + this.kickZ)) / 0.16; return; }
     const st = (battle && battle.stage) || {};
     const cam = st.cam || {};
     // Melee-like framing: tight margins, a higher zoom ceiling than the stage data (fighters ~1.6x bigger than the old 1.25 cap), a floor on how far it may pull out
@@ -197,7 +199,8 @@ export class View {
     this.pxPerU = (this.zoom * (1 + this.kickZ)) / 0.16;
   }
 }
-const CAMC = { zoomCeil: 2.2, zoomFloor: 0.52, mx: 15, myTop: 12, myBot: 6, hud: 0.12, minW: 40, minH: 20, hard: 4.5, follow: 0.09, hardK: 0.8, lookV: 1.2, lookT: 8, lookMax: 14 };
+// zoomFloor 0.7 (was 0.52): at 0.52 a strong launch pulled the camera out to 4x smaller than the normal 2.1 zoom (both fighters ~30 px tall for ~60 ticks). 0.7 still shows the whole main stage (>= 292 u wide at 1280 px); a fighter launched beyond it is shown by the off-screen arrow.
+const CAMC = { zoomCeil: 2.2, zoomFloor: 0.7, mx: 15, myTop: 12, myBot: 6, hud: 0.12, minW: 40, minH: 20, hard: 4.5, follow: 0.09, hardK: 0.8, lookV: 1.2, lookT: 8, lookMax: 14 };
 
 // ================================================================ per-battle render state
 const RS = new WeakMap();
@@ -205,7 +208,7 @@ function getR(battle) {
   let R = RS.get(battle);
   if (!R) {
     R = { view: new View(null), fx: new FX(), lastSeq: -1, lastT: null, lastWall: 0, acc: 0, pf: [], portraits: new Map(), goT: 0, endT: -1, endReason: null, kos: 0,
-      errors: {}, frame: 0, stageKey: null, lastDraw: 0, seeded: false, dustGate: {} };
+      errors: {}, frame: 0, stageKey: null, lastDraw: 0, seeded: false, dustGate: {}, vt: 0 };
     RS.set(battle, R);
   }
   return R;
@@ -250,13 +253,34 @@ function countOf(kid, anim, dir) { return animInfo(kid, anim, dir).count || 1; }
 
 // strike windows (fractions of the anim): the sprite frames that should be on screen while the hitbox is live
 const STRIKE = { attack1: [0.2, 0.8], attack2: [0.2, 0.8], kick_swing: [0.45, 0.9], throw: [0.57, 0.86], kick: [0.3, 0.7], jump: [0.5, 0.84], run_reach: [0.0, 1.0], taunt: [0, 1], shield: [0.4, 1.0] };
-function fitFrame(n, win, T, startup, hitEnd, total) {
-  const s0 = Math.max(0, Math.round(win[0] * n)), s1 = Math.max(s0, Math.round(win[1] * n) - 1);
-  if (T < startup) return s0 > 0 ? Math.min(s0 - 0.001, (T / Math.max(1, startup)) * s0) : 0;
-  if (T <= hitEnd) { const span = hitEnd - startup + 1; return s0 + Math.min(s1 - s0 + 0.999, ((T - startup) / span) * (s1 - s0 + 1)); }
-  const rest = n - 1 - s1;
-  if (rest <= 0) return s1;
-  return Math.min(n - 0.001, s1 + 1 + ((T - hitEnd - 1) / Math.max(1, total - hitEnd)) * rest);
+// ANIMATION TIMELINE (render-only: the sim's startup / hitEnd / total are read, never written). The ISO sprite anims have only 5-9 poses for moves that run 15-60 ticks. The old fit packed the
+// strike poses into the 2-4 tick hitbox window (a pose flashed for one tick, frames were skipped), switched sprite on the SAME tick the hitbox went live, then held ONE recovery pose for up to 39 ticks.
+//   wind-up   [0, t0)      the anim's pre-strike poses spread over the whole startup; the strike pose shows LEAD (1) tick BEFORE the hitbox goes live (startup >= 3)
+//   strike    [t0, t1)     every strike pose is on screen >= 2 ticks; the visible swing runs past hitEnd (visual hold only: the hitbox is the sim's)
+//   follow    [t1, total)  the anim's own follow-through poses, then the last one held while the lean / lunge / squash (motionCurve) ease back to the stance
+function moveTimeline(n, win, startup, hitEnd, total) {
+  const s0 = clamp(Math.round(win[0] * n), 0, n - 1), s1 = clamp(Math.max(s0, Math.round(win[1] * n) - 1), s0, n - 1), nS = s1 - s0 + 1;
+  const lead = startup >= 3 ? 1 : 0, t0 = startup - lead;
+  let per = Math.max(2, Math.ceil((hitEnd - startup + 1 + lead) / nS));
+  if (t0 + per * nS > total - 2) per = Math.max(1, Math.floor((total - 2 - t0) / nS));
+  const t1 = t0 + per * nS, rest = n - 1 - s1;
+  const rper = rest > 0 ? clamp(Math.floor((total - t1) * 0.5 / rest), 2, 6) : 0;
+  return { s0, s1, nS, t0, per, t1, rest, rper, total };
+}
+function timelineFrame(tl, T) {
+  if (T < tl.t0) return tl.s0 > 0 ? Math.min(tl.s0 - 0.001, (T / Math.max(1, tl.t0)) * tl.s0) : 0;
+  if (T < tl.t1) return tl.s0 + Math.min(tl.nS - 1, Math.floor((T - tl.t0) / tl.per));
+  if (tl.rest <= 0) return tl.s1;
+  return tl.s1 + 1 + Math.min(tl.rest - 1, Math.floor((T - tl.t1) / tl.rper));
+}
+// c(T): -1 wound back (end of the wind-up) .. +1 lunged (the strike) .. 0 back at the stance (end of the move)
+const easeInOut = (k) => (k < 0.5 ? 2 * k * k : 1 - 2 * (1 - k) * (1 - k));
+function motionCurve(tl, T, charging) {
+  if (charging) return -1;
+  if (T < tl.t0) return -easeInOut(clamp(T / Math.max(1, tl.t0), 0, 1));
+  if (T < tl.t1) { const u = clamp((T - tl.t0) / 5, 0, 1); return -1 + 2 * u * u * (3 - 2 * u); }   // the lunge takes 5 ticks (smoothstep): at most 0.6 of the range in one tick, never a 1-tick jump
+  const ue = clamp((tl.t1 - tl.t0) / 5, 0, 1), peak = -1 + 2 * ue * ue * (3 - 2 * ue);   // where the lunge was when the strike poses ended (a short strike never reached +1)
+  return peak * (1 - easeInOut(clamp((T - tl.t1) / Math.max(1, tl.total - tl.t1), 0, 1)));
 }
 // per-slot visual recipe
 const MOVE_VIS = {
@@ -270,6 +294,19 @@ const MOVE_VIS = {
   getupAttack: { a: 'attack2' }, ledgeAttack: { a: 'attack1' }, taunt1: { a: 'taunt' }, taunt2: { a: 'taunt' }, taunt3: { a: 'taunt' },
 };
 const HINT_VIS = { attack1: { a: 'attack1' }, attack2: { a: 'attack2' }, throw: { a: 'throw' }, kick: { a: 'kick_swing' }, kick_swing: { a: 'kick_swing' }, taunt: { a: 'taunt' } };
+// Wrong-ISO-anim guard (render-side; engine/specials.js STYLE still names them): 'kick' is the football PUNT (a ball appears in the kid's hand from nowhere), 'getup_dive' is a lie-down roll,
+// 'attack2' is the flat dive tackle (right for dashAttack / sideSpecial / downAir, wrong for a jab) and 'throw' carries the ball (only the projectile special wants it).
+const JABLIKE = { jab: 1, jab2: 1, forwardTilt: 1, upTilt: 1, downTilt: 1, pummel: 1, grab: 1, ledgeAttack: 1 }, SWINGLIKE = { forwardSmash: 1, forwardAir: 1, neutralAir: 1, backAir: 1, downSmash: 1 };
+function fixVis(slot, vis) {
+  let a = vis.a;
+  if (a === 'kick') a = 'kick_swing';
+  else if (a === 'getup_dive') a = 'attack2';
+  if (a === 'attack2' && JABLIKE[slot]) a = 'attack1';
+  else if ((a === 'attack2' || a === 'throw') && SWINGLIKE[slot]) a = 'kick_swing';
+  else if (a === 'throw' && JABLIKE[slot]) a = 'attack1';
+  else if (a === 'ball_raise' || a === 'center_snap') a = 'throw';   // 3-4 frame ball poses: the 7-frame throw has wind-up, release and a ball-free follow-through
+  return a === vis.a ? vis : Object.assign({}, vis, { a });
+}
 
 // sprites.drawFrame always forces nearest-neighbour; the contract wants smoothing ON below zoom 1 (nearest-neighbour downscale looks harsh),
 // so this is a drawFrame twin with a smoothing switch. opts: {flip, scale, alpha, rot (about the body centre), sx, sy (squash), smooth}
@@ -287,6 +324,10 @@ function drawSprite(ctx, kid, canvas, frameIdx, x, y, o) {
   ctx.restore();
 }
 
+// respawn platform glide-in (render-only): the platform and the fighter on it descend RESPAWN_DROP u over ~44 ticks; the platform shows RESPAWN_LEAD ticks before the sim puts the fighter on it
+const RESPAWN_LEAD = 36, RESPAWN_DROP = 30;
+function respawnDrop(clock) { return RESPAWN_DROP * (1 - easeOut(clamp(clock / 44, 0, 1))); }
+
 // ================================================================ POSE
 // Returns a plain object describing how to draw fighter f this frame (sprite anim/frame, transform, tint). Also used for afterimages.
 function poseOf(f, pf, kid, tNow) {
@@ -301,35 +342,56 @@ function poseOf(f, pf, kid, tNow) {
   const attrs = f.attrs || {};
   const tilt = clamp(vx * 0.06, -0.14, 0.14);
 
-  if (name.startsWith('move:')) {
-    const slot = name.slice(5);
+  // the sim publishes the anim name at the END of the step, so on the tick a hit lands the victim is already in hitstun/tumble while anim.name still says idle: trust the state
+  if ((f.state === 'hitstun' || f.state === 'tumble') && name !== 'hit' && name !== 'tumble') { P.name = f.state === 'tumble' ? 'tumble' : 'hit'; return poseOf(Object.assign(Object.create(f), { anim: { name: P.name, t: f.stateT || 0, p: 0 } }), pf, kid, tNow); }
+
+  const throwSlot = name === 'throw' && f.move && f.move.slot && f.move.total != null && f.moveT != null ? f.move.slot : null;   // grab throws run the same timeline as any move
+  if (name.startsWith('move:') || throwSlot) {
+    const slot = throwSlot || name.slice(5);
     const mv = f.move || {};
-    const vis = mv.vis ? Object.assign({}, MOVE_VIS[slot] || HINT_VIS[mv.anim] || { a: 'attack1' }, mv.vis) : (MOVE_VIS[slot] || HINT_VIS[mv.anim] || { a: 'attack1' });   // mv.vis = per-kid / per-special-type ISO anim recipe (engine/specials.js)
+    let vis = mv.vis ? Object.assign({}, MOVE_VIS[slot] || HINT_VIS[mv.anim] || { a: 'attack1' }, mv.vis) : (MOVE_VIS[slot] || HINT_VIS[mv.anim] || { a: 'attack1' });   // mv.vis = per-kid / per-special-type ISO anim recipe (engine/specials.js)
+    vis = fixVis(slot, vis);
     const T = f.moveT != null ? f.moveT : t;
     const startup = mv.startup != null ? mv.startup : 4, hitEnd = mv.hitEnd != null ? mv.hitEnd : startup + 3, total = mv.total != null ? mv.total : hitEnd + 12;
-    const dir = (vis.back ? -face : face) < 0 ? 'W' : 'E';
-    P.faceOverride = vis.back ? -face : face;
+    const fd = vis.back ? -face : face, dir = fd < 0 ? 'W' : 'E';
+    P.faceOverride = fd;
     const n = countOf(kid, vis.a, dir);
-    let idx;
+    const charging = !!(f.chargeHeld && f.charge > 0);
+    let c = 0, tlRec = null;   // motion curve: -1 wound back .. +1 lunged .. 0 stance; tlRec = progress through the follow-through (long recoveries only)
     if (vis.a === 'taunt') { set('taunt', 'prog', clamp(T / Math.max(1, total), 0, 0.999)); }
     else {
       const win = STRIKE[vis.a] || [0.2, 0.8];
-      idx = fitFrame(n, win, T, startup, hitEnd, total);
-      if (f.chargeHeld && f.charge > 0) idx = Math.max(0, Math.round(win[0] * n) - 1);   // hold the wind-up pose while charging a smash
+      const tl = moveTimeline(n, win, startup, hitEnd, total);
+      let idx = timelineFrame(tl, T);
+      if (charging) idx = Math.max(0, tl.s0 - 1);   // hold the wind-up pose while charging a smash
       set(vis.a, 'idx', idx);
+      c = motionCurve(tl, T, charging);
+      if (T >= tl.t1 && !charging) tlRec = { n: total - tl.t1, u: clamp((T - tl.t1) / Math.max(1, total - tl.t1), 0, 1) };
     }
     const active = T >= startup && T <= hitEnd;
-    P.rot = (vis.lean ? vis.lean * face : 0) + (vis.rot ? vis.rot * face * (vis.back ? -1 : 1) : 0);
+    const shapeK = clamp(Math.min(T / 3, (total - T) / 4), 0, 1);   // static recipe shape (lean / squash) eases in over 3 ticks and out over the last 4 instead of popping
+    P.rot = ((vis.lean ? vis.lean * face : 0) + (vis.rot ? vis.rot * face * (vis.back ? -1 : 1) : 0)) * shapeK;
     if (vis.spin && active) P.rot += face * TAU * clamp((T - startup) / Math.max(1, hitEnd - startup + 1), 0, 1);
-    if (vis.sy) P.sy = vis.sy;
-    if (vis.sx) P.sx = vis.sx;
-    if (vis.stretch) { P.sy = vis.stretch; P.sx = 1 / vis.stretch + 0.04; }
+    if (vis.sy) P.sy = 1 + (vis.sy - 1) * shapeK;
+    if (vis.sx) P.sx = 1 + (vis.sx - 1) * shapeK;
+    if (vis.stretch) { P.sy = 1 + (vis.stretch - 1) * shapeK; P.sx = 1 + (1 / vis.stretch + 0.04 - 1) * shapeK; }
     if (vis.burst) { P.burst = active ? 1 : 0; P.sx = 1 + 0.06 * Math.sin(T * 0.9); }
     if (vis.a === 'attack2' && (slot === 'dashAttack' || slot === 'sideSpecial') && active) P.ghost = 1;   // rush afterimages
     if (slot === 'upSpecial' && active) P.ghost = 1;
     if (!f.grounded && !vis.rot && !vis.spin) P.rot += tilt * 0.6;
+    // wind-up / lunge / follow-through (render-only body motion driven by c): lean back + crouch + step back, then lunge forward + stretch, then ease home
+    if (c !== 0) {
+      const heft = clamp(startup / 14, 0.3, 1.3), still = f.grounded && Math.abs(vx) < 1.2 ? 1 : 0.3;
+      if (vis.up || vis.stretch) { P.sy *= 1 + (c > 0 ? 0.05 : -0.05) * Math.abs(c) * heft; }
+      else if (!vis.rot && !vis.spin) {
+        P.rot += c * 0.1 * heft * fd;
+        P.ox += c * (c < 0 ? 0.8 : 1.3) * heft * fd * still;
+        if (c < 0) { P.sy *= 1 + 0.06 * c * heft; P.sx *= 1 - 0.03 * c * heft; } else { P.sx *= 1 + 0.06 * c * heft; P.sy *= 1 - 0.03 * c * heft; }
+      }
+    }
+    if (tlRec != null && tlRec.n > 10 && !vis.rot && !vis.spin) { const ur = tlRec.u, dip = Math.sin(Math.PI * clamp(ur * 1.15, 0, 1)); P.sy *= 1 - 0.04 * dip * clamp(startup / 14, 0.4, 1.2); P.sx *= 1 + 0.025 * dip; }   // endlag settle (weight dips, then rises) over the follow-through
     if (vis.tint) { P.tint = vis.tint; P.tintA = vis.tintA != null ? vis.tintA : 0.25; }
-    P.charging = !!(f.chargeHeld && f.charge > 0);
+    P.charging = charging;
     return P;
   }
 
@@ -363,7 +425,7 @@ function poseOf(f, pf, kid, tNow) {
     case 'tumble': set('hurt', 'idx', 1); P.rot = pf.spin; P.sy = 1.04; break;
     case 'knockdown': set('knockdown', 'prog', 0.4 + 0.6 * clamp(t / 8, 0, 1)); break;
     case 'getup': set('getup', 'prog', clamp(A.p != null && A.p > 0 ? p : t / 25, 0, 0.999)); break;
-    case 'ledgeclimb': set('getup', 'prog', clamp(A.p != null && A.p > 0 ? p : t / 30, 0, 0.999)); break;
+    case 'ledgeclimb': set('getup', 'prog', 0.4 + 0.6 * clamp(A.p != null && A.p > 0 ? p : t / 30, 0, 0.999)); break;   // getup frames 2..4 (crouch -> stand): frame 0 is lying flat, never shown on a ledge climb
     case 'tech': { set('getup', 'idx', 3); const k = clamp(A.p != null && A.p > 0 ? p : t / 20, 0, 1); P.sy = 0.9; P.white = 0.7 * (1 - k); } break;
     case 'ledge': set('jump', 'idx', 3); P.sy = 1.0 + 0.012 * Math.sin(tNow * 0.12); P.rot = 0.04 * face; if (t < 7) { const k = 1 - t / 7; P.sy += 0.08 * k; P.sx -= 0.05 * k; } break;
     case 'dizzy': set('hurt', 'idx', 0); P.rot = Math.sin(tNow * 0.3) * 0.12; P.glowStars = 1; break;
@@ -382,9 +444,10 @@ function poseOf(f, pf, kid, tNow) {
     } break;
     case 'taunt': set('taunt', 'tick', t); break;
     case 'celebrate': set('celebrate', 'tick', t); break;
-    case 'rebirth': set('idle', 'tick', t); P.oy = 0.3 * Math.sin(tNow * 0.08); P.sy = 1 + 0.01 * Math.sin(tNow * 0.1); break;
+    case 'rebirth': set('idle', 'tick', t); P.oy = 0.3 * Math.sin(tNow * 0.08) + respawnDrop(RESPAWN_LEAD + pf.stateAge); P.sy = 1 + 0.01 * Math.sin(tNow * 0.1); break;
     default: set('idle', 'tick', t);
   }
+  if (pf.resid && name !== 'tumble') P.rot += pf.resid;   // the tumble's spin eases out instead of snapping to upright on the tech / getup frame
   return P;
 }
 function resolveFrame(kid, P, face) {
@@ -434,7 +497,7 @@ function handleEvents(R, battle) {
         const att = fighterPick(battle, e, 'att'), vic = fighterPick(battle, e, 'vic');
         const kb = e.kb != null ? e.kb : (e.dmg || 5) * 8;
         const power = clamp(0.5 + kb / 120 + (e.heavy ? 0.4 : 0), 0.55, 3.2);
-        const col = e.projectile ? '#ffb04a' : att ? colorOf(att) : '#fff';
+        const col = e.projectile ? '#ffb04a' : power < 1.35 ? '#ffffff' : '#ffe14d';   // Melee: white / yellow flash, not the player colour (the swoosh already carries that)
         fx.spark(e.x, e.y, power, col, e.dirX || 0, e.dirY || 0);
         if (kb > 35) fx.shake(clamp((kb - 40) * 0.05, 0, 13));
         if (kb > 120) fx.punch(0.025);
@@ -490,6 +553,7 @@ function handleEvents(R, battle) {
         if (e.side === 'top' && Math.sin(ang) < 0) ang = -ang;
         if (e.side === 'bottom' && Math.sin(ang) > 0) ang = -ang;
         fx.koBlast(ex, ey, ang, f ? colorOf(f) : '#fff', 1 + clamp((e.pct || 0) / 400, 0, 0.4));
+        R.view.hold = 9;   // KO beat: the camera holds still for ~9 ticks (the world keeps running; render-only) so the star-out reads before the framing re-targets
         R.kos++;
         break;
       }
@@ -552,7 +616,7 @@ function runTick(R, battle) {
     const h = f.height || 9.2, face = f.face < 0 ? -1 : 1, vx = f.vx || 0, vy = f.vy || 0, speed = Math.hypot(vx, vy);
     // tumble spin
     if (state === 'tumble' || (f.anim && f.anim.name === 'tumble')) pf.spin += clamp(speed * 0.1, 0.12, 0.5) * (vx >= 0 ? 1 : -1) * (face > 0 || true ? 1 : 1);
-    else pf.spin = 0;
+    else { if (pf.spin) { let r = pf.spin % TAU; if (r > Math.PI) r -= TAU; else if (r < -Math.PI) r += TAU; pf.resid = r; pf.spin = 0; } if (pf.resid) { pf.resid *= 0.62; if (Math.abs(pf.resid) < 0.01) pf.resid = 0; } }
     // dust while running / skidding on the ground
     if (f.grounded) {
       const dc = dustColor(stage);
@@ -634,14 +698,17 @@ function shadowFor(ctx, R, battle, view, f) {
   const cx = clamp(f.x, surf.x0 + hw * 0.4, surf.x1 - hw * 0.4);
   drawShadow(ctx, view.sx(cx), view.sy(surf.y) + 1, Math.max(4, hw * ppu * 2), Math.max(2, 1.1 * ppu * k + 1), 0.34 * k);   // ISO fx68 shadow oval
 }
-function drawRespawnPlatform(ctx, view, f, tNow) {
-  // no ISO platform art exists: the plate is the ISO shadow oval + the ISO yellow dashed ring, with ISO dotted rings in the player colour
-  const ppu = view.pxPerU, col = colorOf(f), x = view.sx(f.x), y = view.sy(f.y - 0.5), pulse = 0.5 + 0.5 * Math.sin(tNow * 0.15);
+function drawRespawnPlatform(ctx, view, f, tNow, clock, fade) {
+  // no ISO platform art exists: the plate is the ISO shadow oval + the ISO yellow dashed ring, with ISO dotted rings in the player colour.
+  // It glides down onto the respawn point (respawnDrop(clock)) and fades in; it appears RESPAWN_LEAD ticks BEFORE the fighter (drawFighters passes the dead fighter's countdown).
+  const ppu = view.pxPerU, col = colorOf(f), x = view.sx(f.x), y = view.sy(f.y - 0.5 + respawnDrop(clock)), pulse = 0.5 + 0.5 * Math.sin(tNow * 0.15);
   const rx = 8.5 * ppu, ry = 1.9 * ppu;
+  ctx.save(); ctx.globalAlpha *= fade == null ? 1 : fade;
   drawShadow(ctx, x, y + 0.7 * ppu, rx * 2.1, ry * 2.4, 0.5);
   drawRingDash(ctx, x, y + 0.4 * ppu, rx * 2, ry * 2.4, 0.95);
   drawRing(ctx, x, y + 0.3 * ppu, rx * 1.55, ry * 1.8, col, 0.55 + 0.4 * pulse);
   drawRing(ctx, x, y - 5 * ppu, 12.4 * ppu, 16 * ppu, col, 0.55 + 0.3 * pulse);   // halo around the fighter
+  ctx.restore();
 }
 function drawLedgeHighlight(ctx, view, f, tNow) {
   const l = f.ledge; if (!l || l.x == null) return;
@@ -656,7 +723,8 @@ function drawShield(ctx, view, f, pf, tNow) {
   const r = shieldRadiusU(f) * ppu, cx = view.sx(f.x), cy = view.sy(f.y + (f.height || 9.2) * 0.52);
   const low = hp < 0.28, blink = low && tNow % 6 < 3;
   const stun = f.state === 'shieldstun' || (f.anim && f.anim.name === 'shieldstun');
-  const base = blink ? '#ff4a4a' : col, flash = pf.shieldFlash > 0;
+  const hpCol = hp > 0.5 ? mix('#8dffb0', '#ffe14d', (1 - hp) / 0.5) : mix('#ffe14d', '#ff4a4a', (0.5 - hp) / 0.5);   // Melee: the bubble shows shield health (green -> yellow -> red)
+  const base = blink ? '#ff4a4a' : mix(col, hpCol.startsWith('#') ? hpCol : rgbHex(hpCol), 0.78), flash = pf.shieldFlash > 0;
   const a = clamp(0.55 + 0.35 * hp + (stun ? (tNow % 4 < 2 ? 0.1 : -0.1) : 0) + (flash ? 0.3 : 0), 0.3, 1);
   drawRing(ctx, cx, cy, r * 2, r * 2, flash ? '#ffffff' : base, a);
   drawRing(ctx, cx, cy, r * 1.56, r * 1.56, lighten(base, 0.55), a * 0.55);
@@ -700,7 +768,7 @@ function drawFighterBody(ctx, R, battle, view, f, pf, tNow) {
   // invincibility look
   const intang = !!f.intangible, inv = !!f.invincible && f.state !== 'rebirth' && !intang;
   if (intang && P.alpha === 1) alpha = 0.6;
-  if (f.state === 'rebirth') alpha = 0.92;
+  if (f.state === 'rebirth') alpha = 0.92 * clamp((pf.stateAge + 1) / 10, 0, 1);   // fades in on the platform (was one frame at 0.92)
   const faceDraw = P.faceOverride != null ? P.faceOverride : face;
   if (!kid || !canvas) { placeholder(ctx, X, Y, 9.2 * ppu, col, faceDraw < 0); return { X, Y, scale, P }; }
   const fr = resolveFrame(kid, P, face);
@@ -714,6 +782,29 @@ function drawFighterBody(ctx, R, battle, view, f, pf, tNow) {
       drawSprite(ctx, kid, sil, g.fi, Math.round(view.sx(g.x)), Math.round(view.sy(g.y) - lift * ppu), { flip: g.flip, scale, alpha: g.a * k, rot: g.rot, sx: g.sx, sy: g.sy, smooth });
     }
   }
+  // POSE CROSSFADE (render-only): whenever the drawn sprite frame changes, the previous frame is drawn under it and dissolves over ~2.5 ticks (4 on the way out of a move, 1.5 into a hit),
+  // so a pose change reads as motion, not a cut. Skipped for a mirror flip (a turn is instant), a different kid, or a pose that has not been drawn for 3 ticks (respawn, first frame).
+  const cur = { fi: fr.frameIdx, flip: fr.flip, ox: P.ox + jx, oy: P.oy + jy, rot: P.rot, sx: sxk, sy: syk, al: alpha, mv: P.name.startsWith('move:'), kid };
+  let xf = pf.xf;
+  if (!xf || xf.kid !== kid) xf = pf.xf = { cur, from: null, t0: 0, d: 2.5, seen: R.vt, kid };
+  else if (cur.fi !== xf.cur.fi || cur.flip !== xf.cur.flip) {
+    if (R.vt - xf.seen < 3 && cur.flip === xf.cur.flip && f.state !== 'rebirth' && !(P.alpha < 1)) {
+      xf.from = xf.cur; xf.t0 = R.vt;
+      xf.d = P.name === 'hit' || P.name === 'tumble' ? 1.5 : (xf.cur.mv && !cur.mv ? 4 : 2.5);
+    } else xf.from = null;
+  }
+  xf.cur = cur; xf.seen = R.vt;
+  let kf = 1;
+  if (xf.from) {
+    kf = clamp((R.vt - xf.t0) / xf.d, 0, 1);
+    if (kf >= 1) xf.from = null;
+    else {
+      const o = xf.from;
+      drawSprite(ctx, kid, canvas, o.fi, Math.round(view.sx(f.x + o.ox)), Math.round(view.sy(f.y + o.oy) - lift * ppu), { flip: o.flip, scale, alpha: o.al * (1 - kf), rot: o.rot, sx: o.sx, sy: o.sy, smooth });
+      opts.alpha = alpha * clamp(0.35 + kf, 0, 1);
+    }
+  }
+  pf.xfK = kf;
   drawSprite(ctx, kid, canvas, fr.frameIdx, X, Y, opts);
   // overlays (silhouettes share the frame geometry)
   const over = (rgb, a) => { if (a > 0.01) drawSprite(ctx, kid, getSilhouette(kid, rgb), fr.frameIdx, X, Y, { flip: fr.flip, scale, alpha: Math.min(1, a), rot: P.rot, sx: sxk, sy: syk, smooth }); };
@@ -733,7 +824,8 @@ function drawSlash(ctx, R, view, f, pf, tNow) {
   if (!cur) return;
   const ppu = view.pxPerU, col = colorOf(f), face = f.face < 0 ? -1 : 1;
   const age = clamp(((f.moveT || 0) - m.startup) / Math.max(1, m.hitEnd - m.startup + 1), 0, 1);
-  const fade = 1 - age * 0.55;
+  const ramp = clamp(((f.moveT || 0) - m.startup + 1) / 3, 0.25, 1);   // swoosh grows / fades in over 3 ticks instead of appearing fully formed on the hitbox tick
+  const fade = (1 - age * 0.55) * ramp * (f.hitlag > 0 ? 0.35 : 1);       // and it no longer paints over the victim during hitlag
   const h = f.height || 9.2, c0x = view.sx(f.x), c0y = view.sy(f.y + h * 0.5);
   for (let i = 0; i < cur.length; i++) {
     const b = cur[i], bx = view.sx(b.x), by = view.sy(b.y), r = b.r * ppu;
@@ -745,7 +837,7 @@ function drawSlash(ctx, R, view, f, pf, tNow) {
     const sw = (0.7 + 1.25 * (0.3 + 0.7 * age)) * (m.kind === 'aerial' && d < r * 0.45 ? 1.6 : 1);
     for (let k = 2; k >= 0; k--) {
       const a = head - face * sw * 0.5 * k, q = 1 - k * 0.3;
-      drawSwoosh(ctx, c0x + Math.cos(a) * arcR, c0y + Math.sin(a) * arcR, Math.max(10, r * 1.7), a + face * Math.PI / 2, k === 0 ? (b.sweet ? '#ffe14d' : null) : (b.sweet ? '#ffe14d' : col), fade * q, 1.7, face < 0);
+      drawSwoosh(ctx, c0x + Math.cos(a) * arcR, c0y + Math.sin(a) * arcR, Math.max(10, r * 1.7 * (0.55 + 0.45 * ramp)), a + face * Math.PI / 2, k === 0 ? (b.sweet ? '#ffe14d' : null) : (b.sweet ? '#ffe14d' : col), fade * q, 1.7, face < 0);
     }
     drawStar(ctx, c0x + Math.cos(head) * arcR, c0y + Math.sin(head) * arcR, Math.max(5, r * 0.5), b.sweet ? '#ffe14d' : '#ffffff', 0, 0.85 * fade);   // ISO star at the tip
   }
@@ -757,10 +849,17 @@ function drawFighters(ctx, R, battle, view, tNow) {
   for (let i = 0; i < fs.length; i++) { const f = fs[i]; if (f && !f.dead && !f.out && isFinite(f.x) && isFinite(f.y)) order.push(f); }
   const weight = (f) => (f.state === 'rebirth' ? -1 : (f.state === 'attack' || f.state === 'aerial' || f.state === 'special' || (f.anim && String(f.anim.name).startsWith('move:'))) ? 1 : 0);
   order.sort((a, b) => weight(a) - weight(b) || (a.idx || 0) - (b.idx || 0));
+  // the respawn plate shows (and glides in) RESPAWN_LEAD ticks before a KO'd fighter returns; the sim publishes the countdown as respawnT
+  const rsp = battle.stage && battle.stage.respawn;
+  if (rsp) for (const f of fs) {
+    if (!f || !f.dead || f.out || !(f.respawnT > 0 && f.respawnT <= RESPAWN_LEAD)) continue;
+    const g = Object.create(f); g.x = rsp.x; g.y = rsp.y;
+    guard(R, 'respawn', () => drawRespawnPlatform(ctx, view, g, tNow, RESPAWN_LEAD - f.respawnT, clamp((RESPAWN_LEAD - f.respawnT) / 12, 0, 1)));
+  }
   // shadows + respawn plates (behind everything)
   for (const f of order) {
     guard(R, 'shadow', () => shadowFor(ctx, R, battle, view, f));
-    if (f.state === 'rebirth') guard(R, 'respawn', () => drawRespawnPlatform(ctx, view, f, tNow));
+    if (f.state === 'rebirth') guard(R, 'respawn', () => drawRespawnPlatform(ctx, view, f, tNow, RESPAWN_LEAD + getPF(R, f).stateAge, 1));
     if (f.state === 'ledge') guard(R, 'ledge', () => drawLedgeHighlight(ctx, view, f, tNow));
   }
   for (const f of order) {
@@ -820,13 +919,13 @@ function isoText(ctx, str, x, y, size, fill, opts = {}) {
 }
 function bigText(ctx, str, x, y, size, fill, opts = {}) { isoText(ctx, str, x, y, size, fill, Object.assign({ font: FONT.big }, opts)); }
 function textW(ctx, str, size, font) { ctx.save(); ctx.font = `${Math.round(size)}px ${font || FONT.big}`; const w = ctx.measureText(str).width; ctx.restore(); return w; }
-const PCT_STOPS = [[0, [255, 255, 255]], [35, [255, 244, 150]], [70, [255, 200, 60]], [110, [255, 120, 40]], [150, [240, 50, 36]], [200, [190, 20, 24]], [300, [120, 8, 24]]];
+const PCT_STOPS = [[0, [255, 255, 255]], [35, [255, 244, 150]], [70, [255, 200, 60]], [110, [255, 120, 40]], [150, [255, 70, 50]], [200, [255, 52, 56]], [300, [255, 80, 100]]];
 function pctColor(p) {
   if (p <= 0) return 'rgb(255,255,255)';
   for (let i = 1; i < PCT_STOPS.length; i++) {
     if (p <= PCT_STOPS[i][0]) { const a = PCT_STOPS[i - 1], b = PCT_STOPS[i], k = (p - a[0]) / (b[0] - a[0]); return `rgb(${Math.round(lerp(a[1][0], b[1][0], k))},${Math.round(lerp(a[1][1], b[1][1], k))},${Math.round(lerp(a[1][2], b[1][2], k))})`; }
   }
-  return 'rgb(120,8,24)';
+  return 'rgb(255,80,100)';
 }
 // kind 'big' = kids.json portrait (bust, cropped to the face) / 'icon' = kids.json icon (48x48 head)
 function portraitOf(R, f, kind) {
@@ -1101,6 +1200,7 @@ export function drawBattle(battle, ctx, w, h, alpha) {
   let dtWall = R.lastWall ? clamp((now - R.lastWall) / 16.667, 0, 8) : 1;
   R.lastWall = now;
   if (battle.paused) dtWall = 0;
+  R.vt += dtWall;   // visual clock in 60 Hz ticks (wall time, frozen while paused): pose crossfades run on it so they stay smooth at any refresh rate
   let ticks;
   if (battle.state === 'fight' && typeof battle.t === 'number') {
     ticks = R.lastT == null ? 1 : clamp(battle.t - R.lastT, 0, 8);
@@ -1144,3 +1244,6 @@ export function drawBattle(battle, ctx, w, h, alpha) {
   ctx.restore();
   if (t0) { const dt = performance.now() - t0; renderStats.last = dt; renderStats.avg = renderStats.avg ? renderStats.avg * 0.95 + dt * 0.05 : dt; renderStats.frames++; }
 }
+
+// pure animation helpers, exported for tools/tests/render.test.mjs (no DOM, no sim access)
+export const _anim = { moveTimeline, timelineFrame, motionCurve, fixVis, respawnDrop, STRIKE };
