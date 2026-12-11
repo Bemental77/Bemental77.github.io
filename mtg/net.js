@@ -101,11 +101,18 @@
   if (typeof window !== 'undefined') {
     const imgs = makeImages((u, i) => window.fetch(u, i), (b) => URL.createObjectURL(b), () => performance.now(), (ms) => new Promise((r) => setTimeout(r, ms)));
     const W = {
-      _rel: null, _state: 'idle', _role: null, _dropP: 0, onData: null, onState: null,
+      _rel: null, _state: 'idle', _role: null, _dropP: 0, _everUp: false, onData: null, onState: null,
       send(u8) { return W._rel ? W._rel.send(u8) : false; },
       recv() { return W._rel ? W._rel.recv() : null; },
-      state() { return W._state; },
-      role() { return W._role; },
+      // WHAT THE ENGINE SEES. The engine (wagic_socket.cpp / the menu auto-start) treats ANY truthy state() as "connected" and any truthy role() as
+      // "start the linked game now", and it reads its socket's state once, when it creates the socket. So until the link has come up for the FIRST
+      // time both are empty: the engine can be downloaded, started and parked at its main menu while the friend is still on the way, and the duel
+      // cannot begin before the peer is there. After the first connection they report the truth ('lost' is still truthy, as before, so engine
+      // data written while the link is down goes into the unacked queue instead of being dropped).
+      state() { return W._everUp ? W._state : ''; },
+      role() { return W._everUp ? W._role : null; },
+      /** the page's own view of the link: 'idle' | 'connecting' | 'connected' | 'lost' (state() is '' before the first connection) */
+      phase() { return W._state; },
       cardImage: imgs.cardImage, _imgTimes: imgs.times,
       stats() { return W._rel ? Object.assign({ unacked: W._rel.unacked.length }, W._rel.stats) : null; },
       /** test seam (net=local only, see page.js): drop this fraction of outbound frames */
@@ -118,7 +125,7 @@
         W._rel.onData = (u) => { if (W.onData) W.onData(u); else W._rel.inbox.push(u); };
         return W._rel;
       },
-      _setState(s) { if (W._state === s) return; W._state = s; if (W._rel) W._rel.linkChanged(s === 'connected'); if (W.onState) try { W.onState(s); } catch (_e) { /* ignore */ } },
+      _setState(s) { if (W._state === s) return; W._state = s; if (s === 'connected') W._everUp = true; if (W._rel) W._rel.linkChanged(s === 'connected'); if (W.onState) try { W.onState(s); } catch (_e) { /* ignore */ } },
     };
     window.WagicNet = W;
   }

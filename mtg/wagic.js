@@ -48,7 +48,7 @@ if (ENVIRONMENT_IS_NODE) {
 
 // --pre-jses are emitted after the Module integration code, so that they can
 // refer to Module (if they choose; they can also define Module)
-// include: C:\Users\Admin\AppData\Local\Temp\tmpck2vvh20.js
+// include: C:\Users\Admin\AppData\Local\Temp\tmpicjmqbq_.js
 if (!Module["expectedDataFileDownloads"]) Module["expectedDataFileDownloads"] = 0;
 
 Module["expectedDataFileDownloads"]++;
@@ -67,7 +67,7 @@ Module["expectedDataFileDownloads"]++;
       // web worker
       PACKAGE_PATH = encodeURIComponent(location.pathname.substring(0, location.pathname.lastIndexOf("/")) + "/");
     }
-    var PACKAGE_NAME = "C:/Users/Admin/Dev/wagic-wasm/dist/wagic.data";
+    var PACKAGE_NAME = "C:/Users/Admin/Dev/wagic-wasm-j/eng/dist/wagic.data";
     var REMOTE_PACKAGE_BASE = "wagic.data";
     var REMOTE_PACKAGE_NAME = Module["locateFile"] ? Module["locateFile"](REMOTE_PACKAGE_BASE, "") : REMOTE_PACKAGE_BASE;
     var REMOTE_PACKAGE_SIZE = metadata["remote_package_size"];
@@ -157,14 +157,6 @@ Module["expectedDataFileDownloads"]++;
       Module["FS_createPath"]("/Res/graphics", "counters", true, true);
       Module["FS_createPath"]("/Res/graphics", "wallpapers", true, true);
       Module["FS_createPath"]("/Res", "lang", true, true);
-      Module["FS_createPath"]("/Res", "missing_cards_by_sets", true, true);
-      Module["FS_createPath"]("/Res", "oldthemes", true, true);
-      Module["FS_createPath"]("/Res/oldthemes", "Christmas", true, true);
-      Module["FS_createPath"]("/Res/oldthemes", "Classic", true, true);
-      Module["FS_createPath"]("/Res/oldthemes", "Gemstones", true, true);
-      Module["FS_createPath"]("/Res/oldthemes", "Green", true, true);
-      Module["FS_createPath"]("/Res/oldthemes", "Inverted", true, true);
-      Module["FS_createPath"]("/Res/oldthemes", "White Shrine", true, true);
       Module["FS_createPath"]("/Res", "packs", true, true);
       Module["FS_createPath"]("/Res", "player", true, true);
       Module["FS_createPath"]("/Res/player", "premade", true, true);
@@ -510,13 +502,6 @@ Module["expectedDataFileDownloads"]++;
       Module["FS_createPath"]("/Res", "settings", true, true);
       Module["FS_createPath"]("/Res", "sound", true, true);
       Module["FS_createPath"]("/Res/sound", "sfx", true, true);
-      Module["FS_createPath"]("/Res", "test", true, true);
-      Module["FS_createPath"]("/Res/test", "ai", true, true);
-      Module["FS_createPath"]("/Res/test", "bugs", true, true);
-      Module["FS_createPath"]("/Res/test", "generic", true, true);
-      Module["FS_createPath"]("/Res/test", "manual", true, true);
-      Module["FS_createPath"]("/Res/test", "momir", true, true);
-      Module["FS_createPath"]("/Res/test", "wontfix", true, true);
       Module["FS_createPath"]("/Res", "themes", true, true);
       async function processPackageData(arrayBuffer) {
         assert(arrayBuffer, "Loading data file failed.");
@@ -530,9 +515,9 @@ Module["expectedDataFileDownloads"]++;
           // canOwn this data in the filesystem, it is a slice into the heap that will never change
           Module["FS_createDataFile"](name, null, data, true, true, true);
         }
-        Module["removeRunDependency"]("datafile_C:/Users/Admin/Dev/wagic-wasm/dist/wagic.data");
+        Module["removeRunDependency"]("datafile_C:/Users/Admin/Dev/wagic-wasm-j/eng/dist/wagic.data");
       }
-      Module["addRunDependency"]("datafile_C:/Users/Admin/Dev/wagic-wasm/dist/wagic.data");
+      Module["addRunDependency"]("datafile_C:/Users/Admin/Dev/wagic-wasm-j/eng/dist/wagic.data");
       if (!Module["preloadResults"]) Module["preloadResults"] = {};
       Module["preloadResults"][PACKAGE_NAME] = {
         fromCache: false
@@ -1400,7815 +1385,3195 @@ Module["expectedDataFileDownloads"]++;
       "start": 2036018,
       "end": 2038104
     }, {
-      "filename": "/Res/createResourceZip.py",
-      "start": 2038104,
-      "end": 2042338
-    }, {
       "filename": "/Res/graphics/BattleIcon.png",
-      "start": 2042338,
-      "end": 2044161
+      "start": 2038104,
+      "end": 2039927
     }, {
       "filename": "/Res/graphics/DeckEditorMenuBackdrop.png",
-      "start": 2044161,
-      "end": 2099066
+      "start": 2039927,
+      "end": 2094832
     }, {
       "filename": "/Res/graphics/DeckMenuBackdrop.png",
-      "start": 2099066,
-      "end": 2633794
+      "start": 2094832,
+      "end": 2629560
     }, {
       "filename": "/Res/graphics/DefenderIcon.png",
-      "start": 2633794,
-      "end": 2635523
+      "start": 2629560,
+      "end": 2631289
     }, {
       "filename": "/Res/graphics/Ok.png",
-      "start": 2635523,
-      "end": 2637995
+      "start": 2631289,
+      "end": 2633761
     }, {
       "filename": "/Res/graphics/ai_unlocked.png",
-      "start": 2637995,
-      "end": 2669710
+      "start": 2633761,
+      "end": 2665476
     }, {
       "filename": "/Res/graphics/alphabeta.png",
-      "start": 2669710,
-      "end": 2689217
+      "start": 2665476,
+      "end": 2684983
     }, {
       "filename": "/Res/graphics/avatar.jpg",
-      "start": 2689217,
-      "end": 2692014
+      "start": 2684983,
+      "end": 2687780
     }, {
       "filename": "/Res/graphics/avatar1.jpg",
-      "start": 2692014,
-      "end": 2699704
+      "start": 2687780,
+      "end": 2695470
     }, {
       "filename": "/Res/graphics/avatar10.jpg",
-      "start": 2699704,
-      "end": 2701141
+      "start": 2695470,
+      "end": 2696907
     }, {
       "filename": "/Res/graphics/avatar100.jpg",
-      "start": 2701141,
-      "end": 2702916
+      "start": 2696907,
+      "end": 2698682
     }, {
       "filename": "/Res/graphics/avatar101.jpg",
-      "start": 2702916,
-      "end": 2710606
+      "start": 2698682,
+      "end": 2706372
     }, {
       "filename": "/Res/graphics/avatar102.jpg",
-      "start": 2710606,
-      "end": 2712300
+      "start": 2706372,
+      "end": 2708066
     }, {
       "filename": "/Res/graphics/avatar103.jpg",
-      "start": 2712300,
-      "end": 2713813
+      "start": 2708066,
+      "end": 2709579
     }, {
       "filename": "/Res/graphics/avatar104.jpg",
-      "start": 2713813,
-      "end": 2715609
+      "start": 2709579,
+      "end": 2711375
     }, {
       "filename": "/Res/graphics/avatar105.jpg",
-      "start": 2715609,
-      "end": 2717344
+      "start": 2711375,
+      "end": 2713110
     }, {
       "filename": "/Res/graphics/avatar106.jpg",
-      "start": 2717344,
-      "end": 2718905
+      "start": 2713110,
+      "end": 2714671
     }, {
       "filename": "/Res/graphics/avatar107.jpg",
-      "start": 2718905,
-      "end": 2720781
+      "start": 2714671,
+      "end": 2716547
     }, {
       "filename": "/Res/graphics/avatar108.jpg",
-      "start": 2720781,
-      "end": 2722322
+      "start": 2716547,
+      "end": 2718088
     }, {
       "filename": "/Res/graphics/avatar109.jpg",
-      "start": 2722322,
-      "end": 2723595
+      "start": 2718088,
+      "end": 2719361
     }, {
       "filename": "/Res/graphics/avatar11.jpg",
-      "start": 2723595,
-      "end": 2725364
+      "start": 2719361,
+      "end": 2721130
     }, {
       "filename": "/Res/graphics/avatar110.jpg",
-      "start": 2725364,
-      "end": 2726801
+      "start": 2721130,
+      "end": 2722567
     }, {
       "filename": "/Res/graphics/avatar111.jpg",
-      "start": 2726801,
-      "end": 2728570
+      "start": 2722567,
+      "end": 2724336
     }, {
       "filename": "/Res/graphics/avatar112.jpg",
-      "start": 2728570,
-      "end": 2730307
+      "start": 2724336,
+      "end": 2726073
     }, {
       "filename": "/Res/graphics/avatar113.jpg",
-      "start": 2730307,
-      "end": 2732001
+      "start": 2726073,
+      "end": 2727767
     }, {
       "filename": "/Res/graphics/avatar114.jpg",
-      "start": 2732001,
-      "end": 2734154
+      "start": 2727767,
+      "end": 2729920
     }, {
       "filename": "/Res/graphics/avatar115.jpg",
-      "start": 2734154,
-      "end": 2735894
+      "start": 2729920,
+      "end": 2731660
     }, {
       "filename": "/Res/graphics/avatar116.jpg",
-      "start": 2735894,
-      "end": 2737383
+      "start": 2731660,
+      "end": 2733149
     }, {
       "filename": "/Res/graphics/avatar117.jpg",
-      "start": 2737383,
-      "end": 2738944
+      "start": 2733149,
+      "end": 2734710
     }, {
       "filename": "/Res/graphics/avatar118.jpg",
-      "start": 2738944,
-      "end": 2740797
+      "start": 2734710,
+      "end": 2736563
     }, {
       "filename": "/Res/graphics/avatar119.jpg",
-      "start": 2740797,
-      "end": 2742594
+      "start": 2736563,
+      "end": 2738360
     }, {
       "filename": "/Res/graphics/avatar12.jpg",
-      "start": 2742594,
-      "end": 2744331
+      "start": 2738360,
+      "end": 2740097
     }, {
       "filename": "/Res/graphics/avatar120.jpg",
-      "start": 2744331,
-      "end": 2745768
+      "start": 2740097,
+      "end": 2741534
     }, {
       "filename": "/Res/graphics/avatar121.jpg",
-      "start": 2745768,
-      "end": 2747528
+      "start": 2741534,
+      "end": 2743294
     }, {
       "filename": "/Res/graphics/avatar122.jpg",
-      "start": 2747528,
-      "end": 2754589
+      "start": 2743294,
+      "end": 2750355
     }, {
       "filename": "/Res/graphics/avatar123.jpg",
-      "start": 2754589,
-      "end": 2756497
+      "start": 2750355,
+      "end": 2752263
     }, {
       "filename": "/Res/graphics/avatar124.jpg",
-      "start": 2756497,
-      "end": 2758272
+      "start": 2752263,
+      "end": 2754038
     }, {
       "filename": "/Res/graphics/avatar125.jpg",
-      "start": 2758272,
-      "end": 2760122
+      "start": 2754038,
+      "end": 2755888
     }, {
       "filename": "/Res/graphics/avatar126.jpg",
-      "start": 2760122,
-      "end": 2761773
+      "start": 2755888,
+      "end": 2757539
     }, {
       "filename": "/Res/graphics/avatar127.jpg",
-      "start": 2761773,
-      "end": 2763748
+      "start": 2757539,
+      "end": 2759514
     }, {
       "filename": "/Res/graphics/avatar128.jpg",
-      "start": 2763748,
-      "end": 2765508
+      "start": 2759514,
+      "end": 2761274
     }, {
       "filename": "/Res/graphics/avatar129.jpg",
-      "start": 2765508,
-      "end": 2767186
+      "start": 2761274,
+      "end": 2762952
     }, {
       "filename": "/Res/graphics/avatar13.jpg",
-      "start": 2767186,
-      "end": 2768880
+      "start": 2762952,
+      "end": 2764646
     }, {
       "filename": "/Res/graphics/avatar130.jpg",
-      "start": 2768880,
-      "end": 2770649
+      "start": 2764646,
+      "end": 2766415
     }, {
       "filename": "/Res/graphics/avatar131.jpg",
-      "start": 2770649,
-      "end": 2772624
+      "start": 2766415,
+      "end": 2768390
     }, {
       "filename": "/Res/graphics/avatar132.jpg",
-      "start": 2772624,
-      "end": 2774476
+      "start": 2768390,
+      "end": 2770242
     }, {
       "filename": "/Res/graphics/avatar133.jpg",
-      "start": 2774476,
-      "end": 2776213
+      "start": 2770242,
+      "end": 2771979
     }, {
       "filename": "/Res/graphics/avatar134.jpg",
-      "start": 2776213,
-      "end": 2777953
+      "start": 2771979,
+      "end": 2773719
     }, {
       "filename": "/Res/graphics/avatar135.jpg",
-      "start": 2777953,
-      "end": 2779805
+      "start": 2773719,
+      "end": 2775571
     }, {
       "filename": "/Res/graphics/avatar136.jpg",
-      "start": 2779805,
-      "end": 2781958
+      "start": 2775571,
+      "end": 2777724
     }, {
       "filename": "/Res/graphics/avatar137.jpg",
-      "start": 2781958,
-      "end": 2783636
+      "start": 2777724,
+      "end": 2779402
     }, {
       "filename": "/Res/graphics/avatar138.jpg",
-      "start": 2783636,
-      "end": 2785082
+      "start": 2779402,
+      "end": 2780848
     }, {
       "filename": "/Res/graphics/avatar139.jpg",
-      "start": 2785082,
-      "end": 2787057
+      "start": 2780848,
+      "end": 2782823
     }, {
       "filename": "/Res/graphics/avatar14.jpg",
-      "start": 2787057,
-      "end": 2789210
+      "start": 2782823,
+      "end": 2784976
     }, {
       "filename": "/Res/graphics/avatar140.jpg",
-      "start": 2789210,
-      "end": 2790647
+      "start": 2784976,
+      "end": 2786413
     }, {
       "filename": "/Res/graphics/avatar141.jpg",
-      "start": 2790647,
-      "end": 2792500
+      "start": 2786413,
+      "end": 2788266
     }, {
       "filename": "/Res/graphics/avatar142.jpg",
-      "start": 2792500,
-      "end": 2794294
+      "start": 2788266,
+      "end": 2790060
     }, {
       "filename": "/Res/graphics/avatar143.jpg",
-      "start": 2794294,
-      "end": 2796144
+      "start": 2790060,
+      "end": 2791910
     }, {
       "filename": "/Res/graphics/avatar144.jpg",
-      "start": 2796144,
-      "end": 2797994
+      "start": 2791910,
+      "end": 2793760
     }, {
       "filename": "/Res/graphics/avatar145.jpg",
-      "start": 2797994,
-      "end": 2799902
+      "start": 2793760,
+      "end": 2795668
     }, {
       "filename": "/Res/graphics/avatar146.jpg",
-      "start": 2799902,
-      "end": 2800991
+      "start": 2795668,
+      "end": 2796757
     }, {
       "filename": "/Res/graphics/avatar147.jpg",
-      "start": 2800991,
-      "end": 2802433
+      "start": 2796757,
+      "end": 2798199
     }, {
       "filename": "/Res/graphics/avatar148.jpg",
-      "start": 2802433,
-      "end": 2804225
+      "start": 2798199,
+      "end": 2799991
     }, {
       "filename": "/Res/graphics/avatar149.jpg",
-      "start": 2804225,
-      "end": 2806151
+      "start": 2799991,
+      "end": 2801917
     }, {
       "filename": "/Res/graphics/avatar15.jpg",
-      "start": 2806151,
-      "end": 2807891
+      "start": 2801917,
+      "end": 2803657
     }, {
       "filename": "/Res/graphics/avatar150.jpg",
-      "start": 2807891,
-      "end": 2810044
+      "start": 2803657,
+      "end": 2805810
     }, {
       "filename": "/Res/graphics/avatar151.jpg",
-      "start": 2810044,
-      "end": 2811804
+      "start": 2805810,
+      "end": 2807570
     }, {
       "filename": "/Res/graphics/avatar152.jpg",
-      "start": 2811804,
-      "end": 2813498
+      "start": 2807570,
+      "end": 2809264
     }, {
       "filename": "/Res/graphics/avatar153.jpg",
-      "start": 2813498,
-      "end": 2815039
+      "start": 2809264,
+      "end": 2810805
     }, {
       "filename": "/Res/graphics/avatar154.jpg",
-      "start": 2815039,
-      "end": 2816776
+      "start": 2810805,
+      "end": 2812542
     }, {
       "filename": "/Res/graphics/avatar155.jpg",
-      "start": 2816776,
-      "end": 2818516
+      "start": 2812542,
+      "end": 2814282
     }, {
       "filename": "/Res/graphics/avatar156.jpg",
-      "start": 2818516,
-      "end": 2820251
+      "start": 2814282,
+      "end": 2816017
     }, {
       "filename": "/Res/graphics/avatar157.jpg",
-      "start": 2820251,
-      "end": 2821697
+      "start": 2816017,
+      "end": 2817463
     }, {
       "filename": "/Res/graphics/avatar158.jpg",
-      "start": 2821697,
-      "end": 2823494
+      "start": 2817463,
+      "end": 2819260
     }, {
       "filename": "/Res/graphics/avatar159.jpg",
-      "start": 2823494,
-      "end": 2825288
+      "start": 2819260,
+      "end": 2821054
     }, {
       "filename": "/Res/graphics/avatar16.jpg",
-      "start": 2825288,
-      "end": 2826777
+      "start": 2821054,
+      "end": 2822543
     }, {
       "filename": "/Res/graphics/avatar160.jpg",
-      "start": 2826777,
-      "end": 2828050
+      "start": 2822543,
+      "end": 2823816
     }, {
       "filename": "/Res/graphics/avatar161.jpg",
-      "start": 2828050,
-      "end": 2829539
+      "start": 2823816,
+      "end": 2825305
     }, {
       "filename": "/Res/graphics/avatar162.jpg",
-      "start": 2829539,
-      "end": 2831447
+      "start": 2825305,
+      "end": 2827213
     }, {
       "filename": "/Res/graphics/avatar163.jpg",
-      "start": 2831447,
-      "end": 2833373
+      "start": 2827213,
+      "end": 2829139
     }, {
       "filename": "/Res/graphics/avatar164.jpg",
-      "start": 2833373,
-      "end": 2835169
+      "start": 2829139,
+      "end": 2830935
     }, {
       "filename": "/Res/graphics/avatar165.jpg",
-      "start": 2835169,
-      "end": 2842859
+      "start": 2830935,
+      "end": 2838625
     }, {
       "filename": "/Res/graphics/avatar166.jpg",
-      "start": 2842859,
-      "end": 2844785
+      "start": 2838625,
+      "end": 2840551
     }, {
       "filename": "/Res/graphics/avatar167.jpg",
-      "start": 2844785,
-      "end": 2846058
+      "start": 2840551,
+      "end": 2841824
     }, {
       "filename": "/Res/graphics/avatar168.jpg",
-      "start": 2846058,
-      "end": 2847854
+      "start": 2841824,
+      "end": 2843620
     }, {
       "filename": "/Res/graphics/avatar169.jpg",
-      "start": 2847854,
-      "end": 2849730
+      "start": 2843620,
+      "end": 2845496
     }, {
       "filename": "/Res/graphics/avatar17.jpg",
-      "start": 2849730,
-      "end": 2851291
+      "start": 2845496,
+      "end": 2847057
     }, {
       "filename": "/Res/graphics/avatar170.jpg",
-      "start": 2851291,
-      "end": 2852380
+      "start": 2847057,
+      "end": 2848146
     }, {
       "filename": "/Res/graphics/avatar171.jpg",
-      "start": 2852380,
-      "end": 2854355
+      "start": 2848146,
+      "end": 2850121
     }, {
       "filename": "/Res/graphics/avatar172.jpg",
-      "start": 2854355,
-      "end": 2855868
+      "start": 2850121,
+      "end": 2851634
     }, {
       "filename": "/Res/graphics/avatar173.jpg",
-      "start": 2855868,
-      "end": 2857519
+      "start": 2851634,
+      "end": 2853285
     }, {
       "filename": "/Res/graphics/avatar174.jpg",
-      "start": 2857519,
-      "end": 2859316
+      "start": 2853285,
+      "end": 2855082
     }, {
       "filename": "/Res/graphics/avatar175.jpg",
-      "start": 2859316,
-      "end": 2860805
+      "start": 2855082,
+      "end": 2856571
     }, {
       "filename": "/Res/graphics/avatar176.jpg",
-      "start": 2860805,
-      "end": 2862597
+      "start": 2856571,
+      "end": 2858363
     }, {
       "filename": "/Res/graphics/avatar177.jpg",
-      "start": 2862597,
-      "end": 2869658
+      "start": 2858363,
+      "end": 2865424
     }, {
       "filename": "/Res/graphics/avatar178.jpg",
-      "start": 2869658,
-      "end": 2871336
+      "start": 2865424,
+      "end": 2867102
     }, {
       "filename": "/Res/graphics/avatar179.jpg",
-      "start": 2871336,
-      "end": 2872877
+      "start": 2867102,
+      "end": 2868643
     }, {
       "filename": "/Res/graphics/avatar18.jpg",
-      "start": 2872877,
-      "end": 2874730
+      "start": 2868643,
+      "end": 2870496
     }, {
       "filename": "/Res/graphics/avatar180.jpg",
-      "start": 2874730,
-      "end": 2881791
+      "start": 2870496,
+      "end": 2877557
     }, {
       "filename": "/Res/graphics/avatar181.jpg",
-      "start": 2881791,
-      "end": 2883766
+      "start": 2877557,
+      "end": 2879532
     }, {
       "filename": "/Res/graphics/avatar182.jpg",
-      "start": 2883766,
-      "end": 2885240
+      "start": 2879532,
+      "end": 2881006
     }, {
       "filename": "/Res/graphics/avatar183.jpg",
-      "start": 2885240,
-      "end": 2886633
+      "start": 2881006,
+      "end": 2882399
     }, {
       "filename": "/Res/graphics/avatar184.jpg",
-      "start": 2886633,
-      "end": 2888485
+      "start": 2882399,
+      "end": 2884251
     }, {
       "filename": "/Res/graphics/avatar185.jpg",
-      "start": 2888485,
-      "end": 2889959
+      "start": 2884251,
+      "end": 2885725
     }, {
       "filename": "/Res/graphics/avatar186.jpg",
-      "start": 2889959,
-      "end": 2891753
+      "start": 2885725,
+      "end": 2887519
     }, {
       "filename": "/Res/graphics/avatar187.jpg",
-      "start": 2891753,
-      "end": 2893190
+      "start": 2887519,
+      "end": 2888956
     }, {
       "filename": "/Res/graphics/avatar188.jpg",
-      "start": 2893190,
-      "end": 2894841
+      "start": 2888956,
+      "end": 2890607
     }, {
       "filename": "/Res/graphics/avatar189.jpg",
-      "start": 2894841,
-      "end": 2896610
+      "start": 2890607,
+      "end": 2892376
     }, {
       "filename": "/Res/graphics/avatar19.jpg",
-      "start": 2896610,
-      "end": 2898407
+      "start": 2892376,
+      "end": 2894173
     }, {
       "filename": "/Res/graphics/avatar190.jpg",
-      "start": 2898407,
-      "end": 2899920
+      "start": 2894173,
+      "end": 2895686
     }, {
       "filename": "/Res/graphics/avatar191.jpg",
-      "start": 2899920,
-      "end": 2907610
+      "start": 2895686,
+      "end": 2903376
     }, {
       "filename": "/Res/graphics/avatar192.jpg",
-      "start": 2907610,
-      "end": 2909171
+      "start": 2903376,
+      "end": 2904937
     }, {
       "filename": "/Res/graphics/avatar193.jpg",
-      "start": 2909171,
-      "end": 2910613
+      "start": 2904937,
+      "end": 2906379
     }, {
       "filename": "/Res/graphics/avatar194.jpg",
-      "start": 2910613,
-      "end": 2912055
+      "start": 2906379,
+      "end": 2907821
     }, {
       "filename": "/Res/graphics/avatar195.jpg",
-      "start": 2912055,
-      "end": 2913847
+      "start": 2907821,
+      "end": 2909613
     }, {
       "filename": "/Res/graphics/avatar196.jpg",
-      "start": 2913847,
-      "end": 2915293
+      "start": 2909613,
+      "end": 2911059
     }, {
       "filename": "/Res/graphics/avatar197.jpg",
-      "start": 2915293,
-      "end": 2916382
+      "start": 2911059,
+      "end": 2912148
     }, {
       "filename": "/Res/graphics/avatar198.jpg",
-      "start": 2916382,
-      "end": 2917856
+      "start": 2912148,
+      "end": 2913622
     }, {
       "filename": "/Res/graphics/avatar199.jpg",
-      "start": 2917856,
-      "end": 2919293
+      "start": 2913622,
+      "end": 2915059
     }, {
       "filename": "/Res/graphics/avatar2.jpg",
-      "start": 2919293,
-      "end": 2920987
+      "start": 2915059,
+      "end": 2916753
     }, {
       "filename": "/Res/graphics/avatar20.jpg",
-      "start": 2920987,
-      "end": 2922424
+      "start": 2916753,
+      "end": 2918190
     }, {
       "filename": "/Res/graphics/avatar200.jpg",
-      "start": 2922424,
-      "end": 2924199
+      "start": 2918190,
+      "end": 2919965
     }, {
       "filename": "/Res/graphics/avatar21.jpg",
-      "start": 2924199,
-      "end": 2925959
+      "start": 2919965,
+      "end": 2921725
     }, {
       "filename": "/Res/graphics/avatar22.jpg",
-      "start": 2925959,
-      "end": 2933020
+      "start": 2921725,
+      "end": 2928786
     }, {
       "filename": "/Res/graphics/avatar23.jpg",
-      "start": 2933020,
-      "end": 2934928
+      "start": 2928786,
+      "end": 2930694
     }, {
       "filename": "/Res/graphics/avatar24.jpg",
-      "start": 2934928,
-      "end": 2936703
+      "start": 2930694,
+      "end": 2932469
     }, {
       "filename": "/Res/graphics/avatar25.jpg",
-      "start": 2936703,
-      "end": 2938553
+      "start": 2932469,
+      "end": 2934319
     }, {
       "filename": "/Res/graphics/avatar26.jpg",
-      "start": 2938553,
-      "end": 2940204
+      "start": 2934319,
+      "end": 2935970
     }, {
       "filename": "/Res/graphics/avatar27.jpg",
-      "start": 2940204,
-      "end": 2942179
+      "start": 2935970,
+      "end": 2937945
     }, {
       "filename": "/Res/graphics/avatar28.jpg",
-      "start": 2942179,
-      "end": 2943939
+      "start": 2937945,
+      "end": 2939705
     }, {
       "filename": "/Res/graphics/avatar29.jpg",
-      "start": 2943939,
-      "end": 2945617
+      "start": 2939705,
+      "end": 2941383
     }, {
       "filename": "/Res/graphics/avatar3.jpg",
-      "start": 2945617,
-      "end": 2947130
+      "start": 2941383,
+      "end": 2942896
     }, {
       "filename": "/Res/graphics/avatar30.jpg",
-      "start": 2947130,
-      "end": 2948899
+      "start": 2942896,
+      "end": 2944665
     }, {
       "filename": "/Res/graphics/avatar31.jpg",
-      "start": 2948899,
-      "end": 2950874
+      "start": 2944665,
+      "end": 2946640
     }, {
       "filename": "/Res/graphics/avatar32.jpg",
-      "start": 2950874,
-      "end": 2952726
+      "start": 2946640,
+      "end": 2948492
     }, {
       "filename": "/Res/graphics/avatar33.jpg",
-      "start": 2952726,
-      "end": 2954463
+      "start": 2948492,
+      "end": 2950229
     }, {
       "filename": "/Res/graphics/avatar34.jpg",
-      "start": 2954463,
-      "end": 2956203
+      "start": 2950229,
+      "end": 2951969
     }, {
       "filename": "/Res/graphics/avatar35.jpg",
-      "start": 2956203,
-      "end": 2958055
+      "start": 2951969,
+      "end": 2953821
     }, {
       "filename": "/Res/graphics/avatar36.jpg",
-      "start": 2958055,
-      "end": 2960208
+      "start": 2953821,
+      "end": 2955974
     }, {
       "filename": "/Res/graphics/avatar37.jpg",
-      "start": 2960208,
-      "end": 2961886
+      "start": 2955974,
+      "end": 2957652
     }, {
       "filename": "/Res/graphics/avatar38.jpg",
-      "start": 2961886,
-      "end": 2963332
+      "start": 2957652,
+      "end": 2959098
     }, {
       "filename": "/Res/graphics/avatar39.jpg",
-      "start": 2963332,
-      "end": 2965307
+      "start": 2959098,
+      "end": 2961073
     }, {
       "filename": "/Res/graphics/avatar4.jpg",
-      "start": 2965307,
-      "end": 2967103
+      "start": 2961073,
+      "end": 2962869
     }, {
       "filename": "/Res/graphics/avatar40.jpg",
-      "start": 2967103,
-      "end": 2968540
+      "start": 2962869,
+      "end": 2964306
     }, {
       "filename": "/Res/graphics/avatar41.jpg",
-      "start": 2968540,
-      "end": 2970393
+      "start": 2964306,
+      "end": 2966159
     }, {
       "filename": "/Res/graphics/avatar42.jpg",
-      "start": 2970393,
-      "end": 2972187
+      "start": 2966159,
+      "end": 2967953
     }, {
       "filename": "/Res/graphics/avatar43.jpg",
-      "start": 2972187,
-      "end": 2974037
+      "start": 2967953,
+      "end": 2969803
     }, {
       "filename": "/Res/graphics/avatar44.jpg",
-      "start": 2974037,
-      "end": 2975887
+      "start": 2969803,
+      "end": 2971653
     }, {
       "filename": "/Res/graphics/avatar45.jpg",
-      "start": 2975887,
-      "end": 2977795
+      "start": 2971653,
+      "end": 2973561
     }, {
       "filename": "/Res/graphics/avatar46.jpg",
-      "start": 2977795,
-      "end": 2978884
+      "start": 2973561,
+      "end": 2974650
     }, {
       "filename": "/Res/graphics/avatar47.jpg",
-      "start": 2978884,
-      "end": 2980326
+      "start": 2974650,
+      "end": 2976092
     }, {
       "filename": "/Res/graphics/avatar48.jpg",
-      "start": 2980326,
-      "end": 2982118
+      "start": 2976092,
+      "end": 2977884
     }, {
       "filename": "/Res/graphics/avatar49.jpg",
-      "start": 2982118,
-      "end": 2984044
+      "start": 2977884,
+      "end": 2979810
     }, {
       "filename": "/Res/graphics/avatar5.jpg",
-      "start": 2984044,
-      "end": 2985779
+      "start": 2979810,
+      "end": 2981545
     }, {
       "filename": "/Res/graphics/avatar50.jpg",
-      "start": 2985779,
-      "end": 2987932
+      "start": 2981545,
+      "end": 2983698
     }, {
       "filename": "/Res/graphics/avatar51.jpg",
-      "start": 2987932,
-      "end": 2989692
+      "start": 2983698,
+      "end": 2985458
     }, {
       "filename": "/Res/graphics/avatar52.jpg",
-      "start": 2989692,
-      "end": 2991386
+      "start": 2985458,
+      "end": 2987152
     }, {
       "filename": "/Res/graphics/avatar53.jpg",
-      "start": 2991386,
-      "end": 2992927
+      "start": 2987152,
+      "end": 2988693
     }, {
       "filename": "/Res/graphics/avatar54.jpg",
-      "start": 2992927,
-      "end": 2994664
+      "start": 2988693,
+      "end": 2990430
     }, {
       "filename": "/Res/graphics/avatar55.jpg",
-      "start": 2994664,
-      "end": 2996404
+      "start": 2990430,
+      "end": 2992170
     }, {
       "filename": "/Res/graphics/avatar56.jpg",
-      "start": 2996404,
-      "end": 2998139
+      "start": 2992170,
+      "end": 2993905
     }, {
       "filename": "/Res/graphics/avatar57.jpg",
-      "start": 2998139,
-      "end": 2999585
+      "start": 2993905,
+      "end": 2995351
     }, {
       "filename": "/Res/graphics/avatar58.jpg",
-      "start": 2999585,
-      "end": 3001382
+      "start": 2995351,
+      "end": 2997148
     }, {
       "filename": "/Res/graphics/avatar59.jpg",
-      "start": 3001382,
-      "end": 3003176
+      "start": 2997148,
+      "end": 2998942
     }, {
       "filename": "/Res/graphics/avatar6.jpg",
-      "start": 3003176,
-      "end": 3004737
+      "start": 2998942,
+      "end": 3000503
     }, {
       "filename": "/Res/graphics/avatar60.jpg",
-      "start": 3004737,
-      "end": 3006010
+      "start": 3000503,
+      "end": 3001776
     }, {
       "filename": "/Res/graphics/avatar61.jpg",
-      "start": 3006010,
-      "end": 3007499
+      "start": 3001776,
+      "end": 3003265
     }, {
       "filename": "/Res/graphics/avatar62.jpg",
-      "start": 3007499,
-      "end": 3009407
+      "start": 3003265,
+      "end": 3005173
     }, {
       "filename": "/Res/graphics/avatar63.jpg",
-      "start": 3009407,
-      "end": 3011333
+      "start": 3005173,
+      "end": 3007099
     }, {
       "filename": "/Res/graphics/avatar64.jpg",
-      "start": 3011333,
-      "end": 3013129
+      "start": 3007099,
+      "end": 3008895
     }, {
       "filename": "/Res/graphics/avatar65.jpg",
-      "start": 3013129,
-      "end": 3020819
+      "start": 3008895,
+      "end": 3016585
     }, {
       "filename": "/Res/graphics/avatar66.jpg",
-      "start": 3020819,
-      "end": 3022745
+      "start": 3016585,
+      "end": 3018511
     }, {
       "filename": "/Res/graphics/avatar67.jpg",
-      "start": 3022745,
-      "end": 3024018
+      "start": 3018511,
+      "end": 3019784
     }, {
       "filename": "/Res/graphics/avatar68.jpg",
-      "start": 3024018,
-      "end": 3025814
+      "start": 3019784,
+      "end": 3021580
     }, {
       "filename": "/Res/graphics/avatar69.jpg",
-      "start": 3025814,
-      "end": 3027690
+      "start": 3021580,
+      "end": 3023456
     }, {
       "filename": "/Res/graphics/avatar7.jpg",
-      "start": 3027690,
-      "end": 3029566
+      "start": 3023456,
+      "end": 3025332
     }, {
       "filename": "/Res/graphics/avatar70.jpg",
-      "start": 3029566,
-      "end": 3030655
+      "start": 3025332,
+      "end": 3026421
     }, {
       "filename": "/Res/graphics/avatar71.jpg",
-      "start": 3030655,
-      "end": 3032630
+      "start": 3026421,
+      "end": 3028396
     }, {
       "filename": "/Res/graphics/avatar72.jpg",
-      "start": 3032630,
-      "end": 3034143
+      "start": 3028396,
+      "end": 3029909
     }, {
       "filename": "/Res/graphics/avatar73.jpg",
-      "start": 3034143,
-      "end": 3035794
+      "start": 3029909,
+      "end": 3031560
     }, {
       "filename": "/Res/graphics/avatar74.jpg",
-      "start": 3035794,
-      "end": 3037591
+      "start": 3031560,
+      "end": 3033357
     }, {
       "filename": "/Res/graphics/avatar75.jpg",
-      "start": 3037591,
-      "end": 3039080
+      "start": 3033357,
+      "end": 3034846
     }, {
       "filename": "/Res/graphics/avatar76.jpg",
-      "start": 3039080,
-      "end": 3040872
+      "start": 3034846,
+      "end": 3036638
     }, {
       "filename": "/Res/graphics/avatar77.jpg",
-      "start": 3040872,
-      "end": 3047933
+      "start": 3036638,
+      "end": 3043699
     }, {
       "filename": "/Res/graphics/avatar78.jpg",
-      "start": 3047933,
-      "end": 3049611
+      "start": 3043699,
+      "end": 3045377
     }, {
       "filename": "/Res/graphics/avatar79.jpg",
-      "start": 3049611,
-      "end": 3051152
+      "start": 3045377,
+      "end": 3046918
     }, {
       "filename": "/Res/graphics/avatar8.jpg",
-      "start": 3051152,
-      "end": 3052693
+      "start": 3046918,
+      "end": 3048459
     }, {
       "filename": "/Res/graphics/avatar80.jpg",
-      "start": 3052693,
-      "end": 3059754
+      "start": 3048459,
+      "end": 3055520
     }, {
       "filename": "/Res/graphics/avatar81.jpg",
-      "start": 3059754,
-      "end": 3061729
+      "start": 3055520,
+      "end": 3057495
     }, {
       "filename": "/Res/graphics/avatar82.jpg",
-      "start": 3061729,
-      "end": 3063203
+      "start": 3057495,
+      "end": 3058969
     }, {
       "filename": "/Res/graphics/avatar83.jpg",
-      "start": 3063203,
-      "end": 3064596
+      "start": 3058969,
+      "end": 3060362
     }, {
       "filename": "/Res/graphics/avatar84.jpg",
-      "start": 3064596,
-      "end": 3066448
+      "start": 3060362,
+      "end": 3062214
     }, {
       "filename": "/Res/graphics/avatar85.jpg",
-      "start": 3066448,
-      "end": 3067922
+      "start": 3062214,
+      "end": 3063688
     }, {
       "filename": "/Res/graphics/avatar86.jpg",
-      "start": 3067922,
-      "end": 3069716
+      "start": 3063688,
+      "end": 3065482
     }, {
       "filename": "/Res/graphics/avatar87.jpg",
-      "start": 3069716,
-      "end": 3071153
+      "start": 3065482,
+      "end": 3066919
     }, {
       "filename": "/Res/graphics/avatar88.jpg",
-      "start": 3071153,
-      "end": 3072804
+      "start": 3066919,
+      "end": 3068570
     }, {
       "filename": "/Res/graphics/avatar89.jpg",
-      "start": 3072804,
-      "end": 3074573
+      "start": 3068570,
+      "end": 3070339
     }, {
       "filename": "/Res/graphics/avatar9.jpg",
-      "start": 3074573,
-      "end": 3075846
+      "start": 3070339,
+      "end": 3071612
     }, {
       "filename": "/Res/graphics/avatar90.jpg",
-      "start": 3075846,
-      "end": 3077359
+      "start": 3071612,
+      "end": 3073125
     }, {
       "filename": "/Res/graphics/avatar91.jpg",
-      "start": 3077359,
-      "end": 3085049
+      "start": 3073125,
+      "end": 3080815
     }, {
       "filename": "/Res/graphics/avatar92.jpg",
-      "start": 3085049,
-      "end": 3086610
+      "start": 3080815,
+      "end": 3082376
     }, {
       "filename": "/Res/graphics/avatar93.jpg",
-      "start": 3086610,
-      "end": 3088052
+      "start": 3082376,
+      "end": 3083818
     }, {
       "filename": "/Res/graphics/avatar94.jpg",
-      "start": 3088052,
-      "end": 3089494
+      "start": 3083818,
+      "end": 3085260
     }, {
       "filename": "/Res/graphics/avatar95.jpg",
-      "start": 3089494,
-      "end": 3091286
+      "start": 3085260,
+      "end": 3087052
     }, {
       "filename": "/Res/graphics/avatar96.jpg",
-      "start": 3091286,
-      "end": 3092732
+      "start": 3087052,
+      "end": 3088498
     }, {
       "filename": "/Res/graphics/avatar97.jpg",
-      "start": 3092732,
-      "end": 3093821
+      "start": 3088498,
+      "end": 3089587
     }, {
       "filename": "/Res/graphics/avatar98.jpg",
-      "start": 3093821,
-      "end": 3095295
+      "start": 3089587,
+      "end": 3091061
     }, {
       "filename": "/Res/graphics/avatar99.jpg",
-      "start": 3095295,
-      "end": 3096732
+      "start": 3091061,
+      "end": 3092498
     }, {
       "filename": "/Res/graphics/avatarholder.png",
-      "start": 3096732,
-      "end": 3105463
+      "start": 3092498,
+      "end": 3101229
     }, {
       "filename": "/Res/graphics/awardback.jpg",
-      "start": 3105463,
-      "end": 3229830
+      "start": 3101229,
+      "end": 3225596
     }, {
       "filename": "/Res/graphics/backdrop.jpg",
-      "start": 3229830,
-      "end": 3384218
+      "start": 3225596,
+      "end": 3379984
     }, {
       "filename": "/Res/graphics/backdropframe.png",
-      "start": 3384218,
-      "end": 3622353
+      "start": 3379984,
+      "end": 3618119
     }, {
       "filename": "/Res/graphics/bgdeckeditor.jpg",
-      "start": 3622353,
-      "end": 3686600
+      "start": 3618119,
+      "end": 3682366
     }, {
       "filename": "/Res/graphics/blitz_unlocked.png",
-      "start": 3686600,
-      "end": 3700626
+      "start": 3682366,
+      "end": 3696392
     }, {
       "filename": "/Res/graphics/bottom_corner.png",
-      "start": 3700626,
-      "end": 3700981
+      "start": 3696392,
+      "end": 3696747
     }, {
       "filename": "/Res/graphics/button_shoulder.png",
-      "start": 3700981,
-      "end": 3718773
+      "start": 3696747,
+      "end": 3714539
     }, {
       "filename": "/Res/graphics/commander_unlocked.png",
-      "start": 3718773,
-      "end": 3879026
+      "start": 3714539,
+      "end": 3874792
     }, {
       "filename": "/Res/graphics/counters/default.png",
-      "start": 3879026,
-      "end": 3887528
+      "start": 3874792,
+      "end": 3883294
     }, {
       "filename": "/Res/graphics/counters/quest.png",
-      "start": 3887528,
-      "end": 3889841
+      "start": 3883294,
+      "end": 3885607
     }, {
       "filename": "/Res/graphics/eviltwin_unlocked.png",
-      "start": 3889841,
-      "end": 3929413
+      "start": 3885607,
+      "end": 3925179
     }, {
       "filename": "/Res/graphics/f3.asc",
-      "start": 3929413,
-      "end": 3937541
+      "start": 3925179,
+      "end": 3933307
     }, {
       "filename": "/Res/graphics/f3.dat",
-      "start": 3937541,
-      "end": 3939589
+      "start": 3933307,
+      "end": 3935355
     }, {
       "filename": "/Res/graphics/f3.font",
-      "start": 3939589,
-      "end": 4950921
+      "start": 3935355,
+      "end": 4946687
     }, {
       "filename": "/Res/graphics/f3.gbk",
-      "start": 4950921,
-      "end": 5997705
+      "start": 4946687,
+      "end": 5993471
     }, {
       "filename": "/Res/graphics/f3.png",
-      "start": 5997705,
-      "end": 6058996
+      "start": 5993471,
+      "end": 6054762
     }, {
       "filename": "/Res/graphics/fakebar.png",
-      "start": 6058996,
-      "end": 6064881
+      "start": 6054762,
+      "end": 6060647
     }, {
       "filename": "/Res/graphics/falsegod_unlocked.png",
-      "start": 6064881,
-      "end": 6116344
+      "start": 6060647,
+      "end": 6112110
     }, {
       "filename": "/Res/graphics/gold.png",
-      "start": 6116344,
-      "end": 6116554
+      "start": 6112110,
+      "end": 6112320
     }, {
       "filename": "/Res/graphics/goldglow.png",
-      "start": 6116554,
-      "end": 6116789
+      "start": 6112320,
+      "end": 6112555
     }, {
       "filename": "/Res/graphics/handback.png",
-      "start": 6116789,
-      "end": 6119995
+      "start": 6112555,
+      "end": 6115761
     }, {
       "filename": "/Res/graphics/hermit_unlocked.png",
-      "start": 6119995,
-      "end": 6133146
+      "start": 6115761,
+      "end": 6128912
     }, {
       "filename": "/Res/graphics/horde_unlocked.png",
-      "start": 6133146,
-      "end": 6184609
+      "start": 6128912,
+      "end": 6180375
     }, {
       "filename": "/Res/graphics/iconcard.png",
-      "start": 6184609,
-      "end": 6186163
+      "start": 6180375,
+      "end": 6181929
     }, {
       "filename": "/Res/graphics/iconcommandzone.png",
-      "start": 6186163,
-      "end": 6197885
+      "start": 6181929,
+      "end": 6193651
     }, {
       "filename": "/Res/graphics/iconexile.png",
-      "start": 6197885,
-      "end": 6201796
+      "start": 6193651,
+      "end": 6197562
     }, {
       "filename": "/Res/graphics/iconhand.png",
-      "start": 6201796,
-      "end": 6219604
+      "start": 6197562,
+      "end": 6215370
     }, {
       "filename": "/Res/graphics/iconlibrary.png",
-      "start": 6219604,
-      "end": 6237007
+      "start": 6215370,
+      "end": 6232773
     }, {
       "filename": "/Res/graphics/iconsideboard.png",
-      "start": 6237007,
-      "end": 6248729
+      "start": 6232773,
+      "end": 6244495
     }, {
       "filename": "/Res/graphics/iconspsp.png",
-      "start": 6248729,
-      "end": 6277968
+      "start": 6244495,
+      "end": 6273734
     }, {
       "filename": "/Res/graphics/jewel.png",
-      "start": 6277968,
-      "end": 6278114
+      "start": 6273734,
+      "end": 6273880
     }, {
       "filename": "/Res/graphics/magic.asc",
-      "start": 6278114,
-      "end": 6286242
+      "start": 6273880,
+      "end": 6282008
     }, {
       "filename": "/Res/graphics/magic.dat",
-      "start": 6286242,
-      "end": 6288290
+      "start": 6282008,
+      "end": 6284056
     }, {
       "filename": "/Res/graphics/magic.font",
-      "start": 6288290,
-      "end": 7299622
+      "start": 6284056,
+      "end": 7295388
     }, {
       "filename": "/Res/graphics/magic.gbk",
-      "start": 7299622,
-      "end": 8346406
+      "start": 7295388,
+      "end": 8342172
     }, {
       "filename": "/Res/graphics/magic.png",
-      "start": 8346406,
-      "end": 8375253
+      "start": 8342172,
+      "end": 8371019
     }, {
       "filename": "/Res/graphics/mana.psi",
-      "start": 8375253,
-      "end": 8375381
+      "start": 8371019,
+      "end": 8371147
     }, {
       "filename": "/Res/graphics/manablack.psi",
-      "start": 8375381,
-      "end": 8375509
+      "start": 8371147,
+      "end": 8371275
     }, {
       "filename": "/Res/graphics/manablue.psi",
-      "start": 8375509,
-      "end": 8375637
+      "start": 8371275,
+      "end": 8371403
     }, {
       "filename": "/Res/graphics/managreen.psi",
-      "start": 8375637,
-      "end": 8375765
+      "start": 8371403,
+      "end": 8371531
     }, {
       "filename": "/Res/graphics/manared.psi",
-      "start": 8375765,
-      "end": 8375893
+      "start": 8371531,
+      "end": 8371659
     }, {
       "filename": "/Res/graphics/manawhite.psi",
-      "start": 8375893,
-      "end": 8376021
+      "start": 8371659,
+      "end": 8371787
     }, {
       "filename": "/Res/graphics/menubar.png",
-      "start": 8376021,
-      "end": 8401261
+      "start": 8371787,
+      "end": 8397027
     }, {
       "filename": "/Res/graphics/menubgdeckeditor.jpg",
-      "start": 8401261,
-      "end": 8437107
+      "start": 8397027,
+      "end": 8432873
     }, {
       "filename": "/Res/graphics/menucorner.png",
-      "start": 8437107,
-      "end": 8437533
+      "start": 8432873,
+      "end": 8433299
     }, {
       "filename": "/Res/graphics/menuholder.png",
-      "start": 8437533,
-      "end": 8444685
+      "start": 8433299,
+      "end": 8440451
     }, {
       "filename": "/Res/graphics/menuicons.png",
-      "start": 8444685,
-      "end": 8474830
+      "start": 8440451,
+      "end": 8470596
     }, {
       "filename": "/Res/graphics/menupanel.jpg",
-      "start": 8474830,
-      "end": 8610324
+      "start": 8470596,
+      "end": 8606090
     }, {
       "filename": "/Res/graphics/menuside.png",
-      "start": 8610324,
-      "end": 8610486
+      "start": 8606090,
+      "end": 8606252
     }, {
       "filename": "/Res/graphics/menuside2.png",
-      "start": 8610486,
-      "end": 8610796
+      "start": 8606252,
+      "end": 8606562
     }, {
       "filename": "/Res/graphics/menutitle.png",
-      "start": 8610796,
-      "end": 8730503
+      "start": 8606562,
+      "end": 8726269
     }, {
       "filename": "/Res/graphics/miconslarge.png",
-      "start": 8730503,
-      "end": 8828197
+      "start": 8726269,
+      "end": 8823963
     }, {
       "filename": "/Res/graphics/momir_unlocked.png",
-      "start": 8828197,
-      "end": 8870702
+      "start": 8823963,
+      "end": 8866468
     }, {
       "filename": "/Res/graphics/morinfen_unlocked.png",
-      "start": 8870702,
-      "end": 8922165
+      "start": 8866468,
+      "end": 8917931
     }, {
       "filename": "/Res/graphics/new.png",
-      "start": 8922165,
-      "end": 8924502
+      "start": 8917931,
+      "end": 8920268
     }, {
       "filename": "/Res/graphics/noavatar.jpg",
-      "start": 8924502,
-      "end": 8926970
+      "start": 8920268,
+      "end": 8922736
     }, {
       "filename": "/Res/graphics/paradise_unlocked.png",
-      "start": 8926970,
-      "end": 8978433
+      "start": 8922736,
+      "end": 8974199
     }, {
       "filename": "/Res/graphics/particle1.psi",
-      "start": 8978433,
-      "end": 8978561
+      "start": 8974199,
+      "end": 8974327
     }, {
       "filename": "/Res/graphics/particle2.psi",
-      "start": 8978561,
-      "end": 8978689
+      "start": 8974327,
+      "end": 8974455
     }, {
       "filename": "/Res/graphics/particle3.psi",
-      "start": 8978689,
-      "end": 8978817
+      "start": 8974455,
+      "end": 8974583
     }, {
       "filename": "/Res/graphics/particle4.psi",
-      "start": 8978817,
-      "end": 8978945
+      "start": 8974583,
+      "end": 8974711
     }, {
       "filename": "/Res/graphics/particle5.psi",
-      "start": 8978945,
-      "end": 8979073
+      "start": 8974711,
+      "end": 8974839
     }, {
       "filename": "/Res/graphics/particle6.psi",
-      "start": 8979073,
-      "end": 8979201
+      "start": 8974839,
+      "end": 8974967
     }, {
       "filename": "/Res/graphics/particle7.psi",
-      "start": 8979201,
-      "end": 8979329
+      "start": 8974967,
+      "end": 8975095
     }, {
       "filename": "/Res/graphics/particles.png",
-      "start": 8979329,
-      "end": 8991894
+      "start": 8975095,
+      "end": 8987660
     }, {
       "filename": "/Res/graphics/phasebar.png",
-      "start": 8991894,
-      "end": 9032243
+      "start": 8987660,
+      "end": 9028009
     }, {
       "filename": "/Res/graphics/phaseinfo.png",
-      "start": 9032243,
-      "end": 9037493
+      "start": 9028009,
+      "end": 9033259
     }, {
       "filename": "/Res/graphics/preview.png",
-      "start": 9037493,
-      "end": 9098679
+      "start": 9033259,
+      "end": 9094445
     }, {
       "filename": "/Res/graphics/pspavatarholder.png",
-      "start": 9098679,
-      "end": 9102497
+      "start": 9094445,
+      "end": 9098263
     }, {
       "filename": "/Res/graphics/pspawardback.jpg",
-      "start": 9102497,
-      "end": 9143947
+      "start": 9098263,
+      "end": 9139713
     }, {
       "filename": "/Res/graphics/pspbackdrop.jpg",
-      "start": 9143947,
-      "end": 9186563
+      "start": 9139713,
+      "end": 9182329
     }, {
       "filename": "/Res/graphics/pspbackdropframe.png",
-      "start": 9186563,
-      "end": 9264628
+      "start": 9182329,
+      "end": 9260394
     }, {
       "filename": "/Res/graphics/pspbgdeckeditor.jpg",
-      "start": 9264628,
-      "end": 9288979
+      "start": 9260394,
+      "end": 9284745
     }, {
       "filename": "/Res/graphics/pspdeckmenu.png",
-      "start": 9288979,
-      "end": 9414419
+      "start": 9284745,
+      "end": 9410185
     }, {
       "filename": "/Res/graphics/pspf3.dat",
-      "start": 9414419,
-      "end": 9416467
+      "start": 9410185,
+      "end": 9412233
     }, {
       "filename": "/Res/graphics/pspf3.png",
-      "start": 9416467,
-      "end": 9446854
+      "start": 9412233,
+      "end": 9442620
     }, {
       "filename": "/Res/graphics/pspfakebar.png",
-      "start": 9446854,
-      "end": 9449733
+      "start": 9442620,
+      "end": 9445499
     }, {
       "filename": "/Res/graphics/pspmagic.dat",
-      "start": 9449733,
-      "end": 9451781
+      "start": 9445499,
+      "end": 9447547
     }, {
       "filename": "/Res/graphics/pspmagic.png",
-      "start": 9451781,
-      "end": 9465039
+      "start": 9447547,
+      "end": 9460805
     }, {
       "filename": "/Res/graphics/pspmenubgdeckeditor.jpg",
-      "start": 9465039,
-      "end": 9485374
+      "start": 9460805,
+      "end": 9481140
     }, {
       "filename": "/Res/graphics/pspmenubgdeckeditor.png",
-      "start": 9485374,
-      "end": 9610814
+      "start": 9481140,
+      "end": 9606580
     }, {
       "filename": "/Res/graphics/pspmenuholder.png",
-      "start": 9610814,
-      "end": 9613336
+      "start": 9606580,
+      "end": 9609102
     }, {
       "filename": "/Res/graphics/pspmenupanel.jpg",
-      "start": 9613336,
-      "end": 9669355
+      "start": 9609102,
+      "end": 9665121
     }, {
       "filename": "/Res/graphics/pspmenutitle.png",
-      "start": 9669355,
-      "end": 9700200
+      "start": 9665121,
+      "end": 9695966
     }, {
       "filename": "/Res/graphics/pspshop.jpg",
-      "start": 9700200,
-      "end": 9845317
+      "start": 9695966,
+      "end": 9841083
     }, {
       "filename": "/Res/graphics/pspshop_light.jpg",
-      "start": 9845317,
-      "end": 9858054
+      "start": 9841083,
+      "end": 9853820
     }, {
       "filename": "/Res/graphics/pspsimon.dat",
-      "start": 9858054,
-      "end": 9860102
+      "start": 9853820,
+      "end": 9855868
     }, {
       "filename": "/Res/graphics/pspsimon.png",
-      "start": 9860102,
-      "end": 9880528
+      "start": 9855868,
+      "end": 9876294
     }, {
       "filename": "/Res/graphics/pspstatsholder.png",
-      "start": 9880528,
-      "end": 9887576
+      "start": 9876294,
+      "end": 9883342
     }, {
       "filename": "/Res/graphics/psptaskboard.png",
-      "start": 9887576,
-      "end": 10018332
+      "start": 9883342,
+      "end": 10014098
     }, {
       "filename": "/Res/graphics/psptextscroller.png",
-      "start": 10018332,
-      "end": 10035698
+      "start": 10014098,
+      "end": 10031464
     }, {
       "filename": "/Res/graphics/psptextscrollershadow.png",
-      "start": 10035698,
-      "end": 10037047
+      "start": 10031464,
+      "end": 10032813
     }, {
       "filename": "/Res/graphics/psptrophy.png",
-      "start": 10037047,
-      "end": 10071418
+      "start": 10032813,
+      "end": 10067184
     }, {
       "filename": "/Res/graphics/psptrophy_prx_eviltwin.png",
-      "start": 10071418,
-      "end": 10101764
+      "start": 10067184,
+      "end": 10097530
     }, {
       "filename": "/Res/graphics/psptrophy_prx_handler.png",
-      "start": 10101764,
-      "end": 10134801
+      "start": 10097530,
+      "end": 10130567
     }, {
       "filename": "/Res/graphics/psptrophy_prx_rimom.png",
-      "start": 10134801,
-      "end": 10159479
+      "start": 10130567,
+      "end": 10155245
     }, {
       "filename": "/Res/graphics/psptrophy_prx_rnddeck.png",
-      "start": 10159479,
-      "end": 10190032
+      "start": 10155245,
+      "end": 10185798
     }, {
       "filename": "/Res/graphics/psptrophy_set.png",
-      "start": 10190032,
-      "end": 10223786
+      "start": 10185798,
+      "end": 10219552
     }, {
       "filename": "/Res/graphics/randomdeck_unlocked.png",
-      "start": 10223786,
-      "end": 10270527
+      "start": 10219552,
+      "end": 10266293
     }, {
       "filename": "/Res/graphics/set_unlocked.png",
-      "start": 10270527,
-      "end": 10309426
+      "start": 10266293,
+      "end": 10305192
     }, {
       "filename": "/Res/graphics/shadows.png",
-      "start": 10309426,
-      "end": 10309706
+      "start": 10305192,
+      "end": 10305472
     }, {
       "filename": "/Res/graphics/shop.jpg",
-      "start": 10309706,
-      "end": 10724239
+      "start": 10305472,
+      "end": 10720005
     }, {
       "filename": "/Res/graphics/shop_aliasing.png",
-      "start": 10724239,
-      "end": 10783413
+      "start": 10720005,
+      "end": 10779179
     }, {
       "filename": "/Res/graphics/shop_light.jpg",
-      "start": 10783413,
-      "end": 10937119
+      "start": 10779179,
+      "end": 10932885
     }, {
       "filename": "/Res/graphics/simon.asc",
-      "start": 10937119,
-      "end": 10941691
+      "start": 10932885,
+      "end": 10937457
     }, {
       "filename": "/Res/graphics/simon.dat",
-      "start": 10941691,
-      "end": 10943739
+      "start": 10937457,
+      "end": 10939505
     }, {
       "filename": "/Res/graphics/simon.font",
-      "start": 10943739,
-      "end": 11570031
+      "start": 10939505,
+      "end": 11565797
     }, {
       "filename": "/Res/graphics/simon.gbk",
-      "start": 11570031,
-      "end": 12158847
+      "start": 11565797,
+      "end": 12154613
     }, {
       "filename": "/Res/graphics/simon.png",
-      "start": 12158847,
-      "end": 12340526
+      "start": 12154613,
+      "end": 12336292
     }, {
       "filename": "/Res/graphics/simon_pink.png",
-      "start": 12340526,
-      "end": 12342895
+      "start": 12336292,
+      "end": 12338661
     }, {
       "filename": "/Res/graphics/smallface.asc",
-      "start": 12342895,
-      "end": 12347467
+      "start": 12338661,
+      "end": 12343233
     }, {
       "filename": "/Res/graphics/smallface.dat",
-      "start": 12347467,
-      "end": 12349515
+      "start": 12343233,
+      "end": 12345281
     }, {
       "filename": "/Res/graphics/smallface.font",
-      "start": 12349515,
-      "end": 12975735
+      "start": 12345281,
+      "end": 12971501
     }, {
       "filename": "/Res/graphics/smallface.gbk",
-      "start": 12975735,
-      "end": 13564551
+      "start": 12971501,
+      "end": 13560317
     }, {
       "filename": "/Res/graphics/smallface.png",
-      "start": 13564551,
-      "end": 13565463
+      "start": 13560317,
+      "end": 13561229
     }, {
       "filename": "/Res/graphics/spade.png",
-      "start": 13565463,
-      "end": 13565701
+      "start": 13561229,
+      "end": 13561467
     }, {
       "filename": "/Res/graphics/spade_ul.png",
-      "start": 13565701,
-      "end": 13568632
+      "start": 13561467,
+      "end": 13564398
     }, {
       "filename": "/Res/graphics/spade_ur.png",
-      "start": 13568632,
-      "end": 13571563
+      "start": 13564398,
+      "end": 13567329
     }, {
       "filename": "/Res/graphics/stars.psi",
-      "start": 13571563,
-      "end": 13571691
+      "start": 13567329,
+      "end": 13567457
     }, {
       "filename": "/Res/graphics/statsholder.png",
-      "start": 13571691,
-      "end": 13580650
+      "start": 13567457,
+      "end": 13576416
     }, {
       "filename": "/Res/graphics/stonehewer_unlocked.png",
-      "start": 13580650,
-      "end": 13594107
+      "start": 13576416,
+      "end": 13589873
     }, {
       "filename": "/Res/graphics/taskboard.png",
-      "start": 13594107,
-      "end": 14095116
+      "start": 13589873,
+      "end": 14090882
     }, {
       "filename": "/Res/graphics/textscroller.png",
-      "start": 14095116,
-      "end": 14173158
+      "start": 14090882,
+      "end": 14168924
     }, {
       "filename": "/Res/graphics/textscrollershadow.png",
-      "start": 14173158,
-      "end": 14177305
+      "start": 14168924,
+      "end": 14173071
     }, {
       "filename": "/Res/graphics/themeinfo.txt",
-      "start": 14177305,
-      "end": 14177324
+      "start": 14173071,
+      "end": 14173090
     }, {
       "filename": "/Res/graphics/titania_unlocked.png",
-      "start": 14177324,
-      "end": 14228787
+      "start": 14173090,
+      "end": 14224553
     }, {
       "filename": "/Res/graphics/tooltips.png",
-      "start": 14228787,
-      "end": 14250383
+      "start": 14224553,
+      "end": 14246149
     }, {
       "filename": "/Res/graphics/top_bar.png",
-      "start": 14250383,
-      "end": 14250584
+      "start": 14246149,
+      "end": 14246350
     }, {
       "filename": "/Res/graphics/top_corner.png",
-      "start": 14250584,
-      "end": 14250923
+      "start": 14246350,
+      "end": 14246689
     }, {
       "filename": "/Res/graphics/trophy.png",
-      "start": 14250923,
-      "end": 14777556
+      "start": 14246689,
+      "end": 14773322
     }, {
       "filename": "/Res/graphics/trophy_prx_eviltwin.png",
-      "start": 14777556,
-      "end": 15304189
+      "start": 14773322,
+      "end": 15299955
     }, {
       "filename": "/Res/graphics/trophy_prx_handler.png",
-      "start": 15304189,
-      "end": 15830822
+      "start": 15299955,
+      "end": 15826588
     }, {
       "filename": "/Res/graphics/trophy_prx_rimom.png",
-      "start": 15830822,
-      "end": 16357455
+      "start": 15826588,
+      "end": 16353221
     }, {
       "filename": "/Res/graphics/trophy_prx_rnddeck.png",
-      "start": 16357455,
-      "end": 16884088
+      "start": 16353221,
+      "end": 16879854
     }, {
       "filename": "/Res/graphics/trophy_set.png",
-      "start": 16884088,
-      "end": 17410721
+      "start": 16879854,
+      "end": 17406487
     }, {
       "filename": "/Res/graphics/unlocked.png",
-      "start": 17410721,
-      "end": 17462184
+      "start": 17406487,
+      "end": 17457950
     }, {
       "filename": "/Res/graphics/vert_bar.png",
-      "start": 17462184,
-      "end": 17462404
+      "start": 17457950,
+      "end": 17458170
     }, {
       "filename": "/Res/graphics/wallpapers.txt",
-      "start": 17462404,
-      "end": 17462795
+      "start": 17458170,
+      "end": 17458561
     }, {
       "filename": "/Res/graphics/wallpapers/final_saga1.jpg",
-      "start": 17462795,
-      "end": 17494476
+      "start": 17458561,
+      "end": 17490242
     }, {
       "filename": "/Res/graphics/wallpapers/final_saga2.jpg",
-      "start": 17494476,
-      "end": 17546691
+      "start": 17490242,
+      "end": 17542457
     }, {
       "filename": "/Res/graphics/wallpapers/final_saga3.jpg",
-      "start": 17546691,
-      "end": 17573856
+      "start": 17542457,
+      "end": 17569622
     }, {
       "filename": "/Res/graphics/wallpapers/kaioshin_chandra.jpg",
-      "start": 17573856,
-      "end": 17612342
+      "start": 17569622,
+      "end": 17608108
     }, {
       "filename": "/Res/graphics/wallpapers/kaioshin_elsXIII.jpg",
-      "start": 17612342,
-      "end": 17655348
+      "start": 17608108,
+      "end": 17651114
     }, {
       "filename": "/Res/graphics/wallpapers/kaioshin_garruk.jpg",
-      "start": 17655348,
-      "end": 17708258
+      "start": 17651114,
+      "end": 17704024
     }, {
       "filename": "/Res/graphics/wallpapers/kaioshin_hero_wagic.jpg",
-      "start": 17708258,
-      "end": 17738540
+      "start": 17704024,
+      "end": 17734306
     }, {
       "filename": "/Res/graphics/wallpapers/kaioshin_jace.jpg",
-      "start": 17738540,
-      "end": 17782944
+      "start": 17734306,
+      "end": 17778710
     }, {
       "filename": "/Res/graphics/wallpapers/kaioshin_ravager.jpg",
-      "start": 17782944,
-      "end": 17842154
+      "start": 17778710,
+      "end": 17837920
     }, {
       "filename": "/Res/graphics/wallpapers/kaioshin_sarkhan_vol.jpg",
-      "start": 17842154,
-      "end": 17923331
+      "start": 17837920,
+      "end": 17919097
     }, {
       "filename": "/Res/graphics/wallpapers/kaioshin_sorin.jpg",
-      "start": 17923331,
-      "end": 17968528
+      "start": 17919097,
+      "end": 17964294
     }, {
       "filename": "/Res/graphics/wallpapers/wagic1.jpg",
-      "start": 17968528,
-      "end": 18001974
+      "start": 17964294,
+      "end": 17997740
     }, {
       "filename": "/Res/graphics/wood.png",
-      "start": 18001974,
-      "end": 18023796
-    }, {
-      "filename": "/Res/lang/cn.txt",
-      "start": 18023796,
-      "end": 18326283
-    }, {
-      "filename": "/Res/lang/cn_cards.txt",
-      "start": 18326283,
-      "end": 19443875
-    }, {
-      "filename": "/Res/lang/cn_decks.txt",
-      "start": 19443875,
-      "end": 19453480
-    }, {
-      "filename": "/Res/lang/de.txt",
-      "start": 19453480,
-      "end": 19825741
-    }, {
-      "filename": "/Res/lang/de_cards.txt",
-      "start": 19825741,
-      "end": 21498196
+      "start": 17997740,
+      "end": 18019562
     }, {
       "filename": "/Res/lang/dontcare.txt",
-      "start": 21498196,
-      "end": 21498458
+      "start": 18019562,
+      "end": 18019824
     }, {
       "filename": "/Res/lang/en.txt",
-      "start": 21498458,
-      "end": 21498532
-    }, {
-      "filename": "/Res/lang/es.txt",
-      "start": 21498532,
-      "end": 22010919
-    }, {
-      "filename": "/Res/lang/es_cards.txt",
-      "start": 22010919,
-      "end": 24164780
-    }, {
-      "filename": "/Res/lang/fr.txt",
-      "start": 24164780,
-      "end": 24527254
-    }, {
-      "filename": "/Res/lang/fr_cards.txt",
-      "start": 24527254,
-      "end": 25852128
-    }, {
-      "filename": "/Res/lang/it.txt",
-      "start": 25852128,
-      "end": 25894321
-    }, {
-      "filename": "/Res/lang/it_cards.txt",
-      "start": 25894321,
-      "end": 28308770
-    }, {
-      "filename": "/Res/lang/jp.txt",
-      "start": 28308770,
-      "end": 28321839
-    }, {
-      "filename": "/Res/lang/jp_cards.txt",
-      "start": 28321839,
-      "end": 28382475
-    }, {
-      "filename": "/Res/lang/pt.txt",
-      "start": 28382475,
-      "end": 28406440
-    }, {
-      "filename": "/Res/lang/rs.txt",
-      "start": 28406440,
-      "end": 28420821
-    }, {
-      "filename": "/Res/lang/spot.rb",
-      "start": 28420821,
-      "end": 28421059
-    }, {
-      "filename": "/Res/missing_cards_by_sets/10E.txt",
-      "start": 28421059,
-      "end": 28422989
-    }, {
-      "filename": "/Res/missing_cards_by_sets/2ED.txt",
-      "start": 28422989,
-      "end": 28433104
-    }, {
-      "filename": "/Res/missing_cards_by_sets/2X2.txt",
-      "start": 28433104,
-      "end": 28440670
-    }, {
-      "filename": "/Res/missing_cards_by_sets/2XM.txt",
-      "start": 28440670,
-      "end": 28442128
-    }, {
-      "filename": "/Res/missing_cards_by_sets/4ED.txt",
-      "start": 28442128,
-      "end": 28451136
-    }, {
-      "filename": "/Res/missing_cards_by_sets/5DN.txt",
-      "start": 28451136,
-      "end": 28452043
-    }, {
-      "filename": "/Res/missing_cards_by_sets/5ED.txt",
-      "start": 28452043,
-      "end": 28462316
-    }, {
-      "filename": "/Res/missing_cards_by_sets/6ED.txt",
-      "start": 28462316,
-      "end": 28465321
-    }, {
-      "filename": "/Res/missing_cards_by_sets/7ED.txt",
-      "start": 28465321,
-      "end": 28466408
-    }, {
-      "filename": "/Res/missing_cards_by_sets/8ED.txt",
-      "start": 28466408,
-      "end": 28468241
-    }, {
-      "filename": "/Res/missing_cards_by_sets/9ED.txt",
-      "start": 28468241,
-      "end": 28470140
-    }, {
-      "filename": "/Res/missing_cards_by_sets/A25.txt",
-      "start": 28470140,
-      "end": 28473280
-    }, {
-      "filename": "/Res/missing_cards_by_sets/AER.txt",
-      "start": 28473280,
-      "end": 28474768
-    }, {
-      "filename": "/Res/missing_cards_by_sets/AKH.txt",
-      "start": 28474768,
-      "end": 28475406
-    }, {
-      "filename": "/Res/missing_cards_by_sets/AKR.txt",
-      "start": 28475406,
-      "end": 28476733
-    }, {
-      "filename": "/Res/missing_cards_by_sets/ALA.txt",
-      "start": 28476733,
-      "end": 28478835
-    }, {
-      "filename": "/Res/missing_cards_by_sets/ALL.txt",
-      "start": 28478835,
-      "end": 28487202
-    }, {
-      "filename": "/Res/missing_cards_by_sets/APC.txt",
-      "start": 28487202,
-      "end": 28489927
-    }, {
-      "filename": "/Res/missing_cards_by_sets/ARB.txt",
-      "start": 28489927,
-      "end": 28490586
-    }, {
-      "filename": "/Res/missing_cards_by_sets/ARN.txt",
-      "start": 28490586,
-      "end": 28495319
-    }, {
-      "filename": "/Res/missing_cards_by_sets/ATQ.txt",
-      "start": 28495319,
-      "end": 28500322
-    }, {
-      "filename": "/Res/missing_cards_by_sets/AVR.txt",
-      "start": 28500322,
-      "end": 28503536
-    }, {
-      "filename": "/Res/missing_cards_by_sets/BBD.txt",
-      "start": 28503536,
-      "end": 28506364
-    }, {
-      "filename": "/Res/missing_cards_by_sets/BFZ.txt",
-      "start": 28506364,
-      "end": 28506716
-    }, {
-      "filename": "/Res/missing_cards_by_sets/BNG.txt",
-      "start": 28506716,
-      "end": 28508746
-    }, {
-      "filename": "/Res/missing_cards_by_sets/BOK.txt",
-      "start": 28508746,
-      "end": 28514225
-    }, {
-      "filename": "/Res/missing_cards_by_sets/BRC.txt",
-      "start": 28514225,
-      "end": 28517222
-    }, {
-      "filename": "/Res/missing_cards_by_sets/BRR.txt",
-      "start": 28517222,
-      "end": 28519478
-    }, {
-      "filename": "/Res/missing_cards_by_sets/BTD.txt",
-      "start": 28519478,
-      "end": 28519720
-    }, {
-      "filename": "/Res/missing_cards_by_sets/C13.txt",
-      "start": 28519720,
-      "end": 28526444
-    }, {
-      "filename": "/Res/missing_cards_by_sets/C14.txt",
-      "start": 28526444,
-      "end": 28531176
-    }, {
-      "filename": "/Res/missing_cards_by_sets/C15.txt",
-      "start": 28531176,
-      "end": 28534611
-    }, {
-      "filename": "/Res/missing_cards_by_sets/C16.txt",
-      "start": 28534611,
-      "end": 28539637
-    }, {
-      "filename": "/Res/missing_cards_by_sets/C17.txt",
-      "start": 28539637,
-      "end": 28542915
-    }, {
-      "filename": "/Res/missing_cards_by_sets/C18.txt",
-      "start": 28542915,
-      "end": 28547191
-    }, {
-      "filename": "/Res/missing_cards_by_sets/C19.txt",
-      "start": 28547191,
-      "end": 28557226
-    }, {
-      "filename": "/Res/missing_cards_by_sets/C20.txt",
-      "start": 28557226,
-      "end": 28561782
-    }, {
-      "filename": "/Res/missing_cards_by_sets/C21.txt",
-      "start": 28561782,
-      "end": 28566787
-    }, {
-      "filename": "/Res/missing_cards_by_sets/CFX.txt",
-      "start": 28566787,
-      "end": 28567234
-    }, {
-      "filename": "/Res/missing_cards_by_sets/CHK.txt",
-      "start": 28567234,
-      "end": 28576066
-    }, {
-      "filename": "/Res/missing_cards_by_sets/CHR.txt",
-      "start": 28576066,
-      "end": 28583181
-    }, {
-      "filename": "/Res/missing_cards_by_sets/CLB.txt",
-      "start": 28583181,
-      "end": 28596232
-    }, {
-      "filename": "/Res/missing_cards_by_sets/CM1.txt",
-      "start": 28596232,
-      "end": 28597117
-    }, {
-      "filename": "/Res/missing_cards_by_sets/CM2.txt",
-      "start": 28597117,
-      "end": 28601424
-    }, {
-      "filename": "/Res/missing_cards_by_sets/CMA.txt",
-      "start": 28601424,
-      "end": 28603671
-    }, {
-      "filename": "/Res/missing_cards_by_sets/CMD.txt",
-      "start": 28603671,
-      "end": 28609899
-    }, {
-      "filename": "/Res/missing_cards_by_sets/CMM.txt",
-      "start": 28609899,
-      "end": 28626164
-    }, {
-      "filename": "/Res/missing_cards_by_sets/CMR.txt",
-      "start": 28626164,
-      "end": 28631756
-    }, {
-      "filename": "/Res/missing_cards_by_sets/CN2.txt",
-      "start": 28631756,
-      "end": 28641510
-    }, {
-      "filename": "/Res/missing_cards_by_sets/CNS.txt",
-      "start": 28641510,
-      "end": 28650588
-    }, {
-      "filename": "/Res/missing_cards_by_sets/CSP.txt",
-      "start": 28650588,
-      "end": 28656689
-    }, {
-      "filename": "/Res/missing_cards_by_sets/DBL.txt",
-      "start": 28656689,
-      "end": 28657066
-    }, {
-      "filename": "/Res/missing_cards_by_sets/DDN.txt",
-      "start": 28657066,
-      "end": 28658195
-    }, {
-      "filename": "/Res/missing_cards_by_sets/DDS.txt",
-      "start": 28658195,
-      "end": 28658492
-    }, {
-      "filename": "/Res/missing_cards_by_sets/DDT.txt",
-      "start": 28658492,
-      "end": 28658926
-    }, {
-      "filename": "/Res/missing_cards_by_sets/DDU.txt",
-      "start": 28658926,
-      "end": 28659232
-    }, {
-      "filename": "/Res/missing_cards_by_sets/DGM.txt",
-      "start": 28659232,
-      "end": 28661614
-    }, {
-      "filename": "/Res/missing_cards_by_sets/DIS.txt",
-      "start": 28661614,
-      "end": 28665798
-    }, {
-      "filename": "/Res/missing_cards_by_sets/DKA.txt",
-      "start": 28665798,
-      "end": 28668811
-    }, {
-      "filename": "/Res/missing_cards_by_sets/DM.txt",
-      "start": 28668811,
-      "end": 28669150
-    }, {
-      "filename": "/Res/missing_cards_by_sets/DMC.txt",
-      "start": 28669150,
-      "end": 28669565
-    }, {
-      "filename": "/Res/missing_cards_by_sets/DMR.txt",
-      "start": 28669565,
-      "end": 28670817
-    }, {
-      "filename": "/Res/missing_cards_by_sets/DOM.txt",
-      "start": 28670817,
-      "end": 28671465
-    }, {
-      "filename": "/Res/missing_cards_by_sets/DRK.txt",
-      "start": 28671465,
-      "end": 28676616
-    }, {
-      "filename": "/Res/missing_cards_by_sets/DST.txt",
-      "start": 28676616,
-      "end": 28678838
-    }, {
-      "filename": "/Res/missing_cards_by_sets/DTK.txt",
-      "start": 28678838,
-      "end": 28683529
-    }, {
-      "filename": "/Res/missing_cards_by_sets/E01.txt",
-      "start": 28683529,
-      "end": 28684856
-    }, {
-      "filename": "/Res/missing_cards_by_sets/ELD.txt",
-      "start": 28684856,
-      "end": 28685189
-    }, {
-      "filename": "/Res/missing_cards_by_sets/EMA.txt",
-      "start": 28685189,
-      "end": 28686178
-    }, {
-      "filename": "/Res/missing_cards_by_sets/EMN.txt",
-      "start": 28686178,
-      "end": 28688822
-    }, {
-      "filename": "/Res/missing_cards_by_sets/EVE.txt",
-      "start": 28688822,
-      "end": 28690487
-    }, {
-      "filename": "/Res/missing_cards_by_sets/EXO.txt",
-      "start": 28690487,
-      "end": 28693230
-    }, {
-      "filename": "/Res/missing_cards_by_sets/FEM.txt",
-      "start": 28693230,
-      "end": 28701175
-    }, {
-      "filename": "/Res/missing_cards_by_sets/FRF.txt",
-      "start": 28701175,
-      "end": 28706189
-    }, {
-      "filename": "/Res/missing_cards_by_sets/FUT.txt",
-      "start": 28706189,
-      "end": 28710753
-    }, {
-      "filename": "/Res/missing_cards_by_sets/FVE.txt",
-      "start": 28710753,
-      "end": 28711037
-    }, {
-      "filename": "/Res/missing_cards_by_sets/GK1.txt",
-      "start": 28711037,
-      "end": 28712928
-    }, {
-      "filename": "/Res/missing_cards_by_sets/GK2.txt",
-      "start": 28712928,
-      "end": 28714116
-    }, {
-      "filename": "/Res/missing_cards_by_sets/GPT.txt",
-      "start": 28714116,
-      "end": 28715949
-    }, {
-      "filename": "/Res/missing_cards_by_sets/GRN.txt",
-      "start": 28715949,
-      "end": 28716824
-    }, {
-      "filename": "/Res/missing_cards_by_sets/GTC.txt",
-      "start": 28716824,
-      "end": 28722522
-    }, {
-      "filename": "/Res/missing_cards_by_sets/H17.txt",
-      "start": 28722522,
-      "end": 28722809
-    }, {
-      "filename": "/Res/missing_cards_by_sets/HA4.txt",
-      "start": 28722809,
-      "end": 28723051
-    }, {
-      "filename": "/Res/missing_cards_by_sets/HA5.txt",
-      "start": 28723051,
-      "end": 28723515
-    }, {
-      "filename": "/Res/missing_cards_by_sets/HML.txt",
-      "start": 28723515,
-      "end": 28728293
-    }, {
-      "filename": "/Res/missing_cards_by_sets/HOP.txt",
-      "start": 28728293,
-      "end": 28728961
-    }, {
-      "filename": "/Res/missing_cards_by_sets/HOU.txt",
-      "start": 28728961,
-      "end": 28729345
-    }, {
-      "filename": "/Res/missing_cards_by_sets/HTR.txt",
-      "start": 28729345,
-      "end": 28729919
-    }, {
-      "filename": "/Res/missing_cards_by_sets/ICE.txt",
-      "start": 28729919,
-      "end": 28751241
-    }, {
-      "filename": "/Res/missing_cards_by_sets/IKO.txt",
-      "start": 28751241,
-      "end": 28754795
-    }, {
-      "filename": "/Res/missing_cards_by_sets/IMA.txt",
-      "start": 28754795,
-      "end": 28755140
-    }, {
-      "filename": "/Res/missing_cards_by_sets/INV.txt",
-      "start": 28755140,
-      "end": 28760555
-    }, {
-      "filename": "/Res/missing_cards_by_sets/ISD.txt",
-      "start": 28760555,
-      "end": 28761636
-    }, {
-      "filename": "/Res/missing_cards_by_sets/IVG.txt",
-      "start": 28761636,
-      "end": 28762024
-    }, {
-      "filename": "/Res/missing_cards_by_sets/J22.txt",
-      "start": 28762024,
-      "end": 28765267
-    }, {
-      "filename": "/Res/missing_cards_by_sets/JOU.txt",
-      "start": 28765267,
-      "end": 28766669
-    }, {
-      "filename": "/Res/missing_cards_by_sets/JUD.txt",
-      "start": 28766669,
-      "end": 28769009
-    }, {
-      "filename": "/Res/missing_cards_by_sets/JVC.txt",
-      "start": 28769009,
-      "end": 28770676
-    }, {
-      "filename": "/Res/missing_cards_by_sets/KHM.txt",
-      "start": 28770676,
-      "end": 28771189
-    }, {
-      "filename": "/Res/missing_cards_by_sets/KLD.txt",
-      "start": 28771189,
-      "end": 28773517
-    }, {
-      "filename": "/Res/missing_cards_by_sets/KLR.txt",
-      "start": 28773517,
-      "end": 28775632
-    }, {
-      "filename": "/Res/missing_cards_by_sets/KTK.txt",
-      "start": 28775632,
-      "end": 28779320
-    }, {
-      "filename": "/Res/missing_cards_by_sets/KVD.txt",
-      "start": 28779320,
-      "end": 28779983
-    }, {
-      "filename": "/Res/missing_cards_by_sets/LEA.txt",
-      "start": 28779983,
-      "end": 28790098
-    }, {
-      "filename": "/Res/missing_cards_by_sets/LEB.txt",
-      "start": 28790098,
-      "end": 28800213
-    }, {
-      "filename": "/Res/missing_cards_by_sets/LEG.txt",
-      "start": 28800213,
-      "end": 28819831
-    }, {
-      "filename": "/Res/missing_cards_by_sets/LGN.txt",
-      "start": 28819831,
-      "end": 28823153
-    }, {
-      "filename": "/Res/missing_cards_by_sets/LRW.txt",
-      "start": 28823153,
-      "end": 28837540
-    }, {
-      "filename": "/Res/missing_cards_by_sets/LTC.txt",
-      "start": 28837540,
-      "end": 28845626
-    }, {
-      "filename": "/Res/missing_cards_by_sets/LTR.txt",
-      "start": 28845626,
-      "end": 28847228
-    }, {
-      "filename": "/Res/missing_cards_by_sets/M10.txt",
-      "start": 28847228,
-      "end": 28849335
-    }, {
-      "filename": "/Res/missing_cards_by_sets/M11.txt",
-      "start": 28849335,
-      "end": 28851349
-    }, {
-      "filename": "/Res/missing_cards_by_sets/M12.txt",
-      "start": 28851349,
-      "end": 28853074
-    }, {
-      "filename": "/Res/missing_cards_by_sets/M13.txt",
-      "start": 28853074,
-      "end": 28853762
-    }, {
-      "filename": "/Res/missing_cards_by_sets/M14.txt",
-      "start": 28853762,
-      "end": 28853995
-    }, {
-      "filename": "/Res/missing_cards_by_sets/M15.txt",
-      "start": 28853995,
-      "end": 28856045
-    }, {
-      "filename": "/Res/missing_cards_by_sets/M19.txt",
-      "start": 28856045,
-      "end": 28857281
-    }, {
-      "filename": "/Res/missing_cards_by_sets/M20.txt",
-      "start": 28857281,
-      "end": 28858841
-    }, {
-      "filename": "/Res/missing_cards_by_sets/M21.txt",
-      "start": 28858841,
-      "end": 28860925
-    }, {
-      "filename": "/Res/missing_cards_by_sets/MAT.txt",
-      "start": 28860925,
-      "end": 28861587
-    }, {
-      "filename": "/Res/missing_cards_by_sets/MB1.txt",
-      "start": 28861587,
-      "end": 28870531
-    }, {
-      "filename": "/Res/missing_cards_by_sets/MBS.txt",
-      "start": 28870531,
-      "end": 28871403
-    }, {
-      "filename": "/Res/missing_cards_by_sets/ME1.txt",
-      "start": 28871403,
-      "end": 28877431
-    }, {
-      "filename": "/Res/missing_cards_by_sets/ME2.txt",
-      "start": 28877431,
-      "end": 28884165
-    }, {
-      "filename": "/Res/missing_cards_by_sets/ME3.txt",
-      "start": 28884165,
-      "end": 28889968
-    }, {
-      "filename": "/Res/missing_cards_by_sets/ME4.txt",
-      "start": 28889968,
-      "end": 28895002
-    }, {
-      "filename": "/Res/missing_cards_by_sets/MH1.txt",
-      "start": 28895002,
-      "end": 28897598
-    }, {
-      "filename": "/Res/missing_cards_by_sets/MH2.txt",
-      "start": 28897598,
-      "end": 28899462
-    }, {
-      "filename": "/Res/missing_cards_by_sets/MIC.txt",
-      "start": 28899462,
-      "end": 28899869
-    }, {
-      "filename": "/Res/missing_cards_by_sets/MID.txt",
-      "start": 28899869,
-      "end": 28900246
-    }, {
-      "filename": "/Res/missing_cards_by_sets/MIR.txt",
-      "start": 28900246,
-      "end": 28908059
-    }, {
-      "filename": "/Res/missing_cards_by_sets/MM2.txt",
-      "start": 28908059,
-      "end": 28908733
-    }, {
-      "filename": "/Res/missing_cards_by_sets/MM3.txt",
-      "start": 28908733,
-      "end": 28909990
-    }, {
-      "filename": "/Res/missing_cards_by_sets/MMA.txt",
-      "start": 28909990,
-      "end": 28912710
-    }, {
-      "filename": "/Res/missing_cards_by_sets/MOC.txt",
-      "start": 28912710,
-      "end": 28960064
-    }, {
-      "filename": "/Res/missing_cards_by_sets/MOM.txt",
-      "start": 28960064,
-      "end": 28960397
-    }, {
-      "filename": "/Res/missing_cards_by_sets/MOR.txt",
-      "start": 28960397,
-      "end": 28965145
-    }, {
-      "filename": "/Res/missing_cards_by_sets/MP2.txt",
-      "start": 28965145,
-      "end": 28966115
-    }, {
-      "filename": "/Res/missing_cards_by_sets/MPS.txt",
-      "start": 28966115,
-      "end": 28967075
-    }, {
-      "filename": "/Res/missing_cards_by_sets/MRD.txt",
-      "start": 28967075,
-      "end": 28973363
-    }, {
-      "filename": "/Res/missing_cards_by_sets/MRQ.txt",
-      "start": 28973363,
-      "end": 28976262
-    }, {
-      "filename": "/Res/missing_cards_by_sets/MUL.txt",
-      "start": 28976262,
-      "end": 28979572
-    }, {
-      "filename": "/Res/missing_cards_by_sets/NCC.txt",
-      "start": 28979572,
-      "end": 28982329
-    }, {
-      "filename": "/Res/missing_cards_by_sets/NEC.txt",
-      "start": 28982329,
-      "end": 28982941
-    }, {
-      "filename": "/Res/missing_cards_by_sets/NEO.txt",
-      "start": 28982941,
-      "end": 28984999
-    }, {
-      "filename": "/Res/missing_cards_by_sets/NMS.txt",
-      "start": 28984999,
-      "end": 28986486
-    }, {
-      "filename": "/Res/missing_cards_by_sets/NPH.txt",
-      "start": 28986486,
-      "end": 28987962
-    }, {
-      "filename": "/Res/missing_cards_by_sets/ODY.txt",
-      "start": 28987962,
-      "end": 28993716
-    }, {
-      "filename": "/Res/missing_cards_by_sets/OGW.txt",
-      "start": 28993716,
-      "end": 28994778
-    }, {
-      "filename": "/Res/missing_cards_by_sets/ONC.txt",
-      "start": 28994778,
-      "end": 28995812
-    }, {
-      "filename": "/Res/missing_cards_by_sets/ONE.txt",
-      "start": 28995812,
-      "end": 28999736
-    }, {
-      "filename": "/Res/missing_cards_by_sets/ONS.txt",
-      "start": 28999736,
-      "end": 29005413
-    }, {
-      "filename": "/Res/missing_cards_by_sets/ORI.txt",
-      "start": 29005413,
-      "end": 29008607
-    }, {
-      "filename": "/Res/missing_cards_by_sets/P02.txt",
-      "start": 29008607,
-      "end": 29008772
-    }, {
-      "filename": "/Res/missing_cards_by_sets/PAL04.txt",
-      "start": 29008772,
-      "end": 29010095
-    }, {
-      "filename": "/Res/missing_cards_by_sets/PC2.txt",
-      "start": 29010095,
-      "end": 29010931
-    }, {
-      "filename": "/Res/missing_cards_by_sets/PCA.txt",
-      "start": 29010931,
-      "end": 29011767
-    }, {
-      "filename": "/Res/missing_cards_by_sets/PCY.txt",
-      "start": 29011767,
-      "end": 29015281
-    }, {
-      "filename": "/Res/missing_cards_by_sets/PDS.txt",
-      "start": 29015281,
-      "end": 29015804
-    }, {
-      "filename": "/Res/missing_cards_by_sets/PHPR.txt",
-      "start": 29015804,
-      "end": 29016043
-    }, {
-      "filename": "/Res/missing_cards_by_sets/PI13.txt",
-      "start": 29016043,
-      "end": 29016445
-    }, {
-      "filename": "/Res/missing_cards_by_sets/PLC.txt",
-      "start": 29016445,
-      "end": 29021208
-    }, {
-      "filename": "/Res/missing_cards_by_sets/PLIST.txt",
-      "start": 29021208,
-      "end": 29028041
-    }, {
-      "filename": "/Res/missing_cards_by_sets/PLS.txt",
-      "start": 29028041,
-      "end": 29029127
-    }, {
-      "filename": "/Res/missing_cards_by_sets/PRM.txt",
-      "start": 29029127,
-      "end": 29041447
-    }, {
-      "filename": "/Res/missing_cards_by_sets/PS11.txt",
-      "start": 29041447,
-      "end": 29041592
-    }, {
-      "filename": "/Res/missing_cards_by_sets/PSAL.txt",
-      "start": 29041592,
-      "end": 29044424
-    }, {
-      "filename": "/Res/missing_cards_by_sets/PTK.txt",
-      "start": 29044424,
-      "end": 29044818
-    }, {
-      "filename": "/Res/missing_cards_by_sets/PUMA.txt",
-      "start": 29044818,
-      "end": 29046197
-    }, {
-      "filename": "/Res/missing_cards_by_sets/PZ1.txt",
-      "start": 29046197,
-      "end": 29048954
-    }, {
-      "filename": "/Res/missing_cards_by_sets/PZ2.txt",
-      "start": 29048954,
-      "end": 29053954
-    }, {
-      "filename": "/Res/missing_cards_by_sets/Q06.txt",
-      "start": 29053954,
-      "end": 29054335
-    }, {
-      "filename": "/Res/missing_cards_by_sets/RAV.txt",
-      "start": 29054335,
-      "end": 29059271
-    }, {
-      "filename": "/Res/missing_cards_by_sets/RNA.txt",
-      "start": 29059271,
-      "end": 29059962
-    }, {
-      "filename": "/Res/missing_cards_by_sets/ROE.txt",
-      "start": 29059962,
-      "end": 29061735
-    }, {
-      "filename": "/Res/missing_cards_by_sets/RTR.txt",
-      "start": 29061735,
-      "end": 29063382
-    }, {
-      "filename": "/Res/missing_cards_by_sets/RV.txt",
-      "start": 29063382,
-      "end": 29070862
-    }, {
-      "filename": "/Res/missing_cards_by_sets/S99.txt",
-      "start": 29070862,
-      "end": 29071027
-    }, {
-      "filename": "/Res/missing_cards_by_sets/SCG.txt",
-      "start": 29071027,
-      "end": 29074574
-    }, {
-      "filename": "/Res/missing_cards_by_sets/SHM.txt",
-      "start": 29074574,
-      "end": 29077700
-    }, {
-      "filename": "/Res/missing_cards_by_sets/SIR.txt",
-      "start": 29077700,
-      "end": 29080401
-    }, {
-      "filename": "/Res/missing_cards_by_sets/SIS.txt",
-      "start": 29080401,
-      "end": 29081220
-    }, {
-      "filename": "/Res/missing_cards_by_sets/SOI.txt",
-      "start": 29081220,
-      "end": 29083088
-    }, {
-      "filename": "/Res/missing_cards_by_sets/SOK.txt",
-      "start": 29083088,
-      "end": 29087600
-    }, {
-      "filename": "/Res/missing_cards_by_sets/SOM.txt",
-      "start": 29087600,
-      "end": 29090055
-    }, {
-      "filename": "/Res/missing_cards_by_sets/SS1.txt",
-      "start": 29090055,
-      "end": 29090339
-    }, {
-      "filename": "/Res/missing_cards_by_sets/STA.txt",
-      "start": 29090339,
-      "end": 29090664
-    }, {
-      "filename": "/Res/missing_cards_by_sets/STH.txt",
-      "start": 29090664,
-      "end": 29095145
-    }, {
-      "filename": "/Res/missing_cards_by_sets/TD0.txt",
-      "start": 29095145,
-      "end": 29096877
-    }, {
-      "filename": "/Res/missing_cards_by_sets/THB.txt",
-      "start": 29096877,
-      "end": 29098319
-    }, {
-      "filename": "/Res/missing_cards_by_sets/THS.txt",
-      "start": 29098319,
-      "end": 29098571
-    }, {
-      "filename": "/Res/missing_cards_by_sets/TMP.txt",
-      "start": 29098571,
-      "end": 29106745
-    }, {
-      "filename": "/Res/missing_cards_by_sets/TOR.txt",
-      "start": 29106745,
-      "end": 29107832
-    }, {
-      "filename": "/Res/missing_cards_by_sets/TPR.txt",
-      "start": 29107832,
-      "end": 29111584
-    }, {
-      "filename": "/Res/missing_cards_by_sets/TSB.txt",
-      "start": 29111584,
-      "end": 29114305
-    }, {
-      "filename": "/Res/missing_cards_by_sets/TSP.txt",
-      "start": 29114305,
-      "end": 29118844
-    }, {
-      "filename": "/Res/missing_cards_by_sets/TSR.txt",
-      "start": 29118844,
-      "end": 29122730
-    }, {
-      "filename": "/Res/missing_cards_by_sets/UDS.txt",
-      "start": 29122730,
-      "end": 29123245
-    }, {
-      "filename": "/Res/missing_cards_by_sets/UGL.txt",
-      "start": 29123245,
-      "end": 29141283
-    }, {
-      "filename": "/Res/missing_cards_by_sets/ULG.txt",
-      "start": 29141283,
-      "end": 29142266
-    }, {
-      "filename": "/Res/missing_cards_by_sets/UMA.txt",
-      "start": 29142266,
-      "end": 29144907
-    }, {
-      "filename": "/Res/missing_cards_by_sets/UND.txt",
-      "start": 29144907,
-      "end": 29163158
-    }, {
-      "filename": "/Res/missing_cards_by_sets/UNH.txt",
-      "start": 29163158,
-      "end": 29195240
-    }, {
-      "filename": "/Res/missing_cards_by_sets/USG.txt",
-      "start": 29195240,
-      "end": 29198136
-    }, {
-      "filename": "/Res/missing_cards_by_sets/UST.txt",
-      "start": 29198136,
-      "end": 29252389
-    }, {
-      "filename": "/Res/missing_cards_by_sets/VIS.txt",
-      "start": 29252389,
-      "end": 29259182
-    }, {
-      "filename": "/Res/missing_cards_by_sets/VMA.txt",
-      "start": 29259182,
-      "end": 29262871
-    }, {
-      "filename": "/Res/missing_cards_by_sets/VOC.txt",
-      "start": 29262871,
-      "end": 29263913
-    }, {
-      "filename": "/Res/missing_cards_by_sets/VVK.txt",
-      "start": 29263913,
-      "end": 29264621
-    }, {
-      "filename": "/Res/missing_cards_by_sets/WAR.txt",
-      "start": 29264621,
-      "end": 29264893
-    }, {
-      "filename": "/Res/missing_cards_by_sets/WTH.txt",
-      "start": 29264893,
-      "end": 29267928
-    }, {
-      "filename": "/Res/missing_cards_by_sets/WWK.txt",
-      "start": 29267928,
-      "end": 29268618
-    }, {
-      "filename": "/Res/missing_cards_by_sets/ZNC.txt",
-      "start": 29268618,
-      "end": 29269447
-    }, {
-      "filename": "/Res/missing_cards_by_sets/missingCardList.txt",
-      "start": 29269447,
-      "end": 29276354
-    }, {
-      "filename": "/Res/oldthemes/Christmas/artifact_thumb.jpg",
-      "start": 29276354,
-      "end": 29296325
-    }, {
-      "filename": "/Res/oldthemes/Christmas/back.jpg",
-      "start": 29296325,
-      "end": 29370064
-    }, {
-      "filename": "/Res/oldthemes/Christmas/back_thumb.jpg",
-      "start": 29370064,
-      "end": 29393806
-    }, {
-      "filename": "/Res/oldthemes/Christmas/backdrop.jpg",
-      "start": 29393806,
-      "end": 29522144
-    }, {
-      "filename": "/Res/oldthemes/Christmas/black_thumb.jpg",
-      "start": 29522144,
-      "end": 29542364
-    }, {
-      "filename": "/Res/oldthemes/Christmas/blue_thumb.jpg",
-      "start": 29542364,
-      "end": 29563292
-    }, {
-      "filename": "/Res/oldthemes/Christmas/gold_thumb.jpg",
-      "start": 29563292,
-      "end": 29584097
-    }, {
-      "filename": "/Res/oldthemes/Christmas/green_thumb.jpg",
-      "start": 29584097,
-      "end": 29604495
-    }, {
-      "filename": "/Res/oldthemes/Christmas/handback.png",
-      "start": 29604495,
-      "end": 29624569
-    }, {
-      "filename": "/Res/oldthemes/Christmas/land_thumb.jpg",
-      "start": 29624569,
-      "end": 29644782
-    }, {
-      "filename": "/Res/oldthemes/Christmas/menuicons.png",
-      "start": 29644782,
-      "end": 29669556
-    }, {
-      "filename": "/Res/oldthemes/Christmas/menuside.png",
-      "start": 29669556,
-      "end": 29672413
-    }, {
-      "filename": "/Res/oldthemes/Christmas/menutitle.png",
-      "start": 29672413,
-      "end": 29699269
-    }, {
-      "filename": "/Res/oldthemes/Christmas/particles.png",
-      "start": 29699269,
-      "end": 29714839
-    }, {
-      "filename": "/Res/oldthemes/Christmas/preview.png",
-      "start": 29714839,
-      "end": 29750626
-    }, {
-      "filename": "/Res/oldthemes/Christmas/red_thumb.jpg",
-      "start": 29750626,
-      "end": 29772022
-    }, {
-      "filename": "/Res/oldthemes/Christmas/shop.jpg",
-      "start": 29772022,
-      "end": 29987396
-    }, {
-      "filename": "/Res/oldthemes/Christmas/shop_aliasing.png",
-      "start": 29987396,
-      "end": 30043485
-    }, {
-      "filename": "/Res/oldthemes/Christmas/shop_light.jpg",
-      "start": 30043485,
-      "end": 30144045
-    }, {
-      "filename": "/Res/oldthemes/Christmas/spade_ul.png",
-      "start": 30144045,
-      "end": 30147127
-    }, {
-      "filename": "/Res/oldthemes/Christmas/spade_ur.png",
-      "start": 30147127,
-      "end": 30150209
-    }, {
-      "filename": "/Res/oldthemes/Christmas/themeinfo.txt",
-      "start": 30150209,
-      "end": 30150221
-    }, {
-      "filename": "/Res/oldthemes/Christmas/white_thumb.jpg",
-      "start": 30150221,
-      "end": 30170141
-    }, {
-      "filename": "/Res/oldthemes/Christmas/wood.png",
-      "start": 30170141,
-      "end": 30188793
-    }, {
-      "filename": "/Res/oldthemes/Classic/artifact.jpg",
-      "start": 30188793,
-      "end": 30201377
-    }, {
-      "filename": "/Res/oldthemes/Classic/artifact_thumb.jpg",
-      "start": 30201377,
-      "end": 30202211
-    }, {
-      "filename": "/Res/oldthemes/Classic/avatar.jpg",
-      "start": 30202211,
-      "end": 30204084
-    }, {
-      "filename": "/Res/oldthemes/Classic/avatar1.jpg",
-      "start": 30204084,
-      "end": 30205101
-    }, {
-      "filename": "/Res/oldthemes/Classic/avatar2.jpg",
-      "start": 30205101,
-      "end": 30206090
-    }, {
-      "filename": "/Res/oldthemes/Classic/avatar3.jpg",
-      "start": 30206090,
-      "end": 30207085
-    }, {
-      "filename": "/Res/oldthemes/Classic/avatar4.jpg",
-      "start": 30207085,
-      "end": 30207993
-    }, {
-      "filename": "/Res/oldthemes/Classic/avatar5.jpg",
-      "start": 30207993,
-      "end": 30208965
-    }, {
-      "filename": "/Res/oldthemes/Classic/avatar6.jpg",
-      "start": 30208965,
-      "end": 30209845
-    }, {
-      "filename": "/Res/oldthemes/Classic/awardback.jpg",
-      "start": 30209845,
-      "end": 30356809
-    }, {
-      "filename": "/Res/oldthemes/Classic/back.jpg",
-      "start": 30356809,
-      "end": 30397131
-    }, {
-      "filename": "/Res/oldthemes/Classic/back_thumb.jpg",
-      "start": 30397131,
-      "end": 30399836
-    }, {
-      "filename": "/Res/oldthemes/Classic/backdrop.jpg",
-      "start": 30399836,
-      "end": 30428683
-    }, {
-      "filename": "/Res/oldthemes/Classic/baka.jpg",
-      "start": 30428683,
-      "end": 30429589
-    }, {
-      "filename": "/Res/oldthemes/Classic/black.jpg",
-      "start": 30429589,
-      "end": 30444067
-    }, {
-      "filename": "/Res/oldthemes/Classic/black_thumb.jpg",
-      "start": 30444067,
-      "end": 30445119
-    }, {
-      "filename": "/Res/oldthemes/Classic/blue.jpg",
-      "start": 30445119,
-      "end": 30458512
-    }, {
-      "filename": "/Res/oldthemes/Classic/blue_thumb.jpg",
-      "start": 30458512,
-      "end": 30459575
-    }, {
-      "filename": "/Res/oldthemes/Classic/eviltwin_unlocked.png",
-      "start": 30459575,
-      "end": 30489020
-    }, {
-      "filename": "/Res/oldthemes/Classic/f3.dat",
-      "start": 30489020,
-      "end": 30491068
-    }, {
-      "filename": "/Res/oldthemes/Classic/f3.png",
-      "start": 30491068,
-      "end": 30498465
-    }, {
-      "filename": "/Res/oldthemes/Classic/gold.jpg",
-      "start": 30498465,
-      "end": 30514590
-    }, {
-      "filename": "/Res/oldthemes/Classic/gold.png",
-      "start": 30514590,
-      "end": 30523434
-    }, {
-      "filename": "/Res/oldthemes/Classic/gold_thumb.jpg",
-      "start": 30523434,
-      "end": 30525091
-    }, {
-      "filename": "/Res/oldthemes/Classic/goldglow.png",
-      "start": 30525091,
-      "end": 30528911
-    }, {
-      "filename": "/Res/oldthemes/Classic/green.jpg",
-      "start": 30528911,
-      "end": 30546477
-    }, {
-      "filename": "/Res/oldthemes/Classic/green_thumb.jpg",
-      "start": 30546477,
-      "end": 30547378
-    }, {
-      "filename": "/Res/oldthemes/Classic/handback.png",
-      "start": 30547378,
-      "end": 30573574
-    }, {
-      "filename": "/Res/oldthemes/Classic/land.jpg",
-      "start": 30573574,
-      "end": 30595004
-    }, {
-      "filename": "/Res/oldthemes/Classic/land_thumb.jpg",
-      "start": 30595004,
-      "end": 30596160
-    }, {
-      "filename": "/Res/oldthemes/Classic/magic.dat",
-      "start": 30596160,
-      "end": 30598208
-    }, {
-      "filename": "/Res/oldthemes/Classic/magic.png",
-      "start": 30598208,
-      "end": 30610377
-    }, {
-      "filename": "/Res/oldthemes/Classic/menuicons.png",
-      "start": 30610377,
-      "end": 30637526
-    }, {
-      "filename": "/Res/oldthemes/Classic/menuside.png",
-      "start": 30637526,
-      "end": 30637677
-    }, {
-      "filename": "/Res/oldthemes/Classic/menuside2.png",
-      "start": 30637677,
-      "end": 30638087
-    }, {
-      "filename": "/Res/oldthemes/Classic/menutitle.png",
-      "start": 30638087,
-      "end": 30660482
-    }, {
-      "filename": "/Res/oldthemes/Classic/momir_unlocked.png",
-      "start": 30660482,
-      "end": 30680010
-    }, {
-      "filename": "/Res/oldthemes/Classic/phasebar.png",
-      "start": 30680010,
-      "end": 30703174
-    }, {
-      "filename": "/Res/oldthemes/Classic/preview.png",
-      "start": 30703174,
-      "end": 30727628
-    }, {
-      "filename": "/Res/oldthemes/Classic/randomdeck_unlocked.png",
-      "start": 30727628,
-      "end": 30750077
-    }, {
-      "filename": "/Res/oldthemes/Classic/red.jpg",
-      "start": 30750077,
-      "end": 30771066
-    }, {
-      "filename": "/Res/oldthemes/Classic/red_thumb.jpg",
-      "start": 30771066,
-      "end": 30772085
-    }, {
-      "filename": "/Res/oldthemes/Classic/set_unlocked.png",
-      "start": 30772085,
-      "end": 30788297
-    }, {
-      "filename": "/Res/oldthemes/Classic/simon.dat",
-      "start": 30788297,
-      "end": 30790345
-    }, {
-      "filename": "/Res/oldthemes/Classic/simon.png",
-      "start": 30790345,
-      "end": 30793067
-    }, {
-      "filename": "/Res/oldthemes/Classic/spade_ul.png",
-      "start": 30793067,
-      "end": 30793476
-    }, {
-      "filename": "/Res/oldthemes/Classic/spade_ur.png",
-      "start": 30793476,
-      "end": 30793885
-    }, {
-      "filename": "/Res/oldthemes/Classic/themeinfo.txt",
-      "start": 30793885,
-      "end": 30795127
-    }, {
-      "filename": "/Res/oldthemes/Classic/trophy.png",
-      "start": 30795127,
-      "end": 30835993
-    }, {
-      "filename": "/Res/oldthemes/Classic/trophy_prx_eviltwin.png",
-      "start": 30835993,
-      "end": 30860596
-    }, {
-      "filename": "/Res/oldthemes/Classic/trophy_prx_handler.png",
-      "start": 30860596,
-      "end": 30899596
-    }, {
-      "filename": "/Res/oldthemes/Classic/trophy_prx_rimom.png",
-      "start": 30899596,
-      "end": 30934611
-    }, {
-      "filename": "/Res/oldthemes/Classic/trophy_prx_rnddeck.png",
-      "start": 30934611,
-      "end": 30960854
-    }, {
-      "filename": "/Res/oldthemes/Classic/trophy_set.png",
-      "start": 30960854,
-      "end": 31033034
-    }, {
-      "filename": "/Res/oldthemes/Classic/unlocked.png",
-      "start": 31033034,
-      "end": 31057856
-    }, {
-      "filename": "/Res/oldthemes/Classic/white.jpg",
-      "start": 31057856,
-      "end": 31070909
-    }, {
-      "filename": "/Res/oldthemes/Classic/white_thumb.jpg",
-      "start": 31070909,
-      "end": 31071739
-    }, {
-      "filename": "/Res/oldthemes/Classic/wood.png",
-      "start": 31071739,
-      "end": 31084621
-    }, {
-      "filename": "/Res/oldthemes/Gemstones/backdrop_black.jpg",
-      "start": 31084621,
-      "end": 31132064
-    }, {
-      "filename": "/Res/oldthemes/Gemstones/backdrop_blue.jpg",
-      "start": 31132064,
-      "end": 31210391
-    }, {
-      "filename": "/Res/oldthemes/Gemstones/backdrop_green.jpg",
-      "start": 31210391,
-      "end": 31262719
-    }, {
-      "filename": "/Res/oldthemes/Gemstones/backdrop_red.jpg",
-      "start": 31262719,
-      "end": 31318193
-    }, {
-      "filename": "/Res/oldthemes/Gemstones/backdrop_white.jpg",
-      "start": 31318193,
-      "end": 31368472
-    }, {
-      "filename": "/Res/oldthemes/Gemstones/gold.png",
-      "start": 31368472,
-      "end": 31371280
-    }, {
-      "filename": "/Res/oldthemes/Gemstones/goldglow.png",
-      "start": 31371280,
-      "end": 31374088
-    }, {
-      "filename": "/Res/oldthemes/Gemstones/handback.png",
-      "start": 31374088,
-      "end": 31400284
-    }, {
-      "filename": "/Res/oldthemes/Gemstones/handback_white.png",
-      "start": 31400284,
-      "end": 31426589
-    }, {
-      "filename": "/Res/oldthemes/Gemstones/menutitle.png",
-      "start": 31426589,
-      "end": 31458376
-    }, {
-      "filename": "/Res/oldthemes/Gemstones/menutitle_black.png",
-      "start": 31458376,
-      "end": 31483242
-    }, {
-      "filename": "/Res/oldthemes/Gemstones/menutitle_blue.png",
-      "start": 31483242,
-      "end": 31509390
-    }, {
-      "filename": "/Res/oldthemes/Gemstones/menutitle_green.png",
-      "start": 31509390,
-      "end": 31533191
-    }, {
-      "filename": "/Res/oldthemes/Gemstones/menutitle_red.png",
-      "start": 31533191,
-      "end": 31559764
-    }, {
-      "filename": "/Res/oldthemes/Gemstones/menutitle_white.png",
-      "start": 31559764,
-      "end": 31583573
-    }, {
-      "filename": "/Res/oldthemes/Gemstones/phasebar_black.png",
-      "start": 31583573,
-      "end": 31608436
-    }, {
-      "filename": "/Res/oldthemes/Gemstones/phasebar_blue.png",
-      "start": 31608436,
-      "end": 31634839
-    }, {
-      "filename": "/Res/oldthemes/Gemstones/phasebar_green.png",
-      "start": 31634839,
-      "end": 31658003
-    }, {
-      "filename": "/Res/oldthemes/Gemstones/phasebar_red.png",
-      "start": 31658003,
-      "end": 31684820
-    }, {
-      "filename": "/Res/oldthemes/Gemstones/phasebar_white.png",
-      "start": 31684820,
-      "end": 31711199
-    }, {
-      "filename": "/Res/oldthemes/Gemstones/preview.png",
-      "start": 31711199,
-      "end": 31772209
-    }, {
-      "filename": "/Res/oldthemes/Gemstones/style.txt",
-      "start": 31772209,
-      "end": 31773595
-    }, {
-      "filename": "/Res/oldthemes/Gemstones/themeinfo.txt",
-      "start": 31773595,
-      "end": 31773795
-    }, {
-      "filename": "/Res/oldthemes/Gemstones/wood_black.png",
-      "start": 31773795,
-      "end": 31794887
-    }, {
-      "filename": "/Res/oldthemes/Gemstones/wood_blue.png",
-      "start": 31794887,
-      "end": 31828768
-    }, {
-      "filename": "/Res/oldthemes/Gemstones/wood_green.png",
-      "start": 31828768,
-      "end": 31857653
-    }, {
-      "filename": "/Res/oldthemes/Gemstones/wood_red.png",
-      "start": 31857653,
-      "end": 31883095
-    }, {
-      "filename": "/Res/oldthemes/Gemstones/wood_white.png",
-      "start": 31883095,
-      "end": 31909037
-    }, {
-      "filename": "/Res/oldthemes/Green/back.jpg",
-      "start": 31909037,
-      "end": 31934988
-    }, {
-      "filename": "/Res/oldthemes/Green/back_thumb.jpg",
-      "start": 31934988,
-      "end": 31937213
-    }, {
-      "filename": "/Res/oldthemes/Green/backdrop.jpg",
-      "start": 31937213,
-      "end": 31974512
-    }, {
-      "filename": "/Res/oldthemes/Green/preview.png",
-      "start": 31974512,
-      "end": 32024198
-    }, {
-      "filename": "/Res/oldthemes/Green/themeinfo.txt",
-      "start": 32024198,
-      "end": 32024201
-    }, {
-      "filename": "/Res/oldthemes/Inverted/manablack.psi",
-      "start": 32024201,
-      "end": 32024329
-    }, {
-      "filename": "/Res/oldthemes/Inverted/manablue.psi",
-      "start": 32024329,
-      "end": 32024457
-    }, {
-      "filename": "/Res/oldthemes/Inverted/managreen.psi",
-      "start": 32024457,
-      "end": 32024585
-    }, {
-      "filename": "/Res/oldthemes/Inverted/manared.psi",
-      "start": 32024585,
-      "end": 32024713
-    }, {
-      "filename": "/Res/oldthemes/Inverted/manawhite.psi",
-      "start": 32024713,
-      "end": 32024841
-    }, {
-      "filename": "/Res/oldthemes/Inverted/menuicons.png",
-      "start": 32024841,
-      "end": 32051974
-    }, {
-      "filename": "/Res/oldthemes/Inverted/menutitle.png",
-      "start": 32051974,
-      "end": 32073971
-    }, {
-      "filename": "/Res/oldthemes/Inverted/particle1.psi",
-      "start": 32073971,
-      "end": 32074099
-    }, {
-      "filename": "/Res/oldthemes/Inverted/particle2.psi",
-      "start": 32074099,
-      "end": 32074227
-    }, {
-      "filename": "/Res/oldthemes/Inverted/particle3.psi",
-      "start": 32074227,
-      "end": 32074355
-    }, {
-      "filename": "/Res/oldthemes/Inverted/particle4.psi",
-      "start": 32074355,
-      "end": 32074483
-    }, {
-      "filename": "/Res/oldthemes/Inverted/particle5.psi",
-      "start": 32074483,
-      "end": 32074611
-    }, {
-      "filename": "/Res/oldthemes/Inverted/preview.png",
-      "start": 32074611,
-      "end": 32098375
-    }, {
-      "filename": "/Res/oldthemes/Inverted/themeinfo.txt",
-      "start": 32098375,
-      "end": 32098477
-    }, {
-      "filename": "/Res/oldthemes/White Shrine/back.jpg",
-      "start": 32098477,
-      "end": 32123252
-    }, {
-      "filename": "/Res/oldthemes/White Shrine/back_thumb.JPG",
-      "start": 32123252,
-      "end": 32125326
-    }, {
-      "filename": "/Res/oldthemes/White Shrine/backdrop.JPG",
-      "start": 32125326,
-      "end": 32150401
-    }, {
-      "filename": "/Res/oldthemes/White Shrine/handback.png",
-      "start": 32150401,
-      "end": 32173215
-    }, {
-      "filename": "/Res/oldthemes/White Shrine/preview.png",
-      "start": 32173215,
-      "end": 32226005
-    }, {
-      "filename": "/Res/oldthemes/White Shrine/themeinfo.txt",
-      "start": 32226005,
-      "end": 32226011
-    }, {
-      "filename": "/Res/oldthemes/White Shrine/wood.png",
-      "start": 32226011,
-      "end": 32236740
-    }, {
-      "filename": "/Res/oldthemes/readme.txt",
-      "start": 32236740,
-      "end": 32236766
+      "start": 18019824,
+      "end": 18019898
     }, {
       "filename": "/Res/packs/artifact_booster.txt",
-      "start": 32236766,
-      "end": 32237478
+      "start": 18019898,
+      "end": 18020610
     }, {
       "filename": "/Res/packs/black_booster.txt",
-      "start": 32237478,
-      "end": 32238187
+      "start": 18020610,
+      "end": 18021319
     }, {
       "filename": "/Res/packs/blue_booster.txt",
-      "start": 32238187,
-      "end": 32238895
+      "start": 18021319,
+      "end": 18022027
     }, {
       "filename": "/Res/packs/elf_pack.txt",
-      "start": 32238895,
-      "end": 32239629
+      "start": 18022027,
+      "end": 18022761
     }, {
       "filename": "/Res/packs/goblin_pack.txt",
-      "start": 32239629,
-      "end": 32240369
+      "start": 18022761,
+      "end": 18023501
     }, {
       "filename": "/Res/packs/green_booster.txt",
-      "start": 32240369,
-      "end": 32241078
+      "start": 18023501,
+      "end": 18024210
     }, {
       "filename": "/Res/packs/lotto_pack.txt",
-      "start": 32241078,
-      "end": 32241956
+      "start": 18024210,
+      "end": 18025088
     }, {
       "filename": "/Res/packs/mage_pack.txt",
-      "start": 32241956,
-      "end": 32242745
+      "start": 18025088,
+      "end": 18025877
     }, {
       "filename": "/Res/packs/red_booster.txt",
-      "start": 32242745,
-      "end": 32243452
+      "start": 18025877,
+      "end": 18026584
     }, {
       "filename": "/Res/packs/soldier_pack.txt",
-      "start": 32243452,
-      "end": 32244237
+      "start": 18026584,
+      "end": 18027369
     }, {
       "filename": "/Res/packs/white_booster.txt",
-      "start": 32244237,
-      "end": 32244946
+      "start": 18027369,
+      "end": 18028078
     }, {
       "filename": "/Res/player/options.orig.txt",
-      "start": 32244946,
-      "end": 32245082
+      "start": 18028078,
+      "end": 18028214
     }, {
       "filename": "/Res/player/premade/deck1.txt",
-      "start": 32245082,
-      "end": 32245556
+      "start": 18028214,
+      "end": 18028688
     }, {
       "filename": "/Res/rules/Blitzkrieg.txt",
-      "start": 32245556,
-      "end": 32247863
+      "start": 18028688,
+      "end": 18030995
     }, {
       "filename": "/Res/rules/Commander.txt",
-      "start": 32247863,
-      "end": 32253628
+      "start": 18030995,
+      "end": 18036760
     }, {
       "filename": "/Res/rules/awards.dat",
-      "start": 32253628,
-      "end": 32257043
+      "start": 18036760,
+      "end": 18040175
     }, {
       "filename": "/Res/rules/classic.txt",
-      "start": 32257043,
-      "end": 32257742
+      "start": 18040175,
+      "end": 18040874
     }, {
       "filename": "/Res/rules/falseGod.txt",
-      "start": 32257742,
-      "end": 32258055
+      "start": 18040874,
+      "end": 18041187
     }, {
       "filename": "/Res/rules/hermit.txt",
-      "start": 32258055,
-      "end": 32260057
+      "start": 18041187,
+      "end": 18043189
     }, {
       "filename": "/Res/rules/horde.txt",
-      "start": 32260057,
-      "end": 32260971
+      "start": 18043189,
+      "end": 18044103
     }, {
       "filename": "/Res/rules/modrules.xml",
-      "start": 32260971,
-      "end": 32264186
+      "start": 18044103,
+      "end": 18047318
     }, {
       "filename": "/Res/rules/momir.txt",
-      "start": 32264186,
-      "end": 32264304
+      "start": 18047318,
+      "end": 18047436
     }, {
       "filename": "/Res/rules/morinfen.txt",
-      "start": 32264304,
-      "end": 32264477
+      "start": 18047436,
+      "end": 18047609
     }, {
       "filename": "/Res/rules/mtg.txt",
-      "start": 32264477,
-      "end": 32269332
+      "start": 18047609,
+      "end": 18052464
     }, {
       "filename": "/Res/rules/paradise.txt",
-      "start": 32269332,
-      "end": 32269922
+      "start": 18052464,
+      "end": 18053054
     }, {
       "filename": "/Res/rules/random1.txt",
-      "start": 32269922,
-      "end": 32270040
+      "start": 18053054,
+      "end": 18053172
     }, {
       "filename": "/Res/rules/random2.txt",
-      "start": 32270040,
-      "end": 32270159
+      "start": 18053172,
+      "end": 18053291
     }, {
       "filename": "/Res/rules/random3.txt",
-      "start": 32270159,
-      "end": 32270278
+      "start": 18053291,
+      "end": 18053410
     }, {
       "filename": "/Res/rules/random5.txt",
-      "start": 32270278,
-      "end": 32270869
+      "start": 18053410,
+      "end": 18054001
     }, {
       "filename": "/Res/rules/randomCommander.txt",
-      "start": 32270869,
-      "end": 32272311
+      "start": 18054001,
+      "end": 18055443
     }, {
       "filename": "/Res/rules/randomCommanderFromFile.txt",
-      "start": 32272311,
-      "end": 32272434
+      "start": 18055443,
+      "end": 18055566
     }, {
       "filename": "/Res/rules/setLimited.txt",
-      "start": 32272434,
-      "end": 32272557
+      "start": 18055566,
+      "end": 18055689
     }, {
       "filename": "/Res/rules/stonehewer.txt",
-      "start": 32272557,
-      "end": 32272711
+      "start": 18055689,
+      "end": 18055843
     }, {
       "filename": "/Res/rules/story.txt",
-      "start": 32272711,
-      "end": 32272758
+      "start": 18055843,
+      "end": 18055890
     }, {
       "filename": "/Res/rules/testsuite.txt",
-      "start": 32272758,
-      "end": 32272801
+      "start": 18055890,
+      "end": 18055933
     }, {
       "filename": "/Res/rules/titania.txt",
-      "start": 32272801,
-      "end": 32273202
+      "start": 18055933,
+      "end": 18056334
     }, {
       "filename": "/Res/sets/10E/_cards.dat",
-      "start": 32273202,
-      "end": 32297446
+      "start": 18056334,
+      "end": 18080578
     }, {
       "filename": "/Res/sets/2ED/_cards.dat",
-      "start": 32297446,
-      "end": 32315314
+      "start": 18080578,
+      "end": 18098446
     }, {
       "filename": "/Res/sets/2X2/_cards.dat",
-      "start": 32315314,
-      "end": 32354041
+      "start": 18098446,
+      "end": 18137173
     }, {
       "filename": "/Res/sets/2XM/_cards.dat",
-      "start": 32354041,
-      "end": 32381376
+      "start": 18137173,
+      "end": 18164508
     }, {
       "filename": "/Res/sets/4ED/_cards.dat",
-      "start": 32381376,
-      "end": 32404252
+      "start": 18164508,
+      "end": 18187384
     }, {
       "filename": "/Res/sets/5DN/_cards.dat",
-      "start": 32404252,
-      "end": 32415009
+      "start": 18187384,
+      "end": 18198141
     }, {
       "filename": "/Res/sets/5ED/_cards.dat",
-      "start": 32415009,
-      "end": 32442215
+      "start": 18198141,
+      "end": 18225347
     }, {
       "filename": "/Res/sets/6ED/_cards.dat",
-      "start": 32442215,
-      "end": 32463805
+      "start": 18225347,
+      "end": 18246937
     }, {
       "filename": "/Res/sets/7ED/_cards.dat",
-      "start": 32463805,
-      "end": 32485368
+      "start": 18246937,
+      "end": 18268500
     }, {
       "filename": "/Res/sets/8ED/_cards.dat",
-      "start": 32485368,
-      "end": 32507325
+      "start": 18268500,
+      "end": 18290457
     }, {
       "filename": "/Res/sets/9ED/_cards.dat",
-      "start": 32507325,
-      "end": 32529451
+      "start": 18290457,
+      "end": 18312583
     }, {
       "filename": "/Res/sets/A25/_cards.dat",
-      "start": 32529451,
-      "end": 32545681
+      "start": 18312583,
+      "end": 18328813
     }, {
       "filename": "/Res/sets/AER/_cards.dat",
-      "start": 32545681,
-      "end": 32558806
+      "start": 18328813,
+      "end": 18341938
     }, {
       "filename": "/Res/sets/AFC/_cards.dat",
-      "start": 32558806,
-      "end": 32577921
+      "start": 18341938,
+      "end": 18361053
     }, {
       "filename": "/Res/sets/AFR/_cards.dat",
-      "start": 32577921,
-      "end": 32606126
+      "start": 18361053,
+      "end": 18389258
     }, {
       "filename": "/Res/sets/AKH/_cards.dat",
-      "start": 32606126,
-      "end": 32625001
+      "start": 18389258,
+      "end": 18408133
     }, {
       "filename": "/Res/sets/AKR/_cards.dat",
-      "start": 32625001,
-      "end": 32647230
+      "start": 18408133,
+      "end": 18430362
     }, {
       "filename": "/Res/sets/ALA/_cards.dat",
-      "start": 32647230,
-      "end": 32663351
+      "start": 18430362,
+      "end": 18446483
     }, {
       "filename": "/Res/sets/ALL/_cards.dat",
-      "start": 32663351,
-      "end": 32675929
+      "start": 18446483,
+      "end": 18459061
     }, {
       "filename": "/Res/sets/ANA/_cards.dat",
-      "start": 32675929,
-      "end": 32679190
+      "start": 18459061,
+      "end": 18462322
     }, {
       "filename": "/Res/sets/ANB/_cards.dat",
-      "start": 32679190,
-      "end": 32687007
+      "start": 18462322,
+      "end": 18470139
     }, {
       "filename": "/Res/sets/APC/_cards.dat",
-      "start": 32687007,
-      "end": 32696126
+      "start": 18470139,
+      "end": 18479258
     }, {
       "filename": "/Res/sets/ARB/_cards.dat",
-      "start": 32696126,
-      "end": 32705828
+      "start": 18479258,
+      "end": 18488960
     }, {
       "filename": "/Res/sets/ARC/_cards.dat",
-      "start": 32705828,
-      "end": 32715503
+      "start": 18488960,
+      "end": 18498635
     }, {
       "filename": "/Res/sets/ARN/_cards.dat",
-      "start": 32715503,
-      "end": 32721070
+      "start": 18498635,
+      "end": 18504202
     }, {
       "filename": "/Res/sets/ATH/_cards.dat",
-      "start": 32721070,
-      "end": 32726759
+      "start": 18504202,
+      "end": 18509891
     }, {
       "filename": "/Res/sets/ATQ/_cards.dat",
-      "start": 32726759,
-      "end": 32733053
+      "start": 18509891,
+      "end": 18516185
     }, {
       "filename": "/Res/sets/AVN/_cards.dat",
-      "start": 32733053,
-      "end": 32738259
+      "start": 18516185,
+      "end": 18521391
     }, {
       "filename": "/Res/sets/AVR/_cards.dat",
-      "start": 32738259,
-      "end": 32754301
+      "start": 18521391,
+      "end": 18537433
     }, {
       "filename": "/Res/sets/BBD/_cards.dat",
-      "start": 32754301,
-      "end": 32770933
+      "start": 18537433,
+      "end": 18554065
     }, {
       "filename": "/Res/sets/BFZ/_cards.dat",
-      "start": 32770933,
-      "end": 32790194
+      "start": 18554065,
+      "end": 18573326
     }, {
       "filename": "/Res/sets/BIG/_cards.dat",
-      "start": 32790194,
-      "end": 32796253
+      "start": 18573326,
+      "end": 18579385
     }, {
       "filename": "/Res/sets/BLB/_cards.dat",
-      "start": 32796253,
-      "end": 32822462
+      "start": 18579385,
+      "end": 18605594
     }, {
       "filename": "/Res/sets/BLC/_cards.dat",
-      "start": 32822462,
-      "end": 32846295
+      "start": 18605594,
+      "end": 18629427
     }, {
       "filename": "/Res/sets/BNG/_cards.dat",
-      "start": 32846295,
-      "end": 32857512
+      "start": 18629427,
+      "end": 18640644
     }, {
       "filename": "/Res/sets/BOK/_cards.dat",
-      "start": 32857512,
-      "end": 32868795
+      "start": 18640644,
+      "end": 18651927
     }, {
       "filename": "/Res/sets/BRB/_cards.dat",
-      "start": 32868795,
-      "end": 32877034
+      "start": 18651927,
+      "end": 18660166
     }, {
       "filename": "/Res/sets/BRC/_cards.dat",
-      "start": 32877034,
-      "end": 32892013
+      "start": 18660166,
+      "end": 18675145
     }, {
       "filename": "/Res/sets/BRO/_cards.dat",
-      "start": 32892013,
-      "end": 32920387
+      "start": 18675145,
+      "end": 18703519
     }, {
       "filename": "/Res/sets/BRR/_cards.dat",
-      "start": 32920387,
-      "end": 32929003
+      "start": 18703519,
+      "end": 18712135
     }, {
       "filename": "/Res/sets/BTD/_cards.dat",
-      "start": 32929003,
-      "end": 32934595
+      "start": 18712135,
+      "end": 18717727
     }, {
       "filename": "/Res/sets/BVC/_cards.dat",
-      "start": 32934595,
-      "end": 32939609
+      "start": 18717727,
+      "end": 18722741
     }, {
       "filename": "/Res/sets/C13/_cards.dat",
-      "start": 32939609,
-      "end": 32962693
+      "start": 18722741,
+      "end": 18745825
     }, {
       "filename": "/Res/sets/C14/_cards.dat",
-      "start": 32962693,
-      "end": 32984841
+      "start": 18745825,
+      "end": 18767973
     }, {
       "filename": "/Res/sets/C15/_cards.dat",
-      "start": 32984841,
-      "end": 33007250
+      "start": 18767973,
+      "end": 18790382
     }, {
       "filename": "/Res/sets/C16/_cards.dat",
-      "start": 33007250,
-      "end": 33030334
+      "start": 18790382,
+      "end": 18813466
     }, {
       "filename": "/Res/sets/C17/_cards.dat",
-      "start": 33030334,
-      "end": 33050715
+      "start": 18813466,
+      "end": 18833847
     }, {
       "filename": "/Res/sets/C18/_cards.dat",
-      "start": 33050715,
-      "end": 33070816
+      "start": 18833847,
+      "end": 18853948
     }, {
       "filename": "/Res/sets/C19/_cards.dat",
-      "start": 33070816,
-      "end": 33090719
+      "start": 18853948,
+      "end": 18873851
     }, {
       "filename": "/Res/sets/C20/_cards.dat",
-      "start": 33090719,
-      "end": 33113967
+      "start": 18873851,
+      "end": 18897099
     }, {
       "filename": "/Res/sets/C21/_cards.dat",
-      "start": 33113967,
-      "end": 33141283
+      "start": 18897099,
+      "end": 18924415
     }, {
       "filename": "/Res/sets/CC1/_cards.dat",
-      "start": 33141283,
-      "end": 33141985
+      "start": 18924415,
+      "end": 18925117
     }, {
       "filename": "/Res/sets/CC2/_cards.dat",
-      "start": 33141985,
-      "end": 33142861
+      "start": 18925117,
+      "end": 18925993
     }, {
       "filename": "/Res/sets/CFX/_cards.dat",
-      "start": 33142861,
-      "end": 33152427
+      "start": 18925993,
+      "end": 18935559
     }, {
       "filename": "/Res/sets/CHK/_cards.dat",
-      "start": 33152427,
-      "end": 33173217
+      "start": 18935559,
+      "end": 18956349
     }, {
       "filename": "/Res/sets/CHR/_cards.dat",
-      "start": 33173217,
-      "end": 33180986
+      "start": 18956349,
+      "end": 18964118
     }, {
       "filename": "/Res/sets/CLB/_cards.dat",
-      "start": 33180986,
-      "end": 33243112
+      "start": 18964118,
+      "end": 19026244
     }, {
       "filename": "/Res/sets/CLU/_cards.dat",
-      "start": 33243112,
-      "end": 33261438
+      "start": 19026244,
+      "end": 19044570
     }, {
       "filename": "/Res/sets/CM1/_cards.dat",
-      "start": 33261438,
-      "end": 33262714
+      "start": 19044570,
+      "end": 19045846
     }, {
       "filename": "/Res/sets/CM2/_cards.dat",
-      "start": 33262714,
-      "end": 33282939
+      "start": 19045846,
+      "end": 19066071
     }, {
       "filename": "/Res/sets/CMA/_cards.dat",
-      "start": 33282939,
-      "end": 33303586
+      "start": 19066071,
+      "end": 19086718
     }, {
       "filename": "/Res/sets/CMD/_cards.dat",
-      "start": 33303586,
-      "end": 33323968
+      "start": 19086718,
+      "end": 19107100
     }, {
       "filename": "/Res/sets/CMM/_cards.dat",
-      "start": 33323968,
-      "end": 33403339
+      "start": 19107100,
+      "end": 19186471
     }, {
       "filename": "/Res/sets/CMR/_cards.dat",
-      "start": 33403339,
-      "end": 33454075
+      "start": 19186471,
+      "end": 19237207
     }, {
       "filename": "/Res/sets/CN2/_cards.dat",
-      "start": 33454075,
-      "end": 33468672
+      "start": 19237207,
+      "end": 19251804
     }, {
       "filename": "/Res/sets/CNS/_cards.dat",
-      "start": 33468672,
-      "end": 33483268
+      "start": 19251804,
+      "end": 19266400
     }, {
       "filename": "/Res/sets/CSP/_cards.dat",
-      "start": 33483268,
-      "end": 33493455
+      "start": 19266400,
+      "end": 19276587
     }, {
       "filename": "/Res/sets/DBL/_cards.dat",
-      "start": 33493455,
-      "end": 33541083
+      "start": 19276587,
+      "end": 19324215
     }, {
       "filename": "/Res/sets/DDN/_cards.dat",
-      "start": 33541083,
-      "end": 33546543
+      "start": 19324215,
+      "end": 19329675
     }, {
       "filename": "/Res/sets/DDR/_cards.dat",
-      "start": 33546543,
-      "end": 33551498
+      "start": 19329675,
+      "end": 19334630
     }, {
       "filename": "/Res/sets/DDS/_cards.dat",
-      "start": 33551498,
-      "end": 33555776
+      "start": 19334630,
+      "end": 19338908
     }, {
       "filename": "/Res/sets/DDT/_cards.dat",
-      "start": 33555776,
-      "end": 33559943
+      "start": 19338908,
+      "end": 19343075
     }, {
       "filename": "/Res/sets/DDU/_cards.dat",
-      "start": 33559943,
-      "end": 33564994
+      "start": 19343075,
+      "end": 19348126
     }, {
       "filename": "/Res/sets/DFT/_cards.dat",
-      "start": 33564994,
-      "end": 33601029
+      "start": 19348126,
+      "end": 19384161
     }, {
       "filename": "/Res/sets/DGM/_cards.dat",
-      "start": 33601029,
-      "end": 33611657
+      "start": 19384161,
+      "end": 19394789
     }, {
       "filename": "/Res/sets/DIS/_cards.dat",
-      "start": 33611657,
-      "end": 33623606
+      "start": 19394789,
+      "end": 19406738
     }, {
       "filename": "/Res/sets/DKA/_cards.dat",
-      "start": 33623606,
-      "end": 33635030
+      "start": 19406738,
+      "end": 19418162
     }, {
       "filename": "/Res/sets/DKA/booster.txt",
-      "start": 33635030,
-      "end": 33635719
+      "start": 19418162,
+      "end": 19418851
     }, {
       "filename": "/Res/sets/DM/_cards.dat",
-      "start": 33635719,
-      "end": 33639328
+      "start": 19418851,
+      "end": 19422460
     }, {
       "filename": "/Res/sets/DMC/_cards.dat",
-      "start": 33639328,
-      "end": 33654364
+      "start": 19422460,
+      "end": 19437496
     }, {
       "filename": "/Res/sets/DMR/_cards.dat",
-      "start": 33654364,
-      "end": 33684940
+      "start": 19437496,
+      "end": 19468072
     }, {
       "filename": "/Res/sets/DMU/_cards.dat",
-      "start": 33684940,
-      "end": 33714459
+      "start": 19468072,
+      "end": 19497591
     }, {
       "filename": "/Res/sets/DOM/_cards.dat",
-      "start": 33714459,
-      "end": 33733052
+      "start": 19497591,
+      "end": 19516184
     }, {
       "filename": "/Res/sets/DPA/_cards.dat",
-      "start": 33733052,
-      "end": 33740377
+      "start": 19516184,
+      "end": 19523509
     }, {
       "filename": "/Res/sets/DRC/_cards.dat",
-      "start": 33740377,
-      "end": 33752723
+      "start": 19523509,
+      "end": 19535855
     }, {
       "filename": "/Res/sets/DRK/_cards.dat",
-      "start": 33752723,
-      "end": 33759981
+      "start": 19535855,
+      "end": 19543113
     }, {
       "filename": "/Res/sets/DSC/_cards.dat",
-      "start": 33759981,
-      "end": 33785117
+      "start": 19543113,
+      "end": 19568249
     }, {
       "filename": "/Res/sets/DSK/_cards.dat",
-      "start": 33785117,
-      "end": 33813738
+      "start": 19568249,
+      "end": 19596870
     }, {
       "filename": "/Res/sets/DST/_cards.dat",
-      "start": 33813738,
-      "end": 33824391
+      "start": 19596870,
+      "end": 19607523
     }, {
       "filename": "/Res/sets/DTK/_cards.dat",
-      "start": 33824391,
-      "end": 33841771
+      "start": 19607523,
+      "end": 19624903
     }, {
       "filename": "/Res/sets/DTK/booster.txt",
-      "start": 33841771,
-      "end": 33842463
+      "start": 19624903,
+      "end": 19625595
     }, {
       "filename": "/Res/sets/DVD/_cards.dat",
-      "start": 33842463,
-      "end": 33846466
+      "start": 19625595,
+      "end": 19629598
     }, {
       "filename": "/Res/sets/E01/_cards.dat",
-      "start": 33846466,
-      "end": 33853463
+      "start": 19629598,
+      "end": 19636595
     }, {
       "filename": "/Res/sets/E02/_cards.dat",
-      "start": 33853463,
-      "end": 33856611
+      "start": 19636595,
+      "end": 19639743
     }, {
       "filename": "/Res/sets/ELD/_cards.dat",
-      "start": 33856611,
-      "end": 33878516
+      "start": 19639743,
+      "end": 19661648
     }, {
       "filename": "/Res/sets/EMA/_cards.dat",
-      "start": 33878516,
-      "end": 33894627
+      "start": 19661648,
+      "end": 19677759
     }, {
       "filename": "/Res/sets/EMN/_cards.dat",
-      "start": 33894627,
-      "end": 33909665
+      "start": 19677759,
+      "end": 19692797
     }, {
       "filename": "/Res/sets/EVE/_cards.dat",
-      "start": 33909665,
-      "end": 33921556
+      "start": 19692797,
+      "end": 19704688
     }, {
       "filename": "/Res/sets/EVG/_cards.dat",
-      "start": 33921556,
-      "end": 33925657
+      "start": 19704688,
+      "end": 19708789
     }, {
       "filename": "/Res/sets/EVK/_cards.dat",
-      "start": 33925657,
-      "end": 33929953
+      "start": 19708789,
+      "end": 19713085
     }, {
       "filename": "/Res/sets/EVT/_cards.dat",
-      "start": 33929953,
-      "end": 33935094
+      "start": 19713085,
+      "end": 19718226
     }, {
       "filename": "/Res/sets/EXO/_cards.dat",
-      "start": 33935094,
-      "end": 33943965
+      "start": 19718226,
+      "end": 19727097
     }, {
       "filename": "/Res/sets/EXP/_cards.dat",
-      "start": 33943965,
-      "end": 33946920
+      "start": 19727097,
+      "end": 19730052
     }, {
       "filename": "/Res/sets/FDN/_cards.dat",
-      "start": 33946920,
-      "end": 33995166
+      "start": 19730052,
+      "end": 19778298
     }, {
       "filename": "/Res/sets/FEM/_cards.dat",
-      "start": 33995166,
-      "end": 34006810
+      "start": 19778298,
+      "end": 19789942
     }, {
       "filename": "/Res/sets/FRF/_cards.dat",
-      "start": 34006810,
-      "end": 34019054
+      "start": 19789942,
+      "end": 19802186
     }, {
       "filename": "/Res/sets/FRF/booster.txt",
-      "start": 34019054,
-      "end": 34019742
+      "start": 19802186,
+      "end": 19802874
     }, {
       "filename": "/Res/sets/FUT/_cards.dat",
-      "start": 34019742,
-      "end": 34031770
+      "start": 19802874,
+      "end": 19814902
     }, {
       "filename": "/Res/sets/FVD/_cards.dat",
-      "start": 34031770,
-      "end": 34032867
+      "start": 19814902,
+      "end": 19815999
     }, {
       "filename": "/Res/sets/FVE/_cards.dat",
-      "start": 34032867,
-      "end": 34033896
+      "start": 19815999,
+      "end": 19817028
     }, {
       "filename": "/Res/sets/FVL/_cards.dat",
-      "start": 34033896,
-      "end": 34035059
+      "start": 19817028,
+      "end": 19818191
     }, {
       "filename": "/Res/sets/FVR/_cards.dat",
-      "start": 34035059,
-      "end": 34036108
+      "start": 19818191,
+      "end": 19819240
     }, {
       "filename": "/Res/sets/GK1/_cards.dat",
-      "start": 34036108,
-      "end": 34044447
+      "start": 19819240,
+      "end": 19827579
     }, {
       "filename": "/Res/sets/GK2/_cards.dat",
-      "start": 34044447,
-      "end": 34053163
+      "start": 19827579,
+      "end": 19836295
     }, {
       "filename": "/Res/sets/GN2/_cards.dat",
-      "start": 34053163,
-      "end": 34057782
+      "start": 19836295,
+      "end": 19840914
     }, {
       "filename": "/Res/sets/GNT/_cards.dat",
-      "start": 34057782,
-      "end": 34062202
+      "start": 19840914,
+      "end": 19845334
     }, {
       "filename": "/Res/sets/GPT/_cards.dat",
-      "start": 34062202,
-      "end": 34072950
+      "start": 19845334,
+      "end": 19856082
     }, {
       "filename": "/Res/sets/GRN/_cards.dat",
-      "start": 34072950,
-      "end": 34090950
+      "start": 19856082,
+      "end": 19874082
     }, {
       "filename": "/Res/sets/GS1/_cards.dat",
-      "start": 34090950,
-      "end": 34093703
+      "start": 19874082,
+      "end": 19876835
     }, {
       "filename": "/Res/sets/GTC/_cards.dat",
-      "start": 34093703,
-      "end": 34110065
+      "start": 19876835,
+      "end": 19893197
     }, {
       "filename": "/Res/sets/GVL/_cards.dat",
-      "start": 34110065,
-      "end": 34114118
+      "start": 19893197,
+      "end": 19897250
     }, {
       "filename": "/Res/sets/H17/_cards.dat",
-      "start": 34114118,
-      "end": 34114555
+      "start": 19897250,
+      "end": 19897687
     }, {
       "filename": "/Res/sets/H1R/_cards.dat",
-      "start": 34114555,
-      "end": 34117544
+      "start": 19897687,
+      "end": 19900676
     }, {
       "filename": "/Res/sets/HA1/_cards.dat",
-      "start": 34117544,
-      "end": 34119049
+      "start": 19900676,
+      "end": 19902181
     }, {
       "filename": "/Res/sets/HA2/_cards.dat",
-      "start": 34119049,
-      "end": 34120926
+      "start": 19902181,
+      "end": 19904058
     }, {
       "filename": "/Res/sets/HA3/_cards.dat",
-      "start": 34120926,
-      "end": 34123076
+      "start": 19904058,
+      "end": 19906208
     }, {
       "filename": "/Res/sets/HA4/_cards.dat",
-      "start": 34123076,
-      "end": 34125156
+      "start": 19906208,
+      "end": 19908288
     }, {
       "filename": "/Res/sets/HA5/_cards.dat",
-      "start": 34125156,
-      "end": 34126999
+      "start": 19908288,
+      "end": 19910131
     }, {
       "filename": "/Res/sets/HML/_cards.dat",
-      "start": 34126999,
-      "end": 34135597
+      "start": 19910131,
+      "end": 19918729
     }, {
       "filename": "/Res/sets/HOP/_cards.dat",
-      "start": 34135597,
-      "end": 34146311
+      "start": 19918729,
+      "end": 19929443
     }, {
       "filename": "/Res/sets/HOU/_cards.dat",
-      "start": 34146311,
-      "end": 34160132
+      "start": 19929443,
+      "end": 19943264
     }, {
       "filename": "/Res/sets/HTR/_cards.dat",
-      "start": 34160132,
-      "end": 34160512
+      "start": 19943264,
+      "end": 19943644
     }, {
       "filename": "/Res/sets/HTR17/_cards.dat",
-      "start": 34160512,
-      "end": 34160849
+      "start": 19943644,
+      "end": 19943981
     }, {
       "filename": "/Res/sets/HTR18/_cards.dat",
-      "start": 34160849,
-      "end": 34161378
+      "start": 19943981,
+      "end": 19944510
     }, {
       "filename": "/Res/sets/HTR19/_cards.dat",
-      "start": 34161378,
-      "end": 34162022
+      "start": 19944510,
+      "end": 19945154
     }, {
       "filename": "/Res/sets/HVM/_cards.dat",
-      "start": 34162022,
-      "end": 34167245
+      "start": 19945154,
+      "end": 19950377
     }, {
       "filename": "/Res/sets/ICE/_cards.dat",
-      "start": 34167245,
-      "end": 34190735
+      "start": 19950377,
+      "end": 19973867
     }, {
       "filename": "/Res/sets/IKO/_cards.dat",
-      "start": 34190735,
-      "end": 34210787
+      "start": 19973867,
+      "end": 19993919
     }, {
       "filename": "/Res/sets/IMA/_cards.dat",
-      "start": 34210787,
-      "end": 34227531
+      "start": 19993919,
+      "end": 20010663
     }, {
       "filename": "/Res/sets/INR/_cards.dat",
-      "start": 34227531,
-      "end": 34265216
+      "start": 20010663,
+      "end": 20048348
     }, {
       "filename": "/Res/sets/INV/_cards.dat",
-      "start": 34265216,
-      "end": 34287148
+      "start": 20048348,
+      "end": 20070280
     }, {
       "filename": "/Res/sets/ISD/_cards.dat",
-      "start": 34287148,
-      "end": 34305806
+      "start": 20070280,
+      "end": 20088938
     }, {
       "filename": "/Res/sets/IVG/_cards.dat",
-      "start": 34305806,
-      "end": 34311612
+      "start": 20088938,
+      "end": 20094744
     }, {
       "filename": "/Res/sets/J21/_cards.dat",
-      "start": 34311612,
-      "end": 34340558
+      "start": 20094744,
+      "end": 20123690
     }, {
       "filename": "/Res/sets/J22/_cards.dat",
-      "start": 34340558,
-      "end": 34402853
+      "start": 20123690,
+      "end": 20185985
     }, {
       "filename": "/Res/sets/J25/_cards.dat",
-      "start": 34402853,
-      "end": 34454412
+      "start": 20185985,
+      "end": 20237544
     }, {
       "filename": "/Res/sets/JMP/_cards.dat",
-      "start": 34454412,
-      "end": 34488851
+      "start": 20237544,
+      "end": 20271983
     }, {
       "filename": "/Res/sets/JOU/_cards.dat",
-      "start": 34488851,
-      "end": 34499953
+      "start": 20271983,
+      "end": 20283085
     }, {
       "filename": "/Res/sets/JOU/booster.txt",
-      "start": 34499953,
-      "end": 34500644
+      "start": 20283085,
+      "end": 20283776
     }, {
       "filename": "/Res/sets/JUD/_cards.dat",
-      "start": 34500644,
-      "end": 34509802
+      "start": 20283776,
+      "end": 20292934
     }, {
       "filename": "/Res/sets/JVC/_cards.dat",
-      "start": 34509802,
-      "end": 34513762
+      "start": 20292934,
+      "end": 20296894
     }, {
       "filename": "/Res/sets/JVV/_cards.dat",
-      "start": 34513762,
-      "end": 34519419
+      "start": 20296894,
+      "end": 20302551
     }, {
       "filename": "/Res/sets/KHC/_cards.dat",
-      "start": 34519419,
-      "end": 34528454
+      "start": 20302551,
+      "end": 20311586
     }, {
       "filename": "/Res/sets/KHM/_cards.dat",
-      "start": 34528454,
-      "end": 34560168
+      "start": 20311586,
+      "end": 20343300
     }, {
       "filename": "/Res/sets/KLD/_cards.dat",
-      "start": 34560168,
-      "end": 34578489
+      "start": 20343300,
+      "end": 20361621
     }, {
       "filename": "/Res/sets/KLR/_cards.dat",
-      "start": 34578489,
-      "end": 34600288
+      "start": 20361621,
+      "end": 20383420
     }, {
       "filename": "/Res/sets/KTK/_cards.dat",
-      "start": 34600288,
-      "end": 34617793
+      "start": 20383420,
+      "end": 20400925
     }, {
       "filename": "/Res/sets/KTK/booster.txt",
-      "start": 34617793,
-      "end": 34618483
+      "start": 20400925,
+      "end": 20401615
     }, {
       "filename": "/Res/sets/KVD/_cards.dat",
-      "start": 34618483,
-      "end": 34623787
+      "start": 20401615,
+      "end": 20406919
     }, {
       "filename": "/Res/sets/LCC/_cards.dat",
-      "start": 34623787,
-      "end": 34649280
+      "start": 20406919,
+      "end": 20432412
     }, {
       "filename": "/Res/sets/LCI/_cards.dat",
-      "start": 34649280,
-      "end": 34680859
+      "start": 20432412,
+      "end": 20463991
     }, {
       "filename": "/Res/sets/LEA/_cards.dat",
-      "start": 34680859,
-      "end": 34698223
+      "start": 20463991,
+      "end": 20481355
     }, {
       "filename": "/Res/sets/LEB/_cards.dat",
-      "start": 34698223,
-      "end": 34716094
+      "start": 20481355,
+      "end": 20499226
     }, {
       "filename": "/Res/sets/LEG/_cards.dat",
-      "start": 34716094,
-      "end": 34735294
+      "start": 20499226,
+      "end": 20518426
     }, {
       "filename": "/Res/sets/LGN/_cards.dat",
-      "start": 34735294,
-      "end": 34744705
+      "start": 20518426,
+      "end": 20527837
     }, {
       "filename": "/Res/sets/LRW/_cards.dat",
-      "start": 34744705,
-      "end": 34764363
+      "start": 20527837,
+      "end": 20547495
     }, {
       "filename": "/Res/sets/LTC/_cards.dat",
-      "start": 34764363,
-      "end": 34802867
+      "start": 20547495,
+      "end": 20585999
     }, {
       "filename": "/Res/sets/LTR/_cards.dat",
-      "start": 34802867,
-      "end": 34853722
+      "start": 20585999,
+      "end": 20636854
     }, {
       "filename": "/Res/sets/M10/_cards.dat",
-      "start": 34853722,
-      "end": 34869458
+      "start": 20636854,
+      "end": 20652590
     }, {
       "filename": "/Res/sets/M11/_cards.dat",
-      "start": 34869458,
-      "end": 34885336
+      "start": 20652590,
+      "end": 20668468
     }, {
       "filename": "/Res/sets/M12/_cards.dat",
-      "start": 34885336,
-      "end": 34901249
+      "start": 20668468,
+      "end": 20684381
     }, {
       "filename": "/Res/sets/M13/_cards.dat",
-      "start": 34901249,
-      "end": 34917238
+      "start": 20684381,
+      "end": 20700370
     }, {
       "filename": "/Res/sets/M14/_cards.dat",
-      "start": 34917238,
-      "end": 34933270
+      "start": 20700370,
+      "end": 20716402
     }, {
       "filename": "/Res/sets/M15/_cards.dat",
-      "start": 34933270,
-      "end": 34951878
+      "start": 20716402,
+      "end": 20735010
     }, {
       "filename": "/Res/sets/M19/_cards.dat",
-      "start": 34951878,
-      "end": 34972332
+      "start": 20735010,
+      "end": 20755464
     }, {
       "filename": "/Res/sets/M20/_cards.dat",
-      "start": 34972332,
-      "end": 34994865
+      "start": 20755464,
+      "end": 20777997
     }, {
       "filename": "/Res/sets/M21/_cards.dat",
-      "start": 34994865,
-      "end": 35022105
+      "start": 20777997,
+      "end": 20805237
     }, {
       "filename": "/Res/sets/M3C/_cards.dat",
-      "start": 35022105,
-      "end": 35047386
+      "start": 20805237,
+      "end": 20830518
     }, {
       "filename": "/Res/sets/MAT/_cards.dat",
-      "start": 35047386,
-      "end": 35063538
+      "start": 20830518,
+      "end": 20846670
     }, {
       "filename": "/Res/sets/MB1/_cards.dat",
-      "start": 35063538,
-      "end": 35179660
+      "start": 20846670,
+      "end": 20962792
     }, {
       "filename": "/Res/sets/MBS/_cards.dat",
-      "start": 35179660,
-      "end": 35189725
+      "start": 20962792,
+      "end": 20972857
     }, {
       "filename": "/Res/sets/MD1/_cards.dat",
-      "start": 35189725,
-      "end": 35191550
+      "start": 20972857,
+      "end": 20974682
     }, {
       "filename": "/Res/sets/ME1/_cards.dat",
-      "start": 35191550,
-      "end": 35203901
+      "start": 20974682,
+      "end": 20987033
     }, {
       "filename": "/Res/sets/ME2/_cards.dat",
-      "start": 35203901,
-      "end": 35219622
+      "start": 20987033,
+      "end": 21002754
     }, {
       "filename": "/Res/sets/ME3/_cards.dat",
-      "start": 35219622,
-      "end": 35234421
+      "start": 21002754,
+      "end": 21017553
     }, {
       "filename": "/Res/sets/ME4/_cards.dat",
-      "start": 35234421,
-      "end": 35251454
+      "start": 21017553,
+      "end": 21034586
     }, {
       "filename": "/Res/sets/MED/_cards.dat",
-      "start": 35251454,
-      "end": 35253248
+      "start": 21034586,
+      "end": 21036380
     }, {
       "filename": "/Res/sets/MH1/_cards.dat",
-      "start": 35253248,
-      "end": 35270102
+      "start": 21036380,
+      "end": 21053234
     }, {
       "filename": "/Res/sets/MH2/_cards.dat",
-      "start": 35270102,
-      "end": 35304033
+      "start": 21053234,
+      "end": 21087165
     }, {
       "filename": "/Res/sets/MH3/_cards.dat",
-      "start": 35304033,
-      "end": 35339025
+      "start": 21087165,
+      "end": 21122157
     }, {
       "filename": "/Res/sets/MIC/_cards.dat",
-      "start": 35339025,
-      "end": 35353959
+      "start": 21122157,
+      "end": 21137091
     }, {
       "filename": "/Res/sets/MID/_cards.dat",
-      "start": 35353959,
-      "end": 35384775
+      "start": 21137091,
+      "end": 21167907
     }, {
       "filename": "/Res/sets/MIR/_cards.dat",
-      "start": 35384775,
-      "end": 35406325
+      "start": 21167907,
+      "end": 21189457
     }, {
       "filename": "/Res/sets/MKC/_cards.dat",
-      "start": 35406325,
-      "end": 35429964
+      "start": 21189457,
+      "end": 21213096
     }, {
       "filename": "/Res/sets/MKM/_cards.dat",
-      "start": 35429964,
-      "end": 35459272
+      "start": 21213096,
+      "end": 21242404
     }, {
       "filename": "/Res/sets/MM2/_cards.dat",
-      "start": 35459272,
-      "end": 35475510
+      "start": 21242404,
+      "end": 21258642
     }, {
       "filename": "/Res/sets/MM3/_cards.dat",
-      "start": 35475510,
-      "end": 35491743
+      "start": 21258642,
+      "end": 21274875
     }, {
       "filename": "/Res/sets/MMA/_cards.dat",
-      "start": 35491743,
-      "end": 35506746
+      "start": 21274875,
+      "end": 21289878
     }, {
       "filename": "/Res/sets/MOC/_cards.dat",
-      "start": 35506746,
-      "end": 35542883
+      "start": 21289878,
+      "end": 21326015
     }, {
       "filename": "/Res/sets/MOM/_cards.dat",
-      "start": 35542883,
-      "end": 35574621
+      "start": 21326015,
+      "end": 21357753
     }, {
       "filename": "/Res/sets/MOR/_cards.dat",
-      "start": 35574621,
-      "end": 35584581
+      "start": 21357753,
+      "end": 21367713
     }, {
       "filename": "/Res/sets/MP2/_cards.dat",
-      "start": 35584581,
-      "end": 35588068
+      "start": 21367713,
+      "end": 21371200
     }, {
       "filename": "/Res/sets/MPS/_cards.dat",
-      "start": 35588068,
-      "end": 35591702
+      "start": 21371200,
+      "end": 21374834
     }, {
       "filename": "/Res/sets/MRD/_cards.dat",
-      "start": 35591702,
-      "end": 35610908
+      "start": 21374834,
+      "end": 21394040
     }, {
       "filename": "/Res/sets/MRQ/_cards.dat",
-      "start": 35610908,
-      "end": 35632704
+      "start": 21394040,
+      "end": 21415836
     }, {
       "filename": "/Res/sets/MUL/_cards.dat",
-      "start": 35632704,
-      "end": 35637552
+      "start": 21415836,
+      "end": 21420684
     }, {
       "filename": "/Res/sets/NCC/_cards.dat",
-      "start": 35637552,
-      "end": 35662280
+      "start": 21420684,
+      "end": 21445412
     }, {
       "filename": "/Res/sets/NEC/_cards.dat",
-      "start": 35662280,
-      "end": 35675896
+      "start": 21445412,
+      "end": 21459028
     }, {
       "filename": "/Res/sets/NEO/_cards.dat",
-      "start": 35675896,
-      "end": 35717262
+      "start": 21459028,
+      "end": 21500394
     }, {
       "filename": "/Res/sets/NMS/_cards.dat",
-      "start": 35717262,
-      "end": 35726344
+      "start": 21500394,
+      "end": 21509476
     }, {
       "filename": "/Res/sets/NPH/_cards.dat",
-      "start": 35726344,
-      "end": 35737795
+      "start": 21509476,
+      "end": 21520927
     }, {
       "filename": "/Res/sets/ODY/_cards.dat",
-      "start": 35737795,
-      "end": 35759589
+      "start": 21520927,
+      "end": 21542721
     }, {
       "filename": "/Res/sets/OGW/_cards.dat",
-      "start": 35759589,
-      "end": 35771969
+      "start": 21542721,
+      "end": 21555101
     }, {
       "filename": "/Res/sets/ONC/_cards.dat",
-      "start": 35771969,
-      "end": 35786392
+      "start": 21555101,
+      "end": 21569524
     }, {
       "filename": "/Res/sets/ONE/_cards.dat",
-      "start": 35786392,
-      "end": 35816143
+      "start": 21569524,
+      "end": 21599275
     }, {
       "filename": "/Res/sets/ONS/_cards.dat",
-      "start": 35816143,
-      "end": 35838284
+      "start": 21599275,
+      "end": 21621416
     }, {
       "filename": "/Res/sets/ORI/_cards.dat",
-      "start": 35838284,
-      "end": 35857536
+      "start": 21621416,
+      "end": 21640668
     }, {
       "filename": "/Res/sets/OTC/_cards.dat",
-      "start": 35857536,
-      "end": 35880217
+      "start": 21640668,
+      "end": 21663349
     }, {
       "filename": "/Res/sets/OTJ/_cards.dat",
-      "start": 35880217,
-      "end": 35905373
+      "start": 21663349,
+      "end": 21688505
     }, {
       "filename": "/Res/sets/OTP/_cards.dat",
-      "start": 35905373,
-      "end": 35910569
+      "start": 21688505,
+      "end": 21693701
     }, {
       "filename": "/Res/sets/P02/_cards.dat",
-      "start": 35910569,
-      "end": 35920678
+      "start": 21693701,
+      "end": 21703810
     }, {
       "filename": "/Res/sets/PAL00/_cards.dat",
-      "start": 35920678,
-      "end": 35921416
+      "start": 21703810,
+      "end": 21704548
     }, {
       "filename": "/Res/sets/PAL01/_cards.dat",
-      "start": 35921416,
-      "end": 35922220
+      "start": 21704548,
+      "end": 21705352
     }, {
       "filename": "/Res/sets/PAL02/_cards.dat",
-      "start": 35922220,
-      "end": 35922626
+      "start": 21705352,
+      "end": 21705758
     }, {
       "filename": "/Res/sets/PAL03/_cards.dat",
-      "start": 35922626,
-      "end": 35923202
+      "start": 21705758,
+      "end": 21706334
     }, {
       "filename": "/Res/sets/PAL04/_cards.dat",
-      "start": 35923202,
-      "end": 35924153
+      "start": 21706334,
+      "end": 21707285
     }, {
       "filename": "/Res/sets/PAL05/_cards.dat",
-      "start": 35924153,
-      "end": 35924742
+      "start": 21707285,
+      "end": 21707874
     }, {
       "filename": "/Res/sets/PAL06/_cards.dat",
-      "start": 35924742,
-      "end": 35925374
+      "start": 21707874,
+      "end": 21708506
     }, {
       "filename": "/Res/sets/PAL99/_cards.dat",
-      "start": 35925374,
-      "end": 35926012
+      "start": 21708506,
+      "end": 21709144
     }, {
       "filename": "/Res/sets/PARL/_cards.dat",
-      "start": 35926012,
-      "end": 35926513
+      "start": 21709144,
+      "end": 21709645
     }, {
       "filename": "/Res/sets/PC2/_cards.dat",
-      "start": 35926513,
-      "end": 35936503
+      "start": 21709645,
+      "end": 21719635
     }, {
       "filename": "/Res/sets/PCA/_cards.dat",
-      "start": 35936503,
-      "end": 35946498
+      "start": 21719635,
+      "end": 21729630
     }, {
       "filename": "/Res/sets/PCY/_cards.dat",
-      "start": 35946498,
-      "end": 35955616
+      "start": 21729630,
+      "end": 21738748
     }, {
       "filename": "/Res/sets/PD2/_cards.dat",
-      "start": 35955616,
-      "end": 35957909
+      "start": 21738748,
+      "end": 21741041
     }, {
       "filename": "/Res/sets/PD3/_cards.dat",
-      "start": 35957909,
-      "end": 35959896
+      "start": 21741041,
+      "end": 21743028
     }, {
       "filename": "/Res/sets/PDP10/_cards.dat",
-      "start": 35959896,
-      "end": 35960219
+      "start": 21743028,
+      "end": 21743351
     }, {
       "filename": "/Res/sets/PDP11/_cards.dat",
-      "start": 35960219,
-      "end": 35960525
+      "start": 21743351,
+      "end": 21743657
     }, {
       "filename": "/Res/sets/PDP12/_cards.dat",
-      "start": 35960525,
-      "end": 35960841
+      "start": 21743657,
+      "end": 21743973
     }, {
       "filename": "/Res/sets/PDP13/_cards.dat",
-      "start": 35960841,
-      "end": 35961161
+      "start": 21743973,
+      "end": 21744293
     }, {
       "filename": "/Res/sets/PDP14/_cards.dat",
-      "start": 35961161,
-      "end": 35961414
+      "start": 21744293,
+      "end": 21744546
     }, {
       "filename": "/Res/sets/PDS/_cards.dat",
-      "start": 35961414,
-      "end": 35964105
+      "start": 21744546,
+      "end": 21747237
     }, {
       "filename": "/Res/sets/PGRU/_cards.dat",
-      "start": 35964105,
-      "end": 35964477
+      "start": 21747237,
+      "end": 21747609
     }, {
       "filename": "/Res/sets/PHPR/_cards.dat",
-      "start": 35964477,
-      "end": 35964968
+      "start": 21747609,
+      "end": 21748100
     }, {
       "filename": "/Res/sets/PI13/_cards.dat",
-      "start": 35964968,
-      "end": 35965379
+      "start": 21748100,
+      "end": 21748511
     }, {
       "filename": "/Res/sets/PI14/_cards.dat",
-      "start": 35965379,
-      "end": 35965654
+      "start": 21748511,
+      "end": 21748786
     }, {
       "filename": "/Res/sets/PIDW/_cards.dat",
-      "start": 35965654,
-      "end": 35966314
+      "start": 21748786,
+      "end": 21749446
     }, {
       "filename": "/Res/sets/PLC/_cards.dat",
-      "start": 35966314,
-      "end": 35977108
+      "start": 21749446,
+      "end": 21760240
     }, {
       "filename": "/Res/sets/PLG21/_cards.dat",
-      "start": 35977108,
-      "end": 35977610
+      "start": 21760240,
+      "end": 21760742
     }, {
       "filename": "/Res/sets/PLIST/_cards.dat",
-      "start": 35977610,
-      "end": 35999336
+      "start": 21760742,
+      "end": 21782468
     }, {
       "filename": "/Res/sets/PLS/_cards.dat",
-      "start": 35999336,
-      "end": 36008696
+      "start": 21782468,
+      "end": 21791828
     }, {
       "filename": "/Res/sets/PMPS/_cards.dat",
-      "start": 36008696,
-      "end": 36009917
+      "start": 21791828,
+      "end": 21793049
     }, {
       "filename": "/Res/sets/PMPS06/_cards.dat",
-      "start": 36009917,
-      "end": 36010310
+      "start": 21793049,
+      "end": 21793442
     }, {
       "filename": "/Res/sets/PMPS07/_cards.dat",
-      "start": 36010310,
-      "end": 36010703
+      "start": 21793442,
+      "end": 21793835
     }, {
       "filename": "/Res/sets/PMPS08/_cards.dat",
-      "start": 36010703,
-      "end": 36011168
+      "start": 21793835,
+      "end": 21794300
     }, {
       "filename": "/Res/sets/PMPS09/_cards.dat",
-      "start": 36011168,
-      "end": 36011561
+      "start": 21794300,
+      "end": 21794693
     }, {
       "filename": "/Res/sets/PMPS10/_cards.dat",
-      "start": 36011561,
-      "end": 36011954
+      "start": 21794693,
+      "end": 21795086
     }, {
       "filename": "/Res/sets/PMPS11/_cards.dat",
-      "start": 36011954,
-      "end": 36012347
+      "start": 21795086,
+      "end": 21795479
     }, {
       "filename": "/Res/sets/POR/_cards.dat",
-      "start": 36012347,
-      "end": 36025827
+      "start": 21795479,
+      "end": 21808959
     }, {
       "filename": "/Res/sets/PRM/_cards.dat",
-      "start": 36025827,
-      "end": 36107767
+      "start": 21808959,
+      "end": 21890899
     }, {
       "filename": "/Res/sets/PS11/_cards.dat",
-      "start": 36107767,
-      "end": 36122379
+      "start": 21890899,
+      "end": 21905511
     }, {
       "filename": "/Res/sets/PSAL/_cards.dat",
-      "start": 36122379,
-      "end": 36168408
+      "start": 21905511,
+      "end": 21951540
     }, {
       "filename": "/Res/sets/PTK/_cards.dat",
-      "start": 36168408,
-      "end": 36180116
+      "start": 21951540,
+      "end": 21963248
     }, {
       "filename": "/Res/sets/PUMA/_cards.dat",
-      "start": 36180116,
-      "end": 36182888
+      "start": 21963248,
+      "end": 21966020
     }, {
       "filename": "/Res/sets/PVC/_cards.dat",
-      "start": 36182888,
-      "end": 36187741
+      "start": 21966020,
+      "end": 21970873
     }, {
       "filename": "/Res/sets/PZ1/_cards.dat",
-      "start": 36187741,
-      "end": 36198402
+      "start": 21970873,
+      "end": 21981534
     }, {
       "filename": "/Res/sets/PZ2/_cards.dat",
-      "start": 36198402,
-      "end": 36219086
+      "start": 21981534,
+      "end": 22002218
     }, {
       "filename": "/Res/sets/Q06/_cards.dat",
-      "start": 36219086,
-      "end": 36219861
+      "start": 22002218,
+      "end": 22002993
     }, {
       "filename": "/Res/sets/RAV/_cards.dat",
-      "start": 36219861,
-      "end": 36239452
+      "start": 22002993,
+      "end": 22022584
     }, {
       "filename": "/Res/sets/REX/_cards.dat",
-      "start": 36239452,
-      "end": 36241683
+      "start": 22022584,
+      "end": 22024815
     }, {
       "filename": "/Res/sets/RIX/_cards.dat",
-      "start": 36241683,
-      "end": 36255978
+      "start": 22024815,
+      "end": 22039110
     }, {
       "filename": "/Res/sets/RNA/_cards.dat",
-      "start": 36255978,
-      "end": 36274057
+      "start": 22039110,
+      "end": 22057189
     }, {
       "filename": "/Res/sets/ROE/_cards.dat",
-      "start": 36274057,
-      "end": 36290119
+      "start": 22057189,
+      "end": 22073251
     }, {
       "filename": "/Res/sets/RTR/_cards.dat",
-      "start": 36290119,
-      "end": 36307812
+      "start": 22073251,
+      "end": 22090944
     }, {
       "filename": "/Res/sets/RV/_cards.dat",
-      "start": 36307812,
-      "end": 36326259
+      "start": 22090944,
+      "end": 22109391
     }, {
       "filename": "/Res/sets/RVR/_cards.dat",
-      "start": 36326259,
-      "end": 36356913
+      "start": 22109391,
+      "end": 22140045
     }, {
       "filename": "/Res/sets/S00/_cards.dat",
-      "start": 36356913,
-      "end": 36360438
+      "start": 22140045,
+      "end": 22143570
     }, {
       "filename": "/Res/sets/S99/_cards.dat",
-      "start": 36360438,
-      "end": 36371050
+      "start": 22143570,
+      "end": 22154182
     }, {
       "filename": "/Res/sets/SCG/_cards.dat",
-      "start": 36371050,
-      "end": 36380279
+      "start": 22154182,
+      "end": 22163411
     }, {
       "filename": "/Res/sets/SHM/_cards.dat",
-      "start": 36380279,
-      "end": 36399811
+      "start": 22163411,
+      "end": 22182943
     }, {
       "filename": "/Res/sets/SIR/_cards.dat",
-      "start": 36399811,
-      "end": 36423742
+      "start": 22182943,
+      "end": 22206874
     }, {
       "filename": "/Res/sets/SIS/_cards.dat",
-      "start": 36423742,
-      "end": 36429687
+      "start": 22206874,
+      "end": 22212819
     }, {
       "filename": "/Res/sets/SLD/_cards.dat",
-      "start": 36429687,
-      "end": 36438514
+      "start": 22212819,
+      "end": 22221646
     }, {
       "filename": "/Res/sets/SNC/_cards.dat",
-      "start": 36438514,
-      "end": 36468989
+      "start": 22221646,
+      "end": 22252121
     }, {
       "filename": "/Res/sets/SOI/_cards.dat",
-      "start": 36468989,
-      "end": 36490909
+      "start": 22252121,
+      "end": 22274041
     }, {
       "filename": "/Res/sets/SOK/_cards.dat",
-      "start": 36490909,
-      "end": 36502330
+      "start": 22274041,
+      "end": 22285462
     }, {
       "filename": "/Res/sets/SOM/_cards.dat",
-      "start": 36502330,
-      "end": 36518488
+      "start": 22285462,
+      "end": 22301620
     }, {
       "filename": "/Res/sets/SPG/_cards.dat",
-      "start": 36518488,
-      "end": 36522962
+      "start": 22301620,
+      "end": 22306094
     }, {
       "filename": "/Res/sets/SS1/_cards.dat",
-      "start": 36522962,
-      "end": 36523586
+      "start": 22306094,
+      "end": 22306718
     }, {
       "filename": "/Res/sets/SS2/_cards.dat",
-      "start": 36523586,
-      "end": 36524211
+      "start": 22306718,
+      "end": 22307343
     }, {
       "filename": "/Res/sets/SS3/_cards.dat",
-      "start": 36524211,
-      "end": 36524920
+      "start": 22307343,
+      "end": 22308052
     }, {
       "filename": "/Res/sets/STA/_cards.dat",
-      "start": 36524920,
-      "end": 36529009
+      "start": 22308052,
+      "end": 22312141
     }, {
       "filename": "/Res/sets/STH/_cards.dat",
-      "start": 36529009,
-      "end": 36537860
+      "start": 22312141,
+      "end": 22320992
     }, {
       "filename": "/Res/sets/STX/_cards.dat",
-      "start": 36537860,
-      "end": 36565652
+      "start": 22320992,
+      "end": 22348784
     }, {
       "filename": "/Res/sets/SVT/_cards.dat",
-      "start": 36565652,
-      "end": 36570814
+      "start": 22348784,
+      "end": 22353946
     }, {
       "filename": "/Res/sets/TD0/_cards.dat",
-      "start": 36570814,
-      "end": 36583432
+      "start": 22353946,
+      "end": 22366564
     }, {
       "filename": "/Res/sets/TD2/_cards.dat",
-      "start": 36583432,
-      "end": 36589391
+      "start": 22366564,
+      "end": 22372523
     }, {
       "filename": "/Res/sets/TDC/_cards.dat",
-      "start": 36589391,
-      "end": 36616803
+      "start": 22372523,
+      "end": 22399935
     }, {
       "filename": "/Res/sets/TDM/_cards.dat",
-      "start": 36616803,
-      "end": 36645587
+      "start": 22399935,
+      "end": 22428719
     }, {
       "filename": "/Res/sets/THB/_cards.dat",
-      "start": 36645587,
-      "end": 36666053
+      "start": 22428719,
+      "end": 22449185
     }, {
       "filename": "/Res/sets/THS/_cards.dat",
-      "start": 36666053,
-      "end": 36682435
+      "start": 22449185,
+      "end": 22465567
     }, {
       "filename": "/Res/sets/TMP/_cards.dat",
-      "start": 36682435,
-      "end": 36703784
+      "start": 22465567,
+      "end": 22486916
     }, {
       "filename": "/Res/sets/TOR/_cards.dat",
-      "start": 36703784,
-      "end": 36712917
+      "start": 22486916,
+      "end": 22496049
     }, {
       "filename": "/Res/sets/TPR/_cards.dat",
-      "start": 36712917,
-      "end": 36729743
+      "start": 22496049,
+      "end": 22512875
     }, {
       "filename": "/Res/sets/TSB/_cards.dat",
-      "start": 36729743,
-      "end": 36737527
+      "start": 22512875,
+      "end": 22520659
     }, {
       "filename": "/Res/sets/TSP/_cards.dat",
-      "start": 36737527,
-      "end": 36757045
+      "start": 22520659,
+      "end": 22540177
     }, {
       "filename": "/Res/sets/TSP/booster.txt",
-      "start": 36757045,
-      "end": 36757743
+      "start": 22540177,
+      "end": 22540875
     }, {
       "filename": "/Res/sets/TSR/_cards.dat",
-      "start": 36757743,
-      "end": 36786357
+      "start": 22540875,
+      "end": 22569489
     }, {
       "filename": "/Res/sets/UDS/_cards.dat",
-      "start": 36786357,
-      "end": 36795374
+      "start": 22569489,
+      "end": 22578506
     }, {
       "filename": "/Res/sets/UGIN/_cards.dat",
-      "start": 36795374,
-      "end": 36797187
+      "start": 22578506,
+      "end": 22580319
     }, {
       "filename": "/Res/sets/UGL/_cards.dat",
-      "start": 36797187,
-      "end": 36802755
+      "start": 22580319,
+      "end": 22585887
     }, {
       "filename": "/Res/sets/ULG/_cards.dat",
-      "start": 36802755,
-      "end": 36811788
+      "start": 22585887,
+      "end": 22594920
     }, {
       "filename": "/Res/sets/UMA/_cards.dat",
-      "start": 36811788,
-      "end": 36828452
+      "start": 22594920,
+      "end": 22611584
     }, {
       "filename": "/Res/sets/UND/_cards.dat",
-      "start": 36828452,
-      "end": 36835094
+      "start": 22611584,
+      "end": 22618226
     }, {
       "filename": "/Res/sets/UNH/_cards.dat",
-      "start": 36835094,
-      "end": 36844195
+      "start": 22618226,
+      "end": 22627327
     }, {
       "filename": "/Res/sets/USG/_cards.dat",
-      "start": 36844195,
-      "end": 36865481
+      "start": 22627327,
+      "end": 22648613
     }, {
       "filename": "/Res/sets/UST/_cards.dat",
-      "start": 36865481,
-      "end": 36883258
+      "start": 22648613,
+      "end": 22666390
     }, {
       "filename": "/Res/sets/V12/_cards.dat",
-      "start": 36883258,
-      "end": 36884342
+      "start": 22666390,
+      "end": 22667474
     }, {
       "filename": "/Res/sets/V13/_cards.dat",
-      "start": 36884342,
-      "end": 36885760
+      "start": 22667474,
+      "end": 22668892
     }, {
       "filename": "/Res/sets/V14/_cards.dat",
-      "start": 36885760,
-      "end": 36886818
+      "start": 22668892,
+      "end": 22669950
     }, {
       "filename": "/Res/sets/V15/_cards.dat",
-      "start": 36886818,
-      "end": 36887957
+      "start": 22669950,
+      "end": 22671089
     }, {
       "filename": "/Res/sets/V16/_cards.dat",
-      "start": 36887957,
-      "end": 36889084
+      "start": 22671089,
+      "end": 22672216
     }, {
       "filename": "/Res/sets/V17/_cards.dat",
-      "start": 36889084,
-      "end": 36891255
+      "start": 22672216,
+      "end": 22674387
     }, {
       "filename": "/Res/sets/VIS/_cards.dat",
-      "start": 36891255,
-      "end": 36901598
+      "start": 22674387,
+      "end": 22684730
     }, {
       "filename": "/Res/sets/VMA/_cards.dat",
-      "start": 36901598,
-      "end": 36922409
+      "start": 22684730,
+      "end": 22705541
     }, {
       "filename": "/Res/sets/VOC/_cards.dat",
-      "start": 36922409,
-      "end": 36936622
+      "start": 22705541,
+      "end": 22719754
     }, {
       "filename": "/Res/sets/VOW/_cards.dat",
-      "start": 36936622,
-      "end": 36972333
+      "start": 22719754,
+      "end": 22755465
     }, {
       "filename": "/Res/sets/VVK/_cards.dat",
-      "start": 36972333,
-      "end": 36977318
+      "start": 22755465,
+      "end": 22760450
     }, {
       "filename": "/Res/sets/W16/_cards.dat",
-      "start": 36977318,
-      "end": 36978435
+      "start": 22760450,
+      "end": 22761567
     }, {
       "filename": "/Res/sets/W17/_cards.dat",
-      "start": 36978435,
-      "end": 36980448
+      "start": 22761567,
+      "end": 22763580
     }, {
       "filename": "/Res/sets/WAR/_cards.dat",
-      "start": 36980448,
-      "end": 36998831
+      "start": 22763580,
+      "end": 22781963
     }, {
       "filename": "/Res/sets/WOC/_cards.dat",
-      "start": 36998831,
-      "end": 37009437
+      "start": 22781963,
+      "end": 22792569
     }, {
       "filename": "/Res/sets/WOE/_cards.dat",
-      "start": 37009437,
-      "end": 37036280
+      "start": 22792569,
+      "end": 22819412
     }, {
       "filename": "/Res/sets/WOT/_cards.dat",
-      "start": 37036280,
-      "end": 37041701
+      "start": 22819412,
+      "end": 22824833
     }, {
       "filename": "/Res/sets/WTH/_cards.dat",
-      "start": 37041701,
-      "end": 37052069
+      "start": 22824833,
+      "end": 22835201
     }, {
       "filename": "/Res/sets/WWK/_cards.dat",
-      "start": 37052069,
-      "end": 37061933
+      "start": 22835201,
+      "end": 22845065
     }, {
       "filename": "/Res/sets/XLN/_cards.dat",
-      "start": 37061933,
-      "end": 37081816
+      "start": 22845065,
+      "end": 22864948
     }, {
       "filename": "/Res/sets/YMID/_cards.dat",
-      "start": 37081816,
-      "end": 37086215
+      "start": 22864948,
+      "end": 22869347
     }, {
       "filename": "/Res/sets/ZEN/_cards.dat",
-      "start": 37086215,
-      "end": 37103526
+      "start": 22869347,
+      "end": 22886658
     }, {
       "filename": "/Res/sets/ZNC/_cards.dat",
-      "start": 37103526,
-      "end": 37113576
+      "start": 22886658,
+      "end": 22896708
     }, {
       "filename": "/Res/sets/ZNE/_cards.dat",
-      "start": 37113576,
-      "end": 37115651
+      "start": 22896708,
+      "end": 22898783
     }, {
       "filename": "/Res/sets/ZNR/_cards.dat",
-      "start": 37115651,
-      "end": 37145806
+      "start": 22898783,
+      "end": 22928938
     }, {
       "filename": "/Res/sets/ZVE/_cards.dat",
-      "start": 37145806,
-      "end": 37150803
+      "start": 22928938,
+      "end": 22933935
     }, {
       "filename": "/Res/sets/artifact.jpg",
-      "start": 37150803,
-      "end": 37161762
+      "start": 22933935,
+      "end": 22944894
     }, {
       "filename": "/Res/sets/artifact_thumb.jpg",
-      "start": 37161762,
-      "end": 37162623
+      "start": 22944894,
+      "end": 22945755
     }, {
       "filename": "/Res/sets/back.jpg",
-      "start": 37162623,
-      "end": 37184396
+      "start": 22945755,
+      "end": 22967528
     }, {
       "filename": "/Res/sets/back_thumb.jpg",
-      "start": 37184396,
-      "end": 37185818
+      "start": 22967528,
+      "end": 22968950
     }, {
       "filename": "/Res/sets/black.jpg",
-      "start": 37185818,
-      "end": 37196186
+      "start": 22968950,
+      "end": 22979318
     }, {
       "filename": "/Res/sets/black_thumb.jpg",
-      "start": 37196186,
-      "end": 37197103
+      "start": 22979318,
+      "end": 22980235
     }, {
       "filename": "/Res/sets/blue.jpg",
-      "start": 37197103,
-      "end": 37208507
+      "start": 22980235,
+      "end": 22991639
     }, {
       "filename": "/Res/sets/blue_thumb.jpg",
-      "start": 37208507,
-      "end": 37209492
+      "start": 22991639,
+      "end": 22992624
     }, {
       "filename": "/Res/sets/gold.jpg",
-      "start": 37209492,
-      "end": 37221573
+      "start": 22992624,
+      "end": 23004705
     }, {
       "filename": "/Res/sets/gold_thumb.jpg",
-      "start": 37221573,
-      "end": 37222535
+      "start": 23004705,
+      "end": 23005667
     }, {
       "filename": "/Res/sets/green.jpg",
-      "start": 37222535,
-      "end": 37233741
+      "start": 23005667,
+      "end": 23016873
     }, {
       "filename": "/Res/sets/green_thumb.jpg",
-      "start": 37233741,
-      "end": 37234634
+      "start": 23016873,
+      "end": 23017766
     }, {
       "filename": "/Res/sets/land.jpg",
-      "start": 37234634,
-      "end": 37245949
+      "start": 23017766,
+      "end": 23029081
     }, {
       "filename": "/Res/sets/land_thumb.jpg",
-      "start": 37245949,
-      "end": 37246864
+      "start": 23029081,
+      "end": 23029996
     }, {
       "filename": "/Res/sets/morph.jpg",
-      "start": 37246864,
-      "end": 37248286
+      "start": 23029996,
+      "end": 23031418
     }, {
       "filename": "/Res/sets/primitives/_macros.txt",
-      "start": 37248286,
-      "end": 37277195
+      "start": 23031418,
+      "end": 23060327
     }, {
       "filename": "/Res/sets/primitives/borderline.txt",
-      "start": 37277195,
-      "end": 44923231
+      "start": 23060327,
+      "end": 30706363
     }, {
       "filename": "/Res/sets/primitives/mtg.txt",
-      "start": 44923231,
-      "end": 49811497
+      "start": 30706363,
+      "end": 35594629
     }, {
       "filename": "/Res/sets/primitives/planeswalkers.txt",
-      "start": 49811497,
-      "end": 50211899
+      "start": 35594629,
+      "end": 35995031
     }, {
       "filename": "/Res/sets/primitives/unsupported.txt",
-      "start": 50211899,
-      "end": 50766850
+      "start": 35995031,
+      "end": 36549982
     }, {
       "filename": "/Res/sets/red.jpg",
-      "start": 50766850,
-      "end": 50778565
+      "start": 36549982,
+      "end": 36561697
     }, {
       "filename": "/Res/sets/red_thumb.jpg",
-      "start": 50778565,
-      "end": 50779573
+      "start": 36561697,
+      "end": 36562705
     }, {
       "filename": "/Res/sets/scheme_todo.dat",
-      "start": 50779573,
-      "end": 50791157
+      "start": 36562705,
+      "end": 36574289
     }, {
       "filename": "/Res/sets/white.jpg",
-      "start": 50791157,
-      "end": 50802096
+      "start": 36574289,
+      "end": 36585228
     }, {
       "filename": "/Res/sets/white_thumb.jpg",
-      "start": 50802096,
-      "end": 50802861
+      "start": 36585228,
+      "end": 36585993
     }, {
       "filename": "/Res/settings/options.orig.txt",
-      "start": 50802861,
-      "end": 50802878
+      "start": 36585993,
+      "end": 36586010
     }, {
       "filename": "/Res/sound/README.txt",
-      "start": 50802878,
-      "end": 50803045
+      "start": 36586010,
+      "end": 36586177
     }, {
       "filename": "/Res/sound/Track0.mp3",
-      "start": 50803045,
-      "end": 53258764
+      "start": 36586177,
+      "end": 39041896
     }, {
       "filename": "/Res/sound/Track1.mp3",
-      "start": 53258764,
-      "end": 55748024
+      "start": 39041896,
+      "end": 41531156
     }, {
       "filename": "/Res/sound/ai_baka_music.mp3",
-      "start": 55748024,
-      "end": 57443266
+      "start": 41531156,
+      "end": 43226398
     }, {
       "filename": "/Res/sound/sfx/README.txt",
-      "start": 57443266,
-      "end": 57443636
+      "start": 43226398,
+      "end": 43226768
     }, {
       "filename": "/Res/sound/sfx/artifact.wav",
-      "start": 57443636,
-      "end": 57495858
+      "start": 43226768,
+      "end": 43278990
     }, {
       "filename": "/Res/sound/sfx/bear.wav",
-      "start": 57495858,
-      "end": 57540912
+      "start": 43278990,
+      "end": 43324044
     }, {
       "filename": "/Res/sound/sfx/beast.wav",
-      "start": 57540912,
-      "end": 57603374
+      "start": 43324044,
+      "end": 43386506
     }, {
       "filename": "/Res/sound/sfx/bonus.wav",
-      "start": 57603374,
-      "end": 57765164
+      "start": 43386506,
+      "end": 43548296
     }, {
       "filename": "/Res/sound/sfx/cat.wav",
-      "start": 57765164,
-      "end": 57848106
+      "start": 43548296,
+      "end": 43631238
     }, {
       "filename": "/Res/sound/sfx/chain.wav",
-      "start": 57848106,
-      "end": 57952506
+      "start": 43631238,
+      "end": 43735638
     }, {
       "filename": "/Res/sound/sfx/creature.wav",
-      "start": 57952506,
-      "end": 57987320
+      "start": 43735638,
+      "end": 43770452
     }, {
       "filename": "/Res/sound/sfx/dragon.wav",
-      "start": 57987320,
-      "end": 58078454
+      "start": 43770452,
+      "end": 43861586
     }, {
       "filename": "/Res/sound/sfx/enchantment.wav",
-      "start": 58078454,
-      "end": 58190068
+      "start": 43861586,
+      "end": 43973200
     }, {
       "filename": "/Res/sound/sfx/faerie.wav",
-      "start": 58190068,
-      "end": 58211570
+      "start": 43973200,
+      "end": 43994702
     }, {
       "filename": "/Res/sound/sfx/flying.wav",
-      "start": 58211570,
-      "end": 58290416
+      "start": 43994702,
+      "end": 44073548
     }, {
       "filename": "/Res/sound/sfx/goblin.wav",
-      "start": 58290416,
-      "end": 58338542
+      "start": 44073548,
+      "end": 44121674
     }, {
       "filename": "/Res/sound/sfx/graveyard.wav",
-      "start": 58338542,
-      "end": 58452204
+      "start": 44121674,
+      "end": 44235336
     }, {
       "filename": "/Res/sound/sfx/human.wav",
-      "start": 58452204,
-      "end": 58489066
+      "start": 44235336,
+      "end": 44272198
     }, {
       "filename": "/Res/sound/sfx/imp.wav",
-      "start": 58489066,
-      "end": 58583272
+      "start": 44272198,
+      "end": 44366404
     }, {
       "filename": "/Res/sound/sfx/instant.wav",
-      "start": 58583272,
-      "end": 58617062
+      "start": 44366404,
+      "end": 44400194
     }, {
       "filename": "/Res/sound/sfx/knight.wav",
-      "start": 58617062,
-      "end": 58639588
+      "start": 44400194,
+      "end": 44422720
     }, {
       "filename": "/Res/sound/sfx/mana.wav",
-      "start": 58639588,
-      "end": 58673378
+      "start": 44422720,
+      "end": 44456510
     }, {
       "filename": "/Res/sound/sfx/sorcery.wav",
-      "start": 58673378,
-      "end": 58721504
+      "start": 44456510,
+      "end": 44504636
     }, {
       "filename": "/Res/sound/sfx/troll.wav",
-      "start": 58721504,
-      "end": 58769630
+      "start": 44504636,
+      "end": 44552762
     }, {
       "filename": "/Res/sound/sfx/tutorial.wav",
-      "start": 58769630,
-      "end": 58803430
+      "start": 44552762,
+      "end": 44586562
     }, {
       "filename": "/Res/sound/sfx/vampire.wav",
-      "start": 58803430,
-      "end": 58873060
+      "start": 44586562,
+      "end": 44656192
     }, {
       "filename": "/Res/sound/sfx/wurm.wav",
-      "start": 58873060,
-      "end": 58960098
+      "start": 44656192,
+      "end": 44743230
     }, {
       "filename": "/Res/sound/sfx/zombie.wav",
-      "start": 58960098,
-      "end": 59002080
-    }, {
-      "filename": "/Res/test/Alluring_Scent.txt",
-      "start": 59002080,
-      "end": 59002713
-    }, {
-      "filename": "/Res/test/Amugaba.txt",
-      "start": 59002713,
-      "end": 59003005
-    }, {
-      "filename": "/Res/test/Angel_of_Vitality.txt",
-      "start": 59003005,
-      "end": 59003440
-    }, {
-      "filename": "/Res/test/Angel_of_Vitality_2.txt",
-      "start": 59003440,
-      "end": 59003837
-    }, {
-      "filename": "/Res/test/Angel_of_Vitality_3.txt",
-      "start": 59003837,
-      "end": 59004285
-    }, {
-      "filename": "/Res/test/Apex_Hawks_MULTIKICKER.txt",
-      "start": 59004285,
-      "end": 59005027
-    }, {
-      "filename": "/Res/test/Armillary_Sphere.txt",
-      "start": 59005027,
-      "end": 59005575
-    }, {
-      "filename": "/Res/test/Armillary_Sphere2.txt",
-      "start": 59005575,
-      "end": 59006128
-    }, {
-      "filename": "/Res/test/Auriok_Sunchaser_ASLONGAS_1.txt",
-      "start": 59006128,
-      "end": 59006935
-    }, {
-      "filename": "/Res/test/Auriok_Sunchaser_ASLONGAS_2.txt",
-      "start": 59006935,
-      "end": 59007608
-    }, {
-      "filename": "/Res/test/Auriok_Sunchaser_ASLONGAS_BUG.txt",
-      "start": 59007608,
-      "end": 59008511
-    }, {
-      "filename": "/Res/test/Blink.txt",
-      "start": 59008511,
-      "end": 59009043
-    }, {
-      "filename": "/Res/test/Blink_and_X_counters.txt",
-      "start": 59009043,
-      "end": 59009642
-    }, {
-      "filename": "/Res/test/CDA#1.txt",
-      "start": 59009642,
-      "end": 59010483
-    }, {
-      "filename": "/Res/test/CDA#2.txt",
-      "start": 59010483,
-      "end": 59011226
-    }, {
-      "filename": "/Res/test/Call_to_Heel_1.txt",
-      "start": 59011226,
-      "end": 59011566
-    }, {
-      "filename": "/Res/test/Call_to_Heel_2.txt",
-      "start": 59011566,
-      "end": 59011906
-    }, {
-      "filename": "/Res/test/Charge_Across_the_Araba.txt",
-      "start": 59011906,
-      "end": 59012392
-    }, {
-      "filename": "/Res/test/Contagion_Clasp.txt",
-      "start": 59012392,
-      "end": 59013174
-    }, {
-      "filename": "/Res/test/Covetous_Dragon_ASLONGAS_3.txt",
-      "start": 59013174,
-      "end": 59013693
-    }, {
-      "filename": "/Res/test/Covetous_Dragon_ASLONGAS_4.txt",
-      "start": 59013693,
-      "end": 59014137
-    }, {
-      "filename": "/Res/test/Distorting_Wake.txt",
-      "start": 59014137,
-      "end": 59014532
-    }, {
-      "filename": "/Res/test/Distorting_Wake2.txt",
-      "start": 59014532,
-      "end": 59014978
-    }, {
-      "filename": "/Res/test/Doran.txt",
-      "start": 59014978,
-      "end": 59015454
-    }, {
-      "filename": "/Res/test/Emperor Crocodile aslongas while tag 2.txt",
-      "start": 59015454,
-      "end": 59015720
-    }, {
-      "filename": "/Res/test/Emperor Crocodile aslongas while tag.txt",
-      "start": 59015720,
-      "end": 59016061
-    }, {
-      "filename": "/Res/test/ExchangeController.txt",
-      "start": 59016061,
-      "end": 59016583
-    }, {
-      "filename": "/Res/test/Faceless_Butcher.txt",
-      "start": 59016583,
-      "end": 59017241
-    }, {
-      "filename": "/Res/test/Frogmite.txt",
-      "start": 59017241,
-      "end": 59017618
-    }, {
-      "filename": "/Res/test/Glimmervoid-ASLONGAS 2.txt",
-      "start": 59017618,
-      "end": 59017860
-    }, {
-      "filename": "/Res/test/Glimmervoid.txt",
-      "start": 59017860,
-      "end": 59018121
-    }, {
-      "filename": "/Res/test/Glimmervoid_ASLONGAS&TRIGGER.txt",
-      "start": 59018121,
-      "end": 59018382
-    }, {
-      "filename": "/Res/test/Gravebane_Zombie.txt",
-      "start": 59018382,
-      "end": 59018911
-    }, {
-      "filename": "/Res/test/Keeper_of_the_Beasts.txt",
-      "start": 59018911,
-      "end": 59019418
-    }, {
-      "filename": "/Res/test/Keeper_of_the_Beasts2.txt",
-      "start": 59019418,
-      "end": 59019989
-    }, {
-      "filename": "/Res/test/Kor_Spiritdancer.txt",
-      "start": 59019989,
-      "end": 59020531
-    }, {
-      "filename": "/Res/test/Lethargy_Trap.txt",
-      "start": 59020531,
-      "end": 59021124
-    }, {
-      "filename": "/Res/test/Lethargy_Trap2.txt",
-      "start": 59021124,
-      "end": 59021783
-    }, {
-      "filename": "/Res/test/Living_Death.txt",
-      "start": 59021783,
-      "end": 59022289
-    }, {
-      "filename": "/Res/test/Mimics#1.txt",
-      "start": 59022289,
-      "end": 59022838
-    }, {
-      "filename": "/Res/test/Mimics#2.txt",
-      "start": 59022838,
-      "end": 59023348
-    }, {
-      "filename": "/Res/test/Morph#1.txt",
-      "start": 59023348,
-      "end": 59023732
-    }, {
-      "filename": "/Res/test/Morph#2.txt",
-      "start": 59023732,
-      "end": 59024231
-    }, {
-      "filename": "/Res/test/Morph#3.txt",
-      "start": 59024231,
-      "end": 59024781
-    }, {
-      "filename": "/Res/test/Morph#4.txt",
-      "start": 59024781,
-      "end": 59025354
-    }, {
-      "filename": "/Res/test/Morph#5.txt",
-      "start": 59025354,
-      "end": 59025802
-    }, {
-      "filename": "/Res/test/Mortician_Beetle.txt",
-      "start": 59025802,
-      "end": 59026123
-    }, {
-      "filename": "/Res/test/Multicolor.txt",
-      "start": 59026123,
-      "end": 59026616
-    }, {
-      "filename": "/Res/test/Nevinyrrals_Disk.txt",
-      "start": 59026616,
-      "end": 59026924
-    }, {
-      "filename": "/Res/test/Nevinyrrals_Disk2.txt",
-      "start": 59026924,
-      "end": 59027285
-    }, {
-      "filename": "/Res/test/Nim_Devourer.txt",
-      "start": 59027285,
-      "end": 59027636
-    }, {
-      "filename": "/Res/test/Nyxathid.txt",
-      "start": 59027636,
-      "end": 59028091
-    }, {
-      "filename": "/Res/test/Oak_Street_Innkeeper.txt",
-      "start": 59028091,
-      "end": 59028577
-    }, {
-      "filename": "/Res/test/OneDozenEyes.txt",
-      "start": 59028577,
-      "end": 59029041
-    }, {
-      "filename": "/Res/test/Oracle_of_Nectars.txt",
-      "start": 59029041,
-      "end": 59029387
-    }, {
-      "filename": "/Res/test/Oriss_Samite_Guardian.txt",
-      "start": 59029387,
-      "end": 59029729
-    }, {
-      "filename": "/Res/test/PTInstant.txt",
-      "start": 59029729,
-      "end": 59030252
-    }, {
-      "filename": "/Res/test/PT_M15_errata.txt",
-      "start": 59030252,
-      "end": 59031135
-    }, {
-      "filename": "/Res/test/PT_M15_errata2.txt",
-      "start": 59031135,
-      "end": 59031762
-    }, {
-      "filename": "/Res/test/PTswitch.txt",
-      "start": 59031762,
-      "end": 59032534
-    }, {
-      "filename": "/Res/test/Pain_Magnification.txt",
-      "start": 59032534,
-      "end": 59033131
-    }, {
-      "filename": "/Res/test/Quillspike.txt",
-      "start": 59033131,
-      "end": 59033662
-    }, {
-      "filename": "/Res/test/Rack_and_Ruin.txt",
-      "start": 59033662,
-      "end": 59034015
-    }, {
-      "filename": "/Res/test/Rack_and_Ruin2.txt",
-      "start": 59034015,
-      "end": 59034457
-    }, {
-      "filename": "/Res/test/Raka_Sanctuary.txt",
-      "start": 59034457,
-      "end": 59035123
-    }, {
-      "filename": "/Res/test/Raka_Sanctuary2.txt",
-      "start": 59035123,
-      "end": 59035786
-    }, {
-      "filename": "/Res/test/Raka_Sanctuary3.txt",
-      "start": 59035786,
-      "end": 59036487
-    }, {
-      "filename": "/Res/test/Rending_Vines.txt",
-      "start": 59036487,
-      "end": 59036976
-    }, {
-      "filename": "/Res/test/Rending_Vines2.txt",
-      "start": 59036976,
-      "end": 59037492
-    }, {
-      "filename": "/Res/test/Replenish.txt",
-      "start": 59037492,
-      "end": 59038213
-    }, {
-      "filename": "/Res/test/SPIRITLINK_keyword#1.txt",
-      "start": 59038213,
-      "end": 59038780
-    }, {
-      "filename": "/Res/test/SPIRITLINK_keyword#2.txt",
-      "start": 59038780,
-      "end": 59039487
-    }, {
-      "filename": "/Res/test/SPIRITLINK_keyword#3.txt",
-      "start": 59039487,
-      "end": 59040509
-    }, {
-      "filename": "/Res/test/Savra_Queen_of_the_Golgari.txt",
-      "start": 59040509,
-      "end": 59040864
-    }, {
-      "filename": "/Res/test/Shifting_Sliver_i936.txt",
-      "start": 59040864,
-      "end": 59041318
-    }, {
-      "filename": "/Res/test/Show_and_Tell.txt",
-      "start": 59041318,
-      "end": 59041651
-    }, {
-      "filename": "/Res/test/Sphere_of_Resistance.txt",
-      "start": 59041651,
-      "end": 59042026
-    }, {
-      "filename": "/Res/test/Taunting_Elf.txt",
-      "start": 59042026,
-      "end": 59042394
-    }, {
-      "filename": "/Res/test/Timely_Reinforcements.txt",
-      "start": 59042394,
-      "end": 59043058
-    }, {
-      "filename": "/Res/test/TirelessGraf.txt",
-      "start": 59043058,
-      "end": 59043742
-    }, {
-      "filename": "/Res/test/TirelessTracker.txt",
-      "start": 59043742,
-      "end": 59044260
-    }, {
-      "filename": "/Res/test/Winds_of_Rath.txt",
-      "start": 59044260,
-      "end": 59044695
-    }, {
-      "filename": "/Res/test/Zombie_Infestation.txt",
-      "start": 59044695,
-      "end": 59045038
-    }, {
-      "filename": "/Res/test/[at]Vampired#1.txt",
-      "start": 59045038,
-      "end": 59045677
-    }, {
-      "filename": "/Res/test/_tests.txt",
-      "start": 59045677,
-      "end": 59061771
-    }, {
-      "filename": "/Res/test/abyssal_hunter_POWERSTRIKE.txt",
-      "start": 59061771,
-      "end": 59062174
-    }, {
-      "filename": "/Res/test/abyssal_nocturnus.txt",
-      "start": 59062174,
-      "end": 59062763
-    }, {
-      "filename": "/Res/test/academy_rector.txt",
-      "start": 59062763,
-      "end": 59063051
-    }, {
-      "filename": "/Res/test/accelerated_mutation.txt",
-      "start": 59063051,
-      "end": 59063574
-    }, {
-      "filename": "/Res/test/act_of_treason.txt",
-      "start": 59063574,
-      "end": 59064092
-    }, {
-      "filename": "/Res/test/adarkar_valkyrie.txt",
-      "start": 59064092,
-      "end": 59064707
-    }, {
-      "filename": "/Res/test/aegis_of_the_meek.txt",
-      "start": 59064707,
-      "end": 59065352
-    }, {
-      "filename": "/Res/test/aether_flash.txt",
-      "start": 59065352,
-      "end": 59065566
-    }, {
-      "filename": "/Res/test/aether_mutation.txt",
-      "start": 59065566,
-      "end": 59065924
-    }, {
-      "filename": "/Res/test/afflict.txt",
-      "start": 59065924,
-      "end": 59066364
-    }, {
-      "filename": "/Res/test/ageless_entity.txt",
-      "start": 59066364,
-      "end": 59066862
-    }, {
-      "filename": "/Res/test/ai/goblin_artillery.txt",
-      "start": 59066862,
-      "end": 59067233
-    }, {
-      "filename": "/Res/test/ai/proliferate_simple.txt",
-      "start": 59067233,
-      "end": 59067541
-    }, {
-      "filename": "/Res/test/akron_legionnaire.txt",
-      "start": 59067541,
-      "end": 59067921
-    }, {
-      "filename": "/Res/test/alabaster_dragon.txt",
-      "start": 59067921,
-      "end": 59068141
-    }, {
-      "filename": "/Res/test/alabaster_leech.txt",
-      "start": 59068141,
-      "end": 59068438
-    }, {
-      "filename": "/Res/test/alabaster_leech2.txt",
-      "start": 59068438,
-      "end": 59068875
-    }, {
-      "filename": "/Res/test/alluring_siren.txt",
-      "start": 59068875,
-      "end": 59069229
-    }, {
-      "filename": "/Res/test/anarchy.txt",
-      "start": 59069229,
-      "end": 59069532
-    }, {
-      "filename": "/Res/test/ancestors_chosen.txt",
-      "start": 59069532,
-      "end": 59069904
-    }, {
-      "filename": "/Res/test/ancient_ooze.txt",
-      "start": 59069904,
-      "end": 59070334
-    }, {
-      "filename": "/Res/test/angelic_chorus_TOUGHNESSLIFEGAIN.txt",
-      "start": 59070334,
-      "end": 59070781
-    }, {
-      "filename": "/Res/test/angry_mob1.txt",
-      "start": 59070781,
-      "end": 59071184
-    }, {
-      "filename": "/Res/test/angry_mob2.txt",
-      "start": 59071184,
-      "end": 59071712
-    }, {
-      "filename": "/Res/test/angry_mob3.txt",
-      "start": 59071712,
-      "end": 59072193
-    }, {
-      "filename": "/Res/test/angry_mob4.txt",
-      "start": 59072193,
-      "end": 59072777
-    }, {
-      "filename": "/Res/test/angry_mob4b.txt",
-      "start": 59072777,
-      "end": 59073423
-    }, {
-      "filename": "/Res/test/angry_mob5.txt",
-      "start": 59073423,
-      "end": 59073926
-    }, {
-      "filename": "/Res/test/angry_mob7.txt",
-      "start": 59073926,
-      "end": 59074488
-    }, {
-      "filename": "/Res/test/animal_boneyard.txt",
-      "start": 59074488,
-      "end": 59074937
-    }, {
-      "filename": "/Res/test/animate_artifact.txt",
-      "start": 59074937,
-      "end": 59075326
-    }, {
-      "filename": "/Res/test/animate_artifact2.txt",
-      "start": 59075326,
-      "end": 59075743
-    }, {
-      "filename": "/Res/test/animate_dead.txt",
-      "start": 59075743,
-      "end": 59076006
-    }, {
-      "filename": "/Res/test/animate_dead2.txt",
-      "start": 59076006,
-      "end": 59076508
-    }, {
-      "filename": "/Res/test/animate_dead3.txt",
-      "start": 59076508,
-      "end": 59076868
-    }, {
-      "filename": "/Res/test/animated_legendaries1_i221.txt",
-      "start": 59076868,
-      "end": 59077527
-    }, {
-      "filename": "/Res/test/ankh_of_mishra.txt",
-      "start": 59077527,
-      "end": 59078052
-    }, {
-      "filename": "/Res/test/arcanis_the_omnipotent.txt",
-      "start": 59078052,
-      "end": 59078430
-    }, {
-      "filename": "/Res/test/arcanis_the_omnipotent2.txt",
-      "start": 59078430,
-      "end": 59078902
-    }, {
-      "filename": "/Res/test/arcbound.txt",
-      "start": 59078902,
-      "end": 59079468
-    }, {
-      "filename": "/Res/test/ardakar_wastes.txt",
-      "start": 59079468,
-      "end": 59079678
-    }, {
-      "filename": "/Res/test/ardent_soldier.txt",
-      "start": 59079678,
-      "end": 59080065
-    }, {
-      "filename": "/Res/test/argothian_enchantress.txt",
-      "start": 59080065,
-      "end": 59080403
-    }, {
-      "filename": "/Res/test/armadillo_cloak.txt",
-      "start": 59080403,
-      "end": 59080898
-    }, {
-      "filename": "/Res/test/ascendant_evincar.txt",
-      "start": 59080898,
-      "end": 59081188
-    }, {
-      "filename": "/Res/test/ascendant_evincar2.txt",
-      "start": 59081188,
-      "end": 59081478
-    }, {
-      "filename": "/Res/test/ascendant_evincar3.txt",
-      "start": 59081478,
-      "end": 59081748
-    }, {
-      "filename": "/Res/test/ashen_firebeast.txt",
-      "start": 59081748,
-      "end": 59082246
-    }, {
-      "filename": "/Res/test/ashen_firebeast2.txt",
-      "start": 59082246,
-      "end": 59082586
-    }, {
-      "filename": "/Res/test/aura_mutation.txt",
-      "start": 59082586,
-      "end": 59083104
-    }, {
-      "filename": "/Res/test/auriok_bladewarden_POWERPUMPBOTH.txt",
-      "start": 59083104,
-      "end": 59083659
-    }, {
-      "filename": "/Res/test/avarice_totem.txt",
-      "start": 59083659,
-      "end": 59083995
-    }, {
-      "filename": "/Res/test/avatar_of_woe1.txt",
-      "start": 59083995,
-      "end": 59084741
-    }, {
-      "filename": "/Res/test/avatar_of_woe2.txt",
-      "start": 59084741,
-      "end": 59085477
-    }, {
-      "filename": "/Res/test/aven_riftwatcher.txt",
-      "start": 59085477,
-      "end": 59085700
-    }, {
-      "filename": "/Res/test/aven_riftwatcher2.txt",
-      "start": 59085700,
-      "end": 59085890
-    }, {
-      "filename": "/Res/test/aysen_bureaucrats.txt",
-      "start": 59085890,
-      "end": 59086409
-    }, {
-      "filename": "/Res/test/balduvian_conjurer.txt",
-      "start": 59086409,
-      "end": 59086960
-    }, {
-      "filename": "/Res/test/baneslayer_angel.txt",
-      "start": 59086960,
-      "end": 59087307
-    }, {
-      "filename": "/Res/test/baneslayer_angel2.txt",
-      "start": 59087307,
-      "end": 59087666
-    }, {
-      "filename": "/Res/test/barbed_shocker.txt",
-      "start": 59087666,
-      "end": 59088260
-    }, {
-      "filename": "/Res/test/barbed_sliver.txt",
-      "start": 59088260,
-      "end": 59088616
-    }, {
-      "filename": "/Res/test/basal_sliver.txt",
-      "start": 59088616,
-      "end": 59088877
-    }, {
-      "filename": "/Res/test/beacon_of_creation.txt",
-      "start": 59088877,
-      "end": 59089276
-    }, {
-      "filename": "/Res/test/beacon_of_destruction.txt",
-      "start": 59089276,
-      "end": 59089652
-    }, {
-      "filename": "/Res/test/beacon_of_unrest.txt",
-      "start": 59089652,
-      "end": 59089938
-    }, {
-      "filename": "/Res/test/behemoth_sledge.txt",
-      "start": 59089938,
-      "end": 59090317
-    }, {
-      "filename": "/Res/test/behemoth_sledge2.txt",
-      "start": 59090317,
-      "end": 59090771
-    }, {
-      "filename": "/Res/test/behemoth_sledge3.txt",
-      "start": 59090771,
-      "end": 59091219
-    }, {
-      "filename": "/Res/test/behemoth_sledge4.txt",
-      "start": 59091219,
-      "end": 59091837
-    }, {
-      "filename": "/Res/test/behemoth_sledge5.txt",
-      "start": 59091837,
-      "end": 59092168
-    }, {
-      "filename": "/Res/test/belligerent_hatchling.txt",
-      "start": 59092168,
-      "end": 59092565
-    }, {
-      "filename": "/Res/test/benalish_knight.txt",
-      "start": 59092565,
-      "end": 59092993
-    }, {
-      "filename": "/Res/test/berserk1.txt",
-      "start": 59092993,
-      "end": 59093575
-    }, {
-      "filename": "/Res/test/berserk2.txt",
-      "start": 59093575,
-      "end": 59094025
-    }, {
-      "filename": "/Res/test/biorhythm.txt",
-      "start": 59094025,
-      "end": 59094401
-    }, {
-      "filename": "/Res/test/black_market.txt",
-      "start": 59094401,
-      "end": 59094736
-    }, {
-      "filename": "/Res/test/black_vise.txt",
-      "start": 59094736,
-      "end": 59095109
-    }, {
-      "filename": "/Res/test/blade_ofthe_bloodchief.txt",
-      "start": 59095109,
-      "end": 59095651
-    }, {
-      "filename": "/Res/test/blessed_wind.txt",
-      "start": 59095651,
-      "end": 59095915
-    }, {
-      "filename": "/Res/test/blessed_wine.txt",
-      "start": 59095915,
-      "end": 59096215
-    }, {
-      "filename": "/Res/test/blinking_spirit.txt",
-      "start": 59096215,
-      "end": 59096521
-    }, {
-      "filename": "/Res/test/blinkmoth_nexus.txt",
-      "start": 59096521,
-      "end": 59097021
-    }, {
-      "filename": "/Res/test/bloated_toad1.txt",
-      "start": 59097021,
-      "end": 59097332
-    }, {
-      "filename": "/Res/test/bloated_toad2.txt",
-      "start": 59097332,
-      "end": 59097718
-    }, {
-      "filename": "/Res/test/bloodbond_march.txt",
-      "start": 59097718,
-      "end": 59098074
-    }, {
-      "filename": "/Res/test/bloodfire_colossus.txt",
-      "start": 59098074,
-      "end": 59098397
-    }, {
-      "filename": "/Res/test/bloodhall_ooze.txt",
-      "start": 59098397,
-      "end": 59098820
-    }, {
-      "filename": "/Res/test/bloodscale_prowler.txt",
-      "start": 59098820,
-      "end": 59099242
-    }, {
-      "filename": "/Res/test/body_double.txt",
-      "start": 59099242,
-      "end": 59099689
-    }, {
-      "filename": "/Res/test/boggart_arsonists.txt",
-      "start": 59099689,
-      "end": 59099974
-    }, {
-      "filename": "/Res/test/borderland_behemoth.txt",
-      "start": 59099974,
-      "end": 59100328
-    }, {
-      "filename": "/Res/test/bottle_gnomes.txt",
-      "start": 59100328,
-      "end": 59100525
-    }, {
-      "filename": "/Res/test/bottle_gnomes2.txt",
-      "start": 59100525,
-      "end": 59100878
-    }, {
-      "filename": "/Res/test/brainstorm.txt",
-      "start": 59100878,
-      "end": 59101265
-    }, {
-      "filename": "/Res/test/bramblewood_paragon.txt",
-      "start": 59101265,
-      "end": 59101600
-    }, {
-      "filename": "/Res/test/brass_man.txt",
-      "start": 59101600,
-      "end": 59101892
-    }, {
-      "filename": "/Res/test/brass_man_i161.txt",
-      "start": 59101892,
-      "end": 59102309
-    }, {
-      "filename": "/Res/test/briarhorn.txt",
-      "start": 59102309,
-      "end": 59102691
-    }, {
-      "filename": "/Res/test/bringer_of_the_red_dawn.txt",
-      "start": 59102691,
-      "end": 59103436
-    }, {
-      "filename": "/Res/test/bugs/ability_stacking_i175.txt",
-      "start": 59103436,
-      "end": 59104103
-    }, {
-      "filename": "/Res/test/bugs/angry_mob6_i240.txt",
-      "start": 59104103,
-      "end": 59104775
-    }, {
-      "filename": "/Res/test/bugs/blocking_modifiers_i160.txt",
-      "start": 59104775,
-      "end": 59105745
-    }, {
-      "filename": "/Res/test/bugs/drain_life_nonblack_i164.txt",
-      "start": 59105745,
-      "end": 59106146
-    }, {
-      "filename": "/Res/test/bugs/fallowsage_ailoop_i227.txt",
-      "start": 59106146,
-      "end": 59106486
-    }, {
-      "filename": "/Res/test/bugs/fallowsage_i227.txt",
-      "start": 59106486,
-      "end": 59106934
-    }, {
-      "filename": "/Res/test/bugs/miraculous_recovery_i306.txt",
-      "start": 59106934,
-      "end": 59107448
-    }, {
-      "filename": "/Res/test/buyback.txt",
-      "start": 59107448,
-      "end": 59107826
-    }, {
-      "filename": "/Res/test/cage_of_hands.txt",
-      "start": 59107826,
-      "end": 59108193
-    }, {
-      "filename": "/Res/test/castle.txt",
-      "start": 59108193,
-      "end": 59108753
-    }, {
-      "filename": "/Res/test/cathodion.txt",
-      "start": 59108753,
-      "end": 59109173
-    }, {
-      "filename": "/Res/test/celestial_mantle.txt",
-      "start": 59109173,
-      "end": 59109714
-    }, {
-      "filename": "/Res/test/celestial_purge.txt",
-      "start": 59109714,
-      "end": 59109961
-    }, {
-      "filename": "/Res/test/celestial_sword.txt",
-      "start": 59109961,
-      "end": 59110428
-    }, {
-      "filename": "/Res/test/chainbreaker.txt",
-      "start": 59110428,
-      "end": 59110684
-    }, {
-      "filename": "/Res/test/circle_of_protection.txt",
-      "start": 59110684,
-      "end": 59111042
-    }, {
-      "filename": "/Res/test/circle_of_protection_i211.txt",
-      "start": 59111042,
-      "end": 59111450
-    }, {
-      "filename": "/Res/test/civic_wayfinder.txt",
-      "start": 59111450,
-      "end": 59111778
-    }, {
-      "filename": "/Res/test/clone.txt",
-      "start": 59111778,
-      "end": 59112280
-    }, {
-      "filename": "/Res/test/clone2.txt",
-      "start": 59112280,
-      "end": 59112785
-    }, {
-      "filename": "/Res/test/clone3.txt",
-      "start": 59112785,
-      "end": 59113228
-    }, {
-      "filename": "/Res/test/clone4.txt",
-      "start": 59113228,
-      "end": 59113800
-    }, {
-      "filename": "/Res/test/cockatrice.txt",
-      "start": 59113800,
-      "end": 59114150
-    }, {
-      "filename": "/Res/test/cockatrice_i228.txt",
-      "start": 59114150,
-      "end": 59114585
-    }, {
-      "filename": "/Res/test/colossus_of_sardia1.txt",
-      "start": 59114585,
-      "end": 59115339
-    }, {
-      "filename": "/Res/test/colossus_of_sardia2.txt",
-      "start": 59115339,
-      "end": 59116070
-    }, {
-      "filename": "/Res/test/composite_golem.txt",
-      "start": 59116070,
-      "end": 59116370
-    }, {
-      "filename": "/Res/test/conservator.txt",
-      "start": 59116370,
-      "end": 59116726
-    }, {
-      "filename": "/Res/test/consign_to_dream.txt",
-      "start": 59116726,
-      "end": 59117240
-    }, {
-      "filename": "/Res/test/control_magic.txt",
-      "start": 59117240,
-      "end": 59117730
-    }, {
-      "filename": "/Res/test/control_magic2.txt",
-      "start": 59117730,
-      "end": 59118186
-    }, {
-      "filename": "/Res/test/control_magic3.txt",
-      "start": 59118186,
-      "end": 59118705
-    }, {
-      "filename": "/Res/test/control_magic4.txt",
-      "start": 59118705,
-      "end": 59119280
-    }, {
-      "filename": "/Res/test/corrupt.txt",
-      "start": 59119280,
-      "end": 59119540
-    }, {
-      "filename": "/Res/test/counsel_of_the_soratami.txt",
-      "start": 59119540,
-      "end": 59119817
-    }, {
-      "filename": "/Res/test/counter_unless_pay_x.txt",
-      "start": 59119817,
-      "end": 59120378
-    }, {
-      "filename": "/Res/test/countershroud.txt",
-      "start": 59120378,
-      "end": 59121005
-    }, {
-      "filename": "/Res/test/counterspell.txt",
-      "start": 59121005,
-      "end": 59121313
-    }, {
-      "filename": "/Res/test/counterspell2.txt",
-      "start": 59121313,
-      "end": 59121851
-    }, {
-      "filename": "/Res/test/counterspell3.txt",
-      "start": 59121851,
-      "end": 59122278
-    }, {
-      "filename": "/Res/test/counterspell4.txt",
-      "start": 59122278,
-      "end": 59122641
-    }, {
-      "filename": "/Res/test/cranial_plating.txt",
-      "start": 59122641,
-      "end": 59123242
-    }, {
-      "filename": "/Res/test/creature_bond.txt",
-      "start": 59123242,
-      "end": 59123779
-    }, {
-      "filename": "/Res/test/crimson_kobolds.txt",
-      "start": 59123779,
-      "end": 59124074
-    }, {
-      "filename": "/Res/test/crosis_s_catacombs_1.txt",
-      "start": 59124074,
-      "end": 59124518
-    }, {
-      "filename": "/Res/test/crosis_s_catacombs_2.txt",
-      "start": 59124518,
-      "end": 59124963
-    }, {
-      "filename": "/Res/test/crucible_of_worlds.txt",
-      "start": 59124963,
-      "end": 59125426
-    }, {
-      "filename": "/Res/test/crumble.txt",
-      "start": 59125426,
-      "end": 59125683
-    }, {
-      "filename": "/Res/test/crystal_rod_i172.txt",
-      "start": 59125683,
-      "end": 59126097
-    }, {
-      "filename": "/Res/test/curiosity1_i217.txt",
-      "start": 59126097,
-      "end": 59126552
-    }, {
-      "filename": "/Res/test/curiosity2_i217.txt",
-      "start": 59126552,
-      "end": 59128001
-    }, {
-      "filename": "/Res/test/cursed_land1_i188.txt",
-      "start": 59128001,
-      "end": 59128425
-    }, {
-      "filename": "/Res/test/cursed_land3_i188.txt",
-      "start": 59128425,
-      "end": 59128834
-    }, {
-      "filename": "/Res/test/cursed_land4_i188.txt",
-      "start": 59128834,
-      "end": 59129246
-    }, {
-      "filename": "/Res/test/dark_banishing.txt",
-      "start": 59129246,
-      "end": 59129580
-    }, {
-      "filename": "/Res/test/dauntless_escort.txt",
-      "start": 59129580,
-      "end": 59130816
-    }, {
-      "filename": "/Res/test/dauthi_embrace.txt",
-      "start": 59130816,
-      "end": 59131154
-    }, {
-      "filename": "/Res/test/dawn_of_the_dead.txt",
-      "start": 59131154,
-      "end": 59131854
-    }, {
-      "filename": "/Res/test/deadshot.txt",
-      "start": 59131854,
-      "end": 59132383
-    }, {
-      "filename": "/Res/test/death_grasp.txt",
-      "start": 59132383,
-      "end": 59132719
-    }, {
-      "filename": "/Res/test/death_ward.txt",
-      "start": 59132719,
-      "end": 59133084
-    }, {
-      "filename": "/Res/test/decree_of_justice.txt",
-      "start": 59133084,
-      "end": 59133367
-    }, {
-      "filename": "/Res/test/defense_of_the_heart.txt",
-      "start": 59133367,
-      "end": 59134076
-    }, {
-      "filename": "/Res/test/deja_vu.txt",
-      "start": 59134076,
-      "end": 59134434
-    }, {
-      "filename": "/Res/test/delusions_of_mediocrity.txt",
-      "start": 59134434,
-      "end": 59134854
-    }, {
-      "filename": "/Res/test/dematerialize_flashback.txt",
-      "start": 59134854,
-      "end": 59135270
-    }, {
-      "filename": "/Res/test/dingus_egg.txt",
-      "start": 59135270,
-      "end": 59135795
-    }, {
-      "filename": "/Res/test/dingus_staff_i153.txt",
-      "start": 59135795,
-      "end": 59136116
-    }, {
-      "filename": "/Res/test/divergent_growth.txt",
-      "start": 59136116,
-      "end": 59136437
-    }, {
-      "filename": "/Res/test/doomed_necromancer.txt",
-      "start": 59136437,
-      "end": 59136703
-    }, {
-      "filename": "/Res/test/double_strike2_i145.txt",
-      "start": 59136703,
-      "end": 59137010
-    }, {
-      "filename": "/Res/test/double_strike_i145.txt",
-      "start": 59137010,
-      "end": 59137479
-    }, {
-      "filename": "/Res/test/double_strike_vs_regen_i563.txt",
-      "start": 59137479,
-      "end": 59138155
-    }, {
-      "filename": "/Res/test/dragon_broodmother_i491.txt",
-      "start": 59138155,
-      "end": 59138523
-    }, {
-      "filename": "/Res/test/dragon_fodder.txt",
-      "start": 59138523,
-      "end": 59138817
-    }, {
-      "filename": "/Res/test/dragon_fodder2.txt",
-      "start": 59138817,
-      "end": 59139308
-    }, {
-      "filename": "/Res/test/dragon_whelp_i154.txt",
-      "start": 59139308,
-      "end": 59140091
-    }, {
-      "filename": "/Res/test/drain_life.txt",
-      "start": 59140091,
-      "end": 59140373
-    }, {
-      "filename": "/Res/test/dream_fracture_i142.txt",
-      "start": 59140373,
-      "end": 59141112
-    }, {
-      "filename": "/Res/test/dregscape_zombie_unearth.txt",
-      "start": 59141112,
-      "end": 59141576
-    }, {
-      "filename": "/Res/test/drift_of_the_dead.txt",
-      "start": 59141576,
-      "end": 59142043
-    }, {
-      "filename": "/Res/test/dromad_purebred.txt",
-      "start": 59142043,
-      "end": 59142353
-    }, {
-      "filename": "/Res/test/dross_golem.txt",
-      "start": 59142353,
-      "end": 59142715
-    }, {
-      "filename": "/Res/test/dross_harvester.txt",
-      "start": 59142715,
-      "end": 59143162
-    }, {
-      "filename": "/Res/test/duskwalker.txt",
-      "start": 59143162,
-      "end": 59143651
-    }, {
-      "filename": "/Res/test/dust_corona.txt",
-      "start": 59143651,
-      "end": 59144070
-    }, {
-      "filename": "/Res/test/dwarven_warriors.txt",
-      "start": 59144070,
-      "end": 59144490
-    }, {
-      "filename": "/Res/test/ebony_horse.txt",
-      "start": 59144490,
-      "end": 59145005
-    }, {
-      "filename": "/Res/test/ekundu_cyclops1_i218.txt",
-      "start": 59145005,
-      "end": 59145385
-    }, {
-      "filename": "/Res/test/ekundu_cyclops2_i218.txt",
-      "start": 59145385,
-      "end": 59145756
-    }, {
-      "filename": "/Res/test/elvish_piper.txt",
-      "start": 59145756,
-      "end": 59146050
-    }, {
-      "filename": "/Res/test/elvish_promenade.txt",
-      "start": 59146050,
-      "end": 59146446
-    }, {
-      "filename": "/Res/test/emblem_of_the_warmind.txt",
-      "start": 59146446,
-      "end": 59146865
-    }, {
-      "filename": "/Res/test/enchanted evening.txt",
-      "start": 59146865,
-      "end": 59147243
-    }, {
-      "filename": "/Res/test/enchantress_s_presence.txt",
-      "start": 59147243,
-      "end": 59147609
-    }, {
-      "filename": "/Res/test/endrek_sahr.txt",
-      "start": 59147609,
-      "end": 59148130
-    }, {
-      "filename": "/Res/test/enervate.txt",
-      "start": 59148130,
-      "end": 59148776
-    }, {
-      "filename": "/Res/test/erg_raiders_i157.txt",
-      "start": 59148776,
-      "end": 59149580
-    }, {
-      "filename": "/Res/test/evil_presence.txt",
-      "start": 59149580,
-      "end": 59149925
-    }, {
-      "filename": "/Res/test/evil_presence2.txt",
-      "start": 59149925,
-      "end": 59150339
-    }, {
-      "filename": "/Res/test/evil_presence3.txt",
-      "start": 59150339,
-      "end": 59150593
-    }, {
-      "filename": "/Res/test/evil_presence_i647.txt",
-      "start": 59150593,
-      "end": 59150974
-    }, {
-      "filename": "/Res/test/evil_presence_i647_2.txt",
-      "start": 59150974,
-      "end": 59151616
-    }, {
-      "filename": "/Res/test/exaltedsourcekilled.txt",
-      "start": 59151616,
-      "end": 59152187
-    }, {
-      "filename": "/Res/test/executioners_swing.txt",
-      "start": 59152187,
-      "end": 59152756
-    }, {
-      "filename": "/Res/test/executioners_swing2.txt",
-      "start": 59152756,
-      "end": 59153288
-    }, {
-      "filename": "/Res/test/executioners_swing3.txt",
-      "start": 59153288,
-      "end": 59153736
-    }, {
-      "filename": "/Res/test/explore.txt",
-      "start": 59153736,
-      "end": 59154025
-    }, {
-      "filename": "/Res/test/exquisite_blood_i953.txt",
-      "start": 59154025,
-      "end": 59154562
-    }, {
-      "filename": "/Res/test/fading.txt",
-      "start": 59154562,
-      "end": 59154901
-    }, {
-      "filename": "/Res/test/fangren_pathcutter.txt",
-      "start": 59154901,
-      "end": 59155403
-    }, {
-      "filename": "/Res/test/farhaven_elf.txt",
-      "start": 59155403,
-      "end": 59155719
-    }, {
-      "filename": "/Res/test/farmstead.txt",
-      "start": 59155719,
-      "end": 59156510
-    }, {
-      "filename": "/Res/test/fastbond.txt",
-      "start": 59156510,
-      "end": 59156710
-    }, {
-      "filename": "/Res/test/fastbond2.txt",
-      "start": 59156710,
-      "end": 59157001
-    }, {
-      "filename": "/Res/test/fatal_frenzy.txt",
-      "start": 59157001,
-      "end": 59157434
-    }, {
-      "filename": "/Res/test/fault_line.txt",
-      "start": 59157434,
-      "end": 59157756
-    }, {
-      "filename": "/Res/test/feral_hydra.txt",
-      "start": 59157756,
-      "end": 59157993
-    }, {
-      "filename": "/Res/test/fieldmist_borderpost.txt",
-      "start": 59157993,
-      "end": 59158306
-    }, {
-      "filename": "/Res/test/fire_tempest.txt",
-      "start": 59158306,
-      "end": 59158515
-    }, {
-      "filename": "/Res/test/fireball_i583.txt",
-      "start": 59158515,
-      "end": 59159224
-    }, {
-      "filename": "/Res/test/firebreathing.txt",
-      "start": 59159224,
-      "end": 59159573
-    }, {
-      "filename": "/Res/test/fists_of_ironwood.txt",
-      "start": 59159573,
-      "end": 59160010
-    }, {
-      "filename": "/Res/test/fizzleto_exile.txt",
-      "start": 59160010,
-      "end": 59160368
-    }, {
-      "filename": "/Res/test/fizzleto_hand.txt",
-      "start": 59160368,
-      "end": 59160737
-    }, {
-      "filename": "/Res/test/fizzleto_librarytop.txt",
-      "start": 59160737,
-      "end": 59161103
-    }, {
-      "filename": "/Res/test/flagstones.txt",
-      "start": 59161103,
-      "end": 59161458
-    }, {
-      "filename": "/Res/test/flame_fusillade_i265.txt",
-      "start": 59161458,
-      "end": 59161780
-    }, {
-      "filename": "/Res/test/flare.txt",
-      "start": 59161780,
-      "end": 59162169
-    }, {
-      "filename": "/Res/test/fledgling_imp.txt",
-      "start": 59162169,
-      "end": 59162544
-    }, {
-      "filename": "/Res/test/fledgling_imp2.txt",
-      "start": 59162544,
-      "end": 59163072
-    }, {
-      "filename": "/Res/test/fleshformer.txt",
-      "start": 59163072,
-      "end": 59163483
-    }, {
-      "filename": "/Res/test/flowstone_hellion.txt",
-      "start": 59163483,
-      "end": 59163935
-    }, {
-      "filename": "/Res/test/flowstone_slide.txt",
-      "start": 59163935,
-      "end": 59164328
-    }, {
-      "filename": "/Res/test/fog.txt",
-      "start": 59164328,
-      "end": 59164769
-    }, {
-      "filename": "/Res/test/fog_bank.txt",
-      "start": 59164769,
-      "end": 59165079
-    }, {
-      "filename": "/Res/test/fog_effect_i286.txt",
-      "start": 59165079,
-      "end": 59165537
-    }, {
-      "filename": "/Res/test/foratog.txt",
-      "start": 59165537,
-      "end": 59165895
-    }, {
-      "filename": "/Res/test/force_of_nature.txt",
-      "start": 59165895,
-      "end": 59166184
-    }, {
-      "filename": "/Res/test/force_of_nature2.txt",
-      "start": 59166184,
-      "end": 59166466
-    }, {
-      "filename": "/Res/test/force_of_nature3.txt",
-      "start": 59166466,
-      "end": 59166731
-    }, {
-      "filename": "/Res/test/force_of_will.txt",
-      "start": 59166731,
-      "end": 59167135
-    }, {
-      "filename": "/Res/test/formidable.txt",
-      "start": 59167135,
-      "end": 59167846
-    }, {
-      "filename": "/Res/test/fountain_of_youth.txt",
-      "start": 59167846,
-      "end": 59168098
-    }, {
-      "filename": "/Res/test/fungus_sliver.txt",
-      "start": 59168098,
-      "end": 59168503
-    }, {
-      "filename": "/Res/test/fury_charm.txt",
-      "start": 59168503,
-      "end": 59168871
-    }, {
-      "filename": "/Res/test/gamble.txt",
-      "start": 59168871,
-      "end": 59169544
-    }, {
-      "filename": "/Res/test/gelatinous_genesis.txt",
-      "start": 59169544,
-      "end": 59169955
-    }, {
-      "filename": "/Res/test/gempalm_avenger.txt",
-      "start": 59169955,
-      "end": 59170548
-    }, {
-      "filename": "/Res/test/generic/attacks_each_turn.txt",
-      "start": 59170548,
-      "end": 59170841
-    }, {
-      "filename": "/Res/test/generic/becomes_transform_i559.txt",
-      "start": 59170841,
-      "end": 59171481
-    }, {
-      "filename": "/Res/test/generic/becomes_transform_i559_2.txt",
-      "start": 59171481,
-      "end": 59172329
-    }, {
-      "filename": "/Res/test/generic/bushido_1.txt",
-      "start": 59172329,
-      "end": 59172796
-    }, {
-      "filename": "/Res/test/generic/bushido_2.txt",
-      "start": 59172796,
-      "end": 59173254
-    }, {
-      "filename": "/Res/test/generic/changeling_i501.txt",
-      "start": 59173254,
-      "end": 59173665
-    }, {
-      "filename": "/Res/test/generic/cycling.txt",
-      "start": 59173665,
-      "end": 59173896
-    }, {
-      "filename": "/Res/test/generic/cycling2.txt",
-      "start": 59173896,
-      "end": 59174407
-    }, {
-      "filename": "/Res/test/generic/deathtouch.txt",
-      "start": 59174407,
-      "end": 59174726
-    }, {
-      "filename": "/Res/test/generic/devotion.txt",
-      "start": 59174726,
-      "end": 59175532
-    }, {
-      "filename": "/Res/test/generic/doesnotuntap.txt",
-      "start": 59175532,
-      "end": 59176074
-    }, {
-      "filename": "/Res/test/generic/doesnotuntap2.txt",
-      "start": 59176074,
-      "end": 59176541
-    }, {
-      "filename": "/Res/test/generic/double_strike.txt",
-      "start": 59176541,
-      "end": 59176740
-    }, {
-      "filename": "/Res/test/generic/equip_landfall_buff.txt",
-      "start": 59176740,
-      "end": 59177286
-    }, {
-      "filename": "/Res/test/generic/equip_reach.txt",
-      "start": 59177286,
-      "end": 59177755
-    }, {
-      "filename": "/Res/test/generic/equip_shroud.txt",
-      "start": 59177755,
-      "end": 59178295
-    }, {
-      "filename": "/Res/test/generic/equip_shroud2.txt",
-      "start": 59178295,
-      "end": 59178911
-    }, {
-      "filename": "/Res/test/generic/equip_wither.txt",
-      "start": 59178911,
-      "end": 59179790
-    }, {
-      "filename": "/Res/test/generic/equipment_i252.txt",
-      "start": 59179790,
-      "end": 59180352
-    }, {
-      "filename": "/Res/test/generic/evolve.txt",
-      "start": 59180352,
-      "end": 59180825
-    }, {
-      "filename": "/Res/test/generic/exalted.txt",
-      "start": 59180825,
-      "end": 59181242
-    }, {
-      "filename": "/Res/test/generic/exalted_i143.txt",
-      "start": 59181242,
-      "end": 59181929
-    }, {
-      "filename": "/Res/test/generic/exalted_i310.txt",
-      "start": 59181929,
-      "end": 59182296
-    }, {
-      "filename": "/Res/test/generic/extra_turn.txt",
-      "start": 59182296,
-      "end": 59182865
-    }, {
-      "filename": "/Res/test/generic/fear.txt",
-      "start": 59182865,
-      "end": 59183214
-    }, {
-      "filename": "/Res/test/generic/fear_i147.txt",
-      "start": 59183214,
-      "end": 59183969
-    }, {
-      "filename": "/Res/test/generic/first_and_double_strike1_i187.txt",
-      "start": 59183969,
-      "end": 59184497
-    }, {
-      "filename": "/Res/test/generic/first_and_double_strike2_i187.txt",
-      "start": 59184497,
-      "end": 59184993
-    }, {
-      "filename": "/Res/test/generic/first_strike.txt",
-      "start": 59184993,
-      "end": 59185241
-    }, {
-      "filename": "/Res/test/generic/first_strike2.txt",
-      "start": 59185241,
-      "end": 59185645
-    }, {
-      "filename": "/Res/test/generic/first_strike3.txt",
-      "start": 59185645,
-      "end": 59185949
-    }, {
-      "filename": "/Res/test/generic/flanking.txt",
-      "start": 59185949,
-      "end": 59186413
-    }, {
-      "filename": "/Res/test/generic/fresh.txt",
-      "start": 59186413,
-      "end": 59187019
-    }, {
-      "filename": "/Res/test/generic/hybrid_mana.txt",
-      "start": 59187019,
-      "end": 59187224
-    }, {
-      "filename": "/Res/test/generic/hybrid_mana_2.txt",
-      "start": 59187224,
-      "end": 59187630
-    }, {
-      "filename": "/Res/test/generic/hybrid_mana_3.txt",
-      "start": 59187630,
-      "end": 59188045
-    }, {
-      "filename": "/Res/test/generic/indestructible.txt",
-      "start": 59188045,
-      "end": 59188372
-    }, {
-      "filename": "/Res/test/generic/indestructible_2_i570.txt",
-      "start": 59188372,
-      "end": 59188778
-    }, {
-      "filename": "/Res/test/generic/kicker.txt",
-      "start": 59188778,
-      "end": 59189426
-    }, {
-      "filename": "/Res/test/generic/kicker2.txt",
-      "start": 59189426,
-      "end": 59190080
-    }, {
-      "filename": "/Res/test/generic/lands_max_per_turn.txt",
-      "start": 59190080,
-      "end": 59190292
-    }, {
-      "filename": "/Res/test/generic/landwalk.txt",
-      "start": 59190292,
-      "end": 59190668
-    }, {
-      "filename": "/Res/test/generic/legendary.txt",
-      "start": 59190668,
-      "end": 59191e3
-    }, {
-      "filename": "/Res/test/generic/level_up.txt",
-      "start": 59191e3,
-      "end": 59191502
-    }, {
-      "filename": "/Res/test/generic/level_up2.txt",
-      "start": 59191502,
-      "end": 59191969
-    }, {
-      "filename": "/Res/test/generic/lifelink.txt",
-      "start": 59191969,
-      "end": 59192184
-    }, {
-      "filename": "/Res/test/generic/lord_counter.txt",
-      "start": 59192184,
-      "end": 59192541
-    }, {
-      "filename": "/Res/test/generic/lord_counter_any.txt",
-      "start": 59192541,
-      "end": 59192869
-    }, {
-      "filename": "/Res/test/generic/m10_blockers.txt",
-      "start": 59192869,
-      "end": 59193302
-    }, {
-      "filename": "/Res/test/generic/m10_blockers2.txt",
-      "start": 59193302,
-      "end": 59193806
-    }, {
-      "filename": "/Res/test/generic/must1.txt",
-      "start": 59193806,
-      "end": 59194068
-    }, {
-      "filename": "/Res/test/generic/must2.txt",
-      "start": 59194068,
-      "end": 59194307
-    }, {
-      "filename": "/Res/test/generic/nofizzle.txt",
-      "start": 59194307,
-      "end": 59194802
-    }, {
-      "filename": "/Res/test/generic/oneblocker.txt",
-      "start": 59194802,
-      "end": 59195144
-    }, {
-      "filename": "/Res/test/generic/persist.txt",
-      "start": 59195144,
-      "end": 59195549
-    }, {
-      "filename": "/Res/test/generic/persist2.txt",
-      "start": 59195549,
-      "end": 59196398
-    }, {
-      "filename": "/Res/test/generic/persist3.txt",
-      "start": 59196398,
-      "end": 59196956
-    }, {
-      "filename": "/Res/test/generic/phases.txt",
-      "start": 59196956,
-      "end": 59197143
-    }, {
-      "filename": "/Res/test/generic/preventalldamage.txt",
-      "start": 59197143,
-      "end": 59197743
-    }, {
-      "filename": "/Res/test/generic/rampage.txt",
-      "start": 59197743,
-      "end": 59198010
-    }, {
-      "filename": "/Res/test/generic/rampage2.txt",
-      "start": 59198010,
-      "end": 59198649
-    }, {
-      "filename": "/Res/test/generic/rampage3.txt",
-      "start": 59198649,
-      "end": 59199179
-    }, {
-      "filename": "/Res/test/generic/rampage_vs_first_strike.txt",
-      "start": 59199179,
-      "end": 59199628
-    }, {
-      "filename": "/Res/test/generic/regenerate.txt",
-      "start": 59199628,
-      "end": 59199945
-    }, {
-      "filename": "/Res/test/generic/regenerate_wither_i146.txt",
-      "start": 59199945,
-      "end": 59200762
-    }, {
-      "filename": "/Res/test/generic/sacrifice.txt",
-      "start": 59200762,
-      "end": 59201241
-    }, {
-      "filename": "/Res/test/generic/skip_turn.txt",
-      "start": 59201241,
-      "end": 59202033
-    }, {
-      "filename": "/Res/test/generic/summoning_sickness.txt",
-      "start": 59202033,
-      "end": 59202319
-    }, {
-      "filename": "/Res/test/generic/sunburst.txt",
-      "start": 59202319,
-      "end": 59202798
-    }, {
-      "filename": "/Res/test/generic/tap_other_card_as_cost.txt",
-      "start": 59202798,
-      "end": 59203279
-    }, {
-      "filename": "/Res/test/generic/targetController_damage.txt",
-      "start": 59203279,
-      "end": 59203689
-    }, {
-      "filename": "/Res/test/generic/targetController_life.txt",
-      "start": 59203689,
-      "end": 59204129
-    }, {
-      "filename": "/Res/test/generic/targetController_life2.txt",
-      "start": 59204129,
-      "end": 59204587
-    }, {
-      "filename": "/Res/test/generic/thisforeach.txt",
-      "start": 59204587,
-      "end": 59204999
-    }, {
-      "filename": "/Res/test/generic/tokens.txt",
-      "start": 59204999,
-      "end": 59205396
-    }, {
-      "filename": "/Res/test/generic/tokens2.txt",
-      "start": 59205396,
-      "end": 59205801
-    }, {
-      "filename": "/Res/test/generic/trample.txt",
-      "start": 59205801,
-      "end": 59206198
-    }, {
-      "filename": "/Res/test/generic/trample_vs_indestructible.txt",
-      "start": 59206198,
-      "end": 59206734
-    }, {
-      "filename": "/Res/test/generic/trample_vs_multiblock.txt",
-      "start": 59206734,
-      "end": 59207167
-    }, {
-      "filename": "/Res/test/generic/trigger_attacking.txt",
-      "start": 59207167,
-      "end": 59207543
-    }, {
-      "filename": "/Res/test/generic/trigger_blocked.txt",
-      "start": 59207543,
-      "end": 59207950
-    }, {
-      "filename": "/Res/test/generic/trigger_blocking.txt",
-      "start": 59207950,
-      "end": 59208354
-    }, {
-      "filename": "/Res/test/generic/trigger_combatdamaged_1.txt",
-      "start": 59208354,
-      "end": 59208865
-    }, {
-      "filename": "/Res/test/generic/trigger_combatdamaged_2.txt",
-      "start": 59208865,
-      "end": 59209380
-    }, {
-      "filename": "/Res/test/generic/trigger_drawn.txt",
-      "start": 59209380,
-      "end": 59209816
-    }, {
-      "filename": "/Res/test/generic/trigger_noncombatdamaged.txt",
-      "start": 59209816,
-      "end": 59210213
-    }, {
-      "filename": "/Res/test/generic/trigger_untapped.txt",
-      "start": 59210213,
-      "end": 59210769
-    }, {
-      "filename": "/Res/test/generic/triggers_at_movedto_i179.txt",
-      "start": 59210769,
-      "end": 59211709
-    }, {
-      "filename": "/Res/test/generic/wither.txt",
-      "start": 59211709,
-      "end": 59212186
-    }, {
-      "filename": "/Res/test/ghost_warden.txt",
-      "start": 59212186,
-      "end": 59212478
-    }, {
-      "filename": "/Res/test/giant_growth.txt",
-      "start": 59212478,
-      "end": 59212790
-    }, {
-      "filename": "/Res/test/giant_growth2.txt",
-      "start": 59212790,
-      "end": 59213108
-    }, {
-      "filename": "/Res/test/glen_elendra_archmage_i222.txt",
-      "start": 59213108,
-      "end": 59213624
-    }, {
-      "filename": "/Res/test/glimpse_the_unthinkable.txt",
-      "start": 59213624,
-      "end": 59214108
-    }, {
-      "filename": "/Res/test/gnarled_effigy.txt",
-      "start": 59214108,
-      "end": 59214561
-    }, {
-      "filename": "/Res/test/gnat_alley_creeper1.txt",
-      "start": 59214561,
-      "end": 59214927
-    }, {
-      "filename": "/Res/test/gnat_alley_creeper2.txt",
-      "start": 59214927,
-      "end": 59215338
-    }, {
-      "filename": "/Res/test/goblin_balloon_brigade.txt",
-      "start": 59215338,
-      "end": 59215620
-    }, {
-      "filename": "/Res/test/goblin_balloon_brigade2.txt",
-      "start": 59215620,
-      "end": 59216044
-    }, {
-      "filename": "/Res/test/goblin_gardener.txt",
-      "start": 59216044,
-      "end": 59216326
-    }, {
-      "filename": "/Res/test/goblin_king.txt",
-      "start": 59216326,
-      "end": 59216635
-    }, {
-      "filename": "/Res/test/goblin_lackey1.txt",
-      "start": 59216635,
-      "end": 59217025
-    }, {
-      "filename": "/Res/test/goblin_lackey2.txt",
-      "start": 59217025,
-      "end": 59217401
-    }, {
-      "filename": "/Res/test/goblin_lackey3.txt",
-      "start": 59217401,
-      "end": 59217771
-    }, {
-      "filename": "/Res/test/goblin_lackey4.txt",
-      "start": 59217771,
-      "end": 59218188
-    }, {
-      "filename": "/Res/test/goblin_offensive.txt",
-      "start": 59218188,
-      "end": 59218424
-    }, {
-      "filename": "/Res/test/goblin_razerunners.txt",
-      "start": 59218424,
-      "end": 59218744
-    }, {
-      "filename": "/Res/test/golgari_germination_i153.txt",
-      "start": 59218744,
-      "end": 59219103
-    }, {
-      "filename": "/Res/test/gravedigger.txt",
-      "start": 59219103,
-      "end": 59219426
-    }, {
-      "filename": "/Res/test/gravity_well.txt",
-      "start": 59219426,
-      "end": 59219844
-    }, {
-      "filename": "/Res/test/gravity_well2.txt",
-      "start": 59219844,
-      "end": 59220274
-    }, {
-      "filename": "/Res/test/great_defender.txt",
-      "start": 59220274,
-      "end": 59220699
-    }, {
-      "filename": "/Res/test/griselbrand.txt",
-      "start": 59220699,
-      "end": 59221392
-    }, {
-      "filename": "/Res/test/guild_keyword.txt",
-      "start": 59221392,
-      "end": 59222379
-    }, {
-      "filename": "/Res/test/hannas_custody.txt",
-      "start": 59222379,
-      "end": 59222843
-    }, {
-      "filename": "/Res/test/harpoon_sniper.txt",
-      "start": 59222843,
-      "end": 59223274
-    }, {
-      "filename": "/Res/test/haunting_echoes.txt",
-      "start": 59223274,
-      "end": 59223986
-    }, {
-      "filename": "/Res/test/hellfire.txt",
-      "start": 59223986,
-      "end": 59224302
-    }, {
-      "filename": "/Res/test/helm_of_kaldra1.txt",
-      "start": 59224302,
-      "end": 59224821
-    }, {
-      "filename": "/Res/test/high_tide.txt",
-      "start": 59224821,
-      "end": 59225272
-    }, {
-      "filename": "/Res/test/hollowhenge scavenger2_MORBID.txt",
-      "start": 59225272,
-      "end": 59225725
-    }, {
-      "filename": "/Res/test/hollowhenge scavenger_MORBID.txt",
-      "start": 59225725,
-      "end": 59226260
-    }, {
-      "filename": "/Res/test/holy_day_i226.txt",
-      "start": 59226260,
-      "end": 59226717
-    }, {
-      "filename": "/Res/test/hopping_automaton_i232.txt",
-      "start": 59226717,
-      "end": 59227205
-    }, {
-      "filename": "/Res/test/horned_helm.txt",
-      "start": 59227205,
-      "end": 59227615
-    }, {
-      "filename": "/Res/test/howl_from_beyond.txt",
-      "start": 59227615,
-      "end": 59227995
-    }, {
-      "filename": "/Res/test/howl_of_the_night_pack.txt",
-      "start": 59227995,
-      "end": 59228245
-    }, {
-      "filename": "/Res/test/howling_mine_i614.txt",
-      "start": 59228245,
-      "end": 59228527
-    }, {
-      "filename": "/Res/test/hunted_dragon.txt",
-      "start": 59228527,
-      "end": 59228926
-    }, {
-      "filename": "/Res/test/hunting_grounds.txt",
-      "start": 59228926,
-      "end": 59229682
-    }, {
-      "filename": "/Res/test/hunting_pack.txt",
-      "start": 59229682,
-      "end": 59230049
-    }, {
-      "filename": "/Res/test/hurricane.txt",
-      "start": 59230049,
-      "end": 59230369
-    }, {
-      "filename": "/Res/test/hyalopterous_lemure.txt",
-      "start": 59230369,
-      "end": 59230785
-    }, {
-      "filename": "/Res/test/hymn_of_rebirth.txt",
-      "start": 59230785,
-      "end": 59231063
-    }, {
-      "filename": "/Res/test/hypnotic_specter.txt",
-      "start": 59231063,
-      "end": 59231420
-    }, {
-      "filename": "/Res/test/icatian_priest.txt",
-      "start": 59231420,
-      "end": 59231920
-    }, {
-      "filename": "/Res/test/imaginary_pet.txt",
-      "start": 59231920,
-      "end": 59232125
-    }, {
-      "filename": "/Res/test/immaculate_magistrate.txt",
-      "start": 59232125,
-      "end": 59232551
-    }, {
-      "filename": "/Res/test/impending_disaster.txt",
-      "start": 59232551,
-      "end": 59233086
-    }, {
-      "filename": "/Res/test/incinerate.txt",
-      "start": 59233086,
-      "end": 59233471
-    }, {
-      "filename": "/Res/test/instill_energy_i166.txt",
-      "start": 59233471,
-      "end": 59234211
-    }, {
-      "filename": "/Res/test/invigorate#2.txt",
-      "start": 59234211,
-      "end": 59234798
-    }, {
-      "filename": "/Res/test/invigorate.txt",
-      "start": 59234798,
-      "end": 59235458
-    }, {
-      "filename": "/Res/test/iron_will_i270.txt",
-      "start": 59235458,
-      "end": 59236038
-    }, {
-      "filename": "/Res/test/ironclaw_orcs.txt",
-      "start": 59236038,
-      "end": 59236544
-    }, {
-      "filename": "/Res/test/ivy_elemental.txt",
-      "start": 59236544,
-      "end": 59236976
-    }, {
-      "filename": "/Res/test/jodahs_avenger.txt",
-      "start": 59236976,
-      "end": 59237750
-    }, {
-      "filename": "/Res/test/juggernaut.txt",
-      "start": 59237750,
-      "end": 59238080
-    }, {
-      "filename": "/Res/test/jump.txt",
-      "start": 59238080,
-      "end": 59238399
-    }, {
-      "filename": "/Res/test/juniper_order_ranger.txt",
-      "start": 59238399,
-      "end": 59238694
-    }, {
-      "filename": "/Res/test/kaldra.txt",
-      "start": 59238694,
-      "end": 59239149
-    }, {
-      "filename": "/Res/test/karns_touch_i233.txt",
-      "start": 59239149,
-      "end": 59239662
-    }, {
-      "filename": "/Res/test/keldon_warlord.txt",
-      "start": 59239662,
-      "end": 59240340
-    }, {
-      "filename": "/Res/test/keldon_warlord2.txt",
-      "start": 59240340,
-      "end": 59240614
-    }, {
-      "filename": "/Res/test/khalni_hydra.txt",
-      "start": 59240614,
-      "end": 59241071
-    }, {
-      "filename": "/Res/test/kird_ape.txt",
-      "start": 59241071,
-      "end": 59241684
-    }, {
-      "filename": "/Res/test/kjeldoran_frostbeast1.txt",
-      "start": 59241684,
-      "end": 59242087
-    }, {
-      "filename": "/Res/test/kjeldoran_frostbeast2_i167.txt",
-      "start": 59242087,
-      "end": 59242781
-    }, {
-      "filename": "/Res/test/knight_captain_of_eos_i294.txt",
-      "start": 59242781,
-      "end": 59243261
-    }, {
-      "filename": "/Res/test/knight_captain_of_eos_i294_2.txt",
-      "start": 59243261,
-      "end": 59243783
-    }, {
-      "filename": "/Res/test/knight_of_new_alara.txt",
-      "start": 59243783,
-      "end": 59244320
-    }, {
-      "filename": "/Res/test/kormus_bell_i301.txt",
-      "start": 59244320,
-      "end": 59244826
-    }, {
-      "filename": "/Res/test/kraken_eye.txt",
-      "start": 59244826,
-      "end": 59245083
-    }, {
-      "filename": "/Res/test/kraken_eye2.txt",
-      "start": 59245083,
-      "end": 59245501
-    }, {
-      "filename": "/Res/test/kraken_eye3.txt",
-      "start": 59245501,
-      "end": 59245793
-    }, {
-      "filename": "/Res/test/kraken_eye4.txt",
-      "start": 59245793,
-      "end": 59246265
-    }, {
-      "filename": "/Res/test/krosan_beast.txt",
-      "start": 59246265,
-      "end": 59246649
-    }, {
-      "filename": "/Res/test/krosan_beast2.txt",
-      "start": 59246649,
-      "end": 59246949
-    }, {
-      "filename": "/Res/test/kudzu.txt",
-      "start": 59246949,
-      "end": 59247292
-    }, {
-      "filename": "/Res/test/kudzu2.txt",
-      "start": 59247292,
-      "end": 59247656
-    }, {
-      "filename": "/Res/test/kudzu_i168.txt",
-      "start": 59247656,
-      "end": 59248215
-    }, {
-      "filename": "/Res/test/leveler.txt",
-      "start": 59248215,
-      "end": 59248464
-    }, {
-      "filename": "/Res/test/leyline_of_the_void.txt",
-      "start": 59248464,
-      "end": 59249056
-    }, {
-      "filename": "/Res/test/lhurgoyf.txt",
-      "start": 59249056,
-      "end": 59249535
-    }, {
-      "filename": "/Res/test/liability.txt",
-      "start": 59249535,
-      "end": 59249854
-    }, {
-      "filename": "/Res/test/library_of_alexandria1.txt",
-      "start": 59249854,
-      "end": 59250376
-    }, {
-      "filename": "/Res/test/library_of_alexandria2.txt",
-      "start": 59250376,
-      "end": 59251172
-    }, {
-      "filename": "/Res/test/library_of_alexandria3.txt",
-      "start": 59251172,
-      "end": 59252e3
-    }, {
-      "filename": "/Res/test/lifeforce.txt",
-      "start": 59252e3,
-      "end": 59252304
-    }, {
-      "filename": "/Res/test/lifeline.txt",
-      "start": 59252304,
-      "end": 59252825
-    }, {
-      "filename": "/Res/test/lifetap.txt",
-      "start": 59252825,
-      "end": 59253037
-    }, {
-      "filename": "/Res/test/lifetap2.txt",
-      "start": 59253037,
-      "end": 59253426
-    }, {
-      "filename": "/Res/test/lightmine_field.txt",
-      "start": 59253426,
-      "end": 59253740
-    }, {
-      "filename": "/Res/test/lightmine_field2.txt",
-      "start": 59253740,
-      "end": 59254059
-    }, {
-      "filename": "/Res/test/living_artifact_i169.txt",
-      "start": 59254059,
-      "end": 59254459
-    }, {
-      "filename": "/Res/test/living_lands.txt",
-      "start": 59254459,
-      "end": 59254674
-    }, {
-      "filename": "/Res/test/livingweapon.txt",
-      "start": 59254674,
-      "end": 59255065
-    }, {
-      "filename": "/Res/test/lord_of_the_pit.txt",
-      "start": 59255065,
-      "end": 59255290
-    }, {
-      "filename": "/Res/test/lord_of_the_pit2.txt",
-      "start": 59255290,
-      "end": 59255573
-    }, {
-      "filename": "/Res/test/magma_spray.txt",
-      "start": 59255573,
-      "end": 59255944
-    }, {
-      "filename": "/Res/test/manabarbs_dual_lands_i562.txt",
-      "start": 59255944,
-      "end": 59256247
-    }, {
-      "filename": "/Res/test/manual/README.txt",
-      "start": 59256247,
-      "end": 59256453
-    }, {
-      "filename": "/Res/test/manual/ai_clone_i209.txt",
-      "start": 59256453,
-      "end": 59256617
-    }, {
-      "filename": "/Res/test/manual/ai_fear.txt",
-      "start": 59256617,
-      "end": 59256831
-    }, {
-      "filename": "/Res/test/manual/attackers.txt",
-      "start": 59256831,
-      "end": 59256973
-    }, {
-      "filename": "/Res/test/manual/control.txt",
-      "start": 59256973,
-      "end": 59257168
-    }, {
-      "filename": "/Res/test/manual/control_change_untap_i192.txt",
-      "start": 59257168,
-      "end": 59258056
-    }, {
-      "filename": "/Res/test/manual/deathtouch_assign.txt",
-      "start": 59258056,
-      "end": 59258395
-    }, {
-      "filename": "/Res/test/manual/fetchland_shuffle_i170.txt",
-      "start": 59258395,
-      "end": 59258608
-    }, {
-      "filename": "/Res/test/manual/first_strike.txt",
-      "start": 59258608,
-      "end": 59258748
-    }, {
-      "filename": "/Res/test/manual/first_strike2.txt",
-      "start": 59258748,
-      "end": 59259061
-    }, {
-      "filename": "/Res/test/manual/howl_from_beyond_ai.txt",
-      "start": 59259061,
-      "end": 59259442
-    }, {
-      "filename": "/Res/test/manual/kicker_crash_i149.txt",
-      "start": 59259442,
-      "end": 59259731
-    }, {
-      "filename": "/Res/test/manual/knight_reliquary.txt",
-      "start": 59259731,
-      "end": 59260008
-    }, {
-      "filename": "/Res/test/manual/legendary_ai.txt",
-      "start": 59260008,
-      "end": 59260282
-    }, {
-      "filename": "/Res/test/manual/library.txt",
-      "start": 59260282,
-      "end": 59260674
-    }, {
-      "filename": "/Res/test/manual/limitor_i140.txt",
-      "start": 59260674,
-      "end": 59261085
-    }, {
-      "filename": "/Res/test/manual/m10_blockers.txt",
-      "start": 59261085,
-      "end": 59261421
-    }, {
-      "filename": "/Res/test/manual/order_blockers.txt",
-      "start": 59261421,
-      "end": 59261862
-    }, {
-      "filename": "/Res/test/manual/p2_attacks.txt",
-      "start": 59261862,
-      "end": 59262216
-    }, {
-      "filename": "/Res/test/manual/serpent_assassin_ai.txt",
-      "start": 59262216,
-      "end": 59262582
-    }, {
-      "filename": "/Res/test/manual/slide_i251.txt",
-      "start": 59262582,
-      "end": 59262961
-    }, {
-      "filename": "/Res/test/manual/tokens.txt",
-      "start": 59262961,
-      "end": 59263291
-    }, {
-      "filename": "/Res/test/manual/torture_ai.txt",
-      "start": 59263291,
-      "end": 59263618
-    }, {
-      "filename": "/Res/test/master_decoy.txt",
-      "start": 59263618,
-      "end": 59264352
-    }, {
-      "filename": "/Res/test/master_of_etherium.txt",
-      "start": 59264352,
-      "end": 59264675
-    }, {
-      "filename": "/Res/test/masticore.txt",
-      "start": 59264675,
-      "end": 59264913
-    }, {
-      "filename": "/Res/test/masticore2.txt",
-      "start": 59264913,
-      "end": 59265134
-    }, {
-      "filename": "/Res/test/maze_of_ith.txt",
-      "start": 59265134,
-      "end": 59265759
-    }, {
-      "filename": "/Res/test/meekstone.txt",
-      "start": 59265759,
-      "end": 59266320
-    }, {
-      "filename": "/Res/test/meliras_keepers.txt",
-      "start": 59266320,
-      "end": 59266851
-    }, {
-      "filename": "/Res/test/memnarch.txt",
-      "start": 59266851,
-      "end": 59267274
-    }, {
-      "filename": "/Res/test/memory_erosion.txt",
-      "start": 59267274,
-      "end": 59267527
-    }, {
-      "filename": "/Res/test/mephidross_vampire.txt",
-      "start": 59267527,
-      "end": 59268014
-    }, {
-      "filename": "/Res/test/merfolk_looter.txt",
-      "start": 59268014,
-      "end": 59268365
-    }, {
-      "filename": "/Res/test/merrow_reejerey.txt",
-      "start": 59268365,
-      "end": 59268849
-    }, {
-      "filename": "/Res/test/millstone.txt",
-      "start": 59268849,
-      "end": 59269279
-    }, {
-      "filename": "/Res/test/miraculous_recovery.txt",
-      "start": 59269279,
-      "end": 59269926
-    }, {
-      "filename": "/Res/test/mirri_the_cursed.txt",
-      "start": 59269926,
-      "end": 59270451
-    }, {
-      "filename": "/Res/test/mirri_the_cursed2_i284.txt",
-      "start": 59270451,
-      "end": 59270891
-    }, {
-      "filename": "/Res/test/misc01.txt",
-      "start": 59270891,
-      "end": 59271919
-    }, {
-      "filename": "/Res/test/misty_rainforest_i604.txt",
-      "start": 59271919,
-      "end": 59272292
-    }, {
-      "filename": "/Res/test/moat.txt",
-      "start": 59272292,
-      "end": 59272663
-    }, {
-      "filename": "/Res/test/mobile_fort.txt",
-      "start": 59272663,
-      "end": 59272966
-    }, {
-      "filename": "/Res/test/mogg_flunkies1_i193.txt",
-      "start": 59272966,
-      "end": 59273473
-    }, {
-      "filename": "/Res/test/momir/keldon_warlord.txt",
-      "start": 59273473,
-      "end": 59273811
-    }, {
-      "filename": "/Res/test/momir/overcost.txt",
-      "start": 59273811,
-      "end": 59274043
-    }, {
-      "filename": "/Res/test/momir/persist_i304.txt",
-      "start": 59274043,
-      "end": 59274507
-    }, {
-      "filename": "/Res/test/mortuary.txt",
-      "start": 59274507,
-      "end": 59274765
-    }, {
-      "filename": "/Res/test/nantuko_husk.txt",
-      "start": 59274765,
-      "end": 59275105
-    }, {
-      "filename": "/Res/test/natural_order.txt",
-      "start": 59275105,
-      "end": 59275706
-    }, {
-      "filename": "/Res/test/necrogenesis.txt",
-      "start": 59275706,
-      "end": 59276079
-    }, {
-      "filename": "/Res/test/nightmare.txt",
-      "start": 59276079,
-      "end": 59276303
-    }, {
-      "filename": "/Res/test/northern_paladin.txt",
-      "start": 59276303,
-      "end": 59276599
-    }, {
-      "filename": "/Res/test/northern_paladin2.txt",
-      "start": 59276599,
-      "end": 59276891
-    }, {
-      "filename": "/Res/test/ondu_cleric.txt",
-      "start": 59276891,
-      "end": 59277220
-    }, {
-      "filename": "/Res/test/orcish_artillery.txt",
-      "start": 59277220,
-      "end": 59277557
-    }, {
-      "filename": "/Res/test/orcish_lumberjack.txt",
-      "start": 59277557,
-      "end": 59277855
-    }, {
-      "filename": "/Res/test/orims_chant2.txt",
-      "start": 59277855,
-      "end": 59278603
-    }, {
-      "filename": "/Res/test/orims_chant_i595.txt",
-      "start": 59278603,
-      "end": 59279174
-    }, {
-      "filename": "/Res/test/overrun.txt",
-      "start": 59279174,
-      "end": 59279595
-    }, {
-      "filename": "/Res/test/ovinize.txt",
-      "start": 59279595,
-      "end": 59279903
-    }, {
-      "filename": "/Res/test/ovinize2.txt",
-      "start": 59279903,
-      "end": 59280258
-    }, {
-      "filename": "/Res/test/paradise_mantle.txt",
-      "start": 59280258,
-      "end": 59280636
-    }, {
-      "filename": "/Res/test/paralysis.txt",
-      "start": 59280636,
-      "end": 59281084
-    }, {
-      "filename": "/Res/test/paralysis2.txt",
-      "start": 59281084,
-      "end": 59281725
-    }, {
-      "filename": "/Res/test/pattern_of_rebirth.txt",
-      "start": 59281725,
-      "end": 59282326
-    }, {
-      "filename": "/Res/test/persuasion.txt",
-      "start": 59282326,
-      "end": 59282621
-    }, {
-      "filename": "/Res/test/phytohydra.txt",
-      "start": 59282621,
-      "end": 59282992
-    }, {
-      "filename": "/Res/test/pillory_of_the_sleepless1_i188.txt",
-      "start": 59282992,
-      "end": 59283527
-    }, {
-      "filename": "/Res/test/pillory_of_the_sleepless2_i188.txt",
-      "start": 59283527,
-      "end": 59284062
-    }, {
-      "filename": "/Res/test/pillory_of_the_sleepless3_i188.txt",
-      "start": 59284062,
-      "end": 59284587
-    }, {
-      "filename": "/Res/test/pillory_of_the_sleepless4_i188.txt",
-      "start": 59284587,
-      "end": 59285107
-    }, {
-      "filename": "/Res/test/plague_rats.txt",
-      "start": 59285107,
-      "end": 59285379
-    }, {
-      "filename": "/Res/test/pledge_protection.txt",
-      "start": 59285379,
-      "end": 59286902
-    }, {
-      "filename": "/Res/test/plumes_of_peace_i260.txt",
-      "start": 59286902,
-      "end": 59287257
-    }, {
-      "filename": "/Res/test/pouncing_jaguar_i425.txt",
-      "start": 59287257,
-      "end": 59287633
-    }, {
-      "filename": "/Res/test/power_armor.txt",
-      "start": 59287633,
-      "end": 59288248
-    }, {
-      "filename": "/Res/test/previousbattlefield.txt",
-      "start": 59288248,
-      "end": 59289354
-    }, {
-      "filename": "/Res/test/primeval_titan_1.txt",
-      "start": 59289354,
-      "end": 59289786
-    }, {
-      "filename": "/Res/test/primeval_titan_2.txt",
-      "start": 59289786,
-      "end": 59290190
-    }, {
-      "filename": "/Res/test/promise_of_bunrei_i305.txt",
-      "start": 59290190,
-      "end": 59290552
-    }, {
-      "filename": "/Res/test/prosperity.txt",
-      "start": 59290552,
-      "end": 59290902
-    }, {
-      "filename": "/Res/test/protomatter_powder.txt",
-      "start": 59290902,
-      "end": 59291211
-    }, {
-      "filename": "/Res/test/prowess_of_the_fair.txt",
-      "start": 59291211,
-      "end": 59291574
-    }, {
-      "filename": "/Res/test/prowess_of_the_fair2.txt",
-      "start": 59291574,
-      "end": 59291866
-    }, {
-      "filename": "/Res/test/prowess_of_the_fair3.txt",
-      "start": 59291866,
-      "end": 59292185
-    }, {
-      "filename": "/Res/test/pygmy_troll.txt",
-      "start": 59292185,
-      "end": 59292870
-    }, {
-      "filename": "/Res/test/pyknite_i426.txt",
-      "start": 59292870,
-      "end": 59293198
-    }, {
-      "filename": "/Res/test/pyroclasm.txt",
-      "start": 59293198,
-      "end": 59293539
-    }, {
-      "filename": "/Res/test/quick_sliver_FORCEDALIVE.txt",
-      "start": 59293539,
-      "end": 59293981
-    }, {
-      "filename": "/Res/test/quilled_sliver.txt",
-      "start": 59293981,
-      "end": 59294462
-    }, {
-      "filename": "/Res/test/rain_of_filth_i206.txt",
-      "start": 59294462,
-      "end": 59294778
-    }, {
-      "filename": "/Res/test/rain_of_filth_i283.txt",
-      "start": 59294778,
-      "end": 59295098
-    }, {
-      "filename": "/Res/test/rainbow_efreet_phase_out.txt",
-      "start": 59295098,
-      "end": 59295472
-    }, {
-      "filename": "/Res/test/rakdos_pit_dragon_i555_1.txt",
-      "start": 59295472,
-      "end": 59295950
-    }, {
-      "filename": "/Res/test/rakdos_pit_dragon_i555_2.txt",
-      "start": 59295950,
-      "end": 59296505
-    }, {
-      "filename": "/Res/test/rakdos_pit_dragon_i555_3.txt",
-      "start": 59296505,
-      "end": 59297033
-    }, {
-      "filename": "/Res/test/rakdos_pit_dragon_i555_4.txt",
-      "start": 59297033,
-      "end": 59297530
-    }, {
-      "filename": "/Res/test/rampant_growth.txt",
-      "start": 59297530,
-      "end": 59297831
-    }, {
-      "filename": "/Res/test/rancid_earth_with_threshold.txt",
-      "start": 59297831,
-      "end": 59298312
-    }, {
-      "filename": "/Res/test/rancid_earth_without_threshold.txt",
-      "start": 59298312,
-      "end": 59298737
-    }, {
-      "filename": "/Res/test/rancor.txt",
-      "start": 59298737,
-      "end": 59299098
-    }, {
-      "filename": "/Res/test/rancor_i749.txt",
-      "start": 59299098,
-      "end": 59299616
-    }, {
-      "filename": "/Res/test/ray_of_command.txt",
-      "start": 59299616,
-      "end": 59300078
-    }, {
-      "filename": "/Res/test/ray_of_command_i176.txt",
-      "start": 59300078,
-      "end": 59300766
-    }, {
-      "filename": "/Res/test/razor_golem.txt",
-      "start": 59300766,
-      "end": 59301157
-    }, {
-      "filename": "/Res/test/razor_hippogriff.txt",
-      "start": 59301157,
-      "end": 59301615
-    }, {
-      "filename": "/Res/test/reclusive_wight.txt",
-      "start": 59301615,
-      "end": 59301821
-    }, {
-      "filename": "/Res/test/reclusive_wight2.txt",
-      "start": 59301821,
-      "end": 59302066
-    }, {
-      "filename": "/Res/test/recover.txt",
-      "start": 59302066,
-      "end": 59302394
-    }, {
-      "filename": "/Res/test/regal_force.txt",
-      "start": 59302394,
-      "end": 59302794
-    }, {
-      "filename": "/Res/test/reinforcements_1.txt",
-      "start": 59302794,
-      "end": 59303223
-    }, {
-      "filename": "/Res/test/resounding_roar.txt",
-      "start": 59303223,
-      "end": 59303587
-    }, {
-      "filename": "/Res/test/restinpeace.txt",
-      "start": 59303587,
-      "end": 59303969
-    }, {
-      "filename": "/Res/test/resurrection.txt",
-      "start": 59303969,
-      "end": 59304238
-    }, {
-      "filename": "/Res/test/resuscitate_i210.txt",
-      "start": 59304238,
-      "end": 59304651
-    }, {
-      "filename": "/Res/test/righteous_cause.txt",
-      "start": 59304651,
-      "end": 59305056
-    }, {
-      "filename": "/Res/test/rise_from_the_grave.txt",
-      "start": 59305056,
-      "end": 59306111
-    }, {
-      "filename": "/Res/test/rockslide_elemental.txt",
-      "start": 59306111,
-      "end": 59306381
-    }, {
-      "filename": "/Res/test/rootwalla.txt",
-      "start": 59306381,
-      "end": 59306813
-    }, {
-      "filename": "/Res/test/royal_assassin.txt",
-      "start": 59306813,
-      "end": 59307097
-    }, {
-      "filename": "/Res/test/sacred_foundry_i275.txt",
-      "start": 59307097,
-      "end": 59307437
-    }, {
-      "filename": "/Res/test/safe passage.txt",
-      "start": 59307437,
-      "end": 59307987
-    }, {
-      "filename": "/Res/test/safehold_duo.txt",
-      "start": 59307987,
-      "end": 59308455
-    }, {
-      "filename": "/Res/test/samite_healer.txt",
-      "start": 59308455,
-      "end": 59308869
-    }, {
-      "filename": "/Res/test/scourge_of_kher_ridges.txt",
-      "start": 59308869,
-      "end": 59309464
-    }, {
-      "filename": "/Res/test/scourge_of_kher_ridges2.txt",
-      "start": 59309464,
-      "end": 59310130
-    }, {
-      "filename": "/Res/test/scourglass.txt",
-      "start": 59310130,
-      "end": 59310393
-    }, {
-      "filename": "/Res/test/scouts_warning.txt",
-      "start": 59310393,
-      "end": 59311094
-    }, {
-      "filename": "/Res/test/scute_mob.txt",
-      "start": 59311094,
-      "end": 59311711
-    }, {
-      "filename": "/Res/test/sedge_sliver.txt",
-      "start": 59311711,
-      "end": 59312019
-    }, {
-      "filename": "/Res/test/seedcradle_witch.txt",
-      "start": 59312019,
-      "end": 59312520
-    }, {
-      "filename": "/Res/test/seismic_assault.txt",
-      "start": 59312520,
-      "end": 59312811
-    }, {
-      "filename": "/Res/test/seismic_spike_i191.txt",
-      "start": 59312811,
-      "end": 59313107
-    }, {
-      "filename": "/Res/test/selesnya_guildmage.txt",
-      "start": 59313107,
-      "end": 59313679
-    }, {
-      "filename": "/Res/test/setpower_settoughness.txt",
-      "start": 59313679,
-      "end": 59314198
-    }, {
-      "filename": "/Res/test/shard_volley.txt",
-      "start": 59314198,
-      "end": 59314768
-    }, {
-      "filename": "/Res/test/shepherd_of_rot.txt",
-      "start": 59314768,
-      "end": 59315032
-    }, {
-      "filename": "/Res/test/shimmer_myr_FORCEDALIVE.txt",
-      "start": 59315032,
-      "end": 59315595
-    }, {
-      "filename": "/Res/test/shivan_hellkite.txt",
-      "start": 59315595,
-      "end": 59316062
-    }, {
-      "filename": "/Res/test/shock.txt",
-      "start": 59316062,
-      "end": 59316332
-    }, {
-      "filename": "/Res/test/shock2.txt",
-      "start": 59316332,
-      "end": 59316652
-    }, {
-      "filename": "/Res/test/siege_gang_commander.txt",
-      "start": 59316652,
-      "end": 59317227
-    }, {
-      "filename": "/Res/test/sigil_captain_i467.txt",
-      "start": 59317227,
-      "end": 59317601
-    }, {
-      "filename": "/Res/test/silence.txt",
-      "start": 59317601,
-      "end": 59318007
-    }, {
-      "filename": "/Res/test/silent_arbiter.txt",
-      "start": 59318007,
-      "end": 59318492
-    }, {
-      "filename": "/Res/test/silver_seraph_i300.txt",
-      "start": 59318492,
-      "end": 59319113
-    }, {
-      "filename": "/Res/test/simic_initiate.txt",
-      "start": 59319113,
-      "end": 59319417
-    }, {
-      "filename": "/Res/test/skullcage0_i239.txt",
-      "start": 59319417,
-      "end": 59319947
-    }, {
-      "filename": "/Res/test/skullcage1_i239.txt",
-      "start": 59319947,
-      "end": 59320501
-    }, {
-      "filename": "/Res/test/skullcage2_i239.txt",
-      "start": 59320501,
-      "end": 59321070
-    }, {
-      "filename": "/Res/test/skullcage3_i239.txt",
-      "start": 59321070,
-      "end": 59321649
-    }, {
-      "filename": "/Res/test/skullcage4_i239.txt",
-      "start": 59321649,
-      "end": 59322242
-    }, {
-      "filename": "/Res/test/skullcage5_i239.txt",
-      "start": 59322242,
-      "end": 59322855
-    }, {
-      "filename": "/Res/test/skullcage6_i239.txt",
-      "start": 59322855,
-      "end": 59323496
-    }, {
-      "filename": "/Res/test/skullcage7_i239.txt",
-      "start": 59323496,
-      "end": 59324157
-    }, {
-      "filename": "/Res/test/skullclamp.txt",
-      "start": 59324157,
-      "end": 59324655
-    }, {
-      "filename": "/Res/test/skullclamp2_i439.txt",
-      "start": 59324655,
-      "end": 59325165
-    }, {
-      "filename": "/Res/test/slate_of_ancestry.txt",
-      "start": 59325165,
-      "end": 59325685
-    }, {
-      "filename": "/Res/test/sleeper_agent.txt",
-      "start": 59325685,
-      "end": 59325951
-    }, {
-      "filename": "/Res/test/slith_bloodletter.txt",
-      "start": 59325951,
-      "end": 59326427
-    }, {
-      "filename": "/Res/test/sneak_attack.txt",
-      "start": 59326427,
-      "end": 59326880
-    }, {
-      "filename": "/Res/test/solfatara.txt",
-      "start": 59326880,
-      "end": 59327302
-    }, {
-      "filename": "/Res/test/soul's grace_POWERLIFEGAIN.txt",
-      "start": 59327302,
-      "end": 59327638
-    }, {
-      "filename": "/Res/test/soulblast.txt",
-      "start": 59327638,
-      "end": 59328043
-    }, {
-      "filename": "/Res/test/souls_attendant_i489.txt",
-      "start": 59328043,
-      "end": 59328404
-    }, {
-      "filename": "/Res/test/spark_elemental.txt",
-      "start": 59328404,
-      "end": 59328700
-    }, {
-      "filename": "/Res/test/spectral_shield_CANTBETARGETOF.txt",
-      "start": 59328700,
-      "end": 59329380
-    }, {
-      "filename": "/Res/test/spell_rupture.txt",
-      "start": 59329380,
-      "end": 59329844
-    }, {
-      "filename": "/Res/test/spell_rupture_2.txt",
-      "start": 59329844,
-      "end": 59330268
-    }, {
-      "filename": "/Res/test/sphinx_summoner.txt",
-      "start": 59330268,
-      "end": 59330811
-    }, {
-      "filename": "/Res/test/spirit_link.txt",
-      "start": 59330811,
-      "end": 59331205
-    }, {
-      "filename": "/Res/test/spirit_link_i173.txt",
-      "start": 59331205,
-      "end": 59331768
-    }, {
-      "filename": "/Res/test/spitting_earth.txt",
-      "start": 59331768,
-      "end": 59332118
-    }, {
-      "filename": "/Res/test/spitting_image.txt",
-      "start": 59332118,
-      "end": 59332584
-    }, {
-      "filename": "/Res/test/spoils_of_evil.txt",
-      "start": 59332584,
-      "end": 59332999
-    }, {
-      "filename": "/Res/test/spore_frog.txt",
-      "start": 59332999,
-      "end": 59333649
-    }, {
-      "filename": "/Res/test/stacking_flanking.txt",
-      "start": 59333649,
-      "end": 59334127
-    }, {
-      "filename": "/Res/test/stasis.txt",
-      "start": 59334127,
-      "end": 59334501
-    }, {
-      "filename": "/Res/test/steelclad_serpent1.txt",
-      "start": 59334501,
-      "end": 59334748
-    }, {
-      "filename": "/Res/test/steelclad_serpent2.txt",
-      "start": 59334748,
-      "end": 59335052
-    }, {
-      "filename": "/Res/test/stillmoon_cavalier.txt",
-      "start": 59335052,
-      "end": 59335713
-    }, {
-      "filename": "/Res/test/stonebrow2.txt",
-      "start": 59335713,
-      "end": 59336207
-    }, {
-      "filename": "/Res/test/stonebrow_i159.txt",
-      "start": 59336207,
-      "end": 59336549
-    }, {
-      "filename": "/Res/test/stronghold_discipline.txt",
-      "start": 59336549,
-      "end": 59336937
-    }, {
-      "filename": "/Res/test/sun_titan_1.txt",
-      "start": 59336937,
-      "end": 59337294
-    }, {
-      "filename": "/Res/test/sun_titan_2.txt",
-      "start": 59337294,
-      "end": 59337685
-    }, {
-      "filename": "/Res/test/sword_to_plowshares.txt",
-      "start": 59337685,
-      "end": 59338032
-    }, {
-      "filename": "/Res/test/sylvan_basilisk_i182.txt",
-      "start": 59338032,
-      "end": 59339382
-    }, {
-      "filename": "/Res/test/sylvan_scrying_i195.txt",
-      "start": 59339382,
-      "end": 59339844
-    }, {
-      "filename": "/Res/test/symbiotic_wurm.txt",
-      "start": 59339844,
-      "end": 59340548
-    }, {
-      "filename": "/Res/test/tangle_golem.txt",
-      "start": 59340548,
-      "end": 59340926
-    }, {
-      "filename": "/Res/test/tanglesap.txt",
-      "start": 59340926,
-      "end": 59341464
-    }, {
-      "filename": "/Res/test/telekinetic_sliver.txt",
-      "start": 59341464,
-      "end": 59341872
-    }, {
-      "filename": "/Res/test/terror.txt",
-      "start": 59341872,
-      "end": 59342106
-    }, {
-      "filename": "/Res/test/terror2.txt",
-      "start": 59342106,
-      "end": 59342364
-    }, {
-      "filename": "/Res/test/thallid.txt",
-      "start": 59342364,
-      "end": 59342623
-    }, {
-      "filename": "/Res/test/the_tabernacle_at_pendrell_vale.txt",
-      "start": 59342623,
-      "end": 59343138
-    }, {
-      "filename": "/Res/test/thelon_of_havenwood.txt",
-      "start": 59343138,
-      "end": 59343563
-    }, {
-      "filename": "/Res/test/thraximundar.txt",
-      "start": 59343563,
-      "end": 59343888
-    }, {
-      "filename": "/Res/test/threaten.txt",
-      "start": 59343888,
-      "end": 59344214
-    }, {
-      "filename": "/Res/test/throne_of_bone.txt",
-      "start": 59344214,
-      "end": 59344549
-    }, {
-      "filename": "/Res/test/thunder-thrash_elder.txt",
-      "start": 59344549,
-      "end": 59345090
-    }, {
-      "filename": "/Res/test/tidal_warrior_i646.txt",
-      "start": 59345090,
-      "end": 59345406
-    }, {
-      "filename": "/Res/test/tidal_warrior_i649.txt",
-      "start": 59345406,
-      "end": 59345774
-    }, {
-      "filename": "/Res/test/tidal_warrior_i652.txt",
-      "start": 59345774,
-      "end": 59346184
-    }, {
-      "filename": "/Res/test/titanic_ultimatum.txt",
-      "start": 59346184,
-      "end": 59346728
-    }, {
-      "filename": "/Res/test/tokenizer.txt",
-      "start": 59346728,
-      "end": 59347224
-    }, {
-      "filename": "/Res/test/tokenizer2.txt",
-      "start": 59347224,
-      "end": 59347865
-    }, {
-      "filename": "/Res/test/torture.txt",
-      "start": 59347865,
-      "end": 59348263
-    }, {
-      "filename": "/Res/test/toymaker.txt",
-      "start": 59348263,
-      "end": 59348839
-    }, {
-      "filename": "/Res/test/tranquil_domain.txt",
-      "start": 59348839,
-      "end": 59349170
-    }, {
-      "filename": "/Res/test/turn_to_slag.txt",
-      "start": 59349170,
-      "end": 59349629
-    }, {
-      "filename": "/Res/test/turn_to_slag2.txt",
-      "start": 59349629,
-      "end": 59350061
-    }, {
-      "filename": "/Res/test/twinstrike.txt",
-      "start": 59350061,
-      "end": 59350453
-    }, {
-      "filename": "/Res/test/twinstrike2.txt",
-      "start": 59350453,
-      "end": 59350856
-    }, {
-      "filename": "/Res/test/twinstrike3.txt",
-      "start": 59350856,
-      "end": 59351229
-    }, {
-      "filename": "/Res/test/twitch.txt",
-      "start": 59351229,
-      "end": 59352246
-    }, {
-      "filename": "/Res/test/uncle_istvan.txt",
-      "start": 59352246,
-      "end": 59352633
-    }, {
-      "filename": "/Res/test/undermine_i408.txt",
-      "start": 59352633,
-      "end": 59352935
-    }, {
-      "filename": "/Res/test/underworld_dreams.txt",
-      "start": 59352935,
-      "end": 59353145
-    }, {
-      "filename": "/Res/test/unearth1.txt",
-      "start": 59353145,
-      "end": 59353719
-    }, {
-      "filename": "/Res/test/unearth2.txt",
-      "start": 59353719,
-      "end": 59354368
-    }, {
-      "filename": "/Res/test/unearth3.txt",
-      "start": 59354368,
-      "end": 59354981
-    }, {
-      "filename": "/Res/test/unstable_mutation.txt",
-      "start": 59354981,
-      "end": 59355467
-    }, {
-      "filename": "/Res/test/unstable_mutation2.txt",
-      "start": 59355467,
-      "end": 59356422
-    }, {
-      "filename": "/Res/test/unwilling_recruit.txt",
-      "start": 59356422,
-      "end": 59357045
-    }, {
-      "filename": "/Res/test/urzas_lands.txt",
-      "start": 59357045,
-      "end": 59357540
-    }, {
-      "filename": "/Res/test/urzas_lands2.txt",
-      "start": 59357540,
-      "end": 59358104
-    }, {
-      "filename": "/Res/test/urzas_mine_i287.txt",
-      "start": 59358104,
-      "end": 59358463
-    }, {
-      "filename": "/Res/test/vampire_bats.txt",
-      "start": 59358463,
-      "end": 59359032
-    }, {
-      "filename": "/Res/test/vampiric_link.txt",
-      "start": 59359032,
-      "end": 59359394
-    }, {
-      "filename": "/Res/test/vanishing.txt",
-      "start": 59359394,
-      "end": 59359605
-    }, {
-      "filename": "/Res/test/vendetta_TOUGHNESSLIFELOSS.txt",
-      "start": 59359605,
-      "end": 59359894
-    }, {
-      "filename": "/Res/test/vesuva_landlimit_i718.txt",
-      "start": 59359894,
-      "end": 59360234
-    }, {
-      "filename": "/Res/test/vine_dryad.txt",
-      "start": 59360234,
-      "end": 59360531
-    }, {
-      "filename": "/Res/test/volcanic_eruption.txt",
-      "start": 59360531,
-      "end": 59360830
-    }, {
-      "filename": "/Res/test/walking_wall.txt",
-      "start": 59360830,
-      "end": 59361239
-    }, {
-      "filename": "/Res/test/wall_of_diffusion.txt",
-      "start": 59361239,
-      "end": 59361558
-    }, {
-      "filename": "/Res/test/wall_of_diffusion2.txt",
-      "start": 59361558,
-      "end": 59361865
-    }, {
-      "filename": "/Res/test/warren_instigator.txt",
-      "start": 59361865,
-      "end": 59362319
-    }, {
-      "filename": "/Res/test/welkin_hawk.txt",
-      "start": 59362319,
-      "end": 59362565
-    }, {
-      "filename": "/Res/test/whispers_of_the_muse.txt",
-      "start": 59362565,
-      "end": 59362867
-    }, {
-      "filename": "/Res/test/white_knight1.txt",
-      "start": 59362867,
-      "end": 59363222
-    }, {
-      "filename": "/Res/test/windswept_heath.txt",
-      "start": 59363222,
-      "end": 59363699
-    }, {
-      "filename": "/Res/test/wontfix/angel_of_despair.txt",
-      "start": 59363699,
-      "end": 59364004
-    }, {
-      "filename": "/Res/test/wontfix/befoul.txt",
-      "start": 59364004,
-      "end": 59364241
-    }, {
-      "filename": "/Res/test/wontfix/bravado_i190.txt",
-      "start": 59364241,
-      "end": 59364933
-    }, {
-      "filename": "/Res/test/wontfix/disrupting_scepter_i163.txt",
-      "start": 59364933,
-      "end": 59365492
-    }, {
-      "filename": "/Res/test/wontfix/glimpse_of_nature_i186.txt",
-      "start": 59365492,
-      "end": 59366010
-    }, {
-      "filename": "/Res/test/wontfix/hammerfist_giant.txt",
-      "start": 59366010,
-      "end": 59366518
-    }, {
-      "filename": "/Res/test/wontfix/looming_hoverguard.txt",
-      "start": 59366518,
-      "end": 59366808
-    }, {
-      "filename": "/Res/test/wontfix/mind_rot.txt",
-      "start": 59366808,
-      "end": 59367059
-    }, {
-      "filename": "/Res/test/wontfix/ogre_gatecrasher.txt",
-      "start": 59367059,
-      "end": 59367342
-    }, {
-      "filename": "/Res/test/wontfix/psionic_sliver_i207.txt",
-      "start": 59367342,
-      "end": 59367688
-    }, {
-      "filename": "/Res/test/wontfix/spitting_hydra.txt",
-      "start": 59367688,
-      "end": 59368097
-    }, {
-      "filename": "/Res/test/wontfix/viridian_shaman.txt",
-      "start": 59368097,
-      "end": 59368409
-    }, {
-      "filename": "/Res/test/wrath_of_god.txt",
-      "start": 59368409,
-      "end": 59368748
-    }, {
-      "filename": "/Res/test/wrath_of_god2.txt",
-      "start": 59368748,
-      "end": 59369089
-    }, {
-      "filename": "/Res/test/wreak_havoc.txt",
-      "start": 59369089,
-      "end": 59369485
-    }, {
-      "filename": "/Res/test/zombie_master.txt",
-      "start": 59369485,
-      "end": 59369764
-    }, {
-      "filename": "/Res/test/zombify.txt",
-      "start": 59369764,
-      "end": 59370283
+      "start": 44743230,
+      "end": 44785212
     }, {
       "filename": "/Res/themes/readme.txt",
-      "start": 59370283,
-      "end": 59370344
+      "start": 44785212,
+      "end": 44785273
     } ],
-    "remote_package_size": 59370344
+    "remote_package_size": 44785273
   });
 }))();
 
-// end include: C:\Users\Admin\AppData\Local\Temp\tmpck2vvh20.js
+// end include: C:\Users\Admin\AppData\Local\Temp\tmpicjmqbq_.js
 var programArgs = [];
 
 var thisProgram = "./this.program";
@@ -16227,7 +11592,7 @@ var UTF8ToString_cache = {};
    */ var UTF8ToString = (ptr, maxBytesToRead, ignoreNul) => {
   // Only cache full string reads (when maxBytesToRead is omitted).
   // We use `== null` here since its shorter than `=== undefined`
-  var useCache = maxBytesToRead == null && ptr >= 1024 && ptr < 179241;
+  var useCache = maxBytesToRead == null && ptr >= 1024 && ptr < 179209;
   if (useCache) {
     var rtn = UTF8ToString_cache[ptr];
     if (rtn != null) {
@@ -21639,12 +17004,16 @@ Module["FS_createLazyFile"] = FS_createLazyFile;
 var proxiedFunctionTable = [ exitOnMainThread, _proc_exit, _SDL_GL_SetAttribute, _SDL_GetTicks, _SDL_LockSurface, _SDL_GL_SwapBuffers, _SDL_GetError, _SDL_GetKeyName, _SDL_GetVideoInfo, _SDL_GetWindowSize, _SDL_Init, _SDL_PollEvent, _SDL_PushEvent, _SDL_SetVideoMode, _SDL_SetWindowFullscreen, _SDL_WM_SetCaption, _emscripten_set_window_title, pthreadCreateProxied, ___syscall_fcntl64, ___syscall_fstat64, ___syscall_getdents64, ___syscall_ioctl, ___syscall_lstat64, ___syscall_mkdirat, ___syscall_newfstatat, ___syscall_openat, ___syscall_renameat, ___syscall_rmdir, ___syscall_stat64, ___syscall_unlinkat, _environ_get, _environ_sizes_get, _fd_close, _fd_read, _fd_seek, _fd_write ];
 
 var ASM_CONSTS = {
-  181512: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role()) ? 1 : 0,
-  181596: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role() === "host") ? 1 : 0,
-  181689: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role() === "host") ? 1 : 0,
-  181782: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role()) ? 1 : 0,
-  181866: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role()) ? 1 : 0
+  181472: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role()) ? 1 : 0,
+  181556: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role() === "host") ? 1 : 0,
+  181649: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role() === "host") ? 1 : 0,
+  181742: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role()) ? 1 : 0,
+  181826: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role()) ? 1 : 0
 };
+
+function wagic_art_request(set, id, name) {
+  if (typeof WagicScry !== "undefined") WagicScry.request(UTF8ToString(set), id, UTF8ToString(name));
+}
 
 function wn_state() {
   return (typeof WagicNet !== "undefined" && WagicNet.state && WagicNet.state()) ? 1 : 0;
@@ -21672,12 +17041,13 @@ function wn_recv(p, max) {
 }
 
 // Imports from the Wasm binary.
-var _free, _malloc, _main, _calloc, __emscripten_tls_init, _pthread_self, _memcpy, __emscripten_thread_init, ___set_thread_state, __emscripten_thread_crashed, __emscripten_run_js_on_main_thread_done, __emscripten_run_js_on_main_thread, _realloc, __emscripten_thread_free_data, __emscripten_thread_exit, __emscripten_check_mailbox, _setThrew, _emscripten_stack_set_limits, __emscripten_stack_restore, __emscripten_stack_alloc, _emscripten_stack_get_current, __indirect_function_table, wasmTable;
+var _free, _malloc, _main, _wagic_card_art_ready, _calloc, __emscripten_tls_init, _pthread_self, _memcpy, __emscripten_thread_init, ___set_thread_state, __emscripten_thread_crashed, __emscripten_run_js_on_main_thread_done, __emscripten_run_js_on_main_thread, _realloc, __emscripten_thread_free_data, __emscripten_thread_exit, __emscripten_check_mailbox, _setThrew, _emscripten_stack_set_limits, __emscripten_stack_restore, __emscripten_stack_alloc, _emscripten_stack_get_current, __indirect_function_table, wasmTable;
 
 function assignWasmExports(wasmExports) {
   _free = wasmExports["free"];
   _malloc = wasmExports["malloc"];
   _main = Module["_main"] = wasmExports["__main_argc_argv"];
+  _wagic_card_art_ready = Module["_wagic_card_art_ready"] = wasmExports["wagic_card_art_ready"];
   _calloc = wasmExports["calloc"];
   __emscripten_tls_init = wasmExports["_emscripten_tls_init"];
   _pthread_self = wasmExports["pthread_self"];
@@ -21798,6 +17168,7 @@ function assignWasmImports() {
     /** @export */ invoke_vii,
     /** @export */ invoke_viiii,
     /** @export */ memory: wasmMemory,
+    /** @export */ wagic_art_request,
     /** @export */ wn_recv,
     /** @export */ wn_send,
     /** @export */ wn_state
