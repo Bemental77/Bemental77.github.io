@@ -307,6 +307,8 @@
     clear() { try { sessionStorage.removeItem(SESS); } catch (e) {} } };
   bf.resume = qs.has('mode') ? null : bf.sess.get();
   $('modeSingle').onclick = () => { bf.sess.set({ mode: 'single' }); msg.textContent = 'Starting...'; boot(false); };
+  // warm the HTTP cache with the online engine while the player is still on the start screen (7.6 MB wasm: 41 s on a slow phone link when it waited for the click)
+  { const warm = () => { try { if (navigator.connection && navigator.connection.saveData) return; for (const f of ['engine-online/scummvm.js', 'engine-online/scummvm.wasm']) fetch(f, { cache: 'force-cache' }).then(r => r.arrayBuffer()).catch(() => {}); } catch (e) {} }; if (window.requestIdleCallback) requestIdleCallback(warm, { timeout: 4000 }); else setTimeout(warm, 1500); }
   $('modeOnline').onclick = () => { lazy = true; bf.mode = 'lazy'; bf.sess.set({ mode: 'online' }); $('choose').hidden = true; msg.textContent = ''; boot(true); openLobby(); };
   if (qs.get('mode') === 'single') setTimeout(() => $('modeSingle').click(), 0);
   if (qs.get('mode') === 'online') setTimeout(() => $('modeOnline').click(), 0);
