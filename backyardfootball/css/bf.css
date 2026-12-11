@@ -54,3 +54,8 @@ html,body{margin:0;height:100%;background:#000000;overflow:hidden;overscroll-beh
 
 .lobby .linkrow{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .lobby .linkfld{flex:1 1 14em;width:auto;min-width:0;font-size:16px}
+
+/* the opponent left the match (js/bf.js peerLeft): a box in the middle of the screen with the way back */
+.peerleft{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:50;box-sizing:border-box;max-width:min(520px,92vw);padding:14px 22px;color:#f8f8f8;font-family:bysbody;font-size:19px;text-align:center;display:flex;flex-direction:column;gap:10px;touch-action:manipulation}
+.peerleft .pl-r{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+@media (pointer:coarse){.peerleft .btn{min-height:44px}}

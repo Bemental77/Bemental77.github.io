@@ -3,7 +3,7 @@
 (function () {
   const $ = id => document.getElementById(id);
   const cv = $('canvas'), qs = new URLSearchParams(location.search);
-  const bf = window.bf = { events: [], mode: null, muted: false, volume: 1 };
+  const bf = window.bf = { events: [], mode: null, muted: false, volume: 1, qs };
   // ?join=CODE = a friend link: a private lobby board where the two players are paired automatically (quick match on a board of two). The code is 6 to 12 letters or digits.
   const JOIN = (() => { const j = (qs.get('join') || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 12); return j.length >= 6 ? j : ''; })();
   const mkLink = c => location.origin + location.pathname.replace(/index\.html$/, '') + '?join=' + c;
@@ -362,13 +362,33 @@
   if (bf.resume && (bf.resume.mode === 'single' || bf.resume.mode === 'online')) { gate.classList.add('resuming'); msg.textContent = JOIN ? 'Joining your friend...' : 'Welcome back, coach! Returning to your game...'; setTimeout(() => $(bf.resume.mode === 'online' ? 'modeOnline' : 'modeSingle').click(), 0); }
 
   // ---------- online: the site lobby (backyardsmash/online.js) + the BSO bridge ----------
+  // The opponent's session ended (they closed the page, lost the link, crashed). The bridge has already told the game its peer dropped (never a lobby 'disconnect': that kills the engine), so the
+  // game on this page stays alive; say so on screen with a way back. A match that was not finished returns to the same friend link (or the lobby) by itself after 8 s: the other player, when they come
+  // back (reload / reopen the link), finds this page on the same board and a new match starts with no clicks. A finished match stays on screen (the player may be reading the results).
+  function peerLeft(ev) {
+    if (bf.peerLeft) return; const fin = !!bf.matchFinished; bf.peerLeft = { at: Date.now(), name: ev.peer.name, finished: fin, auto: false }; (bf.blog = bf.blog || []).push('peer left: ' + ev.peer.name + (fin ? ' (match was finished)' : ''));
+    const inv = bf.lastInvite || null;
+    const again = () => { if (bf.peerLeft.gone) return; bf.peerLeft.gone = true; try { const nm = onlineMod.online.me.name; bf.sess.set(Object.assign({ mode: 'online', name: nm, entered: true }, inv ? { join: inv.code, host: inv.host ? 1 : 0 } : {})); } catch (e) {}
+      let done = false; const go = () => { if (done) return; done = true; try { location.replace(location.pathname + (inv ? '?join=' + inv.code : '')); } catch (e) { location.reload(); } };
+      try { Promise.resolve(window.BFSave && BFSave.flush && BFSave.flush()).then(go, go); } catch (e) { go(); } setTimeout(go, 1500); };
+    const start = () => { try { bf.sess.clear(); } catch (e) {} let done = false; const go = () => { if (done) return; done = true; location.replace(location.pathname); }; try { Promise.resolve(window.BFSave && BFSave.flush && BFSave.flush()).then(go, go); } catch (e) { go(); } setTimeout(go, 1500); };
+    let d = $('peerleft'); if (d) d.remove();
+    d = document.createElement('div'); d.id = 'peerleft'; d.className = 'peerleft'; d.setAttribute('role', 'alertdialog'); d.setAttribute('aria-label', 'Your opponent left');
+    const h = document.createElement('b'); h.textContent = ev.peer.name + ' left the match.'; const p = document.createElement('div'); p.className = 'pl-t';
+    p.textContent = fin ? 'The match is over. Your game is still open: look at the results, then play again.' : 'Their page closed, so this game cannot go on. Going back to ' + (inv ? 'your friend link' : 'the lobby') + ' in 8 s: if they come back, a new match starts by itself.';
+    const row = document.createElement('div'); row.className = 'pl-r';
+    const b1 = document.createElement('button'); b1.type = 'button'; b1.className = 'btn'; b1.id = 'plAgain'; b1.textContent = inv ? 'BACK TO THE LINK' : 'BACK TO THE LOBBY'; b1.onclick = again;
+    const b2 = document.createElement('button'); b2.type = 'button'; b2.className = 'btn'; b2.id = 'plStart'; b2.textContent = 'START SCREEN'; b2.onclick = start;
+    row.append(b1, b2); d.append(h, p, row); document.body.appendChild(d);
+    if (!fin) { bf.peerLeft.auto = true; let n = 8; const t = setInterval(() => { n--; if (n <= 0 || bf.peerLeft.gone) { clearInterval(t); again(); } else p.textContent = p.textContent.replace(/in \d+ s/, 'in ' + n + ' s'); }, 1000); }
+  }
   function tryStartOnline() {
     if (!ready || !startEv || bridge) return;
     const ev = startEv, mine = onlineMod.online.me.name;
     bf.bridgeAt = Date.now(); bridge = BSOBridge.attach(Module, ev.session, { slot: ev.slot, name: mine, peerName: ev.peer.name,
       meta: { name: mine, rec: BFRecords.line() }, onLogin: j => window.BFSignIn && BFSignIn.onLogin(j), onSync: m => window.BFSignIn && BFSignIn.onSync(m), onPeerMeta: m => { bf.peerMeta = m; if (m && typeof m.rec === 'string' && /^\d{1,5}-\d{1,5}$/.test(m.rec)) toast(ev.peer.name + ' online record: ' + m.rec); },
-      onGameResults: (j, ids) => onResults(ev, j, ids), onGameStarted: j => { bf.matchStarted = Date.now(); }, onGameFinished: j => { bf.matchFinished = Date.now(); },
-      log: t => { (bf.blog = bf.blog || []).push(t); if (bf.blog.length > 300) bf.blog.shift(); } });
+      onGameResults: (j, ids) => onResults(ev, j, ids), onGameStarted: j => { bf.matchStarted = Date.now(); }, onGameFinished: j => { bf.matchFinished = Date.now(); }, onPeerLeft: () => peerLeft(ev),
+      log: t => { (bf.blog = bf.blog || []).push(((Date.now() - bf.bridgeAt) / 1000).toFixed(1) + 's ' + t); if (bf.blog.length > 300) bf.blog.shift(); } });
     bf.bridge = bridge;
     // the engine is initialised but main() has not run: write the profile's coach into the game's coach list first (bf-signin.js seed), then start
     Promise.resolve(window.BFSignIn && BFSignIn.seed ? BFSignIn.seed(Module.FS, mine) : null).catch(e => { bf.seedError = String(e && e.message || e); }).then(() => callMain()).then(() => autoPilot(ev));
@@ -424,7 +444,8 @@
     online.on('error', e => { setMsg(String(e)); handle = null; render(); });
     online.on('start', ev => {
       if (ev.game !== 'football') { try { ev.session.close(); } catch (e) {} return; }
-      if (invite) { invite = null; clearInterval(invT); bf.sess.set({ mode: 'online' }); try { history.replaceState(null, '', location.pathname); } catch (e) {} } // a reload in the middle of the match does not search the old link again
+      if (invite) { bf.lastInvite = { code: invite.code, host: invite.host }; invite = null; clearInterval(invT); } // the link stays in this tab's memory: a reload in the middle of a match, or the opponent leaving, goes back to the SAME board (and the lobby name), signed in, with no clicks
+      bf.sess.set(Object.assign({ mode: 'online', name: online.me.name, entered: true }, bf.lastInvite ? { join: bf.lastInvite.code, host: bf.lastInvite.host ? 1 : 0 } : {})); try { history.replaceState(null, '', location.pathname + (bf.lastInvite ? '?join=' + bf.lastInvite.code : '')); } catch (e) {}
       online.setBusy(true, 'football'); startEv = ev; bf.link = { kind: ev.kind || (ev.session && ev.session.kind), slot: ev.slot, peer: ev.peer && ev.peer.id, rtt: ev.session && ev.session.rtt, at: Date.now() }; L.hidden = true; msg.textContent = ready ? 'Starting match...' : 'Match found, loading the game...'; tryStartOnline();
     });
     render();
@@ -556,7 +577,7 @@
 
   // TOUCH: tap = click, drag = move, hold / second finger = right click
   const T = { id: null, sx: 0, sy: 0, t0: 0, moved: false, hold: null, right: false, out: false, ids: new Set() }; bf.T = T;
-  const onUi = e => e.target.closest && e.target.closest('.ui,.gate,.rotate,.tc,.tc-show,.tc-legend,.si,.panel');
+  const onUi = e => e.target.closest && e.target.closest('.ui,.gate,.rotate,.tc,.tc-show,.tc-legend,.si,.panel,.peerleft');
   const gone = e => T.id !== null && ![...e.touches].some(t => t.identifier === T.id); // the tracked finger is no longer down (its touchend was lost)
   const unstick = () => { clearTimeout(T.hold); T.id = null; };
   addEventListener('touchstart', e => {
@@ -611,7 +632,7 @@
   };
   bf.kbMode = 'cursor';
   function toast(t) { let d = $('toast'); if (!d) { d = document.createElement('div'); d.id = 'toast'; d.className = 'rotate'; d.style.top = 'auto'; d.style.bottom = '10px'; document.body.appendChild(d); } d.textContent = t; d.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => d.hidden = true, t.length > 90 ? 9000 : 2200); }
-  const inUi = e => e.target && e.target.closest && e.target.closest('.ui,.panel');
+  const inUi = e => e.target && e.target.closest && e.target.closest('.ui,.panel,.peerleft');
   const handled = c => MOVE[c] || c === 'Enter' || c === 'Space' || c === 'NumpadEnter' || c === 'KeyX' || c === 'KeyQ';
   addEventListener('keydown', e => {
     if (!e.isTrusted && !e.__bf) return;

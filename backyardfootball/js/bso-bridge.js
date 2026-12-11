@@ -14,12 +14,12 @@
     const myName = (o.name || 'Player' + (slot + 1)).slice(0, 14), peerName = (o.peerName || 'Player' + (2 - slot)).slice(0, 14);
     const log = o.log || (() => {});
     const q = [[], []];
-    const st = { sent: { lobby: 0, dp: 0 }, recv: { lobby: 0, dp: 0 }, trace: [] };
+    const st = { sent: { lobby: 0, dp: 0 }, recv: { lobby: 0, dp: 0 }, trace: [], cmds: {} }; // cmds['>game0:challenge_player'] = { n, t }: how many times, and when last, each command crossed the bridge (dir '>game' = from my game, '<peer' = from the opponent's game; c = channel) - the page waits for these instead of guessing with timers
     let msgId = 0; const parts = new Map();
     // NEVER hand the engine a lobby 'disconnect' command: this build of the engine (the Prince Rupert fork) answers it with writeVar(747, 0) after the alert, and Backyard Football has only
     // variables 0..599, so the engine dies with "variable (writing) 747 is out of bounds (0,599)" + "program exited (with status: 1)". The real server never sends it to the player who stays.
     const push = (c, obj) => { const t = typeof obj === 'string' ? obj : JSON.stringify(obj); if (c === 0 && /"cmd"\s*:\s*"disconnect"/.test(t)) { st.blocked = (st.blocked | 0) + 1; log('blocked lobby disconnect (would kill the engine)'); return; } q[c].push(t); };
-    const trace = (dir, c, s) => { st.trace.push(dir + c + ' ' + s.slice(0, 160)); if (st.trace.length > 400) st.trace.shift(); log(dir + c + ' ' + s.slice(0, 160)); };
+    const trace = (dir, c, s) => { { const m = /"cmd"\s*:\s*"([A-Za-z_]+)"/.exec(s), k = dir + c + ':' + (m ? m[1] : '?'), e = st.cmds[k] || (st.cmds[k] = { n: 0, t: 0 }); e.n++; e.t = Date.now(); } st.trace.push(dir + c + ' ' + s.slice(0, 160)); if (st.trace.length > 400) st.trace.shift(); log(dir + c + ' ' + s.slice(0, 160)); };
 
     function relay(c, str) { // reliable ordered; chunked to stay under the session size limit
       const id = ++msgId, n = Math.max(1, Math.ceil(str.length / CHUNK));

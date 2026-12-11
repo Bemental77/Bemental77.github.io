@@ -83,6 +83,7 @@
     const ub = $('uiShow'); if (ub) ub.hidden = !uiOff;
     document.documentElement.classList.toggle('ui-off', uiOff);
     if (on) place();
+    { const lwid = on ? Math.floor(cv.getBoundingClientRect().left) : 0, side = on && !uiOff && lwid >= 150 && coarse(); document.documentElement.classList.toggle('ui-side', side); if (side) document.documentElement.style.setProperty('--sidew', lwid + 'px'); } // a phone in landscape: the top bar is moved into the black area at the left of the picture, so it never covers the field
     document.documentElement.classList.toggle('tc-on', st.shown); document.documentElement.classList.toggle('tc-over', st.shown && st.mode === 'over');
   }
   const mount = () => { document.body.append(L, R, tcShow); hookArm(); const hb = $('uiHide'), sb = $('uiShow'); if (hb) hb.addEventListener('click', () => setUiOff(true)); if (sb) sb.addEventListener('click', () => setUiOff(false)); update(); };
@@ -91,6 +92,14 @@
   addEventListener('touchstart', () => { if (!st.touchSeen) { st.touchSeen = true; update(); } }, { passive: true, capture: true });
   let wasRunning = false;
   setInterval(() => { const r = running(); if (r !== wasRunning) { wasRunning = r; if (r) { legend(); } else legendHide(); } update(); if (B() && !B().onArm) hookArm(); }, 400);
+
+  // ---- desktop (mouse): while a game runs the top bar (menu, volume, saves, reload) fades out after 3 s without the mouse moving, so it never sits on the picture; any mouse move / key / tap brings it back.
+  // Never while the mouse is over the bar, a bar control has the keyboard focus, or a panel is open. A phone keeps the HIDE / BAR tab behaviour above.
+  let idleT = 0; const fine = () => { try { return matchMedia('(hover:hover) and (pointer:fine)').matches; } catch (e) { return false; } };
+  const wake = () => { const r = document.documentElement; if (r.classList.contains('ui-idle')) r.classList.remove('ui-idle'); clearTimeout(idleT); if (!fine() || !running()) return;
+    idleT = setTimeout(() => { const ui = $('ui'), p = $('panel'); if (!ui || uiOff) return; if ((ui.matches && ui.matches(':hover')) || ui.contains(document.activeElement) && document.activeElement !== document.body && document.activeElement !== cv || (p && !p.hidden) || (sh && !sh.hidden)) return wake(); r.classList.add('ui-idle'); }, 3000); };
+  for (const t of ['mousemove', 'keydown', 'pointerdown', 'touchstart']) addEventListener(t, wake, { passive: true, capture: true });
+  setInterval(() => { if (running() && !idleT) wake(); }, 1000);
 
   // ---- the legend: shown for a few seconds when the game starts (tap it to close)
   let legendEl = null, legendT = null;

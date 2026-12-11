@@ -15,12 +15,12 @@
 .gposter { border-width: 16px !important; padding: 0; }
 .pbox { border-width: 16px !important; padding: 8px 6px; }
 /* LCD slots: title plate, lobby box, readouts, inputs, toasts, status bar, legend, bars */
-.gtitle, .gate .lobby, .gate #msg, .gate #err, .gate #bar, .gate .lobby .dlg, .lobby, .lobby input, .vol, #bar, #msg, #err, .rotate, .sndhint, .si, .tc-show, .tc-legend, .lobby .dlg, .srow, .rcell {
+.gtitle, .gate .lobby, .gate #msg, .gate #err, .gate #bar, .gate .lobby .dlg, .lobby, .lobby input, .vol, #bar, #msg, #err, .rotate, .sndhint, .si, .tc-show, .tc-legend, .lobby .dlg, .srow, .rcell, .peerleft {
   border-style: solid !important; border-color: transparent !important; background: none !important; image-rendering: pixelated;
   border-image: var(--n-insetS) 6 fill / 6px stretch !important;
 }
 .gtitle { border-width: 6px !important; }
-.gate .lobby, .lobby, .gate #msg, #msg, .gate #err, #err, .lobby .dlg, .si, .tc-legend, .rotate, .sndhint, .tc-show { border-image: var(--n-inset) 12 fill / 12px stretch !important; border-width: 5px !important; }
+.gate .lobby, .lobby, .gate #msg, #msg, .gate #err, #err, .lobby .dlg, .si, .tc-legend, .rotate, .sndhint, .tc-show, .peerleft { border-image: var(--n-inset) 12 fill / 12px stretch !important; border-width: 5px !important; }
 .gate .lobby, .lobby { padding: 14px 18px; } .gate #msg { padding: 7px 18px; } #err, .gate #err { padding: 8px 18px; color: var(--ink, #f8f8f8); color: #d0cccc; }
 .rotate, .sndhint { padding: 8px 20px; color: #f8f8f8; }
 .si { padding: 8px 18px; } .tc-legend { padding: 8px 18px; } .tc-show { padding: 0 18px; color: #f8f8f8; }

@@ -71,6 +71,7 @@
     // its sign-in room, takes Name / Pswd as the coach name and password and runs the login itself ('Verifying Name And Password', 'Login Successful'): no typing, no clicks, no
     // coach list. /scummvm.ini is read by callMain, so the three keys are written here (the game clears them itself after a login).
     try {
+      if (root.bf && root.bf.qs && root.bf.qs.get('autologin') === '0') throw new Error('autologin=0 in the address (test switch)');
       let ini = ''; try { ini = new TextDecoder().decode(FS.readFile('/scummvm.ini')); } catch (e) {}
       ini = ini.replace(/^(EnterRoomOnStartUp|Name|Pswd)=.*\r?\n/gmi, '');
       if (!/^\[scummvm\]/m.test(ini)) ini = '[scummvm]\n' + ini;

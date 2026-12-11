@@ -49,3 +49,14 @@
 .tc-show.uishow{top:max(4px,env(safe-area-inset-top));bottom:auto;right:max(4px,env(safe-area-inset-right));min-width:44px;min-height:44px;height:44px;opacity:.55;z-index:14}
 .tc-show.uishow:active,.tc-show.uishow:focus{opacity:1}
 .tc-show.uishow[hidden]{display:none}
+
+/* desktop: the top bar fades out while the mouse is still (js/bf-touch.js wake) */
+.ui{transition:opacity .25s}
+.ui-idle .ui{opacity:0;pointer-events:none}
+/* phone in landscape (js/bf-touch.js update): the bar sits in the black area left of the picture, in two columns, and the SKIP / MENU buttons go to the bottom of that area; nothing covers the picture */
+.ui-side .ui{left:max(6px,env(safe-area-inset-left));right:auto;top:max(6px,env(safe-area-inset-top));width:calc(var(--sidew,200px) - 12px);max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:6px;flex-wrap:nowrap;opacity:1}
+.ui-side .ui>*{order:5}.ui-side #uiHide{order:1}.ui-side #back{order:2}.ui-side .ui .vol{order:3;grid-column:1/-1;min-width:0}.ui-side #savesBtn{order:4}.ui-side #toGate{order:6;grid-column:1/-1}.ui-side #reload{order:7}.ui-side #fs{order:8}
+.ui-side .ui .btn{min-width:0;padding:0 4px;font-size:16px;white-space:nowrap}
+.ui-side .ui .vol input[type=range]{width:auto;flex:1 1 0;min-width:0}
+.ui-side .vol output{min-width:0;font-size:14px}
+.ui-side .tc.side.l{justify-content:flex-end;padding-bottom:max(8px,env(safe-area-inset-bottom));box-sizing:border-box}
