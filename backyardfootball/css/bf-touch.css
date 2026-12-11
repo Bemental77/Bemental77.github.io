@@ -43,3 +43,9 @@
 .sh-g{display:grid;grid-template-columns:minmax(120px,32%) 1fr;gap:3px 10px;font-size:19px;font-family:bysbody}
 .sh-k{font-weight:700;color:#f8f8f8}.sh-v{opacity:.92}
 @media (max-width:560px){.sh-g{grid-template-columns:1fr}.sh-k{margin-top:4px}}
+
+/* HIDE ALL (js/bf-touch.js): the top bar and the touch buttons go, a small BAR tab stays */
+.ui-off .ui,.ui-off .tc,.ui-off .tc-show:not(.uishow){display:none !important}
+.tc-show.uishow{top:max(4px,env(safe-area-inset-top));bottom:auto;right:max(4px,env(safe-area-inset-right));min-width:44px;min-height:44px;height:44px;opacity:.55;z-index:14}
+.tc-show.uishow:active,.tc-show.uishow:focus{opacity:1}
+.tc-show.uishow[hidden]{display:none}

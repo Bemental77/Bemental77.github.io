@@ -13,6 +13,10 @@
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
   const st = { shown: false, collapsed: false, touchSeen: false, mode: '', skipSent: 0, menuSent: 0, clickSent: 0, legendAt: 0, sheetOpen: false };
   try { st.collapsed = localStorage.getItem('bf_tc_collapsed') === '1'; } catch (e) {}
+  // HIDE ALL: one switch hides the top bar (menu, volume, saves, reload, full) AND the touch buttons, so nothing is in the way of the picture; a small BAR tab brings them back.
+  // On a phone the bars start hidden the first time a game starts (until the player has chosen); the choice is kept.
+  let uiOff = false, uiPref = null; try { uiPref = localStorage.getItem('bf_ui_off'); } catch (e) {} uiOff = uiPref === '1';
+  const setUiOff = v => { uiOff = !!v; try { localStorage.setItem('bf_ui_off', uiOff ? '1' : '0'); } catch (e) {} uiPref = uiOff ? '1' : '0'; if (!uiOff) { st.collapsed = false; try { localStorage.setItem('bf_tc_collapsed', '0'); } catch (e) {} } update(); back(); };
   const cv = $('canvas'), gate = $('gate');
   const B = () => root.bf;
   const coarse = () => { try { return matchMedia('(pointer:coarse)').matches; } catch (e) { return false; } };
@@ -33,7 +37,7 @@
   function mk(id, main, sub, title) { const b = el('button', 'tc-b'); b.type = 'button'; b.id = id; b.title = title; b.setAttribute('aria-label', title); b.append(el('b', '', main), el('small', '', sub)); return b; }
   const bSkip = mk('tcSkip', 'SKIP', 'Esc', 'Skip the cutscene or dialog (Escape). Hold to keep skipping.'), bMenu = mk('tcMenu', 'MENU', 'F5', 'The game menu: save, load, options, quit (F5)');
   const bRight = mk('tcRight', 'RIGHT', 'right-click', 'Right click: the next tap is a right click'), bClick = mk('tcClick', 'CLICK', 'at pointer', 'Left click where the pointer is (advances a dialog)');
-  const bHelp = mk('tcHelp', '?', 'controls', 'Show all the controls'), bHide = mk('tcHide', 'HIDE', 'bar', 'Hide this bar');
+  const bHelp = mk('tcHelp', '?', 'controls', 'Show all the controls'), bHide = mk('tcHide', 'HIDE', 'all', 'Hide all the buttons and the volume (the BAR tab brings them back)');
   bRight.setAttribute('aria-pressed', 'false'); bRight.classList.add('toggle');
   L.append(bSkip, bMenu); R.append(bRight, bClick, bHelp, bHide);
 
@@ -51,7 +55,7 @@
   bRight.addEventListener('click', () => { B().armRight = !B().armRight; paintArm(); back(); });
   const hookArm = () => { if (B()) B().onArm = paintArm; };
   bHelp.addEventListener('click', () => sheet(true));
-  bHide.addEventListener('click', () => { st.collapsed = true; try { localStorage.setItem('bf_tc_collapsed', '1'); } catch (e) {} update(); back(); });
+  bHide.addEventListener('click', () => setUiOff(true));
   tcShow.addEventListener('click', () => { st.collapsed = false; try { localStorage.setItem('bf_tc_collapsed', '0'); } catch (e) {} update(); back(); });
 
   // ---- placement: in the black side areas when there are any (a phone in landscape), else a row over the bottom corners of the picture
@@ -73,11 +77,15 @@
   }
   function update() {
     const on = enabled() && running(); st.shown = on && !st.collapsed;
-    L.hidden = R.hidden = !st.shown; tcShow.hidden = !(on && st.collapsed);
+    if (on && !st.wasOn && uiPref === null && coarse()) { uiOff = true; } st.wasOn = on; // first game start on a phone: bars hidden
+    if (uiOff) st.shown = false;
+    L.hidden = R.hidden = !st.shown; tcShow.hidden = !(on && st.collapsed && !uiOff);
+    const ub = $('uiShow'); if (ub) ub.hidden = !uiOff;
+    document.documentElement.classList.toggle('ui-off', uiOff);
     if (on) place();
     document.documentElement.classList.toggle('tc-on', st.shown); document.documentElement.classList.toggle('tc-over', st.shown && st.mode === 'over');
   }
-  const mount = () => { document.body.append(L, R, tcShow); hookArm(); update(); };
+  const mount = () => { document.body.append(L, R, tcShow); hookArm(); const hb = $('uiHide'), sb = $('uiShow'); if (hb) hb.addEventListener('click', () => setUiOff(true)); if (sb) sb.addEventListener('click', () => setUiOff(false)); update(); };
   if (document.body) mount(); else addEventListener('DOMContentLoaded', mount);
   addEventListener('resize', update); if (root.visualViewport) root.visualViewport.addEventListener('resize', update); addEventListener('orientationchange', () => setTimeout(update, 250));
   addEventListener('touchstart', () => { if (!st.touchSeen) { st.touchSeen = true; update(); } }, { passive: true, capture: true });
@@ -90,7 +98,7 @@
     if (!enabled()) return; if (!legendEl) { legendEl = el('div', 'tc-legend'); legendEl.setAttribute('role', 'note'); legendEl.addEventListener('pointerdown', legendHide); document.body.append(legendEl); }
     legendEl.replaceChildren(); const l = (a, b) => { const d = el('div'); d.append(el('b', '', a), document.createTextNode(' ' + b)); legendEl.append(d); };
     l('Tap', 'click   ·   Drag  move the pointer   ·   Hold or 2nd finger  right-click');
-    l('SKIP', 'skips cutscenes and dialog   ·   MENU  the game menu   ·   ?  all the controls');
+    l('SKIP', 'skips cutscenes and dialog   ·   MENU  the game menu   ·   HIDE  clears the buttons and volume');
     legendEl.hidden = false; // under the top button bar, and under the "rotate your phone" hint when that is showing
     { const rt = $('rotate'), rb = rt && !rt.hidden ? rt.getBoundingClientRect().bottom : 0, ub = $('ui') ? $('ui').getBoundingClientRect().bottom : 52; legendEl.style.top = Math.ceil(Math.max(rb, ub) + 6) + 'px'; }
     st.legendAt = Date.now(); clearTimeout(legendT); legendT = setTimeout(legendHide, 9000);
@@ -113,7 +121,7 @@
       ['Tap the black side area', 'Also a click where the pointer is: tap anywhere to advance.'],
       ['SKIP button', 'Escape: skips the cutscene or dialog. Hold it to keep skipping.'],
       ['MENU button', 'F5: the game\'s own menu (save, load, options, quit).'],
-      ['HIDE / CONTROLS', 'Hide the button bar, and bring it back.'],
+      ['HIDE button', 'Hides every button and the volume so nothing is over the picture. The small BAR tab (top right) brings them back.'],
     ]);
     sec('Mouse', [['Click', 'Left click.'], ['Right click', 'Right click.']]);
     sec('Keyboard', [
@@ -144,5 +152,5 @@
     if (e.key === 'F10' && e.isTrusted && running()) { e.preventDefault(); e.stopImmediatePropagation(); sendMenu(); }
   }, true);
 
-  root.BFTouch = { state: st, show() { st.collapsed = false; st.touchSeen = true; update(); }, hide() { st.collapsed = true; update(); }, sheet, legend, update, sendEsc, sendMenu, sendClick };
+  root.BFTouch = { state: st, show() { st.collapsed = false; st.touchSeen = true; update(); }, hide() { setUiOff(true); }, showAll() { setUiOff(false); }, get uiOff() { return uiOff; }, sheet, legend, update, sendEsc, sendMenu, sendClick };
 })(window);
