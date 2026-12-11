@@ -334,7 +334,11 @@ export class InputManager {
       const v = st[ax], m = Math.abs(v), sg = Math.sign(v);
       if (a.age < 99) a.age++;
       if (m >= SNAP_STRONG) { a.dir = sg; a.age = 0; continue; }   // a real push: remember it
-      if (v !== 0 && a.dir !== 0 && sg !== a.dir && a.age <= SNAP_POLLS && m < SNAP_PASS) st[ax] = 0;                                         // weak, opposite, right after a fast release: spring overshoot
+      if (v !== 0 && a.dir !== 0 && sg !== a.dir && a.age <= SNAP_POLLS && m < SNAP_PASS) {
+        st[ax] = 0;                                                                                                                             // weak, opposite, right after a fast release: spring overshoot
+        // readPad already set the direction flags from the same axis (beyond +-0.5); battle.readInput turns them into a FULL +-1 stick when x and y are both 0, so clear them too
+        if (ax === 'x') { st.left = false; st.right = false; } else { st.up = false; st.down = false; }
+      }
     }
   }
   _clone(o) { const c = {}; for (const k of Object.keys(o)) c[k] = { ...o[k] }; return c; }

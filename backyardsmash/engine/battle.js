@@ -43,6 +43,9 @@ const K = {
   // ---- FEEL PASS (Melee-or-better): every number here is a deliberate choice, see tuneAttrs() ----
   ledgeMaxHang: 210, ledgeGetupLen: 30, ledgeRollLen: 32, ledgeAttackLen: 28,
   aerialLandScale: 0.75, landPlain: 2,
+  // GRIP PASS (the "world is on ice" fix): a full-speed run / dash release stops in brakeTicks ticks (Melee run-brake: 12-30 ticks, even its optimistic x2 bound is 6.1-15),
+  // a neutral stick stops a walk in idleBrake x traction, and traction is doubled while |speed| > walk speed (Melee: Traction page, landing / wait / attack states)
+  brakeTicks: 6, idleBrake: 2, walkTurnBrake: 2, airBrakeMin: 0.04, tractionPerRun: 0.06,
   // ROUND 2: ledge-stall cap. Grabs 1..ledgeFreshGrabs are normal; grabs past that give no invulnerability and refresh neither jumps nor up-B; once ledgeCount
   // reaches ledgeMaxGrabs the ledge cannot be grabbed again until the fighter touches the stage, is hit, or dies (ledgeCount is reset in _land / ledge arrival / _applyHit / respawn).
   ledgeFreshGrabs: 3, ledgeMaxGrabs: 5,
@@ -82,8 +85,10 @@ function tuneAttrs(a) {
   a.runMax = r1; a.dashInit = a.dashInit * (r1 / r0); a.runAccel = Math.max(a.runAccel * 1.3, 0.13);
   a.walkMax = clamp(a.walkMax * 1.05, 0.75, 1.3); a.walkAccel = Math.max(a.walkAccel, 0.12);
   a.traction = clamp(a.traction * 1.3, 0.07, 0.12);
+  a.traction = Math.min(0.16, Math.max(a.traction, K.tractionPerRun * a.runMax));   // grip never falls below 6% of run speed per tick (Melee median 5%), so fast runners are not the icy ones
   a.airMax = a.airMax * 1.1; a.airAccel = clamp(a.airAccel * 1.3, 0.07, 0.12);
-  a.airDodgeSpeed = a.airDodgeSpeed * 1.08;   // keeps the wavedash slide >= 20 u with the snappier traction
+  a.airBrake = Math.max(a.airFriction * 2, K.airBrakeMin, a.airMax / 26);   // neutral-stick air drift stops in <= 26 ticks from the air-speed cap (Melee 27-220); airFriction itself still governs stick-held decay
+  a.airDodgeSpeed = a.airDodgeSpeed * 1.5;   // GRIP PASS: landing friction doubles above walk speed, so the air dodge is faster to keep the wavedash slide >= 20 u
   a.landing = Math.min(a.landing, K.landPlain);
   return a;
 }
@@ -511,7 +516,10 @@ export class Battle {
     return f.moves.jab || FALLBACK_MOVE;
   }
   _hostile(a, b) { return a !== b && !(a.team != null && a.team === b.team); }
-  _friction(f, mul = 1) { f.mvx = approach(f.mvx, 0, f.attrs.traction * mul); }
+  // ground friction. Melee doubles traction while the speed is above walk speed (landing, waiting, attack states): a landing / shield-pushback / tumble-landing slide dies fast.
+  _friction(f, mul = 1) { const a = f.attrs; f.mvx = approach(f.mvx, 0, a.traction * (mul >= 1 && Math.abs(f.mvx) > a.walkMax ? Math.max(mul, 2) : mul)); }
+  // run / dash release: the speed is gone in brakeTicks ticks whatever the kid's run speed (constant decel, never below 2x traction)
+  _brakeRate(f, v) { return Math.max(f.attrs.traction * 2, v / K.brakeTicks); }
 
   _stepFighter(f) {
     f.age++;
@@ -627,13 +635,13 @@ export class Battle {
       const d = sgn(inp.x);
       if (d !== f.face) { f.face = d; f.turnT = K.turnFrames; }
       const target = d * a.walkMax * Math.min(1, Math.abs(inp.x) / 0.8);
-      const step = Math.abs(f.mvx) > Math.abs(target) ? a.traction : a.walkAccel;
+      const step = f.mvx * d < 0 ? a.walkAccel + a.traction * K.walkTurnBrake : (Math.abs(f.mvx) > Math.abs(target) ? a.traction * 2 : a.walkAccel);
       f.mvx = approach(f.mvx, target, step);
       const ns = f.turnT > 0 ? 'turn' : 'walk';
       if (f.turnT > 0) f.turnT--;
       if (f.state !== ns) { f.state = ns; f.stateT = 0; }
     } else {
-      this._friction(f);
+      this._friction(f, K.idleBrake);
       if (f.state !== 'idle') { f.state = 'idle'; f.stateT = 0; }
       f.turnT = 0;
     }
@@ -662,7 +670,7 @@ export class Battle {
     if (f.stateT <= K.dashDanceWindow && f.fxT <= K.dashFlickAge && f.fxDir === -f.dashDir && Math.abs(inp.x) >= K.dashThresh) { this._startDash(f, f.fxDir); return; }
     if (this._groundActions(f)) return;
     if (Math.abs(inp.x) > K.walkDeadzone && sgn(inp.x) === f.dashDir) f.mvx = approach(f.mvx, f.dashDir * a.runMax * Math.max(0.6, Math.min(1, Math.abs(inp.x))), a.runAccel);
-    else f.mvx = approach(f.mvx, 0, a.traction * 1.4);
+    else { f.mvx = approach(f.mvx, 0, this._brakeRate(f, a.runMax)); if (f.mvx === 0) { this._set(f, 'idle'); return; } }   // GRIP PASS: released and stopped = idle at once (was: stuck in 'dash' until the 15-tick timer)
     if (f.stateT > K.dashFrames) {
       if (Math.abs(inp.x) > K.walkDeadzone && sgn(inp.x) === f.dashDir) { f.skidFrom = 'run'; this._set(f, 'run'); this.emit('run', { x: f.x, y: f.y, slot: f.slot, dir: f.dashDir }); } else this._set(f, 'idle');
     }
@@ -680,7 +688,7 @@ export class Battle {
   _startSkid(f, dir) {
     const a = f.attrs;
     f.skidDir = dir; f.skidFrom = 'run';
-    f.skidDecel = dir ? Math.max(a.traction * 1.5, Math.abs(f.mvx) / Math.max(4, a.skidFrames)) : a.traction * 2;
+    f.skidDecel = this._brakeRate(f, Math.abs(f.mvx));
     this._set(f, 'skid');
     this.emit('skid', { x: f.x, y: f.y, slot: f.slot, dir: f.face });
   }
@@ -692,7 +700,7 @@ export class Battle {
     const x = inp.x;
     if (f.skidDir !== 0) {
       if (f.stateT >= K.skidTurnAt && Math.abs(x) >= K.dashThresh && sgn(x) === f.skidDir) { f.face = f.skidDir; this._startDash(f, f.skidDir); return; }
-      if (f.stateT > a.skidFrames) {
+      if (f.stateT > a.skidFrames || (f.mvx === 0 && f.stateT >= 2)) {   // GRIP PASS: leave the skid the tick the speed is gone, not after the full skidFrames
         if (Math.abs(x) >= 0.3 && sgn(x) === f.skidDir) { f.face = f.skidDir; if (Math.abs(x) >= K.dashThresh) this._startDash(f, f.skidDir); else this._set(f, 'walk'); }
         else this._set(f, 'idle');
       }
@@ -708,7 +716,7 @@ export class Battle {
   }
   _hJumpsquat(f) {
     const inp = f.inp, a = f.attrs, b = f.buf;
-    this._friction(f);
+    f.mvx = approach(f.mvx, 0, a.traction);
     // JUMP-CANCEL (Melee tech): grab / up-smash out of the jumpsquat, on the ground
     if (b.grab > 0) { b.grab = 0; this._startMove(f, 'grab', {}); return; }
     if (f.cBuf > 0 && f.cdy > 0.6 && Math.abs(f.cdx) < Math.abs(f.cdy)) { f.cBuf = 0; b.atk = 0; this._startMove(f, 'upSmash', { fromC: true }); return; }
@@ -880,9 +888,10 @@ export class Battle {
     const a = f.attrs, x = f.inp.x, mx = a.airMax * scale;
     if (Math.abs(x) > K.walkDeadzone) {
       const tgt = x * mx;
-      if (f.mvx * sgn(x) < Math.abs(tgt)) f.mvx = approach(f.mvx, tgt, a.airAccel);
+      if (f.mvx * sgn(x) < 0) f.mvx = approach(f.mvx, tgt, a.airAccel + a.airBrake);   // turning around in the air: accel + brake
+      else if (f.mvx * sgn(x) < Math.abs(tgt)) f.mvx = approach(f.mvx, tgt, a.airAccel);
       else f.mvx = approach(f.mvx, tgt, a.airFriction);
-    } else f.mvx = approach(f.mvx, 0, a.airFriction);
+    } else f.mvx = approach(f.mvx, 0, a.airBrake);
   }
   _fastFallCheck(f) {
     const a = f.attrs, inp = f.inp;
@@ -1130,7 +1139,7 @@ export class Battle {
   _hShield(f) {
     const a = f.attrs, inp = f.inp, b = f.buf;
     f.crouch = 0;
-    f.mvx = approach(f.mvx, 0, a.traction * 1.5);
+    this._friction(f, 1.5);
     if (!f.grounded) { this._set(f, 'fall'); return; }
     f.shieldHP -= K.shieldDecay;
     if (f.shieldHP <= 0) { this._shieldBreak(f); return; }
