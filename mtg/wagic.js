@@ -48,7 +48,7 @@ if (ENVIRONMENT_IS_NODE) {
 
 // --pre-jses are emitted after the Module integration code, so that they can
 // refer to Module (if they choose; they can also define Module)
-// include: C:\Users\Admin\AppData\Local\Temp\tmpicjmqbq_.js
+// include: C:\Users\Admin\AppData\Local\Temp\tmp_67ack1x.js
 if (!Module["expectedDataFileDownloads"]) Module["expectedDataFileDownloads"] = 0;
 
 Module["expectedDataFileDownloads"]++;
@@ -67,7 +67,7 @@ Module["expectedDataFileDownloads"]++;
       // web worker
       PACKAGE_PATH = encodeURIComponent(location.pathname.substring(0, location.pathname.lastIndexOf("/")) + "/");
     }
-    var PACKAGE_NAME = "C:/Users/Admin/Dev/wagic-wasm-j/eng/dist/wagic.data";
+    var PACKAGE_NAME = "C:/Users/Admin/Dev/wagic-wasm/dist/wagic.data";
     var REMOTE_PACKAGE_BASE = "wagic.data";
     var REMOTE_PACKAGE_NAME = Module["locateFile"] ? Module["locateFile"](REMOTE_PACKAGE_BASE, "") : REMOTE_PACKAGE_BASE;
     var REMOTE_PACKAGE_SIZE = metadata["remote_package_size"];
@@ -515,9 +515,9 @@ Module["expectedDataFileDownloads"]++;
           // canOwn this data in the filesystem, it is a slice into the heap that will never change
           Module["FS_createDataFile"](name, null, data, true, true, true);
         }
-        Module["removeRunDependency"]("datafile_C:/Users/Admin/Dev/wagic-wasm-j/eng/dist/wagic.data");
+        Module["removeRunDependency"]("datafile_C:/Users/Admin/Dev/wagic-wasm/dist/wagic.data");
       }
-      Module["addRunDependency"]("datafile_C:/Users/Admin/Dev/wagic-wasm-j/eng/dist/wagic.data");
+      Module["addRunDependency"]("datafile_C:/Users/Admin/Dev/wagic-wasm/dist/wagic.data");
       if (!Module["preloadResults"]) Module["preloadResults"] = {};
       Module["preloadResults"][PACKAGE_NAME] = {
         fromCache: false
@@ -4573,7 +4573,7 @@ Module["expectedDataFileDownloads"]++;
   });
 }))();
 
-// end include: C:\Users\Admin\AppData\Local\Temp\tmpicjmqbq_.js
+// end include: C:\Users\Admin\AppData\Local\Temp\tmp_67ack1x.js
 var programArgs = [];
 
 var thisProgram = "./this.program";
