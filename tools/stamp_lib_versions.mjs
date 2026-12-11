@@ -37,6 +37,7 @@ const PAGES = [
   'dreamcast_multiplayer.html', 'gamecube_multiplayer.html', 'ps1_multiplayer.html',
   'snes_multiplayer.html', 'genesis_multiplayer.html', 'gba_multiplayer.html',
   'n64_multiplayer.html', 'multiplayer.html', 'mp4-native.html',
+  'magic.html',                      // Wagic by link: same stamp reason as the Arena (two players on different libs are told apart)
   'pokemonarena/battle.html',        // online play: two players on different builds are told apart by this stamp
 ];
 
