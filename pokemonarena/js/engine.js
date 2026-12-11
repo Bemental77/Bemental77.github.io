@@ -744,7 +744,18 @@ export class Battle {
       delete mon.v.rch;
       return;
     }
-    if (!this.canAct(a.s, a)) { return; }
+    if (!this.canAct(a.s, a)) {
+      // a charging user that cannot act on its strike turn (flinch, sleep, freeze, paralysis, confusion, love, truant, Taunt, Gravity ...) loses the charge: without this
+      // the semi-invulnerable state never ended (the user was untouchable for turns, then struck for free) and Sky Drop kept its target lifted.
+      if (a.second) {
+        const had = !!mon.v.sinv;
+        delete mon.v.chg; delete mon.v.sinv;
+        const foe = this.act(a.s ^ 1);
+        if (foe && foe.v.held) { delete foe.v.held; had || this.emit({ t: 'volatile-end', s: a.s ^ 1, m: foe.slot, v: 'airborne' }); }
+        if (had) this.emit({ t: 'volatile-end', s: a.s, m: mon.slot, v: 'airborne' });
+      }
+      return;
+    }
     const mvId = a.struggle ? this.D.moveByName.Struggle : a.mv;
     if (a.second) { delete mon.v.chg; }
     // a normal selected move clears the one-shot lock flags that depend on repeating

@@ -349,6 +349,13 @@ class Run {
         else this.placeholder();
       }
       if (!dense) for (let id = 0; id < 64; id++) if (!keep.has(id)) eng.call(A.fn.destroySprite, [A.sprites + id * 0x44]);
+      // ctx.<attacker|target|bystander>.hidden: a battler that is OFF screen when the run starts (the semi-invulnerable turn of Fly / Dig / Dive / Bounce / Shadow Force /
+      // Phantom Force / Sky Drop: the ROM's first-turn script hides the user and relies on that state lasting into the second turn, whose script ends with `visible`).
+      for (let b = 0; b < 2; b++) {
+        if (!(mons[b] && mons[b].hidden)) continue;
+        const sid = mem.ewU8(A.battlerSpriteIds + b);
+        if (sid < 64) mem.setEwU8(A.sprites + sid * 0x44 + 0x3e, mem.ewU8(A.sprites + sid * 0x44 + 0x3e) | 4);
+      }
     }
     // The battle the animation runs in may hold other OBJ palettes (a wild battle has fewer healthbox palettes than the trainer battle) and leave other register values behind
     // (BG2CNT priority, WIN0): ctx.paletteTags = the 16 sSpritePaletteTags words, ctx.reservedPalettes = the reserved count, ctx.io = { registerOffset: value } for the GPU registers.
@@ -380,6 +387,9 @@ class Run {
       eng.call(A.fn.launch, [1, 1]);
       mem.setEwU32(A.anim, buf);
     } else eng.call(A.fn.launch, [KIND_TYPE[kind], id]);
+    // gAnimMoveTurn (battle-anim block + 0x20; bit 0 = the SECOND turn of a two-turn move): the script's `ifelse` (opcode 0x11, handler 0x0802985c) picks the charge or the strike
+    // animation from it (Fly, Dig, Dive, Bounce, Shadow Force, Phantom Force, Sky Drop, Razor Wind, Skull Bash, Sky Attack, Solar Beam). Nothing wrote it, so the strike turn replayed the charge.
+    mem.setEwU8(A.anim + 0x20, ctx.turn ? 1 : 0);
     for (let i = 0; i < 8; i++) mem.setEwU16(A.animArgs + 2 * i, i < args.length ? args[i] : 0);   // the script reads its arguments from here, after the launch cleared them
     for (let b = 0; b < 2; b++) { const bm = (ctx.battleMons && ctx.battleMons[b]) || {}; mem.setEwU16(A.animBattlerSpecies + 2 * b, bm.species === undefined ? ((mons[b] || att).species || 4) : bm.species); }   // gAnimBattlerSpecies: LaunchBattleAnimation fills it from the party (empty here)
     this.sprites = A.sprites;

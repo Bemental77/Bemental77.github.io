@@ -1196,7 +1196,7 @@ export const MOVE_KINDS = {
   smackdown: {
     dmg: true,
     prep(c) { c.groundsFlying = c.mv.name === 'Thousand Arrows'; },
-    after(c) { const t = c.target; if (t.hp > 0 && !c.subHit) { t.v.smack = 1; delete t.v.mag; if (t.v.sinv === 'air') { delete t.v.sinv; delete t.v.chg; } } },
+    after(c) { const t = c.target; if (t.hp > 0 && !c.subHit) { t.v.smack = 1; delete t.v.mag; if (t.v.sinv === 'air') { delete t.v.sinv; delete t.v.chg; c.b.emit({ t: 'volatile-end', s: c.ts, m: t.slot, v: 'airborne' }); } } },
   },
   spite: {
     use(c) {
