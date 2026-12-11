@@ -168,7 +168,10 @@ export function applyDI(v, stickX, stickY) {
   if (sl < 0.2 || sp < 1e-9) return { vx: v.vx, vy: v.vy };
   const dx = v.vx / sp, dy = v.vy / sp;
   const perp = clamp(dx * stickY - dy * stickX, -1, 1);          // + = stick is counter-clockwise of the launch direction
-  const a = ((DI_MAX_DEG * Math.PI) / 180) * perp;
+  // Melee: knockback within 17 degrees of the horizontal / vertical axis can only be DI-ed to a lesser degree (tan 17 = 0.3057): 50% on the axis, 100% at 17 degrees
+  const ax = Math.abs(dx), ay = Math.abs(dy), near = ax < ay ? ax / (ay || 1) : ay / (ax || 1);
+  const axisK = near >= 0.30573 ? 1 : 0.5 + 0.5 * (near / 0.30573);
+  const a = ((DI_MAX_DEG * Math.PI) / 180) * perp * axisK;
   const c = dcos(a), s = dsin(a);
   return { vx: v.vx * c - v.vy * s, vy: v.vx * s + v.vy * c };
 }
@@ -185,8 +188,9 @@ export function asdiOffset(stickX, stickY) {
   return { dx: (stickX / sl) * ASDI_DIST, dy: (stickY / sl) * ASDI_DIST };
 }
 export function shieldStunFrames(damage) { return Math.floor(damage * 0.45 + 2); }
-export function shieldPushback(damage) { return Math.min(1.6, 0.28 + 0.07 * damage); }
-export function shieldDamage(damage) { return damage * 1.0; }
+// Melee: defender slides min(2, (floor(d)*0.09+0.4) * 0.6), 1.0 instead of 0.6 on a power shield; the shield takes 0.7 x damage
+export function shieldPushback(damage, power) { return Math.min(2, (Math.floor(damage) * 0.09 + 0.4) * (power ? 1 : 0.6)); }
+export function shieldDamage(damage) { return damage * 0.7; }
 export function shieldRadius(shield01, attrs) {
   const h = (attrs && attrs.height > 0) ? attrs.height : DEF_H;
   return Math.max(1.4, h * 0.62 * (SHIELD.minFrac + (1 - SHIELD.minFrac) * clamp(shield01, 0, 1)));

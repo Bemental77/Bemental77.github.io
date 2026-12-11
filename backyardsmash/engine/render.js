@@ -170,9 +170,12 @@ export class View {
     if (cam.minX != null) this._tx = clamp(this._tx, cam.minX, cam.maxX);
     if (cam.minY != null) this._ty = clamp(this._ty, cam.minY, cam.maxY);
     // smoothing: centre / zoom in 0.05 / zoom out 0.12 per 60 Hz tick (frame-rate independent: dt is in ticks, fractional with render interpolation)
-    const kc = this.snap ? 1 : 1 - Math.pow(1 - CAMC.follow, dt);
-    const kz = this.snap ? 1 : 1 - Math.pow(1 - (this._tz < this.zoom ? 0.12 : 0.05), dt);
-    this.cx += (this._tx - this.cx) * kc; this.cy += (this._ty - this.cy) * kc; this.zoom += (this._tz - this.zoom) * kz;
+    // GATE-VISUAL: x follows faster than y (a run stops gliding sooner; jumps do not bob the horizon) and the zoom change per tick is slew-limited (CAMC.zoomSlew), so no zoom pops
+    const kx = this.snap ? 1 : 1 - Math.pow(1 - CAMC.follow, dt), ky = this.snap ? 1 : 1 - Math.pow(1 - CAMC.followY, dt);
+    const kz = this.snap ? 1 : 1 - Math.pow(1 - (this._tz < this.zoom ? CAMC.zoomOut : CAMC.zoomIn), dt);
+    const slew = this.snap ? 1e9 : CAMC.zoomSlew * dt, z0 = this.zoom;
+    this.cx += (this._tx - this.cx) * kx; this.cy += (this._ty - this.cy) * ky;
+    this.zoom = clamp(z0 + (this._tz - z0) * kz, z0 * (1 - slew), z0 * (1 + slew));
     if (Math.abs(this._tx - this.cx) < 0.002) this.cx = this._tx;
     if (Math.abs(this._ty - this.cy) < 0.002) this.cy = this._ty;
     if (Math.abs(this._tz - this.zoom) < 0.00005) this.zoom = this._tz;
@@ -189,10 +192,9 @@ export class View {
       if (lo <= hi) cx = clamp(cx, lo, hi);
       lo = y1 + hm - hhU; hi = y0 - hm + hhU - hudU / ppu;               // ... and inside the height above the HUD strip
       if (lo <= hi) cy = clamp(cy, lo, hi); else if (cy < hi) cy = hi; else if (cy > lo) cy = lo;
-      if (z !== this.zoom || cx !== this.cx || cy !== this.cy) {         // a violation: close ~60% of the gap per tick (fast, but not a one-frame camera snap)
-        const big = Math.abs(z - this.zoom) > 0.3 || Math.abs(cx - this.cx) > 24 || Math.abs(cy - this.cy) > 24;   // a respawn appearing outside the view: cut to it
-        const kh = this.snap || big ? 1 : 1 - Math.pow(1 - CAMC.hardK, dt);
-        this.zoom += (z - this.zoom) * kh; this.cx += (cx - this.cx) * kh; this.cy += (cy - this.cy) * kh;
+      if (z !== this.zoom || cx !== this.cx || cy !== this.cy) {         // a violation: close most of the gap per tick, but the ZOOM step stays slew-limited (no zoom pops; a respawn from above no longer cuts)
+        const kh = this.snap ? 1 : 1 - Math.pow(1 - CAMC.hardK, dt), hs = this.snap ? 1e9 : CAMC.zoomSlewHard * dt, zz = this.zoom;   // the slew budget is measured from the zoom at the START of this update (soft + hard steps together stay <= 3.9%)
+        this.zoom = clamp(zz + (z - zz) * kh, z0 * (1 - hs), z0 * (1 + hs)); this.cx += (cx - this.cx) * kh; this.cy += (cy - this.cy) * kh;
       }
     }
     this.snap = false;
@@ -200,7 +202,8 @@ export class View {
   }
 }
 // zoomFloor 0.7 (was 0.52): at 0.52 a strong launch pulled the camera out to 4x smaller than the normal 2.1 zoom (both fighters ~30 px tall for ~60 ticks). 0.7 still shows the whole main stage (>= 292 u wide at 1280 px); a fighter launched beyond it is shown by the off-screen arrow.
-const CAMC = { zoomCeil: 2.2, zoomFloor: 0.7, mx: 15, myTop: 12, myBot: 6, hud: 0.12, minW: 40, minH: 20, hard: 4.5, follow: 0.09, hardK: 0.8, lookV: 1.2, lookT: 8, lookMax: 14 };
+// GATE-VISUAL: follow 0.09 -> 0.17 (x) / 0.11 (y); zoom in 0.05 -> 0.06, out 0.12 (now slew-limited to 3.8%/tick, hard rule 3.9%); zoomFloor 0.7 -> 0.95 (fighters never below ~7.6% of a 720 px screen)
+const CAMC = { zoomCeil: 2.2, zoomFloor: 0.95, mx: 15, myTop: 12, myBot: 6, hud: 0.12, minW: 40, minH: 20, hard: 4.5, follow: 0.17, followY: 0.11, zoomIn: 0.06, zoomOut: 0.12, zoomSlew: 0.038, zoomSlewHard: 0.039, hardK: 0.8, lookV: 1.2, lookT: 8, lookMax: 14 };
 
 // ================================================================ per-battle render state
 const RS = new WeakMap();
@@ -788,9 +791,11 @@ function drawFighterBody(ctx, R, battle, view, f, pf, tNow) {
   let xf = pf.xf;
   if (!xf || xf.kid !== kid) xf = pf.xf = { cur, from: null, t0: 0, d: 2.5, seen: R.vt, kid };
   else if (cur.fi !== xf.cur.fi || cur.flip !== xf.cur.flip) {
-    if (R.vt - xf.seen < 3 && cur.flip === xf.cur.flip && f.state !== 'rebirth' && !(P.alpha < 1)) {
+    // GATE-VISUAL: a crossfade only runs when the pose change would otherwise POP by more than POP_MIN of the body height (popFrac below); small changes just cut cleanly (no ghost layer),
+    // and the fades are shorter (hit 1.2, out of a move 3, other 2 ticks; was 1.5 / 4 / 2.5) so the second exposure is gone before it reads as a smear.
+    if (R.vt - xf.seen < 3 && cur.flip === xf.cur.flip && f.state !== 'rebirth' && !(P.alpha < 1) && popFrac(kid, xf.cur, cur) > POP_MIN) {
       xf.from = xf.cur; xf.t0 = R.vt;
-      xf.d = P.name === 'hit' || P.name === 'tumble' ? 1.5 : (xf.cur.mv && !cur.mv ? 4 : 2.5);
+      xf.d = P.name === 'hit' || P.name === 'tumble' ? 1.2 : (xf.cur.mv && !cur.mv ? 3 : 2);
     } else xf.from = null;
   }
   xf.cur = cur; xf.seen = R.vt;
@@ -818,6 +823,17 @@ function drawFighterBody(ctx, R, battle, view, f, pf, tNow) {
   return { X, Y, scale, P };
 }
 
+// how far the drawn silhouette jumps between two poses, as a fraction of the body height: the largest edge move (left / right / top / bottom of the frame rect, sprite px, relative to the feet) plus
+// the body offset change (world u / 9.2 u), over the taller frame. Render-only; reads sprite metadata, never sim state.
+const POP_MIN = 0.15;
+function popFrac(kid, a, b) {
+  const fa = (kid.frames && kid.frames[a.fi]) || null, fb = (kid.frames && kid.frames[b.fi]) || null;
+  if (!fa || !fb) return 1;
+  const H0 = Math.max(1, -fa.oy, -fb.oy, fa.h, fb.h) ;
+  const e = Math.max(Math.abs(fa.ox - fb.ox), Math.abs(fa.ox + fa.w - fb.ox - fb.w), Math.abs(fa.oy - fb.oy), Math.abs(fa.oy + fa.h - fb.oy - fb.h)) / H0;
+  const d = Math.max(Math.abs((a.ox || 0) - (b.ox || 0)), Math.abs((a.oy || 0) - (b.oy || 0))) / 9.2 + Math.abs((a.rot || 0) - (b.rot || 0)) * 0.5;
+  return e + d;
+}
 function drawSlash(ctx, R, view, f, pf, tNow) {
   const m = f.move; if (!m) return;
   const cur = slashBoxes(f);
@@ -999,13 +1015,17 @@ function drawHUD(ctx, R, battle, w, h) {
       const pct = Math.max(0, f.pct || 0), ip = Math.floor(pct), tenth = Math.floor((pct - ip) * 10);
       const bounce = pf.bounce, sizeBase = 46 * s * (1 + 0.34 * bounce + (bounce > 0.4 ? 0.05 * Math.sin(R.frame * 1.5) : 0));
       const colr = pctColor(pct), txt = String(ip);
-      const wInt = textW(ctx, txt, sizeBase), wDec = textW(ctx, '.' + tenth, sizeBase * 0.42), wPct = textW(ctx, '%', sizeBase * 0.42);
+      // GATE-VISUAL: on a narrow (phone, 3-4 players) plate the tenth digit is dropped and the whole number gets 12% larger, so the percent reads at arm's length
+      const cssK = ctx.canvas && ctx.canvas.clientWidth ? ctx.canvas.clientWidth / w : 1;   // the canvas is CSS-scaled on a phone (1280 px backing store shown at 844 px): judge the plate by the pixels the player sees
+      const narrow = pw * cssK < 125, decS = narrow ? '' : '.' + tenth;
+      const sizeB = narrow ? sizeBase * 1.12 : sizeBase;
+      const wInt = textW(ctx, txt, sizeB), wDec = decS ? textW(ctx, decS, sizeB * 0.42) : 0, wPct = textW(ctx, '%', sizeB * 0.5);
       const totalW = wInt + wDec + wPct;
       let px = rx - totalW;
       const by = base - 14 * s - bounce * 6 * s;
-      bigText(ctx, txt, px, by, sizeBase, colr, { align: 'left', base: 'middle', stroke: 0.15 });
-      bigText(ctx, '.' + tenth, px + wInt, by + sizeBase * 0.2, sizeBase * 0.42, colr, { align: 'left', stroke: 0.2 });
-      bigText(ctx, '%', px + wInt + wDec, by + sizeBase * 0.2, sizeBase * 0.42, '#ffffff', { align: 'left', stroke: 0.2 });
+      bigText(ctx, txt, px, by, sizeB, colr, { align: 'left', base: 'middle', stroke: 0.15 });
+      if (decS) bigText(ctx, decS, px + wInt, by + sizeB * 0.2, sizeB * 0.42, colr, { align: 'left', stroke: 0.2 });
+      bigText(ctx, '%', px + wInt + wDec, by + sizeB * 0.2, sizeB * 0.5, '#ffffff', { align: 'left', stroke: 0.2 });
     }
     // stocks
     const stk = Math.max(0, f.stocks | 0), sy0 = db - 11 * s, sx0 = pcx + pr + 10 * s, ir = 7.2 * s;

@@ -46,7 +46,7 @@ export class FX {
     }
     // the flash is about the size of the hitbox, NOT of the fighter: r = 1.6 + 0.9*power (power capped at 2.4) -> outer diameter 0.6 .. 0.9 body heights (was 3.4 + 2.7*power = up to 1.9 bodies, opaque from frame 1)
     // it grows in over 3 ticks (age) and is gone in 6-7 so the victim stays readable
-    const r = 1.6 + Math.min(power, 2.4) * 0.9;
+    const r = 1.2 + Math.min(power, 2.4) * 0.62;   // GATE-VISUAL: was 1.6 + 0.9*power (outer star up to 0.9 body heights over the victim): now 0.45..0.63 body heights (diameter = r*2.2)
     this.stars.push({ x, y, r, rot: rnd() * 1.6, drot: 0.05, life: 6 + Math.min(1, power | 0), max: 7, age: 0, c: color, c2: '#fff', pts: power > 1.6 ? 10 : 8, inner: 0.3 });
     this.rings.push({ x, y, r: 1, dr: (4.2 + power * 2.6) / 9, life: 9, max: 9, c: '#fff', w: 0.5 + power * 0.25, a: 0.9 });
     if (power >= 1.5 && hasDir) { // long slash line along the hit direction (heavy hits)
@@ -113,7 +113,7 @@ export class FX {
   }
   // KO star blast. (x,y) = point at the blast-zone edge (world u); ang = exit direction in radians (y up). Clamped onto the screen edge at draw time.
   koBlast(x, y, ang, color = '#fff', power = 1) {
-    this.kos.push({ x, y, ang, c: color, life: 58, max: 58, power, seed: rnd() * 6 });
+    this.kos.push({ x, y, ang, c: color, life: 34, max: 34, power, seed: rnd() * 6 });
     cap(this.kos, MAX_KOS);
     this.shake(15 * power); this.flash(0.35, '#fff'); this.punch(0.05);
   }
@@ -196,15 +196,15 @@ export class FX {
       ctx.save();
       ctx.globalAlpha = fade;
       // ring (ISO dotted ring)
-      const d = (30 + 190 * ex) * sc * p.power * 1.1;
+      // GATE-VISUAL: sized from the FIGHTER's on-screen height (F = 9.2 u in px, clamped 44..120 px at 720 p) and shorter (34 ticks, was 58): the whole burst is ~1.1 fighter heights (was ~2 at the old sizes, up to ~300 px)
+      const F = clamp(9.2 * view.pxPerU, 44 * sc, 120 * sc), pw = Math.min(1.15, p.power);
+      const d = (0.4 + 0.8 * ex) * F * pw;
       drawRing(ctx, ax, ay, d, d, p.c, 1);
-      // star (ISO star, two layers)
-      const r = (22 + 64 * ex) * sc * p.power;   // was 26 + 120*ex: a 250 px blob clamped half off the corner; now at most ~0.9 body heights
+      const r = (0.13 + 0.24 * ex) * F * pw;
       drawStar(ctx, ax, ay, r * 2.2, p.c, p.seed + t * 1.4, 1);
       drawStar(ctx, ax, ay, r * 1.3, '#ffffff', p.seed - t * 2.1, 1);
-      // rays (ISO whoosh crescents radiating from the star)
-      for (let i = 0; i < 14; i++) {
-        const a = p.seed + (i / 14) * TAU, r0 = (40 + 80 * ex) * sc * p.power, len = (24 + 50 * (1 - t)) * sc;
+      for (let i = 0; i < 12; i++) {
+        const a = p.seed + (i / 12) * TAU, r0 = (0.28 + 0.3 * ex) * F * pw, len = (0.16 + 0.26 * (1 - t)) * F * pw;
         drawSwoosh(ctx, ax + Math.cos(a) * (r0 + len * 0.5), ay + Math.sin(a) * (r0 + len * 0.5), Math.max(8, len * 1.4), a, null, 1);
       }
       ctx.restore();

@@ -580,6 +580,24 @@ export function buildAttrs(a, stats) {
 // ======================================================================================
 // 5. buildMoveset
 // ======================================================================================
+// GATE-SIM frame pass (Melee reference rows in the gate): applied to every kid after the per-kid styling so the roster keeps its spread
+// but the median startup / first actionable tick of these normals matches Melee. [startup delta, total delta, startup floor].
+const MELEE_PASS = {
+  dashAttack: [-2, -2, 3], upTilt: [0, -2, 3], downTilt: [0, -1, 3], forwardSmash: [-4, -7, 8], upSmash: [-3, -5, 6],
+  downSmash: [-2, -2, 5], forwardAir: [-4, -2, 4], downAir: [-6, -1, 4],
+};
+function meleePass(slot, mv) {
+  const p = MELEE_PASS[slot];
+  if (!p) return;
+  const ns = Math.max(p[2], mv.startup + p[0]), d = mv.startup - ns, oldT = mv.total;
+  if (d > 0) {
+    mv.startup = ns; mv.hitEnd -= d;
+    for (const b of mv.boxes || []) { if (b.t0 != null) b.t0 = Math.max(ns, b.t0 - d); if (b.t1 != null) b.t1 = Math.max(ns, b.t1 - d); }
+  }
+  mv.total = Math.max(mv.hitEnd + 5, oldT + p[1]);
+  if (mv.autoCancel) mv.autoCancel = { before: clamp(mv.autoCancel.before, 2, Math.max(2, mv.startup)), after: clamp(mv.autoCancel.after + (mv.total - oldT), mv.hitEnd, mv.total - 1) };
+}
+
 // kidInfo = kids.json entry {id, rosterId, name, label, stats}; data = loaded movesets.json table ({rosterId: normalized}) or null
 export function buildMoveset(kidInfo, data) {
   const info = kidInfo || {};
@@ -603,6 +621,7 @@ export function buildMoveset(kidInfo, data) {
     const mv = buildMove(slot, e, ctx);
     if (kit && !nm) SP.styleMove(slot, mv, kit, SPEC[slot].lim);
     if (kit && kit.sp && kit.sp[slot]) { SP.applySpecial(slot, mv, kit.sp[slot], { has: !!e }); if (!e) mv.name = mv.spLabel || mv.name; }
+    meleePass(slot, mv);
     moves[slot] = mv;
   }
   if (kit && !nm) {                                   // keep jab <= ftilt <= fsmash startup after the archetype styling

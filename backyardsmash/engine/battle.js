@@ -35,10 +35,11 @@ const K = {
   airDodgeDecay: 0.9, airDodgeIntang: [4, 29], wavedashLag: 10, helplessLagUp: 30, helplessLagDodge: 10, helplessDrift: 0.4,
   shieldDecay: 0.28, shieldRegen: 0.07, shieldRelease: 5, shieldReleaseActAt: 2, powerShieldWindow: 3, shieldMin: 0.1,
   rollIntang: [4, 19], spotIntang: [3, 17],
-  groundLaunchKB: 32, flinchTumbleKB: 55, knockdownKB: 40, bounceSpeed: 2.4, bounceMul: 0.8,
+  groundLaunchKB: 32, flinchTumbleKB: 80, knockdownKB: 40, bounceSpeed: 2.4, bounceMul: 0.8,
   knockdownLie: 28, knockdownAuto: 42, getupStandLen: 25, getupRollLen: 30,
   respawnWaitMax: 270, respawnActAfter: 30, respawnInvuln: 150, respawnDelay: 80, koCredit: 360,
-  grabBase: 120, grabMin: 40, mashReduce: 12,
+  grabBase: 76, grabPerPct: 1.6, mashReduce: 6,   // Melee: floor(76 + 1.6*pct - 15*h) (h = 0 here), each mash takes 6 ticks off
+  throwInvuln: 8, staleQ: 9, staleW: [0.09, 0.08, 0.07, 0.06, 0.05, 0.04, 0.03, 0.02, 0.01], hangLow: 660, hangHigh: 480, hitFloorBounce: 0.8, throwWeight: 100,
   hitlagCap: 20,
   // ---- FEEL PASS (Melee-or-better): every number here is a deliberate choice, see tuneAttrs() ----
   ledgeMaxHang: 210, ledgeGetupLen: 30, ledgeRollLen: 32, ledgeAttackLen: 28,
@@ -205,6 +206,7 @@ export class Battle {
       hh.i(f.techBuf); hh.i(f.techLock); hh.i(f.ledgeCount); hh.i(f.ledgeT); hh.i(f.ledgeLockT); hh.i(f.dropT); hh.i(f.downHeld); hh.i(f.fxT); hh.i(f.fyT);
       hh.i(f.fxDir); hh.i(f.fyDir); hh.i(f.fxCond); hh.i(f.fyCond); hh.i(f.cBuf); hh.i(f.turnT); hh.i(f.noLedgeT); hh.i(f.landT); hh.i(f.landAct); hh.i(f.dizzyT); hh.i(f.mashN);
       hh.i(f.pummelCool); hh.i(f.flashT); hh.i(f.comboHits); hh.i(f.lastHitT); hh.i(f.tauntIdx); hh.i(f.voiceCool); hh.i(f.age); hh.i(f.skidDir); hh.i(f.dashDir);
+      hh.s(f.stale.join(',')); hh.n(f.throwSp); hh.i(f.moveSeq); hh.i(f.staleSeq);
       hh.i(f.rollDir); hh.i(f.helplessLag); hh.i(f.recoverEnd); hh.i(f.techDir); hh.i(f.getupDir); hh.i(f.throwDir);
       hh.b(f.grounded); hh.b(f.onPlat); hh.b(f.fastFall); hh.b(f.helpless); hh.b(f.upUsed); hh.b(f.jumpedAir); hh.b(f.dead); hh.b(f.out); hh.b(f.chargeHeld);
       hh.b(f.chargeDone); hh.b(f.airDodgeUsed); hh.b(f.bounced); hh.b(f.squatRel); hh.b(f.intangible); hh.b(f.invincible); hh.b(f.tapJump); hh.b(f.cSmash);
@@ -214,7 +216,7 @@ export class Battle {
       const inp = f.inp; hh.n(inp.x); hh.n(inp.y); hh.n(inp.cx); hh.n(inp.cy); hh.b(inp.atk); hh.b(inp.spc); hh.b(inp.jump); hh.b(inp.shield); hh.b(inp.grab); hh.b(inp.taunt);
       hh.n(f.xHist[0]); hh.n(f.xHist[1]); hh.n(f.xHist[2]); hh.n(f.yHist[0]); hh.n(f.yHist[1]); hh.n(f.yHist[2]);
       hh.i(f.held ? f.held.idx : -1); hh.i(f.heldBy ? f.heldBy.idx : -1); hh.i(f.lastHitBy ? f.lastHitBy.idx : -1);
-      if (f.pend) { hh.b(true); hh.n(f.pend.vx); hh.n(f.pend.vy); hh.n(f.pend.kb); hh.b(f.pend.air); } else hh.b(false);
+      if (f.pend) { hh.b(true); hh.n(f.pend.vx); hh.n(f.pend.vy); hh.n(f.pend.kb); hh.b(f.pend.air); hh.n(f.pend.sx || 0); hh.n(f.pend.sy || 0); } else hh.b(false);
       if (f.climb) { hh.b(true); hh.s(f.climb.kind); hh.i(f.climb.t); hh.i(f.climb.N); } else hh.b(false);
       if (parts) parts['p' + f.idx] = hh.h >>> 0;
     }
@@ -258,7 +260,7 @@ export class Battle {
       pend: null, hitSet: new Map(), buf: { atk: 0, spc: 0, jump: 0, grab: 0, shield: 0, taunt: 0 }, atkSmash: null, cBuf: 0, cdx: 0, cdy: 0, cSmash: false,
       xHist: [0, 0, 0], yHist: [0, 0, 0], cmPrev: 0, fxT: 99, fxDir: 0, fyT: 99, fyDir: 0, sdiMark: -1,
       techBuf: 0, techLock: 0, techKind: null, techWall: 0, knockT: 0, getupKind: null, getupDir: 0, climb: null, ledgeCount: 0, ledgeLockId: null, ledgeLockT: 0,
-      ledgeInv: 0, dropT: 0, downHeld: 0, holdT: 0, pummelCool: 0, mashN: 0, dizzyT: 0, tauntIdx: 0, respawnWait: 0, respawnPlat: null, elimOrder: 0, invuln: 0,
+      stale: [], moveSeq: 0, staleSeq: -1, throwSp: 1, ledgeInv: 0, dropT: 0, downHeld: 0, holdT: 0, pummelCool: 0, mashN: 0, dizzyT: 0, tauntIdx: 0, respawnWait: 0, respawnPlat: null, elimOrder: 0, invuln: 0,
       tapJump: ctl === 'cpu' ? false : (p.tapJump != null ? !!p.tapJump : tapJumpDefault(this.config, ctl)), age: 0, lastLandT: -99, voiceCool: 0, sideUsed: false, throwDir: 0, spawn: null,
       fxCond: 0, fyCond: 0, turnT: 0, noLedgeT: 0, skidFrom: null, squatRel: false, bounced: false, techDir: 0, recoverEnd: 0, chargeDone: false, hitBoxes: null, ledgeFrom: null, hang: null,
     };
@@ -842,7 +844,7 @@ export class Battle {
     f.grounded = true; f.surf = surf; f.onPlat = surf.kind === 'plat'; f.y = surf.y;
     f.jumpsLeft = a.airJumps; f.upUsed = false; f.airDodgeUsed = false; f.fastFall = false; f.helpless = false; f.sideUsed = false;
     f.ledgeCount = 0; f.dropT = 0; f.jumpedAir = false; f.lastLandT = this.t; f.mvy = 0; f.noLedgeT = 0;
-    if (s === 'hitstun' || s === 'tumble') { this._landHitstun(f, pvx, f.ky < 0 ? f.ky : Math.max(pvy, -1)); return; }
+    if (s === 'hitstun' || s === 'tumble') { this._landHitstun(f, pvx, f.ky < 0 ? f.ky : Math.max(pvy, -1), pvy); return; }
     f.mvx += f.kx; f.kx = 0; f.ky = 0;
     const hard = pvy < -1.2;
     this.emit('land', { x: f.x, y: f.y, slot: f.slot, hard });
@@ -953,6 +955,8 @@ export class Battle {
   _startMove(f, slot, o) {
     const m = this._mv(f, slot);
     SP.onStart(f, m);
+    f.moveSeq++;
+    if (m.kind === 'throw') { f.invuln = Math.max(f.invuln, K.throwInvuln); f.throwSp = f.held ? clamp(100 / Math.max(1, f.held.attrs.weight), 0.5, 1.7) : 1; }   // Melee: 8 frames of invulnerability per throw; animation x weight/100 slower
     f.move = m; f.moveT = 0; f.moveSlot = slot; f.hitSet.clear(); f.charge = 0; f.chargeHeld = false; f.chargeDone = false; f.cSmash = !!(o && o.fromC);
     f.crouch = 0; f.fxT = f.fxT;
     let st;
@@ -1019,7 +1023,8 @@ export class Battle {
       }
     }
     if (m.sp && SP.preMove(this, f, m)) return;       // SP: charge hold
-    f.moveT++;
+    const prevT = f.moveT;
+    if (kind === 'throw') f.moveT = Math.max(prevT, Math.floor(f.stateT * f.throwSp)); else f.moveT++;
     const t = f.moveT;
     const active = t >= m.startup && t <= m.hitEnd;
     // ---- movement while the move runs ----
@@ -1037,7 +1042,7 @@ export class Battle {
     if (kind === 'recover' && !f.upUsed) f.upUsed = true;
     if (m.sp) SP.tick(this, f, m, t);
     if (t === m.startup) this._onActivate(f, m);
-    if (kind === 'throw' && t === num(m.release, m.startup)) this._throwRelease(f, m);
+    if (kind === 'throw' && prevT < num(m.release, m.startup) && t >= num(m.release, m.startup)) this._throwRelease(f, m);
     if (kind === 'pummel' && t === m.startup) this._pummelHit(f, m);
     // jab combo
     if (m.slot === 'jab' && f.moves.jab2 && t >= m.hitEnd && f.buf.atk > 0) { f.buf.atk = 0; this._startMove(f, 'jab2', {}); return; }
@@ -1244,7 +1249,7 @@ export class Battle {
     const h = f.hang;
     if (t <= C) { const k = t / C; f.x = f.ledgeFrom.x + (h.x - f.ledgeFrom.x) * k; f.y = f.ledgeFrom.y + (h.y - f.ledgeFrom.y) * k; return; }
     f.x = h.x; f.y = h.y;
-    if (t > K.ledgeMaxHang) { this._dropLedge(f, 0); return; }
+    if (t > (f.pct < 100 ? K.hangLow : K.hangHigh)) { this._dropLedge(f, 0); return; }
     const toward = led.side === 'L' ? 1 : -1;
     if (b.jump > 0) { b.jump = 0; this._ledgeJump(f, toward); return; }
     if (b.atk > 0) { b.atk = 0; this._startClimb(f, 'attack', toward); return; }
@@ -1302,7 +1307,7 @@ export class Battle {
   // 8. hit detection, shield hits, damage/knockback, hitlag + SDI + DI, launch
   // =================================================================================================================================
   _setHit(f, s) { f.state = s; f.stateT = 0; }   // state change that does not request a same-tick re-dispatch
-  _hittable(v) { return !v.dead && !v.out && !v.invincible && v.state !== 'rebirth' && v.state !== 'dead' && !v.heldBy; }
+  _hittable(v, att) { return !v.dead && !v.out && !v.invincible && v.state !== 'rebirth' && v.state !== 'dead' && (!v.heldBy || (att != null && att !== v.heldBy)); }   // a grabbed fighter can be hit by a third party (half damage, see _applyHit)
 
   _doHits(f) {
     if (f.hitlag > 0 || f.dead || f.out) return;
@@ -1329,7 +1334,7 @@ export class Battle {
     }
     f.hitBoxes = wb.slice();     // debug draw
     for (const v of this.fighters) {
-      if (v === f || !this._hostile(f, v) || !this._hittable(v)) continue;
+      if (v === f || !this._hostile(f, v) || !this._hittable(v, f)) continue;
       const last = f.hitSet.get(v.idx);
       if (last !== undefined && (!m.rehit || t - last < m.rehit)) continue;
       const hr = P.hurtRect(v);
@@ -1353,15 +1358,35 @@ export class Battle {
   _applyHit(att, vic, m, o) {
     if (SP.onHit(this, att, vic, m, o)) return true;      // SP: counter stance / armor
     const box = o.box || null;
-    const dmg = num(m.dmg, 1) * (box ? num(box.dmgMul, 1) : 1) * (o.mult || 1) * (m.fromData ? clamp(num(att.attrs.powerMul, 1), 0.85, 1.2) : 1) * SP.dmgMul(att, vic);   // SP: buff. archetype moves are already power-scaled in moves.js
+    const dmg0 = num(m.dmg, 1) * (box ? num(box.dmgMul, 1) : 1) * (o.mult || 1) * (m.fromData ? clamp(num(att.attrs.powerMul, 1), 0.85, 1.2) : 1) * SP.dmgMul(att, vic);   // SP: buff. archetype moves are already power-scaled in moves.js
     const shielding = vic.state === 'shield' || vic.state === 'shieldstun';
-    if (shielding && !o.throw) return this._shieldHit(att, vic, m, dmg, o);
+    if (shielding && !o.throw) return this._shieldHit(att, vic, m, dmg0, o);
+    // stale-move negation (Melee): the attacker's last 9 connected moves; each earlier use of the same move takes 0.09 (newest) .. 0.01 (oldest) off the damage. Projectiles are not staled.
+    let dmg = dmg0;
+    if (!o.proj && m.slot && m.kind !== 'pummel') {
+      let red = 0; const q = att.stale;
+      for (let i = 0; i < q.length; i++) if (q[i] === m.slot) red += K.staleW[i];
+      dmg *= 1 - red;
+      if (att.staleSeq !== att.moveSeq) { att.staleSeq = att.moveSeq; q.unshift(m.slot); if (q.length > K.staleQ) q.length = K.staleQ; }
+    }
+    // a grabbed fighter hit by a third party takes half damage; the grab breaks only if that deals 6% or more (Melee)
+    if (vic.heldBy && vic.heldBy !== att) {
+      dmg *= 0.5;
+      if (dmg < 6) {
+        vic.pct = Math.min(999, vic.pct + dmg); att.damageDealt += dmg;
+        const gl = Math.min(K.hitlagCap, P.hitlagFrames(dmg, {})); att.hitlag = Math.max(att.hitlag, gl); vic.hitlag = Math.max(vic.hitlag, gl); vic.flashT = Math.max(gl, 3);
+        this.emit('hit', { x: o.cx, y: o.cy, att: att.slot, vic: vic.slot, attIdx: att.idx, vicIdx: vic.idx, dmg, kb: 0, angle: 0, dirX: 0, dirY: 1, heavy: false, slot: m.slot, projectile: !!o.proj, cc: false });
+        sfxCall('hitLight', { vol: 0.6 });
+        return true;
+      }
+    }
     const bkb = num(m.bkb, 0) * (box ? num(box.bkbMul, 1) : 1), kbg = num(m.kbg, 100) * (box ? num(box.kbgMul, 1) : 1);
     vic.pct = Math.min(999, vic.pct + dmg);
     att.damageDealt += dmg;
     const cc = vic.grounded && vic.state === 'crouch' && !o.throw;
-    let kb = P.knockback({ percentAfter: vic.pct, damage: dmg, weight: vic.attrs.weight, bkb, kbg, setKnockback: num(m.setKb, 0) });
+    let kb = P.knockback({ percentAfter: vic.pct, damage: dmg, weight: o.throw ? K.throwWeight : vic.attrs.weight, bkb, kbg, setKnockback: num(m.setKb, 0) });
     if (cc) kb *= 0.67;
+    if (vic.chargeHeld) kb *= 1.2;          // Melee: interrupting a charging smash = 1.2x knockback
     const ang = P.launchAngle({ angle: box && typeof box.angle === 'number' ? box.angle : num(m.angle, 361), kb, grounded: vic.grounded });
     const rad = ang * Math.PI / 180;
     let af = o.face != null ? o.face : att.face;
@@ -1374,12 +1399,15 @@ export class Battle {
     // hitlag (throws and projectiles do not freeze the attacker; throws freeze nobody)
     const lag = Math.min(K.hitlagCap, P.hitlagFrames(dmg, { electric: !!m.electric }));
     const vlag = o.noLag ? 0 : (cc ? Math.min(K.hitlagCap, P.hitlagFrames(dmg, { electric: !!m.electric, crouchCancel: true })) : lag);
-    if (!o.noLag && !o.noAttLag) att.hitlag = Math.max(att.hitlag, lag);
+    if (!o.noLag && !o.noAttLag) att.hitlag = Math.max(att.hitlag, m.electric ? Math.min(K.hitlagCap, P.hitlagFrames(dmg, {})) : lag);     // Melee: the electric 1.5x is the victim's only
     const prevHit = vic.lastHitBy === att && this.t - vic.lastHitT < 50;
+    // Melee: a second hit 10+ ticks after the first, while the target is still flying in knockback, keeps the old launch velocity (added to the new one at launch)
+    const stack = !vic.grounded && (vic.state === 'hitstun' || vic.state === 'tumble') && this.t - vic.lastHitT >= 10 && (vic.kx !== 0 || vic.ky !== 0);
+    const sx = stack ? vic.kx : 0, sy = stack ? vic.ky : 0;
     this._interrupt(vic);
     vic.fastFall = false; vic.upUsed = false; vic.helpless = false; vic.ledgeCount = 0; vic.shieldStun = 0; vic.crouch = 0; vic.bounced = false;
     vic.mvx = 0; vic.mvy = 0; vic.kx = 0; vic.ky = 0; vic.techBuf = 0;
-    vic.pend = { vx: vec.vx, vy: vec.vy, kb, air, angle: ang };
+    vic.pend = { vx: vec.vx, vy: vec.vy, kb, air, angle: ang, sx, sy };
     vic.stun = stun; vic.launchKB = kb; vic.hitlag = vlag; vic.flashT = Math.max(vlag, 3);
     vic.comboHits = prevHit ? vic.comboHits + 1 : 1;
     vic.lastHitBy = att; vic.lastHitT = this.t;
@@ -1407,7 +1435,7 @@ export class Battle {
   _shieldHit(att, vic, m, dmg, o) {
     const power = vic.shieldT <= K.powerShieldWindow;
     const lag = Math.min(K.hitlagCap, P.hitlagFrames(dmg, { electric: !!m.electric }));
-    if (!o.noAttLag) att.hitlag = Math.max(att.hitlag, lag);
+    if (!o.noAttLag) att.hitlag = Math.max(att.hitlag, m.electric ? Math.min(K.hitlagCap, P.hitlagFrames(dmg, {})) : lag);
     vic.hitlag = Math.max(vic.hitlag, lag);
     this.emit('block', { x: o.cx, y: o.cy, vic: vic.slot, att: att.slot, dmg, power });
     sfxCall('shield', { vol: 0.6 });
@@ -1415,14 +1443,16 @@ export class Battle {
     if (power) {
       if (o.proj) {
         const p = o.proj; p.owner = vic; p.vx = -p.vx; p.vy = p.vy; p.face = -p.face; p.hitSet.clear(); p.hitSet.add(vic.idx); p.life += 40; p.reflected = true; p.keep = true;
-        p.move = Object.assign({}, p.move, { dmg: p.move.dmg * 1.2 });
+        p.move = Object.assign({}, p.move, { dmg: p.move.dmg * 0.5 });      // Melee: reflected projectiles do half damage
       }
+      vic.mvx = pdir * P.shieldPushback(dmg, true);
       vic.shieldT = 99;
       return true;
     }
     vic.shieldHP -= P.shieldDamage(dmg);
     vic.shieldStun = Math.max(1, P.shieldStunFrames(dmg));
     vic.mvx = pdir * P.shieldPushback(dmg);
+    if (!o.proj && att.grounded) att.mvx = -pdir * (Math.floor(dmg) * 0.07 + 0.02);     // Melee: the attacker is pushed back too (damage*0.07+0.02)
     if (vic.state === 'shield') { vic.state = 'shieldstun'; vic.stateT = 0; }
     if (vic.shieldHP <= 0) this._shieldBreak(vic);
     return true;
@@ -1463,7 +1493,7 @@ export class Battle {
     if (!p) return;
     if (!p.air) { f.mvx = p.vx; f.kx = 0; f.ky = 0; return; }
     const v = P.applyDI({ vx: p.vx, vy: p.vy }, f.inp.x, f.inp.y);
-    f.kx = v.vx; f.ky = v.vy; f.mvx = 0; f.mvy = 0;
+    f.kx = v.vx + (p.sx || 0); f.ky = v.vy + (p.sy || 0); f.mvx = 0; f.mvy = 0;
     if (f.grounded) { f.grounded = false; f.surf = null; f.onPlat = false; f.y += 0.02; }
   }
 
@@ -1473,6 +1503,12 @@ export class Battle {
   _hHitstun(f) {
     const a = f.attrs;
     f.crouch = 0;
+    if (f.state === 'tumble' && !f.grounded && f.stun > 0 && !f.pend) {          // Melee: a tumbling fighter can fast fall, jump out and tap horizontally out of the tumble
+      const ti = f.inp;
+      if (!f.fastFall && f.mvy + f.ky <= 0.05 && ((f.fyT <= 3 && f.fyDir < 0 && ti.y <= -K.crouchThresh) || ti.y <= -0.8)) f.fastFall = true;
+      if (f.buf.jump > 0 && f.jumpsLeft > 0) { f.buf.jump = 0; f.buf.shield = 0; f.stun = 0; this._doubleJump(f); return; }       // no air dodge out of a tumble (Melee): the buffered shield press dies with it
+      if (f.fxT === 0 && Math.abs(ti.x) >= K.dashThresh && f.techBuf <= 0 && !f.pr.shield) { f.stun = 0; f.buf.shield = 0; this._set(f, f.mvy + f.ky > 0 ? 'jump' : 'fall'); return; }
+    }
     f.stun--;
     if (f.pr.shield && f.techLock <= 0 && f.techBuf <= 0) f.techBuf = K.techWindow;
     else if (f.techBuf > 0) { f.techBuf--; if (f.techBuf === 0) f.techLock = K.techLockout; }
@@ -1483,15 +1519,25 @@ export class Battle {
       else this._set(f, f.mvy + f.ky > 0 ? 'jump' : 'fall');
     }
   }
-  _landHitstun(f, pvx, pvy) {
+  _landHitstun(f, pvx, pvy, ptot) {
     f.mvx += f.kx; f.kx = 0; f.ky = 0; f.mvy = 0;
     this.emit('land', { x: f.x, y: f.y, slot: f.slot, hard: true, hit: true });
     if (f.techBuf > 0 && f.techLock <= 0) { this._startTech(f, 'floor', Math.abs(f.inp.x) > 0.4 ? sgn(f.inp.x) : 0); return; }
     const kb = f.launchKB;
+    if (!f.bounced && f.stun > 0 && kb < K.knockdownKB && P.launchSpeed(kb) > 0.5) {      // Melee: a landing with launch speed > 0.5 is a 4-frame landing, not the rest of the hitstun
+      f.stun = 0; f.landT = 4; f.landAct = 0; f.mvx *= 0.6;
+      this._set(f, 'land');
+      return;
+    }
     if ((kb >= K.knockdownKB && f.stun > 0) || f.bounced) {
       if (!f.bounced && pvy <= -1.6) {
         // floor bounce for hard downward launches (a spike): hop once (stays in hitstun until it lands again), then lie
-        f.bounced = true; f.stun = Math.max(f.stun, 34); f.grounded = false; f.surf = null; f.onPlat = false; f.y += 0.02; f.mvy = Math.min(1.25, -pvy * 0.25); f.mvx *= 0.7;
+        f.bounced = true; f.grounded = false; f.surf = null; f.onPlat = false; f.y += 0.02; f.mvy = -Math.min(pvy, ptot == null ? pvy : ptot) * K.hitFloorBounce; f.mvx *= 0.7;
+        {   // stays in hitstun for the whole 80% hop (up, then down at most terminal speed), then lies
+          const g = f.attrs.gravity, T = f.attrs.terminal, tu = f.mvy / g, H = f.mvy * f.mvy / (2 * g), dT = T * T / (2 * g);
+          const tf = H <= dT ? Math.sqrt(2 * H / g) : T / g + (H - dT) / T;
+          f.stun = Math.max(f.stun, 34, Math.min(240, Math.ceil(tu + tf) + 4));
+        }
         this.emit('bounce', { x: f.x, y: f.y, floor: true }); sfxCall('hitHeavy', { vol: 0.5 });
         return;
       }
@@ -1579,7 +1625,7 @@ export class Battle {
     v.pend = null; v.stun = 0; v.hitlag = 0; v.shieldStun = 0;
     v.heldBy = att; att.held = v;
     att.move = null; att.moveSlot = null; att.moveT = 0; att.mvx = 0;
-    att.holdT = Math.max(K.grabMin, Math.round(K.grabBase - v.pct * 0.7));
+    att.holdT = Math.floor(K.grabBase + K.grabPerPct * v.pct);
     att.pummelCool = 0; v.mashN = 0; v.mvx = v.mvy = v.kx = v.ky = 0;
     this._setHit(att, 'hold'); this._setHit(v, 'grabbed');
     this._placeHeld(att, v);
@@ -1668,6 +1714,7 @@ export class Battle {
   _ko(f, side) {
     const att = f.lastHitBy && this.t - f.lastHitT <= K.koCredit && this._hostile(f.lastHitBy, f) ? f.lastHitBy : null;
     f.falls++; f.stocks--;
+    f.stale.length = 0;     // Melee: the stale-move queue resets when the fighter is KO'd
     if (att) att.kos++; else f.selfDestructs++;
     const st = this.stage.blast;
     const bx = clamp(f.x, st.l, st.r), by = clamp(f.y, st.b, st.t);

@@ -28,8 +28,8 @@ const ART = {
   rooftop:   { field: 'playground_commons',    srcY1: 470, line: [219, 231] },
   moundpit:  { field: 'dirt_yards',            srcY1: 470, line: [114, 142], slabY: 232, strip: [110, 600] },   // plat strip = the concrete curb, slab = the dirt
   skatepark: { field: 'metro_civic_playfield', srcY1: 470, line: [220, 231] },
-  snowfort:  { field: 'dmitri_dome_snow',      srcY1: 470, line: [205, 219], slabY: 232 },
-  dock:      { field: 'sandy_flats',           srcY1: 470, line: [208, 224], slabY: 232 },
+  snowfort:  { field: 'dmitri_dome_snow',      srcY1: 470, line: [205, 219], slabY: 232, bp: 3, ep: 9 },   // bp / ep = multiply passes for the body / the dark edges (pale art needs more passes to read)
+  dock:      { field: 'sandy_flats',           srcY1: 470, line: [208, 224], slabY: 232, bp: 1, ep: 5 },
 };
 export const stageArtIds = Object.keys(ART);
 const K = 0.4;   // world units per bitmap pixel for the slab / platform crops
@@ -51,7 +51,7 @@ function bitmap(field) {
 }
 const artOf = (stage) => ART[stage && stage.id] || ART.backyard;
 
-export function clearStageCache() { IMGS.clear(); TEXCACHE.clear(); }
+export function clearStageCache() { IMGS.clear(); }
 export function warmStage(stage) { if (typeof document === 'undefined' || !stage) return; bitmap(artOf(stage).field); }
 
 // ------------------------------------------------------------------------------------------------ backdrop
@@ -72,103 +72,67 @@ function backImpl(ctx, stage, cam, w, h) {
 }
 
 // ------------------------------------------------------------------------------------------------ solids / platforms (cut from the same bitmap)
-// READABILITY PASS: platforms used to be a single 3.4u crop of the white sideline (a plain white bar that vanished into the field's own white lines).
-// Now every platform / block is built ONLY from crops of the stage's own ISO bitmap, in three layers so you can see where it starts, ends and how thick it is:
-//   lip   = the field's sideline / curb strip (the bright top you stand on)
-//   body  = the turf rows of the same bitmap, darkened by multiplying the crop with ITSELF (pixel x pixel: no invented colour, only the ISO pixels squared)
-//   caps  = the ends and the underside, the same crop multiplied three times (darker still), so the silhouette separates from the backdrop
-// Nothing else is drawn (no outlines, gradients, glows or new colours).
-// ROUND 3 (SMASH-FEEL): the platform / block textures are 0.4 u per bitmap pixel, i.e. up to ~5.5 screen pixels per ISO pixel at the 2.2 camera zoom, which a single
-// low-quality bilinear stretch turns into chunky blocks. The two strips that platforms use (the turf body rows and the sideline lip rows) are therefore upscaled ONCE per
-// field to 4x with two 'high'-quality 2x smoothing passes into small offscreen canvases (pure resampling of the ISO bitmap: no new colour, no drawing), and every platform
-// / solid draw samples that smooth copy (with 'high' quality on the final draw too, so zooming out filters instead of aliasing). A source rect outside the cached strip
-// falls back to the raw bitmap, so nothing can disappear.
-// the turf body starts BELOW the field's own sideline rows (ROUND 3: it used to start AT them, so every plain-field platform / block was ~4.5 u of white: lip + 2.8 u of white sideline body = "a white bar")
+// GATE-VISUAL PASS (replaces the READABILITY / ROUND 3 passes): the old platforms were 4.6 u thick, built from a 4x double-smoothed copy (blur), a brightness(0.55)-filtered + 2x-multiplied
+// cap (= solid black bars) and a lip stretched 11 source rows -> 1.7 u: "huge blurry white blocks / black bars with white tops". Now every platform / block is three crisp layers, ALL of them
+// 1:1-scale crops of the stage's own ISO bitmap (2.5..5 bitmap px per u chosen so one bitmap pixel covers ~2 screen pixels, i.e. the backdrop's own grain; no stretching) drawn with imageSmoothingEnabled = false whenever a bitmap pixel covers >= 1 screen pixel:
+//   lip   = the field's own sideline / curb rows (the bright top edge you stand on), LIP u thick
+//   body  = the turf rows below the sideline, multiplied once with themselves (pixel x pixel, darker green: no invented colour)
+//   edge  = the underside and the two ends, the same rows multiplied three times (dark green, never the old filter-black), thin
+// Platforms are LIP + BODY = 2.4 u thick in total (was 4.6 u). Nothing else is drawn (no outlines, gradients, glows, new colours).
 const slabOf = (art) => (art.slabY != null ? art.slabY : art.line[1] + 16);   // +16 rows: past the field's yard-tick dashes (rows 232..245 on Dmitri Dome), onto plain turf
-const UP = 4;
-const TEXCACHE = new Map();   // field -> { body:{c,x0,y0}, lip:{c,x0,y0} }
-function upscaled(img, sx, sy, sw, sh) {
-  sx = Math.max(0, Math.floor(sx)); sy = Math.max(0, Math.floor(sy));
-  sw = Math.min(img.naturalWidth - sx, Math.ceil(sw)); sh = Math.min(img.naturalHeight - sy, Math.ceil(sh));
-  if (!(sw > 0) || !(sh > 0) || typeof document === 'undefined') return null;
-  try {
-    let src = img, a = sx, b = sy, w = sw, h = sh, c = null;
-    for (let pass = 0; pass < 2; pass++) {
-      c = document.createElement('canvas'); c.width = w * 2; c.height = h * 2;
-      const g = c.getContext('2d'); if (!g) return null;
-      g.imageSmoothingEnabled = true; if ('imageSmoothingQuality' in g) g.imageSmoothingQuality = 'high';
-      g.drawImage(src, a, b, w, h, 0, 0, w * 2, h * 2);
-      src = c; a = 0; b = 0; w *= 2; h *= 2;
-    }
-    return { c, x0: sx, y0: sy, w: sw, h: sh };
-  } catch (e) { return null; }
-}
-function texFor(field, img, art) {
-  let t = TEXCACHE.get(field);
-  if (t) return t;
-  const slabY = slabOf(art), L = art.line, ps = art.strip || [300, 1300];
-  t = { body: upscaled(img, 800 - 360, slabY, 720, 130), lip: upscaled(img, ps[0], L[0], ps[1] - ps[0], L[1] - L[0]) };
-  TEXCACHE.set(field, t);
-  return t;
-}
-// source rect (bitmap pixels) -> [drawable, sx, sy, sw, sh]: from the 4x copy when the rect lies inside it, else from the raw bitmap
-function crop(tex, img, sx, sy, sw, sh) {
-  if (tex && sx >= tex.x0 && sy >= tex.y0 && sx + sw <= tex.x0 + tex.w && sy + sh <= tex.y0 + tex.h) return [tex.c, (sx - tex.x0) * UP, (sy - tex.y0) * UP, sw * UP, sh * UP];
-  return [img, sx, sy, sw, sh];
-}
-function shaded(ctx, tex, img, sx, sy, sw, sh, dx, dy, dw, dh, passes, dim) {
+function shaded(ctx, img, sx, sy, sw, sh, dx, dy, dw, dh, passes) {
   if (!(dw > 0.4) || !(dh > 0.4)) return;
-  const [im, a, b, c, d] = crop(tex, img, sx, sy, sw, sh);
+  sx = Math.max(0, sx); sw = Math.min(sw, img.naturalWidth - sx);
+  if (!(sw > 0)) return;
   ctx.globalCompositeOperation = 'source-over';
-  if (dim && 'filter' in ctx) ctx.filter = 'brightness(' + dim + ')';        // bright art (snow, white lines) would barely darken by multiplying alone
-  ctx.drawImage(im, a, b, c, d, dx, dy, dw, dh);
+  ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
   if (passes > 0) {
     ctx.globalCompositeOperation = 'multiply';
-    for (let i = 0; i < passes; i++) ctx.drawImage(im, a, b, c, d, dx, dy, dw, dh);
+    for (let i = 0; i < passes; i++) ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
     ctx.globalCompositeOperation = 'source-over';
   }
-  if (dim && 'filter' in ctx) ctx.filter = 'none';
 }
+const px = (v) => Math.round(v);   // whole screen pixels for every edge: no half-covered (blurry) rows
 function frontImpl(ctx, stage, cam, t, w, h) {
   const art = artOf(stage), B = bitmap(art.field), ppu = cam.pxPerU, cx = cam.cx, cy = cam.cy;
   const SX = (x) => w / 2 + (x - cx) * ppu, SY = (y) => h / 2 - (y - cy) * ppu;
   if (!B.ok) return;
-  const img = B.img, T = texFor(art.field, img, art) || {};
-  const slabY = slabOf(art);
-  const L = art.line, ps = art.strip || [300, 1300];
-  const LIP = 1.7, CAP = 1.6, DIM = 0.55;                      // u
+  const img = B.img, S = Math.min(5, Math.max(2.5, ppu / 2)), K = 1 / S, slabY = slabOf(art), L = art.line, ps = art.strip || [300, 1300];
+  const BP = art.bp || 1, EP = art.ep || 3, LIP = 1.2, EDGE = 0.7, BODY = 1.2;                       // u (a platform is LIP + BODY thick, the solids use their own height)
   ctx.save();
-  ctx.imageSmoothingEnabled = true; if (('imageSmoothingQuality' in ctx)) ctx.imageSmoothingQuality = 'high';
-  // ---- solids: turf block, world-locked crop (neighbouring blocks stay continuous), sideline lip on top, dark ends / underside
+  const smooth = ppu * K < 1;                                     // minifying (thumbnails / far zoom): clean filtering; magnifying: nearest-neighbour = crisp edges
+  ctx.imageSmoothingEnabled = smooth; if (smooth && 'imageSmoothingQuality' in ctx) ctx.imageSmoothingQuality = 'high';
+  const lipPx = Math.max(1, Math.min(L[1] - L[0], Math.round(LIP / K)));      // source rows of the sideline used for the lip (1:1 scale)
+  const lipH = (ppu * lipPx * K), edgeW = Math.max(1, ppu * EDGE);
+  const strip = (srcX, srcW, x, y, dw) => {                       // the lip: sideline rows, tiled to the width inside the strip's source range
+    const sx = Math.min(ps[1] - srcW, Math.max(ps[0], srcX));
+    ctx.drawImage(img, sx, L[0], Math.min(srcW, ps[1] - ps[0]), lipPx, px(x), px(y), px(x + dw) - px(x), Math.max(1, px(y + lipH) - px(y)));
+  };
+  // ---- solids: turf block (world-locked crop, neighbouring blocks stay continuous), sideline lip on top, dark thin ends + underside
   for (const s of stage.solids) {
     const x = SX(s.x0), y = SY(s.top), dw = (s.x1 - s.x0) * ppu, dh = (s.top - s.bottom) * ppu;
     if (x > w || x + dw < 0 || y > h || y + dh < 0) continue;
     const srcX = 800 + s.x0 / K, srcW = (s.x1 - s.x0) / K, srcH = (s.top - s.bottom) / K;
-    shaded(ctx, T.body, img, srcX, slabY, srcW, srcH, x, y, dw, dh, 1);                                        // body (darker than the backdrop turf)
-    const capW = CAP * ppu, capPx = CAP / K;
-    if (s.ledgeL !== false) shaded(ctx, T.body, img, srcX, slabY, capPx, srcH, x, y, capW, dh, 2, DIM);         // left end
-    if (s.ledgeR !== false) shaded(ctx, T.body, img, srcX + srcW - capPx, slabY, capPx, srcH, x + dw - capW, y, capW, dh, 2, DIM);   // right end
-    shaded(ctx, T.body, img, srcX, slabY, srcW, capPx, x, y + dh - capW, dw, capW, 2, DIM);                    // underside
-    // lip: the sideline strip across the top, full width
-    const lipSrcX = Math.min(ps[1] - srcW, Math.max(ps[0], srcX));
-    { const q = crop(T.lip, img, lipSrcX, L[0], srcW, L[1] - L[0]); ctx.drawImage(q[0], q[1], q[2], q[3], q[4], x, y, dw, LIP * ppu); }
+    shaded(ctx, img, srcX, slabY, srcW, srcH, px(x), px(y), px(x + dw) - px(x), px(y + dh) - px(y), BP);                       // body
+    const capPx = EDGE / K;
+    if (s.ledgeL !== false) shaded(ctx, img, srcX, slabY, capPx, srcH, px(x), px(y), Math.max(1, px(edgeW)), px(y + dh) - px(y), EP);               // left end
+    if (s.ledgeR !== false) shaded(ctx, img, srcX + srcW - capPx, slabY, capPx, srcH, px(x + dw - edgeW), px(y), Math.max(1, px(edgeW)), px(y + dh) - px(y), EP);   // right end
+    shaded(ctx, img, srcX, slabY, srcW, capPx, px(x), px(y + dh - edgeW), px(x + dw) - px(x), Math.max(1, px(edgeW)), EP);                  // underside
+    strip(srcX, srcW, x, y, dw);                                                                                                  // lip
   }
-  // ---- platforms (static and moving): lip + body + caps, 4.6u thick in total
-  const BODY = 2.9;
+  // ---- platforms (static and moving)
   for (const p of stage.plats) {
     const r = platRect(p, t), x = SX(r.x0), y = SY(r.y), dw = (r.x1 - r.x0) * ppu;
-    if (x > w || x + dw < 0 || y > h || y + (LIP + BODY) * ppu < 0) continue;
+    const bodyH = BODY * ppu;
+    if (x > w || x + dw < 0 || y > h || y + lipH + bodyH < 0) continue;
     const srcW = (r.x1 - r.x0) / K;
-    let srcX = 800 + (r.x0 + (r.x1 - r.x0) / 2) / K - srcW / 2;       // follows the platform so moving boards slide over the texture
-    const bodySrcX = srcX;
-    srcX = Math.min(ps[1] - srcW, Math.max(ps[0], srcX));
-    const bodyH = BODY * ppu, lipH = LIP * ppu;
-    shaded(ctx, T.body, img, bodySrcX, slabY, srcW, BODY / K, x, y + lipH, dw, bodyH, 2);                       // body
-    const capW = Math.min(CAP * ppu, dw * 0.25), capPx = capW / ppu / K;
-    shaded(ctx, T.body, img, bodySrcX, slabY, capPx, BODY / K, x, y + lipH, capW, bodyH, 2, DIM);               // left cap
-    shaded(ctx, T.body, img, bodySrcX + srcW - capPx, slabY, capPx, BODY / K, x + dw - capW, y + lipH, capW, bodyH, 2, DIM);   // right cap
-    shaded(ctx, T.body, img, bodySrcX, slabY, srcW, 1.1 / K, x, y + lipH + bodyH - 1.1 * ppu, dw, 1.1 * ppu, 3, DIM); // underside edge
-    { const q = crop(T.lip, img, srcX, L[0], srcW, L[1] - L[0]); ctx.drawImage(q[0], q[1], q[2], q[3], q[4], x, y, dw, lipH); }   // lip: the sideline strip
+    const srcX = 800 + (r.x0 + (r.x1 - r.x0) / 2) / K - srcW / 2;       // follows the platform so moving boards slide over the texture
+    const yb = y + lipH, capPx = EDGE / K, eW = Math.min(edgeW, dw * 0.25);
+    shaded(ctx, img, srcX, slabY, srcW, BODY / K, px(x), px(yb), px(x + dw) - px(x), px(yb + bodyH) - px(yb), BP);                   // body
+    shaded(ctx, img, srcX, slabY, eW / ppu / K, BODY / K, px(x), px(yb), Math.max(1, px(eW)), px(yb + bodyH) - px(yb), EP);          // left end
+    shaded(ctx, img, srcX + srcW - eW / ppu / K, slabY, eW / ppu / K, BODY / K, px(x + dw - eW), px(yb), Math.max(1, px(eW)), px(yb + bodyH) - px(yb), EP);   // right end
+    shaded(ctx, img, srcX, slabY, srcW, capPx * 0.8, px(x), px(yb + bodyH - edgeW * 0.8), px(x + dw) - px(x), Math.max(1, px(edgeW * 0.8)), EP);      // underside
+    strip(srcX, srcW, x, y, dw);                                                                                                  // lip
   }
   ctx.restore();
 }
