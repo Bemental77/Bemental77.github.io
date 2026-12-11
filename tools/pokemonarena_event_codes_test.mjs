@@ -1007,7 +1007,7 @@ if (process.env.ARENA_SKIP_MUTANTS !== '1') {
     ['scene.js', 'every called move is announced (Metronome too)', (s) => s.replace("if (!e.called || (pv && ((pv.t === 'ability'", "if (true || (pv && ((pv.t === 'ability'")],
     ['scene.js', 'Electrify says nothing', (s) => s.replace("electrify: 'vol.electrify', ", '')],
     ['scene.js', 'Protect says nothing when it is used', (s) => s.replace("protect: 'protected' };", '};')],
-    ['scene.js', 'Sky Drop says nothing', (s) => s.replace("else if (v === 'sky-drop') qMsg('vol.skydrop', roles(e.s ^ 1, { other: monName(e.s, false) }));", '')],
+    ['scene.js', 'Sky Drop says nothing', (s) => s.replace("qMsg('vol.skydrop', roles(e.s ^ 1, { other: monName(e.s, false) })); hideAfterAnim(e.s);", 'hideAfterAnim(e.s);')],
     ['scene.js', 'Power Split and Guard Split read the same', (s) => s.replace("qMsg(/Power/.test(S.notes.lastMove[e.s] || '') ? 'split.power' : 'split.guard', roles(e.s))", "qMsg('split.guard', roles(e.s))")],
     ['scene.js', 'the Charge move says nothing', (s) => s.replace("if (!(pa7 && pa7.t === 'ability')) qMsg('charge.generic', roles(e.s));", '')],
     ['scene.js', 'an ability\'s charge says "began charging power!" too', (s) => s.replace("if (!(pa7 && pa7.t === 'ability')) qMsg('charge.generic', roles(e.s));", "qMsg('charge.generic', roles(e.s));")],
@@ -1055,7 +1055,7 @@ if (process.env.ARENA_SKIP_MUTANTS !== '1') {
     ['scene.js', 'the Defense + Sp. Def pair is two lines', (s) => s.replace("if (pairIdx.has(i)) {", "if (false) {")],
     ['scene.js', 'a failed Stockpile still counts', (s) => s.replace("if (first && first.t === 'fail') return;", "")],
     ['scene.js', 'the Rapid Spin Stealth Rock line is the Spikes one', (s) => s.replace("qMsg('hz.away.' + hk, roles(userSide))", "qMsg('hz.away.' + (hk === 'rocks' ? 'spikes' : hk), roles(userSide))")],
-    ['scene.js', 'a pivot says nothing (only the sweep sees it)', (s) => s.replace("case 'pivot': pivotFlag[e.s] = true; qMsg('wentback', roles(e.s)); break;", "case 'pivot': pivotFlag[e.s] = true; break;"), { full: 1 }],
+    ['scene.js', 'a pivot says nothing (only the sweep sees it)', (s) => s.replace("case 'pivot': pivotFlag[e.s] = true; qMsg('wentback', roles(e.s), e.s === foeSide ? { hold: SWITCH_HOLD } : undefined); break;", "case 'pivot': pivotFlag[e.s] = true; break;"), { full: 1 }],
     ['scene.js', 'a miss says nothing (only the sweep sees it)', (s) => s.replace("case 'miss': qMsg('miss', roles(e.s)); break;", "case 'miss': break;"), { full: 1 }],
     ['scene.js', 'a heal by Leftovers says nothing (only the sweep sees it)', (s) => s.replace("if (src === 'leftovers') qMsg('heal.leftovers', roles(e.s, { item: 'Leftovers' }));", "if (src === 'leftovers') { /* nothing */ }"), { full: 1 }],
   ];

@@ -66,6 +66,7 @@ import { BACK_FIGURE_COUNT } from './trainer_figures.js';
 import { buildRecapPages } from './recap_model.js';
 
 export const GBA_FPS = 59.7275;
+const SWITCH_HOLD = 6;          // the hold after the OPPONENT's "went back" / "sent out" lines, which are followed at once by the ROM's recall / send-out run (FIDELITY.md: the 36-frame hold is an EYE value, never measured; this is the same 6 the page already uses with A held). Measured 2026-12-11: those two holds were 72 of a foe switch's 351 ticks
 const MSG_HOLD = 36;            // frames a finished message stays up before the next step (A / B skips it)
 const PAGE_AUTO = 50;           // frames a finished page waits for a button before the next page appears on its own
 const SLIDE_FRAMES = 22;
@@ -107,7 +108,7 @@ export function createScene(opts) {
   // falls back to the old lunge + blink. The animator's sides are SCREEN sides: 0 = the player's battler (bottom left), 1 = the foe's (top right).
   let animator = opts.animator || null;
   const animCfg = () => { const c = opts.anim && typeof opts.anim.get === 'function' ? opts.anim.get() : opts.anim; return c && c.on ? c : null; };
-  const A = { run: null, step: null, n: 0, seed: (opts.animSeed >>> 0) || 1, mon: [null, null], balls: [null, null], recalled: -1, ballOk: null, charging: [0, 0], spInfo: new Map(), log: [], notes: [], coverage: { exact: 0, approx: 0, fallback: 0, none: 0 }, byId: {}, played: 0, sounds: 0, cries: 0, sysPlayed: 0, lastMon: [null, null], sysLog: [], skipped: 0, mute: false, skipReq: false };
+  const A = { run: null, step: null, n: 0, seed: (opts.animSeed >>> 0) || 1, mon: [null, null], balls: [null, null], recalled: -1, ballOk: null, charging: [0, 0], hidden: [false, false], spInfo: new Map(), log: [], notes: [], coverage: { exact: 0, approx: 0, fallback: 0, none: 0 }, byId: {}, played: 0, sounds: 0, cries: 0, sysPlayed: 0, lastMon: [null, null], sysLog: [], skipped: 0, mute: false, skipReq: false };
   const screenSide = (side) => (side === viewSide ? 0 : 1);
   const speciesAnim = (sp) => { let v = A.spInfo.get(sp); if (v === undefined) { try { v = speciesAnimInfo(ui.rom, sp); } catch (_e) { v = null; } A.spInfo.set(sp, v); } return v; };
   const animMix = (a, b) => ((Math.imul(a ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(b + 0x7f4a7c15, 0xc2b2ae35)) >>> 0);
@@ -168,8 +169,12 @@ export function createScene(opts) {
 
   /* ----------------------------------------------------------------------------------------------- queue */
   const q = (step) => { S.queue.push(step); return step; };
-  const qText = (str, o) => q({ t: 'text', text: str, wait: !!(o && o.wait), ...(o && o.question ? { question: true } : {}) });
+  const qText = (str, o) => q({ t: 'text', text: str, wait: !!(o && o.wait), ...(o && o.question ? { question: true } : {}), ...(o && o.hold ? { holdMax: o.hold } : {}) });
   const qMsg = (key, r, o) => { const m = msg(key, r, o); if (m) qText(m, o); };
+  // the semi-invulnerable turn's hide / show rides on the move's animation step (a queue step of its own would cost a tick and shift every later step): applied when that step ends
+  const lastAnimStep = () => { for (let k = S.queue.length - 1; k >= 0; k--) if (S.queue[k].t === 'moveanim') return S.queue[k]; return null; };
+  const hideAfterAnim = (side) => { const sa = lastAnimStep(); if (sa) (sa.hideAfter || (sa.hideAfter = [])).push(side); else A.hidden[side] = true; };
+  const NO_ANIM_IMMUNE = new Set(['type', 'airborne', 'powder', 'ability']);     // "It doesn't affect": the game rejects the move before animating (MEASURED, ANIM.md: Toxic vs Snorlax, no animation)
   const qCall = (fn) => q({ t: 'call', fn });
   const qPause = (n) => q({ t: 'pause', n });
   // AN1: a blocking animation step, resolved when it STARTS (settings and animator are read then, so a toggled setting is honoured). kind: 'move' | 'general' |
@@ -269,23 +274,24 @@ export function createScene(opts) {
           if (lead && !P[foeSide].shown && !P[viewSide].shown && e.s === foeSide) qMsg('foe.challenge', roles(e.s), {});
           P[e.s] = { shown: true, name: e.name, sp: e.sp, level: e.lv, hpFrac: e.max > 0 ? e.hp / e.max : 1, status: ST_LABEL[e.st] || null, orig: e.orig, slot: e.m };
           if (draggedFlag[e.s]) { qMsg('draggedout', roles(e.s)); draggedFlag[e.s] = false; }
-          else if (e.s === foeSide) qMsg('foe.sendout', roles(e.s, { foeMon: e.name, b1: e.name }));
+          else if (e.s === foeSide) qMsg('foe.sendout', roles(e.s, { foeMon: e.name, b1: e.name }), lead ? undefined : { hold: SWITCH_HOLD });          // the battle's OPENING keeps its pacing (scene goldens); a mid-battle switch does not hold
           else qMsg(sendOutKey(S.P[foeSide].hpFrac), roles(e.s, { b1: e.name, mine: e.name }));
           q({ t: 'slidein', side: e.s, mon });
           break;
         }
         case 'switch-out': {
           const old = P[e.s];
+          A.charging[e.s] = 0;
           gasLeaves(e.s); S.notes.ff[e.s] = false; S.notes.stk[e.s] = 0;
           if (draggedFlag[e.s] || pivotFlag[e.s]) { /* the text came with forced-out / pivot */ pivotFlag[e.s] = false; }
           else if (e.s === viewSide) qMsg(recallKey(P[foeSide].hpFrac), roles(e.s, { b1: old.name }));
-          else qMsg('foe.withdrew', roles(e.s, { b1: old.name }));
+          else qMsg('foe.withdrew', roles(e.s, { b1: old.name }), { hold: SWITCH_HOLD });
           if (!sysOn(eventId('recall', e.s, viewSide))) qAnim('special', e.s === viewSide ? SPECIAL.SWITCH_OUT_PLAYER_MON : SPECIAL.SWITCH_OUT_OPPONENT_MON, e.s, e.s);
           q({ t: 'slideout', side: e.s });
           break;
         }
         case 'forced-out': draggedFlag[e.s] = true; break;
-        case 'pivot': pivotFlag[e.s] = true; qMsg('wentback', roles(e.s)); break;
+        case 'pivot': pivotFlag[e.s] = true; qMsg('wentback', roles(e.s), e.s === foeSide ? { hold: SWITCH_HOLD } : undefined); break;
         case 'move-use': {
           userSide = e.s;
           const mv = pack.moves[e.mv];
@@ -302,10 +308,11 @@ export function createScene(opts) {
           const charges = !!(nx && nx.t === 'charge');
           const second = A.charging[e.s] === e.mv && !charges;
           if (!charges) A.charging[e.s] = 0;
-          qAnim('move', e.mv, e.s, mv && (mv.target === 7 || mv.target === 8) ? e.s : e.s ^ 1, {
-            noPlay: !!(nx && (nx.t === 'miss' || nx.t === 'avoid' || nx.t === 'protected' || nx.t === 'fail')),
+          qAnim('move', e.mv, e.s, mv && (mv.target === 7 || mv.target === 8 || mv.target === 9 || mv.target === 10) ? e.s : e.s ^ 1, {
+            noPlay: !!(nx && (nx.t === 'miss' || nx.t === 'avoid' || nx.t === 'protected' || nx.t === 'fail' || (nx.t === 'stat-fail' && (nx.why === 'max' || nx.why === 'min')) || (nx.t === 'immune' && NO_ANIM_IMMUNE.has(nx.why) && !(evs[i + 2] && evs[i + 2].t === 'damage' && evs[i + 2].s === nx.s)))),
             fb: mv && mv.category !== 2 && nx && (nx.t === 'damage' || nx.t === 'miss') ? 'lunge' : null, turn: second ? 1 : 0,
           });
+          if (second) { const sa = lastAnimStep(); if (sa) sa.showAfter = true; }          // the second turn's script ends with `visible`; Sky Drop's lifted target comes back with it
           if (STOCK_MOVES.has(moveName(e.mv))) stockpileMove(i, e, moveName(e.mv));
           break;
         }
@@ -320,7 +327,7 @@ export function createScene(opts) {
           else if (e.how === 'nature-power') qMsg('copy.naturepower', roles(e.s, { move: moveName(e.mv) }));
           else if (e.how === 'instruct') qMsg('copy.instruct', roles(e.s, { other: monName(e.s ^ 1, false) }));
           else if (e.how === 'metronome') qMsg('metronome', roles(e.s, { move: moveName(e.mv) }));
-          else if (e.how === 'transform') qMsg('transformed', roles(e.s, { b1: speciesName(e.sp) }));
+          else if (e.how === 'transform') { qMsg('transformed', roles(e.s, { b1: speciesName(e.sp) })); const sa = lastAnimStep(); if (sa && e.sp) (sa.morph || (sa.morph = [])).push({ side: e.s, sp: e.sp }); else if (e.sp && S.disp[e.s]) S.disp[e.s].species = e.sp; }          // the sprite STAYS the copied species (the ROM's run ends with it; the plain one used to be redrawn after)
           else if (e.how === 'mummy') qMsg('ab.acquired', roles(e.s, { ability: abilityName(e.ab) }));
           else if (e.how === 'trace') qMsg('ab.trace', roles(e.s, { b1: monName(e.s ^ 1, false).replace(/^the opposing /, ''), b2: abilityName(e.ab) }));
           break;
@@ -366,6 +373,7 @@ export function createScene(opts) {
         case 'struggle': qMsg('cant.struggle', roles(e.s)); break;
         case 'charge': {
           A.charging[e.s] = e.mv;
+          if (e.sinv) hideAfterAnim(e.s);                  // Fly / Dig / Dive / Bounce / Shadow Force / Phantom Force / Sky Drop: the ROM's first-turn script ends with the user OFF screen and the second turn starts from that
           const nm = pack.moves[e.mv] ? pack.moves[e.mv].name : '';
           let k = 'charge.generic';
           if (e.sinv === 'ground') k = 'charge.ground'; else if (e.sinv === 'water') k = 'charge.water'; else if (e.sinv === 'air') k = nm === 'Bounce' ? 'charge.bounce' : 'charge.air';
@@ -382,13 +390,20 @@ export function createScene(opts) {
         case 'recoil': if (e.crash) qMsg('crashed', roles(e.s)); break;
         case 'endure': qMsg('endured', roles(e.s)); break;
         case 'sub-set': qMsg('subset', roles(e.s)); break;
-        case 'sub-damage': qMsg('subtook', roles(e.s, { other: monName(e.s, false) })); break;
+        case 'sub-damage': {
+          // the 2nd, 3rd... hit of a multi-hit move that lands on a Substitute animates again too (the first hit's animation was queued at move-use)
+          let pj = i - 1; while (pj >= 0 && evs[pj].t === 'crit') pj--;
+          const pv = evs[pj];
+          if (pv && ((pv.t === 'damage' && pv.s === e.s && pv.src === 'move') || (pv.t === 'sub-damage' && pv.s === e.s))) { let mj = pj; while (mj >= 0 && evs[mj].t !== 'move-use') mj--; if (mj >= 0) qAnim('move', evs[mj].mv, e.s ^ 1, e.s); }
+          qMsg('subtook', roles(e.s, { other: monName(e.s, false) })); break;
+        }
         case 'sub-break': qMsg('subfaded', roles(e.s)); break;
         case 'destiny-bond': qMsg('destiny', roles(e.s)); break;
         case 'wish': qAnim('general', GENERAL.WISH_HEAL, e.s, e.s); qMsg(e.hw === 1 ? 'wish.heal' : e.hw === 2 ? 'wish.lunar' : 'wishcame', roles(e.s, { b1: P[e.s].name, other: monName(e.s, false) })); break;       // hw 1 = Healing Wish, 2 = Lunar Dance (their own ROM lines); no hw = Wish
         case 'future-sight': qMsg('tookattack', roles(e.s, { b1: moveName(e.mv) })); qAnim('general', GENERAL.FUTURE_SIGHT_HIT, e.s ^ 1, e.s); break;
         case 'faint': {
           const nm = P[e.s].name;
+          A.charging[e.s] = 0;
           q({ t: 'faint', side: e.s });
           P[e.s].hpFrac = 0;
           qMsg('fainted', roles(e.s));
@@ -437,7 +452,7 @@ export function createScene(opts) {
             'tar-shot': 'vol.tarshot', telekinesis: 'vol.telekinesis', 'bide-storing': 'vol.bide.store', 'bide-unleash': 'vol.bide.go', protect: 'protected' };
           const pa7 = evs[i - 1];
           if (VOL7[v]) qMsg(VOL7[v], roles(e.s));
-          else if (v === 'sky-drop') qMsg('vol.skydrop', roles(e.s ^ 1, { other: monName(e.s, false) }));
+          else if (v === 'sky-drop') { qMsg('vol.skydrop', roles(e.s ^ 1, { other: monName(e.s, false) })); hideAfterAnim(e.s); }
           else if (v === 'nightmare') qMsg('vol.nightmare', roles(e.s));
           else if (v === 'infatuated') qMsg('love.each', roles(e.s, { other: monName(e.s ^ 1, false) }));          // MEASURED: every turn, before "immobilized by love"
           else if (v === 'split') qMsg(/Power/.test(S.notes.lastMove[e.s] || '') ? 'split.power' : 'split.guard', roles(e.s));
@@ -454,6 +469,7 @@ export function createScene(opts) {
           break;
         }
         case 'volatile-end': {
+          if (e.v === 'airborne') { A.charging[e.s] = 0; qCall(() => { A.hidden[0] = false; A.hidden[1] = false; }); }          // Gravity / Smack Down / a cancelled charge: nobody is off screen any more
           const k = { confusion: 'conf.end', taunt: 'vol.taunt.end', disable: 'vol.disable.end', encore: 'vol.encore.end', trap: 'vol.trap.end', infatuation: 'vol.love.end', torment: 'vol.torment.end',
             embargo: 'end.embargo', telekinesis: 'end.telekinesis', 'throat-chop': 'end.throat' }[e.v];
           const herb = evs.slice(Math.max(0, i - 4), i).some((x) => x.t === 'item' && x.s === e.s && x.fx === 'mental-herb');
@@ -667,13 +683,18 @@ export function createScene(opts) {
     const drain = () => q({ t: 'drain', side: e.s, to: e.to, max: e.max });
     if (e.src === 'move') {
       // AN1: the 2nd, 3rd... hit of a multi-hit move animates again (the first hit's animation was queued at move-use)
-      const pv = evs[i - 1];
-      if (pv && pv.t === 'damage' && pv.s === e.s && pv.mv === e.mv && pv.src === 'move') qAnim('move', e.mv, e.s ^ 1, e.s);
+      // the engine emits `crit` BEFORE the damage of its hit and a Substitute that takes a hit emits `sub-damage` instead of `damage`: both sit BETWEEN the hits of one move, so look past them (before, a crit or a
+      // Substitute hit between two hits meant the later hit had no animation and the effectiveness line came after the FIRST hit)
+      let pj = i - 1; while (pj >= 0 && evs[pj].t === 'crit') pj--;
+      const pv = evs[pj];
+      if (pv && ((pv.t === 'damage' && pv.s === e.s && pv.mv === e.mv && pv.src === 'move') || (pv.t === 'sub-damage' && pv.s === e.s))) qAnim('move', e.mv, e.s ^ 1, e.s);
       if (e.to < e.from) q({ t: 'shake', side: e.s, eff: e.eff, crit: !!e.crit });
       drain();
       flushAfterDrain(e.s);
       if (e.crit) qMsg('crit', roles(e.s));
-      const more = nx && nx.t === 'damage' && nx.s === e.s && nx.mv === e.mv && nx.src === 'move';
+      let nj = i + 1; while (nj < evs.length && evs[nj].t === 'crit') nj++;
+      const nxt = evs[nj];
+      const more = !!(nxt && ((nxt.t === 'damage' && nxt.s === e.s && nxt.mv === e.mv && nxt.src === 'move') || (nxt.t === 'sub-damage' && nxt.s === e.s)));
       if (!more) {
         let k = i;
         if (nx && nx.t === 'multi-hit') { qMsg('multihit', roles(nx.s, { b1: String(nx.n) })); k = i + 1; }
@@ -764,7 +785,7 @@ export function createScene(opts) {
     const sp = d ? d.species : P.sp, c = isPlayer ? ui.LAYOUT.playerCenter : ui.LAYOUT.foeCenter;
     let y = c[1];
     try { const s = ui.sprite(sp, isPlayer ? 'player' : 'foe', { shiny: !!(d && d.shiny), female: !!(d && d.gender === 'F') }); y += s.yOffset - (isPlayer ? 0 : s.elevation); } catch (_e) { /* no picture: the centre stands */ }
-    return { side: screenSide(side), x: c[0], y, species: sp, shiny: !!(d && d.shiny), female: !!(d && d.gender === 'F'), visible: !!(d && d.visible !== false), level: P.level, w: 64, h: 64 };
+    return { side: screenSide(side), x: c[0], y, species: sp, shiny: !!(d && d.shiny), female: !!(d && d.gender === 'F'), visible: !!(d && d.visible !== false), hidden: !!A.hidden[side], level: P.level, w: 64, h: 64 };
   }
   function startMoveAnim(st) {
     st.run = null; st.n = 0;
@@ -781,7 +802,7 @@ export function createScene(opts) {
     st.avail = avail;
     if (playable && avail !== 'none' && !st.noPlay) {
       try {
-        const run = animator.start(st.kind, st.id, { attacker: battlerInfo(st.a), target: battlerInfo(st.d), isDouble: false, args: (st.args || []).slice(), animArg: st.animArg | 0, terrain: opts.env | 0, bystander: selfRun ? (({ species, shiny, female }) => ({ species, shiny, female }))(battlerInfo(st.a ^ 1)) : undefined, seed: animMix(A.seed, ++A.n), turn: st.turn | 0 });
+        const run = animator.start(st.kind, st.id, { attacker: battlerInfo(st.a), target: battlerInfo(st.d), isDouble: false, args: (st.args || []).slice(), animArg: st.animArg | 0, terrain: opts.env | 0, bystander: selfRun ? (({ species, shiny, female, hidden }) => ({ species, shiny, female, hidden }))(battlerInfo(st.a ^ 1)) : undefined, seed: animMix(A.seed, ++A.n), turn: st.turn | 0 });
         if (run && typeof run.step === 'function') {
           st.run = run; A.step = st; A.played++;
           if (typeof run.on === 'function') {
@@ -796,7 +817,9 @@ export function createScene(opts) {
     // nothing plays: what the pre-animation scene did (a lunge), unless the move was rejected before it could animate and an animation does exist
     if (st.fb === 'lunge' && (avail === 'none' || avail === 'fallback' || !cfg || !animator)) { st.t = 'lunge'; st.side = st.a; st.n = 0; }
   }
+  function settleHide(st) { if (st.hideAfter) for (const s of st.hideAfter) A.hidden[s] = true; if (st.showAfter) { A.hidden[0] = false; A.hidden[1] = false; } if (st.morph) for (const m of st.morph) { if (S.disp[m.side]) S.disp[m.side].species = m.sp; } st.hideAfter = st.showAfter = st.morph = undefined; }
   function endMoveAnim(st) {
+    settleHide(st);
     if (st.run && st.kind === 'special' && (st.id === SPECIAL.SWITCH_OUT_PLAYER_MON || st.id === SPECIAL.SWITCH_OUT_OPPONENT_MON)) A.recalled = st.a;
     if (st.run && st.run.error) A.log.push('run error ' + st.kind + ':' + st.id + ': ' + String(st.run.error && st.run.error.message ? st.run.error.message : st.run.error).slice(0, 80));
     st.run = null; if (A.step === st) A.step = null;
@@ -1150,8 +1173,8 @@ export function createScene(opts) {
         else if (hooks.onSendOut) hooks.onSendOut(st.side, st.mon.species, st.mon);
         break;
       }
-      case 'slideout': if (sysEventStart(st, 'recall')) break; st.n = A.recalled === st.side ? SLIDE_FRAMES - 1 : 0; A.recalled = -1; break;      // AN1: the animator's recall already took the Pokemon off the screen
-      case 'faint': st.n = 0; if (hooks.onFaint && !st.restarted) hooks.onFaint(st.side, S.disp[st.side] ? S.disp[st.side].species : 0); sysEventStart(st, 'faint'); break;
+      case 'slideout': A.hidden[st.side] = false; if (sysEventStart(st, 'recall')) break; st.n = A.recalled === st.side ? SLIDE_FRAMES - 1 : 0; A.recalled = -1; break;      // AN1: the animator's recall already took the Pokemon off the screen
+      case 'faint': A.hidden[0] = false; A.hidden[1] = false; st.n = 0; if (hooks.onFaint && !st.restarted) hooks.onFaint(st.side, S.disp[st.side] ? S.disp[st.side].species : 0); sysEventStart(st, 'faint'); break;
       case 'end': S.ended = true; break;
       default: break;
     }
@@ -1165,7 +1188,7 @@ export function createScene(opts) {
         const tw = st.tw, fast = S.held.a || S.held.b;
         if (!tw.done && !tw.waiting) tw.tick(fast);
         else if (tw.waiting) { if (++st.waitN >= PAGE_AUTO || fast) { tw.next(); st.waitN = 0; } }
-        else if (st.question || ++st.hold >= MSG_HOLD || (fast && st.hold >= 6)) { S.lastBox = { mode: 'message', text: tw.lines(), arrow: false }; return true; }       // (a question, the free switch's, opens its YES / NO box the moment it is typed)
+        else if (st.question || ++st.hold >= (st.holdMax || MSG_HOLD) || (fast && st.hold >= 6)) { S.lastBox = { mode: 'message', text: tw.lines(), arrow: false }; return true; }       // (a question, the free switch's, opens its YES / NO box the moment it is typed)
         return false;
       }
       case 'pause': return --st.n < 0;
@@ -1213,7 +1236,7 @@ export function createScene(opts) {
       case 'sysevent': return runSysEvent(st);
       case 'moveanim': {
         const r = st.run;
-        if (!r) return true;
+        if (!r) { settleHide(st); return true; }
         const cfg = animCfg();
         try {
           if (cfg && cfg.skip && (A.skipReq || S.held.a || S.held.b)) {            // press-to-skip is opt-in (`?animskip=1`); by default a press does nothing here
@@ -1795,7 +1818,7 @@ export function createScene(opts) {
   }
 
   /* ------------------------------------------------------------------------------------------- view */
-  function monView(d, isPlayer) {
+  function monView(d, isPlayer, side) {
     if (!d) return undefined;
     const o = { species: d.species, name: d.name, level: d.level, gender: d.gender, hp: d.hp, maxHp: d.maxHp, status: d.status, shiny: d.shiny, drop: d.drop, visible: d.visible, showBox: d.showBox, dx: d.dx, dy: d.dy, tint: d.tint, boxDx: d.boxDx, frame: d.frame | 0 };
     if (isPlayer) o.exp = { into: 0, span: 1 };
@@ -1803,6 +1826,7 @@ export function createScene(opts) {
     if (d.scale !== undefined && d.scale !== 1) { o.scaleX = d.scale; o.scaleY = d.scale; }
     // AN1: while an animation runs it draws BOTH Pokemon (displaced, scaled, rotated, blended and tinted as the ROM script says; ANIM.md "draw", and since AN2's round 2
     // the other Pokemon of a self-targeting run too: ctx.bystander), so the scene's own sprites stand down. The healthboxes and the text box stay the scene's.
+    if (A.hidden[side]) o.visible = false;                     // off screen in the semi-invulnerable turn (Fly ...): S.disp[].visible stays true, or startMoveAnim would cancel every animation that involves it
     if (fxRun()) {
       o.visible = false;
       if (S.cur.kind === 'move') o.showBox = false;           // the real game hides both healthboxes for the length of a MOVE animation (MEASURED on its Scratch capture, ANIM.md)
@@ -1869,7 +1893,7 @@ export function createScene(opts) {
     if (S.weather && WX_TAG[S.weather]) tags.push(WX_TAG[S.weather]);
     if (S.terrain && TN_TAG[S.terrain]) tags.push(TN_TAG[S.terrain]);
     if (S.gravity) tags.push('GRAVITY');
-    const v = { env: bgRecord(), foe: monView(S.disp[foeSide], false), player: monView(S.disp[viewSide], true), box: boxFor(), tags, overlay: ov };
+    const v = { env: bgRecord(), foe: monView(S.disp[foeSide], false, foeSide), player: monView(S.disp[viewSide], true, viewSide), box: boxFor(), tags, overlay: ov };
     // The opening's run is not prepared yet: the real game's first frames are BLACK (then the wipe-in). Drawing the scene's own field here would show the terrain with the strip the text box
     // covers (hot pink in the ROM's art, 240x48) for the 10 ticks the pre-roll takes.
     if (S.cur && S.cur.t === 'sysintro' && !S.cur.run) v.blank = true;
