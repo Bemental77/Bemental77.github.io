@@ -98,7 +98,7 @@
   // ---------- data loading ----------
   const gate = $('gate'), msg = $('msg'), fill = $('fill');
   function fail(e) { console.error(e); $('err').hidden = false; $('err').textContent = 'Could not start: ' + (e && e.message || e) + '\n(Reload to retry. Needs a current Chrome, Edge, Firefox or Safari.)'; msg.textContent = 'Failed.'; bf.error = String(e && e.stack || e); }
-  const lazy = qs.has('lazy') ? qs.get('lazy') !== '0' : (qs.has('preload') ? false : matchMedia('(pointer:coarse)').matches || (navigator.deviceMemory && navigator.deviceMemory <= 4));
+  let lazy = qs.has('lazy') ? qs.get('lazy') !== '0' : (qs.has('preload') ? false : matchMedia('(pointer:coarse)').matches || (navigator.deviceMemory && navigator.deviceMemory <= 4));
   bf.mode = lazy ? 'lazy' : 'preload';
   let FSref = null, man = null, ready = false;
 
@@ -306,7 +306,7 @@
     clear() { try { sessionStorage.removeItem(SESS); } catch (e) {} } };
   bf.resume = qs.has('mode') ? null : bf.sess.get();
   $('modeSingle').onclick = () => { bf.sess.set({ mode: 'single' }); msg.textContent = 'Starting...'; boot(false); };
-  $('modeOnline').onclick = () => { bf.sess.set({ mode: 'online' }); $('choose').hidden = true; msg.textContent = ''; boot(true); openLobby(); };
+  $('modeOnline').onclick = () => { lazy = true; bf.mode = 'lazy'; bf.sess.set({ mode: 'online' }); $('choose').hidden = true; msg.textContent = ''; boot(true); openLobby(); };
   if (qs.get('mode') === 'single') setTimeout(() => $('modeSingle').click(), 0);
   if (qs.get('mode') === 'online') setTimeout(() => $('modeOnline').click(), 0);
   if (bf.resume && (bf.resume.mode === 'single' || bf.resume.mode === 'online')) { gate.classList.add('resuming'); msg.textContent = 'Welcome back, coach! Returning to your game...'; setTimeout(() => $(bf.resume.mode === 'online' ? 'modeOnline' : 'modeSingle').click(), 0); }
@@ -319,7 +319,9 @@
       meta: { name: mine, rec: BFRecords.line() }, onLogin: j => window.BFSignIn && BFSignIn.onLogin(j), onSync: m => window.BFSignIn && BFSignIn.onSync(m), onPeerMeta: m => { bf.peerMeta = m; if (m && typeof m.rec === 'string' && /^\d{1,5}-\d{1,5}$/.test(m.rec)) toast(ev.peer.name + ' online record: ' + m.rec); },
       onGameResults: (j, ids) => onResults(ev, j, ids), onGameStarted: j => { bf.matchStarted = Date.now(); }, onGameFinished: j => { bf.matchFinished = Date.now(); },
       log: t => { (bf.blog = bf.blog || []).push(t); if (bf.blog.length > 300) bf.blog.shift(); } });
-    bf.bridge = bridge; callMain(); autoPilot(ev);
+    bf.bridge = bridge;
+    // the engine is initialised but main() has not run: write the profile's coach into the game's coach list first (bf-signin.js seed), then start
+    Promise.resolve(window.BFSignIn && BFSignIn.seed ? BFSignIn.seed(Module.FS, mine) : null).catch(e => { bf.seedError = String(e && e.message || e); }).then(() => { callMain(); autoPilot(ev); });
   }
   async function openLobby() {
     const L = $('lobby'); L.hidden = false; L.textContent = 'Loading the lobby...';

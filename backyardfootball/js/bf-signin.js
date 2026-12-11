@@ -46,6 +46,30 @@
     return pw;
   }
 
+  // ---------- seed the game's coach list (called by bf.js BEFORE the engine's main() reads /saves) ----------
+  // The game keeps its signed-in coach names in /saves/football-football.ini ([Football] _NetCoachNames=ARCO and a [ARCO] section); it keeps NO password. Pressing NEW with a name that is
+  // already in that list makes the game print "ARCO is already in your list of coaches and will not be appended." and hang (it never sends get_profile). So the list is rewritten to
+  // contain exactly the profile's coach: the sign-in screen then shows it as the first row and the page just taps it (no NEW, no name typing), on a first and on every repeat sign-in.
+  async function seed(FS, lobbyName) {
+    const c = await resolveCreds(lobbyName), COACH = c.coach.toUpperCase(), path = '/saves/football-football.ini';
+    let txt = '', buf = null; try { buf = FS.readFile(path); } catch (e) {}
+    // ScummVM writes savefiles gzip-compressed (1f 8b); it reads plain text just as well, so the rewritten ini below is plain
+    if (buf && buf.length > 2 && buf[0] === 0x1f && buf[1] === 0x8b) { try { txt = await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); } catch (e) { txt = ''; } } else if (buf) txt = new TextDecoder().decode(buf);
+    const lines = txt ? txt.split(/\r?\n/) : [], out = []; let sec = '', sawFb = false, wrote = false, haveSec = false;
+    const flush = () => { if (sec === 'Football' && !wrote) { out.push('_NetCoachNames=' + COACH); wrote = true; } };
+    for (const ln of lines) {
+      const m = /^\[(.*)\]\s*$/.exec(ln);
+      if (m) { flush(); sec = m[1]; if (sec === 'Football') sawFb = true; if (sec === COACH) haveSec = true; out.push(ln); continue; }
+      if (sec === 'Football' && /^_NetCoachNames\s*=/.test(ln)) { if (!wrote) { out.push('_NetCoachNames=' + COACH); wrote = true; } continue; }
+      if (ln !== '' || out.length) out.push(ln);
+    }
+    flush();
+    if (!sawFb) out.unshift('[Football]', '_NetCoachNames=' + COACH);
+    if (!haveSec) out.push('[' + COACH + ']', '_DefaultController=1');
+    FS.writeFile(path, out.join('\n').replace(/\n*$/, '\n'));
+    S.seeded = COACH; S.seedCreds = c; return COACH;
+  }
+
   // ---------- status bar ----------
   function ui() {
     if (barEl) return barEl;
@@ -74,12 +98,12 @@
   async function type(s) { for (const ch of s.toLowerCase()) { const dig = /[0-9]/.test(ch), up = ch.toUpperCase(); await key(ch, dig ? 'Digit' + ch : 'Key' + up, up.charCodeAt(0), 60); await sleep(130); } } // digits need code 'DigitN' (the old 'Key1' was dropped by the game)
   async function click(x, y, hold = 160) { B().moveTo(x, y); await sleep(380); B().fire('mousedown', 0); await sleep(hold); B().fire('mouseup', 0); await sleep(120); B().moveTo(5, 470); await sleep(60); }
   const connectLit = () => { const r = root.BFScreens.region(500, 400, 70, 40); return !!r && r.g > 170; }; // the CONNECT button is dim (g about 115) until the name AND password are filled, bright (g about 229) after
-  const POS = { phone: [315, 190], newBtn: [170, 105], pw: [360, 341], connect: [535, 421] };
+  const POS = { phone: [315, 190], newBtn: [170, 105], pw: [360, 341], connect: [535, 421], row1: [247, 109] }; // row1 = the first coach in the sign-in list (the only one: seed() writes just the profile coach)
 
   // ---------- one attempt: from wherever the game is to 'login sent' ----------
   async function attempt(id) {
     const dead = () => id !== runId || S.cancel || S.loginOK;
-    const t0 = Date.now(), DEADLINE = 150000; let lastPhone = 0, unknown = 0, lastEsc = 0, lastNew = 0, scr = '', same = 0, prev = '';
+    const t0 = Date.now(), DEADLINE = 150000; let lastPhone = 0, unknown = 0, lastEsc = 0, lastNew = 0, scr = '', same = 0, prev = '', viaList = false;
     S.phase = 'finding the sign-in screen';
     if (S.rejected) { status('The game refused that sign-in; waiting for its sign-in screen...'); await root.BFScreens.waitFor(['signin', 'club'], 12000); S.rejected = false; } // the game still shows the old screen for a moment after a refused login
     while (!dead()) { // 1. get to the sign-in screen (reg = after NEW: where the coach name is typed)
@@ -89,6 +113,7 @@
       if (scr === 'reg') break;
       if (scr === 'jrsn') { if (S.loginSeen) return; scr = ''; }
       if (scr === 'club') { if (Date.now() - lastPhone > 9000) { status('Opening the JrSN phone...'); await click(POS.phone[0], POS.phone[1]); lastPhone = Date.now(); } unknown = 0; }
+      else if (scr === 'signin' && S.seeded && S.creds && S.seeded === String(S.creds.coach).toUpperCase()) { status('Choosing coach ' + S.seeded + ' from the list...'); await click(POS.row1[0], POS.row1[1]); await sleep(500); viaList = true; break; }
       else if (scr === 'signin') { if (Date.now() - lastNew > 7000) { status('Pressing NEW...'); await click(POS.newBtn[0], POS.newBtn[1]); lastNew = Date.now(); } unknown = 0; }
       else { unknown++; if (unknown >= 6 && Date.now() - lastEsc > 2600 && S.esc < 14) { lastEsc = Date.now(); S.esc++; status('Skipping the intro (Escape)...'); await esc(); } }
       await sleep(250);
@@ -97,14 +122,17 @@
     const cr = S.creds; S.phase = 'typing the name';
     await sleep(500);
     // 2. the coach name (the name box has the cursor after NEW). A retry first empties it.
-    if (S.attempt > 1) { status('Clearing the fields...'); await bksp(20); }
-    if (root.BFScreens.now().name !== 'reg') throw new Error('the game left the sign-in screen before the name was typed');
-    status('Typing the coach name ' + cr.coach.toUpperCase() + '...'); await type(cr.coach); await sleep(300);
+    const onForm = () => { const n = root.BFScreens.now().name; return n === 'reg' || (viaList && n === 'signin'); };
+    if (!viaList) {
+      if (S.attempt > 1) { status('Clearing the fields...'); await bksp(20); }
+      if (root.BFScreens.now().name !== 'reg') throw new Error('the game left the sign-in screen before the name was typed');
+      status('Typing the coach name ' + cr.coach.toUpperCase() + '...'); await type(cr.coach); await sleep(300);
+    }
     // 3. the password: click its box, type, and check that CONNECT lit up (name AND password filled)
     let lit = false;
     for (let k = 0; k < 3 && !lit && !dead(); k++) {
       S.phase = 'typing the password'; status('Typing the password' + (k ? ' (try ' + (k + 1) + ')' : '') + '...');
-      if (root.BFScreens.now().name !== 'reg') throw new Error('the game left the sign-in screen before the password was typed');
+      if (!onForm()) throw new Error('the game left the sign-in screen before the password was typed');
       if (k) await bksp(cr.pw.length); // a password that went into the NAME box is taken out of it again
       await click(POS.pw[0], POS.pw[1], 200); await sleep(250);
       await type(cr.pw); await sleep(500);
@@ -154,7 +182,8 @@
     if (S.manual || S.cancel) return 'manual';
     if (!S.loginOK) { S.phase = 'failed'; status('Could not sign in automatically (' + (S.lastError || 'unknown') + '). Press Retry, or "I will sign in myself".'); return 'failed'; }
     S.phase = 'signed in';
-    await root.BFScreens.waitFor(['jrsn'], 20000); // the game answers the login by loading its hub screen
+    const hub = await root.BFScreens.waitFor(['jrsn'], 20000); // the game answers the login by loading its hub screen
+    if (!hub) { S.phase = 'failed'; S.lastError = 'the game did not reach the JrSN hub'; status('The game did not reach the JrSN hub. Press Retry.'); return 'failed'; }
     status('Signed in as ' + S.expect.user + '.'); setTimeout(() => { if (barEl && S.phase === 'signed in') barEl.hidden = true; }, 6000);
     return 'ok';
   }
@@ -167,5 +196,5 @@
     }
     return false;
   }
-  root.BFSignIn = { run, onLogin, onSync, barrier, state: S, resolveCreds, coachOf, manual, retry };
+  root.BFSignIn = { seed, run, onLogin, onSync, barrier, state: S, resolveCreds, coachOf, manual, retry };
 })(window);

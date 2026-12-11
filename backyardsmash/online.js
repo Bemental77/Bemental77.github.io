@@ -18,7 +18,6 @@ const BROKERS = [
   { url: 'wss://public.cloud.shiftr.io:443', username: 'public', password: 'public' },
   { url: 'wss://demo.tbmq.io:443/mqtt', username: 'demo' },
   { url: 'wss://broker.emqx.io:8084/mqtt' },
-  { url: 'wss://test.mosquitto.org:8081/mqtt' },
   { url: 'wss://broker.hivemq.com:8884/mqtt' },
 ];
 const ICE = [{ urls: 'stun:stun.l.google.com:19302' }];   // STUN only: every public TURN relay was measured dead (see lib/netplay.js). ?turn= is not wired here.
