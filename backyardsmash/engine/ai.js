@@ -17,6 +17,7 @@
 //
 // Exports: cpuInput (also default), levelParams, resetAI, aiStats, resetAiStats, aiMemory (debug).
 
+import * as D from './dmath.js';   // deterministic math (a CPU fighter in an online lockstep match must decide identically on every machine)
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const sgn = (v) => (v > 0 ? 1 : v < 0 ? -1 : 0);
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -63,7 +64,7 @@ export function levelParams(level) {
     di: L < 3 ? 0 : lerp(0.15, 1, (L - 3) / 6),   // survival / combo DI success
     tech: L < 2 ? 0 : lerp(0.1, 0.97, (L - 2) / 7), // tech success
     getup: L < 3 ? 0 : lerp(0.1, 0.9, (L - 3) / 6), // smart getup choice
-    recover: lerp(0.45, 1.0, Math.pow(t, 0.6)),   // chance a recovery episode is executed cleanly
+    recover: lerp(0.45, 1.0, D.pow(t, 0.6)),   // chance a recovery episode is executed cleanly
     edge: L < 4 ? 0 : lerp(0.1, 0.95, (L - 4) / 5), // edge-guarding
     chase: L < 8 ? 0 : (L === 8 ? 0.18 : 0.35),   // leaves the stage to hit a recovering opponent
     lcancel: L < 3 ? 0 : lerp(0.15, 0.95, (L - 3) / 6),
@@ -139,7 +140,7 @@ function stageGeo(stage, t) {
     for (const r of g.rects) {
       const mv = r.move; if (!mv) continue;
       const per = mv.period || 240, a = (t / per + (mv.phase || 0)) * 2 * Math.PI;
-      const off = mv.amp * Math.sin(a), d = mv.amp * (2 * Math.PI / per) * Math.cos(a);
+      const off = mv.amp * D.sin(a), d = mv.amp * (2 * Math.PI / per) * D.cos(a);
       if (mv.ax === 'x') { r.x0 = r.b0 + off; r.x1 = r.b1 + off; r.vx = d; r.vy = 0; } else { r.y = r.by + off; r.vy = d; r.vx = 0; }
     }
   }
@@ -254,7 +255,7 @@ function koFactor(ctx, m, v, face) {
   const kb = ((((p / 10 + p * info.dmg / 20) * 200 / (w + 100) * 1.4) + 18) * (m.kbg == null ? 100 : m.kbg) / 100) + (m.bkb || 0);
   const v0 = kb * 0.03, travel = v0 * v0 / (2 * 0.051);
   let ang = m.angle == null ? 45 : m.angle; if (ang === 361) ang = 45;
-  const a = ang * Math.PI / 180, dx = Math.cos(a) * face, dy = Math.sin(a);
+  const a = ang * Math.PI / 180, dx = D.cos(a) * face, dy = D.sin(a);
   const bz = ctx.battle.stage.blast || { l: -224, r: 224, t: 200, b: -108 };
   let d = Infinity;
   if (dx > 0.05) d = Math.min(d, (bz.r - v.x) / dx); else if (dx < -0.05) d = Math.min(d, (v.x - bz.l) / -dx);
@@ -477,13 +478,13 @@ function pickTarget(ctx) {
   let best = null, bs = Infinity;
   for (const e of enemies) {
     const v = ctx.view(e);
-    let s = Math.hypot(v.x - self.x, (v.y - self.y) * 1.4);
+    let s = D.hypot(v.x - self.x, (v.y - self.y) * 1.4);
     if (e.slot === mem.targetSlot) s -= 25;
     if (v.inv) s += 90;
     if (P.level >= 4) s -= Math.min(150, v.pct) * 0.25;
     if (isOffstage(g, v)) {
       let nd = Infinity;
-      for (const l of g.ledges) nd = Math.min(nd, Math.hypot(l.x - v.x, (l.y - v.y) * 0.8));
+      for (const l of g.ledges) nd = Math.min(nd, D.hypot(l.x - v.x, (l.y - v.y) * 0.8));
       if (nd > 110) s += 140;                                    // already past saving: go and fight someone else
       else if (P.level >= 6) s -= 30;
     }
@@ -497,7 +498,7 @@ const PASSIVE = new Set(['shield', 'shieldstun', 'hold', 'dizzy', 'ledge', 'rebi
 function stuckWatch(ctx) {
   const { self, mem, now, R, g } = ctx, k = mem.stuck;
   if (now - k.t >= 90) {
-    const moved = Math.hypot(self.x - k.x, self.y - k.y);
+    const moved = D.hypot(self.x - k.x, self.y - k.y);
     const tgOff = ctx.tg ? isOffstage(g, ctx.tg) || ctx.tg.state === 'ledge' : true;
     // standing still while trading blows with someone in reach is fighting, not being stuck
     const engaged = ctx.tg && Math.abs(ctx.tg.x - self.x) < 34 && Math.abs(ctx.tg.y - self.y) < 16;
@@ -518,7 +519,7 @@ function attackerOf(ctx) {
 /** stick (y UP) that rotates the launch toward safety: perpendicular to it, toward the stage / up */
 function diStick(ctx, vx, vy) {
   const { self, P, g } = ctx;
-  const sp = Math.hypot(vx, vy);
+  const sp = D.hypot(vx, vy);
   if (sp < 0.15) return [0, 0];
   const ux = vx / sp, uy = vy / sp, toward = sgn(g.cx - self.x);
   const att = attackerOf(ctx);
@@ -534,7 +535,7 @@ function hitReaction(ctx, out) {
     // hitlag: SDI flicks (top levels) while it lasts, then hold DI on the tick the launch is applied (the sim reads the stick then)
     const pend = self.pend;
     let vx = pend ? pend.vx : (self.vx || 0), vy = pend ? pend.vy : (self.vy || 0);
-    if (!pend && Math.hypot(vx, vy) < 0.2) { const att = attackerOf(ctx); if (att) { vx = sgn(self.x - att.x) || 1; vy = 0.6; } }
+    if (!pend && D.hypot(vx, vy) < 0.2) { const att = attackerOf(ctx); if (att) { vx = sgn(self.x - att.x) || 1; vy = 0.6; } }
     let dx = 0, dy = 0;
     if (mem.di.ok) [dx, dy] = diStick(ctx, vx, vy);
     else if (mem.di.roll > 0.85) dx = (mem.di.roll < 0.93 ? -1 : 1) * 0.6;
@@ -572,7 +573,7 @@ function timeToContact(ctx) {
   const R = g.rects;
   for (let t = 1; t <= 26; t++) {
     my = Math.max(-C.terminal, my - C.g);
-    const sp = Math.hypot(kx, ky);
+    const sp = D.hypot(kx, ky);
     if (sp > 0) { const ns = Math.max(0, sp - 0.051), k = ns / sp; kx *= k; ky *= k; }
     const vx = mx + kx, vy = my + ky, nx = x + vx, ny = y + vy;
     for (let i = 0; i < R.length; i++) {
@@ -1126,6 +1127,7 @@ function projectileThreat(ctx, me) {
 
 // ---------------------------------------------------------------- ground attack choice
 const GROUND_CANDS = ['jab', 'forwardTilt', 'upTilt', 'downTilt', 'forwardSmash', 'upSmash', 'downSmash', 'grab', 'dashAttack'];
+const SPECIAL_CANDS = ['sideSpecial', 'downSpecial'];   // FEEL PASS: the CPU used only the neutral special + up-B; now it also rushes / bursts and grabs more
 function decideGround(ctx, edge) {
   const { self, mem, P, R, tg } = ctx;
   const st = self.state;
@@ -1135,7 +1137,8 @@ function decideGround(ctx, edge) {
   const running = st === 'run' || st === 'dash';
   const dx = tg.x - self.x, dir = sgn(dx) || self.face, adx = Math.abs(dx);
   let best = null, bs = 0;
-  for (const slot of GROUND_CANDS) {
+  const cands = P.spcUse > 0 && !edge ? GROUND_CANDS.concat(SPECIAL_CANDS) : GROUND_CANDS;
+  for (const slot of cands) {
     const m = self.moves && self.moves[slot]; if (!m || !m.boxes || !m.boxes.length) continue;
     if (slot === 'dashAttack' && !running) continue;
     if (slot === 'grab' && !(P.grab > 0)) continue;
@@ -1144,7 +1147,8 @@ function decideGround(ctx, edge) {
     if (!ev) continue;
     if (!(self.face === dir || adx < 2.5 || m.hitsBehind)) continue;       // must face them
     let w = scoreMove(ctx, ev, tg, vuln, shielded);
-    if (slot === 'grab') w = shielded ? 1.2 : 0.5 * P.grab;
+    if (slot === 'grab') w = shielded ? 1.2 : (vuln ? 0.9 : 0.55) * P.grab * 3.6;
+    else if (slot === 'sideSpecial' || slot === 'downSpecial') w *= P.spcUse * 1.5;
     if (shielded && slot !== 'grab') w *= (0.4 + P.pressure);
     if (w <= 0) continue;
     w *= 1 + (R() - 0.5) * (0.3 + 1.7 * (1 - P.sharp));
@@ -1177,6 +1181,8 @@ function commitGround(ctx, best, dir, vuln) {
     case 'upSmash': queue(mem, [{ cy: UP, n: 2 + chg }, { n: 1 }]); break;
     case 'downSmash': queue(mem, [{ cy: DOWN, n: 2 + chg }, { n: 1 }]); break;
     case 'grab': queue(mem, [{ grab: true, n: 2 }, { n: 1 }]); break;
+    case 'sideSpecial': queue(mem, [{ x: dir * 0.8, n: 1 }, { x: dir * 0.8, spc: true, n: 2 }, { n: 1 }]); break;
+    case 'downSpecial': queue(mem, [{ y: DOWN * 0.85, n: 1 }, { y: DOWN * 0.85, spc: true, n: 2 }, { n: 1 }]); break;
     case 'dashAttack': queue(mem, [{ x: dir, atk: true, n: 2 }, { x: dir, n: 1 }]); break;
     default: queue(mem, [{ atk: true, n: 2 }, { n: 1 }]);
   }

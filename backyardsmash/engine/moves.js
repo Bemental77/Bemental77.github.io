@@ -20,12 +20,16 @@
 //   Move.lunge     u/tick forward velocity during startup..hitEnd (dash attack, side special).
 //   Move.rise      u/tick vertical velocity during startup..hitEnd (up special); helplessAfter:true leaves special-fall.
 //   Move.proj      { speed, life, r, gravity, bounces, y, dx, vy, dmg, angle, bkb, kbg } (neutral special; spawned on tick `startup`)
-//   Move.noFlinch  down special whose moveset describes armor.
+//   Move.noFlinch  armor: while the move runs (up to hitEnd+2) hits do damage but no flinch (battle.js -> specials.onHit); breaks on kb >= 105.
+//   Move.sp / spp / vis / spLabel   special TYPE of the four special slots (engine/specials.js), its integer params, the ISO anim recipe render.js merges over MOVE_VIS, a label.
+//   Move.noHit     the move has boxes (for the AI / debug) but deals no hit by itself (counter, buff, absorb, command grab).
+//   Move.rehit     ticks between repeated hits of the same box on the same victim (flurry, spin).
 //   Move.release   throws: tick the victim is thrown (== startup == hitEnd).
 //
 // Angles are relative to the attacker's facing AT MOVE START. backAir / backThrow are already mirrored (> 90) so they point behind.
 
 import { pow as dpow } from './dmath.js';   // deterministic pow (identical in every JS engine: online lockstep)
+import * as SP from './specials.js';        // special-move library (types) + archetype styling; the per-kid kit comes from movesets.json `_kits`
 
 export const SLOTS = ['jab', 'jab2', 'dashAttack', 'forwardTilt', 'upTilt', 'downTilt', 'forwardSmash', 'upSmash', 'downSmash',
   'neutralAir', 'forwardAir', 'backAir', 'upAir', 'downAir', 'neutralSpecial', 'sideSpecial', 'upSpecial', 'downSpecial',
@@ -573,7 +577,8 @@ export function buildAttrs(a, stats) {
 export function buildMoveset(kidInfo, data) {
   const info = kidInfo || {};
   const nm = data && info.rosterId && data[info.rosterId] ? data[info.rosterId] : null;
-  const stats = Object.assign({ weight: 1, run: 1, air: 1, jump: 1, fall: 1, power: 1, speed: 1 }, info.stats || {});
+  const kit = data && data._kits && info.id ? data._kits[info.id] || null : null;       // baked by tools/asset-pipeline/engine-movesets.mjs
+  const stats = Object.assign({ weight: 1, run: 1, air: 1, jump: 1, fall: 1, power: 1, speed: 1 }, kit && !nm && kit.stats ? kit.stats : info.stats || {});
   const attrs = buildAttrs(nm ? nm.a : null, stats);
   const sp = clamp(stats.speed, 0.8, 1.3), pwr = clamp(stats.power, 0.8, 1.3);
   const hopN = clamp((attrs.fullHopV * attrs.fullHopV) / (2 * attrs.gravity) / 27.84, 0.85, 1.2);
@@ -588,13 +593,28 @@ export function buildMoveset(kidInfo, data) {
       for (const k of ['d', 'g', 'b', 'k']) if (e[k] == null) delete e[k];
     }
     if (/^taunt[23]$/.test(slot) && !e && E.taunt1) e = { n: E.taunt1.n, c: E.taunt1.c, t: E.taunt1.t };
-    moves[slot] = buildMove(slot, e, ctx);
+    const mv = buildMove(slot, e, ctx);
+    if (kit && !nm) SP.styleMove(slot, mv, kit, SPEC[slot].lim);
+    if (kit && kit.sp && kit.sp[slot]) { SP.applySpecial(slot, mv, kit.sp[slot], { has: !!e }); if (!e) mv.name = mv.spLabel || mv.name; }
+    moves[slot] = mv;
+  }
+  if (kit && !nm) {                                   // keep jab <= ftilt <= fsmash startup after the archetype styling
+    const m = moves;
+    if (m.forwardTilt.startup < m.jab.startup) m.forwardTilt.startup = m.jab.startup;
+    if (m.forwardSmash.startup <= m.forwardTilt.startup) m.forwardSmash.startup = m.forwardTilt.startup + 1;
+    for (const k of ['forwardTilt', 'forwardSmash']) { const x = m[k]; x.hitEnd = Math.max(x.hitEnd, x.startup); x.total = Math.max(x.total, x.hitEnd + 5); }
+  }
+  if (kit && kit.bal && kit.bal !== 1) {              // roster balance: scale the damage of every normal so the power budget is level (see specials.budgetOf)
+    for (const slot of BAL_SLOTS) { const m = moves[slot]; if (m && m.dmg > 0) m.dmg = rn(m.dmg * kit.bal); }
   }
   return {
     id: info.id, rosterId: (nm && info.rosterId) || null, source: nm ? 'moveset:' + info.rosterId : 'archetype',
     name: info.name || info.label || info.id, nickname: nm ? nm.nick : null, attrs, moves,
+    kit: kit ? { arch: kit.arch, tag: kit.tag || null, sp: Object.assign({}, kit.sp), bal: kit.bal || 1 } : null,
   };
 }
+
+const BAL_SLOTS = ['jab', 'jab2', 'dashAttack', 'forwardTilt', 'upTilt', 'downTilt', 'forwardSmash', 'upSmash', 'downSmash', 'neutralAir', 'forwardAir', 'backAir', 'upAir', 'downAir'];
 
 // u a move reaches in front of / behind the feet origin (helper for AI / render)
 export function moveReach(m) {

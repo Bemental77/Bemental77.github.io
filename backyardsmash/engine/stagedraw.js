@@ -1,7 +1,7 @@
 // engine/stagedraw.js - Smash fighting-stage renderer. EVERY pixel comes from the Backyard Football ISO: the backdrop is the game's own
 // 1600x640 field-art bitmap (bf_src/field-art/image125..160, deployed as assets/stages/<field>.png), and the solids / platforms are
 // crops of that same bitmap (turf + the white sideline, sand line, curb ...). Nothing else is drawn here: no gradients, dims, outlines, glints,
-// shadows, fallback fills or fonts. Until the bitmap has loaded nothing is painted (the caller's own ISO loading screen / clear shows). Owner: STAGES agent.
+// shadows, fallback fills or fonts (READABILITY PASS: platforms are lip + darkened body + caps, all from crops of the same bitmap, see frontImpl). Until the bitmap has loaded nothing is painted (the caller's own ISO loading screen / clear shows). Owner: STAGES agent.
 // DOM module (canvas), but nothing touches the DOM at import time.
 //
 // EXPORTS (contract, unchanged):
@@ -72,30 +72,64 @@ function backImpl(ctx, stage, cam, w, h) {
 }
 
 // ------------------------------------------------------------------------------------------------ solids / platforms (cut from the same bitmap)
+// READABILITY PASS: platforms used to be a single 3.4u crop of the white sideline (a plain white bar that vanished into the field's own white lines).
+// Now every platform / block is built ONLY from crops of the stage's own ISO bitmap, in three layers so you can see where it starts, ends and how thick it is:
+//   lip   = the field's sideline / curb strip (the bright top you stand on)
+//   body  = the turf rows of the same bitmap, darkened by multiplying the crop with ITSELF (pixel x pixel: no invented colour, only the ISO pixels squared)
+//   caps  = the ends and the underside, the same crop multiplied three times (darker still), so the silhouette separates from the backdrop
+// Nothing else is drawn (no outlines, gradients, glows or new colours).
+function shaded(ctx, img, sx, sy, sw, sh, dx, dy, dw, dh, passes, dim) {
+  if (!(dw > 0.4) || !(dh > 0.4)) return;
+  ctx.globalCompositeOperation = 'source-over';
+  if (dim && 'filter' in ctx) ctx.filter = 'brightness(' + dim + ')';        // bright art (snow, white lines) would barely darken by multiplying alone
+  ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+  if (passes > 0) {
+    ctx.globalCompositeOperation = 'multiply';
+    for (let i = 0; i < passes; i++) ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  if (dim && 'filter' in ctx) ctx.filter = 'none';
+}
 function frontImpl(ctx, stage, cam, t, w, h) {
   const art = artOf(stage), B = bitmap(art.field), ppu = cam.pxPerU, cx = cam.cx, cy = cam.cy;
   const SX = (x) => w / 2 + (x - cx) * ppu, SY = (y) => h / 2 - (y - cy) * ppu;
   if (!B.ok) return;
   const img = B.img;
   const slabY = art.slabY != null ? art.slabY : art.line[0];
+  const L = art.line, ps = art.strip || [300, 1300];
+  const LIP = 1.7, CAP = 1.6, DIM = 0.55;                      // u
   ctx.save();
   ctx.imageSmoothingEnabled = true;
-  // ---- solids: a block of turf (sideline on top) cut from the bitmap, world-locked so neighbouring blocks stay continuous
+  // ---- solids: turf block, world-locked crop (neighbouring blocks stay continuous), sideline lip on top, dark ends / underside
   for (const s of stage.solids) {
     const x = SX(s.x0), y = SY(s.top), dw = (s.x1 - s.x0) * ppu, dh = (s.top - s.bottom) * ppu;
     if (x > w || x + dw < 0 || y > h || y + dh < 0) continue;
     const srcX = 800 + s.x0 / K, srcW = (s.x1 - s.x0) / K, srcH = (s.top - s.bottom) / K;
-    ctx.drawImage(img, srcX, slabY, srcW, srcH, x, y, dw, dh);
+    shaded(ctx, img, srcX, slabY, srcW, srcH, x, y, dw, dh, 1);                                        // body (darker than the backdrop turf)
+    const capW = CAP * ppu, capPx = CAP / K;
+    if (s.ledgeL !== false) shaded(ctx, img, srcX, slabY, capPx, srcH, x, y, capW, dh, 2, DIM);         // left end
+    if (s.ledgeR !== false) shaded(ctx, img, srcX + srcW - capPx, slabY, capPx, srcH, x + dw - capW, y, capW, dh, 2, DIM);   // right end
+    shaded(ctx, img, srcX, slabY, srcW, capPx, x, y + dh - capW, dw, capW, 2, DIM);                    // underside
+    // lip: the sideline strip across the top, full width
+    const lipSrcX = Math.min(ps[1] - srcW, Math.max(ps[0], srcX));
+    ctx.drawImage(img, lipSrcX, L[0], srcW, L[1] - L[0], x, y, dw, LIP * ppu);
   }
-  // ---- platforms (static and moving): the sideline / curb strip of the bitmap, 3u thick
-  const PT = 3.4;
+  // ---- platforms (static and moving): lip + body + caps, 4.6u thick in total
+  const BODY = 2.9;
   for (const p of stage.plats) {
-    const r = platRect(p, t), x = SX(r.x0), y = SY(r.y), dw = (r.x1 - r.x0) * ppu, dh = PT * ppu;
-    if (x > w || x + dw < 0 || y > h || y + dh < 0) continue;
-    const L = art.line, ps = art.strip || [300, 1300];
-    let srcX = 800 + (r.x0 + (r.x1 - r.x0) / 2) / K - (r.x1 - r.x0) / K / 2;       // follows the platform so moving boards slide over the strip
-    srcX = Math.min(ps[1] - (r.x1 - r.x0) / K, Math.max(ps[0], srcX));
-    ctx.drawImage(img, srcX, L[0], (r.x1 - r.x0) / K, L[1] - L[0], x, y, dw, dh);
+    const r = platRect(p, t), x = SX(r.x0), y = SY(r.y), dw = (r.x1 - r.x0) * ppu;
+    if (x > w || x + dw < 0 || y > h || y + (LIP + BODY) * ppu < 0) continue;
+    const srcW = (r.x1 - r.x0) / K;
+    let srcX = 800 + (r.x0 + (r.x1 - r.x0) / 2) / K - srcW / 2;       // follows the platform so moving boards slide over the texture
+    const bodySrcX = srcX;
+    srcX = Math.min(ps[1] - srcW, Math.max(ps[0], srcX));
+    const bodyH = BODY * ppu, lipH = LIP * ppu;
+    shaded(ctx, img, bodySrcX, slabY, srcW, BODY / K, x, y + lipH, dw, bodyH, 2);                       // body
+    const capW = Math.min(CAP * ppu, dw * 0.25), capPx = capW / ppu / K;
+    shaded(ctx, img, bodySrcX, slabY, capPx, BODY / K, x, y + lipH, capW, bodyH, 2, DIM);               // left cap
+    shaded(ctx, img, bodySrcX + srcW - capPx, slabY, capPx, BODY / K, x + dw - capW, y + lipH, capW, bodyH, 2, DIM);   // right cap
+    shaded(ctx, img, bodySrcX, slabY, srcW, 1.1 / K, x, y + lipH + bodyH - 1.1 * ppu, dw, 1.1 * ppu, 3, DIM); // underside edge
+    ctx.drawImage(img, srcX, L[0], srcW, L[1] - L[0], x, y, dw, lipH);                                  // lip: the sideline strip
   }
   ctx.restore();
 }

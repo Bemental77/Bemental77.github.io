@@ -13,6 +13,9 @@
 //   C (smash)   the C-stick as a button: smash attack / aerial in the stick's direction, or forward when the stick is neutral.
 //   top corners: TAUNT and PAUSE (always on screen, always on top of everything else in the pad)
 //   A tap shorter than one game frame is latched, so it is never lost between two polls.
+//   A quick tap on JUMP is held for 'hop' ms (default 110 = longer than any jumpsquat) so a tap is a FULL hop, like a pad's jump button held through the squat;
+//   a real short hop is the Settings choice "Quick tap on JUMP: Short hop" (hop = 0: the button is exactly as long as the finger).
+//   read() also carries the shared extra fields of engine/input.js: shieldA (1 while SHIELD is down) and walk (false).
 //
 // SETTINGS (persisted in localStorage 'bys.touch.v1', shared by every pad): button size, opacity, left-handed swap, dead zone, sensitivity,
 //   haptics strength, floating / fixed stick, button captions, and a per-button LAYOUT (drag a button, resize it) edited in the Controls panel.
@@ -51,6 +54,7 @@ export const DEFAULT_PREFS = Object.freeze({
   haptics: 2,            // 0 off · 1 light · 2 normal · 3 strong   (navigator.vibrate; Safari on iPhone has none)
   stickMode: 'float',    // 'float': the stick base appears under the thumb · 'fixed': the base stays at its home place
   hints: true,           // captions on the buttons
+  hop: 110,              // 0 | 110  ms a quick tap on JUMP is held: 110 = full hop on a tap, 0 = the button is exactly as long as the finger (short hop)
   legend: 0,             // how many times the first-use legend was shown
   layout: {},            // { atk: { dx, dy, s }, ..., stick: { x, y } }
 });
@@ -70,7 +74,7 @@ export function sanitizePrefs(o) {
   }
   return {
     opacity: num(o.opacity, 0.3, 1, D.opacity), leftHanded: !!o.leftHanded, deadzone: num(o.deadzone, 0, 0.4, D.deadzone), sens: num(o.sens, 0.6, 1.6, D.sens),
-    haptics: Math.round(num(o.haptics, 0, 3, D.haptics)), stickMode: o.stickMode === 'fixed' ? 'fixed' : 'float', hints: o.hints !== false,
+    haptics: Math.round(num(o.haptics, 0, 3, D.haptics)), stickMode: o.stickMode === 'fixed' ? 'fixed' : 'float', hints: o.hints !== false, hop: o.hop === 0 ? 0 : 110,
     legend: Math.round(num(o.legend, 0, 99, 0)), layout,
   };
 }
@@ -126,6 +130,8 @@ export class TouchPad {
     this.held = {}; this.latch = {};
     this.stick = { x: 0, y: 0, id: null, ox: 0, oy: 0, full: false };
     this.smashHeld = false; this.smashDir = { x: 0, y: 0 }; this.smashLatch = false;
+    this._now = opts.now || (() => (typeof performance !== 'undefined' ? performance.now() : Date.now()));
+    this._jumpUntil = 0; this._jumpBreak = false;
     this.root = null; this.visible = true; this._off = [];
     this.editing = false; this.selected = null; this.pointers = 0;
   }
@@ -214,9 +220,9 @@ export class TouchPad {
     const lg = el(doc, 'tp-legend'); lg.setAttribute('aria-hidden', 'true');
     const row = (a, b) => { const r = el(doc, 'tp-lg-row'); const x = el(doc, 'tp-lg-k', 'b', a); r.append(x, doc.createTextNode(b)); return r; };
     lg.append(el(doc, 'tp-lg-h', 'div', 'CONTROLS'),
-      row('Thumb pad', 'drag = move, flick up = jump, flick = dash'),
+      row('Thumb pad', tapJumpOn() ? 'drag = move, flick up = jump, flick = dash' : 'drag = move (part way = walk / tilt), flick = dash / smash'),
       row('A', 'attack     B  special     C  smash (hold the pad for the direction)'),
-      row('JUMP SHIELD GRAB', 'the round buttons'),
+      row('JUMP SHIELD GRAB', tapJumpOn() ? 'the round buttons' : 'the round buttons (JUMP: tap = full hop)'),
       row('TAUNT', 'top left     PAUSE  top right'),
       el(doc, 'tp-lg-f', 'div', 'Touch any control to hide this'));
     return lg;
@@ -251,6 +257,12 @@ export class TouchPad {
       this.smashHeld = on;
       if (on) { this.smashLatch = true; this.smashDir = this._smashDirection(); }
       return;
+    }
+    if (k === 'jump' && on) {
+      const t = this._now(), hop = getPrefs().hop;
+      // a second tap while the first one is still being held for the hop: drop the button for one poll so the sim sees a NEW press (double jump)
+      if (!this.held.jump && t < this._jumpUntil) this._jumpBreak = true;
+      this._jumpUntil = t + hop;
     }
     this.held[k] = on; if (on) this.latch[k] = true;
   }
@@ -397,6 +409,9 @@ export class TouchPad {
     const s = this.stick;
     o.x = Math.max(-1, Math.min(1, s.x)); o.y = Math.max(-1, Math.min(1, s.y));
     for (const k of FIELDS_BTN) { o[k] = !!(this.held[k] || this.latch[k]); }
+    if (this._jumpBreak) { o.jump = false; if (consume) this._jumpBreak = false; }
+    else if (!o.jump && this._now() < this._jumpUntil) o.jump = true;   // the quick-tap hold (hop)
+    o.shieldA = o.shield ? 1 : 0; o.walk = false;
     if (this.smashHeld || this.smashLatch) { o.cx = this.smashDir.x; o.cy = this.smashDir.y; }
     if (consume) { this.latch = {}; this.smashLatch = false; }
     o.up = o.y < -0.5; o.down = o.y > 0.5; o.left = o.x < -0.5; o.right = o.x > 0.5;
@@ -408,10 +423,11 @@ export class TouchPad {
 
 /** labels for the Controls screen / pause menu (the keys are the ones engine/input.js labels() hands to menus/controls.js and menus/pause.js) */
 const hand = () => (getPrefs().leftHanded ? 'right' : 'left');
+function tapJumpOn() { const a = typeof window !== 'undefined' && window.app; return !!(a && a.settings && a.settings.tapJump === true); }   // Options > Tap jump (default OFF)
 export const TOUCH_LABELS = {
-  get move() { return 'Thumb pad on the ' + hand() + ' side: drag to move, flick up to jump, flick sideways to dash'; },
-  smash: 'C button (hold the pad first for the direction)', atk: 'A button', spc: 'B button',
-  jump: 'JUMP button or flick the pad up', shield: 'SHIELD button (hold)', grab: 'GRAB button', taunt: 'TAUNT (top left)', start: 'PAUSE (top right)',
+  get move() { return 'Thumb pad on the ' + hand() + ' side: drag part way to walk or tilt, all the way (or a quick flick) to dash and smash' + (tapJumpOn() ? '; flick up to jump' : ''); },
+  smash: 'C button (hold the pad first for the direction)', mod: 'Drag the pad part way', atk: 'A button', spc: 'B button',
+  get jump() { return tapJumpOn() ? 'JUMP button (tap = full hop) or flick the pad up' : 'JUMP button (tap = full hop, Touch controls > Quick tap on JUMP for short hops)'; }, shield: 'SHIELD button (hold)', grab: 'GRAB button', taunt: 'TAUNT (top left)', start: 'PAUSE (top right)',
   confirm: 'Tap', back: 'Swipe in from the left edge',
 };
 
@@ -541,6 +557,7 @@ export function openControls(opts = {}) {
   slider('Stick sensitivity', 'sens', 0.6, 1.6, 0.05, pct, n => setPrefs({ sens: n }));
   seg('Hand', 'leftHanded', [[false, 'Right-handed'], [true, 'Left-handed']], () => getPrefs().leftHanded, v => setPrefs({ leftHanded: v }));
   seg('Stick', 'stickMode', [['float', 'Floating'], ['fixed', 'Fixed']], () => getPrefs().stickMode, v => setPrefs({ stickMode: v }));
+  seg('Quick tap on JUMP', 'hop', [[110, 'Full hop'], [0, 'Short hop']], () => getPrefs().hop, v => setPrefs({ hop: v }));
   seg('Vibration', 'haptics', [[0, 'Off'], [1, 'Light'], [2, 'Medium'], [3, 'Strong']], () => getPrefs().haptics, v => setPrefs({ haptics: v }));
   seg('Button captions', 'hints', [[true, 'On'], [false, 'Off']], () => getPrefs().hints, v => setPrefs({ hints: v }));
   const act = el(doc, 'tpc-acts');

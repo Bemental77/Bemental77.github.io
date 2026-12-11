@@ -53,6 +53,14 @@ export class FX {
       this.lines.push({ x: x - dx * 2, y: y - dy * 2, vx: -dx * 0.6, vy: -dy * 0.6, ux: -dx, uy: -dy, len: L * 0.55, w: 0.7, life: 8, max: 8, c: color, drag: 0.9, g: 0 });
     }
     cap(this.lines, MAX_LINES); cap(this.stars, MAX_STARS); cap(this.rings, MAX_RINGS);
+    // FEEL PASS (hit feedback): every real hit now kicks the screen, scaled by the hit's power (render.js passes power = 0.5 + kb/120 (+0.4 heavy)).
+    // Before: nothing below kb 35 and only ~2 px at kb 80. Together with the sim's hitlag freeze (battle.js, floor(d/3+3) ticks) this is the "crunch".
+    // Non-hit sparks (ledge, projectile spawn, pummel) are below the 0.7 threshold and stay silent.
+    if (power >= 0.7) {
+      this.shake(clamp(0.9 + (power - 0.7) * 4.2, 0, 14));
+      if (power >= 1.35) this.punch(clamp(0.008 + (power - 1.35) * 0.018, 0, 0.05));
+      if (power >= 2.4) this.flash(0.1, '#fff');
+    }
   }
   ring(x, y, color = '#fff', r0 = 1, r1 = 6, life = 12, width = 0.5, alpha = 1) {
     this.rings.push({ x, y, r: r0, dr: (r1 - r0) / life, life, max: life, c: color, w: width, a: alpha, ease: true });

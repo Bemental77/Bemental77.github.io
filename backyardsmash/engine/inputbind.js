@@ -10,6 +10,7 @@ export const MAX_CHIPS = 4;
 export const KEY_ACTIONS = [
   ['u', 'Move up'], ['d', 'Move down'], ['l', 'Move left'], ['r', 'Move right'],
   ['cu', 'Smash up'], ['cd', 'Smash down'], ['cl', 'Smash left'], ['cr', 'Smash right'],
+  ['mod', 'Walk / tilt (hold)'],
   ['atk', 'Attack'], ['spc', 'Special'], ['jump', 'Jump'], ['shield', 'Shield'], ['grab', 'Grab'], ['taunt', 'Taunt'], ['start', 'Pause'],
   ['confirm', 'Menu: OK'], ['back', 'Menu: back'],
 ];
@@ -17,7 +18,7 @@ export const PAD_ACTIONS = [['atk', 'Attack'], ['spc', 'Special'], ['jump', 'Jum
 export const ACTION_LABEL = Object.fromEntries([...KEY_ACTIONS, ...PAD_ACTIONS]);
 const MENU_ONLY = new Set(['confirm', 'back']);          // may share a key / button with an in-game action (that is how the defaults are)
 export const PAD_STYLES = ['auto', 'xbox', 'ps', 'nintendo'];
-const RESERVED = /^(Escape|Tab|F\d{1,2}|Meta.*|OS.*|ContextMenu|KeyM|CapsLock|NumLock|ScrollLock|Pause|PrintScreen|Insert|Delete|Home|End|PageUp|PageDown|AudioVolume.*|Media.*|Launch.*|Browser.*|Power|Sleep|Fn.*|Unidentified|Dead|AltLeft|AltRight|ControlLeft|ControlRight|ShiftLeft)$/;
+const RESERVED = /^(Escape|Tab|F\d{1,2}|Meta.*|OS.*|ContextMenu|KeyM|CapsLock|NumLock|ScrollLock|Pause|PrintScreen|Insert|Delete|Home|End|PageUp|PageDown|AudioVolume.*|Media.*|Launch.*|Browser.*|Power|Sleep|Fn.*|Unidentified|Dead|AltLeft|AltRight|ControlLeft|ControlRight)$/;   // (Shift is allowed: it is the default walk / tilt key of keyboard 1)
 const CODE_OK = /^[A-Za-z][A-Za-z0-9]{0,23}$/;
 export const PAD_BUTTONS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];   // d-pad (12-15) is fixed: it moves in menus
 
@@ -40,6 +41,7 @@ export function installBindings(keymaps, padmap, opts = {}) {
   try { j = JSON.parse(raw); } catch (e) { j = null; }
   if (!j || j.v !== 1 || typeof j !== 'object') { loadedFrom = 'ignored (not a bindings save)'; return; }
   let n = 0;
+  const savedK = new Set(), savedP = new Set();   // what the SAVE set (a default that clashes with a saved key gives way, instead of the whole save being thrown away)
   for (const kb of ['kb0', 'kb1']) {
     const src = j.keys && j.keys[kb];
     if (!src || typeof src !== 'object') continue;
@@ -47,16 +49,17 @@ export function installBindings(keymaps, padmap, opts = {}) {
       const l = src[act];
       if (!Array.isArray(l) || !l.length || l.length > MAX_CHIPS) continue;
       if (!l.every((c) => typeof c === 'string' && CODE_OK.test(c) && (!RESERVED.test(c) || DEF[kb][act].includes(c))) || new Set(l).size !== l.length) continue;
-      KM[kb][act] = l.slice(); n++;
+      KM[kb][act] = l.slice(); savedK.add(kb + '.' + act); n++;
     }
   }
   if (j.pad && typeof j.pad === 'object') for (const [act] of PAD_ACTIONS) {
     const l = j.pad[act];
     if (!Array.isArray(l) || !l.length || l.length > MAX_CHIPS || !l.every((i) => Number.isInteger(i) && PAD_BUTTONS.includes(i)) || new Set(l).size !== l.length) continue;
-    PM[act] = l.slice(); n++;
+    PM[act] = l.slice(); savedP.add(act); n++;
   }
   if (PAD_STYLES.includes(j.style)) style = j.style;
   loadedFrom = n || style !== 'auto' ? 'saved' : 'defaults';
+  if (!conflictFree()) resolveClashes(savedK, savedP);
   if (!conflictFree()) { resetAll(true); loadedFrom = 'ignored (saved keys clash)'; }
 }
 
@@ -67,6 +70,33 @@ function conflictFree() {   // the same key on two in-game actions (either keybo
   const pseen = new Set();
   for (const [a] of PAD_ACTIONS) if (!MENU_ONLY.has(a)) for (const i of PM[a]) { if (pseen.has(i)) return false; pseen.add(i); }
   return true;
+}
+// a NEW default (for example the walk / tilt key, or the pad's second jump button) can clash with a key the player saved earlier. The saved one wins:
+// the default is dropped from the unsaved action (mod may end up empty or move to a free key); only a clash between two SAVED actions resets everything.
+const MOD_FALLBACK = ['KeyQ', 'KeyE', 'KeyZ', 'Numpad7', 'BracketRight', 'Backslash', 'KeyB'];
+function resolveClashes(savedK, savedP) {
+  const owner = new Map();
+  for (const kb of ['kb0', 'kb1']) for (const a of INGAME_KEYS()) for (const c of [...KM[kb][a]]) {
+    const o = owner.get(c);
+    if (!o) { owner.set(c, [kb, a]); continue; }
+    const curSaved = savedK.has(kb + '.' + a), ownSaved = savedK.has(o[0] + '.' + o[1]);
+    const loser = !curSaved ? [kb, a] : (!ownSaved ? o : null);
+    if (!loser) continue;
+    const list = KM[loser[0]][loser[1]];
+    if (list.length > 1 || loser[1] === 'mod') list.splice(list.indexOf(c), 1);
+    if (loser === o) owner.set(c, [kb, a]);
+  }
+  for (const kb of ['kb0', 'kb1']) if (!KM[kb].mod.length) {
+    const used = new Set(); for (const k2 of ['kb0', 'kb1']) for (const a of INGAME_KEYS()) for (const c of KM[k2][a]) used.add(c);
+    const free = MOD_FALLBACK.find((c) => !used.has(c)); if (free) KM[kb].mod = [free];
+  }
+  const powner = new Map();
+  for (const [a] of PAD_ACTIONS) if (!MENU_ONLY.has(a)) for (const i of [...PM[a]]) {
+    const o = powner.get(i);
+    if (o == null) { powner.set(i, a); continue; }
+    const loser = !savedP.has(a) ? a : (!savedP.has(o) ? o : null);
+    if (loser && PM[loser].length > 1) { PM[loser].splice(PM[loser].indexOf(i), 1); if (loser === o) powner.set(i, a); }
+  }
 }
 function same(a, b) { return a.length === b.length && a.every((v, i) => v === b[i]); }
 function save() {

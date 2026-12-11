@@ -177,6 +177,13 @@ export function sdiOffset(stickX, stickY, flicked) {
   if (!flicked || sl < 0.2) return { dx: 0, dy: 0 };
   return { dx: (stickX / sl) * SDI_DIST, dy: (stickY / sl) * SDI_DIST };
 }
+// ASDI (automatic SDI): holding the stick on the LAST hitlag tick nudges the victim 3 u that way (Melee). Deterministic (dhypot only).
+export const ASDI_DIST = 3;
+export function asdiOffset(stickX, stickY) {
+  const sl = dhypot(stickX, stickY);
+  if (sl < 0.7) return { dx: 0, dy: 0 };
+  return { dx: (stickX / sl) * ASDI_DIST, dy: (stickY / sl) * ASDI_DIST };
+}
 export function shieldStunFrames(damage) { return Math.floor(damage * 0.45 + 2); }
 export function shieldPushback(damage) { return Math.min(1.6, 0.28 + 0.07 * damage); }
 export function shieldDamage(damage) { return damage * 1.0; }

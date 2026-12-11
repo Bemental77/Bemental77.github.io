@@ -22,8 +22,9 @@ const BROKERS = [
 ];
 const ICE = [{ urls: 'stun:stun.l.google.com:19302' }];   // STUN only: every public TURN relay was measured dead (see lib/netplay.js). ?turn= is not wired here.
 const NAME_KEY = 'bys.online.name', ID_KEY = 'bys.online.id';
-const BOARD = (() => { try { return new URLSearchParams(location.search).get('board') || ''; } catch (e) { return ''; } })();   // ?board=abc = a private board for friends (also used by tests)
-const TP = topics(BOARD);
+const normBoard = b => String(b || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 12);
+const BOARD = (() => { try { const q = new URLSearchParams(location.search); return normBoard(q.get('board') || q.get('join')); } catch (e) { return ''; } })();   // ?board=abc / ?join=abc = a private board for friends (also used by tests)
+let TP = topics(BOARD);
 const debug = { forceRelay: false, log: false };
 const log = (...a) => { if (debug.log) console.log('[online]', ...a); };
 
@@ -401,6 +402,9 @@ export const online = {
   me,
   status: 'off', brokers: 0,
   debug,
+  board: BOARD,
+  /** switch to a private board (a friend link). Only while not started. Returns the normalised code, or null if refused. '' = the public board. */
+  useBoard(b) { if (S.started) return null; const c = normBoard(b); TP = topics(c); online.board = c; return c; },
   setName(n) { const c = cleanName(n); if (c) { me.name = c; try { localStorage.setItem(NAME_KEY, c); } catch (e) { /* ignore */ } beatSoon(); } return me.name; },
   /** my online record, shown beside my name in everybody's lobby (display only; both numbers whole, 0..99999). -> 'W-L' */
   setRecord(w, l) { const n = v => Math.max(0, Math.min(99999, Math.floor(Number(v) || 0))); const r = n(w) + '-' + n(l); if (r !== me.rec) { me.rec = r; beatSoon(); } return me.rec; },

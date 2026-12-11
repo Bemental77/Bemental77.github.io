@@ -2,7 +2,7 @@
    It is loaded AFTER style.css, so it overrides the older .tp rules there (every rule below is prefixed to win on specificity too). */
 
 /* ---------------- the pad in a fight */
-.tp { --u: calc(clamp(40px, 11vmin, 74px) * var(--tps, 1)); --tp-safe-l: max(env(safe-area-inset-left, 0px), 8px); --tp-safe-r: max(env(safe-area-inset-right, 0px), 8px); --tp-safe-b: max(env(safe-area-inset-bottom, 0px), 6px); --tp-safe-t: max(env(safe-area-inset-top, 0px), 8px); }
+.tp { --u: calc(clamp(44px, 12vmin, 82px) * var(--tps, 1)); --tp-safe-l: max(env(safe-area-inset-left, 0px), 8px); --tp-safe-r: max(env(safe-area-inset-right, 0px), 8px); --tp-safe-b: max(env(safe-area-inset-bottom, 0px), 6px); --tp-safe-t: max(env(safe-area-inset-top, 0px), 8px); }
 .tp .tp-zone { left: 0; right: auto; width: 46%; }
 .tp.lefty .tp-zone { left: auto; right: 0; }
 .tp .tp-base { left: calc(var(--tp-safe-l) + var(--sx, .6) * var(--u)); right: auto; bottom: calc(var(--tp-safe-b) + var(--sy, .5) * var(--u)); opacity: calc(var(--tpo, .8) * .4); }
@@ -16,6 +16,9 @@
 .tp.lefty .tp-cluster .tp-btn { right: auto; left: calc((var(--dx) - var(--d) / 2) * var(--u)); }
 .tp.nohints .tp-sub { display: none; }
 .tp .tp-btn:focus { outline: none; }
+/* big hit areas: the finger lands on the ball or just beside it (the box grows 14% on every side, invisible; the nearest button wins by stacking order) */
+.tp .tp-btn:not(.tp-mini)::after { content: ''; position: absolute; inset: -14%; border-radius: 50%; }
+.tp .tp-mini::after { content: ''; position: absolute; inset: -8px; }
 
 /* the two corners: bigger than before, never under the cluster, always the topmost thing in the pad */
 .tp .tp-mini { position: absolute; z-index: 3; right: auto; bottom: auto; top: calc(var(--tp-safe-t) + var(--my, 0) * var(--u));

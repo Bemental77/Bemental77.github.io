@@ -150,16 +150,16 @@ export function mountControlsPanel(container, opts = {}) {
     const styBtn = (id, text, desc) => h('div', { class: 'btn small', role: 'radio', 'data-nav': true, 'data-fk': 'sty-' + id, 'aria-checked': String(sty === id), 'aria-label': text + '. ' + desc, onclick: () => { IN.setPadStyle(id); say('Controller button names: ' + text + '.', 'good'); render('sty-' + id); } }, text);
     const rows = IN.KEY_ACTIONS.map(([a]) => {
       const padOk = IN.PAD_ACTIONS.some(([p]) => p === a);
-      const fixed = a === 'u' || a === 'd' || a === 'l' || a === 'r' ? 'Left stick / D-pad' : a.startsWith('c') && a.length === 2 ? 'Right stick' : null;
+      const fixed = a === 'u' || a === 'd' || a === 'l' || a === 'r' ? 'Left stick / D-pad' : a.startsWith('c') && a.length === 2 ? 'Right stick' : a === 'mod' ? 'Tilt the stick part way' : null;
       return h('tr', null, h('th', { scope: 'row', text: nm(a) }), h('td', null, cell('keyboard', 'kb0', a)), h('td', null, cell('keyboard', 'kb1', a)),
-        h('td', null, padOk ? cell('gamepad', null, a) : h('span', { class: 'ip-fixed', text: fixed ? fixed + ' (fixed)' : '-' })));
+        h('td', null, padOk ? cell('gamepad', null, a) : h('span', { class: 'ip-fixed', text: fixed ? fixed + (a === 'mod' ? ' (analog)' : ' (fixed)') : '-' })));
     });
     const btn = (text, fn, fkey, extra = {}) => h('div', { class: 'btn small', 'data-nav': true, 'data-fk': fkey, role: 'button', onclick: fn, text, ...extra });
     const root = h('section', { class: 'ip', 'aria-labelledby': 'ip-title' },
       h('h2', { id: 'ip-title', text: 'Controls' }),
       h('p', { class: 'ip-dim', text: 'Keyboard, mouse, touch and controller all work, and you can switch at any time. To change a control, choose its key or button and press the new one. The on-screen touch controller has its own panel: size, opacity, left-handed, dead zone, vibration and a layout editor.' }),
       h('div', { class: 'ip-row' }, btn('Touch controls', () => { if (app.touch && app.touch.openControls) app.touch.openControls(); }, 'touch-open')),
-      h('p', { class: 'ip-dim', text: 'The M key mutes and unmutes on every screen. Esc cancels a change. Two keyboard players share one keyboard: Keyboard 1 and Keyboard 2 cannot use the same key for in-game actions.' }),
+      h('p', { class: 'ip-dim', text: 'The M key mutes and unmutes on every screen. Esc cancels a change. Two keyboard players share one keyboard: Keyboard 1 and Keyboard 2 cannot use the same key for in-game actions. Hold the Walk / tilt key with a direction to walk and tilt (a plain key press is a full push: dash and smash).' }),
       h('div', { class: 'ip-readout', 'data-ip': 'readout', 'aria-live': 'off', text: 'Last input: ' + last.text }),
       h('p', { class: 'ip-status', role: 'status', 'aria-live': 'polite', 'data-ip': 'status', 'data-tone': status.tone, text: status.text }),
       cap ? h('div', { class: 'ip-row' }, btn('Cancel', () => { const c = cap; endCapture(); say('Cancelled. Nothing changed.', ''); render(); void c; }, 'cancel')) : null,

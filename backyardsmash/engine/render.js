@@ -278,7 +278,7 @@ function poseOf(f, pf, kid, tNow) {
   if (name.startsWith('move:')) {
     const slot = name.slice(5);
     const mv = f.move || {};
-    const vis = MOVE_VIS[slot] || HINT_VIS[mv.anim] || { a: 'attack1' };
+    const vis = mv.vis ? Object.assign({}, MOVE_VIS[slot] || HINT_VIS[mv.anim] || { a: 'attack1' }, mv.vis) : (MOVE_VIS[slot] || HINT_VIS[mv.anim] || { a: 'attack1' });   // mv.vis = per-kid / per-special-type ISO anim recipe (engine/specials.js)
     const T = f.moveT != null ? f.moveT : t;
     const startup = mv.startup != null ? mv.startup : 4, hitEnd = mv.hitEnd != null ? mv.hitEnd : startup + 3, total = mv.total != null ? mv.total : hitEnd + 12;
     const dir = (vis.back ? -face : face) < 0 ? 'W' : 'E';
@@ -302,6 +302,7 @@ function poseOf(f, pf, kid, tNow) {
     if (vis.a === 'attack2' && (slot === 'dashAttack' || slot === 'sideSpecial') && active) P.ghost = 1;   // rush afterimages
     if (slot === 'upSpecial' && active) P.ghost = 1;
     if (!f.grounded && !vis.rot && !vis.spin) P.rot += tilt * 0.6;
+    if (vis.tint) { P.tint = vis.tint; P.tintA = vis.tintA != null ? vis.tintA : 0.25; }
     P.charging = !!(f.chargeHeld && f.charge > 0);
     return P;
   }

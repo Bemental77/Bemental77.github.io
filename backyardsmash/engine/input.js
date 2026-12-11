@@ -1,13 +1,27 @@
 // engine/input.js — Backyard Kids Smash input (INPUT/AUDIO agent).
 //
-// poll() -> { kb0, kb1, pad0, pad1, pad2, pad3 }, each:
-//   { x, y, cx, cy,                       analog -1..1, y DOWN = +1 (keyboard / d-pad diagonals are +-1,+-1: clamp the length in the engine)
+// poll() -> { kb0, kb1, pad0, pad1, pad2, pad3, touch0 }, each:
+//   { x, y, cx, cy,                       analog -1..1, y DOWN = +1 (d-pad diagonals are +-1,+-1: clamp the length in the engine)
 //     atk, spc, jump, shield, grab, taunt, start,   booleans (in-game)
 //     up, down, left, right, confirm, back,         booleans (menu navigation, always filled)
+//     shieldA, walk,                                ADDED FIELDS (see below; old consumers can ignore them)
 //     connected, id }
 //
+// INTERFACE ADDED FOR THE FEEL FIXES (fields are only ever ADDED, never renamed; battle.js / physics.js MAY read them):
+//   shieldA  0..1   how far the shield trigger is pressed. 0 when the shield is not held, 1 for a digital button (LB, a key, the touch SHIELD
+//                   button), the real trigger travel (0.3..1) for an analog LT / RT. Light shield = shield held && shieldA < ~0.7.
+//                   NOT part of the online lockstep packet (smashnet.js packs 6 buttons + 4 sticks): an online consumer must not read it.
+//   walk     bool   keyboards only: the walk / tilt modifier key is held (informational; x / y are ALREADY scaled by it, see below).
+// Keyboard feel (readKeyboard): holding the "mod" key (kb0 Left Shift, kb1 Numpad 7 or ]) scales the direction keys to 0.6 of the stick,
+//   i.e. above tiltThresh (0.3) and the up/down sector (0.45) but below dashThresh (0.79) and crouchThresh (0.62): so a keyboard can WALK, TILT,
+//   and drift. Without it a direction key is a full flick (dash / smash), like a d-pad. When both of two opposite keys are down the one
+//   pressed LAST wins (so a left-then-right tap dash-dances and a held key is not dead when you tap the other one).
+//   A key tapped and released between two polls is latched for ~20 ms so a very short tap is never lost (touch.js already did this).
+// Gamepad feel (readPad / InputManager): analog triggers (LT / RT, buttons 6 / 7) count from 0.3 travel; the stick "snap-back"
+//   (the spring overshoot through centre after a fast release, which dashes / turns you the wrong way) is filtered per axis for 2 polls.
+//
 // Gamepads use the browser "standard" mapping (as in the owner's controller-test.html):
-//   A attack | B or X special | Y jump | LB / LT / RT shield | RB grab | D-pad Up or R3 (stick click) taunt
+//   A attack | B special | X or Y jump | LB / LT / RT shield | RB grab | D-pad Up or R3 (stick click) taunt
 //   Start start | left stick (or D-pad left/right/down) move | right stick = smash direction (cx, cy)
 //   menus: left stick / D-pad move, A confirm, B or Back/Select back.
 // Pure logic (readPad, readKeyboard, EdgeTracker, KEYMAPS) is exported and runs in node; InputManager takes
@@ -16,6 +30,12 @@
 export const DEADZONE = 0.28;          // left stick / move (same as the old controller test)
 export const C_STICK_THRESHOLD = 0.5;  // right stick (smash direction), same as the old controller test
 export const MENU_THRESHOLD = 0.5;     // left stick as a menu direction
+export const TRIGGER_THRESHOLD = 0.3;  // analog trigger travel that counts as a press (shield)
+export const MOD_SCALE = 0.6;          // keyboard walk / tilt modifier: the direction keys become 0.6 of the stick
+export const TAP_LATCH_MS = 20;        // a key tapped and released between two polls stays pressed for this long
+export const SNAP_POLLS = 2;           // stick snap-back filter: polls after a fast release from a strong push
+export const SNAP_STRONG = 0.8;        // ...a push at least this strong
+export const SNAP_PASS = 0.65;         // ...an opposite-side value below this is spring overshoot, not a push (it passes from here)
 export const PAD_IDS = ['pad0', 'pad1', 'pad2', 'pad3'];
 export const KB_IDS = ['kb0', 'kb1'];
 export const TOUCH_IDS = ['touch0'];   // the on-screen controller (engine/touch.js)
@@ -26,8 +46,8 @@ export const FIELDS = ['x', 'y', 'cx', 'cy', ...BUTTONS, ...MENU_FIELDS];
 // Standard-mapping gamepad button indices -> game buttons (arrays = any of).
 export const PAD_MAP = {
   atk: [0],            // A
-  spc: [1, 2],         // B or X
-  jump: [3],           // Y
+  spc: [1],            // B
+  jump: [2, 3],        // X or Y (two jump buttons, like Melee: jump from either thumb position)
   shield: [4, 6, 7],   // LB, LT, RT
   grab: [5],           // RB
   taunt: [11],         // R3 (+ D-pad Up, see dpadUpTaunt option)
@@ -44,12 +64,14 @@ export const KEYMAPS = {
   kb0: {
     u: ['KeyW'], d: ['KeyS'], l: ['KeyA'], r: ['KeyD'],
     cu: ['KeyT'], cd: ['KeyG'], cl: ['KeyF'], cr: ['KeyH'],
+    mod: ['ShiftLeft'],
     atk: ['KeyJ'], spc: ['KeyK'], jump: ['Space'], shield: ['KeyL'], grab: ['KeyU'], taunt: ['KeyI'], start: ['Enter'],
     confirm: ['KeyJ', 'Enter', 'Space'], back: ['KeyK', 'Escape'],
   },
   kb1: {
     u: ['ArrowUp'], d: ['ArrowDown'], l: ['ArrowLeft'], r: ['ArrowRight'],
     cu: ['Numpad8'], cd: ['Numpad5', 'Numpad2'], cl: ['Numpad4'], cr: ['Numpad6'],
+    mod: ['Numpad7', 'BracketRight'],
     atk: ['Comma', 'Numpad1'], spc: ['Period', 'Numpad3'], jump: ['ShiftRight', 'Numpad0'], shield: ['Slash'], grab: ['Semicolon'], taunt: ['Quote'],
     start: ['Backspace', 'NumpadEnter'],
     confirm: ['Comma', 'NumpadEnter', 'Numpad1'], back: ['Period', 'Backspace', 'Numpad3'],
@@ -72,7 +94,7 @@ const num = (v) => (typeof v === 'number' && isFinite(v) ? v : 0);
 const clamp1 = (v) => (v > 1 ? 1 : v < -1 ? -1 : v);
 
 export function neutralState(id = 'none', connected = false) {
-  const s = { x: 0, y: 0, cx: 0, cy: 0, connected, id };
+  const s = { x: 0, y: 0, cx: 0, cy: 0, shieldA: 0, walk: false, connected, id };
   for (const n of BUTTONS) s[n] = false;
   for (const n of MENU_FIELDS) s[n] = false;
   return s;
@@ -82,12 +104,15 @@ export function neutralState(id = 'none', connected = false) {
 export function readPad(p, o = {}) {
   const dz = o.deadzone ?? DEADZONE, cdz = o.cThreshold ?? C_STICK_THRESHOLD, mdz = o.menuThreshold ?? MENU_THRESHOLD;
   const dpadUpTaunt = o.dpadUpTaunt !== false;
+  // analog triggers (6 = LT, 7 = RT) count from 0.3 travel (Melee's shield engages early); every other button from 0.5
+  const th = (i) => (i === 6 || i === 7 ? TRIGGER_THRESHOLD : 0.5);
   const b = (i) => {
     const v = p.buttons && p.buttons[i];
     if (v == null) return false;
-    if (typeof v === 'number') return v > 0.5;
-    return !!(v.pressed || v.value > 0.5);
+    if (typeof v === 'number') return v > th(i);
+    return !!(v.pressed || v.value > th(i));
   };
+  const val = (i) => { const v = p.buttons && p.buttons[i]; if (v == null) return 0; if (typeof v === 'number') return v > th(i) ? Math.min(1, v) : 0; return v.value > th(i) ? Math.min(1, v.value) : (v.pressed ? 1 : 0); };
   const any = (list) => list.some(b);
   const ax = num(p.axes && p.axes[0]), ay = num(p.axes && p.axes[1]);
   const rx = num(p.axes && p.axes[2]), ry = num(p.axes && p.axes[3]);
@@ -103,6 +128,7 @@ export function readPad(p, o = {}) {
   s.cy = Math.abs(ry) > cdz ? clamp1(ry) : 0;
   s.atk = any(PAD_MAP.atk); s.spc = any(PAD_MAP.spc); s.jump = any(PAD_MAP.jump);
   s.shield = any(PAD_MAP.shield); s.grab = any(PAD_MAP.grab);
+  s.shieldA = s.shield ? Math.max(TRIGGER_THRESHOLD, ...PAD_MAP.shield.map(val)) : 0;
   s.taunt = any(PAD_MAP.taunt) || (dpadUpTaunt && du);
   s.start = any(PAD_MAP.start);
   s.up = ay < -mdz || du; s.down = ay > mdz || dd; s.left = ax < -mdz || dl; s.right = ax > mdz || dr;
@@ -115,11 +141,18 @@ export function readKeyboard(keys, map, id = 'kb') {
   const k = (list) => list.some((c) => keys.has(c));
   const s = neutralState(id, true);
   const l = k(map.l), r = k(map.r), u = k(map.u), d = k(map.d);
-  s.x = (r ? 1 : 0) - (l ? 1 : 0);
-  s.y = (d ? 1 : 0) - (u ? 1 : 0);
+  // the walk / tilt modifier: held = 0.6 of the stick (walk, tilt, drift). Opposite keys: the one pressed last wins (a Set keeps insertion order).
+  const md = k(map.mod || []), g = md ? MOD_SCALE : 1;
+  let order = null;
+  const last = (list) => { if (!order) order = Array.from(keys); let m = -1; for (const c of list) { const i = order.lastIndexOf(c); if (i > m) m = i; } return m; };
+  const dir = (neg, pos, negL, posL) => (neg && pos ? (last(negL) > last(posL) ? -1 : 1) : (pos ? 1 : 0) - (neg ? 1 : 0));
+  s.x = dir(l, r, map.l, map.r) * g;
+  s.y = dir(u, d, map.u, map.d) * g;
+  s.walk = md;
   s.cx = (k(map.cr) ? 1 : 0) - (k(map.cl) ? 1 : 0);
   s.cy = (k(map.cd) ? 1 : 0) - (k(map.cu) ? 1 : 0);
   for (const n of BUTTONS) s[n] = k(map[n]);
+  s.shieldA = s.shield ? 1 : 0;
   s.up = u; s.down = d; s.left = l; s.right = r;
   s.confirm = k(map.confirm); s.back = k(map.back);
   return s;
@@ -159,6 +192,8 @@ export class InputManager {
     this._getPads = opts.gamepads || (() => (typeof navigator !== 'undefined' && navigator.getGamepads ? navigator.getGamepads() : []));
     this._target = opts.target !== undefined ? opts.target : (hasWin ? window : null);
     this.keys = new Set();
+    this._pend = new Map();        // key code -> { rel }: pressed but not yet seen by a poll; rel = ms it was released (null while still down)
+    this._snapF = [{}, {}, {}, {}];   // per pad slot: stick snap-back filter state
     this._slots = [null, null, null, null];   // slot -> { index, id }
     this._pads = [null, null, null, null];    // slot -> latest gamepad object
     this._tr = {}; for (const id of [...KB_IDS, ...PAD_IDS, ...TOUCH_IDS, 'menu']) this._tr[id] = new EdgeTracker();
@@ -177,11 +212,13 @@ export class InputManager {
     if (!t || !t.addEventListener) return;
     const on = (ev, fn, tgt = t) => { tgt.addEventListener(ev, fn); this._unbind.push(() => tgt.removeEventListener(ev, fn)); };
     on('keydown', (e) => this._onKeyDown(e));
-    on('keyup', (e) => { this.keys.delete(e.code); });
-    on('blur', () => this.keys.clear());
+    on('keyup', (e) => {
+      if (this.keys.delete(e.code)) { const p = this._pend.get(e.code); if (p) p.rel = this._now(); }   // released before any poll saw it: latch it (see poll)
+    });
+    on('blur', () => { this.keys.clear(); this._pend.clear(); });
     on('gamepadconnected', () => this.poll(true));
     on('gamepaddisconnected', () => this.poll(true));
-    if (typeof document !== 'undefined' && document.addEventListener) on('visibilitychange', () => { if (document.hidden) this.keys.clear(); }, document);
+    if (typeof document !== 'undefined' && document.addEventListener) on('visibilitychange', () => { if (document.hidden) { this.keys.clear(); this._pend.clear(); } }, document);
   }
   _onKeyDown(e) {
     if (isEditable(e.target) || e.ctrlKey || e.metaKey || e.altKey) return;   // never steal typing / browser shortcuts
@@ -189,6 +226,7 @@ export class InputManager {
     if (this.opts.preventDefault && PREVENT.has(code) && e.preventDefault) e.preventDefault();
     if (this.keys.has(code)) return;
     this.keys.add(code);
+    this._pend.set(code, { rel: null });
     const a = keyAny(code);
     if (a) this._emit('button', a.id, a.name);
   }
@@ -248,12 +286,14 @@ export class InputManager {
     if (!force && this._snap && t - this._snapT < 2) return this._clone(this._snap);
     this._assign();
     const o = this.opts, out = {};
-    out.kb0 = readKeyboard(this.keys, KEYMAPS.kb0, 'kb0');
-    out.kb1 = readKeyboard(this.keys, KEYMAPS.kb1, 'kb1');
+    const keys = this._keysNow(t);
+    out.kb0 = readKeyboard(keys, KEYMAPS.kb0, 'kb0');
+    out.kb1 = readKeyboard(keys, KEYMAPS.kb1, 'kb1');
     for (let s = 0; s < 4; s++) {
       const p = this._pads[s], id = PAD_IDS[s];
       if (!p) { out[id] = neutralState(id, false); this._rawPrev[s] = []; continue; }
       const st = readPad(p, { ...o, id });
+      if (o.snapback !== false) this._deSnap(st, this._snapF[s]);
       st.standard = p.mapping === 'standard';
       out[id] = st;
       // any-button edge detection on raw buttons (excluding d-pad)
@@ -274,6 +314,28 @@ export class InputManager {
     this._tr.menu.update(menu, t);
     this._snap = out; this._snapMenu = menu; this._snapT = t;
     return this._clone(out);
+  }
+  /** the held keys + keys that were tapped and released between two polls (latched TAP_LATCH_MS, appended = "pressed last"). A key a poll has seen needs no latch. */
+  _keysNow(t) {
+    if (!this._pend.size) return this.keys;
+    let out = this.keys;
+    for (const [code, p] of this._pend) {
+      if (p.rel == null) { this._pend.delete(code); continue; }   // still down: this poll sees it, so it needs no latch
+      if (t - p.rel > TAP_LATCH_MS) { this._pend.delete(code); continue; }
+      if (out === this.keys) out = new Set(this.keys);
+      out.add(code);
+    }
+    return out;
+  }
+  /** stick snap-back: after a fast release from a strong push the spring overshoots through centre to the OTHER side; for SNAP_POLLS polls an opposite value below SNAP_PASS is dropped to 0 */
+  _deSnap(st, f) {
+    for (const ax of ['x', 'y']) {
+      const a = f[ax] || (f[ax] = { dir: 0, age: 99 });
+      const v = st[ax], m = Math.abs(v), sg = Math.sign(v);
+      if (a.age < 99) a.age++;
+      if (m >= SNAP_STRONG) { a.dir = sg; a.age = 0; continue; }   // a real push: remember it
+      if (v !== 0 && a.dir !== 0 && sg !== a.dir && a.age <= SNAP_POLLS && m < SNAP_PASS) st[ax] = 0;                                         // weak, opposite, right after a fast release: spring overshoot
+    }
   }
   _clone(o) { const c = {}; for (const k of Object.keys(o)) c[k] = { ...o[k] }; return c; }
 
@@ -333,8 +395,8 @@ export class InputManager {
 }
 
 const KB_DEFAULT_LABELS = {
-  kb0: { move: 'W A S D', smash: 'T F G H', atk: 'J', spc: 'K', jump: 'Space', shield: 'L', grab: 'U', taunt: 'I', start: 'Enter', confirm: 'J / Enter / Space', back: 'K / Esc' },
-  kb1: { move: 'Arrow keys', smash: 'Numpad 8 4 5 6', atk: ', (comma)', spc: '. (period)', jump: 'Right Shift', shield: '/ (slash)', grab: '; (semicolon)', taunt: "' (quote)", start: 'Backspace', confirm: ', / Numpad Enter', back: '. / Backspace' },
+  kb0: { move: 'W A S D', smash: 'T F G H', mod: 'Left Shift (hold)', atk: 'J', spc: 'K', jump: 'Space', shield: 'L', grab: 'U', taunt: 'I', start: 'Enter', confirm: 'J / Enter / Space', back: 'K / Esc' },
+  kb1: { move: 'Arrow keys', smash: 'Numpad 8 4 5 6', mod: 'Numpad 7 or ] (hold)', atk: ', (comma)', spc: '. (period)', jump: 'Right Shift', shield: '/ (slash)', grab: '; (semicolon)', taunt: "' (quote)", start: 'Backspace', confirm: ', / Numpad Enter', back: '. / Backspace' },
 };
 
 /** labels of one keyboard: the original wording while its keys are the defaults, else built from the (rebound) keys */
@@ -344,7 +406,7 @@ export function kbLabels(id) {
   const dirs = (u, l, d, r) => (isDefaultKey(id, u) && isDefaultKey(id, l) && isDefaultKey(id, d) && isDefaultKey(id, r)) ? null : [u, l, d, r].map((a) => km[a][0]).map(keyLabel).join(' ');
   out.move = dirs('u', 'l', 'd', 'r') || def.move;
   out.smash = dirs('cu', 'cl', 'cd', 'cr') || def.smash;
-  for (const a of ['atk', 'spc', 'jump', 'shield', 'grab', 'taunt', 'start', 'confirm', 'back']) out[a] = isDefaultKey(id, a) ? def[a] : L(a);
+  for (const a of ['mod', 'atk', 'spc', 'jump', 'shield', 'grab', 'taunt', 'start', 'confirm', 'back']) out[a] = isDefaultKey(id, a) ? def[a] : L(a);
   return out;
 }
 
@@ -371,7 +433,7 @@ export function padLabels(style = 'xbox', dpadUpTaunt = true) {
 function defaultPadLabels(style, dpadUpTaunt, n) {
   return {
     move: dpadUpTaunt ? 'Left stick / D-pad left, right, down' : 'Left stick / D-pad', smash: 'Right stick',
-    atk: n.a, spc: `${n.b} or ${n.x}`, jump: n.y, shield: `${n.lb} / ${n.lt} / ${n.rt}`, grab: n.rb,
+    mod: 'Tilt the stick part way', atk: n.a, spc: n.b, jump: `${n.x} or ${n.y}`, shield: `${n.lb} / ${n.lt} / ${n.rt}`, grab: n.rb,
     taunt: dpadUpTaunt ? `D-pad Up or ${n.r3} (click right stick)` : `${n.r3} (click right stick)`,
     start: n.start, confirm: n.a, back: `${n.b} / ${n.back}`,
   };
@@ -381,6 +443,6 @@ function defaultPadLabels(style, dpadUpTaunt, n) {
 export function controlsTable(style = 'xbox', dpadUpTaunt = true) {
   const p = padLabels(style, dpadUpTaunt), kbl0 = kbLabels('kb0'), kbl1 = kbLabels('kb1');
   const rows = [['Move (8-way)', 'move'], ['Smash direction', 'smash'], ['Attack', 'atk'], ['Special', 'spc'], ['Jump', 'jump'],
-    ['Shield / dodge', 'shield'], ['Grab', 'grab'], ['Taunt', 'taunt'], ['Start / pause', 'start'], ['Menu: confirm', 'confirm'], ['Menu: back', 'back']];
+    ['Shield / dodge', 'shield'], ['Grab', 'grab'], ['Walk / tilt (hold)', 'mod'], ['Taunt', 'taunt'], ['Start / pause', 'start'], ['Menu: confirm', 'confirm'], ['Menu: back', 'back']];
   return rows.map(([action, k]) => ({ action, key: k, kb0: kbl0[k], kb1: kbl1[k], pad: p[k] }));
 }

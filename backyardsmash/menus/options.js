@@ -48,7 +48,7 @@ app.registerScreen('options', {
       h('div', { class: 'opt-list' }, ...rows,
         h('div', { class: 'btn', 'data-nav': true, onclick: e => openSoundPanel(e.currentTarget), text: 'Sound panel (Master, Music, Effects, Voices, tests)' }),
         h('div', { class: 'btn', 'data-nav': true, onclick: () => app.go('controls'), text: 'Controls (view mapping)' }),
-        h('div', { class: 'btn danger', 'data-nav': true, onclick: () => { Object.assign(app.settings, { masterVol: 0.7, muted: false, musicVol: 0.6, sfxVol: 0.8, voiceVol: 0.8, stocks: 3, time: null, cpuLevel: 5, tapJump: true, touchUI: 'auto', touchSize: 1 }); app.saveSettings(); app.go('options', {}, { replace: true }); app.toast('Options reset to defaults'); }, text: 'Reset options to defaults' }),
+        h('div', { class: 'btn danger', 'data-nav': true, onclick: () => { Object.assign(app.settings, { masterVol: 0.7, muted: false, musicVol: 0.6, sfxVol: 0.8, voiceVol: 0.8, stocks: 3, time: null, cpuLevel: 5, tapJump: false, settingsV: 2, touchUI: 'auto', touchSize: 1 }); app.saveSettings(); app.go('options', {}, { replace: true }); app.toast('Options reset to defaults'); }, text: 'Reset options to defaults' }),
         h('div', { class: 'btn', 'data-nav': true, onclick: () => app.back(), text: 'Back' }),
       ),
     );

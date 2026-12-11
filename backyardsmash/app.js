@@ -3,9 +3,10 @@ import { Nav } from './menus/nav.js';
 
 const BASE = new URL('.', import.meta.url).href;
 const SETTINGS_KEY = 'bys.settings.v1';
-// tapJump: gamepads only - flicking the stick up jumps (config.tapJump -> engine). Keyboards always use the jump key.
+// tapJump: gamepads + touch only - flicking the stick up jumps (config.tapJump -> engine). Keyboards always use the jump key.
+// DEFAULT OFF since settingsV 2: with it on, stick-up + A is a jump + aerial instead of an up tilt / up smash and up-B flicks eat the double jump (every pad has Y/X and the touch pad has a JUMP button).
 // masterVol = the Master slider position (0.7 = the loudness the game had before the slider existed, see engine/audio.js masterGain). muted is a separate flag: muting never moves a slider.
-const DEFAULT_SETTINGS = { masterVol: 0.7, musicVol: 0.6, sfxVol: 0.8, voiceVol: 0.8, stocks: 3, time: null, cpuLevel: 5, tapJump: true, touchUI: 'auto', touchSize: 1, muted: false };
+const DEFAULT_SETTINGS = { masterVol: 0.7, musicVol: 0.6, sfxVol: 0.8, voiceVol: 0.8, stocks: 3, time: null, cpuLevel: 5, tapJump: false, settingsV: 2, touchUI: 'auto', touchSize: 1, muted: false };
 const AUDIO_KEYS = ['masterVol', 'musicVol', 'sfxVol', 'voiceVol'];
 const ASSET_FILES = ['kids', 'colors', 'stages', 'ui', 'audio'];
 
@@ -261,7 +262,9 @@ const app = {
     try { s = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') || {}; } catch (e) { s = {}; }
     app.settings = { ...DEFAULT_SETTINGS, ...s };
     delete app.settings.items;  // items are not built: drop the old saved flag
-    app.settings.tapJump = app.settings.tapJump !== false;
+    // one-time migration (settingsV 2): older saves had tap-jump ON by default, which broke up-tilt / up-smash on pad + touch; turn it off once (it can be switched back on in Options)
+    if (!(s.settingsV >= 2)) { app.settings.tapJump = false; app.settings.settingsV = 2; try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(app.settings)); } catch (e) { /* ignore */ } }
+    app.settings.tapJump = app.settings.tapJump === true;
     if (!['auto', 'on', 'off'].includes(app.settings.touchUI)) app.settings.touchUI = 'auto';
     app.settings.muted = app.settings.muted === true;
     for (const k of AUDIO_KEYS) { const v = app.settings[k]; app.settings[k] = typeof v === 'number' && isFinite(v) ? Math.round(Math.max(0, Math.min(1, v)) * 100) / 100 : DEFAULT_SETTINGS[k]; }
