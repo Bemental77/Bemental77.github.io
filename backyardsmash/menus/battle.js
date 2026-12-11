@@ -6,8 +6,12 @@
 import { app, h } from '../app.js';
 import { createPauseMenu, focusPause } from './pause.js';
 import { Resume } from '../resume.js';   // save / resume of a match in progress (resume.js, engine/battle.js "save / resume")
+import { FramePacer } from './framepace.js';   // fixed 60 Hz sim step + render interpolation factor (render-side only, never feeds the sim)
 
-const W = 1280, H = 720, STEP = 1000 / 60;
+// logical canvas: always 1280 wide, the height follows the screen's aspect so there are no letterbox bars
+// (1280x800 window -> 1280x800 canvas, an 844x390 phone -> 1280x591); the CSS scales it to the screen.
+const W = 1280, H_MIN = 560, H_MAX = 960;
+let H = 720;
 const NEUTRAL = { x: 0, y: 0, cx: 0, cy: 0, atk: false, spc: false, jump: false, shield: false, grab: false, taunt: false, start: false };
 let S = null;
 
@@ -53,8 +57,25 @@ function pause(on) {
   } else {
     if (S.pauseEl) S.pauseEl.remove(); S.pauseEl = null;
     app.nav.setEnabled(false);
-    S.prevStart = {}; S.acc = 0; S.last = performance.now();
+    S.prevStart = {}; S.pacer.reset();
   }
+}
+
+/** draw the newest sim state, interpolated by alpha (render-side only). Goes straight to engine/render.js when it is loaded, else through battle.draw (which loads it). */
+function drawNow(b, alpha) {
+  const R = b._render;
+  if (R && R.drawBattle && b.loaded) R.drawBattle(b, S.ctx, W, H, alpha);
+  else b.draw(S.ctx, W, H);
+}
+/** after every sim step: tell the renderer the new positions (so a 2-step frame interpolates from the right previous state) */
+function noteStep(b) { const R = b._render; if (R && R.captureStep) R.captureStep(b); }
+/** canvas height follows the screen aspect; called on mount and on every resize / rotation */
+function fitCanvas() {
+  if (!S || !S.canvas || !S.wrap) return;
+  const r = S.wrap.getBoundingClientRect();
+  if (!(r.width > 50 && r.height > 50)) return;
+  const nh = Math.max(H_MIN, Math.min(H_MAX, Math.round(W * r.height / r.width)));
+  if (nh !== H || S.canvas.height !== nh) { H = nh; S.canvas.height = nh; S.canvas.width = W; if (S.ctx) S.ctx.imageSmoothingEnabled = false; }
 }
 
 /** FORFEIT (pause menu): asks YES / NO; YES = the pausing player (every human if unknown) gives up, the match ends as a loss for them (engine battle.forfeit, logged so a resumed match replays it). */
@@ -156,15 +177,15 @@ function onlineOver(kind, title, lines) {
 }
 function netFrame(now) {
   const b = S.battle;
-  if (!b.loaded) { S.last = now; S.acc = 0; try { b.draw(S.ctx, W, H); } catch (e) { fail(e); } return; }
+  if (!b.loaded) { S.pacer.reset(); try { b.draw(S.ctx, W, H); } catch (e) { fail(e); } return; }
   if (!S.over) {
-    S.acc += Math.min(100, now - S.last);
-    let n = 0, stalled = false;
-    while (S.acc >= STEP && n < 5) {
+    const owed = S.pacer.advance(now);
+    let stalled = false;
+    for (let n = 0; n < owed; n++) {
       let r;
       try { r = S.stepper.tryStep(); } catch (e) { fail(e); return; }
-      if (r === 'stalled') { stalled = true; S.acc = Math.min(S.acc, STEP); break; }
-      S.acc -= STEP; n++; S.ticks = S.stepper.frame;
+      if (r === 'stalled') { stalled = true; S.pacer.stall(); break; }     // waiting for the peer's input: no debt builds up, the newest state stays on screen
+      S.ticks = S.stepper.frame; noteStep(b);
       if (b.state === 'ended' && !S.ended) { S.ended = true; S.endTick = S.ticks; if (S.menuEl) onlineMenu(false); }
       if (r === 'done') { finish(); return; }
     }
@@ -176,8 +197,7 @@ function netFrame(now) {
     }
     if (S.hudEl && (S.ticks & 15) === 0) S.hudEl.textContent = 'vs ' + S.peerName + ' - delay ' + S.net.delay + ' - tick ' + S.ticks + (S.stalls ? ' - waits ' + S.stalls : '');
   }
-  S.last = now;
-  try { b.draw(S.ctx, W, H); } catch (e) { fail(e); }
+  try { drawNow(b, S.over || S.menuEl ? 1 : S.pacer.alpha); } catch (e) { fail(e); }
 }
 
 function inputsFor(polled) {
@@ -197,10 +217,8 @@ function frame(now) {
   if (S.net) { netFrame(now); return; }
   const b = S.battle;
   if (!S.paused) {
-    S.acc += Math.min(100, now - S.last);
-    let n = 0;
-    while (S.acc >= STEP && n < 5) {
-      S.acc -= STEP; n++;
+    const owed = S.pacer.advance(now);       // fixed 60 Hz ticks owed this frame (0..5); S.pacer.alpha = where the wall clock sits between the last two sim states
+    for (let n = 0; n < owed; n++) {
       let polled = {};
       try { polled = app.input.poll(); } catch (e) { /* ignore */ }
       // Start button (any human player) pauses
@@ -212,13 +230,12 @@ function frame(now) {
       }
       if (S.paused) break;
       try { b.step(inputsFor(polled)); } catch (e) { fail(e); return; }
-      S.ticks++;
+      S.ticks++; noteStep(b);
       if (b.state === 'ended' && !S.ended) { S.ended = true; S.endTick = S.ticks; Resume.clear(); }   // a finished match is never offered for resume
       if (S.ended && S.ticks - S.endTick > 60) { finish(); return; }
     }
   }
-  S.last = now;
-  try { b.draw(S.ctx, W, H); } catch (e) { fail(e); }
+  try { drawNow(b, S.paused ? 1 : S.pacer.alpha); } catch (e) { fail(e); }
 }
 function fail(e) {
   console.error('[battle] engine error', e);
@@ -248,11 +265,14 @@ app.registerScreen('battle', {
   async mount(el, params) {
     let config = (params && params.config) || app.lastConfig;
     if (params && params.resume && config && config.stage && !app.isEngineStage(config.stage)) { try { const st = await app.resolveStage(config.stage); if (st) config = { ...config, stage: st }; } catch (e) { /* the engine resolves {id} itself */ } }
-    const my = S = { el, config, battle: null, paused: false, ended: false, ticks: 0, acc: 0, last: performance.now(), prevStart: {}, raf: 0 };
+    const my = S = { el, config, battle: null, paused: false, ended: false, ticks: 0, pacer: new FramePacer(), prevStart: {}, raf: 0 };
     if (!config || !config.players || config.players.length < 2) { showMsg(el, 'No match to run', ['Start a match from Smash (VS) first.'], false); return; }
     const canvas = h('canvas', { width: W, height: H });
-    el.append(h('div', { class: 'battle-wrap' }, canvas), h('div', { class: 'battle-hud-hint', text: 'Start / Esc = pause' }));
+    const wrap = h('div', { class: 'battle-wrap' }, canvas);
+    el.append(wrap, h('div', { class: 'battle-hud-hint', text: 'Start / Esc = pause' }));
     my.ctx = canvas.getContext('2d'); my.ctx.imageSmoothingEnabled = false;
+    my.canvas = canvas; my.wrap = wrap; fitCanvas();
+    my.onResize = () => fitCanvas(); addEventListener('resize', my.onResize); addEventListener('orientationchange', my.onResize);
     const eng = await loadEngine();
     if (S !== my) return;
     if (!eng) {
@@ -299,7 +319,7 @@ app.registerScreen('battle', {
     await mountTouch(my, el, config);
     if (S !== my) return;
     try { app.keepAwake(true); } catch (e) { /* ignore */ }
-    my.last = performance.now(); my.raf = requestAnimationFrame(frame);
+    fitCanvas(); my.pacer.reset(); my.raf = requestAnimationFrame(frame);
     if (!config.net) { Resume.attach(() => S); if (my.resumedFrom != null) pause(true); }   // autosave every second; a resumed match starts paused so you can get ready
     else Resume.markOnline({ vs: my.peerName });
     window.battle = my.battle; // handy for debugging in the console
@@ -308,6 +328,7 @@ app.registerScreen('battle', {
   unmount() {
     if (!S) return;
     cancelAnimationFrame(S.raf); removeEventListener('keydown', S.onKey); S.off && S.off(); S.offMsg && S.offMsg();
+    if (S.onResize) { removeEventListener('resize', S.onResize); removeEventListener('orientationchange', S.onResize); }
     if (S.net) { S.net.onDesync = null; S.net.onPeerLeft = null; }
     if (S.touch) { try { app.input.detachTouch && app.input.detachTouch(S.touch); S.touch.unmount(); } catch (e) { /* ignore */ } }
     try { app.keepAwake(false); } catch (e) { /* ignore */ }

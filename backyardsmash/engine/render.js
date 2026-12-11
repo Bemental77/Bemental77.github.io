@@ -131,14 +131,20 @@ export class View {
     this.w = w; this.h = h;
     const st = (battle && battle.stage) || {};
     const cam = st.cam || {};
-    const zMin = cam.zoomMin != null ? cam.zoomMin : 0.45, zMax = cam.zoomMax != null ? cam.zoomMax : 1.3;
-    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, n = 0;
+    // Melee-like framing: tight margins, a higher zoom ceiling than the stage data (fighters ~1.6x bigger than the old 1.25 cap), a floor on how far it may pull out
+    const zMin = Math.max(cam.zoomMin != null ? cam.zoomMin : 0.45, CAMC.zoomFloor), zMax = Math.max(cam.zoomMax != null ? cam.zoomMax : 1.3, CAMC.zoomCeil);
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, n = 0;       // bbox of the bodies right now (hard "stay in frame" rule)
+    let lx0 = 1e9, ly0 = 1e9, lx1 = -1e9, ly1 = -1e9;            // bbox incl. a look-ahead along fast motion (starts zooming out BEFORE a launched fighter leaves)
     const fs = (battle && battle.fighters) || [];
     for (let i = 0; i < fs.length; i++) {
       const f = fs[i];
       if (!f || f.dead || f.out || !isFinite(f.x) || !isFinite(f.y)) continue;
       const hw = f.halfW || 3.3, hh = f.height || 9.2;
       x0 = Math.min(x0, f.x - hw); x1 = Math.max(x1, f.x + hw); y0 = Math.min(y0, f.y); y1 = Math.max(y1, f.y + hh); n++;
+      let ax = f.x, ay = f.y + hh * 0.5;
+      const v = f.rvx != null ? Math.hypot(f.rvx, f.rvy) : 0;
+      if (v > CAMC.lookV) { const k = (v - CAMC.lookV) / v * CAMC.lookT; ax += clamp(f.rvx * k, -CAMC.lookMax, CAMC.lookMax); ay += clamp(f.rvy * k, -CAMC.lookMax, CAMC.lookMax); }
+      lx0 = Math.min(lx0, f.x - hw, ax); lx1 = Math.max(lx1, f.x + hw, ax); ly0 = Math.min(ly0, f.y, ay); ly1 = Math.max(ly1, f.y + hh, ay);
     }
     const ps = (battle && battle.projectiles) || [];
     const bl = st.blast;
@@ -146,32 +152,52 @@ export class View {
       const p = ps[i];
       if (!p || !isFinite(p.x) || !isFinite(p.y)) continue;
       if (bl && (p.x < bl.l || p.x > bl.r || p.y < bl.b || p.y > bl.t)) continue;
-      if (n) { x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); }
+      if (n) { lx0 = Math.min(lx0, p.x); lx1 = Math.max(lx1, p.x); ly0 = Math.min(ly0, p.y); ly1 = Math.max(ly1, p.y); }
     }
+    const hudPx = h * CAMC.hud;                                  // bottom strip is HUD: fit the world into what is left
     if (n) {
-      const needW = Math.max(40, x1 - x0) + 2 * 28, needH = Math.max(20, y1 - y0) + 2 * 22;
-      const hudPx = h * 0.15;                                   // bottom strip is HUD: fit the world into what is left
+      const needW = Math.max(CAMC.minW, lx1 - lx0) + 2 * CAMC.mx, needH = Math.max(CAMC.minH, ly1 - ly0) + CAMC.myTop + CAMC.myBot;
       const fit = Math.min(w / needW, (h - hudPx) / needH);
       this._tz = clamp(fit * 0.16, zMin, zMax);
       const ppuT = this._tz / 0.16;
-      this._tx = (x0 + x1) / 2;
-      this._ty = (y0 + y1) / 2 - hudPx / 2 / ppuT;
+      this._tx = (lx0 + lx1) / 2;
+      this._ty = (ly0 + ly1) / 2 + (CAMC.myTop - CAMC.myBot) / 2 - hudPx / 2 / ppuT;
     } else if (this.snap) {
       this._tz = clamp(0.8, zMin, zMax); this._tx = 0; this._ty = 20;
     }
     if (cam.minX != null) this._tx = clamp(this._tx, cam.minX, cam.maxX);
     if (cam.minY != null) this._ty = clamp(this._ty, cam.minY, cam.maxY);
-    // smoothing: centre 0.08/tick, zoom in 0.05 / out 0.12 (frame-rate independent)
-    const kc = this.snap ? 1 : 1 - Math.pow(1 - 0.08, dt);
+    // smoothing: centre / zoom in 0.05 / zoom out 0.12 per 60 Hz tick (frame-rate independent: dt is in ticks, fractional with render interpolation)
+    const kc = this.snap ? 1 : 1 - Math.pow(1 - CAMC.follow, dt);
     const kz = this.snap ? 1 : 1 - Math.pow(1 - (this._tz < this.zoom ? 0.12 : 0.05), dt);
     this.cx += (this._tx - this.cx) * kc; this.cy += (this._ty - this.cy) * kc; this.zoom += (this._tz - this.zoom) * kz;
     if (Math.abs(this._tx - this.cx) < 0.002) this.cx = this._tx;
     if (Math.abs(this._ty - this.cy) < 0.002) this.cy = this._ty;
     if (Math.abs(this._tz - this.zoom) < 0.00005) this.zoom = this._tz;
+    // HARD RULE: every living fighter stays in frame (the smoothing may lag a launch): zoom out if the bodies + a small margin no longer fit, then slide the centre.
+    // Only the zoom floor can break this (the off-screen arrows take over then).
+    if (n) {
+      const hm = CAMC.hard, hudU = hudPx;   // hudU is in px
+      const capPpu = Math.min(w / (x1 - x0 + 2 * hm), (h - hudU) / (y1 - y0 + 2 * hm));
+      let z = this.zoom;
+      if (z / 0.16 > capPpu) z = Math.max(zMin, capPpu * 0.16);
+      const ppu = z / 0.16, hwU = w / ppu / 2, hhU = h / ppu / 2;
+      let cx = this.cx, cy = this.cy;
+      let lo = x1 + hm - hwU, hi = x0 - hm + hwU;                       // the centre range that keeps every body (+ margin) inside the width
+      if (lo <= hi) cx = clamp(cx, lo, hi);
+      lo = y1 + hm - hhU; hi = y0 - hm + hhU - hudU / ppu;               // ... and inside the height above the HUD strip
+      if (lo <= hi) cy = clamp(cy, lo, hi); else if (cy < hi) cy = hi; else if (cy > lo) cy = lo;
+      if (z !== this.zoom || cx !== this.cx || cy !== this.cy) {         // a violation: close ~60% of the gap per tick (fast, but not a one-frame camera snap)
+        const big = Math.abs(z - this.zoom) > 0.3 || Math.abs(cx - this.cx) > 24 || Math.abs(cy - this.cy) > 24;   // a respawn appearing outside the view: cut to it
+        const kh = this.snap || big ? 1 : 1 - Math.pow(1 - CAMC.hardK, dt);
+        this.zoom += (z - this.zoom) * kh; this.cx += (cx - this.cx) * kh; this.cy += (cy - this.cy) * kh;
+      }
+    }
     this.snap = false;
     this.pxPerU = (this.zoom * (1 + this.kickZ)) / 0.16;
   }
 }
+const CAMC = { zoomCeil: 2.2, zoomFloor: 0.52, mx: 15, myTop: 12, myBot: 6, hud: 0.12, minW: 40, minH: 20, hard: 4.5, follow: 0.09, hardK: 0.8, lookV: 1.2, lookT: 8, lookMax: 14 };
 
 // ================================================================ per-battle render state
 const RS = new WeakMap();
@@ -841,10 +867,13 @@ function drawHUD(ctx, R, battle, w, h) {
   const fs = battle.fighters || [], n = fs.length;
   if (!n) return;
   const s = clamp(Math.min(w / 1280, h / 720), 0.55, 2);
-  const pw = Math.min(214 * s, (w - 20) / n - 8), ph = 104 * s, y0 = h - ph - 12 * s;
+  // on a touch screen the on-screen pad (left) and buttons (right) cover the bottom corners: pull the plates into the middle 52% of the width
+  const touch = typeof document !== 'undefined' && document.body && document.body.dataset && document.body.dataset.touch === '1';
+  const span = touch ? w * 0.52 : w, left = (w - span) / 2;
+  const pw = Math.min(214 * s, (span - 20) / n - 8), ph = 104 * s, y0 = h - ph - 12 * s;
   for (let i = 0; i < n; i++) {
     const f = fs[i], pf = getPF(R, f), col = colorOf(f);
-    const cx = (w * (i + 0.5)) / n, x0 = cx - pw / 2;
+    const cx = left + (span * (i + 0.5)) / n, x0 = cx - pw / 2;
     const out = !!f.out, ko = !!f.dead && !out;
     const shx = pf.hudShake ? Math.sin(R.frame * 2.1) * 3 * s * pf.hudShake : 0;
     ctx.save();
@@ -987,11 +1016,75 @@ function drawOverlays(ctx, R, battle, w, h) {
   }
 }
 
+// ================================================================ render interpolation (RENDER-SIDE ONLY)
+// The sim steps at a fixed 60 Hz; the screen may run at 120 / 144 / 240 Hz. menus/battle.js passes alpha (0..1) = how far the wall clock is between the
+// previous and the newest sim state. We keep a small per-fighter / per-projectile record of the last two positions and draw from READ-ONLY proxies
+// (Object.create(sim object) with its own x / y); the sim objects are never written, nothing here feeds back into the sim or its hash.
+const JUMP = 8;   // u: a one-tick move longer than this is a teleport (respawn, grab snap, ledge snap), never interpolated (real tumbles top out near 6.7 u/tick)
+function ipRec(R) { return R.ip || (R.ip = { t: null, fs: [], proj: new WeakMap(), vb: null, alpha: 1 }); }
+function ipProxy(rec, key, src) {
+  let e = rec.fs[key];
+  if (!e || e.src !== src) e = rec.fs[key] = { src, px: src.x, py: src.y, cx: src.x, cy: src.y, st: src.state, dead: !!(src.dead || src.out), prox: Object.create(src) };
+  return e;
+}
+/** record the newest sim positions as "current" (previous current becomes "previous"). Idempotent per battle.t; the battle screen calls it after every step so a 2-step frame is exact. */
+export function captureStep(battle) {
+  if (!battle || !battle.fighters) return;
+  const R = getR(battle), rec = ipRec(R), t = battle.t;
+  if (rec.t === t) return;
+  rec.t = t;
+  const fs = battle.fighters;
+  for (let i = 0; i < fs.length; i++) {
+    const f = fs[i]; if (!f) continue;
+    const e = ipProxy(rec, i, f);
+    const gone = !!(f.dead || f.out) || !isFinite(f.x) || !isFinite(f.y);
+    e.px = e.cx; e.py = e.cy; e.cx = f.x; e.cy = f.y;
+    const d = Math.hypot(e.cx - e.px, e.cy - e.py);
+    if (gone || e.dead || d > JUMP || (f.state === 'rebirth') !== (e.st === 'rebirth')) { e.px = e.cx; e.py = e.cy; }   // teleport / respawn / KO: no streak
+    e.dead = gone; e.st = f.state;
+  }
+  const ps = battle.projectiles || [];
+  for (let i = 0; i < ps.length; i++) {
+    const p = ps[i]; if (!p) continue;
+    let e = rec.proj.get(p);
+    if (!e) { e = { px: p.x, py: p.y, cx: p.x, cy: p.y, prox: Object.create(p) }; rec.proj.set(p, e); }
+    else { e.px = e.cx; e.py = e.cy; e.cx = p.x; e.cy = p.y; if (Math.hypot(e.cx - e.px, e.cy - e.py) > JUMP) { e.px = e.cx; e.py = e.cy; } }
+  }
+}
+/** a read-only "view of the battle" whose fighters / projectiles sit at the interpolated positions (alpha 1 = the real battle) */
+function interpBattle(R, battle, alpha) {
+  const rec = ipRec(R);
+  const a = alpha == null || !(alpha < 1) ? 1 : (alpha < 0 ? 0 : alpha);
+  captureStep(battle);
+  const fs = battle.fighters || [];
+  const out = rec.vbFs || (rec.vbFs = []); out.length = fs.length;
+  for (let i = 0; i < fs.length; i++) {
+    const f = fs[i]; if (!f) { out[i] = f; continue; }
+    const e = ipProxy(rec, i, f), p = e.prox;
+    p.x = e.px + (e.cx - e.px) * a; p.y = e.py + (e.cy - e.py) * a;
+    p.rvx = e.cx - e.px; p.rvy = e.cy - e.py;     // per-tick velocity from the positions (camera look-ahead)
+    out[i] = p;
+  }
+  const ps = battle.projectiles || [];
+  const op = rec.vbPs || (rec.vbPs = []); op.length = ps.length;
+  for (let i = 0; i < ps.length; i++) {
+    const q = ps[i]; if (!q) { op[i] = q; continue; }
+    const e = rec.proj.get(q);
+    if (!e) { op[i] = q; continue; }
+    e.prox.x = e.px + (e.cx - e.px) * a; e.prox.y = e.py + (e.cy - e.py) * a;
+    op[i] = e.prox;
+  }
+  let vb = rec.vb;
+  if (!vb || Object.getPrototypeOf(vb) !== battle) { vb = rec.vb = Object.create(battle); }
+  vb.fighters = out; vb.projectiles = op;
+  return { vb, a };
+}
+
 // ================================================================ main entry
 export const renderStats = { last: 0, avg: 0, frames: 0, parts: {} };   // parts = EMA of CPU ms per layer (command issue time)
 function timed(name, fn) { const t = performance.now(); fn(); const d = performance.now() - t, p = renderStats.parts; p[name] = p[name] == null ? d : p[name] * 0.9 + d * 0.1; }
 
-export function drawBattle(battle, ctx, w, h) {
+export function drawBattle(battle, ctx, w, h, alpha) {
   const t0 = typeof performance !== 'undefined' ? performance.now() : 0;
   ctx.save();
   ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -1021,12 +1114,15 @@ export function drawBattle(battle, ctx, w, h) {
   const tNow = R.frame;
   // ---- camera
   view.kickZ = fx.punchZ;
-  guard(R, 'camera', () => timed('camera', () => view.update(battle, w, h, battle.paused ? 0 : dtWall)));
+  let ib = { vb: battle, a: 1 };
+  guard(R, 'interp', () => { ib = interpBattle(R, battle, battle.paused || battle.state !== 'fight' && battle.state !== 'countdown' ? 1 : alpha); });
+  const vb = ib.vb;
+  guard(R, 'camera', () => timed('camera', () => view.update(vb, w, h, battle.paused ? 0 : dtWall)));
   const sk = fx.shakeMag * (w / 1280);
   view.shx = sk ? (rnd() - 0.5) * 2 * sk : 0; view.shy = sk ? (rnd() - 0.5) * 2 * sk : 0;
   const zoomed = view.zoom >= 1;
   const cam = view.camera();
-  const st = battle.stage, bt = battle.t || 0;
+  const st = battle.stage, bt = (battle.t || 0) - (1 - ib.a);   // fractional tick so moving platforms slide with the interpolated fighters
   // ---- world
   ctx.imageSmoothingEnabled = !zoomed;
   guard(R, 'stage', () => timed('stage', () => {
@@ -1036,13 +1132,13 @@ export function drawBattle(battle, ctx, w, h) {
     }
   }));
   ctx.imageSmoothingEnabled = !zoomed;
-  guard(R, 'fighters', () => timed('fighters', () => drawFighters(ctx, R, battle, view, tNow)));
-  guard(R, 'projectiles', () => timed('projectiles', () => drawProjectiles(ctx, R, battle, view, tNow)));
+  guard(R, 'fighters', () => timed('fighters', () => drawFighters(ctx, R, vb, view, tNow)));
+  guard(R, 'projectiles', () => timed('projectiles', () => drawProjectiles(ctx, R, vb, view, tNow)));
   guard(R, 'fx', () => timed('fx', () => fx.draw(ctx, view)));
-  guard(R, 'tags', () => timed('tags', () => drawTags(ctx, view, R, battle)));
+  guard(R, 'tags', () => timed('tags', () => drawTags(ctx, view, R, vb)));
   // ---- screen space
   guard(R, 'flash', () => fx.drawScreen(ctx, w, h));
-  guard(R, 'indicators', () => timed('indicators', () => drawIndicators(ctx, R, battle, view, w, h)));
+  guard(R, 'indicators', () => timed('indicators', () => drawIndicators(ctx, R, vb, view, w, h)));
   guard(R, 'hud', () => timed('hud', () => drawHUD(ctx, R, battle, w, h)));
   guard(R, 'overlays', () => timed('overlays', () => drawOverlays(ctx, R, battle, w, h)));
   ctx.restore();

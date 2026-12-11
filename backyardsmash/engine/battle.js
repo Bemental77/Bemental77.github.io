@@ -43,6 +43,9 @@ const K = {
   // ---- FEEL PASS (Melee-or-better): every number here is a deliberate choice, see tuneAttrs() ----
   ledgeMaxHang: 210, ledgeGetupLen: 30, ledgeRollLen: 32, ledgeAttackLen: 28,
   aerialLandScale: 0.75, landPlain: 2,
+  // ROUND 2: ledge-stall cap. Grabs 1..ledgeFreshGrabs are normal; grabs past that give no invulnerability and refresh neither jumps nor up-B; once ledgeCount
+  // reaches ledgeMaxGrabs the ledge cannot be grabbed again until the fighter touches the stage, is hit, or dies (ledgeCount is reset in _land / ledge arrival / _applyHit / respawn).
+  ledgeFreshGrabs: 3, ledgeMaxGrabs: 5,
 };
 
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -67,13 +70,14 @@ const ATTR_DEFAULT = {
 // FEEL PASS. moves.js hands every kid Melee-Mario-floaty numbers (g 0.095, terminal 1.7): the whole roster fell like Mario/Marth/Peach and nobody like Falcon/Falco/Fox.
 // This re-tunes the per-kid attrs ONCE at build time (pure arithmetic + Math.sqrt, which is exactly rounded in IEEE-754, so identical on every machine = lockstep safe):
 //   gravity x1.4 (kid spread kept) with the jump apex HELD (launch speeds scale by sqrt(g1/g0): v^2/2g is unchanged), terminal x1.4, fast-fall x1.4,
-//   jumpsquat capped at 4 (3 stays 3), run/walk floors, snappier traction, air control up (the hops are shorter, so the drift must be quicker), 2-tick plain landing.
+//   ROUND 2: jumpsquat 3 for every kid (Melee fast-faller class), terminal x1.65 / fast fall x1.62 (Fox-class: neutral kid 2.8 / 3.4), jump APEX still held,
+//   run/walk floors, snappier traction, air control up (the hops are shorter, so the drift must be quicker), 2-tick plain landing.
 function tuneAttrs(a) {
   const g0 = a.gravity, g = clamp(g0 * 1.4, 0.09, 0.22), s = Math.sqrt(g / g0);
   a.gravity = g;
   a.fullHopV = clamp(a.fullHopV * s, 2.3, 3.5); a.shortHopV = clamp(a.shortHopV * s, 1.7, 2.7); a.airJumpV = clamp(a.airJumpV * s, 2.2, 3.4);
-  a.terminal = clamp(a.terminal * 1.4, 1.9, 3.1); a.fastFall = clamp(a.fastFall * 1.4, a.terminal * 1.18, 3.8);
-  a.jumpsquat = Math.min(4, Math.max(3, a.jumpsquat | 0));
+  a.terminal = clamp(a.terminal * 1.65, 2.3, 3.4); a.fastFall = clamp(a.fastFall * 1.62, a.terminal * 1.15, 4.2);
+  a.jumpsquat = 3;
   const r0 = a.runMax, r1 = clamp(r0 * 1.08, 1.5, 2.4);
   a.runMax = r1; a.dashInit = a.dashInit * (r1 / r0); a.runAccel = Math.max(a.runAccel * 1.3, 0.13);
   a.walkMax = clamp(a.walkMax * 1.05, 0.75, 1.3); a.walkAccel = Math.max(a.walkAccel, 0.12);
@@ -562,7 +566,18 @@ export class Battle {
   _groundActions(f) {
     const inp = f.inp, b = f.buf, a = f.attrs, s = f.state;
     if (b.jump > 0) { b.jump = 0; this._startJumpsquat(f); return true; }
-    if (inp.shield && f.shieldLock <= 0 && f.shieldHP > 1) { this._startShield(f); return true; }
+    const shBuf = b.shield > 0;
+    if ((inp.shield || shBuf) && f.shieldLock <= 0 && f.shieldHP > 1) {
+      // a TAPPED shield press (released before the lag ended) is honoured at the first actionable tick, like jump / attack. A roll / spot dodge flick made
+      // AFTER that press (fxT / fyT <= the press age) is buffered with it, so shield+direction during landing lag still dodges.
+      if (shBuf) {
+        const age = BUF - b.shield;
+        b.shield = 0; f.shieldT = 0;          // the power-shield window counts from the tick the shield really comes up (0 = the press tick, as in the live-press path)
+        if (f.fxT <= age && f.fxDir !== 0 && f.fxT < 99) { this._startRoll(f, f.fxDir); return true; }
+        if (f.fyT <= age && f.fyDir < 0 && f.fyT < 99) { this._startSpotDodge(f); return true; }
+      }
+      this._startShield(f); return true;
+    }
     const running = s === 'dash' || s === 'run' || (s === 'skid' && f.skidFrom === 'run');
     if (f.cBuf > 0) {
       f.cBuf = 0; b.atk = 0;
@@ -1123,7 +1138,7 @@ export class Battle {
       if (--f.shieldStun <= 0) { f.state = 'shield'; f.stateT = 0; }
       return;
     }
-    if (!inp.shield) { f.landT = K.shieldRelease; f.landAct = K.shieldReleaseActAt; this._set(f, 'land'); return; }
+    if (!inp.shield && f.stateT >= 2) { f.landT = K.shieldRelease; f.landAct = K.shieldReleaseActAt; this._set(f, 'land'); return; }
     if (b.jump > 0) { b.jump = 0; this._startJumpsquat(f); return; }
     if (b.atk > 0 || b.grab > 0) { b.atk = 0; b.grab = 0; this._startMove(f, 'grab', {}); return; }
     if (f.fxT <= 2 && Math.abs(inp.x) >= K.dashThresh && sgn(inp.x) === f.fxDir) { this._startRoll(f, f.fxDir); return; }
@@ -1182,6 +1197,7 @@ export class Battle {
   }
   _ledgeCheck(f) {
     if (f.grounded || f.hitlag > 0 || f.ledge) return;
+    if (f.ledgeCount >= K.ledgeMaxGrabs) return;      // ledge-stall cap: no regrab until the stage is touched / a hit / a death resets ledgeCount
     if (f.noLedgeT > 0) { f.noLedgeT--; return; }
     const s = f.state;
     const ok = s === 'fall' || (s === 'jump' && f.mvy + f.ky <= 0) || s === 'helpless' ||
@@ -1194,12 +1210,14 @@ export class Battle {
   _grabLedge(f, led) {
     const a = f.attrs;
     if (f.move) { f.move = null; f.moveSlot = null; f.chargeHeld = false; }
-    f.ledge = led; f.grounded = false; f.surf = null; f.onPlat = false; f.helpless = false; f.fastFall = false; f.airDodgeUsed = false;
-    f.jumpsLeft = a.airJumps; f.upUsed = false; f.mvx = 0; f.mvy = 0; f.kx = 0; f.ky = 0;
+    f.ledge = led; f.grounded = false; f.surf = null; f.onPlat = false; f.helpless = false; f.fastFall = false;
+    f.mvx = 0; f.mvy = 0; f.kx = 0; f.ky = 0;
     f.face = led.side === 'L' ? 1 : -1;
     f.ledgeCount++;
-    const intang = P.ledgeIntangibleFrames(f.ledgeCount - 1);
-    f.ledgeInv = P.LEDGE.catchFrames + intang;
+    const fresh = f.ledgeCount <= K.ledgeFreshGrabs;
+    if (fresh) { f.airDodgeUsed = false; f.jumpsLeft = a.airJumps; f.upUsed = false; }      // a stalled grab (4th, 5th) refreshes nothing
+    const intang = fresh ? P.ledgeIntangibleFrames(f.ledgeCount - 1) : 0;
+    f.ledgeInv = fresh ? P.LEDGE.catchFrames + intang : 0;
     f.invuln = Math.max(f.invuln, f.ledgeInv);
     f.ledgeFrom = { x: f.x, y: f.y };
     f.hang = P.hangPos(led, f);
