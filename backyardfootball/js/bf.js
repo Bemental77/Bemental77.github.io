@@ -296,8 +296,9 @@
     };
     setTimeout(tick, 700);
   }
-  bf.resumeAudio = () => bf.audio.ctxs.forEach(c => c.ctx.state === 'suspended' && c.ctx.resume().catch(() => {}));
-  addEventListener('pointerdown', bf.resumeAudio, true); addEventListener('keydown', bf.resumeAudio, true);
+  bf.resumeAudio = () => bf.audio.ctxs.forEach(c => c.ctx.state !== 'running' && c.ctx.state !== 'closed' && c.ctx.resume().catch(() => {}));
+  addEventListener('pointerdown', bf.resumeAudio, true); addEventListener('keydown', bf.resumeAudio, true); addEventListener('touchend', bf.resumeAudio, true);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) bf.resumeAudio(); });
   // REFRESH: this tab remembers it was in a game (sessionStorage 'bf.session.v1'; the last one also in localStorage 'bf.last.v1') and boots straight back into it after F5 / the refresh button.
   // The "Start screen" button (gate.js) clears it. ?mode=... in the URL wins over the memory.
   const SESS = 'bf.session.v1';
@@ -439,7 +440,10 @@
   // TOUCH: tap = click, drag = move, hold / second finger = right click
   const T = { id: null, sx: 0, sy: 0, t0: 0, moved: false, hold: null, right: false, out: false, ids: new Set() }; bf.T = T;
   const onUi = e => e.target.closest && e.target.closest('.ui,.gate,.rotate,.tc,.tc-show,.tc-legend,.si,.panel');
+  const gone = e => T.id !== null && ![...e.touches].some(t => t.identifier === T.id); // the tracked finger is no longer down (its touchend was lost)
+  const unstick = () => { clearTimeout(T.hold); T.id = null; };
   addEventListener('touchstart', e => {
+    if (gone(e)) unstick();
     if (onUi(e)) return; e.preventDefault(); bf.resumeAudio();
     for (const t of e.changedTouches) {
       if (T.id === null) {
@@ -458,7 +462,7 @@
     }
   }, { passive: false });
   const tend = e => {
-    if (onUi(e)) return; e.preventDefault();
+    if (onUi(e)) { if (gone(e)) unstick(); return; } e.preventDefault();
     for (const t of e.changedTouches) if (t.identifier === T.id) {
       clearTimeout(T.hold);
       if (e.type === 'touchend' && !T.right && !T.moved) { const rb = bf.armRight; if (rb) { bf.armRight = false; try { bf.onArm && bf.onArm(); } catch (x) {} } click(rb ? 2 : 0); } // armRight = the RIGHT-CLICK button of the touch bar: the next tap is a right click
@@ -510,7 +514,8 @@
     else if ((e.code === 'Enter' || e.code === 'Space' || e.code === 'NumpadEnter') && (cur.down & 1)) fire('mouseup', 0);
     else if ((e.code === 'KeyX' || e.code === 'KeyQ') && (cur.down & 2)) fire('mouseup', 2);
   }, true);
-  addEventListener('blur', () => keys.clear());
+  addEventListener('blur', () => { keys.clear(); unstick(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) unstick(); });
 
   // GAMEPAD (Gamepad API): stick / D-pad move, A click, B right click, Start = ScummVM menu (F5), Back = Esc
   const gpPrev = {}; bf.gamepad = { connected: 0 };
