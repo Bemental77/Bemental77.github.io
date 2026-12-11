@@ -72,20 +72,26 @@
   function sampleSafe() { const r = safe(sample, null); if (r !== null) { push(D.black, { t: ms(), r }, 60); if (r > 0.02 && D.firstFrame === null) { D.firstFrame = ms(); mark('first non-black frame', r); } } return r; }
 
   // ---------- persistence for a frozen / killed page ----------
-  function compact() { return { savedAt: new Date().toISOString(), uptimeMs: ms(), inflightSyncXHR: D.inflight, marks: D.marks.slice(-80), err: D.err.slice(-20), stalls: D.stalls.slice(-10), sync: { n: D.sync.n, max: D.sync.max, fail: D.sync.fail }, black: D.black.slice(-5), con: D.con.slice(-40), status: D.misc.status, bfMode: B().mode, bfError: B().error }; }
+  const nosync = l => !/sync|remote_array|remote_start/.test(l);
+  function startup() { const bf = B(), a = bf.auto, st = root.Module && Module.bsoStats; return {
+    flowLog: safe(() => ((root.BFFlow && BFFlow.state.log) || []).slice(-80), []), auto: safe(() => a ? { me: a.me, caller: a.caller, step: a.step, label: a.label, waiting: a.waiting, waitTxt: a.waitTxt, deadlineInMs: a.deadline ? a.deadline - Date.now() : 0, done: a.done, abort: a.abort, stalls: a.stalls } : null),
+    bridge: safe(() => st ? { inLobby: st.inLobby, peerRoom: st.peerRoom, peerRoomAgeMs: st.peerRoomAt ? Date.now() - st.peerRoomAt : null, peerV2: st.peerV2, peerLegacy: st.peerLegacy, heldIn: (st.heldIn || []).map(h => ({ ageMs: Date.now() - h.t, cmd: h.obj && h.obj.cmd })), heldOut: (st.heldOut || []).map(h => ({ ageMs: Date.now() - h.t, cmd: h.cmd })), gate: st.gate, seq: (st.seq || []).slice(-40), peerRestart: st.peerRestart, blocked: st.blocked } : null),
+    engineDied: safe(() => bf.engineDied || null), lastEngineError: bf.lastEngineError, recover: safe(() => bf.recover ? Object.assign({}, bf.recover) : null), recoverStore: safe(() => sessionStorage.getItem('bf.recover.v1')), barrier: safe(() => root.BFSignIn && BFSignIn.state.barrier), signinPhase: safe(() => root.BFSignIn && BFSignIn.state.phase), blogTail: safe(() => (bf.blog || []).filter(nosync).slice(-60), []) }; }
+  function compact() { return { startup: safe(startup), savedAt: new Date().toISOString(), uptimeMs: ms(), inflightSyncXHR: D.inflight, marks: D.marks.slice(-80), err: D.err.slice(-20), stalls: D.stalls.slice(-10), sync: { n: D.sync.n, max: D.sync.max, fail: D.sync.fail }, black: D.black.slice(-5), con: D.con.slice(-40), status: D.misc.status, bfMode: B().mode, bfError: B().error }; }
   function persist() { safe(() => { const s = JSON.stringify(compact()); localStorage.setItem(KEY, s.length > 150000 ? JSON.stringify({ trimmed: true, marks: D.marks.slice(-30) }) : s); }); }
   safe(() => { const old = localStorage.getItem(KEY); if (old) { localStorage.setItem(PKEY, old); D.misc.hadPrevious = true; } });
 
   // ---------- the status line ----------
   let statEl = null;
   function ensureStat() { if (statEl && statEl.isConnected) return statEl; if (!document.body) return null; statEl = document.createElement('div'); statEl.id = 'bfdbgStat'; statEl.setAttribute('role', 'status'); statEl.setAttribute('aria-live', 'polite');
-    statEl.style.cssText = 'position:fixed;left:6px;top:max(6px,env(safe-area-inset-top));z-index:60;max-width:min(46vw,420px);box-sizing:border-box;background:#000d;color:#f8f8f8;padding:4px 8px;font-family:bysbody,sans-serif;font-size:15px;line-height:1.2;pointer-events:none;white-space:pre-wrap;border:2px solid transparent'; statEl.hidden = true; document.body.append(statEl); return statEl; }
+    /* look: css/bf.css #bfdbgStat (its own row under the top bar) */ statEl.hidden = true; document.body.append(statEl); return statEl; }
   let lastSt = '', stSince = 0, blackSince = 0;
   function status() {
     const bf = B(), msgT = ($('msg') && $('msg').textContent) || '', errT = ($('err') && !$('err').hidden && $('err').textContent) || '', pct = Math.round(parseFloat(($('fill') && $('fill').style.width) || '0') || 0);
     let s = '', bad = false, show = true;
     const L = bf.lobby, dbg = L && L.debug ? safe(() => L.debug(), null) : null, S = root.BFSignIn && BFSignIn.state, r = D.black.length ? D.black[D.black.length - 1].r : null;
-    if (errT || bf.error) { s = 'ERROR: ' + (errT || bf.error).split('\n')[0].slice(0, 160); bad = true; }
+    if (bf.recover && bf.recover.msg) { s = bf.recover.msg; bad = bf.recover.state === 'failed'; show = true; }
+    else if (errT || bf.error) { s = 'ERROR: ' + (errT || bf.error).split('\n')[0].slice(0, 160); bad = true; }
     else if (bf.online) {
       if (!bf.readyAt) s = 'Loading engine ' + pct + '%' + (msgT ? ' (' + msgT.slice(0, 50) + ')' : '');
       else if (L && L.status !== 'ready' && !bf.bridge && L.status !== 'off') s = 'Connecting to the lobby (' + (L.brokers || 0) + ' servers)';
@@ -93,7 +99,7 @@
       else if (!bf.bridge) s = 'Match found, loading the game';
       else if (bf.matchStarted) { s = 'Match in progress'; show = Date.now() - bf.matchStarted < 6000; }
       else if (S && S.phase && S.phase !== 'signed in' && S.phase !== 'idle' && !(bf.auto && bf.auto.abort)) s = 'Signing in: ' + (S.note || S.phase).slice(0, 90);
-      else if (bf.auto && !bf.auto.done && !bf.auto.abort) s = (bf.auto.label || 'Starting match') + ' (step ' + bf.auto.step + '/' + bf.auto.total + ')';
+      else if (bf.auto && !bf.auto.done && !bf.auto.abort) s = (bf.auto.label || 'Starting match') + ' (step ' + bf.auto.step + '/' + bf.auto.total + ')' + (bf.auto.waiting ? ': ' + bf.auto.waiting : '');
       else if (bf.auto && bf.auto.abort) { s = 'Auto start stopped (' + bf.auto.abort + ')'; bad = true; }
       else if (bf.auto && bf.auto.done) { s = 'Match in progress'; show = Date.now() - (bf.auto.doneAt || 0) < 6000; } // the sign-in clicks are finished and the game is running: do not keep a red "Starting match [300s]" on screen for the whole match (the opponent's game does not always send game_started)
       else s = 'Starting match';
@@ -102,7 +108,7 @@
     if (bf.started && r !== null && r < 0.01) { if (!blackSince) blackSince = ms(); if (ms() - blackSince > 6000) { s += (s ? '\n' : '') + 'Screen is black for ' + Math.round((ms() - blackSince) / 1000) + 's. Tap DEBUG to save a log.'; bad = true; show = true; } } else blackSince = 0;
     if (s !== lastSt) { lastSt = s; stSince = ms(); mark('STATUS', s); }
     else if (s && ms() - stSince > 15000) { s += '  [' + Math.round((ms() - stSince) / 1000) + 's]'; if (ms() - stSince > 40000) bad = true; }
-    D.misc.status = s; const el = ensureStat(); if (el) { el.hidden = !(show && s); el.textContent = s; el.style.background = bad ? '#7a1010f0' : '#000d'; }
+    D.misc.status = s; const el = ensureStat(); if (el) { el.hidden = !(show && s); el.textContent = s; el.classList.toggle('bad', !!bad); }
   }
 
   // ---------- buttons ----------
@@ -127,6 +133,7 @@
     out.gateText = { msg: $('msg') && $('msg').textContent, err: $('err') && !$('err').hidden ? $('err').textContent : '', fillPct: $('fill') && $('fill').style.width, gateShown: !!$('gate') && $('gate').style.display !== 'none', barShown: !!$('bar') && !$('bar').hidden, statusLine: D.misc.status };
     out.lobby = safe(() => { const L = bf.lobby; if (!L) return 'lobby not loaded (bf.lobby missing)'; const ps = safe(() => L.players(), []); return { status: L.status, brokersConnected: L.brokers, me: pick(L.me, ['id', 'name', 'rec']), players: ps.map(p => ({ id: p.id, name: p.name, game: p.game, busy: p.busy, searching: p.searching, sinceMs: p.since, iAmLowerIdSoIHost: L.me.id < p.id })), debug: L.debug ? L.debug() : 'online.debug() missing (old online.js)', events: D.lobbyEv.slice(-80) }; });
     out.signin = safe(() => root.BFSignIn ? clone(BFSignIn.state) : 'BFSignIn missing');
+    out.startup = safe(() => clone(startup())); // flow log (last 80 lines), bridge queues (held calls), engineDied, recovery state: the same block is saved every 2 s, so the NEXT page load shows it under previousSession.startup
     out.bridge = safe(() => { const m = root.Module && Module.bsoStats; return m ? { sent: m.sent, recv: m.recv, trace: (m.trace || []).slice(-400).map(scrubStr) } : 'Module.bsoStats missing (bridge not attached)'; });
     out.screen = safe(() => { const n = root.BFScreens && BFScreens.now(); return n ? { name: n.name, score: n.score, all: n.all, history: D.screens.slice(-40) } : 'BFScreens missing'; });
     out.canvas = safe(() => ({ w: cv.width, h: cv.height, css: cv.style.width + 'x' + cv.style.height, nonBlackRatioNow: r0, nonBlackHistory: D.black.slice(-40), firstNonBlackAtMs: D.firstFrame, contextLost: D.misc.ctxLost || 0, contextLostAt: D.misc.ctxLostAt, contextRestored: D.misc.ctxRestored || 0 }));

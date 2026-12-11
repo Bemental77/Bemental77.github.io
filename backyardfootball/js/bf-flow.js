@@ -11,6 +11,8 @@
 //      answering game turns that into preset teams by itself, so nobody drafts) ; answerer: pick up the phone, press PLAY FOOTBALL
 //   4. Escape through the JrSN broadcast, press PLAY FOOTBALL on Today's Game
 //   5. play select (kickoff, then first down): click the first play on the panel of the team this player coaches (the game drops a click on the other panel); the offense presses HIKE!
+// WATCHDOGS: every step says what it is waiting for (bf.auto.waiting, shown by the status line in bf-debug.js, e.g. 'waiting for your friend to get to the lobby (25 s)') and has a time limit. When a limit is passed the flow does NOT sit
+//   there for ever: the page reloads into the same friend link by itself (bf.autoRecover in bf.js: once; the second time ONE message with a RETRY button).
 //   BFFlow.run(ev, { lobbyName }) ; BFFlow.state (read it in tests) ; bf.auto (the status line in bf-debug.js reads it)
 (function (root) {
   const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -38,9 +40,9 @@
   async function run(ev, o) {
     o = o || {}; const bf = root.bf, B = root.BFScreens; hookText();
     const caller = ev.slot === 0;
-    const S = bf.auto = { me: caller ? 'a' : 'b', caller, step: 0, total: 6, done: false, abort: null, log: F.log, t0: Date.now(), label: 'Connecting...' };
+    const S = bf.auto = { me: caller ? 'a' : 'b', caller, step: 0, total: 6, done: false, abort: null, log: F.log, t0: Date.now(), label: 'Connecting...', waiting: '', waitTxt: '', waitAt: Date.now(), deadline: 0, stalls: [] };
     const L = t => { F.log.push(((Date.now() - S.t0) / 1000).toFixed(1) + 's ' + t); if (F.log.length > 200) F.log.shift(); try { (bf.blog = bf.blog || []).push('flow ' + t); } catch (e) {} };
-    const mark = (i, label, note) => { S.step = i; S.label = label; F.phase = note; L(note); };
+    const mark = (i, label, note, waitTxt, limitMs) => { S.step = i; S.label = label; F.phase = note; S.waitTxt = waitTxt || ''; S.waitAt = Date.now(); S.deadline = limitMs ? Date.now() + limitMs : 0; L(note + (waitTxt ? ' [waiting for ' + waitTxt + ', limit ' + Math.round(limitMs / 1000) + ' s]' : '')); };
     const dead = () => !!(S.abort || bf.peerLeft || bf.engineDied || bf.error);
     const C = k => { const c = bf.bridge && bf.bridge.stats && bf.bridge.stats.cmds[k]; return c ? c.n : 0; };
     const scr = () => { try { return B.now().name; } catch (e) { return ''; } };
@@ -48,16 +50,23 @@
     // a click is a move, a pause (the game reads the mouse once per frame), the press and the release
     const click = async (x, y, hold = 170) => { bf.moveTo(x - 22, y); await sleep(180); bf.moveTo(x, y); await sleep(260); bf.fire('mousedown', 0); await sleep(hold); bf.fire('mouseup', 0); await sleep(60); };
     const fail = why => { if (!S.abort) { S.abort = why; L('STOPPED: ' + why); } };
+    // a step took longer than its limit: say so in the log, then let the page start over by itself (see the top of this file)
+    const stalled = why => { if (S.abort || S.done) return; S.stalls.push([Math.round((Date.now() - S.t0) / 1000), why]); L('WATCHDOG: stuck on ' + why); fail('stalled: ' + why); try { if (!bf.autoRecover || !bf.autoRecover('the start-up stopped, waiting for ' + why, 'stall')) bf.toast('Start-up stopped: ' + why + '. Press Reload.'); } catch (e) {} };
+    const ticker = setInterval(() => {
+      if (S.done || S.abort || bf.engineDied) { S.waiting = ''; clearInterval(ticker); return; }
+      const secs = Math.floor((Date.now() - S.waitAt) / 5000) * 5; S.waiting = S.waitTxt ? 'waiting for ' + S.waitTxt + (secs >= 5 ? ' (' + secs + ' s)' : '') : '';
+      if (S.deadline && Date.now() > S.deadline && !dead()) stalled(S.waitTxt || F.phase);
+    }, 500);
 
     // ---------- 1. sign in ----------
-    mark(0, 'Connecting...', 'sign-in');
+    mark(0, 'Connecting...', 'sign-in', 'the game to sign in', 150000);
     const EXP0 = +(bf.qs.get('exp') || 0); let escOn = !!(EXP0 & 4); (async () => { while (escOn && !dead()) { await sleep(1500); if (!escOn) break; bf.key('keydown', 'Escape', 'Escape', 27); await sleep(40); bf.key('keyup', 'Escape', 'Escape', 27); } })();
     const r = window.BFSignIn ? await BFSignIn.run({ lobbyName: o.lobbyName }) : 'failed'; escOn = false;
     if (r !== 'ok') { fail(r === 'manual' ? 'manual' : 'sign-in'); try { bf.toast(r === 'manual' ? 'Auto sign-in stopped: you are in control.' : 'Auto sign-in did not finish: use Retry in the sign-in bar, or sign in yourself.'); } catch (e) {} return; }
     F.signedAt = Date.now(); L('signed in');
 
     // ---------- 2. the map: hub -> world -> Easy Streets -> Mountain Aire (the game sends enter_area) ----------
-    mark(1, 'Connecting...', 'map');
+    mark(1, 'Connecting...', 'map', 'the game map to open', 120000);
     { let lastClick = 0, lastScr = '', since = 0, clickedOn = ''; const e0 = C('>game0:enter_area'), t0 = Date.now();
       while (!dead() && C('>game0:enter_area') === e0) {
         const s = scr(), t = Date.now(); if (s !== lastScr) { lastScr = s; since = t; }
@@ -66,19 +75,19 @@
           else if (s === 'world') { L('click Easy Streets'); await click(195, 162); lastClick = Date.now(); clickedOn = s; }
           else if (s === 'easy') { L('click Mountain Aire'); await click(250, 186); lastClick = Date.now(); clickedOn = s; }
         }
-        if (t - t0 > 300000) return fail('map');
+        if (t - t0 > 110000) return stalled('the game map to open');
         await sleep(200);
       }
       if (dead()) return; await sleep(700); // the player list of the room (a row click that comes too early is repeated anyway)
     }
     L('in the lobby room'); F.lobbyAt = Date.now();
     // both players are in the room before anybody calls (the bridge lists the opponent at once, so the page has to know)
-    mark(2, 'Connecting...', 'waiting for the opponent');
-    await BFSignIn.barrier('lobby', 240000); if (dead()) return;
+    mark(2, 'Connecting...', 'waiting for the opponent', 'your friend to get to the lobby', 150000);
+    { const ok = await BFSignIn.barrier('lobby', 140000); if (dead()) return; if (!ok) return stalled('your friend to get to the lobby'); L('opponent is in the lobby room'); } // the opponent's GAME is in the lobby room (bridge 'room' message): from here a call can be placed and answered
 
     // ---------- 3. the call ----------
     if (caller) {
-      mark(2, 'Connecting...', 'calling');
+      mark(2, 'Connecting...', 'calling', 'your friend to pick up the phone', 200000);
       for (let attempt = 0; attempt < 5 && !dead() && !C('<peer0:considering_challenge'); attempt++) {
         const gp = C('>game0:get_profile'); // pick the opponent's row (the game asks for his profile)
         for (let k = 0; k < 8 && C('>game0:get_profile') === gp && !dead(); k++) { await click(500, 195); await until(() => C('>game0:get_profile') > gp, 4000); }
@@ -96,11 +105,12 @@
       if (dead()) return; if (!C('<peer0:considering_challenge')) return fail('call');
       await until(() => C('<peer0:accept_challenge') > 0, 120000);
     } else {
-      mark(2, 'Connecting...', 'waiting for the call');
-      let handled = 0;
+      mark(2, 'Connecting...', 'waiting for the call', 'the call from your friend', 200000);
+      let handled = 0, recvSeen = 0;
       for (let attempt = 0; attempt < 5 && !dead() && !C('>game0:accept_challenge'); attempt++) {
         if (!await until(() => C('<peer0:challenge_player') > handled, 600000)) break;
         handled = C('<peer0:challenge_player'); L('call received'); F.ringAt = Date.now();
+        { const hs = () => { const h = bf.bridge && bf.bridge.stats && bf.bridge.stats.heldIn; return h ? h.length : 0; }; if (hs()) L('call held until my game is in the lobby room'); await until(() => !hs() && T.recvCh > recvSeen, 20000, 150); recvSeen = T.recvCh; L('call reached my game (' + T.recvCh + ' received)'); } // my game has taken the call (it prints 'Received challenge') before the phone is picked up
         const cc = C('>game0:considering_challenge');
         for (let k = 0; k < 8 && C('>game0:considering_challenge') === cc && !dead(); k++) { await click(215, 440); await until(() => C('>game0:considering_challenge') > cc, 3500); } // pick up the phone
         if (C('>game0:considering_challenge') === cc) continue;
@@ -116,7 +126,7 @@
     L('call accepted'); F.acceptAt = Date.now();
 
     // ---------- 4. Today's Game ----------
-    mark(3, 'Starting match...', 'starting');
+    mark(3, 'Starting match...', 'starting', 'the match to start', 150000);
     await until(() => C('>game1:remote_array') > 0 || C('>game1:remote_start_script') > 0, 120000); if (dead()) return;
     L('game packets flowing'); F.dpAt = Date.now();
 
@@ -126,7 +136,7 @@
     const plain = c => !!c && c.r < 12 && c.b < 12 && c.g > 105 && c.g < 145, busy = c => !!c && (c.r + c.b) > 100;
     const side = () => { const l = strip(12), r = strip(490); return (plain(l) && busy(r)) ? 'R' : (plain(r) && busy(l)) ? 'L' : ''; };
     const EXP = +(bf.qs.get('exp') || 0); let escSel = 0, lastEsc = 0, lastPF = 0, psSince = 0, psSide = '', gone = 0, episodeSent = 0, lastSel = 0, lastHike = 0, tries = 0, pfClicks = 0;
-    const t0 = Date.now(); mark(4, 'Starting match...', 'kickoff');
+    const t0 = Date.now(); mark(4, 'Starting match...', 'kickoff', 'the kickoff', 420000);
     while (!dead() && Date.now() - t0 < 600000) {
       // the ball was in play: the kickoff is over and the first snap (the HIKE!) has been played to its end (PLAY-OVER twice, counted from the game's own print-debug): the game is theirs from here
       if (T.over >= 2 && F.selects >= 2) break;
@@ -137,7 +147,7 @@
         if (now - psSince > 900 && !episodeSent && now - lastSel > 2500) {
           const pb0 = T.sendPB; if (side() !== sd) { await sleep(150); continue; }
           L('play select (coach ' + (sd === 'R' ? 'right' : 'left') + ')'); await click(sd === 'R' ? 556 : 84, 82); lastSel = Date.now();
-          if (await until(() => T.sendPB > pb0, 3500)) { episodeSent = 1; F.selects++; F.sel.push([Math.round((Date.now() - S.t0) / 1000), sd]); tries = 0; L('play chosen'); if (F.selects >= 2) mark(5, 'Starting match...', 'snap'); }
+          if (await until(() => T.sendPB > pb0, 3500)) { episodeSent = 1; F.selects++; F.sel.push([Math.round((Date.now() - S.t0) / 1000), sd]); tries = 0; L('play chosen'); if (F.selects >= 2) mark(5, 'Starting match...', 'snap', 'the first snap', 300000); }
           else if (++tries > 12) return fail('play select');
         }
       } else {
@@ -154,7 +164,7 @@
       await sleep(250);
     }
     if (dead()) return; if (!(T.over >= 2)) return fail('field');
-    F.fieldAt = Date.now(); S.done = true; S.doneAt = Date.now(); S.step = 6; S.label = 'Match in progress'; L('ball in play: the game is yours');
+    F.fieldAt = Date.now(); S.waitTxt = ''; S.waiting = ''; S.deadline = 0; try { bf.recoverReset && bf.recoverReset(); } catch (e) {} S.done = true; S.doneAt = Date.now(); S.step = 6; S.label = 'Match in progress'; L('ball in play: the game is yours');
   }
   root.BFFlow = { run, state: F };
 })(window);

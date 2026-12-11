@@ -1,61 +1,103 @@
-@font-face{font-family:bysbody;src:url(../art/fonts/bysbody.ttf) format("truetype");font-weight:100 900;font-display:block}@font-face{font-family:bysmid;src:url(../art/fonts/bysmid.ttf) format("truetype");font-weight:100 900;font-display:block}@font-face{font-family:bysbig;src:url(../art/fonts/bysbig.ttf) format("truetype");font-weight:100 900;font-display:block}
-html,body{margin:0;height:100%;background:#000000;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font-family:bysbody}
+/* Backyard Football page: base, top bar, lobby, panels.
+   TEXT RULE (why the letters are crisp): the three fonts are the game's own bitmap charsets (art/fonts, built from the ISO). One ISO pixel is 1/19 of the body font's em.
+   --u (css px per ISO pixel) is set by the script in index.html so that ONE ISO PIXEL IS A WHOLE NUMBER OF DEVICE PIXELS (k device px, u = k / devicePixelRatio);
+   every font-size, border, padding and 9-slice width below is a multiple of --u. At --u = 1px (no script) the page still works, only the pixel grid is not snapped.
+   No -webkit-text-stroke, no text-shadow, no fractional letter-spacing: the glyph already carries its own 1 px shadow layer (COLR).
+   The I / T / t "double line": the TTFs had hmtx left-side-bearing 0 for every glyph, so FreeType / DirectWrite slid each shadow layer (xMin 3) onto x = 0, away from its stem. Fixed in the fonts (?v=lsb2). */
+@font-face{font-family:bysbody;src:url(../art/fonts/bysbody.ttf?v=lsb2) format("truetype");font-weight:100 900;font-display:block}
+@font-face{font-family:bysmid;src:url(../art/fonts/bysmid.ttf?v=lsb2) format("truetype");font-weight:100 900;font-display:block}
+@font-face{font-family:bysbig;src:url(../art/fonts/bysbig.ttf?v=lsb2) format("truetype");font-weight:100 900;font-display:block}
+:root{--u:1px;--fb:calc(19*var(--u));--fm:calc(27*var(--u));--fl:calc(38*var(--u));--ink:#000000;--tx:#f8f8f8;--dim:#e8e4e4;--pale:#ececec;--lcd:#044000;--gap:calc(6*var(--u));--hit:44px;--lh:calc(23*var(--u))}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{margin:0;height:100%;background:#000000;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font-family:bysbody;font-size:var(--fb);line-height:var(--lh);font-kerning:none;font-variant-ligatures:none;letter-spacing:0}
+button,input,a{font-family:bysbody;font-size:var(--fb);line-height:var(--lh);letter-spacing:0}
+.play{line-height:calc(31*var(--u))}
 #canvas{position:fixed;left:0;top:0;width:640px;height:480px;image-rendering:pixelated;image-rendering:crisp-edges;outline:none;background:#000000;touch-action:none}
-.ui{position:fixed;top:max(6px,env(safe-area-inset-top));right:max(6px,env(safe-area-inset-right));display:flex;gap:6px;z-index:12;opacity:.9}
-.ui:hover{opacity:1}
-.btn{min-width:40px;height:40px;box-sizing:border-box;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;background:#044000cc;color:#f8f8f8;border: 2px solid transparent;font-family:bysbody;font-size:19px;font-family:bysbody;text-decoration:none;cursor:pointer}
-.btn:active{background:#607878}
-.rotate{position:fixed;left:8px;right:8px;top:calc(var(--uibot,50px) + 6px);z-index:6;background:#fdcf0cee;color:#542818;padding:8px 10px;font-family:bysbody;font-size:19px;font-family:bysbody;text-align:center}
-.rotate button{margin-left:8px;font:inherit;padding:2px 10px}
-.gate{position:fixed;inset:0;z-index:10;background:#006000 ;color:#f8f8f8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:12px;box-sizing:border-box;overflow:auto}
-.gate h1{margin:0;font-size:clamp(24px,6vw,48px);}
-.gate .sub{margin:0;opacity:.85}
-#bar{width:min(480px,80vw);height:16px;border: 2px solid transparent;overflow:hidden;background:#0007}
+
+/* ---- top bar (desktop: a row at the top right; phone: ONE "Tools" button that opens the same buttons as a sheet, see .ui-phone in bf-touch.css) ---- */
+.ui{position:fixed;top:max(6px,env(safe-area-inset-top));right:max(6px,env(safe-area-inset-right));display:flex;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 12px);gap:var(--gap);z-index:12;transition:opacity .25s}
+.btn{min-width:40px;min-height:40px;box-sizing:border-box;padding:0 calc(10*var(--u));display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;background:var(--pale);color:var(--ink);text-decoration:none;cursor:pointer}
+.btn:active{background:#a8b0b0}
+#uiMore{display:none}
+
+/* ---- notices: the "rotate" hint and the toast ---- */
+.rotate{position:fixed;left:50%;transform:translateX(-50%);top:var(--rottop,calc(var(--uibot,50px) + 6px));z-index:6;box-sizing:border-box;width:max-content;max-width:min(var(--sw,100vw),calc(100vw - 12px));background:var(--lcd);color:var(--tx);padding:calc(3*var(--u)) calc(10*var(--u));text-align:center;display:flex;align-items:center;justify-content:center;gap:var(--gap);flex-wrap:nowrap}
+.rotate span{flex:1 1 auto}
+.rotate[hidden]{display:none}
+.rotate button{margin:0;min-height:var(--hit);min-width:var(--hit);cursor:pointer}
+
+/* ---- loading gate bits (the start screen layout is gate.css) ---- */
+.gate{position:fixed;inset:0;z-index:10;background:#006000;color:var(--tx);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:12px;box-sizing:border-box;overflow:auto}
+.gate h1{margin:0;font-size:var(--fl)}
+.gate .sub{margin:0}
+#bar{width:min(480px,80vw);height:calc(8*var(--u));overflow:hidden;background:#0007}
 #fill{height:100%;width:0;background:#fdcf0c;transition:width .15s}
-#msg{font-family:bysbody;font-size:19px;font-family:bysbody;min-height:1.2em}
-.play{font-family:bysmid;font-size:27px;font-family:bysmid;padding:10px 46px;border: 3px solid transparent;background:#fc0000;color:#f8f8f8;cursor:pointer}
-#err{background:#542818;border: 2px solid transparent;padding:8px 12px;max-width:min(600px,90vw);font-family:bysbody;font-size:19px;font-family:bysbody;white-space:pre-wrap;text-align:left}
-.help{max-width:min(640px,92vw);font-family:bysbody;font-size:19px;font-family:bysbody;opacity:.85}
-@media (max-height:420px){.gate{gap:5px}.help{display:none}.gate h1{font-size:27px;font-family:bysmid}.gate .sub{display:none}}
+#msg{min-height:1.2em}
+.play{font-family:bysmid;font-size:var(--fm);padding:calc(10*var(--u)) calc(23*var(--u));background:#fc0000;color:var(--tx);cursor:pointer}
+#err{background:#542818;padding:calc(8*var(--u)) calc(12*var(--u));max-width:min(600px,90vw);white-space:pre-wrap;text-align:left}
+.help{max-width:min(640px,92vw);color:var(--tx)}
 .choose{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
 .play.online{background:#6c80d4}
-.lobby{width:min(560px,94vw);background:#000000dd;border: 2px solid transparent;padding:10px 12px;font-family:bysbody;font-size:19px;font-family:bysbody;text-align:left;display:flex;flex-direction:column;gap:8px;max-height:60vh;overflow:auto}
+
+/* ---- online lobby (built by bf.js) ---- */
+.lobby{width:min(560px,94vw);background:#000000dd;padding:calc(8*var(--u)) calc(10*var(--u));text-align:left;display:flex;flex-direction:column;gap:calc(6*var(--u));max-height:60vh;overflow:auto}
 .lobby[hidden],#bar[hidden],.choose[hidden]{display:none}
-.lobby input{font-family:bysbody;font-size:19px;font-family:bysbody;padding:6px 8px;border: 2px solid transparent;background:#f8f8f8;color:#000000;width:12em}
-.lobby .lbtn{font-family:bysbody;font-size:19px;font-family:bysbody;padding:7px 14px;border: 2px solid transparent;background:#6c80d4;color:#f8f8f8;cursor:pointer}
-.lobby .lbtn.red{background:#9c0808}.lobby .lbtn.on{background:#f8cc08;color:#000000}
-.lobby .lbtn[disabled]{opacity:.45;cursor:default}
-.lobby .row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 8px;background:#f8f8f814;}
-.lobby .row small{opacity:.75;display:block}
-.lobby .chip{font-weight:700}
-.lobby .dim{opacity:.75;font-size:19px;font-family:bysbody}
-.lobby .dlg{background:#fdcf0c;color:#542818;padding:8px 10px;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.lobby .bad{color:#d0cccc}
-.ui{flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 12px)}
-.vol{display:inline-flex;align-items:center;gap:4px;height:40px;box-sizing:border-box;padding:0 8px 0 0;background:#044000cc;border: 2px solid transparent;}
-.vol .btn{border:0;background:none;min-width:36px;height:36px;padding:0}
-.vol input[type=range]{width:96px;height:36px;margin:0;touch-action:none;accent-color:#fdcf0c;cursor:pointer;background:none}
-.vol output{min-width:3.2em;text-align:right;color:#f8f8f8;font-family:bysbody;font-size:19px;font-family:bysbody;font-variant-numeric:tabular-nums}
-.vol[data-muted="1"] output{color:#d0cccc}.vol[data-muted="1"] input{opacity:.55}
-@media (max-width:520px){.vol input[type=range]{width:70px}.btn{padding:0 8px}}
-.lbtn2{font-family:bysbody;font-size:19px;font-family:bysbody;padding:7px 16px;border: 2px solid transparent;background:#000000aa;color:#f8f8f8;cursor:pointer}
+.lobby input{padding:calc(4*var(--u)) calc(6*var(--u));background:var(--pale);color:var(--ink);width:12em;max-width:100%;box-sizing:border-box}
+.lobby .lbtn{padding:calc(5*var(--u)) calc(10*var(--u));background:#6c80d4;color:var(--tx);cursor:pointer}
+.lobby .lbtn.red{background:#9c0808}.lobby .lbtn.on{background:#f8cc08;color:var(--ink)}
+.lobby .lbtn[disabled]{opacity:.5;cursor:default}
+.lobby .row{display:flex;align-items:center;justify-content:space-between;gap:calc(6*var(--u));padding:calc(4*var(--u)) calc(6*var(--u));background:#f8f8f814}
+.lobby .row small{color:var(--dim);display:block}
+.lobby .dim{color:var(--dim)}
+.lobby .dlg{background:#fdcf0c;color:#542818;padding:calc(6*var(--u)) calc(8*var(--u));display:flex;gap:calc(6*var(--u));align-items:center;justify-content:space-between;flex-wrap:wrap}
+.lobby .bad{color:var(--dim)}
+.lobby .rec{color:#fdcf0c}
+.lobby .linkrow{display:flex;gap:calc(4*var(--u));flex-wrap:wrap;margin:calc(6*var(--u)) 0}
+.lobby .linkfld{flex:1 1 14em;width:auto;min-width:0}
+
+/* ---- volume ---- */
+.vol{display:inline-flex;align-items:center;gap:calc(4*var(--u));min-height:40px;box-sizing:border-box;padding:0 calc(8*var(--u)) 0 0;background:var(--lcd)}
+.vol .btn{background:none;min-width:36px;min-height:36px;padding:0 calc(4*var(--u));color:var(--tx)}
+.vol input[type=range]{width:calc(60*var(--u));height:36px;margin:0;touch-action:none;cursor:pointer;background:none}
+.vol output{min-width:3.4em;text-align:right;color:var(--tx);font-variant-numeric:tabular-nums}
+.vol[data-muted="1"] output{color:var(--dim)}.vol[data-muted="1"] input{opacity:.55}
+
+/* ---- Saves / Records panel ---- */
+.lbtn2{padding:calc(5*var(--u)) calc(12*var(--u));background:#000000aa;color:var(--tx);cursor:pointer}
 .panel{position:fixed;inset:0;z-index:20;background:#000a;display:flex;align-items:center;justify-content:center;padding:10px;box-sizing:border-box}
 .panel[hidden]{display:none}
-.pbox{width:min(600px,96vw);max-height:92vh;overflow:auto;background:#044000;border: 2px solid transparent;padding:10px 12px;color:#f8f8f8;font-family:bysbody;font-size:19px;font-family:bysbody;display:flex;flex-direction:column;gap:8px;touch-action:pan-y}
-.ptabs{display:flex;gap:6px}.ptab{font-family:bysbody;font-size:19px;font-family:bysbody;padding:7px 14px;border: 2px solid transparent;background:#044000;color:#f8f8f8;cursor:pointer}
-.ptab.on{background:#6c80d4;}.ptab.x{margin-left:auto;background:#9c0808}
-.panel .lbtn{font-family:bysbody;font-size:19px;font-family:bysbody;padding:7px 14px;border: 2px solid transparent;background:#6c80d4;color:#f8f8f8;cursor:pointer}.panel .lbtn.red{background:#9c0808}
-.panel .dim{opacity:.8;font-size:19px;font-family:bysbody;margin:0}.prow{display:flex;gap:8px;flex-wrap:wrap}
-.slist{display:flex;flex-direction:column;gap:4px;max-height:34vh;overflow:auto}
-.srow{display:flex;justify-content:space-between;gap:10px;padding:4px 8px;background:#f8f8f814;font-size:19px;font-family:bysbody;word-break:break-all}.srow span:last-child{opacity:.75;white-space:nowrap}
-.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}.rcell{background:#f8f8f814;padding:6px 8px;text-align:center}.rcell b{display:block;font-size:19px;font-family:bysbody}.rcell small{opacity:.75}
+.pbox{width:min(600px,96vw);max-height:92vh;overflow:auto;background:var(--lcd);padding:calc(6*var(--u)) calc(8*var(--u));color:var(--tx);display:flex;flex-direction:column;gap:calc(6*var(--u));touch-action:pan-y}
+.ptabs{display:flex;gap:calc(4*var(--u))}.ptab{padding:calc(5*var(--u)) calc(10*var(--u));background:var(--lcd);color:var(--tx);cursor:pointer}
+.ptab.on{background:#6c80d4}.ptab.x{margin-left:auto;background:#9c0808}
+.panel .lbtn{padding:calc(5*var(--u)) calc(10*var(--u));background:#6c80d4;color:var(--tx);cursor:pointer}.panel .lbtn.red{background:#9c0808}
+.panel .dim{color:var(--dim);margin:0}.prow{display:flex;gap:calc(6*var(--u));flex-wrap:wrap}
+.slist{display:flex;flex-direction:column;gap:calc(3*var(--u));max-height:34vh;overflow:auto}
+.srow{display:flex;justify-content:space-between;gap:calc(8*var(--u));padding:calc(3*var(--u)) calc(6*var(--u));background:#f8f8f814;word-break:break-all}.srow span:last-child{color:var(--dim);white-space:nowrap}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(60*var(--u)),1fr));gap:calc(4*var(--u))}.rcell{background:#f8f8f814;padding:calc(4*var(--u)) calc(6*var(--u));text-align:center}.rcell b{display:block}.rcell small{color:var(--dim)}
 #pRecords{display:flex;flex-direction:column;gap:8px}#pRecords[hidden],#pSaves[hidden]{display:none}
-.lobby .rec{opacity:.9;font-weight:700;color:#fdcf0c}
 
-.lobby .linkrow{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.lobby .linkfld{flex:1 1 14em;width:auto;min-width:0;font-size:16px}
+/* ---- the opponent left the match (js/bf.js peerLeft): a box in the middle of the screen with the way back ---- */
+.peerleft{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:50;box-sizing:border-box;max-width:min(520px,94vw);padding:calc(10*var(--u)) calc(16*var(--u));color:var(--tx);text-align:center;display:flex;flex-direction:column;gap:calc(8*var(--u));touch-action:manipulation}
+.peerleft .pl-r{display:flex;gap:calc(8*var(--u));justify-content:center;flex-wrap:wrap}
+.peerleft .btn{min-height:var(--hit)}
 
-/* the opponent left the match (js/bf.js peerLeft): a box in the middle of the screen with the way back */
-.peerleft{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:50;box-sizing:border-box;max-width:min(520px,92vw);padding:14px 22px;color:#f8f8f8;font-family:bysbody;font-size:19px;text-align:center;display:flex;flex-direction:column;gap:10px;touch-action:manipulation}
-.peerleft .pl-r{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-@media (pointer:coarse){.peerleft .btn{min-height:44px}}
+/* ---- sign-in status bar (js/bf-signin.js): inside the picture area, along the bottom, above the touch buttons; never over the side columns ---- */
+.si{position:fixed;left:calc(var(--sx,6px) + (var(--sw,100vw) - min(var(--sw,100vw),640px))/2);width:min(var(--sw,calc(100vw - 12px)),640px);bottom:max(6px,env(safe-area-inset-bottom));z-index:18;max-width:calc(100vw - 12px);max-height:max(calc(var(--sh,100vh) * .66),150px);overflow:auto;box-sizing:border-box;background:var(--lcd);color:var(--tx);padding:calc(3*var(--u)) calc(8*var(--u));display:flex;flex-direction:column;gap:calc(4*var(--u));touch-action:manipulation}
+.si[hidden]{display:none}
+.si-r{display:flex;gap:calc(6*var(--u));flex-wrap:wrap}
+.si-b{min-height:var(--hit);min-width:var(--hit);padding:0 calc(10*var(--u));background:var(--pale);color:var(--ink);cursor:pointer}
+.si-b[hidden]{display:none}
+.tc-over .si{max-height:max(calc(var(--sh,100vh) * .7),235px);bottom:calc(max(6px,env(safe-area-inset-bottom)) + var(--tcrows,56px) + 10px)}
+#toast{bottom:calc(10px + var(--sib,0px)) !important;z-index:31}
+#toast.toast-top{top:var(--toasttop,60px) !important;bottom:auto !important}
+.tc-over #toast{bottom:calc(max(6px,env(safe-area-inset-bottom)) + var(--tcrows,56px) + 10px + var(--sib,0px)) !important}
+#siManual{background:var(--pale)}
+
+/* ---- debug status chip (js/bf-debug.js): its own row under the top bar, never over a button ---- */
+#bfdbgStat{position:fixed;left:max(6px,env(safe-area-inset-left));top:var(--chiptop,calc(var(--uibot,0px) + 6px));z-index:11;max-width:min(var(--chipmax,100vw),calc(100vw - 12px));box-sizing:border-box;background:#000000e8;color:var(--tx);padding:calc(3*var(--u)) calc(8*var(--u));pointer-events:none;white-space:pre-wrap;text-wrap:balance}
+#bfdbgStat.bad{background:#7a1010}
+/* on the start screen the gate shows the same status in its own LCD line (#msg / #err): the chip is only for a running game, where it sits in the black column / under the top bar */
+html:not(.bf-run) #bfdbgStat{opacity:0}
+
+/* "Starting the game..." label (js/bf.js writes an inline system-ui style): same bitmap font and LCD look as the rest */
+#starting{font-family:bysbody !important;font-size:var(--fb) !important;font-weight:400 !important;line-height:var(--lh) !important;border-radius:0 !important;background:var(--lcd) !important;color:var(--tx) !important;padding:calc(6*var(--u)) calc(12*var(--u)) !important;max-width:min(var(--sw,100vw),calc(100vw - 12px)) !important;box-sizing:border-box}

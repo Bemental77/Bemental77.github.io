@@ -1,62 +1,66 @@
-/* sign-in status bar (js/bf-signin.js) */
-.si{position:fixed;left:6px;bottom:6px;z-index:30;max-width:min(420px,calc(100vw - 12px));box-sizing:border-box;background:#000000e8;color:#f8f8f8;border: 2px solid transparent;padding:8px 10px;font-family:bysbody;font-size:19px;font-family:bysbody;display:flex;flex-direction:column;gap:6px;touch-action:manipulation}
-.si[hidden]{display:none}
-.si-r{display:flex;gap:6px;flex-wrap:wrap}
-.si-b{min-height:44px;min-width:44px;padding:0 12px;border: 2px solid transparent;background:#6c80d4;color:#f8f8f8;font-family:bysbody;font-size:19px;font-family:bysbody;cursor:pointer}
-.si-b[hidden]{display:none}
-.tc-over .si{bottom:calc(max(6px,env(safe-area-inset-bottom)) + var(--tcrows,56px) + 10px)}
-/* the bar is two rows when one row would not fit across the picture (390 px wide): the toast and the sign-in bar stay above it */
-.tc-over #toast{bottom:calc(max(6px,env(safe-area-inset-bottom)) + var(--tcrows,56px) + 10px) !important}
-#siManual{background:#844428}
-
-/* touch bar (js/bf-touch.js): big buttons (44 px and more) in the black side areas, or a row over the bottom corners of the picture */
-.tc{position:fixed;z-index:14;display:flex;gap:8px;touch-action:manipulation;-webkit-user-select:none;user-select:none;pointer-events:none}.tc>*{pointer-events:auto}
+/* touch bar (js/bf-touch.js): big buttons (44 px and more) in the black side areas, or a row at the bottom of the screen, never over the picture.
+   Labels are ONE line (the second line, "Esc", "F5", "right-click", is in the Controls sheet) so a column of four fits a 364 px tall phone in landscape.
+   --sx / --sw / --sidew are set by bf-touch.js from the picture's real rectangle (left, width, width of the black area at its left). */
+.tc{position:fixed;z-index:14;display:flex;gap:calc(6*var(--u));touch-action:manipulation;-webkit-user-select:none;user-select:none;pointer-events:none}.tc>*{pointer-events:auto}
 .tc[hidden],.tc-show[hidden],.tc-legend[hidden]{display:none}
 .tc.side{top:0;bottom:0;flex-direction:column;align-items:center;justify-content:center}
-.tc.side.l{left:0}.tc.side.r{right:0;padding-top:56px;box-sizing:border-box}
+.tc.side.l{left:0;justify-content:flex-end;padding-bottom:max(8px,env(safe-area-inset-bottom));box-sizing:border-box}
+.tc.side.r{right:0;padding-top:56px;box-sizing:border-box}
 .tc.over{bottom:max(6px,env(safe-area-inset-bottom));flex-direction:row}
 .tc.over.l{left:max(6px,env(safe-area-inset-left))}.tc.over.r{right:max(6px,env(safe-area-inset-right))}
 .tc.over.r.stack{bottom:calc(max(6px,env(safe-area-inset-bottom)) + var(--tcl,56px) + 6px)}
-.tc-b{box-sizing:border-box;min-width:56px;min-height:56px;padding:4px 8px;border: 2px solid transparent;background:#044000cc;color:#f8f8f8;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;cursor:pointer;touch-action:none}
-.tc.side .tc-b{width:calc(100% - 16px);max-width:110px}
-.tc-b b{font-family:bysbody;font-size:19px;font-family:bysbody;letter-spacing:.02em}.tc-b small{font-family:bysbody;font-size:19px;font-family:bysbody;opacity:.85}
-.tc-b:active,.tc-b.down{background:#607878;transform:scale(.97)}
-#tcSkip{background:#9c0808e6}#tcSkip.down{background:#fc0000}
-#tcMenu{background:#6c80d4e6}
-.tc-b.toggle.on{background:#f8cc08;color:#000000;}
-.tc-show{position:fixed;z-index:14;right:max(6px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));min-width:56px;min-height:48px;padding:0 10px;border: 2px solid transparent;background:#044000cc;color:#f8f8f8;font-family:bysbody;font-size:19px;font-family:bysbody;cursor:pointer;touch-action:manipulation}
-.tc-legend{position:fixed;z-index:15;left:50%;top:calc(var(--uibot,52px) + 6px);transform:translateX(-50%);max-width:min(560px,92vw);box-sizing:border-box;background:#000000ee;color:#f8f8f8;border: 2px solid transparent;padding:8px 12px;font-family:bysbody;font-size:19px;font-family:bysbody;text-align:center;touch-action:manipulation}
-.tc-legend b{color:#fdcf0c}
+.tc-b{box-sizing:border-box;min-width:56px;min-height:52px;padding:0 calc(8*var(--u));background:var(--pale);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:var(--lh);cursor:pointer;touch-action:none;white-space:nowrap}
+.tc.side .tc-b{width:calc(100% - 16px);max-width:calc(100% - 16px)}
+.tc-b b{font-weight:400}
+.tc-b small{display:none}
+.tc-b:active,.tc-b.down{background:#a8b0b0}
+.tc-show{position:fixed;z-index:14;right:max(6px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));min-width:56px;min-height:48px;padding:0 calc(10*var(--u));color:var(--tx);cursor:pointer;touch-action:manipulation}
+.tc-legend{position:fixed;z-index:15;left:50%;top:calc(var(--uibot,52px) + 6px);transform:translateX(-50%);width:max-content;max-width:min(var(--sw,100vw),calc(100vw - 12px));box-sizing:border-box;color:var(--tx);padding:calc(4*var(--u)) calc(8*var(--u));text-align:center;touch-action:manipulation}
+.tc-legend b{color:#fdcf0c;font-weight:400}
+.tc-legend div+div{margin-top:calc(3*var(--u))}
 /* touch devices: every button of the page 44 px or bigger */
 @media (pointer:coarse){
-  .ui .btn{min-width:44px;height:44px}
-  .vol{height:50px}.vol .btn{height:44px;min-width:44px}
-  .vol input[type=range]{height:44px}
-  .rotate button,.ptab,.panel .lbtn,.lobby .lbtn,.lbtn2{min-height:44px}
-  .lobby input{min-height:44px}
+  .ui .btn{min-width:var(--hit);min-height:var(--hit)}
+  .vol{min-height:50px}.vol .btn{min-height:var(--hit);min-width:var(--hit)}
+  .vol input[type=range]{height:var(--hit)}
+  .rotate button,.ptab,.panel .lbtn,.lobby .lbtn,.lbtn2{min-height:var(--hit)}
+  .lobby input{min-height:var(--hit)}
 }
 /* Controls sheet */
 .tcsheet{z-index:40}.tcsheet .pbox{width:min(640px,96vw)}
-.tcsheet .ptab.x{min-height:44px;min-width:44px}
-.sh-h{font-family:bysbody;font-size:19px;font-family:bysbody;align-self:center}
-.sh-s{margin:8px 0 2px;font-family:bysbody;font-size:19px;font-family:bysbody;color:#fdcf0c}
-.sh-g{display:grid;grid-template-columns:minmax(120px,32%) 1fr;gap:3px 10px;font-size:19px;font-family:bysbody}
-.sh-k{font-weight:700;color:#f8f8f8}.sh-v{opacity:.92}
-@media (max-width:560px){.sh-g{grid-template-columns:1fr}.sh-k{margin-top:4px}}
+.tcsheet .ptab.x{min-height:var(--hit);min-width:var(--hit)}
+.sh-h{align-self:center}
+.sh-s{margin:calc(6*var(--u)) 0 calc(2*var(--u));font-weight:400;color:#fdcf0c;font-size:var(--fb)}
+.sh-g{display:grid;grid-template-columns:minmax(calc(60*var(--u)),32%) 1fr;gap:calc(2*var(--u)) calc(8*var(--u))}
+.sh-k{color:var(--tx);font-weight:400}.sh-v{color:var(--tx)}
+@media (max-width:560px){.sh-g{grid-template-columns:1fr}.sh-k{margin-top:calc(3*var(--u));color:#fdcf0c}}
 
 /* HIDE ALL (js/bf-touch.js): the top bar and the touch buttons go, a small BAR tab stays */
 .ui-off .ui,.ui-off .tc,.ui-off .tc-show:not(.uishow){display:none !important}
-.tc-show.uishow{top:max(4px,env(safe-area-inset-top));bottom:auto;right:max(4px,env(safe-area-inset-right));min-width:44px;min-height:44px;height:44px;opacity:.55;z-index:14}
-.tc-show.uishow:active,.tc-show.uishow:focus{opacity:1}
+.tc-show.uishow{top:max(4px,env(safe-area-inset-top));bottom:auto;right:max(4px,env(safe-area-inset-right));min-width:var(--hit);min-height:var(--hit);height:var(--hit);z-index:14}
+.tc-show.uishow:active,.tc-show.uishow:focus{filter:brightness(1.2)}
 .tc-show.uishow[hidden]{display:none}
 
 /* desktop: the top bar fades out while the mouse is still (js/bf-touch.js wake) */
-.ui{transition:opacity .25s}
 .ui-idle .ui{opacity:0;pointer-events:none}
-/* phone in landscape (js/bf-touch.js update): the bar sits in the black area left of the picture, in two columns, and the SKIP / MENU buttons go to the bottom of that area; nothing covers the picture */
-.ui-side .ui{left:max(6px,env(safe-area-inset-left));right:auto;top:max(6px,env(safe-area-inset-top));width:calc(var(--sidew,200px) - 12px);max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:6px;flex-wrap:nowrap;opacity:1}
-.ui-side .ui>*{order:5}.ui-side #uiHide{order:1}.ui-side #back{order:2}.ui-side .ui .vol{order:3;grid-column:1/-1;min-width:0}.ui-side #savesBtn{order:4}.ui-side #toGate{order:6;grid-column:1/-1}.ui-side #reload{order:7}.ui-side #fs{order:8}
-.ui-side .ui .btn{min-width:0;padding:0 4px;font-size:16px;white-space:nowrap}
-.ui-side .ui .vol input[type=range]{width:auto;flex:1 1 0;min-width:0}
-.ui-side .vol output{min-width:0;font-size:14px}
-.ui-side .tc.side.l{justify-content:flex-end;padding-bottom:max(8px,env(safe-area-inset-bottom));box-sizing:border-box}
+
+/* PHONE (coarse pointer): the whole top bar is ONE button, "Tools"; pressing it opens the same buttons (Hide, Menu, volume, Saves, Start screen, Debug log, Reload, FULL) as a sheet
+   over the screen, pressing it again (it says "Close" then) or any sheet button closes it. The volume slider lives in the sheet, not on the picture. */
+.ui-phone .ui{left:max(6px,env(safe-area-inset-left));right:auto;top:max(6px,env(safe-area-inset-top));display:block;max-width:none;opacity:1}
+.ui-phone .ui>*{display:none}
+.ui-phone #uiMore{display:inline-flex}
+.ui-phone.ui-open .ui{position:fixed;inset:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));z-index:25;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:min-content;align-content:start;gap:var(--gap);overflow:auto;padding:calc(4*var(--u));max-width:none;touch-action:pan-y;box-sizing:border-box;background:#000000}
+.ui-phone.ui-open .ui>*{display:inline-flex}
+.ui-open .tc,.ui-open .tc-legend,.ui-open .si,.ui-open #bfdbgStat,.ui-open #toast,.ui-open .rotate{visibility:hidden}
+.ui-phone.ui-open .ui>.btn{min-width:0;width:100%}
+.ui-phone.ui-open #uiMore{order:0;grid-column:1/-1}
+.ui-phone.ui-open #uiHide{order:1}.ui-phone.ui-open #back{order:2}
+.ui-phone.ui-open .ui .vol{order:3;grid-column:1/-1;display:flex;width:100%;box-sizing:border-box}
+.ui-phone.ui-open #savesBtn{order:4}.ui-phone.ui-open #toGate{order:5}
+.ui-phone.ui-open [data-bfdbg]{order:6}.ui-phone.ui-open #reload{order:7}.ui-phone.ui-open #fs{order:8}
+.ui-phone.ui-open .ui .vol input[type=range]{flex:1 1 0;width:auto;min-width:0}
+@media (orientation:landscape){.ui-phone.ui-open .ui{grid-template-columns:repeat(3,minmax(0,1fr))}.ui-phone.ui-open #uiMore{grid-column:1/-1}}
+.ui-phone .tc.side.l{padding-top:0}
+/* the debug status chip lives in the black column under the Tools button (landscape) or under it (portrait): its own row, never over a button */
+.ui-side #bfdbgStat{left:max(6px,env(safe-area-inset-left));max-width:calc(var(--sidew,200px) - 12px);max-height:calc(100vh - var(--chiptop,60px) - 136px);overflow:hidden}
+.ui-phone #bfdbgStat{left:max(6px,env(safe-area-inset-left))}

@@ -215,11 +215,15 @@
     S.hubAt = Date.now(); status('Signed in as ' + S.expect.user + '.'); setTimeout(() => { if (barEl && S.phase === 'signed in') barEl.hidden = true; }, 6000);
     return 'ok';
   }
-  async function barrier(tag, ms) { // both players reached the same point before the next fixed-timing steps start (page-level message; the game never sees it)
-    const br = root.bf && root.bf.bridge; if (!br || !br.sendSync) return false; const t0 = Date.now(); let n = 0;
+  async function barrier(tag, ms) { // both players reached the same point before the next fixed-timing steps start (page-level messages; the game never sees them)
+    // The opponent is ready when ITS GAME is in the lobby room: its bridge says so (channel 2 'room', once a second, bso-bridge.js). Only a page from an older build (no room messages) falls back to the 'sync' message of its flow,
+    // and then only a FRESH one (a message from a page that has since gone away does not count). Returns false when the time ran out: the caller must NOT go on as if it had worked.
+    const br = root.bf && root.bf.bridge; if (!br || !br.sendSync) return false; const st = br.stats || {}, t0 = Date.now(); let n = 0;
     while (Date.now() - t0 < (ms || 60000) && !S.cancel) {
       br.sendSync(tag);
-      if (S.peerSync[tag]) { if (++n >= 3) return true; } // answer a few more times so the peer (who may have started waiting later) sees ours too
+      const fresh = !!S.peerSync[tag] && Date.now() - S.peerSync[tag] < 3500, roomOK = st.peerRoom === true && Date.now() - st.peerRoomAt < 3500;
+      S.barrier = { tag, roomOK, fresh, peerV2: !!st.peerV2, peerRoom: st.peerRoom, at: Date.now(), waitedMs: Date.now() - t0 };
+      if (roomOK || (!st.peerV2 && fresh)) { if (++n >= 3) return true; } else n = 0; // answer a few more times so the peer (who may have started waiting later) sees ours too
       await sleep(400);
     }
     return false;

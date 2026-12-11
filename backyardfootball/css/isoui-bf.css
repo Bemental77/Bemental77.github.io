@@ -1,75 +1,88 @@
-/* isoui-bf.css -- the Football page's buttons / panels / inputs / bars as Backyard Football ISO art (same 9-slice sheets as the shell's isoui.css; art/nine/*.png come
-   from tools/asset-pipeline/ui-nine-build.mjs: the JrSN grey panel + LCD, the JrSN LCD slot, the options-room "Back" button, the JrSN YES / NO pills).
-   Loaded after bf.css / bf-touch.css / gate.css: the border-image rules win over their (now transparent) plain borders. Hover = the Back art's second frame, pressed = third. */
+/* isoui-bf.css -- the Football page's buttons / panels / inputs / bars as Backyard Football ISO art (9-slice sheets in art/nine/*.png, built from the ISO by
+   tools/asset-pipeline/ui-nine-build.mjs: the JrSN grey panel + LCD, the JrSN LCD slot, the options-room "Back" button, the JrSN YES / NO pills).
+   btnBadD.png is btnBad.png with its two reds darkened (ff0f0f -> a00000, 9b0000 -> 6a0000, ff5757 -> c82828): white text on the ISO red measured 3.6:1, on this 7.9:1.
+   Every width is a multiple of --u (bf.css), so one art pixel is a whole number of device pixels (no uneven, wobbling edges).
+   Loaded after bf.css / bf-touch.css / gate.css: the border-image rules win over their (transparent) plain borders. Hover = the Back art's second frame, pressed = third. */
 :root {
   --n-panel: url(../art/nine/panel.png); --n-inset: url(../art/nine/inset.png); --n-insetS: url(../art/nine/insetS.png);
   --n-btn: url(../art/nine/btn.png); --n-btnB: url(../art/nine/btnB.png); --n-btnC: url(../art/nine/btnC.png);
-  --n-go: url(../art/nine/btnGo.png); --n-bad: url(../art/nine/btnBad.png); --n-ball: url(../art/footballSmall.png);
+  --n-go: url(../art/nine/btnGo.png); --n-bad: url(../art/nine/btnBadD.png); --n-ball: url(../art/footballSmall.png);
 }
-/* panels */
-.gpanel, .gposter, .pbox, .tcsheet .pbox {
+/* panels: the grey JrSN frame (start screen) and the LCD box (everything else) */
+.gpanel, .gposter {
   border-style: solid !important; border-color: transparent !important; background: none !important; image-rendering: pixelated;
-  border-image: var(--n-panel) 16 fill / 16px stretch !important;
+  border-width: calc(16 * var(--u)) !important; border-image: var(--n-panel) 16 fill / calc(16 * var(--u)) stretch !important;
 }
-.gpanel { border-width: 16px !important; padding: 8px 4px 10px; }
-.gposter { border-width: 16px !important; padding: 0; }
-.pbox { border-width: 16px !important; padding: 8px 6px; }
-/* LCD slots: title plate, lobby box, readouts, inputs, toasts, status bar, legend, bars */
-.gtitle, .gate .lobby, .gate #msg, .gate #err, .gate #bar, .gate .lobby .dlg, .lobby, .lobby input, .vol, #bar, #msg, #err, .rotate, .sndhint, .si, .tc-show, .tc-legend, .lobby .dlg, .srow, .rcell, .peerleft {
+.gpanel { padding: calc(4 * var(--u)) calc(2 * var(--u)) calc(6 * var(--u)); }
+.gposter { padding: 0; }
+.pbox, .tcsheet .pbox {
   border-style: solid !important; border-color: transparent !important; background: none !important; image-rendering: pixelated;
-  border-image: var(--n-insetS) 6 fill / 6px stretch !important;
+  border-width: calc(12 * var(--u)) !important; border-image: var(--n-inset) 12 fill / calc(12 * var(--u)) stretch !important; padding: calc(2 * var(--u));
 }
-.gtitle { border-width: 6px !important; }
-.gate .lobby, .lobby, .gate #msg, #msg, .gate #err, #err, .lobby .dlg, .si, .tc-legend, .rotate, .sndhint, .tc-show, .peerleft { border-image: var(--n-inset) 12 fill / 12px stretch !important; border-width: 5px !important; }
-.gate .lobby, .lobby { padding: 14px 18px; } .gate #msg { padding: 7px 18px; } #err, .gate #err { padding: 8px 18px; color: var(--ink, #f8f8f8); color: #d0cccc; }
-.rotate, .sndhint { padding: 8px 20px; color: #f8f8f8; }
-.si { padding: 8px 18px; } .tc-legend { padding: 8px 18px; } .tc-show { padding: 0 18px; color: #f8f8f8; }
-.gate #bar, #bar { height: 22px; border-width: 3px !important; padding: 0 2px; } .gate #fill, #fill { margin: 0; }
-.vol { border-width: 3px !important; padding: 0 12px 0 6px; }
-.lobby input, .gate .lobby input { border-image: var(--n-inset) 12 fill / 12px stretch !important; border-width: 5px !important; padding: 6px 18px; color: #f8f8f8; background: none !important; user-select: text; -webkit-user-select: text; }
-.lobby .row, .srow, .rcell { border-width: 4px !important; }
-.srow { padding: 4px 12px; } .rcell { padding: 6px 10px; }
+/* LCD slots: title plate, readouts, inputs, toasts, status bar, legend, bars */
+.gtitle, .gate #bar, #bar, .srow, .rcell, .lobby .row, .gate .lobby .row {
+  border-style: solid !important; border-color: transparent !important; background: none !important; image-rendering: pixelated;
+  border-width: calc(6 * var(--u)) !important; border-image: var(--n-insetS) 6 fill / calc(6 * var(--u)) stretch !important;
+}
+.gate #bar, #bar { border-width: calc(3 * var(--u)) !important; border-image-width: calc(3 * var(--u)) !important; }
+.ui-phone.ui-open .ui, .gate .lobby, .lobby, .gate #msg, #msg, .gate #err, #err, .si, .tc-legend, .rotate, .sndhint, .peerleft, #bfdbgStat, .vol, .tc-show {
+  border-style: solid !important; border-color: transparent !important; image-rendering: pixelated;
+  border-width: calc(6 * var(--u)) !important; border-image: var(--n-insetS) 6 fill / calc(6 * var(--u)) stretch !important;
+}
+/* small LCD boxes use the 13 px insetS sheet at 1:1 (6 u per side) so the box stays thin on a phone */
+/* an invitation / challenge dialog in the lobby: pale button art with black text (dark brown on the dark green LCD was unreadable) */
+.lobby .dlg, .gate .lobby .dlg { border-style: solid !important; border-color: transparent !important; background: none !important; image-rendering: pixelated; color: var(--ink) !important;
+  border-width: calc(3 * var(--u)) !important; border-image: var(--n-btn) 11 12 11 12 fill / calc(11 * var(--u)) calc(12 * var(--u)) calc(11 * var(--u)) calc(12 * var(--u)) stretch !important; padding: calc(6 * var(--u)) calc(10 * var(--u)); }
+.lobby input, .gate .lobby input {
+  border-style: solid !important; border-color: transparent !important; image-rendering: pixelated; background: none !important; user-select: text; -webkit-user-select: text;
+  border-width: calc(6 * var(--u)) !important; border-image: var(--n-insetS) 6 fill / calc(6 * var(--u)) stretch !important; color: var(--tx);
+}
 .groster img { border-style: solid !important; border-color: transparent !important; border-width: 3px !important; background: none; image-rendering: pixelated; border-image: var(--n-insetS) 6 / 4px stretch !important; }
-/* buttons: "Back" art; YES / NO pills for go / red */
+#bfdbgStat.bad { border-image: none !important; border-color: #000000 !important; background: #8a1010 !important; }
+/* readable colours on the boxes (dark LCD green: light text) */
+#err, .gate #err { color: var(--tx); }
+.rotate, .sndhint, .si, .tc-legend, .peerleft, #bfdbgStat { color: var(--tx); }
+/* buttons: the "Back" art (pale, black text) for every normal button; the YES pill (green, black text) for the main action; the dark NO pill (white text) for danger */
 .btn, .play, .gate .play, .lbtn2, .gate .lbtn2, .lobby .lbtn, .gate .lobby .lbtn, .panel .lbtn, .ptab, .rotate button, .si-b, .tc-b {
-  border-style: solid !important; border-color: transparent !important; background: none !important; image-rendering: pixelated; color: var(--ink, #000000);
-  border-image: var(--n-btn) 11 12 11 12 fill / 11px 12px 11px 12px stretch !important;
+  border-style: solid !important; border-color: transparent !important; background: none !important; image-rendering: pixelated; color: var(--ink);
+  border-width: calc(3 * var(--u)) !important; border-image: var(--n-btn) 11 12 11 12 fill / calc(11 * var(--u)) calc(12 * var(--u)) calc(11 * var(--u)) calc(12 * var(--u)) stretch !important;
 }
-.btn, .lbtn2, .gate .lbtn2, .lobby .lbtn, .panel .lbtn, .ptab, .rotate button, .si-b { border-width: 3px !important; color: #000000; }
-.btn { padding: 0 14px; } .lbtn2, .gate .lbtn2 { padding: 7px 22px; } .lobby .lbtn, .panel .lbtn { padding: 7px 18px; } .ptab { padding: 7px 18px; } .si-b { padding: 0 18px; }
-.play, .gate .play { border-width: 4px !important; padding: 10px 14px 9px; }
-.tc-b { border-width: 3px !important; color: #000000; }
-.btn:hover, .play:hover, .lbtn2:hover, .lobby .lbtn:hover, .panel .lbtn:hover, .ptab:hover, .si-b:hover, .tc-b:hover { border-image: var(--n-btnB) 11 12 11 12 fill / 11px 12px 11px 12px stretch !important; }
-.btn:active, .play:active, .lbtn2:active, .lobby .lbtn:active, .panel .lbtn:active, .ptab:active, .si-b:active, .tc-b:active, .tc-b.down { border-image: var(--n-btnC) 11 12 11 12 fill / 11px 12px 11px 12px stretch !important; }
-.btn:focus-visible, .play:focus-visible, .lbtn2:focus-visible, .lobby .lbtn:focus-visible, .ptab:focus-visible, .tc-b:focus-visible { filter: brightness(1.2); }
-.gate .play.go, .play.go, .ptab.on, .lobby .lbtn.on, .gate .lobby .lbtn.on, .tc-b.toggle.on, #tcMenu {
-  border-image: var(--n-go) 17 9 17 9 fill / 17px 9px 17px 9px stretch !important; color: #000000;
+.btn { padding: 0 calc(10 * var(--u)); } .lbtn2, .gate .lbtn2 { padding: calc(4 * var(--u)) calc(14 * var(--u)); } .lobby .lbtn, .panel .lbtn { padding: calc(4 * var(--u)) calc(12 * var(--u)); }
+.ptab { padding: calc(4 * var(--u)) calc(12 * var(--u)); } .si-b { padding: 0 calc(12 * var(--u)); } .rotate button { padding: 0 calc(12 * var(--u)); }
+.play, .gate .play { border-width: calc(4 * var(--u)) !important; padding: calc(6 * var(--u)) calc(14 * var(--u)) calc(5 * var(--u)); }
+.btn:hover, .play:hover, .lbtn2:hover, .lobby .lbtn:hover, .panel .lbtn:hover, .ptab:hover, .si-b:hover, .tc-b:hover { border-image-source: var(--n-btnB) !important; }
+.btn:active, .play:active, .lbtn2:active, .lobby .lbtn:active, .panel .lbtn:active, .ptab:active, .si-b:active, .tc-b:active, .tc-b.down { border-image-source: var(--n-btnC) !important; }
+.btn:focus-visible, .play:focus-visible, .lbtn2:focus-visible, .lobby .lbtn:focus-visible, .ptab:focus-visible, .tc-b:focus-visible, .si-b:focus-visible { filter: brightness(1.2); outline: calc(2 * var(--u)) solid #fdcf0c; outline-offset: calc(1 * var(--u)); }
+.gate .play.go, .play.go, .ptab.on, .lobby .lbtn.on, .gate .lobby .lbtn.on, .tc-b.toggle.on, #tcMenu, #tcRight.on {
+  border-image: var(--n-go) 17 9 17 9 fill / calc(17 * var(--u)) calc(9 * var(--u)) calc(17 * var(--u)) calc(9 * var(--u)) stretch !important; color: var(--ink);
 }
-.lobby .lbtn.red, .gate .lobby .lbtn.red, .panel .lbtn.red, .ptab.x, #tcSkip, .ptab.x:hover { border-image: var(--n-bad) 17 9 17 9 fill / 17px 9px 17px 9px stretch !important; color: #f8f8f8; }
+.lobby .lbtn.red, .gate .lobby .lbtn.red, .panel .lbtn.red, .ptab.x, #tcSkip, .ptab.x:hover, #plStart, #uiHide:hover {
+  border-image: var(--n-bad) 17 9 17 9 fill / calc(17 * var(--u)) calc(9 * var(--u)) calc(17 * var(--u)) calc(9 * var(--u)) stretch !important; color: var(--tx);
+}
+#uiHide:hover { color: var(--ink); border-image: var(--n-btnB) 11 12 11 12 fill / calc(11 * var(--u)) calc(12 * var(--u)) calc(11 * var(--u)) calc(12 * var(--u)) stretch !important; }
 .btn:disabled, .lbtn[disabled], .lobby .lbtn[disabled] { filter: saturate(.3); }
-.vol .btn { border-image: none !important; border: 0 !important; padding: 0; min-width: 36px; }
-.vol .btn span { color: #f8f8f8; }
-.play .pt { color: #000000; } .play.go .pt { color: #000000; } .gate .play.online .pt, .gate .play.online small { color: #000000; }
-.play.go { color: #000000; }
-.tc-b b, .tc-b small { color: #000000; } #tcSkip b, #tcSkip small { color: #f8f8f8; }
+.vol .btn { border-image: none !important; border: 0 !important; padding: 0 calc(4 * var(--u)); min-width: 36px; background: none !important; }
+.vol .btn span { color: var(--tx); }
+.play .pt, .play.go .pt, .gate .play .pt, .gate .play.online .pt, .gate .play.online small { color: var(--ink); }
+.gate .play.online { color: var(--ink); }
+.play.go { color: var(--ink); }
+.gate .play.go .pt { color: var(--ink); }
+.tc-b b, .tc-b small { color: var(--ink); } #tcSkip b, #tcSkip small { color: var(--tx); }
 /* sliders: LCD track + the ISO football */
 input[type=range] { -webkit-appearance: none; appearance: none; background: transparent; accent-color: auto; }
-input[type=range]::-webkit-slider-runnable-track { height: 16px; border-style: solid; border-color: transparent; border-width: 3px; border-image: var(--n-insetS) 6 fill / 6px stretch; image-rendering: pixelated; }
-input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 24px; height: 24px; margin-top: -8px; border: 0; background: var(--n-ball) center / contain no-repeat; image-rendering: pixelated; cursor: pointer; }
-input[type=range]::-moz-range-track { height: 10px; border: 3px solid transparent; border-image: var(--n-insetS) 6 fill / 6px stretch; image-rendering: pixelated; }
-input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border: 0; background: var(--n-ball) center / contain no-repeat; image-rendering: pixelated; }
+input[type=range]::-webkit-slider-runnable-track { height: calc(6 * var(--u)); border-style: solid; border-color: transparent; border-width: calc(3 * var(--u)); border-image: var(--n-insetS) 6 fill / calc(3 * var(--u)) stretch; image-rendering: pixelated; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: calc(24 * var(--u)); height: calc(24 * var(--u)); margin-top: calc(-9 * var(--u)); border: 0; background: var(--n-ball) center / contain no-repeat; image-rendering: pixelated; cursor: pointer; }
+input[type=range]::-moz-range-track { height: calc(6 * var(--u)); border: calc(3 * var(--u)) solid transparent; border-image: var(--n-insetS) 6 fill / calc(3 * var(--u)) stretch; image-rendering: pixelated; }
+input[type=range]::-moz-range-thumb { width: calc(24 * var(--u)); height: calc(24 * var(--u)); border: 0; background: var(--n-ball) center / contain no-repeat; image-rendering: pixelated; }
 input[type=range]:focus { outline: none; filter: brightness(1.4); }
 /* scroll bars */
 ::-webkit-scrollbar { width: 20px; height: 20px; background: transparent; }
 ::-webkit-scrollbar-track { border: 6px solid transparent; border-image: var(--n-insetS) 6 fill / 6px stretch; image-rendering: pixelated; }
 ::-webkit-scrollbar-thumb { min-height: 40px; border: 6px solid transparent; border-image: var(--n-btn) 11 12 11 12 fill / 6px stretch; image-rendering: pixelated; }
 ::-webkit-scrollbar-corner { background: transparent; }
-/* the panel is the JrSN green LCD now: its loose text is light, not the black it had on the flat grey */
-.gate .sub, .gate .help, .gate .help summary { color: #f8f8f8; }
-
-/* legibility guard: the dark text on the light ISO button art must stay readable even when a dark-mode extension / forced colours recolours text but not the pictures.
-   color-scheme is pinned to light, forced-color-adjust is off, and the dark-on-light button text carries its own fixed dark outline (the light-on-dark ones carry none). */
+/* the panel is the JrSN green LCD: its loose text is light */
+.gate .sub, .gate .help, .gate .help summary { color: var(--tx); }
+/* legibility guard: dark text on the pale button art must stay dark even when a dark-mode extension / forced colours recolours text but not the pictures */
 :root { color-scheme: only light; }
-.btn, .play, .lbtn2, .lobby .lbtn, .panel .lbtn, .ptab, .rotate button, .si-b, .tc-b { forced-color-adjust: none; -webkit-text-stroke: .5px #000; }
-.vol .btn, .vol .btn span, .lobby .lbtn.red, .gate .lobby .lbtn.red, .panel .lbtn.red, .ptab.x, #tcSkip, #tcSkip b, #tcSkip small { -webkit-text-stroke: 0; }
+.btn, .play, .lbtn2, .lobby .lbtn, .panel .lbtn, .ptab, .rotate button, .si-b, .tc-b, .rotate, .si, .peerleft, #bfdbgStat { forced-color-adjust: none; }
 .gate .play .pt small { opacity: 1; }

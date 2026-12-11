@@ -1,19 +1,24 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <script src="js/bf-debug.js"></script>
+<script>/* --u = css px per ISO pixel, chosen so ONE ISO PIXEL IS A WHOLE NUMBER k OF DEVICE PIXELS (u = k / devicePixelRatio): the game's bitmap fonts and 9-slice art then never land between device pixels. Phone (coarse pointer): k = ceil(1.4 * dpr) so capitals (10 ISO px tall) are at least 14 css px; desktop: k = round(dpr), the nearest whole number. Also marks a phone with html.ui-phone. */
+(function(){var r=document.documentElement;function m(q){try{return matchMedia(q).matches}catch(e){return false}}
+function u(){var d=window.devicePixelRatio||1,ph=m('(pointer:coarse)'),k=Math.max(1,ph?Math.ceil(d*1.4-0.02):Math.round(d));r.style.setProperty('--u',(k/d)+'px');r.style.setProperty('--k',String(k));r.classList.toggle('ui-phone',ph)}
+u();addEventListener('resize',u)})();</script>
 <meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Backyard Football</title>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="stylesheet" href="css/bf.css">
-<link rel="stylesheet" href="css/bf-touch.css">
-<link rel="stylesheet" href="css/gate.css">
-<link rel="stylesheet" href="css/isoui-bf.css">
+<link rel="stylesheet" href="css/bf.css?v=lsb2">
+<link rel="stylesheet" href="css/bf-touch.css?v=lsb2">
+<link rel="stylesheet" href="css/gate.css?v=lsb2">
+<link rel="stylesheet" href="css/isoui-bf.css?v=lsb2">
 </head><body>
 <canvas id="canvas" tabindex="0" oncontextmenu="return false"></canvas>
 
 <button id="uiShow" class="btn tc-show uishow" type="button" title="Show the buttons and the volume" aria-label="Show the buttons and the volume" hidden>BAR</button>
 <div id="ui" class="ui">
+  <button id="uiMore" class="btn" type="button" aria-expanded="false" aria-controls="ui" title="Show the buttons: menu, volume, saves, start screen, debug log, reload, full screen">Tools</button>
   <button id="uiHide" class="btn" type="button" title="Hide all the buttons and the volume (a small BAR tab brings them back)" aria-label="Hide the buttons">Hide</button>
   <a id="back" class="btn" href="../backyardsmash/" title="Back to the Backyard Kids Smash main menu">&lt; Menu</a>
   <div class="vol" id="vol" role="group" aria-label="Sound">
@@ -31,7 +36,7 @@
   </button>
 </div>
 
-<div id="rotate" class="rotate" hidden>Rotate your phone to landscape for a bigger picture. <button id="rotx">OK</button></div>
+<div id="rotate" class="rotate" hidden><span>Turn sideways for a bigger picture.</span> <button id="rotx" type="button">OK</button></div>
 
 <div id="panel" class="panel" role="dialog" aria-modal="true" aria-label="Saves and records" hidden>
   <div class="pbox">

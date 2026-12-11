@@ -378,19 +378,19 @@
     let d = $('peerleft'); if (d) d.remove();
     d = document.createElement('div'); d.id = 'peerleft'; d.className = 'peerleft'; d.setAttribute('role', 'alertdialog'); d.setAttribute('aria-label', 'Your opponent left');
     const h = document.createElement('b'); h.textContent = ev.peer.name + ' left the match.'; const p = document.createElement('div'); p.className = 'pl-t';
-    p.textContent = fin ? 'The match is over. Your game is still open: look at the results, then play again.' : 'Their page closed, so this game cannot go on. Going back to ' + (inv ? 'your friend link' : 'the lobby') + ' in 8 s: if they come back, a new match starts by itself.';
+    p.textContent = fin ? 'The match is over. Your game is still open: look at the results, then play again.' : 'Their page closed, so this game cannot go on. Going back to ' + (inv ? 'your friend link' : 'the lobby') + ' in ' + (bf.peerRestart ? 2 : 8) + ' s: if they come back, a new match starts by itself.';
     const row = document.createElement('div'); row.className = 'pl-r';
     const b1 = document.createElement('button'); b1.type = 'button'; b1.className = 'btn'; b1.id = 'plAgain'; b1.textContent = inv ? 'BACK TO THE LINK' : 'BACK TO THE LOBBY'; b1.onclick = again;
     const b2 = document.createElement('button'); b2.type = 'button'; b2.className = 'btn'; b2.id = 'plStart'; b2.textContent = 'START SCREEN'; b2.onclick = start;
     row.append(b1, b2); d.append(h, p, row); document.body.appendChild(d);
-    if (!fin) { bf.peerLeft.auto = true; let n = 8; const t = setInterval(() => { n--; if (n <= 0 || bf.peerLeft.gone) { clearInterval(t); again(); } else p.textContent = p.textContent.replace(/in \d+ s/, 'in ' + n + ' s'); }, 1000); }
+    if (!fin) { bf.peerLeft.auto = true; let n = bf.peerRestart ? 2 : 8; const t = setInterval(() => { n--; if (n <= 0 || bf.peerLeft.gone) { clearInterval(t); again(); } else p.textContent = p.textContent.replace(/in \d+ s/, 'in ' + n + ' s'); }, 1000); }
   }
   function tryStartOnline() {
     if (!ready || !startEv || bridge) return;
     const ev = startEv, mine = onlineMod.online.me.name;
     bf.bridgeAt = Date.now(); bridge = BSOBridge.attach(Module, ev.session, { slot: ev.slot, name: mine, peerName: ev.peer.name,
       meta: { name: mine, rec: BFRecords.line() }, onLogin: j => window.BFSignIn && BFSignIn.onLogin(j), onSync: m => window.BFSignIn && BFSignIn.onSync(m), onPeerMeta: m => { bf.peerMeta = m; if (m && typeof m.rec === 'string' && /^\d{1,5}-\d{1,5}$/.test(m.rec)) toast(ev.peer.name + ' online record: ' + m.rec); },
-      onGameResults: (j, ids) => onResults(ev, j, ids), onGameStarted: j => { bf.matchStarted = Date.now(); }, onGameFinished: j => { bf.matchFinished = Date.now(); }, onPeerLeft: () => peerLeft(ev),
+      onGameResults: (j, ids) => onResults(ev, j, ids), onGameStarted: j => { bf.matchStarted = Date.now(); }, onGameFinished: j => { bf.matchFinished = Date.now(); }, onPeerLeft: () => peerLeft(ev), onPeerRestart: j => { bf.peerRestart = { at: Date.now(), why: String(j && j.why || '') }; try { toast(ev.peer.name + "'s game restarted. Reconnecting..."); } catch (e) {} },
       log: t => { (bf.blog = bf.blog || []).push(((Date.now() - bf.bridgeAt) / 1000).toFixed(1) + 's ' + t); if (bf.blog.length > 300) bf.blog.shift(); } });
     bf.bridge = bridge;
     // the engine is initialised but main() has not run: write the profile's coach into the game's coach list first (bf-signin.js seed), then start
@@ -565,10 +565,38 @@
   $('reload').onclick = doReload;
   // The game's own script error (e.g. "Local script 2093 is not in room 30") drops ScummVM into its debugger console, which covers the top of the screen. Type "exit" + Enter into it so play continues.
   bf.debuggerCloses = 0; let dbgBusy = false;
+  // AUTO-RECOVER: the game's engine died (or the start-up flow stalled for good). Never leave a dead black screen with 'The game stopped.': the FIRST time, tell the opponent's page, then reload into the SAME friend link (the flow starts again,
+  // signed in, no clicks); if the game stops again before the match is running (the counter lives in sessionStorage, reset by bf-flow.js when the ball is in play), show ONE message with a big RETRY button instead of looping.
+  //   bf.recover = { why, kind, n, state: 'reloading'|'failed', msg } (read by bf-debug.js, shown in its status line and saved in the debug log)
+  const RK = 'bf.recover.v1';
+  const recState = () => { try { const r = JSON.parse(sessionStorage.getItem(RK) || 'null'); return r && Date.now() - r.at < 600000 ? r : { n: 0 }; } catch (e) { return { n: 0 }; } };
+  bf.recoverReset = () => { try { sessionStorage.removeItem(RK); } catch (e) {} };
+  bf.autoRecover = function (why, kind) {
+    if (bf.recover && (bf.recover.busy || bf.recover.state === 'failed')) return true;
+    const r = recState(), n = r.n | 0, inv = bf.lastInvite || null, nm = (() => { try { return onlineMod.online.me.name; } catch (e) { return ''; } })();
+    bf.recover = { why: String(why).slice(0, 200), kind: kind || 'engine', n, at: Date.now(), state: n < 1 ? 'reloading' : 'failed', busy: n < 1, msg: '' };
+    (bf.blog = bf.blog || []).push('RECOVER ' + bf.recover.state + ' (' + bf.recover.kind + ', earlier ' + n + '): ' + bf.recover.why);
+    const retry = () => { bf.recoverReset(); const go = () => { try { location.replace(location.pathname + (inv ? '?join=' + inv.code : '')); } catch (e) { location.reload(); } }; try { bf.sess.set(Object.assign({ mode: 'online', name: nm, entered: true }, inv ? { join: inv.code, host: inv.host ? 1 : 0 } : {})); } catch (e) {} try { Promise.resolve(window.BFSave && BFSave.flush && BFSave.flush()).then(go, go); } catch (e) { go(); } setTimeout(go, 1500); };
+    const hideOld = () => { try { $('err').hidden = true; const d = $('starting'); if (d) d.hidden = true; const o = document.getElementById('peerleft'); if (o) o.remove(); } catch (e) {} };
+    if (n < 1) {
+      try { sessionStorage.setItem(RK, JSON.stringify({ n: n + 1, at: Date.now(), why: bf.recover.why })); } catch (e) {}
+      bf.recover.msg = 'The game stopped. Reconnecting to your friend by itself...'; hideOld(); msg.textContent = bf.recover.msg; gate.style.display = '';
+      try { bf.bridge && bf.bridge.sendPage && bf.bridge.sendPage({ cmd: 'restart', why: bf.recover.why }); } catch (e) {}
+      setTimeout(retry, 900); return true;
+    }
+    bf.recover.msg = 'The game stopped again. Press RETRY to start over.'; hideOld(); msg.textContent = 'The game stopped.'; gate.style.display = '';
+    const d = document.createElement('div'); d.id = 'bfrecover'; d.className = 'peerleft'; d.setAttribute('role', 'alertdialog'); d.setAttribute('aria-label', 'The game stopped');
+    const h = document.createElement('b'); h.textContent = 'The game stopped again.'; const p = document.createElement('div'); p.className = 'pl-t'; p.textContent = 'It could not reconnect by itself. Press RETRY to start the friend link over. If it keeps happening, press DEBUG LOG and send the file.';
+    const row = document.createElement('div'); row.className = 'pl-r'; const b1 = document.createElement('button'); b1.type = 'button'; b1.className = 'btn'; b1.id = 'recRetry'; b1.textContent = 'RETRY'; b1.style.fontSize = 'calc(1.6 * var(--u, 16px))'; b1.style.minHeight = '56px'; b1.style.minWidth = '180px'; b1.onclick = retry;
+    const b2 = document.createElement('button'); b2.type = 'button'; b2.className = 'btn'; b2.id = 'recDebug'; b2.textContent = 'DEBUG LOG'; b2.onclick = () => { try { window.BFDebug && BFDebug.download(); } catch (e) {} };
+    row.append(b1, b2); d.append(h, p, row); document.body.appendChild(d); return true;
+  };
   // a fatal game error (ScummVM "ERROR: ..." then "program exited (with status: 1)") leaves a dead black canvas: say so on screen and keep the reason for the debug log
   bf.onEngineText = t => { try { t = String(t); if (/^ERROR:/.test(t)) bf.lastEngineError = t.slice(0, 300); if (/program exited \(with status: [1-9]/.test(t) && !bf.engineDied) {
     bf.engineDied = { at: Date.now(), error: bf.lastEngineError || '', line: t.slice(0, 200) }; (bf.blog = bf.blog || []).push('ENGINE DIED: ' + (bf.lastEngineError || t));
-    const d = $('starting'); if (d) d.hidden = true; gate.style.display = ''; $('lobby').hidden = true; $('err').hidden = false; $('err').textContent = 'The game stopped by itself' + (bf.lastEngineError ? ' (' + bf.lastEngineError.replace(/^ERROR:\s*/, '') + ')' : '') + '. Press Reload to start again. If this keeps happening, press Debug log and send the file.'; msg.textContent = 'The game stopped.'; try { toast('The game stopped by itself. Press Reload.'); } catch (e) {} } } catch (e) {} bf.engineText(t); };
+    const d = $('starting'); if (d) d.hidden = true; gate.style.display = ''; $('lobby').hidden = true;
+    if (bf.online && bf.bridge && bf.autoRecover('the game stopped by itself' + (bf.lastEngineError ? ' (' + bf.lastEngineError.replace(/^ERROR:\s*/, '') + ')' : ''), 'engine')) { /* the page reloads into the same friend link by itself (or shows ONE Retry message): see autoRecover */ }
+    else { $('err').hidden = false; $('err').textContent = 'The game stopped by itself' + (bf.lastEngineError ? ' (' + bf.lastEngineError.replace(/^ERROR:\s*/, '') + ')' : '') + '. Press Reload to start again. If this keeps happening, press Debug log and send the file.'; msg.textContent = 'The game stopped.'; try { toast('The game stopped by itself. Press Reload.'); } catch (e) {} } } } catch (e) {} bf.engineText(t); };
   bf.engineText = async t => {
     if (dbgBusy || !/Debugger started|type 'exit' to return/i.test(String(t))) return;
     dbgBusy = true; bf.debuggerCloses++;

@@ -69,7 +69,10 @@
     // findHike(): the HIKE! sign (a 32 x 12 pixel box in the game picture: a black frame line on top and bottom, 11 rows apart, white with black letters between). The stadium floor is full of white lines, so a
     // 'white box' search finds the sideline; this looks for the two long black frame lines instead. -> { x, y } (centre, game coordinates) or null.
     findHike() {
-      const X = 430, Y = 40, w = 210, h = 290, c = api.crop(X, Y, w, h); if (!c) return null; const d = c.rgb;
+      // the sign sits on the side of the offense: right (x 430..640) or LEFT (x 0..210) of the picture, so both are searched (right first)
+      for (const X of [430, 0]) { const r = findHikeAt(X); if (r) return r; } return null;
+      function findHikeAt(X) {
+      const Y = 40, w = 210, h = 290, c = api.crop(X, Y, w, h); if (!c) return null; const d = c.rgb;
       const dark = (i, j) => { const p = (j * w + i) * 3; return Math.max(d[p], d[p + 1], d[p + 2]) < 72; };
       const white = (i, j) => { const p = (j * w + i) * 3, r = d[p], g = d[p + 1], b = d[p + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b); return mn >= 225 && mx - mn <= 20; };
       const runs = j => { const o = []; let s = -1; for (let i = 0; i <= w; i++) { const dk = i < w && dark(i, j); if (dk && s < 0) s = i; else if (!dk && s >= 0) { if (i - s >= 26 && i - s <= 42) o.push([s, i - s]); s = -1; } } return o; };
@@ -80,6 +83,7 @@
         if (tot && n / tot >= 0.4) return { x: X + x0 + L / 2, y: Y + j + dy / 2, white: n, tot };
       }
       return null;
+      }
     },
     findBox(x, y, w, h, bw, bh, minWhite, minDark) {
       const cv = document.getElementById('canvas'); if (!cv || !cv.width) return null; const k = cv.width / GW; let d;
