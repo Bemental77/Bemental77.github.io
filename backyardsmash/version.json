@@ -1,5 +1,5 @@
 {
- "build": "9529c2a14d",
+ "build": "974713dc7b",
  "files": {
   "app.js": "0c33782aa4",
   "audiobar.css": "aa88733e23",
@@ -17,13 +17,13 @@
   "engine/input.js": "ed6a4e831e",
   "engine/inputbind.js": "ae24d4f3fe",
   "engine/isofx.js": "e715f5b6b4",
-  "engine/moves.js": "2db8a2812f",
+  "engine/moves.js": "aa1a927d3a",
   "engine/physics.js": "1ee3213ebb",
   "engine/render.js": "3be0e4e9d2",
   "engine/specials.js": "3772932b70",
   "engine/sprites.js": "7c6f26d223",
   "engine/stagedata.js": "50e2cd6b45",
-  "engine/stagedraw.js": "e8d25b3e69",
+  "engine/stagedraw.js": "2b2fb31e3f",
   "engine/touch.js": "7114b215f4",
   "football.css": "223417699b",
   "isoui.css": "88117afe2a",

@@ -515,6 +515,10 @@ function buildMove(slot, e, ctx) {
 // 4. Attributes
 // ======================================================================================
 // a = normalized moveset attributes (or null), stats = kids.json stats (1.0-neutral multipliers).
+// ROUND 3 feel multipliers (see buildAttrs). AIRDODGE_FEEL: airdodge 3.1 -> 3.3, because the faster hop puts the dodge higher, so it needs more speed to keep the wavedash slide >= 20 u.
+// HOP_APEX 27.84 -> 27.53: the discrete full-hop apex (jump velocity applied, move, then gravity) grows by ~v0/2 with the faster launch, so the continuous apex is trimmed to keep the MEASURED neutral full hop at 29.2 u (was 29.22, 29.53 untrimmed).
+const HOP_APEX = 27.53;
+const GRAV_FEEL = 1.5, TERM_FEEL = 1.07, AIRDODGE_FEEL = 3.3;
 export function buildAttrs(a, stats) {
   const st = Object.assign({ weight: 1, run: 1, air: 1, jump: 1, fall: 1, power: 1, speed: 1 }, stats || {});
   for (const k of Object.keys(st)) if (!isNum(st[k])) st[k] = 1;
@@ -530,13 +534,16 @@ export function buildAttrs(a, stats) {
   const termN = blend(has('term') ? A.term / 1.7 : null, dpow(fall, 0.6) * (1 + 0.25 * (sw - 1)));
   const hopN = blend(has('hop') ? A.hop / 33 : null, clamp(st.jump, 0.8, 1.25));
 
-  const gravity = clamp(0.095 * gravN, 0.07, 0.15);
-  const terminal = clamp(1.7 * termN, 1.3, 2.5);
+  // ROUND 3 (SMASH-FEEL): battle.js tuneAttrs() multiplies these AFTER this function (gravity x1.4, terminal x1.65, fast fall x1.62, launch speeds by sqrt(g1/g0)).
+  // GRAV_FEEL / TERM_FEEL stack on top of that so the neutral kid ends at gravity 0.133 -> ~0.200 (reaches terminal in ~15 ticks instead of ~21: Fox-like snap,
+  // not Falcon-like), terminal 2.805 -> ~3.0, fast fall 3.40 -> ~3.64. The jump APEX is held (fullHopV below is sqrt(2*g*apex) with the NEW g).
+  const gravity = clamp(0.095 * gravN * GRAV_FEEL, 0.07, 0.157);
+  const terminal = clamp(1.7 * termN * TERM_FEEL, 1.3, 2.5);
   const ffRatio = has('ff') && has('term') ? clamp(A.ff / A.term, 1.15, 1.4) : 1.235;
   const fastFall = clamp(terminal * ffRatio, terminal * 1.1, 3.0);
   const runMax = clamp(1.6 * runN, 1.2, 2.2);
-  const dashRatio = has('dash') && has('run') ? clamp(A.dash / A.run, 0.9, 1.15) : 1;
-  const apex = clamp(27.84 * hopN, 25, 34);                                   // full-hop apex height (u)
+  const dashRatio = has('dash') && has('run') ? clamp(A.dash / A.run, 1, 1.15) : 1;   // ROUND 3: never below 1.0 -> the dash starts AT full run speed (was 0.9: 10 of 67 kids ramped for 1 extra tick)
+  const apex = clamp(HOP_APEX * hopN, 25, 34);                                // full-hop apex height (u)
   const shortRatio = has('sh') && has('hop') ? clamp((A.sh / A.hop) / 0.45, 0.85, 1.15) : 1;
   const shortApex = clamp(apex * 0.5463 * shortRatio, 12.5, 17.5);
   const djApex = has('ajh') ? clamp(A.ajh * 0.84, 22.5, 32) : clamp(apex * 0.915, 22.5, 32);
@@ -556,14 +563,14 @@ export function buildAttrs(a, stats) {
     airAccel: rn(has('aa') ? clamp(A.aa, 0.035, 0.1) : clamp(0.06 * dpow(airN, 1.3), 0.04, 0.085), 3),
     airFriction: has('af') ? clamp(A.af, 0.01, 0.04) : 0.02,
     jumpsquat: clamp(Math.round(jumpsquat), 3, 6),
-    fullHopV: rn(clamp(Math.sqrt(2 * gravity * apex), 2.0, 2.8), 3),
-    shortHopV: rn(clamp(Math.sqrt(2 * gravity * shortApex), 1.4, 2.1), 3),
-    airJumpV: rn(clamp(Math.sqrt(2 * gravity * djApex), 1.9, 2.7), 3),
+    fullHopV: rn(clamp(Math.sqrt(2 * gravity * apex), 2.0, 3.3), 3),
+    shortHopV: rn(clamp(Math.sqrt(2 * gravity * shortApex), 1.4, 2.4), 3),
+    airJumpV: rn(clamp(Math.sqrt(2 * gravity * djApex), 1.9, 3.2), 3),
     airJumps: has('aj') ? clamp(Math.round(A.aj), 1, 2) : 1,
     jumpMomentum: 0.8, crouchFrames: 6,
     landing: clamp(Math.round(4 - (st.speed - 1) * 6), 3, 5),
     rollSpeed: rn(clamp(dpow(runN, 0.5), 0.9, 1.15)), rollFrames: 30, spotFrames: 21,
-    airDodgeFrames: 49, airDodgeSpeed: 3.1, shieldMax: 60,
+    airDodgeFrames: 49, airDodgeSpeed: AIRDODGE_FEEL, shieldMax: 60,
     height: rn(height), halfW: rn(0.36 * height), size,
     // the sim multiplies damage by powerMul: moveset kids already carry their strength in the move data, so theirs is halved
     powerMul: rn(a ? 1 + (clamp(st.power, 0.8, 1.3) - 1) * 0.5 : clamp(st.power, 0.8, 1.3)), speedMul: rn(clamp(st.speed, 0.8, 1.3)),
@@ -581,7 +588,7 @@ export function buildMoveset(kidInfo, data) {
   const stats = Object.assign({ weight: 1, run: 1, air: 1, jump: 1, fall: 1, power: 1, speed: 1 }, kit && !nm && kit.stats ? kit.stats : info.stats || {});
   const attrs = buildAttrs(nm ? nm.a : null, stats);
   const sp = clamp(stats.speed, 0.8, 1.3), pwr = clamp(stats.power, 0.8, 1.3);
-  const hopN = clamp((attrs.fullHopV * attrs.fullHopV) / (2 * attrs.gravity) / 27.84, 0.85, 1.2);
+  const hopN = clamp((attrs.fullHopV * attrs.fullHopV) / (2 * attrs.gravity) / HOP_APEX, 0.85, 1.2);
   const ctx = { fs: 1 / dpow(sp, 0.9), pw: pwr, runMax: attrs.runMax, hopN };
   const E = nm ? nm.m : {};
   const moves = {};
