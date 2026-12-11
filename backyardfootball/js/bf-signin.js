@@ -220,3 +220,5 @@
   }
   root.BFSignIn = { seed, run, onLogin, onSync, barrier, state: S, resolveCreds, coachOf, manual, retry };
 })(window);
+
+// redeploy marker: aae38ccf run failed on GitHub (artifact error)
