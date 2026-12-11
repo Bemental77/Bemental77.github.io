@@ -240,7 +240,25 @@
   function solo() { st.solo = true; show('setup', false); loadEngine(); renderEngine(); }
   function hostNew(room) { $('hostBtn').disabled = true; say('Opening your game...'); start('host', room || N().makeCode(5, 'mtg')); }
 
+
+  // crisp scaling: the engine draws 480x272 (PSP size). Stretching that by a fractional factor with smoothing blurs every letter, so it is shown
+  // at the largest WHOLE multiple that fits (2x, 3x, ...) with sharp pixels; below 2x (small phones) it just fits the screen.
+  function fitCanvas() {
+    const c = $('canvas'); if (!c) return;
+    const w = window.innerWidth, h = window.innerHeight - 64;
+    const k = Math.floor(Math.min(w / 480, h / 272));
+    if (k >= 2) { c.style.width = 480 * k + 'px'; c.style.height = 272 * k + 'px'; c.style.imageRendering = 'pixelated'; }
+    else { const s = Math.min(w / 480, h / 272); c.style.width = Math.floor(480 * s) + 'px'; c.style.height = Math.floor(272 * s) + 'px'; c.style.imageRendering = 'auto'; }
+  }
+  window.addEventListener('resize', fitCanvas); document.addEventListener('fullscreenchange', fitCanvas);
+  // the engine renames the tab "Wagic"; this page is the Magic site, so keep its own title
+  const TITLE = 'Magic: The Gathering online';
+  function keepTitle() { if (document.title !== TITLE) document.title = TITLE; }
+  try { new MutationObserver(keepTitle).observe(document.querySelector('title'), { childList: true, characterData: true, subtree: true }); } catch (_e) { /* ignore */ }
+  setInterval(keepTitle, 1000);
+
   function init() {
+    fitCanvas(); keepTitle();
     $('hostBtn').addEventListener('click', () => hostNew());
     $('soloBtn').addEventListener('click', solo);
     if (q.get('solo') === '1') solo();
