@@ -1,17 +1,18 @@
 // menus/main.js — main menu + "Dev" corner (controller test link, asset/module status).
 import { app, h } from '../app.js';
 import { Resume } from '../resume.js';
+import { ADVENTURE } from './story.js';   // the help text counts the chapters from the story data itself, so it can never disagree with it
 
 let offs = [], helpObs = null;
 
 // one help line under the rows (like Pokemon Arena's per-row help): it follows whichever row has the focus (keyboard, pad or mouse)
 const css = document.createElement('style');
-css.textContent = '.screen-main .menu-col { overflow-y: auto; gap: 6px; padding-right: 4px; justify-content: flex-start; } .screen-main .menu-col .menu-logo { flex: none; max-height: 56px; } .screen-main .menu-col .btn { min-height: 42px; padding-top: 4px; padding-bottom: 4px; font-size: 27px; font-family: bysmid; flex: none; } .screen-main .menu-col h1 { font-size: 38px; } .menu-help { flex: none; min-height: 34px; padding: 6px 10px; border-left: 4px solid var(--accent); background: #044000; color: var(--text); font-size: 19px; font-family: bysbody; line-height: 1.15; border-radius: 0; position: sticky; bottom: 0; }';
+css.textContent = '.screen-main .menu-col { overflow-y: auto; gap: 6px; padding-right: 4px; justify-content: flex-start; align-content: start; } .screen-main .menu-col > .menu-help { grid-column: 1 / -1; } .screen-main .menu-col .menu-logo { max-width: min(60%, 360px); width: auto; height: auto; object-fit: contain; } .screen-main .menu-col .menu-logo { flex: none; max-height: 56px; } .screen-main .menu-col .btn { min-height: 42px; padding-top: 4px; padding-bottom: 4px; font-size: 27px; font-family: bysmid; flex: none; } .screen-main .menu-col h1 { font-size: 38px; } .menu-help { flex: none; min-height: 34px; padding: 6px 10px; border-left: 4px solid var(--accent); background: #044000; color: var(--text); font-size: 19px; font-family: bysbody; line-height: 1.15; border-radius: 0; position: sticky; bottom: 0; }';
 document.head.append(css);
 
 const HELP = {
   continue: 'Pick up where you left off: a match in progress, the Adventure or Classic at your saved chapter, or the last VS setup.',
-  single: 'Adventure: a story in 7 chapters up to Dan the Man. Classic: a gauntlet of fights. Your progress is saved in this browser.',
+  single: 'Adventure: a story in ' + ADVENTURE.length + ' chapters up to Dan the Man. Classic: a gauntlet of fights. Your progress is saved in this browser.',
   smash: 'Up to 4 players on keyboards, gamepads or touch, with CPUs to fill the slots. Pick fighters, then a stage.',
   football: 'The real Backyard Football, in its own page: play the CPU, or play online against whoever is in the lobby.',
   online: 'Play Smash against anyone who is online and agrees. Online matches cannot be resumed after a reload.',

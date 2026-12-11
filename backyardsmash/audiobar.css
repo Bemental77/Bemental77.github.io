@@ -3,9 +3,9 @@
    WHERE THE BAR LIVES
      menus, wide                     bottom-right, floating:  [mute] [slider 110 px] 70% [sound]. Every screen keeps a strip free under its content (--ab-h) so nothing sits behind it.
                                      On a touch screen it sits left of the full screen button (body[data-fsbtn="1"], set by mobile.js).
-     narrower than 760 px / short    compact: a 72 px slider, no percent
-     phone held upright (<= 600 px)  the bar spans the bottom, the slider stretches, the percent is back
-     in a match                      (body[data-screen="battle"], and the football game: .fbg-wrap) the bar moves to the TOP RIGHT beside the pause button, smaller and see-through
+     narrower than 760 px / short    compact: a 72 px slider and a narrower NN% readout (the percent is shown on EVERY screen, at every size)
+     phone held upright (<= 600 px)  the bar spans the bottom, the slider stretches
+     in a match                      (body[data-screen="battle"], and the football game: .fbg-wrap) the bar moves to the TOP RIGHT beside the pause button, smaller and see-through, still with the NN% readout
    Every target is 40 css px, 44 on a touch screen. Colours are the shell's own custom properties (style.css :root). */
 
 body { --ab-h: 54px; --ab-btn: 40px; }
@@ -31,16 +31,15 @@ body:not([data-screen="battle"]):not(:has(.fbg-wrap)) .title-foot { bottom: calc
 .ab-val { flex: 0 0 auto; min-width: 42px; text-align: right; font-weight: 900; font-size: 19px; font-family: bysbody; font-variant-numeric: tabular-nums; color: var(--text, #f8f8f8); }
 .audiobar[data-muted="1"] .ab-val { color: #fc7474; }
 
-/* ---- narrower than a desktop, and phones held sideways: the same bar, a shorter slider, no percent ---- */
+/* ---- narrower than a desktop, and phones held sideways: the same bar, a shorter slider and a compact percent (the percent is never hidden) ---- */
 @media (max-width: 760px), (max-height: 500px) {
   .audiobar .ab-vol { width: 72px; }
-  .ab-val { display: none; }
+  .ab-val { min-width: 38px; }
 }
 /* ---- a phone held upright: the bar spans the bottom, the slider stretches ---- */
 @media (max-width: 600px) and (min-height: 501px) {
   .audiobar { left: max(8px, env(safe-area-inset-left)); }
   .audiobar .ab-vol { flex: 1 1 auto; width: auto; min-width: 0; }
-  .ab-val { display: block; }
 }
 
 /* ---- in a match: top right, beside the pause button, smaller and see-through ---- */
@@ -48,7 +47,7 @@ body[data-screen="battle"] .audiobar, body:has(.fbg-wrap) .audiobar { bottom: au
 body[data-screen="battle"] .audiobar:hover, body:has(.fbg-wrap) .audiobar:hover, body[data-screen="battle"] .audiobar:focus-within, body:has(.fbg-wrap) .audiobar:focus-within { opacity: 1; }
 body[data-touch="1"][data-screen="battle"] .audiobar, body[data-touch="1"]:has(.fbg-wrap) .audiobar { right: calc(max(10px, env(safe-area-inset-right)) + 62px); }   /* the pause button is 52 px wide at the right edge */
 body[data-screen="battle"] .audiobar .ab-vol, body:has(.fbg-wrap) .audiobar .ab-vol { width: 72px; flex: 0 0 auto; min-width: 0; }
-body[data-screen="battle"] .ab-val, body:has(.fbg-wrap) .ab-val { display: none; }
+body[data-screen="battle"] .ab-val, body:has(.fbg-wrap) .ab-val { min-width: 38px; }   /* the percent stays on in a match, compact */
 
 /* ---- the SOUND panel ---- */
 .snd-ov { position: fixed; inset: 0; z-index: 2100; background: #000b; display: flex; align-items: center; justify-content: center; padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); overflow-y: auto; }

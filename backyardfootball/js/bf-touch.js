@@ -60,6 +60,16 @@
     st.mode = side ? 'side' : 'over';
     for (const [c, w] of [[L, lw], [R, rw]]) { c.classList.toggle('side', side); c.classList.toggle('over', !side); c.style.width = side ? Math.floor(w) + 'px' : ''; }
     tcShow.classList.toggle('side', side);
+    // over the picture: when the left group (SKIP, MENU) and the right group (RIGHT, CLICK, ?, HIDE) do not fit side by side across the screen (a phone held upright, 390 px),
+    // the right group goes on a second row above the left one, so no button sits on top of another (MENU used to be half hidden behind RIGHT)
+    let stack = false, rows = 0;
+    const grp = c => { let w = 0, n = 0; for (const b of c.children) { w += b.offsetWidth; n++; } return w + 8 * Math.max(0, n - 1); };
+    if (!side) {
+      const lh = L.offsetHeight || 56;
+      stack = grp(L) + grp(R) + 8 + 12 + 16 > vw;
+      R.style.setProperty('--tcl', lh + 'px'); rows = stack ? lh + 6 + (R.offsetHeight || lh) : lh;
+    }
+    R.classList.toggle('stack', stack); document.documentElement.style.setProperty('--tcrows', (rows || 56) + 'px');
   }
   function update() {
     const on = enabled() && running(); st.shown = on && !st.collapsed;
@@ -81,7 +91,9 @@
     legendEl.replaceChildren(); const l = (a, b) => { const d = el('div'); d.append(el('b', '', a), document.createTextNode(' ' + b)); legendEl.append(d); };
     l('Tap', 'click   ·   Drag  move the pointer   ·   Hold or 2nd finger  right-click');
     l('SKIP', 'skips cutscenes and dialog   ·   MENU  the game menu   ·   ?  all the controls');
-    legendEl.hidden = false; st.legendAt = Date.now(); clearTimeout(legendT); legendT = setTimeout(legendHide, 9000);
+    legendEl.hidden = false; // under the top button bar, and under the "rotate your phone" hint when that is showing
+    { const rt = $('rotate'), rb = rt && !rt.hidden ? rt.getBoundingClientRect().bottom : 0, ub = $('ui') ? $('ui').getBoundingClientRect().bottom : 52; legendEl.style.top = Math.ceil(Math.max(rb, ub) + 6) + 'px'; }
+    st.legendAt = Date.now(); clearTimeout(legendT); legendT = setTimeout(legendHide, 9000);
   }
   function legendHide() { if (legendEl) legendEl.hidden = true; clearTimeout(legendT); }
 

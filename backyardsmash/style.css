@@ -131,6 +131,7 @@ pre { white-space: pre-wrap; font-family: bysbody; font-size: 19px; font-family:
 .sel-foot { display: flex; align-items: center; gap: 10px; flex: none; padding-top: 8px; }
 .sel-foot .grow { flex: 1; }
 .sel-foot .hint.grow { min-width: 160px; white-space: normal; font-size: 19px; font-family: bysbody; }
+.sel-tools, .sel-go { display: contents; }   /* wide: Back ... Random fighter, status and START are one row; the phone layouts below give them a box each */
 .sel-foot .btn { padding: 6px 12px; }
 .missing-note { padding: 20px; border: 2px solid transparent; color: var(--bad); text-align: center; }
 
@@ -235,7 +236,7 @@ body { -webkit-touch-callout: none; overscroll-behavior: none; }
 body[data-screen="battle"] .fs-btn { display: none; }
 .rotate-hint { position: fixed; left: 50%; top: 12px; transform: translateX(-50%); z-index: 70; display: none; background: #000d; border: 2px solid transparent; padding: 8px 16px; font-weight: 900; pointer-events: none; white-space: nowrap; }
 .rotate-hint .rh-ico { font-size: 27px; font-family: bysmid; line-height: 1; color: var(--accent); }
-@media (orientation: portrait) { body[data-touch="1"][data-screen="battle"] .rotate-hint { display: flex; align-items: center; gap: 8px; animation: rh-fade 7s forwards; } }
+@media (orientation: portrait) { body[data-touch="1"][data-screen="battle"] .rotate-hint { display: flex; align-items: center; gap: 8px; animation: rh-fade 7s forwards; top: calc(max(8px, env(safe-area-inset-top)) + 66px); } }   /* below the audio bar (top right in a match), so its percent stays readable */
 @keyframes rh-fade { 0%, 75% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
 
 /* bigger touch targets */
@@ -314,6 +315,11 @@ body[data-touch="1"] .nav-focus { transform: none; }
   .sel-foot .btn.big { min-height: 42px; font-size: 19px; font-family: bysbody; padding: 4px 12px; }
   .sel-foot .hint.grow { display: none; }
   .kid-grid { grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); }
+  /* select on a short screen: the screen scrolls, and the fighter grid keeps room for ~2 rows of faces (it scrolls inside itself) instead of squeezing to one strip */
+  .screen-select { overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+  .screen-select .sel-top .hint { display: none; }
+  .screen-select .kid-grid-wrap { flex: 1 0 152px; }
+  .screen-select .slot-empty .row { flex-wrap: wrap; }
   /* pause */
   .pause-box { padding: 12px 18px; gap: 6px; min-width: 0; }
   .pause-box.wide { max-height: 98vh; }
@@ -395,9 +401,25 @@ body[data-touch="1"] .nav-focus { transform: none; }
   /* title/menus */
   .screen-main { flex-direction: column; gap: 12px; }
 }
+/* FIGHTER SELECT on a phone (held upright or sideways): the screen scrolls, the six helper buttons are a normal row between the slots and the fighter grid (they no longer float over the grid), and START
+   is always on screen (it sticks while the screen scrolls). */
+@media (max-width: 600px), (max-height: 520px) {
+  .screen-select .sel-foot { display: contents; }
+  .screen-select .sel-top { order: 0; } .screen-select .slots { order: 1; }
+  .screen-select .sel-tools { order: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 8px; }
+  .screen-select .kid-grid-wrap { order: 3; }
+  .screen-select .sel-go { order: 4; }
+}
+/* sideways: START lives in the strip at the bottom that every screen keeps free for the audio bar (--ab-h), left of the audio bar, so it takes no room from the slots and the grid. The negative margin makes the strip part of
+   the sticky range, so START does not jump when the screen is scrolled to its end. */
+@media (max-height: 520px) and (min-width: 601px) {
+  .screen-select .sel-go { position: sticky; z-index: 5; display: flex; align-self: flex-start; padding: 4px; background: #044000; margin: 4px 0 calc(-1 * (max(8px, env(safe-area-inset-bottom)) + var(--ab-h) - 14px)) 108px; bottom: calc(-1 * (max(8px, env(safe-area-inset-bottom)) + var(--ab-h) - 14px)); }
+  .screen-select .sel-go .hint.grow { display: none; }
+}
+/* upright: START is a solid bar that sticks to the bottom of the scrolling screen, just above the audio bar (a sticky bottom: 0 stops at the content edge, which the audio bar's padding keeps clear). */
 @media (max-width: 600px) {
-  /* START / BACK stay reachable while the fighter list scrolls */
-  .screen-select .sel-foot { position: sticky; bottom: calc(-1 * max(64px, calc(env(safe-area-inset-bottom) + 56px))); z-index: 5; margin: 0 -4px; padding: 8px 56px 8px 4px; background: none; }
+  .screen-select .sel-go { order: 4; position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: center; gap: 8px; margin: 8px -4px 0; padding: 6px 4px; background: #044000; }
+  .screen-select .sel-go .hint.grow { display: block; flex: 1; min-width: 0; font-size: 19px; font-family: bysbody; line-height: 1.1; }
 }
 
 /* The sound controls (the always-visible volume bar, its Sound panel) are in audiobar.css; audiobar.js links it. */

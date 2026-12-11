@@ -73,8 +73,10 @@
     cv.style.setProperty('width', w + 'px', 'important'); cv.style.setProperty('height', h + 'px', 'important');
     cv.style.setProperty('left', Math.floor((vw - w) / 2) + 'px', 'important'); cv.style.setProperty('top', Math.floor((vh - h) / 2) + 'px', 'important');
     $('rotate').hidden = !(vh > vw * 1.1 && vw < 800) || bf.rotDismissed || $('gate').style.display === '';
-    if (!$('rotate').hidden && false) {}
+    // the top button bar wraps to two rows on a phone: the rotate hint and the touch legend sit under it (--uibot), never over its buttons
+    document.documentElement.style.setProperty('--uibot', Math.ceil($('ui').getBoundingClientRect().bottom) + 'px');
   }
+  try { new ResizeObserver(() => layout()).observe($('ui')); } catch (e) {}
   addEventListener('resize', layout); if (window.visualViewport) visualViewport.addEventListener('resize', layout);
   addEventListener('orientationchange', () => setTimeout(layout, 200));
   $('rotx').onclick = () => { bf.rotDismissed = true; layout(); };
@@ -264,7 +266,7 @@
           Module.removeRunDependency('data');
         }).catch(fail);
       }],
-      onRuntimeInitialized() { ready = true; fill.style.width = '100%'; bf.readyAt = performance.now(); if (isOnline) { msg.textContent = startEv ? 'Starting match...' : 'Game loaded. Waiting in the lobby.'; tryStartOnline(); } else { msg.textContent = 'Ready'; $('play').hidden = false; if (bf.resume && bf.resume.mode === 'single') { msg.textContent = 'Welcome back, coach!'; setTimeout(callMain, 50); } } }
+      onRuntimeInitialized() { ready = true; fill.style.width = '100%'; bf.readyAt = performance.now(); if (isOnline) { msg.textContent = startEv ? 'Starting match...' : 'Game loaded. Waiting in the lobby.'; tryStartOnline(); } else { msg.textContent = 'Ready'; $('play').hidden = false; if (bf.resume && bf.resume.mode === 'single') { msg.textContent = 'Welcome back, coach!'; setTimeout(() => { callMain(); skipIntro(); }, 50); } } }
     };
     if (!window.WebAssembly) fail(new Error('This browser has no WebAssembly.'));
     else { const sc = document.createElement('script'); sc.src = (isOnline ? 'engine-online/' : 'engine/') + 'scummvm.js'; sc.onerror = () => fail(new Error('Could not load ' + sc.src)); document.body.appendChild(sc); }
@@ -275,6 +277,25 @@
     bf.resumeAudio();
   }
   $('play').onclick = callMain;
+  // RESUME after a refresh: the engine always starts at the game's own intro (Junior Sports logo and cutscenes, about 48 s before the clubhouse). The game keeps no "where I was" (ScummVM Load / Save are greyed
+  // out for it; its own ini files hold only the coach names and coach files, which BFSave restores), so the furthest place that is the same for everybody is the CLUBHOUSE, the game's main hub.
+  // This presses Escape (the same key the touch SKIP button sends) until js/bf-screens.js sees the clubhouse (or another known game screen), and for 45 s at most. ?skip=0 turns it off.
+  //   bf.introSkip -> { active, sent, ms, result: 'club' | 'screen:<name>' | 'timeout' | 'off' }
+  function skipIntro() {
+    const S = bf.introSkip = { active: true, sent: 0, t0: Date.now(), ms: 0, result: '' };
+    const end = r => { if (!S.active) return; S.active = false; S.result = r; S.ms = Date.now() - S.t0; };
+    if (qs.get('skip') === '0') return end('off');
+    const esc = () => { S.sent++; syn('keydown', 'Escape', 'Escape', 27); setTimeout(() => syn('keyup', 'Escape', 'Escape', 27), 40); };
+    const tick = () => {
+      if (!S.active) return;
+      let n = ''; try { n = window.BFScreens ? BFScreens.now().name : ''; } catch (e) {}
+      if (n) return end(n === 'club' ? 'club' : 'screen:' + n);
+      if (Date.now() - S.t0 > 45000) return end('timeout');
+      if (bf.started) esc();
+      setTimeout(tick, 700);
+    };
+    setTimeout(tick, 700);
+  }
   bf.resumeAudio = () => bf.audio.ctxs.forEach(c => c.ctx.state === 'suspended' && c.ctx.resume().catch(() => {}));
   addEventListener('pointerdown', bf.resumeAudio, true); addEventListener('keydown', bf.resumeAudio, true);
   // REFRESH: this tab remembers it was in a game (sessionStorage 'bf.session.v1'; the last one also in localStorage 'bf.last.v1') and boots straight back into it after F5 / the refresh button.
@@ -305,11 +326,17 @@
     try { onlineMod = await import('../../backyardsmash/online.js'); } catch (e) { L.textContent = 'Could not load the lobby: ' + e.message; return; }
     const online = onlineMod.online, el = (t, a, ...k) => { const e = document.createElement(t); Object.assign(e, a || {}); k.forEach(x => e.append(x)); return e; };
     bf.lobby = online;
+    // the lobby name starts as the name of the active Smash profile (profiles.js: the same coach name the Smash lobby and the game's sign-in use), not a random KidNNN; a name typed here lasts for this visit
+    let nameInput = null, profMod = null;
+    const profileName = async () => { try { profMod = profMod || await import('../../backyardsmash/profiles.js'); const P = profMod.profiles || profMod.default, c = P && typeof P.onlineCreds === 'function' ? P.onlineCreds(0) : null; return c && !c.guest && c.name ? String(c.name) : ''; } catch (e) { return ''; } };
+    const applyProfileName = async () => { const n = await profileName(); if (n && !online.me._typed && n !== online.me.name) { online.setName(n); if (nameInput && nameInput.isConnected && document.activeElement !== nameInput) nameInput.value = online.me.name; } return n; };
+    bf.lobbyProfileName = await applyProfileName();
+    try { const P = profMod && (profMod.profiles || profMod.default); if (P && P.addEventListener) P.addEventListener('change', () => { applyProfileName(); }); } catch (e) {}
     const render = () => {
       L.replaceChildren();
-      const input = el('input', { type: 'text', maxLength: 16, value: online.me.name, autocomplete: 'off', spellcheck: false });
+      const input = el('input', { type: 'text', maxLength: 16, value: online.me.name, autocomplete: 'off', spellcheck: false }); nameInput = input;
       const enter = el('button', { className: 'lbtn', textContent: 'ENTER LOBBY' });
-      enter.onclick = () => { online.setName(input.value); bf.sess.set({ mode: 'online', name: online.me.name, entered: true }); online.start(); entered = true; render(); };
+      enter.onclick = () => { if (input.value.trim() && input.value.trim() !== online.me.name) online.me._typed = true; online.setName(input.value); bf.sess.set({ mode: 'online', name: online.me.name, entered: true }); online.start(); entered = true; render(); };
       input.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') enter.click(); };
       if (!entered) { L.append(el('b', { textContent: 'Online lobby' }), el('div', {}, 'Your name: ', input), el('div', { className: 'dim', textContent: 'Your display name and a random id are visible to everyone in the lobby. Nothing else is shared.' }), enter); return; }
       const st = online.status, ps = online.players();
@@ -346,9 +373,9 @@
       online.setBusy(true, 'football'); startEv = ev; L.hidden = true; msg.textContent = ready ? 'Starting match...' : 'Match found, loading the game...'; tryStartOnline();
     });
     render();
-    if (qs.has('name')) { online.setName(qs.get('name')); }
+    if (qs.has('name')) { online.setName(qs.get('name')); online.me._typed = true; }
     if (qs.has('autoenter')) { online.setName(qs.get('name') || online.me.name); online.start(); entered = true; render(); }
-    else if (bf.resume && bf.resume.mode === 'online' && bf.resume.entered && !entered) { online.setName(bf.resume.name || online.me.name); bf.sess.set({ mode: 'online', name: online.me.name, entered: true }); online.start(); entered = true; render(); } // refresh: back into the lobby under the same name
+    else if (bf.resume && bf.resume.mode === 'online' && bf.resume.entered && !entered) { const nm0 = online.me.name; online.setName(bf.resume.name || nm0); if (bf.resume.name && bf.resume.name !== nm0) online.me._typed = true; bf.sess.set({ mode: 'online', name: online.me.name, entered: true }); online.start(); entered = true; render(); } // refresh: back into the lobby under the same name
   }
   bf.autoStatus = '';
   // AUTO-CONNECT: the game's own online mode wants a sign-in, the neighborhood map, a phone call and a team draft. This replays those clicks

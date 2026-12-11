@@ -10,8 +10,8 @@
 //   * LAYOUT (audiobar.css, one rule per size):
 //       menus, wide        bottom-right, a floating bar; every screen reserves a strip under its content so nothing sits behind it; on a touch screen it sits left of the full screen button
 //       phone, portrait    the bar spans the bottom (slider stretches)
-//       short / narrow     compact: a shorter slider, no percent
-//       in a match         (battle, the football game) the bar moves to the top right, beside the pause button, smaller and see-through
+//       short / narrow     compact: a shorter slider and a narrower NN% readout (the percent is shown at every size)
+//       in a match         (battle, the football game) the bar moves to the top right, beside the pause button, smaller and see-through, still with the NN% readout
 //   * FOCUS: after a pointer use the control is blurred so the arrow keys / Space / Enter keep driving the game and the menus, not the slider.
 //
 // initAudioBar(app) is called once from mobile.js (initMobile). Everything is DOM: import-safe, nothing runs at import.

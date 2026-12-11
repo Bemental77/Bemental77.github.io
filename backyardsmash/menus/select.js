@@ -224,11 +224,13 @@ function renderSlot(i) {
     s.kind !== 'none' ? h('span', { class: 'x', title: 'remove player', text: 'x', onclick: e => { e.stopPropagation(); clearSlot(s); st.dirty = true; } }) : null);
   let body;
   if (s.kind === 'none') {
+    // a touch device has ONE touch screen: once a slot uses it the other empty slots offer no Join button (it used to say "Join (keyboard)" there); they take a CPU, or a gamepad button press
+    const touchTaken = app.touchMode() && freeCtrl() !== 'touch0';
     body = h('div', { class: 'slot-empty' },
-      h('div', { class: 'join', text: app.touchMode() ? 'Tap Join to play' : 'Press any button to join' }),
-      h('div', { class: 'hint', text: app.touchMode() ? 'or press a button on a gamepad' : 'gamepad / WASD+J / arrows+,' }),
+      h('div', { class: 'join', text: touchTaken ? 'Touch plays another slot' : app.touchMode() ? 'Tap Join to play' : 'Press any button to join' }),
+      h('div', { class: 'hint', text: touchTaken ? 'add a CPU, or press a button on a gamepad' : app.touchMode() ? 'or press a button on a gamepad' : 'gamepad / WASD+J / arrows+,' }),
       h('div', { class: 'row' },
-        h('div', { class: 'btn small', text: joinLabel(), onclick: e => { e.stopPropagation(); const free = freeCtrl(); if (free) { const j = joinHuman(free, i); if (j) st.mouse = i; } else app.toast(app.touchMode() ? 'The touch screen and both keyboards are in use' : 'Both keyboards are in use'); st.dirty = true; } }),
+        touchTaken ? null : h('div', { class: 'btn small', text: joinLabel(), onclick: e => { e.stopPropagation(); const free = freeCtrl(); if (free) { const j = joinHuman(free, i); if (j) st.mouse = i; } else app.toast(app.touchMode() ? 'The touch screen and both keyboards are in use' : 'Both keyboards are in use'); st.dirty = true; } }),
         h('div', { class: 'btn small', text: '+ CPU', onclick: e => { e.stopPropagation(); ensureHuman(i); addCpu(i); st.dirty = true; } })));
   } else {
     const kid = app.kid(s.kidId), p = s.kind === 'human' ? profileById(s.profileId) : null;
@@ -396,14 +398,17 @@ app.registerScreen('select', {
     st.gridWrap = h('div', { class: 'kid-grid-wrap' });
     st.startBtn = h('div', { class: 'btn big go', onclick: () => tryStart() });
     st.status = h('div', { class: 'hint grow' });
-    const foot = h('div', { class: 'sel-foot' },
+    // .sel-tools (Back, CPUs, Pros, Random) and .sel-go (status + START) sit in one row on wide screens; on a phone held upright .sel-tools is a normal row above the fighter grid and .sel-go is a solid bar that sticks above the audio bar (style.css)
+    const tools = h('div', { class: 'sel-tools' },
       h('div', { class: 'btn', text: 'Back', onclick: () => app.back() }),
       h('div', { class: 'btn', text: '+ CPU', onclick: () => { ensureHuman(); addCpu(); st.dirty = true; } }),
       h('div', { class: 'btn', text: 'Fill with CPUs', onclick: () => { ensureHuman(); let n = 0; while (lobby().slots.some(s => s.kind === 'none')) { addCpu(); n++; } if (!n) app.toast('All 4 slots are taken'); st.dirty = true; } }),
       h('div', { class: 'btn', text: 'Clear CPUs', onclick: () => { lobby().slots.filter(s => s.kind === 'cpu').forEach(clearSlot); st.dirty = true; } }),
       h('div', { class: 'btn', text: 'Pros', title: 'Jump to the pro players (Dan Marino, Barry Sanders, ...)', onclick: () => { const c = st.grid && st.grid.querySelector('.pro-tag'); if (c) c.parentElement.scrollIntoView({ block: 'center' }); } }),
       h('div', { class: 'btn', text: 'Random fighter', onclick: () => { const si = mouseSlotIdx(); if (si == null) { app.toast('Join a slot first'); return; } setKid(lobby().slots[si], randomKid()); st.dirty = true; } }),
-      st.status, st.startBtn);
+    );
+    const go = h('div', { class: 'sel-go' }, st.status, st.startBtn);
+    const foot = h('div', { class: 'sel-foot' }, tools, go);
     el.append(
       h('div', { class: 'sel-top' }, h('h2', { text: 'Choose your fighters' }),
         h('div', { class: 'hint', html: app.touchMode() ? 'Tap <b>Join (touch)</b>, tap a fighter, then tap <b>TAP WHEN READY</b>. Tap <b>START</b> when 2 or more are ready. Gamepads join with any button.' : 'Join with any button. <kbd>A</kbd>/<kbd>J</kbd>/<kbd>,</kbd> OK &nbsp; <kbd>B</kbd>/<kbd>K</kbd>/<kbd>.</kbd> back &nbsp; <kbd>Y</kbd>/<kbd>I</kbd>/<kbd>\'</kbd> add CPU &nbsp; <kbd>RB</kbd>/<kbd>U</kbd>/<kbd>;</kbd> edit CPU (while ready) &nbsp; <kbd>Start</kbd>/<kbd>Enter</kbd>/<kbd>Backspace</kbd> go &nbsp; <kbd>Esc</kbd> menu' })),
