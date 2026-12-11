@@ -240,6 +240,7 @@ function judgeGba({ lobbyHtml, room, romlist, solo, gbaHtml, netplaySrc, netplay
   const EXPECT_CONSOLE = {
     'dreamcast.html': 'dreamcast', 'dreamcast_multiplayer.html': 'dreamcast', 'gamecube.html': 'gamecube', 'gba.html': 'gba', 'genesis.html': 'genesis',
     'mp4-native.html': null, 'multiplayer.html': null, 'n64/index.html': 'n64', 'n64_multiplayer.html': 'n64', 'ps1.html': 'ps1', 'snes.html': 'snes',
+    'magic.html': null,   // Wagic by link: its room codes are minted with the 'mtg' tag ('M', CODE_TAGS) by the page itself; the path /magic.html names no console
     'tools/netplay_lsu_harness.html': null,   // null = untagged: the path names no console (the lobby and mp4-native.html pass their own key, or none)
   };
   for (const r of audit) {

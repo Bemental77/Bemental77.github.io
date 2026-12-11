@@ -56,12 +56,20 @@ const SOURCES = [
   'gba/gbaWasm/dist/script.js',          // -> input_controller.js; its mGBA locateFile literal is invisible to the scanner (ALWAYS_REQUIRED)
   'gba/gbaWasm/dist/input_controller.js', // keys/gamepad only since the mGBA port: it no longer injects a core (it used to load 44gba.js)
   'genesis.html',
+  'magic.html',                          // Wagic by link: /mtg/net.js, /mtg/page.js, /lib/* (the engine's own files are in ALWAYS_REQUIRED)
 ];
 
 // Runtime assets that are REQUIRED but are never spelled out as a literal URL in
 // any source, so the scanner above cannot see them. Each entry names the code
 // that fetches it, because an unexplained entry here is just a wish list.
 const ALWAYS_REQUIRED = new Map([
+  // Wagic (magic.html). The page injects /mtg/wagic.js after the link is up; Emscripten then asks for its sidecars through
+  // Module.locateFile = p => '/mtg/' + p, which no URL scanner can see. A deploy missing either would load a page that pairs fine
+  // and then dies at the engine. wagic.wasm is also the file the blanket *.wasm LFS rule would turn into a 132-byte pointer
+  // (.gitattributes has the mtg/*.wasm override), so this entry is the check that the override really shipped real bytes.
+  ['/mtg/wagic.js', 'magic.html / mtg/page.js loadEngine(): s.src = "/mtg/wagic.js"'],
+  ['/mtg/wagic.wasm', 'magic.html Module.locateFile = p => "/mtg/" + p  (the engine binary)'],
+  ['/mtg/wagic.data', 'magic.html Module.locateFile = p => "/mtg/" + p  (Wagic Res/: card database, rules, menu graphics; without it the engine aborts at boot)'],
   // Emscripten sidecars, resolved at runtime through Module.locateFile.
   ['/ps1/ps1Wasm/dist/pcsx_ww.wasm',
    'ps1.html Module.locateFile = f => "/ps1/ps1Wasm/dist/" + f'],
@@ -253,13 +261,21 @@ const offsite = [];
 
 const missing = [], optionalMissing = [], ok = [];
 
+// A file that EXISTS can still be the wrong file: GitHub Pages serves a Git LFS pointer (132 bytes, "version https://git-lfs...")
+// verbatim, which is how genesis, n64 and ps1 each shipped a dead core. For the files below, presence is not enough: they must be
+// at least this big. The floors are far under the real sizes (wagic.wasm ~3 MB, wagic.data ~59 MB, wagic.js ~0.7 MB) so a
+// compressed content-length on --live still clears them, and far over a pointer, so an LFS stub cannot.
+const MIN_BYTES = new Map([['/mtg/wagic.wasm', 100000], ['/mtg/wagic.data', 5000000], ['/mtg/wagic.js', 50000]]);
 async function check(u) {
+  const min = MIN_BYTES.get(u) || 1;
   if (liveMode) {
     const r = await fetch(origin + u, { method: 'HEAD' }).catch(() => null);
-    return r && r.ok;
+    if (!(r && r.ok)) return false;
+    const len = Number(r.headers.get('content-length'));
+    return !(Number.isFinite(len) && len > 0 && len < min);
   }
   const p = join(root, u.replace(/^\//, ''));
-  try { return statSync(p).size > 0; } catch { return false; }
+  try { return statSync(p).size >= min; } catch { return false; }
 }
 
 // SELF-TEST: the regex must catch both production 404s that motivated this file.
