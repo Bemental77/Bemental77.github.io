@@ -67,6 +67,16 @@
     if (!sawFb) out.unshift('[Football]', '_NetCoachNames=' + COACH);
     if (!haveSec) out.push('[' + COACH + ']', '_DefaultController=1');
     FS.writeFile(path, out.join('\n').replace(/\n*$/, '\n'));
+    // THE GAME'S OWN AUTO-LOGIN (found in the game's scripts helogo.scu + netgivename.scu): with EnterRoomOnStartUp=1 plus Name and Pswd in the config, the game goes straight to
+    // its sign-in room, takes Name / Pswd as the coach name and password and runs the login itself ('Verifying Name And Password', 'Login Successful'): no typing, no clicks, no
+    // coach list. /scummvm.ini is read by callMain, so the three keys are written here (the game clears them itself after a login).
+    try {
+      let ini = ''; try { ini = new TextDecoder().decode(FS.readFile('/scummvm.ini')); } catch (e) {}
+      ini = ini.replace(/^(EnterRoomOnStartUp|Name|Pswd)=.*\r?\n/gmi, '');
+      if (!/^\[scummvm\]/m.test(ini)) ini = '[scummvm]\n' + ini;
+      ini = ini.replace(/^\[scummvm\]\r?\n/m, '[scummvm]\nEnterRoomOnStartUp=1\nName=' + COACH + '\nPswd=' + String(c.pw).toUpperCase().slice(0, 15) + '\n');
+      FS.writeFile('/scummvm.ini', ini); S.autoLogin = true;
+    } catch (e) { S.autoLogin = false; S.autoLoginError = String(e && e.message || e); }
     S.seeded = COACH; S.seedCreds = c; return COACH;
   }
 
@@ -168,8 +178,19 @@
     S.expect = { user: c.coach.toUpperCase(), pass: c.pw.toUpperCase() };
     root.bf.signin = S; if (typeof root.__bfSignInTest === 'function') { try { root.__bfSignInTest(S, POS); } catch (e) {} } // test hook (a rig makes the first try go wrong on purpose)
     status('Signing in as ' + c.coach.toUpperCase() + ' from ' + c.source + '...');
+    S.startedAt = Date.now(); S.hubAt = 0;
+    if (S.autoLogin) { // the game signs itself in from the config (see seed); the page only waits, and falls back to the old typing only if the game's own sign-in screen stays up without a login
+      status('Signing in as ' + c.coach.toUpperCase() + ' (the game fills in the name and password and connects)...');
+      let stuck = 0; const t0 = Date.now();
+      while (!S.loginOK && !S.cancel && id === runId && Date.now() - t0 < 180000) {
+        const n = root.BFScreens.now().name; stuck = (n === 'signin' || n === 'reg') ? stuck + 1 : 0; S.screen = n;
+        if (stuck > 80) { S.autoLoginFellBack = true; status('The game did not sign in by itself; doing it by typing...'); break; } // about 20 s on its normal sign-in screen
+        await sleep(250);
+      }
+      if (S.loginOK) S.loginAt = Date.now();
+    }
     for (;;) {
-      while (S.attempt < S.maxAttempts && !S.loginOK && !S.cancel && id === runId) {
+      while (!S.loginOK && S.attempt < S.maxAttempts && !S.loginOK && !S.cancel && id === runId) {
         S.attempt++;
         try { await attempt(id); } catch (e) {
           S.lastError = String(e && e.message || e); status('Sign-in step failed: ' + S.lastError + (S.attempt < S.maxAttempts ? ' - retrying.' : ''), S.attempt >= S.maxAttempts);
@@ -185,7 +206,7 @@
     S.phase = 'signed in';
     const hub = await root.BFScreens.waitFor(['jrsn'], 20000); // the game answers the login by loading its hub screen
     if (!hub) { S.phase = 'failed'; S.lastError = 'the game did not reach the JrSN hub'; status('The game did not reach the JrSN hub. Press Retry.', true); return 'failed'; }
-    status('Signed in as ' + S.expect.user + '.'); setTimeout(() => { if (barEl && S.phase === 'signed in') barEl.hidden = true; }, 6000);
+    S.hubAt = Date.now(); status('Signed in as ' + S.expect.user + '.'); setTimeout(() => { if (barEl && S.phase === 'signed in') barEl.hidden = true; }, 6000);
     return 'ok';
   }
   async function barrier(tag, ms) { // both players reached the same point before the next fixed-timing steps start (page-level message; the game never sees it)
