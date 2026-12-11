@@ -52,15 +52,15 @@
     return { buf, cached: false, len: got };
   }
   function renderEngine() {
-    const connected = !!W.state();                 // truthy only once the link has come up for the first time (mtg/net.js)
+    const solo = !!st.solo, connected = solo || !!W.state();                 // truthy only once the link has come up for the first time (mtg/net.js)
     const dl = ENG.phase === 'download', starting = ENG.phase === 'start' && !ENG.up;
     let text = '';
     if (q.get('fake') === '1') text = '';
     else if (dl) text = ENG.total ? 'Loading the game engine... ' + MB(Math.min(ENG.loaded, ENG.total)) + ' MB of ' + MB(ENG.total) + ' MB' : (ENG.loaded ? 'Loading the game engine... ' + MB(ENG.loaded) + ' MB' : 'Loading the game engine...');
     else if (starting) text = 'Starting the game engine...';
     else if (ENG.phase === 'error') text = 'The game engine did not load. Reload the page to try again.';
-    else if (ENG.up && connected && !ENG.duel) text = 'Connected. Setting up the match...';
-    else if (ENG.up && !connected) text = ENG.fromCache ? 'Game engine ready (loaded from your browser\'s saved copy). Waiting for the other player...' : 'Game engine ready. Waiting for the other player...';
+    else if (ENG.up && connected && !ENG.duel && !solo) text = 'Connected. Setting up the match...';
+    else if (ENG.up && !connected && !solo) text = ENG.fromCache ? 'Game engine ready (loaded from your browser\'s saved copy). Waiting for the other player...' : 'Game engine ready. Waiting for the other player...';
     const pct = dl && ENG.total ? Math.min(100, Math.round(ENG.loaded * 100 / ENG.total)) : (starting ? 100 : (ENG.up ? 100 : 0));
     const show = !!text && ENG.phase !== 'idle';
     for (const id of ['prog', 'over']) {
@@ -74,12 +74,88 @@
     const stage = $('stage'); if (stage) stage.classList.toggle('parked', !connected);
     window.__mtgView = { text, pct, connected, phase: ENG.phase, up: ENG.up, duel: ENG.duel, fromCache: ENG.fromCache };
   }
+  // stall detector: friend play that is connected but has not reached the duel after 25 s says exactly where it is stuck
+  setInterval(() => {
+    const d = $('diag'); if (!d) return;
+    if (!st.solo && W.state() === 'connected' && !ENG.duel) { if (!connectedAt) connectedAt = Date.now(); } else connectedAt = 0;
+    const stuck = connectedAt && Date.now() - connectedAt > 25000;
+    d.hidden = !stuck; if (!stuck) return;
+    let rel = ''; try { rel = JSON.stringify(W.stats()); } catch (_e) { /* ignore */ }
+    d.textContent = 'Taking too long. Screenshot this and send it to Casey.\nrole=' + W.role() + ' link=' + W.phase() + ' engine=' + ENG.phase + ' up=' + ENG.up + ' duel=' + ENG.duel + '\nnet=' + rel + '\nengine said: ' + ENGLOG.slice(-4).join(' | ') + '\nisolated=' + window.crossOriginIsolated + ' ua=' + navigator.userAgent.slice(0, 90);
+  }, 2000);
   W.onState = () => { try { renderEngine(); } catch (_e) { /* ignore */ } };
   // lines the engine prints: its first state means it has drawn, the duel phase means the match is on
+  const ENGLOG = []; let connectedAt = 0;
   window.__mtgEngLine = function (t) {
+    if (!/failed to load|GL emulation|Selected soundtrack|^sound\//.test(t)) { ENGLOG.push(String(t).slice(0, 160)); if (ENGLOG.length > 12) ENGLOG.shift(); }
     if (!ENG.up && /entergamestate:/.test(t)) { ENG.up = true; ENG.phase = 'up'; renderEngine(); }
     if (!ENG.duel && /enterduelphase:play/.test(t)) { ENG.duel = true; renderEngine(); }
   };
+
+
+  // ---- saved profile / decks / settings (single player) -------------------------------------------------------------
+  // Wagic keeps everything the player makes in /Res/profiles, /Res/player and /Res/settings. Those live in the engine's in-memory file system,
+  // so this saves them to IndexedDB (a few small files) and puts them back before the engine starts. Only files that differ from what the
+  // engine package shipped are stored, plus a note of shipped files the player deleted.
+  const PERSIST_DIRS = ['/Res/profiles', '/Res/player', '/Res/settings'];
+  const Persist = { pristine: null, timer: 0, on: false, lastSave: 0, stats: { restored: 0, saved: 0, err: '' } };
+  function idb() {
+    return new Promise((res, rej) => {
+      let r; try { r = indexedDB.open('wagic-userdata', 1); } catch (e) { rej(e); return; }
+      r.onupgradeneeded = () => r.result.createObjectStore('files');
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    });
+  }
+  const idbAll = (db) => new Promise((res, rej) => { const o = {}; const c = db.transaction('files').objectStore('files').openCursor(); c.onsuccess = () => { const k = c.result; if (k) { o[k.key] = k.value; k.continue(); } else res(o); }; c.onerror = () => rej(c.error); });
+  function fnv(u8) { let h = 2166136261 >>> 0; for (let i = 0; i < u8.length; i++) { h ^= u8[i]; h = Math.imul(h, 16777619) >>> 0; } return u8.length + ':' + h; }
+  function walk(FS, dir, out) {
+    let names; try { names = FS.readdir(dir); } catch (_e) { return; }
+    for (const n of names) {
+      if (n === '.' || n === '..') continue;
+      const p = dir + '/' + n; let s; try { s = FS.stat(p); } catch (_e) { continue; }
+      if (FS.isDir(s.mode)) walk(FS, p, out); else { try { out[p] = FS.readFile(p); } catch (_e) { /* ignore */ } }
+    }
+  }
+  function snapshot(FS) { const files = {}; for (const d of PERSIST_DIRS) walk(FS, d, files); return files; }
+  function mkdirsOf(FS, path) { const parts = path.split('/').slice(1, -1); let cur = ''; for (const s of parts) { cur += '/' + s; try { FS.mkdir(cur); } catch (_e) { /* exists */ } } }
+  async function persistRestore(M) {
+    // runs while the engine is held back by a run dependency; waits for the engine's own data package, then lays the saved files over it
+    for (let i = 0; i < 3000 && !(M.FS && (() => { try { M.FS.stat('/Res/rules/classic.txt'); return true; } catch (_e) { return false; } })()); i++) await new Promise((r) => setTimeout(r, 20));
+    const FS = M.FS;
+    let saved = {};
+    try { saved = await idbAll(await idb()); } catch (e) { Persist.stats.err = 'open: ' + e; }
+    Persist.pristine = {};
+    const orig = snapshot(FS);
+    for (const k in orig) Persist.pristine[k] = fnv(orig[k]);
+    let n = 0;
+    for (const k in saved) {
+      const v = saved[k];
+      try {
+        if (v === null) { try { FS.unlink(k); } catch (_e) { /* not there */ } continue; }
+        mkdirsOf(FS, k); FS.writeFile(k, new Uint8Array(v)); n++;
+      } catch (_e) { /* skip one bad file */ }
+    }
+    if (!('/Res/settings/options.txt' in saved)) { try { FS.writeFile('/Res/settings/options.txt', 'Lang=en\n'); } catch (_e) { /* ignore */ } }
+    Persist.stats.restored = n;
+  }
+  async function persistSave() {
+    const M = window.Module; if (!M || !M.FS || !Persist.pristine) return;
+    try {
+      const now = snapshot(M.FS), rows = {};
+      for (const k in now) { if (Persist.pristine[k] !== fnv(now[k])) rows[k] = now[k].slice().buffer; }
+      for (const k in Persist.pristine) if (!(k in now)) rows[k] = null;
+      const db = await idb();
+      await new Promise((res, rej) => { const tx = db.transaction('files', 'readwrite'), os = tx.objectStore('files'); os.clear(); for (const k in rows) os.put(rows[k], k); tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+      Persist.stats.saved = Object.keys(rows).length; Persist.lastSave = Date.now();
+    } catch (e) { Persist.stats.err = 'save: ' + e; }
+  }
+  function persistStart() {
+    if (Persist.on) return; Persist.on = true;
+    Persist.timer = setInterval(persistSave, 5000);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') persistSave(); });
+    window.addEventListener('pagehide', persistSave);
+  }
+  window.__mtgPersist = Persist; window.__mtgPersistSave = persistSave;
 
   async function loadEngine() {
     const useFake = q.get('fake') === '1';
@@ -111,6 +187,7 @@
       M.getPreloadedPackage = () => data.buf;
       M.wasmBinary = wasm.buf;
       (M.preRun = M.preRun || []).push(() => { try { M.FS.mkdirTree('/Res/settings'); M.FS.writeFile('/Res/settings/options.txt', 'Lang=en\n'); } catch (_e) { /* the engine then shows its language list and the menu auto-start picks one */ } });
+      if (st.solo) (M.preRun = M.preRun || []).unshift(() => { M.addRunDependency('wagic-persist'); persistRestore(M).catch(() => {}).then(() => { persistStart(); M.removeRunDependency('wagic-persist'); }); });
       ENG.phase = 'start'; renderEngine();
       addScript();
     } catch (e) {
@@ -160,13 +237,16 @@
     }
   }
 
+  function solo() { st.solo = true; show('setup', false); loadEngine(); renderEngine(); }
   function hostNew(room) { $('hostBtn').disabled = true; say('Opening your game...'); start('host', room || N().makeCode(5, 'mtg')); }
 
   function init() {
     $('hostBtn').addEventListener('click', () => hostNew());
+    $('soloBtn').addEventListener('click', solo);
+    if (q.get('solo') === '1') solo();
     $('copyBtn').addEventListener('click', () => { const i = $('invite'); i.select(); try { navigator.clipboard.writeText(i.value); } catch (_e) { document.execCommand('copy'); } say('Link copied.'); });
     const np = q.get('np');
-    if (np && q.get('join') === '1') { show('hostRow', false); say('Joining ' + np + '...'); start('guest', np); }
+    if (np && q.get('join') === '1') { show('hostRow', false); show('soloNote', false); say('Joining ' + np + '...'); start('guest', np); }
     else if (np && q.get('host') === '1') hostNew(np);
     // test seams (net=local only): a lossy link, and a fast resend timer
     if (transport === 'local' && q.get('drop')) W._testDrop(parseFloat(q.get('drop')));
