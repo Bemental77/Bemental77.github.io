@@ -108,7 +108,7 @@ export function createScene(opts) {
   // falls back to the old lunge + blink. The animator's sides are SCREEN sides: 0 = the player's battler (bottom left), 1 = the foe's (top right).
   let animator = opts.animator || null;
   const animCfg = () => { const c = opts.anim && typeof opts.anim.get === 'function' ? opts.anim.get() : opts.anim; return c && c.on ? c : null; };
-  const A = { run: null, step: null, n: 0, seed: (opts.animSeed >>> 0) || 1, mon: [null, null], balls: [null, null], recalled: -1, ballOk: null, charging: [0, 0], hidden: [false, false], spInfo: new Map(), log: [], notes: [], coverage: { exact: 0, approx: 0, fallback: 0, none: 0 }, byId: {}, played: 0, sounds: 0, cries: 0, sysPlayed: 0, lastMon: [null, null], sysLog: [], skipped: 0, mute: false, skipReq: false };
+  const A = { run: null, step: null, n: 0, seed: (opts.animSeed >>> 0) || 1, mon: [null, null], balls: [null, null], recalled: -1, ballOk: null, charging: [0, 0], hidden: [false, false], doll: [null, null], spInfo: new Map(), log: [], notes: [], coverage: { exact: 0, approx: 0, fallback: 0, none: 0 }, byId: {}, played: 0, sounds: 0, cries: 0, sysPlayed: 0, lastMon: [null, null], sysLog: [], skipped: 0, mute: false, skipReq: false };
   const screenSide = (side) => (side === viewSide ? 0 : 1);
   const speciesAnim = (sp) => { let v = A.spInfo.get(sp); if (v === undefined) { try { v = speciesAnimInfo(ui.rom, sp); } catch (_e) { v = null; } A.spInfo.set(sp, v); } return v; };
   const animMix = (a, b) => ((Math.imul(a ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(b + 0x7f4a7c15, 0xc2b2ae35)) >>> 0);
@@ -389,7 +389,7 @@ export function createScene(opts) {
         case 'drain': qMsg('drained', roles(e.s ^ 1)); break;
         case 'recoil': if (e.crash) qMsg('crashed', roles(e.s)); break;
         case 'endure': qMsg('endured', roles(e.s)); break;
-        case 'sub-set': qMsg('subset', roles(e.s)); break;
+        case 'sub-set': { qMsg('subset', roles(e.s)); const sa = lastAnimStep(); if (sa) sa.captureDoll = e.s; break; }          // the ROM's Substitute run ends with the DOLL on the user's spot: its last frame is kept as the sprite while the Substitute stands
         case 'sub-damage': {
           // the 2nd, 3rd... hit of a multi-hit move that lands on a Substitute animates again too (the first hit's animation was queued at move-use)
           let pj = i - 1; while (pj >= 0 && evs[pj].t === 'crit') pj--;
@@ -397,7 +397,7 @@ export function createScene(opts) {
           if (pv && ((pv.t === 'damage' && pv.s === e.s && pv.src === 'move') || (pv.t === 'sub-damage' && pv.s === e.s))) { let mj = pj; while (mj >= 0 && evs[mj].t !== 'move-use') mj--; if (mj >= 0) qAnim('move', evs[mj].mv, e.s ^ 1, e.s); }
           qMsg('subtook', roles(e.s, { other: monName(e.s, false) })); break;
         }
-        case 'sub-break': qMsg('subfaded', roles(e.s)); break;
+        case 'sub-break': qCall(() => { A.doll[e.s] = null; }); qMsg('subfaded', roles(e.s)); break;
         case 'destiny-bond': qMsg('destiny', roles(e.s)); break;
         case 'wish': qAnim('general', GENERAL.WISH_HEAL, e.s, e.s); qMsg(e.hw === 1 ? 'wish.heal' : e.hw === 2 ? 'wish.lunar' : 'wishcame', roles(e.s, { b1: P[e.s].name, other: monName(e.s, false) })); break;       // hw 1 = Healing Wish, 2 = Lunar Dance (their own ROM lines); no hw = Wish
         case 'future-sight': qMsg('tookattack', roles(e.s, { b1: moveName(e.mv) })); qAnim('general', GENERAL.FUTURE_SIGHT_HIT, e.s ^ 1, e.s); break;
@@ -818,8 +818,24 @@ export function createScene(opts) {
     if (st.fb === 'lunge' && (avail === 'none' || avail === 'fallback' || !cfg || !animator)) { st.t = 'lunge'; st.side = st.a; st.n = 0; }
   }
   function settleHide(st) { if (st.hideAfter) for (const s of st.hideAfter) A.hidden[s] = true; if (st.showAfter) { A.hidden[0] = false; A.hidden[1] = false; } if (st.morph) for (const m of st.morph) { if (S.disp[m.side]) S.disp[m.side].species = m.sp; } st.hideAfter = st.showAfter = st.morph = undefined; }
+  // the doll: the run's last frame drawn over two different backdrops; a pixel that differs is background, one that does not is the doll (OBJ pixels are opaque). 64 x 64 at the spot the Pokemon's own sprite stands.
+  function captureDoll(run, side) {
+    try {
+      const fill = (rgb) => { const d = new Uint8Array(240 * 160 * 4); for (let i = 0; i < d.length; i += 4) { d[i] = rgb[0]; d[i + 1] = rgb[1]; d[i + 2] = rgb[2]; d[i + 3] = 255; } run.draw({ data: d, width: 240, height: 160 }); return d; };
+      const a = fill([255, 0, 255]), b = fill([0, 255, 0]);
+      const bi = battlerInfo(side), bx = Math.round(bi.x - 32), by = Math.round(bi.y - 32), out = new Uint8Array(64 * 64 * 4);
+      let n = 0;
+      for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) {
+        const sx = bx + x, sy = by + y; if (sx < 0 || sx >= 240 || sy < 0 || sy >= 160) continue;
+        const i = (sy * 240 + sx) * 4, o = (y * 64 + x) * 4;
+        if (a[i] === b[i] && a[i + 1] === b[i + 1] && a[i + 2] === b[i + 2]) { out[o] = a[i]; out[o + 1] = a[i + 1]; out[o + 2] = a[i + 2]; out[o + 3] = 255; n++; }
+      }
+      return n > 200 ? { rgba: out } : null;          // fewer opaque pixels than a doll has: the run drew nothing there, keep the Pokemon's own sprite
+    } catch (e) { A.log.push('doll capture threw: ' + String(e && e.message ? e.message : e).slice(0, 80)); return null; }
+  }
   function endMoveAnim(st) {
     settleHide(st);
+    if (st.captureDoll !== undefined) { if (st.run) A.doll[st.captureDoll] = captureDoll(st.run, st.captureDoll); st.captureDoll = undefined; }
     if (st.run && st.kind === 'special' && (st.id === SPECIAL.SWITCH_OUT_PLAYER_MON || st.id === SPECIAL.SWITCH_OUT_OPPONENT_MON)) A.recalled = st.a;
     if (st.run && st.run.error) A.log.push('run error ' + st.kind + ':' + st.id + ': ' + String(st.run.error && st.run.error.message ? st.run.error.message : st.run.error).slice(0, 80));
     st.run = null; if (A.step === st) A.step = null;
@@ -1173,8 +1189,8 @@ export function createScene(opts) {
         else if (hooks.onSendOut) hooks.onSendOut(st.side, st.mon.species, st.mon);
         break;
       }
-      case 'slideout': A.hidden[st.side] = false; if (sysEventStart(st, 'recall')) break; st.n = A.recalled === st.side ? SLIDE_FRAMES - 1 : 0; A.recalled = -1; break;      // AN1: the animator's recall already took the Pokemon off the screen
-      case 'faint': A.hidden[0] = false; A.hidden[1] = false; st.n = 0; if (hooks.onFaint && !st.restarted) hooks.onFaint(st.side, S.disp[st.side] ? S.disp[st.side].species : 0); sysEventStart(st, 'faint'); break;
+      case 'slideout': A.hidden[st.side] = false; A.doll[st.side] = null; if (sysEventStart(st, 'recall')) break; st.n = A.recalled === st.side ? SLIDE_FRAMES - 1 : 0; A.recalled = -1; break;      // AN1: the animator's recall already took the Pokemon off the screen
+      case 'faint': A.hidden[0] = false; A.hidden[1] = false; A.doll[st.side] = null; st.n = 0; if (hooks.onFaint && !st.restarted) hooks.onFaint(st.side, S.disp[st.side] ? S.disp[st.side].species : 0); sysEventStart(st, 'faint'); break;
       case 'end': S.ended = true; break;
       default: break;
     }
@@ -1826,6 +1842,7 @@ export function createScene(opts) {
     if (d.scale !== undefined && d.scale !== 1) { o.scaleX = d.scale; o.scaleY = d.scale; }
     // AN1: while an animation runs it draws BOTH Pokemon (displaced, scaled, rotated, blended and tinted as the ROM script says; ANIM.md "draw", and since AN2's round 2
     // the other Pokemon of a self-targeting run too: ctx.bystander), so the scene's own sprites stand down. The healthboxes and the text box stay the scene's.
+    if (A.doll[side] && !fxRun()) o.doll = A.doll[side];
     if (A.hidden[side]) o.visible = false;                     // off screen in the semi-invulnerable turn (Fly ...): S.disp[].visible stays true, or startMoveAnim would cancel every animation that involves it
     if (fxRun()) {
       o.visible = false;

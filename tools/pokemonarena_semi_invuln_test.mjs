@@ -48,7 +48,7 @@ function scenario(mine, theirs, seed, onTick, maxTicks = 6000) {
   const scene = SC.createScene({ ui, pack, text, ctl, viewSide: 0, env: 0, textSpeed: 'fast', meta: [A.meta, Bt.meta], trainer: 'CPU', playerName: 'You', anim: cfg, animator, animSeed: seed, sysClock: (cpu) => cpu.icount / 1000 });
   const ai = AI.createAi({ pack, level: 'normal', seed: seed ^ 0x5bd1e995 });
   const want = mvId(mine[0]);
-  scene.S.auto = { ai, decide(req) { const def = ai.choose(req, ctl.view(0), { previewInfo: { foe: ctl.previewInfo[1] } }); if (process.env.ARENA_DEBUG && req.phase === 'move' && !scenario.dbg) { scenario.dbg = 1; console.log('want', want, 'req.moves', JSON.stringify(req.moves).slice(0, 300)); } if (process.env.ARENA_DEBUG && req.phase === 'preview') console.log('preview req', JSON.stringify(req).slice(0, 400), 'def', JSON.stringify(def)); if (req.phase === 'preview') return { kind: 'preview', order: [0, 1, 2] };          // slot 0 (the one that knows the move) leads
+  scene.S.auto = { ai, decide(req) { const def = ai.choose(req, ctl.view(0), { previewInfo: { foe: ctl.previewInfo[1] } }); if (req.phase === 'preview') return { kind: 'preview', order: [0, 1, 2] };          // slot 0 (the one that knows the move) leads
     if (req.phase === 'move') { const m = req.moves.find((x) => (x.id !== undefined ? x.id : x.mv) === want && !x.disabled); if (m) return { kind: 'move', slot: m.slot }; } return def; } };
   ctl.start(); scene.begin();
   const trace = [];
@@ -90,12 +90,36 @@ for (const name of (process.env.ARENA_ONLY ? process.env.ARENA_ONLY.split(',') :
   const run1 = contiguous(first), after1 = second.filter((x) => x.n > run1[run1.length - 1].n), run2 = after1.length ? contiguous(after1) : [];
   if (!run2.length) { ok(false, name + ': a strike run follows the charge run'); continue; }
   const lastFirst = run1[run1.length - 1].n, firstSecond = run2[0].n, lastSecond = run2[run2.length - 1].n;
-  if (process.env.ARENA_DEBUG) console.log(name, 'first n', first.map((x) => x.n).filter((_, i, a) => i === 0 || a[i] - a[i - 1] > 1).join(','), 'second n', second.map((x) => x.n).filter((_, i, a) => i === 0 || a[i] - a[i - 1] > 1).join(','), 'seed', r.seed);
   const between = trace.filter((x) => x.n > lastFirst && x.n < firstSecond && !x.animRunning);
   const drawn = between.filter((x) => x.playerVisible);
   ok(between.length > 0 && drawn.length === 0, name + ': the user is OFF SCREEN for the whole semi-invulnerable turn (not drawn on the ground)', 'ticks between ' + between.length + ', drawn on the ground ' + drawn.length);
   const after = trace.filter((x) => x.n > lastSecond && x.n < lastSecond + 40 && !x.animRunning);
   ok(after.length > 0 && after.every((x) => x.playerVisible), name + ': the user is back on screen after the strike', 'ticks ' + after.length + ', hidden ' + after.filter((x) => !x.playerVisible).length);
+}
+
+/* ------------------------------------------------------------------------------ SCENE: a Substitute stands as the DOLL */
+if (!process.env.ARENA_ONLY) {
+  const id = mvId('Substitute');
+  let done = false;
+  for (let seed = 3; seed < 3 + 40 && !done; seed++) {
+    let animEnd = -1, withDoll = null, plain = null;
+    let sc; try { sc = scenario(['Substitute'], ['Splash'], seed, (row, tr, scene) => {
+      if (row.step.startsWith('moveanim:move:' + id) && row.step.endsWith(':me')) animEnd = row.n;
+      else if (animEnd >= 0 && row.n > animEnd && withDoll === null && scene.view().player && scene.view().player.doll) {          // the first tick the user is drawn as the doll
+        const v = scene.view(); const f0 = ui.render(v); withDoll = { doll: !!(v.player && v.player.doll), frame: { width: f0.width, height: f0.height, rgba: Uint8Array.from(f0.rgba) } };   // render() reuses its buffer: copy
+        const v2 = scene.view(); if (v2.player) delete v2.player.doll; plain = ui.render(v2);
+        if (process.env.ARENA_OUT) { fs.mkdirSync(process.env.ARENA_OUT, { recursive: true }); import(pathToFileURL(path.join(here, 'arena_png.mjs')).href).then((P) => { const f = withDoll.frame, k = P.scaleRGBA(f.width || 240, f.height || 160, f.rgba, 3); P.writePNG(path.join(process.env.ARENA_OUT, 'doll_scene.png'), k.width, k.height, k.rgba); }); }
+      }
+      return withDoll !== null ? 'stop' : undefined;
+    }); } catch (e) { if (/no species can learn/.test(String(e.message))) { console.log('skip Substitute', String(e.message)); done = true; } continue; }
+    if (withDoll !== null) {
+      done = true;
+      ok(withDoll.doll, 'Substitute: the user stands as the DOLL after the move (view.player.doll)', 'seed ' + seed);
+      let diff = 0; const a = withDoll.frame.rgba, b = plain.rgba; for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) diff++;
+      ok(diff > 500, 'Substitute: the drawn frame differs from the plain-sprite frame (the doll is DRAWN)', 'differing bytes ' + diff);
+    }
+  }
+  ok(done, 'Substitute: a battle was found that shows the doll');
 }
 
 /* ------------------------------------------------------------------------------ SCENE: Transform keeps the copied sprite */

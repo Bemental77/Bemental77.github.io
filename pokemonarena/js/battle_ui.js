@@ -630,7 +630,8 @@ export function createBattleUi(rom) {
     const x = c[0] - 32 + (mon.dx | 0), y = cy - 32 + (mon.dy | 0);
     const drop = mon.drop | 0;
     // send-out / recall: the sprite is mixed toward white (mon.tint 0..16, 16 = solid white silhouette), the way a ball opens
-    let px = mon.tint > 0 ? whiten(sp.rgba, Math.min(16, mon.tint | 0) / 16) : sp.rgba;
+    const baseRGBA = mon.doll ? mon.doll.rgba : sp.rgba;          // behind a Substitute: the doll (captured from the ROM's own run) stands where the Pokemon does
+    let px = mon.tint > 0 ? whiten(baseRGBA, Math.min(16, mon.tint | 0) / 16) : baseRGBA;
     // AN1: a running move animation may tint the sprite (fxTint: a number 0..16 mixes toward white, or [r, g, b, k]), scale / rotate it (scaleX, scaleY, rot) and blend it (alpha)
     if (mon.fxTint) px = tintSprite(px, mon.fxTint);
     if (mon.scaleX !== undefined || mon.scaleY !== undefined || mon.rot || mon.alpha !== undefined) {

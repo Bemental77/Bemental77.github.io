@@ -963,3 +963,20 @@ The runaway case, move 502, burns the 64,000,000-instruction frame budget in ~1.
 * The real main loop draws Random() twice per iteration, and an iteration longer than a frame (lag) leaves a half-done hardware frame whose Random() counter has not advanced.
 * The hack's smol graphics decoder allocates a temporary buffer as large as the output; on a 12 KB terrain stream a heap that is 2 KB too tight fails into the ROM's assertion loop.
 * The real battle's gSprites layout: healthboxes / shadows in 0-5 and 60-63, the player's mon in 9, the foe's in 11 (7 in a wild battle).
+
+## Round 12 -- the 2026-12-11 audit: semi-invulnerable turns, the Substitute doll, immune / capped moves (read this before touching `A.hidden`, `A.doll`, `ctx.turn`)
+
+Four defects found by reading the scene against the ROM's own scripts (tests: `tools/pokemonarena_semi_invuln_test.mjs`, each with a negative control run against the pre-fix tree).
+
+| defect | measured | fix |
+|---|---|---|
+| Fly / Dig / Dive / Bounce / Shadow Force / Phantom Force / Sky Drop: the user was drawn on the ground in the semi-invulnerable turn | the ROM's turn-0 script ends with the user (and Sky Drop's target) at `visible = 0` and relies on that lasting into turn 2; the scene redrew the plain sprite (8 of 8 ticks on the pre-fix tree for Fly, 6 of 6 for Dig) | `A.hidden[side]` (set when the charge move's animation step ends, cleared when the strike's does, on a faint, a slide-out or `volatile-end airborne`); `monView` hides the sprite from it and the run is started with `ctx.<battler>.hidden`. **S.disp[].visible must stay true**: `startMoveAnim` treats `visible === false` as "away" and cancels every animation involving it |
+| the strike turn replayed the charge animation | `ctx.turn` was forwarded and never read; the script's `ifelse` (opcode 0x11) reads bit 0 of the byte at `A.anim + 0x20` (Fly 41 frames at turn 0, 65 at turn 1; Dig 191 / 65; Dive 115 / 90; Bounce 62 / 52) | `Run` writes `ctx.turn` there (move_anim.js) |
+| a charging user that could not act on its strike turn (flinch, sleep, ...) stayed semi-invulnerable and struck for free a turn later | engine probe: `sinv` / `chg` still set after `cant-move` | `engine.js` cancels the charge (and a Sky Drop target's `held`) and emits `volatile-end airborne`; Smack Down emits it too |
+| a move the target is immune to played its full animation | ANIM.md round 1: the real game plays none (Toxic vs Snorlax) | `noPlay` also for `immune` (type / airborne / powder / ability, not when a damage event follows: Disguise) and for `stat-fail` max / min (from the decomp's script order, NOT measured) |
+
+The semi-invulnerable hide / show and Transform's `species` ride on the move's own animation step (`hideAfter` / `showAfter` / `morph`): a queue step of their own costs a tick and shifts the pinned system-run starts.
+
+**The Substitute doll** (`A.doll[side]`): the ROM's Substitute run ends with the doll on the user's spot. `captureDoll` renders the run's last frame over a magenta and a green backdrop and keeps the 64 x 64 pixels that do not change (an OBJ pixel is opaque, the backdrop is not), `monView` hands it to `drawMon` as `doll`, and `sub-break` / a faint / a slide-out clears it. Known gap: while ANOTHER animation runs, the run draws the plain sprite (the doll is back when it ends); the ROM's own SUBSTITUTE_TO_MON transition is not played at a break.
+
+`anim_scene.golden.json`: `counts.8` was re-baselined on purpose (that battle uses Substitute; the capture calls `run.draw` twice, which the stub counts). Foe switch hold: the opponent's mid-battle "went back" / "sent out" lines hold 6 frames instead of 36 (`SWITCH_HOLD`; the 36 is an EYE value, FIDELITY.md): a foe pivot switch 351 -> 291 ticks (5.88 -> 4.87 s), 0 ticks waited on the pre-roll. The opening keeps its pacing.
