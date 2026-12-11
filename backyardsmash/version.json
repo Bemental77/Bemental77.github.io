@@ -1,9 +1,9 @@
 {
- "build": "974713dc7b",
+ "build": "3c9c369c48",
  "files": {
   "app.js": "0c33782aa4",
-  "audiobar.css": "aa88733e23",
-  "audiobar.js": "95b4e55e35",
+  "audiobar.css": "61a36e3a27",
+  "audiobar.js": "e3416cec88",
   "engine/ai.js": "efdcd755df",
   "engine/audio.js": "68a9e976cc",
   "engine/battle.js": "d9b1c70bf8",
@@ -24,7 +24,7 @@
   "engine/sprites.js": "7c6f26d223",
   "engine/stagedata.js": "50e2cd6b45",
   "engine/stagedraw.js": "2b2fb31e3f",
-  "engine/touch.js": "7114b215f4",
+  "engine/touch.js": "e4a93c56a7",
   "football.css": "223417699b",
   "isoui.css": "88117afe2a",
   "lockstep.js": "4f75c9ca0e",
@@ -65,7 +65,7 @@
   "soundpanel.js": "7f22fe389c",
   "storekit.js": "8e4824a5a3",
   "style.css": "82bfbfe7ac",
-  "touch.css": "ea8d02c570",
+  "touch.css": "485b70b4b4",
   "trainercard.js": "c7012b6af1",
   "trophies.js": "0d2ed08638"
  }

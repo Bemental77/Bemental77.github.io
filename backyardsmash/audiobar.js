@@ -50,8 +50,23 @@ export async function initAudioBar(app) {
   const out = h('output', { class: 'ab-val', for: 'abVolume', 'aria-hidden': 'true' });
   const snd = h('button', { type: 'button', class: 'ab-btn ab-snd', id: 'abSound', 'aria-haspopup': 'dialog', 'aria-expanded': 'false', 'aria-label': 'Sound settings', title: 'Sound settings (Master, Music, Effects, Voices)' });
   snd.innerHTML = ICON_SOUND;
-  const el = h('div', { id: 'audioBar', class: 'audiobar', role: 'group', 'aria-label': 'Sound' }, mute, range, out, snd);
+  // the hide / show button: only visible in a touch fight (audiobar.css), where the bar starts hidden so it is never in the way of the controls
+  const tog = h('button', { type: 'button', class: 'ab-btn ab-tog', id: 'abToggle', 'aria-expanded': 'false', 'aria-label': 'Show the volume controls', title: 'Volume' });
+  tog.innerHTML = '<span class="iso-ico">VOL</span>';
+  const el = h('div', { id: 'audioBar', class: 'audiobar', role: 'group', 'aria-label': 'Sound', 'data-open': '0' }, tog, mute, range, out, snd);
   body.append(el);
+  let idleT = 0;
+  const setOpen = on => {
+    clearTimeout(idleT);
+    el.dataset.open = on ? '1' : '0';
+    tog.firstChild.textContent = on ? 'HIDE' : 'VOL';
+    tog.setAttribute('aria-expanded', on ? 'true' : 'false');
+    tog.setAttribute('aria-label', on ? 'Hide the volume controls' : 'Show the volume controls');
+    if (on) idleT = setTimeout(function again() { if (isSoundPanelOpen() || el.matches(':active, :focus-within')) idleT = setTimeout(again, 2500); else setOpen(false); }, 5000);
+  };
+  tog.addEventListener('click', e => { setOpen(el.dataset.open !== '1'); if (e.detail > 0) tog.blur(); });
+  for (const t of ['pointerdown', 'input', 'click']) el.addEventListener(t, () => { if (el.dataset.open === '1') setOpen(true); });   // any use keeps it open for another 5 s
+  app.on('screen', () => setOpen(false));   // every screen starts with the bar put away (it only matters in a touch fight)
 
   // the page under the bar (the game, the touch controller) must not take a press on the bar for its own
   el.addEventListener('pointerdown', e => e.stopPropagation());

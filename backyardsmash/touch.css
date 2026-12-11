@@ -3,6 +3,9 @@
 
 /* ---------------- the pad in a fight */
 .tp { --u: calc(clamp(44px, 12vmin, 82px) * var(--tps, 1)); --tp-safe-l: max(env(safe-area-inset-left, 0px), 8px); --tp-safe-r: max(env(safe-area-inset-right, 0px), 8px); --tp-safe-b: max(env(safe-area-inset-bottom, 0px), 6px); --tp-safe-t: max(env(safe-area-inset-top, 0px), 8px); }
+/* engine/touch.js measures the safe areas through this 0 x 0 probe (its padding) and sizes the whole layout in pixels (--u, the button grid, --bw); see TouchPad._solve */
+.tp .tp-probe { position: absolute; left: 0; top: 0; width: 0; height: 0; visibility: hidden; pointer-events: none; padding: var(--tp-safe-t) var(--tp-safe-r) var(--tp-safe-b) var(--tp-safe-l); box-sizing: content-box; }
+.tp .tp-base { width: calc(var(--u) * var(--bw, 3.3)); height: calc(var(--u) * var(--bw, 3.3)); }
 .tp .tp-zone { left: 0; right: auto; width: 46%; }
 .tp.lefty .tp-zone { left: auto; right: 0; }
 .tp .tp-base { left: calc(var(--tp-safe-l) + var(--sx, .6) * var(--u)); right: auto; bottom: calc(var(--tp-safe-b) + var(--sy, .5) * var(--u)); opacity: calc(var(--tpo, .8) * .4); }
@@ -17,7 +20,7 @@
 .tp.nohints .tp-sub { display: none; }
 .tp .tp-btn:focus { outline: none; }
 /* big hit areas: the finger lands on the ball or just beside it (the box grows 14% on every side, invisible; the nearest button wins by stacking order) */
-.tp .tp-btn:not(.tp-mini)::after { content: ''; position: absolute; inset: -14%; border-radius: 50%; }
+.tp .tp-btn:not(.tp-mini)::after { content: ''; position: absolute; inset: -6%; border-radius: 50%; }   /* 6% (not more): two neighbours' hit areas never overlap (the grid keeps >= 10 px between the balls) */
 .tp .tp-mini::after { content: ''; position: absolute; inset: -8px; }
 
 /* the two corners: bigger than before, never under the cluster, always the topmost thing in the pad */
@@ -28,10 +31,15 @@
 .tp .tp-mini.tp-pause { right: max(env(safe-area-inset-right, 0px), calc(10px + var(--mx, 0) * var(--u))); left: auto; font-size: calc(var(--u) * .3); }
 .tp .tp-mini.on { opacity: 1; }
 
-/* first-use legend: never takes a touch */
-.tp .tp-legend { position: absolute; z-index: 4; left: 50%; top: calc(var(--tp-safe-t) + 4px); transform: translateX(-50%); max-width: min(56%, 480px); pointer-events: none; opacity: 0; transition: opacity .25s;
+/* the match-only PAUSE (a touch screen with no touch player) is the same size and place as the pad's PAUSE, so the audio bar can sit beside it */
+.tp-pause-only { width: 84px; height: 48px; }
+/* a phone held upright in a fight: the "Turn your phone sideways" hint stays up the whole time (style.css fades it after 7 s); the controls still work and clear the HUD (engine/touch.js raises them above the plates) */
+@media (orientation: portrait) { body[data-touch="1"][data-screen="battle"] .rotate-hint { animation: none; opacity: 1; visibility: visible; top: calc(max(8px, env(safe-area-inset-top)) + 118px); } }   /* below the opened audio bar (audiobar.css puts it on its own row at 54 px) */
+/* first-use legend: never takes a touch; kept clear of TAUNT (left) and of PAUSE + the volume button (right) */
+.tp .tp-legend { position: absolute; z-index: 4; left: 50%; top: calc(var(--tp-safe-t) + 4px); transform: translateX(-50%); max-width: min(calc(100% - 330px), 480px); pointer-events: none; opacity: 0; transition: opacity .25s;
   background: #000d; border: 2px solid transparent; padding: 6px 12px 7px; color: #fff; font: 19px / 1.2 bysbody; text-align: left; }
 .tp .tp-legend.show { opacity: 1; }
+@media (orientation: portrait) { .tp .tp-legend { max-width: calc(100% - 20px); top: calc(var(--tp-safe-t) + 160px); } }
 .tp .tp-lg-h { font-weight: 900; letter-spacing: .12em; color: #f8f000; font-size: 1.05em; }
 .tp .tp-lg-k { display: inline-block; min-width: 3.4em; margin-right: .6em; color: #f8f000; }
 .tp .tp-lg-f { margin-top: 3px; opacity: .75; font-weight: 600; }

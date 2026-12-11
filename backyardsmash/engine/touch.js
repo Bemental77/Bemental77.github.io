@@ -43,6 +43,19 @@ const BUTTONS = [
 // the two corner buttons: offset (in u) from their own corner. TAUNT is anchored top-left, PAUSE top-right.
 const MINIS = [{ k: 'taunt', name: 'Taunt', dx: 0, dy: 0 }, { k: 'start', name: 'Pause', dx: 0, dy: 0 }];
 const STICK_HOME = { x: 0.6, y: 0.5 };
+// the default button grid (rows from the bottom, [inner, outer] columns): the cluster is solved in pixels from the screen size so that nothing touches the match HUD (see TouchPad._solve)
+const GRID = [['spc', 'atk'], ['smash', 'jump'], ['shield', 'grab']];
+const HIT = 0.06;        // the invisible hit area grows this much (of the diameter) on every side (touch.css .tp-btn::after)
+const BAND_GAP = 6;      // px of clear space kept between a control and the HUD damage plates
+/**
+ * Where the match HUD draws its damage plates on a touch screen, in screen px: engine/render.js drawHUD pulls them into the middle 52% of the width,
+ * along the bottom, ph = 104 s + 12 s of margin tall in canvas units (the canvas is 1280 wide, s = clamp(min(1, canvasH / 720), .55, 2)).
+ * Every touch control keeps clear of this rectangle (test: tools tests + the bounding-box probe in the round report).
+ */
+export function hudBand(w, h) {
+  const cw = 1280, k = w / cw, ch = h / k, s = Math.min(2, Math.max(0.55, Math.min(1, ch / 720)));
+  return { l: w * 0.24, r: w * 0.76, top: h - (104 * s + 12 * s) * k, h: (104 * s + 12 * s) * k };
+}
 const LAYOUT_KEYS = [...BUTTONS.map(b => b.k), ...MINIS.map(b => b.k), 'stick'];
 
 // ---------------------------------------------------------------- settings store
@@ -134,6 +147,7 @@ export class TouchPad {
     this._jumpUntil = 0; this._jumpBreak = false;
     this.root = null; this.visible = true; this._off = [];
     this.editing = false; this.selected = null; this.pointers = 0;
+    this._def = {}; this._uPx = 0; this._band = null;
   }
 
   // ---------------------------------------------------------------- DOM
@@ -163,7 +177,8 @@ export class TouchPad {
       cluster.append(e); this.btns[b.k] = e;
       this._bindButton(e, b.k);
     }
-    root.append(cluster);
+    root.append(cluster); this.cluster = cluster;
+    const probe = this.probe = mk('tp-probe'); probe.setAttribute('aria-hidden', 'true'); root.append(probe);   // 0x0, its padding = the safe areas (touch.css)
 
     // the two corners: always on screen
     const taunt = mk('tp-btn tp-mini tp-taunt'); taunt.textContent = 'TAUNT'; taunt.dataset.k = 'taunt'; taunt.setAttribute('role', 'button'); taunt.setAttribute('aria-label', 'Taunt');
@@ -184,7 +199,9 @@ export class TouchPad {
     win.addEventListener('blur', rel); doc.addEventListener('visibilitychange', rel);
     win.addEventListener('touchend', clr, true); win.addEventListener('touchcancel', clr, true);
     const offP = onPrefs(() => this.applyPrefs());
-    this._off.push(() => { win.removeEventListener('blur', rel); doc.removeEventListener('visibilitychange', rel); win.removeEventListener('touchend', clr, true); win.removeEventListener('touchcancel', clr, true); offP(); });
+    let rq = 0; const relayout = () => { cancelAnimationFrame(rq); rq = win.requestAnimationFrame(() => this.applyPrefs()); };
+    win.addEventListener('resize', relayout); win.addEventListener('orientationchange', relayout);
+    this._off.push(() => { cancelAnimationFrame(rq); win.removeEventListener('resize', relayout); win.removeEventListener('orientationchange', relayout); win.removeEventListener('blur', rel); doc.removeEventListener('visibilitychange', rel); win.removeEventListener('touchend', clr, true); win.removeEventListener('touchcancel', clr, true); offP(); });
     this.applyPrefs();
     const p = getPrefs();
     if (p.legend < 2 && !this.noLegend) { setPrefs({ legend: p.legend + 1 }); this.showLegend(); }
@@ -196,6 +213,7 @@ export class TouchPad {
     for (const f of this._off) f(); this._off = [];
     if (this.root) this.root.remove();
     this.root = null;
+    if (typeof document !== 'undefined' && document.body) document.body.style.removeProperty('--tp-top-r');
   }
   setVisible(v) { this.visible = !!v; if (this.root) this.root.style.display = v ? '' : 'none'; if (!v) this.releaseAll(); }
   setSize(n) { this.size = n || 1; this.applyPrefs(); }
@@ -208,11 +226,64 @@ export class TouchPad {
     r.style.setProperty('--tps', String(this.size));
     r.style.setProperty('--tpo', String(p.opacity));
     r.classList.toggle('lefty', p.leftHanded); r.classList.toggle('fixed', p.stickMode === 'fixed'); r.classList.toggle('nohints', !p.hints);
-    for (const b of BUTTONS) { const e = this.btns[b.k], L = p.layout[b.k] || {}; e.style.setProperty('--dx', String(L.dx != null ? L.dx : b.dx)); e.style.setProperty('--dy', String(L.dy != null ? L.dy : b.dy)); e.style.setProperty('--d', String(b.d * (L.s || 1))); }
+    const S = this._solve();   // the default layout for this screen (null while the pad has no size yet)
+    for (const b of BUTTONS) {
+      const e = this.btns[b.k], L = p.layout[b.k] || {}, d = this._def[b.k] = S ? S.btn[b.k] : { dx: b.dx, dy: b.dy, d: b.d };
+      e.style.setProperty('--dx', String(L.dx != null ? L.dx : d.dx)); e.style.setProperty('--dy', String(L.dy != null ? L.dy : d.dy)); e.style.setProperty('--d', String(d.d * (L.s || 1)));
+    }
     for (const m of MINIS) { const e = this.btns[m.k], L = p.layout[m.k] || {}; e.style.setProperty('--mx', String(L.dx != null ? L.dx : m.dx)); e.style.setProperty('--my', String(L.dy != null ? L.dy : m.dy)); e.style.setProperty('--ms', String(L.s || 1)); }
-    const sh = p.layout.stick || STICK_HOME;
-    r.style.setProperty('--sx', String(sh.x)); r.style.setProperty('--sy', String(sh.y));
+    const sh = p.layout.stick || (S ? S.stick : STICK_HOME);
+    r.style.setProperty('--sx', String(sh.x)); r.style.setProperty('--sy', String(sh.y)); r.style.setProperty('--bw', String(p.layout.stick || !S ? 3.3 : S.stick.bw));
     if (this.stick.id == null) this._place(null);
+    this._publishTop();
+  }
+  /** tell the audio bar (audiobar.css, outside the pad) how much of the top right corner PAUSE takes, so the two never overlap */
+  _publishTop() {
+    if (!this.root || typeof document === 'undefined') return;
+    const rr = this.root.getBoundingClientRect(), pr = this.btns.start.getBoundingClientRect();
+    if (rr.width && pr.width && this.root.parentElement && !this.root.closest('.tpc-stage')) document.body.style.setProperty('--tp-top-r', Math.ceil(rr.right - pr.left + 8) + 'px');
+  }
+  /**
+   * The default layout, in pixels, from the pad's own size. Rules (all measured, never assumed):
+   *  - the button cluster is a 2 x 3 grid (rows from the bottom: B A / C JUMP / SHIELD GRAB) that lives in the outer 24% strip of the width, because the match HUD
+   *    keeps its damage plates in the middle 52% (hudBand); the buttons shrink (never below ~75%) to fit that strip;
+   *  - on a screen too narrow for that (a phone held upright) the cluster instead sits ABOVE the HUD band, using up to half the width;
+   *  - the resting thumb pad keeps its size; when it does not fit beside the plates it is raised above them.
+   * Returns { btn: { k: { dx, dy, d } } (units of u), stick: { x, y, bw }, u, mode } or null.
+   */
+  _solve() {
+    if (!this.root || !this.cluster || !this.probe) return null;
+    const rr = this.root.getBoundingClientRect(), W = rr.width, H = rr.height;
+    if (W < 120 || H < 120) return null;
+    const u = Math.min(82, Math.max(44, 12 * Math.min(W, H) / 100)) * this.size;
+    this._uPx = u; this.root.style.setProperty('--u', u + 'px');
+    const left = !!getPrefs().leftHanded, cr = this.cluster.getBoundingClientRect(), pc = getComputedStyle(this.probe);
+    const sT = parseFloat(pc.paddingTop) || 8, sL = parseFloat(pc.paddingLeft) || 8, sR = parseFloat(pc.paddingRight) || 8, sB = parseFloat(pc.paddingBottom) || 6;
+    const band = this._band = hudBand(W, H), g = Math.max(12, 0.26 * u);   // >= 2 x HIT x the two biggest diameters: the invisible hit areas of two neighbours never touch
+    const outer = left ? sL : sR, inner = left ? sR : sL;
+    const nom = {}; for (const b of BUTTONS) nom[b.k] = b.d * u;
+    const col = [Math.max(nom.atk, nom.jump, nom.grab), Math.max(nom.spc, nom.smash, nom.shield)];
+    const rows = GRID.map(r => Math.max(...r.map(k => nom[k])));
+    const miniH = Math.max(46, u * 1.05), topEnd = sT + miniH + BAND_GAP;
+    const fit = (Cw, Hav) => Math.min(1, (Cw - g) / (col[0] + col[1]), (Hav - 2 * g) / (rows[0] + rows[1] + rows[2]));
+    // 1) the outer strip beside the plates
+    let mode = 'strip', k = fit(W * 0.24 - BAND_GAP - outer, H - sB - topEnd), lift = 0;
+    // 2) too small: sit above the plates instead
+    if (k < 0.75) { mode = 'raised'; lift = Math.max(0, band.h + BAND_GAP - sB); k = fit(W * 0.5 - outer, H - sB - lift - topEnd); }
+    const btn = {}, cw = col.map(c => c * k);
+    GRID.forEach((row, ri) => {
+      const below = rows.slice(0, ri).reduce((a, b) => a + b * k, 0) + ri * g, rh = rows[ri] * k;
+      row.forEach((key, ci) => {          // ci 0 = inner column, 1 = outer column
+        const x = ci === 1 ? cw[0] / 2 : cw[0] + g + cw[1] / 2, y = lift + below + rh / 2;
+        btn[key] = { dx: x / u, dy: y / u, d: nom[key] * k / u };
+      });
+    });
+    // the resting thumb pad
+    const sx = 0.6, avail = W * 0.24 - BAND_GAP - inner;
+    const bw = 3.3;   // the pad keeps its size at every screen (the dead zone and the reach in px do not change); when it does not fit beside the plates it is raised above them
+    let sy = 0.5;
+    if (avail / u - sx < bw) sy = Math.max(0.5, (band.h + BAND_GAP - sB) / u);
+    return { btn, stick: { x: sx, y: sy, bw }, u, mode, k, band };
   }
 
   // ---------------------------------------------------------------- legend
@@ -283,7 +354,7 @@ export class TouchPad {
 
   // ---------------------------------------------------------------- floating stick
   _radius() { const r = this.base.getBoundingClientRect(); return (r.width || 120) / 2; }
-  _u() { return (this.base.getBoundingClientRect().width || 120) / 3.3; }
+  _u() { return this._uPx || (this.base.getBoundingClientRect().width || 120) / 3.3; }
   /** put the stick base centred on page point pt, or on its resting place when null */
   _place(pt) {
     if (!this.root || !this.base) return;
@@ -363,6 +434,10 @@ export class TouchPad {
   /** would this control sit on top of another one? (two buttons on one spot make one of them unreachable) */
   _overlaps(e) {
     const a = e.getBoundingClientRect(), ac = [a.left + a.width / 2, a.top + a.height / 2];
+    if (this._band && this.root) {   // the HUD damage plates (hudBand) are off limits too
+      const rr = this.root.getBoundingClientRect(), b = this._band;
+      if (a.right > rr.left + b.l - BAND_GAP && a.left < rr.left + b.r + BAND_GAP && a.bottom > rr.top + b.top - BAND_GAP) return true;
+    }
     for (const o of this.root.querySelectorAll('.tp-btn, .tp-base')) {
       if (o === e || (o.classList.contains('tp-base') && e.classList.contains('tp-base'))) continue;
       const b = o.getBoundingClientRect(); if (!b.width) continue;
@@ -376,7 +451,7 @@ export class TouchPad {
     this.select(k);
     const p = getPrefs(), L = p.layout[k] || {};
     const b = BUTTONS.find(x => x.k === k), m = MINIS.find(x => x.k === k);
-    const dx = L.dx != null ? L.dx : (b || m).dx, dy = L.dy != null ? L.dy : (b || m).dy;
+    const df = (b && this._def[k]) || b || m, dx = L.dx != null ? L.dx : df.dx, dy = L.dy != null ? L.dy : df.dy;
     this._drag = { k, e, mini: !!m, px: ev.clientX, py: ev.clientY, dx0: dx, dy0: dy, dx, dy, u: this._u() };
   }
   _dragMove(ev) {

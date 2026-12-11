@@ -45,7 +45,21 @@ body:not([data-screen="battle"]):not(:has(.fbg-wrap)) .title-foot { bottom: calc
 /* ---- in a match: top right, beside the pause button, smaller and see-through ---- */
 body[data-screen="battle"] .audiobar, body:has(.fbg-wrap) .audiobar { bottom: auto; top: max(8px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); left: auto; opacity: .82; padding: 2px 4px; gap: 4px; }
 body[data-screen="battle"] .audiobar:hover, body:has(.fbg-wrap) .audiobar:hover, body[data-screen="battle"] .audiobar:focus-within, body:has(.fbg-wrap) .audiobar:focus-within { opacity: 1; }
-body[data-touch="1"][data-screen="battle"] .audiobar, body[data-touch="1"]:has(.fbg-wrap) .audiobar { right: calc(max(10px, env(safe-area-inset-right)) + 62px); }   /* the pause button is 52 px wide at the right edge */
+body[data-touch="1"]:has(.fbg-wrap) .audiobar { right: calc(max(10px, env(safe-area-inset-right)) + 62px); }   /* the pause button is 52 px wide at the right edge */
+/* a touch fight: the bar is HIDEABLE. It starts as ONE small VOL button just left of PAUSE (engine/touch.js publishes how wide PAUSE is as --tp-top-r, 104 px = the match-only PAUSE),
+   tap it to open mute / slider / NN% / MIX, tap HIDE (or wait 5 s) to put it away again. Nothing of it sits on a control or a damage plate. */
+body[data-touch="1"][data-screen="battle"] { --tp-top-r: 104px; }
+body[data-touch="1"][data-screen="battle"] .audiobar { right: var(--tp-top-r); top: max(8px, env(safe-area-inset-top)); opacity: .92; }
+/* a phone held upright: the opened bar spans the width on its own row under PAUSE */
+@media (max-width: 600px) and (min-height: 501px) {
+  body[data-touch="1"][data-screen="battle"] .audiobar[data-open="1"] { left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right)); top: calc(max(8px, env(safe-area-inset-top)) + 54px); }
+  body[data-touch="1"][data-screen="battle"] .audiobar[data-open="1"] .ab-vol { flex: 1 1 auto; width: auto; min-width: 0; }
+}
+.ab-tog { display: none; min-width: 56px; }
+body[data-touch="1"][data-screen="battle"] .ab-tog { display: inline-grid; }
+body[data-touch="1"][data-screen="battle"] .audiobar[data-open="0"] { padding: 0; gap: 0; border-color: transparent; background: transparent; }
+body[data-touch="1"][data-screen="battle"] .audiobar[data-open="0"] > :not(.ab-tog) { display: none; }
+body[data-touch="1"][data-screen="battle"] .audiobar[data-open="0"] .ab-tog { height: 46px; background: #000b; }
 body[data-screen="battle"] .audiobar .ab-vol, body:has(.fbg-wrap) .audiobar .ab-vol { width: 72px; flex: 0 0 auto; min-width: 0; }
 body[data-screen="battle"] .ab-val, body:has(.fbg-wrap) .ab-val { min-width: 38px; }   /* the percent stays on in a match, compact */
 
