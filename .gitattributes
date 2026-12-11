@@ -110,3 +110,7 @@ dreamcast/discs/**/*.gdi filter= diff= merge= -text
 gamecube/recomp/sr/*.bin filter= diff= merge= -text
 # SM64 Daily: Pages must serve the real binary, not an LFS pointer (and the LFS budget is exhausted).
 sm64daily/*.wasm                     filter= diff= merge= -text
+# Wagic by link (magic.html): Pages must serve the real engine, not an LFS pointer (deploy checks out with
+# lfs: false and the LFS budget is exhausted). Same break genesis/n64/sm64daily hit: the blanket *.wasm rule
+# above catches a new page's wasm unless it is overridden here. mtg/wagic.data is plain git (59 MB < 100 MB).
+mtg/*.wasm                           filter= diff= merge= -text
