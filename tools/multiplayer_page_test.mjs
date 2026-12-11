@@ -193,7 +193,7 @@ function judgeGba({ lobbyHtml, room, romlist, solo, gbaHtml, netplaySrc, netplay
   else {
     const vals = Object.values(tags);
     if (new Set(vals).size !== vals.length) regBad.push('two consoles share a tag: ' + JSON.stringify(tags));
-    for (const [k, v] of Object.entries({ gba: 'B', pokemonarena: 'A' })) {
+    for (const [k, v] of Object.entries({ gba: 'B', pokemonarena: 'A', mtg: 'M' })) {
       if (tags[k] !== v) regBad.push(`${k} must be registered as '${v}' (the plan), found ${tags[k] === undefined ? 'nothing' : "'" + tags[k] + "'"}`);
       const owner = Object.keys(tags).find((x) => tags[x] === v && x !== k);
       if (owner) regBad.push(`'${v}' (${k}'s tag) is already ${owner}'s`);
@@ -225,7 +225,7 @@ function judgeGba({ lobbyHtml, room, romlist, solo, gbaHtml, netplaySrc, netplay
   put('gba-room-code-engine', !engBad.length, engBad.length ? engBad.join('; ') : "makeCode(5,'gba') x64 always B and read back as gba; makeCode(5,'pokemonarena') x64 always A; consoleOfCode('B…')=gba, ('A…')=pokemonarena; makeCode(5) on /gba.html and /gba_multiplayer.html starts B, on /pokemonarena.html and /pokemonarena/ starts A");
 
   // no PAGE that loads netplay.js may change console because 'gba' and 'pokemonarena' became keys of a substring match on location.pathname
-  const stripGbaTags = (src) => src.replace(/,\s*gba:\s*'B'/, '').replace(/,\s*pokemonarena:\s*'A'/, '');
+  const stripGbaTags = (src) => src.replace(/,\s*gba:\s*'B'/, '').replace(/,\s*pokemonarena:\s*'A'/, '').replace(/,\s*mtg:\s*'M'/, '');
   const classify = (src, pathname) => {
     try {
       const win = { location: { pathname, search: '', href: 'http://localhost' + pathname }, crypto: webcrypto, console: { log() {}, warn() {}, error() {} } };
