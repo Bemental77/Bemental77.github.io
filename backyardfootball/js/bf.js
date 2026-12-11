@@ -4,6 +4,11 @@
   const $ = id => document.getElementById(id);
   const cv = $('canvas'), qs = new URLSearchParams(location.search);
   const bf = window.bf = { events: [], mode: null, muted: false, volume: 1 };
+  // ?join=CODE = a friend link: a private lobby board where the two players are paired automatically (quick match on a board of two). The code is 6 to 12 letters or digits.
+  const JOIN = (() => { const j = (qs.get('join') || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 12); return j.length >= 6 ? j : ''; })();
+  const mkLink = c => location.origin + location.pathname.replace(/index\.html$/, '') + '?join=' + c;
+  const rid8 = () => { const u = crypto.getRandomValues(new Uint8Array(8)); let s = ''; for (const b of u) s += 'abcdefghijklmnopqrstuvwxyz0123456789'[b % 36]; return s; };
+  const sleepMs = ms => new Promise(r => setTimeout(r, ms));
   // keep the WebGL drawing buffer readable so the page can LOOK at the game screen (js/bf-screens.js): the real game's online sign-in waits for screens instead of guessing with timers
   { const gc = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, a) { if (this === cv && /webgl/i.test(String(t))) a = Object.assign({}, a, { preserveDrawingBuffer: true }); return gc.call(this, t, a); }; }
 
@@ -108,14 +113,32 @@
     const node = FS.lookupPath('/game/' + f.name).node;
     node.usedBytes = f.size; node.timestamp = Date.now();
     const CH = man.chunk;
+    // asynchronous pre-fetch of one block into the same cache the synchronous read uses (so the engine's first reads are cache hits and the page never freezes on them)
+    f.warm = async bi => {
+      if (cache.has(bi)) return; const start = bi * BS; if (start >= f.size) return; const end = Math.min(start + BS, f.size) - 1, ci = Math.floor(start / CH), off = start - ci * CH, n = end - start + 1; let err = null;
+      for (let tr = 0; tr < 4; tr++) {
+        try { const r = await fetch(urls[ci], { headers: { Range: 'bytes=' + off + '-' + (off + n - 1) } }); const ab = new Uint8Array(await r.arrayBuffer());
+          let d = null; if (r.status === 206 && ab.length === n) d = ab; else if (r.status === 200 && ab.length >= off + n) d = ab.slice(off, off + n);
+          if (d) { if (!cache.has(bi)) cache.set(bi, d); bf.warmed = (bf.warmed || 0) + 1; return; } err = new Error('warm status ' + r.status);
+        } catch (e) { err = e; }
+        await sleepMs(400 * (tr + 1));
+      }
+      throw err;
+    };
     function block(bi) {
       let b = cache.get(bi); if (b) { cache.delete(bi); cache.set(bi, b); return b; }
       const start = bi * BS, end = Math.min(start + BS, f.size) - 1, ci = Math.floor(start / CH), off = start - ci * CH;
-      const x = new XMLHttpRequest(); x.open('GET', urls[ci], false); x.overrideMimeType('text/plain; charset=x-user-defined');
-      x.setRequestHeader('Range', 'bytes=' + off + '-' + (off + end - start)); x.send(null);
-      if (x.status !== 206 && !(x.status === 200 && end - start + 1 === f.chunks[ci].size)) throw new Error('Range read failed (' + x.status + ') for ' + f.name);
-      const t = x.responseText, n = end - start + 1; b = new Uint8Array(n);
-      for (let i = 0; i < n; i++) b[i] = t.charCodeAt(i) & 255;
+      const n = end - start + 1; let x = null, t = '', o2 = 0, ok = false;
+      // a synchronous read: retried (a blip on a phone link must not freeze the game for good); a read that still fails is SHOWN (the gate comes back with the error), never silent
+      for (let tr = 0; tr < 4 && !ok; tr++) {
+        try { x = new XMLHttpRequest(); x.open('GET', urls[ci], false); x.overrideMimeType('text/plain; charset=x-user-defined'); x.setRequestHeader('Range', 'bytes=' + off + '-' + (off + n - 1)); x.send(null);
+          if (x.status === 206) { t = x.responseText; o2 = 0; ok = t.length >= n; } else if (x.status === 200) { t = x.responseText; o2 = off; ok = t.length >= off + n; } // 200 = a server that ignores Range sent the whole file
+        } catch (e) { x = { status: 0 }; }
+        if (!ok) { bf.lazyRetries = (bf.lazyRetries || 0) + 1; const t0 = Date.now(); while (Date.now() - t0 < 300 * (tr + 1)) { /* busy wait: this read is synchronous */ } }
+      }
+      if (!ok) { const er = new Error('Could not read the game data (' + (x && x.status) + ') for ' + f.name + ' at ' + start); try { fail(er); gate.style.display = ''; } catch (e2) {} throw er; }
+      b = new Uint8Array(n);
+      for (let i = 0; i < n; i++) b[i] = t.charCodeAt(o2 + i) & 255;
       cache.set(bi, b); if (cache.size > CAP) cache.delete(cache.keys().next().value);
       bf.lazyReads = (bf.lazyReads || 0) + 1; return b;
     }
@@ -129,6 +152,15 @@
     node.mode = 0o444 | 0o100000;
   }
 
+  // The game's first frame needs about 16 MiB of its data, read at a fixed list of places (from a server log of a real start). Fetch them asynchronously, with progress, while the player is on the start
+  // screen or in the lobby: the engine's synchronous reads are then cache hits. Without this a slow link means a long black frozen screen.
+  const WARM = { 'FOOTBALL.HE0': [0], 'FOOTBALL.(B)': [0, 1, 2, 3], 'football.he4': [0], 'FOOTBALL.(A)': [126, 127, 128, 129, 130, 131, 132, 133, 134, 135] };
+  function startWarm() {
+    const jobs = []; for (const f of man.files) for (const bi of (WARM[f.name] || [])) if (f.warm) jobs.push([f, bi]);
+    bf.warm = { total: jobs.length, done: 0, failed: 0 }; let next = 0;
+    const worker = async () => { while (next < jobs.length) { const j = jobs[next++]; try { await j[0].warm(j[1]); } catch (e) { bf.warm.failed++; bf.warm.err = String(e && e.message || e); } bf.warm.done++; fill.style.width = (60 + 40 * bf.warm.done / bf.warm.total).toFixed(1) + '%'; } };
+    bf.warmP = Promise.all([worker(), worker(), worker(), worker()]).then(() => { bf.warm.finished = true; });
+  }
   async function loadData(FS) {
     man = await (await fetch('data/manifest.json', { cache: 'no-cache' })).json();
     FS.mkdir('/game');
@@ -136,7 +168,7 @@
     if (lazy) {
       msg.textContent = 'Preparing game data (streaming on demand)...';
       for (const f of man.files) lazyFile(FS, f, f.chunks.map(c => new URL('data/' + c.name, location.href).href));
-      fill.style.width = '60%'; return;
+      fill.style.width = '60%'; startWarm(); return;
     }
     for (const f of man.files) {
       const s = FS.open('/game/' + f.name, 'w'); let fileGot = 0;
@@ -266,17 +298,31 @@
           Module.removeRunDependency('data');
         }).catch(fail);
       }],
-      onRuntimeInitialized() { ready = true; fill.style.width = '100%'; bf.readyAt = performance.now(); if (isOnline) { msg.textContent = startEv ? 'Starting match...' : 'Game loaded. Waiting in the lobby.'; tryStartOnline(); } else { msg.textContent = 'Ready'; $('play').hidden = false; if (bf.resume && bf.resume.mode === 'single') { msg.textContent = 'Welcome back, coach!'; setTimeout(() => { callMain(); skipIntro(); }, 50); } } }
+      onRuntimeInitialized() { ready = true; fill.style.width = '100%'; bf.readyAt = performance.now(); if (isOnline) { msg.textContent = startEv ? 'Starting match...' : 'Game loaded. Waiting in the lobby.'; tryStartOnline(); } else { msg.textContent = 'Ready'; $('play').hidden = false; if (bf.resume && bf.resume.mode === 'single') { msg.textContent = 'Welcome back, coach!'; setTimeout(() => { callMain().then(() => skipIntro()); }, 50); } } }
     };
     if (!window.WebAssembly) fail(new Error('This browser has no WebAssembly.'));
     else { const sc = document.createElement('script'); sc.src = (isOnline ? 'engine-online/' : 'engine/') + 'scummvm.js'; sc.onerror = () => fail(new Error('Could not load ' + sc.src)); document.body.appendChild(sc); }
   }
-  function callMain() {
-    gate.style.display = 'none'; layout(); cv.focus();
+  let mainCalled = false;
+  async function callMain() {
+    if (mainCalled) return; mainCalled = true;
+    if (bf.warmP && !(bf.warm && bf.warm.finished)) { msg.textContent = 'Loading game data (' + bf.warm.done + '/' + bf.warm.total + ')...'; const iv = setInterval(() => { msg.textContent = 'Loading game data (' + bf.warm.done + '/' + bf.warm.total + ')...'; }, 300); await Promise.race([bf.warmP, sleepMs(90000)]); clearInterval(iv); } // the gate stays up (with its progress bar) until the data for the first frame is here
+    gate.style.display = 'none'; layout(); cv.focus(); watchFirstFrame();
     setTimeout(() => { bf.started = true; try { Module.callMain(['--config=/scummvm.ini', '--path=/game'].concat(qs.has('dbg') ? ['--debuglevel=5'] : []).concat(qs.has('launcher') ? [] : ['football'])); } catch (e) { fail(e); gate.style.display = ''; } }, 30);
     bf.resumeAudio();
   }
-  $('play').onclick = callMain;
+  // the canvas is black until the engine draws; say so on screen (and in the debug log) instead of leaving a silent black page
+  function watchFirstFrame() {
+    let d = $('starting'); if (!d) { d = document.createElement('div'); d.id = 'starting'; d.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;color:#fff;font:600 18px/1.3 system-ui,sans-serif;text-align:center;padding:14px 18px;background:rgba(0,0,0,.6);border-radius:10px;pointer-events:none;max-width:80vw'; document.body.appendChild(d); }
+    const t0 = Date.now(); d.textContent = 'Starting the game...'; d.hidden = false;
+    const lit = () => { try { const t = window.BFScreens && BFScreens.thumb(); if (!t) return false; let n = 0; for (let i = 0; i < t.length; i += 4) if (t[i] + t[i + 1] + t[i + 2] > 45) n++; return n > 30; } catch (e) { return false; } };
+    const tick = () => {
+      if (lit()) { bf.firstFrameAt = Date.now(); bf.firstFrameMs = bf.firstFrameAt - t0; d.hidden = true; return; }
+      const s = (Date.now() - t0) / 1000; if (s > 25 && !bf.error) d.textContent = 'Still loading (' + Math.round(s) + ' s). If the screen stays black, press the Debug log button and send the file.'; if (s > 300) { d.hidden = true; return; }
+      setTimeout(tick, 400);
+    }; setTimeout(tick, 400);
+  }
+  $('play').onclick = () => callMain();
   // RESUME after a refresh: the engine always starts at the game's own intro (Junior Sports logo and cutscenes, about 48 s before the clubhouse). The game keeps no "where I was" (ScummVM Load / Save are greyed
   // out for it; its own ini files hold only the coach names and coach files, which BFSave restores), so the furthest place that is the same for everybody is the CLUBHOUSE, the game's main hub.
   // This presses Escape (the same key the touch SKIP button sends) until js/bf-screens.js sees the clubhouse (or another known game screen), and for 45 s at most. ?skip=0 turns it off.
@@ -305,14 +351,15 @@
   bf.sess = { get() { try { return JSON.parse(sessionStorage.getItem(SESS) || 'null'); } catch (e) { return null; } },
     set(o) { try { sessionStorage.setItem(SESS, JSON.stringify(o)); } catch (e) {} try { localStorage.setItem('bf.last.v1', JSON.stringify(o)); } catch (e) {} },
     clear() { try { sessionStorage.removeItem(SESS); } catch (e) {} } };
-  bf.resume = qs.has('mode') ? null : bf.sess.get();
+  bf.resume = JOIN ? { mode: 'online', join: JOIN, host: ((bf.sess.get() || {}).join === JOIN && (bf.sess.get() || {}).host) ? 1 : 0 } : qs.has('mode') ? null : bf.sess.get();
   $('modeSingle').onclick = () => { bf.sess.set({ mode: 'single' }); msg.textContent = 'Starting...'; boot(false); };
   // warm the HTTP cache with the online engine while the player is still on the start screen (7.6 MB wasm: 41 s on a slow phone link when it waited for the click)
   { const warm = () => { try { if (navigator.connection && navigator.connection.saveData) return; for (const f of ['engine-online/scummvm.js', 'engine-online/scummvm.wasm']) fetch(f, { cache: 'force-cache' }).then(r => r.arrayBuffer()).catch(() => {}); } catch (e) {} }; if (window.requestIdleCallback) requestIdleCallback(warm, { timeout: 4000 }); else setTimeout(warm, 1500); }
   $('modeOnline').onclick = () => { lazy = true; bf.mode = 'lazy'; bf.sess.set({ mode: 'online' }); $('choose').hidden = true; msg.textContent = ''; boot(true); openLobby(); };
-  if (qs.get('mode') === 'single') setTimeout(() => $('modeSingle').click(), 0);
-  if (qs.get('mode') === 'online') setTimeout(() => $('modeOnline').click(), 0);
-  if (bf.resume && (bf.resume.mode === 'single' || bf.resume.mode === 'online')) { gate.classList.add('resuming'); msg.textContent = 'Welcome back, coach! Returning to your game...'; setTimeout(() => $(bf.resume.mode === 'online' ? 'modeOnline' : 'modeSingle').click(), 0); }
+  $('modeInvite').onclick = () => { lazy = true; bf.mode = 'lazy'; const code = rid8(); bf.sess.set({ mode: 'online', join: code, host: 1 }); $('choose').hidden = true; msg.textContent = ''; boot(true); openLobby({ code, host: true }); };
+  if (qs.get('mode') === 'single' && !JOIN) setTimeout(() => $('modeSingle').click(), 0);
+  if (qs.get('mode') === 'online' && !JOIN) setTimeout(() => $('modeOnline').click(), 0);
+  if (bf.resume && (bf.resume.mode === 'single' || bf.resume.mode === 'online')) { gate.classList.add('resuming'); msg.textContent = JOIN ? 'Joining your friend...' : 'Welcome back, coach! Returning to your game...'; setTimeout(() => $(bf.resume.mode === 'online' ? 'modeOnline' : 'modeSingle').click(), 0); }
 
   // ---------- online: the site lobby (backyardsmash/online.js) + the BSO bridge ----------
   function tryStartOnline() {
@@ -324,21 +371,23 @@
       log: t => { (bf.blog = bf.blog || []).push(t); if (bf.blog.length > 300) bf.blog.shift(); } });
     bf.bridge = bridge;
     // the engine is initialised but main() has not run: write the profile's coach into the game's coach list first (bf-signin.js seed), then start
-    Promise.resolve(window.BFSignIn && BFSignIn.seed ? BFSignIn.seed(Module.FS, mine) : null).catch(e => { bf.seedError = String(e && e.message || e); }).then(() => { callMain(); autoPilot(ev); });
+    Promise.resolve(window.BFSignIn && BFSignIn.seed ? BFSignIn.seed(Module.FS, mine) : null).catch(e => { bf.seedError = String(e && e.message || e); }).then(() => callMain()).then(() => autoPilot(ev));
   }
-  async function openLobby() {
+  async function openLobby(inv) {
+    inv = inv || (bf.resume && bf.resume.join ? { code: bf.resume.join, host: !!bf.resume.host } : null);
     const L = $('lobby'); L.hidden = false; L.textContent = 'Loading the lobby...';
     try { onlineMod = await import('../../backyardsmash/online.js'); } catch (e) { L.textContent = 'Could not load the lobby: ' + e.message; return; }
     const online = onlineMod.online, el = (t, a, ...k) => { const e = document.createElement(t); Object.assign(e, a || {}); k.forEach(x => e.append(x)); return e; };
     bf.lobby = online;
     // the lobby name starts as the name of the active Smash profile (profiles.js: the same coach name the Smash lobby and the game's sign-in use), not a random KidNNN; a name typed here lasts for this visit
-    let nameInput = null, profMod = null;
+    let nameInput = null, profMod = null, invite = null, invT = 0;
     const profileName = async () => { try { profMod = profMod || await import('../../backyardsmash/profiles.js'); const P = profMod.profiles || profMod.default, c = P && typeof P.onlineCreds === 'function' ? P.onlineCreds(0) : null; return c && !c.guest && c.name ? String(c.name) : ''; } catch (e) { return ''; } };
     const applyProfileName = async () => { const n = await profileName(); if (n && !online.me._typed && n !== online.me.name) { online.setName(n); if (nameInput && nameInput.isConnected && document.activeElement !== nameInput) nameInput.value = online.me.name; } return n; };
     bf.lobbyProfileName = await applyProfileName();
     try { const P = profMod && (profMod.profiles || profMod.default); if (P && P.addEventListener) P.addEventListener('change', () => { applyProfileName(); }); } catch (e) {}
     const render = () => {
       L.replaceChildren();
+      if (invite) { renderInvite(); return; }
       const input = el('input', { type: 'text', maxLength: 16, value: online.me.name, autocomplete: 'off', spellcheck: false }); nameInput = input;
       const enter = el('button', { className: 'lbtn', textContent: 'ENTER LOBBY' });
       enter.onclick = () => { if (input.value.trim() && input.value.trim() !== online.me.name) online.me._typed = true; online.setName(input.value); bf.sess.set({ mode: 'online', name: online.me.name, entered: true }); online.start(); entered = true; render(); };
@@ -375,11 +424,48 @@
     online.on('error', e => { setMsg(String(e)); handle = null; render(); });
     online.on('start', ev => {
       if (ev.game !== 'football') { try { ev.session.close(); } catch (e) {} return; }
-      online.setBusy(true, 'football'); startEv = ev; L.hidden = true; msg.textContent = ready ? 'Starting match...' : 'Match found, loading the game...'; tryStartOnline();
+      if (invite) { invite = null; clearInterval(invT); bf.sess.set({ mode: 'online' }); try { history.replaceState(null, '', location.pathname); } catch (e) {} } // a reload in the middle of the match does not search the old link again
+      online.setBusy(true, 'football'); startEv = ev; bf.link = { kind: ev.kind || (ev.session && ev.session.kind), slot: ev.slot, peer: ev.peer && ev.peer.id, rtt: ev.session && ev.session.rtt, at: Date.now() }; L.hidden = true; msg.textContent = ready ? 'Starting match...' : 'Match found, loading the game...'; tryStartOnline();
     });
     render();
     if (qs.has('name')) { online.setName(qs.get('name')); online.me._typed = true; }
-    if (qs.has('autoenter')) { online.setName(qs.get('name') || online.me.name); online.start(); entered = true; render(); }
+    // ---- friend link: a private board of two, paired automatically (quick match), no lobby clicking ----
+    const copyText = async t => { try { await navigator.clipboard.writeText(t); return true; } catch (e) { return false; } };
+    const startInvite = async code => {
+      online.stop(); if (online.useBoard(code) === null) { setMsg('This link cannot be used right now. Reload the page.'); return; }
+      invite = { code, host: !!(inv && inv.host), link: mkLink(code), at: Date.now(), copied: false, note: '', dead: false }; bf.invite = invite;
+      bf.sess.set({ mode: 'online', name: online.me.name, entered: true, join: code, host: invite.host ? 1 : 0 });
+      try { history.replaceState(null, '', location.pathname + '?join=' + code); } catch (e) {} // a reload goes back to the same board
+      entered = true; online.start(); handle = online.findMatch('football', {}); render();
+      invite.copied = await copyText(invite.link); render();
+      clearInterval(invT); invT = setInterval(() => {
+        if (!invite || invite.dead || startEv) return;
+        if (online.status === 'ready' && !(handle && handle.active) && !inc) handle = online.findMatch('football', {}); // a dropped search (broker blip, failed connect) is re-armed
+        const waited = Date.now() - invite.at, lim = invite.host ? 600000 : 90000;
+        if (online.players().length) invite.note = ''; else if (waited > 20000) invite.note = invite.host ? 'Your friend has not opened the link yet. Keep this page open.' : 'Your friend is not here yet. They must keep their page open. Waiting...';
+        if (waited > lim && !online.players().length) { if (handle) { handle.cancel(); handle = null; } online.stop(); invite.dead = true; invite.note = invite.host ? 'Nobody joined in 10 minutes.' : 'This link is not open any more: your friend left or the link is old.'; }
+        render();
+      }, 3000);
+    };
+    const renderInvite = () => {
+      const st = online.status, found = online.players().length > 0;
+      L.append(el('b', { textContent: invite.dead ? 'Link closed' : found ? 'Friend found, connecting...' : invite.host ? 'Waiting for your friend...' : 'Joining your friend...' }));
+      if (!invite.dead) L.append(el('div', { className: 'chip', textContent: st === 'ready' ? 'Online. You are ' + online.me.name : st === 'error' ? 'Offline: could not reach the lobby board' : 'Connecting...' }));
+      if (invite.host) {
+        const f = el('input', { type: 'text', readOnly: true, value: invite.link, className: 'linkfld' }); f.onfocus = () => f.select(); f.onkeydown = e => e.stopPropagation();
+        const cp = el('button', { className: 'lbtn', textContent: 'COPY MATCH LINK' }); cp.onclick = async () => { invite.copied = await copyText(invite.link); if (!invite.copied) { f.focus(); f.select(); invite.note = 'Press Ctrl+C (or hold and Copy) to copy the link.'; } render(); };
+        const kids = [cp];
+        if (navigator.share) { const sh = el('button', { className: 'lbtn', textContent: 'SHARE' }); sh.onclick = async () => { try { await navigator.share({ title: 'Backyard Football', text: 'Play Backyard Football with me online!', url: invite.link }); } catch (e) { if (!e || e.name !== 'AbortError') { invite.copied = await copyText(invite.link); render(); } } }; kids.push(sh); }
+        kids.push(f); L.append(el('div', { className: 'linkrow' }, ...kids)); // the buttons come first: on a phone the lobby box is short and scrolls
+        L.append(el('div', { className: 'dim', textContent: invite.copied ? 'Link copied. Send it to your friend. The match starts the moment they open it.' : 'Send this link to your friend. The match starts the moment they open it.' }));
+      }
+      if (invite.note) L.append(el('div', { className: 'dim', textContent: invite.note }));
+      const x = el('button', { className: 'lbtn red', textContent: invite.dead ? 'TRY AGAIN' : 'CANCEL' });
+      x.onclick = () => { if (invite.dead) { startInvite(invite.host ? rid8() : invite.code); return; } if (handle) { handle.cancel(); handle = null; } online.stop(); clearInterval(invT); invite = null; bf.sess.set({ mode: 'online' }); try { history.replaceState(null, '', location.pathname); } catch (e) {} entered = false; online.useBoard(''); render(); };
+      L.append(x);
+    };
+    if (inv && inv.code) { if (typeof online.useBoard !== 'function') setMsg('This build cannot join a friend link.'); else await startInvite(inv.code); }
+    else if (qs.has('autoenter')) { online.setName(qs.get('name') || online.me.name); online.start(); entered = true; render(); }
     else if (bf.resume && bf.resume.mode === 'online' && bf.resume.entered && !entered) { const nm0 = online.me.name; online.setName(bf.resume.name || nm0); if (bf.resume.name && bf.resume.name !== nm0) online.me._typed = true; bf.sess.set({ mode: 'online', name: online.me.name, entered: true }); online.start(); entered = true; render(); } // refresh: back into the lobby under the same name
   }
   bf.autoStatus = '';
@@ -392,30 +478,59 @@
     const clk = async (x, y) => { moveTo(x - 30, y); await sl(500); fire('mousedown', 0); await sl(150); fire('mouseup', 0); };
     const esc = async () => { syn('keydown', 'Escape', 'Escape', 27); await sl(40); syn('keyup', 'Escape', 'Escape', 27); };
     const typ = async s => { for (const ch of s) { const up = ch.toUpperCase(), kc = up.charCodeAt(0); syn('keydown', ch, 'Key' + up, kc); await sl(40); syn('keyup', ch, 'Key' + up, kc); await sl(250); } };
-    const C = (who, x, y, after) => ({ who, run: () => clk(x, y), after });
-    const W = ms => ({ who: '', run: null, after: ms });
+    // SETTLE: instead of sleeping a fixed time after a click, wait until the game screen (canvas thumbnail, js/bf-screens.js) has CHANGED from before the click and then stayed
+    // still for STILL ms. Never longer than `cap` (the old fixed sleep), never shorter than FLOOR. needChange=false = just wait for the screen to be still.
+    // The menus are animated (crowd, cursor), so "the whole screen is still" never happens. What is reliable: a click that does something makes a SPIKE in how much of the picture changes
+    // between two samples (>8% of the thumbnail cells in 100 ms; ambient animation stays under about 6%). Settled = a spike was seen and then 1 s without another. A click with no spike
+    // (a highlight only) waits NOSPIKE ms. Never longer than cap, never shorter than FLOOR.
+    const FLOOR = 400, STILL = 1000, POLL = 100, SPIKE = 0.08, NOSPIKE = 1200;
+    const diff = (a, b) => { if (!a || !b) return 0; let n = 0, d = 0; for (let i = 0; i < a.length; i += 4) { n++; if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 60) d++; } return d / n; };
+    const snap = () => { try { const t = window.BFScreens && BFScreens.thumb(); return t ? new Uint8ClampedArray(t) : null; } catch (e) { return null; } };
+    const settle = async (cap, base, needSpike) => {
+      const t0 = Date.now(); cap = Math.max(cap, FLOOR); let prev = snap(), seen = false, last = t0; const L = (bf.auto.sl = bf.auto.sl || []);
+      for (;;) {
+        await sl(POLL); const now = Date.now(), cur2 = snap(), el = now - t0;
+        if (cur2 && prev) { const dp = diff(prev, cur2); if (dp > SPIKE || (!seen && base && diff(base, cur2) > 0.12)) { seen = true; last = now; } prev = cur2; }
+        if (seen && now - last >= STILL && el >= FLOOR) { L.push(['spike', cap, el]); return 'spike'; }
+        if (!seen && el >= Math.min(cap, needSpike ? NOSPIKE : FLOOR + 400)) { L.push(['quiet', cap, el]); return 'quiet'; }
+        if (el >= cap) { L.push(['cap', cap, el]); return 'cap'; }
+      }
+    };
+    const clkS = async (x, y, cap) => { const base = snap(); await clk(x, y); return settle(cap, base, true); };
+    const br = () => window.bf && bf.bridge;
+    const sync = async tag => { try { br().sendSync(tag); await sl(250); br().sendSync(tag); } catch (e) {} };
+    const waitPeer = async (tag, cap) => { const t0 = Date.now(), P = () => (window.BFSignIn && BFSignIn.state.peerSync || {})[tag]; while (!P() && Date.now() - t0 < cap && !bf.auto.abort) await sl(100); const got = !!P(); await settle(2500, null, false); return got; };
+    // each step: who acts, the clicks [x, y, cap = the old sleep after that click], and capPeer = how long the other player waits for the acting player's sync (the old fixed wait + 4 s of slack)
+    const A = (who, acts, capPeer) => ({ who, acts, capPeer: capPeer + 4000 });
     const steps = [
-      { who: '*', run: async () => { // the sign-in is made from the PROFILE and waits for each screen it needs (js/bf-signin.js); both players then start the fixed-timing clicks below together (barrier)
-        const r = window.BFSignIn ? await BFSignIn.run({ lobbyName: onlineMod.online.me.name }) : 'failed';
-        if (r !== 'ok') { bf.auto.abort = r; toast(r === 'manual' ? 'Auto sign-in stopped: you are in control.' : 'Auto sign-in did not finish: use Retry in the sign-in bar, or sign in yourself.'); return; }
-        await BFSignIn.barrier('signed-in', 60000); await sl(1500); await clk(600, 440); await sl(4000); await clk(195, 162); await sl(5000); await clk(280, 188); await sl(6000); }, after: 0 },
-      { who: 'a', run: async () => { await clk(500, 195); await sl(2500); await clk(215, 440); await sl(3000); }, after: 0, dur: 6800 },
-      { who: 'b', run: async () => { await clk(215, 440); await sl(3000); await clk(615, 440); await sl(10000); }, after: 0, dur: 14300 },
-      C('a', 625, 440, 0), C('b', 625, 440, 4000), C('b', 255, 420, 8000), C('b', 440, 170, 3500), C('b', 308, 423, 3500),
-      C('a', 240, 190, 2500), C('a', 308, 423, 3500), C('b', 180, 190, 2500), C('b', 308, 423, 3500),
+      { who: '*' },
+      A('a', [[500, 195, 2500], [215, 440, 3000]], 6800),
+      A('b', [[215, 440, 3000], [615, 440, 10000]], 14300),
+      A('a', [[625, 440, 400]], 700), A('b', [[625, 440, 4000]], 4700), A('b', [[255, 420, 8000]], 8700), A('b', [[440, 170, 3500]], 4200), A('b', [[308, 423, 3500]], 4200),
+      A('a', [[240, 190, 2500]], 3200), A('a', [[308, 423, 3500]], 4200), A('b', [[180, 190, 2500]], 3200), A('b', [[308, 423, 3500]], 4200),
     ];
-    for (const p of [[130, 200], [400, 190], [520, 215], [580, 215]]) steps.push(C('a', p[0], p[1], 2200), C('a', 308, 423, 3000), C('b', p[0], p[1], 2200), C('b', 308, 423, 3000));
-    for (const [wa, pa, wb, pb] of [[0, [310, 110], 0, [250, 180]], [0, [450, 260], 0, [380, 280]], [0, [590, 170], 0, [640, 200]]]) steps.push(C('a', pa[0], pa[1], 2000), C('a', 308, 423, 2800), C('b', pb[0], pb[1], 2000), C('b', 308, 423, 2800));
-    steps.push(W(35000), C('a', 615, 435, 0), C('b', 615, 435, 3000));
-    bf.auto = { me, name: nm, step: 0, total: steps.length, done: false };
+    for (const p of [[130, 200], [400, 190], [520, 215], [580, 215]]) steps.push(A('a', [[p[0], p[1], 2200]], 2900), A('a', [[308, 423, 3000]], 3700), A('b', [[p[0], p[1], 2200]], 2900), A('b', [[308, 423, 3000]], 3700));
+    for (const [pa, pb] of [[[310, 110], [250, 180]], [[450, 260], [380, 280]], [[590, 170], [640, 200]]]) steps.push(A('a', [[pa[0], pa[1], 2000]], 2700), A('a', [[308, 423, 2800]], 3500), A('b', [[pb[0], pb[1], 2000]], 2700), A('b', [[308, 423, 2800]], 3500));
+    steps.push({ who: '', wait: 35000 }, A('a', [[615, 435, 400]], 700), A('b', [[615, 435, 3000]], 3700));
+    bf.auto = { me, name: nm, step: 0, total: steps.length, done: false, log: [], t0: Date.now() };
     toast('Auto-connecting you to your opponent... then pick your players yourself. (?auto=0 = do it by hand)');
     (async () => {
       for (let i = 0; i < steps.length; i++) {
-        if (bf.auto.abort) break; const s = steps[i]; bf.auto.step = i;
-        if (s.run && (s.who === '*' || s.who === me)) { try { await s.run(); } catch (e) { bf.auto.err = String(e); } if (s.who !== '*') await sl(s.after); }
-        else await sl(s.dur || (s.after + (s.run ? 700 : 0)));
+        if (bf.auto.abort) break; const s = steps[i]; bf.auto.step = i; const ts = Date.now();
+        try {
+          if (s.who === '*') { // the sign-in is made from the PROFILE and waits for each screen it needs (js/bf-signin.js); both players then do the same first clicks together
+            const r = window.BFSignIn ? await BFSignIn.run({ lobbyName: onlineMod.online.me.name }) : 'failed';
+            if (r !== 'ok') { bf.auto.abort = r; toast(r === 'manual' ? 'Auto sign-in stopped: you are in control.' : 'Auto sign-in did not finish: use Retry in the sign-in bar, or sign in yourself.'); return; }
+            await BFSignIn.barrier('signed-in', 60000); await settle(1500, null, false); await clkS(600, 440, 4000); await clkS(195, 162, 5000); await clkS(280, 188, 6000);
+            await BFSignIn.barrier('s0', 60000);
+          } else if (s.wait) { // the game loads / animates by itself (35 s before): wait for the screen to be still, both players, then line up
+            await settle(s.wait, null, false); await sl(300); await BFSignIn.barrier('w' + i, 60000);
+          } else if (s.who === me) { for (const [x, y, cap] of s.acts) await clkS(x, y, cap); await sync('s' + i); }
+          else await waitPeer('s' + i, s.capPeer);
+        } catch (e) { bf.auto.err = String(e); }
+        bf.auto.log.push(i + ':' + (Date.now() - ts));
       }
-      bf.auto.done = true;
+      bf.auto.done = true; bf.auto.doneAt = Date.now();
     })();
   }
 
@@ -483,7 +598,11 @@
   $('reload').onclick = doReload;
   // The game's own script error (e.g. "Local script 2093 is not in room 30") drops ScummVM into its debugger console, which covers the top of the screen. Type "exit" + Enter into it so play continues.
   bf.debuggerCloses = 0; let dbgBusy = false;
-  bf.onEngineText = async t => {
+  // a fatal game error (ScummVM "ERROR: ..." then "program exited (with status: 1)") leaves a dead black canvas: say so on screen and keep the reason for the debug log
+  bf.onEngineText = t => { try { t = String(t); if (/^ERROR:/.test(t)) bf.lastEngineError = t.slice(0, 300); if (/program exited \(with status: [1-9]/.test(t) && !bf.engineDied) {
+    bf.engineDied = { at: Date.now(), error: bf.lastEngineError || '', line: t.slice(0, 200) }; (bf.blog = bf.blog || []).push('ENGINE DIED: ' + (bf.lastEngineError || t));
+    const d = $('starting'); if (d) d.hidden = true; gate.style.display = ''; $('lobby').hidden = true; $('err').hidden = false; $('err').textContent = 'The game stopped by itself' + (bf.lastEngineError ? ' (' + bf.lastEngineError.replace(/^ERROR:\s*/, '') + ')' : '') + '. Press Reload to start again. If this keeps happening, press Debug log and send the file.'; msg.textContent = 'The game stopped.'; try { toast('The game stopped by itself. Press Reload.'); } catch (e) {} } } catch (e) {} bf.engineText(t); };
+  bf.engineText = async t => {
     if (dbgBusy || !/Debugger started|type 'exit' to return/i.test(String(t))) return;
     dbgBusy = true; bf.debuggerCloses++;
     const sl = ms => new Promise(r => setTimeout(r, ms));

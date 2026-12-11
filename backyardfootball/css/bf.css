@@ -51,3 +51,6 @@ html,body{margin:0;height:100%;background:#000000;overflow:hidden;overscroll-beh
 .rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}.rcell{background:#f8f8f814;padding:6px 8px;text-align:center}.rcell b{display:block;font-size:19px;font-family:bysbody}.rcell small{opacity:.75}
 #pRecords{display:flex;flex-direction:column;gap:8px}#pRecords[hidden],#pSaves[hidden]{display:none}
 .lobby .rec{opacity:.9;font-weight:700;color:#fdcf0c}
+
+.lobby .linkrow{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.lobby .linkfld{flex:1 1 14em;width:auto;min-width:0;font-size:16px}
