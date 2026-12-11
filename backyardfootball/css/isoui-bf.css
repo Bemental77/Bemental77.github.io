@@ -66,3 +66,10 @@ input[type=range]:focus { outline: none; filter: brightness(1.4); }
 ::-webkit-scrollbar-corner { background: transparent; }
 /* the panel is the JrSN green LCD now: its loose text is light, not the black it had on the flat grey */
 .gate .sub, .gate .help, .gate .help summary { color: #f8f8f8; }
+
+/* legibility guard: the dark text on the light ISO button art must stay readable even when a dark-mode extension / forced colours recolours text but not the pictures.
+   color-scheme is pinned to light, forced-color-adjust is off, and the dark-on-light button text carries its own fixed dark outline (the light-on-dark ones carry none). */
+:root { color-scheme: only light; }
+.btn, .play, .lbtn2, .lobby .lbtn, .panel .lbtn, .ptab, .rotate button, .si-b, .tc-b { forced-color-adjust: none; -webkit-text-stroke: .5px #000; }
+.vol .btn, .vol .btn span, .lobby .lbtn.red, .gate .lobby .lbtn.red, .panel .lbtn.red, .ptab.x, #tcSkip, #tcSkip b, #tcSkip small { -webkit-text-stroke: 0; }
+.gate .play .pt small { opacity: 1; }
