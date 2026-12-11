@@ -1,4 +1,4 @@
-// mtg/page.js - pairing for mtg.html: host gets a link, a friend opens it, both engines are joined by WagicNet.
+// mtg/page.js - pairing for magic.html: host gets a link, a friend opens it, both engines are joined by WagicNet.
 // Pairing/approval/relay are lib/netplay.js (Netplay.Session), used exactly as pokemonarena/js/online.js uses it:
 // our frames are type 'lsmtg', sent with session._send() and received by wrapping session._onRoomMsg.
 (function () {
@@ -14,7 +14,7 @@
 
   function say(t) { $('status').textContent = t; }
   function show(id, on) { $(id).hidden = !on; }
-  function inviteLink(room) { return location.origin + '/mtg.html?np=' + encodeURIComponent(room) + '&join=1' + (transport === 'local' ? '&net=local' : ''); }
+  function inviteLink(room) { return location.origin + '/magic.html?np=' + encodeURIComponent(room) + '&join=1' + (transport === 'local' ? '&net=local' : ''); }
 
   function loadEngine() {
     if (st.engineLoaded) return; st.engineLoaded = true;
@@ -59,7 +59,7 @@
     if (role === 'host' && W.state() !== 'connected') {                   // shown only after start() resolves
       $('invite').value = inviteLink(room); show('inviteRow', true);
       say('Send this link to your friend. The game starts when they open it.');
-      try { history.replaceState(null, '', '/mtg.html?np=' + encodeURIComponent(room) + '&host=1' + (transport === 'local' ? '&net=local' : '') + (q.get('fake') === '1' ? '&fake=1' : '')); } catch (_e) { /* ignore */ }
+      try { history.replaceState(null, '', '/magic.html?np=' + encodeURIComponent(room) + '&host=1' + (transport === 'local' ? '&net=local' : '') + (q.get('fake') === '1' ? '&fake=1' : '')); } catch (_e) { /* ignore */ }
     }
   }
 

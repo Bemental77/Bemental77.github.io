@@ -1,4 +1,4 @@
-// tools/mtg_page_test.mjs - mtg.html: the host's link works, two tabs get an ORDERED, COMPLETE byte pipe both ways (WagicNet), even over a lossy link.
+// tools/mtg_page_test.mjs - magic.html: the host's link works, two tabs get an ORDERED, COMPLETE byte pipe both ways (WagicNet), even over a lossy link.
 //   node tools/mtg_page_test.mjs            (PORT=8981 CDP not used; Chrome is launched muted with a throwaway profile)
 // Parts: (1) Reliable under drop/dup/reorder in Node, (2) Scryfall helper: rate limit, cache, failure not cached,
 // (3) two real tabs, net=local (BroadcastChannel pairing through lib/netplay.js), the fake engine echoing numbered messages, 30% of frames dropped.
@@ -61,14 +61,14 @@ const puppeteer = createRequire(process.env.PUPPETEER_FROM || (fs.existsSync(pat
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'mtg-test-'));
 const br = await puppeteer.launch({ headless: 'new', userDataDir: profile, args: ['--mute-audio', '--no-sandbox', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 try {
-  const N = 200, base = `http://localhost:${PORT}/mtg.html`;
+  const N = 200, base = `http://localhost:${PORT}/magic.html`;
   const host = await br.newPage(); const errs = []; host.on('pageerror', (e) => errs.push('host ' + e.message));
   await host.goto(`${base}?net=local&fake=1&n=${N}&drop=0.3`); await host.waitForFunction('window.__mtgReady === true');
   const btnBefore = await host.$eval('#invite', (e) => e.value); ok('host: no link shown before the room is open', btnBefore === '');
   await host.click('#hostBtn');
   await host.waitForFunction("document.getElementById('invite').value.length > 0", { timeout: 30000, polling: 200 });
   const link = await host.$eval('#invite', (e) => e.value);
-  ok('host: invite link has np=, join=1', /\/mtg\.html\?np=M[A-HJ-NP-Z2-9]{4}&join=1&net=local$/.test(link), link);
+  ok('host: invite link has np=, join=1', /\/magic\.html\?np=M[A-HJ-NP-Z2-9]{4}&join=1&net=local$/.test(link), link);
   const guest = await br.newPage(); guest.on('pageerror', (e) => errs.push('guest ' + e.message));
   await guest.goto(link + `&fake=1&n=${N}&drop=0.3`);
   const done = `window.__fake && window.__fake.got.length >= ${N}`;
