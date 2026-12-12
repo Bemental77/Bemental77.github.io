@@ -14,7 +14,8 @@
 
   function say(t) { $('status').textContent = t; }
   function show(id, on) { const e = $(id); if (e) e.hidden = !on; }
-  function inviteLink(room) { return location.origin + '/magic.html?np=' + encodeURIComponent(room) + '&join=1' + (transport === 'local' ? '&net=local' : ''); }
+  function fmtQ() { return st.play && st.play.fmt === 'commander' ? '&fmt=commander' : ''; }
+  function inviteLink(room) { return location.origin + '/magic.html?np=' + encodeURIComponent(room) + '&join=1' + fmtQ() + (transport === 'local' ? '&net=local' : ''); }
 
   // ---- the engine: download with real progress, keep a copy in the browser, start it, show what is happening ----
   // The engine (/mtg/wagic.{js,wasm,data}, about 63 MB) is fetched here instead of by the Emscripten loader, so the page knows how far along it is.
@@ -271,7 +272,7 @@
       $('invite').value = inviteLink(room); show('inviteRow', true);
       loadEngine();                                                  // the engine downloads while the link is on its way to the friend
       say('Send this link to your friend. The game starts when they open it.');
-      try { history.replaceState(null, '', '/magic.html?np=' + encodeURIComponent(room) + '&host=1' + (transport === 'local' ? '&net=local' : '') + (q.get('fake') === '1' ? '&fake=1' : '')); } catch (_e) { /* ignore */ }
+      try { history.replaceState(null, '', '/magic.html?np=' + encodeURIComponent(room) + '&host=1' + fmtQ() + (transport === 'local' ? '&net=local' : '') + (q.get('fake') === '1' ? '&fake=1' : '')); } catch (_e) { /* ignore */ }
     }
   }
 
@@ -283,10 +284,10 @@
   function fitCanvas() {
     const c = $('canvas'); if (!c) return;
     const fsEl = document.fullscreenElement; const w = fsEl ? screen.width : window.innerWidth, h = (fsEl ? screen.height : window.innerHeight) - (fsEl ? 0 : 48);
-    const k = Math.floor(Math.min(w / 480, h / 272));
-    let cw, ch, ir;
-    if (k >= 2) { cw = 480 * k; ch = 272 * k; ir = 'pixelated'; }
-    else { const s = Math.min(w / 480, h / 272); cw = Math.floor(480 * s); ch = Math.floor(272 * s); ir = 'auto'; }
+    // fill the window (aspect 480:272 kept); whole-number steps left black bars and a dead band on a 1920x1080 screen (1440x816 of it).
+    // Hard pixels only when the scale is (nearly) a whole number, otherwise smooth so no row of pixels is twice as thick as its neighbour.
+    const s = Math.min(w / 480, h / 272);
+    const cw = Math.floor(480 * s), ch = Math.floor(272 * s), ir = Math.abs(s - Math.round(s)) < 0.02 ? 'pixelated' : 'auto';
     if (c.style.width !== cw + 'px') c.style.width = cw + 'px'; if (c.style.height !== ch + 'px') c.style.height = ch + 'px'; if (c.style.imageRendering !== ir) c.style.imageRendering = ir;
   }
   window.addEventListener('resize', fitCanvas); document.addEventListener('fullscreenchange', fitCanvas);

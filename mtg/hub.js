@@ -25,7 +25,9 @@
 
   // an invite link, or a reload of a hosted game, is remembered while the player picks who they are
   const np = q.get('np');
-  const pending = np && q.get('join') === '1' ? { kind: 'join', room: np } : (np && q.get('host') === '1' ? { kind: 'host', room: np } : null);
+  const ONLINE_COMMANDER = false;   // OFF: over a link the engine does not carry the commander marking (the guest sees the host's deck as lib=93 cmd=0) and the guest's own deck is replaced, then the host aborts in checkSynchro. Needs an engine change.
+  const linkFmt = ONLINE_COMMANDER && q.get('fmt') === 'commander' ? 'commander' : '';                 // the format the host chose, carried in the invite link
+  const pending = np && q.get('join') === '1' ? { kind: 'join', room: np, fmt: linkFmt } : (np && q.get('host') === '1' ? { kind: 'host', room: np, fmt: linkFmt } : null);
 
   function renderProfiles() {
     const box = $('players'); box.innerHTML = '';
@@ -63,7 +65,7 @@
   const MODES = [
     { id: 'solo', engine: 'wagic', title: 'Play the computer', desc: 'Pick one of the ready-made decks and play against a computer opponent.', ready: true, go: () => setPurpose('solo') },
     { id: 'commander', engine: 'wagic', title: 'Commander, one on one', desc: 'Pick a Commander deck (100 cards, 40 life, your commander waits in the command zone) and play the computer.', ready: true, go: () => setPurpose('commander') },
-    { id: 'online', engine: 'wagic', title: 'Play a friend online', desc: 'Choose your deck, get a link, send it. Your friend opens it and you play in the browser.', ready: true, go: () => setPurpose('online') },
+    { id: 'online', engine: 'wagic', title: 'Play a friend online', desc: 'Choose your deck, get a link, send it. Your friend opens it and you play in the browser.', ready: true, go: () => { onlineFmt = ''; setPurpose('online'); } },
     { id: 'editor', engine: 'wagic', title: 'Deck editor', desc: 'Build your own decks from the full card list. They are saved to your player.', ready: true, go: () => API().playLocal({ profile: cur.id, mode: 'editor' }) },
     { id: 'commander4', engine: 'page', title: 'Commander, up to 4 players', desc: 'Free-for-all Commander with friends, two to four players, on the Ironsmith table. One of you makes a lobby and sends the link.', ready: true, go: () => { location.href = '/commander/'; } },
   ];
@@ -85,7 +87,7 @@
   }
 
   // ---- decks ----
-  let DECKS = null, purpose = 'solo', sel = null; const fcols = new Set();
+  let DECKS = null, purpose = 'solo', sel = null, onlineFmt = ''; const fcols = new Set();
   async function loadDecks() {
     if (DECKS) return DECKS;
     try { DECKS = await (await fetch('/mtg/decks.json')).json(); } catch (_e) { DECKS = []; }
@@ -112,6 +114,8 @@
     } catch (_e) { /* no saved decks yet */ }
   }
   const pool = () => MINE.concat(DECKS || []);
+  // Commander is played by 'commander' (against the computer) and by the online modes when the host picked the Commander format
+  const isCmd = () => purpose === 'commander' || (onlineFmt === 'commander' && (purpose === 'online' || purpose === 'host' || purpose === 'join'));
 
   // card pictures for the deck tiles: Scryfall's art crop, one at a time with a gap (their API asks for >= 100 ms), only for tiles on screen
   const artQ = []; let artBusy = false, artLast = 0, artHold = 0;
@@ -119,7 +123,7 @@
   const artAsked = {}, artRetried = {};                                                   // names already queued this visit
   const artSave = () => { try { localStorage.setItem(ART_KEY, JSON.stringify(artMap)); } catch (_e) { /* full: fine */ } };
   // the page is cross-origin isolated, so a plain <img> of Scryfall's picture is refused; fetching it (CORS) and showing the blob is allowed
-  function showArt(el, u) { fetch(u).then((r) => (r.ok ? r.blob() : Promise.reject(new Error('img')))).then((b) => { el.style.backgroundImage = 'url("' + URL.createObjectURL(b) + '")'; }).catch(() => { /* plain tile */ }); }
+  function showArt(el, u) { fetch(u).then((r) => (r.ok ? r.blob() : Promise.reject(new Error('img')))).then((b) => { el.style.backgroundImage = 'url("' + URL.createObjectURL(b) + '")'; const n = el.querySelector('.artname'); if (n) n.remove(); }).catch(() => { /* plain tile */ }); }
   function wantArt(el, name) {
     if (artMap[name]) { showArt(el, artMap[name]); return; }          // remembered from an earlier visit: no request at all
     (artAsked[name] = artAsked[name] || []).push(el);
@@ -139,7 +143,7 @@
         artMap[name] = u; artSave(); for (const el of artAsked[name] || []) showArt(el, u);   // the picture itself comes from Scryfall's image server (not rate limited)
       }).catch((e) => {
         // a rate-limited reply carries no CORS headers, so the browser reports it as a failed fetch: back off, and ask again once
-        if (!/no art|^4/.test(String(e && e.message)) && !artRetried[name]) { artRetried[name] = true; artHold = performance.now() + 20000; if (!artQ.includes(name)) artQ.push(name); }
+        if (!/no art|^4/.test(String(e && e.message)) && (artRetried[name] || 0) < 3) { artRetried[name] = (artRetried[name] || 0) + 1; artHold = performance.now() + 20000 * artRetried[name]; if (!artQ.includes(name)) artQ.push(name); }
       }).then(() => { artBusy = false; artPump(); });
     }, wait);
   }
@@ -147,18 +151,26 @@
 
   // the opponent list belongs to the format being played: Commander decks face Commander decks, the rest face the rest
   function fillOpp() {
-    const cm = purpose === 'commander', o = $('opp');
+    const cm = isCmd(), o = $('opp');
     o.innerHTML = '<option value="0">Random computer deck</option>' + DECKS.filter((d) => !!d.fmt === cm).map((d) => '<option value="' + d.n + '">' + esc(d.name) + '</option>').join('');
+  }
+  const COL = { W: '#e9dfb8', U: '#3b82f6', B: '#6b6180', R: '#ef4444', G: '#3f9f5f', C: '#9ca3af' };
+  function baseArt(el, d) {
+    const cs = d.cols ? [...d.cols].filter((c) => COL[c]) : []; const list = cs.length ? cs : ['C'];
+    const stops = list.length === 1 ? [COL[list[0]], '#10141f'] : list.map((c) => COL[c]);
+    el.style.backgroundImage = 'linear-gradient(135deg,' + stops.join(',') + ')'; el.style.opacity = '1';
+    const t = document.createElement('span'); t.className = 'artname'; t.textContent = d.sig || d.name; el.appendChild(t);
   }
   function drawDecks() {
     const s = $('dsearch').value.trim().toLowerCase(); const g = $('deckgrid'); g.innerHTML = '';
-    const cm = purpose === 'commander';
+    const cm = isCmd();
     const list = pool().filter((d) => !!d.fmt === cm && (!s || (d.name + ' ' + d.sig).toLowerCase().includes(s)) && [...fcols].every((c) => d.cols.includes(c)));
     $('dcount').textContent = list.length + ' deck' + (list.length === 1 ? '' : 's');
     for (const d of list) {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'card dk' + (sel && sel.n === d.n ? ' sel' : '');
       b.innerHTML = '<div class="art" data-card="' + esc(d.sig) + '"></div><div class="meta"><b>' + esc(d.name) + '</b><small>' + (d.mine ? 'Your deck' : esc(d.sig)) + ' &middot; ' + d.size + ' cards</small><div class="pips">' + (d.cols ? [...d.cols].map((c) => pip(c)).join('') : pip('C')) + '</div></div>';
       b.addEventListener('click', () => pickDeck(d)); g.appendChild(b);
+      baseArt(b.querySelector('.art'), d);                                          // a colour wash of the deck's colours + the card name, until (or instead of) the real picture
       if (!d.sig) continue; if (io) io.observe(b.querySelector('.art')); else wantArt(b.querySelector('.art'), d.sig);
     }
   }
@@ -170,12 +182,13 @@
     drawDecks();
   }
   function setPurpose(p) {
-    purpose = p; sel = null; $('deckinfo').hidden = true; $('goBtn').disabled = true; $('goBtn').textContent = 'Choose a deck';
+    purpose = p; sel = null; if ((p === 'join' || p === 'host') && pending) onlineFmt = pending.fmt || '';
+    const net = p === 'online' || p === 'join' || p === 'host'; $('fmtwrap').hidden = !(net && ONLINE_COMMANDER); $('fmt').value = onlineFmt; $('fmt').disabled = p !== 'online'; $('deckinfo').hidden = true; $('goBtn').disabled = true; $('goBtn').textContent = 'Choose a deck';
     $('oppwrap').hidden = p !== 'solo' && p !== 'commander';
-    $('deckTitle').textContent = p === 'solo' ? 'Choose your deck' : (p === 'commander' ? 'Choose your Commander deck' : 'Choose your deck for the match');
-    $('deckSub').textContent = p === 'solo' ? 'Pick a ready-made deck, then who you play against.' : p === 'commander' ? 'Each deck has its commander in the command zone. Then pick who you play against.' : (p === 'join' ? 'Your friend is waiting. Pick a deck, then you join the game.' : 'Pick a deck, then you get a link to send.');
+    $('deckTitle').textContent = p === 'solo' ? 'Choose your deck' : (isCmd() ? 'Choose your Commander deck' : 'Choose your deck for the match');
+    $('deckSub').textContent = p === 'solo' ? 'Pick a ready-made deck, then who you play against.' : p === 'commander' ? 'Each deck has its commander in the command zone. Then pick who you play against.' : (p === 'join' ? (onlineFmt === 'commander' ? 'Your friend chose Commander. Pick a Commander deck, then you join the game.' : 'Your friend is waiting. Pick a deck, then you join the game.') : (onlineFmt === 'commander' ? 'Commander: each deck has its commander in the command zone, 40 life. Pick a deck, then you get a link to send.' : 'Pick a format and a deck, then you get a link to send.'));
     view('v-decks');
-    loadDecks().then(loadMine).then(() => { fillOpp(); drawDecks(); const d = pool().find((x) => x.n === cur.deck && !!x.fmt === (p === 'commander')); if (d) pickDeck(d); });
+    loadDecks().then(loadMine).then(() => { fillOpp(); drawDecks(); const d = pool().find((x) => x.n === cur.deck && !!x.fmt === isCmd()); if (d) pickDeck(d); });
   }
   // the deck in the format Wagic reads for a player's deck
   const deckText = (d) => d.mine ? '#HUB:1\n' + d.raw : '#HUB:1\n#NAME:' + d.name + '\n#DESC:' + (d.desc || '').replace(/\n/g, ' ') + '\n' + (d.cmdRaw ? '#CMD:' + d.cmdRaw + '\n' : '') + d.cards.map((c) => c[0] + ' *' + c[1]).join('\n') + '\n';
@@ -188,6 +201,7 @@
       if (!cfg.opp) { const pool = DECKS.filter((d) => d.fmt && d.n !== sel.n); cfg.opp = pool[Math.floor(Math.random() * pool.length)].n; }   // Random would pick a 60-card deck
       API().playLocal(cfg); return;
     }
+    if (onlineFmt === 'commander') { cfg.rules = 'Commander.txt'; cfg.fmt = 'commander'; }
     API().setPlay(cfg); view('v-online'); $('onSub').textContent = 'Your deck: ' + sel.name;
     if (purpose === 'join') { $('hostRow').hidden = true; API().joinGuest(pending.room); }
     else if (pending && pending.kind === 'host') { API().hostNew(pending.room); }
@@ -215,6 +229,7 @@
     $('backDecks').addEventListener('click', () => setPurpose(purpose));
     $('dsearch').addEventListener('input', () => DECKS && drawDecks());
     $('goBtn').addEventListener('click', go);
+    $('fmt').addEventListener('change', () => { onlineFmt = $('fmt').value === 'commander' ? 'commander' : ''; setPurpose('online'); });
     $('leaveBtn').addEventListener('click', leave);
     $('resBtn').addEventListener('click', leave);
     const fs = document.createElement('button'); fs.type = 'button'; fs.textContent = 'Fullscreen'; fs.addEventListener('click', () => { const s = $('stage'); try { document.fullscreenElement ? document.exitFullscreen() : s.requestFullscreen(); } catch (_e) { /* ignore */ } }); $('hud').appendChild(fs);

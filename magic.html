@@ -39,6 +39,7 @@
     .filters button.pipb{padding:3px;border-radius:50%;opacity:.45;border:2px solid transparent;background:none}.filters button.pipb.on{opacity:1;border-color:#fff}
     .dk{padding:0;overflow:hidden;cursor:pointer;gap:0}
     .dk .art{height:96px;background:#10141f center/cover no-repeat}
+    .dk .art{position:relative;display:flex;align-items:flex-end}.dk .artname{font-size:12px;font-weight:600;color:#0b0d12;background:rgba(255,255,255,.55);padding:2px 8px;margin:0 0 6px 8px;border-radius:6px;max-width:calc(100% - 16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .dk .meta{padding:10px 12px}.dk .meta b{display:block}.dk .meta small{color:var(--dim)}
     .dk .pips{display:flex;gap:4px;margin-top:6px}
     .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px}
@@ -95,7 +96,7 @@
       <div class="filters"><span id="fpips"></span><input id="dsearch" type="text" placeholder="Search decks" aria-label="Search decks"><span id="dcount" style="color:var(--dim)"></span></div>
       <div id="deckgrid" class="grid"></div>
       <div id="deckinfo" class="panel" hidden><h2 id="dname"></h2><div id="ddesc" style="color:var(--dim)"></div><pre id="dlist"></pre></div>
-      <div class="bar"><span id="oppwrap"><label for="opp" style="color:var(--dim)">Opponent </label><select id="opp"></select></span><span class="grow" style="flex:1"></span><button id="goBtn" class="primary" type="button" disabled>Choose a deck</button></div>
+      <div class="bar"><span id="fmtwrap" hidden><label for="fmt" style="color:var(--dim)">Format </label><select id="fmt"><option value="">Normal</option><option value="commander">Commander (40 life)</option></select> </span><span id="oppwrap"><label for="opp" style="color:var(--dim)">Opponent </label><select id="opp"></select></span><span class="grow" style="flex:1"></span><button id="goBtn" class="primary" type="button" disabled>Choose a deck</button></div>
     </section>
 
     <!-- 4. ONLINE: the link -->
