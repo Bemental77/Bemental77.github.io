@@ -671,7 +671,7 @@ export const execMethods = {
       if (target.hp <= 0) { c.noTarget = true; this.emit({ t: 'fail', s: us, m: user.slot, why: 'no-target', mv: moveId }); this.endMove(c); return; }
       if (this.checkProtect(c)) { this.endMove(c); return; }
       const sinv = target.v.sinv;
-      if (sinv && !(K.hitsInvuln && K.hitsInvuln(c, sinv)) && !this.hitsInvulnFlag(mv, sinv) && !user.v.lockon) {
+      if (sinv && !(K.hitsInvuln && K.hitsInvuln(c, sinv)) && !this.hitsInvulnFlag(mv, sinv) && !user.v.lockon && !this.abFn(user, 'noGuard') && !this.abFn(target, 'noGuard')) {          // MEASURED (rom_diff group herb-sinv): No Guard on EITHER side reaches a Fly user on the charge turn
         this.emit({ t: 'avoid', s: c.ts, m: target.slot, mv: moveId });
         this.afterMiss(c);
         this.endMove(c); return;

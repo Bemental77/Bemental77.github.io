@@ -425,6 +425,7 @@ export const MOVE_KINDS = {
       const { b, user } = c;
       const nm = b.pack.moves[c.id].name;
       { const ot = b.abFn(user, 'oneTurn'); if (ot && ot(b, c)) return false; }   // Burrower / Diver / Flier: the move is done in one turn
+      if (b.itFn(user, 'skipCharge')) { b.consumeItem(user, 'power-herb'); return false; }   // MEASURED (rom_diff group herb-sinv): the real game uses up the herb and strikes at once, as with the other two-turn moves
       const kind = nm === 'Dig' ? 'ground' : nm === 'Dive' ? 'water' : TWO_TURN_NAMES_AIR.indexOf(nm) >= 0 ? 'air' : 'shadow';
       user.v.chg = { mv: c.id };
       user.v.sinv = kind;

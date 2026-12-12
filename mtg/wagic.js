@@ -48,7 +48,7 @@ if (ENVIRONMENT_IS_NODE) {
 
 // --pre-jses are emitted after the Module integration code, so that they can
 // refer to Module (if they choose; they can also define Module)
-// include: C:\Users\Admin\AppData\Local\Temp\tmp_67ack1x.js
+// include: C:\Users\Admin\AppData\Local\Temp\tmp3yay5v3p.js
 if (!Module["expectedDataFileDownloads"]) Module["expectedDataFileDownloads"] = 0;
 
 Module["expectedDataFileDownloads"]++;
@@ -4573,7 +4573,7 @@ Module["expectedDataFileDownloads"]++;
   });
 }))();
 
-// end include: C:\Users\Admin\AppData\Local\Temp\tmp_67ack1x.js
+// end include: C:\Users\Admin\AppData\Local\Temp\tmp3yay5v3p.js
 var programArgs = [];
 
 var thisProgram = "./this.program";
@@ -11592,7 +11592,7 @@ var UTF8ToString_cache = {};
    */ var UTF8ToString = (ptr, maxBytesToRead, ignoreNul) => {
   // Only cache full string reads (when maxBytesToRead is omitted).
   // We use `== null` here since its shorter than `=== undefined`
-  var useCache = maxBytesToRead == null && ptr >= 1024 && ptr < 179209;
+  var useCache = maxBytesToRead == null && ptr >= 1024 && ptr < 179305;
   if (useCache) {
     var rtn = UTF8ToString_cache[ptr];
     if (rtn != null) {
@@ -17004,12 +17004,35 @@ Module["FS_createLazyFile"] = FS_createLazyFile;
 var proxiedFunctionTable = [ exitOnMainThread, _proc_exit, _SDL_GL_SetAttribute, _SDL_GetTicks, _SDL_LockSurface, _SDL_GL_SwapBuffers, _SDL_GetError, _SDL_GetKeyName, _SDL_GetVideoInfo, _SDL_GetWindowSize, _SDL_Init, _SDL_PollEvent, _SDL_PushEvent, _SDL_SetVideoMode, _SDL_SetWindowFullscreen, _SDL_WM_SetCaption, _emscripten_set_window_title, pthreadCreateProxied, ___syscall_fcntl64, ___syscall_fstat64, ___syscall_getdents64, ___syscall_ioctl, ___syscall_lstat64, ___syscall_mkdirat, ___syscall_newfstatat, ___syscall_openat, ___syscall_renameat, ___syscall_rmdir, ___syscall_stat64, ___syscall_unlinkat, _environ_get, _environ_sizes_get, _fd_close, _fd_read, _fd_seek, _fd_write ];
 
 var ASM_CONSTS = {
-  181472: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role()) ? 1 : 0,
-  181556: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role() === "host") ? 1 : 0,
-  181649: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role() === "host") ? 1 : 0,
-  181742: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role()) ? 1 : 0,
-  181826: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role()) ? 1 : 0
+  181568: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role()) ? 1 : 0,
+  181652: () => {
+    var p = (typeof WagicPlay !== "undefined") ? WagicPlay : null;
+    return (p && p.useDeck === true) ? 1 : 0;
+  },
+  181757: () => {
+    var p = (typeof WagicPlay !== "undefined") ? WagicPlay : null;
+    return (p && p.mode === "solo") ? 1 : ((p && p.mode === "editor") ? 2 : 0);
+  },
+  181894: () => {
+    var p = (typeof WagicPlay !== "undefined") ? WagicPlay : null;
+    var o = p ? (p.opp | 0) : 0;
+    return o > 0 ? o : 0;
+  },
+  182008: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role() === "host") ? 1 : 0,
+  182101: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role() === "host") ? 1 : 0,
+  182194: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role()) ? 1 : 0,
+  182278: () => {
+    var p = (typeof WagicPlay !== "undefined") ? WagicPlay : null;
+    return (p && p.mode === "solo") ? 1 : ((p && p.mode === "editor") ? 2 : 0);
+  },
+  182415: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role()) ? 1 : 0
 };
+
+function wagic_play_rules(buf, n) {
+  var p = (typeof WagicPlay !== "undefined") ? WagicPlay : null;
+  var r = (p && typeof p.rules === "string" && /^[A-Za-z0-9_.-]+.txt$/.test(p.rules)) ? p.rules : "classic.txt";
+  stringToUTF8(r, buf, n);
+}
 
 function wagic_art_request(set, id, name) {
   if (typeof WagicScry !== "undefined") WagicScry.request(UTF8ToString(set), id, UTF8ToString(name));
@@ -17169,6 +17192,7 @@ function assignWasmImports() {
     /** @export */ invoke_viiii,
     /** @export */ memory: wasmMemory,
     /** @export */ wagic_art_request,
+    /** @export */ wagic_play_rules,
     /** @export */ wn_recv,
     /** @export */ wn_send,
     /** @export */ wn_state

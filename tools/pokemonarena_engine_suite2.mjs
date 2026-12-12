@@ -641,6 +641,10 @@ export function suite2(M, pack, rom) {
   add('item/quick-claw-moves-first-on-rand5-zero', () => eq(of(run({ a: A('Pound', { st: { spe: 40 } }), b: { moves: ['Pound'], it: 'Quick Claw' } }, { rng: [0, 1, 0, 1, 0] }).ev, 'move-use').map((e) => e.s), [1, 0]));
   add('item/assault-vest-disables-status-moves', () => { const b = lab({ a: { moves: ['Pound', 'Swords Dance'], it: 'Assault Vest' } }); return eq(b.requests()[0].moves.map((m) => m.reason), ['', 'assault-vest']); });
   add('item/power-herb-skips-the-charge', () => { const r = run({ a: A('Razor Wind', { it: 'Power Herb' }) }, { rng: NC }); return eq([of(r.ev, 'charge').length, hit(r.ev, 1)], [0, 37]); });
+  add('item/power-herb-skips-the-charge-of-Fly-and-is-used-up', () => { const r = run({ a: A('Fly', { it: 'Power Herb' }) }, { rng: [0, 1, 0] }); return eq([of(r.ev, 'charge').length, hit(r.ev, 1) > 0, r.A.it], [0, true, 0]); });          // MEASURED (rom_diff group herb-sinv, 6 moves): the real game uses the herb up and strikes at once
+  add('item/no-herb-Fly-still-charges', () => { const r = run({ a: A('Fly') }, { rng: [] }); return eq([of(r.ev, 'charge').length, hit(r.ev, 1)], [1, 0]); });
+  add('ability/no-guard-reaches-a-Fly-user-on-the-charge-turn', () => { const f = (ab) => hit(run({ a: A('Fly', { st: { spe: 500 } }), b: { moves: ['Earthquake'], ab, st: { spe: 5 } } }, { rng: ab ? NC : [] }).ev, 0) > 0; return eq([f('No Guard'), f(undefined)], [true, false]); });          // MEASURED (rom_diff group herb-sinv): No Guard on the foe's side; the same result with No Guard on the Fly user
+  add('ability/no-guard-on-the-Fly-user-also-lets-the-foe-hit', () => eq(hit(run({ a: A('Fly', { ab: 'No Guard', st: { spe: 500 } }), b: { moves: ['Earthquake'], st: { spe: 5 } } }, { rng: NC }).ev, 0) > 0, true));
   add('item/white-herb-restores-drops', () => eq(run({ a: A('Growl'), b: { it: 'White Herb' } }).B.sg.atk, 0));
   add('item/covert-cloak-blocks-secondary', () => eq(run({ a: A('Flamethrower'), b: { it: 'Covert Cloak' } }, { rng: [1, 0] }).B.s, 0));
   add('item/clear-amulet-blocks-drops', () => eq(run({ a: A('Growl'), b: { it: 'Clear Amulet' } }).B.sg.atk, 0));

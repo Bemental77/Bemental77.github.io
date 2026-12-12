@@ -218,6 +218,16 @@ export function buildTurns(pack, EFFECTS) {
   add('multi-turn', 'Fly (charge, then hit)', {}, {}, 'Fly', 'Splash', { seq: ['Fly', 'Fly'] });
   add('multi-turn', 'Dig (charge, then hit) vs Earthquake foe', {}, {}, 'Dig', 'Earthquake', { seq: ['Dig', 'Dig'] });
   add('multi-turn', 'Fly vs Earthquake foe', {}, {}, 'Fly', 'Earthquake', { seq: ['Fly', 'Fly'] });
+  // semi-invulnerable moves against the held item, the ability and Protect (2026-12-11 audit: the engine's semiinvuln charge never asked Power Herb; none of this was compared with the game)
+  for (const mv of ['Fly', 'Dig', 'Dive', 'Bounce', 'Shadow Force', 'Phantom Force']) {
+    add('herb-sinv', mv + ' holding Power Herb (one turn?)', { item: 'Power Herb' }, {}, mv, 'Splash', { seq: [mv, mv] });
+  }
+  add('herb-sinv', 'Fly vs No Guard Earthquake foe', {}, { ability: 'No Guard' }, 'Fly', 'Earthquake', { seq: ['Fly', 'Fly'] });
+  add('herb-sinv', 'Fly user with No Guard vs Earthquake foe', { ability: 'No Guard' }, {}, 'Fly', 'Earthquake', { seq: ['Fly', 'Fly'] });
+  add('herb-sinv', 'Dig vs No Guard Earthquake foe', {}, { ability: 'No Guard' }, 'Dig', 'Earthquake', { seq: ['Dig', 'Dig'] });
+  add('herb-sinv', 'Shadow Force strike vs Protect', {}, {}, 'Shadow Force', 'Protect', { seq: ['Shadow Force', 'Shadow Force'] });
+  add('herb-sinv', 'Phantom Force strike vs Protect', {}, {}, 'Phantom Force', 'Protect', { seq: ['Phantom Force', 'Phantom Force'] });
+  add('herb-sinv', 'Fly strike vs Protect', {}, {}, 'Fly', 'Protect', { seq: ['Fly', 'Fly'] });
   add('multi-turn', 'Solar Beam in sun (no charge)', {}, {}, 'Solar Beam', 'Splash', { seq: ['Solar Beam'], weather: 'sun' });
   add('multi-turn', 'Solar Beam without sun (charge)', {}, {}, 'Solar Beam', 'Splash', { seq: ['Solar Beam', 'Solar Beam'] });
   add('multi-turn', 'Solar Beam in rain (charge)', {}, {}, 'Solar Beam', 'Splash', { seq: ['Solar Beam', 'Solar Beam'], weather: 'rain' });

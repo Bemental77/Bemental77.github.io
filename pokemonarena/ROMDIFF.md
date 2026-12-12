@@ -414,3 +414,7 @@ AN1 reported that the real game announces the player's lead first whatever the s
   a tie needs the same Speed on both leads, which is rare, and a random tie would put one draw into the start of every such battle; left as it is and listed here. In singles the player is always battler 0 (also against a trainer), so "player first" and "battler 0 first" cannot be told apart; neither is what the game does.
 * No engine change (cat-md5 stays `158ce1437381df587365d4335cfe54e6`), no golden moved. Added: live group `start-order` (6 scenarios: the two leads of a battle, the order of the announcements and the weather that stays, speeds strictly different; `startLive` / `engineStart` in `_live.mjs` / `_turns.mjs`, the engine's own Speeds are written into the oracle's stats),
   unit check `r6/start-of-battle-entries-follow-speed-and-ties-go-to-side-0`, mutant V09. Result: start-order 6 of 6 equal, entry-ann 38 of 38.
+
+### 8.8 Semi-invulnerable moves vs Power Herb, No Guard and Protect (2026-12-12)
+
+Group `herb-sinv` in `tools/pokemonarena_rom_diff_turns.mjs`, 12 scenarios run in the real game: **12/12 match**. Two engine bugs it found (8 scenarios differed before): Fly / Dig / Dive / Bounce / Shadow Force / Phantom Force never used up a held Power Herb (the game does, and strikes at once), and No Guard on EITHER side did not reach a Fly user on the charge turn. Run: `ARENA_LIVE_GROUP=herb-sinv ARENA_LIVE_PART=turns node tools/pokemonarena_rom_diff_live.mjs` (needs `gba/mgba`).
