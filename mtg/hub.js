@@ -93,6 +93,26 @@
     for (const c of COLS) { const b = document.createElement('button'); b.type = 'button'; b.className = 'pipb'; b.title = NAMES[c]; b.innerHTML = pip(c); b.addEventListener('click', () => { fcols.has(c) ? fcols.delete(c) : fcols.add(c); b.classList.toggle('on', fcols.has(c)); drawDecks(); }); fp.appendChild(b); }
     return DECKS;
   }
+  // The player's own decks: whatever they built in the editor is saved by page.js in IndexedDB ('wagic-userdata', one record per file of
+  // /Res/profiles/<id>/). Those deckN.txt files that the hub did not write itself (it marks its own with a #HUB:1 line) are the player's.
+  let MINE = [];
+  async function loadMine() {
+    MINE = [];
+    try {
+      const db = await new Promise((res, rej) => { const r = indexedDB.open('wagic-userdata', 1); r.onupgradeneeded = () => r.result.createObjectStore('files'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+      const all = await new Promise((res, rej) => { const o = {}; const c = db.transaction('files').objectStore('files').openCursor(); c.onsuccess = () => { const k = c.result; if (k) { o[k.key] = k.value; k.continue(); } else res(o); }; c.onerror = () => rej(c.error); });
+      db.close();
+      const re = new RegExp('^/Res/profiles/' + cur.id + '/deck(\\d+)\\.txt$');
+      for (const k of Object.keys(all).sort()) {
+        const m = re.exec(k); if (!m || !all[k]) continue;
+        const txt = new TextDecoder().decode(new Uint8Array(all[k])); if (/^#HUB:1/m.test(txt)) continue;
+        const nm = /^#NAME:(.*)$/m.exec(txt); let n = 0; for (const ln of txt.split(/\r?\n/)) { if (!ln || ln[0] === '#') continue; const q2 = /\*\s*(\d+)\s*$/.exec(ln); n += q2 ? +q2[1] : 1; }
+        MINE.push({ n: 'my' + m[1], slot: +m[1], name: (nm && nm[1].trim()) || 'Deck ' + m[1], desc: 'Built in the deck editor.', cols: '', sig: '', size: n, cards: [], raw: txt, mine: true, fmt: /^#CMD:/m.test(txt) ? 'commander' : '' });
+      }
+    } catch (_e) { /* no saved decks yet */ }
+  }
+  const pool = () => MINE.concat(DECKS || []);
+
   // card pictures for the deck tiles: Scryfall's art crop, one at a time with a gap (their API asks for >= 100 ms), only for tiles on screen
   const artQ = []; let artBusy = false, artLast = 0, artHold = 0;
   const ART_KEY = 'mtg.art.v1'; let artMap = {}; try { artMap = JSON.parse(localStorage.getItem(ART_KEY) || '{}') || {}; } catch (_e) { artMap = {}; }
@@ -133,19 +153,19 @@
   function drawDecks() {
     const s = $('dsearch').value.trim().toLowerCase(); const g = $('deckgrid'); g.innerHTML = '';
     const cm = purpose === 'commander';
-    const list = DECKS.filter((d) => !!d.fmt === cm && (!s || (d.name + ' ' + d.sig).toLowerCase().includes(s)) && [...fcols].every((c) => d.cols.includes(c)));
+    const list = pool().filter((d) => !!d.fmt === cm && (!s || (d.name + ' ' + d.sig).toLowerCase().includes(s)) && [...fcols].every((c) => d.cols.includes(c)));
     $('dcount').textContent = list.length + ' deck' + (list.length === 1 ? '' : 's');
     for (const d of list) {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'card dk' + (sel && sel.n === d.n ? ' sel' : '');
-      b.innerHTML = '<div class="art" data-card="' + esc(d.sig) + '"></div><div class="meta"><b>' + esc(d.name) + '</b><small>' + esc(d.sig) + ' &middot; ' + d.size + ' cards</small><div class="pips">' + (d.cols ? [...d.cols].map((c) => pip(c)).join('') : pip('C')) + '</div></div>';
+      b.innerHTML = '<div class="art" data-card="' + esc(d.sig) + '"></div><div class="meta"><b>' + esc(d.name) + '</b><small>' + (d.mine ? 'Your deck' : esc(d.sig)) + ' &middot; ' + d.size + ' cards</small><div class="pips">' + (d.cols ? [...d.cols].map((c) => pip(c)).join('') : pip('C')) + '</div></div>';
       b.addEventListener('click', () => pickDeck(d)); g.appendChild(b);
-      if (io) io.observe(b.querySelector('.art')); else wantArt(b.querySelector('.art'), d.sig);
+      if (!d.sig) continue; if (io) io.observe(b.querySelector('.art')); else wantArt(b.querySelector('.art'), d.sig);
     }
   }
   function pickDeck(d) {
     sel = d; cur.deck = d.n; save();
     $('deckinfo').hidden = false; $('dname').textContent = d.name; $('ddesc').textContent = d.desc || '';
-    $('dlist').textContent = (d.cmd ? 'Commander: ' + d.cmd + '\n\n' : '') + d.cards.map((c) => c[1] + ' ' + c[0]).join('\n');
+    $('dlist').textContent = d.mine ? d.raw.split(/\r?\n/).filter((l) => l && l[0] !== '#').join('\n') : (d.cmd ? 'Commander: ' + d.cmd + '\n\n' : '') + d.cards.map((c) => c[1] + ' ' + c[0]).join('\n');
     $('goBtn').disabled = false; $('goBtn').textContent = (purpose === 'solo' || purpose === 'commander') ? 'Play with ' + d.name : (purpose === 'join' ? 'Join the game with ' + d.name : 'Continue with ' + d.name);
     drawDecks();
   }
@@ -155,13 +175,13 @@
     $('deckTitle').textContent = p === 'solo' ? 'Choose your deck' : (p === 'commander' ? 'Choose your Commander deck' : 'Choose your deck for the match');
     $('deckSub').textContent = p === 'solo' ? 'Pick a ready-made deck, then who you play against.' : p === 'commander' ? 'Each deck has its commander in the command zone. Then pick who you play against.' : (p === 'join' ? 'Your friend is waiting. Pick a deck, then you join the game.' : 'Pick a deck, then you get a link to send.');
     view('v-decks');
-    loadDecks().then(() => { fillOpp(); drawDecks(); const d = DECKS.find((x) => x.n === cur.deck && !!x.fmt === (p === 'commander')); if (d) pickDeck(d); });
+    loadDecks().then(loadMine).then(() => { fillOpp(); drawDecks(); const d = pool().find((x) => x.n === cur.deck && !!x.fmt === (p === 'commander')); if (d) pickDeck(d); });
   }
   // the deck in the format Wagic reads for a player's deck
-  const deckText = (d) => '#NAME:' + d.name + '\n#DESC:' + (d.desc || '').replace(/\n/g, ' ') + '\n' + (d.cmdRaw ? '#CMD:' + d.cmdRaw + '\n' : '') + d.cards.map((c) => c[0] + ' *' + c[1]).join('\n') + '\n';
+  const deckText = (d) => d.mine ? '#HUB:1\n' + d.raw : '#HUB:1\n#NAME:' + d.name + '\n#DESC:' + (d.desc || '').replace(/\n/g, ' ') + '\n' + (d.cmdRaw ? '#CMD:' + d.cmdRaw + '\n' : '') + d.cards.map((c) => c[0] + ' *' + c[1]).join('\n') + '\n';
 
   function go() {
-    if (!sel) return; const cfg = { profile: cur.id, deckText: deckText(sel) };
+    if (!sel) return; const cfg = { profile: cur.id, deckText: deckText(sel), keepSlot1: !!(sel.mine && sel.slot === 1) };
     if (purpose === 'solo') { cfg.mode = 'solo'; cfg.opp = +$('opp').value || 0; API().playLocal(cfg); return; }
     if (purpose === 'commander') {
       cfg.mode = 'solo'; cfg.rules = 'Commander.txt'; cfg.opp = +$('opp').value || 0;

@@ -190,7 +190,19 @@
     const set = (k, v) => { const re = new RegExp('^' + k + '=.*$', 'm'); o = re.test(o) ? o.replace(re, k + '=' + v) : o + (o && !o.endsWith('\n') ? '\n' : '') + k + '=' + v + '\n'; };
     set('Lang', 'en'); if (pl.profile) set('Profile', pl.profile);
     try { FS.mkdirTree('/Res/settings'); FS.writeFile('/Res/settings/options.txt', o); } catch (_e) { /* ignore */ }
-    if (pl.profile) { try { FS.mkdirTree('/Res/profiles/' + pl.profile); if (pl.deckText) FS.writeFile('/Res/profiles/' + pl.profile + '/deck1.txt', pl.deckText); } catch (_e) { /* ignore */ } }
+    // The engine plays deck #1 of the profile. The hub's own picks are written there (marked #HUB:1); a deck the player built in slot 1 is never lost:
+    // it is moved to the first free slot first.
+    if (pl.profile) {
+      const dir = '/Res/profiles/' + pl.profile;
+      try {
+        FS.mkdirTree(dir);
+        if (pl.deckText && !pl.keepSlot1) {
+          let old = null; try { old = new TextDecoder().decode(FS.readFile(dir + '/deck1.txt')); } catch (_e) { /* none */ }
+          if (old && !/^#HUB:1/m.test(old)) for (let i = 2; i < 200; i++) { let free = false; try { FS.stat(dir + '/deck' + i + '.txt'); } catch (_e) { free = true; } if (free) { FS.writeFile(dir + '/deck' + i + '.txt', old); break; } }
+          FS.writeFile(dir + '/deck1.txt', pl.deckText);
+        }
+      } catch (_e) { /* ignore */ }
+    }
     window.WagicPlay = { mode: pl.mode || '', opp: pl.opp || 0, useDeck: !!pl.deckText, rules: pl.rules || '' };
   }
 
