@@ -26,12 +26,12 @@
       if (prev) { try { prev(t); } catch (e) {} }
       const s = String(t); if (s.charCodeAt(0) !== 68) return; T.lines++; // 'DEBUG: ...'
       if (s.startsWith('DEBUG: RUNNING-PLAY')) { T.running++; T.runAt = Date.now(); }
-      else if (s.startsWith('DEBUG: PLAY-OVER')) { T.over++; T.overAt = Date.now(); }
+      else if (s.startsWith('DEBUG: PLAY-OVER')) { if (T.patPending) { T.patPending = 0; T.patOver = (T.patOver || 0) + 1; T.overAt = Date.now(); } else { T.over++; T.overAt = Date.now(); } } // a kick play (type 55: point after / field goal) is not the first snap
       else if (/^DEBUG: sending (home|away) playbook array/.test(s)) { T.sendPB++; T.pbAt = Date.now(); }
       else if (s.startsWith('DEBUG: setting up kickoff')) T.kick++;
       else if (s.startsWith('DEBUG: Hit Esc')) T.esc++;
       else if (s.startsWith('DEBUG: Playing button sound 66')) T.btn66++;
-      else if (s.startsWith('DEBUG: play name ')) T.played++;
+      else if (s.startsWith('DEBUG: play name ')) { T.played++; const m = /type (\d+)/.exec(s); if (m && +m[1] === 55) { T.patPending = 1; T.patAt = Date.now(); } }
       else if (s.startsWith('DEBUG: Received challenge')) T.recvCh++;
     };
   }
@@ -135,19 +135,21 @@
     const strip = x => { const r = B.region(x, 455, 140, 22); return r ? { r: r.r, g: r.g, b: r.b } : null; };
     const plain = c => !!c && c.r < 12 && c.b < 12 && c.g > 105 && c.g < 145, busy = c => !!c && (c.r + c.b) > 100;
     const side = () => { const l = strip(12), r = strip(490); return (plain(l) && busy(r)) ? 'R' : (plain(r) && busy(l)) ? 'L' : ''; };
-    const EXP = +(bf.qs.get('exp') || 0); let escSel = 0, lastEsc = 0, lastPF = 0, psSince = 0, psSide = '', gone = 0, episodeSent = 0, lastSel = 0, lastHike = 0, tries = 0, pfClicks = 0;
+    const EXP = +(bf.qs.get('exp') || 0); let escSel = 0, lastEsc = 0, lastPF = 0, psSince = 0, psSide = '', gone = 0, episodeSent = 0, lastSel = 0, lastHike = 0, tries = 0, pfClicks = 0, coach = '';
+    // the HIKE! sign sits at a fixed spot on the coached side (x 84 left / 556 right, y 81; the same x the play-select clicks use). Used when findHike's black-frame search misses it (the sign can sit on the scoreboard's border): a mostly white 30 x 10 box there.
+    const hikeSpot = () => { if (!coach) return null; const gx = coach === 'R' ? 556 : 84, c = B.crop(gx - 15, 76, 30, 10); if (!c) return null; let n = 0; const m = c.rgb.length / 3; for (let i = 0; i < c.rgb.length; i += 3) { const r = c.rgb[i], g = c.rgb[i + 1], b = c.rgb[i + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b); if (mn >= 225 && mx - mn <= 20) n++; } return n / m >= 0.6 ? { x: gx, y: 81, spot: 1 } : null; };
     const t0 = Date.now(); mark(4, 'Starting match...', 'kickoff', 'the kickoff', 420000);
     while (!dead() && Date.now() - t0 < 600000) {
       // the ball was in play: the kickoff is over and the first snap (the HIKE!) has been played to its end (PLAY-OVER twice, counted from the game's own print-debug): the game is theirs from here
-      if (T.over >= 2 && F.selects >= 2) break;
+      if (T.over >= 2 && F.selects >= 1) break;
       const now = Date.now(), s = scr(), sd = side();
       if (sd) { // ---- a play-select screen
-        gone = 0; if (sd !== psSide) { psSide = sd; psSince = now; }
+        gone = 0; coach = sd; if (sd !== psSide) { psSide = sd; psSince = now; }
         if ((EXP & 1) && now - psSince > 300 && !escSel && !episodeSent) { escSel = 1; bf.key('keydown', 'Escape', 'Escape', 27); await sleep(40); bf.key('keyup', 'Escape', 'Escape', 27); L('esc at play select'); }
         if (now - psSince > 900 && !episodeSent && now - lastSel > 2500) {
           const pb0 = T.sendPB; if (side() !== sd) { await sleep(150); continue; }
           L('play select (coach ' + (sd === 'R' ? 'right' : 'left') + ')'); await click(sd === 'R' ? 556 : 84, 82); lastSel = Date.now();
-          if (await until(() => T.sendPB > pb0, 3500)) { episodeSent = 1; F.selects++; F.sel.push([Math.round((Date.now() - S.t0) / 1000), sd]); tries = 0; L('play chosen'); if (F.selects >= 2) mark(5, 'Starting match...', 'snap', 'the first snap', 300000); }
+          if (await until(() => T.sendPB > pb0, 3500)) { episodeSent = 1; F.selects++; F.sel.push([Math.round((Date.now() - S.t0) / 1000), sd]); tries = 0; L('play chosen'); if (F.selects >= 2) { F.readyAt = F.readyAt || Date.now(); mark(5, 'Starting match...', 'snap', 'the first snap', 300000); } }
           else if (++tries > 12) return fail('play select');
         }
       } else {
@@ -156,10 +158,12 @@
           if (now - lastPF > 4200) { await click(590, 438); lastPF = Date.now(); pfClicks++; L('PLAY FOOTBALL'); await sleep(900); if (scr() === 'todays' && !T.btn66) { bf.key('keydown', 'Escape', 'Escape', 27); await sleep(40); bf.key('keyup', 'Escape', 'Escape', 27); } }
         } else if (s === 'todays') { if (now - lastPF > 14000) { await click(590, 438); lastPF = Date.now(); } } // waiting for the other coach's PLAY FOOTBALL
         else if ((!F.selects || ((EXP & 2) && F.selects === 1 && !episodeSent)) && now - lastEsc > 1800) { lastEsc = now; bf.key('keydown', 'Escape', 'Escape', 27); await sleep(40); bf.key('keyup', 'Escape', 'Escape', 27); } // the JrSN broadcast (Escape skips it)
-        if (F.selects >= 2 && now - lastHike > 2500 && bf.qs.get('hike') !== '0') { // the offense presses HIKE!: a small white sign with a black frame on the right of the field (BFScreens.findHike)
-          const hb = B.findHike();
-          if (hb) { F.hike = hb; L('HIKE at ' + Math.round(hb.x) + ',' + Math.round(hb.y)); await click(hb.x, hb.y, 200); lastHike = Date.now(); F.hikes++; }
-          else if (!F.hikes && !F.noHikeLogged && F.sel[1] && now - S.t0 > (F.sel[1][0] + 20) * 1000) { F.noHikeLogged = 1; L('no HIKE sign found 20 s after the second play choice (screen ' + (s || 'none') + ', play-select side ' + (sd || 'none') + ', play-overs ' + T.over + ')'); }
+        if (!F.readyAt && F.selects >= 1 && T.over >= 1) { F.readyAt = now; mark(5, 'Starting match...', 'snap', 'the first snap', 300000); }
+        if (T.patPending && T.patDone !== T.patAt && now - T.patAt > 2500) { T.patDone = T.patAt; L('kick play (point after / field goal): press 1 starts the kick meter'); await click(320, 240, 120); await sleep(1100); L('kick play: press 2 kicks'); await click(320, 240, 120); } // the kick is human driven in the game scripts (overview.scu:13949-13957): first press starts the meter, second kicks
+        if ((F.selects >= 2 || (F.selects >= 1 && T.over >= 1)) && now - lastHike > 2500 && bf.qs.get('hike') !== '0') { // the offense presses HIKE!: a small white sign with a black frame on the right of the field (BFScreens.findHike)
+          const hb = B.findHike() || hikeSpot();
+          if (hb) { F.hike = hb; L('HIKE at ' + Math.round(hb.x) + ',' + Math.round(hb.y) + (hb.spot ? ' (fixed spot)' : '')); await click(hb.x, hb.y, 200); lastHike = Date.now(); F.hikes++; }
+          else if (!F.hikes && !F.noHikeLogged && F.readyAt && now - F.readyAt > 20000) { F.noHikeLogged = 1; L('no HIKE sign found 20 s after the first snap was due (screen ' + (s || 'none') + ', play-select side ' + (sd || 'none') + ', play-overs ' + T.over + ')'); }
         }
       }
       await sleep(250);
