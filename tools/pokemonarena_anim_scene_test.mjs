@@ -1321,7 +1321,7 @@ if (process.env.ARENA_SKIP_MUTANTS !== '1') {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'arena-anim-mut-'));
   const copyTree = (name) => { const d = path.join(tmp, name); fs.cpSync(JS, d, { recursive: true }); return d; };
   const mutants = [
-    ['scene.js', 'DROP the animation queue item (move-use no longer queues it)', (s) => s.replace("qAnim('move', e.mv, e.s, mv && (mv.target === 7 || mv.target === 8) ? e.s : e.s ^ 1, {", "qCall(() => {}); void ({")],
+    ['scene.js', 'DROP the animation queue item (move-use no longer queues it)', (s) => s.replace("qAnim('move', e.mv, e.s, mv && (mv.target === 7 || mv.target === 8 || mv.target === 9 || mv.target === 10) ? e.s : e.s ^ 1, {", "qCall(() => {}); void ({")],
     ['scene.js', 'WRONG ORDER: animations are queued before everything already queued (before the "used" line)', (s) => s.replace("const qAnim = (kind, id, a, d, o) => q(", "const qAnim = (kind, id, a, d, o) => S.queue.unshift(")],
     ['scene.js', 'IGNORE THE SETTING (animations always on)', (s) => s.replace("const animCfg = () => { const c = opts.anim && typeof opts.anim.get === 'function' ? opts.anim.get() : opts.anim; return c && c.on ? c : null; };", "const animCfg = () => { const c = opts.anim && typeof opts.anim.get === 'function' ? opts.anim.get() : opts.anim; return c ? Object.assign({}, c, { on: true }) : { on: true, speed: 1 }; };")],
     ['scene.js', 'speed multiplier ignored', (s) => s.replace("const stepReps = (st) => { const c = animCfg(); return !c || !(c.speed >= 2) || st.t === 'text' ? 1 : c.speed; };", 'const stepReps = () => 1;')],

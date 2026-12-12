@@ -124,6 +124,41 @@ if (!process.env.ARENA_ONLY) {
   ok(done, 'Substitute: a battle was found that shows the doll');
 }
 
+/* ------------------------------------------------------------------------------ SCENE: the doll stays a doll while the OTHER side's animation runs */
+// (2026-12-12: the run used to draw the plain sprite there, so the doll flickered to the Pokemon for the length of every foe move)
+if (!process.env.ARENA_ONLY) {
+  let tested = 0;
+  for (let seed = 3; seed < 3 + 40 && !tested; seed++) {
+    let doll = null, probe = null;
+    try { scenario(['Substitute'], ['Splash'], seed, (row, tr, scene) => {
+      const v = scene.view();
+      if (!doll && v.player && v.player.doll) doll = Uint8Array.from(v.player.doll.rgba);
+      if (doll && row.step.startsWith('moveanim:move:') && row.step.endsWith(':foe') && row.animRunning && !probe) {
+        const run = scene.S.cur.run; for (let k = 0; k < 6; k++) run.step();
+        const img = { data: new Uint8Array(240 * 160 * 4).fill(0), width: 240, height: 160 }; for (let i = 3; i < img.data.length; i += 4) img.data[i] = 255; run.draw(img);
+        probe = img.data;
+      }
+      return probe ? 'stop' : undefined;
+    }); } catch (e) { if (/no species can learn/.test(String(e.message))) break; continue; }
+    if (!doll || !probe) continue;
+    tested = 1;
+    const cx = ui.LAYOUT.playerCenter[0], cy = ui.LAYOUT.playerCenter[1];
+    let opaque = 0; for (let i = 0; i < 64 * 64; i++) if (doll[i * 4 + 3] === 255) opaque++;
+    let best = 0;
+    for (let dy = -24; dy <= 24; dy++) for (let dx = -12; dx <= 12; dx++) {
+      let m = 0;
+      for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) {
+        const o = (y * 64 + x) * 4; if (doll[o + 3] !== 255) continue;
+        const sx = Math.round(cx - 32) + x + dx, sy = Math.round(cy - 32) + y + dy; if (sx < 0 || sx >= 240 || sy < 0 || sy >= 160) continue;
+        const i = (sy * 240 + sx) * 4; if (probe[i] === doll[o] && probe[i + 1] === doll[o + 1] && probe[i + 2] === doll[o + 2]) m++;
+      }
+      if (m > best) best = m;
+    }
+    ok(opaque > 200 && best >= opaque * 0.95, 'Substitute: while the foe\'s own animation runs, the run draws the DOLL on the player\'s spot (not the Pokemon)', 'doll pixels ' + opaque + ', best match ' + best + ', seed ' + seed);
+  }
+  ok(tested === 1, 'Substitute: a battle was found where a foe animation ran over a doll');
+}
+
 /* ------------------------------------------------------------------------------ SCENE: Transform keeps the copied sprite */
 if (!process.env.ARENA_ONLY) {
   const id = mvId('Transform');

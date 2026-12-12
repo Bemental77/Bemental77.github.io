@@ -785,7 +785,7 @@ export function createScene(opts) {
     const sp = d ? d.species : P.sp, c = isPlayer ? ui.LAYOUT.playerCenter : ui.LAYOUT.foeCenter;
     let y = c[1];
     try { const s = ui.sprite(sp, isPlayer ? 'player' : 'foe', { shiny: !!(d && d.shiny), female: !!(d && d.gender === 'F') }); y += s.yOffset - (isPlayer ? 0 : s.elevation); } catch (_e) { /* no picture: the centre stands */ }
-    return { side: screenSide(side), x: c[0], y, species: sp, shiny: !!(d && d.shiny), female: !!(d && d.gender === 'F'), visible: !!(d && d.visible !== false), hidden: !!A.hidden[side], level: P.level, w: 64, h: 64 };
+    return { side: screenSide(side), x: c[0], y, species: sp, shiny: !!(d && d.shiny), female: !!(d && d.gender === 'F'), visible: !!(d && d.visible !== false), hidden: !!A.hidden[side], doll: A.doll[side] || undefined, level: P.level, w: 64, h: 64 };
   }
   function startMoveAnim(st) {
     st.run = null; st.n = 0;
@@ -802,7 +802,7 @@ export function createScene(opts) {
     st.avail = avail;
     if (playable && avail !== 'none' && !st.noPlay) {
       try {
-        const run = animator.start(st.kind, st.id, { attacker: battlerInfo(st.a), target: battlerInfo(st.d), isDouble: false, args: (st.args || []).slice(), animArg: st.animArg | 0, terrain: opts.env | 0, bystander: selfRun ? (({ species, shiny, female, hidden }) => ({ species, shiny, female, hidden }))(battlerInfo(st.a ^ 1)) : undefined, seed: animMix(A.seed, ++A.n), turn: st.turn | 0 });
+        const run = animator.start(st.kind, st.id, { attacker: { ...battlerInfo(st.a), doll: undefined }, target: st.d === st.a ? { ...battlerInfo(st.d), doll: undefined } : battlerInfo(st.d), isDouble: false, args: (st.args || []).slice(), animArg: st.animArg | 0, terrain: opts.env | 0, bystander: selfRun ? (({ species, shiny, female, hidden, doll }) => ({ species, shiny, female, hidden, doll }))(battlerInfo(st.a ^ 1)) : undefined, seed: animMix(A.seed, ++A.n), turn: st.turn | 0 });
         if (run && typeof run.step === 'function') {
           st.run = run; A.step = st; A.played++;
           if (typeof run.on === 'function') {

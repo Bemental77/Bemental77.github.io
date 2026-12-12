@@ -271,6 +271,27 @@ export const KIND_RANGE = Object.freeze({ move: [1, 935], general: [0, 55], stat
 // script opcodes of this ROM's interpreter used by the 'bg' script (see ANIM.md, "script command table")
 const OP = Object.freeze({ end: 0x08, delay: 0x04, fadetobg: 0x14, restorebg: 0x15, waitbgfadeout: 0x16, waitbgfadein: 0x17 });
 
+/** A captured 64 x 64 RGBA picture (opaque pixels only where the Pokemon / doll is) as what an OBJ needs: 4bpp tiles in 1D order (8 tiles a row, 0x800 bytes) and 16 BGR555 palette entries
+ *  (index 0 = transparent). null when the picture has more than 15 colours or a pixel that is neither opaque nor clear. */
+export function dollPicture(rgba) {
+  const idx = new Map(), pal = new Array(16).fill(0), px = new Uint8Array(64 * 64);
+  for (let i = 0; i < 64 * 64; i++) {
+    const a = rgba[i * 4 + 3];
+    if (a === 0) continue;
+    if (a !== 255) return null;
+    const c = (rgba[i * 4] >> 3) | ((rgba[i * 4 + 1] >> 3) << 5) | ((rgba[i * 4 + 2] >> 3) << 10);
+    let k = idx.get(c);
+    if (k === undefined) { if (idx.size >= 15) return null; k = idx.size + 1; idx.set(c, k); pal[k] = c; }
+    px[i] = k;
+  }
+  const tiles = new Uint8Array(0x800);
+  for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) {
+    const t = (y >> 3) * 8 + (x >> 3), o = t * 32 + (y & 7) * 4 + ((x & 7) >> 1), v = px[y * 64 + x];
+    tiles[o] |= (x & 1) ? v << 4 : v;
+  }
+  return { tiles, pal };
+}
+
 class MoveAnimator {
   constructor(eng, ppu, rom, opts) { this.eng = eng; this.ppu = ppu; this.rom = rom; this.opts = opts || {}; this.coverage = (opts && opts.coverage) || null; }
 
@@ -344,8 +365,8 @@ class Run {
       const keep = new Set([bs[0], bs[1], ...(dense ? [] : (ctx.occupiedSlots || REAL_OCCUPIED_SLOTS))]);
       const last = dense ? Math.max(bs[0], bs[1]) : 63;
       for (let id = 0; id <= last; id++) {
-        if (id === bs[0]) this.setupBattler(0, (mons[0] || att).species || 4);
-        else if (id === bs[1]) this.setupBattler(1, (mons[1] || tgt).species || 1);
+        if (id === bs[0]) this.setupBattler(0, (mons[0] || att).species || 4, (mons[0] || att).doll);
+        else if (id === bs[1]) this.setupBattler(1, (mons[1] || tgt).species || 1, (mons[1] || tgt).doll);
         else this.placeholder();
       }
       if (!dense) for (let id = 0; id < 64; id++) if (!keep.has(id)) eng.call(A.fn.destroySprite, [A.sprites + id * 0x44]);
@@ -414,7 +435,9 @@ class Run {
     return id;
   }
 
-  setupBattler(b, species) {
+  /** `doll` = { rgba: Uint8Array(64 * 64 * 4) } stands where the Pokemon's own picture goes (a Pokemon behind a Substitute while ANOTHER battler's animation runs): the doll's pixels become
+   *  4bpp tiles and an OBJ palette (<= 15 colours, 5-bit channels; the expansion to 8 bits is the PPU's own, so it round-trips exactly). Not representable -> the Pokemon's own picture. */
+  setupBattler(b, species, doll) {
     const eng = this.eng, mem = eng.mem, A = AD;
     const pos = b;   // singles: battler index == position (0 player, 1 foe)
     const rec = speciesRecord(this.rom, species);
@@ -445,6 +468,11 @@ class Run {
       const d0 = mem.read32(images);
       mem.setEwU32(gfx + 4 + 4 * pos, d0);
       for (let i = 0; i < Math.min(pic.length, 0x1000); i++) mem.write8(d0 + i, pic[i]);
+      const dp = doll ? dollPicture(doll.rgba) : null;
+      if (dp) {
+        for (let i = 0; i < 0x800; i++) { mem.write8(d0 + i, dp.tiles[i]); mem.write8(d0 + 0x800 + i, dp.tiles[i]); }
+        for (let i = 0; i < 16; i++) { mem.setEwU16(A.plttUnfaded + (16 + b) * 32 + i * 2, dp.pal[i]); mem.setEwU16(A.plttFaded + (16 + b) * 32 + i * 2, dp.pal[i]); }
+      }
     }
     const sp = A.sprites + id * 0x44;
     // oam.paletteNum = b (attr2 bits 12..15)
