@@ -31,8 +31,10 @@ const mvId = (n) => { const m = pack.moves.find((x) => x && x.name === n); if (!
 const cfg = { get: () => ({ on: true, speed: 1, skip: false }), set() { return { on: true, speed: 1, skip: false }; } };
 
 // a 1v1-ish battle: the player's lead knows `mine` (first move used), the foe's lead knows `theirs`; `play(scene, ctl)` is called every tick
+const LEAD = { 'Shadow Force': [487], 'Phantom Force': [429, 709, 887, 354], 'Transform': [132, 151] };          // species ids (SoulGold pack): Giratina; Mismagius, Trevenant, Dragapult, Banette
 // the first seed (from `seed`) whose random LEAD can legally learn every move in `mine`
 function teamFor(mine, seed) {
+  if (LEAD[mine[0]]) { const cand = LEAD[mine[0]]; const t = MC.randomTeam(pack, seed * 1000 + 1, 3); t.recs[0].species = cand[seed % cand.length]; return { t, k: 0 }; }          // a move almost nobody may learn: the lead is a species that can (Giratina knows Shadow Force; the Phantom Force line is below)
   const R = RU.resolveRuleset(RU.DEFAULT_RULESET_ID);
   for (let k = 0; k < 400; k++) {
     const t = MC.randomTeam(pack, (seed + k) * 1000 + 1, 3), rec = t.recs[0];
@@ -76,7 +78,7 @@ function both(name, id) {
   }
   return { first: [], second: [], trace: [], seed: -1 };
 }
-for (const name of (process.env.ARENA_ONLY ? process.env.ARENA_ONLY.split(',') : ['Fly', 'Dig', 'Dive', 'Bounce', 'Shadow Force', 'Phantom Force'])) {
+for (const name of (process.env.ARENA_ONLY ? process.env.ARENA_ONLY.split(',') : ['Fly', 'Dig', 'Dive', 'Bounce', 'Shadow Force', 'Phantom Force', 'Sky Drop'])) {
   let id; try { id = mvId(name); } catch (_e) { continue; }
   const r = both(name, id);
   if (r.skip) { console.log('skip', name, r.skip); continue; }
