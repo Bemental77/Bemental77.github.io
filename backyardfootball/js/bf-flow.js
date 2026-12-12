@@ -159,6 +159,7 @@
         if (F.selects >= 2 && now - lastHike > 2500 && bf.qs.get('hike') !== '0') { // the offense presses HIKE!: a small white sign with a black frame on the right of the field (BFScreens.findHike)
           const hb = B.findHike();
           if (hb) { F.hike = hb; L('HIKE at ' + Math.round(hb.x) + ',' + Math.round(hb.y)); await click(hb.x, hb.y, 200); lastHike = Date.now(); F.hikes++; }
+          else if (!F.hikes && !F.noHikeLogged && F.sel[1] && now - S.t0 > (F.sel[1][0] + 20) * 1000) { F.noHikeLogged = 1; L('no HIKE sign found 20 s after the second play choice (screen ' + (s || 'none') + ', play-select side ' + (sd || 'none') + ', play-overs ' + T.over + ')'); }
         }
       }
       await sleep(250);
