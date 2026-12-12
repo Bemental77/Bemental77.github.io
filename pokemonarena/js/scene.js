@@ -1024,7 +1024,7 @@ export function createScene(opts) {
       const nx = S.queue[k], kind = SYS_KIND[nx.t];
       if (kind) {
         if (nx.prep === undefined) {
-          if (drain && kind !== 'faint') return;           // a bar drain before it changes the HP the picture must show (a faint is 0 anyway)
+          if (drain && kind !== 'faint' && kind !== 'sendout') return;           // a bar drain before it changes the HP the picture must show (a faint is 0 anyway; a send-out draws nothing of the side it replaces, ANIM.md Round 7b, and sysEventStart re-checks the signature)
           const id = eventId(kind, nx.side, viewSide);
           nx.prep = sysOn(id) ? makeSysRun(nx, kind, id, proj) : null;
         }
