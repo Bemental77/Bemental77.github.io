@@ -62,15 +62,19 @@ const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'mtg-test-'));
 const br = await puppeteer.launch({ headless: 'new', userDataDir: profile, args: ['--mute-audio', '--no-sandbox', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 try {
   const N = 200, base = `http://localhost:${PORT}/magic.html`;
+  // the page opens on the profile screen; ?player=Name is the test seam that picks (or creates) a player. A joiner is then asked for a deck, a host too.
+  const pickDeck = async (pg) => { await pg.waitForSelector('#deckgrid .dk', { timeout: 30000 }); await pg.click('#deckgrid .dk'); await pg.click('#goBtn'); };
   const host = await br.newPage(); const errs = []; host.on('pageerror', (e) => errs.push('host ' + e.message));
-  await host.goto(`${base}?net=local&fake=1&n=${N}&drop=0.3`); await host.waitForFunction('window.__mtgReady === true');
+  await host.goto(`${base}?net=local&fake=1&n=${N}&drop=0.3&player=Hosty`); await host.waitForFunction('window.__mtgReady === true');
+  ok('first screen is the profile/home screen, not the engine', await host.evaluate(() => !document.getElementById('v-hub').hidden && document.getElementById('v-profile').hidden));
+  await host.click('#t-online'); await pickDeck(host); await host.waitForSelector('#hostBtn:not([disabled])');
   const btnBefore = await host.$eval('#invite', (e) => e.value); ok('host: no link shown before the room is open', btnBefore === '');
   await host.click('#hostBtn');
   await host.waitForFunction("document.getElementById('invite').value.length > 0", { timeout: 30000, polling: 200 });
   const link = await host.$eval('#invite', (e) => e.value);
   ok('host: invite link has np=, join=1', /\/magic\.html\?np=M[A-HJ-NP-Z2-9]{4}&join=1&net=local$/.test(link), link);
   const guest = await br.newPage(); guest.on('pageerror', (e) => errs.push('guest ' + e.message));
-  await guest.goto(link + `&fake=1&n=${N}&drop=0.3`);
+  await guest.goto(link + `&fake=1&n=${N}&drop=0.3&player=Guesty`); await guest.waitForFunction('window.__mtgReady === true'); await pickDeck(guest);
   const done = `window.__fake && window.__fake.got.length >= ${N}`;
   try { await Promise.all([host.waitForFunction(done, { timeout: 60000, polling: 200 }), guest.waitForFunction(done, { timeout: 60000, polling: 200 })]); }
   catch (e) { for (const [n, p] of [['host', host], ['guest', guest]]) console.log('  ' + n, JSON.stringify(await p.evaluate(() => ({ st: WagicNet.state(), status: document.getElementById('status').textContent, got: window.__fake && window.__fake.got.length, sent: window.__fake && window.__fake.sent, stats: WagicNet.stats() })))); throw e; }
@@ -81,7 +85,7 @@ try {
   const hs = await host.evaluate(() => ({ s: WagicNet.stats(), st: WagicNet.state(), role: WagicNet.role() })), gs = await guest.evaluate(() => ({ st: WagicNet.state(), role: WagicNet.role() }));
   ok('tabs: roles and state', hs.role === 'host' && gs.role === 'guest' && hs.st === 'connected' && gs.st === 'connected', JSON.stringify([hs.role, gs.role, hs.st, gs.st]));
   ok('tabs: the 30% loss was real and repaired by resend', hs.s.resent > 0, JSON.stringify(hs.s));
-  const third = await br.newPage(); await third.goto(link + '&fake=1');
+  const third = await br.newPage(); await third.goto(link + '&fake=1&player=Third'); await third.waitForFunction('window.__mtgReady === true'); await pickDeck(third);
   await new Promise((r) => setTimeout(r, 4000));
   const t3 = await third.evaluate(() => ({ st: WagicNet.state(), st2: document.getElementById('status').textContent }));
   ok('third player is not let in', t3.st !== 'connected', JSON.stringify(t3));

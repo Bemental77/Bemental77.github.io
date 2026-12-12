@@ -13,7 +13,7 @@
   window.__mtg = st;
 
   function say(t) { $('status').textContent = t; }
-  function show(id, on) { $(id).hidden = !on; }
+  function show(id, on) { const e = $(id); if (e) e.hidden = !on; }
   function inviteLink(room) { return location.origin + '/magic.html?np=' + encodeURIComponent(room) + '&join=1' + (transport === 'local' ? '&net=local' : ''); }
 
   // ---- the engine: download with real progress, keep a copy in the browser, start it, show what is happening ----
@@ -72,6 +72,7 @@
     }
     // the canvas belongs to the match: it stays off-screen (still running) until the link is up, so nobody can click Wagic's own menu
     const stage = $('stage'); if (stage) stage.classList.toggle('parked', !connected);
+    document.body.classList.toggle('playing', !!connected);
     window.__mtgView = { text, pct, connected, phase: ENG.phase, up: ENG.up, duel: ENG.duel, fromCache: ENG.fromCache };
   }
   // stall detector: friend play that is connected but has not reached the duel after 25 s says exactly where it is stuck
@@ -90,6 +91,8 @@
     if (!/failed to load|GL emulation|Selected soundtrack|^sound\//.test(t)) { ENGLOG.push(String(t).slice(0, 160)); if (ENGLOG.length > 12) ENGLOG.shift(); }
     if (!ENG.up && /entergamestate:/.test(t)) { ENG.up = true; ENG.phase = 'up'; renderEngine(); }
     if (!ENG.duel && /enterduelphase:play/.test(t)) { ENG.duel = true; renderEngine(); }
+    { const m = /wagic:duelover\s*(win|lose|quit)?/.exec(t); if (m && window.__mtgOnOver) window.__mtgOnOver('duel', m[1] || 'quit'); }
+    if (/wagic:editorover/.test(t) && window.__mtgOnOver) window.__mtgOnOver('editor', '');
   };
 
 
@@ -135,7 +138,6 @@
         mkdirsOf(FS, k); FS.writeFile(k, new Uint8Array(v)); n++;
       } catch (_e) { /* skip one bad file */ }
     }
-    if (!('/Res/settings/options.txt' in saved)) { try { FS.writeFile('/Res/settings/options.txt', 'Lang=en\n'); } catch (_e) { /* ignore */ } }
     Persist.stats.restored = n;
   }
   async function persistSave() {
@@ -157,6 +159,41 @@
   }
   window.__mtgPersist = Persist; window.__mtgPersistSave = persistSave;
 
+  // The download is separate from the start: the engine downloads while the player picks a profile and a deck (prefetch), and is only started
+  // (loadEngine) once the profile/deck/mode are known, because the profile and deck have to be in its file system before it boots.
+  let prePromise = null;
+  function prefetch() {
+    if (prePromise) return prePromise;
+    if (q.get('fake') === '1') return (prePromise = Promise.resolve(null));
+    prePromise = (async () => {
+      ENG.phase = 'download'; renderEngine();
+      // sizes are UNPACKED bytes (what the progress counts); the server sends gzip, so Content-Length cannot be used. The data package's own
+      // table, in the loader script the engine ships with ("remote_package_size"), gives its unpacked length; the wasm's is known once it is read.
+      let pkgRaw = 0;
+      try { const jt = await (await fetch('/mtg/wagic.js')).text(); const m = /"remote_package_size"\s*:\s*(\d+)/.exec(jt); if (m) pkgRaw = +m[1]; } catch (_e) { /* no total: the bar shows MB only */ }
+      ENG.dataBytes = pkgRaw;
+      let last = 0; const tick = (n) => { ENG.loaded += n; const t = performance.now(); if (t - last > 120) { last = t; renderEngine(); } };
+      const wasmP = getBuf('/mtg/wagic.wasm', tick).then((w) => { ENG.wasmBytes = w.len; if (pkgRaw) ENG.total = pkgRaw + w.len; renderEngine(); return w; });
+      const [data, wasm] = await Promise.all([getBuf('/mtg/wagic.data', tick, pkgRaw), wasmP]);
+      ENG.fromCache = data.cached && wasm.cached; ENG.loaded = ENG.total = data.len + wasm.len;
+      ENG.phase = 'ready'; renderEngine();
+      return { data, wasm };
+    })();
+    prePromise.catch(() => { ENG.phase = 'error'; renderEngine(); });
+    return prePromise;
+  }
+
+  // what the engine must find in its file system before it boots: the language, the active profile, that profile's deck #1
+  function applyPlay(FS) {
+    const pl = st.play || {};
+    let o = ''; try { o = new TextDecoder().decode(FS.readFile('/Res/settings/options.txt')); } catch (_e) { /* none yet */ }
+    const set = (k, v) => { const re = new RegExp('^' + k + '=.*$', 'm'); o = re.test(o) ? o.replace(re, k + '=' + v) : o + (o && !o.endsWith('\n') ? '\n' : '') + k + '=' + v + '\n'; };
+    set('Lang', 'en'); if (pl.profile) set('Profile', pl.profile);
+    try { FS.mkdirTree('/Res/settings'); FS.writeFile('/Res/settings/options.txt', o); } catch (_e) { /* ignore */ }
+    if (pl.profile) { try { FS.mkdirTree('/Res/profiles/' + pl.profile); if (pl.deckText) FS.writeFile('/Res/profiles/' + pl.profile + '/deck1.txt', pl.deckText); } catch (_e) { /* ignore */ } }
+    window.WagicPlay = { mode: pl.mode || '', opp: pl.opp || 0, useDeck: !!pl.deckText, rules: pl.rules || '' };
+  }
+
   async function loadEngine() {
     const useFake = q.get('fake') === '1';
     // the test engine (?fake=1) fixes its H/G tag from WagicNet.role() the moment it loads, so it keeps the old timing (load once connected);
@@ -171,28 +208,17 @@
     };
     if (useFake) { addScript(); return; }
     try {
-      ENG.phase = 'download'; renderEngine();
-      // sizes are UNPACKED bytes (what the progress counts); the server sends gzip, so Content-Length cannot be used. The data package's own
-      // table, in the loader script the engine ships with ("remote_package_size"), gives its unpacked length; the wasm's is known once it is read.
-      let pkgRaw = 0;
-      try { const jt = await (await fetch('/mtg/wagic.js')).text(); const m = /"remote_package_size"\s*:\s*(\d+)/.exec(jt); if (m) pkgRaw = +m[1]; } catch (_e) { /* no total: the bar shows MB only */ }
-      ENG.dataBytes = pkgRaw;
-      let last = 0; const tick = (n) => { ENG.loaded += n; const t = performance.now(); if (t - last > 120) { last = t; renderEngine(); } };
-      const wasmP = getBuf('/mtg/wagic.wasm', tick).then((w) => { ENG.wasmBytes = w.len; if (pkgRaw) ENG.total = pkgRaw + w.len; renderEngine(); return w; });
-      const [data, wasm] = await Promise.all([getBuf('/mtg/wagic.data', tick, pkgRaw), wasmP]);
-      ENG.fromCache = data.cached && wasm.cached; ENG.loaded = ENG.total = data.len + wasm.len;
-      // hand the bytes to the Emscripten loader (no second download) and pre-set the language so its language screen is skipped:
-      // the engine then loads its cards and parks at the main menu on its own, before the friend has even connected.
+      const { data, wasm } = await prefetch();
+      // hand the bytes to the Emscripten loader (no second download)
       const M = window.Module;
       M.getPreloadedPackage = () => data.buf;
       M.wasmBinary = wasm.buf;
-      (M.preRun = M.preRun || []).push(() => { try { M.FS.mkdirTree('/Res/settings'); M.FS.writeFile('/Res/settings/options.txt', 'Lang=en\n'); } catch (_e) { /* the engine then shows its language list and the menu auto-start picks one */ } });
-      if (st.solo) (M.preRun = M.preRun || []).unshift(() => { M.addRunDependency('wagic-persist'); persistRestore(M).catch(() => {}).then(() => { persistStart(); M.removeRunDependency('wagic-persist'); }); });
+      // hold the engine back (run dependency) until the saved files are put back, then write profile/deck/language over them
+      (M.preRun = M.preRun || []).unshift(() => { M.addRunDependency('wagic-persist'); persistRestore(M).catch(() => {}).then(() => { try { applyPlay(M.FS); } catch (_e) { /* ignore */ } persistStart(); M.removeRunDependency('wagic-persist'); }); });
       ENG.phase = 'start'; renderEngine();
       addScript();
     } catch (e) {
-      // no Cache API / fetch problem: let Emscripten download the files itself
-      ENG.phase = 'start'; renderEngine(); addScript();
+      ENG.phase = 'error'; renderEngine(); say('The game engine did not load. Reload the page to try again.');
     }
   }
 
@@ -237,38 +263,40 @@
     }
   }
 
-  function solo() { st.solo = true; show('setup', false); loadEngine(); renderEngine(); }
-  function hostNew(room) { $('hostBtn').disabled = true; say('Opening your game...'); start('host', room || N().makeCode(5, 'mtg')); }
+  function hostNew(room) { const hb = $('hostBtn'); if (hb) hb.disabled = true; say('Opening your game...'); start('host', room || N().makeCode(5, 'mtg')); }
 
 
   // crisp scaling: the engine draws 480x272 (PSP size). Stretching that by a fractional factor with smoothing blurs every letter, so it is shown
   // at the largest WHOLE multiple that fits (2x, 3x, ...) with sharp pixels; below 2x (small phones) it just fits the screen.
   function fitCanvas() {
     const c = $('canvas'); if (!c) return;
-    const w = window.innerWidth, h = window.innerHeight - 64;
+    const fsEl = document.fullscreenElement; const w = fsEl ? screen.width : window.innerWidth, h = (fsEl ? screen.height : window.innerHeight) - (fsEl ? 0 : 48);
     const k = Math.floor(Math.min(w / 480, h / 272));
-    if (k >= 2) { c.style.width = 480 * k + 'px'; c.style.height = 272 * k + 'px'; c.style.imageRendering = 'pixelated'; }
-    else { const s = Math.min(w / 480, h / 272); c.style.width = Math.floor(480 * s) + 'px'; c.style.height = Math.floor(272 * s) + 'px'; c.style.imageRendering = 'auto'; }
+    let cw, ch, ir;
+    if (k >= 2) { cw = 480 * k; ch = 272 * k; ir = 'pixelated'; }
+    else { const s = Math.min(w / 480, h / 272); cw = Math.floor(480 * s); ch = Math.floor(272 * s); ir = 'auto'; }
+    if (c.style.width !== cw + 'px') c.style.width = cw + 'px'; if (c.style.height !== ch + 'px') c.style.height = ch + 'px'; if (c.style.imageRendering !== ir) c.style.imageRendering = ir;
   }
   window.addEventListener('resize', fitCanvas); document.addEventListener('fullscreenchange', fitCanvas);
+  // the engine's own video setup clears the canvas size it was given, so the fit is re-applied whenever it drifts (cheap: only writes when different)
+  setInterval(fitCanvas, 400);
   // the engine renames the tab "Wagic"; this page is the Magic site, so keep its own title
   const TITLE = 'Magic: The Gathering online';
   function keepTitle() { if (document.title !== TITLE) document.title = TITLE; }
   try { new MutationObserver(keepTitle).observe(document.querySelector('title'), { childList: true, characterData: true, subtree: true }); } catch (_e) { /* ignore */ }
   setInterval(keepTitle, 1000);
 
+  function playLocal(cfg) { st.play = cfg; st.solo = true; loadEngine(); renderEngine(); }
   function init() {
-    fitCanvas(); keepTitle();
     $('hostBtn').addEventListener('click', () => hostNew());
-    $('soloBtn').addEventListener('click', solo);
-    if (q.get('solo') === '1') solo();
     $('copyBtn').addEventListener('click', () => { const i = $('invite'); i.select(); try { navigator.clipboard.writeText(i.value); } catch (_e) { document.execCommand('copy'); } say('Link copied.'); });
-    const np = q.get('np');
-    if (np && q.get('join') === '1') { show('hostRow', false); show('soloNote', false); say('Joining ' + np + '...'); start('guest', np); }
-    else if (np && q.get('host') === '1') hostNew(np);
+    fitCanvas(); keepTitle();
+    prefetch();                                                       // the engine downloads while the player picks a profile and a deck
     // test seams (net=local only): a lossy link, and a fast resend timer
     if (transport === 'local' && q.get('drop')) W._testDrop(parseFloat(q.get('drop')));
     window.__mtgReady = true;
   }
+  // the hub (mtg/hub.js) drives these
+  window.__mtgApi = { playLocal, hostNew: (room) => { hostNew(room); }, joinGuest: (room) => { show('hostRow', false); say('Joining ' + room + '...'); start('guest', room); }, setPlay: (cfg) => { st.play = cfg; }, saveNow: () => persistSave(), eng: ENG, inviteLink };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
