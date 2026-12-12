@@ -1,0 +1,229 @@
+{
+  "id": "mtgtop8-91283-893234",
+  "format": "modern",
+  "name": "5c Domain Aggro",
+  "archetype": "5c Domain Aggro",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arena of Glory",
+    "Arid Mesa",
+    "Blood Crypt",
+    "Brotherhood's End",
+    "Clarion Conqueror",
+    "Consign to Memory",
+    "Elegant Parlor",
+    "Flooded Strand",
+    "Indatha Triome",
+    "Leyline Binding",
+    "Leyline of the Guildpact",
+    "Lightning Bolt",
+    "Mountain",
+    "Mystical Dispute",
+    "Nihil Spellbomb",
+    "Obsidian Charmaw",
+    "Plains",
+    "Quantum Riddler",
+    "Ragavan, Nimble Pilferer",
+    "Scion of Draco",
+    "Spell Snare",
+    "Steam Vents",
+    "Stubborn Denial",
+    "Temple Garden",
+    "Territorial Kavu",
+    "Thundering Falls",
+    "Tribal Flames",
+    "Wear / Tear",
+    "Wooded Foothills"
+  ],
+  "event": "10,000 Points Cup @ Kichijoji (Japan)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91283&d=893234&f=MO",
+  "mainboard": [
+    {
+      "name": "Arena of Glory",
+      "count": 2
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 4
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Elegant Parlor",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Indatha Triome",
+      "count": 1
+    },
+    {
+      "name": "Leyline Binding",
+      "count": 4
+    },
+    {
+      "name": "Leyline of the Guildpact",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 4
+    },
+    {
+      "name": "Ragavan, Nimble Pilferer",
+      "count": 4
+    },
+    {
+      "name": "Scion of Draco",
+      "count": 4
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "Steam Vents",
+      "count": 2
+    },
+    {
+      "name": "Stubborn Denial",
+      "count": 2
+    },
+    {
+      "name": "Temple Garden",
+      "count": 1
+    },
+    {
+      "name": "Territorial Kavu",
+      "count": 4
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Tribal Flames",
+      "count": 4
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Brotherhood's End",
+      "count": 2
+    },
+    {
+      "name": "Clarion Conqueror",
+      "count": 2
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 2
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 2
+    },
+    {
+      "name": "Obsidian Charmaw",
+      "count": 3
+    },
+    {
+      "name": "Wear / Tear",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "1b3dbbaad3b9adf4",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 18,
+      "W": 8,
+      "G": 20,
+      "B": 4,
+      "R": 20
+    },
+    "sourceCounts": {
+      "R": 8,
+      "B": 1,
+      "W": 3,
+      "U": 3,
+      "G": 1
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Arid Mesa",
+        "count": 4
+      },
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Wooded Foothills",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Scion of Draco"
+}

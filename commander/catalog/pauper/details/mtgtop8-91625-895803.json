@@ -1,0 +1,213 @@
+{
+  "id": "mtgtop8-91625-895803",
+  "format": "pauper",
+  "name": "Esper Control",
+  "archetype": "Esper Control",
+  "colors": [
+    "B",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Baleful Strix",
+    "Bender's Waterskin",
+    "Bojuka Bog",
+    "Bonder's Ornament",
+    "Campfire",
+    "Cast Down",
+    "Contaminated Aquifer",
+    "Counterspell",
+    "Devious Cover-Up",
+    "Dispel",
+    "Drown in Sorrow",
+    "Dust to Dust",
+    "Envelop",
+    "Glacial Floodplain",
+    "Hydroblast",
+    "Island",
+    "Lórien Revealed",
+    "Murmuring Mystic",
+    "Nihil Spellbomb",
+    "Plains",
+    "Ride's End",
+    "Snowfield Sinkhole",
+    "Snuff Out",
+    "Sunlit Marsh",
+    "Swamp",
+    "Thorn of the Black Rose",
+    "Unfathomable Truths"
+  ],
+  "event": "PauperNATION - Rebound 2 @ Lyon (France)",
+  "date": "2026-10-04",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91625&d=895803&f=PAU",
+  "mainboard": [
+    {
+      "name": "Baleful Strix",
+      "count": 4
+    },
+    {
+      "name": "Bender's Waterskin",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Campfire",
+      "count": 3
+    },
+    {
+      "name": "Cast Down",
+      "count": 4
+    },
+    {
+      "name": "Contaminated Aquifer",
+      "count": 4
+    },
+    {
+      "name": "Counterspell",
+      "count": 4
+    },
+    {
+      "name": "Devious Cover-Up",
+      "count": 2
+    },
+    {
+      "name": "Drown in Sorrow",
+      "count": 2
+    },
+    {
+      "name": "Glacial Floodplain",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 7
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 4
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 3
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Ride's End",
+      "count": 2
+    },
+    {
+      "name": "Snowfield Sinkhole",
+      "count": 2
+    },
+    {
+      "name": "Snuff Out",
+      "count": 4
+    },
+    {
+      "name": "Sunlit Marsh",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 2
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 3
+    },
+    {
+      "name": "Unfathomable Truths",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dispel",
+      "count": 2
+    },
+    {
+      "name": "Drown in Sorrow",
+      "count": 1
+    },
+    {
+      "name": "Dust to Dust",
+      "count": 4
+    },
+    {
+      "name": "Envelop",
+      "count": 2
+    },
+    {
+      "name": "Hydroblast",
+      "count": 4
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "32686517894fb344",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 30,
+      "B": 19,
+      "W": 2
+    },
+    "sourceCounts": {
+      "B": 10,
+      "U": 13,
+      "W": 6
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 7
+      },
+      {
+        "name": "Contaminated Aquifer",
+        "count": 4
+      },
+      {
+        "name": "Glacial Floodplain",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lórien Revealed"
+}

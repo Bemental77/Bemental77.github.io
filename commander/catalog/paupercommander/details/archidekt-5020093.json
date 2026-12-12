@@ -1,0 +1,450 @@
+{
+  "id": "archidekt-5020093",
+  "format": "paupercommander",
+  "name": "Mono Green Voltron Pauper",
+  "archetype": "Mono Green Voltron Pauper",
+  "colors": [
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancestral Mask",
+    "Arachnoid Adaptation",
+    "Arboreal Grazer",
+    "Aspect of Hydra",
+    "Biosynthic Burst",
+    "Bite Down",
+    "Broken Bond",
+    "Burrog Barrage",
+    "Burst of Strength",
+    "Bushwhack",
+    "Charge Through",
+    "Cosmic Hunger",
+    "Crystal Carapace",
+    "Desert of the Indomitable",
+    "Dryad's Favor",
+    "Elephant Guide",
+    "Elvish Pioneer",
+    "Fertile Thicket",
+    "Forced Adaptation",
+    "Forest",
+    "Forge of Heroes",
+    "Frog Tongue",
+    "Gaea's Gift",
+    "Giant Growth",
+    "Gift of the Viper",
+    "Gnarlback Rhino",
+    "Go Forth",
+    "Groundswell",
+    "Hunger of the Howlpack",
+    "Inner Calm, Outer Strength",
+    "Invigorate",
+    "Krosan Wayfarer",
+    "Lignify",
+    "Llanowar Scout",
+    "Master's Rebuke",
+    "Might of Old Krosa",
+    "Moldervine Cloak",
+    "Mutagenic Growth",
+    "Nature's Claim",
+    "Opal Palace",
+    "Oracle's Restoration",
+    "Origin of Metalbending",
+    "Over the Edge",
+    "Pillar Launch",
+    "Poison the Blade",
+    "Predatory Hunger",
+    "Prey's Vengeance",
+    "Ram Through",
+    "Rancor",
+    "Ranger's Guile",
+    "Regeneration",
+    "Run Over",
+    "Sakura-Tribe Scout",
+    "Scaled Herbalist",
+    "Scent of Ivy",
+    "Serpent Skin",
+    "Sheltering Word",
+    "Skyshroud Ranger",
+    "Slippery Karst",
+    "Snake Umbra",
+    "Snakeskin Veil",
+    "Soul's Might",
+    "Spider Umbra",
+    "Stony Strength",
+    "Study Hall",
+    "Sudden Spinnerets",
+    "Swell of Growth",
+    "Tamiyo's Safekeeping",
+    "Tranquil Thicket",
+    "Utopia Sprawl",
+    "Vines of Vastwood",
+    "Viridescent Wisps",
+    "Walking Atlas",
+    "Whip Silk",
+    "Wild Growth",
+    "Withstand Death"
+  ],
+  "event": "Archidekt",
+  "date": "2026-10-06",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5020093",
+  "mainboard": [
+    {
+      "name": "Ancestral Mask",
+      "count": 1
+    },
+    {
+      "name": "Arachnoid Adaptation",
+      "count": 1
+    },
+    {
+      "name": "Arboreal Grazer",
+      "count": 1
+    },
+    {
+      "name": "Aspect of Hydra",
+      "count": 1
+    },
+    {
+      "name": "Biosynthic Burst",
+      "count": 1
+    },
+    {
+      "name": "Bite Down",
+      "count": 1
+    },
+    {
+      "name": "Broken Bond",
+      "count": 1
+    },
+    {
+      "name": "Burrog Barrage",
+      "count": 1
+    },
+    {
+      "name": "Burst of Strength",
+      "count": 1
+    },
+    {
+      "name": "Bushwhack",
+      "count": 1
+    },
+    {
+      "name": "Charge Through",
+      "count": 1
+    },
+    {
+      "name": "Cosmic Hunger",
+      "count": 1
+    },
+    {
+      "name": "Crystal Carapace",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Indomitable",
+      "count": 1
+    },
+    {
+      "name": "Dryad's Favor",
+      "count": 1
+    },
+    {
+      "name": "Elephant Guide",
+      "count": 1
+    },
+    {
+      "name": "Elvish Pioneer",
+      "count": 1
+    },
+    {
+      "name": "Fertile Thicket",
+      "count": 1
+    },
+    {
+      "name": "Forced Adaptation",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 25
+    },
+    {
+      "name": "Forge of Heroes",
+      "count": 1
+    },
+    {
+      "name": "Frog Tongue",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Gift",
+      "count": 1
+    },
+    {
+      "name": "Giant Growth",
+      "count": 1
+    },
+    {
+      "name": "Gift of the Viper",
+      "count": 1
+    },
+    {
+      "name": "Go Forth",
+      "count": 1
+    },
+    {
+      "name": "Groundswell",
+      "count": 1
+    },
+    {
+      "name": "Hunger of the Howlpack",
+      "count": 1
+    },
+    {
+      "name": "Inner Calm, Outer Strength",
+      "count": 1
+    },
+    {
+      "name": "Invigorate",
+      "count": 1
+    },
+    {
+      "name": "Krosan Wayfarer",
+      "count": 1
+    },
+    {
+      "name": "Lignify",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Scout",
+      "count": 1
+    },
+    {
+      "name": "Master's Rebuke",
+      "count": 1
+    },
+    {
+      "name": "Might of Old Krosa",
+      "count": 1
+    },
+    {
+      "name": "Moldervine Cloak",
+      "count": 1
+    },
+    {
+      "name": "Mutagenic Growth",
+      "count": 1
+    },
+    {
+      "name": "Nature's Claim",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Oracle's Restoration",
+      "count": 1
+    },
+    {
+      "name": "Origin of Metalbending",
+      "count": 1
+    },
+    {
+      "name": "Over the Edge",
+      "count": 1
+    },
+    {
+      "name": "Pillar Launch",
+      "count": 1
+    },
+    {
+      "name": "Poison the Blade",
+      "count": 1
+    },
+    {
+      "name": "Predatory Hunger",
+      "count": 1
+    },
+    {
+      "name": "Prey's Vengeance",
+      "count": 1
+    },
+    {
+      "name": "Ram Through",
+      "count": 1
+    },
+    {
+      "name": "Rancor",
+      "count": 1
+    },
+    {
+      "name": "Ranger's Guile",
+      "count": 1
+    },
+    {
+      "name": "Regeneration",
+      "count": 1
+    },
+    {
+      "name": "Run Over",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Scout",
+      "count": 1
+    },
+    {
+      "name": "Scaled Herbalist",
+      "count": 1
+    },
+    {
+      "name": "Scent of Ivy",
+      "count": 1
+    },
+    {
+      "name": "Serpent Skin",
+      "count": 1
+    },
+    {
+      "name": "Sheltering Word",
+      "count": 1
+    },
+    {
+      "name": "Skyshroud Ranger",
+      "count": 1
+    },
+    {
+      "name": "Slippery Karst",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Soul's Might",
+      "count": 1
+    },
+    {
+      "name": "Spider Umbra",
+      "count": 1
+    },
+    {
+      "name": "Stony Strength",
+      "count": 1
+    },
+    {
+      "name": "Study Hall",
+      "count": 1
+    },
+    {
+      "name": "Sudden Spinnerets",
+      "count": 1
+    },
+    {
+      "name": "Swell of Growth",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 1
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 1
+    },
+    {
+      "name": "Viridescent Wisps",
+      "count": 1
+    },
+    {
+      "name": "Walking Atlas",
+      "count": 1
+    },
+    {
+      "name": "Whip Silk",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    },
+    {
+      "name": "Withstand Death",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Gnarlback Rhino",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Spellslinger",
+    "Voltron",
+    "by Moonhil"
+  ],
+  "hash": "2f006636caa6ffee",
+  "viewCount": 1311,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 66
+    },
+    "sourceCounts": {
+      "G": 29,
+      "C": 1
+    },
+    "landCount": 32,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 25
+      },
+      {
+        "name": "Desert of the Indomitable",
+        "count": 1
+      },
+      {
+        "name": "Fertile Thicket",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 75,
+      "totalCardCount": 75,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Soul's Might"
+}

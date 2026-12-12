@@ -1,0 +1,219 @@
+{
+  "id": "mtgtop8-88651-872906",
+  "format": "legacy",
+  "name": "Boros Energy",
+  "archetype": "Boros Energy",
+  "colors": [
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ajani, Nacatl Pariah",
+    "Amped Raptor",
+    "Arid Mesa",
+    "Containment Priest",
+    "Deafening Silence",
+    "Disruptor Flute",
+    "Elegant Parlor",
+    "Goblin Bombardment",
+    "Grafdigger's Cage",
+    "Guide of Souls",
+    "Karakas",
+    "Lazotep Quarry",
+    "Marsh Flats",
+    "Meltdown",
+    "Mountain",
+    "Null Rod",
+    "Ocelot Pride",
+    "Plains",
+    "Plateau",
+    "Prismatic Ending",
+    "Pyroblast",
+    "Sand Scout",
+    "Static Prison",
+    "Sunbaked Canyon",
+    "Surgical Extraction",
+    "Swords to Plowshares",
+    "Thalia, Guardian of Thraben",
+    "Voice of Victory",
+    "Wasteland",
+    "Wrath of the Skies"
+  ],
+  "event": "Finale CdF Legacy 2026 @ CMN (Caen, France)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=88651&d=872906&f=LE",
+  "mainboard": [
+    {
+      "name": "Ajani, Nacatl Pariah",
+      "count": 4
+    },
+    {
+      "name": "Amped Raptor",
+      "count": 4
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 4
+    },
+    {
+      "name": "Elegant Parlor",
+      "count": 1
+    },
+    {
+      "name": "Goblin Bombardment",
+      "count": 3
+    },
+    {
+      "name": "Guide of Souls",
+      "count": 4
+    },
+    {
+      "name": "Karakas",
+      "count": 2
+    },
+    {
+      "name": "Lazotep Quarry",
+      "count": 2
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Ocelot Pride",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Plateau",
+      "count": 2
+    },
+    {
+      "name": "Prismatic Ending",
+      "count": 2
+    },
+    {
+      "name": "Sand Scout",
+      "count": 2
+    },
+    {
+      "name": "Static Prison",
+      "count": 2
+    },
+    {
+      "name": "Sunbaked Canyon",
+      "count": 2
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 4
+    },
+    {
+      "name": "Thalia, Guardian of Thraben",
+      "count": 3
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 4
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Containment Priest",
+      "count": 1
+    },
+    {
+      "name": "Deafening Silence",
+      "count": 4
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 2
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 1
+    },
+    {
+      "name": "Meltdown",
+      "count": 1
+    },
+    {
+      "name": "Null Rod",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 2
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 2
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "8c2d9e90e73fd142",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 29,
+      "R": 7
+    },
+    "sourceCounts": {
+      "R": 6,
+      "W": 9,
+      "C": 4
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Arid Mesa",
+        "count": 4
+      },
+      {
+        "name": "Marsh Flats",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ajani, Nacatl Pariah"
+}

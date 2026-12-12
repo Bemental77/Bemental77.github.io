@@ -1,0 +1,215 @@
+{
+  "id": "mtgtop8-91677-896291",
+  "format": "modern",
+  "name": "Reanimator",
+  "archetype": "Reanimator",
+  "colors": [
+    "B",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abhorrent Oculus",
+    "Archon of Cruelty",
+    "Bilbo, Thief in the Night",
+    "Blood Crypt",
+    "Bloodstained Mire",
+    "Consign to Memory",
+    "Damping Sphere",
+    "Dauthi Voidwalker",
+    "Emperor of Bones",
+    "Faithless Looting",
+    "Fatal Push",
+    "Inquisition of Kozilek",
+    "Island",
+    "Meltdown",
+    "Mystical Dispute",
+    "Persist",
+    "Polluted Delta",
+    "Psychic Frog",
+    "Pyroclasm",
+    "Raucous Theater",
+    "Scalding Tarn",
+    "Steam Vents",
+    "Surgical Extraction",
+    "Swamp",
+    "Theorix Charm",
+    "Thoughtseize",
+    "Undercity Sewers",
+    "Unearth",
+    "Watery Grave"
+  ],
+  "event": "Ottawa 2026-27 Round 1 Regional Championship - F2FTour @ Gatineau (Québec)",
+  "date": "",
+  "placement": 33,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91677&d=896291&f=MO",
+  "mainboard": [
+    {
+      "name": "Abhorrent Oculus",
+      "count": 4
+    },
+    {
+      "name": "Archon of Cruelty",
+      "count": 4
+    },
+    {
+      "name": "Bilbo, Thief in the Night",
+      "count": 1
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 3
+    },
+    {
+      "name": "Emperor of Bones",
+      "count": 3
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 4
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Inquisition of Kozilek",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Persist",
+      "count": 4
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 4
+    },
+    {
+      "name": "Psychic Frog",
+      "count": 4
+    },
+    {
+      "name": "Raucous Theater",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 2
+    },
+    {
+      "name": "Steam Vents",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 2
+    },
+    {
+      "name": "Theorix Charm",
+      "count": 3
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 2
+    },
+    {
+      "name": "Unearth",
+      "count": 4
+    },
+    {
+      "name": "Watery Grave",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 4
+    },
+    {
+      "name": "Damping Sphere",
+      "count": 2
+    },
+    {
+      "name": "Dauthi Voidwalker",
+      "count": 2
+    },
+    {
+      "name": "Meltdown",
+      "count": 2
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 2
+    },
+    {
+      "name": "Pyroclasm",
+      "count": 2
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "75356946d1227f63",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 12,
+      "B": 36,
+      "R": 4
+    },
+    "sourceCounts": {
+      "B": 8,
+      "R": 3,
+      "U": 6
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Polluted Delta",
+        "count": 4
+      },
+      {
+        "name": "Bloodstained Mire",
+        "count": 3
+      },
+      {
+        "name": "Scalding Tarn",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Archon of Cruelty"
+}

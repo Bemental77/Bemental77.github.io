@@ -1,0 +1,192 @@
+{
+  "id": "mtgtop8-91007-891136",
+  "format": "standard",
+  "name": "UR Aggro",
+  "archetype": "UR Aggro",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancestral Anger",
+    "Callous Sell-Sword",
+    "Dreadmaw's Ire",
+    "Elusive Otter",
+    "Emberheart Challenger",
+    "Full Bore",
+    "Hired Claw",
+    "Into the Flood Maw",
+    "Leyline of Resonance",
+    "Mountain",
+    "Multiversal Passage",
+    "Octopus Form",
+    "Pym Particles",
+    "Quantum Riddler",
+    "Riverpyre Verge",
+    "Shore Up",
+    "Slickshot Show-Off",
+    "Soul-Guide Lantern",
+    "Spell Pierce",
+    "Spirebluff Canal",
+    "Starting Town",
+    "Steam Vents",
+    "Turn Inside Out",
+    "Wild Ride"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 13,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91007&d=891136&f=ST",
+  "mainboard": [
+    {
+      "name": "Ancestral Anger",
+      "count": 4
+    },
+    {
+      "name": "Callous Sell-Sword",
+      "count": 4
+    },
+    {
+      "name": "Elusive Otter",
+      "count": 4
+    },
+    {
+      "name": "Emberheart Challenger",
+      "count": 2
+    },
+    {
+      "name": "Hired Claw",
+      "count": 4
+    },
+    {
+      "name": "Leyline of Resonance",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 3
+    },
+    {
+      "name": "Pym Particles",
+      "count": 3
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 3
+    },
+    {
+      "name": "Shore Up",
+      "count": 4
+    },
+    {
+      "name": "Slickshot Show-Off",
+      "count": 4
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Starting Town",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Turn Inside Out",
+      "count": 4
+    },
+    {
+      "name": "Wild Ride",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dreadmaw's Ire",
+      "count": 2
+    },
+    {
+      "name": "Full Bore",
+      "count": 3
+    },
+    {
+      "name": "Into the Flood Maw",
+      "count": 2
+    },
+    {
+      "name": "Octopus Form",
+      "count": 1
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 3
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "91596c1db5dc983f",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 34,
+      "B": 4,
+      "U": 11,
+      "G": 4
+    },
+    "sourceCounts": {
+      "R": 12,
+      "U": 11
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      },
+      {
+        "name": "Starting Town",
+        "count": 4
+      },
+      {
+        "name": "Steam Vents",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Leyline of Resonance"
+}

@@ -1,0 +1,351 @@
+{
+  "id": "archidekt-4591005",
+  "format": "paupercommander",
+  "name": "Mad Lad’s Lab",
+  "archetype": "Mad Lad’s Lab",
+  "colors": [
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Academy Wall",
+    "Alchemist's Retrieval",
+    "Alexi's Cloak",
+    "Arcane Signet",
+    "Cathartic Adept",
+    "Chronic Flooding",
+    "Commander's Sphere",
+    "Compelling Argument",
+    "Consider",
+    "Counterspell",
+    "Darksteel Ingot",
+    "Deranged Assistant",
+    "Diplomatic Immunity",
+    "Dream Twist",
+    "Eel Umbra",
+    "Filigree Familiar",
+    "Frantic Search",
+    "Hieroglyphic Illumination",
+    "Into the Roil",
+    "Island",
+    "Jace's Erasure",
+    "Jhessian Thief",
+    "Keep Safe",
+    "Laboratory Maniac",
+    "Looter il-Kor",
+    "Mental Note",
+    "Merfolk Looter",
+    "Merfolk Secretkeeper",
+    "Mind Stone",
+    "Moon-Circuit Hacker",
+    "Muddle the Mixture",
+    "Mulldrifter",
+    "Neurok Stealthsuit",
+    "Ninja of the Deep Hours",
+    "Ophidian Eye",
+    "Ornithopter of Paradise",
+    "Persistent Petitioners",
+    "Pirate's Prize",
+    "Prismatic Lens",
+    "Resculpt",
+    "River Serpent",
+    "Robe of Mirrors",
+    "Sage's Row Denizen",
+    "Silver Myr",
+    "Snap",
+    "Stream of Thought",
+    "Tandem Lookout",
+    "Thalakos Seer",
+    "The Surgical Bay",
+    "Thirst for Meaning",
+    "Thought Courier",
+    "Thought Scour",
+    "Tolarian Winds",
+    "Unwind",
+    "Wayfarer's Bauble",
+    "Whispersilk Cloak",
+    "Winds of Rebuke"
+  ],
+  "event": "Archidekt",
+  "date": "2023-12-01",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4591005",
+  "mainboard": [
+    {
+      "name": "Academy Wall",
+      "count": 1
+    },
+    {
+      "name": "Alchemist's Retrieval",
+      "count": 1
+    },
+    {
+      "name": "Alexi's Cloak",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Cathartic Adept",
+      "count": 1
+    },
+    {
+      "name": "Chronic Flooding",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Compelling Argument",
+      "count": 1
+    },
+    {
+      "name": "Consider",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Ingot",
+      "count": 1
+    },
+    {
+      "name": "Deranged Assistant",
+      "count": 1
+    },
+    {
+      "name": "Diplomatic Immunity",
+      "count": 1
+    },
+    {
+      "name": "Dream Twist",
+      "count": 1
+    },
+    {
+      "name": "Eel Umbra",
+      "count": 1
+    },
+    {
+      "name": "Filigree Familiar",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Hieroglyphic Illumination",
+      "count": 1
+    },
+    {
+      "name": "Into the Roil",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 34
+    },
+    {
+      "name": "Jace's Erasure",
+      "count": 1
+    },
+    {
+      "name": "Jhessian Thief",
+      "count": 1
+    },
+    {
+      "name": "Keep Safe",
+      "count": 1
+    },
+    {
+      "name": "Looter il-Kor",
+      "count": 1
+    },
+    {
+      "name": "Mental Note",
+      "count": 1
+    },
+    {
+      "name": "Merfolk Looter",
+      "count": 1
+    },
+    {
+      "name": "Merfolk Secretkeeper",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Moon-Circuit Hacker",
+      "count": 1
+    },
+    {
+      "name": "Muddle the Mixture",
+      "count": 1
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 1
+    },
+    {
+      "name": "Neurok Stealthsuit",
+      "count": 1
+    },
+    {
+      "name": "Ninja of the Deep Hours",
+      "count": 1
+    },
+    {
+      "name": "Ophidian Eye",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Persistent Petitioners",
+      "count": 11
+    },
+    {
+      "name": "Pirate's Prize",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Lens",
+      "count": 1
+    },
+    {
+      "name": "Resculpt",
+      "count": 1
+    },
+    {
+      "name": "River Serpent",
+      "count": 1
+    },
+    {
+      "name": "Robe of Mirrors",
+      "count": 1
+    },
+    {
+      "name": "Sage's Row Denizen",
+      "count": 1
+    },
+    {
+      "name": "Silver Myr",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Stream of Thought",
+      "count": 1
+    },
+    {
+      "name": "Tandem Lookout",
+      "count": 1
+    },
+    {
+      "name": "Thalakos Seer",
+      "count": 1
+    },
+    {
+      "name": "The Surgical Bay",
+      "count": 1
+    },
+    {
+      "name": "Thirst for Meaning",
+      "count": 1
+    },
+    {
+      "name": "Thought Courier",
+      "count": 1
+    },
+    {
+      "name": "Thought Scour",
+      "count": 1
+    },
+    {
+      "name": "Tolarian Winds",
+      "count": 1
+    },
+    {
+      "name": "Unwind",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Winds of Rebuke",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Laboratory Maniac",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Draw",
+    "Self-Mill",
+    "Wheels",
+    "by stjimmy765"
+  ],
+  "hash": "57142102c4c9cebf",
+  "viewCount": 1263,
+  "manaProfile": {
+    "colors": [
+      "U"
+    ],
+    "pipCounts": {
+      "U": 57
+    },
+    "sourceCounts": {
+      "U": 35
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 34
+      },
+      {
+        "name": "The Surgical Bay",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 56,
+      "totalCardCount": 56,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "River Serpent"
+}

@@ -1,0 +1,540 @@
+{
+  "id": "archidekt-4223093",
+  "format": "paupercommander",
+  "name": "Sphinx of the guildpact",
+  "archetype": "Sphinx of the guildpact",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Anticipate",
+    "Arcane Denial",
+    "Arcane Signet",
+    "Archaeomancer",
+    "Ash Barrens",
+    "Azorius Guildgate",
+    "Azorius Signet",
+    "Azure Fleet Admiral",
+    "Basilisk Gate",
+    "Bojuka Bog",
+    "Boros Guildgate",
+    "Boros Signet",
+    "Brainstorm",
+    "Champion of the Flame",
+    "Command Tower",
+    "Commander's Sphere",
+    "Cranial Plating",
+    "Crimson Fleet Commodore",
+    "Crop Rotation",
+    "Dark Ritual",
+    "Dimir Guildgate",
+    "Dimir Signet",
+    "Entourage of Trest",
+    "Eternal Thirst",
+    "Etherium Sculptor",
+    "Everflowing Chalice",
+    "Evolving Wilds",
+    "Explorer's Scope",
+    "Fellwar Stone",
+    "Fiery Cannonade",
+    "Fleshbag Marauder",
+    "Forest",
+    "Frantic Search",
+    "Gift of Orzhova",
+    "Gift of the Deity",
+    "Go for the Throat",
+    "Goldvein Pick",
+    "Golgari Guildgate",
+    "Golgari Signet",
+    "Gruul Guildgate",
+    "Heliod's Pilgrim",
+    "Helm of the Ghastlord",
+    "Impulsive Pilferer",
+    "Island",
+    "Izzet Guildgate",
+    "Izzet Signet",
+    "Karametra's Blessing",
+    "Lightning Bolt",
+    "Mana Leak",
+    "Moldering Karok",
+    "Mortuary Mire",
+    "Mountain",
+    "Nature's Claim",
+    "Negate",
+    "Night's Whisper",
+    "Orzhov Guildgate",
+    "Orzhov Signet",
+    "Path of Ancestry",
+    "Pestilence",
+    "Plains",
+    "Rakdos Guildgate",
+    "Rakdos Signet",
+    "Razortide Bridge",
+    "Run Away Together",
+    "Runes of the Deus",
+    "Rush of Knowledge",
+    "Scourge of the Nobilis",
+    "Selesnya Guildgate",
+    "Selesnya Signet",
+    "Shield of the Oversoul",
+    "Simic Guildgate",
+    "Simic Signet",
+    "Snake Umbra",
+    "Snap",
+    "Spell Pierce",
+    "Sphinx of the Guildpact",
+    "Steel of the Godhead",
+    "Sticky Fingers",
+    "Swamp",
+    "Syphon Mind",
+    "Tandem Lookout",
+    "Temur Battle Rage",
+    "Terminate",
+    "Terramorphic Expanse",
+    "Theft of Dreams",
+    "Thorn of the Black Rose",
+    "Thoughtcast",
+    "Thrill of Possibility",
+    "Treasure Cruise",
+    "Treasure Hunt",
+    "Tree of Tales"
+  ],
+  "event": "Archidekt",
+  "date": "2023-03-30",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4223093",
+  "mainboard": [
+    {
+      "name": "Anticipate",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Azorius Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Azorius Signet",
+      "count": 1
+    },
+    {
+      "name": "Azure Fleet Admiral",
+      "count": 1
+    },
+    {
+      "name": "Basilisk Gate",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Boros Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Boros Signet",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Champion of the Flame",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Cranial Plating",
+      "count": 1
+    },
+    {
+      "name": "Crimson Fleet Commodore",
+      "count": 1
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Dimir Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Dimir Signet",
+      "count": 1
+    },
+    {
+      "name": "Entourage of Trest",
+      "count": 1
+    },
+    {
+      "name": "Eternal Thirst",
+      "count": 1
+    },
+    {
+      "name": "Etherium Sculptor",
+      "count": 1
+    },
+    {
+      "name": "Everflowing Chalice",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Explorer's Scope",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Fiery Cannonade",
+      "count": 1
+    },
+    {
+      "name": "Fleshbag Marauder",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 2
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Gift of Orzhova",
+      "count": 1
+    },
+    {
+      "name": "Gift of the Deity",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Golgari Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Golgari Signet",
+      "count": 1
+    },
+    {
+      "name": "Gruul Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Heliod's Pilgrim",
+      "count": 1
+    },
+    {
+      "name": "Helm of the Ghastlord",
+      "count": 1
+    },
+    {
+      "name": "Impulsive Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 5
+    },
+    {
+      "name": "Izzet Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Izzet Signet",
+      "count": 1
+    },
+    {
+      "name": "Karametra's Blessing",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Mana Leak",
+      "count": 1
+    },
+    {
+      "name": "Moldering Karok",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 2
+    },
+    {
+      "name": "Nature's Claim",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Signet",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Signet",
+      "count": 1
+    },
+    {
+      "name": "Razortide Bridge",
+      "count": 1
+    },
+    {
+      "name": "Run Away Together",
+      "count": 1
+    },
+    {
+      "name": "Runes of the Deus",
+      "count": 1
+    },
+    {
+      "name": "Rush of Knowledge",
+      "count": 1
+    },
+    {
+      "name": "Scourge of the Nobilis",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Signet",
+      "count": 1
+    },
+    {
+      "name": "Shield of the Oversoul",
+      "count": 1
+    },
+    {
+      "name": "Simic Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Simic Signet",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Steel of the Godhead",
+      "count": 1
+    },
+    {
+      "name": "Sticky Fingers",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 4
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "Tandem Lookout",
+      "count": 1
+    },
+    {
+      "name": "Temur Battle Rage",
+      "count": 1
+    },
+    {
+      "name": "Terminate",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Theft of Dreams",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 1
+    },
+    {
+      "name": "Thrill of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Treasure Hunt",
+      "count": 1
+    },
+    {
+      "name": "Tree of Tales",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Sphinx of the Guildpact",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Mac_tig"
+  ],
+  "hash": "07599c5e1b681c7a",
+  "viewCount": 1099,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 21,
+      "R": 11,
+      "G": 8,
+      "B": 15,
+      "W": 7
+    },
+    "sourceCounts": {
+      "C": 2,
+      "U": 10,
+      "W": 6,
+      "B": 10,
+      "R": 6,
+      "G": 7
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "U",
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 5
+      },
+      {
+        "name": "Swamp",
+        "count": 4
+      },
+      {
+        "name": "Forest",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 90,
+      "totalCardCount": 90,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

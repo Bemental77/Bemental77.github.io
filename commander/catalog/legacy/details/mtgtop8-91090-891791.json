@@ -1,0 +1,257 @@
+{
+  "id": "mtgtop8-91090-891791",
+  "format": "legacy",
+  "name": "Jeskai Control",
+  "archetype": "Jeskai Control",
+  "colors": [
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Brainstorm",
+    "Celestial Purge",
+    "Consign to Memory",
+    "Containment Priest",
+    "Dress Down",
+    "Erode",
+    "Flooded Strand",
+    "Flow State",
+    "Force of Negation",
+    "Force of Will",
+    "Forth Eorlingas!",
+    "Hydroblast",
+    "Island",
+    "Karakas",
+    "Lavinia, Azorius Renegade",
+    "Lórien Revealed",
+    "Meticulous Archive",
+    "Mountain",
+    "Narset, Parter of Veils",
+    "Plains",
+    "Polluted Delta",
+    "Ponder",
+    "Price of Freedom",
+    "Pyroblast",
+    "Rest in Peace",
+    "Scalding Tarn",
+    "Spell Snare",
+    "Surgical Extraction",
+    "Swords to Plowshares",
+    "Tamiyo, Inquisitive Student",
+    "Teferi, Time Raveler",
+    "Tundra",
+    "Tune the Narrative",
+    "Volcanic Island",
+    "Wrath of the Skies"
+  ],
+  "event": "BLL 26-27 - Tappa 3 @ Planet Fun (Rovato, Italy)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91090&d=891791&f=LE",
+  "mainboard": [
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Dress Down",
+      "count": 1
+    },
+    {
+      "name": "Erode",
+      "count": 2
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Flow State",
+      "count": 4
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Forth Eorlingas!",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 4
+    },
+    {
+      "name": "Karakas",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 2
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Narset, Parter of Veils",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 2
+    },
+    {
+      "name": "Price of Freedom",
+      "count": 2
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 3
+    },
+    {
+      "name": "Spell Snare",
+      "count": 1
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 4
+    },
+    {
+      "name": "Tamiyo, Inquisitive Student",
+      "count": 3
+    },
+    {
+      "name": "Teferi, Time Raveler",
+      "count": 1
+    },
+    {
+      "name": "Tundra",
+      "count": 2
+    },
+    {
+      "name": "Tune the Narrative",
+      "count": 2
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 1
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Celestial Purge",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Containment Priest",
+      "count": 2
+    },
+    {
+      "name": "Hydroblast",
+      "count": 1
+    },
+    {
+      "name": "Lavinia, Azorius Renegade",
+      "count": 1
+    },
+    {
+      "name": "Price of Freedom",
+      "count": 2
+    },
+    {
+      "name": "Pyroblast",
+      "count": 2
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 1
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 1
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "b79c1c8b03125538",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 38,
+      "W": 13,
+      "R": 4
+    },
+    "sourceCounts": {
+      "U": 8,
+      "W": 6,
+      "R": 2
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Island",
+        "count": 4
+      },
+      {
+        "name": "Scalding Tarn",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 27,
+      "totalCardCount": 27,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Force of Will"
+}

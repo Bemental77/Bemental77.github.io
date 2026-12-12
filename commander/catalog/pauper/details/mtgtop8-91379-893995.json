@@ -1,0 +1,161 @@
+{
+  "id": "mtgtop8-91379-893995",
+  "format": "pauper",
+  "name": "Mono Blue Terror",
+  "archetype": "Mono Blue Terror",
+  "colors": [
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Annul",
+    "Blue Elemental Blast",
+    "Brainstorm",
+    "Counterspell",
+    "Cryptic Serpent",
+    "Deem Inferior",
+    "Deep Analysis",
+    "Delver of Secrets",
+    "Dispel",
+    "Envelop",
+    "Force Spike",
+    "Gut Shot",
+    "Hydroblast",
+    "Island",
+    "Lórien Revealed",
+    "Mental Note",
+    "Ponder",
+    "Sleep of the Dead",
+    "Steel Sabotage",
+    "Thought Scour",
+    "Tolarian Terror"
+  ],
+  "event": "LPA S1 T4 @ Alessandria (Italy)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91379&d=893995&f=PAU",
+  "mainboard": [
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Counterspell",
+      "count": 4
+    },
+    {
+      "name": "Cryptic Serpent",
+      "count": 4
+    },
+    {
+      "name": "Deem Inferior",
+      "count": 3
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Delver of Secrets",
+      "count": 4
+    },
+    {
+      "name": "Dispel",
+      "count": 3
+    },
+    {
+      "name": "Force Spike",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 15
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 4
+    },
+    {
+      "name": "Mental Note",
+      "count": 4
+    },
+    {
+      "name": "Ponder",
+      "count": 3
+    },
+    {
+      "name": "Sleep of the Dead",
+      "count": 2
+    },
+    {
+      "name": "Thought Scour",
+      "count": 4
+    },
+    {
+      "name": "Tolarian Terror",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 4
+    },
+    {
+      "name": "Blue Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Envelop",
+      "count": 1
+    },
+    {
+      "name": "Gut Shot",
+      "count": 4
+    },
+    {
+      "name": "Hydroblast",
+      "count": 4
+    },
+    {
+      "name": "Steel Sabotage",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "672a7d871c74af0c",
+  "manaProfile": {
+    "colors": [
+      "U"
+    ],
+    "pipCounts": {
+      "U": 57
+    },
+    "sourceCounts": {
+      "U": 15
+    },
+    "landCount": 15,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 15
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 15,
+      "totalCardCount": 15,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Cryptic Serpent"
+}

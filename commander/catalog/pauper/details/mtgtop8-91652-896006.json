@@ -1,0 +1,211 @@
+{
+  "id": "mtgtop8-91652-896006",
+  "format": "pauper",
+  "name": "Orzhov Glintblade",
+  "archetype": "Orzhov Glintblade",
+  "colors": [
+    "B",
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Adventurer's Inn",
+    "Ancient Den",
+    "Arms of Hadar",
+    "Bojuka Bog",
+    "Circle of Protection: Red",
+    "Contaminated Ground",
+    "Dispatch",
+    "Dust to Dust",
+    "Eviscerator's Insight",
+    "Glint Hawk",
+    "Goldmire Bridge",
+    "Kor Skyfisher",
+    "Lembas",
+    "Mukotai Ambusher",
+    "Navigator's Compass",
+    "Novice Inspector",
+    "Omen of the Dead",
+    "Oroku Saki, Shredder Rising",
+    "Orzhov Basilica",
+    "Plains",
+    "Refurbished Familiar",
+    "Relic of Progenitus",
+    "Suffocating Fumes",
+    "Temporal Intervention",
+    "Thraben Charm",
+    "Thraben Inspector",
+    "Tithing Blade",
+    "Vault of Whispers"
+  ],
+  "event": "Stilyok x Koncekhod @ Endstep",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91652&d=896006&f=PAU",
+  "mainboard": [
+    {
+      "name": "Adventurer's Inn",
+      "count": 1
+    },
+    {
+      "name": "Ancient Den",
+      "count": 4
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Dispatch",
+      "count": 4
+    },
+    {
+      "name": "Eviscerator's Insight",
+      "count": 2
+    },
+    {
+      "name": "Glint Hawk",
+      "count": 4
+    },
+    {
+      "name": "Goldmire Bridge",
+      "count": 3
+    },
+    {
+      "name": "Kor Skyfisher",
+      "count": 4
+    },
+    {
+      "name": "Lembas",
+      "count": 4
+    },
+    {
+      "name": "Novice Inspector",
+      "count": 4
+    },
+    {
+      "name": "Omen of the Dead",
+      "count": 1
+    },
+    {
+      "name": "Oroku Saki, Shredder Rising",
+      "count": 2
+    },
+    {
+      "name": "Orzhov Basilica",
+      "count": 3
+    },
+    {
+      "name": "Plains",
+      "count": 3
+    },
+    {
+      "name": "Refurbished Familiar",
+      "count": 4
+    },
+    {
+      "name": "Suffocating Fumes",
+      "count": 1
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 4
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 4
+    },
+    {
+      "name": "Tithing Blade",
+      "count": 3
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Arms of Hadar",
+      "count": 2
+    },
+    {
+      "name": "Circle of Protection: Red",
+      "count": 1
+    },
+    {
+      "name": "Contaminated Ground",
+      "count": 1
+    },
+    {
+      "name": "Dust to Dust",
+      "count": 4
+    },
+    {
+      "name": "Mukotai Ambusher",
+      "count": 2
+    },
+    {
+      "name": "Navigator's Compass",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 1
+    },
+    {
+      "name": "Temporal Intervention",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "83cfc5396b416442",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 24,
+      "B": 13
+    },
+    "sourceCounts": {
+      "C": 1,
+      "W": 13,
+      "B": 11
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Den",
+        "count": 4
+      },
+      {
+        "name": "Vault of Whispers",
+        "count": 4
+      },
+      {
+        "name": "Goldmire Bridge",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Refurbished Familiar"
+}

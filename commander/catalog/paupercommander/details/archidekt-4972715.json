@@ -1,0 +1,493 @@
+{
+  "id": "archidekt-4972715",
+  "format": "paupercommander",
+  "name": "Hawk Control (PDH)",
+  "archetype": "Hawk Control (PDH)",
+  "colors": [
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Acrobatic Maneuver",
+    "Alchemist's Vial",
+    "Ambush Paratrooper",
+    "Arcane Signet",
+    "Aura Blast",
+    "Aura Fracture",
+    "Bandage",
+    "Carom",
+    "Cartographer's Hawk",
+    "Cathar Commando",
+    "Cave of Temptation",
+    "Clockwork Fox",
+    "Cradle of the Accursed",
+    "Crib Swap",
+    "Crystal Grotto",
+    "Curtain of Light",
+    "Dawn Charm",
+    "Dawnbringer Cleric",
+    "Dawnglare Invoker",
+    "Destroy Evil",
+    "Disenchant",
+    "Drifting Meadow",
+    "Ephemerate",
+    "Everflowing Chalice",
+    "Fellwar Stone",
+    "Filigree Familiar",
+    "Forge of Heroes",
+    "Generous Gift",
+    "Gilded Light",
+    "Gold Myr",
+    "Goldvein Pick",
+    "Guardian Naga",
+    "Guided Strike",
+    "Guiding Bolt",
+    "Hand of Emrakul",
+    "Haunted Fengraf",
+    "Heart-Piercer Bow",
+    "Idyllic Grange",
+    "Inspiring Overseer",
+    "Lapse of Certainty",
+    "Lotus Petal",
+    "Mana Tithe",
+    "Marble Diamond",
+    "Mind Stone",
+    "Mine Excavation",
+    "Myr Retriever",
+    "Ninth Bridge Patrol",
+    "Niveous Wisps",
+    "Origin Spellbomb",
+    "Piercing Light",
+    "Plains",
+    "Pressure Point",
+    "Priest of Ancient Lore",
+    "Prying Blade",
+    "Quicksand",
+    "Relic of Progenitus",
+    "Remember the Fallen",
+    "Remote Farm",
+    "Repel the Darkness",
+    "Roving Harper",
+    "Scrollshift",
+    "Search Party Captain",
+    "Secluded Steppe",
+    "Shelter",
+    "Shire Terrace",
+    "Skyscanner",
+    "Skywhaler's Shot",
+    "Sleeper Dart",
+    "Spare Supplies",
+    "Spirited Companion",
+    "Star Compass",
+    "Steadfast Unicorn",
+    "Survival Cache",
+    "The Fair Basilica",
+    "Thought Vessel",
+    "Thraben Inspector",
+    "Thundersteel Colossus",
+    "Topple the Statue",
+    "Troubled Healer",
+    "True Love's Kiss",
+    "Ulamog's Crusher",
+    "Whipgrass Entangler",
+    "Workshop Assistant",
+    "You Hear Something on Watch",
+    "Your Temple Is Under Attack"
+  ],
+  "event": "Archidekt",
+  "date": "2023-07-30",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4972715",
+  "mainboard": [
+    {
+      "name": "Acrobatic Maneuver",
+      "count": 1
+    },
+    {
+      "name": "Alchemist's Vial",
+      "count": 1
+    },
+    {
+      "name": "Ambush Paratrooper",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Aura Blast",
+      "count": 1
+    },
+    {
+      "name": "Aura Fracture",
+      "count": 1
+    },
+    {
+      "name": "Bandage",
+      "count": 1
+    },
+    {
+      "name": "Carom",
+      "count": 1
+    },
+    {
+      "name": "Cathar Commando",
+      "count": 1
+    },
+    {
+      "name": "Cave of Temptation",
+      "count": 1
+    },
+    {
+      "name": "Clockwork Fox",
+      "count": 1
+    },
+    {
+      "name": "Cradle of the Accursed",
+      "count": 1
+    },
+    {
+      "name": "Crib Swap",
+      "count": 1
+    },
+    {
+      "name": "Crystal Grotto",
+      "count": 1
+    },
+    {
+      "name": "Curtain of Light",
+      "count": 1
+    },
+    {
+      "name": "Dawn Charm",
+      "count": 1
+    },
+    {
+      "name": "Dawnbringer Cleric",
+      "count": 1
+    },
+    {
+      "name": "Dawnglare Invoker",
+      "count": 1
+    },
+    {
+      "name": "Destroy Evil",
+      "count": 1
+    },
+    {
+      "name": "Disenchant",
+      "count": 1
+    },
+    {
+      "name": "Drifting Meadow",
+      "count": 1
+    },
+    {
+      "name": "Ephemerate",
+      "count": 1
+    },
+    {
+      "name": "Everflowing Chalice",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Filigree Familiar",
+      "count": 1
+    },
+    {
+      "name": "Forge of Heroes",
+      "count": 1
+    },
+    {
+      "name": "Generous Gift",
+      "count": 1
+    },
+    {
+      "name": "Gilded Light",
+      "count": 1
+    },
+    {
+      "name": "Gold Myr",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Guardian Naga",
+      "count": 1
+    },
+    {
+      "name": "Guided Strike",
+      "count": 1
+    },
+    {
+      "name": "Guiding Bolt",
+      "count": 1
+    },
+    {
+      "name": "Hand of Emrakul",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Heart-Piercer Bow",
+      "count": 1
+    },
+    {
+      "name": "Idyllic Grange",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Overseer",
+      "count": 1
+    },
+    {
+      "name": "Lapse of Certainty",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mana Tithe",
+      "count": 1
+    },
+    {
+      "name": "Marble Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mine Excavation",
+      "count": 1
+    },
+    {
+      "name": "Myr Retriever",
+      "count": 1
+    },
+    {
+      "name": "Ninth Bridge Patrol",
+      "count": 1
+    },
+    {
+      "name": "Niveous Wisps",
+      "count": 1
+    },
+    {
+      "name": "Origin Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Piercing Light",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 16
+    },
+    {
+      "name": "Pressure Point",
+      "count": 1
+    },
+    {
+      "name": "Priest of Ancient Lore",
+      "count": 1
+    },
+    {
+      "name": "Prying Blade",
+      "count": 1
+    },
+    {
+      "name": "Quicksand",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 1
+    },
+    {
+      "name": "Remember the Fallen",
+      "count": 1
+    },
+    {
+      "name": "Remote Farm",
+      "count": 1
+    },
+    {
+      "name": "Repel the Darkness",
+      "count": 1
+    },
+    {
+      "name": "Roving Harper",
+      "count": 1
+    },
+    {
+      "name": "Scrollshift",
+      "count": 1
+    },
+    {
+      "name": "Search Party Captain",
+      "count": 1
+    },
+    {
+      "name": "Secluded Steppe",
+      "count": 1
+    },
+    {
+      "name": "Shelter",
+      "count": 1
+    },
+    {
+      "name": "Shire Terrace",
+      "count": 1
+    },
+    {
+      "name": "Skyscanner",
+      "count": 1
+    },
+    {
+      "name": "Skywhaler's Shot",
+      "count": 1
+    },
+    {
+      "name": "Sleeper Dart",
+      "count": 1
+    },
+    {
+      "name": "Spare Supplies",
+      "count": 1
+    },
+    {
+      "name": "Spirited Companion",
+      "count": 1
+    },
+    {
+      "name": "Star Compass",
+      "count": 1
+    },
+    {
+      "name": "Steadfast Unicorn",
+      "count": 1
+    },
+    {
+      "name": "Survival Cache",
+      "count": 1
+    },
+    {
+      "name": "The Fair Basilica",
+      "count": 1
+    },
+    {
+      "name": "Thought Vessel",
+      "count": 1
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 1
+    },
+    {
+      "name": "Thundersteel Colossus",
+      "count": 1
+    },
+    {
+      "name": "Topple the Statue",
+      "count": 1
+    },
+    {
+      "name": "Troubled Healer",
+      "count": 1
+    },
+    {
+      "name": "True Love's Kiss",
+      "count": 1
+    },
+    {
+      "name": "Ulamog's Crusher",
+      "count": 1
+    },
+    {
+      "name": "Whipgrass Entangler",
+      "count": 1
+    },
+    {
+      "name": "Workshop Assistant",
+      "count": 1
+    },
+    {
+      "name": "You Hear Something on Watch",
+      "count": 1
+    },
+    {
+      "name": "Your Temple Is Under Attack",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Cartographer's Hawk",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by DougYnerd"
+  ],
+  "hash": "806cc64664368e56",
+  "viewCount": 1116,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 49
+    },
+    "sourceCounts": {
+      "C": 5,
+      "W": 21
+    },
+    "landCount": 28,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 16
+      },
+      {
+        "name": "Cave of Temptation",
+        "count": 1
+      },
+      {
+        "name": "Cradle of the Accursed",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 84,
+      "totalCardCount": 84,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Hand of Emrakul"
+}

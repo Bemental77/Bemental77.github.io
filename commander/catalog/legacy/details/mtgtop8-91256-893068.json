@@ -1,0 +1,233 @@
+{
+  "id": "mtgtop8-91256-893068",
+  "format": "legacy",
+  "name": "UWx Control",
+  "archetype": "UWx Control",
+  "colors": [
+    "C",
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arid Mesa",
+    "Brainstorm",
+    "Celestial Purge",
+    "Consign to Memory",
+    "Containment Priest",
+    "Erode",
+    "Flooded Strand",
+    "Force of Negation",
+    "Force of Will",
+    "Island",
+    "Karakas",
+    "Lavinia, Azorius Renegade",
+    "Meticulous Archive",
+    "Murktide Regent",
+    "Phelia, Exuberant Shepherd",
+    "Plains",
+    "Polluted Delta",
+    "Ponder",
+    "Prismatic Ending",
+    "Quantum Riddler",
+    "Scalding Tarn",
+    "Sink into Stupor",
+    "Spell Snare",
+    "Stifle",
+    "Stony Silence",
+    "Surgical Extraction",
+    "Swords to Plowshares",
+    "Tamiyo, Inquisitive Student",
+    "Triumph of Saint Katherine",
+    "Tundra",
+    "Wasteland",
+    "Wrath of the Skies"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 4,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91256&d=893068&f=LE",
+  "mainboard": [
+    {
+      "name": "Arid Mesa",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Erode",
+      "count": 2
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 3
+    },
+    {
+      "name": "Karakas",
+      "count": 1
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 1
+    },
+    {
+      "name": "Murktide Regent",
+      "count": 2
+    },
+    {
+      "name": "Phelia, Exuberant Shepherd",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 4
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 1
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "Stifle",
+      "count": 4
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 4
+    },
+    {
+      "name": "Tamiyo, Inquisitive Student",
+      "count": 4
+    },
+    {
+      "name": "Tundra",
+      "count": 2
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Celestial Purge",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Containment Priest",
+      "count": 2
+    },
+    {
+      "name": "Lavinia, Azorius Renegade",
+      "count": 2
+    },
+    {
+      "name": "Prismatic Ending",
+      "count": 2
+    },
+    {
+      "name": "Stony Silence",
+      "count": 1
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 1
+    },
+    {
+      "name": "Triumph of Saint Katherine",
+      "count": 2
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "3b0944c45be046c6",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 44,
+      "W": 10
+    },
+    "sourceCounts": {
+      "U": 6,
+      "W": 5,
+      "C": 4
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      },
+      {
+        "name": "Island",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Murktide Regent"
+}

@@ -1,0 +1,185 @@
+{
+  "id": "mtgtop8-91387-894070",
+  "format": "pauper",
+  "name": "Urzatron",
+  "archetype": "Urzatron",
+  "colors": [
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Stirrings",
+    "Barrels of Blasting Jelly",
+    "Bonder's Ornament",
+    "Boulderbranch Golem",
+    "Bramble Wurm",
+    "Breath Weapon",
+    "Crop Rotation",
+    "Expedition Map",
+    "Forest",
+    "Generous Ent",
+    "Giant's Boulder",
+    "Haunted Fengraf",
+    "Hydroblast",
+    "Maelstrom Colossus",
+    "Malevolent Rumble",
+    "Pinnacle Kill-Ship",
+    "Relic of Progenitus",
+    "Rooftop Percher",
+    "Scour from Existence",
+    "Surveillance Room",
+    "Urza's Mine",
+    "Urza's Power Plant",
+    "Urza's Tower",
+    "Vandalblast"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91387&d=894070&f=PAU",
+  "mainboard": [
+    {
+      "name": "Ancient Stirrings",
+      "count": 4
+    },
+    {
+      "name": "Barrels of Blasting Jelly",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 4
+    },
+    {
+      "name": "Boulderbranch Golem",
+      "count": 2
+    },
+    {
+      "name": "Bramble Wurm",
+      "count": 4
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 4
+    },
+    {
+      "name": "Expedition Map",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 4
+    },
+    {
+      "name": "Generous Ent",
+      "count": 4
+    },
+    {
+      "name": "Giant's Boulder",
+      "count": 4
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Maelstrom Colossus",
+      "count": 4
+    },
+    {
+      "name": "Malevolent Rumble",
+      "count": 1
+    },
+    {
+      "name": "Pinnacle Kill-Ship",
+      "count": 4
+    },
+    {
+      "name": "Rooftop Percher",
+      "count": 2
+    },
+    {
+      "name": "Surveillance Room",
+      "count": 1
+    },
+    {
+      "name": "Urza's Mine",
+      "count": 4
+    },
+    {
+      "name": "Urza's Power Plant",
+      "count": 4
+    },
+    {
+      "name": "Urza's Tower",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Breath Weapon",
+      "count": 4
+    },
+    {
+      "name": "Hydroblast",
+      "count": 3
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 2
+    },
+    {
+      "name": "Scour from Existence",
+      "count": 2
+    },
+    {
+      "name": "Vandalblast",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "a602d9ee18de0bad",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 17
+    },
+    "sourceCounts": {
+      "G": 4,
+      "C": 13
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 4
+      },
+      {
+        "name": "Urza's Mine",
+        "count": 4
+      },
+      {
+        "name": "Urza's Power Plant",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Maelstrom Colossus"
+}

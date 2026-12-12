@@ -1,0 +1,474 @@
+{
+  "id": "archidekt-7961328",
+  "format": "paupercommander",
+  "name": "Yep that's a thing!",
+  "archetype": "Yep that's a thing!",
+  "colors": [
+    "B",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arcane Denial",
+    "Arcane Signet",
+    "Artful Takedown",
+    "Barren Moor",
+    "Bojuka Bog",
+    "Bone Splinters",
+    "Breaching Hippocamp",
+    "Candy Grapple",
+    "Cast Down",
+    "Changeling Outcast",
+    "Charcoal Diamond",
+    "Clever Conjurer",
+    "Command Tower",
+    "Contaminated Aquifer",
+    "Corridor Monitor",
+    "Counterspell",
+    "Dauthi Slayer",
+    "Deadly Dispute",
+    "Decanter of Endless Water",
+    "Dimir Aqueduct",
+    "Dimir Guildgate",
+    "Dimir Infiltrator",
+    "Dimir Signet",
+    "Dismal Backwater",
+    "Dispel",
+    "Doom Blade",
+    "Eaten Alive",
+    "Feed the Swarm",
+    "Fellwar Stone",
+    "Feywild Visitor",
+    "Fogwalker",
+    "Freed from the Real",
+    "Gingerbrute",
+    "Grasp of Darkness",
+    "Hidden Strings",
+    "Ice Tunnel",
+    "Ichor Wellspring",
+    "Island",
+    "Keep Safe",
+    "Lonely Sandbar",
+    "Looter il-Kor",
+    "Mephitic Draught",
+    "Metathran Soldier",
+    "Mirkwood Bats",
+    "Mist-Cloaked Herald",
+    "Mistvault Bridge",
+    "Mortuary Mire",
+    "Muddle the Mixture",
+    "Mycosynth Wellspring",
+    "Mystic Sanctuary",
+    "Negate",
+    "Nezumi Cutthroat",
+    "Nightshade Stinger",
+    "Nimbleclaw Adept",
+    "Overwhelming Remorse",
+    "Prickly Boggart",
+    "Prized Statue",
+    "Ravenform",
+    "Refocus",
+    "Sivriss, Nightmare Speaker",
+    "Sky Diamond",
+    "Slither Blade",
+    "Sneaky Snacker",
+    "Soured Springs",
+    "Stonybrook Angler",
+    "Surrakar Marauder",
+    "Swamp",
+    "Tidewater Minion",
+    "Tormented Soul",
+    "Tragic Slip",
+    "Treasure Cruise",
+    "Triton Shorestalker",
+    "Twitch",
+    "Vigean Graftmage",
+    "Village Rites",
+    "Vizier of Tumbling Sands",
+    "Whispersilk Cloak",
+    "Witch's Cottage",
+    "Zephyr Winder",
+    "Zulaport Enforcer"
+  ],
+  "event": "Archidekt",
+  "date": "2026-07-17",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/7961328",
+  "mainboard": [
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Artful Takedown",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bone Splinters",
+      "count": 1
+    },
+    {
+      "name": "Breaching Hippocamp",
+      "count": 1
+    },
+    {
+      "name": "Candy Grapple",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Changeling Outcast",
+      "count": 1
+    },
+    {
+      "name": "Charcoal Diamond",
+      "count": 1
+    },
+    {
+      "name": "Clever Conjurer",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Contaminated Aquifer",
+      "count": 1
+    },
+    {
+      "name": "Corridor Monitor",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Dauthi Slayer",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Decanter of Endless Water",
+      "count": 1
+    },
+    {
+      "name": "Dimir Aqueduct",
+      "count": 1
+    },
+    {
+      "name": "Dimir Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Dimir Infiltrator",
+      "count": 1
+    },
+    {
+      "name": "Dimir Signet",
+      "count": 1
+    },
+    {
+      "name": "Dismal Backwater",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Doom Blade",
+      "count": 1
+    },
+    {
+      "name": "Eaten Alive",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Fogwalker",
+      "count": 1
+    },
+    {
+      "name": "Freed from the Real",
+      "count": 1
+    },
+    {
+      "name": "Gingerbrute",
+      "count": 1
+    },
+    {
+      "name": "Grasp of Darkness",
+      "count": 1
+    },
+    {
+      "name": "Hidden Strings",
+      "count": 1
+    },
+    {
+      "name": "Ice Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 12
+    },
+    {
+      "name": "Keep Safe",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Looter il-Kor",
+      "count": 1
+    },
+    {
+      "name": "Mephitic Draught",
+      "count": 1
+    },
+    {
+      "name": "Metathran Soldier",
+      "count": 1
+    },
+    {
+      "name": "Mirkwood Bats",
+      "count": 1
+    },
+    {
+      "name": "Mist-Cloaked Herald",
+      "count": 1
+    },
+    {
+      "name": "Mistvault Bridge",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Muddle the Mixture",
+      "count": 1
+    },
+    {
+      "name": "Mycosynth Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Nezumi Cutthroat",
+      "count": 1
+    },
+    {
+      "name": "Nightshade Stinger",
+      "count": 1
+    },
+    {
+      "name": "Nimbleclaw Adept",
+      "count": 1
+    },
+    {
+      "name": "Overwhelming Remorse",
+      "count": 1
+    },
+    {
+      "name": "Prickly Boggart",
+      "count": 1
+    },
+    {
+      "name": "Prized Statue",
+      "count": 1
+    },
+    {
+      "name": "Ravenform",
+      "count": 1
+    },
+    {
+      "name": "Refocus",
+      "count": 1
+    },
+    {
+      "name": "Sky Diamond",
+      "count": 1
+    },
+    {
+      "name": "Slither Blade",
+      "count": 1
+    },
+    {
+      "name": "Sneaky Snacker",
+      "count": 1
+    },
+    {
+      "name": "Soured Springs",
+      "count": 1
+    },
+    {
+      "name": "Stonybrook Angler",
+      "count": 1
+    },
+    {
+      "name": "Surrakar Marauder",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 10
+    },
+    {
+      "name": "Tidewater Minion",
+      "count": 1
+    },
+    {
+      "name": "Tormented Soul",
+      "count": 1
+    },
+    {
+      "name": "Tragic Slip",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Triton Shorestalker",
+      "count": 1
+    },
+    {
+      "name": "Twitch",
+      "count": 1
+    },
+    {
+      "name": "Vigean Graftmage",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Vizier of Tumbling Sands",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    },
+    {
+      "name": "Zephyr Winder",
+      "count": 1
+    },
+    {
+      "name": "Zulaport Enforcer",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Feywild Visitor",
+      "count": 1
+    },
+    {
+      "name": "Sivriss, Nightmare Speaker",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Sacrifice",
+    "Tap/Untap",
+    "Tokens",
+    "Unblockable",
+    "by Thanquol"
+  ],
+  "hash": "092cb6ca67c7853c",
+  "viewCount": 1268,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 33,
+      "B": 26
+    },
+    "sourceCounts": {
+      "B": 21,
+      "U": 21
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "B",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 12
+      },
+      {
+        "name": "Swamp",
+        "count": 10
+      },
+      {
+        "name": "Barren Moor",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 78,
+      "totalCardCount": 78,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

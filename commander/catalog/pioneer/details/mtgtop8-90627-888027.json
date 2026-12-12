@@ -1,0 +1,270 @@
+{
+  "id": "mtgtop8-90627-888027",
+  "format": "pioneer",
+  "name": "Esper Control",
+  "archetype": "Esper Control",
+  "colors": [
+    "B",
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Brimaz, King of Oreskos",
+    "Cave of the Frost Dragon",
+    "Cling to Dust",
+    "Deadly Cover-Up",
+    "Dovin's Veto",
+    "Dream Trawler",
+    "Drowned Catacomb",
+    "Duress",
+    "Farewell",
+    "Field of Ruin",
+    "Glacial Fortress",
+    "Go Blank",
+    "Godless Shrine",
+    "Hall of Storm Giants",
+    "Hallowed Fountain",
+    "Hive of the Eye Tyrant",
+    "Island",
+    "Isolated Chapel",
+    "Marang River Regent",
+    "Memory Deluge",
+    "Mistrise Village",
+    "Narset, Parter of Veils",
+    "No More Lies",
+    "Omen of the Sea",
+    "Pest Control",
+    "Petrified Hamlet",
+    "Plains",
+    "Restless Anchorage",
+    "Restless Fortress",
+    "Restless Reef",
+    "Supreme Verdict",
+    "Swamp",
+    "Teferi, Hero of Dominaria",
+    "Temporary Lockdown",
+    "The End",
+    "Thoughtseize",
+    "Torrential Gearhulk",
+    "Void Rend",
+    "Watery Grave"
+  ],
+  "event": "Weekly Event @ Redraft Store (Katowice, Poland)",
+  "date": "",
+  "placement": 4,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90627&d=888027&f=PI",
+  "mainboard": [
+    {
+      "name": "Cave of the Frost Dragon",
+      "count": 1
+    },
+    {
+      "name": "Cling to Dust",
+      "count": 2
+    },
+    {
+      "name": "Deadly Cover-Up",
+      "count": 3
+    },
+    {
+      "name": "Dovin's Veto",
+      "count": 4
+    },
+    {
+      "name": "Dream Trawler",
+      "count": 1
+    },
+    {
+      "name": "Drowned Catacomb",
+      "count": 3
+    },
+    {
+      "name": "Field of Ruin",
+      "count": 3
+    },
+    {
+      "name": "Glacial Fortress",
+      "count": 3
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 4
+    },
+    {
+      "name": "Hall of Storm Giants",
+      "count": 1
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 4
+    },
+    {
+      "name": "Hive of the Eye Tyrant",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Isolated Chapel",
+      "count": 3
+    },
+    {
+      "name": "Marang River Regent",
+      "count": 2
+    },
+    {
+      "name": "Memory Deluge",
+      "count": 4
+    },
+    {
+      "name": "Mistrise Village",
+      "count": 1
+    },
+    {
+      "name": "Narset, Parter of Veils",
+      "count": 3
+    },
+    {
+      "name": "No More Lies",
+      "count": 4
+    },
+    {
+      "name": "Omen of the Sea",
+      "count": 4
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Restless Anchorage",
+      "count": 1
+    },
+    {
+      "name": "Restless Fortress",
+      "count": 1
+    },
+    {
+      "name": "Restless Reef",
+      "count": 1
+    },
+    {
+      "name": "Supreme Verdict",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Teferi, Hero of Dominaria",
+      "count": 2
+    },
+    {
+      "name": "Temporary Lockdown",
+      "count": 4
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Torrential Gearhulk",
+      "count": 2
+    },
+    {
+      "name": "Void Rend",
+      "count": 4
+    },
+    {
+      "name": "Watery Grave",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Brimaz, King of Oreskos",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Farewell",
+      "count": 1
+    },
+    {
+      "name": "Go Blank",
+      "count": 2
+    },
+    {
+      "name": "Pest Control",
+      "count": 4
+    },
+    {
+      "name": "The End",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "e67ad1049c000ee1",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 16,
+      "W": 26,
+      "U": 43
+    },
+    "sourceCounts": {
+      "W": 18,
+      "B": 18,
+      "U": 20,
+      "C": 4
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Godless Shrine",
+        "count": 4
+      },
+      {
+        "name": "Hallowed Fountain",
+        "count": 4
+      },
+      {
+        "name": "Watery Grave",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 33,
+      "totalCardCount": 33,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Marang River Regent"
+}

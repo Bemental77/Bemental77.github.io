@@ -1,0 +1,399 @@
+{
+  "id": "archidekt-4262107",
+  "format": "paupercommander",
+  "name": "Tatyova PDH",
+  "archetype": "Tatyova PDH",
+  "colors": [
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arcane Denial",
+    "Archaeomancer",
+    "Boomerang",
+    "Brainstorm",
+    "Broken Wings",
+    "Brokers Hideout",
+    "Capsize",
+    "Cloud of Faeries",
+    "Command Tower",
+    "Compulsive Research",
+    "Counterspell",
+    "Crop Rotation",
+    "Cultivate",
+    "Deep Analysis",
+    "Deprive",
+    "Displace",
+    "Dive Down",
+    "Drift of Phantasms",
+    "Evolving Wilds",
+    "Expedition Map",
+    "Explore",
+    "Farseek",
+    "Foil",
+    "Forest",
+    "Geistwave",
+    "Ghostly Flicker",
+    "Growth Spiral",
+    "Harrow",
+    "High Tide",
+    "Impulse",
+    "Island",
+    "Kazandu Nectarpot",
+    "Khalni Heart Expedition",
+    "Kodama's Reach",
+    "Llanowar Scout",
+    "Mana Leak",
+    "Merchant Scroll",
+    "Mind Stone",
+    "Mizzium Skin",
+    "Mnemonic Sphere",
+    "Mnemonic Wall",
+    "Muddle the Mixture",
+    "Mulldrifter",
+    "Mystic Sanctuary",
+    "Nature's Lore",
+    "Negate",
+    "Peregrine Drake",
+    "Preordain",
+    "Rampant Growth",
+    "Return to Nature",
+    "Sakura-Tribe Elder",
+    "Salvager of Secrets",
+    "Scaled Herbalist",
+    "Scattered Thoughts",
+    "Sea Gate Oracle",
+    "Search for Tomorrow",
+    "Simic Guildgate",
+    "Skyshroud Ranger",
+    "Snap",
+    "Tangled Islet",
+    "Tatyova, Benthic Druid",
+    "Terramorphic Expanse",
+    "Thought Vessel",
+    "Three Visits",
+    "Walking Atlas",
+    "Whispers of the Muse"
+  ],
+  "event": "Archidekt",
+  "date": "2026-01-02",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4262107",
+  "mainboard": [
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Boomerang",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Broken Wings",
+      "count": 1
+    },
+    {
+      "name": "Brokers Hideout",
+      "count": 1
+    },
+    {
+      "name": "Capsize",
+      "count": 1
+    },
+    {
+      "name": "Cloud of Faeries",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Compulsive Research",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Deprive",
+      "count": 1
+    },
+    {
+      "name": "Displace",
+      "count": 1
+    },
+    {
+      "name": "Dive Down",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Expedition Map",
+      "count": 1
+    },
+    {
+      "name": "Explore",
+      "count": 1
+    },
+    {
+      "name": "Farseek",
+      "count": 1
+    },
+    {
+      "name": "Foil",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 18
+    },
+    {
+      "name": "Geistwave",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Growth Spiral",
+      "count": 1
+    },
+    {
+      "name": "Harrow",
+      "count": 1
+    },
+    {
+      "name": "High Tide",
+      "count": 1
+    },
+    {
+      "name": "Impulse",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 18
+    },
+    {
+      "name": "Kazandu Nectarpot",
+      "count": 1
+    },
+    {
+      "name": "Khalni Heart Expedition",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Scout",
+      "count": 1
+    },
+    {
+      "name": "Mana Leak",
+      "count": 1
+    },
+    {
+      "name": "Merchant Scroll",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mizzium Skin",
+      "count": 1
+    },
+    {
+      "name": "Mnemonic Sphere",
+      "count": 1
+    },
+    {
+      "name": "Mnemonic Wall",
+      "count": 1
+    },
+    {
+      "name": "Muddle the Mixture",
+      "count": 1
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Nature's Lore",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Peregrine Drake",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Return to Nature",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Salvager of Secrets",
+      "count": 1
+    },
+    {
+      "name": "Scaled Herbalist",
+      "count": 1
+    },
+    {
+      "name": "Scattered Thoughts",
+      "count": 1
+    },
+    {
+      "name": "Sea Gate Oracle",
+      "count": 1
+    },
+    {
+      "name": "Search for Tomorrow",
+      "count": 1
+    },
+    {
+      "name": "Simic Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Skyshroud Ranger",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Tangled Islet",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thought Vessel",
+      "count": 1
+    },
+    {
+      "name": "Three Visits",
+      "count": 1
+    },
+    {
+      "name": "Walking Atlas",
+      "count": 1
+    },
+    {
+      "name": "Whispers of the Muse",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Tatyova, Benthic Druid",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by petersrl30"
+  ],
+  "hash": "4b966748e9e8eaed",
+  "viewCount": 1055,
+  "manaProfile": {
+    "colors": [
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 42,
+      "G": 19
+    },
+    "sourceCounts": {
+      "G": 20,
+      "U": 21
+    },
+    "landCount": 43,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 18
+      },
+      {
+        "name": "Island",
+        "count": 18
+      },
+      {
+        "name": "Brokers Hideout",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 65,
+      "totalCardCount": 65,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Mnemonic Wall"
+}

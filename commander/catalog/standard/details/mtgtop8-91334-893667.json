@@ -1,0 +1,228 @@
+{
+  "id": "mtgtop8-91334-893667",
+  "format": "standard",
+  "name": "Superior Doomsday",
+  "archetype": "Superior Doomsday",
+  "colors": [
+    "B",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Bitter Triumph",
+    "Cavern of Souls",
+    "Day of Black Sun",
+    "Deadly Cover-Up",
+    "Deceit",
+    "Disdainful Stroke",
+    "Doomsday Excruciator",
+    "Duress",
+    "Emeritus of Ideation",
+    "Flashfreeze",
+    "Ghost Vacuum",
+    "Gloomlake Verge",
+    "Harvester of Misery",
+    "Hidden Lair",
+    "Intimidation Tactics",
+    "Oildeep Gearhulk",
+    "Qarsi Revenant",
+    "Requiting Hex",
+    "Restless Reef",
+    "Shoot the Sheriff",
+    "Stock Up",
+    "Strategic Betrayal",
+    "Superior Spider-Man",
+    "Swamp",
+    "Undercity Sewers",
+    "Virtue of Persistence",
+    "Watery Grave",
+    "Winternight Stories"
+  ],
+  "event": "Get up to 100,000 points! @ TC (Osaka, Japan)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91334&d=893667&f=ST",
+  "mainboard": [
+    {
+      "name": "Bitter Triumph",
+      "count": 3
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Day of Black Sun",
+      "count": 2
+    },
+    {
+      "name": "Deadly Cover-Up",
+      "count": 1
+    },
+    {
+      "name": "Deceit",
+      "count": 4
+    },
+    {
+      "name": "Doomsday Excruciator",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Emeritus of Ideation",
+      "count": 1
+    },
+    {
+      "name": "Gloomlake Verge",
+      "count": 4
+    },
+    {
+      "name": "Harvester of Misery",
+      "count": 1
+    },
+    {
+      "name": "Hidden Lair",
+      "count": 2
+    },
+    {
+      "name": "Intimidation Tactics",
+      "count": 1
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 4
+    },
+    {
+      "name": "Restless Reef",
+      "count": 4
+    },
+    {
+      "name": "Stock Up",
+      "count": 3
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 2
+    },
+    {
+      "name": "Superior Spider-Man",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 10
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Virtue of Persistence",
+      "count": 1
+    },
+    {
+      "name": "Watery Grave",
+      "count": 4
+    },
+    {
+      "name": "Winternight Stories",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Disdainful Stroke",
+      "count": 2
+    },
+    {
+      "name": "Doomsday Excruciator",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 1
+    },
+    {
+      "name": "Emeritus of Ideation",
+      "count": 1
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 2
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 1
+    },
+    {
+      "name": "Harvester of Misery",
+      "count": 1
+    },
+    {
+      "name": "Oildeep Gearhulk",
+      "count": 1
+    },
+    {
+      "name": "Qarsi Revenant",
+      "count": 3
+    },
+    {
+      "name": "Shoot the Sheriff",
+      "count": 1
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "4f34c1c86ec8fbe4",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 48,
+      "U": 20
+    },
+    "sourceCounts": {
+      "B": 23,
+      "U": 13
+    },
+    "landCount": 26,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 10
+      },
+      {
+        "name": "Gloomlake Verge",
+        "count": 4
+      },
+      {
+        "name": "Restless Reef",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Virtue of Persistence"
+}

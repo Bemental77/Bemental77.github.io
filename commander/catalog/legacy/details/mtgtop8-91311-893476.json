@@ -1,0 +1,225 @@
+{
+  "id": "mtgtop8-91311-893476",
+  "format": "legacy",
+  "name": "Boros Aggro",
+  "archetype": "Boros Aggro",
+  "colors": [
+    "C",
+    "G",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ajani, Nacatl Pariah",
+    "Amped Raptor",
+    "Arid Mesa",
+    "Commercial District",
+    "Deafening Silence",
+    "Disruptor Flute",
+    "Elegant Parlor",
+    "Faerie Macabre",
+    "Gaddock Teeg",
+    "Goblin Bombardment",
+    "Guide of Souls",
+    "Karakas",
+    "Lazotep Quarry",
+    "Mountain",
+    "Ocelot Pride",
+    "Phlage, Titan of Fire's Fury",
+    "Plains",
+    "Plateau",
+    "Price of Progress",
+    "Pyroblast",
+    "Sand Scout",
+    "Savannah",
+    "Static Prison",
+    "Surgical Extraction",
+    "Swords to Plowshares",
+    "Voice of Victory",
+    "Wasteland",
+    "Windswept Heath",
+    "Wooded Foothills",
+    "Wrath of the Skies"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 7,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91311&d=893476&f=LE",
+  "mainboard": [
+    {
+      "name": "Ajani, Nacatl Pariah",
+      "count": 4
+    },
+    {
+      "name": "Amped Raptor",
+      "count": 4
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 4
+    },
+    {
+      "name": "Commercial District",
+      "count": 1
+    },
+    {
+      "name": "Elegant Parlor",
+      "count": 1
+    },
+    {
+      "name": "Gaddock Teeg",
+      "count": 3
+    },
+    {
+      "name": "Goblin Bombardment",
+      "count": 3
+    },
+    {
+      "name": "Guide of Souls",
+      "count": 4
+    },
+    {
+      "name": "Karakas",
+      "count": 2
+    },
+    {
+      "name": "Lazotep Quarry",
+      "count": 2
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Ocelot Pride",
+      "count": 4
+    },
+    {
+      "name": "Phlage, Titan of Fire's Fury",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Plateau",
+      "count": 2
+    },
+    {
+      "name": "Sand Scout",
+      "count": 2
+    },
+    {
+      "name": "Savannah",
+      "count": 1
+    },
+    {
+      "name": "Static Prison",
+      "count": 2
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 4
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 4
+    },
+    {
+      "name": "Wasteland",
+      "count": 3
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 4
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Deafening Silence",
+      "count": 3
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 2
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 1
+    },
+    {
+      "name": "Price of Progress",
+      "count": 3
+    },
+    {
+      "name": "Pyroblast",
+      "count": 2
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 2
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "1455668e862c0670",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 29,
+      "R": 9,
+      "G": 3
+    },
+    "sourceCounts": {
+      "G": 2,
+      "R": 5,
+      "W": 8,
+      "C": 3
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Arid Mesa",
+        "count": 4
+      },
+      {
+        "name": "Windswept Heath",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Phlage, Titan of Fire's Fury"
+}

@@ -1,0 +1,209 @@
+{
+  "id": "mtgtop8-91053-891524",
+  "format": "legacy",
+  "name": "Initiative Stompy",
+  "archetype": "Initiative Stompy",
+  "colors": [
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Tomb",
+    "Anointed Peacekeeper",
+    "Archon of Emeria",
+    "Arid Mesa",
+    "Broadside Bombardiers",
+    "Cavern of Souls",
+    "Caves of Chaos Adventurer",
+    "Chalice of the Void",
+    "Chrome Mox",
+    "City of Traitors",
+    "Clarion Conqueror",
+    "Disruptor Flute",
+    "Faerie Macabre",
+    "Fury",
+    "Karakas",
+    "Lotus Petal",
+    "Magus of the Moon",
+    "Mountain",
+    "Plains",
+    "Plateau",
+    "Pyroblast",
+    "Seasoned Dungeoneer",
+    "Simian Spirit Guide",
+    "Solitude",
+    "Swords to Plowshares",
+    "Trinisphere"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91053&d=891524&f=LE",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Anointed Peacekeeper",
+      "count": 4
+    },
+    {
+      "name": "Archon of Emeria",
+      "count": 3
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 3
+    },
+    {
+      "name": "Broadside Bombardiers",
+      "count": 4
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 3
+    },
+    {
+      "name": "Caves of Chaos Adventurer",
+      "count": 4
+    },
+    {
+      "name": "Chalice of the Void",
+      "count": 2
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 4
+    },
+    {
+      "name": "City of Traitors",
+      "count": 4
+    },
+    {
+      "name": "Fury",
+      "count": 2
+    },
+    {
+      "name": "Karakas",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Magus of the Moon",
+      "count": 3
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Plateau",
+      "count": 1
+    },
+    {
+      "name": "Seasoned Dungeoneer",
+      "count": 4
+    },
+    {
+      "name": "Simian Spirit Guide",
+      "count": 4
+    },
+    {
+      "name": "Solitude",
+      "count": 1
+    },
+    {
+      "name": "Trinisphere",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Chalice of the Void",
+      "count": 1
+    },
+    {
+      "name": "Clarion Conqueror",
+      "count": 3
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 4
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 2
+    },
+    {
+      "name": "Pyroblast",
+      "count": 2
+    },
+    {
+      "name": "Solitude",
+      "count": 1
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "02d04dd1924d0bff",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 13,
+      "R": 19
+    },
+    "sourceCounts": {
+      "C": 8,
+      "W": 3,
+      "R": 2
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "City of Traitors",
+        "count": 4
+      },
+      {
+        "name": "Arid Mesa",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Fury"
+}

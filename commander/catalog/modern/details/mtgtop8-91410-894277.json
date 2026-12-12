@@ -1,0 +1,228 @@
+{
+  "id": "mtgtop8-91410-894277",
+  "format": "modern",
+  "name": "5c Domain Aggro",
+  "archetype": "5c Domain Aggro",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arena of Glory",
+    "Arid Mesa",
+    "Blood Crypt",
+    "Consign to Memory",
+    "Containment Priest",
+    "Flooded Strand",
+    "High Noon",
+    "Indatha Triome",
+    "Leyline Binding",
+    "Leyline of the Guildpact",
+    "Lightning Bolt",
+    "Mountain",
+    "Mystical Dispute",
+    "Nishoba Brawler",
+    "Obsidian Charmaw",
+    "Plains",
+    "Quantum Riddler",
+    "Ragavan, Nimble Pilferer",
+    "Rest in Peace",
+    "Scion of Draco",
+    "Steam Vents",
+    "Stern Scolding",
+    "Stubborn Denial",
+    "Temple Garden",
+    "Territorial Kavu",
+    "Thundering Falls",
+    "Tribal Flames",
+    "Wear / Tear",
+    "Wild Nacatl",
+    "Wooded Foothills"
+  ],
+  "event": "MTGO Challenge 16",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91410&d=894277&f=MO",
+  "mainboard": [
+    {
+      "name": "Arena of Glory",
+      "count": 1
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 4
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Indatha Triome",
+      "count": 1
+    },
+    {
+      "name": "Leyline Binding",
+      "count": 4
+    },
+    {
+      "name": "Leyline of the Guildpact",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Nishoba Brawler",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 2
+    },
+    {
+      "name": "Ragavan, Nimble Pilferer",
+      "count": 4
+    },
+    {
+      "name": "Scion of Draco",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 2
+    },
+    {
+      "name": "Stubborn Denial",
+      "count": 3
+    },
+    {
+      "name": "Temple Garden",
+      "count": 2
+    },
+    {
+      "name": "Territorial Kavu",
+      "count": 4
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Tribal Flames",
+      "count": 4
+    },
+    {
+      "name": "Wild Nacatl",
+      "count": 3
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Containment Priest",
+      "count": 1
+    },
+    {
+      "name": "High Noon",
+      "count": 1
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 2
+    },
+    {
+      "name": "Obsidian Charmaw",
+      "count": 3
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 1
+    },
+    {
+      "name": "Stern Scolding",
+      "count": 2
+    },
+    {
+      "name": "Wear / Tear",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "40ba33c0b1ed7418",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 8,
+      "G": 25,
+      "U": 11,
+      "B": 4,
+      "R": 20
+    },
+    "sourceCounts": {
+      "R": 6,
+      "B": 1,
+      "W": 3,
+      "U": 3,
+      "G": 2
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Arid Mesa",
+        "count": 4
+      },
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Wooded Foothills",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Scion of Draco"
+}

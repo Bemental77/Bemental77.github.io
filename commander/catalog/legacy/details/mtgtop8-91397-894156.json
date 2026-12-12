@@ -1,0 +1,225 @@
+{
+  "id": "mtgtop8-91397-894156",
+  "format": "legacy",
+  "name": "Mono Blue Delver",
+  "archetype": "Mono Blue Delver",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Astrologian's Planisphere",
+    "Blue Elemental Blast",
+    "Brainstorm",
+    "Brazen Borrower",
+    "Consign to Memory",
+    "Daze",
+    "Delver of Secrets",
+    "Dismember",
+    "Disruptor Flute",
+    "Flooded Strand",
+    "Flusterstorm",
+    "Force of Negation",
+    "Force of Will",
+    "Murktide Regent",
+    "Polluted Delta",
+    "Ponder",
+    "Preordain",
+    "Prismatic Vista",
+    "Ratchet Bomb",
+    "Scalding Tarn",
+    "Sink into Stupor",
+    "Snow-Covered Island",
+    "Spell Pierce",
+    "Spell Snare",
+    "Stern Scolding",
+    "Stifle",
+    "Surgical Extraction",
+    "True-Name Nemesis",
+    "Unlicensed Hearse",
+    "Vapor Snag",
+    "Wasteland"
+  ],
+  "event": "Win a pin's @ Saint-Malo (France)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91397&d=894156&f=LE",
+  "mainboard": [
+    {
+      "name": "Astrologian's Planisphere",
+      "count": 2
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Brazen Borrower",
+      "count": 3
+    },
+    {
+      "name": "Daze",
+      "count": 4
+    },
+    {
+      "name": "Delver of Secrets",
+      "count": 4
+    },
+    {
+      "name": "Dismember",
+      "count": 2
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 2
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Murktide Regent",
+      "count": 3
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 3
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Preordain",
+      "count": 3
+    },
+    {
+      "name": "Prismatic Vista",
+      "count": 2
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 5
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "Stifle",
+      "count": 2
+    },
+    {
+      "name": "Vapor Snag",
+      "count": 2
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Blue Elemental Blast",
+      "count": 4
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 1
+    },
+    {
+      "name": "Ratchet Bomb",
+      "count": 2
+    },
+    {
+      "name": "Stern Scolding",
+      "count": 1
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 1
+    },
+    {
+      "name": "True-Name Nemesis",
+      "count": 1
+    },
+    {
+      "name": "Unlicensed Hearse",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "368ef8063aa37d53",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 56,
+      "B": 4
+    },
+    "sourceCounts": {
+      "U": 5,
+      "C": 4
+    },
+    "landCount": 17,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Island",
+        "count": 5
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      },
+      {
+        "name": "Polluted Delta",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Murktide Regent"
+}

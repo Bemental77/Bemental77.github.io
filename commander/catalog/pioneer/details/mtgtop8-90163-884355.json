@@ -1,0 +1,344 @@
+{
+  "id": "mtgtop8-90163-884355",
+  "format": "pioneer",
+  "name": "Niv-Mizzet Reborn",
+  "archetype": "Niv-Mizzet Reborn",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrupt Decay",
+    "Ancient Cornucopia",
+    "Bleachbone Verge",
+    "Blood Crypt",
+    "Breeding Pool",
+    "Bring to Light",
+    "Culling Ritual",
+    "Deafening Clarion",
+    "Dovin's Veto",
+    "Fabled Passage",
+    "Floodfarm Verge",
+    "Forest",
+    "Hushwood Verge",
+    "Indatha Triome",
+    "Island",
+    "Jetmir's Garden",
+    "Ketria Triome",
+    "Kolaghan's Command",
+    "Leyline Binding",
+    "Lightning Helix",
+    "Maelstrom Pulse",
+    "Molten Collapse",
+    "Mountain",
+    "Mystical Dispute",
+    "Niv-Mizzet Reborn",
+    "Niv-Mizzet, Supreme",
+    "Omnath, Locus of Creation",
+    "Overgrown Tomb",
+    "Plains",
+    "Professor Dellian Fel",
+    "Raugrin Triome",
+    "Rest in Peace",
+    "Sacred Foundry",
+    "Spara's Headquarters",
+    "Sphinx's Revelation",
+    "Stomping Ground",
+    "Sunbillow Verge",
+    "Swamp",
+    "Sylvan Caryatid",
+    "Temple Garden",
+    "Thor, God of Thunder",
+    "Thoughtseize",
+    "Thrun, Breaker of Silence",
+    "Ultima",
+    "Unmoored Ego",
+    "Up the Beanstalk",
+    "Valki, God of Lies",
+    "Vanishing Verse",
+    "Wastewood Verge",
+    "Watery Grave",
+    "Xander's Lounge",
+    "Zagoth Triome",
+    "Ziatora's Proving Ground"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 12,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90163&d=884355&f=PI",
+  "mainboard": [
+    {
+      "name": "Abrupt Decay",
+      "count": 1
+    },
+    {
+      "name": "Ancient Cornucopia",
+      "count": 4
+    },
+    {
+      "name": "Bleachbone Verge",
+      "count": 1
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 1
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 1
+    },
+    {
+      "name": "Bring to Light",
+      "count": 4
+    },
+    {
+      "name": "Culling Ritual",
+      "count": 1
+    },
+    {
+      "name": "Deafening Clarion",
+      "count": 1
+    },
+    {
+      "name": "Fabled Passage",
+      "count": 4
+    },
+    {
+      "name": "Floodfarm Verge",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Hushwood Verge",
+      "count": 2
+    },
+    {
+      "name": "Indatha Triome",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Jetmir's Garden",
+      "count": 2
+    },
+    {
+      "name": "Ketria Triome",
+      "count": 2
+    },
+    {
+      "name": "Kolaghan's Command",
+      "count": 1
+    },
+    {
+      "name": "Leyline Binding",
+      "count": 4
+    },
+    {
+      "name": "Lightning Helix",
+      "count": 4
+    },
+    {
+      "name": "Maelstrom Pulse",
+      "count": 1
+    },
+    {
+      "name": "Molten Collapse",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Niv-Mizzet Reborn",
+      "count": 2
+    },
+    {
+      "name": "Niv-Mizzet, Supreme",
+      "count": 1
+    },
+    {
+      "name": "Omnath, Locus of Creation",
+      "count": 3
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Professor Dellian Fel",
+      "count": 2
+    },
+    {
+      "name": "Raugrin Triome",
+      "count": 1
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 1
+    },
+    {
+      "name": "Spara's Headquarters",
+      "count": 1
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 1
+    },
+    {
+      "name": "Sunbillow Verge",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Sylvan Caryatid",
+      "count": 4
+    },
+    {
+      "name": "Temple Garden",
+      "count": 1
+    },
+    {
+      "name": "Thor, God of Thunder",
+      "count": 1
+    },
+    {
+      "name": "Ultima",
+      "count": 1
+    },
+    {
+      "name": "Unmoored Ego",
+      "count": 1
+    },
+    {
+      "name": "Up the Beanstalk",
+      "count": 4
+    },
+    {
+      "name": "Valki, God of Lies",
+      "count": 1
+    },
+    {
+      "name": "Vanishing Verse",
+      "count": 4
+    },
+    {
+      "name": "Wastewood Verge",
+      "count": 1
+    },
+    {
+      "name": "Watery Grave",
+      "count": 1
+    },
+    {
+      "name": "Xander's Lounge",
+      "count": 2
+    },
+    {
+      "name": "Zagoth Triome",
+      "count": 2
+    },
+    {
+      "name": "Ziatora's Proving Ground",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dovin's Veto",
+      "count": 4
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 1
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 2
+    },
+    {
+      "name": "Sphinx's Revelation",
+      "count": 2
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 3
+    },
+    {
+      "name": "Thrun, Breaker of Silence",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "8dcdcd88962ec1aa",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 16,
+      "G": 27,
+      "U": 11,
+      "R": 15,
+      "W": 21
+    },
+    "sourceCounts": {
+      "B": 6,
+      "W": 8,
+      "R": 5,
+      "G": 8,
+      "U": 4
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "W",
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Fabled Passage",
+        "count": 4
+      },
+      {
+        "name": "Hushwood Verge",
+        "count": 2
+      },
+      {
+        "name": "Jetmir's Garden",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 47,
+      "totalCardCount": 47,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Leyline Binding"
+}

@@ -1,0 +1,206 @@
+{
+  "id": "mtgtop8-68393-717794",
+  "format": "pioneer",
+  "name": "Mono Blue Aggro",
+  "archetype": "Mono Blue Aggro",
+  "colors": [
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Aether Gust",
+    "Blast Zone",
+    "Brazen Borrower",
+    "Castle Vantress",
+    "Change the Equation",
+    "Disdainful Stroke",
+    "Enduring Curiosity",
+    "Essence Scatter",
+    "Faerie Mastermind",
+    "Floodpits Drowner",
+    "Hall of Storm Giants",
+    "Island",
+    "March of Swirling Mist",
+    "Mystical Dispute",
+    "Negate",
+    "Otawara, Soaring City",
+    "Pouncing Shoreshark",
+    "Sea-Dasher Octopus",
+    "Slip Out the Back",
+    "Spectral Sailor",
+    "Spell Pierce",
+    "Spyglass Siren",
+    "Stonecoil Serpent",
+    "Unable to Scream",
+    "Unlicensed Hearse"
+  ],
+  "event": "Sheoldred, the Apocalypse *2 Competition @ TC (Osaka, Japan)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=68393&d=717794&f=PI",
+  "mainboard": [
+    {
+      "name": "Blast Zone",
+      "count": 2
+    },
+    {
+      "name": "Brazen Borrower",
+      "count": 4
+    },
+    {
+      "name": "Castle Vantress",
+      "count": 1
+    },
+    {
+      "name": "Enduring Curiosity",
+      "count": 2
+    },
+    {
+      "name": "Essence Scatter",
+      "count": 1
+    },
+    {
+      "name": "Faerie Mastermind",
+      "count": 3
+    },
+    {
+      "name": "Floodpits Drowner",
+      "count": 2
+    },
+    {
+      "name": "Hall of Storm Giants",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 17
+    },
+    {
+      "name": "March of Swirling Mist",
+      "count": 3
+    },
+    {
+      "name": "Negate",
+      "count": 2
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Pouncing Shoreshark",
+      "count": 2
+    },
+    {
+      "name": "Sea-Dasher Octopus",
+      "count": 4
+    },
+    {
+      "name": "Spectral Sailor",
+      "count": 3
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 3
+    },
+    {
+      "name": "Spyglass Siren",
+      "count": 2
+    },
+    {
+      "name": "Stonecoil Serpent",
+      "count": 4
+    },
+    {
+      "name": "Unable to Scream",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Aether Gust",
+      "count": 2
+    },
+    {
+      "name": "Change the Equation",
+      "count": 2
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Essence Scatter",
+      "count": 1
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 2
+    },
+    {
+      "name": "Slip Out the Back",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Unable to Scream",
+      "count": 2
+    },
+    {
+      "name": "Unlicensed Hearse",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "ad49290b89bb2354",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 47
+    },
+    "sourceCounts": {
+      "C": 2,
+      "U": 21
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 17
+      },
+      {
+        "name": "Blast Zone",
+        "count": 2
+      },
+      {
+        "name": "Hall of Storm Giants",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Pouncing Shoreshark"
+}

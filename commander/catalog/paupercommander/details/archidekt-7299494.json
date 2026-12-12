@@ -1,0 +1,524 @@
+{
+  "id": "archidekt-7299494",
+  "format": "paupercommander",
+  "name": "Kutzil pEDH/Pauper Commander",
+  "archetype": "Kutzil pEDH/Pauper Commander",
+  "colors": [
+    "C",
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Adaptive Sporesinger",
+    "Ancestral Blade",
+    "Anointer of Valor",
+    "Arctic Treeline",
+    "Bant Panorama",
+    "Bite Down",
+    "Blight Mamba",
+    "Blight Sickle",
+    "Blightwidow",
+    "Blossoming Sands",
+    "Bonesplitter",
+    "Botanical Plaza",
+    "Brass Knuckles",
+    "Cabaretti Courtyard",
+    "Cage of Hands",
+    "Captured by Lagacs",
+    "Chomping Kavu",
+    "Citadel Gate",
+    "Command Tower",
+    "Common Bond",
+    "Corpse Cur",
+    "Courage in Crisis",
+    "Crowned Ceratok",
+    "Cystbearer",
+    "Darksteel Axe",
+    "Dread Linnorm",
+    "Duskshell Crawler",
+    "Evolving Wilds",
+    "Fertilid",
+    "Forest",
+    "Forge of Heroes",
+    "Gaea's Gift",
+    "Garenbrig Carver",
+    "Generous Gift",
+    "Glistener Elf",
+    "Gnarlid Colony",
+    "Greatsword of Tyr",
+    "Hidden Courtyard",
+    "Hidden Nursery",
+    "Hunter's Blowgun",
+    "Ichorclaw Myr",
+    "Idyllic Grange",
+    "Jukai Preserver",
+    "Kutzil, Malamet Exemplar",
+    "Lost Leonin",
+    "Malamet Scythe",
+    "Malamet Veteran",
+    "Manor Gate",
+    "Master Chef",
+    "Mutagenic Growth",
+    "Now for Wrath, Now for Ruin!",
+    "Outmuscle",
+    "Path of Ancestry",
+    "Phyrexian Digester",
+    "Plains",
+    "Pollenbright Druid",
+    "Pridemalkin",
+    "Priests of Norn",
+    "Prowling Felidar",
+    "Qasali Pridemage",
+    "Radiant Grove",
+    "Rancor",
+    "Rot Wolf",
+    "Scrounging Bandar",
+    "Secluded Steppe",
+    "Selesnya Guildgate",
+    "Selesnya Sanctuary",
+    "Shield of the Oversoul",
+    "Shriek Raptor",
+    "Sigil Blessing",
+    "Silverflame Squire",
+    "Skyhunter Skirmisher",
+    "Smell Fear",
+    "Soltari Trooper",
+    "Tel-Jilad Fallen",
+    "Terramorphic Expanse",
+    "Tethmos High Priest",
+    "Thornglint Bridge",
+    "Thriving Grove",
+    "Thriving Heath",
+    "Tine Shrike",
+    "Tranquil Expanse",
+    "Travel Preparations",
+    "Unbounded Potential",
+    "Urban Daggertooth",
+    "Vines of Vastwood",
+    "Viridian Betrayers",
+    "Wanderer's Strike",
+    "Whispersilk Cloak"
+  ],
+  "event": "Archidekt",
+  "date": "2024-07-07",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/7299494",
+  "mainboard": [
+    {
+      "name": "Adaptive Sporesinger",
+      "count": 1
+    },
+    {
+      "name": "Ancestral Blade",
+      "count": 1
+    },
+    {
+      "name": "Anointer of Valor",
+      "count": 1
+    },
+    {
+      "name": "Arctic Treeline",
+      "count": 1
+    },
+    {
+      "name": "Bant Panorama",
+      "count": 1
+    },
+    {
+      "name": "Bite Down",
+      "count": 1
+    },
+    {
+      "name": "Blight Mamba",
+      "count": 1
+    },
+    {
+      "name": "Blight Sickle",
+      "count": 1
+    },
+    {
+      "name": "Blightwidow",
+      "count": 1
+    },
+    {
+      "name": "Blossoming Sands",
+      "count": 1
+    },
+    {
+      "name": "Bonesplitter",
+      "count": 1
+    },
+    {
+      "name": "Botanical Plaza",
+      "count": 1
+    },
+    {
+      "name": "Brass Knuckles",
+      "count": 1
+    },
+    {
+      "name": "Cabaretti Courtyard",
+      "count": 1
+    },
+    {
+      "name": "Cage of Hands",
+      "count": 1
+    },
+    {
+      "name": "Captured by Lagacs",
+      "count": 1
+    },
+    {
+      "name": "Chomping Kavu",
+      "count": 1
+    },
+    {
+      "name": "Citadel Gate",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Common Bond",
+      "count": 1
+    },
+    {
+      "name": "Corpse Cur",
+      "count": 1
+    },
+    {
+      "name": "Courage in Crisis",
+      "count": 1
+    },
+    {
+      "name": "Crowned Ceratok",
+      "count": 1
+    },
+    {
+      "name": "Cystbearer",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Axe",
+      "count": 1
+    },
+    {
+      "name": "Dread Linnorm",
+      "count": 1
+    },
+    {
+      "name": "Duskshell Crawler",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Fertilid",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 7
+    },
+    {
+      "name": "Forge of Heroes",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Gift",
+      "count": 1
+    },
+    {
+      "name": "Garenbrig Carver",
+      "count": 1
+    },
+    {
+      "name": "Generous Gift",
+      "count": 1
+    },
+    {
+      "name": "Glistener Elf",
+      "count": 1
+    },
+    {
+      "name": "Gnarlid Colony",
+      "count": 1
+    },
+    {
+      "name": "Greatsword of Tyr",
+      "count": 1
+    },
+    {
+      "name": "Hidden Courtyard",
+      "count": 1
+    },
+    {
+      "name": "Hidden Nursery",
+      "count": 1
+    },
+    {
+      "name": "Hunter's Blowgun",
+      "count": 1
+    },
+    {
+      "name": "Ichorclaw Myr",
+      "count": 1
+    },
+    {
+      "name": "Idyllic Grange",
+      "count": 1
+    },
+    {
+      "name": "Jukai Preserver",
+      "count": 1
+    },
+    {
+      "name": "Lost Leonin",
+      "count": 1
+    },
+    {
+      "name": "Malamet Scythe",
+      "count": 1
+    },
+    {
+      "name": "Malamet Veteran",
+      "count": 1
+    },
+    {
+      "name": "Manor Gate",
+      "count": 1
+    },
+    {
+      "name": "Master Chef",
+      "count": 1
+    },
+    {
+      "name": "Mutagenic Growth",
+      "count": 1
+    },
+    {
+      "name": "Now for Wrath, Now for Ruin!",
+      "count": 1
+    },
+    {
+      "name": "Outmuscle",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Digester",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 6
+    },
+    {
+      "name": "Pollenbright Druid",
+      "count": 1
+    },
+    {
+      "name": "Pridemalkin",
+      "count": 1
+    },
+    {
+      "name": "Priests of Norn",
+      "count": 1
+    },
+    {
+      "name": "Prowling Felidar",
+      "count": 1
+    },
+    {
+      "name": "Qasali Pridemage",
+      "count": 1
+    },
+    {
+      "name": "Radiant Grove",
+      "count": 1
+    },
+    {
+      "name": "Rancor",
+      "count": 1
+    },
+    {
+      "name": "Rot Wolf",
+      "count": 1
+    },
+    {
+      "name": "Scrounging Bandar",
+      "count": 1
+    },
+    {
+      "name": "Secluded Steppe",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Shield of the Oversoul",
+      "count": 1
+    },
+    {
+      "name": "Shriek Raptor",
+      "count": 1
+    },
+    {
+      "name": "Sigil Blessing",
+      "count": 1
+    },
+    {
+      "name": "Silverflame Squire",
+      "count": 1
+    },
+    {
+      "name": "Skyhunter Skirmisher",
+      "count": 1
+    },
+    {
+      "name": "Smell Fear",
+      "count": 1
+    },
+    {
+      "name": "Soltari Trooper",
+      "count": 1
+    },
+    {
+      "name": "Tel-Jilad Fallen",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Tethmos High Priest",
+      "count": 1
+    },
+    {
+      "name": "Thornglint Bridge",
+      "count": 1
+    },
+    {
+      "name": "Thriving Grove",
+      "count": 1
+    },
+    {
+      "name": "Thriving Heath",
+      "count": 1
+    },
+    {
+      "name": "Tine Shrike",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Expanse",
+      "count": 1
+    },
+    {
+      "name": "Travel Preparations",
+      "count": 1
+    },
+    {
+      "name": "Unbounded Potential",
+      "count": 1
+    },
+    {
+      "name": "Urban Daggertooth",
+      "count": 1
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 1
+    },
+    {
+      "name": "Viridian Betrayers",
+      "count": 1
+    },
+    {
+      "name": "Wanderer's Strike",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Kutzil, Malamet Exemplar",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "+1/+1 Counters",
+    "Budget",
+    "Casual",
+    "Fight",
+    "Infect",
+    "Proliferate",
+    "Unblockable",
+    "by YukikazeGaming"
+  ],
+  "hash": "a41b8f03f180e4c3",
+  "viewCount": 1462,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 42,
+      "W": 25
+    },
+    "sourceCounts": {
+      "G": 16,
+      "W": 17,
+      "C": 2
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 7
+      },
+      {
+        "name": "Plains",
+        "count": 6
+      },
+      {
+        "name": "Arctic Treeline",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 88,
+      "totalCardCount": 88,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Dread Linnorm"
+}

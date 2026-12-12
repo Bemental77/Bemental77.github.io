@@ -1,0 +1,232 @@
+{
+  "id": "mtgtop8-91085-891763",
+  "format": "legacy",
+  "name": "Boros Aggro",
+  "archetype": "Boros Aggro",
+  "colors": [
+    "C",
+    "G",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-major-events"
+  ],
+  "cardNames": [
+    "Abrade",
+    "Ajani, Nacatl Pariah",
+    "Amped Raptor",
+    "Arid Mesa",
+    "Containment Priest",
+    "Deafening Silence",
+    "Elegant Parlor",
+    "Faerie Macabre",
+    "Flooded Strand",
+    "Gaddock Teeg",
+    "Goblin Bombardment",
+    "Guide of Souls",
+    "Karakas",
+    "Lazotep Quarry",
+    "Marsh Flats",
+    "Mountain",
+    "Ocelot Pride",
+    "Once Upon a Time",
+    "Plains",
+    "Plateau",
+    "Price of Progress",
+    "Pyroblast",
+    "Red Elemental Blast",
+    "Sand Scout",
+    "Savannah",
+    "Static Prison",
+    "Swords to Plowshares",
+    "Thalia, Guardian of Thraben",
+    "Voice of Victory",
+    "Wasteland",
+    "Windswept Heath"
+  ],
+  "event": "Gones Fire 2026 @ Brindas (France)",
+  "date": "2026-09-19",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91085&d=891763&f=LE",
+  "mainboard": [
+    {
+      "name": "Ajani, Nacatl Pariah",
+      "count": 4
+    },
+    {
+      "name": "Amped Raptor",
+      "count": 4
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 4
+    },
+    {
+      "name": "Elegant Parlor",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 2
+    },
+    {
+      "name": "Goblin Bombardment",
+      "count": 3
+    },
+    {
+      "name": "Guide of Souls",
+      "count": 4
+    },
+    {
+      "name": "Karakas",
+      "count": 2
+    },
+    {
+      "name": "Lazotep Quarry",
+      "count": 2
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Ocelot Pride",
+      "count": 4
+    },
+    {
+      "name": "Once Upon a Time",
+      "count": 3
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Plateau",
+      "count": 3
+    },
+    {
+      "name": "Sand Scout",
+      "count": 3
+    },
+    {
+      "name": "Savannah",
+      "count": 1
+    },
+    {
+      "name": "Static Prison",
+      "count": 3
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 4
+    },
+    {
+      "name": "Thalia, Guardian of Thraben",
+      "count": 1
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 4
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 2
+    },
+    {
+      "name": "Containment Priest",
+      "count": 2
+    },
+    {
+      "name": "Deafening Silence",
+      "count": 2
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 3
+    },
+    {
+      "name": "Gaddock Teeg",
+      "count": 2
+    },
+    {
+      "name": "Price of Progress",
+      "count": 2
+    },
+    {
+      "name": "Pyroblast",
+      "count": 1
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "5ca61b9dcd4ff698",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 27,
+      "R": 7,
+      "G": 3
+    },
+    "sourceCounts": {
+      "R": 5,
+      "W": 8,
+      "G": 1,
+      "C": 4
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Arid Mesa",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      },
+      {
+        "name": "Plateau",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ajani, Nacatl Pariah"
+}

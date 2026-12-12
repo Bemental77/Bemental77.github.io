@@ -1,0 +1,182 @@
+{
+  "id": "mtgtop8-90427-886362",
+  "format": "pioneer",
+  "name": "Rdw",
+  "archetype": "Rdw",
+  "colors": [
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Bonecrusher Giant",
+    "Burst Lightning",
+    "Castle Embereth",
+    "Den of the Bugbear",
+    "Emberheart Challenger",
+    "Flowstone Infusion",
+    "Kumano Faces Kakkazan",
+    "Monastery Swiftspear",
+    "Monstrous Rage",
+    "Mountain",
+    "Mutavault",
+    "Pyroclasm",
+    "Ramunap Ruins",
+    "Reckless Rage",
+    "Rending Volley",
+    "Scorching Shot",
+    "Screaming Nemesis",
+    "Sokenzan, Crucible of Defiance",
+    "Soul-Guide Lantern",
+    "Soul-Scar Mage",
+    "Sunspine Lynx",
+    "Weathered Runestone"
+  ],
+  "event": "1º Etapa - Liga Praia 2026.2 @ Caverna Do Dragão (Recife, Brazil)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90427&d=886362&f=PI",
+  "mainboard": [
+    {
+      "name": "Bonecrusher Giant",
+      "count": 2
+    },
+    {
+      "name": "Burst Lightning",
+      "count": 4
+    },
+    {
+      "name": "Castle Embereth",
+      "count": 1
+    },
+    {
+      "name": "Den of the Bugbear",
+      "count": 2
+    },
+    {
+      "name": "Emberheart Challenger",
+      "count": 4
+    },
+    {
+      "name": "Kumano Faces Kakkazan",
+      "count": 4
+    },
+    {
+      "name": "Monastery Swiftspear",
+      "count": 4
+    },
+    {
+      "name": "Monstrous Rage",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 15
+    },
+    {
+      "name": "Mutavault",
+      "count": 2
+    },
+    {
+      "name": "Ramunap Ruins",
+      "count": 2
+    },
+    {
+      "name": "Reckless Rage",
+      "count": 4
+    },
+    {
+      "name": "Screaming Nemesis",
+      "count": 4
+    },
+    {
+      "name": "Sokenzan, Crucible of Defiance",
+      "count": 1
+    },
+    {
+      "name": "Soul-Scar Mage",
+      "count": 4
+    },
+    {
+      "name": "Sunspine Lynx",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Flowstone Infusion",
+      "count": 3
+    },
+    {
+      "name": "Pyroclasm",
+      "count": 2
+    },
+    {
+      "name": "Rending Volley",
+      "count": 2
+    },
+    {
+      "name": "Scorching Shot",
+      "count": 3
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    },
+    {
+      "name": "Weathered Runestone",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "f1a30647e3191604",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 42
+    },
+    "sourceCounts": {
+      "R": 21,
+      "C": 4
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 15
+      },
+      {
+        "name": "Den of the Bugbear",
+        "count": 2
+      },
+      {
+        "name": "Mutavault",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 16,
+      "totalCardCount": 16,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Sunspine Lynx"
+}

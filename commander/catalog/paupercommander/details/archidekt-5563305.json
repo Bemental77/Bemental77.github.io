@@ -1,0 +1,414 @@
+{
+  "id": "archidekt-5563305",
+  "format": "paupercommander",
+  "name": "Gruul Stompy",
+  "archetype": "Gruul Stompy",
+  "colors": [
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abundant Growth",
+    "Adaptive Snapjaw",
+    "Ancient Brontodon",
+    "Annoyed Altisaur",
+    "Arbor Elf",
+    "Arcane Signet",
+    "Atarka Beastbreaker",
+    "Barrage of Boulders",
+    "Beacon Behemoth",
+    "Beanstalk Wurm",
+    "Bellowing Bruiser",
+    "Boarding Party",
+    "Burning-Tree Emissary",
+    "Colossal Badger",
+    "Cultivate",
+    "Dawntreader Elk",
+    "Desert Cerodon",
+    "Devoted Druid",
+    "Dread Linnorm",
+    "Earth-Cult Elemental",
+    "Elvish Mystic",
+    "Evolving Wilds",
+    "Expedite",
+    "Fierce Empath",
+    "Fin-Clade Fugitives",
+    "Forest",
+    "Fyndhorn Elves",
+    "Go for Blood",
+    "Goblin Anarchomancer",
+    "Godtracker of Jund",
+    "Grabby Giant",
+    "Greater Sandwurm",
+    "Greater Tanuki",
+    "Highland Forest",
+    "Khenra Charioteer",
+    "Kodama's Reach",
+    "Krosan Tusker",
+    "Llanowar Elves",
+    "Maelstrom Colossus",
+    "Mosstodon",
+    "Mountain",
+    "Mugging",
+    "Mutiny",
+    "Nightshade Peddler",
+    "Poison the Blade",
+    "Prey Upon",
+    "Primordial Wurm",
+    "Prizefight",
+    "Rampant Growth",
+    "Renegade Tactics",
+    "Rile",
+    "Rubblebelt Maaka",
+    "Ruin Processor",
+    "Sakura-Tribe Elder",
+    "Savage Punch",
+    "Scorchwalker",
+    "Stampeding Elk Herd",
+    "Streetbreaker Wurm",
+    "Temur Battle Rage",
+    "Toxic Scorpion",
+    "Ulamog's Crusher",
+    "Vorstclaw",
+    "Warlord's Fury",
+    "Whisperer of the Wilds",
+    "Wildheart Invoker",
+    "Wooded Ridgeline",
+    "Yavimaya Elder",
+    "Zhur-Taa Druid",
+    "Zhur-Taa Swine"
+  ],
+  "event": "Archidekt",
+  "date": "2023-10-06",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5563305",
+  "mainboard": [
+    {
+      "name": "Abundant Growth",
+      "count": 1
+    },
+    {
+      "name": "Adaptive Snapjaw",
+      "count": 1
+    },
+    {
+      "name": "Ancient Brontodon",
+      "count": 1
+    },
+    {
+      "name": "Annoyed Altisaur",
+      "count": 1
+    },
+    {
+      "name": "Arbor Elf",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Atarka Beastbreaker",
+      "count": 1
+    },
+    {
+      "name": "Barrage of Boulders",
+      "count": 1
+    },
+    {
+      "name": "Beacon Behemoth",
+      "count": 1
+    },
+    {
+      "name": "Beanstalk Wurm",
+      "count": 1
+    },
+    {
+      "name": "Bellowing Bruiser",
+      "count": 1
+    },
+    {
+      "name": "Boarding Party",
+      "count": 1
+    },
+    {
+      "name": "Burning-Tree Emissary",
+      "count": 1
+    },
+    {
+      "name": "Colossal Badger",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Dawntreader Elk",
+      "count": 1
+    },
+    {
+      "name": "Desert Cerodon",
+      "count": 1
+    },
+    {
+      "name": "Devoted Druid",
+      "count": 1
+    },
+    {
+      "name": "Dread Linnorm",
+      "count": 1
+    },
+    {
+      "name": "Earth-Cult Elemental",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Expedite",
+      "count": 1
+    },
+    {
+      "name": "Fierce Empath",
+      "count": 1
+    },
+    {
+      "name": "Fin-Clade Fugitives",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 17
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 1
+    },
+    {
+      "name": "Go for Blood",
+      "count": 1
+    },
+    {
+      "name": "Goblin Anarchomancer",
+      "count": 1
+    },
+    {
+      "name": "Godtracker of Jund",
+      "count": 1
+    },
+    {
+      "name": "Grabby Giant",
+      "count": 1
+    },
+    {
+      "name": "Greater Sandwurm",
+      "count": 1
+    },
+    {
+      "name": "Greater Tanuki",
+      "count": 1
+    },
+    {
+      "name": "Highland Forest",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Krosan Tusker",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Maelstrom Colossus",
+      "count": 1
+    },
+    {
+      "name": "Mosstodon",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 16
+    },
+    {
+      "name": "Mugging",
+      "count": 1
+    },
+    {
+      "name": "Mutiny",
+      "count": 1
+    },
+    {
+      "name": "Nightshade Peddler",
+      "count": 1
+    },
+    {
+      "name": "Poison the Blade",
+      "count": 1
+    },
+    {
+      "name": "Prey Upon",
+      "count": 1
+    },
+    {
+      "name": "Primordial Wurm",
+      "count": 1
+    },
+    {
+      "name": "Prizefight",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Renegade Tactics",
+      "count": 1
+    },
+    {
+      "name": "Rile",
+      "count": 1
+    },
+    {
+      "name": "Rubblebelt Maaka",
+      "count": 1
+    },
+    {
+      "name": "Ruin Processor",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Savage Punch",
+      "count": 1
+    },
+    {
+      "name": "Scorchwalker",
+      "count": 1
+    },
+    {
+      "name": "Stampeding Elk Herd",
+      "count": 1
+    },
+    {
+      "name": "Streetbreaker Wurm",
+      "count": 1
+    },
+    {
+      "name": "Temur Battle Rage",
+      "count": 1
+    },
+    {
+      "name": "Toxic Scorpion",
+      "count": 1
+    },
+    {
+      "name": "Ulamog's Crusher",
+      "count": 1
+    },
+    {
+      "name": "Vorstclaw",
+      "count": 1
+    },
+    {
+      "name": "Warlord's Fury",
+      "count": 1
+    },
+    {
+      "name": "Whisperer of the Wilds",
+      "count": 1
+    },
+    {
+      "name": "Wildheart Invoker",
+      "count": 1
+    },
+    {
+      "name": "Wooded Ridgeline",
+      "count": 1
+    },
+    {
+      "name": "Yavimaya Elder",
+      "count": 1
+    },
+    {
+      "name": "Zhur-Taa Druid",
+      "count": 1
+    },
+    {
+      "name": "Zhur-Taa Swine",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Khenra Charioteer",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by BathroomBrewsMTG"
+  ],
+  "hash": "e27ee6def84bf21f",
+  "viewCount": 2156,
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "G": 58,
+      "R": 26
+    },
+    "sourceCounts": {
+      "G": 19,
+      "R": 18
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 17
+      },
+      {
+        "name": "Mountain",
+        "count": 16
+      },
+      {
+        "name": "Evolving Wilds",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 68,
+      "totalCardCount": 68,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ancient Brontodon"
+}

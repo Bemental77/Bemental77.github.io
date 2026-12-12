@@ -1,0 +1,453 @@
+{
+  "id": "archidekt-5390598",
+  "format": "paupercommander",
+  "name": "Twinblade Paladin Pauper EDH",
+  "archetype": "Twinblade Paladin Pauper EDH",
+  "colors": [
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Angelic Gift",
+    "Angelic Intervention",
+    "Answered Prayers",
+    "Arashin Cleric",
+    "Arrester's Zeal",
+    "Basilica Skullbomb",
+    "Battlefield Medic",
+    "Battlefield Promotion",
+    "Benediction of Moons",
+    "Blessed Defiance",
+    "Blessed Wine",
+    "Brokers Hideout",
+    "Cabaretti Courtyard",
+    "Call to Serve",
+    "Cathedral Sanctifier",
+    "Children of Korlis",
+    "Chromatic Sphere",
+    "Cleric of the Forward Order",
+    "Cursebreak",
+    "Dawnbringer Cleric",
+    "Dedicated Martyr",
+    "Desperate Lunge",
+    "Devout Monk",
+    "Divine Favor",
+    "Divine Offering",
+    "Drannith Healer",
+    "Drifting Meadow",
+    "Era of Enlightenment",
+    "Feat of Resistance",
+    "Festival of Trokin",
+    "Glimmerpost",
+    "Gods Willing",
+    "Golden Egg",
+    "Guiding Voice",
+    "Impassioned Orator",
+    "Implement of Improvement",
+    "Inspiring Overseer",
+    "Journey to Nowhere",
+    "Kabira Crossroads",
+    "Kor Celebrant",
+    "Lembas",
+    "Lifelink",
+    "Light of Hope",
+    "Lucky Offering",
+    "Lunarch Mantle",
+    "Lunarch Veteran",
+    "Mind Stone",
+    "Nimbus Wings",
+    "Noble Templar",
+    "Obscura Storefront",
+    "Pentarch Ward",
+    "Plains",
+    "Potion of Healing",
+    "Priest of Ancient Lore",
+    "Radiant Fountain",
+    "Reaping the Rewards",
+    "Renewed Faith",
+    "Revelation of Power",
+    "Revitalize",
+    "Reviving Dose",
+    "Ritual of Rejuvenation",
+    "Secluded Steppe",
+    "Shelter",
+    "Shoulder to Shoulder",
+    "Soul Shepherd",
+    "Soul Warden",
+    "Soul's Attendant",
+    "Soulmender",
+    "Spirit Link",
+    "Sunbeam Spellbomb",
+    "Survival Cache",
+    "Take Heart",
+    "Temple Acolyte",
+    "Twinblade Paladin",
+    "Venerable Monk",
+    "Wedding Invitation",
+    "Your Temple Is Under Attack"
+  ],
+  "event": "Archidekt",
+  "date": "2024-10-04",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5390598",
+  "mainboard": [
+    {
+      "name": "Angelic Gift",
+      "count": 1
+    },
+    {
+      "name": "Angelic Intervention",
+      "count": 1
+    },
+    {
+      "name": "Answered Prayers",
+      "count": 1
+    },
+    {
+      "name": "Arashin Cleric",
+      "count": 1
+    },
+    {
+      "name": "Arrester's Zeal",
+      "count": 1
+    },
+    {
+      "name": "Basilica Skullbomb",
+      "count": 1
+    },
+    {
+      "name": "Battlefield Medic",
+      "count": 1
+    },
+    {
+      "name": "Battlefield Promotion",
+      "count": 1
+    },
+    {
+      "name": "Benediction of Moons",
+      "count": 1
+    },
+    {
+      "name": "Blessed Defiance",
+      "count": 1
+    },
+    {
+      "name": "Blessed Wine",
+      "count": 1
+    },
+    {
+      "name": "Brokers Hideout",
+      "count": 1
+    },
+    {
+      "name": "Cabaretti Courtyard",
+      "count": 1
+    },
+    {
+      "name": "Call to Serve",
+      "count": 1
+    },
+    {
+      "name": "Cathedral Sanctifier",
+      "count": 1
+    },
+    {
+      "name": "Children of Korlis",
+      "count": 1
+    },
+    {
+      "name": "Chromatic Sphere",
+      "count": 1
+    },
+    {
+      "name": "Cleric of the Forward Order",
+      "count": 1
+    },
+    {
+      "name": "Cursebreak",
+      "count": 1
+    },
+    {
+      "name": "Dawnbringer Cleric",
+      "count": 1
+    },
+    {
+      "name": "Dedicated Martyr",
+      "count": 1
+    },
+    {
+      "name": "Desperate Lunge",
+      "count": 1
+    },
+    {
+      "name": "Devout Monk",
+      "count": 1
+    },
+    {
+      "name": "Divine Favor",
+      "count": 1
+    },
+    {
+      "name": "Divine Offering",
+      "count": 1
+    },
+    {
+      "name": "Drannith Healer",
+      "count": 1
+    },
+    {
+      "name": "Drifting Meadow",
+      "count": 1
+    },
+    {
+      "name": "Era of Enlightenment",
+      "count": 1
+    },
+    {
+      "name": "Feat of Resistance",
+      "count": 1
+    },
+    {
+      "name": "Festival of Trokin",
+      "count": 1
+    },
+    {
+      "name": "Glimmerpost",
+      "count": 1
+    },
+    {
+      "name": "Gods Willing",
+      "count": 1
+    },
+    {
+      "name": "Golden Egg",
+      "count": 1
+    },
+    {
+      "name": "Guiding Voice",
+      "count": 1
+    },
+    {
+      "name": "Impassioned Orator",
+      "count": 1
+    },
+    {
+      "name": "Implement of Improvement",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Overseer",
+      "count": 1
+    },
+    {
+      "name": "Journey to Nowhere",
+      "count": 1
+    },
+    {
+      "name": "Kabira Crossroads",
+      "count": 1
+    },
+    {
+      "name": "Kor Celebrant",
+      "count": 1
+    },
+    {
+      "name": "Lembas",
+      "count": 1
+    },
+    {
+      "name": "Lifelink",
+      "count": 1
+    },
+    {
+      "name": "Light of Hope",
+      "count": 1
+    },
+    {
+      "name": "Lucky Offering",
+      "count": 1
+    },
+    {
+      "name": "Lunarch Mantle",
+      "count": 1
+    },
+    {
+      "name": "Lunarch Veteran",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Nimbus Wings",
+      "count": 1
+    },
+    {
+      "name": "Noble Templar",
+      "count": 1
+    },
+    {
+      "name": "Obscura Storefront",
+      "count": 1
+    },
+    {
+      "name": "Pentarch Ward",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 24
+    },
+    {
+      "name": "Potion of Healing",
+      "count": 1
+    },
+    {
+      "name": "Priest of Ancient Lore",
+      "count": 1
+    },
+    {
+      "name": "Radiant Fountain",
+      "count": 1
+    },
+    {
+      "name": "Reaping the Rewards",
+      "count": 1
+    },
+    {
+      "name": "Renewed Faith",
+      "count": 1
+    },
+    {
+      "name": "Revelation of Power",
+      "count": 1
+    },
+    {
+      "name": "Revitalize",
+      "count": 1
+    },
+    {
+      "name": "Reviving Dose",
+      "count": 1
+    },
+    {
+      "name": "Ritual of Rejuvenation",
+      "count": 1
+    },
+    {
+      "name": "Secluded Steppe",
+      "count": 1
+    },
+    {
+      "name": "Shelter",
+      "count": 1
+    },
+    {
+      "name": "Shoulder to Shoulder",
+      "count": 1
+    },
+    {
+      "name": "Soul Shepherd",
+      "count": 1
+    },
+    {
+      "name": "Soul Warden",
+      "count": 1
+    },
+    {
+      "name": "Soul's Attendant",
+      "count": 1
+    },
+    {
+      "name": "Soulmender",
+      "count": 1
+    },
+    {
+      "name": "Spirit Link",
+      "count": 1
+    },
+    {
+      "name": "Sunbeam Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Survival Cache",
+      "count": 1
+    },
+    {
+      "name": "Take Heart",
+      "count": 1
+    },
+    {
+      "name": "Temple Acolyte",
+      "count": 1
+    },
+    {
+      "name": "Venerable Monk",
+      "count": 1
+    },
+    {
+      "name": "Wedding Invitation",
+      "count": 1
+    },
+    {
+      "name": "Your Temple Is Under Attack",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Twinblade Paladin",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by sparkyabel"
+  ],
+  "hash": "db2e238a6a34a249",
+  "viewCount": 1369,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 60
+    },
+    "sourceCounts": {
+      "W": 27,
+      "C": 2
+    },
+    "landCount": 32,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 24
+      },
+      {
+        "name": "Brokers Hideout",
+        "count": 1
+      },
+      {
+        "name": "Cabaretti Courtyard",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 76,
+      "totalCardCount": 76,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Noble Templar"
+}

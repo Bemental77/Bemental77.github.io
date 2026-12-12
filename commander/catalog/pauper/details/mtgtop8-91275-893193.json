@@ -1,0 +1,145 @@
+{
+  "id": "mtgtop8-91275-893193",
+  "format": "pauper",
+  "name": "Mono Green Aggro",
+  "archetype": "Mono Green Aggro",
+  "colors": [
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Arbor Elf",
+    "Avacyn's Pilgrim",
+    "Avenging Hunter",
+    "Elvish Mystic",
+    "Ephemerate",
+    "Forest",
+    "Generous Ent",
+    "Goliath Paladin",
+    "Jaspera Sentinel",
+    "Lead the Stampede",
+    "Pegasus Guardian",
+    "Priest of Titania",
+    "Quirion Ranger",
+    "Radiant Grove",
+    "Salt Road Packbeast",
+    "Winding Way"
+  ],
+  "event": "Friday League Week 1 @ Manaforge Games Limited (Derby, UK)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91275&d=893193&f=PAU",
+  "mainboard": [
+    {
+      "name": "Arbor Elf",
+      "count": 4
+    },
+    {
+      "name": "Avacyn's Pilgrim",
+      "count": 2
+    },
+    {
+      "name": "Avenging Hunter",
+      "count": 4
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 2
+    },
+    {
+      "name": "Ephemerate",
+      "count": 2
+    },
+    {
+      "name": "Forest",
+      "count": 12
+    },
+    {
+      "name": "Generous Ent",
+      "count": 4
+    },
+    {
+      "name": "Goliath Paladin",
+      "count": 4
+    },
+    {
+      "name": "Jaspera Sentinel",
+      "count": 4
+    },
+    {
+      "name": "Lead the Stampede",
+      "count": 2
+    },
+    {
+      "name": "Pegasus Guardian",
+      "count": 4
+    },
+    {
+      "name": "Priest of Titania",
+      "count": 4
+    },
+    {
+      "name": "Quirion Ranger",
+      "count": 4
+    },
+    {
+      "name": "Radiant Grove",
+      "count": 1
+    },
+    {
+      "name": "Salt Road Packbeast",
+      "count": 3
+    },
+    {
+      "name": "Winding Way",
+      "count": 4
+    }
+  ],
+  "sideboard": [],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "4043cfb129988521",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 34,
+      "W": 17
+    },
+    "sourceCounts": {
+      "G": 13,
+      "W": 1
+    },
+    "landCount": 13,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 12
+      },
+      {
+        "name": "Radiant Grove",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 16,
+      "totalCardCount": 16,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Generous Ent"
+}

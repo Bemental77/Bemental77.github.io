@@ -1,0 +1,193 @@
+{
+  "id": "mtgtop8-91382-894024",
+  "format": "modern",
+  "name": "Burn",
+  "archetype": "Burn",
+  "colors": [
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arena of Glory",
+    "Barbarian Ring",
+    "Bloodstained Mire",
+    "Boltwave",
+    "Boros Charm",
+    "Chandra's Incinerator",
+    "Containment Priest",
+    "Deflecting Palm",
+    "Elegant Parlor",
+    "Lava Spike",
+    "Lightning Bolt",
+    "Magebane Lizard",
+    "Mountain",
+    "Rift Bolt",
+    "Sacred Foundry",
+    "Scalding Tarn",
+    "Seal of Fire",
+    "Searing Blaze",
+    "Searing Blood",
+    "Skewer the Critics",
+    "Skullcrack",
+    "Smash to Smithereens",
+    "Sunbaked Canyon",
+    "Vexing Bauble",
+    "Wooded Foothills"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91382&d=894024&f=MO",
+  "mainboard": [
+    {
+      "name": "Arena of Glory",
+      "count": 4
+    },
+    {
+      "name": "Barbarian Ring",
+      "count": 3
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 2
+    },
+    {
+      "name": "Boltwave",
+      "count": 4
+    },
+    {
+      "name": "Boros Charm",
+      "count": 4
+    },
+    {
+      "name": "Chandra's Incinerator",
+      "count": 4
+    },
+    {
+      "name": "Elegant Parlor",
+      "count": 1
+    },
+    {
+      "name": "Lava Spike",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 2
+    },
+    {
+      "name": "Rift Bolt",
+      "count": 4
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 2
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 2
+    },
+    {
+      "name": "Seal of Fire",
+      "count": 4
+    },
+    {
+      "name": "Searing Blaze",
+      "count": 4
+    },
+    {
+      "name": "Skewer the Critics",
+      "count": 4
+    },
+    {
+      "name": "Skullcrack",
+      "count": 3
+    },
+    {
+      "name": "Sunbaked Canyon",
+      "count": 2
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Containment Priest",
+      "count": 3
+    },
+    {
+      "name": "Deflecting Palm",
+      "count": 2
+    },
+    {
+      "name": "Magebane Lizard",
+      "count": 3
+    },
+    {
+      "name": "Searing Blood",
+      "count": 2
+    },
+    {
+      "name": "Smash to Smithereens",
+      "count": 2
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "acbf609742385ce5",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 43,
+      "W": 4
+    },
+    "sourceCounts": {
+      "R": 14,
+      "W": 5
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Arena of Glory",
+        "count": 4
+      },
+      {
+        "name": "Barbarian Ring",
+        "count": 3
+      },
+      {
+        "name": "Wooded Foothills",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Chandra's Incinerator"
+}

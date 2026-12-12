@@ -1,0 +1,233 @@
+{
+  "id": "mtgtop8-91187-892601",
+  "format": "legacy",
+  "name": "Painter",
+  "archetype": "Painter",
+  "colors": [
+    "B",
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Agatha's Soul Cauldron",
+    "Ancient Tomb",
+    "Arena of Glory",
+    "Blood Moon",
+    "Chaos Defiler",
+    "Chromatic Star",
+    "City of Traitors",
+    "Damping Sphere",
+    "Disruptor Flute",
+    "Ensnaring Bridge",
+    "Fable of the Mirror-Breaker",
+    "Fury",
+    "Goblin Engineer",
+    "Goblin Welder",
+    "Great Furnace",
+    "Grindstone",
+    "Legion Extruder",
+    "Leyline of the Void",
+    "Lightning Bolt",
+    "Lotus Petal",
+    "Mountain",
+    "Mox Opal",
+    "Painter's Servant",
+    "Phyrexian Dragon Engine",
+    "Pithing Needle",
+    "Pyroblast",
+    "Red Elemental Blast",
+    "Sewer-veillance Cam",
+    "Simian Spirit Guide",
+    "Skateboard",
+    "Soul-Guide Lantern",
+    "Urza's Saga"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 7,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91187&d=892601&f=LE",
+  "mainboard": [
+    {
+      "name": "Agatha's Soul Cauldron",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Arena of Glory",
+      "count": 1
+    },
+    {
+      "name": "Chaos Defiler",
+      "count": 1
+    },
+    {
+      "name": "Chromatic Star",
+      "count": 1
+    },
+    {
+      "name": "City of Traitors",
+      "count": 2
+    },
+    {
+      "name": "Ensnaring Bridge",
+      "count": 1
+    },
+    {
+      "name": "Fable of the Mirror-Breaker",
+      "count": 4
+    },
+    {
+      "name": "Goblin Engineer",
+      "count": 4
+    },
+    {
+      "name": "Goblin Welder",
+      "count": 4
+    },
+    {
+      "name": "Great Furnace",
+      "count": 2
+    },
+    {
+      "name": "Grindstone",
+      "count": 2
+    },
+    {
+      "name": "Legion Extruder",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 2
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 8
+    },
+    {
+      "name": "Mox Opal",
+      "count": 1
+    },
+    {
+      "name": "Painter's Servant",
+      "count": 4
+    },
+    {
+      "name": "Phyrexian Dragon Engine",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 4
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 2
+    },
+    {
+      "name": "Sewer-veillance Cam",
+      "count": 1
+    },
+    {
+      "name": "Simian Spirit Guide",
+      "count": 2
+    },
+    {
+      "name": "Skateboard",
+      "count": 1
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Blood Moon",
+      "count": 3
+    },
+    {
+      "name": "Damping Sphere",
+      "count": 3
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 1
+    },
+    {
+      "name": "Fury",
+      "count": 3
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 4
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "caeecad35fc1be3b",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 1,
+      "R": 24,
+      "U": 1
+    },
+    "sourceCounts": {
+      "C": 10,
+      "R": 11
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 8
+      },
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "Urza's Saga",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 26,
+      "totalCardCount": 26,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Chaos Defiler"
+}

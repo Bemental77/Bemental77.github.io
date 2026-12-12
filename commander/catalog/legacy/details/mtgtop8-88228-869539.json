@@ -1,0 +1,216 @@
+{
+  "id": "mtgtop8-88228-869539",
+  "format": "legacy",
+  "name": "Reanimator",
+  "archetype": "Reanimator",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Tomb",
+    "Animate Dead",
+    "Archon of Cruelty",
+    "Atraxa, Grand Unifier",
+    "Badlands",
+    "Barrowgoyf",
+    "Bloodstained Mire",
+    "Cabal Therapy",
+    "Dark Ritual",
+    "Duress",
+    "Faithless Looting",
+    "Griselbrand",
+    "Koma, World-Eater",
+    "Lotus Petal",
+    "Marsh Flats",
+    "Polluted Delta",
+    "Raph & Mikey, Troublemakers",
+    "Raucous Theater",
+    "Reanimate",
+    "Shallow Grave",
+    "Show and Tell",
+    "Stronghold Gambit",
+    "Swamp",
+    "Thoughtseize",
+    "Undercity Sewers",
+    "Underground Sea",
+    "Unmask",
+    "Verdant Catacombs"
+  ],
+  "event": "Eternal Mania II - European Legacy Masters @ Hasselt (Belgium)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=88228&d=869539&f=LE",
+  "mainboard": [
+    {
+      "name": "Animate Dead",
+      "count": 4
+    },
+    {
+      "name": "Archon of Cruelty",
+      "count": 2
+    },
+    {
+      "name": "Atraxa, Grand Unifier",
+      "count": 3
+    },
+    {
+      "name": "Badlands",
+      "count": 2
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 2
+    },
+    {
+      "name": "Cabal Therapy",
+      "count": 2
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 4
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 4
+    },
+    {
+      "name": "Griselbrand",
+      "count": 4
+    },
+    {
+      "name": "Koma, World-Eater",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 2
+    },
+    {
+      "name": "Raph & Mikey, Troublemakers",
+      "count": 2
+    },
+    {
+      "name": "Raucous Theater",
+      "count": 1
+    },
+    {
+      "name": "Reanimate",
+      "count": 4
+    },
+    {
+      "name": "Shallow Grave",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 3
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Underground Sea",
+      "count": 1
+    },
+    {
+      "name": "Unmask",
+      "count": 4
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 3
+    },
+    {
+      "name": "Barrowgoyf",
+      "count": 3
+    },
+    {
+      "name": "Duress",
+      "count": 1
+    },
+    {
+      "name": "Show and Tell",
+      "count": 4
+    },
+    {
+      "name": "Stronghold Gambit",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "cf0bce0f36a9fa7f",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 49,
+      "G": 9,
+      "W": 3,
+      "U": 5,
+      "R": 8
+    },
+    "sourceCounts": {
+      "B": 8,
+      "R": 3,
+      "U": 2
+    },
+    "landCount": 14,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 3
+      },
+      {
+        "name": "Badlands",
+        "count": 2
+      },
+      {
+        "name": "Bloodstained Mire",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Griselbrand"
+}

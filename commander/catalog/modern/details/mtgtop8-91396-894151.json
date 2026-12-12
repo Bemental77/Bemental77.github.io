@@ -1,0 +1,250 @@
+{
+  "id": "mtgtop8-91396-894151",
+  "format": "modern",
+  "name": "4c Birthing Ritual Value",
+  "archetype": "4c Birthing Ritual Value",
+  "colors": [
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Birthing Ritual",
+    "Bloodbraid Elf",
+    "Breeding Pool",
+    "Commandeer",
+    "Elegant Parlor",
+    "Elesh Norn, Mother of Machines",
+    "Endurance",
+    "Flooded Strand",
+    "Force of Vigor",
+    "Forest",
+    "Gemstone Caverns",
+    "Hallowed Fountain",
+    "Hedge Maze",
+    "Island",
+    "Leyline Binding",
+    "Magmatic Hellkite",
+    "Meticulous Archive",
+    "Obsidian Charmaw",
+    "Omnath, Locus of Creation",
+    "Plains",
+    "Quantum Riddler",
+    "Rough / Tumble",
+    "Sacred Foundry",
+    "Shardless Agent",
+    "Solitude",
+    "Steam Vents",
+    "Stomping Ground",
+    "Subtlety",
+    "Teferi, Time Raveler",
+    "Temple Garden",
+    "Windswept Heath",
+    "Wooded Foothills",
+    "Zagoth Triome"
+  ],
+  "event": "Urza Series @ Mages d'Urza (Eysines, France)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91396&d=894151&f=MO",
+  "mainboard": [
+    {
+      "name": "Birthing Ritual",
+      "count": 4
+    },
+    {
+      "name": "Bloodbraid Elf",
+      "count": 4
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 1
+    },
+    {
+      "name": "Elegant Parlor",
+      "count": 1
+    },
+    {
+      "name": "Elesh Norn, Mother of Machines",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 3
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 1
+    },
+    {
+      "name": "Hedge Maze",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Leyline Binding",
+      "count": 4
+    },
+    {
+      "name": "Magmatic Hellkite",
+      "count": 2
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 1
+    },
+    {
+      "name": "Obsidian Charmaw",
+      "count": 2
+    },
+    {
+      "name": "Omnath, Locus of Creation",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 4
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 1
+    },
+    {
+      "name": "Shardless Agent",
+      "count": 4
+    },
+    {
+      "name": "Solitude",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 1
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 1
+    },
+    {
+      "name": "Subtlety",
+      "count": 4
+    },
+    {
+      "name": "Temple Garden",
+      "count": 1
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 4
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 3
+    },
+    {
+      "name": "Zagoth Triome",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Commandeer",
+      "count": 2
+    },
+    {
+      "name": "Endurance",
+      "count": 2
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 3
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Magmatic Hellkite",
+      "count": 1
+    },
+    {
+      "name": "Obsidian Charmaw",
+      "count": 2
+    },
+    {
+      "name": "Rough / Tumble",
+      "count": 2
+    },
+    {
+      "name": "Teferi, Time Raveler",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "f5d3b9862c5fe7f0",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 16,
+      "R": 16,
+      "W": 17,
+      "U": 24
+    },
+    "sourceCounts": {
+      "G": 5,
+      "U": 6,
+      "R": 4,
+      "W": 6
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "U",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Windswept Heath",
+        "count": 4
+      },
+      {
+        "name": "Flooded Strand",
+        "count": 3
+      },
+      {
+        "name": "Wooded Foothills",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 27,
+      "totalCardCount": 27,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Leyline Binding"
+}

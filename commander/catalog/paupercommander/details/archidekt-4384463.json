@@ -1,0 +1,412 @@
+{
+  "id": "archidekt-4384463",
+  "format": "paupercommander",
+  "name": "Risen Reef",
+  "archetype": "Risen Reef",
+  "colors": [
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aethersnipe",
+    "Applied Biomancy",
+    "Aqueous Form",
+    "Arcane Denial",
+    "Awesome Presence",
+    "Barkweave Crusher",
+    "Blur",
+    "Boreal Elemental",
+    "Brackwater Elemental",
+    "Brainstorm",
+    "Brambleweft Behemoth",
+    "Carnivorous Moss-Beast",
+    "Cloudkin Seer",
+    "Command Tower",
+    "Counterspell",
+    "Curfew",
+    "Cytospawn Shambler",
+    "Distant Melody",
+    "Embodiment of Spring",
+    "Essence Warden",
+    "Floodhound",
+    "Fog",
+    "Forest",
+    "Frost Lynx",
+    "Gaea's Protector",
+    "Game-Trail Changeling",
+    "Ghostly Flicker",
+    "Glade Watcher",
+    "Glimmerbell",
+    "Grapple with the Past",
+    "Halimar Depths",
+    "Haunted Fengraf",
+    "Healer of the Glade",
+    "Humbler of Mortals",
+    "Into the Roil",
+    "Ior Ruin Expedition",
+    "Island",
+    "Ivy Elemental",
+    "Jaddi Offshoot",
+    "Khalni Heart Expedition",
+    "Leafkin Druid",
+    "Masked Vandal",
+    "Meeting of Minds",
+    "Mulldrifter",
+    "Orchard Elemental",
+    "Path of Ancestry",
+    "Phase Dolphin",
+    "Planar Incision",
+    "Predatory Hunger",
+    "Primal Plasma",
+    "Rancor",
+    "Reclaim",
+    "Return to Nature",
+    "Risen Reef",
+    "Run Away Together",
+    "Silverglade Elemental",
+    "Snap",
+    "Terrain Elemental",
+    "Thicket Crasher",
+    "Thunder Drake",
+    "Unsummon",
+    "Vaporkin",
+    "Vines of Vastwood",
+    "Vorstclaw",
+    "Walker of the Grove",
+    "Wave-Wing Elemental",
+    "Wavesifter",
+    "Wrap in Vigor"
+  ],
+  "event": "Archidekt",
+  "date": "2023-05-03",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4384463",
+  "mainboard": [
+    {
+      "name": "Aethersnipe",
+      "count": 1
+    },
+    {
+      "name": "Applied Biomancy",
+      "count": 1
+    },
+    {
+      "name": "Aqueous Form",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Awesome Presence",
+      "count": 1
+    },
+    {
+      "name": "Barkweave Crusher",
+      "count": 1
+    },
+    {
+      "name": "Blur",
+      "count": 1
+    },
+    {
+      "name": "Boreal Elemental",
+      "count": 1
+    },
+    {
+      "name": "Brackwater Elemental",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Brambleweft Behemoth",
+      "count": 1
+    },
+    {
+      "name": "Carnivorous Moss-Beast",
+      "count": 1
+    },
+    {
+      "name": "Cloudkin Seer",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Curfew",
+      "count": 1
+    },
+    {
+      "name": "Cytospawn Shambler",
+      "count": 1
+    },
+    {
+      "name": "Distant Melody",
+      "count": 1
+    },
+    {
+      "name": "Embodiment of Spring",
+      "count": 1
+    },
+    {
+      "name": "Essence Warden",
+      "count": 1
+    },
+    {
+      "name": "Floodhound",
+      "count": 1
+    },
+    {
+      "name": "Fog",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 17
+    },
+    {
+      "name": "Frost Lynx",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Protector",
+      "count": 1
+    },
+    {
+      "name": "Game-Trail Changeling",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Glade Watcher",
+      "count": 1
+    },
+    {
+      "name": "Glimmerbell",
+      "count": 1
+    },
+    {
+      "name": "Grapple with the Past",
+      "count": 1
+    },
+    {
+      "name": "Halimar Depths",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Healer of the Glade",
+      "count": 1
+    },
+    {
+      "name": "Humbler of Mortals",
+      "count": 1
+    },
+    {
+      "name": "Into the Roil",
+      "count": 1
+    },
+    {
+      "name": "Ior Ruin Expedition",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 17
+    },
+    {
+      "name": "Ivy Elemental",
+      "count": 1
+    },
+    {
+      "name": "Jaddi Offshoot",
+      "count": 1
+    },
+    {
+      "name": "Khalni Heart Expedition",
+      "count": 1
+    },
+    {
+      "name": "Leafkin Druid",
+      "count": 1
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 1
+    },
+    {
+      "name": "Meeting of Minds",
+      "count": 1
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 1
+    },
+    {
+      "name": "Orchard Elemental",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Phase Dolphin",
+      "count": 1
+    },
+    {
+      "name": "Planar Incision",
+      "count": 1
+    },
+    {
+      "name": "Predatory Hunger",
+      "count": 1
+    },
+    {
+      "name": "Primal Plasma",
+      "count": 1
+    },
+    {
+      "name": "Rancor",
+      "count": 1
+    },
+    {
+      "name": "Reclaim",
+      "count": 1
+    },
+    {
+      "name": "Return to Nature",
+      "count": 1
+    },
+    {
+      "name": "Run Away Together",
+      "count": 1
+    },
+    {
+      "name": "Silverglade Elemental",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Terrain Elemental",
+      "count": 1
+    },
+    {
+      "name": "Thicket Crasher",
+      "count": 1
+    },
+    {
+      "name": "Thunder Drake",
+      "count": 1
+    },
+    {
+      "name": "Unsummon",
+      "count": 1
+    },
+    {
+      "name": "Vaporkin",
+      "count": 1
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 1
+    },
+    {
+      "name": "Vorstclaw",
+      "count": 1
+    },
+    {
+      "name": "Walker of the Grove",
+      "count": 1
+    },
+    {
+      "name": "Wave-Wing Elemental",
+      "count": 1
+    },
+    {
+      "name": "Wavesifter",
+      "count": 1
+    },
+    {
+      "name": "Wrap in Vigor",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Risen Reef",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by elijahrw01"
+  ],
+  "hash": "2470cfb7c0da53db",
+  "viewCount": 3189,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 33,
+      "G": 37
+    },
+    "sourceCounts": {
+      "G": 17,
+      "U": 18,
+      "C": 1
+    },
+    "landCount": 38,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 17
+      },
+      {
+        "name": "Island",
+        "count": 17
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 67,
+      "totalCardCount": 67,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Walker of the Grove"
+}

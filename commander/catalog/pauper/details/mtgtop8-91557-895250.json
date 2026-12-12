@@ -1,0 +1,211 @@
+{
+  "id": "mtgtop8-91557-895250",
+  "format": "pauper",
+  "name": "Affinity",
+  "archetype": "Affinity",
+  "colors": [
+    "B",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arms of Hadar",
+    "Baleful Strix",
+    "Banishing Knack",
+    "Black Mage's Rod",
+    "Blood Fountain",
+    "Blue Elemental Blast",
+    "Cast Down",
+    "Cryogen Relic",
+    "Duress",
+    "Giant's Boulder",
+    "Hydroblast",
+    "Island",
+    "Kenku Artificer",
+    "Metallic Rebuke",
+    "Mirran Spy",
+    "Mistvault Bridge",
+    "Nihil Spellbomb",
+    "Refurbished Familiar",
+    "Retraction Helix",
+    "Seat of the Synod",
+    "Sewer-veillance Cam",
+    "Silverbluff Bridge",
+    "Steel Sabotage",
+    "Steelfin Whale",
+    "Swamp",
+    "Thoughtcast",
+    "Tooth of Chiss-Goria",
+    "Vault of Whispers"
+  ],
+  "event": "Israel Nationals 2026 @ Freak (Tel Aviv, Israel)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91557&d=895250&f=PAU",
+  "mainboard": [
+    {
+      "name": "Baleful Strix",
+      "count": 4
+    },
+    {
+      "name": "Banishing Knack",
+      "count": 1
+    },
+    {
+      "name": "Black Mage's Rod",
+      "count": 2
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 3
+    },
+    {
+      "name": "Cryogen Relic",
+      "count": 4
+    },
+    {
+      "name": "Giant's Boulder",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Kenku Artificer",
+      "count": 2
+    },
+    {
+      "name": "Mirran Spy",
+      "count": 2
+    },
+    {
+      "name": "Mistvault Bridge",
+      "count": 4
+    },
+    {
+      "name": "Refurbished Familiar",
+      "count": 4
+    },
+    {
+      "name": "Retraction Helix",
+      "count": 4
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 4
+    },
+    {
+      "name": "Sewer-veillance Cam",
+      "count": 2
+    },
+    {
+      "name": "Silverbluff Bridge",
+      "count": 4
+    },
+    {
+      "name": "Steelfin Whale",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 4
+    },
+    {
+      "name": "Tooth of Chiss-Goria",
+      "count": 4
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Arms of Hadar",
+      "count": 2
+    },
+    {
+      "name": "Blue Elemental Blast",
+      "count": 3
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Hydroblast",
+      "count": 1
+    },
+    {
+      "name": "Metallic Rebuke",
+      "count": 2
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 2
+    },
+    {
+      "name": "Steel Sabotage",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "94769966ac3a9943",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 27,
+      "B": 13
+    },
+    "sourceCounts": {
+      "U": 13,
+      "B": 9,
+      "R": 4
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mistvault Bridge",
+        "count": 4
+      },
+      {
+        "name": "Seat of the Synod",
+        "count": 4
+      },
+      {
+        "name": "Silverbluff Bridge",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Steelfin Whale"
+}

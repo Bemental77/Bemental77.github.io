@@ -1,0 +1,540 @@
+{
+  "id": "mtgtop8-91524-894994",
+  "format": "commander",
+  "name": "Urza, Lord High Artificer",
+  "archetype": "Urza, Lord High Artificer",
+  "colors": [
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aether Spellbomb",
+    "Ancient Tomb",
+    "Arcane Signet",
+    "Arcum's Astrolabe",
+    "Basalt Monolith",
+    "Blast Zone",
+    "Borne Upon a Wind",
+    "Brainstorm",
+    "Chain of Vapor",
+    "Chrome Mox",
+    "Codex Shredder",
+    "Counterspell",
+    "Cyclonic Rift",
+    "Dispel",
+    "Doubling Cube",
+    "Dramatic Reversal",
+    "Emergence Zone",
+    "Everflowing Chalice",
+    "Fabricate",
+    "Fierce Guardianship",
+    "Flooded Strand",
+    "Flusterstorm",
+    "Fomori Vault",
+    "Force of Negation",
+    "Force of Will",
+    "Gemstone Caverns",
+    "Grim Monolith",
+    "Hullbreaker Horror",
+    "Imprisoned in the Moon",
+    "Into the Flood Maw",
+    "Inventors' Fair",
+    "Isochron Scepter",
+    "Jeweled Amulet",
+    "Mana Drain",
+    "Mana Vault",
+    "Manifold Key",
+    "March of Swirling Mist",
+    "Mental Misstep",
+    "Merchant Scroll",
+    "Minamo, School at Water's Edge",
+    "Mind Stone",
+    "Mirrormade",
+    "Miscast",
+    "Mishra's Bauble",
+    "Mishra's Factory",
+    "Misty Rainforest",
+    "Muddle the Mixture",
+    "Mystic Remora",
+    "Mystic Sanctuary",
+    "Mystical Tutor",
+    "Oboro, Palace in the Clouds",
+    "Otawara, Soaring City",
+    "Pact of Negation",
+    "Personal Tutor",
+    "Pithing Needle",
+    "Polluted Delta",
+    "Polymorph",
+    "Power Artifact",
+    "Proteus Staff",
+    "Relic of Progenitus",
+    "Resculpt",
+    "Reshape",
+    "Retrofitter Foundry",
+    "Rhystic Study",
+    "Rings of Brighthearth",
+    "Sapphire Medallion",
+    "Saprazzan Skerry",
+    "Scalding Tarn",
+    "Sea Gate Restoration",
+    "Seat of the Synod",
+    "Sensei's Divining Top",
+    "Snapback",
+    "Snow-Covered Island",
+    "Sol Ring",
+    "Solve the Equation",
+    "Spell Pierce",
+    "Spellbook",
+    "Spire of Industry",
+    "Submerge",
+    "Swan Song",
+    "Tezzeret the Seeker",
+    "The Tabernacle at Pendrell Vale",
+    "Thought Vessel",
+    "Tormod's Crypt",
+    "Trail of Evidence",
+    "Transmute Artifact",
+    "Trinisphere",
+    "Unwinding Clock",
+    "Urza's Saga",
+    "Urza, Lord High Artificer",
+    "War Room",
+    "Welding Jar",
+    "Whir of Invention",
+    "Winter Orb",
+    "Witching Well"
+  ],
+  "event": "The Family Jewelz: Cash on the Stack @ The Gathering Emporium (Brooklyn Park, MN)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91524&d=894994&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Aether Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Arcum's Astrolabe",
+      "count": 1
+    },
+    {
+      "name": "Basalt Monolith",
+      "count": 1
+    },
+    {
+      "name": "Blast Zone",
+      "count": 1
+    },
+    {
+      "name": "Borne Upon a Wind",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Chain of Vapor",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "Codex Shredder",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Cyclonic Rift",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Doubling Cube",
+      "count": 1
+    },
+    {
+      "name": "Dramatic Reversal",
+      "count": 1
+    },
+    {
+      "name": "Emergence Zone",
+      "count": 1
+    },
+    {
+      "name": "Everflowing Chalice",
+      "count": 1
+    },
+    {
+      "name": "Fabricate",
+      "count": 1
+    },
+    {
+      "name": "Fierce Guardianship",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 1
+    },
+    {
+      "name": "Fomori Vault",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Grim Monolith",
+      "count": 1
+    },
+    {
+      "name": "Hullbreaker Horror",
+      "count": 1
+    },
+    {
+      "name": "Imprisoned in the Moon",
+      "count": 1
+    },
+    {
+      "name": "Into the Flood Maw",
+      "count": 1
+    },
+    {
+      "name": "Inventors' Fair",
+      "count": 1
+    },
+    {
+      "name": "Isochron Scepter",
+      "count": 1
+    },
+    {
+      "name": "Jeweled Amulet",
+      "count": 1
+    },
+    {
+      "name": "Mana Drain",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Manifold Key",
+      "count": 1
+    },
+    {
+      "name": "March of Swirling Mist",
+      "count": 1
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Merchant Scroll",
+      "count": 1
+    },
+    {
+      "name": "Minamo, School at Water's Edge",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mirrormade",
+      "count": 1
+    },
+    {
+      "name": "Miscast",
+      "count": 1
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Mishra's Factory",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Muddle the Mixture",
+      "count": 1
+    },
+    {
+      "name": "Mystic Remora",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Mystical Tutor",
+      "count": 1
+    },
+    {
+      "name": "Oboro, Palace in the Clouds",
+      "count": 1
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Pact of Negation",
+      "count": 1
+    },
+    {
+      "name": "Personal Tutor",
+      "count": 1
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Polymorph",
+      "count": 1
+    },
+    {
+      "name": "Power Artifact",
+      "count": 1
+    },
+    {
+      "name": "Proteus Staff",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 1
+    },
+    {
+      "name": "Resculpt",
+      "count": 1
+    },
+    {
+      "name": "Reshape",
+      "count": 1
+    },
+    {
+      "name": "Retrofitter Foundry",
+      "count": 1
+    },
+    {
+      "name": "Rhystic Study",
+      "count": 1
+    },
+    {
+      "name": "Rings of Brighthearth",
+      "count": 1
+    },
+    {
+      "name": "Sapphire Medallion",
+      "count": 1
+    },
+    {
+      "name": "Saprazzan Skerry",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Sea Gate Restoration",
+      "count": 1
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 1
+    },
+    {
+      "name": "Sensei's Divining Top",
+      "count": 1
+    },
+    {
+      "name": "Snapback",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 6
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Solve the Equation",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Spellbook",
+      "count": 1
+    },
+    {
+      "name": "Spire of Industry",
+      "count": 1
+    },
+    {
+      "name": "Submerge",
+      "count": 1
+    },
+    {
+      "name": "Swan Song",
+      "count": 1
+    },
+    {
+      "name": "Tezzeret the Seeker",
+      "count": 1
+    },
+    {
+      "name": "The Tabernacle at Pendrell Vale",
+      "count": 1
+    },
+    {
+      "name": "Thought Vessel",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    },
+    {
+      "name": "Trail of Evidence",
+      "count": 1
+    },
+    {
+      "name": "Transmute Artifact",
+      "count": 1
+    },
+    {
+      "name": "Trinisphere",
+      "count": 1
+    },
+    {
+      "name": "Unwinding Clock",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "War Room",
+      "count": 1
+    },
+    {
+      "name": "Welding Jar",
+      "count": 1
+    },
+    {
+      "name": "Whir of Invention",
+      "count": 1
+    },
+    {
+      "name": "Winter Orb",
+      "count": 1
+    },
+    {
+      "name": "Witching Well",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Urza, Lord High Artificer",
+      "count": 1
+    }
+  ],
+  "tags": [],
+  "hash": "c2fd38e33ddade8a",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 56
+    },
+    "sourceCounts": {
+      "C": 8,
+      "U": 12
+    },
+    "landCount": 27,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Island",
+        "count": 6
+      },
+      {
+        "name": "Ancient Tomb",
+        "count": 1
+      },
+      {
+        "name": "Blast Zone",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 94,
+      "totalCardCount": 94,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Hullbreaker Horror"
+}

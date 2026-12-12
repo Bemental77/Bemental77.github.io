@@ -1,0 +1,413 @@
+{
+  "id": "archidekt-2875627",
+  "format": "paupercommander",
+  "name": "Abdel, Feywild Pauper",
+  "archetype": "Abdel, Feywild Pauper",
+  "colors": [
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aarakocra Sneak",
+    "Abdel Adrian, Gorion's Ward",
+    "Ampryn Tactician",
+    "Angel of the Dawn",
+    "Arcane Signet",
+    "Archaeomancer",
+    "Augury Owl",
+    "Azure Fleet Admiral",
+    "Borrowed Grace",
+    "Burdened Aerialist",
+    "Candlekeep Sage",
+    "Cloud of Faeries",
+    "Cloudkin Seer",
+    "Cloudshift",
+    "Command Tower",
+    "Counterspell",
+    "Court Street Denizen",
+    "Dawnbringer Cleric",
+    "Dawnfeather Eagle",
+    "Deputy of Acquittals",
+    "Displace",
+    "Eagles of the North",
+    "Enlightened Maniac",
+    "Ephemerate",
+    "Faerie Seer",
+    "Faith's Fetters",
+    "Feywild Visitor",
+    "Flicker of Fate",
+    "Fortify",
+    "Ghostly Flicker",
+    "Inspired Charge",
+    "Inspiring Captain",
+    "Inspiring Overseer",
+    "Island",
+    "Journey to Nowhere",
+    "Kor Cartographer",
+    "Man-o'-War",
+    "Mana Geode",
+    "Mnemonic Wall",
+    "Momentary Blink",
+    "Mulldrifter",
+    "Omen of the Sea",
+    "Omen of the Sun",
+    "Otherworldly Journey",
+    "Pegasus Guardian",
+    "Peregrine Drake",
+    "Pilgrim's Eye",
+    "Plains",
+    "Planar Incision",
+    "Priest of Ancient Lore",
+    "Righteous Charge",
+    "Rootborn Defenses",
+    "Roving Harper",
+    "Scouting Hawk",
+    "Sea Gate Oracle",
+    "Searchlight Companion",
+    "Sensor Splicer",
+    "Siren's Ruse",
+    "Skyscanner",
+    "Snap",
+    "Soul Warden",
+    "Spirited Companion",
+    "Steadfast Unicorn",
+    "Stonehorn Dignitary",
+    "Teferi's Time Twist",
+    "Thalakos Seer",
+    "Tranquil Cove",
+    "Turn to Mist"
+  ],
+  "event": "Archidekt",
+  "date": "2023-07-10",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/2875627",
+  "mainboard": [
+    {
+      "name": "Aarakocra Sneak",
+      "count": 1
+    },
+    {
+      "name": "Ampryn Tactician",
+      "count": 1
+    },
+    {
+      "name": "Angel of the Dawn",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Augury Owl",
+      "count": 1
+    },
+    {
+      "name": "Azure Fleet Admiral",
+      "count": 1
+    },
+    {
+      "name": "Borrowed Grace",
+      "count": 1
+    },
+    {
+      "name": "Burdened Aerialist",
+      "count": 1
+    },
+    {
+      "name": "Candlekeep Sage",
+      "count": 1
+    },
+    {
+      "name": "Cloud of Faeries",
+      "count": 1
+    },
+    {
+      "name": "Cloudkin Seer",
+      "count": 1
+    },
+    {
+      "name": "Cloudshift",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Court Street Denizen",
+      "count": 1
+    },
+    {
+      "name": "Dawnbringer Cleric",
+      "count": 1
+    },
+    {
+      "name": "Dawnfeather Eagle",
+      "count": 1
+    },
+    {
+      "name": "Deputy of Acquittals",
+      "count": 1
+    },
+    {
+      "name": "Displace",
+      "count": 1
+    },
+    {
+      "name": "Eagles of the North",
+      "count": 1
+    },
+    {
+      "name": "Enlightened Maniac",
+      "count": 1
+    },
+    {
+      "name": "Ephemerate",
+      "count": 1
+    },
+    {
+      "name": "Faerie Seer",
+      "count": 1
+    },
+    {
+      "name": "Faith's Fetters",
+      "count": 1
+    },
+    {
+      "name": "Flicker of Fate",
+      "count": 1
+    },
+    {
+      "name": "Fortify",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Inspired Charge",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Captain",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Overseer",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 17
+    },
+    {
+      "name": "Journey to Nowhere",
+      "count": 1
+    },
+    {
+      "name": "Kor Cartographer",
+      "count": 1
+    },
+    {
+      "name": "Man-o'-War",
+      "count": 1
+    },
+    {
+      "name": "Mana Geode",
+      "count": 1
+    },
+    {
+      "name": "Mnemonic Wall",
+      "count": 1
+    },
+    {
+      "name": "Momentary Blink",
+      "count": 1
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 1
+    },
+    {
+      "name": "Omen of the Sea",
+      "count": 1
+    },
+    {
+      "name": "Omen of the Sun",
+      "count": 1
+    },
+    {
+      "name": "Otherworldly Journey",
+      "count": 1
+    },
+    {
+      "name": "Pegasus Guardian",
+      "count": 1
+    },
+    {
+      "name": "Peregrine Drake",
+      "count": 1
+    },
+    {
+      "name": "Pilgrim's Eye",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 17
+    },
+    {
+      "name": "Planar Incision",
+      "count": 1
+    },
+    {
+      "name": "Priest of Ancient Lore",
+      "count": 1
+    },
+    {
+      "name": "Righteous Charge",
+      "count": 1
+    },
+    {
+      "name": "Rootborn Defenses",
+      "count": 1
+    },
+    {
+      "name": "Roving Harper",
+      "count": 1
+    },
+    {
+      "name": "Scouting Hawk",
+      "count": 1
+    },
+    {
+      "name": "Sea Gate Oracle",
+      "count": 1
+    },
+    {
+      "name": "Searchlight Companion",
+      "count": 1
+    },
+    {
+      "name": "Sensor Splicer",
+      "count": 1
+    },
+    {
+      "name": "Siren's Ruse",
+      "count": 1
+    },
+    {
+      "name": "Skyscanner",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Soul Warden",
+      "count": 1
+    },
+    {
+      "name": "Spirited Companion",
+      "count": 1
+    },
+    {
+      "name": "Steadfast Unicorn",
+      "count": 1
+    },
+    {
+      "name": "Stonehorn Dignitary",
+      "count": 1
+    },
+    {
+      "name": "Teferi's Time Twist",
+      "count": 1
+    },
+    {
+      "name": "Thalakos Seer",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Cove",
+      "count": 1
+    },
+    {
+      "name": "Turn to Mist",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Abdel Adrian, Gorion's Ward",
+      "count": 1
+    },
+    {
+      "name": "Feywild Visitor",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Blink",
+    "Competitive PDH",
+    "Tokens",
+    "by VigilantSera"
+  ],
+  "hash": "9c27f48c8e9d43f0",
+  "viewCount": 1099,
+  "manaProfile": {
+    "colors": [
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 29,
+      "W": 37
+    },
+    "sourceCounts": {
+      "U": 18,
+      "W": 18
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "U",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 17
+      },
+      {
+        "name": "Plains",
+        "count": 17
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 66,
+      "totalCardCount": 66,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Eagles of the North"
+}

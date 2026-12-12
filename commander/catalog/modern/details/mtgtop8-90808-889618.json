@@ -1,0 +1,253 @@
+{
+  "id": "mtgtop8-90808-889618",
+  "format": "modern",
+  "name": "Eldrazi Ramp",
+  "archetype": "Eldrazi Ramp",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Blood Moon",
+    "Bojuka Bog",
+    "Cavern of Souls",
+    "Commercial District",
+    "Devourer of Destiny",
+    "Eldrazi Temple",
+    "Emrakul, the Promised End",
+    "Fade from History",
+    "Forest",
+    "Formidable Speaker",
+    "Ghost Quarter",
+    "Grafdigger's Cage",
+    "Icetill Explorer",
+    "Kozilek's Command",
+    "Kozilek's Return",
+    "Malevolent Rumble",
+    "Misty Rainforest",
+    "Nature's Claim",
+    "Shifting Woodland",
+    "Sire of Seven Deaths",
+    "Sowing Mycospawn",
+    "Stomping Ground",
+    "Surgical Extraction",
+    "Talisman of Impulse",
+    "Thought-Knot Seer",
+    "Torpor Orb",
+    "Ugin's Labyrinth",
+    "Ugin, Eye of the Storms",
+    "Unholy Heat",
+    "Utopia Sprawl",
+    "Vexing Bauble",
+    "Warping Wail",
+    "Windswept Heath",
+    "Wooded Foothills",
+    "World Breaker",
+    "Writhing Chrysalis"
+  ],
+  "event": "$uper $unday ReCQ 10:00am @ SCG CON Baltimore",
+  "date": "",
+  "placement": 17,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90808&d=889618&f=MO",
+  "mainboard": [
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Commercial District",
+      "count": 1
+    },
+    {
+      "name": "Devourer of Destiny",
+      "count": 3
+    },
+    {
+      "name": "Eldrazi Temple",
+      "count": 4
+    },
+    {
+      "name": "Emrakul, the Promised End",
+      "count": 3
+    },
+    {
+      "name": "Forest",
+      "count": 3
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 2
+    },
+    {
+      "name": "Ghost Quarter",
+      "count": 1
+    },
+    {
+      "name": "Icetill Explorer",
+      "count": 2
+    },
+    {
+      "name": "Kozilek's Command",
+      "count": 4
+    },
+    {
+      "name": "Kozilek's Return",
+      "count": 2
+    },
+    {
+      "name": "Malevolent Rumble",
+      "count": 4
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Shifting Woodland",
+      "count": 1
+    },
+    {
+      "name": "Sire of Seven Deaths",
+      "count": 2
+    },
+    {
+      "name": "Sowing Mycospawn",
+      "count": 4
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 2
+    },
+    {
+      "name": "Talisman of Impulse",
+      "count": 3
+    },
+    {
+      "name": "Ugin, Eye of the Storms",
+      "count": 1
+    },
+    {
+      "name": "Ugin's Labyrinth",
+      "count": 4
+    },
+    {
+      "name": "Unholy Heat",
+      "count": 2
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 4
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 1
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 1
+    },
+    {
+      "name": "World Breaker",
+      "count": 1
+    },
+    {
+      "name": "Writhing Chrysalis",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Blood Moon",
+      "count": 2
+    },
+    {
+      "name": "Fade from History",
+      "count": 2
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 1
+    },
+    {
+      "name": "Nature's Claim",
+      "count": 2
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 2
+    },
+    {
+      "name": "Thought-Knot Seer",
+      "count": 2
+    },
+    {
+      "name": "Torpor Orb",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 2
+    },
+    {
+      "name": "Warping Wail",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "b7d99ff2b65bae8e",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "C": 14,
+      "G": 21,
+      "R": 6
+    },
+    "sourceCounts": {
+      "B": 1,
+      "G": 7,
+      "R": 3,
+      "C": 9
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Eldrazi Temple",
+        "count": 4
+      },
+      {
+        "name": "Ugin's Labyrinth",
+        "count": 4
+      },
+      {
+        "name": "Forest",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 27,
+      "totalCardCount": 27,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Emrakul, the Promised End"
+}

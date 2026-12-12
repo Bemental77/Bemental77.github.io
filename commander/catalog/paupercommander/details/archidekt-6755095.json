@@ -1,0 +1,423 @@
+{
+  "id": "archidekt-6755095",
+  "format": "paupercommander",
+  "name": "Gollum, Patient Plotter: What’s Aggro, Precious?",
+  "archetype": "Gollum, Patient Plotter: What’s Aggro, Precious?",
+  "colors": [
+    "B",
+    "C"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Accursed Marauder",
+    "Arcane Signet",
+    "Arrogant Outlaw",
+    "Azra Smokeshaper",
+    "Barren Moor",
+    "Blood Pact",
+    "Bojuka Bog",
+    "Cadaver Imp",
+    "Carrion Feeder",
+    "Charcoal Diamond",
+    "Chitin Gravestalker",
+    "Claim the Precious",
+    "Cloak of the Bat",
+    "Corrupted Conviction",
+    "Dark Ritual",
+    "Dauthi Slayer",
+    "Deadly Dispute",
+    "Deathgreeter",
+    "Defile",
+    "Diregraf Horde",
+    "Dunland Crebain",
+    "Dusk Legion Zealot",
+    "Easterling Vanguard",
+    "Feed the Swarm",
+    "Fungal Fortitude",
+    "Gollum, Patient Plotter",
+    "Gray Merchant of Asphodel",
+    "Greedy Freebooter",
+    "Haunt of the Dead Marshes",
+    "Haunted Fengraf",
+    "Hidden Necropolis",
+    "Kami of Jealous Thirst",
+    "Lazotep Reaver",
+    "Loathsome Curator",
+    "Mortuary Mire",
+    "Nasty End",
+    "Night's Whisper",
+    "Not Dead After All",
+    "Orcish Medicine",
+    "Phyrexian Rager",
+    "Pilgrim's Eye",
+    "Pit Keeper",
+    "Ravine Raider",
+    "Read the Bones",
+    "Rot-Tide Gargantua",
+    "Sam's Desperate Rescue",
+    "Serrated Scorpion",
+    "Shadow Alley Denizen",
+    "Sign in Blood",
+    "Snarling Gorehound",
+    "Soulcage Fiend",
+    "Stirge",
+    "Stronghold Confessor",
+    "Swamp",
+    "Syphon Mind",
+    "The Black Breath",
+    "Thorn of the Black Rose",
+    "Tragic Slip",
+    "Troll of Khazad-dûm",
+    "Unearth",
+    "Unwilling Ingredient",
+    "Uruk-hai Berserker",
+    "Vampire Spawn",
+    "Vermin Gorger",
+    "Vicious Battlerager",
+    "Village Rites",
+    "Viscera Seer",
+    "Vulturous Aven",
+    "Whispersilk Cloak",
+    "Witch's Cottage"
+  ],
+  "event": "Archidekt",
+  "date": "2025-02-09",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/6755095",
+  "mainboard": [
+    {
+      "name": "Accursed Marauder",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Arrogant Outlaw",
+      "count": 1
+    },
+    {
+      "name": "Azra Smokeshaper",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Blood Pact",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Cadaver Imp",
+      "count": 1
+    },
+    {
+      "name": "Carrion Feeder",
+      "count": 1
+    },
+    {
+      "name": "Charcoal Diamond",
+      "count": 1
+    },
+    {
+      "name": "Chitin Gravestalker",
+      "count": 1
+    },
+    {
+      "name": "Claim the Precious",
+      "count": 1
+    },
+    {
+      "name": "Cloak of the Bat",
+      "count": 1
+    },
+    {
+      "name": "Corrupted Conviction",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Dauthi Slayer",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Deathgreeter",
+      "count": 1
+    },
+    {
+      "name": "Defile",
+      "count": 1
+    },
+    {
+      "name": "Diregraf Horde",
+      "count": 1
+    },
+    {
+      "name": "Dunland Crebain",
+      "count": 1
+    },
+    {
+      "name": "Dusk Legion Zealot",
+      "count": 1
+    },
+    {
+      "name": "Easterling Vanguard",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Fungal Fortitude",
+      "count": 1
+    },
+    {
+      "name": "Gray Merchant of Asphodel",
+      "count": 1
+    },
+    {
+      "name": "Greedy Freebooter",
+      "count": 1
+    },
+    {
+      "name": "Haunt of the Dead Marshes",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Hidden Necropolis",
+      "count": 1
+    },
+    {
+      "name": "Kami of Jealous Thirst",
+      "count": 1
+    },
+    {
+      "name": "Lazotep Reaver",
+      "count": 1
+    },
+    {
+      "name": "Loathsome Curator",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Nasty End",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Not Dead After All",
+      "count": 1
+    },
+    {
+      "name": "Orcish Medicine",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Rager",
+      "count": 1
+    },
+    {
+      "name": "Pilgrim's Eye",
+      "count": 1
+    },
+    {
+      "name": "Pit Keeper",
+      "count": 1
+    },
+    {
+      "name": "Ravine Raider",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Rot-Tide Gargantua",
+      "count": 1
+    },
+    {
+      "name": "Sam's Desperate Rescue",
+      "count": 1
+    },
+    {
+      "name": "Serrated Scorpion",
+      "count": 1
+    },
+    {
+      "name": "Shadow Alley Denizen",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Snarling Gorehound",
+      "count": 1
+    },
+    {
+      "name": "Soulcage Fiend",
+      "count": 1
+    },
+    {
+      "name": "Stirge",
+      "count": 1
+    },
+    {
+      "name": "Stronghold Confessor",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 31
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "The Black Breath",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    },
+    {
+      "name": "Tragic Slip",
+      "count": 1
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Unwilling Ingredient",
+      "count": 1
+    },
+    {
+      "name": "Uruk-hai Berserker",
+      "count": 1
+    },
+    {
+      "name": "Vampire Spawn",
+      "count": 1
+    },
+    {
+      "name": "Vermin Gorger",
+      "count": 1
+    },
+    {
+      "name": "Vicious Battlerager",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Viscera Seer",
+      "count": 1
+    },
+    {
+      "name": "Vulturous Aven",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Gollum, Patient Plotter",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Aggro",
+    "Competitive PDH",
+    "Graveyard",
+    "Sacrifice",
+    "The Ring",
+    "by iamkinoeye"
+  ],
+  "hash": "089e0b0b52ee731f",
+  "viewCount": 1641,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C"
+    ],
+    "pipCounts": {
+      "B": 64
+    },
+    "sourceCounts": {
+      "B": 36,
+      "C": 1
+    },
+    "landCount": 37,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 31
+      },
+      {
+        "name": "Barren Moor",
+        "count": 1
+      },
+      {
+        "name": "Bojuka Bog",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 69,
+      "totalCardCount": 69,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Chitin Gravestalker"
+}

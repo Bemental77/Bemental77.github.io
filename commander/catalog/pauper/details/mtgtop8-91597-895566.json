@@ -1,0 +1,157 @@
+{
+  "id": "mtgtop8-91597-895566",
+  "format": "pauper",
+  "name": "Infect",
+  "archetype": "Infect",
+  "colors": [
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Apostle's Blessing",
+    "Blight Mamba",
+    "Embiggen",
+    "Escape Tunnel",
+    "Forest",
+    "Glistener Elf",
+    "Gut Shot",
+    "Ichorclaw Myr",
+    "Might of Old Krosa",
+    "Mutagenic Growth",
+    "Nature's Claim",
+    "Rancor",
+    "Ranger's Guile",
+    "Seal of Strength",
+    "Snakeskin Veil",
+    "Tamiyo's Safekeeping",
+    "Vines of Vastwood",
+    "Weather the Storm"
+  ],
+  "event": "Common Play Legnica #4 @ Legnica (Poland)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91597&d=895566&f=PAU",
+  "mainboard": [
+    {
+      "name": "Apostle's Blessing",
+      "count": 3
+    },
+    {
+      "name": "Blight Mamba",
+      "count": 4
+    },
+    {
+      "name": "Embiggen",
+      "count": 4
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 13
+    },
+    {
+      "name": "Glistener Elf",
+      "count": 4
+    },
+    {
+      "name": "Ichorclaw Myr",
+      "count": 4
+    },
+    {
+      "name": "Might of Old Krosa",
+      "count": 4
+    },
+    {
+      "name": "Mutagenic Growth",
+      "count": 4
+    },
+    {
+      "name": "Rancor",
+      "count": 4
+    },
+    {
+      "name": "Seal of Strength",
+      "count": 4
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 4
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Apostle's Blessing",
+      "count": 1
+    },
+    {
+      "name": "Gut Shot",
+      "count": 3
+    },
+    {
+      "name": "Nature's Claim",
+      "count": 4
+    },
+    {
+      "name": "Ranger's Guile",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 4
+    },
+    {
+      "name": "Weather the Storm",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "638ea0219f58421c",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 3,
+      "G": 36
+    },
+    "sourceCounts": {
+      "G": 13
+    },
+    "landCount": 17,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 13
+      },
+      {
+        "name": "Escape Tunnel",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 13,
+      "totalCardCount": 13,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Blight Mamba"
+}

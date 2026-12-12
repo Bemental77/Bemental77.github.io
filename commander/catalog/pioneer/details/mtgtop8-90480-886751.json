@@ -1,0 +1,213 @@
+{
+  "id": "mtgtop8-90480-886751",
+  "format": "pioneer",
+  "name": "Golgari Aggro",
+  "archetype": "Golgari Aggro",
+  "colors": [
+    "B",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abigale, Eloquent First-Year",
+    "Badgermole Cub",
+    "Blooming Marsh",
+    "Boseiju, Who Endures",
+    "Darkbore Pathway",
+    "Deep-Cavern Bat",
+    "Dundoolin Weaver",
+    "Elvish Mystic",
+    "Enduring Vitality",
+    "Fiend Artisan",
+    "Forest",
+    "Formidable Speaker",
+    "Gather Courage",
+    "Haywire Mite",
+    "Keen-Eyed Curator",
+    "Kraul Harpooner",
+    "Lair of the Hydra",
+    "Llanowar Elves",
+    "Nature's Rhythm",
+    "Nykthos, Shrine to Nyx",
+    "Ouroboroid",
+    "Overgrown Tomb",
+    "Ray of Enfeeblement",
+    "Shang-Chi, Master of Kung Fu",
+    "The Unbeatable Squirrel Girl",
+    "Tyvar, Jubilant Brawler",
+    "Ulvenwald Oddity"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 10,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90480&d=886751&f=PI",
+  "mainboard": [
+    {
+      "name": "Badgermole Cub",
+      "count": 4
+    },
+    {
+      "name": "Blooming Marsh",
+      "count": 4
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 2
+    },
+    {
+      "name": "Darkbore Pathway",
+      "count": 4
+    },
+    {
+      "name": "Deep-Cavern Bat",
+      "count": 1
+    },
+    {
+      "name": "Dundoolin Weaver",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 4
+    },
+    {
+      "name": "Enduring Vitality",
+      "count": 3
+    },
+    {
+      "name": "Fiend Artisan",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 2
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 3
+    },
+    {
+      "name": "Keen-Eyed Curator",
+      "count": 1
+    },
+    {
+      "name": "Lair of the Hydra",
+      "count": 2
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 4
+    },
+    {
+      "name": "Nature's Rhythm",
+      "count": 4
+    },
+    {
+      "name": "Nykthos, Shrine to Nyx",
+      "count": 4
+    },
+    {
+      "name": "Ouroboroid",
+      "count": 1
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 4
+    },
+    {
+      "name": "Shang-Chi, Master of Kung Fu",
+      "count": 2
+    },
+    {
+      "name": "The Unbeatable Squirrel Girl",
+      "count": 1
+    },
+    {
+      "name": "Tyvar, Jubilant Brawler",
+      "count": 4
+    },
+    {
+      "name": "Ulvenwald Oddity",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abigale, Eloquent First-Year",
+      "count": 1
+    },
+    {
+      "name": "Deep-Cavern Bat",
+      "count": 3
+    },
+    {
+      "name": "Gather Courage",
+      "count": 3
+    },
+    {
+      "name": "Haywire Mite",
+      "count": 1
+    },
+    {
+      "name": "Keen-Eyed Curator",
+      "count": 2
+    },
+    {
+      "name": "Kraul Harpooner",
+      "count": 1
+    },
+    {
+      "name": "Ouroboroid",
+      "count": 2
+    },
+    {
+      "name": "Ray of Enfeeblement",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "e44a6906824fe69c",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 53,
+      "B": 13
+    },
+    "sourceCounts": {
+      "B": 12,
+      "G": 18
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Blooming Marsh",
+        "count": 4
+      },
+      {
+        "name": "Darkbore Pathway",
+        "count": 4
+      },
+      {
+        "name": "Nykthos, Shrine to Nyx",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ouroboroid"
+}

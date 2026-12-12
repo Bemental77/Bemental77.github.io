@@ -1,0 +1,458 @@
+{
+  "id": "archidekt-4763876",
+  "format": "paupercommander",
+  "name": "Satyr Enchanter | Abundance of Enchants",
+  "archetype": "Satyr Enchanter | Abundance of Enchants",
+  "colors": [
+    "C",
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abundant Growth",
+    "Ancestral Mask",
+    "Angelic Gift",
+    "Angelic Renewal",
+    "Armadillo Cloak",
+    "Arrest",
+    "Ash Barrens",
+    "Asha's Favor",
+    "Aura Gnarlid",
+    "Auramancer",
+    "Avacyn's Pilgrim",
+    "Bequeathal",
+    "Break Ties",
+    "Broken Fall",
+    "Candletrap",
+    "Chains of Custody",
+    "Citizen's Arrest",
+    "Command Tower",
+    "Crib Swap",
+    "Detainment Spell",
+    "Dryad's Favor",
+    "Elvish Mystic",
+    "Ethereal Armor",
+    "Evolving Wilds",
+    "Fang of Shigeki",
+    "Fertile Ground",
+    "Fists of Ironwood",
+    "Flaming Fist",
+    "Forest",
+    "Forsake the Worldly",
+    "Frog Tongue",
+    "Gelid Shackles",
+    "Gift of Paradise",
+    "Golden-Tail Disciple",
+    "Hyena Umbra",
+    "Isolation Zone",
+    "Journey to Nowhere",
+    "Lifelink",
+    "Lignify",
+    "Llanowar Elves",
+    "Mammoth Umbra",
+    "Minimus Containment",
+    "Monk Idealist",
+    "Nexus Wardens",
+    "Night Soil",
+    "Oblivion Ring",
+    "Observant Alseid",
+    "Overgrowth",
+    "Pentarch Ward",
+    "Plains",
+    "Predatory Hunger",
+    "Rampant Growth",
+    "Rancor",
+    "Realmbreaker's Grasp",
+    "Regeneration",
+    "Repopulate",
+    "Return to Nature",
+    "Sakura-Tribe Elder",
+    "Satyr Enchanter",
+    "Secluded Steppe",
+    "Selesnya Guildgate",
+    "Selesnya Sanctuary",
+    "Setessan Training",
+    "Shield of the Oversoul",
+    "Snake Umbra",
+    "Spirit Link",
+    "Spirited Companion",
+    "Talons of Wildwood",
+    "Terramorphic Expanse",
+    "The Fair Basilica",
+    "The Hunter Maze",
+    "Tranquil Thicket",
+    "Utopia Sprawl",
+    "Vanish into Eternity",
+    "Verdant Haven",
+    "Wild Growth",
+    "Yavimaya Enchantress"
+  ],
+  "event": "Archidekt",
+  "date": "2023-07-06",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4763876",
+  "mainboard": [
+    {
+      "name": "Abundant Growth",
+      "count": 1
+    },
+    {
+      "name": "Ancestral Mask",
+      "count": 1
+    },
+    {
+      "name": "Angelic Gift",
+      "count": 1
+    },
+    {
+      "name": "Angelic Renewal",
+      "count": 1
+    },
+    {
+      "name": "Armadillo Cloak",
+      "count": 1
+    },
+    {
+      "name": "Arrest",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Asha's Favor",
+      "count": 1
+    },
+    {
+      "name": "Aura Gnarlid",
+      "count": 1
+    },
+    {
+      "name": "Auramancer",
+      "count": 1
+    },
+    {
+      "name": "Avacyn's Pilgrim",
+      "count": 1
+    },
+    {
+      "name": "Bequeathal",
+      "count": 1
+    },
+    {
+      "name": "Break Ties",
+      "count": 1
+    },
+    {
+      "name": "Broken Fall",
+      "count": 1
+    },
+    {
+      "name": "Candletrap",
+      "count": 1
+    },
+    {
+      "name": "Chains of Custody",
+      "count": 1
+    },
+    {
+      "name": "Citizen's Arrest",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Crib Swap",
+      "count": 1
+    },
+    {
+      "name": "Detainment Spell",
+      "count": 1
+    },
+    {
+      "name": "Dryad's Favor",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Ethereal Armor",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Fang of Shigeki",
+      "count": 1
+    },
+    {
+      "name": "Fertile Ground",
+      "count": 1
+    },
+    {
+      "name": "Fists of Ironwood",
+      "count": 1
+    },
+    {
+      "name": "Flaming Fist",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 13
+    },
+    {
+      "name": "Forsake the Worldly",
+      "count": 1
+    },
+    {
+      "name": "Frog Tongue",
+      "count": 1
+    },
+    {
+      "name": "Gelid Shackles",
+      "count": 1
+    },
+    {
+      "name": "Gift of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Golden-Tail Disciple",
+      "count": 1
+    },
+    {
+      "name": "Hyena Umbra",
+      "count": 1
+    },
+    {
+      "name": "Isolation Zone",
+      "count": 1
+    },
+    {
+      "name": "Journey to Nowhere",
+      "count": 1
+    },
+    {
+      "name": "Lifelink",
+      "count": 1
+    },
+    {
+      "name": "Lignify",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Mammoth Umbra",
+      "count": 1
+    },
+    {
+      "name": "Minimus Containment",
+      "count": 1
+    },
+    {
+      "name": "Monk Idealist",
+      "count": 1
+    },
+    {
+      "name": "Nexus Wardens",
+      "count": 1
+    },
+    {
+      "name": "Night Soil",
+      "count": 1
+    },
+    {
+      "name": "Oblivion Ring",
+      "count": 1
+    },
+    {
+      "name": "Observant Alseid",
+      "count": 1
+    },
+    {
+      "name": "Overgrowth",
+      "count": 1
+    },
+    {
+      "name": "Pentarch Ward",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 12
+    },
+    {
+      "name": "Predatory Hunger",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Rancor",
+      "count": 1
+    },
+    {
+      "name": "Realmbreaker's Grasp",
+      "count": 1
+    },
+    {
+      "name": "Regeneration",
+      "count": 1
+    },
+    {
+      "name": "Repopulate",
+      "count": 1
+    },
+    {
+      "name": "Return to Nature",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Secluded Steppe",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Setessan Training",
+      "count": 1
+    },
+    {
+      "name": "Shield of the Oversoul",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Spirit Link",
+      "count": 1
+    },
+    {
+      "name": "Spirited Companion",
+      "count": 1
+    },
+    {
+      "name": "Talons of Wildwood",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "The Fair Basilica",
+      "count": 1
+    },
+    {
+      "name": "The Hunter Maze",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 1
+    },
+    {
+      "name": "Vanish into Eternity",
+      "count": 1
+    },
+    {
+      "name": "Verdant Haven",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    },
+    {
+      "name": "Yavimaya Enchantress",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Satyr Enchanter",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Enchantress",
+    "by LegendaryCreature-Kyle"
+  ],
+  "hash": "c8a69e6254d18769",
+  "viewCount": 950,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 35,
+      "W": 34
+    },
+    "sourceCounts": {
+      "C": 1,
+      "G": 17,
+      "W": 16
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 13
+      },
+      {
+        "name": "Plains",
+        "count": 12
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 76,
+      "totalCardCount": 76,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Mammoth Umbra"
+}

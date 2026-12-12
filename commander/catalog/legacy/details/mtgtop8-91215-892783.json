@@ -1,0 +1,265 @@
+{
+  "id": "mtgtop8-91215-892783",
+  "format": "legacy",
+  "name": "Doomsday",
+  "archetype": "Doomsday",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Barrowgoyf",
+    "Blue Elemental Blast",
+    "Brainstorm",
+    "Brazen Borrower",
+    "Cavern of Souls",
+    "Consider",
+    "Consign to Memory",
+    "Dark Ritual",
+    "Dauthi Voidwalker",
+    "Daze",
+    "Doomsday",
+    "Edge of Autumn",
+    "Engineered Explosives",
+    "Fatal Push",
+    "Flooded Strand",
+    "Flow State",
+    "Force of Negation",
+    "Force of Will",
+    "Island",
+    "Jace, Wielder of Mysteries",
+    "Lion's Eye Diamond",
+    "Lotus Petal",
+    "Marsh Flats",
+    "Misty Rainforest",
+    "Murktide Regent",
+    "Nihil Spellbomb",
+    "Orcish Bowmasters",
+    "Polluted Delta",
+    "Scalding Tarn",
+    "Sheoldred's Edict",
+    "Street Wraith",
+    "Swamp",
+    "Tamiyo, Inquisitive Student",
+    "Thassa's Oracle",
+    "Thoughtseize",
+    "Undercity Sewers",
+    "Underground Sea",
+    "Wasteland"
+  ],
+  "event": "5th Anniversary Event @ Osu (Japan)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91215&d=892783&f=LE",
+  "mainboard": [
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Consider",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 4
+    },
+    {
+      "name": "Daze",
+      "count": 3
+    },
+    {
+      "name": "Doomsday",
+      "count": 4
+    },
+    {
+      "name": "Edge of Autumn",
+      "count": 1
+    },
+    {
+      "name": "Fatal Push",
+      "count": 2
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Flow State",
+      "count": 4
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Lion's Eye Diamond",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 2
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Murktide Regent",
+      "count": 2
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 4
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Sheoldred's Edict",
+      "count": 1
+    },
+    {
+      "name": "Street Wraith",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo, Inquisitive Student",
+      "count": 3
+    },
+    {
+      "name": "Thassa's Oracle",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 3
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Underground Sea",
+      "count": 4
+    },
+    {
+      "name": "Wasteland",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Barrowgoyf",
+      "count": 3
+    },
+    {
+      "name": "Blue Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Brazen Borrower",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 1
+    },
+    {
+      "name": "Dauthi Voidwalker",
+      "count": 2
+    },
+    {
+      "name": "Engineered Explosives",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Jace, Wielder of Mysteries",
+      "count": 1
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "870f9f864780f32f",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 29,
+      "B": 24,
+      "G": 1
+    },
+    "sourceCounts": {
+      "U": 6,
+      "B": 6,
+      "C": 3
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "U",
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Polluted Delta",
+        "count": 4
+      },
+      {
+        "name": "Underground Sea",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 28,
+      "totalCardCount": 28,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Murktide Regent"
+}

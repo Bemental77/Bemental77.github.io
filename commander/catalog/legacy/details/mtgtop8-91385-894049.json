@@ -1,0 +1,223 @@
+{
+  "id": "mtgtop8-91385-894049",
+  "format": "legacy",
+  "name": "Bant Control",
+  "archetype": "Bant Control",
+  "colors": [
+    "C",
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Blue Elemental Blast",
+    "Brainstorm",
+    "Carpet of Flowers",
+    "Celestial Purge",
+    "Consign to Memory",
+    "Containment Priest",
+    "Erode",
+    "Flooded Strand",
+    "Force of Negation",
+    "Force of Will",
+    "Hedge Maze",
+    "Lavinia, Azorius Renegade",
+    "Murktide Regent",
+    "Phelia, Exuberant Shepherd",
+    "Polluted Delta",
+    "Ponder",
+    "Prismatic Ending",
+    "Quantum Riddler",
+    "Snow-Covered Island",
+    "Snow-Covered Plains",
+    "Stifle",
+    "Surgical Extraction",
+    "Swords to Plowshares",
+    "Terminus",
+    "Triumph of Saint Katherine",
+    "Tropical Island",
+    "Tundra",
+    "Up the Beanstalk",
+    "Wasteland",
+    "Wrath of the Skies"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 11,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91385&d=894049&f=LE",
+  "mainboard": [
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Hedge Maze",
+      "count": 1
+    },
+    {
+      "name": "Murktide Regent",
+      "count": 3
+    },
+    {
+      "name": "Phelia, Exuberant Shepherd",
+      "count": 4
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 4
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Prismatic Ending",
+      "count": 1
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 4
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Plains",
+      "count": 1
+    },
+    {
+      "name": "Stifle",
+      "count": 4
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 4
+    },
+    {
+      "name": "Terminus",
+      "count": 2
+    },
+    {
+      "name": "Tropical Island",
+      "count": 2
+    },
+    {
+      "name": "Tundra",
+      "count": 3
+    },
+    {
+      "name": "Up the Beanstalk",
+      "count": 4
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Blue Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Carpet of Flowers",
+      "count": 2
+    },
+    {
+      "name": "Celestial Purge",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Containment Priest",
+      "count": 2
+    },
+    {
+      "name": "Erode",
+      "count": 1
+    },
+    {
+      "name": "Lavinia, Azorius Renegade",
+      "count": 2
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 1
+    },
+    {
+      "name": "Triumph of Saint Katherine",
+      "count": 1
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "a155ce01346caee6",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 38,
+      "W": 13,
+      "G": 4
+    },
+    "sourceCounts": {
+      "G": 3,
+      "U": 7,
+      "W": 4,
+      "C": 4
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Polluted Delta",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Murktide Regent"
+}

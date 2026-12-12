@@ -1,0 +1,244 @@
+{
+  "id": "mtgtop8-89921-882397",
+  "format": "legacy",
+  "name": "Doomsday",
+  "archetype": "Doomsday",
+  "colors": [
+    "B",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-major-events"
+  ],
+  "cardNames": [
+    "Barrowgoyf",
+    "Brainstorm",
+    "Brazen Borrower",
+    "Cavern of Souls",
+    "Consider",
+    "Consign to Memory",
+    "Dark Ritual",
+    "Dauthi Voidwalker",
+    "Daze",
+    "Doomsday",
+    "Edge of Autumn",
+    "Fatal Push",
+    "Flow State",
+    "Force of Negation",
+    "Force of Will",
+    "Island",
+    "Jace, Wielder of Mysteries",
+    "Lion's Eye Diamond",
+    "Long Goodbye",
+    "Lotus Petal",
+    "Marsh Flats",
+    "Massacre",
+    "Misty Rainforest",
+    "Murktide Regent",
+    "Polluted Delta",
+    "Ponder",
+    "Snuff Out",
+    "Street Wraith",
+    "Swamp",
+    "Tamiyo, Inquisitive Student",
+    "Thassa's Oracle",
+    "Thoughtseize",
+    "Undercity Sewers",
+    "Underground Sea"
+  ],
+  "event": "Buffalo Chicken Dip Open 5 Main Event @ The Warp Gate (Columbus, OH)",
+  "date": "2026-08-22",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89921&d=882397&f=LE",
+  "mainboard": [
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Consider",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 4
+    },
+    {
+      "name": "Daze",
+      "count": 2
+    },
+    {
+      "name": "Doomsday",
+      "count": 4
+    },
+    {
+      "name": "Edge of Autumn",
+      "count": 1
+    },
+    {
+      "name": "Flow State",
+      "count": 4
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Lion's Eye Diamond",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 2
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 3
+    },
+    {
+      "name": "Murktide Regent",
+      "count": 2
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 4
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Street Wraith",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo, Inquisitive Student",
+      "count": 4
+    },
+    {
+      "name": "Thassa's Oracle",
+      "count": 2
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 3
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Underground Sea",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Barrowgoyf",
+      "count": 3
+    },
+    {
+      "name": "Brazen Borrower",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 1
+    },
+    {
+      "name": "Dauthi Voidwalker",
+      "count": 2
+    },
+    {
+      "name": "Fatal Push",
+      "count": 2
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Jace, Wielder of Mysteries",
+      "count": 1
+    },
+    {
+      "name": "Long Goodbye",
+      "count": 1
+    },
+    {
+      "name": "Massacre",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "bb8663c0444798ad",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 35,
+      "B": 23,
+      "G": 1
+    },
+    "sourceCounts": {
+      "U": 6,
+      "B": 6
+    },
+    "landCount": 16,
+    "predominantColors": [
+      "U",
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Polluted Delta",
+        "count": 4
+      },
+      {
+        "name": "Underground Sea",
+        "count": 4
+      },
+      {
+        "name": "Misty Rainforest",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Murktide Regent"
+}

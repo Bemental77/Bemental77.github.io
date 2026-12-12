@@ -1,0 +1,492 @@
+{
+  "id": "archidekt-4154993",
+  "format": "paupercommander",
+  "name": "Vizkopa Combo",
+  "archetype": "Vizkopa Combo",
+  "colors": [
+    "B",
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Alabaster Host Intercessor",
+    "Amrou Scout",
+    "Ancient Den",
+    "Arcane Signet",
+    "Basilica Guards",
+    "Basilica Screecher",
+    "Benevolent Blessing",
+    "Benevolent Bodyguard",
+    "Blacksmith's Skill",
+    "Blightspeaker",
+    "Blood Celebrant",
+    "Blood Pact",
+    "Blood Seeker",
+    "Bojuka Bog",
+    "Bound in Silence",
+    "Campfire",
+    "Candy Trail",
+    "Charcoal Diamond",
+    "Children of Korlis",
+    "Coalition Honor Guard",
+    "Command Tower",
+    "Deepwood Ghoul",
+    "Defiant Falcon",
+    "Eagles of the North",
+    "Ephemeral Shields",
+    "Everflowing Chalice",
+    "Executioner's Capsule",
+    "Fellwar Stone",
+    "Go for the Throat",
+    "Golden Egg",
+    "Haunted Fengraf",
+    "Heliod's Pilgrim",
+    "Hidden Courtyard",
+    "Hidden Necropolis",
+    "Kabira Crossroads",
+    "Kingpin's Pet",
+    "Late to Dinner",
+    "Lembas",
+    "Loran's Escape",
+    "Lunarch Veteran",
+    "Marauding Blight-Priest",
+    "Martial Impetus",
+    "Mortuary Mire",
+    "Orzhov Basilica",
+    "Orzhov Signet",
+    "Oubliette",
+    "Parasitic Impetus",
+    "Path of Ancestry",
+    "Plains",
+    "Potion of Healing",
+    "Prismatic Strands",
+    "Radiant Fountain",
+    "Ramosian Lieutenant",
+    "Ramosian Sergeant",
+    "Read the Bones",
+    "Reaping the Graves",
+    "Recommission",
+    "Return Triumphant",
+    "Righteous Aura",
+    "Rowan's Grim Search",
+    "Seal of Doom",
+    "Shred Memory",
+    "Sign in Blood",
+    "Snuff Out",
+    "Soul Channeling",
+    "Soul Warden",
+    "Soul's Attendant",
+    "Springleaf Drum",
+    "Standard Bearer",
+    "Star Compass",
+    "Study Hall",
+    "Sunbeam Spellbomb",
+    "Sunlit Marsh",
+    "Sunspring Expedition",
+    "Suture Priest",
+    "Swamp",
+    "Syndic of Tithes",
+    "Syndicate Enforcer",
+    "Tithe Drinker",
+    "Troll of Khazad-dûm",
+    "Unearth",
+    "Vault of Whispers",
+    "Vizkopa Guildmage",
+    "Wander in Death"
+  ],
+  "event": "Archidekt",
+  "date": "2023-11-11",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4154993",
+  "mainboard": [
+    {
+      "name": "Alabaster Host Intercessor",
+      "count": 1
+    },
+    {
+      "name": "Amrou Scout",
+      "count": 1
+    },
+    {
+      "name": "Ancient Den",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Basilica Guards",
+      "count": 1
+    },
+    {
+      "name": "Basilica Screecher",
+      "count": 1
+    },
+    {
+      "name": "Benevolent Blessing",
+      "count": 1
+    },
+    {
+      "name": "Benevolent Bodyguard",
+      "count": 1
+    },
+    {
+      "name": "Blacksmith's Skill",
+      "count": 1
+    },
+    {
+      "name": "Blightspeaker",
+      "count": 1
+    },
+    {
+      "name": "Blood Celebrant",
+      "count": 1
+    },
+    {
+      "name": "Blood Pact",
+      "count": 1
+    },
+    {
+      "name": "Blood Seeker",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bound in Silence",
+      "count": 1
+    },
+    {
+      "name": "Campfire",
+      "count": 1
+    },
+    {
+      "name": "Candy Trail",
+      "count": 1
+    },
+    {
+      "name": "Charcoal Diamond",
+      "count": 1
+    },
+    {
+      "name": "Children of Korlis",
+      "count": 1
+    },
+    {
+      "name": "Coalition Honor Guard",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Deepwood Ghoul",
+      "count": 1
+    },
+    {
+      "name": "Defiant Falcon",
+      "count": 1
+    },
+    {
+      "name": "Eagles of the North",
+      "count": 1
+    },
+    {
+      "name": "Ephemeral Shields",
+      "count": 1
+    },
+    {
+      "name": "Everflowing Chalice",
+      "count": 1
+    },
+    {
+      "name": "Executioner's Capsule",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Golden Egg",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Heliod's Pilgrim",
+      "count": 1
+    },
+    {
+      "name": "Hidden Courtyard",
+      "count": 1
+    },
+    {
+      "name": "Hidden Necropolis",
+      "count": 1
+    },
+    {
+      "name": "Kabira Crossroads",
+      "count": 1
+    },
+    {
+      "name": "Kingpin's Pet",
+      "count": 1
+    },
+    {
+      "name": "Late to Dinner",
+      "count": 1
+    },
+    {
+      "name": "Lembas",
+      "count": 1
+    },
+    {
+      "name": "Loran's Escape",
+      "count": 1
+    },
+    {
+      "name": "Lunarch Veteran",
+      "count": 1
+    },
+    {
+      "name": "Marauding Blight-Priest",
+      "count": 1
+    },
+    {
+      "name": "Martial Impetus",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Basilica",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Signet",
+      "count": 1
+    },
+    {
+      "name": "Oubliette",
+      "count": 1
+    },
+    {
+      "name": "Parasitic Impetus",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 9
+    },
+    {
+      "name": "Potion of Healing",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Strands",
+      "count": 1
+    },
+    {
+      "name": "Radiant Fountain",
+      "count": 1
+    },
+    {
+      "name": "Ramosian Lieutenant",
+      "count": 1
+    },
+    {
+      "name": "Ramosian Sergeant",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Reaping the Graves",
+      "count": 1
+    },
+    {
+      "name": "Recommission",
+      "count": 1
+    },
+    {
+      "name": "Return Triumphant",
+      "count": 1
+    },
+    {
+      "name": "Righteous Aura",
+      "count": 1
+    },
+    {
+      "name": "Rowan's Grim Search",
+      "count": 1
+    },
+    {
+      "name": "Seal of Doom",
+      "count": 1
+    },
+    {
+      "name": "Shred Memory",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Soul Channeling",
+      "count": 1
+    },
+    {
+      "name": "Soul Warden",
+      "count": 1
+    },
+    {
+      "name": "Soul's Attendant",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Standard Bearer",
+      "count": 1
+    },
+    {
+      "name": "Star Compass",
+      "count": 1
+    },
+    {
+      "name": "Study Hall",
+      "count": 1
+    },
+    {
+      "name": "Sunbeam Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Sunlit Marsh",
+      "count": 1
+    },
+    {
+      "name": "Sunspring Expedition",
+      "count": 1
+    },
+    {
+      "name": "Suture Priest",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 9
+    },
+    {
+      "name": "Syndic of Tithes",
+      "count": 1
+    },
+    {
+      "name": "Syndicate Enforcer",
+      "count": 1
+    },
+    {
+      "name": "Tithe Drinker",
+      "count": 1
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 1
+    },
+    {
+      "name": "Wander in Death",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Vizkopa Guildmage",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by baconmaster95"
+  ],
+  "hash": "08f83114b9dca48e",
+  "viewCount": 1070,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 32,
+      "B": 27
+    },
+    "sourceCounts": {
+      "W": 14,
+      "B": 15,
+      "C": 2
+    },
+    "landCount": 32,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 9
+      },
+      {
+        "name": "Swamp",
+        "count": 9
+      },
+      {
+        "name": "Ancient Den",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 83,
+      "totalCardCount": 83,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Alabaster Host Intercessor"
+}

@@ -1,0 +1,191 @@
+{
+  "id": "mtgtop8-91140-892194",
+  "format": "pioneer",
+  "name": "Boros Control",
+  "archetype": "Boros Control",
+  "colors": [
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Avengers Disassembled",
+    "Beza, the Bounding Spring",
+    "Chandra, Awakened Inferno",
+    "Cleansing Wildfire",
+    "Cori Mountain Monastery",
+    "Demolition Field",
+    "Elspeth, Storm Slayer",
+    "Emergency Eject",
+    "Erode",
+    "Farewell",
+    "Field of Ruin",
+    "Get Lost",
+    "Hexing Squelcher",
+    "High Noon",
+    "Mountain",
+    "Plains",
+    "Price of Freedom",
+    "Rest in Peace",
+    "Sacred Foundry",
+    "Sunken Citadel",
+    "Temporary Lockdown",
+    "The Legend of Roku"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "2026-09-21",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91140&d=892194&f=PI",
+  "mainboard": [
+    {
+      "name": "Avengers Disassembled",
+      "count": 4
+    },
+    {
+      "name": "Beza, the Bounding Spring",
+      "count": 3
+    },
+    {
+      "name": "Cleansing Wildfire",
+      "count": 4
+    },
+    {
+      "name": "Cori Mountain Monastery",
+      "count": 4
+    },
+    {
+      "name": "Demolition Field",
+      "count": 4
+    },
+    {
+      "name": "Elspeth, Storm Slayer",
+      "count": 1
+    },
+    {
+      "name": "Emergency Eject",
+      "count": 4
+    },
+    {
+      "name": "Erode",
+      "count": 4
+    },
+    {
+      "name": "Field of Ruin",
+      "count": 4
+    },
+    {
+      "name": "Get Lost",
+      "count": 4
+    },
+    {
+      "name": "High Noon",
+      "count": 2
+    },
+    {
+      "name": "Mountain",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 4
+    },
+    {
+      "name": "Price of Freedom",
+      "count": 4
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 4
+    },
+    {
+      "name": "Sunken Citadel",
+      "count": 4
+    },
+    {
+      "name": "The Legend of Roku",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Beza, the Bounding Spring",
+      "count": 1
+    },
+    {
+      "name": "Chandra, Awakened Inferno",
+      "count": 2
+    },
+    {
+      "name": "Elspeth, Storm Slayer",
+      "count": 1
+    },
+    {
+      "name": "Farewell",
+      "count": 2
+    },
+    {
+      "name": "Hexing Squelcher",
+      "count": 2
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 4
+    },
+    {
+      "name": "Temporary Lockdown",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "821634dcbdae9cfb",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 24,
+      "W": 22
+    },
+    "sourceCounts": {
+      "R": 10,
+      "C": 8,
+      "W": 8
+    },
+    "landCount": 26,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Cori Mountain Monastery",
+        "count": 4
+      },
+      {
+        "name": "Demolition Field",
+        "count": 4
+      },
+      {
+        "name": "Field of Ruin",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Elspeth, Storm Slayer"
+}

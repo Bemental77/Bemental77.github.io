@@ -1,0 +1,160 @@
+{
+  "id": "mtgtop8-91556-895243",
+  "format": "pauper",
+  "name": "Weenie White",
+  "archetype": "Weenie White",
+  "colors": [
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Den",
+    "Dispatch",
+    "Dust to Dust",
+    "Elite Interceptor",
+    "Leonardo, Big Brother",
+    "Lunarch Veteran",
+    "Martyr's Soul",
+    "Novice Inspector",
+    "Obsidian Acolyte",
+    "Ornithopter",
+    "Peach Garden Oath",
+    "Phyrexian Walker",
+    "Plains",
+    "Ramosian Rally",
+    "Salt Road Packbeast",
+    "Search Party Captain",
+    "Spider-Man, Web-Slinger",
+    "Standard Bearer",
+    "Thraben Charm",
+    "Thraben Inspector"
+  ],
+  "event": "Br(i)anza League #11 (Season 9) @ Playtime (Monza, italy)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91556&d=895243&f=PAU",
+  "mainboard": [
+    {
+      "name": "Ancient Den",
+      "count": 4
+    },
+    {
+      "name": "Dispatch",
+      "count": 4
+    },
+    {
+      "name": "Elite Interceptor",
+      "count": 4
+    },
+    {
+      "name": "Leonardo, Big Brother",
+      "count": 4
+    },
+    {
+      "name": "Lunarch Veteran",
+      "count": 3
+    },
+    {
+      "name": "Martyr's Soul",
+      "count": 2
+    },
+    {
+      "name": "Novice Inspector",
+      "count": 3
+    },
+    {
+      "name": "Ornithopter",
+      "count": 4
+    },
+    {
+      "name": "Phyrexian Walker",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 13
+    },
+    {
+      "name": "Ramosian Rally",
+      "count": 3
+    },
+    {
+      "name": "Salt Road Packbeast",
+      "count": 4
+    },
+    {
+      "name": "Search Party Captain",
+      "count": 2
+    },
+    {
+      "name": "Spider-Man, Web-Slinger",
+      "count": 2
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dust to Dust",
+      "count": 4
+    },
+    {
+      "name": "Obsidian Acolyte",
+      "count": 2
+    },
+    {
+      "name": "Peach Garden Oath",
+      "count": 4
+    },
+    {
+      "name": "Standard Bearer",
+      "count": 2
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "979ea55be1fbc40a",
+  "manaProfile": {
+    "colors": [
+      "W"
+    ],
+    "pipCounts": {
+      "W": 39
+    },
+    "sourceCounts": {
+      "W": 17
+    },
+    "landCount": 17,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 13
+      },
+      {
+        "name": "Ancient Den",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 15,
+      "totalCardCount": 15,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Salt Road Packbeast"
+}

@@ -1,0 +1,198 @@
+{
+  "id": "mtgtop8-90290-885381",
+  "format": "standard",
+  "name": "Mono Green Landfall",
+  "archetype": "Mono Green Landfall",
+  "colors": [
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-major-events"
+  ],
+  "cardNames": [
+    "Ba Sing Se",
+    "Demolition Field",
+    "Earthbender Ascension",
+    "Escape Tunnel",
+    "Esper Origins",
+    "Fabled Passage",
+    "Forest",
+    "Glimpse the Core",
+    "Icetill Explorer",
+    "Keen-Eyed Curator",
+    "Llanowar Elves",
+    "Meltstrider's Resolve",
+    "Mightform Harmonizer",
+    "Mossborn Hydra",
+    "Pick Your Poison",
+    "Promising Vein",
+    "Sapling Nursery",
+    "Sazh's Chocobo",
+    "Snakeskin Veil",
+    "Soul-Guide Lantern",
+    "Surrak, Elusive Hunter",
+    "Torpor Orb",
+    "Warg Tactics"
+  ],
+  "event": "BIG MAGIC Open Vol.15 - Champions Cup Premium Qualifier @ Tokyo (Japan)",
+  "date": "2026-08-31",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90290&d=885381&f=ST",
+  "mainboard": [
+    {
+      "name": "Ba Sing Se",
+      "count": 3
+    },
+    {
+      "name": "Demolition Field",
+      "count": 1
+    },
+    {
+      "name": "Earthbender Ascension",
+      "count": 4
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 3
+    },
+    {
+      "name": "Esper Origins",
+      "count": 3
+    },
+    {
+      "name": "Fabled Passage",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 14
+    },
+    {
+      "name": "Glimpse the Core",
+      "count": 3
+    },
+    {
+      "name": "Icetill Explorer",
+      "count": 4
+    },
+    {
+      "name": "Keen-Eyed Curator",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 4
+    },
+    {
+      "name": "Meltstrider's Resolve",
+      "count": 1
+    },
+    {
+      "name": "Mightform Harmonizer",
+      "count": 3
+    },
+    {
+      "name": "Mossborn Hydra",
+      "count": 2
+    },
+    {
+      "name": "Promising Vein",
+      "count": 1
+    },
+    {
+      "name": "Sapling Nursery",
+      "count": 4
+    },
+    {
+      "name": "Sazh's Chocobo",
+      "count": 4
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Keen-Eyed Curator",
+      "count": 2
+    },
+    {
+      "name": "Meltstrider's Resolve",
+      "count": 3
+    },
+    {
+      "name": "Mightform Harmonizer",
+      "count": 1
+    },
+    {
+      "name": "Mossborn Hydra",
+      "count": 2
+    },
+    {
+      "name": "Pick Your Poison",
+      "count": 2
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    },
+    {
+      "name": "Surrak, Elusive Hunter",
+      "count": 2
+    },
+    {
+      "name": "Torpor Orb",
+      "count": 1
+    },
+    {
+      "name": "Warg Tactics",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "c02f31caaacf7982",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 46
+    },
+    "sourceCounts": {
+      "G": 17,
+      "C": 2
+    },
+    "landCount": 26,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 14
+      },
+      {
+        "name": "Fabled Passage",
+        "count": 4
+      },
+      {
+        "name": "Ba Sing Se",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Sapling Nursery"
+}

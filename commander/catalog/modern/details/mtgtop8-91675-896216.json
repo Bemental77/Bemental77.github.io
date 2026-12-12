@@ -1,0 +1,211 @@
+{
+  "id": "mtgtop8-91675-896216",
+  "format": "modern",
+  "name": "Boros Energy",
+  "archetype": "Boros Energy",
+  "colors": [
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ajani, Nacatl Pariah",
+    "Arid Mesa",
+    "Blood Moon",
+    "Celestial Purge",
+    "Containment Priest",
+    "Dalkovan Encampment",
+    "Elegant Parlor",
+    "Fable of the Mirror-Breaker",
+    "Flooded Strand",
+    "Galvanic Discharge",
+    "Goblin Bombardment",
+    "Guide of Souls",
+    "High Noon",
+    "Marsh Flats",
+    "Mountain",
+    "Obsidian Charmaw",
+    "Ocelot Pride",
+    "Plains",
+    "Ragavan, Nimble Pilferer",
+    "Ranger-Captain of Eos",
+    "Sacred Foundry",
+    "Sanctifier en-Vec",
+    "Scout for Survivors",
+    "Static Prison",
+    "Thraben Charm",
+    "Voice of Victory",
+    "Wear / Tear",
+    "Windswept Heath",
+    "Wrath of the Skies"
+  ],
+  "event": "Champions Cup Final @ BIG MAGIC (Yokohama, Japan)",
+  "date": "",
+  "placement": 33,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91675&d=896216&f=MO",
+  "mainboard": [
+    {
+      "name": "Ajani, Nacatl Pariah",
+      "count": 4
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 4
+    },
+    {
+      "name": "Blood Moon",
+      "count": 2
+    },
+    {
+      "name": "Dalkovan Encampment",
+      "count": 2
+    },
+    {
+      "name": "Elegant Parlor",
+      "count": 1
+    },
+    {
+      "name": "Fable of the Mirror-Breaker",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 2
+    },
+    {
+      "name": "Galvanic Discharge",
+      "count": 4
+    },
+    {
+      "name": "Goblin Bombardment",
+      "count": 3
+    },
+    {
+      "name": "Guide of Souls",
+      "count": 4
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 3
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Ocelot Pride",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Ragavan, Nimble Pilferer",
+      "count": 4
+    },
+    {
+      "name": "Ranger-Captain of Eos",
+      "count": 4
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 4
+    },
+    {
+      "name": "Static Prison",
+      "count": 2
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 2
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 4
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Celestial Purge",
+      "count": 2
+    },
+    {
+      "name": "Containment Priest",
+      "count": 2
+    },
+    {
+      "name": "High Noon",
+      "count": 2
+    },
+    {
+      "name": "Obsidian Charmaw",
+      "count": 3
+    },
+    {
+      "name": "Sanctifier en-Vec",
+      "count": 2
+    },
+    {
+      "name": "Scout for Survivors",
+      "count": 1
+    },
+    {
+      "name": "Wear / Tear",
+      "count": 1
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "8835ad9b6ce1edc3",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 28,
+      "R": 14
+    },
+    "sourceCounts": {
+      "W": 9,
+      "R": 6
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Arid Mesa",
+        "count": 4
+      },
+      {
+        "name": "Sacred Foundry",
+        "count": 4
+      },
+      {
+        "name": "Marsh Flats",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ranger-Captain of Eos"
+}

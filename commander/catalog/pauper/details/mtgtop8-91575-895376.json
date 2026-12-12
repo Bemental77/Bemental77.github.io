@@ -1,0 +1,224 @@
+{
+  "id": "mtgtop8-91575-895376",
+  "format": "pauper",
+  "name": "Golgari Gates Fog",
+  "archetype": "Golgari Gates Fog",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Basilisk Gate",
+    "Black Dragon Gate",
+    "Blue Elemental Blast",
+    "Bojuka Bog",
+    "Campfire",
+    "Crypt Rats",
+    "Cut Down",
+    "Darkness",
+    "Duress",
+    "Eviscerator's Insight",
+    "Faerie Macabre",
+    "Fanatical Offering",
+    "Forest",
+    "Golgari Rot Farm",
+    "Heap Gate",
+    "Ichor Wellspring",
+    "Khalni Garden",
+    "Lembas",
+    "Manor Gate",
+    "Moment's Peace",
+    "Murmuring Mystic",
+    "Pestilence",
+    "Reckoner's Bargain",
+    "Relic of Progenitus",
+    "Respite",
+    "Stream of Thought",
+    "Swamp",
+    "Tangle",
+    "Toxin Analysis",
+    "Weather the Storm"
+  ],
+  "event": "LPMilano V Autumn 2026 @ UESM (Milano, Italy)",
+  "date": "",
+  "placement": 4,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91575&d=895376&f=PAU",
+  "mainboard": [
+    {
+      "name": "Basilisk Gate",
+      "count": 1
+    },
+    {
+      "name": "Black Dragon Gate",
+      "count": 3
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 2
+    },
+    {
+      "name": "Campfire",
+      "count": 2
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 3
+    },
+    {
+      "name": "Darkness",
+      "count": 1
+    },
+    {
+      "name": "Eviscerator's Insight",
+      "count": 4
+    },
+    {
+      "name": "Fanatical Offering",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Golgari Rot Farm",
+      "count": 1
+    },
+    {
+      "name": "Heap Gate",
+      "count": 4
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 4
+    },
+    {
+      "name": "Khalni Garden",
+      "count": 3
+    },
+    {
+      "name": "Lembas",
+      "count": 3
+    },
+    {
+      "name": "Manor Gate",
+      "count": 3
+    },
+    {
+      "name": "Moment's Peace",
+      "count": 4
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 2
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 2
+    },
+    {
+      "name": "Respite",
+      "count": 1
+    },
+    {
+      "name": "Stream of Thought",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 4
+    },
+    {
+      "name": "Tangle",
+      "count": 3
+    },
+    {
+      "name": "Toxin Analysis",
+      "count": 1
+    },
+    {
+      "name": "Weather the Storm",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Blue Elemental Blast",
+      "count": 4
+    },
+    {
+      "name": "Cut Down",
+      "count": 4
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 2
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "76b76b7572a00a11",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 15,
+      "G": 12,
+      "U": 1
+    },
+    "sourceCounts": {
+      "C": 1,
+      "B": 7,
+      "G": 5
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Heap Gate",
+        "count": 4
+      },
+      {
+        "name": "Swamp",
+        "count": 4
+      },
+      {
+        "name": "Black Dragon Gate",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Crypt Rats"
+}

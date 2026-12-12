@@ -1,0 +1,210 @@
+{
+  "id": "mtgtop8-91498-894826",
+  "format": "pauper",
+  "name": "Gates",
+  "archetype": "Gates",
+  "colors": [
+    "B",
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arms of Hadar",
+    "Basilisk Gate",
+    "Black Dragon Gate",
+    "Blessed Ghoul",
+    "Bojuka Bog",
+    "Citadel Gate",
+    "Crude Bent Blade",
+    "Dawnbringer Cleric",
+    "Daybreak Chimera",
+    "Dust to Dust",
+    "Ephemerate",
+    "Eviscerator's Insight",
+    "Guardian of the Guildpact",
+    "Guardians' Pledge",
+    "Heap Gate",
+    "Inspiring Overseer",
+    "Kor Skyfisher",
+    "Navigation Orb",
+    "Oblivion Ring",
+    "Orzhov Guildgate",
+    "Plains",
+    "Prismatic Strands",
+    "Revoke Existence",
+    "Squadron Hawk",
+    "Thraben Charm",
+    "Thraben Inspector",
+    "Tithing Blade"
+  ],
+  "event": "My Monday Event @ MyToy (Petaling Jaya, Malaysia)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91498&d=894826&f=PAU",
+  "mainboard": [
+    {
+      "name": "Basilisk Gate",
+      "count": 4
+    },
+    {
+      "name": "Black Dragon Gate",
+      "count": 4
+    },
+    {
+      "name": "Blessed Ghoul",
+      "count": 2
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Citadel Gate",
+      "count": 4
+    },
+    {
+      "name": "Crude Bent Blade",
+      "count": 2
+    },
+    {
+      "name": "Daybreak Chimera",
+      "count": 3
+    },
+    {
+      "name": "Ephemerate",
+      "count": 2
+    },
+    {
+      "name": "Eviscerator's Insight",
+      "count": 1
+    },
+    {
+      "name": "Guardian of the Guildpact",
+      "count": 4
+    },
+    {
+      "name": "Guardians' Pledge",
+      "count": 2
+    },
+    {
+      "name": "Heap Gate",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Overseer",
+      "count": 4
+    },
+    {
+      "name": "Kor Skyfisher",
+      "count": 4
+    },
+    {
+      "name": "Navigation Orb",
+      "count": 1
+    },
+    {
+      "name": "Oblivion Ring",
+      "count": 2
+    },
+    {
+      "name": "Orzhov Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 4
+    },
+    {
+      "name": "Squadron Hawk",
+      "count": 4
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 2
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 4
+    },
+    {
+      "name": "Tithing Blade",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Arms of Hadar",
+      "count": 3
+    },
+    {
+      "name": "Dawnbringer Cleric",
+      "count": 2
+    },
+    {
+      "name": "Dust to Dust",
+      "count": 4
+    },
+    {
+      "name": "Prismatic Strands",
+      "count": 2
+    },
+    {
+      "name": "Revoke Existence",
+      "count": 2
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "ef3c843a64bfe859",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 38,
+      "B": 9
+    },
+    "sourceCounts": {
+      "C": 4,
+      "B": 2,
+      "W": 5
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Basilisk Gate",
+        "count": 4
+      },
+      {
+        "name": "Black Dragon Gate",
+        "count": 4
+      },
+      {
+        "name": "Citadel Gate",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Daybreak Chimera"
+}

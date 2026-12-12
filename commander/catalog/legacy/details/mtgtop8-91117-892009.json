@@ -1,0 +1,222 @@
+{
+  "id": "mtgtop8-91117-892009",
+  "format": "legacy",
+  "name": "Ubr Tron",
+  "archetype": "Ubr Tron",
+  "colors": [
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Consign to Memory",
+    "Dismember",
+    "Eldrazi Confluence",
+    "Engineered Explosives",
+    "Ensnaring Bridge",
+    "Expedition Map",
+    "Extinguisher Battleship",
+    "Force of Negation",
+    "Force of Will",
+    "Giant's Boulder",
+    "Grim Monolith",
+    "Invasion Submersible",
+    "Island",
+    "Karn, the Great Creator",
+    "Kozilek's Command",
+    "Mindslaver",
+    "Mycosynth Lattice",
+    "Petrified Hamlet",
+    "Planar Nexus",
+    "Power Artifact",
+    "Pyroclasm",
+    "Sink into Stupor",
+    "Stock Up",
+    "The One Ring",
+    "Tormod's Crypt",
+    "Ugin, Eye of the Storms",
+    "Urza's Mine",
+    "Urza's Power Plant",
+    "Urza's Tower",
+    "Walking Ballista"
+  ],
+  "event": "Series @ Bottrop (Germany)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91117&d=892009&f=LE",
+  "mainboard": [
+    {
+      "name": "Eldrazi Confluence",
+      "count": 2
+    },
+    {
+      "name": "Expedition Map",
+      "count": 2
+    },
+    {
+      "name": "Force of Negation",
+      "count": 3
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Giant's Boulder",
+      "count": 2
+    },
+    {
+      "name": "Grim Monolith",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Karn, the Great Creator",
+      "count": 4
+    },
+    {
+      "name": "Kozilek's Command",
+      "count": 4
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 4
+    },
+    {
+      "name": "Planar Nexus",
+      "count": 4
+    },
+    {
+      "name": "Power Artifact",
+      "count": 2
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 2
+    },
+    {
+      "name": "Stock Up",
+      "count": 4
+    },
+    {
+      "name": "The One Ring",
+      "count": 4
+    },
+    {
+      "name": "Ugin, Eye of the Storms",
+      "count": 2
+    },
+    {
+      "name": "Urza's Mine",
+      "count": 4
+    },
+    {
+      "name": "Urza's Power Plant",
+      "count": 4
+    },
+    {
+      "name": "Urza's Tower",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Dismember",
+      "count": 2
+    },
+    {
+      "name": "Engineered Explosives",
+      "count": 1
+    },
+    {
+      "name": "Ensnaring Bridge",
+      "count": 1
+    },
+    {
+      "name": "Extinguisher Battleship",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Invasion Submersible",
+      "count": 1
+    },
+    {
+      "name": "Mindslaver",
+      "count": 1
+    },
+    {
+      "name": "Mycosynth Lattice",
+      "count": 1
+    },
+    {
+      "name": "Pyroclasm",
+      "count": 2
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    },
+    {
+      "name": "Walking Ballista",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "fdd33b539aaaab43",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "C": 12,
+      "U": 26
+    },
+    "sourceCounts": {
+      "U": 1,
+      "C": 16
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Petrified Hamlet",
+        "count": 4
+      },
+      {
+        "name": "Planar Nexus",
+        "count": 4
+      },
+      {
+        "name": "Urza's Mine",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ugin, Eye of the Storms"
+}

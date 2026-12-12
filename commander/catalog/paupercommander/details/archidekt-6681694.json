@@ -1,0 +1,413 @@
+{
+  "id": "archidekt-6681694",
+  "format": "paupercommander",
+  "name": "Sir Strikes-a-Lot",
+  "archetype": "Sir Strikes-a-Lot",
+  "colors": [
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Acrobatic Leap",
+    "Aerial Boost",
+    "Ainok Bond-Kin",
+    "Ajani's Presence",
+    "Angelic Blessing",
+    "Angelic Gift",
+    "Angelsong",
+    "Arcane Signet",
+    "Arrester's Zeal",
+    "Aura Blast",
+    "Ballynock Cohort",
+    "Battlefield Raptor",
+    "Blessed Hippogriff",
+    "Blinding Beam",
+    "Charge",
+    "Cloud Crusader",
+    "Commander's Sphere",
+    "Dauntless Unity",
+    "Dawn Charm",
+    "Defiant Strike",
+    "Encampment Keeper",
+    "Escape from Orthanc",
+    "Family Reunion",
+    "Flare of Faith",
+    "Fortify",
+    "Gold Myr",
+    "Guardians' Pledge",
+    "Helica Glider",
+    "Holy Day",
+    "Idyllic Grange",
+    "Inspired Charge",
+    "Inspiring Overseer",
+    "Inspiring Paladin",
+    "Kitsune Blademaster",
+    "Kwende, Pride of Femeref",
+    "Kytheon's Tactics",
+    "Mana Geode",
+    "Marble Diamond",
+    "Mighty Leap",
+    "Mind Stone",
+    "Mosquito Guard",
+    "Nightguard Patrol",
+    "On the Job",
+    "Petrify",
+    "Plains",
+    "Planar Disruption",
+    "Plover Knights",
+    "Plunge into Winter",
+    "Porcelain Legionnaire",
+    "Prismatic Lens",
+    "Radiant Fountain",
+    "Righteous Charge",
+    "Serra Disciple",
+    "Serra Zealot",
+    "Shelter",
+    "Skyhunter Patrol",
+    "Spontaneous Flight",
+    "Star Compass",
+    "Steadfast Unicorn",
+    "Sunblade Angel",
+    "Survival Cache",
+    "Survivor of Korlis",
+    "Take Up the Shield",
+    "The Fair Basilica",
+    "Thought Vessel",
+    "Tundra Wolves",
+    "Warclamp Mastiff",
+    "Your Temple Is Under Attack",
+    "Youthful Knight"
+  ],
+  "event": "Archidekt",
+  "date": "2026-02-07",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/6681694",
+  "mainboard": [
+    {
+      "name": "Acrobatic Leap",
+      "count": 1
+    },
+    {
+      "name": "Aerial Boost",
+      "count": 1
+    },
+    {
+      "name": "Ainok Bond-Kin",
+      "count": 1
+    },
+    {
+      "name": "Ajani's Presence",
+      "count": 1
+    },
+    {
+      "name": "Angelic Blessing",
+      "count": 1
+    },
+    {
+      "name": "Angelic Gift",
+      "count": 1
+    },
+    {
+      "name": "Angelsong",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Arrester's Zeal",
+      "count": 1
+    },
+    {
+      "name": "Aura Blast",
+      "count": 1
+    },
+    {
+      "name": "Ballynock Cohort",
+      "count": 1
+    },
+    {
+      "name": "Battlefield Raptor",
+      "count": 1
+    },
+    {
+      "name": "Blessed Hippogriff",
+      "count": 1
+    },
+    {
+      "name": "Blinding Beam",
+      "count": 1
+    },
+    {
+      "name": "Charge",
+      "count": 1
+    },
+    {
+      "name": "Cloud Crusader",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Dauntless Unity",
+      "count": 1
+    },
+    {
+      "name": "Dawn Charm",
+      "count": 1
+    },
+    {
+      "name": "Defiant Strike",
+      "count": 1
+    },
+    {
+      "name": "Encampment Keeper",
+      "count": 1
+    },
+    {
+      "name": "Escape from Orthanc",
+      "count": 1
+    },
+    {
+      "name": "Family Reunion",
+      "count": 1
+    },
+    {
+      "name": "Flare of Faith",
+      "count": 1
+    },
+    {
+      "name": "Fortify",
+      "count": 1
+    },
+    {
+      "name": "Gold Myr",
+      "count": 1
+    },
+    {
+      "name": "Guardians' Pledge",
+      "count": 1
+    },
+    {
+      "name": "Helica Glider",
+      "count": 1
+    },
+    {
+      "name": "Holy Day",
+      "count": 1
+    },
+    {
+      "name": "Idyllic Grange",
+      "count": 1
+    },
+    {
+      "name": "Inspired Charge",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Overseer",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Paladin",
+      "count": 1
+    },
+    {
+      "name": "Kitsune Blademaster",
+      "count": 1
+    },
+    {
+      "name": "Kytheon's Tactics",
+      "count": 1
+    },
+    {
+      "name": "Mana Geode",
+      "count": 1
+    },
+    {
+      "name": "Marble Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mighty Leap",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mosquito Guard",
+      "count": 1
+    },
+    {
+      "name": "Nightguard Patrol",
+      "count": 1
+    },
+    {
+      "name": "On the Job",
+      "count": 1
+    },
+    {
+      "name": "Petrify",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 32
+    },
+    {
+      "name": "Planar Disruption",
+      "count": 1
+    },
+    {
+      "name": "Plover Knights",
+      "count": 1
+    },
+    {
+      "name": "Plunge into Winter",
+      "count": 1
+    },
+    {
+      "name": "Porcelain Legionnaire",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Lens",
+      "count": 1
+    },
+    {
+      "name": "Radiant Fountain",
+      "count": 1
+    },
+    {
+      "name": "Righteous Charge",
+      "count": 1
+    },
+    {
+      "name": "Serra Disciple",
+      "count": 1
+    },
+    {
+      "name": "Serra Zealot",
+      "count": 1
+    },
+    {
+      "name": "Shelter",
+      "count": 1
+    },
+    {
+      "name": "Skyhunter Patrol",
+      "count": 1
+    },
+    {
+      "name": "Spontaneous Flight",
+      "count": 1
+    },
+    {
+      "name": "Star Compass",
+      "count": 1
+    },
+    {
+      "name": "Steadfast Unicorn",
+      "count": 1
+    },
+    {
+      "name": "Sunblade Angel",
+      "count": 1
+    },
+    {
+      "name": "Survival Cache",
+      "count": 1
+    },
+    {
+      "name": "Survivor of Korlis",
+      "count": 1
+    },
+    {
+      "name": "Take Up the Shield",
+      "count": 1
+    },
+    {
+      "name": "The Fair Basilica",
+      "count": 1
+    },
+    {
+      "name": "Thought Vessel",
+      "count": 1
+    },
+    {
+      "name": "Tundra Wolves",
+      "count": 1
+    },
+    {
+      "name": "Warclamp Mastiff",
+      "count": 1
+    },
+    {
+      "name": "Your Temple Is Under Attack",
+      "count": 1
+    },
+    {
+      "name": "Youthful Knight",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Kwende, Pride of Femeref",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by FinalFingfong"
+  ],
+  "hash": "2477c285f1bf0047",
+  "viewCount": 1293,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 64
+    },
+    "sourceCounts": {
+      "W": 34,
+      "C": 1
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 32
+      },
+      {
+        "name": "Idyllic Grange",
+        "count": 1
+      },
+      {
+        "name": "Radiant Fountain",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 68,
+      "totalCardCount": 68,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Sunblade Angel"
+}

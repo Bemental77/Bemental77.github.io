@@ -1,0 +1,492 @@
+{
+  "id": "archidekt-4663022",
+  "format": "paupercommander",
+  "name": "Pauper Commander: Ugluk",
+  "archetype": "Pauper Commander: Ugluk",
+  "colors": [
+    "B",
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arcane Signet",
+    "Ash Barrens",
+    "Ashnod's Intervention",
+    "Barge In",
+    "Barren Moor",
+    "Black Dragon Gate",
+    "Bloodfell Caves",
+    "Boggart Loggers",
+    "Bojuka Bog",
+    "Burnt Offering",
+    "Cinder Barrens",
+    "Cliffgate",
+    "Collateral Damage",
+    "Command Tower",
+    "Commander's Sphere",
+    "Corrupted Conviction",
+    "Crown of Fury",
+    "Crown of Suspicion",
+    "Dark-Dweller Oracle",
+    "Demonic Vigor",
+    "Dragon Fodder",
+    "Eaten Alive",
+    "Emberwilde Augur",
+    "Eternal Thirst",
+    "Facevaulter",
+    "Fiery Conclusion",
+    "Fling",
+    "Forgotten Cave",
+    "Frogtosser Banneret",
+    "Geothermal Bog",
+    "Gimli's Axe",
+    "Gimli's Fury",
+    "Goblin Arsonist",
+    "Goblin Assault Team",
+    "Goblin Lookout",
+    "Goblin Patrol",
+    "Headstrong Brute",
+    "Heartfire",
+    "Hobgoblin Captain",
+    "Holdout Settlement",
+    "Hornet Harasser",
+    "Impulsive Pilferer",
+    "Kaya's Ghostform",
+    "Krenko's Command",
+    "Light 'Em Up",
+    "Mogg Fanatic",
+    "Mogg War Marshal",
+    "Mordor Trebuchet",
+    "Mountain",
+    "Mudbutton Torchrunner",
+    "Nasty End",
+    "Nath's Buffoon",
+    "Nihil Spellbomb",
+    "Orcish Bloodpainter",
+    "Orcish Conscripts",
+    "Orcish Hellraiser",
+    "Orcish Oriflamme",
+    "Orcish Spy",
+    "Orcish Vandal",
+    "Overwhelming Remorse",
+    "Pack's Disdain",
+    "Path of Ancestry",
+    "Prickly Boggart",
+    "Raise the Draugr",
+    "Rakdos Guildgate",
+    "Return from Extinction",
+    "Roar of the Crowd",
+    "Snarling Warg",
+    "Sticky Fingers",
+    "Stingscourger",
+    "Sulfurous Mire",
+    "Survivors' Encampment",
+    "Swamp",
+    "Swarming of Moria",
+    "Thriving Bluff",
+    "Thriving Moor",
+    "Torch Courier",
+    "Tramway Station",
+    "Uglúk of the White Hand",
+    "Undying Malice",
+    "Village Rites",
+    "Volatile Claws",
+    "Warren Pilferers",
+    "Warteye Witch"
+  ],
+  "event": "Archidekt",
+  "date": "2023-10-23",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4663022",
+  "mainboard": [
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Ashnod's Intervention",
+      "count": 1
+    },
+    {
+      "name": "Barge In",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Black Dragon Gate",
+      "count": 1
+    },
+    {
+      "name": "Bloodfell Caves",
+      "count": 1
+    },
+    {
+      "name": "Boggart Loggers",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Burnt Offering",
+      "count": 1
+    },
+    {
+      "name": "Cinder Barrens",
+      "count": 1
+    },
+    {
+      "name": "Cliffgate",
+      "count": 1
+    },
+    {
+      "name": "Collateral Damage",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Corrupted Conviction",
+      "count": 1
+    },
+    {
+      "name": "Crown of Fury",
+      "count": 1
+    },
+    {
+      "name": "Crown of Suspicion",
+      "count": 1
+    },
+    {
+      "name": "Dark-Dweller Oracle",
+      "count": 1
+    },
+    {
+      "name": "Demonic Vigor",
+      "count": 1
+    },
+    {
+      "name": "Dragon Fodder",
+      "count": 1
+    },
+    {
+      "name": "Eaten Alive",
+      "count": 1
+    },
+    {
+      "name": "Emberwilde Augur",
+      "count": 1
+    },
+    {
+      "name": "Eternal Thirst",
+      "count": 1
+    },
+    {
+      "name": "Facevaulter",
+      "count": 1
+    },
+    {
+      "name": "Fiery Conclusion",
+      "count": 1
+    },
+    {
+      "name": "Fling",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Frogtosser Banneret",
+      "count": 1
+    },
+    {
+      "name": "Geothermal Bog",
+      "count": 1
+    },
+    {
+      "name": "Gimli's Axe",
+      "count": 1
+    },
+    {
+      "name": "Gimli's Fury",
+      "count": 1
+    },
+    {
+      "name": "Goblin Arsonist",
+      "count": 1
+    },
+    {
+      "name": "Goblin Assault Team",
+      "count": 1
+    },
+    {
+      "name": "Goblin Lookout",
+      "count": 1
+    },
+    {
+      "name": "Goblin Patrol",
+      "count": 1
+    },
+    {
+      "name": "Headstrong Brute",
+      "count": 1
+    },
+    {
+      "name": "Heartfire",
+      "count": 1
+    },
+    {
+      "name": "Hobgoblin Captain",
+      "count": 1
+    },
+    {
+      "name": "Holdout Settlement",
+      "count": 1
+    },
+    {
+      "name": "Hornet Harasser",
+      "count": 1
+    },
+    {
+      "name": "Impulsive Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Kaya's Ghostform",
+      "count": 1
+    },
+    {
+      "name": "Krenko's Command",
+      "count": 1
+    },
+    {
+      "name": "Light 'Em Up",
+      "count": 1
+    },
+    {
+      "name": "Mogg Fanatic",
+      "count": 1
+    },
+    {
+      "name": "Mogg War Marshal",
+      "count": 1
+    },
+    {
+      "name": "Mordor Trebuchet",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 11
+    },
+    {
+      "name": "Mudbutton Torchrunner",
+      "count": 1
+    },
+    {
+      "name": "Nasty End",
+      "count": 1
+    },
+    {
+      "name": "Nath's Buffoon",
+      "count": 1
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Orcish Bloodpainter",
+      "count": 1
+    },
+    {
+      "name": "Orcish Conscripts",
+      "count": 1
+    },
+    {
+      "name": "Orcish Hellraiser",
+      "count": 1
+    },
+    {
+      "name": "Orcish Oriflamme",
+      "count": 1
+    },
+    {
+      "name": "Orcish Spy",
+      "count": 1
+    },
+    {
+      "name": "Orcish Vandal",
+      "count": 1
+    },
+    {
+      "name": "Overwhelming Remorse",
+      "count": 1
+    },
+    {
+      "name": "Pack's Disdain",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Prickly Boggart",
+      "count": 1
+    },
+    {
+      "name": "Raise the Draugr",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Return from Extinction",
+      "count": 1
+    },
+    {
+      "name": "Roar of the Crowd",
+      "count": 1
+    },
+    {
+      "name": "Snarling Warg",
+      "count": 1
+    },
+    {
+      "name": "Sticky Fingers",
+      "count": 1
+    },
+    {
+      "name": "Stingscourger",
+      "count": 1
+    },
+    {
+      "name": "Sulfurous Mire",
+      "count": 1
+    },
+    {
+      "name": "Survivors' Encampment",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 7
+    },
+    {
+      "name": "Swarming of Moria",
+      "count": 1
+    },
+    {
+      "name": "Thriving Bluff",
+      "count": 1
+    },
+    {
+      "name": "Thriving Moor",
+      "count": 1
+    },
+    {
+      "name": "Torch Courier",
+      "count": 1
+    },
+    {
+      "name": "Tramway Station",
+      "count": 1
+    },
+    {
+      "name": "Undying Malice",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Volatile Claws",
+      "count": 1
+    },
+    {
+      "name": "Warren Pilferers",
+      "count": 1
+    },
+    {
+      "name": "Warteye Witch",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Uglúk of the White Hand",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Dorkness_Unleashed"
+  ],
+  "hash": "3bb199547210b4a7",
+  "viewCount": 1510,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "B": 26,
+      "R": 35
+    },
+    "sourceCounts": {
+      "C": 1,
+      "B": 15,
+      "R": 18
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 11
+      },
+      {
+        "name": "Swamp",
+        "count": 7
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 83,
+      "totalCardCount": 83,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Overwhelming Remorse"
+}

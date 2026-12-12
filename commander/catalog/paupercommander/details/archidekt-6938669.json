@@ -1,0 +1,520 @@
+{
+  "id": "archidekt-6938669",
+  "format": "paupercommander",
+  "name": "Juri, Master of Pauper",
+  "archetype": "Juri, Master of Pauper",
+  "colors": [
+    "B",
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Acolyte of Aclazotz",
+    "Arcane Signet",
+    "Beamtown Beatstick",
+    "Belligerent Guest",
+    "Bitter Reunion",
+    "Black Dragon Gate",
+    "Black Mage's Rod",
+    "Blitzball",
+    "Bloodfell Caves",
+    "Body Dropper",
+    "Bone Shards",
+    "Burnt Offering",
+    "Cathartic Reunion",
+    "Ceremonial Knife",
+    "Cirith Ungol Patrol",
+    "Command Tower",
+    "Conduit Pylons",
+    "Costly Plunder",
+    "Dark Ritual",
+    "Deadly Dispute",
+    "Defiant Salvager",
+    "Dimir House Guard",
+    "Drossforge Bridge",
+    "Dwarven Mine",
+    "Empty the Warrens",
+    "Escape Tunnel",
+    "Etali's Favor",
+    "Evolving Wilds",
+    "Exhibition Magician",
+    "Fake Your Own Death",
+    "Fanatical Offering",
+    "Final Vengeance",
+    "Fists of Flame",
+    "Fling",
+    "Forgotten Cave",
+    "Grapeshot",
+    "Gray Merchant of Asphodel",
+    "Grixis Panorama",
+    "Hoarding Ogre",
+    "Honored Heirloom",
+    "Impact Tremors",
+    "Infestation Sage",
+    "Jagged Barrens",
+    "Juri, Master of the Revue",
+    "Kathari Bomber",
+    "Krenko's Command",
+    "Kuldotha Rebirth",
+    "Lash of the Balrog",
+    "Lightning Bolt",
+    "Maestros Theater",
+    "Mine Collapse",
+    "Mirage Mesa",
+    "Mirkwood Bats",
+    "Mountain",
+    "Mourner's Surprise",
+    "Nasty End",
+    "Nefarious Imp",
+    "Nezumi Linkbreaker",
+    "Nightblade Brigade",
+    "Patron of the Arts",
+    "Persistent Specimen",
+    "Polluted Mire",
+    "Rakdos Carnarium",
+    "Rakdos Guildgate",
+    "Rakdos Signet",
+    "Reckless Lackey",
+    "Rite of Consumption",
+    "Rodeo Pyromancers",
+    "Satyr's Cunning",
+    "Shiny Impetus",
+    "Shock Brigade",
+    "Skewer the Critics",
+    "Skirk Prospector",
+    "Snarling Gorehound",
+    "Soul's Fire",
+    "Soulbright Flamekin",
+    "Supernatural Stamina",
+    "Swamp",
+    "Terramorphic Expanse",
+    "Thriving Bluff",
+    "Tragic Slip",
+    "Vampire's Kiss",
+    "Vector, Imperial Capital",
+    "Vincent's Limit Break",
+    "Voldaren Epicure",
+    "Witch's Cottage",
+    "Witty Roastmaster",
+    "Worthy Cost"
+  ],
+  "event": "Archidekt",
+  "date": "2025-10-08",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/6938669",
+  "mainboard": [
+    {
+      "name": "Acolyte of Aclazotz",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Beamtown Beatstick",
+      "count": 1
+    },
+    {
+      "name": "Belligerent Guest",
+      "count": 1
+    },
+    {
+      "name": "Bitter Reunion",
+      "count": 1
+    },
+    {
+      "name": "Black Dragon Gate",
+      "count": 1
+    },
+    {
+      "name": "Black Mage's Rod",
+      "count": 1
+    },
+    {
+      "name": "Blitzball",
+      "count": 1
+    },
+    {
+      "name": "Bloodfell Caves",
+      "count": 1
+    },
+    {
+      "name": "Body Dropper",
+      "count": 1
+    },
+    {
+      "name": "Bone Shards",
+      "count": 1
+    },
+    {
+      "name": "Burnt Offering",
+      "count": 1
+    },
+    {
+      "name": "Cathartic Reunion",
+      "count": 1
+    },
+    {
+      "name": "Ceremonial Knife",
+      "count": 1
+    },
+    {
+      "name": "Cirith Ungol Patrol",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Conduit Pylons",
+      "count": 1
+    },
+    {
+      "name": "Costly Plunder",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Defiant Salvager",
+      "count": 1
+    },
+    {
+      "name": "Dimir House Guard",
+      "count": 1
+    },
+    {
+      "name": "Drossforge Bridge",
+      "count": 1
+    },
+    {
+      "name": "Dwarven Mine",
+      "count": 1
+    },
+    {
+      "name": "Empty the Warrens",
+      "count": 1
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Etali's Favor",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Exhibition Magician",
+      "count": 1
+    },
+    {
+      "name": "Fake Your Own Death",
+      "count": 1
+    },
+    {
+      "name": "Fanatical Offering",
+      "count": 1
+    },
+    {
+      "name": "Final Vengeance",
+      "count": 1
+    },
+    {
+      "name": "Fists of Flame",
+      "count": 1
+    },
+    {
+      "name": "Fling",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Grapeshot",
+      "count": 1
+    },
+    {
+      "name": "Gray Merchant of Asphodel",
+      "count": 1
+    },
+    {
+      "name": "Grixis Panorama",
+      "count": 1
+    },
+    {
+      "name": "Hoarding Ogre",
+      "count": 1
+    },
+    {
+      "name": "Honored Heirloom",
+      "count": 1
+    },
+    {
+      "name": "Impact Tremors",
+      "count": 1
+    },
+    {
+      "name": "Infestation Sage",
+      "count": 1
+    },
+    {
+      "name": "Jagged Barrens",
+      "count": 1
+    },
+    {
+      "name": "Kathari Bomber",
+      "count": 1
+    },
+    {
+      "name": "Krenko's Command",
+      "count": 1
+    },
+    {
+      "name": "Kuldotha Rebirth",
+      "count": 1
+    },
+    {
+      "name": "Lash of the Balrog",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Maestros Theater",
+      "count": 1
+    },
+    {
+      "name": "Mine Collapse",
+      "count": 1
+    },
+    {
+      "name": "Mirage Mesa",
+      "count": 1
+    },
+    {
+      "name": "Mirkwood Bats",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 8
+    },
+    {
+      "name": "Mourner's Surprise",
+      "count": 1
+    },
+    {
+      "name": "Nasty End",
+      "count": 1
+    },
+    {
+      "name": "Nefarious Imp",
+      "count": 1
+    },
+    {
+      "name": "Nezumi Linkbreaker",
+      "count": 1
+    },
+    {
+      "name": "Nightblade Brigade",
+      "count": 1
+    },
+    {
+      "name": "Patron of the Arts",
+      "count": 1
+    },
+    {
+      "name": "Persistent Specimen",
+      "count": 1
+    },
+    {
+      "name": "Polluted Mire",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Carnarium",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Signet",
+      "count": 1
+    },
+    {
+      "name": "Reckless Lackey",
+      "count": 1
+    },
+    {
+      "name": "Rite of Consumption",
+      "count": 1
+    },
+    {
+      "name": "Rodeo Pyromancers",
+      "count": 1
+    },
+    {
+      "name": "Satyr's Cunning",
+      "count": 1
+    },
+    {
+      "name": "Shiny Impetus",
+      "count": 1
+    },
+    {
+      "name": "Shock Brigade",
+      "count": 1
+    },
+    {
+      "name": "Skewer the Critics",
+      "count": 1
+    },
+    {
+      "name": "Skirk Prospector",
+      "count": 1
+    },
+    {
+      "name": "Snarling Gorehound",
+      "count": 1
+    },
+    {
+      "name": "Soul's Fire",
+      "count": 1
+    },
+    {
+      "name": "Soulbright Flamekin",
+      "count": 1
+    },
+    {
+      "name": "Supernatural Stamina",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 6
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thriving Bluff",
+      "count": 1
+    },
+    {
+      "name": "Tragic Slip",
+      "count": 1
+    },
+    {
+      "name": "Vampire's Kiss",
+      "count": 1
+    },
+    {
+      "name": "Vector, Imperial Capital",
+      "count": 1
+    },
+    {
+      "name": "Vincent's Limit Break",
+      "count": 1
+    },
+    {
+      "name": "Voldaren Epicure",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    },
+    {
+      "name": "Witty Roastmaster",
+      "count": 1
+    },
+    {
+      "name": "Worthy Cost",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Juri, Master of the Revue",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "+1/+1 Counters",
+    "Blood",
+    "Burn",
+    "Draw",
+    "Fling",
+    "Sacrifice",
+    "Storm",
+    "Treasure",
+    "by princessinp1nk89"
+  ],
+  "hash": "5e656840465d572c",
+  "viewCount": 2077,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "B": 33,
+      "R": 30
+    },
+    "sourceCounts": {
+      "B": 14,
+      "R": 16,
+      "C": 1
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 8
+      },
+      {
+        "name": "Swamp",
+        "count": 6
+      },
+      {
+        "name": "Black Dragon Gate",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 87,
+      "totalCardCount": 87,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Cirith Ungol Patrol"
+}

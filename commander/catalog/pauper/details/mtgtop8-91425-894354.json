@@ -1,0 +1,210 @@
+{
+  "id": "mtgtop8-91425-894354",
+  "format": "pauper",
+  "name": "Urzatron",
+  "archetype": "Urzatron",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Barrels of Blasting Jelly",
+    "Blue Elemental Blast",
+    "Bojuka Bog",
+    "Bonder's Ornament",
+    "Bramble Wurm",
+    "Breath Weapon",
+    "Coalition Honor Guard",
+    "Conduit Pylons",
+    "Crop Rotation",
+    "Drownyard Lurker",
+    "Expedition Map",
+    "Fiery Cannonade",
+    "Forest",
+    "Giant's Boulder",
+    "Hydroblast",
+    "Malevolent Rumble",
+    "Nyxborn Hydra",
+    "Plunder the Trollshaws",
+    "Pulse of Murasa",
+    "Rolling Thunder",
+    "Slippery Karst",
+    "Urza's Mine",
+    "Urza's Power Plant",
+    "Urza's Tower",
+    "Vandalblast",
+    "Warped Tusker"
+  ],
+  "event": "MTGO Challenge 16",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91425&d=894354&f=PAU",
+  "mainboard": [
+    {
+      "name": "Barrels of Blasting Jelly",
+      "count": 4
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 3
+    },
+    {
+      "name": "Bramble Wurm",
+      "count": 4
+    },
+    {
+      "name": "Breath Weapon",
+      "count": 2
+    },
+    {
+      "name": "Conduit Pylons",
+      "count": 2
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 3
+    },
+    {
+      "name": "Drownyard Lurker",
+      "count": 1
+    },
+    {
+      "name": "Expedition Map",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 2
+    },
+    {
+      "name": "Giant's Boulder",
+      "count": 4
+    },
+    {
+      "name": "Malevolent Rumble",
+      "count": 4
+    },
+    {
+      "name": "Nyxborn Hydra",
+      "count": 3
+    },
+    {
+      "name": "Plunder the Trollshaws",
+      "count": 4
+    },
+    {
+      "name": "Pulse of Murasa",
+      "count": 2
+    },
+    {
+      "name": "Slippery Karst",
+      "count": 1
+    },
+    {
+      "name": "Urza's Mine",
+      "count": 4
+    },
+    {
+      "name": "Urza's Power Plant",
+      "count": 4
+    },
+    {
+      "name": "Urza's Tower",
+      "count": 4
+    },
+    {
+      "name": "Warped Tusker",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Blue Elemental Blast",
+      "count": 3
+    },
+    {
+      "name": "Breath Weapon",
+      "count": 2
+    },
+    {
+      "name": "Coalition Honor Guard",
+      "count": 2
+    },
+    {
+      "name": "Fiery Cannonade",
+      "count": 1
+    },
+    {
+      "name": "Hydroblast",
+      "count": 2
+    },
+    {
+      "name": "Rolling Thunder",
+      "count": 1
+    },
+    {
+      "name": "Vandalblast",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "2eae04f4ed2b0d14",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 16,
+      "R": 2,
+      "U": 4
+    },
+    "sourceCounts": {
+      "B": 1,
+      "G": 3,
+      "C": 12
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Urza's Mine",
+        "count": 4
+      },
+      {
+        "name": "Urza's Power Plant",
+        "count": 4
+      },
+      {
+        "name": "Urza's Tower",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Bramble Wurm"
+}

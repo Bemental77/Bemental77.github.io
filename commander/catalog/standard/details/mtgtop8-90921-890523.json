@@ -1,0 +1,191 @@
+{
+  "id": "mtgtop8-90921-890523",
+  "format": "standard",
+  "name": "Bant Airbending",
+  "archetype": "Bant Airbending",
+  "colors": [
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aang, Swift Savior",
+    "Aang, at the Crossroads",
+    "Appa, Steadfast Guardian",
+    "Bramble Familiar",
+    "Breeding Pool",
+    "Cavern of Souls",
+    "Doc Aurlock, Grizzled Genius",
+    "Formidable Speaker",
+    "Get Lost",
+    "Hallowed Fountain",
+    "Hushwood Verge",
+    "Imodane's Recruiter",
+    "Interdimensional Web Watch",
+    "Key to the Side-Door",
+    "Leatherhead, Swamp Stalker",
+    "Llanowar Elves",
+    "Plains",
+    "Rest in Peace",
+    "Seam Rip",
+    "Starting Town",
+    "Surrak, Elusive Hunter",
+    "Temple Garden",
+    "The Mind Stone"
+  ],
+  "event": "MTGO Challenge 16",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90921&d=890523&f=ST",
+  "mainboard": [
+    {
+      "name": "Aang, at the Crossroads",
+      "count": 4
+    },
+    {
+      "name": "Aang, Swift Savior",
+      "count": 4
+    },
+    {
+      "name": "Appa, Steadfast Guardian",
+      "count": 4
+    },
+    {
+      "name": "Bramble Familiar",
+      "count": 2
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 4
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 4
+    },
+    {
+      "name": "Doc Aurlock, Grizzled Genius",
+      "count": 4
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 3
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 3
+    },
+    {
+      "name": "Hushwood Verge",
+      "count": 4
+    },
+    {
+      "name": "Imodane's Recruiter",
+      "count": 1
+    },
+    {
+      "name": "Interdimensional Web Watch",
+      "count": 4
+    },
+    {
+      "name": "Key to the Side-Door",
+      "count": 2
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Starting Town",
+      "count": 4
+    },
+    {
+      "name": "Temple Garden",
+      "count": 4
+    },
+    {
+      "name": "The Mind Stone",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Get Lost",
+      "count": 3
+    },
+    {
+      "name": "Leatherhead, Swamp Stalker",
+      "count": 2
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 2
+    },
+    {
+      "name": "Seam Rip",
+      "count": 4
+    },
+    {
+      "name": "Surrak, Elusive Hunter",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "8d5858a1dbc98a64",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 21,
+      "W": 21,
+      "U": 12,
+      "R": 1
+    },
+    "sourceCounts": {
+      "G": 12,
+      "U": 7,
+      "W": 12
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "G",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Breeding Pool",
+        "count": 4
+      },
+      {
+        "name": "Cavern of Souls",
+        "count": 4
+      },
+      {
+        "name": "Hushwood Verge",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Aang, at the Crossroads"
+}

@@ -1,0 +1,188 @@
+{
+  "id": "mtgtop8-91191-892642",
+  "format": "standard",
+  "name": "Orzhov Aggro",
+  "archetype": "Orzhov Aggro",
+  "colors": [
+    "B",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abandoned Air Temple",
+    "Amalia Benavides Aguirre",
+    "Aunt May",
+    "Bleachbone Verge",
+    "Case of the Uneaten Feast",
+    "Clarion Conqueror",
+    "Concealed Courtyard",
+    "Curious Farm Animals",
+    "Elspeth, Storm Slayer",
+    "Essence Channeler",
+    "Godless Shrine",
+    "Haliya, Guided by Light",
+    "Hinterland Sanctifier",
+    "Intimidation Tactics",
+    "Leonin Vanguard",
+    "Leyline of the Void",
+    "Lunar Convocation",
+    "Plains",
+    "Pyrrhic Strike",
+    "Raise the Past",
+    "Requiting Hex",
+    "Starscape Cleric",
+    "Starting Town",
+    "Voice of Victory"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91191&d=892642&f=ST",
+  "mainboard": [
+    {
+      "name": "Abandoned Air Temple",
+      "count": 2
+    },
+    {
+      "name": "Amalia Benavides Aguirre",
+      "count": 4
+    },
+    {
+      "name": "Aunt May",
+      "count": 1
+    },
+    {
+      "name": "Bleachbone Verge",
+      "count": 2
+    },
+    {
+      "name": "Case of the Uneaten Feast",
+      "count": 4
+    },
+    {
+      "name": "Concealed Courtyard",
+      "count": 4
+    },
+    {
+      "name": "Essence Channeler",
+      "count": 3
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 4
+    },
+    {
+      "name": "Haliya, Guided by Light",
+      "count": 4
+    },
+    {
+      "name": "Hinterland Sanctifier",
+      "count": 4
+    },
+    {
+      "name": "Leonin Vanguard",
+      "count": 4
+    },
+    {
+      "name": "Lunar Convocation",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 6
+    },
+    {
+      "name": "Raise the Past",
+      "count": 3
+    },
+    {
+      "name": "Starscape Cleric",
+      "count": 3
+    },
+    {
+      "name": "Starting Town",
+      "count": 4
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Clarion Conqueror",
+      "count": 3
+    },
+    {
+      "name": "Curious Farm Animals",
+      "count": 2
+    },
+    {
+      "name": "Elspeth, Storm Slayer",
+      "count": 1
+    },
+    {
+      "name": "Intimidation Tactics",
+      "count": 2
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 3
+    },
+    {
+      "name": "Pyrrhic Strike",
+      "count": 2
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "5ef42759773f8af1",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 38,
+      "B": 11
+    },
+    "sourceCounts": {
+      "W": 18,
+      "B": 10
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 6
+      },
+      {
+        "name": "Concealed Courtyard",
+        "count": 4
+      },
+      {
+        "name": "Godless Shrine",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Raise the Past"
+}

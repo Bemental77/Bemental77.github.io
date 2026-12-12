@@ -1,0 +1,182 @@
+{
+  "id": "mtgtop8-91625-895804",
+  "format": "pauper",
+  "name": "Tron",
+  "archetype": "Tron",
+  "colors": [
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Annul",
+    "Barrels of Blasting Jelly",
+    "Bonder's Ornament",
+    "Boulderbranch Golem",
+    "Bramble Wurm",
+    "Breath Weapon",
+    "Call Damage Control",
+    "Expedition Map",
+    "Fade Away",
+    "Giant's Boulder",
+    "Island",
+    "Maelstrom Colossus",
+    "Mulldrifter",
+    "Negate",
+    "Pinnacle Kill-Ship",
+    "Sewer-veillance Cam",
+    "Tormod's Crypt",
+    "Urza's Mine",
+    "Urza's Power Plant",
+    "Urza's Tower",
+    "Vandalblast",
+    "World Map"
+  ],
+  "event": "PauperNATION - Rebound 2 @ Lyon (France)",
+  "date": "2026-10-04",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91625&d=895804&f=PAU",
+  "mainboard": [
+    {
+      "name": "Barrels of Blasting Jelly",
+      "count": 3
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 2
+    },
+    {
+      "name": "Boulderbranch Golem",
+      "count": 4
+    },
+    {
+      "name": "Bramble Wurm",
+      "count": 4
+    },
+    {
+      "name": "Expedition Map",
+      "count": 4
+    },
+    {
+      "name": "Fade Away",
+      "count": 4
+    },
+    {
+      "name": "Giant's Boulder",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 6
+    },
+    {
+      "name": "Maelstrom Colossus",
+      "count": 4
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 4
+    },
+    {
+      "name": "Pinnacle Kill-Ship",
+      "count": 4
+    },
+    {
+      "name": "Sewer-veillance Cam",
+      "count": 2
+    },
+    {
+      "name": "Urza's Mine",
+      "count": 4
+    },
+    {
+      "name": "Urza's Power Plant",
+      "count": 4
+    },
+    {
+      "name": "Urza's Tower",
+      "count": 4
+    },
+    {
+      "name": "World Map",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 4
+    },
+    {
+      "name": "Breath Weapon",
+      "count": 2
+    },
+    {
+      "name": "Call Damage Control",
+      "count": 2
+    },
+    {
+      "name": "Negate",
+      "count": 2
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 2
+    },
+    {
+      "name": "Vandalblast",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "c3869fe3689ffd1c",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 4,
+      "U": 10
+    },
+    "sourceCounts": {
+      "U": 6,
+      "C": 12
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 6
+      },
+      {
+        "name": "Urza's Mine",
+        "count": 4
+      },
+      {
+        "name": "Urza's Power Plant",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 16,
+      "totalCardCount": 16,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Maelstrom Colossus"
+}

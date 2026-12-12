@@ -1,0 +1,217 @@
+{
+  "id": "mtgtop8-90879-890223",
+  "format": "standard",
+  "name": "Orzhov Aggro",
+  "archetype": "Orzhov Aggro",
+  "colors": [
+    "B",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Amalia Benavides Aguirre",
+    "Ancient Vendetta",
+    "Aunt May",
+    "Case of the Uneaten Feast",
+    "Clarion Conqueror",
+    "Concealed Courtyard",
+    "Curious Farm Animals",
+    "Dalkovan Encampment",
+    "Deep-Cavern Bat",
+    "Duress",
+    "Enduring Innocence",
+    "Erode",
+    "Essence Channeler",
+    "Ghost Vacuum",
+    "Godless Shrine",
+    "Haliya, Guided by Light",
+    "Hinterland Sanctifier",
+    "Leonardo, Cutting Edge",
+    "Leyline of the Void",
+    "Lunar Convocation",
+    "Moseo, Vein's New Dean",
+    "Plains",
+    "Requiting Hex",
+    "Seam Rip",
+    "Shattered Sanctum",
+    "Starscape Cleric",
+    "Starting Town",
+    "Swamp",
+    "Voice of Victory"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90879&d=890223&f=ST",
+  "mainboard": [
+    {
+      "name": "Amalia Benavides Aguirre",
+      "count": 4
+    },
+    {
+      "name": "Aunt May",
+      "count": 1
+    },
+    {
+      "name": "Case of the Uneaten Feast",
+      "count": 4
+    },
+    {
+      "name": "Concealed Courtyard",
+      "count": 4
+    },
+    {
+      "name": "Curious Farm Animals",
+      "count": 1
+    },
+    {
+      "name": "Dalkovan Encampment",
+      "count": 2
+    },
+    {
+      "name": "Deep-Cavern Bat",
+      "count": 2
+    },
+    {
+      "name": "Enduring Innocence",
+      "count": 2
+    },
+    {
+      "name": "Erode",
+      "count": 2
+    },
+    {
+      "name": "Essence Channeler",
+      "count": 2
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 4
+    },
+    {
+      "name": "Haliya, Guided by Light",
+      "count": 3
+    },
+    {
+      "name": "Hinterland Sanctifier",
+      "count": 4
+    },
+    {
+      "name": "Leonardo, Cutting Edge",
+      "count": 1
+    },
+    {
+      "name": "Lunar Convocation",
+      "count": 3
+    },
+    {
+      "name": "Moseo, Vein's New Dean",
+      "count": 3
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 1
+    },
+    {
+      "name": "Shattered Sanctum",
+      "count": 4
+    },
+    {
+      "name": "Starscape Cleric",
+      "count": 3
+    },
+    {
+      "name": "Starting Town",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 2
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ancient Vendetta",
+      "count": 2
+    },
+    {
+      "name": "Clarion Conqueror",
+      "count": 2
+    },
+    {
+      "name": "Curious Farm Animals",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 4
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 2
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 2
+    },
+    {
+      "name": "Seam Rip",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "4c47a98b185089b9",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 31,
+      "B": 16
+    },
+    "sourceCounts": {
+      "B": 14,
+      "W": 16
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Concealed Courtyard",
+        "count": 4
+      },
+      {
+        "name": "Godless Shrine",
+        "count": 4
+      },
+      {
+        "name": "Shattered Sanctum",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Haliya, Guided by Light"
+}

@@ -1,0 +1,497 @@
+{
+  "id": "mtgtop8-91516-894921",
+  "format": "commander",
+  "name": "The Queen of Dale",
+  "archetype": "The Queen of Dale",
+  "colors": [
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abandoned Air Temple",
+    "Abeyance",
+    "Abolish",
+    "Aether Vial",
+    "Agatha's Soul Cauldron",
+    "Ancient Tomb",
+    "Archon of Emeria",
+    "Aven Interrupter",
+    "Aven Mindcensor",
+    "Banner of Kinship",
+    "Bennie Bracks, Zoologist",
+    "Bilbo's Gambit",
+    "Calamity's Wake",
+    "Caretaker's Talent",
+    "Cavern of Souls",
+    "Chrome Mox",
+    "City of Traitors",
+    "Coppercoat Vanguard",
+    "Cursed Totem",
+    "Damping Sphere",
+    "Deafening Silence",
+    "Delney, Streetwise Lookout",
+    "Disruptor Flute",
+    "Drannith Magistrate",
+    "Eidolon of Rhetoric",
+    "Elesh Norn, Grand Cenobite",
+    "Emeria's Call",
+    "Enduring Innocence",
+    "Enlightened Tutor",
+    "Esper Sentinel",
+    "Ethersworn Canonist",
+    "Expedition Map",
+    "Gemstone Caverns",
+    "Glowrider",
+    "Grafdigger's Cage",
+    "Helping Hand",
+    "Leonin Arbiter",
+    "Linvala, Keeper of Silence",
+    "Lotus Petal",
+    "Mana Tithe",
+    "Mana Vault",
+    "March of Otherworldly Light",
+    "Mirror Entity",
+    "Monument to Endurance",
+    "Moonshaker Cavalry",
+    "Mother of Runes",
+    "Mox Amber",
+    "Mox Diamond",
+    "Nykthos, Shrine to Nyx",
+    "Orim's Chant",
+    "Oswald Fiddlebender",
+    "Path to Exile",
+    "Pearl Medallion",
+    "Phyrexian Censor",
+    "Phyrexian Revoker",
+    "Plains",
+    "Purify the Grave",
+    "Pyre of Heroes",
+    "Ranger-Captain of Eos",
+    "Razorgrass Ambush",
+    "Restoration Magic",
+    "Sanctum Prelate",
+    "Silence",
+    "Skrelv, Defector Mite",
+    "Skullclamp",
+    "Smothering Tithe",
+    "Sol Ring",
+    "Solitude",
+    "Spirit of the Labyrinth",
+    "Springleaf Drum",
+    "Static Prison",
+    "Swords to Plowshares",
+    "Tataru Taru",
+    "Tax Collector",
+    "Thalia, Guardian of Thraben",
+    "The Queen of Dale",
+    "Thorn of Amethyst",
+    "Thraben Charm",
+    "Three Tree City",
+    "Tocasia's Welcome",
+    "Touch the Spirit Realm",
+    "Urza's Saga",
+    "Vexing Bauble",
+    "Voice of Victory",
+    "Welcoming Vampire",
+    "Witch Enchanter"
+  ],
+  "event": "Monthly cEDH Championship @ Lifelink Games (Charlottesville, VA)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91516&d=894921&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Abandoned Air Temple",
+      "count": 1
+    },
+    {
+      "name": "Abeyance",
+      "count": 1
+    },
+    {
+      "name": "Abolish",
+      "count": 1
+    },
+    {
+      "name": "Aether Vial",
+      "count": 1
+    },
+    {
+      "name": "Agatha's Soul Cauldron",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Archon of Emeria",
+      "count": 1
+    },
+    {
+      "name": "Aven Interrupter",
+      "count": 1
+    },
+    {
+      "name": "Aven Mindcensor",
+      "count": 1
+    },
+    {
+      "name": "Banner of Kinship",
+      "count": 1
+    },
+    {
+      "name": "Bennie Bracks, Zoologist",
+      "count": 1
+    },
+    {
+      "name": "Bilbo's Gambit",
+      "count": 1
+    },
+    {
+      "name": "Calamity's Wake",
+      "count": 1
+    },
+    {
+      "name": "Caretaker's Talent",
+      "count": 1
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "City of Traitors",
+      "count": 1
+    },
+    {
+      "name": "Coppercoat Vanguard",
+      "count": 1
+    },
+    {
+      "name": "Cursed Totem",
+      "count": 1
+    },
+    {
+      "name": "Damping Sphere",
+      "count": 1
+    },
+    {
+      "name": "Deafening Silence",
+      "count": 1
+    },
+    {
+      "name": "Delney, Streetwise Lookout",
+      "count": 1
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 1
+    },
+    {
+      "name": "Drannith Magistrate",
+      "count": 1
+    },
+    {
+      "name": "Eidolon of Rhetoric",
+      "count": 1
+    },
+    {
+      "name": "Elesh Norn, Grand Cenobite",
+      "count": 1
+    },
+    {
+      "name": "Emeria's Call",
+      "count": 1
+    },
+    {
+      "name": "Enduring Innocence",
+      "count": 1
+    },
+    {
+      "name": "Enlightened Tutor",
+      "count": 1
+    },
+    {
+      "name": "Esper Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Ethersworn Canonist",
+      "count": 1
+    },
+    {
+      "name": "Expedition Map",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Glowrider",
+      "count": 1
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 1
+    },
+    {
+      "name": "Helping Hand",
+      "count": 1
+    },
+    {
+      "name": "Leonin Arbiter",
+      "count": 1
+    },
+    {
+      "name": "Linvala, Keeper of Silence",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mana Tithe",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "March of Otherworldly Light",
+      "count": 1
+    },
+    {
+      "name": "Mirror Entity",
+      "count": 1
+    },
+    {
+      "name": "Monument to Endurance",
+      "count": 1
+    },
+    {
+      "name": "Moonshaker Cavalry",
+      "count": 1
+    },
+    {
+      "name": "Mother of Runes",
+      "count": 1
+    },
+    {
+      "name": "Mox Amber",
+      "count": 1
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 1
+    },
+    {
+      "name": "Nykthos, Shrine to Nyx",
+      "count": 1
+    },
+    {
+      "name": "Orim's Chant",
+      "count": 1
+    },
+    {
+      "name": "Oswald Fiddlebender",
+      "count": 1
+    },
+    {
+      "name": "Path to Exile",
+      "count": 1
+    },
+    {
+      "name": "Pearl Medallion",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Censor",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Revoker",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 15
+    },
+    {
+      "name": "Purify the Grave",
+      "count": 1
+    },
+    {
+      "name": "Pyre of Heroes",
+      "count": 1
+    },
+    {
+      "name": "Ranger-Captain of Eos",
+      "count": 1
+    },
+    {
+      "name": "Razorgrass Ambush",
+      "count": 1
+    },
+    {
+      "name": "Restoration Magic",
+      "count": 1
+    },
+    {
+      "name": "Sanctum Prelate",
+      "count": 1
+    },
+    {
+      "name": "Silence",
+      "count": 1
+    },
+    {
+      "name": "Skrelv, Defector Mite",
+      "count": 1
+    },
+    {
+      "name": "Skullclamp",
+      "count": 1
+    },
+    {
+      "name": "Smothering Tithe",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Solitude",
+      "count": 1
+    },
+    {
+      "name": "Spirit of the Labyrinth",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Static Prison",
+      "count": 1
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 1
+    },
+    {
+      "name": "Tataru Taru",
+      "count": 1
+    },
+    {
+      "name": "Tax Collector",
+      "count": 1
+    },
+    {
+      "name": "Thalia, Guardian of Thraben",
+      "count": 1
+    },
+    {
+      "name": "Thorn of Amethyst",
+      "count": 1
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 1
+    },
+    {
+      "name": "Three Tree City",
+      "count": 1
+    },
+    {
+      "name": "Tocasia's Welcome",
+      "count": 1
+    },
+    {
+      "name": "Touch the Spirit Realm",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 1
+    },
+    {
+      "name": "Welcoming Vampire",
+      "count": 1
+    },
+    {
+      "name": "Witch Enchanter",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "The Queen of Dale",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "cbd432eabd0219fa",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 66
+    },
+    "sourceCounts": {
+      "W": 16,
+      "C": 3
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 15
+      },
+      {
+        "name": "Abandoned Air Temple",
+        "count": 1
+      },
+      {
+        "name": "Ancient Tomb",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 85,
+      "totalCardCount": 85,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Moonshaker Cavalry"
+}

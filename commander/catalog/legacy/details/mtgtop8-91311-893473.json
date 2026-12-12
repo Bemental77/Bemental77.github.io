@@ -1,0 +1,226 @@
+{
+  "id": "mtgtop8-91311-893473",
+  "format": "legacy",
+  "name": "Esper Control",
+  "archetype": "Esper Control",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Brainstorm",
+    "Celestial Purge",
+    "Clarion Conqueror",
+    "Consign to Memory",
+    "Containment Priest",
+    "Daze",
+    "Flooded Strand",
+    "Force of Negation",
+    "Force of Will",
+    "Hydroblast",
+    "Island",
+    "Meticulous Archive",
+    "Misty Rainforest",
+    "Orcish Bowmasters",
+    "Phelia, Exuberant Shepherd",
+    "Polluted Delta",
+    "Ponder",
+    "Prismatic Ending",
+    "Quantum Riddler",
+    "Rest in Peace",
+    "Scrubland",
+    "Snapcaster Mage",
+    "Stifle",
+    "Swords to Plowshares",
+    "Tamiyo, Inquisitive Student",
+    "Tundra",
+    "Underground Sea",
+    "Wasteland",
+    "Wrath of the Skies"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 4,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91311&d=893473&f=LE",
+  "mainboard": [
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Daze",
+      "count": 3
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 4
+    },
+    {
+      "name": "Phelia, Exuberant Shepherd",
+      "count": 3
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 4
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Prismatic Ending",
+      "count": 1
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 4
+    },
+    {
+      "name": "Scrubland",
+      "count": 1
+    },
+    {
+      "name": "Snapcaster Mage",
+      "count": 1
+    },
+    {
+      "name": "Stifle",
+      "count": 4
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 4
+    },
+    {
+      "name": "Tamiyo, Inquisitive Student",
+      "count": 4
+    },
+    {
+      "name": "Tundra",
+      "count": 3
+    },
+    {
+      "name": "Underground Sea",
+      "count": 1
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Celestial Purge",
+      "count": 1
+    },
+    {
+      "name": "Clarion Conqueror",
+      "count": 2
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Containment Priest",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Hydroblast",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Ending",
+      "count": 1
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 2
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "a679a1199e169c3c",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 36,
+      "B": 4,
+      "W": 8
+    },
+    "sourceCounts": {
+      "U": 6,
+      "W": 5,
+      "B": 2,
+      "C": 4
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Polluted Delta",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Force of Will"
+}

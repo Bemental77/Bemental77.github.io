@@ -1,0 +1,218 @@
+{
+  "id": "mtgtop8-91114-891992",
+  "format": "standard",
+  "name": "Ub Excruciator",
+  "archetype": "Ub Excruciator",
+  "colors": [
+    "B",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Vendetta",
+    "Archenemy's Charm",
+    "Bitter Triumph",
+    "Cavern of Souls",
+    "Cruelclaw's Heist",
+    "Day of Black Sun",
+    "Deadly Cover-Up",
+    "Deceit",
+    "Disdainful Stroke",
+    "Doomsday Excruciator",
+    "Emeritus of Ideation",
+    "Flashfreeze",
+    "Ghost Vacuum",
+    "Gloomlake Verge",
+    "Harvester of Misery",
+    "Hidden Lair",
+    "M.O.D.O.K.",
+    "Negate",
+    "Oildeep Gearhulk",
+    "Qarsi Revenant",
+    "Quantum Riddler",
+    "Requiting Hex",
+    "Restless Reef",
+    "Stock Up",
+    "Strategic Betrayal",
+    "Superior Spider-Man",
+    "Swamp",
+    "Undercity Sewers",
+    "Watery Grave",
+    "Winternight Stories"
+  ],
+  "event": "RCQ @ Torre do Papel (Natal, Brazil)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91114&d=891992&f=ST",
+  "mainboard": [
+    {
+      "name": "Archenemy's Charm",
+      "count": 1
+    },
+    {
+      "name": "Bitter Triumph",
+      "count": 4
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Day of Black Sun",
+      "count": 3
+    },
+    {
+      "name": "Deadly Cover-Up",
+      "count": 1
+    },
+    {
+      "name": "Deceit",
+      "count": 4
+    },
+    {
+      "name": "Doomsday Excruciator",
+      "count": 3
+    },
+    {
+      "name": "Emeritus of Ideation",
+      "count": 4
+    },
+    {
+      "name": "Gloomlake Verge",
+      "count": 4
+    },
+    {
+      "name": "Harvester of Misery",
+      "count": 1
+    },
+    {
+      "name": "Hidden Lair",
+      "count": 2
+    },
+    {
+      "name": "M.O.D.O.K.",
+      "count": 1
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 3
+    },
+    {
+      "name": "Restless Reef",
+      "count": 4
+    },
+    {
+      "name": "Stock Up",
+      "count": 3
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 2
+    },
+    {
+      "name": "Superior Spider-Man",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 9
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Watery Grave",
+      "count": 4
+    },
+    {
+      "name": "Winternight Stories",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ancient Vendetta",
+      "count": 2
+    },
+    {
+      "name": "Cruelclaw's Heist",
+      "count": 2
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 1
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 2
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Oildeep Gearhulk",
+      "count": 2
+    },
+    {
+      "name": "Qarsi Revenant",
+      "count": 2
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "f51e4d620d1725e0",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 54,
+      "U": 29
+    },
+    "sourceCounts": {
+      "B": 22,
+      "U": 13
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 9
+      },
+      {
+        "name": "Gloomlake Verge",
+        "count": 4
+      },
+      {
+        "name": "Restless Reef",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Deceit"
+}

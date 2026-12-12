@@ -1,0 +1,251 @@
+{
+  "id": "mtgtop8-89904-882255",
+  "format": "legacy",
+  "name": "Cloudpost",
+  "archetype": "Cloudpost",
+  "colors": [
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Tomb",
+    "Argentum Masticore",
+    "Chalice of the Void",
+    "Cloudpost",
+    "Dismember",
+    "Disruptor Flute",
+    "Echoing Deeps",
+    "Eldrazi Confluence",
+    "Ensnaring Bridge",
+    "Expedition Map",
+    "Faerie Macabre",
+    "Glimmerpost",
+    "Grim Monolith",
+    "Karakas",
+    "Karn, the Great Creator",
+    "Kozilek's Command",
+    "Manifold Key",
+    "Mindbreak Trap",
+    "Mycosynth Lattice",
+    "Petrified Hamlet",
+    "Pithing Needle",
+    "Planar Nexus",
+    "Soul-Guide Lantern",
+    "Surgical Extraction",
+    "Tezzeret, Cruel Captain",
+    "The One Ring",
+    "The Tabernacle at Pendrell Vale",
+    "Tormod's Crypt",
+    "Trenchpost",
+    "Trinisphere",
+    "Ugin, Eye of the Storms",
+    "Ugin, the Ineffable",
+    "Urza's Cave",
+    "Urza's Saga",
+    "Urza's Tower",
+    "Walking Ballista"
+  ],
+  "event": "Bay Area Eternal 4K Open @ Breach the Bay 2 (San Mateo, CA)",
+  "date": "",
+  "placement": 7,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89904&d=882255&f=LE",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Chalice of the Void",
+      "count": 1
+    },
+    {
+      "name": "Cloudpost",
+      "count": 4
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 3
+    },
+    {
+      "name": "Echoing Deeps",
+      "count": 1
+    },
+    {
+      "name": "Eldrazi Confluence",
+      "count": 2
+    },
+    {
+      "name": "Expedition Map",
+      "count": 1
+    },
+    {
+      "name": "Glimmerpost",
+      "count": 2
+    },
+    {
+      "name": "Grim Monolith",
+      "count": 4
+    },
+    {
+      "name": "Karakas",
+      "count": 1
+    },
+    {
+      "name": "Karn, the Great Creator",
+      "count": 4
+    },
+    {
+      "name": "Kozilek's Command",
+      "count": 4
+    },
+    {
+      "name": "Manifold Key",
+      "count": 1
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 1
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Planar Nexus",
+      "count": 4
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    },
+    {
+      "name": "Tezzeret, Cruel Captain",
+      "count": 2
+    },
+    {
+      "name": "The One Ring",
+      "count": 3
+    },
+    {
+      "name": "The Tabernacle at Pendrell Vale",
+      "count": 1
+    },
+    {
+      "name": "Trenchpost",
+      "count": 1
+    },
+    {
+      "name": "Trinisphere",
+      "count": 3
+    },
+    {
+      "name": "Ugin, Eye of the Storms",
+      "count": 3
+    },
+    {
+      "name": "Ugin, the Ineffable",
+      "count": 1
+    },
+    {
+      "name": "Urza's Cave",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 3
+    },
+    {
+      "name": "Urza's Tower",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Argentum Masticore",
+      "count": 3
+    },
+    {
+      "name": "Dismember",
+      "count": 2
+    },
+    {
+      "name": "Ensnaring Bridge",
+      "count": 1
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 2
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 2
+    },
+    {
+      "name": "Mycosynth Lattice",
+      "count": 1
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 1
+    },
+    {
+      "name": "The One Ring",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    },
+    {
+      "name": "Walking Ballista",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "c30e642c0f2de56f",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "C": 12
+    },
+    "sourceCounts": {
+      "C": 21,
+      "W": 1
+    },
+    "landCount": 27,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "Cloudpost",
+        "count": 4
+      },
+      {
+        "name": "Planar Nexus",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 27,
+      "totalCardCount": 27,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ugin, Eye of the Storms"
+}

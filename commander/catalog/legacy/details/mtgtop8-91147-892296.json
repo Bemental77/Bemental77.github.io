@@ -1,0 +1,226 @@
+{
+  "id": "mtgtop8-91147-892296",
+  "format": "legacy",
+  "name": "Pox",
+  "archetype": "Pox",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Anger",
+    "Ashen Rider",
+    "Breakthrough",
+    "Bridge from Below",
+    "Cabal Therapy",
+    "Careful Study",
+    "Cephalid Coliseum",
+    "Dread Return",
+    "Faithless Looting",
+    "Flooded Strand",
+    "Golgari Grave-Troll",
+    "Golgari Thug",
+    "Hogaak, Arisen Necropolis",
+    "Into the Flood Maw",
+    "Island",
+    "Kiora's Dismissal",
+    "Leyline of the Void",
+    "Lion's Eye Diamond",
+    "Mountain",
+    "Narcomoeba",
+    "Otherworldly Gaze",
+    "Ox of Agonas",
+    "Poxwalkers",
+    "Scalding Tarn",
+    "Shenanigans",
+    "Stern Dismissal",
+    "Stinkweed Imp",
+    "Underground Sea",
+    "Unmask",
+    "Volcanic Island"
+  ],
+  "event": "Gones Fire 2026 - Sunday Event @ Brindas (France)",
+  "date": "",
+  "placement": 14,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91147&d=892296&f=LE",
+  "mainboard": [
+    {
+      "name": "Anger",
+      "count": 1
+    },
+    {
+      "name": "Ashen Rider",
+      "count": 1
+    },
+    {
+      "name": "Breakthrough",
+      "count": 2
+    },
+    {
+      "name": "Bridge from Below",
+      "count": 3
+    },
+    {
+      "name": "Cabal Therapy",
+      "count": 4
+    },
+    {
+      "name": "Careful Study",
+      "count": 1
+    },
+    {
+      "name": "Cephalid Coliseum",
+      "count": 4
+    },
+    {
+      "name": "Dread Return",
+      "count": 2
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 4
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Golgari Grave-Troll",
+      "count": 4
+    },
+    {
+      "name": "Golgari Thug",
+      "count": 3
+    },
+    {
+      "name": "Hogaak, Arisen Necropolis",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Lion's Eye Diamond",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Narcomoeba",
+      "count": 4
+    },
+    {
+      "name": "Otherworldly Gaze",
+      "count": 4
+    },
+    {
+      "name": "Ox of Agonas",
+      "count": 1
+    },
+    {
+      "name": "Poxwalkers",
+      "count": 3
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 4
+    },
+    {
+      "name": "Stinkweed Imp",
+      "count": 4
+    },
+    {
+      "name": "Underground Sea",
+      "count": 1
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Into the Flood Maw",
+      "count": 3
+    },
+    {
+      "name": "Kiora's Dismissal",
+      "count": 1
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 4
+    },
+    {
+      "name": "Shenanigans",
+      "count": 2
+    },
+    {
+      "name": "Stern Dismissal",
+      "count": 1
+    },
+    {
+      "name": "Unmask",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "900fb5935b3358e4",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 7,
+      "W": 2,
+      "B": 31,
+      "U": 11,
+      "G": 6
+    },
+    "sourceCounts": {
+      "U": 8,
+      "R": 3,
+      "B": 1
+    },
+    "landCount": 14,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Cephalid Coliseum",
+        "count": 4
+      },
+      {
+        "name": "Scalding Tarn",
+        "count": 4
+      },
+      {
+        "name": "Volcanic Island",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ashen Rider"
+}

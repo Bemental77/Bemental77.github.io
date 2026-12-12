@@ -1,0 +1,520 @@
+{
+  "id": "mtgtop8-90867-890092",
+  "format": "commander",
+  "name": "Leonardo da Vinci",
+  "archetype": "Leonardo da Vinci",
+  "colors": [
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abstergo Entertainment",
+    "Aetherflux Reservoir",
+    "Alhammarret's Archive",
+    "An Offer You Can't Refuse",
+    "Arcane Signet",
+    "Auton Soldier",
+    "Basalt Monolith",
+    "Borne Upon a Wind",
+    "Cavern of Souls",
+    "Chain of Vapor",
+    "Chromatic Orrery",
+    "Copy Artifact",
+    "Counterspell",
+    "Coveted Jewel",
+    "Crystal Skull, Isu Spyglass",
+    "Darksteel Citadel",
+    "Edgar, King of Figaro",
+    "Emergence Zone",
+    "Etherium Sculptor",
+    "Fabricate",
+    "Faerie Mastermind",
+    "Fellwar Stone",
+    "Flooded Strand",
+    "Flusterstorm",
+    "Force of Negation",
+    "Force of Will",
+    "Foundry Inspector",
+    "Gemstone Caverns",
+    "Gilded Drake",
+    "Gilded Lotus",
+    "God-Pharaoh's Statue",
+    "Hydroelectric Specimen",
+    "Imposter Mech",
+    "Into the Flood Maw",
+    "Iron Man, Bleeding Edge",
+    "Island",
+    "Jeweled Amulet",
+    "Karn, the Great Creator",
+    "Leonardo da Vinci",
+    "Lightning Greaves",
+    "Lotus Petal",
+    "Machine God's Effigy",
+    "Mana Drain",
+    "Mana Vault",
+    "Manifold Key",
+    "Mental Misstep",
+    "Metalworker",
+    "Minamo, School at Water's Edge",
+    "Mind Over Matter",
+    "Mindbreak Trap",
+    "Misdirection",
+    "Misty Rainforest",
+    "Mox Amber",
+    "Mox Opal",
+    "Mystic Forge",
+    "Mystic Remora",
+    "Narset's Reversal",
+    "Nexus of Becoming",
+    "Otawara, Soaring City",
+    "Pact of Negation",
+    "Phyrexian Metamorph",
+    "Planetarium of Wan Shi Tong",
+    "Polluted Delta",
+    "Ponder",
+    "Portal to Phyrexia",
+    "Preordain",
+    "Prismatic Vista",
+    "Radiant Lotus",
+    "Resculpt",
+    "Scalding Tarn",
+    "Seat of the Synod",
+    "Sensei's Divining Top",
+    "Sink into Stupor",
+    "Sol Ring",
+    "Spellskite",
+    "Strix Serenade",
+    "Submerge",
+    "Swan Song",
+    "Tezzeret the Seeker",
+    "Tezzeret, Cruel Captain",
+    "The One Ring",
+    "The Ten Rings",
+    "Thousand-Year Elixir",
+    "Thran Dynamo",
+    "Three Steps Ahead",
+    "Unwinding Clock",
+    "Urza's Saga",
+    "Urza, Lord High Artificer",
+    "Vision, Spectral Synthezoid",
+    "Voltaic Key",
+    "Whir of Invention"
+  ],
+  "event": "Commander Wars VI @ Shiny Secrets (Tijuana, Baja California, Mexico)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90867&d=890092&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Abstergo Entertainment",
+      "count": 1
+    },
+    {
+      "name": "Aetherflux Reservoir",
+      "count": 1
+    },
+    {
+      "name": "Alhammarret's Archive",
+      "count": 1
+    },
+    {
+      "name": "An Offer You Can't Refuse",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Auton Soldier",
+      "count": 1
+    },
+    {
+      "name": "Basalt Monolith",
+      "count": 1
+    },
+    {
+      "name": "Borne Upon a Wind",
+      "count": 1
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Chain of Vapor",
+      "count": 1
+    },
+    {
+      "name": "Chromatic Orrery",
+      "count": 1
+    },
+    {
+      "name": "Copy Artifact",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Coveted Jewel",
+      "count": 1
+    },
+    {
+      "name": "Crystal Skull, Isu Spyglass",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Edgar, King of Figaro",
+      "count": 1
+    },
+    {
+      "name": "Emergence Zone",
+      "count": 1
+    },
+    {
+      "name": "Etherium Sculptor",
+      "count": 1
+    },
+    {
+      "name": "Fabricate",
+      "count": 1
+    },
+    {
+      "name": "Faerie Mastermind",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 1
+    },
+    {
+      "name": "Foundry Inspector",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Gilded Drake",
+      "count": 1
+    },
+    {
+      "name": "Gilded Lotus",
+      "count": 1
+    },
+    {
+      "name": "God-Pharaoh's Statue",
+      "count": 1
+    },
+    {
+      "name": "Hydroelectric Specimen",
+      "count": 1
+    },
+    {
+      "name": "Imposter Mech",
+      "count": 1
+    },
+    {
+      "name": "Into the Flood Maw",
+      "count": 1
+    },
+    {
+      "name": "Iron Man, Bleeding Edge",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 10
+    },
+    {
+      "name": "Jeweled Amulet",
+      "count": 1
+    },
+    {
+      "name": "Karn, the Great Creator",
+      "count": 1
+    },
+    {
+      "name": "Lightning Greaves",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Machine God's Effigy",
+      "count": 1
+    },
+    {
+      "name": "Mana Drain",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Manifold Key",
+      "count": 1
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Metalworker",
+      "count": 1
+    },
+    {
+      "name": "Minamo, School at Water's Edge",
+      "count": 1
+    },
+    {
+      "name": "Mind Over Matter",
+      "count": 1
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 1
+    },
+    {
+      "name": "Misdirection",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Mox Amber",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 1
+    },
+    {
+      "name": "Mystic Forge",
+      "count": 1
+    },
+    {
+      "name": "Mystic Remora",
+      "count": 1
+    },
+    {
+      "name": "Narset's Reversal",
+      "count": 1
+    },
+    {
+      "name": "Nexus of Becoming",
+      "count": 1
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Pact of Negation",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Metamorph",
+      "count": 1
+    },
+    {
+      "name": "Planetarium of Wan Shi Tong",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Portal to Phyrexia",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Vista",
+      "count": 1
+    },
+    {
+      "name": "Radiant Lotus",
+      "count": 1
+    },
+    {
+      "name": "Resculpt",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 1
+    },
+    {
+      "name": "Sensei's Divining Top",
+      "count": 1
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Spellskite",
+      "count": 1
+    },
+    {
+      "name": "Strix Serenade",
+      "count": 1
+    },
+    {
+      "name": "Submerge",
+      "count": 1
+    },
+    {
+      "name": "Swan Song",
+      "count": 1
+    },
+    {
+      "name": "Tezzeret the Seeker",
+      "count": 1
+    },
+    {
+      "name": "Tezzeret, Cruel Captain",
+      "count": 1
+    },
+    {
+      "name": "The One Ring",
+      "count": 1
+    },
+    {
+      "name": "The Ten Rings",
+      "count": 1
+    },
+    {
+      "name": "Thousand-Year Elixir",
+      "count": 1
+    },
+    {
+      "name": "Thran Dynamo",
+      "count": 1
+    },
+    {
+      "name": "Three Steps Ahead",
+      "count": 1
+    },
+    {
+      "name": "Unwinding Clock",
+      "count": 1
+    },
+    {
+      "name": "Urza, Lord High Artificer",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Vision, Spectral Synthezoid",
+      "count": 1
+    },
+    {
+      "name": "Voltaic Key",
+      "count": 1
+    },
+    {
+      "name": "Whir of Invention",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Leonardo da Vinci",
+      "count": 1
+    }
+  ],
+  "tags": [],
+  "hash": "4af0ff0facaa28a6",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 59
+    },
+    "sourceCounts": {
+      "C": 3,
+      "U": 13
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 10
+      },
+      {
+        "name": "Abstergo Entertainment",
+        "count": 1
+      },
+      {
+        "name": "Cavern of Souls",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 90,
+      "totalCardCount": 90,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Portal to Phyrexia"
+}

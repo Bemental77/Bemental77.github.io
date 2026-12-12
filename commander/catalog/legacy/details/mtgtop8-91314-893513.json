@@ -1,0 +1,230 @@
+{
+  "id": "mtgtop8-91314-893513",
+  "format": "legacy",
+  "name": "Omni",
+  "archetype": "Omni",
+  "colors": [
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Tomb",
+    "Brain Freeze",
+    "Brainstorm",
+    "Carpet of Flowers",
+    "Consign to Memory",
+    "Cunning Wish",
+    "Emrakul, the Aeons Torn",
+    "Faerie Macabre",
+    "Firemind's Foresight",
+    "Flooded Strand",
+    "Force of Will",
+    "Forest",
+    "Hedge Maze",
+    "Impulse",
+    "Intuition",
+    "Island",
+    "Lotus Petal",
+    "Mistrise Village",
+    "Misty Rainforest",
+    "Omniscience",
+    "Ponder",
+    "Release the Ants",
+    "Shared Summons",
+    "Show and Tell",
+    "Spell Pierce",
+    "Stock Up",
+    "Surgical Extraction",
+    "Trickbind",
+    "Tropical Island",
+    "Veil of Summer",
+    "Wipe Away"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91314&d=893513&f=LE",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Cunning Wish",
+      "count": 4
+    },
+    {
+      "name": "Emrakul, the Aeons Torn",
+      "count": 3
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Hedge Maze",
+      "count": 1
+    },
+    {
+      "name": "Impulse",
+      "count": 2
+    },
+    {
+      "name": "Intuition",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 3
+    },
+    {
+      "name": "Mistrise Village",
+      "count": 2
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 4
+    },
+    {
+      "name": "Omniscience",
+      "count": 4
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Show and Tell",
+      "count": 4
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Stock Up",
+      "count": 4
+    },
+    {
+      "name": "Tropical Island",
+      "count": 2
+    },
+    {
+      "name": "Veil of Summer",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Brain Freeze",
+      "count": 1
+    },
+    {
+      "name": "Carpet of Flowers",
+      "count": 3
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 2
+    },
+    {
+      "name": "Firemind's Foresight",
+      "count": 1
+    },
+    {
+      "name": "Intuition",
+      "count": 1
+    },
+    {
+      "name": "Release the Ants",
+      "count": 1
+    },
+    {
+      "name": "Shared Summons",
+      "count": 1
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 1
+    },
+    {
+      "name": "Trickbind",
+      "count": 1
+    },
+    {
+      "name": "Wipe Away",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "acc39a898ea660d9",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 46,
+      "G": 3
+    },
+    "sourceCounts": {
+      "C": 4,
+      "G": 4,
+      "U": 7
+    },
+    "landCount": 17,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "Misty Rainforest",
+        "count": 4
+      },
+      {
+        "name": "Island",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Emrakul, the Aeons Torn"
+}

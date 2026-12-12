@@ -1,0 +1,168 @@
+{
+  "id": "mtgtop8-84870-844865",
+  "format": "modern",
+  "name": "Mono Black Necrodominance",
+  "archetype": "Mono Black Necrodominance",
+  "colors": [
+    "B",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Agadeem's Awakening",
+    "Boggart Trawler",
+    "Castle Locthwain",
+    "Dauthi Voidwalker",
+    "Dreams of Steel and Oil",
+    "Duress",
+    "Fatal Push",
+    "Fell the Profane",
+    "Force of Despair",
+    "Graveyard Trespasser",
+    "Inquisition of Kozilek",
+    "Long Goodbye",
+    "March of Wretched Sorrow",
+    "Necrodominance",
+    "Orcish Bowmasters",
+    "Shadow of Doubt",
+    "Sheoldred, the Apocalypse",
+    "Slaughter Pact",
+    "Soul Spike",
+    "Swamp",
+    "The Meathook Massacre"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 12,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=84870&d=844865&f=MO",
+  "mainboard": [
+    {
+      "name": "Agadeem's Awakening",
+      "count": 2
+    },
+    {
+      "name": "Boggart Trawler",
+      "count": 4
+    },
+    {
+      "name": "Castle Locthwain",
+      "count": 4
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Fell the Profane",
+      "count": 4
+    },
+    {
+      "name": "Graveyard Trespasser",
+      "count": 4
+    },
+    {
+      "name": "Inquisition of Kozilek",
+      "count": 4
+    },
+    {
+      "name": "March of Wretched Sorrow",
+      "count": 2
+    },
+    {
+      "name": "Necrodominance",
+      "count": 4
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 4
+    },
+    {
+      "name": "Shadow of Doubt",
+      "count": 4
+    },
+    {
+      "name": "Sheoldred, the Apocalypse",
+      "count": 4
+    },
+    {
+      "name": "Soul Spike",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 12
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dauthi Voidwalker",
+      "count": 4
+    },
+    {
+      "name": "Dreams of Steel and Oil",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Force of Despair",
+      "count": 2
+    },
+    {
+      "name": "Long Goodbye",
+      "count": 2
+    },
+    {
+      "name": "Slaughter Pact",
+      "count": 1
+    },
+    {
+      "name": "The Meathook Massacre",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "ebc02fecf589faa3",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 72,
+      "U": 8
+    },
+    "sourceCounts": {
+      "B": 16
+    },
+    "landCount": 16,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 12
+      },
+      {
+        "name": "Castle Locthwain",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 14,
+      "totalCardCount": 14,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Soul Spike"
+}

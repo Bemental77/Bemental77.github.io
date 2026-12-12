@@ -1,0 +1,168 @@
+{
+  "id": "mtgtop8-91558-895270",
+  "format": "pauper",
+  "name": "Elves",
+  "archetype": "Elves",
+  "colors": [
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Avenging Hunter",
+    "Devoted Druid",
+    "Elvish Mystic",
+    "Faerie Macabre",
+    "Forest",
+    "Fyndhorn Elves",
+    "Generous Ent",
+    "Gingerbread Cabin",
+    "Gleeful Sabotage",
+    "Lead the Stampede",
+    "Llanowar Elves",
+    "Masked Vandal",
+    "Monstrous Emergence",
+    "Mwonvuli Acid-Moss",
+    "Nyxborn Hydra",
+    "Priest of Titania",
+    "Quirion Ranger",
+    "Sagu Wildling",
+    "Scattershot Archer",
+    "Stickytongue Sentinel",
+    "Timberwatch Elf",
+    "Winding Way"
+  ],
+  "event": "Bristol League: Autumn '26 - Stage 6 @ Shredenhams (Bristol, United Kingdom)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91558&d=895270&f=PAU",
+  "mainboard": [
+    {
+      "name": "Avenging Hunter",
+      "count": 4
+    },
+    {
+      "name": "Devoted Druid",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 12
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 4
+    },
+    {
+      "name": "Generous Ent",
+      "count": 4
+    },
+    {
+      "name": "Gingerbread Cabin",
+      "count": 1
+    },
+    {
+      "name": "Lead the Stampede",
+      "count": 4
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 4
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 4
+    },
+    {
+      "name": "Nyxborn Hydra",
+      "count": 4
+    },
+    {
+      "name": "Priest of Titania",
+      "count": 4
+    },
+    {
+      "name": "Quirion Ranger",
+      "count": 4
+    },
+    {
+      "name": "Sagu Wildling",
+      "count": 1
+    },
+    {
+      "name": "Stickytongue Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Timberwatch Elf",
+      "count": 3
+    },
+    {
+      "name": "Winding Way",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Faerie Macabre",
+      "count": 4
+    },
+    {
+      "name": "Gleeful Sabotage",
+      "count": 2
+    },
+    {
+      "name": "Monstrous Emergence",
+      "count": 4
+    },
+    {
+      "name": "Mwonvuli Acid-Moss",
+      "count": 2
+    },
+    {
+      "name": "Scattershot Archer",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "2c3effaa98dabcb4",
+  "manaProfile": {
+    "colors": [
+      "G"
+    ],
+    "pipCounts": {
+      "G": 48
+    },
+    "sourceCounts": {
+      "G": 13
+    },
+    "landCount": 13,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 12
+      },
+      {
+        "name": "Gingerbread Cabin",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Generous Ent"
+}

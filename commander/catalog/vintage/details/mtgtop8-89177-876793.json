@@ -1,0 +1,285 @@
+{
+  "id": "mtgtop8-89177-876793",
+  "format": "vintage",
+  "name": "Paradoxical Outcome",
+  "archetype": "Paradoxical Outcome",
+  "colors": [
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancestral Recall",
+    "Ancient Tomb",
+    "Argentum Masticore",
+    "Black Lotus",
+    "Chalice of the Void",
+    "Coveted Jewel",
+    "Defense Grid",
+    "Force of Negation",
+    "Force of Will",
+    "Grim Monolith",
+    "Interdimensional Web Watch",
+    "Island",
+    "Karn, the Great Creator",
+    "Lodestone Golem",
+    "Mana Crypt",
+    "Mana Vault",
+    "Manifold Key",
+    "Mishra's Workshop",
+    "Mox Emerald",
+    "Mox Jet",
+    "Mox Opal",
+    "Mox Pearl",
+    "Mox Ruby",
+    "Mox Sapphire",
+    "Paradoxical Outcome",
+    "Phyrexian Metamorph",
+    "Sensei's Divining Top",
+    "Sink into Stupor",
+    "Sol Ring",
+    "Soul-Guide Lantern",
+    "Tezzeret, Cruel Captain",
+    "The One Ring",
+    "Time Vault",
+    "Time Walk",
+    "Tinker",
+    "Tolarian Academy",
+    "Tormod's Crypt",
+    "Trinisphere",
+    "Urza's Saga",
+    "Vexing Bauble",
+    "Void Mirror"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89177&d=876793&f=VI",
+  "mainboard": [
+    {
+      "name": "Ancestral Recall",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Black Lotus",
+      "count": 1
+    },
+    {
+      "name": "Coveted Jewel",
+      "count": 2
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Grim Monolith",
+      "count": 2
+    },
+    {
+      "name": "Interdimensional Web Watch",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 3
+    },
+    {
+      "name": "Karn, the Great Creator",
+      "count": 1
+    },
+    {
+      "name": "Mana Crypt",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Manifold Key",
+      "count": 1
+    },
+    {
+      "name": "Mishra's Workshop",
+      "count": 4
+    },
+    {
+      "name": "Mox Emerald",
+      "count": 1
+    },
+    {
+      "name": "Mox Jet",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 1
+    },
+    {
+      "name": "Mox Pearl",
+      "count": 1
+    },
+    {
+      "name": "Mox Ruby",
+      "count": 1
+    },
+    {
+      "name": "Mox Sapphire",
+      "count": 1
+    },
+    {
+      "name": "Paradoxical Outcome",
+      "count": 4
+    },
+    {
+      "name": "Phyrexian Metamorph",
+      "count": 4
+    },
+    {
+      "name": "Sensei's Divining Top",
+      "count": 1
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 4
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Tezzeret, Cruel Captain",
+      "count": 3
+    },
+    {
+      "name": "The One Ring",
+      "count": 4
+    },
+    {
+      "name": "Time Vault",
+      "count": 1
+    },
+    {
+      "name": "Time Walk",
+      "count": 1
+    },
+    {
+      "name": "Tinker",
+      "count": 1
+    },
+    {
+      "name": "Tolarian Academy",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Argentum Masticore",
+      "count": 4
+    },
+    {
+      "name": "Chalice of the Void",
+      "count": 1
+    },
+    {
+      "name": "Defense Grid",
+      "count": 2
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Lodestone Golem",
+      "count": 1
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    },
+    {
+      "name": "Trinisphere",
+      "count": 1
+    },
+    {
+      "name": "Void Mirror",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "686a4ea8465b2442",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 24
+    },
+    "sourceCounts": {
+      "C": 9,
+      "U": 3
+    },
+    "landCount": 12,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "Mishra's Workshop",
+        "count": 4
+      },
+      {
+        "name": "Island",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 32,
+      "unresolvedCardNames": [
+        "Ancestral Recall",
+        "Black Lotus",
+        "Mana Crypt",
+        "Mox Emerald",
+        "Mox Jet",
+        "Mox Pearl",
+        "Mox Ruby",
+        "Mox Sapphire",
+        "Time Vault",
+        "Time Walk",
+        "Tinker",
+        "Tolarian Academy"
+      ],
+      "complete": false
+    }
+  },
+  "artCard": "Coveted Jewel"
+}

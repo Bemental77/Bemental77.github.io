@@ -1,0 +1,227 @@
+{
+  "id": "mtgtop8-91345-893775",
+  "format": "modern",
+  "name": "UR Murktide",
+  "archetype": "UR Murktide",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Blood Moon",
+    "Consign to Memory",
+    "Counterspell",
+    "Dragon's Rage Channeler",
+    "Expressive Iteration",
+    "Fire Magic",
+    "Flooded Strand",
+    "Force of Negation",
+    "Hurkyl's Recall",
+    "Lightning Bolt",
+    "Meltdown",
+    "Mishra's Bauble",
+    "Misty Rainforest",
+    "Murktide Regent",
+    "Mystical Dispute",
+    "Obsidian Charmaw",
+    "Polluted Delta",
+    "Preordain",
+    "Ragavan, Nimble Pilferer",
+    "Scalding Tarn",
+    "Sink into Stupor",
+    "Snow-Covered Island",
+    "Spell Pierce",
+    "Spell Snare",
+    "Spirebluff Canal",
+    "Steam Vents",
+    "Stern Scolding",
+    "Subtlety",
+    "Surgical Extraction",
+    "Thundering Falls",
+    "Unholy Heat"
+  ],
+  "event": "The 6th Dream King @ Chiba (Japan)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91345&d=893775&f=MO",
+  "mainboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 3
+    },
+    {
+      "name": "Dragon's Rage Channeler",
+      "count": 4
+    },
+    {
+      "name": "Expressive Iteration",
+      "count": 4
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 2
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 3
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 4
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Murktide Regent",
+      "count": 3
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 4
+    },
+    {
+      "name": "Ragavan, Nimble Pilferer",
+      "count": 4
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 4
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 3
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Spell Snare",
+      "count": 3
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 3
+    },
+    {
+      "name": "Steam Vents",
+      "count": 3
+    },
+    {
+      "name": "Subtlety",
+      "count": 2
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Unholy Heat",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Blood Moon",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Fire Magic",
+      "count": 1
+    },
+    {
+      "name": "Hurkyl's Recall",
+      "count": 1
+    },
+    {
+      "name": "Meltdown",
+      "count": 2
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 3
+    },
+    {
+      "name": "Obsidian Charmaw",
+      "count": 2
+    },
+    {
+      "name": "Stern Scolding",
+      "count": 1
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "a51b6be48a9f5429",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 33,
+      "R": 19
+    },
+    "sourceCounts": {
+      "U": 10,
+      "R": 7
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Scalding Tarn",
+        "count": 4
+      },
+      {
+        "name": "Snow-Covered Island",
+        "count": 3
+      },
+      {
+        "name": "Spirebluff Canal",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Murktide Regent"
+}

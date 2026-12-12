@@ -1,0 +1,225 @@
+{
+  "id": "mtgtop8-91432-894423",
+  "format": "legacy",
+  "name": "Dimir Bilbo",
+  "archetype": "Dimir Bilbo",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Bilbo, Thief in the Night",
+    "Bloodchief's Thirst",
+    "Bloodstained Mire",
+    "Brainstorm",
+    "Brazen Borrower",
+    "Consign to Memory",
+    "Daze",
+    "Fatal Push",
+    "Flooded Strand",
+    "Force of Negation",
+    "Force of Will",
+    "Kaito, Bane of Nightmares",
+    "Marsh Flats",
+    "Massacre",
+    "Mishra's Bauble",
+    "Moonshadow",
+    "Nethergoyf",
+    "Nihil Spellbomb",
+    "Orcish Bowmasters",
+    "Polluted Delta",
+    "Ponder",
+    "Scalding Tarn",
+    "Snuff Out",
+    "Thoughtseize",
+    "Undercity Sewers",
+    "Underground Sea",
+    "Verdant Catacombs",
+    "Wasteland",
+    "Watery Grave"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91432&d=894423&f=LE",
+  "mainboard": [
+    {
+      "name": "Bilbo, Thief in the Night",
+      "count": 3
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Daze",
+      "count": 4
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Kaito, Bane of Nightmares",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 4
+    },
+    {
+      "name": "Moonshadow",
+      "count": 4
+    },
+    {
+      "name": "Nethergoyf",
+      "count": 4
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 2
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 4
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 3
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Underground Sea",
+      "count": 4
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 1
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    },
+    {
+      "name": "Watery Grave",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Bloodchief's Thirst",
+      "count": 1
+    },
+    {
+      "name": "Brazen Borrower",
+      "count": 2
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Massacre",
+      "count": 2
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 2
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 2
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "73a02a0a222fdf27",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 24,
+      "B": 18
+    },
+    "sourceCounts": {
+      "B": 6,
+      "U": 6,
+      "C": 4
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "B",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Polluted Delta",
+        "count": 4
+      },
+      {
+        "name": "Underground Sea",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Force of Will"
+}

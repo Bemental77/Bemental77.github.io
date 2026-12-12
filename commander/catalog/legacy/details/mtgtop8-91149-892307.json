@@ -1,0 +1,240 @@
+{
+  "id": "mtgtop8-91149-892307",
+  "format": "legacy",
+  "name": "UR Delver",
+  "archetype": "UR Delver",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Brainstorm",
+    "Brazen Borrower",
+    "Chain Lightning",
+    "Consign to Memory",
+    "Counterbalance",
+    "Daze",
+    "Delver of Secrets",
+    "Dragon's Rage Channeler",
+    "Flooded Strand",
+    "Flow State",
+    "Force of Negation",
+    "Force of Will",
+    "Grafdigger's Cage",
+    "Hydroblast",
+    "Island",
+    "Lightning Bolt",
+    "Meltdown",
+    "Mishra's Bauble",
+    "Misty Rainforest",
+    "Murktide Regent",
+    "Null Rod",
+    "Polluted Delta",
+    "Ponder",
+    "Preordain",
+    "Price of Progress",
+    "Pyroblast",
+    "Red Elemental Blast",
+    "Scalding Tarn",
+    "Surgical Extraction",
+    "Thundering Falls",
+    "Unholy Heat",
+    "Volcanic Island",
+    "Wasteland"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91149&d=892307&f=LE",
+  "mainboard": [
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Brazen Borrower",
+      "count": 1
+    },
+    {
+      "name": "Chain Lightning",
+      "count": 1
+    },
+    {
+      "name": "Daze",
+      "count": 4
+    },
+    {
+      "name": "Delver of Secrets",
+      "count": 4
+    },
+    {
+      "name": "Dragon's Rage Channeler",
+      "count": 4
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 2
+    },
+    {
+      "name": "Flow State",
+      "count": 4
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 2
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 2
+    },
+    {
+      "name": "Murktide Regent",
+      "count": 3
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 4
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 4
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Counterbalance",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 1
+    },
+    {
+      "name": "Hydroblast",
+      "count": 1
+    },
+    {
+      "name": "Meltdown",
+      "count": 1
+    },
+    {
+      "name": "Null Rod",
+      "count": 1
+    },
+    {
+      "name": "Price of Progress",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 2
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 1
+    },
+    {
+      "name": "Unholy Heat",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "3dfb4e2fcebb77ee",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 40,
+      "R": 9
+    },
+    "sourceCounts": {
+      "U": 6,
+      "R": 5,
+      "C": 4
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Scalding Tarn",
+        "count": 4
+      },
+      {
+        "name": "Volcanic Island",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Murktide Regent"
+}

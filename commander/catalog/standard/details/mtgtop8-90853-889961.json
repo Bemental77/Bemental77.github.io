@@ -1,0 +1,235 @@
+{
+  "id": "mtgtop8-90853-889961",
+  "format": "standard",
+  "name": "Jund Sacrifice",
+  "archetype": "Jund Sacrifice",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Biotech Specialist",
+    "Blazemire Verge",
+    "Blood Crypt",
+    "Blooming Marsh",
+    "Callous Inspector",
+    "Chandra, Spark Hunter",
+    "Deadly Precision",
+    "Duress",
+    "Forest",
+    "Fountainport",
+    "Gene Pollinator",
+    "Greedy Freebooter",
+    "Lively Dirge",
+    "Mutagen Man, Living Ooze",
+    "Obsessive Pursuit",
+    "Ouroboroid",
+    "Overgrown Tomb",
+    "Professor Dellian Fel",
+    "Sentinel of the Nameless City",
+    "Shoot the Sheriff",
+    "Starting Town",
+    "Stomping Ground",
+    "Strategic Betrayal",
+    "Surrak, Elusive Hunter",
+    "Swamp",
+    "Tersa Lightshatter",
+    "The Ooze",
+    "The Sackville-Bagginses",
+    "Umbral Collar Zealot",
+    "Urgent Necropsy",
+    "Vicious Rivalry",
+    "Wastewood Verge"
+  ],
+  "event": "MTGO Challenge 16",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90853&d=889961&f=ST",
+  "mainboard": [
+    {
+      "name": "Biotech Specialist",
+      "count": 4
+    },
+    {
+      "name": "Blazemire Verge",
+      "count": 2
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 1
+    },
+    {
+      "name": "Blooming Marsh",
+      "count": 4
+    },
+    {
+      "name": "Callous Inspector",
+      "count": 2
+    },
+    {
+      "name": "Deadly Precision",
+      "count": 3
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Fountainport",
+      "count": 1
+    },
+    {
+      "name": "Gene Pollinator",
+      "count": 4
+    },
+    {
+      "name": "Greedy Freebooter",
+      "count": 4
+    },
+    {
+      "name": "Lively Dirge",
+      "count": 4
+    },
+    {
+      "name": "Mutagen Man, Living Ooze",
+      "count": 2
+    },
+    {
+      "name": "Obsessive Pursuit",
+      "count": 4
+    },
+    {
+      "name": "Ouroboroid",
+      "count": 1
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 2
+    },
+    {
+      "name": "Sentinel of the Nameless City",
+      "count": 1
+    },
+    {
+      "name": "Starting Town",
+      "count": 4
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Tersa Lightshatter",
+      "count": 1
+    },
+    {
+      "name": "The Sackville-Bagginses",
+      "count": 4
+    },
+    {
+      "name": "Umbral Collar Zealot",
+      "count": 4
+    },
+    {
+      "name": "Wastewood Verge",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Chandra, Spark Hunter",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Professor Dellian Fel",
+      "count": 1
+    },
+    {
+      "name": "Shoot the Sheriff",
+      "count": 2
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 3
+    },
+    {
+      "name": "Surrak, Elusive Hunter",
+      "count": 1
+    },
+    {
+      "name": "The Ooze",
+      "count": 2
+    },
+    {
+      "name": "Urgent Necropsy",
+      "count": 1
+    },
+    {
+      "name": "Vicious Rivalry",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "57a861beea44bd56",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 5,
+      "G": 15,
+      "B": 25
+    },
+    "sourceCounts": {
+      "B": 12,
+      "R": 7,
+      "G": 13,
+      "C": 1
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Blooming Marsh",
+        "count": 4
+      },
+      {
+        "name": "Starting Town",
+        "count": 4
+      },
+      {
+        "name": "Stomping Ground",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ouroboroid"
+}

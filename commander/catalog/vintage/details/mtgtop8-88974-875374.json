@@ -1,0 +1,297 @@
+{
+  "id": "mtgtop8-88974-875374",
+  "format": "vintage",
+  "name": "BUG Midrange",
+  "archetype": "BUG Midrange",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrupt Decay",
+    "Ancestral Recall",
+    "Bayou",
+    "Black Lotus",
+    "Brainstorm",
+    "Collector Ouphe",
+    "Consign to Memory",
+    "Dauthi Voidwalker",
+    "Deathrite Shaman",
+    "Demonic Tutor",
+    "Dig Through Time",
+    "Fatal Push",
+    "Force of Negation",
+    "Force of Will",
+    "Gitaxian Probe",
+    "Grafdigger's Cage",
+    "Lórien Revealed",
+    "Mental Misstep",
+    "Mindbreak Trap",
+    "Misty Rainforest",
+    "Mox Emerald",
+    "Mox Jet",
+    "Mox Sapphire",
+    "Mystical Dispute",
+    "Polluted Delta",
+    "Psychic Frog",
+    "Seal of Primordium",
+    "Sheoldred's Edict",
+    "Snuff Out",
+    "Spell Pierce",
+    "Stock Up",
+    "Strip Mine",
+    "The Tabernacle at Pendrell Vale",
+    "Time Walk",
+    "Tormod's Crypt",
+    "Treasure Cruise",
+    "Tropical Island",
+    "Undercity Sewers",
+    "Underground Sea",
+    "Urza's Saga",
+    "Verdant Catacombs",
+    "Wasteland"
+  ],
+  "event": "God of Vintage Trial @ TC (Tokyo, Japan)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=88974&d=875374&f=VI",
+  "mainboard": [
+    {
+      "name": "Abrupt Decay",
+      "count": 2
+    },
+    {
+      "name": "Ancestral Recall",
+      "count": 1
+    },
+    {
+      "name": "Bayou",
+      "count": 1
+    },
+    {
+      "name": "Black Lotus",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Collector Ouphe",
+      "count": 4
+    },
+    {
+      "name": "Deathrite Shaman",
+      "count": 3
+    },
+    {
+      "name": "Demonic Tutor",
+      "count": 1
+    },
+    {
+      "name": "Dig Through Time",
+      "count": 1
+    },
+    {
+      "name": "Fatal Push",
+      "count": 2
+    },
+    {
+      "name": "Force of Negation",
+      "count": 3
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 2
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 2
+    },
+    {
+      "name": "Mox Emerald",
+      "count": 1
+    },
+    {
+      "name": "Mox Jet",
+      "count": 1
+    },
+    {
+      "name": "Mox Sapphire",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 2
+    },
+    {
+      "name": "Psychic Frog",
+      "count": 4
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Stock Up",
+      "count": 2
+    },
+    {
+      "name": "Strip Mine",
+      "count": 1
+    },
+    {
+      "name": "Time Walk",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Tropical Island",
+      "count": 2
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Underground Sea",
+      "count": 3
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 2
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Dauthi Voidwalker",
+      "count": 1
+    },
+    {
+      "name": "Fatal Push",
+      "count": 1
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 2
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 2
+    },
+    {
+      "name": "Seal of Primordium",
+      "count": 1
+    },
+    {
+      "name": "Sheoldred's Edict",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "The Tabernacle at Pendrell Vale",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "3450f0a27029780b",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 12,
+      "G": 9,
+      "U": 34
+    },
+    "sourceCounts": {
+      "B": 5,
+      "G": 3,
+      "C": 6,
+      "U": 6
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "C",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Wasteland",
+        "count": 4
+      },
+      {
+        "name": "Underground Sea",
+        "count": 3
+      },
+      {
+        "name": "Misty Rainforest",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 27,
+      "totalCardCount": 33,
+      "unresolvedCardNames": [
+        "Ancestral Recall",
+        "Black Lotus",
+        "Mox Emerald",
+        "Mox Jet",
+        "Mox Sapphire",
+        "Time Walk"
+      ],
+      "complete": false
+    }
+  },
+  "artCard": "Dig Through Time"
+}

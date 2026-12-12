@@ -1,0 +1,300 @@
+{
+  "id": "mtgtop8-89088-876117",
+  "format": "vintage",
+  "name": "Dimir Lurrus",
+  "archetype": "Dimir Lurrus",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancestral Recall",
+    "Black Lotus",
+    "Brainstorm",
+    "Consign to Memory",
+    "Demonic Tutor",
+    "Dig Through Time",
+    "Dismember",
+    "Dress Down",
+    "Fatal Push",
+    "Feed the Swarm",
+    "Flooded Strand",
+    "Force of Negation",
+    "Force of Will",
+    "Gitaxian Probe",
+    "Grafdigger's Cage",
+    "Island",
+    "Lórien Revealed",
+    "Mental Misstep",
+    "Mishra's Bauble",
+    "Mox Jet",
+    "Mox Sapphire",
+    "Mystical Dispute",
+    "Nihil Spellbomb",
+    "Null Rod",
+    "Orcish Bowmasters",
+    "Polluted Delta",
+    "Psychic Frog",
+    "Snapcaster Mage",
+    "Snuff Out",
+    "Spell Pierce",
+    "Stock Up",
+    "Strip Mine",
+    "Swamp",
+    "The Tabernacle at Pendrell Vale",
+    "Time Walk",
+    "Tormod's Crypt",
+    "Treasure Cruise",
+    "Undercity Sewers",
+    "Underground Sea",
+    "Urza's Saga",
+    "Wasteland"
+  ],
+  "event": "High Noon II @ ZenithTCG (Dallas, TX)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89088&d=876117&f=VI",
+  "mainboard": [
+    {
+      "name": "Ancestral Recall",
+      "count": 1
+    },
+    {
+      "name": "Black Lotus",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Demonic Tutor",
+      "count": 1
+    },
+    {
+      "name": "Dig Through Time",
+      "count": 1
+    },
+    {
+      "name": "Dress Down",
+      "count": 1
+    },
+    {
+      "name": "Fatal Push",
+      "count": 3
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 4
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Mox Jet",
+      "count": 1
+    },
+    {
+      "name": "Mox Sapphire",
+      "count": 1
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Null Rod",
+      "count": 1
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 4
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 4
+    },
+    {
+      "name": "Psychic Frog",
+      "count": 4
+    },
+    {
+      "name": "Snapcaster Mage",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 3
+    },
+    {
+      "name": "Stock Up",
+      "count": 1
+    },
+    {
+      "name": "Strip Mine",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Time Walk",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Underground Sea",
+      "count": 4
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Dismember",
+      "count": 1
+    },
+    {
+      "name": "Fatal Push",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 2
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 2
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Null Rod",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "The Tabernacle at Pendrell Vale",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "68143d7bcdfbf9dc",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 36,
+      "B": 12
+    },
+    "sourceCounts": {
+      "U": 6,
+      "C": 6,
+      "B": 6
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "U",
+      "C",
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Polluted Delta",
+        "count": 4
+      },
+      {
+        "name": "Underground Sea",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 29,
+      "totalCardCount": 34,
+      "unresolvedCardNames": [
+        "Ancestral Recall",
+        "Black Lotus",
+        "Mox Jet",
+        "Mox Sapphire",
+        "Time Walk"
+      ],
+      "complete": false
+    }
+  },
+  "artCard": "Dig Through Time"
+}

@@ -1,0 +1,252 @@
+{
+  "id": "mtgtop8-91360-893866",
+  "format": "legacy",
+  "name": "Omni",
+  "archetype": "Omni",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Tomb",
+    "Atraxa, Grand Unifier",
+    "Auroral Procession",
+    "Brainstorm",
+    "Carpet of Flowers",
+    "Consign to Memory",
+    "Cunning Wish",
+    "Disruptor Flute",
+    "Dress Down",
+    "Echoing Truth",
+    "Emrakul, the Aeons Torn",
+    "Firemind's Foresight",
+    "Force of Will",
+    "Forest",
+    "Grafdigger's Cage",
+    "Hedge Maze",
+    "Heritage Reclamation",
+    "Intuition",
+    "Island",
+    "Lotus Petal",
+    "Mistrise Village",
+    "Misty Rainforest",
+    "Omniscience",
+    "Planar Genesis",
+    "Ponder",
+    "Scalding Tarn",
+    "Shared Summons",
+    "Show and Tell",
+    "Sink into Stupor",
+    "Spell Pierce",
+    "Stock Up",
+    "Sublime Epiphany",
+    "Surgical Extraction",
+    "Tropical Island",
+    "Veil of Summer"
+  ],
+  "event": "1° Tappa Tigullio League 2026/27 @ Bocciofila Comunale Chiavarese (Italy)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91360&d=893866&f=LE",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Atraxa, Grand Unifier",
+      "count": 1
+    },
+    {
+      "name": "Auroral Procession",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Cunning Wish",
+      "count": 3
+    },
+    {
+      "name": "Emrakul, the Aeons Torn",
+      "count": 2
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Hedge Maze",
+      "count": 1
+    },
+    {
+      "name": "Intuition",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 3
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 2
+    },
+    {
+      "name": "Mistrise Village",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 4
+    },
+    {
+      "name": "Omniscience",
+      "count": 4
+    },
+    {
+      "name": "Planar Genesis",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 2
+    },
+    {
+      "name": "Show and Tell",
+      "count": 4
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Stock Up",
+      "count": 4
+    },
+    {
+      "name": "Tropical Island",
+      "count": 2
+    },
+    {
+      "name": "Veil of Summer",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Carpet of Flowers",
+      "count": 3
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 2
+    },
+    {
+      "name": "Dress Down",
+      "count": 1
+    },
+    {
+      "name": "Echoing Truth",
+      "count": 1
+    },
+    {
+      "name": "Firemind's Foresight",
+      "count": 1
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 1
+    },
+    {
+      "name": "Heritage Reclamation",
+      "count": 1
+    },
+    {
+      "name": "Shared Summons",
+      "count": 1
+    },
+    {
+      "name": "Sublime Epiphany",
+      "count": 1
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "a1e25b771ed4a77b",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 7,
+      "W": 1,
+      "U": 47,
+      "B": 1
+    },
+    "sourceCounts": {
+      "C": 4,
+      "G": 4,
+      "U": 7
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "Misty Rainforest",
+        "count": 4
+      },
+      {
+        "name": "Island",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Emrakul, the Aeons Torn"
+}

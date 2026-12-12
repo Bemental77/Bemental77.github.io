@@ -1,0 +1,196 @@
+{
+  "id": "mtgtop8-91474-894693",
+  "format": "pauper",
+  "name": "Esper Affinity",
+  "archetype": "Esper Affinity",
+  "colors": [
+    "B",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Den",
+    "Arms of Hadar",
+    "Baleful Strix",
+    "Blood Fountain",
+    "Cryogen Relic",
+    "Dispatch",
+    "Duress",
+    "Dust to Dust",
+    "Extract a Confession",
+    "Giant's Boulder",
+    "Glint Hawk",
+    "Goldmire Bridge",
+    "Grim Bauble",
+    "Hydroblast",
+    "Mistvault Bridge",
+    "Myr Enforcer",
+    "Nihil Spellbomb",
+    "Razortide Bridge",
+    "Reckoner's Bargain",
+    "Refurbished Familiar",
+    "Seat of the Synod",
+    "Thoughtcast",
+    "Utrom Monitor",
+    "Vault of Whispers"
+  ],
+  "event": "Mont Weekly Event @ Mont CardShop (Campinas, Brazil)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91474&d=894693&f=PAU",
+  "mainboard": [
+    {
+      "name": "Ancient Den",
+      "count": 3
+    },
+    {
+      "name": "Baleful Strix",
+      "count": 3
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 2
+    },
+    {
+      "name": "Cryogen Relic",
+      "count": 4
+    },
+    {
+      "name": "Dispatch",
+      "count": 4
+    },
+    {
+      "name": "Giant's Boulder",
+      "count": 4
+    },
+    {
+      "name": "Glint Hawk",
+      "count": 4
+    },
+    {
+      "name": "Goldmire Bridge",
+      "count": 2
+    },
+    {
+      "name": "Mistvault Bridge",
+      "count": 4
+    },
+    {
+      "name": "Myr Enforcer",
+      "count": 4
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 2
+    },
+    {
+      "name": "Razortide Bridge",
+      "count": 3
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 2
+    },
+    {
+      "name": "Refurbished Familiar",
+      "count": 4
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 4
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 4
+    },
+    {
+      "name": "Utrom Monitor",
+      "count": 4
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Arms of Hadar",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Dust to Dust",
+      "count": 3
+    },
+    {
+      "name": "Extract a Confession",
+      "count": 2
+    },
+    {
+      "name": "Grim Bauble",
+      "count": 1
+    },
+    {
+      "name": "Hydroblast",
+      "count": 4
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "31a5a229a79bfdc1",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 15,
+      "B": 11,
+      "W": 8
+    },
+    "sourceCounts": {
+      "W": 8,
+      "B": 9,
+      "U": 11
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mistvault Bridge",
+        "count": 4
+      },
+      {
+        "name": "Seat of the Synod",
+        "count": 4
+      },
+      {
+        "name": "Ancient Den",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Myr Enforcer"
+}

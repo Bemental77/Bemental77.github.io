@@ -1,0 +1,240 @@
+{
+  "id": "mtgtop8-91193-892666",
+  "format": "standard",
+  "name": "UW Control",
+  "archetype": "UW Control",
+  "colors": [
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Agna Qel'a",
+    "Annul",
+    "Captain Marvel, Earth's Protector",
+    "Consult the Star Charts",
+    "Day of Judgment",
+    "Demolition Field",
+    "Disdainful Stroke",
+    "Erode",
+    "Flashfreeze",
+    "Floodfarm Verge",
+    "Fountainport",
+    "Get Lost",
+    "Get Out",
+    "Glen Elendra's Answer",
+    "Hallowed Fountain",
+    "Island",
+    "Kutzil's Flanker",
+    "Marang River Regent",
+    "Negate",
+    "Petrified Hamlet",
+    "Pinnacle Starcage",
+    "Plains",
+    "Rest in Peace",
+    "Restless Anchorage",
+    "Settle the Wreckage",
+    "Spell Snare",
+    "Spider-Sense",
+    "The Mind Stone",
+    "Three Steps Ahead",
+    "Tishana's Tidebinder",
+    "Torpor Orb",
+    "Ultima",
+    "Wan Shi Tong, Librarian"
+  ],
+  "event": "RCQ @ Mox Boarding House (Portland, OR)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91193&d=892666&f=ST",
+  "mainboard": [
+    {
+      "name": "Agna Qel'a",
+      "count": 1
+    },
+    {
+      "name": "Captain Marvel, Earth's Protector",
+      "count": 1
+    },
+    {
+      "name": "Consult the Star Charts",
+      "count": 4
+    },
+    {
+      "name": "Day of Judgment",
+      "count": 2
+    },
+    {
+      "name": "Demolition Field",
+      "count": 3
+    },
+    {
+      "name": "Erode",
+      "count": 3
+    },
+    {
+      "name": "Floodfarm Verge",
+      "count": 4
+    },
+    {
+      "name": "Fountainport",
+      "count": 1
+    },
+    {
+      "name": "Get Lost",
+      "count": 4
+    },
+    {
+      "name": "Get Out",
+      "count": 2
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 4
+    },
+    {
+      "name": "Kutzil's Flanker",
+      "count": 2
+    },
+    {
+      "name": "Marang River Regent",
+      "count": 2
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 2
+    },
+    {
+      "name": "Pinnacle Starcage",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 4
+    },
+    {
+      "name": "Restless Anchorage",
+      "count": 3
+    },
+    {
+      "name": "Settle the Wreckage",
+      "count": 3
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "The Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Three Steps Ahead",
+      "count": 4
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 1
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 2
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 1
+    },
+    {
+      "name": "Glen Elendra's Answer",
+      "count": 2
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 1
+    },
+    {
+      "name": "Spider-Sense",
+      "count": 1
+    },
+    {
+      "name": "Tishana's Tidebinder",
+      "count": 1
+    },
+    {
+      "name": "Torpor Orb",
+      "count": 2
+    },
+    {
+      "name": "Ultima",
+      "count": 2
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "6f47172e54f5eb54",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 26,
+      "U": 22
+    },
+    "sourceCounts": {
+      "U": 16,
+      "C": 6,
+      "W": 15
+    },
+    "landCount": 26,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Floodfarm Verge",
+        "count": 4
+      },
+      {
+        "name": "Hallowed Fountain",
+        "count": 4
+      },
+      {
+        "name": "Island",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Marang River Regent"
+}

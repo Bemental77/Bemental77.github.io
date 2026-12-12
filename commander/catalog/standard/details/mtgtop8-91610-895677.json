@@ -1,0 +1,206 @@
+{
+  "id": "mtgtop8-91610-895677",
+  "format": "standard",
+  "name": "Uw Oculus",
+  "archetype": "Uw Oculus",
+  "colors": [
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Abandoned Air Temple",
+    "Abhorrent Oculus",
+    "Agna Qel'a",
+    "Clarion Conqueror",
+    "Cosmogrand Zenith",
+    "Disdainful Stroke",
+    "Flashfreeze",
+    "Floodfarm Verge",
+    "Get Lost",
+    "Hallowed Fountain",
+    "Helping Hand",
+    "Island",
+    "Leonardo's Technique",
+    "Meticulous Archive",
+    "Most Decrepit Old Bird",
+    "No More Lies",
+    "Picklock Prankster",
+    "Plains",
+    "Practiced Offense",
+    "Requisition Raid",
+    "Seasoned Cryomancer",
+    "Soul-Guide Lantern",
+    "Spell Pierce",
+    "Spider-Sense",
+    "The Eagles Are Coming!",
+    "Torpor Orb",
+    "Winternight Stories"
+  ],
+  "event": "RCQ @ Recess Games (North Olmsted, OH)",
+  "date": "2026-10-03",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91610&d=895677&f=ST",
+  "mainboard": [
+    {
+      "name": "Abandoned Air Temple",
+      "count": 1
+    },
+    {
+      "name": "Abhorrent Oculus",
+      "count": 4
+    },
+    {
+      "name": "Agna Qel'a",
+      "count": 1
+    },
+    {
+      "name": "Cosmogrand Zenith",
+      "count": 4
+    },
+    {
+      "name": "Floodfarm Verge",
+      "count": 4
+    },
+    {
+      "name": "Get Lost",
+      "count": 4
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 4
+    },
+    {
+      "name": "Helping Hand",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 4
+    },
+    {
+      "name": "Leonardo's Technique",
+      "count": 2
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 4
+    },
+    {
+      "name": "Most Decrepit Old Bird",
+      "count": 4
+    },
+    {
+      "name": "No More Lies",
+      "count": 4
+    },
+    {
+      "name": "Picklock Prankster",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 4
+    },
+    {
+      "name": "Practiced Offense",
+      "count": 4
+    },
+    {
+      "name": "Seasoned Cryomancer",
+      "count": 2
+    },
+    {
+      "name": "Winternight Stories",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Clarion Conqueror",
+      "count": 2
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 1
+    },
+    {
+      "name": "Requisition Raid",
+      "count": 2
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Spider-Sense",
+      "count": 2
+    },
+    {
+      "name": "The Eagles Are Coming!",
+      "count": 2
+    },
+    {
+      "name": "Torpor Orb",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "115a51f4a199fc0d",
+  "manaProfile": {
+    "colors": [
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 30,
+      "W": 22
+    },
+    "sourceCounts": {
+      "W": 17,
+      "U": 17
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "W",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Floodfarm Verge",
+        "count": 4
+      },
+      {
+        "name": "Hallowed Fountain",
+        "count": 4
+      },
+      {
+        "name": "Island",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Leonardo's Technique"
+}

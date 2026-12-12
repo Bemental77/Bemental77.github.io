@@ -1,0 +1,198 @@
+{
+  "id": "mtgtop8-91265-893135",
+  "format": "legacy",
+  "name": "Ruby Storm",
+  "archetype": "Ruby Storm",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Ancient Tomb",
+    "Ashen Rider",
+    "Atraxa, Grand Unifier",
+    "Blood Moon",
+    "Chrome Mox",
+    "City of Traitors",
+    "Crystal Vein",
+    "Den of the Bugbear",
+    "Emrakul, the Aeons Torn",
+    "Hexing Squelcher",
+    "Leyline of the Void",
+    "Magus of the Moon",
+    "Mountain",
+    "Palantír of Orthanc",
+    "Rending Volley",
+    "Seething Song",
+    "Simian Spirit Guide",
+    "Sneak Attack",
+    "Sundering Eruption",
+    "Through the Breach",
+    "Trinisphere",
+    "Yggdrasil, Rebirth Engine"
+  ],
+  "event": "The Last Sun 2026 Qualifier @ Shizuoka (Japan)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91265&d=893135&f=LE",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Atraxa, Grand Unifier",
+      "count": 4
+    },
+    {
+      "name": "Blood Moon",
+      "count": 3
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 4
+    },
+    {
+      "name": "City of Traitors",
+      "count": 4
+    },
+    {
+      "name": "Crystal Vein",
+      "count": 2
+    },
+    {
+      "name": "Den of the Bugbear",
+      "count": 1
+    },
+    {
+      "name": "Emrakul, the Aeons Torn",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 7
+    },
+    {
+      "name": "Palantír of Orthanc",
+      "count": 1
+    },
+    {
+      "name": "Seething Song",
+      "count": 4
+    },
+    {
+      "name": "Simian Spirit Guide",
+      "count": 4
+    },
+    {
+      "name": "Sneak Attack",
+      "count": 4
+    },
+    {
+      "name": "Sundering Eruption",
+      "count": 4
+    },
+    {
+      "name": "Through the Breach",
+      "count": 4
+    },
+    {
+      "name": "Trinisphere",
+      "count": 2
+    },
+    {
+      "name": "Yggdrasil, Rebirth Engine",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 2
+    },
+    {
+      "name": "Ashen Rider",
+      "count": 1
+    },
+    {
+      "name": "Hexing Squelcher",
+      "count": 3
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 4
+    },
+    {
+      "name": "Magus of the Moon",
+      "count": 1
+    },
+    {
+      "name": "Rending Volley",
+      "count": 1
+    },
+    {
+      "name": "Trinisphere",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "87c0cde0d8eca6d6",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 4,
+      "W": 4,
+      "U": 4,
+      "B": 4,
+      "R": 23
+    },
+    "sourceCounts": {
+      "C": 10,
+      "R": 8
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 7
+      },
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "City of Traitors",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Emrakul, the Aeons Torn"
+}

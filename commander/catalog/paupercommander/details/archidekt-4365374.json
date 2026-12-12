@@ -1,0 +1,419 @@
+{
+  "id": "archidekt-4365374",
+  "format": "paupercommander",
+  "name": "Stormclaw Rager PDH",
+  "archetype": "Stormclaw Rager PDH",
+  "colors": [
+    "B",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abyssal Gatekeeper",
+    "Arcane Signet",
+    "Beamtown Beatstick",
+    "Beetleback Chief",
+    "Bladed Pinions",
+    "Bladegraft Aspirant",
+    "Blood Fountain",
+    "Bone Shards",
+    "Burglar Rat",
+    "Cadaver Imp",
+    "Cathar's Shield",
+    "Ceremonial Knife",
+    "Demonic Gifts",
+    "Disciple of the Vault",
+    "Disentomb",
+    "Eaten Alive",
+    "End the Festivities",
+    "Executioner's Hood",
+    "Experimental Synthesizer",
+    "Filigree Familiar",
+    "Fleetfeather Sandals",
+    "Fleshbag Marauder",
+    "Flitting Guerrilla",
+    "Foundry Inspector",
+    "Gingerbrute",
+    "Go for the Throat",
+    "Goblin Chirurgeon",
+    "Goblin Instigator",
+    "Gravedigger",
+    "Haunted Cloak",
+    "Hoarding Ogre",
+    "Ichor Shade",
+    "Impulsive Pilferer",
+    "Ingenious Artillerist",
+    "Ingot Chewer",
+    "Iron Myr",
+    "Kessig Flamebreather",
+    "Kitesail",
+    "Leaden Myr",
+    "Mind Stone",
+    "Mortuary Mire",
+    "Mountain",
+    "Myr Retriever",
+    "Nightscape Familiar",
+    "Pentad Prism",
+    "Persistent Specimen",
+    "Phyrexian Walker",
+    "Plundering Barbarian",
+    "Prying Blade",
+    "Pyretic Prankster",
+    "Rapacious Dragon",
+    "Return to Action",
+    "Rotting Rats",
+    "Sanitarium Skeleton",
+    "Scrapwork Mutt",
+    "Skyscanner",
+    "Stormclaw Rager",
+    "Swamp",
+    "Terminate",
+    "Thunderscape Familiar",
+    "Tragic Slip",
+    "Unearth",
+    "Vorrac Battlehorns",
+    "Walking Atlas",
+    "Wedding Invitation",
+    "Whispersilk Cloak",
+    "Witch's Cottage",
+    "Witty Roastmaster",
+    "Workshop Assistant",
+    "Wretched Anurid"
+  ],
+  "event": "Archidekt",
+  "date": "2025-05-18",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4365374",
+  "mainboard": [
+    {
+      "name": "Abyssal Gatekeeper",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Beamtown Beatstick",
+      "count": 1
+    },
+    {
+      "name": "Beetleback Chief",
+      "count": 1
+    },
+    {
+      "name": "Bladed Pinions",
+      "count": 1
+    },
+    {
+      "name": "Bladegraft Aspirant",
+      "count": 1
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 1
+    },
+    {
+      "name": "Bone Shards",
+      "count": 1
+    },
+    {
+      "name": "Burglar Rat",
+      "count": 1
+    },
+    {
+      "name": "Cadaver Imp",
+      "count": 1
+    },
+    {
+      "name": "Cathar's Shield",
+      "count": 1
+    },
+    {
+      "name": "Ceremonial Knife",
+      "count": 1
+    },
+    {
+      "name": "Demonic Gifts",
+      "count": 1
+    },
+    {
+      "name": "Disciple of the Vault",
+      "count": 1
+    },
+    {
+      "name": "Disentomb",
+      "count": 1
+    },
+    {
+      "name": "Eaten Alive",
+      "count": 1
+    },
+    {
+      "name": "End the Festivities",
+      "count": 1
+    },
+    {
+      "name": "Executioner's Hood",
+      "count": 1
+    },
+    {
+      "name": "Experimental Synthesizer",
+      "count": 1
+    },
+    {
+      "name": "Filigree Familiar",
+      "count": 1
+    },
+    {
+      "name": "Fleetfeather Sandals",
+      "count": 1
+    },
+    {
+      "name": "Fleshbag Marauder",
+      "count": 1
+    },
+    {
+      "name": "Flitting Guerrilla",
+      "count": 1
+    },
+    {
+      "name": "Foundry Inspector",
+      "count": 1
+    },
+    {
+      "name": "Gingerbrute",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Goblin Chirurgeon",
+      "count": 1
+    },
+    {
+      "name": "Goblin Instigator",
+      "count": 1
+    },
+    {
+      "name": "Gravedigger",
+      "count": 1
+    },
+    {
+      "name": "Haunted Cloak",
+      "count": 1
+    },
+    {
+      "name": "Hoarding Ogre",
+      "count": 1
+    },
+    {
+      "name": "Ichor Shade",
+      "count": 1
+    },
+    {
+      "name": "Impulsive Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Ingenious Artillerist",
+      "count": 1
+    },
+    {
+      "name": "Ingot Chewer",
+      "count": 1
+    },
+    {
+      "name": "Iron Myr",
+      "count": 1
+    },
+    {
+      "name": "Kessig Flamebreather",
+      "count": 1
+    },
+    {
+      "name": "Kitesail",
+      "count": 1
+    },
+    {
+      "name": "Leaden Myr",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 14
+    },
+    {
+      "name": "Myr Retriever",
+      "count": 1
+    },
+    {
+      "name": "Nightscape Familiar",
+      "count": 1
+    },
+    {
+      "name": "Pentad Prism",
+      "count": 1
+    },
+    {
+      "name": "Persistent Specimen",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Walker",
+      "count": 1
+    },
+    {
+      "name": "Plundering Barbarian",
+      "count": 1
+    },
+    {
+      "name": "Prying Blade",
+      "count": 1
+    },
+    {
+      "name": "Pyretic Prankster",
+      "count": 1
+    },
+    {
+      "name": "Rapacious Dragon",
+      "count": 1
+    },
+    {
+      "name": "Return to Action",
+      "count": 1
+    },
+    {
+      "name": "Rotting Rats",
+      "count": 1
+    },
+    {
+      "name": "Sanitarium Skeleton",
+      "count": 1
+    },
+    {
+      "name": "Scrapwork Mutt",
+      "count": 1
+    },
+    {
+      "name": "Skyscanner",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 18
+    },
+    {
+      "name": "Terminate",
+      "count": 1
+    },
+    {
+      "name": "Thunderscape Familiar",
+      "count": 1
+    },
+    {
+      "name": "Tragic Slip",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Vorrac Battlehorns",
+      "count": 1
+    },
+    {
+      "name": "Walking Atlas",
+      "count": 1
+    },
+    {
+      "name": "Wedding Invitation",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    },
+    {
+      "name": "Witty Roastmaster",
+      "count": 1
+    },
+    {
+      "name": "Workshop Assistant",
+      "count": 1
+    },
+    {
+      "name": "Wretched Anurid",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Stormclaw Rager",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by JathOsh"
+  ],
+  "hash": "06711724cc9abfb6",
+  "viewCount": 1093,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R"
+    ],
+    "pipCounts": {
+      "B": 24,
+      "R": 19
+    },
+    "sourceCounts": {
+      "B": 20,
+      "R": 14
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 18
+      },
+      {
+        "name": "Mountain",
+        "count": 14
+      },
+      {
+        "name": "Mortuary Mire",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 69,
+      "totalCardCount": 69,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ingot Chewer"
+}

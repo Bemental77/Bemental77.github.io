@@ -1,0 +1,226 @@
+{
+  "id": "mtgtop8-91473-894686",
+  "format": "pauper",
+  "name": "Uw Familiars",
+  "archetype": "Uw Familiars",
+  "colors": [
+    "B",
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Archaeomancer",
+    "Azorius Chancery",
+    "Blue Elemental Blast",
+    "Contaminated Landscape",
+    "Dust to Dust",
+    "Ephemerate",
+    "Ghostly Flicker",
+    "Glacial Floodplain",
+    "Glorious Gale",
+    "God-Pharaoh's Faithful",
+    "Island",
+    "Last Breath",
+    "Lose Focus",
+    "Lórien Revealed",
+    "Meeting of Minds",
+    "Merchant Scroll",
+    "Mortuary Mire",
+    "Mulldrifter",
+    "Murmuring Mystic",
+    "Negate",
+    "Plains",
+    "Preordain",
+    "Prohibit",
+    "Revoke Existence",
+    "Snap",
+    "Stonehorn Dignitary",
+    "Sunscape Familiar",
+    "Thraben Charm"
+  ],
+  "event": "LP Messina Tappa 3 Autumn 2026 @ Games Academy (Messina, Italy)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91473&d=894686&f=PAU",
+  "mainboard": [
+    {
+      "name": "Archaeomancer",
+      "count": 3
+    },
+    {
+      "name": "Azorius Chancery",
+      "count": 4
+    },
+    {
+      "name": "Contaminated Landscape",
+      "count": 2
+    },
+    {
+      "name": "Ephemerate",
+      "count": 2
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 2
+    },
+    {
+      "name": "Glacial Floodplain",
+      "count": 1
+    },
+    {
+      "name": "Glorious Gale",
+      "count": 1
+    },
+    {
+      "name": "God-Pharaoh's Faithful",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 9
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 3
+    },
+    {
+      "name": "Lose Focus",
+      "count": 1
+    },
+    {
+      "name": "Meeting of Minds",
+      "count": 2
+    },
+    {
+      "name": "Merchant Scroll",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 4
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Preordain",
+      "count": 4
+    },
+    {
+      "name": "Prohibit",
+      "count": 2
+    },
+    {
+      "name": "Snap",
+      "count": 4
+    },
+    {
+      "name": "Sunscape Familiar",
+      "count": 4
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Blue Elemental Blast",
+      "count": 4
+    },
+    {
+      "name": "Dust to Dust",
+      "count": 3
+    },
+    {
+      "name": "Glorious Gale",
+      "count": 1
+    },
+    {
+      "name": "Last Breath",
+      "count": 2
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Revoke Existence",
+      "count": 1
+    },
+    {
+      "name": "Stonehorn Dignitary",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "ddcb02689af28b46",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 35,
+      "W": 12
+    },
+    "sourceCounts": {
+      "U": 14,
+      "W": 7,
+      "C": 2,
+      "B": 1
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 9
+      },
+      {
+        "name": "Azorius Chancery",
+        "count": 4
+      },
+      {
+        "name": "Contaminated Landscape",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Mulldrifter"
+}

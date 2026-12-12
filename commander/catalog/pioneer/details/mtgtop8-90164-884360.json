@@ -1,0 +1,157 @@
+{
+  "id": "mtgtop8-90164-884360",
+  "format": "pioneer",
+  "name": "Retraction Helix",
+  "archetype": "Retraction Helix",
+  "colors": [
+    "B",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Boomerang Basics",
+    "Ghost Vacuum",
+    "Gran-Gran",
+    "Island",
+    "Leyline of Sanctity",
+    "Mox Amber",
+    "Narset, Parter of Veils",
+    "Otawara, Soaring City",
+    "Retraction Helix",
+    "Rona, Herald of Invasion",
+    "Sea Gate Restoration",
+    "Sewer-veillance Cam",
+    "Spell Pierce",
+    "Stock Up",
+    "Stormchaser's Talent",
+    "Thassa's Oracle",
+    "Thundertrap Trainer",
+    "Unable to Scream",
+    "Valley Floodcaller"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90164&d=884360&f=PI",
+  "mainboard": [
+    {
+      "name": "Boomerang Basics",
+      "count": 4
+    },
+    {
+      "name": "Gran-Gran",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 18
+    },
+    {
+      "name": "Mox Amber",
+      "count": 4
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Retraction Helix",
+      "count": 4
+    },
+    {
+      "name": "Rona, Herald of Invasion",
+      "count": 4
+    },
+    {
+      "name": "Sea Gate Restoration",
+      "count": 2
+    },
+    {
+      "name": "Sewer-veillance Cam",
+      "count": 3
+    },
+    {
+      "name": "Stock Up",
+      "count": 4
+    },
+    {
+      "name": "Stormchaser's Talent",
+      "count": 4
+    },
+    {
+      "name": "Thassa's Oracle",
+      "count": 1
+    },
+    {
+      "name": "Thundertrap Trainer",
+      "count": 4
+    },
+    {
+      "name": "Valley Floodcaller",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ghost Vacuum",
+      "count": 2
+    },
+    {
+      "name": "Leyline of Sanctity",
+      "count": 3
+    },
+    {
+      "name": "Narset, Parter of Veils",
+      "count": 4
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 4
+    },
+    {
+      "name": "Unable to Scream",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "0979e8f88c1482b6",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 42
+    },
+    "sourceCounts": {
+      "U": 19
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 18
+      },
+      {
+        "name": "Otawara, Soaring City",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 14,
+      "totalCardCount": 14,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Sea Gate Restoration"
+}

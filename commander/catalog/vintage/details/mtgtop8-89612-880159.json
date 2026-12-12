@@ -1,0 +1,283 @@
+{
+  "id": "mtgtop8-89612-880159",
+  "format": "vintage",
+  "name": "Doomsday",
+  "archetype": "Doomsday",
+  "colors": [
+    "B",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancestral Recall",
+    "Black Lotus",
+    "Brainstorm",
+    "Dark Ritual",
+    "Daze",
+    "Demonic Consultation",
+    "Demonic Tutor",
+    "Dig Through Time",
+    "Doomsday",
+    "Dress Down",
+    "Flooded Strand",
+    "Flusterstorm",
+    "Force of Negation",
+    "Force of Will",
+    "Gitaxian Probe",
+    "Grafdigger's Cage",
+    "Gush",
+    "Mental Misstep",
+    "Misty Rainforest",
+    "Mox Jet",
+    "Mox Sapphire",
+    "Mystical Tutor",
+    "Necropotence",
+    "Null Rod",
+    "Pithing Needle",
+    "Polluted Delta",
+    "Ponder",
+    "Preordain",
+    "Scalding Tarn",
+    "Snow-Covered Island",
+    "Steel Sabotage",
+    "Street Wraith",
+    "Surgical Extraction",
+    "Thassa's Oracle",
+    "The Tabernacle at Pendrell Vale",
+    "Time Walk",
+    "Undercity Sewers",
+    "Underground Sea",
+    "Vampiric Tutor",
+    "Yixlid Jailer"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89612&d=880159&f=VI",
+  "mainboard": [
+    {
+      "name": "Ancestral Recall",
+      "count": 1
+    },
+    {
+      "name": "Black Lotus",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 4
+    },
+    {
+      "name": "Daze",
+      "count": 2
+    },
+    {
+      "name": "Demonic Consultation",
+      "count": 1
+    },
+    {
+      "name": "Demonic Tutor",
+      "count": 1
+    },
+    {
+      "name": "Dig Through Time",
+      "count": 1
+    },
+    {
+      "name": "Doomsday",
+      "count": 4
+    },
+    {
+      "name": "Dress Down",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 2
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 3
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Gush",
+      "count": 1
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 3
+    },
+    {
+      "name": "Mox Jet",
+      "count": 1
+    },
+    {
+      "name": "Mox Sapphire",
+      "count": 1
+    },
+    {
+      "name": "Mystical Tutor",
+      "count": 1
+    },
+    {
+      "name": "Necropotence",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 2
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 2
+    },
+    {
+      "name": "Street Wraith",
+      "count": 4
+    },
+    {
+      "name": "Thassa's Oracle",
+      "count": 2
+    },
+    {
+      "name": "Time Walk",
+      "count": 1
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Underground Sea",
+      "count": 4
+    },
+    {
+      "name": "Vampiric Tutor",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dress Down",
+      "count": 2
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 1
+    },
+    {
+      "name": "Null Rod",
+      "count": 2
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 2
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 1
+    },
+    {
+      "name": "Steel Sabotage",
+      "count": 2
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 1
+    },
+    {
+      "name": "The Tabernacle at Pendrell Vale",
+      "count": 1
+    },
+    {
+      "name": "Yixlid Jailer",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "75f0ea9ef72f7f8f",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 34,
+      "B": 30
+    },
+    "sourceCounts": {
+      "B": 5,
+      "U": 5
+    },
+    "landCount": 14,
+    "predominantColors": [
+      "B",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Underground Sea",
+        "count": 4
+      },
+      {
+        "name": "Misty Rainforest",
+        "count": 3
+      },
+      {
+        "name": "Flooded Strand",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 27,
+      "totalCardCount": 32,
+      "unresolvedCardNames": [
+        "Ancestral Recall",
+        "Black Lotus",
+        "Mox Jet",
+        "Mox Sapphire",
+        "Time Walk"
+      ],
+      "complete": false
+    }
+  },
+  "artCard": "Dig Through Time"
+}

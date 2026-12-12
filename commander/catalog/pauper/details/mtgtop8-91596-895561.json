@@ -1,0 +1,215 @@
+{
+  "id": "mtgtop8-91596-895561",
+  "format": "pauper",
+  "name": "Altar Tron",
+  "archetype": "Altar Tron",
+  "colors": [
+    "B",
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Grudge",
+    "Ashnod's Altar",
+    "Blood Fountain",
+    "Bramble Wurm",
+    "Breath Weapon",
+    "Candy Trail",
+    "Conduit Pylons",
+    "Energy Refractor",
+    "Eviscerator's Insight",
+    "Expedition Map",
+    "Fangren Marauder",
+    "Forest",
+    "Giant's Boulder",
+    "Golem Foundry",
+    "Haunted Fengraf",
+    "Ichor Wellspring",
+    "Malevolent Rumble",
+    "Myr Kinsmith",
+    "Myr Retriever",
+    "Nihil Spellbomb",
+    "Pactdoll Terror",
+    "Prophetic Prism",
+    "Swamp",
+    "Temporal Intervention",
+    "Urza's Mine",
+    "Urza's Power Plant",
+    "Urza's Tower",
+    "Weather the Storm"
+  ],
+  "event": "Weekly Event @ Mulligan TCG Shop (Hamburg, Germany)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91596&d=895561&f=PAU",
+  "mainboard": [
+    {
+      "name": "Ashnod's Altar",
+      "count": 3
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 1
+    },
+    {
+      "name": "Candy Trail",
+      "count": 4
+    },
+    {
+      "name": "Conduit Pylons",
+      "count": 2
+    },
+    {
+      "name": "Energy Refractor",
+      "count": 1
+    },
+    {
+      "name": "Eviscerator's Insight",
+      "count": 4
+    },
+    {
+      "name": "Expedition Map",
+      "count": 4
+    },
+    {
+      "name": "Fangren Marauder",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Giant's Boulder",
+      "count": 4
+    },
+    {
+      "name": "Golem Foundry",
+      "count": 2
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Malevolent Rumble",
+      "count": 4
+    },
+    {
+      "name": "Myr Kinsmith",
+      "count": 2
+    },
+    {
+      "name": "Myr Retriever",
+      "count": 4
+    },
+    {
+      "name": "Pactdoll Terror",
+      "count": 2
+    },
+    {
+      "name": "Prophetic Prism",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Urza's Mine",
+      "count": 4
+    },
+    {
+      "name": "Urza's Power Plant",
+      "count": 4
+    },
+    {
+      "name": "Urza's Tower",
+      "count": 4
+    },
+    {
+      "name": "Weather the Storm",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ancient Grudge",
+      "count": 2
+    },
+    {
+      "name": "Bramble Wurm",
+      "count": 4
+    },
+    {
+      "name": "Breath Weapon",
+      "count": 3
+    },
+    {
+      "name": "Fangren Marauder",
+      "count": 1
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 2
+    },
+    {
+      "name": "Temporal Intervention",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "48886466a30cd9f7",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "B": 7,
+      "G": 7
+    },
+    "sourceCounts": {
+      "G": 1,
+      "C": 13,
+      "B": 1
+    },
+    "landCount": 17,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Urza's Mine",
+        "count": 4
+      },
+      {
+        "name": "Urza's Power Plant",
+        "count": 4
+      },
+      {
+        "name": "Urza's Tower",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Fangren Marauder"
+}

@@ -1,0 +1,214 @@
+{
+  "id": "mtgtop8-91184-892574",
+  "format": "standard",
+  "name": "Jund Sacrifice",
+  "archetype": "Jund Sacrifice",
+  "colors": [
+    "B",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Biotech Specialist",
+    "Blazemire Verge",
+    "Blood Crypt",
+    "Blooming Marsh",
+    "Callous Inspector",
+    "Deadly Precision",
+    "Duress",
+    "Fanatical Offering",
+    "Forest",
+    "Gene Pollinator",
+    "Greedy Freebooter",
+    "Lively Dirge",
+    "Maelstrom Pulse",
+    "Mutagen Man, Living Ooze",
+    "Obsessive Pursuit",
+    "Overgrown Tomb",
+    "Professor Dellian Fel",
+    "Rottenmouth Viper",
+    "Shoot the Sheriff",
+    "Starting Town",
+    "Stomping Ground",
+    "Strategic Betrayal",
+    "Swamp",
+    "The Ooze",
+    "The Sackville-Bagginses",
+    "Umbral Collar Zealot",
+    "Vengeful Tracker",
+    "Wastewood Verge"
+  ],
+  "event": "MTGO Challenge 16",
+  "date": "2026-09-23",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91184&d=892574&f=ST",
+  "mainboard": [
+    {
+      "name": "Biotech Specialist",
+      "count": 4
+    },
+    {
+      "name": "Blazemire Verge",
+      "count": 4
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 1
+    },
+    {
+      "name": "Blooming Marsh",
+      "count": 4
+    },
+    {
+      "name": "Callous Inspector",
+      "count": 4
+    },
+    {
+      "name": "Deadly Precision",
+      "count": 3
+    },
+    {
+      "name": "Fanatical Offering",
+      "count": 2
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Gene Pollinator",
+      "count": 4
+    },
+    {
+      "name": "Greedy Freebooter",
+      "count": 4
+    },
+    {
+      "name": "Lively Dirge",
+      "count": 3
+    },
+    {
+      "name": "Mutagen Man, Living Ooze",
+      "count": 1
+    },
+    {
+      "name": "Obsessive Pursuit",
+      "count": 4
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 3
+    },
+    {
+      "name": "Rottenmouth Viper",
+      "count": 4
+    },
+    {
+      "name": "Starting Town",
+      "count": 3
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 3
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "The Sackville-Bagginses",
+      "count": 4
+    },
+    {
+      "name": "Umbral Collar Zealot",
+      "count": 1
+    },
+    {
+      "name": "Wastewood Verge",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Maelstrom Pulse",
+      "count": 1
+    },
+    {
+      "name": "Professor Dellian Fel",
+      "count": 2
+    },
+    {
+      "name": "Shoot the Sheriff",
+      "count": 1
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 3
+    },
+    {
+      "name": "The Ooze",
+      "count": 2
+    },
+    {
+      "name": "Vengeful Tracker",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "edfc846eee6191c5",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 4,
+      "G": 10,
+      "B": 29
+    },
+    "sourceCounts": {
+      "B": 15,
+      "R": 8,
+      "G": 13
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Blazemire Verge",
+        "count": 4
+      },
+      {
+        "name": "Blooming Marsh",
+        "count": 4
+      },
+      {
+        "name": "Overgrown Tomb",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Rottenmouth Viper"
+}

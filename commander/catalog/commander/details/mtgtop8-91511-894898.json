@@ -1,0 +1,580 @@
+{
+  "id": "mtgtop8-91511-894898",
+  "format": "commander",
+  "name": "Najeela, the Blade-Blossom",
+  "archetype": "Najeela, the Blade-Blossom",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Angel's Grace",
+    "Arcane Signet",
+    "Arena of Glory",
+    "Birds of Paradise",
+    "Blood Crypt",
+    "Bloodstained Mire",
+    "Boseiju, Who Endures",
+    "Breeding Pool",
+    "Cavern of Souls",
+    "Chance for Glory",
+    "Chrome Mox",
+    "City of Brass",
+    "Command Tower",
+    "Deadly Rollick",
+    "Deflecting Swat",
+    "Delighted Halfling",
+    "Demonic Consultation",
+    "Demonic Tutor",
+    "Derevi, Empyrial Tactician",
+    "Druids' Repository",
+    "Eldritch Evolution",
+    "Elvish Spirit Guide",
+    "Enlightened Tutor",
+    "Esper Sentinel",
+    "Exalted Sunborn",
+    "Exotic Orchard",
+    "Faerie Mastermind",
+    "Fierce Guardianship",
+    "Flooded Strand",
+    "Flusterstorm",
+    "Force of Will",
+    "Formidable Speaker",
+    "Gemstone Caverns",
+    "Godless Shrine",
+    "Gornog, the Red Reaper",
+    "Grim Hireling",
+    "Gut Shot",
+    "Hallowed Fountain",
+    "Hexing Squelcher",
+    "Ignoble Hierarch",
+    "Into the Flood Maw",
+    "Irma, Part-Time Mutant",
+    "Jennifer Walters",
+    "Knuckles the Echidna",
+    "Legolas's Quick Reflexes",
+    "Lightning Bolt",
+    "Lively Dirge",
+    "Lotho, Corrupt Shirriff",
+    "Lotus Petal",
+    "Mana Confluence",
+    "Mana Vault",
+    "Marsh Flats",
+    "Mental Misstep",
+    "Mindbreak Trap",
+    "Misty Rainforest",
+    "Mockingbird",
+    "Mystic Remora",
+    "Najeela, the Blade-Blossom",
+    "Nature's Rhythm",
+    "Noble Hierarch",
+    "Orim's Chant",
+    "Otawara, Soaring City",
+    "Overgrown Tomb",
+    "Pact of Negation",
+    "Patchwork Banner",
+    "Polluted Delta",
+    "Professional Face-Breaker",
+    "Pyroblast",
+    "Ragavan, Nimble Pilferer",
+    "Reconnaissance",
+    "Redirect Lightning",
+    "Rev, Tithe Extractor",
+    "Rhystic Study",
+    "Rite of Flame",
+    "Sacred Foundry",
+    "Samut, Vizier of Naktamun",
+    "Scalding Tarn",
+    "Silence",
+    "Simian Spirit Guide",
+    "Sol Ring",
+    "Starting Town",
+    "Steam Vents",
+    "Stifle",
+    "Stomping Ground",
+    "Strix Serenade",
+    "Summoner's Pact",
+    "Swords to Plowshares",
+    "Tainted Pact",
+    "Temple Garden",
+    "Thassa's Oracle",
+    "Tinder Wall",
+    "Vampiric Tutor",
+    "Veil of Summer",
+    "Verdant Catacombs",
+    "Voice of Victory",
+    "Warleader's Call",
+    "Watery Grave",
+    "Windswept Heath",
+    "Wooded Foothills",
+    "Worldly Tutor"
+  ],
+  "event": "Gem State CEDH: Anime ID @ The Mystic & The Mage x All About Games (Caldwell, ID)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91511&d=894898&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Angel's Grace",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Arena of Glory",
+      "count": 1
+    },
+    {
+      "name": "Birds of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 1
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 1
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Chance for Glory",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "City of Brass",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Deadly Rollick",
+      "count": 1
+    },
+    {
+      "name": "Deflecting Swat",
+      "count": 1
+    },
+    {
+      "name": "Delighted Halfling",
+      "count": 1
+    },
+    {
+      "name": "Demonic Consultation",
+      "count": 1
+    },
+    {
+      "name": "Demonic Tutor",
+      "count": 1
+    },
+    {
+      "name": "Derevi, Empyrial Tactician",
+      "count": 1
+    },
+    {
+      "name": "Druids' Repository",
+      "count": 1
+    },
+    {
+      "name": "Eldritch Evolution",
+      "count": 1
+    },
+    {
+      "name": "Elvish Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Enlightened Tutor",
+      "count": 1
+    },
+    {
+      "name": "Esper Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Exalted Sunborn",
+      "count": 1
+    },
+    {
+      "name": "Exotic Orchard",
+      "count": 1
+    },
+    {
+      "name": "Faerie Mastermind",
+      "count": 1
+    },
+    {
+      "name": "Fierce Guardianship",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 1
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 1
+    },
+    {
+      "name": "Gornog, the Red Reaper",
+      "count": 1
+    },
+    {
+      "name": "Grim Hireling",
+      "count": 1
+    },
+    {
+      "name": "Gut Shot",
+      "count": 1
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 1
+    },
+    {
+      "name": "Hexing Squelcher",
+      "count": 1
+    },
+    {
+      "name": "Ignoble Hierarch",
+      "count": 1
+    },
+    {
+      "name": "Into the Flood Maw",
+      "count": 1
+    },
+    {
+      "name": "Irma, Part-Time Mutant",
+      "count": 1
+    },
+    {
+      "name": "Jennifer Walters",
+      "count": 1
+    },
+    {
+      "name": "Knuckles the Echidna",
+      "count": 1
+    },
+    {
+      "name": "Legolas's Quick Reflexes",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Lively Dirge",
+      "count": 1
+    },
+    {
+      "name": "Lotho, Corrupt Shirriff",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mana Confluence",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Mockingbird",
+      "count": 1
+    },
+    {
+      "name": "Mystic Remora",
+      "count": 1
+    },
+    {
+      "name": "Nature's Rhythm",
+      "count": 1
+    },
+    {
+      "name": "Noble Hierarch",
+      "count": 1
+    },
+    {
+      "name": "Orim's Chant",
+      "count": 1
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 1
+    },
+    {
+      "name": "Pact of Negation",
+      "count": 1
+    },
+    {
+      "name": "Patchwork Banner",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Professional Face-Breaker",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 1
+    },
+    {
+      "name": "Ragavan, Nimble Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Reconnaissance",
+      "count": 1
+    },
+    {
+      "name": "Redirect Lightning",
+      "count": 1
+    },
+    {
+      "name": "Rev, Tithe Extractor",
+      "count": 1
+    },
+    {
+      "name": "Rhystic Study",
+      "count": 1
+    },
+    {
+      "name": "Rite of Flame",
+      "count": 1
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 1
+    },
+    {
+      "name": "Samut, Vizier of Naktamun",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Silence",
+      "count": 1
+    },
+    {
+      "name": "Simian Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Starting Town",
+      "count": 1
+    },
+    {
+      "name": "Steam Vents",
+      "count": 1
+    },
+    {
+      "name": "Stifle",
+      "count": 1
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 1
+    },
+    {
+      "name": "Strix Serenade",
+      "count": 1
+    },
+    {
+      "name": "Summoner's Pact",
+      "count": 1
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 1
+    },
+    {
+      "name": "Tainted Pact",
+      "count": 1
+    },
+    {
+      "name": "Temple Garden",
+      "count": 1
+    },
+    {
+      "name": "Thassa's Oracle",
+      "count": 1
+    },
+    {
+      "name": "Tinder Wall",
+      "count": 1
+    },
+    {
+      "name": "Vampiric Tutor",
+      "count": 1
+    },
+    {
+      "name": "Veil of Summer",
+      "count": 1
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 1
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 1
+    },
+    {
+      "name": "Warleader's Call",
+      "count": 1
+    },
+    {
+      "name": "Watery Grave",
+      "count": 1
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 1
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 1
+    },
+    {
+      "name": "Worldly Tutor",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Najeela, the Blade-Blossom",
+      "count": 1
+    }
+  ],
+  "tags": [],
+  "hash": "f25f81b815061c7e",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 15,
+      "G": 18,
+      "R": 16,
+      "B": 9,
+      "U": 18
+    },
+    "sourceCounts": {
+      "R": 5,
+      "B": 4,
+      "G": 5,
+      "U": 5,
+      "W": 4
+    },
+    "landCount": 29,
+    "predominantColors": [
+      "R",
+      "G",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Arena of Glory",
+        "count": 1
+      },
+      {
+        "name": "Blood Crypt",
+        "count": 1
+      },
+      {
+        "name": "Bloodstained Mire",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 99,
+      "totalCardCount": 99,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Exalted Sunborn"
+}

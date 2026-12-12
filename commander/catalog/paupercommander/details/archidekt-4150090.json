@@ -1,0 +1,433 @@
+{
+  "id": "archidekt-4150090",
+  "format": "paupercommander",
+  "name": "Mayhem devil PDH",
+  "archetype": "Mayhem devil PDH",
+  "colors": [
+    "B",
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abyssal Gatekeeper",
+    "Accursed Centaur",
+    "Akki Blizzard-Herder",
+    "Altar's Reap",
+    "Arc Runner",
+    "Armillary Sphere",
+    "Armor Thrull",
+    "Artillerize",
+    "Ashnod's Altar",
+    "Baleful Beholder",
+    "Barbarian Lunatic",
+    "Belligerent Guest",
+    "Big Score",
+    "Blazing Volley",
+    "Blood Fountain",
+    "Blood Servitor",
+    "Bloodflow Connoisseur",
+    "Body Dropper",
+    "Ceremonial Knife",
+    "Commander's Sphere",
+    "Contract Killing",
+    "Crack the Earth",
+    "Crackling Club",
+    "Dimir House Guard",
+    "Essence Feed",
+    "Evolving Wilds",
+    "Faithless Looting",
+    "Foreboding Fruit",
+    "Furnace Skullbomb",
+    "Goldhound",
+    "Grave Exchange",
+    "Gray Merchant of Asphodel",
+    "Grim Bounty",
+    "Grisly Ritual",
+    "Grixis Panorama",
+    "Gurmag Angler",
+    "Heartless Pillage",
+    "Ill-Gotten Inheritance",
+    "Improvised Weaponry",
+    "Innocent Blood",
+    "Jund Panorama",
+    "Lampad of Death's Vigil",
+    "Lingering Death",
+    "Mana Geyser",
+    "Mayhem Devil",
+    "Mind Stone",
+    "Misguided Rage",
+    "Mountain",
+    "Myrkul's Edict",
+    "No Way Out",
+    "Pirate's Pillage",
+    "Pointed Discussion",
+    "Pyrite Spellbomb",
+    "Rakdos Carnarium",
+    "Rakdos Cluestone",
+    "Rakdos Guildgate",
+    "Rakdos Ickspitter",
+    "Rakdos Roustabout",
+    "Rakdos Signet",
+    "Seize the Spoils",
+    "Shiny Impetus",
+    "Skull Rend",
+    "Sticky Fingers",
+    "Swamp",
+    "Syphon Mind",
+    "Terramorphic Expanse",
+    "Thatcher Revolt",
+    "Tremble",
+    "Vampire's Kiss",
+    "Warren Weirding",
+    "Wayfarer's Bauble",
+    "You've Been Caught Stealing"
+  ],
+  "event": "Archidekt",
+  "date": "2023-03-11",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4150090",
+  "mainboard": [
+    {
+      "name": "Abyssal Gatekeeper",
+      "count": 1
+    },
+    {
+      "name": "Accursed Centaur",
+      "count": 1
+    },
+    {
+      "name": "Akki Blizzard-Herder",
+      "count": 1
+    },
+    {
+      "name": "Altar's Reap",
+      "count": 1
+    },
+    {
+      "name": "Arc Runner",
+      "count": 1
+    },
+    {
+      "name": "Armillary Sphere",
+      "count": 1
+    },
+    {
+      "name": "Armor Thrull",
+      "count": 1
+    },
+    {
+      "name": "Artillerize",
+      "count": 1
+    },
+    {
+      "name": "Ashnod's Altar",
+      "count": 1
+    },
+    {
+      "name": "Baleful Beholder",
+      "count": 1
+    },
+    {
+      "name": "Barbarian Lunatic",
+      "count": 1
+    },
+    {
+      "name": "Belligerent Guest",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Blazing Volley",
+      "count": 1
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 1
+    },
+    {
+      "name": "Blood Servitor",
+      "count": 1
+    },
+    {
+      "name": "Bloodflow Connoisseur",
+      "count": 1
+    },
+    {
+      "name": "Body Dropper",
+      "count": 1
+    },
+    {
+      "name": "Ceremonial Knife",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Contract Killing",
+      "count": 1
+    },
+    {
+      "name": "Crack the Earth",
+      "count": 1
+    },
+    {
+      "name": "Crackling Club",
+      "count": 1
+    },
+    {
+      "name": "Dimir House Guard",
+      "count": 1
+    },
+    {
+      "name": "Essence Feed",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Foreboding Fruit",
+      "count": 1
+    },
+    {
+      "name": "Furnace Skullbomb",
+      "count": 1
+    },
+    {
+      "name": "Goldhound",
+      "count": 1
+    },
+    {
+      "name": "Grave Exchange",
+      "count": 1
+    },
+    {
+      "name": "Gray Merchant of Asphodel",
+      "count": 1
+    },
+    {
+      "name": "Grim Bounty",
+      "count": 1
+    },
+    {
+      "name": "Grisly Ritual",
+      "count": 1
+    },
+    {
+      "name": "Grixis Panorama",
+      "count": 1
+    },
+    {
+      "name": "Gurmag Angler",
+      "count": 1
+    },
+    {
+      "name": "Heartless Pillage",
+      "count": 1
+    },
+    {
+      "name": "Ill-Gotten Inheritance",
+      "count": 1
+    },
+    {
+      "name": "Improvised Weaponry",
+      "count": 1
+    },
+    {
+      "name": "Innocent Blood",
+      "count": 1
+    },
+    {
+      "name": "Jund Panorama",
+      "count": 1
+    },
+    {
+      "name": "Lampad of Death's Vigil",
+      "count": 1
+    },
+    {
+      "name": "Lingering Death",
+      "count": 1
+    },
+    {
+      "name": "Mana Geyser",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Misguided Rage",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 15
+    },
+    {
+      "name": "Myrkul's Edict",
+      "count": 1
+    },
+    {
+      "name": "No Way Out",
+      "count": 1
+    },
+    {
+      "name": "Pirate's Pillage",
+      "count": 1
+    },
+    {
+      "name": "Pointed Discussion",
+      "count": 1
+    },
+    {
+      "name": "Pyrite Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Carnarium",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Cluestone",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Ickspitter",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Roustabout",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Signet",
+      "count": 1
+    },
+    {
+      "name": "Seize the Spoils",
+      "count": 1
+    },
+    {
+      "name": "Shiny Impetus",
+      "count": 1
+    },
+    {
+      "name": "Skull Rend",
+      "count": 1
+    },
+    {
+      "name": "Sticky Fingers",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 15
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thatcher Revolt",
+      "count": 1
+    },
+    {
+      "name": "Tremble",
+      "count": 1
+    },
+    {
+      "name": "Vampire's Kiss",
+      "count": 1
+    },
+    {
+      "name": "Warren Weirding",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "You've Been Caught Stealing",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Mayhem Devil",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Mertaug"
+  ],
+  "hash": "ae6f2e6de09df948",
+  "viewCount": 996,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "B": 36,
+      "R": 26
+    },
+    "sourceCounts": {
+      "C": 2,
+      "R": 17,
+      "B": 17
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "R",
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 15
+      },
+      {
+        "name": "Swamp",
+        "count": 15
+      },
+      {
+        "name": "Evolving Wilds",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 71,
+      "totalCardCount": 71,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Gurmag Angler"
+}

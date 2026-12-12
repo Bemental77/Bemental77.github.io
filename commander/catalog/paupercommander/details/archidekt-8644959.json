@@ -1,0 +1,449 @@
+{
+  "id": "archidekt-8644959",
+  "format": "paupercommander",
+  "name": "Old Flitterfang - Artifact Tokens & Drain",
+  "archetype": "Old Flitterfang - Artifact Tokens & Drain",
+  "colors": [
+    "B",
+    "C"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Accursed Marauder",
+    "Arcane Signet",
+    "Barren Moor",
+    "Basilica Screecher",
+    "Blood Fountain",
+    "Bojuka Bog",
+    "Bonder's Ornament",
+    "Cast Down",
+    "Cauldron Familiar",
+    "Charcoal Diamond",
+    "Corrupt",
+    "Cranial Plating",
+    "Crypt Rats",
+    "Cuombajj Witches",
+    "Darksteel Citadel",
+    "Deadly Dispute",
+    "Defile",
+    "Desert",
+    "Desert of the Glorified",
+    "Disciple of the Vault",
+    "Dread Return",
+    "Dusk Legion Zealot",
+    "Emergency Weld",
+    "Everflowing Chalice",
+    "Eviscerator's Insight",
+    "Executioner's Capsule",
+    "Falkenrath Noble",
+    "Fanatical Offering",
+    "Fellwar Stone",
+    "Foreboding Fruit",
+    "Gleaming Barrier",
+    "Gray Merchant of Asphodel",
+    "Greedy Freebooter",
+    "Ichor Wellspring",
+    "Magnifying Glass",
+    "Mind Stone",
+    "Mirkwood Bats",
+    "Mortuary Mire",
+    "Nadier's Nightblade",
+    "Nefarious Imp",
+    "Network Terminal",
+    "Night's Whisper",
+    "Nightblade Brigade",
+    "Nim Shrieker",
+    "Nimblewright Schematic",
+    "Old Flitterfang",
+    "Ornithopter of Paradise",
+    "Pactdoll Terror",
+    "Persistent Specimen",
+    "Pestilence",
+    "Pointed Discussion",
+    "Polluted Mire",
+    "Prized Statue",
+    "Refurbished Familiar",
+    "Retrofitted Transmogrant",
+    "Revoke Demise",
+    "Rowan's Grim Search",
+    "Savor",
+    "Shambling Ghast",
+    "Sign in Blood",
+    "Skyscanner",
+    "Snarling Gorehound",
+    "Snuff Out",
+    "Swamp",
+    "Syphon Mind",
+    "Tendrils of Corruption",
+    "The Dross Pits",
+    "Undercity Scrounger",
+    "Unearth",
+    "Vault of Whispers",
+    "Virus Beetle",
+    "Walking Atlas",
+    "Wayfarer's Bauble",
+    "Witch's Cauldron",
+    "Witch's Cottage"
+  ],
+  "event": "Archidekt",
+  "date": "2026-10-02",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/8644959",
+  "mainboard": [
+    {
+      "name": "Accursed Marauder",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Basilica Screecher",
+      "count": 1
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Cauldron Familiar",
+      "count": 1
+    },
+    {
+      "name": "Charcoal Diamond",
+      "count": 1
+    },
+    {
+      "name": "Corrupt",
+      "count": 1
+    },
+    {
+      "name": "Cranial Plating",
+      "count": 1
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 1
+    },
+    {
+      "name": "Cuombajj Witches",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Defile",
+      "count": 1
+    },
+    {
+      "name": "Desert",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Glorified",
+      "count": 1
+    },
+    {
+      "name": "Disciple of the Vault",
+      "count": 1
+    },
+    {
+      "name": "Dread Return",
+      "count": 1
+    },
+    {
+      "name": "Dusk Legion Zealot",
+      "count": 1
+    },
+    {
+      "name": "Emergency Weld",
+      "count": 1
+    },
+    {
+      "name": "Everflowing Chalice",
+      "count": 1
+    },
+    {
+      "name": "Eviscerator's Insight",
+      "count": 1
+    },
+    {
+      "name": "Executioner's Capsule",
+      "count": 1
+    },
+    {
+      "name": "Falkenrath Noble",
+      "count": 1
+    },
+    {
+      "name": "Fanatical Offering",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Foreboding Fruit",
+      "count": 1
+    },
+    {
+      "name": "Gleaming Barrier",
+      "count": 1
+    },
+    {
+      "name": "Gray Merchant of Asphodel",
+      "count": 1
+    },
+    {
+      "name": "Greedy Freebooter",
+      "count": 1
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Magnifying Glass",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mirkwood Bats",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Nadier's Nightblade",
+      "count": 1
+    },
+    {
+      "name": "Nefarious Imp",
+      "count": 1
+    },
+    {
+      "name": "Network Terminal",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Nightblade Brigade",
+      "count": 1
+    },
+    {
+      "name": "Nim Shrieker",
+      "count": 1
+    },
+    {
+      "name": "Nimblewright Schematic",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Pactdoll Terror",
+      "count": 1
+    },
+    {
+      "name": "Persistent Specimen",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Pointed Discussion",
+      "count": 1
+    },
+    {
+      "name": "Polluted Mire",
+      "count": 1
+    },
+    {
+      "name": "Prized Statue",
+      "count": 1
+    },
+    {
+      "name": "Refurbished Familiar",
+      "count": 1
+    },
+    {
+      "name": "Retrofitted Transmogrant",
+      "count": 1
+    },
+    {
+      "name": "Revoke Demise",
+      "count": 1
+    },
+    {
+      "name": "Rowan's Grim Search",
+      "count": 1
+    },
+    {
+      "name": "Savor",
+      "count": 1
+    },
+    {
+      "name": "Shambling Ghast",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Skyscanner",
+      "count": 1
+    },
+    {
+      "name": "Snarling Gorehound",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 26
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "Tendrils of Corruption",
+      "count": 1
+    },
+    {
+      "name": "The Dross Pits",
+      "count": 1
+    },
+    {
+      "name": "Undercity Scrounger",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 1
+    },
+    {
+      "name": "Virus Beetle",
+      "count": 1
+    },
+    {
+      "name": "Walking Atlas",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cauldron",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Old Flitterfang",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Artifacts",
+    "Food",
+    "Lifedrain",
+    "Lifegain",
+    "Sacrifice",
+    "Tokens",
+    "by TomWdecks"
+  ],
+  "hash": "6e583970842b51f0",
+  "viewCount": 1942,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C"
+    ],
+    "pipCounts": {
+      "B": 51
+    },
+    "sourceCounts": {
+      "B": 34,
+      "C": 2
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 26
+      },
+      {
+        "name": "Barren Moor",
+        "count": 1
+      },
+      {
+        "name": "Bojuka Bog",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 74,
+      "totalCardCount": 74,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Corrupt"
+}

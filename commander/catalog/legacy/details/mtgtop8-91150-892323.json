@@ -1,0 +1,199 @@
+{
+  "id": "mtgtop8-91150-892323",
+  "format": "legacy",
+  "name": "Artifacts Blue",
+  "archetype": "Artifacts Blue",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Agatha's Soul Cauldron",
+    "Consign to Memory",
+    "Disruptor Flute",
+    "Emry, Lurker of the Loch",
+    "Flusterstorm",
+    "Force of Negation",
+    "Force of Will",
+    "Goblin Welder",
+    "Haywire Mite",
+    "Kappa Cannoneer",
+    "Lotus Petal",
+    "Mishra's Bauble",
+    "Misty Rainforest",
+    "Mox Opal",
+    "Pinnacle Emissary",
+    "Pithing Needle",
+    "Seat of the Synod",
+    "Sewer-veillance Cam",
+    "Sink into Stupor",
+    "Skateboard",
+    "Sudden Demise",
+    "Thoughtcast",
+    "Tormod's Crypt",
+    "Urza's Bauble",
+    "Urza's Saga",
+    "Volcanic Island"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 14,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91150&d=892323&f=LE",
+  "mainboard": [
+    {
+      "name": "Agatha's Soul Cauldron",
+      "count": 1
+    },
+    {
+      "name": "Emry, Lurker of the Loch",
+      "count": 4
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Goblin Welder",
+      "count": 4
+    },
+    {
+      "name": "Kappa Cannoneer",
+      "count": 4
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 4
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 4
+    },
+    {
+      "name": "Pinnacle Emissary",
+      "count": 4
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 4
+    },
+    {
+      "name": "Sewer-veillance Cam",
+      "count": 4
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 4
+    },
+    {
+      "name": "Skateboard",
+      "count": 1
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 1
+    },
+    {
+      "name": "Urza's Bauble",
+      "count": 4
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 4
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 1
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 2
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Haywire Mite",
+      "count": 1
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Sudden Demise",
+      "count": 4
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "70f8717b24875944",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 33,
+      "R": 8
+    },
+    "sourceCounts": {
+      "U": 8,
+      "C": 4,
+      "R": 4
+    },
+    "landCount": 13,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Seat of the Synod",
+        "count": 4
+      },
+      {
+        "name": "Urza's Saga",
+        "count": 4
+      },
+      {
+        "name": "Volcanic Island",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Kappa Cannoneer"
+}

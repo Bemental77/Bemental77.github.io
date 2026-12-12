@@ -1,0 +1,492 @@
+{
+  "id": "archidekt-8198645",
+  "format": "paupercommander",
+  "name": "Shao Jun",
+  "archetype": "Shao Jun",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Aether Spellbomb",
+    "Arcane Denial",
+    "Arcane Signet",
+    "Armguard Familiar",
+    "Beamtown Beatstick",
+    "Big Score",
+    "Brainstorm",
+    "Breath Weapon",
+    "Campfire",
+    "Candy Trail",
+    "Captivating Cave",
+    "Ceremonial Knife",
+    "Command Tower",
+    "Conduit Pylons",
+    "Counterspell",
+    "Crystal Grotto",
+    "Crystal Slipper",
+    "Darksteel Citadel",
+    "Deduce",
+    "Deep Analysis",
+    "Dramatic Reversal",
+    "Etherium Sculptor",
+    "Everflowing Chalice",
+    "Experimental Synthesizer",
+    "Faithless Looting",
+    "Fiery Cannonade",
+    "Filigree Attendant",
+    "Fire Diamond",
+    "Fireblast",
+    "Floodhound",
+    "Forgotten Cave",
+    "Foundry Inspector",
+    "Fountainport Bell",
+    "Galvanic Blast",
+    "Goldvein Pick",
+    "Golem Foundry",
+    "Great Furnace",
+    "Hard Evidence",
+    "Haunted Cloak",
+    "Hidden Cataract",
+    "Hidden Volcano",
+    "Impulsive Pilferer",
+    "Ingenious Artillerist",
+    "Island",
+    "Izzet Signet",
+    "Lightning Bolt",
+    "Lightning Spear",
+    "Living Lectern",
+    "Lonely Sandbar",
+    "Lotus Petal",
+    "Magnifying Glass",
+    "Mnemonic Sphere",
+    "Mountain",
+    "Myr Enforcer",
+    "Negate",
+    "Oaken Siren",
+    "Ophidian Eye",
+    "Ornithopter",
+    "Ornithopter of Paradise",
+    "Phyrexian Walker",
+    "Ponder",
+    "Preordain",
+    "Prized Statue",
+    "Prying Blade",
+    "Pyrite Spellbomb",
+    "Reckless Fireweaver",
+    "Run Away Together",
+    "Seat of the Synod",
+    "Secrets of the Key",
+    "Shao Jun",
+    "Siege Smash",
+    "Sigil of Sleep",
+    "Silverbluff Bridge",
+    "Sky Diamond",
+    "Snap",
+    "Sojourner's Companion",
+    "Tandem Lookout",
+    "Thoughtcast",
+    "True-Faith Censer",
+    "Unexpected Windfall",
+    "Unwind",
+    "Utter Insignificance",
+    "Whispersilk Cloak"
+  ],
+  "event": "Archidekt",
+  "date": "2024-08-02",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/8198645",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Aether Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Armguard Familiar",
+      "count": 1
+    },
+    {
+      "name": "Beamtown Beatstick",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Breath Weapon",
+      "count": 1
+    },
+    {
+      "name": "Campfire",
+      "count": 1
+    },
+    {
+      "name": "Candy Trail",
+      "count": 1
+    },
+    {
+      "name": "Captivating Cave",
+      "count": 1
+    },
+    {
+      "name": "Ceremonial Knife",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Conduit Pylons",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Crystal Grotto",
+      "count": 1
+    },
+    {
+      "name": "Crystal Slipper",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Deduce",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Dramatic Reversal",
+      "count": 1
+    },
+    {
+      "name": "Etherium Sculptor",
+      "count": 1
+    },
+    {
+      "name": "Everflowing Chalice",
+      "count": 1
+    },
+    {
+      "name": "Experimental Synthesizer",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Fiery Cannonade",
+      "count": 1
+    },
+    {
+      "name": "Filigree Attendant",
+      "count": 1
+    },
+    {
+      "name": "Fire Diamond",
+      "count": 1
+    },
+    {
+      "name": "Fireblast",
+      "count": 1
+    },
+    {
+      "name": "Floodhound",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Foundry Inspector",
+      "count": 1
+    },
+    {
+      "name": "Fountainport Bell",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Blast",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Golem Foundry",
+      "count": 1
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "Hard Evidence",
+      "count": 1
+    },
+    {
+      "name": "Haunted Cloak",
+      "count": 1
+    },
+    {
+      "name": "Hidden Cataract",
+      "count": 1
+    },
+    {
+      "name": "Hidden Volcano",
+      "count": 1
+    },
+    {
+      "name": "Impulsive Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Ingenious Artillerist",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 10
+    },
+    {
+      "name": "Izzet Signet",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Lightning Spear",
+      "count": 1
+    },
+    {
+      "name": "Living Lectern",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Magnifying Glass",
+      "count": 1
+    },
+    {
+      "name": "Mnemonic Sphere",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 8
+    },
+    {
+      "name": "Myr Enforcer",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Oaken Siren",
+      "count": 1
+    },
+    {
+      "name": "Ophidian Eye",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Walker",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Prized Statue",
+      "count": 1
+    },
+    {
+      "name": "Prying Blade",
+      "count": 1
+    },
+    {
+      "name": "Pyrite Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Reckless Fireweaver",
+      "count": 1
+    },
+    {
+      "name": "Run Away Together",
+      "count": 1
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 1
+    },
+    {
+      "name": "Secrets of the Key",
+      "count": 1
+    },
+    {
+      "name": "Siege Smash",
+      "count": 1
+    },
+    {
+      "name": "Sigil of Sleep",
+      "count": 1
+    },
+    {
+      "name": "Silverbluff Bridge",
+      "count": 1
+    },
+    {
+      "name": "Sky Diamond",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Sojourner's Companion",
+      "count": 1
+    },
+    {
+      "name": "Tandem Lookout",
+      "count": 1
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 1
+    },
+    {
+      "name": "True-Faith Censer",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Unwind",
+      "count": 1
+    },
+    {
+      "name": "Utter Insignificance",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Shao Jun",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by marin04"
+  ],
+  "hash": "510e4a28b2c62236",
+  "viewCount": 1223,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 19,
+      "U": 28
+    },
+    "sourceCounts": {
+      "C": 1,
+      "R": 12,
+      "U": 14
+    },
+    "landCount": 30,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 10
+      },
+      {
+        "name": "Mountain",
+        "count": 8
+      },
+      {
+        "name": "Captivating Cave",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 83,
+      "totalCardCount": 83,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Myr Enforcer"
+}

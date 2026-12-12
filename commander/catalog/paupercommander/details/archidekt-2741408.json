@@ -1,0 +1,462 @@
+{
+  "id": "archidekt-2741408",
+  "format": "paupercommander",
+  "name": "Blue/Green Big Stompy (PAUPER EDH)",
+  "archetype": "Blue/Green Big Stompy (PAUPER EDH)",
+  "colors": [
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aethersnipe",
+    "Ambush Krotiq",
+    "Annoyed Altisaur",
+    "Aqueous Form",
+    "Arcane Signet",
+    "Archaeomancer",
+    "Battering Krasis",
+    "Brinelin, the Moon Kraken",
+    "Clinging Anemones",
+    "Clinging Mists",
+    "Coiling Oracle",
+    "Colossal Dreadmaw",
+    "Command Tower",
+    "Counterspell",
+    "Cultivate",
+    "Dawnhart Rejuvenator",
+    "Deadly Recluse",
+    "Dispel",
+    "Elvish Aberration",
+    "Elvish Mystic",
+    "Elvish Pioneer",
+    "Evolving Wilds",
+    "Fade Away",
+    "Fertile Thicket",
+    "Fierce Empath",
+    "Floodchaser",
+    "Fog",
+    "Force Away",
+    "Forest",
+    "Frantic Search",
+    "Fyndhorn Elves",
+    "Ghostly Flicker",
+    "Gilanra, Caller of Wirewood",
+    "Growth Spiral",
+    "Halimar Depths",
+    "Hands of Binding",
+    "Ice Cage",
+    "Ilysian Caryatid",
+    "Island",
+    "Kazandu Nectarpot",
+    "Kodama's Reach",
+    "Krosan Drover",
+    "Llanowar Elves",
+    "Llanowar Visionary",
+    "Maelstrom Colossus",
+    "Mana Leak",
+    "Mirrorshell Crab",
+    "Naturalize",
+    "Needlethorn Drake",
+    "Negate",
+    "Neurok Stealthsuit",
+    "Peregrine Drake",
+    "Prey Upon",
+    "Rancor",
+    "Ravenous Lindwurm",
+    "Reclaim the Wastes",
+    "Sakura-Tribe Elder",
+    "Scrapdiver Serpent",
+    "Shimmering Wings",
+    "Siege Wurm",
+    "Sigiled Starfish",
+    "Simic Growth Chamber",
+    "Simic Guildgate",
+    "Simic Signet",
+    "Spider Umbra",
+    "Sudden Spinnerets",
+    "Tanglepool Bridge",
+    "Thundering Tanadon",
+    "Treasure Cruise",
+    "Trollhide",
+    "Ulamog's Crusher",
+    "Unsummon",
+    "Vines of Vastwood",
+    "Wave-Wing Elemental",
+    "Wayfarer's Bauble",
+    "Wild Growth",
+    "Winged Coatl",
+    "Wrecking Beast"
+  ],
+  "event": "Archidekt",
+  "date": "2023-09-25",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/2741408",
+  "mainboard": [
+    {
+      "name": "Aethersnipe",
+      "count": 1
+    },
+    {
+      "name": "Ambush Krotiq",
+      "count": 1
+    },
+    {
+      "name": "Annoyed Altisaur",
+      "count": 1
+    },
+    {
+      "name": "Aqueous Form",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Battering Krasis",
+      "count": 1
+    },
+    {
+      "name": "Clinging Anemones",
+      "count": 1
+    },
+    {
+      "name": "Clinging Mists",
+      "count": 1
+    },
+    {
+      "name": "Coiling Oracle",
+      "count": 1
+    },
+    {
+      "name": "Colossal Dreadmaw",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Dawnhart Rejuvenator",
+      "count": 1
+    },
+    {
+      "name": "Deadly Recluse",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Elvish Aberration",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Elvish Pioneer",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Fade Away",
+      "count": 1
+    },
+    {
+      "name": "Fertile Thicket",
+      "count": 1
+    },
+    {
+      "name": "Fierce Empath",
+      "count": 1
+    },
+    {
+      "name": "Floodchaser",
+      "count": 1
+    },
+    {
+      "name": "Fog",
+      "count": 1
+    },
+    {
+      "name": "Force Away",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 12
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Growth Spiral",
+      "count": 1
+    },
+    {
+      "name": "Halimar Depths",
+      "count": 1
+    },
+    {
+      "name": "Hands of Binding",
+      "count": 1
+    },
+    {
+      "name": "Ice Cage",
+      "count": 1
+    },
+    {
+      "name": "Ilysian Caryatid",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 12
+    },
+    {
+      "name": "Kazandu Nectarpot",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Krosan Drover",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Visionary",
+      "count": 1
+    },
+    {
+      "name": "Maelstrom Colossus",
+      "count": 1
+    },
+    {
+      "name": "Mana Leak",
+      "count": 1
+    },
+    {
+      "name": "Mirrorshell Crab",
+      "count": 1
+    },
+    {
+      "name": "Naturalize",
+      "count": 1
+    },
+    {
+      "name": "Needlethorn Drake",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Neurok Stealthsuit",
+      "count": 1
+    },
+    {
+      "name": "Peregrine Drake",
+      "count": 1
+    },
+    {
+      "name": "Prey Upon",
+      "count": 1
+    },
+    {
+      "name": "Rancor",
+      "count": 1
+    },
+    {
+      "name": "Ravenous Lindwurm",
+      "count": 1
+    },
+    {
+      "name": "Reclaim the Wastes",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Scrapdiver Serpent",
+      "count": 1
+    },
+    {
+      "name": "Shimmering Wings",
+      "count": 1
+    },
+    {
+      "name": "Siege Wurm",
+      "count": 1
+    },
+    {
+      "name": "Sigiled Starfish",
+      "count": 1
+    },
+    {
+      "name": "Simic Growth Chamber",
+      "count": 1
+    },
+    {
+      "name": "Simic Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Simic Signet",
+      "count": 1
+    },
+    {
+      "name": "Spider Umbra",
+      "count": 1
+    },
+    {
+      "name": "Sudden Spinnerets",
+      "count": 1
+    },
+    {
+      "name": "Tanglepool Bridge",
+      "count": 1
+    },
+    {
+      "name": "Thundering Tanadon",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Trollhide",
+      "count": 1
+    },
+    {
+      "name": "Ulamog's Crusher",
+      "count": 1
+    },
+    {
+      "name": "Unsummon",
+      "count": 1
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 1
+    },
+    {
+      "name": "Wave-Wing Elemental",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    },
+    {
+      "name": "Winged Coatl",
+      "count": 1
+    },
+    {
+      "name": "Wrecking Beast",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Brinelin, the Moon Kraken",
+      "count": 1
+    },
+    {
+      "name": "Gilanra, Caller of Wirewood",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Bounce",
+    "Stompy",
+    "by jmmi2048"
+  ],
+  "hash": "571d7c070dca3cb1",
+  "viewCount": 2978,
+  "manaProfile": {
+    "colors": [
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 31,
+      "G": 44
+    },
+    "sourceCounts": {
+      "G": 16,
+      "U": 16
+    },
+    "landCount": 31,
+    "predominantColors": [
+      "G",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 12
+      },
+      {
+        "name": "Island",
+        "count": 12
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 76,
+      "totalCardCount": 76,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Maelstrom Colossus"
+}

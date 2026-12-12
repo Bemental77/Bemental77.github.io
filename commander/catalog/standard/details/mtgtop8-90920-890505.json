@@ -1,0 +1,195 @@
+{
+  "id": "mtgtop8-90920-890505",
+  "format": "standard",
+  "name": "Boros Dragons",
+  "archetype": "Boros Dragons",
+  "colors": [
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Burst Lightning",
+    "Cavern of Souls",
+    "Clarion Conqueror",
+    "Dawn's Truce",
+    "Get Lost",
+    "Inspiring Vantage",
+    "Lightning Helix",
+    "Maelstrom of the Spirit Dragon",
+    "Magmatic Hellkite",
+    "Momo, Friendly Flier",
+    "Mountain",
+    "Multiversal Passage",
+    "Nova Hellkite",
+    "Plains",
+    "Pyroclasm",
+    "Rest in Peace",
+    "Sacred Foundry",
+    "Sarkhan, Dragon Ascendant",
+    "Seam Rip",
+    "Smaug the Magnificent",
+    "Sunbillow Verge",
+    "Twinmaw Stormbrood",
+    "Vengeful Tracker",
+    "Voice of Victory"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 13,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90920&d=890505&f=ST",
+  "mainboard": [
+    {
+      "name": "Burst Lightning",
+      "count": 4
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 2
+    },
+    {
+      "name": "Clarion Conqueror",
+      "count": 4
+    },
+    {
+      "name": "Get Lost",
+      "count": 2
+    },
+    {
+      "name": "Inspiring Vantage",
+      "count": 4
+    },
+    {
+      "name": "Lightning Helix",
+      "count": 1
+    },
+    {
+      "name": "Maelstrom of the Spirit Dragon",
+      "count": 4
+    },
+    {
+      "name": "Magmatic Hellkite",
+      "count": 4
+    },
+    {
+      "name": "Momo, Friendly Flier",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 4
+    },
+    {
+      "name": "Nova Hellkite",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 4
+    },
+    {
+      "name": "Sarkhan, Dragon Ascendant",
+      "count": 4
+    },
+    {
+      "name": "Seam Rip",
+      "count": 1
+    },
+    {
+      "name": "Smaug the Magnificent",
+      "count": 4
+    },
+    {
+      "name": "Sunbillow Verge",
+      "count": 4
+    },
+    {
+      "name": "Twinmaw Stormbrood",
+      "count": 1
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dawn's Truce",
+      "count": 2
+    },
+    {
+      "name": "Get Lost",
+      "count": 2
+    },
+    {
+      "name": "Pyroclasm",
+      "count": 2
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 3
+    },
+    {
+      "name": "Seam Rip",
+      "count": 2
+    },
+    {
+      "name": "Vengeful Tracker",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "cb166a59352ccade",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 34,
+      "W": 16
+    },
+    "sourceCounts": {
+      "R": 13,
+      "W": 13
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "R",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Inspiring Vantage",
+        "count": 4
+      },
+      {
+        "name": "Maelstrom of the Spirit Dragon",
+        "count": 4
+      },
+      {
+        "name": "Multiversal Passage",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Twinmaw Stormbrood"
+}

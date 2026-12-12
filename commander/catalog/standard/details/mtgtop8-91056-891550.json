@@ -1,0 +1,219 @@
+{
+  "id": "mtgtop8-91056-891550",
+  "format": "standard",
+  "name": "UW Control",
+  "archetype": "UW Control",
+  "colors": [
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Clarion Conqueror",
+    "Consult the Star Charts",
+    "Day of Judgment",
+    "Disdainful Stroke",
+    "Emeritus of Ideation",
+    "Erode",
+    "Flashfreeze",
+    "Floodfarm Verge",
+    "Fountainport",
+    "Get Lost",
+    "Hallowed Fountain",
+    "Island",
+    "Meticulous Archive",
+    "Negate",
+    "No More Lies",
+    "Petrified Hamlet",
+    "Pinnacle Starcage",
+    "Plains",
+    "Pyrrhic Strike",
+    "Rest in Peace",
+    "Riverchurn Monument",
+    "Seam Rip",
+    "Stock Up",
+    "Stoic Sphinx",
+    "Temple of Enlightenment",
+    "Three Steps Ahead",
+    "Wan Shi Tong, Librarian"
+  ],
+  "event": "RCQ @ Hex & Company (New York, NY)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91056&d=891550&f=ST",
+  "mainboard": [
+    {
+      "name": "Consult the Star Charts",
+      "count": 4
+    },
+    {
+      "name": "Day of Judgment",
+      "count": 3
+    },
+    {
+      "name": "Emeritus of Ideation",
+      "count": 2
+    },
+    {
+      "name": "Erode",
+      "count": 3
+    },
+    {
+      "name": "Floodfarm Verge",
+      "count": 4
+    },
+    {
+      "name": "Fountainport",
+      "count": 2
+    },
+    {
+      "name": "Get Lost",
+      "count": 4
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 4
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 4
+    },
+    {
+      "name": "No More Lies",
+      "count": 4
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 3
+    },
+    {
+      "name": "Pinnacle Starcage",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 4
+    },
+    {
+      "name": "Riverchurn Monument",
+      "count": 1
+    },
+    {
+      "name": "Seam Rip",
+      "count": 3
+    },
+    {
+      "name": "Stock Up",
+      "count": 4
+    },
+    {
+      "name": "Temple of Enlightenment",
+      "count": 2
+    },
+    {
+      "name": "Three Steps Ahead",
+      "count": 3
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Clarion Conqueror",
+      "count": 2
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 2
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 2
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Pinnacle Starcage",
+      "count": 1
+    },
+    {
+      "name": "Pyrrhic Strike",
+      "count": 1
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 2
+    },
+    {
+      "name": "Seam Rip",
+      "count": 1
+    },
+    {
+      "name": "Stoic Sphinx",
+      "count": 2
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "8e9a8485da398096",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 24,
+      "W": 22
+    },
+    "sourceCounts": {
+      "U": 18,
+      "W": 18,
+      "C": 5
+    },
+    "landCount": 27,
+    "predominantColors": [
+      "U",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Floodfarm Verge",
+        "count": 4
+      },
+      {
+        "name": "Hallowed Fountain",
+        "count": 4
+      },
+      {
+        "name": "Island",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Emeritus of Ideation"
+}

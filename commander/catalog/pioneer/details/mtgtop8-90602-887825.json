@@ -1,0 +1,231 @@
+{
+  "id": "mtgtop8-90602-887825",
+  "format": "pioneer",
+  "name": "Arclight Phoenix",
+  "archetype": "Arclight Phoenix",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Arclight Phoenix",
+    "Artist's Talent",
+    "Brazen Borrower",
+    "Chandra's Defeat",
+    "Consider",
+    "Fiery Impulse",
+    "Galvanic Iteration",
+    "Great Hall of the Biblioplex",
+    "Hall of Storm Giants",
+    "Into the Flood Maw",
+    "Island",
+    "Lightning Axe",
+    "Multiversal Passage",
+    "Mystical Dispute",
+    "Opt",
+    "Otawara, Soaring City",
+    "Picklock Prankster",
+    "Prismari Charm",
+    "Proft's Eidetic Memory",
+    "Pyroclasm",
+    "Riverglide Pathway",
+    "Sleight of Hand",
+    "Soul-Guide Lantern",
+    "Spell Pierce",
+    "Spikefield Hazard",
+    "Spirebluff Canal",
+    "Steam Vents",
+    "Stormcarved Coast",
+    "Temporal Trespass",
+    "Third Path Iconoclast",
+    "Traumatic Critique",
+    "Treasure Cruise"
+  ],
+  "event": "MTGO RC Super Qualifier",
+  "date": "",
+  "placement": 12,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90602&d=887825&f=PI",
+  "mainboard": [
+    {
+      "name": "Arclight Phoenix",
+      "count": 4
+    },
+    {
+      "name": "Artist's Talent",
+      "count": 4
+    },
+    {
+      "name": "Consider",
+      "count": 4
+    },
+    {
+      "name": "Fiery Impulse",
+      "count": 3
+    },
+    {
+      "name": "Galvanic Iteration",
+      "count": 1
+    },
+    {
+      "name": "Great Hall of the Biblioplex",
+      "count": 1
+    },
+    {
+      "name": "Hall of Storm Giants",
+      "count": 1
+    },
+    {
+      "name": "Into the Flood Maw",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Lightning Axe",
+      "count": 3
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 4
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Picklock Prankster",
+      "count": 4
+    },
+    {
+      "name": "Prismari Charm",
+      "count": 1
+    },
+    {
+      "name": "Proft's Eidetic Memory",
+      "count": 1
+    },
+    {
+      "name": "Riverglide Pathway",
+      "count": 4
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 4
+    },
+    {
+      "name": "Spikefield Hazard",
+      "count": 1
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Stormcarved Coast",
+      "count": 1
+    },
+    {
+      "name": "Temporal Trespass",
+      "count": 1
+    },
+    {
+      "name": "Traumatic Critique",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 2
+    },
+    {
+      "name": "Brazen Borrower",
+      "count": 3
+    },
+    {
+      "name": "Chandra's Defeat",
+      "count": 1
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 1
+    },
+    {
+      "name": "Pyroclasm",
+      "count": 2
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Third Path Iconoclast",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "3af8c1ed56605477",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 18,
+      "U": 32
+    },
+    "sourceCounts": {
+      "U": 17,
+      "R": 13
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Riverglide Pathway",
+        "count": 4
+      },
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      },
+      {
+        "name": "Steam Vents",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 25,
+      "totalCardCount": 25,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Temporal Trespass"
+}

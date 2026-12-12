@@ -1,0 +1,216 @@
+{
+  "id": "mtgtop8-91310-893467",
+  "format": "legacy",
+  "name": "Reanimator",
+  "archetype": "Reanimator",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Animate Dead",
+    "Archon of Cruelty",
+    "Atraxa, Grand Unifier",
+    "Badlands",
+    "Bloodstained Mire",
+    "Cabal Therapy",
+    "Collective Brutality",
+    "Dark Ritual",
+    "Faithless Looting",
+    "Griselbrand",
+    "Koma, World-Eater",
+    "Lotus Petal",
+    "Massacre",
+    "Polluted Delta",
+    "Raph & Mikey, Troublemakers",
+    "Raucous Theater",
+    "Reanimate",
+    "Shallow Grave",
+    "Show and Tell",
+    "Stronghold Gambit",
+    "Swamp",
+    "Thoughtseize",
+    "Undercity Sewers",
+    "Underground Sea",
+    "Unmask"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91310&d=893467&f=LE",
+  "mainboard": [
+    {
+      "name": "Animate Dead",
+      "count": 4
+    },
+    {
+      "name": "Archon of Cruelty",
+      "count": 2
+    },
+    {
+      "name": "Atraxa, Grand Unifier",
+      "count": 4
+    },
+    {
+      "name": "Badlands",
+      "count": 2
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 3
+    },
+    {
+      "name": "Cabal Therapy",
+      "count": 1
+    },
+    {
+      "name": "Collective Brutality",
+      "count": 2
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 4
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 4
+    },
+    {
+      "name": "Griselbrand",
+      "count": 4
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 3
+    },
+    {
+      "name": "Raph & Mikey, Troublemakers",
+      "count": 1
+    },
+    {
+      "name": "Raucous Theater",
+      "count": 1
+    },
+    {
+      "name": "Reanimate",
+      "count": 4
+    },
+    {
+      "name": "Shallow Grave",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 3
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Underground Sea",
+      "count": 1
+    },
+    {
+      "name": "Unmask",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 2
+    },
+    {
+      "name": "Cabal Therapy",
+      "count": 1
+    },
+    {
+      "name": "Collective Brutality",
+      "count": 1
+    },
+    {
+      "name": "Koma, World-Eater",
+      "count": 2
+    },
+    {
+      "name": "Massacre",
+      "count": 2
+    },
+    {
+      "name": "Show and Tell",
+      "count": 4
+    },
+    {
+      "name": "Stronghold Gambit",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "e0a447c49118d133",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 51,
+      "G": 6,
+      "W": 4,
+      "U": 4,
+      "R": 6
+    },
+    "sourceCounts": {
+      "B": 8,
+      "R": 3,
+      "U": 2
+    },
+    "landCount": 14,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Bloodstained Mire",
+        "count": 3
+      },
+      {
+        "name": "Polluted Delta",
+        "count": 3
+      },
+      {
+        "name": "Swamp",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Griselbrand"
+}

@@ -1,0 +1,236 @@
+{
+  "id": "mtgtop8-89612-880155",
+  "format": "vintage",
+  "name": "MUD",
+  "archetype": "MUD",
+  "colors": [
+    "C"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Tomb",
+    "Argentum Masticore",
+    "City of Traitors",
+    "Coveted Jewel",
+    "Defense Grid",
+    "Dismember",
+    "Glaring Fleshraker",
+    "Grim Monolith",
+    "Karn, the Great Creator",
+    "Mana Crypt",
+    "Mana Vault",
+    "Manifold Key",
+    "Mindbreak Trap",
+    "Mishra's Workshop",
+    "Mox Emerald",
+    "Mox Jet",
+    "Mox Pearl",
+    "Mox Ruby",
+    "Mox Sapphire",
+    "Mycosynth Lattice",
+    "Paradox Engine",
+    "Pithing Needle",
+    "Sensei's Divining Top",
+    "Sol Ring",
+    "Talon Gates of Madara",
+    "Tezzeret, Cruel Captain",
+    "The One Ring",
+    "Time Vault",
+    "Tolarian Academy",
+    "Tormod's Crypt",
+    "Urza's Saga",
+    "Voltaic Key",
+    "Wurmcoil Engine"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 14,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89612&d=880155&f=VI",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "City of Traitors",
+      "count": 4
+    },
+    {
+      "name": "Coveted Jewel",
+      "count": 4
+    },
+    {
+      "name": "Glaring Fleshraker",
+      "count": 4
+    },
+    {
+      "name": "Grim Monolith",
+      "count": 4
+    },
+    {
+      "name": "Karn, the Great Creator",
+      "count": 1
+    },
+    {
+      "name": "Mana Crypt",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Manifold Key",
+      "count": 4
+    },
+    {
+      "name": "Mishra's Workshop",
+      "count": 4
+    },
+    {
+      "name": "Mox Emerald",
+      "count": 1
+    },
+    {
+      "name": "Mox Jet",
+      "count": 1
+    },
+    {
+      "name": "Mox Pearl",
+      "count": 1
+    },
+    {
+      "name": "Mox Ruby",
+      "count": 1
+    },
+    {
+      "name": "Mox Sapphire",
+      "count": 1
+    },
+    {
+      "name": "Paradox Engine",
+      "count": 2
+    },
+    {
+      "name": "Sensei's Divining Top",
+      "count": 4
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Talon Gates of Madara",
+      "count": 3
+    },
+    {
+      "name": "Tezzeret, Cruel Captain",
+      "count": 4
+    },
+    {
+      "name": "The One Ring",
+      "count": 4
+    },
+    {
+      "name": "Time Vault",
+      "count": 1
+    },
+    {
+      "name": "Tolarian Academy",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Voltaic Key",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Argentum Masticore",
+      "count": 2
+    },
+    {
+      "name": "Defense Grid",
+      "count": 3
+    },
+    {
+      "name": "Dismember",
+      "count": 2
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 2
+    },
+    {
+      "name": "Mycosynth Lattice",
+      "count": 1
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 2
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    },
+    {
+      "name": "Wurmcoil Engine",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "e723f39781e9968f",
+  "manaProfile": {
+    "colors": [
+      "C"
+    ],
+    "pipCounts": {
+      "C": 4
+    },
+    "sourceCounts": {
+      "C": 13
+    },
+    "landCount": 16,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "City of Traitors",
+        "count": 4
+      },
+      {
+        "name": "Mishra's Workshop",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 25,
+      "unresolvedCardNames": [
+        "Mana Crypt",
+        "Mox Emerald",
+        "Mox Jet",
+        "Mox Pearl",
+        "Mox Ruby",
+        "Mox Sapphire",
+        "Time Vault",
+        "Tolarian Academy"
+      ],
+      "complete": false
+    }
+  },
+  "artCard": "Coveted Jewel"
+}

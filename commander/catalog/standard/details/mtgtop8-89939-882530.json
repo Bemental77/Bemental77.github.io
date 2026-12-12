@@ -1,0 +1,288 @@
+{
+  "id": "mtgtop8-89939-882530",
+  "format": "standard",
+  "name": "Temur Control",
+  "archetype": "Temur Control",
+  "colors": [
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Analyze the Pollen",
+    "Breeding Pool",
+    "Broadside Barrage",
+    "Burst Lightning",
+    "Cease / Desist",
+    "Eddymurk Crab",
+    "Esper Origins",
+    "Fire Magic",
+    "Flow State",
+    "Forest",
+    "Get Out",
+    "Ghost Vacuum",
+    "Great Hall of the Biblioplex",
+    "Ill-Timed Explosion",
+    "Impractical Joke",
+    "Island",
+    "Lumbering Worldwagon",
+    "Mountain",
+    "North Wind Avatar",
+    "Opt",
+    "Pick Your Poison",
+    "Prismari Charm",
+    "Pyroclasm",
+    "Return the Favor",
+    "Riverpyre Verge",
+    "Sear",
+    "Sleight of Hand",
+    "Spectral Interference",
+    "Spell Pierce",
+    "Spell Snare",
+    "Steam Vents",
+    "Stomping Ground",
+    "Sunderflock",
+    "The Dawning Archaic",
+    "Thornspire Verge",
+    "Traumatic Critique",
+    "Wan Shi Tong, Librarian",
+    "Wild Ride",
+    "Willowrush Verge",
+    "Wistfulness"
+  ],
+  "event": "MTGO Showcase Challenge",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89939&d=882530&f=ST",
+  "mainboard": [
+    {
+      "name": "Analyze the Pollen",
+      "count": 2
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 2
+    },
+    {
+      "name": "Broadside Barrage",
+      "count": 1
+    },
+    {
+      "name": "Burst Lightning",
+      "count": 3
+    },
+    {
+      "name": "Eddymurk Crab",
+      "count": 4
+    },
+    {
+      "name": "Esper Origins",
+      "count": 1
+    },
+    {
+      "name": "Flow State",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Get Out",
+      "count": 2
+    },
+    {
+      "name": "Great Hall of the Biblioplex",
+      "count": 2
+    },
+    {
+      "name": "Ill-Timed Explosion",
+      "count": 2
+    },
+    {
+      "name": "Impractical Joke",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 3
+    },
+    {
+      "name": "Lumbering Worldwagon",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "North Wind Avatar",
+      "count": 2
+    },
+    {
+      "name": "Opt",
+      "count": 3
+    },
+    {
+      "name": "Prismari Charm",
+      "count": 3
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 2
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 3
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Spell Snare",
+      "count": 1
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 1
+    },
+    {
+      "name": "Sunderflock",
+      "count": 2
+    },
+    {
+      "name": "Thornspire Verge",
+      "count": 1
+    },
+    {
+      "name": "Traumatic Critique",
+      "count": 1
+    },
+    {
+      "name": "Willowrush Verge",
+      "count": 4
+    },
+    {
+      "name": "Wistfulness",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Cease / Desist",
+      "count": 1
+    },
+    {
+      "name": "Fire Magic",
+      "count": 1
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 1
+    },
+    {
+      "name": "Ill-Timed Explosion",
+      "count": 1
+    },
+    {
+      "name": "Pick Your Poison",
+      "count": 1
+    },
+    {
+      "name": "Pyroclasm",
+      "count": 1
+    },
+    {
+      "name": "Return the Favor",
+      "count": 1
+    },
+    {
+      "name": "Sear",
+      "count": 1
+    },
+    {
+      "name": "Spectral Interference",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Spell Snare",
+      "count": 1
+    },
+    {
+      "name": "The Dawning Archaic",
+      "count": 1
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 1
+    },
+    {
+      "name": "Wild Ride",
+      "count": 1
+    },
+    {
+      "name": "Wistfulness",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "c5233bce100a8721",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 6,
+      "U": 41,
+      "R": 14
+    },
+    "sourceCounts": {
+      "G": 9,
+      "U": 15,
+      "R": 9
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Steam Vents",
+        "count": 4
+      },
+      {
+        "name": "Willowrush Verge",
+        "count": 4
+      },
+      {
+        "name": "Island",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 29,
+      "totalCardCount": 29,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Sunderflock"
+}

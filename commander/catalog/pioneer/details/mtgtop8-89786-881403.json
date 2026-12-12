@@ -1,0 +1,165 @@
+{
+  "id": "mtgtop8-89786-881403",
+  "format": "pioneer",
+  "name": "Devotion to Green",
+  "archetype": "Devotion to Green",
+  "colors": [
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ba Sing Se",
+    "Badgermole Cub",
+    "Bejeweled Warg",
+    "Beorn the Fierce",
+    "Bramble Familiar",
+    "Craterhoof Behemoth",
+    "Enduring Vitality",
+    "Forest",
+    "Gene Pollinator",
+    "Gigantic Big Bear",
+    "Keen-Eyed Curator",
+    "Leatherhead, Swamp Stalker",
+    "Llanowar Elves",
+    "Michelangelo's Technique",
+    "Nature's Rhythm",
+    "Ouroboroid",
+    "Pawpatch Recruit",
+    "Smuggler's Surprise",
+    "Surrak, Elusive Hunter",
+    "Vastlands Scavenger",
+    "Vorinclex"
+  ],
+  "event": "single card Event @ Sendai (Japan)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89786&d=881403&f=PI",
+  "mainboard": [
+    {
+      "name": "Ba Sing Se",
+      "count": 3
+    },
+    {
+      "name": "Badgermole Cub",
+      "count": 4
+    },
+    {
+      "name": "Beorn the Fierce",
+      "count": 3
+    },
+    {
+      "name": "Bramble Familiar",
+      "count": 4
+    },
+    {
+      "name": "Craterhoof Behemoth",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 21
+    },
+    {
+      "name": "Gene Pollinator",
+      "count": 2
+    },
+    {
+      "name": "Gigantic Big Bear",
+      "count": 2
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 4
+    },
+    {
+      "name": "Nature's Rhythm",
+      "count": 4
+    },
+    {
+      "name": "Ouroboroid",
+      "count": 4
+    },
+    {
+      "name": "Smuggler's Surprise",
+      "count": 4
+    },
+    {
+      "name": "Surrak, Elusive Hunter",
+      "count": 2
+    },
+    {
+      "name": "Vastlands Scavenger",
+      "count": 2
+    },
+    {
+      "name": "Vorinclex",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Bejeweled Warg",
+      "count": 1
+    },
+    {
+      "name": "Enduring Vitality",
+      "count": 3
+    },
+    {
+      "name": "Keen-Eyed Curator",
+      "count": 3
+    },
+    {
+      "name": "Leatherhead, Swamp Stalker",
+      "count": 3
+    },
+    {
+      "name": "Michelangelo's Technique",
+      "count": 2
+    },
+    {
+      "name": "Pawpatch Recruit",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "bddab8921b119c64",
+  "manaProfile": {
+    "colors": [
+      "G"
+    ],
+    "pipCounts": {
+      "G": 65
+    },
+    "sourceCounts": {
+      "G": 24
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 21
+      },
+      {
+        "name": "Ba Sing Se",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 15,
+      "totalCardCount": 15,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Craterhoof Behemoth"
+}

@@ -1,0 +1,482 @@
+{
+  "id": "archidekt-4245424",
+  "format": "paupercommander",
+  "name": "Wilson the Dragon Cultist",
+  "archetype": "Wilson the Dragon Cultist",
+  "colors": [
+    "C",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Amorphous Axe",
+    "Arc Runner",
+    "Ardent Elementalist",
+    "Basilisk Gate",
+    "Blazing Crescendo",
+    "Blazing Salvo",
+    "Blazing Volley",
+    "Boarding Party",
+    "Brimstone Volley",
+    "Brothers of Fire",
+    "Brute Force",
+    "Carnelian Orb of Dragonkind",
+    "Cave of Temptation",
+    "Colos Yearling",
+    "Command Tower",
+    "Cosmotronic Wave",
+    "Cultivate",
+    "Dizzying Gaze",
+    "Dragon Cultist",
+    "Dragon Hatchling",
+    "Dragon Mantle",
+    "Dread Linnorm",
+    "Dwarven Mine",
+    "Earthbrawn",
+    "End the Festivities",
+    "Fang Dragon",
+    "Fell the Pheasant",
+    "Firecannon Blast",
+    "Fists of Flame",
+    "Flourishing Strike",
+    "Forge of Heroes",
+    "Furious Bellow",
+    "Furnace Spirit",
+    "Furnace Whelp",
+    "Giant Growth",
+    "Gingerbread Cabin",
+    "Goblin Anarchomancer",
+    "Grafted Growth",
+    "Haunted Fengraf",
+    "Hazardous Blast",
+    "Highland Forest",
+    "Hull Breach",
+    "Hungry Flames",
+    "Immolating Souleater",
+    "Ironhoof Boar",
+    "Jade Orb of Dragonkind",
+    "Kodama's Reach",
+    "Lightning Axe",
+    "Llanowar Visionary",
+    "Master Chef",
+    "Maze Skullbomb",
+    "Moldervine Cloak",
+    "New Horizons",
+    "Nissa's Pilgrimage",
+    "Opal Palace",
+    "Orcish Cannonade",
+    "Path of Ancestry",
+    "Racers' Ring",
+    "Rancor",
+    "Reckless Charge",
+    "Sandstone Warrior",
+    "Scalding Devil",
+    "Searing Blaze",
+    "Season of Renewal",
+    "Shaman of Spring",
+    "Slagwoods Bridge",
+    "Smash to Dust",
+    "Snakeskin Veil",
+    "Snow-Covered Forest",
+    "Snow-Covered Mountain",
+    "Subterranean Shambler",
+    "Sure Strike",
+    "Tamiyo's Safekeeping",
+    "Tangletrap",
+    "Tavern Brawler",
+    "Teetering Peaks",
+    "Thunderous Wrath",
+    "Thundersteel Colossus",
+    "Tocasia's Dig Site",
+    "Wilson, Refined Grizzly",
+    "Woodcutter's Grit",
+    "Wooded Ridgeline"
+  ],
+  "event": "Archidekt",
+  "date": "2023-03-28",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4245424",
+  "mainboard": [
+    {
+      "name": "Amorphous Axe",
+      "count": 1
+    },
+    {
+      "name": "Arc Runner",
+      "count": 1
+    },
+    {
+      "name": "Ardent Elementalist",
+      "count": 1
+    },
+    {
+      "name": "Basilisk Gate",
+      "count": 1
+    },
+    {
+      "name": "Blazing Crescendo",
+      "count": 1
+    },
+    {
+      "name": "Blazing Salvo",
+      "count": 1
+    },
+    {
+      "name": "Blazing Volley",
+      "count": 1
+    },
+    {
+      "name": "Boarding Party",
+      "count": 1
+    },
+    {
+      "name": "Brimstone Volley",
+      "count": 1
+    },
+    {
+      "name": "Brothers of Fire",
+      "count": 1
+    },
+    {
+      "name": "Brute Force",
+      "count": 1
+    },
+    {
+      "name": "Carnelian Orb of Dragonkind",
+      "count": 1
+    },
+    {
+      "name": "Cave of Temptation",
+      "count": 1
+    },
+    {
+      "name": "Colos Yearling",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Cosmotronic Wave",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Dizzying Gaze",
+      "count": 1
+    },
+    {
+      "name": "Dragon Hatchling",
+      "count": 1
+    },
+    {
+      "name": "Dragon Mantle",
+      "count": 1
+    },
+    {
+      "name": "Dread Linnorm",
+      "count": 1
+    },
+    {
+      "name": "Dwarven Mine",
+      "count": 1
+    },
+    {
+      "name": "Earthbrawn",
+      "count": 1
+    },
+    {
+      "name": "End the Festivities",
+      "count": 1
+    },
+    {
+      "name": "Fang Dragon",
+      "count": 1
+    },
+    {
+      "name": "Fell the Pheasant",
+      "count": 1
+    },
+    {
+      "name": "Firecannon Blast",
+      "count": 1
+    },
+    {
+      "name": "Fists of Flame",
+      "count": 1
+    },
+    {
+      "name": "Flourishing Strike",
+      "count": 1
+    },
+    {
+      "name": "Forge of Heroes",
+      "count": 1
+    },
+    {
+      "name": "Furious Bellow",
+      "count": 1
+    },
+    {
+      "name": "Furnace Spirit",
+      "count": 1
+    },
+    {
+      "name": "Furnace Whelp",
+      "count": 1
+    },
+    {
+      "name": "Giant Growth",
+      "count": 1
+    },
+    {
+      "name": "Gingerbread Cabin",
+      "count": 1
+    },
+    {
+      "name": "Goblin Anarchomancer",
+      "count": 1
+    },
+    {
+      "name": "Grafted Growth",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Hazardous Blast",
+      "count": 1
+    },
+    {
+      "name": "Highland Forest",
+      "count": 1
+    },
+    {
+      "name": "Hull Breach",
+      "count": 1
+    },
+    {
+      "name": "Hungry Flames",
+      "count": 1
+    },
+    {
+      "name": "Immolating Souleater",
+      "count": 1
+    },
+    {
+      "name": "Ironhoof Boar",
+      "count": 1
+    },
+    {
+      "name": "Jade Orb of Dragonkind",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Lightning Axe",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Visionary",
+      "count": 1
+    },
+    {
+      "name": "Master Chef",
+      "count": 1
+    },
+    {
+      "name": "Maze Skullbomb",
+      "count": 1
+    },
+    {
+      "name": "Moldervine Cloak",
+      "count": 1
+    },
+    {
+      "name": "New Horizons",
+      "count": 1
+    },
+    {
+      "name": "Nissa's Pilgrimage",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Orcish Cannonade",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Racers' Ring",
+      "count": 1
+    },
+    {
+      "name": "Rancor",
+      "count": 1
+    },
+    {
+      "name": "Reckless Charge",
+      "count": 1
+    },
+    {
+      "name": "Sandstone Warrior",
+      "count": 1
+    },
+    {
+      "name": "Scalding Devil",
+      "count": 1
+    },
+    {
+      "name": "Searing Blaze",
+      "count": 1
+    },
+    {
+      "name": "Season of Renewal",
+      "count": 1
+    },
+    {
+      "name": "Shaman of Spring",
+      "count": 1
+    },
+    {
+      "name": "Slagwoods Bridge",
+      "count": 1
+    },
+    {
+      "name": "Smash to Dust",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Forest",
+      "count": 10
+    },
+    {
+      "name": "Snow-Covered Mountain",
+      "count": 10
+    },
+    {
+      "name": "Subterranean Shambler",
+      "count": 1
+    },
+    {
+      "name": "Sure Strike",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Tangletrap",
+      "count": 1
+    },
+    {
+      "name": "Tavern Brawler",
+      "count": 1
+    },
+    {
+      "name": "Teetering Peaks",
+      "count": 1
+    },
+    {
+      "name": "Thunderous Wrath",
+      "count": 1
+    },
+    {
+      "name": "Thundersteel Colossus",
+      "count": 1
+    },
+    {
+      "name": "Tocasia's Dig Site",
+      "count": 1
+    },
+    {
+      "name": "Woodcutter's Grit",
+      "count": 1
+    },
+    {
+      "name": "Wooded Ridgeline",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Dragon Cultist",
+      "count": 1
+    },
+    {
+      "name": "Wilson, Refined Grizzly",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Yellowcake"
+  ],
+  "hash": "6ee4d36f8d8ff267",
+  "viewCount": 1027,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 47,
+      "G": 24
+    },
+    "sourceCounts": {
+      "C": 4,
+      "R": 16,
+      "G": 15
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Forest",
+        "count": 10
+      },
+      {
+        "name": "Snow-Covered Mountain",
+        "count": 10
+      },
+      {
+        "name": "Basilisk Gate",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 80,
+      "totalCardCount": 80,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Dread Linnorm"
+}

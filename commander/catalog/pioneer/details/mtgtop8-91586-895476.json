@@ -1,0 +1,204 @@
+{
+  "id": "mtgtop8-91586-895476",
+  "format": "pioneer",
+  "name": "Jund Sacrifice",
+  "archetype": "Jund Sacrifice",
+  "colors": [
+    "B",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Abrupt Decay",
+    "Biotech Specialist",
+    "Blackcleave Cliffs",
+    "Blood Crypt",
+    "Blooming Marsh",
+    "Copperline Gorge",
+    "Deadly Dispute",
+    "Duress",
+    "Experimental Synthesizer",
+    "Fable of the Mirror-Breaker",
+    "Fatal Push",
+    "Greedy Freebooter",
+    "Hexing Squelcher",
+    "Mountain",
+    "Oni-Cult Anvil",
+    "Overgrown Tomb",
+    "Shrapnel Blast",
+    "Soul-Guide Lantern",
+    "Springleaf Drum",
+    "Stomping Ground",
+    "Swamp",
+    "The Sackville-Bagginses",
+    "Thoughtseize",
+    "Torch the Tower",
+    "Voldaren Epicure"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "2026-10-01",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91586&d=895476&f=PI",
+  "mainboard": [
+    {
+      "name": "Biotech Specialist",
+      "count": 4
+    },
+    {
+      "name": "Blackcleave Cliffs",
+      "count": 4
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 4
+    },
+    {
+      "name": "Blooming Marsh",
+      "count": 3
+    },
+    {
+      "name": "Copperline Gorge",
+      "count": 3
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 4
+    },
+    {
+      "name": "Experimental Synthesizer",
+      "count": 4
+    },
+    {
+      "name": "Greedy Freebooter",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Oni-Cult Anvil",
+      "count": 4
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 2
+    },
+    {
+      "name": "Shrapnel Blast",
+      "count": 4
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 4
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "The Sackville-Bagginses",
+      "count": 4
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 2
+    },
+    {
+      "name": "Torch the Tower",
+      "count": 2
+    },
+    {
+      "name": "Voldaren Epicure",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrupt Decay",
+      "count": 3
+    },
+    {
+      "name": "Duress",
+      "count": 1
+    },
+    {
+      "name": "Fable of the Mirror-Breaker",
+      "count": 1
+    },
+    {
+      "name": "Fatal Push",
+      "count": 3
+    },
+    {
+      "name": "Hexing Squelcher",
+      "count": 2
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 3
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "8b6aa7ace07708d9",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 22,
+      "G": 4,
+      "B": 18
+    },
+    "sourceCounts": {
+      "B": 14,
+      "R": 14,
+      "G": 10
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "B",
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Blackcleave Cliffs",
+        "count": 4
+      },
+      {
+        "name": "Blood Crypt",
+        "count": 4
+      },
+      {
+        "name": "Blooming Marsh",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Biotech Specialist"
+}

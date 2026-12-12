@@ -1,0 +1,222 @@
+{
+  "id": "mtgtop8-89757-881183",
+  "format": "pioneer",
+  "name": "Lotus Field",
+  "archetype": "Lotus Field",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrupt Decay",
+    "Aftermath Analyst",
+    "Arboreal Grazer",
+    "Arid Archway",
+    "Badgermole Cub",
+    "Boseiju, Who Endures",
+    "Botanical Sanctum",
+    "Carnage Tyrant",
+    "Castle Garenbrig",
+    "Clarion Conqueror",
+    "Crumbling Vestige",
+    "Culling Ritual",
+    "Emrakul, the Promised End",
+    "Ephara's Dispersal",
+    "Forest",
+    "Formidable Speaker",
+    "Glasspool Mimic",
+    "Hedge Maze",
+    "Lessons from Life",
+    "Lotus Field",
+    "Lumra, Bellow of the Woods",
+    "Morlun, Devourer of Spiders",
+    "Otawara, Soaring City",
+    "Port of Karfell",
+    "Scapeshift",
+    "Spelunking",
+    "Starting Town",
+    "The Wandering Minstrel",
+    "Underground Mortuary"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 11,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89757&d=881183&f=PI",
+  "mainboard": [
+    {
+      "name": "Aftermath Analyst",
+      "count": 2
+    },
+    {
+      "name": "Arboreal Grazer",
+      "count": 4
+    },
+    {
+      "name": "Arid Archway",
+      "count": 1
+    },
+    {
+      "name": "Badgermole Cub",
+      "count": 2
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Botanical Sanctum",
+      "count": 2
+    },
+    {
+      "name": "Castle Garenbrig",
+      "count": 2
+    },
+    {
+      "name": "Crumbling Vestige",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 2
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 3
+    },
+    {
+      "name": "Glasspool Mimic",
+      "count": 1
+    },
+    {
+      "name": "Hedge Maze",
+      "count": 4
+    },
+    {
+      "name": "Lotus Field",
+      "count": 4
+    },
+    {
+      "name": "Lumra, Bellow of the Woods",
+      "count": 4
+    },
+    {
+      "name": "Morlun, Devourer of Spiders",
+      "count": 1
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Port of Karfell",
+      "count": 4
+    },
+    {
+      "name": "Scapeshift",
+      "count": 4
+    },
+    {
+      "name": "Spelunking",
+      "count": 4
+    },
+    {
+      "name": "Starting Town",
+      "count": 4
+    },
+    {
+      "name": "The Wandering Minstrel",
+      "count": 4
+    },
+    {
+      "name": "Underground Mortuary",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrupt Decay",
+      "count": 3
+    },
+    {
+      "name": "Carnage Tyrant",
+      "count": 2
+    },
+    {
+      "name": "Clarion Conqueror",
+      "count": 2
+    },
+    {
+      "name": "Culling Ritual",
+      "count": 2
+    },
+    {
+      "name": "Emrakul, the Promised End",
+      "count": 1
+    },
+    {
+      "name": "Ephara's Dispersal",
+      "count": 3
+    },
+    {
+      "name": "Lessons from Life",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "644769f4f52d64a5",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 35,
+      "U": 5,
+      "B": 2
+    },
+    "sourceCounts": {
+      "C": 1,
+      "G": 13,
+      "U": 11,
+      "B": 2
+    },
+    "landCount": 31,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Crumbling Vestige",
+        "count": 4
+      },
+      {
+        "name": "Hedge Maze",
+        "count": 4
+      },
+      {
+        "name": "Lotus Field",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lumra, Bellow of the Woods"
+}

@@ -1,0 +1,189 @@
+{
+  "id": "mtgtop8-91558-895268",
+  "format": "pauper",
+  "name": "Rakdos Madness Burn",
+  "archetype": "Rakdos Madness Burn",
+  "colors": [
+    "B",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Alms of the Vein",
+    "Breath Weapon",
+    "Cast into the Fire",
+    "Demand Answers",
+    "Drossforge Bridge",
+    "Duress",
+    "Extract a Confession",
+    "Faerie Macabre",
+    "Faithless Looting",
+    "Fiery Temper",
+    "Galvanic Blast",
+    "Grab the Prize",
+    "Great Furnace",
+    "Jagged Barrens",
+    "Kitchen Imp",
+    "Lightning Bolt",
+    "Mountain",
+    "Nihil Spellbomb",
+    "Rakdos Carnarium",
+    "Smash to Smithereens",
+    "Sneaky Snacker",
+    "Vampire's Kiss",
+    "Vault of Whispers",
+    "Voldaren Epicure"
+  ],
+  "event": "Bristol League: Autumn '26 - Stage 6 @ Shredenhams (Bristol, United Kingdom)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91558&d=895268&f=PAU",
+  "mainboard": [
+    {
+      "name": "Alms of the Vein",
+      "count": 4
+    },
+    {
+      "name": "Demand Answers",
+      "count": 1
+    },
+    {
+      "name": "Drossforge Bridge",
+      "count": 4
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 4
+    },
+    {
+      "name": "Fiery Temper",
+      "count": 4
+    },
+    {
+      "name": "Galvanic Blast",
+      "count": 4
+    },
+    {
+      "name": "Grab the Prize",
+      "count": 4
+    },
+    {
+      "name": "Great Furnace",
+      "count": 4
+    },
+    {
+      "name": "Jagged Barrens",
+      "count": 4
+    },
+    {
+      "name": "Kitchen Imp",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 2
+    },
+    {
+      "name": "Rakdos Carnarium",
+      "count": 1
+    },
+    {
+      "name": "Sneaky Snacker",
+      "count": 4
+    },
+    {
+      "name": "Vampire's Kiss",
+      "count": 4
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 4
+    },
+    {
+      "name": "Voldaren Epicure",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Breath Weapon",
+      "count": 2
+    },
+    {
+      "name": "Cast into the Fire",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Extract a Confession",
+      "count": 3
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 2
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 2
+    },
+    {
+      "name": "Smash to Smithereens",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "ef07f9ba01e092c6",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 16,
+      "R": 29,
+      "U": 4
+    },
+    "sourceCounts": {
+      "B": 13,
+      "R": 15
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Drossforge Bridge",
+        "count": 4
+      },
+      {
+        "name": "Great Furnace",
+        "count": 4
+      },
+      {
+        "name": "Jagged Barrens",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Kitchen Imp"
+}

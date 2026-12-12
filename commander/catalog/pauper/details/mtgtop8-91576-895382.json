@@ -1,0 +1,207 @@
+{
+  "id": "mtgtop8-91576-895382",
+  "format": "pauper",
+  "name": "Urzatron",
+  "archetype": "Urzatron",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Grudge",
+    "Barrels of Blasting Jelly",
+    "Blue Elemental Blast",
+    "Bojuka Bog",
+    "Bonder's Ornament",
+    "Bramble Wurm",
+    "Breath Weapon",
+    "Coalition Honor Guard",
+    "Conduit Pylons",
+    "Crop Rotation",
+    "Expedition Map",
+    "Faerie Macabre",
+    "Forest",
+    "Generous Ent",
+    "Giant's Boulder",
+    "Malevolent Rumble",
+    "Nyxborn Hydra",
+    "Plunder the Trollshaws",
+    "Pulse of Murasa",
+    "Soul-Guide Lantern",
+    "Tamiyo's Safekeeping",
+    "Urza's Mine",
+    "Urza's Power Plant",
+    "Urza's Tower",
+    "Wooded Ridgeline",
+    "Writhing Chrysalis"
+  ],
+  "event": "Sesta Tappa \"Road to Eternal Geddon\" Lega @ Golfo di Gaeta (Italy)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91576&d=895382&f=PAU",
+  "mainboard": [
+    {
+      "name": "Barrels of Blasting Jelly",
+      "count": 4
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 4
+    },
+    {
+      "name": "Bramble Wurm",
+      "count": 4
+    },
+    {
+      "name": "Conduit Pylons",
+      "count": 2
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 2
+    },
+    {
+      "name": "Expedition Map",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 2
+    },
+    {
+      "name": "Generous Ent",
+      "count": 2
+    },
+    {
+      "name": "Giant's Boulder",
+      "count": 4
+    },
+    {
+      "name": "Malevolent Rumble",
+      "count": 4
+    },
+    {
+      "name": "Nyxborn Hydra",
+      "count": 3
+    },
+    {
+      "name": "Plunder the Trollshaws",
+      "count": 3
+    },
+    {
+      "name": "Pulse of Murasa",
+      "count": 2
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    },
+    {
+      "name": "Urza's Mine",
+      "count": 4
+    },
+    {
+      "name": "Urza's Power Plant",
+      "count": 4
+    },
+    {
+      "name": "Urza's Tower",
+      "count": 4
+    },
+    {
+      "name": "Wooded Ridgeline",
+      "count": 1
+    },
+    {
+      "name": "Writhing Chrysalis",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ancient Grudge",
+      "count": 2
+    },
+    {
+      "name": "Blue Elemental Blast",
+      "count": 3
+    },
+    {
+      "name": "Breath Weapon",
+      "count": 4
+    },
+    {
+      "name": "Coalition Honor Guard",
+      "count": 2
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 2
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "a661e5c7a550fadf",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 21,
+      "U": 3,
+      "R": 4
+    },
+    "sourceCounts": {
+      "B": 1,
+      "G": 3,
+      "C": 12,
+      "R": 1
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Urza's Mine",
+        "count": 4
+      },
+      {
+        "name": "Urza's Power Plant",
+        "count": 4
+      },
+      {
+        "name": "Urza's Tower",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Bramble Wurm"
+}

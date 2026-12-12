@@ -1,0 +1,211 @@
+{
+  "id": "mtgtop8-91358-893851",
+  "format": "legacy",
+  "name": "Boros Aggro",
+  "archetype": "Boros Aggro",
+  "colors": [
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Ajani, Nacatl Pariah",
+    "Amped Raptor",
+    "Arid Mesa",
+    "Containment Priest",
+    "Deafening Silence",
+    "Elegant Parlor",
+    "Goblin Bombardment",
+    "Guide of Souls",
+    "Hexing Squelcher",
+    "Karakas",
+    "Lazotep Quarry",
+    "Legion's Landing",
+    "Leyline of the Void",
+    "Marsh Flats",
+    "Mountain",
+    "Ocelot Pride",
+    "Phlage, Titan of Fire's Fury",
+    "Plains",
+    "Plateau",
+    "Price of Progress",
+    "Pyroblast",
+    "Sand Scout",
+    "Static Prison",
+    "Sunbaked Canyon",
+    "Swords to Plowshares",
+    "Voice of Victory",
+    "Wasteland"
+  ],
+  "event": "Invitational Qualifier @ Countdown Spielewelt (Landsberg am Lech, Germany)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91358&d=893851&f=LE",
+  "mainboard": [
+    {
+      "name": "Ajani, Nacatl Pariah",
+      "count": 4
+    },
+    {
+      "name": "Amped Raptor",
+      "count": 4
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 4
+    },
+    {
+      "name": "Elegant Parlor",
+      "count": 1
+    },
+    {
+      "name": "Goblin Bombardment",
+      "count": 3
+    },
+    {
+      "name": "Guide of Souls",
+      "count": 4
+    },
+    {
+      "name": "Hexing Squelcher",
+      "count": 2
+    },
+    {
+      "name": "Karakas",
+      "count": 2
+    },
+    {
+      "name": "Lazotep Quarry",
+      "count": 2
+    },
+    {
+      "name": "Legion's Landing",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 3
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Ocelot Pride",
+      "count": 4
+    },
+    {
+      "name": "Phlage, Titan of Fire's Fury",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Plateau",
+      "count": 3
+    },
+    {
+      "name": "Sand Scout",
+      "count": 3
+    },
+    {
+      "name": "Static Prison",
+      "count": 2
+    },
+    {
+      "name": "Sunbaked Canyon",
+      "count": 2
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 4
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 4
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Containment Priest",
+      "count": 2
+    },
+    {
+      "name": "Deafening Silence",
+      "count": 4
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 4
+    },
+    {
+      "name": "Price of Progress",
+      "count": 2
+    },
+    {
+      "name": "Pyroblast",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "d8cb45ed5f56dd95",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 27,
+      "R": 10
+    },
+    "sourceCounts": {
+      "R": 7,
+      "W": 10,
+      "C": 4
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Arid Mesa",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      },
+      {
+        "name": "Marsh Flats",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Phlage, Titan of Fire's Fury"
+}

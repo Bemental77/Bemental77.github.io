@@ -1,0 +1,217 @@
+{
+  "id": "mtgtop8-90920-890514",
+  "format": "standard",
+  "name": "UW Control",
+  "archetype": "UW Control",
+  "colors": [
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Beza, the Bounding Spring",
+    "Consult the Star Charts",
+    "Day of Judgment",
+    "Demolition Field",
+    "Disdainful Stroke",
+    "Emeritus of Ideation",
+    "Erode",
+    "Flashfreeze",
+    "Floodfarm Verge",
+    "Fountainport",
+    "Get Lost",
+    "Gleaming Bastion",
+    "Hallowed Fountain",
+    "Island",
+    "Negate",
+    "No More Lies",
+    "Petrified Hamlet",
+    "Pinnacle Starcage",
+    "Plains",
+    "Plunder the Trollshaws",
+    "Rest in Peace",
+    "Restless Anchorage",
+    "Seam Rip",
+    "Spell Snare",
+    "Stock Up",
+    "Three Steps Ahead"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90920&d=890514&f=ST",
+  "mainboard": [
+    {
+      "name": "Consult the Star Charts",
+      "count": 4
+    },
+    {
+      "name": "Day of Judgment",
+      "count": 3
+    },
+    {
+      "name": "Demolition Field",
+      "count": 1
+    },
+    {
+      "name": "Emeritus of Ideation",
+      "count": 2
+    },
+    {
+      "name": "Erode",
+      "count": 2
+    },
+    {
+      "name": "Floodfarm Verge",
+      "count": 4
+    },
+    {
+      "name": "Fountainport",
+      "count": 2
+    },
+    {
+      "name": "Get Lost",
+      "count": 4
+    },
+    {
+      "name": "Gleaming Bastion",
+      "count": 2
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 4
+    },
+    {
+      "name": "No More Lies",
+      "count": 4
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 2
+    },
+    {
+      "name": "Pinnacle Starcage",
+      "count": 3
+    },
+    {
+      "name": "Plains",
+      "count": 5
+    },
+    {
+      "name": "Plunder the Trollshaws",
+      "count": 2
+    },
+    {
+      "name": "Restless Anchorage",
+      "count": 3
+    },
+    {
+      "name": "Seam Rip",
+      "count": 3
+    },
+    {
+      "name": "Stock Up",
+      "count": 3
+    },
+    {
+      "name": "Three Steps Ahead",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Beza, the Bounding Spring",
+      "count": 2
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 2
+    },
+    {
+      "name": "Emeritus of Ideation",
+      "count": 1
+    },
+    {
+      "name": "Erode",
+      "count": 1
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 2
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Pinnacle Starcage",
+      "count": 1
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 2
+    },
+    {
+      "name": "Seam Rip",
+      "count": 1
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "df4340d28a38c7a4",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 22,
+      "W": 25
+    },
+    "sourceCounts": {
+      "C": 5,
+      "U": 15,
+      "W": 16
+    },
+    "landCount": 27,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 5
+      },
+      {
+        "name": "Floodfarm Verge",
+        "count": 4
+      },
+      {
+        "name": "Hallowed Fountain",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Emeritus of Ideation"
+}

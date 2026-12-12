@@ -1,0 +1,512 @@
+{
+  "id": "archidekt-5735642",
+  "format": "paupercommander",
+  "name": "Tura, Rock and Roll",
+  "archetype": "Tura, Rock and Roll",
+  "colors": [
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Apostle's Blessing",
+    "Arcane Signet",
+    "Archway Commons",
+    "Arrester's Admonition",
+    "Ash Barrens",
+    "Azorius Chancery",
+    "Azorius Signet",
+    "Bant Panorama",
+    "Battlefield Promotion",
+    "Befuddle",
+    "Behold the Multiverse",
+    "Bewilder",
+    "Blue Elemental Blast",
+    "Blur",
+    "Boon of Safety",
+    "Brokers Hideout",
+    "Cancel",
+    "Catalog",
+    "Center Soul",
+    "Command Tower",
+    "Commander's Sphere",
+    "Crypsis",
+    "Curate",
+    "Decanter of Endless Water",
+    "Defiant Strike",
+    "Deliberate",
+    "Desert of the Mindful",
+    "Desert of the True",
+    "Disdainful Stroke",
+    "Dissolve",
+    "Drifting Meadow",
+    "Emerge Unscathed",
+    "Esper Panorama",
+    "Evolving Wilds",
+    "Feat of Resistance",
+    "Fleeting Distraction",
+    "Geistwave",
+    "Glacial Floodplain",
+    "Gods Willing",
+    "Halimar Depths",
+    "Idyllic Beachfront",
+    "Idyllic Grange",
+    "Intervene",
+    "Into the Roil",
+    "Island",
+    "Keep Safe",
+    "Light of Hope",
+    "Light the Way",
+    "Lonely Sandbar",
+    "Marble Diamond",
+    "Mind Stone",
+    "No Escape",
+    "Obscura Storefront",
+    "Opt",
+    "Otherworldly Journey",
+    "Overrule",
+    "Plains",
+    "Planar Incision",
+    "Pressure Point",
+    "Razor Barrier",
+    "Refocus",
+    "Regent's Authority",
+    "Remote Isle",
+    "Revitalize",
+    "Shelter",
+    "Shocking Grasp",
+    "Sky Diamond",
+    "Skybridge Towers",
+    "Spare from Evil",
+    "Stall for Time",
+    "Stave Off",
+    "Swift Maneuver",
+    "Take Up the Shield",
+    "Teferi's Time Twist",
+    "Terramorphic Expanse",
+    "Test of Faith",
+    "The Fair Basilica",
+    "The Surgical Bay",
+    "Think Twice",
+    "Tocasia's Dig Site",
+    "Topple the Statue",
+    "Tranquil Cove",
+    "Tura Kennerüd, Skyknight",
+    "Unbounded Potential",
+    "Union of the Third Path",
+    "Urza's Rebuff",
+    "You Find the Villains' Lair",
+    "Your Temple Is Under Attack"
+  ],
+  "event": "Archidekt",
+  "date": "2024-02-15",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5735642",
+  "mainboard": [
+    {
+      "name": "Apostle's Blessing",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archway Commons",
+      "count": 1
+    },
+    {
+      "name": "Arrester's Admonition",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Azorius Chancery",
+      "count": 1
+    },
+    {
+      "name": "Azorius Signet",
+      "count": 1
+    },
+    {
+      "name": "Bant Panorama",
+      "count": 1
+    },
+    {
+      "name": "Battlefield Promotion",
+      "count": 1
+    },
+    {
+      "name": "Befuddle",
+      "count": 1
+    },
+    {
+      "name": "Behold the Multiverse",
+      "count": 1
+    },
+    {
+      "name": "Bewilder",
+      "count": 1
+    },
+    {
+      "name": "Blue Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Blur",
+      "count": 1
+    },
+    {
+      "name": "Boon of Safety",
+      "count": 1
+    },
+    {
+      "name": "Brokers Hideout",
+      "count": 1
+    },
+    {
+      "name": "Cancel",
+      "count": 1
+    },
+    {
+      "name": "Catalog",
+      "count": 1
+    },
+    {
+      "name": "Center Soul",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Crypsis",
+      "count": 1
+    },
+    {
+      "name": "Curate",
+      "count": 1
+    },
+    {
+      "name": "Decanter of Endless Water",
+      "count": 1
+    },
+    {
+      "name": "Defiant Strike",
+      "count": 1
+    },
+    {
+      "name": "Deliberate",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Mindful",
+      "count": 1
+    },
+    {
+      "name": "Desert of the True",
+      "count": 1
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Dissolve",
+      "count": 1
+    },
+    {
+      "name": "Drifting Meadow",
+      "count": 1
+    },
+    {
+      "name": "Emerge Unscathed",
+      "count": 1
+    },
+    {
+      "name": "Esper Panorama",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Feat of Resistance",
+      "count": 1
+    },
+    {
+      "name": "Fleeting Distraction",
+      "count": 1
+    },
+    {
+      "name": "Geistwave",
+      "count": 1
+    },
+    {
+      "name": "Glacial Floodplain",
+      "count": 1
+    },
+    {
+      "name": "Gods Willing",
+      "count": 1
+    },
+    {
+      "name": "Halimar Depths",
+      "count": 1
+    },
+    {
+      "name": "Idyllic Beachfront",
+      "count": 1
+    },
+    {
+      "name": "Idyllic Grange",
+      "count": 1
+    },
+    {
+      "name": "Intervene",
+      "count": 1
+    },
+    {
+      "name": "Into the Roil",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 8
+    },
+    {
+      "name": "Keep Safe",
+      "count": 1
+    },
+    {
+      "name": "Light of Hope",
+      "count": 1
+    },
+    {
+      "name": "Light the Way",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Marble Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "No Escape",
+      "count": 1
+    },
+    {
+      "name": "Obscura Storefront",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 1
+    },
+    {
+      "name": "Otherworldly Journey",
+      "count": 1
+    },
+    {
+      "name": "Overrule",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 6
+    },
+    {
+      "name": "Planar Incision",
+      "count": 1
+    },
+    {
+      "name": "Pressure Point",
+      "count": 1
+    },
+    {
+      "name": "Razor Barrier",
+      "count": 1
+    },
+    {
+      "name": "Refocus",
+      "count": 1
+    },
+    {
+      "name": "Regent's Authority",
+      "count": 1
+    },
+    {
+      "name": "Remote Isle",
+      "count": 1
+    },
+    {
+      "name": "Revitalize",
+      "count": 1
+    },
+    {
+      "name": "Shelter",
+      "count": 1
+    },
+    {
+      "name": "Shocking Grasp",
+      "count": 1
+    },
+    {
+      "name": "Sky Diamond",
+      "count": 1
+    },
+    {
+      "name": "Skybridge Towers",
+      "count": 1
+    },
+    {
+      "name": "Spare from Evil",
+      "count": 1
+    },
+    {
+      "name": "Stall for Time",
+      "count": 1
+    },
+    {
+      "name": "Stave Off",
+      "count": 1
+    },
+    {
+      "name": "Swift Maneuver",
+      "count": 1
+    },
+    {
+      "name": "Take Up the Shield",
+      "count": 1
+    },
+    {
+      "name": "Teferi's Time Twist",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Test of Faith",
+      "count": 1
+    },
+    {
+      "name": "The Fair Basilica",
+      "count": 1
+    },
+    {
+      "name": "The Surgical Bay",
+      "count": 1
+    },
+    {
+      "name": "Think Twice",
+      "count": 1
+    },
+    {
+      "name": "Tocasia's Dig Site",
+      "count": 1
+    },
+    {
+      "name": "Topple the Statue",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Cove",
+      "count": 1
+    },
+    {
+      "name": "Unbounded Potential",
+      "count": 1
+    },
+    {
+      "name": "Union of the Third Path",
+      "count": 1
+    },
+    {
+      "name": "Urza's Rebuff",
+      "count": 1
+    },
+    {
+      "name": "You Find the Villains' Lair",
+      "count": 1
+    },
+    {
+      "name": "Your Temple Is Under Attack",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Tura Kennerüd, Skyknight",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by ghostphantom42"
+  ],
+  "hash": "83618bbb8ca30fa4",
+  "viewCount": 1110,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 27,
+      "U": 32
+    },
+    "sourceCounts": {
+      "C": 4,
+      "U": 18,
+      "W": 15
+    },
+    "landCount": 38,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 8
+      },
+      {
+        "name": "Plains",
+        "count": 6
+      },
+      {
+        "name": "Archway Commons",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 87,
+      "totalCardCount": 87,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Behold the Multiverse"
+}

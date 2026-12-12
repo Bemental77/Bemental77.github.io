@@ -1,0 +1,246 @@
+{
+  "id": "mtgtop8-91079-891704",
+  "format": "standard",
+  "name": "4/5C Control",
+  "archetype": "4/5C Control",
+  "colors": [
+    "B",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Vendetta",
+    "Annul",
+    "Bleachbone Verge",
+    "Blood Crypt",
+    "Consult the Star Charts",
+    "Deadly Cover-Up",
+    "Disdainful Stroke",
+    "Duress",
+    "Emeritus of Ideation",
+    "Firebending Lesson",
+    "Flashback",
+    "Flashfreeze",
+    "Great Hall of the Biblioplex",
+    "Hallowed Fountain",
+    "Inevitable Defeat",
+    "Island",
+    "Jeskai Revelation",
+    "Mistrise Village",
+    "Nowhere to Run",
+    "Outrageous Robbery",
+    "Petrified Hamlet",
+    "Plains",
+    "Riverchurn Monument",
+    "Sacred Foundry",
+    "Sear",
+    "Shattered Sanctum",
+    "Shoot the Sheriff",
+    "Steam Vents",
+    "Stock Up",
+    "Stormcarved Coast",
+    "Tablet of Discovery",
+    "Thor, God of Thunder",
+    "Together as One",
+    "Watery Grave"
+  ],
+  "event": "RCQ @ Il Labirinto (Bollate, Milan)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91079&d=891704&f=ST",
+  "mainboard": [
+    {
+      "name": "Bleachbone Verge",
+      "count": 3
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 3
+    },
+    {
+      "name": "Consult the Star Charts",
+      "count": 3
+    },
+    {
+      "name": "Deadly Cover-Up",
+      "count": 2
+    },
+    {
+      "name": "Firebending Lesson",
+      "count": 2
+    },
+    {
+      "name": "Flashback",
+      "count": 2
+    },
+    {
+      "name": "Great Hall of the Biblioplex",
+      "count": 4
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 2
+    },
+    {
+      "name": "Inevitable Defeat",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Jeskai Revelation",
+      "count": 4
+    },
+    {
+      "name": "Mistrise Village",
+      "count": 1
+    },
+    {
+      "name": "Nowhere to Run",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 3
+    },
+    {
+      "name": "Sear",
+      "count": 2
+    },
+    {
+      "name": "Shattered Sanctum",
+      "count": 2
+    },
+    {
+      "name": "Shoot the Sheriff",
+      "count": 2
+    },
+    {
+      "name": "Steam Vents",
+      "count": 2
+    },
+    {
+      "name": "Stock Up",
+      "count": 4
+    },
+    {
+      "name": "Stormcarved Coast",
+      "count": 2
+    },
+    {
+      "name": "Tablet of Discovery",
+      "count": 4
+    },
+    {
+      "name": "Thor, God of Thunder",
+      "count": 1
+    },
+    {
+      "name": "Together as One",
+      "count": 2
+    },
+    {
+      "name": "Watery Grave",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ancient Vendetta",
+      "count": 1
+    },
+    {
+      "name": "Annul",
+      "count": 2
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Emeritus of Ideation",
+      "count": 2
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 2
+    },
+    {
+      "name": "Outrageous Robbery",
+      "count": 1
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 1
+    },
+    {
+      "name": "Riverchurn Monument",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "1045b4dec18c4fac",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 11,
+      "B": 12,
+      "R": 20,
+      "W": 8
+    },
+    "sourceCounts": {
+      "B": 10,
+      "W": 11,
+      "R": 10,
+      "U": 10
+    },
+    "landCount": 26,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Great Hall of the Biblioplex",
+        "count": 4
+      },
+      {
+        "name": "Bleachbone Verge",
+        "count": 3
+      },
+      {
+        "name": "Blood Crypt",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 25,
+      "totalCardCount": 25,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Jeskai Revelation"
+}

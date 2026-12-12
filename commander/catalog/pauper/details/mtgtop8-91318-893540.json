@@ -1,0 +1,142 @@
+{
+  "id": "mtgtop8-91318-893540",
+  "format": "pauper",
+  "name": "Madness Burn",
+  "archetype": "Madness Burn",
+  "colors": [
+    "B",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Electrickery",
+    "Faithless Looting",
+    "Fiery Temper",
+    "Fireblast",
+    "Grab the Prize",
+    "Guttersnipe",
+    "Highway Robbery",
+    "Kessig Flamebreather",
+    "Lava Dart",
+    "Lightning Bolt",
+    "Mountain",
+    "Pyroblast",
+    "Red Elemental Blast",
+    "Relic of Progenitus",
+    "Smash to Smithereens",
+    "Sneaky Snacker"
+  ],
+  "event": "FUNtainment WanderSpezl Spezial @ FUNtainment (Munich, Germany)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91318&d=893540&f=PAU",
+  "mainboard": [
+    {
+      "name": "Faithless Looting",
+      "count": 4
+    },
+    {
+      "name": "Fiery Temper",
+      "count": 4
+    },
+    {
+      "name": "Fireblast",
+      "count": 4
+    },
+    {
+      "name": "Grab the Prize",
+      "count": 4
+    },
+    {
+      "name": "Guttersnipe",
+      "count": 4
+    },
+    {
+      "name": "Highway Robbery",
+      "count": 4
+    },
+    {
+      "name": "Kessig Flamebreather",
+      "count": 4
+    },
+    {
+      "name": "Lava Dart",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 20
+    },
+    {
+      "name": "Sneaky Snacker",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Electrickery",
+      "count": 3
+    },
+    {
+      "name": "Pyroblast",
+      "count": 4
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 2
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 4
+    },
+    {
+      "name": "Smash to Smithereens",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "9ef2a155c800196d",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 44,
+      "U": 4,
+      "B": 4
+    },
+    "sourceCounts": {
+      "R": 20
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 20
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 11,
+      "totalCardCount": 11,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Fireblast"
+}

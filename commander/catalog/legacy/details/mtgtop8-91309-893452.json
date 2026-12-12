@@ -1,0 +1,219 @@
+{
+  "id": "mtgtop8-91309-893452",
+  "format": "legacy",
+  "name": "Trinitron Karn",
+  "archetype": "Trinitron Karn",
+  "colors": [
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Tomb",
+    "Cityscape Leveler",
+    "Dismember",
+    "Disruptor Flute",
+    "Eldrazi Confluence",
+    "Ensnaring Bridge",
+    "Extinguisher Battleship",
+    "Giant's Boulder",
+    "Grim Monolith",
+    "Karn, the Great Creator",
+    "Kozilek's Command",
+    "Liquimetal Coating",
+    "Manifold Key",
+    "Mindbreak Trap",
+    "Mishra's Research Desk",
+    "Mycosynth Lattice",
+    "Perilous Snare",
+    "Petrified Hamlet",
+    "Pithing Needle",
+    "Planar Nexus",
+    "Summon: Bahamut",
+    "The One Ring",
+    "Tormod's Crypt",
+    "Trinisphere",
+    "Ugin, Eye of the Storms",
+    "Urza's Mine",
+    "Urza's Power Plant",
+    "Urza's Saga",
+    "Urza's Tower"
+  ],
+  "event": "SideEvent FRA Prerelease @ MagicKeller (Hannover, Germany)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91309&d=893452&f=LE",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Cityscape Leveler",
+      "count": 1
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 3
+    },
+    {
+      "name": "Eldrazi Confluence",
+      "count": 3
+    },
+    {
+      "name": "Giant's Boulder",
+      "count": 1
+    },
+    {
+      "name": "Grim Monolith",
+      "count": 4
+    },
+    {
+      "name": "Karn, the Great Creator",
+      "count": 4
+    },
+    {
+      "name": "Kozilek's Command",
+      "count": 4
+    },
+    {
+      "name": "Manifold Key",
+      "count": 3
+    },
+    {
+      "name": "Mishra's Research Desk",
+      "count": 1
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 4
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Planar Nexus",
+      "count": 4
+    },
+    {
+      "name": "The One Ring",
+      "count": 4
+    },
+    {
+      "name": "Trinisphere",
+      "count": 4
+    },
+    {
+      "name": "Ugin, Eye of the Storms",
+      "count": 3
+    },
+    {
+      "name": "Urza's Mine",
+      "count": 2
+    },
+    {
+      "name": "Urza's Power Plant",
+      "count": 2
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 4
+    },
+    {
+      "name": "Urza's Tower",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Cityscape Leveler",
+      "count": 1
+    },
+    {
+      "name": "Dismember",
+      "count": 2
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 1
+    },
+    {
+      "name": "Ensnaring Bridge",
+      "count": 1
+    },
+    {
+      "name": "Extinguisher Battleship",
+      "count": 1
+    },
+    {
+      "name": "Liquimetal Coating",
+      "count": 1
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 2
+    },
+    {
+      "name": "Mycosynth Lattice",
+      "count": 1
+    },
+    {
+      "name": "Perilous Snare",
+      "count": 1
+    },
+    {
+      "name": "Summon: Bahamut",
+      "count": 3
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "4be5c70199473a27",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "C": 14
+    },
+    "sourceCounts": {
+      "C": 20
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "Petrified Hamlet",
+        "count": 4
+      },
+      {
+        "name": "Planar Nexus",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Cityscape Leveler"
+}

@@ -1,0 +1,218 @@
+{
+  "id": "mtgtop8-91111-891962",
+  "format": "standard",
+  "name": "Orzhov Lifegain",
+  "archetype": "Orzhov Lifegain",
+  "colors": [
+    "B",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Amalia Benavides Aguirre",
+    "Ancient Vendetta",
+    "Aunt May",
+    "Bitter Triumph",
+    "Bleachbone Verge",
+    "Case of the Uneaten Feast",
+    "Cathar Commando",
+    "Concealed Courtyard",
+    "Deep-Cavern Bat",
+    "Duress",
+    "Emptiness",
+    "Enduring Innocence",
+    "Erode",
+    "Essence Channeler",
+    "Godless Shrine",
+    "Haliya, Guided by Light",
+    "Hinterland Sanctifier",
+    "Leonardo, Cutting Edge",
+    "Lunar Convocation",
+    "Moseo, Vein's New Dean",
+    "Multiversal Passage",
+    "Plains",
+    "Seam Rip",
+    "Shoot the Sheriff",
+    "Starscape Cleric",
+    "Starting Town",
+    "Strategic Betrayal",
+    "Swamp",
+    "Voice of Victory"
+  ],
+  "event": "The Hobbit Seasonal @ OTABAPA (Lviv, Ukraine)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91111&d=891962&f=ST",
+  "mainboard": [
+    {
+      "name": "Amalia Benavides Aguirre",
+      "count": 4
+    },
+    {
+      "name": "Aunt May",
+      "count": 1
+    },
+    {
+      "name": "Bleachbone Verge",
+      "count": 3
+    },
+    {
+      "name": "Case of the Uneaten Feast",
+      "count": 4
+    },
+    {
+      "name": "Concealed Courtyard",
+      "count": 4
+    },
+    {
+      "name": "Deep-Cavern Bat",
+      "count": 3
+    },
+    {
+      "name": "Emptiness",
+      "count": 2
+    },
+    {
+      "name": "Erode",
+      "count": 2
+    },
+    {
+      "name": "Essence Channeler",
+      "count": 2
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 4
+    },
+    {
+      "name": "Haliya, Guided by Light",
+      "count": 3
+    },
+    {
+      "name": "Hinterland Sanctifier",
+      "count": 4
+    },
+    {
+      "name": "Leonardo, Cutting Edge",
+      "count": 2
+    },
+    {
+      "name": "Lunar Convocation",
+      "count": 3
+    },
+    {
+      "name": "Moseo, Vein's New Dean",
+      "count": 3
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Starscape Cleric",
+      "count": 2
+    },
+    {
+      "name": "Starting Town",
+      "count": 4
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 2
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ancient Vendetta",
+      "count": 2
+    },
+    {
+      "name": "Bitter Triumph",
+      "count": 1
+    },
+    {
+      "name": "Cathar Commando",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Enduring Innocence",
+      "count": 3
+    },
+    {
+      "name": "Seam Rip",
+      "count": 2
+    },
+    {
+      "name": "Shoot the Sheriff",
+      "count": 1
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "699ede3ed0de72f1",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 32,
+      "B": 20
+    },
+    "sourceCounts": {
+      "B": 13,
+      "W": 13
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "B",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Concealed Courtyard",
+        "count": 4
+      },
+      {
+        "name": "Godless Shrine",
+        "count": 4
+      },
+      {
+        "name": "Starting Town",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Emptiness"
+}

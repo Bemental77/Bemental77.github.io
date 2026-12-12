@@ -1,0 +1,444 @@
+{
+  "id": "archidekt-8577381",
+  "format": "paupercommander",
+  "name": "Trash Hoarder",
+  "archetype": "Trash Hoarder",
+  "colors": [
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Annoyed Altisaur",
+    "Aradara Express",
+    "Bedhead Beastie",
+    "Big Score",
+    "Boarding Party",
+    "Bristling Backwoods",
+    "Colossal Dreadmaw",
+    "Command Tower",
+    "Crash of Rhino Beetles",
+    "Crimson Fleet Commodore",
+    "Crystal Carapace",
+    "Cultivate",
+    "Daring Discovery",
+    "Dawn's Reflection",
+    "Dawnhart Rejuvenator",
+    "Dread Linnorm",
+    "Druid of the Emerald Grove",
+    "Earth-Cult Elemental",
+    "Elvish Aberration",
+    "Evolving Wilds",
+    "Fang Dragon",
+    "Forest",
+    "Forgotten Cave",
+    "Furnace Host Charger",
+    "Generous Ent",
+    "Gingerbread Cabin",
+    "Glittermonger",
+    "Grabby Giant",
+    "Greater Tanuki",
+    "Gruul Turf",
+    "Hidden Nursery",
+    "Hidden Volcano",
+    "Hoarding Ogre",
+    "Ivy Lane Denizen",
+    "Junkblade Bruiser",
+    "Kodama's Reach",
+    "Krosan Tusker",
+    "Maelstrom Colossus",
+    "Market Festival",
+    "Molten Monstrosity",
+    "Mountain",
+    "Natural Reclamation",
+    "Nissa's Pilgrimage",
+    "Nurturing Bristleback",
+    "Nylea's Forerunner",
+    "Oliphaunt",
+    "Ondu Champion",
+    "Ondu Giant",
+    "Orchard Strider",
+    "Overgrowth",
+    "Owlbear",
+    "Racers' Ring",
+    "Ranger's Path",
+    "Rapacious Dragon",
+    "Rapacious One",
+    "Reach for the Sky",
+    "Reap and Sow",
+    "Runes of the Deus",
+    "Sarulf's Packmate",
+    "Seismic Monstrosaur",
+    "Sisay's Ring",
+    "Skyshroud Claim",
+    "Snake Umbra",
+    "Sporemound",
+    "Terramorphic Expanse",
+    "Thundersteel Colossus",
+    "Timberland Ancient",
+    "Tranquil Thicket",
+    "Ulamog's Crusher",
+    "Unexpected Windfall",
+    "Ur-Golem's Eye",
+    "Walk with the Ancestors",
+    "Wandertale Mentor",
+    "Warbeast of Gorgoroth",
+    "Wickerbough Elder"
+  ],
+  "event": "Archidekt",
+  "date": "2025-12-22",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/8577381",
+  "mainboard": [
+    {
+      "name": "Annoyed Altisaur",
+      "count": 1
+    },
+    {
+      "name": "Aradara Express",
+      "count": 1
+    },
+    {
+      "name": "Bedhead Beastie",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Boarding Party",
+      "count": 1
+    },
+    {
+      "name": "Bristling Backwoods",
+      "count": 1
+    },
+    {
+      "name": "Colossal Dreadmaw",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Crash of Rhino Beetles",
+      "count": 1
+    },
+    {
+      "name": "Crimson Fleet Commodore",
+      "count": 1
+    },
+    {
+      "name": "Crystal Carapace",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Daring Discovery",
+      "count": 1
+    },
+    {
+      "name": "Dawn's Reflection",
+      "count": 1
+    },
+    {
+      "name": "Dawnhart Rejuvenator",
+      "count": 1
+    },
+    {
+      "name": "Dread Linnorm",
+      "count": 1
+    },
+    {
+      "name": "Druid of the Emerald Grove",
+      "count": 1
+    },
+    {
+      "name": "Earth-Cult Elemental",
+      "count": 1
+    },
+    {
+      "name": "Elvish Aberration",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Fang Dragon",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 17
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Furnace Host Charger",
+      "count": 1
+    },
+    {
+      "name": "Generous Ent",
+      "count": 1
+    },
+    {
+      "name": "Gingerbread Cabin",
+      "count": 1
+    },
+    {
+      "name": "Glittermonger",
+      "count": 1
+    },
+    {
+      "name": "Grabby Giant",
+      "count": 1
+    },
+    {
+      "name": "Greater Tanuki",
+      "count": 1
+    },
+    {
+      "name": "Gruul Turf",
+      "count": 1
+    },
+    {
+      "name": "Hidden Nursery",
+      "count": 1
+    },
+    {
+      "name": "Hidden Volcano",
+      "count": 1
+    },
+    {
+      "name": "Hoarding Ogre",
+      "count": 1
+    },
+    {
+      "name": "Ivy Lane Denizen",
+      "count": 1
+    },
+    {
+      "name": "Junkblade Bruiser",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Krosan Tusker",
+      "count": 1
+    },
+    {
+      "name": "Maelstrom Colossus",
+      "count": 1
+    },
+    {
+      "name": "Market Festival",
+      "count": 1
+    },
+    {
+      "name": "Molten Monstrosity",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 10
+    },
+    {
+      "name": "Natural Reclamation",
+      "count": 1
+    },
+    {
+      "name": "Nissa's Pilgrimage",
+      "count": 1
+    },
+    {
+      "name": "Nurturing Bristleback",
+      "count": 1
+    },
+    {
+      "name": "Nylea's Forerunner",
+      "count": 1
+    },
+    {
+      "name": "Oliphaunt",
+      "count": 1
+    },
+    {
+      "name": "Ondu Champion",
+      "count": 1
+    },
+    {
+      "name": "Ondu Giant",
+      "count": 1
+    },
+    {
+      "name": "Orchard Strider",
+      "count": 1
+    },
+    {
+      "name": "Overgrowth",
+      "count": 1
+    },
+    {
+      "name": "Owlbear",
+      "count": 1
+    },
+    {
+      "name": "Racers' Ring",
+      "count": 1
+    },
+    {
+      "name": "Ranger's Path",
+      "count": 1
+    },
+    {
+      "name": "Rapacious Dragon",
+      "count": 1
+    },
+    {
+      "name": "Rapacious One",
+      "count": 1
+    },
+    {
+      "name": "Reach for the Sky",
+      "count": 1
+    },
+    {
+      "name": "Reap and Sow",
+      "count": 1
+    },
+    {
+      "name": "Runes of the Deus",
+      "count": 1
+    },
+    {
+      "name": "Sarulf's Packmate",
+      "count": 1
+    },
+    {
+      "name": "Seismic Monstrosaur",
+      "count": 1
+    },
+    {
+      "name": "Sisay's Ring",
+      "count": 1
+    },
+    {
+      "name": "Skyshroud Claim",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Sporemound",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thundersteel Colossus",
+      "count": 1
+    },
+    {
+      "name": "Timberland Ancient",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Ulamog's Crusher",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Ur-Golem's Eye",
+      "count": 1
+    },
+    {
+      "name": "Walk with the Ancestors",
+      "count": 1
+    },
+    {
+      "name": "Warbeast of Gorgoroth",
+      "count": 1
+    },
+    {
+      "name": "Wickerbough Elder",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Wandertale Mentor",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by jQuartz"
+  ],
+  "hash": "938f20c75f27a4a8",
+  "viewCount": 1405,
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "G": 48,
+      "R": 29
+    },
+    "sourceCounts": {
+      "G": 23,
+      "R": 15
+    },
+    "landCount": 38,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 17
+      },
+      {
+        "name": "Mountain",
+        "count": 10
+      },
+      {
+        "name": "Bristling Backwoods",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 74,
+      "totalCardCount": 74,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Maelstrom Colossus"
+}

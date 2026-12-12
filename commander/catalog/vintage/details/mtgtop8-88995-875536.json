@@ -1,0 +1,284 @@
+{
+  "id": "mtgtop8-88995-875536",
+  "format": "vintage",
+  "name": "Paradoxical Outcome",
+  "archetype": "Paradoxical Outcome",
+  "colors": [
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancestral Recall",
+    "Ancient Tomb",
+    "Argentum Masticore",
+    "Black Lotus",
+    "City of Traitors",
+    "Force of Will",
+    "Gitaxian Probe",
+    "Grafdigger's Cage",
+    "Grim Monolith",
+    "Hurkyl's Recall",
+    "Karn, the Great Creator",
+    "Lotus Petal",
+    "Mana Crypt",
+    "Mana Vault",
+    "Manifold Key",
+    "Mental Misstep",
+    "Mishra's Workshop",
+    "Mox Emerald",
+    "Mox Jet",
+    "Mox Opal",
+    "Mox Pearl",
+    "Mox Ruby",
+    "Mox Sapphire",
+    "Paradoxical Outcome",
+    "Pithing Needle",
+    "Sink into Stupor",
+    "Sol Ring",
+    "Stock Up",
+    "Talon Gates of Madara",
+    "The Fantasticar",
+    "The One Ring",
+    "Time Vault",
+    "Time Walk",
+    "Tinker",
+    "Tolarian Academy",
+    "Tormod's Crypt",
+    "Trinisphere",
+    "Urza's Saga",
+    "Vexing Bauble",
+    "Wurmcoil Engine"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 12,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=88995&d=875536&f=VI",
+  "mainboard": [
+    {
+      "name": "Ancestral Recall",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Black Lotus",
+      "count": 1
+    },
+    {
+      "name": "City of Traitors",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Grim Monolith",
+      "count": 4
+    },
+    {
+      "name": "Hurkyl's Recall",
+      "count": 1
+    },
+    {
+      "name": "Karn, the Great Creator",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mana Crypt",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Manifold Key",
+      "count": 2
+    },
+    {
+      "name": "Mishra's Workshop",
+      "count": 4
+    },
+    {
+      "name": "Mox Emerald",
+      "count": 1
+    },
+    {
+      "name": "Mox Jet",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 2
+    },
+    {
+      "name": "Mox Pearl",
+      "count": 1
+    },
+    {
+      "name": "Mox Ruby",
+      "count": 1
+    },
+    {
+      "name": "Mox Sapphire",
+      "count": 1
+    },
+    {
+      "name": "Paradoxical Outcome",
+      "count": 4
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 4
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Stock Up",
+      "count": 4
+    },
+    {
+      "name": "Talon Gates of Madara",
+      "count": 1
+    },
+    {
+      "name": "The Fantasticar",
+      "count": 4
+    },
+    {
+      "name": "The One Ring",
+      "count": 4
+    },
+    {
+      "name": "Time Walk",
+      "count": 1
+    },
+    {
+      "name": "Tinker",
+      "count": 1
+    },
+    {
+      "name": "Tolarian Academy",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Argentum Masticore",
+      "count": 3
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 1
+    },
+    {
+      "name": "Hurkyl's Recall",
+      "count": 1
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Talon Gates of Madara",
+      "count": 2
+    },
+    {
+      "name": "Time Vault",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    },
+    {
+      "name": "Trinisphere",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Wurmcoil Engine",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "ab2aebd40f1bc445",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 26
+    },
+    "sourceCounts": {
+      "C": 9
+    },
+    "landCount": 10,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "Mishra's Workshop",
+        "count": 4
+      },
+      {
+        "name": "City of Traitors",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 31,
+      "unresolvedCardNames": [
+        "Ancestral Recall",
+        "Black Lotus",
+        "Mana Crypt",
+        "Mox Emerald",
+        "Mox Jet",
+        "Mox Pearl",
+        "Mox Ruby",
+        "Mox Sapphire",
+        "Time Walk",
+        "Tinker",
+        "Tolarian Academy"
+      ],
+      "complete": false
+    }
+  },
+  "artCard": "Force of Will"
+}

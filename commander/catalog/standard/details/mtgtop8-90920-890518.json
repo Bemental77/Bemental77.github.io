@@ -1,0 +1,181 @@
+{
+  "id": "mtgtop8-90920-890518",
+  "format": "standard",
+  "name": "Dimir Control",
+  "archetype": "Dimir Control",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abhorrent Oculus",
+    "Annul",
+    "Bitter Triumph",
+    "Deathmark",
+    "Duress",
+    "Emet-Selch, Unsundered",
+    "Enduring Curiosity",
+    "Flashfreeze",
+    "Gloomlake Verge",
+    "Intimidation Tactics",
+    "Kitsa, Otterball Elite",
+    "Lord Skitter, Sewer King",
+    "Multiversal Passage",
+    "Overlord of the Balemurk",
+    "Petrified Hamlet",
+    "Ral Zarek, Guest Lecturer",
+    "Requiting Hex",
+    "Strategic Betrayal",
+    "Swamp",
+    "The End",
+    "Undercity Sewers",
+    "Watery Grave"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90920&d=890518&f=ST",
+  "mainboard": [
+    {
+      "name": "Abhorrent Oculus",
+      "count": 4
+    },
+    {
+      "name": "Bitter Triumph",
+      "count": 3
+    },
+    {
+      "name": "Duress",
+      "count": 4
+    },
+    {
+      "name": "Emet-Selch, Unsundered",
+      "count": 3
+    },
+    {
+      "name": "Gloomlake Verge",
+      "count": 4
+    },
+    {
+      "name": "Intimidation Tactics",
+      "count": 4
+    },
+    {
+      "name": "Kitsa, Otterball Elite",
+      "count": 3
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 4
+    },
+    {
+      "name": "Overlord of the Balemurk",
+      "count": 4
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 2
+    },
+    {
+      "name": "Ral Zarek, Guest Lecturer",
+      "count": 4
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 4
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 5
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 4
+    },
+    {
+      "name": "Watery Grave",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 3
+    },
+    {
+      "name": "Deathmark",
+      "count": 3
+    },
+    {
+      "name": "Enduring Curiosity",
+      "count": 2
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 2
+    },
+    {
+      "name": "Lord Skitter, Sewer King",
+      "count": 3
+    },
+    {
+      "name": "The End",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "92e940910cd27ebf",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 10,
+      "B": 38
+    },
+    "sourceCounts": {
+      "B": 17,
+      "U": 12,
+      "C": 2
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 5
+      },
+      {
+        "name": "Gloomlake Verge",
+        "count": 4
+      },
+      {
+        "name": "Multiversal Passage",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 16,
+      "totalCardCount": 16,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Overlord of the Balemurk"
+}

@@ -1,0 +1,233 @@
+{
+  "id": "mtgtop8-91033-891369",
+  "format": "standard",
+  "name": "Dimir Aggro",
+  "archetype": "Dimir Aggro",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Annul",
+    "Bitter Triumph",
+    "Deadly Cover-Up",
+    "Disdainful Stroke",
+    "Dream Beavers",
+    "Duress",
+    "Enduring Curiosity",
+    "Flitterwing Nuisance",
+    "Floodpits Drowner",
+    "Gloomlake Verge",
+    "Hidden Lair",
+    "Island",
+    "Kaito, Bane of Nightmares",
+    "Lord Skitter, Sewer King",
+    "Nowhere to Run",
+    "Requiting Hex",
+    "Restless Reef",
+    "Shoot the Sheriff",
+    "Soulstone Sanctuary",
+    "Spell Pierce",
+    "Spell Snare",
+    "Spyglass Siren",
+    "Strategic Betrayal",
+    "Swamp",
+    "The Wondrous Wasp",
+    "Tishana's Tidebinder",
+    "Wan Shi Tong, Librarian",
+    "Watery Grave",
+    "We Say Thee Nay!",
+    "Zero Point Ballad"
+  ],
+  "event": "RCQ @ Over the Board (Rossville, IN)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91033&d=891369&f=ST",
+  "mainboard": [
+    {
+      "name": "Bitter Triumph",
+      "count": 1
+    },
+    {
+      "name": "Dream Beavers",
+      "count": 4
+    },
+    {
+      "name": "Enduring Curiosity",
+      "count": 4
+    },
+    {
+      "name": "Flitterwing Nuisance",
+      "count": 2
+    },
+    {
+      "name": "Floodpits Drowner",
+      "count": 4
+    },
+    {
+      "name": "Gloomlake Verge",
+      "count": 4
+    },
+    {
+      "name": "Hidden Lair",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 5
+    },
+    {
+      "name": "Kaito, Bane of Nightmares",
+      "count": 4
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 3
+    },
+    {
+      "name": "Restless Reef",
+      "count": 2
+    },
+    {
+      "name": "Shoot the Sheriff",
+      "count": 3
+    },
+    {
+      "name": "Soulstone Sanctuary",
+      "count": 2
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Spell Snare",
+      "count": 1
+    },
+    {
+      "name": "Spyglass Siren",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 3
+    },
+    {
+      "name": "The Wondrous Wasp",
+      "count": 2
+    },
+    {
+      "name": "Tishana's Tidebinder",
+      "count": 2
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 1
+    },
+    {
+      "name": "Watery Grave",
+      "count": 4
+    },
+    {
+      "name": "We Say Thee Nay!",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 2
+    },
+    {
+      "name": "Bitter Triumph",
+      "count": 1
+    },
+    {
+      "name": "Deadly Cover-Up",
+      "count": 2
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Lord Skitter, Sewer King",
+      "count": 1
+    },
+    {
+      "name": "Nowhere to Run",
+      "count": 1
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 1
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 2
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 1
+    },
+    {
+      "name": "Zero Point Ballad",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "12a4ccde066caa2a",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 15,
+      "U": 31
+    },
+    "sourceCounts": {
+      "B": 13,
+      "U": 15,
+      "C": 2
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 5
+      },
+      {
+        "name": "Gloomlake Verge",
+        "count": 4
+      },
+      {
+        "name": "Watery Grave",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Enduring Curiosity"
+}

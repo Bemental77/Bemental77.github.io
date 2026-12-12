@@ -1,0 +1,249 @@
+{
+  "id": "mtgtop8-91675-896232",
+  "format": "modern",
+  "name": "Reanimator",
+  "archetype": "Reanimator",
+  "colors": [
+    "B",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abhorrent Oculus",
+    "Archon of Cruelty",
+    "Ashiok, Dream Render",
+    "Blood Crypt",
+    "Bloodstained Mire",
+    "Brazen Borrower",
+    "Consign to Memory",
+    "Disruptor Flute",
+    "Emperor of Bones",
+    "Extirpate",
+    "Faithless Looting",
+    "Fatal Push",
+    "Island",
+    "Meltdown",
+    "Mystical Dispute",
+    "Otawara, Soaring City",
+    "Overlord of the Balemurk",
+    "Persist",
+    "Polluted Delta",
+    "Psychic Frog",
+    "Pyroclasm",
+    "Quantum Riddler",
+    "Ragavan, Nimble Pilferer",
+    "Raucous Theater",
+    "Steam Vents",
+    "Subtlety",
+    "Summon: Bahamut",
+    "Surgical Extraction",
+    "Swamp",
+    "Theorix Charm",
+    "Thoughtseize",
+    "Thundering Falls",
+    "Undercity Sewers",
+    "Vexing Bauble",
+    "Watery Grave"
+  ],
+  "event": "Champions Cup Final @ BIG MAGIC (Yokohama, Japan)",
+  "date": "",
+  "placement": 33,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91675&d=896232&f=MO",
+  "mainboard": [
+    {
+      "name": "Abhorrent Oculus",
+      "count": 2
+    },
+    {
+      "name": "Archon of Cruelty",
+      "count": 4
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 4
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Emperor of Bones",
+      "count": 3
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 4
+    },
+    {
+      "name": "Fatal Push",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Overlord of the Balemurk",
+      "count": 2
+    },
+    {
+      "name": "Persist",
+      "count": 4
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 4
+    },
+    {
+      "name": "Psychic Frog",
+      "count": 4
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 2
+    },
+    {
+      "name": "Ragavan, Nimble Pilferer",
+      "count": 3
+    },
+    {
+      "name": "Raucous Theater",
+      "count": 1
+    },
+    {
+      "name": "Steam Vents",
+      "count": 1
+    },
+    {
+      "name": "Subtlety",
+      "count": 1
+    },
+    {
+      "name": "Summon: Bahamut",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 3
+    },
+    {
+      "name": "Theorix Charm",
+      "count": 2
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Watery Grave",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ashiok, Dream Render",
+      "count": 2
+    },
+    {
+      "name": "Brazen Borrower",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 1
+    },
+    {
+      "name": "Extirpate",
+      "count": 1
+    },
+    {
+      "name": "Meltdown",
+      "count": 2
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 2
+    },
+    {
+      "name": "Pyroclasm",
+      "count": 2
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "ed195f37091269cb",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 16,
+      "B": 32,
+      "R": 7
+    },
+    "sourceCounts": {
+      "B": 8,
+      "R": 4,
+      "U": 7
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Bloodstained Mire",
+        "count": 4
+      },
+      {
+        "name": "Polluted Delta",
+        "count": 4
+      },
+      {
+        "name": "Swamp",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 26,
+      "totalCardCount": 26,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Summon: Bahamut"
+}

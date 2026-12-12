@@ -1,0 +1,218 @@
+{
+  "id": "mtgtop8-91285-893251",
+  "format": "legacy",
+  "name": "Reanimator",
+  "archetype": "Reanimator",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Animate Dead",
+    "Archon of Cruelty",
+    "Atraxa, Grand Unifier",
+    "Bone Shards",
+    "Brainstorm",
+    "Careful Study",
+    "Consign to Memory",
+    "Dauthi Voidwalker",
+    "Daze",
+    "Echoing Truth",
+    "Force of Negation",
+    "Force of Will",
+    "Island",
+    "Koma, World-Eater",
+    "Lotus Petal",
+    "Massacre",
+    "Misty Rainforest",
+    "Otherworldly Gaze",
+    "Polluted Delta",
+    "Raph & Mikey, Troublemakers",
+    "Reanimate",
+    "Show and Tell",
+    "Swamp",
+    "Thoughtseize",
+    "Undercity Sewers",
+    "Underground Sea",
+    "Valgavoth, Terror Eater",
+    "Verdant Catacombs"
+  ],
+  "event": "Quarta \"Road to Valhalla\" League @ Checkpoint (Gallarate, Italy)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91285&d=893251&f=LE",
+  "mainboard": [
+    {
+      "name": "Animate Dead",
+      "count": 3
+    },
+    {
+      "name": "Archon of Cruelty",
+      "count": 2
+    },
+    {
+      "name": "Atraxa, Grand Unifier",
+      "count": 3
+    },
+    {
+      "name": "Bone Shards",
+      "count": 2
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Careful Study",
+      "count": 4
+    },
+    {
+      "name": "Daze",
+      "count": 4
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Koma, World-Eater",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 2
+    },
+    {
+      "name": "Otherworldly Gaze",
+      "count": 4
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 4
+    },
+    {
+      "name": "Raph & Mikey, Troublemakers",
+      "count": 1
+    },
+    {
+      "name": "Reanimate",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 2
+    },
+    {
+      "name": "Underground Sea",
+      "count": 4
+    },
+    {
+      "name": "Valgavoth, Terror Eater",
+      "count": 2
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Dauthi Voidwalker",
+      "count": 3
+    },
+    {
+      "name": "Echoing Truth",
+      "count": 2
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Massacre",
+      "count": 2
+    },
+    {
+      "name": "Show and Tell",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "7803d7cbb8c38e6c",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 26,
+      "G": 7,
+      "W": 3,
+      "U": 29,
+      "R": 2
+    },
+    "sourceCounts": {
+      "U": 7,
+      "B": 7
+    },
+    "landCount": 15,
+    "predominantColors": [
+      "U",
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Polluted Delta",
+        "count": 4
+      },
+      {
+        "name": "Underground Sea",
+        "count": 4
+      },
+      {
+        "name": "Misty Rainforest",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Valgavoth, Terror Eater"
+}

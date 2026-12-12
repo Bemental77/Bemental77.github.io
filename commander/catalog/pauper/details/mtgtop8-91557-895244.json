@@ -1,0 +1,217 @@
+{
+  "id": "mtgtop8-91557-895244",
+  "format": "pauper",
+  "name": "Ephemerate",
+  "archetype": "Ephemerate",
+  "colors": [
+    "B",
+    "C",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Archaeomancer",
+    "Azorius Chancery",
+    "Ephemerate",
+    "Essence Scatter",
+    "Ghostly Flicker",
+    "God-Pharaoh's Faithful",
+    "Goliath Paladin",
+    "Hydroblast",
+    "Idyllic Beachfront",
+    "Island",
+    "Last Breath",
+    "Lórien Revealed",
+    "Mortuary Mire",
+    "Mountain",
+    "Mulldrifter",
+    "Murmuring Mystic",
+    "Negate",
+    "Perilous Landscape",
+    "Plains",
+    "Plunder the Trollshaws",
+    "Preordain",
+    "Pyroblast",
+    "Snap",
+    "Stonehorn Dignitary",
+    "Sunscape Familiar",
+    "Thraben Charm",
+    "Vandalblast",
+    "Volatile Fjord"
+  ],
+  "event": "Israel Nationals 2026 @ Freak (Tel Aviv, Israel)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91557&d=895244&f=PAU",
+  "mainboard": [
+    {
+      "name": "Archaeomancer",
+      "count": 3
+    },
+    {
+      "name": "Azorius Chancery",
+      "count": 3
+    },
+    {
+      "name": "Ephemerate",
+      "count": 3
+    },
+    {
+      "name": "Essence Scatter",
+      "count": 2
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "God-Pharaoh's Faithful",
+      "count": 4
+    },
+    {
+      "name": "Idyllic Beachfront",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 7
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 4
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 4
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 2
+    },
+    {
+      "name": "Negate",
+      "count": 3
+    },
+    {
+      "name": "Perilous Landscape",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Plunder the Trollshaws",
+      "count": 3
+    },
+    {
+      "name": "Preordain",
+      "count": 4
+    },
+    {
+      "name": "Snap",
+      "count": 4
+    },
+    {
+      "name": "Sunscape Familiar",
+      "count": 4
+    },
+    {
+      "name": "Volatile Fjord",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Goliath Paladin",
+      "count": 1
+    },
+    {
+      "name": "Hydroblast",
+      "count": 4
+    },
+    {
+      "name": "Last Breath",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 3
+    },
+    {
+      "name": "Stonehorn Dignitary",
+      "count": 2
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 1
+    },
+    {
+      "name": "Vandalblast",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "8ce6d41030183563",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 37,
+      "W": 11
+    },
+    "sourceCounts": {
+      "U": 12,
+      "W": 6,
+      "B": 1,
+      "C": 4,
+      "R": 1
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 7
+      },
+      {
+        "name": "Perilous Landscape",
+        "count": 4
+      },
+      {
+        "name": "Azorius Chancery",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lórien Revealed"
+}

@@ -1,0 +1,235 @@
+{
+  "id": "mtgtop8-91652-896015",
+  "format": "pauper",
+  "name": "5c Slivers",
+  "archetype": "5c Slivers",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abundant Growth",
+    "Arms of Hadar",
+    "Ash Barrens",
+    "Avenging Hunter",
+    "Bojuka Bog",
+    "Cast Down",
+    "Changeling Outcast",
+    "Crypt Sliver",
+    "Crystal Grotto",
+    "Forest",
+    "Gemhide Sliver",
+    "Heritage Reclamation",
+    "Holdout Settlement",
+    "Homing Sliver",
+    "Muscle Sliver",
+    "Plains",
+    "Predatory Sliver",
+    "Prideful Feastling",
+    "Relic of Progenitus",
+    "Sentinel Sliver",
+    "Shadow Sliver",
+    "Sinew Sliver",
+    "Spinneret Sliver",
+    "Swamp",
+    "Tamiyo's Safekeeping",
+    "Tithing Blade",
+    "Unearth",
+    "Virulent Sliver",
+    "Weather the Storm",
+    "Winding Way",
+    "Winged Sliver"
+  ],
+  "event": "Stilyok x Koncekhod @ Endstep",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91652&d=896015&f=PAU",
+  "mainboard": [
+    {
+      "name": "Abundant Growth",
+      "count": 2
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 3
+    },
+    {
+      "name": "Avenging Hunter",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Changeling Outcast",
+      "count": 3
+    },
+    {
+      "name": "Crypt Sliver",
+      "count": 2
+    },
+    {
+      "name": "Crystal Grotto",
+      "count": 2
+    },
+    {
+      "name": "Forest",
+      "count": 6
+    },
+    {
+      "name": "Gemhide Sliver",
+      "count": 4
+    },
+    {
+      "name": "Holdout Settlement",
+      "count": 3
+    },
+    {
+      "name": "Homing Sliver",
+      "count": 1
+    },
+    {
+      "name": "Muscle Sliver",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Predatory Sliver",
+      "count": 4
+    },
+    {
+      "name": "Sentinel Sliver",
+      "count": 1
+    },
+    {
+      "name": "Shadow Sliver",
+      "count": 1
+    },
+    {
+      "name": "Sinew Sliver",
+      "count": 4
+    },
+    {
+      "name": "Spinneret Sliver",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 5
+    },
+    {
+      "name": "Unearth",
+      "count": 2
+    },
+    {
+      "name": "Virulent Sliver",
+      "count": 4
+    },
+    {
+      "name": "Winding Way",
+      "count": 4
+    },
+    {
+      "name": "Winged Sliver",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Arms of Hadar",
+      "count": 2
+    },
+    {
+      "name": "Cast Down",
+      "count": 2
+    },
+    {
+      "name": "Heritage Reclamation",
+      "count": 2
+    },
+    {
+      "name": "Prideful Feastling",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 2
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 2
+    },
+    {
+      "name": "Tithing Blade",
+      "count": 2
+    },
+    {
+      "name": "Weather the Storm",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "fc7d5dfc7e0246a6",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 24,
+      "B": 7,
+      "R": 1,
+      "W": 5,
+      "U": 2
+    },
+    "sourceCounts": {
+      "C": 3,
+      "B": 6,
+      "G": 6,
+      "W": 1
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "B",
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 6
+      },
+      {
+        "name": "Swamp",
+        "count": 5
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Avenging Hunter"
+}

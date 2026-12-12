@@ -1,0 +1,218 @@
+{
+  "id": "mtgtop8-91431-894408",
+  "format": "legacy",
+  "name": "Dimir Tempo",
+  "archetype": "Dimir Tempo",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Barrowgoyf",
+    "Bloodstained Mire",
+    "Brainstorm",
+    "Consign to Memory",
+    "Engineered Explosives",
+    "Fatal Push",
+    "Flooded Strand",
+    "Flow State",
+    "Force of Negation",
+    "Force of Will",
+    "Grafdigger's Cage",
+    "Hydroblast",
+    "Island",
+    "Kaito, Bane of Nightmares",
+    "Murktide Regent",
+    "Orcish Bowmasters",
+    "Polluted Delta",
+    "Ponder",
+    "Sheoldred's Edict",
+    "Snuff Out",
+    "Surgical Extraction",
+    "Swamp",
+    "Tamiyo, Inquisitive Student",
+    "Thoughtseize",
+    "Toxic Deluge",
+    "Undercity Sewers",
+    "Underground Sea",
+    "Wasteland"
+  ],
+  "event": "The One Ring Competition @ TC (Osaka, Japan)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91431&d=894408&f=LE",
+  "mainboard": [
+    {
+      "name": "Barrowgoyf",
+      "count": 2
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 2
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 2
+    },
+    {
+      "name": "Flow State",
+      "count": 4
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Kaito, Bane of Nightmares",
+      "count": 2
+    },
+    {
+      "name": "Murktide Regent",
+      "count": 2
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 4
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 4
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Snuff Out",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo, Inquisitive Student",
+      "count": 4
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 2
+    },
+    {
+      "name": "Underground Sea",
+      "count": 4
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Barrowgoyf",
+      "count": 2
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Engineered Explosives",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 1
+    },
+    {
+      "name": "Hydroblast",
+      "count": 2
+    },
+    {
+      "name": "Sheoldred's Edict",
+      "count": 2
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 1
+    },
+    {
+      "name": "Toxic Deluge",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "4b98b86dcf388592",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 18,
+      "U": 30
+    },
+    "sourceCounts": {
+      "U": 7,
+      "B": 7,
+      "C": 4
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "U",
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Polluted Delta",
+        "count": 4
+      },
+      {
+        "name": "Underground Sea",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Murktide Regent"
+}

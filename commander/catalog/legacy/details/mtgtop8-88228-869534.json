@@ -1,0 +1,265 @@
+{
+  "id": "mtgtop8-88228-869534",
+  "format": "legacy",
+  "name": "Engineer Welder Cam",
+  "archetype": "Engineer Welder Cam",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Agatha's Soul Cauldron",
+    "Ancient Tomb",
+    "Arena of Glory",
+    "Arid Mesa",
+    "Bloodstained Mire",
+    "Breya's Apprentice",
+    "Chaos Defiler",
+    "Consign to Memory",
+    "Disruptor Flute",
+    "Ensnaring Bridge",
+    "Fable of the Mirror-Breaker",
+    "Faerie Macabre",
+    "Fury",
+    "Goblin Engineer",
+    "Goblin Welder",
+    "Great Furnace",
+    "Haywire Mite",
+    "Legion Extruder",
+    "Lightning Bolt",
+    "Lotus Petal",
+    "Melded Moxite",
+    "Mountain",
+    "Mox Opal",
+    "Phyrexian Devourer",
+    "Pyroblast",
+    "Scalding Tarn",
+    "Sewer-veillance Cam",
+    "Skateboard",
+    "Soul-Guide Lantern",
+    "Stock Up",
+    "The Filigree Sylex",
+    "The One Ring",
+    "Thundering Falls",
+    "Urza's Saga",
+    "Volcanic Island",
+    "Wooded Foothills"
+  ],
+  "event": "Eternal Mania II - European Legacy Masters @ Hasselt (Belgium)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=88228&d=869534&f=LE",
+  "mainboard": [
+    {
+      "name": "Agatha's Soul Cauldron",
+      "count": 2
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Arena of Glory",
+      "count": 1
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 1
+    },
+    {
+      "name": "Breya's Apprentice",
+      "count": 1
+    },
+    {
+      "name": "Chaos Defiler",
+      "count": 1
+    },
+    {
+      "name": "Ensnaring Bridge",
+      "count": 1
+    },
+    {
+      "name": "Fable of the Mirror-Breaker",
+      "count": 4
+    },
+    {
+      "name": "Fury",
+      "count": 1
+    },
+    {
+      "name": "Goblin Engineer",
+      "count": 4
+    },
+    {
+      "name": "Goblin Welder",
+      "count": 4
+    },
+    {
+      "name": "Great Furnace",
+      "count": 2
+    },
+    {
+      "name": "Haywire Mite",
+      "count": 1
+    },
+    {
+      "name": "Legion Extruder",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 3
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 2
+    },
+    {
+      "name": "Melded Moxite",
+      "count": 3
+    },
+    {
+      "name": "Mountain",
+      "count": 2
+    },
+    {
+      "name": "Mox Opal",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Devourer",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Sewer-veillance Cam",
+      "count": 3
+    },
+    {
+      "name": "Skateboard",
+      "count": 1
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    },
+    {
+      "name": "Stock Up",
+      "count": 1
+    },
+    {
+      "name": "The Filigree Sylex",
+      "count": 1
+    },
+    {
+      "name": "The One Ring",
+      "count": 2
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 4
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 3
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 2
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 3
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 2
+    },
+    {
+      "name": "Fury",
+      "count": 2
+    },
+    {
+      "name": "Pyroblast",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "ac81665e19bb48a3",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 23,
+      "B": 1,
+      "U": 4
+    },
+    "sourceCounts": {
+      "C": 8,
+      "R": 9,
+      "U": 4
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "Urza's Saga",
+        "count": 4
+      },
+      {
+        "name": "Volcanic Island",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 32,
+      "totalCardCount": 32,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Phyrexian Devourer"
+}

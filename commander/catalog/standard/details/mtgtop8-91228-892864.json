@@ -1,0 +1,253 @@
+{
+  "id": "mtgtop8-91228-892864",
+  "format": "standard",
+  "name": "UW Control",
+  "archetype": "UW Control",
+  "colors": [
+    "C",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Astelli Reclaimer",
+    "Authority of the Consuls",
+    "Boomerang Basics",
+    "Braided Net",
+    "Candy Trail",
+    "Castle Doom",
+    "Clay-Fired Bricks",
+    "Cryogen Relic",
+    "Day of Judgment",
+    "Erode",
+    "Feldon's Cane",
+    "Floodfarm Verge",
+    "Fomori Vault",
+    "Gleaming Bastion",
+    "Hallowed Fountain",
+    "Island",
+    "Krang, Master Mind",
+    "Meticulous Archive",
+    "No More Lies",
+    "Perilous Snare",
+    "Pinnacle Starcage",
+    "Plains",
+    "Repurposing Bay",
+    "Rest in Peace",
+    "Simulacrum Synthesizer",
+    "Spring-Loaded Sawblades",
+    "The Fire Crystal",
+    "The Irencrag",
+    "The Mind Stone",
+    "Torpor Orb",
+    "United Battlefront",
+    "Voice of Victory",
+    "White Auracite"
+  ],
+  "event": "MTGO League",
+  "date": "2026-09-24",
+  "placement": 6,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91228&d=892864&f=ST",
+  "mainboard": [
+    {
+      "name": "Authority of the Consuls",
+      "count": 2
+    },
+    {
+      "name": "Boomerang Basics",
+      "count": 2
+    },
+    {
+      "name": "Braided Net",
+      "count": 1
+    },
+    {
+      "name": "Candy Trail",
+      "count": 3
+    },
+    {
+      "name": "Castle Doom",
+      "count": 4
+    },
+    {
+      "name": "Clay-Fired Bricks",
+      "count": 1
+    },
+    {
+      "name": "Cryogen Relic",
+      "count": 3
+    },
+    {
+      "name": "Day of Judgment",
+      "count": 2
+    },
+    {
+      "name": "Floodfarm Verge",
+      "count": 4
+    },
+    {
+      "name": "Fomori Vault",
+      "count": 1
+    },
+    {
+      "name": "Gleaming Bastion",
+      "count": 1
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 4
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 1
+    },
+    {
+      "name": "Perilous Snare",
+      "count": 3
+    },
+    {
+      "name": "Pinnacle Starcage",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 5
+    },
+    {
+      "name": "Repurposing Bay",
+      "count": 3
+    },
+    {
+      "name": "Simulacrum Synthesizer",
+      "count": 4
+    },
+    {
+      "name": "Spring-Loaded Sawblades",
+      "count": 2
+    },
+    {
+      "name": "The Fire Crystal",
+      "count": 1
+    },
+    {
+      "name": "The Irencrag",
+      "count": 1
+    },
+    {
+      "name": "The Mind Stone",
+      "count": 2
+    },
+    {
+      "name": "United Battlefront",
+      "count": 4
+    },
+    {
+      "name": "White Auracite",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Astelli Reclaimer",
+      "count": 1
+    },
+    {
+      "name": "Authority of the Consuls",
+      "count": 1
+    },
+    {
+      "name": "Day of Judgment",
+      "count": 1
+    },
+    {
+      "name": "Erode",
+      "count": 1
+    },
+    {
+      "name": "Feldon's Cane",
+      "count": 1
+    },
+    {
+      "name": "Krang, Master Mind",
+      "count": 1
+    },
+    {
+      "name": "No More Lies",
+      "count": 2
+    },
+    {
+      "name": "Pinnacle Starcage",
+      "count": 1
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 2
+    },
+    {
+      "name": "Torpor Orb",
+      "count": 2
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "aaf803d7c3f3ba91",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 24,
+      "U": 13,
+      "R": 2
+    },
+    "sourceCounts": {
+      "U": 12,
+      "W": 13,
+      "C": 1
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 5
+      },
+      {
+        "name": "Castle Doom",
+        "count": 4
+      },
+      {
+        "name": "Floodfarm Verge",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 25,
+      "totalCardCount": 25,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "United Battlefront"
+}

@@ -1,0 +1,206 @@
+{
+  "id": "mtgtop8-91576-895384",
+  "format": "pauper",
+  "name": "Balustrade Spy",
+  "archetype": "Balustrade Spy",
+  "colors": [
+    "B",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Axebane Guardian",
+    "Balustrade Spy",
+    "Cast Down",
+    "Contaminated Ground",
+    "Dread Return",
+    "Elves of Deep Shadow",
+    "Faerie Macabre",
+    "Forest",
+    "Gatecreeper Vine",
+    "Generous Ent",
+    "Jack-o'-Lantern",
+    "Land Grant",
+    "Lead the Stampede",
+    "Lotleth Giant",
+    "Masked Vandal",
+    "Mesmeric Fiend",
+    "Nylea's Disciple",
+    "Nyxborn Hydra",
+    "Overgrown Battlement",
+    "Quirion Ranger",
+    "Sagu Wildling",
+    "Saruli Caretaker",
+    "Swamp",
+    "Troll of Khazad-dûm",
+    "Wall of Roots",
+    "Winding Way"
+  ],
+  "event": "Sesta Tappa \"Road to Eternal Geddon\" Lega @ Golfo di Gaeta (Italy)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91576&d=895384&f=PAU",
+  "mainboard": [
+    {
+      "name": "Axebane Guardian",
+      "count": 1
+    },
+    {
+      "name": "Balustrade Spy",
+      "count": 4
+    },
+    {
+      "name": "Dread Return",
+      "count": 2
+    },
+    {
+      "name": "Elves of Deep Shadow",
+      "count": 2
+    },
+    {
+      "name": "Forest",
+      "count": 3
+    },
+    {
+      "name": "Gatecreeper Vine",
+      "count": 3
+    },
+    {
+      "name": "Generous Ent",
+      "count": 4
+    },
+    {
+      "name": "Land Grant",
+      "count": 4
+    },
+    {
+      "name": "Lead the Stampede",
+      "count": 4
+    },
+    {
+      "name": "Lotleth Giant",
+      "count": 2
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 3
+    },
+    {
+      "name": "Mesmeric Fiend",
+      "count": 2
+    },
+    {
+      "name": "Nyxborn Hydra",
+      "count": 3
+    },
+    {
+      "name": "Overgrown Battlement",
+      "count": 4
+    },
+    {
+      "name": "Quirion Ranger",
+      "count": 2
+    },
+    {
+      "name": "Sagu Wildling",
+      "count": 4
+    },
+    {
+      "name": "Saruli Caretaker",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 1
+    },
+    {
+      "name": "Wall of Roots",
+      "count": 3
+    },
+    {
+      "name": "Winding Way",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Cast Down",
+      "count": 3
+    },
+    {
+      "name": "Contaminated Ground",
+      "count": 3
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 2
+    },
+    {
+      "name": "Jack-o'-Lantern",
+      "count": 1
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 1
+    },
+    {
+      "name": "Mesmeric Fiend",
+      "count": 2
+    },
+    {
+      "name": "Nylea's Disciple",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "d1df55d350a97067",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 49,
+      "B": 13
+    },
+    "sourceCounts": {
+      "G": 3,
+      "B": 1
+    },
+    "landCount": 4,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 3
+      },
+      {
+        "name": "Swamp",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lotleth Giant"
+}

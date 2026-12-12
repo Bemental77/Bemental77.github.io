@@ -1,0 +1,233 @@
+{
+  "id": "mtgtop8-91688-896407",
+  "format": "modern",
+  "name": "Infect",
+  "archetype": "Infect",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Apostle's Blessing",
+    "Blighted Agent",
+    "Boseiju, Who Endures",
+    "Botanical Sanctum",
+    "Breeding Pool",
+    "Consign to Memory",
+    "Distortion Strike",
+    "Force of Vigor",
+    "Forest",
+    "Glistener Elf",
+    "Groundswell",
+    "Ignoble Hierarch",
+    "Inkmoth Nexus",
+    "Might of Old Krosa",
+    "Misty Rainforest",
+    "Mutagenic Growth",
+    "Noble Hierarch",
+    "Pendelhaven",
+    "Pithing Needle",
+    "Royal Treatment",
+    "Scale Up",
+    "Snakeskin Veil",
+    "Spell Pierce",
+    "Spellskite",
+    "Surgical Extraction",
+    "Venerated Rotpriest",
+    "Vines of Vastwood",
+    "Waterlogged Grove",
+    "Windswept Heath",
+    "Wooded Foothills",
+    "Yavimaya, Cradle of Growth"
+  ],
+  "event": "$2k RCQ @ Game Grid (Lehi, UT)",
+  "date": "2026-10-04",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91688&d=896407&f=MO",
+  "mainboard": [
+    {
+      "name": "Apostle's Blessing",
+      "count": 1
+    },
+    {
+      "name": "Blighted Agent",
+      "count": 4
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Botanical Sanctum",
+      "count": 1
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 2
+    },
+    {
+      "name": "Distortion Strike",
+      "count": 2
+    },
+    {
+      "name": "Forest",
+      "count": 2
+    },
+    {
+      "name": "Glistener Elf",
+      "count": 4
+    },
+    {
+      "name": "Groundswell",
+      "count": 2
+    },
+    {
+      "name": "Ignoble Hierarch",
+      "count": 2
+    },
+    {
+      "name": "Inkmoth Nexus",
+      "count": 4
+    },
+    {
+      "name": "Might of Old Krosa",
+      "count": 4
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 2
+    },
+    {
+      "name": "Mutagenic Growth",
+      "count": 4
+    },
+    {
+      "name": "Noble Hierarch",
+      "count": 4
+    },
+    {
+      "name": "Pendelhaven",
+      "count": 1
+    },
+    {
+      "name": "Royal Treatment",
+      "count": 3
+    },
+    {
+      "name": "Scale Up",
+      "count": 3
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 2
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Spellskite",
+      "count": 1
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 2
+    },
+    {
+      "name": "Waterlogged Grove",
+      "count": 1
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 3
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 2
+    },
+    {
+      "name": "Yavimaya, Cradle of Growth",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 4
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 4
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 2
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 3
+    },
+    {
+      "name": "Venerated Rotpriest",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "97cd23a7ead5cfc6",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 1,
+      "U": 8,
+      "G": 30
+    },
+    "sourceCounts": {
+      "G": 9,
+      "U": 4,
+      "C": 4
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Inkmoth Nexus",
+        "count": 4
+      },
+      {
+        "name": "Windswept Heath",
+        "count": 3
+      },
+      {
+        "name": "Breeding Pool",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 26,
+      "totalCardCount": 26,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Blighted Agent"
+}

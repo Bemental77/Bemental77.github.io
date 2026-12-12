@@ -1,0 +1,432 @@
+{
+  "id": "archidekt-4433730",
+  "format": "paupercommander",
+  "name": "Pauper Commander: Snow Day",
+  "archetype": "Pauper Commander: Snow Day",
+  "colors": [
+    "B",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aphetto Dredging",
+    "Arcane Signet",
+    "Berg Strider",
+    "Bojuka Bog",
+    "Bone Shards",
+    "Brainstorm",
+    "Butcher Ghoul",
+    "Callous Dismissal",
+    "Candlekeep Sage",
+    "Carrion Feeder",
+    "Cast Down",
+    "Cemetery Recruitment",
+    "Chill of the Grave",
+    "Chillerpillar",
+    "Chilling Shade",
+    "Command Tower",
+    "Commander's Sphere",
+    "Contagious Nim",
+    "Crown of Ascension",
+    "Crown of Suspicion",
+    "Cruel Revival",
+    "Cyclopean Giant",
+    "Distant Melody",
+    "Dregscape Zombie",
+    "Feed the Swarm",
+    "Fleshbag Marauder",
+    "Frost Raptor",
+    "Gangrenous Zombies",
+    "Gavony Unhallowed",
+    "Gempalm Polluter",
+    "Ghoulcaller's Chant",
+    "Ghoulraiser",
+    "Gnawing Zombie",
+    "Gravedigger",
+    "Gray Merchant of Asphodel",
+    "Grim Draugr",
+    "Gurmag Angler",
+    "Hobbling Zombie",
+    "Ice Tunnel",
+    "Infectious Horror",
+    "Infernal Caretaker",
+    "Jhessian Zombies",
+    "Lamplighter of Selhoff",
+    "Liliana's Elite",
+    "Mindleech Ghoul",
+    "Morkrut Behemoth",
+    "Narfi, Betrayer King",
+    "Nightscape Familiar",
+    "Path of Ancestry",
+    "Pilfering Hawk",
+    "Priest of the Haunted Edge",
+    "Raise the Draugr",
+    "Return from Extinction",
+    "Rimebound Dead",
+    "Rimewind Taskmage",
+    "Rotten Reunion",
+    "Scourge Servant",
+    "Sedraxis Alchemist",
+    "Shambling Ghast",
+    "Shimmerdrift Vale",
+    "Snow Devil",
+    "Snow-Covered Island",
+    "Snow-Covered Swamp",
+    "Stitched Drake",
+    "Thermal Flux",
+    "Vedalken Ghoul",
+    "Vengeful Dead",
+    "Viscera Dragger",
+    "Vodalian Zombie",
+    "Winter's Rest",
+    "Writhing Necromass",
+    "Zombie Outlander"
+  ],
+  "event": "Archidekt",
+  "date": "2023-05-16",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4433730",
+  "mainboard": [
+    {
+      "name": "Aphetto Dredging",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Berg Strider",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bone Shards",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Butcher Ghoul",
+      "count": 1
+    },
+    {
+      "name": "Callous Dismissal",
+      "count": 1
+    },
+    {
+      "name": "Candlekeep Sage",
+      "count": 1
+    },
+    {
+      "name": "Carrion Feeder",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Cemetery Recruitment",
+      "count": 1
+    },
+    {
+      "name": "Chill of the Grave",
+      "count": 1
+    },
+    {
+      "name": "Chillerpillar",
+      "count": 1
+    },
+    {
+      "name": "Chilling Shade",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Contagious Nim",
+      "count": 1
+    },
+    {
+      "name": "Crown of Ascension",
+      "count": 1
+    },
+    {
+      "name": "Crown of Suspicion",
+      "count": 1
+    },
+    {
+      "name": "Cruel Revival",
+      "count": 1
+    },
+    {
+      "name": "Cyclopean Giant",
+      "count": 1
+    },
+    {
+      "name": "Distant Melody",
+      "count": 1
+    },
+    {
+      "name": "Dregscape Zombie",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Fleshbag Marauder",
+      "count": 1
+    },
+    {
+      "name": "Frost Raptor",
+      "count": 1
+    },
+    {
+      "name": "Gangrenous Zombies",
+      "count": 1
+    },
+    {
+      "name": "Gavony Unhallowed",
+      "count": 1
+    },
+    {
+      "name": "Gempalm Polluter",
+      "count": 1
+    },
+    {
+      "name": "Ghoulcaller's Chant",
+      "count": 1
+    },
+    {
+      "name": "Ghoulraiser",
+      "count": 1
+    },
+    {
+      "name": "Gnawing Zombie",
+      "count": 1
+    },
+    {
+      "name": "Gravedigger",
+      "count": 1
+    },
+    {
+      "name": "Gray Merchant of Asphodel",
+      "count": 1
+    },
+    {
+      "name": "Grim Draugr",
+      "count": 1
+    },
+    {
+      "name": "Gurmag Angler",
+      "count": 1
+    },
+    {
+      "name": "Hobbling Zombie",
+      "count": 1
+    },
+    {
+      "name": "Ice Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Infectious Horror",
+      "count": 1
+    },
+    {
+      "name": "Infernal Caretaker",
+      "count": 1
+    },
+    {
+      "name": "Jhessian Zombies",
+      "count": 1
+    },
+    {
+      "name": "Lamplighter of Selhoff",
+      "count": 1
+    },
+    {
+      "name": "Liliana's Elite",
+      "count": 1
+    },
+    {
+      "name": "Mindleech Ghoul",
+      "count": 1
+    },
+    {
+      "name": "Morkrut Behemoth",
+      "count": 1
+    },
+    {
+      "name": "Nightscape Familiar",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Pilfering Hawk",
+      "count": 1
+    },
+    {
+      "name": "Priest of the Haunted Edge",
+      "count": 1
+    },
+    {
+      "name": "Raise the Draugr",
+      "count": 1
+    },
+    {
+      "name": "Return from Extinction",
+      "count": 1
+    },
+    {
+      "name": "Rimebound Dead",
+      "count": 1
+    },
+    {
+      "name": "Rimewind Taskmage",
+      "count": 1
+    },
+    {
+      "name": "Rotten Reunion",
+      "count": 1
+    },
+    {
+      "name": "Scourge Servant",
+      "count": 1
+    },
+    {
+      "name": "Sedraxis Alchemist",
+      "count": 1
+    },
+    {
+      "name": "Shambling Ghast",
+      "count": 1
+    },
+    {
+      "name": "Shimmerdrift Vale",
+      "count": 1
+    },
+    {
+      "name": "Snow Devil",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 14
+    },
+    {
+      "name": "Snow-Covered Swamp",
+      "count": 16
+    },
+    {
+      "name": "Stitched Drake",
+      "count": 1
+    },
+    {
+      "name": "Thermal Flux",
+      "count": 1
+    },
+    {
+      "name": "Vedalken Ghoul",
+      "count": 1
+    },
+    {
+      "name": "Vengeful Dead",
+      "count": 1
+    },
+    {
+      "name": "Viscera Dragger",
+      "count": 1
+    },
+    {
+      "name": "Vodalian Zombie",
+      "count": 1
+    },
+    {
+      "name": "Winter's Rest",
+      "count": 1
+    },
+    {
+      "name": "Writhing Necromass",
+      "count": 1
+    },
+    {
+      "name": "Zombie Outlander",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Narfi, Betrayer King",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Budget",
+    "Snow",
+    "Zombies",
+    "by Dorkness_Unleashed"
+  ],
+  "hash": "405fc84359a17684",
+  "viewCount": 946,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 50,
+      "U": 21
+    },
+    "sourceCounts": {
+      "B": 18,
+      "U": 15
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Swamp",
+        "count": 16
+      },
+      {
+        "name": "Snow-Covered Island",
+        "count": 14
+      },
+      {
+        "name": "Bojuka Bog",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 71,
+      "totalCardCount": 71,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Gurmag Angler"
+}

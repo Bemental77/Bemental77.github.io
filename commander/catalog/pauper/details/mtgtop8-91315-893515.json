@@ -1,0 +1,210 @@
+{
+  "id": "mtgtop8-91315-893515",
+  "format": "pauper",
+  "name": "Boros Tribe",
+  "archetype": "Boros Tribe",
+  "colors": [
+    "B",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aurora Eidolon",
+    "Bitter Reunion",
+    "Boros Garrison",
+    "Cast into the Fire",
+    "Escape Tunnel",
+    "Fields of Strife",
+    "Fiery Cannonade",
+    "Fling",
+    "Inside Out",
+    "Lightning Bolt",
+    "Loran's Escape",
+    "Magmakin Artillerist",
+    "Mountain",
+    "Plains",
+    "Prismatic Strands",
+    "Pursue the Past",
+    "Pyroblast",
+    "Red Elemental Blast",
+    "Sandstorm Eidolon",
+    "Siege Smash",
+    "Sneaky Snacker",
+    "Swirling Sandstorm",
+    "Thraben Charm",
+    "Thrilling Discovery",
+    "Tireless Tribe",
+    "Twinned Vision",
+    "Wind-Scarred Crag"
+  ],
+  "event": "APS Autumn Tournament @ Magic Mansion (Wolfsburg, Germany)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91315&d=893515&f=PAU",
+  "mainboard": [
+    {
+      "name": "Aurora Eidolon",
+      "count": 4
+    },
+    {
+      "name": "Bitter Reunion",
+      "count": 2
+    },
+    {
+      "name": "Boros Garrison",
+      "count": 2
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 4
+    },
+    {
+      "name": "Fields of Strife",
+      "count": 1
+    },
+    {
+      "name": "Fling",
+      "count": 2
+    },
+    {
+      "name": "Inside Out",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 3
+    },
+    {
+      "name": "Loran's Escape",
+      "count": 3
+    },
+    {
+      "name": "Magmakin Artillerist",
+      "count": 3
+    },
+    {
+      "name": "Mountain",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 4
+    },
+    {
+      "name": "Pursue the Past",
+      "count": 4
+    },
+    {
+      "name": "Sandstorm Eidolon",
+      "count": 2
+    },
+    {
+      "name": "Sneaky Snacker",
+      "count": 4
+    },
+    {
+      "name": "Thrilling Discovery",
+      "count": 4
+    },
+    {
+      "name": "Tireless Tribe",
+      "count": 4
+    },
+    {
+      "name": "Twinned Vision",
+      "count": 2
+    },
+    {
+      "name": "Wind-Scarred Crag",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Cast into the Fire",
+      "count": 1
+    },
+    {
+      "name": "Fiery Cannonade",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Strands",
+      "count": 2
+    },
+    {
+      "name": "Pyroblast",
+      "count": 1
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 4
+    },
+    {
+      "name": "Siege Smash",
+      "count": 2
+    },
+    {
+      "name": "Swirling Sandstorm",
+      "count": 2
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "c14ed43a869d358b",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 19,
+      "R": 26,
+      "U": 10,
+      "B": 4
+    },
+    "sourceCounts": {
+      "R": 11,
+      "W": 11
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "R",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Escape Tunnel",
+        "count": 4
+      },
+      {
+        "name": "Mountain",
+        "count": 4
+      },
+      {
+        "name": "Plains",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Aurora Eidolon"
+}

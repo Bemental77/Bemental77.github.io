@@ -1,0 +1,188 @@
+{
+  "id": "mtgtop8-91426-894363",
+  "format": "pauper",
+  "name": "Turbo Fog",
+  "archetype": "Turbo Fog",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arcane Denial",
+    "Blue Elemental Blast",
+    "Bojuka Bog",
+    "Crop Rotation",
+    "Desert",
+    "Dimir Aqueduct",
+    "Embrace the Paradox",
+    "Eureka Moment",
+    "Faerie Macabre",
+    "Foreboding Landscape",
+    "Forest",
+    "Growth Spiral",
+    "Hydroblast",
+    "Island",
+    "Lórien Revealed",
+    "Moment's Peace",
+    "Simic Growth Chamber",
+    "Stream of Thought",
+    "Tangle",
+    "Tangled Islet",
+    "Unable to Scream",
+    "Weather the Storm"
+  ],
+  "event": "Lega Genova - Autumn Season @ Arcadia (Genova, Italy)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91426&d=894363&f=PAU",
+  "mainboard": [
+    {
+      "name": "Arcane Denial",
+      "count": 4
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 4
+    },
+    {
+      "name": "Desert",
+      "count": 4
+    },
+    {
+      "name": "Dimir Aqueduct",
+      "count": 2
+    },
+    {
+      "name": "Embrace the Paradox",
+      "count": 4
+    },
+    {
+      "name": "Eureka Moment",
+      "count": 4
+    },
+    {
+      "name": "Foreboding Landscape",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 2
+    },
+    {
+      "name": "Growth Spiral",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 5
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 4
+    },
+    {
+      "name": "Moment's Peace",
+      "count": 4
+    },
+    {
+      "name": "Simic Growth Chamber",
+      "count": 4
+    },
+    {
+      "name": "Stream of Thought",
+      "count": 2
+    },
+    {
+      "name": "Tangle",
+      "count": 4
+    },
+    {
+      "name": "Tangled Islet",
+      "count": 1
+    },
+    {
+      "name": "Weather the Storm",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Blue Elemental Blast",
+      "count": 4
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 1
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 2
+    },
+    {
+      "name": "Hydroblast",
+      "count": 4
+    },
+    {
+      "name": "Stream of Thought",
+      "count": 1
+    },
+    {
+      "name": "Unable to Scream",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "df3047219caba612",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 26,
+      "G": 24
+    },
+    "sourceCounts": {
+      "B": 6,
+      "C": 8,
+      "U": 12,
+      "G": 7
+    },
+    "landCount": 26,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 5
+      },
+      {
+        "name": "Bojuka Bog",
+        "count": 4
+      },
+      {
+        "name": "Desert",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Embrace the Paradox"
+}

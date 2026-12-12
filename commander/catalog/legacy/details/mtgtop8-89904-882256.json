@@ -1,0 +1,245 @@
+{
+  "id": "mtgtop8-89904-882256",
+  "format": "legacy",
+  "name": "Stiflenought",
+  "archetype": "Stiflenought",
+  "colors": [
+    "C",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abhorrent Oculus",
+    "Bilbo, Thief in the Night",
+    "Brainstorm",
+    "Consign to Memory",
+    "Containment Priest",
+    "Counterbalance",
+    "Curie, Emergent Intelligence",
+    "Daze",
+    "Dress Down",
+    "Erode",
+    "Fire Magic",
+    "Flooded Strand",
+    "Flow State",
+    "Force of Negation",
+    "Force of Will",
+    "Island",
+    "Karakas",
+    "Meticulous Archive",
+    "Phyrexian Dreadnought",
+    "Plains",
+    "Ponder",
+    "Prismatic Ending",
+    "Pyroblast",
+    "Scalding Tarn",
+    "Soul-Guide Lantern",
+    "Stifle",
+    "Swords to Plowshares",
+    "Tamiyo, Inquisitive Student",
+    "Triumph of Saint Katherine",
+    "Tundra",
+    "Volcanic Island",
+    "Wasteland",
+    "Wrath of the Skies"
+  ],
+  "event": "Bay Area Eternal 4K Open @ Breach the Bay 2 (San Mateo, CA)",
+  "date": "",
+  "placement": 8,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89904&d=882256&f=LE",
+  "mainboard": [
+    {
+      "name": "Abhorrent Oculus",
+      "count": 2
+    },
+    {
+      "name": "Bilbo, Thief in the Night",
+      "count": 2
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Curie, Emergent Intelligence",
+      "count": 1
+    },
+    {
+      "name": "Daze",
+      "count": 2
+    },
+    {
+      "name": "Dress Down",
+      "count": 3
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Flow State",
+      "count": 3
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Karakas",
+      "count": 1
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Dreadnought",
+      "count": 3
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Prismatic Ending",
+      "count": 2
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 2
+    },
+    {
+      "name": "Stifle",
+      "count": 3
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 4
+    },
+    {
+      "name": "Tamiyo, Inquisitive Student",
+      "count": 4
+    },
+    {
+      "name": "Tundra",
+      "count": 2
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 2
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Containment Priest",
+      "count": 1
+    },
+    {
+      "name": "Counterbalance",
+      "count": 1
+    },
+    {
+      "name": "Erode",
+      "count": 2
+    },
+    {
+      "name": "Fire Magic",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Prismatic Ending",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 2
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    },
+    {
+      "name": "Triumph of Saint Katherine",
+      "count": 1
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "dd185c8738b49a56",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 36,
+      "W": 6
+    },
+    "sourceCounts": {
+      "U": 7,
+      "W": 5,
+      "R": 2,
+      "C": 4
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      },
+      {
+        "name": "Island",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Force of Will"
+}

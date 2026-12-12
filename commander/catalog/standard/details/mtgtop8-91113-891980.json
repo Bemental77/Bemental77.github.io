@@ -1,0 +1,226 @@
+{
+  "id": "mtgtop8-91113-891980",
+  "format": "standard",
+  "name": "Jund Sacrifice",
+  "archetype": "Jund Sacrifice",
+  "colors": [
+    "B",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Alesha, Who Laughs at Fate",
+    "Back for Seconds",
+    "Biotech Specialist",
+    "Blazemire Verge",
+    "Blooming Marsh",
+    "Callous Inspector",
+    "Duress",
+    "Foggy Swamp Visions",
+    "Forest",
+    "Gene Pollinator",
+    "Greedy Freebooter",
+    "Leatherhead, Swamp Stalker",
+    "Lively Dirge",
+    "Mountain",
+    "Mutagen Man, Living Ooze",
+    "Obsessive Pursuit",
+    "Overgrown Tomb",
+    "Professor Dellian Fel",
+    "Requiting Hex",
+    "Rottenmouth Viper",
+    "Sephiroth, Fabled SOLDIER",
+    "Shoot the Sheriff",
+    "Starting Town",
+    "Stir Up Trouble",
+    "Stomping Ground",
+    "Strategic Betrayal",
+    "Surrak, Elusive Hunter",
+    "Swamp",
+    "The Ooze",
+    "The Sackville-Bagginses",
+    "Umbral Collar Zealot"
+  ],
+  "event": "MTGO Challenge 16",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91113&d=891980&f=ST",
+  "mainboard": [
+    {
+      "name": "Alesha, Who Laughs at Fate",
+      "count": 1
+    },
+    {
+      "name": "Back for Seconds",
+      "count": 1
+    },
+    {
+      "name": "Biotech Specialist",
+      "count": 4
+    },
+    {
+      "name": "Blazemire Verge",
+      "count": 3
+    },
+    {
+      "name": "Blooming Marsh",
+      "count": 4
+    },
+    {
+      "name": "Callous Inspector",
+      "count": 2
+    },
+    {
+      "name": "Foggy Swamp Visions",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Gene Pollinator",
+      "count": 4
+    },
+    {
+      "name": "Greedy Freebooter",
+      "count": 4
+    },
+    {
+      "name": "Lively Dirge",
+      "count": 3
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Mutagen Man, Living Ooze",
+      "count": 2
+    },
+    {
+      "name": "Obsessive Pursuit",
+      "count": 4
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 4
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 2
+    },
+    {
+      "name": "Rottenmouth Viper",
+      "count": 3
+    },
+    {
+      "name": "Sephiroth, Fabled SOLDIER",
+      "count": 1
+    },
+    {
+      "name": "Starting Town",
+      "count": 4
+    },
+    {
+      "name": "Stir Up Trouble",
+      "count": 1
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 3
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "The Sackville-Bagginses",
+      "count": 4
+    },
+    {
+      "name": "Umbral Collar Zealot",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Leatherhead, Swamp Stalker",
+      "count": 2
+    },
+    {
+      "name": "Professor Dellian Fel",
+      "count": 2
+    },
+    {
+      "name": "Shoot the Sheriff",
+      "count": 2
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 3
+    },
+    {
+      "name": "Surrak, Elusive Hunter",
+      "count": 2
+    },
+    {
+      "name": "The Ooze",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "1bdeb8a3c18882f5",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "B": 30,
+      "R": 5,
+      "G": 12
+    },
+    "sourceCounts": {
+      "B": 12,
+      "R": 7,
+      "G": 12
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "B",
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Blooming Marsh",
+        "count": 4
+      },
+      {
+        "name": "Overgrown Tomb",
+        "count": 4
+      },
+      {
+        "name": "Starting Town",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Rottenmouth Viper"
+}

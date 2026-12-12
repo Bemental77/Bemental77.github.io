@@ -1,0 +1,192 @@
+{
+  "id": "mtgtop8-91585-895472",
+  "format": "pauper",
+  "name": "Aura Hexproof",
+  "archetype": "Aura Hexproof",
+  "colors": [
+    "C",
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abundant Growth",
+    "Ancestral Mask",
+    "Armadillo Cloak",
+    "Ash Barrens",
+    "Call Damage Control",
+    "Cartouche of Solidarity",
+    "Ethereal Armor",
+    "Forest",
+    "Gladecover Scout",
+    "Lifelink",
+    "Malevolent Rumble",
+    "Mask of Law and Grace",
+    "Plains",
+    "Ram Through",
+    "Rancor",
+    "Sandstorm",
+    "Sentinel's Eyes",
+    "Silhana Ledgewalker",
+    "Slippery Bogle",
+    "Standard Bearer",
+    "Thraben Charm",
+    "Utopia Sprawl"
+  ],
+  "event": "Lega Novara Tappa n. 5 - Eternal Season @ La Nova Gilda (Novara, Italy)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91585&d=895472&f=PAU",
+  "mainboard": [
+    {
+      "name": "Abundant Growth",
+      "count": 4
+    },
+    {
+      "name": "Ancestral Mask",
+      "count": 4
+    },
+    {
+      "name": "Armadillo Cloak",
+      "count": 4
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 2
+    },
+    {
+      "name": "Cartouche of Solidarity",
+      "count": 1
+    },
+    {
+      "name": "Ethereal Armor",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 11
+    },
+    {
+      "name": "Gladecover Scout",
+      "count": 4
+    },
+    {
+      "name": "Lifelink",
+      "count": 1
+    },
+    {
+      "name": "Malevolent Rumble",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 4
+    },
+    {
+      "name": "Ram Through",
+      "count": 1
+    },
+    {
+      "name": "Rancor",
+      "count": 4
+    },
+    {
+      "name": "Sentinel's Eyes",
+      "count": 1
+    },
+    {
+      "name": "Silhana Ledgewalker",
+      "count": 3
+    },
+    {
+      "name": "Slippery Bogle",
+      "count": 4
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Call Damage Control",
+      "count": 2
+    },
+    {
+      "name": "Lifelink",
+      "count": 2
+    },
+    {
+      "name": "Mask of Law and Grace",
+      "count": 3
+    },
+    {
+      "name": "Ram Through",
+      "count": 1
+    },
+    {
+      "name": "Sandstorm",
+      "count": 2
+    },
+    {
+      "name": "Standard Bearer",
+      "count": 2
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "517bdbcc6eb40498",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 36,
+      "W": 11,
+      "U": 4
+    },
+    "sourceCounts": {
+      "C": 2,
+      "G": 11,
+      "W": 4
+    },
+    "landCount": 17,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 11
+      },
+      {
+        "name": "Plains",
+        "count": 4
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ancestral Mask"
+}

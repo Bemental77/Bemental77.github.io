@@ -1,0 +1,185 @@
+{
+  "id": "mtgtop8-91440-894451",
+  "format": "legacy",
+  "name": "Dragon Stompy",
+  "archetype": "Dragon Stompy",
+  "colors": [
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Tomb",
+    "Blood Moon",
+    "Broadside Bombardiers",
+    "Chalice of the Void",
+    "Chrome Mox",
+    "City of Traitors",
+    "Eldrazi Confluence",
+    "Fable of the Mirror-Breaker",
+    "Faerie Macabre",
+    "Fiery Confluence",
+    "Fury",
+    "Grafdigger's Cage",
+    "Magus of the Moon",
+    "Mountain",
+    "Nova Hellkite",
+    "Screaming Nemesis",
+    "Shatterskull Smashing",
+    "Simian Spirit Guide",
+    "Summon: Bahamut",
+    "Sundering Eruption",
+    "The One Ring",
+    "Trinisphere"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91440&d=894451&f=LE",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Blood Moon",
+      "count": 2
+    },
+    {
+      "name": "Broadside Bombardiers",
+      "count": 4
+    },
+    {
+      "name": "Chalice of the Void",
+      "count": 4
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 4
+    },
+    {
+      "name": "City of Traitors",
+      "count": 4
+    },
+    {
+      "name": "Fable of the Mirror-Breaker",
+      "count": 4
+    },
+    {
+      "name": "Fiery Confluence",
+      "count": 1
+    },
+    {
+      "name": "Fury",
+      "count": 4
+    },
+    {
+      "name": "Magus of the Moon",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 4
+    },
+    {
+      "name": "Nova Hellkite",
+      "count": 1
+    },
+    {
+      "name": "Screaming Nemesis",
+      "count": 4
+    },
+    {
+      "name": "Shatterskull Smashing",
+      "count": 4
+    },
+    {
+      "name": "Simian Spirit Guide",
+      "count": 4
+    },
+    {
+      "name": "Sundering Eruption",
+      "count": 4
+    },
+    {
+      "name": "The One Ring",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Blood Moon",
+      "count": 2
+    },
+    {
+      "name": "Eldrazi Confluence",
+      "count": 2
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 2
+    },
+    {
+      "name": "Fiery Confluence",
+      "count": 1
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 2
+    },
+    {
+      "name": "Summon: Bahamut",
+      "count": 2
+    },
+    {
+      "name": "Trinisphere",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "323d0d87d0d132cd",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 46
+    },
+    "sourceCounts": {
+      "C": 8,
+      "R": 4
+    },
+    "landCount": 12,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "City of Traitors",
+        "count": 4
+      },
+      {
+        "name": "Mountain",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Fury"
+}

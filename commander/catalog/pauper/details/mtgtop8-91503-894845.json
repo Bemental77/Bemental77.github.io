@@ -1,0 +1,210 @@
+{
+  "id": "mtgtop8-91503-894845",
+  "format": "pauper",
+  "name": "Urzatron",
+  "archetype": "Urzatron",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Stirrings",
+    "Barrels of Blasting Jelly",
+    "Blue Elemental Blast",
+    "Bojuka Bog",
+    "Bonder's Ornament",
+    "Boulderbranch Golem",
+    "Bramble Wurm",
+    "Breath Weapon",
+    "Call Damage Control",
+    "Conduit Pylons",
+    "Crop Rotation",
+    "Expedition Map",
+    "Forest",
+    "Giant's Boulder",
+    "Haunted Fengraf",
+    "Hydroblast",
+    "Maelstrom Colossus",
+    "Pinnacle Kill-Ship",
+    "Pyroblast",
+    "Relic of Progenitus",
+    "Rooftop Percher",
+    "Unfathomable Truths",
+    "Urza's Mine",
+    "Urza's Power Plant",
+    "Urza's Tower",
+    "Vandalblast"
+  ],
+  "event": "Wednesday Event - Lega Colonia @ Card- & Boardgames (Cologne, Germany)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91503&d=894845&f=PAU",
+  "mainboard": [
+    {
+      "name": "Ancient Stirrings",
+      "count": 4
+    },
+    {
+      "name": "Barrels of Blasting Jelly",
+      "count": 2
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 3
+    },
+    {
+      "name": "Boulderbranch Golem",
+      "count": 4
+    },
+    {
+      "name": "Bramble Wurm",
+      "count": 4
+    },
+    {
+      "name": "Breath Weapon",
+      "count": 2
+    },
+    {
+      "name": "Conduit Pylons",
+      "count": 2
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 2
+    },
+    {
+      "name": "Expedition Map",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 2
+    },
+    {
+      "name": "Giant's Boulder",
+      "count": 4
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Maelstrom Colossus",
+      "count": 4
+    },
+    {
+      "name": "Pinnacle Kill-Ship",
+      "count": 4
+    },
+    {
+      "name": "Rooftop Percher",
+      "count": 2
+    },
+    {
+      "name": "Unfathomable Truths",
+      "count": 3
+    },
+    {
+      "name": "Urza's Mine",
+      "count": 4
+    },
+    {
+      "name": "Urza's Power Plant",
+      "count": 4
+    },
+    {
+      "name": "Urza's Tower",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Blue Elemental Blast",
+      "count": 3
+    },
+    {
+      "name": "Breath Weapon",
+      "count": 2
+    },
+    {
+      "name": "Call Damage Control",
+      "count": 2
+    },
+    {
+      "name": "Hydroblast",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 2
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 4
+    },
+    {
+      "name": "Vandalblast",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "0444b5db84b2e3b1",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 10,
+      "R": 2,
+      "U": 3
+    },
+    "sourceCounts": {
+      "B": 1,
+      "G": 2,
+      "C": 13
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Urza's Mine",
+        "count": 4
+      },
+      {
+        "name": "Urza's Power Plant",
+        "count": 4
+      },
+      {
+        "name": "Urza's Tower",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Maelstrom Colossus"
+}

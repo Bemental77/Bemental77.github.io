@@ -1,0 +1,480 @@
+{
+  "id": "archidekt-10262893",
+  "format": "paupercommander",
+  "name": "Tura Kennerüd, Skyknight - Soldier Spellslinger",
+  "archetype": "Tura Kennerüd, Skyknight - Soldier Spellslinger",
+  "colors": [
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abandoned Campground",
+    "Ambush Paratrooper",
+    "Arcane Denial",
+    "Arcane Signet",
+    "Ash Barrens",
+    "Azorius Chancery",
+    "Azorius Signet",
+    "Ballynock Trapper",
+    "Ballyrush Banneret",
+    "Basilica Guards",
+    "Battle Screech",
+    "Captain's Call",
+    "Cathar Commando",
+    "Cenn's Enlistment",
+    "Changeling Wayfinder",
+    "Command Tower",
+    "Consider",
+    "Court Street Denizen",
+    "Crib Swap",
+    "Crusader of Odric",
+    "Deep Analysis",
+    "Desert",
+    "Distant Melody",
+    "Eagles of the North",
+    "Echoing Truth",
+    "Everflowing Chalice",
+    "Faithful Pikemaster",
+    "Fatehold Chronologist",
+    "Fellwar Stone",
+    "Firdoch Core",
+    "Flood of Recollection",
+    "Gempalm Avenger",
+    "Gideon's Lawkeeper",
+    "Glacial Floodplain",
+    "Hexhaven Battalion",
+    "Idyllic Beachfront",
+    "Island",
+    "Keep Watch",
+    "Lonely Sandbar",
+    "Loxodon Partisan",
+    "Lórien Revealed",
+    "Make Your Move",
+    "Meeting of Minds",
+    "Militia Bugler",
+    "Mind Stone",
+    "Murmuring Mystic",
+    "Mystic Sanctuary",
+    "Night Market",
+    "Of One Mind",
+    "Oona's Grace",
+    "Opt",
+    "Palace Sentinels",
+    "Path of Ancestry",
+    "Plains",
+    "Ponder",
+    "Preordain",
+    "Prismatic Strands",
+    "Raise the Alarm",
+    "Recruit the Worthy",
+    "Rhox Veteran",
+    "Rooftop Nuisance",
+    "Rootborn Defenses",
+    "Run Away Together",
+    "Search Party Captain",
+    "Secluded Steppe",
+    "Skywhaler's Shot",
+    "Steadfast Unicorn",
+    "Sworn Companions",
+    "The Fair Basilica",
+    "The Surgical Bay",
+    "Thraben Charm",
+    "Thraben Inspector",
+    "Treasure Cruise",
+    "Tura Kennerüd, Skyknight",
+    "University Campus",
+    "Veteran Armorer",
+    "Veteran Armorsmith",
+    "Veteran Swordsmith",
+    "Warded Battlements",
+    "Wayfarer's Bauble",
+    "You're Confronted by Robbers"
+  ],
+  "event": "Archidekt",
+  "date": "2026-10-02",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/10262893",
+  "mainboard": [
+    {
+      "name": "Abandoned Campground",
+      "count": 1
+    },
+    {
+      "name": "Ambush Paratrooper",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Azorius Chancery",
+      "count": 1
+    },
+    {
+      "name": "Azorius Signet",
+      "count": 1
+    },
+    {
+      "name": "Ballynock Trapper",
+      "count": 1
+    },
+    {
+      "name": "Ballyrush Banneret",
+      "count": 1
+    },
+    {
+      "name": "Basilica Guards",
+      "count": 1
+    },
+    {
+      "name": "Battle Screech",
+      "count": 1
+    },
+    {
+      "name": "Captain's Call",
+      "count": 1
+    },
+    {
+      "name": "Cathar Commando",
+      "count": 1
+    },
+    {
+      "name": "Cenn's Enlistment",
+      "count": 1
+    },
+    {
+      "name": "Changeling Wayfinder",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Consider",
+      "count": 1
+    },
+    {
+      "name": "Court Street Denizen",
+      "count": 1
+    },
+    {
+      "name": "Crib Swap",
+      "count": 1
+    },
+    {
+      "name": "Crusader of Odric",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Desert",
+      "count": 1
+    },
+    {
+      "name": "Distant Melody",
+      "count": 1
+    },
+    {
+      "name": "Eagles of the North",
+      "count": 1
+    },
+    {
+      "name": "Echoing Truth",
+      "count": 1
+    },
+    {
+      "name": "Everflowing Chalice",
+      "count": 1
+    },
+    {
+      "name": "Faithful Pikemaster",
+      "count": 1
+    },
+    {
+      "name": "Fatehold Chronologist",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Firdoch Core",
+      "count": 1
+    },
+    {
+      "name": "Flood of Recollection",
+      "count": 1
+    },
+    {
+      "name": "Gempalm Avenger",
+      "count": 1
+    },
+    {
+      "name": "Gideon's Lawkeeper",
+      "count": 1
+    },
+    {
+      "name": "Glacial Floodplain",
+      "count": 1
+    },
+    {
+      "name": "Hexhaven Battalion",
+      "count": 1
+    },
+    {
+      "name": "Idyllic Beachfront",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 8
+    },
+    {
+      "name": "Keep Watch",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Loxodon Partisan",
+      "count": 1
+    },
+    {
+      "name": "Make Your Move",
+      "count": 1
+    },
+    {
+      "name": "Meeting of Minds",
+      "count": 1
+    },
+    {
+      "name": "Militia Bugler",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Night Market",
+      "count": 1
+    },
+    {
+      "name": "Of One Mind",
+      "count": 1
+    },
+    {
+      "name": "Oona's Grace",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 1
+    },
+    {
+      "name": "Palace Sentinels",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 13
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Strands",
+      "count": 1
+    },
+    {
+      "name": "Raise the Alarm",
+      "count": 1
+    },
+    {
+      "name": "Recruit the Worthy",
+      "count": 1
+    },
+    {
+      "name": "Rhox Veteran",
+      "count": 1
+    },
+    {
+      "name": "Rooftop Nuisance",
+      "count": 1
+    },
+    {
+      "name": "Rootborn Defenses",
+      "count": 1
+    },
+    {
+      "name": "Run Away Together",
+      "count": 1
+    },
+    {
+      "name": "Search Party Captain",
+      "count": 1
+    },
+    {
+      "name": "Secluded Steppe",
+      "count": 1
+    },
+    {
+      "name": "Skywhaler's Shot",
+      "count": 1
+    },
+    {
+      "name": "Steadfast Unicorn",
+      "count": 1
+    },
+    {
+      "name": "Sworn Companions",
+      "count": 1
+    },
+    {
+      "name": "The Fair Basilica",
+      "count": 1
+    },
+    {
+      "name": "The Surgical Bay",
+      "count": 1
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 1
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "University Campus",
+      "count": 1
+    },
+    {
+      "name": "Veteran Armorer",
+      "count": 1
+    },
+    {
+      "name": "Veteran Armorsmith",
+      "count": 1
+    },
+    {
+      "name": "Veteran Swordsmith",
+      "count": 1
+    },
+    {
+      "name": "Warded Battlements",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "You're Confronted by Robbers",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Tura Kennerüd, Skyknight",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Soldiers",
+    "Spellslinger",
+    "Tokens",
+    "by TomWdecks"
+  ],
+  "hash": "171183266d8ad49b",
+  "viewCount": 997,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 41,
+      "U": 22
+    },
+    "sourceCounts": {
+      "U": 16,
+      "W": 20,
+      "C": 2
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 13
+      },
+      {
+        "name": "Island",
+        "count": 8
+      },
+      {
+        "name": "Abandoned Campground",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 80,
+      "totalCardCount": 80,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

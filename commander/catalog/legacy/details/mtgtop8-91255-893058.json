@@ -1,0 +1,176 @@
+{
+  "id": "mtgtop8-91255-893058",
+  "format": "legacy",
+  "name": "Eldrazi Aggro",
+  "archetype": "Eldrazi Aggro",
+  "colors": [
+    "C",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abundant Countryside",
+    "Ancient Tomb",
+    "Cavern of Souls",
+    "Chalice of the Void",
+    "City of Traitors",
+    "Disruptor Flute",
+    "Eldrazi Linebreaker",
+    "Eldrazi Temple",
+    "Eye of Ugin",
+    "Glaring Fleshraker",
+    "It That Heralds the End",
+    "Kozilek's Command",
+    "Leyline of the Void",
+    "Lotus Petal",
+    "Null Rod",
+    "Petrified Hamlet",
+    "Reality Smasher",
+    "Sire of Seven Deaths",
+    "Thought-Knot Seer",
+    "Warping Wail",
+    "Wastescape Battlemage"
+  ],
+  "event": "MTGO Challenge 16",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91255&d=893058&f=LE",
+  "mainboard": [
+    {
+      "name": "Abundant Countryside",
+      "count": 4
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 4
+    },
+    {
+      "name": "Chalice of the Void",
+      "count": 4
+    },
+    {
+      "name": "City of Traitors",
+      "count": 1
+    },
+    {
+      "name": "Eldrazi Linebreaker",
+      "count": 4
+    },
+    {
+      "name": "Eldrazi Temple",
+      "count": 4
+    },
+    {
+      "name": "Eye of Ugin",
+      "count": 3
+    },
+    {
+      "name": "Glaring Fleshraker",
+      "count": 4
+    },
+    {
+      "name": "It That Heralds the End",
+      "count": 4
+    },
+    {
+      "name": "Kozilek's Command",
+      "count": 4
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 4
+    },
+    {
+      "name": "Reality Smasher",
+      "count": 4
+    },
+    {
+      "name": "Thought-Knot Seer",
+      "count": 4
+    },
+    {
+      "name": "Wastescape Battlemage",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Disruptor Flute",
+      "count": 3
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 4
+    },
+    {
+      "name": "Null Rod",
+      "count": 3
+    },
+    {
+      "name": "Sire of Seven Deaths",
+      "count": 2
+    },
+    {
+      "name": "Warping Wail",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "71dbb999307575a1",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "C": 32,
+      "R": 4
+    },
+    "sourceCounts": {
+      "C": 13
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Abundant Countryside",
+        "count": 4
+      },
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "Cavern of Souls",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 16,
+      "totalCardCount": 16,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Reality Smasher"
+}

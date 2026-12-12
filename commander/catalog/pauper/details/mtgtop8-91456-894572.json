@@ -1,0 +1,149 @@
+{
+  "id": "mtgtop8-91456-894572",
+  "format": "pauper",
+  "name": "Mono Blue Terror",
+  "archetype": "Mono Blue Terror",
+  "colors": [
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Annul",
+    "Blue Elemental Blast",
+    "Brainstorm",
+    "Counterspell",
+    "Cryptic Serpent",
+    "Deem Inferior",
+    "Deep Analysis",
+    "Dispel",
+    "Gut Shot",
+    "Hydroblast",
+    "Island",
+    "Lórien Revealed",
+    "Mental Note",
+    "Murmuring Mystic",
+    "Ponder",
+    "Sleep of the Dead",
+    "Steel Sabotage",
+    "Thought Scour",
+    "Tolarian Terror"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 11,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91456&d=894572&f=PAU",
+  "mainboard": [
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Counterspell",
+      "count": 4
+    },
+    {
+      "name": "Cryptic Serpent",
+      "count": 4
+    },
+    {
+      "name": "Deem Inferior",
+      "count": 3
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 2
+    },
+    {
+      "name": "Dispel",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 16
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 4
+    },
+    {
+      "name": "Mental Note",
+      "count": 4
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 2
+    },
+    {
+      "name": "Ponder",
+      "count": 3
+    },
+    {
+      "name": "Sleep of the Dead",
+      "count": 2
+    },
+    {
+      "name": "Thought Scour",
+      "count": 4
+    },
+    {
+      "name": "Tolarian Terror",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 4
+    },
+    {
+      "name": "Blue Elemental Blast",
+      "count": 2
+    },
+    {
+      "name": "Gut Shot",
+      "count": 1
+    },
+    {
+      "name": "Hydroblast",
+      "count": 4
+    },
+    {
+      "name": "Steel Sabotage",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "49e645628f699192",
+  "manaProfile": {
+    "colors": [
+      "U"
+    ],
+    "pipCounts": {
+      "U": 56
+    },
+    "sourceCounts": {
+      "U": 16
+    },
+    "landCount": 16,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 16
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 14,
+      "totalCardCount": 14,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Cryptic Serpent"
+}

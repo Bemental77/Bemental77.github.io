@@ -1,0 +1,470 @@
+{
+  "id": "archidekt-8036035",
+  "format": "paupercommander",
+  "name": "Cocain Bear",
+  "archetype": "Cocain Bear",
+  "colors": [
+    "B",
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Agent of the Shadow Thieves",
+    "Armor of Shadows",
+    "Basilisk Gate",
+    "Battle-Rage Blessing",
+    "Black Dragon Gate",
+    "Bleed Dry",
+    "Blinding Fog",
+    "Blood Pact",
+    "Bojuka Bog",
+    "Breathe Your Last",
+    "Cast Down",
+    "Command Tower",
+    "Cosmic Hunger",
+    "Deglamer",
+    "Diresight",
+    "Disfigure",
+    "Expedition Map",
+    "Fake Your Own Death",
+    "Farseek",
+    "Feed the Serpent",
+    "Feign Death",
+    "Foreboding Fruit",
+    "Forest",
+    "Forge of Heroes",
+    "Gaea's Gift",
+    "Gatecreeper Vine",
+    "Gateway Plaza",
+    "Ghastly Demise",
+    "Golgari Cluestone",
+    "Golgari Guildgate",
+    "Golgari Locket",
+    "Haunted Mire",
+    "Heap Gate",
+    "Horrid Vigor",
+    "Infuse with Vitality",
+    "Manor Gate",
+    "Maximum Overdrive",
+    "Moriok Replica",
+    "Mortal's Resolve",
+    "Murder",
+    "Natural State",
+    "Nature's Claim",
+    "Navigation Orb",
+    "Night's Whisper",
+    "Not Dead After All",
+    "Ob Nixilis's Cruelty",
+    "Oblivion's Hunger",
+    "Offer Immortality",
+    "Opal Palace",
+    "Open the Gates",
+    "Orcish Medicine",
+    "Painful Lesson",
+    "Pointed Discussion",
+    "Professor's Warning",
+    "Ram Through",
+    "Rampant Growth",
+    "Ranger's Guile",
+    "Read the Bones",
+    "Rush of Vitality",
+    "Scales of Shale",
+    "Sheltering Word",
+    "Sign in Blood",
+    "Snakeskin Veil",
+    "Stab",
+    "Study Hall",
+    "Succumb to Temptation",
+    "Supernatural Stamina",
+    "Swamp",
+    "Tamiyo's Safekeeping",
+    "Thorn of the Black Rose",
+    "Trailblazer's Torch",
+    "Undying Malice",
+    "Unlikely Aid",
+    "Vicious Battlerager",
+    "Whispersilk Cloak",
+    "Wilson, Refined Grizzly",
+    "Without Weakness",
+    "Withstand Death",
+    "Woodland Chasm"
+  ],
+  "event": "Archidekt",
+  "date": "2025-05-20",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/8036035",
+  "mainboard": [
+    {
+      "name": "Armor of Shadows",
+      "count": 1
+    },
+    {
+      "name": "Basilisk Gate",
+      "count": 1
+    },
+    {
+      "name": "Battle-Rage Blessing",
+      "count": 1
+    },
+    {
+      "name": "Black Dragon Gate",
+      "count": 1
+    },
+    {
+      "name": "Bleed Dry",
+      "count": 1
+    },
+    {
+      "name": "Blinding Fog",
+      "count": 1
+    },
+    {
+      "name": "Blood Pact",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Breathe Your Last",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Cosmic Hunger",
+      "count": 1
+    },
+    {
+      "name": "Deglamer",
+      "count": 1
+    },
+    {
+      "name": "Diresight",
+      "count": 1
+    },
+    {
+      "name": "Disfigure",
+      "count": 1
+    },
+    {
+      "name": "Expedition Map",
+      "count": 1
+    },
+    {
+      "name": "Fake Your Own Death",
+      "count": 1
+    },
+    {
+      "name": "Farseek",
+      "count": 1
+    },
+    {
+      "name": "Feed the Serpent",
+      "count": 1
+    },
+    {
+      "name": "Feign Death",
+      "count": 1
+    },
+    {
+      "name": "Foreboding Fruit",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 12
+    },
+    {
+      "name": "Forge of Heroes",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Gift",
+      "count": 1
+    },
+    {
+      "name": "Gatecreeper Vine",
+      "count": 1
+    },
+    {
+      "name": "Gateway Plaza",
+      "count": 1
+    },
+    {
+      "name": "Ghastly Demise",
+      "count": 1
+    },
+    {
+      "name": "Golgari Cluestone",
+      "count": 1
+    },
+    {
+      "name": "Golgari Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Golgari Locket",
+      "count": 1
+    },
+    {
+      "name": "Haunted Mire",
+      "count": 1
+    },
+    {
+      "name": "Heap Gate",
+      "count": 1
+    },
+    {
+      "name": "Horrid Vigor",
+      "count": 1
+    },
+    {
+      "name": "Infuse with Vitality",
+      "count": 1
+    },
+    {
+      "name": "Manor Gate",
+      "count": 1
+    },
+    {
+      "name": "Maximum Overdrive",
+      "count": 1
+    },
+    {
+      "name": "Moriok Replica",
+      "count": 1
+    },
+    {
+      "name": "Mortal's Resolve",
+      "count": 1
+    },
+    {
+      "name": "Murder",
+      "count": 1
+    },
+    {
+      "name": "Natural State",
+      "count": 1
+    },
+    {
+      "name": "Nature's Claim",
+      "count": 1
+    },
+    {
+      "name": "Navigation Orb",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Not Dead After All",
+      "count": 1
+    },
+    {
+      "name": "Ob Nixilis's Cruelty",
+      "count": 1
+    },
+    {
+      "name": "Oblivion's Hunger",
+      "count": 1
+    },
+    {
+      "name": "Offer Immortality",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Open the Gates",
+      "count": 1
+    },
+    {
+      "name": "Orcish Medicine",
+      "count": 1
+    },
+    {
+      "name": "Painful Lesson",
+      "count": 1
+    },
+    {
+      "name": "Pointed Discussion",
+      "count": 1
+    },
+    {
+      "name": "Professor's Warning",
+      "count": 1
+    },
+    {
+      "name": "Ram Through",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Ranger's Guile",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Rush of Vitality",
+      "count": 1
+    },
+    {
+      "name": "Scales of Shale",
+      "count": 1
+    },
+    {
+      "name": "Sheltering Word",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Stab",
+      "count": 1
+    },
+    {
+      "name": "Study Hall",
+      "count": 1
+    },
+    {
+      "name": "Succumb to Temptation",
+      "count": 1
+    },
+    {
+      "name": "Supernatural Stamina",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 11
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    },
+    {
+      "name": "Trailblazer's Torch",
+      "count": 1
+    },
+    {
+      "name": "Undying Malice",
+      "count": 1
+    },
+    {
+      "name": "Unlikely Aid",
+      "count": 1
+    },
+    {
+      "name": "Vicious Battlerager",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Without Weakness",
+      "count": 1
+    },
+    {
+      "name": "Withstand Death",
+      "count": 1
+    },
+    {
+      "name": "Woodland Chasm",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Agent of the Shadow Thieves",
+      "count": 1
+    },
+    {
+      "name": "Wilson, Refined Grizzly",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Commander Matters",
+    "Voltron",
+    "by HouseMFD"
+  ],
+  "hash": "f02dad7a771f385e",
+  "viewCount": 1109,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "B": 43,
+      "G": 19
+    },
+    "sourceCounts": {
+      "C": 2,
+      "B": 15,
+      "G": 15
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "B",
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 12
+      },
+      {
+        "name": "Swamp",
+        "count": 11
+      },
+      {
+        "name": "Basilisk Gate",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 77,
+      "totalCardCount": 77,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Bleed Dry"
+}

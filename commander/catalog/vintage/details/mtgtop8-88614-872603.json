@@ -1,0 +1,341 @@
+{
+  "id": "mtgtop8-88614-872603",
+  "format": "vintage",
+  "name": "Paradoxical Outcome",
+  "archetype": "Paradoxical Outcome",
+  "colors": [
+    "C",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Ancestral Recall",
+    "Black Lotus",
+    "Brain Freeze",
+    "Brainstorm",
+    "Consign to Memory",
+    "Containment Priest",
+    "Dig Through Time",
+    "Flooded Strand",
+    "Flow State",
+    "Flusterstorm",
+    "Force of Negation",
+    "Force of Will",
+    "Gitaxian Probe",
+    "Goblin Cratermaker",
+    "Intuition",
+    "Island",
+    "Lórien Revealed",
+    "Mana Crypt",
+    "Mana Drain",
+    "Mana Vault",
+    "Manifold Key",
+    "Mental Misstep",
+    "Mox Emerald",
+    "Mox Jet",
+    "Mox Opal",
+    "Mox Pearl",
+    "Mox Ruby",
+    "Mox Sapphire",
+    "Paradoxical Outcome",
+    "Petrified Hamlet",
+    "Plains",
+    "Polluted Delta",
+    "Pyroblast",
+    "Seal of Cleansing",
+    "Sensei's Divining Top",
+    "Sevinne's Reclamation",
+    "Snapcaster Mage",
+    "Sol Ring",
+    "Soul-Guide Lantern",
+    "Stock Up",
+    "Swords to Plowshares",
+    "The Tabernacle at Pendrell Vale",
+    "Time Vault",
+    "Time Walk",
+    "Tolarian Academy",
+    "Tundra",
+    "Underworld Breach",
+    "Urza's Saga",
+    "Volcanic Island"
+  ],
+  "event": "Emperor of Vintage Pre-event @ TC (Osaka, Japan)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=88614&d=872603&f=VI",
+  "mainboard": [
+    {
+      "name": "Ancestral Recall",
+      "count": 1
+    },
+    {
+      "name": "Black Lotus",
+      "count": 1
+    },
+    {
+      "name": "Brain Freeze",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Dig Through Time",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Flow State",
+      "count": 2
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Intuition",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 3
+    },
+    {
+      "name": "Mana Crypt",
+      "count": 1
+    },
+    {
+      "name": "Mana Drain",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Manifold Key",
+      "count": 1
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Mox Emerald",
+      "count": 1
+    },
+    {
+      "name": "Mox Jet",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 1
+    },
+    {
+      "name": "Mox Pearl",
+      "count": 1
+    },
+    {
+      "name": "Mox Ruby",
+      "count": 1
+    },
+    {
+      "name": "Mox Sapphire",
+      "count": 1
+    },
+    {
+      "name": "Paradoxical Outcome",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Sensei's Divining Top",
+      "count": 1
+    },
+    {
+      "name": "Sevinne's Reclamation",
+      "count": 1
+    },
+    {
+      "name": "Snapcaster Mage",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    },
+    {
+      "name": "Stock Up",
+      "count": 4
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 2
+    },
+    {
+      "name": "Time Vault",
+      "count": 1
+    },
+    {
+      "name": "Time Walk",
+      "count": 1
+    },
+    {
+      "name": "Tolarian Academy",
+      "count": 1
+    },
+    {
+      "name": "Tundra",
+      "count": 2
+    },
+    {
+      "name": "Underworld Breach",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Containment Priest",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Goblin Cratermaker",
+      "count": 1
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 2
+    },
+    {
+      "name": "Seal of Cleansing",
+      "count": 1
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 2
+    },
+    {
+      "name": "The Tabernacle at Pendrell Vale",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "d3245183f55ab82f",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 36,
+      "W": 3,
+      "R": 1
+    },
+    "sourceCounts": {
+      "U": 5,
+      "W": 3,
+      "C": 1,
+      "R": 2
+    },
+    "landCount": 12,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Tundra",
+        "count": 2
+      },
+      {
+        "name": "Volcanic Island",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 30,
+      "totalCardCount": 41,
+      "unresolvedCardNames": [
+        "Ancestral Recall",
+        "Black Lotus",
+        "Mana Crypt",
+        "Mox Emerald",
+        "Mox Jet",
+        "Mox Pearl",
+        "Mox Ruby",
+        "Mox Sapphire",
+        "Time Vault",
+        "Time Walk",
+        "Tolarian Academy"
+      ],
+      "complete": false
+    }
+  },
+  "artCard": "Dig Through Time"
+}

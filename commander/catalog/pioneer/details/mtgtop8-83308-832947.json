@@ -1,0 +1,202 @@
+{
+  "id": "mtgtop8-83308-832947",
+  "format": "pioneer",
+  "name": "Mono White Tokens",
+  "archetype": "Mono White Tokens",
+  "colors": [
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Ajani, Outland Chaperone",
+    "Beza, the Bounding Spring",
+    "Blast Zone",
+    "Caretaker's Talent",
+    "Carrot Cake",
+    "Castle Ardenvale",
+    "Damping Sphere",
+    "Eiganjo, Seat of the Empire",
+    "Elegant Parlor",
+    "Elspeth, Storm Slayer",
+    "Enduring Innocence",
+    "Field of Ruin",
+    "Fountainport",
+    "Get Lost",
+    "High Noon",
+    "Kutzil's Flanker",
+    "March of Otherworldly Light",
+    "Pinnacle Starcage",
+    "Plains",
+    "Seam Rip",
+    "Sunfall",
+    "Sunken Citadel",
+    "The Wandering Emperor",
+    "Voice of Victory",
+    "Weathered Runestone",
+    "Wedding Announcement"
+  ],
+  "event": "8º Etapa - Liga Praia 2026.1 @ Caverna Do Dragão (Recife, Brazil)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=83308&d=832947&f=PI",
+  "mainboard": [
+    {
+      "name": "Ajani, Outland Chaperone",
+      "count": 3
+    },
+    {
+      "name": "Blast Zone",
+      "count": 1
+    },
+    {
+      "name": "Caretaker's Talent",
+      "count": 4
+    },
+    {
+      "name": "Carrot Cake",
+      "count": 4
+    },
+    {
+      "name": "Castle Ardenvale",
+      "count": 1
+    },
+    {
+      "name": "Eiganjo, Seat of the Empire",
+      "count": 1
+    },
+    {
+      "name": "Elegant Parlor",
+      "count": 3
+    },
+    {
+      "name": "Elspeth, Storm Slayer",
+      "count": 2
+    },
+    {
+      "name": "Enduring Innocence",
+      "count": 3
+    },
+    {
+      "name": "Field of Ruin",
+      "count": 2
+    },
+    {
+      "name": "Fountainport",
+      "count": 4
+    },
+    {
+      "name": "Get Lost",
+      "count": 4
+    },
+    {
+      "name": "High Noon",
+      "count": 3
+    },
+    {
+      "name": "March of Otherworldly Light",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 9
+    },
+    {
+      "name": "Seam Rip",
+      "count": 3
+    },
+    {
+      "name": "Sunfall",
+      "count": 3
+    },
+    {
+      "name": "Sunken Citadel",
+      "count": 4
+    },
+    {
+      "name": "The Wandering Emperor",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Beza, the Bounding Spring",
+      "count": 2
+    },
+    {
+      "name": "Damping Sphere",
+      "count": 2
+    },
+    {
+      "name": "Kutzil's Flanker",
+      "count": 3
+    },
+    {
+      "name": "Pinnacle Starcage",
+      "count": 3
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 2
+    },
+    {
+      "name": "Weathered Runestone",
+      "count": 1
+    },
+    {
+      "name": "Wedding Announcement",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "ae346882d901c625",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 48
+    },
+    "sourceCounts": {
+      "C": 7,
+      "W": 14,
+      "R": 3
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 9
+      },
+      {
+        "name": "Fountainport",
+        "count": 4
+      },
+      {
+        "name": "Sunken Citadel",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Sunfall"
+}

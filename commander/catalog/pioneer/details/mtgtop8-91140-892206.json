@@ -1,0 +1,219 @@
+{
+  "id": "mtgtop8-91140-892206",
+  "format": "pioneer",
+  "name": "UR Aggro",
+  "archetype": "UR Aggro",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Academic Dispute",
+    "Accumulate Wisdom",
+    "Agatha's Soul Cauldron",
+    "Ashiok, Dream Render",
+    "Boomerang Basics",
+    "Change the Equation",
+    "Combustion Technique",
+    "Fable of the Mirror-Breaker",
+    "Fear of Missing Out",
+    "Firebending Lesson",
+    "Iroh's Demonstration",
+    "Island",
+    "It'll Quench Ya!",
+    "Jadzi, Steward of Fate",
+    "Mountain",
+    "Octopus Form",
+    "Otawara, Soaring City",
+    "Proft's Eidetic Memory",
+    "Quantum Riddler",
+    "Riverglide Pathway",
+    "Riverpyre Verge",
+    "Spell Pierce",
+    "Spirebluff Canal",
+    "Steam Vents",
+    "Stormchaser's Talent",
+    "Torch the Tower",
+    "Vivi Ornitier",
+    "Wild Ride",
+    "Winternight Stories"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "2026-09-21",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91140&d=892206&f=PI",
+  "mainboard": [
+    {
+      "name": "Academic Dispute",
+      "count": 4
+    },
+    {
+      "name": "Agatha's Soul Cauldron",
+      "count": 4
+    },
+    {
+      "name": "Boomerang Basics",
+      "count": 3
+    },
+    {
+      "name": "Fear of Missing Out",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 3
+    },
+    {
+      "name": "Jadzi, Steward of Fate",
+      "count": 2
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Proft's Eidetic Memory",
+      "count": 4
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 3
+    },
+    {
+      "name": "Riverglide Pathway",
+      "count": 4
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 4
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Stormchaser's Talent",
+      "count": 4
+    },
+    {
+      "name": "Torch the Tower",
+      "count": 2
+    },
+    {
+      "name": "Vivi Ornitier",
+      "count": 4
+    },
+    {
+      "name": "Wild Ride",
+      "count": 1
+    },
+    {
+      "name": "Winternight Stories",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Accumulate Wisdom",
+      "count": 1
+    },
+    {
+      "name": "Ashiok, Dream Render",
+      "count": 3
+    },
+    {
+      "name": "Boomerang Basics",
+      "count": 1
+    },
+    {
+      "name": "Change the Equation",
+      "count": 2
+    },
+    {
+      "name": "Combustion Technique",
+      "count": 1
+    },
+    {
+      "name": "Fable of the Mirror-Breaker",
+      "count": 1
+    },
+    {
+      "name": "Firebending Lesson",
+      "count": 1
+    },
+    {
+      "name": "Iroh's Demonstration",
+      "count": 1
+    },
+    {
+      "name": "It'll Quench Ya!",
+      "count": 1
+    },
+    {
+      "name": "Octopus Form",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "8dbf279e7622600d",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 15,
+      "U": 29
+    },
+    "sourceCounts": {
+      "U": 20,
+      "R": 17
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Riverglide Pathway",
+        "count": 4
+      },
+      {
+        "name": "Riverpyre Verge",
+        "count": 4
+      },
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Quantum Riddler"
+}

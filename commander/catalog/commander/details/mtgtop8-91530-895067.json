@@ -1,0 +1,578 @@
+{
+  "id": "mtgtop8-91530-895067",
+  "format": "commander",
+  "name": "Yidris, Maelstrom Wielder",
+  "archetype": "Yidris, Maelstrom Wielder",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ad Nauseam",
+    "Aetherflux Reservoir",
+    "Ancient Tomb",
+    "Arcane Signet",
+    "Badlands",
+    "Bayou",
+    "Bear Umbra",
+    "Beseech the Mirror",
+    "Birgi, God of Storytelling",
+    "Blood Crypt",
+    "Bloodchief Ascension",
+    "Bloodstained Mire",
+    "Bolas's Citadel",
+    "Borne Upon a Wind",
+    "Brain Freeze",
+    "Breeding Pool",
+    "Burnt Offering",
+    "Cavern of Souls",
+    "Chrome Mox",
+    "City of Brass",
+    "Clever Impersonator",
+    "Command Tower",
+    "Culling Ritual",
+    "Culling the Weak",
+    "Cursed Totem",
+    "Cyclonic Rift",
+    "Dark Ritual",
+    "Dauthi Voidwalker",
+    "Deadly Rollick",
+    "Deflecting Swat",
+    "Demonic Consultation",
+    "Demonic Tutor",
+    "Fell the Profane",
+    "Fellwar Stone",
+    "Fierce Guardianship",
+    "Final Fortune",
+    "Flusterstorm",
+    "Force of Negation",
+    "Force of Will",
+    "Forest",
+    "Gamble",
+    "Gemstone Caverns",
+    "Grim Monolith",
+    "Grim Tutor",
+    "Hexing Squelcher",
+    "Island",
+    "Jeska's Will",
+    "Kefka, Court Mage",
+    "Lion's Eye Diamond",
+    "Lotus Petal",
+    "Luxury Suite",
+    "Mana Vault",
+    "Mindbreak Trap",
+    "Mindcrank",
+    "Mnemonic Betrayal",
+    "Mockingbird",
+    "Morphic Pool",
+    "Mountain",
+    "Mox Diamond",
+    "Mox Opal",
+    "Mystic Remora",
+    "Mystical Tutor",
+    "Necropotence",
+    "Opposition Agent",
+    "Orcish Bowmasters",
+    "Otawara, Soaring City",
+    "Overgrown Tomb",
+    "Polluted Delta",
+    "Pyroblast",
+    "Ragavan, Nimble Pilferer",
+    "Reanimate",
+    "Red Elemental Blast",
+    "Rev, Tithe Extractor",
+    "Rhystic Study",
+    "Scalding Tarn",
+    "Sensei's Divining Top",
+    "Six",
+    "Sol Ring",
+    "Steam Vents",
+    "Stomping Ground",
+    "Swamp",
+    "Swan Song",
+    "Tainted Pact",
+    "Thassa's Oracle",
+    "The Master of Lake-town",
+    "The One Ring",
+    "Toxic Deluge",
+    "Tropical Island",
+    "Underground Sea",
+    "Underworld Breach",
+    "Valley Floodcaller",
+    "Vampiric Tutor",
+    "Verdant Catacombs",
+    "Vexing Bauble",
+    "Vines of Vastwood",
+    "Volcanic Island",
+    "Wan Shi Tong, Librarian",
+    "Watery Grave",
+    "Wooded Foothills",
+    "Yidris, Maelstrom Wielder"
+  ],
+  "event": "Misfit Mayhem VII @ Misfit Games (Oswego, NY)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91530&d=895067&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Ad Nauseam",
+      "count": 1
+    },
+    {
+      "name": "Aetherflux Reservoir",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Badlands",
+      "count": 1
+    },
+    {
+      "name": "Bayou",
+      "count": 1
+    },
+    {
+      "name": "Bear Umbra",
+      "count": 1
+    },
+    {
+      "name": "Beseech the Mirror",
+      "count": 1
+    },
+    {
+      "name": "Birgi, God of Storytelling",
+      "count": 1
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 1
+    },
+    {
+      "name": "Bloodchief Ascension",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 1
+    },
+    {
+      "name": "Bolas's Citadel",
+      "count": 1
+    },
+    {
+      "name": "Borne Upon a Wind",
+      "count": 1
+    },
+    {
+      "name": "Brain Freeze",
+      "count": 1
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 1
+    },
+    {
+      "name": "Burnt Offering",
+      "count": 1
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "City of Brass",
+      "count": 1
+    },
+    {
+      "name": "Clever Impersonator",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Culling Ritual",
+      "count": 1
+    },
+    {
+      "name": "Culling the Weak",
+      "count": 1
+    },
+    {
+      "name": "Cursed Totem",
+      "count": 1
+    },
+    {
+      "name": "Cyclonic Rift",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Dauthi Voidwalker",
+      "count": 1
+    },
+    {
+      "name": "Deadly Rollick",
+      "count": 1
+    },
+    {
+      "name": "Deflecting Swat",
+      "count": 1
+    },
+    {
+      "name": "Demonic Consultation",
+      "count": 1
+    },
+    {
+      "name": "Demonic Tutor",
+      "count": 1
+    },
+    {
+      "name": "Fell the Profane",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Fierce Guardianship",
+      "count": 1
+    },
+    {
+      "name": "Final Fortune",
+      "count": 1
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Gamble",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Grim Monolith",
+      "count": 1
+    },
+    {
+      "name": "Grim Tutor",
+      "count": 1
+    },
+    {
+      "name": "Hexing Squelcher",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Jeska's Will",
+      "count": 1
+    },
+    {
+      "name": "Kefka, Court Mage",
+      "count": 1
+    },
+    {
+      "name": "Lion's Eye Diamond",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Luxury Suite",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 1
+    },
+    {
+      "name": "Mindcrank",
+      "count": 1
+    },
+    {
+      "name": "Mnemonic Betrayal",
+      "count": 1
+    },
+    {
+      "name": "Mockingbird",
+      "count": 1
+    },
+    {
+      "name": "Morphic Pool",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 1
+    },
+    {
+      "name": "Mystic Remora",
+      "count": 1
+    },
+    {
+      "name": "Mystical Tutor",
+      "count": 1
+    },
+    {
+      "name": "Necropotence",
+      "count": 1
+    },
+    {
+      "name": "Opposition Agent",
+      "count": 1
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 1
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 1
+    },
+    {
+      "name": "Ragavan, Nimble Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Reanimate",
+      "count": 1
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Rev, Tithe Extractor",
+      "count": 1
+    },
+    {
+      "name": "Rhystic Study",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Sensei's Divining Top",
+      "count": 1
+    },
+    {
+      "name": "Six",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Steam Vents",
+      "count": 1
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Swan Song",
+      "count": 1
+    },
+    {
+      "name": "Tainted Pact",
+      "count": 1
+    },
+    {
+      "name": "Thassa's Oracle",
+      "count": 1
+    },
+    {
+      "name": "The Master of Lake-town",
+      "count": 1
+    },
+    {
+      "name": "The One Ring",
+      "count": 1
+    },
+    {
+      "name": "Toxic Deluge",
+      "count": 1
+    },
+    {
+      "name": "Tropical Island",
+      "count": 1
+    },
+    {
+      "name": "Underground Sea",
+      "count": 1
+    },
+    {
+      "name": "Underworld Breach",
+      "count": 1
+    },
+    {
+      "name": "Valley Floodcaller",
+      "count": 1
+    },
+    {
+      "name": "Vampiric Tutor",
+      "count": 1
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 1
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 1
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 1
+    },
+    {
+      "name": "Watery Grave",
+      "count": 1
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Yidris, Maelstrom Wielder",
+      "count": 1
+    }
+  ],
+  "tags": [],
+  "hash": "e8da5518df4ef61a",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 36,
+      "G": 5,
+      "R": 12,
+      "U": 25
+    },
+    "sourceCounts": {
+      "C": 1,
+      "B": 9,
+      "R": 7,
+      "G": 6,
+      "U": 9
+    },
+    "landCount": 28,
+    "predominantColors": [
+      "B",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 1
+      },
+      {
+        "name": "Badlands",
+        "count": 1
+      },
+      {
+        "name": "Bayou",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 99,
+      "totalCardCount": 99,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Bolas's Citadel"
+}

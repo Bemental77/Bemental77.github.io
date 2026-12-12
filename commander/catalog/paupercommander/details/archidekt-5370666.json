@@ -1,0 +1,429 @@
+{
+  "id": "archidekt-5370666",
+  "format": "paupercommander",
+  "name": "Mutant Menace",
+  "archetype": "Mutant Menace",
+  "colors": [
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aqueous Form",
+    "Arbor Armament",
+    "Arcane Denial",
+    "Arcane Signet",
+    "Armory of Iroas",
+    "Artful Dodge",
+    "Betrayal",
+    "Blink of an Eye",
+    "Borrowing 100,000 Arrows",
+    "Burst of Strength",
+    "Clockspinning",
+    "Coiling Oracle",
+    "Command Tower",
+    "Contentious Plan",
+    "Counterspell",
+    "Courage in Crisis",
+    "Crystal Carapace",
+    "Cultivate",
+    "Divination",
+    "Duskshell Crawler",
+    "Evolving Wilds",
+    "Experimental Augury",
+    "Farseek",
+    "Forced Adaptation",
+    "Forest",
+    "Fuel for the Cause",
+    "Gaea's Gift",
+    "Growth Spiral",
+    "Guardian Gladewalker",
+    "Hunger of the Howlpack",
+    "Implement of Ferocity",
+    "Into the Roil",
+    "Island",
+    "Ivy Lane Denizen",
+    "Kodama's Reach",
+    "Lonely Sandbar",
+    "Mystic Sanctuary",
+    "Nature's Lore",
+    "Negate",
+    "Pollenbright Druid",
+    "Ponder",
+    "Predatory Hunger",
+    "Pridemalkin",
+    "Primal Cocoon",
+    "Ram Through",
+    "Rampant Growth",
+    "Ranger's Guile",
+    "Return to Nature",
+    "Saiba Cryptomancer",
+    "Scale the Heights",
+    "Scrounging Bandar",
+    "Servant of the Scale",
+    "Shadow Rift",
+    "Sharktocrab",
+    "Sift",
+    "Simic Growth Chamber",
+    "Simic Signet",
+    "Smell Fear",
+    "Snakeskin Veil",
+    "Steady Progress",
+    "Stealth Mission",
+    "Tamiyo's Safekeeping",
+    "Tangled Islet",
+    "Terramorphic Expanse",
+    "Thirsting Roots",
+    "Thrummingbird",
+    "Titanic Brawl",
+    "Tranquil Thicket",
+    "Tuskguard Captain",
+    "Unsummon",
+    "Vapor Snag",
+    "Yavimaya Elder"
+  ],
+  "event": "Archidekt",
+  "date": "2023-09-21",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5370666",
+  "mainboard": [
+    {
+      "name": "Aqueous Form",
+      "count": 1
+    },
+    {
+      "name": "Arbor Armament",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Armory of Iroas",
+      "count": 1
+    },
+    {
+      "name": "Artful Dodge",
+      "count": 1
+    },
+    {
+      "name": "Betrayal",
+      "count": 1
+    },
+    {
+      "name": "Blink of an Eye",
+      "count": 1
+    },
+    {
+      "name": "Borrowing 100,000 Arrows",
+      "count": 1
+    },
+    {
+      "name": "Burst of Strength",
+      "count": 1
+    },
+    {
+      "name": "Clockspinning",
+      "count": 1
+    },
+    {
+      "name": "Coiling Oracle",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Contentious Plan",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Courage in Crisis",
+      "count": 1
+    },
+    {
+      "name": "Crystal Carapace",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Divination",
+      "count": 1
+    },
+    {
+      "name": "Duskshell Crawler",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Experimental Augury",
+      "count": 1
+    },
+    {
+      "name": "Farseek",
+      "count": 1
+    },
+    {
+      "name": "Forced Adaptation",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 15
+    },
+    {
+      "name": "Fuel for the Cause",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Gift",
+      "count": 1
+    },
+    {
+      "name": "Growth Spiral",
+      "count": 1
+    },
+    {
+      "name": "Guardian Gladewalker",
+      "count": 1
+    },
+    {
+      "name": "Hunger of the Howlpack",
+      "count": 1
+    },
+    {
+      "name": "Implement of Ferocity",
+      "count": 1
+    },
+    {
+      "name": "Into the Roil",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 15
+    },
+    {
+      "name": "Ivy Lane Denizen",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Nature's Lore",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Pollenbright Druid",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Predatory Hunger",
+      "count": 1
+    },
+    {
+      "name": "Pridemalkin",
+      "count": 1
+    },
+    {
+      "name": "Primal Cocoon",
+      "count": 1
+    },
+    {
+      "name": "Ram Through",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Ranger's Guile",
+      "count": 1
+    },
+    {
+      "name": "Return to Nature",
+      "count": 1
+    },
+    {
+      "name": "Saiba Cryptomancer",
+      "count": 1
+    },
+    {
+      "name": "Scale the Heights",
+      "count": 1
+    },
+    {
+      "name": "Scrounging Bandar",
+      "count": 1
+    },
+    {
+      "name": "Servant of the Scale",
+      "count": 1
+    },
+    {
+      "name": "Shadow Rift",
+      "count": 1
+    },
+    {
+      "name": "Sift",
+      "count": 1
+    },
+    {
+      "name": "Simic Growth Chamber",
+      "count": 1
+    },
+    {
+      "name": "Simic Signet",
+      "count": 1
+    },
+    {
+      "name": "Smell Fear",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Steady Progress",
+      "count": 1
+    },
+    {
+      "name": "Stealth Mission",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Tangled Islet",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thirsting Roots",
+      "count": 1
+    },
+    {
+      "name": "Thrummingbird",
+      "count": 1
+    },
+    {
+      "name": "Titanic Brawl",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Tuskguard Captain",
+      "count": 1
+    },
+    {
+      "name": "Unsummon",
+      "count": 1
+    },
+    {
+      "name": "Vapor Snag",
+      "count": 1
+    },
+    {
+      "name": "Yavimaya Elder",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Sharktocrab",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Kjeldur"
+  ],
+  "hash": "c0a583c63669d838",
+  "viewCount": 3088,
+  "manaProfile": {
+    "colors": [
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 27,
+      "G": 35
+    },
+    "sourceCounts": {
+      "G": 18,
+      "U": 19
+    },
+    "landCount": 38,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 15
+      },
+      {
+        "name": "Island",
+        "count": 15
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 71,
+      "totalCardCount": 71,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Crystal Carapace"
+}

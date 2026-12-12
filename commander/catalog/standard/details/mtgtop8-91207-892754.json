@@ -1,0 +1,196 @@
+{
+  "id": "mtgtop8-91207-892754",
+  "format": "standard",
+  "name": "Orzhov Aggro",
+  "archetype": "Orzhov Aggro",
+  "colors": [
+    "B",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Bleachbone Verge",
+    "Cavern of Souls",
+    "Concealed Courtyard",
+    "Desperate Measures",
+    "Emptiness",
+    "Erode",
+    "Get Lost",
+    "Godless Shrine",
+    "Greedy Freebooter",
+    "Infestation Sage",
+    "Lake-town Lookout",
+    "Obsessive Pursuit",
+    "Phoenix Fleet Airship",
+    "Plains",
+    "Raise the Past",
+    "Seam Rip",
+    "Season of Loss",
+    "Sephiroth, Fabled SOLDIER",
+    "Shattered Sanctum",
+    "Strategic Betrayal",
+    "Swamp",
+    "The Sackville-Bagginses",
+    "Umbral Collar Zealot",
+    "Voice of Victory"
+  ],
+  "event": "Champions Cup Store Qualifier @ Tokyo (Japan)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91207&d=892754&f=ST",
+  "mainboard": [
+    {
+      "name": "Bleachbone Verge",
+      "count": 4
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 2
+    },
+    {
+      "name": "Concealed Courtyard",
+      "count": 4
+    },
+    {
+      "name": "Desperate Measures",
+      "count": 4
+    },
+    {
+      "name": "Emptiness",
+      "count": 2
+    },
+    {
+      "name": "Erode",
+      "count": 2
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 4
+    },
+    {
+      "name": "Greedy Freebooter",
+      "count": 4
+    },
+    {
+      "name": "Infestation Sage",
+      "count": 2
+    },
+    {
+      "name": "Lake-town Lookout",
+      "count": 4
+    },
+    {
+      "name": "Obsessive Pursuit",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Raise the Past",
+      "count": 3
+    },
+    {
+      "name": "Sephiroth, Fabled SOLDIER",
+      "count": 2
+    },
+    {
+      "name": "Shattered Sanctum",
+      "count": 3
+    },
+    {
+      "name": "Swamp",
+      "count": 4
+    },
+    {
+      "name": "The Sackville-Bagginses",
+      "count": 4
+    },
+    {
+      "name": "Umbral Collar Zealot",
+      "count": 4
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Erode",
+      "count": 2
+    },
+    {
+      "name": "Get Lost",
+      "count": 2
+    },
+    {
+      "name": "Phoenix Fleet Airship",
+      "count": 2
+    },
+    {
+      "name": "Seam Rip",
+      "count": 4
+    },
+    {
+      "name": "Season of Loss",
+      "count": 2
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 2
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "401adf318d45208a",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 28,
+      "W": 19
+    },
+    "sourceCounts": {
+      "B": 19,
+      "W": 16
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Bleachbone Verge",
+        "count": 4
+      },
+      {
+        "name": "Concealed Courtyard",
+        "count": 4
+      },
+      {
+        "name": "Godless Shrine",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Emptiness"
+}

@@ -1,0 +1,265 @@
+{
+  "id": "mtgtop8-91335-893682",
+  "format": "modern",
+  "name": "Instant Reanimator",
+  "archetype": "Instant Reanimator",
+  "colors": [
+    "B",
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Atraxa, Grand Unifier",
+    "Clarion Conqueror",
+    "Consign to Memory",
+    "Ephemerate",
+    "Faithful Mending",
+    "Flooded Strand",
+    "Force of Negation",
+    "Godless Shrine",
+    "Goryo's Vengeance",
+    "Griselbrand",
+    "Hallowed Fountain",
+    "Hedge Maze",
+    "Island",
+    "Ketramose, the New Dawn",
+    "March of Otherworldly Light",
+    "Marsh Flats",
+    "Meticulous Archive",
+    "Mystical Dispute",
+    "Nihil Spellbomb",
+    "Plains",
+    "Polluted Delta",
+    "Prismatic Ending",
+    "Psychic Frog",
+    "Quantum Riddler",
+    "Shadowy Backstreet",
+    "Solitude",
+    "Spell Snare",
+    "Superior Spider-Man",
+    "Swamp",
+    "Teferi, Time Raveler",
+    "Thoughtseize",
+    "Undercity Sewers",
+    "Watery Grave",
+    "Winternight Stories",
+    "Wrath of the Skies"
+  ],
+  "event": "MTGO Challenge 64",
+  "date": "",
+  "placement": 11,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91335&d=893682&f=MO",
+  "mainboard": [
+    {
+      "name": "Atraxa, Grand Unifier",
+      "count": 4
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 1
+    },
+    {
+      "name": "Ephemerate",
+      "count": 4
+    },
+    {
+      "name": "Faithful Mending",
+      "count": 3
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 1
+    },
+    {
+      "name": "Goryo's Vengeance",
+      "count": 4
+    },
+    {
+      "name": "Griselbrand",
+      "count": 1
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 1
+    },
+    {
+      "name": "Hedge Maze",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "March of Otherworldly Light",
+      "count": 2
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 3
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 4
+    },
+    {
+      "name": "Prismatic Ending",
+      "count": 1
+    },
+    {
+      "name": "Psychic Frog",
+      "count": 4
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 4
+    },
+    {
+      "name": "Shadowy Backstreet",
+      "count": 1
+    },
+    {
+      "name": "Solitude",
+      "count": 4
+    },
+    {
+      "name": "Superior Spider-Man",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Teferi, Time Raveler",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 2
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Watery Grave",
+      "count": 1
+    },
+    {
+      "name": "Winternight Stories",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Clarion Conqueror",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Ketramose, the New Dawn",
+      "count": 1
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 2
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Spell Snare",
+      "count": 1
+    },
+    {
+      "name": "Teferi, Time Raveler",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 1
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "44e63271d04a8659",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 4,
+      "W": 23,
+      "U": 27,
+      "B": 19
+    },
+    "sourceCounts": {
+      "B": 5,
+      "W": 5,
+      "U": 6,
+      "G": 1
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Polluted Delta",
+        "count": 4
+      },
+      {
+        "name": "Marsh Flats",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 29,
+      "totalCardCount": 29,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Griselbrand"
+}

@@ -1,0 +1,250 @@
+{
+  "id": "mtgtop8-90188-884528",
+  "format": "pioneer",
+  "name": "Rakdos Midrange",
+  "archetype": "Rakdos Midrange",
+  "colors": [
+    "B",
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Bitter Triumph",
+    "Blackcleave Cliffs",
+    "Blazemire Verge",
+    "Blightstep Pathway",
+    "Blood Crypt",
+    "Bloodtithe Harvester",
+    "Bonecrusher Giant",
+    "Castle Locthwain",
+    "Duress",
+    "Extinction Event",
+    "Fable of the Mirror-Breaker",
+    "Fatal Push",
+    "Fear of Missing Out",
+    "Gifted Aetherborn",
+    "Go Blank",
+    "Go for the Throat",
+    "Graveyard Trespasser",
+    "Hidetsugu Consumes All",
+    "Hive of the Eye Tyrant",
+    "Invoke Despair",
+    "Kalitas, Traitor of Ghet",
+    "Liliana of the Veil",
+    "Mutavault",
+    "Petrified Hamlet",
+    "Ray of Enfeeblement",
+    "Reckoner Bankbuster",
+    "Sheoldred, the Apocalypse",
+    "Swamp",
+    "Takenuma, Abandoned Mire",
+    "Thoughtseize",
+    "Torch the Tower",
+    "Unholy Annex / Ritual Chamber",
+    "Unlicensed Hearse",
+    "Urborg, Tomb of Yawgmoth"
+  ],
+  "event": "Summer Sun's Zenith @ TC (Tokyo, Japan)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90188&d=884528&f=PI",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Bitter Triumph",
+      "count": 1
+    },
+    {
+      "name": "Blackcleave Cliffs",
+      "count": 4
+    },
+    {
+      "name": "Blazemire Verge",
+      "count": 2
+    },
+    {
+      "name": "Blightstep Pathway",
+      "count": 4
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 4
+    },
+    {
+      "name": "Bloodtithe Harvester",
+      "count": 4
+    },
+    {
+      "name": "Bonecrusher Giant",
+      "count": 1
+    },
+    {
+      "name": "Castle Locthwain",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Fable of the Mirror-Breaker",
+      "count": 4
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Fear of Missing Out",
+      "count": 1
+    },
+    {
+      "name": "Gifted Aetherborn",
+      "count": 2
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Graveyard Trespasser",
+      "count": 2
+    },
+    {
+      "name": "Hive of the Eye Tyrant",
+      "count": 2
+    },
+    {
+      "name": "Liliana of the Veil",
+      "count": 1
+    },
+    {
+      "name": "Mutavault",
+      "count": 4
+    },
+    {
+      "name": "Sheoldred, the Apocalypse",
+      "count": 3
+    },
+    {
+      "name": "Swamp",
+      "count": 2
+    },
+    {
+      "name": "Takenuma, Abandoned Mire",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Unholy Annex / Ritual Chamber",
+      "count": 4
+    },
+    {
+      "name": "Urborg, Tomb of Yawgmoth",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Duress",
+      "count": 1
+    },
+    {
+      "name": "Extinction Event",
+      "count": 1
+    },
+    {
+      "name": "Go Blank",
+      "count": 2
+    },
+    {
+      "name": "Hidetsugu Consumes All",
+      "count": 1
+    },
+    {
+      "name": "Invoke Despair",
+      "count": 2
+    },
+    {
+      "name": "Kalitas, Traitor of Ghet",
+      "count": 1
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 2
+    },
+    {
+      "name": "Ray of Enfeeblement",
+      "count": 1
+    },
+    {
+      "name": "Reckoner Bankbuster",
+      "count": 1
+    },
+    {
+      "name": "Torch the Tower",
+      "count": 1
+    },
+    {
+      "name": "Unlicensed Hearse",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "0de4c5c5ad687b30",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 12,
+      "B": 42
+    },
+    "sourceCounts": {
+      "B": 21,
+      "R": 14,
+      "C": 4
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Blackcleave Cliffs",
+        "count": 4
+      },
+      {
+        "name": "Blightstep Pathway",
+        "count": 4
+      },
+      {
+        "name": "Blood Crypt",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-card-artifact+local-scryfall-bulk",
+      "resolvedCardCount": 25,
+      "totalCardCount": 25,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Sheoldred, the Apocalypse"
+}

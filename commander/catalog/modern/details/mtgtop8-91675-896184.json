@@ -1,0 +1,238 @@
+{
+  "id": "mtgtop8-91675-896184",
+  "format": "modern",
+  "name": "5c Domain Aggro",
+  "archetype": "5c Domain Aggro",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events",
+    "last-major-events"
+  ],
+  "cardNames": [
+    "Arid Mesa",
+    "Blood Crypt",
+    "Brotherhood's End",
+    "Consign to Memory",
+    "Containment Priest",
+    "Flooded Strand",
+    "Indatha Triome",
+    "Leyline Binding",
+    "Leyline of the Guildpact",
+    "Lightning Bolt",
+    "Lush Portico",
+    "Misty Rainforest",
+    "Mountain",
+    "Mystical Dispute",
+    "Obsidian Charmaw",
+    "Plains",
+    "Quantum Riddler",
+    "Ragavan, Nimble Pilferer",
+    "Rest in Peace",
+    "Scion of Draco",
+    "Spell Pierce",
+    "Steam Vents",
+    "Stern Scolding",
+    "Stubborn Denial",
+    "Temple Garden",
+    "Territorial Kavu",
+    "Thundering Falls",
+    "Tribal Flames",
+    "Wear / Tear",
+    "Wild Nacatl",
+    "Wooded Foothills"
+  ],
+  "event": "Champions Cup Final @ BIG MAGIC (Yokohama, Japan)",
+  "date": "2026-10-03",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91675&d=896184&f=MO",
+  "mainboard": [
+    {
+      "name": "Arid Mesa",
+      "count": 4
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Indatha Triome",
+      "count": 1
+    },
+    {
+      "name": "Leyline Binding",
+      "count": 4
+    },
+    {
+      "name": "Leyline of the Guildpact",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Lush Portico",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 3
+    },
+    {
+      "name": "Ragavan, Nimble Pilferer",
+      "count": 4
+    },
+    {
+      "name": "Scion of Draco",
+      "count": 4
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Steam Vents",
+      "count": 2
+    },
+    {
+      "name": "Stubborn Denial",
+      "count": 2
+    },
+    {
+      "name": "Temple Garden",
+      "count": 1
+    },
+    {
+      "name": "Territorial Kavu",
+      "count": 4
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Tribal Flames",
+      "count": 4
+    },
+    {
+      "name": "Wild Nacatl",
+      "count": 4
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Brotherhood's End",
+      "count": 2
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 4
+    },
+    {
+      "name": "Containment Priest",
+      "count": 1
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 2
+    },
+    {
+      "name": "Obsidian Charmaw",
+      "count": 2
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 1
+    },
+    {
+      "name": "Stern Scolding",
+      "count": 2
+    },
+    {
+      "name": "Wear / Tear",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "82c81c5452977123",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 8,
+      "G": 24,
+      "U": 13,
+      "B": 4,
+      "R": 20
+    },
+    "sourceCounts": {
+      "B": 1,
+      "R": 5,
+      "G": 2,
+      "W": 3,
+      "U": 3
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Arid Mesa",
+        "count": 4
+      },
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Wooded Foothills",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Scion of Draco"
+}

@@ -1,0 +1,194 @@
+{
+  "id": "mtgtop8-90257-885055",
+  "format": "pioneer",
+  "name": "Boros Control",
+  "archetype": "Boros Control",
+  "colors": [
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Authority of the Consuls",
+    "Avengers Disassembled",
+    "Beza, the Bounding Spring",
+    "Chandra, Awakened Inferno",
+    "Chandra, Torch of Defiance",
+    "Cleansing Wildfire",
+    "Cori Mountain Monastery",
+    "Day of Judgment",
+    "Demolition Field",
+    "Emergency Eject",
+    "Erode",
+    "Field of Ruin",
+    "Get Lost",
+    "High Noon",
+    "Krenko's Buzzcrusher",
+    "Lightning Helix",
+    "Mountain",
+    "Needleverge Pathway",
+    "Plains",
+    "Price of Freedom",
+    "Rest in Peace",
+    "Sacred Foundry",
+    "Sunken Citadel",
+    "The Legend of Roku",
+    "The Wandering Emperor"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 10,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90257&d=885055&f=PI",
+  "mainboard": [
+    {
+      "name": "Avengers Disassembled",
+      "count": 4
+    },
+    {
+      "name": "Chandra, Torch of Defiance",
+      "count": 2
+    },
+    {
+      "name": "Cleansing Wildfire",
+      "count": 4
+    },
+    {
+      "name": "Cori Mountain Monastery",
+      "count": 4
+    },
+    {
+      "name": "Day of Judgment",
+      "count": 1
+    },
+    {
+      "name": "Demolition Field",
+      "count": 1
+    },
+    {
+      "name": "Emergency Eject",
+      "count": 4
+    },
+    {
+      "name": "Erode",
+      "count": 4
+    },
+    {
+      "name": "Field of Ruin",
+      "count": 4
+    },
+    {
+      "name": "Get Lost",
+      "count": 4
+    },
+    {
+      "name": "High Noon",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 3
+    },
+    {
+      "name": "Needleverge Pathway",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 4
+    },
+    {
+      "name": "Price of Freedom",
+      "count": 4
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 4
+    },
+    {
+      "name": "Sunken Citadel",
+      "count": 3
+    },
+    {
+      "name": "The Legend of Roku",
+      "count": 4
+    },
+    {
+      "name": "The Wandering Emperor",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Authority of the Consuls",
+      "count": 3
+    },
+    {
+      "name": "Beza, the Bounding Spring",
+      "count": 1
+    },
+    {
+      "name": "Chandra, Awakened Inferno",
+      "count": 2
+    },
+    {
+      "name": "Krenko's Buzzcrusher",
+      "count": 3
+    },
+    {
+      "name": "Lightning Helix",
+      "count": 2
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "37ee28a65ae0c8bc",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 28,
+      "W": 20
+    },
+    "sourceCounts": {
+      "R": 12,
+      "C": 5,
+      "W": 9
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Cori Mountain Monastery",
+        "count": 4
+      },
+      {
+        "name": "Field of Ruin",
+        "count": 4
+      },
+      {
+        "name": "Plains",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "The Legend of Roku"
+}

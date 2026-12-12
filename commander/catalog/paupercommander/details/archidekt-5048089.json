@@ -1,0 +1,451 @@
+{
+  "id": "archidekt-5048089",
+  "format": "paupercommander",
+  "name": "Juri Sacc but Pauper",
+  "archetype": "Juri Sacc but Pauper",
+  "colors": [
+    "B",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Act of Treason",
+    "Annihilating Glare",
+    "Augur of Skulls",
+    "Bloodfell Caves",
+    "Bloodfire Infusion",
+    "Bone Splinters",
+    "Bonebind Orator",
+    "Cathartic Reunion",
+    "Cinder Barrens",
+    "Clockwork Percussionist",
+    "Crypt Creeper",
+    "Dark-Dweller Oracle",
+    "Deadbridge Shaman",
+    "Disentomb",
+    "Doomed Dissenter",
+    "Driver of the Dead",
+    "Drossforge Bridge",
+    "Evolving Wilds",
+    "Exhibition Magician",
+    "Fanatical Firebrand",
+    "Feign Death",
+    "Filigree Familiar",
+    "Final Flourish",
+    "Fling",
+    "Forever Young",
+    "Fortuitous Find",
+    "Friendly Teddy",
+    "Gibbering Barricade",
+    "Gleaming Barrier",
+    "Glimpse the Impossible",
+    "Goldhound",
+    "Goldvein Pick",
+    "Grave Peril",
+    "Hijack",
+    "Hobbling Zombie",
+    "Implement of Malice",
+    "Infestation Sage",
+    "Juri, Master of the Revue",
+    "Lampad of Death's Vigil",
+    "Living Lightning",
+    "Macabre Waltz",
+    "Marching Duodrone",
+    "Mountain",
+    "Mutual Destruction",
+    "Nefarious Imp",
+    "Novice Occultist",
+    "Ominous Parcel",
+    "Opal Palace",
+    "Persistent Specimen",
+    "Plundering Barbarian",
+    "Powerstone Fracture",
+    "Price of Loyalty",
+    "Prized Statue",
+    "Raise Dead",
+    "Razortrap Gorge",
+    "Reckless Lackey",
+    "Renegade Map",
+    "Resurrected Cultist",
+    "Retrofitted Transmogrant",
+    "Sepulcher Ghoul",
+    "Shrapnel Slinger",
+    "Soul's Fire",
+    "Spark Harvest",
+    "Steampath Charger",
+    "Swamp",
+    "Terramorphic Expanse",
+    "Thatcher Revolt",
+    "Thieves' Tools",
+    "Thrill of Possibility",
+    "Tragic Slip",
+    "Tramway Station",
+    "Undercity Scrounger",
+    "Vermin Gorger",
+    "Vile Rebirth",
+    "Witch's Cauldron"
+  ],
+  "event": "Archidekt",
+  "date": "2026-04-27",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5048089",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Act of Treason",
+      "count": 1
+    },
+    {
+      "name": "Annihilating Glare",
+      "count": 1
+    },
+    {
+      "name": "Augur of Skulls",
+      "count": 1
+    },
+    {
+      "name": "Bloodfell Caves",
+      "count": 1
+    },
+    {
+      "name": "Bloodfire Infusion",
+      "count": 1
+    },
+    {
+      "name": "Bone Splinters",
+      "count": 1
+    },
+    {
+      "name": "Bonebind Orator",
+      "count": 1
+    },
+    {
+      "name": "Cathartic Reunion",
+      "count": 1
+    },
+    {
+      "name": "Cinder Barrens",
+      "count": 1
+    },
+    {
+      "name": "Clockwork Percussionist",
+      "count": 1
+    },
+    {
+      "name": "Crypt Creeper",
+      "count": 1
+    },
+    {
+      "name": "Dark-Dweller Oracle",
+      "count": 1
+    },
+    {
+      "name": "Deadbridge Shaman",
+      "count": 1
+    },
+    {
+      "name": "Disentomb",
+      "count": 1
+    },
+    {
+      "name": "Doomed Dissenter",
+      "count": 1
+    },
+    {
+      "name": "Driver of the Dead",
+      "count": 1
+    },
+    {
+      "name": "Drossforge Bridge",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Exhibition Magician",
+      "count": 1
+    },
+    {
+      "name": "Fanatical Firebrand",
+      "count": 1
+    },
+    {
+      "name": "Feign Death",
+      "count": 1
+    },
+    {
+      "name": "Filigree Familiar",
+      "count": 1
+    },
+    {
+      "name": "Final Flourish",
+      "count": 1
+    },
+    {
+      "name": "Fling",
+      "count": 1
+    },
+    {
+      "name": "Forever Young",
+      "count": 1
+    },
+    {
+      "name": "Fortuitous Find",
+      "count": 1
+    },
+    {
+      "name": "Friendly Teddy",
+      "count": 1
+    },
+    {
+      "name": "Gibbering Barricade",
+      "count": 1
+    },
+    {
+      "name": "Gleaming Barrier",
+      "count": 1
+    },
+    {
+      "name": "Glimpse the Impossible",
+      "count": 1
+    },
+    {
+      "name": "Goldhound",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Grave Peril",
+      "count": 1
+    },
+    {
+      "name": "Hijack",
+      "count": 1
+    },
+    {
+      "name": "Hobbling Zombie",
+      "count": 1
+    },
+    {
+      "name": "Implement of Malice",
+      "count": 1
+    },
+    {
+      "name": "Infestation Sage",
+      "count": 1
+    },
+    {
+      "name": "Lampad of Death's Vigil",
+      "count": 1
+    },
+    {
+      "name": "Living Lightning",
+      "count": 1
+    },
+    {
+      "name": "Macabre Waltz",
+      "count": 1
+    },
+    {
+      "name": "Marching Duodrone",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 9
+    },
+    {
+      "name": "Mutual Destruction",
+      "count": 1
+    },
+    {
+      "name": "Nefarious Imp",
+      "count": 1
+    },
+    {
+      "name": "Novice Occultist",
+      "count": 1
+    },
+    {
+      "name": "Ominous Parcel",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Persistent Specimen",
+      "count": 1
+    },
+    {
+      "name": "Plundering Barbarian",
+      "count": 1
+    },
+    {
+      "name": "Powerstone Fracture",
+      "count": 1
+    },
+    {
+      "name": "Price of Loyalty",
+      "count": 1
+    },
+    {
+      "name": "Prized Statue",
+      "count": 1
+    },
+    {
+      "name": "Raise Dead",
+      "count": 1
+    },
+    {
+      "name": "Razortrap Gorge",
+      "count": 1
+    },
+    {
+      "name": "Reckless Lackey",
+      "count": 1
+    },
+    {
+      "name": "Renegade Map",
+      "count": 1
+    },
+    {
+      "name": "Resurrected Cultist",
+      "count": 1
+    },
+    {
+      "name": "Retrofitted Transmogrant",
+      "count": 1
+    },
+    {
+      "name": "Sepulcher Ghoul",
+      "count": 1
+    },
+    {
+      "name": "Shrapnel Slinger",
+      "count": 1
+    },
+    {
+      "name": "Soul's Fire",
+      "count": 1
+    },
+    {
+      "name": "Spark Harvest",
+      "count": 1
+    },
+    {
+      "name": "Steampath Charger",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 17
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thatcher Revolt",
+      "count": 1
+    },
+    {
+      "name": "Thieves' Tools",
+      "count": 1
+    },
+    {
+      "name": "Thrill of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Tragic Slip",
+      "count": 1
+    },
+    {
+      "name": "Tramway Station",
+      "count": 1
+    },
+    {
+      "name": "Undercity Scrounger",
+      "count": 1
+    },
+    {
+      "name": "Vermin Gorger",
+      "count": 1
+    },
+    {
+      "name": "Vile Rebirth",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cauldron",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Juri, Master of the Revue",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Budget",
+    "Sacrifice",
+    "by KZMR13"
+  ],
+  "hash": "e33410e792bf1d26",
+  "viewCount": 1279,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 22,
+      "B": 35
+    },
+    "sourceCounts": {
+      "B": 22,
+      "R": 14
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 17
+      },
+      {
+        "name": "Mountain",
+        "count": 9
+      },
+      {
+        "name": "Bloodfell Caves",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 75,
+      "totalCardCount": 75,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Driver of the Dead"
+}

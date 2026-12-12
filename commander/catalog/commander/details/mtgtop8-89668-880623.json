@@ -1,0 +1,565 @@
+{
+  "id": "mtgtop8-89668-880623",
+  "format": "commander",
+  "name": "Gwenom, Remorseless",
+  "archetype": "Gwenom, Remorseless",
+  "colors": [
+    "B",
+    "C"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aetherflux Reservoir",
+    "Ancient Tomb",
+    "Arcane Signet",
+    "Beseech the Mirror",
+    "Blast Zone",
+    "Blood Pet",
+    "Bloodstained Mire",
+    "Cabal Ritual",
+    "Cavern of Souls",
+    "Chain of Smog",
+    "Chains of Mephistopheles",
+    "Chromatic Star",
+    "Chrome Mox",
+    "City of Brass",
+    "City of Traitors",
+    "Codex Shredder",
+    "Conjurer's Bauble",
+    "Conqueror's Flail",
+    "Crashing Drawbridge",
+    "Cruel Tutor",
+    "Culling the Weak",
+    "Cut Down",
+    "Dark Petition",
+    "Dark Ritual",
+    "Dauthi Voidwalker",
+    "Death Cultist",
+    "Defense Grid",
+    "Demonic Tutor",
+    "Diabolic Intent",
+    "Diamond Lion",
+    "Doctor Doom, Unrivaled",
+    "Doomsday",
+    "Ebon Stronghold",
+    "Feed the Swarm",
+    "Feldon's Cane",
+    "Fell the Profane",
+    "Fellwar Stone",
+    "Gemstone Caverns",
+    "Gemstone Mine",
+    "God-Pharaoh's Statue",
+    "Gravecrawler",
+    "Gray Merchant of Asphodel",
+    "Grim Monolith",
+    "Grim Tutor",
+    "Gwenom, Remorseless",
+    "Hall of the Bandit Lord",
+    "Imperial Seal",
+    "Insidious Dreams",
+    "Lavaspur Boots",
+    "Lightning Greaves",
+    "Liliana Vess",
+    "Lion's Eye Diamond",
+    "Lotus Petal",
+    "M.O.D.O.K.",
+    "Mana Confluence",
+    "Mana Vault",
+    "Manifold Key",
+    "Marsh Flats",
+    "Memnite",
+    "Moonsilver Key",
+    "Mortuary",
+    "Mox Diamond",
+    "Mox Opal",
+    "Necropotence",
+    "Opposition Agent",
+    "Orcish Bowmasters",
+    "Ornithopter",
+    "Peat Bog",
+    "Phyrexian Devourer",
+    "Phyrexian Tower",
+    "Phyrexian Walker",
+    "Polluted Delta",
+    "Praetor's Grasp",
+    "Profane Tutor",
+    "Professor Onyx",
+    "Scheming Symmetry",
+    "Sensei's Divining Top",
+    "Sheoldred, the Apocalypse",
+    "Shield Sphere",
+    "Snow-Covered Swamp",
+    "Sol Ring",
+    "Spire of Industry",
+    "Starting Town",
+    "Swamp",
+    "Tainted Pact",
+    "Tendrils of Agony",
+    "Tezzeret, Cruel Captain",
+    "Thoughtseize",
+    "Tormod's Crypt",
+    "Umbral Collar Zealot",
+    "Urborg, Tomb of Yawgmoth",
+    "Urza's Saga",
+    "Vampiric Tutor",
+    "Vault of Whispers",
+    "Viscera Seer",
+    "Voltaic Key",
+    "Wand of Vertebrae",
+    "Warren Soultrader",
+    "Wishclaw Talisman",
+    "Yawgmoth's Will"
+  ],
+  "event": "August CEDH Summer Bash @ Better Plays Gaming (Stow, OH)",
+  "date": "",
+  "placement": 17,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89668&d=880623&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Aetherflux Reservoir",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Beseech the Mirror",
+      "count": 1
+    },
+    {
+      "name": "Blast Zone",
+      "count": 1
+    },
+    {
+      "name": "Blood Pet",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 1
+    },
+    {
+      "name": "Cabal Ritual",
+      "count": 1
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Chain of Smog",
+      "count": 1
+    },
+    {
+      "name": "Chains of Mephistopheles",
+      "count": 1
+    },
+    {
+      "name": "Chromatic Star",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "City of Brass",
+      "count": 1
+    },
+    {
+      "name": "City of Traitors",
+      "count": 1
+    },
+    {
+      "name": "Codex Shredder",
+      "count": 1
+    },
+    {
+      "name": "Conjurer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Conqueror's Flail",
+      "count": 1
+    },
+    {
+      "name": "Crashing Drawbridge",
+      "count": 1
+    },
+    {
+      "name": "Cruel Tutor",
+      "count": 1
+    },
+    {
+      "name": "Culling the Weak",
+      "count": 1
+    },
+    {
+      "name": "Cut Down",
+      "count": 1
+    },
+    {
+      "name": "Dark Petition",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Dauthi Voidwalker",
+      "count": 1
+    },
+    {
+      "name": "Death Cultist",
+      "count": 1
+    },
+    {
+      "name": "Defense Grid",
+      "count": 1
+    },
+    {
+      "name": "Demonic Tutor",
+      "count": 1
+    },
+    {
+      "name": "Diabolic Intent",
+      "count": 1
+    },
+    {
+      "name": "Diamond Lion",
+      "count": 1
+    },
+    {
+      "name": "Doctor Doom, Unrivaled",
+      "count": 1
+    },
+    {
+      "name": "Doomsday",
+      "count": 1
+    },
+    {
+      "name": "Ebon Stronghold",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Feldon's Cane",
+      "count": 1
+    },
+    {
+      "name": "Fell the Profane",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Mine",
+      "count": 1
+    },
+    {
+      "name": "God-Pharaoh's Statue",
+      "count": 1
+    },
+    {
+      "name": "Gravecrawler",
+      "count": 1
+    },
+    {
+      "name": "Gray Merchant of Asphodel",
+      "count": 1
+    },
+    {
+      "name": "Grim Monolith",
+      "count": 1
+    },
+    {
+      "name": "Grim Tutor",
+      "count": 1
+    },
+    {
+      "name": "Hall of the Bandit Lord",
+      "count": 1
+    },
+    {
+      "name": "Imperial Seal",
+      "count": 1
+    },
+    {
+      "name": "Insidious Dreams",
+      "count": 1
+    },
+    {
+      "name": "Lavaspur Boots",
+      "count": 1
+    },
+    {
+      "name": "Lightning Greaves",
+      "count": 1
+    },
+    {
+      "name": "Liliana Vess",
+      "count": 1
+    },
+    {
+      "name": "Lion's Eye Diamond",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "M.O.D.O.K.",
+      "count": 1
+    },
+    {
+      "name": "Mana Confluence",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Manifold Key",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Memnite",
+      "count": 1
+    },
+    {
+      "name": "Moonsilver Key",
+      "count": 1
+    },
+    {
+      "name": "Mortuary",
+      "count": 1
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 1
+    },
+    {
+      "name": "Necropotence",
+      "count": 1
+    },
+    {
+      "name": "Opposition Agent",
+      "count": 1
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter",
+      "count": 1
+    },
+    {
+      "name": "Peat Bog",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Devourer",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Tower",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Walker",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Praetor's Grasp",
+      "count": 1
+    },
+    {
+      "name": "Profane Tutor",
+      "count": 1
+    },
+    {
+      "name": "Professor Onyx",
+      "count": 1
+    },
+    {
+      "name": "Scheming Symmetry",
+      "count": 1
+    },
+    {
+      "name": "Sensei's Divining Top",
+      "count": 1
+    },
+    {
+      "name": "Sheoldred, the Apocalypse",
+      "count": 1
+    },
+    {
+      "name": "Shield Sphere",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Swamp",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Spire of Industry",
+      "count": 1
+    },
+    {
+      "name": "Starting Town",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Tainted Pact",
+      "count": 1
+    },
+    {
+      "name": "Tendrils of Agony",
+      "count": 1
+    },
+    {
+      "name": "Tezzeret, Cruel Captain",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    },
+    {
+      "name": "Umbral Collar Zealot",
+      "count": 1
+    },
+    {
+      "name": "Urborg, Tomb of Yawgmoth",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Vampiric Tutor",
+      "count": 1
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 1
+    },
+    {
+      "name": "Viscera Seer",
+      "count": 1
+    },
+    {
+      "name": "Voltaic Key",
+      "count": 1
+    },
+    {
+      "name": "Wand of Vertebrae",
+      "count": 1
+    },
+    {
+      "name": "Warren Soultrader",
+      "count": 1
+    },
+    {
+      "name": "Wishclaw Talisman",
+      "count": 1
+    },
+    {
+      "name": "Yawgmoth's Will",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Gwenom, Remorseless",
+      "count": 1
+    }
+  ],
+  "tags": [],
+  "hash": "a23d6469f3f50604",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C"
+    ],
+    "pipCounts": {
+      "B": 60
+    },
+    "sourceCounts": {
+      "C": 6,
+      "B": 7
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 1
+      },
+      {
+        "name": "Blast Zone",
+        "count": 1
+      },
+      {
+        "name": "Bloodstained Mire",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 99,
+      "totalCardCount": 99,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "God-Pharaoh's Statue"
+}

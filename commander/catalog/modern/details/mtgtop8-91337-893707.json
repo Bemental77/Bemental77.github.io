@@ -1,0 +1,215 @@
+{
+  "id": "mtgtop8-91337-893707",
+  "format": "modern",
+  "name": "Through the Breach",
+  "archetype": "Through the Breach",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Consign to Memory",
+    "Devourer of Destiny",
+    "Eldrazi Temple",
+    "Emrakul, the Aeons Torn",
+    "Grafdigger's Cage",
+    "Island",
+    "Kozilek's Command",
+    "Kozilek's Return",
+    "Mistrise Village",
+    "Mountain",
+    "Mystical Dispute",
+    "Nulldrifter",
+    "Portent of Calamity",
+    "Scalding Tarn",
+    "Shivan Reef",
+    "Spell Pierce",
+    "Spell Snare",
+    "Steam Vents",
+    "Stock Up",
+    "Talisman of Creativity",
+    "Through the Breach",
+    "Thundering Falls",
+    "Trinisphere",
+    "Ugin's Labyrinth",
+    "Ulamog, the Defiler",
+    "Valakut Awakening",
+    "Yggdrasil, Rebirth Engine"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 4,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91337&d=893707&f=MO",
+  "mainboard": [
+    {
+      "name": "Devourer of Destiny",
+      "count": 3
+    },
+    {
+      "name": "Eldrazi Temple",
+      "count": 4
+    },
+    {
+      "name": "Emrakul, the Aeons Torn",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Kozilek's Command",
+      "count": 4
+    },
+    {
+      "name": "Kozilek's Return",
+      "count": 2
+    },
+    {
+      "name": "Mistrise Village",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Nulldrifter",
+      "count": 3
+    },
+    {
+      "name": "Portent of Calamity",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 4
+    },
+    {
+      "name": "Shivan Reef",
+      "count": 2
+    },
+    {
+      "name": "Spell Snare",
+      "count": 3
+    },
+    {
+      "name": "Steam Vents",
+      "count": 2
+    },
+    {
+      "name": "Stock Up",
+      "count": 3
+    },
+    {
+      "name": "Talisman of Creativity",
+      "count": 4
+    },
+    {
+      "name": "Through the Breach",
+      "count": 4
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Ugin's Labyrinth",
+      "count": 4
+    },
+    {
+      "name": "Ulamog, the Defiler",
+      "count": 4
+    },
+    {
+      "name": "Valakut Awakening",
+      "count": 1
+    },
+    {
+      "name": "Yggdrasil, Rebirth Engine",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 4
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 3
+    },
+    {
+      "name": "Kozilek's Return",
+      "count": 1
+    },
+    {
+      "name": "Mistrise Village",
+      "count": 1
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 2
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Trinisphere",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "bd60aa2f3d800693",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "C": 14,
+      "R": 7,
+      "U": 7
+    },
+    "sourceCounts": {
+      "C": 8,
+      "U": 6,
+      "R": 4
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Eldrazi Temple",
+        "count": 4
+      },
+      {
+        "name": "Scalding Tarn",
+        "count": 4
+      },
+      {
+        "name": "Ugin's Labyrinth",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Emrakul, the Aeons Torn"
+}

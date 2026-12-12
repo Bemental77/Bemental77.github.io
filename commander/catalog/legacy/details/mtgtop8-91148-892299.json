@@ -1,0 +1,277 @@
+{
+  "id": "mtgtop8-91148-892299",
+  "format": "legacy",
+  "name": "Esper Control",
+  "archetype": "Esper Control",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Baleful Strix",
+    "Barrowgoyf",
+    "Blue Elemental Blast",
+    "Brainstorm",
+    "Brazen Borrower",
+    "Celestial Purge",
+    "Clarion Conqueror",
+    "Consign to Memory",
+    "Containment Priest",
+    "Erode",
+    "Flooded Strand",
+    "Force of Negation",
+    "Force of Will",
+    "Island",
+    "Karakas",
+    "Lavinia, Azorius Renegade",
+    "Marsh Flats",
+    "Meticulous Archive",
+    "Null Rod",
+    "Orcish Bowmasters",
+    "Phelia, Exuberant Shepherd",
+    "Plains",
+    "Polluted Delta",
+    "Ponder",
+    "Quantum Riddler",
+    "Rest in Peace",
+    "Scrubland",
+    "Spell Pierce",
+    "Surgical Extraction",
+    "Swamp",
+    "Swords to Plowshares",
+    "Tamiyo, Inquisitive Student",
+    "Tundra",
+    "Underground Sea",
+    "Void Rend",
+    "Wasteland",
+    "Waterlogged Teachings",
+    "White Orchid Phantom",
+    "Wrath of the Skies"
+  ],
+  "event": "FNM 12 Series 3 @ CardEmpire (Budapest, Hungary)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91148&d=892299&f=LE",
+  "mainboard": [
+    {
+      "name": "Baleful Strix",
+      "count": 1
+    },
+    {
+      "name": "Barrowgoyf",
+      "count": 2
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Brazen Borrower",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Erode",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 3
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Karakas",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 1
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 4
+    },
+    {
+      "name": "Phelia, Exuberant Shepherd",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 3
+    },
+    {
+      "name": "Ponder",
+      "count": 2
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 3
+    },
+    {
+      "name": "Scrubland",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 4
+    },
+    {
+      "name": "Tamiyo, Inquisitive Student",
+      "count": 2
+    },
+    {
+      "name": "Tundra",
+      "count": 2
+    },
+    {
+      "name": "Underground Sea",
+      "count": 2
+    },
+    {
+      "name": "Void Rend",
+      "count": 2
+    },
+    {
+      "name": "Wasteland",
+      "count": 3
+    },
+    {
+      "name": "Waterlogged Teachings",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Blue Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Celestial Purge",
+      "count": 1
+    },
+    {
+      "name": "Clarion Conqueror",
+      "count": 1
+    },
+    {
+      "name": "Containment Priest",
+      "count": 2
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Lavinia, Azorius Renegade",
+      "count": 2
+    },
+    {
+      "name": "Null Rod",
+      "count": 1
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 1
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 1
+    },
+    {
+      "name": "White Orchid Phantom",
+      "count": 2
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "f5448ef349d75f38",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 35,
+      "B": 10,
+      "W": 11
+    },
+    "sourceCounts": {
+      "U": 6,
+      "W": 6,
+      "B": 4,
+      "C": 3
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "U",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Flooded Strand",
+        "count": 3
+      },
+      {
+        "name": "Polluted Delta",
+        "count": 3
+      },
+      {
+        "name": "Wasteland",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 29,
+      "totalCardCount": 29,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Force of Will"
+}

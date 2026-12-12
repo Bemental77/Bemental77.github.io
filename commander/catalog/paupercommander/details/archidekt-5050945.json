@@ -1,0 +1,472 @@
+{
+  "id": "archidekt-5050945",
+  "format": "paupercommander",
+  "name": "Golgari Pauper",
+  "archetype": "Golgari Pauper",
+  "colors": [
+    "B",
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ashes to Ashes",
+    "Bitter Revelation",
+    "Blood Pact",
+    "Blood Researcher",
+    "Blood Seeker",
+    "Blood Tithe",
+    "Bojuka Bog",
+    "Cast Down",
+    "Command Tower",
+    "Creeping Bloodsucker",
+    "Crop Rotation",
+    "Crypt Rats",
+    "Cultivate",
+    "Cuombajj Witches",
+    "Dark Bargain",
+    "Elvish Visionary",
+    "Epicure of Blood",
+    "Evincar's Justice",
+    "Evolving Wilds",
+    "Explore",
+    "Falkenrath Noble",
+    "Far Wanderings",
+    "Feed the Swarm",
+    "Feign Death",
+    "Forest",
+    "Foul Orchard",
+    "Fruit of Tizerus",
+    "Ghastly Demise",
+    "Go for the Throat",
+    "Golgari Guildgate",
+    "Golgari Rot Farm",
+    "Harrow",
+    "Ill-Gotten Inheritance",
+    "Infuse with Vitality",
+    "Jund Panorama",
+    "Jungle Hollow",
+    "Kodama's Reach",
+    "Lab Rats",
+    "Marauding Blight-Priest",
+    "Moan of the Unhallowed",
+    "Moment's Peace",
+    "Myrkul's Invoker",
+    "Naturalize",
+    "Nature's Lore",
+    "Night Soil",
+    "Night's Whisper",
+    "Nissa's Pilgrimage",
+    "Path of Ancestry",
+    "Pestilence",
+    "Pointed Discussion",
+    "Ransack the Lab",
+    "Read the Bones",
+    "Reclaim",
+    "Respite",
+    "Return to Nature",
+    "Sakura-Tribe Elder",
+    "Scaretiller",
+    "Shred Memory",
+    "Sign in Blood",
+    "Sprout",
+    "Sprout Swarm",
+    "Suffocating Fumes",
+    "Swamp",
+    "Syphon Mind",
+    "Syphon Soul",
+    "Terramorphic Expanse",
+    "Thorn of the Black Rose",
+    "Three Visits",
+    "Tragic Slip",
+    "Tranquil Thicket",
+    "Trespasser's Curse",
+    "Urborg Syphon-Mage",
+    "Vines of Vastwood",
+    "Weather the Storm",
+    "Whispersilk Cloak",
+    "Witherbloom Apprentice",
+    "Witherbloom Campus",
+    "Woodland Chasm",
+    "Wrap in Vigor",
+    "You Are Already Dead"
+  ],
+  "event": "Archidekt",
+  "date": "2023-08-02",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5050945",
+  "mainboard": [
+    {
+      "name": "Ashes to Ashes",
+      "count": 1
+    },
+    {
+      "name": "Bitter Revelation",
+      "count": 1
+    },
+    {
+      "name": "Blood Pact",
+      "count": 1
+    },
+    {
+      "name": "Blood Researcher",
+      "count": 1
+    },
+    {
+      "name": "Blood Seeker",
+      "count": 1
+    },
+    {
+      "name": "Blood Tithe",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Creeping Bloodsucker",
+      "count": 1
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 1
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Cuombajj Witches",
+      "count": 1
+    },
+    {
+      "name": "Dark Bargain",
+      "count": 1
+    },
+    {
+      "name": "Elvish Visionary",
+      "count": 1
+    },
+    {
+      "name": "Epicure of Blood",
+      "count": 1
+    },
+    {
+      "name": "Evincar's Justice",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Explore",
+      "count": 1
+    },
+    {
+      "name": "Falkenrath Noble",
+      "count": 1
+    },
+    {
+      "name": "Far Wanderings",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Feign Death",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 12
+    },
+    {
+      "name": "Foul Orchard",
+      "count": 1
+    },
+    {
+      "name": "Fruit of Tizerus",
+      "count": 1
+    },
+    {
+      "name": "Ghastly Demise",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Golgari Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Golgari Rot Farm",
+      "count": 1
+    },
+    {
+      "name": "Harrow",
+      "count": 1
+    },
+    {
+      "name": "Ill-Gotten Inheritance",
+      "count": 1
+    },
+    {
+      "name": "Infuse with Vitality",
+      "count": 1
+    },
+    {
+      "name": "Jund Panorama",
+      "count": 1
+    },
+    {
+      "name": "Jungle Hollow",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Lab Rats",
+      "count": 1
+    },
+    {
+      "name": "Marauding Blight-Priest",
+      "count": 1
+    },
+    {
+      "name": "Moan of the Unhallowed",
+      "count": 1
+    },
+    {
+      "name": "Moment's Peace",
+      "count": 1
+    },
+    {
+      "name": "Myrkul's Invoker",
+      "count": 1
+    },
+    {
+      "name": "Naturalize",
+      "count": 1
+    },
+    {
+      "name": "Nature's Lore",
+      "count": 1
+    },
+    {
+      "name": "Night Soil",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Nissa's Pilgrimage",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Pointed Discussion",
+      "count": 1
+    },
+    {
+      "name": "Ransack the Lab",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Reclaim",
+      "count": 1
+    },
+    {
+      "name": "Respite",
+      "count": 1
+    },
+    {
+      "name": "Return to Nature",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Scaretiller",
+      "count": 1
+    },
+    {
+      "name": "Shred Memory",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Sprout",
+      "count": 1
+    },
+    {
+      "name": "Sprout Swarm",
+      "count": 1
+    },
+    {
+      "name": "Suffocating Fumes",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 10
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "Syphon Soul",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    },
+    {
+      "name": "Three Visits",
+      "count": 1
+    },
+    {
+      "name": "Tragic Slip",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Trespasser's Curse",
+      "count": 1
+    },
+    {
+      "name": "Urborg Syphon-Mage",
+      "count": 1
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 1
+    },
+    {
+      "name": "Weather the Storm",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Witherbloom Campus",
+      "count": 1
+    },
+    {
+      "name": "Woodland Chasm",
+      "count": 1
+    },
+    {
+      "name": "Wrap in Vigor",
+      "count": 1
+    },
+    {
+      "name": "You Are Already Dead",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Witherbloom Apprentice",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by slim0123n@gmail.com"
+  ],
+  "hash": "0af109f07c053b58",
+  "viewCount": 1402,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "B": 46,
+      "G": 25
+    },
+    "sourceCounts": {
+      "B": 17,
+      "G": 19,
+      "C": 1
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 12
+      },
+      {
+        "name": "Swamp",
+        "count": 10
+      },
+      {
+        "name": "Bojuka Bog",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 79,
+      "totalCardCount": 79,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Epicure of Blood"
+}

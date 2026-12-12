@@ -1,0 +1,227 @@
+{
+  "id": "mtgtop8-90962-890800",
+  "format": "pioneer",
+  "name": "Mono G Nature's Rhythm",
+  "archetype": "Mono G Nature's Rhythm",
+  "colors": [
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ba Sing Se",
+    "Badgermole Cub",
+    "Boseiju, Who Endures",
+    "Cityscape Leveler",
+    "Craterhoof Behemoth",
+    "Elder Gargaroth",
+    "Elvish Mystic",
+    "Emrakul, the Promised End",
+    "Fight Rigging",
+    "Forest",
+    "Gigantic Big Bear",
+    "Haywire Mite",
+    "Heritage Reclamation",
+    "Invasion of Ikoria",
+    "Keen-Eyed Curator",
+    "Lair of the Hydra",
+    "Llanowar Elves",
+    "Nature's Rhythm",
+    "Nykthos, Shrine to Nyx",
+    "Pick Your Poison",
+    "Shadowspear",
+    "Slumbering Trudge",
+    "Spider Manifestation",
+    "Summon: Bahamut",
+    "The Great Henge",
+    "Thrun, Breaker of Silence",
+    "Titan of Industry",
+    "Tranquil Frillback",
+    "Turntimber Symbiosis",
+    "Ulamog, the Ceaseless Hunger",
+    "Unlicensed Hearse",
+    "Vastlands Scavenger"
+  ],
+  "event": "2º Etapa - Liga Praia 2026.2 @ Caverna Do Dragão (Recife, Brazil)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90962&d=890800&f=PI",
+  "mainboard": [
+    {
+      "name": "Ba Sing Se",
+      "count": 2
+    },
+    {
+      "name": "Badgermole Cub",
+      "count": 4
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 2
+    },
+    {
+      "name": "Craterhoof Behemoth",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 3
+    },
+    {
+      "name": "Emrakul, the Promised End",
+      "count": 1
+    },
+    {
+      "name": "Fight Rigging",
+      "count": 3
+    },
+    {
+      "name": "Forest",
+      "count": 11
+    },
+    {
+      "name": "Invasion of Ikoria",
+      "count": 3
+    },
+    {
+      "name": "Lair of the Hydra",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 3
+    },
+    {
+      "name": "Nature's Rhythm",
+      "count": 4
+    },
+    {
+      "name": "Nykthos, Shrine to Nyx",
+      "count": 4
+    },
+    {
+      "name": "Slumbering Trudge",
+      "count": 4
+    },
+    {
+      "name": "Spider Manifestation",
+      "count": 4
+    },
+    {
+      "name": "Summon: Bahamut",
+      "count": 1
+    },
+    {
+      "name": "The Great Henge",
+      "count": 2
+    },
+    {
+      "name": "Titan of Industry",
+      "count": 2
+    },
+    {
+      "name": "Turntimber Symbiosis",
+      "count": 1
+    },
+    {
+      "name": "Ulamog, the Ceaseless Hunger",
+      "count": 2
+    },
+    {
+      "name": "Vastlands Scavenger",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Cityscape Leveler",
+      "count": 1
+    },
+    {
+      "name": "Elder Gargaroth",
+      "count": 1
+    },
+    {
+      "name": "Gigantic Big Bear",
+      "count": 1
+    },
+    {
+      "name": "Haywire Mite",
+      "count": 1
+    },
+    {
+      "name": "Heritage Reclamation",
+      "count": 2
+    },
+    {
+      "name": "Keen-Eyed Curator",
+      "count": 1
+    },
+    {
+      "name": "Pick Your Poison",
+      "count": 2
+    },
+    {
+      "name": "Shadowspear",
+      "count": 1
+    },
+    {
+      "name": "Thrun, Breaker of Silence",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Frillback",
+      "count": 2
+    },
+    {
+      "name": "Unlicensed Hearse",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "a466dc707c5e79f7",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "G": 60,
+      "R": 4
+    },
+    "sourceCounts": {
+      "G": 16
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 11
+      },
+      {
+        "name": "Nykthos, Shrine to Nyx",
+        "count": 4
+      },
+      {
+        "name": "Ba Sing Se",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Emrakul, the Promised End"
+}

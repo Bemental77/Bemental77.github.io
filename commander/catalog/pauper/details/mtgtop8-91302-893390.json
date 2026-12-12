@@ -1,0 +1,168 @@
+{
+  "id": "mtgtop8-91302-893390",
+  "format": "pauper",
+  "name": "Mono Blue Terror",
+  "archetype": "Mono Blue Terror",
+  "colors": [
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Annul",
+    "Artful Dodge",
+    "Blue Elemental Blast",
+    "Brainstorm",
+    "Counterspell",
+    "Cryptic Serpent",
+    "Deem Inferior",
+    "Deep Analysis",
+    "Dispel",
+    "Force Spike",
+    "Hydroblast",
+    "Island",
+    "Lórien Revealed",
+    "Mental Note",
+    "Murmuring Mystic",
+    "Ponder",
+    "Sleep of the Dead",
+    "Spell Pierce",
+    "Steel Sabotage",
+    "Thought Scour",
+    "Tolarian Terror",
+    "Unable to Scream"
+  ],
+  "event": "MTGO Challenge 16",
+  "date": "",
+  "placement": 11,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91302&d=893390&f=PAU",
+  "mainboard": [
+    {
+      "name": "Artful Dodge",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Counterspell",
+      "count": 4
+    },
+    {
+      "name": "Cryptic Serpent",
+      "count": 4
+    },
+    {
+      "name": "Deem Inferior",
+      "count": 2
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 2
+    },
+    {
+      "name": "Force Spike",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 15
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 4
+    },
+    {
+      "name": "Mental Note",
+      "count": 4
+    },
+    {
+      "name": "Ponder",
+      "count": 3
+    },
+    {
+      "name": "Sleep of the Dead",
+      "count": 2
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Thought Scour",
+      "count": 4
+    },
+    {
+      "name": "Tolarian Terror",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 3
+    },
+    {
+      "name": "Blue Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Hydroblast",
+      "count": 4
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 1
+    },
+    {
+      "name": "Steel Sabotage",
+      "count": 2
+    },
+    {
+      "name": "Unable to Scream",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "3a4051353aaf39ec",
+  "manaProfile": {
+    "colors": [
+      "U"
+    ],
+    "pipCounts": {
+      "U": 57
+    },
+    "sourceCounts": {
+      "U": 15
+    },
+    "landCount": 15,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 15
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 16,
+      "totalCardCount": 16,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Cryptic Serpent"
+}

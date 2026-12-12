@@ -1,0 +1,291 @@
+{
+  "id": "mtgtop8-91153-892342",
+  "format": "vintage",
+  "name": "Dimir Control",
+  "archetype": "Dimir Control",
+  "colors": [
+    "B",
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancestral Recall",
+    "Bilbo, Thief in the Night",
+    "Black Lotus",
+    "Consign to Memory",
+    "Dauthi Voidwalker",
+    "Demonic Tutor",
+    "Fatal Push",
+    "Feed the Swarm",
+    "Flooded Strand",
+    "Flow State",
+    "Flusterstorm",
+    "Force of Negation",
+    "Force of Will",
+    "Gitaxian Probe",
+    "Grafdigger's Cage",
+    "Island",
+    "Karakas",
+    "Lórien Revealed",
+    "Mental Misstep",
+    "Mox Jet",
+    "Mox Pearl",
+    "Mox Sapphire",
+    "Mystical Dispute",
+    "Nihil Spellbomb",
+    "Null Rod",
+    "Orcish Bowmasters",
+    "Polluted Delta",
+    "Psychic Frog",
+    "Spell Pierce",
+    "Steel Sabotage",
+    "Strip Mine",
+    "Swamp",
+    "The Tabernacle at Pendrell Vale",
+    "Thoughtseize",
+    "Time Walk",
+    "Underground Sea",
+    "Urza's Saga",
+    "Wasteland"
+  ],
+  "event": "Emperor of Vintage Tournament 20th Season @ TC (Osaka, Japan)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91153&d=892342&f=VI",
+  "mainboard": [
+    {
+      "name": "Ancestral Recall",
+      "count": 1
+    },
+    {
+      "name": "Bilbo, Thief in the Night",
+      "count": 3
+    },
+    {
+      "name": "Black Lotus",
+      "count": 1
+    },
+    {
+      "name": "Demonic Tutor",
+      "count": 1
+    },
+    {
+      "name": "Fatal Push",
+      "count": 3
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Flow State",
+      "count": 4
+    },
+    {
+      "name": "Force of Negation",
+      "count": 3
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Karakas",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 3
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Mox Jet",
+      "count": 1
+    },
+    {
+      "name": "Mox Pearl",
+      "count": 1
+    },
+    {
+      "name": "Mox Sapphire",
+      "count": 1
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 1
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 2
+    },
+    {
+      "name": "Null Rod",
+      "count": 1
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 4
+    },
+    {
+      "name": "Psychic Frog",
+      "count": 4
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Strip Mine",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 1
+    },
+    {
+      "name": "Time Walk",
+      "count": 1
+    },
+    {
+      "name": "Underground Sea",
+      "count": 4
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Dauthi Voidwalker",
+      "count": 1
+    },
+    {
+      "name": "Fatal Push",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 1
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 2
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 1
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Null Rod",
+      "count": 2
+    },
+    {
+      "name": "Steel Sabotage",
+      "count": 1
+    },
+    {
+      "name": "The Tabernacle at Pendrell Vale",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "25e65d8a6145ec37",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 36,
+      "B": 11
+    },
+    "sourceCounts": {
+      "U": 5,
+      "W": 1,
+      "C": 6,
+      "B": 5
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Polluted Delta",
+        "count": 4
+      },
+      {
+        "name": "Underground Sea",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 26,
+      "totalCardCount": 32,
+      "unresolvedCardNames": [
+        "Ancestral Recall",
+        "Black Lotus",
+        "Mox Jet",
+        "Mox Pearl",
+        "Mox Sapphire",
+        "Time Walk"
+      ],
+      "complete": false
+    }
+  },
+  "artCard": "Force of Will"
+}

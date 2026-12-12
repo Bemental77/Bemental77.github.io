@@ -1,0 +1,207 @@
+{
+  "id": "mtgtop8-91314-893506",
+  "format": "legacy",
+  "name": "Dimir Bilbo",
+  "archetype": "Dimir Bilbo",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Bilbo, Thief in the Night",
+    "Bloodchief's Thirst",
+    "Bloodstained Mire",
+    "Brainstorm",
+    "Brazen Borrower",
+    "Consign to Memory",
+    "Daze",
+    "Fatal Push",
+    "Force of Negation",
+    "Force of Will",
+    "Kaito, Bane of Nightmares",
+    "Marsh Flats",
+    "Massacre",
+    "Mishra's Bauble",
+    "Moonshadow",
+    "Nethergoyf",
+    "Nihil Spellbomb",
+    "Orcish Bowmasters",
+    "Ponder",
+    "Snuff Out",
+    "Swamp",
+    "Thoughtseize",
+    "Undercity Sewers",
+    "Underground Sea",
+    "Verdant Catacombs",
+    "Wasteland"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 16,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91314&d=893506&f=LE",
+  "mainboard": [
+    {
+      "name": "Bilbo, Thief in the Night",
+      "count": 3
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 2
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Daze",
+      "count": 4
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Kaito, Bane of Nightmares",
+      "count": 2
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 4
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 4
+    },
+    {
+      "name": "Moonshadow",
+      "count": 4
+    },
+    {
+      "name": "Nethergoyf",
+      "count": 4
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 2
+    },
+    {
+      "name": "Ponder",
+      "count": 3
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 3
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Underground Sea",
+      "count": 4
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 3
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Bloodchief's Thirst",
+      "count": 1
+    },
+    {
+      "name": "Brazen Borrower",
+      "count": 2
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Massacre",
+      "count": 2
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 2
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "edd16eacd8bd80e1",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 24,
+      "B": 19
+    },
+    "sourceCounts": {
+      "B": 6,
+      "U": 5,
+      "C": 4
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Marsh Flats",
+        "count": 4
+      },
+      {
+        "name": "Underground Sea",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Force of Will"
+}

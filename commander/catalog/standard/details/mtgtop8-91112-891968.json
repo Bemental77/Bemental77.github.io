@@ -1,0 +1,191 @@
+{
+  "id": "mtgtop8-91112-891968",
+  "format": "standard",
+  "name": "Mono Green Landfall",
+  "archetype": "Mono Green Landfall",
+  "colors": [
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Archdruid's Charm",
+    "Ba Sing Se",
+    "Demolition Field",
+    "Earthbender Ascension",
+    "Escape Tunnel",
+    "Esper Origins",
+    "Fabled Passage",
+    "Forest",
+    "Icetill Explorer",
+    "Keen-Eyed Curator",
+    "Leatherhead, Swamp Stalker",
+    "Llanowar Elves",
+    "Meltstrider's Resolve",
+    "Mightform Harmonizer",
+    "Mossborn Hydra",
+    "Origin of Metalbending",
+    "Sapling Nursery",
+    "Sazh's Chocobo",
+    "Shared Roots",
+    "Soul-Guide Lantern",
+    "Surrak, Elusive Hunter",
+    "Torpor Orb"
+  ],
+  "event": "RCQ @ Unbound Games (Colorado Springs, CO)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91112&d=891968&f=ST",
+  "mainboard": [
+    {
+      "name": "Ba Sing Se",
+      "count": 3
+    },
+    {
+      "name": "Demolition Field",
+      "count": 1
+    },
+    {
+      "name": "Earthbender Ascension",
+      "count": 4
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 4
+    },
+    {
+      "name": "Esper Origins",
+      "count": 4
+    },
+    {
+      "name": "Fabled Passage",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 14
+    },
+    {
+      "name": "Icetill Explorer",
+      "count": 4
+    },
+    {
+      "name": "Keen-Eyed Curator",
+      "count": 2
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 4
+    },
+    {
+      "name": "Meltstrider's Resolve",
+      "count": 2
+    },
+    {
+      "name": "Mightform Harmonizer",
+      "count": 3
+    },
+    {
+      "name": "Sapling Nursery",
+      "count": 4
+    },
+    {
+      "name": "Sazh's Chocobo",
+      "count": 4
+    },
+    {
+      "name": "Shared Roots",
+      "count": 2
+    },
+    {
+      "name": "Surrak, Elusive Hunter",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Archdruid's Charm",
+      "count": 1
+    },
+    {
+      "name": "Keen-Eyed Curator",
+      "count": 1
+    },
+    {
+      "name": "Leatherhead, Swamp Stalker",
+      "count": 1
+    },
+    {
+      "name": "Meltstrider's Resolve",
+      "count": 1
+    },
+    {
+      "name": "Mossborn Hydra",
+      "count": 4
+    },
+    {
+      "name": "Origin of Metalbending",
+      "count": 2
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    },
+    {
+      "name": "Surrak, Elusive Hunter",
+      "count": 1
+    },
+    {
+      "name": "Torpor Orb",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "4bc1d798f17ecfdc",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 47
+    },
+    "sourceCounts": {
+      "G": 17,
+      "C": 1
+    },
+    "landCount": 26,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 14
+      },
+      {
+        "name": "Escape Tunnel",
+        "count": 4
+      },
+      {
+        "name": "Fabled Passage",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 16,
+      "totalCardCount": 16,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Sapling Nursery"
+}

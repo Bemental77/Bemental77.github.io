@@ -1,0 +1,241 @@
+{
+  "id": "mtgtop8-91015-891189",
+  "format": "standard",
+  "name": "Superior Reanimator",
+  "archetype": "Superior Reanimator",
+  "colors": [
+    "B",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ardyn, the Usurper",
+    "Awaken the Honored Dead",
+    "Bitter Triumph",
+    "Blooming Marsh",
+    "Breeding Pool",
+    "Bringer of the Last Gift",
+    "Broodspinner",
+    "Cavern of Souls",
+    "Dauntless Scrapbot",
+    "Day of Black Sun",
+    "Deadly Cover-Up",
+    "Deceit",
+    "Duress",
+    "Emeritus of Ideation",
+    "Flashfreeze",
+    "Formidable Speaker",
+    "Gloomlake Verge",
+    "Oblivious Bookworm",
+    "Overgrown Tomb",
+    "Overlord of the Balemurk",
+    "Professor Dellian Fel",
+    "Requiting Hex",
+    "Spider-Sense",
+    "Strategic Betrayal",
+    "Superior Spider-Man",
+    "Swamp",
+    "Town Greeter",
+    "Undercity Sewers",
+    "Underground Mortuary",
+    "Wastewood Verge",
+    "Watery Grave",
+    "Willowrush Verge",
+    "Wistfulness"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91015&d=891189&f=ST",
+  "mainboard": [
+    {
+      "name": "Ardyn, the Usurper",
+      "count": 3
+    },
+    {
+      "name": "Awaken the Honored Dead",
+      "count": 2
+    },
+    {
+      "name": "Bitter Triumph",
+      "count": 2
+    },
+    {
+      "name": "Blooming Marsh",
+      "count": 3
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 1
+    },
+    {
+      "name": "Bringer of the Last Gift",
+      "count": 4
+    },
+    {
+      "name": "Broodspinner",
+      "count": 1
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 3
+    },
+    {
+      "name": "Deceit",
+      "count": 4
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 4
+    },
+    {
+      "name": "Gloomlake Verge",
+      "count": 3
+    },
+    {
+      "name": "Oblivious Bookworm",
+      "count": 2
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 4
+    },
+    {
+      "name": "Overlord of the Balemurk",
+      "count": 2
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 3
+    },
+    {
+      "name": "Superior Spider-Man",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Town Greeter",
+      "count": 3
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Underground Mortuary",
+      "count": 1
+    },
+    {
+      "name": "Wastewood Verge",
+      "count": 2
+    },
+    {
+      "name": "Watery Grave",
+      "count": 4
+    },
+    {
+      "name": "Willowrush Verge",
+      "count": 2
+    },
+    {
+      "name": "Wistfulness",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dauntless Scrapbot",
+      "count": 1
+    },
+    {
+      "name": "Day of Black Sun",
+      "count": 1
+    },
+    {
+      "name": "Deadly Cover-Up",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Emeritus of Ideation",
+      "count": 2
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 2
+    },
+    {
+      "name": "Professor Dellian Fel",
+      "count": 1
+    },
+    {
+      "name": "Spider-Sense",
+      "count": 2
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 2
+    },
+    {
+      "name": "Wistfulness",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "65bc3cdf27998aae",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 41,
+      "G": 14,
+      "U": 18
+    },
+    "sourceCounts": {
+      "B": 19,
+      "G": 13,
+      "U": 11
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Overgrown Tomb",
+        "count": 4
+      },
+      {
+        "name": "Watery Grave",
+        "count": 4
+      },
+      {
+        "name": "Blooming Marsh",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Bringer of the Last Gift"
+}

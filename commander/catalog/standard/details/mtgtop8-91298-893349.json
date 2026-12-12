@@ -1,0 +1,200 @@
+{
+  "id": "mtgtop8-91298-893349",
+  "format": "standard",
+  "name": "Mono Green Landfall",
+  "archetype": "Mono Green Landfall",
+  "colors": [
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Ba Sing Se",
+    "Bristly Bill, Spine Sower",
+    "Bushwhack",
+    "Demolition Field",
+    "Earthbender Ascension",
+    "Elven Passage",
+    "Escape Tunnel",
+    "Esper Origins",
+    "Fabled Passage",
+    "Forest",
+    "Gigantic Big Bear",
+    "Heritage Reclamation",
+    "Icetill Explorer",
+    "Leatherhead, Swamp Stalker",
+    "Llanowar Elves",
+    "Lumbering Worldwagon",
+    "Meltstrider's Resolve",
+    "Mightform Harmonizer",
+    "Mossborn Hydra",
+    "Royal Treatment",
+    "Sapling Nursery",
+    "Sazh's Chocobo",
+    "Surrak, Elusive Hunter",
+    "Torpor Orb",
+    "Warg Tactics"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 11,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91298&d=893349&f=ST",
+  "mainboard": [
+    {
+      "name": "Ba Sing Se",
+      "count": 3
+    },
+    {
+      "name": "Bristly Bill, Spine Sower",
+      "count": 1
+    },
+    {
+      "name": "Bushwhack",
+      "count": 1
+    },
+    {
+      "name": "Demolition Field",
+      "count": 1
+    },
+    {
+      "name": "Earthbender Ascension",
+      "count": 4
+    },
+    {
+      "name": "Elven Passage",
+      "count": 1
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 3
+    },
+    {
+      "name": "Esper Origins",
+      "count": 4
+    },
+    {
+      "name": "Fabled Passage",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 14
+    },
+    {
+      "name": "Icetill Explorer",
+      "count": 4
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 4
+    },
+    {
+      "name": "Lumbering Worldwagon",
+      "count": 2
+    },
+    {
+      "name": "Meltstrider's Resolve",
+      "count": 1
+    },
+    {
+      "name": "Mightform Harmonizer",
+      "count": 3
+    },
+    {
+      "name": "Mossborn Hydra",
+      "count": 3
+    },
+    {
+      "name": "Royal Treatment",
+      "count": 1
+    },
+    {
+      "name": "Sapling Nursery",
+      "count": 1
+    },
+    {
+      "name": "Sazh's Chocobo",
+      "count": 4
+    },
+    {
+      "name": "Surrak, Elusive Hunter",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Gigantic Big Bear",
+      "count": 1
+    },
+    {
+      "name": "Heritage Reclamation",
+      "count": 2
+    },
+    {
+      "name": "Leatherhead, Swamp Stalker",
+      "count": 2
+    },
+    {
+      "name": "Meltstrider's Resolve",
+      "count": 3
+    },
+    {
+      "name": "Sapling Nursery",
+      "count": 3
+    },
+    {
+      "name": "Torpor Orb",
+      "count": 2
+    },
+    {
+      "name": "Warg Tactics",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "e31d320038d6388e",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 42
+    },
+    "sourceCounts": {
+      "G": 17,
+      "C": 1
+    },
+    "landCount": 26,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 14
+      },
+      {
+        "name": "Fabled Passage",
+        "count": 4
+      },
+      {
+        "name": "Ba Sing Se",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Sapling Nursery"
+}

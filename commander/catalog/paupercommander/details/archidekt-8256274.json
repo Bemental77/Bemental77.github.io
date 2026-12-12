@@ -1,0 +1,452 @@
+{
+  "id": "archidekt-8256274",
+  "format": "paupercommander",
+  "name": "Third Path Iconoclast PDH",
+  "archetype": "Third Path Iconoclast PDH",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arcane Denial",
+    "Arcane Signet",
+    "Betrothed of Fire",
+    "Brainstorm",
+    "Burn Bright",
+    "Clout of the Dominus",
+    "Command Tower",
+    "Consider",
+    "Curate",
+    "Darksteel Citadel",
+    "Deem Inferior",
+    "Demand Answers",
+    "Distant Melody",
+    "Dragon Fodder",
+    "Dwarven Reinforcements",
+    "Ephara's Dispersal",
+    "Erebor Flamesmith",
+    "Fellwar Stone",
+    "Fire Diamond",
+    "Firebrand Archer",
+    "Forbidden Friendship",
+    "Frantic Search",
+    "Gnawing Crescendo",
+    "Goblin War Party",
+    "Great Furnace",
+    "Guttersnipe",
+    "Hard Evidence",
+    "Hordeling Outburst",
+    "Impact Tremors",
+    "Ingenious Artillerist",
+    "Into the Roil",
+    "Island",
+    "Izzet Boilerworks",
+    "Izzet Signet",
+    "Keep Watch",
+    "Kessig Flamebreather",
+    "Krenko's Command",
+    "Kuldotha Rebirth",
+    "Machine Over Matter",
+    "Makeshift Munitions",
+    "Meeting of Minds",
+    "Mishra's Onslaught",
+    "Mizzium Skin",
+    "Molten Birth",
+    "Mountain",
+    "Murmuring Mystic",
+    "Mystic Sanctuary",
+    "Network Terminal",
+    "Neurok Stealthsuit",
+    "Obsessive Search",
+    "Of One Mind",
+    "Opt",
+    "Outnumber",
+    "Pack Attack",
+    "Ponder",
+    "Preordain",
+    "Ral's Reinforcements",
+    "Reckless Fireweaver",
+    "Run Away Together",
+    "Satyr's Cunning",
+    "Seat of the Synod",
+    "Serum Visions",
+    "Shared Discovery",
+    "Silverbluff Bridge",
+    "Sky Diamond",
+    "Snap",
+    "Spell Pierce",
+    "Springleaf Drum",
+    "Startle",
+    "Swiftwater Cliffs",
+    "Thermo-Alchemist",
+    "Third Path Iconoclast",
+    "Thoughtcast",
+    "Treasure Cruise",
+    "Weapon Surge",
+    "Witty Roastmaster"
+  ],
+  "event": "Archidekt",
+  "date": "2024-07-23",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/8256274",
+  "mainboard": [
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Betrothed of Fire",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Burn Bright",
+      "count": 1
+    },
+    {
+      "name": "Clout of the Dominus",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Consider",
+      "count": 1
+    },
+    {
+      "name": "Curate",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Deem Inferior",
+      "count": 1
+    },
+    {
+      "name": "Demand Answers",
+      "count": 1
+    },
+    {
+      "name": "Distant Melody",
+      "count": 1
+    },
+    {
+      "name": "Dragon Fodder",
+      "count": 1
+    },
+    {
+      "name": "Dwarven Reinforcements",
+      "count": 1
+    },
+    {
+      "name": "Ephara's Dispersal",
+      "count": 1
+    },
+    {
+      "name": "Erebor Flamesmith",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Fire Diamond",
+      "count": 1
+    },
+    {
+      "name": "Firebrand Archer",
+      "count": 1
+    },
+    {
+      "name": "Forbidden Friendship",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Gnawing Crescendo",
+      "count": 1
+    },
+    {
+      "name": "Goblin War Party",
+      "count": 1
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "Guttersnipe",
+      "count": 1
+    },
+    {
+      "name": "Hard Evidence",
+      "count": 1
+    },
+    {
+      "name": "Hordeling Outburst",
+      "count": 1
+    },
+    {
+      "name": "Impact Tremors",
+      "count": 1
+    },
+    {
+      "name": "Ingenious Artillerist",
+      "count": 1
+    },
+    {
+      "name": "Into the Roil",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 13
+    },
+    {
+      "name": "Izzet Boilerworks",
+      "count": 1
+    },
+    {
+      "name": "Izzet Signet",
+      "count": 1
+    },
+    {
+      "name": "Keep Watch",
+      "count": 1
+    },
+    {
+      "name": "Kessig Flamebreather",
+      "count": 1
+    },
+    {
+      "name": "Krenko's Command",
+      "count": 1
+    },
+    {
+      "name": "Kuldotha Rebirth",
+      "count": 1
+    },
+    {
+      "name": "Machine Over Matter",
+      "count": 1
+    },
+    {
+      "name": "Makeshift Munitions",
+      "count": 1
+    },
+    {
+      "name": "Meeting of Minds",
+      "count": 1
+    },
+    {
+      "name": "Mishra's Onslaught",
+      "count": 1
+    },
+    {
+      "name": "Mizzium Skin",
+      "count": 1
+    },
+    {
+      "name": "Molten Birth",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 13
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Network Terminal",
+      "count": 1
+    },
+    {
+      "name": "Neurok Stealthsuit",
+      "count": 1
+    },
+    {
+      "name": "Obsessive Search",
+      "count": 1
+    },
+    {
+      "name": "Of One Mind",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 1
+    },
+    {
+      "name": "Outnumber",
+      "count": 1
+    },
+    {
+      "name": "Pack Attack",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Ral's Reinforcements",
+      "count": 1
+    },
+    {
+      "name": "Reckless Fireweaver",
+      "count": 1
+    },
+    {
+      "name": "Run Away Together",
+      "count": 1
+    },
+    {
+      "name": "Satyr's Cunning",
+      "count": 1
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 1
+    },
+    {
+      "name": "Serum Visions",
+      "count": 1
+    },
+    {
+      "name": "Shared Discovery",
+      "count": 1
+    },
+    {
+      "name": "Silverbluff Bridge",
+      "count": 1
+    },
+    {
+      "name": "Sky Diamond",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Startle",
+      "count": 1
+    },
+    {
+      "name": "Swiftwater Cliffs",
+      "count": 1
+    },
+    {
+      "name": "Thermo-Alchemist",
+      "count": 1
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Weapon Surge",
+      "count": 1
+    },
+    {
+      "name": "Witty Roastmaster",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Third Path Iconoclast",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by chrispianh"
+  ],
+  "hash": "3ea721af25e057e0",
+  "viewCount": 1155,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 29,
+      "R": 31
+    },
+    "sourceCounts": {
+      "C": 1,
+      "R": 17,
+      "U": 18
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 13
+      },
+      {
+        "name": "Mountain",
+        "count": 13
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 75,
+      "totalCardCount": 75,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

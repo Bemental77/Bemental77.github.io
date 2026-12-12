@@ -1,0 +1,226 @@
+{
+  "id": "mtgtop8-90044-883441",
+  "format": "pioneer",
+  "name": "Dimir Rogues",
+  "archetype": "Dimir Rogues",
+  "colors": [
+    "B",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Anoint with Affliction",
+    "Bitter Triumph",
+    "Bitterbloom Bearer",
+    "Brazen Borrower",
+    "Clearwater Pathway",
+    "Darkslick Shores",
+    "Drown in the Loch",
+    "Enduring Curiosity",
+    "Fatal Push",
+    "Flitterwing Nuisance",
+    "Gloomlake Verge",
+    "Hopeless Nightmare",
+    "Invasion of Amonkhet",
+    "Island",
+    "Nighthawk Scavenger",
+    "Qarsi Revenant",
+    "Sheoldred's Edict",
+    "Soaring Thought-Thief",
+    "Spell Pierce",
+    "Sunset Saboteur",
+    "Swamp",
+    "Thieves' Guild Enforcer",
+    "This Town Ain't Big Enough",
+    "Watery Grave",
+    "Weathered Runestone",
+    "Withering Torment"
+  ],
+  "event": "Weekly Event @ Redraft Store (Katowice, Poland)",
+  "date": "",
+  "placement": 4,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90044&d=883441&f=PI",
+  "mainboard": [
+    {
+      "name": "Anoint with Affliction",
+      "count": 1
+    },
+    {
+      "name": "Bitter Triumph",
+      "count": 2
+    },
+    {
+      "name": "Bitterbloom Bearer",
+      "count": 1
+    },
+    {
+      "name": "Brazen Borrower",
+      "count": 3
+    },
+    {
+      "name": "Clearwater Pathway",
+      "count": 4
+    },
+    {
+      "name": "Darkslick Shores",
+      "count": 4
+    },
+    {
+      "name": "Drown in the Loch",
+      "count": 3
+    },
+    {
+      "name": "Enduring Curiosity",
+      "count": 2
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Flitterwing Nuisance",
+      "count": 4
+    },
+    {
+      "name": "Gloomlake Verge",
+      "count": 4
+    },
+    {
+      "name": "Hopeless Nightmare",
+      "count": 4
+    },
+    {
+      "name": "Invasion of Amonkhet",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Nighthawk Scavenger",
+      "count": 1
+    },
+    {
+      "name": "Qarsi Revenant",
+      "count": 2
+    },
+    {
+      "name": "Sheoldred's Edict",
+      "count": 1
+    },
+    {
+      "name": "Soaring Thought-Thief",
+      "count": 4
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Sunset Saboteur",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 3
+    },
+    {
+      "name": "Thieves' Guild Enforcer",
+      "count": 4
+    },
+    {
+      "name": "This Town Ain't Big Enough",
+      "count": 2
+    },
+    {
+      "name": "Watery Grave",
+      "count": 4
+    },
+    {
+      "name": "Weathered Runestone",
+      "count": 4
+    },
+    {
+      "name": "Withering Torment",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Anoint with Affliction",
+      "count": 1
+    },
+    {
+      "name": "Bitter Triumph",
+      "count": 2
+    },
+    {
+      "name": "Brazen Borrower",
+      "count": 1
+    },
+    {
+      "name": "Drown in the Loch",
+      "count": 3
+    },
+    {
+      "name": "Qarsi Revenant",
+      "count": 2
+    },
+    {
+      "name": "Weathered Runestone",
+      "count": 4
+    },
+    {
+      "name": "Withering Torment",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "1c90eb38499eed9d",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 40,
+      "U": 31
+    },
+    "sourceCounts": {
+      "B": 19,
+      "U": 18
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Clearwater Pathway",
+        "count": 4
+      },
+      {
+        "name": "Darkslick Shores",
+        "count": 4
+      },
+      {
+        "name": "Gloomlake Verge",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 26,
+      "totalCardCount": 26,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "This Town Ain't Big Enough"
+}

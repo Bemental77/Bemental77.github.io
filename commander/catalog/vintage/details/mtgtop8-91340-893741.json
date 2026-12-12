@@ -1,0 +1,345 @@
+{
+  "id": "mtgtop8-91340-893741",
+  "format": "vintage",
+  "name": "Esper Control",
+  "archetype": "Esper Control",
+  "colors": [
+    "B",
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-major-events"
+  ],
+  "cardNames": [
+    "Ancestral Recall",
+    "Bilbo, Thief in the Night",
+    "Black Lotus",
+    "Consign to Memory",
+    "Containment Priest",
+    "Demonic Tutor",
+    "Dismember",
+    "Flooded Strand",
+    "Flow State",
+    "Flusterstorm",
+    "Force of Negation",
+    "Force of Will",
+    "Gifts Ungiven",
+    "Gitaxian Probe",
+    "Hurkyl's Recall",
+    "Island",
+    "Lotus Petal",
+    "Lórien Revealed",
+    "Mana Crypt",
+    "Manifold Key",
+    "Mental Misstep",
+    "Merchant Scroll",
+    "Meticulous Archive",
+    "Misty Rainforest",
+    "Mox Emerald",
+    "Mox Jet",
+    "Mox Pearl",
+    "Mox Ruby",
+    "Mox Sapphire",
+    "Overencumbered",
+    "Pithing Needle",
+    "Polluted Delta",
+    "Prismatic Ending",
+    "Scalding Tarn",
+    "Sink into Stupor",
+    "Sol Ring",
+    "Soul-Guide Lantern",
+    "Steel Sabotage",
+    "Stock Up",
+    "Swords to Plowshares",
+    "Time Vault",
+    "Time Walk",
+    "Tolarian Academy",
+    "Tundra",
+    "Underground Sea",
+    "Urza's Saga",
+    "Vexing Bauble",
+    "Yawgmoth's Will"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "2026-09-26",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91340&d=893741&f=VI",
+  "mainboard": [
+    {
+      "name": "Ancestral Recall",
+      "count": 1
+    },
+    {
+      "name": "Bilbo, Thief in the Night",
+      "count": 4
+    },
+    {
+      "name": "Black Lotus",
+      "count": 1
+    },
+    {
+      "name": "Demonic Tutor",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Flow State",
+      "count": 3
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 2
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Gifts Ungiven",
+      "count": 1
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 3
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mana Crypt",
+      "count": 1
+    },
+    {
+      "name": "Manifold Key",
+      "count": 1
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Merchant Scroll",
+      "count": 1
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Mox Emerald",
+      "count": 1
+    },
+    {
+      "name": "Mox Jet",
+      "count": 1
+    },
+    {
+      "name": "Mox Pearl",
+      "count": 1
+    },
+    {
+      "name": "Mox Ruby",
+      "count": 1
+    },
+    {
+      "name": "Mox Sapphire",
+      "count": 1
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Ending",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    },
+    {
+      "name": "Stock Up",
+      "count": 4
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 1
+    },
+    {
+      "name": "Time Vault",
+      "count": 1
+    },
+    {
+      "name": "Time Walk",
+      "count": 1
+    },
+    {
+      "name": "Tolarian Academy",
+      "count": 1
+    },
+    {
+      "name": "Tundra",
+      "count": 3
+    },
+    {
+      "name": "Underground Sea",
+      "count": 2
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    },
+    {
+      "name": "Yawgmoth's Will",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Containment Priest",
+      "count": 2
+    },
+    {
+      "name": "Dismember",
+      "count": 1
+    },
+    {
+      "name": "Hurkyl's Recall",
+      "count": 1
+    },
+    {
+      "name": "Overencumbered",
+      "count": 1
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Ending",
+      "count": 2
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    },
+    {
+      "name": "Steel Sabotage",
+      "count": 1
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "e12d15c6f6f27838",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 37,
+      "B": 2,
+      "W": 2
+    },
+    "sourceCounts": {
+      "U": 7,
+      "W": 4,
+      "B": 2,
+      "C": 1
+    },
+    "landCount": 12,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Tundra",
+        "count": 3
+      },
+      {
+        "name": "Underground Sea",
+        "count": 2
+      },
+      {
+        "name": "Flooded Strand",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 31,
+      "totalCardCount": 42,
+      "unresolvedCardNames": [
+        "Ancestral Recall",
+        "Black Lotus",
+        "Mana Crypt",
+        "Mox Emerald",
+        "Mox Jet",
+        "Mox Pearl",
+        "Mox Ruby",
+        "Mox Sapphire",
+        "Time Vault",
+        "Time Walk",
+        "Tolarian Academy"
+      ],
+      "complete": false
+    }
+  },
+  "artCard": "Force of Will"
+}

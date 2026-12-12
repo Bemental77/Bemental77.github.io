@@ -1,0 +1,283 @@
+{
+  "id": "mtgtop8-90205-884688",
+  "format": "vintage",
+  "name": "BUG Midrange",
+  "archetype": "BUG Midrange",
+  "colors": [
+    "B",
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrupt Decay",
+    "Ancestral Recall",
+    "Animate Dead",
+    "Atraxa, Grand Unifier",
+    "Bayou",
+    "Bitter Triumph",
+    "Black Lotus",
+    "Collector Ouphe",
+    "Consign to Memory",
+    "Deathrite Shaman",
+    "Flash",
+    "Force of Negation",
+    "Force of Will",
+    "Forest",
+    "Fractured Sanity",
+    "Gitaxian Probe",
+    "Grief",
+    "Island",
+    "Leovold, Emissary of Trest",
+    "Leyline of the Void",
+    "Mental Misstep",
+    "Misty Rainforest",
+    "Mox Emerald",
+    "Mox Jet",
+    "Mox Pearl",
+    "Mox Sapphire",
+    "Null Rod",
+    "Oko, Thief of Crowns",
+    "Polluted Delta",
+    "Professor Dellian Fel",
+    "Psychic Frog",
+    "Quantum Riddler",
+    "Reanimate",
+    "Soul-Guide Lantern",
+    "Swamp",
+    "Time Walk",
+    "Tropical Island",
+    "Undercity Sewers",
+    "Underground Sea"
+  ],
+  "event": "Cash Prize Event @ Pulp Comics and Games (Mankato, MN)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90205&d=884688&f=VI",
+  "mainboard": [
+    {
+      "name": "Abrupt Decay",
+      "count": 2
+    },
+    {
+      "name": "Ancestral Recall",
+      "count": 1
+    },
+    {
+      "name": "Animate Dead",
+      "count": 1
+    },
+    {
+      "name": "Atraxa, Grand Unifier",
+      "count": 4
+    },
+    {
+      "name": "Bayou",
+      "count": 1
+    },
+    {
+      "name": "Bitter Triumph",
+      "count": 1
+    },
+    {
+      "name": "Black Lotus",
+      "count": 1
+    },
+    {
+      "name": "Deathrite Shaman",
+      "count": 4
+    },
+    {
+      "name": "Flash",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Grief",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Leovold, Emissary of Trest",
+      "count": 1
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 2
+    },
+    {
+      "name": "Mox Emerald",
+      "count": 1
+    },
+    {
+      "name": "Mox Jet",
+      "count": 1
+    },
+    {
+      "name": "Mox Pearl",
+      "count": 1
+    },
+    {
+      "name": "Mox Sapphire",
+      "count": 1
+    },
+    {
+      "name": "Oko, Thief of Crowns",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 4
+    },
+    {
+      "name": "Psychic Frog",
+      "count": 4
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 3
+    },
+    {
+      "name": "Reanimate",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Time Walk",
+      "count": 1
+    },
+    {
+      "name": "Tropical Island",
+      "count": 2
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Underground Sea",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrupt Decay",
+      "count": 1
+    },
+    {
+      "name": "Collector Ouphe",
+      "count": 2
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Fractured Sanity",
+      "count": 1
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 4
+    },
+    {
+      "name": "Null Rod",
+      "count": 1
+    },
+    {
+      "name": "Professor Dellian Fel",
+      "count": 2
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "a8749242dd1544d3",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 29,
+      "G": 12,
+      "W": 4,
+      "U": 30
+    },
+    "sourceCounts": {
+      "B": 6,
+      "G": 3,
+      "U": 7
+    },
+    "landCount": 15,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Polluted Delta",
+        "count": 4
+      },
+      {
+        "name": "Underground Sea",
+        "count": 3
+      },
+      {
+        "name": "Misty Rainforest",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 31,
+      "unresolvedCardNames": [
+        "Ancestral Recall",
+        "Black Lotus",
+        "Flash",
+        "Mox Emerald",
+        "Mox Jet",
+        "Mox Pearl",
+        "Mox Sapphire",
+        "Time Walk"
+      ],
+      "complete": false
+    }
+  },
+  "artCard": "Atraxa, Grand Unifier"
+}

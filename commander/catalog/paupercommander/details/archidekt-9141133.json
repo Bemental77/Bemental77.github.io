@@ -1,0 +1,460 @@
+{
+  "id": "archidekt-9141133",
+  "format": "paupercommander",
+  "name": "Tea Party",
+  "archetype": "Tea Party",
+  "colors": [
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abraded Bluffs",
+    "Ajani's Presence",
+    "Akki Scrapchomper",
+    "Arabella, Abandoned Doll",
+    "Beamtown Beatstick",
+    "Bitter Reunion",
+    "Blacksmith's Skill",
+    "Blessed Hippogriff",
+    "Built to Last",
+    "Burning Curiosity",
+    "Clockwork Percussionist",
+    "Command Tower",
+    "Crashing Drawbridge",
+    "Dangerous Wager",
+    "Demand Answers",
+    "Drifting Meadow",
+    "Ephemeral Shields",
+    "Fear of Surveillance",
+    "Forgotten Cave",
+    "Genasi Enforcers",
+    "Generous Gift",
+    "Gilded Ghoda",
+    "Glimpse the Impossible",
+    "Goblin Picker",
+    "Goblin Smuggler",
+    "Goblin Tunneler",
+    "Gold Myr",
+    "Goldhound",
+    "Goldvein Pick",
+    "Highway Robbery",
+    "Impact Tremors",
+    "Impulsive Pilferer",
+    "Iron Myr",
+    "Jolted Awake",
+    "Loran's Escape",
+    "Lorehold Campus",
+    "Make Your Move",
+    "Militia Bugler",
+    "Miner's Guidewing",
+    "Molten Gatekeeper",
+    "Mountain",
+    "Novice Inspector",
+    "Orim's Thunder",
+    "Ornithopter of Paradise",
+    "Palace Sentinels",
+    "Pathmaker Initiate",
+    "Plains",
+    "Prying Blade",
+    "Ragged Playmate",
+    "Ratcatcher Trainee",
+    "Reckless Impulse",
+    "Reckless Lackey",
+    "Recommission",
+    "Return Triumphant",
+    "Ride's End",
+    "Rootborn Defenses",
+    "Rousing of Souls",
+    "Sacred Peaks",
+    "Secluded Steppe",
+    "Seize Opportunity",
+    "Seized from Slumber",
+    "Shock Brigade",
+    "Smoldering Crater",
+    "Spear Spewer",
+    "Squad Rallier",
+    "Sticky Fingers",
+    "Thraben Inspector",
+    "Tuktuk Rubblefort",
+    "Underfoot Underdogs",
+    "Vanish into Eternity",
+    "Voldaren Epicure",
+    "Wind-Scarred Crag",
+    "Witty Roastmaster",
+    "Wrenn's Resolve",
+    "Wyrm's Crossing Patrol",
+    "You're Confronted by Robbers",
+    "Your Temple Is Under Attack",
+    "Zookeeper Mechan"
+  ],
+  "event": "Archidekt",
+  "date": "2026-03-10",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/9141133",
+  "mainboard": [
+    {
+      "name": "Abraded Bluffs",
+      "count": 1
+    },
+    {
+      "name": "Ajani's Presence",
+      "count": 1
+    },
+    {
+      "name": "Akki Scrapchomper",
+      "count": 1
+    },
+    {
+      "name": "Beamtown Beatstick",
+      "count": 1
+    },
+    {
+      "name": "Bitter Reunion",
+      "count": 1
+    },
+    {
+      "name": "Blacksmith's Skill",
+      "count": 1
+    },
+    {
+      "name": "Blessed Hippogriff",
+      "count": 1
+    },
+    {
+      "name": "Built to Last",
+      "count": 1
+    },
+    {
+      "name": "Burning Curiosity",
+      "count": 1
+    },
+    {
+      "name": "Clockwork Percussionist",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Crashing Drawbridge",
+      "count": 1
+    },
+    {
+      "name": "Dangerous Wager",
+      "count": 1
+    },
+    {
+      "name": "Demand Answers",
+      "count": 1
+    },
+    {
+      "name": "Drifting Meadow",
+      "count": 1
+    },
+    {
+      "name": "Ephemeral Shields",
+      "count": 1
+    },
+    {
+      "name": "Fear of Surveillance",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Genasi Enforcers",
+      "count": 1
+    },
+    {
+      "name": "Generous Gift",
+      "count": 1
+    },
+    {
+      "name": "Gilded Ghoda",
+      "count": 1
+    },
+    {
+      "name": "Glimpse the Impossible",
+      "count": 1
+    },
+    {
+      "name": "Goblin Picker",
+      "count": 1
+    },
+    {
+      "name": "Goblin Smuggler",
+      "count": 1
+    },
+    {
+      "name": "Goblin Tunneler",
+      "count": 1
+    },
+    {
+      "name": "Gold Myr",
+      "count": 1
+    },
+    {
+      "name": "Goldhound",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Highway Robbery",
+      "count": 1
+    },
+    {
+      "name": "Impact Tremors",
+      "count": 1
+    },
+    {
+      "name": "Impulsive Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Iron Myr",
+      "count": 1
+    },
+    {
+      "name": "Jolted Awake",
+      "count": 1
+    },
+    {
+      "name": "Loran's Escape",
+      "count": 1
+    },
+    {
+      "name": "Lorehold Campus",
+      "count": 1
+    },
+    {
+      "name": "Make Your Move",
+      "count": 1
+    },
+    {
+      "name": "Militia Bugler",
+      "count": 1
+    },
+    {
+      "name": "Miner's Guidewing",
+      "count": 1
+    },
+    {
+      "name": "Molten Gatekeeper",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 12
+    },
+    {
+      "name": "Novice Inspector",
+      "count": 1
+    },
+    {
+      "name": "Orim's Thunder",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Palace Sentinels",
+      "count": 1
+    },
+    {
+      "name": "Pathmaker Initiate",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 12
+    },
+    {
+      "name": "Prying Blade",
+      "count": 1
+    },
+    {
+      "name": "Ragged Playmate",
+      "count": 1
+    },
+    {
+      "name": "Ratcatcher Trainee",
+      "count": 1
+    },
+    {
+      "name": "Reckless Impulse",
+      "count": 1
+    },
+    {
+      "name": "Reckless Lackey",
+      "count": 1
+    },
+    {
+      "name": "Recommission",
+      "count": 1
+    },
+    {
+      "name": "Return Triumphant",
+      "count": 1
+    },
+    {
+      "name": "Ride's End",
+      "count": 1
+    },
+    {
+      "name": "Rootborn Defenses",
+      "count": 1
+    },
+    {
+      "name": "Rousing of Souls",
+      "count": 1
+    },
+    {
+      "name": "Sacred Peaks",
+      "count": 1
+    },
+    {
+      "name": "Secluded Steppe",
+      "count": 1
+    },
+    {
+      "name": "Seize Opportunity",
+      "count": 1
+    },
+    {
+      "name": "Seized from Slumber",
+      "count": 1
+    },
+    {
+      "name": "Shock Brigade",
+      "count": 1
+    },
+    {
+      "name": "Smoldering Crater",
+      "count": 1
+    },
+    {
+      "name": "Spear Spewer",
+      "count": 1
+    },
+    {
+      "name": "Squad Rallier",
+      "count": 1
+    },
+    {
+      "name": "Sticky Fingers",
+      "count": 1
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 1
+    },
+    {
+      "name": "Tuktuk Rubblefort",
+      "count": 1
+    },
+    {
+      "name": "Underfoot Underdogs",
+      "count": 1
+    },
+    {
+      "name": "Vanish into Eternity",
+      "count": 1
+    },
+    {
+      "name": "Voldaren Epicure",
+      "count": 1
+    },
+    {
+      "name": "Wind-Scarred Crag",
+      "count": 1
+    },
+    {
+      "name": "Witty Roastmaster",
+      "count": 1
+    },
+    {
+      "name": "Wrenn's Resolve",
+      "count": 1
+    },
+    {
+      "name": "Wyrm's Crossing Patrol",
+      "count": 1
+    },
+    {
+      "name": "You're Confronted by Robbers",
+      "count": 1
+    },
+    {
+      "name": "Your Temple Is Under Attack",
+      "count": 1
+    },
+    {
+      "name": "Zookeeper Mechan",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Arabella, Abandoned Doll",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Djlyko"
+  ],
+  "hash": "eb2de2d078d6421c",
+  "viewCount": 1255,
+  "manaProfile": {
+    "colors": [
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 28,
+      "R": 34
+    },
+    "sourceCounts": {
+      "R": 18,
+      "W": 18
+    },
+    "landCount": 33,
+    "predominantColors": [
+      "R",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 12
+      },
+      {
+        "name": "Plains",
+        "count": 12
+      },
+      {
+        "name": "Abraded Bluffs",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 77,
+      "totalCardCount": 77,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ride's End"
+}

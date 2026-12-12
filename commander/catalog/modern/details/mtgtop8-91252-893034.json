@@ -1,0 +1,274 @@
+{
+  "id": "mtgtop8-91252-893034",
+  "format": "modern",
+  "name": "Devoted Combo",
+  "archetype": "Devoted Combo",
+  "colors": [
+    "B",
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrupt Decay",
+    "Badgermole Cub",
+    "Beastrider Vanguard",
+    "Birds of Paradise",
+    "Boseiju, Who Endures",
+    "Chalice of the Void",
+    "Crystal Barricade",
+    "Delighted Halfling",
+    "Devoted Druid",
+    "Doorkeeper Thrull",
+    "Dryad Arbor",
+    "Endurance",
+    "Fatal Push",
+    "Fiend Artisan",
+    "Forest",
+    "Formidable Speaker",
+    "Green Sun's Zenith",
+    "Grist, the Hunger Tide",
+    "Guerrilla Gorilla",
+    "Horizon Canopy",
+    "Icetill Explorer",
+    "Jennifer Walters",
+    "Kraul Harpooner",
+    "Leyline of Abundance",
+    "Misty Rainforest",
+    "Nature's Rhythm",
+    "Nurturing Peatland",
+    "Overgrown Tomb",
+    "Reclamation Sage",
+    "Shang-Chi, Master of Kung Fu",
+    "Temple Garden",
+    "Thoughtseize",
+    "Tyvar, Jubilant Brawler",
+    "Tyvar, the Pummeler",
+    "Underground Mortuary",
+    "Verdant Catacombs",
+    "Vexing Bauble",
+    "Vizier of Remedies",
+    "Windswept Heath",
+    "Wooded Foothills"
+  ],
+  "event": "MTGO Challenge 64",
+  "date": "",
+  "placement": 14,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91252&d=893034&f=MO",
+  "mainboard": [
+    {
+      "name": "Badgermole Cub",
+      "count": 4
+    },
+    {
+      "name": "Beastrider Vanguard",
+      "count": 1
+    },
+    {
+      "name": "Birds of Paradise",
+      "count": 2
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 2
+    },
+    {
+      "name": "Delighted Halfling",
+      "count": 4
+    },
+    {
+      "name": "Devoted Druid",
+      "count": 4
+    },
+    {
+      "name": "Dryad Arbor",
+      "count": 2
+    },
+    {
+      "name": "Endurance",
+      "count": 1
+    },
+    {
+      "name": "Fiend Artisan",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 2
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 1
+    },
+    {
+      "name": "Green Sun's Zenith",
+      "count": 4
+    },
+    {
+      "name": "Horizon Canopy",
+      "count": 1
+    },
+    {
+      "name": "Jennifer Walters",
+      "count": 1
+    },
+    {
+      "name": "Leyline of Abundance",
+      "count": 4
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 2
+    },
+    {
+      "name": "Nature's Rhythm",
+      "count": 4
+    },
+    {
+      "name": "Nurturing Peatland",
+      "count": 1
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 2
+    },
+    {
+      "name": "Shang-Chi, Master of Kung Fu",
+      "count": 2
+    },
+    {
+      "name": "Temple Garden",
+      "count": 2
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 1
+    },
+    {
+      "name": "Tyvar, Jubilant Brawler",
+      "count": 4
+    },
+    {
+      "name": "Tyvar, the Pummeler",
+      "count": 1
+    },
+    {
+      "name": "Underground Mortuary",
+      "count": 1
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 2
+    },
+    {
+      "name": "Vizier of Remedies",
+      "count": 1
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 2
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrupt Decay",
+      "count": 1
+    },
+    {
+      "name": "Chalice of the Void",
+      "count": 2
+    },
+    {
+      "name": "Crystal Barricade",
+      "count": 3
+    },
+    {
+      "name": "Doorkeeper Thrull",
+      "count": 1
+    },
+    {
+      "name": "Fatal Push",
+      "count": 1
+    },
+    {
+      "name": "Grist, the Hunger Tide",
+      "count": 1
+    },
+    {
+      "name": "Guerrilla Gorilla",
+      "count": 1
+    },
+    {
+      "name": "Icetill Explorer",
+      "count": 1
+    },
+    {
+      "name": "Kraul Harpooner",
+      "count": 1
+    },
+    {
+      "name": "Reclamation Sage",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "6c45002c74a9119d",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 48,
+      "B": 7,
+      "W": 2
+    },
+    "sourceCounts": {
+      "G": 13,
+      "W": 3,
+      "B": 4
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Boseiju, Who Endures",
+        "count": 2
+      },
+      {
+        "name": "Dryad Arbor",
+        "count": 2
+      },
+      {
+        "name": "Forest",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 29,
+      "totalCardCount": 29,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Leyline of Abundance"
+}

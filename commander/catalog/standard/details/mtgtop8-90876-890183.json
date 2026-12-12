@@ -1,0 +1,199 @@
+{
+  "id": "mtgtop8-90876-890183",
+  "format": "standard",
+  "name": "UW Control",
+  "archetype": "UW Control",
+  "colors": [
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Annul",
+    "Bender's Waterskin",
+    "Captain America, Super-Soldier",
+    "Consult the Star Charts",
+    "Doorkeeper Thrull",
+    "Emeritus of Ideation",
+    "Emeritus of Truce",
+    "Erode",
+    "Floodfarm Verge",
+    "Get Lost",
+    "Hallowed Fountain",
+    "Island",
+    "Meticulous Archive",
+    "Negate",
+    "No More Lies",
+    "Petrified Hamlet",
+    "Plains",
+    "Pyrrhic Strike",
+    "Rest in Peace",
+    "Seam Rip",
+    "Skycoach Waypoint",
+    "Spell Snare",
+    "The Legend of Kuruk",
+    "Three Steps Ahead",
+    "Ugin, Eye of the Storms",
+    "Wan Shi Tong, Librarian"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 10,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90876&d=890183&f=ST",
+  "mainboard": [
+    {
+      "name": "Bender's Waterskin",
+      "count": 4
+    },
+    {
+      "name": "Consult the Star Charts",
+      "count": 2
+    },
+    {
+      "name": "Emeritus of Ideation",
+      "count": 4
+    },
+    {
+      "name": "Emeritus of Truce",
+      "count": 4
+    },
+    {
+      "name": "Erode",
+      "count": 1
+    },
+    {
+      "name": "Floodfarm Verge",
+      "count": 4
+    },
+    {
+      "name": "Get Lost",
+      "count": 2
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 5
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 4
+    },
+    {
+      "name": "No More Lies",
+      "count": 4
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 4
+    },
+    {
+      "name": "Seam Rip",
+      "count": 4
+    },
+    {
+      "name": "Skycoach Waypoint",
+      "count": 3
+    },
+    {
+      "name": "The Legend of Kuruk",
+      "count": 3
+    },
+    {
+      "name": "Three Steps Ahead",
+      "count": 4
+    },
+    {
+      "name": "Ugin, Eye of the Storms",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 2
+    },
+    {
+      "name": "Captain America, Super-Soldier",
+      "count": 2
+    },
+    {
+      "name": "Doorkeeper Thrull",
+      "count": 2
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Pyrrhic Strike",
+      "count": 2
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 2
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "abab884152aae7eb",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 28,
+      "W": 23
+    },
+    "sourceCounts": {
+      "U": 17,
+      "W": 16,
+      "C": 5
+    },
+    "landCount": 26,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 5
+      },
+      {
+        "name": "Floodfarm Verge",
+        "count": 4
+      },
+      {
+        "name": "Hallowed Fountain",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ugin, Eye of the Storms"
+}

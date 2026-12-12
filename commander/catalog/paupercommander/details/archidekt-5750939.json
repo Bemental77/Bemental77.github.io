@@ -1,0 +1,404 @@
+{
+  "id": "archidekt-5750939",
+  "format": "paupercommander",
+  "name": "Kill Count",
+  "archetype": "Kill Count",
+  "colors": [
+    "B",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Act of Treason",
+    "Arcane Signet",
+    "Battle Hymn",
+    "Beetleback Chief",
+    "Blood Bairn",
+    "Bloodthrone Vampire",
+    "Bojuka Bog",
+    "Carrier Thrall",
+    "Carrion Feeder",
+    "Commander's Sphere",
+    "Corrupted Conviction",
+    "Costly Plunder",
+    "Dark-Dweller Oracle",
+    "Deadly Dispute",
+    "Defiant Salvager",
+    "Diregraf Horde",
+    "Doomed Dissenter",
+    "Dragon Fodder",
+    "Dread Drone",
+    "Empty the Warrens",
+    "Emrakul's Hatcher",
+    "Exquisite Huntmaster",
+    "Eyeblight Cullers",
+    "Faithless Looting",
+    "Falkenrath Noble",
+    "Feed the Swarm",
+    "Fellwar Stone",
+    "Garna, Bloodfist of Keld",
+    "Go for the Throat",
+    "Goblin Instigator",
+    "Goblin War Drums",
+    "Goblin War Party",
+    "Hijack",
+    "Hordeling Outburst",
+    "Impact Tremors",
+    "Impulsive Pilferer",
+    "Kathari Bomber",
+    "Krenko's Command",
+    "Massive Raid",
+    "Mirkwood Bats",
+    "Mogg War Marshal",
+    "Mordor Trebuchet",
+    "Mountain",
+    "Murder",
+    "Myr Sire",
+    "Nantuko Husk",
+    "Nested Shambler",
+    "Outnumber",
+    "Phyrexian Ghoul",
+    "Putrid Goblin",
+    "Rakdos Signet",
+    "Rapacious One",
+    "Read the Bones",
+    "Sparkspitter",
+    "Sultai Emissary",
+    "Swamp",
+    "Terminate",
+    "Thatcher Revolt",
+    "The Autonomous Furnace",
+    "The Dross Pits",
+    "Tiamat's Fanatics",
+    "Tragic Slip",
+    "Unearth",
+    "Vampire Aristocrat",
+    "Village Rites",
+    "Viscera Seer",
+    "Witty Roastmaster"
+  ],
+  "event": "Archidekt",
+  "date": "2024-05-11",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5750939",
+  "mainboard": [
+    {
+      "name": "Act of Treason",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Battle Hymn",
+      "count": 1
+    },
+    {
+      "name": "Beetleback Chief",
+      "count": 1
+    },
+    {
+      "name": "Blood Bairn",
+      "count": 1
+    },
+    {
+      "name": "Bloodthrone Vampire",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Carrier Thrall",
+      "count": 1
+    },
+    {
+      "name": "Carrion Feeder",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Corrupted Conviction",
+      "count": 1
+    },
+    {
+      "name": "Costly Plunder",
+      "count": 1
+    },
+    {
+      "name": "Dark-Dweller Oracle",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Defiant Salvager",
+      "count": 1
+    },
+    {
+      "name": "Diregraf Horde",
+      "count": 1
+    },
+    {
+      "name": "Doomed Dissenter",
+      "count": 1
+    },
+    {
+      "name": "Dragon Fodder",
+      "count": 1
+    },
+    {
+      "name": "Dread Drone",
+      "count": 1
+    },
+    {
+      "name": "Empty the Warrens",
+      "count": 1
+    },
+    {
+      "name": "Emrakul's Hatcher",
+      "count": 1
+    },
+    {
+      "name": "Exquisite Huntmaster",
+      "count": 1
+    },
+    {
+      "name": "Eyeblight Cullers",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Falkenrath Noble",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Goblin Instigator",
+      "count": 1
+    },
+    {
+      "name": "Goblin War Drums",
+      "count": 1
+    },
+    {
+      "name": "Goblin War Party",
+      "count": 1
+    },
+    {
+      "name": "Hijack",
+      "count": 1
+    },
+    {
+      "name": "Hordeling Outburst",
+      "count": 1
+    },
+    {
+      "name": "Impact Tremors",
+      "count": 1
+    },
+    {
+      "name": "Impulsive Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Kathari Bomber",
+      "count": 1
+    },
+    {
+      "name": "Krenko's Command",
+      "count": 1
+    },
+    {
+      "name": "Massive Raid",
+      "count": 1
+    },
+    {
+      "name": "Mirkwood Bats",
+      "count": 1
+    },
+    {
+      "name": "Mogg War Marshal",
+      "count": 1
+    },
+    {
+      "name": "Mordor Trebuchet",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 17
+    },
+    {
+      "name": "Murder",
+      "count": 1
+    },
+    {
+      "name": "Myr Sire",
+      "count": 1
+    },
+    {
+      "name": "Nantuko Husk",
+      "count": 1
+    },
+    {
+      "name": "Nested Shambler",
+      "count": 1
+    },
+    {
+      "name": "Outnumber",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Ghoul",
+      "count": 1
+    },
+    {
+      "name": "Putrid Goblin",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Signet",
+      "count": 1
+    },
+    {
+      "name": "Rapacious One",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Sparkspitter",
+      "count": 1
+    },
+    {
+      "name": "Sultai Emissary",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 18
+    },
+    {
+      "name": "Terminate",
+      "count": 1
+    },
+    {
+      "name": "Thatcher Revolt",
+      "count": 1
+    },
+    {
+      "name": "The Autonomous Furnace",
+      "count": 1
+    },
+    {
+      "name": "The Dross Pits",
+      "count": 1
+    },
+    {
+      "name": "Tiamat's Fanatics",
+      "count": 1
+    },
+    {
+      "name": "Tragic Slip",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Vampire Aristocrat",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Viscera Seer",
+      "count": 1
+    },
+    {
+      "name": "Witty Roastmaster",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Garna, Bloodfist of Keld",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Kjeldur"
+  ],
+  "hash": "806d2ea7fa2bedd8",
+  "viewCount": 1317,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 30,
+      "B": 33
+    },
+    "sourceCounts": {
+      "B": 20,
+      "R": 18
+    },
+    "landCount": 38,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 18
+      },
+      {
+        "name": "Mountain",
+        "count": 17
+      },
+      {
+        "name": "Bojuka Bog",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 66,
+      "totalCardCount": 66,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Rapacious One"
+}

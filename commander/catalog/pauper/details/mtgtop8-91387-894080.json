@@ -1,0 +1,207 @@
+{
+  "id": "mtgtop8-91387-894080",
+  "format": "pauper",
+  "name": "Balustrade Spy",
+  "archetype": "Balustrade Spy",
+  "colors": [
+    "B",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Balustrade Spy",
+    "Dread Return",
+    "Elves of Deep Shadow",
+    "Faerie Macabre",
+    "Flaring Pain",
+    "Forest",
+    "Gatecreeper Vine",
+    "Generous Ent",
+    "Healer of the Glade",
+    "Jack-o'-Lantern",
+    "Land Grant",
+    "Lead the Stampede",
+    "Lotleth Giant",
+    "Masked Vandal",
+    "Mesmeric Fiend",
+    "Nyxborn Hydra",
+    "Overgrown Battlement",
+    "Quirion Ranger",
+    "Sagu Wildling",
+    "Saruli Caretaker",
+    "Scattershot Archer",
+    "Swamp",
+    "Troll of Khazad-dûm",
+    "Undergrowth Leopard",
+    "Vitu-Ghazi Inspector",
+    "Wall of Roots",
+    "Winding Way"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91387&d=894080&f=PAU",
+  "mainboard": [
+    {
+      "name": "Balustrade Spy",
+      "count": 4
+    },
+    {
+      "name": "Dread Return",
+      "count": 2
+    },
+    {
+      "name": "Elves of Deep Shadow",
+      "count": 2
+    },
+    {
+      "name": "Forest",
+      "count": 3
+    },
+    {
+      "name": "Gatecreeper Vine",
+      "count": 2
+    },
+    {
+      "name": "Generous Ent",
+      "count": 4
+    },
+    {
+      "name": "Land Grant",
+      "count": 4
+    },
+    {
+      "name": "Lead the Stampede",
+      "count": 4
+    },
+    {
+      "name": "Lotleth Giant",
+      "count": 2
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 4
+    },
+    {
+      "name": "Mesmeric Fiend",
+      "count": 3
+    },
+    {
+      "name": "Nyxborn Hydra",
+      "count": 2
+    },
+    {
+      "name": "Overgrown Battlement",
+      "count": 4
+    },
+    {
+      "name": "Quirion Ranger",
+      "count": 2
+    },
+    {
+      "name": "Sagu Wildling",
+      "count": 4
+    },
+    {
+      "name": "Saruli Caretaker",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 1
+    },
+    {
+      "name": "Wall of Roots",
+      "count": 4
+    },
+    {
+      "name": "Winding Way",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Faerie Macabre",
+      "count": 2
+    },
+    {
+      "name": "Flaring Pain",
+      "count": 1
+    },
+    {
+      "name": "Healer of the Glade",
+      "count": 3
+    },
+    {
+      "name": "Jack-o'-Lantern",
+      "count": 1
+    },
+    {
+      "name": "Mesmeric Fiend",
+      "count": 1
+    },
+    {
+      "name": "Scattershot Archer",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Undergrowth Leopard",
+      "count": 2
+    },
+    {
+      "name": "Vitu-Ghazi Inspector",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "9a17d0f2d3e90ebd",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G"
+    ],
+    "pipCounts": {
+      "B": 14,
+      "G": 48
+    },
+    "sourceCounts": {
+      "G": 3,
+      "B": 1
+    },
+    "landCount": 4,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 3
+      },
+      {
+        "name": "Swamp",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lotleth Giant"
+}

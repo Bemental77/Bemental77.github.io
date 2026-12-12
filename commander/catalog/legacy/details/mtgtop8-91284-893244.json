@@ -1,0 +1,239 @@
+{
+  "id": "mtgtop8-91284-893244",
+  "format": "legacy",
+  "name": "Artifacts Blue",
+  "archetype": "Artifacts Blue",
+  "colors": [
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aether Spellbomb",
+    "Ancient Tomb",
+    "City of Traitors",
+    "Dismember",
+    "Displacer Kitten",
+    "Eldrazi Confluence",
+    "Emry, Lurker of the Loch",
+    "Ensnaring Bridge",
+    "Force of Negation",
+    "Force of Will",
+    "Ghost Vacuum",
+    "Grim Monolith",
+    "Island",
+    "Kappa Cannoneer",
+    "Karn, the Great Creator",
+    "Lion's Eye Diamond",
+    "Liquimetal Coating",
+    "Lotus Petal",
+    "Manifold Key",
+    "Mishra's Bauble",
+    "Mox Opal",
+    "Mycosynth Lattice",
+    "Otawara, Soaring City",
+    "Pithing Needle",
+    "Seat of the Synod",
+    "Shadowspear",
+    "Sink into Stupor",
+    "The Everflowing Well",
+    "The Stone Brain",
+    "Thought Monitor",
+    "Tormod's Crypt",
+    "Urza's Saga"
+  ],
+  "event": "Win a Grim Monolith @ Nagoya (Japan)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91284&d=893244&f=LE",
+  "mainboard": [
+    {
+      "name": "Aether Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "City of Traitors",
+      "count": 2
+    },
+    {
+      "name": "Displacer Kitten",
+      "count": 4
+    },
+    {
+      "name": "Emry, Lurker of the Loch",
+      "count": 3
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 1
+    },
+    {
+      "name": "Grim Monolith",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Kappa Cannoneer",
+      "count": 1
+    },
+    {
+      "name": "Karn, the Great Creator",
+      "count": 4
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Manifold Key",
+      "count": 1
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 2
+    },
+    {
+      "name": "Mox Opal",
+      "count": 4
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 2
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 4
+    },
+    {
+      "name": "Shadowspear",
+      "count": 1
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 2
+    },
+    {
+      "name": "The Everflowing Well",
+      "count": 1
+    },
+    {
+      "name": "Thought Monitor",
+      "count": 4
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dismember",
+      "count": 3
+    },
+    {
+      "name": "Eldrazi Confluence",
+      "count": 1
+    },
+    {
+      "name": "Ensnaring Bridge",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 3
+    },
+    {
+      "name": "Kappa Cannoneer",
+      "count": 1
+    },
+    {
+      "name": "Lion's Eye Diamond",
+      "count": 1
+    },
+    {
+      "name": "Liquimetal Coating",
+      "count": 1
+    },
+    {
+      "name": "Mycosynth Lattice",
+      "count": 1
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "The Stone Brain",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "b8df8c1bf6a9296c",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 25
+    },
+    "sourceCounts": {
+      "C": 10,
+      "U": 7
+    },
+    "landCount": 17,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "Seat of the Synod",
+        "count": 4
+      },
+      {
+        "name": "Urza's Saga",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Thought Monitor"
+}

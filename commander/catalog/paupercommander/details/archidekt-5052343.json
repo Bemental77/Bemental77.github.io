@@ -1,0 +1,460 @@
+{
+  "id": "archidekt-5052343",
+  "format": "paupercommander",
+  "name": "[Pauper EDH] ∙ Gutsy Leader",
+  "archetype": "[Pauper EDH] ∙ Gutsy Leader",
+  "colors": [
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abraded Bluffs",
+    "Akki Scrapchomper",
+    "Ancient Den",
+    "Angelic Purge",
+    "Ash Barrens",
+    "Beamtown Beatstick",
+    "Benevolent Bodyguard",
+    "Blacksmith's Skill",
+    "Blessed Hippogriff",
+    "Bloody Betrayal",
+    "Cabaretti Courtyard",
+    "Carrot Cake",
+    "Cathar Commando",
+    "Clockwork Percussionist",
+    "Collateral Damage",
+    "Command Tower",
+    "Crib Swap",
+    "Crimson Fleet Commodore",
+    "Dark-Dweller Oracle",
+    "Demand Answers",
+    "Doomed Traveler",
+    "Electric Revelation",
+    "Experimental Synthesizer",
+    "Faithless Looting",
+    "Flayer Husk",
+    "Fling",
+    "Genasi Enforcers",
+    "Glimpse the Impossible",
+    "Goblin Chirurgeon",
+    "Goblin Matron",
+    "Great Furnace",
+    "Gut, True Soul Zealot",
+    "Harried Spearguard",
+    "Highway Robbery",
+    "Hijack",
+    "Hunted Witness",
+    "Ichor Wellspring",
+    "Impact Tremors",
+    "Improvised Club",
+    "Impulsive Pilferer",
+    "Inspiring Leader",
+    "Kami of False Hope",
+    "Kuldotha Rebirth",
+    "Loran's Escape",
+    "Lorehold Campus",
+    "Lunarch Veteran",
+    "Makeshift Munitions",
+    "Mandibular Kite",
+    "Mogg War Marshal",
+    "Mountain",
+    "Mycosynth Wellspring",
+    "Myr Retriever",
+    "Nimblewright Schematic",
+    "Pack Attack",
+    "Path of Ancestry",
+    "Plains",
+    "Prismatic Strands",
+    "Prized Statue",
+    "Raise the Alarm",
+    "Rally at the Hornburg",
+    "Reckless Abandon",
+    "Reckless Impulse",
+    "Recommission",
+    "Remember the Fallen",
+    "Rootborn Defenses",
+    "Rustvale Bridge",
+    "Sacred Peaks",
+    "Springleaf Drum",
+    "Sticky Fingers",
+    "Suture Priest",
+    "Tentative Connection",
+    "Thraben Inspector",
+    "Voldaren Epicure",
+    "Wind-Scarred Crag",
+    "Wrangle",
+    "Wrenn's Resolve",
+    "Your Temple Is Under Attack"
+  ],
+  "event": "Archidekt",
+  "date": "2025-03-31",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5052343",
+  "mainboard": [
+    {
+      "name": "Abraded Bluffs",
+      "count": 1
+    },
+    {
+      "name": "Akki Scrapchomper",
+      "count": 1
+    },
+    {
+      "name": "Ancient Den",
+      "count": 1
+    },
+    {
+      "name": "Angelic Purge",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Beamtown Beatstick",
+      "count": 1
+    },
+    {
+      "name": "Benevolent Bodyguard",
+      "count": 1
+    },
+    {
+      "name": "Blacksmith's Skill",
+      "count": 1
+    },
+    {
+      "name": "Blessed Hippogriff",
+      "count": 1
+    },
+    {
+      "name": "Bloody Betrayal",
+      "count": 1
+    },
+    {
+      "name": "Cabaretti Courtyard",
+      "count": 1
+    },
+    {
+      "name": "Carrot Cake",
+      "count": 1
+    },
+    {
+      "name": "Cathar Commando",
+      "count": 1
+    },
+    {
+      "name": "Clockwork Percussionist",
+      "count": 1
+    },
+    {
+      "name": "Collateral Damage",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Crib Swap",
+      "count": 1
+    },
+    {
+      "name": "Crimson Fleet Commodore",
+      "count": 1
+    },
+    {
+      "name": "Dark-Dweller Oracle",
+      "count": 1
+    },
+    {
+      "name": "Demand Answers",
+      "count": 1
+    },
+    {
+      "name": "Doomed Traveler",
+      "count": 1
+    },
+    {
+      "name": "Electric Revelation",
+      "count": 1
+    },
+    {
+      "name": "Experimental Synthesizer",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Flayer Husk",
+      "count": 1
+    },
+    {
+      "name": "Fling",
+      "count": 1
+    },
+    {
+      "name": "Genasi Enforcers",
+      "count": 1
+    },
+    {
+      "name": "Glimpse the Impossible",
+      "count": 1
+    },
+    {
+      "name": "Goblin Chirurgeon",
+      "count": 1
+    },
+    {
+      "name": "Goblin Matron",
+      "count": 1
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "Harried Spearguard",
+      "count": 1
+    },
+    {
+      "name": "Highway Robbery",
+      "count": 1
+    },
+    {
+      "name": "Hijack",
+      "count": 1
+    },
+    {
+      "name": "Hunted Witness",
+      "count": 1
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Impact Tremors",
+      "count": 1
+    },
+    {
+      "name": "Improvised Club",
+      "count": 1
+    },
+    {
+      "name": "Impulsive Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Kami of False Hope",
+      "count": 1
+    },
+    {
+      "name": "Kuldotha Rebirth",
+      "count": 1
+    },
+    {
+      "name": "Loran's Escape",
+      "count": 1
+    },
+    {
+      "name": "Lorehold Campus",
+      "count": 1
+    },
+    {
+      "name": "Lunarch Veteran",
+      "count": 1
+    },
+    {
+      "name": "Makeshift Munitions",
+      "count": 1
+    },
+    {
+      "name": "Mandibular Kite",
+      "count": 1
+    },
+    {
+      "name": "Mogg War Marshal",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 14
+    },
+    {
+      "name": "Mycosynth Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Myr Retriever",
+      "count": 1
+    },
+    {
+      "name": "Nimblewright Schematic",
+      "count": 1
+    },
+    {
+      "name": "Pack Attack",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 11
+    },
+    {
+      "name": "Prismatic Strands",
+      "count": 1
+    },
+    {
+      "name": "Prized Statue",
+      "count": 1
+    },
+    {
+      "name": "Raise the Alarm",
+      "count": 1
+    },
+    {
+      "name": "Rally at the Hornburg",
+      "count": 1
+    },
+    {
+      "name": "Reckless Abandon",
+      "count": 1
+    },
+    {
+      "name": "Reckless Impulse",
+      "count": 1
+    },
+    {
+      "name": "Recommission",
+      "count": 1
+    },
+    {
+      "name": "Remember the Fallen",
+      "count": 1
+    },
+    {
+      "name": "Rootborn Defenses",
+      "count": 1
+    },
+    {
+      "name": "Rustvale Bridge",
+      "count": 1
+    },
+    {
+      "name": "Sacred Peaks",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Sticky Fingers",
+      "count": 1
+    },
+    {
+      "name": "Suture Priest",
+      "count": 1
+    },
+    {
+      "name": "Tentative Connection",
+      "count": 1
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 1
+    },
+    {
+      "name": "Voldaren Epicure",
+      "count": 1
+    },
+    {
+      "name": "Wind-Scarred Crag",
+      "count": 1
+    },
+    {
+      "name": "Wrangle",
+      "count": 1
+    },
+    {
+      "name": "Wrenn's Resolve",
+      "count": 1
+    },
+    {
+      "name": "Your Temple Is Under Attack",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Gut, True Soul Zealot",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Leader",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Aggro",
+    "Sacrifice",
+    "Tokens",
+    "by FomTooleries"
+  ],
+  "hash": "0932471b76de69f9",
+  "viewCount": 1085,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 35,
+      "W": 22
+    },
+    "sourceCounts": {
+      "R": 20,
+      "W": 17,
+      "C": 1
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 14
+      },
+      {
+        "name": "Plains",
+        "count": 11
+      },
+      {
+        "name": "Abraded Bluffs",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 75,
+      "totalCardCount": 75,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Blessed Hippogriff"
+}

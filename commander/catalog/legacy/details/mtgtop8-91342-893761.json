@@ -1,0 +1,264 @@
+{
+  "id": "mtgtop8-91342-893761",
+  "format": "legacy",
+  "name": "Dark Depths",
+  "archetype": "Dark Depths",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Badgermole Cub",
+    "Bojuka Bog",
+    "Boseiju, Who Endures",
+    "Choke",
+    "Collector Ouphe",
+    "Crop Rotation",
+    "Damping Sphere",
+    "Dark Depths",
+    "Doorkeeper Thrull",
+    "Dryad Arbor",
+    "Echoing Deeps",
+    "Elvish Reclaimer",
+    "Endurance",
+    "Flagstones of Trokair",
+    "Force of Vigor",
+    "Forest",
+    "Gaddock Teeg",
+    "Gaea's Cradle",
+    "Green Sun's Zenith",
+    "Icetill Explorer",
+    "Karakas",
+    "Keen-Eyed Curator",
+    "Knight of the Reliquary",
+    "Legolas's Quick Reflexes",
+    "Mox Diamond",
+    "Once Upon a Time",
+    "Plains",
+    "Savannah",
+    "Scythecat Cub",
+    "Sejiri Steppe",
+    "Swords to Plowshares",
+    "Sylvan Safekeeper",
+    "Talon Gates of Madara",
+    "The Tabernacle at Pendrell Vale",
+    "Thespian's Stage",
+    "Wasteland",
+    "Windswept Heath",
+    "Yavimaya, Cradle of Growth"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 7,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91342&d=893761&f=LE",
+  "mainboard": [
+    {
+      "name": "Badgermole Cub",
+      "count": 3
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 2
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 4
+    },
+    {
+      "name": "Dark Depths",
+      "count": 2
+    },
+    {
+      "name": "Dryad Arbor",
+      "count": 1
+    },
+    {
+      "name": "Echoing Deeps",
+      "count": 1
+    },
+    {
+      "name": "Elvish Reclaimer",
+      "count": 4
+    },
+    {
+      "name": "Flagstones of Trokair",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Gaddock Teeg",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Cradle",
+      "count": 1
+    },
+    {
+      "name": "Green Sun's Zenith",
+      "count": 4
+    },
+    {
+      "name": "Karakas",
+      "count": 1
+    },
+    {
+      "name": "Knight of the Reliquary",
+      "count": 4
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 3
+    },
+    {
+      "name": "Once Upon a Time",
+      "count": 3
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Savannah",
+      "count": 3
+    },
+    {
+      "name": "Scythecat Cub",
+      "count": 2
+    },
+    {
+      "name": "Sejiri Steppe",
+      "count": 1
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 4
+    },
+    {
+      "name": "Sylvan Safekeeper",
+      "count": 1
+    },
+    {
+      "name": "Talon Gates of Madara",
+      "count": 1
+    },
+    {
+      "name": "Thespian's Stage",
+      "count": 2
+    },
+    {
+      "name": "Wasteland",
+      "count": 3
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 4
+    },
+    {
+      "name": "Yavimaya, Cradle of Growth",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Choke",
+      "count": 1
+    },
+    {
+      "name": "Collector Ouphe",
+      "count": 1
+    },
+    {
+      "name": "Damping Sphere",
+      "count": 2
+    },
+    {
+      "name": "Doorkeeper Thrull",
+      "count": 2
+    },
+    {
+      "name": "Endurance",
+      "count": 2
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 3
+    },
+    {
+      "name": "Icetill Explorer",
+      "count": 1
+    },
+    {
+      "name": "Keen-Eyed Curator",
+      "count": 1
+    },
+    {
+      "name": "Legolas's Quick Reflexes",
+      "count": 1
+    },
+    {
+      "name": "The Tabernacle at Pendrell Vale",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "2da19449b6dea154",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 26,
+      "W": 9
+    },
+    "sourceCounts": {
+      "B": 1,
+      "G": 10,
+      "C": 6,
+      "W": 7
+    },
+    "landCount": 28,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Windswept Heath",
+        "count": 4
+      },
+      {
+        "name": "Savannah",
+        "count": 3
+      },
+      {
+        "name": "Wasteland",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 28,
+      "totalCardCount": 28,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Knight of the Reliquary"
+}

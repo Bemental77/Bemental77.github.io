@@ -1,0 +1,491 @@
+{
+  "id": "archidekt-12328452",
+  "format": "paupercommander",
+  "name": "[PDH] Bone-Cairn Butcher Mardu",
+  "archetype": "[PDH] Bone-Cairn Butcher Mardu",
+  "colors": [
+    "B",
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Altar's Reap",
+    "Angelic Gift",
+    "Angelic Purge",
+    "Anointer Priest",
+    "Arcane Signet",
+    "Ash Barrens",
+    "Ashnod's Altar",
+    "Aurora Champion",
+    "Beamtown Beatstick",
+    "Benevolent Bodyguard",
+    "Blessed Hippogriff",
+    "Bloodfell Caves",
+    "Bojuka Bog",
+    "Bone-Cairn Butcher",
+    "Bushmeat Poacher",
+    "Command Tower",
+    "Coordinated Maneuver",
+    "Corrupted Conviction",
+    "Crash Through",
+    "Crypt Rats",
+    "Deadly Dispute",
+    "Dragonback Lancer",
+    "Escape Tunnel",
+    "Eviscerator's Insight",
+    "Evolving Wilds",
+    "Faithless Looting",
+    "Falkenrath Noble",
+    "Family Reunion",
+    "Fanatical Devotion",
+    "Feed the Swarm",
+    "Fellwar Stone",
+    "Genasi Enforcers",
+    "Generous Gift",
+    "Heroic Charge",
+    "Impact Tremors",
+    "Lightning Bolt",
+    "Lorehold Campus",
+    "Mardu Banner",
+    "Mirkwood Bats",
+    "Molten Gatekeeper",
+    "Mortician Beetle",
+    "Mountain",
+    "Nadier's Nightblade",
+    "Night's Whisper",
+    "Nightblade Brigade",
+    "Ninth Bridge Patrol",
+    "Orcish Oriflamme",
+    "Oubliette",
+    "Path of Ancestry",
+    "Pestilence",
+    "Plains",
+    "Reckoner's Bargain",
+    "Reigning Victor",
+    "Rising Populace",
+    "Rush of Battle",
+    "Sadistic Glee",
+    "Scoured Barrens",
+    "Shattered Landscape",
+    "Shelter",
+    "Shock Brigade",
+    "Silverquill Campus",
+    "Snuff Out",
+    "Soul Warden",
+    "Spark Reaper",
+    "Sticky Fingers",
+    "Suture Priest",
+    "Swamp",
+    "Temur Battle Rage",
+    "Terminate",
+    "Terramorphic Expanse",
+    "Terror",
+    "Thermopod",
+    "Thought Vessel",
+    "Tramway Station",
+    "Village Rites",
+    "Viscera Seer",
+    "Volcanic Rush",
+    "Whispersilk Cloak",
+    "Wind-Scarred Crag",
+    "Witch's Cauldron",
+    "Witty Roastmaster",
+    "Wyrm's Crossing Patrol",
+    "Your Temple Is Under Attack"
+  ],
+  "event": "Archidekt",
+  "date": "2025-04-28",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/12328452",
+  "mainboard": [
+    {
+      "name": "Altar's Reap",
+      "count": 1
+    },
+    {
+      "name": "Angelic Gift",
+      "count": 1
+    },
+    {
+      "name": "Angelic Purge",
+      "count": 1
+    },
+    {
+      "name": "Anointer Priest",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Ashnod's Altar",
+      "count": 1
+    },
+    {
+      "name": "Aurora Champion",
+      "count": 1
+    },
+    {
+      "name": "Beamtown Beatstick",
+      "count": 1
+    },
+    {
+      "name": "Benevolent Bodyguard",
+      "count": 1
+    },
+    {
+      "name": "Blessed Hippogriff",
+      "count": 1
+    },
+    {
+      "name": "Bloodfell Caves",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bushmeat Poacher",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Coordinated Maneuver",
+      "count": 1
+    },
+    {
+      "name": "Corrupted Conviction",
+      "count": 1
+    },
+    {
+      "name": "Crash Through",
+      "count": 1
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Dragonback Lancer",
+      "count": 1
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Eviscerator's Insight",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Falkenrath Noble",
+      "count": 1
+    },
+    {
+      "name": "Family Reunion",
+      "count": 1
+    },
+    {
+      "name": "Fanatical Devotion",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Genasi Enforcers",
+      "count": 1
+    },
+    {
+      "name": "Generous Gift",
+      "count": 1
+    },
+    {
+      "name": "Heroic Charge",
+      "count": 1
+    },
+    {
+      "name": "Impact Tremors",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Lorehold Campus",
+      "count": 1
+    },
+    {
+      "name": "Mardu Banner",
+      "count": 1
+    },
+    {
+      "name": "Mirkwood Bats",
+      "count": 1
+    },
+    {
+      "name": "Molten Gatekeeper",
+      "count": 1
+    },
+    {
+      "name": "Mortician Beetle",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 6
+    },
+    {
+      "name": "Nadier's Nightblade",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Nightblade Brigade",
+      "count": 1
+    },
+    {
+      "name": "Ninth Bridge Patrol",
+      "count": 1
+    },
+    {
+      "name": "Orcish Oriflamme",
+      "count": 1
+    },
+    {
+      "name": "Oubliette",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 7
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 1
+    },
+    {
+      "name": "Reigning Victor",
+      "count": 1
+    },
+    {
+      "name": "Rising Populace",
+      "count": 1
+    },
+    {
+      "name": "Rush of Battle",
+      "count": 1
+    },
+    {
+      "name": "Sadistic Glee",
+      "count": 1
+    },
+    {
+      "name": "Scoured Barrens",
+      "count": 1
+    },
+    {
+      "name": "Shattered Landscape",
+      "count": 1
+    },
+    {
+      "name": "Shelter",
+      "count": 1
+    },
+    {
+      "name": "Shock Brigade",
+      "count": 1
+    },
+    {
+      "name": "Silverquill Campus",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Soul Warden",
+      "count": 1
+    },
+    {
+      "name": "Spark Reaper",
+      "count": 1
+    },
+    {
+      "name": "Sticky Fingers",
+      "count": 1
+    },
+    {
+      "name": "Suture Priest",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 7
+    },
+    {
+      "name": "Temur Battle Rage",
+      "count": 1
+    },
+    {
+      "name": "Terminate",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Terror",
+      "count": 1
+    },
+    {
+      "name": "Thermopod",
+      "count": 1
+    },
+    {
+      "name": "Thought Vessel",
+      "count": 1
+    },
+    {
+      "name": "Tramway Station",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Viscera Seer",
+      "count": 1
+    },
+    {
+      "name": "Volcanic Rush",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Wind-Scarred Crag",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cauldron",
+      "count": 1
+    },
+    {
+      "name": "Witty Roastmaster",
+      "count": 1
+    },
+    {
+      "name": "Wyrm's Crossing Patrol",
+      "count": 1
+    },
+    {
+      "name": "Your Temple Is Under Attack",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Bone-Cairn Butcher",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Omega_2099"
+  ],
+  "hash": "08edff233179c616",
+  "viewCount": 1288,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 27,
+      "W": 23,
+      "R": 16
+    },
+    "sourceCounts": {
+      "C": 2,
+      "B": 12,
+      "R": 10,
+      "W": 11
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 7
+      },
+      {
+        "name": "Swamp",
+        "count": 7
+      },
+      {
+        "name": "Mountain",
+        "count": 6
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 82,
+      "totalCardCount": 82,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Reigning Victor"
+}

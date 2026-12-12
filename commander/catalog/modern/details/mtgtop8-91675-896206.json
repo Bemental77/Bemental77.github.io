@@ -1,0 +1,244 @@
+{
+  "id": "mtgtop8-91675-896206",
+  "format": "modern",
+  "name": "4/5c Birthing Ritual Value",
+  "archetype": "4/5c Birthing Ritual Value",
+  "colors": [
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-major-events"
+  ],
+  "cardNames": [
+    "Birthing Ritual",
+    "Breeding Pool",
+    "Commercial District",
+    "Elesh Norn, Mother of Machines",
+    "Endurance",
+    "Force of Negation",
+    "Force of Vigor",
+    "Gemstone Caverns",
+    "Hallowed Fountain",
+    "Incubation / Incongruity",
+    "Leyline Binding",
+    "Meticulous Archive",
+    "Misty Rainforest",
+    "Mystical Dispute",
+    "Obsidian Charmaw",
+    "Omnath, Locus of Creation",
+    "Quantum Riddler",
+    "Scalding Tarn",
+    "Seasoned Cryomancer",
+    "Shardless Agent",
+    "Snow-Covered Forest",
+    "Snow-Covered Island",
+    "Snow-Covered Plains",
+    "Solitude",
+    "Steam Vents",
+    "Stomping Ground",
+    "Subtlety",
+    "Twinshot Sniper",
+    "Windswept Heath",
+    "Witch Enchanter",
+    "Yasharn, Implacable Earth",
+    "Ziatora's Proving Ground"
+  ],
+  "event": "Champions Cup Final @ BIG MAGIC (Yokohama, Japan)",
+  "date": "2026-10-03",
+  "placement": 17,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91675&d=896206&f=MO",
+  "mainboard": [
+    {
+      "name": "Birthing Ritual",
+      "count": 4
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 1
+    },
+    {
+      "name": "Commercial District",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 4
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 1
+    },
+    {
+      "name": "Incubation / Incongruity",
+      "count": 2
+    },
+    {
+      "name": "Leyline Binding",
+      "count": 4
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 4
+    },
+    {
+      "name": "Obsidian Charmaw",
+      "count": 2
+    },
+    {
+      "name": "Omnath, Locus of Creation",
+      "count": 4
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 4
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 3
+    },
+    {
+      "name": "Seasoned Cryomancer",
+      "count": 2
+    },
+    {
+      "name": "Shardless Agent",
+      "count": 4
+    },
+    {
+      "name": "Snow-Covered Forest",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Plains",
+      "count": 1
+    },
+    {
+      "name": "Steam Vents",
+      "count": 1
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 1
+    },
+    {
+      "name": "Subtlety",
+      "count": 4
+    },
+    {
+      "name": "Twinshot Sniper",
+      "count": 1
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 4
+    },
+    {
+      "name": "Witch Enchanter",
+      "count": 3
+    },
+    {
+      "name": "Yasharn, Implacable Earth",
+      "count": 1
+    },
+    {
+      "name": "Ziatora's Proving Ground",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Elesh Norn, Mother of Machines",
+      "count": 1
+    },
+    {
+      "name": "Endurance",
+      "count": 3
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 2
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 3
+    },
+    {
+      "name": "Obsidian Charmaw",
+      "count": 2
+    },
+    {
+      "name": "Solitude",
+      "count": 1
+    },
+    {
+      "name": "Twinshot Sniper",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "a88aaefe9fb096d8",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 17,
+      "U": 40,
+      "W": 12,
+      "R": 9
+    },
+    "sourceCounts": {
+      "G": 4,
+      "U": 5,
+      "R": 3,
+      "W": 3
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Misty Rainforest",
+        "count": 4
+      },
+      {
+        "name": "Windswept Heath",
+        "count": 4
+      },
+      {
+        "name": "Scalding Tarn",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-card-artifact+local-scryfall-bulk",
+      "resolvedCardCount": 26,
+      "totalCardCount": 26,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Leyline Binding"
+}

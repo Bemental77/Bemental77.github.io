@@ -1,0 +1,267 @@
+{
+  "id": "mtgtop8-91386-894061",
+  "format": "legacy",
+  "name": "Lands",
+  "archetype": "Lands",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Tomb",
+    "Blast Zone",
+    "Bojuka Bog",
+    "Boseiju, Who Endures",
+    "Crop Rotation",
+    "Damping Sphere",
+    "Dark Depths",
+    "Disruptor Flute",
+    "Echoing Deeps",
+    "Expedition Map",
+    "Exploration",
+    "Force of Vigor",
+    "Forest",
+    "Gamble",
+    "Ghost Quarter",
+    "Glacial Chasm",
+    "Grafdigger's Cage",
+    "Grove of the Burnwillows",
+    "Haywire Mite",
+    "Karakas",
+    "Life from the Loam",
+    "Maze of Ith",
+    "Mox Diamond",
+    "Petrified Hamlet",
+    "Pithing Needle",
+    "Punishing Fire",
+    "Pyroblast",
+    "Shadowspear",
+    "Soul-Guide Lantern",
+    "Sphere of Resistance",
+    "Taiga",
+    "Talon Gates of Madara",
+    "The Tabernacle at Pendrell Vale",
+    "Thespian's Stage",
+    "Urza's Saga",
+    "Wasteland",
+    "Wooded Foothills",
+    "Yavimaya, Cradle of Growth"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 4,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91386&d=894061&f=LE",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Blast Zone",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 2
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 4
+    },
+    {
+      "name": "Dark Depths",
+      "count": 2
+    },
+    {
+      "name": "Echoing Deeps",
+      "count": 1
+    },
+    {
+      "name": "Expedition Map",
+      "count": 1
+    },
+    {
+      "name": "Exploration",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Gamble",
+      "count": 3
+    },
+    {
+      "name": "Ghost Quarter",
+      "count": 1
+    },
+    {
+      "name": "Grove of the Burnwillows",
+      "count": 3
+    },
+    {
+      "name": "Karakas",
+      "count": 1
+    },
+    {
+      "name": "Life from the Loam",
+      "count": 4
+    },
+    {
+      "name": "Maze of Ith",
+      "count": 2
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 4
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 1
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Punishing Fire",
+      "count": 2
+    },
+    {
+      "name": "Shadowspear",
+      "count": 1
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    },
+    {
+      "name": "Taiga",
+      "count": 2
+    },
+    {
+      "name": "Talon Gates of Madara",
+      "count": 1
+    },
+    {
+      "name": "The Tabernacle at Pendrell Vale",
+      "count": 1
+    },
+    {
+      "name": "Thespian's Stage",
+      "count": 4
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 4
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 1
+    },
+    {
+      "name": "Yavimaya, Cradle of Growth",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Damping Sphere",
+      "count": 2
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 3
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 2
+    },
+    {
+      "name": "Glacial Chasm",
+      "count": 1
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 1
+    },
+    {
+      "name": "Haywire Mite",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 3
+    },
+    {
+      "name": "Sphere of Resistance",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "07cdf7f9f3b99c3b",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 12,
+      "R": 5
+    },
+    "sourceCounts": {
+      "C": 17,
+      "B": 1,
+      "G": 7,
+      "W": 1,
+      "R": 2
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Thespian's Stage",
+        "count": 4
+      },
+      {
+        "name": "Urza's Saga",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 30,
+      "totalCardCount": 30,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Life from the Loam"
+}

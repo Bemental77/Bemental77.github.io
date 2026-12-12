@@ -1,0 +1,222 @@
+{
+  "id": "mtgtop8-89807-881557",
+  "format": "pioneer",
+  "name": "Mono Black Control",
+  "archetype": "Mono Black Control",
+  "colors": [
+    "B",
+    "C"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Archenemy's Charm",
+    "Bitter Triumph",
+    "Castle Locthwain",
+    "Day of Black Sun",
+    "Duress",
+    "Fatal Push",
+    "Ghost Vacuum",
+    "Gifted Aetherborn",
+    "Go Blank",
+    "Go for the Throat",
+    "Gollum, Riddle Master",
+    "Graveyard Trespasser",
+    "Hive of the Eye Tyrant",
+    "Invoke Despair",
+    "Mutavault",
+    "Petrified Hamlet",
+    "Ray of Enfeeblement",
+    "Scavenger Regent",
+    "Sheoldred, the Apocalypse",
+    "Shoot the Sheriff",
+    "Strategic Betrayal",
+    "Swamp",
+    "Takenuma, Abandoned Mire",
+    "The Soul Stone",
+    "Thoughtseize",
+    "Torpor Orb",
+    "Unholy Annex / Ritual Chamber",
+    "Urborg, Tomb of Yawgmoth",
+    "Weathered Runestone"
+  ],
+  "event": "Summer Sun's Zenith Qualifier @ TC (Tokyo, Japan)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89807&d=881557&f=PI",
+  "mainboard": [
+    {
+      "name": "Bitter Triumph",
+      "count": 2
+    },
+    {
+      "name": "Castle Locthwain",
+      "count": 3
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Gifted Aetherborn",
+      "count": 4
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Gollum, Riddle Master",
+      "count": 3
+    },
+    {
+      "name": "Graveyard Trespasser",
+      "count": 4
+    },
+    {
+      "name": "Hive of the Eye Tyrant",
+      "count": 1
+    },
+    {
+      "name": "Invoke Despair",
+      "count": 1
+    },
+    {
+      "name": "Mutavault",
+      "count": 4
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 2
+    },
+    {
+      "name": "Scavenger Regent",
+      "count": 1
+    },
+    {
+      "name": "Sheoldred, the Apocalypse",
+      "count": 3
+    },
+    {
+      "name": "Shoot the Sheriff",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 13
+    },
+    {
+      "name": "Takenuma, Abandoned Mire",
+      "count": 1
+    },
+    {
+      "name": "The Soul Stone",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Unholy Annex / Ritual Chamber",
+      "count": 4
+    },
+    {
+      "name": "Urborg, Tomb of Yawgmoth",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Archenemy's Charm",
+      "count": 1
+    },
+    {
+      "name": "Day of Black Sun",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 1
+    },
+    {
+      "name": "Go Blank",
+      "count": 2
+    },
+    {
+      "name": "Invoke Despair",
+      "count": 2
+    },
+    {
+      "name": "Ray of Enfeeblement",
+      "count": 2
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 1
+    },
+    {
+      "name": "Torpor Orb",
+      "count": 1
+    },
+    {
+      "name": "Weathered Runestone",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "aeb9e2bf28a59e26",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C"
+    ],
+    "pipCounts": {
+      "B": 53
+    },
+    "sourceCounts": {
+      "B": 19,
+      "C": 6
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 13
+      },
+      {
+        "name": "Mutavault",
+        "count": 4
+      },
+      {
+        "name": "Castle Locthwain",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-card-artifact+local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Invoke Despair"
+}

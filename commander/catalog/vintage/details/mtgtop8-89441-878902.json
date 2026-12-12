@@ -1,0 +1,227 @@
+{
+  "id": "mtgtop8-89441-878902",
+  "format": "vintage",
+  "name": "Dragon Stompy",
+  "archetype": "Dragon Stompy",
+  "colors": [
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Ancient Tomb",
+    "Black Lotus",
+    "Blood Moon",
+    "Broadside Bombardiers",
+    "By Force",
+    "Chalice of the Void",
+    "City of Traitors",
+    "Fable of the Mirror-Breaker",
+    "Fury",
+    "Grafdigger's Cage",
+    "Hexing Squelcher",
+    "Karn, the Great Creator",
+    "Leyline of the Void",
+    "Magus of the Moon",
+    "Mana Crypt",
+    "Mountain",
+    "Mox Ruby",
+    "Null Rod",
+    "Pyroblast",
+    "Shatterskull Smashing",
+    "Simian Spirit Guide",
+    "Sol Ring",
+    "Sundering Eruption",
+    "The One Ring",
+    "Trinisphere",
+    "Unchained Berserker",
+    "Urza's Saga",
+    "Vexing Bauble",
+    "Void Mirror"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 10,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89441&d=878902&f=VI",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Black Lotus",
+      "count": 1
+    },
+    {
+      "name": "Blood Moon",
+      "count": 3
+    },
+    {
+      "name": "Broadside Bombardiers",
+      "count": 3
+    },
+    {
+      "name": "Chalice of the Void",
+      "count": 1
+    },
+    {
+      "name": "City of Traitors",
+      "count": 4
+    },
+    {
+      "name": "Fable of the Mirror-Breaker",
+      "count": 4
+    },
+    {
+      "name": "Fury",
+      "count": 4
+    },
+    {
+      "name": "Hexing Squelcher",
+      "count": 3
+    },
+    {
+      "name": "Karn, the Great Creator",
+      "count": 1
+    },
+    {
+      "name": "Magus of the Moon",
+      "count": 4
+    },
+    {
+      "name": "Mana Crypt",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 4
+    },
+    {
+      "name": "Mox Ruby",
+      "count": 1
+    },
+    {
+      "name": "Null Rod",
+      "count": 2
+    },
+    {
+      "name": "Shatterskull Smashing",
+      "count": 3
+    },
+    {
+      "name": "Simian Spirit Guide",
+      "count": 4
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Sundering Eruption",
+      "count": 4
+    },
+    {
+      "name": "The One Ring",
+      "count": 2
+    },
+    {
+      "name": "Trinisphere",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    },
+    {
+      "name": "Void Mirror",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "By Force",
+      "count": 1
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 1
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 4
+    },
+    {
+      "name": "Null Rod",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 2
+    },
+    {
+      "name": "The One Ring",
+      "count": 1
+    },
+    {
+      "name": "Unchained Berserker",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "3f4b28df79f6f705",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 39
+    },
+    "sourceCounts": {
+      "C": 9,
+      "R": 4
+    },
+    "landCount": 13,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "City of Traitors",
+        "count": 4
+      },
+      {
+        "name": "Mountain",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [
+        "Black Lotus",
+        "Mana Crypt",
+        "Mox Ruby"
+      ],
+      "complete": false
+    }
+  },
+  "artCard": "Fury"
+}

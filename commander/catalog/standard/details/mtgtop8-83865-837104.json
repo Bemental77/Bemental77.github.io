@@ -1,0 +1,172 @@
+{
+  "id": "mtgtop8-83865-837104",
+  "format": "standard",
+  "name": "Mono Blue Control",
+  "archetype": "Mono Blue Control",
+  "colors": [
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Aetherize",
+    "Agna Qel'a",
+    "Annul",
+    "Bounce Off",
+    "Confounding Riddle",
+    "Consult the Star Charts",
+    "Eddymurk Crab",
+    "Eluge, the Shoreless Sea",
+    "Get Out",
+    "Glen Elendra's Answer",
+    "Hydro-Man, Fluid Felon",
+    "Island",
+    "Octopus Form",
+    "Opt",
+    "Sleight of Hand",
+    "Soul-Guide Lantern",
+    "Spell Snare",
+    "Spider-Sense",
+    "Sunderflock",
+    "Three Steps Ahead",
+    "Unsummon",
+    "Winternight Stories"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=83865&d=837104&f=ST",
+  "mainboard": [
+    {
+      "name": "Agna Qel'a",
+      "count": 1
+    },
+    {
+      "name": "Bounce Off",
+      "count": 4
+    },
+    {
+      "name": "Confounding Riddle",
+      "count": 1
+    },
+    {
+      "name": "Consult the Star Charts",
+      "count": 3
+    },
+    {
+      "name": "Eddymurk Crab",
+      "count": 4
+    },
+    {
+      "name": "Eluge, the Shoreless Sea",
+      "count": 3
+    },
+    {
+      "name": "Get Out",
+      "count": 3
+    },
+    {
+      "name": "Hydro-Man, Fluid Felon",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 19
+    },
+    {
+      "name": "Opt",
+      "count": 4
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 4
+    },
+    {
+      "name": "Sunderflock",
+      "count": 4
+    },
+    {
+      "name": "Three Steps Ahead",
+      "count": 3
+    },
+    {
+      "name": "Unsummon",
+      "count": 2
+    },
+    {
+      "name": "Winternight Stories",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Aetherize",
+      "count": 2
+    },
+    {
+      "name": "Annul",
+      "count": 2
+    },
+    {
+      "name": "Glen Elendra's Answer",
+      "count": 3
+    },
+    {
+      "name": "Octopus Form",
+      "count": 1
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 3
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "Spider-Sense",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "b1bb3f31d5f13fab",
+  "manaProfile": {
+    "colors": [
+      "U"
+    ],
+    "pipCounts": {
+      "U": 59
+    },
+    "sourceCounts": {
+      "U": 20
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 19
+      },
+      {
+        "name": "Agna Qel'a",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 15,
+      "totalCardCount": 15,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Sunderflock"
+}

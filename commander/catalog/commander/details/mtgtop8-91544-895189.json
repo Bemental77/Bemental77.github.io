@@ -1,0 +1,573 @@
+{
+  "id": "mtgtop8-91544-895189",
+  "format": "commander",
+  "name": "Lyse Hext",
+  "archetype": "Lyse Hext",
+  "colors": [
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Abstergo Entertainment",
+    "Adarkar Wastes",
+    "Aetherflux Reservoir",
+    "Ancient Den",
+    "Ancient Tomb",
+    "Arcane Denial",
+    "Arcane Signet",
+    "Arid Mesa",
+    "Avatar's Wrath",
+    "Calamity's Wake",
+    "Cavern of Souls",
+    "Chain of Vapor",
+    "Chromatic Orrery",
+    "Chrome Mox",
+    "Command Tower",
+    "Commandeer",
+    "Day's Undoing",
+    "Delay",
+    "Displacement Wave",
+    "Displacer Kitten",
+    "Dovin's Veto",
+    "Dramatic Reversal",
+    "Echo of Eons",
+    "Enlightened Tutor",
+    "Esper Sentinel",
+    "Exotic Orchard",
+    "Fellwar Stone",
+    "Fierce Guardianship",
+    "Flash Photography",
+    "Flooded Strand",
+    "Flusterstorm",
+    "Force of Negation",
+    "Force of Will",
+    "Gemstone Caverns",
+    "Gleaming Splendor",
+    "Grand Abolisher",
+    "Grim Monolith",
+    "Hallowed Fountain",
+    "Hidden Strings",
+    "Imposter Mech",
+    "Inventors' Fair",
+    "Irma, Part-Time Mutant",
+    "Island",
+    "Lost Jitte",
+    "Lotus Petal",
+    "Lyse Hext",
+    "Mana Vault",
+    "Manifold Key",
+    "Marsh Flats",
+    "Mental Misstep",
+    "Meticulous Archive",
+    "Mindbreak Trap",
+    "Mirrormade",
+    "Misdirection",
+    "Misty Rainforest",
+    "Mox Amber",
+    "Mox Diamond",
+    "Mox Opal",
+    "Mystic Forge",
+    "Mystic Remora",
+    "Nexus of Fate",
+    "Orim's Chant",
+    "Otawara, Soaring City",
+    "Paradoxical Outcome",
+    "Plains",
+    "Polluted Delta",
+    "Ranger-Captain of Eos",
+    "Reprieve",
+    "Rhystic Study",
+    "Scour for Scrap",
+    "Sea of Clouds",
+    "Search for Glory",
+    "Seat of the Synod",
+    "Sensei's Divining Top",
+    "Silence",
+    "Sink into Stupor",
+    "Smothering Tithe",
+    "Sol Ring",
+    "Solve the Equation",
+    "Spire of Industry",
+    "Springleaf Drum",
+    "Starting Town",
+    "Super State",
+    "Swan Song",
+    "Talisman of Progress",
+    "Tataru Taru",
+    "Teferi, Time Raveler",
+    "Tezzeret, Cruel Captain",
+    "The Mind Stone",
+    "The One Ring",
+    "The Reality Chip",
+    "This Town Ain't Big Enough",
+    "Timetwister",
+    "Tundra",
+    "Urza's Saga",
+    "Valley Floodcaller",
+    "Voltaic Key",
+    "Wan Shi Tong, Librarian",
+    "Whir of Invention",
+    "Windfall"
+  ],
+  "event": "cEDH Impromptu: Fulgur Percutiens @ Midgar Market TCG (Benbrook, TX)",
+  "date": "2026-09-20",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91544&d=895189&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Abstergo Entertainment",
+      "count": 1
+    },
+    {
+      "name": "Adarkar Wastes",
+      "count": 1
+    },
+    {
+      "name": "Aetherflux Reservoir",
+      "count": 1
+    },
+    {
+      "name": "Ancient Den",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 1
+    },
+    {
+      "name": "Avatar's Wrath",
+      "count": 1
+    },
+    {
+      "name": "Calamity's Wake",
+      "count": 1
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Chain of Vapor",
+      "count": 1
+    },
+    {
+      "name": "Chromatic Orrery",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commandeer",
+      "count": 1
+    },
+    {
+      "name": "Day's Undoing",
+      "count": 1
+    },
+    {
+      "name": "Delay",
+      "count": 1
+    },
+    {
+      "name": "Displacement Wave",
+      "count": 1
+    },
+    {
+      "name": "Displacer Kitten",
+      "count": 1
+    },
+    {
+      "name": "Dovin's Veto",
+      "count": 1
+    },
+    {
+      "name": "Dramatic Reversal",
+      "count": 1
+    },
+    {
+      "name": "Echo of Eons",
+      "count": 1
+    },
+    {
+      "name": "Enlightened Tutor",
+      "count": 1
+    },
+    {
+      "name": "Esper Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Exotic Orchard",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Fierce Guardianship",
+      "count": 1
+    },
+    {
+      "name": "Flash Photography",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Gleaming Splendor",
+      "count": 1
+    },
+    {
+      "name": "Grand Abolisher",
+      "count": 1
+    },
+    {
+      "name": "Grim Monolith",
+      "count": 1
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 1
+    },
+    {
+      "name": "Hidden Strings",
+      "count": 1
+    },
+    {
+      "name": "Imposter Mech",
+      "count": 1
+    },
+    {
+      "name": "Inventors' Fair",
+      "count": 1
+    },
+    {
+      "name": "Irma, Part-Time Mutant",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Lost Jitte",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Manifold Key",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 1
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 1
+    },
+    {
+      "name": "Mirrormade",
+      "count": 1
+    },
+    {
+      "name": "Misdirection",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Mox Amber",
+      "count": 1
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 1
+    },
+    {
+      "name": "Mystic Forge",
+      "count": 1
+    },
+    {
+      "name": "Mystic Remora",
+      "count": 1
+    },
+    {
+      "name": "Nexus of Fate",
+      "count": 1
+    },
+    {
+      "name": "Orim's Chant",
+      "count": 1
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Paradoxical Outcome",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Ranger-Captain of Eos",
+      "count": 1
+    },
+    {
+      "name": "Reprieve",
+      "count": 1
+    },
+    {
+      "name": "Rhystic Study",
+      "count": 1
+    },
+    {
+      "name": "Scour for Scrap",
+      "count": 1
+    },
+    {
+      "name": "Sea of Clouds",
+      "count": 1
+    },
+    {
+      "name": "Search for Glory",
+      "count": 1
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 1
+    },
+    {
+      "name": "Sensei's Divining Top",
+      "count": 1
+    },
+    {
+      "name": "Silence",
+      "count": 1
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 1
+    },
+    {
+      "name": "Smothering Tithe",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Solve the Equation",
+      "count": 1
+    },
+    {
+      "name": "Spire of Industry",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Starting Town",
+      "count": 1
+    },
+    {
+      "name": "Super State",
+      "count": 1
+    },
+    {
+      "name": "Swan Song",
+      "count": 1
+    },
+    {
+      "name": "Talisman of Progress",
+      "count": 1
+    },
+    {
+      "name": "Tataru Taru",
+      "count": 1
+    },
+    {
+      "name": "Teferi, Time Raveler",
+      "count": 1
+    },
+    {
+      "name": "Tezzeret, Cruel Captain",
+      "count": 1
+    },
+    {
+      "name": "The Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "The One Ring",
+      "count": 1
+    },
+    {
+      "name": "The Reality Chip",
+      "count": 1
+    },
+    {
+      "name": "This Town Ain't Big Enough",
+      "count": 1
+    },
+    {
+      "name": "Timetwister",
+      "count": 1
+    },
+    {
+      "name": "Tundra",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Valley Floodcaller",
+      "count": 1
+    },
+    {
+      "name": "Voltaic Key",
+      "count": 1
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 1
+    },
+    {
+      "name": "Whir of Invention",
+      "count": 1
+    },
+    {
+      "name": "Windfall",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Lyse Hext",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "74ddabbcdc2a5070",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 52,
+      "W": 19
+    },
+    "sourceCounts": {
+      "W": 6,
+      "C": 3,
+      "U": 7
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Abstergo Entertainment",
+        "count": 1
+      },
+      {
+        "name": "Adarkar Wastes",
+        "count": 1
+      },
+      {
+        "name": "Ancient Den",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 99,
+      "totalCardCount": 99,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Chromatic Orrery"
+}

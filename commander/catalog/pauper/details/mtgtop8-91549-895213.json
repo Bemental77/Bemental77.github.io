@@ -1,0 +1,196 @@
+{
+  "id": "mtgtop8-91549-895213",
+  "format": "pauper",
+  "name": "Dimir Terror",
+  "archetype": "Dimir Terror",
+  "colors": [
+    "B",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abandon Attachments",
+    "Annul",
+    "Arms of Hadar",
+    "Blue Elemental Blast",
+    "Brainstorm",
+    "Cast Down",
+    "Contaminated Aquifer",
+    "Counterspell",
+    "Gurmag Angler",
+    "Ice Tunnel",
+    "Island",
+    "Lórien Revealed",
+    "Mental Note",
+    "Nihil Spellbomb",
+    "Ponder",
+    "Rotten Reunion",
+    "Sneaky Snacker",
+    "Snuff Out",
+    "Spell Pierce",
+    "Steel Sabotage",
+    "Suffocating Fumes",
+    "Thorn of the Black Rose",
+    "Thought Scour",
+    "Tolarian Terror",
+    "Unexpected Fangs"
+  ],
+  "event": "3° Tappa Lega Narni @ The Player Inn Ludopub (Narni Scalo, Italy)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91549&d=895213&f=PAU",
+  "mainboard": [
+    {
+      "name": "Abandon Attachments",
+      "count": 3
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Contaminated Aquifer",
+      "count": 4
+    },
+    {
+      "name": "Counterspell",
+      "count": 4
+    },
+    {
+      "name": "Gurmag Angler",
+      "count": 2
+    },
+    {
+      "name": "Ice Tunnel",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 10
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 4
+    },
+    {
+      "name": "Mental Note",
+      "count": 3
+    },
+    {
+      "name": "Ponder",
+      "count": 3
+    },
+    {
+      "name": "Sneaky Snacker",
+      "count": 4
+    },
+    {
+      "name": "Snuff Out",
+      "count": 4
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 3
+    },
+    {
+      "name": "Suffocating Fumes",
+      "count": 1
+    },
+    {
+      "name": "Thought Scour",
+      "count": 4
+    },
+    {
+      "name": "Tolarian Terror",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 2
+    },
+    {
+      "name": "Arms of Hadar",
+      "count": 2
+    },
+    {
+      "name": "Blue Elemental Blast",
+      "count": 4
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 2
+    },
+    {
+      "name": "Rotten Reunion",
+      "count": 1
+    },
+    {
+      "name": "Steel Sabotage",
+      "count": 2
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Fangs",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "558c7a44b89aa524",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 44,
+      "R": 3,
+      "B": 12
+    },
+    "sourceCounts": {
+      "B": 6,
+      "U": 16
+    },
+    "landCount": 16,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 10
+      },
+      {
+        "name": "Contaminated Aquifer",
+        "count": 4
+      },
+      {
+        "name": "Ice Tunnel",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Tolarian Terror"
+}

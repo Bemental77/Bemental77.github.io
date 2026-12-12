@@ -1,0 +1,213 @@
+{
+  "id": "mtgtop8-90045-883450",
+  "format": "pioneer",
+  "name": "Izzet Control",
+  "archetype": "Izzet Control",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Burst Lightning",
+    "Change the Equation",
+    "Consider",
+    "Eddymurk Crab",
+    "Fading Hope",
+    "Fiery Impulse",
+    "Hearth Elemental",
+    "Island",
+    "Mystical Dispute",
+    "Opt",
+    "Prismari Charm",
+    "Reckoner Bankbuster",
+    "Redcap Melee",
+    "Riverglide Pathway",
+    "Riverpyre Verge",
+    "Shivan Reef",
+    "Sleight of Hand",
+    "Soul-Guide Lantern",
+    "Spell Snare",
+    "Spirebluff Canal",
+    "Steam Vents",
+    "Stormwing Entity",
+    "Stubborn Denial",
+    "Sunderflock",
+    "Traumatic Critique",
+    "Winternight Stories"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 15,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90045&d=883450&f=PI",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Burst Lightning",
+      "count": 1
+    },
+    {
+      "name": "Consider",
+      "count": 4
+    },
+    {
+      "name": "Eddymurk Crab",
+      "count": 4
+    },
+    {
+      "name": "Fading Hope",
+      "count": 2
+    },
+    {
+      "name": "Fiery Impulse",
+      "count": 4
+    },
+    {
+      "name": "Hearth Elemental",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 5
+    },
+    {
+      "name": "Opt",
+      "count": 4
+    },
+    {
+      "name": "Prismari Charm",
+      "count": 3
+    },
+    {
+      "name": "Riverglide Pathway",
+      "count": 2
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 2
+    },
+    {
+      "name": "Shivan Reef",
+      "count": 2
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 4
+    },
+    {
+      "name": "Spell Snare",
+      "count": 1
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Stubborn Denial",
+      "count": 2
+    },
+    {
+      "name": "Sunderflock",
+      "count": 4
+    },
+    {
+      "name": "Traumatic Critique",
+      "count": 2
+    },
+    {
+      "name": "Winternight Stories",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Change the Equation",
+      "count": 2
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 2
+    },
+    {
+      "name": "Reckoner Bankbuster",
+      "count": 2
+    },
+    {
+      "name": "Redcap Melee",
+      "count": 2
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    },
+    {
+      "name": "Spell Snare",
+      "count": 1
+    },
+    {
+      "name": "Stormwing Entity",
+      "count": 2
+    },
+    {
+      "name": "Stubborn Denial",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "ab983eb0bed473e6",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 19,
+      "U": 39
+    },
+    "sourceCounts": {
+      "U": 17,
+      "R": 12
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 5
+      },
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      },
+      {
+        "name": "Steam Vents",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Sunderflock"
+}

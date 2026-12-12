@@ -1,0 +1,246 @@
+{
+  "id": "mtgtop8-88903-874831",
+  "format": "vintage",
+  "name": "Hatebear",
+  "archetype": "Hatebear",
+  "colors": [
+    "C",
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Archon of Emeria",
+    "Batterskull",
+    "Black Lotus",
+    "Cavern of Souls",
+    "Chalice of the Void",
+    "Collector Ouphe",
+    "Force of Vigor",
+    "Horizon Canopy",
+    "Kaldra Compleat",
+    "Karakas",
+    "Kataki, War's Wage",
+    "Luminarch Aspirant",
+    "Mana Crypt",
+    "Mental Misstep",
+    "Mox Emerald",
+    "Mox Jet",
+    "Mox Pearl",
+    "Mox Ruby",
+    "Mox Sapphire",
+    "Noble Hierarch",
+    "Once Upon a Time",
+    "Outland Liberator",
+    "Plains",
+    "Sanctifier en-Vec",
+    "Savannah",
+    "Sheltered by Ghosts",
+    "Stoneforge Mystic",
+    "Strip Mine",
+    "Thalia, Guardian of Thraben",
+    "The Tabernacle at Pendrell Vale",
+    "Vexing Bauble",
+    "Wasteland"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=88903&d=874831&f=VI",
+  "mainboard": [
+    {
+      "name": "Archon of Emeria",
+      "count": 4
+    },
+    {
+      "name": "Batterskull",
+      "count": 1
+    },
+    {
+      "name": "Black Lotus",
+      "count": 1
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 4
+    },
+    {
+      "name": "Chalice of the Void",
+      "count": 1
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 2
+    },
+    {
+      "name": "Horizon Canopy",
+      "count": 4
+    },
+    {
+      "name": "Kaldra Compleat",
+      "count": 1
+    },
+    {
+      "name": "Karakas",
+      "count": 1
+    },
+    {
+      "name": "Luminarch Aspirant",
+      "count": 4
+    },
+    {
+      "name": "Mana Crypt",
+      "count": 1
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Mox Emerald",
+      "count": 1
+    },
+    {
+      "name": "Mox Jet",
+      "count": 1
+    },
+    {
+      "name": "Mox Pearl",
+      "count": 1
+    },
+    {
+      "name": "Mox Ruby",
+      "count": 1
+    },
+    {
+      "name": "Mox Sapphire",
+      "count": 1
+    },
+    {
+      "name": "Noble Hierarch",
+      "count": 4
+    },
+    {
+      "name": "Once Upon a Time",
+      "count": 4
+    },
+    {
+      "name": "Outland Liberator",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Savannah",
+      "count": 3
+    },
+    {
+      "name": "Stoneforge Mystic",
+      "count": 4
+    },
+    {
+      "name": "Strip Mine",
+      "count": 1
+    },
+    {
+      "name": "Thalia, Guardian of Thraben",
+      "count": 4
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Collector Ouphe",
+      "count": 4
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 2
+    },
+    {
+      "name": "Kataki, War's Wage",
+      "count": 1
+    },
+    {
+      "name": "Sanctifier en-Vec",
+      "count": 4
+    },
+    {
+      "name": "Sheltered by Ghosts",
+      "count": 3
+    },
+    {
+      "name": "The Tabernacle at Pendrell Vale",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "ee52cd988211180e",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 16,
+      "G": 16,
+      "U": 1
+    },
+    "sourceCounts": {
+      "G": 7,
+      "W": 9,
+      "C": 5
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Cavern of Souls",
+        "count": 4
+      },
+      {
+        "name": "Horizon Canopy",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 27,
+      "unresolvedCardNames": [
+        "Black Lotus",
+        "Mana Crypt",
+        "Mox Emerald",
+        "Mox Jet",
+        "Mox Pearl",
+        "Mox Ruby",
+        "Mox Sapphire"
+      ],
+      "complete": false
+    }
+  },
+  "artCard": "Kaldra Compleat"
+}

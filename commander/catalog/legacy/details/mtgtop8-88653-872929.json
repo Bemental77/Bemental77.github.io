@@ -1,0 +1,166 @@
+{
+  "id": "mtgtop8-88653-872929",
+  "format": "legacy",
+  "name": "Curses (mono-black Curses)",
+  "archetype": "Curses (mono-black Curses)",
+  "colors": [
+    "B",
+    "C"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Ancient Tomb",
+    "Chrome Mox",
+    "Damping Sphere",
+    "Dark Ritual",
+    "Dauthi Voidwalker",
+    "Fell the Profane",
+    "Force of Despair",
+    "Helm of Obedience",
+    "Ill-Gotten Gains",
+    "Inquisition of Kozilek",
+    "Leyline of the Void",
+    "Opposition Agent",
+    "Orcish Bowmasters",
+    "Plague Engineer",
+    "Profane Tutor",
+    "Snow-Covered Swamp",
+    "Swamp",
+    "The One Ring",
+    "Thoughtseize"
+  ],
+  "event": "LCQ CdF Legacy 2026 @ CMN (Caen, France)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=88653&d=872929&f=LE",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 4
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 4
+    },
+    {
+      "name": "Dauthi Voidwalker",
+      "count": 4
+    },
+    {
+      "name": "Fell the Profane",
+      "count": 4
+    },
+    {
+      "name": "Force of Despair",
+      "count": 1
+    },
+    {
+      "name": "Helm of Obedience",
+      "count": 4
+    },
+    {
+      "name": "Ill-Gotten Gains",
+      "count": 3
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 4
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 4
+    },
+    {
+      "name": "Profane Tutor",
+      "count": 4
+    },
+    {
+      "name": "Snow-Covered Swamp",
+      "count": 6
+    },
+    {
+      "name": "Swamp",
+      "count": 6
+    },
+    {
+      "name": "The One Ring",
+      "count": 4
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Damping Sphere",
+      "count": 2
+    },
+    {
+      "name": "Force of Despair",
+      "count": 3
+    },
+    {
+      "name": "Inquisition of Kozilek",
+      "count": 3
+    },
+    {
+      "name": "Opposition Agent",
+      "count": 4
+    },
+    {
+      "name": "Plague Engineer",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "b836948ca7cbec83",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C"
+    ],
+    "pipCounts": {
+      "B": 44
+    },
+    "sourceCounts": {
+      "C": 4,
+      "B": 12
+    },
+    "landCount": 16,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Swamp",
+        "count": 6
+      },
+      {
+        "name": "Swamp",
+        "count": 6
+      },
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 15,
+      "totalCardCount": 15,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Fell the Profane"
+}

@@ -1,0 +1,552 @@
+{
+  "id": "mtgtop8-91507-894862",
+  "format": "commander",
+  "name": "Lumra, Bellow of the Woods",
+  "archetype": "Lumra, Bellow of the Woods",
+  "colors": [
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aftermath Analyst",
+    "Allosaurus Shepherd",
+    "Amulet of Vigor",
+    "Ancient Tomb",
+    "Archdruid's Charm",
+    "Arid Archway",
+    "Ashaya, Soul of the Wild",
+    "Ba Sing Se",
+    "Badgermole Cub",
+    "Birds of Paradise",
+    "Blossoming Tortoise",
+    "Boseiju, Who Endures",
+    "Buried Ruin",
+    "Castle Garenbrig",
+    "Cavern of Souls",
+    "Chord of Calling",
+    "City of Traitors",
+    "Collector Ouphe",
+    "Command Beacon",
+    "Conduit Pylons",
+    "Crop Rotation",
+    "Crumbling Vestige",
+    "Crystal Vein",
+    "Delighted Halfling",
+    "Deserted Temple",
+    "Echoing Deeps",
+    "Eden, Seat of the Sanctum",
+    "Eldritch Evolution",
+    "Elvish Reclaimer",
+    "Elvish Spirit Guide",
+    "Emergence Zone",
+    "Endurance",
+    "Exploration",
+    "Famished Worldsire",
+    "Field of the Dead",
+    "Finale of Devastation",
+    "Food Chain",
+    "Force of Vigor",
+    "Forest",
+    "Formidable Speaker",
+    "Gaea's Cradle",
+    "Geier Reach Sanitarium",
+    "Gemstone Caverns",
+    "Ghost Quarter",
+    "Green Sun's Zenith",
+    "Grim Monolith",
+    "Havenwood Battleground",
+    "Hickory Woodlot",
+    "Horizon Explorer",
+    "Horizon of Progress",
+    "Icetill Explorer",
+    "Invasion of Ikoria",
+    "Lazotep Quarry",
+    "Lion's Eye Diamond",
+    "Lotus Cobra",
+    "Lotus Field",
+    "Lotus Petal",
+    "Lumra, Bellow of the Woods",
+    "Mana Vault",
+    "Mirrorpool",
+    "Misty Rainforest",
+    "Mole Man, Moloid Master",
+    "Mouth of Ronom",
+    "Mox Diamond",
+    "Natural Order",
+    "Nissa, Resurgent Animist",
+    "Northampton Farm",
+    "Pit of Offerings",
+    "Prismatic Vista",
+    "Realms Uncharted",
+    "Return of the Mole Man",
+    "Scapeshift",
+    "Shifting Woodland",
+    "Six",
+    "Snow-Covered Forest",
+    "Sol Ring",
+    "Spelunking",
+    "Springheart Nantuko",
+    "Strip Mine",
+    "Sunscorched Desert",
+    "Sylvan Library",
+    "Sylvan Safekeeper",
+    "Talon Gates of Madara",
+    "Tezzeret, Cruel Captain",
+    "Tiller Engine",
+    "Timeless Witness",
+    "Tireless Provisioner",
+    "Urza's Cave",
+    "Urza's Saga",
+    "Veil of Summer",
+    "Verdant Catacombs",
+    "Vesuva",
+    "Vexing Bauble",
+    "Wasteland",
+    "Windswept Heath",
+    "Yavimaya, Cradle of Growth",
+    "Zuran Orb"
+  ],
+  "event": "Win-A-Dual September @ One Drop Game Shop (Wichita, KS)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91507&d=894862&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Aftermath Analyst",
+      "count": 1
+    },
+    {
+      "name": "Allosaurus Shepherd",
+      "count": 1
+    },
+    {
+      "name": "Amulet of Vigor",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Archdruid's Charm",
+      "count": 1
+    },
+    {
+      "name": "Arid Archway",
+      "count": 1
+    },
+    {
+      "name": "Ashaya, Soul of the Wild",
+      "count": 1
+    },
+    {
+      "name": "Ba Sing Se",
+      "count": 1
+    },
+    {
+      "name": "Badgermole Cub",
+      "count": 1
+    },
+    {
+      "name": "Birds of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Blossoming Tortoise",
+      "count": 1
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Buried Ruin",
+      "count": 1
+    },
+    {
+      "name": "Castle Garenbrig",
+      "count": 1
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Chord of Calling",
+      "count": 1
+    },
+    {
+      "name": "City of Traitors",
+      "count": 1
+    },
+    {
+      "name": "Collector Ouphe",
+      "count": 1
+    },
+    {
+      "name": "Command Beacon",
+      "count": 1
+    },
+    {
+      "name": "Conduit Pylons",
+      "count": 1
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 1
+    },
+    {
+      "name": "Crumbling Vestige",
+      "count": 1
+    },
+    {
+      "name": "Crystal Vein",
+      "count": 1
+    },
+    {
+      "name": "Delighted Halfling",
+      "count": 1
+    },
+    {
+      "name": "Deserted Temple",
+      "count": 1
+    },
+    {
+      "name": "Echoing Deeps",
+      "count": 1
+    },
+    {
+      "name": "Eden, Seat of the Sanctum",
+      "count": 1
+    },
+    {
+      "name": "Eldritch Evolution",
+      "count": 1
+    },
+    {
+      "name": "Elvish Reclaimer",
+      "count": 1
+    },
+    {
+      "name": "Elvish Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Emergence Zone",
+      "count": 1
+    },
+    {
+      "name": "Endurance",
+      "count": 1
+    },
+    {
+      "name": "Exploration",
+      "count": 1
+    },
+    {
+      "name": "Famished Worldsire",
+      "count": 1
+    },
+    {
+      "name": "Field of the Dead",
+      "count": 1
+    },
+    {
+      "name": "Finale of Devastation",
+      "count": 1
+    },
+    {
+      "name": "Food Chain",
+      "count": 1
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 2
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Cradle",
+      "count": 1
+    },
+    {
+      "name": "Geier Reach Sanitarium",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Ghost Quarter",
+      "count": 1
+    },
+    {
+      "name": "Green Sun's Zenith",
+      "count": 1
+    },
+    {
+      "name": "Grim Monolith",
+      "count": 1
+    },
+    {
+      "name": "Havenwood Battleground",
+      "count": 1
+    },
+    {
+      "name": "Hickory Woodlot",
+      "count": 1
+    },
+    {
+      "name": "Horizon Explorer",
+      "count": 1
+    },
+    {
+      "name": "Horizon of Progress",
+      "count": 1
+    },
+    {
+      "name": "Icetill Explorer",
+      "count": 1
+    },
+    {
+      "name": "Invasion of Ikoria",
+      "count": 1
+    },
+    {
+      "name": "Lazotep Quarry",
+      "count": 1
+    },
+    {
+      "name": "Lion's Eye Diamond",
+      "count": 1
+    },
+    {
+      "name": "Lotus Cobra",
+      "count": 1
+    },
+    {
+      "name": "Lotus Field",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Mirrorpool",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Mole Man, Moloid Master",
+      "count": 1
+    },
+    {
+      "name": "Mouth of Ronom",
+      "count": 1
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 1
+    },
+    {
+      "name": "Natural Order",
+      "count": 1
+    },
+    {
+      "name": "Nissa, Resurgent Animist",
+      "count": 1
+    },
+    {
+      "name": "Northampton Farm",
+      "count": 1
+    },
+    {
+      "name": "Pit of Offerings",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Vista",
+      "count": 1
+    },
+    {
+      "name": "Realms Uncharted",
+      "count": 1
+    },
+    {
+      "name": "Return of the Mole Man",
+      "count": 1
+    },
+    {
+      "name": "Scapeshift",
+      "count": 1
+    },
+    {
+      "name": "Shifting Woodland",
+      "count": 1
+    },
+    {
+      "name": "Six",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Forest",
+      "count": 3
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Spelunking",
+      "count": 1
+    },
+    {
+      "name": "Springheart Nantuko",
+      "count": 1
+    },
+    {
+      "name": "Strip Mine",
+      "count": 1
+    },
+    {
+      "name": "Sunscorched Desert",
+      "count": 1
+    },
+    {
+      "name": "Sylvan Library",
+      "count": 1
+    },
+    {
+      "name": "Sylvan Safekeeper",
+      "count": 1
+    },
+    {
+      "name": "Talon Gates of Madara",
+      "count": 1
+    },
+    {
+      "name": "Tezzeret, Cruel Captain",
+      "count": 1
+    },
+    {
+      "name": "Tiller Engine",
+      "count": 1
+    },
+    {
+      "name": "Timeless Witness",
+      "count": 1
+    },
+    {
+      "name": "Tireless Provisioner",
+      "count": 1
+    },
+    {
+      "name": "Urza's Cave",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Veil of Summer",
+      "count": 1
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 1
+    },
+    {
+      "name": "Vesuva",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    },
+    {
+      "name": "Wasteland",
+      "count": 1
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 1
+    },
+    {
+      "name": "Yavimaya, Cradle of Growth",
+      "count": 1
+    },
+    {
+      "name": "Zuran Orb",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Lumra, Bellow of the Woods",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "a809eaa10a890af5",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 57
+    },
+    "sourceCounts": {
+      "C": 21,
+      "G": 13
+    },
+    "landCount": 48,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Forest",
+        "count": 3
+      },
+      {
+        "name": "Forest",
+        "count": 2
+      },
+      {
+        "name": "Ancient Tomb",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 96,
+      "totalCardCount": 96,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Famished Worldsire"
+}

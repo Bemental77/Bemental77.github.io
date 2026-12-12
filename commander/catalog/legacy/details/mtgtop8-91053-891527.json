@@ -1,0 +1,273 @@
+{
+  "id": "mtgtop8-91053-891527",
+  "format": "legacy",
+  "name": "Lands",
+  "archetype": "Lands",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Agent of Treachery",
+    "Ancient Tomb",
+    "Blast Zone",
+    "Bojuka Bog",
+    "Boseiju, Who Endures",
+    "Choke",
+    "Crop Rotation",
+    "Crucible of Worlds",
+    "Damping Sphere",
+    "Dark Depths",
+    "Dismember",
+    "Disruptor Flute",
+    "Drop of Honey",
+    "Endurance",
+    "Expedition Map",
+    "Exploration",
+    "Force of Vigor",
+    "Forest",
+    "Ghost Quarter",
+    "Glacial Chasm",
+    "Grafdigger's Cage",
+    "Horizon Canopy",
+    "Icetill Explorer",
+    "Karakas",
+    "Life from the Loam",
+    "Malevolent Rumble",
+    "Maze of Ith",
+    "Mox Diamond",
+    "Pithing Needle",
+    "Skateboard",
+    "Snow-Covered Forest",
+    "Soul-Guide Lantern",
+    "Talon Gates of Madara",
+    "The Tabernacle at Pendrell Vale",
+    "Thespian's Stage",
+    "Thrun, the Last Troll",
+    "Torpor Orb",
+    "Urza's Saga",
+    "Wasteland",
+    "Yavimaya, Cradle of Growth"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 4,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91053&d=891527&f=LE",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Blast Zone",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 3
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 4
+    },
+    {
+      "name": "Crucible of Worlds",
+      "count": 1
+    },
+    {
+      "name": "Dark Depths",
+      "count": 3
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 2
+    },
+    {
+      "name": "Endurance",
+      "count": 2
+    },
+    {
+      "name": "Expedition Map",
+      "count": 1
+    },
+    {
+      "name": "Exploration",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Ghost Quarter",
+      "count": 2
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 1
+    },
+    {
+      "name": "Horizon Canopy",
+      "count": 1
+    },
+    {
+      "name": "Icetill Explorer",
+      "count": 1
+    },
+    {
+      "name": "Karakas",
+      "count": 1
+    },
+    {
+      "name": "Life from the Loam",
+      "count": 3
+    },
+    {
+      "name": "Malevolent Rumble",
+      "count": 4
+    },
+    {
+      "name": "Maze of Ith",
+      "count": 1
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 4
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Skateboard",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Forest",
+      "count": 1
+    },
+    {
+      "name": "Talon Gates of Madara",
+      "count": 1
+    },
+    {
+      "name": "The Tabernacle at Pendrell Vale",
+      "count": 1
+    },
+    {
+      "name": "Thespian's Stage",
+      "count": 3
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 4
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    },
+    {
+      "name": "Yavimaya, Cradle of Growth",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Agent of Treachery",
+      "count": 1
+    },
+    {
+      "name": "Choke",
+      "count": 2
+    },
+    {
+      "name": "Damping Sphere",
+      "count": 2
+    },
+    {
+      "name": "Dismember",
+      "count": 2
+    },
+    {
+      "name": "Drop of Honey",
+      "count": 2
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 2
+    },
+    {
+      "name": "Glacial Chasm",
+      "count": 1
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    },
+    {
+      "name": "Thrun, the Last Troll",
+      "count": 1
+    },
+    {
+      "name": "Torpor Orb",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "ad601705c9ebbdae",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 21
+    },
+    "sourceCounts": {
+      "C": 15,
+      "B": 1,
+      "G": 9,
+      "W": 2
+    },
+    "landCount": 32,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Urza's Saga",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      },
+      {
+        "name": "Boseiju, Who Endures",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 30,
+      "totalCardCount": 30,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Icetill Explorer"
+}

@@ -1,0 +1,264 @@
+{
+  "id": "archidekt-4562419",
+  "format": "paupercommander",
+  "name": "pEDH Dragon's Approach",
+  "archetype": "pEDH Dragon's Approach",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arcane Denial",
+    "Arcane Signet",
+    "Big Score",
+    "Bitter Reunion",
+    "Burning Inquiry",
+    "Careful Study",
+    "Cathartic Reunion",
+    "Command Tower",
+    "Consider",
+    "Crackling Drake",
+    "Deep Analysis",
+    "Dragon's Approach",
+    "Faithless Looting",
+    "Fang Dragon",
+    "Frantic Search",
+    "Goblin Electromancer",
+    "Island",
+    "Izzet Boilerworks",
+    "Izzet Charm",
+    "Lightning Bolt",
+    "Lightning Shrieker",
+    "Looter il-Kor",
+    "Mana Geyser",
+    "Mountain",
+    "Mystic Sanctuary",
+    "Oceanus Dragon",
+    "Path of Ancestry",
+    "Ponder",
+    "Reckless Impulse",
+    "Seize the Spoils",
+    "Swiftwater Cliffs",
+    "Sword Coast Serpent",
+    "Thrill of Possibility",
+    "Tolarian Winds",
+    "Tormenting Voice",
+    "Treasure Cruise",
+    "Unexpected Windfall",
+    "Wild Guess",
+    "Young Blue Dragon"
+  ],
+  "event": "Archidekt",
+  "date": "2023-06-10",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4562419",
+  "mainboard": [
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Bitter Reunion",
+      "count": 1
+    },
+    {
+      "name": "Burning Inquiry",
+      "count": 1
+    },
+    {
+      "name": "Careful Study",
+      "count": 1
+    },
+    {
+      "name": "Cathartic Reunion",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Consider",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Dragon's Approach",
+      "count": 36
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Fang Dragon",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Goblin Electromancer",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 14
+    },
+    {
+      "name": "Izzet Boilerworks",
+      "count": 1
+    },
+    {
+      "name": "Izzet Charm",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Lightning Shrieker",
+      "count": 1
+    },
+    {
+      "name": "Looter il-Kor",
+      "count": 1
+    },
+    {
+      "name": "Mana Geyser",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 14
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Oceanus Dragon",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Reckless Impulse",
+      "count": 1
+    },
+    {
+      "name": "Seize the Spoils",
+      "count": 1
+    },
+    {
+      "name": "Swiftwater Cliffs",
+      "count": 1
+    },
+    {
+      "name": "Sword Coast Serpent",
+      "count": 1
+    },
+    {
+      "name": "Thrill of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Tolarian Winds",
+      "count": 1
+    },
+    {
+      "name": "Tormenting Voice",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Wild Guess",
+      "count": 1
+    },
+    {
+      "name": "Young Blue Dragon",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Crackling Drake",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by SirSkye"
+  ],
+  "hash": "3dfac061e1d1f4aa",
+  "viewCount": 1726,
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 18,
+      "R": 58
+    },
+    "sourceCounts": {
+      "U": 17,
+      "R": 16
+    },
+    "landCount": 33,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 14
+      },
+      {
+        "name": "Mountain",
+        "count": 14
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 38,
+      "totalCardCount": 38,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

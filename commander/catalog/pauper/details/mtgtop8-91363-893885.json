@@ -1,0 +1,220 @@
+{
+  "id": "mtgtop8-91363-893885",
+  "format": "pauper",
+  "name": "Snow Jeskai Ephemerate",
+  "archetype": "Snow Jeskai Ephemerate",
+  "colors": [
+    "C",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Archaeomancer",
+    "Augur of Bolas",
+    "Brainstorm",
+    "Breath Weapon",
+    "Cleansing Wildfire",
+    "Counterspell",
+    "Destroy Evil",
+    "Dispel",
+    "Dust to Dust",
+    "Ephemerate",
+    "Fire / Ice",
+    "Glacial Floodplain",
+    "Hydroblast",
+    "Lightning Bolt",
+    "Lone Missionary",
+    "Lórien Revealed",
+    "Mulldrifter",
+    "Murmuring Mystic",
+    "Perilous Landscape",
+    "Pyroblast",
+    "Rustvale Bridge",
+    "Silverbluff Bridge",
+    "Skred",
+    "Snow-Covered Island",
+    "Snow-Covered Mountain",
+    "Snow-Covered Plains",
+    "Thraben Charm",
+    "Union of the Third Path",
+    "Volatile Fjord"
+  ],
+  "event": "Central Liga Gaucha 2026 - Etapa 8 - KOGi Entertainment  @ Nerdz Cards (Porto Alegre, Brazil)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91363&d=893885&f=PAU",
+  "mainboard": [
+    {
+      "name": "Archaeomancer",
+      "count": 2
+    },
+    {
+      "name": "Augur of Bolas",
+      "count": 4
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Cleansing Wildfire",
+      "count": 4
+    },
+    {
+      "name": "Counterspell",
+      "count": 4
+    },
+    {
+      "name": "Destroy Evil",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Ephemerate",
+      "count": 3
+    },
+    {
+      "name": "Fire / Ice",
+      "count": 1
+    },
+    {
+      "name": "Glacial Floodplain",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 2
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 4
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 3
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 2
+    },
+    {
+      "name": "Perilous Landscape",
+      "count": 1
+    },
+    {
+      "name": "Rustvale Bridge",
+      "count": 3
+    },
+    {
+      "name": "Silverbluff Bridge",
+      "count": 4
+    },
+    {
+      "name": "Skred",
+      "count": 3
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 6
+    },
+    {
+      "name": "Snow-Covered Mountain",
+      "count": 2
+    },
+    {
+      "name": "Snow-Covered Plains",
+      "count": 2
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 1
+    },
+    {
+      "name": "Union of the Third Path",
+      "count": 1
+    },
+    {
+      "name": "Volatile Fjord",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Breath Weapon",
+      "count": 3
+    },
+    {
+      "name": "Dust to Dust",
+      "count": 3
+    },
+    {
+      "name": "Hydroblast",
+      "count": 3
+    },
+    {
+      "name": "Lone Missionary",
+      "count": 3
+    },
+    {
+      "name": "Pyroblast",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "21f1b828d1cc929c",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 35,
+      "R": 10,
+      "W": 6
+    },
+    "sourceCounts": {
+      "U": 12,
+      "W": 6,
+      "C": 1,
+      "R": 10
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Island",
+        "count": 6
+      },
+      {
+        "name": "Silverbluff Bridge",
+        "count": 4
+      },
+      {
+        "name": "Rustvale Bridge",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-card-artifact+local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lórien Revealed"
+}

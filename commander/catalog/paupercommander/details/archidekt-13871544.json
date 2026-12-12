@@ -1,0 +1,441 @@
+{
+  "id": "archidekt-13871544",
+  "format": "paupercommander",
+  "name": "Emperor of 4",
+  "archetype": "Emperor of 4",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aboshan's Desire",
+    "Alexi's Cloak",
+    "Ancestral Reminiscence",
+    "Arcane Signet",
+    "Ardent Elementalist",
+    "Ash Barrens",
+    "Big Score",
+    "Cathartic Reunion",
+    "Clout of the Dominus",
+    "Command Tower",
+    "Commander's Sphere",
+    "Compulsive Research",
+    "Counterspell",
+    "Cruel Witness",
+    "Cyclops Electromancer",
+    "Dangerous Wager",
+    "Demand Answers",
+    "Diplomatic Immunity",
+    "Electric Revelation",
+    "Enhanced Awareness",
+    "Escape Tunnel",
+    "Faithless Looting",
+    "Firemind Vessel",
+    "Focus the Mind",
+    "Foil",
+    "Forgotten Cave",
+    "Frantic Search",
+    "Ghitu Amplifier",
+    "Ghitu Chronicler",
+    "Grab the Prize",
+    "Hypothesizzle",
+    "Island",
+    "Kiln Fiend",
+    "Laughing Mad",
+    "Living Lightning",
+    "Lonely Sandbar",
+    "Looter il-Kor",
+    "Lórien Revealed",
+    "Meldweb Curator",
+    "Merfolk Looter",
+    "Molten Tributary",
+    "Mountain",
+    "Nivix Cyclops",
+    "Oliphaunt",
+    "Pirate's Pillage",
+    "Promising Vein",
+    "Protective Bubble",
+    "Prying Eyes",
+    "Rain of Revelation",
+    "Rewind",
+    "Robe of Mirrors",
+    "Scholar of Combustion",
+    "Seize the Spoils",
+    "Seize the Storm",
+    "Shipwreck Dowser",
+    "Shire Terrace",
+    "Sift",
+    "Sisay's Ring",
+    "Spelleater Wolverine",
+    "Tezzeret's Ambition",
+    "The Emperor of Palamecia",
+    "Thrill of Possibility",
+    "Tolarian Terror",
+    "Tolarian Winds",
+    "Tormenting Voice",
+    "Treasure Cruise",
+    "Unexpected Windfall",
+    "Ur-Golem's Eye",
+    "Volatile Fjord",
+    "Wee Dragonauts",
+    "Whispersilk Cloak",
+    "Windrider Wizard",
+    "You Find the Villains' Lair"
+  ],
+  "event": "Archidekt",
+  "date": "2026-09-04",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/13871544",
+  "mainboard": [
+    {
+      "name": "Aboshan's Desire",
+      "count": 1
+    },
+    {
+      "name": "Alexi's Cloak",
+      "count": 1
+    },
+    {
+      "name": "Ancestral Reminiscence",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ardent Elementalist",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Cathartic Reunion",
+      "count": 1
+    },
+    {
+      "name": "Clout of the Dominus",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Compulsive Research",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Cruel Witness",
+      "count": 1
+    },
+    {
+      "name": "Cyclops Electromancer",
+      "count": 1
+    },
+    {
+      "name": "Dangerous Wager",
+      "count": 1
+    },
+    {
+      "name": "Demand Answers",
+      "count": 1
+    },
+    {
+      "name": "Diplomatic Immunity",
+      "count": 1
+    },
+    {
+      "name": "Electric Revelation",
+      "count": 1
+    },
+    {
+      "name": "Enhanced Awareness",
+      "count": 1
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Firemind Vessel",
+      "count": 1
+    },
+    {
+      "name": "Focus the Mind",
+      "count": 1
+    },
+    {
+      "name": "Foil",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Ghitu Amplifier",
+      "count": 1
+    },
+    {
+      "name": "Ghitu Chronicler",
+      "count": 1
+    },
+    {
+      "name": "Grab the Prize",
+      "count": 1
+    },
+    {
+      "name": "Hypothesizzle",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 18
+    },
+    {
+      "name": "Kiln Fiend",
+      "count": 1
+    },
+    {
+      "name": "Laughing Mad",
+      "count": 1
+    },
+    {
+      "name": "Living Lightning",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Looter il-Kor",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Meldweb Curator",
+      "count": 1
+    },
+    {
+      "name": "Merfolk Looter",
+      "count": 1
+    },
+    {
+      "name": "Molten Tributary",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 11
+    },
+    {
+      "name": "Nivix Cyclops",
+      "count": 1
+    },
+    {
+      "name": "Oliphaunt",
+      "count": 1
+    },
+    {
+      "name": "Pirate's Pillage",
+      "count": 1
+    },
+    {
+      "name": "Promising Vein",
+      "count": 1
+    },
+    {
+      "name": "Protective Bubble",
+      "count": 1
+    },
+    {
+      "name": "Prying Eyes",
+      "count": 1
+    },
+    {
+      "name": "Rain of Revelation",
+      "count": 1
+    },
+    {
+      "name": "Rewind",
+      "count": 1
+    },
+    {
+      "name": "Robe of Mirrors",
+      "count": 1
+    },
+    {
+      "name": "Scholar of Combustion",
+      "count": 1
+    },
+    {
+      "name": "Seize the Spoils",
+      "count": 1
+    },
+    {
+      "name": "Seize the Storm",
+      "count": 1
+    },
+    {
+      "name": "Shipwreck Dowser",
+      "count": 1
+    },
+    {
+      "name": "Shire Terrace",
+      "count": 1
+    },
+    {
+      "name": "Sift",
+      "count": 1
+    },
+    {
+      "name": "Sisay's Ring",
+      "count": 1
+    },
+    {
+      "name": "Spelleater Wolverine",
+      "count": 1
+    },
+    {
+      "name": "Tezzeret's Ambition",
+      "count": 1
+    },
+    {
+      "name": "Thrill of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Tolarian Terror",
+      "count": 1
+    },
+    {
+      "name": "Tolarian Winds",
+      "count": 1
+    },
+    {
+      "name": "Tormenting Voice",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Ur-Golem's Eye",
+      "count": 1
+    },
+    {
+      "name": "Volatile Fjord",
+      "count": 1
+    },
+    {
+      "name": "Wee Dragonauts",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Windrider Wizard",
+      "count": 1
+    },
+    {
+      "name": "You Find the Villains' Lair",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "The Emperor of Palamecia",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Aggro",
+    "Budget",
+    "Graveyard",
+    "Voltron",
+    "by KuroJJuu"
+  ],
+  "hash": "af56604695233f4c",
+  "viewCount": 3120,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 41,
+      "R": 28
+    },
+    "sourceCounts": {
+      "C": 3,
+      "R": 14,
+      "U": 21
+    },
+    "landCount": 38,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 18
+      },
+      {
+        "name": "Mountain",
+        "count": 11
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 72,
+      "totalCardCount": 72,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

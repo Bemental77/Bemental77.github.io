@@ -1,0 +1,189 @@
+{
+  "id": "mtgtop8-89765-881249",
+  "format": "pioneer",
+  "name": "Devotion to Green",
+  "archetype": "Devotion to Green",
+  "colors": [
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ba Sing Se",
+    "Badgermole Cub",
+    "Boseiju, Who Endures",
+    "Craterhoof Behemoth",
+    "Elvish Mystic",
+    "Fight Rigging",
+    "Forest",
+    "Hashep Oasis",
+    "Keen-Eyed Curator",
+    "Lair of the Hydra",
+    "Llanowar Elves",
+    "Nature's Rhythm",
+    "Nykthos, Shrine to Nyx",
+    "Scrapshooter",
+    "Setessan Petitioner",
+    "Slumbering Trudge",
+    "Smuggler's Surprise",
+    "Summon: Bahamut",
+    "Surrak, Elusive Hunter",
+    "Tail Swipe",
+    "The Great Henge",
+    "Titan of Industry",
+    "Turntimber Symbiosis",
+    "Vastlands Scavenger"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 14,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89765&d=881249&f=PI",
+  "mainboard": [
+    {
+      "name": "Ba Sing Se",
+      "count": 2
+    },
+    {
+      "name": "Badgermole Cub",
+      "count": 4
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Craterhoof Behemoth",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 4
+    },
+    {
+      "name": "Fight Rigging",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 11
+    },
+    {
+      "name": "Hashep Oasis",
+      "count": 1
+    },
+    {
+      "name": "Lair of the Hydra",
+      "count": 2
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 4
+    },
+    {
+      "name": "Nature's Rhythm",
+      "count": 4
+    },
+    {
+      "name": "Nykthos, Shrine to Nyx",
+      "count": 2
+    },
+    {
+      "name": "Slumbering Trudge",
+      "count": 4
+    },
+    {
+      "name": "Summon: Bahamut",
+      "count": 4
+    },
+    {
+      "name": "The Great Henge",
+      "count": 3
+    },
+    {
+      "name": "Titan of Industry",
+      "count": 1
+    },
+    {
+      "name": "Turntimber Symbiosis",
+      "count": 4
+    },
+    {
+      "name": "Vastlands Scavenger",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Keen-Eyed Curator",
+      "count": 3
+    },
+    {
+      "name": "Scrapshooter",
+      "count": 1
+    },
+    {
+      "name": "Setessan Petitioner",
+      "count": 1
+    },
+    {
+      "name": "Smuggler's Surprise",
+      "count": 3
+    },
+    {
+      "name": "Surrak, Elusive Hunter",
+      "count": 2
+    },
+    {
+      "name": "Tail Swipe",
+      "count": 4
+    },
+    {
+      "name": "Titan of Industry",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "736ec0b126de152e",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 64
+    },
+    "sourceCounts": {
+      "G": 17,
+      "C": 1
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 11
+      },
+      {
+        "name": "Ba Sing Se",
+        "count": 2
+      },
+      {
+        "name": "Lair of the Hydra",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Summon: Bahamut"
+}

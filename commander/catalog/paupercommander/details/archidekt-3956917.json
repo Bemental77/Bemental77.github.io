@@ -1,0 +1,489 @@
+{
+  "id": "archidekt-3956917",
+  "format": "paupercommander",
+  "name": "Rona, Sheoldred's Faithful (Pauper)",
+  "archetype": "Rona, Sheoldred's Faithful (Pauper)",
+  "colors": [
+    "B",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Academy Wall",
+    "Arcane Signet",
+    "Archaeomancer",
+    "Barren Moor",
+    "Behold the Multiverse",
+    "Brainstorm",
+    "Careful Study",
+    "Cast Down",
+    "Cephalid Looter",
+    "Chainer's Edict",
+    "Charcoal Diamond",
+    "Clairvoyance",
+    "Command Tower",
+    "Commander's Sphere",
+    "Consider",
+    "Contaminated Aquifer",
+    "Counterspell",
+    "Crypt Rats",
+    "Curate",
+    "Decanter of Endless Water",
+    "Deliberate",
+    "Delver of Secrets",
+    "Dihada's Ploy",
+    "Dimir Aqueduct",
+    "Dismal Backwater",
+    "Doom Blade",
+    "Dream Cache",
+    "Feed the Swarm",
+    "Fleeting Distraction",
+    "Foresight",
+    "Gitaxian Probe",
+    "Hell Mongrel",
+    "Ice Tunnel",
+    "Ideas Unbound",
+    "Impulse",
+    "Island",
+    "Just the Wind",
+    "Karfell Harbinger",
+    "Kitchen Imp",
+    "Letter of Acceptance",
+    "Lonely Sandbar",
+    "Mind Stone",
+    "Mnemonic Wall",
+    "Mortuary Mire",
+    "Mystic Sanctuary",
+    "Nagging Thoughts",
+    "Naiad of Hidden Coves",
+    "Night's Whisper",
+    "Notion Rain",
+    "Obsessive Search",
+    "Opal Palace",
+    "Opt",
+    "Peek",
+    "Pestilence",
+    "Phyrexian Espionage",
+    "Polluted Mire",
+    "Ponder",
+    "Portent",
+    "Preordain",
+    "Psychotic Haze",
+    "Remote Isle",
+    "Repulse",
+    "Rona, Sheoldred's Faithful",
+    "Scour All Possibilities",
+    "Secret Door",
+    "Serum Visions",
+    "Sky Diamond",
+    "Startle",
+    "Stinging Barrier",
+    "Submerged Boneyard",
+    "Swamp",
+    "Syphon Mind",
+    "The Dross Pits",
+    "The Surgical Bay",
+    "Think Twice",
+    "Thought Scour",
+    "Tolarian Terror",
+    "Treasure Cruise",
+    "Unblinking Observer",
+    "Wall of Distortion",
+    "Waterfront District",
+    "Wayfarer's Bauble",
+    "Witch's Cottage",
+    "You Find the Villains' Lair"
+  ],
+  "event": "Archidekt",
+  "date": "2023-03-29",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/3956917",
+  "mainboard": [
+    {
+      "name": "Academy Wall",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Behold the Multiverse",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Careful Study",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Cephalid Looter",
+      "count": 1
+    },
+    {
+      "name": "Chainer's Edict",
+      "count": 1
+    },
+    {
+      "name": "Charcoal Diamond",
+      "count": 1
+    },
+    {
+      "name": "Clairvoyance",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Consider",
+      "count": 1
+    },
+    {
+      "name": "Contaminated Aquifer",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 1
+    },
+    {
+      "name": "Curate",
+      "count": 1
+    },
+    {
+      "name": "Decanter of Endless Water",
+      "count": 1
+    },
+    {
+      "name": "Deliberate",
+      "count": 1
+    },
+    {
+      "name": "Delver of Secrets",
+      "count": 1
+    },
+    {
+      "name": "Dihada's Ploy",
+      "count": 1
+    },
+    {
+      "name": "Dimir Aqueduct",
+      "count": 1
+    },
+    {
+      "name": "Dismal Backwater",
+      "count": 1
+    },
+    {
+      "name": "Doom Blade",
+      "count": 1
+    },
+    {
+      "name": "Dream Cache",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Fleeting Distraction",
+      "count": 1
+    },
+    {
+      "name": "Foresight",
+      "count": 1
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Hell Mongrel",
+      "count": 1
+    },
+    {
+      "name": "Ice Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Ideas Unbound",
+      "count": 1
+    },
+    {
+      "name": "Impulse",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 11
+    },
+    {
+      "name": "Just the Wind",
+      "count": 1
+    },
+    {
+      "name": "Karfell Harbinger",
+      "count": 1
+    },
+    {
+      "name": "Kitchen Imp",
+      "count": 1
+    },
+    {
+      "name": "Letter of Acceptance",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mnemonic Wall",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Nagging Thoughts",
+      "count": 1
+    },
+    {
+      "name": "Naiad of Hidden Coves",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Notion Rain",
+      "count": 1
+    },
+    {
+      "name": "Obsessive Search",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 1
+    },
+    {
+      "name": "Peek",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Espionage",
+      "count": 1
+    },
+    {
+      "name": "Polluted Mire",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Portent",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Psychotic Haze",
+      "count": 1
+    },
+    {
+      "name": "Remote Isle",
+      "count": 1
+    },
+    {
+      "name": "Repulse",
+      "count": 1
+    },
+    {
+      "name": "Scour All Possibilities",
+      "count": 1
+    },
+    {
+      "name": "Secret Door",
+      "count": 1
+    },
+    {
+      "name": "Serum Visions",
+      "count": 1
+    },
+    {
+      "name": "Sky Diamond",
+      "count": 1
+    },
+    {
+      "name": "Startle",
+      "count": 1
+    },
+    {
+      "name": "Stinging Barrier",
+      "count": 1
+    },
+    {
+      "name": "Submerged Boneyard",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 7
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "The Dross Pits",
+      "count": 1
+    },
+    {
+      "name": "The Surgical Bay",
+      "count": 1
+    },
+    {
+      "name": "Think Twice",
+      "count": 1
+    },
+    {
+      "name": "Thought Scour",
+      "count": 1
+    },
+    {
+      "name": "Tolarian Terror",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Unblinking Observer",
+      "count": 1
+    },
+    {
+      "name": "Wall of Distortion",
+      "count": 1
+    },
+    {
+      "name": "Waterfront District",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    },
+    {
+      "name": "You Find the Villains' Lair",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Rona, Sheoldred's Faithful",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Sausagefestifalz"
+  ],
+  "hash": "c49b655ddde2b9f2",
+  "viewCount": 1830,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 49,
+      "B": 17
+    },
+    "sourceCounts": {
+      "B": 18,
+      "U": 21
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 11
+      },
+      {
+        "name": "Swamp",
+        "count": 7
+      },
+      {
+        "name": "Barren Moor",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 83,
+      "totalCardCount": 83,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

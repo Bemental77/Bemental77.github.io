@@ -1,0 +1,236 @@
+{
+  "id": "mtgtop8-91117-892011",
+  "format": "legacy",
+  "name": "Welder Cam",
+  "archetype": "Welder Cam",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Chromatic Star",
+    "Consign to Memory",
+    "Dismember",
+    "Emry, Lurker of the Loch",
+    "Flooded Strand",
+    "Flusterstorm",
+    "Force of Negation",
+    "Force of Will",
+    "Goblin Welder",
+    "Harbinger of the Seas",
+    "Haywire Mite",
+    "Island",
+    "Legion Extruder",
+    "Loki, God of Mischief",
+    "Lotus Petal",
+    "Mishra's Bauble",
+    "Misty Rainforest",
+    "Mox Opal",
+    "Pinnacle Emissary",
+    "Polluted Delta",
+    "Scalding Tarn",
+    "Seat of the Synod",
+    "Sewer-veillance Cam",
+    "Skateboard",
+    "Spell Pierce",
+    "Springleaf Drum",
+    "Thought Monitor",
+    "Tormod's Crypt",
+    "Twinshot Sniper",
+    "Urza's Bauble",
+    "Urza's Saga",
+    "Volcanic Island"
+  ],
+  "event": "Series @ Bottrop (Germany)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91117&d=892011&f=LE",
+  "mainboard": [
+    {
+      "name": "Chromatic Star",
+      "count": 1
+    },
+    {
+      "name": "Emry, Lurker of the Loch",
+      "count": 4
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Goblin Welder",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Legion Extruder",
+      "count": 1
+    },
+    {
+      "name": "Loki, God of Mischief",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 4
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 4
+    },
+    {
+      "name": "Pinnacle Emissary",
+      "count": 4
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 4
+    },
+    {
+      "name": "Sewer-veillance Cam",
+      "count": 4
+    },
+    {
+      "name": "Skateboard",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Thought Monitor",
+      "count": 2
+    },
+    {
+      "name": "Twinshot Sniper",
+      "count": 1
+    },
+    {
+      "name": "Urza's Bauble",
+      "count": 4
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 4
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 2
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Dismember",
+      "count": 2
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 2
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Harbinger of the Seas",
+      "count": 2
+    },
+    {
+      "name": "Haywire Mite",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "afca6a40f4d2f5a9",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 23,
+      "R": 10
+    },
+    "sourceCounts": {
+      "U": 8,
+      "C": 4,
+      "R": 3
+    },
+    "landCount": 16,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Seat of the Synod",
+        "count": 4
+      },
+      {
+        "name": "Urza's Saga",
+        "count": 4
+      },
+      {
+        "name": "Volcanic Island",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Thought Monitor"
+}

@@ -1,0 +1,455 @@
+{
+  "id": "archidekt-5948672",
+  "format": "paupercommander",
+  "name": "Pauper Imoti, Celebrant of Bounty (Cascade Value)",
+  "archetype": "Pauper Imoti, Celebrant of Bounty (Cascade Value)",
+  "colors": [
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aethersnipe",
+    "Arcane Signet",
+    "Ash Barrens",
+    "Balamb T-Rexaur",
+    "Blink of an Eye",
+    "Command Tower",
+    "Copper Myr",
+    "Daggermaw Megalodon",
+    "Dragon Wings",
+    "Drownyard Lurker",
+    "Edge of Autumn",
+    "Eldrazi Devastator",
+    "Elvish Aberration",
+    "Elvish Mystic",
+    "Farseek",
+    "Floodwaters",
+    "Frogify",
+    "Frostveil Ambush",
+    "Fyndhorn Elves",
+    "Generous Ent",
+    "Giant Koi",
+    "Greater Sandwurm",
+    "Greater Tanuki",
+    "Hieroglyphic Illumination",
+    "Imoti, Celebrant of Bounty",
+    "Into the North",
+    "Into the Roil",
+    "Jungle Weaver",
+    "Kasmina's Transmutation",
+    "Lignify",
+    "Llanowar Elves",
+    "Lonely Sandbar",
+    "Lórien Revealed",
+    "Maelstrom Colossus",
+    "Mind Stone",
+    "Mirrorshell Crab",
+    "Moss Diamond",
+    "Murasa Behemoth",
+    "Neurok Stealthsuit",
+    "Peregrine Drake",
+    "Rampaging Hippo",
+    "Rampant Growth",
+    "Remote Isle",
+    "Rimewood Falls",
+    "Rust Goliath",
+    "Sakura-Tribe Elder",
+    "Search for Tomorrow",
+    "Shardless Outlander",
+    "Silver Myr",
+    "Simic Signet",
+    "Sky Diamond",
+    "Slavering Branchsnapper",
+    "Slippery Karst",
+    "Snap",
+    "Snow-Covered Forest",
+    "Snow-Covered Island",
+    "Spider-Man No More",
+    "Stasis Field",
+    "Striped Riverwinder",
+    "Sword Coast Serpent",
+    "Tangled Islet",
+    "Timberland Ancient",
+    "Topiary Panther",
+    "Tranquil Thicket",
+    "Treasure Cruise",
+    "Ulamog's Crusher",
+    "Unable to Scream",
+    "Utopia Sprawl",
+    "Utter Insignificance",
+    "Warped Tusker",
+    "Whispersilk Cloak",
+    "Wild Growth",
+    "Wilt",
+    "Windcaller Aven",
+    "Witness Protection",
+    "You Come to a River"
+  ],
+  "event": "Archidekt",
+  "date": "2025-12-16",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5948672",
+  "mainboard": [
+    {
+      "name": "Aethersnipe",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Balamb T-Rexaur",
+      "count": 1
+    },
+    {
+      "name": "Blink of an Eye",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Copper Myr",
+      "count": 1
+    },
+    {
+      "name": "Daggermaw Megalodon",
+      "count": 1
+    },
+    {
+      "name": "Dragon Wings",
+      "count": 1
+    },
+    {
+      "name": "Drownyard Lurker",
+      "count": 1
+    },
+    {
+      "name": "Edge of Autumn",
+      "count": 1
+    },
+    {
+      "name": "Eldrazi Devastator",
+      "count": 1
+    },
+    {
+      "name": "Elvish Aberration",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Farseek",
+      "count": 1
+    },
+    {
+      "name": "Floodwaters",
+      "count": 1
+    },
+    {
+      "name": "Frogify",
+      "count": 1
+    },
+    {
+      "name": "Frostveil Ambush",
+      "count": 1
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 1
+    },
+    {
+      "name": "Generous Ent",
+      "count": 1
+    },
+    {
+      "name": "Giant Koi",
+      "count": 1
+    },
+    {
+      "name": "Greater Sandwurm",
+      "count": 1
+    },
+    {
+      "name": "Greater Tanuki",
+      "count": 1
+    },
+    {
+      "name": "Hieroglyphic Illumination",
+      "count": 1
+    },
+    {
+      "name": "Into the North",
+      "count": 1
+    },
+    {
+      "name": "Into the Roil",
+      "count": 1
+    },
+    {
+      "name": "Jungle Weaver",
+      "count": 1
+    },
+    {
+      "name": "Kasmina's Transmutation",
+      "count": 1
+    },
+    {
+      "name": "Lignify",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Maelstrom Colossus",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mirrorshell Crab",
+      "count": 1
+    },
+    {
+      "name": "Moss Diamond",
+      "count": 1
+    },
+    {
+      "name": "Murasa Behemoth",
+      "count": 1
+    },
+    {
+      "name": "Neurok Stealthsuit",
+      "count": 1
+    },
+    {
+      "name": "Peregrine Drake",
+      "count": 1
+    },
+    {
+      "name": "Rampaging Hippo",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Remote Isle",
+      "count": 1
+    },
+    {
+      "name": "Rimewood Falls",
+      "count": 1
+    },
+    {
+      "name": "Rust Goliath",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Search for Tomorrow",
+      "count": 1
+    },
+    {
+      "name": "Shardless Outlander",
+      "count": 1
+    },
+    {
+      "name": "Silver Myr",
+      "count": 1
+    },
+    {
+      "name": "Simic Signet",
+      "count": 1
+    },
+    {
+      "name": "Sky Diamond",
+      "count": 1
+    },
+    {
+      "name": "Slavering Branchsnapper",
+      "count": 1
+    },
+    {
+      "name": "Slippery Karst",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Forest",
+      "count": 13
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 13
+    },
+    {
+      "name": "Spider-Man No More",
+      "count": 1
+    },
+    {
+      "name": "Stasis Field",
+      "count": 1
+    },
+    {
+      "name": "Striped Riverwinder",
+      "count": 1
+    },
+    {
+      "name": "Sword Coast Serpent",
+      "count": 1
+    },
+    {
+      "name": "Tangled Islet",
+      "count": 1
+    },
+    {
+      "name": "Timberland Ancient",
+      "count": 1
+    },
+    {
+      "name": "Topiary Panther",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Ulamog's Crusher",
+      "count": 1
+    },
+    {
+      "name": "Unable to Scream",
+      "count": 1
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 1
+    },
+    {
+      "name": "Utter Insignificance",
+      "count": 1
+    },
+    {
+      "name": "Warped Tusker",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    },
+    {
+      "name": "Wilt",
+      "count": 1
+    },
+    {
+      "name": "Windcaller Aven",
+      "count": 1
+    },
+    {
+      "name": "Witness Protection",
+      "count": 1
+    },
+    {
+      "name": "You Come to a River",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Imoti, Celebrant of Bounty",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Cascade",
+    "Ramp",
+    "by Lodusrex"
+  ],
+  "hash": "06affc812d07a204",
+  "viewCount": 1500,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 34,
+      "G": 33
+    },
+    "sourceCounts": {
+      "C": 1,
+      "U": 17,
+      "G": 17
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "U",
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Forest",
+        "count": 13
+      },
+      {
+        "name": "Snow-Covered Island",
+        "count": 13
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 75,
+      "totalCardCount": 75,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Rust Goliath"
+}

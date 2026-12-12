@@ -1,0 +1,211 @@
+{
+  "id": "mtgtop8-90011-883223",
+  "format": "pioneer",
+  "name": "Auras",
+  "archetype": "Auras",
+  "colors": [
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "All That Glitters",
+    "Aqueous Form",
+    "Audacity",
+    "Botanical Sanctum",
+    "Breeding Pool",
+    "Curious Obsession",
+    "Doorkeeper Thrull",
+    "Ethereal Armor",
+    "Gladecover Scout",
+    "Gryff's Boon",
+    "Hallowed Fountain",
+    "Light-Paws, Emperor's Voice",
+    "Mana Confluence",
+    "Meltstrider's Resolve",
+    "Razorverge Thicket",
+    "Rest in Peace",
+    "Saiba Cryptomancer",
+    "Seachrome Coast",
+    "Seam Rip",
+    "Sentinel's Eyes",
+    "Sheltered by Ghosts",
+    "Slip Out the Back",
+    "Staggering Insight",
+    "Starting Town",
+    "Stubborn Denial",
+    "Temple Garden",
+    "War Squeak"
+  ],
+  "event": "Summer Sun's Zenith Qualifier @ TC (Tokyo, Japan)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90011&d=883223&f=PI",
+  "mainboard": [
+    {
+      "name": "All That Glitters",
+      "count": 3
+    },
+    {
+      "name": "Aqueous Form",
+      "count": 1
+    },
+    {
+      "name": "Audacity",
+      "count": 4
+    },
+    {
+      "name": "Botanical Sanctum",
+      "count": 3
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 1
+    },
+    {
+      "name": "Curious Obsession",
+      "count": 4
+    },
+    {
+      "name": "Ethereal Armor",
+      "count": 4
+    },
+    {
+      "name": "Gladecover Scout",
+      "count": 4
+    },
+    {
+      "name": "Gryff's Boon",
+      "count": 1
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 1
+    },
+    {
+      "name": "Light-Paws, Emperor's Voice",
+      "count": 4
+    },
+    {
+      "name": "Mana Confluence",
+      "count": 4
+    },
+    {
+      "name": "Razorverge Thicket",
+      "count": 4
+    },
+    {
+      "name": "Saiba Cryptomancer",
+      "count": 4
+    },
+    {
+      "name": "Seachrome Coast",
+      "count": 3
+    },
+    {
+      "name": "Sentinel's Eyes",
+      "count": 1
+    },
+    {
+      "name": "Sheltered by Ghosts",
+      "count": 4
+    },
+    {
+      "name": "Staggering Insight",
+      "count": 4
+    },
+    {
+      "name": "Starting Town",
+      "count": 4
+    },
+    {
+      "name": "Temple Garden",
+      "count": 1
+    },
+    {
+      "name": "War Squeak",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Doorkeeper Thrull",
+      "count": 2
+    },
+    {
+      "name": "Meltstrider's Resolve",
+      "count": 1
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 2
+    },
+    {
+      "name": "Seam Rip",
+      "count": 2
+    },
+    {
+      "name": "Slip Out the Back",
+      "count": 4
+    },
+    {
+      "name": "Stubborn Denial",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "743061129dab0b5c",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 21,
+      "U": 13,
+      "G": 8,
+      "R": 1
+    },
+    "sourceCounts": {
+      "G": 9,
+      "U": 8,
+      "W": 9
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "G",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mana Confluence",
+        "count": 4
+      },
+      {
+        "name": "Razorverge Thicket",
+        "count": 4
+      },
+      {
+        "name": "Starting Town",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Light-Paws, Emperor's Voice"
+}

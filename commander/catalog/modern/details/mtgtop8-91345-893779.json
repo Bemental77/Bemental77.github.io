@@ -1,0 +1,226 @@
+{
+  "id": "mtgtop8-91345-893779",
+  "format": "modern",
+  "name": "UR Cutter Prowess",
+  "archetype": "UR Cutter Prowess",
+  "colors": [
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Barbarian Ring",
+    "Boltwave",
+    "Consign to Memory",
+    "Cori-Steel Cutter",
+    "Cursed Totem",
+    "Dismember",
+    "Dragon's Rage Channeler",
+    "Expressive Iteration",
+    "Fiery Islet",
+    "Flooded Strand",
+    "Into the Flood Maw",
+    "Island",
+    "Lava Dart",
+    "Lightning Bolt",
+    "Meltdown",
+    "Mishra's Bauble",
+    "Monastery Swiftspear",
+    "Mountain",
+    "Murktide Regent",
+    "Mutagenic Growth",
+    "Nova Hellkite",
+    "Preordain",
+    "Riverpyre Verge",
+    "Scalding Tarn",
+    "Screaming Nemesis",
+    "Slickshot Show-Off",
+    "Spell Pierce",
+    "Spirebluff Canal",
+    "Steam Vents",
+    "Thundering Falls",
+    "Tormod's Crypt"
+  ],
+  "event": "The 6th Dream King @ Chiba (Japan)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91345&d=893779&f=MO",
+  "mainboard": [
+    {
+      "name": "Barbarian Ring",
+      "count": 1
+    },
+    {
+      "name": "Boltwave",
+      "count": 2
+    },
+    {
+      "name": "Cori-Steel Cutter",
+      "count": 4
+    },
+    {
+      "name": "Dragon's Rage Channeler",
+      "count": 4
+    },
+    {
+      "name": "Expressive Iteration",
+      "count": 4
+    },
+    {
+      "name": "Fiery Islet",
+      "count": 2
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Lava Dart",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 4
+    },
+    {
+      "name": "Monastery Swiftspear",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 3
+    },
+    {
+      "name": "Mutagenic Growth",
+      "count": 2
+    },
+    {
+      "name": "Nova Hellkite",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 4
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 4
+    },
+    {
+      "name": "Slickshot Show-Off",
+      "count": 2
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 2
+    },
+    {
+      "name": "Steam Vents",
+      "count": 3
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Cursed Totem",
+      "count": 2
+    },
+    {
+      "name": "Dismember",
+      "count": 1
+    },
+    {
+      "name": "Into the Flood Maw",
+      "count": 1
+    },
+    {
+      "name": "Meltdown",
+      "count": 3
+    },
+    {
+      "name": "Murktide Regent",
+      "count": 1
+    },
+    {
+      "name": "Screaming Nemesis",
+      "count": 2
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "4729aa1d4321384d",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 30,
+      "U": 8,
+      "G": 2
+    },
+    "sourceCounts": {
+      "R": 13,
+      "U": 10
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Scalding Tarn",
+        "count": 4
+      },
+      {
+        "name": "Mountain",
+        "count": 3
+      },
+      {
+        "name": "Steam Vents",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Nova Hellkite"
+}

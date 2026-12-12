@@ -1,0 +1,213 @@
+{
+  "id": "mtgtop8-91456-894576",
+  "format": "pauper",
+  "name": "Jund Wildfire",
+  "archetype": "Jund Wildfire",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Blood Fountain",
+    "Cast Down",
+    "Cast into the Fire",
+    "Cleansing Wildfire",
+    "Drossforge Bridge",
+    "Duress",
+    "Eviscerator's Insight",
+    "Fanatical Offering",
+    "Forest",
+    "Ichor Wellspring",
+    "Krark-Clan Shaman",
+    "Lembas",
+    "Makeshift Munitions",
+    "Mountain",
+    "Nihil Spellbomb",
+    "Nyxborn Hydra",
+    "Pulse of Murasa",
+    "Pyroblast",
+    "Refurbished Familiar",
+    "Slagwoods Bridge",
+    "Snuff Out",
+    "Swamp",
+    "Toxin Analysis",
+    "Troublemaker Ouphe",
+    "Twisted Landscape",
+    "Vault of Whispers",
+    "Weather the Storm",
+    "Writhing Chrysalis"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 14,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91456&d=894576&f=PAU",
+  "mainboard": [
+    {
+      "name": "Blood Fountain",
+      "count": 2
+    },
+    {
+      "name": "Cast Down",
+      "count": 4
+    },
+    {
+      "name": "Cleansing Wildfire",
+      "count": 4
+    },
+    {
+      "name": "Drossforge Bridge",
+      "count": 4
+    },
+    {
+      "name": "Eviscerator's Insight",
+      "count": 2
+    },
+    {
+      "name": "Fanatical Offering",
+      "count": 3
+    },
+    {
+      "name": "Forest",
+      "count": 2
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 2
+    },
+    {
+      "name": "Krark-Clan Shaman",
+      "count": 3
+    },
+    {
+      "name": "Lembas",
+      "count": 2
+    },
+    {
+      "name": "Makeshift Munitions",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 2
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 4
+    },
+    {
+      "name": "Nyxborn Hydra",
+      "count": 1
+    },
+    {
+      "name": "Pulse of Murasa",
+      "count": 1
+    },
+    {
+      "name": "Refurbished Familiar",
+      "count": 4
+    },
+    {
+      "name": "Slagwoods Bridge",
+      "count": 4
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 3
+    },
+    {
+      "name": "Toxin Analysis",
+      "count": 1
+    },
+    {
+      "name": "Twisted Landscape",
+      "count": 4
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 2
+    },
+    {
+      "name": "Writhing Chrysalis",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Cast into the Fire",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Pyroblast",
+      "count": 4
+    },
+    {
+      "name": "Troublemaker Ouphe",
+      "count": 2
+    },
+    {
+      "name": "Weather the Storm",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "f4d34a2cb14fc7a8",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "B": 17,
+      "R": 12,
+      "G": 6
+    },
+    "sourceCounts": {
+      "B": 9,
+      "R": 10,
+      "G": 6,
+      "C": 4
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Drossforge Bridge",
+        "count": 4
+      },
+      {
+        "name": "Slagwoods Bridge",
+        "count": 4
+      },
+      {
+        "name": "Twisted Landscape",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Refurbished Familiar"
+}

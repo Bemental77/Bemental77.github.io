@@ -1,0 +1,293 @@
+{
+  "id": "mtgtop8-87720-865628",
+  "format": "vintage",
+  "name": "The Fantasticar",
+  "archetype": "The Fantasticar",
+  "colors": [
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancestral Recall",
+    "Ancient Tomb",
+    "Black Lotus",
+    "Boomerang Basics",
+    "Consign to Memory",
+    "Dig Through Time",
+    "Dismember",
+    "Does Machines",
+    "Flooded Strand",
+    "Flusterstorm",
+    "Force of Negation",
+    "Force of Will",
+    "Gitaxian Probe",
+    "Hullbreacher",
+    "Hurkyl's Recall",
+    "Island",
+    "Lotus Petal",
+    "Mana Crypt",
+    "Mental Misstep",
+    "Merchant Scroll",
+    "Mindbreak Trap",
+    "Mishra's Bauble",
+    "Misty Rainforest",
+    "Mox Emerald",
+    "Mox Jet",
+    "Mox Pearl",
+    "Mox Ruby",
+    "Mox Sapphire",
+    "Null Rod",
+    "Pithing Needle",
+    "Polluted Delta",
+    "Scalding Tarn",
+    "Sensei's Divining Top",
+    "Sol Ring",
+    "Soul-Guide Lantern",
+    "Stock Up",
+    "The Fantasticar",
+    "The Tabernacle at Pendrell Vale",
+    "Time Walk",
+    "Timetwister",
+    "Tolarian Academy",
+    "Tormod's Crypt",
+    "Urza's Saga"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=87720&d=865628&f=VI",
+  "mainboard": [
+    {
+      "name": "Ancestral Recall",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 2
+    },
+    {
+      "name": "Black Lotus",
+      "count": 1
+    },
+    {
+      "name": "Boomerang Basics",
+      "count": 3
+    },
+    {
+      "name": "Dig Through Time",
+      "count": 1
+    },
+    {
+      "name": "Does Machines",
+      "count": 4
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Hullbreacher",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 6
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mana Crypt",
+      "count": 1
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Merchant Scroll",
+      "count": 1
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 2
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 4
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Mox Emerald",
+      "count": 1
+    },
+    {
+      "name": "Mox Jet",
+      "count": 1
+    },
+    {
+      "name": "Mox Pearl",
+      "count": 1
+    },
+    {
+      "name": "Mox Ruby",
+      "count": 1
+    },
+    {
+      "name": "Mox Sapphire",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Sensei's Divining Top",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Stock Up",
+      "count": 4
+    },
+    {
+      "name": "The Fantasticar",
+      "count": 4
+    },
+    {
+      "name": "Time Walk",
+      "count": 1
+    },
+    {
+      "name": "Timetwister",
+      "count": 1
+    },
+    {
+      "name": "Tolarian Academy",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Dismember",
+      "count": 2
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 2
+    },
+    {
+      "name": "Hurkyl's Recall",
+      "count": 1
+    },
+    {
+      "name": "Null Rod",
+      "count": 2
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    },
+    {
+      "name": "The Tabernacle at Pendrell Vale",
+      "count": 2
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "523a1224bd62f47e",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 35
+    },
+    "sourceCounts": {
+      "C": 3,
+      "U": 6
+    },
+    "landCount": 13,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 6
+      },
+      {
+        "name": "Ancient Tomb",
+        "count": 2
+      },
+      {
+        "name": "Flooded Strand",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 34,
+      "unresolvedCardNames": [
+        "Ancestral Recall",
+        "Black Lotus",
+        "Mana Crypt",
+        "Mox Emerald",
+        "Mox Jet",
+        "Mox Pearl",
+        "Mox Ruby",
+        "Mox Sapphire",
+        "Time Walk",
+        "Tolarian Academy"
+      ],
+      "complete": false
+    }
+  },
+  "artCard": "Dig Through Time"
+}

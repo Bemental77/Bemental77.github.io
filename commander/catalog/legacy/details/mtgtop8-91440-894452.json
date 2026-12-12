@@ -1,0 +1,248 @@
+{
+  "id": "mtgtop8-91440-894452",
+  "format": "legacy",
+  "name": "Esper Control",
+  "archetype": "Esper Control",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Barrowgoyf",
+    "Brainstorm",
+    "Celestial Purge",
+    "Consign to Memory",
+    "Erode",
+    "Flooded Strand",
+    "Force of Negation",
+    "Force of Will",
+    "Island",
+    "Kaito, Bane of Nightmares",
+    "Lavinia, Azorius Renegade",
+    "Marsh Flats",
+    "Null Rod",
+    "Orcish Bowmasters",
+    "Phelia, Exuberant Shepherd",
+    "Plains",
+    "Polluted Delta",
+    "Ponder",
+    "Prismatic Ending",
+    "Prismatic Vista",
+    "Quantum Riddler",
+    "Rest in Peace",
+    "Scrubland",
+    "Stifle",
+    "Swamp",
+    "Swords to Plowshares",
+    "Tamiyo, Inquisitive Student",
+    "Thoughtseize",
+    "Tundra",
+    "Undercity Sewers",
+    "Underground Sea",
+    "Wasteland",
+    "Wrath of the Skies"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91440&d=894452&f=LE",
+  "mainboard": [
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Kaito, Bane of Nightmares",
+      "count": 2
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 2
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 3
+    },
+    {
+      "name": "Phelia, Exuberant Shepherd",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 2
+    },
+    {
+      "name": "Ponder",
+      "count": 3
+    },
+    {
+      "name": "Prismatic Vista",
+      "count": 1
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 4
+    },
+    {
+      "name": "Scrubland",
+      "count": 1
+    },
+    {
+      "name": "Stifle",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 4
+    },
+    {
+      "name": "Tamiyo, Inquisitive Student",
+      "count": 4
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 3
+    },
+    {
+      "name": "Tundra",
+      "count": 1
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Underground Sea",
+      "count": 1
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Barrowgoyf",
+      "count": 1
+    },
+    {
+      "name": "Celestial Purge",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Erode",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Lavinia, Azorius Renegade",
+      "count": 2
+    },
+    {
+      "name": "Null Rod",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Ending",
+      "count": 1
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 2
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "e9185c5563d7af34",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 35,
+      "B": 8,
+      "W": 8
+    },
+    "sourceCounts": {
+      "U": 4,
+      "W": 3,
+      "B": 4,
+      "C": 4
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "U",
+      "B",
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      },
+      {
+        "name": "Marsh Flats",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Force of Will"
+}

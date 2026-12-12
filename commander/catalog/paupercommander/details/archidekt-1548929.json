@@ -1,0 +1,474 @@
+{
+  "id": "archidekt-1548929",
+  "format": "paupercommander",
+  "name": "Disciple of Deceit",
+  "archetype": "Disciple of Deceit",
+  "colors": [
+    "B",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abjure",
+    "Arcane Denial",
+    "Archaeomancer",
+    "Banishing Knack",
+    "Blessing of Leeches",
+    "Blood Seeker",
+    "Bloodrite Invoker",
+    "Bojuka Bog",
+    "Brilliant Plan",
+    "Cabal Ritual",
+    "Capsize",
+    "Cerulean Wisps",
+    "Circular Logic",
+    "Cloud of Faeries",
+    "Coercion",
+    "Command Tower",
+    "Counterspell",
+    "Cruel Edict",
+    "Crypt Rats",
+    "Culling the Weak",
+    "Dark Ritual",
+    "Diabolic Edict",
+    "Dimir Aqueduct",
+    "Dimir Guildgate",
+    "Dimir House Guard",
+    "Dimir Signet",
+    "Disciple of Deceit",
+    "Dismal Backwater",
+    "Dispel",
+    "Distress",
+    "Doom Blade",
+    "Dream's Grip",
+    "Evolving Wilds",
+    "Expedition Map",
+    "Foil",
+    "Freed from the Real",
+    "Ghostly Flicker",
+    "Gitaxian Probe",
+    "Grave Scrabbler",
+    "Gray Merchant of Asphodel",
+    "Gush",
+    "Hermetic Study",
+    "High Tide",
+    "Holdout Settlement",
+    "Island",
+    "Lat-Nam's Legacy",
+    "Leonin Bola",
+    "Liturgy of Blood",
+    "Lotus Petal",
+    "Mnemonic Wall",
+    "Mortuary Mire",
+    "Mothdust Changeling",
+    "Muddle the Mixture",
+    "Mulldrifter",
+    "Mystic Sanctuary",
+    "Mystical Teachings",
+    "Nightscape Familiar",
+    "Ninja of the Deep Hours",
+    "Norritt",
+    "Opal Palace",
+    "Peregrine Drake",
+    "Perplex",
+    "Pestilence",
+    "Pili-Pala",
+    "Psionic Gift",
+    "Reaping the Graves",
+    "Retraction Helix",
+    "Sage's Row Denizen",
+    "Seat of the Synod",
+    "Snuff Out",
+    "Springleaf Drum",
+    "Survivors' Encampment",
+    "Swamp",
+    "Temporal Fissure",
+    "Terramorphic Expanse",
+    "Tidal Bore",
+    "Trinket Mage",
+    "Unmake the Graves",
+    "Viridian Longbow",
+    "Walking Atlas",
+    "Wind Zendikon"
+  ],
+  "event": "Archidekt",
+  "date": "2021-06-23",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/1548929",
+  "mainboard": [
+    {
+      "name": "Abjure",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Banishing Knack",
+      "count": 1
+    },
+    {
+      "name": "Blessing of Leeches",
+      "count": 1
+    },
+    {
+      "name": "Blood Seeker",
+      "count": 1
+    },
+    {
+      "name": "Bloodrite Invoker",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Brilliant Plan",
+      "count": 1
+    },
+    {
+      "name": "Cabal Ritual",
+      "count": 1
+    },
+    {
+      "name": "Capsize",
+      "count": 1
+    },
+    {
+      "name": "Cerulean Wisps",
+      "count": 1
+    },
+    {
+      "name": "Circular Logic",
+      "count": 1
+    },
+    {
+      "name": "Cloud of Faeries",
+      "count": 1
+    },
+    {
+      "name": "Coercion",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Cruel Edict",
+      "count": 1
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 1
+    },
+    {
+      "name": "Culling the Weak",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Diabolic Edict",
+      "count": 1
+    },
+    {
+      "name": "Dimir Aqueduct",
+      "count": 1
+    },
+    {
+      "name": "Dimir Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Dimir House Guard",
+      "count": 1
+    },
+    {
+      "name": "Dimir Signet",
+      "count": 1
+    },
+    {
+      "name": "Dismal Backwater",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Distress",
+      "count": 1
+    },
+    {
+      "name": "Doom Blade",
+      "count": 1
+    },
+    {
+      "name": "Dream's Grip",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Expedition Map",
+      "count": 1
+    },
+    {
+      "name": "Foil",
+      "count": 1
+    },
+    {
+      "name": "Freed from the Real",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Grave Scrabbler",
+      "count": 1
+    },
+    {
+      "name": "Gray Merchant of Asphodel",
+      "count": 1
+    },
+    {
+      "name": "Gush",
+      "count": 1
+    },
+    {
+      "name": "Hermetic Study",
+      "count": 1
+    },
+    {
+      "name": "High Tide",
+      "count": 1
+    },
+    {
+      "name": "Holdout Settlement",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 11
+    },
+    {
+      "name": "Lat-Nam's Legacy",
+      "count": 1
+    },
+    {
+      "name": "Leonin Bola",
+      "count": 1
+    },
+    {
+      "name": "Liturgy of Blood",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mnemonic Wall",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Mothdust Changeling",
+      "count": 1
+    },
+    {
+      "name": "Muddle the Mixture",
+      "count": 1
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Mystical Teachings",
+      "count": 1
+    },
+    {
+      "name": "Nightscape Familiar",
+      "count": 1
+    },
+    {
+      "name": "Ninja of the Deep Hours",
+      "count": 1
+    },
+    {
+      "name": "Norritt",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Peregrine Drake",
+      "count": 1
+    },
+    {
+      "name": "Perplex",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Pili-Pala",
+      "count": 1
+    },
+    {
+      "name": "Psionic Gift",
+      "count": 1
+    },
+    {
+      "name": "Reaping the Graves",
+      "count": 1
+    },
+    {
+      "name": "Retraction Helix",
+      "count": 1
+    },
+    {
+      "name": "Sage's Row Denizen",
+      "count": 1
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Survivors' Encampment",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 10
+    },
+    {
+      "name": "Temporal Fissure",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Tidal Bore",
+      "count": 1
+    },
+    {
+      "name": "Trinket Mage",
+      "count": 1
+    },
+    {
+      "name": "Unmake the Graves",
+      "count": 1
+    },
+    {
+      "name": "Viridian Longbow",
+      "count": 1
+    },
+    {
+      "name": "Walking Atlas",
+      "count": 1
+    },
+    {
+      "name": "Wind Zendikon",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Disciple of Deceit",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by ianmelo95"
+  ],
+  "hash": "7824041b98110666",
+  "viewCount": 1200,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 40,
+      "B": 27
+    },
+    "sourceCounts": {
+      "B": 15,
+      "U": 16
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 11
+      },
+      {
+        "name": "Swamp",
+        "count": 10
+      },
+      {
+        "name": "Bojuka Bog",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 80,
+      "totalCardCount": 80,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Brilliant Plan"
+}

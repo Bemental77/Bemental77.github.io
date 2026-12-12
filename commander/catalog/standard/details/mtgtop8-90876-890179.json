@@ -1,0 +1,253 @@
+{
+  "id": "mtgtop8-90876-890179",
+  "format": "standard",
+  "name": "Sultai Control",
+  "archetype": "Sultai Control",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Vendetta",
+    "Ba Sing Se",
+    "Bitter Triumph",
+    "Blazemire Verge",
+    "Bleachbone Verge",
+    "Cruelclaw's Heist",
+    "Day of Black Sun",
+    "Deadly Cover-Up",
+    "Deathcap Glade",
+    "Deceit",
+    "Duress",
+    "Firdoch Core",
+    "Great Hall of the Biblioplex",
+    "Intimidation Tactics",
+    "Maelstrom Pulse",
+    "Mazemind Tome",
+    "Multiversal Passage",
+    "Outrageous Robbery",
+    "Overgrown Tomb",
+    "Professor Dellian Fel",
+    "Qarsi Revenant",
+    "Requiting Hex",
+    "Restless Cottage",
+    "Restless Reef",
+    "Shoot the Sheriff",
+    "Starting Town",
+    "Strategic Betrayal",
+    "Swamp",
+    "The Soul Stone",
+    "Together as One",
+    "Unholy Annex / Ritual Chamber",
+    "Urgent Necropsy",
+    "Watery Grave"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90876&d=890179&f=ST",
+  "mainboard": [
+    {
+      "name": "Ba Sing Se",
+      "count": 1
+    },
+    {
+      "name": "Bitter Triumph",
+      "count": 1
+    },
+    {
+      "name": "Blazemire Verge",
+      "count": 3
+    },
+    {
+      "name": "Bleachbone Verge",
+      "count": 3
+    },
+    {
+      "name": "Cruelclaw's Heist",
+      "count": 1
+    },
+    {
+      "name": "Deadly Cover-Up",
+      "count": 4
+    },
+    {
+      "name": "Deathcap Glade",
+      "count": 1
+    },
+    {
+      "name": "Deceit",
+      "count": 4
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Firdoch Core",
+      "count": 4
+    },
+    {
+      "name": "Great Hall of the Biblioplex",
+      "count": 2
+    },
+    {
+      "name": "Maelstrom Pulse",
+      "count": 1
+    },
+    {
+      "name": "Mazemind Tome",
+      "count": 1
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 2
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 2
+    },
+    {
+      "name": "Professor Dellian Fel",
+      "count": 1
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 3
+    },
+    {
+      "name": "Restless Cottage",
+      "count": 1
+    },
+    {
+      "name": "Restless Reef",
+      "count": 2
+    },
+    {
+      "name": "Shoot the Sheriff",
+      "count": 2
+    },
+    {
+      "name": "Starting Town",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 4
+    },
+    {
+      "name": "The Soul Stone",
+      "count": 1
+    },
+    {
+      "name": "Together as One",
+      "count": 4
+    },
+    {
+      "name": "Unholy Annex / Ritual Chamber",
+      "count": 4
+    },
+    {
+      "name": "Urgent Necropsy",
+      "count": 1
+    },
+    {
+      "name": "Watery Grave",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ancient Vendetta",
+      "count": 2
+    },
+    {
+      "name": "Day of Black Sun",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 1
+    },
+    {
+      "name": "Intimidation Tactics",
+      "count": 2
+    },
+    {
+      "name": "Outrageous Robbery",
+      "count": 1
+    },
+    {
+      "name": "Professor Dellian Fel",
+      "count": 1
+    },
+    {
+      "name": "Qarsi Revenant",
+      "count": 2
+    },
+    {
+      "name": "Shoot the Sheriff",
+      "count": 1
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "b2b15e618324786a",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 43,
+      "U": 8,
+      "G": 3
+    },
+    "sourceCounts": {
+      "G": 5,
+      "B": 18,
+      "R": 3,
+      "W": 3,
+      "U": 4
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 4
+      },
+      {
+        "name": "Blazemire Verge",
+        "count": 3
+      },
+      {
+        "name": "Bleachbone Verge",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-card-artifact+local-scryfall-bulk",
+      "resolvedCardCount": 27,
+      "totalCardCount": 27,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Deceit"
+}

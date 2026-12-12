@@ -1,0 +1,192 @@
+{
+  "id": "mtgtop8-91553-895227",
+  "format": "pauper",
+  "name": "Dimir Terror",
+  "archetype": "Dimir Terror",
+  "colors": [
+    "B",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arms of Hadar",
+    "Blue Elemental Blast",
+    "Brainstorm",
+    "Cast Down",
+    "Contaminated Aquifer",
+    "Counterspell",
+    "Dispel",
+    "Extract a Confession",
+    "Fallaji Archaeologist",
+    "Hydroblast",
+    "Ice Tunnel",
+    "Island",
+    "Lórien Revealed",
+    "Murmuring Mystic",
+    "Nihil Spellbomb",
+    "Ponder",
+    "Snuff Out",
+    "Spell Pierce",
+    "Steel Sabotage",
+    "Suffocating Fumes",
+    "Thorn of the Black Rose",
+    "Thought Scour",
+    "Tolarian Terror",
+    "Unexpected Fangs"
+  ],
+  "event": "Lega Albenga Tappa 6 @ Yepp (Albenga, Italy)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91553&d=895227&f=PAU",
+  "mainboard": [
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Cast Down",
+      "count": 3
+    },
+    {
+      "name": "Contaminated Aquifer",
+      "count": 4
+    },
+    {
+      "name": "Counterspell",
+      "count": 4
+    },
+    {
+      "name": "Dispel",
+      "count": 2
+    },
+    {
+      "name": "Fallaji Archaeologist",
+      "count": 2
+    },
+    {
+      "name": "Ice Tunnel",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 10
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 4
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 2
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Snuff Out",
+      "count": 4
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Suffocating Fumes",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 2
+    },
+    {
+      "name": "Thought Scour",
+      "count": 4
+    },
+    {
+      "name": "Tolarian Terror",
+      "count": 4
+    },
+    {
+      "name": "Unexpected Fangs",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Arms of Hadar",
+      "count": 2
+    },
+    {
+      "name": "Blue Elemental Blast",
+      "count": 2
+    },
+    {
+      "name": "Extract a Confession",
+      "count": 2
+    },
+    {
+      "name": "Hydroblast",
+      "count": 2
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 2
+    },
+    {
+      "name": "Steel Sabotage",
+      "count": 4
+    },
+    {
+      "name": "Suffocating Fumes",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "61893d8c55415082",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 40,
+      "B": 12
+    },
+    "sourceCounts": {
+      "B": 6,
+      "U": 16
+    },
+    "landCount": 16,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 10
+      },
+      {
+        "name": "Contaminated Aquifer",
+        "count": 4
+      },
+      {
+        "name": "Ice Tunnel",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Tolarian Terror"
+}

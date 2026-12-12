@@ -1,0 +1,469 @@
+{
+  "id": "archidekt-9408422",
+  "format": "paupercommander",
+  "name": "Flyers Azorius",
+  "archetype": "Flyers Azorius",
+  "colors": [
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aarakocra Sneak",
+    "Acrobatic Maneuver",
+    "Aerie Auxiliary",
+    "Angel of the Dawn",
+    "Azorius Chancery",
+    "Blur",
+    "Celestial Flare",
+    "Chillbringer",
+    "Chrome Courier",
+    "Cloudkin Seer",
+    "Command Tower",
+    "Counterspell",
+    "Curfew",
+    "Dawnfeather Eagle",
+    "Dazzling Angel",
+    "Dazzling Denial",
+    "Displace",
+    "Dream Thief",
+    "Eagles of the North",
+    "Echoing Truth",
+    "Ephemerate",
+    "Exosuit Savior",
+    "Explorer's Scope",
+    "Fall from Favor",
+    "Frost Trickster",
+    "Ghostly Flicker",
+    "Glacial Floodplain",
+    "Goggles of Night",
+    "Gust of Wind",
+    "Idyllic Beachfront",
+    "Idyllic Grange",
+    "Inspiring Overseer",
+    "Into the Fae Court",
+    "Island",
+    "Keep Watch",
+    "Kor Skyfisher",
+    "Leonardo, Big Brother",
+    "Lifecreed Duo",
+    "Lofty Denial",
+    "Lonely Arroyo",
+    "Lyev Skyknight",
+    "Lórien Revealed",
+    "Mind Spiral",
+    "Mist Raven",
+    "Mistblade Shinobi",
+    "Mocking Sprite",
+    "Moon-Circuit Hacker",
+    "Mulldrifter",
+    "Muse Drake",
+    "Mystic Sanctuary",
+    "Negate",
+    "Ninja of the Deep Hours",
+    "Path of Ancestry",
+    "Pegasus Guardian",
+    "Pilgrim's Eye",
+    "Pillardrop Rescuer",
+    "Plains",
+    "Roaming Ghostlight",
+    "Run Away Together",
+    "Scouting Hawk",
+    "Scrollshift",
+    "Secrets of the Golden City",
+    "Sigil of Sleep",
+    "Silver Drake",
+    "Skybridge Towers",
+    "Skyline Cascade",
+    "Skyscanner",
+    "Snap",
+    "Spellstutter Sprite",
+    "Tandem Lookout",
+    "Thraben Charm",
+    "Tome Raider",
+    "Tower Geist",
+    "Tranquil Cove",
+    "Warden of Evos Isle",
+    "Watcher of the Spheres",
+    "Whiplash Trap",
+    "Winged Words",
+    "Wispmare",
+    "Withdraw"
+  ],
+  "event": "Archidekt",
+  "date": "2026-09-06",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/9408422",
+  "mainboard": [
+    {
+      "name": "Aarakocra Sneak",
+      "count": 1
+    },
+    {
+      "name": "Acrobatic Maneuver",
+      "count": 1
+    },
+    {
+      "name": "Aerie Auxiliary",
+      "count": 1
+    },
+    {
+      "name": "Angel of the Dawn",
+      "count": 1
+    },
+    {
+      "name": "Azorius Chancery",
+      "count": 1
+    },
+    {
+      "name": "Blur",
+      "count": 1
+    },
+    {
+      "name": "Celestial Flare",
+      "count": 1
+    },
+    {
+      "name": "Chillbringer",
+      "count": 1
+    },
+    {
+      "name": "Chrome Courier",
+      "count": 1
+    },
+    {
+      "name": "Cloudkin Seer",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Curfew",
+      "count": 1
+    },
+    {
+      "name": "Dawnfeather Eagle",
+      "count": 1
+    },
+    {
+      "name": "Dazzling Angel",
+      "count": 1
+    },
+    {
+      "name": "Dazzling Denial",
+      "count": 1
+    },
+    {
+      "name": "Displace",
+      "count": 1
+    },
+    {
+      "name": "Dream Thief",
+      "count": 1
+    },
+    {
+      "name": "Eagles of the North",
+      "count": 1
+    },
+    {
+      "name": "Echoing Truth",
+      "count": 1
+    },
+    {
+      "name": "Ephemerate",
+      "count": 1
+    },
+    {
+      "name": "Exosuit Savior",
+      "count": 1
+    },
+    {
+      "name": "Explorer's Scope",
+      "count": 1
+    },
+    {
+      "name": "Fall from Favor",
+      "count": 1
+    },
+    {
+      "name": "Frost Trickster",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Glacial Floodplain",
+      "count": 1
+    },
+    {
+      "name": "Goggles of Night",
+      "count": 1
+    },
+    {
+      "name": "Gust of Wind",
+      "count": 1
+    },
+    {
+      "name": "Idyllic Beachfront",
+      "count": 1
+    },
+    {
+      "name": "Idyllic Grange",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Overseer",
+      "count": 1
+    },
+    {
+      "name": "Into the Fae Court",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 11
+    },
+    {
+      "name": "Keep Watch",
+      "count": 1
+    },
+    {
+      "name": "Kor Skyfisher",
+      "count": 1
+    },
+    {
+      "name": "Leonardo, Big Brother",
+      "count": 1
+    },
+    {
+      "name": "Lifecreed Duo",
+      "count": 1
+    },
+    {
+      "name": "Lofty Denial",
+      "count": 1
+    },
+    {
+      "name": "Lonely Arroyo",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Lyev Skyknight",
+      "count": 1
+    },
+    {
+      "name": "Mind Spiral",
+      "count": 1
+    },
+    {
+      "name": "Mist Raven",
+      "count": 1
+    },
+    {
+      "name": "Mistblade Shinobi",
+      "count": 1
+    },
+    {
+      "name": "Mocking Sprite",
+      "count": 1
+    },
+    {
+      "name": "Moon-Circuit Hacker",
+      "count": 1
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 1
+    },
+    {
+      "name": "Muse Drake",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Ninja of the Deep Hours",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Pegasus Guardian",
+      "count": 1
+    },
+    {
+      "name": "Pilgrim's Eye",
+      "count": 1
+    },
+    {
+      "name": "Pillardrop Rescuer",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 11
+    },
+    {
+      "name": "Roaming Ghostlight",
+      "count": 1
+    },
+    {
+      "name": "Run Away Together",
+      "count": 1
+    },
+    {
+      "name": "Scouting Hawk",
+      "count": 1
+    },
+    {
+      "name": "Scrollshift",
+      "count": 1
+    },
+    {
+      "name": "Secrets of the Golden City",
+      "count": 1
+    },
+    {
+      "name": "Sigil of Sleep",
+      "count": 1
+    },
+    {
+      "name": "Silver Drake",
+      "count": 1
+    },
+    {
+      "name": "Skybridge Towers",
+      "count": 1
+    },
+    {
+      "name": "Skyline Cascade",
+      "count": 1
+    },
+    {
+      "name": "Skyscanner",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Spellstutter Sprite",
+      "count": 1
+    },
+    {
+      "name": "Tandem Lookout",
+      "count": 1
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 1
+    },
+    {
+      "name": "Tome Raider",
+      "count": 1
+    },
+    {
+      "name": "Tower Geist",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Cove",
+      "count": 1
+    },
+    {
+      "name": "Warden of Evos Isle",
+      "count": 1
+    },
+    {
+      "name": "Whiplash Trap",
+      "count": 1
+    },
+    {
+      "name": "Winged Words",
+      "count": 1
+    },
+    {
+      "name": "Wispmare",
+      "count": 1
+    },
+    {
+      "name": "Withdraw",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Watcher of the Spheres",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by OweyD"
+  ],
+  "hash": "b77d7dbb75541751",
+  "viewCount": 1007,
+  "manaProfile": {
+    "colors": [
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 52,
+      "W": 24
+    },
+    "sourceCounts": {
+      "U": 19,
+      "W": 18
+    },
+    "landCount": 33,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 11
+      },
+      {
+        "name": "Plains",
+        "count": 11
+      },
+      {
+        "name": "Azorius Chancery",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 79,
+      "totalCardCount": 79,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Eagles of the North"
+}

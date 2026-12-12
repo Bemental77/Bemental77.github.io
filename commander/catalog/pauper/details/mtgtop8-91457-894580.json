@@ -1,0 +1,196 @@
+{
+  "id": "mtgtop8-91457-894580",
+  "format": "pauper",
+  "name": "Esper Affinity",
+  "archetype": "Esper Affinity",
+  "colors": [
+    "B",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Den",
+    "Arms of Hadar",
+    "Black Mage's Rod",
+    "Blue Elemental Blast",
+    "Cryogen Relic",
+    "Dispatch",
+    "Dust to Dust",
+    "Glint Hawk",
+    "Goldmire Bridge",
+    "Kor Skyfisher",
+    "Lembas",
+    "Lose Focus",
+    "Mistvault Bridge",
+    "Razortide Bridge",
+    "Refurbished Familiar",
+    "Retraction Helix",
+    "Seat of the Synod",
+    "Sewer-veillance Cam",
+    "Thoughtcast",
+    "Thraben Charm",
+    "Tithing Blade",
+    "Utrom Monitor",
+    "Vault of Whispers",
+    "Vedalken Engineer"
+  ],
+  "event": "Bugbugan sa Endstep #2 @ Endstep.cc",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91457&d=894580&f=PAU",
+  "mainboard": [
+    {
+      "name": "Ancient Den",
+      "count": 4
+    },
+    {
+      "name": "Black Mage's Rod",
+      "count": 2
+    },
+    {
+      "name": "Cryogen Relic",
+      "count": 4
+    },
+    {
+      "name": "Dispatch",
+      "count": 4
+    },
+    {
+      "name": "Glint Hawk",
+      "count": 4
+    },
+    {
+      "name": "Goldmire Bridge",
+      "count": 1
+    },
+    {
+      "name": "Kor Skyfisher",
+      "count": 4
+    },
+    {
+      "name": "Lembas",
+      "count": 2
+    },
+    {
+      "name": "Mistvault Bridge",
+      "count": 4
+    },
+    {
+      "name": "Razortide Bridge",
+      "count": 4
+    },
+    {
+      "name": "Refurbished Familiar",
+      "count": 4
+    },
+    {
+      "name": "Retraction Helix",
+      "count": 3
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 4
+    },
+    {
+      "name": "Sewer-veillance Cam",
+      "count": 3
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 4
+    },
+    {
+      "name": "Tithing Blade",
+      "count": 1
+    },
+    {
+      "name": "Utrom Monitor",
+      "count": 4
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 2
+    },
+    {
+      "name": "Vedalken Engineer",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Arms of Hadar",
+      "count": 2
+    },
+    {
+      "name": "Blue Elemental Blast",
+      "count": 4
+    },
+    {
+      "name": "Dust to Dust",
+      "count": 2
+    },
+    {
+      "name": "Lose Focus",
+      "count": 3
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 2
+    },
+    {
+      "name": "Tithing Blade",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "ab68b90b4ea6ae65",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 7,
+      "U": 21,
+      "W": 12
+    },
+    "sourceCounts": {
+      "W": 9,
+      "B": 7,
+      "U": 12
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Den",
+        "count": 4
+      },
+      {
+        "name": "Mistvault Bridge",
+        "count": 4
+      },
+      {
+        "name": "Razortide Bridge",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Thoughtcast"
+}

@@ -1,0 +1,187 @@
+{
+  "id": "mtgtop8-82237-825005",
+  "format": "standard",
+  "name": "Mono White Control",
+  "archetype": "Mono White Control",
+  "colors": [
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Abandoned Air Temple",
+    "Ajani, Outland Chaperone",
+    "Authority of the Consuls",
+    "Beza, the Bounding Spring",
+    "Caretaker's Talent",
+    "Day of Judgment",
+    "Demolition Field",
+    "Doorkeeper Thrull",
+    "Elspeth, Storm Slayer",
+    "Enduring Innocence",
+    "Fountainport",
+    "Get Lost",
+    "Kinbinding",
+    "Morningtide's Light",
+    "Overlord of the Mistmoors",
+    "Plains",
+    "Seam Rip",
+    "Split Up",
+    "Sunken Citadel",
+    "Ultima",
+    "Virtue of Loyalty",
+    "Voice of Victory"
+  ],
+  "event": "FNM @ Hokey Poke Games (Rugby, UK)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=82237&d=825005&f=ST",
+  "mainboard": [
+    {
+      "name": "Abandoned Air Temple",
+      "count": 2
+    },
+    {
+      "name": "Ajani, Outland Chaperone",
+      "count": 4
+    },
+    {
+      "name": "Authority of the Consuls",
+      "count": 4
+    },
+    {
+      "name": "Beza, the Bounding Spring",
+      "count": 2
+    },
+    {
+      "name": "Caretaker's Talent",
+      "count": 3
+    },
+    {
+      "name": "Day of Judgment",
+      "count": 2
+    },
+    {
+      "name": "Demolition Field",
+      "count": 2
+    },
+    {
+      "name": "Elspeth, Storm Slayer",
+      "count": 2
+    },
+    {
+      "name": "Enduring Innocence",
+      "count": 4
+    },
+    {
+      "name": "Fountainport",
+      "count": 2
+    },
+    {
+      "name": "Get Lost",
+      "count": 4
+    },
+    {
+      "name": "Kinbinding",
+      "count": 1
+    },
+    {
+      "name": "Morningtide's Light",
+      "count": 1
+    },
+    {
+      "name": "Overlord of the Mistmoors",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 16
+    },
+    {
+      "name": "Seam Rip",
+      "count": 4
+    },
+    {
+      "name": "Split Up",
+      "count": 2
+    },
+    {
+      "name": "Sunken Citadel",
+      "count": 2
+    },
+    {
+      "name": "Virtue of Loyalty",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Day of Judgment",
+      "count": 2
+    },
+    {
+      "name": "Doorkeeper Thrull",
+      "count": 4
+    },
+    {
+      "name": "Split Up",
+      "count": 2
+    },
+    {
+      "name": "Ultima",
+      "count": 3
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "d0abd87fd3649503",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 57
+    },
+    "sourceCounts": {
+      "W": 18,
+      "C": 4
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 16
+      },
+      {
+        "name": "Abandoned Air Temple",
+        "count": 2
+      },
+      {
+        "name": "Demolition Field",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Overlord of the Mistmoors"
+}

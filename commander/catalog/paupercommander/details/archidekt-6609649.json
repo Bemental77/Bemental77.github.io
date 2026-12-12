@@ -1,0 +1,499 @@
+{
+  "id": "archidekt-6609649",
+  "format": "paupercommander",
+  "name": "Gretchen Titchwillow",
+  "archetype": "Gretchen Titchwillow",
+  "colors": [
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aboshan's Desire",
+    "Abundant Growth",
+    "Almighty Brushwagg",
+    "Ancestral Mask",
+    "Arbor Elf",
+    "Arcane Denial",
+    "Arcane Signet",
+    "Archaeomancer",
+    "Aura Gnarlid",
+    "Blink of an Eye",
+    "Blossom Dryad",
+    "Blue Elemental Blast",
+    "Brainstorm",
+    "Brine Giant",
+    "Clear the Mind",
+    "Cloud of Faeries",
+    "Command Tower",
+    "Counterspell",
+    "Crop Rotation",
+    "Dawn's Reflection",
+    "Dispel",
+    "Drift of Phantasms",
+    "Elvish Mystic",
+    "Evolving Wilds",
+    "Fertile Ground",
+    "Fog",
+    "Foil",
+    "Forest",
+    "Freed from the Real",
+    "Frogify",
+    "Fyndhorn Elves",
+    "Galvanic Alchemist",
+    "Gift of Paradise",
+    "Gitaxian Probe",
+    "Glittering Frost",
+    "Gretchen Titchwillow",
+    "Growth Spiral",
+    "Halimar Depths",
+    "High Tide",
+    "Impulse",
+    "Into the Roil",
+    "Island",
+    "Juniper Order Druid",
+    "Krosan Restorer",
+    "Ley Druid",
+    "Lignify",
+    "Llanowar Elves",
+    "Mana Leak",
+    "Market Festival",
+    "Merchant Scroll",
+    "Mnemonic Wall",
+    "Muddle the Mixture",
+    "Mulldrifter",
+    "Mystic Sanctuary",
+    "Nature's Claim",
+    "Negate",
+    "New Horizons",
+    "Overgrowth",
+    "Ponder",
+    "Preordain",
+    "Reclaim",
+    "Return to Nature",
+    "Rewind",
+    "Rimewood Falls",
+    "Sakura-Tribe Scout",
+    "Sheltered Aerie",
+    "Simic Growth Chamber",
+    "Simic Guildgate",
+    "Snap",
+    "Spell Pierce",
+    "Stone-Seeder Hierophant",
+    "Tamiyo's Safekeeping",
+    "Tanglepool Bridge",
+    "Terramorphic Expanse",
+    "Thriving Grove",
+    "Thriving Isle",
+    "Tidal Bore",
+    "Ulamog's Crusher",
+    "Urban Burgeoning",
+    "Urban Utopia",
+    "Utopia Sprawl",
+    "Verdant Haven",
+    "Vines of Vastwood",
+    "Voyaging Satyr",
+    "Wild Growth",
+    "Wind Zendikon"
+  ],
+  "event": "Archidekt",
+  "date": "2024-02-10",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/6609649",
+  "mainboard": [
+    {
+      "name": "Aboshan's Desire",
+      "count": 1
+    },
+    {
+      "name": "Abundant Growth",
+      "count": 1
+    },
+    {
+      "name": "Almighty Brushwagg",
+      "count": 1
+    },
+    {
+      "name": "Ancestral Mask",
+      "count": 1
+    },
+    {
+      "name": "Arbor Elf",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Aura Gnarlid",
+      "count": 1
+    },
+    {
+      "name": "Blink of an Eye",
+      "count": 1
+    },
+    {
+      "name": "Blossom Dryad",
+      "count": 1
+    },
+    {
+      "name": "Blue Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Brine Giant",
+      "count": 1
+    },
+    {
+      "name": "Clear the Mind",
+      "count": 1
+    },
+    {
+      "name": "Cloud of Faeries",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 1
+    },
+    {
+      "name": "Dawn's Reflection",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Fertile Ground",
+      "count": 1
+    },
+    {
+      "name": "Fog",
+      "count": 1
+    },
+    {
+      "name": "Foil",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 8
+    },
+    {
+      "name": "Freed from the Real",
+      "count": 1
+    },
+    {
+      "name": "Frogify",
+      "count": 1
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Alchemist",
+      "count": 1
+    },
+    {
+      "name": "Gift of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Glittering Frost",
+      "count": 1
+    },
+    {
+      "name": "Growth Spiral",
+      "count": 1
+    },
+    {
+      "name": "Halimar Depths",
+      "count": 1
+    },
+    {
+      "name": "High Tide",
+      "count": 1
+    },
+    {
+      "name": "Impulse",
+      "count": 1
+    },
+    {
+      "name": "Into the Roil",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 8
+    },
+    {
+      "name": "Juniper Order Druid",
+      "count": 1
+    },
+    {
+      "name": "Krosan Restorer",
+      "count": 1
+    },
+    {
+      "name": "Ley Druid",
+      "count": 1
+    },
+    {
+      "name": "Lignify",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Mana Leak",
+      "count": 1
+    },
+    {
+      "name": "Market Festival",
+      "count": 1
+    },
+    {
+      "name": "Merchant Scroll",
+      "count": 1
+    },
+    {
+      "name": "Mnemonic Wall",
+      "count": 1
+    },
+    {
+      "name": "Muddle the Mixture",
+      "count": 1
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Nature's Claim",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "New Horizons",
+      "count": 1
+    },
+    {
+      "name": "Overgrowth",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Reclaim",
+      "count": 1
+    },
+    {
+      "name": "Return to Nature",
+      "count": 1
+    },
+    {
+      "name": "Rewind",
+      "count": 1
+    },
+    {
+      "name": "Rimewood Falls",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Scout",
+      "count": 1
+    },
+    {
+      "name": "Sheltered Aerie",
+      "count": 1
+    },
+    {
+      "name": "Simic Growth Chamber",
+      "count": 1
+    },
+    {
+      "name": "Simic Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Stone-Seeder Hierophant",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Tanglepool Bridge",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thriving Grove",
+      "count": 1
+    },
+    {
+      "name": "Thriving Isle",
+      "count": 1
+    },
+    {
+      "name": "Tidal Bore",
+      "count": 1
+    },
+    {
+      "name": "Ulamog's Crusher",
+      "count": 1
+    },
+    {
+      "name": "Urban Burgeoning",
+      "count": 1
+    },
+    {
+      "name": "Urban Utopia",
+      "count": 1
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 1
+    },
+    {
+      "name": "Verdant Haven",
+      "count": 1
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 1
+    },
+    {
+      "name": "Voyaging Satyr",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    },
+    {
+      "name": "Wind Zendikon",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Gretchen Titchwillow",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by WhiteWolf619"
+  ],
+  "hash": "64d58428d92ae62a",
+  "viewCount": 947,
+  "manaProfile": {
+    "colors": [
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 39,
+      "G": 38
+    },
+    "sourceCounts": {
+      "G": 12,
+      "U": 14
+    },
+    "landCount": 27,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 8
+      },
+      {
+        "name": "Island",
+        "count": 8
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 85,
+      "totalCardCount": 85,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ulamog's Crusher"
+}

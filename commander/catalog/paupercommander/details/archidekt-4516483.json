@@ -1,0 +1,458 @@
+{
+  "id": "archidekt-4516483",
+  "format": "paupercommander",
+  "name": "pEDH Crackling Drake",
+  "archetype": "pEDH Crackling Drake",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Academy Wall",
+    "Aether Spellbomb",
+    "Arcane Signet",
+    "Archaeomancer",
+    "Artful Dodge",
+    "Bloodwater Entity",
+    "Boomerang",
+    "Brainstorm",
+    "Cephalid Pathmage",
+    "Command Tower",
+    "Commander's Sphere",
+    "Consider",
+    "Counterspell",
+    "Crackling Drake",
+    "Deep Analysis",
+    "Divination",
+    "Evolving Wilds",
+    "Field Research",
+    "Fiery Impulse",
+    "Frantic Search",
+    "Geistwave",
+    "Hazardous Blast",
+    "High Tide",
+    "Honored Heirloom",
+    "Impulse",
+    "Island",
+    "Izzet Charm",
+    "Izzet Guildgate",
+    "Izzet Locket",
+    "Izzet Signet",
+    "Lava Coil",
+    "Lightning Bolt",
+    "Merchant Scroll",
+    "Molten Tributary",
+    "Mountain",
+    "Muddle the Mixture",
+    "Murmurs from Beyond",
+    "Negate",
+    "Network Terminal",
+    "Neurok Stealthsuit",
+    "Obscura Storefront",
+    "Obsessive Search",
+    "Opt",
+    "Ovinize",
+    "Pieces of the Puzzle",
+    "Planar Incision",
+    "Ponder",
+    "Psychotic Fury",
+    "Pyroblast",
+    "Reach Through Mists",
+    "Red Elemental Blast",
+    "Remote Isle",
+    "Run Amok",
+    "Ruthless Invasion",
+    "Sapphire Charm",
+    "Scattered Thoughts",
+    "Scrivener",
+    "Seize the Spoils",
+    "Serum Visions",
+    "Shore Up",
+    "Smoldering Crater",
+    "Snap",
+    "Sparkmage's Gambit",
+    "Strategic Planning",
+    "Stun",
+    "Swiftwater Cliffs",
+    "Terminal Moraine",
+    "The Autonomous Furnace",
+    "Tolarian Terror",
+    "Train of Thought",
+    "Treasure Cruise",
+    "Trinket Mage",
+    "Unsummon",
+    "Urza's Rebuff",
+    "Vapor Snag",
+    "Wayfarer's Bauble"
+  ],
+  "event": "Archidekt",
+  "date": "2023-10-29",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4516483",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Academy Wall",
+      "count": 1
+    },
+    {
+      "name": "Aether Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Artful Dodge",
+      "count": 1
+    },
+    {
+      "name": "Bloodwater Entity",
+      "count": 1
+    },
+    {
+      "name": "Boomerang",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Cephalid Pathmage",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Consider",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Divination",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Field Research",
+      "count": 1
+    },
+    {
+      "name": "Fiery Impulse",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Geistwave",
+      "count": 1
+    },
+    {
+      "name": "Hazardous Blast",
+      "count": 1
+    },
+    {
+      "name": "High Tide",
+      "count": 1
+    },
+    {
+      "name": "Honored Heirloom",
+      "count": 1
+    },
+    {
+      "name": "Impulse",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 16
+    },
+    {
+      "name": "Izzet Charm",
+      "count": 1
+    },
+    {
+      "name": "Izzet Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Izzet Locket",
+      "count": 1
+    },
+    {
+      "name": "Izzet Signet",
+      "count": 1
+    },
+    {
+      "name": "Lava Coil",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Merchant Scroll",
+      "count": 1
+    },
+    {
+      "name": "Molten Tributary",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 9
+    },
+    {
+      "name": "Muddle the Mixture",
+      "count": 1
+    },
+    {
+      "name": "Murmurs from Beyond",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Network Terminal",
+      "count": 1
+    },
+    {
+      "name": "Neurok Stealthsuit",
+      "count": 1
+    },
+    {
+      "name": "Obscura Storefront",
+      "count": 1
+    },
+    {
+      "name": "Obsessive Search",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 1
+    },
+    {
+      "name": "Ovinize",
+      "count": 1
+    },
+    {
+      "name": "Pieces of the Puzzle",
+      "count": 1
+    },
+    {
+      "name": "Planar Incision",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Psychotic Fury",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 1
+    },
+    {
+      "name": "Reach Through Mists",
+      "count": 1
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Remote Isle",
+      "count": 1
+    },
+    {
+      "name": "Run Amok",
+      "count": 1
+    },
+    {
+      "name": "Ruthless Invasion",
+      "count": 1
+    },
+    {
+      "name": "Sapphire Charm",
+      "count": 1
+    },
+    {
+      "name": "Scattered Thoughts",
+      "count": 1
+    },
+    {
+      "name": "Scrivener",
+      "count": 1
+    },
+    {
+      "name": "Seize the Spoils",
+      "count": 1
+    },
+    {
+      "name": "Serum Visions",
+      "count": 1
+    },
+    {
+      "name": "Shore Up",
+      "count": 1
+    },
+    {
+      "name": "Smoldering Crater",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Sparkmage's Gambit",
+      "count": 1
+    },
+    {
+      "name": "Strategic Planning",
+      "count": 1
+    },
+    {
+      "name": "Stun",
+      "count": 1
+    },
+    {
+      "name": "Swiftwater Cliffs",
+      "count": 1
+    },
+    {
+      "name": "Terminal Moraine",
+      "count": 1
+    },
+    {
+      "name": "The Autonomous Furnace",
+      "count": 1
+    },
+    {
+      "name": "Tolarian Terror",
+      "count": 1
+    },
+    {
+      "name": "Train of Thought",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Trinket Mage",
+      "count": 1
+    },
+    {
+      "name": "Unsummon",
+      "count": 1
+    },
+    {
+      "name": "Urza's Rebuff",
+      "count": 1
+    },
+    {
+      "name": "Vapor Snag",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Crackling Drake",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Spellslinger",
+    "by riskit"
+  ],
+  "hash": "9c448b2202bf6c83",
+  "viewCount": 1389,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 15,
+      "U": 47
+    },
+    "sourceCounts": {
+      "U": 20,
+      "R": 14,
+      "C": 1
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 16
+      },
+      {
+        "name": "Mountain",
+        "count": 9
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 76,
+      "totalCardCount": 76,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

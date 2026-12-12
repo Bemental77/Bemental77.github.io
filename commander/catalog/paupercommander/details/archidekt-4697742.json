@@ -1,0 +1,456 @@
+{
+  "id": "archidekt-4697742",
+  "format": "paupercommander",
+  "name": "The Mouth Of Sauron PDH AKA \"One Sloppy To Rule Them All\"",
+  "archetype": "The Mouth Of Sauron PDH AKA \"One Sloppy To Rule Them All\"",
+  "colors": [
+    "B",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Amoeboid Changeling",
+    "Arcane Signet",
+    "Archaeomancer",
+    "Artful Dodge",
+    "Barren Moor",
+    "Blood Fountain",
+    "Blood Pact",
+    "Blur",
+    "Bojuka Bog",
+    "Bonder's Ornament",
+    "Cancel",
+    "Changeling Outcast",
+    "Claim the Precious",
+    "Command Tower",
+    "Corpse Churn",
+    "Counterspell",
+    "Crawl from the Cellar",
+    "Deceive the Messenger",
+    "Deep Analysis",
+    "Defy Gravity",
+    "Deranged Assistant",
+    "Dimir Aqueduct",
+    "Dimir Infiltrator",
+    "Dimir Signet",
+    "Disentomb",
+    "Dreadful as the Storm",
+    "Dream Twist",
+    "Duress",
+    "Eerie Soultender",
+    "Ephara's Dispersal",
+    "Fake Your Own Death",
+    "Funeral Rites",
+    "Ghostly Flicker",
+    "Gurmag Angler",
+    "Honored Heirloom",
+    "Howling Golem",
+    "Island",
+    "Jace's Erasure",
+    "Lonely Sandbar",
+    "Marching Duodrone",
+    "Mental Note",
+    "Merfolk Secretkeeper",
+    "Mindwrack Harpy",
+    "Mistvault Bridge",
+    "Mordor Muster",
+    "Morgue Theft",
+    "Muddle the Mixture",
+    "Mystic Sanctuary",
+    "Negate",
+    "Of One Mind",
+    "Orcish Medicine",
+    "Otherworldly Gaze",
+    "Paranoid Delusions",
+    "Raise Dead",
+    "Sam's Desperate Rescue",
+    "Scour All Possibilities",
+    "Serpentine Ambush",
+    "Silent Departure",
+    "Sinister Starfish",
+    "Siren's Ruse",
+    "Snooping Newsie",
+    "Supernatural Stamina",
+    "Surrounded by Orcs",
+    "Swamp",
+    "Teferi's Time Twist",
+    "The Dross Pits",
+    "The Mouth of Sauron",
+    "The Torment of Gollum",
+    "Thought Scour",
+    "Toll of the Invasion",
+    "Treason of Isengard",
+    "Universal Automaton",
+    "Wayfarer's Bauble",
+    "Wings of Velis Vel",
+    "Witch's Cottage",
+    "You Find the Villains' Lair",
+    "You See a Guard Approach"
+  ],
+  "event": "Archidekt",
+  "date": "2023-07-01",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4697742",
+  "mainboard": [
+    {
+      "name": "Amoeboid Changeling",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Artful Dodge",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 1
+    },
+    {
+      "name": "Blood Pact",
+      "count": 1
+    },
+    {
+      "name": "Blur",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Cancel",
+      "count": 1
+    },
+    {
+      "name": "Changeling Outcast",
+      "count": 1
+    },
+    {
+      "name": "Claim the Precious",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Corpse Churn",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Crawl from the Cellar",
+      "count": 1
+    },
+    {
+      "name": "Deceive the Messenger",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Defy Gravity",
+      "count": 1
+    },
+    {
+      "name": "Deranged Assistant",
+      "count": 1
+    },
+    {
+      "name": "Dimir Aqueduct",
+      "count": 1
+    },
+    {
+      "name": "Dimir Infiltrator",
+      "count": 1
+    },
+    {
+      "name": "Dimir Signet",
+      "count": 1
+    },
+    {
+      "name": "Disentomb",
+      "count": 1
+    },
+    {
+      "name": "Dreadful as the Storm",
+      "count": 1
+    },
+    {
+      "name": "Dream Twist",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 1
+    },
+    {
+      "name": "Eerie Soultender",
+      "count": 1
+    },
+    {
+      "name": "Ephara's Dispersal",
+      "count": 1
+    },
+    {
+      "name": "Fake Your Own Death",
+      "count": 1
+    },
+    {
+      "name": "Funeral Rites",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Gurmag Angler",
+      "count": 1
+    },
+    {
+      "name": "Honored Heirloom",
+      "count": 1
+    },
+    {
+      "name": "Howling Golem",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 14
+    },
+    {
+      "name": "Jace's Erasure",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Marching Duodrone",
+      "count": 1
+    },
+    {
+      "name": "Mental Note",
+      "count": 1
+    },
+    {
+      "name": "Merfolk Secretkeeper",
+      "count": 1
+    },
+    {
+      "name": "Mindwrack Harpy",
+      "count": 1
+    },
+    {
+      "name": "Mistvault Bridge",
+      "count": 1
+    },
+    {
+      "name": "Mordor Muster",
+      "count": 1
+    },
+    {
+      "name": "Morgue Theft",
+      "count": 1
+    },
+    {
+      "name": "Muddle the Mixture",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Of One Mind",
+      "count": 1
+    },
+    {
+      "name": "Orcish Medicine",
+      "count": 1
+    },
+    {
+      "name": "Otherworldly Gaze",
+      "count": 1
+    },
+    {
+      "name": "Paranoid Delusions",
+      "count": 1
+    },
+    {
+      "name": "Raise Dead",
+      "count": 1
+    },
+    {
+      "name": "Sam's Desperate Rescue",
+      "count": 1
+    },
+    {
+      "name": "Scour All Possibilities",
+      "count": 1
+    },
+    {
+      "name": "Serpentine Ambush",
+      "count": 1
+    },
+    {
+      "name": "Silent Departure",
+      "count": 1
+    },
+    {
+      "name": "Sinister Starfish",
+      "count": 1
+    },
+    {
+      "name": "Siren's Ruse",
+      "count": 1
+    },
+    {
+      "name": "Snooping Newsie",
+      "count": 1
+    },
+    {
+      "name": "Supernatural Stamina",
+      "count": 1
+    },
+    {
+      "name": "Surrounded by Orcs",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 11
+    },
+    {
+      "name": "Teferi's Time Twist",
+      "count": 1
+    },
+    {
+      "name": "The Dross Pits",
+      "count": 1
+    },
+    {
+      "name": "The Torment of Gollum",
+      "count": 1
+    },
+    {
+      "name": "Thought Scour",
+      "count": 1
+    },
+    {
+      "name": "Toll of the Invasion",
+      "count": 1
+    },
+    {
+      "name": "Treason of Isengard",
+      "count": 1
+    },
+    {
+      "name": "Universal Automaton",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Wings of Velis Vel",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    },
+    {
+      "name": "You Find the Villains' Lair",
+      "count": 1
+    },
+    {
+      "name": "You See a Guard Approach",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "The Mouth of Sauron",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Amass",
+    "Self-Mill",
+    "by Spoon13"
+  ],
+  "hash": "286a304216dfb903",
+  "viewCount": 1901,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 41,
+      "B": 26
+    },
+    "sourceCounts": {
+      "B": 17,
+      "U": 18
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 14
+      },
+      {
+        "name": "Swamp",
+        "count": 11
+      },
+      {
+        "name": "Barren Moor",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 76,
+      "totalCardCount": 76,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Gurmag Angler"
+}

@@ -1,0 +1,206 @@
+{
+  "id": "mtgtop8-88055-868053",
+  "format": "standard",
+  "name": "Izzet Prowess",
+  "archetype": "Izzet Prowess",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Avengers Disassembled",
+    "Boomerang Basics",
+    "Burst Lightning",
+    "Colorstorm Stallion",
+    "Eddymurk Crab",
+    "Flow State",
+    "Get Out",
+    "Impractical Joke",
+    "Into the Flood Maw",
+    "Iroh's Demonstration",
+    "Island",
+    "Multiversal Passage",
+    "Negate",
+    "Opt",
+    "Pyroclasm",
+    "Ral, Crackling Wit",
+    "Riverpyre Verge",
+    "Roaring Furnace / Steaming Sauna",
+    "Sleight of Hand",
+    "Slickshot Show-Off",
+    "Soul-Guide Lantern",
+    "Spell Pierce",
+    "Spirebluff Canal",
+    "Steam Vents",
+    "Stormchaser's Talent",
+    "Vibrant Outburst"
+  ],
+  "event": "Spectacular 100K @ Club Central Hurstville (Sydney, Australia)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=88055&d=868053&f=ST",
+  "mainboard": [
+    {
+      "name": "Boomerang Basics",
+      "count": 4
+    },
+    {
+      "name": "Burst Lightning",
+      "count": 4
+    },
+    {
+      "name": "Colorstorm Stallion",
+      "count": 4
+    },
+    {
+      "name": "Eddymurk Crab",
+      "count": 2
+    },
+    {
+      "name": "Flow State",
+      "count": 4
+    },
+    {
+      "name": "Impractical Joke",
+      "count": 1
+    },
+    {
+      "name": "Into the Flood Maw",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 7
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 2
+    },
+    {
+      "name": "Opt",
+      "count": 4
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 4
+    },
+    {
+      "name": "Roaring Furnace / Steaming Sauna",
+      "count": 1
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 4
+    },
+    {
+      "name": "Slickshot Show-Off",
+      "count": 4
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Stormchaser's Talent",
+      "count": 4
+    },
+    {
+      "name": "Vibrant Outburst",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Avengers Disassembled",
+      "count": 2
+    },
+    {
+      "name": "Eddymurk Crab",
+      "count": 2
+    },
+    {
+      "name": "Get Out",
+      "count": 2
+    },
+    {
+      "name": "Iroh's Demonstration",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Pyroclasm",
+      "count": 1
+    },
+    {
+      "name": "Ral, Crackling Wit",
+      "count": 2
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "14ab8beb109db5ad",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 33,
+      "R": 15
+    },
+    "sourceCounts": {
+      "U": 19,
+      "R": 12
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 7
+      },
+      {
+        "name": "Riverpyre Verge",
+        "count": 4
+      },
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-card-artifact+local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Eddymurk Crab"
+}

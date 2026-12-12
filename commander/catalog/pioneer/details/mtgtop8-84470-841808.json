@@ -1,0 +1,224 @@
+{
+  "id": "mtgtop8-84470-841808",
+  "format": "pioneer",
+  "name": "UR Aggro",
+  "archetype": "UR Aggro",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abandon Attachments",
+    "Abrade",
+    "Academic Dispute",
+    "Boomerang Basics",
+    "Combustion Technique",
+    "Consider",
+    "Cori-Steel Cutter",
+    "Divide by Zero",
+    "Fiery Impulse",
+    "Firebending Lesson",
+    "Flow State",
+    "Iroh's Demonstration",
+    "Island",
+    "It'll Quench Ya!",
+    "Monastery Swiftspear",
+    "Mountain",
+    "Octopus Form",
+    "Pyroclasm",
+    "Ral, Crackling Wit",
+    "Riverglide Pathway",
+    "Riverpyre Verge",
+    "Sleight of Hand",
+    "Spider-Sense",
+    "Spirebluff Canal",
+    "Steam Vents",
+    "Stormchaser's Talent",
+    "Sunspine Lynx",
+    "Tormod's Crypt",
+    "Vivi Ornitier",
+    "Wild Ride"
+  ],
+  "event": "The 21st God of Pioneer Tournament @ TC (Tokyo, Japan)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=84470&d=841808&f=PI",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Academic Dispute",
+      "count": 4
+    },
+    {
+      "name": "Boomerang Basics",
+      "count": 3
+    },
+    {
+      "name": "Consider",
+      "count": 4
+    },
+    {
+      "name": "Cori-Steel Cutter",
+      "count": 4
+    },
+    {
+      "name": "Fiery Impulse",
+      "count": 4
+    },
+    {
+      "name": "Flow State",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 3
+    },
+    {
+      "name": "Monastery Swiftspear",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Riverglide Pathway",
+      "count": 4
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 4
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 3
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Stormchaser's Talent",
+      "count": 4
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    },
+    {
+      "name": "Vivi Ornitier",
+      "count": 3
+    },
+    {
+      "name": "Wild Ride",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abandon Attachments",
+      "count": 1
+    },
+    {
+      "name": "Boomerang Basics",
+      "count": 1
+    },
+    {
+      "name": "Combustion Technique",
+      "count": 1
+    },
+    {
+      "name": "Divide by Zero",
+      "count": 1
+    },
+    {
+      "name": "Firebending Lesson",
+      "count": 1
+    },
+    {
+      "name": "Iroh's Demonstration",
+      "count": 1
+    },
+    {
+      "name": "It'll Quench Ya!",
+      "count": 1
+    },
+    {
+      "name": "Octopus Form",
+      "count": 1
+    },
+    {
+      "name": "Pyroclasm",
+      "count": 1
+    },
+    {
+      "name": "Ral, Crackling Wit",
+      "count": 2
+    },
+    {
+      "name": "Spider-Sense",
+      "count": 2
+    },
+    {
+      "name": "Sunspine Lynx",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "9dc4bd894ac89736",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 21,
+      "U": 21
+    },
+    "sourceCounts": {
+      "U": 19,
+      "R": 17
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Riverglide Pathway",
+        "count": 4
+      },
+      {
+        "name": "Riverpyre Verge",
+        "count": 4
+      },
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Vivi Ornitier"
+}

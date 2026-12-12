@@ -1,0 +1,149 @@
+{
+  "id": "mtgtop8-91554-895230",
+  "format": "pauper",
+  "name": "Mono Blue Aggro",
+  "archetype": "Mono Blue Aggro",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Annul",
+    "Blue Elemental Blast",
+    "Brinebarrow Intruder",
+    "Counterspell",
+    "Cryoshatter",
+    "Dispel",
+    "Echoing Truth",
+    "Faerie Miscreant",
+    "Faerie Seer",
+    "Gut Shot",
+    "Island",
+    "Moon-Circuit Hacker",
+    "Ninja of the Deep Hours",
+    "Of One Mind",
+    "Sewer-veillance Cam",
+    "Spellstutter Sprite",
+    "Steel Sabotage",
+    "Unable to Scream"
+  ],
+  "event": "Lega Firenze Tappa 6 Mercoledì @ Firenze Comics & Games (Florence, Italy)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91554&d=895230&f=PAU",
+  "mainboard": [
+    {
+      "name": "Brinebarrow Intruder",
+      "count": 4
+    },
+    {
+      "name": "Counterspell",
+      "count": 4
+    },
+    {
+      "name": "Cryoshatter",
+      "count": 4
+    },
+    {
+      "name": "Faerie Miscreant",
+      "count": 4
+    },
+    {
+      "name": "Faerie Seer",
+      "count": 4
+    },
+    {
+      "name": "Gut Shot",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 18
+    },
+    {
+      "name": "Moon-Circuit Hacker",
+      "count": 4
+    },
+    {
+      "name": "Ninja of the Deep Hours",
+      "count": 4
+    },
+    {
+      "name": "Of One Mind",
+      "count": 4
+    },
+    {
+      "name": "Sewer-veillance Cam",
+      "count": 4
+    },
+    {
+      "name": "Spellstutter Sprite",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 2
+    },
+    {
+      "name": "Blue Elemental Blast",
+      "count": 4
+    },
+    {
+      "name": "Dispel",
+      "count": 2
+    },
+    {
+      "name": "Echoing Truth",
+      "count": 3
+    },
+    {
+      "name": "Steel Sabotage",
+      "count": 2
+    },
+    {
+      "name": "Unable to Scream",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "3e78cd6b58dabf89",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 44,
+      "R": 2
+    },
+    "sourceCounts": {
+      "U": 18
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 18
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 12,
+      "totalCardCount": 12,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ninja of the Deep Hours"
+}

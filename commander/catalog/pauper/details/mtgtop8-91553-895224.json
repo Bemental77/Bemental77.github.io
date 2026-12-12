@@ -1,0 +1,151 @@
+{
+  "id": "mtgtop8-91553-895224",
+  "format": "pauper",
+  "name": "Mono Blue Aggro",
+  "archetype": "Mono Blue Aggro",
+  "colors": [
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Annul",
+    "Blue Elemental Blast",
+    "Brinebarrow Intruder",
+    "Counterspell",
+    "Cryoshatter",
+    "Dispel",
+    "Envelop",
+    "Faerie Macabre",
+    "Faerie Miscreant",
+    "Faerie Seer",
+    "Harrier Strix",
+    "Hydroblast",
+    "Island",
+    "Moon-Circuit Hacker",
+    "Ninja of the Deep Hours",
+    "Of One Mind",
+    "Sewer-veillance Cam",
+    "Spellstutter Sprite",
+    "Steel Sabotage"
+  ],
+  "event": "Lega Albenga Tappa 6 @ Yepp (Albenga, Italy)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91553&d=895224&f=PAU",
+  "mainboard": [
+    {
+      "name": "Brinebarrow Intruder",
+      "count": 4
+    },
+    {
+      "name": "Counterspell",
+      "count": 4
+    },
+    {
+      "name": "Cryoshatter",
+      "count": 4
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Faerie Miscreant",
+      "count": 4
+    },
+    {
+      "name": "Faerie Seer",
+      "count": 4
+    },
+    {
+      "name": "Harrier Strix",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 18
+    },
+    {
+      "name": "Moon-Circuit Hacker",
+      "count": 4
+    },
+    {
+      "name": "Ninja of the Deep Hours",
+      "count": 4
+    },
+    {
+      "name": "Of One Mind",
+      "count": 4
+    },
+    {
+      "name": "Sewer-veillance Cam",
+      "count": 3
+    },
+    {
+      "name": "Spellstutter Sprite",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 2
+    },
+    {
+      "name": "Blue Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Envelop",
+      "count": 2
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 2
+    },
+    {
+      "name": "Hydroblast",
+      "count": 4
+    },
+    {
+      "name": "Steel Sabotage",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "b1da078d3d469b67",
+  "manaProfile": {
+    "colors": [
+      "U"
+    ],
+    "pipCounts": {
+      "U": 46
+    },
+    "sourceCounts": {
+      "U": 18
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 18
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 13,
+      "totalCardCount": 13,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ninja of the Deep Hours"
+}

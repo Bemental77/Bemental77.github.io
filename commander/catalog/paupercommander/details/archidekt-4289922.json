@@ -1,0 +1,507 @@
+{
+  "id": "archidekt-4289922",
+  "format": "paupercommander",
+  "name": "PDH Dimir Dungeons",
+  "archetype": "PDH Dimir Dungeons",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aarakocra Sneak",
+    "Aetherblade Agent",
+    "Arcane Denial",
+    "Archaeomancer",
+    "Ash Barrens",
+    "Audacious Thief",
+    "Augury Owl",
+    "Azure Fleet Admiral",
+    "Bar the Gate",
+    "Barren Moor",
+    "Blur",
+    "Bojuka Bog",
+    "Chain Devil",
+    "Claim the Precious",
+    "Cloak of the Bat",
+    "Cloudkin Seer",
+    "Command Tower",
+    "Contaminated Aquifer",
+    "Counterspell",
+    "Deadly Dispute",
+    "Dimir Aqueduct",
+    "Dimir Guildgate",
+    "Dimir Infiltrator",
+    "Dismal Backwater",
+    "Displace",
+    "Evolving Wilds",
+    "Faerie Seer",
+    "Fake Your Own Death",
+    "Fall from Favor",
+    "Fates' Reversal",
+    "Feed the Swarm",
+    "Feign Death",
+    "Ghostly Flicker",
+    "Glorious Gale",
+    "Go for the Throat",
+    "Goggles of Night",
+    "Gray Merchant of Asphodel",
+    "Haunted Cloak",
+    "Island",
+    "Jhessian Thief",
+    "Lonely Sandbar",
+    "Looter il-Kor",
+    "Lórien Revealed",
+    "Maestros Theater",
+    "Mistblade Shinobi",
+    "Mistvault Bridge",
+    "Moon-Circuit Hacker",
+    "Mortuary Mire",
+    "Mukotai Ambusher",
+    "Mulldrifter",
+    "Mystic Sanctuary",
+    "Negate",
+    "Ninja of the Deep Hours",
+    "Not Dead After All",
+    "Obscura Storefront",
+    "Path of Ancestry",
+    "Planar Incision",
+    "Precipitous Drop",
+    "Rampaging Spiketail",
+    "Resculpt",
+    "Return to Action",
+    "Rilsa Rael, Kingpin",
+    "Sam's Desperate Rescue",
+    "Shortcut Seeker",
+    "Snarling Gorehound",
+    "Soothing of Sméagol",
+    "Soul Manipulation",
+    "Soulknife Spy",
+    "Swamp",
+    "Sword Coast Serpent",
+    "Syphon Mind",
+    "Tandem Lookout",
+    "Teferi's Time Twist",
+    "Terramorphic Expanse",
+    "The Black Breath",
+    "The Dross Pits",
+    "The Surgical Bay",
+    "Trailblazer's Torch",
+    "Underdark Explorer",
+    "Uruk-hai Berserker",
+    "Vault Skirge",
+    "Vicious Battlerager",
+    "Waterfront District",
+    "Witch's Cottage",
+    "Yuan-Ti Fang-Blade",
+    "Zhentarim Bandit"
+  ],
+  "event": "Archidekt",
+  "date": "2024-08-14",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4289922",
+  "mainboard": [
+    {
+      "name": "Aarakocra Sneak",
+      "count": 1
+    },
+    {
+      "name": "Aetherblade Agent",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Audacious Thief",
+      "count": 1
+    },
+    {
+      "name": "Augury Owl",
+      "count": 1
+    },
+    {
+      "name": "Azure Fleet Admiral",
+      "count": 1
+    },
+    {
+      "name": "Bar the Gate",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Blur",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Chain Devil",
+      "count": 1
+    },
+    {
+      "name": "Claim the Precious",
+      "count": 1
+    },
+    {
+      "name": "Cloak of the Bat",
+      "count": 1
+    },
+    {
+      "name": "Cloudkin Seer",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Contaminated Aquifer",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Dimir Aqueduct",
+      "count": 1
+    },
+    {
+      "name": "Dimir Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Dimir Infiltrator",
+      "count": 1
+    },
+    {
+      "name": "Dismal Backwater",
+      "count": 1
+    },
+    {
+      "name": "Displace",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Faerie Seer",
+      "count": 1
+    },
+    {
+      "name": "Fake Your Own Death",
+      "count": 1
+    },
+    {
+      "name": "Fall from Favor",
+      "count": 1
+    },
+    {
+      "name": "Fates' Reversal",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Feign Death",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Glorious Gale",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Goggles of Night",
+      "count": 1
+    },
+    {
+      "name": "Gray Merchant of Asphodel",
+      "count": 1
+    },
+    {
+      "name": "Haunted Cloak",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 10
+    },
+    {
+      "name": "Jhessian Thief",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Looter il-Kor",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Maestros Theater",
+      "count": 1
+    },
+    {
+      "name": "Mistblade Shinobi",
+      "count": 1
+    },
+    {
+      "name": "Mistvault Bridge",
+      "count": 1
+    },
+    {
+      "name": "Moon-Circuit Hacker",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Mukotai Ambusher",
+      "count": 1
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Ninja of the Deep Hours",
+      "count": 1
+    },
+    {
+      "name": "Not Dead After All",
+      "count": 1
+    },
+    {
+      "name": "Obscura Storefront",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Planar Incision",
+      "count": 1
+    },
+    {
+      "name": "Precipitous Drop",
+      "count": 1
+    },
+    {
+      "name": "Rampaging Spiketail",
+      "count": 1
+    },
+    {
+      "name": "Resculpt",
+      "count": 1
+    },
+    {
+      "name": "Return to Action",
+      "count": 1
+    },
+    {
+      "name": "Sam's Desperate Rescue",
+      "count": 1
+    },
+    {
+      "name": "Shortcut Seeker",
+      "count": 1
+    },
+    {
+      "name": "Snarling Gorehound",
+      "count": 1
+    },
+    {
+      "name": "Soothing of Sméagol",
+      "count": 1
+    },
+    {
+      "name": "Soul Manipulation",
+      "count": 1
+    },
+    {
+      "name": "Soulknife Spy",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 6
+    },
+    {
+      "name": "Sword Coast Serpent",
+      "count": 1
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "Tandem Lookout",
+      "count": 1
+    },
+    {
+      "name": "Teferi's Time Twist",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "The Black Breath",
+      "count": 1
+    },
+    {
+      "name": "The Dross Pits",
+      "count": 1
+    },
+    {
+      "name": "The Surgical Bay",
+      "count": 1
+    },
+    {
+      "name": "Trailblazer's Torch",
+      "count": 1
+    },
+    {
+      "name": "Underdark Explorer",
+      "count": 1
+    },
+    {
+      "name": "Uruk-hai Berserker",
+      "count": 1
+    },
+    {
+      "name": "Vault Skirge",
+      "count": 1
+    },
+    {
+      "name": "Vicious Battlerager",
+      "count": 1
+    },
+    {
+      "name": "Waterfront District",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    },
+    {
+      "name": "Yuan-Ti Fang-Blade",
+      "count": 1
+    },
+    {
+      "name": "Zhentarim Bandit",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Rilsa Rael, Kingpin",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Blink",
+    "Budget",
+    "Competitive PDH",
+    "Dungeon",
+    "Ninjas",
+    "by TonyDaPhony"
+  ],
+  "hash": "71c63278bc98383c",
+  "viewCount": 2078,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 38,
+      "B": 31
+    },
+    "sourceCounts": {
+      "C": 1,
+      "B": 17,
+      "U": 19
+    },
+    "landCount": 37,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 10
+      },
+      {
+        "name": "Swamp",
+        "count": 6
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 85,
+      "totalCardCount": 85,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Sword Coast Serpent"
+}

@@ -1,0 +1,251 @@
+{
+  "id": "mtgtop8-91085-891767",
+  "format": "legacy",
+  "name": "Cephalid Breakfast",
+  "archetype": "Cephalid Breakfast",
+  "colors": [
+    "B",
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-major-events"
+  ],
+  "cardNames": [
+    "Barrowgoyf",
+    "Brainstorm",
+    "Brazen Borrower",
+    "Cabal Therapy",
+    "Cephalid Illusionist",
+    "Consign to Memory",
+    "Dread Return",
+    "Faerie Macabre",
+    "Flooded Strand",
+    "Flow State",
+    "Force of Negation",
+    "Force of Will",
+    "Island",
+    "Karakas",
+    "Lavinia, Azorius Renegade",
+    "Loki, God of Mischief",
+    "Marsh Flats",
+    "Meticulous Archive",
+    "Narcomoeba",
+    "Nomads en-Kor",
+    "Orcish Bowmasters",
+    "Plains",
+    "Polluted Delta",
+    "Ponder",
+    "Prismatic Ending",
+    "Serenity",
+    "Shuko",
+    "Swamp",
+    "Swords to Plowshares",
+    "Tamiyo, Inquisitive Student",
+    "Thassa's Oracle",
+    "Thoughtseize",
+    "Tundra",
+    "Undercity Sewers",
+    "Underground Sea"
+  ],
+  "event": "Gones Fire 2026 @ Brindas (France)",
+  "date": "2026-09-19",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91085&d=891767&f=LE",
+  "mainboard": [
+    {
+      "name": "Barrowgoyf",
+      "count": 3
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Cabal Therapy",
+      "count": 1
+    },
+    {
+      "name": "Cephalid Illusionist",
+      "count": 4
+    },
+    {
+      "name": "Dread Return",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Flow State",
+      "count": 3
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Karakas",
+      "count": 1
+    },
+    {
+      "name": "Loki, God of Mischief",
+      "count": 2
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 1
+    },
+    {
+      "name": "Narcomoeba",
+      "count": 2
+    },
+    {
+      "name": "Nomads en-Kor",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 4
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Shuko",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo, Inquisitive Student",
+      "count": 3
+    },
+    {
+      "name": "Thassa's Oracle",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Tundra",
+      "count": 2
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Underground Sea",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Brazen Borrower",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Lavinia, Azorius Renegade",
+      "count": 1
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 2
+    },
+    {
+      "name": "Prismatic Ending",
+      "count": 1
+    },
+    {
+      "name": "Serenity",
+      "count": 2
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "0789e295f12b8108",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 10,
+      "U": 32,
+      "W": 4
+    },
+    "sourceCounts": {
+      "U": 7,
+      "W": 5,
+      "B": 4
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Polluted Delta",
+        "count": 4
+      },
+      {
+        "name": "Tundra",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 26,
+      "totalCardCount": 26,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Force of Will"
+}

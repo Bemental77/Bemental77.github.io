@@ -1,0 +1,282 @@
+{
+  "id": "mtgtop8-91431-894410",
+  "format": "legacy",
+  "name": "Maverick",
+  "archetype": "Maverick",
+  "colors": [
+    "C",
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Anointed Peacekeeper",
+    "Badgermole Cub",
+    "Boseiju, Who Endures",
+    "Cavern of Souls",
+    "Choke",
+    "Collector Ouphe",
+    "Containment Priest",
+    "Damping Sphere",
+    "Deafening Silence",
+    "Doorkeeper Thrull",
+    "Dryad Arbor",
+    "Endurance",
+    "Force of Vigor",
+    "Forest",
+    "Gaddock Teeg",
+    "Gaea's Cradle",
+    "Ghost Quarter",
+    "Green Sun's Zenith",
+    "Icetill Explorer",
+    "Karakas",
+    "Keen-Eyed Curator",
+    "Knight of the Reliquary",
+    "Lush Portico",
+    "Marwyn, the Preserver",
+    "Misty Rainforest",
+    "Noble Hierarch",
+    "Once Upon a Time",
+    "Outland Liberator",
+    "Plains",
+    "Questing Beast",
+    "Sanctifier en-Vec",
+    "Savannah",
+    "Scythecat Cub",
+    "Sheltered by Ghosts",
+    "Summon: Bahamut",
+    "Swords to Plowshares",
+    "Sylvan Safekeeper",
+    "Talon Gates of Madara",
+    "Wasteland",
+    "Windswept Heath",
+    "Wrath of the Skies"
+  ],
+  "event": "The One Ring Competition @ TC (Osaka, Japan)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91431&d=894410&f=LE",
+  "mainboard": [
+    {
+      "name": "Badgermole Cub",
+      "count": 3
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Collector Ouphe",
+      "count": 1
+    },
+    {
+      "name": "Dryad Arbor",
+      "count": 1
+    },
+    {
+      "name": "Endurance",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 2
+    },
+    {
+      "name": "Gaddock Teeg",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Cradle",
+      "count": 1
+    },
+    {
+      "name": "Ghost Quarter",
+      "count": 1
+    },
+    {
+      "name": "Green Sun's Zenith",
+      "count": 4
+    },
+    {
+      "name": "Icetill Explorer",
+      "count": 1
+    },
+    {
+      "name": "Karakas",
+      "count": 1
+    },
+    {
+      "name": "Keen-Eyed Curator",
+      "count": 1
+    },
+    {
+      "name": "Knight of the Reliquary",
+      "count": 4
+    },
+    {
+      "name": "Lush Portico",
+      "count": 1
+    },
+    {
+      "name": "Marwyn, the Preserver",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 3
+    },
+    {
+      "name": "Noble Hierarch",
+      "count": 4
+    },
+    {
+      "name": "Once Upon a Time",
+      "count": 3
+    },
+    {
+      "name": "Outland Liberator",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Questing Beast",
+      "count": 1
+    },
+    {
+      "name": "Savannah",
+      "count": 1
+    },
+    {
+      "name": "Scythecat Cub",
+      "count": 4
+    },
+    {
+      "name": "Sheltered by Ghosts",
+      "count": 2
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 4
+    },
+    {
+      "name": "Sylvan Safekeeper",
+      "count": 1
+    },
+    {
+      "name": "Talon Gates of Madara",
+      "count": 1
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Anointed Peacekeeper",
+      "count": 2
+    },
+    {
+      "name": "Choke",
+      "count": 1
+    },
+    {
+      "name": "Containment Priest",
+      "count": 1
+    },
+    {
+      "name": "Damping Sphere",
+      "count": 1
+    },
+    {
+      "name": "Deafening Silence",
+      "count": 1
+    },
+    {
+      "name": "Doorkeeper Thrull",
+      "count": 2
+    },
+    {
+      "name": "Endurance",
+      "count": 1
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 2
+    },
+    {
+      "name": "Sanctifier en-Vec",
+      "count": 1
+    },
+    {
+      "name": "Summon: Bahamut",
+      "count": 1
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "c7864794732c74f1",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 35,
+      "W": 11
+    },
+    "sourceCounts": {
+      "G": 7,
+      "C": 5,
+      "W": 4
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Wasteland",
+        "count": 4
+      },
+      {
+        "name": "Windswept Heath",
+        "count": 4
+      },
+      {
+        "name": "Misty Rainforest",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 31,
+      "totalCardCount": 31,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Icetill Explorer"
+}

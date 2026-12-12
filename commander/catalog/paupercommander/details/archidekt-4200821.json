@@ -1,0 +1,521 @@
+{
+  "id": "archidekt-4200821",
+  "format": "paupercommander",
+  "name": "Pauper Commander: Queza Slow Roll",
+  "archetype": "Pauper Commander: Queza Slow Roll",
+  "colors": [
+    "B",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Alchemist's Apprentice",
+    "Arcane Signet",
+    "Azorius Guildgate",
+    "Betrayal",
+    "Black Dragon Gate",
+    "Brainstorm",
+    "Cancel",
+    "Candlekeep Sage",
+    "Cephalid Looter",
+    "Cloud of Faeries",
+    "Cloudkin Seer",
+    "Combat Courier",
+    "Command Tower",
+    "Confound",
+    "Consider",
+    "Contaminated Aquifer",
+    "Costly Plunder",
+    "Cremate",
+    "Dimir Guildgate",
+    "Dimir Guildmage",
+    "Dismal Backwater",
+    "Disrupt",
+    "Dusk Legion Zealot",
+    "Echo Inspector",
+    "Elite Instructor",
+    "Exclude",
+    "Eyekite",
+    "Failed Inspection",
+    "Filigree Familiar",
+    "First-Sphere Gargantua",
+    "Font of Fortunes",
+    "Glacial Floodplain",
+    "Gold Myr",
+    "Hard Evidence",
+    "Helm of the Ghastlord",
+    "Howling Golem",
+    "Ice Tunnel",
+    "Idyllic Beachfront",
+    "Impaler Shrike",
+    "Inspiring Overseer",
+    "Island",
+    "Jeskai Elder",
+    "Lat-Nam Adept",
+    "Lat-Nam's Legacy",
+    "Leaden Myr",
+    "Mantle of Tides",
+    "Meandering River",
+    "Mental Discipline",
+    "Merfolk Looter",
+    "Mind Stone",
+    "Mistvault Bridge",
+    "Mnemonic Sphere",
+    "Moriok Replica",
+    "Mulldrifter",
+    "Mystic Skyfish",
+    "Niveous Wisps",
+    "Obscura Storefront",
+    "Omen of the Sea",
+    "Opal Lake Gatekeepers",
+    "Opt",
+    "Orzhov Guildgate",
+    "Plains",
+    "Pondering Mage",
+    "Portent",
+    "Psionic Snoop",
+    "Queza, Augur of Agonies",
+    "Radical Idea",
+    "Raffine's Informant",
+    "Razortide Bridge",
+    "Reach Through Mists",
+    "Runed Servitor",
+    "Scoured Barrens",
+    "Sea Gate",
+    "Security Bypass",
+    "Seeker of Insight",
+    "Serum Visions",
+    "Silver Myr",
+    "Skybridge Towers",
+    "Slip Through Space",
+    "Swamp",
+    "The Dross Pits",
+    "The Fair Basilica",
+    "The Surgical Bay",
+    "Thraben Inspector",
+    "Thriving Heath",
+    "Thriving Isle",
+    "Thriving Moor",
+    "Tranquil Cove",
+    "Witching Well"
+  ],
+  "event": "Archidekt",
+  "date": "2023-10-23",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4200821",
+  "mainboard": [
+    {
+      "name": "Alchemist's Apprentice",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Azorius Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Betrayal",
+      "count": 1
+    },
+    {
+      "name": "Black Dragon Gate",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Cancel",
+      "count": 1
+    },
+    {
+      "name": "Candlekeep Sage",
+      "count": 1
+    },
+    {
+      "name": "Cephalid Looter",
+      "count": 1
+    },
+    {
+      "name": "Cloud of Faeries",
+      "count": 1
+    },
+    {
+      "name": "Cloudkin Seer",
+      "count": 1
+    },
+    {
+      "name": "Combat Courier",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Confound",
+      "count": 1
+    },
+    {
+      "name": "Consider",
+      "count": 1
+    },
+    {
+      "name": "Contaminated Aquifer",
+      "count": 1
+    },
+    {
+      "name": "Costly Plunder",
+      "count": 1
+    },
+    {
+      "name": "Cremate",
+      "count": 1
+    },
+    {
+      "name": "Dimir Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Dimir Guildmage",
+      "count": 1
+    },
+    {
+      "name": "Dismal Backwater",
+      "count": 1
+    },
+    {
+      "name": "Disrupt",
+      "count": 1
+    },
+    {
+      "name": "Dusk Legion Zealot",
+      "count": 1
+    },
+    {
+      "name": "Echo Inspector",
+      "count": 1
+    },
+    {
+      "name": "Elite Instructor",
+      "count": 1
+    },
+    {
+      "name": "Exclude",
+      "count": 1
+    },
+    {
+      "name": "Eyekite",
+      "count": 1
+    },
+    {
+      "name": "Failed Inspection",
+      "count": 1
+    },
+    {
+      "name": "Filigree Familiar",
+      "count": 1
+    },
+    {
+      "name": "First-Sphere Gargantua",
+      "count": 1
+    },
+    {
+      "name": "Font of Fortunes",
+      "count": 1
+    },
+    {
+      "name": "Glacial Floodplain",
+      "count": 1
+    },
+    {
+      "name": "Gold Myr",
+      "count": 1
+    },
+    {
+      "name": "Hard Evidence",
+      "count": 1
+    },
+    {
+      "name": "Helm of the Ghastlord",
+      "count": 1
+    },
+    {
+      "name": "Howling Golem",
+      "count": 1
+    },
+    {
+      "name": "Ice Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Idyllic Beachfront",
+      "count": 1
+    },
+    {
+      "name": "Impaler Shrike",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Overseer",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 10
+    },
+    {
+      "name": "Jeskai Elder",
+      "count": 1
+    },
+    {
+      "name": "Lat-Nam Adept",
+      "count": 1
+    },
+    {
+      "name": "Lat-Nam's Legacy",
+      "count": 1
+    },
+    {
+      "name": "Leaden Myr",
+      "count": 1
+    },
+    {
+      "name": "Mantle of Tides",
+      "count": 1
+    },
+    {
+      "name": "Meandering River",
+      "count": 1
+    },
+    {
+      "name": "Mental Discipline",
+      "count": 1
+    },
+    {
+      "name": "Merfolk Looter",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mistvault Bridge",
+      "count": 1
+    },
+    {
+      "name": "Mnemonic Sphere",
+      "count": 1
+    },
+    {
+      "name": "Moriok Replica",
+      "count": 1
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 1
+    },
+    {
+      "name": "Mystic Skyfish",
+      "count": 1
+    },
+    {
+      "name": "Niveous Wisps",
+      "count": 1
+    },
+    {
+      "name": "Obscura Storefront",
+      "count": 1
+    },
+    {
+      "name": "Omen of the Sea",
+      "count": 1
+    },
+    {
+      "name": "Opal Lake Gatekeepers",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Pondering Mage",
+      "count": 1
+    },
+    {
+      "name": "Portent",
+      "count": 1
+    },
+    {
+      "name": "Psionic Snoop",
+      "count": 1
+    },
+    {
+      "name": "Radical Idea",
+      "count": 1
+    },
+    {
+      "name": "Raffine's Informant",
+      "count": 1
+    },
+    {
+      "name": "Razortide Bridge",
+      "count": 1
+    },
+    {
+      "name": "Reach Through Mists",
+      "count": 1
+    },
+    {
+      "name": "Runed Servitor",
+      "count": 1
+    },
+    {
+      "name": "Scoured Barrens",
+      "count": 1
+    },
+    {
+      "name": "Sea Gate",
+      "count": 1
+    },
+    {
+      "name": "Security Bypass",
+      "count": 1
+    },
+    {
+      "name": "Seeker of Insight",
+      "count": 1
+    },
+    {
+      "name": "Serum Visions",
+      "count": 1
+    },
+    {
+      "name": "Silver Myr",
+      "count": 1
+    },
+    {
+      "name": "Skybridge Towers",
+      "count": 1
+    },
+    {
+      "name": "Slip Through Space",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 2
+    },
+    {
+      "name": "The Dross Pits",
+      "count": 1
+    },
+    {
+      "name": "The Fair Basilica",
+      "count": 1
+    },
+    {
+      "name": "The Surgical Bay",
+      "count": 1
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 1
+    },
+    {
+      "name": "Thriving Heath",
+      "count": 1
+    },
+    {
+      "name": "Thriving Isle",
+      "count": 1
+    },
+    {
+      "name": "Thriving Moor",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Cove",
+      "count": 1
+    },
+    {
+      "name": "Witching Well",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Queza, Augur of Agonies",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Budget",
+    "Draw",
+    "Hand Size",
+    "by Dorkness_Unleashed"
+  ],
+  "hash": "55c2d9d1c6816bf4",
+  "viewCount": 1090,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 49,
+      "B": 8,
+      "W": 4
+    },
+    "sourceCounts": {
+      "U": 23,
+      "W": 12,
+      "B": 10
+    },
+    "landCount": 38,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 10
+      },
+      {
+        "name": "Plains",
+        "count": 2
+      },
+      {
+        "name": "Swamp",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 88,
+      "totalCardCount": 88,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "First-Sphere Gargantua"
+}

@@ -1,0 +1,225 @@
+{
+  "id": "mtgtop8-91311-893474",
+  "format": "legacy",
+  "name": "Boros Aggro",
+  "archetype": "Boros Aggro",
+  "colors": [
+    "C",
+    "G",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ajani, Nacatl Pariah",
+    "Amped Raptor",
+    "Arid Mesa",
+    "Containment Priest",
+    "Deafening Silence",
+    "Elegant Parlor",
+    "Faerie Macabre",
+    "Forth Eorlingas!",
+    "Goblin Bombardment",
+    "Guide of Souls",
+    "Karakas",
+    "Lazotep Quarry",
+    "Loran of the Third Path",
+    "Marsh Flats",
+    "Mountain",
+    "Ocelot Pride",
+    "Once Upon a Time",
+    "Phlage, Titan of Fire's Fury",
+    "Plains",
+    "Plateau",
+    "Price of Progress",
+    "Pyroblast",
+    "Reckless Pyrosurfer",
+    "Sand Scout",
+    "Savannah",
+    "Static Prison",
+    "Sunbaked Canyon",
+    "Swords to Plowshares",
+    "Voice of Victory",
+    "Wasteland"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91311&d=893474&f=LE",
+  "mainboard": [
+    {
+      "name": "Ajani, Nacatl Pariah",
+      "count": 4
+    },
+    {
+      "name": "Amped Raptor",
+      "count": 4
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 4
+    },
+    {
+      "name": "Elegant Parlor",
+      "count": 1
+    },
+    {
+      "name": "Forth Eorlingas!",
+      "count": 1
+    },
+    {
+      "name": "Goblin Bombardment",
+      "count": 2
+    },
+    {
+      "name": "Guide of Souls",
+      "count": 4
+    },
+    {
+      "name": "Karakas",
+      "count": 2
+    },
+    {
+      "name": "Lazotep Quarry",
+      "count": 2
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Ocelot Pride",
+      "count": 4
+    },
+    {
+      "name": "Once Upon a Time",
+      "count": 3
+    },
+    {
+      "name": "Phlage, Titan of Fire's Fury",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Plateau",
+      "count": 2
+    },
+    {
+      "name": "Reckless Pyrosurfer",
+      "count": 2
+    },
+    {
+      "name": "Sand Scout",
+      "count": 2
+    },
+    {
+      "name": "Savannah",
+      "count": 1
+    },
+    {
+      "name": "Static Prison",
+      "count": 2
+    },
+    {
+      "name": "Sunbaked Canyon",
+      "count": 1
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 4
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 4
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Containment Priest",
+      "count": 1
+    },
+    {
+      "name": "Deafening Silence",
+      "count": 4
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 3
+    },
+    {
+      "name": "Loran of the Third Path",
+      "count": 2
+    },
+    {
+      "name": "Price of Progress",
+      "count": 3
+    },
+    {
+      "name": "Pyroblast",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "f0f2fe3046cc4e2f",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 26,
+      "R": 10,
+      "G": 3
+    },
+    "sourceCounts": {
+      "R": 5,
+      "W": 8,
+      "G": 1,
+      "C": 4
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Arid Mesa",
+        "count": 4
+      },
+      {
+        "name": "Marsh Flats",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Phlage, Titan of Fire's Fury"
+}

@@ -1,0 +1,457 @@
+{
+  "id": "archidekt-4891942",
+  "format": "paupercommander",
+  "name": "Fleshtaker Aristocrats",
+  "archetype": "Fleshtaker Aristocrats",
+  "colors": [
+    "B",
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Alabaster Host Intercessor",
+    "Angelic Purge",
+    "Arcane Signet",
+    "Ash Barrens",
+    "Barren Moor",
+    "Blessing of Leeches",
+    "Bojuka Bog",
+    "Captain's Call",
+    "Carrion Feeder",
+    "Cathar Commando",
+    "Celestial Unicorn",
+    "Command Tower",
+    "Commander's Sphere",
+    "Corrupted Conviction",
+    "Costly Plunder",
+    "Crib Swap",
+    "Crypt Rats",
+    "Dark Ritual",
+    "Deadly Dispute",
+    "Disenchant",
+    "Doomed Dissenter",
+    "Doomed Traveler",
+    "Eagles of the North",
+    "Epicure of Blood",
+    "Evolving Wilds",
+    "Exquisite Huntmaster",
+    "Falkenrath Noble",
+    "Feed the Swarm",
+    "Final Payment",
+    "Fleshbag Marauder",
+    "Fleshtaker",
+    "Garrison Cat",
+    "Gibbering Barricade",
+    "Gixian Infiltrator",
+    "Gloomfang Mauler",
+    "Guardian Kirin",
+    "Hobbling Zombie",
+    "Hunted Witness",
+    "Idyllic Grange",
+    "Injector Crocodile",
+    "Kinsbaile Courier",
+    "Kor Cartographer",
+    "Late to Dinner",
+    "Marauding Blight-Priest",
+    "Martyr of Dusk",
+    "Mind Stone",
+    "Mortician Beetle",
+    "Murder",
+    "Night's Whisper",
+    "Ninth Bridge Patrol",
+    "Orzhov Basilica",
+    "Orzhov Locket",
+    "Orzhov Signet",
+    "Oubliette",
+    "Parasitic Implant",
+    "Persistent Specimen",
+    "Pestilence",
+    "Plains",
+    "Raise the Alarm",
+    "Rot-Tide Gargantua",
+    "Scoured Barrens",
+    "Secluded Steppe",
+    "Shire Terrace",
+    "Soul of Migration",
+    "Soulreaper of Mogis",
+    "Suture Priest",
+    "Swamp",
+    "Tocasia's Dig Site",
+    "Tragic Slip",
+    "Troll of Khazad-dûm",
+    "Unearth",
+    "Unmake",
+    "Unruly Mob",
+    "Village Rites",
+    "Vulturous Aven",
+    "Witch's Cottage",
+    "You're Confronted by Robbers"
+  ],
+  "event": "Archidekt",
+  "date": "2023-07-10",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4891942",
+  "mainboard": [
+    {
+      "name": "Alabaster Host Intercessor",
+      "count": 1
+    },
+    {
+      "name": "Angelic Purge",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Blessing of Leeches",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Captain's Call",
+      "count": 1
+    },
+    {
+      "name": "Carrion Feeder",
+      "count": 1
+    },
+    {
+      "name": "Cathar Commando",
+      "count": 1
+    },
+    {
+      "name": "Celestial Unicorn",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Corrupted Conviction",
+      "count": 1
+    },
+    {
+      "name": "Costly Plunder",
+      "count": 1
+    },
+    {
+      "name": "Crib Swap",
+      "count": 1
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Disenchant",
+      "count": 1
+    },
+    {
+      "name": "Doomed Dissenter",
+      "count": 1
+    },
+    {
+      "name": "Doomed Traveler",
+      "count": 1
+    },
+    {
+      "name": "Eagles of the North",
+      "count": 1
+    },
+    {
+      "name": "Epicure of Blood",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Exquisite Huntmaster",
+      "count": 1
+    },
+    {
+      "name": "Falkenrath Noble",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Final Payment",
+      "count": 1
+    },
+    {
+      "name": "Fleshbag Marauder",
+      "count": 1
+    },
+    {
+      "name": "Garrison Cat",
+      "count": 1
+    },
+    {
+      "name": "Gibbering Barricade",
+      "count": 1
+    },
+    {
+      "name": "Gixian Infiltrator",
+      "count": 1
+    },
+    {
+      "name": "Gloomfang Mauler",
+      "count": 1
+    },
+    {
+      "name": "Guardian Kirin",
+      "count": 1
+    },
+    {
+      "name": "Hobbling Zombie",
+      "count": 1
+    },
+    {
+      "name": "Hunted Witness",
+      "count": 1
+    },
+    {
+      "name": "Idyllic Grange",
+      "count": 1
+    },
+    {
+      "name": "Injector Crocodile",
+      "count": 1
+    },
+    {
+      "name": "Kinsbaile Courier",
+      "count": 1
+    },
+    {
+      "name": "Kor Cartographer",
+      "count": 1
+    },
+    {
+      "name": "Late to Dinner",
+      "count": 1
+    },
+    {
+      "name": "Marauding Blight-Priest",
+      "count": 1
+    },
+    {
+      "name": "Martyr of Dusk",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mortician Beetle",
+      "count": 1
+    },
+    {
+      "name": "Murder",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Ninth Bridge Patrol",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Basilica",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Locket",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Signet",
+      "count": 1
+    },
+    {
+      "name": "Oubliette",
+      "count": 1
+    },
+    {
+      "name": "Parasitic Implant",
+      "count": 1
+    },
+    {
+      "name": "Persistent Specimen",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 12
+    },
+    {
+      "name": "Raise the Alarm",
+      "count": 1
+    },
+    {
+      "name": "Rot-Tide Gargantua",
+      "count": 1
+    },
+    {
+      "name": "Scoured Barrens",
+      "count": 1
+    },
+    {
+      "name": "Secluded Steppe",
+      "count": 1
+    },
+    {
+      "name": "Shire Terrace",
+      "count": 1
+    },
+    {
+      "name": "Soul of Migration",
+      "count": 1
+    },
+    {
+      "name": "Soulreaper of Mogis",
+      "count": 1
+    },
+    {
+      "name": "Suture Priest",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 13
+    },
+    {
+      "name": "Tocasia's Dig Site",
+      "count": 1
+    },
+    {
+      "name": "Tragic Slip",
+      "count": 1
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Unmake",
+      "count": 1
+    },
+    {
+      "name": "Unruly Mob",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Vulturous Aven",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    },
+    {
+      "name": "You're Confronted by Robbers",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Fleshtaker",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by baconbytes"
+  ],
+  "hash": "85b626c3a0df82e9",
+  "viewCount": 1145,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 27,
+      "B": 43
+    },
+    "sourceCounts": {
+      "C": 3,
+      "B": 18,
+      "W": 16
+    },
+    "landCount": 37,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 13
+      },
+      {
+        "name": "Plains",
+        "count": 12
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 76,
+      "totalCardCount": 76,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Gloomfang Mauler"
+}

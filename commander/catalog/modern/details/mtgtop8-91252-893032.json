@@ -1,0 +1,248 @@
+{
+  "id": "mtgtop8-91252-893032",
+  "format": "modern",
+  "name": "Jeskai Aggro",
+  "archetype": "Jeskai Aggro",
+  "colors": [
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Ajani, Nacatl Pariah",
+    "Arena of Glory",
+    "Arid Mesa",
+    "Consign to Memory",
+    "Dalkovan Encampment",
+    "Elegant Parlor",
+    "Ephemerate",
+    "Flooded Strand",
+    "Flusterstorm",
+    "Galvanic Discharge",
+    "Goblin Bombardment",
+    "Grafdigger's Cage",
+    "Guide of Souls",
+    "Hallowed Fountain",
+    "High Noon",
+    "Meticulous Archive",
+    "Mountain",
+    "Obsidian Charmaw",
+    "Ocelot Pride",
+    "Plains",
+    "Prismatic Ending",
+    "Quantum Riddler",
+    "Ragavan, Nimble Pilferer",
+    "Sacred Foundry",
+    "Scalding Tarn",
+    "Solitude",
+    "Spell Snare",
+    "Starfield Shepherd",
+    "Steam Vents",
+    "Surgical Extraction",
+    "Thraben Charm",
+    "Voice of Victory",
+    "Windswept Heath",
+    "Wrath of the Skies"
+  ],
+  "event": "MTGO Challenge 64",
+  "date": "2026-09-24",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91252&d=893032&f=MO",
+  "mainboard": [
+    {
+      "name": "Ajani, Nacatl Pariah",
+      "count": 4
+    },
+    {
+      "name": "Arena of Glory",
+      "count": 1
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 4
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 1
+    },
+    {
+      "name": "Dalkovan Encampment",
+      "count": 1
+    },
+    {
+      "name": "Elegant Parlor",
+      "count": 1
+    },
+    {
+      "name": "Ephemerate",
+      "count": 3
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Galvanic Discharge",
+      "count": 2
+    },
+    {
+      "name": "Goblin Bombardment",
+      "count": 3
+    },
+    {
+      "name": "Guide of Souls",
+      "count": 4
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 2
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Ocelot Pride",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 4
+    },
+    {
+      "name": "Ragavan, Nimble Pilferer",
+      "count": 3
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 2
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Solitude",
+      "count": 4
+    },
+    {
+      "name": "Starfield Shepherd",
+      "count": 1
+    },
+    {
+      "name": "Steam Vents",
+      "count": 1
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 2
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 3
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 1
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 1
+    },
+    {
+      "name": "High Noon",
+      "count": 2
+    },
+    {
+      "name": "Obsidian Charmaw",
+      "count": 3
+    },
+    {
+      "name": "Prismatic Ending",
+      "count": 1
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 1
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "7ca0427bd4e91c26",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 30,
+      "U": 9,
+      "R": 8
+    },
+    "sourceCounts": {
+      "R": 6,
+      "W": 9,
+      "U": 4
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Arid Mesa",
+        "count": 4
+      },
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Hallowed Fountain",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 26,
+      "totalCardCount": 26,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Quantum Riddler"
+}

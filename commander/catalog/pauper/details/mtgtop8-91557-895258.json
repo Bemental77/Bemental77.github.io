@@ -1,0 +1,178 @@
+{
+  "id": "mtgtop8-91557-895258",
+  "format": "pauper",
+  "name": "Weenie White",
+  "archetype": "Weenie White",
+  "colors": [
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Battle Screech",
+    "Destroy Evil",
+    "Dust to Dust",
+    "Eagles of the North",
+    "Guardians' Pledge",
+    "Holy Light",
+    "Idyllic Grange",
+    "Journey to Nowhere",
+    "Keep Out",
+    "Kor Skyfisher",
+    "Leonardo, Big Brother",
+    "Lunarch Veteran",
+    "Mana Tithe",
+    "Martyr of Sands",
+    "Novice Inspector",
+    "Plains",
+    "Prismatic Strands",
+    "Raffine's Informant",
+    "Ramosian Rally",
+    "Standard Bearer",
+    "Summon: Choco/Mog",
+    "Thraben Charm",
+    "Thraben Inspector",
+    "Zealous Display"
+  ],
+  "event": "Israel Nationals 2026 @ Freak (Tel Aviv, Israel)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91557&d=895258&f=PAU",
+  "mainboard": [
+    {
+      "name": "Battle Screech",
+      "count": 4
+    },
+    {
+      "name": "Eagles of the North",
+      "count": 1
+    },
+    {
+      "name": "Guardians' Pledge",
+      "count": 1
+    },
+    {
+      "name": "Idyllic Grange",
+      "count": 2
+    },
+    {
+      "name": "Keep Out",
+      "count": 2
+    },
+    {
+      "name": "Kor Skyfisher",
+      "count": 4
+    },
+    {
+      "name": "Leonardo, Big Brother",
+      "count": 3
+    },
+    {
+      "name": "Lunarch Veteran",
+      "count": 4
+    },
+    {
+      "name": "Novice Inspector",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 17
+    },
+    {
+      "name": "Prismatic Strands",
+      "count": 4
+    },
+    {
+      "name": "Raffine's Informant",
+      "count": 4
+    },
+    {
+      "name": "Ramosian Rally",
+      "count": 1
+    },
+    {
+      "name": "Summon: Choco/Mog",
+      "count": 2
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 2
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 4
+    },
+    {
+      "name": "Zealous Display",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Destroy Evil",
+      "count": 1
+    },
+    {
+      "name": "Dust to Dust",
+      "count": 3
+    },
+    {
+      "name": "Holy Light",
+      "count": 2
+    },
+    {
+      "name": "Journey to Nowhere",
+      "count": 2
+    },
+    {
+      "name": "Mana Tithe",
+      "count": 2
+    },
+    {
+      "name": "Martyr of Sands",
+      "count": 3
+    },
+    {
+      "name": "Standard Bearer",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "b94202cd98866265",
+  "manaProfile": {
+    "colors": [
+      "W"
+    ],
+    "pipCounts": {
+      "W": 46
+    },
+    "sourceCounts": {
+      "W": 19
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 17
+      },
+      {
+        "name": "Idyllic Grange",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Eagles of the North"
+}

@@ -1,0 +1,222 @@
+{
+  "id": "mtgtop8-91623-895785",
+  "format": "pauper",
+  "name": "Temur Monster Tron",
+  "archetype": "Temur Monster Tron",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Stirrings",
+    "Barrels of Blasting Jelly",
+    "Blue Elemental Blast",
+    "Bojuka Bog",
+    "Bonder's Ornament",
+    "Boulderbranch Golem",
+    "Bramble Wurm",
+    "Breath Weapon",
+    "Call Damage Control",
+    "Coalition Honor Guard",
+    "Crop Rotation",
+    "Expedition Map",
+    "Flaring Pain",
+    "Forest",
+    "Generous Ent",
+    "Giant's Boulder",
+    "Haunted Fengraf",
+    "Kaervek's Torch",
+    "Maelstrom Colossus",
+    "Pinnacle Kill-Ship",
+    "Relic of Progenitus",
+    "Rooftop Percher",
+    "Surveillance Room",
+    "Unfathomable Truths",
+    "Urza's Mine",
+    "Urza's Power Plant",
+    "Urza's Tower",
+    "Vandalblast"
+  ],
+  "event": "Common Island 2  A Tournament @ Leipzig (Germany)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91623&d=895785&f=PAU",
+  "mainboard": [
+    {
+      "name": "Ancient Stirrings",
+      "count": 4
+    },
+    {
+      "name": "Barrels of Blasting Jelly",
+      "count": 2
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 2
+    },
+    {
+      "name": "Boulderbranch Golem",
+      "count": 2
+    },
+    {
+      "name": "Bramble Wurm",
+      "count": 4
+    },
+    {
+      "name": "Breath Weapon",
+      "count": 2
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 3
+    },
+    {
+      "name": "Expedition Map",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 2
+    },
+    {
+      "name": "Generous Ent",
+      "count": 2
+    },
+    {
+      "name": "Giant's Boulder",
+      "count": 4
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Maelstrom Colossus",
+      "count": 4
+    },
+    {
+      "name": "Pinnacle Kill-Ship",
+      "count": 4
+    },
+    {
+      "name": "Rooftop Percher",
+      "count": 2
+    },
+    {
+      "name": "Surveillance Room",
+      "count": 2
+    },
+    {
+      "name": "Unfathomable Truths",
+      "count": 3
+    },
+    {
+      "name": "Urza's Mine",
+      "count": 4
+    },
+    {
+      "name": "Urza's Power Plant",
+      "count": 4
+    },
+    {
+      "name": "Urza's Tower",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Blue Elemental Blast",
+      "count": 3
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Breath Weapon",
+      "count": 1
+    },
+    {
+      "name": "Call Damage Control",
+      "count": 2
+    },
+    {
+      "name": "Coalition Honor Guard",
+      "count": 2
+    },
+    {
+      "name": "Flaring Pain",
+      "count": 1
+    },
+    {
+      "name": "Kaervek's Torch",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 2
+    },
+    {
+      "name": "Vandalblast",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "0c06eb337f604b96",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 13,
+      "R": 2,
+      "U": 3
+    },
+    "sourceCounts": {
+      "B": 1,
+      "G": 2,
+      "C": 13
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Urza's Mine",
+        "count": 4
+      },
+      {
+        "name": "Urza's Power Plant",
+        "count": 4
+      },
+      {
+        "name": "Urza's Tower",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Maelstrom Colossus"
+}

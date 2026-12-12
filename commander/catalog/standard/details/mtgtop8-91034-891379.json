@@ -1,0 +1,231 @@
+{
+  "id": "mtgtop8-91034-891379",
+  "format": "standard",
+  "name": "Mardu Control",
+  "archetype": "Mardu Control",
+  "colors": [
+    "B",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aang's Iceberg",
+    "Ancient Vendetta",
+    "Beseech the Mirror",
+    "Blazemire Verge",
+    "Bleachbone Verge",
+    "Blood Crypt",
+    "Case of the Stashed Skeleton",
+    "Day of Judgment",
+    "Demonic Pact",
+    "Down, Down to Goblin-town",
+    "Duress",
+    "Elspeth, Storm Slayer",
+    "Firdoch Core",
+    "Get Lost",
+    "Godless Shrine",
+    "Greed's Gambit",
+    "Harmless Offering",
+    "Inevitable Defeat",
+    "Iroh, Tea Master",
+    "Nowhere to Run",
+    "Pinnacle Starcage",
+    "Rest in Peace",
+    "Sacred Foundry",
+    "Shattered Sanctum",
+    "Starting Town",
+    "Sundown Pass",
+    "Swamp",
+    "The Mind Stone",
+    "The Soul Stone",
+    "Unholy Annex / Ritual Chamber",
+    "Voice of Victory"
+  ],
+  "event": "RCQ @ Games of Concord (Concord, CA)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91034&d=891379&f=ST",
+  "mainboard": [
+    {
+      "name": "Aang's Iceberg",
+      "count": 1
+    },
+    {
+      "name": "Beseech the Mirror",
+      "count": 4
+    },
+    {
+      "name": "Blazemire Verge",
+      "count": 3
+    },
+    {
+      "name": "Bleachbone Verge",
+      "count": 3
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 4
+    },
+    {
+      "name": "Case of the Stashed Skeleton",
+      "count": 2
+    },
+    {
+      "name": "Day of Judgment",
+      "count": 1
+    },
+    {
+      "name": "Demonic Pact",
+      "count": 1
+    },
+    {
+      "name": "Down, Down to Goblin-town",
+      "count": 2
+    },
+    {
+      "name": "Firdoch Core",
+      "count": 2
+    },
+    {
+      "name": "Get Lost",
+      "count": 2
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 4
+    },
+    {
+      "name": "Greed's Gambit",
+      "count": 4
+    },
+    {
+      "name": "Harmless Offering",
+      "count": 1
+    },
+    {
+      "name": "Inevitable Defeat",
+      "count": 1
+    },
+    {
+      "name": "Iroh, Tea Master",
+      "count": 4
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 2
+    },
+    {
+      "name": "Shattered Sanctum",
+      "count": 3
+    },
+    {
+      "name": "Starting Town",
+      "count": 2
+    },
+    {
+      "name": "Sundown Pass",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 2
+    },
+    {
+      "name": "The Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "The Soul Stone",
+      "count": 1
+    },
+    {
+      "name": "Unholy Annex / Ritual Chamber",
+      "count": 4
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ancient Vendetta",
+      "count": 2
+    },
+    {
+      "name": "Day of Judgment",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Elspeth, Storm Slayer",
+      "count": 1
+    },
+    {
+      "name": "Nowhere to Run",
+      "count": 2
+    },
+    {
+      "name": "Pinnacle Starcage",
+      "count": 3
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "0f0dfd9e62aa90e4",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 15,
+      "B": 36,
+      "R": 6
+    },
+    "sourceCounts": {
+      "B": 19,
+      "R": 11,
+      "W": 14
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Blood Crypt",
+        "count": 4
+      },
+      {
+        "name": "Godless Shrine",
+        "count": 4
+      },
+      {
+        "name": "Blazemire Verge",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-card-artifact+local-scryfall-bulk",
+      "resolvedCardCount": 25,
+      "totalCardCount": 25,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Beseech the Mirror"
+}

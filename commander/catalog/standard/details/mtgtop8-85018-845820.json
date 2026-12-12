@@ -1,0 +1,206 @@
+{
+  "id": "mtgtop8-85018-845820",
+  "format": "standard",
+  "name": "Mono White Control",
+  "archetype": "Mono White Control",
+  "colors": [
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Aang's Iceberg",
+    "Abandoned Air Temple",
+    "Ajani, Outland Chaperone",
+    "Authority of the Consuls",
+    "Beyond the Quiet",
+    "Beza, the Bounding Spring",
+    "Caretaker's Talent",
+    "Carrot Cake",
+    "Clarion Conqueror",
+    "Day of Judgment",
+    "Elspeth, Storm Slayer",
+    "Enduring Innocence",
+    "Fountainport",
+    "Get Lost",
+    "Petrified Hamlet",
+    "Plains",
+    "Requisition Raid",
+    "Rest in Peace",
+    "Seam Rip",
+    "Split Up",
+    "Sunken Citadel",
+    "Ultima",
+    "United Battlefront",
+    "Virtue of Loyalty",
+    "Voice of Victory"
+  ],
+  "event": "Bock auf Schock! @ Comic Portal Altstadt (Fresden, Germany)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=85018&d=845820&f=ST",
+  "mainboard": [
+    {
+      "name": "Aang's Iceberg",
+      "count": 3
+    },
+    {
+      "name": "Abandoned Air Temple",
+      "count": 1
+    },
+    {
+      "name": "Ajani, Outland Chaperone",
+      "count": 1
+    },
+    {
+      "name": "Beyond the Quiet",
+      "count": 1
+    },
+    {
+      "name": "Beza, the Bounding Spring",
+      "count": 2
+    },
+    {
+      "name": "Caretaker's Talent",
+      "count": 4
+    },
+    {
+      "name": "Carrot Cake",
+      "count": 4
+    },
+    {
+      "name": "Day of Judgment",
+      "count": 4
+    },
+    {
+      "name": "Elspeth, Storm Slayer",
+      "count": 2
+    },
+    {
+      "name": "Enduring Innocence",
+      "count": 2
+    },
+    {
+      "name": "Fountainport",
+      "count": 4
+    },
+    {
+      "name": "Get Lost",
+      "count": 2
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 3
+    },
+    {
+      "name": "Plains",
+      "count": 13
+    },
+    {
+      "name": "Seam Rip",
+      "count": 3
+    },
+    {
+      "name": "Sunken Citadel",
+      "count": 4
+    },
+    {
+      "name": "Ultima",
+      "count": 1
+    },
+    {
+      "name": "United Battlefront",
+      "count": 1
+    },
+    {
+      "name": "Virtue of Loyalty",
+      "count": 1
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Authority of the Consuls",
+      "count": 3
+    },
+    {
+      "name": "Clarion Conqueror",
+      "count": 2
+    },
+    {
+      "name": "Requisition Raid",
+      "count": 2
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 4
+    },
+    {
+      "name": "Seam Rip",
+      "count": 1
+    },
+    {
+      "name": "Split Up",
+      "count": 1
+    },
+    {
+      "name": "Ultima",
+      "count": 1
+    },
+    {
+      "name": "United Battlefront",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "0a8c6494b0285cb8",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 50
+    },
+    "sourceCounts": {
+      "W": 14,
+      "C": 7
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 13
+      },
+      {
+        "name": "Fountainport",
+        "count": 4
+      },
+      {
+        "name": "Sunken Citadel",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Elspeth, Storm Slayer"
+}

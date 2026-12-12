@@ -1,0 +1,577 @@
+{
+  "id": "mtgtop8-90006-883153",
+  "format": "commander",
+  "name": "Rograkh + Thrasios",
+  "archetype": "Rograkh + Thrasios",
+  "colors": [
+    "C",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-major-events"
+  ],
+  "cardNames": [
+    "Alchemist's Refuge",
+    "Ancient Tomb",
+    "Archdruid's Charm",
+    "Badgermole Cub",
+    "Biomancer's Familiar",
+    "Birds of Paradise",
+    "Boseiju, Who Endures",
+    "Breeding Pool",
+    "Candelabra of Tawnos",
+    "Chord of Calling",
+    "Chrome Mox",
+    "City of Brass",
+    "Cloud of Faeries",
+    "Collector Ouphe",
+    "Command Tower",
+    "Crop Rotation",
+    "Cryptolith Rite",
+    "Deflecting Swat",
+    "Deserted Temple",
+    "Dryad Arbor",
+    "Earthcraft",
+    "Eldritch Evolution",
+    "Elvish Spirit Guide",
+    "Emerald Charm",
+    "Enduring Vitality",
+    "Eternal Witness",
+    "Expedition Map",
+    "Faerie Mastermind",
+    "Fierce Guardianship",
+    "Finale of Devastation",
+    "Flare of Denial",
+    "Flare of Duplication",
+    "Flesh Duplicate",
+    "Flooded Strand",
+    "Flusterstorm",
+    "Force of Will",
+    "Forest",
+    "Formidable Speaker",
+    "Gaea's Cradle",
+    "Gemstone Caverns",
+    "Gene Pollinator",
+    "Green Sun's Zenith",
+    "Growing Rites of Itlimoc",
+    "Hexing Squelcher",
+    "Invasion of Ikoria",
+    "Island",
+    "Jaspera Sentinel",
+    "Lotus Petal",
+    "Louisoix's Sacrifice",
+    "Mana Confluence",
+    "Mana Vault",
+    "Mental Misstep",
+    "Minamo, School at Water's Edge",
+    "Mindbreak Trap",
+    "Misty Rainforest",
+    "Mockingbird",
+    "Mox Amber",
+    "Mox Diamond",
+    "Mystic Remora",
+    "Mystical Tutor",
+    "Nature's Rhythm",
+    "Noxious Revival",
+    "Oboro Breezecaller",
+    "Once Upon a Time",
+    "Otawara, Soaring City",
+    "Pact of Negation",
+    "Phantasmal Image",
+    "Phyrexian Metamorph",
+    "Polluted Delta",
+    "Ragavan, Nimble Pilferer",
+    "Retraction Helix",
+    "Rhystic Study",
+    "Rograkh, Son of Rohgahh",
+    "Scalding Tarn",
+    "Seedborn Muse",
+    "Shifting Woodland",
+    "Snap",
+    "Sol Ring",
+    "Sowing Mycospawn",
+    "Spellseeker",
+    "Springheart Nantuko",
+    "Springleaf Drum",
+    "Swan Song",
+    "Sylvan Scrying",
+    "Taiga",
+    "Talon Gates of Madara",
+    "The Cabbage Merchant",
+    "The Wondrous Wasp",
+    "Thrasios, Triton Hero",
+    "Training Grounds",
+    "Tropical Island",
+    "Valley Floodcaller",
+    "Veil of Summer",
+    "Verdant Catacombs",
+    "Vibrance",
+    "Volcanic Island",
+    "Wan Shi Tong, Librarian",
+    "Wild Growth",
+    "Windswept Heath",
+    "Wooded Foothills"
+  ],
+  "event": "Breach the Bay 2 Redemption Event - Merlion Games @ San Mateo Convention Center (San Mateo, CA)",
+  "date": "2026-08-23",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90006&d=883153&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Alchemist's Refuge",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Archdruid's Charm",
+      "count": 1
+    },
+    {
+      "name": "Badgermole Cub",
+      "count": 1
+    },
+    {
+      "name": "Biomancer's Familiar",
+      "count": 1
+    },
+    {
+      "name": "Birds of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 1
+    },
+    {
+      "name": "Candelabra of Tawnos",
+      "count": 1
+    },
+    {
+      "name": "Chord of Calling",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "City of Brass",
+      "count": 1
+    },
+    {
+      "name": "Cloud of Faeries",
+      "count": 1
+    },
+    {
+      "name": "Collector Ouphe",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 1
+    },
+    {
+      "name": "Cryptolith Rite",
+      "count": 1
+    },
+    {
+      "name": "Deflecting Swat",
+      "count": 1
+    },
+    {
+      "name": "Deserted Temple",
+      "count": 1
+    },
+    {
+      "name": "Dryad Arbor",
+      "count": 1
+    },
+    {
+      "name": "Earthcraft",
+      "count": 1
+    },
+    {
+      "name": "Eldritch Evolution",
+      "count": 1
+    },
+    {
+      "name": "Elvish Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Emerald Charm",
+      "count": 1
+    },
+    {
+      "name": "Enduring Vitality",
+      "count": 1
+    },
+    {
+      "name": "Eternal Witness",
+      "count": 1
+    },
+    {
+      "name": "Expedition Map",
+      "count": 1
+    },
+    {
+      "name": "Faerie Mastermind",
+      "count": 1
+    },
+    {
+      "name": "Fierce Guardianship",
+      "count": 1
+    },
+    {
+      "name": "Finale of Devastation",
+      "count": 1
+    },
+    {
+      "name": "Flare of Denial",
+      "count": 1
+    },
+    {
+      "name": "Flare of Duplication",
+      "count": 1
+    },
+    {
+      "name": "Flesh Duplicate",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Cradle",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Gene Pollinator",
+      "count": 1
+    },
+    {
+      "name": "Green Sun's Zenith",
+      "count": 1
+    },
+    {
+      "name": "Growing Rites of Itlimoc",
+      "count": 1
+    },
+    {
+      "name": "Hexing Squelcher",
+      "count": 1
+    },
+    {
+      "name": "Invasion of Ikoria",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Jaspera Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Louisoix's Sacrifice",
+      "count": 1
+    },
+    {
+      "name": "Mana Confluence",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Minamo, School at Water's Edge",
+      "count": 1
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Mockingbird",
+      "count": 1
+    },
+    {
+      "name": "Mox Amber",
+      "count": 1
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mystic Remora",
+      "count": 1
+    },
+    {
+      "name": "Mystical Tutor",
+      "count": 1
+    },
+    {
+      "name": "Nature's Rhythm",
+      "count": 1
+    },
+    {
+      "name": "Noxious Revival",
+      "count": 1
+    },
+    {
+      "name": "Oboro Breezecaller",
+      "count": 1
+    },
+    {
+      "name": "Once Upon a Time",
+      "count": 1
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Pact of Negation",
+      "count": 1
+    },
+    {
+      "name": "Phantasmal Image",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Metamorph",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Ragavan, Nimble Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Retraction Helix",
+      "count": 1
+    },
+    {
+      "name": "Rhystic Study",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Seedborn Muse",
+      "count": 1
+    },
+    {
+      "name": "Shifting Woodland",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Sowing Mycospawn",
+      "count": 1
+    },
+    {
+      "name": "Spellseeker",
+      "count": 1
+    },
+    {
+      "name": "Springheart Nantuko",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Swan Song",
+      "count": 1
+    },
+    {
+      "name": "Sylvan Scrying",
+      "count": 1
+    },
+    {
+      "name": "Taiga",
+      "count": 1
+    },
+    {
+      "name": "Talon Gates of Madara",
+      "count": 1
+    },
+    {
+      "name": "The Cabbage Merchant",
+      "count": 1
+    },
+    {
+      "name": "The Wondrous Wasp",
+      "count": 1
+    },
+    {
+      "name": "Training Grounds",
+      "count": 1
+    },
+    {
+      "name": "Tropical Island",
+      "count": 1
+    },
+    {
+      "name": "Valley Floodcaller",
+      "count": 1
+    },
+    {
+      "name": "Veil of Summer",
+      "count": 1
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 1
+    },
+    {
+      "name": "Vibrance",
+      "count": 1
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 1
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 1
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Rograkh, Son of Rohgahh",
+      "count": 1
+    },
+    {
+      "name": "Thrasios, Triton Hero",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "b7de9025ad0e93bb",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 44,
+      "U": 31,
+      "R": 7
+    },
+    "sourceCounts": {
+      "C": 3,
+      "G": 8,
+      "U": 6,
+      "R": 2
+    },
+    "landCount": 27,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Alchemist's Refuge",
+        "count": 1
+      },
+      {
+        "name": "Ancient Tomb",
+        "count": 1
+      },
+      {
+        "name": "Boseiju, Who Endures",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 98,
+      "totalCardCount": 98,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Force of Will"
+}

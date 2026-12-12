@@ -1,0 +1,457 @@
+{
+  "id": "archidekt-8215630",
+  "format": "paupercommander",
+  "name": "Angry Junk Drawer/Contents Of Men's Pockets (Competitive Glaring Fleshraker Pauper EDH)",
+  "archetype": "Angry Junk Drawer/Contents Of Men's Pockets (Competitive Glaring Fleshraker Pauper EDH)",
+  "colors": [
+    "C"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Alchemist's Vial",
+    "Alloy Myr",
+    "Alpha Myr",
+    "Arcbound Stinger",
+    "Arcbound Worker",
+    "Automatic Librarian",
+    "Blight Sickle",
+    "Blood Servitor",
+    "Bottle Golems",
+    "Bronze Sable",
+    "Campfire",
+    "Candy Trail",
+    "Ceremonial Knife",
+    "Clockwork Fox",
+    "Consulate Skygate",
+    "Darksteel Ingot",
+    "Darksteel Pendant",
+    "Dragon Engine",
+    "Eager Construct",
+    "Eldrazi Devastator",
+    "Elsewhere Flask",
+    "Excavated Wall",
+    "Filigree Familiar",
+    "Fountain of Youth",
+    "Ghoulcaller's Bell",
+    "Glaring Fleshraker",
+    "Gleaming Barrier",
+    "Gold Pan",
+    "Golden Egg",
+    "Golem Foundry",
+    "Guardians of Koilos",
+    "Guardians of Meletis",
+    "Guild Globe",
+    "Halo Hopper",
+    "Halo Scarab",
+    "Hand of Emrakul",
+    "Hexplate Golem",
+    "Hoof Skulkin",
+    "Hovermyr",
+    "Howling Golem",
+    "Ichor Wellspring",
+    "Ichorclaw Myr",
+    "Iron Apprentice",
+    "Iron Bully",
+    "Jalum Tome",
+    "Jousting Dummy",
+    "Leather Armor",
+    "Lembas",
+    "Metallic Sliver",
+    "Myr Moonvessel",
+    "Myr Retriever",
+    "Myr Sire",
+    "Oasis Gardener",
+    "Omega Myr",
+    "Papercraft Decoy",
+    "Pardic Wanderer",
+    "Perilous Myr",
+    "Phyrexian Digester",
+    "Prized Statue",
+    "Prophetic Prism",
+    "Prying Blade",
+    "Razorfield Thresher",
+    "Ruin Processor",
+    "Runed Servitor",
+    "Scrapbasket",
+    "Scroll of Avacyn",
+    "Scroll of Griselbrand",
+    "Seer's Lantern",
+    "Sparring Construct",
+    "Steel Wall",
+    "Sterling Hound",
+    "Stonework Puma",
+    "Tanglebloom",
+    "Ulamog's Crusher",
+    "Venser's Sliver",
+    "Voltaic Servant",
+    "Wastes",
+    "Wicker Witch"
+  ],
+  "event": "Archidekt",
+  "date": "2024-07-10",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/8215630",
+  "mainboard": [
+    {
+      "name": "Alchemist's Vial",
+      "count": 1
+    },
+    {
+      "name": "Alloy Myr",
+      "count": 1
+    },
+    {
+      "name": "Alpha Myr",
+      "count": 1
+    },
+    {
+      "name": "Arcbound Stinger",
+      "count": 1
+    },
+    {
+      "name": "Arcbound Worker",
+      "count": 1
+    },
+    {
+      "name": "Automatic Librarian",
+      "count": 1
+    },
+    {
+      "name": "Blight Sickle",
+      "count": 1
+    },
+    {
+      "name": "Blood Servitor",
+      "count": 1
+    },
+    {
+      "name": "Bottle Golems",
+      "count": 1
+    },
+    {
+      "name": "Bronze Sable",
+      "count": 1
+    },
+    {
+      "name": "Campfire",
+      "count": 1
+    },
+    {
+      "name": "Candy Trail",
+      "count": 1
+    },
+    {
+      "name": "Ceremonial Knife",
+      "count": 1
+    },
+    {
+      "name": "Clockwork Fox",
+      "count": 1
+    },
+    {
+      "name": "Consulate Skygate",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Ingot",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Pendant",
+      "count": 1
+    },
+    {
+      "name": "Dragon Engine",
+      "count": 1
+    },
+    {
+      "name": "Eager Construct",
+      "count": 1
+    },
+    {
+      "name": "Eldrazi Devastator",
+      "count": 1
+    },
+    {
+      "name": "Elsewhere Flask",
+      "count": 1
+    },
+    {
+      "name": "Excavated Wall",
+      "count": 1
+    },
+    {
+      "name": "Filigree Familiar",
+      "count": 1
+    },
+    {
+      "name": "Fountain of Youth",
+      "count": 1
+    },
+    {
+      "name": "Ghoulcaller's Bell",
+      "count": 1
+    },
+    {
+      "name": "Gleaming Barrier",
+      "count": 1
+    },
+    {
+      "name": "Gold Pan",
+      "count": 1
+    },
+    {
+      "name": "Golden Egg",
+      "count": 1
+    },
+    {
+      "name": "Golem Foundry",
+      "count": 1
+    },
+    {
+      "name": "Guardians of Koilos",
+      "count": 1
+    },
+    {
+      "name": "Guardians of Meletis",
+      "count": 1
+    },
+    {
+      "name": "Guild Globe",
+      "count": 1
+    },
+    {
+      "name": "Halo Hopper",
+      "count": 1
+    },
+    {
+      "name": "Halo Scarab",
+      "count": 1
+    },
+    {
+      "name": "Hand of Emrakul",
+      "count": 1
+    },
+    {
+      "name": "Hexplate Golem",
+      "count": 1
+    },
+    {
+      "name": "Hoof Skulkin",
+      "count": 1
+    },
+    {
+      "name": "Hovermyr",
+      "count": 1
+    },
+    {
+      "name": "Howling Golem",
+      "count": 1
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Ichorclaw Myr",
+      "count": 1
+    },
+    {
+      "name": "Iron Apprentice",
+      "count": 1
+    },
+    {
+      "name": "Iron Bully",
+      "count": 1
+    },
+    {
+      "name": "Jalum Tome",
+      "count": 1
+    },
+    {
+      "name": "Jousting Dummy",
+      "count": 1
+    },
+    {
+      "name": "Leather Armor",
+      "count": 1
+    },
+    {
+      "name": "Lembas",
+      "count": 1
+    },
+    {
+      "name": "Metallic Sliver",
+      "count": 1
+    },
+    {
+      "name": "Myr Moonvessel",
+      "count": 1
+    },
+    {
+      "name": "Myr Retriever",
+      "count": 1
+    },
+    {
+      "name": "Myr Sire",
+      "count": 1
+    },
+    {
+      "name": "Oasis Gardener",
+      "count": 1
+    },
+    {
+      "name": "Omega Myr",
+      "count": 1
+    },
+    {
+      "name": "Papercraft Decoy",
+      "count": 1
+    },
+    {
+      "name": "Pardic Wanderer",
+      "count": 1
+    },
+    {
+      "name": "Perilous Myr",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Digester",
+      "count": 1
+    },
+    {
+      "name": "Prized Statue",
+      "count": 1
+    },
+    {
+      "name": "Prophetic Prism",
+      "count": 1
+    },
+    {
+      "name": "Prying Blade",
+      "count": 1
+    },
+    {
+      "name": "Razorfield Thresher",
+      "count": 1
+    },
+    {
+      "name": "Ruin Processor",
+      "count": 1
+    },
+    {
+      "name": "Runed Servitor",
+      "count": 1
+    },
+    {
+      "name": "Scrapbasket",
+      "count": 1
+    },
+    {
+      "name": "Scroll of Avacyn",
+      "count": 1
+    },
+    {
+      "name": "Scroll of Griselbrand",
+      "count": 1
+    },
+    {
+      "name": "Seer's Lantern",
+      "count": 1
+    },
+    {
+      "name": "Sparring Construct",
+      "count": 1
+    },
+    {
+      "name": "Steel Wall",
+      "count": 1
+    },
+    {
+      "name": "Sterling Hound",
+      "count": 1
+    },
+    {
+      "name": "Stonework Puma",
+      "count": 1
+    },
+    {
+      "name": "Tanglebloom",
+      "count": 1
+    },
+    {
+      "name": "Ulamog's Crusher",
+      "count": 1
+    },
+    {
+      "name": "Venser's Sliver",
+      "count": 1
+    },
+    {
+      "name": "Voltaic Servant",
+      "count": 1
+    },
+    {
+      "name": "Wastes",
+      "count": 23
+    },
+    {
+      "name": "Wicker Witch",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Glaring Fleshraker",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Activated Abilities",
+    "Artifacts",
+    "Big Mana",
+    "Budget",
+    "Competitive PDH",
+    "Creatures",
+    "ETB Effects",
+    "Eldrazi",
+    "Sacrifice",
+    "Weenies",
+    "by lf1121347"
+  ],
+  "hash": "c51c2611c5bf6878",
+  "viewCount": 1008,
+  "manaProfile": {
+    "colors": [
+      "C"
+    ],
+    "pipCounts": {},
+    "sourceCounts": {
+      "C": 23
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Wastes",
+        "count": 23
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 77,
+      "totalCardCount": 77,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Hand of Emrakul"
+}

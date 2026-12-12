@@ -1,0 +1,497 @@
+{
+  "id": "archidekt-5102867",
+  "format": "paupercommander",
+  "name": "Slimefoot the Stowaway Pauper EDH",
+  "archetype": "Slimefoot the Stowaway Pauper EDH",
+  "colors": [
+    "B",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Annoyed Altisaur",
+    "Arbor Elf",
+    "Arcane Signet",
+    "Ashnod's Altar",
+    "Avenging Hunter",
+    "Barren Moor",
+    "Bitter Revelation",
+    "Black Dragon Gate",
+    "Bloodthrone Vampire",
+    "Bojuka Bog",
+    "Bonder's Ornament",
+    "Carrion Feeder",
+    "Command Tower",
+    "Cultivate",
+    "Darkmoss Bridge",
+    "Deadly Dispute",
+    "Deglamer",
+    "Devoted Druid",
+    "Dread Return",
+    "Eldrazi Devastator",
+    "Elvish Visionary",
+    "Entourage of Trest",
+    "Evolving Wilds",
+    "Exhume",
+    "Falkenrath Noble",
+    "Feed the Swarm",
+    "Fierce Empath",
+    "Foreboding Fruit",
+    "Forest",
+    "Foul Orchard",
+    "Golgari Guildgate",
+    "Golgari Rot Farm",
+    "Golgari Signet",
+    "Grisly Salvage",
+    "Hand of Emrakul",
+    "Haunted Mire",
+    "Ivy Lane Denizen",
+    "Jewel Thief",
+    "Jungle Hollow",
+    "Kodama's Reach",
+    "Lignify",
+    "Maelstrom Colossus",
+    "Manor Gate",
+    "Marauding Blight-Priest",
+    "Mirkwood Bats",
+    "Mold Shambler",
+    "Nadier's Nightblade",
+    "Nantuko Husk",
+    "Nature's Lore",
+    "Night Soil",
+    "Night's Whisper",
+    "Nihil Spellbomb",
+    "Oubliette",
+    "Path of Ancestry",
+    "Pestilence",
+    "Presence of Gond",
+    "Rampant Growth",
+    "Read the Bones",
+    "Reverent Silence",
+    "Rise Again",
+    "Rowan's Grim Search",
+    "Rust Goliath",
+    "Savage Thallid",
+    "Sign in Blood",
+    "Skyshroud Claim",
+    "Slimefoot, the Stowaway",
+    "Snuff Out",
+    "Sporemound",
+    "Stir the Grave",
+    "Swamp",
+    "Terramorphic Expanse",
+    "Thorn of the Black Rose",
+    "Thriving Grove",
+    "Thriving Moor",
+    "Tragic Slip",
+    "Tranquil Thicket",
+    "Ulamog's Crusher",
+    "Underdark Explorer",
+    "Utopia Sprawl",
+    "Vendetta",
+    "Vicious Battlerager",
+    "Viscera Seer",
+    "Witch's Cottage",
+    "Witherbloom Campus",
+    "Woodland Chasm"
+  ],
+  "event": "Archidekt",
+  "date": "2023-09-21",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5102867",
+  "mainboard": [
+    {
+      "name": "Annoyed Altisaur",
+      "count": 1
+    },
+    {
+      "name": "Arbor Elf",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ashnod's Altar",
+      "count": 1
+    },
+    {
+      "name": "Avenging Hunter",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Bitter Revelation",
+      "count": 1
+    },
+    {
+      "name": "Black Dragon Gate",
+      "count": 1
+    },
+    {
+      "name": "Bloodthrone Vampire",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Carrion Feeder",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Darkmoss Bridge",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Deglamer",
+      "count": 1
+    },
+    {
+      "name": "Devoted Druid",
+      "count": 1
+    },
+    {
+      "name": "Dread Return",
+      "count": 1
+    },
+    {
+      "name": "Eldrazi Devastator",
+      "count": 1
+    },
+    {
+      "name": "Elvish Visionary",
+      "count": 1
+    },
+    {
+      "name": "Entourage of Trest",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Exhume",
+      "count": 1
+    },
+    {
+      "name": "Falkenrath Noble",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Fierce Empath",
+      "count": 1
+    },
+    {
+      "name": "Foreboding Fruit",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 9
+    },
+    {
+      "name": "Foul Orchard",
+      "count": 1
+    },
+    {
+      "name": "Golgari Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Golgari Rot Farm",
+      "count": 1
+    },
+    {
+      "name": "Golgari Signet",
+      "count": 1
+    },
+    {
+      "name": "Grisly Salvage",
+      "count": 1
+    },
+    {
+      "name": "Hand of Emrakul",
+      "count": 1
+    },
+    {
+      "name": "Haunted Mire",
+      "count": 1
+    },
+    {
+      "name": "Ivy Lane Denizen",
+      "count": 1
+    },
+    {
+      "name": "Jewel Thief",
+      "count": 1
+    },
+    {
+      "name": "Jungle Hollow",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Lignify",
+      "count": 1
+    },
+    {
+      "name": "Maelstrom Colossus",
+      "count": 1
+    },
+    {
+      "name": "Manor Gate",
+      "count": 1
+    },
+    {
+      "name": "Marauding Blight-Priest",
+      "count": 1
+    },
+    {
+      "name": "Mirkwood Bats",
+      "count": 1
+    },
+    {
+      "name": "Mold Shambler",
+      "count": 1
+    },
+    {
+      "name": "Nadier's Nightblade",
+      "count": 1
+    },
+    {
+      "name": "Nantuko Husk",
+      "count": 1
+    },
+    {
+      "name": "Nature's Lore",
+      "count": 1
+    },
+    {
+      "name": "Night Soil",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Oubliette",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Presence of Gond",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Reverent Silence",
+      "count": 1
+    },
+    {
+      "name": "Rise Again",
+      "count": 1
+    },
+    {
+      "name": "Rowan's Grim Search",
+      "count": 1
+    },
+    {
+      "name": "Rust Goliath",
+      "count": 1
+    },
+    {
+      "name": "Savage Thallid",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Skyshroud Claim",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Sporemound",
+      "count": 1
+    },
+    {
+      "name": "Stir the Grave",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 8
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    },
+    {
+      "name": "Thriving Grove",
+      "count": 1
+    },
+    {
+      "name": "Thriving Moor",
+      "count": 1
+    },
+    {
+      "name": "Tragic Slip",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Ulamog's Crusher",
+      "count": 1
+    },
+    {
+      "name": "Underdark Explorer",
+      "count": 1
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 1
+    },
+    {
+      "name": "Vendetta",
+      "count": 1
+    },
+    {
+      "name": "Vicious Battlerager",
+      "count": 1
+    },
+    {
+      "name": "Viscera Seer",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    },
+    {
+      "name": "Witherbloom Campus",
+      "count": 1
+    },
+    {
+      "name": "Woodland Chasm",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Slimefoot, the Stowaway",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Aristocrats",
+    "Budget",
+    "Midrange",
+    "by FungusGuava"
+  ],
+  "hash": "d0c7841126b90506",
+  "viewCount": 1551,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 28,
+      "B": 33
+    },
+    "sourceCounts": {
+      "B": 19,
+      "G": 18
+    },
+    "landCount": 37,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 9
+      },
+      {
+        "name": "Swamp",
+        "count": 8
+      },
+      {
+        "name": "Barren Moor",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 84,
+      "totalCardCount": 84,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Rust Goliath"
+}

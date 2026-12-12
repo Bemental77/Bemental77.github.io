@@ -1,0 +1,420 @@
+{
+  "id": "archidekt-4516476",
+  "format": "paupercommander",
+  "name": "Rulik Mons, Warren Chief Pedh ib",
+  "archetype": "Rulik Mons, Warren Chief Pedh ib",
+  "colors": [
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arachnoform",
+    "Arcane Signet",
+    "Bite Down",
+    "Blazing Crescendo",
+    "Bristling Boar",
+    "Burn Bright",
+    "Careful Cultivation",
+    "Chain Lightning",
+    "Cinderheart Giant",
+    "Coalition Warbrute",
+    "Coiling Stalker",
+    "Colossal Dreadmaw",
+    "Commander's Sphere",
+    "Commune with Dinosaurs",
+    "Contagious Vorrac",
+    "Crushing Canopy",
+    "Cultivate",
+    "Dragon Hatchling",
+    "Druidic Ritual",
+    "Fire Diamond",
+    "Forest",
+    "Giant Ladybug",
+    "Goblin Blast-Runner",
+    "Goblin Instigator",
+    "Goblin Matron",
+    "Goblin Motivator",
+    "Hungry Flames",
+    "Ichorspit Basilisk",
+    "Ironhoof Boar",
+    "Javelin of Lightning",
+    "Jaya's Firenado",
+    "Joraga Visionary",
+    "Lightning Strike",
+    "Llanowar Elves",
+    "Magnigoth Sentry",
+    "Maze Skullbomb",
+    "Meria's Outrider",
+    "Mishra's Juggernaut",
+    "Mishra's Onslaught",
+    "Mogg Flunkies",
+    "Moss Diamond",
+    "Mountain",
+    "Plague Nurse",
+    "Pyroclastic Hellion",
+    "Ram Through",
+    "Rulik Mons, Warren Chief",
+    "Rust Goliath",
+    "Seize the Spoils",
+    "Skirk Prospector",
+    "Skyscythe Engulfer",
+    "Slagwoods Bridge",
+    "Spare Supplies",
+    "Spectral Hunt-Caller",
+    "Spitfire Lagac",
+    "Stolen Vitality",
+    "Tajuru Snarecaster",
+    "Territorial Scythecat",
+    "The Autonomous Furnace",
+    "The Hunter Maze",
+    "Thirsting Roots",
+    "Thornweald Archer",
+    "Titanic Growth",
+    "Trollhide",
+    "Turntimber Ascetic",
+    "Tyrranax Atrocity",
+    "Undying Rage",
+    "Wasteful Harvest",
+    "Wild Growth",
+    "Wooded Ridgeline",
+    "You Meet in a Tavern"
+  ],
+  "event": "Archidekt",
+  "date": "2024-06-30",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4516476",
+  "mainboard": [
+    {
+      "name": "Arachnoform",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Bite Down",
+      "count": 1
+    },
+    {
+      "name": "Blazing Crescendo",
+      "count": 1
+    },
+    {
+      "name": "Bristling Boar",
+      "count": 1
+    },
+    {
+      "name": "Burn Bright",
+      "count": 1
+    },
+    {
+      "name": "Careful Cultivation",
+      "count": 1
+    },
+    {
+      "name": "Chain Lightning",
+      "count": 1
+    },
+    {
+      "name": "Cinderheart Giant",
+      "count": 1
+    },
+    {
+      "name": "Coalition Warbrute",
+      "count": 1
+    },
+    {
+      "name": "Coiling Stalker",
+      "count": 1
+    },
+    {
+      "name": "Colossal Dreadmaw",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Commune with Dinosaurs",
+      "count": 1
+    },
+    {
+      "name": "Contagious Vorrac",
+      "count": 1
+    },
+    {
+      "name": "Crushing Canopy",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Dragon Hatchling",
+      "count": 1
+    },
+    {
+      "name": "Druidic Ritual",
+      "count": 1
+    },
+    {
+      "name": "Fire Diamond",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 16
+    },
+    {
+      "name": "Giant Ladybug",
+      "count": 1
+    },
+    {
+      "name": "Goblin Blast-Runner",
+      "count": 1
+    },
+    {
+      "name": "Goblin Instigator",
+      "count": 1
+    },
+    {
+      "name": "Goblin Matron",
+      "count": 1
+    },
+    {
+      "name": "Goblin Motivator",
+      "count": 1
+    },
+    {
+      "name": "Hungry Flames",
+      "count": 1
+    },
+    {
+      "name": "Ichorspit Basilisk",
+      "count": 1
+    },
+    {
+      "name": "Ironhoof Boar",
+      "count": 1
+    },
+    {
+      "name": "Javelin of Lightning",
+      "count": 1
+    },
+    {
+      "name": "Jaya's Firenado",
+      "count": 1
+    },
+    {
+      "name": "Joraga Visionary",
+      "count": 1
+    },
+    {
+      "name": "Lightning Strike",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Magnigoth Sentry",
+      "count": 1
+    },
+    {
+      "name": "Maze Skullbomb",
+      "count": 1
+    },
+    {
+      "name": "Meria's Outrider",
+      "count": 1
+    },
+    {
+      "name": "Mishra's Juggernaut",
+      "count": 1
+    },
+    {
+      "name": "Mishra's Onslaught",
+      "count": 1
+    },
+    {
+      "name": "Mogg Flunkies",
+      "count": 1
+    },
+    {
+      "name": "Moss Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 16
+    },
+    {
+      "name": "Plague Nurse",
+      "count": 1
+    },
+    {
+      "name": "Pyroclastic Hellion",
+      "count": 1
+    },
+    {
+      "name": "Ram Through",
+      "count": 1
+    },
+    {
+      "name": "Rust Goliath",
+      "count": 1
+    },
+    {
+      "name": "Seize the Spoils",
+      "count": 1
+    },
+    {
+      "name": "Skirk Prospector",
+      "count": 1
+    },
+    {
+      "name": "Skyscythe Engulfer",
+      "count": 1
+    },
+    {
+      "name": "Slagwoods Bridge",
+      "count": 1
+    },
+    {
+      "name": "Spare Supplies",
+      "count": 1
+    },
+    {
+      "name": "Spectral Hunt-Caller",
+      "count": 1
+    },
+    {
+      "name": "Spitfire Lagac",
+      "count": 1
+    },
+    {
+      "name": "Stolen Vitality",
+      "count": 1
+    },
+    {
+      "name": "Tajuru Snarecaster",
+      "count": 1
+    },
+    {
+      "name": "Territorial Scythecat",
+      "count": 1
+    },
+    {
+      "name": "The Autonomous Furnace",
+      "count": 1
+    },
+    {
+      "name": "The Hunter Maze",
+      "count": 1
+    },
+    {
+      "name": "Thirsting Roots",
+      "count": 1
+    },
+    {
+      "name": "Thornweald Archer",
+      "count": 1
+    },
+    {
+      "name": "Titanic Growth",
+      "count": 1
+    },
+    {
+      "name": "Trollhide",
+      "count": 1
+    },
+    {
+      "name": "Turntimber Ascetic",
+      "count": 1
+    },
+    {
+      "name": "Tyrranax Atrocity",
+      "count": 1
+    },
+    {
+      "name": "Undying Rage",
+      "count": 1
+    },
+    {
+      "name": "Wasteful Harvest",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    },
+    {
+      "name": "Wooded Ridgeline",
+      "count": 1
+    },
+    {
+      "name": "You Meet in a Tavern",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Rulik Mons, Warren Chief",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Ronald"
+  ],
+  "hash": "3673e974f5adadea",
+  "viewCount": 2176,
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "G": 34,
+      "R": 25
+    },
+    "sourceCounts": {
+      "G": 19,
+      "R": 19
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "G",
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 16
+      },
+      {
+        "name": "Mountain",
+        "count": 16
+      },
+      {
+        "name": "Slagwoods Bridge",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 69,
+      "totalCardCount": 69,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Rust Goliath"
+}

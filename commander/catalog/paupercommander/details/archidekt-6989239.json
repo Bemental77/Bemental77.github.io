@@ -1,0 +1,468 @@
+{
+  "id": "archidekt-6989239",
+  "format": "paupercommander",
+  "name": "Fight Club",
+  "archetype": "Fight Club",
+  "colors": [
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abundant Growth",
+    "Adaptive Gemguard",
+    "Ancestral Blade",
+    "Anointer of Valor",
+    "Arcbound Mouser",
+    "Arcbound Prototype",
+    "Armory of Iroas",
+    "Avacyn's Pilgrim",
+    "Basri's Acolyte",
+    "Blacksmith's Skill",
+    "Blossoming Sands",
+    "Break Ties",
+    "Bridled Bighorn",
+    "Cartouche of Solidarity",
+    "Citadel Gate",
+    "Command Tower",
+    "Commander's Sphere",
+    "Cultivate",
+    "Deconstruction Hammer",
+    "Duskshell Crawler",
+    "Evolving Wilds",
+    "Explorer's Scope",
+    "Family Reunion",
+    "Flesh Burrower",
+    "Fog",
+    "Forest",
+    "Generous Gift",
+    "Gift of Paradise",
+    "Gnarlid Colony",
+    "Greatsword of Tyr",
+    "Haunted Cloak",
+    "Hidden Courtyard",
+    "Hunter's Blowgun",
+    "Iron Giant",
+    "Ivy Lane Denizen",
+    "Kodama's Reach",
+    "Kor Halberd",
+    "Kutzil, Malamet Exemplar",
+    "Lifecrafter's Gift",
+    "Lull",
+    "Mana Tithe",
+    "Master Chef",
+    "Midnight Guard",
+    "Mind Stone",
+    "Minimus Containment",
+    "Nature's Lore",
+    "New Horizons",
+    "Opal Palace",
+    "Ornithopter of Paradise",
+    "Path of Ancestry",
+    "Plains",
+    "Poison Dart Frog",
+    "Presence of Gond",
+    "Pridemalkin",
+    "Prismatic Lens",
+    "Qasali Pridemage",
+    "Rampant Growth",
+    "Return to Nature",
+    "Scrounging Bandar",
+    "Selesnya Guildgate",
+    "Selesnya Sanctuary",
+    "Servant of the Scale",
+    "Setessan Training",
+    "Slith Ascendant",
+    "Snake Umbra",
+    "Star Pupil",
+    "Stave Off",
+    "Steadfast Unicorn",
+    "Take Up the Shield",
+    "Talons of Wildwood",
+    "Terramorphic Expanse",
+    "Thornglint Bridge",
+    "Tuskguard Captain",
+    "Unbounded Potential",
+    "Urban Daggertooth",
+    "Warded Battlements",
+    "Wayfarer's Bauble",
+    "Wild Growth",
+    "Your Temple Is Under Attack"
+  ],
+  "event": "Archidekt",
+  "date": "2026-01-26",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/6989239",
+  "mainboard": [
+    {
+      "name": "Abundant Growth",
+      "count": 1
+    },
+    {
+      "name": "Adaptive Gemguard",
+      "count": 1
+    },
+    {
+      "name": "Ancestral Blade",
+      "count": 1
+    },
+    {
+      "name": "Anointer of Valor",
+      "count": 1
+    },
+    {
+      "name": "Arcbound Mouser",
+      "count": 1
+    },
+    {
+      "name": "Arcbound Prototype",
+      "count": 1
+    },
+    {
+      "name": "Armory of Iroas",
+      "count": 1
+    },
+    {
+      "name": "Avacyn's Pilgrim",
+      "count": 1
+    },
+    {
+      "name": "Basri's Acolyte",
+      "count": 1
+    },
+    {
+      "name": "Blacksmith's Skill",
+      "count": 1
+    },
+    {
+      "name": "Blossoming Sands",
+      "count": 1
+    },
+    {
+      "name": "Break Ties",
+      "count": 1
+    },
+    {
+      "name": "Bridled Bighorn",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Solidarity",
+      "count": 1
+    },
+    {
+      "name": "Citadel Gate",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Deconstruction Hammer",
+      "count": 1
+    },
+    {
+      "name": "Duskshell Crawler",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Explorer's Scope",
+      "count": 1
+    },
+    {
+      "name": "Family Reunion",
+      "count": 1
+    },
+    {
+      "name": "Flesh Burrower",
+      "count": 1
+    },
+    {
+      "name": "Fog",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 10
+    },
+    {
+      "name": "Generous Gift",
+      "count": 1
+    },
+    {
+      "name": "Gift of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Gnarlid Colony",
+      "count": 1
+    },
+    {
+      "name": "Greatsword of Tyr",
+      "count": 1
+    },
+    {
+      "name": "Haunted Cloak",
+      "count": 1
+    },
+    {
+      "name": "Hidden Courtyard",
+      "count": 1
+    },
+    {
+      "name": "Hunter's Blowgun",
+      "count": 1
+    },
+    {
+      "name": "Iron Giant",
+      "count": 1
+    },
+    {
+      "name": "Ivy Lane Denizen",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Kor Halberd",
+      "count": 1
+    },
+    {
+      "name": "Lifecrafter's Gift",
+      "count": 1
+    },
+    {
+      "name": "Lull",
+      "count": 1
+    },
+    {
+      "name": "Mana Tithe",
+      "count": 1
+    },
+    {
+      "name": "Master Chef",
+      "count": 1
+    },
+    {
+      "name": "Midnight Guard",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Minimus Containment",
+      "count": 1
+    },
+    {
+      "name": "Nature's Lore",
+      "count": 1
+    },
+    {
+      "name": "New Horizons",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 13
+    },
+    {
+      "name": "Poison Dart Frog",
+      "count": 1
+    },
+    {
+      "name": "Presence of Gond",
+      "count": 1
+    },
+    {
+      "name": "Pridemalkin",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Lens",
+      "count": 1
+    },
+    {
+      "name": "Qasali Pridemage",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Return to Nature",
+      "count": 1
+    },
+    {
+      "name": "Scrounging Bandar",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Servant of the Scale",
+      "count": 1
+    },
+    {
+      "name": "Setessan Training",
+      "count": 1
+    },
+    {
+      "name": "Slith Ascendant",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Star Pupil",
+      "count": 1
+    },
+    {
+      "name": "Stave Off",
+      "count": 1
+    },
+    {
+      "name": "Steadfast Unicorn",
+      "count": 1
+    },
+    {
+      "name": "Take Up the Shield",
+      "count": 1
+    },
+    {
+      "name": "Talons of Wildwood",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thornglint Bridge",
+      "count": 1
+    },
+    {
+      "name": "Tuskguard Captain",
+      "count": 1
+    },
+    {
+      "name": "Unbounded Potential",
+      "count": 1
+    },
+    {
+      "name": "Urban Daggertooth",
+      "count": 1
+    },
+    {
+      "name": "Warded Battlements",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    },
+    {
+      "name": "Your Temple Is Under Attack",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Kutzil, Malamet Exemplar",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "+1/+1 Counters",
+    "Auras",
+    "Equipment",
+    "Power Matters",
+    "by joedf"
+  ],
+  "hash": "ae73067e665f04fb",
+  "viewCount": 972,
+  "manaProfile": {
+    "colors": [
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 30,
+      "W": 29
+    },
+    "sourceCounts": {
+      "G": 14,
+      "W": 18
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 13
+      },
+      {
+        "name": "Forest",
+        "count": 10
+      },
+      {
+        "name": "Blossoming Sands",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 78,
+      "totalCardCount": 78,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Iron Giant"
+}

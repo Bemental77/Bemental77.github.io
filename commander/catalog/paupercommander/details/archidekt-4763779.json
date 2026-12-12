@@ -1,0 +1,290 @@
+{
+  "id": "archidekt-4763779",
+  "format": "paupercommander",
+  "name": "Gary’s Rat Army",
+  "archetype": "Gary’s Rat Army",
+  "colors": [
+    "B"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Ashes to Ashes",
+    "Barren Moor",
+    "Bojuka Bog",
+    "Complete Disregard",
+    "Crypt Rats",
+    "Cuombajj Witches",
+    "Deadly Dispute",
+    "Death Denied",
+    "Defile",
+    "Dimir House Guard",
+    "Disfigure",
+    "Doom Blade",
+    "Dusk Legion Zealot",
+    "Echoing Return",
+    "Etched Familiar",
+    "Evincar's Justice",
+    "Geth's Verdict",
+    "Grasp of Darkness",
+    "Gray Merchant of Asphodel",
+    "Lash of the Balrog",
+    "Marshmist Titan",
+    "Mind Stone",
+    "Mordor Muster",
+    "Nasty End",
+    "Night's Whisper",
+    "Ob Nixilis's Cruelty",
+    "Oblivion Strike",
+    "Orcish Medicine",
+    "Oubliette",
+    "Path of Ancestry",
+    "Pestilence",
+    "Polluted Mire",
+    "Read the Bones",
+    "Relentless Rats",
+    "Sam's Desperate Rescue",
+    "Shadow Alley Denizen",
+    "Shelob's Ambush",
+    "Shred Memory",
+    "Sign in Blood",
+    "Soldevi Adnate",
+    "Swamp",
+    "The Black Breath",
+    "Thorn of the Black Rose",
+    "Victim of Night"
+  ],
+  "event": "Archidekt",
+  "date": "2023-06-22",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4763779",
+  "mainboard": [
+    {
+      "name": "Ashes to Ashes",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Complete Disregard",
+      "count": 1
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 1
+    },
+    {
+      "name": "Cuombajj Witches",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Death Denied",
+      "count": 1
+    },
+    {
+      "name": "Defile",
+      "count": 1
+    },
+    {
+      "name": "Dimir House Guard",
+      "count": 1
+    },
+    {
+      "name": "Disfigure",
+      "count": 1
+    },
+    {
+      "name": "Doom Blade",
+      "count": 1
+    },
+    {
+      "name": "Dusk Legion Zealot",
+      "count": 1
+    },
+    {
+      "name": "Echoing Return",
+      "count": 1
+    },
+    {
+      "name": "Etched Familiar",
+      "count": 1
+    },
+    {
+      "name": "Evincar's Justice",
+      "count": 1
+    },
+    {
+      "name": "Geth's Verdict",
+      "count": 1
+    },
+    {
+      "name": "Grasp of Darkness",
+      "count": 1
+    },
+    {
+      "name": "Lash of the Balrog",
+      "count": 1
+    },
+    {
+      "name": "Marshmist Titan",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mordor Muster",
+      "count": 1
+    },
+    {
+      "name": "Nasty End",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Ob Nixilis's Cruelty",
+      "count": 1
+    },
+    {
+      "name": "Oblivion Strike",
+      "count": 1
+    },
+    {
+      "name": "Orcish Medicine",
+      "count": 1
+    },
+    {
+      "name": "Oubliette",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Polluted Mire",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Relentless Rats",
+      "count": 27
+    },
+    {
+      "name": "Sam's Desperate Rescue",
+      "count": 1
+    },
+    {
+      "name": "Shadow Alley Denizen",
+      "count": 1
+    },
+    {
+      "name": "Shelob's Ambush",
+      "count": 1
+    },
+    {
+      "name": "Shred Memory",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Soldevi Adnate",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 31
+    },
+    {
+      "name": "The Black Breath",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    },
+    {
+      "name": "Victim of Night",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Gray Merchant of Asphodel",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Competitive PDH",
+    "Relentless Rats",
+    "by Ayye",
+    "cEDH"
+  ],
+  "hash": "616fae9f2d3b3b23",
+  "viewCount": 1032,
+  "manaProfile": {
+    "colors": [
+      "B"
+    ],
+    "pipCounts": {
+      "B": 100
+    },
+    "sourceCounts": {
+      "B": 34
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 31
+      },
+      {
+        "name": "Barren Moor",
+        "count": 1
+      },
+      {
+        "name": "Bojuka Bog",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 43,
+      "totalCardCount": 43,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Marshmist Titan"
+}

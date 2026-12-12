@@ -1,0 +1,228 @@
+{
+  "id": "mtgtop8-91315-893514",
+  "format": "pauper",
+  "name": "Boros Moxite",
+  "archetype": "Boros Moxite",
+  "colors": [
+    "B",
+    "C",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Den",
+    "Bojuka Bog",
+    "Boros Garrison",
+    "Cleansing Wildfire",
+    "Destroy Evil",
+    "Dispatch",
+    "Dust to Dust",
+    "Electrickery",
+    "Galvanic Blast",
+    "Glint Hawk",
+    "Great Furnace",
+    "Journey to Nowhere",
+    "Kabira Crossroads",
+    "Kor Skyfisher",
+    "Lightning Bolt",
+    "Makeshift Munitions",
+    "Melded Moxite",
+    "Mountain",
+    "Plains",
+    "Prismatic Strands",
+    "Pursue the Past",
+    "Pyroblast",
+    "Ragged Short Spear",
+    "Rustvale Bridge",
+    "Shattered Landscape",
+    "Sneaky Snacker",
+    "Soul-Guide Lantern",
+    "Thraben Charm",
+    "Thraben Inspector",
+    "Vandalblast"
+  ],
+  "event": "APS Autumn Tournament @ Magic Mansion (Wolfsburg, Germany)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91315&d=893514&f=PAU",
+  "mainboard": [
+    {
+      "name": "Ancient Den",
+      "count": 2
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Boros Garrison",
+      "count": 1
+    },
+    {
+      "name": "Dispatch",
+      "count": 3
+    },
+    {
+      "name": "Galvanic Blast",
+      "count": 4
+    },
+    {
+      "name": "Glint Hawk",
+      "count": 4
+    },
+    {
+      "name": "Great Furnace",
+      "count": 2
+    },
+    {
+      "name": "Journey to Nowhere",
+      "count": 1
+    },
+    {
+      "name": "Kabira Crossroads",
+      "count": 1
+    },
+    {
+      "name": "Kor Skyfisher",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Makeshift Munitions",
+      "count": 1
+    },
+    {
+      "name": "Melded Moxite",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 3
+    },
+    {
+      "name": "Plains",
+      "count": 3
+    },
+    {
+      "name": "Prismatic Strands",
+      "count": 1
+    },
+    {
+      "name": "Pursue the Past",
+      "count": 3
+    },
+    {
+      "name": "Ragged Short Spear",
+      "count": 3
+    },
+    {
+      "name": "Rustvale Bridge",
+      "count": 4
+    },
+    {
+      "name": "Shattered Landscape",
+      "count": 2
+    },
+    {
+      "name": "Sneaky Snacker",
+      "count": 4
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Cleansing Wildfire",
+      "count": 3
+    },
+    {
+      "name": "Destroy Evil",
+      "count": 1
+    },
+    {
+      "name": "Dust to Dust",
+      "count": 3
+    },
+    {
+      "name": "Electrickery",
+      "count": 2
+    },
+    {
+      "name": "Pyroblast",
+      "count": 3
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 2
+    },
+    {
+      "name": "Vandalblast",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "852279f02dbf90bd",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 19,
+      "R": 19,
+      "U": 4,
+      "B": 4
+    },
+    "sourceCounts": {
+      "W": 11,
+      "B": 1,
+      "R": 10,
+      "C": 2
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Rustvale Bridge",
+        "count": 4
+      },
+      {
+        "name": "Mountain",
+        "count": 3
+      },
+      {
+        "name": "Plains",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Prismatic Strands"
+}

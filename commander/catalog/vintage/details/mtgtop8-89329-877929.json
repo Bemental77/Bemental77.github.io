@@ -1,0 +1,188 @@
+{
+  "id": "mtgtop8-89329-877929",
+  "format": "vintage",
+  "name": "Bazaar Aggro",
+  "archetype": "Bazaar Aggro",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Basking Rootwalla",
+    "Bazaar of Baghdad",
+    "Blazing Rootwalla",
+    "Chalice of the Void",
+    "Commandeer",
+    "Force of Negation",
+    "Force of Will",
+    "Fury",
+    "Ghost Quarter",
+    "Gitaxian Probe",
+    "Hollow One",
+    "Master of Death",
+    "Mental Misstep",
+    "Mindbreak Trap",
+    "Pyrokinesis",
+    "Ravenous Trap",
+    "Serum Powder",
+    "Snapback",
+    "Squee, Goblin Nabob",
+    "Strip Mine",
+    "Subtlety",
+    "Vengevine",
+    "Wasteland"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 13,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89329&d=877929&f=VI",
+  "mainboard": [
+    {
+      "name": "Basking Rootwalla",
+      "count": 4
+    },
+    {
+      "name": "Bazaar of Baghdad",
+      "count": 4
+    },
+    {
+      "name": "Blazing Rootwalla",
+      "count": 4
+    },
+    {
+      "name": "Chalice of the Void",
+      "count": 1
+    },
+    {
+      "name": "Commandeer",
+      "count": 4
+    },
+    {
+      "name": "Force of Negation",
+      "count": 4
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Hollow One",
+      "count": 4
+    },
+    {
+      "name": "Master of Death",
+      "count": 4
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 4
+    },
+    {
+      "name": "Serum Powder",
+      "count": 4
+    },
+    {
+      "name": "Squee, Goblin Nabob",
+      "count": 4
+    },
+    {
+      "name": "Strip Mine",
+      "count": 1
+    },
+    {
+      "name": "Subtlety",
+      "count": 4
+    },
+    {
+      "name": "Vengevine",
+      "count": 4
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Fury",
+      "count": 4
+    },
+    {
+      "name": "Ghost Quarter",
+      "count": 2
+    },
+    {
+      "name": "Pyrokinesis",
+      "count": 4
+    },
+    {
+      "name": "Ravenous Trap",
+      "count": 4
+    },
+    {
+      "name": "Snapback",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "906056246343b178",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 12,
+      "R": 8,
+      "U": 46,
+      "B": 4
+    },
+    "sourceCounts": {
+      "C": 5
+    },
+    "landCount": 9,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Bazaar of Baghdad",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      },
+      {
+        "name": "Strip Mine",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Commandeer"
+}

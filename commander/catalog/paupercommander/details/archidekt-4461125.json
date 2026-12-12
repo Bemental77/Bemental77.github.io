@@ -1,0 +1,520 @@
+{
+  "id": "archidekt-4461125",
+  "format": "paupercommander",
+  "name": "Pauper Commander: Lagrella",
+  "archetype": "Pauper Commander: Lagrella",
+  "colors": [
+    "C",
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aarakocra Sneak",
+    "Adaptive Sporesinger",
+    "Airlift Chaplain",
+    "Arcane Signet",
+    "Arctic Treeline",
+    "Ash Barrens",
+    "Azorius Guildgate",
+    "Azorius Signet",
+    "Basilica Shepherd",
+    "Basilisk Gate",
+    "Bloom Hulk",
+    "Blossoming Sands",
+    "Blur",
+    "Brainstorm",
+    "Candlekeep Sage",
+    "Chronicler of Heroes",
+    "Citadel Gate",
+    "Cloudkin Seer",
+    "Cloudshift",
+    "Coiling Oracle",
+    "Command Tower",
+    "Commander's Sphere",
+    "Contagious Vorrac",
+    "Crashing Drawbridge",
+    "Cultivate",
+    "Duskshell Crawler",
+    "Elvish Rejuvenator",
+    "Elvish Visionary",
+    "Experimental Augury",
+    "Flicker of Fate",
+    "Forest",
+    "Gatecreeper Vine",
+    "Gateway Plaza",
+    "Gingerbrute",
+    "Heap Gate",
+    "Inspiring Captain",
+    "Inspiring Overseer",
+    "Iron League Steed",
+    "Island",
+    "Justiciar's Portal",
+    "Kiora's Dambreaker",
+    "Kor Cartographer",
+    "Lagrella, the Magpie",
+    "Llanowar Visionary",
+    "Manor Gate",
+    "Masked Vandal",
+    "Master Chef",
+    "Merchant of Secrets",
+    "Momentary Blink",
+    "Navigation Orb",
+    "Opal Lake Gatekeepers",
+    "Open the Gates",
+    "Otherworldly Journey",
+    "Owlbear",
+    "Path of Ancestry",
+    "Peema Outrider",
+    "Pegasus Guardian",
+    "Plains",
+    "Planar Incision",
+    "Pollenbright Druid",
+    "Pridemalkin",
+    "Propeller Pioneer",
+    "Radiant Grove",
+    "Rampaging Rendhorn",
+    "Ranger's Path",
+    "Return to Nature",
+    "Rimewood Falls",
+    "Roving Harper",
+    "Safewright Quest",
+    "Sarulf's Packmate",
+    "Sea Gate",
+    "Selesnya Guildgate",
+    "Selesnya Signet",
+    "Simic Guildgate",
+    "Simic Signet",
+    "Siren's Ruse",
+    "Skyscanner",
+    "Spirited Companion",
+    "Tangled Islet",
+    "Teferi's Time Twist",
+    "Thriving Grove",
+    "Thriving Heath",
+    "Thriving Isle",
+    "Tome Raider",
+    "Turn to Mist",
+    "Veteran Dungeoneer",
+    "Wavesifter",
+    "Wrecking Beast"
+  ],
+  "event": "Archidekt",
+  "date": "2023-05-16",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4461125",
+  "mainboard": [
+    {
+      "name": "Aarakocra Sneak",
+      "count": 1
+    },
+    {
+      "name": "Adaptive Sporesinger",
+      "count": 1
+    },
+    {
+      "name": "Airlift Chaplain",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Arctic Treeline",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Azorius Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Azorius Signet",
+      "count": 1
+    },
+    {
+      "name": "Basilica Shepherd",
+      "count": 1
+    },
+    {
+      "name": "Basilisk Gate",
+      "count": 1
+    },
+    {
+      "name": "Bloom Hulk",
+      "count": 1
+    },
+    {
+      "name": "Blossoming Sands",
+      "count": 1
+    },
+    {
+      "name": "Blur",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Candlekeep Sage",
+      "count": 1
+    },
+    {
+      "name": "Chronicler of Heroes",
+      "count": 1
+    },
+    {
+      "name": "Citadel Gate",
+      "count": 1
+    },
+    {
+      "name": "Cloudkin Seer",
+      "count": 1
+    },
+    {
+      "name": "Cloudshift",
+      "count": 1
+    },
+    {
+      "name": "Coiling Oracle",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Contagious Vorrac",
+      "count": 1
+    },
+    {
+      "name": "Crashing Drawbridge",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Duskshell Crawler",
+      "count": 1
+    },
+    {
+      "name": "Elvish Rejuvenator",
+      "count": 1
+    },
+    {
+      "name": "Elvish Visionary",
+      "count": 1
+    },
+    {
+      "name": "Experimental Augury",
+      "count": 1
+    },
+    {
+      "name": "Flicker of Fate",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 6
+    },
+    {
+      "name": "Gatecreeper Vine",
+      "count": 1
+    },
+    {
+      "name": "Gateway Plaza",
+      "count": 1
+    },
+    {
+      "name": "Gingerbrute",
+      "count": 1
+    },
+    {
+      "name": "Heap Gate",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Captain",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Overseer",
+      "count": 1
+    },
+    {
+      "name": "Iron League Steed",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 4
+    },
+    {
+      "name": "Justiciar's Portal",
+      "count": 1
+    },
+    {
+      "name": "Kiora's Dambreaker",
+      "count": 1
+    },
+    {
+      "name": "Kor Cartographer",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Visionary",
+      "count": 1
+    },
+    {
+      "name": "Manor Gate",
+      "count": 1
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 1
+    },
+    {
+      "name": "Master Chef",
+      "count": 1
+    },
+    {
+      "name": "Merchant of Secrets",
+      "count": 1
+    },
+    {
+      "name": "Momentary Blink",
+      "count": 1
+    },
+    {
+      "name": "Navigation Orb",
+      "count": 1
+    },
+    {
+      "name": "Opal Lake Gatekeepers",
+      "count": 1
+    },
+    {
+      "name": "Open the Gates",
+      "count": 1
+    },
+    {
+      "name": "Otherworldly Journey",
+      "count": 1
+    },
+    {
+      "name": "Owlbear",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Peema Outrider",
+      "count": 1
+    },
+    {
+      "name": "Pegasus Guardian",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 5
+    },
+    {
+      "name": "Planar Incision",
+      "count": 1
+    },
+    {
+      "name": "Pollenbright Druid",
+      "count": 1
+    },
+    {
+      "name": "Pridemalkin",
+      "count": 1
+    },
+    {
+      "name": "Propeller Pioneer",
+      "count": 1
+    },
+    {
+      "name": "Radiant Grove",
+      "count": 1
+    },
+    {
+      "name": "Rampaging Rendhorn",
+      "count": 1
+    },
+    {
+      "name": "Ranger's Path",
+      "count": 1
+    },
+    {
+      "name": "Return to Nature",
+      "count": 1
+    },
+    {
+      "name": "Rimewood Falls",
+      "count": 1
+    },
+    {
+      "name": "Roving Harper",
+      "count": 1
+    },
+    {
+      "name": "Safewright Quest",
+      "count": 1
+    },
+    {
+      "name": "Sarulf's Packmate",
+      "count": 1
+    },
+    {
+      "name": "Sea Gate",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Signet",
+      "count": 1
+    },
+    {
+      "name": "Simic Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Simic Signet",
+      "count": 1
+    },
+    {
+      "name": "Siren's Ruse",
+      "count": 1
+    },
+    {
+      "name": "Skyscanner",
+      "count": 1
+    },
+    {
+      "name": "Spirited Companion",
+      "count": 1
+    },
+    {
+      "name": "Tangled Islet",
+      "count": 1
+    },
+    {
+      "name": "Teferi's Time Twist",
+      "count": 1
+    },
+    {
+      "name": "Thriving Grove",
+      "count": 1
+    },
+    {
+      "name": "Thriving Heath",
+      "count": 1
+    },
+    {
+      "name": "Thriving Isle",
+      "count": 1
+    },
+    {
+      "name": "Tome Raider",
+      "count": 1
+    },
+    {
+      "name": "Turn to Mist",
+      "count": 1
+    },
+    {
+      "name": "Veteran Dungeoneer",
+      "count": 1
+    },
+    {
+      "name": "Wavesifter",
+      "count": 1
+    },
+    {
+      "name": "Wrecking Beast",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Lagrella, the Magpie",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "+1/+1 Counters",
+    "Blink",
+    "Budget",
+    "ETB Effects",
+    "by Dorkness_Unleashed"
+  ],
+  "hash": "9518cbe29b18b427",
+  "viewCount": 1188,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 16,
+      "G": 28,
+      "W": 20
+    },
+    "sourceCounts": {
+      "G": 13,
+      "W": 10,
+      "C": 2,
+      "U": 8
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 6
+      },
+      {
+        "name": "Plains",
+        "count": 5
+      },
+      {
+        "name": "Island",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 87,
+      "totalCardCount": 87,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Wrecking Beast"
+}

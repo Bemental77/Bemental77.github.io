@@ -1,0 +1,284 @@
+{
+  "id": "archidekt-5647702",
+  "format": "paupercommander",
+  "name": "Pauper Rats",
+  "archetype": "Pauper Rats",
+  "colors": [
+    "B",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Annihilating Glare",
+    "Arcane Signet",
+    "Bojuka Bog",
+    "Bone Shards",
+    "Bone Splinters",
+    "Cast into the Fire",
+    "Charcoal Diamond",
+    "Command Tower",
+    "Commander's Sphere",
+    "Corrupted Conviction",
+    "Crypt Rats",
+    "Crystal Grotto",
+    "Deadly Dispute",
+    "Doom Blade",
+    "Eaten Alive",
+    "Edgewall Pack",
+    "Feed the Swarm",
+    "Fire Diamond",
+    "Gnawing Crescendo",
+    "Go for the Throat",
+    "Hopeless Nightmare",
+    "Impact Tremors",
+    "Letter of Acceptance",
+    "Mind Stone",
+    "Mountain",
+    "Mukotai Ambusher",
+    "Offer Immortality",
+    "Path of Ancestry",
+    "Rakdos Cluestone",
+    "Rakdos Locket",
+    "Rat Colony",
+    "Ratcatcher Trainee",
+    "Raze to the Ground",
+    "Reckoner's Bargain",
+    "Sign in Blood",
+    "Swamp",
+    "Terminate",
+    "Torch the Tower",
+    "Totentanz, Swarm Piper",
+    "Village Rites",
+    "Voracious Vermin",
+    "Witch's Cauldron"
+  ],
+  "event": "Archidekt",
+  "date": "2023-10-17",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5647702",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Annihilating Glare",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bone Shards",
+      "count": 1
+    },
+    {
+      "name": "Bone Splinters",
+      "count": 1
+    },
+    {
+      "name": "Cast into the Fire",
+      "count": 1
+    },
+    {
+      "name": "Charcoal Diamond",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Corrupted Conviction",
+      "count": 1
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 1
+    },
+    {
+      "name": "Crystal Grotto",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Doom Blade",
+      "count": 1
+    },
+    {
+      "name": "Eaten Alive",
+      "count": 1
+    },
+    {
+      "name": "Edgewall Pack",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Fire Diamond",
+      "count": 1
+    },
+    {
+      "name": "Gnawing Crescendo",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Hopeless Nightmare",
+      "count": 1
+    },
+    {
+      "name": "Impact Tremors",
+      "count": 1
+    },
+    {
+      "name": "Letter of Acceptance",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 10
+    },
+    {
+      "name": "Mukotai Ambusher",
+      "count": 1
+    },
+    {
+      "name": "Offer Immortality",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Cluestone",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Locket",
+      "count": 1
+    },
+    {
+      "name": "Rat Colony",
+      "count": 30
+    },
+    {
+      "name": "Ratcatcher Trainee",
+      "count": 1
+    },
+    {
+      "name": "Raze to the Ground",
+      "count": 1
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 20
+    },
+    {
+      "name": "Terminate",
+      "count": 1
+    },
+    {
+      "name": "Torch the Tower",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Voracious Vermin",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cauldron",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Totentanz, Swarm Piper",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Xanth"
+  ],
+  "hash": "94d362cad16e5932",
+  "viewCount": 1870,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 10,
+      "B": 50
+    },
+    "sourceCounts": {
+      "B": 21,
+      "R": 10
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 20
+      },
+      {
+        "name": "Mountain",
+        "count": 10
+      },
+      {
+        "name": "Bojuka Bog",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 42,
+      "totalCardCount": 42,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Edgewall Pack"
+}

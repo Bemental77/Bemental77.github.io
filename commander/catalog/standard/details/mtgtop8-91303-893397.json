@@ -1,0 +1,322 @@
+{
+  "id": "mtgtop8-91303-893397",
+  "format": "standard",
+  "name": "4/5C Control",
+  "archetype": "4/5C Control",
+  "colors": [
+    "B",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Abrade",
+    "Ancient Vendetta",
+    "Arcane Omens",
+    "Avengers Disassembled",
+    "Captain Marvel, Earth's Protector",
+    "Consult the Star Charts",
+    "Cori Mountain Monastery",
+    "Day of Judgment",
+    "Disdainful Stroke",
+    "Emeritus of Ideation",
+    "Firebending Lesson",
+    "Flashback",
+    "Flashfreeze",
+    "Get Lost",
+    "Great Hall of the Biblioplex",
+    "Inevitable Defeat",
+    "Island",
+    "Jennifer Walters",
+    "Jeskai Revelation",
+    "Joshua, Phoenix's Dominant",
+    "Meticulous Archive",
+    "Mistrise Village",
+    "Mountain",
+    "Multiversal Passage",
+    "No More Lies",
+    "North Wind Avatar",
+    "Outrageous Robbery",
+    "Pilfer",
+    "Plains",
+    "Return the Favor",
+    "Riverpyre Verge",
+    "Sacred Foundry",
+    "Shadowy Backstreet",
+    "Shattered Sanctum",
+    "Spell Snare",
+    "Starting Town",
+    "Steam Vents",
+    "Stock Up",
+    "Strategic Betrayal",
+    "Sunbillow Verge",
+    "Sundown Pass",
+    "Swallowed by Leviathan",
+    "Tablet of Discovery",
+    "The Mind Stone",
+    "Together as One",
+    "Ultima",
+    "Undercity Sewers"
+  ],
+  "event": "MTGO League",
+  "date": "2026-09-26",
+  "placement": 4,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91303&d=893397&f=ST",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Avengers Disassembled",
+      "count": 2
+    },
+    {
+      "name": "Consult the Star Charts",
+      "count": 2
+    },
+    {
+      "name": "Cori Mountain Monastery",
+      "count": 1
+    },
+    {
+      "name": "Day of Judgment",
+      "count": 2
+    },
+    {
+      "name": "Firebending Lesson",
+      "count": 1
+    },
+    {
+      "name": "Flashback",
+      "count": 1
+    },
+    {
+      "name": "Get Lost",
+      "count": 1
+    },
+    {
+      "name": "Great Hall of the Biblioplex",
+      "count": 4
+    },
+    {
+      "name": "Inevitable Defeat",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Jeskai Revelation",
+      "count": 4
+    },
+    {
+      "name": "Joshua, Phoenix's Dominant",
+      "count": 1
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 1
+    },
+    {
+      "name": "Mistrise Village",
+      "count": 2
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 1
+    },
+    {
+      "name": "No More Lies",
+      "count": 2
+    },
+    {
+      "name": "North Wind Avatar",
+      "count": 1
+    },
+    {
+      "name": "Pilfer",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 1
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 1
+    },
+    {
+      "name": "Shadowy Backstreet",
+      "count": 1
+    },
+    {
+      "name": "Shattered Sanctum",
+      "count": 2
+    },
+    {
+      "name": "Spell Snare",
+      "count": 1
+    },
+    {
+      "name": "Starting Town",
+      "count": 2
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Stock Up",
+      "count": 3
+    },
+    {
+      "name": "Sunbillow Verge",
+      "count": 1
+    },
+    {
+      "name": "Sundown Pass",
+      "count": 1
+    },
+    {
+      "name": "Swallowed by Leviathan",
+      "count": 1
+    },
+    {
+      "name": "Tablet of Discovery",
+      "count": 4
+    },
+    {
+      "name": "The Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Together as One",
+      "count": 2
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ancient Vendetta",
+      "count": 1
+    },
+    {
+      "name": "Arcane Omens",
+      "count": 1
+    },
+    {
+      "name": "Captain Marvel, Earth's Protector",
+      "count": 1
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Emeritus of Ideation",
+      "count": 1
+    },
+    {
+      "name": "Firebending Lesson",
+      "count": 1
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 2
+    },
+    {
+      "name": "Jennifer Walters",
+      "count": 1
+    },
+    {
+      "name": "Joshua, Phoenix's Dominant",
+      "count": 1
+    },
+    {
+      "name": "Outrageous Robbery",
+      "count": 1
+    },
+    {
+      "name": "Return the Favor",
+      "count": 1
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 2
+    },
+    {
+      "name": "Ultima",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "d3b1f90ea4ba4f5d",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 21,
+      "U": 15,
+      "W": 17,
+      "B": 5
+    },
+    "sourceCounts": {
+      "R": 10,
+      "U": 10,
+      "W": 8,
+      "B": 4
+    },
+    "landCount": 26,
+    "predominantColors": [
+      "R",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Great Hall of the Biblioplex",
+        "count": 4
+      },
+      {
+        "name": "Steam Vents",
+        "count": 4
+      },
+      {
+        "name": "Mistrise Village",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 36,
+      "totalCardCount": 36,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Jeskai Revelation"
+}

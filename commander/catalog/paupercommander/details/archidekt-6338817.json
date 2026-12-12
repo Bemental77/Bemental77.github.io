@@ -1,0 +1,446 @@
+{
+  "id": "archidekt-6338817",
+  "format": "paupercommander",
+  "name": "Bloodbraid Bloodbath",
+  "archetype": "Bloodbraid Bloodbath",
+  "colors": [
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Ambush Krotiq",
+    "Arcane Signet",
+    "Bannerhide Krushok",
+    "Big Score",
+    "Bloodbraid Elf",
+    "Bristling Backwoods",
+    "Burning-Tree Emissary",
+    "Carapace",
+    "Cartouche of Strength",
+    "Coiling Stalker",
+    "Colossal Might",
+    "Command Tower",
+    "Dragon Mantle",
+    "Druidic Ritual",
+    "Duskshell Crawler",
+    "Elvish Visionary",
+    "Evolution Witness",
+    "Explore",
+    "Faithless Looting",
+    "Farhaven Elf",
+    "Forest",
+    "Fully Grown",
+    "Gaea's Gift",
+    "Gaea's Touch",
+    "Gift of the Viper",
+    "Glimpse the Impossible",
+    "Goblin Anarchomancer",
+    "Gruul Turf",
+    "Harrow",
+    "Highland Forest",
+    "Horned Kavu",
+    "Invasive Species",
+    "Jade Avenger",
+    "Javelin of Lightning",
+    "Kird Ape",
+    "Lightning Bolt",
+    "Lignify",
+    "Llanowar Visionary",
+    "Malevolent Rumble",
+    "Manamorphose",
+    "Molten Monstrosity",
+    "Mountain",
+    "Nature's Lore",
+    "Nightshade Dryad",
+    "Orcish Lumberjack",
+    "Path of Ancestry",
+    "Plundering Barbarian",
+    "Pridemalkin",
+    "Rancor",
+    "Rugged Highlands",
+    "Runes of the Deus",
+    "Sakura-Tribe Elder",
+    "Scale the Heights",
+    "Seal of Primordium",
+    "Seize the Spoils",
+    "Siege Smash",
+    "Slagwoods Bridge",
+    "Snake Umbra",
+    "Snakeskin Veil",
+    "Spidersilk Armor",
+    "Spore Frog",
+    "Stickytongue Sentinel",
+    "Sulfurous Blast",
+    "Teetering Peaks",
+    "Thunderscape Familiar",
+    "Undergrowth Leopard",
+    "Violent Outburst",
+    "Voracious Varmint",
+    "Wedding Invitation",
+    "Wildsize",
+    "Witch's Mark",
+    "Wood Elves",
+    "Wooded Ridgeline",
+    "Zhur-Taa Swine"
+  ],
+  "event": "Archidekt",
+  "date": "2025-07-22",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/6338817",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Ambush Krotiq",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Bannerhide Krushok",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Bristling Backwoods",
+      "count": 1
+    },
+    {
+      "name": "Burning-Tree Emissary",
+      "count": 1
+    },
+    {
+      "name": "Carapace",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Strength",
+      "count": 1
+    },
+    {
+      "name": "Coiling Stalker",
+      "count": 1
+    },
+    {
+      "name": "Colossal Might",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Dragon Mantle",
+      "count": 1
+    },
+    {
+      "name": "Druidic Ritual",
+      "count": 1
+    },
+    {
+      "name": "Duskshell Crawler",
+      "count": 1
+    },
+    {
+      "name": "Elvish Visionary",
+      "count": 1
+    },
+    {
+      "name": "Evolution Witness",
+      "count": 1
+    },
+    {
+      "name": "Explore",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Farhaven Elf",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 16
+    },
+    {
+      "name": "Fully Grown",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Gift",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Touch",
+      "count": 1
+    },
+    {
+      "name": "Gift of the Viper",
+      "count": 1
+    },
+    {
+      "name": "Glimpse the Impossible",
+      "count": 1
+    },
+    {
+      "name": "Goblin Anarchomancer",
+      "count": 1
+    },
+    {
+      "name": "Gruul Turf",
+      "count": 1
+    },
+    {
+      "name": "Harrow",
+      "count": 1
+    },
+    {
+      "name": "Highland Forest",
+      "count": 1
+    },
+    {
+      "name": "Horned Kavu",
+      "count": 1
+    },
+    {
+      "name": "Invasive Species",
+      "count": 1
+    },
+    {
+      "name": "Jade Avenger",
+      "count": 1
+    },
+    {
+      "name": "Javelin of Lightning",
+      "count": 1
+    },
+    {
+      "name": "Kird Ape",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Lignify",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Visionary",
+      "count": 1
+    },
+    {
+      "name": "Malevolent Rumble",
+      "count": 1
+    },
+    {
+      "name": "Manamorphose",
+      "count": 1
+    },
+    {
+      "name": "Molten Monstrosity",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 11
+    },
+    {
+      "name": "Nature's Lore",
+      "count": 1
+    },
+    {
+      "name": "Nightshade Dryad",
+      "count": 1
+    },
+    {
+      "name": "Orcish Lumberjack",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Plundering Barbarian",
+      "count": 1
+    },
+    {
+      "name": "Pridemalkin",
+      "count": 1
+    },
+    {
+      "name": "Rancor",
+      "count": 1
+    },
+    {
+      "name": "Rugged Highlands",
+      "count": 1
+    },
+    {
+      "name": "Runes of the Deus",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Scale the Heights",
+      "count": 1
+    },
+    {
+      "name": "Seal of Primordium",
+      "count": 1
+    },
+    {
+      "name": "Seize the Spoils",
+      "count": 1
+    },
+    {
+      "name": "Siege Smash",
+      "count": 1
+    },
+    {
+      "name": "Slagwoods Bridge",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Spidersilk Armor",
+      "count": 1
+    },
+    {
+      "name": "Spore Frog",
+      "count": 1
+    },
+    {
+      "name": "Stickytongue Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Sulfurous Blast",
+      "count": 1
+    },
+    {
+      "name": "Teetering Peaks",
+      "count": 1
+    },
+    {
+      "name": "Thunderscape Familiar",
+      "count": 1
+    },
+    {
+      "name": "Undergrowth Leopard",
+      "count": 1
+    },
+    {
+      "name": "Violent Outburst",
+      "count": 1
+    },
+    {
+      "name": "Voracious Varmint",
+      "count": 1
+    },
+    {
+      "name": "Wedding Invitation",
+      "count": 1
+    },
+    {
+      "name": "Wildsize",
+      "count": 1
+    },
+    {
+      "name": "Witch's Mark",
+      "count": 1
+    },
+    {
+      "name": "Wood Elves",
+      "count": 1
+    },
+    {
+      "name": "Wooded Ridgeline",
+      "count": 1
+    },
+    {
+      "name": "Zhur-Taa Swine",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Bloodbraid Elf",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Aggro",
+    "Cascade",
+    "by Bheme"
+  ],
+  "hash": "235c2ad650e6a937",
+  "viewCount": 1069,
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 26,
+      "G": 47
+    },
+    "sourceCounts": {
+      "G": 22,
+      "R": 18
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 16
+      },
+      {
+        "name": "Mountain",
+        "count": 11
+      },
+      {
+        "name": "Bristling Backwoods",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 74,
+      "totalCardCount": 74,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Molten Monstrosity"
+}

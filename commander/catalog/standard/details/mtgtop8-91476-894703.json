@@ -1,0 +1,261 @@
+{
+  "id": "mtgtop8-91476-894703",
+  "format": "standard",
+  "name": "Abzan Control",
+  "archetype": "Abzan Control",
+  "colors": [
+    "B",
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ajani, Outland Chaperone",
+    "Ancient Vendetta",
+    "Bleachbone Verge",
+    "Day of Black Sun",
+    "Deadly Cover-Up",
+    "Duress",
+    "Elspeth, Storm Slayer",
+    "Erode",
+    "Firdoch Core",
+    "Forest",
+    "Godless Shrine",
+    "Heritage Reclamation",
+    "High Noon",
+    "Hushwood Verge",
+    "Liliana, Dreadhorde General",
+    "Lush Portico",
+    "Maelstrom Pulse",
+    "Mind Roots",
+    "Multiversal Passage",
+    "Outrageous Robbery",
+    "Overgrown Tomb",
+    "Plains",
+    "Professor Dellian Fel",
+    "Pyrrhic Strike",
+    "Requiting Hex",
+    "Rest in Peace",
+    "Shadowy Backstreet",
+    "Shared Roots",
+    "Swamp",
+    "Temple Garden",
+    "The Soul Stone",
+    "Ugin, Eye of the Storms",
+    "Underground Mortuary",
+    "Unholy Annex / Ritual Chamber",
+    "Vivien Reid",
+    "Wastewood Verge",
+    "Witherbloom Charm"
+  ],
+  "event": "Standard with Friends @ ZelenogradMTG",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91476&d=894703&f=ST",
+  "mainboard": [
+    {
+      "name": "Ajani, Outland Chaperone",
+      "count": 2
+    },
+    {
+      "name": "Bleachbone Verge",
+      "count": 4
+    },
+    {
+      "name": "Day of Black Sun",
+      "count": 2
+    },
+    {
+      "name": "Deadly Cover-Up",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Elspeth, Storm Slayer",
+      "count": 2
+    },
+    {
+      "name": "Erode",
+      "count": 2
+    },
+    {
+      "name": "Firdoch Core",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 2
+    },
+    {
+      "name": "Hushwood Verge",
+      "count": 2
+    },
+    {
+      "name": "Liliana, Dreadhorde General",
+      "count": 1
+    },
+    {
+      "name": "Lush Portico",
+      "count": 1
+    },
+    {
+      "name": "Maelstrom Pulse",
+      "count": 1
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 2
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Professor Dellian Fel",
+      "count": 3
+    },
+    {
+      "name": "Shadowy Backstreet",
+      "count": 1
+    },
+    {
+      "name": "Shared Roots",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 2
+    },
+    {
+      "name": "Temple Garden",
+      "count": 2
+    },
+    {
+      "name": "The Soul Stone",
+      "count": 1
+    },
+    {
+      "name": "Ugin, Eye of the Storms",
+      "count": 2
+    },
+    {
+      "name": "Underground Mortuary",
+      "count": 1
+    },
+    {
+      "name": "Unholy Annex / Ritual Chamber",
+      "count": 4
+    },
+    {
+      "name": "Vivien Reid",
+      "count": 1
+    },
+    {
+      "name": "Wastewood Verge",
+      "count": 2
+    },
+    {
+      "name": "Witherbloom Charm",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ancient Vendetta",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Heritage Reclamation",
+      "count": 2
+    },
+    {
+      "name": "High Noon",
+      "count": 2
+    },
+    {
+      "name": "Mind Roots",
+      "count": 1
+    },
+    {
+      "name": "Outrageous Robbery",
+      "count": 1
+    },
+    {
+      "name": "Pyrrhic Strike",
+      "count": 1
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 2
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "3144a3658eb691ac",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 10,
+      "B": 31,
+      "G": 12
+    },
+    "sourceCounts": {
+      "B": 16,
+      "W": 13,
+      "G": 13
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Bleachbone Verge",
+        "count": 4
+      },
+      {
+        "name": "Overgrown Tomb",
+        "count": 4
+      },
+      {
+        "name": "Godless Shrine",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-card-artifact+local-scryfall-bulk",
+      "resolvedCardCount": 29,
+      "totalCardCount": 29,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ugin, Eye of the Storms"
+}

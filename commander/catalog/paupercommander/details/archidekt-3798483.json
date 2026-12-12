@@ -1,0 +1,486 @@
+{
+  "id": "archidekt-3798483",
+  "format": "paupercommander",
+  "name": "Cormela Combo",
+  "archetype": "Cormela Combo",
+  "colors": [
+    "B",
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Alchemist's Retrieval",
+    "Anarchist",
+    "Arcane Signet",
+    "Archaeomancer",
+    "Ardent Elementalist",
+    "Ash Barrens",
+    "Ashnod's Altar",
+    "Big Score",
+    "Bog Initiate",
+    "Brainspoil",
+    "Capsize",
+    "Cerulean Wisps",
+    "Command Tower",
+    "Commander's Sphere",
+    "Contaminated Aquifer",
+    "Cormela, Glamour Thief",
+    "Counterspell",
+    "Crash",
+    "Daze",
+    "Deadly Dispute",
+    "Demonic Gifts",
+    "Dimir Signet",
+    "Dispel",
+    "Disrupt",
+    "Drift of Phantasms",
+    "Electric Revelation",
+    "Exhume",
+    "Fade Away",
+    "Faithless Looting",
+    "Flux",
+    "Frantic Search",
+    "Go for the Throat",
+    "Goblin Electromancer",
+    "Grapeshot",
+    "Grixis Panorama",
+    "Ice Tunnel",
+    "Innocent Blood",
+    "Island",
+    "Izzet Signet",
+    "Lightning Bolt",
+    "Lotus Petal",
+    "Lórien Revealed",
+    "Maestros Theater",
+    "Make Disappear",
+    "Mana Leak",
+    "Mental Journey",
+    "Merchant Scroll",
+    "Molten Tributary",
+    "Mountain",
+    "Muddle the Mixture",
+    "Mystic Sanctuary",
+    "Mystical Teachings",
+    "Negate",
+    "Nightscape Familiar",
+    "Path of Ancestry",
+    "Perplex",
+    "Ponder",
+    "Preordain",
+    "Pyroblast",
+    "Quick Study",
+    "Rain of Revelation",
+    "Rakdos Signet",
+    "Read the Bones",
+    "Red Elemental Blast",
+    "Refocus",
+    "Rolling Thunder",
+    "Rush of Knowledge",
+    "Seething Landscape",
+    "Shred Memory",
+    "Sinister Sabotage",
+    "Spell Pierce",
+    "Sulfur Vent",
+    "Swamp",
+    "Syphon Mind",
+    "Terminate",
+    "Thermopod",
+    "Thrill of Possibility",
+    "Tormenting Voice",
+    "Treasure Cruise",
+    "Unexpected Windfall",
+    "Volatile Fjord"
+  ],
+  "event": "Archidekt",
+  "date": "2026-09-03",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/3798483",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Alchemist's Retrieval",
+      "count": 1
+    },
+    {
+      "name": "Anarchist",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Ardent Elementalist",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Ashnod's Altar",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Bog Initiate",
+      "count": 1
+    },
+    {
+      "name": "Brainspoil",
+      "count": 1
+    },
+    {
+      "name": "Capsize",
+      "count": 1
+    },
+    {
+      "name": "Cerulean Wisps",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Contaminated Aquifer",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Crash",
+      "count": 1
+    },
+    {
+      "name": "Daze",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Demonic Gifts",
+      "count": 1
+    },
+    {
+      "name": "Dimir Signet",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Disrupt",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 1
+    },
+    {
+      "name": "Electric Revelation",
+      "count": 1
+    },
+    {
+      "name": "Exhume",
+      "count": 1
+    },
+    {
+      "name": "Fade Away",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Flux",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Goblin Electromancer",
+      "count": 1
+    },
+    {
+      "name": "Grapeshot",
+      "count": 1
+    },
+    {
+      "name": "Grixis Panorama",
+      "count": 1
+    },
+    {
+      "name": "Ice Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Innocent Blood",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 9
+    },
+    {
+      "name": "Izzet Signet",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Maestros Theater",
+      "count": 1
+    },
+    {
+      "name": "Make Disappear",
+      "count": 1
+    },
+    {
+      "name": "Mana Leak",
+      "count": 1
+    },
+    {
+      "name": "Mental Journey",
+      "count": 1
+    },
+    {
+      "name": "Merchant Scroll",
+      "count": 1
+    },
+    {
+      "name": "Molten Tributary",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 6
+    },
+    {
+      "name": "Muddle the Mixture",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Mystical Teachings",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Nightscape Familiar",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Perplex",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 1
+    },
+    {
+      "name": "Quick Study",
+      "count": 1
+    },
+    {
+      "name": "Rain of Revelation",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Signet",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Refocus",
+      "count": 1
+    },
+    {
+      "name": "Rolling Thunder",
+      "count": 1
+    },
+    {
+      "name": "Rush of Knowledge",
+      "count": 1
+    },
+    {
+      "name": "Seething Landscape",
+      "count": 1
+    },
+    {
+      "name": "Shred Memory",
+      "count": 1
+    },
+    {
+      "name": "Sinister Sabotage",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Sulfur Vent",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 6
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "Terminate",
+      "count": 1
+    },
+    {
+      "name": "Thermopod",
+      "count": 1
+    },
+    {
+      "name": "Thrill of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Tormenting Voice",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Volatile Fjord",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Cormela, Glamour Thief",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Jackybaby"
+  ],
+  "hash": "c2362f8d80039a16",
+  "viewCount": 2931,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 20,
+      "U": 38,
+      "B": 14
+    },
+    "sourceCounts": {
+      "C": 3,
+      "B": 8,
+      "U": 14,
+      "R": 8
+    },
+    "landCount": 33,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 9
+      },
+      {
+        "name": "Mountain",
+        "count": 6
+      },
+      {
+        "name": "Swamp",
+        "count": 6
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 81,
+      "totalCardCount": 81,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

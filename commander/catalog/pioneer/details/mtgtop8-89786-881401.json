@@ -1,0 +1,239 @@
+{
+  "id": "mtgtop8-89786-881401",
+  "format": "pioneer",
+  "name": "Dimir Aggro",
+  "archetype": "Dimir Aggro",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Annul",
+    "Anoint with Affliction",
+    "Ashiok, Dream Render",
+    "Brazen Borrower",
+    "Change the Equation",
+    "Clearwater Pathway",
+    "Darkslick Shores",
+    "Disdainful Stroke",
+    "Duress",
+    "Faerie Miscreant",
+    "Fatal Push",
+    "Floodpits Drowner",
+    "Gloomlake Verge",
+    "Go for the Throat",
+    "Island",
+    "Kaito, Bane of Nightmares",
+    "Mockingbird",
+    "Moon-Circuit Hacker",
+    "Mutavault",
+    "Mystical Dispute",
+    "Otawara, Soaring City",
+    "Path of Peril",
+    "Sheoldred, the Apocalypse",
+    "Spell Pierce",
+    "Spell Snare",
+    "Swamp",
+    "Thoughtseize",
+    "Underground River",
+    "Unholy Annex / Ritual Chamber",
+    "Unlicensed Hearse",
+    "Urborg, Tomb of Yawgmoth",
+    "Watery Grave"
+  ],
+  "event": "single card Event @ Sendai (Japan)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89786&d=881401&f=PI",
+  "mainboard": [
+    {
+      "name": "Clearwater Pathway",
+      "count": 2
+    },
+    {
+      "name": "Darkslick Shores",
+      "count": 4
+    },
+    {
+      "name": "Faerie Miscreant",
+      "count": 4
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Floodpits Drowner",
+      "count": 4
+    },
+    {
+      "name": "Gloomlake Verge",
+      "count": 4
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Kaito, Bane of Nightmares",
+      "count": 4
+    },
+    {
+      "name": "Mockingbird",
+      "count": 4
+    },
+    {
+      "name": "Moon-Circuit Hacker",
+      "count": 4
+    },
+    {
+      "name": "Mutavault",
+      "count": 4
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Sheoldred, the Apocalypse",
+      "count": 2
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 3
+    },
+    {
+      "name": "Underground River",
+      "count": 1
+    },
+    {
+      "name": "Unholy Annex / Ritual Chamber",
+      "count": 3
+    },
+    {
+      "name": "Urborg, Tomb of Yawgmoth",
+      "count": 1
+    },
+    {
+      "name": "Watery Grave",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 1
+    },
+    {
+      "name": "Anoint with Affliction",
+      "count": 1
+    },
+    {
+      "name": "Ashiok, Dream Render",
+      "count": 1
+    },
+    {
+      "name": "Brazen Borrower",
+      "count": 1
+    },
+    {
+      "name": "Change the Equation",
+      "count": 1
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 1
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 2
+    },
+    {
+      "name": "Path of Peril",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Spell Snare",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 1
+    },
+    {
+      "name": "Unlicensed Hearse",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "c5ec4117f034e800",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 21,
+      "B": 27
+    },
+    "sourceCounts": {
+      "B": 16,
+      "U": 17,
+      "C": 4
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Darkslick Shores",
+        "count": 4
+      },
+      {
+        "name": "Gloomlake Verge",
+        "count": 4
+      },
+      {
+        "name": "Mutavault",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-card-artifact+local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Kaito, Bane of Nightmares"
+}

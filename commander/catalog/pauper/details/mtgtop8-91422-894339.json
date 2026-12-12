@@ -1,0 +1,156 @@
+{
+  "id": "mtgtop8-91422-894339",
+  "format": "pauper",
+  "name": "Mono Blue Faeries",
+  "archetype": "Mono Blue Faeries",
+  "colors": [
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Annul",
+    "Blue Elemental Blast",
+    "Counterspell",
+    "Cryoshatter",
+    "Dispel",
+    "Envelop",
+    "Faerie Miscreant",
+    "Faerie Seer",
+    "Harrier Strix",
+    "Humbling Elder",
+    "Island",
+    "Moon-Circuit Hacker",
+    "Negate",
+    "Ninja of the Deep Hours",
+    "Of One Mind",
+    "Sewer-veillance Cam",
+    "Snap",
+    "Spellstutter Sprite",
+    "Steel Sabotage",
+    "Unable to Scream"
+  ],
+  "event": "V Lega Paupereddi - 4° Tappa @ Toon Kingdom (Catania, Italy)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91422&d=894339&f=PAU",
+  "mainboard": [
+    {
+      "name": "Counterspell",
+      "count": 4
+    },
+    {
+      "name": "Cryoshatter",
+      "count": 3
+    },
+    {
+      "name": "Faerie Miscreant",
+      "count": 4
+    },
+    {
+      "name": "Faerie Seer",
+      "count": 4
+    },
+    {
+      "name": "Harrier Strix",
+      "count": 2
+    },
+    {
+      "name": "Humbling Elder",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 18
+    },
+    {
+      "name": "Moon-Circuit Hacker",
+      "count": 4
+    },
+    {
+      "name": "Ninja of the Deep Hours",
+      "count": 4
+    },
+    {
+      "name": "Of One Mind",
+      "count": 4
+    },
+    {
+      "name": "Sewer-veillance Cam",
+      "count": 4
+    },
+    {
+      "name": "Snap",
+      "count": 2
+    },
+    {
+      "name": "Spellstutter Sprite",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 3
+    },
+    {
+      "name": "Blue Elemental Blast",
+      "count": 4
+    },
+    {
+      "name": "Dispel",
+      "count": 2
+    },
+    {
+      "name": "Envelop",
+      "count": 2
+    },
+    {
+      "name": "Negate",
+      "count": 2
+    },
+    {
+      "name": "Steel Sabotage",
+      "count": 1
+    },
+    {
+      "name": "Unable to Scream",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "8b2f1d3fdbf9e454",
+  "manaProfile": {
+    "colors": [
+      "U"
+    ],
+    "pipCounts": {
+      "U": 46
+    },
+    "sourceCounts": {
+      "U": 18
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 18
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 13,
+      "totalCardCount": 13,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ninja of the Deep Hours"
+}

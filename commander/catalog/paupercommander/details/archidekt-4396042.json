@@ -1,0 +1,439 @@
+{
+  "id": "archidekt-4396042",
+  "format": "paupercommander",
+  "name": "Ganax Feywild PDH",
+  "archetype": "Ganax Feywild PDH",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Aqueous Form",
+    "Arcane Denial",
+    "Arcane Signet",
+    "Bhaal's Invoker",
+    "Big Score",
+    "Blur",
+    "Bonder's Ornament",
+    "Breath Weapon",
+    "Carnelian Orb of Dragonkind",
+    "Command Tower",
+    "Commander's Sphere",
+    "Coronation of Chaos",
+    "Counterspell",
+    "Decanter of Endless Water",
+    "Distant Melody",
+    "Draconic Lore",
+    "Dragon Egg",
+    "Dragon Hatchling",
+    "Dragonborn Looter",
+    "Dragonlord's Servant",
+    "Eel Umbra",
+    "Evolving Wilds",
+    "Fang Dragon",
+    "Feywild Visitor",
+    "Fire Diamond",
+    "Furnace Whelp",
+    "Ganax, Astral Hunter",
+    "Goggles of Night",
+    "Gray Harbor Merfolk",
+    "Impact Tremors",
+    "Ingenious Artillerist",
+    "Island",
+    "Izzet Signet",
+    "Jaded Sell-Sword",
+    "Keep Watch",
+    "Lapis Orb of Dragonkind",
+    "Lightning Shrieker",
+    "Looter il-Kor",
+    "Mist-Cloaked Herald",
+    "Molten Tributary",
+    "Mountain",
+    "Negate",
+    "Nimbleclaw Adept",
+    "Oceanus Dragon",
+    "Ophidian Eye",
+    "Opt",
+    "Path of Ancestry",
+    "Patron of the Arts",
+    "Preordain",
+    "Prismari Campus",
+    "Pseudodragon Familiar",
+    "Rapacious Dragon",
+    "Reckless Barbarian",
+    "Reckless Fireweaver",
+    "Resculpt",
+    "Shiny Impetus",
+    "Silverbluff Bridge",
+    "Sky Diamond",
+    "Slither Blade",
+    "Sparktongue Dragon",
+    "Sticky Fingers",
+    "Stirring Bard",
+    "Sword Coast Serpent",
+    "Thoughtcast",
+    "Tiamat's Fanatics",
+    "Treasure Cruise",
+    "Triton Shorestalker",
+    "Unexpected Windfall",
+    "Wayfarer's Bauble",
+    "Winged Words",
+    "Witty Roastmaster",
+    "Young Blue Dragon",
+    "Young Red Dragon"
+  ],
+  "event": "Archidekt",
+  "date": "2023-05-09",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4396042",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Aqueous Form",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Bhaal's Invoker",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Blur",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Breath Weapon",
+      "count": 1
+    },
+    {
+      "name": "Carnelian Orb of Dragonkind",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Coronation of Chaos",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Decanter of Endless Water",
+      "count": 1
+    },
+    {
+      "name": "Distant Melody",
+      "count": 1
+    },
+    {
+      "name": "Draconic Lore",
+      "count": 1
+    },
+    {
+      "name": "Dragon Egg",
+      "count": 1
+    },
+    {
+      "name": "Dragon Hatchling",
+      "count": 1
+    },
+    {
+      "name": "Dragonborn Looter",
+      "count": 1
+    },
+    {
+      "name": "Dragonlord's Servant",
+      "count": 1
+    },
+    {
+      "name": "Eel Umbra",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Fang Dragon",
+      "count": 1
+    },
+    {
+      "name": "Fire Diamond",
+      "count": 1
+    },
+    {
+      "name": "Furnace Whelp",
+      "count": 1
+    },
+    {
+      "name": "Goggles of Night",
+      "count": 1
+    },
+    {
+      "name": "Gray Harbor Merfolk",
+      "count": 1
+    },
+    {
+      "name": "Impact Tremors",
+      "count": 1
+    },
+    {
+      "name": "Ingenious Artillerist",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 15
+    },
+    {
+      "name": "Izzet Signet",
+      "count": 1
+    },
+    {
+      "name": "Jaded Sell-Sword",
+      "count": 1
+    },
+    {
+      "name": "Keep Watch",
+      "count": 1
+    },
+    {
+      "name": "Lapis Orb of Dragonkind",
+      "count": 1
+    },
+    {
+      "name": "Lightning Shrieker",
+      "count": 1
+    },
+    {
+      "name": "Looter il-Kor",
+      "count": 1
+    },
+    {
+      "name": "Mist-Cloaked Herald",
+      "count": 1
+    },
+    {
+      "name": "Molten Tributary",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 13
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Nimbleclaw Adept",
+      "count": 1
+    },
+    {
+      "name": "Oceanus Dragon",
+      "count": 1
+    },
+    {
+      "name": "Ophidian Eye",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Patron of the Arts",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Prismari Campus",
+      "count": 1
+    },
+    {
+      "name": "Pseudodragon Familiar",
+      "count": 1
+    },
+    {
+      "name": "Rapacious Dragon",
+      "count": 1
+    },
+    {
+      "name": "Reckless Barbarian",
+      "count": 1
+    },
+    {
+      "name": "Reckless Fireweaver",
+      "count": 1
+    },
+    {
+      "name": "Resculpt",
+      "count": 1
+    },
+    {
+      "name": "Shiny Impetus",
+      "count": 1
+    },
+    {
+      "name": "Silverbluff Bridge",
+      "count": 1
+    },
+    {
+      "name": "Sky Diamond",
+      "count": 1
+    },
+    {
+      "name": "Slither Blade",
+      "count": 1
+    },
+    {
+      "name": "Sparktongue Dragon",
+      "count": 1
+    },
+    {
+      "name": "Sticky Fingers",
+      "count": 1
+    },
+    {
+      "name": "Stirring Bard",
+      "count": 1
+    },
+    {
+      "name": "Sword Coast Serpent",
+      "count": 1
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 1
+    },
+    {
+      "name": "Tiamat's Fanatics",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Triton Shorestalker",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Winged Words",
+      "count": 1
+    },
+    {
+      "name": "Witty Roastmaster",
+      "count": 1
+    },
+    {
+      "name": "Young Blue Dragon",
+      "count": 1
+    },
+    {
+      "name": "Young Red Dragon",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Feywild Visitor",
+      "count": 1
+    },
+    {
+      "name": "Ganax, Astral Hunter",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by TheSevco"
+  ],
+  "hash": "4c0383736ef80c18",
+  "viewCount": 971,
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 33,
+      "U": 34
+    },
+    "sourceCounts": {
+      "U": 18,
+      "R": 16
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 15
+      },
+      {
+        "name": "Mountain",
+        "count": 13
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 72,
+      "totalCardCount": 72,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

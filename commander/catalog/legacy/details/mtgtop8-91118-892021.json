@@ -1,0 +1,210 @@
+{
+  "id": "mtgtop8-91118-892021",
+  "format": "legacy",
+  "name": "Ux Tron",
+  "archetype": "Ux Tron",
+  "colors": [
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Dismember",
+    "Ensnaring Bridge",
+    "Expedition Map",
+    "Extinguisher Battleship",
+    "Faerie Macabre",
+    "Force of Negation",
+    "Force of Will",
+    "Giant's Boulder",
+    "Grim Monolith",
+    "Hullbreacher",
+    "Invasion Submersible",
+    "Island",
+    "Karakas",
+    "Karn, the Great Creator",
+    "Kozilek's Command",
+    "Mycosynth Lattice",
+    "Petrified Hamlet",
+    "Planar Nexus",
+    "Sink into Stupor",
+    "Stock Up",
+    "Summon: Bahamut",
+    "The One Ring",
+    "Thundertrap Trainer",
+    "Tormod's Crypt",
+    "Ugin, Eye of the Storms",
+    "Urza's Mine",
+    "Urza's Power Plant",
+    "Urza's Tower"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 11,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91118&d=892021&f=LE",
+  "mainboard": [
+    {
+      "name": "Expedition Map",
+      "count": 3
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Giant's Boulder",
+      "count": 2
+    },
+    {
+      "name": "Grim Monolith",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Karn, the Great Creator",
+      "count": 4
+    },
+    {
+      "name": "Kozilek's Command",
+      "count": 4
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 4
+    },
+    {
+      "name": "Planar Nexus",
+      "count": 4
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 2
+    },
+    {
+      "name": "Stock Up",
+      "count": 4
+    },
+    {
+      "name": "The One Ring",
+      "count": 4
+    },
+    {
+      "name": "Thundertrap Trainer",
+      "count": 2
+    },
+    {
+      "name": "Ugin, Eye of the Storms",
+      "count": 4
+    },
+    {
+      "name": "Urza's Mine",
+      "count": 4
+    },
+    {
+      "name": "Urza's Power Plant",
+      "count": 4
+    },
+    {
+      "name": "Urza's Tower",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dismember",
+      "count": 2
+    },
+    {
+      "name": "Ensnaring Bridge",
+      "count": 1
+    },
+    {
+      "name": "Extinguisher Battleship",
+      "count": 1
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 2
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Hullbreacher",
+      "count": 1
+    },
+    {
+      "name": "Invasion Submersible",
+      "count": 1
+    },
+    {
+      "name": "Karakas",
+      "count": 1
+    },
+    {
+      "name": "Mycosynth Lattice",
+      "count": 1
+    },
+    {
+      "name": "Summon: Bahamut",
+      "count": 2
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "49e48b2471167316",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 22,
+      "C": 8
+    },
+    "sourceCounts": {
+      "U": 1,
+      "C": 16
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Petrified Hamlet",
+        "count": 4
+      },
+      {
+        "name": "Planar Nexus",
+        "count": 4
+      },
+      {
+        "name": "Urza's Mine",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ugin, Eye of the Storms"
+}

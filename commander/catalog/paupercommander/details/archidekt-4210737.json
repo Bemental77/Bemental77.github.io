@@ -1,0 +1,432 @@
+{
+  "id": "archidekt-4210737",
+  "format": "paupercommander",
+  "name": "Beamsplitter Mage - Nerd Rage",
+  "archetype": "Beamsplitter Mage - Nerd Rage",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aarakocra Sneak",
+    "Accelerate",
+    "Arcane Signet",
+    "Ash Barrens",
+    "Barge In",
+    "Beamsplitter Mage",
+    "Brute Force",
+    "Brute Strength",
+    "Burning Prophet",
+    "Cerulean Wisps",
+    "Chasm Drake",
+    "Command Tower",
+    "Crimson Fleet Commodore",
+    "Crimson Wisps",
+    "Distortion Strike",
+    "Dive Down",
+    "Elgaud Shieldmate",
+    "Elusive Spellfist",
+    "Expedite",
+    "Firebrand Archer",
+    "Fists of Flame",
+    "Flood of Recollection",
+    "Goblin Battle Jester",
+    "Goblin Vandal",
+    "Heightened Reflexes",
+    "Island",
+    "Izzet Boilerworks",
+    "Izzet Signet",
+    "Jhessian Thief",
+    "Kessig Flamebreather",
+    "Leap",
+    "Madcap Skills",
+    "Merrow Levitator",
+    "Mistblade Shinobi",
+    "Mistford River Turtle",
+    "Molten Monstrosity",
+    "Mordenkainen's Polymorph",
+    "Mountain",
+    "Mystic Sanctuary",
+    "Ninja of the Deep Hours",
+    "Nivix Cyclops",
+    "Prismari Campus",
+    "Pyre Hound",
+    "Pyroceratops",
+    "Raze the Effigy",
+    "Reckless Charge",
+    "Refocus",
+    "Renegade Tactics",
+    "Run Amok",
+    "Scroll Thief",
+    "Serpentine Ambush",
+    "Serpentine Curve",
+    "Shadow Rift",
+    "Shore Up",
+    "Slip Through Space",
+    "Spelleater Wolverine",
+    "Spellgorger Weird",
+    "Startle",
+    "Stealth Mission",
+    "Sticky Fingers",
+    "Stolen Vitality",
+    "Sudden Breakthrough",
+    "Suit Up",
+    "Swiftwater Cliffs",
+    "Tandem Lookout",
+    "Teferi's Time Twist",
+    "Temur Battle Rage",
+    "Thermo-Alchemist",
+    "Titan's Strength",
+    "Wee Dragonauts",
+    "Wingcrafter",
+    "Wings of Velis Vel"
+  ],
+  "event": "Archidekt",
+  "date": "2023-03-23",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4210737",
+  "mainboard": [
+    {
+      "name": "Aarakocra Sneak",
+      "count": 1
+    },
+    {
+      "name": "Accelerate",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Barge In",
+      "count": 1
+    },
+    {
+      "name": "Brute Force",
+      "count": 1
+    },
+    {
+      "name": "Brute Strength",
+      "count": 1
+    },
+    {
+      "name": "Burning Prophet",
+      "count": 1
+    },
+    {
+      "name": "Cerulean Wisps",
+      "count": 1
+    },
+    {
+      "name": "Chasm Drake",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Crimson Fleet Commodore",
+      "count": 1
+    },
+    {
+      "name": "Crimson Wisps",
+      "count": 1
+    },
+    {
+      "name": "Distortion Strike",
+      "count": 1
+    },
+    {
+      "name": "Dive Down",
+      "count": 1
+    },
+    {
+      "name": "Elgaud Shieldmate",
+      "count": 1
+    },
+    {
+      "name": "Elusive Spellfist",
+      "count": 1
+    },
+    {
+      "name": "Expedite",
+      "count": 1
+    },
+    {
+      "name": "Firebrand Archer",
+      "count": 1
+    },
+    {
+      "name": "Fists of Flame",
+      "count": 1
+    },
+    {
+      "name": "Flood of Recollection",
+      "count": 1
+    },
+    {
+      "name": "Goblin Battle Jester",
+      "count": 1
+    },
+    {
+      "name": "Goblin Vandal",
+      "count": 1
+    },
+    {
+      "name": "Heightened Reflexes",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 15
+    },
+    {
+      "name": "Izzet Boilerworks",
+      "count": 1
+    },
+    {
+      "name": "Izzet Signet",
+      "count": 1
+    },
+    {
+      "name": "Jhessian Thief",
+      "count": 1
+    },
+    {
+      "name": "Kessig Flamebreather",
+      "count": 1
+    },
+    {
+      "name": "Leap",
+      "count": 1
+    },
+    {
+      "name": "Madcap Skills",
+      "count": 1
+    },
+    {
+      "name": "Merrow Levitator",
+      "count": 1
+    },
+    {
+      "name": "Mistblade Shinobi",
+      "count": 1
+    },
+    {
+      "name": "Mistford River Turtle",
+      "count": 1
+    },
+    {
+      "name": "Molten Monstrosity",
+      "count": 1
+    },
+    {
+      "name": "Mordenkainen's Polymorph",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 15
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Ninja of the Deep Hours",
+      "count": 1
+    },
+    {
+      "name": "Nivix Cyclops",
+      "count": 1
+    },
+    {
+      "name": "Prismari Campus",
+      "count": 1
+    },
+    {
+      "name": "Pyre Hound",
+      "count": 1
+    },
+    {
+      "name": "Pyroceratops",
+      "count": 1
+    },
+    {
+      "name": "Raze the Effigy",
+      "count": 1
+    },
+    {
+      "name": "Reckless Charge",
+      "count": 1
+    },
+    {
+      "name": "Refocus",
+      "count": 1
+    },
+    {
+      "name": "Renegade Tactics",
+      "count": 1
+    },
+    {
+      "name": "Run Amok",
+      "count": 1
+    },
+    {
+      "name": "Scroll Thief",
+      "count": 1
+    },
+    {
+      "name": "Serpentine Ambush",
+      "count": 1
+    },
+    {
+      "name": "Serpentine Curve",
+      "count": 1
+    },
+    {
+      "name": "Shadow Rift",
+      "count": 1
+    },
+    {
+      "name": "Shore Up",
+      "count": 1
+    },
+    {
+      "name": "Slip Through Space",
+      "count": 1
+    },
+    {
+      "name": "Spelleater Wolverine",
+      "count": 1
+    },
+    {
+      "name": "Spellgorger Weird",
+      "count": 1
+    },
+    {
+      "name": "Startle",
+      "count": 1
+    },
+    {
+      "name": "Stealth Mission",
+      "count": 1
+    },
+    {
+      "name": "Sticky Fingers",
+      "count": 1
+    },
+    {
+      "name": "Stolen Vitality",
+      "count": 1
+    },
+    {
+      "name": "Sudden Breakthrough",
+      "count": 1
+    },
+    {
+      "name": "Suit Up",
+      "count": 1
+    },
+    {
+      "name": "Swiftwater Cliffs",
+      "count": 1
+    },
+    {
+      "name": "Tandem Lookout",
+      "count": 1
+    },
+    {
+      "name": "Teferi's Time Twist",
+      "count": 1
+    },
+    {
+      "name": "Temur Battle Rage",
+      "count": 1
+    },
+    {
+      "name": "Thermo-Alchemist",
+      "count": 1
+    },
+    {
+      "name": "Titan's Strength",
+      "count": 1
+    },
+    {
+      "name": "Wee Dragonauts",
+      "count": 1
+    },
+    {
+      "name": "Wingcrafter",
+      "count": 1
+    },
+    {
+      "name": "Wings of Velis Vel",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Beamsplitter Mage",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by LegendaryCreature-Andy"
+  ],
+  "hash": "e88fd736254eb9a2",
+  "viewCount": 957,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 32,
+      "R": 32
+    },
+    "sourceCounts": {
+      "C": 1,
+      "U": 19,
+      "R": 18
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 15
+      },
+      {
+        "name": "Mountain",
+        "count": 15
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 71,
+      "totalCardCount": 71,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Molten Monstrosity"
+}

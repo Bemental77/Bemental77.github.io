@@ -1,0 +1,487 @@
+{
+  "id": "archidekt-4775720",
+  "format": "paupercommander",
+  "name": "Super Cheap Vampires",
+  "archetype": "Super Cheap Vampires",
+  "colors": [
+    "B",
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Anointed Deacon",
+    "Barrage of Boulders",
+    "Barren Moor",
+    "Belligerent Guest",
+    "Blazing Volley",
+    "Blood Bairn",
+    "Blood Burglar",
+    "Blood Glutton",
+    "Blood Seeker",
+    "Bloodcrazed Socialite",
+    "Bloodfell Caves",
+    "Bloodflow Connoisseur",
+    "Bloodmad Vampire",
+    "Bloodrite Invoker",
+    "Bold Impaler",
+    "Cave of Temptation",
+    "Changeling Outcast",
+    "Child of Night",
+    "Cinder Barrens",
+    "Command Tower",
+    "Dark Dabbling",
+    "Death Denied",
+    "Evolving Wilds",
+    "Expedition Skulker",
+    "Explosive Entry",
+    "Falkenrath Perforator",
+    "Feed the Swarm",
+    "Final Death",
+    "Footbottom Feast",
+    "Fortuitous Find",
+    "Gluttonous Guest",
+    "Goblin War Drums",
+    "Goldvein Pick",
+    "Hagra Constrictor",
+    "Haunted Fengraf",
+    "Insolent Neonate",
+    "Last Gasp",
+    "Lethal Exploit",
+    "Macabre Waltz",
+    "Malakir Blood-Priest",
+    "Mountain",
+    "Mounted Dreadknight",
+    "Murderous Compulsion",
+    "Ob Nixilis's Cruelty",
+    "Oblivion's Hunger",
+    "Olivia's Dragoon",
+    "Path of Ancestry",
+    "Pestilence",
+    "Polluted Mire",
+    "Quag Sickness",
+    "Rabid Bloodsucker",
+    "Rakdos Carnarium",
+    "Rakdos Cluestone",
+    "Rakdos Guildgate",
+    "Rakdos Signet",
+    "Raze the Effigy",
+    "Recover",
+    "Resourceful Return",
+    "Sanguinary Mage",
+    "Sanguine Indulgence",
+    "Skymarch Bloodletter",
+    "Smelt",
+    "Soul Salvage",
+    "Stromkirk Mentor",
+    "Supernatural Stamina",
+    "Swamp",
+    "Terramorphic Expanse",
+    "Traveler's Amulet",
+    "Twins of Maurer Estate",
+    "Uncharted Haven",
+    "Universal Automaton",
+    "Vampire Interloper",
+    "Vampire Neonate",
+    "Vampire Opportunist",
+    "Vampire Socialite",
+    "Venomous Changeling",
+    "Victim of Night",
+    "Village Rites",
+    "Voldaren Duelist",
+    "Voldaren Epicure",
+    "Voldaren Stinger",
+    "Warped Landscape",
+    "Weirded Vampire"
+  ],
+  "event": "Archidekt",
+  "date": "2023-06-24",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4775720",
+  "mainboard": [
+    {
+      "name": "Anointed Deacon",
+      "count": 1
+    },
+    {
+      "name": "Barrage of Boulders",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Belligerent Guest",
+      "count": 1
+    },
+    {
+      "name": "Blazing Volley",
+      "count": 1
+    },
+    {
+      "name": "Blood Bairn",
+      "count": 1
+    },
+    {
+      "name": "Blood Burglar",
+      "count": 1
+    },
+    {
+      "name": "Blood Glutton",
+      "count": 1
+    },
+    {
+      "name": "Blood Seeker",
+      "count": 1
+    },
+    {
+      "name": "Bloodcrazed Socialite",
+      "count": 1
+    },
+    {
+      "name": "Bloodfell Caves",
+      "count": 1
+    },
+    {
+      "name": "Bloodflow Connoisseur",
+      "count": 1
+    },
+    {
+      "name": "Bloodmad Vampire",
+      "count": 1
+    },
+    {
+      "name": "Bloodrite Invoker",
+      "count": 1
+    },
+    {
+      "name": "Bold Impaler",
+      "count": 1
+    },
+    {
+      "name": "Cave of Temptation",
+      "count": 1
+    },
+    {
+      "name": "Changeling Outcast",
+      "count": 1
+    },
+    {
+      "name": "Child of Night",
+      "count": 1
+    },
+    {
+      "name": "Cinder Barrens",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Dark Dabbling",
+      "count": 1
+    },
+    {
+      "name": "Death Denied",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Expedition Skulker",
+      "count": 1
+    },
+    {
+      "name": "Explosive Entry",
+      "count": 1
+    },
+    {
+      "name": "Falkenrath Perforator",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Final Death",
+      "count": 1
+    },
+    {
+      "name": "Footbottom Feast",
+      "count": 1
+    },
+    {
+      "name": "Fortuitous Find",
+      "count": 1
+    },
+    {
+      "name": "Gluttonous Guest",
+      "count": 1
+    },
+    {
+      "name": "Goblin War Drums",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Hagra Constrictor",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Insolent Neonate",
+      "count": 1
+    },
+    {
+      "name": "Last Gasp",
+      "count": 1
+    },
+    {
+      "name": "Lethal Exploit",
+      "count": 1
+    },
+    {
+      "name": "Macabre Waltz",
+      "count": 1
+    },
+    {
+      "name": "Malakir Blood-Priest",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 9
+    },
+    {
+      "name": "Mounted Dreadknight",
+      "count": 1
+    },
+    {
+      "name": "Murderous Compulsion",
+      "count": 1
+    },
+    {
+      "name": "Ob Nixilis's Cruelty",
+      "count": 1
+    },
+    {
+      "name": "Oblivion's Hunger",
+      "count": 1
+    },
+    {
+      "name": "Olivia's Dragoon",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Polluted Mire",
+      "count": 1
+    },
+    {
+      "name": "Quag Sickness",
+      "count": 1
+    },
+    {
+      "name": "Rabid Bloodsucker",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Carnarium",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Cluestone",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Signet",
+      "count": 1
+    },
+    {
+      "name": "Raze the Effigy",
+      "count": 1
+    },
+    {
+      "name": "Recover",
+      "count": 1
+    },
+    {
+      "name": "Resourceful Return",
+      "count": 1
+    },
+    {
+      "name": "Sanguinary Mage",
+      "count": 1
+    },
+    {
+      "name": "Sanguine Indulgence",
+      "count": 1
+    },
+    {
+      "name": "Skymarch Bloodletter",
+      "count": 1
+    },
+    {
+      "name": "Smelt",
+      "count": 1
+    },
+    {
+      "name": "Soul Salvage",
+      "count": 1
+    },
+    {
+      "name": "Stromkirk Mentor",
+      "count": 1
+    },
+    {
+      "name": "Supernatural Stamina",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 10
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Traveler's Amulet",
+      "count": 1
+    },
+    {
+      "name": "Twins of Maurer Estate",
+      "count": 1
+    },
+    {
+      "name": "Uncharted Haven",
+      "count": 1
+    },
+    {
+      "name": "Universal Automaton",
+      "count": 1
+    },
+    {
+      "name": "Vampire Interloper",
+      "count": 1
+    },
+    {
+      "name": "Vampire Neonate",
+      "count": 1
+    },
+    {
+      "name": "Vampire Opportunist",
+      "count": 1
+    },
+    {
+      "name": "Venomous Changeling",
+      "count": 1
+    },
+    {
+      "name": "Victim of Night",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Voldaren Duelist",
+      "count": 1
+    },
+    {
+      "name": "Voldaren Epicure",
+      "count": 1
+    },
+    {
+      "name": "Voldaren Stinger",
+      "count": 1
+    },
+    {
+      "name": "Warped Landscape",
+      "count": 1
+    },
+    {
+      "name": "Weirded Vampire",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Vampire Socialite",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by schulzeeee"
+  ],
+  "hash": "c4faa13da252f98f",
+  "viewCount": 1176,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "B": 48,
+      "R": 16
+    },
+    "sourceCounts": {
+      "B": 16,
+      "R": 13,
+      "C": 2
+    },
+    "landCount": 33,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 10
+      },
+      {
+        "name": "Mountain",
+        "count": 9
+      },
+      {
+        "name": "Barren Moor",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 82,
+      "totalCardCount": 82,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Anointed Deacon"
+}

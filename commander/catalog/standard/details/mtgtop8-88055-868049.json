@@ -1,0 +1,211 @@
+{
+  "id": "mtgtop8-88055-868049",
+  "format": "standard",
+  "name": "UR Aggro",
+  "archetype": "UR Aggro",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Boomerang Basics",
+    "Burst Lightning",
+    "Colorstorm Stallion",
+    "Disdainful Stroke",
+    "Eddymurk Crab",
+    "Flashfreeze",
+    "Flow State",
+    "Get Out",
+    "Ghost Vacuum",
+    "Impractical Joke",
+    "Iroh's Demonstration",
+    "Island",
+    "Multiversal Passage",
+    "Negate",
+    "Opt",
+    "Pyroclasm",
+    "Ral, Crackling Wit",
+    "Riverpyre Verge",
+    "Roaring Furnace / Steaming Sauna",
+    "Sleight of Hand",
+    "Soul-Guide Lantern",
+    "Spell Pierce",
+    "Spell Snare",
+    "Spirebluff Canal",
+    "Steam Vents",
+    "Stormchaser's Talent",
+    "Sunderflock"
+  ],
+  "event": "Spectacular 100K @ Club Central Hurstville (Sydney, Australia)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=88055&d=868049&f=ST",
+  "mainboard": [
+    {
+      "name": "Boomerang Basics",
+      "count": 4
+    },
+    {
+      "name": "Burst Lightning",
+      "count": 4
+    },
+    {
+      "name": "Colorstorm Stallion",
+      "count": 4
+    },
+    {
+      "name": "Eddymurk Crab",
+      "count": 4
+    },
+    {
+      "name": "Flow State",
+      "count": 4
+    },
+    {
+      "name": "Get Out",
+      "count": 2
+    },
+    {
+      "name": "Impractical Joke",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 7
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 2
+    },
+    {
+      "name": "Opt",
+      "count": 4
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 4
+    },
+    {
+      "name": "Roaring Furnace / Steaming Sauna",
+      "count": 2
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 4
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Stormchaser's Talent",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 1
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 1
+    },
+    {
+      "name": "Impractical Joke",
+      "count": 1
+    },
+    {
+      "name": "Iroh's Demonstration",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Pyroclasm",
+      "count": 1
+    },
+    {
+      "name": "Ral, Crackling Wit",
+      "count": 2
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Spell Snare",
+      "count": 1
+    },
+    {
+      "name": "Sunderflock",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "d085f44fa39e5a98",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 42,
+      "R": 11
+    },
+    "sourceCounts": {
+      "U": 19,
+      "R": 12
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 7
+      },
+      {
+        "name": "Riverpyre Verge",
+        "count": 4
+      },
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-card-artifact+local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Eddymurk Crab"
+}

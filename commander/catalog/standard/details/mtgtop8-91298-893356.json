@@ -1,0 +1,224 @@
+{
+  "id": "mtgtop8-91298-893356",
+  "format": "standard",
+  "name": "Jund Sacrifice",
+  "archetype": "Jund Sacrifice",
+  "colors": [
+    "B",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Biotech Specialist",
+    "Bitter Triumph",
+    "Blazemire Verge",
+    "Blooming Marsh",
+    "Chandra, Spark Hunter",
+    "Duress",
+    "Forest",
+    "Gene Pollinator",
+    "Greedy Freebooter",
+    "Lively Dirge",
+    "Magda, the Hoardmaster",
+    "Mountain",
+    "Obsessive Pursuit",
+    "Overgrown Tomb",
+    "Professor Dellian Fel",
+    "Requiting Hex",
+    "Rottenmouth Viper",
+    "Seedship Impact",
+    "Smaug the Magnificent",
+    "Starting Town",
+    "Stir Up Trouble",
+    "Stomping Ground",
+    "Strategic Betrayal",
+    "Surrak, Elusive Hunter",
+    "Swamp",
+    "The Misty Mountains Cold",
+    "The Ooze",
+    "The Sackville-Bagginses",
+    "Umbral Collar Zealot"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "2026-09-26",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91298&d=893356&f=ST",
+  "mainboard": [
+    {
+      "name": "Biotech Specialist",
+      "count": 4
+    },
+    {
+      "name": "Blazemire Verge",
+      "count": 3
+    },
+    {
+      "name": "Blooming Marsh",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Gene Pollinator",
+      "count": 4
+    },
+    {
+      "name": "Greedy Freebooter",
+      "count": 4
+    },
+    {
+      "name": "Lively Dirge",
+      "count": 3
+    },
+    {
+      "name": "Magda, the Hoardmaster",
+      "count": 2
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Obsessive Pursuit",
+      "count": 4
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 4
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 2
+    },
+    {
+      "name": "Rottenmouth Viper",
+      "count": 4
+    },
+    {
+      "name": "Smaug the Magnificent",
+      "count": 1
+    },
+    {
+      "name": "Starting Town",
+      "count": 4
+    },
+    {
+      "name": "Stir Up Trouble",
+      "count": 1
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 3
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "The Misty Mountains Cold",
+      "count": 3
+    },
+    {
+      "name": "The Ooze",
+      "count": 1
+    },
+    {
+      "name": "The Sackville-Bagginses",
+      "count": 4
+    },
+    {
+      "name": "Umbral Collar Zealot",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Bitter Triumph",
+      "count": 2
+    },
+    {
+      "name": "Chandra, Spark Hunter",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Professor Dellian Fel",
+      "count": 1
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 2
+    },
+    {
+      "name": "Seedship Impact",
+      "count": 2
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 3
+    },
+    {
+      "name": "Surrak, Elusive Hunter",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "899e2fa07139c8fc",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 11,
+      "G": 8,
+      "B": 24
+    },
+    "sourceCounts": {
+      "B": 12,
+      "R": 7,
+      "G": 12
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "B",
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Blooming Marsh",
+        "count": 4
+      },
+      {
+        "name": "Overgrown Tomb",
+        "count": 4
+      },
+      {
+        "name": "Starting Town",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Rottenmouth Viper"
+}

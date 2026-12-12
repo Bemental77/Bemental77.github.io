@@ -1,0 +1,160 @@
+{
+  "id": "mtgtop8-91596-895563",
+  "format": "pauper",
+  "name": "Classic Elves",
+  "archetype": "Classic Elves",
+  "colors": [
+    "B",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Birchlore Rangers",
+    "Elvish Mystic",
+    "Elvish Vanguard",
+    "Eyeblight's Ending",
+    "Forest",
+    "Generous Ent",
+    "Haunted Mire",
+    "Lead the Stampede",
+    "Llanowar Elves",
+    "Lys Alana Bowmaster",
+    "Lys Alana Huntmaster",
+    "Masked Vandal",
+    "Negate",
+    "Nyxborn Hydra",
+    "Priest of Titania",
+    "Quirion Ranger",
+    "Tormod's Crypt",
+    "Winding Way"
+  ],
+  "event": "Weekly Event @ Mulligan TCG Shop (Hamburg, Germany)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91596&d=895563&f=PAU",
+  "mainboard": [
+    {
+      "name": "Birchlore Rangers",
+      "count": 4
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 4
+    },
+    {
+      "name": "Elvish Vanguard",
+      "count": 4
+    },
+    {
+      "name": "Eyeblight's Ending",
+      "count": 2
+    },
+    {
+      "name": "Forest",
+      "count": 13
+    },
+    {
+      "name": "Generous Ent",
+      "count": 4
+    },
+    {
+      "name": "Haunted Mire",
+      "count": 1
+    },
+    {
+      "name": "Lead the Stampede",
+      "count": 4
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 4
+    },
+    {
+      "name": "Lys Alana Huntmaster",
+      "count": 4
+    },
+    {
+      "name": "Nyxborn Hydra",
+      "count": 4
+    },
+    {
+      "name": "Priest of Titania",
+      "count": 4
+    },
+    {
+      "name": "Quirion Ranger",
+      "count": 4
+    },
+    {
+      "name": "Winding Way",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Eyeblight's Ending",
+      "count": 2
+    },
+    {
+      "name": "Lys Alana Bowmaster",
+      "count": 4
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 4
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "ff001bded70d08bd",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 48,
+      "B": 2
+    },
+    "sourceCounts": {
+      "G": 14,
+      "B": 1
+    },
+    "landCount": 14,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 13
+      },
+      {
+        "name": "Haunted Mire",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 14,
+      "totalCardCount": 14,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Generous Ent"
+}

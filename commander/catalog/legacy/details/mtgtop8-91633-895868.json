@@ -1,0 +1,179 @@
+{
+  "id": "mtgtop8-91633-895868",
+  "format": "legacy",
+  "name": "Merfolk",
+  "archetype": "Merfolk",
+  "colors": [
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Aether Vial",
+    "Back to Basics",
+    "Cavern of Souls",
+    "Chalice of the Void",
+    "Daze",
+    "Flare of Denial",
+    "Floodpits Drowner",
+    "Force of Will",
+    "Harbinger of the Seas",
+    "Hydroblast",
+    "Island",
+    "Lord of Atlantis",
+    "Master of the Pearl Trident",
+    "Mistcaller",
+    "Rishadan Dockhand",
+    "Sink into Stupor",
+    "Surgical Extraction",
+    "Svyelun of Sea and Sky",
+    "Tide Shaper",
+    "True-Name Nemesis",
+    "Vodalian Hexcatcher",
+    "Wasteland"
+  ],
+  "event": "Mensuel CMN (Caen) @ Maison de Quartier Saint-Paul (Caen, France)",
+  "date": "2026-10-04",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91633&d=895868&f=LE",
+  "mainboard": [
+    {
+      "name": "Aether Vial",
+      "count": 4
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 2
+    },
+    {
+      "name": "Daze",
+      "count": 2
+    },
+    {
+      "name": "Flare of Denial",
+      "count": 2
+    },
+    {
+      "name": "Floodpits Drowner",
+      "count": 3
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Harbinger of the Seas",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 11
+    },
+    {
+      "name": "Lord of Atlantis",
+      "count": 4
+    },
+    {
+      "name": "Master of the Pearl Trident",
+      "count": 4
+    },
+    {
+      "name": "Rishadan Dockhand",
+      "count": 4
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 3
+    },
+    {
+      "name": "Svyelun of Sea and Sky",
+      "count": 1
+    },
+    {
+      "name": "Tide Shaper",
+      "count": 4
+    },
+    {
+      "name": "True-Name Nemesis",
+      "count": 2
+    },
+    {
+      "name": "Vodalian Hexcatcher",
+      "count": 4
+    },
+    {
+      "name": "Wasteland",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Back to Basics",
+      "count": 2
+    },
+    {
+      "name": "Chalice of the Void",
+      "count": 1
+    },
+    {
+      "name": "Hydroblast",
+      "count": 4
+    },
+    {
+      "name": "Mistcaller",
+      "count": 4
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "002b3d3865ebfa8d",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 63
+    },
+    "sourceCounts": {
+      "U": 11,
+      "C": 3
+    },
+    "landCount": 16,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 11
+      },
+      {
+        "name": "Wasteland",
+        "count": 3
+      },
+      {
+        "name": "Cavern of Souls",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Force of Will"
+}

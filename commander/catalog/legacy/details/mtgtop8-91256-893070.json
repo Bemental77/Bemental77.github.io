@@ -1,0 +1,218 @@
+{
+  "id": "mtgtop8-91256-893070",
+  "format": "legacy",
+  "name": "Ux Tron",
+  "archetype": "Ux Tron",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Dismember",
+    "Eldrazi Confluence",
+    "Engineered Explosives",
+    "Ensnaring Bridge",
+    "Extinguisher Battleship",
+    "Force of Negation",
+    "Force of Will",
+    "Giant's Boulder",
+    "Hullbreacher",
+    "Invasion Submersible",
+    "Island",
+    "Karn, the Great Creator",
+    "Kozilek's Command",
+    "Mycosynth Lattice",
+    "Petrified Hamlet",
+    "Planar Nexus",
+    "Pyroclasm",
+    "Sink into Stupor",
+    "Stock Up",
+    "Summon: Bahamut",
+    "The One Ring",
+    "Thundertrap Trainer",
+    "Tormod's Crypt",
+    "Ugin, Eye of the Storms",
+    "Urza's Mine",
+    "Urza's Power Plant",
+    "Urza's Tower"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 6,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91256&d=893070&f=LE",
+  "mainboard": [
+    {
+      "name": "Dismember",
+      "count": 1
+    },
+    {
+      "name": "Eldrazi Confluence",
+      "count": 2
+    },
+    {
+      "name": "Force of Negation",
+      "count": 3
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Giant's Boulder",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Karn, the Great Creator",
+      "count": 4
+    },
+    {
+      "name": "Kozilek's Command",
+      "count": 4
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 4
+    },
+    {
+      "name": "Planar Nexus",
+      "count": 4
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 2
+    },
+    {
+      "name": "Stock Up",
+      "count": 4
+    },
+    {
+      "name": "The One Ring",
+      "count": 3
+    },
+    {
+      "name": "Thundertrap Trainer",
+      "count": 4
+    },
+    {
+      "name": "Ugin, Eye of the Storms",
+      "count": 3
+    },
+    {
+      "name": "Urza's Mine",
+      "count": 4
+    },
+    {
+      "name": "Urza's Power Plant",
+      "count": 4
+    },
+    {
+      "name": "Urza's Tower",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dismember",
+      "count": 1
+    },
+    {
+      "name": "Engineered Explosives",
+      "count": 1
+    },
+    {
+      "name": "Ensnaring Bridge",
+      "count": 1
+    },
+    {
+      "name": "Extinguisher Battleship",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Hullbreacher",
+      "count": 2
+    },
+    {
+      "name": "Invasion Submersible",
+      "count": 1
+    },
+    {
+      "name": "Mycosynth Lattice",
+      "count": 1
+    },
+    {
+      "name": "Pyroclasm",
+      "count": 2
+    },
+    {
+      "name": "Summon: Bahamut",
+      "count": 2
+    },
+    {
+      "name": "The One Ring",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "21fbbbe589ad724f",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 2,
+      "C": 12,
+      "U": 26
+    },
+    "sourceCounts": {
+      "U": 2,
+      "C": 16
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Petrified Hamlet",
+        "count": 4
+      },
+      {
+        "name": "Planar Nexus",
+        "count": 4
+      },
+      {
+        "name": "Urza's Mine",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ugin, Eye of the Storms"
+}

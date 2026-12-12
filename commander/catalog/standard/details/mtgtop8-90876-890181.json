@@ -1,0 +1,207 @@
+{
+  "id": "mtgtop8-90876-890181",
+  "format": "standard",
+  "name": "Jund Sacrifice",
+  "archetype": "Jund Sacrifice",
+  "colors": [
+    "B",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Biotech Specialist",
+    "Blazemire Verge",
+    "Blood Crypt",
+    "Blooming Marsh",
+    "Callous Inspector",
+    "Deadly Precision",
+    "Duress",
+    "Gene Pollinator",
+    "Greedy Freebooter",
+    "Lively Dirge",
+    "Mountain",
+    "Mutagen Man, Living Ooze",
+    "Obsessive Pursuit",
+    "Overgrown Tomb",
+    "Professor Dellian Fel",
+    "Rottenmouth Viper",
+    "Shoot the Sheriff",
+    "Starting Town",
+    "Stomping Ground",
+    "Strategic Betrayal",
+    "Surrak, Elusive Hunter",
+    "Swamp",
+    "The Ooze",
+    "The Sackville-Bagginses",
+    "Umbral Collar Zealot",
+    "Vicious Rivalry",
+    "Witherbloom Charm"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90876&d=890181&f=ST",
+  "mainboard": [
+    {
+      "name": "Biotech Specialist",
+      "count": 4
+    },
+    {
+      "name": "Blazemire Verge",
+      "count": 3
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 1
+    },
+    {
+      "name": "Blooming Marsh",
+      "count": 4
+    },
+    {
+      "name": "Callous Inspector",
+      "count": 4
+    },
+    {
+      "name": "Deadly Precision",
+      "count": 3
+    },
+    {
+      "name": "Gene Pollinator",
+      "count": 4
+    },
+    {
+      "name": "Greedy Freebooter",
+      "count": 4
+    },
+    {
+      "name": "Lively Dirge",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Mutagen Man, Living Ooze",
+      "count": 1
+    },
+    {
+      "name": "Obsessive Pursuit",
+      "count": 4
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 4
+    },
+    {
+      "name": "Rottenmouth Viper",
+      "count": 2
+    },
+    {
+      "name": "Starting Town",
+      "count": 4
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 3
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "The Sackville-Bagginses",
+      "count": 4
+    },
+    {
+      "name": "Umbral Collar Zealot",
+      "count": 4
+    },
+    {
+      "name": "Witherbloom Charm",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Professor Dellian Fel",
+      "count": 2
+    },
+    {
+      "name": "Shoot the Sheriff",
+      "count": 2
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 3
+    },
+    {
+      "name": "Surrak, Elusive Hunter",
+      "count": 1
+    },
+    {
+      "name": "The Ooze",
+      "count": 2
+    },
+    {
+      "name": "Vicious Rivalry",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "6ea2eeaf4d0a140e",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 4,
+      "G": 11,
+      "B": 30
+    },
+    "sourceCounts": {
+      "B": 13,
+      "R": 8,
+      "G": 11
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Blooming Marsh",
+        "count": 4
+      },
+      {
+        "name": "Overgrown Tomb",
+        "count": 4
+      },
+      {
+        "name": "Starting Town",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Rottenmouth Viper"
+}

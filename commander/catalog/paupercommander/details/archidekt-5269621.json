@@ -1,0 +1,458 @@
+{
+  "id": "archidekt-5269621",
+  "format": "paupercommander",
+  "name": "Obyra, Dreaming Duelist",
+  "archetype": "Obyra, Dreaming Duelist",
+  "colors": [
+    "B",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aether Spellbomb",
+    "Aid the Fallen",
+    "Arcane Denial",
+    "Arcane Signet",
+    "Archaeomancer",
+    "Black Dragon Gate",
+    "Blink of an Eye",
+    "Blood Beckoning",
+    "Bojuka Bog",
+    "Bone Shards",
+    "Bone Splinters",
+    "Boomerang",
+    "Briarberry Cohort",
+    "Call to Heel",
+    "Campfire",
+    "Charcoal Diamond",
+    "Clear the Mind",
+    "Cloud of Faeries",
+    "Command Tower",
+    "Counterspell",
+    "Dark Ritual",
+    "Decanter of Endless Water",
+    "Dimir Aqueduct",
+    "Dimir Signet",
+    "Disentomb",
+    "Distant Melody",
+    "Dramatic Reversal",
+    "Dream Thief",
+    "Dreamspoiler Witches",
+    "Eye Collector",
+    "Faerie Duelist",
+    "Faerie Macabre",
+    "Fellwar Stone",
+    "Final-Sting Faerie",
+    "Flood of Recollection",
+    "Frantic Search",
+    "Frogify",
+    "Ghostly Flicker",
+    "Grim Discovery",
+    "Island",
+    "Keep Watch",
+    "Mistvault Bridge",
+    "Mnemonic Wall",
+    "Mob",
+    "Mocking Sprite",
+    "Mortuary Mire",
+    "Murder",
+    "Mystic Sanctuary",
+    "Negate",
+    "Obyra, Dreaming Duelist",
+    "Omen of the Dead",
+    "Opt",
+    "Path of Ancestry",
+    "Peel from Reality",
+    "Peregrine Drake",
+    "Pestermite",
+    "Raise Dead",
+    "Recover",
+    "Run Away Together",
+    "Sea Gate",
+    "Sky Diamond",
+    "Snap",
+    "Snaremaster Sprite",
+    "Spellstutter Sprite",
+    "Stingblade Assassin",
+    "Swamp",
+    "Thieving Sprite",
+    "Thriving Isle",
+    "Thriving Moor",
+    "Tome Raider",
+    "Trespasser's Curse",
+    "Unearth",
+    "Unsummon",
+    "Vampiric Link",
+    "Winter Eladrin",
+    "Witch's Cottage",
+    "Witness Protection"
+  ],
+  "event": "Archidekt",
+  "date": "2023-09-15",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5269621",
+  "mainboard": [
+    {
+      "name": "Aether Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Aid the Fallen",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Black Dragon Gate",
+      "count": 1
+    },
+    {
+      "name": "Blink of an Eye",
+      "count": 1
+    },
+    {
+      "name": "Blood Beckoning",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bone Shards",
+      "count": 1
+    },
+    {
+      "name": "Bone Splinters",
+      "count": 1
+    },
+    {
+      "name": "Boomerang",
+      "count": 1
+    },
+    {
+      "name": "Briarberry Cohort",
+      "count": 1
+    },
+    {
+      "name": "Call to Heel",
+      "count": 1
+    },
+    {
+      "name": "Campfire",
+      "count": 1
+    },
+    {
+      "name": "Charcoal Diamond",
+      "count": 1
+    },
+    {
+      "name": "Clear the Mind",
+      "count": 1
+    },
+    {
+      "name": "Cloud of Faeries",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Decanter of Endless Water",
+      "count": 1
+    },
+    {
+      "name": "Dimir Aqueduct",
+      "count": 1
+    },
+    {
+      "name": "Dimir Signet",
+      "count": 1
+    },
+    {
+      "name": "Disentomb",
+      "count": 1
+    },
+    {
+      "name": "Distant Melody",
+      "count": 1
+    },
+    {
+      "name": "Dramatic Reversal",
+      "count": 1
+    },
+    {
+      "name": "Dream Thief",
+      "count": 1
+    },
+    {
+      "name": "Dreamspoiler Witches",
+      "count": 1
+    },
+    {
+      "name": "Eye Collector",
+      "count": 1
+    },
+    {
+      "name": "Faerie Duelist",
+      "count": 1
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Final-Sting Faerie",
+      "count": 1
+    },
+    {
+      "name": "Flood of Recollection",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Frogify",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Grim Discovery",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 14
+    },
+    {
+      "name": "Keep Watch",
+      "count": 1
+    },
+    {
+      "name": "Mistvault Bridge",
+      "count": 1
+    },
+    {
+      "name": "Mnemonic Wall",
+      "count": 1
+    },
+    {
+      "name": "Mob",
+      "count": 1
+    },
+    {
+      "name": "Mocking Sprite",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Murder",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Omen of the Dead",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Peel from Reality",
+      "count": 1
+    },
+    {
+      "name": "Peregrine Drake",
+      "count": 1
+    },
+    {
+      "name": "Pestermite",
+      "count": 1
+    },
+    {
+      "name": "Raise Dead",
+      "count": 1
+    },
+    {
+      "name": "Recover",
+      "count": 1
+    },
+    {
+      "name": "Run Away Together",
+      "count": 1
+    },
+    {
+      "name": "Sea Gate",
+      "count": 1
+    },
+    {
+      "name": "Sky Diamond",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Snaremaster Sprite",
+      "count": 1
+    },
+    {
+      "name": "Spellstutter Sprite",
+      "count": 1
+    },
+    {
+      "name": "Stingblade Assassin",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 11
+    },
+    {
+      "name": "Thieving Sprite",
+      "count": 1
+    },
+    {
+      "name": "Thriving Isle",
+      "count": 1
+    },
+    {
+      "name": "Thriving Moor",
+      "count": 1
+    },
+    {
+      "name": "Tome Raider",
+      "count": 1
+    },
+    {
+      "name": "Trespasser's Curse",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Unsummon",
+      "count": 1
+    },
+    {
+      "name": "Vampiric Link",
+      "count": 1
+    },
+    {
+      "name": "Winter Eladrin",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    },
+    {
+      "name": "Witness Protection",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Obyra, Dreaming Duelist",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Bounce",
+    "Budget",
+    "Faeries",
+    "Graveyard",
+    "by BrandonUnusual"
+  ],
+  "hash": "8f3f3a42683fe935",
+  "viewCount": 2899,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 23,
+      "U": 37
+    },
+    "sourceCounts": {
+      "B": 16,
+      "U": 17
+    },
+    "landCount": 37,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 14
+      },
+      {
+        "name": "Swamp",
+        "count": 11
+      },
+      {
+        "name": "Black Dragon Gate",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 76,
+      "totalCardCount": 76,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Mnemonic Wall"
+}

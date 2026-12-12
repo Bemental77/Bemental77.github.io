@@ -1,0 +1,175 @@
+{
+  "id": "mtgtop8-90290-885373",
+  "format": "standard",
+  "name": "Mono Black Aggro",
+  "archetype": "Mono Black Aggro",
+  "colors": [
+    "B",
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-major-events"
+  ],
+  "cardNames": [
+    "Cecil, Dark Knight",
+    "Corpses of the Lost",
+    "Dark Confidant",
+    "Dark Knight's Greatsword",
+    "Deathmark",
+    "Deep-Cavern Bat",
+    "Desolation Prowler",
+    "Duress",
+    "Elegy Acolyte",
+    "Forsaken Miner",
+    "Ghost Vacuum",
+    "Gollum, Riddle Master",
+    "Intimidation Tactics",
+    "Nighthowl Pursuer",
+    "Realm of Koh",
+    "Requiting Hex",
+    "Shoot the Sheriff",
+    "Soulstone Sanctuary",
+    "Sunset Saboteur",
+    "Swamp"
+  ],
+  "event": "BIG MAGIC Open Vol.15 - Champions Cup Premium Qualifier @ Tokyo (Japan)",
+  "date": "2026-08-31",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90290&d=885373&f=ST",
+  "mainboard": [
+    {
+      "name": "Cecil, Dark Knight",
+      "count": 3
+    },
+    {
+      "name": "Corpses of the Lost",
+      "count": 4
+    },
+    {
+      "name": "Dark Knight's Greatsword",
+      "count": 2
+    },
+    {
+      "name": "Desolation Prowler",
+      "count": 4
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Forsaken Miner",
+      "count": 4
+    },
+    {
+      "name": "Gollum, Riddle Master",
+      "count": 3
+    },
+    {
+      "name": "Nighthowl Pursuer",
+      "count": 4
+    },
+    {
+      "name": "Realm of Koh",
+      "count": 2
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 3
+    },
+    {
+      "name": "Shoot the Sheriff",
+      "count": 4
+    },
+    {
+      "name": "Soulstone Sanctuary",
+      "count": 3
+    },
+    {
+      "name": "Sunset Saboteur",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 18
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dark Confidant",
+      "count": 2
+    },
+    {
+      "name": "Deathmark",
+      "count": 2
+    },
+    {
+      "name": "Deep-Cavern Bat",
+      "count": 3
+    },
+    {
+      "name": "Duress",
+      "count": 1
+    },
+    {
+      "name": "Elegy Acolyte",
+      "count": 3
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 2
+    },
+    {
+      "name": "Intimidation Tactics",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "4c1b4ac47b0c264b",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 37
+    },
+    "sourceCounts": {
+      "B": 20,
+      "C": 3
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 18
+      },
+      {
+        "name": "Soulstone Sanctuary",
+        "count": 3
+      },
+      {
+        "name": "Realm of Koh",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 14,
+      "totalCardCount": 14,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Corpses of the Lost"
+}

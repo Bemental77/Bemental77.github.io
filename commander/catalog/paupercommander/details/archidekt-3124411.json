@@ -1,0 +1,385 @@
+{
+  "id": "archidekt-3124411",
+  "format": "paupercommander",
+  "name": "ctd2",
+  "archetype": "ctd2",
+  "colors": [
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Alchemist's Vial",
+    "Ambitious Dragonborn",
+    "Antagonize",
+    "Avenging Hunter",
+    "Balduvian Rage",
+    "Band Together",
+    "Bhaal's Invoker",
+    "Big Score",
+    "Breath Weapon",
+    "Burn Bright",
+    "Carnelian Orb of Dragonkind",
+    "Cartouche of Strength",
+    "Chardalyn Dragon",
+    "Coronation of Chaos",
+    "Crash Through",
+    "Cultivate",
+    "Dragon Egg",
+    "Dragon Fangs",
+    "Dragon's Fire",
+    "Dread Linnorm",
+    "Explore",
+    "Faithless Looting",
+    "Fang Dragon",
+    "Forest",
+    "Furnace Whelp",
+    "Gift of Wrath",
+    "Goblin War Drums",
+    "Haunted Cloak",
+    "Hull Breach",
+    "Jade Orb of Dragonkind",
+    "Jaded Sell-Sword",
+    "Kodama's Reach",
+    "Lightning Shrieker",
+    "Lightning Spear",
+    "Lurking Green Dragon",
+    "Master Chef",
+    "Messenger's Speed",
+    "Mountain",
+    "Nature's Claim",
+    "Patron of the Arts",
+    "Rampant Growth",
+    "Rancor",
+    "Rapacious Dragon",
+    "Reckless Barbarian",
+    "Renegade Tactics",
+    "Return to Nature",
+    "Scaled Nurturer",
+    "Scion of Ugin",
+    "Seize the Spoils",
+    "Silvanus's Invoker",
+    "Sparktongue Dragon",
+    "Sticky Fingers",
+    "Stirring Bard",
+    "Talons of Wildwood",
+    "Tavern Brawler",
+    "Temur Battle Rage",
+    "Thrakkus the Butcher",
+    "Thrill of Possibility",
+    "Tiamat's Fanatics",
+    "Unexpected Windfall",
+    "Vorrac Battlehorns",
+    "You Meet in a Tavern",
+    "You've Been Caught Stealing",
+    "Young Red Dragon"
+  ],
+  "event": "Archidekt",
+  "date": "2022-08-18",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/3124411",
+  "mainboard": [
+    {
+      "name": "Alchemist's Vial",
+      "count": 1
+    },
+    {
+      "name": "Ambitious Dragonborn",
+      "count": 1
+    },
+    {
+      "name": "Antagonize",
+      "count": 1
+    },
+    {
+      "name": "Avenging Hunter",
+      "count": 1
+    },
+    {
+      "name": "Balduvian Rage",
+      "count": 1
+    },
+    {
+      "name": "Band Together",
+      "count": 1
+    },
+    {
+      "name": "Bhaal's Invoker",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Breath Weapon",
+      "count": 1
+    },
+    {
+      "name": "Burn Bright",
+      "count": 1
+    },
+    {
+      "name": "Carnelian Orb of Dragonkind",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Strength",
+      "count": 1
+    },
+    {
+      "name": "Chardalyn Dragon",
+      "count": 1
+    },
+    {
+      "name": "Coronation of Chaos",
+      "count": 1
+    },
+    {
+      "name": "Crash Through",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Dragon Egg",
+      "count": 1
+    },
+    {
+      "name": "Dragon Fangs",
+      "count": 1
+    },
+    {
+      "name": "Dragon's Fire",
+      "count": 1
+    },
+    {
+      "name": "Dread Linnorm",
+      "count": 1
+    },
+    {
+      "name": "Explore",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Fang Dragon",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 16
+    },
+    {
+      "name": "Furnace Whelp",
+      "count": 1
+    },
+    {
+      "name": "Gift of Wrath",
+      "count": 1
+    },
+    {
+      "name": "Goblin War Drums",
+      "count": 1
+    },
+    {
+      "name": "Haunted Cloak",
+      "count": 1
+    },
+    {
+      "name": "Hull Breach",
+      "count": 1
+    },
+    {
+      "name": "Jade Orb of Dragonkind",
+      "count": 1
+    },
+    {
+      "name": "Jaded Sell-Sword",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Lightning Shrieker",
+      "count": 1
+    },
+    {
+      "name": "Lightning Spear",
+      "count": 1
+    },
+    {
+      "name": "Lurking Green Dragon",
+      "count": 1
+    },
+    {
+      "name": "Master Chef",
+      "count": 1
+    },
+    {
+      "name": "Messenger's Speed",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 22
+    },
+    {
+      "name": "Nature's Claim",
+      "count": 1
+    },
+    {
+      "name": "Patron of the Arts",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Rancor",
+      "count": 1
+    },
+    {
+      "name": "Rapacious Dragon",
+      "count": 1
+    },
+    {
+      "name": "Reckless Barbarian",
+      "count": 1
+    },
+    {
+      "name": "Renegade Tactics",
+      "count": 1
+    },
+    {
+      "name": "Return to Nature",
+      "count": 1
+    },
+    {
+      "name": "Scaled Nurturer",
+      "count": 1
+    },
+    {
+      "name": "Scion of Ugin",
+      "count": 1
+    },
+    {
+      "name": "Seize the Spoils",
+      "count": 1
+    },
+    {
+      "name": "Silvanus's Invoker",
+      "count": 1
+    },
+    {
+      "name": "Sparktongue Dragon",
+      "count": 1
+    },
+    {
+      "name": "Sticky Fingers",
+      "count": 1
+    },
+    {
+      "name": "Stirring Bard",
+      "count": 1
+    },
+    {
+      "name": "Talons of Wildwood",
+      "count": 1
+    },
+    {
+      "name": "Tavern Brawler",
+      "count": 1
+    },
+    {
+      "name": "Temur Battle Rage",
+      "count": 1
+    },
+    {
+      "name": "Thrill of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Tiamat's Fanatics",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Vorrac Battlehorns",
+      "count": 1
+    },
+    {
+      "name": "You Meet in a Tavern",
+      "count": 1
+    },
+    {
+      "name": "You've Been Caught Stealing",
+      "count": 1
+    },
+    {
+      "name": "Young Red Dragon",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Thrakkus the Butcher",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by catman1132000"
+  ],
+  "hash": "7810a1bef16f9b65",
+  "viewCount": 1215,
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "G": 23,
+      "R": 42
+    },
+    "sourceCounts": {
+      "G": 16,
+      "R": 22
+    },
+    "landCount": 38,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 22
+      },
+      {
+        "name": "Forest",
+        "count": 16
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 63,
+      "totalCardCount": 63,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Dread Linnorm"
+}

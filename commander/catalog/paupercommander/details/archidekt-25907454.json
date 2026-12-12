@@ -1,0 +1,454 @@
+{
+  "id": "archidekt-25907454",
+  "format": "paupercommander",
+  "name": "Dimir Combo",
+  "archetype": "Dimir Combo",
+  "colors": [
+    "B",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aarakocra Sneak",
+    "Arcane Denial",
+    "Arcane Signet",
+    "Archaeomancer",
+    "Azure Fleet Admiral",
+    "Blur",
+    "Brainspoil",
+    "Brainstorm",
+    "Cast Down",
+    "Charcoal Diamond",
+    "Clever Conjurer",
+    "Cloud of Faeries",
+    "Command Tower",
+    "Contaminated Aquifer",
+    "Counterspell",
+    "Dimir Aqueduct",
+    "Dimir Guildmage",
+    "Dimir House Guard",
+    "Dimir Infiltrator",
+    "Dimir Signet",
+    "Displace",
+    "Dizzy Spell",
+    "Doom Blade",
+    "Drift of Phantasms",
+    "Everflowing Chalice",
+    "Expedition Map",
+    "Fall from Favor",
+    "Feed the Swarm",
+    "Fellwar Stone",
+    "Firemind Vessel",
+    "Fractured Powerstone",
+    "Frantic Search",
+    "Freed from the Real",
+    "Ghostly Flicker",
+    "Gitaxian Probe",
+    "Go for the Throat",
+    "Gush",
+    "High Tide",
+    "Ice Tunnel",
+    "Island",
+    "Leaden Myr",
+    "Lórien Revealed",
+    "Mana Leak",
+    "Memory Lapse",
+    "Merchant Scroll",
+    "Mind Stone",
+    "Mirrorshell Crab",
+    "Muddle the Mixture",
+    "Mystic Sanctuary",
+    "Mystical Teachings",
+    "Negate",
+    "Ornithopter of Paradise",
+    "Peregrine Drake",
+    "Perplex",
+    "Ponder",
+    "Preordain",
+    "Shipwreck Dowser",
+    "Shred Memory",
+    "Silver Myr",
+    "Sisay's Ring",
+    "Sky Diamond",
+    "Snap",
+    "Snuff Out",
+    "Star Compass",
+    "Step Through",
+    "Swamp",
+    "Syphon Mind",
+    "Thorn of the Black Rose",
+    "Thought Vessel",
+    "Troll of Khazad-dûm",
+    "Unable to Scream",
+    "Underdark Explorer",
+    "Ur-Golem's Eye",
+    "Vedalken Aethermage",
+    "Vizier of Tumbling Sands",
+    "Walking Atlas",
+    "Wayfarer's Bauble"
+  ],
+  "event": "Archidekt",
+  "date": "2026-09-01",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/25907454",
+  "mainboard": [
+    {
+      "name": "Aarakocra Sneak",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Azure Fleet Admiral",
+      "count": 1
+    },
+    {
+      "name": "Blur",
+      "count": 1
+    },
+    {
+      "name": "Brainspoil",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Charcoal Diamond",
+      "count": 1
+    },
+    {
+      "name": "Clever Conjurer",
+      "count": 1
+    },
+    {
+      "name": "Cloud of Faeries",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Contaminated Aquifer",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Dimir Aqueduct",
+      "count": 1
+    },
+    {
+      "name": "Dimir House Guard",
+      "count": 1
+    },
+    {
+      "name": "Dimir Infiltrator",
+      "count": 1
+    },
+    {
+      "name": "Dimir Signet",
+      "count": 1
+    },
+    {
+      "name": "Displace",
+      "count": 1
+    },
+    {
+      "name": "Dizzy Spell",
+      "count": 1
+    },
+    {
+      "name": "Doom Blade",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 1
+    },
+    {
+      "name": "Everflowing Chalice",
+      "count": 1
+    },
+    {
+      "name": "Expedition Map",
+      "count": 1
+    },
+    {
+      "name": "Fall from Favor",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Firemind Vessel",
+      "count": 1
+    },
+    {
+      "name": "Fractured Powerstone",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Freed from the Real",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Gush",
+      "count": 1
+    },
+    {
+      "name": "High Tide",
+      "count": 1
+    },
+    {
+      "name": "Ice Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 20
+    },
+    {
+      "name": "Leaden Myr",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Mana Leak",
+      "count": 1
+    },
+    {
+      "name": "Memory Lapse",
+      "count": 1
+    },
+    {
+      "name": "Merchant Scroll",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mirrorshell Crab",
+      "count": 1
+    },
+    {
+      "name": "Muddle the Mixture",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Mystical Teachings",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Peregrine Drake",
+      "count": 1
+    },
+    {
+      "name": "Perplex",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Shipwreck Dowser",
+      "count": 1
+    },
+    {
+      "name": "Shred Memory",
+      "count": 1
+    },
+    {
+      "name": "Silver Myr",
+      "count": 1
+    },
+    {
+      "name": "Sisay's Ring",
+      "count": 1
+    },
+    {
+      "name": "Sky Diamond",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Star Compass",
+      "count": 1
+    },
+    {
+      "name": "Step Through",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 5
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    },
+    {
+      "name": "Thought Vessel",
+      "count": 1
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 1
+    },
+    {
+      "name": "Unable to Scream",
+      "count": 1
+    },
+    {
+      "name": "Underdark Explorer",
+      "count": 1
+    },
+    {
+      "name": "Ur-Golem's Eye",
+      "count": 1
+    },
+    {
+      "name": "Vedalken Aethermage",
+      "count": 1
+    },
+    {
+      "name": "Vizier of Tumbling Sands",
+      "count": 1
+    },
+    {
+      "name": "Walking Atlas",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Dimir Guildmage",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by tayzzer"
+  ],
+  "hash": "d673352f3396ec2e",
+  "viewCount": 1859,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 45,
+      "B": 15
+    },
+    "sourceCounts": {
+      "B": 8,
+      "U": 24
+    },
+    "landCount": 30,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 20
+      },
+      {
+        "name": "Swamp",
+        "count": 5
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 76,
+      "totalCardCount": 76,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Mirrorshell Crab"
+}

@@ -1,0 +1,173 @@
+{
+  "id": "mtgtop8-91557-895254",
+  "format": "pauper",
+  "name": "Reaping the Song",
+  "archetype": "Reaping the Song",
+  "colors": [
+    "B",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Barkform Harvester",
+    "Cabal Ritual",
+    "Chitin Gravestalker",
+    "Conduit Pylons",
+    "Dark Ritual",
+    "Dispel",
+    "Drannith Healer",
+    "Drannith Stinger",
+    "Giant's Boulder",
+    "Horror of the Broken Lands",
+    "Imposing Vantasaur",
+    "Ingot Chewer",
+    "Page, Loose Leaf",
+    "Reaping the Graves",
+    "Rowan's Grim Search",
+    "Songs of the Damned",
+    "Street Wraith",
+    "Surveillance Room",
+    "Swamp",
+    "Vault of Whispers",
+    "Writhing Necromass"
+  ],
+  "event": "Israel Nationals 2026 @ Freak (Tel Aviv, Israel)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91557&d=895254&f=PAU",
+  "mainboard": [
+    {
+      "name": "Cabal Ritual",
+      "count": 4
+    },
+    {
+      "name": "Conduit Pylons",
+      "count": 4
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 4
+    },
+    {
+      "name": "Drannith Healer",
+      "count": 4
+    },
+    {
+      "name": "Drannith Stinger",
+      "count": 4
+    },
+    {
+      "name": "Giant's Boulder",
+      "count": 4
+    },
+    {
+      "name": "Horror of the Broken Lands",
+      "count": 4
+    },
+    {
+      "name": "Imposing Vantasaur",
+      "count": 4
+    },
+    {
+      "name": "Page, Loose Leaf",
+      "count": 4
+    },
+    {
+      "name": "Reaping the Graves",
+      "count": 4
+    },
+    {
+      "name": "Rowan's Grim Search",
+      "count": 4
+    },
+    {
+      "name": "Songs of the Damned",
+      "count": 4
+    },
+    {
+      "name": "Street Wraith",
+      "count": 4
+    },
+    {
+      "name": "Surveillance Room",
+      "count": 4
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Barkform Harvester",
+      "count": 1
+    },
+    {
+      "name": "Chitin Gravestalker",
+      "count": 4
+    },
+    {
+      "name": "Dispel",
+      "count": 2
+    },
+    {
+      "name": "Ingot Chewer",
+      "count": 3
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Writhing Necromass",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "0e6cb32bbff7b789",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 32,
+      "W": 8,
+      "R": 4
+    },
+    "sourceCounts": {
+      "B": 4
+    },
+    "landCount": 12,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Conduit Pylons",
+        "count": 4
+      },
+      {
+        "name": "Surveillance Room",
+        "count": 4
+      },
+      {
+        "name": "Vault of Whispers",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 15,
+      "totalCardCount": 15,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Imposing Vantasaur"
+}

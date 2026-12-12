@@ -1,0 +1,468 @@
+{
+  "id": "archidekt-4927089",
+  "format": "paupercommander",
+  "name": "Kami of Whispered Hopes PDH",
+  "archetype": "Kami of Whispered Hopes PDH",
+  "colors": [
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aquastrand Spider",
+    "Arcane Signet",
+    "Arcane Spyglass",
+    "Avenging Hunter",
+    "Bonder's Ornament",
+    "Brightwood Tracker",
+    "Broken Fall",
+    "Burst of Strength",
+    "Carnivorous Canopy",
+    "Cave of Temptation",
+    "Citanul Woodreaders",
+    "Contagious Vorrac",
+    "Courage in Crisis",
+    "Deepwood Denizen",
+    "Desert of the Indomitable",
+    "Devoted Druid",
+    "Dread Linnorm",
+    "Duskshell Crawler",
+    "Elvish Mystic",
+    "Ent's Fury",
+    "Entourage of Trest",
+    "Evolution Charm",
+    "Experiment One",
+    "Fa'adiyah Seer",
+    "Fertilid",
+    "Forest",
+    "Forge of Heroes",
+    "Gaea's Gift",
+    "Generous Ent",
+    "Groundskeeper",
+    "Haunted Fengraf",
+    "Hunter's Edge",
+    "Implement of Ferocity",
+    "Ivy Lane Denizen",
+    "Jalum Tome",
+    "Kami of Whispered Hopes",
+    "Lifecrafter's Gift",
+    "Lignify",
+    "Llanowar Elves",
+    "Llanowar Visionary",
+    "Magnifying Glass",
+    "Master Chef",
+    "Moss Diamond",
+    "Natural Reclamation",
+    "Network Terminal",
+    "New Horizons",
+    "Nullmage Advocate",
+    "Opal Palace",
+    "Outmuscle",
+    "Pollenbright Druid",
+    "Presence of Gond",
+    "Pridemalkin",
+    "Quirion Ranger",
+    "Scale the Heights",
+    "Scrounging Bandar",
+    "Seeker of Skybreak",
+    "Shinen of Life's Roar",
+    "Silvanus's Invoker",
+    "Simic Initiate",
+    "Slippery Karst",
+    "Smell Fear",
+    "Snake Umbra",
+    "Snakeskin Veil",
+    "Spike Colony",
+    "Spike Drone",
+    "Spike Worker",
+    "Sporeback Troll",
+    "Sprout Swarm",
+    "Stony Strength",
+    "Strider Harness",
+    "Study Hall",
+    "Territorial Scythecat",
+    "The Hunter Maze",
+    "Thirsting Roots",
+    "Tocasia's Dig Site",
+    "Tranquil Thicket",
+    "Tuskguard Captain",
+    "Utopia Vow",
+    "Vivien's Grizzly",
+    "Wildheart Invoker"
+  ],
+  "event": "Archidekt",
+  "date": "2024-04-17",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4927089",
+  "mainboard": [
+    {
+      "name": "Aquastrand Spider",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Arcane Spyglass",
+      "count": 1
+    },
+    {
+      "name": "Avenging Hunter",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Brightwood Tracker",
+      "count": 1
+    },
+    {
+      "name": "Broken Fall",
+      "count": 1
+    },
+    {
+      "name": "Burst of Strength",
+      "count": 1
+    },
+    {
+      "name": "Carnivorous Canopy",
+      "count": 1
+    },
+    {
+      "name": "Cave of Temptation",
+      "count": 1
+    },
+    {
+      "name": "Citanul Woodreaders",
+      "count": 1
+    },
+    {
+      "name": "Contagious Vorrac",
+      "count": 1
+    },
+    {
+      "name": "Courage in Crisis",
+      "count": 1
+    },
+    {
+      "name": "Deepwood Denizen",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Indomitable",
+      "count": 1
+    },
+    {
+      "name": "Devoted Druid",
+      "count": 1
+    },
+    {
+      "name": "Dread Linnorm",
+      "count": 1
+    },
+    {
+      "name": "Duskshell Crawler",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Ent's Fury",
+      "count": 1
+    },
+    {
+      "name": "Entourage of Trest",
+      "count": 1
+    },
+    {
+      "name": "Evolution Charm",
+      "count": 1
+    },
+    {
+      "name": "Experiment One",
+      "count": 1
+    },
+    {
+      "name": "Fa'adiyah Seer",
+      "count": 1
+    },
+    {
+      "name": "Fertilid",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 21
+    },
+    {
+      "name": "Forge of Heroes",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Gift",
+      "count": 1
+    },
+    {
+      "name": "Generous Ent",
+      "count": 1
+    },
+    {
+      "name": "Groundskeeper",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Hunter's Edge",
+      "count": 1
+    },
+    {
+      "name": "Implement of Ferocity",
+      "count": 1
+    },
+    {
+      "name": "Ivy Lane Denizen",
+      "count": 1
+    },
+    {
+      "name": "Jalum Tome",
+      "count": 1
+    },
+    {
+      "name": "Lifecrafter's Gift",
+      "count": 1
+    },
+    {
+      "name": "Lignify",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Visionary",
+      "count": 1
+    },
+    {
+      "name": "Magnifying Glass",
+      "count": 1
+    },
+    {
+      "name": "Master Chef",
+      "count": 1
+    },
+    {
+      "name": "Moss Diamond",
+      "count": 1
+    },
+    {
+      "name": "Natural Reclamation",
+      "count": 1
+    },
+    {
+      "name": "Network Terminal",
+      "count": 1
+    },
+    {
+      "name": "New Horizons",
+      "count": 1
+    },
+    {
+      "name": "Nullmage Advocate",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Outmuscle",
+      "count": 1
+    },
+    {
+      "name": "Pollenbright Druid",
+      "count": 1
+    },
+    {
+      "name": "Presence of Gond",
+      "count": 1
+    },
+    {
+      "name": "Pridemalkin",
+      "count": 1
+    },
+    {
+      "name": "Quirion Ranger",
+      "count": 1
+    },
+    {
+      "name": "Scale the Heights",
+      "count": 1
+    },
+    {
+      "name": "Scrounging Bandar",
+      "count": 1
+    },
+    {
+      "name": "Seeker of Skybreak",
+      "count": 1
+    },
+    {
+      "name": "Shinen of Life's Roar",
+      "count": 1
+    },
+    {
+      "name": "Silvanus's Invoker",
+      "count": 1
+    },
+    {
+      "name": "Simic Initiate",
+      "count": 1
+    },
+    {
+      "name": "Slippery Karst",
+      "count": 1
+    },
+    {
+      "name": "Smell Fear",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Spike Colony",
+      "count": 1
+    },
+    {
+      "name": "Spike Drone",
+      "count": 1
+    },
+    {
+      "name": "Spike Worker",
+      "count": 1
+    },
+    {
+      "name": "Sporeback Troll",
+      "count": 1
+    },
+    {
+      "name": "Sprout Swarm",
+      "count": 1
+    },
+    {
+      "name": "Stony Strength",
+      "count": 1
+    },
+    {
+      "name": "Strider Harness",
+      "count": 1
+    },
+    {
+      "name": "Study Hall",
+      "count": 1
+    },
+    {
+      "name": "Territorial Scythecat",
+      "count": 1
+    },
+    {
+      "name": "The Hunter Maze",
+      "count": 1
+    },
+    {
+      "name": "Thirsting Roots",
+      "count": 1
+    },
+    {
+      "name": "Tocasia's Dig Site",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Tuskguard Captain",
+      "count": 1
+    },
+    {
+      "name": "Utopia Vow",
+      "count": 1
+    },
+    {
+      "name": "Vivien's Grizzly",
+      "count": 1
+    },
+    {
+      "name": "Wildheart Invoker",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Kami of Whispered Hopes",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by nat_content"
+  ],
+  "hash": "05255dd4ac12aae9",
+  "viewCount": 1114,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 61
+    },
+    "sourceCounts": {
+      "G": 25,
+      "C": 3
+    },
+    "landCount": 31,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 21
+      },
+      {
+        "name": "Cave of Temptation",
+        "count": 1
+      },
+      {
+        "name": "Desert of the Indomitable",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 79,
+      "totalCardCount": 79,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Dread Linnorm"
+}

@@ -1,0 +1,499 @@
+{
+  "id": "archidekt-3760504",
+  "format": "paupercommander",
+  "name": "Ramirez DePietro, Pillager PDH",
+  "archetype": "Ramirez DePietro, Pillager PDH",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Accursed Marauder",
+    "Arcane Denial",
+    "Ash Barrens",
+    "Ashes to Ashes",
+    "Azure Fleet Admiral",
+    "Basilisk Gate",
+    "Bigfin Bouncer",
+    "Black Dragon Gate",
+    "Bonder's Ornament",
+    "Burdened Aerialist",
+    "Cave of Temptation",
+    "Changeling Outcast",
+    "Cloud Pirates",
+    "Confound",
+    "Contaminated Aquifer",
+    "Counterspell",
+    "Creeping Bloodsucker",
+    "Crypt Rats",
+    "Deadeye Rig-Hauler",
+    "Deadly Dispute",
+    "Deep Analysis",
+    "Deprive",
+    "Dimir Aqueduct",
+    "Dimir Guildgate",
+    "Diplomatic Immunity",
+    "Eternal Thirst",
+    "Eviscerator's Insight",
+    "Explorer's Scope",
+    "Extract a Confession",
+    "Fade Away",
+    "Feed the Swarm",
+    "Fellwar Stone",
+    "Foil",
+    "Gateway Plaza",
+    "Go for the Throat",
+    "Goldvein Pick",
+    "Gush",
+    "Gutless Plunderer",
+    "Heap Gate",
+    "Hidden Cataract",
+    "Hidden Necropolis",
+    "Honored Heirloom",
+    "Ice Tunnel",
+    "Iguana Parrot",
+    "Into the Roil",
+    "Island",
+    "Kitesail Corsair",
+    "Kitesail Skirmisher",
+    "March of the Drowned",
+    "Mirrorshell Crab",
+    "Mistwalker",
+    "Moonglove Changeling",
+    "Myrkul's Edict",
+    "Mystic Sanctuary",
+    "Network Terminal",
+    "Neurok Stealthsuit",
+    "Oaken Siren",
+    "Overwhelming Remorse",
+    "Path of Ancestry",
+    "Pestilence",
+    "Pirate Peddlers",
+    "Portent",
+    "Ramirez DePietro",
+    "Ramirez DePietro, Pillager",
+    "Resculpt",
+    "Rishadan Cutpurse",
+    "Sea Gate",
+    "Shimmering Grotto",
+    "Siren Lookout",
+    "Siren's Ruse",
+    "Survivors' Encampment",
+    "Swamp",
+    "Syphon Mind",
+    "Talas Explorer",
+    "Talas Lookout",
+    "Talas Scout",
+    "Tendrils of Corruption",
+    "Tithing Blade",
+    "Trove Tracker",
+    "Undying Evil",
+    "Unearth",
+    "Venomous Changeling",
+    "Waterfront District",
+    "Wayfarer's Bauble",
+    "Whispersilk Cloak"
+  ],
+  "event": "Archidekt",
+  "date": "2026-06-28",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/3760504",
+  "mainboard": [
+    {
+      "name": "Accursed Marauder",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Ashes to Ashes",
+      "count": 1
+    },
+    {
+      "name": "Azure Fleet Admiral",
+      "count": 1
+    },
+    {
+      "name": "Basilisk Gate",
+      "count": 1
+    },
+    {
+      "name": "Bigfin Bouncer",
+      "count": 1
+    },
+    {
+      "name": "Black Dragon Gate",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Burdened Aerialist",
+      "count": 1
+    },
+    {
+      "name": "Cave of Temptation",
+      "count": 1
+    },
+    {
+      "name": "Changeling Outcast",
+      "count": 1
+    },
+    {
+      "name": "Cloud Pirates",
+      "count": 1
+    },
+    {
+      "name": "Confound",
+      "count": 1
+    },
+    {
+      "name": "Contaminated Aquifer",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Creeping Bloodsucker",
+      "count": 1
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 1
+    },
+    {
+      "name": "Deadeye Rig-Hauler",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Deprive",
+      "count": 1
+    },
+    {
+      "name": "Dimir Aqueduct",
+      "count": 1
+    },
+    {
+      "name": "Dimir Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Diplomatic Immunity",
+      "count": 1
+    },
+    {
+      "name": "Eternal Thirst",
+      "count": 1
+    },
+    {
+      "name": "Eviscerator's Insight",
+      "count": 1
+    },
+    {
+      "name": "Explorer's Scope",
+      "count": 1
+    },
+    {
+      "name": "Extract a Confession",
+      "count": 1
+    },
+    {
+      "name": "Fade Away",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Foil",
+      "count": 1
+    },
+    {
+      "name": "Gateway Plaza",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Gush",
+      "count": 1
+    },
+    {
+      "name": "Gutless Plunderer",
+      "count": 1
+    },
+    {
+      "name": "Heap Gate",
+      "count": 1
+    },
+    {
+      "name": "Hidden Cataract",
+      "count": 1
+    },
+    {
+      "name": "Hidden Necropolis",
+      "count": 1
+    },
+    {
+      "name": "Honored Heirloom",
+      "count": 1
+    },
+    {
+      "name": "Ice Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Iguana Parrot",
+      "count": 1
+    },
+    {
+      "name": "Into the Roil",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 9
+    },
+    {
+      "name": "Kitesail Corsair",
+      "count": 1
+    },
+    {
+      "name": "Kitesail Skirmisher",
+      "count": 1
+    },
+    {
+      "name": "March of the Drowned",
+      "count": 1
+    },
+    {
+      "name": "Mirrorshell Crab",
+      "count": 1
+    },
+    {
+      "name": "Mistwalker",
+      "count": 1
+    },
+    {
+      "name": "Moonglove Changeling",
+      "count": 1
+    },
+    {
+      "name": "Myrkul's Edict",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Network Terminal",
+      "count": 1
+    },
+    {
+      "name": "Neurok Stealthsuit",
+      "count": 1
+    },
+    {
+      "name": "Oaken Siren",
+      "count": 1
+    },
+    {
+      "name": "Overwhelming Remorse",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Pirate Peddlers",
+      "count": 1
+    },
+    {
+      "name": "Portent",
+      "count": 1
+    },
+    {
+      "name": "Ramirez DePietro",
+      "count": 1
+    },
+    {
+      "name": "Resculpt",
+      "count": 1
+    },
+    {
+      "name": "Rishadan Cutpurse",
+      "count": 1
+    },
+    {
+      "name": "Sea Gate",
+      "count": 1
+    },
+    {
+      "name": "Shimmering Grotto",
+      "count": 1
+    },
+    {
+      "name": "Siren Lookout",
+      "count": 1
+    },
+    {
+      "name": "Siren's Ruse",
+      "count": 1
+    },
+    {
+      "name": "Survivors' Encampment",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 8
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "Talas Explorer",
+      "count": 1
+    },
+    {
+      "name": "Talas Lookout",
+      "count": 1
+    },
+    {
+      "name": "Talas Scout",
+      "count": 1
+    },
+    {
+      "name": "Tendrils of Corruption",
+      "count": 1
+    },
+    {
+      "name": "Tithing Blade",
+      "count": 1
+    },
+    {
+      "name": "Trove Tracker",
+      "count": 1
+    },
+    {
+      "name": "Undying Evil",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Venomous Changeling",
+      "count": 1
+    },
+    {
+      "name": "Waterfront District",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Ramirez DePietro, Pillager",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Budget",
+    "Pirates",
+    "by mnuk90"
+  ],
+  "hash": "e16cbd5152ad9a5f",
+  "viewCount": 1494,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 28,
+      "U": 36
+    },
+    "sourceCounts": {
+      "C": 2,
+      "B": 14,
+      "U": 16
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 9
+      },
+      {
+        "name": "Swamp",
+        "count": 8
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 84,
+      "totalCardCount": 84,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Mirrorshell Crab"
+}

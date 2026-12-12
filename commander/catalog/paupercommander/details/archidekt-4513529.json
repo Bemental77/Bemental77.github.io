@@ -1,0 +1,435 @@
+{
+  "id": "archidekt-4513529",
+  "format": "paupercommander",
+  "name": "Gretchen's Magic Hands",
+  "archetype": "Gretchen's Magic Hands",
+  "colors": [
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Barkform Harvester",
+    "Blighted Burgeoning",
+    "Careful Cultivation",
+    "Cerulean Wisps",
+    "Cloud of Faeries",
+    "Counterspell",
+    "Crashing Drawbridge",
+    "Darksteel Citadel",
+    "Dawn's Reflection",
+    "Daze",
+    "Dispel",
+    "Dramatic Reversal",
+    "Dream's Grip",
+    "Drift of Phantasms",
+    "Echoing Truth",
+    "Elven Cache",
+    "Emerald Charm",
+    "Evanescent Intellect",
+    "Fertile Ground",
+    "Fog",
+    "Forest",
+    "Frantic Search",
+    "Freed from the Real",
+    "Galvanic Alchemist",
+    "Gift of Paradise",
+    "Glittering Frost",
+    "Grafted Growth",
+    "Gretchen Titchwillow",
+    "High Tide",
+    "Imprisoned in the Moon",
+    "Island",
+    "Jaded Response",
+    "Krosan Restorer",
+    "Lull",
+    "Lórien Revealed",
+    "Magic Damper",
+    "Market Festival",
+    "Muddle the Mixture",
+    "Mystic Sanctuary",
+    "Nature's Embrace",
+    "Negate",
+    "Oboro Breezecaller",
+    "Octopus Form",
+    "Opal Palace",
+    "Overgrowth",
+    "Pili-Pala",
+    "Portent Tracker",
+    "Reality Ripple",
+    "Resculpt",
+    "Ringing Strike Mastery",
+    "Season of Renewal",
+    "Secret Door",
+    "Sheltered Aerie",
+    "Shore Up",
+    "Simic Growth Chamber",
+    "Snap",
+    "Spell Pierce",
+    "Step Through",
+    "Stone-Seeder Hierophant",
+    "Strider Harness",
+    "Tidal Bore",
+    "Tolarian Winds",
+    "Twiddle",
+    "Unable to Scream",
+    "Utter Insignificance",
+    "Vedalken Aethermage",
+    "Verdant Haven",
+    "Viridian Longbow",
+    "Vizier of Tumbling Sands",
+    "Voyaging Satyr",
+    "Wild Growth",
+    "Wildheart Invoker"
+  ],
+  "event": "Archidekt",
+  "date": "2026-08-13",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4513529",
+  "mainboard": [
+    {
+      "name": "Barkform Harvester",
+      "count": 1
+    },
+    {
+      "name": "Blighted Burgeoning",
+      "count": 1
+    },
+    {
+      "name": "Careful Cultivation",
+      "count": 1
+    },
+    {
+      "name": "Cerulean Wisps",
+      "count": 1
+    },
+    {
+      "name": "Cloud of Faeries",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Crashing Drawbridge",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Dawn's Reflection",
+      "count": 1
+    },
+    {
+      "name": "Daze",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Dramatic Reversal",
+      "count": 1
+    },
+    {
+      "name": "Dream's Grip",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 1
+    },
+    {
+      "name": "Echoing Truth",
+      "count": 1
+    },
+    {
+      "name": "Elven Cache",
+      "count": 1
+    },
+    {
+      "name": "Emerald Charm",
+      "count": 1
+    },
+    {
+      "name": "Evanescent Intellect",
+      "count": 1
+    },
+    {
+      "name": "Fertile Ground",
+      "count": 1
+    },
+    {
+      "name": "Fog",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 13
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Freed from the Real",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Alchemist",
+      "count": 1
+    },
+    {
+      "name": "Gift of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Glittering Frost",
+      "count": 1
+    },
+    {
+      "name": "Grafted Growth",
+      "count": 1
+    },
+    {
+      "name": "High Tide",
+      "count": 1
+    },
+    {
+      "name": "Imprisoned in the Moon",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 17
+    },
+    {
+      "name": "Jaded Response",
+      "count": 1
+    },
+    {
+      "name": "Krosan Restorer",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Lull",
+      "count": 1
+    },
+    {
+      "name": "Magic Damper",
+      "count": 1
+    },
+    {
+      "name": "Market Festival",
+      "count": 1
+    },
+    {
+      "name": "Muddle the Mixture",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Nature's Embrace",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Oboro Breezecaller",
+      "count": 1
+    },
+    {
+      "name": "Octopus Form",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Overgrowth",
+      "count": 1
+    },
+    {
+      "name": "Pili-Pala",
+      "count": 1
+    },
+    {
+      "name": "Portent Tracker",
+      "count": 1
+    },
+    {
+      "name": "Reality Ripple",
+      "count": 1
+    },
+    {
+      "name": "Resculpt",
+      "count": 1
+    },
+    {
+      "name": "Ringing Strike Mastery",
+      "count": 1
+    },
+    {
+      "name": "Season of Renewal",
+      "count": 1
+    },
+    {
+      "name": "Secret Door",
+      "count": 1
+    },
+    {
+      "name": "Sheltered Aerie",
+      "count": 1
+    },
+    {
+      "name": "Shore Up",
+      "count": 1
+    },
+    {
+      "name": "Simic Growth Chamber",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Step Through",
+      "count": 1
+    },
+    {
+      "name": "Stone-Seeder Hierophant",
+      "count": 1
+    },
+    {
+      "name": "Strider Harness",
+      "count": 1
+    },
+    {
+      "name": "Tidal Bore",
+      "count": 1
+    },
+    {
+      "name": "Tolarian Winds",
+      "count": 1
+    },
+    {
+      "name": "Twiddle",
+      "count": 1
+    },
+    {
+      "name": "Unable to Scream",
+      "count": 1
+    },
+    {
+      "name": "Utter Insignificance",
+      "count": 1
+    },
+    {
+      "name": "Vedalken Aethermage",
+      "count": 1
+    },
+    {
+      "name": "Verdant Haven",
+      "count": 1
+    },
+    {
+      "name": "Viridian Longbow",
+      "count": 1
+    },
+    {
+      "name": "Vizier of Tumbling Sands",
+      "count": 1
+    },
+    {
+      "name": "Voyaging Satyr",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    },
+    {
+      "name": "Wildheart Invoker",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Gretchen Titchwillow",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Combo",
+    "Counterspells",
+    "Tap/Untap",
+    "by Gordge"
+  ],
+  "hash": "202af468e32a9371",
+  "viewCount": 4804,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 26,
+      "U": 41
+    },
+    "sourceCounts": {
+      "C": 1,
+      "G": 14,
+      "U": 19
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 17
+      },
+      {
+        "name": "Forest",
+        "count": 13
+      },
+      {
+        "name": "Darksteel Citadel",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 71,
+      "totalCardCount": 71,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lórien Revealed"
+}

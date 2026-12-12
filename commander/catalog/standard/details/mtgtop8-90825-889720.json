@@ -1,0 +1,219 @@
+{
+  "id": "mtgtop8-90825-889720",
+  "format": "standard",
+  "name": "Izzet Spellementals",
+  "archetype": "Izzet Spellementals",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Broadside Barrage",
+    "Burst Lightning",
+    "Eddymurk Crab",
+    "Fire Magic",
+    "Get Out",
+    "Great Hall of the Biblioplex",
+    "Hearth Elemental",
+    "Hydro-Man, Fluid Felon",
+    "Impractical Joke",
+    "Island",
+    "Opt",
+    "Prismari Charm",
+    "Return the Favor",
+    "Riverpyre Verge",
+    "Sear",
+    "Sleight of Hand",
+    "Soul-Guide Lantern",
+    "Spell Pierce",
+    "Spell Snare",
+    "Spirebluff Canal",
+    "Steam Vents",
+    "Sunderflock",
+    "Thundering Falls",
+    "Torch the Tower",
+    "Traumatic Critique",
+    "Winternight Stories"
+  ],
+  "event": "$uper $unday ReCQ 9:30am @ SCG CON Baltimore",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90825&d=889720&f=ST",
+  "mainboard": [
+    {
+      "name": "Burst Lightning",
+      "count": 3
+    },
+    {
+      "name": "Eddymurk Crab",
+      "count": 4
+    },
+    {
+      "name": "Get Out",
+      "count": 2
+    },
+    {
+      "name": "Great Hall of the Biblioplex",
+      "count": 1
+    },
+    {
+      "name": "Hearth Elemental",
+      "count": 4
+    },
+    {
+      "name": "Impractical Joke",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 6
+    },
+    {
+      "name": "Opt",
+      "count": 4
+    },
+    {
+      "name": "Prismari Charm",
+      "count": 4
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 4
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 4
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Sunderflock",
+      "count": 4
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Traumatic Critique",
+      "count": 3
+    },
+    {
+      "name": "Winternight Stories",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Broadside Barrage",
+      "count": 1
+    },
+    {
+      "name": "Fire Magic",
+      "count": 1
+    },
+    {
+      "name": "Get Out",
+      "count": 1
+    },
+    {
+      "name": "Hydro-Man, Fluid Felon",
+      "count": 3
+    },
+    {
+      "name": "Return the Favor",
+      "count": 1
+    },
+    {
+      "name": "Sear",
+      "count": 1
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Spell Snare",
+      "count": 1
+    },
+    {
+      "name": "Torch the Tower",
+      "count": 1
+    },
+    {
+      "name": "Winternight Stories",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "5330cd80f87b681b",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 20,
+      "U": 41
+    },
+    "sourceCounts": {
+      "U": 19,
+      "R": 13
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 6
+      },
+      {
+        "name": "Riverpyre Verge",
+        "count": 4
+      },
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Sunderflock"
+}

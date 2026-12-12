@@ -1,0 +1,240 @@
+{
+  "id": "mtgtop8-91085-891776",
+  "format": "legacy",
+  "name": "Boros Aggro",
+  "archetype": "Boros Aggro",
+  "colors": [
+    "C",
+    "G",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-major-events"
+  ],
+  "cardNames": [
+    "Abrade",
+    "Ajani, Nacatl Pariah",
+    "Amped Raptor",
+    "Arid Mesa",
+    "Containment Priest",
+    "Disruptor Flute",
+    "Elegant Parlor",
+    "Forth Eorlingas!",
+    "Gaddock Teeg",
+    "Goblin Bombardment",
+    "Guide of Souls",
+    "Karakas",
+    "Lazotep Quarry",
+    "Lush Portico",
+    "Marsh Flats",
+    "Mountain",
+    "Ocelot Pride",
+    "Once Upon a Time",
+    "Phlage, Titan of Fire's Fury",
+    "Plains",
+    "Plateau",
+    "Price of Progress",
+    "Pyroblast",
+    "Sand Scout",
+    "Savannah",
+    "Static Prison",
+    "Sunbaked Canyon",
+    "Surgical Extraction",
+    "Swords to Plowshares",
+    "Thalia, Guardian of Thraben",
+    "Voice of Victory",
+    "Wasteland",
+    "Windswept Heath"
+  ],
+  "event": "Gones Fire 2026 @ Brindas (France)",
+  "date": "2026-09-19",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91085&d=891776&f=LE",
+  "mainboard": [
+    {
+      "name": "Ajani, Nacatl Pariah",
+      "count": 4
+    },
+    {
+      "name": "Amped Raptor",
+      "count": 4
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 4
+    },
+    {
+      "name": "Elegant Parlor",
+      "count": 1
+    },
+    {
+      "name": "Forth Eorlingas!",
+      "count": 1
+    },
+    {
+      "name": "Goblin Bombardment",
+      "count": 2
+    },
+    {
+      "name": "Guide of Souls",
+      "count": 4
+    },
+    {
+      "name": "Karakas",
+      "count": 2
+    },
+    {
+      "name": "Lazotep Quarry",
+      "count": 2
+    },
+    {
+      "name": "Lush Portico",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 2
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Ocelot Pride",
+      "count": 4
+    },
+    {
+      "name": "Once Upon a Time",
+      "count": 3
+    },
+    {
+      "name": "Phlage, Titan of Fire's Fury",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Plateau",
+      "count": 2
+    },
+    {
+      "name": "Sand Scout",
+      "count": 3
+    },
+    {
+      "name": "Savannah",
+      "count": 1
+    },
+    {
+      "name": "Static Prison",
+      "count": 2
+    },
+    {
+      "name": "Sunbaked Canyon",
+      "count": 1
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 4
+    },
+    {
+      "name": "Thalia, Guardian of Thraben",
+      "count": 1
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 4
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 2
+    },
+    {
+      "name": "Containment Priest",
+      "count": 2
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 1
+    },
+    {
+      "name": "Gaddock Teeg",
+      "count": 3
+    },
+    {
+      "name": "Price of Progress",
+      "count": 3
+    },
+    {
+      "name": "Pyroblast",
+      "count": 2
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "149bdb0bb7526b7d",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 28,
+      "R": 8,
+      "G": 3
+    },
+    "sourceCounts": {
+      "R": 5,
+      "W": 10,
+      "G": 2,
+      "C": 4
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Arid Mesa",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      },
+      {
+        "name": "Karakas",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 26,
+      "totalCardCount": 26,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Phlage, Titan of Fire's Fury"
+}

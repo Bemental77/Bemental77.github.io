@@ -1,0 +1,233 @@
+{
+  "id": "mtgtop8-91415-894298",
+  "format": "legacy",
+  "name": "Dimir Tempo",
+  "archetype": "Dimir Tempo",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Barrowgoyf",
+    "Bilbo, Thief in the Night",
+    "Brainstorm",
+    "Brazen Borrower",
+    "Consign to Memory",
+    "Daze",
+    "Engineered Explosives",
+    "Fatal Push",
+    "Flow State",
+    "Force of Negation",
+    "Force of Will",
+    "Hydroblast",
+    "Island",
+    "Kaito, Bane of Nightmares",
+    "Long Goodbye",
+    "Misty Rainforest",
+    "Murktide Regent",
+    "Nihil Spellbomb",
+    "Null Rod",
+    "Orcish Bowmasters",
+    "Polluted Delta",
+    "Ponder",
+    "Scalding Tarn",
+    "Sheoldred's Edict",
+    "Swamp",
+    "Tamiyo, Inquisitive Student",
+    "Thoughtseize",
+    "Undercity Sewers",
+    "Underground Sea",
+    "Verdant Catacombs",
+    "Wasteland"
+  ],
+  "event": "Charlotte League Season 3 Week 13 @ Parker Banner Kent Wayne (Cornelius, NC)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91415&d=894298&f=LE",
+  "mainboard": [
+    {
+      "name": "Bilbo, Thief in the Night",
+      "count": 2
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Brazen Borrower",
+      "count": 1
+    },
+    {
+      "name": "Daze",
+      "count": 3
+    },
+    {
+      "name": "Fatal Push",
+      "count": 3
+    },
+    {
+      "name": "Flow State",
+      "count": 3
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Kaito, Bane of Nightmares",
+      "count": 2
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 2
+    },
+    {
+      "name": "Murktide Regent",
+      "count": 2
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 4
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 4
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Sheoldred's Edict",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo, Inquisitive Student",
+      "count": 4
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Underground Sea",
+      "count": 4
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 1
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Barrowgoyf",
+      "count": 2
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Engineered Explosives",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Hydroblast",
+      "count": 2
+    },
+    {
+      "name": "Long Goodbye",
+      "count": 1
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 2
+    },
+    {
+      "name": "Null Rod",
+      "count": 1
+    },
+    {
+      "name": "Sheoldred's Edict",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "aa1757a83f508f05",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 37,
+      "B": 14
+    },
+    "sourceCounts": {
+      "U": 6,
+      "B": 6,
+      "C": 4
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "U",
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Polluted Delta",
+        "count": 4
+      },
+      {
+        "name": "Underground Sea",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Murktide Regent"
+}

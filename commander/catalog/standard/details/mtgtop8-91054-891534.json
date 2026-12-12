@@ -1,0 +1,216 @@
+{
+  "id": "mtgtop8-91054-891534",
+  "format": "standard",
+  "name": "Dimir Aggro",
+  "archetype": "Dimir Aggro",
+  "colors": [
+    "B",
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Annul",
+    "Bitter Triumph",
+    "Cecil, Dark Knight",
+    "Day of Black Sun",
+    "Disdainful Stroke",
+    "Dream Beavers",
+    "Duress",
+    "Enduring Curiosity",
+    "Flashfreeze",
+    "Floodpits Drowner",
+    "Gloomlake Verge",
+    "Hidden Lair",
+    "Island",
+    "Kaito, Bane of Nightmares",
+    "Nowhere to Run",
+    "Requiting Hex",
+    "Restless Reef",
+    "Shoot the Sheriff",
+    "Soulstone Sanctuary",
+    "Spell Snare",
+    "Spyglass Siren",
+    "Strategic Betrayal",
+    "Swamp",
+    "The Wondrous Wasp",
+    "Wan Shi Tong, Librarian",
+    "Watery Grave",
+    "We Say Thee Nay!"
+  ],
+  "event": "Champions Cup Store Qualifier @ Omiya (Japan)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91054&d=891534&f=ST",
+  "mainboard": [
+    {
+      "name": "Bitter Triumph",
+      "count": 2
+    },
+    {
+      "name": "Cecil, Dark Knight",
+      "count": 1
+    },
+    {
+      "name": "Dream Beavers",
+      "count": 4
+    },
+    {
+      "name": "Enduring Curiosity",
+      "count": 4
+    },
+    {
+      "name": "Floodpits Drowner",
+      "count": 4
+    },
+    {
+      "name": "Gloomlake Verge",
+      "count": 4
+    },
+    {
+      "name": "Hidden Lair",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 5
+    },
+    {
+      "name": "Kaito, Bane of Nightmares",
+      "count": 4
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 4
+    },
+    {
+      "name": "Restless Reef",
+      "count": 2
+    },
+    {
+      "name": "Shoot the Sheriff",
+      "count": 2
+    },
+    {
+      "name": "Soulstone Sanctuary",
+      "count": 2
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "Spyglass Siren",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 4
+    },
+    {
+      "name": "The Wondrous Wasp",
+      "count": 2
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 1
+    },
+    {
+      "name": "Watery Grave",
+      "count": 4
+    },
+    {
+      "name": "We Say Thee Nay!",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 1
+    },
+    {
+      "name": "Day of Black Sun",
+      "count": 2
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 2
+    },
+    {
+      "name": "Nowhere to Run",
+      "count": 1
+    },
+    {
+      "name": "Spell Snare",
+      "count": 1
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 3
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "e43ce2f6aa698351",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 17,
+      "U": 28
+    },
+    "sourceCounts": {
+      "B": 14,
+      "U": 15,
+      "C": 2
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 5
+      },
+      {
+        "name": "Gloomlake Verge",
+        "count": 4
+      },
+      {
+        "name": "Swamp",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Enduring Curiosity"
+}

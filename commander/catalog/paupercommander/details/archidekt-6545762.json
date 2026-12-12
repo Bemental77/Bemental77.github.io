@@ -1,0 +1,338 @@
+{
+  "id": "archidekt-6545762",
+  "format": "paupercommander",
+  "name": "Slime Against Humanity PDH",
+  "archetype": "Slime Against Humanity PDH",
+  "colors": [
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arcane Signet",
+    "Ash Barrens",
+    "Avenging Druid",
+    "Bonder's Ornament",
+    "Broken Fall",
+    "Chronic Flooding",
+    "Cloak of the Bat",
+    "Command Tower",
+    "Cultivate",
+    "Deep Analysis",
+    "Deep Freeze",
+    "Deepwood Denizen",
+    "Deranged Assistant",
+    "Distant Melody",
+    "Dramatic Accusation",
+    "Eureka Moment",
+    "Fa'adiyah Seer",
+    "Fallaji Archaeologist",
+    "Foresight",
+    "Forest",
+    "Frantic Search",
+    "Generous Ent",
+    "Ghost of Ramirez DePietro",
+    "Goggles of Night",
+    "Greater Tanuki",
+    "Hidden Cataract",
+    "Hidden Nursery",
+    "Hieroglyphic Illumination",
+    "Island",
+    "Kodama's Reach",
+    "Lignify",
+    "Lonely Sandbar",
+    "Lórien Revealed",
+    "Mystic Sanctuary",
+    "Nature's Lore",
+    "Nullmage Advocate",
+    "Pick Your Poison",
+    "Pieces of the Puzzle",
+    "Remote Isle",
+    "Rimewood Falls",
+    "Satyr Wayfinder",
+    "Shard of Broken Glass",
+    "Simic Growth Chamber",
+    "Skyshroud Claim",
+    "Slime Against Humanity",
+    "Slippery Karst",
+    "Slurrk, All-Ingesting",
+    "Tangled Islet",
+    "Tocasia's Dig Site",
+    "Tranquil Thicket",
+    "Whispersilk Cloak",
+    "Windrider Wizard",
+    "Witness Protection"
+  ],
+  "event": "Archidekt",
+  "date": "2024-10-15",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/6545762",
+  "mainboard": [
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Avenging Druid",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Broken Fall",
+      "count": 1
+    },
+    {
+      "name": "Chronic Flooding",
+      "count": 1
+    },
+    {
+      "name": "Cloak of the Bat",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Deep Freeze",
+      "count": 1
+    },
+    {
+      "name": "Deepwood Denizen",
+      "count": 1
+    },
+    {
+      "name": "Deranged Assistant",
+      "count": 1
+    },
+    {
+      "name": "Distant Melody",
+      "count": 1
+    },
+    {
+      "name": "Dramatic Accusation",
+      "count": 1
+    },
+    {
+      "name": "Eureka Moment",
+      "count": 1
+    },
+    {
+      "name": "Fa'adiyah Seer",
+      "count": 1
+    },
+    {
+      "name": "Fallaji Archaeologist",
+      "count": 1
+    },
+    {
+      "name": "Foresight",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 10
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Generous Ent",
+      "count": 1
+    },
+    {
+      "name": "Goggles of Night",
+      "count": 1
+    },
+    {
+      "name": "Greater Tanuki",
+      "count": 1
+    },
+    {
+      "name": "Hidden Cataract",
+      "count": 1
+    },
+    {
+      "name": "Hidden Nursery",
+      "count": 1
+    },
+    {
+      "name": "Hieroglyphic Illumination",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 9
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Lignify",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Nature's Lore",
+      "count": 1
+    },
+    {
+      "name": "Nullmage Advocate",
+      "count": 1
+    },
+    {
+      "name": "Pick Your Poison",
+      "count": 1
+    },
+    {
+      "name": "Pieces of the Puzzle",
+      "count": 1
+    },
+    {
+      "name": "Remote Isle",
+      "count": 1
+    },
+    {
+      "name": "Rimewood Falls",
+      "count": 1
+    },
+    {
+      "name": "Satyr Wayfinder",
+      "count": 1
+    },
+    {
+      "name": "Shard of Broken Glass",
+      "count": 1
+    },
+    {
+      "name": "Simic Growth Chamber",
+      "count": 1
+    },
+    {
+      "name": "Skyshroud Claim",
+      "count": 1
+    },
+    {
+      "name": "Slime Against Humanity",
+      "count": 31
+    },
+    {
+      "name": "Slippery Karst",
+      "count": 1
+    },
+    {
+      "name": "Tangled Islet",
+      "count": 1
+    },
+    {
+      "name": "Tocasia's Dig Site",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Windrider Wizard",
+      "count": 1
+    },
+    {
+      "name": "Witness Protection",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Ghost of Ramirez DePietro",
+      "count": 1
+    },
+    {
+      "name": "Slurrk, All-Ingesting",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by nat_content"
+  ],
+  "hash": "123141477251cc57",
+  "viewCount": 3348,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 47,
+      "U": 17
+    },
+    "sourceCounts": {
+      "C": 2,
+      "G": 16,
+      "U": 16
+    },
+    "landCount": 32,
+    "predominantColors": [
+      "G",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 10
+      },
+      {
+        "name": "Island",
+        "count": 9
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 51,
+      "totalCardCount": 51,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Generous Ent"
+}

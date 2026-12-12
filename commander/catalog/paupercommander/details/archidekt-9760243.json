@@ -1,0 +1,436 @@
+{
+  "id": "archidekt-9760243",
+  "format": "paupercommander",
+  "name": "Pauper Dargo/Kediss (Big Red Beats)",
+  "archetype": "Pauper Dargo/Kediss (Big Red Beats)",
+  "colors": [
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Alchemist's Vial",
+    "Ancestors' Aid",
+    "Arcane Signet",
+    "Beamtown Beatstick",
+    "Blazing Crescendo",
+    "Bonesplitter",
+    "Brute Force",
+    "Buccaneer's Bravado",
+    "Built to Smash",
+    "Chain Lightning",
+    "Chromatic Star",
+    "Conjurer's Bauble",
+    "Dargo, the Shipwrecker",
+    "Darksteel Citadel",
+    "Demand Answers",
+    "Desert of the Fervent",
+    "Elsewhere Flask",
+    "Faithless Looting",
+    "Fellwar Stone",
+    "Fire Diamond",
+    "Flayer Husk",
+    "Fling",
+    "Forgotten Cave",
+    "Furious Bellow",
+    "Gilded Pinions",
+    "Glimmerlight",
+    "Gold Pan",
+    "Golden Egg",
+    "Goldhound",
+    "Goldvein Pick",
+    "Grabby Giant",
+    "Great Furnace",
+    "Ichor Wellspring",
+    "Implement of Combustion",
+    "Impulsive Pilferer",
+    "Infuriate",
+    "Instant Ramen",
+    "Kediss, Emberclaw Familiar",
+    "Kuldotha Rebirth",
+    "Lembas",
+    "Lightning Bolt",
+    "Lotus Petal",
+    "Makeshift Munitions",
+    "Mind Stone",
+    "Mountain",
+    "Mouser Attack!",
+    "Omni-Cheese Pizza",
+    "Prismatic Lens",
+    "Prized Statue",
+    "Prophetic Prism",
+    "Pyrite Spellbomb",
+    "Pyroblast",
+    "Raking Claws",
+    "Raze the Effigy",
+    "Reckless Impulse",
+    "Red Elemental Blast",
+    "Siege Smash",
+    "Skirk Prospector",
+    "Sleeper Dart",
+    "Smoldering Crater",
+    "Spare Supplies",
+    "Sudden Breakthrough",
+    "Temur Battle Rage",
+    "Terrarion",
+    "Ticket Tortoise",
+    "Titan's Strength",
+    "Voldaren Epicure",
+    "Wedding Invitation",
+    "Wizard's Rockets",
+    "Wrenn's Resolve",
+    "You've Been Caught Stealing",
+    "Young Red Dragon"
+  ],
+  "event": "Archidekt",
+  "date": "2026-05-16",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/9760243",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Alchemist's Vial",
+      "count": 1
+    },
+    {
+      "name": "Ancestors' Aid",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Beamtown Beatstick",
+      "count": 1
+    },
+    {
+      "name": "Blazing Crescendo",
+      "count": 1
+    },
+    {
+      "name": "Bonesplitter",
+      "count": 1
+    },
+    {
+      "name": "Brute Force",
+      "count": 1
+    },
+    {
+      "name": "Buccaneer's Bravado",
+      "count": 1
+    },
+    {
+      "name": "Built to Smash",
+      "count": 1
+    },
+    {
+      "name": "Chain Lightning",
+      "count": 1
+    },
+    {
+      "name": "Chromatic Star",
+      "count": 1
+    },
+    {
+      "name": "Conjurer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Demand Answers",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Fervent",
+      "count": 1
+    },
+    {
+      "name": "Elsewhere Flask",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Fire Diamond",
+      "count": 1
+    },
+    {
+      "name": "Flayer Husk",
+      "count": 1
+    },
+    {
+      "name": "Fling",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Furious Bellow",
+      "count": 1
+    },
+    {
+      "name": "Gilded Pinions",
+      "count": 1
+    },
+    {
+      "name": "Glimmerlight",
+      "count": 1
+    },
+    {
+      "name": "Gold Pan",
+      "count": 1
+    },
+    {
+      "name": "Golden Egg",
+      "count": 1
+    },
+    {
+      "name": "Goldhound",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Grabby Giant",
+      "count": 1
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Implement of Combustion",
+      "count": 1
+    },
+    {
+      "name": "Impulsive Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Infuriate",
+      "count": 1
+    },
+    {
+      "name": "Instant Ramen",
+      "count": 1
+    },
+    {
+      "name": "Kuldotha Rebirth",
+      "count": 1
+    },
+    {
+      "name": "Lembas",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Makeshift Munitions",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 28
+    },
+    {
+      "name": "Mouser Attack!",
+      "count": 1
+    },
+    {
+      "name": "Omni-Cheese Pizza",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Lens",
+      "count": 1
+    },
+    {
+      "name": "Prized Statue",
+      "count": 1
+    },
+    {
+      "name": "Prophetic Prism",
+      "count": 1
+    },
+    {
+      "name": "Pyrite Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 1
+    },
+    {
+      "name": "Raking Claws",
+      "count": 1
+    },
+    {
+      "name": "Raze the Effigy",
+      "count": 1
+    },
+    {
+      "name": "Reckless Impulse",
+      "count": 1
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Siege Smash",
+      "count": 1
+    },
+    {
+      "name": "Skirk Prospector",
+      "count": 1
+    },
+    {
+      "name": "Sleeper Dart",
+      "count": 1
+    },
+    {
+      "name": "Smoldering Crater",
+      "count": 1
+    },
+    {
+      "name": "Spare Supplies",
+      "count": 1
+    },
+    {
+      "name": "Sudden Breakthrough",
+      "count": 1
+    },
+    {
+      "name": "Temur Battle Rage",
+      "count": 1
+    },
+    {
+      "name": "Terrarion",
+      "count": 1
+    },
+    {
+      "name": "Ticket Tortoise",
+      "count": 1
+    },
+    {
+      "name": "Titan's Strength",
+      "count": 1
+    },
+    {
+      "name": "Voldaren Epicure",
+      "count": 1
+    },
+    {
+      "name": "Wedding Invitation",
+      "count": 1
+    },
+    {
+      "name": "Wizard's Rockets",
+      "count": 1
+    },
+    {
+      "name": "Wrenn's Resolve",
+      "count": 1
+    },
+    {
+      "name": "You've Been Caught Stealing",
+      "count": 1
+    },
+    {
+      "name": "Young Red Dragon",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Dargo, the Shipwrecker",
+      "count": 1
+    },
+    {
+      "name": "Kediss, Emberclaw Familiar",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Burn",
+    "Glass Cannon",
+    "Voltron",
+    "by Lodusrex"
+  ],
+  "hash": "e692d55935756910",
+  "viewCount": 1001,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 36
+    },
+    "sourceCounts": {
+      "C": 1,
+      "R": 32
+    },
+    "landCount": 33,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 28
+      },
+      {
+        "name": "Darksteel Citadel",
+        "count": 1
+      },
+      {
+        "name": "Desert of the Fervent",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 71,
+      "totalCardCount": 71,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Grabby Giant"
+}

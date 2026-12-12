@@ -1,0 +1,183 @@
+{
+  "id": "mtgtop8-88106-868490",
+  "format": "standard",
+  "name": "Mono Green Landfall",
+  "archetype": "Mono Green Landfall",
+  "colors": [
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Archdruid's Charm",
+    "Ba Sing Se",
+    "Badgermole Cub",
+    "Demolition Field",
+    "Earthbender Ascension",
+    "Escape Tunnel",
+    "Esper Origins",
+    "Fabled Passage",
+    "Forest",
+    "Icetill Explorer",
+    "Llanowar Elves",
+    "Lumbering Worldwagon",
+    "Meltstrider's Resolve",
+    "Mightform Harmonizer",
+    "Mossborn Hydra",
+    "Pawpatch Formation",
+    "Sapling Nursery",
+    "Sazh's Chocobo",
+    "Soul-Guide Lantern",
+    "Surrak, Elusive Hunter"
+  ],
+  "event": "MTGO Showcase Challenge",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=88106&d=868490&f=ST",
+  "mainboard": [
+    {
+      "name": "Archdruid's Charm",
+      "count": 1
+    },
+    {
+      "name": "Ba Sing Se",
+      "count": 3
+    },
+    {
+      "name": "Badgermole Cub",
+      "count": 4
+    },
+    {
+      "name": "Demolition Field",
+      "count": 1
+    },
+    {
+      "name": "Earthbender Ascension",
+      "count": 4
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 4
+    },
+    {
+      "name": "Esper Origins",
+      "count": 4
+    },
+    {
+      "name": "Fabled Passage",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 14
+    },
+    {
+      "name": "Icetill Explorer",
+      "count": 4
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 4
+    },
+    {
+      "name": "Lumbering Worldwagon",
+      "count": 1
+    },
+    {
+      "name": "Meltstrider's Resolve",
+      "count": 3
+    },
+    {
+      "name": "Mightform Harmonizer",
+      "count": 4
+    },
+    {
+      "name": "Sazh's Chocobo",
+      "count": 4
+    },
+    {
+      "name": "Surrak, Elusive Hunter",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Archdruid's Charm",
+      "count": 1
+    },
+    {
+      "name": "Demolition Field",
+      "count": 1
+    },
+    {
+      "name": "Meltstrider's Resolve",
+      "count": 1
+    },
+    {
+      "name": "Mossborn Hydra",
+      "count": 4
+    },
+    {
+      "name": "Pawpatch Formation",
+      "count": 2
+    },
+    {
+      "name": "Sapling Nursery",
+      "count": 3
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    },
+    {
+      "name": "Surrak, Elusive Hunter",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "b2b2d2cffcde1bf2",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 44
+    },
+    "sourceCounts": {
+      "G": 17,
+      "C": 1
+    },
+    "landCount": 26,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 14
+      },
+      {
+        "name": "Escape Tunnel",
+        "count": 4
+      },
+      {
+        "name": "Fabled Passage",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 16,
+      "totalCardCount": 16,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Icetill Explorer"
+}

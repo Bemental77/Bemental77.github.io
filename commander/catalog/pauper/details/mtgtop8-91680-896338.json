@@ -1,0 +1,175 @@
+{
+  "id": "mtgtop8-91680-896338",
+  "format": "pauper",
+  "name": "Elves",
+  "archetype": "Elves",
+  "colors": [
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Avenging Hunter",
+    "Elvish Mystic",
+    "Elvish Vanguard",
+    "Faerie Macabre",
+    "Forest",
+    "Fyndhorn Elves",
+    "Generous Ent",
+    "Gingerbread Cabin",
+    "Gnaw to the Bone",
+    "Lead the Stampede",
+    "Llanowar Elves",
+    "Masked Vandal",
+    "Monstrous Emergence",
+    "Nyxborn Hydra",
+    "Priest of Titania",
+    "Primordial Pachyderm",
+    "Quirion Ranger",
+    "Rooftop Percher",
+    "Sagu Wildling",
+    "Scattershot Archer",
+    "Timberwatch Elf",
+    "Vitu-Ghazi Inspector",
+    "Winding Way"
+  ],
+  "event": "Royale 311 - Play Point",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91680&d=896338&f=PAU",
+  "mainboard": [
+    {
+      "name": "Avenging Hunter",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 2
+    },
+    {
+      "name": "Elvish Vanguard",
+      "count": 3
+    },
+    {
+      "name": "Forest",
+      "count": 13
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 3
+    },
+    {
+      "name": "Generous Ent",
+      "count": 4
+    },
+    {
+      "name": "Gingerbread Cabin",
+      "count": 1
+    },
+    {
+      "name": "Lead the Stampede",
+      "count": 4
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 3
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 4
+    },
+    {
+      "name": "Nyxborn Hydra",
+      "count": 4
+    },
+    {
+      "name": "Priest of Titania",
+      "count": 4
+    },
+    {
+      "name": "Quirion Ranger",
+      "count": 4
+    },
+    {
+      "name": "Sagu Wildling",
+      "count": 2
+    },
+    {
+      "name": "Timberwatch Elf",
+      "count": 4
+    },
+    {
+      "name": "Winding Way",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Faerie Macabre",
+      "count": 2
+    },
+    {
+      "name": "Gnaw to the Bone",
+      "count": 1
+    },
+    {
+      "name": "Monstrous Emergence",
+      "count": 3
+    },
+    {
+      "name": "Primordial Pachyderm",
+      "count": 2
+    },
+    {
+      "name": "Rooftop Percher",
+      "count": 2
+    },
+    {
+      "name": "Scattershot Archer",
+      "count": 2
+    },
+    {
+      "name": "Vitu-Ghazi Inspector",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "62d2c69db88bd573",
+  "manaProfile": {
+    "colors": [
+      "G"
+    ],
+    "pipCounts": {
+      "G": 48
+    },
+    "sourceCounts": {
+      "G": 14
+    },
+    "landCount": 14,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 13
+      },
+      {
+        "name": "Gingerbread Cabin",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 16,
+      "totalCardCount": 16,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Generous Ent"
+}

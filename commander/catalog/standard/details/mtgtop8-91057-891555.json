@@ -1,0 +1,211 @@
+{
+  "id": "mtgtop8-91057-891555",
+  "format": "standard",
+  "name": "Jund Sacrifice",
+  "archetype": "Jund Sacrifice",
+  "colors": [
+    "B",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Biotech Specialist",
+    "Blazemire Verge",
+    "Blood Crypt",
+    "Blooming Marsh",
+    "Callous Inspector",
+    "Chandra, Spark Hunter",
+    "Duress",
+    "Forest",
+    "Gene Pollinator",
+    "Greedy Freebooter",
+    "Guerrilla Gorilla",
+    "Lively Dirge",
+    "Mutagen Man, Living Ooze",
+    "Obsessive Pursuit",
+    "Overgrown Tomb",
+    "Professor Dellian Fel",
+    "Shoot the Sheriff",
+    "Starting Town",
+    "Stomping Ground",
+    "Strategic Betrayal",
+    "Swamp",
+    "The Ooze",
+    "The Sackville-Bagginses",
+    "Tragic Trajectory",
+    "Umbral Collar Zealot",
+    "Vengeful Tracker"
+  ],
+  "event": "The 35th God of Standard Tournament @ TC (Tokyo, Japan)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91057&d=891555&f=ST",
+  "mainboard": [
+    {
+      "name": "Biotech Specialist",
+      "count": 4
+    },
+    {
+      "name": "Blazemire Verge",
+      "count": 3
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 1
+    },
+    {
+      "name": "Blooming Marsh",
+      "count": 4
+    },
+    {
+      "name": "Callous Inspector",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Gene Pollinator",
+      "count": 4
+    },
+    {
+      "name": "Greedy Freebooter",
+      "count": 4
+    },
+    {
+      "name": "Lively Dirge",
+      "count": 4
+    },
+    {
+      "name": "Mutagen Man, Living Ooze",
+      "count": 2
+    },
+    {
+      "name": "Obsessive Pursuit",
+      "count": 4
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 3
+    },
+    {
+      "name": "Shoot the Sheriff",
+      "count": 2
+    },
+    {
+      "name": "Starting Town",
+      "count": 4
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "The Sackville-Bagginses",
+      "count": 4
+    },
+    {
+      "name": "Tragic Trajectory",
+      "count": 3
+    },
+    {
+      "name": "Umbral Collar Zealot",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Chandra, Spark Hunter",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 4
+    },
+    {
+      "name": "Guerrilla Gorilla",
+      "count": 2
+    },
+    {
+      "name": "Professor Dellian Fel",
+      "count": 1
+    },
+    {
+      "name": "Shoot the Sheriff",
+      "count": 1
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 3
+    },
+    {
+      "name": "The Ooze",
+      "count": 1
+    },
+    {
+      "name": "Tragic Trajectory",
+      "count": 1
+    },
+    {
+      "name": "Vengeful Tracker",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "78f6e7d2b6590ee8",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 4,
+      "G": 12,
+      "B": 29
+    },
+    "sourceCounts": {
+      "B": 12,
+      "R": 8,
+      "G": 12
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "B",
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Blooming Marsh",
+        "count": 4
+      },
+      {
+        "name": "Starting Town",
+        "count": 4
+      },
+      {
+        "name": "Stomping Ground",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Biotech Specialist"
+}

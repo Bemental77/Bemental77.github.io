@@ -1,0 +1,445 @@
+{
+  "id": "archidekt-1850322",
+  "format": "paupercommander",
+  "name": "Burning Soldiers",
+  "archetype": "Burning Soldiers",
+  "colors": [
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Ajani's Presence",
+    "Apostle's Blessing",
+    "Blacksmith's Skill",
+    "Blaze Commando",
+    "Blessed Hippogriff",
+    "Boros Fury-Shield",
+    "Boros Garrison",
+    "Cathartic Reunion",
+    "Chain Lightning",
+    "Cloudshift",
+    "Collateral Damage",
+    "Command Tower",
+    "Coordinated Barrage",
+    "Court Street Denizen",
+    "Crimson Fleet Commodore",
+    "Dark-Dweller Oracle",
+    "Desert",
+    "Ephemeral Shields",
+    "Faithless Looting",
+    "Fiery Impulse",
+    "Firebrand Archer",
+    "Flame Jab",
+    "Flame Rift",
+    "Flame Slash",
+    "Galvanic Discharge",
+    "Galvanic Relay",
+    "Glimpse the Impossible",
+    "Goblin War Drums",
+    "Gods Willing",
+    "Grapeshot",
+    "Gut Shot",
+    "Guttersnipe",
+    "Haunted Fengraf",
+    "Impact Tremors",
+    "Incinerate",
+    "Inflame",
+    "Lash Out",
+    "Lightning Bolt",
+    "Lightning Strike",
+    "Loran's Escape",
+    "Mana Geyser",
+    "Massive Raid",
+    "Mob Justice",
+    "Molten Gatekeeper",
+    "Mountain",
+    "Outflank",
+    "Outnumber",
+    "Palace Sentinels",
+    "Plains",
+    "Pyromatics",
+    "Quicksand",
+    "Reckless Abandon",
+    "Reckless Impulse",
+    "Rootborn Defenses",
+    "Scattershot",
+    "Sizzle",
+    "Skewer the Critics",
+    "Smash to Smithereens",
+    "Spare from Evil",
+    "Sunscorched Desert",
+    "Tavern Brawler",
+    "Tectonic Hazard",
+    "Thraben Charm",
+    "Thrill of Possibility",
+    "Thrilling Discovery",
+    "Torch the Tower",
+    "Tormenting Voice",
+    "Wild Guess",
+    "Wildfire Elemental",
+    "Witch's Mark",
+    "Witty Roastmaster",
+    "Your Temple Is Under Attack"
+  ],
+  "event": "Archidekt",
+  "date": "2025-08-31",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/1850322",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Ajani's Presence",
+      "count": 1
+    },
+    {
+      "name": "Apostle's Blessing",
+      "count": 1
+    },
+    {
+      "name": "Blacksmith's Skill",
+      "count": 1
+    },
+    {
+      "name": "Blessed Hippogriff",
+      "count": 1
+    },
+    {
+      "name": "Boros Fury-Shield",
+      "count": 1
+    },
+    {
+      "name": "Boros Garrison",
+      "count": 1
+    },
+    {
+      "name": "Cathartic Reunion",
+      "count": 1
+    },
+    {
+      "name": "Chain Lightning",
+      "count": 1
+    },
+    {
+      "name": "Cloudshift",
+      "count": 1
+    },
+    {
+      "name": "Collateral Damage",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Coordinated Barrage",
+      "count": 1
+    },
+    {
+      "name": "Court Street Denizen",
+      "count": 1
+    },
+    {
+      "name": "Crimson Fleet Commodore",
+      "count": 1
+    },
+    {
+      "name": "Dark-Dweller Oracle",
+      "count": 1
+    },
+    {
+      "name": "Desert",
+      "count": 1
+    },
+    {
+      "name": "Ephemeral Shields",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Fiery Impulse",
+      "count": 1
+    },
+    {
+      "name": "Firebrand Archer",
+      "count": 1
+    },
+    {
+      "name": "Flame Jab",
+      "count": 1
+    },
+    {
+      "name": "Flame Rift",
+      "count": 1
+    },
+    {
+      "name": "Flame Slash",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Discharge",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Relay",
+      "count": 1
+    },
+    {
+      "name": "Glimpse the Impossible",
+      "count": 1
+    },
+    {
+      "name": "Goblin War Drums",
+      "count": 1
+    },
+    {
+      "name": "Gods Willing",
+      "count": 1
+    },
+    {
+      "name": "Grapeshot",
+      "count": 1
+    },
+    {
+      "name": "Gut Shot",
+      "count": 1
+    },
+    {
+      "name": "Guttersnipe",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Impact Tremors",
+      "count": 1
+    },
+    {
+      "name": "Incinerate",
+      "count": 1
+    },
+    {
+      "name": "Inflame",
+      "count": 1
+    },
+    {
+      "name": "Lash Out",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Lightning Strike",
+      "count": 1
+    },
+    {
+      "name": "Loran's Escape",
+      "count": 1
+    },
+    {
+      "name": "Mana Geyser",
+      "count": 1
+    },
+    {
+      "name": "Massive Raid",
+      "count": 1
+    },
+    {
+      "name": "Mob Justice",
+      "count": 1
+    },
+    {
+      "name": "Molten Gatekeeper",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 16
+    },
+    {
+      "name": "Outflank",
+      "count": 1
+    },
+    {
+      "name": "Outnumber",
+      "count": 1
+    },
+    {
+      "name": "Palace Sentinels",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 13
+    },
+    {
+      "name": "Pyromatics",
+      "count": 1
+    },
+    {
+      "name": "Quicksand",
+      "count": 1
+    },
+    {
+      "name": "Reckless Abandon",
+      "count": 1
+    },
+    {
+      "name": "Reckless Impulse",
+      "count": 1
+    },
+    {
+      "name": "Rootborn Defenses",
+      "count": 1
+    },
+    {
+      "name": "Scattershot",
+      "count": 1
+    },
+    {
+      "name": "Sizzle",
+      "count": 1
+    },
+    {
+      "name": "Skewer the Critics",
+      "count": 1
+    },
+    {
+      "name": "Smash to Smithereens",
+      "count": 1
+    },
+    {
+      "name": "Spare from Evil",
+      "count": 1
+    },
+    {
+      "name": "Sunscorched Desert",
+      "count": 1
+    },
+    {
+      "name": "Tavern Brawler",
+      "count": 1
+    },
+    {
+      "name": "Tectonic Hazard",
+      "count": 1
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 1
+    },
+    {
+      "name": "Thrill of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Thrilling Discovery",
+      "count": 1
+    },
+    {
+      "name": "Torch the Tower",
+      "count": 1
+    },
+    {
+      "name": "Tormenting Voice",
+      "count": 1
+    },
+    {
+      "name": "Wild Guess",
+      "count": 1
+    },
+    {
+      "name": "Wildfire Elemental",
+      "count": 1
+    },
+    {
+      "name": "Witch's Mark",
+      "count": 1
+    },
+    {
+      "name": "Witty Roastmaster",
+      "count": 1
+    },
+    {
+      "name": "Your Temple Is Under Attack",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Blaze Commando",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Aggro",
+    "Budget",
+    "Burn",
+    "Casual",
+    "Commander Matters",
+    "Haste",
+    "Soldiers",
+    "Tokens",
+    "by Jho_on"
+  ],
+  "hash": "5dfa8e993fab52c1",
+  "viewCount": 1631,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 51,
+      "W": 19
+    },
+    "sourceCounts": {
+      "R": 17,
+      "W": 14,
+      "C": 4
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 16
+      },
+      {
+        "name": "Plains",
+        "count": 13
+      },
+      {
+        "name": "Boros Garrison",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 72,
+      "totalCardCount": 72,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Mana Geyser"
+}

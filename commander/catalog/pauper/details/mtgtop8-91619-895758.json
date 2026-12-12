@@ -1,0 +1,168 @@
+{
+  "id": "mtgtop8-91619-895758",
+  "format": "pauper",
+  "name": "White Weenie",
+  "archetype": "White Weenie",
+  "colors": [
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Battle Screech",
+    "Dust to Dust",
+    "Eagles of the North",
+    "Holy Light",
+    "Idyllic Grange",
+    "Journey to Nowhere",
+    "Kor Skyfisher",
+    "Leonardo, Big Brother",
+    "Lone Missionary",
+    "Lunarch Veteran",
+    "Martyr of Sands",
+    "Novice Inspector",
+    "Plains",
+    "Prismatic Strands",
+    "Raffine's Informant",
+    "Ramosian Rally",
+    "Spider-Man, Web-Slinger",
+    "Steadfast Unicorn",
+    "Thraben Charm",
+    "Thraben Inspector"
+  ],
+  "event": "LPBi Tappa 4 @ Bear's Lair (Biella, Italy)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91619&d=895758&f=PAU",
+  "mainboard": [
+    {
+      "name": "Battle Screech",
+      "count": 4
+    },
+    {
+      "name": "Eagles of the North",
+      "count": 1
+    },
+    {
+      "name": "Idyllic Grange",
+      "count": 2
+    },
+    {
+      "name": "Journey to Nowhere",
+      "count": 1
+    },
+    {
+      "name": "Kor Skyfisher",
+      "count": 4
+    },
+    {
+      "name": "Leonardo, Big Brother",
+      "count": 3
+    },
+    {
+      "name": "Lone Missionary",
+      "count": 1
+    },
+    {
+      "name": "Lunarch Veteran",
+      "count": 3
+    },
+    {
+      "name": "Novice Inspector",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 17
+    },
+    {
+      "name": "Prismatic Strands",
+      "count": 3
+    },
+    {
+      "name": "Raffine's Informant",
+      "count": 4
+    },
+    {
+      "name": "Ramosian Rally",
+      "count": 2
+    },
+    {
+      "name": "Spider-Man, Web-Slinger",
+      "count": 2
+    },
+    {
+      "name": "Steadfast Unicorn",
+      "count": 1
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 4
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dust to Dust",
+      "count": 4
+    },
+    {
+      "name": "Holy Light",
+      "count": 3
+    },
+    {
+      "name": "Journey to Nowhere",
+      "count": 3
+    },
+    {
+      "name": "Martyr of Sands",
+      "count": 4
+    },
+    {
+      "name": "Prismatic Strands",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "c7eec9929ac72351",
+  "manaProfile": {
+    "colors": [
+      "W"
+    ],
+    "pipCounts": {
+      "W": 45
+    },
+    "sourceCounts": {
+      "W": 19
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 17
+      },
+      {
+        "name": "Idyllic Grange",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Eagles of the North"
+}

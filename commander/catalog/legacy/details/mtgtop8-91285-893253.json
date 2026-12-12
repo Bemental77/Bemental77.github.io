@@ -1,0 +1,275 @@
+{
+  "id": "mtgtop8-91285-893253",
+  "format": "legacy",
+  "name": "Cephalid Breakfast",
+  "archetype": "Cephalid Breakfast",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aether Vial",
+    "Brainstorm",
+    "Cabal Therapy",
+    "Cephalid Illusionist",
+    "Consign to Memory",
+    "Dread Return",
+    "Flooded Strand",
+    "Force of Negation",
+    "Force of Will",
+    "Harbinger of the Seas",
+    "Island",
+    "Jack-o'-Lantern",
+    "Karakas",
+    "Loki, God of Mischief",
+    "Marsh Flats",
+    "Meddling Mage",
+    "Memory's Journey",
+    "Meticulous Archive",
+    "Narcomoeba",
+    "Nomads en-Kor",
+    "Orim's Chant",
+    "Pithing Needle",
+    "Plains",
+    "Polluted Delta",
+    "Prismatic Ending",
+    "Recruiter of the Guard",
+    "Shuko",
+    "Silence",
+    "Spellseeker",
+    "Step Through",
+    "Swords to Plowshares",
+    "Tamiyo, Inquisitive Student",
+    "Thassa's Oracle",
+    "Tolaria",
+    "Undercity Sewers",
+    "Underground Sea",
+    "Urza's Saga",
+    "Witch Enchanter"
+  ],
+  "event": "Quarta \"Road to Valhalla\" League @ Checkpoint (Gallarate, Italy)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91285&d=893253&f=LE",
+  "mainboard": [
+    {
+      "name": "Aether Vial",
+      "count": 4
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Cabal Therapy",
+      "count": 1
+    },
+    {
+      "name": "Cephalid Illusionist",
+      "count": 4
+    },
+    {
+      "name": "Dread Return",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Harbinger of the Seas",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Karakas",
+      "count": 3
+    },
+    {
+      "name": "Loki, God of Mischief",
+      "count": 3
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 3
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 1
+    },
+    {
+      "name": "Narcomoeba",
+      "count": 3
+    },
+    {
+      "name": "Nomads en-Kor",
+      "count": 4
+    },
+    {
+      "name": "Orim's Chant",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 3
+    },
+    {
+      "name": "Prismatic Ending",
+      "count": 1
+    },
+    {
+      "name": "Recruiter of the Guard",
+      "count": 4
+    },
+    {
+      "name": "Shuko",
+      "count": 3
+    },
+    {
+      "name": "Spellseeker",
+      "count": 1
+    },
+    {
+      "name": "Step Through",
+      "count": 4
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 4
+    },
+    {
+      "name": "Tamiyo, Inquisitive Student",
+      "count": 4
+    },
+    {
+      "name": "Thassa's Oracle",
+      "count": 1
+    },
+    {
+      "name": "Tolaria",
+      "count": 1
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Underground Sea",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 4
+    },
+    {
+      "name": "Witch Enchanter",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Jack-o'-Lantern",
+      "count": 1
+    },
+    {
+      "name": "Meddling Mage",
+      "count": 1
+    },
+    {
+      "name": "Memory's Journey",
+      "count": 1
+    },
+    {
+      "name": "Orim's Chant",
+      "count": 1
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Ending",
+      "count": 3
+    },
+    {
+      "name": "Silence",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "535c775948b1b806",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 39,
+      "B": 3,
+      "W": 15
+    },
+    "sourceCounts": {
+      "U": 6,
+      "W": 5,
+      "B": 2,
+      "C": 4
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Urza's Saga",
+        "count": 4
+      },
+      {
+        "name": "Karakas",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 31,
+      "totalCardCount": 31,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Force of Will"
+}

@@ -1,0 +1,174 @@
+{
+  "id": "mtgtop8-91245-892980",
+  "format": "standard",
+  "name": "Mono Green Aggro",
+  "archetype": "Mono Green Aggro",
+  "colors": [
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Ba Sing Se",
+    "Earthbender Ascension",
+    "Escape Tunnel",
+    "Esper Origins",
+    "Fabled Passage",
+    "Forest",
+    "Gigantic Big Bear",
+    "Icetill Explorer",
+    "Keen-Eyed Curator",
+    "Llanowar Elves",
+    "Meltstrider's Resolve",
+    "Mightform Harmonizer",
+    "Mossborn Hydra",
+    "Sapling Nursery",
+    "Sazh's Chocobo",
+    "Shared Roots",
+    "Soul-Guide Lantern",
+    "Surrak, Elusive Hunter",
+    "Torpor Orb",
+    "Warg Tactics"
+  ],
+  "event": "RCQ @ Ítaca (Madrid, Spain)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91245&d=892980&f=ST",
+  "mainboard": [
+    {
+      "name": "Ba Sing Se",
+      "count": 2
+    },
+    {
+      "name": "Earthbender Ascension",
+      "count": 3
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 4
+    },
+    {
+      "name": "Esper Origins",
+      "count": 4
+    },
+    {
+      "name": "Fabled Passage",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 15
+    },
+    {
+      "name": "Icetill Explorer",
+      "count": 4
+    },
+    {
+      "name": "Keen-Eyed Curator",
+      "count": 2
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 4
+    },
+    {
+      "name": "Meltstrider's Resolve",
+      "count": 1
+    },
+    {
+      "name": "Mightform Harmonizer",
+      "count": 3
+    },
+    {
+      "name": "Mossborn Hydra",
+      "count": 4
+    },
+    {
+      "name": "Sapling Nursery",
+      "count": 3
+    },
+    {
+      "name": "Sazh's Chocobo",
+      "count": 4
+    },
+    {
+      "name": "Shared Roots",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Gigantic Big Bear",
+      "count": 2
+    },
+    {
+      "name": "Meltstrider's Resolve",
+      "count": 3
+    },
+    {
+      "name": "Sapling Nursery",
+      "count": 1
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    },
+    {
+      "name": "Surrak, Elusive Hunter",
+      "count": 3
+    },
+    {
+      "name": "Torpor Orb",
+      "count": 2
+    },
+    {
+      "name": "Warg Tactics",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "b4b849f31f6f739a",
+  "manaProfile": {
+    "colors": [
+      "G"
+    ],
+    "pipCounts": {
+      "G": 47
+    },
+    "sourceCounts": {
+      "G": 17
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 15
+      },
+      {
+        "name": "Escape Tunnel",
+        "count": 4
+      },
+      {
+        "name": "Fabled Passage",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 15,
+      "totalCardCount": 15,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Sapling Nursery"
+}

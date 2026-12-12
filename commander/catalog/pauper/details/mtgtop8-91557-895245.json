@@ -1,0 +1,234 @@
+{
+  "id": "mtgtop8-91557-895245",
+  "format": "pauper",
+  "name": "Boros Aggro",
+  "archetype": "Boros Aggro",
+  "colors": [
+    "B",
+    "C",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Den",
+    "Bojuka Bog",
+    "Boros Garrison",
+    "Breath Weapon",
+    "Cleansing Wildfire",
+    "Dispatch",
+    "Dust to Dust",
+    "Electrickery",
+    "Fiery Temper",
+    "Galvanic Blast",
+    "Glint Hawk",
+    "Great Furnace",
+    "Jolted Awake",
+    "Kor Skyfisher",
+    "Lembas",
+    "Lightning Bolt",
+    "Melded Moxite",
+    "Mountain",
+    "Navigator's Compass",
+    "Plains",
+    "Pursue the Past",
+    "Pyroblast",
+    "Ragged Short Spear",
+    "Rally the Peasants",
+    "Return to Dust",
+    "Rustvale Bridge",
+    "Shattered Landscape",
+    "Sneaky Snacker",
+    "Thraben Charm",
+    "Tormod's Crypt",
+    "Wind-Scarred Crag"
+  ],
+  "event": "Israel Nationals 2026 @ Freak (Tel Aviv, Israel)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91557&d=895245&f=PAU",
+  "mainboard": [
+    {
+      "name": "Ancient Den",
+      "count": 3
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Boros Garrison",
+      "count": 1
+    },
+    {
+      "name": "Dispatch",
+      "count": 4
+    },
+    {
+      "name": "Electrickery",
+      "count": 1
+    },
+    {
+      "name": "Fiery Temper",
+      "count": 2
+    },
+    {
+      "name": "Galvanic Blast",
+      "count": 4
+    },
+    {
+      "name": "Glint Hawk",
+      "count": 4
+    },
+    {
+      "name": "Great Furnace",
+      "count": 3
+    },
+    {
+      "name": "Jolted Awake",
+      "count": 2
+    },
+    {
+      "name": "Kor Skyfisher",
+      "count": 4
+    },
+    {
+      "name": "Lembas",
+      "count": 2
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 3
+    },
+    {
+      "name": "Melded Moxite",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Pursue the Past",
+      "count": 2
+    },
+    {
+      "name": "Ragged Short Spear",
+      "count": 4
+    },
+    {
+      "name": "Rally the Peasants",
+      "count": 1
+    },
+    {
+      "name": "Rustvale Bridge",
+      "count": 4
+    },
+    {
+      "name": "Shattered Landscape",
+      "count": 1
+    },
+    {
+      "name": "Sneaky Snacker",
+      "count": 4
+    },
+    {
+      "name": "Wind-Scarred Crag",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Breath Weapon",
+      "count": 2
+    },
+    {
+      "name": "Cleansing Wildfire",
+      "count": 3
+    },
+    {
+      "name": "Dust to Dust",
+      "count": 2
+    },
+    {
+      "name": "Navigator's Compass",
+      "count": 2
+    },
+    {
+      "name": "Pyroblast",
+      "count": 3
+    },
+    {
+      "name": "Return to Dust",
+      "count": 1
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "1d4e7c95aee587d1",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 17,
+      "R": 22,
+      "U": 4,
+      "B": 4
+    },
+    "sourceCounts": {
+      "W": 12,
+      "B": 1,
+      "R": 12,
+      "C": 1
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "W",
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Rustvale Bridge",
+        "count": 4
+      },
+      {
+        "name": "Ancient Den",
+        "count": 3
+      },
+      {
+        "name": "Great Furnace",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Fiery Temper"
+}

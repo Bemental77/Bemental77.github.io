@@ -1,0 +1,419 @@
+{
+  "id": "archidekt-5901613",
+  "format": "paupercommander",
+  "name": "third path iconoclast pauper",
+  "archetype": "third path iconoclast pauper",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Arcane Denial",
+    "Arcane Signet",
+    "Battle Hymn",
+    "Big Score",
+    "Blazing Crescendo",
+    "Bloodwater Entity",
+    "Brainstorm",
+    "Burning Inquiry",
+    "Burning Prophet",
+    "Command Tower",
+    "Commander's Sphere",
+    "Consider",
+    "Counterspell",
+    "Crash Through",
+    "Dynacharge",
+    "End the Festivities",
+    "Erebor Flamesmith",
+    "Expedite",
+    "Faithless Looting",
+    "Fellwar Stone",
+    "Firebrand Archer",
+    "Fists of Flame",
+    "Frantic Search",
+    "Gitaxian Probe",
+    "Goblin Electromancer",
+    "Goblin Wizardry",
+    "Grapeshot",
+    "Ground Rift",
+    "Guttersnipe",
+    "Hazardous Blast",
+    "Icefall",
+    "Impact Tremors",
+    "Island",
+    "Izzet Charm",
+    "Izzet Signet",
+    "Kaervek's Torch",
+    "Kessig Flamebreather",
+    "Kiln Fiend",
+    "Kuldotha Rebirth",
+    "Mana Geyser",
+    "Meeting of Minds",
+    "Meteor Shower",
+    "Mind Stone",
+    "Mountain",
+    "Murmuring Mystic",
+    "Mystic Sanctuary",
+    "Negate",
+    "Ophidian Eye",
+    "Opt",
+    "Ponder",
+    "Preordain",
+    "Quick Study",
+    "Resculpt",
+    "Seething Song",
+    "Shadow Rift",
+    "Slip Through Space",
+    "Snap",
+    "Sonic Assault",
+    "Teach by Example",
+    "Tectonic Hazard",
+    "Third Path Iconoclast",
+    "Thought Scour",
+    "Thought Vessel",
+    "Thrill of Possibility",
+    "Treasure Cruise",
+    "Unexpected Windfall",
+    "Unruly Catapult",
+    "Warlord's Fury",
+    "Wayfarer's Bauble"
+  ],
+  "event": "Archidekt",
+  "date": "2023-11-17",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5901613",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Battle Hymn",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Blazing Crescendo",
+      "count": 1
+    },
+    {
+      "name": "Bloodwater Entity",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Burning Inquiry",
+      "count": 1
+    },
+    {
+      "name": "Burning Prophet",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Consider",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Crash Through",
+      "count": 1
+    },
+    {
+      "name": "Dynacharge",
+      "count": 1
+    },
+    {
+      "name": "End the Festivities",
+      "count": 1
+    },
+    {
+      "name": "Erebor Flamesmith",
+      "count": 1
+    },
+    {
+      "name": "Expedite",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Firebrand Archer",
+      "count": 1
+    },
+    {
+      "name": "Fists of Flame",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Goblin Electromancer",
+      "count": 1
+    },
+    {
+      "name": "Goblin Wizardry",
+      "count": 1
+    },
+    {
+      "name": "Grapeshot",
+      "count": 1
+    },
+    {
+      "name": "Ground Rift",
+      "count": 1
+    },
+    {
+      "name": "Guttersnipe",
+      "count": 1
+    },
+    {
+      "name": "Hazardous Blast",
+      "count": 1
+    },
+    {
+      "name": "Icefall",
+      "count": 1
+    },
+    {
+      "name": "Impact Tremors",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 16
+    },
+    {
+      "name": "Izzet Charm",
+      "count": 1
+    },
+    {
+      "name": "Izzet Signet",
+      "count": 1
+    },
+    {
+      "name": "Kaervek's Torch",
+      "count": 1
+    },
+    {
+      "name": "Kessig Flamebreather",
+      "count": 1
+    },
+    {
+      "name": "Kiln Fiend",
+      "count": 1
+    },
+    {
+      "name": "Kuldotha Rebirth",
+      "count": 1
+    },
+    {
+      "name": "Mana Geyser",
+      "count": 1
+    },
+    {
+      "name": "Meeting of Minds",
+      "count": 1
+    },
+    {
+      "name": "Meteor Shower",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 16
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Ophidian Eye",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Quick Study",
+      "count": 1
+    },
+    {
+      "name": "Resculpt",
+      "count": 1
+    },
+    {
+      "name": "Seething Song",
+      "count": 1
+    },
+    {
+      "name": "Shadow Rift",
+      "count": 1
+    },
+    {
+      "name": "Slip Through Space",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Sonic Assault",
+      "count": 1
+    },
+    {
+      "name": "Teach by Example",
+      "count": 1
+    },
+    {
+      "name": "Tectonic Hazard",
+      "count": 1
+    },
+    {
+      "name": "Thought Scour",
+      "count": 1
+    },
+    {
+      "name": "Thought Vessel",
+      "count": 1
+    },
+    {
+      "name": "Thrill of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Unruly Catapult",
+      "count": 1
+    },
+    {
+      "name": "Warlord's Fury",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Third Path Iconoclast",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Vbooga@yahoo.com"
+  ],
+  "hash": "914d35a5dc90832f",
+  "viewCount": 2611,
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 42,
+      "U": 27
+    },
+    "sourceCounts": {
+      "U": 17,
+      "R": 16
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 16
+      },
+      {
+        "name": "Mountain",
+        "count": 16
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 69,
+      "totalCardCount": 69,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

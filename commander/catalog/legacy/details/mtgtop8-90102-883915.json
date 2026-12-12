@@ -1,0 +1,217 @@
+{
+  "id": "mtgtop8-90102-883915",
+  "format": "legacy",
+  "name": "Monob Helm",
+  "archetype": "Monob Helm",
+  "colors": [
+    "B",
+    "C"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Ancient Tomb",
+    "Barrowgoyf",
+    "Beseech the Mirror",
+    "Chalice of the Void",
+    "Chrome Mox",
+    "Dark Ritual",
+    "Dauthi Voidwalker",
+    "Disruptor Flute",
+    "Fell the Profane",
+    "Helm of Obedience",
+    "Hymn to Tourach",
+    "Karn, the Great Creator",
+    "Leyline of the Void",
+    "Liliana of the Veil",
+    "Opposition Agent",
+    "Orcish Bowmasters",
+    "Pithing Needle",
+    "Sheoldred's Edict",
+    "Sheoldred, the Apocalypse",
+    "Skateboard",
+    "Swamp",
+    "The One Ring",
+    "The Stone Brain",
+    "Thoughtseize",
+    "Toxic Deluge",
+    "Urborg, Tomb of Yawgmoth",
+    "Urza's Saga",
+    "Vault of Whispers"
+  ],
+  "event": "Der Kartenladen: Weekly Event @ MagicBuden (Harburg, Germany)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90102&d=883915&f=LE",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 3
+    },
+    {
+      "name": "Barrowgoyf",
+      "count": 4
+    },
+    {
+      "name": "Beseech the Mirror",
+      "count": 3
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 4
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 4
+    },
+    {
+      "name": "Dauthi Voidwalker",
+      "count": 4
+    },
+    {
+      "name": "Fell the Profane",
+      "count": 4
+    },
+    {
+      "name": "Helm of Obedience",
+      "count": 2
+    },
+    {
+      "name": "Hymn to Tourach",
+      "count": 2
+    },
+    {
+      "name": "Karn, the Great Creator",
+      "count": 1
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 4
+    },
+    {
+      "name": "Liliana of the Veil",
+      "count": 1
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 2
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Sheoldred, the Apocalypse",
+      "count": 1
+    },
+    {
+      "name": "Skateboard",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 4
+    },
+    {
+      "name": "The One Ring",
+      "count": 2
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Urborg, Tomb of Yawgmoth",
+      "count": 2
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 4
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Chalice of the Void",
+      "count": 1
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 4
+    },
+    {
+      "name": "Opposition Agent",
+      "count": 3
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 2
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Sheoldred's Edict",
+      "count": 2
+    },
+    {
+      "name": "The Stone Brain",
+      "count": 1
+    },
+    {
+      "name": "Toxic Deluge",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "aa2c5a5ebdcae400",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C"
+    ],
+    "pipCounts": {
+      "B": 55
+    },
+    "sourceCounts": {
+      "C": 7,
+      "B": 10
+    },
+    "landCount": 17,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 4
+      },
+      {
+        "name": "Urza's Saga",
+        "count": 4
+      },
+      {
+        "name": "Vault of Whispers",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Fell the Profane"
+}

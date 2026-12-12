@@ -1,0 +1,264 @@
+{
+  "id": "mtgtop8-91090-891793",
+  "format": "legacy",
+  "name": "Grixis Control",
+  "archetype": "Grixis Control",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Badlands",
+    "Baleful Strix",
+    "Barrowgoyf",
+    "Brainstorm",
+    "Brazen Borrower",
+    "Consign to Memory",
+    "Damping Sphere",
+    "Dauthi Voidwalker",
+    "Engineered Explosives",
+    "Fatal Push",
+    "Fire Magic",
+    "Flow State",
+    "Force of Negation",
+    "Force of Will",
+    "Hydroblast",
+    "Hymn to Tourach",
+    "Island",
+    "Kaito, Bane of Nightmares",
+    "Lórien Revealed",
+    "Meltdown",
+    "Nihil Spellbomb",
+    "Opposition Agent",
+    "Orcish Bowmasters",
+    "Polluted Delta",
+    "Ponder",
+    "Price of Progress",
+    "Pyroblast",
+    "Scalding Tarn",
+    "Snapcaster Mage",
+    "Swamp",
+    "Tamiyo, Inquisitive Student",
+    "Thoughtseize",
+    "Undercity Sewers",
+    "Underground Sea",
+    "Volcanic Island",
+    "Wasteland"
+  ],
+  "event": "BLL 26-27 - Tappa 3 @ Planet Fun (Rovato, Italy)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91090&d=891793&f=LE",
+  "mainboard": [
+    {
+      "name": "Badlands",
+      "count": 1
+    },
+    {
+      "name": "Baleful Strix",
+      "count": 2
+    },
+    {
+      "name": "Barrowgoyf",
+      "count": 2
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Brazen Borrower",
+      "count": 1
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Flow State",
+      "count": 2
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Hymn to Tourach",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Kaito, Bane of Nightmares",
+      "count": 3
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 4
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 4
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 3
+    },
+    {
+      "name": "Snapcaster Mage",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo, Inquisitive Student",
+      "count": 3
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 3
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Underground Sea",
+      "count": 4
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 1
+    },
+    {
+      "name": "Wasteland",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Barrowgoyf",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Damping Sphere",
+      "count": 1
+    },
+    {
+      "name": "Dauthi Voidwalker",
+      "count": 2
+    },
+    {
+      "name": "Engineered Explosives",
+      "count": 1
+    },
+    {
+      "name": "Fire Magic",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Hydroblast",
+      "count": 1
+    },
+    {
+      "name": "Meltdown",
+      "count": 1
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Opposition Agent",
+      "count": 1
+    },
+    {
+      "name": "Price of Progress",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "60d7d09d679a7422",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 34,
+      "B": 22
+    },
+    "sourceCounts": {
+      "B": 7,
+      "R": 2,
+      "U": 8,
+      "C": 2
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Polluted Delta",
+        "count": 4
+      },
+      {
+        "name": "Underground Sea",
+        "count": 4
+      },
+      {
+        "name": "Scalding Tarn",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 25,
+      "totalCardCount": 25,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Force of Will"
+}

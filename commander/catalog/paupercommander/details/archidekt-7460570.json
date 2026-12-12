@@ -1,0 +1,487 @@
+{
+  "id": "archidekt-7460570",
+  "format": "paupercommander",
+  "name": "Prime Time Crime",
+  "archetype": "Prime Time Crime",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aarakocra Sneak",
+    "Alexi's Cloak",
+    "Arcane Signet",
+    "Ash Barrens",
+    "Audacious Thief",
+    "Azure Fleet Admiral",
+    "Bojuka Bog",
+    "Bonder's Ornament",
+    "Cinderhaze Wretch",
+    "Command Tower",
+    "Compulsive Research",
+    "Contaminated Aquifer",
+    "Crypt Rats",
+    "Cuombajj Witches",
+    "Dark Dabbling",
+    "Deep Analysis",
+    "Desert",
+    "Dimir Aqueduct",
+    "Dimir House Guard",
+    "Dimir Infiltrator",
+    "Dimir Signet",
+    "Diplomatic Immunity",
+    "Drift of Phantasms",
+    "Extract a Confession",
+    "Feed the Swarm",
+    "Fellwar Stone",
+    "Flood",
+    "Foresee",
+    "Gitaxian Probe",
+    "Glasses of Urza",
+    "Gloomfang Mauler",
+    "Go for the Throat",
+    "Hidden Cataract",
+    "Hidden Necropolis",
+    "Honored Heirloom",
+    "Ice Tunnel",
+    "Island",
+    "Jace's Erasure",
+    "Lantern of Revealing",
+    "Lazav, Familiar Stranger",
+    "Lonely Sandbar",
+    "Lórien Revealed",
+    "Marauding Brinefang",
+    "Mirrorshell Crab",
+    "Muddle the Mixture",
+    "Mulldrifter",
+    "Mystic Sanctuary",
+    "Neurok Stealthsuit",
+    "Opal Palace",
+    "Parasitic Impetus",
+    "Path of Ancestry",
+    "Perplex",
+    "Pestilence",
+    "Raven of Fell Omens",
+    "Reaping the Graves",
+    "Relic of Progenitus",
+    "Rhystic Deluge",
+    "Rooftop Assassin",
+    "Secrets of the Golden City",
+    "Seize the Secrets",
+    "Soaring Seacliff",
+    "Soured Springs",
+    "Street Wraith",
+    "Striped Riverwinder",
+    "Swamp",
+    "Syphon Mind",
+    "Theft of Dreams",
+    "Thorn of the Black Rose",
+    "Tidal Terror",
+    "Tragic Slip",
+    "Treasure Cruise",
+    "Trinket Mage",
+    "Troll of Khazad-dûm",
+    "Twisted Abomination",
+    "Underdark Explorer",
+    "Unseal the Necropolis",
+    "Vendetta",
+    "Vicious Battlerager",
+    "Viridian Longbow",
+    "Wayfarer's Bauble",
+    "Whispersilk Cloak",
+    "Windcaller Aven",
+    "You Are Already Dead"
+  ],
+  "event": "Archidekt",
+  "date": "2026-02-04",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/7460570",
+  "mainboard": [
+    {
+      "name": "Aarakocra Sneak",
+      "count": 1
+    },
+    {
+      "name": "Alexi's Cloak",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Audacious Thief",
+      "count": 1
+    },
+    {
+      "name": "Azure Fleet Admiral",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Cinderhaze Wretch",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Compulsive Research",
+      "count": 1
+    },
+    {
+      "name": "Contaminated Aquifer",
+      "count": 1
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 1
+    },
+    {
+      "name": "Cuombajj Witches",
+      "count": 1
+    },
+    {
+      "name": "Dark Dabbling",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Desert",
+      "count": 1
+    },
+    {
+      "name": "Dimir Aqueduct",
+      "count": 1
+    },
+    {
+      "name": "Dimir House Guard",
+      "count": 1
+    },
+    {
+      "name": "Dimir Infiltrator",
+      "count": 1
+    },
+    {
+      "name": "Dimir Signet",
+      "count": 1
+    },
+    {
+      "name": "Diplomatic Immunity",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 1
+    },
+    {
+      "name": "Extract a Confession",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Flood",
+      "count": 1
+    },
+    {
+      "name": "Foresee",
+      "count": 1
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Glasses of Urza",
+      "count": 1
+    },
+    {
+      "name": "Gloomfang Mauler",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Hidden Cataract",
+      "count": 1
+    },
+    {
+      "name": "Hidden Necropolis",
+      "count": 1
+    },
+    {
+      "name": "Honored Heirloom",
+      "count": 1
+    },
+    {
+      "name": "Ice Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 11
+    },
+    {
+      "name": "Jace's Erasure",
+      "count": 1
+    },
+    {
+      "name": "Lantern of Revealing",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Marauding Brinefang",
+      "count": 1
+    },
+    {
+      "name": "Mirrorshell Crab",
+      "count": 1
+    },
+    {
+      "name": "Muddle the Mixture",
+      "count": 1
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Neurok Stealthsuit",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Parasitic Impetus",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Perplex",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Raven of Fell Omens",
+      "count": 1
+    },
+    {
+      "name": "Reaping the Graves",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 1
+    },
+    {
+      "name": "Rhystic Deluge",
+      "count": 1
+    },
+    {
+      "name": "Rooftop Assassin",
+      "count": 1
+    },
+    {
+      "name": "Secrets of the Golden City",
+      "count": 1
+    },
+    {
+      "name": "Seize the Secrets",
+      "count": 1
+    },
+    {
+      "name": "Soaring Seacliff",
+      "count": 1
+    },
+    {
+      "name": "Soured Springs",
+      "count": 1
+    },
+    {
+      "name": "Street Wraith",
+      "count": 1
+    },
+    {
+      "name": "Striped Riverwinder",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 8
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "Theft of Dreams",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    },
+    {
+      "name": "Tidal Terror",
+      "count": 1
+    },
+    {
+      "name": "Tragic Slip",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Trinket Mage",
+      "count": 1
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 1
+    },
+    {
+      "name": "Twisted Abomination",
+      "count": 1
+    },
+    {
+      "name": "Underdark Explorer",
+      "count": 1
+    },
+    {
+      "name": "Unseal the Necropolis",
+      "count": 1
+    },
+    {
+      "name": "Vendetta",
+      "count": 1
+    },
+    {
+      "name": "Vicious Battlerager",
+      "count": 1
+    },
+    {
+      "name": "Viridian Longbow",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Windcaller Aven",
+      "count": 1
+    },
+    {
+      "name": "You Are Already Dead",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Lazav, Familiar Stranger",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Cpt_lowlife"
+  ],
+  "hash": "b40b1c7306ad4fab",
+  "viewCount": 1067,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 34,
+      "B": 32
+    },
+    "sourceCounts": {
+      "C": 2,
+      "B": 14,
+      "U": 19
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 11
+      },
+      {
+        "name": "Swamp",
+        "count": 8
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 82,
+      "totalCardCount": 82,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

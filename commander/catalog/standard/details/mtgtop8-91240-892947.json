@@ -1,0 +1,198 @@
+{
+  "id": "mtgtop8-91240-892947",
+  "format": "standard",
+  "name": "Boros Dwarves",
+  "archetype": "Boros Dwarves",
+  "colors": [
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Basilisk Collar",
+    "Cavern of Souls",
+    "Chainsaw",
+    "Doc Ock's Tentacles",
+    "Dragonfire Blade",
+    "Dwalin, Weaponmaster",
+    "Dwarven Mauler",
+    "Dáin's Company",
+    "Giott, King of the Dwarves",
+    "Inspiring Vantage",
+    "Iron Man Armor",
+    "Kíli the Resourceful",
+    "Lavaspur Boots",
+    "Leyline Axe",
+    "Plains",
+    "Rest in Peace",
+    "Sacred Foundry",
+    "Seam Rip",
+    "Shattered Acolyte",
+    "Sheltered by Ghosts",
+    "Skateboard",
+    "Sunbillow Verge",
+    "Super-Soldier Serum",
+    "The Lonely Mountain",
+    "Thorin, Mountain-king",
+    "Voice of Victory"
+  ],
+  "event": "Champions Cup Store Qualifier @ Yokohama (Japan)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91240&d=892947&f=ST",
+  "mainboard": [
+    {
+      "name": "Basilisk Collar",
+      "count": 2
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 4
+    },
+    {
+      "name": "Dáin's Company",
+      "count": 4
+    },
+    {
+      "name": "Doc Ock's Tentacles",
+      "count": 2
+    },
+    {
+      "name": "Dragonfire Blade",
+      "count": 4
+    },
+    {
+      "name": "Dwalin, Weaponmaster",
+      "count": 2
+    },
+    {
+      "name": "Dwarven Mauler",
+      "count": 4
+    },
+    {
+      "name": "Giott, King of the Dwarves",
+      "count": 2
+    },
+    {
+      "name": "Inspiring Vantage",
+      "count": 4
+    },
+    {
+      "name": "Iron Man Armor",
+      "count": 1
+    },
+    {
+      "name": "Kíli the Resourceful",
+      "count": 4
+    },
+    {
+      "name": "Lavaspur Boots",
+      "count": 2
+    },
+    {
+      "name": "Leyline Axe",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 3
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 4
+    },
+    {
+      "name": "Skateboard",
+      "count": 1
+    },
+    {
+      "name": "Sunbillow Verge",
+      "count": 4
+    },
+    {
+      "name": "Super-Soldier Serum",
+      "count": 1
+    },
+    {
+      "name": "The Lonely Mountain",
+      "count": 4
+    },
+    {
+      "name": "Thorin, Mountain-king",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Chainsaw",
+      "count": 3
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 2
+    },
+    {
+      "name": "Seam Rip",
+      "count": 2
+    },
+    {
+      "name": "Shattered Acolyte",
+      "count": 2
+    },
+    {
+      "name": "Sheltered by Ghosts",
+      "count": 3
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "d8ad8f9a9e96970f",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 16,
+      "W": 13
+    },
+    "sourceCounts": {
+      "R": 16,
+      "W": 15
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Cavern of Souls",
+        "count": 4
+      },
+      {
+        "name": "Inspiring Vantage",
+        "count": 4
+      },
+      {
+        "name": "Sacred Foundry",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Leyline Axe"
+}

@@ -1,0 +1,274 @@
+{
+  "id": "mtgtop8-91431-894409",
+  "format": "legacy",
+  "name": "BUG Control",
+  "archetype": "BUG Control",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Assassin's Trophy",
+    "Baleful Strix",
+    "Barrowgoyf",
+    "Bayou",
+    "Brainstorm",
+    "Carpet of Flowers",
+    "Consign to Memory",
+    "Fatal Push",
+    "Flow State",
+    "Force of Negation",
+    "Force of Will",
+    "Forest",
+    "Hydroblast",
+    "Island",
+    "Kaito, Bane of Nightmares",
+    "Life from the Loam",
+    "Lórien Revealed",
+    "Misty Rainforest",
+    "Nihil Spellbomb",
+    "Null Rod",
+    "Orcish Bowmasters",
+    "Pernicious Deed",
+    "Polluted Delta",
+    "Ponder",
+    "Reanimate",
+    "Sheoldred's Edict",
+    "Surgical Extraction",
+    "Swamp",
+    "Tamiyo, Inquisitive Student",
+    "Thoughtseize",
+    "Toxic Deluge",
+    "Tropical Island",
+    "Undercity Sewers",
+    "Underground Sea",
+    "Uro, Titan of Nature's Wrath",
+    "Veil of Summer",
+    "Verdant Catacombs",
+    "Wasteland",
+    "Witherbloom Command"
+  ],
+  "event": "The One Ring Competition @ TC (Osaka, Japan)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91431&d=894409&f=LE",
+  "mainboard": [
+    {
+      "name": "Assassin's Trophy",
+      "count": 2
+    },
+    {
+      "name": "Baleful Strix",
+      "count": 2
+    },
+    {
+      "name": "Barrowgoyf",
+      "count": 1
+    },
+    {
+      "name": "Bayou",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Fatal Push",
+      "count": 3
+    },
+    {
+      "name": "Flow State",
+      "count": 2
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Kaito, Bane of Nightmares",
+      "count": 2
+    },
+    {
+      "name": "Life from the Loam",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 2
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 4
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 4
+    },
+    {
+      "name": "Ponder",
+      "count": 3
+    },
+    {
+      "name": "Reanimate",
+      "count": 1
+    },
+    {
+      "name": "Sheoldred's Edict",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo, Inquisitive Student",
+      "count": 3
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 3
+    },
+    {
+      "name": "Tropical Island",
+      "count": 2
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Underground Sea",
+      "count": 2
+    },
+    {
+      "name": "Uro, Titan of Nature's Wrath",
+      "count": 2
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 2
+    },
+    {
+      "name": "Wasteland",
+      "count": 3
+    },
+    {
+      "name": "Witherbloom Command",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Carpet of Flowers",
+      "count": 2
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Hydroblast",
+      "count": 1
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Null Rod",
+      "count": 1
+    },
+    {
+      "name": "Pernicious Deed",
+      "count": 1
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 2
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 1
+    },
+    {
+      "name": "Toxic Deluge",
+      "count": 1
+    },
+    {
+      "name": "Veil of Summer",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "f265a6d6fea60e31",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 20,
+      "G": 6,
+      "U": 28
+    },
+    "sourceCounts": {
+      "B": 5,
+      "G": 4,
+      "U": 6,
+      "C": 3
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Polluted Delta",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 3
+      },
+      {
+        "name": "Misty Rainforest",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 29,
+      "totalCardCount": 29,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Force of Will"
+}

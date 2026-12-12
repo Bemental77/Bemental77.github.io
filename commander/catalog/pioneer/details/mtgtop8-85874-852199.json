@@ -1,0 +1,172 @@
+{
+  "id": "mtgtop8-85874-852199",
+  "format": "pioneer",
+  "name": "Mono White Control",
+  "archetype": "Mono White Control",
+  "colors": [
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Blast Zone",
+    "Candy Trail",
+    "Castle Ardenvale",
+    "Day of Judgment",
+    "Demolition Field",
+    "Elegant Parlor",
+    "Emergency Eject",
+    "Erode",
+    "Farewell",
+    "Field of Ruin",
+    "Fountainport",
+    "Get Lost",
+    "High Noon",
+    "Lantern of the Lost",
+    "March of Otherworldly Light",
+    "Mazemind Tome",
+    "Petrified Hamlet",
+    "Plains",
+    "Settle the Wreckage",
+    "Vanish into Eternity"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=85874&d=852199&f=PI",
+  "mainboard": [
+    {
+      "name": "Blast Zone",
+      "count": 2
+    },
+    {
+      "name": "Candy Trail",
+      "count": 4
+    },
+    {
+      "name": "Castle Ardenvale",
+      "count": 4
+    },
+    {
+      "name": "Day of Judgment",
+      "count": 4
+    },
+    {
+      "name": "Demolition Field",
+      "count": 2
+    },
+    {
+      "name": "Elegant Parlor",
+      "count": 2
+    },
+    {
+      "name": "Emergency Eject",
+      "count": 4
+    },
+    {
+      "name": "Erode",
+      "count": 4
+    },
+    {
+      "name": "Farewell",
+      "count": 4
+    },
+    {
+      "name": "Field of Ruin",
+      "count": 2
+    },
+    {
+      "name": "Fountainport",
+      "count": 4
+    },
+    {
+      "name": "Get Lost",
+      "count": 4
+    },
+    {
+      "name": "March of Otherworldly Light",
+      "count": 4
+    },
+    {
+      "name": "Mazemind Tome",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 8
+    },
+    {
+      "name": "Settle the Wreckage",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "High Noon",
+      "count": 4
+    },
+    {
+      "name": "Lantern of the Lost",
+      "count": 2
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 4
+    },
+    {
+      "name": "Vanish into Eternity",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "6eb02e1465cca1a2",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 40
+    },
+    "sourceCounts": {
+      "C": 10,
+      "W": 14,
+      "R": 2
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 8
+      },
+      {
+        "name": "Castle Ardenvale",
+        "count": 4
+      },
+      {
+        "name": "Fountainport",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 16,
+      "totalCardCount": 16,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Farewell"
+}

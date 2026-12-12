@@ -1,0 +1,574 @@
+{
+  "id": "mtgtop8-91470-894666",
+  "format": "commander",
+  "name": "Rograkh + Tymna",
+  "archetype": "Rograkh + Tymna",
+  "colors": [
+    "B",
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ad Nauseam",
+    "Agatha's Soul Cauldron",
+    "Ainok Strike Leader",
+    "Ajani, Nacatl Pariah",
+    "Ancient Tomb",
+    "Angel's Grace",
+    "Arcane Signet",
+    "Arid Mesa",
+    "Badlands",
+    "Beseech the Mirror",
+    "Bloodstained Mire",
+    "Cabal Ritual",
+    "Cavern of Souls",
+    "Chrome Mox",
+    "City of Brass",
+    "City of Traitors",
+    "Command Tower",
+    "Culling the Weak",
+    "Curse of Opulence",
+    "Dark Ritual",
+    "Dauthi Voidwalker",
+    "Deflecting Swat",
+    "Delayed Blast Fireball",
+    "Delney, Streetwise Lookout",
+    "Demonic Tutor",
+    "Diabolic Intent",
+    "Drannith Magistrate",
+    "Dualcaster Mage",
+    "Emergence Zone",
+    "Enlightened Tutor",
+    "Esper Sentinel",
+    "Exotic Orchard",
+    "Final Fortune",
+    "Flamescroll Celebrant",
+    "Flare of Duplication",
+    "Flashback",
+    "Flooded Strand",
+    "Gamble",
+    "Gemstone Caverns",
+    "Godless Shrine",
+    "Grand Abolisher",
+    "Grinding Station",
+    "Imperial Seal",
+    "Infernal Plunge",
+    "Jeska's Will",
+    "Kambal, Profiteering Mayor",
+    "Lion's Eye Diamond",
+    "Lotho, Corrupt Shirriff",
+    "Lotus Petal",
+    "Loyal Apprentice",
+    "Mana Confluence",
+    "Mana Vault",
+    "Marsh Flats",
+    "Mayhem Devil",
+    "Mox Amber",
+    "Mox Diamond",
+    "Mox Opal",
+    "Necropotence",
+    "Opposition Agent",
+    "Orcish Bowmasters",
+    "Orim's Chant",
+    "Path to Exile",
+    "Phyrexian Tower",
+    "Plateau",
+    "Polluted Delta",
+    "Praetor's Grasp",
+    "Professional Face-Breaker",
+    "Ragavan, Nimble Pilferer",
+    "Ranger-Captain of Eos",
+    "Reanimate",
+    "Red Elemental Blast",
+    "Rite of Flame",
+    "Rograkh, Son of Rohgahh",
+    "Saw in Half",
+    "Scalding Tarn",
+    "Scrubland",
+    "Sevinne's Reclamation",
+    "Shaman's Trance",
+    "Silence",
+    "Simian Spirit Guide",
+    "Smothering Tithe",
+    "Sol Ring",
+    "Spire of Industry",
+    "Springleaf Drum",
+    "Starting Town",
+    "Swords to Plowshares",
+    "Tainted Pact",
+    "Tataru Taru",
+    "The Queen of Dale",
+    "Tymna the Weaver",
+    "Underworld Breach",
+    "Vampiric Tutor",
+    "Verdant Catacombs",
+    "Voice of Victory",
+    "Wheel of Fortune",
+    "Windswept Heath",
+    "Wishclaw Talisman",
+    "Wooded Foothills",
+    "Yawgmoth's Will",
+    "Yawgmoth, Thran Physician"
+  ],
+  "event": "Mindbreak Magic Presents: Exodus @ The Ript Zone (Milledgeville, GA)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91470&d=894666&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Ad Nauseam",
+      "count": 1
+    },
+    {
+      "name": "Agatha's Soul Cauldron",
+      "count": 1
+    },
+    {
+      "name": "Ainok Strike Leader",
+      "count": 1
+    },
+    {
+      "name": "Ajani, Nacatl Pariah",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Angel's Grace",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 1
+    },
+    {
+      "name": "Badlands",
+      "count": 1
+    },
+    {
+      "name": "Beseech the Mirror",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 1
+    },
+    {
+      "name": "Cabal Ritual",
+      "count": 1
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "City of Brass",
+      "count": 1
+    },
+    {
+      "name": "City of Traitors",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Culling the Weak",
+      "count": 1
+    },
+    {
+      "name": "Curse of Opulence",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Dauthi Voidwalker",
+      "count": 1
+    },
+    {
+      "name": "Deflecting Swat",
+      "count": 1
+    },
+    {
+      "name": "Delayed Blast Fireball",
+      "count": 1
+    },
+    {
+      "name": "Delney, Streetwise Lookout",
+      "count": 1
+    },
+    {
+      "name": "Demonic Tutor",
+      "count": 1
+    },
+    {
+      "name": "Diabolic Intent",
+      "count": 1
+    },
+    {
+      "name": "Drannith Magistrate",
+      "count": 1
+    },
+    {
+      "name": "Dualcaster Mage",
+      "count": 1
+    },
+    {
+      "name": "Emergence Zone",
+      "count": 1
+    },
+    {
+      "name": "Enlightened Tutor",
+      "count": 1
+    },
+    {
+      "name": "Esper Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Exotic Orchard",
+      "count": 1
+    },
+    {
+      "name": "Final Fortune",
+      "count": 1
+    },
+    {
+      "name": "Flamescroll Celebrant",
+      "count": 1
+    },
+    {
+      "name": "Flare of Duplication",
+      "count": 1
+    },
+    {
+      "name": "Flashback",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Gamble",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 1
+    },
+    {
+      "name": "Grand Abolisher",
+      "count": 1
+    },
+    {
+      "name": "Grinding Station",
+      "count": 1
+    },
+    {
+      "name": "Imperial Seal",
+      "count": 1
+    },
+    {
+      "name": "Infernal Plunge",
+      "count": 1
+    },
+    {
+      "name": "Jeska's Will",
+      "count": 1
+    },
+    {
+      "name": "Kambal, Profiteering Mayor",
+      "count": 1
+    },
+    {
+      "name": "Lion's Eye Diamond",
+      "count": 1
+    },
+    {
+      "name": "Lotho, Corrupt Shirriff",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Loyal Apprentice",
+      "count": 1
+    },
+    {
+      "name": "Mana Confluence",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Mayhem Devil",
+      "count": 1
+    },
+    {
+      "name": "Mox Amber",
+      "count": 1
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 1
+    },
+    {
+      "name": "Necropotence",
+      "count": 1
+    },
+    {
+      "name": "Opposition Agent",
+      "count": 1
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 1
+    },
+    {
+      "name": "Orim's Chant",
+      "count": 1
+    },
+    {
+      "name": "Path to Exile",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Tower",
+      "count": 1
+    },
+    {
+      "name": "Plateau",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Praetor's Grasp",
+      "count": 1
+    },
+    {
+      "name": "Professional Face-Breaker",
+      "count": 1
+    },
+    {
+      "name": "Ragavan, Nimble Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Ranger-Captain of Eos",
+      "count": 1
+    },
+    {
+      "name": "Reanimate",
+      "count": 1
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Rite of Flame",
+      "count": 1
+    },
+    {
+      "name": "Saw in Half",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Scrubland",
+      "count": 1
+    },
+    {
+      "name": "Sevinne's Reclamation",
+      "count": 1
+    },
+    {
+      "name": "Shaman's Trance",
+      "count": 1
+    },
+    {
+      "name": "Silence",
+      "count": 1
+    },
+    {
+      "name": "Simian Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Smothering Tithe",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Spire of Industry",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Starting Town",
+      "count": 1
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 1
+    },
+    {
+      "name": "Tainted Pact",
+      "count": 1
+    },
+    {
+      "name": "Tataru Taru",
+      "count": 1
+    },
+    {
+      "name": "The Queen of Dale",
+      "count": 1
+    },
+    {
+      "name": "Underworld Breach",
+      "count": 1
+    },
+    {
+      "name": "Vampiric Tutor",
+      "count": 1
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 1
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 1
+    },
+    {
+      "name": "Wheel of Fortune",
+      "count": 1
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 1
+    },
+    {
+      "name": "Wishclaw Talisman",
+      "count": 1
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 1
+    },
+    {
+      "name": "Yawgmoth, Thran Physician",
+      "count": 1
+    },
+    {
+      "name": "Yawgmoth's Will",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Rograkh, Son of Rohgahh",
+      "count": 1
+    },
+    {
+      "name": "Tymna the Weaver",
+      "count": 1
+    }
+  ],
+  "tags": [],
+  "hash": "b6d2cd01b11a7d65",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 31,
+      "W": 22,
+      "R": 25
+    },
+    "sourceCounts": {
+      "C": 4,
+      "B": 4,
+      "R": 2,
+      "W": 3
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "C",
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 1
+      },
+      {
+        "name": "Arid Mesa",
+        "count": 1
+      },
+      {
+        "name": "Badlands",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 98,
+      "totalCardCount": 98,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ad Nauseam"
+}

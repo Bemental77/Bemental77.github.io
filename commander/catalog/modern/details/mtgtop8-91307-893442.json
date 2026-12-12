@@ -1,0 +1,257 @@
+{
+  "id": "mtgtop8-91307-893442",
+  "format": "modern",
+  "name": "Jeskai Control",
+  "archetype": "Jeskai Control",
+  "colors": [
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Arena of Glory",
+    "Arid Mesa",
+    "Beza, the Bounding Spring",
+    "Celestial Purge",
+    "Consign to Memory",
+    "Elegant Parlor",
+    "Ephemerate",
+    "Fable of the Mirror-Breaker",
+    "Flooded Strand",
+    "Force of Negation",
+    "Galvanic Discharge",
+    "Hallowed Fountain",
+    "High Noon",
+    "Island",
+    "March of Otherworldly Light",
+    "Meticulous Archive",
+    "Mountain",
+    "Mystical Dispute",
+    "No More Lies",
+    "Obsidian Charmaw",
+    "Phelia, Exuberant Shepherd",
+    "Plains",
+    "Prismatic Ending",
+    "Quantum Riddler",
+    "Ragavan, Nimble Pilferer",
+    "Sacred Foundry",
+    "Scalding Tarn",
+    "Solitude",
+    "Spell Snare",
+    "Steam Vents",
+    "Strix Serenade",
+    "Surgical Extraction",
+    "Teferi, Time Raveler",
+    "Thundering Falls",
+    "Wrath of the Skies"
+  ],
+  "event": "MTGO Challenge 64",
+  "date": "2026-09-26",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91307&d=893442&f=MO",
+  "mainboard": [
+    {
+      "name": "Arena of Glory",
+      "count": 2
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 4
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 4
+    },
+    {
+      "name": "Elegant Parlor",
+      "count": 1
+    },
+    {
+      "name": "Ephemerate",
+      "count": 2
+    },
+    {
+      "name": "Fable of the Mirror-Breaker",
+      "count": 2
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Discharge",
+      "count": 4
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "March of Otherworldly Light",
+      "count": 1
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "No More Lies",
+      "count": 1
+    },
+    {
+      "name": "Phelia, Exuberant Shepherd",
+      "count": 3
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Prismatic Ending",
+      "count": 1
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 4
+    },
+    {
+      "name": "Ragavan, Nimble Pilferer",
+      "count": 4
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 2
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 3
+    },
+    {
+      "name": "Solitude",
+      "count": 4
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "Steam Vents",
+      "count": 1
+    },
+    {
+      "name": "Teferi, Time Raveler",
+      "count": 2
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Beza, the Bounding Spring",
+      "count": 1
+    },
+    {
+      "name": "Celestial Purge",
+      "count": 1
+    },
+    {
+      "name": "High Noon",
+      "count": 2
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 3
+    },
+    {
+      "name": "Obsidian Charmaw",
+      "count": 3
+    },
+    {
+      "name": "Strix Serenade",
+      "count": 1
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 1
+    },
+    {
+      "name": "Teferi, Time Raveler",
+      "count": 1
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "69b3933f80b40fef",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 19,
+      "W": 20,
+      "R": 10
+    },
+    "sourceCounts": {
+      "R": 8,
+      "W": 7,
+      "U": 5
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Arid Mesa",
+        "count": 4
+      },
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Scalding Tarn",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 28,
+      "totalCardCount": 28,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Quantum Riddler"
+}

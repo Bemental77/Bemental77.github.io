@@ -1,0 +1,436 @@
+{
+  "id": "archidekt-6738126",
+  "format": "paupercommander",
+  "name": "Fynn, the Fangbearer",
+  "archetype": "Fynn, the Fangbearer",
+  "colors": [
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Adaptive Sporesinger",
+    "Ambush Viper",
+    "Bequeathal",
+    "Bite Down",
+    "Bladed Pinions",
+    "Blight Mamba",
+    "Bloom Hulk",
+    "Carnivorous Canopy",
+    "Cartouche of Strength",
+    "Contagious Vorrac",
+    "Copper Longlegs",
+    "Corpse Cur",
+    "Courage in Crisis",
+    "Cystbearer",
+    "Daggerback Basilisk",
+    "Deadly Recluse",
+    "Deathbloom Gardener",
+    "Elven Farsight",
+    "Elvish Mystic",
+    "Escape Tunnel",
+    "Evolution Charm",
+    "Fang of Shigeki",
+    "Fog",
+    "Forest",
+    "Fynn, the Fangbearer",
+    "Gaea's Gift",
+    "Glistener Elf",
+    "Haunted Cloak",
+    "Ichorclaw Myr",
+    "Ichorspit Basilisk",
+    "Jewel-Eyed Cobra",
+    "Kessig Recluse",
+    "Lace with Moonglove",
+    "Llanowar Elves",
+    "Massive Might",
+    "Mirkwood Spider",
+    "Moss Viper",
+    "Nature's Claim",
+    "Nightshade Peddler",
+    "Poison Dart Frog",
+    "Poison the Blade",
+    "Pollenbright Druid",
+    "Predator's Strike",
+    "Ram Through",
+    "Rancor",
+    "Return to Nature",
+    "Revive",
+    "Rot Wolf",
+    "Sedge Scorpion",
+    "Seedling Charm",
+    "Serpent-Blade Assailant",
+    "Setessan Training",
+    "Slippery Karst",
+    "Smell Fear",
+    "Snake Umbra",
+    "Spidersilk Armor",
+    "Sylvan Might",
+    "Tajuru Blightblade",
+    "The Hunter Maze",
+    "Thirsting Roots",
+    "Thornweald Archer",
+    "Toxic Scorpion",
+    "Tranquil Thicket",
+    "Tyrranax Atrocity",
+    "Underdark Basilisk",
+    "Urban Daggertooth",
+    "Vegetation Abomination",
+    "Vines of Vastwood",
+    "Viridian Longbow",
+    "Virulent Sliver",
+    "Whispersilk Cloak",
+    "Wildsize",
+    "Wrap in Vigor"
+  ],
+  "event": "Archidekt",
+  "date": "2025-03-08",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/6738126",
+  "mainboard": [
+    {
+      "name": "Adaptive Sporesinger",
+      "count": 1
+    },
+    {
+      "name": "Ambush Viper",
+      "count": 1
+    },
+    {
+      "name": "Bequeathal",
+      "count": 1
+    },
+    {
+      "name": "Bite Down",
+      "count": 1
+    },
+    {
+      "name": "Bladed Pinions",
+      "count": 1
+    },
+    {
+      "name": "Blight Mamba",
+      "count": 1
+    },
+    {
+      "name": "Bloom Hulk",
+      "count": 1
+    },
+    {
+      "name": "Carnivorous Canopy",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Strength",
+      "count": 1
+    },
+    {
+      "name": "Contagious Vorrac",
+      "count": 1
+    },
+    {
+      "name": "Copper Longlegs",
+      "count": 1
+    },
+    {
+      "name": "Corpse Cur",
+      "count": 1
+    },
+    {
+      "name": "Courage in Crisis",
+      "count": 1
+    },
+    {
+      "name": "Cystbearer",
+      "count": 1
+    },
+    {
+      "name": "Daggerback Basilisk",
+      "count": 1
+    },
+    {
+      "name": "Deadly Recluse",
+      "count": 1
+    },
+    {
+      "name": "Deathbloom Gardener",
+      "count": 1
+    },
+    {
+      "name": "Elven Farsight",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Evolution Charm",
+      "count": 1
+    },
+    {
+      "name": "Fang of Shigeki",
+      "count": 1
+    },
+    {
+      "name": "Fog",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 28
+    },
+    {
+      "name": "Gaea's Gift",
+      "count": 1
+    },
+    {
+      "name": "Glistener Elf",
+      "count": 1
+    },
+    {
+      "name": "Haunted Cloak",
+      "count": 1
+    },
+    {
+      "name": "Ichorclaw Myr",
+      "count": 1
+    },
+    {
+      "name": "Ichorspit Basilisk",
+      "count": 1
+    },
+    {
+      "name": "Jewel-Eyed Cobra",
+      "count": 1
+    },
+    {
+      "name": "Kessig Recluse",
+      "count": 1
+    },
+    {
+      "name": "Lace with Moonglove",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Massive Might",
+      "count": 1
+    },
+    {
+      "name": "Mirkwood Spider",
+      "count": 1
+    },
+    {
+      "name": "Moss Viper",
+      "count": 1
+    },
+    {
+      "name": "Nature's Claim",
+      "count": 1
+    },
+    {
+      "name": "Nightshade Peddler",
+      "count": 1
+    },
+    {
+      "name": "Poison Dart Frog",
+      "count": 1
+    },
+    {
+      "name": "Poison the Blade",
+      "count": 1
+    },
+    {
+      "name": "Pollenbright Druid",
+      "count": 1
+    },
+    {
+      "name": "Predator's Strike",
+      "count": 1
+    },
+    {
+      "name": "Ram Through",
+      "count": 1
+    },
+    {
+      "name": "Rancor",
+      "count": 1
+    },
+    {
+      "name": "Return to Nature",
+      "count": 1
+    },
+    {
+      "name": "Revive",
+      "count": 1
+    },
+    {
+      "name": "Rot Wolf",
+      "count": 1
+    },
+    {
+      "name": "Sedge Scorpion",
+      "count": 1
+    },
+    {
+      "name": "Seedling Charm",
+      "count": 1
+    },
+    {
+      "name": "Serpent-Blade Assailant",
+      "count": 1
+    },
+    {
+      "name": "Setessan Training",
+      "count": 1
+    },
+    {
+      "name": "Slippery Karst",
+      "count": 1
+    },
+    {
+      "name": "Smell Fear",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Spidersilk Armor",
+      "count": 1
+    },
+    {
+      "name": "Sylvan Might",
+      "count": 1
+    },
+    {
+      "name": "Tajuru Blightblade",
+      "count": 1
+    },
+    {
+      "name": "The Hunter Maze",
+      "count": 1
+    },
+    {
+      "name": "Thirsting Roots",
+      "count": 1
+    },
+    {
+      "name": "Thornweald Archer",
+      "count": 1
+    },
+    {
+      "name": "Toxic Scorpion",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Tyrranax Atrocity",
+      "count": 1
+    },
+    {
+      "name": "Underdark Basilisk",
+      "count": 1
+    },
+    {
+      "name": "Urban Daggertooth",
+      "count": 1
+    },
+    {
+      "name": "Vegetation Abomination",
+      "count": 1
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 1
+    },
+    {
+      "name": "Viridian Longbow",
+      "count": 1
+    },
+    {
+      "name": "Virulent Sliver",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Wildsize",
+      "count": 1
+    },
+    {
+      "name": "Wrap in Vigor",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Fynn, the Fangbearer",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Budget",
+    "Deathtouch",
+    "Infect",
+    "Proliferate",
+    "by An1malM0th3r"
+  ],
+  "hash": "4445e25a92da7c65",
+  "viewCount": 3344,
+  "manaProfile": {
+    "colors": [
+      "G"
+    ],
+    "pipCounts": {
+      "G": 64
+    },
+    "sourceCounts": {
+      "G": 31
+    },
+    "landCount": 32,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 28
+      },
+      {
+        "name": "Escape Tunnel",
+        "count": 1
+      },
+      {
+        "name": "Slippery Karst",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 72,
+      "totalCardCount": 72,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Tyrranax Atrocity"
+}

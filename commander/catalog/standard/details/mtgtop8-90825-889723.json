@@ -1,0 +1,226 @@
+{
+  "id": "mtgtop8-90825-889723",
+  "format": "standard",
+  "name": "Mardu Aggro",
+  "archetype": "Mardu Aggro",
+  "colors": [
+    "B",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Bilbo's Gambit",
+    "Blazemire Verge",
+    "Blood Crypt",
+    "Bloodghast",
+    "Burst Lightning",
+    "Carnage, Crimson Chaos",
+    "Casey Jones, Vigilante",
+    "Cecil, Dark Knight",
+    "Concealed Courtyard",
+    "Cool but Rude",
+    "Erode",
+    "Godless Shrine",
+    "Hardened Academic",
+    "Inspiring Vantage",
+    "Inti, Seneschal of the Sun",
+    "Iron-Shield Elf",
+    "Lorehold Charm",
+    "Marauding Mako",
+    "Moonshadow",
+    "Mountain",
+    "Practiced Offense",
+    "Pyrrhic Strike",
+    "Requiting Hex",
+    "Sacred Foundry",
+    "Seam Rip",
+    "Starting Town",
+    "Strategic Betrayal",
+    "Tersa Lightshatter",
+    "The Queen of Dale",
+    "Voice of Victory"
+  ],
+  "event": "$uper $unday ReCQ 9:30am @ SCG CON Baltimore",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90825&d=889723&f=ST",
+  "mainboard": [
+    {
+      "name": "Blazemire Verge",
+      "count": 2
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 4
+    },
+    {
+      "name": "Bloodghast",
+      "count": 4
+    },
+    {
+      "name": "Burst Lightning",
+      "count": 2
+    },
+    {
+      "name": "Carnage, Crimson Chaos",
+      "count": 1
+    },
+    {
+      "name": "Casey Jones, Vigilante",
+      "count": 1
+    },
+    {
+      "name": "Cecil, Dark Knight",
+      "count": 1
+    },
+    {
+      "name": "Concealed Courtyard",
+      "count": 2
+    },
+    {
+      "name": "Cool but Rude",
+      "count": 4
+    },
+    {
+      "name": "Erode",
+      "count": 2
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 3
+    },
+    {
+      "name": "Hardened Academic",
+      "count": 4
+    },
+    {
+      "name": "Inspiring Vantage",
+      "count": 2
+    },
+    {
+      "name": "Inti, Seneschal of the Sun",
+      "count": 1
+    },
+    {
+      "name": "Iron-Shield Elf",
+      "count": 4
+    },
+    {
+      "name": "Marauding Mako",
+      "count": 4
+    },
+    {
+      "name": "Moonshadow",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 2
+    },
+    {
+      "name": "Practiced Offense",
+      "count": 4
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 3
+    },
+    {
+      "name": "Starting Town",
+      "count": 4
+    },
+    {
+      "name": "Tersa Lightshatter",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Bilbo's Gambit",
+      "count": 1
+    },
+    {
+      "name": "Erode",
+      "count": 1
+    },
+    {
+      "name": "Lorehold Charm",
+      "count": 2
+    },
+    {
+      "name": "Pyrrhic Strike",
+      "count": 1
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 2
+    },
+    {
+      "name": "Seam Rip",
+      "count": 2
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 2
+    },
+    {
+      "name": "The Queen of Dale",
+      "count": 2
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "2e425dd3741a7d0f",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 18,
+      "R": 20,
+      "W": 10
+    },
+    "sourceCounts": {
+      "B": 11,
+      "R": 13,
+      "W": 10
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Blood Crypt",
+        "count": 4
+      },
+      {
+        "name": "Starting Town",
+        "count": 4
+      },
+      {
+        "name": "Godless Shrine",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Carnage, Crimson Chaos"
+}

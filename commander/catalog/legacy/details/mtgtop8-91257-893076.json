@@ -1,0 +1,200 @@
+{
+  "id": "mtgtop8-91257-893076",
+  "format": "legacy",
+  "name": "Mono Black Aggro",
+  "archetype": "Mono Black Aggro",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Barrowgoyf",
+    "Bloodstained Mire",
+    "Dark Ritual",
+    "Duress",
+    "Emperor of Bones",
+    "Fatal Push",
+    "Fell the Profane",
+    "Mai, Scornful Striker",
+    "Marsh Flats",
+    "Mishra's Bauble",
+    "Moonshadow",
+    "Nethergoyf",
+    "Nihil Spellbomb",
+    "Orcish Bowmasters",
+    "Perish",
+    "Polluted Delta",
+    "Raucous Theater",
+    "Stalactite Stalker",
+    "Swamp",
+    "Thoughtseize",
+    "Underground Mortuary",
+    "Urza's Bauble",
+    "Verdant Catacombs",
+    "Virtue's Ruin",
+    "Wasteland"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 4,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91257&d=893076&f=LE",
+  "mainboard": [
+    {
+      "name": "Barrowgoyf",
+      "count": 4
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 2
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 4
+    },
+    {
+      "name": "Emperor of Bones",
+      "count": 4
+    },
+    {
+      "name": "Fatal Push",
+      "count": 3
+    },
+    {
+      "name": "Fell the Profane",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 2
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 4
+    },
+    {
+      "name": "Moonshadow",
+      "count": 4
+    },
+    {
+      "name": "Nethergoyf",
+      "count": 4
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 4
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 2
+    },
+    {
+      "name": "Raucous Theater",
+      "count": 1
+    },
+    {
+      "name": "Stalactite Stalker",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 4
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Underground Mortuary",
+      "count": 1
+    },
+    {
+      "name": "Urza's Bauble",
+      "count": 4
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 2
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Mai, Scornful Striker",
+      "count": 3
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 3
+    },
+    {
+      "name": "Perish",
+      "count": 3
+    },
+    {
+      "name": "Virtue's Ruin",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "72b56dcbbe7aefe6",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "B": 35
+    },
+    "sourceCounts": {
+      "B": 6,
+      "R": 1,
+      "G": 1,
+      "C": 4
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      },
+      {
+        "name": "Bloodstained Mire",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Fell the Profane"
+}

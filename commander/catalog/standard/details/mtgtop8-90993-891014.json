@@ -1,0 +1,213 @@
+{
+  "id": "mtgtop8-90993-891014",
+  "format": "standard",
+  "name": "Superior Reanimator",
+  "archetype": "Superior Reanimator",
+  "colors": [
+    "B",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ardyn, the Usurper",
+    "Awaken the Honored Dead",
+    "Breeding Pool",
+    "Bringer of the Last Gift",
+    "Cache Grab",
+    "Cavern of Souls",
+    "Deceit",
+    "Disruptive Stormbrood",
+    "Duress",
+    "Flashfreeze",
+    "Forest",
+    "Formidable Speaker",
+    "Gloomlake Verge",
+    "Negate",
+    "Oblivious Bookworm",
+    "Overgrown Tomb",
+    "Overlord of the Balemurk",
+    "Rapid Rescue",
+    "Strategic Betrayal",
+    "Superior Spider-Man",
+    "Swamp",
+    "Town Greeter",
+    "Wastewood Verge",
+    "Watery Grave",
+    "Willowrush Verge",
+    "Wistfulness",
+    "Witherbloom Charm"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 14,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90993&d=891014&f=ST",
+  "mainboard": [
+    {
+      "name": "Ardyn, the Usurper",
+      "count": 2
+    },
+    {
+      "name": "Awaken the Honored Dead",
+      "count": 3
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 4
+    },
+    {
+      "name": "Bringer of the Last Gift",
+      "count": 4
+    },
+    {
+      "name": "Cache Grab",
+      "count": 2
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 2
+    },
+    {
+      "name": "Deceit",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 4
+    },
+    {
+      "name": "Gloomlake Verge",
+      "count": 1
+    },
+    {
+      "name": "Oblivious Bookworm",
+      "count": 4
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 4
+    },
+    {
+      "name": "Overlord of the Balemurk",
+      "count": 3
+    },
+    {
+      "name": "Rapid Rescue",
+      "count": 2
+    },
+    {
+      "name": "Superior Spider-Man",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Town Greeter",
+      "count": 2
+    },
+    {
+      "name": "Wastewood Verge",
+      "count": 3
+    },
+    {
+      "name": "Watery Grave",
+      "count": 4
+    },
+    {
+      "name": "Willowrush Verge",
+      "count": 4
+    },
+    {
+      "name": "Wistfulness",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Awaken the Honored Dead",
+      "count": 1
+    },
+    {
+      "name": "Disruptive Stormbrood",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 2
+    },
+    {
+      "name": "Negate",
+      "count": 2
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 3
+    },
+    {
+      "name": "Wistfulness",
+      "count": 1
+    },
+    {
+      "name": "Witherbloom Charm",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "fddaa0eecf9cb844",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 35,
+      "G": 21,
+      "U": 23
+    },
+    "sourceCounts": {
+      "G": 16,
+      "U": 13,
+      "B": 13
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Breeding Pool",
+        "count": 4
+      },
+      {
+        "name": "Overgrown Tomb",
+        "count": 4
+      },
+      {
+        "name": "Watery Grave",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Bringer of the Last Gift"
+}

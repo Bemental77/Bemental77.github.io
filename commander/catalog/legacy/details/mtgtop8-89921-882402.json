@@ -1,0 +1,264 @@
+{
+  "id": "mtgtop8-89921-882402",
+  "format": "legacy",
+  "name": "Doomsday",
+  "archetype": "Doomsday",
+  "colors": [
+    "B",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Barrowgoyf",
+    "Bilbo, Thief in the Night",
+    "Brainstorm",
+    "Cavern of Souls",
+    "Consider",
+    "Consign to Memory",
+    "Dark Ritual",
+    "Dauthi Voidwalker",
+    "Daze",
+    "Deep Analysis",
+    "Doomsday",
+    "Edge of Autumn",
+    "Faerie Macabre",
+    "Fatal Push",
+    "Flooded Strand",
+    "Flow State",
+    "Flusterstorm",
+    "Force of Negation",
+    "Force of Will",
+    "Hydroblast",
+    "Island",
+    "Jace, Wielder of Mysteries",
+    "Lion's Eye Diamond",
+    "Long Goodbye",
+    "Lotus Petal",
+    "Mystic Sanctuary",
+    "Orcish Bowmasters",
+    "Polluted Delta",
+    "Ponder",
+    "Quantum Riddler",
+    "Sheoldred's Edict",
+    "Street Wraith",
+    "Surgical Extraction",
+    "Swamp",
+    "Tamiyo, Inquisitive Student",
+    "Thassa's Oracle",
+    "Thoughtseize",
+    "Undercity Sewers",
+    "Underground Sea"
+  ],
+  "event": "Buffalo Chicken Dip Open 5 Main Event @ The Warp Gate (Columbus, OH)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89921&d=882402&f=LE",
+  "mainboard": [
+    {
+      "name": "Barrowgoyf",
+      "count": 3
+    },
+    {
+      "name": "Bilbo, Thief in the Night",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Consider",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 4
+    },
+    {
+      "name": "Daze",
+      "count": 3
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Doomsday",
+      "count": 4
+    },
+    {
+      "name": "Edge of Autumn",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 3
+    },
+    {
+      "name": "Flow State",
+      "count": 1
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Jace, Wielder of Mysteries",
+      "count": 1
+    },
+    {
+      "name": "Lion's Eye Diamond",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 2
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 4
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 1
+    },
+    {
+      "name": "Street Wraith",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo, Inquisitive Student",
+      "count": 3
+    },
+    {
+      "name": "Thassa's Oracle",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 2
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Underground Sea",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Dauthi Voidwalker",
+      "count": 1
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 1
+    },
+    {
+      "name": "Fatal Push",
+      "count": 2
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Hydroblast",
+      "count": 2
+    },
+    {
+      "name": "Long Goodbye",
+      "count": 1
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 3
+    },
+    {
+      "name": "Sheoldred's Edict",
+      "count": 1
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "a0bff4ee88de6349",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 23,
+      "U": 34,
+      "G": 1
+    },
+    "sourceCounts": {
+      "U": 7,
+      "B": 6
+    },
+    "landCount": 16,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Polluted Delta",
+        "count": 4
+      },
+      {
+        "name": "Underground Sea",
+        "count": 4
+      },
+      {
+        "name": "Flooded Strand",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 29,
+      "totalCardCount": 29,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Force of Will"
+}

@@ -1,0 +1,201 @@
+{
+  "id": "mtgtop8-91351-893800",
+  "format": "pauper",
+  "name": "Grixis Affinity",
+  "archetype": "Grixis Affinity",
+  "colors": [
+    "B",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Baleful Strix",
+    "Blood Fountain",
+    "Blue Elemental Blast",
+    "Breath Weapon",
+    "Cryogen Relic",
+    "Drossforge Bridge",
+    "Envelop",
+    "Extract a Confession",
+    "Galvanic Blast",
+    "Great Furnace",
+    "Krark-Clan Shaman",
+    "Makeshift Munitions",
+    "Mistvault Bridge",
+    "Myr Enforcer",
+    "Reckoner's Bargain",
+    "Red Elemental Blast",
+    "Refurbished Familiar",
+    "Seat of the Synod",
+    "Silverbluff Bridge",
+    "Soul-Guide Lantern",
+    "Thoughtcast",
+    "Toxin Analysis",
+    "Utrom Monitor",
+    "Vandalblast",
+    "Vault of Whispers"
+  ],
+  "event": "Event @ TCG-Tag (Germany)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91351&d=893800&f=PAU",
+  "mainboard": [
+    {
+      "name": "Baleful Strix",
+      "count": 4
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 2
+    },
+    {
+      "name": "Cryogen Relic",
+      "count": 4
+    },
+    {
+      "name": "Drossforge Bridge",
+      "count": 4
+    },
+    {
+      "name": "Galvanic Blast",
+      "count": 4
+    },
+    {
+      "name": "Great Furnace",
+      "count": 2
+    },
+    {
+      "name": "Krark-Clan Shaman",
+      "count": 3
+    },
+    {
+      "name": "Makeshift Munitions",
+      "count": 1
+    },
+    {
+      "name": "Mistvault Bridge",
+      "count": 4
+    },
+    {
+      "name": "Myr Enforcer",
+      "count": 4
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 4
+    },
+    {
+      "name": "Refurbished Familiar",
+      "count": 4
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 4
+    },
+    {
+      "name": "Silverbluff Bridge",
+      "count": 2
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 4
+    },
+    {
+      "name": "Toxin Analysis",
+      "count": 2
+    },
+    {
+      "name": "Utrom Monitor",
+      "count": 3
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Blue Elemental Blast",
+      "count": 3
+    },
+    {
+      "name": "Breath Weapon",
+      "count": 1
+    },
+    {
+      "name": "Envelop",
+      "count": 3
+    },
+    {
+      "name": "Extract a Confession",
+      "count": 2
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 3
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    },
+    {
+      "name": "Vandalblast",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "c5ff8610efad1262",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 15,
+      "B": 16,
+      "R": 8
+    },
+    "sourceCounts": {
+      "B": 11,
+      "R": 8,
+      "U": 10
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Drossforge Bridge",
+        "count": 4
+      },
+      {
+        "name": "Mistvault Bridge",
+        "count": 4
+      },
+      {
+        "name": "Seat of the Synod",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Myr Enforcer"
+}

@@ -1,0 +1,400 @@
+{
+  "id": "archidekt-9867695",
+  "format": "paupercommander",
+  "name": "Pauper Commander - Spider Spawning",
+  "archetype": "Pauper Commander - Spider Spawning",
+  "colors": [
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Avenging Druid",
+    "Blanchwood Prowler",
+    "Cathartic Adept",
+    "Caustic Caterpillar",
+    "Cephalid Looter",
+    "Chronic Flooding",
+    "Circle of the Land Druid",
+    "Colossal Badger",
+    "Commune with the Gods",
+    "Counterspell",
+    "Crawling Infestation",
+    "Curse of the Bloody Tome",
+    "Deranged Assistant",
+    "Dragonborn Looter",
+    "Dreamscape Artist",
+    "Drowner Initiate",
+    "Druidic Ritual",
+    "Eccentric Farmer",
+    "Echoing Courage",
+    "Essence Warden",
+    "Excavated Wall",
+    "Forest",
+    "Gnarlroot Pallbearer",
+    "Gnaw to the Bone",
+    "Golgari Brownscale",
+    "Grapple with the Past",
+    "Greater Mossdog",
+    "Groundskeeper",
+    "Haze Frog",
+    "Island",
+    "Ivy Lane Denizen",
+    "Jace's Erasure",
+    "Looter il-Kor",
+    "Masked Vandal",
+    "Master Chef",
+    "Merfolk Looter",
+    "Merfolk Secretkeeper",
+    "Might of the Masses",
+    "Moldgraf Millipede",
+    "Mulch",
+    "Mulldrifter",
+    "Negate",
+    "Opal Palace",
+    "Organ Hoarder",
+    "Patient Naturalist",
+    "Sage's Row Denizen",
+    "Sakura-Tribe Elder",
+    "Satyr Wayfinder",
+    "Scaretiller",
+    "Seer of the Last Tomorrow",
+    "Selhoff Entomber",
+    "Selhoff Occultist",
+    "Simic Growth Chamber",
+    "Skola Grovedancer",
+    "Spell Pierce",
+    "Spore Frog",
+    "Springbloom Druid",
+    "Thought Courier",
+    "Undergrowth Scavenger",
+    "Unsummon",
+    "Vapor Snag",
+    "Vessel of Nascency",
+    "Vigorspore Wurm",
+    "Vilespawn Spider",
+    "Wasteful Harvest",
+    "You Meet in a Tavern"
+  ],
+  "event": "Archidekt",
+  "date": "2024-11-01",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/9867695",
+  "mainboard": [
+    {
+      "name": "Avenging Druid",
+      "count": 1
+    },
+    {
+      "name": "Blanchwood Prowler",
+      "count": 1
+    },
+    {
+      "name": "Cathartic Adept",
+      "count": 1
+    },
+    {
+      "name": "Caustic Caterpillar",
+      "count": 1
+    },
+    {
+      "name": "Cephalid Looter",
+      "count": 1
+    },
+    {
+      "name": "Chronic Flooding",
+      "count": 1
+    },
+    {
+      "name": "Circle of the Land Druid",
+      "count": 1
+    },
+    {
+      "name": "Colossal Badger",
+      "count": 1
+    },
+    {
+      "name": "Commune with the Gods",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Crawling Infestation",
+      "count": 1
+    },
+    {
+      "name": "Curse of the Bloody Tome",
+      "count": 1
+    },
+    {
+      "name": "Deranged Assistant",
+      "count": 1
+    },
+    {
+      "name": "Dragonborn Looter",
+      "count": 1
+    },
+    {
+      "name": "Dreamscape Artist",
+      "count": 1
+    },
+    {
+      "name": "Drowner Initiate",
+      "count": 1
+    },
+    {
+      "name": "Druidic Ritual",
+      "count": 1
+    },
+    {
+      "name": "Eccentric Farmer",
+      "count": 1
+    },
+    {
+      "name": "Echoing Courage",
+      "count": 1
+    },
+    {
+      "name": "Essence Warden",
+      "count": 1
+    },
+    {
+      "name": "Excavated Wall",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 18
+    },
+    {
+      "name": "Gnarlroot Pallbearer",
+      "count": 1
+    },
+    {
+      "name": "Gnaw to the Bone",
+      "count": 1
+    },
+    {
+      "name": "Golgari Brownscale",
+      "count": 1
+    },
+    {
+      "name": "Grapple with the Past",
+      "count": 1
+    },
+    {
+      "name": "Greater Mossdog",
+      "count": 1
+    },
+    {
+      "name": "Groundskeeper",
+      "count": 1
+    },
+    {
+      "name": "Haze Frog",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 18
+    },
+    {
+      "name": "Ivy Lane Denizen",
+      "count": 1
+    },
+    {
+      "name": "Jace's Erasure",
+      "count": 1
+    },
+    {
+      "name": "Looter il-Kor",
+      "count": 1
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 1
+    },
+    {
+      "name": "Master Chef",
+      "count": 1
+    },
+    {
+      "name": "Merfolk Looter",
+      "count": 1
+    },
+    {
+      "name": "Merfolk Secretkeeper",
+      "count": 1
+    },
+    {
+      "name": "Might of the Masses",
+      "count": 1
+    },
+    {
+      "name": "Moldgraf Millipede",
+      "count": 1
+    },
+    {
+      "name": "Mulch",
+      "count": 1
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Organ Hoarder",
+      "count": 1
+    },
+    {
+      "name": "Patient Naturalist",
+      "count": 1
+    },
+    {
+      "name": "Sage's Row Denizen",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Satyr Wayfinder",
+      "count": 1
+    },
+    {
+      "name": "Scaretiller",
+      "count": 1
+    },
+    {
+      "name": "Seer of the Last Tomorrow",
+      "count": 1
+    },
+    {
+      "name": "Selhoff Entomber",
+      "count": 1
+    },
+    {
+      "name": "Selhoff Occultist",
+      "count": 1
+    },
+    {
+      "name": "Simic Growth Chamber",
+      "count": 1
+    },
+    {
+      "name": "Skola Grovedancer",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Spore Frog",
+      "count": 1
+    },
+    {
+      "name": "Springbloom Druid",
+      "count": 1
+    },
+    {
+      "name": "Thought Courier",
+      "count": 1
+    },
+    {
+      "name": "Undergrowth Scavenger",
+      "count": 1
+    },
+    {
+      "name": "Unsummon",
+      "count": 1
+    },
+    {
+      "name": "Vapor Snag",
+      "count": 1
+    },
+    {
+      "name": "Vessel of Nascency",
+      "count": 1
+    },
+    {
+      "name": "Vigorspore Wurm",
+      "count": 1
+    },
+    {
+      "name": "Wasteful Harvest",
+      "count": 1
+    },
+    {
+      "name": "You Meet in a Tavern",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Vilespawn Spider",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Kjeldur"
+  ],
+  "hash": "7708811c5f0f765b",
+  "viewCount": 1099,
+  "manaProfile": {
+    "colors": [
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 40,
+      "U": 26
+    },
+    "sourceCounts": {
+      "G": 19,
+      "U": 19
+    },
+    "landCount": 38,
+    "predominantColors": [
+      "G",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 18
+      },
+      {
+        "name": "Island",
+        "count": 18
+      },
+      {
+        "name": "Opal Palace",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 65,
+      "totalCardCount": 65,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Colossal Badger"
+}

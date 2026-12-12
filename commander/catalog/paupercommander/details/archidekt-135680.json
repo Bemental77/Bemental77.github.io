@@ -1,0 +1,453 @@
+{
+  "id": "archidekt-135680",
+  "format": "paupercommander",
+  "name": "Kicking Kavu & Friends",
+  "archetype": "Kicking Kavu & Friends",
+  "colors": [
+    "C",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Animus",
+    "Armory of Iroas",
+    "Baloth Gorger",
+    "Battering Krasis",
+    "Beneath the Sands",
+    "Broken Bond",
+    "Burst Lightning",
+    "Caustic Caterpillar",
+    "Chomping Kavu",
+    "Citanul Woodreaders",
+    "Colossal Growth",
+    "Command Tower",
+    "Cultivate",
+    "Dauntless Survivor",
+    "Demand Answers",
+    "Entourage of Trest",
+    "Evolving Wilds",
+    "Explosive Growth",
+    "Falling Timber",
+    "Fanged Flames",
+    "Farhaven Elf",
+    "Firebending Lesson",
+    "Forest",
+    "Forge of Heroes",
+    "Forgotten Cave",
+    "Fyndhorn Elves",
+    "Gift of Growth",
+    "Gift of the Viper",
+    "Goblin Anarchomancer",
+    "Grow from the Ashes",
+    "Gruul Cluestone",
+    "Gruul Guildgate",
+    "Hallar, the Firefletcher",
+    "Ivy Lane Denizen",
+    "Kavu Aggressor",
+    "Kavu Climber",
+    "Kavu Primarch",
+    "Keldon Overseer",
+    "Krosan Druid",
+    "Krosan Tusker",
+    "Lifecrafter's Gift",
+    "Llanowar Elite",
+    "Longstalk Brawl",
+    "Mending Touch",
+    "Moss Diamond",
+    "Mountain",
+    "Nightshade Dryad",
+    "Ornithopter of Paradise",
+    "Overload",
+    "Pincer Spider",
+    "Pouncing Kavu",
+    "Ram Through",
+    "Rampant Growth",
+    "Roil Eruption",
+    "Rugged Highlands",
+    "Rupture Spire",
+    "Savage Offensive",
+    "Scorch Rider",
+    "Scorching Lava",
+    "Skyclave Sentinel",
+    "Slagwoods Bridge",
+    "Soul's Fire",
+    "Temperamental Oozewagg",
+    "Terramorphic Expanse",
+    "Three Tree Rootweaver",
+    "Tranquil Thicket",
+    "Ur-Golem's Eye",
+    "Urban Daggertooth",
+    "Viashino Branchrider",
+    "Voidpouncer",
+    "Whisperer of the Wilds",
+    "Wildsize",
+    "Wildwood Rebirth",
+    "Wilt",
+    "Wooded Ridgeline",
+    "Zhur-Taa Druid"
+  ],
+  "event": "Archidekt",
+  "date": "2025-12-07",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/135680",
+  "mainboard": [
+    {
+      "name": "Ancient Animus",
+      "count": 1
+    },
+    {
+      "name": "Armory of Iroas",
+      "count": 1
+    },
+    {
+      "name": "Baloth Gorger",
+      "count": 1
+    },
+    {
+      "name": "Battering Krasis",
+      "count": 1
+    },
+    {
+      "name": "Beneath the Sands",
+      "count": 1
+    },
+    {
+      "name": "Broken Bond",
+      "count": 1
+    },
+    {
+      "name": "Burst Lightning",
+      "count": 1
+    },
+    {
+      "name": "Caustic Caterpillar",
+      "count": 1
+    },
+    {
+      "name": "Chomping Kavu",
+      "count": 1
+    },
+    {
+      "name": "Citanul Woodreaders",
+      "count": 1
+    },
+    {
+      "name": "Colossal Growth",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Dauntless Survivor",
+      "count": 1
+    },
+    {
+      "name": "Demand Answers",
+      "count": 1
+    },
+    {
+      "name": "Entourage of Trest",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Explosive Growth",
+      "count": 1
+    },
+    {
+      "name": "Falling Timber",
+      "count": 1
+    },
+    {
+      "name": "Fanged Flames",
+      "count": 1
+    },
+    {
+      "name": "Farhaven Elf",
+      "count": 1
+    },
+    {
+      "name": "Firebending Lesson",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 13
+    },
+    {
+      "name": "Forge of Heroes",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 1
+    },
+    {
+      "name": "Gift of Growth",
+      "count": 1
+    },
+    {
+      "name": "Gift of the Viper",
+      "count": 1
+    },
+    {
+      "name": "Goblin Anarchomancer",
+      "count": 1
+    },
+    {
+      "name": "Grow from the Ashes",
+      "count": 1
+    },
+    {
+      "name": "Gruul Cluestone",
+      "count": 1
+    },
+    {
+      "name": "Gruul Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Ivy Lane Denizen",
+      "count": 1
+    },
+    {
+      "name": "Kavu Aggressor",
+      "count": 1
+    },
+    {
+      "name": "Kavu Climber",
+      "count": 1
+    },
+    {
+      "name": "Kavu Primarch",
+      "count": 1
+    },
+    {
+      "name": "Keldon Overseer",
+      "count": 1
+    },
+    {
+      "name": "Krosan Druid",
+      "count": 1
+    },
+    {
+      "name": "Krosan Tusker",
+      "count": 1
+    },
+    {
+      "name": "Lifecrafter's Gift",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elite",
+      "count": 1
+    },
+    {
+      "name": "Longstalk Brawl",
+      "count": 1
+    },
+    {
+      "name": "Mending Touch",
+      "count": 1
+    },
+    {
+      "name": "Moss Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 13
+    },
+    {
+      "name": "Nightshade Dryad",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Overload",
+      "count": 1
+    },
+    {
+      "name": "Pincer Spider",
+      "count": 1
+    },
+    {
+      "name": "Pouncing Kavu",
+      "count": 1
+    },
+    {
+      "name": "Ram Through",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Roil Eruption",
+      "count": 1
+    },
+    {
+      "name": "Rugged Highlands",
+      "count": 1
+    },
+    {
+      "name": "Rupture Spire",
+      "count": 1
+    },
+    {
+      "name": "Savage Offensive",
+      "count": 1
+    },
+    {
+      "name": "Scorch Rider",
+      "count": 1
+    },
+    {
+      "name": "Scorching Lava",
+      "count": 1
+    },
+    {
+      "name": "Skyclave Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Slagwoods Bridge",
+      "count": 1
+    },
+    {
+      "name": "Soul's Fire",
+      "count": 1
+    },
+    {
+      "name": "Temperamental Oozewagg",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Three Tree Rootweaver",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Ur-Golem's Eye",
+      "count": 1
+    },
+    {
+      "name": "Urban Daggertooth",
+      "count": 1
+    },
+    {
+      "name": "Viashino Branchrider",
+      "count": 1
+    },
+    {
+      "name": "Voidpouncer",
+      "count": 1
+    },
+    {
+      "name": "Whisperer of the Wilds",
+      "count": 1
+    },
+    {
+      "name": "Wildsize",
+      "count": 1
+    },
+    {
+      "name": "Wildwood Rebirth",
+      "count": 1
+    },
+    {
+      "name": "Wilt",
+      "count": 1
+    },
+    {
+      "name": "Wooded Ridgeline",
+      "count": 1
+    },
+    {
+      "name": "Zhur-Taa Druid",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Hallar, the Firefletcher",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by elreeneey"
+  ],
+  "hash": "772711639c588554",
+  "viewCount": 1039,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "G": 45,
+      "R": 17
+    },
+    "sourceCounts": {
+      "G": 18,
+      "C": 1,
+      "R": 18
+    },
+    "landCount": 37,
+    "predominantColors": [
+      "G",
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 13
+      },
+      {
+        "name": "Mountain",
+        "count": 13
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 75,
+      "totalCardCount": 75,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Krosan Tusker"
+}

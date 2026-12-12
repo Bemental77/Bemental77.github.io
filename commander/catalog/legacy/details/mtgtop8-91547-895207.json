@@ -1,0 +1,255 @@
+{
+  "id": "mtgtop8-91547-895207",
+  "format": "legacy",
+  "name": "Lands",
+  "archetype": "Lands",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Tomb",
+    "Bojuka Bog",
+    "Boseiju, Who Endures",
+    "Carnivorous Cultivator",
+    "Choke",
+    "Crop Rotation",
+    "Damping Sphere",
+    "Dark Depths",
+    "Dismember",
+    "Disruptor Flute",
+    "Endurance",
+    "Expedition Map",
+    "Exploration",
+    "Force of Vigor",
+    "Forest",
+    "Ghost Quarter",
+    "Glacial Chasm",
+    "Icetill Explorer",
+    "Karakas",
+    "Life from the Loam",
+    "Malevolent Rumble",
+    "Maze of Ith",
+    "Mox Diamond",
+    "Otawara, Soaring City",
+    "Pithing Needle",
+    "Roiling Canopy",
+    "Shifting Woodland",
+    "Skateboard",
+    "Song of the Dryads",
+    "Soul-Guide Lantern",
+    "The Tabernacle at Pendrell Vale",
+    "Thespian's Stage",
+    "Urza's Saga",
+    "Wasteland",
+    "Yavimaya, Cradle of Growth"
+  ],
+  "event": "Haarlem Night 40 @ Spellenhuis (Haarlem, Netherlands)",
+  "date": "",
+  "placement": 7,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91547&d=895207&f=LE",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 3
+    },
+    {
+      "name": "Carnivorous Cultivator",
+      "count": 4
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 4
+    },
+    {
+      "name": "Dark Depths",
+      "count": 2
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 3
+    },
+    {
+      "name": "Expedition Map",
+      "count": 1
+    },
+    {
+      "name": "Exploration",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Ghost Quarter",
+      "count": 1
+    },
+    {
+      "name": "Icetill Explorer",
+      "count": 1
+    },
+    {
+      "name": "Karakas",
+      "count": 1
+    },
+    {
+      "name": "Life from the Loam",
+      "count": 2
+    },
+    {
+      "name": "Malevolent Rumble",
+      "count": 4
+    },
+    {
+      "name": "Maze of Ith",
+      "count": 1
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 4
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Roiling Canopy",
+      "count": 1
+    },
+    {
+      "name": "Shifting Woodland",
+      "count": 1
+    },
+    {
+      "name": "Skateboard",
+      "count": 1
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    },
+    {
+      "name": "The Tabernacle at Pendrell Vale",
+      "count": 1
+    },
+    {
+      "name": "Thespian's Stage",
+      "count": 3
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 4
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    },
+    {
+      "name": "Yavimaya, Cradle of Growth",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Choke",
+      "count": 2
+    },
+    {
+      "name": "Damping Sphere",
+      "count": 2
+    },
+    {
+      "name": "Dismember",
+      "count": 3
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 1
+    },
+    {
+      "name": "Endurance",
+      "count": 2
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 3
+    },
+    {
+      "name": "Glacial Chasm",
+      "count": 1
+    },
+    {
+      "name": "Song of the Dryads",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "b6bf7cab254a6790",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 24
+    },
+    "sourceCounts": {
+      "C": 13,
+      "B": 1,
+      "G": 10,
+      "W": 1,
+      "U": 1
+    },
+    "landCount": 30,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Urza's Saga",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      },
+      {
+        "name": "Yavimaya, Cradle of Growth",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 28,
+      "totalCardCount": 28,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Icetill Explorer"
+}

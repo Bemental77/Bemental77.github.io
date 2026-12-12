@@ -1,0 +1,303 @@
+{
+  "id": "mtgtop8-90586-887704",
+  "format": "vintage",
+  "name": "Jeskai Control",
+  "archetype": "Jeskai Control",
+  "colors": [
+    "C",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancestral Recall",
+    "Black Lotus",
+    "Consign to Memory",
+    "Containment Priest",
+    "Flame of Anor",
+    "Flooded Strand",
+    "Flow State",
+    "Flusterstorm",
+    "Force of Negation",
+    "Force of Will",
+    "Forth Eorlingas!",
+    "Gitaxian Probe",
+    "Hexing Squelcher",
+    "Island",
+    "Lórien Revealed",
+    "Mental Misstep",
+    "Meticulous Archive",
+    "Misty Rainforest",
+    "Mox Emerald",
+    "Mox Jet",
+    "Mox Pearl",
+    "Mox Ruby",
+    "Mox Sapphire",
+    "Null Rod",
+    "Paradoxical Outcome",
+    "Pithing Needle",
+    "Portable Hole",
+    "Pyroblast",
+    "Red Elemental Blast",
+    "Scalding Tarn",
+    "Seal of Cleansing",
+    "Snapcaster Mage",
+    "Sol Ring",
+    "Soul-Guide Lantern",
+    "Stock Up",
+    "Swords to Plowshares",
+    "Thundertrap Trainer",
+    "Time Walk",
+    "Tolarian Academy",
+    "Tundra",
+    "Urza's Saga",
+    "Volcanic Island"
+  ],
+  "event": "The 31th God of Vintage Tournament @ TC (Tokyo, Japan)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90586&d=887704&f=VI",
+  "mainboard": [
+    {
+      "name": "Ancestral Recall",
+      "count": 1
+    },
+    {
+      "name": "Black Lotus",
+      "count": 1
+    },
+    {
+      "name": "Flame of Anor",
+      "count": 2
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Flow State",
+      "count": 4
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 3
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Forth Eorlingas!",
+      "count": 1
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Hexing Squelcher",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 4
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 2
+    },
+    {
+      "name": "Mox Emerald",
+      "count": 1
+    },
+    {
+      "name": "Mox Jet",
+      "count": 1
+    },
+    {
+      "name": "Mox Pearl",
+      "count": 1
+    },
+    {
+      "name": "Mox Ruby",
+      "count": 1
+    },
+    {
+      "name": "Mox Sapphire",
+      "count": 1
+    },
+    {
+      "name": "Paradoxical Outcome",
+      "count": 1
+    },
+    {
+      "name": "Portable Hole",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Snapcaster Mage",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    },
+    {
+      "name": "Stock Up",
+      "count": 4
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 3
+    },
+    {
+      "name": "Thundertrap Trainer",
+      "count": 4
+    },
+    {
+      "name": "Time Walk",
+      "count": 1
+    },
+    {
+      "name": "Tolarian Academy",
+      "count": 1
+    },
+    {
+      "name": "Tundra",
+      "count": 3
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Containment Priest",
+      "count": 2
+    },
+    {
+      "name": "Null Rod",
+      "count": 2
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 1
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 2
+    },
+    {
+      "name": "Seal of Cleansing",
+      "count": 1
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "b68c83c03730588d",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 41,
+      "R": 4,
+      "W": 5
+    },
+    "sourceCounts": {
+      "U": 8,
+      "W": 4,
+      "C": 1,
+      "R": 3
+    },
+    "landCount": 13,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Tundra",
+        "count": 3
+      },
+      {
+        "name": "Volcanic Island",
+        "count": 3
+      },
+      {
+        "name": "Misty Rainforest",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 26,
+      "totalCardCount": 35,
+      "unresolvedCardNames": [
+        "Ancestral Recall",
+        "Black Lotus",
+        "Mox Emerald",
+        "Mox Jet",
+        "Mox Pearl",
+        "Mox Ruby",
+        "Mox Sapphire",
+        "Time Walk",
+        "Tolarian Academy"
+      ],
+      "complete": false
+    }
+  },
+  "artCard": "Force of Will"
+}

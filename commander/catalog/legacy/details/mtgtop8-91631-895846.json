@@ -1,0 +1,203 @@
+{
+  "id": "mtgtop8-91631-895846",
+  "format": "legacy",
+  "name": "Izzet Tempo",
+  "archetype": "Izzet Tempo",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Bilbo, Thief in the Night",
+    "Brainstorm",
+    "Brazen Borrower",
+    "Cori-Steel Cutter",
+    "Daze",
+    "Dragon's Rage Channeler",
+    "Flow State",
+    "Force of Negation",
+    "Force of Will",
+    "Island",
+    "Lightning Bolt",
+    "Meltdown",
+    "Mishra's Bauble",
+    "Misty Rainforest",
+    "Murktide Regent",
+    "Ponder",
+    "Price of Freedom",
+    "Price of Progress",
+    "Prismari Charm",
+    "Pyroblast",
+    "Scalding Tarn",
+    "Surgical Extraction",
+    "Thundering Falls",
+    "Unholy Heat",
+    "Volcanic Island",
+    "Wasteland"
+  ],
+  "event": "Emjati Eternal Sunday III @ Card JunkieZ (Lommel, Belgium)",
+  "date": "2026-10-04",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91631&d=895846&f=LE",
+  "mainboard": [
+    {
+      "name": "Bilbo, Thief in the Night",
+      "count": 2
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Brazen Borrower",
+      "count": 1
+    },
+    {
+      "name": "Cori-Steel Cutter",
+      "count": 4
+    },
+    {
+      "name": "Daze",
+      "count": 4
+    },
+    {
+      "name": "Dragon's Rage Channeler",
+      "count": 4
+    },
+    {
+      "name": "Flow State",
+      "count": 4
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 4
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 4
+    },
+    {
+      "name": "Murktide Regent",
+      "count": 2
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 4
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 4
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Meltdown",
+      "count": 1
+    },
+    {
+      "name": "Price of Freedom",
+      "count": 2
+    },
+    {
+      "name": "Price of Progress",
+      "count": 2
+    },
+    {
+      "name": "Prismari Charm",
+      "count": 2
+    },
+    {
+      "name": "Pyroblast",
+      "count": 2
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 2
+    },
+    {
+      "name": "Unholy Heat",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "b7fbb621974d1dc1",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 33,
+      "R": 12
+    },
+    "sourceCounts": {
+      "U": 7,
+      "R": 5,
+      "C": 4
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Misty Rainforest",
+        "count": 4
+      },
+      {
+        "name": "Scalding Tarn",
+        "count": 4
+      },
+      {
+        "name": "Volcanic Island",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Murktide Regent"
+}

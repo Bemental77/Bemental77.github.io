@@ -1,0 +1,569 @@
+{
+  "id": "mtgtop8-90005-883104",
+  "format": "commander",
+  "name": "Kinnan, Bonder Prodigy",
+  "archetype": "Kinnan, Bonder Prodigy",
+  "colors": [
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Agatha's Soul Cauldron",
+    "An Offer You Can't Refuse",
+    "Ancient Tomb",
+    "Arcane Signet",
+    "Basalt Monolith",
+    "Birds of Paradise",
+    "Borne Upon a Wind",
+    "Boseiju, Who Endures",
+    "Breeding Pool",
+    "Cephalid Coliseum",
+    "Chain of Vapor",
+    "Chrome Mox",
+    "City of Brass",
+    "City of Traitors",
+    "Colossal Skyturtle",
+    "Command Tower",
+    "Defense Grid",
+    "Delighted Halfling",
+    "Devoted Druid",
+    "Dimensional Infiltrator",
+    "Dramatic Reversal",
+    "Drift of Phantasms",
+    "Elvish Mystic",
+    "Elvish Spirit Guide",
+    "Emergence Zone",
+    "Emry, Lurker of the Loch",
+    "Fabricate",
+    "Faerie Mastermind",
+    "Fellwar Stone",
+    "Fierce Guardianship",
+    "Finale of Devastation",
+    "Flooded Strand",
+    "Flusterstorm",
+    "Force of Will",
+    "Forest",
+    "Fyndhorn Elves",
+    "Gemstone Caverns",
+    "Grim Monolith",
+    "Hullbreaker Horror",
+    "Into the Flood Maw",
+    "Intuition",
+    "Island",
+    "Kinnan, Bonder Prodigy",
+    "Llanowar Elves",
+    "Lotus Petal",
+    "Machine God's Effigy",
+    "Mana Confluence",
+    "Mana Vault",
+    "Mental Misstep",
+    "Minamo, School at Water's Edge",
+    "Mindbreak Trap",
+    "Mirage Mirror",
+    "Misty Rainforest",
+    "Moonsilver Key",
+    "Mox Amber",
+    "Mox Diamond",
+    "Mox Opal",
+    "Mystic Remora",
+    "Mystical Tutor",
+    "Noxious Revival",
+    "Otawara, Soaring City",
+    "Pact of Negation",
+    "Paradise Mantle",
+    "Prismite",
+    "Prophet of Distortion",
+    "Rejuvenating Springs",
+    "Repurposing Bay",
+    "Reshape",
+    "Rhystic Study",
+    "Rings of Brighthearth",
+    "Scour for Scrap",
+    "Shifting Woodland",
+    "Simic Signet",
+    "Sink into Stupor",
+    "Sol Ring",
+    "Springleaf Drum",
+    "Staff of Domination",
+    "Swan Song",
+    "Sylvan Library",
+    "Talisman of Curiosity",
+    "Tezzeret the Seeker",
+    "Tezzeret, Cruel Captain",
+    "The One Ring",
+    "Thrasios, Triton Hero",
+    "Timetwister",
+    "Transmute Artifact",
+    "Treasure Vault",
+    "Trophy Mage",
+    "Tropical Island",
+    "Valley Floodcaller",
+    "Veil of Summer",
+    "Vexing Bauble",
+    "Voltaic Key",
+    "Walking Ballista",
+    "Waterlogged Grove",
+    "Whir of Invention",
+    "Windfall",
+    "Windswept Heath",
+    "Worldly Tutor",
+    "Yavimaya Coast"
+  ],
+  "event": "Breach the Bay 2 cEDH 25K - Merlion Games @ San Mateo Convention Center (San Mateo, CA)",
+  "date": "",
+  "placement": 17,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90005&d=883104&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Agatha's Soul Cauldron",
+      "count": 1
+    },
+    {
+      "name": "An Offer You Can't Refuse",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Basalt Monolith",
+      "count": 1
+    },
+    {
+      "name": "Birds of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Borne Upon a Wind",
+      "count": 1
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 1
+    },
+    {
+      "name": "Cephalid Coliseum",
+      "count": 1
+    },
+    {
+      "name": "Chain of Vapor",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "City of Brass",
+      "count": 1
+    },
+    {
+      "name": "City of Traitors",
+      "count": 1
+    },
+    {
+      "name": "Colossal Skyturtle",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Defense Grid",
+      "count": 1
+    },
+    {
+      "name": "Delighted Halfling",
+      "count": 1
+    },
+    {
+      "name": "Devoted Druid",
+      "count": 1
+    },
+    {
+      "name": "Dimensional Infiltrator",
+      "count": 1
+    },
+    {
+      "name": "Dramatic Reversal",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Elvish Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Emergence Zone",
+      "count": 1
+    },
+    {
+      "name": "Emry, Lurker of the Loch",
+      "count": 1
+    },
+    {
+      "name": "Fabricate",
+      "count": 1
+    },
+    {
+      "name": "Faerie Mastermind",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Fierce Guardianship",
+      "count": 1
+    },
+    {
+      "name": "Finale of Devastation",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Grim Monolith",
+      "count": 1
+    },
+    {
+      "name": "Hullbreaker Horror",
+      "count": 1
+    },
+    {
+      "name": "Into the Flood Maw",
+      "count": 1
+    },
+    {
+      "name": "Intuition",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Machine God's Effigy",
+      "count": 1
+    },
+    {
+      "name": "Mana Confluence",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Minamo, School at Water's Edge",
+      "count": 1
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 1
+    },
+    {
+      "name": "Mirage Mirror",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Moonsilver Key",
+      "count": 1
+    },
+    {
+      "name": "Mox Amber",
+      "count": 1
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 1
+    },
+    {
+      "name": "Mystic Remora",
+      "count": 1
+    },
+    {
+      "name": "Mystical Tutor",
+      "count": 1
+    },
+    {
+      "name": "Noxious Revival",
+      "count": 1
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Pact of Negation",
+      "count": 1
+    },
+    {
+      "name": "Paradise Mantle",
+      "count": 1
+    },
+    {
+      "name": "Prismite",
+      "count": 1
+    },
+    {
+      "name": "Prophet of Distortion",
+      "count": 1
+    },
+    {
+      "name": "Rejuvenating Springs",
+      "count": 1
+    },
+    {
+      "name": "Repurposing Bay",
+      "count": 1
+    },
+    {
+      "name": "Reshape",
+      "count": 1
+    },
+    {
+      "name": "Rhystic Study",
+      "count": 1
+    },
+    {
+      "name": "Rings of Brighthearth",
+      "count": 1
+    },
+    {
+      "name": "Scour for Scrap",
+      "count": 1
+    },
+    {
+      "name": "Shifting Woodland",
+      "count": 1
+    },
+    {
+      "name": "Simic Signet",
+      "count": 1
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Staff of Domination",
+      "count": 1
+    },
+    {
+      "name": "Swan Song",
+      "count": 1
+    },
+    {
+      "name": "Sylvan Library",
+      "count": 1
+    },
+    {
+      "name": "Talisman of Curiosity",
+      "count": 1
+    },
+    {
+      "name": "Tezzeret the Seeker",
+      "count": 1
+    },
+    {
+      "name": "Tezzeret, Cruel Captain",
+      "count": 1
+    },
+    {
+      "name": "The One Ring",
+      "count": 1
+    },
+    {
+      "name": "Thrasios, Triton Hero",
+      "count": 1
+    },
+    {
+      "name": "Timetwister",
+      "count": 1
+    },
+    {
+      "name": "Transmute Artifact",
+      "count": 1
+    },
+    {
+      "name": "Treasure Vault",
+      "count": 1
+    },
+    {
+      "name": "Trophy Mage",
+      "count": 1
+    },
+    {
+      "name": "Tropical Island",
+      "count": 1
+    },
+    {
+      "name": "Valley Floodcaller",
+      "count": 1
+    },
+    {
+      "name": "Veil of Summer",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    },
+    {
+      "name": "Voltaic Key",
+      "count": 1
+    },
+    {
+      "name": "Walking Ballista",
+      "count": 1
+    },
+    {
+      "name": "Waterlogged Grove",
+      "count": 1
+    },
+    {
+      "name": "Whir of Invention",
+      "count": 1
+    },
+    {
+      "name": "Windfall",
+      "count": 1
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 1
+    },
+    {
+      "name": "Worldly Tutor",
+      "count": 1
+    },
+    {
+      "name": "Yavimaya Coast",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Kinnan, Bonder Prodigy",
+      "count": 1
+    }
+  ],
+  "tags": [],
+  "hash": "9e50169c1fb99718",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 44,
+      "G": 16
+    },
+    "sourceCounts": {
+      "C": 4,
+      "G": 7,
+      "U": 8
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 1
+      },
+      {
+        "name": "Boseiju, Who Endures",
+        "count": 1
+      },
+      {
+        "name": "Breeding Pool",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 99,
+      "totalCardCount": 99,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Colossal Skyturtle"
+}

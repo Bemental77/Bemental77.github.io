@@ -1,0 +1,452 @@
+{
+  "id": "archidekt-4416542",
+  "format": "paupercommander",
+  "name": "Pauper Commander: Valduk Voltron",
+  "archetype": "Pauper Commander: Valduk Voltron",
+  "colors": [
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Adventuring Gear",
+    "Akki War Paint",
+    "Ambitious Assault",
+    "Armory Veteran",
+    "Ash Barrens",
+    "Automated Artificer",
+    "Barbed Batterfist",
+    "Beamtown Beatstick",
+    "Blade-Tribe Berserkers",
+    "Bladed Bracers",
+    "Bladegraft Aspirant",
+    "Bone Saw",
+    "Bonesplitter",
+    "Boots of Speed",
+    "Champion of the Flame",
+    "Claws of Valakut",
+    "Command Tower",
+    "Darksteel Axe",
+    "Dragon Mantle",
+    "Dueling Rapier",
+    "Dwarven Mine",
+    "Embraal Gear-Smasher",
+    "Evolving Wilds",
+    "Forgotten Cave",
+    "Foundry Inspector",
+    "Frenzied Rage",
+    "Galvanic Blast",
+    "Goblin Gaveleer",
+    "Goldvein Pick",
+    "Golem-Skin Gauntlets",
+    "Haunted Cloak",
+    "Hoarding Ogre",
+    "Honed Khopesh",
+    "Ichor Wellspring",
+    "Impulsive Pilferer",
+    "Inferno Fist",
+    "Ingenious Artillerist",
+    "Javelin of Lightning",
+    "Kami's Flare",
+    "Kazuul's Toll Collector",
+    "Krark-Clan Stoker",
+    "Leather Armor",
+    "Leonin Scimitar",
+    "Lightning Spear",
+    "Madcap Skills",
+    "Mirran Banesplitter",
+    "Mountain",
+    "Mycosynth Wellspring",
+    "Myr Adapter",
+    "Ninja's Kunai",
+    "Nyxborn Rollicker",
+    "Path of Ancestry",
+    "Prying Blade",
+    "Quicksand",
+    "Radiant Fountain",
+    "Reckless Fireweaver",
+    "Salivating Gremlins",
+    "Scavenged Blade",
+    "Scrapyard Mongrel",
+    "Shiny Impetus",
+    "Short Sword",
+    "Simian Sling",
+    "Spare Dagger",
+    "Sticky Fingers",
+    "Sweatworks Brawler",
+    "Terminal Moraine",
+    "Terramorphic Expanse",
+    "The Autonomous Furnace",
+    "Tomakul Scrapsmith",
+    "Tormentor's Helm",
+    "Utility Knife",
+    "Valduk, Keeper of the Flame",
+    "Volcanic Strength",
+    "Vulshok Splitter",
+    "Warped Landscape",
+    "Welding Sparks"
+  ],
+  "event": "Archidekt",
+  "date": "2023-10-23",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4416542",
+  "mainboard": [
+    {
+      "name": "Adventuring Gear",
+      "count": 1
+    },
+    {
+      "name": "Akki War Paint",
+      "count": 1
+    },
+    {
+      "name": "Ambitious Assault",
+      "count": 1
+    },
+    {
+      "name": "Armory Veteran",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Automated Artificer",
+      "count": 1
+    },
+    {
+      "name": "Barbed Batterfist",
+      "count": 1
+    },
+    {
+      "name": "Beamtown Beatstick",
+      "count": 1
+    },
+    {
+      "name": "Blade-Tribe Berserkers",
+      "count": 1
+    },
+    {
+      "name": "Bladed Bracers",
+      "count": 1
+    },
+    {
+      "name": "Bladegraft Aspirant",
+      "count": 1
+    },
+    {
+      "name": "Bone Saw",
+      "count": 1
+    },
+    {
+      "name": "Bonesplitter",
+      "count": 1
+    },
+    {
+      "name": "Boots of Speed",
+      "count": 1
+    },
+    {
+      "name": "Champion of the Flame",
+      "count": 1
+    },
+    {
+      "name": "Claws of Valakut",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Axe",
+      "count": 1
+    },
+    {
+      "name": "Dragon Mantle",
+      "count": 1
+    },
+    {
+      "name": "Dueling Rapier",
+      "count": 1
+    },
+    {
+      "name": "Dwarven Mine",
+      "count": 1
+    },
+    {
+      "name": "Embraal Gear-Smasher",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Foundry Inspector",
+      "count": 1
+    },
+    {
+      "name": "Frenzied Rage",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Blast",
+      "count": 1
+    },
+    {
+      "name": "Goblin Gaveleer",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Golem-Skin Gauntlets",
+      "count": 1
+    },
+    {
+      "name": "Haunted Cloak",
+      "count": 1
+    },
+    {
+      "name": "Hoarding Ogre",
+      "count": 1
+    },
+    {
+      "name": "Honed Khopesh",
+      "count": 1
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Impulsive Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Inferno Fist",
+      "count": 1
+    },
+    {
+      "name": "Ingenious Artillerist",
+      "count": 1
+    },
+    {
+      "name": "Javelin of Lightning",
+      "count": 1
+    },
+    {
+      "name": "Kami's Flare",
+      "count": 1
+    },
+    {
+      "name": "Kazuul's Toll Collector",
+      "count": 1
+    },
+    {
+      "name": "Krark-Clan Stoker",
+      "count": 1
+    },
+    {
+      "name": "Leather Armor",
+      "count": 1
+    },
+    {
+      "name": "Leonin Scimitar",
+      "count": 1
+    },
+    {
+      "name": "Lightning Spear",
+      "count": 1
+    },
+    {
+      "name": "Madcap Skills",
+      "count": 1
+    },
+    {
+      "name": "Mirran Banesplitter",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 25
+    },
+    {
+      "name": "Mycosynth Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Myr Adapter",
+      "count": 1
+    },
+    {
+      "name": "Ninja's Kunai",
+      "count": 1
+    },
+    {
+      "name": "Nyxborn Rollicker",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Prying Blade",
+      "count": 1
+    },
+    {
+      "name": "Quicksand",
+      "count": 1
+    },
+    {
+      "name": "Radiant Fountain",
+      "count": 1
+    },
+    {
+      "name": "Reckless Fireweaver",
+      "count": 1
+    },
+    {
+      "name": "Salivating Gremlins",
+      "count": 1
+    },
+    {
+      "name": "Scavenged Blade",
+      "count": 1
+    },
+    {
+      "name": "Scrapyard Mongrel",
+      "count": 1
+    },
+    {
+      "name": "Shiny Impetus",
+      "count": 1
+    },
+    {
+      "name": "Short Sword",
+      "count": 1
+    },
+    {
+      "name": "Simian Sling",
+      "count": 1
+    },
+    {
+      "name": "Spare Dagger",
+      "count": 1
+    },
+    {
+      "name": "Sticky Fingers",
+      "count": 1
+    },
+    {
+      "name": "Sweatworks Brawler",
+      "count": 1
+    },
+    {
+      "name": "Terminal Moraine",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "The Autonomous Furnace",
+      "count": 1
+    },
+    {
+      "name": "Tomakul Scrapsmith",
+      "count": 1
+    },
+    {
+      "name": "Tormentor's Helm",
+      "count": 1
+    },
+    {
+      "name": "Utility Knife",
+      "count": 1
+    },
+    {
+      "name": "Volcanic Strength",
+      "count": 1
+    },
+    {
+      "name": "Vulshok Splitter",
+      "count": 1
+    },
+    {
+      "name": "Warped Landscape",
+      "count": 1
+    },
+    {
+      "name": "Welding Sparks",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Valduk, Keeper of the Flame",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Auras",
+    "Budget",
+    "Equipment",
+    "Voltron",
+    "by Dorkness_Unleashed"
+  ],
+  "hash": "db6146149d10bb6f",
+  "viewCount": 1708,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 42
+    },
+    "sourceCounts": {
+      "C": 5,
+      "R": 28
+    },
+    "landCount": 37,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 25
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 75,
+      "totalCardCount": 75,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Blade-Tribe Berserkers"
+}

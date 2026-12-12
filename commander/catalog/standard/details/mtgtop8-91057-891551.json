@@ -1,0 +1,203 @@
+{
+  "id": "mtgtop8-91057-891551",
+  "format": "standard",
+  "name": "Boros Dwarves",
+  "archetype": "Boros Dwarves",
+  "colors": [
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Basilisk Collar",
+    "Bofur, Reliable Guardian",
+    "Cavern of Souls",
+    "Chainsaw",
+    "Doc Ock's Tentacles",
+    "Dragonfire Blade",
+    "Dwalin, Weaponmaster",
+    "Dwarven Mauler",
+    "Dáin's Company",
+    "Erode",
+    "Inspiring Vantage",
+    "Iron Man Armor",
+    "Kíli the Resourceful",
+    "Leyline Axe",
+    "Mountain",
+    "Plains",
+    "Raubahn, Bull of Ala Mhigo",
+    "Rest in Peace",
+    "Sacred Foundry",
+    "Shattered Acolyte",
+    "Skateboard",
+    "Sunbillow Verge",
+    "Sunspine Lynx",
+    "Super-Soldier Serum",
+    "The Lonely Mountain",
+    "Thorin, Mountain-king",
+    "Voice of Victory"
+  ],
+  "event": "The 35th God of Standard Tournament @ TC (Tokyo, Japan)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91057&d=891551&f=ST",
+  "mainboard": [
+    {
+      "name": "Basilisk Collar",
+      "count": 2
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 2
+    },
+    {
+      "name": "Dáin's Company",
+      "count": 4
+    },
+    {
+      "name": "Doc Ock's Tentacles",
+      "count": 2
+    },
+    {
+      "name": "Dragonfire Blade",
+      "count": 4
+    },
+    {
+      "name": "Dwalin, Weaponmaster",
+      "count": 2
+    },
+    {
+      "name": "Dwarven Mauler",
+      "count": 4
+    },
+    {
+      "name": "Inspiring Vantage",
+      "count": 4
+    },
+    {
+      "name": "Iron Man Armor",
+      "count": 1
+    },
+    {
+      "name": "Kíli the Resourceful",
+      "count": 4
+    },
+    {
+      "name": "Leyline Axe",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 3
+    },
+    {
+      "name": "Raubahn, Bull of Ala Mhigo",
+      "count": 2
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 4
+    },
+    {
+      "name": "Skateboard",
+      "count": 3
+    },
+    {
+      "name": "Sunbillow Verge",
+      "count": 4
+    },
+    {
+      "name": "Super-Soldier Serum",
+      "count": 2
+    },
+    {
+      "name": "The Lonely Mountain",
+      "count": 4
+    },
+    {
+      "name": "Thorin, Mountain-king",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Bofur, Reliable Guardian",
+      "count": 2
+    },
+    {
+      "name": "Chainsaw",
+      "count": 3
+    },
+    {
+      "name": "Erode",
+      "count": 2
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 2
+    },
+    {
+      "name": "Shattered Acolyte",
+      "count": 2
+    },
+    {
+      "name": "Sunspine Lynx",
+      "count": 3
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "70650a5d107935fa",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 15,
+      "W": 12
+    },
+    "sourceCounts": {
+      "R": 18,
+      "W": 15
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Inspiring Vantage",
+        "count": 4
+      },
+      {
+        "name": "Sacred Foundry",
+        "count": 4
+      },
+      {
+        "name": "Sunbillow Verge",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Leyline Axe"
+}

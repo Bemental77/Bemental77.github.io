@@ -1,0 +1,202 @@
+{
+  "id": "mtgtop8-90879-890228",
+  "format": "standard",
+  "name": "Jund Sacrifice",
+  "archetype": "Jund Sacrifice",
+  "colors": [
+    "B",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Biotech Specialist",
+    "Blazemire Verge",
+    "Blood Crypt",
+    "Blooming Marsh",
+    "Break Out",
+    "Duress",
+    "Edge Rover",
+    "Forest",
+    "Gene Pollinator",
+    "Greedy Freebooter",
+    "Guerrilla Gorilla",
+    "Lively Dirge",
+    "Obsessive Pursuit",
+    "Overgrown Tomb",
+    "Professor Dellian Fel",
+    "Sephiroth, Fabled SOLDIER",
+    "Shoot the Sheriff",
+    "Starting Town",
+    "Stir Up Trouble",
+    "Stomping Ground",
+    "Strategic Betrayal",
+    "Swamp",
+    "The Ooze",
+    "The Sackville-Bagginses",
+    "Umbral Collar Zealot",
+    "Witherbloom Charm"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 6,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90879&d=890228&f=ST",
+  "mainboard": [
+    {
+      "name": "Biotech Specialist",
+      "count": 4
+    },
+    {
+      "name": "Blazemire Verge",
+      "count": 1
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 2
+    },
+    {
+      "name": "Blooming Marsh",
+      "count": 4
+    },
+    {
+      "name": "Break Out",
+      "count": 4
+    },
+    {
+      "name": "Edge Rover",
+      "count": 3
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Gene Pollinator",
+      "count": 4
+    },
+    {
+      "name": "Greedy Freebooter",
+      "count": 4
+    },
+    {
+      "name": "Lively Dirge",
+      "count": 4
+    },
+    {
+      "name": "Obsessive Pursuit",
+      "count": 4
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 4
+    },
+    {
+      "name": "Sephiroth, Fabled SOLDIER",
+      "count": 1
+    },
+    {
+      "name": "Starting Town",
+      "count": 4
+    },
+    {
+      "name": "Stir Up Trouble",
+      "count": 3
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "The Sackville-Bagginses",
+      "count": 4
+    },
+    {
+      "name": "Umbral Collar Zealot",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Guerrilla Gorilla",
+      "count": 2
+    },
+    {
+      "name": "Professor Dellian Fel",
+      "count": 2
+    },
+    {
+      "name": "Shoot the Sheriff",
+      "count": 2
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 3
+    },
+    {
+      "name": "The Ooze",
+      "count": 2
+    },
+    {
+      "name": "Witherbloom Charm",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "11a993309758ca4f",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 8,
+      "G": 15,
+      "B": 24
+    },
+    "sourceCounts": {
+      "B": 12,
+      "R": 7,
+      "G": 13
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Blooming Marsh",
+        "count": 4
+      },
+      {
+        "name": "Overgrown Tomb",
+        "count": 4
+      },
+      {
+        "name": "Starting Town",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Sephiroth, Fabled SOLDIER"
+}

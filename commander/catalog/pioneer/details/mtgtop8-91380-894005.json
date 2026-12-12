@@ -1,0 +1,188 @@
+{
+  "id": "mtgtop8-91380-894005",
+  "format": "pioneer",
+  "name": "Red Deck Wins",
+  "archetype": "Red Deck Wins",
+  "colors": [
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Abrade",
+    "Burst Lightning",
+    "Castle Embereth",
+    "Den of the Bugbear",
+    "Emberheart Challenger",
+    "Kumano Faces Kakkazan",
+    "Lightning Strike",
+    "Magebane Lizard",
+    "Monastery Swiftspear",
+    "Monstrous Rage",
+    "Mountain",
+    "Pyroclasm",
+    "Ramunap Ruins",
+    "Reckless Rage",
+    "Redcap Melee",
+    "Rockface Village",
+    "Scorching Shot",
+    "Screaming Nemesis",
+    "Sokenzan, Crucible of Defiance",
+    "Soul-Guide Lantern",
+    "Soul-Scar Mage",
+    "Sunspine Lynx",
+    "The Legend of Roku"
+  ],
+  "event": "MTGO League",
+  "date": "2026-09-28",
+  "placement": 7,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91380&d=894005&f=PI",
+  "mainboard": [
+    {
+      "name": "Burst Lightning",
+      "count": 4
+    },
+    {
+      "name": "Castle Embereth",
+      "count": 1
+    },
+    {
+      "name": "Den of the Bugbear",
+      "count": 2
+    },
+    {
+      "name": "Emberheart Challenger",
+      "count": 4
+    },
+    {
+      "name": "Kumano Faces Kakkazan",
+      "count": 4
+    },
+    {
+      "name": "Lightning Strike",
+      "count": 2
+    },
+    {
+      "name": "Monastery Swiftspear",
+      "count": 4
+    },
+    {
+      "name": "Monstrous Rage",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 14
+    },
+    {
+      "name": "Ramunap Ruins",
+      "count": 2
+    },
+    {
+      "name": "Reckless Rage",
+      "count": 4
+    },
+    {
+      "name": "Rockface Village",
+      "count": 2
+    },
+    {
+      "name": "Screaming Nemesis",
+      "count": 4
+    },
+    {
+      "name": "Sokenzan, Crucible of Defiance",
+      "count": 1
+    },
+    {
+      "name": "Soul-Scar Mage",
+      "count": 4
+    },
+    {
+      "name": "Sunspine Lynx",
+      "count": 2
+    },
+    {
+      "name": "The Legend of Roku",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Magebane Lizard",
+      "count": 3
+    },
+    {
+      "name": "Pyroclasm",
+      "count": 3
+    },
+    {
+      "name": "Redcap Melee",
+      "count": 2
+    },
+    {
+      "name": "Scorching Shot",
+      "count": 1
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 3
+    },
+    {
+      "name": "Sunspine Lynx",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "5782a7aadbc41265",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 42
+    },
+    "sourceCounts": {
+      "R": 22,
+      "C": 4
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 14
+      },
+      {
+        "name": "Den of the Bugbear",
+        "count": 2
+      },
+      {
+        "name": "Ramunap Ruins",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Sunspine Lynx"
+}

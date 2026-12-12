@@ -1,0 +1,243 @@
+{
+  "id": "mtgtop8-91149-892310",
+  "format": "legacy",
+  "name": "Omni",
+  "archetype": "Omni",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Tomb",
+    "Atraxa, Grand Unifier",
+    "Auroral Procession",
+    "Boseiju, Who Endures",
+    "Brainstorm",
+    "Carpet of Flowers",
+    "City of Traitors",
+    "Consign to Memory",
+    "Cunning Wish",
+    "Echoing Truth",
+    "Emrakul, the Aeons Torn",
+    "Firemind's Foresight",
+    "Force of Will",
+    "Forest",
+    "Hedge Maze",
+    "Island",
+    "Lotus Petal",
+    "Lórien Revealed",
+    "Misty Rainforest",
+    "Nature's Claim",
+    "Omniscience",
+    "Ponder",
+    "Release the Ants",
+    "Scalding Tarn",
+    "Shared Summons",
+    "Show and Tell",
+    "Stock Up",
+    "Sublime Epiphany",
+    "Surgical Extraction",
+    "The One Ring",
+    "Tropical Island",
+    "Veil of Summer"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 8,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91149&d=892310&f=LE",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Atraxa, Grand Unifier",
+      "count": 2
+    },
+    {
+      "name": "Auroral Procession",
+      "count": 2
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "City of Traitors",
+      "count": 1
+    },
+    {
+      "name": "Cunning Wish",
+      "count": 3
+    },
+    {
+      "name": "Emrakul, the Aeons Torn",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Hedge Maze",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 3
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 4
+    },
+    {
+      "name": "Omniscience",
+      "count": 4
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 2
+    },
+    {
+      "name": "Show and Tell",
+      "count": 4
+    },
+    {
+      "name": "Stock Up",
+      "count": 4
+    },
+    {
+      "name": "The One Ring",
+      "count": 3
+    },
+    {
+      "name": "Tropical Island",
+      "count": 2
+    },
+    {
+      "name": "Veil of Summer",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Carpet of Flowers",
+      "count": 3
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Echoing Truth",
+      "count": 1
+    },
+    {
+      "name": "Firemind's Foresight",
+      "count": 1
+    },
+    {
+      "name": "Nature's Claim",
+      "count": 1
+    },
+    {
+      "name": "Release the Ants",
+      "count": 1
+    },
+    {
+      "name": "Shared Summons",
+      "count": 1
+    },
+    {
+      "name": "Sublime Epiphany",
+      "count": 1
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 2
+    },
+    {
+      "name": "Veil of Summer",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "3573595ff5e6ebb6",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 7,
+      "W": 2,
+      "U": 45,
+      "B": 2
+    },
+    "sourceCounts": {
+      "C": 5,
+      "G": 5,
+      "U": 5
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "C",
+      "G",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "Misty Rainforest",
+        "count": 4
+      },
+      {
+        "name": "Island",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Emrakul, the Aeons Torn"
+}

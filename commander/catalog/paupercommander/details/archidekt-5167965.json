@@ -1,0 +1,417 @@
+{
+  "id": "archidekt-5167965",
+  "format": "paupercommander",
+  "name": "Crypt Rats Pauper EDH",
+  "archetype": "Crypt Rats Pauper EDH",
+  "colors": [
+    "B"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Alchemist's Gift",
+    "Arcane Signet",
+    "Bladebrand",
+    "Blessing of Leeches",
+    "Blood Fountain",
+    "Blood Pact",
+    "Bojuka Bog",
+    "Bubbling Muck",
+    "Cast Down",
+    "Casting of Bones",
+    "Charcoal Diamond",
+    "Corrupt",
+    "Corrupted Conviction",
+    "Costly Plunder",
+    "Crypt Rats",
+    "Culling the Weak",
+    "Dark Ritual",
+    "Defile",
+    "Doom Blade",
+    "Drainpipe Vermin",
+    "Dusk Legion Zealot",
+    "Essence Infusion",
+    "Eternal Thirst",
+    "Feed the Swarm",
+    "Forever Young",
+    "Go for the Throat",
+    "Grotesque Mutation",
+    "Leaden Myr",
+    "Mortuary Mire",
+    "Nested Shambler",
+    "Night's Whisper",
+    "Offer Immortality",
+    "Orcish Medicine",
+    "Pestilence",
+    "Phyrexian Rager",
+    "Pointed Discussion",
+    "Ravenous Rats",
+    "Read the Bones",
+    "Return to Action",
+    "Rimebound Dead",
+    "Rotting Rats",
+    "Ruin Rat",
+    "Rush of Vitality",
+    "Sadistic Glee",
+    "Shambling Ghast",
+    "Shred Memory",
+    "Sign in Blood",
+    "Skeletal Grimace",
+    "Skulltap",
+    "Snuff Out",
+    "Songs of the Damned",
+    "Soul Channeling",
+    "Strands of Undeath",
+    "Supernatural Stamina",
+    "Swamp",
+    "Syphon Mind",
+    "Tendrils of Corruption",
+    "Thorn of the Black Rose",
+    "Thrull Retainer",
+    "Touch of Moonglove",
+    "Typhoid Rats",
+    "Undying Evil",
+    "Unearth",
+    "Unexpected Fangs",
+    "Vampiric Link",
+    "Vendetta",
+    "Victim of Night",
+    "Village Rites",
+    "Virulent Swipe",
+    "Witch's Cottage"
+  ],
+  "event": "Archidekt",
+  "date": "2023-11-21",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5167965",
+  "mainboard": [
+    {
+      "name": "Alchemist's Gift",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Bladebrand",
+      "count": 1
+    },
+    {
+      "name": "Blessing of Leeches",
+      "count": 1
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 1
+    },
+    {
+      "name": "Blood Pact",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bubbling Muck",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Casting of Bones",
+      "count": 1
+    },
+    {
+      "name": "Charcoal Diamond",
+      "count": 1
+    },
+    {
+      "name": "Corrupt",
+      "count": 1
+    },
+    {
+      "name": "Corrupted Conviction",
+      "count": 1
+    },
+    {
+      "name": "Costly Plunder",
+      "count": 1
+    },
+    {
+      "name": "Culling the Weak",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Defile",
+      "count": 1
+    },
+    {
+      "name": "Doom Blade",
+      "count": 1
+    },
+    {
+      "name": "Drainpipe Vermin",
+      "count": 1
+    },
+    {
+      "name": "Dusk Legion Zealot",
+      "count": 1
+    },
+    {
+      "name": "Essence Infusion",
+      "count": 1
+    },
+    {
+      "name": "Eternal Thirst",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Forever Young",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Grotesque Mutation",
+      "count": 1
+    },
+    {
+      "name": "Leaden Myr",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Nested Shambler",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Offer Immortality",
+      "count": 1
+    },
+    {
+      "name": "Orcish Medicine",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Rager",
+      "count": 1
+    },
+    {
+      "name": "Pointed Discussion",
+      "count": 1
+    },
+    {
+      "name": "Ravenous Rats",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Return to Action",
+      "count": 1
+    },
+    {
+      "name": "Rimebound Dead",
+      "count": 1
+    },
+    {
+      "name": "Rotting Rats",
+      "count": 1
+    },
+    {
+      "name": "Ruin Rat",
+      "count": 1
+    },
+    {
+      "name": "Rush of Vitality",
+      "count": 1
+    },
+    {
+      "name": "Sadistic Glee",
+      "count": 1
+    },
+    {
+      "name": "Shambling Ghast",
+      "count": 1
+    },
+    {
+      "name": "Shred Memory",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Skeletal Grimace",
+      "count": 1
+    },
+    {
+      "name": "Skulltap",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Songs of the Damned",
+      "count": 1
+    },
+    {
+      "name": "Soul Channeling",
+      "count": 1
+    },
+    {
+      "name": "Strands of Undeath",
+      "count": 1
+    },
+    {
+      "name": "Supernatural Stamina",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 31
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "Tendrils of Corruption",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    },
+    {
+      "name": "Thrull Retainer",
+      "count": 1
+    },
+    {
+      "name": "Touch of Moonglove",
+      "count": 1
+    },
+    {
+      "name": "Typhoid Rats",
+      "count": 1
+    },
+    {
+      "name": "Undying Evil",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Fangs",
+      "count": 1
+    },
+    {
+      "name": "Vampiric Link",
+      "count": 1
+    },
+    {
+      "name": "Vendetta",
+      "count": 1
+    },
+    {
+      "name": "Victim of Night",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Virulent Swipe",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Crypt Rats",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by sparkyabel"
+  ],
+  "hash": "9ce99a4e209e2668",
+  "viewCount": 1578,
+  "manaProfile": {
+    "colors": [
+      "B"
+    ],
+    "pipCounts": {
+      "B": 65
+    },
+    "sourceCounts": {
+      "B": 34
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 31
+      },
+      {
+        "name": "Bojuka Bog",
+        "count": 1
+      },
+      {
+        "name": "Mortuary Mire",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 69,
+      "totalCardCount": 69,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Corrupt"
+}

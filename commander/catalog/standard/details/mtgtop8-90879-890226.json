@@ -1,0 +1,237 @@
+{
+  "id": "mtgtop8-90879-890226",
+  "format": "standard",
+  "name": "Orzhov Aggro",
+  "archetype": "Orzhov Aggro",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Amalia Benavides Aguirre",
+    "Avatar's Wrath",
+    "Bleachbone Verge",
+    "Cease / Desist",
+    "Clarion Conqueror",
+    "Concealed Courtyard",
+    "Dawn's Truce",
+    "Deep-Cavern Bat",
+    "Duress",
+    "Elspeth's Smite",
+    "Emptiness",
+    "Essence Channeler",
+    "Get Lost",
+    "Godless Shrine",
+    "Haliya, Guided by Light",
+    "Hinterland Sanctifier",
+    "Multiversal Passage",
+    "Plains",
+    "Ral Zarek, Guest Lecturer",
+    "Requiting Hex",
+    "Restless Fortress",
+    "Shattered Sanctum",
+    "Sheltered by Ghosts",
+    "Soulstone Sanctuary",
+    "Starting Town",
+    "Strategic Betrayal",
+    "Swamp",
+    "The Legend of Yangchen",
+    "Tragic Trajectory",
+    "Unholy Annex / Ritual Chamber",
+    "Zoraline, Cosmos Caller"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 4,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90879&d=890226&f=ST",
+  "mainboard": [
+    {
+      "name": "Amalia Benavides Aguirre",
+      "count": 3
+    },
+    {
+      "name": "Bleachbone Verge",
+      "count": 4
+    },
+    {
+      "name": "Cease / Desist",
+      "count": 2
+    },
+    {
+      "name": "Clarion Conqueror",
+      "count": 2
+    },
+    {
+      "name": "Concealed Courtyard",
+      "count": 1
+    },
+    {
+      "name": "Deep-Cavern Bat",
+      "count": 4
+    },
+    {
+      "name": "Emptiness",
+      "count": 2
+    },
+    {
+      "name": "Essence Channeler",
+      "count": 4
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 4
+    },
+    {
+      "name": "Haliya, Guided by Light",
+      "count": 3
+    },
+    {
+      "name": "Hinterland Sanctifier",
+      "count": 4
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 3
+    },
+    {
+      "name": "Ral Zarek, Guest Lecturer",
+      "count": 2
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 2
+    },
+    {
+      "name": "Restless Fortress",
+      "count": 2
+    },
+    {
+      "name": "Shattered Sanctum",
+      "count": 1
+    },
+    {
+      "name": "Sheltered by Ghosts",
+      "count": 3
+    },
+    {
+      "name": "Soulstone Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Starting Town",
+      "count": 3
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Tragic Trajectory",
+      "count": 2
+    },
+    {
+      "name": "Unholy Annex / Ritual Chamber",
+      "count": 2
+    },
+    {
+      "name": "Zoraline, Cosmos Caller",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Avatar's Wrath",
+      "count": 1
+    },
+    {
+      "name": "Cease / Desist",
+      "count": 1
+    },
+    {
+      "name": "Dawn's Truce",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Elspeth's Smite",
+      "count": 1
+    },
+    {
+      "name": "Get Lost",
+      "count": 2
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 2
+    },
+    {
+      "name": "The Legend of Yangchen",
+      "count": 1
+    },
+    {
+      "name": "Unholy Annex / Ritual Chamber",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "d7bd4ac204fca193",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 30,
+      "B": 30,
+      "G": 6
+    },
+    "sourceCounts": {
+      "B": 13,
+      "W": 15,
+      "C": 1
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Bleachbone Verge",
+        "count": 4
+      },
+      {
+        "name": "Godless Shrine",
+        "count": 4
+      },
+      {
+        "name": "Plains",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-card-artifact+local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Emptiness"
+}

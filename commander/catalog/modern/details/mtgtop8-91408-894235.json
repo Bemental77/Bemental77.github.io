@@ -1,0 +1,242 @@
+{
+  "id": "mtgtop8-91408-894235",
+  "format": "modern",
+  "name": "Amulet Titan",
+  "archetype": "Amulet Titan",
+  "colors": [
+    "C",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aftermath Analyst",
+    "Amulet of Vigor",
+    "Arboreal Grazer",
+    "Bojuka Bog",
+    "Boseiju, Who Endures",
+    "Crumbling Vestige",
+    "Cultivator Colossus",
+    "Cursed Totem",
+    "Dismember",
+    "Dryad of the Ilysian Grove",
+    "Echoing Deeps",
+    "Elvish Reclaimer",
+    "Endurance",
+    "Fire Magic",
+    "Force of Vigor",
+    "Forest",
+    "Green Sun's Zenith",
+    "Gruul Turf",
+    "Hanweir Battlements",
+    "Mirrorpool",
+    "Primeval Titan",
+    "Sakura-Tribe Scout",
+    "Scapeshift",
+    "Shifting Woodland",
+    "Simic Growth Chamber",
+    "Spelunking",
+    "Summoner's Pact",
+    "The Mycosynth Gardens",
+    "Tireless Tracker",
+    "Tolaria West",
+    "Urza's Saga",
+    "Valakut, the Molten Pinnacle",
+    "Vesuva"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91408&d=894235&f=MO",
+  "mainboard": [
+    {
+      "name": "Aftermath Analyst",
+      "count": 1
+    },
+    {
+      "name": "Amulet of Vigor",
+      "count": 4
+    },
+    {
+      "name": "Arboreal Grazer",
+      "count": 4
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 3
+    },
+    {
+      "name": "Crumbling Vestige",
+      "count": 4
+    },
+    {
+      "name": "Cultivator Colossus",
+      "count": 1
+    },
+    {
+      "name": "Dryad of the Ilysian Grove",
+      "count": 1
+    },
+    {
+      "name": "Echoing Deeps",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 3
+    },
+    {
+      "name": "Green Sun's Zenith",
+      "count": 3
+    },
+    {
+      "name": "Gruul Turf",
+      "count": 4
+    },
+    {
+      "name": "Hanweir Battlements",
+      "count": 1
+    },
+    {
+      "name": "Mirrorpool",
+      "count": 1
+    },
+    {
+      "name": "Primeval Titan",
+      "count": 3
+    },
+    {
+      "name": "Sakura-Tribe Scout",
+      "count": 2
+    },
+    {
+      "name": "Scapeshift",
+      "count": 4
+    },
+    {
+      "name": "Shifting Woodland",
+      "count": 1
+    },
+    {
+      "name": "Simic Growth Chamber",
+      "count": 3
+    },
+    {
+      "name": "Spelunking",
+      "count": 4
+    },
+    {
+      "name": "Summoner's Pact",
+      "count": 2
+    },
+    {
+      "name": "The Mycosynth Gardens",
+      "count": 3
+    },
+    {
+      "name": "Tolaria West",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 4
+    },
+    {
+      "name": "Valakut, the Molten Pinnacle",
+      "count": 1
+    },
+    {
+      "name": "Vesuva",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Cursed Totem",
+      "count": 2
+    },
+    {
+      "name": "Dismember",
+      "count": 3
+    },
+    {
+      "name": "Elvish Reclaimer",
+      "count": 1
+    },
+    {
+      "name": "Endurance",
+      "count": 2
+    },
+    {
+      "name": "Fire Magic",
+      "count": 2
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 2
+    },
+    {
+      "name": "Tireless Tracker",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "0e075ac84976b338",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 32
+    },
+    "sourceCounts": {
+      "G": 14,
+      "C": 7,
+      "R": 5,
+      "U": 4
+    },
+    "landCount": 31,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Crumbling Vestige",
+        "count": 4
+      },
+      {
+        "name": "Gruul Turf",
+        "count": 4
+      },
+      {
+        "name": "Urza's Saga",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 25,
+      "totalCardCount": 25,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Cultivator Colossus"
+}

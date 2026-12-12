@@ -1,0 +1,241 @@
+{
+  "id": "mtgtop8-91432-894417",
+  "format": "legacy",
+  "name": "Welder Cam",
+  "archetype": "Welder Cam",
+  "colors": [
+    "C",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Agatha's Soul Cauldron",
+    "Aphetto Alchemist",
+    "Arena of Glory",
+    "Chromatic Star",
+    "Damping Sphere",
+    "Disruptor Flute",
+    "Emry, Lurker of the Loch",
+    "Flame of Anor",
+    "Flusterstorm",
+    "Force of Negation",
+    "Force of Will",
+    "Goblin Welder",
+    "Great Furnace",
+    "Hawkeye's Bow",
+    "Haywire Mite",
+    "Island",
+    "Legion Extruder",
+    "Legolas's Quick Reflexes",
+    "Lotus Petal",
+    "Mishra's Bauble",
+    "Mox Opal",
+    "Pithing Needle",
+    "Scalding Tarn",
+    "Seat of the Synod",
+    "Sewer-veillance Cam",
+    "Sink into Stupor",
+    "Skateboard",
+    "Soul-Guide Lantern",
+    "Taiga",
+    "Transmute Artifact",
+    "Twinshot Sniper",
+    "Urza's Saga",
+    "Volcanic Island"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 15,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91432&d=894417&f=LE",
+  "mainboard": [
+    {
+      "name": "Agatha's Soul Cauldron",
+      "count": 1
+    },
+    {
+      "name": "Aphetto Alchemist",
+      "count": 4
+    },
+    {
+      "name": "Arena of Glory",
+      "count": 1
+    },
+    {
+      "name": "Chromatic Star",
+      "count": 1
+    },
+    {
+      "name": "Emry, Lurker of the Loch",
+      "count": 4
+    },
+    {
+      "name": "Flame of Anor",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Goblin Welder",
+      "count": 4
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "Hawkeye's Bow",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Legion Extruder",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 4
+    },
+    {
+      "name": "Mox Opal",
+      "count": 4
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 4
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 1
+    },
+    {
+      "name": "Sewer-veillance Cam",
+      "count": 4
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 1
+    },
+    {
+      "name": "Skateboard",
+      "count": 1
+    },
+    {
+      "name": "Taiga",
+      "count": 1
+    },
+    {
+      "name": "Transmute Artifact",
+      "count": 2
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 4
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Damping Sphere",
+      "count": 1
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 2
+    },
+    {
+      "name": "Flame of Anor",
+      "count": 1
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 2
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Haywire Mite",
+      "count": 1
+    },
+    {
+      "name": "Legolas's Quick Reflexes",
+      "count": 3
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    },
+    {
+      "name": "Twinshot Sniper",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "1aa157ac53cf2b30",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 27,
+      "R": 9
+    },
+    "sourceCounts": {
+      "R": 7,
+      "U": 6,
+      "G": 1,
+      "C": 4
+    },
+    "landCount": 17,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Scalding Tarn",
+        "count": 4
+      },
+      {
+        "name": "Urza's Saga",
+        "count": 4
+      },
+      {
+        "name": "Volcanic Island",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Force of Will"
+}

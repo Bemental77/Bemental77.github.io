@@ -1,0 +1,252 @@
+{
+  "id": "mtgtop8-91496-894815",
+  "format": "modern",
+  "name": "Mardu Energy",
+  "archetype": "Mardu Energy",
+  "colors": [
+    "B",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ajani, Nacatl Pariah",
+    "Arid Mesa",
+    "Blood Crypt",
+    "Bloodstained Mire",
+    "Celestial Purge",
+    "Chthonian Nightmare",
+    "Clarion Conqueror",
+    "Dalkovan Encampment",
+    "Elegant Parlor",
+    "Fatal Push",
+    "Flooded Strand",
+    "Galvanic Discharge",
+    "Goblin Bombardment",
+    "Godless Shrine",
+    "Guide of Souls",
+    "High Noon",
+    "Invasion of Gobakhan",
+    "Marsh Flats",
+    "Mountain",
+    "Nihil Spellbomb",
+    "Obsidian Charmaw",
+    "Ocelot Pride",
+    "Plains",
+    "Ragavan, Nimble Pilferer",
+    "Ranger-Captain of Eos",
+    "Sacred Foundry",
+    "Samut, Hazoret's Champion",
+    "Seasoned Pyromancer",
+    "Shadowy Backstreet",
+    "Swamp",
+    "Thoughtseize",
+    "Thraben Charm",
+    "Vexing Bauble",
+    "Voice of Victory",
+    "Wear / Tear",
+    "Wrath of the Skies"
+  ],
+  "event": "Reality Fracture Booster Box Tournament @ Nagoya (Japan)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91496&d=894815&f=MO",
+  "mainboard": [
+    {
+      "name": "Ajani, Nacatl Pariah",
+      "count": 4
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 4
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 3
+    },
+    {
+      "name": "Chthonian Nightmare",
+      "count": 1
+    },
+    {
+      "name": "Dalkovan Encampment",
+      "count": 1
+    },
+    {
+      "name": "Elegant Parlor",
+      "count": 1
+    },
+    {
+      "name": "Fatal Push",
+      "count": 2
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Discharge",
+      "count": 3
+    },
+    {
+      "name": "Goblin Bombardment",
+      "count": 3
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 1
+    },
+    {
+      "name": "Guide of Souls",
+      "count": 4
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Ocelot Pride",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Ragavan, Nimble Pilferer",
+      "count": 4
+    },
+    {
+      "name": "Ranger-Captain of Eos",
+      "count": 2
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 2
+    },
+    {
+      "name": "Samut, Hazoret's Champion",
+      "count": 2
+    },
+    {
+      "name": "Seasoned Pyromancer",
+      "count": 3
+    },
+    {
+      "name": "Shadowy Backstreet",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 3
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 1
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Celestial Purge",
+      "count": 1
+    },
+    {
+      "name": "Clarion Conqueror",
+      "count": 1
+    },
+    {
+      "name": "High Noon",
+      "count": 3
+    },
+    {
+      "name": "Invasion of Gobakhan",
+      "count": 1
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 2
+    },
+    {
+      "name": "Obsidian Charmaw",
+      "count": 3
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    },
+    {
+      "name": "Wear / Tear",
+      "count": 1
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "4d2883b02ddf9bde",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 20,
+      "B": 6,
+      "R": 18
+    },
+    "sourceCounts": {
+      "B": 4,
+      "R": 5,
+      "W": 7
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Arid Mesa",
+        "count": 4
+      },
+      {
+        "name": "Marsh Flats",
+        "count": 4
+      },
+      {
+        "name": "Bloodstained Mire",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 27,
+      "totalCardCount": 27,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Seasoned Pyromancer"
+}

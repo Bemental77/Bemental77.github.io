@@ -1,0 +1,211 @@
+{
+  "id": "mtgtop8-91386-894064",
+  "format": "legacy",
+  "name": "Boros Aggro",
+  "archetype": "Boros Aggro",
+  "colors": [
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ajani, Nacatl Pariah",
+    "Amped Raptor",
+    "Arid Mesa",
+    "Containment Priest",
+    "Damping Sphere",
+    "Deafening Silence",
+    "Disruptor Flute",
+    "Elegant Parlor",
+    "Flooded Strand",
+    "Goblin Bombardment",
+    "Guide of Souls",
+    "Karakas",
+    "Lazotep Quarry",
+    "Mindbreak Trap",
+    "Mountain",
+    "Ocelot Pride",
+    "Plains",
+    "Plateau",
+    "Pyroblast",
+    "Reckless Pyrosurfer",
+    "Stadium Headliner",
+    "Static Prison",
+    "Sunbaked Canyon",
+    "Surgical Extraction",
+    "Swords to Plowshares",
+    "Voice of Victory",
+    "Wasteland",
+    "Wear / Tear"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 7,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91386&d=894064&f=LE",
+  "mainboard": [
+    {
+      "name": "Ajani, Nacatl Pariah",
+      "count": 4
+    },
+    {
+      "name": "Amped Raptor",
+      "count": 4
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 4
+    },
+    {
+      "name": "Elegant Parlor",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Goblin Bombardment",
+      "count": 2
+    },
+    {
+      "name": "Guide of Souls",
+      "count": 4
+    },
+    {
+      "name": "Karakas",
+      "count": 2
+    },
+    {
+      "name": "Lazotep Quarry",
+      "count": 2
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Ocelot Pride",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 3
+    },
+    {
+      "name": "Plateau",
+      "count": 2
+    },
+    {
+      "name": "Reckless Pyrosurfer",
+      "count": 4
+    },
+    {
+      "name": "Stadium Headliner",
+      "count": 3
+    },
+    {
+      "name": "Static Prison",
+      "count": 3
+    },
+    {
+      "name": "Sunbaked Canyon",
+      "count": 1
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 4
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 4
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Containment Priest",
+      "count": 1
+    },
+    {
+      "name": "Damping Sphere",
+      "count": 2
+    },
+    {
+      "name": "Deafening Silence",
+      "count": 3
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 2
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 2
+    },
+    {
+      "name": "Pyroblast",
+      "count": 2
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 1
+    },
+    {
+      "name": "Wear / Tear",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "51b3ba461c6a92f1",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 23,
+      "R": 13
+    },
+    "sourceCounts": {
+      "R": 5,
+      "W": 9,
+      "C": 4
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Arid Mesa",
+        "count": 4
+      },
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ajani, Nacatl Pariah"
+}

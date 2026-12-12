@@ -1,0 +1,217 @@
+{
+  "id": "mtgtop8-89801-881510",
+  "format": "pioneer",
+  "name": "Dimir Ninjas",
+  "archetype": "Dimir Ninjas",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Anoint with Affliction",
+    "Biting-Palm Ninja",
+    "Bitter Triumph",
+    "Brazen Borrower",
+    "Clearwater Pathway",
+    "Darkslick Shores",
+    "Dokuchi Silencer",
+    "Fatal Push",
+    "Gloomlake Verge",
+    "Illness in the Ranks",
+    "Island",
+    "Kaito, Bane of Nightmares",
+    "Leyline of the Void",
+    "Mockingbird",
+    "Moon-Circuit Hacker",
+    "Mutavault",
+    "Ornithopter",
+    "Otawara, Soaring City",
+    "Path of Peril",
+    "Satoru, the Infiltrator",
+    "Silver-Fur Master",
+    "Spell Pierce",
+    "Swamp",
+    "Takenuma, Abandoned Mire",
+    "Thoughtseize",
+    "Thousand-Faced Shadow",
+    "Underground River",
+    "Urborg, Tomb of Yawgmoth",
+    "Watery Grave"
+  ],
+  "event": "Weekly Event @ Redraft Store (Katowice, Poland)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89801&d=881510&f=PI",
+  "mainboard": [
+    {
+      "name": "Biting-Palm Ninja",
+      "count": 3
+    },
+    {
+      "name": "Brazen Borrower",
+      "count": 1
+    },
+    {
+      "name": "Clearwater Pathway",
+      "count": 2
+    },
+    {
+      "name": "Darkslick Shores",
+      "count": 4
+    },
+    {
+      "name": "Dokuchi Silencer",
+      "count": 2
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Gloomlake Verge",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Kaito, Bane of Nightmares",
+      "count": 4
+    },
+    {
+      "name": "Mockingbird",
+      "count": 2
+    },
+    {
+      "name": "Moon-Circuit Hacker",
+      "count": 4
+    },
+    {
+      "name": "Mutavault",
+      "count": 2
+    },
+    {
+      "name": "Ornithopter",
+      "count": 4
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Satoru, the Infiltrator",
+      "count": 3
+    },
+    {
+      "name": "Silver-Fur Master",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Takenuma, Abandoned Mire",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Thousand-Faced Shadow",
+      "count": 4
+    },
+    {
+      "name": "Underground River",
+      "count": 1
+    },
+    {
+      "name": "Urborg, Tomb of Yawgmoth",
+      "count": 1
+    },
+    {
+      "name": "Watery Grave",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Anoint with Affliction",
+      "count": 3
+    },
+    {
+      "name": "Bitter Triumph",
+      "count": 2
+    },
+    {
+      "name": "Illness in the Ranks",
+      "count": 2
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 4
+    },
+    {
+      "name": "Path of Peril",
+      "count": 2
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "aa62513caaea13c3",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 24,
+      "U": 24
+    },
+    "sourceCounts": {
+      "B": 15,
+      "U": 15,
+      "C": 2
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "B",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Darkslick Shores",
+        "count": 4
+      },
+      {
+        "name": "Watery Grave",
+        "count": 4
+      },
+      {
+        "name": "Clearwater Pathway",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Kaito, Bane of Nightmares"
+}

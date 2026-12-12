@@ -1,0 +1,174 @@
+{
+  "id": "mtgtop8-91623-895782",
+  "format": "pauper",
+  "name": "Mono-blue Terror",
+  "archetype": "Mono-blue Terror",
+  "colors": [
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-major-events",
+    "mono-color"
+  ],
+  "cardNames": [
+    "Annul",
+    "Artful Dodge",
+    "Brainstorm",
+    "Counterspell",
+    "Cryptic Serpent",
+    "Deem Inferior",
+    "Dispel",
+    "Envelop",
+    "Force Spike",
+    "Gut Shot",
+    "Hydroblast",
+    "Island",
+    "Lórien Revealed",
+    "Mental Note",
+    "Murmuring Mystic",
+    "Piracy Charm",
+    "Ponder",
+    "Sleep of the Dead",
+    "Spell Pierce",
+    "Spreading Seas",
+    "Steel Sabotage",
+    "Thought Scour",
+    "Tolarian Terror"
+  ],
+  "event": "Common Island 2  A Tournament @ Leipzig (Germany)",
+  "date": "",
+  "placement": 6,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91623&d=895782&f=PAU",
+  "mainboard": [
+    {
+      "name": "Artful Dodge",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Counterspell",
+      "count": 4
+    },
+    {
+      "name": "Cryptic Serpent",
+      "count": 4
+    },
+    {
+      "name": "Deem Inferior",
+      "count": 2
+    },
+    {
+      "name": "Dispel",
+      "count": 2
+    },
+    {
+      "name": "Force Spike",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 15
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 4
+    },
+    {
+      "name": "Mental Note",
+      "count": 4
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 2
+    },
+    {
+      "name": "Piracy Charm",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Sleep of the Dead",
+      "count": 2
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Thought Scour",
+      "count": 4
+    },
+    {
+      "name": "Tolarian Terror",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 3
+    },
+    {
+      "name": "Envelop",
+      "count": 2
+    },
+    {
+      "name": "Gut Shot",
+      "count": 2
+    },
+    {
+      "name": "Hydroblast",
+      "count": 4
+    },
+    {
+      "name": "Spreading Seas",
+      "count": 2
+    },
+    {
+      "name": "Steel Sabotage",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "77d49c7163462759",
+  "manaProfile": {
+    "colors": [
+      "U"
+    ],
+    "pipCounts": {
+      "U": 57
+    },
+    "sourceCounts": {
+      "U": 15
+    },
+    "landCount": 15,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 15
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Cryptic Serpent"
+}

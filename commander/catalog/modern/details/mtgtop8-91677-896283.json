@@ -1,0 +1,267 @@
+{
+  "id": "mtgtop8-91677-896283",
+  "format": "modern",
+  "name": "Esper Control",
+  "archetype": "Esper Control",
+  "colors": [
+    "B",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Bleachbone Verge",
+    "Break the Ice",
+    "Consign to Memory",
+    "Ephemerate",
+    "Fatal Push",
+    "Flooded Strand",
+    "Floodfarm Verge",
+    "Force of Negation",
+    "Gloomlake Verge",
+    "Godless Shrine",
+    "Hallowed Fountain",
+    "High Noon",
+    "Island",
+    "Ketramose, the New Dawn",
+    "March of Otherworldly Light",
+    "Marsh Flats",
+    "Meticulous Archive",
+    "Mystical Dispute",
+    "No More Lies",
+    "Phelia, Exuberant Shepherd",
+    "Plains",
+    "Polluted Delta",
+    "Prismatic Ending",
+    "Psychic Frog",
+    "Quantum Riddler",
+    "Relic of Progenitus",
+    "River of Tears",
+    "Shadowy Backstreet",
+    "Solitude",
+    "Spell Snare",
+    "Swamp",
+    "Teferi, Time Raveler",
+    "Thoughtseize",
+    "Undercity Sewers",
+    "Watery Grave",
+    "Wrath of the Skies"
+  ],
+  "event": "Ottawa 2026-27 Round 1 Regional Championship - F2FTour @ Gatineau (Québec)",
+  "date": "",
+  "placement": 17,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91677&d=896283&f=MO",
+  "mainboard": [
+    {
+      "name": "Bleachbone Verge",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Ephemerate",
+      "count": 2
+    },
+    {
+      "name": "Fatal Push",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Floodfarm Verge",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Gloomlake Verge",
+      "count": 1
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 1
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Ketramose, the New Dawn",
+      "count": 3
+    },
+    {
+      "name": "March of Otherworldly Light",
+      "count": 2
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 2
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 1
+    },
+    {
+      "name": "No More Lies",
+      "count": 2
+    },
+    {
+      "name": "Phelia, Exuberant Shepherd",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 4
+    },
+    {
+      "name": "Prismatic Ending",
+      "count": 3
+    },
+    {
+      "name": "Psychic Frog",
+      "count": 4
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 4
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 4
+    },
+    {
+      "name": "River of Tears",
+      "count": 1
+    },
+    {
+      "name": "Shadowy Backstreet",
+      "count": 1
+    },
+    {
+      "name": "Solitude",
+      "count": 4
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 2
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Watery Grave",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Break the Ice",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Fatal Push",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "High Noon",
+      "count": 2
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 2
+    },
+    {
+      "name": "Spell Snare",
+      "count": 1
+    },
+    {
+      "name": "Teferi, Time Raveler",
+      "count": 2
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "b30cc66593565b97",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 20,
+      "W": 21,
+      "B": 10
+    },
+    "sourceCounts": {
+      "B": 8,
+      "W": 7,
+      "U": 8
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "B",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Polluted Delta",
+        "count": 4
+      },
+      {
+        "name": "Marsh Flats",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 31,
+      "totalCardCount": 31,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Quantum Riddler"
+}

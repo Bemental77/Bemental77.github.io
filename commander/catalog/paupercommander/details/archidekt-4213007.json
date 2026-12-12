@@ -1,0 +1,453 @@
+{
+  "id": "archidekt-4213007",
+  "format": "paupercommander",
+  "name": "Gelectrode - Forbidden Jello",
+  "archetype": "Gelectrode - Forbidden Jello",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Accelerate",
+    "Anticipate",
+    "Arcane Denial",
+    "Archaeomancer",
+    "Ardent Elementalist",
+    "Ash Barrens",
+    "Blink of an Eye",
+    "Borrowing 100,000 Arrows",
+    "Brainstorm",
+    "Capsize",
+    "Careful Study",
+    "Cathartic Reunion",
+    "Cerulean Wisps",
+    "Counterspell",
+    "Crimson Wisps",
+    "Curfew",
+    "Desperate Ritual",
+    "Dragon Fodder",
+    "Dramatic Reversal",
+    "Dream Fracture",
+    "Dwarven Mine",
+    "Empty the Warrens",
+    "Evolving Wilds",
+    "Expedite",
+    "Faithless Looting",
+    "Fiery Cannonade",
+    "Firebrand Archer",
+    "Fists of Flame",
+    "Flame Slash",
+    "Foil",
+    "Forgotten Cave",
+    "Frantic Search",
+    "Gelectrode",
+    "Gitaxian Probe",
+    "Goblin Electromancer",
+    "Grapeshot",
+    "Gush",
+    "Gut Shot",
+    "Honored Heirloom",
+    "Impulse",
+    "Infernal Plunge",
+    "Into the Roil",
+    "Island",
+    "Izzet Boilerworks",
+    "Izzet Guildgate",
+    "Izzet Signet",
+    "Kessig Flamebreather",
+    "Krenko's Command",
+    "Lava Spike",
+    "Lightning Bolt",
+    "Lightning Strike",
+    "Lonely Sandbar",
+    "Mana Geyser",
+    "Mnemonic Wall",
+    "Mountain",
+    "Mystic Sanctuary",
+    "Neurok Stealthsuit",
+    "Ophidian Eye",
+    "Opt",
+    "Ponder",
+    "Preordain",
+    "Pyretic Ritual",
+    "Refocus",
+    "Seething Song",
+    "Serum Visions",
+    "Snap",
+    "Swiftwater Cliffs",
+    "Tandem Lookout",
+    "Terramorphic Expanse",
+    "Theft of Dreams",
+    "Thermo-Alchemist",
+    "Thrill of Possibility",
+    "Tormenting Voice",
+    "Treasure Cruise",
+    "Unwind",
+    "Wee Dragonauts"
+  ],
+  "event": "Archidekt",
+  "date": "2023-04-25",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4213007",
+  "mainboard": [
+    {
+      "name": "Accelerate",
+      "count": 1
+    },
+    {
+      "name": "Anticipate",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Ardent Elementalist",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Blink of an Eye",
+      "count": 1
+    },
+    {
+      "name": "Borrowing 100,000 Arrows",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Capsize",
+      "count": 1
+    },
+    {
+      "name": "Careful Study",
+      "count": 1
+    },
+    {
+      "name": "Cathartic Reunion",
+      "count": 1
+    },
+    {
+      "name": "Cerulean Wisps",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Crimson Wisps",
+      "count": 1
+    },
+    {
+      "name": "Curfew",
+      "count": 1
+    },
+    {
+      "name": "Desperate Ritual",
+      "count": 1
+    },
+    {
+      "name": "Dragon Fodder",
+      "count": 1
+    },
+    {
+      "name": "Dramatic Reversal",
+      "count": 1
+    },
+    {
+      "name": "Dream Fracture",
+      "count": 1
+    },
+    {
+      "name": "Dwarven Mine",
+      "count": 1
+    },
+    {
+      "name": "Empty the Warrens",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Expedite",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Fiery Cannonade",
+      "count": 1
+    },
+    {
+      "name": "Firebrand Archer",
+      "count": 1
+    },
+    {
+      "name": "Fists of Flame",
+      "count": 1
+    },
+    {
+      "name": "Flame Slash",
+      "count": 1
+    },
+    {
+      "name": "Foil",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Goblin Electromancer",
+      "count": 1
+    },
+    {
+      "name": "Grapeshot",
+      "count": 1
+    },
+    {
+      "name": "Gush",
+      "count": 1
+    },
+    {
+      "name": "Gut Shot",
+      "count": 1
+    },
+    {
+      "name": "Honored Heirloom",
+      "count": 1
+    },
+    {
+      "name": "Impulse",
+      "count": 1
+    },
+    {
+      "name": "Infernal Plunge",
+      "count": 1
+    },
+    {
+      "name": "Into the Roil",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 20
+    },
+    {
+      "name": "Izzet Boilerworks",
+      "count": 1
+    },
+    {
+      "name": "Izzet Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Izzet Signet",
+      "count": 1
+    },
+    {
+      "name": "Kessig Flamebreather",
+      "count": 1
+    },
+    {
+      "name": "Krenko's Command",
+      "count": 1
+    },
+    {
+      "name": "Lava Spike",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Lightning Strike",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Mana Geyser",
+      "count": 1
+    },
+    {
+      "name": "Mnemonic Wall",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 6
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Neurok Stealthsuit",
+      "count": 1
+    },
+    {
+      "name": "Ophidian Eye",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Pyretic Ritual",
+      "count": 1
+    },
+    {
+      "name": "Refocus",
+      "count": 1
+    },
+    {
+      "name": "Seething Song",
+      "count": 1
+    },
+    {
+      "name": "Serum Visions",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Swiftwater Cliffs",
+      "count": 1
+    },
+    {
+      "name": "Tandem Lookout",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Theft of Dreams",
+      "count": 1
+    },
+    {
+      "name": "Thermo-Alchemist",
+      "count": 1
+    },
+    {
+      "name": "Thrill of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Tormenting Voice",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Unwind",
+      "count": 1
+    },
+    {
+      "name": "Wee Dragonauts",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Gelectrode",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Storm",
+    "by LegendaryCreature-Andy"
+  ],
+  "hash": "078770b79720608a",
+  "viewCount": 1239,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 30,
+      "U": 38
+    },
+    "sourceCounts": {
+      "C": 1,
+      "R": 11,
+      "U": 25
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 20
+      },
+      {
+        "name": "Mountain",
+        "count": 6
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 75,
+      "totalCardCount": 75,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

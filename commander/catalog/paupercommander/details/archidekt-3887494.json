@@ -1,0 +1,448 @@
+{
+  "id": "archidekt-3887494",
+  "format": "paupercommander",
+  "name": "Pauper EDH Ichor Rats",
+  "archetype": "Pauper EDH Ichor Rats",
+  "colors": [
+    "B",
+    "C"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abnormal Endurance",
+    "Altar's Reap",
+    "Annihilating Glare",
+    "Anoint with Affliction",
+    "Arcane Signet",
+    "Ashnod's Altar",
+    "Blightbelly Rat",
+    "Bojuka Bog",
+    "Bone Shards",
+    "Bone Splinters",
+    "Bubbling Muck",
+    "Cabal Ritual",
+    "Call to the Netherworld",
+    "Charcoal Diamond",
+    "Contagious Nim",
+    "Corpse Cur",
+    "Corrupted Conviction",
+    "Costly Plunder",
+    "Culling the Weak",
+    "Dark Ritual",
+    "Deadly Dispute",
+    "Defile",
+    "Demonic Gifts",
+    "Disturbed Burial",
+    "Exhume",
+    "Fake Your Own Death",
+    "Feed the Swarm",
+    "Feign Death",
+    "Flensermite",
+    "Footbottom Feast",
+    "Forever Young",
+    "Forge of Heroes",
+    "Fractured Powerstone",
+    "Ichor Rats",
+    "Ichorclaw Myr",
+    "Infectious Inquiry",
+    "Infernal Idol",
+    "Kaya's Ghostform",
+    "Leaden Myr",
+    "Mind Stone",
+    "Morgue Theft",
+    "Mortuary Mire",
+    "Night's Whisper",
+    "Path of Ancestry",
+    "Pestilent Souleater",
+    "Pestilent Syphoner",
+    "Phyrexian Digester",
+    "Phyrexian Rager",
+    "Plague Stinger",
+    "Read the Bones",
+    "Reckoner's Bargain",
+    "Return to Action",
+    "Sign in Blood",
+    "Snuff Out",
+    "Spread the Sickness",
+    "Stinging Hivemaster",
+    "Stir the Grave",
+    "Study Hall",
+    "Supernatural Stamina",
+    "Swamp",
+    "Syphon Mind",
+    "Tainted Strike",
+    "Thought Vessel",
+    "Tortured Existence",
+    "Tragic Slip",
+    "Undying Evil",
+    "Undying Malice",
+    "Unearth",
+    "Vault of Whispers",
+    "Vector Asp",
+    "Village Rites",
+    "Viridian Longbow",
+    "Vraska's Fall",
+    "Vulturous Aven",
+    "Whisper of the Dross",
+    "Witch's Cottage"
+  ],
+  "event": "Archidekt",
+  "date": "2024-04-27",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/3887494",
+  "mainboard": [
+    {
+      "name": "Abnormal Endurance",
+      "count": 1
+    },
+    {
+      "name": "Altar's Reap",
+      "count": 1
+    },
+    {
+      "name": "Annihilating Glare",
+      "count": 1
+    },
+    {
+      "name": "Anoint with Affliction",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ashnod's Altar",
+      "count": 1
+    },
+    {
+      "name": "Blightbelly Rat",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bone Shards",
+      "count": 1
+    },
+    {
+      "name": "Bone Splinters",
+      "count": 1
+    },
+    {
+      "name": "Bubbling Muck",
+      "count": 1
+    },
+    {
+      "name": "Cabal Ritual",
+      "count": 1
+    },
+    {
+      "name": "Call to the Netherworld",
+      "count": 1
+    },
+    {
+      "name": "Charcoal Diamond",
+      "count": 1
+    },
+    {
+      "name": "Contagious Nim",
+      "count": 1
+    },
+    {
+      "name": "Corpse Cur",
+      "count": 1
+    },
+    {
+      "name": "Corrupted Conviction",
+      "count": 1
+    },
+    {
+      "name": "Costly Plunder",
+      "count": 1
+    },
+    {
+      "name": "Culling the Weak",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Defile",
+      "count": 1
+    },
+    {
+      "name": "Demonic Gifts",
+      "count": 1
+    },
+    {
+      "name": "Disturbed Burial",
+      "count": 1
+    },
+    {
+      "name": "Exhume",
+      "count": 1
+    },
+    {
+      "name": "Fake Your Own Death",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Feign Death",
+      "count": 1
+    },
+    {
+      "name": "Flensermite",
+      "count": 1
+    },
+    {
+      "name": "Footbottom Feast",
+      "count": 1
+    },
+    {
+      "name": "Forever Young",
+      "count": 1
+    },
+    {
+      "name": "Forge of Heroes",
+      "count": 1
+    },
+    {
+      "name": "Fractured Powerstone",
+      "count": 1
+    },
+    {
+      "name": "Ichorclaw Myr",
+      "count": 1
+    },
+    {
+      "name": "Infectious Inquiry",
+      "count": 1
+    },
+    {
+      "name": "Infernal Idol",
+      "count": 1
+    },
+    {
+      "name": "Kaya's Ghostform",
+      "count": 1
+    },
+    {
+      "name": "Leaden Myr",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Morgue Theft",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Pestilent Souleater",
+      "count": 1
+    },
+    {
+      "name": "Pestilent Syphoner",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Digester",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Rager",
+      "count": 1
+    },
+    {
+      "name": "Plague Stinger",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 1
+    },
+    {
+      "name": "Return to Action",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Spread the Sickness",
+      "count": 1
+    },
+    {
+      "name": "Stinging Hivemaster",
+      "count": 1
+    },
+    {
+      "name": "Stir the Grave",
+      "count": 1
+    },
+    {
+      "name": "Study Hall",
+      "count": 1
+    },
+    {
+      "name": "Supernatural Stamina",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 25
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "Tainted Strike",
+      "count": 1
+    },
+    {
+      "name": "Thought Vessel",
+      "count": 1
+    },
+    {
+      "name": "Tortured Existence",
+      "count": 1
+    },
+    {
+      "name": "Tragic Slip",
+      "count": 1
+    },
+    {
+      "name": "Undying Evil",
+      "count": 1
+    },
+    {
+      "name": "Undying Malice",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 1
+    },
+    {
+      "name": "Vector Asp",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Viridian Longbow",
+      "count": 1
+    },
+    {
+      "name": "Vraska's Fall",
+      "count": 1
+    },
+    {
+      "name": "Vulturous Aven",
+      "count": 1
+    },
+    {
+      "name": "Whisper of the Dross",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Ichor Rats",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by FrancoAsis"
+  ],
+  "hash": "2a9b25437ced0dc8",
+  "viewCount": 1159,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C"
+    ],
+    "pipCounts": {
+      "B": 54
+    },
+    "sourceCounts": {
+      "B": 29,
+      "C": 1
+    },
+    "landCount": 32,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 25
+      },
+      {
+        "name": "Bojuka Bog",
+        "count": 1
+      },
+      {
+        "name": "Forge of Heroes",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 75,
+      "totalCardCount": 75,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Pestilent Souleater"
+}

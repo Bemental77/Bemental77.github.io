@@ -1,0 +1,265 @@
+{
+  "id": "mtgtop8-91215-892782",
+  "format": "legacy",
+  "name": "Cradle Control",
+  "archetype": "Cradle Control",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrupt Decay",
+    "Allosaurus Shepherd",
+    "Alpha Deathclaw",
+    "Ancient Tomb",
+    "Atraxa, Grand Unifier",
+    "Badgermole Cub",
+    "Bayou",
+    "Boseiju, Who Endures",
+    "Choke",
+    "Collector Ouphe",
+    "Craterhoof Behemoth",
+    "Dismember",
+    "Disruptor Flute",
+    "Dryad Arbor",
+    "Elvish Mystic",
+    "Emeritus of Abundance",
+    "Endurance",
+    "Faerie Macabre",
+    "Force of Vigor",
+    "Forest",
+    "Formidable Speaker",
+    "Fyndhorn Elves",
+    "Gaea's Cradle",
+    "Green Sun's Zenith",
+    "Hogaak, Arisen Necropolis",
+    "Llanowar Elves",
+    "Mirkwood Nurturer",
+    "Misty Rainforest",
+    "Natural Order",
+    "Quirion Ranger",
+    "Snuff Out",
+    "Temur Sabertooth",
+    "Verdant Catacombs",
+    "Vibrance",
+    "Windswept Heath",
+    "Wirewood Symbiote",
+    "Wooded Foothills"
+  ],
+  "event": "5th Anniversary Event @ Osu (Japan)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91215&d=892782&f=LE",
+  "mainboard": [
+    {
+      "name": "Allosaurus Shepherd",
+      "count": 4
+    },
+    {
+      "name": "Alpha Deathclaw",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 2
+    },
+    {
+      "name": "Atraxa, Grand Unifier",
+      "count": 1
+    },
+    {
+      "name": "Badgermole Cub",
+      "count": 4
+    },
+    {
+      "name": "Bayou",
+      "count": 3
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Craterhoof Behemoth",
+      "count": 1
+    },
+    {
+      "name": "Dryad Arbor",
+      "count": 2
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 2
+    },
+    {
+      "name": "Emeritus of Abundance",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 3
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 4
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Cradle",
+      "count": 4
+    },
+    {
+      "name": "Green Sun's Zenith",
+      "count": 4
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 2
+    },
+    {
+      "name": "Mirkwood Nurturer",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Natural Order",
+      "count": 4
+    },
+    {
+      "name": "Quirion Ranger",
+      "count": 4
+    },
+    {
+      "name": "Temur Sabertooth",
+      "count": 1
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 1
+    },
+    {
+      "name": "Vibrance",
+      "count": 1
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 2
+    },
+    {
+      "name": "Wirewood Symbiote",
+      "count": 3
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrupt Decay",
+      "count": 3
+    },
+    {
+      "name": "Choke",
+      "count": 2
+    },
+    {
+      "name": "Collector Ouphe",
+      "count": 1
+    },
+    {
+      "name": "Dismember",
+      "count": 1
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 2
+    },
+    {
+      "name": "Endurance",
+      "count": 2
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 1
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 1
+    },
+    {
+      "name": "Hogaak, Arisen Necropolis",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "ddd9e26f790ec53b",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 48,
+      "B": 2,
+      "W": 1,
+      "U": 2,
+      "R": 2
+    },
+    "sourceCounts": {
+      "C": 2,
+      "B": 3,
+      "G": 13
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Gaea's Cradle",
+        "count": 4
+      },
+      {
+        "name": "Bayou",
+        "count": 3
+      },
+      {
+        "name": "Forest",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 27,
+      "totalCardCount": 27,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Craterhoof Behemoth"
+}

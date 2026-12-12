@@ -1,0 +1,235 @@
+{
+  "id": "mtgtop8-88228-869544",
+  "format": "legacy",
+  "name": "Reanimator",
+  "archetype": "Reanimator",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Tomb",
+    "Animate Dead",
+    "Archon of Cruelty",
+    "Atraxa, Grand Unifier",
+    "Barrowgoyf",
+    "Bitter Triumph",
+    "Bone Shards",
+    "Brainstorm",
+    "Careful Study",
+    "Consign to Memory",
+    "Echoing Truth",
+    "Fatal Push",
+    "Flow State",
+    "Force of Negation",
+    "Force of Will",
+    "Island",
+    "Koma, World-Eater",
+    "Lotus Petal",
+    "Misty Rainforest",
+    "Opposition Agent",
+    "Polluted Delta",
+    "Ponder",
+    "Raph & Mikey, Troublemakers",
+    "Reanimate",
+    "Scalding Tarn",
+    "Show and Tell",
+    "Swamp",
+    "Thoughtseize",
+    "Undercity Sewers",
+    "Underground Sea",
+    "Verdant Catacombs"
+  ],
+  "event": "Eternal Mania II - European Legacy Masters @ Hasselt (Belgium)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=88228&d=869544&f=LE",
+  "mainboard": [
+    {
+      "name": "Animate Dead",
+      "count": 3
+    },
+    {
+      "name": "Archon of Cruelty",
+      "count": 2
+    },
+    {
+      "name": "Atraxa, Grand Unifier",
+      "count": 3
+    },
+    {
+      "name": "Bitter Triumph",
+      "count": 1
+    },
+    {
+      "name": "Bone Shards",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Careful Study",
+      "count": 4
+    },
+    {
+      "name": "Echoing Truth",
+      "count": 1
+    },
+    {
+      "name": "Flow State",
+      "count": 3
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Koma, World-Eater",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 3
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 4
+    },
+    {
+      "name": "Ponder",
+      "count": 3
+    },
+    {
+      "name": "Raph & Mikey, Troublemakers",
+      "count": 1
+    },
+    {
+      "name": "Reanimate",
+      "count": 4
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 2
+    },
+    {
+      "name": "Underground Sea",
+      "count": 4
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 2
+    },
+    {
+      "name": "Barrowgoyf",
+      "count": 3
+    },
+    {
+      "name": "Bitter Triumph",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Fatal Push",
+      "count": 2
+    },
+    {
+      "name": "Opposition Agent",
+      "count": 2
+    },
+    {
+      "name": "Show and Tell",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "903e80f0015c3800",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 20,
+      "G": 7,
+      "W": 3,
+      "U": 32,
+      "R": 2
+    },
+    "sourceCounts": {
+      "U": 7,
+      "B": 7
+    },
+    "landCount": 16,
+    "predominantColors": [
+      "U",
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Polluted Delta",
+        "count": 4
+      },
+      {
+        "name": "Underground Sea",
+        "count": 4
+      },
+      {
+        "name": "Undercity Sewers",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 25,
+      "totalCardCount": 25,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Archon of Cruelty"
+}

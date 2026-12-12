@@ -1,0 +1,511 @@
+{
+  "id": "archidekt-10435811",
+  "format": "paupercommander",
+  "name": "Glitters",
+  "archetype": "Glitters",
+  "colors": [
+    "B",
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Accorder's Shield",
+    "All That Glitters",
+    "Ancient Den",
+    "Arcane Signet",
+    "Barren Moor",
+    "Black Mage's Rod",
+    "Blacksmith's Skill",
+    "Blood Fountain",
+    "Boiling Rock Prison",
+    "Bone Saw",
+    "Bone-Cairn Butcher",
+    "Candy Trail",
+    "Ceremonial Knife",
+    "Cliffhaven Kitesail",
+    "Clockwork Percussionist",
+    "Command Tower",
+    "Cranial Plating",
+    "Cranial Ram",
+    "Darksteel Citadel",
+    "Deadly Dispute",
+    "Dog Umbra",
+    "Drossforge Bridge",
+    "Escape Tunnel",
+    "Eviscerator's Insight",
+    "Experimental Synthesizer",
+    "Explorer's Scope",
+    "Fanatical Offering",
+    "Forgotten Cave",
+    "Foundry Inspector",
+    "Gideon's Sacrifice",
+    "Goblin Gaveleer",
+    "Goldmire Bridge",
+    "Golem-Skin Gauntlets",
+    "Great Furnace",
+    "Grim Bauble",
+    "Hawkeye's Bow",
+    "Hyena Umbra",
+    "Ichor Wellspring",
+    "Ichorclaw Myr",
+    "Implement of Combustion",
+    "Infectious Inquiry",
+    "Journey to Nowhere",
+    "Kor Halberd",
+    "Leather Armor",
+    "Lightning Spear",
+    "Loran's Escape",
+    "Melded Moxite",
+    "Mephitic Draught",
+    "Mind Stone",
+    "Mirran Banesplitter",
+    "Misty Palms Oasis",
+    "Mountain",
+    "Myr Adapter",
+    "Myr Enforcer",
+    "Network Terminal",
+    "Ornithopter",
+    "Pactdoll Terror",
+    "Petrify",
+    "Phyresis",
+    "Phyrexian Digester",
+    "Plains",
+    "Ragged Short Spear",
+    "Raucous Carnival",
+    "Reckless Fireweaver",
+    "Reckoner's Bargain",
+    "Rustvale Bridge",
+    "Scale of Chiss-Goria",
+    "Secluded Steppe",
+    "Shattered Landscape",
+    "Shred Memory",
+    "Sojourner's Companion",
+    "Spidersilk Net",
+    "Spikeshot Goblin",
+    "Stolen Stark Tech",
+    "Suffocating Fumes",
+    "Sun-Blessed Peak",
+    "Sunshot Militia",
+    "Swamp",
+    "Temur Battle Rage",
+    "Tooth of Chiss-Goria",
+    "Trapped in the Screen",
+    "Utility Knife",
+    "Vault of Whispers",
+    "Vector Asp",
+    "Vision of Love",
+    "Vorrac Battlehorns",
+    "Vraska's Fall"
+  ],
+  "event": "Archidekt",
+  "date": "2026-09-07",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/10435811",
+  "mainboard": [
+    {
+      "name": "Accorder's Shield",
+      "count": 1
+    },
+    {
+      "name": "All That Glitters",
+      "count": 1
+    },
+    {
+      "name": "Ancient Den",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Black Mage's Rod",
+      "count": 1
+    },
+    {
+      "name": "Blacksmith's Skill",
+      "count": 1
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 1
+    },
+    {
+      "name": "Boiling Rock Prison",
+      "count": 1
+    },
+    {
+      "name": "Bone Saw",
+      "count": 1
+    },
+    {
+      "name": "Candy Trail",
+      "count": 1
+    },
+    {
+      "name": "Ceremonial Knife",
+      "count": 1
+    },
+    {
+      "name": "Cliffhaven Kitesail",
+      "count": 1
+    },
+    {
+      "name": "Clockwork Percussionist",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Cranial Plating",
+      "count": 1
+    },
+    {
+      "name": "Cranial Ram",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Dog Umbra",
+      "count": 1
+    },
+    {
+      "name": "Drossforge Bridge",
+      "count": 1
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Eviscerator's Insight",
+      "count": 1
+    },
+    {
+      "name": "Experimental Synthesizer",
+      "count": 1
+    },
+    {
+      "name": "Explorer's Scope",
+      "count": 1
+    },
+    {
+      "name": "Fanatical Offering",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Foundry Inspector",
+      "count": 1
+    },
+    {
+      "name": "Gideon's Sacrifice",
+      "count": 1
+    },
+    {
+      "name": "Goblin Gaveleer",
+      "count": 1
+    },
+    {
+      "name": "Goldmire Bridge",
+      "count": 1
+    },
+    {
+      "name": "Golem-Skin Gauntlets",
+      "count": 1
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "Grim Bauble",
+      "count": 1
+    },
+    {
+      "name": "Hawkeye's Bow",
+      "count": 1
+    },
+    {
+      "name": "Hyena Umbra",
+      "count": 1
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Ichorclaw Myr",
+      "count": 1
+    },
+    {
+      "name": "Implement of Combustion",
+      "count": 1
+    },
+    {
+      "name": "Infectious Inquiry",
+      "count": 1
+    },
+    {
+      "name": "Journey to Nowhere",
+      "count": 1
+    },
+    {
+      "name": "Kor Halberd",
+      "count": 1
+    },
+    {
+      "name": "Leather Armor",
+      "count": 1
+    },
+    {
+      "name": "Lightning Spear",
+      "count": 1
+    },
+    {
+      "name": "Loran's Escape",
+      "count": 1
+    },
+    {
+      "name": "Melded Moxite",
+      "count": 1
+    },
+    {
+      "name": "Mephitic Draught",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mirran Banesplitter",
+      "count": 1
+    },
+    {
+      "name": "Misty Palms Oasis",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 5
+    },
+    {
+      "name": "Myr Adapter",
+      "count": 1
+    },
+    {
+      "name": "Myr Enforcer",
+      "count": 1
+    },
+    {
+      "name": "Network Terminal",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter",
+      "count": 1
+    },
+    {
+      "name": "Pactdoll Terror",
+      "count": 1
+    },
+    {
+      "name": "Petrify",
+      "count": 1
+    },
+    {
+      "name": "Phyresis",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Digester",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 3
+    },
+    {
+      "name": "Ragged Short Spear",
+      "count": 1
+    },
+    {
+      "name": "Raucous Carnival",
+      "count": 1
+    },
+    {
+      "name": "Reckless Fireweaver",
+      "count": 1
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 1
+    },
+    {
+      "name": "Rustvale Bridge",
+      "count": 1
+    },
+    {
+      "name": "Scale of Chiss-Goria",
+      "count": 1
+    },
+    {
+      "name": "Secluded Steppe",
+      "count": 1
+    },
+    {
+      "name": "Shattered Landscape",
+      "count": 1
+    },
+    {
+      "name": "Shred Memory",
+      "count": 1
+    },
+    {
+      "name": "Sojourner's Companion",
+      "count": 1
+    },
+    {
+      "name": "Spidersilk Net",
+      "count": 1
+    },
+    {
+      "name": "Spikeshot Goblin",
+      "count": 1
+    },
+    {
+      "name": "Stolen Stark Tech",
+      "count": 1
+    },
+    {
+      "name": "Suffocating Fumes",
+      "count": 1
+    },
+    {
+      "name": "Sun-Blessed Peak",
+      "count": 1
+    },
+    {
+      "name": "Sunshot Militia",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 8
+    },
+    {
+      "name": "Temur Battle Rage",
+      "count": 1
+    },
+    {
+      "name": "Tooth of Chiss-Goria",
+      "count": 1
+    },
+    {
+      "name": "Trapped in the Screen",
+      "count": 1
+    },
+    {
+      "name": "Utility Knife",
+      "count": 1
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 1
+    },
+    {
+      "name": "Vector Asp",
+      "count": 1
+    },
+    {
+      "name": "Vision of Love",
+      "count": 1
+    },
+    {
+      "name": "Vorrac Battlehorns",
+      "count": 1
+    },
+    {
+      "name": "Vraska's Fall",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Bone-Cairn Butcher",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Tourach"
+  ],
+  "hash": "3b94b8ba0b7e568f",
+  "viewCount": 1151,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 10,
+      "B": 16,
+      "R": 14
+    },
+    "sourceCounts": {
+      "W": 10,
+      "B": 14,
+      "R": 12,
+      "C": 2
+    },
+    "landCount": 33,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 8
+      },
+      {
+        "name": "Mountain",
+        "count": 5
+      },
+      {
+        "name": "Plains",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 86,
+      "totalCardCount": 86,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Myr Enforcer"
+}

@@ -1,0 +1,193 @@
+{
+  "id": "mtgtop8-91302-893388",
+  "format": "pauper",
+  "name": "Aura Hexproof",
+  "archetype": "Aura Hexproof",
+  "colors": [
+    "C",
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abundant Growth",
+    "Ancestral Mask",
+    "Armadillo Cloak",
+    "Ash Barrens",
+    "Benevolent Blessing",
+    "Cartouche of Solidarity",
+    "Ethereal Armor",
+    "Flaring Pain",
+    "Forest",
+    "Gladecover Scout",
+    "Kruphix's Insight",
+    "Malevolent Rumble",
+    "Mask of Law and Grace",
+    "Plains",
+    "Ram Through",
+    "Rancor",
+    "Return to Dust",
+    "Scattershot Archer",
+    "Sentinel's Eyes",
+    "Silhana Ledgewalker",
+    "Slippery Bogle",
+    "Standard Bearer",
+    "Utopia Sprawl"
+  ],
+  "event": "MTGO Challenge 16",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91302&d=893388&f=PAU",
+  "mainboard": [
+    {
+      "name": "Abundant Growth",
+      "count": 4
+    },
+    {
+      "name": "Ancestral Mask",
+      "count": 4
+    },
+    {
+      "name": "Armadillo Cloak",
+      "count": 4
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 2
+    },
+    {
+      "name": "Benevolent Blessing",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Solidarity",
+      "count": 1
+    },
+    {
+      "name": "Ethereal Armor",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 12
+    },
+    {
+      "name": "Gladecover Scout",
+      "count": 4
+    },
+    {
+      "name": "Kruphix's Insight",
+      "count": 1
+    },
+    {
+      "name": "Malevolent Rumble",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 3
+    },
+    {
+      "name": "Rancor",
+      "count": 4
+    },
+    {
+      "name": "Sentinel's Eyes",
+      "count": 1
+    },
+    {
+      "name": "Silhana Ledgewalker",
+      "count": 3
+    },
+    {
+      "name": "Slippery Bogle",
+      "count": 4
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Benevolent Blessing",
+      "count": 1
+    },
+    {
+      "name": "Flaring Pain",
+      "count": 1
+    },
+    {
+      "name": "Mask of Law and Grace",
+      "count": 2
+    },
+    {
+      "name": "Ram Through",
+      "count": 2
+    },
+    {
+      "name": "Return to Dust",
+      "count": 4
+    },
+    {
+      "name": "Scattershot Archer",
+      "count": 3
+    },
+    {
+      "name": "Standard Bearer",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "64b55eff86c9bd2a",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 36,
+      "W": 11,
+      "U": 4
+    },
+    "sourceCounts": {
+      "C": 2,
+      "G": 12,
+      "W": 3
+    },
+    "landCount": 17,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 12
+      },
+      {
+        "name": "Plains",
+        "count": 3
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ancestral Mask"
+}

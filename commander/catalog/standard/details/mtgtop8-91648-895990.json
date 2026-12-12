@@ -1,0 +1,228 @@
+{
+  "id": "mtgtop8-91648-895990",
+  "format": "standard",
+  "name": "Orzhov Aggro",
+  "archetype": "Orzhov Aggro",
+  "colors": [
+    "B",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Ajani Resolute",
+    "Amalia Benavides Aguirre",
+    "Bleachbone Verge",
+    "Case of the Uneaten Feast",
+    "Cathar Commando",
+    "Concealed Courtyard",
+    "Cruelclaw's Heist",
+    "Dalkovan Encampment",
+    "Decorum Dissertation",
+    "Deep-Cavern Bat",
+    "Emptiness",
+    "Enduring Innocence",
+    "Erode",
+    "Essence Channeler",
+    "Ghost Vacuum",
+    "Godless Shrine",
+    "Haliya, Guided by Light",
+    "Hinterland Sanctifier",
+    "Liliana the Faultless",
+    "Lunar Convocation",
+    "Moseo, Vein's New Dean",
+    "Multiversal Passage",
+    "Plains",
+    "Seam Rip",
+    "Shattered Sanctum",
+    "Starscape Cleric",
+    "Starting Town",
+    "Strategic Betrayal",
+    "Swamp",
+    "Voice of Victory"
+  ],
+  "event": "Get Your Deck Out RCQ @ Firestorm Games (Cardiff, UK)",
+  "date": "2026-10-03",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91648&d=895990&f=ST",
+  "mainboard": [
+    {
+      "name": "Ajani Resolute",
+      "count": 2
+    },
+    {
+      "name": "Amalia Benavides Aguirre",
+      "count": 4
+    },
+    {
+      "name": "Bleachbone Verge",
+      "count": 1
+    },
+    {
+      "name": "Case of the Uneaten Feast",
+      "count": 4
+    },
+    {
+      "name": "Concealed Courtyard",
+      "count": 3
+    },
+    {
+      "name": "Dalkovan Encampment",
+      "count": 1
+    },
+    {
+      "name": "Deep-Cavern Bat",
+      "count": 1
+    },
+    {
+      "name": "Emptiness",
+      "count": 2
+    },
+    {
+      "name": "Erode",
+      "count": 3
+    },
+    {
+      "name": "Essence Channeler",
+      "count": 3
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 4
+    },
+    {
+      "name": "Haliya, Guided by Light",
+      "count": 3
+    },
+    {
+      "name": "Hinterland Sanctifier",
+      "count": 4
+    },
+    {
+      "name": "Liliana the Faultless",
+      "count": 2
+    },
+    {
+      "name": "Lunar Convocation",
+      "count": 3
+    },
+    {
+      "name": "Moseo, Vein's New Dean",
+      "count": 3
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 3
+    },
+    {
+      "name": "Plains",
+      "count": 4
+    },
+    {
+      "name": "Shattered Sanctum",
+      "count": 1
+    },
+    {
+      "name": "Starscape Cleric",
+      "count": 2
+    },
+    {
+      "name": "Starting Town",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Cathar Commando",
+      "count": 3
+    },
+    {
+      "name": "Cruelclaw's Heist",
+      "count": 1
+    },
+    {
+      "name": "Decorum Dissertation",
+      "count": 1
+    },
+    {
+      "name": "Deep-Cavern Bat",
+      "count": 1
+    },
+    {
+      "name": "Enduring Innocence",
+      "count": 2
+    },
+    {
+      "name": "Erode",
+      "count": 1
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 2
+    },
+    {
+      "name": "Seam Rip",
+      "count": 2
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "5438fa7b0d79e697",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 34,
+      "B": 17
+    },
+    "sourceCounts": {
+      "B": 10,
+      "W": 14
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Godless Shrine",
+        "count": 4
+      },
+      {
+        "name": "Plains",
+        "count": 4
+      },
+      {
+        "name": "Starting Town",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Emptiness"
+}

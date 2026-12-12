@@ -1,0 +1,201 @@
+{
+  "id": "mtgtop8-91207-892749",
+  "format": "standard",
+  "name": "Boros Tokens",
+  "archetype": "Boros Tokens",
+  "colors": [
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Belladonna Took",
+    "Bilbo's Gambit",
+    "Clarion Conqueror",
+    "Dalkovan Encampment",
+    "Elspeth, Storm Slayer",
+    "Erode",
+    "Fountainport",
+    "Frontline Rush",
+    "Get Lost",
+    "Hop to It",
+    "Inspiring Vantage",
+    "Mountain",
+    "Multiversal Passage",
+    "Political Triumph",
+    "Pyrrhic Strike",
+    "Requisition Raid",
+    "Rest in Peace",
+    "Sacred Foundry",
+    "Seam Rip",
+    "Song of Totentanz",
+    "Stadium Headliner",
+    "Sunbillow Verge",
+    "The Last Ronin's Technique",
+    "Torch the Tower",
+    "Voice of Victory",
+    "Warleader's Call"
+  ],
+  "event": "Champions Cup Store Qualifier @ Tokyo (Japan)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91207&d=892749&f=ST",
+  "mainboard": [
+    {
+      "name": "Belladonna Took",
+      "count": 4
+    },
+    {
+      "name": "Dalkovan Encampment",
+      "count": 3
+    },
+    {
+      "name": "Erode",
+      "count": 1
+    },
+    {
+      "name": "Fountainport",
+      "count": 1
+    },
+    {
+      "name": "Frontline Rush",
+      "count": 4
+    },
+    {
+      "name": "Hop to It",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Vantage",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 4
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 2
+    },
+    {
+      "name": "Political Triumph",
+      "count": 4
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 4
+    },
+    {
+      "name": "Song of Totentanz",
+      "count": 4
+    },
+    {
+      "name": "Stadium Headliner",
+      "count": 4
+    },
+    {
+      "name": "Sunbillow Verge",
+      "count": 4
+    },
+    {
+      "name": "The Last Ronin's Technique",
+      "count": 4
+    },
+    {
+      "name": "Torch the Tower",
+      "count": 4
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 4
+    },
+    {
+      "name": "Warleader's Call",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Bilbo's Gambit",
+      "count": 2
+    },
+    {
+      "name": "Clarion Conqueror",
+      "count": 2
+    },
+    {
+      "name": "Elspeth, Storm Slayer",
+      "count": 2
+    },
+    {
+      "name": "Get Lost",
+      "count": 2
+    },
+    {
+      "name": "Pyrrhic Strike",
+      "count": 1
+    },
+    {
+      "name": "Requisition Raid",
+      "count": 1
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 3
+    },
+    {
+      "name": "Seam Rip",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "61ab620ae116da99",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 26,
+      "R": 20
+    },
+    "sourceCounts": {
+      "W": 15,
+      "C": 1,
+      "R": 16
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Inspiring Vantage",
+        "count": 4
+      },
+      {
+        "name": "Mountain",
+        "count": 4
+      },
+      {
+        "name": "Sacred Foundry",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "The Last Ronin's Technique"
+}

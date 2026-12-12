@@ -1,0 +1,279 @@
+{
+  "id": "mtgtop8-88106-868486",
+  "format": "standard",
+  "name": "4/5C Control",
+  "archetype": "4/5C Control",
+  "colors": [
+    "B",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Ancient Vendetta",
+    "Consult the Star Charts",
+    "Cori Mountain Monastery",
+    "Day of Judgment",
+    "Disdainful Stroke",
+    "Emeritus of Ideation",
+    "Fire Magic",
+    "Flashback",
+    "Flashfreeze",
+    "Floodfarm Verge",
+    "Get Lost",
+    "Great Hall of the Biblioplex",
+    "Hallowed Fountain",
+    "Inevitable Defeat",
+    "Jeskai Revelation",
+    "Lightning Helix",
+    "Mistrise Village",
+    "Mountain",
+    "Multiversal Passage",
+    "Negate",
+    "No More Lies",
+    "North Wind Avatar",
+    "Outrageous Robbery",
+    "Petrified Hamlet",
+    "Plains",
+    "Riverpyre Verge",
+    "Sacred Foundry",
+    "Sear",
+    "Shattered Sanctum",
+    "Slagstorm",
+    "Steam Vents",
+    "Stock Up",
+    "Stormcarved Coast",
+    "Strategic Betrayal",
+    "Tablet of Discovery",
+    "Three Steps Ahead",
+    "Thunder Magic",
+    "Watery Grave"
+  ],
+  "event": "MTGO Showcase Challenge",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=88106&d=868486&f=ST",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 2
+    },
+    {
+      "name": "Consult the Star Charts",
+      "count": 3
+    },
+    {
+      "name": "Cori Mountain Monastery",
+      "count": 1
+    },
+    {
+      "name": "Day of Judgment",
+      "count": 2
+    },
+    {
+      "name": "Flashback",
+      "count": 2
+    },
+    {
+      "name": "Floodfarm Verge",
+      "count": 1
+    },
+    {
+      "name": "Great Hall of the Biblioplex",
+      "count": 4
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 2
+    },
+    {
+      "name": "Inevitable Defeat",
+      "count": 3
+    },
+    {
+      "name": "Jeskai Revelation",
+      "count": 4
+    },
+    {
+      "name": "Lightning Helix",
+      "count": 1
+    },
+    {
+      "name": "Mistrise Village",
+      "count": 2
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 1
+    },
+    {
+      "name": "No More Lies",
+      "count": 2
+    },
+    {
+      "name": "North Wind Avatar",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 2
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 3
+    },
+    {
+      "name": "Sear",
+      "count": 2
+    },
+    {
+      "name": "Shattered Sanctum",
+      "count": 3
+    },
+    {
+      "name": "Slagstorm",
+      "count": 1
+    },
+    {
+      "name": "Steam Vents",
+      "count": 2
+    },
+    {
+      "name": "Stock Up",
+      "count": 4
+    },
+    {
+      "name": "Stormcarved Coast",
+      "count": 2
+    },
+    {
+      "name": "Tablet of Discovery",
+      "count": 4
+    },
+    {
+      "name": "Three Steps Ahead",
+      "count": 1
+    },
+    {
+      "name": "Thunder Magic",
+      "count": 1
+    },
+    {
+      "name": "Watery Grave",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ancient Vendetta",
+      "count": 1
+    },
+    {
+      "name": "Day of Judgment",
+      "count": 1
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Emeritus of Ideation",
+      "count": 2
+    },
+    {
+      "name": "Fire Magic",
+      "count": 1
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 2
+    },
+    {
+      "name": "Get Lost",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Outrageous Robbery",
+      "count": 1
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 1
+    },
+    {
+      "name": "Slagstorm",
+      "count": 1
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "0f4a34dff2477226",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 22,
+      "U": 16,
+      "W": 14,
+      "B": 3
+    },
+    "sourceCounts": {
+      "R": 11,
+      "U": 13,
+      "W": 10,
+      "B": 5
+    },
+    "landCount": 27,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Great Hall of the Biblioplex",
+        "count": 4
+      },
+      {
+        "name": "Sacred Foundry",
+        "count": 3
+      },
+      {
+        "name": "Shattered Sanctum",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 29,
+      "totalCardCount": 29,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Jeskai Revelation"
+}

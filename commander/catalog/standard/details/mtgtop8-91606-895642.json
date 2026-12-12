@@ -1,0 +1,232 @@
+{
+  "id": "mtgtop8-91606-895642",
+  "format": "standard",
+  "name": "Demone Scarso",
+  "archetype": "Demone Scarso",
+  "colors": [
+    "B",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Bitter Triumph",
+    "Cavern of Souls",
+    "Dark Matter Manipulator",
+    "Day of Black Sun",
+    "Deadly Cover-Up",
+    "Deceit",
+    "Disdainful Stroke",
+    "Doomsday Excruciator",
+    "Duress",
+    "Emeritus of Ideation",
+    "Flashfreeze",
+    "Ghost Vacuum",
+    "Gloomlake Verge",
+    "Negate",
+    "Nowhere to Run",
+    "Oildeep Gearhulk",
+    "Requiting Hex",
+    "Restless Reef",
+    "Seasoned Cryomancer",
+    "Shipwreck Marsh",
+    "Shoot the Sheriff",
+    "Stock Up",
+    "Strategic Betrayal",
+    "Superior Spider-Man",
+    "Swamp",
+    "Theorix Charm",
+    "Uldaros Theorix",
+    "Undercity Sewers",
+    "Wan Shi Tong, Librarian",
+    "Watery Grave"
+  ],
+  "event": "RCQ - Road to Bilbao @ La Rocca di Darsheyalon (Montecatini Terme, Italy)",
+  "date": "2026-10-04",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91606&d=895642&f=ST",
+  "mainboard": [
+    {
+      "name": "Bitter Triumph",
+      "count": 3
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Dark Matter Manipulator",
+      "count": 1
+    },
+    {
+      "name": "Day of Black Sun",
+      "count": 1
+    },
+    {
+      "name": "Deadly Cover-Up",
+      "count": 2
+    },
+    {
+      "name": "Deceit",
+      "count": 4
+    },
+    {
+      "name": "Doomsday Excruciator",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Emeritus of Ideation",
+      "count": 2
+    },
+    {
+      "name": "Gloomlake Verge",
+      "count": 4
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 3
+    },
+    {
+      "name": "Restless Reef",
+      "count": 4
+    },
+    {
+      "name": "Seasoned Cryomancer",
+      "count": 3
+    },
+    {
+      "name": "Shipwreck Marsh",
+      "count": 2
+    },
+    {
+      "name": "Stock Up",
+      "count": 2
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 1
+    },
+    {
+      "name": "Superior Spider-Man",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 9
+    },
+    {
+      "name": "Theorix Charm",
+      "count": 2
+    },
+    {
+      "name": "Uldaros Theorix",
+      "count": 2
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Watery Grave",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Day of Black Sun",
+      "count": 1
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 1
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 1
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 2
+    },
+    {
+      "name": "Nowhere to Run",
+      "count": 2
+    },
+    {
+      "name": "Oildeep Gearhulk",
+      "count": 1
+    },
+    {
+      "name": "Shoot the Sheriff",
+      "count": 2
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 1
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "3d08e3270ad9af97",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 47,
+      "U": 30
+    },
+    "sourceCounts": {
+      "B": 24,
+      "U": 15
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 9
+      },
+      {
+        "name": "Gloomlake Verge",
+        "count": 4
+      },
+      {
+        "name": "Restless Reef",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Deceit"
+}

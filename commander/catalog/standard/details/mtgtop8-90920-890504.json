@@ -1,0 +1,182 @@
+{
+  "id": "mtgtop8-90920-890504",
+  "format": "standard",
+  "name": "Boros Aggro",
+  "archetype": "Boros Aggro",
+  "colors": [
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Burst Lightning",
+    "Cavern of Souls",
+    "Clarion Conqueror",
+    "Dawn's Truce",
+    "Doorkeeper Thrull",
+    "Dragonhawk, Fate's Tempest",
+    "Get Lost",
+    "Hawkeye, Master Marksman",
+    "Inspiring Vantage",
+    "Magmatic Hellkite",
+    "Momo, Friendly Flier",
+    "Mountain",
+    "Nova Hellkite",
+    "Plains",
+    "Rest in Peace",
+    "Sacred Foundry",
+    "Sarkhan, Dragon Ascendant",
+    "Seam Rip",
+    "Settle the Wreckage",
+    "Smaug the Magnificent",
+    "Sunbillow Verge",
+    "Sundown Pass"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90920&d=890504&f=ST",
+  "mainboard": [
+    {
+      "name": "Burst Lightning",
+      "count": 4
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 2
+    },
+    {
+      "name": "Clarion Conqueror",
+      "count": 4
+    },
+    {
+      "name": "Dragonhawk, Fate's Tempest",
+      "count": 2
+    },
+    {
+      "name": "Get Lost",
+      "count": 2
+    },
+    {
+      "name": "Hawkeye, Master Marksman",
+      "count": 3
+    },
+    {
+      "name": "Inspiring Vantage",
+      "count": 4
+    },
+    {
+      "name": "Magmatic Hellkite",
+      "count": 4
+    },
+    {
+      "name": "Momo, Friendly Flier",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 5
+    },
+    {
+      "name": "Nova Hellkite",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 4
+    },
+    {
+      "name": "Sarkhan, Dragon Ascendant",
+      "count": 4
+    },
+    {
+      "name": "Smaug the Magnificent",
+      "count": 4
+    },
+    {
+      "name": "Sunbillow Verge",
+      "count": 4
+    },
+    {
+      "name": "Sundown Pass",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dawn's Truce",
+      "count": 2
+    },
+    {
+      "name": "Doorkeeper Thrull",
+      "count": 3
+    },
+    {
+      "name": "Get Lost",
+      "count": 1
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 3
+    },
+    {
+      "name": "Seam Rip",
+      "count": 2
+    },
+    {
+      "name": "Settle the Wreckage",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "5af669b0b262ef03",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 39,
+      "W": 10
+    },
+    "sourceCounts": {
+      "R": 21,
+      "W": 18
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 5
+      },
+      {
+        "name": "Inspiring Vantage",
+        "count": 4
+      },
+      {
+        "name": "Sacred Foundry",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Nova Hellkite"
+}

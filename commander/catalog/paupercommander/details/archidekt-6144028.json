@@ -1,0 +1,472 @@
+{
+  "id": "archidekt-6144028",
+  "format": "paupercommander",
+  "name": "Voltron Strength",
+  "archetype": "Voltron Strength",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Grudge",
+    "Anoint with Affliction",
+    "Antagonize",
+    "Baleful Beholder",
+    "Battle Plan",
+    "Battle-Rattle Shaman",
+    "Bestial Fury",
+    "Bloodfell Caves",
+    "Boots of Speed",
+    "Broken Bond",
+    "Caustic Caterpillar",
+    "Civic Gardener",
+    "Clinging Mists",
+    "Command Tower",
+    "Dead Revels",
+    "Deep Goblin Skulltaker",
+    "Dogged Pursuit",
+    "Dreadbringer Lampads",
+    "Dust Corona",
+    "Duty-Bound Dead",
+    "Errantry",
+    "Eternal Thirst",
+    "Evolving Wilds",
+    "Feast of Dreams",
+    "Feed the Serpent",
+    "Feign Death",
+    "Firebrand Archer",
+    "Fog",
+    "Forest",
+    "Giant's Skewer",
+    "Goblin Champion",
+    "Golgari Rot Farm",
+    "Grafted Growth",
+    "Gravitic Punch",
+    "Grim Guardian",
+    "Grow from the Ashes",
+    "Huatli's Final Strike",
+    "Ill-Gotten Inheritance",
+    "Jackhammer",
+    "Jungle Hollow",
+    "Kaya's Ghostform",
+    "Llanowar Elves",
+    "Llanowar Scout",
+    "Lurking Crocodile",
+    "Madcap Skills",
+    "Manalith",
+    "Market Festival",
+    "Most Wanted",
+    "Mountain",
+    "Mr. Orfeo, the Boulder",
+    "Natural Connection",
+    "Oliphaunt",
+    "Omen of the Hunt",
+    "Opal Palace",
+    "Orchard Strider",
+    "Parallax Dementia",
+    "Prizefight",
+    "Pyroceratops",
+    "Rhox Maulers",
+    "Rubblebelt Recluse",
+    "Rugged Highlands",
+    "Seal of Doom",
+    "Servant of Nefarox",
+    "Shadow Slice",
+    "Shire Terrace",
+    "Skeletal Grimace",
+    "Soul Stair Expedition",
+    "Springbloom Druid",
+    "Stab Wound",
+    "Star Compass",
+    "Sticky Fingers",
+    "Swamp",
+    "Temur Battle Rage",
+    "Terramorphic Expanse",
+    "Tuktuk Rubblefort",
+    "Unhallowed Pact",
+    "Urborg Repossession",
+    "Volcanic Strength",
+    "Writhing Necromass"
+  ],
+  "event": "Archidekt",
+  "date": "2023-12-15",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/6144028",
+  "mainboard": [
+    {
+      "name": "Ancient Grudge",
+      "count": 1
+    },
+    {
+      "name": "Anoint with Affliction",
+      "count": 1
+    },
+    {
+      "name": "Antagonize",
+      "count": 1
+    },
+    {
+      "name": "Baleful Beholder",
+      "count": 1
+    },
+    {
+      "name": "Battle Plan",
+      "count": 1
+    },
+    {
+      "name": "Battle-Rattle Shaman",
+      "count": 1
+    },
+    {
+      "name": "Bestial Fury",
+      "count": 1
+    },
+    {
+      "name": "Bloodfell Caves",
+      "count": 1
+    },
+    {
+      "name": "Boots of Speed",
+      "count": 1
+    },
+    {
+      "name": "Broken Bond",
+      "count": 1
+    },
+    {
+      "name": "Caustic Caterpillar",
+      "count": 1
+    },
+    {
+      "name": "Civic Gardener",
+      "count": 1
+    },
+    {
+      "name": "Clinging Mists",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Dead Revels",
+      "count": 1
+    },
+    {
+      "name": "Deep Goblin Skulltaker",
+      "count": 1
+    },
+    {
+      "name": "Dogged Pursuit",
+      "count": 1
+    },
+    {
+      "name": "Dreadbringer Lampads",
+      "count": 1
+    },
+    {
+      "name": "Dust Corona",
+      "count": 1
+    },
+    {
+      "name": "Duty-Bound Dead",
+      "count": 1
+    },
+    {
+      "name": "Errantry",
+      "count": 1
+    },
+    {
+      "name": "Eternal Thirst",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Feast of Dreams",
+      "count": 1
+    },
+    {
+      "name": "Feed the Serpent",
+      "count": 1
+    },
+    {
+      "name": "Feign Death",
+      "count": 1
+    },
+    {
+      "name": "Firebrand Archer",
+      "count": 1
+    },
+    {
+      "name": "Fog",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 8
+    },
+    {
+      "name": "Giant's Skewer",
+      "count": 1
+    },
+    {
+      "name": "Goblin Champion",
+      "count": 1
+    },
+    {
+      "name": "Golgari Rot Farm",
+      "count": 1
+    },
+    {
+      "name": "Grafted Growth",
+      "count": 1
+    },
+    {
+      "name": "Gravitic Punch",
+      "count": 1
+    },
+    {
+      "name": "Grim Guardian",
+      "count": 1
+    },
+    {
+      "name": "Grow from the Ashes",
+      "count": 1
+    },
+    {
+      "name": "Huatli's Final Strike",
+      "count": 1
+    },
+    {
+      "name": "Ill-Gotten Inheritance",
+      "count": 1
+    },
+    {
+      "name": "Jackhammer",
+      "count": 1
+    },
+    {
+      "name": "Jungle Hollow",
+      "count": 1
+    },
+    {
+      "name": "Kaya's Ghostform",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Scout",
+      "count": 1
+    },
+    {
+      "name": "Lurking Crocodile",
+      "count": 1
+    },
+    {
+      "name": "Madcap Skills",
+      "count": 1
+    },
+    {
+      "name": "Manalith",
+      "count": 1
+    },
+    {
+      "name": "Market Festival",
+      "count": 1
+    },
+    {
+      "name": "Most Wanted",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 8
+    },
+    {
+      "name": "Natural Connection",
+      "count": 1
+    },
+    {
+      "name": "Oliphaunt",
+      "count": 1
+    },
+    {
+      "name": "Omen of the Hunt",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Orchard Strider",
+      "count": 1
+    },
+    {
+      "name": "Parallax Dementia",
+      "count": 1
+    },
+    {
+      "name": "Prizefight",
+      "count": 1
+    },
+    {
+      "name": "Pyroceratops",
+      "count": 1
+    },
+    {
+      "name": "Rhox Maulers",
+      "count": 1
+    },
+    {
+      "name": "Rubblebelt Recluse",
+      "count": 1
+    },
+    {
+      "name": "Rugged Highlands",
+      "count": 1
+    },
+    {
+      "name": "Seal of Doom",
+      "count": 1
+    },
+    {
+      "name": "Servant of Nefarox",
+      "count": 1
+    },
+    {
+      "name": "Shadow Slice",
+      "count": 1
+    },
+    {
+      "name": "Shire Terrace",
+      "count": 1
+    },
+    {
+      "name": "Skeletal Grimace",
+      "count": 1
+    },
+    {
+      "name": "Soul Stair Expedition",
+      "count": 1
+    },
+    {
+      "name": "Springbloom Druid",
+      "count": 1
+    },
+    {
+      "name": "Stab Wound",
+      "count": 1
+    },
+    {
+      "name": "Star Compass",
+      "count": 1
+    },
+    {
+      "name": "Sticky Fingers",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 8
+    },
+    {
+      "name": "Temur Battle Rage",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Tuktuk Rubblefort",
+      "count": 1
+    },
+    {
+      "name": "Unhallowed Pact",
+      "count": 1
+    },
+    {
+      "name": "Urborg Repossession",
+      "count": 1
+    },
+    {
+      "name": "Volcanic Strength",
+      "count": 1
+    },
+    {
+      "name": "Writhing Necromass",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Mr. Orfeo, the Boulder",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Discking"
+  ],
+  "hash": "34f17b4b1f1ed154",
+  "viewCount": 1121,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 20,
+      "B": 27,
+      "G": 20
+    },
+    "sourceCounts": {
+      "B": 11,
+      "R": 10,
+      "G": 11,
+      "C": 1
+    },
+    "landCount": 33,
+    "predominantColors": [
+      "B",
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 8
+      },
+      {
+        "name": "Mountain",
+        "count": 8
+      },
+      {
+        "name": "Swamp",
+        "count": 8
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 78,
+      "totalCardCount": 78,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Writhing Necromass"
+}

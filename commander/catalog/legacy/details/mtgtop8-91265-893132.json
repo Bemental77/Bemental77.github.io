@@ -1,0 +1,195 @@
+{
+  "id": "mtgtop8-91265-893132",
+  "format": "legacy",
+  "name": "Eldrazi Aggro",
+  "archetype": "Eldrazi Aggro",
+  "colors": [
+    "C",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abundant Countryside",
+    "All Is Dust",
+    "Ancient Tomb",
+    "Cavern of Souls",
+    "Chalice of the Void",
+    "Dismember",
+    "Disruptor Flute",
+    "Eldrazi Confluence",
+    "Eldrazi Linebreaker",
+    "Eldrazi Temple",
+    "Eye of Ugin",
+    "Glaring Fleshraker",
+    "Grim Monolith",
+    "It That Heralds the End",
+    "Kozilek's Command",
+    "Lotus Petal",
+    "Petrified Hamlet",
+    "Sire of Seven Deaths",
+    "Snow-Covered Wastes",
+    "Thought-Knot Seer",
+    "Unlicensed Hearse",
+    "Warping Wail",
+    "Wasteland",
+    "Wastescape Battlemage"
+  ],
+  "event": "The Last Sun 2026 Qualifier @ Shizuoka (Japan)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91265&d=893132&f=LE",
+  "mainboard": [
+    {
+      "name": "Abundant Countryside",
+      "count": 4
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 4
+    },
+    {
+      "name": "Chalice of the Void",
+      "count": 4
+    },
+    {
+      "name": "Eldrazi Confluence",
+      "count": 1
+    },
+    {
+      "name": "Eldrazi Linebreaker",
+      "count": 4
+    },
+    {
+      "name": "Eldrazi Temple",
+      "count": 4
+    },
+    {
+      "name": "Eye of Ugin",
+      "count": 3
+    },
+    {
+      "name": "Glaring Fleshraker",
+      "count": 4
+    },
+    {
+      "name": "Grim Monolith",
+      "count": 1
+    },
+    {
+      "name": "It That Heralds the End",
+      "count": 4
+    },
+    {
+      "name": "Kozilek's Command",
+      "count": 4
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 4
+    },
+    {
+      "name": "Sire of Seven Deaths",
+      "count": 2
+    },
+    {
+      "name": "Snow-Covered Wastes",
+      "count": 1
+    },
+    {
+      "name": "Thought-Knot Seer",
+      "count": 4
+    },
+    {
+      "name": "Wastescape Battlemage",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "All Is Dust",
+      "count": 1
+    },
+    {
+      "name": "Dismember",
+      "count": 3
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 4
+    },
+    {
+      "name": "Eldrazi Confluence",
+      "count": 1
+    },
+    {
+      "name": "Unlicensed Hearse",
+      "count": 2
+    },
+    {
+      "name": "Warping Wail",
+      "count": 1
+    },
+    {
+      "name": "Wasteland",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "7c275520cd511b0c",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "C": 30,
+      "R": 4
+    },
+    "sourceCounts": {
+      "C": 13
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Abundant Countryside",
+        "count": 4
+      },
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "Cavern of Souls",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Sire of Seven Deaths"
+}

@@ -1,0 +1,410 @@
+{
+  "id": "archidekt-4381054",
+  "format": "paupercommander",
+  "name": "Mr. Orfeo Leaves An Impression",
+  "archetype": "Mr. Orfeo Leaves An Impression",
+  "colors": [
+    "B",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Alania's Pathmaker",
+    "Ankle Biter",
+    "Arachnoid Adaptation",
+    "Blood Price",
+    "Bristlepack Sentry",
+    "Candlelit Cavalry",
+    "Craw Wurm",
+    "Deadly Derision",
+    "Demon's Due",
+    "Dross Crocodile",
+    "Drover Grizzly",
+    "Electric Revelation",
+    "Elves of Deep Shadow",
+    "Etali's Favor",
+    "Evolution Witness",
+    "Extract a Confession",
+    "Fire of Orthanc",
+    "Fists of the Anvil",
+    "Forest",
+    "Funeral Rites",
+    "Glimpse the Impossible",
+    "Grabby Giant",
+    "Hardbristle Bandit",
+    "Haste Magic",
+    "Heaped Harvest",
+    "Jewel-Eyed Cobra",
+    "Joraga Visionary",
+    "Journey of Discovery",
+    "Keldon Mantle",
+    "Lightning Bolt",
+    "Malamet Veteran",
+    "Many Partings",
+    "Mirkwood Spider",
+    "Mountain",
+    "Mr. Orfeo, the Boulder",
+    "Nightshade Dryad",
+    "Primordial Gnawer",
+    "Quarrel's End",
+    "Raise the Draugr",
+    "Rapacious One",
+    "Read the Bones",
+    "Reckless Impulse",
+    "Rhox Pummeler",
+    "Screaming Fury",
+    "Seeker of Sunlight",
+    "Smashing Success",
+    "Snakeskin Veil",
+    "Soulreaper of Mogis",
+    "Spikeshot Goblin",
+    "Staggering Size",
+    "Stir the Grave",
+    "Stolen Vitality",
+    "Sugar Rush",
+    "Swamp",
+    "Terminate",
+    "They Went This Way",
+    "Timberland Ancient",
+    "Titanic Bulvox",
+    "Titanic Growth",
+    "Tragic Slip",
+    "Tranquil Thicket",
+    "Tranquility",
+    "Underdark Basilisk",
+    "Unholy Strength",
+    "Viridian Longbow",
+    "Voracious Varmint",
+    "Wrecking Crew"
+  ],
+  "event": "Archidekt",
+  "date": "2026-06-28",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4381054",
+  "mainboard": [
+    {
+      "name": "Alania's Pathmaker",
+      "count": 1
+    },
+    {
+      "name": "Ankle Biter",
+      "count": 1
+    },
+    {
+      "name": "Arachnoid Adaptation",
+      "count": 1
+    },
+    {
+      "name": "Blood Price",
+      "count": 1
+    },
+    {
+      "name": "Bristlepack Sentry",
+      "count": 1
+    },
+    {
+      "name": "Candlelit Cavalry",
+      "count": 1
+    },
+    {
+      "name": "Craw Wurm",
+      "count": 1
+    },
+    {
+      "name": "Deadly Derision",
+      "count": 1
+    },
+    {
+      "name": "Demon's Due",
+      "count": 1
+    },
+    {
+      "name": "Dross Crocodile",
+      "count": 1
+    },
+    {
+      "name": "Drover Grizzly",
+      "count": 1
+    },
+    {
+      "name": "Electric Revelation",
+      "count": 1
+    },
+    {
+      "name": "Elves of Deep Shadow",
+      "count": 1
+    },
+    {
+      "name": "Etali's Favor",
+      "count": 1
+    },
+    {
+      "name": "Evolution Witness",
+      "count": 1
+    },
+    {
+      "name": "Extract a Confession",
+      "count": 1
+    },
+    {
+      "name": "Fire of Orthanc",
+      "count": 1
+    },
+    {
+      "name": "Fists of the Anvil",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 12
+    },
+    {
+      "name": "Funeral Rites",
+      "count": 1
+    },
+    {
+      "name": "Glimpse the Impossible",
+      "count": 1
+    },
+    {
+      "name": "Grabby Giant",
+      "count": 1
+    },
+    {
+      "name": "Hardbristle Bandit",
+      "count": 1
+    },
+    {
+      "name": "Haste Magic",
+      "count": 1
+    },
+    {
+      "name": "Heaped Harvest",
+      "count": 1
+    },
+    {
+      "name": "Jewel-Eyed Cobra",
+      "count": 1
+    },
+    {
+      "name": "Joraga Visionary",
+      "count": 1
+    },
+    {
+      "name": "Journey of Discovery",
+      "count": 1
+    },
+    {
+      "name": "Keldon Mantle",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Malamet Veteran",
+      "count": 1
+    },
+    {
+      "name": "Many Partings",
+      "count": 1
+    },
+    {
+      "name": "Mirkwood Spider",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 12
+    },
+    {
+      "name": "Nightshade Dryad",
+      "count": 1
+    },
+    {
+      "name": "Primordial Gnawer",
+      "count": 1
+    },
+    {
+      "name": "Quarrel's End",
+      "count": 1
+    },
+    {
+      "name": "Raise the Draugr",
+      "count": 1
+    },
+    {
+      "name": "Rapacious One",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Reckless Impulse",
+      "count": 1
+    },
+    {
+      "name": "Rhox Pummeler",
+      "count": 1
+    },
+    {
+      "name": "Screaming Fury",
+      "count": 1
+    },
+    {
+      "name": "Seeker of Sunlight",
+      "count": 1
+    },
+    {
+      "name": "Smashing Success",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Soulreaper of Mogis",
+      "count": 1
+    },
+    {
+      "name": "Spikeshot Goblin",
+      "count": 1
+    },
+    {
+      "name": "Staggering Size",
+      "count": 1
+    },
+    {
+      "name": "Stir the Grave",
+      "count": 1
+    },
+    {
+      "name": "Stolen Vitality",
+      "count": 1
+    },
+    {
+      "name": "Sugar Rush",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 12
+    },
+    {
+      "name": "Terminate",
+      "count": 1
+    },
+    {
+      "name": "They Went This Way",
+      "count": 1
+    },
+    {
+      "name": "Timberland Ancient",
+      "count": 1
+    },
+    {
+      "name": "Titanic Bulvox",
+      "count": 1
+    },
+    {
+      "name": "Titanic Growth",
+      "count": 1
+    },
+    {
+      "name": "Tragic Slip",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Tranquility",
+      "count": 1
+    },
+    {
+      "name": "Underdark Basilisk",
+      "count": 1
+    },
+    {
+      "name": "Unholy Strength",
+      "count": 1
+    },
+    {
+      "name": "Viridian Longbow",
+      "count": 1
+    },
+    {
+      "name": "Voracious Varmint",
+      "count": 1
+    },
+    {
+      "name": "Wrecking Crew",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Mr. Orfeo, the Boulder",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Jank",
+    "Stompy",
+    "by Gordge"
+  ],
+  "hash": "48c098e82a68a129",
+  "viewCount": 2860,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 20,
+      "G": 31,
+      "B": 16
+    },
+    "sourceCounts": {
+      "G": 13,
+      "R": 12,
+      "B": 12
+    },
+    "landCount": 37,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 12
+      },
+      {
+        "name": "Mountain",
+        "count": 12
+      },
+      {
+        "name": "Swamp",
+        "count": 12
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 66,
+      "totalCardCount": 66,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Titanic Bulvox"
+}

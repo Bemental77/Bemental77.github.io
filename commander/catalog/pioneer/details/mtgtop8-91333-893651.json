@@ -1,0 +1,212 @@
+{
+  "id": "mtgtop8-91333-893651",
+  "format": "pioneer",
+  "name": "UW Control",
+  "archetype": "UW Control",
+  "colors": [
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Beza, the Bounding Spring",
+    "Deserted Beach",
+    "Dovin's Veto",
+    "Emeritus of Ideation",
+    "Get Lost",
+    "Get Out",
+    "Glacial Fortress",
+    "Hall of Storm Giants",
+    "Hallowed Fountain",
+    "Island",
+    "Kutzil's Flanker",
+    "March of Otherworldly Light",
+    "Memory Deluge",
+    "Meticulous Archive",
+    "Mystical Dispute",
+    "No More Lies",
+    "Petrified Hamlet",
+    "Plains",
+    "Plunder the Trollshaws",
+    "Restless Anchorage",
+    "Seachrome Coast",
+    "Spell Snare",
+    "Supreme Verdict",
+    "Teferi, Hero of Dominaria",
+    "Temporary Lockdown",
+    "Three Steps Ahead",
+    "Ultima"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "2026-09-26",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91333&d=893651&f=PI",
+  "mainboard": [
+    {
+      "name": "Beza, the Bounding Spring",
+      "count": 2
+    },
+    {
+      "name": "Deserted Beach",
+      "count": 4
+    },
+    {
+      "name": "Dovin's Veto",
+      "count": 4
+    },
+    {
+      "name": "Get Lost",
+      "count": 2
+    },
+    {
+      "name": "Get Out",
+      "count": 4
+    },
+    {
+      "name": "Glacial Fortress",
+      "count": 4
+    },
+    {
+      "name": "Hall of Storm Giants",
+      "count": 2
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 6
+    },
+    {
+      "name": "March of Otherworldly Light",
+      "count": 4
+    },
+    {
+      "name": "Memory Deluge",
+      "count": 4
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 4
+    },
+    {
+      "name": "No More Lies",
+      "count": 4
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 4
+    },
+    {
+      "name": "Plunder the Trollshaws",
+      "count": 4
+    },
+    {
+      "name": "Restless Anchorage",
+      "count": 2
+    },
+    {
+      "name": "Seachrome Coast",
+      "count": 4
+    },
+    {
+      "name": "Spell Snare",
+      "count": 4
+    },
+    {
+      "name": "Supreme Verdict",
+      "count": 2
+    },
+    {
+      "name": "Teferi, Hero of Dominaria",
+      "count": 4
+    },
+    {
+      "name": "Temporary Lockdown",
+      "count": 4
+    },
+    {
+      "name": "Ultima",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Beza, the Bounding Spring",
+      "count": 2
+    },
+    {
+      "name": "Emeritus of Ideation",
+      "count": 2
+    },
+    {
+      "name": "Kutzil's Flanker",
+      "count": 2
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 4
+    },
+    {
+      "name": "Three Steps Ahead",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "e12d334676af8f9e",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 38,
+      "U": 38
+    },
+    "sourceCounts": {
+      "U": 30,
+      "W": 26,
+      "C": 2
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 6
+      },
+      {
+        "name": "Deserted Beach",
+        "count": 4
+      },
+      {
+        "name": "Glacial Fortress",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Teferi, Hero of Dominaria"
+}

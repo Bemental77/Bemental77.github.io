@@ -1,0 +1,480 @@
+{
+  "id": "archidekt-9403769",
+  "format": "paupercommander",
+  "name": "Protective Creations - Selesnya Golem Pauper",
+  "archetype": "Protective Creations - Selesnya Golem Pauper",
+  "colors": [
+    "C",
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aetherjacket",
+    "Angelic Purge",
+    "Arcane Signet",
+    "Blacksmith's Skill",
+    "Blitzball",
+    "Botanical Plaza",
+    "Bottle Golems",
+    "Boulderbranch Golem",
+    "Bumbleflower's Sharepot",
+    "Candy Trail",
+    "Captivating Cave",
+    "Cloudshift",
+    "Command Tower",
+    "Commander's Sphere",
+    "Crystal Grotto",
+    "Darksteel Citadel",
+    "Disruptor Wanderglyph",
+    "Ephemerate",
+    "Epitaph Golem",
+    "Escape Tunnel",
+    "Evolving Wilds",
+    "Forest",
+    "Foundry Inspector",
+    "Generous Gift",
+    "Gingerbrute",
+    "Golem Foundry",
+    "Heaped Harvest",
+    "Heritage Reclamation",
+    "Hidden Courtyard",
+    "Hidden Nursery",
+    "Howling Golem",
+    "Ich-Tekik, Salvage Splicer",
+    "Ichor Wellspring",
+    "Kaslem's Stonetree",
+    "Lembas",
+    "Lightning-Core Excavator",
+    "Loran's Escape",
+    "Lunatic Pandora",
+    "Maelstrom Colossus",
+    "Magnifying Glass",
+    "Malachite Golem",
+    "Masked Vandal",
+    "Master Chef",
+    "Maul Splicer",
+    "Mind Stone",
+    "Myr Retriever",
+    "Ornithopter of Paradise",
+    "Oteclan Landmark",
+    "Pardic Wanderer",
+    "Plains",
+    "Prizefight",
+    "Promising Vein",
+    "Razor Golem",
+    "Rebbec, Architect of Ascension",
+    "Remember the Fallen",
+    "Rootborn Defenses",
+    "Rusted Relic",
+    "Scrap Compactor",
+    "Selesnya Sanctuary",
+    "Sensor Splicer",
+    "Smell Fear",
+    "Snake Umbra",
+    "Snakeskin Veil",
+    "Spare Supplies",
+    "Staunch Throneguard",
+    "Study Hall",
+    "Sundering Growth",
+    "Tangle Golem",
+    "Thornglint Bridge",
+    "Thraben Charm",
+    "Titanium Golem",
+    "Tormod's Cryptkeeper",
+    "Tranquil Thicket",
+    "Tree of Tales",
+    "Unstable Obelisk",
+    "Voyager Quickwelder",
+    "Watcher of the Wayside",
+    "Wayfarer's Bauble",
+    "Whispersilk Cloak",
+    "Will-Forged Golem",
+    "Your Temple Is Under Attack"
+  ],
+  "event": "Archidekt",
+  "date": "2025-06-08",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/9403769",
+  "mainboard": [
+    {
+      "name": "Aetherjacket",
+      "count": 1
+    },
+    {
+      "name": "Angelic Purge",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Blacksmith's Skill",
+      "count": 1
+    },
+    {
+      "name": "Blitzball",
+      "count": 1
+    },
+    {
+      "name": "Botanical Plaza",
+      "count": 1
+    },
+    {
+      "name": "Bottle Golems",
+      "count": 1
+    },
+    {
+      "name": "Boulderbranch Golem",
+      "count": 1
+    },
+    {
+      "name": "Bumbleflower's Sharepot",
+      "count": 1
+    },
+    {
+      "name": "Candy Trail",
+      "count": 1
+    },
+    {
+      "name": "Captivating Cave",
+      "count": 1
+    },
+    {
+      "name": "Cloudshift",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Crystal Grotto",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Disruptor Wanderglyph",
+      "count": 1
+    },
+    {
+      "name": "Ephemerate",
+      "count": 1
+    },
+    {
+      "name": "Epitaph Golem",
+      "count": 1
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 8
+    },
+    {
+      "name": "Foundry Inspector",
+      "count": 1
+    },
+    {
+      "name": "Generous Gift",
+      "count": 1
+    },
+    {
+      "name": "Gingerbrute",
+      "count": 1
+    },
+    {
+      "name": "Golem Foundry",
+      "count": 1
+    },
+    {
+      "name": "Heaped Harvest",
+      "count": 1
+    },
+    {
+      "name": "Heritage Reclamation",
+      "count": 1
+    },
+    {
+      "name": "Hidden Courtyard",
+      "count": 1
+    },
+    {
+      "name": "Hidden Nursery",
+      "count": 1
+    },
+    {
+      "name": "Howling Golem",
+      "count": 1
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Kaslem's Stonetree",
+      "count": 1
+    },
+    {
+      "name": "Lembas",
+      "count": 1
+    },
+    {
+      "name": "Lightning-Core Excavator",
+      "count": 1
+    },
+    {
+      "name": "Loran's Escape",
+      "count": 1
+    },
+    {
+      "name": "Lunatic Pandora",
+      "count": 1
+    },
+    {
+      "name": "Maelstrom Colossus",
+      "count": 1
+    },
+    {
+      "name": "Magnifying Glass",
+      "count": 1
+    },
+    {
+      "name": "Malachite Golem",
+      "count": 1
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 1
+    },
+    {
+      "name": "Master Chef",
+      "count": 1
+    },
+    {
+      "name": "Maul Splicer",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Myr Retriever",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Oteclan Landmark",
+      "count": 1
+    },
+    {
+      "name": "Pardic Wanderer",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 13
+    },
+    {
+      "name": "Prizefight",
+      "count": 1
+    },
+    {
+      "name": "Promising Vein",
+      "count": 1
+    },
+    {
+      "name": "Razor Golem",
+      "count": 1
+    },
+    {
+      "name": "Remember the Fallen",
+      "count": 1
+    },
+    {
+      "name": "Rootborn Defenses",
+      "count": 1
+    },
+    {
+      "name": "Rusted Relic",
+      "count": 1
+    },
+    {
+      "name": "Scrap Compactor",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Sensor Splicer",
+      "count": 1
+    },
+    {
+      "name": "Smell Fear",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Spare Supplies",
+      "count": 1
+    },
+    {
+      "name": "Staunch Throneguard",
+      "count": 1
+    },
+    {
+      "name": "Study Hall",
+      "count": 1
+    },
+    {
+      "name": "Sundering Growth",
+      "count": 1
+    },
+    {
+      "name": "Tangle Golem",
+      "count": 1
+    },
+    {
+      "name": "Thornglint Bridge",
+      "count": 1
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 1
+    },
+    {
+      "name": "Titanium Golem",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Cryptkeeper",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Tree of Tales",
+      "count": 1
+    },
+    {
+      "name": "Unstable Obelisk",
+      "count": 1
+    },
+    {
+      "name": "Voyager Quickwelder",
+      "count": 1
+    },
+    {
+      "name": "Watcher of the Wayside",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Will-Forged Golem",
+      "count": 1
+    },
+    {
+      "name": "Your Temple Is Under Attack",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Ich-Tekik, Salvage Splicer",
+      "count": 1
+    },
+    {
+      "name": "Rebbec, Architect of Ascension",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Artifacts",
+    "Golems",
+    "Sacrifice",
+    "by Rhysaen"
+  ],
+  "hash": "29c217dc28d2fccd",
+  "viewCount": 972,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 15,
+      "G": 12
+    },
+    "sourceCounts": {
+      "G": 14,
+      "W": 17,
+      "C": 2
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 13
+      },
+      {
+        "name": "Forest",
+        "count": 8
+      },
+      {
+        "name": "Botanical Plaza",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 79,
+      "totalCardCount": 79,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Maelstrom Colossus"
+}

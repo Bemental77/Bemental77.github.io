@@ -1,0 +1,260 @@
+{
+  "id": "mtgtop8-90070-883700",
+  "format": "pioneer",
+  "name": "The Rock",
+  "archetype": "The Rock",
+  "colors": [
+    "B",
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrupt Decay",
+    "Blooming Marsh",
+    "Blot Out",
+    "Boseiju, Who Endures",
+    "Culling Ritual",
+    "Deathcap Glade",
+    "Duress",
+    "Emeritus of Abundance",
+    "Fatal Push",
+    "Forest",
+    "Go Blank",
+    "Graveyard Trespasser",
+    "Hive of the Eye Tyrant",
+    "Invoke Despair",
+    "Leatherhead, Swamp Stalker",
+    "Mosswood Dreadknight",
+    "Mutavault",
+    "Necromentia",
+    "Nissa, Ascended Animist",
+    "Overgrown Tomb",
+    "Petrified Hamlet",
+    "Professor Dellian Fel",
+    "Restless Cottage",
+    "Sheoldred, the Apocalypse",
+    "Surrak, Elusive Hunter",
+    "Swamp",
+    "Sylvan Caryatid",
+    "Takenuma, Abandoned Mire",
+    "Tear Asunder",
+    "The Soul Stone",
+    "Thought Distortion",
+    "Thoughtseize",
+    "Thrun, Breaker of Silence",
+    "Unholy Annex / Ritual Chamber",
+    "Unlicensed Hearse",
+    "Urborg, Tomb of Yawgmoth",
+    "Wastewood Verge"
+  ],
+  "event": "Summer Sun's Zenith Qualifier @ TC (Tokyo, Japan)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90070&d=883700&f=PI",
+  "mainboard": [
+    {
+      "name": "Abrupt Decay",
+      "count": 3
+    },
+    {
+      "name": "Blooming Marsh",
+      "count": 4
+    },
+    {
+      "name": "Blot Out",
+      "count": 2
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Deathcap Glade",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 1
+    },
+    {
+      "name": "Emeritus of Abundance",
+      "count": 2
+    },
+    {
+      "name": "Fatal Push",
+      "count": 3
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Graveyard Trespasser",
+      "count": 3
+    },
+    {
+      "name": "Hive of the Eye Tyrant",
+      "count": 1
+    },
+    {
+      "name": "Leatherhead, Swamp Stalker",
+      "count": 1
+    },
+    {
+      "name": "Mosswood Dreadknight",
+      "count": 2
+    },
+    {
+      "name": "Mutavault",
+      "count": 4
+    },
+    {
+      "name": "Nissa, Ascended Animist",
+      "count": 1
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 4
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 1
+    },
+    {
+      "name": "Professor Dellian Fel",
+      "count": 3
+    },
+    {
+      "name": "Restless Cottage",
+      "count": 1
+    },
+    {
+      "name": "Sheoldred, the Apocalypse",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 3
+    },
+    {
+      "name": "Sylvan Caryatid",
+      "count": 2
+    },
+    {
+      "name": "Takenuma, Abandoned Mire",
+      "count": 1
+    },
+    {
+      "name": "Tear Asunder",
+      "count": 1
+    },
+    {
+      "name": "The Soul Stone",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Unholy Annex / Ritual Chamber",
+      "count": 4
+    },
+    {
+      "name": "Urborg, Tomb of Yawgmoth",
+      "count": 1
+    },
+    {
+      "name": "Wastewood Verge",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Culling Ritual",
+      "count": 3
+    },
+    {
+      "name": "Duress",
+      "count": 1
+    },
+    {
+      "name": "Go Blank",
+      "count": 2
+    },
+    {
+      "name": "Invoke Despair",
+      "count": 2
+    },
+    {
+      "name": "Necromentia",
+      "count": 1
+    },
+    {
+      "name": "Surrak, Elusive Hunter",
+      "count": 2
+    },
+    {
+      "name": "Thought Distortion",
+      "count": 1
+    },
+    {
+      "name": "Thrun, Breaker of Silence",
+      "count": 1
+    },
+    {
+      "name": "Unlicensed Hearse",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "c3c3679c53170a01",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "B": 38,
+      "G": 21
+    },
+    "sourceCounts": {
+      "B": 18,
+      "G": 14,
+      "C": 5
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Blooming Marsh",
+        "count": 4
+      },
+      {
+        "name": "Mutavault",
+        "count": 4
+      },
+      {
+        "name": "Overgrown Tomb",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-card-artifact+local-scryfall-bulk",
+      "resolvedCardCount": 29,
+      "totalCardCount": 29,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Nissa, Ascended Animist"
+}

@@ -1,0 +1,193 @@
+{
+  "id": "mtgtop8-90993-891021",
+  "format": "standard",
+  "name": "Boros Dwarves",
+  "archetype": "Boros Dwarves",
+  "colors": [
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Basilisk Collar",
+    "Boros Charm",
+    "Cavern of Souls",
+    "Chainsaw",
+    "Doc Ock's Tentacles",
+    "Dragonfire Blade",
+    "Dwalin, Weaponmaster",
+    "Dwarven Mauler",
+    "D�in's Company",
+    "Erode",
+    "Giott, King of the Dwarves",
+    "Inspiring Vantage",
+    "K�li the Resourceful",
+    "Lavaspur Boots",
+    "Leyline Axe",
+    "Multiversal Passage",
+    "Plains",
+    "Rest in Peace",
+    "Sacred Foundry",
+    "Sunbillow Verge",
+    "The Lonely Mountain",
+    "The Queen of Dale",
+    "Thorin, Mountain-king",
+    "Voice of Victory"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "2026-09-18",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90993&d=891021&f=ST",
+  "mainboard": [
+    {
+      "name": "Cavern of Souls",
+      "count": 3
+    },
+    {
+      "name": "Chainsaw",
+      "count": 3
+    },
+    {
+      "name": "Doc Ock's Tentacles",
+      "count": 2
+    },
+    {
+      "name": "Dragonfire Blade",
+      "count": 4
+    },
+    {
+      "name": "Dwalin, Weaponmaster",
+      "count": 2
+    },
+    {
+      "name": "Dwarven Mauler",
+      "count": 4
+    },
+    {
+      "name": "D�in's Company",
+      "count": 4
+    },
+    {
+      "name": "Giott, King of the Dwarves",
+      "count": 2
+    },
+    {
+      "name": "Inspiring Vantage",
+      "count": 4
+    },
+    {
+      "name": "K�li the Resourceful",
+      "count": 4
+    },
+    {
+      "name": "Lavaspur Boots",
+      "count": 4
+    },
+    {
+      "name": "Leyline Axe",
+      "count": 4
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 3
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 4
+    },
+    {
+      "name": "Sunbillow Verge",
+      "count": 4
+    },
+    {
+      "name": "The Lonely Mountain",
+      "count": 4
+    },
+    {
+      "name": "Thorin, Mountain-king",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Basilisk Collar",
+      "count": 1
+    },
+    {
+      "name": "Boros Charm",
+      "count": 2
+    },
+    {
+      "name": "Erode",
+      "count": 4
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 4
+    },
+    {
+      "name": "The Queen of Dale",
+      "count": 2
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "619158714c0c64c7",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 15,
+      "W": 4
+    },
+    "sourceCounts": {
+      "R": 16,
+      "W": 15
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Inspiring Vantage",
+        "count": 4
+      },
+      {
+        "name": "Sacred Foundry",
+        "count": 4
+      },
+      {
+        "name": "Sunbillow Verge",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 16,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [
+        "D�in's Company",
+        "K�li the Resourceful"
+      ],
+      "complete": false
+    }
+  },
+  "artCard": "Leyline Axe"
+}

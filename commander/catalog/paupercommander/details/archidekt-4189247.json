@@ -1,0 +1,522 @@
+{
+  "id": "archidekt-4189247",
+  "format": "paupercommander",
+  "name": "pEDH // Dina, Soul Steeper",
+  "archetype": "pEDH // Dina, Soul Steeper",
+  "colors": [
+    "B",
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Adventurer's Inn",
+    "Appetite for the Unnatural",
+    "Arcane Signet",
+    "Bake into a Pie",
+    "Basilica Screecher",
+    "Blood Researcher",
+    "Breathe Your Last",
+    "Brokers Hideout",
+    "Cast Down",
+    "Command Tower",
+    "Commander's Sphere",
+    "Creeping Bloodsucker",
+    "Darkmoss Bridge",
+    "Deadly Dispute",
+    "Dina, Soul Steeper",
+    "Dogged Pursuit",
+    "Epicure of Blood",
+    "Escape Tunnel",
+    "Etched Familiar",
+    "Eviscerator's Insight",
+    "Evolving Wilds",
+    "Fanatical Offering",
+    "Festering Gulch",
+    "Filigree Familiar",
+    "Forest",
+    "Generous Ent",
+    "Glidedive Duo",
+    "Go for the Throat",
+    "Golgari Locket",
+    "Golgari Rot Farm",
+    "Golgari Signet",
+    "Grapple with Death",
+    "Grasping Longneck",
+    "Gray Merchant of Asphodel",
+    "Haunted Mire",
+    "Hidden Necropolis",
+    "Hidden Nursery",
+    "Hideous End",
+    "Ill-Gotten Inheritance",
+    "Infuse with Vitality",
+    "Jungle Hollow",
+    "Khalni Garden",
+    "Lembas",
+    "Maestros Theater",
+    "Marauding Blight-Priest",
+    "Medic's Kitesail",
+    "Mire Triton",
+    "Natural End",
+    "Night's Whisper",
+    "Nocturnal Feeder",
+    "Obscura Storefront",
+    "Okiba Reckoner Raid",
+    "Pest Summoning",
+    "Pick Your Poison",
+    "Pristine Talisman",
+    "Professor of Zoomancy",
+    "Pulse of Murasa",
+    "Radiant Fountain",
+    "Read the Bones",
+    "Reckoner's Bargain",
+    "Respite",
+    "Riveteers Overlook",
+    "Scale the Heights",
+    "Screeching Soulbreaker",
+    "Serrated Scorpion",
+    "Snakeskin Veil",
+    "Soulcage Fiend",
+    "Spider Food",
+    "Spinewoods Paladin",
+    "Swamp",
+    "Sylvok Lifestaff",
+    "Syphon Life",
+    "Tamiyo's Safekeeping",
+    "The Dross Pits",
+    "The Hunter Maze",
+    "Thorn of the Black Rose",
+    "Tithing Blade",
+    "Tree of Tales",
+    "Trespasser's Curse",
+    "Troll of Khazad-dûm",
+    "Unearth",
+    "Urborg Repossession",
+    "Vampire Sovereign",
+    "Vampire Spawn",
+    "Vampire's Kiss",
+    "Vault of Whispers",
+    "Vicious Rumors",
+    "Vines of Vastwood",
+    "Witherbloom Pledgemage",
+    "Woodland Chasm"
+  ],
+  "event": "Archidekt",
+  "date": "2026-10-01",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4189247",
+  "mainboard": [
+    {
+      "name": "Adventurer's Inn",
+      "count": 1
+    },
+    {
+      "name": "Appetite for the Unnatural",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Bake into a Pie",
+      "count": 1
+    },
+    {
+      "name": "Basilica Screecher",
+      "count": 1
+    },
+    {
+      "name": "Blood Researcher",
+      "count": 1
+    },
+    {
+      "name": "Breathe Your Last",
+      "count": 1
+    },
+    {
+      "name": "Brokers Hideout",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Creeping Bloodsucker",
+      "count": 1
+    },
+    {
+      "name": "Darkmoss Bridge",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Dogged Pursuit",
+      "count": 1
+    },
+    {
+      "name": "Epicure of Blood",
+      "count": 1
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Etched Familiar",
+      "count": 1
+    },
+    {
+      "name": "Eviscerator's Insight",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Fanatical Offering",
+      "count": 1
+    },
+    {
+      "name": "Festering Gulch",
+      "count": 1
+    },
+    {
+      "name": "Filigree Familiar",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Generous Ent",
+      "count": 1
+    },
+    {
+      "name": "Glidedive Duo",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Golgari Locket",
+      "count": 1
+    },
+    {
+      "name": "Golgari Rot Farm",
+      "count": 1
+    },
+    {
+      "name": "Golgari Signet",
+      "count": 1
+    },
+    {
+      "name": "Grapple with Death",
+      "count": 1
+    },
+    {
+      "name": "Grasping Longneck",
+      "count": 1
+    },
+    {
+      "name": "Gray Merchant of Asphodel",
+      "count": 1
+    },
+    {
+      "name": "Haunted Mire",
+      "count": 1
+    },
+    {
+      "name": "Hidden Necropolis",
+      "count": 1
+    },
+    {
+      "name": "Hidden Nursery",
+      "count": 1
+    },
+    {
+      "name": "Hideous End",
+      "count": 1
+    },
+    {
+      "name": "Ill-Gotten Inheritance",
+      "count": 1
+    },
+    {
+      "name": "Infuse with Vitality",
+      "count": 1
+    },
+    {
+      "name": "Jungle Hollow",
+      "count": 1
+    },
+    {
+      "name": "Khalni Garden",
+      "count": 1
+    },
+    {
+      "name": "Lembas",
+      "count": 1
+    },
+    {
+      "name": "Maestros Theater",
+      "count": 1
+    },
+    {
+      "name": "Marauding Blight-Priest",
+      "count": 1
+    },
+    {
+      "name": "Medic's Kitesail",
+      "count": 1
+    },
+    {
+      "name": "Mire Triton",
+      "count": 1
+    },
+    {
+      "name": "Natural End",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Nocturnal Feeder",
+      "count": 1
+    },
+    {
+      "name": "Obscura Storefront",
+      "count": 1
+    },
+    {
+      "name": "Okiba Reckoner Raid",
+      "count": 1
+    },
+    {
+      "name": "Pest Summoning",
+      "count": 1
+    },
+    {
+      "name": "Pick Your Poison",
+      "count": 1
+    },
+    {
+      "name": "Pristine Talisman",
+      "count": 1
+    },
+    {
+      "name": "Professor of Zoomancy",
+      "count": 1
+    },
+    {
+      "name": "Pulse of Murasa",
+      "count": 1
+    },
+    {
+      "name": "Radiant Fountain",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 1
+    },
+    {
+      "name": "Respite",
+      "count": 1
+    },
+    {
+      "name": "Riveteers Overlook",
+      "count": 1
+    },
+    {
+      "name": "Scale the Heights",
+      "count": 1
+    },
+    {
+      "name": "Screeching Soulbreaker",
+      "count": 1
+    },
+    {
+      "name": "Serrated Scorpion",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Soulcage Fiend",
+      "count": 1
+    },
+    {
+      "name": "Spider Food",
+      "count": 1
+    },
+    {
+      "name": "Spinewoods Paladin",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 11
+    },
+    {
+      "name": "Sylvok Lifestaff",
+      "count": 1
+    },
+    {
+      "name": "Syphon Life",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "The Dross Pits",
+      "count": 1
+    },
+    {
+      "name": "The Hunter Maze",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    },
+    {
+      "name": "Tithing Blade",
+      "count": 1
+    },
+    {
+      "name": "Tree of Tales",
+      "count": 1
+    },
+    {
+      "name": "Trespasser's Curse",
+      "count": 1
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Urborg Repossession",
+      "count": 1
+    },
+    {
+      "name": "Vampire Sovereign",
+      "count": 1
+    },
+    {
+      "name": "Vampire Spawn",
+      "count": 1
+    },
+    {
+      "name": "Vampire's Kiss",
+      "count": 1
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 1
+    },
+    {
+      "name": "Vicious Rumors",
+      "count": 1
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 1
+    },
+    {
+      "name": "Witherbloom Pledgemage",
+      "count": 1
+    },
+    {
+      "name": "Woodland Chasm",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Dina, Soul Steeper",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Seeb92"
+  ],
+  "hash": "f4b2398da2f47e65",
+  "viewCount": 1098,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 21,
+      "B": 51
+    },
+    "sourceCounts": {
+      "C": 2,
+      "B": 20,
+      "G": 11
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 11
+      },
+      {
+        "name": "Adventurer's Inn",
+        "count": 1
+      },
+      {
+        "name": "Brokers Hideout",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 89,
+      "totalCardCount": 89,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Generous Ent"
+}

@@ -1,0 +1,232 @@
+{
+  "id": "mtgtop8-88651-872900",
+  "format": "legacy",
+  "name": "Beseech Storm",
+  "archetype": "Beseech Storm",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Approach of the Second Sun",
+    "Badlands",
+    "Beseech the Mirror",
+    "Bloodstained Mire",
+    "Boomerang Basics",
+    "Burning Wish",
+    "Cabal Ritual",
+    "Chrome Mox",
+    "Dark Ritual",
+    "Duress",
+    "Echo of Eons",
+    "Empty the Warrens",
+    "Gaea's Will",
+    "Gamble",
+    "Hexing Squelcher",
+    "Lion's Eye Diamond",
+    "Lotus Petal",
+    "Mox Opal",
+    "Peer into the Abyss",
+    "Polluted Delta",
+    "Raucous Theater",
+    "Runehorn Hellkite",
+    "Scalding Tarn",
+    "Song of Creation",
+    "Tendrils of Agony",
+    "The Fantasticar",
+    "Thoughtseize",
+    "Undercity Sewers",
+    "Underground Sea"
+  ],
+  "event": "Finale CdF Legacy 2026 @ CMN (Caen, France)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=88651&d=872900&f=LE",
+  "mainboard": [
+    {
+      "name": "Badlands",
+      "count": 2
+    },
+    {
+      "name": "Beseech the Mirror",
+      "count": 3
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 2
+    },
+    {
+      "name": "Burning Wish",
+      "count": 4
+    },
+    {
+      "name": "Cabal Ritual",
+      "count": 2
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 4
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 4
+    },
+    {
+      "name": "Echo of Eons",
+      "count": 3
+    },
+    {
+      "name": "Gaea's Will",
+      "count": 1
+    },
+    {
+      "name": "Gamble",
+      "count": 4
+    },
+    {
+      "name": "Hexing Squelcher",
+      "count": 4
+    },
+    {
+      "name": "Lion's Eye Diamond",
+      "count": 4
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Mox Opal",
+      "count": 4
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 2
+    },
+    {
+      "name": "Raucous Theater",
+      "count": 1
+    },
+    {
+      "name": "Runehorn Hellkite",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 3
+    },
+    {
+      "name": "Song of Creation",
+      "count": 1
+    },
+    {
+      "name": "Tendrils of Agony",
+      "count": 1
+    },
+    {
+      "name": "The Fantasticar",
+      "count": 4
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Underground Sea",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Approach of the Second Sun",
+      "count": 1
+    },
+    {
+      "name": "Beseech the Mirror",
+      "count": 1
+    },
+    {
+      "name": "Boomerang Basics",
+      "count": 4
+    },
+    {
+      "name": "Duress",
+      "count": 1
+    },
+    {
+      "name": "Echo of Eons",
+      "count": 1
+    },
+    {
+      "name": "Empty the Warrens",
+      "count": 1
+    },
+    {
+      "name": "Peer into the Abyss",
+      "count": 1
+    },
+    {
+      "name": "Tendrils of Agony",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "e3a03b6af417725e",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 17,
+      "R": 14,
+      "U": 7,
+      "G": 1
+    },
+    "sourceCounts": {
+      "B": 5,
+      "R": 3,
+      "U": 2
+    },
+    "landCount": 12,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Scalding Tarn",
+        "count": 3
+      },
+      {
+        "name": "Badlands",
+        "count": 2
+      },
+      {
+        "name": "Bloodstained Mire",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Echo of Eons"
+}

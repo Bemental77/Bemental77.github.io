@@ -1,0 +1,202 @@
+{
+  "id": "mtgtop8-91113-891975",
+  "format": "standard",
+  "name": "UR Aggro",
+  "archetype": "UR Aggro",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Burst Lightning",
+    "Callous Sell-Sword",
+    "Drake Hatcher",
+    "Dreadmaw's Ire",
+    "Elusive Otter",
+    "Fire Magic",
+    "Full Bore",
+    "Ghost Vacuum",
+    "Into the Flood Maw",
+    "Island",
+    "Multiversal Passage",
+    "Opt",
+    "Riverpyre Verge",
+    "Secret Identity",
+    "Shore Up",
+    "Sleight of Hand",
+    "Slickshot Show-Off",
+    "Soul-Guide Lantern",
+    "Spell Pierce",
+    "Spirebluff Canal",
+    "Starting Town",
+    "Steam Vents",
+    "Stock Up",
+    "Wild Ride"
+  ],
+  "event": "MTGO Challenge 16",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91113&d=891975&f=ST",
+  "mainboard": [
+    {
+      "name": "Burst Lightning",
+      "count": 4
+    },
+    {
+      "name": "Callous Sell-Sword",
+      "count": 3
+    },
+    {
+      "name": "Drake Hatcher",
+      "count": 4
+    },
+    {
+      "name": "Elusive Otter",
+      "count": 4
+    },
+    {
+      "name": "Full Bore",
+      "count": 2
+    },
+    {
+      "name": "Into the Flood Maw",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 3
+    },
+    {
+      "name": "Opt",
+      "count": 4
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 4
+    },
+    {
+      "name": "Secret Identity",
+      "count": 4
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 4
+    },
+    {
+      "name": "Slickshot Show-Off",
+      "count": 4
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Starting Town",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Stock Up",
+      "count": 2
+    },
+    {
+      "name": "Wild Ride",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dreadmaw's Ire",
+      "count": 2
+    },
+    {
+      "name": "Fire Magic",
+      "count": 2
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 1
+    },
+    {
+      "name": "Into the Flood Maw",
+      "count": 2
+    },
+    {
+      "name": "Shore Up",
+      "count": 2
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 3
+    },
+    {
+      "name": "Stock Up",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "e3542603e716f080",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 17,
+      "B": 3,
+      "U": 23,
+      "G": 4
+    },
+    "sourceCounts": {
+      "U": 13,
+      "R": 12
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Riverpyre Verge",
+        "count": 4
+      },
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      },
+      {
+        "name": "Starting Town",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Stock Up"
+}

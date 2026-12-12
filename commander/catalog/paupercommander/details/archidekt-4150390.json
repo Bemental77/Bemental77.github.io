@@ -1,0 +1,454 @@
+{
+  "id": "archidekt-4150390",
+  "format": "paupercommander",
+  "name": "Dina Pauper",
+  "archetype": "Dina Pauper",
+  "colors": [
+    "B",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arcane Signet",
+    "Arrogant Outlaw",
+    "Barren Moor",
+    "Bequeathal",
+    "Blessing of Leeches",
+    "Blood Pact",
+    "Blood Researcher",
+    "Bojuka Bog",
+    "Cast Down",
+    "Cauldron Familiar",
+    "Chainer's Edict",
+    "Command Tower",
+    "Cram Session",
+    "Creeping Bloodsucker",
+    "Crypt Incursion",
+    "Crypt Rats",
+    "Cultivate",
+    "Dash Hopes",
+    "Deathgreeter",
+    "Defile",
+    "Diabolic Edict",
+    "Dina, Soul Steeper",
+    "Dogged Pursuit",
+    "Epicure of Blood",
+    "Essence Warden",
+    "Evolving Wilds",
+    "Explore",
+    "Farseek",
+    "Feed the Swarm",
+    "Fog of War",
+    "Forest",
+    "Gingerbread Cabin",
+    "Golgari Rot Farm",
+    "Grazing Gladehart",
+    "Haunted Mire",
+    "Ill-Gotten Inheritance",
+    "Infuse with Vitality",
+    "Jaddi Offshoot",
+    "Kaya's Ghostform",
+    "Kazandu Nectarpot",
+    "Kodama's Reach",
+    "Llanowar Elves",
+    "Marauding Blight-Priest",
+    "Night Market Lookout",
+    "Night's Whisper",
+    "Parasitic Impetus",
+    "Pestilence",
+    "Pristine Talisman",
+    "Rampant Growth",
+    "Read the Bones",
+    "Respite",
+    "Return to Nature",
+    "Sakura-Tribe Elder",
+    "Sanguine Indulgence",
+    "Search for Tomorrow",
+    "Serrated Scorpion",
+    "Sign in Blood",
+    "Social Climber",
+    "Succumb to Temptation",
+    "Swamp",
+    "Syphon Mind",
+    "Tamiyo's Safekeeping",
+    "Terramorphic Expanse",
+    "Thorn of the Black Rose",
+    "Tragic Slip",
+    "Trespasser's Curse",
+    "Undying Evil",
+    "Unearth",
+    "Urborg Repossession",
+    "Vampire Neonate",
+    "Vendetta",
+    "Wayfarer's Bauble",
+    "Weather the Storm",
+    "Witch's Cottage",
+    "Witherbloom Pledgemage",
+    "Woodland Chasm",
+    "You Are Already Dead"
+  ],
+  "event": "Archidekt",
+  "date": "2023-07-20",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4150390",
+  "mainboard": [
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Arrogant Outlaw",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Bequeathal",
+      "count": 1
+    },
+    {
+      "name": "Blessing of Leeches",
+      "count": 1
+    },
+    {
+      "name": "Blood Pact",
+      "count": 1
+    },
+    {
+      "name": "Blood Researcher",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Cauldron Familiar",
+      "count": 1
+    },
+    {
+      "name": "Chainer's Edict",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Cram Session",
+      "count": 1
+    },
+    {
+      "name": "Creeping Bloodsucker",
+      "count": 1
+    },
+    {
+      "name": "Crypt Incursion",
+      "count": 1
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Dash Hopes",
+      "count": 1
+    },
+    {
+      "name": "Deathgreeter",
+      "count": 1
+    },
+    {
+      "name": "Defile",
+      "count": 1
+    },
+    {
+      "name": "Diabolic Edict",
+      "count": 1
+    },
+    {
+      "name": "Dogged Pursuit",
+      "count": 1
+    },
+    {
+      "name": "Epicure of Blood",
+      "count": 1
+    },
+    {
+      "name": "Essence Warden",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Explore",
+      "count": 1
+    },
+    {
+      "name": "Farseek",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Fog of War",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 12
+    },
+    {
+      "name": "Gingerbread Cabin",
+      "count": 1
+    },
+    {
+      "name": "Golgari Rot Farm",
+      "count": 1
+    },
+    {
+      "name": "Grazing Gladehart",
+      "count": 1
+    },
+    {
+      "name": "Haunted Mire",
+      "count": 1
+    },
+    {
+      "name": "Ill-Gotten Inheritance",
+      "count": 1
+    },
+    {
+      "name": "Infuse with Vitality",
+      "count": 1
+    },
+    {
+      "name": "Jaddi Offshoot",
+      "count": 1
+    },
+    {
+      "name": "Kaya's Ghostform",
+      "count": 1
+    },
+    {
+      "name": "Kazandu Nectarpot",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Marauding Blight-Priest",
+      "count": 1
+    },
+    {
+      "name": "Night Market Lookout",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Parasitic Impetus",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Pristine Talisman",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Respite",
+      "count": 1
+    },
+    {
+      "name": "Return to Nature",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Sanguine Indulgence",
+      "count": 1
+    },
+    {
+      "name": "Search for Tomorrow",
+      "count": 1
+    },
+    {
+      "name": "Serrated Scorpion",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Social Climber",
+      "count": 1
+    },
+    {
+      "name": "Succumb to Temptation",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 13
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    },
+    {
+      "name": "Tragic Slip",
+      "count": 1
+    },
+    {
+      "name": "Trespasser's Curse",
+      "count": 1
+    },
+    {
+      "name": "Undying Evil",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Urborg Repossession",
+      "count": 1
+    },
+    {
+      "name": "Vampire Neonate",
+      "count": 1
+    },
+    {
+      "name": "Vendetta",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Weather the Storm",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    },
+    {
+      "name": "Witherbloom Pledgemage",
+      "count": 1
+    },
+    {
+      "name": "Woodland Chasm",
+      "count": 1
+    },
+    {
+      "name": "You Are Already Dead",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Dina, Soul Steeper",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by TechnoSix"
+  ],
+  "hash": "82cab861aca45b02",
+  "viewCount": 4227,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G"
+    ],
+    "pipCounts": {
+      "B": 47,
+      "G": 24
+    },
+    "sourceCounts": {
+      "B": 19,
+      "G": 16
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 13
+      },
+      {
+        "name": "Forest",
+        "count": 12
+      },
+      {
+        "name": "Barren Moor",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 76,
+      "totalCardCount": 76,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Epicure of Blood"
+}

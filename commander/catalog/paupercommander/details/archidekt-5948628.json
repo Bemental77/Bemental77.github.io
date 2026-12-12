@@ -1,0 +1,445 @@
+{
+  "id": "archidekt-5948628",
+  "format": "paupercommander",
+  "name": "Pauper Gut/Inspiring Leader (Sacggro Tokens)",
+  "archetype": "Pauper Gut/Inspiring Leader (Sacggro Tokens)",
+  "colors": [
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Ancient Den",
+    "Arcane Signet",
+    "Arcum's Astrolabe",
+    "Blacksmith's Skill",
+    "Blessed Breath",
+    "Boros Signet",
+    "Carrot Cake",
+    "Chromatic Star",
+    "Command Tower",
+    "Crawling Chorus",
+    "Darksteel Citadel",
+    "Disenchant",
+    "Dog Umbra",
+    "Doomed Traveler",
+    "Emerge Unscathed",
+    "Fire Prophecy",
+    "Flayer Husk",
+    "Fortress Kin-Guard",
+    "Garrison Cat",
+    "Genasi Enforcers",
+    "Gilded Pinions",
+    "Gleaming Barrier",
+    "Gods Willing",
+    "Great Furnace",
+    "Grim Initiate",
+    "Gut, True Soul Zealot",
+    "Harried Spearguard",
+    "Hunted Witness",
+    "Ichor Wellspring",
+    "Implement of Combustion",
+    "Implement of Improvement",
+    "Impulsive Pilferer",
+    "Inspiring Leader",
+    "Journey to Nowhere",
+    "Lightning Bolt",
+    "Loran's Escape",
+    "Lorehold Campus",
+    "Mandibular Kite",
+    "Mechanized Ninja Cavalry",
+    "Mogg War Marshal",
+    "Mouser Foundry",
+    "Myr Sire",
+    "Nimblewright Schematic",
+    "Novice Inspector",
+    "Oppressive Rays",
+    "Pentad Prism",
+    "Petrify",
+    "Prized Statue",
+    "Raise the Alarm",
+    "Reckless Impulse",
+    "Recommission",
+    "Relic of Progenitus",
+    "Reprobation",
+    "Return Triumphant",
+    "Rustvale Bridge",
+    "Satyr's Cunning",
+    "Shelter",
+    "Skred",
+    "Snow-Covered Mountain",
+    "Snow-Covered Plains",
+    "Spirited Companion",
+    "Spiritual Visit",
+    "Springleaf Drum",
+    "Stave Off",
+    "Terrarion",
+    "Thraben Inspector",
+    "Trapped in the Tower",
+    "Unholy Heat",
+    "Volcanic Spite",
+    "Voldaren Epicure",
+    "Wake the Reflections",
+    "Wrenn's Resolve",
+    "Wyrm's Crossing Patrol"
+  ],
+  "event": "Archidekt",
+  "date": "2026-05-16",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5948628",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Ancient Den",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Arcum's Astrolabe",
+      "count": 1
+    },
+    {
+      "name": "Blacksmith's Skill",
+      "count": 1
+    },
+    {
+      "name": "Blessed Breath",
+      "count": 1
+    },
+    {
+      "name": "Boros Signet",
+      "count": 1
+    },
+    {
+      "name": "Carrot Cake",
+      "count": 1
+    },
+    {
+      "name": "Chromatic Star",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Crawling Chorus",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Disenchant",
+      "count": 1
+    },
+    {
+      "name": "Dog Umbra",
+      "count": 1
+    },
+    {
+      "name": "Doomed Traveler",
+      "count": 1
+    },
+    {
+      "name": "Emerge Unscathed",
+      "count": 1
+    },
+    {
+      "name": "Fire Prophecy",
+      "count": 1
+    },
+    {
+      "name": "Flayer Husk",
+      "count": 1
+    },
+    {
+      "name": "Fortress Kin-Guard",
+      "count": 1
+    },
+    {
+      "name": "Garrison Cat",
+      "count": 1
+    },
+    {
+      "name": "Genasi Enforcers",
+      "count": 1
+    },
+    {
+      "name": "Gilded Pinions",
+      "count": 1
+    },
+    {
+      "name": "Gleaming Barrier",
+      "count": 1
+    },
+    {
+      "name": "Gods Willing",
+      "count": 1
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "Grim Initiate",
+      "count": 1
+    },
+    {
+      "name": "Harried Spearguard",
+      "count": 1
+    },
+    {
+      "name": "Hunted Witness",
+      "count": 1
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Implement of Combustion",
+      "count": 1
+    },
+    {
+      "name": "Implement of Improvement",
+      "count": 1
+    },
+    {
+      "name": "Impulsive Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Journey to Nowhere",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Loran's Escape",
+      "count": 1
+    },
+    {
+      "name": "Lorehold Campus",
+      "count": 1
+    },
+    {
+      "name": "Mandibular Kite",
+      "count": 1
+    },
+    {
+      "name": "Mechanized Ninja Cavalry",
+      "count": 1
+    },
+    {
+      "name": "Mogg War Marshal",
+      "count": 1
+    },
+    {
+      "name": "Mouser Foundry",
+      "count": 1
+    },
+    {
+      "name": "Myr Sire",
+      "count": 1
+    },
+    {
+      "name": "Nimblewright Schematic",
+      "count": 1
+    },
+    {
+      "name": "Novice Inspector",
+      "count": 1
+    },
+    {
+      "name": "Oppressive Rays",
+      "count": 1
+    },
+    {
+      "name": "Pentad Prism",
+      "count": 1
+    },
+    {
+      "name": "Petrify",
+      "count": 1
+    },
+    {
+      "name": "Prized Statue",
+      "count": 1
+    },
+    {
+      "name": "Raise the Alarm",
+      "count": 1
+    },
+    {
+      "name": "Reckless Impulse",
+      "count": 1
+    },
+    {
+      "name": "Recommission",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 1
+    },
+    {
+      "name": "Reprobation",
+      "count": 1
+    },
+    {
+      "name": "Return Triumphant",
+      "count": 1
+    },
+    {
+      "name": "Rustvale Bridge",
+      "count": 1
+    },
+    {
+      "name": "Satyr's Cunning",
+      "count": 1
+    },
+    {
+      "name": "Shelter",
+      "count": 1
+    },
+    {
+      "name": "Skred",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Mountain",
+      "count": 12
+    },
+    {
+      "name": "Snow-Covered Plains",
+      "count": 16
+    },
+    {
+      "name": "Spirited Companion",
+      "count": 1
+    },
+    {
+      "name": "Spiritual Visit",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Stave Off",
+      "count": 1
+    },
+    {
+      "name": "Terrarion",
+      "count": 1
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 1
+    },
+    {
+      "name": "Trapped in the Tower",
+      "count": 1
+    },
+    {
+      "name": "Unholy Heat",
+      "count": 1
+    },
+    {
+      "name": "Volcanic Spite",
+      "count": 1
+    },
+    {
+      "name": "Voldaren Epicure",
+      "count": 1
+    },
+    {
+      "name": "Wake the Reflections",
+      "count": 1
+    },
+    {
+      "name": "Wrenn's Resolve",
+      "count": 1
+    },
+    {
+      "name": "Wyrm's Crossing Patrol",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Gut, True Soul Zealot",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Leader",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Aggro",
+    "Aristocrats",
+    "Tokens",
+    "by Lodusrex"
+  ],
+  "hash": "5cf7f87f1717f19f",
+  "viewCount": 1228,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 17,
+      "W": 31
+    },
+    "sourceCounts": {
+      "W": 19,
+      "C": 1,
+      "R": 15
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Plains",
+        "count": 16
+      },
+      {
+        "name": "Snow-Covered Mountain",
+        "count": 12
+      },
+      {
+        "name": "Ancient Den",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 72,
+      "totalCardCount": 72,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Abrade"
+}

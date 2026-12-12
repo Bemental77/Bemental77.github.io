@@ -1,0 +1,220 @@
+{
+  "id": "mtgtop8-91265-893131",
+  "format": "legacy",
+  "name": "Mardu Aggro",
+  "archetype": "Mardu Aggro",
+  "colors": [
+    "B",
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Ajani, Nacatl Pariah",
+    "Amped Raptor",
+    "Arid Mesa",
+    "Badlands",
+    "Barrowgoyf",
+    "Cabal Therapy",
+    "Containment Priest",
+    "Duress",
+    "Elegant Parlor",
+    "Goblin Bombardment",
+    "Guide of Souls",
+    "Karakas",
+    "Marsh Flats",
+    "Mindbreak Trap",
+    "Null Rod",
+    "Ocelot Pride",
+    "Orcish Bowmasters",
+    "Plains",
+    "Plateau",
+    "Scrubland",
+    "Shadowy Backstreet",
+    "Static Prison",
+    "Surgical Extraction",
+    "Swamp",
+    "Swords to Plowshares",
+    "Thoughtseize",
+    "Voice of Victory",
+    "Wasteland"
+  ],
+  "event": "The Last Sun 2026 Qualifier @ Shizuoka (Japan)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91265&d=893131&f=LE",
+  "mainboard": [
+    {
+      "name": "Ajani, Nacatl Pariah",
+      "count": 4
+    },
+    {
+      "name": "Amped Raptor",
+      "count": 4
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 4
+    },
+    {
+      "name": "Badlands",
+      "count": 1
+    },
+    {
+      "name": "Cabal Therapy",
+      "count": 3
+    },
+    {
+      "name": "Elegant Parlor",
+      "count": 1
+    },
+    {
+      "name": "Goblin Bombardment",
+      "count": 2
+    },
+    {
+      "name": "Guide of Souls",
+      "count": 4
+    },
+    {
+      "name": "Karakas",
+      "count": 2
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 4
+    },
+    {
+      "name": "Ocelot Pride",
+      "count": 4
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Plateau",
+      "count": 2
+    },
+    {
+      "name": "Scrubland",
+      "count": 2
+    },
+    {
+      "name": "Shadowy Backstreet",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 4
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 4
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Barrowgoyf",
+      "count": 2
+    },
+    {
+      "name": "Containment Priest",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 1
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 3
+    },
+    {
+      "name": "Null Rod",
+      "count": 1
+    },
+    {
+      "name": "Static Prison",
+      "count": 2
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "0686070520f2b8e3",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 20,
+      "R": 6,
+      "B": 11
+    },
+    "sourceCounts": {
+      "B": 5,
+      "R": 4,
+      "W": 9,
+      "C": 4
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Arid Mesa",
+        "count": 4
+      },
+      {
+        "name": "Marsh Flats",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ajani, Nacatl Pariah"
+}

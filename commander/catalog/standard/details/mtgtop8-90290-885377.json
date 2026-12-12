@@ -1,0 +1,244 @@
+{
+  "id": "mtgtop8-90290-885377",
+  "format": "standard",
+  "name": "Izzet Control",
+  "archetype": "Izzet Control",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-major-events"
+  ],
+  "cardNames": [
+    "Abrade",
+    "Ashling's Command",
+    "Avengers Disassembled",
+    "Burst Lightning",
+    "Colorstorm Stallion",
+    "Consult the Star Charts",
+    "Cori Mountain Monastery",
+    "Disdainful Stroke",
+    "Emeritus of Ideation",
+    "Fire Magic",
+    "Firebending Lesson",
+    "Flashfreeze",
+    "Ghost Vacuum",
+    "Improvisation Capstone",
+    "Island",
+    "Mistrise Village",
+    "Mountain",
+    "Petrified Hamlet",
+    "Prismari Charm",
+    "Ral, Crackling Wit",
+    "Riverpyre Verge",
+    "Sanar, Unfinished Genius",
+    "Sear",
+    "Soul-Guide Lantern",
+    "Spell Snare",
+    "Spirebluff Canal",
+    "Steam Vents",
+    "Stock Up",
+    "Stormcarved Coast",
+    "Tablet of Discovery",
+    "Thor, God of Thunder",
+    "Three Steps Ahead",
+    "Thundering Falls",
+    "Wan Shi Tong, Librarian"
+  ],
+  "event": "BIG MAGIC Open Vol.15 - Champions Cup Premium Qualifier @ Tokyo (Japan)",
+  "date": "2026-08-31",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90290&d=885377&f=ST",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Ashling's Command",
+      "count": 3
+    },
+    {
+      "name": "Burst Lightning",
+      "count": 2
+    },
+    {
+      "name": "Colorstorm Stallion",
+      "count": 4
+    },
+    {
+      "name": "Consult the Star Charts",
+      "count": 2
+    },
+    {
+      "name": "Cori Mountain Monastery",
+      "count": 1
+    },
+    {
+      "name": "Firebending Lesson",
+      "count": 3
+    },
+    {
+      "name": "Improvisation Capstone",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 3
+    },
+    {
+      "name": "Mistrise Village",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 3
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 1
+    },
+    {
+      "name": "Prismari Charm",
+      "count": 2
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 4
+    },
+    {
+      "name": "Sanar, Unfinished Genius",
+      "count": 3
+    },
+    {
+      "name": "Sear",
+      "count": 2
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 2
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Stock Up",
+      "count": 3
+    },
+    {
+      "name": "Stormcarved Coast",
+      "count": 4
+    },
+    {
+      "name": "Tablet of Discovery",
+      "count": 4
+    },
+    {
+      "name": "Thor, God of Thunder",
+      "count": 2
+    },
+    {
+      "name": "Three Steps Ahead",
+      "count": 2
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Avengers Disassembled",
+      "count": 2
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 2
+    },
+    {
+      "name": "Emeritus of Ideation",
+      "count": 1
+    },
+    {
+      "name": "Fire Magic",
+      "count": 1
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 2
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 2
+    },
+    {
+      "name": "Ral, Crackling Wit",
+      "count": 1
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "ece7afe890993a58",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 35,
+      "U": 22
+    },
+    "sourceCounts": {
+      "R": 20,
+      "U": 20,
+      "C": 1
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "R",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Riverpyre Verge",
+        "count": 4
+      },
+      {
+        "name": "Steam Vents",
+        "count": 4
+      },
+      {
+        "name": "Stormcarved Coast",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Improvisation Capstone"
+}

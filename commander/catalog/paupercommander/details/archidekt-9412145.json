@@ -1,0 +1,524 @@
+{
+  "id": "archidekt-9412145",
+  "format": "paupercommander",
+  "name": "Square Hammer",
+  "archetype": "Square Hammer",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Accursed Marauder",
+    "Adventurer's Airship",
+    "Arcane Signet",
+    "Ash Barrens",
+    "Audacious Thief",
+    "Balamb T-Rexaur",
+    "Beamtown Beatstick",
+    "Bladed Pinions",
+    "Bonesplitter",
+    "Brass Knuckles",
+    "Breathe Your Last",
+    "Broken Fall",
+    "Colossal Dreadmask",
+    "Command Tower",
+    "Cranial Plating",
+    "Cranial Ram",
+    "Crimson Fleet Commodore",
+    "Cultivate",
+    "Dark Ritual",
+    "Darksteel Axe",
+    "Darksteel Citadel",
+    "Dragon Breath",
+    "Dragon Fangs",
+    "Dragon Shadow",
+    "Dread Return",
+    "Dwarven Hammer",
+    "Eternal Thirst",
+    "Evolving Wilds",
+    "Exhume",
+    "Faithless Looting",
+    "Farseek",
+    "Feed the Swarm",
+    "Fists of the Demigod",
+    "Flame Slash",
+    "Forest",
+    "Generous Ent",
+    "Geothermal Bog",
+    "Gift of the Deity",
+    "Golem-Skin Gauntlets",
+    "Golgari Signet",
+    "Great Furnace",
+    "Gruul Signet",
+    "Haunted Cloak",
+    "Haunted Mire",
+    "Heritage Reclamation",
+    "Hexbane Tortoise",
+    "Highland Forest",
+    "Hill Gigas",
+    "Javelin of Lightning",
+    "Jund Panorama",
+    "Lightning Bolt",
+    "Lightning Spear",
+    "Lotus Petal",
+    "Masked Bandits",
+    "Moonglove Extractor",
+    "Mountain",
+    "Mr. Orfeo, the Boulder",
+    "Nature's Lore",
+    "Nyxborn Hydra",
+    "Oliphaunt",
+    "Pestilence",
+    "Rakdos Signet",
+    "Ram Through",
+    "Rancor",
+    "Riveteers Overlook",
+    "Runes of the Deus",
+    "Sakura-Tribe Elder",
+    "Sangrite Backlash",
+    "Seismic Monstrosaur",
+    "Shadow Prophecy",
+    "Shire Terrace",
+    "Snake Umbra",
+    "Soul's Fire",
+    "Sulfurous Mire",
+    "Swamp",
+    "Terminate",
+    "Terramorphic Expanse",
+    "Thorn of the Black Rose",
+    "Thunderscape Familiar",
+    "Tithing Blade",
+    "Trailblazer's Torch",
+    "Tree of Tales",
+    "Troll of Khazad-dûm",
+    "Twisted Landscape",
+    "Vampiric Link",
+    "Vault of Whispers",
+    "Viashino Slaughtermaster",
+    "Wooded Ridgeline",
+    "Woodland Chasm"
+  ],
+  "event": "Archidekt",
+  "date": "2026-09-06",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/9412145",
+  "mainboard": [
+    {
+      "name": "Accursed Marauder",
+      "count": 1
+    },
+    {
+      "name": "Adventurer's Airship",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Audacious Thief",
+      "count": 1
+    },
+    {
+      "name": "Balamb T-Rexaur",
+      "count": 1
+    },
+    {
+      "name": "Beamtown Beatstick",
+      "count": 1
+    },
+    {
+      "name": "Bladed Pinions",
+      "count": 1
+    },
+    {
+      "name": "Bonesplitter",
+      "count": 1
+    },
+    {
+      "name": "Brass Knuckles",
+      "count": 1
+    },
+    {
+      "name": "Breathe Your Last",
+      "count": 1
+    },
+    {
+      "name": "Broken Fall",
+      "count": 1
+    },
+    {
+      "name": "Colossal Dreadmask",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Cranial Plating",
+      "count": 1
+    },
+    {
+      "name": "Cranial Ram",
+      "count": 1
+    },
+    {
+      "name": "Crimson Fleet Commodore",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Axe",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Dragon Breath",
+      "count": 1
+    },
+    {
+      "name": "Dragon Fangs",
+      "count": 1
+    },
+    {
+      "name": "Dragon Shadow",
+      "count": 1
+    },
+    {
+      "name": "Dread Return",
+      "count": 1
+    },
+    {
+      "name": "Dwarven Hammer",
+      "count": 1
+    },
+    {
+      "name": "Eternal Thirst",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Exhume",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Farseek",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Fists of the Demigod",
+      "count": 1
+    },
+    {
+      "name": "Flame Slash",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 6
+    },
+    {
+      "name": "Generous Ent",
+      "count": 1
+    },
+    {
+      "name": "Geothermal Bog",
+      "count": 1
+    },
+    {
+      "name": "Gift of the Deity",
+      "count": 1
+    },
+    {
+      "name": "Golem-Skin Gauntlets",
+      "count": 1
+    },
+    {
+      "name": "Golgari Signet",
+      "count": 1
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "Gruul Signet",
+      "count": 1
+    },
+    {
+      "name": "Haunted Cloak",
+      "count": 1
+    },
+    {
+      "name": "Haunted Mire",
+      "count": 1
+    },
+    {
+      "name": "Heritage Reclamation",
+      "count": 1
+    },
+    {
+      "name": "Hexbane Tortoise",
+      "count": 1
+    },
+    {
+      "name": "Highland Forest",
+      "count": 1
+    },
+    {
+      "name": "Hill Gigas",
+      "count": 1
+    },
+    {
+      "name": "Javelin of Lightning",
+      "count": 1
+    },
+    {
+      "name": "Jund Panorama",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Lightning Spear",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Masked Bandits",
+      "count": 1
+    },
+    {
+      "name": "Moonglove Extractor",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 4
+    },
+    {
+      "name": "Nature's Lore",
+      "count": 1
+    },
+    {
+      "name": "Nyxborn Hydra",
+      "count": 1
+    },
+    {
+      "name": "Oliphaunt",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Signet",
+      "count": 1
+    },
+    {
+      "name": "Ram Through",
+      "count": 1
+    },
+    {
+      "name": "Rancor",
+      "count": 1
+    },
+    {
+      "name": "Riveteers Overlook",
+      "count": 1
+    },
+    {
+      "name": "Runes of the Deus",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Sangrite Backlash",
+      "count": 1
+    },
+    {
+      "name": "Seismic Monstrosaur",
+      "count": 1
+    },
+    {
+      "name": "Shadow Prophecy",
+      "count": 1
+    },
+    {
+      "name": "Shire Terrace",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Soul's Fire",
+      "count": 1
+    },
+    {
+      "name": "Sulfurous Mire",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 4
+    },
+    {
+      "name": "Terminate",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    },
+    {
+      "name": "Thunderscape Familiar",
+      "count": 1
+    },
+    {
+      "name": "Tithing Blade",
+      "count": 1
+    },
+    {
+      "name": "Trailblazer's Torch",
+      "count": 1
+    },
+    {
+      "name": "Tree of Tales",
+      "count": 1
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 1
+    },
+    {
+      "name": "Twisted Landscape",
+      "count": 1
+    },
+    {
+      "name": "Vampiric Link",
+      "count": 1
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 1
+    },
+    {
+      "name": "Viashino Slaughtermaster",
+      "count": 1
+    },
+    {
+      "name": "Wooded Ridgeline",
+      "count": 1
+    },
+    {
+      "name": "Woodland Chasm",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Mr. Orfeo, the Boulder",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Equipment",
+    "Midrange",
+    "Voltron",
+    "by Lunchbox"
+  ],
+  "hash": "eea94fe9b5782e9a",
+  "viewCount": 1100,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "B": 25,
+      "G": 21,
+      "R": 23
+    },
+    "sourceCounts": {
+      "C": 5,
+      "G": 11,
+      "B": 9,
+      "R": 9
+    },
+    "landCount": 32,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 6
+      },
+      {
+        "name": "Mountain",
+        "count": 4
+      },
+      {
+        "name": "Swamp",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 88,
+      "totalCardCount": 88,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Balamb T-Rexaur"
+}

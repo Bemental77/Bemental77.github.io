@@ -1,0 +1,263 @@
+{
+  "id": "mtgtop8-91675-896220",
+  "format": "modern",
+  "name": "UW Control",
+  "archetype": "UW Control",
+  "colors": [
+    "C",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arid Mesa",
+    "Ashiok, Dream Render",
+    "Consign to Memory",
+    "Counterspell",
+    "Day's Undoing",
+    "Elegant Parlor",
+    "Erode",
+    "Flooded Strand",
+    "Force of Negation",
+    "Galvanic Discharge",
+    "Geier Reach Sanitarium",
+    "Hallowed Fountain",
+    "High Noon",
+    "Island",
+    "Meticulous Archive",
+    "Monumental Henge",
+    "Mystical Dispute",
+    "Narset, Parter of Veils",
+    "Obsidian Charmaw",
+    "Orim's Chant",
+    "Plains",
+    "Prismatic Ending",
+    "Quantum Riddler",
+    "Sacred Foundry",
+    "Sanctifier en-Vec",
+    "Scalding Tarn",
+    "Silence",
+    "Snapcaster Mage",
+    "Solitude",
+    "Spell Snare",
+    "Steam Vents",
+    "Stock Up",
+    "Surgical Extraction",
+    "Teferi, Time Raveler",
+    "The Theorist, Jace Beleren",
+    "Theorist's Sanctum",
+    "Thundering Falls",
+    "Wrath of the Skies"
+  ],
+  "event": "Champions Cup Final @ BIG MAGIC (Yokohama, Japan)",
+  "date": "",
+  "placement": 33,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91675&d=896220&f=MO",
+  "mainboard": [
+    {
+      "name": "Arid Mesa",
+      "count": 4
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Day's Undoing",
+      "count": 2
+    },
+    {
+      "name": "Elegant Parlor",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Galvanic Discharge",
+      "count": 4
+    },
+    {
+      "name": "Geier Reach Sanitarium",
+      "count": 1
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 2
+    },
+    {
+      "name": "Monumental Henge",
+      "count": 1
+    },
+    {
+      "name": "Narset, Parter of Veils",
+      "count": 4
+    },
+    {
+      "name": "Orim's Chant",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Prismatic Ending",
+      "count": 1
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 1
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 3
+    },
+    {
+      "name": "Silence",
+      "count": 2
+    },
+    {
+      "name": "Snapcaster Mage",
+      "count": 2
+    },
+    {
+      "name": "Solitude",
+      "count": 3
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "Steam Vents",
+      "count": 1
+    },
+    {
+      "name": "Stock Up",
+      "count": 2
+    },
+    {
+      "name": "Teferi, Time Raveler",
+      "count": 3
+    },
+    {
+      "name": "The Theorist, Jace Beleren",
+      "count": 2
+    },
+    {
+      "name": "Theorist's Sanctum",
+      "count": 1
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ashiok, Dream Render",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Erode",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "High Noon",
+      "count": 1
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 2
+    },
+    {
+      "name": "Obsidian Charmaw",
+      "count": 3
+    },
+    {
+      "name": "Sanctifier en-Vec",
+      "count": 1
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "ceb2d04628d435bd",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 27,
+      "R": 4,
+      "W": 22
+    },
+    "sourceCounts": {
+      "R": 4,
+      "W": 8,
+      "C": 1,
+      "U": 7
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Arid Mesa",
+        "count": 4
+      },
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Scalding Tarn",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 29,
+      "totalCardCount": 29,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Solitude"
+}

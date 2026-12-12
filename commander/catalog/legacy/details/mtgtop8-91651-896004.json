@@ -1,0 +1,256 @@
+{
+  "id": "mtgtop8-91651-896004",
+  "format": "legacy",
+  "name": "Nic Fit Rector",
+  "archetype": "Nic Fit Rector",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Academy Rector",
+    "Assassin's Trophy",
+    "Barrowgoyf",
+    "Bayou",
+    "Cabal Therapy",
+    "Deafening Silence",
+    "Decorum Dissertation",
+    "Desperate Plea",
+    "Endurance",
+    "Erode",
+    "Eyetwitch",
+    "Force of Vigor",
+    "Forest",
+    "Germination Practicum",
+    "Grist, the Hunger Tide",
+    "Lazotep Quarry",
+    "Leyline of the Void",
+    "Marsh Flats",
+    "Orcish Bowmasters",
+    "Origin of Metalbending",
+    "Overlord of the Balemurk",
+    "Overwhelming Splendor",
+    "Pernicious Deed",
+    "Phyrexian Tower",
+    "Plains",
+    "Ruinous Waterbending",
+    "Scrubland",
+    "Seismic Sense",
+    "Summon: Bahamut",
+    "Swamp",
+    "Thoughtseize",
+    "Underground Mortuary",
+    "Verdant Catacombs",
+    "Veteran Explorer",
+    "Witherbloom Charm"
+  ],
+  "event": "Nice Topdeck League",
+  "date": "2026-10-05",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91651&d=896004&f=LE",
+  "mainboard": [
+    {
+      "name": "Academy Rector",
+      "count": 4
+    },
+    {
+      "name": "Assassin's Trophy",
+      "count": 2
+    },
+    {
+      "name": "Barrowgoyf",
+      "count": 3
+    },
+    {
+      "name": "Bayou",
+      "count": 2
+    },
+    {
+      "name": "Cabal Therapy",
+      "count": 4
+    },
+    {
+      "name": "Endurance",
+      "count": 1
+    },
+    {
+      "name": "Erode",
+      "count": 2
+    },
+    {
+      "name": "Eyetwitch",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 3
+    },
+    {
+      "name": "Grist, the Hunger Tide",
+      "count": 1
+    },
+    {
+      "name": "Lazotep Quarry",
+      "count": 2
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 3
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 2
+    },
+    {
+      "name": "Overlord of the Balemurk",
+      "count": 3
+    },
+    {
+      "name": "Overwhelming Splendor",
+      "count": 1
+    },
+    {
+      "name": "Pernicious Deed",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Tower",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Scrubland",
+      "count": 2
+    },
+    {
+      "name": "Summon: Bahamut",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 3
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 2
+    },
+    {
+      "name": "Underground Mortuary",
+      "count": 1
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 4
+    },
+    {
+      "name": "Veteran Explorer",
+      "count": 4
+    },
+    {
+      "name": "Witherbloom Charm",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Deafening Silence",
+      "count": 1
+    },
+    {
+      "name": "Decorum Dissertation",
+      "count": 1
+    },
+    {
+      "name": "Desperate Plea",
+      "count": 2
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 2
+    },
+    {
+      "name": "Germination Practicum",
+      "count": 1
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 4
+    },
+    {
+      "name": "Origin of Metalbending",
+      "count": 1
+    },
+    {
+      "name": "Ruinous Waterbending",
+      "count": 1
+    },
+    {
+      "name": "Seismic Sense",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "8a81c1c0edffa2b0",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 8,
+      "B": 29,
+      "G": 14
+    },
+    "sourceCounts": {
+      "B": 9,
+      "G": 6,
+      "C": 1,
+      "W": 3
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Verdant Catacombs",
+        "count": 4
+      },
+      {
+        "name": "Forest",
+        "count": 3
+      },
+      {
+        "name": "Marsh Flats",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 26,
+      "totalCardCount": 26,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Summon: Bahamut"
+}

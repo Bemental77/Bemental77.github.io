@@ -1,0 +1,221 @@
+{
+  "id": "mtgtop8-91009-891152",
+  "format": "standard",
+  "name": "Orzhov Aggro",
+  "archetype": "Orzhov Aggro",
+  "colors": [
+    "B",
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Amalia Benavides Aguirre",
+    "Aunt May",
+    "Bleachbone Verge",
+    "Case of the Uneaten Feast",
+    "Concealed Courtyard",
+    "Curious Farm Animals",
+    "Deep-Cavern Bat",
+    "Duress",
+    "Elspeth, Storm Slayer",
+    "Emptiness",
+    "Erode",
+    "Essence Channeler",
+    "Ghost Vacuum",
+    "Godless Shrine",
+    "Haliya, Guided by Light",
+    "Hinterland Sanctifier",
+    "Lunar Convocation",
+    "Moseo, Vein's New Dean",
+    "Overgrown Tomb",
+    "Plains",
+    "Professor Dellian Fel",
+    "Pyrrhic Strike",
+    "Requisition Raid",
+    "Seam Rip",
+    "Starscape Cleric",
+    "Starting Town",
+    "Strategic Betrayal",
+    "Swamp",
+    "Temple Garden"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 8,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91009&d=891152&f=ST",
+  "mainboard": [
+    {
+      "name": "Amalia Benavides Aguirre",
+      "count": 4
+    },
+    {
+      "name": "Aunt May",
+      "count": 1
+    },
+    {
+      "name": "Bleachbone Verge",
+      "count": 2
+    },
+    {
+      "name": "Case of the Uneaten Feast",
+      "count": 4
+    },
+    {
+      "name": "Concealed Courtyard",
+      "count": 3
+    },
+    {
+      "name": "Deep-Cavern Bat",
+      "count": 2
+    },
+    {
+      "name": "Elspeth, Storm Slayer",
+      "count": 1
+    },
+    {
+      "name": "Emptiness",
+      "count": 1
+    },
+    {
+      "name": "Erode",
+      "count": 3
+    },
+    {
+      "name": "Essence Channeler",
+      "count": 4
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 4
+    },
+    {
+      "name": "Haliya, Guided by Light",
+      "count": 4
+    },
+    {
+      "name": "Hinterland Sanctifier",
+      "count": 4
+    },
+    {
+      "name": "Lunar Convocation",
+      "count": 3
+    },
+    {
+      "name": "Moseo, Vein's New Dean",
+      "count": 3
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 3
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Professor Dellian Fel",
+      "count": 3
+    },
+    {
+      "name": "Starting Town",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Temple Garden",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Curious Farm Animals",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 2
+    },
+    {
+      "name": "Lunar Convocation",
+      "count": 1
+    },
+    {
+      "name": "Pyrrhic Strike",
+      "count": 1
+    },
+    {
+      "name": "Requisition Raid",
+      "count": 1
+    },
+    {
+      "name": "Seam Rip",
+      "count": 3
+    },
+    {
+      "name": "Starscape Cleric",
+      "count": 2
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "a7433375853139eb",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 31,
+      "B": 17,
+      "G": 3
+    },
+    "sourceCounts": {
+      "B": 13,
+      "W": 15,
+      "G": 7
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Godless Shrine",
+        "count": 4
+      },
+      {
+        "name": "Starting Town",
+        "count": 4
+      },
+      {
+        "name": "Temple Garden",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Emptiness"
+}

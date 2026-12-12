@@ -1,0 +1,206 @@
+{
+  "id": "mtgtop8-91069-891646",
+  "format": "standard",
+  "name": "Mono Green Landfall",
+  "archetype": "Mono Green Landfall",
+  "colors": [
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ba Sing Se",
+    "Balustrade Wurm",
+    "Bushwhack",
+    "Demolition Field",
+    "Earthbender Ascension",
+    "Elven Passage",
+    "Escape Tunnel",
+    "Esper Origins",
+    "Fabled Passage",
+    "Forest",
+    "Ghost Vacuum",
+    "Gigantic Big Bear",
+    "Icetill Explorer",
+    "Keen-Eyed Curator",
+    "Leatherhead, Swamp Stalker",
+    "Llanowar Elves",
+    "Meltstrider's Resolve",
+    "Mightform Harmonizer",
+    "Mossborn Hydra",
+    "Sandman, Shifting Scoundrel",
+    "Sapling Nursery",
+    "Sazh's Chocobo",
+    "Shared Roots",
+    "Soul-Guide Lantern",
+    "Surrak, Elusive Hunter",
+    "Torpor Orb",
+    "Warg Tactics"
+  ],
+  "event": "RCQ @ Fischer's of Will (?, ?)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91069&d=891646&f=ST",
+  "mainboard": [
+    {
+      "name": "Ba Sing Se",
+      "count": 3
+    },
+    {
+      "name": "Bushwhack",
+      "count": 1
+    },
+    {
+      "name": "Demolition Field",
+      "count": 1
+    },
+    {
+      "name": "Earthbender Ascension",
+      "count": 4
+    },
+    {
+      "name": "Elven Passage",
+      "count": 1
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 3
+    },
+    {
+      "name": "Esper Origins",
+      "count": 3
+    },
+    {
+      "name": "Fabled Passage",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 14
+    },
+    {
+      "name": "Icetill Explorer",
+      "count": 4
+    },
+    {
+      "name": "Keen-Eyed Curator",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 4
+    },
+    {
+      "name": "Meltstrider's Resolve",
+      "count": 2
+    },
+    {
+      "name": "Mightform Harmonizer",
+      "count": 3
+    },
+    {
+      "name": "Sapling Nursery",
+      "count": 4
+    },
+    {
+      "name": "Sazh's Chocobo",
+      "count": 4
+    },
+    {
+      "name": "Shared Roots",
+      "count": 3
+    },
+    {
+      "name": "Surrak, Elusive Hunter",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Balustrade Wurm",
+      "count": 1
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 1
+    },
+    {
+      "name": "Gigantic Big Bear",
+      "count": 2
+    },
+    {
+      "name": "Leatherhead, Swamp Stalker",
+      "count": 1
+    },
+    {
+      "name": "Meltstrider's Resolve",
+      "count": 1
+    },
+    {
+      "name": "Mossborn Hydra",
+      "count": 3
+    },
+    {
+      "name": "Sandman, Shifting Scoundrel",
+      "count": 1
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    },
+    {
+      "name": "Torpor Orb",
+      "count": 3
+    },
+    {
+      "name": "Warg Tactics",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "713a534cb62ffdb3",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 46
+    },
+    "sourceCounts": {
+      "G": 17,
+      "C": 1
+    },
+    "landCount": 26,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 14
+      },
+      {
+        "name": "Fabled Passage",
+        "count": 4
+      },
+      {
+        "name": "Ba Sing Se",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Sapling Nursery"
+}

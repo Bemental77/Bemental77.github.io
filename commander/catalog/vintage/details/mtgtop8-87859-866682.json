@@ -1,0 +1,262 @@
+{
+  "id": "mtgtop8-87859-866682",
+  "format": "vintage",
+  "name": "Doomsday",
+  "archetype": "Doomsday",
+  "colors": [
+    "B",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancestral Recall",
+    "Black Lotus",
+    "Brainstorm",
+    "Dark Ritual",
+    "Demonic Consultation",
+    "Demonic Tutor",
+    "Doomsday",
+    "Flooded Strand",
+    "Flusterstorm",
+    "Force of Will",
+    "Gitaxian Probe",
+    "Gush",
+    "Hurkyl's Recall",
+    "Island",
+    "Leyline of the Void",
+    "Lotus Petal",
+    "Mental Misstep",
+    "Mishra's Bauble",
+    "Misty Rainforest",
+    "Mox Jet",
+    "Mox Sapphire",
+    "Murktide Regent",
+    "Necropotence",
+    "Opposition Agent",
+    "Polluted Delta",
+    "Ponder",
+    "Preordain",
+    "Scalding Tarn",
+    "Steel Sabotage",
+    "Street Wraith",
+    "Thassa's Oracle",
+    "The Fantasticar",
+    "The Tabernacle at Pendrell Vale",
+    "Time Walk",
+    "Unable to Scream",
+    "Undercity Sewers",
+    "Underground Sea",
+    "Yixlid Jailer"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 11,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=87859&d=866682&f=VI",
+  "mainboard": [
+    {
+      "name": "Ancestral Recall",
+      "count": 1
+    },
+    {
+      "name": "Black Lotus",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 4
+    },
+    {
+      "name": "Demonic Consultation",
+      "count": 1
+    },
+    {
+      "name": "Demonic Tutor",
+      "count": 1
+    },
+    {
+      "name": "Doomsday",
+      "count": 4
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 2
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Gush",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 4
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 2
+    },
+    {
+      "name": "Mox Jet",
+      "count": 1
+    },
+    {
+      "name": "Mox Sapphire",
+      "count": 1
+    },
+    {
+      "name": "Necropotence",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 2
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Preordain",
+      "count": 2
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 2
+    },
+    {
+      "name": "Street Wraith",
+      "count": 4
+    },
+    {
+      "name": "Thassa's Oracle",
+      "count": 2
+    },
+    {
+      "name": "The Fantasticar",
+      "count": 4
+    },
+    {
+      "name": "Time Walk",
+      "count": 1
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Underground Sea",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Hurkyl's Recall",
+      "count": 1
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 4
+    },
+    {
+      "name": "Murktide Regent",
+      "count": 1
+    },
+    {
+      "name": "Opposition Agent",
+      "count": 2
+    },
+    {
+      "name": "Steel Sabotage",
+      "count": 1
+    },
+    {
+      "name": "The Tabernacle at Pendrell Vale",
+      "count": 1
+    },
+    {
+      "name": "Unable to Scream",
+      "count": 3
+    },
+    {
+      "name": "Yixlid Jailer",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "141f818092251e16",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 23,
+      "B": 29
+    },
+    "sourceCounts": {
+      "U": 6,
+      "B": 5
+    },
+    "landCount": 14,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Underground Sea",
+        "count": 4
+      },
+      {
+        "name": "Flooded Strand",
+        "count": 2
+      },
+      {
+        "name": "Misty Rainforest",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 25,
+      "totalCardCount": 30,
+      "unresolvedCardNames": [
+        "Ancestral Recall",
+        "Black Lotus",
+        "Mox Jet",
+        "Mox Sapphire",
+        "Time Walk"
+      ],
+      "complete": false
+    }
+  },
+  "artCard": "Force of Will"
+}

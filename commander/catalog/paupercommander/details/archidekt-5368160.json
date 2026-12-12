@@ -1,0 +1,478 @@
+{
+  "id": "archidekt-5368160",
+  "format": "paupercommander",
+  "name": "Goreclaw, Terror of Qal Sisma - PDH x Stompy",
+  "archetype": "Goreclaw, Terror of Qal Sisma - PDH x Stompy",
+  "colors": [
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abundant Growth",
+    "Abundant Harvest",
+    "Adventurous Impulse",
+    "Alchemist's Vial",
+    "Annoyed Altisaur",
+    "Arbor Elf",
+    "Avenging Hunter",
+    "Bant Panorama",
+    "Broken Bond",
+    "Brokers Hideout",
+    "Commune with Nature",
+    "Cosmic Hunger",
+    "Crash of Rhino Beetles",
+    "Crashing Drawbridge",
+    "Dance of the Tumbleweeds",
+    "Dawntreader Elk",
+    "Desert",
+    "Desert of the Indomitable",
+    "Diligent Farmhand",
+    "Dread Linnorm",
+    "Elfsworn Giant",
+    "Elven Farsight",
+    "Elvish Visionary",
+    "Excavating Anurid",
+    "Farhaven Elf",
+    "Fin-Clade Fugitives",
+    "Forest",
+    "Gaea's Gift",
+    "Gaea's Touch",
+    "Gift of the Gargantuan",
+    "Gingerbread Cabin",
+    "Gnarlback Rhino",
+    "Goreclaw, Terror of Qal Sisma",
+    "Greater Sandwurm",
+    "Greater Tanuki",
+    "Harrow",
+    "Haunted Fengraf",
+    "Jund Panorama",
+    "Khalni Garden",
+    "Krosan Tusker",
+    "Lead the Stampede",
+    "Lignify",
+    "Llanowar Elves",
+    "Llanowar Visionary",
+    "Migrating Ketradon",
+    "Mortal's Resolve",
+    "Naya Panorama",
+    "Nurturing Bristleback",
+    "Owlbear",
+    "Pathfinding Axejaw",
+    "Pounce",
+    "Prizefight",
+    "Promising Vein",
+    "Quicksand",
+    "Radiant Fountain",
+    "Ram Through",
+    "Rampant Growth",
+    "Ranger's Guile",
+    "Regeneration",
+    "Return from the Wilds",
+    "Return to Nature",
+    "Sakura-Tribe Elder",
+    "Scale the Heights",
+    "Search for Tomorrow",
+    "Shire Terrace",
+    "Slippery Karst",
+    "Snake Umbra",
+    "Snakeskin Veil",
+    "Spider Umbra",
+    "Springbloom Druid",
+    "Tamiyo's Safekeeping",
+    "Terminal Moraine",
+    "The Hunter Maze",
+    "Throw from the Saddle",
+    "Tranquil Thicket",
+    "Ulamog's Crusher",
+    "Warbriar Blessing",
+    "Warped Landscape",
+    "Warped Tusker",
+    "Wayfarer's Bauble",
+    "Wickerbough Elder",
+    "Wood Elves"
+  ],
+  "event": "Archidekt",
+  "date": "2025-08-23",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5368160",
+  "mainboard": [
+    {
+      "name": "Abundant Growth",
+      "count": 1
+    },
+    {
+      "name": "Abundant Harvest",
+      "count": 1
+    },
+    {
+      "name": "Adventurous Impulse",
+      "count": 1
+    },
+    {
+      "name": "Alchemist's Vial",
+      "count": 1
+    },
+    {
+      "name": "Annoyed Altisaur",
+      "count": 1
+    },
+    {
+      "name": "Arbor Elf",
+      "count": 1
+    },
+    {
+      "name": "Avenging Hunter",
+      "count": 1
+    },
+    {
+      "name": "Bant Panorama",
+      "count": 1
+    },
+    {
+      "name": "Broken Bond",
+      "count": 1
+    },
+    {
+      "name": "Brokers Hideout",
+      "count": 1
+    },
+    {
+      "name": "Commune with Nature",
+      "count": 1
+    },
+    {
+      "name": "Cosmic Hunger",
+      "count": 1
+    },
+    {
+      "name": "Crash of Rhino Beetles",
+      "count": 1
+    },
+    {
+      "name": "Crashing Drawbridge",
+      "count": 1
+    },
+    {
+      "name": "Dance of the Tumbleweeds",
+      "count": 1
+    },
+    {
+      "name": "Dawntreader Elk",
+      "count": 1
+    },
+    {
+      "name": "Desert",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Indomitable",
+      "count": 1
+    },
+    {
+      "name": "Diligent Farmhand",
+      "count": 1
+    },
+    {
+      "name": "Dread Linnorm",
+      "count": 1
+    },
+    {
+      "name": "Elfsworn Giant",
+      "count": 1
+    },
+    {
+      "name": "Elven Farsight",
+      "count": 1
+    },
+    {
+      "name": "Elvish Visionary",
+      "count": 1
+    },
+    {
+      "name": "Excavating Anurid",
+      "count": 1
+    },
+    {
+      "name": "Farhaven Elf",
+      "count": 1
+    },
+    {
+      "name": "Fin-Clade Fugitives",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 19
+    },
+    {
+      "name": "Gaea's Gift",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Touch",
+      "count": 1
+    },
+    {
+      "name": "Gift of the Gargantuan",
+      "count": 1
+    },
+    {
+      "name": "Gingerbread Cabin",
+      "count": 1
+    },
+    {
+      "name": "Gnarlback Rhino",
+      "count": 1
+    },
+    {
+      "name": "Greater Sandwurm",
+      "count": 1
+    },
+    {
+      "name": "Greater Tanuki",
+      "count": 1
+    },
+    {
+      "name": "Harrow",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Jund Panorama",
+      "count": 1
+    },
+    {
+      "name": "Khalni Garden",
+      "count": 1
+    },
+    {
+      "name": "Krosan Tusker",
+      "count": 1
+    },
+    {
+      "name": "Lead the Stampede",
+      "count": 1
+    },
+    {
+      "name": "Lignify",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Visionary",
+      "count": 1
+    },
+    {
+      "name": "Migrating Ketradon",
+      "count": 1
+    },
+    {
+      "name": "Mortal's Resolve",
+      "count": 1
+    },
+    {
+      "name": "Naya Panorama",
+      "count": 1
+    },
+    {
+      "name": "Nurturing Bristleback",
+      "count": 1
+    },
+    {
+      "name": "Owlbear",
+      "count": 1
+    },
+    {
+      "name": "Pathfinding Axejaw",
+      "count": 1
+    },
+    {
+      "name": "Pounce",
+      "count": 1
+    },
+    {
+      "name": "Prizefight",
+      "count": 1
+    },
+    {
+      "name": "Promising Vein",
+      "count": 1
+    },
+    {
+      "name": "Quicksand",
+      "count": 1
+    },
+    {
+      "name": "Radiant Fountain",
+      "count": 1
+    },
+    {
+      "name": "Ram Through",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Ranger's Guile",
+      "count": 1
+    },
+    {
+      "name": "Regeneration",
+      "count": 1
+    },
+    {
+      "name": "Return from the Wilds",
+      "count": 1
+    },
+    {
+      "name": "Return to Nature",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Scale the Heights",
+      "count": 1
+    },
+    {
+      "name": "Search for Tomorrow",
+      "count": 1
+    },
+    {
+      "name": "Shire Terrace",
+      "count": 1
+    },
+    {
+      "name": "Slippery Karst",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Spider Umbra",
+      "count": 1
+    },
+    {
+      "name": "Springbloom Druid",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Terminal Moraine",
+      "count": 1
+    },
+    {
+      "name": "The Hunter Maze",
+      "count": 1
+    },
+    {
+      "name": "Throw from the Saddle",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Ulamog's Crusher",
+      "count": 1
+    },
+    {
+      "name": "Warbriar Blessing",
+      "count": 1
+    },
+    {
+      "name": "Warped Landscape",
+      "count": 1
+    },
+    {
+      "name": "Warped Tusker",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Wickerbough Elder",
+      "count": 1
+    },
+    {
+      "name": "Wood Elves",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Goreclaw, Terror of Qal Sisma",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by chunchun"
+  ],
+  "hash": "364b45123274467a",
+  "viewCount": 1966,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 68
+    },
+    "sourceCounts": {
+      "C": 11,
+      "G": 25
+    },
+    "landCount": 37,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 19
+      },
+      {
+        "name": "Bant Panorama",
+        "count": 1
+      },
+      {
+        "name": "Brokers Hideout",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 81,
+      "totalCardCount": 81,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ulamog's Crusher"
+}

@@ -1,0 +1,208 @@
+{
+  "id": "mtgtop8-89764-881238",
+  "format": "pioneer",
+  "name": "UR Aggro",
+  "archetype": "UR Aggro",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Annul",
+    "Avengers Disassembled",
+    "Brazen Borrower",
+    "Chandra's Defeat",
+    "Chandra, Torch of Defiance",
+    "Essence Flux",
+    "Fable of the Mirror-Breaker",
+    "Fear of Missing Out",
+    "Ghost Vacuum",
+    "Gran-Gran",
+    "Island",
+    "Lightning Axe",
+    "Magda, Brazen Outlaw",
+    "Marang River Regent",
+    "Marauding Mako",
+    "Mountain",
+    "Mystical Dispute",
+    "Otawara, Soaring City",
+    "Quantum Riddler",
+    "Riverglide Pathway",
+    "Soul-Guide Lantern",
+    "Spell Snare",
+    "Spirebluff Canal",
+    "Springleaf Drum",
+    "Steam Vents",
+    "Stormcarved Coast",
+    "Torch the Tower",
+    "Winternight Stories"
+  ],
+  "event": "Jaffer's The Hobbit Mosh Pit @ Jaffer's Arena Amphitheatre",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89764&d=881238&f=PI",
+  "mainboard": [
+    {
+      "name": "Essence Flux",
+      "count": 2
+    },
+    {
+      "name": "Fable of the Mirror-Breaker",
+      "count": 4
+    },
+    {
+      "name": "Fear of Missing Out",
+      "count": 4
+    },
+    {
+      "name": "Gran-Gran",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Lightning Axe",
+      "count": 2
+    },
+    {
+      "name": "Magda, Brazen Outlaw",
+      "count": 3
+    },
+    {
+      "name": "Marang River Regent",
+      "count": 1
+    },
+    {
+      "name": "Marauding Mako",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 5
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 4
+    },
+    {
+      "name": "Riverglide Pathway",
+      "count": 4
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Stormcarved Coast",
+      "count": 2
+    },
+    {
+      "name": "Torch the Tower",
+      "count": 4
+    },
+    {
+      "name": "Winternight Stories",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 1
+    },
+    {
+      "name": "Avengers Disassembled",
+      "count": 1
+    },
+    {
+      "name": "Brazen Borrower",
+      "count": 3
+    },
+    {
+      "name": "Chandra, Torch of Defiance",
+      "count": 2
+    },
+    {
+      "name": "Chandra's Defeat",
+      "count": 2
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 1
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 2
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "24b4ca92f11841a6",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 18,
+      "R": 21
+    },
+    "sourceCounts": {
+      "U": 17,
+      "R": 19
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 5
+      },
+      {
+        "name": "Riverglide Pathway",
+        "count": 4
+      },
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Marang River Regent"
+}

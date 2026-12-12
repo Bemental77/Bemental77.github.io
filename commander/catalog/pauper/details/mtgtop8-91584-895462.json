@@ -1,0 +1,202 @@
+{
+  "id": "mtgtop8-91584-895462",
+  "format": "pauper",
+  "name": "Gw Bogles",
+  "archetype": "Gw Bogles",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abundant Growth",
+    "Ancestral Mask",
+    "Armadillo Cloak",
+    "Cartouche of Solidarity",
+    "Ethereal Armor",
+    "Faerie Macabre",
+    "Ferocity of the Hunt",
+    "Flaring Pain",
+    "Fling",
+    "Forest",
+    "Gladecover Scout",
+    "Lifelink",
+    "Malevolent Rumble",
+    "Mask of Law and Grace",
+    "Plains",
+    "Ram Through",
+    "Rancor",
+    "Relic of Progenitus",
+    "Scattershot Archer",
+    "Sentinel's Eyes",
+    "Sheltering Landscape",
+    "Silhana Ledgewalker",
+    "Slippery Bogle",
+    "Standard Bearer",
+    "Utopia Sprawl"
+  ],
+  "event": "Etapa 13 | Liga CoP @ Cards of Paradise (Rio de Janeiro, Brazil)",
+  "date": "",
+  "placement": 4,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91584&d=895462&f=PAU",
+  "mainboard": [
+    {
+      "name": "Abundant Growth",
+      "count": 4
+    },
+    {
+      "name": "Ancestral Mask",
+      "count": 4
+    },
+    {
+      "name": "Armadillo Cloak",
+      "count": 4
+    },
+    {
+      "name": "Cartouche of Solidarity",
+      "count": 1
+    },
+    {
+      "name": "Ethereal Armor",
+      "count": 4
+    },
+    {
+      "name": "Ferocity of the Hunt",
+      "count": 3
+    },
+    {
+      "name": "Forest",
+      "count": 11
+    },
+    {
+      "name": "Gladecover Scout",
+      "count": 4
+    },
+    {
+      "name": "Malevolent Rumble",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 3
+    },
+    {
+      "name": "Rancor",
+      "count": 4
+    },
+    {
+      "name": "Sentinel's Eyes",
+      "count": 1
+    },
+    {
+      "name": "Sheltering Landscape",
+      "count": 3
+    },
+    {
+      "name": "Silhana Ledgewalker",
+      "count": 4
+    },
+    {
+      "name": "Slippery Bogle",
+      "count": 4
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Faerie Macabre",
+      "count": 2
+    },
+    {
+      "name": "Flaring Pain",
+      "count": 2
+    },
+    {
+      "name": "Fling",
+      "count": 1
+    },
+    {
+      "name": "Lifelink",
+      "count": 1
+    },
+    {
+      "name": "Mask of Law and Grace",
+      "count": 3
+    },
+    {
+      "name": "Ram Through",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 2
+    },
+    {
+      "name": "Scattershot Archer",
+      "count": 2
+    },
+    {
+      "name": "Standard Bearer",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "c8b755cffcca1946",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 37,
+      "W": 10,
+      "B": 3,
+      "U": 4
+    },
+    "sourceCounts": {
+      "G": 11,
+      "W": 3,
+      "C": 3
+    },
+    "landCount": 17,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 11
+      },
+      {
+        "name": "Plains",
+        "count": 3
+      },
+      {
+        "name": "Sheltering Landscape",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 16,
+      "totalCardCount": 16,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ancestral Mask"
+}

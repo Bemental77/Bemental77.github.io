@@ -1,0 +1,235 @@
+{
+  "id": "mtgtop8-88228-869540",
+  "format": "legacy",
+  "name": "Reanimator",
+  "archetype": "Reanimator",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Animate Dead",
+    "Archon of Cruelty",
+    "Atraxa, Grand Unifier",
+    "Barrowgoyf",
+    "Bitter Triumph",
+    "Bloodstained Mire",
+    "Brainstorm",
+    "Brazen Borrower",
+    "Careful Study",
+    "Consign to Memory",
+    "Dauthi Voidwalker",
+    "Daze",
+    "Echoing Truth",
+    "Fatal Push",
+    "Flooded Strand",
+    "Flow State",
+    "Force of Negation",
+    "Force of Will",
+    "Island",
+    "Marsh Flats",
+    "Polluted Delta",
+    "Ponder",
+    "Reanimate",
+    "Scalding Tarn",
+    "Show and Tell",
+    "Swamp",
+    "Tamiyo, Inquisitive Student",
+    "Thoughtseize",
+    "Undercity Sewers",
+    "Underground Sea",
+    "Wasteland"
+  ],
+  "event": "Eternal Mania II - European Legacy Masters @ Hasselt (Belgium)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=88228&d=869540&f=LE",
+  "mainboard": [
+    {
+      "name": "Animate Dead",
+      "count": 3
+    },
+    {
+      "name": "Archon of Cruelty",
+      "count": 2
+    },
+    {
+      "name": "Atraxa, Grand Unifier",
+      "count": 4
+    },
+    {
+      "name": "Bitter Triumph",
+      "count": 2
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Brazen Borrower",
+      "count": 1
+    },
+    {
+      "name": "Careful Study",
+      "count": 4
+    },
+    {
+      "name": "Daze",
+      "count": 3
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Flow State",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 4
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Reanimate",
+      "count": 4
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo, Inquisitive Student",
+      "count": 3
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 2
+    },
+    {
+      "name": "Underground Sea",
+      "count": 4
+    },
+    {
+      "name": "Wasteland",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Barrowgoyf",
+      "count": 2
+    },
+    {
+      "name": "Bitter Triumph",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Dauthi Voidwalker",
+      "count": 2
+    },
+    {
+      "name": "Echoing Truth",
+      "count": 1
+    },
+    {
+      "name": "Fatal Push",
+      "count": 2
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Show and Tell",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "23acbb41a0a82284",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 21,
+      "G": 4,
+      "W": 4,
+      "U": 34
+    },
+    "sourceCounts": {
+      "U": 7,
+      "B": 7,
+      "C": 2
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "U",
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Polluted Delta",
+        "count": 4
+      },
+      {
+        "name": "Underground Sea",
+        "count": 4
+      },
+      {
+        "name": "Undercity Sewers",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Archon of Cruelty"
+}

@@ -1,0 +1,214 @@
+{
+  "id": "mtgtop8-91363-893893",
+  "format": "pauper",
+  "name": "Jund Wildfire",
+  "archetype": "Jund Wildfire",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Blood Fountain",
+    "Breath Weapon",
+    "Cast Down",
+    "Cleansing Wildfire",
+    "Drossforge Bridge",
+    "Duress",
+    "Eviscerator's Insight",
+    "Fanatical Offering",
+    "Forest",
+    "Ichor Wellspring",
+    "Krark-Clan Shaman",
+    "Lembas",
+    "Makeshift Munitions",
+    "Mountain",
+    "Nihil Spellbomb",
+    "Nyxborn Hydra",
+    "Pulse of Murasa",
+    "Pyroblast",
+    "Refurbished Familiar",
+    "Slagwoods Bridge",
+    "Swamp",
+    "Toxin Analysis",
+    "Troublemaker Ouphe",
+    "Twisted Landscape",
+    "Vandalblast",
+    "Vault of Whispers",
+    "Weather the Storm",
+    "Writhing Chrysalis"
+  ],
+  "event": "Central Liga Gaucha 2026 - Etapa 8 - KOGi Entertainment  @ Nerdz Cards (Porto Alegre, Brazil)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91363&d=893893&f=PAU",
+  "mainboard": [
+    {
+      "name": "Blood Fountain",
+      "count": 2
+    },
+    {
+      "name": "Cast Down",
+      "count": 4
+    },
+    {
+      "name": "Cleansing Wildfire",
+      "count": 4
+    },
+    {
+      "name": "Drossforge Bridge",
+      "count": 4
+    },
+    {
+      "name": "Eviscerator's Insight",
+      "count": 2
+    },
+    {
+      "name": "Fanatical Offering",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 2
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 4
+    },
+    {
+      "name": "Krark-Clan Shaman",
+      "count": 3
+    },
+    {
+      "name": "Lembas",
+      "count": 2
+    },
+    {
+      "name": "Makeshift Munitions",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 3
+    },
+    {
+      "name": "Nyxborn Hydra",
+      "count": 1
+    },
+    {
+      "name": "Pulse of Murasa",
+      "count": 1
+    },
+    {
+      "name": "Refurbished Familiar",
+      "count": 4
+    },
+    {
+      "name": "Slagwoods Bridge",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 3
+    },
+    {
+      "name": "Toxin Analysis",
+      "count": 1
+    },
+    {
+      "name": "Twisted Landscape",
+      "count": 4
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 2
+    },
+    {
+      "name": "Writhing Chrysalis",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Breath Weapon",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Pyroblast",
+      "count": 2
+    },
+    {
+      "name": "Troublemaker Ouphe",
+      "count": 2
+    },
+    {
+      "name": "Vandalblast",
+      "count": 2
+    },
+    {
+      "name": "Weather the Storm",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "43c5b0a93d9b09f6",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "B": 17,
+      "R": 12,
+      "G": 6
+    },
+    "sourceCounts": {
+      "B": 9,
+      "R": 9,
+      "G": 6,
+      "C": 4
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "B",
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Drossforge Bridge",
+        "count": 4
+      },
+      {
+        "name": "Slagwoods Bridge",
+        "count": 4
+      },
+      {
+        "name": "Twisted Landscape",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Refurbished Familiar"
+}

@@ -1,0 +1,458 @@
+{
+  "id": "archidekt-4355483",
+  "format": "paupercommander",
+  "name": "Valduk, Keeper of the Flame *pauper*",
+  "archetype": "Valduk, Keeper of the Flame *pauper*",
+  "colors": [
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Academy Raider",
+    "Accorder's Shield",
+    "Alchemist's Vial",
+    "Arcbound Tracker",
+    "Armory of Iroas",
+    "Artifact Blast",
+    "Beamtown Beatstick",
+    "Bladed Bracers",
+    "Bladegraft Aspirant",
+    "Blight Sickle",
+    "Bloodfire Infusion",
+    "Bone Saw",
+    "Bonesplitter",
+    "Boots of Speed",
+    "Brass Knuckles",
+    "Bravado",
+    "Cathar's Shield",
+    "Cathartic Reunion",
+    "Chromatic Sphere",
+    "Claws of Valakut",
+    "Cliffhaven Kitesail",
+    "Cloak of the Bat",
+    "Cosmotronic Wave",
+    "Crimson Wisps",
+    "Dark-Dweller Oracle",
+    "Darksteel Axe",
+    "Darksteel Citadel",
+    "Desert of the Fervent",
+    "Dragon Fodder",
+    "Dragon Mantle",
+    "Dueling Rapier",
+    "Dwarven Mine",
+    "Explorer's Scope",
+    "Faithless Looting",
+    "Fire Diamond",
+    "Flayer Husk",
+    "Forgotten Cave",
+    "Foundry Inspector",
+    "Goldhound",
+    "Goldvein Pick",
+    "Golem-Skin Gauntlets",
+    "Granite Grip",
+    "Great Furnace",
+    "Haunted Cloak",
+    "Honed Khopesh",
+    "Ingot Chewer",
+    "Iron Myr",
+    "Kuldotha Rebirth",
+    "Leather Armor",
+    "Lightning Spear",
+    "Lotus Petal",
+    "Mana Geyser",
+    "Messenger's Speed",
+    "Mind Stone",
+    "Mirran Banesplitter",
+    "Mountain",
+    "Pirate's Pillage",
+    "Pyroblast",
+    "Reckless Fireweaver",
+    "Red Elemental Blast",
+    "Sandstone Needle",
+    "Short Sword",
+    "Simian Spirit Guide",
+    "Skyscanner",
+    "Slagwurm Armor",
+    "Smoldering Crater",
+    "Sticky Fingers",
+    "Stingscourger",
+    "Tavern Brawler",
+    "Thought Vessel",
+    "Thrill of Possibility",
+    "Tormenting Voice",
+    "Unexpected Windfall",
+    "Valduk, Keeper of the Flame",
+    "Viashino Sandsprinter",
+    "Vorrac Battlehorns",
+    "Walking Atlas",
+    "Wedding Invitation"
+  ],
+  "event": "Archidekt",
+  "date": "2023-10-23",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4355483",
+  "mainboard": [
+    {
+      "name": "Academy Raider",
+      "count": 1
+    },
+    {
+      "name": "Accorder's Shield",
+      "count": 1
+    },
+    {
+      "name": "Alchemist's Vial",
+      "count": 1
+    },
+    {
+      "name": "Arcbound Tracker",
+      "count": 1
+    },
+    {
+      "name": "Armory of Iroas",
+      "count": 1
+    },
+    {
+      "name": "Artifact Blast",
+      "count": 1
+    },
+    {
+      "name": "Beamtown Beatstick",
+      "count": 1
+    },
+    {
+      "name": "Bladed Bracers",
+      "count": 1
+    },
+    {
+      "name": "Bladegraft Aspirant",
+      "count": 1
+    },
+    {
+      "name": "Blight Sickle",
+      "count": 1
+    },
+    {
+      "name": "Bloodfire Infusion",
+      "count": 1
+    },
+    {
+      "name": "Bone Saw",
+      "count": 1
+    },
+    {
+      "name": "Bonesplitter",
+      "count": 1
+    },
+    {
+      "name": "Boots of Speed",
+      "count": 1
+    },
+    {
+      "name": "Brass Knuckles",
+      "count": 1
+    },
+    {
+      "name": "Bravado",
+      "count": 1
+    },
+    {
+      "name": "Cathar's Shield",
+      "count": 1
+    },
+    {
+      "name": "Cathartic Reunion",
+      "count": 1
+    },
+    {
+      "name": "Chromatic Sphere",
+      "count": 1
+    },
+    {
+      "name": "Claws of Valakut",
+      "count": 1
+    },
+    {
+      "name": "Cliffhaven Kitesail",
+      "count": 1
+    },
+    {
+      "name": "Cloak of the Bat",
+      "count": 1
+    },
+    {
+      "name": "Cosmotronic Wave",
+      "count": 1
+    },
+    {
+      "name": "Crimson Wisps",
+      "count": 1
+    },
+    {
+      "name": "Dark-Dweller Oracle",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Axe",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Fervent",
+      "count": 1
+    },
+    {
+      "name": "Dragon Fodder",
+      "count": 1
+    },
+    {
+      "name": "Dragon Mantle",
+      "count": 1
+    },
+    {
+      "name": "Dueling Rapier",
+      "count": 1
+    },
+    {
+      "name": "Dwarven Mine",
+      "count": 1
+    },
+    {
+      "name": "Explorer's Scope",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Fire Diamond",
+      "count": 1
+    },
+    {
+      "name": "Flayer Husk",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Foundry Inspector",
+      "count": 1
+    },
+    {
+      "name": "Goldhound",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Golem-Skin Gauntlets",
+      "count": 1
+    },
+    {
+      "name": "Granite Grip",
+      "count": 1
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "Haunted Cloak",
+      "count": 1
+    },
+    {
+      "name": "Honed Khopesh",
+      "count": 1
+    },
+    {
+      "name": "Ingot Chewer",
+      "count": 1
+    },
+    {
+      "name": "Iron Myr",
+      "count": 1
+    },
+    {
+      "name": "Kuldotha Rebirth",
+      "count": 1
+    },
+    {
+      "name": "Leather Armor",
+      "count": 1
+    },
+    {
+      "name": "Lightning Spear",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mana Geyser",
+      "count": 1
+    },
+    {
+      "name": "Messenger's Speed",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mirran Banesplitter",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 23
+    },
+    {
+      "name": "Pirate's Pillage",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 1
+    },
+    {
+      "name": "Reckless Fireweaver",
+      "count": 1
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Sandstone Needle",
+      "count": 1
+    },
+    {
+      "name": "Short Sword",
+      "count": 1
+    },
+    {
+      "name": "Simian Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Skyscanner",
+      "count": 1
+    },
+    {
+      "name": "Slagwurm Armor",
+      "count": 1
+    },
+    {
+      "name": "Smoldering Crater",
+      "count": 1
+    },
+    {
+      "name": "Sticky Fingers",
+      "count": 1
+    },
+    {
+      "name": "Stingscourger",
+      "count": 1
+    },
+    {
+      "name": "Tavern Brawler",
+      "count": 1
+    },
+    {
+      "name": "Thought Vessel",
+      "count": 1
+    },
+    {
+      "name": "Thrill of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Tormenting Voice",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Viashino Sandsprinter",
+      "count": 1
+    },
+    {
+      "name": "Vorrac Battlehorns",
+      "count": 1
+    },
+    {
+      "name": "Walking Atlas",
+      "count": 1
+    },
+    {
+      "name": "Wedding Invitation",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Valduk, Keeper of the Flame",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by hedelmapeli"
+  ],
+  "hash": "6ba0f02f0849c510",
+  "viewCount": 3407,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 41
+    },
+    "sourceCounts": {
+      "C": 1,
+      "R": 29
+    },
+    "landCount": 30,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 23
+      },
+      {
+        "name": "Darksteel Citadel",
+        "count": 1
+      },
+      {
+        "name": "Desert of the Fervent",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 77,
+      "totalCardCount": 77,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ingot Chewer"
+}

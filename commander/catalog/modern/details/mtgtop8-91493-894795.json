@@ -1,0 +1,244 @@
+{
+  "id": "mtgtop8-91493-894795",
+  "format": "modern",
+  "name": "4/5c Aggro",
+  "archetype": "4/5c Aggro",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arena of Glory",
+    "Arid Mesa",
+    "Blood Crypt",
+    "Consign to Memory",
+    "Containment Priest",
+    "Fatal Push",
+    "Flooded Strand",
+    "Hallowed Fountain",
+    "High Noon",
+    "Indatha Triome",
+    "Leyline Binding",
+    "Leyline of the Guildpact",
+    "Lightning Bolt",
+    "Lush Portico",
+    "Mountain",
+    "Mystical Dispute",
+    "Obsidian Charmaw",
+    "Phelia, Exuberant Shepherd",
+    "Plains",
+    "Quantum Riddler",
+    "Ragavan, Nimble Pilferer",
+    "Rest in Peace",
+    "Scion of Draco",
+    "Steam Vents",
+    "Stubborn Denial",
+    "Temple Garden",
+    "Territorial Kavu",
+    "Thundering Falls",
+    "Vexing Bauble",
+    "Wear / Tear",
+    "Wooded Foothills",
+    "Wrath of the Skies"
+  ],
+  "event": "Emperor of Modern Pre-event @ TC (Osaka, Japan)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91493&d=894795&f=MO",
+  "mainboard": [
+    {
+      "name": "Arena of Glory",
+      "count": 1
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 4
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Fatal Push",
+      "count": 3
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 1
+    },
+    {
+      "name": "Indatha Triome",
+      "count": 1
+    },
+    {
+      "name": "Leyline Binding",
+      "count": 4
+    },
+    {
+      "name": "Leyline of the Guildpact",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 2
+    },
+    {
+      "name": "Lush Portico",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Phelia, Exuberant Shepherd",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 4
+    },
+    {
+      "name": "Ragavan, Nimble Pilferer",
+      "count": 4
+    },
+    {
+      "name": "Scion of Draco",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 1
+    },
+    {
+      "name": "Stubborn Denial",
+      "count": 3
+    },
+    {
+      "name": "Temple Garden",
+      "count": 1
+    },
+    {
+      "name": "Territorial Kavu",
+      "count": 4
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Containment Priest",
+      "count": 2
+    },
+    {
+      "name": "High Noon",
+      "count": 2
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 2
+    },
+    {
+      "name": "Obsidian Charmaw",
+      "count": 2
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    },
+    {
+      "name": "Wear / Tear",
+      "count": 1
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "6a3c7df05fb37701",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 17,
+      "B": 7,
+      "W": 12,
+      "G": 20,
+      "R": 14
+    },
+    "sourceCounts": {
+      "R": 5,
+      "B": 1,
+      "U": 3,
+      "W": 4,
+      "G": 2
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Arid Mesa",
+        "count": 4
+      },
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Wooded Foothills",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Scion of Draco"
+}

@@ -1,0 +1,252 @@
+{
+  "id": "mtgtop8-89807-881560",
+  "format": "pioneer",
+  "name": "Orzhov Control",
+  "archetype": "Orzhov Control",
+  "colors": [
+    "B",
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Agent Bishop, Man in Black",
+    "Archfiend of the Dross",
+    "Blade of the Oni",
+    "Bleachbone Verge",
+    "Brightclimb Pathway",
+    "Castle Locthwain",
+    "Cecil, Dark Knight",
+    "Clarion Conqueror",
+    "Concealed Courtyard",
+    "Demon Wall",
+    "Duress",
+    "End of the Hunt",
+    "Fatal Push",
+    "Gifted Aetherborn",
+    "Go Blank",
+    "Godless Shrine",
+    "Graveyard Trespasser",
+    "Hallowed Moonlight",
+    "Invoke Despair",
+    "Loran of the Third Path",
+    "Mutavault",
+    "Necromentia",
+    "Obstinate Baloth",
+    "Pest Control",
+    "Plains",
+    "Ray of Enfeeblement",
+    "Rest in Peace",
+    "Shattered Sanctum",
+    "Sheoldred, the Apocalypse",
+    "Swamp",
+    "Thoughtseize",
+    "Unholy Annex / Ritual Chamber",
+    "Vanishing Verse"
+  ],
+  "event": "Summer Sun's Zenith Qualifier @ TC (Tokyo, Japan)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89807&d=881560&f=PI",
+  "mainboard": [
+    {
+      "name": "Agent Bishop, Man in Black",
+      "count": 2
+    },
+    {
+      "name": "Archfiend of the Dross",
+      "count": 1
+    },
+    {
+      "name": "Blade of the Oni",
+      "count": 1
+    },
+    {
+      "name": "Bleachbone Verge",
+      "count": 4
+    },
+    {
+      "name": "Brightclimb Pathway",
+      "count": 3
+    },
+    {
+      "name": "Castle Locthwain",
+      "count": 1
+    },
+    {
+      "name": "Cecil, Dark Knight",
+      "count": 1
+    },
+    {
+      "name": "Clarion Conqueror",
+      "count": 2
+    },
+    {
+      "name": "Concealed Courtyard",
+      "count": 3
+    },
+    {
+      "name": "Demon Wall",
+      "count": 4
+    },
+    {
+      "name": "Duress",
+      "count": 1
+    },
+    {
+      "name": "End of the Hunt",
+      "count": 1
+    },
+    {
+      "name": "Fatal Push",
+      "count": 3
+    },
+    {
+      "name": "Gifted Aetherborn",
+      "count": 4
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 4
+    },
+    {
+      "name": "Graveyard Trespasser",
+      "count": 2
+    },
+    {
+      "name": "Invoke Despair",
+      "count": 1
+    },
+    {
+      "name": "Mutavault",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Shattered Sanctum",
+      "count": 1
+    },
+    {
+      "name": "Sheoldred, the Apocalypse",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 6
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Unholy Annex / Ritual Chamber",
+      "count": 4
+    },
+    {
+      "name": "Vanishing Verse",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "End of the Hunt",
+      "count": 1
+    },
+    {
+      "name": "Fatal Push",
+      "count": 1
+    },
+    {
+      "name": "Go Blank",
+      "count": 1
+    },
+    {
+      "name": "Hallowed Moonlight",
+      "count": 1
+    },
+    {
+      "name": "Invoke Despair",
+      "count": 1
+    },
+    {
+      "name": "Loran of the Third Path",
+      "count": 1
+    },
+    {
+      "name": "Necromentia",
+      "count": 2
+    },
+    {
+      "name": "Obstinate Baloth",
+      "count": 1
+    },
+    {
+      "name": "Pest Control",
+      "count": 1
+    },
+    {
+      "name": "Ray of Enfeeblement",
+      "count": 1
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "388a1e8018986bc9",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 7,
+      "B": 50
+    },
+    "sourceCounts": {
+      "B": 22,
+      "W": 16,
+      "C": 1
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 6
+      },
+      {
+        "name": "Bleachbone Verge",
+        "count": 4
+      },
+      {
+        "name": "Godless Shrine",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-card-artifact+local-scryfall-bulk",
+      "resolvedCardCount": 25,
+      "totalCardCount": 25,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Invoke Despair"
+}

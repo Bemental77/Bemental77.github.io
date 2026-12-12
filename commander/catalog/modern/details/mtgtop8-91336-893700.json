@@ -1,0 +1,221 @@
+{
+  "id": "mtgtop8-91336-893700",
+  "format": "modern",
+  "name": "Boros Aggro",
+  "archetype": "Boros Aggro",
+  "colors": [
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ajani, Nacatl Pariah",
+    "Arena of Glory",
+    "Arid Mesa",
+    "Blood Moon",
+    "Celestial Purge",
+    "Clarion Conqueror",
+    "Dalkovan Encampment",
+    "Elegant Parlor",
+    "Fable of the Mirror-Breaker",
+    "Flooded Strand",
+    "Galvanic Discharge",
+    "Goblin Bombardment",
+    "Guide of Souls",
+    "High Noon",
+    "Lightning Bolt",
+    "Marsh Flats",
+    "Mountain",
+    "Obsidian Charmaw",
+    "Ocelot Pride",
+    "Plains",
+    "Prismatic Ending",
+    "Ragavan, Nimble Pilferer",
+    "Sacred Foundry",
+    "Surgical Extraction",
+    "The Legend of Roku",
+    "Thraben Charm",
+    "Vexing Bauble",
+    "Voice of Victory",
+    "Wear / Tear",
+    "Windswept Heath",
+    "Wrath of the Skies"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 14,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91336&d=893700&f=MO",
+  "mainboard": [
+    {
+      "name": "Ajani, Nacatl Pariah",
+      "count": 4
+    },
+    {
+      "name": "Arena of Glory",
+      "count": 1
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 4
+    },
+    {
+      "name": "Blood Moon",
+      "count": 2
+    },
+    {
+      "name": "Dalkovan Encampment",
+      "count": 1
+    },
+    {
+      "name": "Elegant Parlor",
+      "count": 2
+    },
+    {
+      "name": "Fable of the Mirror-Breaker",
+      "count": 3
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Galvanic Discharge",
+      "count": 4
+    },
+    {
+      "name": "Goblin Bombardment",
+      "count": 3
+    },
+    {
+      "name": "Guide of Souls",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Ocelot Pride",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 3
+    },
+    {
+      "name": "Prismatic Ending",
+      "count": 2
+    },
+    {
+      "name": "Ragavan, Nimble Pilferer",
+      "count": 4
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 3
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 2
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 4
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Celestial Purge",
+      "count": 1
+    },
+    {
+      "name": "Clarion Conqueror",
+      "count": 2
+    },
+    {
+      "name": "High Noon",
+      "count": 1
+    },
+    {
+      "name": "Obsidian Charmaw",
+      "count": 2
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 1
+    },
+    {
+      "name": "The Legend of Roku",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 2
+    },
+    {
+      "name": "Wear / Tear",
+      "count": 2
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "103b191bca4dc0dc",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 20,
+      "R": 17
+    },
+    "sourceCounts": {
+      "R": 7,
+      "W": 9
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Arid Mesa",
+        "count": 4
+      },
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Plains",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Fable of the Mirror-Breaker"
+}

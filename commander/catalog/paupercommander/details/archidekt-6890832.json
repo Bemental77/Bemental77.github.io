@@ -1,0 +1,514 @@
+{
+  "id": "archidekt-6890832",
+  "format": "paupercommander",
+  "name": "Greta / Pauper / Food",
+  "archetype": "Greta / Pauper / Food",
+  "colors": [
+    "B",
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Accursed Marauder",
+    "Annihilating Glare",
+    "Arcane Signet",
+    "Bake into a Pie",
+    "Basking Broodscale",
+    "Bojuka Bog",
+    "Brandywine Farmer",
+    "Candy Grapple",
+    "Candy Trail",
+    "Captivating Cave",
+    "Cauldron Familiar",
+    "Cirith Ungol Patrol",
+    "Command Tower",
+    "Commander's Sphere",
+    "Cranial Plating",
+    "Deadly Dispute",
+    "Emergency Weld",
+    "Escape Tunnel",
+    "Evolution Witness",
+    "Evolving Wilds",
+    "Executioner's Capsule",
+    "Fanatical Offering",
+    "Feed the Cauldron",
+    "Fertilid",
+    "Festering Gulch",
+    "Fetid Gargantua",
+    "Fierce Witchstalker",
+    "Forest",
+    "Generous Ent",
+    "Giant's Skewer",
+    "Gingerbrute",
+    "Gixian Infiltrator",
+    "Golgari Rot Farm",
+    "Golgari Signet",
+    "Greta, Sweettooth Scourge",
+    "Haunted Mire",
+    "Heaped Harvest",
+    "Hidden Necropolis",
+    "Hidden Nursery",
+    "Hollow Scavenger",
+    "Horned Helm",
+    "Jungle Hollow",
+    "Kaslem's Stonetree",
+    "Leaden Myr",
+    "Lembas",
+    "Llanowar Elves",
+    "Magnifying Glass",
+    "Many Partings",
+    "Mind Stone",
+    "Mintstrosity",
+    "Mirkwood Bats",
+    "Mycosynth Wellspring",
+    "Myr Enforcer",
+    "Nadier's Nightblade",
+    "Nim Lasher",
+    "Nim Shrieker",
+    "Orchard Strider",
+    "Pactdoll Terror",
+    "Poison Dart Frog",
+    "Promising Vein",
+    "Reckoner's Bargain",
+    "Refurbished Familiar",
+    "Return from the Wilds",
+    "Revive the Shire",
+    "Scream Puff",
+    "Shelob's Ambush",
+    "Shire Terrace",
+    "Skybeast Tracker",
+    "Sojourner's Companion",
+    "Spider Food",
+    "Sporemound",
+    "Strangled Cemetery",
+    "Swamp",
+    "Sweettooth Witch",
+    "Temperamental Oozewagg",
+    "Tempting Witch",
+    "Terramorphic Expanse",
+    "They Went This Way",
+    "Thriving Moor",
+    "Tithing Blade",
+    "Tragic Slip",
+    "Tree of Tales",
+    "Troll of Khazad-dûm",
+    "Troublemaker Ouphe",
+    "Urborg Repossession",
+    "Vault of Whispers",
+    "Whispersilk Cloak",
+    "Woodland Chasm"
+  ],
+  "event": "Archidekt",
+  "date": "2026-05-05",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/6890832",
+  "mainboard": [
+    {
+      "name": "Accursed Marauder",
+      "count": 1
+    },
+    {
+      "name": "Annihilating Glare",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Bake into a Pie",
+      "count": 1
+    },
+    {
+      "name": "Basking Broodscale",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Brandywine Farmer",
+      "count": 1
+    },
+    {
+      "name": "Candy Grapple",
+      "count": 1
+    },
+    {
+      "name": "Candy Trail",
+      "count": 1
+    },
+    {
+      "name": "Captivating Cave",
+      "count": 1
+    },
+    {
+      "name": "Cauldron Familiar",
+      "count": 1
+    },
+    {
+      "name": "Cirith Ungol Patrol",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Cranial Plating",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Emergency Weld",
+      "count": 1
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Evolution Witness",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Executioner's Capsule",
+      "count": 1
+    },
+    {
+      "name": "Fanatical Offering",
+      "count": 1
+    },
+    {
+      "name": "Feed the Cauldron",
+      "count": 1
+    },
+    {
+      "name": "Fertilid",
+      "count": 1
+    },
+    {
+      "name": "Festering Gulch",
+      "count": 1
+    },
+    {
+      "name": "Fetid Gargantua",
+      "count": 1
+    },
+    {
+      "name": "Fierce Witchstalker",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 6
+    },
+    {
+      "name": "Generous Ent",
+      "count": 1
+    },
+    {
+      "name": "Giant's Skewer",
+      "count": 1
+    },
+    {
+      "name": "Gingerbrute",
+      "count": 1
+    },
+    {
+      "name": "Gixian Infiltrator",
+      "count": 1
+    },
+    {
+      "name": "Golgari Rot Farm",
+      "count": 1
+    },
+    {
+      "name": "Golgari Signet",
+      "count": 1
+    },
+    {
+      "name": "Haunted Mire",
+      "count": 1
+    },
+    {
+      "name": "Heaped Harvest",
+      "count": 1
+    },
+    {
+      "name": "Hidden Necropolis",
+      "count": 1
+    },
+    {
+      "name": "Hidden Nursery",
+      "count": 1
+    },
+    {
+      "name": "Hollow Scavenger",
+      "count": 1
+    },
+    {
+      "name": "Horned Helm",
+      "count": 1
+    },
+    {
+      "name": "Jungle Hollow",
+      "count": 1
+    },
+    {
+      "name": "Kaslem's Stonetree",
+      "count": 1
+    },
+    {
+      "name": "Leaden Myr",
+      "count": 1
+    },
+    {
+      "name": "Lembas",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Magnifying Glass",
+      "count": 1
+    },
+    {
+      "name": "Many Partings",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mintstrosity",
+      "count": 1
+    },
+    {
+      "name": "Mirkwood Bats",
+      "count": 1
+    },
+    {
+      "name": "Mycosynth Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Myr Enforcer",
+      "count": 1
+    },
+    {
+      "name": "Nadier's Nightblade",
+      "count": 1
+    },
+    {
+      "name": "Nim Lasher",
+      "count": 1
+    },
+    {
+      "name": "Nim Shrieker",
+      "count": 1
+    },
+    {
+      "name": "Orchard Strider",
+      "count": 1
+    },
+    {
+      "name": "Pactdoll Terror",
+      "count": 1
+    },
+    {
+      "name": "Poison Dart Frog",
+      "count": 1
+    },
+    {
+      "name": "Promising Vein",
+      "count": 1
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 1
+    },
+    {
+      "name": "Refurbished Familiar",
+      "count": 1
+    },
+    {
+      "name": "Return from the Wilds",
+      "count": 1
+    },
+    {
+      "name": "Revive the Shire",
+      "count": 1
+    },
+    {
+      "name": "Scream Puff",
+      "count": 1
+    },
+    {
+      "name": "Shelob's Ambush",
+      "count": 1
+    },
+    {
+      "name": "Shire Terrace",
+      "count": 1
+    },
+    {
+      "name": "Skybeast Tracker",
+      "count": 1
+    },
+    {
+      "name": "Sojourner's Companion",
+      "count": 1
+    },
+    {
+      "name": "Spider Food",
+      "count": 1
+    },
+    {
+      "name": "Sporemound",
+      "count": 1
+    },
+    {
+      "name": "Strangled Cemetery",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 8
+    },
+    {
+      "name": "Sweettooth Witch",
+      "count": 1
+    },
+    {
+      "name": "Temperamental Oozewagg",
+      "count": 1
+    },
+    {
+      "name": "Tempting Witch",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "They Went This Way",
+      "count": 1
+    },
+    {
+      "name": "Thriving Moor",
+      "count": 1
+    },
+    {
+      "name": "Tithing Blade",
+      "count": 1
+    },
+    {
+      "name": "Tragic Slip",
+      "count": 1
+    },
+    {
+      "name": "Tree of Tales",
+      "count": 1
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 1
+    },
+    {
+      "name": "Troublemaker Ouphe",
+      "count": 1
+    },
+    {
+      "name": "Urborg Repossession",
+      "count": 1
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Woodland Chasm",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Greta, Sweettooth Scourge",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Budget",
+    "Food",
+    "by Benitoren"
+  ],
+  "hash": "50925a8d673ca61a",
+  "viewCount": 2054,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "B": 31,
+      "G": 25
+    },
+    "sourceCounts": {
+      "B": 17,
+      "G": 14,
+      "C": 2
+    },
+    "landCount": 33,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 8
+      },
+      {
+        "name": "Forest",
+        "count": 6
+      },
+      {
+        "name": "Bojuka Bog",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 87,
+      "totalCardCount": 87,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Myr Enforcer"
+}

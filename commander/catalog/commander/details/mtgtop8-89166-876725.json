@@ -1,0 +1,574 @@
+{
+  "id": "mtgtop8-89166-876725",
+  "format": "commander",
+  "name": "Fire Lord Azula",
+  "archetype": "Fire Lord Azula",
+  "colors": [
+    "B",
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ad Nauseam",
+    "Ancient Tomb",
+    "Anger",
+    "Arcane Signet",
+    "Badlands",
+    "Baral, Chief of Compliance",
+    "Big Score",
+    "Black Widow, Super Spy",
+    "Blood Crypt",
+    "Bloodstained Mire",
+    "Borne Upon a Wind",
+    "Brain Freeze",
+    "Brainstorm",
+    "Cabal Ritual",
+    "Chain of Vapor",
+    "Chains of Mephistopheles",
+    "Chrome Mox",
+    "City of Brass",
+    "Command Beacon",
+    "Command Tower",
+    "Cool but Rude",
+    "Dark Ritual",
+    "Deflecting Swat",
+    "Demand Answers",
+    "Demonic Consultation",
+    "Demonic Tutor",
+    "Desperate Ritual",
+    "Disruptor Flute",
+    "Dragon's Rage Channeler",
+    "Exotic Orchard",
+    "Fellwar Stone",
+    "Fierce Guardianship",
+    "Fire Lord Azula",
+    "Flusterstorm",
+    "Force of Negation",
+    "Frantic Search",
+    "Gamble",
+    "Gemstone Caverns",
+    "Gifts Ungiven",
+    "Hexing Squelcher",
+    "Island",
+    "It'll Quench Ya!",
+    "Lightning Bolt",
+    "Lightning Greaves",
+    "Lion's Eye Diamond",
+    "Lotus Petal",
+    "Mana Confluence",
+    "Mana Drain",
+    "Mental Misstep",
+    "Mindbreak Trap",
+    "Mountain",
+    "Mox Amber",
+    "Mox Diamond",
+    "Mox Opal",
+    "Multiversal Passage",
+    "Mystic Remora",
+    "Mystical Tutor",
+    "Narset's Reversal",
+    "Opposition Agent",
+    "Orcish Bowmasters",
+    "Polluted Delta",
+    "Pyretic Ritual",
+    "Pyroblast",
+    "Ragavan, Nimble Pilferer",
+    "Red Elemental Blast",
+    "Redirect Lightning",
+    "Reflecting Pool",
+    "Rhystic Study",
+    "Sazacap's Brew",
+    "Scalding Tarn",
+    "Seething Song",
+    "Snap",
+    "Sol Ring",
+    "Spider-Sense",
+    "Steam Vents",
+    "Storm-Kiln Artist",
+    "Stormcarved Coast",
+    "Strix Serenade",
+    "Swamp",
+    "Swan Song",
+    "Tainted Pact",
+    "Talisman of Creativity",
+    "Talisman of Dominance",
+    "Talisman of Indulgence",
+    "Tarnished Citadel",
+    "Thassa's Oracle",
+    "The Wondrous Wasp",
+    "Thrill of Possibility",
+    "Toxic Deluge",
+    "Underground Sea",
+    "Underworld Breach",
+    "Unexpected Windfall",
+    "Untimely Malfunction",
+    "Urza's Saga",
+    "Vampiric Tutor",
+    "Vision of Love",
+    "Volcanic Island",
+    "Watery Grave",
+    "Wheel of Fortune",
+    "Windfall"
+  ],
+  "event": "$20,000 cEDH Invitational Qualifier #3 @ Charlies Collectible Show (Houston, TX)",
+  "date": "",
+  "placement": 17,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89166&d=876725&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Ad Nauseam",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Anger",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Badlands",
+      "count": 1
+    },
+    {
+      "name": "Baral, Chief of Compliance",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Black Widow, Super Spy",
+      "count": 1
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 1
+    },
+    {
+      "name": "Borne Upon a Wind",
+      "count": 1
+    },
+    {
+      "name": "Brain Freeze",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Cabal Ritual",
+      "count": 1
+    },
+    {
+      "name": "Chain of Vapor",
+      "count": 1
+    },
+    {
+      "name": "Chains of Mephistopheles",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "City of Brass",
+      "count": 1
+    },
+    {
+      "name": "Command Beacon",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Cool but Rude",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Deflecting Swat",
+      "count": 1
+    },
+    {
+      "name": "Demand Answers",
+      "count": 1
+    },
+    {
+      "name": "Demonic Consultation",
+      "count": 1
+    },
+    {
+      "name": "Demonic Tutor",
+      "count": 1
+    },
+    {
+      "name": "Desperate Ritual",
+      "count": 1
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 1
+    },
+    {
+      "name": "Dragon's Rage Channeler",
+      "count": 1
+    },
+    {
+      "name": "Exotic Orchard",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Fierce Guardianship",
+      "count": 1
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Gamble",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Gifts Ungiven",
+      "count": 1
+    },
+    {
+      "name": "Hexing Squelcher",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "It'll Quench Ya!",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Lightning Greaves",
+      "count": 1
+    },
+    {
+      "name": "Lion's Eye Diamond",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mana Confluence",
+      "count": 1
+    },
+    {
+      "name": "Mana Drain",
+      "count": 1
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Mox Amber",
+      "count": 1
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 1
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 1
+    },
+    {
+      "name": "Mystic Remora",
+      "count": 1
+    },
+    {
+      "name": "Mystical Tutor",
+      "count": 1
+    },
+    {
+      "name": "Narset's Reversal",
+      "count": 1
+    },
+    {
+      "name": "Opposition Agent",
+      "count": 1
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Pyretic Ritual",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 1
+    },
+    {
+      "name": "Ragavan, Nimble Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Redirect Lightning",
+      "count": 1
+    },
+    {
+      "name": "Reflecting Pool",
+      "count": 1
+    },
+    {
+      "name": "Rhystic Study",
+      "count": 1
+    },
+    {
+      "name": "Sazacap's Brew",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Seething Song",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Spider-Sense",
+      "count": 1
+    },
+    {
+      "name": "Steam Vents",
+      "count": 1
+    },
+    {
+      "name": "Storm-Kiln Artist",
+      "count": 1
+    },
+    {
+      "name": "Stormcarved Coast",
+      "count": 1
+    },
+    {
+      "name": "Strix Serenade",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Swan Song",
+      "count": 1
+    },
+    {
+      "name": "Tainted Pact",
+      "count": 1
+    },
+    {
+      "name": "Talisman of Creativity",
+      "count": 1
+    },
+    {
+      "name": "Talisman of Dominance",
+      "count": 1
+    },
+    {
+      "name": "Talisman of Indulgence",
+      "count": 1
+    },
+    {
+      "name": "Tarnished Citadel",
+      "count": 1
+    },
+    {
+      "name": "Thassa's Oracle",
+      "count": 1
+    },
+    {
+      "name": "The Wondrous Wasp",
+      "count": 1
+    },
+    {
+      "name": "Thrill of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Toxic Deluge",
+      "count": 1
+    },
+    {
+      "name": "Underground Sea",
+      "count": 1
+    },
+    {
+      "name": "Underworld Breach",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Untimely Malfunction",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Vampiric Tutor",
+      "count": 1
+    },
+    {
+      "name": "Vision of Love",
+      "count": 1
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 1
+    },
+    {
+      "name": "Watery Grave",
+      "count": 1
+    },
+    {
+      "name": "Wheel of Fortune",
+      "count": 1
+    },
+    {
+      "name": "Windfall",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Fire Lord Azula",
+      "count": 1
+    }
+  ],
+  "tags": [],
+  "hash": "48243f04e76a4217",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 13,
+      "R": 25,
+      "U": 30
+    },
+    "sourceCounts": {
+      "C": 3,
+      "B": 5,
+      "R": 6,
+      "U": 6
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "R",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 1
+      },
+      {
+        "name": "Badlands",
+        "count": 1
+      },
+      {
+        "name": "Blood Crypt",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 99,
+      "totalCardCount": 99,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ad Nauseam"
+}

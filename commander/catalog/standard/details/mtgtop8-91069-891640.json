@@ -1,0 +1,217 @@
+{
+  "id": "mtgtop8-91069-891640",
+  "format": "standard",
+  "name": "Orzhov Aggro",
+  "archetype": "Orzhov Aggro",
+  "colors": [
+    "B",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Amalia Benavides Aguirre",
+    "Aunt May",
+    "Bleachbone Verge",
+    "Case of the Uneaten Feast",
+    "Cathar Commando",
+    "Concealed Courtyard",
+    "Cruelclaw's Heist",
+    "Decorum Dissertation",
+    "Deep-Cavern Bat",
+    "Emptiness",
+    "Enduring Innocence",
+    "Erode",
+    "Essence Channeler",
+    "Ghost Vacuum",
+    "Godless Shrine",
+    "Haliya, Guided by Light",
+    "Hinterland Sanctifier",
+    "Leonardo, Cutting Edge",
+    "Lunar Convocation",
+    "Moseo, Vein's New Dean",
+    "Multiversal Passage",
+    "Plains",
+    "Seam Rip",
+    "Shattered Sanctum",
+    "Starscape Cleric",
+    "Starting Town",
+    "Strategic Betrayal",
+    "Swamp",
+    "Voice of Victory"
+  ],
+  "event": "RCQ @ Fischer's of Will (?, ?)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91069&d=891640&f=ST",
+  "mainboard": [
+    {
+      "name": "Amalia Benavides Aguirre",
+      "count": 4
+    },
+    {
+      "name": "Aunt May",
+      "count": 1
+    },
+    {
+      "name": "Bleachbone Verge",
+      "count": 2
+    },
+    {
+      "name": "Case of the Uneaten Feast",
+      "count": 4
+    },
+    {
+      "name": "Concealed Courtyard",
+      "count": 3
+    },
+    {
+      "name": "Deep-Cavern Bat",
+      "count": 1
+    },
+    {
+      "name": "Emptiness",
+      "count": 2
+    },
+    {
+      "name": "Erode",
+      "count": 3
+    },
+    {
+      "name": "Essence Channeler",
+      "count": 4
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 4
+    },
+    {
+      "name": "Haliya, Guided by Light",
+      "count": 3
+    },
+    {
+      "name": "Hinterland Sanctifier",
+      "count": 4
+    },
+    {
+      "name": "Leonardo, Cutting Edge",
+      "count": 1
+    },
+    {
+      "name": "Lunar Convocation",
+      "count": 4
+    },
+    {
+      "name": "Moseo, Vein's New Dean",
+      "count": 3
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 4
+    },
+    {
+      "name": "Shattered Sanctum",
+      "count": 2
+    },
+    {
+      "name": "Starscape Cleric",
+      "count": 2
+    },
+    {
+      "name": "Starting Town",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Cathar Commando",
+      "count": 3
+    },
+    {
+      "name": "Cruelclaw's Heist",
+      "count": 1
+    },
+    {
+      "name": "Decorum Dissertation",
+      "count": 1
+    },
+    {
+      "name": "Enduring Innocence",
+      "count": 2
+    },
+    {
+      "name": "Erode",
+      "count": 1
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 3
+    },
+    {
+      "name": "Seam Rip",
+      "count": 2
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "58543222e4956fc1",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 34,
+      "B": 18
+    },
+    "sourceCounts": {
+      "B": 12,
+      "W": 15
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Godless Shrine",
+        "count": 4
+      },
+      {
+        "name": "Plains",
+        "count": 4
+      },
+      {
+        "name": "Starting Town",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Emptiness"
+}

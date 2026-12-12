@@ -1,0 +1,251 @@
+{
+  "id": "mtgtop8-91085-891772",
+  "format": "legacy",
+  "name": "Uw Death & Taxes",
+  "archetype": "Uw Death & Taxes",
+  "colors": [
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-major-events"
+  ],
+  "cardNames": [
+    "Aether Vial",
+    "Consign to Memory",
+    "Containment Priest",
+    "Deafening Silence",
+    "Disruptor Flute",
+    "Faerie Macabre",
+    "Flagstones of Trokair",
+    "Flickerwisp",
+    "Flooded Strand",
+    "Ghost Quarter",
+    "Island",
+    "Kaldra Compleat",
+    "Karakas",
+    "Lavinia, Azorius Renegade",
+    "Lion Sash",
+    "Loki, God of Mischief",
+    "Meddling Mage",
+    "Meteor Sword",
+    "Meticulous Archive",
+    "Phelia, Exuberant Shepherd",
+    "Plains",
+    "Pre-War Formalwear",
+    "Prismatic Vista",
+    "Quantum Riddler",
+    "Recruiter of the Guard",
+    "Skyclave Apparition",
+    "Solitude",
+    "Soulherder",
+    "Stoneforge Mystic",
+    "Swords to Plowshares",
+    "Thalia, Guardian of Thraben",
+    "Tundra",
+    "Wasteland",
+    "White Orchid Phantom",
+    "Witch Enchanter",
+    "Wrath of the Skies"
+  ],
+  "event": "Gones Fire 2026 @ Brindas (France)",
+  "date": "2026-09-19",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91085&d=891772&f=LE",
+  "mainboard": [
+    {
+      "name": "Aether Vial",
+      "count": 4
+    },
+    {
+      "name": "Flagstones of Trokair",
+      "count": 3
+    },
+    {
+      "name": "Flickerwisp",
+      "count": 2
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Ghost Quarter",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Kaldra Compleat",
+      "count": 1
+    },
+    {
+      "name": "Karakas",
+      "count": 3
+    },
+    {
+      "name": "Lavinia, Azorius Renegade",
+      "count": 1
+    },
+    {
+      "name": "Lion Sash",
+      "count": 1
+    },
+    {
+      "name": "Loki, God of Mischief",
+      "count": 3
+    },
+    {
+      "name": "Meddling Mage",
+      "count": 2
+    },
+    {
+      "name": "Meteor Sword",
+      "count": 1
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 1
+    },
+    {
+      "name": "Phelia, Exuberant Shepherd",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 3
+    },
+    {
+      "name": "Pre-War Formalwear",
+      "count": 2
+    },
+    {
+      "name": "Prismatic Vista",
+      "count": 4
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 3
+    },
+    {
+      "name": "Recruiter of the Guard",
+      "count": 4
+    },
+    {
+      "name": "Skyclave Apparition",
+      "count": 2
+    },
+    {
+      "name": "Solitude",
+      "count": 4
+    },
+    {
+      "name": "Soulherder",
+      "count": 1
+    },
+    {
+      "name": "Stoneforge Mystic",
+      "count": 4
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 4
+    },
+    {
+      "name": "Thalia, Guardian of Thraben",
+      "count": 3
+    },
+    {
+      "name": "Tundra",
+      "count": 3
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    },
+    {
+      "name": "White Orchid Phantom",
+      "count": 4
+    },
+    {
+      "name": "Witch Enchanter",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Containment Priest",
+      "count": 1
+    },
+    {
+      "name": "Deafening Silence",
+      "count": 3
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 2
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 3
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "894a2119fbc0c1ab",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 52,
+      "U": 13
+    },
+    "sourceCounts": {
+      "W": 13,
+      "C": 6,
+      "U": 6
+    },
+    "landCount": 29,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Prismatic Vista",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 30,
+      "totalCardCount": 30,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Kaldra Compleat"
+}

@@ -1,0 +1,200 @@
+{
+  "id": "mtgtop8-90602-887831",
+  "format": "pioneer",
+  "name": "Arclight Phoenix",
+  "archetype": "Arclight Phoenix",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-major-events"
+  ],
+  "cardNames": [
+    "Abrade",
+    "Arclight Phoenix",
+    "Artist's Talent",
+    "Brazen Borrower",
+    "Consider",
+    "Disdainful Stroke",
+    "Fiery Impulse",
+    "Galvanic Iteration",
+    "Into the Flood Maw",
+    "Island",
+    "Ledger Shredder",
+    "Lightning Axe",
+    "Mystical Dispute",
+    "Opt",
+    "Otawara, Soaring City",
+    "Picklock Prankster",
+    "Prismari Command",
+    "Proft's Eidetic Memory",
+    "Redcap Melee",
+    "Riverglide Pathway",
+    "Sleight of Hand",
+    "Spirebluff Canal",
+    "Steam Vents",
+    "Stormcarved Coast",
+    "Temporal Trespass",
+    "Treasure Cruise"
+  ],
+  "event": "MTGO RC Super Qualifier",
+  "date": "2026-09-06",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90602&d=887831&f=PI",
+  "mainboard": [
+    {
+      "name": "Arclight Phoenix",
+      "count": 4
+    },
+    {
+      "name": "Artist's Talent",
+      "count": 4
+    },
+    {
+      "name": "Consider",
+      "count": 4
+    },
+    {
+      "name": "Fiery Impulse",
+      "count": 4
+    },
+    {
+      "name": "Galvanic Iteration",
+      "count": 1
+    },
+    {
+      "name": "Into the Flood Maw",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 4
+    },
+    {
+      "name": "Lightning Axe",
+      "count": 3
+    },
+    {
+      "name": "Opt",
+      "count": 4
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Picklock Prankster",
+      "count": 4
+    },
+    {
+      "name": "Prismari Command",
+      "count": 1
+    },
+    {
+      "name": "Proft's Eidetic Memory",
+      "count": 1
+    },
+    {
+      "name": "Riverglide Pathway",
+      "count": 4
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 4
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Stormcarved Coast",
+      "count": 1
+    },
+    {
+      "name": "Temporal Trespass",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Brazen Borrower",
+      "count": 2
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 2
+    },
+    {
+      "name": "Ledger Shredder",
+      "count": 4
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 3
+    },
+    {
+      "name": "Redcap Melee",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "a913dbdb528f9741",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 17,
+      "U": 33
+    },
+    "sourceCounts": {
+      "U": 18,
+      "R": 13
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 4
+      },
+      {
+        "name": "Riverglide Pathway",
+        "count": 4
+      },
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Temporal Trespass"
+}

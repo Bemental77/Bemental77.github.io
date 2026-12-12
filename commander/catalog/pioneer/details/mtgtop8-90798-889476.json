@@ -1,0 +1,238 @@
+{
+  "id": "mtgtop8-90798-889476",
+  "format": "pioneer",
+  "name": "Selesnya Aggro",
+  "archetype": "Selesnya Aggro",
+  "colors": [
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Badgermole Cub",
+    "Bofur, Reliable Guardian",
+    "Boseiju, Who Endures",
+    "Brightglass Gearhulk",
+    "Brushland",
+    "Celestial Armor",
+    "Cloud, Midgar Mercenary",
+    "Colossus Hammer",
+    "Deafening Silence",
+    "Dragonfire Blade",
+    "Eiganjo, Seat of the Empire",
+    "Forest",
+    "Get Lost",
+    "Haywire Mite",
+    "Hushwood Verge",
+    "Kíli the Resourceful",
+    "Lavaspur Boots",
+    "Leyline Axe",
+    "Llanowar Elves",
+    "Nature's Rhythm",
+    "Nurturing Pixie",
+    "Pawpatch Recruit",
+    "Pithing Needle",
+    "Plains",
+    "Razorverge Thicket",
+    "Rest in Peace",
+    "Shadowspear",
+    "Sigarda's Aid",
+    "Skateboard",
+    "Skrelv, Defector Mite",
+    "Soul-Guide Lantern",
+    "Super-Soldier Serum",
+    "Surge of Salvation",
+    "Temple Garden"
+  ],
+  "event": "Online 26th @ Pioneer Spark!!",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90798&d=889476&f=PI",
+  "mainboard": [
+    {
+      "name": "Badgermole Cub",
+      "count": 4
+    },
+    {
+      "name": "Bofur, Reliable Guardian",
+      "count": 2
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Brightglass Gearhulk",
+      "count": 4
+    },
+    {
+      "name": "Brushland",
+      "count": 4
+    },
+    {
+      "name": "Celestial Armor",
+      "count": 1
+    },
+    {
+      "name": "Cloud, Midgar Mercenary",
+      "count": 3
+    },
+    {
+      "name": "Colossus Hammer",
+      "count": 4
+    },
+    {
+      "name": "Dragonfire Blade",
+      "count": 1
+    },
+    {
+      "name": "Eiganjo, Seat of the Empire",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 2
+    },
+    {
+      "name": "Hushwood Verge",
+      "count": 2
+    },
+    {
+      "name": "Kíli the Resourceful",
+      "count": 4
+    },
+    {
+      "name": "Lavaspur Boots",
+      "count": 1
+    },
+    {
+      "name": "Leyline Axe",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 4
+    },
+    {
+      "name": "Nature's Rhythm",
+      "count": 2
+    },
+    {
+      "name": "Nurturing Pixie",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 3
+    },
+    {
+      "name": "Razorverge Thicket",
+      "count": 4
+    },
+    {
+      "name": "Shadowspear",
+      "count": 1
+    },
+    {
+      "name": "Sigarda's Aid",
+      "count": 3
+    },
+    {
+      "name": "Skateboard",
+      "count": 1
+    },
+    {
+      "name": "Skrelv, Defector Mite",
+      "count": 1
+    },
+    {
+      "name": "Super-Soldier Serum",
+      "count": 1
+    },
+    {
+      "name": "Temple Garden",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Deafening Silence",
+      "count": 2
+    },
+    {
+      "name": "Get Lost",
+      "count": 2
+    },
+    {
+      "name": "Haywire Mite",
+      "count": 2
+    },
+    {
+      "name": "Pawpatch Recruit",
+      "count": 3
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 2
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    },
+    {
+      "name": "Surge of Salvation",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "535d9a3466e3e6ab",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 20,
+      "W": 29
+    },
+    "sourceCounts": {
+      "G": 13,
+      "W": 14
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Brushland",
+        "count": 4
+      },
+      {
+        "name": "Razorverge Thicket",
+        "count": 4
+      },
+      {
+        "name": "Temple Garden",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 26,
+      "totalCardCount": 26,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Brightglass Gearhulk"
+}

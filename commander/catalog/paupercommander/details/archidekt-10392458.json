@@ -1,0 +1,481 @@
+{
+  "id": "archidekt-10392458",
+  "format": "paupercommander",
+  "name": "Cormela, Glamour Thief Duct Taped Infinite",
+  "archetype": "Cormela, Glamour Thief Duct Taped Infinite",
+  "colors": [
+    "B",
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abjure",
+    "Act of Treason",
+    "Aether Spellbomb",
+    "Alchemist's Apprentice",
+    "Anticognition",
+    "Arcane Denial",
+    "Argivian Restoration",
+    "Artificer's Epiphany",
+    "Ashnod's Altar",
+    "Audacious Thief",
+    "Bellowing Crier",
+    "Black Dragon Gate",
+    "Bloodwater Entity",
+    "Candlekeep Sage",
+    "Cathartic Reunion",
+    "Cliffgate",
+    "Cloudkin Seer",
+    "Command Tower",
+    "Conduit Pylons",
+    "Confound",
+    "Consider",
+    "Cormela, Glamour Thief",
+    "Counsel of the Soratami",
+    "Counterspell",
+    "Courier's Capsule",
+    "Crystal Grotto",
+    "Cyclops Superconductor",
+    "Deliberate",
+    "Delver of Secrets",
+    "Dimir Infiltrator",
+    "Dreamscape Artist",
+    "Drift of Phantasms",
+    "Dwarven Forge-Chanter",
+    "Elementalist Adept",
+    "Exhume",
+    "Expedite",
+    "Faerie Seer",
+    "Faithless Looting",
+    "Fireball",
+    "Frantic Search",
+    "Galvanic Relay",
+    "Gateway Plaza",
+    "Ghitu Chronicler",
+    "Goblin Electromancer",
+    "Grapeshot",
+    "Hidden Grotto",
+    "Hidden Necropolis",
+    "Hidden Volcano",
+    "Hijack",
+    "Hindering Touch",
+    "Island",
+    "Jeskai Elder",
+    "Jeskai Sage",
+    "Karfell Harbinger",
+    "Keep Safe",
+    "Lava Burst",
+    "Merfolk Looter",
+    "Mnemonic Sphere",
+    "Molten Tributary",
+    "Monastery Swiftspear",
+    "Mountain",
+    "Muddle the Mixture",
+    "Night's Whisper",
+    "Omenspeaker",
+    "Perplex",
+    "Ponder",
+    "Preordain",
+    "Razzle-Dazzler",
+    "Rolling Thunder",
+    "Sea Gate",
+    "See Beyond",
+    "Seething Landscape",
+    "Shred Memory",
+    "Siege Smash",
+    "Sign in Blood",
+    "Swamp",
+    "Swiftwater Cliffs",
+    "Thrill of Possibility",
+    "Thriving Bluff",
+    "Tormenting Voice",
+    "Viscera Seer"
+  ],
+  "event": "Archidekt",
+  "date": "2025-01-01",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/10392458",
+  "mainboard": [
+    {
+      "name": "Abjure",
+      "count": 1
+    },
+    {
+      "name": "Act of Treason",
+      "count": 1
+    },
+    {
+      "name": "Aether Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Alchemist's Apprentice",
+      "count": 1
+    },
+    {
+      "name": "Anticognition",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Argivian Restoration",
+      "count": 1
+    },
+    {
+      "name": "Artificer's Epiphany",
+      "count": 1
+    },
+    {
+      "name": "Ashnod's Altar",
+      "count": 1
+    },
+    {
+      "name": "Audacious Thief",
+      "count": 1
+    },
+    {
+      "name": "Bellowing Crier",
+      "count": 1
+    },
+    {
+      "name": "Black Dragon Gate",
+      "count": 1
+    },
+    {
+      "name": "Bloodwater Entity",
+      "count": 1
+    },
+    {
+      "name": "Candlekeep Sage",
+      "count": 1
+    },
+    {
+      "name": "Cathartic Reunion",
+      "count": 1
+    },
+    {
+      "name": "Cliffgate",
+      "count": 1
+    },
+    {
+      "name": "Cloudkin Seer",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Conduit Pylons",
+      "count": 1
+    },
+    {
+      "name": "Confound",
+      "count": 1
+    },
+    {
+      "name": "Consider",
+      "count": 1
+    },
+    {
+      "name": "Counsel of the Soratami",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Courier's Capsule",
+      "count": 1
+    },
+    {
+      "name": "Crystal Grotto",
+      "count": 1
+    },
+    {
+      "name": "Cyclops Superconductor",
+      "count": 1
+    },
+    {
+      "name": "Deliberate",
+      "count": 1
+    },
+    {
+      "name": "Delver of Secrets",
+      "count": 1
+    },
+    {
+      "name": "Dimir Infiltrator",
+      "count": 1
+    },
+    {
+      "name": "Dreamscape Artist",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 1
+    },
+    {
+      "name": "Dwarven Forge-Chanter",
+      "count": 1
+    },
+    {
+      "name": "Elementalist Adept",
+      "count": 1
+    },
+    {
+      "name": "Exhume",
+      "count": 1
+    },
+    {
+      "name": "Expedite",
+      "count": 1
+    },
+    {
+      "name": "Faerie Seer",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Fireball",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Relay",
+      "count": 1
+    },
+    {
+      "name": "Gateway Plaza",
+      "count": 1
+    },
+    {
+      "name": "Ghitu Chronicler",
+      "count": 1
+    },
+    {
+      "name": "Goblin Electromancer",
+      "count": 1
+    },
+    {
+      "name": "Grapeshot",
+      "count": 1
+    },
+    {
+      "name": "Hidden Grotto",
+      "count": 1
+    },
+    {
+      "name": "Hidden Necropolis",
+      "count": 1
+    },
+    {
+      "name": "Hidden Volcano",
+      "count": 1
+    },
+    {
+      "name": "Hijack",
+      "count": 1
+    },
+    {
+      "name": "Hindering Touch",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 12
+    },
+    {
+      "name": "Jeskai Elder",
+      "count": 1
+    },
+    {
+      "name": "Jeskai Sage",
+      "count": 1
+    },
+    {
+      "name": "Karfell Harbinger",
+      "count": 1
+    },
+    {
+      "name": "Keep Safe",
+      "count": 1
+    },
+    {
+      "name": "Lava Burst",
+      "count": 1
+    },
+    {
+      "name": "Merfolk Looter",
+      "count": 1
+    },
+    {
+      "name": "Mnemonic Sphere",
+      "count": 1
+    },
+    {
+      "name": "Molten Tributary",
+      "count": 1
+    },
+    {
+      "name": "Monastery Swiftspear",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 5
+    },
+    {
+      "name": "Muddle the Mixture",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Omenspeaker",
+      "count": 1
+    },
+    {
+      "name": "Perplex",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Razzle-Dazzler",
+      "count": 1
+    },
+    {
+      "name": "Rolling Thunder",
+      "count": 1
+    },
+    {
+      "name": "Sea Gate",
+      "count": 1
+    },
+    {
+      "name": "See Beyond",
+      "count": 1
+    },
+    {
+      "name": "Seething Landscape",
+      "count": 1
+    },
+    {
+      "name": "Shred Memory",
+      "count": 1
+    },
+    {
+      "name": "Siege Smash",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 5
+    },
+    {
+      "name": "Swiftwater Cliffs",
+      "count": 1
+    },
+    {
+      "name": "Thrill of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Thriving Bluff",
+      "count": 1
+    },
+    {
+      "name": "Tormenting Voice",
+      "count": 1
+    },
+    {
+      "name": "Viscera Seer",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Cormela, Glamour Thief",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by LastRights93"
+  ],
+  "hash": "e49c39e36fc0ece4",
+  "viewCount": 950,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 42,
+      "R": 21,
+      "B": 9
+    },
+    "sourceCounts": {
+      "B": 6,
+      "R": 8,
+      "U": 14,
+      "C": 1
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 12
+      },
+      {
+        "name": "Mountain",
+        "count": 5
+      },
+      {
+        "name": "Swamp",
+        "count": 5
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 80,
+      "totalCardCount": 80,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Argivian Restoration"
+}

@@ -1,0 +1,223 @@
+{
+  "id": "mtgtop8-88651-872909",
+  "format": "legacy",
+  "name": "Uw Control",
+  "archetype": "Uw Control",
+  "colors": [
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Back to Basics",
+    "Brainstorm",
+    "Consign to Memory",
+    "Counterbalance",
+    "Energy Flux",
+    "Flooded Strand",
+    "Flusterstorm",
+    "Force of Will",
+    "Fortune Teller's Talent",
+    "Island",
+    "Jace, Wielder of Mysteries",
+    "Monastery Mentor",
+    "Mystic Sanctuary",
+    "Null Rod",
+    "Otawara, Soaring City",
+    "Plains",
+    "Ponder",
+    "Predict",
+    "Prismatic Vista",
+    "Ratchet Bomb",
+    "Rest in Peace",
+    "Scalding Tarn",
+    "Spell Pierce",
+    "Swords to Plowshares",
+    "Teferi, Time Raveler",
+    "Terminus",
+    "Thassa's Oracle",
+    "Thought Lash",
+    "Tundra"
+  ],
+  "event": "Finale CdF Legacy 2026 @ CMN (Caen, France)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=88651&d=872909&f=LE",
+  "mainboard": [
+    {
+      "name": "Back to Basics",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Counterbalance",
+      "count": 3
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Fortune Teller's Talent",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 6
+    },
+    {
+      "name": "Jace, Wielder of Mysteries",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 2
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Predict",
+      "count": 4
+    },
+    {
+      "name": "Prismatic Vista",
+      "count": 2
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 3
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 4
+    },
+    {
+      "name": "Teferi, Time Raveler",
+      "count": 2
+    },
+    {
+      "name": "Terminus",
+      "count": 1
+    },
+    {
+      "name": "Thassa's Oracle",
+      "count": 3
+    },
+    {
+      "name": "Thought Lash",
+      "count": 4
+    },
+    {
+      "name": "Tundra",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Back to Basics",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Energy Flux",
+      "count": 2
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 1
+    },
+    {
+      "name": "Monastery Mentor",
+      "count": 1
+    },
+    {
+      "name": "Null Rod",
+      "count": 1
+    },
+    {
+      "name": "Ratchet Bomb",
+      "count": 1
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 2
+    },
+    {
+      "name": "Teferi, Time Raveler",
+      "count": 1
+    },
+    {
+      "name": "Terminus",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "5ac01e91eac33494",
+  "manaProfile": {
+    "colors": [
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 51,
+      "W": 8
+    },
+    "sourceCounts": {
+      "U": 10,
+      "W": 2
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 6
+      },
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Scalding Tarn",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Terminus"
+}

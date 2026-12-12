@@ -1,0 +1,210 @@
+{
+  "id": "mtgtop8-91113-891977",
+  "format": "standard",
+  "name": "Dimir Aggro",
+  "archetype": "Dimir Aggro",
+  "colors": [
+    "B",
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Annul",
+    "Bitter Triumph",
+    "Cecil, Dark Knight",
+    "Corpses of the Lost",
+    "Day of Black Sun",
+    "Desolation Prowler",
+    "Disdainful Stroke",
+    "Duress",
+    "Flashfreeze",
+    "Floodpits Drowner",
+    "Forsaken Miner",
+    "Hidden Lair",
+    "Island",
+    "Kaito, Bane of Nightmares",
+    "Mockingbird",
+    "Multiversal Passage",
+    "Nowhere to Run",
+    "Requiting Hex",
+    "Shoot the Sheriff",
+    "Soulstone Sanctuary",
+    "Spell Pierce",
+    "Spider-Sense",
+    "Starting Town",
+    "Strategic Betrayal",
+    "Swamp",
+    "Wan Shi Tong, Librarian",
+    "Watery Grave"
+  ],
+  "event": "MTGO Challenge 16",
+  "date": "",
+  "placement": 14,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91113&d=891977&f=ST",
+  "mainboard": [
+    {
+      "name": "Bitter Triumph",
+      "count": 2
+    },
+    {
+      "name": "Cecil, Dark Knight",
+      "count": 4
+    },
+    {
+      "name": "Corpses of the Lost",
+      "count": 4
+    },
+    {
+      "name": "Desolation Prowler",
+      "count": 4
+    },
+    {
+      "name": "Floodpits Drowner",
+      "count": 4
+    },
+    {
+      "name": "Forsaken Miner",
+      "count": 4
+    },
+    {
+      "name": "Hidden Lair",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 3
+    },
+    {
+      "name": "Kaito, Bane of Nightmares",
+      "count": 4
+    },
+    {
+      "name": "Mockingbird",
+      "count": 2
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 3
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 3
+    },
+    {
+      "name": "Shoot the Sheriff",
+      "count": 2
+    },
+    {
+      "name": "Soulstone Sanctuary",
+      "count": 2
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 3
+    },
+    {
+      "name": "Starting Town",
+      "count": 3
+    },
+    {
+      "name": "Swamp",
+      "count": 5
+    },
+    {
+      "name": "Watery Grave",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 1
+    },
+    {
+      "name": "Day of Black Sun",
+      "count": 2
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 1
+    },
+    {
+      "name": "Nowhere to Run",
+      "count": 1
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 1
+    },
+    {
+      "name": "Spider-Sense",
+      "count": 1
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 4
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "aca3b696dadff816",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 27,
+      "U": 13
+    },
+    "sourceCounts": {
+      "U": 7,
+      "C": 2,
+      "B": 9
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 5
+      },
+      {
+        "name": "Hidden Lair",
+        "count": 4
+      },
+      {
+        "name": "Watery Grave",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Kaito, Bane of Nightmares"
+}

@@ -1,0 +1,195 @@
+{
+  "id": "mtgtop8-91679-896329",
+  "format": "pauper",
+  "name": "Izzet Terror",
+  "archetype": "Izzet Terror",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Annul",
+    "Azure Fleet Admiral",
+    "Brainstorm",
+    "Breath Weapon",
+    "Campfire",
+    "Counterspell",
+    "Crimson Fleet Commodore",
+    "Hydroblast",
+    "Lose Focus",
+    "Lórien Revealed",
+    "Murmuring Mystic",
+    "Perilous Landscape",
+    "Plunder the Trollshaws",
+    "Ponder",
+    "Preordain",
+    "Pyroblast",
+    "Skred",
+    "Snow-Covered Island",
+    "Snow-Covered Mountain",
+    "Spell Pierce",
+    "Suplex",
+    "Tolarian Terror",
+    "Vandalblast",
+    "Volatile Fjord"
+  ],
+  "event": "PauperNATION @ Lyon (France)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91679&d=896329&f=PAU",
+  "mainboard": [
+    {
+      "name": "Azure Fleet Admiral",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Breath Weapon",
+      "count": 2
+    },
+    {
+      "name": "Counterspell",
+      "count": 4
+    },
+    {
+      "name": "Crimson Fleet Commodore",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 4
+    },
+    {
+      "name": "Lose Focus",
+      "count": 1
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 3
+    },
+    {
+      "name": "Perilous Landscape",
+      "count": 2
+    },
+    {
+      "name": "Plunder the Trollshaws",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Preordain",
+      "count": 2
+    },
+    {
+      "name": "Skred",
+      "count": 4
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 9
+    },
+    {
+      "name": "Snow-Covered Mountain",
+      "count": 3
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 3
+    },
+    {
+      "name": "Suplex",
+      "count": 4
+    },
+    {
+      "name": "Tolarian Terror",
+      "count": 4
+    },
+    {
+      "name": "Volatile Fjord",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 3
+    },
+    {
+      "name": "Breath Weapon",
+      "count": 1
+    },
+    {
+      "name": "Campfire",
+      "count": 2
+    },
+    {
+      "name": "Hydroblast",
+      "count": 4
+    },
+    {
+      "name": "Pyroblast",
+      "count": 3
+    },
+    {
+      "name": "Vandalblast",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "25fd2358c1610c1d",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 39,
+      "R": 11
+    },
+    "sourceCounts": {
+      "C": 2,
+      "U": 13,
+      "R": 7
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Island",
+        "count": 9
+      },
+      {
+        "name": "Volatile Fjord",
+        "count": 4
+      },
+      {
+        "name": "Snow-Covered Mountain",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Tolarian Terror"
+}

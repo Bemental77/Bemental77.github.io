@@ -1,0 +1,232 @@
+{
+  "id": "mtgtop8-91267-893150",
+  "format": "legacy",
+  "name": "Helmut Zemo Aggro",
+  "archetype": "Helmut Zemo Aggro",
+  "colors": [
+    "B",
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Agadeem's Awakening",
+    "Anger",
+    "Archon of Cruelty",
+    "Badlands",
+    "Baron Helmut Zemo",
+    "Barrowgoyf",
+    "Bloodstained Mire",
+    "Boggart Trawler",
+    "Buried Alive",
+    "Dark Ritual",
+    "Dauthi Voidwalker",
+    "Dismember",
+    "Disruptor Flute",
+    "Faerie Macabre",
+    "Feed the Swarm",
+    "Flare of Malice",
+    "Griselbrand",
+    "Meltdown",
+    "Null Rod",
+    "Opposition Agent",
+    "Orcish Bowmasters",
+    "Overlord of the Balemurk",
+    "Phyrexian Tower",
+    "Pyroblast",
+    "Raucous Theater",
+    "Reanimate",
+    "Stitcher's Supplier",
+    "Swamp",
+    "Takenuma, Abandoned Mire",
+    "Thoughtseize",
+    "Wasteland"
+  ],
+  "event": "MtGones league #7 Day 4 @ Card'Era (Lyon, France)",
+  "date": "",
+  "placement": 4,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91267&d=893150&f=LE",
+  "mainboard": [
+    {
+      "name": "Agadeem's Awakening",
+      "count": 2
+    },
+    {
+      "name": "Anger",
+      "count": 1
+    },
+    {
+      "name": "Archon of Cruelty",
+      "count": 1
+    },
+    {
+      "name": "Badlands",
+      "count": 2
+    },
+    {
+      "name": "Baron Helmut Zemo",
+      "count": 4
+    },
+    {
+      "name": "Barrowgoyf",
+      "count": 4
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 4
+    },
+    {
+      "name": "Boggart Trawler",
+      "count": 3
+    },
+    {
+      "name": "Buried Alive",
+      "count": 2
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 4
+    },
+    {
+      "name": "Dauthi Voidwalker",
+      "count": 2
+    },
+    {
+      "name": "Flare of Malice",
+      "count": 2
+    },
+    {
+      "name": "Griselbrand",
+      "count": 1
+    },
+    {
+      "name": "Opposition Agent",
+      "count": 1
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 4
+    },
+    {
+      "name": "Overlord of the Balemurk",
+      "count": 4
+    },
+    {
+      "name": "Phyrexian Tower",
+      "count": 2
+    },
+    {
+      "name": "Raucous Theater",
+      "count": 1
+    },
+    {
+      "name": "Reanimate",
+      "count": 2
+    },
+    {
+      "name": "Stitcher's Supplier",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 2
+    },
+    {
+      "name": "Takenuma, Abandoned Mire",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Wasteland",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dauthi Voidwalker",
+      "count": 2
+    },
+    {
+      "name": "Dismember",
+      "count": 1
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 2
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 2
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 2
+    },
+    {
+      "name": "Meltdown",
+      "count": 2
+    },
+    {
+      "name": "Null Rod",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "e158e90c803c2c23",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "B": 68,
+      "R": 1
+    },
+    "sourceCounts": {
+      "B": 8,
+      "R": 3,
+      "C": 5
+    },
+    "landCount": 15,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Bloodstained Mire",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 3
+      },
+      {
+        "name": "Badlands",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Archon of Cruelty"
+}

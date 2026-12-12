@@ -1,0 +1,224 @@
+{
+  "id": "mtgtop8-91310-893469",
+  "format": "legacy",
+  "name": "Boros Aggro",
+  "archetype": "Boros Aggro",
+  "colors": [
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Agate Instigator",
+    "Ajani, Nacatl Pariah",
+    "Amped Raptor",
+    "Arid Mesa",
+    "Deafening Silence",
+    "Elegant Parlor",
+    "Flooded Strand",
+    "Forth Eorlingas!",
+    "Goblin Bombardment",
+    "Guide of Souls",
+    "Hexing Squelcher",
+    "Karakas",
+    "Lazotep Quarry",
+    "Marsh Flats",
+    "Mountain",
+    "Null Rod",
+    "Ocelot Pride",
+    "Plains",
+    "Plateau",
+    "Price of Progress",
+    "Pyroblast",
+    "Red Elemental Blast",
+    "Sand Scout",
+    "Static Prison",
+    "Sunbaked Canyon",
+    "Surgical Extraction",
+    "Swords to Plowshares",
+    "Voice of Victory",
+    "Wasteland",
+    "Windswept Heath"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 11,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91310&d=893469&f=LE",
+  "mainboard": [
+    {
+      "name": "Agate Instigator",
+      "count": 1
+    },
+    {
+      "name": "Ajani, Nacatl Pariah",
+      "count": 4
+    },
+    {
+      "name": "Amped Raptor",
+      "count": 4
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 4
+    },
+    {
+      "name": "Elegant Parlor",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Forth Eorlingas!",
+      "count": 1
+    },
+    {
+      "name": "Goblin Bombardment",
+      "count": 2
+    },
+    {
+      "name": "Guide of Souls",
+      "count": 4
+    },
+    {
+      "name": "Hexing Squelcher",
+      "count": 2
+    },
+    {
+      "name": "Karakas",
+      "count": 2
+    },
+    {
+      "name": "Lazotep Quarry",
+      "count": 2
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 2
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Ocelot Pride",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Plateau",
+      "count": 2
+    },
+    {
+      "name": "Sand Scout",
+      "count": 3
+    },
+    {
+      "name": "Static Prison",
+      "count": 3
+    },
+    {
+      "name": "Sunbaked Canyon",
+      "count": 2
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 4
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 4
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 2
+    },
+    {
+      "name": "Deafening Silence",
+      "count": 4
+    },
+    {
+      "name": "Null Rod",
+      "count": 1
+    },
+    {
+      "name": "Price of Progress",
+      "count": 3
+    },
+    {
+      "name": "Pyroblast",
+      "count": 2
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "61aefa39c916e198",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 10,
+      "W": 27
+    },
+    "sourceCounts": {
+      "R": 6,
+      "W": 9,
+      "C": 4
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Arid Mesa",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      },
+      {
+        "name": "Karakas",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ajani, Nacatl Pariah"
+}

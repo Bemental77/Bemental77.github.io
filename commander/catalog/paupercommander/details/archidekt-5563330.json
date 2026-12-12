@@ -1,0 +1,422 @@
+{
+  "id": "archidekt-5563330",
+  "format": "paupercommander",
+  "name": "GW +1/+1 Counters",
+  "archetype": "GW +1/+1 Counters",
+  "colors": [
+    "C",
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abundant Growth",
+    "Ainok Bond-Kin",
+    "Ainok Guide",
+    "Ambitious Dragonborn",
+    "Aquastrand Spider",
+    "Arbor Armament",
+    "Arcane Signet",
+    "Armory of Iroas",
+    "Atomwheel Acrobats",
+    "Avacyn's Pilgrim",
+    "Botanical Brawler",
+    "Botanical Plaza",
+    "Burst of Strength",
+    "Charge Through",
+    "Clockwork Fox",
+    "Command Tower",
+    "Courage in Crisis",
+    "Crowned Ceratok",
+    "Curtain of Light",
+    "Deepwood Denizen",
+    "Devoted Druid",
+    "Duel for Dominance",
+    "Duskshell Crawler",
+    "Elvish Mystic",
+    "Ephemerate",
+    "Farseek",
+    "Fertilid",
+    "Fertilid's Favor",
+    "Flaming Fist Officer",
+    "Forced Adaptation",
+    "Forest",
+    "Forge of Heroes",
+    "Gaea's Gift",
+    "Gnoll Hunter",
+    "Grafted Growth",
+    "Guardian Gladewalker",
+    "Implement of Ferocity",
+    "Inspiring Roar",
+    "Iron Apprentice",
+    "Iron Bully",
+    "Ivy Lane Denizen",
+    "Lace with Moonglove",
+    "Light of Hope",
+    "Master Chef",
+    "Mutant's Prey",
+    "New Horizons",
+    "Opal Palace",
+    "Plains",
+    "Pollenbright Druid",
+    "Pridemalkin",
+    "Rampant Growth",
+    "Sakura-Tribe Elder",
+    "Scale the Heights",
+    "Scrounging Bandar",
+    "Selesnya Signet",
+    "Servant of the Scale",
+    "Shinewend",
+    "Slith Ascendant",
+    "Snakeskin Veil",
+    "Soul's Might",
+    "Sporeback Troll",
+    "Squad Captain",
+    "Star Pupil",
+    "Stony Strength",
+    "Take Up the Shield",
+    "Titanic Brawl",
+    "Travel Preparations",
+    "Tuskguard Captain",
+    "Unbounded Potential",
+    "Viridian Joiner"
+  ],
+  "event": "Archidekt",
+  "date": "2023-10-06",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5563330",
+  "mainboard": [
+    {
+      "name": "Abundant Growth",
+      "count": 1
+    },
+    {
+      "name": "Ainok Bond-Kin",
+      "count": 1
+    },
+    {
+      "name": "Ainok Guide",
+      "count": 1
+    },
+    {
+      "name": "Ambitious Dragonborn",
+      "count": 1
+    },
+    {
+      "name": "Aquastrand Spider",
+      "count": 1
+    },
+    {
+      "name": "Arbor Armament",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Armory of Iroas",
+      "count": 1
+    },
+    {
+      "name": "Atomwheel Acrobats",
+      "count": 1
+    },
+    {
+      "name": "Avacyn's Pilgrim",
+      "count": 1
+    },
+    {
+      "name": "Botanical Plaza",
+      "count": 1
+    },
+    {
+      "name": "Burst of Strength",
+      "count": 1
+    },
+    {
+      "name": "Charge Through",
+      "count": 1
+    },
+    {
+      "name": "Clockwork Fox",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Courage in Crisis",
+      "count": 1
+    },
+    {
+      "name": "Crowned Ceratok",
+      "count": 1
+    },
+    {
+      "name": "Curtain of Light",
+      "count": 1
+    },
+    {
+      "name": "Deepwood Denizen",
+      "count": 1
+    },
+    {
+      "name": "Devoted Druid",
+      "count": 1
+    },
+    {
+      "name": "Duel for Dominance",
+      "count": 1
+    },
+    {
+      "name": "Duskshell Crawler",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Ephemerate",
+      "count": 1
+    },
+    {
+      "name": "Farseek",
+      "count": 1
+    },
+    {
+      "name": "Fertilid",
+      "count": 1
+    },
+    {
+      "name": "Fertilid's Favor",
+      "count": 1
+    },
+    {
+      "name": "Flaming Fist Officer",
+      "count": 1
+    },
+    {
+      "name": "Forced Adaptation",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 20
+    },
+    {
+      "name": "Forge of Heroes",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Gift",
+      "count": 1
+    },
+    {
+      "name": "Gnoll Hunter",
+      "count": 1
+    },
+    {
+      "name": "Grafted Growth",
+      "count": 1
+    },
+    {
+      "name": "Guardian Gladewalker",
+      "count": 1
+    },
+    {
+      "name": "Implement of Ferocity",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Roar",
+      "count": 1
+    },
+    {
+      "name": "Iron Apprentice",
+      "count": 1
+    },
+    {
+      "name": "Iron Bully",
+      "count": 1
+    },
+    {
+      "name": "Ivy Lane Denizen",
+      "count": 1
+    },
+    {
+      "name": "Lace with Moonglove",
+      "count": 1
+    },
+    {
+      "name": "Light of Hope",
+      "count": 1
+    },
+    {
+      "name": "Master Chef",
+      "count": 1
+    },
+    {
+      "name": "Mutant's Prey",
+      "count": 1
+    },
+    {
+      "name": "New Horizons",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 12
+    },
+    {
+      "name": "Pollenbright Druid",
+      "count": 1
+    },
+    {
+      "name": "Pridemalkin",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Scale the Heights",
+      "count": 1
+    },
+    {
+      "name": "Scrounging Bandar",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Signet",
+      "count": 1
+    },
+    {
+      "name": "Servant of the Scale",
+      "count": 1
+    },
+    {
+      "name": "Shinewend",
+      "count": 1
+    },
+    {
+      "name": "Slith Ascendant",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Soul's Might",
+      "count": 1
+    },
+    {
+      "name": "Sporeback Troll",
+      "count": 1
+    },
+    {
+      "name": "Squad Captain",
+      "count": 1
+    },
+    {
+      "name": "Star Pupil",
+      "count": 1
+    },
+    {
+      "name": "Stony Strength",
+      "count": 1
+    },
+    {
+      "name": "Take Up the Shield",
+      "count": 1
+    },
+    {
+      "name": "Titanic Brawl",
+      "count": 1
+    },
+    {
+      "name": "Travel Preparations",
+      "count": 1
+    },
+    {
+      "name": "Tuskguard Captain",
+      "count": 1
+    },
+    {
+      "name": "Unbounded Potential",
+      "count": 1
+    },
+    {
+      "name": "Viridian Joiner",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Botanical Brawler",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by BathroomBrewsMTG"
+  ],
+  "hash": "cc5b3af3f9394959",
+  "viewCount": 2212,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 44,
+      "W": 13
+    },
+    "sourceCounts": {
+      "G": 21,
+      "W": 13,
+      "C": 1
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 20
+      },
+      {
+        "name": "Plains",
+        "count": 12
+      },
+      {
+        "name": "Botanical Plaza",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 69,
+      "totalCardCount": 69,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Soul's Might"
+}

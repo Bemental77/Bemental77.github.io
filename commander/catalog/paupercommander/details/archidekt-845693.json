@@ -1,0 +1,417 @@
+{
+  "id": "archidekt-845693",
+  "format": "paupercommander",
+  "name": "Meletis Astronomer pEDH",
+  "archetype": "Meletis Astronomer pEDH",
+  "colors": [
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Aqueous Form",
+    "Arcane Denial",
+    "Arcane Flight",
+    "Arcane Signet",
+    "Artful Dodge",
+    "Awesome Presence",
+    "Bind the Monster",
+    "Brine Giant",
+    "Bubble Snare",
+    "Cartouche of Knowledge",
+    "Cloak of Mists",
+    "Confound",
+    "Counterspell",
+    "Cunning",
+    "Deep Freeze",
+    "Dispel",
+    "Distortion Strike",
+    "Dive Down",
+    "Eel Umbra",
+    "Essence Flare",
+    "Explorer's Scope",
+    "Fade Away",
+    "Foil",
+    "Frogify",
+    "Ghostly Wings",
+    "Glint",
+    "Goldvein Pick",
+    "Hidden Strings",
+    "High Tide",
+    "Ichthyomorphosis",
+    "Illuminated Wings",
+    "Infiltrator's Magemark",
+    "Intervene",
+    "Island",
+    "Jeskai Runemark",
+    "Kasmina's Transmutation",
+    "Keep Safe",
+    "Maximize Altitude",
+    "Meletis Astronomer",
+    "Mind Stone",
+    "Mizzium Skin",
+    "Mystic Sanctuary",
+    "Mystic Veil",
+    "Negate",
+    "One With the Wind",
+    "Ophidian Eye",
+    "Prying Blade",
+    "Reality Ripple",
+    "Relic of Progenitus",
+    "Resculpt",
+    "Rousing Read",
+    "Seal of Removal",
+    "Seat of the Synod",
+    "Shimmering Wings",
+    "Sigil of Sleep",
+    "Smoke Shroud",
+    "Soar",
+    "Spectral Flight",
+    "Starlit Mantle",
+    "Thought Vessel",
+    "Tormod's Crypt",
+    "Tricks of the Trade",
+    "Trinket Mage",
+    "Turn Aside",
+    "Unstable Mutation",
+    "Vanishing",
+    "Veil of Secrecy",
+    "Viscerid Armor",
+    "You Come to a River",
+    "You See a Guard Approach"
+  ],
+  "event": "Archidekt",
+  "date": "2021-12-18",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/845693",
+  "mainboard": [
+    {
+      "name": "Aqueous Form",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Flight",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Artful Dodge",
+      "count": 1
+    },
+    {
+      "name": "Awesome Presence",
+      "count": 1
+    },
+    {
+      "name": "Bind the Monster",
+      "count": 1
+    },
+    {
+      "name": "Brine Giant",
+      "count": 1
+    },
+    {
+      "name": "Bubble Snare",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Knowledge",
+      "count": 1
+    },
+    {
+      "name": "Cloak of Mists",
+      "count": 1
+    },
+    {
+      "name": "Confound",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Cunning",
+      "count": 1
+    },
+    {
+      "name": "Deep Freeze",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Distortion Strike",
+      "count": 1
+    },
+    {
+      "name": "Dive Down",
+      "count": 1
+    },
+    {
+      "name": "Eel Umbra",
+      "count": 1
+    },
+    {
+      "name": "Essence Flare",
+      "count": 1
+    },
+    {
+      "name": "Explorer's Scope",
+      "count": 1
+    },
+    {
+      "name": "Fade Away",
+      "count": 1
+    },
+    {
+      "name": "Foil",
+      "count": 1
+    },
+    {
+      "name": "Frogify",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Wings",
+      "count": 1
+    },
+    {
+      "name": "Glint",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Hidden Strings",
+      "count": 1
+    },
+    {
+      "name": "High Tide",
+      "count": 1
+    },
+    {
+      "name": "Ichthyomorphosis",
+      "count": 1
+    },
+    {
+      "name": "Illuminated Wings",
+      "count": 1
+    },
+    {
+      "name": "Infiltrator's Magemark",
+      "count": 1
+    },
+    {
+      "name": "Intervene",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 31
+    },
+    {
+      "name": "Jeskai Runemark",
+      "count": 1
+    },
+    {
+      "name": "Kasmina's Transmutation",
+      "count": 1
+    },
+    {
+      "name": "Keep Safe",
+      "count": 1
+    },
+    {
+      "name": "Maximize Altitude",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mizzium Skin",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Mystic Veil",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "One With the Wind",
+      "count": 1
+    },
+    {
+      "name": "Ophidian Eye",
+      "count": 1
+    },
+    {
+      "name": "Prying Blade",
+      "count": 1
+    },
+    {
+      "name": "Reality Ripple",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 1
+    },
+    {
+      "name": "Resculpt",
+      "count": 1
+    },
+    {
+      "name": "Rousing Read",
+      "count": 1
+    },
+    {
+      "name": "Seal of Removal",
+      "count": 1
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 1
+    },
+    {
+      "name": "Shimmering Wings",
+      "count": 1
+    },
+    {
+      "name": "Sigil of Sleep",
+      "count": 1
+    },
+    {
+      "name": "Smoke Shroud",
+      "count": 1
+    },
+    {
+      "name": "Soar",
+      "count": 1
+    },
+    {
+      "name": "Spectral Flight",
+      "count": 1
+    },
+    {
+      "name": "Starlit Mantle",
+      "count": 1
+    },
+    {
+      "name": "Thought Vessel",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    },
+    {
+      "name": "Tricks of the Trade",
+      "count": 1
+    },
+    {
+      "name": "Trinket Mage",
+      "count": 1
+    },
+    {
+      "name": "Turn Aside",
+      "count": 1
+    },
+    {
+      "name": "Unstable Mutation",
+      "count": 1
+    },
+    {
+      "name": "Vanishing",
+      "count": 1
+    },
+    {
+      "name": "Veil of Secrecy",
+      "count": 1
+    },
+    {
+      "name": "Viscerid Armor",
+      "count": 1
+    },
+    {
+      "name": "You Come to a River",
+      "count": 1
+    },
+    {
+      "name": "You See a Guard Approach",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Meletis Astronomer",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by LilGuy"
+  ],
+  "hash": "bbf404fd214d0ac5",
+  "viewCount": 1183,
+  "manaProfile": {
+    "colors": [
+      "U"
+    ],
+    "pipCounts": {
+      "U": 60
+    },
+    "sourceCounts": {
+      "U": 33
+    },
+    "landCount": 33,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 31
+      },
+      {
+        "name": "Mystic Sanctuary",
+        "count": 1
+      },
+      {
+        "name": "Seat of the Synod",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 69,
+      "totalCardCount": 69,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Brine Giant"
+}

@@ -1,0 +1,458 @@
+{
+  "id": "archidekt-1532975",
+  "format": "paupercommander",
+  "name": "Captain Ripley Vance PDH",
+  "archetype": "Captain Ripley Vance PDH",
+  "colors": [
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancestral Anger",
+    "Antagonize",
+    "Arcane Signet",
+    "Ardent Elementalist",
+    "Avishkar Raceway",
+    "Bladed Bracers",
+    "Blazing Crescendo",
+    "Blitzball",
+    "Bloodfire Infusion",
+    "Brute Force",
+    "Captain Ripley Vance",
+    "Cathartic Reunion",
+    "Cave of Temptation",
+    "Chromatic Sphere",
+    "Chromatic Star",
+    "Cliffhaven Kitesail",
+    "Crash Through",
+    "Crimson Wisps",
+    "Dangerous Wager",
+    "Desert",
+    "Desert of the Fervent",
+    "Downhill Charge",
+    "Dragon Mantle",
+    "Electric Revelation",
+    "Etali's Favor",
+    "Expedite",
+    "Experimental Synthesizer",
+    "Faithless Looting",
+    "Faithless Salvaging",
+    "Fiery Cannonade",
+    "Fire Diamond",
+    "Fists of Flame",
+    "Flame Slash",
+    "Forge of Heroes",
+    "Forgotten Cave",
+    "Furnace Skullbomb",
+    "Galvanic Discharge",
+    "Galvanic Relay",
+    "Goblin Glasswright",
+    "Grabby Giant",
+    "Haste Magic",
+    "Infuriate",
+    "Iron Myr",
+    "Lightning Bolt",
+    "Merchant of the Vale",
+    "Mind Stone",
+    "Mine Collapse",
+    "Minecart Daredevil",
+    "Mountain",
+    "Opal Palace",
+    "Plundering Barbarian",
+    "Pyrite Spellbomb",
+    "Raze the Effigy",
+    "Reckless Charge",
+    "Reckless Impulse",
+    "Rimrock Knight",
+    "Rodeo Pyromancers",
+    "Rubble Rouser",
+    "Sandstone Needle",
+    "Sazacap's Brew",
+    "Screaming Fury",
+    "Shenanigans",
+    "Siege Smash",
+    "Slagdrill Scrapper",
+    "Smoldering Crater",
+    "Spare Supplies",
+    "Stolen Vitality",
+    "Strangle",
+    "Swirling Sandstorm",
+    "Temur Battle Rage",
+    "The Autonomous Furnace",
+    "Thunderclap",
+    "Titan's Strength",
+    "Tocasia's Dig Site",
+    "True-Faith Censer",
+    "Wayfarer's Bauble",
+    "Wild Guess",
+    "Wrenn's Resolve"
+  ],
+  "event": "Archidekt",
+  "date": "2026-04-15",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/1532975",
+  "mainboard": [
+    {
+      "name": "Ancestral Anger",
+      "count": 1
+    },
+    {
+      "name": "Antagonize",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ardent Elementalist",
+      "count": 1
+    },
+    {
+      "name": "Avishkar Raceway",
+      "count": 1
+    },
+    {
+      "name": "Bladed Bracers",
+      "count": 1
+    },
+    {
+      "name": "Blazing Crescendo",
+      "count": 1
+    },
+    {
+      "name": "Blitzball",
+      "count": 1
+    },
+    {
+      "name": "Bloodfire Infusion",
+      "count": 1
+    },
+    {
+      "name": "Brute Force",
+      "count": 1
+    },
+    {
+      "name": "Cathartic Reunion",
+      "count": 1
+    },
+    {
+      "name": "Cave of Temptation",
+      "count": 1
+    },
+    {
+      "name": "Chromatic Sphere",
+      "count": 1
+    },
+    {
+      "name": "Chromatic Star",
+      "count": 1
+    },
+    {
+      "name": "Cliffhaven Kitesail",
+      "count": 1
+    },
+    {
+      "name": "Crash Through",
+      "count": 1
+    },
+    {
+      "name": "Crimson Wisps",
+      "count": 1
+    },
+    {
+      "name": "Dangerous Wager",
+      "count": 1
+    },
+    {
+      "name": "Desert",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Fervent",
+      "count": 1
+    },
+    {
+      "name": "Downhill Charge",
+      "count": 1
+    },
+    {
+      "name": "Dragon Mantle",
+      "count": 1
+    },
+    {
+      "name": "Electric Revelation",
+      "count": 1
+    },
+    {
+      "name": "Etali's Favor",
+      "count": 1
+    },
+    {
+      "name": "Expedite",
+      "count": 1
+    },
+    {
+      "name": "Experimental Synthesizer",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Faithless Salvaging",
+      "count": 1
+    },
+    {
+      "name": "Fiery Cannonade",
+      "count": 1
+    },
+    {
+      "name": "Fire Diamond",
+      "count": 1
+    },
+    {
+      "name": "Fists of Flame",
+      "count": 1
+    },
+    {
+      "name": "Flame Slash",
+      "count": 1
+    },
+    {
+      "name": "Forge of Heroes",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Furnace Skullbomb",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Discharge",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Relay",
+      "count": 1
+    },
+    {
+      "name": "Goblin Glasswright",
+      "count": 1
+    },
+    {
+      "name": "Grabby Giant",
+      "count": 1
+    },
+    {
+      "name": "Haste Magic",
+      "count": 1
+    },
+    {
+      "name": "Infuriate",
+      "count": 1
+    },
+    {
+      "name": "Iron Myr",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Merchant of the Vale",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mine Collapse",
+      "count": 1
+    },
+    {
+      "name": "Minecart Daredevil",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 23
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Plundering Barbarian",
+      "count": 1
+    },
+    {
+      "name": "Pyrite Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Raze the Effigy",
+      "count": 1
+    },
+    {
+      "name": "Reckless Charge",
+      "count": 1
+    },
+    {
+      "name": "Reckless Impulse",
+      "count": 1
+    },
+    {
+      "name": "Rimrock Knight",
+      "count": 1
+    },
+    {
+      "name": "Rodeo Pyromancers",
+      "count": 1
+    },
+    {
+      "name": "Rubble Rouser",
+      "count": 1
+    },
+    {
+      "name": "Sandstone Needle",
+      "count": 1
+    },
+    {
+      "name": "Sazacap's Brew",
+      "count": 1
+    },
+    {
+      "name": "Screaming Fury",
+      "count": 1
+    },
+    {
+      "name": "Shenanigans",
+      "count": 1
+    },
+    {
+      "name": "Siege Smash",
+      "count": 1
+    },
+    {
+      "name": "Slagdrill Scrapper",
+      "count": 1
+    },
+    {
+      "name": "Smoldering Crater",
+      "count": 1
+    },
+    {
+      "name": "Spare Supplies",
+      "count": 1
+    },
+    {
+      "name": "Stolen Vitality",
+      "count": 1
+    },
+    {
+      "name": "Strangle",
+      "count": 1
+    },
+    {
+      "name": "Swirling Sandstorm",
+      "count": 1
+    },
+    {
+      "name": "Temur Battle Rage",
+      "count": 1
+    },
+    {
+      "name": "The Autonomous Furnace",
+      "count": 1
+    },
+    {
+      "name": "Thunderclap",
+      "count": 1
+    },
+    {
+      "name": "Titan's Strength",
+      "count": 1
+    },
+    {
+      "name": "Tocasia's Dig Site",
+      "count": 1
+    },
+    {
+      "name": "True-Faith Censer",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Wild Guess",
+      "count": 1
+    },
+    {
+      "name": "Wrenn's Resolve",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Captain Ripley Vance",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Darts"
+  ],
+  "hash": "0d62debc35820ec0",
+  "viewCount": 1007,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 57
+    },
+    "sourceCounts": {
+      "C": 4,
+      "R": 28
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 23
+      },
+      {
+        "name": "Avishkar Raceway",
+        "count": 1
+      },
+      {
+        "name": "Cave of Temptation",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 77,
+      "totalCardCount": 77,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ardent Elementalist"
+}

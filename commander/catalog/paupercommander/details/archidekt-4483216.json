@@ -1,0 +1,449 @@
+{
+  "id": "archidekt-4483216",
+  "format": "paupercommander",
+  "name": "Sarevok Pauper",
+  "archetype": "Sarevok Pauper",
+  "colors": [
+    "B",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Altar's Reap",
+    "Angelic Intervention",
+    "Arcane Signet",
+    "Armory of Iroas",
+    "Asha's Favor",
+    "Ashnod's Altar",
+    "Ashnod's Intervention",
+    "Basilica Screecher",
+    "Blacksmith's Skill",
+    "Bladed Battle-Fan",
+    "Capashen Standard",
+    "Chain Devil",
+    "Charcoal Diamond",
+    "Command Tower",
+    "Corrupted Conviction",
+    "Costly Plunder",
+    "Dark Favor",
+    "Deadly Derision",
+    "Deadly Dispute",
+    "Delver's Torch",
+    "Desert of the Glorified",
+    "Dredging Claw",
+    "Emerge Unscathed",
+    "Endless Scream",
+    "Eternal Thirst",
+    "Giant's Skewer",
+    "Goldvein Pick",
+    "Greatsword of Tyr",
+    "Haunted Cloak",
+    "Hedgewitch's Mask",
+    "Howl from Beyond",
+    "Kingpin's Pet",
+    "Kinsbaile Courier",
+    "Kor Cartographer",
+    "Kor Halberd",
+    "Marble Diamond",
+    "Mind Stone",
+    "Murder",
+    "Night's Whisper",
+    "Opal Palace",
+    "Orzhov Basilica",
+    "Orzhov Locket",
+    "Orzhov Signet",
+    "Overwhelming Remorse",
+    "Pestilence",
+    "Plains",
+    "Prying Blade",
+    "Read the Bones",
+    "Reckoner's Bargain",
+    "Return to Action",
+    "Sarevok, Deathbringer",
+    "Scoured Barrens",
+    "Shining Armor",
+    "Sign in Blood",
+    "Silverquill Campus",
+    "Sleeper's Guile",
+    "Snowfield Sinkhole",
+    "Spark Reaper",
+    "Sunlit Marsh",
+    "Swamp",
+    "Tithe Drinker",
+    "Tragic Slip",
+    "Undercity Scrounger",
+    "Underdark Explorer",
+    "Unmake",
+    "Untamed Hunger",
+    "Vanish into Eternity",
+    "Veteran Soldier",
+    "Vicious Battlerager",
+    "Village Rites",
+    "Viscera Seer",
+    "Vorrac Battlehorns",
+    "Wayfarer's Bauble",
+    "Whispersilk Cloak",
+    "Yuan-Ti Fang-Blade",
+    "Zombie Ogre"
+  ],
+  "event": "Archidekt",
+  "date": "2023-07-15",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4483216",
+  "mainboard": [
+    {
+      "name": "Altar's Reap",
+      "count": 1
+    },
+    {
+      "name": "Angelic Intervention",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Armory of Iroas",
+      "count": 1
+    },
+    {
+      "name": "Asha's Favor",
+      "count": 1
+    },
+    {
+      "name": "Ashnod's Altar",
+      "count": 1
+    },
+    {
+      "name": "Ashnod's Intervention",
+      "count": 1
+    },
+    {
+      "name": "Basilica Screecher",
+      "count": 1
+    },
+    {
+      "name": "Blacksmith's Skill",
+      "count": 1
+    },
+    {
+      "name": "Bladed Battle-Fan",
+      "count": 1
+    },
+    {
+      "name": "Capashen Standard",
+      "count": 1
+    },
+    {
+      "name": "Chain Devil",
+      "count": 1
+    },
+    {
+      "name": "Charcoal Diamond",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Corrupted Conviction",
+      "count": 1
+    },
+    {
+      "name": "Costly Plunder",
+      "count": 1
+    },
+    {
+      "name": "Dark Favor",
+      "count": 1
+    },
+    {
+      "name": "Deadly Derision",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Delver's Torch",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Glorified",
+      "count": 1
+    },
+    {
+      "name": "Dredging Claw",
+      "count": 1
+    },
+    {
+      "name": "Emerge Unscathed",
+      "count": 1
+    },
+    {
+      "name": "Endless Scream",
+      "count": 1
+    },
+    {
+      "name": "Eternal Thirst",
+      "count": 1
+    },
+    {
+      "name": "Giant's Skewer",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Greatsword of Tyr",
+      "count": 1
+    },
+    {
+      "name": "Haunted Cloak",
+      "count": 1
+    },
+    {
+      "name": "Hedgewitch's Mask",
+      "count": 1
+    },
+    {
+      "name": "Howl from Beyond",
+      "count": 1
+    },
+    {
+      "name": "Kingpin's Pet",
+      "count": 1
+    },
+    {
+      "name": "Kinsbaile Courier",
+      "count": 1
+    },
+    {
+      "name": "Kor Cartographer",
+      "count": 1
+    },
+    {
+      "name": "Kor Halberd",
+      "count": 1
+    },
+    {
+      "name": "Marble Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Murder",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Basilica",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Locket",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Signet",
+      "count": 1
+    },
+    {
+      "name": "Overwhelming Remorse",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 9
+    },
+    {
+      "name": "Prying Blade",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 1
+    },
+    {
+      "name": "Return to Action",
+      "count": 1
+    },
+    {
+      "name": "Scoured Barrens",
+      "count": 1
+    },
+    {
+      "name": "Shining Armor",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Silverquill Campus",
+      "count": 1
+    },
+    {
+      "name": "Sleeper's Guile",
+      "count": 1
+    },
+    {
+      "name": "Snowfield Sinkhole",
+      "count": 1
+    },
+    {
+      "name": "Spark Reaper",
+      "count": 1
+    },
+    {
+      "name": "Sunlit Marsh",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 17
+    },
+    {
+      "name": "Tithe Drinker",
+      "count": 1
+    },
+    {
+      "name": "Tragic Slip",
+      "count": 1
+    },
+    {
+      "name": "Undercity Scrounger",
+      "count": 1
+    },
+    {
+      "name": "Underdark Explorer",
+      "count": 1
+    },
+    {
+      "name": "Unmake",
+      "count": 1
+    },
+    {
+      "name": "Untamed Hunger",
+      "count": 1
+    },
+    {
+      "name": "Vanish into Eternity",
+      "count": 1
+    },
+    {
+      "name": "Vicious Battlerager",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Viscera Seer",
+      "count": 1
+    },
+    {
+      "name": "Vorrac Battlehorns",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Yuan-Ti Fang-Blade",
+      "count": 1
+    },
+    {
+      "name": "Zombie Ogre",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Sarevok, Deathbringer",
+      "count": 1
+    },
+    {
+      "name": "Veteran Soldier",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by CoolCat"
+  ],
+  "hash": "b049257039df74ae",
+  "viewCount": 985,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 43,
+      "W": 18
+    },
+    "sourceCounts": {
+      "B": 23,
+      "W": 14
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 17
+      },
+      {
+        "name": "Plains",
+        "count": 9
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 74,
+      "totalCardCount": 74,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Overwhelming Remorse"
+}

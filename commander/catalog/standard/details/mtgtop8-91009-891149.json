@@ -1,0 +1,209 @@
+{
+  "id": "mtgtop8-91009-891149",
+  "format": "standard",
+  "name": "Azorius Aggro",
+  "archetype": "Azorius Aggro",
+  "colors": [
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aang, Swift Savior",
+    "Abandoned Air Temple",
+    "Annul",
+    "Avatar's Wrath",
+    "Aven Interrupter",
+    "Disdainful Stroke",
+    "Enduring Curiosity",
+    "Erode",
+    "Flashfreeze",
+    "Floodfarm Verge",
+    "Ghost Vacuum",
+    "Hallowed Fountain",
+    "Island",
+    "Jennifer Walters",
+    "Meticulous Archive",
+    "Negate",
+    "Plains",
+    "Practiced Offense",
+    "Requisition Raid",
+    "Restless Anchorage",
+    "Seam Rip",
+    "Skycoach Conductor",
+    "Spell Pierce",
+    "Starting Town",
+    "The Wondrous Wasp",
+    "Voice of Victory",
+    "Wan Shi Tong, Librarian"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91009&d=891149&f=ST",
+  "mainboard": [
+    {
+      "name": "Aang, Swift Savior",
+      "count": 4
+    },
+    {
+      "name": "Abandoned Air Temple",
+      "count": 2
+    },
+    {
+      "name": "Aven Interrupter",
+      "count": 4
+    },
+    {
+      "name": "Enduring Curiosity",
+      "count": 3
+    },
+    {
+      "name": "Erode",
+      "count": 4
+    },
+    {
+      "name": "Floodfarm Verge",
+      "count": 4
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 3
+    },
+    {
+      "name": "Jennifer Walters",
+      "count": 2
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 4
+    },
+    {
+      "name": "Practiced Offense",
+      "count": 4
+    },
+    {
+      "name": "Restless Anchorage",
+      "count": 2
+    },
+    {
+      "name": "Seam Rip",
+      "count": 4
+    },
+    {
+      "name": "Skycoach Conductor",
+      "count": 3
+    },
+    {
+      "name": "Starting Town",
+      "count": 4
+    },
+    {
+      "name": "The Wondrous Wasp",
+      "count": 2
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 4
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 2
+    },
+    {
+      "name": "Avatar's Wrath",
+      "count": 3
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Enduring Curiosity",
+      "count": 1
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 1
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 2
+    },
+    {
+      "name": "Negate",
+      "count": 2
+    },
+    {
+      "name": "Requisition Raid",
+      "count": 2
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "ede390866b564348",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 30,
+      "U": 22
+    },
+    "sourceCounts": {
+      "W": 17,
+      "U": 14
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Floodfarm Verge",
+        "count": 4
+      },
+      {
+        "name": "Hallowed Fountain",
+        "count": 4
+      },
+      {
+        "name": "Plains",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Enduring Curiosity"
+}

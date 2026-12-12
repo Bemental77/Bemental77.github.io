@@ -1,0 +1,235 @@
+{
+  "id": "mtgtop8-88106-868483",
+  "format": "standard",
+  "name": "Omniscience Combo",
+  "archetype": "Omniscience Combo",
+  "colors": [
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ashling, Rekindled",
+    "Breeding Pool",
+    "Cavern of Souls",
+    "Dracogenesis",
+    "Dreamroot Cascade",
+    "Fire Magic",
+    "Formidable Speaker",
+    "Island",
+    "Kavaron, Memorial World",
+    "Kona, Rescue Beastie",
+    "Lost in the Maze",
+    "Marang River Regent",
+    "Mountain",
+    "Multiversal Passage",
+    "North Wind Avatar",
+    "Omni-Changeling",
+    "Omniscience",
+    "Opt",
+    "Origin of Metalbending",
+    "Prismari Charm",
+    "Pyroclasm",
+    "Spider-Sense",
+    "Starting Town",
+    "Steam Vents",
+    "Stock Up",
+    "Stomping Ground",
+    "Stormcarved Coast",
+    "Terror of the Peaks",
+    "Uthros, Titanic Godcore",
+    "Voice of Victory",
+    "Winternight Stories"
+  ],
+  "event": "MTGO Showcase Challenge",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=88106&d=868483&f=ST",
+  "mainboard": [
+    {
+      "name": "Ashling, Rekindled",
+      "count": 4
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 2
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 4
+    },
+    {
+      "name": "Dreamroot Cascade",
+      "count": 1
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Kavaron, Memorial World",
+      "count": 4
+    },
+    {
+      "name": "Kona, Rescue Beastie",
+      "count": 4
+    },
+    {
+      "name": "Lost in the Maze",
+      "count": 2
+    },
+    {
+      "name": "Marang River Regent",
+      "count": 3
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 2
+    },
+    {
+      "name": "North Wind Avatar",
+      "count": 2
+    },
+    {
+      "name": "Omniscience",
+      "count": 4
+    },
+    {
+      "name": "Opt",
+      "count": 3
+    },
+    {
+      "name": "Prismari Charm",
+      "count": 3
+    },
+    {
+      "name": "Starting Town",
+      "count": 2
+    },
+    {
+      "name": "Steam Vents",
+      "count": 2
+    },
+    {
+      "name": "Stock Up",
+      "count": 3
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 1
+    },
+    {
+      "name": "Stormcarved Coast",
+      "count": 2
+    },
+    {
+      "name": "Uthros, Titanic Godcore",
+      "count": 4
+    },
+    {
+      "name": "Winternight Stories",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dracogenesis",
+      "count": 1
+    },
+    {
+      "name": "Fire Magic",
+      "count": 1
+    },
+    {
+      "name": "Marang River Regent",
+      "count": 1
+    },
+    {
+      "name": "Omni-Changeling",
+      "count": 1
+    },
+    {
+      "name": "Origin of Metalbending",
+      "count": 2
+    },
+    {
+      "name": "Pyroclasm",
+      "count": 2
+    },
+    {
+      "name": "Spider-Sense",
+      "count": 3
+    },
+    {
+      "name": "Stock Up",
+      "count": 1
+    },
+    {
+      "name": "Terror of the Peaks",
+      "count": 1
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "6a4e762aba0f916b",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 9,
+      "G": 7,
+      "U": 38
+    },
+    "sourceCounts": {
+      "G": 4,
+      "U": 12,
+      "R": 10
+    },
+    "landCount": 26,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Cavern of Souls",
+        "count": 4
+      },
+      {
+        "name": "Kavaron, Memorial World",
+        "count": 4
+      },
+      {
+        "name": "Uthros, Titanic Godcore",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Omniscience"
+}

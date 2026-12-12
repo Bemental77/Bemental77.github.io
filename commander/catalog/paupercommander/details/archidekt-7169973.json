@@ -1,0 +1,423 @@
+{
+  "id": "archidekt-7169973",
+  "format": "paupercommander",
+  "name": "Patchwork Automaton (Pauper)",
+  "archetype": "Patchwork Automaton (Pauper)",
+  "colors": [
+    "C"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Alchemist's Vial",
+    "Arcbound Worker",
+    "Bear Trap",
+    "Bloodtallow Candle",
+    "Campfire",
+    "Candy Trail",
+    "Chromatic Sphere",
+    "Chromatic Star",
+    "Cliffhaven Kitesail",
+    "Conduit Pylons",
+    "Conjurer's Bauble",
+    "Crystal Grotto",
+    "Darksteel Citadel",
+    "Delif's Cone",
+    "Energy Refractor",
+    "Everflowing Chalice",
+    "Excavated Wall",
+    "Expedition Map",
+    "Feldon's Cane",
+    "Flayer Husk",
+    "Found Footage",
+    "Fountain of Youth",
+    "Fountainport Bell",
+    "Gingerbrute",
+    "Goblin Firebomb",
+    "Golden Egg",
+    "Golden Urn",
+    "Herbal Poultice",
+    "Hidden Grotto",
+    "Hunter's Blowgun",
+    "Iron Apprentice",
+    "Jack-o'-Lantern",
+    "Leather Armor",
+    "Lembas",
+    "Lightning-Core Excavator",
+    "Locthwain Gargoyle",
+    "Lotus Petal",
+    "Lunatic Pandora",
+    "Metallic Sliver",
+    "Mind Stone",
+    "Mycosynth Wellspring",
+    "Myr Scrapling",
+    "Myr Servitor",
+    "Navigator's Compass",
+    "Neurok Hoversail",
+    "Nimblewright Schematic",
+    "Ominous Parcel",
+    "Ornithopter",
+    "Patchwork Automaton",
+    "Prophetic Prism",
+    "Prying Blade",
+    "Radiant Fountain",
+    "Scroll of Avacyn",
+    "Sleeper Dart",
+    "Spare Supplies",
+    "Sparring Construct",
+    "Springjaw Trap",
+    "Springleaf Drum",
+    "Steel Wall",
+    "Terrarion",
+    "Tormod's Crypt",
+    "Traveler's Amulet",
+    "Universal Automaton",
+    "Universal Solvent",
+    "Urn of Godfire",
+    "Vorrac Battlehorns",
+    "Wastes",
+    "Wayfarer's Bauble",
+    "Wedding Invitation",
+    "Welding Jar",
+    "Wizard's Rockets"
+  ],
+  "event": "Archidekt",
+  "date": "2026-06-11",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/7169973",
+  "mainboard": [
+    {
+      "name": "Alchemist's Vial",
+      "count": 1
+    },
+    {
+      "name": "Arcbound Worker",
+      "count": 1
+    },
+    {
+      "name": "Bear Trap",
+      "count": 1
+    },
+    {
+      "name": "Bloodtallow Candle",
+      "count": 1
+    },
+    {
+      "name": "Campfire",
+      "count": 1
+    },
+    {
+      "name": "Candy Trail",
+      "count": 1
+    },
+    {
+      "name": "Chromatic Sphere",
+      "count": 1
+    },
+    {
+      "name": "Chromatic Star",
+      "count": 1
+    },
+    {
+      "name": "Cliffhaven Kitesail",
+      "count": 1
+    },
+    {
+      "name": "Conduit Pylons",
+      "count": 1
+    },
+    {
+      "name": "Conjurer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Crystal Grotto",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Delif's Cone",
+      "count": 1
+    },
+    {
+      "name": "Energy Refractor",
+      "count": 1
+    },
+    {
+      "name": "Everflowing Chalice",
+      "count": 1
+    },
+    {
+      "name": "Excavated Wall",
+      "count": 1
+    },
+    {
+      "name": "Expedition Map",
+      "count": 1
+    },
+    {
+      "name": "Feldon's Cane",
+      "count": 1
+    },
+    {
+      "name": "Flayer Husk",
+      "count": 1
+    },
+    {
+      "name": "Found Footage",
+      "count": 1
+    },
+    {
+      "name": "Fountain of Youth",
+      "count": 1
+    },
+    {
+      "name": "Fountainport Bell",
+      "count": 1
+    },
+    {
+      "name": "Gingerbrute",
+      "count": 1
+    },
+    {
+      "name": "Goblin Firebomb",
+      "count": 1
+    },
+    {
+      "name": "Golden Egg",
+      "count": 1
+    },
+    {
+      "name": "Golden Urn",
+      "count": 1
+    },
+    {
+      "name": "Herbal Poultice",
+      "count": 1
+    },
+    {
+      "name": "Hidden Grotto",
+      "count": 1
+    },
+    {
+      "name": "Hunter's Blowgun",
+      "count": 1
+    },
+    {
+      "name": "Iron Apprentice",
+      "count": 1
+    },
+    {
+      "name": "Jack-o'-Lantern",
+      "count": 1
+    },
+    {
+      "name": "Leather Armor",
+      "count": 1
+    },
+    {
+      "name": "Lembas",
+      "count": 1
+    },
+    {
+      "name": "Lightning-Core Excavator",
+      "count": 1
+    },
+    {
+      "name": "Locthwain Gargoyle",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Lunatic Pandora",
+      "count": 1
+    },
+    {
+      "name": "Metallic Sliver",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mycosynth Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Myr Scrapling",
+      "count": 1
+    },
+    {
+      "name": "Myr Servitor",
+      "count": 1
+    },
+    {
+      "name": "Navigator's Compass",
+      "count": 1
+    },
+    {
+      "name": "Neurok Hoversail",
+      "count": 1
+    },
+    {
+      "name": "Nimblewright Schematic",
+      "count": 1
+    },
+    {
+      "name": "Ominous Parcel",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter",
+      "count": 1
+    },
+    {
+      "name": "Prophetic Prism",
+      "count": 1
+    },
+    {
+      "name": "Prying Blade",
+      "count": 1
+    },
+    {
+      "name": "Radiant Fountain",
+      "count": 1
+    },
+    {
+      "name": "Scroll of Avacyn",
+      "count": 1
+    },
+    {
+      "name": "Sleeper Dart",
+      "count": 1
+    },
+    {
+      "name": "Spare Supplies",
+      "count": 1
+    },
+    {
+      "name": "Sparring Construct",
+      "count": 1
+    },
+    {
+      "name": "Springjaw Trap",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Steel Wall",
+      "count": 1
+    },
+    {
+      "name": "Terrarion",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    },
+    {
+      "name": "Traveler's Amulet",
+      "count": 1
+    },
+    {
+      "name": "Universal Automaton",
+      "count": 1
+    },
+    {
+      "name": "Universal Solvent",
+      "count": 1
+    },
+    {
+      "name": "Urn of Godfire",
+      "count": 1
+    },
+    {
+      "name": "Vorrac Battlehorns",
+      "count": 1
+    },
+    {
+      "name": "Wastes",
+      "count": 30
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Wedding Invitation",
+      "count": 1
+    },
+    {
+      "name": "Welding Jar",
+      "count": 1
+    },
+    {
+      "name": "Wizard's Rockets",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Patchwork Automaton",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Artifacts",
+    "Budget",
+    "Casual",
+    "by FograwNYAM"
+  ],
+  "hash": "41d61b255f97c1b5",
+  "viewCount": 1407,
+  "manaProfile": {
+    "colors": [
+      "C"
+    ],
+    "pipCounts": {},
+    "sourceCounts": {
+      "C": 32
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Wastes",
+        "count": 30
+      },
+      {
+        "name": "Conduit Pylons",
+        "count": 1
+      },
+      {
+        "name": "Crystal Grotto",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 70,
+      "totalCardCount": 70,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Alchemist's Vial"
+}

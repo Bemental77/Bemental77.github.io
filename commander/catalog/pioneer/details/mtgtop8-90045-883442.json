@@ -1,0 +1,169 @@
+{
+  "id": "mtgtop8-90045-883442",
+  "format": "pioneer",
+  "name": "Humans",
+  "archetype": "Humans",
+  "colors": [
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Adeline, Resplendent Cathar",
+    "Basri, Tomorrow's Champion",
+    "Beza, the Bounding Spring",
+    "Cavern of Souls",
+    "Coppercoat Vanguard",
+    "Declaration in Stone",
+    "Eiganjo, Seat of the Empire",
+    "Elite Spellbinder",
+    "Extraction Specialist",
+    "Kytheon, Hero of Akros",
+    "Mox Amber",
+    "Mutavault",
+    "Plains",
+    "Reidane, God of the Worthy",
+    "Rest in Peace",
+    "Thalia's Lieutenant",
+    "Thalia, Guardian of Thraben",
+    "The Queen of Dale",
+    "The Wandering Emperor",
+    "Zack Fair"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 12,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90045&d=883442&f=PI",
+  "mainboard": [
+    {
+      "name": "Adeline, Resplendent Cathar",
+      "count": 4
+    },
+    {
+      "name": "Basri, Tomorrow's Champion",
+      "count": 4
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 4
+    },
+    {
+      "name": "Coppercoat Vanguard",
+      "count": 4
+    },
+    {
+      "name": "Declaration in Stone",
+      "count": 3
+    },
+    {
+      "name": "Eiganjo, Seat of the Empire",
+      "count": 4
+    },
+    {
+      "name": "Extraction Specialist",
+      "count": 3
+    },
+    {
+      "name": "Kytheon, Hero of Akros",
+      "count": 4
+    },
+    {
+      "name": "Mox Amber",
+      "count": 4
+    },
+    {
+      "name": "Mutavault",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 8
+    },
+    {
+      "name": "Thalia, Guardian of Thraben",
+      "count": 4
+    },
+    {
+      "name": "Thalia's Lieutenant",
+      "count": 4
+    },
+    {
+      "name": "The Queen of Dale",
+      "count": 2
+    },
+    {
+      "name": "Zack Fair",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Beza, the Bounding Spring",
+      "count": 2
+    },
+    {
+      "name": "Elite Spellbinder",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Reidane, God of the Worthy",
+      "count": 3
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 3
+    },
+    {
+      "name": "The Wandering Emperor",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "33f94d839162605a",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 40
+    },
+    "sourceCounts": {
+      "W": 12,
+      "C": 4
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 8
+      },
+      {
+        "name": "Cavern of Souls",
+        "count": 4
+      },
+      {
+        "name": "Eiganjo, Seat of the Empire",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 15,
+      "totalCardCount": 15,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Adeline, Resplendent Cathar"
+}

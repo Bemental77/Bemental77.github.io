@@ -1,0 +1,184 @@
+{
+  "id": "mtgtop8-91021-891243",
+  "format": "standard",
+  "name": "Boros Dwarves",
+  "archetype": "Boros Dwarves",
+  "colors": [
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Basilisk Collar",
+    "Cavern of Souls",
+    "Chainsaw",
+    "Doc Ock's Tentacles",
+    "Dragonfire Blade",
+    "Dwarven Mauler",
+    "Dáin's Company",
+    "Erode",
+    "Inspiring Vantage",
+    "Kíli the Resourceful",
+    "Lavaspur Boots",
+    "Leyline Axe",
+    "Plains",
+    "Raubahn, Bull of Ala Mhigo",
+    "Rest in Peace",
+    "Sacred Foundry",
+    "Shattered Acolyte",
+    "Sunbillow Verge",
+    "The Lonely Mountain",
+    "The Queen of Dale",
+    "Thorin, Mountain-king",
+    "Voice of Victory",
+    "Warden of the Inner Sky"
+  ],
+  "event": "RCQ @ North Coast Games (Mentor, OH)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91021&d=891243&f=ST",
+  "mainboard": [
+    {
+      "name": "Basilisk Collar",
+      "count": 2
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 2
+    },
+    {
+      "name": "Dáin's Company",
+      "count": 4
+    },
+    {
+      "name": "Doc Ock's Tentacles",
+      "count": 2
+    },
+    {
+      "name": "Dragonfire Blade",
+      "count": 4
+    },
+    {
+      "name": "Dwarven Mauler",
+      "count": 4
+    },
+    {
+      "name": "Inspiring Vantage",
+      "count": 4
+    },
+    {
+      "name": "Kíli the Resourceful",
+      "count": 4
+    },
+    {
+      "name": "Lavaspur Boots",
+      "count": 4
+    },
+    {
+      "name": "Leyline Axe",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 4
+    },
+    {
+      "name": "Raubahn, Bull of Ala Mhigo",
+      "count": 2
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 4
+    },
+    {
+      "name": "Sunbillow Verge",
+      "count": 4
+    },
+    {
+      "name": "The Lonely Mountain",
+      "count": 4
+    },
+    {
+      "name": "Thorin, Mountain-king",
+      "count": 4
+    },
+    {
+      "name": "Warden of the Inner Sky",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Chainsaw",
+      "count": 2
+    },
+    {
+      "name": "Erode",
+      "count": 3
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 4
+    },
+    {
+      "name": "Shattered Acolyte",
+      "count": 2
+    },
+    {
+      "name": "The Queen of Dale",
+      "count": 2
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "c40caf7b5ca00e9e",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 14,
+      "W": 12
+    },
+    "sourceCounts": {
+      "R": 16,
+      "W": 16
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "R",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Inspiring Vantage",
+        "count": 4
+      },
+      {
+        "name": "Plains",
+        "count": 4
+      },
+      {
+        "name": "Sacred Foundry",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Leyline Axe"
+}

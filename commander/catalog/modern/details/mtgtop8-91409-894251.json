@@ -1,0 +1,203 @@
+{
+  "id": "mtgtop8-91409-894251",
+  "format": "modern",
+  "name": "Rakdos Aggro",
+  "archetype": "Rakdos Aggro",
+  "colors": [
+    "B",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arid Mesa",
+    "Ashiok, Dream Render",
+    "Blood Crypt",
+    "Bloodstained Mire",
+    "Damping Sphere",
+    "Detective's Phoenix",
+    "Fear of Missing Out",
+    "Flare of Malice",
+    "Grafdigger's Cage",
+    "Lightning Bolt",
+    "Marsh Flats",
+    "Meltdown",
+    "Mishra's Bauble",
+    "Moonshadow",
+    "Mountain",
+    "Nethergoyf",
+    "Nihil Spellbomb",
+    "Obsidian Charmaw",
+    "Orcish Bowmasters",
+    "Raucous Theater",
+    "Stitcher's Supplier",
+    "Street Wraith",
+    "Surgical Extraction",
+    "Swamp",
+    "Thoughtseize",
+    "Unholy Heat",
+    "Verdant Catacombs"
+  ],
+  "event": "MTGO Challenge 96",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91409&d=894251&f=MO",
+  "mainboard": [
+    {
+      "name": "Arid Mesa",
+      "count": 2
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 3
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 4
+    },
+    {
+      "name": "Detective's Phoenix",
+      "count": 4
+    },
+    {
+      "name": "Fear of Missing Out",
+      "count": 4
+    },
+    {
+      "name": "Flare of Malice",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 2
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 4
+    },
+    {
+      "name": "Moonshadow",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Nethergoyf",
+      "count": 4
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 2
+    },
+    {
+      "name": "Raucous Theater",
+      "count": 1
+    },
+    {
+      "name": "Stitcher's Supplier",
+      "count": 4
+    },
+    {
+      "name": "Street Wraith",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 2
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ashiok, Dream Render",
+      "count": 1
+    },
+    {
+      "name": "Damping Sphere",
+      "count": 2
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 2
+    },
+    {
+      "name": "Meltdown",
+      "count": 2
+    },
+    {
+      "name": "Obsidian Charmaw",
+      "count": 3
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 1
+    },
+    {
+      "name": "Unholy Heat",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "53518643dc63d44b",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 12,
+      "B": 34
+    },
+    "sourceCounts": {
+      "B": 6,
+      "R": 5
+    },
+    "landCount": 17,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Bloodstained Mire",
+        "count": 4
+      },
+      {
+        "name": "Blood Crypt",
+        "count": 3
+      },
+      {
+        "name": "Arid Mesa",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Street Wraith"
+}

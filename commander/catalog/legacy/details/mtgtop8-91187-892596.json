@@ -1,0 +1,243 @@
+{
+  "id": "mtgtop8-91187-892596",
+  "format": "legacy",
+  "name": "Stoneblade",
+  "archetype": "Stoneblade",
+  "colors": [
+    "C",
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Batterskull",
+    "Brainstorm",
+    "Consign to Memory",
+    "Containment Priest",
+    "Deafening Silence",
+    "Engineered Explosives",
+    "Erode",
+    "Flooded Strand",
+    "Force of Negation",
+    "Force of Will",
+    "Hydroblast",
+    "Island",
+    "Karakas",
+    "Lavinia, Azorius Renegade",
+    "Marsh Flats",
+    "Meteor Sword",
+    "Meticulous Archive",
+    "Misty Rainforest",
+    "Phelia, Exuberant Shepherd",
+    "Plains",
+    "Polluted Delta",
+    "Ponder",
+    "Pre-War Formalwear",
+    "Quantum Riddler",
+    "Scalding Tarn",
+    "Stifle",
+    "Stoneforge Mystic",
+    "Surgical Extraction",
+    "Swords to Plowshares",
+    "Tamiyo, Inquisitive Student",
+    "Temporary Lockdown",
+    "Tundra",
+    "Wasteland",
+    "White Orchid Phantom"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91187&d=892596&f=LE",
+  "mainboard": [
+    {
+      "name": "Batterskull",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Erode",
+      "count": 2
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Karakas",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Meteor Sword",
+      "count": 1
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Phelia, Exuberant Shepherd",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 3
+    },
+    {
+      "name": "Pre-War Formalwear",
+      "count": 1
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 3
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Stifle",
+      "count": 3
+    },
+    {
+      "name": "Stoneforge Mystic",
+      "count": 4
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 4
+    },
+    {
+      "name": "Tamiyo, Inquisitive Student",
+      "count": 4
+    },
+    {
+      "name": "Tundra",
+      "count": 4
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Containment Priest",
+      "count": 2
+    },
+    {
+      "name": "Deafening Silence",
+      "count": 1
+    },
+    {
+      "name": "Engineered Explosives",
+      "count": 1
+    },
+    {
+      "name": "Hydroblast",
+      "count": 1
+    },
+    {
+      "name": "Lavinia, Azorius Renegade",
+      "count": 1
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 1
+    },
+    {
+      "name": "Temporary Lockdown",
+      "count": 1
+    },
+    {
+      "name": "White Orchid Phantom",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "9c4a168fd4a1f4ae",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 32,
+      "W": 15
+    },
+    "sourceCounts": {
+      "U": 6,
+      "W": 7,
+      "C": 4
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Tundra",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 25,
+      "totalCardCount": 25,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Meteor Sword"
+}

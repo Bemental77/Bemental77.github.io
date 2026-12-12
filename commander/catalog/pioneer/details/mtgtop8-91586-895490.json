@@ -1,0 +1,181 @@
+{
+  "id": "mtgtop8-91586-895490",
+  "format": "pioneer",
+  "name": "Red Deck Wins",
+  "archetype": "Red Deck Wins",
+  "colors": [
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Boltwave",
+    "Burst Lightning",
+    "Den of the Bugbear",
+    "Gandalf, Goblins' Bane",
+    "Kumano Faces Kakkazan",
+    "Monastery Swiftspear",
+    "Monstrous Rage",
+    "Mountain",
+    "Mutavault",
+    "Pyroclasm",
+    "Ramunap Ruins",
+    "Reckless Rage",
+    "Roiling Vortex",
+    "Scorching Shot",
+    "Screaming Nemesis",
+    "Searing Blood",
+    "Slickshot Show-Off",
+    "Sokenzan, Crucible of Defiance",
+    "Soul-Scar Mage",
+    "Stingcaster Mage",
+    "Tormod's Crypt",
+    "Wizard's Lightning"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "2026-10-01",
+  "placement": 10,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91586&d=895490&f=PI",
+  "mainboard": [
+    {
+      "name": "Boltwave",
+      "count": 4
+    },
+    {
+      "name": "Burst Lightning",
+      "count": 4
+    },
+    {
+      "name": "Den of the Bugbear",
+      "count": 2
+    },
+    {
+      "name": "Gandalf, Goblins' Bane",
+      "count": 2
+    },
+    {
+      "name": "Kumano Faces Kakkazan",
+      "count": 4
+    },
+    {
+      "name": "Monastery Swiftspear",
+      "count": 4
+    },
+    {
+      "name": "Monstrous Rage",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 11
+    },
+    {
+      "name": "Mutavault",
+      "count": 2
+    },
+    {
+      "name": "Ramunap Ruins",
+      "count": 4
+    },
+    {
+      "name": "Searing Blood",
+      "count": 2
+    },
+    {
+      "name": "Slickshot Show-Off",
+      "count": 4
+    },
+    {
+      "name": "Sokenzan, Crucible of Defiance",
+      "count": 1
+    },
+    {
+      "name": "Soul-Scar Mage",
+      "count": 4
+    },
+    {
+      "name": "Stingcaster Mage",
+      "count": 4
+    },
+    {
+      "name": "Wizard's Lightning",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Pyroclasm",
+      "count": 1
+    },
+    {
+      "name": "Reckless Rage",
+      "count": 2
+    },
+    {
+      "name": "Roiling Vortex",
+      "count": 2
+    },
+    {
+      "name": "Scorching Shot",
+      "count": 2
+    },
+    {
+      "name": "Screaming Nemesis",
+      "count": 4
+    },
+    {
+      "name": "Searing Blood",
+      "count": 2
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "f6eaeea62760780a",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 44
+    },
+    "sourceCounts": {
+      "R": 18,
+      "C": 6
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 11
+      },
+      {
+        "name": "Ramunap Ruins",
+        "count": 4
+      },
+      {
+        "name": "Den of the Bugbear",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 16,
+      "totalCardCount": 16,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Wizard's Lightning"
+}

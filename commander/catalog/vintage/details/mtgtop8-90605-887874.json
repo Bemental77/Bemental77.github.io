@@ -1,0 +1,333 @@
+{
+  "id": "mtgtop8-90605-887874",
+  "format": "vintage",
+  "name": "Oath of Druids",
+  "archetype": "Oath of Druids",
+  "colors": [
+    "B",
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancestral Recall",
+    "Atraxa, Grand Unifier",
+    "Balance",
+    "Black Lotus",
+    "Bolas's Citadel",
+    "Boseiju, Who Endures",
+    "Brainstorm",
+    "Demonic Tutor",
+    "Dress Down",
+    "Flooded Strand",
+    "Flusterstorm",
+    "Forbidden Orchard",
+    "Force of Will",
+    "Gaea's Blessing",
+    "Gitaxian Probe",
+    "Hurkyl's Recall",
+    "Leyline of the Void",
+    "Mana Crypt",
+    "Mana Vault",
+    "Manifold Key",
+    "Mental Misstep",
+    "Mindbreak Trap",
+    "Misty Rainforest",
+    "Mox Emerald",
+    "Mox Jet",
+    "Mox Opal",
+    "Mox Pearl",
+    "Mox Ruby",
+    "Mox Sapphire",
+    "Nature's Claim",
+    "Oath of Druids",
+    "Paradoxical Outcome",
+    "Polluted Delta",
+    "Ponder",
+    "Scalding Tarn",
+    "Sensei's Divining Top",
+    "Sol Ring",
+    "Soul Rend",
+    "Sphinx of the Steel Wind",
+    "The Tabernacle at Pendrell Vale",
+    "Time Vault",
+    "Time Walk",
+    "Tinker",
+    "Tolarian Academy",
+    "Tropical Island",
+    "Tundra",
+    "Underground Sea",
+    "Vampiric Tutor",
+    "Yawgmoth's Will"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 10,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90605&d=887874&f=VI",
+  "mainboard": [
+    {
+      "name": "Ancestral Recall",
+      "count": 1
+    },
+    {
+      "name": "Atraxa, Grand Unifier",
+      "count": 2
+    },
+    {
+      "name": "Balance",
+      "count": 1
+    },
+    {
+      "name": "Black Lotus",
+      "count": 1
+    },
+    {
+      "name": "Bolas's Citadel",
+      "count": 1
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 2
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Demonic Tutor",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 3
+    },
+    {
+      "name": "Forbidden Orchard",
+      "count": 4
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Gaea's Blessing",
+      "count": 1
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Mana Crypt",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Manifold Key",
+      "count": 1
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Mox Emerald",
+      "count": 1
+    },
+    {
+      "name": "Mox Jet",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 2
+    },
+    {
+      "name": "Mox Pearl",
+      "count": 1
+    },
+    {
+      "name": "Mox Ruby",
+      "count": 1
+    },
+    {
+      "name": "Mox Sapphire",
+      "count": 1
+    },
+    {
+      "name": "Oath of Druids",
+      "count": 4
+    },
+    {
+      "name": "Paradoxical Outcome",
+      "count": 4
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Sensei's Divining Top",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Time Vault",
+      "count": 1
+    },
+    {
+      "name": "Time Walk",
+      "count": 1
+    },
+    {
+      "name": "Tinker",
+      "count": 1
+    },
+    {
+      "name": "Tolarian Academy",
+      "count": 1
+    },
+    {
+      "name": "Tropical Island",
+      "count": 2
+    },
+    {
+      "name": "Tundra",
+      "count": 1
+    },
+    {
+      "name": "Underground Sea",
+      "count": 2
+    },
+    {
+      "name": "Vampiric Tutor",
+      "count": 1
+    },
+    {
+      "name": "Yawgmoth's Will",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dress Down",
+      "count": 2
+    },
+    {
+      "name": "Hurkyl's Recall",
+      "count": 2
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 4
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 2
+    },
+    {
+      "name": "Nature's Claim",
+      "count": 2
+    },
+    {
+      "name": "Soul Rend",
+      "count": 1
+    },
+    {
+      "name": "Sphinx of the Steel Wind",
+      "count": 1
+    },
+    {
+      "name": "The Tabernacle at Pendrell Vale",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "246f0240132f2284",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 7,
+      "W": 2,
+      "U": 21,
+      "B": 8
+    },
+    "sourceCounts": {
+      "G": 4,
+      "U": 5,
+      "W": 1,
+      "B": 2
+    },
+    "landCount": 15,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forbidden Orchard",
+        "count": 4
+      },
+      {
+        "name": "Boseiju, Who Endures",
+        "count": 2
+      },
+      {
+        "name": "Tropical Island",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 28,
+      "totalCardCount": 41,
+      "unresolvedCardNames": [
+        "Ancestral Recall",
+        "Balance",
+        "Black Lotus",
+        "Mana Crypt",
+        "Mox Emerald",
+        "Mox Jet",
+        "Mox Pearl",
+        "Mox Ruby",
+        "Mox Sapphire",
+        "Time Vault",
+        "Time Walk",
+        "Tinker",
+        "Tolarian Academy"
+      ],
+      "complete": false
+    }
+  },
+  "artCard": "Atraxa, Grand Unifier"
+}

@@ -1,0 +1,234 @@
+{
+  "id": "mtgtop8-91688-896398",
+  "format": "modern",
+  "name": "Reanimator",
+  "archetype": "Reanimator",
+  "colors": [
+    "B",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Abhorrent Oculus",
+    "Archon of Cruelty",
+    "Blood Crypt",
+    "Bloodstained Mire",
+    "Consign to Memory",
+    "Damping Sphere",
+    "Emperor of Bones",
+    "Faithless Looting",
+    "Fatal Push",
+    "Flashback",
+    "Island",
+    "Molten Collapse",
+    "Mystical Dispute",
+    "Obsidian Charmaw",
+    "Persist",
+    "Polluted Delta",
+    "Psychic Frog",
+    "Pyroclasm",
+    "Quantum Riddler",
+    "Raucous Theater",
+    "Scalding Tarn",
+    "Sink into Stupor",
+    "Spell Pierce",
+    "Steam Vents",
+    "Swamp",
+    "Theorix Charm",
+    "Thought Scour",
+    "Thoughtseize",
+    "Undercity Sewers",
+    "Unearth",
+    "Vexing Bauble",
+    "Watery Grave"
+  ],
+  "event": "$2k RCQ @ Game Grid (Lehi, UT)",
+  "date": "2026-10-04",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91688&d=896398&f=MO",
+  "mainboard": [
+    {
+      "name": "Abhorrent Oculus",
+      "count": 4
+    },
+    {
+      "name": "Archon of Cruelty",
+      "count": 4
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 4
+    },
+    {
+      "name": "Emperor of Bones",
+      "count": 4
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 4
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Flashback",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Persist",
+      "count": 4
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 4
+    },
+    {
+      "name": "Psychic Frog",
+      "count": 4
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 1
+    },
+    {
+      "name": "Raucous Theater",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Steam Vents",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Theorix Charm",
+      "count": 2
+    },
+    {
+      "name": "Thought Scour",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 3
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 2
+    },
+    {
+      "name": "Unearth",
+      "count": 3
+    },
+    {
+      "name": "Watery Grave",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 4
+    },
+    {
+      "name": "Damping Sphere",
+      "count": 2
+    },
+    {
+      "name": "Molten Collapse",
+      "count": 1
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 2
+    },
+    {
+      "name": "Obsidian Charmaw",
+      "count": 2
+    },
+    {
+      "name": "Pyroclasm",
+      "count": 2
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "ac49f2025cf10302",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 17,
+      "B": 32,
+      "R": 5
+    },
+    "sourceCounts": {
+      "B": 7,
+      "R": 3,
+      "U": 6
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Bloodstained Mire",
+        "count": 4
+      },
+      {
+        "name": "Polluted Delta",
+        "count": 4
+      },
+      {
+        "name": "Undercity Sewers",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 25,
+      "totalCardCount": 25,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Archon of Cruelty"
+}

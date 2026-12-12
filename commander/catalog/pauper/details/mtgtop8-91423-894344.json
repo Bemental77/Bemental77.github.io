@@ -1,0 +1,162 @@
+{
+  "id": "mtgtop8-91423-894344",
+  "format": "pauper",
+  "name": "Madness Burn",
+  "archetype": "Madness Burn",
+  "colors": [
+    "B",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Cast into the Fire",
+    "Crimson Fleet Commodore",
+    "Faithless Looting",
+    "Fiery Temper",
+    "Fireblast",
+    "Grab the Prize",
+    "Guttersnipe",
+    "Highway Robbery",
+    "Kessig Flamebreather",
+    "Lava Dart",
+    "Lightning Bolt",
+    "Mountain",
+    "Pyroblast",
+    "Red Elemental Blast",
+    "Sazacap's Brew",
+    "Searing Blaze",
+    "Smash to Smithereens",
+    "Sneaky Snacker",
+    "Suplex",
+    "Vandalblast"
+  ],
+  "event": "FNM @ Mont CardShop (Campinas, Brazil)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91423&d=894344&f=PAU",
+  "mainboard": [
+    {
+      "name": "Faithless Looting",
+      "count": 3
+    },
+    {
+      "name": "Fiery Temper",
+      "count": 4
+    },
+    {
+      "name": "Fireblast",
+      "count": 4
+    },
+    {
+      "name": "Grab the Prize",
+      "count": 4
+    },
+    {
+      "name": "Guttersnipe",
+      "count": 4
+    },
+    {
+      "name": "Highway Robbery",
+      "count": 4
+    },
+    {
+      "name": "Kessig Flamebreather",
+      "count": 4
+    },
+    {
+      "name": "Lava Dart",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 19
+    },
+    {
+      "name": "Sazacap's Brew",
+      "count": 2
+    },
+    {
+      "name": "Sneaky Snacker",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Cast into the Fire",
+      "count": 2
+    },
+    {
+      "name": "Crimson Fleet Commodore",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 2
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 3
+    },
+    {
+      "name": "Searing Blaze",
+      "count": 2
+    },
+    {
+      "name": "Smash to Smithereens",
+      "count": 3
+    },
+    {
+      "name": "Suplex",
+      "count": 1
+    },
+    {
+      "name": "Vandalblast",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "2012a01381933953",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 45,
+      "U": 4,
+      "B": 4
+    },
+    "sourceCounts": {
+      "R": 19
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 19
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 12,
+      "totalCardCount": 12,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Fireblast"
+}

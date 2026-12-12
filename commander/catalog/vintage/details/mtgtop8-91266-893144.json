@@ -1,0 +1,197 @@
+{
+  "id": "mtgtop8-91266-893144",
+  "format": "vintage",
+  "name": "Combo Dredge",
+  "archetype": "Combo Dredge",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Grudge",
+    "Archive Trap",
+    "Bazaar of Baghdad",
+    "Bridge from Below",
+    "Cabal Therapy",
+    "Chalice of the Void",
+    "Creeping Chill",
+    "Dread Return",
+    "Force of Vigor",
+    "Gitaxian Probe",
+    "Golgari Grave-Troll",
+    "Golgari Thug",
+    "Grief",
+    "Hollow One",
+    "Ichorid",
+    "Leyline of the Void",
+    "Lion's Eye Diamond",
+    "Lotus Petal",
+    "Mental Misstep",
+    "Mindbreak Trap",
+    "Narcomoeba",
+    "Poxwalkers",
+    "Riftstone Portal",
+    "Serum Powder",
+    "Shambling Shell",
+    "Stinkweed Imp"
+  ],
+  "event": "Romancing the Stones 43 @ Austin (TX)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91266&d=893144&f=VI",
+  "mainboard": [
+    {
+      "name": "Ancient Grudge",
+      "count": 1
+    },
+    {
+      "name": "Bazaar of Baghdad",
+      "count": 4
+    },
+    {
+      "name": "Bridge from Below",
+      "count": 3
+    },
+    {
+      "name": "Cabal Therapy",
+      "count": 4
+    },
+    {
+      "name": "Creeping Chill",
+      "count": 4
+    },
+    {
+      "name": "Dread Return",
+      "count": 3
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Golgari Grave-Troll",
+      "count": 1
+    },
+    {
+      "name": "Golgari Thug",
+      "count": 4
+    },
+    {
+      "name": "Grief",
+      "count": 4
+    },
+    {
+      "name": "Hollow One",
+      "count": 4
+    },
+    {
+      "name": "Ichorid",
+      "count": 4
+    },
+    {
+      "name": "Lion's Eye Diamond",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Narcomoeba",
+      "count": 4
+    },
+    {
+      "name": "Poxwalkers",
+      "count": 3
+    },
+    {
+      "name": "Riftstone Portal",
+      "count": 1
+    },
+    {
+      "name": "Serum Powder",
+      "count": 4
+    },
+    {
+      "name": "Shambling Shell",
+      "count": 4
+    },
+    {
+      "name": "Stinkweed Imp",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Archive Trap",
+      "count": 3
+    },
+    {
+      "name": "Chalice of the Void",
+      "count": 1
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 4
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 4
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "9991b7016ce3c520",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 1,
+      "B": 50,
+      "U": 6,
+      "G": 5
+    },
+    "sourceCounts": {},
+    "landCount": 5,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Bazaar of Baghdad",
+        "count": 4
+      },
+      {
+        "name": "Riftstone Portal",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Hollow One"
+}

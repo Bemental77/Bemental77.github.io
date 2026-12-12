@@ -1,0 +1,209 @@
+{
+  "id": "mtgtop8-91253-893049",
+  "format": "modern",
+  "name": "Esper Blink",
+  "archetype": "Esper Blink",
+  "colors": [
+    "B",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Arid Mesa",
+    "Clarion Conqueror",
+    "Consign to Memory",
+    "Ephemerate",
+    "Fatal Push",
+    "Godless Shrine",
+    "Guide of Souls",
+    "Haliya, Guided by Light",
+    "Hallowed Fountain",
+    "Marsh Flats",
+    "Meticulous Archive",
+    "Ocelot Pride",
+    "Phelia, Exuberant Shepherd",
+    "Plains",
+    "Quantum Riddler",
+    "Rest in Peace",
+    "Sanctifier en-Vec",
+    "Shadowy Backstreet",
+    "Solitude",
+    "Spider-Sense",
+    "Springleaf Drum",
+    "Starfield Shepherd",
+    "Teferi, Time Raveler",
+    "Thoughtseize",
+    "White Orchid Phantom",
+    "Witch Enchanter",
+    "Wrath of the Skies"
+  ],
+  "event": "MTGO League",
+  "date": "2026-09-25",
+  "placement": 4,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91253&d=893049&f=MO",
+  "mainboard": [
+    {
+      "name": "Arid Mesa",
+      "count": 4
+    },
+    {
+      "name": "Ephemerate",
+      "count": 3
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 2
+    },
+    {
+      "name": "Guide of Souls",
+      "count": 4
+    },
+    {
+      "name": "Haliya, Guided by Light",
+      "count": 2
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 2
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 4
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 1
+    },
+    {
+      "name": "Ocelot Pride",
+      "count": 4
+    },
+    {
+      "name": "Phelia, Exuberant Shepherd",
+      "count": 3
+    },
+    {
+      "name": "Plains",
+      "count": 3
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 4
+    },
+    {
+      "name": "Shadowy Backstreet",
+      "count": 1
+    },
+    {
+      "name": "Solitude",
+      "count": 4
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 3
+    },
+    {
+      "name": "Starfield Shepherd",
+      "count": 3
+    },
+    {
+      "name": "Teferi, Time Raveler",
+      "count": 2
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Witch Enchanter",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Clarion Conqueror",
+      "count": 3
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 4
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 2
+    },
+    {
+      "name": "Sanctifier en-Vec",
+      "count": 2
+    },
+    {
+      "name": "Spider-Sense",
+      "count": 1
+    },
+    {
+      "name": "White Orchid Phantom",
+      "count": 2
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "a78151a1fa280d2a",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 35,
+      "B": 8,
+      "U": 10
+    },
+    "sourceCounts": {
+      "B": 3,
+      "W": 9,
+      "U": 3
+    },
+    "landCount": 17,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Arid Mesa",
+        "count": 4
+      },
+      {
+        "name": "Marsh Flats",
+        "count": 4
+      },
+      {
+        "name": "Plains",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Quantum Riddler"
+}

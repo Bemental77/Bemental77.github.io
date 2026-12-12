@@ -1,0 +1,299 @@
+{
+  "id": "mtgtop8-88974-875373",
+  "format": "vintage",
+  "name": "Esper Control",
+  "archetype": "Esper Control",
+  "colors": [
+    "B",
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancestral Recall",
+    "Balance",
+    "Black Lotus",
+    "Brainstorm",
+    "Consign to Memory",
+    "Containment Priest",
+    "Demonic Tutor",
+    "Flooded Strand",
+    "Force of Negation",
+    "Force of Will",
+    "Gitaxian Probe",
+    "Hurkyl's Recall",
+    "Lórien Revealed",
+    "Marsh Flats",
+    "Mental Misstep",
+    "Mox Jet",
+    "Mox Pearl",
+    "Mox Sapphire",
+    "Mystical Dispute",
+    "Nihil Spellbomb",
+    "Orcish Bowmasters",
+    "Polluted Delta",
+    "Scrubland",
+    "Seal of Cleansing",
+    "Sheoldred's Edict",
+    "Snapcaster Mage",
+    "Spell Pierce",
+    "Stony Silence",
+    "Strip Mine",
+    "Surgical Extraction",
+    "Swords to Plowshares",
+    "Thoughtseize",
+    "Time Walk",
+    "Timetwister",
+    "Tundra",
+    "Underground Sea",
+    "Urza's Saga",
+    "Vampiric Tutor",
+    "Vexing Bauble",
+    "Wan Shi Tong, Librarian",
+    "Wasteland"
+  ],
+  "event": "God of Vintage Trial @ TC (Tokyo, Japan)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=88974&d=875373&f=VI",
+  "mainboard": [
+    {
+      "name": "Ancestral Recall",
+      "count": 1
+    },
+    {
+      "name": "Black Lotus",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Demonic Tutor",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 2
+    },
+    {
+      "name": "Force of Negation",
+      "count": 4
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 4
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 2
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Mox Jet",
+      "count": 1
+    },
+    {
+      "name": "Mox Pearl",
+      "count": 1
+    },
+    {
+      "name": "Mox Sapphire",
+      "count": 1
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 4
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 2
+    },
+    {
+      "name": "Scrubland",
+      "count": 1
+    },
+    {
+      "name": "Seal of Cleansing",
+      "count": 1
+    },
+    {
+      "name": "Snapcaster Mage",
+      "count": 4
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Strip Mine",
+      "count": 1
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 3
+    },
+    {
+      "name": "Time Walk",
+      "count": 1
+    },
+    {
+      "name": "Timetwister",
+      "count": 1
+    },
+    {
+      "name": "Tundra",
+      "count": 4
+    },
+    {
+      "name": "Underground Sea",
+      "count": 3
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Vampiric Tutor",
+      "count": 1
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 1
+    },
+    {
+      "name": "Wasteland",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Balance",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 1
+    },
+    {
+      "name": "Containment Priest",
+      "count": 2
+    },
+    {
+      "name": "Hurkyl's Recall",
+      "count": 1
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 1
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Sheoldred's Edict",
+      "count": 2
+    },
+    {
+      "name": "Stony Silence",
+      "count": 1
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 1
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "8d62571ae765bda5",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 39,
+      "B": 6,
+      "W": 4
+    },
+    "sourceCounts": {
+      "B": 4,
+      "W": 5,
+      "C": 3,
+      "U": 7
+    },
+    "landCount": 17,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Tundra",
+        "count": 4
+      },
+      {
+        "name": "Underground Sea",
+        "count": 3
+      },
+      {
+        "name": "Flooded Strand",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 26,
+      "totalCardCount": 32,
+      "unresolvedCardNames": [
+        "Ancestral Recall",
+        "Black Lotus",
+        "Mox Jet",
+        "Mox Pearl",
+        "Mox Sapphire",
+        "Time Walk"
+      ],
+      "complete": false
+    }
+  },
+  "artCard": "Force of Will"
+}

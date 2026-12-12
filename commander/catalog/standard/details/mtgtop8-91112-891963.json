@@ -1,0 +1,240 @@
+{
+  "id": "mtgtop8-91112-891963",
+  "format": "standard",
+  "name": "Jund Sacrifice",
+  "archetype": "Jund Sacrifice",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Biotech Specialist",
+    "Blazemire Verge",
+    "Blooming Marsh",
+    "Callous Inspector",
+    "Dauntless Scrapbot",
+    "Deadly Precision",
+    "Deathcap Glade",
+    "Duress",
+    "Fanatical Offering",
+    "Forest",
+    "Fountainport",
+    "Gene Pollinator",
+    "Greedy Freebooter",
+    "Insidious Fungus",
+    "Leatherhead, Swamp Stalker",
+    "Lively Dirge",
+    "Obsessive Pursuit",
+    "Ouroboroid",
+    "Overgrown Tomb",
+    "Ral Zarek, Guest Lecturer",
+    "Sentinel of the Nameless City",
+    "Shoot the Sheriff",
+    "Starting Town",
+    "Stir Up Trouble",
+    "Stomping Ground",
+    "Surrak, Elusive Hunter",
+    "Swamp",
+    "The Ooze",
+    "The Sackville-Bagginses",
+    "Umbral Collar Zealot",
+    "Vengeful Tracker",
+    "Vinereap Mentor",
+    "Wastewood Verge"
+  ],
+  "event": "RCQ @ Unbound Games (Colorado Springs, CO)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91112&d=891963&f=ST",
+  "mainboard": [
+    {
+      "name": "Biotech Specialist",
+      "count": 4
+    },
+    {
+      "name": "Blazemire Verge",
+      "count": 1
+    },
+    {
+      "name": "Blooming Marsh",
+      "count": 4
+    },
+    {
+      "name": "Callous Inspector",
+      "count": 3
+    },
+    {
+      "name": "Deadly Precision",
+      "count": 2
+    },
+    {
+      "name": "Deathcap Glade",
+      "count": 2
+    },
+    {
+      "name": "Fanatical Offering",
+      "count": 2
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Fountainport",
+      "count": 1
+    },
+    {
+      "name": "Gene Pollinator",
+      "count": 4
+    },
+    {
+      "name": "Greedy Freebooter",
+      "count": 4
+    },
+    {
+      "name": "Lively Dirge",
+      "count": 4
+    },
+    {
+      "name": "Obsessive Pursuit",
+      "count": 4
+    },
+    {
+      "name": "Ouroboroid",
+      "count": 1
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 3
+    },
+    {
+      "name": "Sentinel of the Nameless City",
+      "count": 1
+    },
+    {
+      "name": "Starting Town",
+      "count": 4
+    },
+    {
+      "name": "Stir Up Trouble",
+      "count": 1
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "The Sackville-Bagginses",
+      "count": 4
+    },
+    {
+      "name": "Umbral Collar Zealot",
+      "count": 3
+    },
+    {
+      "name": "Vinereap Mentor",
+      "count": 1
+    },
+    {
+      "name": "Wastewood Verge",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dauntless Scrapbot",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Insidious Fungus",
+      "count": 1
+    },
+    {
+      "name": "Leatherhead, Swamp Stalker",
+      "count": 1
+    },
+    {
+      "name": "Ral Zarek, Guest Lecturer",
+      "count": 1
+    },
+    {
+      "name": "Shoot the Sheriff",
+      "count": 4
+    },
+    {
+      "name": "Surrak, Elusive Hunter",
+      "count": 1
+    },
+    {
+      "name": "The Ooze",
+      "count": 2
+    },
+    {
+      "name": "Vengeful Tracker",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "5a23137d79da5932",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 4,
+      "G": 12,
+      "B": 28
+    },
+    "sourceCounts": {
+      "B": 12,
+      "R": 5,
+      "G": 15,
+      "C": 1
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Blooming Marsh",
+        "count": 4
+      },
+      {
+        "name": "Starting Town",
+        "count": 4
+      },
+      {
+        "name": "Stomping Ground",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ouroboroid"
+}

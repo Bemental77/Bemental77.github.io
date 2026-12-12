@@ -1,0 +1,204 @@
+{
+  "id": "mtgtop8-91558-895263",
+  "format": "pauper",
+  "name": "Ephemerate",
+  "archetype": "Ephemerate",
+  "colors": [
+    "C",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Archaeomancer",
+    "Azorius Chancery",
+    "Ephemerate",
+    "Ghostly Flicker",
+    "God-Pharaoh's Faithful",
+    "Hydroblast",
+    "Idyllic Beachfront",
+    "Island",
+    "Last Breath",
+    "Lórien Revealed",
+    "Molten Tributary",
+    "Mountain",
+    "Mulldrifter",
+    "Murmuring Mystic",
+    "Negate",
+    "Perilous Landscape",
+    "Plains",
+    "Plunder the Trollshaws",
+    "Preordain",
+    "Pyroblast",
+    "Remove Soul",
+    "Snap",
+    "Stonehorn Dignitary",
+    "Sunscape Familiar",
+    "Thraben Charm",
+    "Vandalblast"
+  ],
+  "event": "Bristol League: Autumn '26 - Stage 6 @ Shredenhams (Bristol, United Kingdom)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91558&d=895263&f=PAU",
+  "mainboard": [
+    {
+      "name": "Archaeomancer",
+      "count": 3
+    },
+    {
+      "name": "Azorius Chancery",
+      "count": 3
+    },
+    {
+      "name": "Ephemerate",
+      "count": 3
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "God-Pharaoh's Faithful",
+      "count": 4
+    },
+    {
+      "name": "Idyllic Beachfront",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 7
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 4
+    },
+    {
+      "name": "Molten Tributary",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 4
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 2
+    },
+    {
+      "name": "Negate",
+      "count": 3
+    },
+    {
+      "name": "Perilous Landscape",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Plunder the Trollshaws",
+      "count": 3
+    },
+    {
+      "name": "Preordain",
+      "count": 4
+    },
+    {
+      "name": "Remove Soul",
+      "count": 2
+    },
+    {
+      "name": "Snap",
+      "count": 4
+    },
+    {
+      "name": "Sunscape Familiar",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Hydroblast",
+      "count": 4
+    },
+    {
+      "name": "Last Breath",
+      "count": 2
+    },
+    {
+      "name": "Pyroblast",
+      "count": 3
+    },
+    {
+      "name": "Stonehorn Dignitary",
+      "count": 2
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 1
+    },
+    {
+      "name": "Vandalblast",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "d5c35d1996d2dabb",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 37,
+      "W": 11
+    },
+    "sourceCounts": {
+      "U": 12,
+      "W": 6,
+      "R": 2,
+      "C": 4
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 7
+      },
+      {
+        "name": "Perilous Landscape",
+        "count": 4
+      },
+      {
+        "name": "Azorius Chancery",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lórien Revealed"
+}

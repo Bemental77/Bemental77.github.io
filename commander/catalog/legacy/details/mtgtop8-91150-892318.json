@@ -1,0 +1,251 @@
+{
+  "id": "mtgtop8-91150-892318",
+  "format": "legacy",
+  "name": "BW Death & Taxes",
+  "archetype": "BW Death & Taxes",
+  "colors": [
+    "B",
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aether Vial",
+    "Arid Mesa",
+    "Canoptek Scarab Swarm",
+    "Containment Priest",
+    "Disruptor Flute",
+    "Duress",
+    "Erode",
+    "Faerie Macabre",
+    "Flagstones of Trokair",
+    "Flickerwisp",
+    "Flooded Strand",
+    "Karakas",
+    "Lion Sash",
+    "Marsh Flats",
+    "Meteor Sword",
+    "Orcish Bowmasters",
+    "Overlord of the Balemurk",
+    "Phelia, Exuberant Shepherd",
+    "Plains",
+    "Pre-War Formalwear",
+    "Prismatic Vista",
+    "Recruiter of the Guard",
+    "Scrubland",
+    "Shadowy Backstreet",
+    "Skyclave Apparition",
+    "Solitude",
+    "Stoneforge Mystic",
+    "Surgical Extraction",
+    "Swamp",
+    "Swords to Plowshares",
+    "Thoughtseize",
+    "Wasteland",
+    "White Orchid Phantom",
+    "Windswept Heath",
+    "Witch Enchanter",
+    "Wrath of the Skies"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91150&d=892318&f=LE",
+  "mainboard": [
+    {
+      "name": "Aether Vial",
+      "count": 4
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 1
+    },
+    {
+      "name": "Canoptek Scarab Swarm",
+      "count": 1
+    },
+    {
+      "name": "Flagstones of Trokair",
+      "count": 1
+    },
+    {
+      "name": "Flickerwisp",
+      "count": 2
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Karakas",
+      "count": 4
+    },
+    {
+      "name": "Lion Sash",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 4
+    },
+    {
+      "name": "Meteor Sword",
+      "count": 1
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 1
+    },
+    {
+      "name": "Overlord of the Balemurk",
+      "count": 4
+    },
+    {
+      "name": "Phelia, Exuberant Shepherd",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 6
+    },
+    {
+      "name": "Pre-War Formalwear",
+      "count": 2
+    },
+    {
+      "name": "Prismatic Vista",
+      "count": 4
+    },
+    {
+      "name": "Recruiter of the Guard",
+      "count": 4
+    },
+    {
+      "name": "Scrubland",
+      "count": 2
+    },
+    {
+      "name": "Shadowy Backstreet",
+      "count": 2
+    },
+    {
+      "name": "Skyclave Apparition",
+      "count": 3
+    },
+    {
+      "name": "Solitude",
+      "count": 4
+    },
+    {
+      "name": "Stoneforge Mystic",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 4
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    },
+    {
+      "name": "White Orchid Phantom",
+      "count": 4
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 1
+    },
+    {
+      "name": "Witch Enchanter",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Containment Priest",
+      "count": 1
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Erode",
+      "count": 2
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 3
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 1
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "6d4ca9b12a362016",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 47,
+      "B": 13
+    },
+    "sourceCounts": {
+      "W": 15,
+      "B": 5,
+      "C": 4
+    },
+    "landCount": 31,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 6
+      },
+      {
+        "name": "Karakas",
+        "count": 4
+      },
+      {
+        "name": "Marsh Flats",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 29,
+      "totalCardCount": 29,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Meteor Sword"
+}

@@ -1,0 +1,192 @@
+{
+  "id": "mtgtop8-85110-846497",
+  "format": "standard",
+  "name": "Big Black Deck",
+  "archetype": "Big Black Deck",
+  "colors": [
+    "B",
+    "C"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Bitter Triumph",
+    "Bloodletter of Aclazotz",
+    "Cavern of Souls",
+    "Cruelclaw's Heist",
+    "Day of Black Sun",
+    "Deadly Cover-Up",
+    "Deceit",
+    "Deep-Cavern Bat",
+    "Duress",
+    "Firdoch Core",
+    "Lord Skitter, Sewer King",
+    "Realm of Koh",
+    "Requiting Hex",
+    "Shoot the Sheriff",
+    "Soulstone Sanctuary",
+    "Strategic Betrayal",
+    "Swamp",
+    "The Darkness Crystal",
+    "The End",
+    "Tragedy Feaster",
+    "Unholy Annex / Ritual Chamber",
+    "Unstoppable Slasher",
+    "Virtue of Persistence"
+  ],
+  "event": "FNM @ Infinity Hobbies (Las Piñas, Philippines)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=85110&d=846497&f=ST",
+  "mainboard": [
+    {
+      "name": "Bitter Triumph",
+      "count": 2
+    },
+    {
+      "name": "Bloodletter of Aclazotz",
+      "count": 3
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Day of Black Sun",
+      "count": 3
+    },
+    {
+      "name": "Deadly Cover-Up",
+      "count": 3
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Firdoch Core",
+      "count": 4
+    },
+    {
+      "name": "Realm of Koh",
+      "count": 3
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 3
+    },
+    {
+      "name": "Shoot the Sheriff",
+      "count": 2
+    },
+    {
+      "name": "Soulstone Sanctuary",
+      "count": 3
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 18
+    },
+    {
+      "name": "The Darkness Crystal",
+      "count": 1
+    },
+    {
+      "name": "The End",
+      "count": 1
+    },
+    {
+      "name": "Unholy Annex / Ritual Chamber",
+      "count": 4
+    },
+    {
+      "name": "Unstoppable Slasher",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Cruelclaw's Heist",
+      "count": 2
+    },
+    {
+      "name": "Deceit",
+      "count": 2
+    },
+    {
+      "name": "Deep-Cavern Bat",
+      "count": 3
+    },
+    {
+      "name": "Lord Skitter, Sewer King",
+      "count": 2
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 1
+    },
+    {
+      "name": "The End",
+      "count": 1
+    },
+    {
+      "name": "Tragedy Feaster",
+      "count": 3
+    },
+    {
+      "name": "Virtue of Persistence",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "bbcab804c2c604bb",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C"
+    ],
+    "pipCounts": {
+      "B": 53
+    },
+    "sourceCounts": {
+      "B": 21,
+      "C": 3
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 18
+      },
+      {
+        "name": "Realm of Koh",
+        "count": 3
+      },
+      {
+        "name": "Soulstone Sanctuary",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-card-artifact+local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Deadly Cover-Up"
+}

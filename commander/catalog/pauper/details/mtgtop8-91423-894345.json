@@ -1,0 +1,161 @@
+{
+  "id": "mtgtop8-91423-894345",
+  "format": "pauper",
+  "name": "Mono Blue Delver",
+  "archetype": "Mono Blue Delver",
+  "colors": [
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Artful Dodge",
+    "Blue Elemental Blast",
+    "Boomerang",
+    "Brainstorm",
+    "Counterspell",
+    "Cryptic Serpent",
+    "Deep Analysis",
+    "Delver of Secrets",
+    "Dispel",
+    "Force Spike",
+    "Hydroblast",
+    "Island",
+    "Lórien Revealed",
+    "Mental Note",
+    "Piracy Charm",
+    "Ponder",
+    "Sleep of the Dead",
+    "Spell Pierce",
+    "Steel Sabotage",
+    "Thought Scour",
+    "Tolarian Terror"
+  ],
+  "event": "FNM @ Mont CardShop (Campinas, Brazil)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91423&d=894345&f=PAU",
+  "mainboard": [
+    {
+      "name": "Artful Dodge",
+      "count": 2
+    },
+    {
+      "name": "Boomerang",
+      "count": 2
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Counterspell",
+      "count": 4
+    },
+    {
+      "name": "Cryptic Serpent",
+      "count": 4
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Delver of Secrets",
+      "count": 4
+    },
+    {
+      "name": "Force Spike",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 15
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 4
+    },
+    {
+      "name": "Mental Note",
+      "count": 4
+    },
+    {
+      "name": "Ponder",
+      "count": 2
+    },
+    {
+      "name": "Sleep of the Dead",
+      "count": 2
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Thought Scour",
+      "count": 4
+    },
+    {
+      "name": "Tolarian Terror",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Blue Elemental Blast",
+      "count": 2
+    },
+    {
+      "name": "Dispel",
+      "count": 3
+    },
+    {
+      "name": "Hydroblast",
+      "count": 4
+    },
+    {
+      "name": "Piracy Charm",
+      "count": 3
+    },
+    {
+      "name": "Steel Sabotage",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "b52f9e104ddf7e47",
+  "manaProfile": {
+    "colors": [
+      "U"
+    ],
+    "pipCounts": {
+      "U": 59
+    },
+    "sourceCounts": {
+      "U": 15
+    },
+    "landCount": 15,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 15
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 16,
+      "totalCardCount": 16,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Cryptic Serpent"
+}

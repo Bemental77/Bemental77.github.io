@@ -1,0 +1,235 @@
+{
+  "id": "mtgtop8-89834-881763",
+  "format": "pioneer",
+  "name": "Devotion to Simic",
+  "archetype": "Devotion to Simic",
+  "colors": [
+    "B",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Agatha's Soul Cauldron",
+    "Archdruid's Charm",
+    "Badgermole Cub",
+    "Barkchannel Pathway",
+    "Botanical Sanctum",
+    "Breeding Pool",
+    "Caelorna, Coral Tyrant",
+    "Circle of Dreams Druid",
+    "Craterhoof Behemoth",
+    "Dundoolin Weaver",
+    "Elder Gargaroth",
+    "Elvish Mystic",
+    "Emeritus of Abundance",
+    "Enduring Vitality",
+    "Fiend Artisan",
+    "Forest",
+    "Formidable Speaker",
+    "Keen-Eyed Curator",
+    "Kraul Harpooner",
+    "Llanowar Elves",
+    "Nature's Rhythm",
+    "Nissa, Who Shakes the World",
+    "Nykthos, Shrine to Nyx",
+    "Quantum Riddler",
+    "Repulsive Mutation",
+    "Scavenging Ooze",
+    "Setessan Petitioner",
+    "Shang-Chi, Master of Kung Fu",
+    "Surrak, Elusive Hunter",
+    "The Unbeatable Squirrel Girl",
+    "Thrun, Breaker of Silence",
+    "Yavimaya Coast"
+  ],
+  "event": "Summer Sun's Zenith Qualifier @ TC (Tokyo, Japan)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89834&d=881763&f=PI",
+  "mainboard": [
+    {
+      "name": "Badgermole Cub",
+      "count": 4
+    },
+    {
+      "name": "Barkchannel Pathway",
+      "count": 4
+    },
+    {
+      "name": "Botanical Sanctum",
+      "count": 4
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 4
+    },
+    {
+      "name": "Circle of Dreams Druid",
+      "count": 1
+    },
+    {
+      "name": "Craterhoof Behemoth",
+      "count": 1
+    },
+    {
+      "name": "Elder Gargaroth",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 4
+    },
+    {
+      "name": "Enduring Vitality",
+      "count": 4
+    },
+    {
+      "name": "Fiend Artisan",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 4
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 2
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 4
+    },
+    {
+      "name": "Nature's Rhythm",
+      "count": 4
+    },
+    {
+      "name": "Nissa, Who Shakes the World",
+      "count": 1
+    },
+    {
+      "name": "Nykthos, Shrine to Nyx",
+      "count": 2
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 3
+    },
+    {
+      "name": "Shang-Chi, Master of Kung Fu",
+      "count": 4
+    },
+    {
+      "name": "The Unbeatable Squirrel Girl",
+      "count": 1
+    },
+    {
+      "name": "Yavimaya Coast",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Agatha's Soul Cauldron",
+      "count": 1
+    },
+    {
+      "name": "Archdruid's Charm",
+      "count": 2
+    },
+    {
+      "name": "Caelorna, Coral Tyrant",
+      "count": 1
+    },
+    {
+      "name": "Dundoolin Weaver",
+      "count": 1
+    },
+    {
+      "name": "Emeritus of Abundance",
+      "count": 1
+    },
+    {
+      "name": "Keen-Eyed Curator",
+      "count": 1
+    },
+    {
+      "name": "Kraul Harpooner",
+      "count": 1
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 1
+    },
+    {
+      "name": "Repulsive Mutation",
+      "count": 2
+    },
+    {
+      "name": "Scavenging Ooze",
+      "count": 1
+    },
+    {
+      "name": "Setessan Petitioner",
+      "count": 1
+    },
+    {
+      "name": "Surrak, Elusive Hunter",
+      "count": 1
+    },
+    {
+      "name": "Thrun, Breaker of Silence",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "82d810fdb9a87cf3",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 55,
+      "B": 8,
+      "U": 6
+    },
+    "sourceCounts": {
+      "G": 16,
+      "U": 12
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Barkchannel Pathway",
+        "count": 4
+      },
+      {
+        "name": "Botanical Sanctum",
+        "count": 4
+      },
+      {
+        "name": "Breeding Pool",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Craterhoof Behemoth"
+}

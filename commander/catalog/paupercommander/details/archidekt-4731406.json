@@ -1,0 +1,483 @@
+{
+  "id": "archidekt-4731406",
+  "format": "paupercommander",
+  "name": "Black Green Elves - Pauper Commander (PDH)",
+  "archetype": "Black Green Elves - Pauper Commander (PDH)",
+  "colors": [
+    "B",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abomination of Llanowar",
+    "Arbor Elf",
+    "Birchlore Rangers",
+    "Bojuka Bog",
+    "Boreal Druid",
+    "Brokers Hideout",
+    "Cabaretti Courtyard",
+    "Command Tower",
+    "Commune with the Gods",
+    "Copperhorn Scout",
+    "Deadly Dispute",
+    "Devoted Druid",
+    "Doom Blade",
+    "Elven Farsight",
+    "Elves of Deep Shadow",
+    "Elvish Eulogist",
+    "Elvish Herder",
+    "Elvish Lyrist",
+    "Elvish Mystic",
+    "Elvish Vanguard",
+    "Elvish Visionary",
+    "Essence Warden",
+    "Evolution Witness",
+    "Eyeblight Massacre",
+    "Eyeblight's Ending",
+    "Farhaven Elf",
+    "Feed the Swarm",
+    "Forest",
+    "Fyndhorn Elves",
+    "Gilt-Leaf Ambush",
+    "Go for the Throat",
+    "Golgari Rot Farm",
+    "Grapple with the Past",
+    "Grisly Salvage",
+    "Haunted Mire",
+    "Heart Warden",
+    "Ivy Lane Denizen",
+    "Jaspera Sentinel",
+    "Jungle Hollow",
+    "Lead the Stampede",
+    "Leaf Gilder",
+    "Lignify",
+    "Llanowar Elves",
+    "Llanowar Visionary",
+    "Lys Alana Huntmaster",
+    "Masked Vandal",
+    "Master Chef",
+    "Moment's Peace",
+    "Multani's Acolyte",
+    "Nameless Inversion",
+    "Nature's Claim",
+    "Nettle Sentinel",
+    "Night's Whisper",
+    "Oubliette",
+    "Path of Ancestry",
+    "Presence of Gond",
+    "Priest of Titania",
+    "Quirion Ranger",
+    "Raise the Draugr",
+    "Ram Through",
+    "Reclaim",
+    "Roots of Wisdom",
+    "Seeker of Skybreak",
+    "Snuff Out",
+    "Springleaf Drum",
+    "Swamp",
+    "Sylvan Ranger",
+    "Tamiyo's Safekeeping",
+    "Tangle",
+    "Taunting Elf",
+    "Timberwatch Elf",
+    "Unearth",
+    "Vorrac Battlehorns",
+    "Weatherseed Elf",
+    "Wellwisher",
+    "Winding Way",
+    "Wirewood Herald",
+    "Witherbloom Campus",
+    "Wood Elves",
+    "Woodland Chasm",
+    "You Meet in a Tavern"
+  ],
+  "event": "Archidekt",
+  "date": "2024-07-27",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4731406",
+  "mainboard": [
+    {
+      "name": "Arbor Elf",
+      "count": 1
+    },
+    {
+      "name": "Birchlore Rangers",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Boreal Druid",
+      "count": 1
+    },
+    {
+      "name": "Brokers Hideout",
+      "count": 1
+    },
+    {
+      "name": "Cabaretti Courtyard",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commune with the Gods",
+      "count": 1
+    },
+    {
+      "name": "Copperhorn Scout",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Devoted Druid",
+      "count": 1
+    },
+    {
+      "name": "Doom Blade",
+      "count": 1
+    },
+    {
+      "name": "Elven Farsight",
+      "count": 1
+    },
+    {
+      "name": "Elves of Deep Shadow",
+      "count": 1
+    },
+    {
+      "name": "Elvish Eulogist",
+      "count": 1
+    },
+    {
+      "name": "Elvish Herder",
+      "count": 1
+    },
+    {
+      "name": "Elvish Lyrist",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Elvish Vanguard",
+      "count": 1
+    },
+    {
+      "name": "Elvish Visionary",
+      "count": 1
+    },
+    {
+      "name": "Essence Warden",
+      "count": 1
+    },
+    {
+      "name": "Evolution Witness",
+      "count": 1
+    },
+    {
+      "name": "Eyeblight Massacre",
+      "count": 1
+    },
+    {
+      "name": "Eyeblight's Ending",
+      "count": 1
+    },
+    {
+      "name": "Farhaven Elf",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 13
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 1
+    },
+    {
+      "name": "Gilt-Leaf Ambush",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Golgari Rot Farm",
+      "count": 1
+    },
+    {
+      "name": "Grapple with the Past",
+      "count": 1
+    },
+    {
+      "name": "Grisly Salvage",
+      "count": 1
+    },
+    {
+      "name": "Haunted Mire",
+      "count": 1
+    },
+    {
+      "name": "Heart Warden",
+      "count": 1
+    },
+    {
+      "name": "Ivy Lane Denizen",
+      "count": 1
+    },
+    {
+      "name": "Jaspera Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Jungle Hollow",
+      "count": 1
+    },
+    {
+      "name": "Lead the Stampede",
+      "count": 1
+    },
+    {
+      "name": "Leaf Gilder",
+      "count": 1
+    },
+    {
+      "name": "Lignify",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Visionary",
+      "count": 1
+    },
+    {
+      "name": "Lys Alana Huntmaster",
+      "count": 1
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 1
+    },
+    {
+      "name": "Master Chef",
+      "count": 1
+    },
+    {
+      "name": "Moment's Peace",
+      "count": 1
+    },
+    {
+      "name": "Multani's Acolyte",
+      "count": 1
+    },
+    {
+      "name": "Nameless Inversion",
+      "count": 1
+    },
+    {
+      "name": "Nature's Claim",
+      "count": 1
+    },
+    {
+      "name": "Nettle Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Oubliette",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Presence of Gond",
+      "count": 1
+    },
+    {
+      "name": "Priest of Titania",
+      "count": 1
+    },
+    {
+      "name": "Quirion Ranger",
+      "count": 1
+    },
+    {
+      "name": "Raise the Draugr",
+      "count": 1
+    },
+    {
+      "name": "Ram Through",
+      "count": 1
+    },
+    {
+      "name": "Reclaim",
+      "count": 1
+    },
+    {
+      "name": "Roots of Wisdom",
+      "count": 1
+    },
+    {
+      "name": "Seeker of Skybreak",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 8
+    },
+    {
+      "name": "Sylvan Ranger",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Tangle",
+      "count": 1
+    },
+    {
+      "name": "Taunting Elf",
+      "count": 1
+    },
+    {
+      "name": "Timberwatch Elf",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Vorrac Battlehorns",
+      "count": 1
+    },
+    {
+      "name": "Weatherseed Elf",
+      "count": 1
+    },
+    {
+      "name": "Wellwisher",
+      "count": 1
+    },
+    {
+      "name": "Winding Way",
+      "count": 1
+    },
+    {
+      "name": "Wirewood Herald",
+      "count": 1
+    },
+    {
+      "name": "Witherbloom Campus",
+      "count": 1
+    },
+    {
+      "name": "Wood Elves",
+      "count": 1
+    },
+    {
+      "name": "Woodland Chasm",
+      "count": 1
+    },
+    {
+      "name": "You Meet in a Tavern",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Abomination of Llanowar",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Aggro",
+    "Commander Matters",
+    "Creatures",
+    "Elves",
+    "Graveyard",
+    "Midrange",
+    "Toolbox",
+    "Voltron",
+    "Zoo",
+    "by resmustang"
+  ],
+  "hash": "91ec507ffe113a37",
+  "viewCount": 7720,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 57,
+      "B": 15
+    },
+    "sourceCounts": {
+      "B": 14,
+      "G": 18
+    },
+    "landCount": 31,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 13
+      },
+      {
+        "name": "Swamp",
+        "count": 8
+      },
+      {
+        "name": "Bojuka Bog",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 80,
+      "totalCardCount": 80,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Eyeblight Massacre"
+}

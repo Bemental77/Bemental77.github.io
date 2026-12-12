@@ -1,0 +1,232 @@
+{
+  "id": "mtgtop8-90990-891002",
+  "format": "modern",
+  "name": "UR Aggro",
+  "archetype": "UR Aggro",
+  "colors": [
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Academic Dispute",
+    "Arid Mesa",
+    "Bloodstained Mire",
+    "Boomerang Basics",
+    "Consign to Memory",
+    "Cori-Steel Cutter",
+    "Dragon's Rage Channeler",
+    "Firebending Lesson",
+    "Island",
+    "It'll Quench Ya!",
+    "Lava Dart",
+    "Lightning Bolt",
+    "Mishra's Bauble",
+    "Monastery Swiftspear",
+    "Mountain",
+    "Mystical Dispute",
+    "Origin of Metalbending",
+    "Preordain",
+    "Ragavan, Nimble Pilferer",
+    "Redirect Lightning",
+    "Scalding Tarn",
+    "Shattering Spree",
+    "Spell Pierce",
+    "Spell Snare",
+    "Steam Vents",
+    "Stomping Ground",
+    "Stormchaser's Talent",
+    "Surgical Extraction",
+    "Thundering Falls",
+    "Unholy Heat",
+    "Wooded Foothills"
+  ],
+  "event": "MTGO League",
+  "date": "2026-09-18",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90990&d=891002&f=MO",
+  "mainboard": [
+    {
+      "name": "Academic Dispute",
+      "count": 4
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 2
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 2
+    },
+    {
+      "name": "Boomerang Basics",
+      "count": 3
+    },
+    {
+      "name": "Cori-Steel Cutter",
+      "count": 4
+    },
+    {
+      "name": "Dragon's Rage Channeler",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Lava Dart",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 4
+    },
+    {
+      "name": "Monastery Swiftspear",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 2
+    },
+    {
+      "name": "Preordain",
+      "count": 4
+    },
+    {
+      "name": "Ragavan, Nimble Pilferer",
+      "count": 3
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 3
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 1
+    },
+    {
+      "name": "Stormchaser's Talent",
+      "count": 4
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Boomerang Basics",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Firebending Lesson",
+      "count": 1
+    },
+    {
+      "name": "It'll Quench Ya!",
+      "count": 1
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 1
+    },
+    {
+      "name": "Origin of Metalbending",
+      "count": 1
+    },
+    {
+      "name": "Redirect Lightning",
+      "count": 1
+    },
+    {
+      "name": "Shattering Spree",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Spell Snare",
+      "count": 1
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 1
+    },
+    {
+      "name": "Unholy Heat",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "05527548ed78e29c",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 27,
+      "U": 11
+    },
+    "sourceCounts": {
+      "U": 5,
+      "R": 7,
+      "G": 1
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Scalding Tarn",
+        "count": 4
+      },
+      {
+        "name": "Steam Vents",
+        "count": 3
+      },
+      {
+        "name": "Arid Mesa",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Cori-Steel Cutter"
+}

@@ -1,0 +1,303 @@
+{
+  "id": "archidekt-2808436",
+  "format": "paupercommander",
+  "name": "Rat King",
+  "archetype": "Rat King",
+  "colors": [
+    "B",
+    "C"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Alchemist's Gift",
+    "Arcane Signet",
+    "Barren Moor",
+    "Blessing of Leeches",
+    "Bojuka Bog",
+    "Butcher's Glee",
+    "Cabal Ritual",
+    "Cast Down",
+    "Charcoal Diamond",
+    "Commander's Sphere",
+    "Crypt Rats",
+    "Dark Ritual",
+    "Defile",
+    "Dirge of Dread",
+    "Doom Blade",
+    "Echoing Return",
+    "Eternal Thirst",
+    "Fellwar Stone",
+    "Geth's Verdict",
+    "Gray Merchant of Asphodel",
+    "Haunted Fengraf",
+    "Hymn to Tourach",
+    "Mortuary Mire",
+    "Night's Whisper",
+    "Opal Palace",
+    "Oubliette",
+    "Pack's Disdain",
+    "Path of Ancestry",
+    "Polluted Mire",
+    "Quicksand",
+    "Raise the Draugr",
+    "Read the Bones",
+    "Relentless Rats",
+    "Return to Action",
+    "Rush of Vitality",
+    "Sign in Blood",
+    "Snuff Out",
+    "Star Compass",
+    "Succumb to Temptation",
+    "Swamp",
+    "Syphon Mind",
+    "Thorn of the Black Rose",
+    "Unearth",
+    "Vendetta",
+    "Victim of Night",
+    "Wail of the Nim",
+    "Witch's Cottage"
+  ],
+  "event": "Archidekt",
+  "date": "2022-12-10",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/2808436",
+  "mainboard": [
+    {
+      "name": "Alchemist's Gift",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Blessing of Leeches",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Butcher's Glee",
+      "count": 1
+    },
+    {
+      "name": "Cabal Ritual",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Charcoal Diamond",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Defile",
+      "count": 1
+    },
+    {
+      "name": "Dirge of Dread",
+      "count": 1
+    },
+    {
+      "name": "Doom Blade",
+      "count": 1
+    },
+    {
+      "name": "Echoing Return",
+      "count": 1
+    },
+    {
+      "name": "Eternal Thirst",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Geth's Verdict",
+      "count": 1
+    },
+    {
+      "name": "Gray Merchant of Asphodel",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Hymn to Tourach",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Oubliette",
+      "count": 1
+    },
+    {
+      "name": "Pack's Disdain",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Polluted Mire",
+      "count": 1
+    },
+    {
+      "name": "Quicksand",
+      "count": 1
+    },
+    {
+      "name": "Raise the Draugr",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Relentless Rats",
+      "count": 31
+    },
+    {
+      "name": "Return to Action",
+      "count": 1
+    },
+    {
+      "name": "Rush of Vitality",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Star Compass",
+      "count": 1
+    },
+    {
+      "name": "Succumb to Temptation",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 24
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Vendetta",
+      "count": 1
+    },
+    {
+      "name": "Victim of Night",
+      "count": 1
+    },
+    {
+      "name": "Wail of the Nim",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Crypt Rats",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by fogfrogdude67"
+  ],
+  "hash": "53b3d2dfee820502",
+  "viewCount": 2148,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C"
+    ],
+    "pipCounts": {
+      "B": 99
+    },
+    "sourceCounts": {
+      "B": 29,
+      "C": 2
+    },
+    "landCount": 33,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 24
+      },
+      {
+        "name": "Barren Moor",
+        "count": 1
+      },
+      {
+        "name": "Bojuka Bog",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 46,
+      "totalCardCount": 46,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Gray Merchant of Asphodel"
+}

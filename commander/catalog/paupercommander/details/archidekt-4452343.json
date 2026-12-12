@@ -1,0 +1,442 @@
+{
+  "id": "archidekt-4452343",
+  "format": "paupercommander",
+  "name": "Pauper Commander: Monkey Go BRRRRRR",
+  "archetype": "Pauper Commander: Monkey Go BRRRRRR",
+  "colors": [
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Animus",
+    "Arbor Elf",
+    "Arcane Signet",
+    "Aspect of Hydra",
+    "Briar Shield",
+    "Cartouche of Strength",
+    "Charge Through",
+    "Command Tower",
+    "Commander's Sphere",
+    "Deepwood Denizen",
+    "Dissenter's Deliverance",
+    "Dragon Fangs",
+    "Duskshell Crawler",
+    "Epic Confrontation",
+    "Evolving Wilds",
+    "Explore",
+    "Field Trip",
+    "Fists of Ironwood",
+    "Forest",
+    "Frog Tongue",
+    "Fruition",
+    "Fyndhorn Elves",
+    "Gaea's Gift",
+    "Garenbrig Paladin",
+    "Giant Growth",
+    "Gift of Strength",
+    "Gnarlback Rhino",
+    "Growth Cycle",
+    "Grunn, the Lonely King",
+    "Haze of Pollen",
+    "Horned Helm",
+    "Hungry Spriggan",
+    "Invigorate",
+    "Ivy Lane Denizen",
+    "Llanowar Augur",
+    "Llanowar Elves",
+    "Lull",
+    "Mage Duel",
+    "Maze Skullbomb",
+    "Might of Murasa",
+    "Mutant's Prey",
+    "Nissa's Pilgrimage",
+    "Nylea's Disciple",
+    "Nylea's Huntmaster",
+    "Owlbear",
+    "Path of Ancestry",
+    "Predatory Impetus",
+    "Prey Upon",
+    "Pridemalkin",
+    "Primal Frenzy",
+    "Prizefight",
+    "Ram Through",
+    "Rancor",
+    "Ranger's Guile",
+    "Ranger's Path",
+    "Revive",
+    "Setessan Training",
+    "Sheltering Word",
+    "Snakeskin Veil",
+    "Struggle for Skemfar",
+    "Tamiyo's Safekeeping",
+    "Terminal Moraine",
+    "Terramorphic Expanse",
+    "The Hunter Maze",
+    "Timberland Ancient",
+    "Titanic Brawl",
+    "Tranquil Thicket",
+    "Turntimber Grove",
+    "Viridian Joiner",
+    "Vorrac Battlehorns",
+    "Warped Landscape",
+    "Werebear",
+    "Wilt",
+    "Wood Elves"
+  ],
+  "event": "Archidekt",
+  "date": "2023-10-30",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4452343",
+  "mainboard": [
+    {
+      "name": "Ancient Animus",
+      "count": 1
+    },
+    {
+      "name": "Arbor Elf",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Aspect of Hydra",
+      "count": 1
+    },
+    {
+      "name": "Briar Shield",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Strength",
+      "count": 1
+    },
+    {
+      "name": "Charge Through",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Deepwood Denizen",
+      "count": 1
+    },
+    {
+      "name": "Dissenter's Deliverance",
+      "count": 1
+    },
+    {
+      "name": "Dragon Fangs",
+      "count": 1
+    },
+    {
+      "name": "Duskshell Crawler",
+      "count": 1
+    },
+    {
+      "name": "Epic Confrontation",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Explore",
+      "count": 1
+    },
+    {
+      "name": "Field Trip",
+      "count": 1
+    },
+    {
+      "name": "Fists of Ironwood",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 27
+    },
+    {
+      "name": "Frog Tongue",
+      "count": 1
+    },
+    {
+      "name": "Fruition",
+      "count": 1
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Gift",
+      "count": 1
+    },
+    {
+      "name": "Garenbrig Paladin",
+      "count": 1
+    },
+    {
+      "name": "Giant Growth",
+      "count": 1
+    },
+    {
+      "name": "Gift of Strength",
+      "count": 1
+    },
+    {
+      "name": "Gnarlback Rhino",
+      "count": 1
+    },
+    {
+      "name": "Growth Cycle",
+      "count": 1
+    },
+    {
+      "name": "Haze of Pollen",
+      "count": 1
+    },
+    {
+      "name": "Horned Helm",
+      "count": 1
+    },
+    {
+      "name": "Hungry Spriggan",
+      "count": 1
+    },
+    {
+      "name": "Invigorate",
+      "count": 1
+    },
+    {
+      "name": "Ivy Lane Denizen",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Augur",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Lull",
+      "count": 1
+    },
+    {
+      "name": "Mage Duel",
+      "count": 1
+    },
+    {
+      "name": "Maze Skullbomb",
+      "count": 1
+    },
+    {
+      "name": "Might of Murasa",
+      "count": 1
+    },
+    {
+      "name": "Mutant's Prey",
+      "count": 1
+    },
+    {
+      "name": "Nissa's Pilgrimage",
+      "count": 1
+    },
+    {
+      "name": "Nylea's Disciple",
+      "count": 1
+    },
+    {
+      "name": "Nylea's Huntmaster",
+      "count": 1
+    },
+    {
+      "name": "Owlbear",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Predatory Impetus",
+      "count": 1
+    },
+    {
+      "name": "Prey Upon",
+      "count": 1
+    },
+    {
+      "name": "Pridemalkin",
+      "count": 1
+    },
+    {
+      "name": "Primal Frenzy",
+      "count": 1
+    },
+    {
+      "name": "Prizefight",
+      "count": 1
+    },
+    {
+      "name": "Ram Through",
+      "count": 1
+    },
+    {
+      "name": "Rancor",
+      "count": 1
+    },
+    {
+      "name": "Ranger's Guile",
+      "count": 1
+    },
+    {
+      "name": "Ranger's Path",
+      "count": 1
+    },
+    {
+      "name": "Revive",
+      "count": 1
+    },
+    {
+      "name": "Setessan Training",
+      "count": 1
+    },
+    {
+      "name": "Sheltering Word",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Struggle for Skemfar",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Terminal Moraine",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "The Hunter Maze",
+      "count": 1
+    },
+    {
+      "name": "Timberland Ancient",
+      "count": 1
+    },
+    {
+      "name": "Titanic Brawl",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Turntimber Grove",
+      "count": 1
+    },
+    {
+      "name": "Viridian Joiner",
+      "count": 1
+    },
+    {
+      "name": "Vorrac Battlehorns",
+      "count": 1
+    },
+    {
+      "name": "Warped Landscape",
+      "count": 1
+    },
+    {
+      "name": "Werebear",
+      "count": 1
+    },
+    {
+      "name": "Wilt",
+      "count": 1
+    },
+    {
+      "name": "Wood Elves",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Grunn, the Lonely King",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "+1/+1 Counters",
+    "Big Mana",
+    "Budget",
+    "Power Matters",
+    "by Dorkness_Unleashed"
+  ],
+  "hash": "aad4891c62763164",
+  "viewCount": 984,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 62
+    },
+    "sourceCounts": {
+      "G": 30,
+      "C": 2
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 27
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      },
+      {
+        "name": "Evolving Wilds",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 73,
+      "totalCardCount": 73,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Timberland Ancient"
+}

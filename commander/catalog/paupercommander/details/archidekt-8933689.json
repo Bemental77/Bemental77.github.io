@@ -1,0 +1,466 @@
+{
+  "id": "archidekt-8933689",
+  "format": "paupercommander",
+  "name": "Slimefoot cPDH -  Don't talk to me or my Saprolings ever again",
+  "archetype": "Slimefoot cPDH -  Don't talk to me or my Saprolings ever again",
+  "colors": [
+    "B",
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Annihilating Glare",
+    "Arbor Elf",
+    "Arcane Signet",
+    "Ashnod's Altar",
+    "Bojuka Bog",
+    "Bone Shards",
+    "Bone Splinters",
+    "Careful Cultivation",
+    "Command Tower",
+    "Corrupted Conviction",
+    "Crypt Rats",
+    "Cultivate",
+    "Deadly Dispute",
+    "Deathspore Thallid",
+    "Dimir House Guard",
+    "Drown in Sorrow",
+    "Eaten Alive",
+    "Eviscerator's Insight",
+    "Evolving Wilds",
+    "Falkenrath Noble",
+    "Forest",
+    "Foul-Tongue Shriek",
+    "Gibbering Barricade",
+    "Go for the Throat",
+    "Golgari Rot Farm",
+    "Gruesome Fate",
+    "Haunted Mire",
+    "Innocent Blood",
+    "Ivy Lane Denizen",
+    "Jund Panorama",
+    "Khalni Garden",
+    "Kodama's Reach",
+    "Lampad of Death's Vigil",
+    "Lash of the Balrog",
+    "Lignify",
+    "Marauding Blight-Priest",
+    "Mind Stone",
+    "Mirkwood Bats",
+    "Mortuary Mire",
+    "Night Soil",
+    "Night's Whisper",
+    "Oubliette",
+    "Path of Ancestry",
+    "Pestilence",
+    "Phyrexian Vivisector",
+    "Pili-Pala",
+    "Primal Growth",
+    "Rampant Growth",
+    "Reckoner's Bargain",
+    "Sanguine Syphoner",
+    "Saproling Migration",
+    "Savage Thallid",
+    "Scatter the Seeds",
+    "Shred Memory",
+    "Shrine Steward",
+    "Sign in Blood",
+    "Slavering Branchsnapper",
+    "Slimefoot, the Stowaway",
+    "Snake Umbra",
+    "Snuff Out",
+    "Spark Harvest",
+    "Spore Frog",
+    "Sprout Swarm",
+    "Staunch Throneguard",
+    "Swamp",
+    "Tamiyo's Safekeeping",
+    "Three Visits",
+    "Tragic Slip",
+    "Troll of Khazad-dûm",
+    "Undercellar Myconid",
+    "Victim of Night",
+    "Village Rites",
+    "Vines of Vastwood",
+    "Viscera Seer",
+    "Wild Growth",
+    "Witch's Cauldron",
+    "Witch's Cottage",
+    "Wrap in Vigor"
+  ],
+  "event": "Archidekt",
+  "date": "2024-12-24",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/8933689",
+  "mainboard": [
+    {
+      "name": "Annihilating Glare",
+      "count": 1
+    },
+    {
+      "name": "Arbor Elf",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ashnod's Altar",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bone Shards",
+      "count": 1
+    },
+    {
+      "name": "Bone Splinters",
+      "count": 1
+    },
+    {
+      "name": "Careful Cultivation",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Corrupted Conviction",
+      "count": 1
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Deathspore Thallid",
+      "count": 1
+    },
+    {
+      "name": "Dimir House Guard",
+      "count": 1
+    },
+    {
+      "name": "Drown in Sorrow",
+      "count": 1
+    },
+    {
+      "name": "Eaten Alive",
+      "count": 1
+    },
+    {
+      "name": "Eviscerator's Insight",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Falkenrath Noble",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 11
+    },
+    {
+      "name": "Foul-Tongue Shriek",
+      "count": 1
+    },
+    {
+      "name": "Gibbering Barricade",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Golgari Rot Farm",
+      "count": 1
+    },
+    {
+      "name": "Gruesome Fate",
+      "count": 1
+    },
+    {
+      "name": "Haunted Mire",
+      "count": 1
+    },
+    {
+      "name": "Innocent Blood",
+      "count": 1
+    },
+    {
+      "name": "Ivy Lane Denizen",
+      "count": 1
+    },
+    {
+      "name": "Jund Panorama",
+      "count": 1
+    },
+    {
+      "name": "Khalni Garden",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Lampad of Death's Vigil",
+      "count": 1
+    },
+    {
+      "name": "Lash of the Balrog",
+      "count": 1
+    },
+    {
+      "name": "Lignify",
+      "count": 1
+    },
+    {
+      "name": "Marauding Blight-Priest",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mirkwood Bats",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Night Soil",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Oubliette",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Vivisector",
+      "count": 1
+    },
+    {
+      "name": "Pili-Pala",
+      "count": 1
+    },
+    {
+      "name": "Primal Growth",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 1
+    },
+    {
+      "name": "Sanguine Syphoner",
+      "count": 1
+    },
+    {
+      "name": "Saproling Migration",
+      "count": 1
+    },
+    {
+      "name": "Savage Thallid",
+      "count": 1
+    },
+    {
+      "name": "Scatter the Seeds",
+      "count": 1
+    },
+    {
+      "name": "Shred Memory",
+      "count": 1
+    },
+    {
+      "name": "Shrine Steward",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Slavering Branchsnapper",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Spark Harvest",
+      "count": 1
+    },
+    {
+      "name": "Spore Frog",
+      "count": 1
+    },
+    {
+      "name": "Sprout Swarm",
+      "count": 1
+    },
+    {
+      "name": "Staunch Throneguard",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 13
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Three Visits",
+      "count": 1
+    },
+    {
+      "name": "Tragic Slip",
+      "count": 1
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 1
+    },
+    {
+      "name": "Undercellar Myconid",
+      "count": 1
+    },
+    {
+      "name": "Victim of Night",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 1
+    },
+    {
+      "name": "Viscera Seer",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cauldron",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    },
+    {
+      "name": "Wrap in Vigor",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Slimefoot, the Stowaway",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Aristocrats",
+    "Competitive PDH",
+    "Control",
+    "Saprolings",
+    "by Hollowbodies__13"
+  ],
+  "hash": "92f3d83f23b824eb",
+  "viewCount": 1281,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "B": 42,
+      "G": 26
+    },
+    "sourceCounts": {
+      "B": 18,
+      "G": 14,
+      "C": 1
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 13
+      },
+      {
+        "name": "Forest",
+        "count": 11
+      },
+      {
+        "name": "Bojuka Bog",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 77,
+      "totalCardCount": 77,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Slavering Branchsnapper"
+}

@@ -1,0 +1,495 @@
+{
+  "id": "archidekt-4487671",
+  "format": "paupercommander",
+  "name": "Queza, Augur of Agonies",
+  "archetype": "Queza, Augur of Agonies",
+  "colors": [
+    "B",
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aetherblade Agent",
+    "Arcane Denial",
+    "Arcane Signet",
+    "Archaeomancer",
+    "Arcum's Astrolabe",
+    "Ash Barrens",
+    "Barren Moor",
+    "Blue Elemental Blast",
+    "Bojuka Bog",
+    "Brainstorm",
+    "Cast Down",
+    "Chainer's Edict",
+    "Command Tower",
+    "Commander's Sphere",
+    "Counterspell",
+    "Creeping Bloodsucker",
+    "Daze",
+    "Deep Analysis",
+    "Defile",
+    "Dimir Infiltrator",
+    "Dismantling Blow",
+    "Dispel",
+    "Ephemerate",
+    "Esper Panorama",
+    "Evolving Wilds",
+    "Fall from Favor",
+    "Foresee",
+    "Frantic Search",
+    "Ghostly Flicker",
+    "Gitaxian Probe",
+    "Gurmag Angler",
+    "Gush",
+    "High Tide",
+    "Hindering Light",
+    "Hymn to Tourach",
+    "Impulse",
+    "Journey to Nowhere",
+    "Lonely Sandbar",
+    "Marauding Blight-Priest",
+    "Mind Stone",
+    "Mnemonic Wall",
+    "Momentary Blink",
+    "Mortuary Mire",
+    "Mulldrifter",
+    "Mystic Sanctuary",
+    "Mystical Teachings",
+    "Negate",
+    "Ninja of the Deep Hours",
+    "Notion Rain",
+    "Obscura Storefront",
+    "Opal Palace",
+    "Opt",
+    "Ornithopter",
+    "Palace Sentinels",
+    "Peregrine Drake",
+    "Perplex",
+    "Pestilence",
+    "Polluted Mire",
+    "Prophetic Prism",
+    "Queza, Augur of Agonies",
+    "Read the Bones",
+    "Recover",
+    "Remote Isle",
+    "Sanctify",
+    "Sea Gate Oracle",
+    "Secluded Steppe",
+    "Sinkhole",
+    "Sleight of Hand",
+    "Snow-Covered Island",
+    "Snow-Covered Plains",
+    "Snow-Covered Swamp",
+    "Snuff Out",
+    "Soul Manipulation",
+    "Spell Pierce",
+    "Spirited Companion",
+    "Suffocating Fumes",
+    "Terramorphic Expanse",
+    "The Modern Age",
+    "Thorn of the Black Rose",
+    "Thought Vessel",
+    "Tolarian Winds",
+    "Treasure Cruise",
+    "Unmake"
+  ],
+  "event": "Archidekt",
+  "date": "2023-05-13",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4487671",
+  "mainboard": [
+    {
+      "name": "Aetherblade Agent",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Arcum's Astrolabe",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Blue Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Chainer's Edict",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Creeping Bloodsucker",
+      "count": 1
+    },
+    {
+      "name": "Daze",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Defile",
+      "count": 1
+    },
+    {
+      "name": "Dimir Infiltrator",
+      "count": 1
+    },
+    {
+      "name": "Dismantling Blow",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Ephemerate",
+      "count": 1
+    },
+    {
+      "name": "Esper Panorama",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Fall from Favor",
+      "count": 1
+    },
+    {
+      "name": "Foresee",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Gurmag Angler",
+      "count": 1
+    },
+    {
+      "name": "Gush",
+      "count": 1
+    },
+    {
+      "name": "High Tide",
+      "count": 1
+    },
+    {
+      "name": "Hindering Light",
+      "count": 1
+    },
+    {
+      "name": "Hymn to Tourach",
+      "count": 1
+    },
+    {
+      "name": "Impulse",
+      "count": 1
+    },
+    {
+      "name": "Journey to Nowhere",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Marauding Blight-Priest",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mnemonic Wall",
+      "count": 1
+    },
+    {
+      "name": "Momentary Blink",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Mystical Teachings",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Ninja of the Deep Hours",
+      "count": 1
+    },
+    {
+      "name": "Notion Rain",
+      "count": 1
+    },
+    {
+      "name": "Obscura Storefront",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter",
+      "count": 1
+    },
+    {
+      "name": "Palace Sentinels",
+      "count": 1
+    },
+    {
+      "name": "Peregrine Drake",
+      "count": 1
+    },
+    {
+      "name": "Perplex",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Polluted Mire",
+      "count": 1
+    },
+    {
+      "name": "Prophetic Prism",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Recover",
+      "count": 1
+    },
+    {
+      "name": "Remote Isle",
+      "count": 1
+    },
+    {
+      "name": "Sanctify",
+      "count": 1
+    },
+    {
+      "name": "Sea Gate Oracle",
+      "count": 1
+    },
+    {
+      "name": "Secluded Steppe",
+      "count": 1
+    },
+    {
+      "name": "Sinkhole",
+      "count": 1
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 12
+    },
+    {
+      "name": "Snow-Covered Plains",
+      "count": 3
+    },
+    {
+      "name": "Snow-Covered Swamp",
+      "count": 5
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Soul Manipulation",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Spirited Companion",
+      "count": 1
+    },
+    {
+      "name": "Suffocating Fumes",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "The Modern Age",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    },
+    {
+      "name": "Thought Vessel",
+      "count": 1
+    },
+    {
+      "name": "Tolarian Winds",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Unmake",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Queza, Augur of Agonies",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Burn",
+    "Control",
+    "Draw",
+    "Lifegain",
+    "by leansquad"
+  ],
+  "hash": "a866218435bade69",
+  "viewCount": 2487,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 25,
+      "U": 36,
+      "W": 11
+    },
+    "sourceCounts": {
+      "C": 2,
+      "B": 9,
+      "U": 15,
+      "W": 4
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Island",
+        "count": 12
+      },
+      {
+        "name": "Snow-Covered Swamp",
+        "count": 5
+      },
+      {
+        "name": "Snow-Covered Plains",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 82,
+      "totalCardCount": 82,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

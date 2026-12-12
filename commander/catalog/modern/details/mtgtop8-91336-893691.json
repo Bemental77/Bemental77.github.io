@@ -1,0 +1,245 @@
+{
+  "id": "mtgtop8-91336-893691",
+  "format": "modern",
+  "name": "Esper Blink",
+  "archetype": "Esper Blink",
+  "colors": [
+    "B",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Beza, the Bounding Spring",
+    "Boggart Trawler",
+    "Clarion Conqueror",
+    "Consign to Memory",
+    "Elesh Norn, Mother of Machines",
+    "Emperor of Bones",
+    "Ephemerate",
+    "Fatal Push",
+    "Flickerwisp",
+    "Flooded Strand",
+    "Godless Shrine",
+    "Hallowed Fountain",
+    "High Noon",
+    "March of Otherworldly Light",
+    "Marsh Flats",
+    "Meticulous Archive",
+    "Mystical Dispute",
+    "Overlord of the Balemurk",
+    "Phelia, Exuberant Shepherd",
+    "Polluted Delta",
+    "Quantum Riddler",
+    "Shadowy Backstreet",
+    "Snow-Covered Plains",
+    "Snow-Covered Swamp",
+    "Solitude",
+    "Teferi, Time Raveler",
+    "Thoughtseize",
+    "Undercity Sewers",
+    "Vindicate",
+    "Watery Grave",
+    "White Orchid Phantom",
+    "Witch Enchanter",
+    "Wrath of the Skies"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91336&d=893691&f=MO",
+  "mainboard": [
+    {
+      "name": "Boggart Trawler",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Emperor of Bones",
+      "count": 2
+    },
+    {
+      "name": "Ephemerate",
+      "count": 3
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Flickerwisp",
+      "count": 3
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 2
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 1
+    },
+    {
+      "name": "March of Otherworldly Light",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 4
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 1
+    },
+    {
+      "name": "Overlord of the Balemurk",
+      "count": 4
+    },
+    {
+      "name": "Phelia, Exuberant Shepherd",
+      "count": 4
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 2
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 4
+    },
+    {
+      "name": "Shadowy Backstreet",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Plains",
+      "count": 2
+    },
+    {
+      "name": "Snow-Covered Swamp",
+      "count": 1
+    },
+    {
+      "name": "Solitude",
+      "count": 4
+    },
+    {
+      "name": "Teferi, Time Raveler",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Watery Grave",
+      "count": 1
+    },
+    {
+      "name": "Witch Enchanter",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Beza, the Bounding Spring",
+      "count": 1
+    },
+    {
+      "name": "Clarion Conqueror",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Elesh Norn, Mother of Machines",
+      "count": 1
+    },
+    {
+      "name": "High Noon",
+      "count": 2
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 1
+    },
+    {
+      "name": "Teferi, Time Raveler",
+      "count": 1
+    },
+    {
+      "name": "Vindicate",
+      "count": 1
+    },
+    {
+      "name": "White Orchid Phantom",
+      "count": 2
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "4b70d8987e6dfde4",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 19,
+      "U": 11,
+      "W": 26
+    },
+    "sourceCounts": {
+      "B": 6,
+      "W": 7,
+      "U": 4
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Marsh Flats",
+        "count": 4
+      },
+      {
+        "name": "Godless Shrine",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 25,
+      "totalCardCount": 25,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Overlord of the Balemurk"
+}

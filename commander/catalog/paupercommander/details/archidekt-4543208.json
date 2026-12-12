@@ -1,0 +1,428 @@
+{
+  "id": "archidekt-4543208",
+  "format": "paupercommander",
+  "name": "Pauper Commander: Slinn Voda",
+  "archetype": "Pauper Commander: Slinn Voda",
+  "colors": [
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aquitect's Will",
+    "Arcane Signet",
+    "Ash Barrens",
+    "Cancel",
+    "Command Tower",
+    "Commander's Sphere",
+    "Counterspell",
+    "Decanter of Endless Water",
+    "Deeptread Merrow",
+    "Deliberate",
+    "Disdainful Stroke",
+    "Dream Thrush",
+    "Fractured Powerstone",
+    "Frilled Sea Serpent",
+    "Goldvein Pick",
+    "Gray Harbor Merfolk",
+    "Halimar Depths",
+    "Harbor Serpent",
+    "Honored Heirloom",
+    "Intervene",
+    "Island",
+    "Jinx",
+    "Kraken Hatchling",
+    "Kukemssa Serpent",
+    "Lantern of Revealing",
+    "Lonely Sandbar",
+    "Lose Focus",
+    "Manalith",
+    "Merfolk Looter",
+    "Merfolk Spy",
+    "Miscalculation",
+    "Negate",
+    "Octoprophet",
+    "Opt",
+    "Path of Ancestry",
+    "Pirate's Prize",
+    "Preordain",
+    "Pristine Talisman",
+    "Prosperous Pirates",
+    "Prying Blade",
+    "Reef Shaman",
+    "River Serpent",
+    "Sailor of Means",
+    "Sandbar Merfolk",
+    "Scrapdiver Serpent",
+    "Sea Snidd",
+    "Sea's Claim",
+    "Serpent of the Endless Sea",
+    "Shimmering Mirage",
+    "Silver Myr",
+    "Sisay's Ring",
+    "Sky Diamond",
+    "Slinn Voda, the Rising Deep",
+    "Spell Syphon",
+    "Spire Serpent",
+    "Spreading Seas",
+    "Star Compass",
+    "Steelclad Serpent",
+    "Stoic Rebuttal",
+    "Streambed Aquitects",
+    "Striped Riverwinder",
+    "Sword Coast Serpent",
+    "Terramorphic Expanse",
+    "Tidal Terror",
+    "Tidal Warrior",
+    "Tideshaper Mystic",
+    "Triton Shorestalker",
+    "Unexplained Vision",
+    "Ur-Golem's Eye",
+    "Vision Charm",
+    "Young Blue Dragon"
+  ],
+  "event": "Archidekt",
+  "date": "2023-10-23",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4543208",
+  "mainboard": [
+    {
+      "name": "Aquitect's Will",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Cancel",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Decanter of Endless Water",
+      "count": 1
+    },
+    {
+      "name": "Deeptread Merrow",
+      "count": 1
+    },
+    {
+      "name": "Deliberate",
+      "count": 1
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Dream Thrush",
+      "count": 1
+    },
+    {
+      "name": "Fractured Powerstone",
+      "count": 1
+    },
+    {
+      "name": "Frilled Sea Serpent",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Gray Harbor Merfolk",
+      "count": 1
+    },
+    {
+      "name": "Halimar Depths",
+      "count": 1
+    },
+    {
+      "name": "Harbor Serpent",
+      "count": 1
+    },
+    {
+      "name": "Honored Heirloom",
+      "count": 1
+    },
+    {
+      "name": "Intervene",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 30
+    },
+    {
+      "name": "Jinx",
+      "count": 1
+    },
+    {
+      "name": "Kraken Hatchling",
+      "count": 1
+    },
+    {
+      "name": "Kukemssa Serpent",
+      "count": 1
+    },
+    {
+      "name": "Lantern of Revealing",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Lose Focus",
+      "count": 1
+    },
+    {
+      "name": "Manalith",
+      "count": 1
+    },
+    {
+      "name": "Merfolk Looter",
+      "count": 1
+    },
+    {
+      "name": "Merfolk Spy",
+      "count": 1
+    },
+    {
+      "name": "Miscalculation",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Octoprophet",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Pirate's Prize",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Pristine Talisman",
+      "count": 1
+    },
+    {
+      "name": "Prosperous Pirates",
+      "count": 1
+    },
+    {
+      "name": "Prying Blade",
+      "count": 1
+    },
+    {
+      "name": "Reef Shaman",
+      "count": 1
+    },
+    {
+      "name": "River Serpent",
+      "count": 1
+    },
+    {
+      "name": "Sailor of Means",
+      "count": 1
+    },
+    {
+      "name": "Sandbar Merfolk",
+      "count": 1
+    },
+    {
+      "name": "Scrapdiver Serpent",
+      "count": 1
+    },
+    {
+      "name": "Sea Snidd",
+      "count": 1
+    },
+    {
+      "name": "Sea's Claim",
+      "count": 1
+    },
+    {
+      "name": "Serpent of the Endless Sea",
+      "count": 1
+    },
+    {
+      "name": "Shimmering Mirage",
+      "count": 1
+    },
+    {
+      "name": "Silver Myr",
+      "count": 1
+    },
+    {
+      "name": "Sisay's Ring",
+      "count": 1
+    },
+    {
+      "name": "Sky Diamond",
+      "count": 1
+    },
+    {
+      "name": "Spell Syphon",
+      "count": 1
+    },
+    {
+      "name": "Spire Serpent",
+      "count": 1
+    },
+    {
+      "name": "Spreading Seas",
+      "count": 1
+    },
+    {
+      "name": "Star Compass",
+      "count": 1
+    },
+    {
+      "name": "Steelclad Serpent",
+      "count": 1
+    },
+    {
+      "name": "Stoic Rebuttal",
+      "count": 1
+    },
+    {
+      "name": "Streambed Aquitects",
+      "count": 1
+    },
+    {
+      "name": "Striped Riverwinder",
+      "count": 1
+    },
+    {
+      "name": "Sword Coast Serpent",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Tidal Terror",
+      "count": 1
+    },
+    {
+      "name": "Tidal Warrior",
+      "count": 1
+    },
+    {
+      "name": "Tideshaper Mystic",
+      "count": 1
+    },
+    {
+      "name": "Triton Shorestalker",
+      "count": 1
+    },
+    {
+      "name": "Unexplained Vision",
+      "count": 1
+    },
+    {
+      "name": "Ur-Golem's Eye",
+      "count": 1
+    },
+    {
+      "name": "Vision Charm",
+      "count": 1
+    },
+    {
+      "name": "Young Blue Dragon",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Slinn Voda, the Rising Deep",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Big Mana",
+    "Budget",
+    "Merfolk",
+    "Power Matters",
+    "Sea Creatures",
+    "by Dorkness_Unleashed"
+  ],
+  "hash": "b0c69a2d5ec25ceb",
+  "viewCount": 2814,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 59
+    },
+    "sourceCounts": {
+      "C": 1,
+      "U": 32
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 30
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 70,
+      "totalCardCount": 70,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Scrapdiver Serpent"
+}

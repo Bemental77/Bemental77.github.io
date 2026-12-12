@@ -1,0 +1,221 @@
+{
+  "id": "mtgtop8-90070-883701",
+  "format": "pioneer",
+  "name": "Dimir Control",
+  "archetype": "Dimir Control",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ashiok, Dream Render",
+    "Boomerang Basics",
+    "Change the Equation",
+    "Clearwater Pathway",
+    "Cryogen Relic",
+    "Damping Sphere",
+    "Darkslick Shores",
+    "Day of Black Sun",
+    "Duress",
+    "Fatal Push",
+    "Gloomlake Verge",
+    "Grim Bauble",
+    "Hopeless Nightmare",
+    "Island",
+    "Momentum Breaker",
+    "Mutavault",
+    "Mystical Dispute",
+    "Narset, Parter of Veils",
+    "Nowhere to Run",
+    "Shipwreck Marsh",
+    "Soul-Guide Lantern",
+    "Stormchaser's Talent",
+    "Swamp",
+    "Takenuma, Abandoned Mire",
+    "The Legend of Kuruk",
+    "The Meathook Massacre",
+    "This Town Ain't Big Enough",
+    "Thoughtseize",
+    "Urborg, Tomb of Yawgmoth",
+    "Watery Grave"
+  ],
+  "event": "Summer Sun's Zenith Qualifier @ TC (Tokyo, Japan)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90070&d=883701&f=PI",
+  "mainboard": [
+    {
+      "name": "Boomerang Basics",
+      "count": 4
+    },
+    {
+      "name": "Clearwater Pathway",
+      "count": 4
+    },
+    {
+      "name": "Cryogen Relic",
+      "count": 4
+    },
+    {
+      "name": "Darkslick Shores",
+      "count": 4
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Gloomlake Verge",
+      "count": 4
+    },
+    {
+      "name": "Grim Bauble",
+      "count": 2
+    },
+    {
+      "name": "Hopeless Nightmare",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 5
+    },
+    {
+      "name": "Momentum Breaker",
+      "count": 4
+    },
+    {
+      "name": "Mutavault",
+      "count": 4
+    },
+    {
+      "name": "Narset, Parter of Veils",
+      "count": 4
+    },
+    {
+      "name": "Nowhere to Run",
+      "count": 4
+    },
+    {
+      "name": "Shipwreck Marsh",
+      "count": 4
+    },
+    {
+      "name": "Stormchaser's Talent",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 4
+    },
+    {
+      "name": "Takenuma, Abandoned Mire",
+      "count": 1
+    },
+    {
+      "name": "The Legend of Kuruk",
+      "count": 2
+    },
+    {
+      "name": "The Meathook Massacre",
+      "count": 1
+    },
+    {
+      "name": "This Town Ain't Big Enough",
+      "count": 4
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Urborg, Tomb of Yawgmoth",
+      "count": 1
+    },
+    {
+      "name": "Watery Grave",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ashiok, Dream Render",
+      "count": 1
+    },
+    {
+      "name": "Change the Equation",
+      "count": 2
+    },
+    {
+      "name": "Damping Sphere",
+      "count": 2
+    },
+    {
+      "name": "Day of Black Sun",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 2
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "8871fbf2a563b139",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 28,
+      "B": 24
+    },
+    "sourceCounts": {
+      "B": 26,
+      "U": 25,
+      "C": 4
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 5
+      },
+      {
+        "name": "Clearwater Pathway",
+        "count": 4
+      },
+      {
+        "name": "Darkslick Shores",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "This Town Ain't Big Enough"
+}

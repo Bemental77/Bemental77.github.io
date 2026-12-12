@@ -1,0 +1,574 @@
+{
+  "id": "mtgtop8-91543-895180",
+  "format": "commander",
+  "name": "Helga, Skittish Seer",
+  "archetype": "Helga, Skittish Seer",
+  "colors": [
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Abundant Countryside",
+    "Appa, Steadfast Guardian",
+    "Avacyn's Pilgrim",
+    "Bane of Progress",
+    "Birds of Paradise",
+    "Boseiju, Who Endures",
+    "Bountiful Promenade",
+    "Breaching Hippocamp",
+    "Breeding Pool",
+    "Bronzebeak Foragers",
+    "Chakram Retriever",
+    "Chameleon, Master of Disguise",
+    "Chrome Mox",
+    "Chulane, Teller of Tales",
+    "City of Brass",
+    "Clever Impersonator",
+    "Command Tower",
+    "Deafening Silence",
+    "Delighted Halfling",
+    "Disruptor of Currents",
+    "Eladamri's Call",
+    "Elesh Norn, Grand Cenobite",
+    "Elesh Norn, Mother of Machines",
+    "Elvish Mystic",
+    "Exotic Orchard",
+    "Fierce Guardianship",
+    "Flooded Strand",
+    "Flusterstorm",
+    "Force of Negation",
+    "Force of Will",
+    "Fyndhorn Elves",
+    "Gaea's Cradle",
+    "Gemstone Caverns",
+    "Giant-Sized Flying Ant",
+    "Glen Elendra Archmage",
+    "Grand Arbiter Augustin IV",
+    "Great Oak Guardian",
+    "Hallowed Fountain",
+    "Hedge Maze",
+    "Helga, Skittish Seer",
+    "High Fae Trickster",
+    "Hullbreaker Horror",
+    "Inga and Esika",
+    "Legolas's Quick Reflexes",
+    "Llanowar Elves",
+    "Mana Confluence",
+    "Mental Misstep",
+    "Micromancer",
+    "Minamo, School at Water's Edge",
+    "Mindbreak Trap",
+    "Misty Rainforest",
+    "Mox Diamond",
+    "Murkfiend Liege",
+    "Mystic Snake",
+    "Noble Hierarch",
+    "Omni-Changeling",
+    "Otawara, Soaring City",
+    "Overcharged Amalgam",
+    "Palinchron",
+    "Phyrexian Metamorph",
+    "Polluted Delta",
+    "Radagast of Rhosgobel",
+    "Rejuvenating Springs",
+    "Restoration Angel",
+    "Roaming Throne",
+    "Sakashima of a Thousand Faces",
+    "Sakashima the Impostor",
+    "Savannah",
+    "Scalding Tarn",
+    "Seedborn Muse",
+    "Silence",
+    "Sister of Silence",
+    "Smirking Spelljacker",
+    "Solitude",
+    "Sowing Mycospawn",
+    "Spark Double",
+    "Starfield Vocalist",
+    "Stunt Double",
+    "Subtlety",
+    "Summoner's Pact",
+    "Survival of the Fittest",
+    "Teferi, Mage of Zhalfir",
+    "Temple Garden",
+    "The Fifth Doctor",
+    "The Wandering Rescuer",
+    "Tropical Island",
+    "Tundra",
+    "Utopia Sprawl",
+    "Venser, Shaper Savant",
+    "Verdant Catacombs",
+    "Walking Ballista",
+    "Wan Shi Tong, Librarian",
+    "Waterlogged Grove",
+    "Waxen Shapethief",
+    "Wild Growth",
+    "Windswept Heath",
+    "Wistfulness",
+    "Witch Enchanter",
+    "Wooded Foothills",
+    "Worldly Tutor"
+  ],
+  "event": "NJcEDH Low-Stakes @ Gilded Raven Games (Somerset, NJ)",
+  "date": "2026-09-20",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91543&d=895180&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Abundant Countryside",
+      "count": 1
+    },
+    {
+      "name": "Appa, Steadfast Guardian",
+      "count": 1
+    },
+    {
+      "name": "Avacyn's Pilgrim",
+      "count": 1
+    },
+    {
+      "name": "Bane of Progress",
+      "count": 1
+    },
+    {
+      "name": "Birds of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Bountiful Promenade",
+      "count": 1
+    },
+    {
+      "name": "Breaching Hippocamp",
+      "count": 1
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 1
+    },
+    {
+      "name": "Bronzebeak Foragers",
+      "count": 1
+    },
+    {
+      "name": "Chakram Retriever",
+      "count": 1
+    },
+    {
+      "name": "Chameleon, Master of Disguise",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "Chulane, Teller of Tales",
+      "count": 1
+    },
+    {
+      "name": "City of Brass",
+      "count": 1
+    },
+    {
+      "name": "Clever Impersonator",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Deafening Silence",
+      "count": 1
+    },
+    {
+      "name": "Delighted Halfling",
+      "count": 1
+    },
+    {
+      "name": "Disruptor of Currents",
+      "count": 1
+    },
+    {
+      "name": "Eladamri's Call",
+      "count": 1
+    },
+    {
+      "name": "Elesh Norn, Grand Cenobite",
+      "count": 1
+    },
+    {
+      "name": "Elesh Norn, Mother of Machines",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Exotic Orchard",
+      "count": 1
+    },
+    {
+      "name": "Fierce Guardianship",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 1
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Cradle",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Giant-Sized Flying Ant",
+      "count": 1
+    },
+    {
+      "name": "Glen Elendra Archmage",
+      "count": 1
+    },
+    {
+      "name": "Grand Arbiter Augustin IV",
+      "count": 1
+    },
+    {
+      "name": "Great Oak Guardian",
+      "count": 1
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 1
+    },
+    {
+      "name": "Hedge Maze",
+      "count": 1
+    },
+    {
+      "name": "High Fae Trickster",
+      "count": 1
+    },
+    {
+      "name": "Hullbreaker Horror",
+      "count": 1
+    },
+    {
+      "name": "Inga and Esika",
+      "count": 1
+    },
+    {
+      "name": "Legolas's Quick Reflexes",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Mana Confluence",
+      "count": 1
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Micromancer",
+      "count": 1
+    },
+    {
+      "name": "Minamo, School at Water's Edge",
+      "count": 1
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 1
+    },
+    {
+      "name": "Murkfiend Liege",
+      "count": 1
+    },
+    {
+      "name": "Mystic Snake",
+      "count": 1
+    },
+    {
+      "name": "Noble Hierarch",
+      "count": 1
+    },
+    {
+      "name": "Omni-Changeling",
+      "count": 1
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Overcharged Amalgam",
+      "count": 1
+    },
+    {
+      "name": "Palinchron",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Metamorph",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Radagast of Rhosgobel",
+      "count": 1
+    },
+    {
+      "name": "Rejuvenating Springs",
+      "count": 1
+    },
+    {
+      "name": "Restoration Angel",
+      "count": 1
+    },
+    {
+      "name": "Roaming Throne",
+      "count": 1
+    },
+    {
+      "name": "Sakashima of a Thousand Faces",
+      "count": 1
+    },
+    {
+      "name": "Sakashima the Impostor",
+      "count": 1
+    },
+    {
+      "name": "Savannah",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Seedborn Muse",
+      "count": 1
+    },
+    {
+      "name": "Silence",
+      "count": 1
+    },
+    {
+      "name": "Sister of Silence",
+      "count": 1
+    },
+    {
+      "name": "Smirking Spelljacker",
+      "count": 1
+    },
+    {
+      "name": "Solitude",
+      "count": 1
+    },
+    {
+      "name": "Sowing Mycospawn",
+      "count": 1
+    },
+    {
+      "name": "Spark Double",
+      "count": 1
+    },
+    {
+      "name": "Starfield Vocalist",
+      "count": 1
+    },
+    {
+      "name": "Stunt Double",
+      "count": 1
+    },
+    {
+      "name": "Subtlety",
+      "count": 1
+    },
+    {
+      "name": "Summoner's Pact",
+      "count": 1
+    },
+    {
+      "name": "Survival of the Fittest",
+      "count": 1
+    },
+    {
+      "name": "Teferi, Mage of Zhalfir",
+      "count": 1
+    },
+    {
+      "name": "Temple Garden",
+      "count": 1
+    },
+    {
+      "name": "The Fifth Doctor",
+      "count": 1
+    },
+    {
+      "name": "The Wandering Rescuer",
+      "count": 1
+    },
+    {
+      "name": "Tropical Island",
+      "count": 1
+    },
+    {
+      "name": "Tundra",
+      "count": 1
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 1
+    },
+    {
+      "name": "Venser, Shaper Savant",
+      "count": 1
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 1
+    },
+    {
+      "name": "Walking Ballista",
+      "count": 1
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 1
+    },
+    {
+      "name": "Waterlogged Grove",
+      "count": 1
+    },
+    {
+      "name": "Waxen Shapethief",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 1
+    },
+    {
+      "name": "Wistfulness",
+      "count": 1
+    },
+    {
+      "name": "Witch Enchanter",
+      "count": 1
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 1
+    },
+    {
+      "name": "Worldly Tutor",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Helga, Skittish Seer",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "00a6ff7837843ba1",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 18,
+      "G": 29,
+      "U": 58
+    },
+    "sourceCounts": {
+      "G": 10,
+      "W": 5,
+      "U": 9
+    },
+    "landCount": 27,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Abundant Countryside",
+        "count": 1
+      },
+      {
+        "name": "Boseiju, Who Endures",
+        "count": 1
+      },
+      {
+        "name": "Bountiful Promenade",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 99,
+      "totalCardCount": 99,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Elesh Norn, Grand Cenobite"
+}

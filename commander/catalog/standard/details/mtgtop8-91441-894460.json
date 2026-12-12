@@ -1,0 +1,237 @@
+{
+  "id": "mtgtop8-91441-894460",
+  "format": "standard",
+  "name": "Izzet Control",
+  "archetype": "Izzet Control",
+  "colors": [
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Bounce Off",
+    "Broadside Barrage",
+    "Burst Lightning",
+    "Colorstorm Stallion",
+    "Disdainful Stroke",
+    "Eddymurk Crab",
+    "Elusive Otter",
+    "Fire Magic",
+    "Flow State",
+    "Get Out",
+    "Impractical Joke",
+    "Island",
+    "Mountain",
+    "Multiversal Passage",
+    "Opt",
+    "Pompous Battlemage",
+    "Ral, Crackling Wit",
+    "Riverpyre Verge",
+    "Sear",
+    "Secret Identity",
+    "Sleight of Hand",
+    "Slickshot Show-Off",
+    "Soul-Guide Lantern",
+    "Spell Pierce",
+    "Spell Snare",
+    "Spirebluff Canal",
+    "Starting Town",
+    "Steam Vents",
+    "Stock Up",
+    "The Theorist, Jace Beleren",
+    "Vibrant Outburst",
+    "Wild Ride"
+  ],
+  "event": "MTGO Challenge 16",
+  "date": "2026-09-29",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91441&d=894460&f=ST",
+  "mainboard": [
+    {
+      "name": "Bounce Off",
+      "count": 2
+    },
+    {
+      "name": "Burst Lightning",
+      "count": 4
+    },
+    {
+      "name": "Eddymurk Crab",
+      "count": 2
+    },
+    {
+      "name": "Elusive Otter",
+      "count": 4
+    },
+    {
+      "name": "Flow State",
+      "count": 4
+    },
+    {
+      "name": "Impractical Joke",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 2
+    },
+    {
+      "name": "Opt",
+      "count": 4
+    },
+    {
+      "name": "Pompous Battlemage",
+      "count": 4
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 4
+    },
+    {
+      "name": "Secret Identity",
+      "count": 2
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 4
+    },
+    {
+      "name": "Slickshot Show-Off",
+      "count": 4
+    },
+    {
+      "name": "Spell Snare",
+      "count": 1
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Starting Town",
+      "count": 1
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Stock Up",
+      "count": 1
+    },
+    {
+      "name": "Vibrant Outburst",
+      "count": 1
+    },
+    {
+      "name": "Wild Ride",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Broadside Barrage",
+      "count": 1
+    },
+    {
+      "name": "Colorstorm Stallion",
+      "count": 2
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Fire Magic",
+      "count": 1
+    },
+    {
+      "name": "Get Out",
+      "count": 1
+    },
+    {
+      "name": "Ral, Crackling Wit",
+      "count": 1
+    },
+    {
+      "name": "Sear",
+      "count": 1
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "The Theorist, Jace Beleren",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "4f7c51607b6ac440",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 27,
+      "R": 20,
+      "G": 4
+    },
+    "sourceCounts": {
+      "U": 16,
+      "R": 13
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 4
+      },
+      {
+        "name": "Riverpyre Verge",
+        "count": 4
+      },
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Eddymurk Crab"
+}

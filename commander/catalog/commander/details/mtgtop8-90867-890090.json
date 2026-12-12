@@ -1,0 +1,503 @@
+{
+  "id": "mtgtop8-90867-890090",
+  "format": "commander",
+  "name": "Wolverine, Best There Is",
+  "archetype": "Wolverine, Best There Is",
+  "colors": [
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Alpha Authority",
+    "Ancient Animus",
+    "Anzrag, the Quake-Mole",
+    "Arcane Signet",
+    "Ashroot Animist",
+    "Berserk",
+    "Bite Down",
+    "Blasphemous Act",
+    "Bone Sabres",
+    "Bridgeworks Battle",
+    "Champion's Helm",
+    "Chandra's Ignition",
+    "Cinder Glade",
+    "Command Tower",
+    "Conqueror's Flail",
+    "Contest of Claws",
+    "Court of Garenbrig",
+    "Cultivate",
+    "Domri, Anarch of Bolas",
+    "Epic Fight",
+    "Farseek",
+    "Fight for the Throne",
+    "Force of Vigor",
+    "Forest",
+    "Forgotten Ancient",
+    "Game Trail",
+    "Genji Glove",
+    "Germination Practicum",
+    "Gimli's Reckless Might",
+    "Goblin Anarchomancer",
+    "Grove of the Burnwillows",
+    "Gruul Turf",
+    "Halana and Alena, Partners",
+    "Hardened Scales",
+    "Heroic Intervention",
+    "Infectious Bite",
+    "Kami of Whispered Hopes",
+    "Karlach, Fury of Avernus",
+    "Kediss, Emberclaw Familiar",
+    "Khalni Ambush",
+    "Level Up",
+    "Leyline Axe",
+    "Lizard Blades",
+    "Mage Slayer",
+    "Michelangelo, Weirdness to 11",
+    "Mithril Coat",
+    "Mountain",
+    "Nature's Lore",
+    "Nature's Will",
+    "Neyith of the Dire Hunt",
+    "Ozolith, the Shattered Spire",
+    "Panther Habit",
+    "Power Fist",
+    "Prizefight",
+    "Ram Through",
+    "Raphael, the Muscle",
+    "Red XIII, Proud Warrior",
+    "Rhythm of the Wild",
+    "Rite of Passage",
+    "Rockfall Vale",
+    "Rootbound Crag",
+    "Seedborn Muse",
+    "Sheltered Thicket",
+    "Snakeskin Veil",
+    "Sol Ring",
+    "Soul's Fire",
+    "Spire Garden",
+    "Stomping Ground",
+    "Strength of Will",
+    "Strong Back",
+    "Stump Stomp",
+    "Tail Swipe",
+    "Talisman of Impulse",
+    "Tamiyo's Safekeeping",
+    "Terrasymbiosis",
+    "The Last Agni Kai",
+    "The Ozolith",
+    "Three Visits",
+    "Toski, Bearer of Secrets",
+    "Training Compound",
+    "Ulvenwald Tracker",
+    "Unnatural Growth",
+    "Vorinclex, Monstrous Raider",
+    "Well Rested",
+    "Wolverine, Best There Is",
+    "Wolverine, Claws Out",
+    "Xenagos, God of Revels"
+  ],
+  "event": "Commander Wars VI @ Shiny Secrets (Tijuana, Baja California, Mexico)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90867&d=890090&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Alpha Authority",
+      "count": 1
+    },
+    {
+      "name": "Ancient Animus",
+      "count": 1
+    },
+    {
+      "name": "Anzrag, the Quake-Mole",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ashroot Animist",
+      "count": 1
+    },
+    {
+      "name": "Berserk",
+      "count": 1
+    },
+    {
+      "name": "Bite Down",
+      "count": 1
+    },
+    {
+      "name": "Blasphemous Act",
+      "count": 1
+    },
+    {
+      "name": "Bone Sabres",
+      "count": 1
+    },
+    {
+      "name": "Bridgeworks Battle",
+      "count": 1
+    },
+    {
+      "name": "Champion's Helm",
+      "count": 1
+    },
+    {
+      "name": "Chandra's Ignition",
+      "count": 1
+    },
+    {
+      "name": "Cinder Glade",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Conqueror's Flail",
+      "count": 1
+    },
+    {
+      "name": "Contest of Claws",
+      "count": 1
+    },
+    {
+      "name": "Court of Garenbrig",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Domri, Anarch of Bolas",
+      "count": 1
+    },
+    {
+      "name": "Epic Fight",
+      "count": 1
+    },
+    {
+      "name": "Farseek",
+      "count": 1
+    },
+    {
+      "name": "Fight for the Throne",
+      "count": 1
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 9
+    },
+    {
+      "name": "Forgotten Ancient",
+      "count": 1
+    },
+    {
+      "name": "Game Trail",
+      "count": 1
+    },
+    {
+      "name": "Genji Glove",
+      "count": 1
+    },
+    {
+      "name": "Germination Practicum",
+      "count": 1
+    },
+    {
+      "name": "Gimli's Reckless Might",
+      "count": 1
+    },
+    {
+      "name": "Goblin Anarchomancer",
+      "count": 1
+    },
+    {
+      "name": "Grove of the Burnwillows",
+      "count": 1
+    },
+    {
+      "name": "Gruul Turf",
+      "count": 1
+    },
+    {
+      "name": "Halana and Alena, Partners",
+      "count": 1
+    },
+    {
+      "name": "Hardened Scales",
+      "count": 1
+    },
+    {
+      "name": "Heroic Intervention",
+      "count": 1
+    },
+    {
+      "name": "Infectious Bite",
+      "count": 1
+    },
+    {
+      "name": "Kami of Whispered Hopes",
+      "count": 1
+    },
+    {
+      "name": "Karlach, Fury of Avernus",
+      "count": 1
+    },
+    {
+      "name": "Kediss, Emberclaw Familiar",
+      "count": 1
+    },
+    {
+      "name": "Khalni Ambush",
+      "count": 1
+    },
+    {
+      "name": "Level Up",
+      "count": 1
+    },
+    {
+      "name": "Leyline Axe",
+      "count": 1
+    },
+    {
+      "name": "Lizard Blades",
+      "count": 1
+    },
+    {
+      "name": "Mage Slayer",
+      "count": 1
+    },
+    {
+      "name": "Michelangelo, Weirdness to 11",
+      "count": 1
+    },
+    {
+      "name": "Mithril Coat",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 6
+    },
+    {
+      "name": "Nature's Lore",
+      "count": 1
+    },
+    {
+      "name": "Nature's Will",
+      "count": 1
+    },
+    {
+      "name": "Neyith of the Dire Hunt",
+      "count": 1
+    },
+    {
+      "name": "Ozolith, the Shattered Spire",
+      "count": 1
+    },
+    {
+      "name": "Panther Habit",
+      "count": 1
+    },
+    {
+      "name": "Power Fist",
+      "count": 1
+    },
+    {
+      "name": "Prizefight",
+      "count": 1
+    },
+    {
+      "name": "Ram Through",
+      "count": 1
+    },
+    {
+      "name": "Raphael, the Muscle",
+      "count": 1
+    },
+    {
+      "name": "Red XIII, Proud Warrior",
+      "count": 1
+    },
+    {
+      "name": "Rhythm of the Wild",
+      "count": 1
+    },
+    {
+      "name": "Rite of Passage",
+      "count": 1
+    },
+    {
+      "name": "Rockfall Vale",
+      "count": 1
+    },
+    {
+      "name": "Rootbound Crag",
+      "count": 1
+    },
+    {
+      "name": "Seedborn Muse",
+      "count": 1
+    },
+    {
+      "name": "Sheltered Thicket",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Soul's Fire",
+      "count": 1
+    },
+    {
+      "name": "Spire Garden",
+      "count": 1
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 1
+    },
+    {
+      "name": "Strength of Will",
+      "count": 1
+    },
+    {
+      "name": "Strong Back",
+      "count": 1
+    },
+    {
+      "name": "Stump Stomp",
+      "count": 1
+    },
+    {
+      "name": "Tail Swipe",
+      "count": 1
+    },
+    {
+      "name": "Talisman of Impulse",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Terrasymbiosis",
+      "count": 1
+    },
+    {
+      "name": "The Last Agni Kai",
+      "count": 1
+    },
+    {
+      "name": "The Ozolith",
+      "count": 1
+    },
+    {
+      "name": "Three Visits",
+      "count": 1
+    },
+    {
+      "name": "Toski, Bearer of Secrets",
+      "count": 1
+    },
+    {
+      "name": "Training Compound",
+      "count": 1
+    },
+    {
+      "name": "Ulvenwald Tracker",
+      "count": 1
+    },
+    {
+      "name": "Unnatural Growth",
+      "count": 1
+    },
+    {
+      "name": "Vorinclex, Monstrous Raider",
+      "count": 1
+    },
+    {
+      "name": "Well Rested",
+      "count": 1
+    },
+    {
+      "name": "Wolverine, Claws Out",
+      "count": 1
+    },
+    {
+      "name": "Xenagos, God of Revels",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Wolverine, Best There Is",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "625648d9b74a85e4",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "G": 64,
+      "R": 20
+    },
+    "sourceCounts": {
+      "G": 17,
+      "R": 14
+    },
+    "landCount": 26,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 9
+      },
+      {
+        "name": "Mountain",
+        "count": 6
+      },
+      {
+        "name": "Cinder Glade",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 86,
+      "totalCardCount": 86,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Blasphemous Act"
+}

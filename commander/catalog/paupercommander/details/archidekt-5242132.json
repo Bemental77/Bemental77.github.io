@@ -1,0 +1,428 @@
+{
+  "id": "archidekt-5242132",
+  "format": "paupercommander",
+  "name": "The Replicatory",
+  "archetype": "The Replicatory",
+  "colors": [
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancestral Statue",
+    "Arcane Denial",
+    "Arcane Signet",
+    "Archaeomancer",
+    "Artificer's Assistant",
+    "Ashnod's Altar",
+    "Banishing Knack",
+    "Battered Golem",
+    "Betrayal",
+    "Blink of an Eye",
+    "Bonder's Ornament",
+    "Candy Trail",
+    "Combat Courier",
+    "Commander's Sphere",
+    "Consulate Turret",
+    "Counterspell",
+    "Courier's Capsule",
+    "Cryogen Relic",
+    "Darksteel Citadel",
+    "Desert of the Mindful",
+    "Displace",
+    "Disruption Protocol",
+    "Dutiful Replicator",
+    "Energy Refractor",
+    "Etherium Sculptor",
+    "Etherium Spinner",
+    "Everflowing Chalice",
+    "Foundry Inspector",
+    "Fountainport Bell",
+    "Fractured Powerstone",
+    "Frogmite",
+    "Ghostly Flicker",
+    "Golem Foundry",
+    "Guardians of Koilos",
+    "Hierophant's Chalice",
+    "Implement of Examination",
+    "Into the Roil",
+    "Island",
+    "Lonely Sandbar",
+    "Malcator's Watcher",
+    "Merchant Scroll",
+    "Mind Stone",
+    "Mirran Spy",
+    "Mnemonic Sphere",
+    "Moonsnare Prototype",
+    "Myr Retriever",
+    "Network Terminal",
+    "Peregrine Drake",
+    "Powerstone Shard",
+    "Prismatic Lens",
+    "Razortip Whip",
+    "Remote Isle",
+    "Replication Specialist",
+    "Retraction Helix",
+    "Rook Turret",
+    "Seat of the Synod",
+    "Shipwreck Dowser",
+    "Shriekhorn",
+    "Sisay's Ring",
+    "Skyswimmer Koi",
+    "Sojourner's Companion",
+    "Spare Supplies",
+    "Spire Golem",
+    "Springleaf Drum",
+    "Steelfin Whale",
+    "The Surgical Bay",
+    "Thought Vessel",
+    "Thoughtcast",
+    "Tooth of Chiss-Goria",
+    "Ur-Golem's Eye",
+    "Witching Well",
+    "Workshop Assistant"
+  ],
+  "event": "Archidekt",
+  "date": "2025-07-16",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5242132",
+  "mainboard": [
+    {
+      "name": "Ancestral Statue",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Artificer's Assistant",
+      "count": 1
+    },
+    {
+      "name": "Ashnod's Altar",
+      "count": 1
+    },
+    {
+      "name": "Banishing Knack",
+      "count": 1
+    },
+    {
+      "name": "Battered Golem",
+      "count": 1
+    },
+    {
+      "name": "Betrayal",
+      "count": 1
+    },
+    {
+      "name": "Blink of an Eye",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Candy Trail",
+      "count": 1
+    },
+    {
+      "name": "Combat Courier",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Consulate Turret",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Courier's Capsule",
+      "count": 1
+    },
+    {
+      "name": "Cryogen Relic",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Mindful",
+      "count": 1
+    },
+    {
+      "name": "Displace",
+      "count": 1
+    },
+    {
+      "name": "Disruption Protocol",
+      "count": 1
+    },
+    {
+      "name": "Dutiful Replicator",
+      "count": 1
+    },
+    {
+      "name": "Energy Refractor",
+      "count": 1
+    },
+    {
+      "name": "Etherium Sculptor",
+      "count": 1
+    },
+    {
+      "name": "Etherium Spinner",
+      "count": 1
+    },
+    {
+      "name": "Everflowing Chalice",
+      "count": 1
+    },
+    {
+      "name": "Foundry Inspector",
+      "count": 1
+    },
+    {
+      "name": "Fountainport Bell",
+      "count": 1
+    },
+    {
+      "name": "Fractured Powerstone",
+      "count": 1
+    },
+    {
+      "name": "Frogmite",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Golem Foundry",
+      "count": 1
+    },
+    {
+      "name": "Guardians of Koilos",
+      "count": 1
+    },
+    {
+      "name": "Hierophant's Chalice",
+      "count": 1
+    },
+    {
+      "name": "Implement of Examination",
+      "count": 1
+    },
+    {
+      "name": "Into the Roil",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 29
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Malcator's Watcher",
+      "count": 1
+    },
+    {
+      "name": "Merchant Scroll",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mirran Spy",
+      "count": 1
+    },
+    {
+      "name": "Mnemonic Sphere",
+      "count": 1
+    },
+    {
+      "name": "Moonsnare Prototype",
+      "count": 1
+    },
+    {
+      "name": "Myr Retriever",
+      "count": 1
+    },
+    {
+      "name": "Network Terminal",
+      "count": 1
+    },
+    {
+      "name": "Peregrine Drake",
+      "count": 1
+    },
+    {
+      "name": "Powerstone Shard",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Lens",
+      "count": 1
+    },
+    {
+      "name": "Razortip Whip",
+      "count": 1
+    },
+    {
+      "name": "Remote Isle",
+      "count": 1
+    },
+    {
+      "name": "Retraction Helix",
+      "count": 1
+    },
+    {
+      "name": "Rook Turret",
+      "count": 1
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 1
+    },
+    {
+      "name": "Shipwreck Dowser",
+      "count": 1
+    },
+    {
+      "name": "Shriekhorn",
+      "count": 1
+    },
+    {
+      "name": "Sisay's Ring",
+      "count": 1
+    },
+    {
+      "name": "Skyswimmer Koi",
+      "count": 1
+    },
+    {
+      "name": "Sojourner's Companion",
+      "count": 1
+    },
+    {
+      "name": "Spare Supplies",
+      "count": 1
+    },
+    {
+      "name": "Spire Golem",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Steelfin Whale",
+      "count": 1
+    },
+    {
+      "name": "The Surgical Bay",
+      "count": 1
+    },
+    {
+      "name": "Thought Vessel",
+      "count": 1
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 1
+    },
+    {
+      "name": "Tooth of Chiss-Goria",
+      "count": 1
+    },
+    {
+      "name": "Ur-Golem's Eye",
+      "count": 1
+    },
+    {
+      "name": "Witching Well",
+      "count": 1
+    },
+    {
+      "name": "Workshop Assistant",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Replication Specialist",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Djlyko"
+  ],
+  "hash": "67bdedc307782d15",
+  "viewCount": 1191,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 32
+    },
+    "sourceCounts": {
+      "C": 1,
+      "U": 34
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 29
+      },
+      {
+        "name": "Darksteel Citadel",
+        "count": 1
+      },
+      {
+        "name": "Desert of the Mindful",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 71,
+      "totalCardCount": 71,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Sojourner's Companion"
+}

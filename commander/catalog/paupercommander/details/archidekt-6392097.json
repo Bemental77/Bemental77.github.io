@@ -1,0 +1,411 @@
+{
+  "id": "archidekt-6392097",
+  "format": "paupercommander",
+  "name": "Here Comes a Candle",
+  "archetype": "Here Comes a Candle",
+  "colors": [
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Abrade",
+    "Burning Prophet",
+    "Cast into the Fire",
+    "Cathartic Reunion",
+    "Chain Lightning",
+    "Dangerous Wager",
+    "Electrickery",
+    "Empty the Warrens",
+    "End the Festivities",
+    "Erebor Flamesmith",
+    "Excavation Explosion",
+    "Explosive Derailment",
+    "Faithless Looting",
+    "Fang Dragon",
+    "Fanged Flames",
+    "Fiery Impulse",
+    "Fire Diamond",
+    "Fire Prophecy",
+    "Firebolt",
+    "Firebrand Archer",
+    "Flame Channeler",
+    "Flame Rift",
+    "Flame Slash",
+    "Flame-Blessed Bolt",
+    "Flick a Coin",
+    "Forked Bolt",
+    "Frantic Firebolt",
+    "Galvanic Blast",
+    "Glimpse the Impossible",
+    "Grapeshot",
+    "Gut Shot",
+    "Improvised Weaponry",
+    "Kessig Flamebreather",
+    "Leather Armor",
+    "Lightning Bolt",
+    "Magma Jet",
+    "Mind Stone",
+    "Mountain",
+    "Needle Drop",
+    "Neonate's Rush",
+    "Pyre Hound",
+    "Pyroceratops",
+    "Reckless Barbarian",
+    "Reckless Impulse",
+    "Rile",
+    "Rodeo Pyromancers",
+    "Scattershot",
+    "Scrapwork Mutt",
+    "Seething Song",
+    "Seize the Spoils",
+    "Shiny Impetus",
+    "Shock",
+    "Shredded Sails",
+    "Skewer the Critics",
+    "Smash to Dust",
+    "Smash to Smithereens",
+    "Smite the Deathless",
+    "Spark Spray",
+    "Spellgorger Weird",
+    "Tectonic Hazard",
+    "Thermo-Alchemist",
+    "Thunder Salvo",
+    "Torch the Tower",
+    "Tormenting Voice",
+    "Unexpected Windfall",
+    "Unholy Heat",
+    "Unruly Catapult",
+    "Vessel of Volatility",
+    "Volt Charge",
+    "Witch's Mark"
+  ],
+  "event": "Archidekt",
+  "date": "2026-01-10",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/6392097",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Burning Prophet",
+      "count": 1
+    },
+    {
+      "name": "Cast into the Fire",
+      "count": 1
+    },
+    {
+      "name": "Cathartic Reunion",
+      "count": 1
+    },
+    {
+      "name": "Chain Lightning",
+      "count": 1
+    },
+    {
+      "name": "Dangerous Wager",
+      "count": 1
+    },
+    {
+      "name": "Electrickery",
+      "count": 1
+    },
+    {
+      "name": "Empty the Warrens",
+      "count": 1
+    },
+    {
+      "name": "End the Festivities",
+      "count": 1
+    },
+    {
+      "name": "Erebor Flamesmith",
+      "count": 1
+    },
+    {
+      "name": "Excavation Explosion",
+      "count": 1
+    },
+    {
+      "name": "Explosive Derailment",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Fang Dragon",
+      "count": 1
+    },
+    {
+      "name": "Fanged Flames",
+      "count": 1
+    },
+    {
+      "name": "Fiery Impulse",
+      "count": 1
+    },
+    {
+      "name": "Fire Diamond",
+      "count": 1
+    },
+    {
+      "name": "Fire Prophecy",
+      "count": 1
+    },
+    {
+      "name": "Firebolt",
+      "count": 1
+    },
+    {
+      "name": "Firebrand Archer",
+      "count": 1
+    },
+    {
+      "name": "Flame Rift",
+      "count": 1
+    },
+    {
+      "name": "Flame Slash",
+      "count": 1
+    },
+    {
+      "name": "Flame-Blessed Bolt",
+      "count": 1
+    },
+    {
+      "name": "Flick a Coin",
+      "count": 1
+    },
+    {
+      "name": "Forked Bolt",
+      "count": 1
+    },
+    {
+      "name": "Frantic Firebolt",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Blast",
+      "count": 1
+    },
+    {
+      "name": "Glimpse the Impossible",
+      "count": 1
+    },
+    {
+      "name": "Grapeshot",
+      "count": 1
+    },
+    {
+      "name": "Gut Shot",
+      "count": 1
+    },
+    {
+      "name": "Improvised Weaponry",
+      "count": 1
+    },
+    {
+      "name": "Kessig Flamebreather",
+      "count": 1
+    },
+    {
+      "name": "Leather Armor",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Magma Jet",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 31
+    },
+    {
+      "name": "Needle Drop",
+      "count": 1
+    },
+    {
+      "name": "Neonate's Rush",
+      "count": 1
+    },
+    {
+      "name": "Pyre Hound",
+      "count": 1
+    },
+    {
+      "name": "Pyroceratops",
+      "count": 1
+    },
+    {
+      "name": "Reckless Barbarian",
+      "count": 1
+    },
+    {
+      "name": "Reckless Impulse",
+      "count": 1
+    },
+    {
+      "name": "Rile",
+      "count": 1
+    },
+    {
+      "name": "Rodeo Pyromancers",
+      "count": 1
+    },
+    {
+      "name": "Scattershot",
+      "count": 1
+    },
+    {
+      "name": "Scrapwork Mutt",
+      "count": 1
+    },
+    {
+      "name": "Seething Song",
+      "count": 1
+    },
+    {
+      "name": "Seize the Spoils",
+      "count": 1
+    },
+    {
+      "name": "Shiny Impetus",
+      "count": 1
+    },
+    {
+      "name": "Shock",
+      "count": 1
+    },
+    {
+      "name": "Shredded Sails",
+      "count": 1
+    },
+    {
+      "name": "Skewer the Critics",
+      "count": 1
+    },
+    {
+      "name": "Smash to Dust",
+      "count": 1
+    },
+    {
+      "name": "Smash to Smithereens",
+      "count": 1
+    },
+    {
+      "name": "Smite the Deathless",
+      "count": 1
+    },
+    {
+      "name": "Spark Spray",
+      "count": 1
+    },
+    {
+      "name": "Spellgorger Weird",
+      "count": 1
+    },
+    {
+      "name": "Tectonic Hazard",
+      "count": 1
+    },
+    {
+      "name": "Thermo-Alchemist",
+      "count": 1
+    },
+    {
+      "name": "Thunder Salvo",
+      "count": 1
+    },
+    {
+      "name": "Torch the Tower",
+      "count": 1
+    },
+    {
+      "name": "Tormenting Voice",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Unholy Heat",
+      "count": 1
+    },
+    {
+      "name": "Unruly Catapult",
+      "count": 1
+    },
+    {
+      "name": "Vessel of Volatility",
+      "count": 1
+    },
+    {
+      "name": "Volt Charge",
+      "count": 1
+    },
+    {
+      "name": "Witch's Mark",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Flame Channeler",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Burn",
+    "Impulse Draw",
+    "by pichaelT123"
+  ],
+  "hash": "ac026186557c0568",
+  "viewCount": 946,
+  "manaProfile": {
+    "colors": [
+      "R"
+    ],
+    "pipCounts": {
+      "R": 67
+    },
+    "sourceCounts": {
+      "R": 31
+    },
+    "landCount": 31,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 31
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 69,
+      "totalCardCount": 69,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Fang Dragon"
+}

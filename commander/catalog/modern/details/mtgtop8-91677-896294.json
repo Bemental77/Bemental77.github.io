@@ -1,0 +1,233 @@
+{
+  "id": "mtgtop8-91677-896294",
+  "format": "modern",
+  "name": "Golgari Necrodominance",
+  "archetype": "Golgari Necrodominance",
+  "colors": [
+    "B",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ashiok, Dream Render",
+    "Assassin's Trophy",
+    "Bloodstained Mire",
+    "Blooming Marsh",
+    "Boggart Trawler",
+    "Break the Ice",
+    "Cling to Dust",
+    "Culling Ritual",
+    "Dauthi Voidwalker",
+    "Fatal Push",
+    "Fell the Profane",
+    "Force of Despair",
+    "Graveyard Trespasser",
+    "March of Wretched Sorrow",
+    "Marsh Flats",
+    "Necrodominance",
+    "Orcish Bowmasters",
+    "Overgrown Tomb",
+    "Polluted Delta",
+    "Professor Dellian Fel",
+    "Requiting Hex",
+    "Sheoldred's Edict",
+    "Sheoldred, the Apocalypse",
+    "Soul Spike",
+    "Surgical Extraction",
+    "Swamp",
+    "Thoughtseize",
+    "Underground Mortuary",
+    "Verdant Catacombs",
+    "Vraska's Final Mercy",
+    "Witherbloom Charm"
+  ],
+  "event": "Ottawa 2026-27 Round 1 Regional Championship - F2FTour @ Gatineau (Québec)",
+  "date": "",
+  "placement": 33,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91677&d=896294&f=MO",
+  "mainboard": [
+    {
+      "name": "Assassin's Trophy",
+      "count": 2
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 2
+    },
+    {
+      "name": "Blooming Marsh",
+      "count": 2
+    },
+    {
+      "name": "Boggart Trawler",
+      "count": 4
+    },
+    {
+      "name": "Cling to Dust",
+      "count": 1
+    },
+    {
+      "name": "Dauthi Voidwalker",
+      "count": 3
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Fell the Profane",
+      "count": 2
+    },
+    {
+      "name": "Force of Despair",
+      "count": 2
+    },
+    {
+      "name": "March of Wretched Sorrow",
+      "count": 3
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 2
+    },
+    {
+      "name": "Necrodominance",
+      "count": 4
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 3
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 2
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Professor Dellian Fel",
+      "count": 2
+    },
+    {
+      "name": "Sheoldred, the Apocalypse",
+      "count": 2
+    },
+    {
+      "name": "Soul Spike",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 5
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Underground Mortuary",
+      "count": 2
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 2
+    },
+    {
+      "name": "Witherbloom Charm",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ashiok, Dream Render",
+      "count": 1
+    },
+    {
+      "name": "Break the Ice",
+      "count": 3
+    },
+    {
+      "name": "Culling Ritual",
+      "count": 2
+    },
+    {
+      "name": "Dauthi Voidwalker",
+      "count": 1
+    },
+    {
+      "name": "Force of Despair",
+      "count": 1
+    },
+    {
+      "name": "Graveyard Trespasser",
+      "count": 1
+    },
+    {
+      "name": "Professor Dellian Fel",
+      "count": 1
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 2
+    },
+    {
+      "name": "Sheoldred's Edict",
+      "count": 1
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 1
+    },
+    {
+      "name": "Vraska's Final Mercy",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "d4f7c9114e9df750",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G"
+    ],
+    "pipCounts": {
+      "B": 63,
+      "G": 6
+    },
+    "sourceCounts": {
+      "B": 11,
+      "G": 6
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 5
+      },
+      {
+        "name": "Bloodstained Mire",
+        "count": 2
+      },
+      {
+        "name": "Blooming Marsh",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Soul Spike"
+}

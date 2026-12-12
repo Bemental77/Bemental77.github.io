@@ -1,0 +1,244 @@
+{
+  "id": "mtgtop8-91140-892205",
+  "format": "pioneer",
+  "name": "UW Control",
+  "archetype": "UW Control",
+  "colors": [
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Beza, the Bounding Spring",
+    "Change the Equation",
+    "Consult the Star Charts",
+    "Deserted Beach",
+    "Dovin's Veto",
+    "Eiganjo, Seat of the Empire",
+    "Emeritus of Ideation",
+    "Farewell",
+    "Floodfarm Verge",
+    "Fountainport",
+    "Get Lost",
+    "Hall of Storm Giants",
+    "Hallowed Fountain",
+    "High Noon",
+    "Island",
+    "Knockout Blow",
+    "Kutzil's Flanker",
+    "March of Otherworldly Light",
+    "Meticulous Archive",
+    "Mystical Dispute",
+    "Narset, Parter of Veils",
+    "No More Lies",
+    "Otawara, Soaring City",
+    "Petrified Hamlet",
+    "Plains",
+    "Rest in Peace",
+    "Restless Anchorage",
+    "Supreme Verdict",
+    "Teferi, Hero of Dominaria",
+    "Temporary Lockdown",
+    "The Wandering Emperor",
+    "Three Steps Ahead"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "2026-09-21",
+  "placement": 12,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91140&d=892205&f=PI",
+  "mainboard": [
+    {
+      "name": "Beza, the Bounding Spring",
+      "count": 3
+    },
+    {
+      "name": "Consult the Star Charts",
+      "count": 4
+    },
+    {
+      "name": "Deserted Beach",
+      "count": 3
+    },
+    {
+      "name": "Dovin's Veto",
+      "count": 2
+    },
+    {
+      "name": "Eiganjo, Seat of the Empire",
+      "count": 1
+    },
+    {
+      "name": "Emeritus of Ideation",
+      "count": 1
+    },
+    {
+      "name": "Farewell",
+      "count": 1
+    },
+    {
+      "name": "Floodfarm Verge",
+      "count": 4
+    },
+    {
+      "name": "Fountainport",
+      "count": 1
+    },
+    {
+      "name": "Get Lost",
+      "count": 4
+    },
+    {
+      "name": "Hall of Storm Giants",
+      "count": 1
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "March of Otherworldly Light",
+      "count": 4
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 2
+    },
+    {
+      "name": "Narset, Parter of Veils",
+      "count": 1
+    },
+    {
+      "name": "No More Lies",
+      "count": 4
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 3
+    },
+    {
+      "name": "Restless Anchorage",
+      "count": 2
+    },
+    {
+      "name": "Supreme Verdict",
+      "count": 2
+    },
+    {
+      "name": "Teferi, Hero of Dominaria",
+      "count": 2
+    },
+    {
+      "name": "Temporary Lockdown",
+      "count": 2
+    },
+    {
+      "name": "The Wandering Emperor",
+      "count": 3
+    },
+    {
+      "name": "Three Steps Ahead",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Beza, the Bounding Spring",
+      "count": 1
+    },
+    {
+      "name": "Change the Equation",
+      "count": 2
+    },
+    {
+      "name": "Dovin's Veto",
+      "count": 1
+    },
+    {
+      "name": "High Noon",
+      "count": 2
+    },
+    {
+      "name": "Knockout Blow",
+      "count": 2
+    },
+    {
+      "name": "Kutzil's Flanker",
+      "count": 2
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 1
+    },
+    {
+      "name": "Narset, Parter of Veils",
+      "count": 1
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "06ee311ed19025a8",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 38,
+      "U": 20
+    },
+    "sourceCounts": {
+      "U": 19,
+      "W": 19,
+      "C": 3
+    },
+    "landCount": 26,
+    "predominantColors": [
+      "U",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Floodfarm Verge",
+        "count": 4
+      },
+      {
+        "name": "Hallowed Fountain",
+        "count": 4
+      },
+      {
+        "name": "Deserted Beach",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 26,
+      "totalCardCount": 26,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Farewell"
+}

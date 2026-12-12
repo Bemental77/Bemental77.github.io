@@ -1,0 +1,517 @@
+{
+  "id": "mtgtop8-91464-894616",
+  "format": "commander",
+  "name": "The Queen of Dale",
+  "archetype": "The Queen of Dale",
+  "colors": [
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abeyance",
+    "Aerith Gainsborough",
+    "Agatha's Soul Cauldron",
+    "Ancient Tomb",
+    "Angel's Grace",
+    "Archivist of Oghma",
+    "Arid Mesa",
+    "Ashnod's Altar",
+    "Aven Interrupter",
+    "Bennie Bracks, Zoologist",
+    "Bilbo's Gambit",
+    "Boromir, Warden of the Tower",
+    "Cavern of Souls",
+    "Chrome Mox",
+    "City of Traitors",
+    "Dawn's Truce",
+    "Deep Gnome Terramancer",
+    "Delney, Streetwise Lookout",
+    "Eiganjo, Seat of the Empire",
+    "Emergence Zone",
+    "Enduring Innocence",
+    "Enlightened Tutor",
+    "Ephemerate",
+    "Esper Sentinel",
+    "Final Showdown",
+    "Flare of Fortitude",
+    "Flawless Maneuver",
+    "Flooded Strand",
+    "Galadriel's Dismissal",
+    "Gandalf the White",
+    "Gemstone Caverns",
+    "Gleaming Splendor",
+    "Grand Abolisher",
+    "Heliod, Sun-Crowned",
+    "Helping Hand",
+    "Idyllic Tutor",
+    "Jolted Awake",
+    "Leonardo's Technique",
+    "Leonardo, Cutting Edge",
+    "Lotus Petal",
+    "Loyal Retainers",
+    "Mana Vault",
+    "Marsh Flats",
+    "Monologue Tax",
+    "Monument to Endurance",
+    "Monumental Henge",
+    "Mother of Runes",
+    "Mox Amber",
+    "Mox Diamond",
+    "Orim's Chant",
+    "Oswald Fiddlebender",
+    "Path to Exile",
+    "Phoenix Down",
+    "Plains",
+    "Pre-War Formalwear",
+    "Prismatic Vista",
+    "Pyre of Heroes",
+    "Ranger-Captain of Eos",
+    "Recommission",
+    "Recruiter of the Guard",
+    "Reprieve",
+    "Restoration Magic",
+    "Search for Glory",
+    "Sevinne's Reclamation",
+    "Silence",
+    "Skullclamp",
+    "Smothering Tithe",
+    "Sol Ring",
+    "Solitude",
+    "Springleaf Drum",
+    "Steelshaper's Gift",
+    "Swords to Plowshares",
+    "Tataru Taru",
+    "Teshar, Ancestor's Apostle",
+    "Tezzeret, Cruel Captain",
+    "The Destined White Mage",
+    "The Queen of Dale",
+    "The Seriema",
+    "Three Tree City",
+    "Tocasia's Welcome",
+    "Touch the Spirit Realm",
+    "Triskelion",
+    "Unwanted Remake",
+    "Urza's Saga",
+    "Voice of Victory",
+    "Walking Ballista",
+    "Wandering Archaic",
+    "Weathered Wayfarer",
+    "Welcoming Vampire",
+    "Windswept Heath"
+  ],
+  "event": "Commander Invitational Qualifier - Land, Go Events @ East Coast Gaming (Cary, NC)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91464&d=894616&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Abeyance",
+      "count": 1
+    },
+    {
+      "name": "Aerith Gainsborough",
+      "count": 1
+    },
+    {
+      "name": "Agatha's Soul Cauldron",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Angel's Grace",
+      "count": 1
+    },
+    {
+      "name": "Archivist of Oghma",
+      "count": 1
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 1
+    },
+    {
+      "name": "Ashnod's Altar",
+      "count": 1
+    },
+    {
+      "name": "Aven Interrupter",
+      "count": 1
+    },
+    {
+      "name": "Bennie Bracks, Zoologist",
+      "count": 1
+    },
+    {
+      "name": "Bilbo's Gambit",
+      "count": 1
+    },
+    {
+      "name": "Boromir, Warden of the Tower",
+      "count": 1
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "City of Traitors",
+      "count": 1
+    },
+    {
+      "name": "Dawn's Truce",
+      "count": 1
+    },
+    {
+      "name": "Deep Gnome Terramancer",
+      "count": 1
+    },
+    {
+      "name": "Delney, Streetwise Lookout",
+      "count": 1
+    },
+    {
+      "name": "Eiganjo, Seat of the Empire",
+      "count": 1
+    },
+    {
+      "name": "Emergence Zone",
+      "count": 1
+    },
+    {
+      "name": "Enduring Innocence",
+      "count": 1
+    },
+    {
+      "name": "Enlightened Tutor",
+      "count": 1
+    },
+    {
+      "name": "Ephemerate",
+      "count": 1
+    },
+    {
+      "name": "Esper Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Final Showdown",
+      "count": 1
+    },
+    {
+      "name": "Flare of Fortitude",
+      "count": 1
+    },
+    {
+      "name": "Flawless Maneuver",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Galadriel's Dismissal",
+      "count": 1
+    },
+    {
+      "name": "Gandalf the White",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Gleaming Splendor",
+      "count": 1
+    },
+    {
+      "name": "Grand Abolisher",
+      "count": 1
+    },
+    {
+      "name": "Heliod, Sun-Crowned",
+      "count": 1
+    },
+    {
+      "name": "Helping Hand",
+      "count": 1
+    },
+    {
+      "name": "Idyllic Tutor",
+      "count": 1
+    },
+    {
+      "name": "Jolted Awake",
+      "count": 1
+    },
+    {
+      "name": "Leonardo, Cutting Edge",
+      "count": 1
+    },
+    {
+      "name": "Leonardo's Technique",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Loyal Retainers",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Monologue Tax",
+      "count": 1
+    },
+    {
+      "name": "Monument to Endurance",
+      "count": 1
+    },
+    {
+      "name": "Monumental Henge",
+      "count": 1
+    },
+    {
+      "name": "Mother of Runes",
+      "count": 1
+    },
+    {
+      "name": "Mox Amber",
+      "count": 1
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 1
+    },
+    {
+      "name": "Orim's Chant",
+      "count": 1
+    },
+    {
+      "name": "Oswald Fiddlebender",
+      "count": 1
+    },
+    {
+      "name": "Path to Exile",
+      "count": 1
+    },
+    {
+      "name": "Phoenix Down",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 11
+    },
+    {
+      "name": "Pre-War Formalwear",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Vista",
+      "count": 1
+    },
+    {
+      "name": "Pyre of Heroes",
+      "count": 1
+    },
+    {
+      "name": "Ranger-Captain of Eos",
+      "count": 1
+    },
+    {
+      "name": "Recommission",
+      "count": 1
+    },
+    {
+      "name": "Recruiter of the Guard",
+      "count": 1
+    },
+    {
+      "name": "Reprieve",
+      "count": 1
+    },
+    {
+      "name": "Restoration Magic",
+      "count": 1
+    },
+    {
+      "name": "Search for Glory",
+      "count": 1
+    },
+    {
+      "name": "Sevinne's Reclamation",
+      "count": 1
+    },
+    {
+      "name": "Silence",
+      "count": 1
+    },
+    {
+      "name": "Skullclamp",
+      "count": 1
+    },
+    {
+      "name": "Smothering Tithe",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Solitude",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Steelshaper's Gift",
+      "count": 1
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 1
+    },
+    {
+      "name": "Tataru Taru",
+      "count": 1
+    },
+    {
+      "name": "Teshar, Ancestor's Apostle",
+      "count": 1
+    },
+    {
+      "name": "Tezzeret, Cruel Captain",
+      "count": 1
+    },
+    {
+      "name": "The Destined White Mage",
+      "count": 1
+    },
+    {
+      "name": "The Seriema",
+      "count": 1
+    },
+    {
+      "name": "Three Tree City",
+      "count": 1
+    },
+    {
+      "name": "Tocasia's Welcome",
+      "count": 1
+    },
+    {
+      "name": "Touch the Spirit Realm",
+      "count": 1
+    },
+    {
+      "name": "Triskelion",
+      "count": 1
+    },
+    {
+      "name": "Unwanted Remake",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 1
+    },
+    {
+      "name": "Walking Ballista",
+      "count": 1
+    },
+    {
+      "name": "Wandering Archaic",
+      "count": 1
+    },
+    {
+      "name": "Weathered Wayfarer",
+      "count": 1
+    },
+    {
+      "name": "Welcoming Vampire",
+      "count": 1
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "The Queen of Dale",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "c91ea0c2d1e7ed4e",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 66
+    },
+    "sourceCounts": {
+      "C": 4,
+      "W": 13
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 11
+      },
+      {
+        "name": "Ancient Tomb",
+        "count": 1
+      },
+      {
+        "name": "Arid Mesa",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 89,
+      "totalCardCount": 89,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Triskelion"
+}

@@ -1,0 +1,164 @@
+{
+  "id": "mtgtop8-91556-895242",
+  "format": "pauper",
+  "name": "Dredge",
+  "archetype": "Dredge",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Burning Inquiry",
+    "Conduit Pylons",
+    "Dread Return",
+    "Faerie Macabre",
+    "Faithless Looting",
+    "Flaring Pain",
+    "Greater Mossdog",
+    "Lava Dart",
+    "Lotleth Giant",
+    "Masked Meower",
+    "Molten Gatekeeper",
+    "Mountain",
+    "Pyroblast",
+    "Scrapwork Mutt",
+    "Shenanigans",
+    "Siege Smash",
+    "Sneaky Snacker",
+    "Stinkweed Imp",
+    "Stormshriek Feral"
+  ],
+  "event": "Br(i)anza League #11 (Season 9) @ Playtime (Monza, italy)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91556&d=895242&f=PAU",
+  "mainboard": [
+    {
+      "name": "Burning Inquiry",
+      "count": 4
+    },
+    {
+      "name": "Conduit Pylons",
+      "count": 2
+    },
+    {
+      "name": "Dread Return",
+      "count": 4
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 4
+    },
+    {
+      "name": "Greater Mossdog",
+      "count": 4
+    },
+    {
+      "name": "Lotleth Giant",
+      "count": 4
+    },
+    {
+      "name": "Masked Meower",
+      "count": 4
+    },
+    {
+      "name": "Molten Gatekeeper",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 14
+    },
+    {
+      "name": "Scrapwork Mutt",
+      "count": 4
+    },
+    {
+      "name": "Sneaky Snacker",
+      "count": 4
+    },
+    {
+      "name": "Stinkweed Imp",
+      "count": 4
+    },
+    {
+      "name": "Stormshriek Feral",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Faerie Macabre",
+      "count": 3
+    },
+    {
+      "name": "Flaring Pain",
+      "count": 1
+    },
+    {
+      "name": "Lava Dart",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 4
+    },
+    {
+      "name": "Shenanigans",
+      "count": 2
+    },
+    {
+      "name": "Siege Smash",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "d4fbfde3f4ec273f",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 24,
+      "B": 20,
+      "G": 4,
+      "U": 4
+    },
+    "sourceCounts": {
+      "R": 14
+    },
+    "landCount": 16,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 14
+      },
+      {
+        "name": "Conduit Pylons",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 13,
+      "totalCardCount": 13,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lotleth Giant"
+}

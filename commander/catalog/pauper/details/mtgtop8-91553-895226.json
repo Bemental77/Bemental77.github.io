@@ -1,0 +1,174 @@
+{
+  "id": "mtgtop8-91553-895226",
+  "format": "pauper",
+  "name": "Weenie White",
+  "archetype": "Weenie White",
+  "colors": [
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Battle Screech",
+    "Dust to Dust",
+    "Eagles of the North",
+    "Guardians' Pledge",
+    "Hallow",
+    "Idyllic Grange",
+    "Journey to Nowhere",
+    "Kor Skyfisher",
+    "Leonardo, Big Brother",
+    "Lunarch Veteran",
+    "Novice Inspector",
+    "Obsidian Acolyte",
+    "Plains",
+    "Prismatic Strands",
+    "Raffine's Informant",
+    "Ramosian Rally",
+    "Revoke Existence",
+    "Spider-Man, Web-Slinger",
+    "Standard Bearer",
+    "Thraben Charm",
+    "Thraben Inspector",
+    "Whitemane Lion"
+  ],
+  "event": "Lega Albenga Tappa 6 @ Yepp (Albenga, Italy)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91553&d=895226&f=PAU",
+  "mainboard": [
+    {
+      "name": "Battle Screech",
+      "count": 4
+    },
+    {
+      "name": "Eagles of the North",
+      "count": 1
+    },
+    {
+      "name": "Guardians' Pledge",
+      "count": 3
+    },
+    {
+      "name": "Idyllic Grange",
+      "count": 2
+    },
+    {
+      "name": "Kor Skyfisher",
+      "count": 4
+    },
+    {
+      "name": "Leonardo, Big Brother",
+      "count": 3
+    },
+    {
+      "name": "Lunarch Veteran",
+      "count": 4
+    },
+    {
+      "name": "Novice Inspector",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 17
+    },
+    {
+      "name": "Prismatic Strands",
+      "count": 4
+    },
+    {
+      "name": "Raffine's Informant",
+      "count": 4
+    },
+    {
+      "name": "Ramosian Rally",
+      "count": 1
+    },
+    {
+      "name": "Spider-Man, Web-Slinger",
+      "count": 1
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 4
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 4
+    },
+    {
+      "name": "Whitemane Lion",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dust to Dust",
+      "count": 4
+    },
+    {
+      "name": "Hallow",
+      "count": 3
+    },
+    {
+      "name": "Journey to Nowhere",
+      "count": 4
+    },
+    {
+      "name": "Obsidian Acolyte",
+      "count": 1
+    },
+    {
+      "name": "Ramosian Rally",
+      "count": 1
+    },
+    {
+      "name": "Revoke Existence",
+      "count": 1
+    },
+    {
+      "name": "Standard Bearer",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "765a064f99252f2e",
+  "manaProfile": {
+    "colors": [
+      "W"
+    ],
+    "pipCounts": {
+      "W": 49
+    },
+    "sourceCounts": {
+      "W": 19
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 17
+      },
+      {
+        "name": "Idyllic Grange",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 16,
+      "totalCardCount": 16,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Eagles of the North"
+}

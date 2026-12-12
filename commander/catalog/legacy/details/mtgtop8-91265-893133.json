@@ -1,0 +1,229 @@
+{
+  "id": "mtgtop8-91265-893133",
+  "format": "legacy",
+  "name": "Bant Control",
+  "archetype": "Bant Control",
+  "colors": [
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Brainstorm",
+    "Carpet of Flowers",
+    "Consign to Memory",
+    "Containment Priest",
+    "Flooded Strand",
+    "Force of Negation",
+    "Force of Will",
+    "Island",
+    "Karakas",
+    "Leyline Binding",
+    "Meticulous Archive",
+    "Misty Rainforest",
+    "Murktide Regent",
+    "Phelia, Exuberant Shepherd",
+    "Plains",
+    "Polluted Delta",
+    "Ponder",
+    "Pyroblast",
+    "Quantum Riddler",
+    "Red Elemental Blast",
+    "Savannah",
+    "Spell Snare",
+    "Swords to Plowshares",
+    "Tamiyo, Inquisitive Student",
+    "Tropical Island",
+    "Tundra",
+    "Up the Beanstalk",
+    "Volcanic Island",
+    "Wrath of the Skies",
+    "Xander's Lounge"
+  ],
+  "event": "The Last Sun 2026 Qualifier @ Shizuoka (Japan)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91265&d=893133&f=LE",
+  "mainboard": [
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Karakas",
+      "count": 1
+    },
+    {
+      "name": "Leyline Binding",
+      "count": 4
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 4
+    },
+    {
+      "name": "Murktide Regent",
+      "count": 2
+    },
+    {
+      "name": "Phelia, Exuberant Shepherd",
+      "count": 3
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 4
+    },
+    {
+      "name": "Savannah",
+      "count": 1
+    },
+    {
+      "name": "Spell Snare",
+      "count": 1
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 4
+    },
+    {
+      "name": "Tamiyo, Inquisitive Student",
+      "count": 4
+    },
+    {
+      "name": "Tropical Island",
+      "count": 2
+    },
+    {
+      "name": "Tundra",
+      "count": 2
+    },
+    {
+      "name": "Up the Beanstalk",
+      "count": 4
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 1
+    },
+    {
+      "name": "Xander's Lounge",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Carpet of Flowers",
+      "count": 3
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Containment Priest",
+      "count": 3
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 1
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "b71001b386edc10b",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 37,
+      "W": 11,
+      "G": 4
+    },
+    "sourceCounts": {
+      "U": 7,
+      "W": 6,
+      "G": 3,
+      "R": 1
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Misty Rainforest",
+        "count": 4
+      },
+      {
+        "name": "Tropical Island",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Murktide Regent"
+}

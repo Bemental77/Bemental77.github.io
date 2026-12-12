@@ -1,0 +1,175 @@
+{
+  "id": "mtgtop8-91652-896013",
+  "format": "pauper",
+  "name": "Simic Petitioners",
+  "archetype": "Simic Petitioners",
+  "colors": [
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Faerie Macabre",
+    "Forest",
+    "Generous Ent",
+    "Glistener Seer",
+    "Gnaw to the Bone",
+    "Hydroblast",
+    "Island",
+    "Lead the Stampede",
+    "Masked Vandal",
+    "Moment's Peace",
+    "Mothdust Changeling",
+    "Persistent Petitioners",
+    "Pond Prophet",
+    "Rimewood Falls",
+    "Simic Growth Chamber",
+    "Spellstutter Sprite",
+    "Thornwood Falls",
+    "Universal Automaton",
+    "Winding Way"
+  ],
+  "event": "Stilyok x Koncekhod @ Endstep",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91652&d=896013&f=PAU",
+  "mainboard": [
+    {
+      "name": "Forest",
+      "count": 2
+    },
+    {
+      "name": "Generous Ent",
+      "count": 3
+    },
+    {
+      "name": "Glistener Seer",
+      "count": 4
+    },
+    {
+      "name": "Gnaw to the Bone",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 10
+    },
+    {
+      "name": "Lead the Stampede",
+      "count": 2
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 3
+    },
+    {
+      "name": "Mothdust Changeling",
+      "count": 4
+    },
+    {
+      "name": "Persistent Petitioners",
+      "count": 11
+    },
+    {
+      "name": "Pond Prophet",
+      "count": 4
+    },
+    {
+      "name": "Rimewood Falls",
+      "count": 2
+    },
+    {
+      "name": "Simic Growth Chamber",
+      "count": 2
+    },
+    {
+      "name": "Spellstutter Sprite",
+      "count": 3
+    },
+    {
+      "name": "Thornwood Falls",
+      "count": 2
+    },
+    {
+      "name": "Universal Automaton",
+      "count": 1
+    },
+    {
+      "name": "Winding Way",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Faerie Macabre",
+      "count": 4
+    },
+    {
+      "name": "Gnaw to the Bone",
+      "count": 1
+    },
+    {
+      "name": "Hydroblast",
+      "count": 4
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 1
+    },
+    {
+      "name": "Moment's Peace",
+      "count": 4
+    },
+    {
+      "name": "Spellstutter Sprite",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "42b7afbd4ed18362",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 23,
+      "U": 30
+    },
+    "sourceCounts": {
+      "G": 8,
+      "U": 16
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 10
+      },
+      {
+        "name": "Forest",
+        "count": 2
+      },
+      {
+        "name": "Rimewood Falls",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 16,
+      "totalCardCount": 16,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Generous Ent"
+}

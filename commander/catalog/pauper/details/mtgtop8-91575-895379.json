@@ -1,0 +1,201 @@
+{
+  "id": "mtgtop8-91575-895379",
+  "format": "pauper",
+  "name": "Esper Affinity",
+  "archetype": "Esper Affinity",
+  "colors": [
+    "B",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Den",
+    "Arms of Hadar",
+    "Baleful Strix",
+    "Blue Elemental Blast",
+    "Bojuka Bog",
+    "Cryogen Relic",
+    "Dispatch",
+    "Dust to Dust",
+    "Envelop",
+    "Giant's Boulder",
+    "Glint Hawk",
+    "Goldmire Bridge",
+    "Hydroblast",
+    "Island",
+    "Mistvault Bridge",
+    "Myr Enforcer",
+    "Razortide Bridge",
+    "Reckoner's Bargain",
+    "Refurbished Familiar",
+    "Seat of the Synod",
+    "Swamp",
+    "Thoughtcast",
+    "Thraben Charm",
+    "Utrom Monitor",
+    "Vault of Whispers"
+  ],
+  "event": "LPMilano V Autumn 2026 @ UESM (Milano, Italy)",
+  "date": "",
+  "placement": 7,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91575&d=895379&f=PAU",
+  "mainboard": [
+    {
+      "name": "Ancient Den",
+      "count": 3
+    },
+    {
+      "name": "Baleful Strix",
+      "count": 4
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Cryogen Relic",
+      "count": 4
+    },
+    {
+      "name": "Dispatch",
+      "count": 4
+    },
+    {
+      "name": "Giant's Boulder",
+      "count": 3
+    },
+    {
+      "name": "Glint Hawk",
+      "count": 4
+    },
+    {
+      "name": "Goldmire Bridge",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Mistvault Bridge",
+      "count": 3
+    },
+    {
+      "name": "Myr Enforcer",
+      "count": 4
+    },
+    {
+      "name": "Razortide Bridge",
+      "count": 2
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 3
+    },
+    {
+      "name": "Refurbished Familiar",
+      "count": 4
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 3
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 4
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 2
+    },
+    {
+      "name": "Utrom Monitor",
+      "count": 4
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Arms of Hadar",
+      "count": 2
+    },
+    {
+      "name": "Blue Elemental Blast",
+      "count": 4
+    },
+    {
+      "name": "Dust to Dust",
+      "count": 4
+    },
+    {
+      "name": "Envelop",
+      "count": 2
+    },
+    {
+      "name": "Hydroblast",
+      "count": 1
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "070d5e818e8e2a34",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 16,
+      "B": 11,
+      "W": 10
+    },
+    "sourceCounts": {
+      "W": 8,
+      "B": 11,
+      "U": 9
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Den",
+        "count": 3
+      },
+      {
+        "name": "Goldmire Bridge",
+        "count": 3
+      },
+      {
+        "name": "Mistvault Bridge",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Myr Enforcer"
+}

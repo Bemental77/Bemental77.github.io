@@ -1,0 +1,247 @@
+{
+  "id": "mtgtop8-91677-896315",
+  "format": "modern",
+  "name": "Esper Control",
+  "archetype": "Esper Control",
+  "colors": [
+    "B",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Break the Ice",
+    "Consign to Memory",
+    "Elesh Norn, Mother of Machines",
+    "Ephemerate",
+    "Flooded Strand",
+    "Force of Negation",
+    "Godless Shrine",
+    "Hallowed Fountain",
+    "High Noon",
+    "Island",
+    "Ketramose, the New Dawn",
+    "March of Otherworldly Light",
+    "Marsh Flats",
+    "Meticulous Archive",
+    "Mystical Dispute",
+    "Pest Control",
+    "Plains",
+    "Polluted Delta",
+    "Preordain",
+    "Prismatic Ending",
+    "Psychic Frog",
+    "Quantum Riddler",
+    "Relic of Progenitus",
+    "Shadowy Backstreet",
+    "Solitude",
+    "Spell Snare",
+    "Swamp",
+    "Teferi, Time Raveler",
+    "Thoughtseize",
+    "Undercity Sewers",
+    "Watery Grave",
+    "Wrath of the Skies"
+  ],
+  "event": "Ottawa 2026-27 Round 1 Regional Championship - F2FTour @ Gatineau (Québec)",
+  "date": "",
+  "placement": 33,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91677&d=896315&f=MO",
+  "mainboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Ephemerate",
+      "count": 4
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 1
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Ketramose, the New Dawn",
+      "count": 1
+    },
+    {
+      "name": "March of Otherworldly Light",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 4
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 1
+    },
+    {
+      "name": "Pest Control",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 4
+    },
+    {
+      "name": "Preordain",
+      "count": 2
+    },
+    {
+      "name": "Prismatic Ending",
+      "count": 3
+    },
+    {
+      "name": "Psychic Frog",
+      "count": 4
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 4
+    },
+    {
+      "name": "Shadowy Backstreet",
+      "count": 1
+    },
+    {
+      "name": "Solitude",
+      "count": 4
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Teferi, Time Raveler",
+      "count": 3
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 3
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 2
+    },
+    {
+      "name": "Watery Grave",
+      "count": 1
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Break the Ice",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 1
+    },
+    {
+      "name": "Elesh Norn, Mother of Machines",
+      "count": 1
+    },
+    {
+      "name": "High Noon",
+      "count": 2
+    },
+    {
+      "name": "Ketramose, the New Dawn",
+      "count": 1
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 3
+    },
+    {
+      "name": "Pest Control",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 3
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "7d8bcbfe99a54d4a",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 26,
+      "W": 23,
+      "B": 9
+    },
+    "sourceCounts": {
+      "B": 6,
+      "W": 5,
+      "U": 6
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "B",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Marsh Flats",
+        "count": 4
+      },
+      {
+        "name": "Polluted Delta",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 27,
+      "totalCardCount": 27,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Quantum Riddler"
+}

@@ -1,0 +1,251 @@
+{
+  "id": "mtgtop8-90636-888089",
+  "format": "pioneer",
+  "name": "Esper Raffine",
+  "archetype": "Esper Raffine",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aang, Swift Savior",
+    "Ashiok, Dream Render",
+    "Cecil, Dark Knight",
+    "Concealed Courtyard",
+    "Darkslick Shores",
+    "Dovin's Veto",
+    "Eddie Brock",
+    "Fatal Push",
+    "Godless Shrine",
+    "Hallowed Fountain",
+    "Island",
+    "Jace Reawakened",
+    "Kaito, Bane of Nightmares",
+    "Liliana, the Last Hope",
+    "Loki, God of Mischief",
+    "Mana Confluence",
+    "Nashi, Searcher in the Dark",
+    "Pest Control",
+    "Plaza of Heroes",
+    "Raffine, Scheming Seer",
+    "Ray of Enfeeblement",
+    "Requiting Hex",
+    "Seachrome Coast",
+    "Skrelv, Defector Mite",
+    "Starting Town",
+    "Swamp",
+    "Takenuma, Abandoned Mire",
+    "The Ooze",
+    "The Queen of Dale",
+    "Thoughtseize",
+    "Unholy Annex / Ritual Chamber",
+    "Urza's Ruinous Blast",
+    "Valki, God of Lies",
+    "Vanishing Verse",
+    "Watery Grave"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90636&d=888089&f=PI",
+  "mainboard": [
+    {
+      "name": "Aang, Swift Savior",
+      "count": 2
+    },
+    {
+      "name": "Cecil, Dark Knight",
+      "count": 3
+    },
+    {
+      "name": "Concealed Courtyard",
+      "count": 2
+    },
+    {
+      "name": "Darkslick Shores",
+      "count": 2
+    },
+    {
+      "name": "Eddie Brock",
+      "count": 2
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 2
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Jace Reawakened",
+      "count": 1
+    },
+    {
+      "name": "Liliana, the Last Hope",
+      "count": 1
+    },
+    {
+      "name": "Loki, God of Mischief",
+      "count": 3
+    },
+    {
+      "name": "Mana Confluence",
+      "count": 1
+    },
+    {
+      "name": "Nashi, Searcher in the Dark",
+      "count": 3
+    },
+    {
+      "name": "Plaza of Heroes",
+      "count": 4
+    },
+    {
+      "name": "Raffine, Scheming Seer",
+      "count": 3
+    },
+    {
+      "name": "Seachrome Coast",
+      "count": 2
+    },
+    {
+      "name": "Skrelv, Defector Mite",
+      "count": 1
+    },
+    {
+      "name": "Starting Town",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Takenuma, Abandoned Mire",
+      "count": 1
+    },
+    {
+      "name": "The Ooze",
+      "count": 2
+    },
+    {
+      "name": "The Queen of Dale",
+      "count": 2
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Unholy Annex / Ritual Chamber",
+      "count": 2
+    },
+    {
+      "name": "Valki, God of Lies",
+      "count": 1
+    },
+    {
+      "name": "Vanishing Verse",
+      "count": 3
+    },
+    {
+      "name": "Watery Grave",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ashiok, Dream Render",
+      "count": 2
+    },
+    {
+      "name": "Dovin's Veto",
+      "count": 2
+    },
+    {
+      "name": "Kaito, Bane of Nightmares",
+      "count": 2
+    },
+    {
+      "name": "Pest Control",
+      "count": 3
+    },
+    {
+      "name": "Ray of Enfeeblement",
+      "count": 2
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 2
+    },
+    {
+      "name": "Urza's Ruinous Blast",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "1500cfb6d76b61e0",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 11,
+      "U": 13,
+      "B": 31
+    },
+    "sourceCounts": {
+      "B": 11,
+      "W": 8,
+      "U": 10
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plaza of Heroes",
+        "count": 4
+      },
+      {
+        "name": "Watery Grave",
+        "count": 3
+      },
+      {
+        "name": "Concealed Courtyard",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-card-artifact+local-scryfall-bulk",
+      "resolvedCardCount": 28,
+      "totalCardCount": 28,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Raffine, Scheming Seer"
+}

@@ -1,0 +1,501 @@
+{
+  "id": "archidekt-1745823",
+  "format": "paupercommander",
+  "name": "Knotvine Mystic Naya Burn PDH",
+  "archetype": "Knotvine Mystic Naya Burn PDH",
+  "colors": [
+    "C",
+    "G",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abundant Harvest",
+    "Alpine Meadow",
+    "Angelic Gift",
+    "Arcane Signet",
+    "Arctic Treeline",
+    "Ash Barrens",
+    "Aura Blast",
+    "Battle Hymn",
+    "Bitter Reunion",
+    "Burning Prophet",
+    "Burst of Energy",
+    "Call to Glory",
+    "Cathartic Reunion",
+    "Charge Through",
+    "Command Tower",
+    "Crimson Wisps",
+    "Desperate Ritual",
+    "Djeru's Resolve",
+    "Dragon Mantle",
+    "Edge of Autumn",
+    "Emerald Charm",
+    "Erebor Flamesmith",
+    "Expedite",
+    "Experimental Synthesizer",
+    "Faithless Looting",
+    "Fire Prophecy",
+    "Fireball",
+    "Firebrand Archer",
+    "Fists of Flame",
+    "Forgotten Cave",
+    "Galvanic Relay",
+    "Gruul Signet",
+    "Guttersnipe",
+    "Heliod's Pilgrim",
+    "Highland Forest",
+    "Honor the God-Pharaoh",
+    "Inner Fire",
+    "Kaervek's Torch",
+    "Karametra's Favor",
+    "Kessig Flamebreather",
+    "Kindlespark Duo",
+    "Knotvine Mystic",
+    "Krosan Restorer",
+    "Lightning Bolt",
+    "Llanowar Elves",
+    "Magmakin Artillerist",
+    "Manamorphose",
+    "Mobilize",
+    "Mysidian Elder",
+    "Ornamental Courage",
+    "Path of Ancestry",
+    "Pygmy Kavu",
+    "Pyretic Ritual",
+    "Rampant Growth",
+    "Reckless Impulse",
+    "Return to Nature",
+    "Secluded Steppe",
+    "Seeker of Skybreak",
+    "Seize the Spoils",
+    "Setessan Training",
+    "Shimmerdrift Vale",
+    "Skred",
+    "Snake Umbra",
+    "Snow-Covered Forest",
+    "Snow-Covered Mountain",
+    "Snow-Covered Plains",
+    "Tavern Brawler",
+    "Thermo-Alchemist",
+    "Thrill of Possibility",
+    "Thrilling Discovery",
+    "Thriving Bluff",
+    "Thriving Grove",
+    "Thriving Heath",
+    "Tranquil Thicket",
+    "Unruly Catapult",
+    "Vitalize",
+    "Warlord's Fury",
+    "Weather the Storm",
+    "Wild Growth",
+    "Wild Guess",
+    "Wilt",
+    "Wrenn's Resolve",
+    "Your Temple Is Under Attack",
+    "Zhur-Taa Druid"
+  ],
+  "event": "Archidekt",
+  "date": "2026-04-10",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/1745823",
+  "mainboard": [
+    {
+      "name": "Abundant Harvest",
+      "count": 1
+    },
+    {
+      "name": "Alpine Meadow",
+      "count": 1
+    },
+    {
+      "name": "Angelic Gift",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Arctic Treeline",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Aura Blast",
+      "count": 1
+    },
+    {
+      "name": "Battle Hymn",
+      "count": 1
+    },
+    {
+      "name": "Bitter Reunion",
+      "count": 1
+    },
+    {
+      "name": "Burning Prophet",
+      "count": 1
+    },
+    {
+      "name": "Burst of Energy",
+      "count": 1
+    },
+    {
+      "name": "Call to Glory",
+      "count": 1
+    },
+    {
+      "name": "Cathartic Reunion",
+      "count": 1
+    },
+    {
+      "name": "Charge Through",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Crimson Wisps",
+      "count": 1
+    },
+    {
+      "name": "Desperate Ritual",
+      "count": 1
+    },
+    {
+      "name": "Djeru's Resolve",
+      "count": 1
+    },
+    {
+      "name": "Dragon Mantle",
+      "count": 1
+    },
+    {
+      "name": "Edge of Autumn",
+      "count": 1
+    },
+    {
+      "name": "Emerald Charm",
+      "count": 1
+    },
+    {
+      "name": "Erebor Flamesmith",
+      "count": 1
+    },
+    {
+      "name": "Expedite",
+      "count": 1
+    },
+    {
+      "name": "Experimental Synthesizer",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Fire Prophecy",
+      "count": 1
+    },
+    {
+      "name": "Fireball",
+      "count": 1
+    },
+    {
+      "name": "Firebrand Archer",
+      "count": 1
+    },
+    {
+      "name": "Fists of Flame",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Relay",
+      "count": 1
+    },
+    {
+      "name": "Gruul Signet",
+      "count": 1
+    },
+    {
+      "name": "Guttersnipe",
+      "count": 1
+    },
+    {
+      "name": "Heliod's Pilgrim",
+      "count": 1
+    },
+    {
+      "name": "Highland Forest",
+      "count": 1
+    },
+    {
+      "name": "Honor the God-Pharaoh",
+      "count": 1
+    },
+    {
+      "name": "Inner Fire",
+      "count": 1
+    },
+    {
+      "name": "Kaervek's Torch",
+      "count": 1
+    },
+    {
+      "name": "Karametra's Favor",
+      "count": 1
+    },
+    {
+      "name": "Kessig Flamebreather",
+      "count": 1
+    },
+    {
+      "name": "Kindlespark Duo",
+      "count": 1
+    },
+    {
+      "name": "Krosan Restorer",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Magmakin Artillerist",
+      "count": 1
+    },
+    {
+      "name": "Manamorphose",
+      "count": 1
+    },
+    {
+      "name": "Mobilize",
+      "count": 1
+    },
+    {
+      "name": "Mysidian Elder",
+      "count": 1
+    },
+    {
+      "name": "Ornamental Courage",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Pygmy Kavu",
+      "count": 1
+    },
+    {
+      "name": "Pyretic Ritual",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Reckless Impulse",
+      "count": 1
+    },
+    {
+      "name": "Return to Nature",
+      "count": 1
+    },
+    {
+      "name": "Secluded Steppe",
+      "count": 1
+    },
+    {
+      "name": "Seeker of Skybreak",
+      "count": 1
+    },
+    {
+      "name": "Seize the Spoils",
+      "count": 1
+    },
+    {
+      "name": "Setessan Training",
+      "count": 1
+    },
+    {
+      "name": "Shimmerdrift Vale",
+      "count": 1
+    },
+    {
+      "name": "Skred",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Forest",
+      "count": 5
+    },
+    {
+      "name": "Snow-Covered Mountain",
+      "count": 10
+    },
+    {
+      "name": "Snow-Covered Plains",
+      "count": 4
+    },
+    {
+      "name": "Tavern Brawler",
+      "count": 1
+    },
+    {
+      "name": "Thermo-Alchemist",
+      "count": 1
+    },
+    {
+      "name": "Thrill of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Thrilling Discovery",
+      "count": 1
+    },
+    {
+      "name": "Thriving Bluff",
+      "count": 1
+    },
+    {
+      "name": "Thriving Grove",
+      "count": 1
+    },
+    {
+      "name": "Thriving Heath",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Unruly Catapult",
+      "count": 1
+    },
+    {
+      "name": "Vitalize",
+      "count": 1
+    },
+    {
+      "name": "Warlord's Fury",
+      "count": 1
+    },
+    {
+      "name": "Weather the Storm",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    },
+    {
+      "name": "Wild Guess",
+      "count": 1
+    },
+    {
+      "name": "Wilt",
+      "count": 1
+    },
+    {
+      "name": "Wrenn's Resolve",
+      "count": 1
+    },
+    {
+      "name": "Your Temple Is Under Attack",
+      "count": 1
+    },
+    {
+      "name": "Zhur-Taa Druid",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Knotvine Mystic",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Big Mana",
+    "Budget",
+    "Burn",
+    "Storm",
+    "Weenies",
+    "by Syngraphaeor"
+  ],
+  "hash": "107c4540373e220e",
+  "viewCount": 2722,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 21,
+      "W": 8,
+      "R": 40
+    },
+    "sourceCounts": {
+      "R": 13,
+      "W": 7,
+      "G": 8,
+      "C": 1
+    },
+    "landCount": 32,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Mountain",
+        "count": 10
+      },
+      {
+        "name": "Snow-Covered Forest",
+        "count": 5
+      },
+      {
+        "name": "Snow-Covered Plains",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 83,
+      "totalCardCount": 83,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Inner Fire"
+}

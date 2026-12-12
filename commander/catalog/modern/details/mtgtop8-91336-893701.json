@@ -1,0 +1,178 @@
+{
+  "id": "mtgtop8-91336-893701",
+  "format": "modern",
+  "name": "Landless Belcher",
+  "archetype": "Landless Belcher",
+  "colors": [
+    "B",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Commandeer",
+    "Consign to Memory",
+    "Counterspell",
+    "Disrupting Shoal",
+    "Engineered Explosives",
+    "Force of Negation",
+    "Goblin Charbelcher",
+    "Harbinger of the Seas",
+    "Hydroelectric Specimen",
+    "Into the Flood Maw",
+    "Island",
+    "Jwari Disruption",
+    "Lotus Bloom",
+    "Mystical Dispute",
+    "Preordain",
+    "Sea Gate Restoration",
+    "Sink into Stupor",
+    "Spell Snare",
+    "Stern Scolding",
+    "Suppression Ray",
+    "Tameshi, Reality Architect",
+    "Tezzeret the Seeker",
+    "Tormod's Crypt",
+    "Waterlogged Teachings",
+    "Whir of Invention"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 12,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91336&d=893701&f=MO",
+  "mainboard": [
+    {
+      "name": "Counterspell",
+      "count": 3
+    },
+    {
+      "name": "Disrupting Shoal",
+      "count": 4
+    },
+    {
+      "name": "Force of Negation",
+      "count": 3
+    },
+    {
+      "name": "Goblin Charbelcher",
+      "count": 4
+    },
+    {
+      "name": "Hydroelectric Specimen",
+      "count": 4
+    },
+    {
+      "name": "Into the Flood Maw",
+      "count": 2
+    },
+    {
+      "name": "Jwari Disruption",
+      "count": 4
+    },
+    {
+      "name": "Lotus Bloom",
+      "count": 4
+    },
+    {
+      "name": "Preordain",
+      "count": 4
+    },
+    {
+      "name": "Sea Gate Restoration",
+      "count": 4
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 4
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "Stern Scolding",
+      "count": 3
+    },
+    {
+      "name": "Suppression Ray",
+      "count": 4
+    },
+    {
+      "name": "Tameshi, Reality Architect",
+      "count": 4
+    },
+    {
+      "name": "Waterlogged Teachings",
+      "count": 3
+    },
+    {
+      "name": "Whir of Invention",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Commandeer",
+      "count": 2
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 4
+    },
+    {
+      "name": "Engineered Explosives",
+      "count": 2
+    },
+    {
+      "name": "Harbinger of the Seas",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 2
+    },
+    {
+      "name": "Tezzeret the Seeker",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "4114748e07b11062",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 86,
+      "W": 8,
+      "B": 3
+    },
+    "sourceCounts": {},
+    "landCount": 0,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Sea Gate Restoration"
+}

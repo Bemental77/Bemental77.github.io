@@ -1,0 +1,459 @@
+{
+  "id": "archidekt-4605652",
+  "format": "paupercommander",
+  "name": "Pauper Tatyova",
+  "archetype": "Pauper Tatyova",
+  "colors": [
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arcane Denial",
+    "Archaeomancer",
+    "Brainstorm",
+    "Broken Bond",
+    "Brokers Hideout",
+    "Cabaretti Courtyard",
+    "Capsize",
+    "Counterspell",
+    "Crop Rotation",
+    "Cultivate",
+    "Deep Analysis",
+    "Deprive",
+    "Dispel",
+    "Dizzy Spell",
+    "Dreamscape Artist",
+    "Drift of Phantasms",
+    "Escape Tunnel",
+    "Evolving Wilds",
+    "Expedition Map",
+    "Explore",
+    "Far Wanderings",
+    "Farseek",
+    "Flood of Recollection",
+    "Foil",
+    "Forest",
+    "Frantic Search",
+    "Freed from the Real",
+    "Gaea's Touch",
+    "Ghostly Flicker",
+    "Gitaxian Probe",
+    "Growth Spiral",
+    "Gush",
+    "Harrow",
+    "Hickory Woodlot",
+    "High Tide",
+    "Island",
+    "Khalni Heart Expedition",
+    "Kodama's Reach",
+    "Lignify",
+    "Llanowar Scout",
+    "Lush Oasis",
+    "Lórien Revealed",
+    "Maestros Theater",
+    "Merchant Scroll",
+    "Muddle the Mixture",
+    "Mystic Sanctuary",
+    "Nature's Claim",
+    "Nature's Lore",
+    "Negate",
+    "Obscura Storefront",
+    "Ponder",
+    "Preordain",
+    "Rampant Growth",
+    "Ranger's Path",
+    "Reap and Sow",
+    "Reclaim",
+    "Riveteers Overlook",
+    "Sakura-Tribe Elder",
+    "Sakura-Tribe Scout",
+    "Saprazzan Skerry",
+    "Scaled Herbalist",
+    "Simic Growth Chamber",
+    "Skyshroud Ranger",
+    "Snap",
+    "Snapback",
+    "Soratami Cloudskater",
+    "Spoils of Victory",
+    "Springbloom Druid",
+    "Stone-Seeder Hierophant",
+    "Tatyova, Benthic Druid",
+    "Terramorphic Expanse",
+    "Three Visits",
+    "Tidal Bore",
+    "Tragic Lesson",
+    "Treasure Cruise",
+    "Vibrant Cityscape",
+    "Walking Atlas",
+    "Whispers of the Muse"
+  ],
+  "event": "Archidekt",
+  "date": "2025-10-24",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4605652",
+  "mainboard": [
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Broken Bond",
+      "count": 1
+    },
+    {
+      "name": "Brokers Hideout",
+      "count": 1
+    },
+    {
+      "name": "Cabaretti Courtyard",
+      "count": 1
+    },
+    {
+      "name": "Capsize",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Deprive",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Dizzy Spell",
+      "count": 1
+    },
+    {
+      "name": "Dreamscape Artist",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 1
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Expedition Map",
+      "count": 1
+    },
+    {
+      "name": "Explore",
+      "count": 1
+    },
+    {
+      "name": "Far Wanderings",
+      "count": 1
+    },
+    {
+      "name": "Farseek",
+      "count": 1
+    },
+    {
+      "name": "Flood of Recollection",
+      "count": 1
+    },
+    {
+      "name": "Foil",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 13
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Freed from the Real",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Touch",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Growth Spiral",
+      "count": 1
+    },
+    {
+      "name": "Gush",
+      "count": 1
+    },
+    {
+      "name": "Harrow",
+      "count": 1
+    },
+    {
+      "name": "Hickory Woodlot",
+      "count": 1
+    },
+    {
+      "name": "High Tide",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 11
+    },
+    {
+      "name": "Khalni Heart Expedition",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Lignify",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Scout",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Lush Oasis",
+      "count": 1
+    },
+    {
+      "name": "Maestros Theater",
+      "count": 1
+    },
+    {
+      "name": "Merchant Scroll",
+      "count": 1
+    },
+    {
+      "name": "Muddle the Mixture",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Nature's Claim",
+      "count": 1
+    },
+    {
+      "name": "Nature's Lore",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Obscura Storefront",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Ranger's Path",
+      "count": 1
+    },
+    {
+      "name": "Reap and Sow",
+      "count": 1
+    },
+    {
+      "name": "Reclaim",
+      "count": 1
+    },
+    {
+      "name": "Riveteers Overlook",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Scout",
+      "count": 1
+    },
+    {
+      "name": "Saprazzan Skerry",
+      "count": 1
+    },
+    {
+      "name": "Scaled Herbalist",
+      "count": 1
+    },
+    {
+      "name": "Simic Growth Chamber",
+      "count": 1
+    },
+    {
+      "name": "Skyshroud Ranger",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Snapback",
+      "count": 1
+    },
+    {
+      "name": "Soratami Cloudskater",
+      "count": 1
+    },
+    {
+      "name": "Spoils of Victory",
+      "count": 1
+    },
+    {
+      "name": "Springbloom Druid",
+      "count": 1
+    },
+    {
+      "name": "Stone-Seeder Hierophant",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Three Visits",
+      "count": 1
+    },
+    {
+      "name": "Tidal Bore",
+      "count": 1
+    },
+    {
+      "name": "Tragic Lesson",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Vibrant Cityscape",
+      "count": 1
+    },
+    {
+      "name": "Walking Atlas",
+      "count": 1
+    },
+    {
+      "name": "Whispers of the Muse",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Tatyova, Benthic Druid",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by masterlego111"
+  ],
+  "hash": "92a07f15ffaaae67",
+  "viewCount": 1006,
+  "manaProfile": {
+    "colors": [
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 41,
+      "G": 29
+    },
+    "sourceCounts": {
+      "G": 16,
+      "U": 15
+    },
+    "landCount": 38,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 13
+      },
+      {
+        "name": "Island",
+        "count": 11
+      },
+      {
+        "name": "Brokers Hideout",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 77,
+      "totalCardCount": 77,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

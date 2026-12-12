@@ -1,0 +1,201 @@
+{
+  "id": "mtgtop8-91578-895404",
+  "format": "pauper",
+  "name": "Gates",
+  "archetype": "Gates",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Basilisk Gate",
+    "Black Dragon Gate",
+    "Cast Down",
+    "Cliffgate",
+    "Duress",
+    "Eviscerator's Insight",
+    "Forest",
+    "Great Furnace",
+    "Ichor Wellspring",
+    "Krark-Clan Shaman",
+    "Lembas",
+    "Manor Gate",
+    "Melded Moxite",
+    "Mountain",
+    "Nihil Spellbomb",
+    "Ragged Short Spear",
+    "Red Elemental Blast",
+    "Sneaky Snacker",
+    "Swamp",
+    "Toxin Analysis",
+    "Troublemaker Ouphe",
+    "Vault of Whispers",
+    "Weather the Storm",
+    "Writhing Chrysalis"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 14,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91578&d=895404&f=PAU",
+  "mainboard": [
+    {
+      "name": "Basilisk Gate",
+      "count": 4
+    },
+    {
+      "name": "Black Dragon Gate",
+      "count": 4
+    },
+    {
+      "name": "Cast Down",
+      "count": 4
+    },
+    {
+      "name": "Cliffgate",
+      "count": 4
+    },
+    {
+      "name": "Eviscerator's Insight",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Great Furnace",
+      "count": 2
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 4
+    },
+    {
+      "name": "Krark-Clan Shaman",
+      "count": 3
+    },
+    {
+      "name": "Lembas",
+      "count": 4
+    },
+    {
+      "name": "Manor Gate",
+      "count": 1
+    },
+    {
+      "name": "Melded Moxite",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 2
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 2
+    },
+    {
+      "name": "Ragged Short Spear",
+      "count": 4
+    },
+    {
+      "name": "Sneaky Snacker",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 2
+    },
+    {
+      "name": "Toxin Analysis",
+      "count": 2
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 1
+    },
+    {
+      "name": "Writhing Chrysalis",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Duress",
+      "count": 4
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 4
+    },
+    {
+      "name": "Toxin Analysis",
+      "count": 1
+    },
+    {
+      "name": "Troublemaker Ouphe",
+      "count": 2
+    },
+    {
+      "name": "Weather the Storm",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "d6ac26bd31d5ce50",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 14,
+      "R": 15,
+      "U": 4,
+      "G": 4
+    },
+    "sourceCounts": {
+      "C": 4,
+      "G": 1,
+      "R": 4,
+      "B": 3
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "C",
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Basilisk Gate",
+        "count": 4
+      },
+      {
+        "name": "Black Dragon Gate",
+        "count": 4
+      },
+      {
+        "name": "Cliffgate",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Writhing Chrysalis"
+}

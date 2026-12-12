@@ -1,0 +1,186 @@
+{
+  "id": "mtgtop8-91057-891566",
+  "format": "standard",
+  "name": "Boros Aggro",
+  "archetype": "Boros Aggro",
+  "colors": [
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Belladonna Took",
+    "Catharsis",
+    "Dalkovan Encampment",
+    "Elspeth, Storm Slayer",
+    "Erode",
+    "Frontline Rush",
+    "Hop to It",
+    "Inspiring Vantage",
+    "Lorehold Charm",
+    "Mountain",
+    "Multiversal Passage",
+    "Plains",
+    "Political Triumph",
+    "Requisition Raid",
+    "Rest in Peace",
+    "Sacred Foundry",
+    "Seam Rip",
+    "Song of Totentanz",
+    "Stadium Headliner",
+    "Sunbillow Verge",
+    "The Last Ronin's Technique",
+    "Torch the Tower",
+    "Voice of Victory",
+    "Warleader's Call"
+  ],
+  "event": "The 35th God of Standard Tournament @ TC (Tokyo, Japan)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91057&d=891566&f=ST",
+  "mainboard": [
+    {
+      "name": "Belladonna Took",
+      "count": 4
+    },
+    {
+      "name": "Catharsis",
+      "count": 2
+    },
+    {
+      "name": "Dalkovan Encampment",
+      "count": 3
+    },
+    {
+      "name": "Frontline Rush",
+      "count": 4
+    },
+    {
+      "name": "Hop to It",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Vantage",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 3
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Political Triumph",
+      "count": 4
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 4
+    },
+    {
+      "name": "Song of Totentanz",
+      "count": 3
+    },
+    {
+      "name": "Stadium Headliner",
+      "count": 4
+    },
+    {
+      "name": "Sunbillow Verge",
+      "count": 4
+    },
+    {
+      "name": "The Last Ronin's Technique",
+      "count": 4
+    },
+    {
+      "name": "Torch the Tower",
+      "count": 4
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 4
+    },
+    {
+      "name": "Warleader's Call",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Elspeth, Storm Slayer",
+      "count": 2
+    },
+    {
+      "name": "Erode",
+      "count": 3
+    },
+    {
+      "name": "Lorehold Charm",
+      "count": 1
+    },
+    {
+      "name": "Requisition Raid",
+      "count": 1
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 4
+    },
+    {
+      "name": "Seam Rip",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "7a37e3bbd362d8b3",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 28,
+      "R": 22
+    },
+    "sourceCounts": {
+      "W": 16,
+      "R": 15
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Inspiring Vantage",
+        "count": 4
+      },
+      {
+        "name": "Multiversal Passage",
+        "count": 4
+      },
+      {
+        "name": "Sacred Foundry",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Catharsis"
+}

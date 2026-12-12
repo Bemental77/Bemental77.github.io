@@ -1,0 +1,210 @@
+{
+  "id": "mtgtop8-91652-896016",
+  "format": "pauper",
+  "name": "Orzhov Glintblade",
+  "archetype": "Orzhov Glintblade",
+  "colors": [
+    "B",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Accursed Marauder",
+    "Avenging Hunter",
+    "Bojuka Bog",
+    "Campfire",
+    "Cast Down",
+    "Crypt Rats",
+    "Defile",
+    "Drown in Sorrow",
+    "Duress",
+    "Eviscerator's Insight",
+    "Faerie Macabre",
+    "Fanatical Offering",
+    "Fungal Infection",
+    "Haunted Mire",
+    "Ichor Wellspring",
+    "Khalni Garden",
+    "Lembas",
+    "Nihil Spellbomb",
+    "Sagu Wildling",
+    "Snuff Out",
+    "Spinning Darkness",
+    "Suffocating Fumes",
+    "Swamp",
+    "Tithing Blade",
+    "Troll of Khazad-dûm",
+    "Troublemaker Ouphe",
+    "Weather the Storm",
+    "Witch's Cottage"
+  ],
+  "event": "Stilyok x Koncekhod @ Endstep",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91652&d=896016&f=PAU",
+  "mainboard": [
+    {
+      "name": "Accursed Marauder",
+      "count": 1
+    },
+    {
+      "name": "Avenging Hunter",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 2
+    },
+    {
+      "name": "Campfire",
+      "count": 2
+    },
+    {
+      "name": "Cast Down",
+      "count": 4
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 3
+    },
+    {
+      "name": "Defile",
+      "count": 3
+    },
+    {
+      "name": "Eviscerator's Insight",
+      "count": 4
+    },
+    {
+      "name": "Fanatical Offering",
+      "count": 4
+    },
+    {
+      "name": "Fungal Infection",
+      "count": 1
+    },
+    {
+      "name": "Haunted Mire",
+      "count": 1
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 4
+    },
+    {
+      "name": "Khalni Garden",
+      "count": 4
+    },
+    {
+      "name": "Lembas",
+      "count": 2
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 3
+    },
+    {
+      "name": "Sagu Wildling",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Spinning Darkness",
+      "count": 1
+    },
+    {
+      "name": "Suffocating Fumes",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 10
+    },
+    {
+      "name": "Tithing Blade",
+      "count": 2
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 3
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Avenging Hunter",
+      "count": 1
+    },
+    {
+      "name": "Drown in Sorrow",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 2
+    },
+    {
+      "name": "Troublemaker Ouphe",
+      "count": 3
+    },
+    {
+      "name": "Weather the Storm",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "acf271b0d2558ed6",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G"
+    ],
+    "pipCounts": {
+      "B": 29,
+      "G": 3
+    },
+    "sourceCounts": {
+      "B": 15,
+      "G": 5
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 10
+      },
+      {
+        "name": "Khalni Garden",
+        "count": 4
+      },
+      {
+        "name": "Bojuka Bog",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Troll of Khazad-dûm"
+}

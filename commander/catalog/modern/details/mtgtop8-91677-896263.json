@@ -1,0 +1,206 @@
+{
+  "id": "mtgtop8-91677-896263",
+  "format": "modern",
+  "name": "Pinnacle Affinity",
+  "archetype": "Pinnacle Affinity",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aether Spellbomb",
+    "Blood Moon",
+    "Consign to Memory",
+    "Cursed Totem",
+    "Damping Sphere",
+    "Emry, Lurker of the Loch",
+    "Engineered Explosives",
+    "Fiery Islet",
+    "Galvanic Blast",
+    "Grafdigger's Cage",
+    "Island",
+    "Kappa Cannoneer",
+    "Krang, Master Mind",
+    "Metallic Rebuke",
+    "Mishra's Bauble",
+    "Mox Opal",
+    "Pinnacle Emissary",
+    "Pithing Needle",
+    "Ravenous Robots",
+    "Shadowspear",
+    "Shivan Reef",
+    "Sink into Stupor",
+    "Skateboard",
+    "Spirebluff Canal",
+    "Tormod's Crypt",
+    "Urza's Saga",
+    "Welding Jar"
+  ],
+  "event": "Ottawa 2026-27 Round 1 Regional Championship - F2FTour @ Gatineau (Québec)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91677&d=896263&f=MO",
+  "mainboard": [
+    {
+      "name": "Aether Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Blood Moon",
+      "count": 1
+    },
+    {
+      "name": "Emry, Lurker of the Loch",
+      "count": 4
+    },
+    {
+      "name": "Engineered Explosives",
+      "count": 4
+    },
+    {
+      "name": "Fiery Islet",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Kappa Cannoneer",
+      "count": 4
+    },
+    {
+      "name": "Krang, Master Mind",
+      "count": 1
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 4
+    },
+    {
+      "name": "Mox Opal",
+      "count": 4
+    },
+    {
+      "name": "Pinnacle Emissary",
+      "count": 4
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Ravenous Robots",
+      "count": 4
+    },
+    {
+      "name": "Shadowspear",
+      "count": 1
+    },
+    {
+      "name": "Shivan Reef",
+      "count": 2
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 2
+    },
+    {
+      "name": "Skateboard",
+      "count": 1
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 4
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 4
+    },
+    {
+      "name": "Welding Jar",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 4
+    },
+    {
+      "name": "Cursed Totem",
+      "count": 1
+    },
+    {
+      "name": "Damping Sphere",
+      "count": 2
+    },
+    {
+      "name": "Galvanic Blast",
+      "count": 3
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 1
+    },
+    {
+      "name": "Metallic Rebuke",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "30564fe78faaa23b",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 9,
+      "U": 18
+    },
+    "sourceCounts": {
+      "R": 8,
+      "U": 10,
+      "C": 4
+    },
+    "landCount": 16,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Fiery Islet",
+        "count": 4
+      },
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      },
+      {
+        "name": "Urza's Saga",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Krang, Master Mind"
+}

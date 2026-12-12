@@ -1,0 +1,573 @@
+{
+  "id": "mtgtop8-91509-894878",
+  "format": "commander",
+  "name": "Ikra Shidiqi + Krark",
+  "archetype": "Ikra Shidiqi + Krark",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ad Nauseam",
+    "Ancient Tomb",
+    "Anger",
+    "Arid Mesa",
+    "Autumn's Veil",
+    "Badlands",
+    "Bayou",
+    "Beseech the Mirror",
+    "Birds of Paradise",
+    "Birgi, God of Storytelling",
+    "Blood Crypt",
+    "Bloodstained Mire",
+    "Boseiju, Who Endures",
+    "Cabal Ritual",
+    "Chrome Mox",
+    "City of Brass",
+    "City of Traitors",
+    "Command Tower",
+    "Crop Rotation",
+    "Culling Ritual",
+    "Culling the Weak",
+    "Dark Ritual",
+    "Deadly Rollick",
+    "Deathrite Shaman",
+    "Deflecting Swat",
+    "Demonic Counsel",
+    "Demonic Tutor",
+    "Diabolic Intent",
+    "Doctor Doom, Unrivaled",
+    "Dread Return",
+    "Eldritch Evolution",
+    "Elves of Deep Shadow",
+    "Elvish Spirit Guide",
+    "Emergence Zone",
+    "Final Fortune",
+    "Finale of Devastation",
+    "Flare of Duplication",
+    "Gamble",
+    "Gemstone Caverns",
+    "Green Sun's Zenith",
+    "Grinding Station",
+    "Gut Shot",
+    "Harmonic Prodigy",
+    "Hermit Druid",
+    "Hexing Squelcher",
+    "Ignoble Hierarch",
+    "Ikra Shidiqi, the Usurper",
+    "Imperial Seal",
+    "Infernal Plunge",
+    "Jeska's Will",
+    "Krark, the Thumbless",
+    "Land Grant",
+    "Lion's Eye Diamond",
+    "Lotus Petal",
+    "Mana Confluence",
+    "Mana Vault",
+    "Manamorphose",
+    "Marsh Flats",
+    "Misty Rainforest",
+    "Mox Amber",
+    "Mox Diamond",
+    "Mox Opal",
+    "Nature's Rhythm",
+    "Necropotence",
+    "Noxious Revival",
+    "Orcish Bowmasters",
+    "Orcish Lumberjack",
+    "Overgrown Tomb",
+    "Phyrexian Tower",
+    "Polluted Delta",
+    "Praetor's Grasp",
+    "Pyroblast",
+    "Ragavan, Nimble Pilferer",
+    "Rain of Filth",
+    "Red Elemental Blast",
+    "Rite of Flame",
+    "Scalding Tarn",
+    "Shallow Grave",
+    "Shang-Chi, Master of Kung Fu",
+    "Simian Spirit Guide",
+    "Sol Ring",
+    "Springleaf Drum",
+    "Starting Town",
+    "Storm-Kiln Artist",
+    "Strike It Rich",
+    "Summoner's Pact",
+    "Taiga",
+    "Tainted Pact",
+    "Tavern Scoundrel",
+    "Tinder Wall",
+    "Underworld Breach",
+    "Vampiric Tutor",
+    "Veil of Summer",
+    "Verdant Catacombs",
+    "Vexing Bauble",
+    "Wheel of Fortune",
+    "Wild Cantor",
+    "Windswept Heath",
+    "Wishclaw Talisman",
+    "Wooded Foothills"
+  ],
+  "event": "Cardart Monthly September: Mox Diamond - Bay Area cEDH @ CardArt (Sunnyvale, CA)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91509&d=894878&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Ad Nauseam",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Anger",
+      "count": 1
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 1
+    },
+    {
+      "name": "Autumn's Veil",
+      "count": 1
+    },
+    {
+      "name": "Badlands",
+      "count": 1
+    },
+    {
+      "name": "Bayou",
+      "count": 1
+    },
+    {
+      "name": "Beseech the Mirror",
+      "count": 1
+    },
+    {
+      "name": "Birds of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Birgi, God of Storytelling",
+      "count": 1
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 1
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Cabal Ritual",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "City of Brass",
+      "count": 1
+    },
+    {
+      "name": "City of Traitors",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 1
+    },
+    {
+      "name": "Culling Ritual",
+      "count": 1
+    },
+    {
+      "name": "Culling the Weak",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Deadly Rollick",
+      "count": 1
+    },
+    {
+      "name": "Deathrite Shaman",
+      "count": 1
+    },
+    {
+      "name": "Deflecting Swat",
+      "count": 1
+    },
+    {
+      "name": "Demonic Counsel",
+      "count": 1
+    },
+    {
+      "name": "Demonic Tutor",
+      "count": 1
+    },
+    {
+      "name": "Diabolic Intent",
+      "count": 1
+    },
+    {
+      "name": "Doctor Doom, Unrivaled",
+      "count": 1
+    },
+    {
+      "name": "Dread Return",
+      "count": 1
+    },
+    {
+      "name": "Eldritch Evolution",
+      "count": 1
+    },
+    {
+      "name": "Elves of Deep Shadow",
+      "count": 1
+    },
+    {
+      "name": "Elvish Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Emergence Zone",
+      "count": 1
+    },
+    {
+      "name": "Final Fortune",
+      "count": 1
+    },
+    {
+      "name": "Finale of Devastation",
+      "count": 1
+    },
+    {
+      "name": "Flare of Duplication",
+      "count": 1
+    },
+    {
+      "name": "Gamble",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Green Sun's Zenith",
+      "count": 1
+    },
+    {
+      "name": "Grinding Station",
+      "count": 1
+    },
+    {
+      "name": "Gut Shot",
+      "count": 1
+    },
+    {
+      "name": "Harmonic Prodigy",
+      "count": 1
+    },
+    {
+      "name": "Hermit Druid",
+      "count": 1
+    },
+    {
+      "name": "Hexing Squelcher",
+      "count": 1
+    },
+    {
+      "name": "Ignoble Hierarch",
+      "count": 1
+    },
+    {
+      "name": "Imperial Seal",
+      "count": 1
+    },
+    {
+      "name": "Infernal Plunge",
+      "count": 1
+    },
+    {
+      "name": "Jeska's Will",
+      "count": 1
+    },
+    {
+      "name": "Land Grant",
+      "count": 1
+    },
+    {
+      "name": "Lion's Eye Diamond",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mana Confluence",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Manamorphose",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Mox Amber",
+      "count": 1
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 1
+    },
+    {
+      "name": "Nature's Rhythm",
+      "count": 1
+    },
+    {
+      "name": "Necropotence",
+      "count": 1
+    },
+    {
+      "name": "Noxious Revival",
+      "count": 1
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 1
+    },
+    {
+      "name": "Orcish Lumberjack",
+      "count": 1
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Tower",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Praetor's Grasp",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 1
+    },
+    {
+      "name": "Ragavan, Nimble Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Rain of Filth",
+      "count": 1
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Rite of Flame",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Shallow Grave",
+      "count": 1
+    },
+    {
+      "name": "Shang-Chi, Master of Kung Fu",
+      "count": 1
+    },
+    {
+      "name": "Simian Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Starting Town",
+      "count": 1
+    },
+    {
+      "name": "Storm-Kiln Artist",
+      "count": 1
+    },
+    {
+      "name": "Strike It Rich",
+      "count": 1
+    },
+    {
+      "name": "Summoner's Pact",
+      "count": 1
+    },
+    {
+      "name": "Taiga",
+      "count": 1
+    },
+    {
+      "name": "Tainted Pact",
+      "count": 1
+    },
+    {
+      "name": "Tavern Scoundrel",
+      "count": 1
+    },
+    {
+      "name": "Tinder Wall",
+      "count": 1
+    },
+    {
+      "name": "Underworld Breach",
+      "count": 1
+    },
+    {
+      "name": "Vampiric Tutor",
+      "count": 1
+    },
+    {
+      "name": "Veil of Summer",
+      "count": 1
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    },
+    {
+      "name": "Wheel of Fortune",
+      "count": 1
+    },
+    {
+      "name": "Wild Cantor",
+      "count": 1
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 1
+    },
+    {
+      "name": "Wishclaw Talisman",
+      "count": 1
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Ikra Shidiqi, the Usurper",
+      "count": 1
+    },
+    {
+      "name": "Krark, the Thumbless",
+      "count": 1
+    }
+  ],
+  "tags": [],
+  "hash": "03fa5fb9d8266bec",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "B": 30,
+      "R": 26,
+      "G": 23
+    },
+    "sourceCounts": {
+      "C": 4,
+      "B": 5,
+      "R": 3,
+      "G": 4
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 1
+      },
+      {
+        "name": "Arid Mesa",
+        "count": 1
+      },
+      {
+        "name": "Badlands",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 98,
+      "totalCardCount": 98,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ad Nauseam"
+}

@@ -1,0 +1,231 @@
+{
+  "id": "mtgtop8-90879-890224",
+  "format": "standard",
+  "name": "Orzhov Aggro",
+  "archetype": "Orzhov Aggro",
+  "colors": [
+    "B",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Amalia Benavides Aguirre",
+    "Aunt May",
+    "Bleachbone Verge",
+    "Case of the Uneaten Feast",
+    "Clarion Conqueror",
+    "Concealed Courtyard",
+    "Curious Farm Animals",
+    "Dalkovan Encampment",
+    "Decorum Dissertation",
+    "Deep-Cavern Bat",
+    "Dewdrop Cure",
+    "Emptiness",
+    "Enduring Innocence",
+    "Enduring Tenacity",
+    "Erode",
+    "Godless Shrine",
+    "Haliya, Guided by Light",
+    "Hinterland Sanctifier",
+    "Leyline of the Void",
+    "Lunar Convocation",
+    "Moseo, Vein's New Dean",
+    "Phyrexian Arena",
+    "Plains",
+    "Seam Rip",
+    "Shattered Sanctum",
+    "Shoot the Sheriff",
+    "Starscape Cleric",
+    "Starting Town",
+    "Swamp",
+    "Voice of Victory",
+    "Zoraline, Cosmos Caller"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90879&d=890224&f=ST",
+  "mainboard": [
+    {
+      "name": "Amalia Benavides Aguirre",
+      "count": 4
+    },
+    {
+      "name": "Aunt May",
+      "count": 1
+    },
+    {
+      "name": "Bleachbone Verge",
+      "count": 1
+    },
+    {
+      "name": "Case of the Uneaten Feast",
+      "count": 4
+    },
+    {
+      "name": "Concealed Courtyard",
+      "count": 3
+    },
+    {
+      "name": "Curious Farm Animals",
+      "count": 1
+    },
+    {
+      "name": "Dalkovan Encampment",
+      "count": 1
+    },
+    {
+      "name": "Deep-Cavern Bat",
+      "count": 4
+    },
+    {
+      "name": "Emptiness",
+      "count": 2
+    },
+    {
+      "name": "Enduring Innocence",
+      "count": 1
+    },
+    {
+      "name": "Erode",
+      "count": 2
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 4
+    },
+    {
+      "name": "Haliya, Guided by Light",
+      "count": 3
+    },
+    {
+      "name": "Hinterland Sanctifier",
+      "count": 4
+    },
+    {
+      "name": "Lunar Convocation",
+      "count": 3
+    },
+    {
+      "name": "Moseo, Vein's New Dean",
+      "count": 3
+    },
+    {
+      "name": "Plains",
+      "count": 3
+    },
+    {
+      "name": "Shattered Sanctum",
+      "count": 3
+    },
+    {
+      "name": "Starscape Cleric",
+      "count": 3
+    },
+    {
+      "name": "Starting Town",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 2
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 3
+    },
+    {
+      "name": "Zoraline, Cosmos Caller",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Clarion Conqueror",
+      "count": 2
+    },
+    {
+      "name": "Curious Farm Animals",
+      "count": 2
+    },
+    {
+      "name": "Decorum Dissertation",
+      "count": 1
+    },
+    {
+      "name": "Dewdrop Cure",
+      "count": 1
+    },
+    {
+      "name": "Enduring Tenacity",
+      "count": 1
+    },
+    {
+      "name": "Erode",
+      "count": 1
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 3
+    },
+    {
+      "name": "Phyrexian Arena",
+      "count": 1
+    },
+    {
+      "name": "Seam Rip",
+      "count": 1
+    },
+    {
+      "name": "Shoot the Sheriff",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "c8d993d5c62cdc36",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 32,
+      "B": 22
+    },
+    "sourceCounts": {
+      "B": 13,
+      "W": 15
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Godless Shrine",
+        "count": 4
+      },
+      {
+        "name": "Starting Town",
+        "count": 4
+      },
+      {
+        "name": "Concealed Courtyard",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Emptiness"
+}

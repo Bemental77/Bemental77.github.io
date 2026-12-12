@@ -1,0 +1,236 @@
+{
+  "id": "mtgtop8-91034-891380",
+  "format": "standard",
+  "name": "Superior Reanimator",
+  "archetype": "Superior Reanimator",
+  "colors": [
+    "B",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ardyn, the Usurper",
+    "Awaken the Honored Dead",
+    "Bitter Triumph",
+    "Blooming Marsh",
+    "Breeding Pool",
+    "Bringer of the Last Gift",
+    "Cavern of Souls",
+    "Deadly Cover-Up",
+    "Deceit",
+    "Deep-Cavern Bat",
+    "Disruptive Stormbrood",
+    "Duress",
+    "Forest",
+    "Formidable Speaker",
+    "Gloomlake Verge",
+    "Kaito, Bane of Nightmares",
+    "Leyline of the Void",
+    "M.O.D.O.K.",
+    "Oblivious Bookworm",
+    "Overgrown Tomb",
+    "Overlord of the Balemurk",
+    "Professor Dellian Fel",
+    "Requiting Hex",
+    "Superior Spider-Man",
+    "Swamp",
+    "Town Greeter",
+    "Undercity Sewers",
+    "Vicious Rivalry",
+    "Watery Grave",
+    "Willowrush Verge",
+    "Wistfulness"
+  ],
+  "event": "RCQ @ Games of Concord (Concord, CA)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91034&d=891380&f=ST",
+  "mainboard": [
+    {
+      "name": "Ardyn, the Usurper",
+      "count": 2
+    },
+    {
+      "name": "Awaken the Honored Dead",
+      "count": 4
+    },
+    {
+      "name": "Bitter Triumph",
+      "count": 1
+    },
+    {
+      "name": "Blooming Marsh",
+      "count": 4
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 4
+    },
+    {
+      "name": "Bringer of the Last Gift",
+      "count": 3
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Deceit",
+      "count": 4
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 2
+    },
+    {
+      "name": "Gloomlake Verge",
+      "count": 4
+    },
+    {
+      "name": "Oblivious Bookworm",
+      "count": 4
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 1
+    },
+    {
+      "name": "Overlord of the Balemurk",
+      "count": 3
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 2
+    },
+    {
+      "name": "Superior Spider-Man",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Town Greeter",
+      "count": 1
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 2
+    },
+    {
+      "name": "Watery Grave",
+      "count": 4
+    },
+    {
+      "name": "Willowrush Verge",
+      "count": 2
+    },
+    {
+      "name": "Wistfulness",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Deadly Cover-Up",
+      "count": 2
+    },
+    {
+      "name": "Deep-Cavern Bat",
+      "count": 2
+    },
+    {
+      "name": "Disruptive Stormbrood",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 1
+    },
+    {
+      "name": "Kaito, Bane of Nightmares",
+      "count": 1
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 3
+    },
+    {
+      "name": "M.O.D.O.K.",
+      "count": 1
+    },
+    {
+      "name": "Professor Dellian Fel",
+      "count": 1
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 2
+    },
+    {
+      "name": "Vicious Rivalry",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "9e07685e7aab4156",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 40,
+      "G": 17,
+      "U": 26
+    },
+    "sourceCounts": {
+      "B": 16,
+      "G": 12,
+      "U": 16
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "B",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Blooming Marsh",
+        "count": 4
+      },
+      {
+        "name": "Breeding Pool",
+        "count": 4
+      },
+      {
+        "name": "Gloomlake Verge",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Bringer of the Last Gift"
+}

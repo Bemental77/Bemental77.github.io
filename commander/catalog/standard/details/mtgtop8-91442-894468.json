@@ -1,0 +1,209 @@
+{
+  "id": "mtgtop8-91442-894468",
+  "format": "standard",
+  "name": "Orzhov Aggro",
+  "archetype": "Orzhov Aggro",
+  "colors": [
+    "B",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Ajani Resolute",
+    "Amalia Benavides Aguirre",
+    "Aunt May",
+    "Bleachbone Verge",
+    "Case of the Uneaten Feast",
+    "Cathar Commando",
+    "Concealed Courtyard",
+    "Decorum Dissertation",
+    "Duress",
+    "Enduring Innocence",
+    "Enlightened Confidant",
+    "Erode",
+    "Essence Channeler",
+    "Godless Shrine",
+    "Haliya, Guided by Light",
+    "Hinterland Sanctifier",
+    "Leyline of the Void",
+    "Liliana the Faultless",
+    "Lunar Convocation",
+    "Moseo, Vein's New Dean",
+    "Multiversal Passage",
+    "Plains",
+    "Seam Rip",
+    "Shattered Sanctum",
+    "Starting Town",
+    "Strategic Betrayal",
+    "Swamp"
+  ],
+  "event": "MTGO League",
+  "date": "2026-09-30",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91442&d=894468&f=ST",
+  "mainboard": [
+    {
+      "name": "Ajani Resolute",
+      "count": 3
+    },
+    {
+      "name": "Amalia Benavides Aguirre",
+      "count": 4
+    },
+    {
+      "name": "Aunt May",
+      "count": 1
+    },
+    {
+      "name": "Bleachbone Verge",
+      "count": 2
+    },
+    {
+      "name": "Case of the Uneaten Feast",
+      "count": 4
+    },
+    {
+      "name": "Concealed Courtyard",
+      "count": 3
+    },
+    {
+      "name": "Enlightened Confidant",
+      "count": 4
+    },
+    {
+      "name": "Erode",
+      "count": 3
+    },
+    {
+      "name": "Essence Channeler",
+      "count": 3
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 4
+    },
+    {
+      "name": "Haliya, Guided by Light",
+      "count": 4
+    },
+    {
+      "name": "Hinterland Sanctifier",
+      "count": 4
+    },
+    {
+      "name": "Liliana the Faultless",
+      "count": 1
+    },
+    {
+      "name": "Lunar Convocation",
+      "count": 3
+    },
+    {
+      "name": "Moseo, Vein's New Dean",
+      "count": 4
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 3
+    },
+    {
+      "name": "Plains",
+      "count": 3
+    },
+    {
+      "name": "Shattered Sanctum",
+      "count": 3
+    },
+    {
+      "name": "Starting Town",
+      "count": 3
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ajani Resolute",
+      "count": 1
+    },
+    {
+      "name": "Cathar Commando",
+      "count": 2
+    },
+    {
+      "name": "Decorum Dissertation",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Enduring Innocence",
+      "count": 2
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 2
+    },
+    {
+      "name": "Seam Rip",
+      "count": 2
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "7e43d812017d6fcc",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 34,
+      "B": 11
+    },
+    "sourceCounts": {
+      "B": 13,
+      "W": 15
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Godless Shrine",
+        "count": 4
+      },
+      {
+        "name": "Concealed Courtyard",
+        "count": 3
+      },
+      {
+        "name": "Multiversal Passage",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Haliya, Guided by Light"
+}

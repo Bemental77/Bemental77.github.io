@@ -1,0 +1,156 @@
+{
+  "id": "mtgtop8-91579-895417",
+  "format": "pauper",
+  "name": "Weenie White",
+  "archetype": "Weenie White",
+  "colors": [
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Battle Screech",
+    "Dust to Dust",
+    "Fortress Kin-Guard",
+    "Guardians' Pledge",
+    "Hinterland Sanctifier",
+    "Holy Light",
+    "Leonardo, Big Brother",
+    "Lunarch Veteran",
+    "Mana Tithe",
+    "Martyr's Soul",
+    "Novice Inspector",
+    "Plains",
+    "Raffine's Informant",
+    "Ramosian Rally",
+    "Revoke Existence",
+    "Salt Road Packbeast",
+    "Search Party Captain",
+    "Standard Bearer",
+    "Thraben Charm",
+    "Thraben Inspector"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91579&d=895417&f=PAU",
+  "mainboard": [
+    {
+      "name": "Battle Screech",
+      "count": 3
+    },
+    {
+      "name": "Fortress Kin-Guard",
+      "count": 4
+    },
+    {
+      "name": "Guardians' Pledge",
+      "count": 1
+    },
+    {
+      "name": "Hinterland Sanctifier",
+      "count": 3
+    },
+    {
+      "name": "Leonardo, Big Brother",
+      "count": 4
+    },
+    {
+      "name": "Lunarch Veteran",
+      "count": 1
+    },
+    {
+      "name": "Martyr's Soul",
+      "count": 4
+    },
+    {
+      "name": "Novice Inspector",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 17
+    },
+    {
+      "name": "Raffine's Informant",
+      "count": 4
+    },
+    {
+      "name": "Ramosian Rally",
+      "count": 4
+    },
+    {
+      "name": "Salt Road Packbeast",
+      "count": 4
+    },
+    {
+      "name": "Search Party Captain",
+      "count": 4
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dust to Dust",
+      "count": 4
+    },
+    {
+      "name": "Holy Light",
+      "count": 2
+    },
+    {
+      "name": "Mana Tithe",
+      "count": 2
+    },
+    {
+      "name": "Revoke Existence",
+      "count": 1
+    },
+    {
+      "name": "Standard Bearer",
+      "count": 2
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "64345de1b73d9622",
+  "manaProfile": {
+    "colors": [
+      "W"
+    ],
+    "pipCounts": {
+      "W": 47
+    },
+    "sourceCounts": {
+      "W": 17
+    },
+    "landCount": 17,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 17
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 14,
+      "totalCardCount": 14,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Salt Road Packbeast"
+}

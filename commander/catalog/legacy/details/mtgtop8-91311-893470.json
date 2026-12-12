@@ -1,0 +1,227 @@
+{
+  "id": "mtgtop8-91311-893470",
+  "format": "legacy",
+  "name": "Karn Forge",
+  "archetype": "Karn Forge",
+  "colors": [
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Tomb",
+    "Defense Grid",
+    "Disruptor Flute",
+    "Eldrazi Confluence",
+    "Ensnaring Bridge",
+    "Glaring Fleshraker",
+    "Grim Monolith",
+    "Karn, the Great Creator",
+    "Kozilek's Command",
+    "Leyline of the Void",
+    "Liquimetal Coating",
+    "Lotus Petal",
+    "Manifold Key",
+    "Mishra's Research Desk",
+    "Mox Opal",
+    "Mycosynth Lattice",
+    "Mystic Forge",
+    "Pithing Needle",
+    "Plains",
+    "Planar Nexus",
+    "Portable Hole",
+    "Tezzeret, Cruel Captain",
+    "The One Ring",
+    "Tormod's Crypt",
+    "Trinisphere",
+    "Ugin, Eye of the Storms",
+    "Urza's Saga",
+    "Urza's Tower",
+    "Urza's Workshop",
+    "Voltaic Key"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91311&d=893470&f=LE",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Eldrazi Confluence",
+      "count": 2
+    },
+    {
+      "name": "Glaring Fleshraker",
+      "count": 4
+    },
+    {
+      "name": "Grim Monolith",
+      "count": 4
+    },
+    {
+      "name": "Karn, the Great Creator",
+      "count": 4
+    },
+    {
+      "name": "Kozilek's Command",
+      "count": 4
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Manifold Key",
+      "count": 3
+    },
+    {
+      "name": "Mishra's Research Desk",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 1
+    },
+    {
+      "name": "Mystic Forge",
+      "count": 2
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Planar Nexus",
+      "count": 4
+    },
+    {
+      "name": "Portable Hole",
+      "count": 1
+    },
+    {
+      "name": "Tezzeret, Cruel Captain",
+      "count": 3
+    },
+    {
+      "name": "The One Ring",
+      "count": 4
+    },
+    {
+      "name": "Ugin, Eye of the Storms",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 4
+    },
+    {
+      "name": "Urza's Tower",
+      "count": 4
+    },
+    {
+      "name": "Urza's Workshop",
+      "count": 4
+    },
+    {
+      "name": "Voltaic Key",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Defense Grid",
+      "count": 2
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 1
+    },
+    {
+      "name": "Ensnaring Bridge",
+      "count": 1
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 3
+    },
+    {
+      "name": "Liquimetal Coating",
+      "count": 1
+    },
+    {
+      "name": "Mycosynth Lattice",
+      "count": 1
+    },
+    {
+      "name": "Mystic Forge",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Portable Hole",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 2
+    },
+    {
+      "name": "Trinisphere",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "bec78c7769ee74b4",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "C": 16,
+      "W": 1
+    },
+    "sourceCounts": {
+      "C": 16
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "Planar Nexus",
+        "count": 4
+      },
+      {
+        "name": "Urza's Saga",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ugin, Eye of the Storms"
+}

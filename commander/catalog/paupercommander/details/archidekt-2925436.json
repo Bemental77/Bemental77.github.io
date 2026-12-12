@@ -1,0 +1,483 @@
+{
+  "id": "archidekt-2925436",
+  "format": "paupercommander",
+  "name": "TurtleFrogPop",
+  "archetype": "TurtleFrogPop",
+  "colors": [
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Adventure Awaits",
+    "Aegis Turtle",
+    "Aqueous Form",
+    "Bioshift",
+    "Brainstorm",
+    "Calcite Snapper",
+    "Coiling Stalker",
+    "Cold-Water Snapper",
+    "Commander's Sphere",
+    "Counterspell",
+    "Crocanura",
+    "Crystal Grotto",
+    "Ecologist's Terrarium",
+    "Excavating Anurid",
+    "Explore",
+    "Fall from Favor",
+    "Forced Adaptation",
+    "Forest",
+    "Forge of Heroes",
+    "Fountainport Bell",
+    "Frog Tongue",
+    "Frogify",
+    "Frogmite",
+    "Gaea's Touch",
+    "Galloping Lizrog",
+    "Giant Turtle",
+    "Gingerbread Cabin",
+    "Grafted Growth",
+    "Guardian Gladewalker",
+    "Halimar Depths",
+    "Haunted Fengraf",
+    "Haze Frog",
+    "Hexbane Tortoise",
+    "Implement of Ferocity",
+    "Iron Apprentice",
+    "Island",
+    "Jade Avenger",
+    "Jukai Preserver",
+    "Kasmina's Transmutation",
+    "Map the Wastes",
+    "Masked Vandal",
+    "Master Chef",
+    "Meditation Pools",
+    "Mirrorshell Crab",
+    "Mistford River Turtle",
+    "Mulldrifter",
+    "Mystic Sanctuary",
+    "Natural Reclamation",
+    "Naturalize",
+    "Ninja of the Deep Hours",
+    "Opal Palace",
+    "Otherworldly Gaze",
+    "Outmuscle",
+    "Path of Ancestry",
+    "Pinion Feast",
+    "Poison Dart Frog",
+    "Poison the Blade",
+    "Pond Prophet",
+    "Ponder",
+    "Predatory Hunger",
+    "Procrastinate",
+    "Quandrix Campus",
+    "Rancor",
+    "Riptide Turtle",
+    "Run Away Together",
+    "Rupture Spire",
+    "Scuttlegator",
+    "Serum Visions",
+    "Shell Shield",
+    "Shielding Plax",
+    "Sigil of Sleep",
+    "Simic Growth Chamber",
+    "Snakeskin Veil",
+    "Snapping Voidcraw",
+    "Sparring Construct",
+    "Spore Frog",
+    "Sunshower Druid",
+    "Tales of Master Seshiro",
+    "Tamiyo's Safekeeping",
+    "Textbook Tabulator",
+    "Tidepool Turtle",
+    "Weapon Rack"
+  ],
+  "event": "Archidekt",
+  "date": "2026-08-04",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/2925436",
+  "mainboard": [
+    {
+      "name": "Adventure Awaits",
+      "count": 1
+    },
+    {
+      "name": "Aegis Turtle",
+      "count": 1
+    },
+    {
+      "name": "Aqueous Form",
+      "count": 1
+    },
+    {
+      "name": "Bioshift",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Calcite Snapper",
+      "count": 1
+    },
+    {
+      "name": "Coiling Stalker",
+      "count": 1
+    },
+    {
+      "name": "Cold-Water Snapper",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Crocanura",
+      "count": 1
+    },
+    {
+      "name": "Crystal Grotto",
+      "count": 1
+    },
+    {
+      "name": "Ecologist's Terrarium",
+      "count": 1
+    },
+    {
+      "name": "Excavating Anurid",
+      "count": 1
+    },
+    {
+      "name": "Explore",
+      "count": 1
+    },
+    {
+      "name": "Fall from Favor",
+      "count": 1
+    },
+    {
+      "name": "Forced Adaptation",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 10
+    },
+    {
+      "name": "Forge of Heroes",
+      "count": 1
+    },
+    {
+      "name": "Fountainport Bell",
+      "count": 1
+    },
+    {
+      "name": "Frog Tongue",
+      "count": 1
+    },
+    {
+      "name": "Frogify",
+      "count": 1
+    },
+    {
+      "name": "Frogmite",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Touch",
+      "count": 1
+    },
+    {
+      "name": "Giant Turtle",
+      "count": 1
+    },
+    {
+      "name": "Gingerbread Cabin",
+      "count": 1
+    },
+    {
+      "name": "Grafted Growth",
+      "count": 1
+    },
+    {
+      "name": "Guardian Gladewalker",
+      "count": 1
+    },
+    {
+      "name": "Halimar Depths",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Haze Frog",
+      "count": 1
+    },
+    {
+      "name": "Hexbane Tortoise",
+      "count": 1
+    },
+    {
+      "name": "Implement of Ferocity",
+      "count": 1
+    },
+    {
+      "name": "Iron Apprentice",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 10
+    },
+    {
+      "name": "Jade Avenger",
+      "count": 1
+    },
+    {
+      "name": "Jukai Preserver",
+      "count": 1
+    },
+    {
+      "name": "Kasmina's Transmutation",
+      "count": 1
+    },
+    {
+      "name": "Map the Wastes",
+      "count": 1
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 1
+    },
+    {
+      "name": "Master Chef",
+      "count": 1
+    },
+    {
+      "name": "Meditation Pools",
+      "count": 1
+    },
+    {
+      "name": "Mirrorshell Crab",
+      "count": 1
+    },
+    {
+      "name": "Mistford River Turtle",
+      "count": 1
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Natural Reclamation",
+      "count": 1
+    },
+    {
+      "name": "Naturalize",
+      "count": 1
+    },
+    {
+      "name": "Ninja of the Deep Hours",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Otherworldly Gaze",
+      "count": 1
+    },
+    {
+      "name": "Outmuscle",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Pinion Feast",
+      "count": 1
+    },
+    {
+      "name": "Poison Dart Frog",
+      "count": 1
+    },
+    {
+      "name": "Poison the Blade",
+      "count": 1
+    },
+    {
+      "name": "Pond Prophet",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Predatory Hunger",
+      "count": 1
+    },
+    {
+      "name": "Procrastinate",
+      "count": 1
+    },
+    {
+      "name": "Quandrix Campus",
+      "count": 1
+    },
+    {
+      "name": "Rancor",
+      "count": 1
+    },
+    {
+      "name": "Riptide Turtle",
+      "count": 1
+    },
+    {
+      "name": "Run Away Together",
+      "count": 1
+    },
+    {
+      "name": "Rupture Spire",
+      "count": 1
+    },
+    {
+      "name": "Scuttlegator",
+      "count": 1
+    },
+    {
+      "name": "Serum Visions",
+      "count": 1
+    },
+    {
+      "name": "Shell Shield",
+      "count": 1
+    },
+    {
+      "name": "Shielding Plax",
+      "count": 1
+    },
+    {
+      "name": "Sigil of Sleep",
+      "count": 1
+    },
+    {
+      "name": "Simic Growth Chamber",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Snapping Voidcraw",
+      "count": 1
+    },
+    {
+      "name": "Sparring Construct",
+      "count": 1
+    },
+    {
+      "name": "Spore Frog",
+      "count": 1
+    },
+    {
+      "name": "Sunshower Druid",
+      "count": 1
+    },
+    {
+      "name": "Tales of Master Seshiro",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Textbook Tabulator",
+      "count": 1
+    },
+    {
+      "name": "Tidepool Turtle",
+      "count": 1
+    },
+    {
+      "name": "Weapon Rack",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Galloping Lizrog",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "+1/+1 Counters",
+    "by LeprechounKing"
+  ],
+  "hash": "d55ac3532c78372a",
+  "viewCount": 1400,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 41,
+      "U": 33
+    },
+    "sourceCounts": {
+      "G": 14,
+      "C": 2,
+      "U": 15
+    },
+    "landCount": 32,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 10
+      },
+      {
+        "name": "Island",
+        "count": 10
+      },
+      {
+        "name": "Crystal Grotto",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 81,
+      "totalCardCount": 81,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Mirrorshell Crab"
+}

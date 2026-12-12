@@ -1,0 +1,575 @@
+{
+  "id": "mtgtop8-91526-895008",
+  "format": "commander",
+  "name": "Rograkh + Silas Renn",
+  "archetype": "Rograkh + Silas Renn",
+  "colors": [
+    "B",
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ad Nauseam",
+    "Aetherflux Reservoir",
+    "An Offer You Can't Refuse",
+    "Ancient Tomb",
+    "Apple of Eden, Isu Relic",
+    "Arcane Signet",
+    "Badlands",
+    "Beseech the Mirror",
+    "Bloodstained Mire",
+    "Bolas's Citadel",
+    "Borne Upon a Wind",
+    "Brain Freeze",
+    "Cabal Ritual",
+    "Chain of Vapor",
+    "Chrome Mox",
+    "City of Brass",
+    "City of Traitors",
+    "Command Tower",
+    "Commandeer",
+    "Copy Artifact",
+    "Culling the Weak",
+    "Dark Ritual",
+    "Darkwater Catacombs",
+    "Defense Grid",
+    "Deflecting Swat",
+    "Demonic Consultation",
+    "Demonic Tutor",
+    "Diabolic Intent",
+    "Dimir Signet",
+    "Dispel",
+    "Dramatic Reversal",
+    "Emergence Zone",
+    "Fierce Guardianship",
+    "Final Fortune",
+    "Flare of Duplication",
+    "Flusterstorm",
+    "Force of Will",
+    "Gemstone Caverns",
+    "Gilded Lotus",
+    "Grim Monolith",
+    "Hexing Squelcher",
+    "Imperial Seal",
+    "Imposter Mech",
+    "Lion's Eye Diamond",
+    "Lotus Petal",
+    "Mana Confluence",
+    "Mana Vault",
+    "Manifold Key",
+    "Marsh Flats",
+    "Mental Misstep",
+    "Mindbreak Trap",
+    "Misdirection",
+    "Mishra's Workshop",
+    "Misty Rainforest",
+    "Moonsnare Prototype",
+    "Mox Amber",
+    "Mox Diamond",
+    "Mox Opal",
+    "Mystic Remora",
+    "Mystical Tutor",
+    "Necropotence",
+    "Otawara, Soaring City",
+    "Pact of Negation",
+    "Phyrexian Tower",
+    "Polluted Delta",
+    "Relic of Legends",
+    "Relic of Sauron",
+    "Rhystic Study",
+    "Rograkh, Son of Rohgahh",
+    "Scalding Tarn",
+    "Scroll Rack",
+    "Sensei's Divining Top",
+    "Silas Renn, Seeker Adept",
+    "Simian Spirit Guide",
+    "Sink into Stupor",
+    "Snapback",
+    "Sol Ring",
+    "Springleaf Drum",
+    "Stock Up",
+    "Swan Song",
+    "Tainted Pact",
+    "Talon Gates of Madara",
+    "Tezzeret, Cruel Captain",
+    "Thassa's Oracle",
+    "The One Ring",
+    "Timetwister",
+    "Transmute Artifact",
+    "Undercity Sewers",
+    "Underground Sea",
+    "Underworld Breach",
+    "Urborg, Tomb of Yawgmoth",
+    "Urza's Saga",
+    "Valley Floodcaller",
+    "Vampiric Tutor",
+    "Verdant Catacombs",
+    "Vexing Bauble",
+    "Volcanic Island",
+    "Voltaic Key",
+    "Watery Grave",
+    "Wishclaw Talisman"
+  ],
+  "event": "Commander Showdown XXXXV: Fall is Hot! @ Crimson Lion Games (Richland Hills, TX)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91526&d=895008&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Ad Nauseam",
+      "count": 1
+    },
+    {
+      "name": "Aetherflux Reservoir",
+      "count": 1
+    },
+    {
+      "name": "An Offer You Can't Refuse",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Apple of Eden, Isu Relic",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Badlands",
+      "count": 1
+    },
+    {
+      "name": "Beseech the Mirror",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 1
+    },
+    {
+      "name": "Bolas's Citadel",
+      "count": 1
+    },
+    {
+      "name": "Borne Upon a Wind",
+      "count": 1
+    },
+    {
+      "name": "Brain Freeze",
+      "count": 1
+    },
+    {
+      "name": "Cabal Ritual",
+      "count": 1
+    },
+    {
+      "name": "Chain of Vapor",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "City of Brass",
+      "count": 1
+    },
+    {
+      "name": "City of Traitors",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commandeer",
+      "count": 1
+    },
+    {
+      "name": "Copy Artifact",
+      "count": 1
+    },
+    {
+      "name": "Culling the Weak",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Darkwater Catacombs",
+      "count": 1
+    },
+    {
+      "name": "Defense Grid",
+      "count": 1
+    },
+    {
+      "name": "Deflecting Swat",
+      "count": 1
+    },
+    {
+      "name": "Demonic Consultation",
+      "count": 1
+    },
+    {
+      "name": "Demonic Tutor",
+      "count": 1
+    },
+    {
+      "name": "Diabolic Intent",
+      "count": 1
+    },
+    {
+      "name": "Dimir Signet",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Dramatic Reversal",
+      "count": 1
+    },
+    {
+      "name": "Emergence Zone",
+      "count": 1
+    },
+    {
+      "name": "Fierce Guardianship",
+      "count": 1
+    },
+    {
+      "name": "Final Fortune",
+      "count": 1
+    },
+    {
+      "name": "Flare of Duplication",
+      "count": 1
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Gilded Lotus",
+      "count": 1
+    },
+    {
+      "name": "Grim Monolith",
+      "count": 1
+    },
+    {
+      "name": "Hexing Squelcher",
+      "count": 1
+    },
+    {
+      "name": "Imperial Seal",
+      "count": 1
+    },
+    {
+      "name": "Imposter Mech",
+      "count": 1
+    },
+    {
+      "name": "Lion's Eye Diamond",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mana Confluence",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Manifold Key",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 1
+    },
+    {
+      "name": "Misdirection",
+      "count": 1
+    },
+    {
+      "name": "Mishra's Workshop",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Moonsnare Prototype",
+      "count": 1
+    },
+    {
+      "name": "Mox Amber",
+      "count": 1
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 1
+    },
+    {
+      "name": "Mystic Remora",
+      "count": 1
+    },
+    {
+      "name": "Mystical Tutor",
+      "count": 1
+    },
+    {
+      "name": "Necropotence",
+      "count": 1
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Pact of Negation",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Tower",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Relic of Legends",
+      "count": 1
+    },
+    {
+      "name": "Relic of Sauron",
+      "count": 1
+    },
+    {
+      "name": "Rhystic Study",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Scroll Rack",
+      "count": 1
+    },
+    {
+      "name": "Sensei's Divining Top",
+      "count": 1
+    },
+    {
+      "name": "Simian Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 1
+    },
+    {
+      "name": "Snapback",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Stock Up",
+      "count": 1
+    },
+    {
+      "name": "Swan Song",
+      "count": 1
+    },
+    {
+      "name": "Tainted Pact",
+      "count": 1
+    },
+    {
+      "name": "Talon Gates of Madara",
+      "count": 1
+    },
+    {
+      "name": "Tezzeret, Cruel Captain",
+      "count": 1
+    },
+    {
+      "name": "Thassa's Oracle",
+      "count": 1
+    },
+    {
+      "name": "The One Ring",
+      "count": 1
+    },
+    {
+      "name": "Timetwister",
+      "count": 1
+    },
+    {
+      "name": "Transmute Artifact",
+      "count": 1
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Underground Sea",
+      "count": 1
+    },
+    {
+      "name": "Underworld Breach",
+      "count": 1
+    },
+    {
+      "name": "Urborg, Tomb of Yawgmoth",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Valley Floodcaller",
+      "count": 1
+    },
+    {
+      "name": "Vampiric Tutor",
+      "count": 1
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 1
+    },
+    {
+      "name": "Voltaic Key",
+      "count": 1
+    },
+    {
+      "name": "Watery Grave",
+      "count": 1
+    },
+    {
+      "name": "Wishclaw Talisman",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Rograkh, Son of Rohgahh",
+      "count": 1
+    },
+    {
+      "name": "Silas Renn, Seeker Adept",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "14f00a44ad1c2d76",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 21,
+      "U": 34,
+      "R": 8
+    },
+    "sourceCounts": {
+      "C": 6,
+      "B": 7,
+      "R": 2,
+      "U": 6
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 1
+      },
+      {
+        "name": "Badlands",
+        "count": 1
+      },
+      {
+        "name": "Bloodstained Mire",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 98,
+      "totalCardCount": 98,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Commandeer"
+}

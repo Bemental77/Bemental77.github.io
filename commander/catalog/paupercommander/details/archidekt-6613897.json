@@ -1,0 +1,476 @@
+{
+  "id": "archidekt-6613897",
+  "format": "paupercommander",
+  "name": "Koll, the Forgemaster",
+  "archetype": "Koll, the Forgemaster",
+  "colors": [
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Akki Ember-Keeper",
+    "Akki Scrapchomper",
+    "Ashnod's Altar",
+    "Barbed Batterfist",
+    "Benevolent Bodyguard",
+    "Big Score",
+    "Bitter Reunion",
+    "Blacksmith's Skill",
+    "Bogardan Dragonheart",
+    "Bonesplitter",
+    "Boots of Speed",
+    "Boros Garrison",
+    "Cathar Commando",
+    "Cathartic Reunion",
+    "Cathodion",
+    "Children of Korlis",
+    "Command Tower",
+    "Crib Swap",
+    "Dark-Dweller Oracle",
+    "Deconstruction Hammer",
+    "Demand Answers",
+    "Explorer's Scope",
+    "Fanatical Devotion",
+    "Filigree Familiar",
+    "Forgotten Cave",
+    "Foundry Inspector",
+    "Furious Assault",
+    "Goldvein Pick",
+    "Healer's Headdress",
+    "Helpful Hunter",
+    "Honed Khopesh",
+    "Impact Tremors",
+    "Impulsive Pilferer",
+    "Inspiring Overseer",
+    "Kami of Ancient Law",
+    "Kami of False Hope",
+    "Koll, the Forgemaster",
+    "Leonin Scimitar",
+    "Loran's Escape",
+    "Lorehold Campus",
+    "Makeshift Munitions",
+    "Mogg Fanatic",
+    "Molten Gatekeeper",
+    "Mountain",
+    "Myr Moonvessel",
+    "Myr Retriever",
+    "Myr Scrapling",
+    "Oblivion Ring",
+    "Ornithopter",
+    "Otherworldly Journey",
+    "Path of Ancestry",
+    "Perilous Myr",
+    "Phyrexian Walker",
+    "Plains",
+    "Priest of Ancient Lore",
+    "Raucous Carnival",
+    "Reckless Barbarian",
+    "Reckless Fireweaver",
+    "Rustvale Bridge",
+    "Sacred Peaks",
+    "Shelter",
+    "Shield Sphere",
+    "Skirk Prospector",
+    "Skyscanner",
+    "Spirited Companion",
+    "Starnheim Courser",
+    "Sylvok Lifestaff",
+    "The Autonomous Furnace",
+    "The Fair Basilica",
+    "Thermopod",
+    "Thrill of Possibility",
+    "Thrilling Discovery",
+    "Thriving Bluff",
+    "Tormenting Voice",
+    "Tormentor's Helm",
+    "Unexpected Windfall",
+    "Voyager Quickwelder",
+    "Whispersilk Cloak",
+    "Wind-Scarred Crag",
+    "Witty Roastmaster",
+    "Your Temple Is Under Attack"
+  ],
+  "event": "Archidekt",
+  "date": "2025-06-06",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/6613897",
+  "mainboard": [
+    {
+      "name": "Akki Ember-Keeper",
+      "count": 1
+    },
+    {
+      "name": "Akki Scrapchomper",
+      "count": 1
+    },
+    {
+      "name": "Ashnod's Altar",
+      "count": 1
+    },
+    {
+      "name": "Barbed Batterfist",
+      "count": 1
+    },
+    {
+      "name": "Benevolent Bodyguard",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Bitter Reunion",
+      "count": 1
+    },
+    {
+      "name": "Blacksmith's Skill",
+      "count": 1
+    },
+    {
+      "name": "Bogardan Dragonheart",
+      "count": 1
+    },
+    {
+      "name": "Bonesplitter",
+      "count": 1
+    },
+    {
+      "name": "Boots of Speed",
+      "count": 1
+    },
+    {
+      "name": "Boros Garrison",
+      "count": 1
+    },
+    {
+      "name": "Cathar Commando",
+      "count": 1
+    },
+    {
+      "name": "Cathartic Reunion",
+      "count": 1
+    },
+    {
+      "name": "Cathodion",
+      "count": 1
+    },
+    {
+      "name": "Children of Korlis",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Crib Swap",
+      "count": 1
+    },
+    {
+      "name": "Dark-Dweller Oracle",
+      "count": 1
+    },
+    {
+      "name": "Deconstruction Hammer",
+      "count": 1
+    },
+    {
+      "name": "Demand Answers",
+      "count": 1
+    },
+    {
+      "name": "Explorer's Scope",
+      "count": 1
+    },
+    {
+      "name": "Fanatical Devotion",
+      "count": 1
+    },
+    {
+      "name": "Filigree Familiar",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Foundry Inspector",
+      "count": 1
+    },
+    {
+      "name": "Furious Assault",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Healer's Headdress",
+      "count": 1
+    },
+    {
+      "name": "Helpful Hunter",
+      "count": 1
+    },
+    {
+      "name": "Honed Khopesh",
+      "count": 1
+    },
+    {
+      "name": "Impact Tremors",
+      "count": 1
+    },
+    {
+      "name": "Impulsive Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Overseer",
+      "count": 1
+    },
+    {
+      "name": "Kami of Ancient Law",
+      "count": 1
+    },
+    {
+      "name": "Kami of False Hope",
+      "count": 1
+    },
+    {
+      "name": "Leonin Scimitar",
+      "count": 1
+    },
+    {
+      "name": "Loran's Escape",
+      "count": 1
+    },
+    {
+      "name": "Lorehold Campus",
+      "count": 1
+    },
+    {
+      "name": "Makeshift Munitions",
+      "count": 1
+    },
+    {
+      "name": "Mogg Fanatic",
+      "count": 1
+    },
+    {
+      "name": "Molten Gatekeeper",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 12
+    },
+    {
+      "name": "Myr Moonvessel",
+      "count": 1
+    },
+    {
+      "name": "Myr Retriever",
+      "count": 1
+    },
+    {
+      "name": "Myr Scrapling",
+      "count": 1
+    },
+    {
+      "name": "Oblivion Ring",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter",
+      "count": 1
+    },
+    {
+      "name": "Otherworldly Journey",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Perilous Myr",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Walker",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 9
+    },
+    {
+      "name": "Priest of Ancient Lore",
+      "count": 1
+    },
+    {
+      "name": "Raucous Carnival",
+      "count": 1
+    },
+    {
+      "name": "Reckless Barbarian",
+      "count": 1
+    },
+    {
+      "name": "Reckless Fireweaver",
+      "count": 1
+    },
+    {
+      "name": "Rustvale Bridge",
+      "count": 1
+    },
+    {
+      "name": "Sacred Peaks",
+      "count": 1
+    },
+    {
+      "name": "Shelter",
+      "count": 1
+    },
+    {
+      "name": "Shield Sphere",
+      "count": 1
+    },
+    {
+      "name": "Skirk Prospector",
+      "count": 1
+    },
+    {
+      "name": "Skyscanner",
+      "count": 1
+    },
+    {
+      "name": "Spirited Companion",
+      "count": 1
+    },
+    {
+      "name": "Starnheim Courser",
+      "count": 1
+    },
+    {
+      "name": "Sylvok Lifestaff",
+      "count": 1
+    },
+    {
+      "name": "The Autonomous Furnace",
+      "count": 1
+    },
+    {
+      "name": "The Fair Basilica",
+      "count": 1
+    },
+    {
+      "name": "Thermopod",
+      "count": 1
+    },
+    {
+      "name": "Thrill of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Thrilling Discovery",
+      "count": 1
+    },
+    {
+      "name": "Thriving Bluff",
+      "count": 1
+    },
+    {
+      "name": "Tormenting Voice",
+      "count": 1
+    },
+    {
+      "name": "Tormentor's Helm",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Voyager Quickwelder",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Wind-Scarred Crag",
+      "count": 1
+    },
+    {
+      "name": "Witty Roastmaster",
+      "count": 1
+    },
+    {
+      "name": "Your Temple Is Under Attack",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Koll, the Forgemaster",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Combo",
+    "Equipment",
+    "by Tierdol"
+  ],
+  "hash": "f1a2a945ada2d249",
+  "viewCount": 986,
+  "manaProfile": {
+    "colors": [
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 27,
+      "W": 21
+    },
+    "sourceCounts": {
+      "R": 20,
+      "W": 16
+    },
+    "landCount": 33,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 12
+      },
+      {
+        "name": "Plains",
+        "count": 9
+      },
+      {
+        "name": "Boros Garrison",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 80,
+      "totalCardCount": 80,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Thermopod"
+}

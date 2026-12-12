@@ -1,0 +1,240 @@
+{
+  "id": "mtgtop8-90280-885307",
+  "format": "pioneer",
+  "name": "Auras",
+  "archetype": "Auras",
+  "colors": [
+    "G",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "All That Glitters",
+    "Alpha Authority",
+    "Audacity",
+    "Cartouche of Solidarity",
+    "Cartouche of Zeal",
+    "Containment Priest",
+    "Deafening Clarion",
+    "Demonic Ruckus",
+    "Eiganjo, Seat of the Empire",
+    "Escape Velocity",
+    "Ethereal Armor",
+    "Hushbringer",
+    "Inspiring Vantage",
+    "Kaya's Ghostform",
+    "Light-Paws, Emperor's Voice",
+    "Mana Confluence",
+    "Meltstrider's Resolve",
+    "Mox Amber",
+    "Night Nurse, Healer of Heroes",
+    "Quicksilver, Brash Blur",
+    "Razorverge Thicket",
+    "Rest in Peace",
+    "Sacred Foundry",
+    "Sentinel's Eyes",
+    "Shardmage's Rescue",
+    "Sheltered by Ghosts",
+    "Skrelv, Defector Mite",
+    "Sram, Senior Edificer",
+    "Starting Town",
+    "Storm Herald",
+    "Temple Garden",
+    "Wear / Tear"
+  ],
+  "event": "Crew3 2026 Savior of Pioneer Qualifier #8 @ Crew3 Podcast",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90280&d=885307&f=PI",
+  "mainboard": [
+    {
+      "name": "All That Glitters",
+      "count": 3
+    },
+    {
+      "name": "Alpha Authority",
+      "count": 1
+    },
+    {
+      "name": "Audacity",
+      "count": 3
+    },
+    {
+      "name": "Cartouche of Solidarity",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Zeal",
+      "count": 1
+    },
+    {
+      "name": "Demonic Ruckus",
+      "count": 4
+    },
+    {
+      "name": "Eiganjo, Seat of the Empire",
+      "count": 1
+    },
+    {
+      "name": "Ethereal Armor",
+      "count": 4
+    },
+    {
+      "name": "Inspiring Vantage",
+      "count": 2
+    },
+    {
+      "name": "Light-Paws, Emperor's Voice",
+      "count": 4
+    },
+    {
+      "name": "Mana Confluence",
+      "count": 3
+    },
+    {
+      "name": "Meltstrider's Resolve",
+      "count": 1
+    },
+    {
+      "name": "Mox Amber",
+      "count": 4
+    },
+    {
+      "name": "Night Nurse, Healer of Heroes",
+      "count": 1
+    },
+    {
+      "name": "Quicksilver, Brash Blur",
+      "count": 4
+    },
+    {
+      "name": "Razorverge Thicket",
+      "count": 2
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 2
+    },
+    {
+      "name": "Sentinel's Eyes",
+      "count": 1
+    },
+    {
+      "name": "Shardmage's Rescue",
+      "count": 2
+    },
+    {
+      "name": "Sheltered by Ghosts",
+      "count": 4
+    },
+    {
+      "name": "Skrelv, Defector Mite",
+      "count": 3
+    },
+    {
+      "name": "Sram, Senior Edificer",
+      "count": 3
+    },
+    {
+      "name": "Starting Town",
+      "count": 4
+    },
+    {
+      "name": "Temple Garden",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Containment Priest",
+      "count": 2
+    },
+    {
+      "name": "Deafening Clarion",
+      "count": 1
+    },
+    {
+      "name": "Escape Velocity",
+      "count": 1
+    },
+    {
+      "name": "Hushbringer",
+      "count": 2
+    },
+    {
+      "name": "Kaya's Ghostform",
+      "count": 1
+    },
+    {
+      "name": "Mana Confluence",
+      "count": 1
+    },
+    {
+      "name": "Night Nurse, Healer of Heroes",
+      "count": 1
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 2
+    },
+    {
+      "name": "Storm Herald",
+      "count": 2
+    },
+    {
+      "name": "Wear / Tear",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "7c7d7ee45133b7ca",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 26,
+      "G": 5,
+      "R": 9
+    },
+    "sourceCounts": {
+      "W": 9,
+      "R": 4,
+      "G": 4
+    },
+    "landCount": 16,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Starting Town",
+        "count": 4
+      },
+      {
+        "name": "Mana Confluence",
+        "count": 3
+      },
+      {
+        "name": "Inspiring Vantage",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Demonic Ruckus"
+}

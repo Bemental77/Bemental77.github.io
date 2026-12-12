@@ -1,0 +1,242 @@
+{
+  "id": "mtgtop8-89866-881988",
+  "format": "pioneer",
+  "name": "Lotus Field",
+  "archetype": "Lotus Field",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrupt Decay",
+    "Adventurer's Inn",
+    "Aftermath Analyst",
+    "Arboreal Grazer",
+    "Arid Archway",
+    "Badgermole Cub",
+    "Blooming Marsh",
+    "Boseiju, Who Endures",
+    "Castle Garenbrig",
+    "Dread Presence",
+    "Duress",
+    "Echoing Deeps",
+    "Ephara's Dispersal",
+    "Forest",
+    "Glasspool Mimic",
+    "Hedge Maze",
+    "Heritage Reclamation",
+    "Ipnu Rivulet",
+    "Lotus Field",
+    "Lumra, Bellow of the Woods",
+    "Marang River Regent",
+    "Otawara, Soaring City",
+    "Overlord of the Balemurk",
+    "Port of Karfell",
+    "Scapeshift",
+    "Soul-Guide Lantern",
+    "Spelunking",
+    "Starting Town",
+    "Sunken Citadel",
+    "Takenuma, Abandoned Mire",
+    "The Wandering Minstrel",
+    "Underground Mortuary",
+    "Urborg, Tomb of Yawgmoth"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 13,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89866&d=881988&f=PI",
+  "mainboard": [
+    {
+      "name": "Adventurer's Inn",
+      "count": 1
+    },
+    {
+      "name": "Aftermath Analyst",
+      "count": 1
+    },
+    {
+      "name": "Arboreal Grazer",
+      "count": 4
+    },
+    {
+      "name": "Arid Archway",
+      "count": 1
+    },
+    {
+      "name": "Badgermole Cub",
+      "count": 4
+    },
+    {
+      "name": "Blooming Marsh",
+      "count": 3
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 2
+    },
+    {
+      "name": "Castle Garenbrig",
+      "count": 1
+    },
+    {
+      "name": "Dread Presence",
+      "count": 1
+    },
+    {
+      "name": "Echoing Deeps",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 2
+    },
+    {
+      "name": "Glasspool Mimic",
+      "count": 1
+    },
+    {
+      "name": "Hedge Maze",
+      "count": 2
+    },
+    {
+      "name": "Ipnu Rivulet",
+      "count": 1
+    },
+    {
+      "name": "Lotus Field",
+      "count": 4
+    },
+    {
+      "name": "Lumra, Bellow of the Woods",
+      "count": 4
+    },
+    {
+      "name": "Marang River Regent",
+      "count": 2
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Overlord of the Balemurk",
+      "count": 2
+    },
+    {
+      "name": "Port of Karfell",
+      "count": 4
+    },
+    {
+      "name": "Scapeshift",
+      "count": 4
+    },
+    {
+      "name": "Spelunking",
+      "count": 4
+    },
+    {
+      "name": "Starting Town",
+      "count": 2
+    },
+    {
+      "name": "Sunken Citadel",
+      "count": 1
+    },
+    {
+      "name": "Takenuma, Abandoned Mire",
+      "count": 1
+    },
+    {
+      "name": "The Wandering Minstrel",
+      "count": 1
+    },
+    {
+      "name": "Underground Mortuary",
+      "count": 4
+    },
+    {
+      "name": "Urborg, Tomb of Yawgmoth",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrupt Decay",
+      "count": 3
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Ephara's Dispersal",
+      "count": 4
+    },
+    {
+      "name": "Heritage Reclamation",
+      "count": 3
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "dcb44d877f313640",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 30,
+      "B": 5,
+      "U": 6
+    },
+    "sourceCounts": {
+      "C": 4,
+      "B": 9,
+      "G": 14,
+      "U": 8
+    },
+    "landCount": 32,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Lotus Field",
+        "count": 4
+      },
+      {
+        "name": "Port of Karfell",
+        "count": 4
+      },
+      {
+        "name": "Underground Mortuary",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 28,
+      "totalCardCount": 28,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lumra, Bellow of the Woods"
+}

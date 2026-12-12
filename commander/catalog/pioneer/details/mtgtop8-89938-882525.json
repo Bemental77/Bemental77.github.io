@@ -1,0 +1,252 @@
+{
+  "id": "mtgtop8-89938-882525",
+  "format": "pioneer",
+  "name": "Izzet Creativity",
+  "archetype": "Izzet Creativity",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aetherspouts",
+    "Anger of the Gods",
+    "Annul",
+    "Ashiok, Dream Render",
+    "Big Score",
+    "Chandra, Awakened Inferno",
+    "Consult the Star Charts",
+    "Deduce",
+    "Dig Through Time",
+    "Divert Disaster",
+    "Fable of the Mirror-Breaker",
+    "Fiery Impulse",
+    "Fountainport",
+    "Indomitable Creativity",
+    "Mirrex",
+    "Mistrise Village",
+    "Mountain",
+    "Niv-Mizzet, Parun",
+    "Niv-Mizzet, Visionary",
+    "Portal to Phyrexia",
+    "Prismari Command",
+    "Raph & Mikey, Troublemakers",
+    "Riverglide Pathway",
+    "Shivan Reef",
+    "Sokenzan, Crucible of Defiance",
+    "Spell Pierce",
+    "Spell Snare",
+    "Spirebluff Canal",
+    "Steam Vents",
+    "Three Steps Ahead",
+    "Thundering Falls",
+    "Valakut Awakening",
+    "Valgavoth, Terror Eater",
+    "Void Winnower",
+    "Volcanic Spite"
+  ],
+  "event": "Weekend Event @ Spellseeker (Kyiv, Ukraine)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89938&d=882525&f=PI",
+  "mainboard": [
+    {
+      "name": "Big Score",
+      "count": 2
+    },
+    {
+      "name": "Consult the Star Charts",
+      "count": 1
+    },
+    {
+      "name": "Deduce",
+      "count": 4
+    },
+    {
+      "name": "Dig Through Time",
+      "count": 1
+    },
+    {
+      "name": "Divert Disaster",
+      "count": 1
+    },
+    {
+      "name": "Fable of the Mirror-Breaker",
+      "count": 4
+    },
+    {
+      "name": "Fiery Impulse",
+      "count": 4
+    },
+    {
+      "name": "Fountainport",
+      "count": 1
+    },
+    {
+      "name": "Indomitable Creativity",
+      "count": 4
+    },
+    {
+      "name": "Mirrex",
+      "count": 2
+    },
+    {
+      "name": "Mistrise Village",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Portal to Phyrexia",
+      "count": 1
+    },
+    {
+      "name": "Prismari Command",
+      "count": 4
+    },
+    {
+      "name": "Raph & Mikey, Troublemakers",
+      "count": 1
+    },
+    {
+      "name": "Riverglide Pathway",
+      "count": 3
+    },
+    {
+      "name": "Shivan Reef",
+      "count": 4
+    },
+    {
+      "name": "Sokenzan, Crucible of Defiance",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Three Steps Ahead",
+      "count": 2
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Valakut Awakening",
+      "count": 1
+    },
+    {
+      "name": "Valgavoth, Terror Eater",
+      "count": 2
+    },
+    {
+      "name": "Volcanic Spite",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Aetherspouts",
+      "count": 1
+    },
+    {
+      "name": "Anger of the Gods",
+      "count": 2
+    },
+    {
+      "name": "Annul",
+      "count": 2
+    },
+    {
+      "name": "Ashiok, Dream Render",
+      "count": 3
+    },
+    {
+      "name": "Chandra, Awakened Inferno",
+      "count": 2
+    },
+    {
+      "name": "Niv-Mizzet, Parun",
+      "count": 1
+    },
+    {
+      "name": "Niv-Mizzet, Visionary",
+      "count": 1
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "Void Winnower",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "827482937499c54c",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 33,
+      "U": 16,
+      "G": 2,
+      "B": 6
+    },
+    "sourceCounts": {
+      "C": 1,
+      "U": 13,
+      "R": 14
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Shivan Reef",
+        "count": 4
+      },
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      },
+      {
+        "name": "Steam Vents",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 26,
+      "totalCardCount": 26,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Valgavoth, Terror Eater"
+}

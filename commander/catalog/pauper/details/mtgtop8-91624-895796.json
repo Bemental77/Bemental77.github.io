@@ -1,0 +1,225 @@
+{
+  "id": "mtgtop8-91624-895796",
+  "format": "pauper",
+  "name": "Spy Combo",
+  "archetype": "Spy Combo",
+  "colors": [
+    "B",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-major-events"
+  ],
+  "cardNames": [
+    "Avenging Hunter",
+    "Balustrade Spy",
+    "Dread Return",
+    "Elves of Deep Shadow",
+    "Faerie Macabre",
+    "Flaring Pain",
+    "Forest",
+    "Generous Ent",
+    "Gorilla Shaman",
+    "Infestation Sage",
+    "Land Grant",
+    "Lead the Stampede",
+    "Lotleth Giant",
+    "Masked Vandal",
+    "Mesmeric Fiend",
+    "Mountain",
+    "Nyxborn Hydra",
+    "Old Thrush",
+    "Overgrown Battlement",
+    "Quirion Ranger",
+    "Sagu Wildling",
+    "Saruli Caretaker",
+    "Scattershot Archer",
+    "Swamp",
+    "Tinder Wall",
+    "Troll of Khazad-dûm",
+    "Wall of Roots",
+    "Weather the Storm",
+    "Winding Way"
+  ],
+  "event": "PauperNATION - the 300 @ Lyon (France)",
+  "date": "2026-10-04",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91624&d=895796&f=PAU",
+  "mainboard": [
+    {
+      "name": "Balustrade Spy",
+      "count": 4
+    },
+    {
+      "name": "Dread Return",
+      "count": 2
+    },
+    {
+      "name": "Elves of Deep Shadow",
+      "count": 2
+    },
+    {
+      "name": "Forest",
+      "count": 3
+    },
+    {
+      "name": "Generous Ent",
+      "count": 4
+    },
+    {
+      "name": "Land Grant",
+      "count": 4
+    },
+    {
+      "name": "Lead the Stampede",
+      "count": 4
+    },
+    {
+      "name": "Lotleth Giant",
+      "count": 2
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 4
+    },
+    {
+      "name": "Mesmeric Fiend",
+      "count": 3
+    },
+    {
+      "name": "Nyxborn Hydra",
+      "count": 2
+    },
+    {
+      "name": "Old Thrush",
+      "count": 3
+    },
+    {
+      "name": "Overgrown Battlement",
+      "count": 4
+    },
+    {
+      "name": "Quirion Ranger",
+      "count": 1
+    },
+    {
+      "name": "Sagu Wildling",
+      "count": 4
+    },
+    {
+      "name": "Saruli Caretaker",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Tinder Wall",
+      "count": 2
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 1
+    },
+    {
+      "name": "Wall of Roots",
+      "count": 2
+    },
+    {
+      "name": "Winding Way",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Avenging Hunter",
+      "count": 1
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 2
+    },
+    {
+      "name": "Flaring Pain",
+      "count": 1
+    },
+    {
+      "name": "Gorilla Shaman",
+      "count": 1
+    },
+    {
+      "name": "Infestation Sage",
+      "count": 2
+    },
+    {
+      "name": "Mesmeric Fiend",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Nyxborn Hydra",
+      "count": 2
+    },
+    {
+      "name": "Scattershot Archer",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Weather the Storm",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "6b4a29447337e70a",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "B": 14,
+      "G": 45
+    },
+    "sourceCounts": {
+      "G": 3,
+      "B": 1
+    },
+    "landCount": 4,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 3
+      },
+      {
+        "name": "Swamp",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lotleth Giant"
+}

@@ -1,0 +1,228 @@
+{
+  "id": "mtgtop8-89529-879501",
+  "format": "vintage",
+  "name": "Initiative Hatebear",
+  "archetype": "Initiative Hatebear",
+  "colors": [
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Tomb",
+    "Anointed Peacekeeper",
+    "Archon of Absolution",
+    "Archon of Emeria",
+    "Black Lotus",
+    "Cavern of Souls",
+    "Chancellor of the Annex",
+    "Chrome Mox",
+    "Clarion Conqueror",
+    "Containment Priest",
+    "Dismember",
+    "Karakas",
+    "Mana Crypt",
+    "March of Otherworldly Light",
+    "Mindbreak Trap",
+    "Mox Emerald",
+    "Mox Jet",
+    "Mox Pearl",
+    "Mox Ruby",
+    "Mox Sapphire",
+    "Null Rod",
+    "Plains",
+    "Ravenous Trap",
+    "Seasoned Dungeoneer",
+    "Strip Mine",
+    "Swords to Plowshares",
+    "Vexing Bauble",
+    "Void Mirror",
+    "Wasteland",
+    "White Plume Adventurer",
+    "Witch Enchanter"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 16,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89529&d=879501&f=VI",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Anointed Peacekeeper",
+      "count": 2
+    },
+    {
+      "name": "Archon of Emeria",
+      "count": 4
+    },
+    {
+      "name": "Black Lotus",
+      "count": 1
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 4
+    },
+    {
+      "name": "Chancellor of the Annex",
+      "count": 4
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 4
+    },
+    {
+      "name": "Clarion Conqueror",
+      "count": 4
+    },
+    {
+      "name": "Karakas",
+      "count": 1
+    },
+    {
+      "name": "Mana Crypt",
+      "count": 1
+    },
+    {
+      "name": "March of Otherworldly Light",
+      "count": 2
+    },
+    {
+      "name": "Mox Emerald",
+      "count": 1
+    },
+    {
+      "name": "Mox Jet",
+      "count": 1
+    },
+    {
+      "name": "Mox Pearl",
+      "count": 1
+    },
+    {
+      "name": "Mox Ruby",
+      "count": 1
+    },
+    {
+      "name": "Mox Sapphire",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Seasoned Dungeoneer",
+      "count": 4
+    },
+    {
+      "name": "Strip Mine",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    },
+    {
+      "name": "Void Mirror",
+      "count": 4
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    },
+    {
+      "name": "White Plume Adventurer",
+      "count": 4
+    },
+    {
+      "name": "Witch Enchanter",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Archon of Absolution",
+      "count": 2
+    },
+    {
+      "name": "Containment Priest",
+      "count": 2
+    },
+    {
+      "name": "Dismember",
+      "count": 2
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 2
+    },
+    {
+      "name": "Null Rod",
+      "count": 2
+    },
+    {
+      "name": "Ravenous Trap",
+      "count": 3
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "881bd2d0c4882cdd",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 36
+    },
+    "sourceCounts": {
+      "C": 9,
+      "W": 3
+    },
+    "landCount": 16,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "Cavern of Souls",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [
+        "Black Lotus",
+        "Mana Crypt",
+        "Mox Emerald",
+        "Mox Jet",
+        "Mox Pearl",
+        "Mox Ruby",
+        "Mox Sapphire"
+      ],
+      "complete": false
+    }
+  },
+  "artCard": "Chancellor of the Annex"
+}

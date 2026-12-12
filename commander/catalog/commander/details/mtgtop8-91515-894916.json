@@ -1,0 +1,571 @@
+{
+  "id": "mtgtop8-91515-894916",
+  "format": "commander",
+  "name": "Jhoira, Ageless Innovator",
+  "archetype": "Jhoira, Ageless Innovator",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Tomb",
+    "Aphetto Alchemist",
+    "Arcane Signet",
+    "Arena of Glory",
+    "Arid Mesa",
+    "Basalt Monolith",
+    "Cephalid Coliseum",
+    "Cerulean Wisps",
+    "Chain of Vapor",
+    "Chimil, the Inner Sun",
+    "Chromatic Orrery",
+    "Chrome Mox",
+    "Command Tower",
+    "Copy Artifact",
+    "Corridor Monitor",
+    "Coveted Jewel",
+    "Deflecting Swat",
+    "Displacer Kitten",
+    "Dramatic Reversal",
+    "Fabricate",
+    "Faerie Mastermind",
+    "Fellwar Stone",
+    "Fierce Guardianship",
+    "Fiery Islet",
+    "Filigree Sages",
+    "Final Fortune",
+    "Flooded Strand",
+    "Flusterstorm",
+    "Force of Negation",
+    "Force of Will",
+    "Gamble",
+    "Gemstone Caverns",
+    "Gifts Ungiven",
+    "Goblin Welder",
+    "God-Pharaoh's Statue",
+    "Grim Monolith",
+    "Hidden Strings",
+    "Imposter Mech",
+    "Intellectual Offering",
+    "Inventors' Fair",
+    "Iron Man, Titan of Innovation",
+    "Island",
+    "Jhoira, Ageless Innovator",
+    "Katara's Reversal",
+    "Lithoform Engine",
+    "Loki's Scepter",
+    "Lotus Petal",
+    "Machine God's Effigy",
+    "Mana Vault",
+    "Master Transmuter",
+    "Mental Misstep",
+    "Minamo, School at Water's Edge",
+    "Mindbreak Trap",
+    "Mindslaver",
+    "Mirrormade",
+    "Misty Rainforest",
+    "Moonsilver Key",
+    "Mox Amber",
+    "Mox Diamond",
+    "Mox Opal",
+    "Mystic Remora",
+    "Octopus Form",
+    "Otawara, Soaring City",
+    "Pact of Negation",
+    "Phyrexian Metamorph",
+    "Plaza of Heroes",
+    "Polluted Delta",
+    "Pyroblast",
+    "Redirect Lightning",
+    "Repurposing Bay",
+    "Rhystic Study",
+    "Rings of Brighthearth",
+    "Scalding Tarn",
+    "Scour for Scrap",
+    "Sculpting Steel",
+    "Sea Gate Restoration",
+    "Seat of the Synod",
+    "Sensei's Divining Top",
+    "Sewer-veillance Cam",
+    "Shivan Reef",
+    "Simian Spirit Guide",
+    "Sink into Stupor",
+    "Sol Ring",
+    "Spellskite",
+    "Steam Vents",
+    "Talisman of Creativity",
+    "Tezzeret, Cruel Captain",
+    "The Endstone",
+    "The One Ring",
+    "Thousand-Year Elixir",
+    "Throne of Eldraine",
+    "Thundering Falls",
+    "Training Center",
+    "Transmute Artifact",
+    "Twinshot Sniper",
+    "Vexing Bauble",
+    "Vizier of Tumbling Sands",
+    "Volcanic Island",
+    "Voltaic Key",
+    "Wan Shi Tong, Librarian"
+  ],
+  "event": "cEDH September Event 2026 @ The Gamer's Haven (Spokane, WA)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91515&d=894916&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Aphetto Alchemist",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Arena of Glory",
+      "count": 1
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 1
+    },
+    {
+      "name": "Basalt Monolith",
+      "count": 1
+    },
+    {
+      "name": "Cephalid Coliseum",
+      "count": 1
+    },
+    {
+      "name": "Cerulean Wisps",
+      "count": 1
+    },
+    {
+      "name": "Chain of Vapor",
+      "count": 1
+    },
+    {
+      "name": "Chimil, the Inner Sun",
+      "count": 1
+    },
+    {
+      "name": "Chromatic Orrery",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Copy Artifact",
+      "count": 1
+    },
+    {
+      "name": "Corridor Monitor",
+      "count": 1
+    },
+    {
+      "name": "Coveted Jewel",
+      "count": 1
+    },
+    {
+      "name": "Deflecting Swat",
+      "count": 1
+    },
+    {
+      "name": "Displacer Kitten",
+      "count": 1
+    },
+    {
+      "name": "Dramatic Reversal",
+      "count": 1
+    },
+    {
+      "name": "Fabricate",
+      "count": 1
+    },
+    {
+      "name": "Faerie Mastermind",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Fierce Guardianship",
+      "count": 1
+    },
+    {
+      "name": "Fiery Islet",
+      "count": 1
+    },
+    {
+      "name": "Filigree Sages",
+      "count": 1
+    },
+    {
+      "name": "Final Fortune",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 1
+    },
+    {
+      "name": "Gamble",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Gifts Ungiven",
+      "count": 1
+    },
+    {
+      "name": "Goblin Welder",
+      "count": 1
+    },
+    {
+      "name": "God-Pharaoh's Statue",
+      "count": 1
+    },
+    {
+      "name": "Grim Monolith",
+      "count": 1
+    },
+    {
+      "name": "Hidden Strings",
+      "count": 1
+    },
+    {
+      "name": "Imposter Mech",
+      "count": 1
+    },
+    {
+      "name": "Intellectual Offering",
+      "count": 1
+    },
+    {
+      "name": "Inventors' Fair",
+      "count": 1
+    },
+    {
+      "name": "Iron Man, Titan of Innovation",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Katara's Reversal",
+      "count": 1
+    },
+    {
+      "name": "Lithoform Engine",
+      "count": 1
+    },
+    {
+      "name": "Loki's Scepter",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Machine God's Effigy",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Master Transmuter",
+      "count": 1
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Minamo, School at Water's Edge",
+      "count": 1
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 1
+    },
+    {
+      "name": "Mindslaver",
+      "count": 1
+    },
+    {
+      "name": "Mirrormade",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Moonsilver Key",
+      "count": 1
+    },
+    {
+      "name": "Mox Amber",
+      "count": 1
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 1
+    },
+    {
+      "name": "Mystic Remora",
+      "count": 1
+    },
+    {
+      "name": "Octopus Form",
+      "count": 1
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Pact of Negation",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Metamorph",
+      "count": 1
+    },
+    {
+      "name": "Plaza of Heroes",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 1
+    },
+    {
+      "name": "Redirect Lightning",
+      "count": 1
+    },
+    {
+      "name": "Repurposing Bay",
+      "count": 1
+    },
+    {
+      "name": "Rhystic Study",
+      "count": 1
+    },
+    {
+      "name": "Rings of Brighthearth",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Scour for Scrap",
+      "count": 1
+    },
+    {
+      "name": "Sculpting Steel",
+      "count": 1
+    },
+    {
+      "name": "Sea Gate Restoration",
+      "count": 1
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 1
+    },
+    {
+      "name": "Sensei's Divining Top",
+      "count": 1
+    },
+    {
+      "name": "Sewer-veillance Cam",
+      "count": 1
+    },
+    {
+      "name": "Shivan Reef",
+      "count": 1
+    },
+    {
+      "name": "Simian Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Spellskite",
+      "count": 1
+    },
+    {
+      "name": "Steam Vents",
+      "count": 1
+    },
+    {
+      "name": "Talisman of Creativity",
+      "count": 1
+    },
+    {
+      "name": "Tezzeret, Cruel Captain",
+      "count": 1
+    },
+    {
+      "name": "The Endstone",
+      "count": 1
+    },
+    {
+      "name": "The One Ring",
+      "count": 1
+    },
+    {
+      "name": "Thousand-Year Elixir",
+      "count": 1
+    },
+    {
+      "name": "Throne of Eldraine",
+      "count": 1
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Training Center",
+      "count": 1
+    },
+    {
+      "name": "Transmute Artifact",
+      "count": 1
+    },
+    {
+      "name": "Twinshot Sniper",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    },
+    {
+      "name": "Vizier of Tumbling Sands",
+      "count": 1
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 1
+    },
+    {
+      "name": "Voltaic Key",
+      "count": 1
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Jhoira, Ageless Innovator",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "1a3c3f8da7f7558e",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 46,
+      "R": 11
+    },
+    "sourceCounts": {
+      "C": 2,
+      "R": 6,
+      "U": 10
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 1
+      },
+      {
+        "name": "Arena of Glory",
+        "count": 1
+      },
+      {
+        "name": "Arid Mesa",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 99,
+      "totalCardCount": 99,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Chromatic Orrery"
+}

@@ -1,0 +1,217 @@
+{
+  "id": "mtgtop8-90808-889615",
+  "format": "modern",
+  "name": "Hollow One",
+  "archetype": "Hollow One",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arena of Glory",
+    "Arid Mesa",
+    "Blazing Rootwalla",
+    "Bloodstained Mire",
+    "Burning Inquiry",
+    "Damping Sphere",
+    "Deafening Silence",
+    "Detective's Phoenix",
+    "Elegant Parlor",
+    "Faerie Macabre",
+    "Faithless Looting",
+    "Fear of Missing Out",
+    "Hardened Academic",
+    "Hollow One",
+    "Lightning Bolt",
+    "Marauding Mako",
+    "Mountain",
+    "Obsidian Charmaw",
+    "Practiced Offense",
+    "Prismatic Ending",
+    "Pyroclasm",
+    "Sacred Foundry",
+    "Scalding Tarn",
+    "Street Wraith",
+    "Surgical Extraction",
+    "Vengevine",
+    "Vexing Bauble",
+    "Wear / Tear",
+    "Wooded Foothills"
+  ],
+  "event": "$uper $unday ReCQ 10:00am @ SCG CON Baltimore",
+  "date": "",
+  "placement": 17,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90808&d=889615&f=MO",
+  "mainboard": [
+    {
+      "name": "Arena of Glory",
+      "count": 2
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 1
+    },
+    {
+      "name": "Blazing Rootwalla",
+      "count": 4
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 2
+    },
+    {
+      "name": "Burning Inquiry",
+      "count": 4
+    },
+    {
+      "name": "Detective's Phoenix",
+      "count": 3
+    },
+    {
+      "name": "Elegant Parlor",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 4
+    },
+    {
+      "name": "Fear of Missing Out",
+      "count": 1
+    },
+    {
+      "name": "Hardened Academic",
+      "count": 4
+    },
+    {
+      "name": "Hollow One",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Marauding Mako",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 2
+    },
+    {
+      "name": "Practiced Offense",
+      "count": 2
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 4
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 3
+    },
+    {
+      "name": "Street Wraith",
+      "count": 4
+    },
+    {
+      "name": "Vengevine",
+      "count": 4
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Damping Sphere",
+      "count": 2
+    },
+    {
+      "name": "Deafening Silence",
+      "count": 1
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 1
+    },
+    {
+      "name": "Obsidian Charmaw",
+      "count": 2
+    },
+    {
+      "name": "Prismatic Ending",
+      "count": 2
+    },
+    {
+      "name": "Pyroclasm",
+      "count": 2
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 2
+    },
+    {
+      "name": "Wear / Tear",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "6a1efd0a399287b7",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 28,
+      "W": 6,
+      "B": 8,
+      "G": 8
+    },
+    "sourceCounts": {
+      "R": 9,
+      "W": 5
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Sacred Foundry",
+        "count": 4
+      },
+      {
+        "name": "Scalding Tarn",
+        "count": 3
+      },
+      {
+        "name": "Wooded Foothills",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Hollow One"
+}

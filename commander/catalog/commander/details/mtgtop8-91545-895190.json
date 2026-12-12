@@ -1,0 +1,564 @@
+{
+  "id": "mtgtop8-91545-895190",
+  "format": "commander",
+  "name": "Zaxara, the Exemplary",
+  "archetype": "Zaxara, the Exemplary",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Abrupt Decay",
+    "Arcane Denial",
+    "Arcane Signet",
+    "Assassin's Trophy",
+    "Astral Cornucopia",
+    "Beast Within",
+    "Beseech the Mirror",
+    "Biogenic Upgrade",
+    "Birds of Paradise",
+    "Blooming Marsh",
+    "Blue Sun's Twilight",
+    "Blue Sun's Zenith",
+    "Boggart Trawler",
+    "Bojuka Bog",
+    "Buried Ruin",
+    "Command Tower",
+    "Corpsejack Menace",
+    "Counterspell",
+    "Darkslick Shores",
+    "Deathcap Glade",
+    "Decanter of Endless Water",
+    "Dimir Aqueduct",
+    "Dreamroot Cascade",
+    "Dreamtide Whale",
+    "Elementalist's Palette",
+    "Ertai's Meddling",
+    "Exotic Orchard",
+    "Exsanguinate",
+    "Fell the Profane",
+    "Field of Ruin",
+    "Fierce Guardianship",
+    "Finale of Revelation",
+    "Flare of Malice",
+    "Force of Negation",
+    "Forest",
+    "Freed from the Real",
+    "Grafdigger's Cage",
+    "Grim Tutor",
+    "Hinterland Harbor",
+    "Horizon Stone",
+    "Hydroid Krasis",
+    "Insatiable Avarice",
+    "Island",
+    "Jace, Wielder of Mysteries",
+    "Kruphix, God of Horizons",
+    "Lifeblood Hydra",
+    "Littjara Mirrorlake",
+    "Loading Zone",
+    "Managorger Hydra",
+    "Mystic Remora",
+    "Nyxbloom Ancient",
+    "Nyxborn Hydra",
+    "Obscuring Haze",
+    "Ochre Jelly",
+    "Otawara, Soaring City",
+    "Pemmin's Aura",
+    "Pest Infestation",
+    "Plasm Capture",
+    "Power Sink",
+    "Primordial Hydra",
+    "Reliquary Tower",
+    "Retribution of the Ancients",
+    "Rhystic Study",
+    "Rimewood Falls",
+    "Seedborn Muse",
+    "Shipwreck Marsh",
+    "Shizo, Death's Storehouse",
+    "Simic Ascendancy",
+    "Simic Growth Chamber",
+    "Sink into Stupor",
+    "Sol Ring",
+    "Steelbane Hydra",
+    "Stonecoil Serpent",
+    "Swamp",
+    "Swiftfoot Boots",
+    "Sylvan Library",
+    "Syncopate",
+    "Terrasymbiosis",
+    "Thassa's Intervention",
+    "The Earth Crystal",
+    "Thought Vessel",
+    "Torment of Hailfire",
+    "Unbound Flourishing",
+    "Underground Mortuary",
+    "Underground River",
+    "Urza's Saga",
+    "Veil of Summer",
+    "Verdant Catacombs",
+    "Vigor",
+    "Villainous Wealth",
+    "Vorinclex, Monstrous Raider",
+    "Walking Ballista",
+    "Wan Shi Tong, Librarian",
+    "Wastewood Verge",
+    "Waterlogged Grove",
+    "Woodland Cemetery",
+    "Zaxara, the Exemplary"
+  ],
+  "event": "MTG Bracket 3 win-a-Smothering Tithe @ Corbin Cards and Games (Corbin, KY)",
+  "date": "2026-09-26",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91545&d=895190&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Abrupt Decay",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Assassin's Trophy",
+      "count": 1
+    },
+    {
+      "name": "Astral Cornucopia",
+      "count": 1
+    },
+    {
+      "name": "Beast Within",
+      "count": 1
+    },
+    {
+      "name": "Beseech the Mirror",
+      "count": 1
+    },
+    {
+      "name": "Biogenic Upgrade",
+      "count": 1
+    },
+    {
+      "name": "Birds of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Blooming Marsh",
+      "count": 1
+    },
+    {
+      "name": "Blue Sun's Twilight",
+      "count": 1
+    },
+    {
+      "name": "Blue Sun's Zenith",
+      "count": 1
+    },
+    {
+      "name": "Boggart Trawler",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Buried Ruin",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Corpsejack Menace",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Darkslick Shores",
+      "count": 1
+    },
+    {
+      "name": "Deathcap Glade",
+      "count": 1
+    },
+    {
+      "name": "Decanter of Endless Water",
+      "count": 1
+    },
+    {
+      "name": "Dimir Aqueduct",
+      "count": 1
+    },
+    {
+      "name": "Dreamroot Cascade",
+      "count": 1
+    },
+    {
+      "name": "Dreamtide Whale",
+      "count": 1
+    },
+    {
+      "name": "Elementalist's Palette",
+      "count": 1
+    },
+    {
+      "name": "Ertai's Meddling",
+      "count": 1
+    },
+    {
+      "name": "Exotic Orchard",
+      "count": 1
+    },
+    {
+      "name": "Exsanguinate",
+      "count": 1
+    },
+    {
+      "name": "Fell the Profane",
+      "count": 1
+    },
+    {
+      "name": "Field of Ruin",
+      "count": 1
+    },
+    {
+      "name": "Fierce Guardianship",
+      "count": 1
+    },
+    {
+      "name": "Finale of Revelation",
+      "count": 1
+    },
+    {
+      "name": "Flare of Malice",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 2
+    },
+    {
+      "name": "Freed from the Real",
+      "count": 1
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 1
+    },
+    {
+      "name": "Grim Tutor",
+      "count": 1
+    },
+    {
+      "name": "Hinterland Harbor",
+      "count": 1
+    },
+    {
+      "name": "Horizon Stone",
+      "count": 1
+    },
+    {
+      "name": "Hydroid Krasis",
+      "count": 1
+    },
+    {
+      "name": "Insatiable Avarice",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Jace, Wielder of Mysteries",
+      "count": 1
+    },
+    {
+      "name": "Kruphix, God of Horizons",
+      "count": 1
+    },
+    {
+      "name": "Lifeblood Hydra",
+      "count": 1
+    },
+    {
+      "name": "Littjara Mirrorlake",
+      "count": 1
+    },
+    {
+      "name": "Loading Zone",
+      "count": 1
+    },
+    {
+      "name": "Managorger Hydra",
+      "count": 1
+    },
+    {
+      "name": "Mystic Remora",
+      "count": 1
+    },
+    {
+      "name": "Nyxbloom Ancient",
+      "count": 1
+    },
+    {
+      "name": "Nyxborn Hydra",
+      "count": 1
+    },
+    {
+      "name": "Obscuring Haze",
+      "count": 1
+    },
+    {
+      "name": "Ochre Jelly",
+      "count": 1
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Pemmin's Aura",
+      "count": 1
+    },
+    {
+      "name": "Pest Infestation",
+      "count": 1
+    },
+    {
+      "name": "Plasm Capture",
+      "count": 1
+    },
+    {
+      "name": "Power Sink",
+      "count": 1
+    },
+    {
+      "name": "Primordial Hydra",
+      "count": 1
+    },
+    {
+      "name": "Reliquary Tower",
+      "count": 1
+    },
+    {
+      "name": "Retribution of the Ancients",
+      "count": 1
+    },
+    {
+      "name": "Rhystic Study",
+      "count": 1
+    },
+    {
+      "name": "Rimewood Falls",
+      "count": 1
+    },
+    {
+      "name": "Seedborn Muse",
+      "count": 1
+    },
+    {
+      "name": "Shipwreck Marsh",
+      "count": 1
+    },
+    {
+      "name": "Shizo, Death's Storehouse",
+      "count": 1
+    },
+    {
+      "name": "Simic Ascendancy",
+      "count": 1
+    },
+    {
+      "name": "Simic Growth Chamber",
+      "count": 1
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Steelbane Hydra",
+      "count": 1
+    },
+    {
+      "name": "Stonecoil Serpent",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 2
+    },
+    {
+      "name": "Swiftfoot Boots",
+      "count": 1
+    },
+    {
+      "name": "Sylvan Library",
+      "count": 1
+    },
+    {
+      "name": "Syncopate",
+      "count": 1
+    },
+    {
+      "name": "Terrasymbiosis",
+      "count": 1
+    },
+    {
+      "name": "Thassa's Intervention",
+      "count": 1
+    },
+    {
+      "name": "The Earth Crystal",
+      "count": 1
+    },
+    {
+      "name": "Thought Vessel",
+      "count": 1
+    },
+    {
+      "name": "Torment of Hailfire",
+      "count": 1
+    },
+    {
+      "name": "Unbound Flourishing",
+      "count": 1
+    },
+    {
+      "name": "Underground Mortuary",
+      "count": 1
+    },
+    {
+      "name": "Underground River",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Veil of Summer",
+      "count": 1
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 1
+    },
+    {
+      "name": "Vigor",
+      "count": 1
+    },
+    {
+      "name": "Villainous Wealth",
+      "count": 1
+    },
+    {
+      "name": "Vorinclex, Monstrous Raider",
+      "count": 1
+    },
+    {
+      "name": "Walking Ballista",
+      "count": 1
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 1
+    },
+    {
+      "name": "Wastewood Verge",
+      "count": 1
+    },
+    {
+      "name": "Waterlogged Grove",
+      "count": 1
+    },
+    {
+      "name": "Woodland Cemetery",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Zaxara, the Exemplary",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "86d7f01dcc1e183d",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 20,
+      "G": 42,
+      "U": 37
+    },
+    "sourceCounts": {
+      "B": 12,
+      "G": 12,
+      "C": 4,
+      "U": 12
+    },
+    "landCount": 31,
+    "predominantColors": [
+      "B",
+      "G",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 2
+      },
+      {
+        "name": "Island",
+        "count": 2
+      },
+      {
+        "name": "Swamp",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 96,
+      "totalCardCount": 96,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Nyxbloom Ancient"
+}

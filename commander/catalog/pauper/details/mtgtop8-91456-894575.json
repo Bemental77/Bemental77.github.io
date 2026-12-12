@@ -1,0 +1,162 @@
+{
+  "id": "mtgtop8-91456-894575",
+  "format": "pauper",
+  "name": "Madness Burn",
+  "archetype": "Madness Burn",
+  "colors": [
+    "B",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Cast into the Fire",
+    "Crimson Fleet Commodore",
+    "End the Festivities",
+    "Faithless Looting",
+    "Fiery Temper",
+    "Fireblast",
+    "Grab the Prize",
+    "Guttersnipe",
+    "Highway Robbery",
+    "Kessig Flamebreather",
+    "Lava Dart",
+    "Lightning Bolt",
+    "Melded Moxite",
+    "Mountain",
+    "Pyroblast",
+    "Searing Blaze",
+    "Smash to Smithereens",
+    "Sneaky Snacker",
+    "Vandalblast",
+    "Witch's Mark"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91456&d=894575&f=PAU",
+  "mainboard": [
+    {
+      "name": "Faithless Looting",
+      "count": 3
+    },
+    {
+      "name": "Fiery Temper",
+      "count": 4
+    },
+    {
+      "name": "Fireblast",
+      "count": 4
+    },
+    {
+      "name": "Grab the Prize",
+      "count": 4
+    },
+    {
+      "name": "Guttersnipe",
+      "count": 4
+    },
+    {
+      "name": "Highway Robbery",
+      "count": 4
+    },
+    {
+      "name": "Kessig Flamebreather",
+      "count": 4
+    },
+    {
+      "name": "Lava Dart",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Melded Moxite",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 19
+    },
+    {
+      "name": "Sneaky Snacker",
+      "count": 4
+    },
+    {
+      "name": "Witch's Mark",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Cast into the Fire",
+      "count": 3
+    },
+    {
+      "name": "Crimson Fleet Commodore",
+      "count": 1
+    },
+    {
+      "name": "End the Festivities",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 4
+    },
+    {
+      "name": "Searing Blaze",
+      "count": 2
+    },
+    {
+      "name": "Smash to Smithereens",
+      "count": 3
+    },
+    {
+      "name": "Vandalblast",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "e65f4eccd6547718",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 45,
+      "U": 4,
+      "B": 4
+    },
+    "sourceCounts": {
+      "R": 19
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 19
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 13,
+      "totalCardCount": 13,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Fireblast"
+}

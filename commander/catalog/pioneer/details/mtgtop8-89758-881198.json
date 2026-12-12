@@ -1,0 +1,202 @@
+{
+  "id": "mtgtop8-89758-881198",
+  "format": "pioneer",
+  "name": "Jund Sacrifice",
+  "archetype": "Jund Sacrifice",
+  "colors": [
+    "B",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrupt Decay",
+    "Badgermole Cub",
+    "Blackcleave Cliffs",
+    "Blazemire Verge",
+    "Blooming Marsh",
+    "Boseiju, Who Endures",
+    "Cauldron Familiar",
+    "Deadly Dispute",
+    "Fable of the Mirror-Breaker",
+    "Fatal Push",
+    "Gilded Goose",
+    "Leyline of the Void",
+    "Maelstrom Pulse",
+    "Mayhem Devil",
+    "Multiversal Passage",
+    "Necromentia",
+    "Overgrown Tomb",
+    "Professor Dellian Fel",
+    "Scavenger's Talent",
+    "Starting Town",
+    "Stomping Ground",
+    "Swamp",
+    "The Sackville-Bagginses",
+    "Thoughtseize",
+    "Witch's Oven",
+    "Ygra, Eater of All"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89758&d=881198&f=PI",
+  "mainboard": [
+    {
+      "name": "Badgermole Cub",
+      "count": 4
+    },
+    {
+      "name": "Blackcleave Cliffs",
+      "count": 4
+    },
+    {
+      "name": "Blazemire Verge",
+      "count": 1
+    },
+    {
+      "name": "Blooming Marsh",
+      "count": 4
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Cauldron Familiar",
+      "count": 4
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 2
+    },
+    {
+      "name": "Fable of the Mirror-Breaker",
+      "count": 4
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Gilded Goose",
+      "count": 4
+    },
+    {
+      "name": "Mayhem Devil",
+      "count": 4
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 4
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 2
+    },
+    {
+      "name": "Scavenger's Talent",
+      "count": 4
+    },
+    {
+      "name": "Starting Town",
+      "count": 1
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 3
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "The Sackville-Bagginses",
+      "count": 3
+    },
+    {
+      "name": "Witch's Oven",
+      "count": 4
+    },
+    {
+      "name": "Ygra, Eater of All",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrupt Decay",
+      "count": 2
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 4
+    },
+    {
+      "name": "Maelstrom Pulse",
+      "count": 1
+    },
+    {
+      "name": "Necromentia",
+      "count": 1
+    },
+    {
+      "name": "Professor Dellian Fel",
+      "count": 3
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "5d05dcabd616c949",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "G": 10,
+      "B": 23,
+      "R": 8
+    },
+    "sourceCounts": {
+      "B": 12,
+      "R": 8,
+      "G": 10
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Blackcleave Cliffs",
+        "count": 4
+      },
+      {
+        "name": "Blooming Marsh",
+        "count": 4
+      },
+      {
+        "name": "Multiversal Passage",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ygra, Eater of All"
+}

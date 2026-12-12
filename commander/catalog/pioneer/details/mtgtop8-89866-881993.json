@@ -1,0 +1,261 @@
+{
+  "id": "mtgtop8-89866-881993",
+  "format": "pioneer",
+  "name": "UW Control",
+  "archetype": "UW Control",
+  "colors": [
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Beza, the Bounding Spring",
+    "Castle Ardenvale",
+    "Change the Equation",
+    "Consult the Star Charts",
+    "Deserted Beach",
+    "Dovin's Veto",
+    "Eiganjo, Seat of the Empire",
+    "Emeritus of Ideation",
+    "Farewell",
+    "Field of Ruin",
+    "Fountainport",
+    "Get Lost",
+    "Glacial Fortress",
+    "Hall of Storm Giants",
+    "Hallowed Fountain",
+    "Hengegate Pathway",
+    "High Noon",
+    "Irrigated Farmland",
+    "Island",
+    "Kutzil's Flanker",
+    "March of Otherworldly Light",
+    "Meticulous Archive",
+    "Narset's Reversal",
+    "No More Lies",
+    "Otawara, Soaring City",
+    "Petrified Hamlet",
+    "Plains",
+    "Plunder the Trollshaws",
+    "Rest in Peace",
+    "Restless Anchorage",
+    "Supreme Verdict",
+    "Teferi, Hero of Dominaria",
+    "Temporary Lockdown",
+    "The Wandering Emperor",
+    "Three Steps Ahead",
+    "Ultima"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 15,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89866&d=881993&f=PI",
+  "mainboard": [
+    {
+      "name": "Beza, the Bounding Spring",
+      "count": 2
+    },
+    {
+      "name": "Castle Ardenvale",
+      "count": 1
+    },
+    {
+      "name": "Change the Equation",
+      "count": 2
+    },
+    {
+      "name": "Consult the Star Charts",
+      "count": 4
+    },
+    {
+      "name": "Deserted Beach",
+      "count": 3
+    },
+    {
+      "name": "Dovin's Veto",
+      "count": 4
+    },
+    {
+      "name": "Eiganjo, Seat of the Empire",
+      "count": 1
+    },
+    {
+      "name": "Emeritus of Ideation",
+      "count": 2
+    },
+    {
+      "name": "Farewell",
+      "count": 1
+    },
+    {
+      "name": "Field of Ruin",
+      "count": 3
+    },
+    {
+      "name": "Fountainport",
+      "count": 1
+    },
+    {
+      "name": "Get Lost",
+      "count": 4
+    },
+    {
+      "name": "Glacial Fortress",
+      "count": 2
+    },
+    {
+      "name": "Hall of Storm Giants",
+      "count": 2
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 4
+    },
+    {
+      "name": "Hengegate Pathway",
+      "count": 4
+    },
+    {
+      "name": "Irrigated Farmland",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 3
+    },
+    {
+      "name": "March of Otherworldly Light",
+      "count": 4
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 3
+    },
+    {
+      "name": "No More Lies",
+      "count": 4
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Plunder the Trollshaws",
+      "count": 4
+    },
+    {
+      "name": "Restless Anchorage",
+      "count": 3
+    },
+    {
+      "name": "Supreme Verdict",
+      "count": 1
+    },
+    {
+      "name": "Teferi, Hero of Dominaria",
+      "count": 3
+    },
+    {
+      "name": "Temporary Lockdown",
+      "count": 4
+    },
+    {
+      "name": "The Wandering Emperor",
+      "count": 3
+    },
+    {
+      "name": "Ultima",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Beza, the Bounding Spring",
+      "count": 2
+    },
+    {
+      "name": "Emeritus of Ideation",
+      "count": 1
+    },
+    {
+      "name": "High Noon",
+      "count": 2
+    },
+    {
+      "name": "Kutzil's Flanker",
+      "count": 3
+    },
+    {
+      "name": "Narset's Reversal",
+      "count": 2
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 2
+    },
+    {
+      "name": "The Wandering Emperor",
+      "count": 1
+    },
+    {
+      "name": "Three Steps Ahead",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "6b70a663132c12fb",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 45,
+      "U": 28
+    },
+    "sourceCounts": {
+      "W": 25,
+      "U": 27,
+      "C": 5
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Hallowed Fountain",
+        "count": 4
+      },
+      {
+        "name": "Hengegate Pathway",
+        "count": 4
+      },
+      {
+        "name": "Deserted Beach",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 31,
+      "totalCardCount": 31,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Farewell"
+}

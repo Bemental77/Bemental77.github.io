@@ -1,0 +1,415 @@
+{
+  "id": "archidekt-4259650",
+  "format": "paupercommander",
+  "name": "Zombie Trailblazer Walks the Swamps",
+  "archetype": "Zombie Trailblazer Walks the Swamps",
+  "colors": [
+    "B",
+    "C"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Altar of the Pantheon",
+    "Ancestral Vengeance",
+    "Anurid Murkdiver",
+    "Barren Moor",
+    "Blistergrub",
+    "Bog Raiders",
+    "Bog Smugglers",
+    "Bog Tatters",
+    "Bojuka Bog",
+    "Butcher Ghoul",
+    "Cemetery Recruitment",
+    "Contaminated Ground",
+    "Corrupt",
+    "Cradle of the Accursed",
+    "Crawl from the Cellar",
+    "Crypt Rats",
+    "Deathspore Thallid",
+    "Demonic Vigor",
+    "Dirtwater Wraith",
+    "Drain Life",
+    "Evil Presence",
+    "Font of Return",
+    "Funeral Charm",
+    "Gavony Unhallowed",
+    "Gempalm Polluter",
+    "Ghoulcaller's Chant",
+    "Ghoulraiser",
+    "Gray Merchant of Asphodel",
+    "Highborn Ghoul",
+    "Infectious Horror",
+    "Kaya's Ghostform",
+    "Lazotep Reaver",
+    "Legions of Lim-Dûl",
+    "Lost Soul",
+    "Maggot Carrier",
+    "Marshmist Titan",
+    "Moor Fiend",
+    "Mortuary Mire",
+    "Nested Shambler",
+    "Nighthaze",
+    "Omen of the Dead",
+    "Oubliette",
+    "Pestilence",
+    "Polluted Mire",
+    "Putrid Goblin",
+    "Quag Vampires",
+    "Restless Bones",
+    "Rot-Tide Gargantua",
+    "Scion of Halaster",
+    "Sewer Shambler",
+    "Sewerdreg",
+    "Shade's Form",
+    "Shambling Ghast",
+    "Shepherd of Rot",
+    "Siege Zombie",
+    "Silumgar Scavenger",
+    "Spark Reaper",
+    "Street Wraith",
+    "Swamp",
+    "Tainted Well",
+    "Tattered Mummy",
+    "Toxic Nim",
+    "Trespasser's Curse",
+    "Vengeful Dead",
+    "Viper's Kiss",
+    "Walking Dead",
+    "Whispering Shade",
+    "Zombie Cannibal",
+    "Zombie Trailblazer"
+  ],
+  "event": "Archidekt",
+  "date": "2024-07-23",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4259650",
+  "mainboard": [
+    {
+      "name": "Altar of the Pantheon",
+      "count": 1
+    },
+    {
+      "name": "Ancestral Vengeance",
+      "count": 1
+    },
+    {
+      "name": "Anurid Murkdiver",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Blistergrub",
+      "count": 1
+    },
+    {
+      "name": "Bog Raiders",
+      "count": 1
+    },
+    {
+      "name": "Bog Smugglers",
+      "count": 1
+    },
+    {
+      "name": "Bog Tatters",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Butcher Ghoul",
+      "count": 1
+    },
+    {
+      "name": "Cemetery Recruitment",
+      "count": 1
+    },
+    {
+      "name": "Contaminated Ground",
+      "count": 1
+    },
+    {
+      "name": "Corrupt",
+      "count": 1
+    },
+    {
+      "name": "Cradle of the Accursed",
+      "count": 1
+    },
+    {
+      "name": "Crawl from the Cellar",
+      "count": 1
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 1
+    },
+    {
+      "name": "Deathspore Thallid",
+      "count": 1
+    },
+    {
+      "name": "Demonic Vigor",
+      "count": 1
+    },
+    {
+      "name": "Dirtwater Wraith",
+      "count": 1
+    },
+    {
+      "name": "Drain Life",
+      "count": 1
+    },
+    {
+      "name": "Evil Presence",
+      "count": 1
+    },
+    {
+      "name": "Font of Return",
+      "count": 1
+    },
+    {
+      "name": "Funeral Charm",
+      "count": 1
+    },
+    {
+      "name": "Gavony Unhallowed",
+      "count": 1
+    },
+    {
+      "name": "Gempalm Polluter",
+      "count": 1
+    },
+    {
+      "name": "Ghoulcaller's Chant",
+      "count": 1
+    },
+    {
+      "name": "Ghoulraiser",
+      "count": 1
+    },
+    {
+      "name": "Gray Merchant of Asphodel",
+      "count": 1
+    },
+    {
+      "name": "Highborn Ghoul",
+      "count": 1
+    },
+    {
+      "name": "Infectious Horror",
+      "count": 1
+    },
+    {
+      "name": "Kaya's Ghostform",
+      "count": 1
+    },
+    {
+      "name": "Lazotep Reaver",
+      "count": 1
+    },
+    {
+      "name": "Legions of Lim-Dûl",
+      "count": 1
+    },
+    {
+      "name": "Lost Soul",
+      "count": 1
+    },
+    {
+      "name": "Maggot Carrier",
+      "count": 1
+    },
+    {
+      "name": "Marshmist Titan",
+      "count": 1
+    },
+    {
+      "name": "Moor Fiend",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Nested Shambler",
+      "count": 1
+    },
+    {
+      "name": "Nighthaze",
+      "count": 1
+    },
+    {
+      "name": "Omen of the Dead",
+      "count": 1
+    },
+    {
+      "name": "Oubliette",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Polluted Mire",
+      "count": 1
+    },
+    {
+      "name": "Putrid Goblin",
+      "count": 1
+    },
+    {
+      "name": "Quag Vampires",
+      "count": 1
+    },
+    {
+      "name": "Restless Bones",
+      "count": 1
+    },
+    {
+      "name": "Rot-Tide Gargantua",
+      "count": 1
+    },
+    {
+      "name": "Scion of Halaster",
+      "count": 1
+    },
+    {
+      "name": "Sewer Shambler",
+      "count": 1
+    },
+    {
+      "name": "Sewerdreg",
+      "count": 1
+    },
+    {
+      "name": "Shade's Form",
+      "count": 1
+    },
+    {
+      "name": "Shambling Ghast",
+      "count": 1
+    },
+    {
+      "name": "Shepherd of Rot",
+      "count": 1
+    },
+    {
+      "name": "Siege Zombie",
+      "count": 1
+    },
+    {
+      "name": "Silumgar Scavenger",
+      "count": 1
+    },
+    {
+      "name": "Spark Reaper",
+      "count": 1
+    },
+    {
+      "name": "Street Wraith",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 32
+    },
+    {
+      "name": "Tainted Well",
+      "count": 1
+    },
+    {
+      "name": "Tattered Mummy",
+      "count": 1
+    },
+    {
+      "name": "Toxic Nim",
+      "count": 1
+    },
+    {
+      "name": "Trespasser's Curse",
+      "count": 1
+    },
+    {
+      "name": "Vengeful Dead",
+      "count": 1
+    },
+    {
+      "name": "Viper's Kiss",
+      "count": 1
+    },
+    {
+      "name": "Walking Dead",
+      "count": 1
+    },
+    {
+      "name": "Whispering Shade",
+      "count": 1
+    },
+    {
+      "name": "Zombie Cannibal",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Zombie Trailblazer",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Landwalk",
+    "Zombies",
+    "by Mulperto"
+  ],
+  "hash": "fef5a83626dadd7b",
+  "viewCount": 1563,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C"
+    ],
+    "pipCounts": {
+      "B": 76
+    },
+    "sourceCounts": {
+      "B": 36,
+      "C": 1
+    },
+    "landCount": 37,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 32
+      },
+      {
+        "name": "Barren Moor",
+        "count": 1
+      },
+      {
+        "name": "Bojuka Bog",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 68,
+      "totalCardCount": 68,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Marshmist Titan"
+}

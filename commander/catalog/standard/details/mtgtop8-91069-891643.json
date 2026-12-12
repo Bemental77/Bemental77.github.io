@@ -1,0 +1,225 @@
+{
+  "id": "mtgtop8-91069-891643",
+  "format": "standard",
+  "name": "Superior Reanimator",
+  "archetype": "Superior Reanimator",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ardyn, the Usurper",
+    "Bitter Triumph",
+    "Breeding Pool",
+    "Bringer of the Last Gift",
+    "Cavern of Souls",
+    "Deceit",
+    "Duress",
+    "Formidable Speaker",
+    "Harvester of Misery",
+    "Keen-Eyed Curator",
+    "Leatherhead, Swamp Stalker",
+    "Oblivious Bookworm",
+    "Overgrown Tomb",
+    "Overlord of the Balemurk",
+    "Quantum Riddler",
+    "Requiting Hex",
+    "Soul-Guide Lantern",
+    "Spell Snare",
+    "Spider-Sense",
+    "Starting Town",
+    "Strategic Betrayal",
+    "Superior Spider-Man",
+    "Swamp",
+    "Terror of the Peaks",
+    "Town Greeter",
+    "Wastewood Verge",
+    "Watery Grave",
+    "Willowrush Verge",
+    "Wistfulness"
+  ],
+  "event": "RCQ @ Fischer's of Will (?, ?)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91069&d=891643&f=ST",
+  "mainboard": [
+    {
+      "name": "Ardyn, the Usurper",
+      "count": 2
+    },
+    {
+      "name": "Bitter Triumph",
+      "count": 2
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 2
+    },
+    {
+      "name": "Bringer of the Last Gift",
+      "count": 4
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 2
+    },
+    {
+      "name": "Deceit",
+      "count": 3
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 4
+    },
+    {
+      "name": "Harvester of Misery",
+      "count": 1
+    },
+    {
+      "name": "Oblivious Bookworm",
+      "count": 1
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 4
+    },
+    {
+      "name": "Overlord of the Balemurk",
+      "count": 4
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 4
+    },
+    {
+      "name": "Starting Town",
+      "count": 4
+    },
+    {
+      "name": "Superior Spider-Man",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 2
+    },
+    {
+      "name": "Terror of the Peaks",
+      "count": 1
+    },
+    {
+      "name": "Town Greeter",
+      "count": 3
+    },
+    {
+      "name": "Wastewood Verge",
+      "count": 1
+    },
+    {
+      "name": "Watery Grave",
+      "count": 4
+    },
+    {
+      "name": "Willowrush Verge",
+      "count": 4
+    },
+    {
+      "name": "Wistfulness",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Duress",
+      "count": 4
+    },
+    {
+      "name": "Keen-Eyed Curator",
+      "count": 1
+    },
+    {
+      "name": "Leatherhead, Swamp Stalker",
+      "count": 1
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 1
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "Spider-Sense",
+      "count": 2
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 2
+    },
+    {
+      "name": "Terror of the Peaks",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "bed30af3eb39160a",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 40,
+      "U": 19,
+      "G": 16,
+      "R": 2
+    },
+    "sourceCounts": {
+      "G": 11,
+      "U": 10,
+      "B": 11
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "G",
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Overgrown Tomb",
+        "count": 4
+      },
+      {
+        "name": "Starting Town",
+        "count": 4
+      },
+      {
+        "name": "Watery Grave",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Bringer of the Last Gift"
+}

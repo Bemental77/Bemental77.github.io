@@ -1,0 +1,226 @@
+{
+  "id": "mtgtop8-91341-893747",
+  "format": "legacy",
+  "name": "UR Tempo",
+  "archetype": "UR Tempo",
+  "colors": [
+    "C",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Brainstorm",
+    "Brazen Borrower",
+    "Consign to Memory",
+    "Cori-Steel Cutter",
+    "Daze",
+    "Delver of Secrets",
+    "Dragon's Rage Channeler",
+    "Flooded Strand",
+    "Flow State",
+    "Force of Negation",
+    "Force of Will",
+    "Hydroblast",
+    "Island",
+    "Lightning Bolt",
+    "Meltdown",
+    "Mishra's Bauble",
+    "Murktide Regent",
+    "Polluted Delta",
+    "Ponder",
+    "Price of Progress",
+    "Pyroblast",
+    "Rough / Tumble",
+    "Sink into Stupor",
+    "Surgical Extraction",
+    "Tamiyo, Inquisitive Student",
+    "Thundering Falls",
+    "Unholy Heat",
+    "Volcanic Island",
+    "Wasteland"
+  ],
+  "event": "MTGO Challenge 16",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91341&d=893747&f=LE",
+  "mainboard": [
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Brazen Borrower",
+      "count": 1
+    },
+    {
+      "name": "Cori-Steel Cutter",
+      "count": 2
+    },
+    {
+      "name": "Daze",
+      "count": 4
+    },
+    {
+      "name": "Delver of Secrets",
+      "count": 2
+    },
+    {
+      "name": "Dragon's Rage Channeler",
+      "count": 4
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Flow State",
+      "count": 4
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 4
+    },
+    {
+      "name": "Murktide Regent",
+      "count": 2
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 4
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo, Inquisitive Student",
+      "count": 1
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Unholy Heat",
+      "count": 1
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 4
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Cori-Steel Cutter",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Hydroblast",
+      "count": 1
+    },
+    {
+      "name": "Meltdown",
+      "count": 1
+    },
+    {
+      "name": "Price of Progress",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 3
+    },
+    {
+      "name": "Rough / Tumble",
+      "count": 1
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 1
+    },
+    {
+      "name": "Unholy Heat",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "28e4e65966868287",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 36,
+      "R": 11
+    },
+    "sourceCounts": {
+      "U": 6,
+      "R": 5,
+      "C": 4
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Polluted Delta",
+        "count": 4
+      },
+      {
+        "name": "Volcanic Island",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Murktide Regent"
+}

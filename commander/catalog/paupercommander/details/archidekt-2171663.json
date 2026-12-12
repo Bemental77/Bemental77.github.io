@@ -1,0 +1,457 @@
+{
+  "id": "archidekt-2171663",
+  "format": "paupercommander",
+  "name": "Bogles (pauper)",
+  "archetype": "Bogles (pauper)",
+  "colors": [
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancestral Mask",
+    "Aqueous Form",
+    "Arachnoform",
+    "Arcane Denial",
+    "Ash Barrens",
+    "Behold the Multiverse",
+    "Blink of an Eye",
+    "Bonesplitter",
+    "Boomerang",
+    "Brainstorm",
+    "Cartouche of Knowledge",
+    "Cartouche of Strength",
+    "Command Tower",
+    "Compulsive Research",
+    "Counterspell",
+    "Deep Analysis",
+    "Dispel",
+    "Dispersal Shield",
+    "Disrupt",
+    "Elephant Guide",
+    "Evolving Wilds",
+    "Exclude",
+    "Favor of the Overbeing",
+    "Forced Adaptation",
+    "Forest",
+    "Frantic Search",
+    "Hardened-Scale Armor",
+    "Haunted Cloak",
+    "Hunger of the Howlpack",
+    "Into the Roil",
+    "Invigorate",
+    "Island",
+    "Jaded Response",
+    "Lignify",
+    "Logic Knot",
+    "Lonely Sandbar",
+    "Lórien Revealed",
+    "Mana Leak",
+    "Memory Lapse",
+    "Moldervine Cloak",
+    "Muddle the Mixture",
+    "Mystic Sanctuary",
+    "Negate",
+    "Nullify",
+    "Oakenform",
+    "Omen of the Sea",
+    "One With the Wind",
+    "Ophidian Eye",
+    "Opt",
+    "Ponder",
+    "Predatory Hunger",
+    "Preordain",
+    "Prey Upon",
+    "Quandrix Campus",
+    "Ram Through",
+    "Rancor",
+    "Ravenform",
+    "Rousing Read",
+    "Savage Swipe",
+    "Secrets of the Golden City",
+    "Serum Visions",
+    "Setessan Training",
+    "Shadow Rift",
+    "Sleight of Hand",
+    "Slip Through Space",
+    "Slippery Bogle",
+    "Snake Umbra",
+    "Spectral Flight",
+    "Spell Pierce",
+    "Spell Rupture",
+    "Terramorphic Expanse",
+    "Thirst for Meaning",
+    "Thornwood Falls",
+    "Tranquil Thicket",
+    "Traveler's Cloak",
+    "Treasure Cruise",
+    "Vorrac Battlehorns"
+  ],
+  "event": "Archidekt",
+  "date": "2024-05-16",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/2171663",
+  "mainboard": [
+    {
+      "name": "Ancestral Mask",
+      "count": 1
+    },
+    {
+      "name": "Aqueous Form",
+      "count": 1
+    },
+    {
+      "name": "Arachnoform",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Behold the Multiverse",
+      "count": 1
+    },
+    {
+      "name": "Blink of an Eye",
+      "count": 1
+    },
+    {
+      "name": "Bonesplitter",
+      "count": 1
+    },
+    {
+      "name": "Boomerang",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Knowledge",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Strength",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Compulsive Research",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Dispersal Shield",
+      "count": 1
+    },
+    {
+      "name": "Disrupt",
+      "count": 1
+    },
+    {
+      "name": "Elephant Guide",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Exclude",
+      "count": 1
+    },
+    {
+      "name": "Favor of the Overbeing",
+      "count": 1
+    },
+    {
+      "name": "Forced Adaptation",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 10
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Hardened-Scale Armor",
+      "count": 1
+    },
+    {
+      "name": "Haunted Cloak",
+      "count": 1
+    },
+    {
+      "name": "Hunger of the Howlpack",
+      "count": 1
+    },
+    {
+      "name": "Into the Roil",
+      "count": 1
+    },
+    {
+      "name": "Invigorate",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 15
+    },
+    {
+      "name": "Jaded Response",
+      "count": 1
+    },
+    {
+      "name": "Lignify",
+      "count": 1
+    },
+    {
+      "name": "Logic Knot",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Mana Leak",
+      "count": 1
+    },
+    {
+      "name": "Memory Lapse",
+      "count": 1
+    },
+    {
+      "name": "Moldervine Cloak",
+      "count": 1
+    },
+    {
+      "name": "Muddle the Mixture",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Nullify",
+      "count": 1
+    },
+    {
+      "name": "Oakenform",
+      "count": 1
+    },
+    {
+      "name": "Omen of the Sea",
+      "count": 1
+    },
+    {
+      "name": "One With the Wind",
+      "count": 1
+    },
+    {
+      "name": "Ophidian Eye",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Predatory Hunger",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Prey Upon",
+      "count": 1
+    },
+    {
+      "name": "Quandrix Campus",
+      "count": 1
+    },
+    {
+      "name": "Ram Through",
+      "count": 1
+    },
+    {
+      "name": "Rancor",
+      "count": 1
+    },
+    {
+      "name": "Ravenform",
+      "count": 1
+    },
+    {
+      "name": "Rousing Read",
+      "count": 1
+    },
+    {
+      "name": "Savage Swipe",
+      "count": 1
+    },
+    {
+      "name": "Secrets of the Golden City",
+      "count": 1
+    },
+    {
+      "name": "Serum Visions",
+      "count": 1
+    },
+    {
+      "name": "Setessan Training",
+      "count": 1
+    },
+    {
+      "name": "Shadow Rift",
+      "count": 1
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 1
+    },
+    {
+      "name": "Slip Through Space",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Spectral Flight",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Spell Rupture",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thirst for Meaning",
+      "count": 1
+    },
+    {
+      "name": "Thornwood Falls",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Traveler's Cloak",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Vorrac Battlehorns",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Slippery Bogle",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Wembers"
+  ],
+  "hash": "5660c74068293a08",
+  "viewCount": 3394,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 19,
+      "U": 51
+    },
+    "sourceCounts": {
+      "C": 1,
+      "G": 13,
+      "U": 19
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 15
+      },
+      {
+        "name": "Forest",
+        "count": 10
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 76,
+      "totalCardCount": 76,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

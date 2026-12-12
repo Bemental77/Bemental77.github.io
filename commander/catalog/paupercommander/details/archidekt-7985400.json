@@ -1,0 +1,494 @@
+{
+  "id": "archidekt-7985400",
+  "format": "paupercommander",
+  "name": "Hamza The Pauper Guardian",
+  "archetype": "Hamza The Pauper Guardian",
+  "colors": [
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ainok Bond-Kin",
+    "Ainok Guide",
+    "Arctic Treeline",
+    "Avacyn's Pilgrim",
+    "Basri's Acolyte",
+    "Blossoming Sands",
+    "Bond Beetle",
+    "Captured by Lagacs",
+    "Carnivorous Canopy",
+    "Celebrity Fencer",
+    "Citadel Gate",
+    "Command Tower",
+    "Commander's Sphere",
+    "Contagious Vorrac",
+    "Courage in Crisis",
+    "Destroy Evil",
+    "Dread Linnorm",
+    "Duskshell Crawler",
+    "Elvish Mystic",
+    "Evolving Wilds",
+    "Feat of Resistance",
+    "Fog",
+    "Forest",
+    "Gaea's Gift",
+    "Gateway Plaza",
+    "Gavony Silversmith",
+    "Greatsword of Tyr",
+    "Guardian Gladewalker",
+    "Hamza, Guardian of Arashin",
+    "Heap Gate",
+    "Hedgewitch's Mask",
+    "Holdout Settlement",
+    "Homestead Courage",
+    "Inspiring Paladin",
+    "Inspiring Roar",
+    "Ironshell Beetle",
+    "Ivy Elemental",
+    "Ivy Lane Denizen",
+    "Lead by Example",
+    "Lifecrafter's Gift",
+    "Light of Hope",
+    "Longshot Squad",
+    "Loran's Escape",
+    "Maelstrom Colossus",
+    "Manor Gate",
+    "Map the Wastes",
+    "Master Chef",
+    "Miner's Guidewing",
+    "New Horizons",
+    "Opal Palace",
+    "Path of Ancestry",
+    "Plains",
+    "Pollenbright Druid",
+    "Pridemalkin",
+    "Prison Sentence",
+    "Prowling Felidar",
+    "Radiant Grove",
+    "Relief Captain",
+    "Rust Goliath",
+    "Saddleback Lagac",
+    "Scale the Heights",
+    "Selesnya Cluestone",
+    "Selesnya Guildgate",
+    "Selesnya Signet",
+    "Shield of the Oversoul",
+    "Shoulder to Shoulder",
+    "Silverflame Ritual",
+    "Smell Fear",
+    "Snakeskin Veil",
+    "Sparring Construct",
+    "Survivors' Encampment",
+    "Take Up the Shield",
+    "Tamiyo's Safekeeping",
+    "Terramorphic Expanse",
+    "Territorial Scythecat",
+    "Test of Faith",
+    "Thirsting Roots",
+    "Thornglint Bridge",
+    "Thrive",
+    "Thriving Grove",
+    "Thriving Heath",
+    "Travel Preparations",
+    "Tuskguard Captain",
+    "Unbounded Potential",
+    "Urban Daggertooth"
+  ],
+  "event": "Archidekt",
+  "date": "2025-02-24",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/7985400",
+  "mainboard": [
+    {
+      "name": "Ainok Bond-Kin",
+      "count": 1
+    },
+    {
+      "name": "Ainok Guide",
+      "count": 1
+    },
+    {
+      "name": "Arctic Treeline",
+      "count": 1
+    },
+    {
+      "name": "Avacyn's Pilgrim",
+      "count": 1
+    },
+    {
+      "name": "Basri's Acolyte",
+      "count": 1
+    },
+    {
+      "name": "Blossoming Sands",
+      "count": 1
+    },
+    {
+      "name": "Bond Beetle",
+      "count": 1
+    },
+    {
+      "name": "Captured by Lagacs",
+      "count": 1
+    },
+    {
+      "name": "Carnivorous Canopy",
+      "count": 1
+    },
+    {
+      "name": "Celebrity Fencer",
+      "count": 1
+    },
+    {
+      "name": "Citadel Gate",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Contagious Vorrac",
+      "count": 1
+    },
+    {
+      "name": "Courage in Crisis",
+      "count": 1
+    },
+    {
+      "name": "Destroy Evil",
+      "count": 1
+    },
+    {
+      "name": "Dread Linnorm",
+      "count": 1
+    },
+    {
+      "name": "Duskshell Crawler",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Feat of Resistance",
+      "count": 1
+    },
+    {
+      "name": "Fog",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 10
+    },
+    {
+      "name": "Gaea's Gift",
+      "count": 1
+    },
+    {
+      "name": "Gateway Plaza",
+      "count": 1
+    },
+    {
+      "name": "Gavony Silversmith",
+      "count": 1
+    },
+    {
+      "name": "Greatsword of Tyr",
+      "count": 1
+    },
+    {
+      "name": "Guardian Gladewalker",
+      "count": 1
+    },
+    {
+      "name": "Heap Gate",
+      "count": 1
+    },
+    {
+      "name": "Hedgewitch's Mask",
+      "count": 1
+    },
+    {
+      "name": "Holdout Settlement",
+      "count": 1
+    },
+    {
+      "name": "Homestead Courage",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Paladin",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Roar",
+      "count": 1
+    },
+    {
+      "name": "Ironshell Beetle",
+      "count": 1
+    },
+    {
+      "name": "Ivy Elemental",
+      "count": 1
+    },
+    {
+      "name": "Ivy Lane Denizen",
+      "count": 1
+    },
+    {
+      "name": "Lead by Example",
+      "count": 1
+    },
+    {
+      "name": "Lifecrafter's Gift",
+      "count": 1
+    },
+    {
+      "name": "Light of Hope",
+      "count": 1
+    },
+    {
+      "name": "Longshot Squad",
+      "count": 1
+    },
+    {
+      "name": "Loran's Escape",
+      "count": 1
+    },
+    {
+      "name": "Maelstrom Colossus",
+      "count": 1
+    },
+    {
+      "name": "Manor Gate",
+      "count": 1
+    },
+    {
+      "name": "Map the Wastes",
+      "count": 1
+    },
+    {
+      "name": "Master Chef",
+      "count": 1
+    },
+    {
+      "name": "Miner's Guidewing",
+      "count": 1
+    },
+    {
+      "name": "New Horizons",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 7
+    },
+    {
+      "name": "Pollenbright Druid",
+      "count": 1
+    },
+    {
+      "name": "Pridemalkin",
+      "count": 1
+    },
+    {
+      "name": "Prison Sentence",
+      "count": 1
+    },
+    {
+      "name": "Prowling Felidar",
+      "count": 1
+    },
+    {
+      "name": "Radiant Grove",
+      "count": 1
+    },
+    {
+      "name": "Relief Captain",
+      "count": 1
+    },
+    {
+      "name": "Rust Goliath",
+      "count": 1
+    },
+    {
+      "name": "Saddleback Lagac",
+      "count": 1
+    },
+    {
+      "name": "Scale the Heights",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Cluestone",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Signet",
+      "count": 1
+    },
+    {
+      "name": "Shield of the Oversoul",
+      "count": 1
+    },
+    {
+      "name": "Shoulder to Shoulder",
+      "count": 1
+    },
+    {
+      "name": "Silverflame Ritual",
+      "count": 1
+    },
+    {
+      "name": "Smell Fear",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Sparring Construct",
+      "count": 1
+    },
+    {
+      "name": "Survivors' Encampment",
+      "count": 1
+    },
+    {
+      "name": "Take Up the Shield",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Territorial Scythecat",
+      "count": 1
+    },
+    {
+      "name": "Test of Faith",
+      "count": 1
+    },
+    {
+      "name": "Thirsting Roots",
+      "count": 1
+    },
+    {
+      "name": "Thornglint Bridge",
+      "count": 1
+    },
+    {
+      "name": "Thrive",
+      "count": 1
+    },
+    {
+      "name": "Thriving Grove",
+      "count": 1
+    },
+    {
+      "name": "Thriving Heath",
+      "count": 1
+    },
+    {
+      "name": "Travel Preparations",
+      "count": 1
+    },
+    {
+      "name": "Tuskguard Captain",
+      "count": 1
+    },
+    {
+      "name": "Unbounded Potential",
+      "count": 1
+    },
+    {
+      "name": "Urban Daggertooth",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Hamza, Guardian of Arashin",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Jimothy_Bojangles"
+  ],
+  "hash": "3a0c1143ab924f84",
+  "viewCount": 1831,
+  "manaProfile": {
+    "colors": [
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 26,
+      "G": 38
+    },
+    "sourceCounts": {
+      "G": 15,
+      "W": 12
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 10
+      },
+      {
+        "name": "Plains",
+        "count": 7
+      },
+      {
+        "name": "Arctic Treeline",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 84,
+      "totalCardCount": 84,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Rust Goliath"
+}

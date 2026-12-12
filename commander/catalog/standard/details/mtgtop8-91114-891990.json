@@ -1,0 +1,227 @@
+{
+  "id": "mtgtop8-91114-891990",
+  "format": "standard",
+  "name": "Orzhov Lifegain",
+  "archetype": "Orzhov Lifegain",
+  "colors": [
+    "B",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Amalia Benavides Aguirre",
+    "Ancient Vendetta",
+    "Aunt May",
+    "Bleachbone Verge",
+    "Case of the Uneaten Feast",
+    "Concealed Courtyard",
+    "Curious Farm Animals",
+    "Decorum Dissertation",
+    "Deep-Cavern Bat",
+    "Erode",
+    "Essence Channeler",
+    "Godless Shrine",
+    "Haliya, Guided by Light",
+    "Hinterland Sanctifier",
+    "Leonardo, Cutting Edge",
+    "Leyline of the Void",
+    "Lunar Convocation",
+    "Moseo, Vein's New Dean",
+    "Multiversal Passage",
+    "Plains",
+    "Pyrrhic Strike",
+    "Raise the Past",
+    "Seam Rip",
+    "Shattered Sanctum",
+    "Starscape Cleric",
+    "Starting Town",
+    "Strategic Betrayal",
+    "Swamp",
+    "Voice of Victory",
+    "Zoraline, Cosmos Caller"
+  ],
+  "event": "RCQ @ Torre do Papel (Natal, Brazil)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91114&d=891990&f=ST",
+  "mainboard": [
+    {
+      "name": "Amalia Benavides Aguirre",
+      "count": 4
+    },
+    {
+      "name": "Aunt May",
+      "count": 1
+    },
+    {
+      "name": "Bleachbone Verge",
+      "count": 3
+    },
+    {
+      "name": "Case of the Uneaten Feast",
+      "count": 4
+    },
+    {
+      "name": "Concealed Courtyard",
+      "count": 3
+    },
+    {
+      "name": "Curious Farm Animals",
+      "count": 1
+    },
+    {
+      "name": "Deep-Cavern Bat",
+      "count": 3
+    },
+    {
+      "name": "Erode",
+      "count": 2
+    },
+    {
+      "name": "Essence Channeler",
+      "count": 2
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 4
+    },
+    {
+      "name": "Haliya, Guided by Light",
+      "count": 3
+    },
+    {
+      "name": "Hinterland Sanctifier",
+      "count": 4
+    },
+    {
+      "name": "Leonardo, Cutting Edge",
+      "count": 2
+    },
+    {
+      "name": "Lunar Convocation",
+      "count": 3
+    },
+    {
+      "name": "Moseo, Vein's New Dean",
+      "count": 3
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Shattered Sanctum",
+      "count": 2
+    },
+    {
+      "name": "Starscape Cleric",
+      "count": 2
+    },
+    {
+      "name": "Starting Town",
+      "count": 4
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 2
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 2
+    },
+    {
+      "name": "Zoraline, Cosmos Caller",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ancient Vendetta",
+      "count": 2
+    },
+    {
+      "name": "Curious Farm Animals",
+      "count": 2
+    },
+    {
+      "name": "Decorum Dissertation",
+      "count": 1
+    },
+    {
+      "name": "Erode",
+      "count": 1
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 4
+    },
+    {
+      "name": "Pyrrhic Strike",
+      "count": 1
+    },
+    {
+      "name": "Raise the Past",
+      "count": 2
+    },
+    {
+      "name": "Seam Rip",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "001a0d7af3917bd2",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 29,
+      "B": 17
+    },
+    "sourceCounts": {
+      "B": 14,
+      "W": 14
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "B",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Godless Shrine",
+        "count": 4
+      },
+      {
+        "name": "Starting Town",
+        "count": 4
+      },
+      {
+        "name": "Bleachbone Verge",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Haliya, Guided by Light"
+}

@@ -1,0 +1,217 @@
+{
+  "id": "mtgtop8-91015-891193",
+  "format": "standard",
+  "name": "Superior Reanimator",
+  "archetype": "Superior Reanimator",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Analyze the Pollen",
+    "Ardyn, the Usurper",
+    "Awaken the Honored Dead",
+    "Bitter Triumph",
+    "Breeding Pool",
+    "Bringer of the Last Gift",
+    "Cavern of Souls",
+    "Deep-Cavern Bat",
+    "Duress",
+    "Elektra, Daughter of the Hand",
+    "Forest",
+    "Formidable Speaker",
+    "Glarb, Calamity's Augur",
+    "Island",
+    "Oblivious Bookworm",
+    "Overgrown Tomb",
+    "Overlord of the Balemurk",
+    "Stormkeld Vanguard",
+    "Strategic Betrayal",
+    "Superior Spider-Man",
+    "Swamp",
+    "Terror of the Peaks",
+    "Town Greeter",
+    "Wastewood Verge",
+    "Watery Grave",
+    "Willowrush Verge",
+    "Wistfulness",
+    "Witherbloom Charm"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91015&d=891193&f=ST",
+  "mainboard": [
+    {
+      "name": "Analyze the Pollen",
+      "count": 2
+    },
+    {
+      "name": "Ardyn, the Usurper",
+      "count": 3
+    },
+    {
+      "name": "Awaken the Honored Dead",
+      "count": 2
+    },
+    {
+      "name": "Bitter Triumph",
+      "count": 2
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 4
+    },
+    {
+      "name": "Bringer of the Last Gift",
+      "count": 4
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Oblivious Bookworm",
+      "count": 4
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 4
+    },
+    {
+      "name": "Overlord of the Balemurk",
+      "count": 3
+    },
+    {
+      "name": "Superior Spider-Man",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Terror of the Peaks",
+      "count": 3
+    },
+    {
+      "name": "Town Greeter",
+      "count": 4
+    },
+    {
+      "name": "Wastewood Verge",
+      "count": 3
+    },
+    {
+      "name": "Watery Grave",
+      "count": 3
+    },
+    {
+      "name": "Willowrush Verge",
+      "count": 2
+    },
+    {
+      "name": "Wistfulness",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Awaken the Honored Dead",
+      "count": 1
+    },
+    {
+      "name": "Deep-Cavern Bat",
+      "count": 3
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Elektra, Daughter of the Hand",
+      "count": 1
+    },
+    {
+      "name": "Glarb, Calamity's Augur",
+      "count": 1
+    },
+    {
+      "name": "Stormkeld Vanguard",
+      "count": 1
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 2
+    },
+    {
+      "name": "Witherbloom Charm",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "455507c062248b61",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 20,
+      "B": 31,
+      "U": 14,
+      "R": 6
+    },
+    "sourceCounts": {
+      "G": 14,
+      "U": 10,
+      "B": 11
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Breeding Pool",
+        "count": 4
+      },
+      {
+        "name": "Cavern of Souls",
+        "count": 4
+      },
+      {
+        "name": "Overgrown Tomb",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Bringer of the Last Gift"
+}

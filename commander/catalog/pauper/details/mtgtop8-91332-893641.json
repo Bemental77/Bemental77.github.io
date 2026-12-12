@@ -1,0 +1,210 @@
+{
+  "id": "mtgtop8-91332-893641",
+  "format": "pauper",
+  "name": "Dimir Control",
+  "archetype": "Dimir Control",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Annul",
+    "Arms of Hadar",
+    "Augur of Bolas",
+    "Blue Elemental Blast",
+    "Bojuka Bog",
+    "Brainstorm",
+    "Cast Down",
+    "Contaminated Aquifer",
+    "Counterspell",
+    "Dispel",
+    "Extract a Confession",
+    "Faerie Seer",
+    "Hydroblast",
+    "Island",
+    "Lórien Revealed",
+    "Moon-Circuit Hacker",
+    "Mukotai Ambusher",
+    "Ninja of the Deep Hours",
+    "Okiba-Gang Shinobi",
+    "Relic of Progenitus",
+    "Seething Landscape",
+    "Sewer-veillance Cam",
+    "Snuff Out",
+    "Spellstutter Sprite",
+    "Suffocating Fumes",
+    "Swamp",
+    "Thorn of the Black Rose"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91332&d=893641&f=PAU",
+  "mainboard": [
+    {
+      "name": "Augur of Bolas",
+      "count": 4
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 2
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Cast Down",
+      "count": 3
+    },
+    {
+      "name": "Contaminated Aquifer",
+      "count": 4
+    },
+    {
+      "name": "Counterspell",
+      "count": 4
+    },
+    {
+      "name": "Dispel",
+      "count": 2
+    },
+    {
+      "name": "Extract a Confession",
+      "count": 1
+    },
+    {
+      "name": "Faerie Seer",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 10
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 4
+    },
+    {
+      "name": "Moon-Circuit Hacker",
+      "count": 2
+    },
+    {
+      "name": "Ninja of the Deep Hours",
+      "count": 2
+    },
+    {
+      "name": "Seething Landscape",
+      "count": 1
+    },
+    {
+      "name": "Sewer-veillance Cam",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 4
+    },
+    {
+      "name": "Spellstutter Sprite",
+      "count": 4
+    },
+    {
+      "name": "Suffocating Fumes",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 3
+    },
+    {
+      "name": "Arms of Hadar",
+      "count": 1
+    },
+    {
+      "name": "Blue Elemental Blast",
+      "count": 4
+    },
+    {
+      "name": "Extract a Confession",
+      "count": 1
+    },
+    {
+      "name": "Hydroblast",
+      "count": 2
+    },
+    {
+      "name": "Mukotai Ambusher",
+      "count": 1
+    },
+    {
+      "name": "Okiba-Gang Shinobi",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "66fe65ff68356a2f",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 39,
+      "B": 11
+    },
+    "sourceCounts": {
+      "B": 7,
+      "U": 14,
+      "C": 1
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 10
+      },
+      {
+        "name": "Contaminated Aquifer",
+        "count": 4
+      },
+      {
+        "name": "Bojuka Bog",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lórien Revealed"
+}

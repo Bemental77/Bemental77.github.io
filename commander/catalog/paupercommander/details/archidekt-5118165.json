@@ -1,0 +1,456 @@
+{
+  "id": "archidekt-5118165",
+  "format": "paupercommander",
+  "name": "[PDH] Necrogen Rotpriest - Call Poison Control",
+  "archetype": "[PDH] Necrogen Rotpriest - Call Poison Control",
+  "colors": [
+    "B",
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Adaptive Sporesinger",
+    "Anoint with Affliction",
+    "Barren Moor",
+    "Blackcleave Goblin",
+    "Blight Mamba",
+    "Blightbelly Rat",
+    "Blightwidow",
+    "Bombadil's Song",
+    "Branchblight Stalker",
+    "Carnivorous Canopy",
+    "Cast Down",
+    "Cavern Whisperer",
+    "Consume Strength",
+    "Contagious Nim",
+    "Contagious Vorrac",
+    "Dark Ritual",
+    "Evincar's Justice",
+    "Evolving Wilds",
+    "Fanatical Strength",
+    "Fertilid's Favor",
+    "Flensermite",
+    "Fog",
+    "Forest",
+    "Gaea's Gift",
+    "Glistener Elf",
+    "Hickory Woodlot",
+    "Howl from Beyond",
+    "Ichorclaw Myr",
+    "Ichorspit Basilisk",
+    "Infectious Inquiry",
+    "Jungle Hollow",
+    "Maze Skullbomb",
+    "Migratory Greathorn",
+    "Necrogen Rotpriest",
+    "Overwhelming Remorse",
+    "Paralyze",
+    "Parasitic Impetus",
+    "Path of Ancestry",
+    "Pestilence",
+    "Pestilent Syphoner",
+    "Phyresis",
+    "Phyrexian Digester",
+    "Pistus Strike",
+    "Plague Nurse",
+    "Plague Stinger",
+    "Relic Putrescence",
+    "Return from the Wilds",
+    "Return to Nature",
+    "Sabertooth Cobra",
+    "Sandstorm",
+    "Scourge Servant",
+    "Seal of Primordium",
+    "Sheoldred's Headcleaver",
+    "Shinen of Life's Roar",
+    "Stinging Hivemaster",
+    "Swamp",
+    "Swamp Mosquito",
+    "Swarm Surge",
+    "Tainted Strike",
+    "Tamiyo's Safekeeping",
+    "Tel-Jilad Fallen",
+    "Terramorphic Expanse",
+    "The Black Breath",
+    "The Dross Pits",
+    "The Hunter Maze",
+    "Thieves' Tools",
+    "Thirsting Roots",
+    "Tocasia's Dig Site",
+    "Tranquil Thicket",
+    "Tyrranax Atrocity",
+    "Untamed Might",
+    "Vendetta",
+    "Virulent Wound",
+    "Vraska's Fall",
+    "Whisper of the Dross",
+    "Wose Pathfinder"
+  ],
+  "event": "Archidekt",
+  "date": "2024-03-30",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5118165",
+  "mainboard": [
+    {
+      "name": "Adaptive Sporesinger",
+      "count": 1
+    },
+    {
+      "name": "Anoint with Affliction",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Blackcleave Goblin",
+      "count": 1
+    },
+    {
+      "name": "Blight Mamba",
+      "count": 1
+    },
+    {
+      "name": "Blightbelly Rat",
+      "count": 1
+    },
+    {
+      "name": "Blightwidow",
+      "count": 1
+    },
+    {
+      "name": "Bombadil's Song",
+      "count": 1
+    },
+    {
+      "name": "Branchblight Stalker",
+      "count": 1
+    },
+    {
+      "name": "Carnivorous Canopy",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Cavern Whisperer",
+      "count": 1
+    },
+    {
+      "name": "Consume Strength",
+      "count": 1
+    },
+    {
+      "name": "Contagious Nim",
+      "count": 1
+    },
+    {
+      "name": "Contagious Vorrac",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Evincar's Justice",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Fanatical Strength",
+      "count": 1
+    },
+    {
+      "name": "Fertilid's Favor",
+      "count": 1
+    },
+    {
+      "name": "Flensermite",
+      "count": 1
+    },
+    {
+      "name": "Fog",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 13
+    },
+    {
+      "name": "Gaea's Gift",
+      "count": 1
+    },
+    {
+      "name": "Glistener Elf",
+      "count": 1
+    },
+    {
+      "name": "Hickory Woodlot",
+      "count": 1
+    },
+    {
+      "name": "Howl from Beyond",
+      "count": 1
+    },
+    {
+      "name": "Ichorclaw Myr",
+      "count": 1
+    },
+    {
+      "name": "Ichorspit Basilisk",
+      "count": 1
+    },
+    {
+      "name": "Infectious Inquiry",
+      "count": 1
+    },
+    {
+      "name": "Jungle Hollow",
+      "count": 1
+    },
+    {
+      "name": "Maze Skullbomb",
+      "count": 1
+    },
+    {
+      "name": "Migratory Greathorn",
+      "count": 1
+    },
+    {
+      "name": "Overwhelming Remorse",
+      "count": 1
+    },
+    {
+      "name": "Paralyze",
+      "count": 1
+    },
+    {
+      "name": "Parasitic Impetus",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Pestilent Syphoner",
+      "count": 1
+    },
+    {
+      "name": "Phyresis",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Digester",
+      "count": 1
+    },
+    {
+      "name": "Pistus Strike",
+      "count": 1
+    },
+    {
+      "name": "Plague Nurse",
+      "count": 1
+    },
+    {
+      "name": "Plague Stinger",
+      "count": 1
+    },
+    {
+      "name": "Relic Putrescence",
+      "count": 1
+    },
+    {
+      "name": "Return from the Wilds",
+      "count": 1
+    },
+    {
+      "name": "Return to Nature",
+      "count": 1
+    },
+    {
+      "name": "Sabertooth Cobra",
+      "count": 1
+    },
+    {
+      "name": "Sandstorm",
+      "count": 1
+    },
+    {
+      "name": "Scourge Servant",
+      "count": 1
+    },
+    {
+      "name": "Seal of Primordium",
+      "count": 1
+    },
+    {
+      "name": "Sheoldred's Headcleaver",
+      "count": 1
+    },
+    {
+      "name": "Shinen of Life's Roar",
+      "count": 1
+    },
+    {
+      "name": "Stinging Hivemaster",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 13
+    },
+    {
+      "name": "Swamp Mosquito",
+      "count": 1
+    },
+    {
+      "name": "Swarm Surge",
+      "count": 1
+    },
+    {
+      "name": "Tainted Strike",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Tel-Jilad Fallen",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "The Black Breath",
+      "count": 1
+    },
+    {
+      "name": "The Dross Pits",
+      "count": 1
+    },
+    {
+      "name": "The Hunter Maze",
+      "count": 1
+    },
+    {
+      "name": "Thieves' Tools",
+      "count": 1
+    },
+    {
+      "name": "Thirsting Roots",
+      "count": 1
+    },
+    {
+      "name": "Tocasia's Dig Site",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Tyrranax Atrocity",
+      "count": 1
+    },
+    {
+      "name": "Untamed Might",
+      "count": 1
+    },
+    {
+      "name": "Vendetta",
+      "count": 1
+    },
+    {
+      "name": "Virulent Wound",
+      "count": 1
+    },
+    {
+      "name": "Vraska's Fall",
+      "count": 1
+    },
+    {
+      "name": "Whisper of the Dross",
+      "count": 1
+    },
+    {
+      "name": "Wose Pathfinder",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Necrogen Rotpriest",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "-1/-1 Counters",
+    "Budget",
+    "Infect",
+    "Proliferate",
+    "by Equivocat"
+  ],
+  "hash": "900431fbedfc7c40",
+  "viewCount": 2029,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 31,
+      "B": 34
+    },
+    "sourceCounts": {
+      "B": 16,
+      "G": 17,
+      "C": 1
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 13
+      },
+      {
+        "name": "Swamp",
+        "count": 13
+      },
+      {
+        "name": "Barren Moor",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 75,
+      "totalCardCount": 75,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Cavern Whisperer"
+}

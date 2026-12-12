@@ -1,0 +1,204 @@
+{
+  "id": "mtgtop8-88055-868064",
+  "format": "standard",
+  "name": "Izzet Prowess",
+  "archetype": "Izzet Prowess",
+  "colors": [
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Boomerang Basics",
+    "Bounce Off",
+    "Burst Lightning",
+    "Death to Our Enemies",
+    "Disdainful Stroke",
+    "Drake Hatcher",
+    "Eddymurk Crab",
+    "Elusive Otter",
+    "Flow State",
+    "Get Out",
+    "Ghost Vacuum",
+    "Island",
+    "Mountain",
+    "Namor the Sub-Mariner",
+    "Opt",
+    "Ral, Crackling Wit",
+    "Riverpyre Verge",
+    "Roaring Furnace / Steaming Sauna",
+    "Sleight of Hand",
+    "Slickshot Show-Off",
+    "Spell Pierce",
+    "Spider-Sense",
+    "Spirebluff Canal",
+    "Steam Vents",
+    "Stormcarved Coast",
+    "Stormchaser's Talent",
+    "Wild Ride"
+  ],
+  "event": "Spectacular 100K @ Club Central Hurstville (Sydney, Australia)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=88055&d=868064&f=ST",
+  "mainboard": [
+    {
+      "name": "Boomerang Basics",
+      "count": 4
+    },
+    {
+      "name": "Bounce Off",
+      "count": 2
+    },
+    {
+      "name": "Burst Lightning",
+      "count": 4
+    },
+    {
+      "name": "Death to Our Enemies",
+      "count": 4
+    },
+    {
+      "name": "Elusive Otter",
+      "count": 4
+    },
+    {
+      "name": "Flow State",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 6
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 4
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 3
+    },
+    {
+      "name": "Roaring Furnace / Steaming Sauna",
+      "count": 1
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 4
+    },
+    {
+      "name": "Slickshot Show-Off",
+      "count": 4
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Stormcarved Coast",
+      "count": 2
+    },
+    {
+      "name": "Stormchaser's Talent",
+      "count": 4
+    },
+    {
+      "name": "Wild Ride",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Disdainful Stroke",
+      "count": 2
+    },
+    {
+      "name": "Drake Hatcher",
+      "count": 1
+    },
+    {
+      "name": "Eddymurk Crab",
+      "count": 3
+    },
+    {
+      "name": "Get Out",
+      "count": 1
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 2
+    },
+    {
+      "name": "Namor the Sub-Mariner",
+      "count": 1
+    },
+    {
+      "name": "Ral, Crackling Wit",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Spider-Sense",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "525b6ef62a64f2cc",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 27,
+      "R": 15,
+      "G": 4
+    },
+    "sourceCounts": {
+      "U": 19,
+      "R": 14
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 6
+      },
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      },
+      {
+        "name": "Steam Vents",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-card-artifact+local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Death to Our Enemies"
+}

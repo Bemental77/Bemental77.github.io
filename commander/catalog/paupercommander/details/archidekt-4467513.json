@@ -1,0 +1,502 @@
+{
+  "id": "archidekt-4467513",
+  "format": "paupercommander",
+  "name": "Pauper Commander: Tori D'Avenant",
+  "archetype": "Pauper Commander: Tori D'Avenant",
+  "colors": [
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Alpine Meadow",
+    "Angelic Intervention",
+    "Arcane Signet",
+    "Argivian Cavalier",
+    "Banners Raised",
+    "Barging Sergeant",
+    "Basilisk Gate",
+    "Beaming Defiance",
+    "Blacksmith's Skill",
+    "Blade Instructor",
+    "Blessed Breath",
+    "Bomber Corps",
+    "Boros Fury-Shield",
+    "Boros Guildgate",
+    "Boros Mastiff",
+    "Boros Recruit",
+    "Boros Signet",
+    "Burn Bright",
+    "Cavalry Pegasus",
+    "Charge",
+    "Citadel Gate",
+    "Cliffgate",
+    "Coalition Warbrute",
+    "Command Tower",
+    "Commander's Sphere",
+    "Crash Through",
+    "Crown of Awe",
+    "Divine Light",
+    "Dogpile",
+    "Emerge Unscathed",
+    "Evolving Wilds",
+    "Forgotten Cave",
+    "Fresh-Faced Recruit",
+    "Furious Assault",
+    "Gaze of Justice",
+    "Goblin Legionnaire",
+    "Gods Willing",
+    "Gryff Rider",
+    "Guardian of the Guildpact",
+    "Guildscorn Ward",
+    "Hammer Dropper",
+    "Heap Gate",
+    "Holdout Settlement",
+    "Keldon Strike Team",
+    "Kuldotha Ringleader",
+    "Leave No Trace",
+    "Loran's Escape",
+    "Loxodon Partisan",
+    "Makeshift Battalion",
+    "Massive Raid",
+    "Mob Justice",
+    "Mountain",
+    "Nav Squad Commandos",
+    "Orcish Oriflamme",
+    "Ordruun Commando",
+    "Parhelion Patrol",
+    "Parish-Blade Trainee",
+    "Path of Ancestry",
+    "Plains",
+    "Raise the Alarm",
+    "Rally the Righteous",
+    "Relic Sloth",
+    "Sacred Peaks",
+    "Samite Herbalist",
+    "Secluded Steppe",
+    "Skyknight Legionnaire",
+    "Spare from Evil",
+    "Surge of Zeal",
+    "Teetering Peaks",
+    "Tenth District Legionnaire",
+    "The Autonomous Furnace",
+    "The Fair Basilica",
+    "Thriving Bluff",
+    "Thriving Heath",
+    "Tori D'Avenant, Fury Rider",
+    "Tuktuk Rubblefort",
+    "Warded Battlements",
+    "Warlord's Fury",
+    "Warmind Infantry",
+    "Wind-Scarred Crag",
+    "Wojek Bodyguard",
+    "Wojek Halberdiers",
+    "Wojek Siren",
+    "You Hear Something on Watch",
+    "Your Temple Is Under Attack"
+  ],
+  "event": "Archidekt",
+  "date": "2023-10-30",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4467513",
+  "mainboard": [
+    {
+      "name": "Alpine Meadow",
+      "count": 1
+    },
+    {
+      "name": "Angelic Intervention",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Argivian Cavalier",
+      "count": 1
+    },
+    {
+      "name": "Banners Raised",
+      "count": 1
+    },
+    {
+      "name": "Barging Sergeant",
+      "count": 1
+    },
+    {
+      "name": "Basilisk Gate",
+      "count": 1
+    },
+    {
+      "name": "Beaming Defiance",
+      "count": 1
+    },
+    {
+      "name": "Blacksmith's Skill",
+      "count": 1
+    },
+    {
+      "name": "Blade Instructor",
+      "count": 1
+    },
+    {
+      "name": "Blessed Breath",
+      "count": 1
+    },
+    {
+      "name": "Bomber Corps",
+      "count": 1
+    },
+    {
+      "name": "Boros Fury-Shield",
+      "count": 1
+    },
+    {
+      "name": "Boros Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Boros Mastiff",
+      "count": 1
+    },
+    {
+      "name": "Boros Recruit",
+      "count": 1
+    },
+    {
+      "name": "Boros Signet",
+      "count": 1
+    },
+    {
+      "name": "Burn Bright",
+      "count": 1
+    },
+    {
+      "name": "Cavalry Pegasus",
+      "count": 1
+    },
+    {
+      "name": "Charge",
+      "count": 1
+    },
+    {
+      "name": "Citadel Gate",
+      "count": 1
+    },
+    {
+      "name": "Cliffgate",
+      "count": 1
+    },
+    {
+      "name": "Coalition Warbrute",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Crash Through",
+      "count": 1
+    },
+    {
+      "name": "Crown of Awe",
+      "count": 1
+    },
+    {
+      "name": "Divine Light",
+      "count": 1
+    },
+    {
+      "name": "Dogpile",
+      "count": 1
+    },
+    {
+      "name": "Emerge Unscathed",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Fresh-Faced Recruit",
+      "count": 1
+    },
+    {
+      "name": "Furious Assault",
+      "count": 1
+    },
+    {
+      "name": "Gaze of Justice",
+      "count": 1
+    },
+    {
+      "name": "Goblin Legionnaire",
+      "count": 1
+    },
+    {
+      "name": "Gods Willing",
+      "count": 1
+    },
+    {
+      "name": "Gryff Rider",
+      "count": 1
+    },
+    {
+      "name": "Guardian of the Guildpact",
+      "count": 1
+    },
+    {
+      "name": "Guildscorn Ward",
+      "count": 1
+    },
+    {
+      "name": "Hammer Dropper",
+      "count": 1
+    },
+    {
+      "name": "Heap Gate",
+      "count": 1
+    },
+    {
+      "name": "Holdout Settlement",
+      "count": 1
+    },
+    {
+      "name": "Keldon Strike Team",
+      "count": 1
+    },
+    {
+      "name": "Kuldotha Ringleader",
+      "count": 1
+    },
+    {
+      "name": "Leave No Trace",
+      "count": 1
+    },
+    {
+      "name": "Loran's Escape",
+      "count": 1
+    },
+    {
+      "name": "Loxodon Partisan",
+      "count": 1
+    },
+    {
+      "name": "Makeshift Battalion",
+      "count": 1
+    },
+    {
+      "name": "Massive Raid",
+      "count": 1
+    },
+    {
+      "name": "Mob Justice",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 6
+    },
+    {
+      "name": "Nav Squad Commandos",
+      "count": 1
+    },
+    {
+      "name": "Orcish Oriflamme",
+      "count": 1
+    },
+    {
+      "name": "Ordruun Commando",
+      "count": 1
+    },
+    {
+      "name": "Parhelion Patrol",
+      "count": 1
+    },
+    {
+      "name": "Parish-Blade Trainee",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 11
+    },
+    {
+      "name": "Raise the Alarm",
+      "count": 1
+    },
+    {
+      "name": "Rally the Righteous",
+      "count": 1
+    },
+    {
+      "name": "Relic Sloth",
+      "count": 1
+    },
+    {
+      "name": "Sacred Peaks",
+      "count": 1
+    },
+    {
+      "name": "Samite Herbalist",
+      "count": 1
+    },
+    {
+      "name": "Secluded Steppe",
+      "count": 1
+    },
+    {
+      "name": "Skyknight Legionnaire",
+      "count": 1
+    },
+    {
+      "name": "Spare from Evil",
+      "count": 1
+    },
+    {
+      "name": "Surge of Zeal",
+      "count": 1
+    },
+    {
+      "name": "Teetering Peaks",
+      "count": 1
+    },
+    {
+      "name": "Tenth District Legionnaire",
+      "count": 1
+    },
+    {
+      "name": "The Autonomous Furnace",
+      "count": 1
+    },
+    {
+      "name": "The Fair Basilica",
+      "count": 1
+    },
+    {
+      "name": "Thriving Bluff",
+      "count": 1
+    },
+    {
+      "name": "Thriving Heath",
+      "count": 1
+    },
+    {
+      "name": "Tuktuk Rubblefort",
+      "count": 1
+    },
+    {
+      "name": "Warded Battlements",
+      "count": 1
+    },
+    {
+      "name": "Warlord's Fury",
+      "count": 1
+    },
+    {
+      "name": "Warmind Infantry",
+      "count": 1
+    },
+    {
+      "name": "Wind-Scarred Crag",
+      "count": 1
+    },
+    {
+      "name": "Wojek Bodyguard",
+      "count": 1
+    },
+    {
+      "name": "Wojek Halberdiers",
+      "count": 1
+    },
+    {
+      "name": "Wojek Siren",
+      "count": 1
+    },
+    {
+      "name": "You Hear Something on Watch",
+      "count": 1
+    },
+    {
+      "name": "Your Temple Is Under Attack",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Tori D'Avenant, Fury Rider",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Aggro",
+    "Budget",
+    "Creatures",
+    "Multicolor Matters",
+    "Soldiers",
+    "by Dorkness_Unleashed"
+  ],
+  "hash": "f52d15ddeb96304d",
+  "viewCount": 2983,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 41,
+      "R": 29
+    },
+    "sourceCounts": {
+      "R": 13,
+      "W": 17,
+      "C": 1
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 11
+      },
+      {
+        "name": "Mountain",
+        "count": 6
+      },
+      {
+        "name": "Alpine Meadow",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 84,
+      "totalCardCount": 84,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Barging Sergeant"
+}

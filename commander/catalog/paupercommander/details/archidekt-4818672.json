@@ -1,0 +1,533 @@
+{
+  "id": "archidekt-4818672",
+  "format": "paupercommander",
+  "name": "Cadria's Fluffle",
+  "archetype": "Cadria's Fluffle",
+  "colors": [
+    "C",
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "All That Glitters",
+    "Angelic Gift",
+    "Anointer Priest",
+    "Arcane Signet",
+    "Arctic Treeline",
+    "Banishing Light",
+    "Basilisk Gate",
+    "Benevolent Blessing",
+    "Blessed Hippogriff",
+    "Blossoming Sands",
+    "Brass Knuckles",
+    "Bumbleflower's Sharepot",
+    "Cadira, Caller of the Small",
+    "Carrot Cake",
+    "Center Soul",
+    "Citadel Gate",
+    "Cloak of the Bat",
+    "Cloakwood Swarmkeeper",
+    "Command Tower",
+    "Confront the Unknown",
+    "Crack Open",
+    "Crib Swap",
+    "Crumb and Get It",
+    "Dawn Charm",
+    "Doomed Traveler",
+    "Drifting Meadow",
+    "Druid's Deliverance",
+    "Emerge Unscathed",
+    "Evolution Charm",
+    "Expose Evil",
+    "Fanatical Devotion",
+    "Farseek",
+    "Fell the Pheasant",
+    "Fellwar Stone",
+    "Flaming Fist",
+    "Forest",
+    "Forge of Heroes",
+    "Garrison Cat",
+    "Gatecreeper Vine",
+    "Gingerbread Cabin",
+    "Gods Willing",
+    "Guiding Bolt",
+    "Guildscorn Ward",
+    "Heap Gate",
+    "Heaped Harvest",
+    "Hedgewitch's Mask",
+    "Heliod's Pilgrim",
+    "Hidden Courtyard",
+    "Hidden Nursery",
+    "Hinterland Sanctifier",
+    "Idyllic Grange",
+    "Intrepid Rabbit",
+    "Khalni Garden",
+    "Lifecreed Duo",
+    "Manor Gate",
+    "Might of the Masses",
+    "Mind Stone",
+    "Nature's Lore",
+    "Navigation Orb",
+    "Novice Inspector",
+    "Opal Palace",
+    "Open the Gates",
+    "Over the Edge",
+    "Pick Your Poison",
+    "Plains",
+    "Prying Blade",
+    "Rabbit Response",
+    "Radiant Grove",
+    "Rampant Growth",
+    "Root Out",
+    "Rootborn Defenses",
+    "Sandstone Bridge",
+    "Secluded Steppe",
+    "Sejiri Steppe",
+    "Selesnya Guildgate",
+    "Selesnya Sanctuary",
+    "Shelter",
+    "Shield of the Oversoul",
+    "Sigil of the Nayan Gods",
+    "Snake Umbra",
+    "Soul's Attendant",
+    "Sundering Growth",
+    "Thraben Inspector",
+    "Three Visits",
+    "Tranquil Thicket",
+    "Turntimber Grove",
+    "Unforgiving Aim",
+    "Whispersilk Cloak",
+    "White Auracite",
+    "You're Confronted by Robbers",
+    "Your Temple Is Under Attack"
+  ],
+  "event": "Archidekt",
+  "date": "2026-04-06",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4818672",
+  "mainboard": [
+    {
+      "name": "All That Glitters",
+      "count": 1
+    },
+    {
+      "name": "Angelic Gift",
+      "count": 1
+    },
+    {
+      "name": "Anointer Priest",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Arctic Treeline",
+      "count": 1
+    },
+    {
+      "name": "Banishing Light",
+      "count": 1
+    },
+    {
+      "name": "Basilisk Gate",
+      "count": 1
+    },
+    {
+      "name": "Benevolent Blessing",
+      "count": 1
+    },
+    {
+      "name": "Blessed Hippogriff",
+      "count": 1
+    },
+    {
+      "name": "Blossoming Sands",
+      "count": 1
+    },
+    {
+      "name": "Brass Knuckles",
+      "count": 1
+    },
+    {
+      "name": "Bumbleflower's Sharepot",
+      "count": 1
+    },
+    {
+      "name": "Carrot Cake",
+      "count": 1
+    },
+    {
+      "name": "Center Soul",
+      "count": 1
+    },
+    {
+      "name": "Citadel Gate",
+      "count": 1
+    },
+    {
+      "name": "Cloak of the Bat",
+      "count": 1
+    },
+    {
+      "name": "Cloakwood Swarmkeeper",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Confront the Unknown",
+      "count": 1
+    },
+    {
+      "name": "Crack Open",
+      "count": 1
+    },
+    {
+      "name": "Crib Swap",
+      "count": 1
+    },
+    {
+      "name": "Crumb and Get It",
+      "count": 1
+    },
+    {
+      "name": "Dawn Charm",
+      "count": 1
+    },
+    {
+      "name": "Doomed Traveler",
+      "count": 1
+    },
+    {
+      "name": "Drifting Meadow",
+      "count": 1
+    },
+    {
+      "name": "Druid's Deliverance",
+      "count": 1
+    },
+    {
+      "name": "Emerge Unscathed",
+      "count": 1
+    },
+    {
+      "name": "Evolution Charm",
+      "count": 1
+    },
+    {
+      "name": "Expose Evil",
+      "count": 1
+    },
+    {
+      "name": "Fanatical Devotion",
+      "count": 1
+    },
+    {
+      "name": "Farseek",
+      "count": 1
+    },
+    {
+      "name": "Fell the Pheasant",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Flaming Fist",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 6
+    },
+    {
+      "name": "Forge of Heroes",
+      "count": 1
+    },
+    {
+      "name": "Garrison Cat",
+      "count": 1
+    },
+    {
+      "name": "Gatecreeper Vine",
+      "count": 1
+    },
+    {
+      "name": "Gingerbread Cabin",
+      "count": 1
+    },
+    {
+      "name": "Gods Willing",
+      "count": 1
+    },
+    {
+      "name": "Guiding Bolt",
+      "count": 1
+    },
+    {
+      "name": "Guildscorn Ward",
+      "count": 1
+    },
+    {
+      "name": "Heap Gate",
+      "count": 1
+    },
+    {
+      "name": "Heaped Harvest",
+      "count": 1
+    },
+    {
+      "name": "Hedgewitch's Mask",
+      "count": 1
+    },
+    {
+      "name": "Heliod's Pilgrim",
+      "count": 1
+    },
+    {
+      "name": "Hidden Courtyard",
+      "count": 1
+    },
+    {
+      "name": "Hidden Nursery",
+      "count": 1
+    },
+    {
+      "name": "Hinterland Sanctifier",
+      "count": 1
+    },
+    {
+      "name": "Idyllic Grange",
+      "count": 1
+    },
+    {
+      "name": "Intrepid Rabbit",
+      "count": 1
+    },
+    {
+      "name": "Khalni Garden",
+      "count": 1
+    },
+    {
+      "name": "Lifecreed Duo",
+      "count": 1
+    },
+    {
+      "name": "Manor Gate",
+      "count": 1
+    },
+    {
+      "name": "Might of the Masses",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Nature's Lore",
+      "count": 1
+    },
+    {
+      "name": "Navigation Orb",
+      "count": 1
+    },
+    {
+      "name": "Novice Inspector",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Open the Gates",
+      "count": 1
+    },
+    {
+      "name": "Over the Edge",
+      "count": 1
+    },
+    {
+      "name": "Pick Your Poison",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 5
+    },
+    {
+      "name": "Prying Blade",
+      "count": 1
+    },
+    {
+      "name": "Rabbit Response",
+      "count": 1
+    },
+    {
+      "name": "Radiant Grove",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Root Out",
+      "count": 1
+    },
+    {
+      "name": "Rootborn Defenses",
+      "count": 1
+    },
+    {
+      "name": "Sandstone Bridge",
+      "count": 1
+    },
+    {
+      "name": "Secluded Steppe",
+      "count": 1
+    },
+    {
+      "name": "Sejiri Steppe",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Shelter",
+      "count": 1
+    },
+    {
+      "name": "Shield of the Oversoul",
+      "count": 1
+    },
+    {
+      "name": "Sigil of the Nayan Gods",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Soul's Attendant",
+      "count": 1
+    },
+    {
+      "name": "Sundering Growth",
+      "count": 1
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 1
+    },
+    {
+      "name": "Three Visits",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Turntimber Grove",
+      "count": 1
+    },
+    {
+      "name": "Unforgiving Aim",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "White Auracite",
+      "count": 1
+    },
+    {
+      "name": "You're Confronted by Robbers",
+      "count": 1
+    },
+    {
+      "name": "Your Temple Is Under Attack",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Cadira, Caller of the Small",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Aggro",
+    "Budget",
+    "Populate",
+    "Tokens",
+    "Voltron",
+    "by CaptainHoward64"
+  ],
+  "hash": "2e9bd654af328a0d",
+  "viewCount": 2927,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 41,
+      "G": 23
+    },
+    "sourceCounts": {
+      "G": 16,
+      "W": 16,
+      "C": 2
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "G",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 6
+      },
+      {
+        "name": "Plains",
+        "count": 5
+      },
+      {
+        "name": "Arctic Treeline",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 90,
+      "totalCardCount": 90,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Blessed Hippogriff"
+}

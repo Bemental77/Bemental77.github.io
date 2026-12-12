@@ -1,0 +1,182 @@
+{
+  "id": "mtgtop8-91546-895194",
+  "format": "legacy",
+  "name": "Red Stompy",
+  "archetype": "Red Stompy",
+  "colors": [
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Tomb",
+    "Blood Moon",
+    "Broadside Bombardiers",
+    "Chalice of the Void",
+    "Chaos Defiler",
+    "Chrome Mox",
+    "City of Traitors",
+    "Dead / Gone",
+    "Fable of the Mirror-Breaker",
+    "Fiery Confluence",
+    "Fury",
+    "Laelia, the Blade Reforged",
+    "Magus of the Moon",
+    "Mountain",
+    "Red Elemental Blast",
+    "Screaming Nemesis",
+    "Shatterskull Smashing",
+    "Simian Spirit Guide",
+    "Sundering Eruption",
+    "The One Ring",
+    "Trinisphere",
+    "Void Mirror",
+    "Wasteland"
+  ],
+  "event": "39100 League - tappa 2 @ Sherwood Open Spaces (Bolzano, Italy",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91546&d=895194&f=LE",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Blood Moon",
+      "count": 1
+    },
+    {
+      "name": "Broadside Bombardiers",
+      "count": 4
+    },
+    {
+      "name": "Chalice of the Void",
+      "count": 4
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 4
+    },
+    {
+      "name": "City of Traitors",
+      "count": 4
+    },
+    {
+      "name": "Fable of the Mirror-Breaker",
+      "count": 4
+    },
+    {
+      "name": "Fury",
+      "count": 4
+    },
+    {
+      "name": "Laelia, the Blade Reforged",
+      "count": 1
+    },
+    {
+      "name": "Magus of the Moon",
+      "count": 2
+    },
+    {
+      "name": "Mountain",
+      "count": 4
+    },
+    {
+      "name": "Screaming Nemesis",
+      "count": 3
+    },
+    {
+      "name": "Shatterskull Smashing",
+      "count": 3
+    },
+    {
+      "name": "Simian Spirit Guide",
+      "count": 4
+    },
+    {
+      "name": "Sundering Eruption",
+      "count": 4
+    },
+    {
+      "name": "The One Ring",
+      "count": 3
+    },
+    {
+      "name": "Trinisphere",
+      "count": 3
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Chaos Defiler",
+      "count": 3
+    },
+    {
+      "name": "Dead / Gone",
+      "count": 3
+    },
+    {
+      "name": "Fiery Confluence",
+      "count": 3
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 3
+    },
+    {
+      "name": "Void Mirror",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "322eb645fec8af62",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 37
+    },
+    "sourceCounts": {
+      "C": 12,
+      "R": 4
+    },
+    "landCount": 16,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "City of Traitors",
+        "count": 4
+      },
+      {
+        "name": "Mountain",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Fury"
+}

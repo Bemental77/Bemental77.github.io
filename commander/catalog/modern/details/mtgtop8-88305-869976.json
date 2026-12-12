@@ -1,0 +1,241 @@
+{
+  "id": "mtgtop8-88305-869976",
+  "format": "modern",
+  "name": "Mono Black Coffers",
+  "archetype": "Mono Black Coffers",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "All Is Dust",
+    "Break the Ice",
+    "Cabal Coffers",
+    "Castle Locthwain",
+    "Cityscape Leveler",
+    "Cling to Dust",
+    "Damnation",
+    "Damping Sphere",
+    "Demolition Field",
+    "Engineered Explosives",
+    "Ensnaring Bridge",
+    "Expedition Map",
+    "Fatal Push",
+    "Field of Ruin",
+    "Inquisition of Kozilek",
+    "Karn, the Great Creator",
+    "Liquimetal Coating",
+    "March of Wretched Sorrow",
+    "Mazemind Tome",
+    "Oblivion Stone",
+    "Orcish Bowmasters",
+    "Polluted Delta",
+    "Profane Tutor",
+    "Relic of Progenitus",
+    "Sheoldred's Edict",
+    "Sheoldred, the Apocalypse",
+    "Sundering Titan",
+    "Swamp",
+    "Thought Distortion",
+    "Tormod's Crypt",
+    "Undercity Sewers",
+    "Urborg, Tomb of Yawgmoth",
+    "Walking Ballista"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 6,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=88305&d=869976&f=MO",
+  "mainboard": [
+    {
+      "name": "Cabal Coffers",
+      "count": 3
+    },
+    {
+      "name": "Castle Locthwain",
+      "count": 1
+    },
+    {
+      "name": "Cling to Dust",
+      "count": 1
+    },
+    {
+      "name": "Damnation",
+      "count": 2
+    },
+    {
+      "name": "Demolition Field",
+      "count": 3
+    },
+    {
+      "name": "Ensnaring Bridge",
+      "count": 1
+    },
+    {
+      "name": "Expedition Map",
+      "count": 2
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Field of Ruin",
+      "count": 3
+    },
+    {
+      "name": "Inquisition of Kozilek",
+      "count": 4
+    },
+    {
+      "name": "Karn, the Great Creator",
+      "count": 4
+    },
+    {
+      "name": "March of Wretched Sorrow",
+      "count": 4
+    },
+    {
+      "name": "Mazemind Tome",
+      "count": 2
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 4
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Profane Tutor",
+      "count": 2
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 2
+    },
+    {
+      "name": "Sheoldred, the Apocalypse",
+      "count": 2
+    },
+    {
+      "name": "Sheoldred's Edict",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 9
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Urborg, Tomb of Yawgmoth",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "All Is Dust",
+      "count": 1
+    },
+    {
+      "name": "Break the Ice",
+      "count": 3
+    },
+    {
+      "name": "Cityscape Leveler",
+      "count": 1
+    },
+    {
+      "name": "Damping Sphere",
+      "count": 1
+    },
+    {
+      "name": "Engineered Explosives",
+      "count": 2
+    },
+    {
+      "name": "Ensnaring Bridge",
+      "count": 1
+    },
+    {
+      "name": "Liquimetal Coating",
+      "count": 1
+    },
+    {
+      "name": "Oblivion Stone",
+      "count": 1
+    },
+    {
+      "name": "Sundering Titan",
+      "count": 1
+    },
+    {
+      "name": "Thought Distortion",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    },
+    {
+      "name": "Walking Ballista",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "e14ce12a0ec72ed0",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 27
+    },
+    "sourceCounts": {
+      "B": 17,
+      "C": 6,
+      "U": 1
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 9
+      },
+      {
+        "name": "Cabal Coffers",
+        "count": 3
+      },
+      {
+        "name": "Demolition Field",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Karn, the Great Creator"
+}

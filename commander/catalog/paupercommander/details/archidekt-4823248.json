@@ -1,0 +1,456 @@
+{
+  "id": "archidekt-4823248",
+  "format": "paupercommander",
+  "name": "real nerds don't skip leg day | civilized scholar // homicidal brute voltron",
+  "archetype": "real nerds don't skip leg day | civilized scholar // homicidal brute voltron",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Alchemist's Greeting",
+    "Aquatic Alchemist",
+    "Arcane Signet",
+    "Artful Dodge",
+    "Assault Strobe",
+    "Axgard Cavalry",
+    "Barrage of Boulders",
+    "Blood Frenzy",
+    "Bloodlust Inciter",
+    "Bloodmad Vampire",
+    "Bloodwater Entity",
+    "Borrowed Hostility",
+    "Brass Knuckles",
+    "Circular Logic",
+    "Civilized Scholar",
+    "Combat Courier",
+    "Command Tower",
+    "Crashing Drawbridge",
+    "Crimson Wisps",
+    "Cunning",
+    "Deep Analysis",
+    "Defy Gravity",
+    "Deranged Assistant",
+    "Errantry",
+    "Escape Tunnel",
+    "Fang Dragon",
+    "Fiery Temper",
+    "Furious Bellow",
+    "Generator Servant",
+    "Goblin Motivator",
+    "Grabby Giant",
+    "Hazardous Blast",
+    "Ideas Unbound",
+    "Iron Myr",
+    "Ironhoof Boar",
+    "Island",
+    "Kamahl's Desire",
+    "Lantern Bearer",
+    "Leaden Fists",
+    "Lórien Revealed",
+    "Madcap Skills",
+    "Mark of Fury",
+    "Mental Journey",
+    "Molten Tributary",
+    "Mountain",
+    "Mystic Sanctuary",
+    "Nagging Thoughts",
+    "Obsessive Search",
+    "Oliphaunt",
+    "Oona's Grace",
+    "Ornithopter of Paradise",
+    "Quakefoot Cyclops",
+    "Quick Study",
+    "Raking Claws",
+    "Recalibrate",
+    "Reckless Charge",
+    "Reckless Wurm",
+    "Revolutionist",
+    "Rubblebelt Maaka",
+    "Run Away Together",
+    "Shoreline Ranger",
+    "Silent Departure",
+    "Silver Myr",
+    "Skophos Reaver",
+    "Soaring Seacliff",
+    "Sure Strike",
+    "Sword Coast Serpent",
+    "Temur Battle Rage",
+    "Torch Courier",
+    "Trailblazing Historian",
+    "Treasure Cruise",
+    "Uncaged Fury",
+    "Volatile Fjord",
+    "Windcaller Aven",
+    "Wingcrafter",
+    "Writ of Passage",
+    "Young Red Dragon"
+  ],
+  "event": "Archidekt",
+  "date": "2026-05-06",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4823248",
+  "mainboard": [
+    {
+      "name": "Alchemist's Greeting",
+      "count": 1
+    },
+    {
+      "name": "Aquatic Alchemist",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Artful Dodge",
+      "count": 1
+    },
+    {
+      "name": "Assault Strobe",
+      "count": 1
+    },
+    {
+      "name": "Axgard Cavalry",
+      "count": 1
+    },
+    {
+      "name": "Barrage of Boulders",
+      "count": 1
+    },
+    {
+      "name": "Blood Frenzy",
+      "count": 1
+    },
+    {
+      "name": "Bloodlust Inciter",
+      "count": 1
+    },
+    {
+      "name": "Bloodmad Vampire",
+      "count": 1
+    },
+    {
+      "name": "Bloodwater Entity",
+      "count": 1
+    },
+    {
+      "name": "Borrowed Hostility",
+      "count": 1
+    },
+    {
+      "name": "Brass Knuckles",
+      "count": 1
+    },
+    {
+      "name": "Circular Logic",
+      "count": 1
+    },
+    {
+      "name": "Combat Courier",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Crashing Drawbridge",
+      "count": 1
+    },
+    {
+      "name": "Crimson Wisps",
+      "count": 1
+    },
+    {
+      "name": "Cunning",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Defy Gravity",
+      "count": 1
+    },
+    {
+      "name": "Deranged Assistant",
+      "count": 1
+    },
+    {
+      "name": "Errantry",
+      "count": 1
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Fang Dragon",
+      "count": 1
+    },
+    {
+      "name": "Fiery Temper",
+      "count": 1
+    },
+    {
+      "name": "Furious Bellow",
+      "count": 1
+    },
+    {
+      "name": "Generator Servant",
+      "count": 1
+    },
+    {
+      "name": "Goblin Motivator",
+      "count": 1
+    },
+    {
+      "name": "Grabby Giant",
+      "count": 1
+    },
+    {
+      "name": "Hazardous Blast",
+      "count": 1
+    },
+    {
+      "name": "Ideas Unbound",
+      "count": 1
+    },
+    {
+      "name": "Iron Myr",
+      "count": 1
+    },
+    {
+      "name": "Ironhoof Boar",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 12
+    },
+    {
+      "name": "Kamahl's Desire",
+      "count": 1
+    },
+    {
+      "name": "Lantern Bearer",
+      "count": 1
+    },
+    {
+      "name": "Leaden Fists",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Madcap Skills",
+      "count": 1
+    },
+    {
+      "name": "Mark of Fury",
+      "count": 1
+    },
+    {
+      "name": "Mental Journey",
+      "count": 1
+    },
+    {
+      "name": "Molten Tributary",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 13
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Nagging Thoughts",
+      "count": 1
+    },
+    {
+      "name": "Obsessive Search",
+      "count": 1
+    },
+    {
+      "name": "Oliphaunt",
+      "count": 1
+    },
+    {
+      "name": "Oona's Grace",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Quakefoot Cyclops",
+      "count": 1
+    },
+    {
+      "name": "Quick Study",
+      "count": 1
+    },
+    {
+      "name": "Raking Claws",
+      "count": 1
+    },
+    {
+      "name": "Recalibrate",
+      "count": 1
+    },
+    {
+      "name": "Reckless Charge",
+      "count": 1
+    },
+    {
+      "name": "Reckless Wurm",
+      "count": 1
+    },
+    {
+      "name": "Revolutionist",
+      "count": 1
+    },
+    {
+      "name": "Rubblebelt Maaka",
+      "count": 1
+    },
+    {
+      "name": "Run Away Together",
+      "count": 1
+    },
+    {
+      "name": "Shoreline Ranger",
+      "count": 1
+    },
+    {
+      "name": "Silent Departure",
+      "count": 1
+    },
+    {
+      "name": "Silver Myr",
+      "count": 1
+    },
+    {
+      "name": "Skophos Reaver",
+      "count": 1
+    },
+    {
+      "name": "Soaring Seacliff",
+      "count": 1
+    },
+    {
+      "name": "Sure Strike",
+      "count": 1
+    },
+    {
+      "name": "Sword Coast Serpent",
+      "count": 1
+    },
+    {
+      "name": "Temur Battle Rage",
+      "count": 1
+    },
+    {
+      "name": "Torch Courier",
+      "count": 1
+    },
+    {
+      "name": "Trailblazing Historian",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Uncaged Fury",
+      "count": 1
+    },
+    {
+      "name": "Volatile Fjord",
+      "count": 1
+    },
+    {
+      "name": "Windcaller Aven",
+      "count": 1
+    },
+    {
+      "name": "Wingcrafter",
+      "count": 1
+    },
+    {
+      "name": "Writ of Passage",
+      "count": 1
+    },
+    {
+      "name": "Young Red Dragon",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Civilized Scholar",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Madness",
+    "Voltron",
+    "by ahn"
+  ],
+  "hash": "84411ac68f27b415",
+  "viewCount": 1202,
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 42,
+      "U": 33
+    },
+    "sourceCounts": {
+      "U": 16,
+      "R": 15
+    },
+    "landCount": 31,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 13
+      },
+      {
+        "name": "Island",
+        "count": 12
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 76,
+      "totalCardCount": 76,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

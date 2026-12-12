@@ -1,0 +1,229 @@
+{
+  "id": "mtgtop8-91228-892860",
+  "format": "standard",
+  "name": "Jund Sacrifice",
+  "archetype": "Jund Sacrifice",
+  "colors": [
+    "B",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Biotech Specialist",
+    "Blazemire Verge",
+    "Blood Crypt",
+    "Blooming Marsh",
+    "Callous Inspector",
+    "Duress",
+    "Forest",
+    "Gene Pollinator",
+    "Glorious Decay",
+    "Goldvein Hydra",
+    "Greedy Freebooter",
+    "Lively Dirge",
+    "Mountain",
+    "Obsessive Pursuit",
+    "Overgrown Tomb",
+    "Phoenix Fleet Airship",
+    "Pick Your Poison",
+    "Professor Dellian Fel",
+    "Rottenmouth Viper",
+    "Shoot the Sheriff",
+    "Starting Town",
+    "Stir Up Trouble",
+    "Stomping Ground",
+    "Strategic Betrayal",
+    "Surrak, Elusive Hunter",
+    "Swamp",
+    "The Ooze",
+    "The Sackville-Bagginses",
+    "Torch the Tower",
+    "Umbral Collar Zealot",
+    "Wastewood Verge"
+  ],
+  "event": "MTGO League",
+  "date": "2026-09-24",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91228&d=892860&f=ST",
+  "mainboard": [
+    {
+      "name": "Biotech Specialist",
+      "count": 4
+    },
+    {
+      "name": "Blazemire Verge",
+      "count": 2
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 2
+    },
+    {
+      "name": "Blooming Marsh",
+      "count": 4
+    },
+    {
+      "name": "Callous Inspector",
+      "count": 3
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Gene Pollinator",
+      "count": 4
+    },
+    {
+      "name": "Goldvein Hydra",
+      "count": 2
+    },
+    {
+      "name": "Greedy Freebooter",
+      "count": 4
+    },
+    {
+      "name": "Lively Dirge",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Obsessive Pursuit",
+      "count": 4
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 4
+    },
+    {
+      "name": "Rottenmouth Viper",
+      "count": 1
+    },
+    {
+      "name": "Starting Town",
+      "count": 1
+    },
+    {
+      "name": "Stir Up Trouble",
+      "count": 2
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 3
+    },
+    {
+      "name": "Swamp",
+      "count": 2
+    },
+    {
+      "name": "The Ooze",
+      "count": 1
+    },
+    {
+      "name": "The Sackville-Bagginses",
+      "count": 4
+    },
+    {
+      "name": "Umbral Collar Zealot",
+      "count": 4
+    },
+    {
+      "name": "Wastewood Verge",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Glorious Decay",
+      "count": 1
+    },
+    {
+      "name": "Phoenix Fleet Airship",
+      "count": 1
+    },
+    {
+      "name": "Pick Your Poison",
+      "count": 1
+    },
+    {
+      "name": "Professor Dellian Fel",
+      "count": 1
+    },
+    {
+      "name": "Shoot the Sheriff",
+      "count": 2
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 3
+    },
+    {
+      "name": "Surrak, Elusive Hunter",
+      "count": 2
+    },
+    {
+      "name": "Torch the Tower",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "e9312c46f3567b4a",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 4,
+      "G": 10,
+      "B": 26
+    },
+    "sourceCounts": {
+      "B": 17,
+      "R": 8,
+      "G": 15
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Blooming Marsh",
+        "count": 4
+      },
+      {
+        "name": "Overgrown Tomb",
+        "count": 4
+      },
+      {
+        "name": "Stomping Ground",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Rottenmouth Viper"
+}

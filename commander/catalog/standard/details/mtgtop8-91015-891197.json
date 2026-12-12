@@ -1,0 +1,236 @@
+{
+  "id": "mtgtop8-91015-891197",
+  "format": "standard",
+  "name": "Orzhov Aggro",
+  "archetype": "Orzhov Aggro",
+  "colors": [
+    "B",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Amalia Benavides Aguirre",
+    "Ancient Vendetta",
+    "Aunt May",
+    "Authority of the Consuls",
+    "Bleachbone Verge",
+    "Case of the Uneaten Feast",
+    "Cathar Commando",
+    "Concealed Courtyard",
+    "Curious Farm Animals",
+    "Dalkovan Encampment",
+    "Decorum Dissertation",
+    "Deep-Cavern Bat",
+    "Erode",
+    "Essence Channeler",
+    "Exorcise",
+    "Ghost Vacuum",
+    "Godless Shrine",
+    "Haliya, Guided by Light",
+    "Hinterland Sanctifier",
+    "Leonardo, Cutting Edge",
+    "Lunar Convocation",
+    "Moseo, Vein's New Dean",
+    "Plains",
+    "Pyrrhic Strike",
+    "Seam Rip",
+    "Shattered Sanctum",
+    "Sheltered by Ghosts",
+    "Starscape Cleric",
+    "Starting Town",
+    "Strategic Betrayal",
+    "Swamp",
+    "Ultima",
+    "Voice of Victory",
+    "Zoraline, Cosmos Caller"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 12,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91015&d=891197&f=ST",
+  "mainboard": [
+    {
+      "name": "Amalia Benavides Aguirre",
+      "count": 4
+    },
+    {
+      "name": "Aunt May",
+      "count": 1
+    },
+    {
+      "name": "Bleachbone Verge",
+      "count": 2
+    },
+    {
+      "name": "Case of the Uneaten Feast",
+      "count": 4
+    },
+    {
+      "name": "Concealed Courtyard",
+      "count": 3
+    },
+    {
+      "name": "Curious Farm Animals",
+      "count": 2
+    },
+    {
+      "name": "Dalkovan Encampment",
+      "count": 1
+    },
+    {
+      "name": "Deep-Cavern Bat",
+      "count": 2
+    },
+    {
+      "name": "Erode",
+      "count": 3
+    },
+    {
+      "name": "Essence Channeler",
+      "count": 3
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 4
+    },
+    {
+      "name": "Haliya, Guided by Light",
+      "count": 3
+    },
+    {
+      "name": "Hinterland Sanctifier",
+      "count": 4
+    },
+    {
+      "name": "Leonardo, Cutting Edge",
+      "count": 2
+    },
+    {
+      "name": "Lunar Convocation",
+      "count": 2
+    },
+    {
+      "name": "Moseo, Vein's New Dean",
+      "count": 3
+    },
+    {
+      "name": "Plains",
+      "count": 3
+    },
+    {
+      "name": "Shattered Sanctum",
+      "count": 2
+    },
+    {
+      "name": "Sheltered by Ghosts",
+      "count": 2
+    },
+    {
+      "name": "Starscape Cleric",
+      "count": 2
+    },
+    {
+      "name": "Starting Town",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 2
+    },
+    {
+      "name": "Zoraline, Cosmos Caller",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ancient Vendetta",
+      "count": 2
+    },
+    {
+      "name": "Authority of the Consuls",
+      "count": 2
+    },
+    {
+      "name": "Cathar Commando",
+      "count": 1
+    },
+    {
+      "name": "Decorum Dissertation",
+      "count": 1
+    },
+    {
+      "name": "Exorcise",
+      "count": 1
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 2
+    },
+    {
+      "name": "Pyrrhic Strike",
+      "count": 1
+    },
+    {
+      "name": "Seam Rip",
+      "count": 1
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 2
+    },
+    {
+      "name": "Ultima",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "59d7d42da699d9c4",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 33,
+      "B": 14
+    },
+    "sourceCounts": {
+      "B": 12,
+      "W": 15
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Godless Shrine",
+        "count": 4
+      },
+      {
+        "name": "Starting Town",
+        "count": 4
+      },
+      {
+        "name": "Concealed Courtyard",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Haliya, Guided by Light"
+}

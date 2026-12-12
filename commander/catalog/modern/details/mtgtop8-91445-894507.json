@@ -1,0 +1,241 @@
+{
+  "id": "mtgtop8-91445-894507",
+  "format": "modern",
+  "name": "UrzaTron",
+  "archetype": "UrzaTron",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Abstergo Entertainment",
+    "Cursed Totem",
+    "Devourer of Destiny",
+    "Dismember",
+    "Disruptor Flute",
+    "Eldrazi Temple",
+    "Emrakul, the Aeons Torn",
+    "Emrakul, the Promised End",
+    "Ensnaring Bridge",
+    "Expedition Map",
+    "Extinguisher Battleship",
+    "Forest",
+    "Giant's Boulder",
+    "Grafdigger's Cage",
+    "Haywire Mite",
+    "Island",
+    "Karn, the Great Creator",
+    "Kozilek's Command",
+    "Liquimetal Coating",
+    "Portent of Calamity",
+    "Sowing Mycospawn",
+    "Talisman of Curiosity",
+    "The Filigree Sylex",
+    "Tormod's Crypt",
+    "Torpor Orb",
+    "Trinisphere",
+    "Ugin's Labyrinth",
+    "Ugin, Eye of the Storms",
+    "Urza's Mine",
+    "Urza's Power Plant",
+    "Urza's Tower",
+    "Walking Ballista"
+  ],
+  "event": "MTGO League",
+  "date": "2026-09-30",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91445&d=894507&f=MO",
+  "mainboard": [
+    {
+      "name": "Abstergo Entertainment",
+      "count": 1
+    },
+    {
+      "name": "Devourer of Destiny",
+      "count": 4
+    },
+    {
+      "name": "Dismember",
+      "count": 2
+    },
+    {
+      "name": "Eldrazi Temple",
+      "count": 4
+    },
+    {
+      "name": "Emrakul, the Aeons Torn",
+      "count": 1
+    },
+    {
+      "name": "Emrakul, the Promised End",
+      "count": 1
+    },
+    {
+      "name": "Expedition Map",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Giant's Boulder",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Karn, the Great Creator",
+      "count": 4
+    },
+    {
+      "name": "Kozilek's Command",
+      "count": 4
+    },
+    {
+      "name": "Portent of Calamity",
+      "count": 2
+    },
+    {
+      "name": "Sowing Mycospawn",
+      "count": 4
+    },
+    {
+      "name": "Talisman of Curiosity",
+      "count": 4
+    },
+    {
+      "name": "Trinisphere",
+      "count": 1
+    },
+    {
+      "name": "Ugin, Eye of the Storms",
+      "count": 3
+    },
+    {
+      "name": "Ugin's Labyrinth",
+      "count": 4
+    },
+    {
+      "name": "Urza's Mine",
+      "count": 4
+    },
+    {
+      "name": "Urza's Power Plant",
+      "count": 4
+    },
+    {
+      "name": "Urza's Tower",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Cursed Totem",
+      "count": 1
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 2
+    },
+    {
+      "name": "Ensnaring Bridge",
+      "count": 1
+    },
+    {
+      "name": "Extinguisher Battleship",
+      "count": 1
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 2
+    },
+    {
+      "name": "Haywire Mite",
+      "count": 1
+    },
+    {
+      "name": "Liquimetal Coating",
+      "count": 1
+    },
+    {
+      "name": "The Filigree Sylex",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    },
+    {
+      "name": "Torpor Orb",
+      "count": 2
+    },
+    {
+      "name": "Trinisphere",
+      "count": 1
+    },
+    {
+      "name": "Walking Ballista",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "53ae02665829947d",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "C": 16,
+      "B": 4,
+      "U": 2,
+      "G": 4
+    },
+    "sourceCounts": {
+      "C": 20,
+      "G": 1,
+      "U": 1
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Eldrazi Temple",
+        "count": 4
+      },
+      {
+        "name": "Ugin's Labyrinth",
+        "count": 4
+      },
+      {
+        "name": "Urza's Mine",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Emrakul, the Aeons Torn"
+}

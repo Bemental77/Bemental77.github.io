@@ -1,0 +1,213 @@
+{
+  "id": "mtgtop8-91639-895926",
+  "format": "legacy",
+  "name": "Bug Company",
+  "archetype": "Bug Company",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Baleful Strix",
+    "Barrowgoyf",
+    "Bayou",
+    "Birds of Paradise",
+    "Brazen Borrower",
+    "Collected Company",
+    "Collector Ouphe",
+    "Dauthi Voidwalker",
+    "Endurance",
+    "Force of Vigor",
+    "Haywire Mite",
+    "Hullbreacher",
+    "Ignoble Hierarch",
+    "Misty Rainforest",
+    "Opposition Agent",
+    "Plague Engineer",
+    "Polluted Delta",
+    "Snow-Covered Forest",
+    "Snow-Covered Swamp",
+    "Soulless Jailer",
+    "Thoughtseize",
+    "Tropical Island",
+    "Underground Sea",
+    "Uro, Titan of Nature's Wrath",
+    "Verdant Catacombs"
+  ],
+  "event": "Open CDF @ Rennes (France)",
+  "date": "2026-10-04",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91639&d=895926&f=LE",
+  "mainboard": [
+    {
+      "name": "Baleful Strix",
+      "count": 3
+    },
+    {
+      "name": "Barrowgoyf",
+      "count": 4
+    },
+    {
+      "name": "Bayou",
+      "count": 3
+    },
+    {
+      "name": "Birds of Paradise",
+      "count": 4
+    },
+    {
+      "name": "Brazen Borrower",
+      "count": 2
+    },
+    {
+      "name": "Collected Company",
+      "count": 4
+    },
+    {
+      "name": "Dauthi Voidwalker",
+      "count": 4
+    },
+    {
+      "name": "Endurance",
+      "count": 2
+    },
+    {
+      "name": "Hullbreacher",
+      "count": 3
+    },
+    {
+      "name": "Ignoble Hierarch",
+      "count": 4
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 4
+    },
+    {
+      "name": "Opposition Agent",
+      "count": 4
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 4
+    },
+    {
+      "name": "Snow-Covered Forest",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Swamp",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Tropical Island",
+      "count": 3
+    },
+    {
+      "name": "Underground Sea",
+      "count": 2
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Brazen Borrower",
+      "count": 1
+    },
+    {
+      "name": "Collector Ouphe",
+      "count": 2
+    },
+    {
+      "name": "Endurance",
+      "count": 2
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 3
+    },
+    {
+      "name": "Haywire Mite",
+      "count": 1
+    },
+    {
+      "name": "Hullbreacher",
+      "count": 1
+    },
+    {
+      "name": "Plague Engineer",
+      "count": 3
+    },
+    {
+      "name": "Soulless Jailer",
+      "count": 1
+    },
+    {
+      "name": "Uro, Titan of Nature's Wrath",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "4fed2e8cc50048c4",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 12,
+      "B": 23,
+      "G": 16
+    },
+    "sourceCounts": {
+      "B": 6,
+      "G": 7,
+      "U": 5
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Misty Rainforest",
+        "count": 4
+      },
+      {
+        "name": "Polluted Delta",
+        "count": 4
+      },
+      {
+        "name": "Verdant Catacombs",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Collected Company"
+}

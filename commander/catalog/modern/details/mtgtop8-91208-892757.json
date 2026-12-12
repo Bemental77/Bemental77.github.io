@@ -1,0 +1,267 @@
+{
+  "id": "mtgtop8-91208-892757",
+  "format": "modern",
+  "name": "Instant Reanimator",
+  "archetype": "Instant Reanimator",
+  "colors": [
+    "B",
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Atraxa, Grand Unifier",
+    "Breeding Pool",
+    "Consign to Memory",
+    "Disruptor Flute",
+    "Elesh Norn, Mother of Machines",
+    "Emperor of Bones",
+    "Ephemerate",
+    "Faithful Mending",
+    "Fallaji Archaeologist",
+    "Fatal Push",
+    "Flooded Strand",
+    "Force of Negation",
+    "Godless Shrine",
+    "Goryo's Vengeance",
+    "Hallowed Fountain",
+    "Marsh Flats",
+    "Meticulous Archive",
+    "Nihil Spellbomb",
+    "Overgrown Tomb",
+    "Pest Control",
+    "Plains",
+    "Polluted Delta",
+    "Prismatic Ending",
+    "Psychic Frog",
+    "Quantum Riddler",
+    "Shadowy Backstreet",
+    "Sheoldred's Edict",
+    "Sink into Stupor",
+    "Solitude",
+    "Strix Serenade",
+    "Swamp",
+    "Teferi, Time Raveler",
+    "Thoughtseize",
+    "Ulamog, the Defiler",
+    "Undercity Sewers",
+    "Watery Grave",
+    "Wrath of the Skies"
+  ],
+  "event": "Tigerking Tournament @ Koriyama (Japan)",
+  "date": "2026-09-23",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91208&d=892757&f=MO",
+  "mainboard": [
+    {
+      "name": "Atraxa, Grand Unifier",
+      "count": 4
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Emperor of Bones",
+      "count": 1
+    },
+    {
+      "name": "Ephemerate",
+      "count": 4
+    },
+    {
+      "name": "Faithful Mending",
+      "count": 3
+    },
+    {
+      "name": "Fallaji Archaeologist",
+      "count": 2
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 2
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 1
+    },
+    {
+      "name": "Goryo's Vengeance",
+      "count": 4
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 4
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 1
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 3
+    },
+    {
+      "name": "Prismatic Ending",
+      "count": 3
+    },
+    {
+      "name": "Psychic Frog",
+      "count": 4
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 3
+    },
+    {
+      "name": "Shadowy Backstreet",
+      "count": 1
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 1
+    },
+    {
+      "name": "Solitude",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 3
+    },
+    {
+      "name": "Ulamog, the Defiler",
+      "count": 1
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Watery Grave",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 1
+    },
+    {
+      "name": "Elesh Norn, Mother of Machines",
+      "count": 1
+    },
+    {
+      "name": "Fatal Push",
+      "count": 2
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Pest Control",
+      "count": 1
+    },
+    {
+      "name": "Sheoldred's Edict",
+      "count": 2
+    },
+    {
+      "name": "Strix Serenade",
+      "count": 2
+    },
+    {
+      "name": "Teferi, Time Raveler",
+      "count": 2
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "2e116ec33b3cd5b6",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 4,
+      "W": 22,
+      "U": 27,
+      "B": 16
+    },
+    "sourceCounts": {
+      "G": 2,
+      "U": 5,
+      "B": 6,
+      "W": 5
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Marsh Flats",
+        "count": 4
+      },
+      {
+        "name": "Polluted Delta",
+        "count": 3
+      },
+      {
+        "name": "Flooded Strand",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 28,
+      "totalCardCount": 28,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ulamog, the Defiler"
+}

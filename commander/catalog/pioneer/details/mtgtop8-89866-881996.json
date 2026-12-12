@@ -1,0 +1,216 @@
+{
+  "id": "mtgtop8-89866-881996",
+  "format": "pioneer",
+  "name": "Boros Aggro",
+  "archetype": "Boros Aggro",
+  "colors": [
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abandon Attachments",
+    "Academic Dispute",
+    "Ancestral Anger",
+    "Battlefield Forge",
+    "Enter the Avatar State",
+    "Favored Hoplite",
+    "Firebending Lesson",
+    "Guiding Voice",
+    "Illuminator Virtuoso",
+    "Inspiring Vantage",
+    "Iroh's Demonstration",
+    "Mana Confluence",
+    "Monastery Swiftspear",
+    "Monstrous Rage",
+    "Mountain",
+    "Needleverge Pathway",
+    "Plains",
+    "Practiced Offense",
+    "Reckless Rage",
+    "Redirect Lightning",
+    "Sacred Foundry",
+    "Sheltered by Ghosts",
+    "Speedball, New Warrior",
+    "Spikefield Hazard",
+    "Spirit Summoning",
+    "The Legend of Roku",
+    "Voice of Victory",
+    "Yip Yip!"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89866&d=881996&f=PI",
+  "mainboard": [
+    {
+      "name": "Academic Dispute",
+      "count": 4
+    },
+    {
+      "name": "Ancestral Anger",
+      "count": 4
+    },
+    {
+      "name": "Battlefield Forge",
+      "count": 4
+    },
+    {
+      "name": "Favored Hoplite",
+      "count": 4
+    },
+    {
+      "name": "Guiding Voice",
+      "count": 4
+    },
+    {
+      "name": "Illuminator Virtuoso",
+      "count": 4
+    },
+    {
+      "name": "Inspiring Vantage",
+      "count": 4
+    },
+    {
+      "name": "Mana Confluence",
+      "count": 2
+    },
+    {
+      "name": "Monastery Swiftspear",
+      "count": 4
+    },
+    {
+      "name": "Monstrous Rage",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Needleverge Pathway",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Practiced Offense",
+      "count": 3
+    },
+    {
+      "name": "Reckless Rage",
+      "count": 2
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 4
+    },
+    {
+      "name": "Sheltered by Ghosts",
+      "count": 4
+    },
+    {
+      "name": "Speedball, New Warrior",
+      "count": 2
+    },
+    {
+      "name": "Spikefield Hazard",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abandon Attachments",
+      "count": 1
+    },
+    {
+      "name": "Enter the Avatar State",
+      "count": 2
+    },
+    {
+      "name": "Firebending Lesson",
+      "count": 1
+    },
+    {
+      "name": "Iroh's Demonstration",
+      "count": 1
+    },
+    {
+      "name": "Reckless Rage",
+      "count": 2
+    },
+    {
+      "name": "Redirect Lightning",
+      "count": 1
+    },
+    {
+      "name": "Spirit Summoning",
+      "count": 1
+    },
+    {
+      "name": "The Legend of Roku",
+      "count": 3
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 2
+    },
+    {
+      "name": "Yip Yip!",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "b47c935135d2296a",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 21,
+      "W": 19,
+      "U": 2
+    },
+    "sourceCounts": {
+      "R": 13,
+      "W": 13
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "R",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Battlefield Forge",
+        "count": 4
+      },
+      {
+        "name": "Inspiring Vantage",
+        "count": 4
+      },
+      {
+        "name": "Needleverge Pathway",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Practiced Offense"
+}

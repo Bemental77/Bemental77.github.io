@@ -1,0 +1,182 @@
+{
+  "id": "mtgtop8-91057-891557",
+  "format": "standard",
+  "name": "Mono Green Aggro",
+  "archetype": "Mono Green Aggro",
+  "colors": [
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ba Sing Se",
+    "Bushwhack",
+    "Earthbender Ascension",
+    "Escape Tunnel",
+    "Fabled Passage",
+    "Forest",
+    "Icetill Explorer",
+    "Keen-Eyed Curator",
+    "Leatherhead, Swamp Stalker",
+    "Llanowar Elves",
+    "Meltstrider's Resolve",
+    "Mightform Harmonizer",
+    "Mossborn Hydra",
+    "Origin of Metalbending",
+    "Sandman, Shifting Scoundrel",
+    "Sapling Nursery",
+    "Sazh's Chocobo",
+    "Shared Roots",
+    "Snakeskin Veil",
+    "Surrak, Elusive Hunter",
+    "Torpor Orb",
+    "Warg Tactics"
+  ],
+  "event": "The 35th God of Standard Tournament @ TC (Tokyo, Japan)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91057&d=891557&f=ST",
+  "mainboard": [
+    {
+      "name": "Ba Sing Se",
+      "count": 3
+    },
+    {
+      "name": "Bushwhack",
+      "count": 1
+    },
+    {
+      "name": "Earthbender Ascension",
+      "count": 4
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 4
+    },
+    {
+      "name": "Fabled Passage",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 14
+    },
+    {
+      "name": "Icetill Explorer",
+      "count": 4
+    },
+    {
+      "name": "Keen-Eyed Curator",
+      "count": 2
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 4
+    },
+    {
+      "name": "Mightform Harmonizer",
+      "count": 4
+    },
+    {
+      "name": "Mossborn Hydra",
+      "count": 4
+    },
+    {
+      "name": "Sapling Nursery",
+      "count": 3
+    },
+    {
+      "name": "Sazh's Chocobo",
+      "count": 4
+    },
+    {
+      "name": "Shared Roots",
+      "count": 3
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Keen-Eyed Curator",
+      "count": 1
+    },
+    {
+      "name": "Leatherhead, Swamp Stalker",
+      "count": 1
+    },
+    {
+      "name": "Meltstrider's Resolve",
+      "count": 4
+    },
+    {
+      "name": "Origin of Metalbending",
+      "count": 2
+    },
+    {
+      "name": "Sandman, Shifting Scoundrel",
+      "count": 1
+    },
+    {
+      "name": "Sapling Nursery",
+      "count": 1
+    },
+    {
+      "name": "Surrak, Elusive Hunter",
+      "count": 2
+    },
+    {
+      "name": "Torpor Orb",
+      "count": 2
+    },
+    {
+      "name": "Warg Tactics",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "f24a04c2afd5b50d",
+  "manaProfile": {
+    "colors": [
+      "G"
+    ],
+    "pipCounts": {
+      "G": 48
+    },
+    "sourceCounts": {
+      "G": 17
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 14
+      },
+      {
+        "name": "Escape Tunnel",
+        "count": 4
+      },
+      {
+        "name": "Fabled Passage",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 15,
+      "totalCardCount": 15,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Sapling Nursery"
+}

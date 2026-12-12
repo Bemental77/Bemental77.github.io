@@ -1,0 +1,192 @@
+{
+  "id": "mtgtop8-89931-882477",
+  "format": "vintage",
+  "name": "Bazaar Aggro",
+  "archetype": "Bazaar Aggro",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Basking Rootwalla",
+    "Bazaar of Baghdad",
+    "Blazing Rootwalla",
+    "Chalice of the Void",
+    "Commandeer",
+    "Echoing Deeps",
+    "Force of Negation",
+    "Force of Vigor",
+    "Force of Will",
+    "Fury",
+    "Hollow One",
+    "Leyline of the Void",
+    "Master of Death",
+    "Mental Misstep",
+    "Mindbreak Trap",
+    "Noxious Revival",
+    "Serum Powder",
+    "Snapback",
+    "Squee, Goblin Nabob",
+    "Strip Mine",
+    "Subtlety",
+    "Vengevine",
+    "Wasteland"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 16,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89931&d=882477&f=VI",
+  "mainboard": [
+    {
+      "name": "Basking Rootwalla",
+      "count": 4
+    },
+    {
+      "name": "Bazaar of Baghdad",
+      "count": 4
+    },
+    {
+      "name": "Blazing Rootwalla",
+      "count": 4
+    },
+    {
+      "name": "Chalice of the Void",
+      "count": 1
+    },
+    {
+      "name": "Commandeer",
+      "count": 4
+    },
+    {
+      "name": "Force of Negation",
+      "count": 4
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 4
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Hollow One",
+      "count": 4
+    },
+    {
+      "name": "Master of Death",
+      "count": 4
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 3
+    },
+    {
+      "name": "Noxious Revival",
+      "count": 2
+    },
+    {
+      "name": "Serum Powder",
+      "count": 4
+    },
+    {
+      "name": "Squee, Goblin Nabob",
+      "count": 4
+    },
+    {
+      "name": "Strip Mine",
+      "count": 1
+    },
+    {
+      "name": "Subtlety",
+      "count": 1
+    },
+    {
+      "name": "Vengevine",
+      "count": 4
+    },
+    {
+      "name": "Wasteland",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Echoing Deeps",
+      "count": 3
+    },
+    {
+      "name": "Fury",
+      "count": 4
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 4
+    },
+    {
+      "name": "Noxious Revival",
+      "count": 2
+    },
+    {
+      "name": "Snapback",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "e2b42bf95347cac8",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 22,
+      "R": 8,
+      "U": 37,
+      "B": 4
+    },
+    "sourceCounts": {
+      "C": 4
+    },
+    "landCount": 8,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Bazaar of Baghdad",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 3
+      },
+      {
+        "name": "Strip Mine",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Commandeer"
+}

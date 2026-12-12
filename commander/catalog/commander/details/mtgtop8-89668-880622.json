@@ -1,0 +1,510 @@
+{
+  "id": "mtgtop8-89668-880622",
+  "format": "commander",
+  "name": "K'rrik, Son of Yawgmoth",
+  "archetype": "K'rrik, Son of Yawgmoth",
+  "colors": [
+    "B",
+    "C"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Agatha's Soul Cauldron",
+    "Ancient Tomb",
+    "Animate Dead",
+    "Arcane Signet",
+    "Asmodeus the Archfiend",
+    "Balthor the Defiled",
+    "Bazaar of Baghdad",
+    "Beseech the Mirror",
+    "Bile Blight",
+    "Bitter Triumph",
+    "Blood Celebrant",
+    "Blood Pet",
+    "Bloodchief Ascension",
+    "Bolas's Citadel",
+    "Buried Alive",
+    "Cabal Ritual",
+    "Cavern of Souls",
+    "Chain of Smog",
+    "Chainer, Dementia Master",
+    "Chrome Mox",
+    "City of Traitors",
+    "Corpse Dance",
+    "Crystal Vein",
+    "Culling the Weak",
+    "Dance of the Dead",
+    "Dark Ritual",
+    "Deadly Rollick",
+    "Defense Grid",
+    "Demonic Tutor",
+    "Dimir House Guard",
+    "Emergence Zone",
+    "Entomb",
+    "Fellwar Stone",
+    "Final Parting",
+    "Fleshwrither",
+    "Gemstone Caverns",
+    "Goryo's Vengeance",
+    "Gray Merchant of Asphodel",
+    "Grim Monolith",
+    "Grim Tutor",
+    "Heartless Summoning",
+    "Hoarding Broodlord",
+    "Imperial Seal",
+    "Insatiable Avarice",
+    "Jet Medallion",
+    "K'rrik, Son of Yawgmoth",
+    "Lake of the Dead",
+    "Lion's Eye Diamond",
+    "Lotus Petal",
+    "M.O.D.O.K.",
+    "Mana Vault",
+    "Mox Amber",
+    "Mox Diamond",
+    "Mox Opal",
+    "Necromancy",
+    "Necropotence",
+    "Necrotic Ooze",
+    "Nykthos, Shrine to Nyx",
+    "Orcish Bowmasters",
+    "Peat Bog",
+    "Peer into the Abyss",
+    "Phyrexian Tower",
+    "Praetor's Grasp",
+    "Professor Onyx",
+    "Razaketh, the Foulblooded",
+    "Reanimate",
+    "Sacrifice",
+    "Saw in Half",
+    "Sensei's Divining Top",
+    "Shallow Grave",
+    "Sheoldred, the Apocalypse",
+    "Sidisi, Undead Vizier",
+    "Skirge Familiar",
+    "Sol Ring",
+    "Strip Mine",
+    "Swamp",
+    "Talon Gates of Madara",
+    "The Master of Lake-town",
+    "The Soul Stone",
+    "Urborg, Tomb of Yawgmoth",
+    "Urza's Saga",
+    "Vampiric Tutor",
+    "Vault of Whispers",
+    "Victim of Night",
+    "Vile Entomber",
+    "Vilis, Broker of Blood",
+    "Withering Torment",
+    "Word of Command",
+    "Yawgmoth's Will"
+  ],
+  "event": "August CEDH Summer Bash @ Better Plays Gaming (Stow, OH)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89668&d=880622&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Agatha's Soul Cauldron",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Animate Dead",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Asmodeus the Archfiend",
+      "count": 1
+    },
+    {
+      "name": "Balthor the Defiled",
+      "count": 1
+    },
+    {
+      "name": "Bazaar of Baghdad",
+      "count": 1
+    },
+    {
+      "name": "Beseech the Mirror",
+      "count": 1
+    },
+    {
+      "name": "Bile Blight",
+      "count": 1
+    },
+    {
+      "name": "Bitter Triumph",
+      "count": 1
+    },
+    {
+      "name": "Blood Celebrant",
+      "count": 1
+    },
+    {
+      "name": "Blood Pet",
+      "count": 1
+    },
+    {
+      "name": "Bloodchief Ascension",
+      "count": 1
+    },
+    {
+      "name": "Bolas's Citadel",
+      "count": 1
+    },
+    {
+      "name": "Buried Alive",
+      "count": 1
+    },
+    {
+      "name": "Cabal Ritual",
+      "count": 1
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Chain of Smog",
+      "count": 1
+    },
+    {
+      "name": "Chainer, Dementia Master",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "City of Traitors",
+      "count": 1
+    },
+    {
+      "name": "Corpse Dance",
+      "count": 1
+    },
+    {
+      "name": "Crystal Vein",
+      "count": 1
+    },
+    {
+      "name": "Culling the Weak",
+      "count": 1
+    },
+    {
+      "name": "Dance of the Dead",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Deadly Rollick",
+      "count": 1
+    },
+    {
+      "name": "Defense Grid",
+      "count": 1
+    },
+    {
+      "name": "Demonic Tutor",
+      "count": 1
+    },
+    {
+      "name": "Dimir House Guard",
+      "count": 1
+    },
+    {
+      "name": "Emergence Zone",
+      "count": 1
+    },
+    {
+      "name": "Entomb",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Final Parting",
+      "count": 1
+    },
+    {
+      "name": "Fleshwrither",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Goryo's Vengeance",
+      "count": 1
+    },
+    {
+      "name": "Gray Merchant of Asphodel",
+      "count": 1
+    },
+    {
+      "name": "Grim Monolith",
+      "count": 1
+    },
+    {
+      "name": "Grim Tutor",
+      "count": 1
+    },
+    {
+      "name": "Heartless Summoning",
+      "count": 1
+    },
+    {
+      "name": "Hoarding Broodlord",
+      "count": 1
+    },
+    {
+      "name": "Imperial Seal",
+      "count": 1
+    },
+    {
+      "name": "Insatiable Avarice",
+      "count": 1
+    },
+    {
+      "name": "Jet Medallion",
+      "count": 1
+    },
+    {
+      "name": "Lake of the Dead",
+      "count": 1
+    },
+    {
+      "name": "Lion's Eye Diamond",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "M.O.D.O.K.",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Mox Amber",
+      "count": 1
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 1
+    },
+    {
+      "name": "Necromancy",
+      "count": 1
+    },
+    {
+      "name": "Necropotence",
+      "count": 1
+    },
+    {
+      "name": "Necrotic Ooze",
+      "count": 1
+    },
+    {
+      "name": "Nykthos, Shrine to Nyx",
+      "count": 1
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 1
+    },
+    {
+      "name": "Peat Bog",
+      "count": 1
+    },
+    {
+      "name": "Peer into the Abyss",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Tower",
+      "count": 1
+    },
+    {
+      "name": "Praetor's Grasp",
+      "count": 1
+    },
+    {
+      "name": "Professor Onyx",
+      "count": 1
+    },
+    {
+      "name": "Razaketh, the Foulblooded",
+      "count": 1
+    },
+    {
+      "name": "Reanimate",
+      "count": 1
+    },
+    {
+      "name": "Sacrifice",
+      "count": 1
+    },
+    {
+      "name": "Saw in Half",
+      "count": 1
+    },
+    {
+      "name": "Sensei's Divining Top",
+      "count": 1
+    },
+    {
+      "name": "Shallow Grave",
+      "count": 1
+    },
+    {
+      "name": "Sheoldred, the Apocalypse",
+      "count": 1
+    },
+    {
+      "name": "Sidisi, Undead Vizier",
+      "count": 1
+    },
+    {
+      "name": "Skirge Familiar",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Strip Mine",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 12
+    },
+    {
+      "name": "Talon Gates of Madara",
+      "count": 1
+    },
+    {
+      "name": "The Master of Lake-town",
+      "count": 1
+    },
+    {
+      "name": "The Soul Stone",
+      "count": 1
+    },
+    {
+      "name": "Urborg, Tomb of Yawgmoth",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Vampiric Tutor",
+      "count": 1
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 1
+    },
+    {
+      "name": "Victim of Night",
+      "count": 1
+    },
+    {
+      "name": "Vile Entomber",
+      "count": 1
+    },
+    {
+      "name": "Vilis, Broker of Blood",
+      "count": 1
+    },
+    {
+      "name": "Withering Torment",
+      "count": 1
+    },
+    {
+      "name": "Word of Command",
+      "count": 1
+    },
+    {
+      "name": "Yawgmoth's Will",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "K'rrik, Son of Yawgmoth",
+      "count": 1
+    }
+  ],
+  "tags": [],
+  "hash": "b81def0f69924c32",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C"
+    ],
+    "pipCounts": {
+      "B": 88
+    },
+    "sourceCounts": {
+      "C": 7,
+      "B": 17
+    },
+    "landCount": 28,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 12
+      },
+      {
+        "name": "Ancient Tomb",
+        "count": 1
+      },
+      {
+        "name": "Bazaar of Baghdad",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 88,
+      "totalCardCount": 88,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Hoarding Broodlord"
+}

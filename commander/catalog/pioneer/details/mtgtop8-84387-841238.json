@@ -1,0 +1,158 @@
+{
+  "id": "mtgtop8-84387-841238",
+  "format": "pioneer",
+  "name": "Mono White Control",
+  "archetype": "Mono White Control",
+  "colors": [
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Candy Trail",
+    "Castle Ardenvale",
+    "Day of Judgment",
+    "Demolition Field",
+    "Emergency Eject",
+    "Erode",
+    "Farewell",
+    "Field of Ruin",
+    "Forsake the Worldly",
+    "Fountainport",
+    "Get Lost",
+    "High Noon",
+    "Kutzil's Flanker",
+    "March of Otherworldly Light",
+    "Mazemind Tome",
+    "Plains",
+    "Settle the Wreckage"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=84387&d=841238&f=PI",
+  "mainboard": [
+    {
+      "name": "Candy Trail",
+      "count": 4
+    },
+    {
+      "name": "Castle Ardenvale",
+      "count": 4
+    },
+    {
+      "name": "Day of Judgment",
+      "count": 4
+    },
+    {
+      "name": "Demolition Field",
+      "count": 2
+    },
+    {
+      "name": "Emergency Eject",
+      "count": 4
+    },
+    {
+      "name": "Erode",
+      "count": 4
+    },
+    {
+      "name": "Farewell",
+      "count": 4
+    },
+    {
+      "name": "Field of Ruin",
+      "count": 4
+    },
+    {
+      "name": "Fountainport",
+      "count": 4
+    },
+    {
+      "name": "Get Lost",
+      "count": 4
+    },
+    {
+      "name": "March of Otherworldly Light",
+      "count": 4
+    },
+    {
+      "name": "Mazemind Tome",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 10
+    },
+    {
+      "name": "Settle the Wreckage",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Demolition Field",
+      "count": 2
+    },
+    {
+      "name": "Forsake the Worldly",
+      "count": 4
+    },
+    {
+      "name": "High Noon",
+      "count": 4
+    },
+    {
+      "name": "Kutzil's Flanker",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "c6928646a798f2ff",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 40
+    },
+    "sourceCounts": {
+      "W": 14,
+      "C": 10
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 10
+      },
+      {
+        "name": "Castle Ardenvale",
+        "count": 4
+      },
+      {
+        "name": "Field of Ruin",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 14,
+      "totalCardCount": 14,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Farewell"
+}

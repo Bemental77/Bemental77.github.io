@@ -1,0 +1,487 @@
+{
+  "id": "archidekt-4163627",
+  "format": "paupercommander",
+  "name": "Tor Wauki",
+  "archetype": "Tor Wauki",
+  "colors": [
+    "B",
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Arcane Signet",
+    "Armor of Shadows",
+    "Ash Barrens",
+    "Barren Moor",
+    "Blazing Salvo",
+    "Blisterspit Gremlin",
+    "Blood Pact",
+    "Bloodfell Caves",
+    "Bojuka Bog",
+    "Breath of Malfegor",
+    "Cabal Ritual",
+    "Charcoal Diamond",
+    "Cinder Pyromancer",
+    "Cleansing Wildfire",
+    "Command Tower",
+    "Commander's Sphere",
+    "Crash",
+    "Creeping Bloodsucker",
+    "Cremate",
+    "Crumbling Vestige",
+    "Crushing Disappointment",
+    "Dark Dabbling",
+    "Dark Ritual",
+    "Demon's Due",
+    "Desperate Ritual",
+    "Ebony Charm",
+    "End the Festivities",
+    "Esper Panorama",
+    "Evolving Wilds",
+    "Faerie Macabre",
+    "Feed the Swarm",
+    "Feldon's Cane",
+    "Fiery Temper",
+    "Fire Diamond",
+    "Firebrand Archer",
+    "Flame Slash",
+    "Forgotten Cave",
+    "Fury Charm",
+    "Grapeshot",
+    "Grixis Panorama",
+    "Gut Shot",
+    "Ill-Gotten Inheritance",
+    "Jund Panorama",
+    "Kessig Flamebreather",
+    "Lava Coil",
+    "Lightning Bolt",
+    "Maestros Theater",
+    "Mana Geyser",
+    "Mind Stone",
+    "Mountain",
+    "Naya Panorama",
+    "Needle Drop",
+    "Night's Whisper",
+    "Nightscape Familiar",
+    "Nihil Spellbomb",
+    "Path of Ancestry",
+    "Phyresis",
+    "Pointed Discussion",
+    "Pyretic Ritual",
+    "Pyroblast",
+    "Rakdos Carnarium",
+    "Rakdos Cluestone",
+    "Rakdos Signet",
+    "Red Elemental Blast",
+    "Rite of Flame",
+    "Seething Song",
+    "Shattering Pulse",
+    "Shock",
+    "Simian Spirit Guide",
+    "Swamp",
+    "Syphon Mind",
+    "Syphon Soul",
+    "Tavern Brawler",
+    "Terramorphic Expanse",
+    "Thermo-Alchemist",
+    "Thrill of Possibility",
+    "Tor Wauki the Younger",
+    "Tormenting Voice",
+    "Unexpected Windfall",
+    "Wayfarer's Bauble",
+    "Whispersilk Cloak",
+    "Zap"
+  ],
+  "event": "Archidekt",
+  "date": "2023-03-22",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4163627",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Armor of Shadows",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Blazing Salvo",
+      "count": 1
+    },
+    {
+      "name": "Blisterspit Gremlin",
+      "count": 1
+    },
+    {
+      "name": "Blood Pact",
+      "count": 1
+    },
+    {
+      "name": "Bloodfell Caves",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Breath of Malfegor",
+      "count": 1
+    },
+    {
+      "name": "Cabal Ritual",
+      "count": 1
+    },
+    {
+      "name": "Charcoal Diamond",
+      "count": 1
+    },
+    {
+      "name": "Cinder Pyromancer",
+      "count": 1
+    },
+    {
+      "name": "Cleansing Wildfire",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Crash",
+      "count": 1
+    },
+    {
+      "name": "Creeping Bloodsucker",
+      "count": 1
+    },
+    {
+      "name": "Cremate",
+      "count": 1
+    },
+    {
+      "name": "Crumbling Vestige",
+      "count": 1
+    },
+    {
+      "name": "Crushing Disappointment",
+      "count": 1
+    },
+    {
+      "name": "Dark Dabbling",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Demon's Due",
+      "count": 1
+    },
+    {
+      "name": "Desperate Ritual",
+      "count": 1
+    },
+    {
+      "name": "Ebony Charm",
+      "count": 1
+    },
+    {
+      "name": "End the Festivities",
+      "count": 1
+    },
+    {
+      "name": "Esper Panorama",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Feldon's Cane",
+      "count": 1
+    },
+    {
+      "name": "Fiery Temper",
+      "count": 1
+    },
+    {
+      "name": "Fire Diamond",
+      "count": 1
+    },
+    {
+      "name": "Firebrand Archer",
+      "count": 1
+    },
+    {
+      "name": "Flame Slash",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Fury Charm",
+      "count": 1
+    },
+    {
+      "name": "Grapeshot",
+      "count": 1
+    },
+    {
+      "name": "Grixis Panorama",
+      "count": 1
+    },
+    {
+      "name": "Gut Shot",
+      "count": 1
+    },
+    {
+      "name": "Ill-Gotten Inheritance",
+      "count": 1
+    },
+    {
+      "name": "Jund Panorama",
+      "count": 1
+    },
+    {
+      "name": "Kessig Flamebreather",
+      "count": 1
+    },
+    {
+      "name": "Lava Coil",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Maestros Theater",
+      "count": 1
+    },
+    {
+      "name": "Mana Geyser",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 12
+    },
+    {
+      "name": "Naya Panorama",
+      "count": 1
+    },
+    {
+      "name": "Needle Drop",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Nightscape Familiar",
+      "count": 1
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Phyresis",
+      "count": 1
+    },
+    {
+      "name": "Pointed Discussion",
+      "count": 1
+    },
+    {
+      "name": "Pyretic Ritual",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Carnarium",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Cluestone",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Signet",
+      "count": 1
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Rite of Flame",
+      "count": 1
+    },
+    {
+      "name": "Seething Song",
+      "count": 1
+    },
+    {
+      "name": "Shattering Pulse",
+      "count": 1
+    },
+    {
+      "name": "Shock",
+      "count": 1
+    },
+    {
+      "name": "Simian Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 7
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "Syphon Soul",
+      "count": 1
+    },
+    {
+      "name": "Tavern Brawler",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thermo-Alchemist",
+      "count": 1
+    },
+    {
+      "name": "Thrill of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Tormenting Voice",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Zap",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Tor Wauki the Younger",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by imnotyourdah"
+  ],
+  "hash": "29cca1c879b40220",
+  "viewCount": 2753,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 37,
+      "B": 21
+    },
+    "sourceCounts": {
+      "C": 5,
+      "B": 11,
+      "R": 15
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 12
+      },
+      {
+        "name": "Swamp",
+        "count": 7
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 82,
+      "totalCardCount": 82,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Breath of Malfegor"
+}

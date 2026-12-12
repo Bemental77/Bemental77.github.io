@@ -1,0 +1,207 @@
+{
+  "id": "mtgtop8-90188-884530",
+  "format": "pioneer",
+  "name": "UR Aggro",
+  "archetype": "UR Aggro",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abandon Attachments",
+    "Academic Dispute",
+    "Boomerang Basics",
+    "Burst Lightning",
+    "Emberheart Challenger",
+    "Firebending Lesson",
+    "Flow State",
+    "Ghost Vacuum",
+    "Island",
+    "Monastery Swiftspear",
+    "Monstrous Rage",
+    "Mountain",
+    "Octopus Form",
+    "Quantum Riddler",
+    "Reckless Rage",
+    "Redcap Melee",
+    "Riverpyre Verge",
+    "Screaming Nemesis",
+    "Shivan Reef",
+    "Sleight of Hand",
+    "Soul-Guide Lantern",
+    "Soul-Scar Mage",
+    "Spell Pierce",
+    "Spider-Sense",
+    "Spirebluff Canal",
+    "Steam Vents",
+    "Stormchaser's Talent"
+  ],
+  "event": "Summer Sun's Zenith @ TC (Tokyo, Japan)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90188&d=884530&f=PI",
+  "mainboard": [
+    {
+      "name": "Academic Dispute",
+      "count": 4
+    },
+    {
+      "name": "Boomerang Basics",
+      "count": 3
+    },
+    {
+      "name": "Burst Lightning",
+      "count": 3
+    },
+    {
+      "name": "Emberheart Challenger",
+      "count": 4
+    },
+    {
+      "name": "Flow State",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 3
+    },
+    {
+      "name": "Monastery Swiftspear",
+      "count": 4
+    },
+    {
+      "name": "Monstrous Rage",
+      "count": 2
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Reckless Rage",
+      "count": 3
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 4
+    },
+    {
+      "name": "Screaming Nemesis",
+      "count": 2
+    },
+    {
+      "name": "Shivan Reef",
+      "count": 4
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 4
+    },
+    {
+      "name": "Soul-Scar Mage",
+      "count": 4
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Stormchaser's Talent",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abandon Attachments",
+      "count": 1
+    },
+    {
+      "name": "Boomerang Basics",
+      "count": 1
+    },
+    {
+      "name": "Firebending Lesson",
+      "count": 1
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 1
+    },
+    {
+      "name": "Octopus Form",
+      "count": 2
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 2
+    },
+    {
+      "name": "Redcap Melee",
+      "count": 2
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Spider-Sense",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "50c070432e0a3dc7",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 26,
+      "U": 14
+    },
+    "sourceCounts": {
+      "U": 15,
+      "R": 13
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Riverpyre Verge",
+        "count": 4
+      },
+      {
+        "name": "Shivan Reef",
+        "count": 4
+      },
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Screaming Nemesis"
+}

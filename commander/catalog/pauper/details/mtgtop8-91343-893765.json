@@ -1,0 +1,224 @@
+{
+  "id": "mtgtop8-91343-893765",
+  "format": "pauper",
+  "name": "Jeskai Ephemerate",
+  "archetype": "Jeskai Ephemerate",
+  "colors": [
+    "C",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Archaeomancer",
+    "Augur of Bolas",
+    "Bender's Waterskin",
+    "Brainstorm",
+    "Breath Weapon",
+    "Cleansing Wildfire",
+    "Counterspell",
+    "Dispel",
+    "Dust to Dust",
+    "Ephemerate",
+    "Glacial Floodplain",
+    "Hydroblast",
+    "Loyal Sentry",
+    "Lórien Revealed",
+    "Mulldrifter",
+    "Murmuring Mystic",
+    "Patrician's Scorn",
+    "Perilous Landscape",
+    "Preordain",
+    "Pyroblast",
+    "Ride's End",
+    "Skred",
+    "Snow-Covered Island",
+    "Snow-Covered Mountain",
+    "Snow-Covered Plains",
+    "Suplex",
+    "Torch the Tower",
+    "Union of the Third Path",
+    "Volatile Fjord"
+  ],
+  "event": "Sundy Tournament #1 @ Endstep",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91343&d=893765&f=PAU",
+  "mainboard": [
+    {
+      "name": "Archaeomancer",
+      "count": 3
+    },
+    {
+      "name": "Augur of Bolas",
+      "count": 3
+    },
+    {
+      "name": "Bender's Waterskin",
+      "count": 3
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Breath Weapon",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 4
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Ephemerate",
+      "count": 4
+    },
+    {
+      "name": "Glacial Floodplain",
+      "count": 2
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 4
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 4
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 2
+    },
+    {
+      "name": "Perilous Landscape",
+      "count": 4
+    },
+    {
+      "name": "Preordain",
+      "count": 3
+    },
+    {
+      "name": "Ride's End",
+      "count": 1
+    },
+    {
+      "name": "Skred",
+      "count": 4
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 7
+    },
+    {
+      "name": "Snow-Covered Mountain",
+      "count": 2
+    },
+    {
+      "name": "Snow-Covered Plains",
+      "count": 1
+    },
+    {
+      "name": "Suplex",
+      "count": 2
+    },
+    {
+      "name": "Torch the Tower",
+      "count": 1
+    },
+    {
+      "name": "Union of the Third Path",
+      "count": 1
+    },
+    {
+      "name": "Volatile Fjord",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Breath Weapon",
+      "count": 1
+    },
+    {
+      "name": "Cleansing Wildfire",
+      "count": 2
+    },
+    {
+      "name": "Dust to Dust",
+      "count": 2
+    },
+    {
+      "name": "Hydroblast",
+      "count": 4
+    },
+    {
+      "name": "Loyal Sentry",
+      "count": 1
+    },
+    {
+      "name": "Patrician's Scorn",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "a920fcf9d63a1fd6",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 36,
+      "R": 8,
+      "W": 6
+    },
+    "sourceCounts": {
+      "U": 11,
+      "W": 3,
+      "C": 4,
+      "R": 4
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Island",
+        "count": 7
+      },
+      {
+        "name": "Perilous Landscape",
+        "count": 4
+      },
+      {
+        "name": "Glacial Floodplain",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lórien Revealed"
+}

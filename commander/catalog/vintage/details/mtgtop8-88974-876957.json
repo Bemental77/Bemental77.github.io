@@ -1,0 +1,294 @@
+{
+  "id": "mtgtop8-88974-876957",
+  "format": "vintage",
+  "name": "Coveted Jewel",
+  "archetype": "Coveted Jewel",
+  "colors": [
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancestral Recall",
+    "Ancient Tomb",
+    "Black Lotus",
+    "Coveted Jewel",
+    "Defense Grid",
+    "Force of Negation",
+    "Force of Will",
+    "Grafdigger's Cage",
+    "Grim Monolith",
+    "Hullbreacher",
+    "Karn, the Great Creator",
+    "Lodestone Golem",
+    "Mana Crypt",
+    "Mana Vault",
+    "Manifold Key",
+    "Mishra's Workshop",
+    "Mox Emerald",
+    "Mox Jet",
+    "Mox Opal",
+    "Mox Pearl",
+    "Mox Ruby",
+    "Mox Sapphire",
+    "Mycosynth Lattice",
+    "Otawara, Soaring City",
+    "Paradoxical Outcome",
+    "Phyrexian Metamorph",
+    "Pithing Needle",
+    "Sink into Stupor",
+    "Sol Ring",
+    "Talon Gates of Madara",
+    "Tezzeret, Cruel Captain",
+    "The Fantasticar",
+    "The One Ring",
+    "Time Vault",
+    "Time Walk",
+    "Tinker",
+    "Tolarian Academy",
+    "Trinisphere",
+    "Unable to Scream",
+    "Urza's Saga",
+    "Vexing Bauble",
+    "Wurmcoil Engine"
+  ],
+  "event": "God of Vintage Trial @ TC (Tokyo, Japan)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=88974&d=876957&f=VI",
+  "mainboard": [
+    {
+      "name": "Ancestral Recall",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Black Lotus",
+      "count": 1
+    },
+    {
+      "name": "Coveted Jewel",
+      "count": 4
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Grim Monolith",
+      "count": 2
+    },
+    {
+      "name": "Karn, the Great Creator",
+      "count": 1
+    },
+    {
+      "name": "Lodestone Golem",
+      "count": 1
+    },
+    {
+      "name": "Mana Crypt",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Manifold Key",
+      "count": 1
+    },
+    {
+      "name": "Mishra's Workshop",
+      "count": 4
+    },
+    {
+      "name": "Mox Emerald",
+      "count": 1
+    },
+    {
+      "name": "Mox Jet",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 2
+    },
+    {
+      "name": "Mox Pearl",
+      "count": 1
+    },
+    {
+      "name": "Mox Ruby",
+      "count": 1
+    },
+    {
+      "name": "Mox Sapphire",
+      "count": 1
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Paradoxical Outcome",
+      "count": 4
+    },
+    {
+      "name": "Phyrexian Metamorph",
+      "count": 4
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 3
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Talon Gates of Madara",
+      "count": 2
+    },
+    {
+      "name": "Tezzeret, Cruel Captain",
+      "count": 1
+    },
+    {
+      "name": "The Fantasticar",
+      "count": 1
+    },
+    {
+      "name": "The One Ring",
+      "count": 4
+    },
+    {
+      "name": "Time Vault",
+      "count": 1
+    },
+    {
+      "name": "Time Walk",
+      "count": 1
+    },
+    {
+      "name": "Tinker",
+      "count": 1
+    },
+    {
+      "name": "Tolarian Academy",
+      "count": 1
+    },
+    {
+      "name": "Trinisphere",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Defense Grid",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 1
+    },
+    {
+      "name": "Hullbreacher",
+      "count": 2
+    },
+    {
+      "name": "Mycosynth Lattice",
+      "count": 1
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "The Fantasticar",
+      "count": 3
+    },
+    {
+      "name": "Unable to Scream",
+      "count": 2
+    },
+    {
+      "name": "Wurmcoil Engine",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "a39612e3630ff125",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 22
+    },
+    "sourceCounts": {
+      "C": 9,
+      "U": 1
+    },
+    "landCount": 12,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "Mishra's Workshop",
+        "count": 4
+      },
+      {
+        "name": "Talon Gates of Madara",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 34,
+      "unresolvedCardNames": [
+        "Ancestral Recall",
+        "Black Lotus",
+        "Mana Crypt",
+        "Mox Emerald",
+        "Mox Jet",
+        "Mox Pearl",
+        "Mox Ruby",
+        "Mox Sapphire",
+        "Time Vault",
+        "Time Walk",
+        "Tinker",
+        "Tolarian Academy"
+      ],
+      "complete": false
+    }
+  },
+  "artCard": "Coveted Jewel"
+}

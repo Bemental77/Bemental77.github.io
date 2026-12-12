@@ -1,0 +1,279 @@
+{
+  "id": "mtgtop8-91687-896386",
+  "format": "vintage",
+  "name": "Jeskai Xerox",
+  "archetype": "Jeskai Xerox",
+  "colors": [
+    "C",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Ancestral Recall",
+    "Bilbo, Thief in the Night",
+    "Black Lotus",
+    "Containment Priest",
+    "Dismember",
+    "Flooded Strand",
+    "Flow State",
+    "Force of Negation",
+    "Force of Will",
+    "Gitaxian Probe",
+    "Karakas",
+    "Lavinia, Azorius Renegade",
+    "Lórien Revealed",
+    "Mental Misstep",
+    "Meticulous Archive",
+    "Misty Rainforest",
+    "Mox Pearl",
+    "Mox Ruby",
+    "Mox Sapphire",
+    "Null Rod",
+    "Polluted Delta",
+    "Ponder",
+    "Prismatic Ending",
+    "Pyroblast",
+    "Ragavan, Nimble Pilferer",
+    "Scalding Tarn",
+    "Soul-Guide Lantern",
+    "Stock Up",
+    "Stony Silence",
+    "Strip Mine",
+    "Swords to Plowshares",
+    "The Tabernacle at Pendrell Vale",
+    "Time Walk",
+    "Tundra",
+    "Urza's Saga",
+    "Vexing Bauble",
+    "Volcanic Island",
+    "Wasteland"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "2026-10-03",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91687&d=896386&f=VI",
+  "mainboard": [
+    {
+      "name": "Ancestral Recall",
+      "count": 1
+    },
+    {
+      "name": "Bilbo, Thief in the Night",
+      "count": 4
+    },
+    {
+      "name": "Black Lotus",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Flow State",
+      "count": 4
+    },
+    {
+      "name": "Force of Negation",
+      "count": 4
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Karakas",
+      "count": 1
+    },
+    {
+      "name": "Lavinia, Azorius Renegade",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 3
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 2
+    },
+    {
+      "name": "Mox Pearl",
+      "count": 1
+    },
+    {
+      "name": "Mox Ruby",
+      "count": 1
+    },
+    {
+      "name": "Mox Sapphire",
+      "count": 1
+    },
+    {
+      "name": "Null Rod",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 3
+    },
+    {
+      "name": "Prismatic Ending",
+      "count": 2
+    },
+    {
+      "name": "Ragavan, Nimble Pilferer",
+      "count": 3
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Stock Up",
+      "count": 1
+    },
+    {
+      "name": "Strip Mine",
+      "count": 1
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 3
+    },
+    {
+      "name": "Time Walk",
+      "count": 1
+    },
+    {
+      "name": "Tundra",
+      "count": 2
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 3
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Containment Priest",
+      "count": 3
+    },
+    {
+      "name": "Dismember",
+      "count": 2
+    },
+    {
+      "name": "Pyroblast",
+      "count": 3
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    },
+    {
+      "name": "Stony Silence",
+      "count": 2
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 1
+    },
+    {
+      "name": "The Tabernacle at Pendrell Vale",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "905cf8b3e3129cee",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 37,
+      "W": 6,
+      "R": 3
+    },
+    "sourceCounts": {
+      "W": 4,
+      "U": 6,
+      "C": 6,
+      "R": 3
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "U",
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Wasteland",
+        "count": 4
+      },
+      {
+        "name": "Volcanic Island",
+        "count": 3
+      },
+      {
+        "name": "Misty Rainforest",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 26,
+      "totalCardCount": 32,
+      "unresolvedCardNames": [
+        "Ancestral Recall",
+        "Black Lotus",
+        "Mox Pearl",
+        "Mox Ruby",
+        "Mox Sapphire",
+        "Time Walk"
+      ],
+      "complete": false
+    }
+  },
+  "artCard": "Force of Will"
+}

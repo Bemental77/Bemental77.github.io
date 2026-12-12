@@ -1,0 +1,462 @@
+{
+  "id": "archidekt-2964892",
+  "format": "paupercommander",
+  "name": "Bladewing",
+  "archetype": "Bladewing",
+  "colors": [
+    "B",
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arcane Signet",
+    "Arms of Hadar",
+    "Bhaal's Invoker",
+    "Big Score",
+    "Bitter Reunion",
+    "Bladewing the Risen",
+    "Bloodfell Caves",
+    "Bog Witch",
+    "Bojuka Bog",
+    "Bonder's Ornament",
+    "Breath Weapon",
+    "Carnelian Orb of Dragonkind",
+    "Cast Down",
+    "Cathartic Reunion",
+    "Changeling Outcast",
+    "Charcoal Diamond",
+    "Chardalyn Dragon",
+    "Cinder Barrens",
+    "Command Tower",
+    "Crashing Drawbridge",
+    "Crypt Rats",
+    "Discerning Taste",
+    "Draconic Roar",
+    "Dragon Egg",
+    "Dragon Hatchling",
+    "Dragonlord's Servant",
+    "Drossforge Bridge",
+    "Evincar's Justice",
+    "Exhume",
+    "Faithless Looting",
+    "Fang Dragon",
+    "Feed the Swarm",
+    "Feign Death",
+    "Fellwar Stone",
+    "Fiery Cannonade",
+    "Fire Diamond",
+    "Fling",
+    "Furnace Whelp",
+    "Iron Myr",
+    "Jaded Sell-Sword",
+    "Kaya's Ghostform",
+    "Leaden Myr",
+    "Lightning Bolt",
+    "Mountain",
+    "Night's Whisper",
+    "Nightscape Familiar",
+    "Ornithopter of Paradise",
+    "Oubliette",
+    "Path of Ancestry",
+    "Pestilence",
+    "Plundering Barbarian",
+    "Plundering Predator",
+    "Pyroblast",
+    "Rakdos Carnarium",
+    "Rakdos Guildgate",
+    "Rakdos Signet",
+    "Ransack the Lab",
+    "Rapacious Dragon",
+    "Reckless Barbarian",
+    "Red Elemental Blast",
+    "Scion of Ugin",
+    "Sign in Blood",
+    "Snuff Out",
+    "Sparktongue Dragon",
+    "Summon Undead",
+    "Swamp",
+    "Syphon Mind",
+    "Terminate",
+    "Thunderous Wrath",
+    "Tiamat's Fanatics",
+    "Tocasia's Dig Site",
+    "Tramway Station",
+    "Undying Evil",
+    "Undying Malice",
+    "Unexpected Windfall",
+    "Universal Automaton",
+    "Venomous Changeling",
+    "Young Red Dragon"
+  ],
+  "event": "Archidekt",
+  "date": "2023-04-17",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/2964892",
+  "mainboard": [
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Arms of Hadar",
+      "count": 1
+    },
+    {
+      "name": "Bhaal's Invoker",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Bitter Reunion",
+      "count": 1
+    },
+    {
+      "name": "Bloodfell Caves",
+      "count": 1
+    },
+    {
+      "name": "Bog Witch",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Breath Weapon",
+      "count": 1
+    },
+    {
+      "name": "Carnelian Orb of Dragonkind",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Cathartic Reunion",
+      "count": 1
+    },
+    {
+      "name": "Changeling Outcast",
+      "count": 1
+    },
+    {
+      "name": "Charcoal Diamond",
+      "count": 1
+    },
+    {
+      "name": "Chardalyn Dragon",
+      "count": 1
+    },
+    {
+      "name": "Cinder Barrens",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Crashing Drawbridge",
+      "count": 1
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 1
+    },
+    {
+      "name": "Discerning Taste",
+      "count": 1
+    },
+    {
+      "name": "Draconic Roar",
+      "count": 1
+    },
+    {
+      "name": "Dragon Egg",
+      "count": 1
+    },
+    {
+      "name": "Dragon Hatchling",
+      "count": 1
+    },
+    {
+      "name": "Dragonlord's Servant",
+      "count": 1
+    },
+    {
+      "name": "Drossforge Bridge",
+      "count": 1
+    },
+    {
+      "name": "Evincar's Justice",
+      "count": 1
+    },
+    {
+      "name": "Exhume",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Fang Dragon",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Feign Death",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Fiery Cannonade",
+      "count": 1
+    },
+    {
+      "name": "Fire Diamond",
+      "count": 1
+    },
+    {
+      "name": "Fling",
+      "count": 1
+    },
+    {
+      "name": "Furnace Whelp",
+      "count": 1
+    },
+    {
+      "name": "Iron Myr",
+      "count": 1
+    },
+    {
+      "name": "Jaded Sell-Sword",
+      "count": 1
+    },
+    {
+      "name": "Kaya's Ghostform",
+      "count": 1
+    },
+    {
+      "name": "Leaden Myr",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 12
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Nightscape Familiar",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Oubliette",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Plundering Barbarian",
+      "count": 1
+    },
+    {
+      "name": "Plundering Predator",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Carnarium",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Signet",
+      "count": 1
+    },
+    {
+      "name": "Ransack the Lab",
+      "count": 1
+    },
+    {
+      "name": "Rapacious Dragon",
+      "count": 1
+    },
+    {
+      "name": "Reckless Barbarian",
+      "count": 1
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Scion of Ugin",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Sparktongue Dragon",
+      "count": 1
+    },
+    {
+      "name": "Summon Undead",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 12
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "Terminate",
+      "count": 1
+    },
+    {
+      "name": "Thunderous Wrath",
+      "count": 1
+    },
+    {
+      "name": "Tiamat's Fanatics",
+      "count": 1
+    },
+    {
+      "name": "Tocasia's Dig Site",
+      "count": 1
+    },
+    {
+      "name": "Tramway Station",
+      "count": 1
+    },
+    {
+      "name": "Undying Evil",
+      "count": 1
+    },
+    {
+      "name": "Undying Malice",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Universal Automaton",
+      "count": 1
+    },
+    {
+      "name": "Venomous Changeling",
+      "count": 1
+    },
+    {
+      "name": "Young Red Dragon",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Bladewing the Risen",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by talisker"
+  ],
+  "hash": "b4d444e4c27c92ab",
+  "viewCount": 1339,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "B": 28,
+      "R": 36
+    },
+    "sourceCounts": {
+      "B": 19,
+      "R": 18,
+      "C": 1
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 12
+      },
+      {
+        "name": "Swamp",
+        "count": 12
+      },
+      {
+        "name": "Bloodfell Caves",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 77,
+      "totalCardCount": 77,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Fang Dragon"
+}

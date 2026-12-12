@@ -1,0 +1,243 @@
+{
+  "id": "mtgtop8-91220-892818",
+  "format": "legacy",
+  "name": "Mississippi River",
+  "archetype": "Mississippi River",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aminatou's Augury",
+    "Ancient Tomb",
+    "Apex Devastator",
+    "Blast Zone",
+    "Boseiju, Who Endures",
+    "Call Forth the Tempest",
+    "Creative Technique",
+    "Crystal Vein",
+    "Dwarven Ruins",
+    "Emergent Ultimatum",
+    "Emrakul, the Aeons Torn",
+    "Etali, Primal Conqueror",
+    "Forest",
+    "Fury",
+    "Hickory Woodlot",
+    "Ingot Chewer",
+    "Karakas",
+    "Kogla and Yidaro",
+    "Leyline of the Void",
+    "Maelstrom Wanderer",
+    "Mossfire Valley",
+    "Mountain",
+    "Petrified Hamlet",
+    "Sandstone Needle",
+    "Taiga",
+    "Throes of Chaos",
+    "Tibalt's Trickery",
+    "Tinder Farm",
+    "Trumpeting Carnosaur",
+    "Violent Outburst"
+  ],
+  "event": "Charlotte League Season 3 Week 12 @ Parker Banner Kent Wayne (Cornelius, NC)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91220&d=892818&f=LE",
+  "mainboard": [
+    {
+      "name": "Aminatou's Augury",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Apex Devastator",
+      "count": 4
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 3
+    },
+    {
+      "name": "Call Forth the Tempest",
+      "count": 1
+    },
+    {
+      "name": "Creative Technique",
+      "count": 4
+    },
+    {
+      "name": "Crystal Vein",
+      "count": 2
+    },
+    {
+      "name": "Dwarven Ruins",
+      "count": 4
+    },
+    {
+      "name": "Emergent Ultimatum",
+      "count": 2
+    },
+    {
+      "name": "Emrakul, the Aeons Torn",
+      "count": 2
+    },
+    {
+      "name": "Etali, Primal Conqueror",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Hickory Woodlot",
+      "count": 1
+    },
+    {
+      "name": "Maelstrom Wanderer",
+      "count": 2
+    },
+    {
+      "name": "Mossfire Valley",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 3
+    },
+    {
+      "name": "Sandstone Needle",
+      "count": 4
+    },
+    {
+      "name": "Taiga",
+      "count": 1
+    },
+    {
+      "name": "Throes of Chaos",
+      "count": 4
+    },
+    {
+      "name": "Tibalt's Trickery",
+      "count": 3
+    },
+    {
+      "name": "Tinder Farm",
+      "count": 2
+    },
+    {
+      "name": "Trumpeting Carnosaur",
+      "count": 2
+    },
+    {
+      "name": "Violent Outburst",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Blast Zone",
+      "count": 1
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Fury",
+      "count": 1
+    },
+    {
+      "name": "Ingot Chewer",
+      "count": 2
+    },
+    {
+      "name": "Karakas",
+      "count": 1
+    },
+    {
+      "name": "Kogla and Yidaro",
+      "count": 1
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 4
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 1
+    },
+    {
+      "name": "Tibalt's Trickery",
+      "count": 1
+    },
+    {
+      "name": "Trumpeting Carnosaur",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "f9b35959fb412e36",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 8,
+      "G": 20,
+      "R": 26,
+      "B": 4
+    },
+    "sourceCounts": {
+      "C": 9,
+      "G": 10,
+      "R": 14
+    },
+    "landCount": 30,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "Dwarven Ruins",
+        "count": 4
+      },
+      {
+        "name": "Mossfire Valley",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Emrakul, the Aeons Torn"
+}

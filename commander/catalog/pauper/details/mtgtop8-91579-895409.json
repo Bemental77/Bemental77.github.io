@@ -1,0 +1,208 @@
+{
+  "id": "mtgtop8-91579-895409",
+  "format": "pauper",
+  "name": "Dimir Control",
+  "archetype": "Dimir Control",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Annul",
+    "Arms of Hadar",
+    "Augur of Bolas",
+    "Baleful Strix",
+    "Blue Elemental Blast",
+    "Bojuka Bog",
+    "Brainstorm",
+    "Cast Down",
+    "Contaminated Aquifer",
+    "Counterspell",
+    "Dispel",
+    "Extract a Confession",
+    "Faerie Seer",
+    "Foreboding Landscape",
+    "Hydroblast",
+    "Island",
+    "Lórien Revealed",
+    "Moon-Circuit Hacker",
+    "Mukotai Ambusher",
+    "Murmuring Mystic",
+    "Ninja of the Deep Hours",
+    "Relic of Progenitus",
+    "Snuff Out",
+    "Spellstutter Sprite",
+    "Steel Sabotage",
+    "Swamp",
+    "Thorn of the Black Rose"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 11,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91579&d=895409&f=PAU",
+  "mainboard": [
+    {
+      "name": "Arms of Hadar",
+      "count": 1
+    },
+    {
+      "name": "Augur of Bolas",
+      "count": 2
+    },
+    {
+      "name": "Baleful Strix",
+      "count": 4
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Cast Down",
+      "count": 3
+    },
+    {
+      "name": "Contaminated Aquifer",
+      "count": 4
+    },
+    {
+      "name": "Counterspell",
+      "count": 4
+    },
+    {
+      "name": "Dispel",
+      "count": 2
+    },
+    {
+      "name": "Extract a Confession",
+      "count": 1
+    },
+    {
+      "name": "Faerie Seer",
+      "count": 3
+    },
+    {
+      "name": "Foreboding Landscape",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 10
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 4
+    },
+    {
+      "name": "Moon-Circuit Hacker",
+      "count": 1
+    },
+    {
+      "name": "Mukotai Ambusher",
+      "count": 1
+    },
+    {
+      "name": "Ninja of the Deep Hours",
+      "count": 2
+    },
+    {
+      "name": "Snuff Out",
+      "count": 4
+    },
+    {
+      "name": "Spellstutter Sprite",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 3
+    },
+    {
+      "name": "Arms of Hadar",
+      "count": 1
+    },
+    {
+      "name": "Blue Elemental Blast",
+      "count": 2
+    },
+    {
+      "name": "Hydroblast",
+      "count": 4
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 2
+    },
+    {
+      "name": "Steel Sabotage",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "4d1c77507330f835",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 16,
+      "U": 38
+    },
+    "sourceCounts": {
+      "B": 6,
+      "U": 14,
+      "C": 2
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 10
+      },
+      {
+        "name": "Contaminated Aquifer",
+        "count": 4
+      },
+      {
+        "name": "Foreboding Landscape",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lórien Revealed"
+}

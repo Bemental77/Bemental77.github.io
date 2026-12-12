@@ -1,0 +1,222 @@
+{
+  "id": "mtgtop8-89899-882212",
+  "format": "pioneer",
+  "name": "Selesnya Aggro",
+  "archetype": "Selesnya Aggro",
+  "colors": [
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abandoned Air Temple",
+    "Archon of Emeria",
+    "Aven Interrupter",
+    "Badgermole Cub",
+    "Beza, the Bounding Spring",
+    "Branchloft Pathway",
+    "Brushland",
+    "Castle Ardenvale",
+    "Clarion Conqueror",
+    "Collected Company",
+    "Elesh Norn, Mother of Machines",
+    "Elspeth, Storm Slayer",
+    "Elvish Mystic",
+    "Enduring Innocence",
+    "Germination Practicum",
+    "Llanowar Elves",
+    "Origin of Metalbending",
+    "Ouroboroid",
+    "Plains",
+    "Professor of Symbology",
+    "Razorverge Thicket",
+    "Seam Rip",
+    "Selfless Spirit",
+    "Skyclave Apparition",
+    "Soulless Jailer",
+    "Starting Town",
+    "Temple Garden",
+    "The Wandering Emperor",
+    "Voice of Resurgence",
+    "Werefox Bodyguard"
+  ],
+  "event": "ONLINE 25th @ Pioneer Spark",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89899&d=882212&f=PI",
+  "mainboard": [
+    {
+      "name": "Abandoned Air Temple",
+      "count": 3
+    },
+    {
+      "name": "Archon of Emeria",
+      "count": 3
+    },
+    {
+      "name": "Aven Interrupter",
+      "count": 3
+    },
+    {
+      "name": "Badgermole Cub",
+      "count": 4
+    },
+    {
+      "name": "Branchloft Pathway",
+      "count": 2
+    },
+    {
+      "name": "Brushland",
+      "count": 4
+    },
+    {
+      "name": "Collected Company",
+      "count": 4
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 4
+    },
+    {
+      "name": "Enduring Innocence",
+      "count": 4
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 4
+    },
+    {
+      "name": "Ouroboroid",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 3
+    },
+    {
+      "name": "Professor of Symbology",
+      "count": 4
+    },
+    {
+      "name": "Razorverge Thicket",
+      "count": 4
+    },
+    {
+      "name": "Skyclave Apparition",
+      "count": 4
+    },
+    {
+      "name": "Starting Town",
+      "count": 2
+    },
+    {
+      "name": "Temple Garden",
+      "count": 4
+    },
+    {
+      "name": "Voice of Resurgence",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Aven Interrupter",
+      "count": 1
+    },
+    {
+      "name": "Beza, the Bounding Spring",
+      "count": 1
+    },
+    {
+      "name": "Castle Ardenvale",
+      "count": 1
+    },
+    {
+      "name": "Clarion Conqueror",
+      "count": 1
+    },
+    {
+      "name": "Elesh Norn, Mother of Machines",
+      "count": 1
+    },
+    {
+      "name": "Elspeth, Storm Slayer",
+      "count": 1
+    },
+    {
+      "name": "Germination Practicum",
+      "count": 1
+    },
+    {
+      "name": "Origin of Metalbending",
+      "count": 1
+    },
+    {
+      "name": "Seam Rip",
+      "count": 3
+    },
+    {
+      "name": "Selfless Spirit",
+      "count": 1
+    },
+    {
+      "name": "Soulless Jailer",
+      "count": 1
+    },
+    {
+      "name": "The Wandering Emperor",
+      "count": 1
+    },
+    {
+      "name": "Werefox Bodyguard",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "c9895c97ae6d6046",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 31,
+      "G": 22
+    },
+    "sourceCounts": {
+      "W": 16,
+      "G": 10
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Brushland",
+        "count": 4
+      },
+      {
+        "name": "Razorverge Thicket",
+        "count": 4
+      },
+      {
+        "name": "Temple Garden",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Collected Company"
+}

@@ -1,0 +1,215 @@
+{
+  "id": "mtgtop8-91320-893558",
+  "format": "legacy",
+  "name": "Ux Tron",
+  "archetype": "Ux Tron",
+  "colors": [
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Engineered Explosives",
+    "Ensnaring Bridge",
+    "Force of Negation",
+    "Force of Will",
+    "Giant's Boulder",
+    "Invasion Submersible",
+    "Island",
+    "Karn, the Great Creator",
+    "Kozilek's Command",
+    "Lórien Revealed",
+    "Mycosynth Lattice",
+    "Petrified Hamlet",
+    "Planar Nexus",
+    "Prismatic Ending",
+    "Rest in Peace",
+    "Sink into Stupor",
+    "Stock Up",
+    "Swords to Plowshares",
+    "The One Ring",
+    "Thundertrap Trainer",
+    "Tormod's Crypt",
+    "Triumph of Saint Katherine",
+    "Tundra",
+    "Ugin, Eye of the Storms",
+    "Urza's Mine",
+    "Urza's Power Plant",
+    "Urza's Tower"
+  ],
+  "event": "Win-a-Dual @ The Warp (Havant, UK)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91320&d=893558&f=LE",
+  "mainboard": [
+    {
+      "name": "Force of Negation",
+      "count": 3
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Giant's Boulder",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Karn, the Great Creator",
+      "count": 4
+    },
+    {
+      "name": "Kozilek's Command",
+      "count": 4
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 2
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 4
+    },
+    {
+      "name": "Planar Nexus",
+      "count": 4
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 2
+    },
+    {
+      "name": "Stock Up",
+      "count": 4
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 3
+    },
+    {
+      "name": "The One Ring",
+      "count": 3
+    },
+    {
+      "name": "Thundertrap Trainer",
+      "count": 4
+    },
+    {
+      "name": "Tundra",
+      "count": 2
+    },
+    {
+      "name": "Ugin, Eye of the Storms",
+      "count": 2
+    },
+    {
+      "name": "Urza's Mine",
+      "count": 3
+    },
+    {
+      "name": "Urza's Power Plant",
+      "count": 3
+    },
+    {
+      "name": "Urza's Tower",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Engineered Explosives",
+      "count": 1
+    },
+    {
+      "name": "Ensnaring Bridge",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Invasion Submersible",
+      "count": 1
+    },
+    {
+      "name": "Mycosynth Lattice",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Ending",
+      "count": 2
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 3
+    },
+    {
+      "name": "The One Ring",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    },
+    {
+      "name": "Triumph of Saint Katherine",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "8c0394ab402bee69",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 30,
+      "C": 8,
+      "W": 3
+    },
+    "sourceCounts": {
+      "U": 3,
+      "C": 14,
+      "W": 2
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Petrified Hamlet",
+        "count": 4
+      },
+      {
+        "name": "Planar Nexus",
+        "count": 4
+      },
+      {
+        "name": "Urza's Tower",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ugin, Eye of the Storms"
+}

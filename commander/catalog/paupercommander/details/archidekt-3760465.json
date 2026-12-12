@@ -1,0 +1,513 @@
+{
+  "id": "archidekt-3760465",
+  "format": "paupercommander",
+  "name": "Rebbeca & Esior Pauper EDH Artifacts (pEDH)",
+  "archetype": "Rebbeca & Esior Pauper EDH Artifacts (pEDH)",
+  "colors": [
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Afterlife",
+    "Ancient Den",
+    "Angelic Renewal",
+    "Antler Skulkin",
+    "Ash Barrens",
+    "Ashnod's Transmogrant",
+    "Azorius Chancery",
+    "Bant Panorama",
+    "Benevolent Blessing",
+    "Biblioplex Assistant",
+    "Blinding Souleater",
+    "Bonder's Ornament",
+    "Cave of Temptation",
+    "Cho-Manno's Blessing",
+    "Chrome Courier",
+    "Clockwork Gnomes",
+    "Cloudheath Drake",
+    "Combat Courier",
+    "Command Tower",
+    "Counterspell",
+    "Crashing Drawbridge",
+    "Crib Swap",
+    "Darksteel Citadel",
+    "Deep Analysis",
+    "Desert",
+    "Diplomatic Immunity",
+    "Dispeller's Capsule",
+    "Dizzy Spell",
+    "Dragonfly Suit",
+    "Drift of Phantasms",
+    "Esper Panorama",
+    "Etherium Sculptor",
+    "Etherium Spinner",
+    "Evolving Wilds",
+    "Exile",
+    "Expedition Map",
+    "Fade Away",
+    "Faerie Mechanist",
+    "Fall from Favor",
+    "Foundry Inspector",
+    "Ghostly Flicker",
+    "Glacian, Powerstone Engineer",
+    "Goblin Firebomb",
+    "Golem Foundry",
+    "Haunted Fengraf",
+    "Island",
+    "Lonely Sandbar",
+    "Maelstrom Colossus",
+    "Mind Stone",
+    "Mirrorshell Crab",
+    "Mnemonic Sphere",
+    "Moonsnare Prototype",
+    "Muddle the Mixture",
+    "Myr Enforcer",
+    "Network Terminal",
+    "Neurok Stealthsuit",
+    "Oblivion Ring",
+    "Origin Spellbomb",
+    "Paragon of Modernity",
+    "Pilgrim's Eye",
+    "Plains",
+    "Porcelain Legionnaire",
+    "Quicksand",
+    "Razor Golem",
+    "Razortide Bridge",
+    "Rebbec, Architect of Ascension",
+    "Relic of Progenitus",
+    "Reprisal",
+    "Saiba Trespassers",
+    "Sanctum Gargoyle",
+    "Scaretiller",
+    "Seat of the Synod",
+    "Secluded Steppe",
+    "Skybridge Towers",
+    "Skyscanner",
+    "Sojourner's Companion",
+    "Spire Golem",
+    "Staunch Throneguard",
+    "Terminal Moraine",
+    "Thoughtcast",
+    "Tormod's Cryptkeeper",
+    "Trinket Mage",
+    "Unstable Obelisk",
+    "Urza's Mine",
+    "Urza's Power Plant",
+    "Urza's Tower",
+    "Watchwing Scarecrow",
+    "Whispersilk Cloak"
+  ],
+  "event": "Archidekt",
+  "date": "2024-10-22",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/3760465",
+  "mainboard": [
+    {
+      "name": "Afterlife",
+      "count": 1
+    },
+    {
+      "name": "Ancient Den",
+      "count": 1
+    },
+    {
+      "name": "Angelic Renewal",
+      "count": 1
+    },
+    {
+      "name": "Antler Skulkin",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Ashnod's Transmogrant",
+      "count": 1
+    },
+    {
+      "name": "Azorius Chancery",
+      "count": 1
+    },
+    {
+      "name": "Bant Panorama",
+      "count": 1
+    },
+    {
+      "name": "Benevolent Blessing",
+      "count": 1
+    },
+    {
+      "name": "Biblioplex Assistant",
+      "count": 1
+    },
+    {
+      "name": "Blinding Souleater",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Cave of Temptation",
+      "count": 1
+    },
+    {
+      "name": "Cho-Manno's Blessing",
+      "count": 1
+    },
+    {
+      "name": "Chrome Courier",
+      "count": 1
+    },
+    {
+      "name": "Clockwork Gnomes",
+      "count": 1
+    },
+    {
+      "name": "Cloudheath Drake",
+      "count": 1
+    },
+    {
+      "name": "Combat Courier",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Crashing Drawbridge",
+      "count": 1
+    },
+    {
+      "name": "Crib Swap",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Desert",
+      "count": 1
+    },
+    {
+      "name": "Diplomatic Immunity",
+      "count": 1
+    },
+    {
+      "name": "Dispeller's Capsule",
+      "count": 1
+    },
+    {
+      "name": "Dizzy Spell",
+      "count": 1
+    },
+    {
+      "name": "Dragonfly Suit",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 1
+    },
+    {
+      "name": "Esper Panorama",
+      "count": 1
+    },
+    {
+      "name": "Etherium Sculptor",
+      "count": 1
+    },
+    {
+      "name": "Etherium Spinner",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Exile",
+      "count": 1
+    },
+    {
+      "name": "Expedition Map",
+      "count": 1
+    },
+    {
+      "name": "Fade Away",
+      "count": 1
+    },
+    {
+      "name": "Faerie Mechanist",
+      "count": 1
+    },
+    {
+      "name": "Fall from Favor",
+      "count": 1
+    },
+    {
+      "name": "Foundry Inspector",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Goblin Firebomb",
+      "count": 1
+    },
+    {
+      "name": "Golem Foundry",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 7
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Maelstrom Colossus",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mirrorshell Crab",
+      "count": 1
+    },
+    {
+      "name": "Mnemonic Sphere",
+      "count": 1
+    },
+    {
+      "name": "Moonsnare Prototype",
+      "count": 1
+    },
+    {
+      "name": "Muddle the Mixture",
+      "count": 1
+    },
+    {
+      "name": "Myr Enforcer",
+      "count": 1
+    },
+    {
+      "name": "Network Terminal",
+      "count": 1
+    },
+    {
+      "name": "Neurok Stealthsuit",
+      "count": 1
+    },
+    {
+      "name": "Oblivion Ring",
+      "count": 1
+    },
+    {
+      "name": "Origin Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Paragon of Modernity",
+      "count": 1
+    },
+    {
+      "name": "Pilgrim's Eye",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 7
+    },
+    {
+      "name": "Porcelain Legionnaire",
+      "count": 1
+    },
+    {
+      "name": "Quicksand",
+      "count": 1
+    },
+    {
+      "name": "Razor Golem",
+      "count": 1
+    },
+    {
+      "name": "Razortide Bridge",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 1
+    },
+    {
+      "name": "Reprisal",
+      "count": 1
+    },
+    {
+      "name": "Saiba Trespassers",
+      "count": 1
+    },
+    {
+      "name": "Sanctum Gargoyle",
+      "count": 1
+    },
+    {
+      "name": "Scaretiller",
+      "count": 1
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 1
+    },
+    {
+      "name": "Secluded Steppe",
+      "count": 1
+    },
+    {
+      "name": "Skybridge Towers",
+      "count": 1
+    },
+    {
+      "name": "Skyscanner",
+      "count": 1
+    },
+    {
+      "name": "Sojourner's Companion",
+      "count": 1
+    },
+    {
+      "name": "Spire Golem",
+      "count": 1
+    },
+    {
+      "name": "Staunch Throneguard",
+      "count": 1
+    },
+    {
+      "name": "Terminal Moraine",
+      "count": 1
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Cryptkeeper",
+      "count": 1
+    },
+    {
+      "name": "Trinket Mage",
+      "count": 1
+    },
+    {
+      "name": "Unstable Obelisk",
+      "count": 1
+    },
+    {
+      "name": "Urza's Mine",
+      "count": 1
+    },
+    {
+      "name": "Urza's Power Plant",
+      "count": 1
+    },
+    {
+      "name": "Urza's Tower",
+      "count": 1
+    },
+    {
+      "name": "Watchwing Scarecrow",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Glacian, Powerstone Engineer",
+      "count": 1
+    },
+    {
+      "name": "Rebbec, Architect of Ascension",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by mnuk90"
+  ],
+  "hash": "16e6fa09c1ec3e94",
+  "viewCount": 1729,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 14,
+      "U": 23
+    },
+    "sourceCounts": {
+      "W": 12,
+      "C": 11,
+      "U": 12
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "W",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 7
+      },
+      {
+        "name": "Plains",
+        "count": 7
+      },
+      {
+        "name": "Ancient Den",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 86,
+      "totalCardCount": 86,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Maelstrom Colossus"
+}

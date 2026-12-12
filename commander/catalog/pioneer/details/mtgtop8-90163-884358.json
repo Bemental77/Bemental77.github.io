@@ -1,0 +1,208 @@
+{
+  "id": "mtgtop8-90163-884358",
+  "format": "pioneer",
+  "name": "Devotion to Simic",
+  "archetype": "Devotion to Simic",
+  "colors": [
+    "B",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Badgermole Cub",
+    "Barkchannel Pathway",
+    "Boseiju, Who Endures",
+    "Botanical Sanctum",
+    "Breeding Pool",
+    "Craterhoof Behemoth",
+    "Dundoolin Weaver",
+    "Elder Gargaroth",
+    "Elvish Mystic",
+    "Enduring Vitality",
+    "Fiend Artisan",
+    "Forest",
+    "Formidable Speaker",
+    "Gather Courage",
+    "Haywire Mite",
+    "Keen-Eyed Curator",
+    "Kraul Harpooner",
+    "Llanowar Elves",
+    "Nature's Rhythm",
+    "Nykthos, Shrine to Nyx",
+    "Quantum Riddler",
+    "Shang-Chi, Master of Kung Fu",
+    "Surrak, Elusive Hunter",
+    "Tail Swipe",
+    "The Unbeatable Squirrel Girl",
+    "Unable to Scream",
+    "Yavimaya Coast"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 16,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90163&d=884358&f=PI",
+  "mainboard": [
+    {
+      "name": "Badgermole Cub",
+      "count": 4
+    },
+    {
+      "name": "Barkchannel Pathway",
+      "count": 3
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 2
+    },
+    {
+      "name": "Botanical Sanctum",
+      "count": 4
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 4
+    },
+    {
+      "name": "Craterhoof Behemoth",
+      "count": 1
+    },
+    {
+      "name": "Dundoolin Weaver",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 4
+    },
+    {
+      "name": "Enduring Vitality",
+      "count": 4
+    },
+    {
+      "name": "Fiend Artisan",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 2
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 2
+    },
+    {
+      "name": "Keen-Eyed Curator",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 4
+    },
+    {
+      "name": "Nature's Rhythm",
+      "count": 4
+    },
+    {
+      "name": "Nykthos, Shrine to Nyx",
+      "count": 3
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 4
+    },
+    {
+      "name": "Shang-Chi, Master of Kung Fu",
+      "count": 4
+    },
+    {
+      "name": "The Unbeatable Squirrel Girl",
+      "count": 1
+    },
+    {
+      "name": "Yavimaya Coast",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Elder Gargaroth",
+      "count": 2
+    },
+    {
+      "name": "Gather Courage",
+      "count": 2
+    },
+    {
+      "name": "Haywire Mite",
+      "count": 1
+    },
+    {
+      "name": "Keen-Eyed Curator",
+      "count": 3
+    },
+    {
+      "name": "Kraul Harpooner",
+      "count": 1
+    },
+    {
+      "name": "Surrak, Elusive Hunter",
+      "count": 2
+    },
+    {
+      "name": "Tail Swipe",
+      "count": 1
+    },
+    {
+      "name": "Unable to Scream",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "d6cde53096e8e630",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 51,
+      "B": 8,
+      "U": 8
+    },
+    "sourceCounts": {
+      "G": 15,
+      "U": 11
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Botanical Sanctum",
+        "count": 4
+      },
+      {
+        "name": "Breeding Pool",
+        "count": 4
+      },
+      {
+        "name": "Yavimaya Coast",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Craterhoof Behemoth"
+}

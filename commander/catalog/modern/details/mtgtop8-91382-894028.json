@@ -1,0 +1,250 @@
+{
+  "id": "mtgtop8-91382-894028",
+  "format": "modern",
+  "name": "4/5c Birthing Ritual Value",
+  "archetype": "4/5c Birthing Ritual Value",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aang, Swift Savior",
+    "Acidic Slime",
+    "Birthing Ritual",
+    "Boseiju, Who Endures",
+    "Breeding Pool",
+    "Clarion Conqueror",
+    "Elesh Norn, Mother of Machines",
+    "Endurance",
+    "Flooded Strand",
+    "Force of Negation",
+    "Forest",
+    "Foundation Breaker",
+    "Hallowed Fountain",
+    "Hedge Maze",
+    "Island",
+    "Leyline Binding",
+    "Lush Portico",
+    "Misty Rainforest",
+    "Mystical Dispute",
+    "Obsidian Charmaw",
+    "Omnath, Locus of Creation",
+    "Plains",
+    "Quantum Riddler",
+    "Rough / Tumble",
+    "Sacred Foundry",
+    "Shardless Agent",
+    "Solitude",
+    "Steam Vents",
+    "Subtlety",
+    "Superior Spider-Man",
+    "Windswept Heath",
+    "Witch Enchanter",
+    "Xander's Lounge"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 7,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91382&d=894028&f=MO",
+  "mainboard": [
+    {
+      "name": "Aang, Swift Savior",
+      "count": 3
+    },
+    {
+      "name": "Acidic Slime",
+      "count": 1
+    },
+    {
+      "name": "Birthing Ritual",
+      "count": 4
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 1
+    },
+    {
+      "name": "Clarion Conqueror",
+      "count": 1
+    },
+    {
+      "name": "Elesh Norn, Mother of Machines",
+      "count": 1
+    },
+    {
+      "name": "Endurance",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 1
+    },
+    {
+      "name": "Hedge Maze",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Leyline Binding",
+      "count": 3
+    },
+    {
+      "name": "Lush Portico",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 4
+    },
+    {
+      "name": "Omnath, Locus of Creation",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 4
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 2
+    },
+    {
+      "name": "Shardless Agent",
+      "count": 4
+    },
+    {
+      "name": "Solitude",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 1
+    },
+    {
+      "name": "Subtlety",
+      "count": 3
+    },
+    {
+      "name": "Superior Spider-Man",
+      "count": 1
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 2
+    },
+    {
+      "name": "Witch Enchanter",
+      "count": 2
+    },
+    {
+      "name": "Xander's Lounge",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Clarion Conqueror",
+      "count": 1
+    },
+    {
+      "name": "Foundation Breaker",
+      "count": 3
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 4
+    },
+    {
+      "name": "Obsidian Charmaw",
+      "count": 4
+    },
+    {
+      "name": "Rough / Tumble",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "a80cbdfb2b991377",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 22,
+      "U": 30,
+      "G": 16,
+      "R": 4,
+      "B": 1
+    },
+    "sourceCounts": {
+      "G": 5,
+      "U": 5,
+      "W": 5,
+      "R": 3
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "G",
+      "U",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Misty Rainforest",
+        "count": 4
+      },
+      {
+        "name": "Sacred Foundry",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 29,
+      "totalCardCount": 29,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Leyline Binding"
+}

@@ -1,0 +1,165 @@
+{
+  "id": "mtgtop8-91681-896342",
+  "format": "pauper",
+  "name": "Madness Burn",
+  "archetype": "Madness Burn",
+  "colors": [
+    "B",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Cast into the Fire",
+    "End the Festivities",
+    "Faithless Looting",
+    "Fiery Cannonade",
+    "Fiery Temper",
+    "Fireblast",
+    "Grab the Prize",
+    "Guttersnipe",
+    "Highway Robbery",
+    "Kessig Flamebreather",
+    "Lava Dart",
+    "Lightning Bolt",
+    "Mountain",
+    "Pyroblast",
+    "Red Elemental Blast",
+    "Sneaky Snacker",
+    "Tormod's Crypt",
+    "Vandalblast",
+    "Voldaren Epicure"
+  ],
+  "event": "League Finals @ FriendZone Lounge (Aveiro, Portugal)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91681&d=896342&f=PAU",
+  "mainboard": [
+    {
+      "name": "Faithless Looting",
+      "count": 3
+    },
+    {
+      "name": "Fiery Temper",
+      "count": 4
+    },
+    {
+      "name": "Fireblast",
+      "count": 3
+    },
+    {
+      "name": "Grab the Prize",
+      "count": 4
+    },
+    {
+      "name": "Guttersnipe",
+      "count": 3
+    },
+    {
+      "name": "Highway Robbery",
+      "count": 4
+    },
+    {
+      "name": "Kessig Flamebreather",
+      "count": 4
+    },
+    {
+      "name": "Lava Dart",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 18
+    },
+    {
+      "name": "Sneaky Snacker",
+      "count": 4
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    },
+    {
+      "name": "Voldaren Epicure",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Cast into the Fire",
+      "count": 2
+    },
+    {
+      "name": "End the Festivities",
+      "count": 2
+    },
+    {
+      "name": "Fiery Cannonade",
+      "count": 2
+    },
+    {
+      "name": "Fireblast",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 3
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 3
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    },
+    {
+      "name": "Vandalblast",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "553effcc092d65da",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 44,
+      "U": 4,
+      "B": 4
+    },
+    "sourceCounts": {
+      "R": 18
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 18
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 13,
+      "totalCardCount": 13,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Fireblast"
+}

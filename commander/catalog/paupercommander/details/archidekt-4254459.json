@@ -1,0 +1,455 @@
+{
+  "id": "archidekt-4254459",
+  "format": "paupercommander",
+  "name": "Satyr Enchantments deck",
+  "archetype": "Satyr Enchantments deck",
+  "colors": [
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancestral Mask",
+    "Angelic Renewal",
+    "Arcane Signet",
+    "Arctic Treeline",
+    "Armadillo Cloak",
+    "Arrest",
+    "Asha's Favor",
+    "Aura Gnarlid",
+    "Auramancer",
+    "Benevolent Blessing",
+    "Blacksmith's Skill",
+    "Blossoming Sands",
+    "Command Tower",
+    "Cultivate",
+    "Dawn Charm",
+    "Dawnglare Invoker",
+    "Disenchant",
+    "Empyrial Armor",
+    "Essence Warden",
+    "Ethereal Armor",
+    "Evolving Wilds",
+    "Expel",
+    "Farseek",
+    "Fertile Ground",
+    "Forced Adaptation",
+    "Forest",
+    "Gift of Paradise",
+    "Gladecover Scout",
+    "Gnarlback Rhino",
+    "Grafted Growth",
+    "Guildscorn Ward",
+    "Heliod's Pilgrim",
+    "Hyena Umbra",
+    "Indomitable Will",
+    "Journey to Nowhere",
+    "Kirtar's Desire",
+    "Lifelink",
+    "Lignify",
+    "Naturalize",
+    "Nexus Wardens",
+    "Nimbus Wings",
+    "Nylea's Forerunner",
+    "Overgrowth",
+    "Plains",
+    "Rampant Growth",
+    "Rancor",
+    "Reclaim",
+    "Recommission",
+    "Reprisal",
+    "Reprobation",
+    "Satyr Enchanter",
+    "Seal of Cleansing",
+    "Seal of Primordium",
+    "Season of Renewal",
+    "Sejiri Steppe",
+    "Selesnya Sanctuary",
+    "Selesnya Signet",
+    "Shelter",
+    "Shield of the Oversoul",
+    "Sigil of the Nayan Gods",
+    "Silhana Ledgewalker",
+    "Snake Umbra",
+    "Snakeskin Veil",
+    "Starnheim Courser",
+    "Tamiyo's Safekeeping",
+    "Terramorphic Expanse",
+    "Thought Vessel",
+    "Thriving Grove",
+    "Transcendent Envoy",
+    "Ulamog's Crusher",
+    "Unbridled Growth",
+    "Urban Burgeoning",
+    "Vines of Vastwood",
+    "Warbriar Blessing",
+    "Ward of Lights",
+    "Wild Growth",
+    "Yavimaya Enchantress"
+  ],
+  "event": "Archidekt",
+  "date": "2023-04-01",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4254459",
+  "mainboard": [
+    {
+      "name": "Ancestral Mask",
+      "count": 1
+    },
+    {
+      "name": "Angelic Renewal",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Arctic Treeline",
+      "count": 1
+    },
+    {
+      "name": "Armadillo Cloak",
+      "count": 1
+    },
+    {
+      "name": "Arrest",
+      "count": 1
+    },
+    {
+      "name": "Asha's Favor",
+      "count": 1
+    },
+    {
+      "name": "Aura Gnarlid",
+      "count": 1
+    },
+    {
+      "name": "Auramancer",
+      "count": 1
+    },
+    {
+      "name": "Benevolent Blessing",
+      "count": 1
+    },
+    {
+      "name": "Blacksmith's Skill",
+      "count": 1
+    },
+    {
+      "name": "Blossoming Sands",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Dawn Charm",
+      "count": 1
+    },
+    {
+      "name": "Dawnglare Invoker",
+      "count": 1
+    },
+    {
+      "name": "Disenchant",
+      "count": 1
+    },
+    {
+      "name": "Empyrial Armor",
+      "count": 1
+    },
+    {
+      "name": "Essence Warden",
+      "count": 1
+    },
+    {
+      "name": "Ethereal Armor",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Expel",
+      "count": 1
+    },
+    {
+      "name": "Farseek",
+      "count": 1
+    },
+    {
+      "name": "Fertile Ground",
+      "count": 1
+    },
+    {
+      "name": "Forced Adaptation",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 13
+    },
+    {
+      "name": "Gift of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Gladecover Scout",
+      "count": 1
+    },
+    {
+      "name": "Gnarlback Rhino",
+      "count": 1
+    },
+    {
+      "name": "Grafted Growth",
+      "count": 1
+    },
+    {
+      "name": "Guildscorn Ward",
+      "count": 1
+    },
+    {
+      "name": "Heliod's Pilgrim",
+      "count": 1
+    },
+    {
+      "name": "Hyena Umbra",
+      "count": 1
+    },
+    {
+      "name": "Indomitable Will",
+      "count": 1
+    },
+    {
+      "name": "Journey to Nowhere",
+      "count": 1
+    },
+    {
+      "name": "Kirtar's Desire",
+      "count": 1
+    },
+    {
+      "name": "Lifelink",
+      "count": 1
+    },
+    {
+      "name": "Lignify",
+      "count": 1
+    },
+    {
+      "name": "Naturalize",
+      "count": 1
+    },
+    {
+      "name": "Nexus Wardens",
+      "count": 1
+    },
+    {
+      "name": "Nimbus Wings",
+      "count": 1
+    },
+    {
+      "name": "Nylea's Forerunner",
+      "count": 1
+    },
+    {
+      "name": "Overgrowth",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 12
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Rancor",
+      "count": 1
+    },
+    {
+      "name": "Reclaim",
+      "count": 1
+    },
+    {
+      "name": "Recommission",
+      "count": 1
+    },
+    {
+      "name": "Reprisal",
+      "count": 1
+    },
+    {
+      "name": "Reprobation",
+      "count": 1
+    },
+    {
+      "name": "Seal of Cleansing",
+      "count": 1
+    },
+    {
+      "name": "Seal of Primordium",
+      "count": 1
+    },
+    {
+      "name": "Season of Renewal",
+      "count": 1
+    },
+    {
+      "name": "Sejiri Steppe",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Signet",
+      "count": 1
+    },
+    {
+      "name": "Shelter",
+      "count": 1
+    },
+    {
+      "name": "Shield of the Oversoul",
+      "count": 1
+    },
+    {
+      "name": "Sigil of the Nayan Gods",
+      "count": 1
+    },
+    {
+      "name": "Silhana Ledgewalker",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Starnheim Courser",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thought Vessel",
+      "count": 1
+    },
+    {
+      "name": "Thriving Grove",
+      "count": 1
+    },
+    {
+      "name": "Transcendent Envoy",
+      "count": 1
+    },
+    {
+      "name": "Ulamog's Crusher",
+      "count": 1
+    },
+    {
+      "name": "Unbridled Growth",
+      "count": 1
+    },
+    {
+      "name": "Urban Burgeoning",
+      "count": 1
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 1
+    },
+    {
+      "name": "Warbriar Blessing",
+      "count": 1
+    },
+    {
+      "name": "Ward of Lights",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    },
+    {
+      "name": "Yavimaya Enchantress",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Satyr Enchanter",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by mrledimaria"
+  ],
+  "hash": "b3a3092425090485",
+  "viewCount": 1186,
+  "manaProfile": {
+    "colors": [
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 35,
+      "W": 33
+    },
+    "sourceCounts": {
+      "G": 16,
+      "W": 16
+    },
+    "landCount": 33,
+    "predominantColors": [
+      "G",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 13
+      },
+      {
+        "name": "Plains",
+        "count": 12
+      },
+      {
+        "name": "Arctic Treeline",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 76,
+      "totalCardCount": 76,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ulamog's Crusher"
+}

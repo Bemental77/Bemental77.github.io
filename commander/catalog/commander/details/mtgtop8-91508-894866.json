@@ -1,0 +1,508 @@
+{
+  "id": "mtgtop8-91508-894866",
+  "format": "commander",
+  "name": "Urza, Lord High Artificer",
+  "archetype": "Urza, Lord High Artificer",
+  "colors": [
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aether Spellbomb",
+    "Aetherflux Reservoir",
+    "An Offer You Can't Refuse",
+    "Ancient Tomb",
+    "April O'Neil, Human Element",
+    "Arcane Signet",
+    "Banishing Knack",
+    "Basalt Monolith",
+    "Battered Golem",
+    "Borne Upon a Wind",
+    "Cavern of Souls",
+    "Cephalid Coliseum",
+    "Chrome Mox",
+    "City of Traitors",
+    "Codex Shredder",
+    "Commandeer",
+    "Copy Artifact",
+    "Darksteel Citadel",
+    "Displacer Kitten",
+    "Disruptor Flute",
+    "Dizzy Spell",
+    "Dramatic Reversal",
+    "Emry, Lurker of the Loch",
+    "Etherium Sculptor",
+    "Fabricate",
+    "Fierce Guardianship",
+    "Flusterstorm",
+    "Force of Negation",
+    "Force of Will",
+    "Forensic Gadgeteer",
+    "Foundry Inspector",
+    "Gemstone Caverns",
+    "Glaring Fleshraker",
+    "Grafdigger's Cage",
+    "Grim Monolith",
+    "Grinding Station",
+    "Hullbreaker Horror",
+    "Island",
+    "Isochron Scepter",
+    "Liberator, Urza's Battlethopter",
+    "Lotus Petal",
+    "Mana Drain",
+    "Mana Vault",
+    "Mental Misstep",
+    "Mindbreak Trap",
+    "Mirrormade",
+    "Misdirection",
+    "Mox Amber",
+    "Mox Diamond",
+    "Mox Opal",
+    "Muddle the Mixture",
+    "Mystic Forge",
+    "Mystic Remora",
+    "Mystical Tutor",
+    "Otawara, Soaring City",
+    "Pact of Negation",
+    "Phyrexian Metamorph",
+    "Power Depot",
+    "Retraction Helix",
+    "Rhystic Study",
+    "Rings of Brighthearth",
+    "Sai, Master Thopterist",
+    "Sapphire Medallion",
+    "Scour for Scrap",
+    "Sea Gate Restoration",
+    "Seat of the Synod",
+    "Sensei's Divining Top",
+    "Sewer-veillance Cam",
+    "Sink into Stupor",
+    "Sol Ring",
+    "Spellskite",
+    "Swan Song",
+    "Talon Gates of Madara",
+    "Tezzeret the Seeker",
+    "Tezzeret, Cruel Captain",
+    "The Mechanist, Aerial Artisan",
+    "The One Ring",
+    "The Reality Chip",
+    "Transmute Artifact",
+    "Treasure Vault",
+    "Unwinding Clock",
+    "Urza's Saga",
+    "Urza, Lord High Artificer",
+    "Valley Floodcaller",
+    "Walking Ballista",
+    "Whir of Invention",
+    "Winter Moon",
+    "Witness Protection"
+  ],
+  "event": "Tournament @ Gamebridge (Cambridge, Canada)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91508&d=894866&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Aether Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Aetherflux Reservoir",
+      "count": 1
+    },
+    {
+      "name": "An Offer You Can't Refuse",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "April O'Neil, Human Element",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Banishing Knack",
+      "count": 1
+    },
+    {
+      "name": "Basalt Monolith",
+      "count": 1
+    },
+    {
+      "name": "Battered Golem",
+      "count": 1
+    },
+    {
+      "name": "Borne Upon a Wind",
+      "count": 1
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Cephalid Coliseum",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "City of Traitors",
+      "count": 1
+    },
+    {
+      "name": "Codex Shredder",
+      "count": 1
+    },
+    {
+      "name": "Commandeer",
+      "count": 1
+    },
+    {
+      "name": "Copy Artifact",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Displacer Kitten",
+      "count": 1
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 1
+    },
+    {
+      "name": "Dizzy Spell",
+      "count": 1
+    },
+    {
+      "name": "Dramatic Reversal",
+      "count": 1
+    },
+    {
+      "name": "Emry, Lurker of the Loch",
+      "count": 1
+    },
+    {
+      "name": "Etherium Sculptor",
+      "count": 1
+    },
+    {
+      "name": "Fabricate",
+      "count": 1
+    },
+    {
+      "name": "Fierce Guardianship",
+      "count": 1
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 1
+    },
+    {
+      "name": "Forensic Gadgeteer",
+      "count": 1
+    },
+    {
+      "name": "Foundry Inspector",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Glaring Fleshraker",
+      "count": 1
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 1
+    },
+    {
+      "name": "Grim Monolith",
+      "count": 1
+    },
+    {
+      "name": "Grinding Station",
+      "count": 1
+    },
+    {
+      "name": "Hullbreaker Horror",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 13
+    },
+    {
+      "name": "Isochron Scepter",
+      "count": 1
+    },
+    {
+      "name": "Liberator, Urza's Battlethopter",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mana Drain",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 1
+    },
+    {
+      "name": "Mirrormade",
+      "count": 1
+    },
+    {
+      "name": "Misdirection",
+      "count": 1
+    },
+    {
+      "name": "Mox Amber",
+      "count": 1
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 1
+    },
+    {
+      "name": "Muddle the Mixture",
+      "count": 1
+    },
+    {
+      "name": "Mystic Forge",
+      "count": 1
+    },
+    {
+      "name": "Mystic Remora",
+      "count": 1
+    },
+    {
+      "name": "Mystical Tutor",
+      "count": 1
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Pact of Negation",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Metamorph",
+      "count": 1
+    },
+    {
+      "name": "Power Depot",
+      "count": 1
+    },
+    {
+      "name": "Retraction Helix",
+      "count": 1
+    },
+    {
+      "name": "Rhystic Study",
+      "count": 1
+    },
+    {
+      "name": "Rings of Brighthearth",
+      "count": 1
+    },
+    {
+      "name": "Sai, Master Thopterist",
+      "count": 1
+    },
+    {
+      "name": "Sapphire Medallion",
+      "count": 1
+    },
+    {
+      "name": "Scour for Scrap",
+      "count": 1
+    },
+    {
+      "name": "Sea Gate Restoration",
+      "count": 1
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 1
+    },
+    {
+      "name": "Sensei's Divining Top",
+      "count": 1
+    },
+    {
+      "name": "Sewer-veillance Cam",
+      "count": 1
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Spellskite",
+      "count": 1
+    },
+    {
+      "name": "Swan Song",
+      "count": 1
+    },
+    {
+      "name": "Talon Gates of Madara",
+      "count": 1
+    },
+    {
+      "name": "Tezzeret the Seeker",
+      "count": 1
+    },
+    {
+      "name": "Tezzeret, Cruel Captain",
+      "count": 1
+    },
+    {
+      "name": "The Mechanist, Aerial Artisan",
+      "count": 1
+    },
+    {
+      "name": "The One Ring",
+      "count": 1
+    },
+    {
+      "name": "The Reality Chip",
+      "count": 1
+    },
+    {
+      "name": "Transmute Artifact",
+      "count": 1
+    },
+    {
+      "name": "Treasure Vault",
+      "count": 1
+    },
+    {
+      "name": "Unwinding Clock",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Valley Floodcaller",
+      "count": 1
+    },
+    {
+      "name": "Walking Ballista",
+      "count": 1
+    },
+    {
+      "name": "Whir of Invention",
+      "count": 1
+    },
+    {
+      "name": "Winter Moon",
+      "count": 1
+    },
+    {
+      "name": "Witness Protection",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Urza, Lord High Artificer",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "02a313f6db015b2f",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 58,
+      "C": 1
+    },
+    "sourceCounts": {
+      "C": 5,
+      "U": 16
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 13
+      },
+      {
+        "name": "Ancient Tomb",
+        "count": 1
+      },
+      {
+        "name": "Cavern of Souls",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 87,
+      "totalCardCount": 87,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Commandeer"
+}

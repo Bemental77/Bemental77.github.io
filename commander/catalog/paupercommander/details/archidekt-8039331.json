@@ -1,0 +1,474 @@
+{
+  "id": "archidekt-8039331",
+  "format": "paupercommander",
+  "name": "Queza, Augur of Agonies (PEDH)",
+  "archetype": "Queza, Augur of Agonies (PEDH)",
+  "colors": [
+    "B",
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Acrobatic Leap",
+    "Adamant Will",
+    "Angelic Intervention",
+    "Archon's Glory",
+    "Ash Barrens",
+    "Captain of Umbar",
+    "Command Tower",
+    "Consider",
+    "Consuming Ashes",
+    "Conviction",
+    "Corrupted Conviction",
+    "Corrupted Shapeshifter",
+    "Courier Bat",
+    "Deadly Dispute",
+    "Deep Analysis",
+    "Dismal Backwater",
+    "Dream Fracture",
+    "Ephara's Dispersal",
+    "Eviscerator's Insight",
+    "Evolving Wilds",
+    "Feed the Swarm",
+    "Final Vengeance",
+    "Gibbering Barricade",
+    "Gods Willing",
+    "Gravedig",
+    "Grisly Transformation",
+    "Harrier Strix",
+    "Inspiring Overseer",
+    "Into the Roil",
+    "Island",
+    "Jeskai Student",
+    "Jolted Awake",
+    "Kami of Jealous Thirst",
+    "Knights of Dol Amroth",
+    "Last Gasp",
+    "Leap",
+    "Lonely Arroyo",
+    "Looter il-Kor",
+    "Loran's Escape",
+    "Make Your Move",
+    "Makeshift Binding",
+    "Marauding Blight-Priest",
+    "Mnemonic Wall",
+    "Mulldrifter",
+    "Murky Sewer",
+    "Negate",
+    "Neglected Manor",
+    "Novice Inspector",
+    "Opt",
+    "Orzhov Guildgate",
+    "Out of Air",
+    "Phantom Interference",
+    "Plains",
+    "Queza, Augur of Agonies",
+    "Raven of Fell Omens",
+    "Read the Bones",
+    "Repeal",
+    "Retrofitted Transmogrant",
+    "Riddle Gate Gargoyle",
+    "Sam's Desperate Rescue",
+    "Scoured Barrens",
+    "Seize the Secrets",
+    "Serum Visionary",
+    "Shelob's Ambush",
+    "Sign in Blood",
+    "Sneaky Snacker",
+    "Spell Pierce",
+    "Sunblade Angel",
+    "Sunder the Gateway",
+    "Swamp",
+    "Sword Coast Serpent",
+    "Syphon Mind",
+    "Terramorphic Expanse",
+    "Tranquil Cove",
+    "Tune the Narrative",
+    "Union of the Third Path",
+    "Utter Insignificance",
+    "Vault Plunderer",
+    "Windrider Wizard"
+  ],
+  "event": "Archidekt",
+  "date": "2026-01-18",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/8039331",
+  "mainboard": [
+    {
+      "name": "Acrobatic Leap",
+      "count": 1
+    },
+    {
+      "name": "Adamant Will",
+      "count": 1
+    },
+    {
+      "name": "Angelic Intervention",
+      "count": 1
+    },
+    {
+      "name": "Archon's Glory",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Captain of Umbar",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Consider",
+      "count": 1
+    },
+    {
+      "name": "Consuming Ashes",
+      "count": 1
+    },
+    {
+      "name": "Conviction",
+      "count": 1
+    },
+    {
+      "name": "Corrupted Conviction",
+      "count": 1
+    },
+    {
+      "name": "Corrupted Shapeshifter",
+      "count": 1
+    },
+    {
+      "name": "Courier Bat",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Dismal Backwater",
+      "count": 1
+    },
+    {
+      "name": "Dream Fracture",
+      "count": 1
+    },
+    {
+      "name": "Ephara's Dispersal",
+      "count": 1
+    },
+    {
+      "name": "Eviscerator's Insight",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Final Vengeance",
+      "count": 1
+    },
+    {
+      "name": "Gibbering Barricade",
+      "count": 1
+    },
+    {
+      "name": "Gods Willing",
+      "count": 1
+    },
+    {
+      "name": "Gravedig",
+      "count": 1
+    },
+    {
+      "name": "Grisly Transformation",
+      "count": 1
+    },
+    {
+      "name": "Harrier Strix",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Overseer",
+      "count": 1
+    },
+    {
+      "name": "Into the Roil",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 9
+    },
+    {
+      "name": "Jeskai Student",
+      "count": 1
+    },
+    {
+      "name": "Jolted Awake",
+      "count": 1
+    },
+    {
+      "name": "Kami of Jealous Thirst",
+      "count": 1
+    },
+    {
+      "name": "Knights of Dol Amroth",
+      "count": 1
+    },
+    {
+      "name": "Last Gasp",
+      "count": 1
+    },
+    {
+      "name": "Leap",
+      "count": 1
+    },
+    {
+      "name": "Lonely Arroyo",
+      "count": 1
+    },
+    {
+      "name": "Looter il-Kor",
+      "count": 1
+    },
+    {
+      "name": "Loran's Escape",
+      "count": 1
+    },
+    {
+      "name": "Make Your Move",
+      "count": 1
+    },
+    {
+      "name": "Makeshift Binding",
+      "count": 1
+    },
+    {
+      "name": "Marauding Blight-Priest",
+      "count": 1
+    },
+    {
+      "name": "Mnemonic Wall",
+      "count": 1
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 1
+    },
+    {
+      "name": "Murky Sewer",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Neglected Manor",
+      "count": 1
+    },
+    {
+      "name": "Novice Inspector",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Out of Air",
+      "count": 1
+    },
+    {
+      "name": "Phantom Interference",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 7
+    },
+    {
+      "name": "Raven of Fell Omens",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Repeal",
+      "count": 1
+    },
+    {
+      "name": "Retrofitted Transmogrant",
+      "count": 1
+    },
+    {
+      "name": "Riddle Gate Gargoyle",
+      "count": 1
+    },
+    {
+      "name": "Sam's Desperate Rescue",
+      "count": 1
+    },
+    {
+      "name": "Scoured Barrens",
+      "count": 1
+    },
+    {
+      "name": "Seize the Secrets",
+      "count": 1
+    },
+    {
+      "name": "Serum Visionary",
+      "count": 1
+    },
+    {
+      "name": "Shelob's Ambush",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Sneaky Snacker",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Sunblade Angel",
+      "count": 1
+    },
+    {
+      "name": "Sunder the Gateway",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 8
+    },
+    {
+      "name": "Sword Coast Serpent",
+      "count": 1
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Cove",
+      "count": 1
+    },
+    {
+      "name": "Tune the Narrative",
+      "count": 1
+    },
+    {
+      "name": "Union of the Third Path",
+      "count": 1
+    },
+    {
+      "name": "Utter Insignificance",
+      "count": 1
+    },
+    {
+      "name": "Vault Plunderer",
+      "count": 1
+    },
+    {
+      "name": "Windrider Wizard",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Queza, Augur of Agonies",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Draw",
+    "Lifedrain",
+    "by DarthLeto"
+  ],
+  "hash": "ba2bab1ab30a53a5",
+  "viewCount": 1199,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 17,
+      "U": 31,
+      "B": 24
+    },
+    "sourceCounts": {
+      "C": 1,
+      "B": 13,
+      "U": 13,
+      "W": 12
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "B",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 9
+      },
+      {
+        "name": "Swamp",
+        "count": 8
+      },
+      {
+        "name": "Plains",
+        "count": 7
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 78,
+      "totalCardCount": 78,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Sword Coast Serpent"
+}

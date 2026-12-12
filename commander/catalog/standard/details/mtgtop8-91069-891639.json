@@ -1,0 +1,224 @@
+{
+  "id": "mtgtop8-91069-891639",
+  "format": "standard",
+  "name": "Superior Reanimator",
+  "archetype": "Superior Reanimator",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ardyn, the Usurper",
+    "Awaken the Honored Dead",
+    "Bitter Triumph",
+    "Breeding Pool",
+    "Bringer of the Last Gift",
+    "Cavern of Souls",
+    "Day of Black Sun",
+    "Deep-Cavern Bat",
+    "Duress",
+    "Flashfreeze",
+    "Forest",
+    "Formidable Speaker",
+    "Island",
+    "Jadzi, Steward of Fate",
+    "Oblivious Bookworm",
+    "Ouroboroid",
+    "Overgrown Tomb",
+    "Overlord of the Balemurk",
+    "Rapid Rescue",
+    "Starting Town",
+    "Strategic Betrayal",
+    "Superior Spider-Man",
+    "Swamp",
+    "Terror of the Peaks",
+    "Town Greeter",
+    "Wastewood Verge",
+    "Watery Grave",
+    "Willowrush Verge",
+    "Wistfulness"
+  ],
+  "event": "RCQ @ Fischer's of Will (?, ?)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91069&d=891639&f=ST",
+  "mainboard": [
+    {
+      "name": "Ardyn, the Usurper",
+      "count": 2
+    },
+    {
+      "name": "Awaken the Honored Dead",
+      "count": 2
+    },
+    {
+      "name": "Bitter Triumph",
+      "count": 2
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 4
+    },
+    {
+      "name": "Bringer of the Last Gift",
+      "count": 4
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 3
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Jadzi, Steward of Fate",
+      "count": 1
+    },
+    {
+      "name": "Oblivious Bookworm",
+      "count": 4
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 4
+    },
+    {
+      "name": "Overlord of the Balemurk",
+      "count": 3
+    },
+    {
+      "name": "Rapid Rescue",
+      "count": 2
+    },
+    {
+      "name": "Starting Town",
+      "count": 3
+    },
+    {
+      "name": "Superior Spider-Man",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Terror of the Peaks",
+      "count": 3
+    },
+    {
+      "name": "Town Greeter",
+      "count": 4
+    },
+    {
+      "name": "Wastewood Verge",
+      "count": 2
+    },
+    {
+      "name": "Watery Grave",
+      "count": 2
+    },
+    {
+      "name": "Willowrush Verge",
+      "count": 2
+    },
+    {
+      "name": "Wistfulness",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Awaken the Honored Dead",
+      "count": 1
+    },
+    {
+      "name": "Day of Black Sun",
+      "count": 1
+    },
+    {
+      "name": "Deep-Cavern Bat",
+      "count": 3
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 2
+    },
+    {
+      "name": "Ouroboroid",
+      "count": 2
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "61c8ecf99db92dae",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 28,
+      "G": 20,
+      "U": 16,
+      "R": 6
+    },
+    "sourceCounts": {
+      "G": 13,
+      "U": 9,
+      "B": 9
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Breeding Pool",
+        "count": 4
+      },
+      {
+        "name": "Overgrown Tomb",
+        "count": 4
+      },
+      {
+        "name": "Cavern of Souls",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Bringer of the Last Gift"
+}

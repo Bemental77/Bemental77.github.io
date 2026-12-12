@@ -1,0 +1,147 @@
+{
+  "id": "mtgtop8-91554-895228",
+  "format": "pauper",
+  "name": "Madness Burn",
+  "archetype": "Madness Burn",
+  "colors": [
+    "B",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Cast into the Fire",
+    "Faithless Looting",
+    "Fiery Temper",
+    "Fireblast",
+    "Grab the Prize",
+    "Guttersnipe",
+    "Highway Robbery",
+    "Lava Dart",
+    "Lightning Bolt",
+    "Melded Moxite",
+    "Mountain",
+    "Pyroblast",
+    "Red Elemental Blast",
+    "Relic of Progenitus",
+    "Smash to Smithereens",
+    "Sneaky Snacker",
+    "Voldaren Epicure"
+  ],
+  "event": "Lega Firenze Tappa 6 Mercoledì @ Firenze Comics & Games (Florence, Italy)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91554&d=895228&f=PAU",
+  "mainboard": [
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Fiery Temper",
+      "count": 4
+    },
+    {
+      "name": "Fireblast",
+      "count": 4
+    },
+    {
+      "name": "Grab the Prize",
+      "count": 4
+    },
+    {
+      "name": "Guttersnipe",
+      "count": 4
+    },
+    {
+      "name": "Highway Robbery",
+      "count": 4
+    },
+    {
+      "name": "Lava Dart",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Melded Moxite",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 19
+    },
+    {
+      "name": "Sneaky Snacker",
+      "count": 4
+    },
+    {
+      "name": "Voldaren Epicure",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Cast into the Fire",
+      "count": 4
+    },
+    {
+      "name": "Pyroblast",
+      "count": 4
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 3
+    },
+    {
+      "name": "Smash to Smithereens",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "debbec328c97faf1",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 45,
+      "U": 4,
+      "B": 4
+    },
+    "sourceCounts": {
+      "R": 19
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 19
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 12,
+      "totalCardCount": 12,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Fireblast"
+}

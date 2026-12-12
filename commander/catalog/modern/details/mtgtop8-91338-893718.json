@@ -1,0 +1,204 @@
+{
+  "id": "mtgtop8-91338-893718",
+  "format": "modern",
+  "name": "Pinnacle Affinity",
+  "archetype": "Pinnacle Affinity",
+  "colors": [
+    "B",
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Blood Moon",
+    "Claws of Gix",
+    "Consign to Memory",
+    "Damping Sphere",
+    "Emry, Lurker of the Loch",
+    "Engineered Explosives",
+    "Fiery Islet",
+    "Galvanic Blast",
+    "Grafdigger's Cage",
+    "Island",
+    "Kappa Cannoneer",
+    "Metallic Rebuke",
+    "Mishra's Bauble",
+    "Mox Opal",
+    "Pinnacle Emissary",
+    "Pithing Needle",
+    "Salvage Titan",
+    "Shadowspear",
+    "Shivan Reef",
+    "Skateboard",
+    "Spirebluff Canal",
+    "Tormod's Crypt",
+    "Urza's Saga",
+    "Vexing Bauble",
+    "Weapons Manufacturing",
+    "Welding Jar"
+  ],
+  "event": "MTGO Challenge 64",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91338&d=893718&f=MO",
+  "mainboard": [
+    {
+      "name": "Claws of Gix",
+      "count": 4
+    },
+    {
+      "name": "Emry, Lurker of the Loch",
+      "count": 4
+    },
+    {
+      "name": "Engineered Explosives",
+      "count": 4
+    },
+    {
+      "name": "Fiery Islet",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 3
+    },
+    {
+      "name": "Kappa Cannoneer",
+      "count": 4
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 4
+    },
+    {
+      "name": "Mox Opal",
+      "count": 4
+    },
+    {
+      "name": "Pinnacle Emissary",
+      "count": 4
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Salvage Titan",
+      "count": 2
+    },
+    {
+      "name": "Shadowspear",
+      "count": 1
+    },
+    {
+      "name": "Shivan Reef",
+      "count": 4
+    },
+    {
+      "name": "Skateboard",
+      "count": 1
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 2
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 4
+    },
+    {
+      "name": "Weapons Manufacturing",
+      "count": 4
+    },
+    {
+      "name": "Welding Jar",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Blood Moon",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 4
+    },
+    {
+      "name": "Damping Sphere",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Blast",
+      "count": 3
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 1
+    },
+    {
+      "name": "Metallic Rebuke",
+      "count": 4
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "2e27804d4f6e28d1",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 12,
+      "R": 8,
+      "B": 4
+    },
+    "sourceCounts": {
+      "R": 7,
+      "U": 10,
+      "C": 4
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Shivan Reef",
+        "count": 4
+      },
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      },
+      {
+        "name": "Urza's Saga",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Kappa Cannoneer"
+}

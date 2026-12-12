@@ -1,0 +1,225 @@
+{
+  "id": "mtgtop8-91406-894211",
+  "format": "pioneer",
+  "name": "Selesnya Company",
+  "archetype": "Selesnya Company",
+  "colors": [
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Abandoned Air Temple",
+    "Anointed Peacekeeper",
+    "Archon of Emeria",
+    "Aven Interrupter",
+    "Boseiju, Who Endures",
+    "Branchloft Pathway",
+    "Brushland",
+    "Brutal Cathar",
+    "Cathar Commando",
+    "Collected Company",
+    "Eiganjo, Seat of the Empire",
+    "Elite Spellbinder",
+    "Elvish Mystic",
+    "Enduring Innocence",
+    "Erode",
+    "Forest",
+    "Get Lost",
+    "Hushwood Verge",
+    "Kellan, Daring Traveler",
+    "Kutzil's Flanker",
+    "Llanowar Elves",
+    "March of Otherworldly Light",
+    "Plains",
+    "Razorverge Thicket",
+    "Rest in Peace",
+    "Seam Rip",
+    "Skyclave Apparition",
+    "Temple Garden",
+    "Thalia, Guardian of Thraben",
+    "Vastlands Scavenger",
+    "Werefox Bodyguard"
+  ],
+  "event": "Event @ Yaroslavl MTG (Russia)",
+  "date": "2026-09-26",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91406&d=894211&f=PI",
+  "mainboard": [
+    {
+      "name": "Abandoned Air Temple",
+      "count": 1
+    },
+    {
+      "name": "Anointed Peacekeeper",
+      "count": 3
+    },
+    {
+      "name": "Archon of Emeria",
+      "count": 4
+    },
+    {
+      "name": "Aven Interrupter",
+      "count": 4
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Branchloft Pathway",
+      "count": 1
+    },
+    {
+      "name": "Brushland",
+      "count": 4
+    },
+    {
+      "name": "Collected Company",
+      "count": 4
+    },
+    {
+      "name": "Eiganjo, Seat of the Empire",
+      "count": 1
+    },
+    {
+      "name": "Elite Spellbinder",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 3
+    },
+    {
+      "name": "Enduring Innocence",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Hushwood Verge",
+      "count": 2
+    },
+    {
+      "name": "Kellan, Daring Traveler",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 3
+    },
+    {
+      "name": "March of Otherworldly Light",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Razorverge Thicket",
+      "count": 4
+    },
+    {
+      "name": "Skyclave Apparition",
+      "count": 4
+    },
+    {
+      "name": "Temple Garden",
+      "count": 4
+    },
+    {
+      "name": "Thalia, Guardian of Thraben",
+      "count": 3
+    },
+    {
+      "name": "Vastlands Scavenger",
+      "count": 1
+    },
+    {
+      "name": "Werefox Bodyguard",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Brutal Cathar",
+      "count": 2
+    },
+    {
+      "name": "Cathar Commando",
+      "count": 2
+    },
+    {
+      "name": "Erode",
+      "count": 1
+    },
+    {
+      "name": "Get Lost",
+      "count": 1
+    },
+    {
+      "name": "Kutzil's Flanker",
+      "count": 2
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 4
+    },
+    {
+      "name": "Seam Rip",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "5ecdacdee5f1b174",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 43,
+      "G": 14
+    },
+    "sourceCounts": {
+      "W": 15,
+      "G": 13
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Brushland",
+        "count": 4
+      },
+      {
+        "name": "Razorverge Thicket",
+        "count": 4
+      },
+      {
+        "name": "Temple Garden",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Collected Company"
+}

@@ -1,0 +1,444 @@
+{
+  "id": "archidekt-9389748",
+  "format": "paupercommander",
+  "name": "Chanter",
+  "archetype": "Chanter",
+  "colors": [
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abandoned Campground",
+    "Alexi's Cloak",
+    "All That Glitters",
+    "Angelic Gift",
+    "Aqueous Form",
+    "Arcane Signet",
+    "Archaeomancer",
+    "Azorius Chancery",
+    "Azorius Signet",
+    "Benevolent Blessing",
+    "Betrayal",
+    "Brainstorm",
+    "Cartouche of Knowledge",
+    "Cartouche of Solidarity",
+    "Command Tower",
+    "Counterspell",
+    "Crashing Drawbridge",
+    "Creeping Peeper",
+    "Dizzy Spell",
+    "Drift of Phantasms",
+    "Eel Umbra",
+    "Erratic Apparition",
+    "Ethereal Armor",
+    "Frogify",
+    "Ghostly Flicker",
+    "Glimmerburst",
+    "Gossamer Chains",
+    "Gremlin Tamer",
+    "Halimar Depths",
+    "Heliod's Pilgrim",
+    "Hindering Light",
+    "Hyena Umbra",
+    "Island",
+    "Journey to Nowhere",
+    "Kasmina's Transmutation",
+    "Lantern Bearer",
+    "Lifelink",
+    "Lonely Sandbar",
+    "Mana Leak",
+    "Mana Tithe",
+    "Mind Stone",
+    "Mizzium Skin",
+    "Monk Idealist",
+    "Mystic Sanctuary",
+    "Naiad of Hidden Coves",
+    "Negate",
+    "Ninja of the Deep Hours",
+    "Nurturing Presence",
+    "Ophidian Eye",
+    "Peregrine Drake",
+    "Plains",
+    "Ponder",
+    "Psychic Impetus",
+    "Reprobation",
+    "Seal of Cleansing",
+    "Seal of Removal",
+    "Secluded Steppe",
+    "Shimmering Wings",
+    "Sigil of Sleep",
+    "Slumbering Keepguard",
+    "Soul Warden",
+    "Spell Pierce",
+    "Spirit Link",
+    "Spirited Companion",
+    "Starnheim Courser",
+    "Tragic Poet",
+    "Tranquil Cove",
+    "Transcendent Envoy",
+    "Trapped in the Screen",
+    "Treasure Cruise",
+    "Tunnel Surveyor",
+    "Unable to Scream",
+    "Vanishing",
+    "Wayfarer's Bauble",
+    "Witness Protection"
+  ],
+  "event": "Archidekt",
+  "date": "2025-08-30",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/9389748",
+  "mainboard": [
+    {
+      "name": "Abandoned Campground",
+      "count": 1
+    },
+    {
+      "name": "Alexi's Cloak",
+      "count": 1
+    },
+    {
+      "name": "All That Glitters",
+      "count": 1
+    },
+    {
+      "name": "Angelic Gift",
+      "count": 1
+    },
+    {
+      "name": "Aqueous Form",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Azorius Chancery",
+      "count": 1
+    },
+    {
+      "name": "Azorius Signet",
+      "count": 1
+    },
+    {
+      "name": "Benevolent Blessing",
+      "count": 1
+    },
+    {
+      "name": "Betrayal",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Knowledge",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Solidarity",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Crashing Drawbridge",
+      "count": 1
+    },
+    {
+      "name": "Creeping Peeper",
+      "count": 1
+    },
+    {
+      "name": "Dizzy Spell",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 1
+    },
+    {
+      "name": "Eel Umbra",
+      "count": 1
+    },
+    {
+      "name": "Erratic Apparition",
+      "count": 1
+    },
+    {
+      "name": "Ethereal Armor",
+      "count": 1
+    },
+    {
+      "name": "Frogify",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Glimmerburst",
+      "count": 1
+    },
+    {
+      "name": "Gossamer Chains",
+      "count": 1
+    },
+    {
+      "name": "Halimar Depths",
+      "count": 1
+    },
+    {
+      "name": "Heliod's Pilgrim",
+      "count": 1
+    },
+    {
+      "name": "Hindering Light",
+      "count": 1
+    },
+    {
+      "name": "Hyena Umbra",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 17
+    },
+    {
+      "name": "Journey to Nowhere",
+      "count": 1
+    },
+    {
+      "name": "Kasmina's Transmutation",
+      "count": 1
+    },
+    {
+      "name": "Lantern Bearer",
+      "count": 1
+    },
+    {
+      "name": "Lifelink",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Mana Leak",
+      "count": 1
+    },
+    {
+      "name": "Mana Tithe",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mizzium Skin",
+      "count": 1
+    },
+    {
+      "name": "Monk Idealist",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Naiad of Hidden Coves",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Ninja of the Deep Hours",
+      "count": 1
+    },
+    {
+      "name": "Nurturing Presence",
+      "count": 1
+    },
+    {
+      "name": "Ophidian Eye",
+      "count": 1
+    },
+    {
+      "name": "Peregrine Drake",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 10
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Psychic Impetus",
+      "count": 1
+    },
+    {
+      "name": "Reprobation",
+      "count": 1
+    },
+    {
+      "name": "Seal of Cleansing",
+      "count": 1
+    },
+    {
+      "name": "Seal of Removal",
+      "count": 1
+    },
+    {
+      "name": "Secluded Steppe",
+      "count": 1
+    },
+    {
+      "name": "Shimmering Wings",
+      "count": 1
+    },
+    {
+      "name": "Sigil of Sleep",
+      "count": 1
+    },
+    {
+      "name": "Slumbering Keepguard",
+      "count": 1
+    },
+    {
+      "name": "Soul Warden",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Spirit Link",
+      "count": 1
+    },
+    {
+      "name": "Spirited Companion",
+      "count": 1
+    },
+    {
+      "name": "Starnheim Courser",
+      "count": 1
+    },
+    {
+      "name": "Tragic Poet",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Cove",
+      "count": 1
+    },
+    {
+      "name": "Transcendent Envoy",
+      "count": 1
+    },
+    {
+      "name": "Trapped in the Screen",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Tunnel Surveyor",
+      "count": 1
+    },
+    {
+      "name": "Unable to Scream",
+      "count": 1
+    },
+    {
+      "name": "Vanishing",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Witness Protection",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Gremlin Tamer",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by jQuartz"
+  ],
+  "hash": "4fa066137557bc07",
+  "viewCount": 1074,
+  "manaProfile": {
+    "colors": [
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 38,
+      "W": 25
+    },
+    "sourceCounts": {
+      "U": 23,
+      "W": 14
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 17
+      },
+      {
+        "name": "Plains",
+        "count": 10
+      },
+      {
+        "name": "Abandoned Campground",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 74,
+      "totalCardCount": 74,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

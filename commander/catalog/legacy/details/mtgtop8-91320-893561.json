@@ -1,0 +1,233 @@
+{
+  "id": "mtgtop8-91320-893561",
+  "format": "legacy",
+  "name": "Jeskai Wizards",
+  "archetype": "Jeskai Wizards",
+  "colors": [
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Back to Basics",
+    "Blue Elemental Blast",
+    "Brainstorm",
+    "Consign to Memory",
+    "Containment Priest",
+    "Flame of Anor",
+    "Flooded Strand",
+    "Force of Negation",
+    "Force of Will",
+    "Forth Eorlingas!",
+    "Gandalf, Goblins' Bane",
+    "Island",
+    "Karakas",
+    "Meticulous Archive",
+    "Mountain",
+    "Plains",
+    "Plateau",
+    "Ponder",
+    "Prismatic Ending",
+    "Prismatic Vista",
+    "Pyroblast",
+    "Red Elemental Blast",
+    "Rest in Peace",
+    "Snapcaster Mage",
+    "Swords to Plowshares",
+    "Tamiyo, Inquisitive Student",
+    "Thundertrap Trainer",
+    "Tishana's Tidebinder",
+    "Tundra",
+    "Volcanic Island",
+    "Wrath of the Skies"
+  ],
+  "event": "Win-a-Dual @ The Warp (Havant, UK)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91320&d=893561&f=LE",
+  "mainboard": [
+    {
+      "name": "Back to Basics",
+      "count": 2
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Flame of Anor",
+      "count": 4
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Forth Eorlingas!",
+      "count": 1
+    },
+    {
+      "name": "Gandalf, Goblins' Bane",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 4
+    },
+    {
+      "name": "Karakas",
+      "count": 1
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Plateau",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Prismatic Ending",
+      "count": 2
+    },
+    {
+      "name": "Prismatic Vista",
+      "count": 4
+    },
+    {
+      "name": "Snapcaster Mage",
+      "count": 2
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 4
+    },
+    {
+      "name": "Tamiyo, Inquisitive Student",
+      "count": 4
+    },
+    {
+      "name": "Thundertrap Trainer",
+      "count": 4
+    },
+    {
+      "name": "Tundra",
+      "count": 1
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 1
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Blue Elemental Blast",
+      "count": 2
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Containment Priest",
+      "count": 3
+    },
+    {
+      "name": "Pyroblast",
+      "count": 1
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 2
+    },
+    {
+      "name": "Tishana's Tidebinder",
+      "count": 1
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "04d1224e53066e68",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 36,
+      "R": 9,
+      "W": 9
+    },
+    "sourceCounts": {
+      "U": 7,
+      "W": 6,
+      "R": 3
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Island",
+        "count": 4
+      },
+      {
+        "name": "Prismatic Vista",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Force of Will"
+}

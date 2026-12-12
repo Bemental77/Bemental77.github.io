@@ -1,0 +1,463 @@
+{
+  "id": "archidekt-1603532",
+  "format": "paupercommander",
+  "name": "Damnation 💀",
+  "archetype": "Damnation 💀",
+  "colors": [
+    "B",
+    "C"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Alchemist's Gift",
+    "Aspect of Gorgon",
+    "Aspect of Lamprey",
+    "Audacious Thief",
+    "Baleful Eidolon",
+    "Barren Moor",
+    "Basilica Screecher",
+    "Bladebrand",
+    "Blessing of Leeches",
+    "Bojuka Bog",
+    "Bonder's Ornament",
+    "Boon of Erebos",
+    "Brainspoil",
+    "Cartouche of Ambition",
+    "Crypt Rats",
+    "Cuombajj Witches",
+    "Debt to the Kami",
+    "Defile",
+    "Demonic Torment",
+    "Desert",
+    "Desert of the Glorified",
+    "Diabolic Edict",
+    "Dimir House Guard",
+    "Dogged Pursuit",
+    "Eternal Thirst",
+    "Expedition Map",
+    "Extract the Truth",
+    "Falkenrath Noble",
+    "Feed the Swarm",
+    "First-Sphere Gargantua",
+    "Foreboding Fruit",
+    "Forge of Heroes",
+    "Gangrenous Zombies",
+    "Grasp of Darkness",
+    "Gravedigger",
+    "Gray Merchant of Asphodel",
+    "Grim Harvest",
+    "Haunted Fengraf",
+    "Ill-Gotten Inheritance",
+    "Lash of Thorns",
+    "Mark of the Vampire",
+    "Mind Stone",
+    "Necrobite",
+    "Night's Whisper",
+    "Oasis",
+    "Opal Palace",
+    "Orzhov Euthanist",
+    "Oubliette",
+    "Painful Lesson",
+    "Pestilence",
+    "Plague Spitter",
+    "Polluted Mire",
+    "Professor's Warning",
+    "Quicksand",
+    "Read the Bones",
+    "Relic of Progenitus",
+    "Rush of Vitality",
+    "Shred Memory",
+    "Sign in Blood",
+    "Skeletal Grimace",
+    "Snow-Covered Swamp",
+    "Snuff Out",
+    "Soul Channeling",
+    "Squee's Toy",
+    "Syphon Mind",
+    "Thorn of the Black Rose",
+    "Touch of Moonglove",
+    "Tragic Slip",
+    "Unearth",
+    "Unnatural Endurance",
+    "Vampiric Link",
+    "Vendetta",
+    "Virulent Swipe",
+    "Vraska's Finisher",
+    "Wail of the Nim",
+    "Wayfarer's Bauble",
+    "Whispersilk Cloak",
+    "Witch's Cottage",
+    "You Are Already Dead"
+  ],
+  "event": "Archidekt",
+  "date": "2025-10-15",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/1603532",
+  "mainboard": [
+    {
+      "name": "Alchemist's Gift",
+      "count": 1
+    },
+    {
+      "name": "Aspect of Gorgon",
+      "count": 1
+    },
+    {
+      "name": "Aspect of Lamprey",
+      "count": 1
+    },
+    {
+      "name": "Audacious Thief",
+      "count": 1
+    },
+    {
+      "name": "Baleful Eidolon",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Basilica Screecher",
+      "count": 1
+    },
+    {
+      "name": "Bladebrand",
+      "count": 1
+    },
+    {
+      "name": "Blessing of Leeches",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Boon of Erebos",
+      "count": 1
+    },
+    {
+      "name": "Brainspoil",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Ambition",
+      "count": 1
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 1
+    },
+    {
+      "name": "Cuombajj Witches",
+      "count": 1
+    },
+    {
+      "name": "Debt to the Kami",
+      "count": 1
+    },
+    {
+      "name": "Defile",
+      "count": 1
+    },
+    {
+      "name": "Demonic Torment",
+      "count": 1
+    },
+    {
+      "name": "Desert",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Glorified",
+      "count": 1
+    },
+    {
+      "name": "Diabolic Edict",
+      "count": 1
+    },
+    {
+      "name": "Dimir House Guard",
+      "count": 1
+    },
+    {
+      "name": "Dogged Pursuit",
+      "count": 1
+    },
+    {
+      "name": "Eternal Thirst",
+      "count": 1
+    },
+    {
+      "name": "Expedition Map",
+      "count": 1
+    },
+    {
+      "name": "Extract the Truth",
+      "count": 1
+    },
+    {
+      "name": "Falkenrath Noble",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "First-Sphere Gargantua",
+      "count": 1
+    },
+    {
+      "name": "Foreboding Fruit",
+      "count": 1
+    },
+    {
+      "name": "Forge of Heroes",
+      "count": 1
+    },
+    {
+      "name": "Gangrenous Zombies",
+      "count": 1
+    },
+    {
+      "name": "Grasp of Darkness",
+      "count": 1
+    },
+    {
+      "name": "Gravedigger",
+      "count": 1
+    },
+    {
+      "name": "Gray Merchant of Asphodel",
+      "count": 1
+    },
+    {
+      "name": "Grim Harvest",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Ill-Gotten Inheritance",
+      "count": 1
+    },
+    {
+      "name": "Lash of Thorns",
+      "count": 1
+    },
+    {
+      "name": "Mark of the Vampire",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Necrobite",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Oasis",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Euthanist",
+      "count": 1
+    },
+    {
+      "name": "Oubliette",
+      "count": 1
+    },
+    {
+      "name": "Painful Lesson",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Polluted Mire",
+      "count": 1
+    },
+    {
+      "name": "Professor's Warning",
+      "count": 1
+    },
+    {
+      "name": "Quicksand",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 1
+    },
+    {
+      "name": "Rush of Vitality",
+      "count": 1
+    },
+    {
+      "name": "Shred Memory",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Skeletal Grimace",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Swamp",
+      "count": 22
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Soul Channeling",
+      "count": 1
+    },
+    {
+      "name": "Squee's Toy",
+      "count": 1
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    },
+    {
+      "name": "Touch of Moonglove",
+      "count": 1
+    },
+    {
+      "name": "Tragic Slip",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Unnatural Endurance",
+      "count": 1
+    },
+    {
+      "name": "Vampiric Link",
+      "count": 1
+    },
+    {
+      "name": "Vendetta",
+      "count": 1
+    },
+    {
+      "name": "Virulent Swipe",
+      "count": 1
+    },
+    {
+      "name": "Vraska's Finisher",
+      "count": 1
+    },
+    {
+      "name": "Wail of the Nim",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    },
+    {
+      "name": "You Are Already Dead",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Plague Spitter",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by LilGuy"
+  ],
+  "hash": "ce504d7350b70c84",
+  "viewCount": 1922,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C"
+    ],
+    "pipCounts": {
+      "B": 68
+    },
+    "sourceCounts": {
+      "B": 27,
+      "C": 4
+    },
+    "landCount": 33,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Swamp",
+        "count": 22
+      },
+      {
+        "name": "Barren Moor",
+        "count": 1
+      },
+      {
+        "name": "Bojuka Bog",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 78,
+      "totalCardCount": 78,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "First-Sphere Gargantua"
+}

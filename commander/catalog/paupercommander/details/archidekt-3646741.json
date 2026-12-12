@@ -1,0 +1,449 @@
+{
+  "id": "archidekt-3646741",
+  "format": "paupercommander",
+  "name": "Golgari Treefolk Pauper EDH",
+  "archetype": "Golgari Treefolk Pauper EDH",
+  "colors": [
+    "B",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Altar's Reap",
+    "Ambassador Oak",
+    "Ancient Lumberknot",
+    "Arcane Signet",
+    "Ashes to Ashes",
+    "Barren Moor",
+    "Battlewand Oak",
+    "Beneath the Sands",
+    "Black Poplar Shaman",
+    "Bojuka Bog",
+    "Bonder's Ornament",
+    "Bonesplitter",
+    "Bosk Banneret",
+    "Caravan Vigil",
+    "Cast Down",
+    "Clip Wings",
+    "Cloudcrown Oak",
+    "Costly Plunder",
+    "Crabapple Cohort",
+    "Cultivate",
+    "Death Denied",
+    "Disturbed Burial",
+    "Everbark Shaman",
+    "Evolution Charm",
+    "Evolving Wilds",
+    "Far Wanderings",
+    "Fog",
+    "Font of Fertility",
+    "Forest",
+    "Golgari Rot Farm",
+    "Grow from the Ashes",
+    "Harrow",
+    "Hush",
+    "Innocent Blood",
+    "Jungle Hollow",
+    "Kodama's Reach",
+    "Lay of the Land",
+    "Lead the Stampede",
+    "Lignify",
+    "Map the Wastes",
+    "Moment's Peace",
+    "Murder",
+    "Nature's Claim",
+    "Night's Whisper",
+    "Oakgnarl Warrior",
+    "Opal Palace",
+    "Orchard Strider",
+    "Oubliette",
+    "Path of Ancestry",
+    "Polluted Mire",
+    "Pulse of Murasa",
+    "Read the Bones",
+    "Reaping the Graves",
+    "Redwood Treefolk",
+    "Rootgrapple",
+    "Rowan Treefolk",
+    "Scarwood Treefolk",
+    "Sign in Blood",
+    "Skulltap",
+    "Slippery Karst",
+    "Snake Umbra",
+    "Snuff Out",
+    "Succumb to Temptation",
+    "Swamp",
+    "Syphon Mind",
+    "Tangle",
+    "Tilling Treefolk",
+    "Tranquil Thicket",
+    "Treefolk Mystic",
+    "Tuinvale Treefolk",
+    "Weather the Storm",
+    "Weed-Pruner Poplar",
+    "Wickerbough Elder",
+    "Witherbloom Pledgemage",
+    "Yavimaya Ancients",
+    "Yavimaya Scion"
+  ],
+  "event": "Archidekt",
+  "date": "2022-12-06",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/3646741",
+  "mainboard": [
+    {
+      "name": "Altar's Reap",
+      "count": 1
+    },
+    {
+      "name": "Ambassador Oak",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ashes to Ashes",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Battlewand Oak",
+      "count": 1
+    },
+    {
+      "name": "Beneath the Sands",
+      "count": 1
+    },
+    {
+      "name": "Black Poplar Shaman",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Bonesplitter",
+      "count": 1
+    },
+    {
+      "name": "Bosk Banneret",
+      "count": 1
+    },
+    {
+      "name": "Caravan Vigil",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Clip Wings",
+      "count": 1
+    },
+    {
+      "name": "Cloudcrown Oak",
+      "count": 1
+    },
+    {
+      "name": "Costly Plunder",
+      "count": 1
+    },
+    {
+      "name": "Crabapple Cohort",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Death Denied",
+      "count": 1
+    },
+    {
+      "name": "Disturbed Burial",
+      "count": 1
+    },
+    {
+      "name": "Everbark Shaman",
+      "count": 1
+    },
+    {
+      "name": "Evolution Charm",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Far Wanderings",
+      "count": 1
+    },
+    {
+      "name": "Fog",
+      "count": 1
+    },
+    {
+      "name": "Font of Fertility",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 18
+    },
+    {
+      "name": "Golgari Rot Farm",
+      "count": 1
+    },
+    {
+      "name": "Grow from the Ashes",
+      "count": 1
+    },
+    {
+      "name": "Harrow",
+      "count": 1
+    },
+    {
+      "name": "Hush",
+      "count": 1
+    },
+    {
+      "name": "Innocent Blood",
+      "count": 1
+    },
+    {
+      "name": "Jungle Hollow",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Lay of the Land",
+      "count": 1
+    },
+    {
+      "name": "Lead the Stampede",
+      "count": 1
+    },
+    {
+      "name": "Lignify",
+      "count": 1
+    },
+    {
+      "name": "Map the Wastes",
+      "count": 1
+    },
+    {
+      "name": "Moment's Peace",
+      "count": 1
+    },
+    {
+      "name": "Murder",
+      "count": 1
+    },
+    {
+      "name": "Nature's Claim",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Oakgnarl Warrior",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Orchard Strider",
+      "count": 1
+    },
+    {
+      "name": "Oubliette",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Polluted Mire",
+      "count": 1
+    },
+    {
+      "name": "Pulse of Murasa",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Reaping the Graves",
+      "count": 1
+    },
+    {
+      "name": "Redwood Treefolk",
+      "count": 1
+    },
+    {
+      "name": "Rootgrapple",
+      "count": 1
+    },
+    {
+      "name": "Rowan Treefolk",
+      "count": 1
+    },
+    {
+      "name": "Scarwood Treefolk",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Skulltap",
+      "count": 1
+    },
+    {
+      "name": "Slippery Karst",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Succumb to Temptation",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 8
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "Tangle",
+      "count": 1
+    },
+    {
+      "name": "Tilling Treefolk",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Treefolk Mystic",
+      "count": 1
+    },
+    {
+      "name": "Tuinvale Treefolk",
+      "count": 1
+    },
+    {
+      "name": "Weather the Storm",
+      "count": 1
+    },
+    {
+      "name": "Weed-Pruner Poplar",
+      "count": 1
+    },
+    {
+      "name": "Wickerbough Elder",
+      "count": 1
+    },
+    {
+      "name": "Witherbloom Pledgemage",
+      "count": 1
+    },
+    {
+      "name": "Yavimaya Ancients",
+      "count": 1
+    },
+    {
+      "name": "Yavimaya Scion",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Ancient Lumberknot",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by doppelganger_vardogr"
+  ],
+  "hash": "d2508f6fbd8aa724",
+  "viewCount": 1117,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G"
+    ],
+    "pipCounts": {
+      "B": 27,
+      "G": 47
+    },
+    "sourceCounts": {
+      "B": 13,
+      "G": 22
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 18
+      },
+      {
+        "name": "Swamp",
+        "count": 8
+      },
+      {
+        "name": "Barren Moor",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 75,
+      "totalCardCount": 75,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Oakgnarl Warrior"
+}

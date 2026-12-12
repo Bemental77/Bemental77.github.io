@@ -1,0 +1,476 @@
+{
+  "id": "archidekt-2775114",
+  "format": "paupercommander",
+  "name": "Sigil Captain: The Valiant of Bant",
+  "archetype": "Sigil Captain: The Valiant of Bant",
+  "colors": [
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Acorn Harvest",
+    "Acrobatic Maneuver",
+    "Ainok Bond-Kin",
+    "Airlift Chaplain",
+    "Almighty Brushwagg",
+    "Arctic Treeline",
+    "Avacyn's Pilgrim",
+    "Battle Screech",
+    "Beastrider Vanguard",
+    "Biosynthic Burst",
+    "Blossoming Sands",
+    "Bonder's Ornament",
+    "Botanical Plaza",
+    "Captivating Cave",
+    "Carnivorous Canopy",
+    "Cenn's Enlistment",
+    "Charge of the Mites",
+    "Command Tower",
+    "Courage in Crisis",
+    "Crystal Grotto",
+    "Cultivate",
+    "Curious Farm Animals",
+    "Deepwood Denizen",
+    "Doomed Traveler",
+    "Elfsworn Giant",
+    "Elven Farsight",
+    "Elvish Visionary",
+    "Evolution Witness",
+    "Eyeless Watcher",
+    "Farhaven Elf",
+    "Forest",
+    "Greatsword of Tyr",
+    "Helpful Hunter",
+    "Hidden Courtyard",
+    "Hidden Nursery",
+    "Hungry Spriggan",
+    "Iron Apprentice",
+    "Kodama's Reach",
+    "Loran's Escape",
+    "Murmuring Volume",
+    "Night Soil",
+    "Omen of the Sun",
+    "Over the Edge",
+    "Overgrown Armasaur",
+    "Path of Ancestry",
+    "Pegasus Guardian",
+    "Piercing Rays",
+    "Plains",
+    "Poison Dart Frog",
+    "Pollenbright Druid",
+    "Return from the Wilds",
+    "Rot Shambler",
+    "Scale the Heights",
+    "Scout the Wilderness",
+    "Seeker of Sunlight",
+    "Selesnya Evangel",
+    "Selesnya Sanctuary",
+    "Servant of the Scale",
+    "Shelter",
+    "Shinewend",
+    "Sigil Captain",
+    "Silhana Ledgewalker",
+    "Sky Crier",
+    "Skyhunter Skirmisher",
+    "Slith Ascendant",
+    "Smell Fear",
+    "Snake Umbra",
+    "Spirited Companion",
+    "Sporemound",
+    "Springbloom Druid",
+    "Star Pupil",
+    "Studious First-Year",
+    "The Fair Basilica",
+    "The Hunter Maze",
+    "Thirsting Roots",
+    "Thornglint Bridge",
+    "Thraben Charm",
+    "Travel Preparations",
+    "Unbounded Potential",
+    "Warg Tactics",
+    "Wood Elves"
+  ],
+  "event": "Archidekt",
+  "date": "2026-10-07",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/2775114",
+  "mainboard": [
+    {
+      "name": "Acorn Harvest",
+      "count": 1
+    },
+    {
+      "name": "Acrobatic Maneuver",
+      "count": 1
+    },
+    {
+      "name": "Ainok Bond-Kin",
+      "count": 1
+    },
+    {
+      "name": "Airlift Chaplain",
+      "count": 1
+    },
+    {
+      "name": "Almighty Brushwagg",
+      "count": 1
+    },
+    {
+      "name": "Arctic Treeline",
+      "count": 1
+    },
+    {
+      "name": "Avacyn's Pilgrim",
+      "count": 1
+    },
+    {
+      "name": "Battle Screech",
+      "count": 1
+    },
+    {
+      "name": "Beastrider Vanguard",
+      "count": 1
+    },
+    {
+      "name": "Biosynthic Burst",
+      "count": 1
+    },
+    {
+      "name": "Blossoming Sands",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Botanical Plaza",
+      "count": 1
+    },
+    {
+      "name": "Captivating Cave",
+      "count": 1
+    },
+    {
+      "name": "Carnivorous Canopy",
+      "count": 1
+    },
+    {
+      "name": "Cenn's Enlistment",
+      "count": 1
+    },
+    {
+      "name": "Charge of the Mites",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Courage in Crisis",
+      "count": 1
+    },
+    {
+      "name": "Crystal Grotto",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Curious Farm Animals",
+      "count": 1
+    },
+    {
+      "name": "Deepwood Denizen",
+      "count": 1
+    },
+    {
+      "name": "Doomed Traveler",
+      "count": 1
+    },
+    {
+      "name": "Elfsworn Giant",
+      "count": 1
+    },
+    {
+      "name": "Elven Farsight",
+      "count": 1
+    },
+    {
+      "name": "Elvish Visionary",
+      "count": 1
+    },
+    {
+      "name": "Evolution Witness",
+      "count": 1
+    },
+    {
+      "name": "Eyeless Watcher",
+      "count": 1
+    },
+    {
+      "name": "Farhaven Elf",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 10
+    },
+    {
+      "name": "Greatsword of Tyr",
+      "count": 1
+    },
+    {
+      "name": "Helpful Hunter",
+      "count": 1
+    },
+    {
+      "name": "Hidden Courtyard",
+      "count": 1
+    },
+    {
+      "name": "Hidden Nursery",
+      "count": 1
+    },
+    {
+      "name": "Hungry Spriggan",
+      "count": 1
+    },
+    {
+      "name": "Iron Apprentice",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Loran's Escape",
+      "count": 1
+    },
+    {
+      "name": "Murmuring Volume",
+      "count": 1
+    },
+    {
+      "name": "Night Soil",
+      "count": 1
+    },
+    {
+      "name": "Omen of the Sun",
+      "count": 1
+    },
+    {
+      "name": "Over the Edge",
+      "count": 1
+    },
+    {
+      "name": "Overgrown Armasaur",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Pegasus Guardian",
+      "count": 1
+    },
+    {
+      "name": "Piercing Rays",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 11
+    },
+    {
+      "name": "Poison Dart Frog",
+      "count": 1
+    },
+    {
+      "name": "Pollenbright Druid",
+      "count": 1
+    },
+    {
+      "name": "Return from the Wilds",
+      "count": 1
+    },
+    {
+      "name": "Rot Shambler",
+      "count": 1
+    },
+    {
+      "name": "Scale the Heights",
+      "count": 1
+    },
+    {
+      "name": "Scout the Wilderness",
+      "count": 1
+    },
+    {
+      "name": "Seeker of Sunlight",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Evangel",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Servant of the Scale",
+      "count": 1
+    },
+    {
+      "name": "Shelter",
+      "count": 1
+    },
+    {
+      "name": "Shinewend",
+      "count": 1
+    },
+    {
+      "name": "Silhana Ledgewalker",
+      "count": 1
+    },
+    {
+      "name": "Sky Crier",
+      "count": 1
+    },
+    {
+      "name": "Skyhunter Skirmisher",
+      "count": 1
+    },
+    {
+      "name": "Slith Ascendant",
+      "count": 1
+    },
+    {
+      "name": "Smell Fear",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Spirited Companion",
+      "count": 1
+    },
+    {
+      "name": "Sporemound",
+      "count": 1
+    },
+    {
+      "name": "Springbloom Druid",
+      "count": 1
+    },
+    {
+      "name": "Star Pupil",
+      "count": 1
+    },
+    {
+      "name": "Studious First-Year",
+      "count": 1
+    },
+    {
+      "name": "The Fair Basilica",
+      "count": 1
+    },
+    {
+      "name": "The Hunter Maze",
+      "count": 1
+    },
+    {
+      "name": "Thirsting Roots",
+      "count": 1
+    },
+    {
+      "name": "Thornglint Bridge",
+      "count": 1
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 1
+    },
+    {
+      "name": "Travel Preparations",
+      "count": 1
+    },
+    {
+      "name": "Unbounded Potential",
+      "count": 1
+    },
+    {
+      "name": "Warg Tactics",
+      "count": 1
+    },
+    {
+      "name": "Wood Elves",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Sigil Captain",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "+1/+1 Counters",
+    "Tokens",
+    "by WHY_RIV3R"
+  ],
+  "hash": "9900e77d32da5977",
+  "viewCount": 1864,
+  "manaProfile": {
+    "colors": [
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 44,
+      "W": 28
+    },
+    "sourceCounts": {
+      "G": 17,
+      "W": 18
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 11
+      },
+      {
+        "name": "Forest",
+        "count": 10
+      },
+      {
+        "name": "Arctic Treeline",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 80,
+      "totalCardCount": 80,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Pegasus Guardian"
+}

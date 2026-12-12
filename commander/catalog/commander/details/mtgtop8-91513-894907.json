@@ -1,0 +1,567 @@
+{
+  "id": "mtgtop8-91513-894907",
+  "format": "commander",
+  "name": "Gwenom, Remorseless",
+  "archetype": "Gwenom, Remorseless",
+  "colors": [
+    "B",
+    "C"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aetherflux Reservoir",
+    "Agadeem's Awakening",
+    "Ancient Tomb",
+    "Arcane Signet",
+    "Basal Thrull",
+    "Beseech the Mirror",
+    "Blast Zone",
+    "Blood Pet",
+    "Bloodstained Mire",
+    "Boggart Trawler",
+    "Cabal Ritual",
+    "Cavern of Souls",
+    "Chain of Smog",
+    "Chrome Mox",
+    "City of Brass",
+    "City of Traitors",
+    "Codex Shredder",
+    "Conjurer's Bauble",
+    "Conqueror's Flail",
+    "Crashing Drawbridge",
+    "Cruel Tutor",
+    "Crystal Vein",
+    "Culling the Weak",
+    "Dark Ritual",
+    "Deadly Rollick",
+    "Death Cultist",
+    "Demonic Tutor",
+    "Diabolic Intent",
+    "Diamond Lion",
+    "Doctor Doom, Unrivaled",
+    "Doom Whisperer",
+    "Doomsday",
+    "Ebon Stronghold",
+    "Engineered Explosives",
+    "Feed the Swarm",
+    "Fell the Profane",
+    "Fellwar Stone",
+    "Gemstone Caverns",
+    "Ghoulcaller's Bell",
+    "Grim Monolith",
+    "Grim Tutor",
+    "Gwenom, Remorseless",
+    "Heartless Summoning",
+    "Imperial Seal",
+    "Initiates of the Ebon Hand",
+    "Insatiable Avarice",
+    "Insidious Dreams",
+    "Jeweled Amulet",
+    "Lavaspur Boots",
+    "Lightning Greaves",
+    "Lion's Eye Diamond",
+    "Lotus Petal",
+    "Mana Confluence",
+    "Mana Vault",
+    "Marsh Flats",
+    "Memnite",
+    "Mind Stone",
+    "Moonsilver Key",
+    "Mortuary",
+    "Mox Amber",
+    "Mox Diamond",
+    "Mox Opal",
+    "Necropotence",
+    "Opposition Agent",
+    "Orcish Bowmasters",
+    "Ornithopter",
+    "Overeager Apprentice",
+    "Peat Bog",
+    "Phyrexian Devourer",
+    "Phyrexian Tower",
+    "Phyrexian Walker",
+    "Polluted Delta",
+    "Praetor's Grasp",
+    "Profane Tutor",
+    "Professor Onyx",
+    "Rain of Filth",
+    "Reanimate",
+    "Scheming Symmetry",
+    "Scroll Rack",
+    "Sensei's Divining Top",
+    "Shield Sphere",
+    "Skateboard",
+    "Slaughter Pact",
+    "Snow-Covered Swamp",
+    "Sol Ring",
+    "Springleaf Drum",
+    "Starting Town",
+    "Swamp",
+    "Tainted Pact",
+    "Takenuma, Abandoned Mire",
+    "Tendrils of Agony",
+    "Tezzeret, Cruel Captain",
+    "The Black Gate",
+    "Urborg, Tomb of Yawgmoth",
+    "Vampiric Tutor",
+    "Vault of Whispers",
+    "Verdant Catacombs",
+    "Wand of Vertebrae",
+    "Wishclaw Talisman",
+    "Yawgmoth's Will"
+  ],
+  "event": "Wasted Youth CEDH Skirmish at the Subsidiary office @ Eternal Universe Games (Hobbs, NM)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91513&d=894907&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Aetherflux Reservoir",
+      "count": 1
+    },
+    {
+      "name": "Agadeem's Awakening",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Basal Thrull",
+      "count": 1
+    },
+    {
+      "name": "Beseech the Mirror",
+      "count": 1
+    },
+    {
+      "name": "Blast Zone",
+      "count": 1
+    },
+    {
+      "name": "Blood Pet",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 1
+    },
+    {
+      "name": "Boggart Trawler",
+      "count": 1
+    },
+    {
+      "name": "Cabal Ritual",
+      "count": 1
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Chain of Smog",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "City of Brass",
+      "count": 1
+    },
+    {
+      "name": "City of Traitors",
+      "count": 1
+    },
+    {
+      "name": "Codex Shredder",
+      "count": 1
+    },
+    {
+      "name": "Conjurer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Conqueror's Flail",
+      "count": 1
+    },
+    {
+      "name": "Crashing Drawbridge",
+      "count": 1
+    },
+    {
+      "name": "Cruel Tutor",
+      "count": 1
+    },
+    {
+      "name": "Crystal Vein",
+      "count": 1
+    },
+    {
+      "name": "Culling the Weak",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Deadly Rollick",
+      "count": 1
+    },
+    {
+      "name": "Death Cultist",
+      "count": 1
+    },
+    {
+      "name": "Demonic Tutor",
+      "count": 1
+    },
+    {
+      "name": "Diabolic Intent",
+      "count": 1
+    },
+    {
+      "name": "Diamond Lion",
+      "count": 1
+    },
+    {
+      "name": "Doctor Doom, Unrivaled",
+      "count": 1
+    },
+    {
+      "name": "Doom Whisperer",
+      "count": 1
+    },
+    {
+      "name": "Doomsday",
+      "count": 1
+    },
+    {
+      "name": "Ebon Stronghold",
+      "count": 1
+    },
+    {
+      "name": "Engineered Explosives",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Fell the Profane",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Ghoulcaller's Bell",
+      "count": 1
+    },
+    {
+      "name": "Grim Monolith",
+      "count": 1
+    },
+    {
+      "name": "Grim Tutor",
+      "count": 1
+    },
+    {
+      "name": "Heartless Summoning",
+      "count": 1
+    },
+    {
+      "name": "Imperial Seal",
+      "count": 1
+    },
+    {
+      "name": "Initiates of the Ebon Hand",
+      "count": 1
+    },
+    {
+      "name": "Insatiable Avarice",
+      "count": 1
+    },
+    {
+      "name": "Insidious Dreams",
+      "count": 1
+    },
+    {
+      "name": "Jeweled Amulet",
+      "count": 1
+    },
+    {
+      "name": "Lavaspur Boots",
+      "count": 1
+    },
+    {
+      "name": "Lightning Greaves",
+      "count": 1
+    },
+    {
+      "name": "Lion's Eye Diamond",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mana Confluence",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Memnite",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Moonsilver Key",
+      "count": 1
+    },
+    {
+      "name": "Mortuary",
+      "count": 1
+    },
+    {
+      "name": "Mox Amber",
+      "count": 1
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 1
+    },
+    {
+      "name": "Necropotence",
+      "count": 1
+    },
+    {
+      "name": "Opposition Agent",
+      "count": 1
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter",
+      "count": 1
+    },
+    {
+      "name": "Overeager Apprentice",
+      "count": 1
+    },
+    {
+      "name": "Peat Bog",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Devourer",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Tower",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Walker",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Praetor's Grasp",
+      "count": 1
+    },
+    {
+      "name": "Profane Tutor",
+      "count": 1
+    },
+    {
+      "name": "Professor Onyx",
+      "count": 1
+    },
+    {
+      "name": "Rain of Filth",
+      "count": 1
+    },
+    {
+      "name": "Reanimate",
+      "count": 1
+    },
+    {
+      "name": "Scheming Symmetry",
+      "count": 1
+    },
+    {
+      "name": "Scroll Rack",
+      "count": 1
+    },
+    {
+      "name": "Sensei's Divining Top",
+      "count": 1
+    },
+    {
+      "name": "Shield Sphere",
+      "count": 1
+    },
+    {
+      "name": "Skateboard",
+      "count": 1
+    },
+    {
+      "name": "Slaughter Pact",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Swamp",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Starting Town",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Tainted Pact",
+      "count": 1
+    },
+    {
+      "name": "Takenuma, Abandoned Mire",
+      "count": 1
+    },
+    {
+      "name": "Tendrils of Agony",
+      "count": 1
+    },
+    {
+      "name": "Tezzeret, Cruel Captain",
+      "count": 1
+    },
+    {
+      "name": "The Black Gate",
+      "count": 1
+    },
+    {
+      "name": "Urborg, Tomb of Yawgmoth",
+      "count": 1
+    },
+    {
+      "name": "Vampiric Tutor",
+      "count": 1
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 1
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 1
+    },
+    {
+      "name": "Wand of Vertebrae",
+      "count": 1
+    },
+    {
+      "name": "Wishclaw Talisman",
+      "count": 1
+    },
+    {
+      "name": "Yawgmoth's Will",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Gwenom, Remorseless",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "3cb2b6cef805a100",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C"
+    ],
+    "pipCounts": {
+      "B": 56
+    },
+    "sourceCounts": {
+      "C": 5,
+      "B": 9
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 1
+      },
+      {
+        "name": "Blast Zone",
+        "count": 1
+      },
+      {
+        "name": "Bloodstained Mire",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 99,
+      "totalCardCount": 99,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Phyrexian Devourer"
+}

@@ -1,0 +1,472 @@
+{
+  "id": "archidekt-3014677",
+  "format": "paupercommander",
+  "name": "Rasaad yn Bashir / Cloakwood Hermit (GW toughness)",
+  "archetype": "Rasaad yn Bashir / Cloakwood Hermit (GW toughness)",
+  "colors": [
+    "C",
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Accorder's Shield",
+    "Ageless Guardian",
+    "Arboreal Grazer",
+    "Arcane Signet",
+    "Arctic Treeline",
+    "Ash Barrens",
+    "Avacyn's Pilgrim",
+    "Avenging Hunter",
+    "Bant Panorama",
+    "Bar the Door",
+    "Basilisk Gate",
+    "Blacksmith's Skill",
+    "Bonder's Ornament",
+    "Cathar's Shield",
+    "Charge Through",
+    "Citadel Gate",
+    "Cloakwood Hermit",
+    "Command Tower",
+    "Conclave's Blessing",
+    "Concordia Pegasus",
+    "Conviction",
+    "Crib Swap",
+    "Druid of the Cowl",
+    "Eland Umbra",
+    "Elvish Herder",
+    "Evolving Wilds",
+    "Exile",
+    "Fellwar Stone",
+    "Forest",
+    "Giant Ox",
+    "God-Pharaoh's Faithful",
+    "Goliath Paladin",
+    "Grizzled Leotau",
+    "Heap Gate",
+    "Hero's Resolve",
+    "Horned Helm",
+    "Iron Will",
+    "Lagonna-Band Trailblazer",
+    "Leafkin Druid",
+    "Lightning-Core Excavator",
+    "Llanowar Augur",
+    "Locthwain Gargoyle",
+    "Looming Altisaur",
+    "Lumithread Field",
+    "Maned Serval",
+    "Manor Gate",
+    "Moldgraf Scavenger",
+    "Moment's Peace",
+    "Naya Panorama",
+    "Nullmage Advocate",
+    "Ornithopter",
+    "Ornithopter of Paradise",
+    "Parapet",
+    "Phyrexian Walker",
+    "Plains",
+    "Radiant Grove",
+    "Rasaad yn Bashir",
+    "Reprisal",
+    "Selesnya Guildgate",
+    "Shape the Sands",
+    "Skywhaler's Shot",
+    "Slagwurm Armor",
+    "Solidarity",
+    "Spidersilk Armor",
+    "Spidersilk Net",
+    "Sporecap Spider",
+    "Steadfastness",
+    "Tasseled Dromedary",
+    "Tawnos's Wand",
+    "Temple Acolyte",
+    "Terramorphic Expanse",
+    "Trailblazer's Torch",
+    "Veteran Armorer",
+    "Vigorous Charge",
+    "Village Bell-Ringer",
+    "Vorrac Battlehorns",
+    "War Screecher",
+    "Wildsize",
+    "Wings of the Cosmos",
+    "Yoked Ox"
+  ],
+  "event": "Archidekt",
+  "date": "2023-05-05",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/3014677",
+  "mainboard": [
+    {
+      "name": "Accorder's Shield",
+      "count": 1
+    },
+    {
+      "name": "Ageless Guardian",
+      "count": 1
+    },
+    {
+      "name": "Arboreal Grazer",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Arctic Treeline",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Avacyn's Pilgrim",
+      "count": 1
+    },
+    {
+      "name": "Avenging Hunter",
+      "count": 1
+    },
+    {
+      "name": "Bant Panorama",
+      "count": 1
+    },
+    {
+      "name": "Bar the Door",
+      "count": 1
+    },
+    {
+      "name": "Basilisk Gate",
+      "count": 1
+    },
+    {
+      "name": "Blacksmith's Skill",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Cathar's Shield",
+      "count": 1
+    },
+    {
+      "name": "Charge Through",
+      "count": 1
+    },
+    {
+      "name": "Citadel Gate",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Conclave's Blessing",
+      "count": 1
+    },
+    {
+      "name": "Concordia Pegasus",
+      "count": 1
+    },
+    {
+      "name": "Conviction",
+      "count": 1
+    },
+    {
+      "name": "Crib Swap",
+      "count": 1
+    },
+    {
+      "name": "Druid of the Cowl",
+      "count": 1
+    },
+    {
+      "name": "Eland Umbra",
+      "count": 1
+    },
+    {
+      "name": "Elvish Herder",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Exile",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 7
+    },
+    {
+      "name": "Giant Ox",
+      "count": 1
+    },
+    {
+      "name": "God-Pharaoh's Faithful",
+      "count": 1
+    },
+    {
+      "name": "Goliath Paladin",
+      "count": 1
+    },
+    {
+      "name": "Grizzled Leotau",
+      "count": 1
+    },
+    {
+      "name": "Heap Gate",
+      "count": 1
+    },
+    {
+      "name": "Hero's Resolve",
+      "count": 1
+    },
+    {
+      "name": "Horned Helm",
+      "count": 1
+    },
+    {
+      "name": "Iron Will",
+      "count": 1
+    },
+    {
+      "name": "Lagonna-Band Trailblazer",
+      "count": 1
+    },
+    {
+      "name": "Leafkin Druid",
+      "count": 1
+    },
+    {
+      "name": "Lightning-Core Excavator",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Augur",
+      "count": 1
+    },
+    {
+      "name": "Locthwain Gargoyle",
+      "count": 1
+    },
+    {
+      "name": "Looming Altisaur",
+      "count": 1
+    },
+    {
+      "name": "Lumithread Field",
+      "count": 1
+    },
+    {
+      "name": "Maned Serval",
+      "count": 1
+    },
+    {
+      "name": "Manor Gate",
+      "count": 1
+    },
+    {
+      "name": "Moldgraf Scavenger",
+      "count": 1
+    },
+    {
+      "name": "Moment's Peace",
+      "count": 1
+    },
+    {
+      "name": "Naya Panorama",
+      "count": 1
+    },
+    {
+      "name": "Nullmage Advocate",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Parapet",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Walker",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 15
+    },
+    {
+      "name": "Radiant Grove",
+      "count": 1
+    },
+    {
+      "name": "Reprisal",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Shape the Sands",
+      "count": 1
+    },
+    {
+      "name": "Skywhaler's Shot",
+      "count": 1
+    },
+    {
+      "name": "Slagwurm Armor",
+      "count": 1
+    },
+    {
+      "name": "Solidarity",
+      "count": 1
+    },
+    {
+      "name": "Spidersilk Armor",
+      "count": 1
+    },
+    {
+      "name": "Spidersilk Net",
+      "count": 1
+    },
+    {
+      "name": "Sporecap Spider",
+      "count": 1
+    },
+    {
+      "name": "Steadfastness",
+      "count": 1
+    },
+    {
+      "name": "Tasseled Dromedary",
+      "count": 1
+    },
+    {
+      "name": "Tawnos's Wand",
+      "count": 1
+    },
+    {
+      "name": "Temple Acolyte",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Trailblazer's Torch",
+      "count": 1
+    },
+    {
+      "name": "Veteran Armorer",
+      "count": 1
+    },
+    {
+      "name": "Vigorous Charge",
+      "count": 1
+    },
+    {
+      "name": "Village Bell-Ringer",
+      "count": 1
+    },
+    {
+      "name": "Vorrac Battlehorns",
+      "count": 1
+    },
+    {
+      "name": "War Screecher",
+      "count": 1
+    },
+    {
+      "name": "Wildsize",
+      "count": 1
+    },
+    {
+      "name": "Wings of the Cosmos",
+      "count": 1
+    },
+    {
+      "name": "Yoked Ox",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Cloakwood Hermit",
+      "count": 1
+    },
+    {
+      "name": "Rasaad yn Bashir",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by fearphage"
+  ],
+  "hash": "9a6766919acc70f6",
+  "viewCount": 981,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 31,
+      "G": 17
+    },
+    "sourceCounts": {
+      "G": 10,
+      "W": 18,
+      "C": 4
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 15
+      },
+      {
+        "name": "Forest",
+        "count": 7
+      },
+      {
+        "name": "Arctic Treeline",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 78,
+      "totalCardCount": 78,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Avenging Hunter"
+}

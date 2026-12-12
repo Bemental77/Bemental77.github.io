@@ -1,0 +1,229 @@
+{
+  "id": "mtgtop8-89217-877129",
+  "format": "legacy",
+  "name": "Painting Helm",
+  "archetype": "Painting Helm",
+  "colors": [
+    "B",
+    "C"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Ancient Tomb",
+    "Barrowgoyf",
+    "Beseech the Mirror",
+    "Boggart Trawler",
+    "Chrome Mox",
+    "Dark Ritual",
+    "Dauthi Voidwalker",
+    "Disruptor Flute",
+    "Duress",
+    "Ensnaring Bridge",
+    "Fatal Push",
+    "Feed the Swarm",
+    "Fell the Profane",
+    "Grindstone",
+    "Helm of Obedience",
+    "Hymn to Tourach",
+    "Karn, the Great Creator",
+    "Leyline of the Void",
+    "Liquimetal Coating",
+    "Mycosynth Lattice",
+    "Orcish Bowmasters",
+    "Painter's Servant",
+    "Sheoldred's Edict",
+    "Skateboard",
+    "Swamp",
+    "The One Ring",
+    "Thoughtseize",
+    "Urza's Saga"
+  ],
+  "event": "Weekly @ Najáda (Prague, Czech Republic)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89217&d=877129&f=LE",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Barrowgoyf",
+      "count": 2
+    },
+    {
+      "name": "Beseech the Mirror",
+      "count": 3
+    },
+    {
+      "name": "Boggart Trawler",
+      "count": 2
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 4
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 4
+    },
+    {
+      "name": "Dauthi Voidwalker",
+      "count": 4
+    },
+    {
+      "name": "Fatal Push",
+      "count": 2
+    },
+    {
+      "name": "Fell the Profane",
+      "count": 2
+    },
+    {
+      "name": "Grindstone",
+      "count": 1
+    },
+    {
+      "name": "Helm of Obedience",
+      "count": 1
+    },
+    {
+      "name": "Karn, the Great Creator",
+      "count": 4
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 1
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 3
+    },
+    {
+      "name": "Painter's Servant",
+      "count": 2
+    },
+    {
+      "name": "Sheoldred's Edict",
+      "count": 2
+    },
+    {
+      "name": "Skateboard",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 7
+    },
+    {
+      "name": "The One Ring",
+      "count": 3
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Disruptor Flute",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Ensnaring Bridge",
+      "count": 1
+    },
+    {
+      "name": "Fatal Push",
+      "count": 2
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Grindstone",
+      "count": 1
+    },
+    {
+      "name": "Helm of Obedience",
+      "count": 1
+    },
+    {
+      "name": "Hymn to Tourach",
+      "count": 1
+    },
+    {
+      "name": "Liquimetal Coating",
+      "count": 1
+    },
+    {
+      "name": "Mycosynth Lattice",
+      "count": 1
+    },
+    {
+      "name": "Painter's Servant",
+      "count": 1
+    },
+    {
+      "name": "The One Ring",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "31821545fb52e707",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C"
+    ],
+    "pipCounts": {
+      "B": 42
+    },
+    "sourceCounts": {
+      "C": 8,
+      "B": 7
+    },
+    "landCount": 15,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 7
+      },
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "Urza's Saga",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Karn, the Great Creator"
+}

@@ -1,0 +1,459 @@
+{
+  "id": "archidekt-6750396",
+  "format": "paupercommander",
+  "name": "Iocane Powder",
+  "archetype": "Iocane Powder",
+  "colors": [
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Aggressive Instinct",
+    "Ambush Viper",
+    "Ankle Biter",
+    "Bite Down",
+    "Bladed Pinions",
+    "Blight Mamba",
+    "Blightwidow",
+    "Blooming Stinger",
+    "Bombadil's Song",
+    "Branchblight Stalker",
+    "Broken Fall",
+    "Captivating Cave",
+    "Carnivorous Canopy",
+    "Cave of Temptation",
+    "Clear Shot",
+    "Cloak of the Bat",
+    "Corpse Cur",
+    "Cosmic Hunger",
+    "Crashing Drawbridge",
+    "Cystbearer",
+    "Deadly Recluse",
+    "Diplomatic Relations",
+    "Dune Mover",
+    "Elven Farsight",
+    "Escape Tunnel",
+    "Fang of Shigeki",
+    "Flesh Burrower",
+    "Fog",
+    "Forest",
+    "Fynn, the Fangbearer",
+    "Gaea's Gift",
+    "Gift of the Viper",
+    "Gingerbread Cabin",
+    "Glistener Elf",
+    "Hickory Woodlot",
+    "Hidden Nursery",
+    "Horrific Assault",
+    "Hunter's Blowgun",
+    "Ichorclaw Myr",
+    "Ichorspit Basilisk",
+    "Inherited Envelope",
+    "Jolrael's Favor",
+    "Master's Rebuke",
+    "Mirkwood Spider",
+    "Moment's Peace",
+    "Moss Viper",
+    "Naturalize",
+    "Nature's Claim",
+    "Nightshade Dryad",
+    "Nightshade Peddler",
+    "Noxious Newt",
+    "Outmuscle",
+    "Phyrexian Digester",
+    "Pick Your Poison",
+    "Plague Nurse",
+    "Rabid Bite",
+    "Ram Through",
+    "Rancor",
+    "Rot Wolf",
+    "Sedge Scorpion",
+    "Serpent-Blade Assailant",
+    "Smell Fear",
+    "Snake Umbra",
+    "Snakeskin Veil",
+    "Sylvan Might",
+    "Tajuru Blightblade",
+    "Tamiyo's Safekeeping",
+    "Thirsting Roots",
+    "Thornweald Archer",
+    "Throw from the Saddle",
+    "Toxic Scorpion",
+    "Track Down",
+    "Trailblazer's Torch",
+    "Trollhide",
+    "Tyrranax Atrocity",
+    "Vines of Vastwood",
+    "Viridian Betrayers",
+    "Viridian Longbow"
+  ],
+  "event": "Archidekt",
+  "date": "2026-09-29",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/6750396",
+  "mainboard": [
+    {
+      "name": "Aggressive Instinct",
+      "count": 1
+    },
+    {
+      "name": "Ambush Viper",
+      "count": 1
+    },
+    {
+      "name": "Ankle Biter",
+      "count": 1
+    },
+    {
+      "name": "Bite Down",
+      "count": 1
+    },
+    {
+      "name": "Bladed Pinions",
+      "count": 1
+    },
+    {
+      "name": "Blight Mamba",
+      "count": 1
+    },
+    {
+      "name": "Blightwidow",
+      "count": 1
+    },
+    {
+      "name": "Blooming Stinger",
+      "count": 1
+    },
+    {
+      "name": "Bombadil's Song",
+      "count": 1
+    },
+    {
+      "name": "Branchblight Stalker",
+      "count": 1
+    },
+    {
+      "name": "Broken Fall",
+      "count": 1
+    },
+    {
+      "name": "Captivating Cave",
+      "count": 1
+    },
+    {
+      "name": "Carnivorous Canopy",
+      "count": 1
+    },
+    {
+      "name": "Cave of Temptation",
+      "count": 1
+    },
+    {
+      "name": "Clear Shot",
+      "count": 1
+    },
+    {
+      "name": "Cloak of the Bat",
+      "count": 1
+    },
+    {
+      "name": "Corpse Cur",
+      "count": 1
+    },
+    {
+      "name": "Cosmic Hunger",
+      "count": 1
+    },
+    {
+      "name": "Crashing Drawbridge",
+      "count": 1
+    },
+    {
+      "name": "Cystbearer",
+      "count": 1
+    },
+    {
+      "name": "Deadly Recluse",
+      "count": 1
+    },
+    {
+      "name": "Diplomatic Relations",
+      "count": 1
+    },
+    {
+      "name": "Dune Mover",
+      "count": 1
+    },
+    {
+      "name": "Elven Farsight",
+      "count": 1
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Fang of Shigeki",
+      "count": 1
+    },
+    {
+      "name": "Flesh Burrower",
+      "count": 1
+    },
+    {
+      "name": "Fog",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 23
+    },
+    {
+      "name": "Gaea's Gift",
+      "count": 1
+    },
+    {
+      "name": "Gift of the Viper",
+      "count": 1
+    },
+    {
+      "name": "Gingerbread Cabin",
+      "count": 1
+    },
+    {
+      "name": "Glistener Elf",
+      "count": 1
+    },
+    {
+      "name": "Hickory Woodlot",
+      "count": 1
+    },
+    {
+      "name": "Hidden Nursery",
+      "count": 1
+    },
+    {
+      "name": "Horrific Assault",
+      "count": 1
+    },
+    {
+      "name": "Hunter's Blowgun",
+      "count": 1
+    },
+    {
+      "name": "Ichorclaw Myr",
+      "count": 1
+    },
+    {
+      "name": "Ichorspit Basilisk",
+      "count": 1
+    },
+    {
+      "name": "Inherited Envelope",
+      "count": 1
+    },
+    {
+      "name": "Jolrael's Favor",
+      "count": 1
+    },
+    {
+      "name": "Master's Rebuke",
+      "count": 1
+    },
+    {
+      "name": "Mirkwood Spider",
+      "count": 1
+    },
+    {
+      "name": "Moment's Peace",
+      "count": 1
+    },
+    {
+      "name": "Moss Viper",
+      "count": 1
+    },
+    {
+      "name": "Naturalize",
+      "count": 1
+    },
+    {
+      "name": "Nature's Claim",
+      "count": 1
+    },
+    {
+      "name": "Nightshade Dryad",
+      "count": 1
+    },
+    {
+      "name": "Nightshade Peddler",
+      "count": 1
+    },
+    {
+      "name": "Noxious Newt",
+      "count": 1
+    },
+    {
+      "name": "Outmuscle",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Digester",
+      "count": 1
+    },
+    {
+      "name": "Pick Your Poison",
+      "count": 1
+    },
+    {
+      "name": "Plague Nurse",
+      "count": 1
+    },
+    {
+      "name": "Rabid Bite",
+      "count": 1
+    },
+    {
+      "name": "Ram Through",
+      "count": 1
+    },
+    {
+      "name": "Rancor",
+      "count": 1
+    },
+    {
+      "name": "Rot Wolf",
+      "count": 1
+    },
+    {
+      "name": "Sedge Scorpion",
+      "count": 1
+    },
+    {
+      "name": "Serpent-Blade Assailant",
+      "count": 1
+    },
+    {
+      "name": "Smell Fear",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Sylvan Might",
+      "count": 1
+    },
+    {
+      "name": "Tajuru Blightblade",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Thirsting Roots",
+      "count": 1
+    },
+    {
+      "name": "Thornweald Archer",
+      "count": 1
+    },
+    {
+      "name": "Throw from the Saddle",
+      "count": 1
+    },
+    {
+      "name": "Toxic Scorpion",
+      "count": 1
+    },
+    {
+      "name": "Track Down",
+      "count": 1
+    },
+    {
+      "name": "Trailblazer's Torch",
+      "count": 1
+    },
+    {
+      "name": "Trollhide",
+      "count": 1
+    },
+    {
+      "name": "Tyrranax Atrocity",
+      "count": 1
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 1
+    },
+    {
+      "name": "Viridian Betrayers",
+      "count": 1
+    },
+    {
+      "name": "Viridian Longbow",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Fynn, the Fangbearer",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Deathtouch",
+    "Infect",
+    "by Lunchbox"
+  ],
+  "hash": "f63d54fa62fefda4",
+  "viewCount": 1570,
+  "manaProfile": {
+    "colors": [
+      "G"
+    ],
+    "pipCounts": {
+      "G": 61
+    },
+    "sourceCounts": {
+      "G": 26
+    },
+    "landCount": 29,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 23
+      },
+      {
+        "name": "Captivating Cave",
+        "count": 1
+      },
+      {
+        "name": "Cave of Temptation",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 77,
+      "totalCardCount": 77,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Tyrranax Atrocity"
+}

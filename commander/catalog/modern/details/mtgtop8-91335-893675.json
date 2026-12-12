@@ -1,0 +1,216 @@
+{
+  "id": "mtgtop8-91335-893675",
+  "format": "modern",
+  "name": "Boros Ponza",
+  "archetype": "Boros Ponza",
+  "colors": [
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aven Mindcensor",
+    "Avengers Disassembled",
+    "Castle Ardenvale",
+    "Cleansing Wildfire",
+    "Containment Priest",
+    "Cori Mountain Monastery",
+    "Demolition Field",
+    "Erode",
+    "Field of Ruin",
+    "Galvanic Discharge",
+    "High Noon",
+    "Mana Tithe",
+    "March of Otherworldly Light",
+    "Mountain",
+    "Obsidian Charmaw",
+    "Path to Exile",
+    "Plains",
+    "Price of Freedom",
+    "Rest in Peace",
+    "Sacred Foundry",
+    "Solitude",
+    "Sunken Citadel",
+    "Surgical Extraction",
+    "Vexing Bauble",
+    "Wear / Tear",
+    "Wrath of God",
+    "Wrath of the Skies"
+  ],
+  "event": "MTGO Challenge 64",
+  "date": "",
+  "placement": 16,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91335&d=893675&f=MO",
+  "mainboard": [
+    {
+      "name": "Avengers Disassembled",
+      "count": 2
+    },
+    {
+      "name": "Castle Ardenvale",
+      "count": 1
+    },
+    {
+      "name": "Cleansing Wildfire",
+      "count": 2
+    },
+    {
+      "name": "Cori Mountain Monastery",
+      "count": 4
+    },
+    {
+      "name": "Demolition Field",
+      "count": 4
+    },
+    {
+      "name": "Erode",
+      "count": 4
+    },
+    {
+      "name": "Field of Ruin",
+      "count": 4
+    },
+    {
+      "name": "Galvanic Discharge",
+      "count": 4
+    },
+    {
+      "name": "High Noon",
+      "count": 1
+    },
+    {
+      "name": "Mana Tithe",
+      "count": 1
+    },
+    {
+      "name": "March of Otherworldly Light",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 2
+    },
+    {
+      "name": "Path to Exile",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 4
+    },
+    {
+      "name": "Price of Freedom",
+      "count": 4
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 1
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 3
+    },
+    {
+      "name": "Solitude",
+      "count": 4
+    },
+    {
+      "name": "Sunken Citadel",
+      "count": 4
+    },
+    {
+      "name": "Wrath of God",
+      "count": 2
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Aven Mindcensor",
+      "count": 2
+    },
+    {
+      "name": "Avengers Disassembled",
+      "count": 1
+    },
+    {
+      "name": "Cleansing Wildfire",
+      "count": 2
+    },
+    {
+      "name": "Containment Priest",
+      "count": 1
+    },
+    {
+      "name": "High Noon",
+      "count": 2
+    },
+    {
+      "name": "Obsidian Charmaw",
+      "count": 2
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 2
+    },
+    {
+      "name": "Wear / Tear",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "5a17fb70d32c0c90",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 14,
+      "W": 32
+    },
+    "sourceCounts": {
+      "W": 8,
+      "R": 9,
+      "C": 8
+    },
+    "landCount": 26,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Cori Mountain Monastery",
+        "count": 4
+      },
+      {
+        "name": "Demolition Field",
+        "count": 4
+      },
+      {
+        "name": "Field of Ruin",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Solitude"
+}

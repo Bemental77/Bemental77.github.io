@@ -1,0 +1,292 @@
+{
+  "id": "mtgtop8-91382-894022",
+  "format": "modern",
+  "name": "Chord Toolbox",
+  "archetype": "Chord Toolbox",
+  "colors": [
+    "B",
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Badgermole Cub",
+    "Birthing Ritual",
+    "Blooming Marsh",
+    "Boseiju, Who Endures",
+    "Carrion Feeder",
+    "Cauldron Familiar",
+    "Chord of Calling",
+    "Chthonian Nightmare",
+    "Delighted Halfling",
+    "Drannith Magistrate",
+    "Dryad Arbor",
+    "Endurance",
+    "Fatal Push",
+    "Forest",
+    "Gaddock Teeg",
+    "Gilded Goose",
+    "Godless Shrine",
+    "Grist, the Hunger Tide",
+    "Haywire Mite",
+    "Kataki, War's Wage",
+    "Lush Portico",
+    "Mai, Scornful Striker",
+    "Malevolent Rumble",
+    "Marionette Apprentice",
+    "Orcish Bowmasters",
+    "Overgrown Tomb",
+    "Portable Hole",
+    "Samwise Gamgee",
+    "Sephiroth, Fabled SOLDIER",
+    "Soulless Jailer",
+    "Suncleanser",
+    "Swamp",
+    "Temple Garden",
+    "Thalia, Guardian of Thraben",
+    "Thalia, Heretic Cathar",
+    "The Sackville-Bagginses",
+    "Thoughtseize",
+    "Underground Mortuary",
+    "Verdant Catacombs",
+    "Viscera Seer",
+    "Windswept Heath",
+    "Witherbloom Charm",
+    "Yawgmoth, Thran Physician",
+    "Young Wolf"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91382&d=894022&f=MO",
+  "mainboard": [
+    {
+      "name": "Badgermole Cub",
+      "count": 3
+    },
+    {
+      "name": "Birthing Ritual",
+      "count": 4
+    },
+    {
+      "name": "Blooming Marsh",
+      "count": 2
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 2
+    },
+    {
+      "name": "Carrion Feeder",
+      "count": 2
+    },
+    {
+      "name": "Cauldron Familiar",
+      "count": 4
+    },
+    {
+      "name": "Chord of Calling",
+      "count": 4
+    },
+    {
+      "name": "Chthonian Nightmare",
+      "count": 1
+    },
+    {
+      "name": "Delighted Halfling",
+      "count": 1
+    },
+    {
+      "name": "Dryad Arbor",
+      "count": 1
+    },
+    {
+      "name": "Endurance",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 2
+    },
+    {
+      "name": "Gilded Goose",
+      "count": 4
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 1
+    },
+    {
+      "name": "Haywire Mite",
+      "count": 1
+    },
+    {
+      "name": "Lush Portico",
+      "count": 1
+    },
+    {
+      "name": "Malevolent Rumble",
+      "count": 2
+    },
+    {
+      "name": "Marionette Apprentice",
+      "count": 1
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 1
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 1
+    },
+    {
+      "name": "Samwise Gamgee",
+      "count": 4
+    },
+    {
+      "name": "Sephiroth, Fabled SOLDIER",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Temple Garden",
+      "count": 1
+    },
+    {
+      "name": "The Sackville-Bagginses",
+      "count": 1
+    },
+    {
+      "name": "Underground Mortuary",
+      "count": 1
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 4
+    },
+    {
+      "name": "Viscera Seer",
+      "count": 1
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 4
+    },
+    {
+      "name": "Yawgmoth, Thran Physician",
+      "count": 1
+    },
+    {
+      "name": "Young Wolf",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Drannith Magistrate",
+      "count": 1
+    },
+    {
+      "name": "Fatal Push",
+      "count": 1
+    },
+    {
+      "name": "Gaddock Teeg",
+      "count": 1
+    },
+    {
+      "name": "Grist, the Hunger Tide",
+      "count": 1
+    },
+    {
+      "name": "Kataki, War's Wage",
+      "count": 1
+    },
+    {
+      "name": "Mai, Scornful Striker",
+      "count": 1
+    },
+    {
+      "name": "Portable Hole",
+      "count": 1
+    },
+    {
+      "name": "Soulless Jailer",
+      "count": 1
+    },
+    {
+      "name": "Suncleanser",
+      "count": 1
+    },
+    {
+      "name": "Thalia, Guardian of Thraben",
+      "count": 1
+    },
+    {
+      "name": "Thalia, Heretic Cathar",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 3
+    },
+    {
+      "name": "Witherbloom Charm",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "e68ee232d31a906f",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 34,
+      "B": 14,
+      "W": 4
+    },
+    "sourceCounts": {
+      "B": 6,
+      "G": 11,
+      "W": 3
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Verdant Catacombs",
+        "count": 4
+      },
+      {
+        "name": "Windswept Heath",
+        "count": 4
+      },
+      {
+        "name": "Blooming Marsh",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 31,
+      "totalCardCount": 31,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Yawgmoth, Thran Physician"
+}

@@ -1,0 +1,482 @@
+{
+  "id": "archidekt-4399517",
+  "format": "paupercommander",
+  "name": "Pauper Commander: Eutropia Enchantments",
+  "archetype": "Pauper Commander: Eutropia Enchantments",
+  "colors": [
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abundant Growth",
+    "Altar of the Pantheon",
+    "Aqueous Form",
+    "Arcane Signet",
+    "Bamboo Grove Archer",
+    "Bearer of Memory",
+    "Benefaction of Rhonas",
+    "Betrayal",
+    "Brine Giant",
+    "Cartouche of Knowledge",
+    "Cartouche of Strength",
+    "Command Tower",
+    "Commander's Sphere",
+    "Commune with Spirits",
+    "Commune with the Gods",
+    "Drake Familiar",
+    "Eutropia the Twice-Favored",
+    "Evolving Wilds",
+    "Floodtide Serpent",
+    "Forest",
+    "Frog Tongue",
+    "Geothermal Kami",
+    "Greater Tanuki",
+    "Hidden Spider",
+    "Humbler of Mortals",
+    "Inspire Awe",
+    "Island",
+    "Kruphix's Insight",
+    "Leafcrown Dryad",
+    "Lonely Sandbar",
+    "Manor Gate",
+    "Moon-Circuit Hacker",
+    "Moonlit Scavengers",
+    "Naiad of Hidden Coves",
+    "Natural State",
+    "Naturalize",
+    "Nexus Wardens",
+    "Nimbus Naiad",
+    "Nylea's Forerunner",
+    "Nyxborn Triton",
+    "Nyxborn Wolf",
+    "Oakheart Dryads",
+    "Opal Palace",
+    "Path of Ancestry",
+    "Primal Frenzy",
+    "Quandrix Campus",
+    "Quiet Disrepair",
+    "Rancor",
+    "Renowned Weaver",
+    "Rise of Eagles",
+    "Rofellos's Gift",
+    "Sea Gate",
+    "Seal of Primordium",
+    "Season of Renewal",
+    "Setessan Skirmisher",
+    "Setessan Training",
+    "Simic Guildgate",
+    "Simic Locket",
+    "Simic Signet",
+    "Snake Umbra",
+    "Steelclad Spirit",
+    "Stern Dismissal",
+    "Talons of Wildwood",
+    "Temur Runemark",
+    "Thassa's Devourer",
+    "The Hunter Maze",
+    "The Modern Age",
+    "The Surgical Bay",
+    "Thirst for Meaning",
+    "Thornwood Falls",
+    "Thriving Grove",
+    "Thriving Isle",
+    "Tranquil Thicket",
+    "Triton Waverider",
+    "Urban Utopia",
+    "Veil of Birds",
+    "Veiled Serpent",
+    "Vessel of Nascency",
+    "Wilt",
+    "Woodland Stream",
+    "Yavimaya Enchantress",
+    "You Find a Cursed Idol"
+  ],
+  "event": "Archidekt",
+  "date": "2023-10-23",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4399517",
+  "mainboard": [
+    {
+      "name": "Abundant Growth",
+      "count": 1
+    },
+    {
+      "name": "Altar of the Pantheon",
+      "count": 1
+    },
+    {
+      "name": "Aqueous Form",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Bamboo Grove Archer",
+      "count": 1
+    },
+    {
+      "name": "Bearer of Memory",
+      "count": 1
+    },
+    {
+      "name": "Benefaction of Rhonas",
+      "count": 1
+    },
+    {
+      "name": "Betrayal",
+      "count": 1
+    },
+    {
+      "name": "Brine Giant",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Knowledge",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Strength",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Commune with Spirits",
+      "count": 1
+    },
+    {
+      "name": "Commune with the Gods",
+      "count": 1
+    },
+    {
+      "name": "Drake Familiar",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Floodtide Serpent",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 11
+    },
+    {
+      "name": "Frog Tongue",
+      "count": 1
+    },
+    {
+      "name": "Geothermal Kami",
+      "count": 1
+    },
+    {
+      "name": "Greater Tanuki",
+      "count": 1
+    },
+    {
+      "name": "Hidden Spider",
+      "count": 1
+    },
+    {
+      "name": "Humbler of Mortals",
+      "count": 1
+    },
+    {
+      "name": "Inspire Awe",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 9
+    },
+    {
+      "name": "Kruphix's Insight",
+      "count": 1
+    },
+    {
+      "name": "Leafcrown Dryad",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Manor Gate",
+      "count": 1
+    },
+    {
+      "name": "Moon-Circuit Hacker",
+      "count": 1
+    },
+    {
+      "name": "Moonlit Scavengers",
+      "count": 1
+    },
+    {
+      "name": "Naiad of Hidden Coves",
+      "count": 1
+    },
+    {
+      "name": "Natural State",
+      "count": 1
+    },
+    {
+      "name": "Naturalize",
+      "count": 1
+    },
+    {
+      "name": "Nexus Wardens",
+      "count": 1
+    },
+    {
+      "name": "Nimbus Naiad",
+      "count": 1
+    },
+    {
+      "name": "Nylea's Forerunner",
+      "count": 1
+    },
+    {
+      "name": "Nyxborn Triton",
+      "count": 1
+    },
+    {
+      "name": "Nyxborn Wolf",
+      "count": 1
+    },
+    {
+      "name": "Oakheart Dryads",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Primal Frenzy",
+      "count": 1
+    },
+    {
+      "name": "Quandrix Campus",
+      "count": 1
+    },
+    {
+      "name": "Quiet Disrepair",
+      "count": 1
+    },
+    {
+      "name": "Rancor",
+      "count": 1
+    },
+    {
+      "name": "Renowned Weaver",
+      "count": 1
+    },
+    {
+      "name": "Rise of Eagles",
+      "count": 1
+    },
+    {
+      "name": "Rofellos's Gift",
+      "count": 1
+    },
+    {
+      "name": "Sea Gate",
+      "count": 1
+    },
+    {
+      "name": "Seal of Primordium",
+      "count": 1
+    },
+    {
+      "name": "Season of Renewal",
+      "count": 1
+    },
+    {
+      "name": "Setessan Skirmisher",
+      "count": 1
+    },
+    {
+      "name": "Setessan Training",
+      "count": 1
+    },
+    {
+      "name": "Simic Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Simic Locket",
+      "count": 1
+    },
+    {
+      "name": "Simic Signet",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Steelclad Spirit",
+      "count": 1
+    },
+    {
+      "name": "Stern Dismissal",
+      "count": 1
+    },
+    {
+      "name": "Talons of Wildwood",
+      "count": 1
+    },
+    {
+      "name": "Temur Runemark",
+      "count": 1
+    },
+    {
+      "name": "Thassa's Devourer",
+      "count": 1
+    },
+    {
+      "name": "The Hunter Maze",
+      "count": 1
+    },
+    {
+      "name": "The Modern Age",
+      "count": 1
+    },
+    {
+      "name": "The Surgical Bay",
+      "count": 1
+    },
+    {
+      "name": "Thirst for Meaning",
+      "count": 1
+    },
+    {
+      "name": "Thornwood Falls",
+      "count": 1
+    },
+    {
+      "name": "Thriving Grove",
+      "count": 1
+    },
+    {
+      "name": "Thriving Isle",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Triton Waverider",
+      "count": 1
+    },
+    {
+      "name": "Urban Utopia",
+      "count": 1
+    },
+    {
+      "name": "Veil of Birds",
+      "count": 1
+    },
+    {
+      "name": "Veiled Serpent",
+      "count": 1
+    },
+    {
+      "name": "Vessel of Nascency",
+      "count": 1
+    },
+    {
+      "name": "Wilt",
+      "count": 1
+    },
+    {
+      "name": "Woodland Stream",
+      "count": 1
+    },
+    {
+      "name": "Yavimaya Enchantress",
+      "count": 1
+    },
+    {
+      "name": "You Find a Cursed Idol",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Eutropia the Twice-Favored",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Budget",
+    "Enchantments",
+    "Enchantress",
+    "by Dorkness_Unleashed"
+  ],
+  "hash": "d27e10254ecbc64d",
+  "viewCount": 1156,
+  "manaProfile": {
+    "colors": [
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 40,
+      "U": 21
+    },
+    "sourceCounts": {
+      "G": 17,
+      "U": 15
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 11
+      },
+      {
+        "name": "Island",
+        "count": 9
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 81,
+      "totalCardCount": 81,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Brine Giant"
+}

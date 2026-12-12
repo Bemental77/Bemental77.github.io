@@ -1,0 +1,519 @@
+{
+  "id": "archidekt-4201628",
+  "format": "paupercommander",
+  "name": "Pauper Commander: Balmor",
+  "archetype": "Pauper Commander: Balmor",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arcane Signet",
+    "Aspirant's Ascent",
+    "Balmor, Battlemage Captain",
+    "Banners Raised",
+    "Battle Hymn",
+    "Bloodfire Expert",
+    "Bloodwater Entity",
+    "Brainstorm",
+    "Brute Force",
+    "Chilling Trap",
+    "Clairvoyance",
+    "Cliffgate",
+    "Command Tower",
+    "Commander's Sphere",
+    "Counterspell",
+    "Desert of the Fervent",
+    "Desert of the Mindful",
+    "Diminish",
+    "Disrupt",
+    "Dive Down",
+    "Dwarven Mine",
+    "Dynacharge",
+    "Electrickery",
+    "Fiery Impulse",
+    "Firebrand Archer",
+    "Frantic Search",
+    "Ghitu Amplifier",
+    "Goblin Electromancer",
+    "Goblin Wizardry",
+    "Heap Gate",
+    "Highland Lake",
+    "Impulse",
+    "Infiltrate",
+    "Iron Myr",
+    "Island",
+    "Izzet Boilerworks",
+    "Izzet Charm",
+    "Izzet Chronarch",
+    "Izzet Guildgate",
+    "Izzet Locket",
+    "Izzet Signet",
+    "Jeskai Elder",
+    "Jeskai Sage",
+    "Jeskai Windscout",
+    "Jhessian Thief",
+    "Kessig Flamebreather",
+    "Kiln Fiend",
+    "Lightning Bolt",
+    "Lightning Visionary",
+    "Lonely Sandbar",
+    "Looming Spires",
+    "Mistral Singer",
+    "Mizzium Skin",
+    "Molten Tributary",
+    "Monastery Swiftspear",
+    "Mountain",
+    "Negate",
+    "Niblis of Dusk",
+    "Nimble-Blade Khenra",
+    "Opt",
+    "Ornithopter of Paradise",
+    "Otherworldly Outburst",
+    "Prismari Campus",
+    "Remote Isle",
+    "Rescue",
+    "Samut's Sprint",
+    "Sanguinary Mage",
+    "Sea Gate",
+    "Silver Myr",
+    "Silverbluff Bridge",
+    "Smelt",
+    "Smoldering Crater",
+    "Spell Pierce",
+    "Spellweaver Eternal",
+    "Swiftwater Cliffs",
+    "Teetering Peaks",
+    "Temur Battle Rage",
+    "The Autonomous Furnace",
+    "The Surgical Bay",
+    "Thorned Moloch",
+    "Thriving Bluff",
+    "Thriving Isle",
+    "Trumpet Blast",
+    "Umara Entangler",
+    "Vedalken Blademaster",
+    "Volatile Fjord",
+    "Warlord's Fury",
+    "Wing Commando",
+    "Winged Words"
+  ],
+  "event": "Archidekt",
+  "date": "2023-10-23",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4201628",
+  "mainboard": [
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Aspirant's Ascent",
+      "count": 1
+    },
+    {
+      "name": "Banners Raised",
+      "count": 1
+    },
+    {
+      "name": "Battle Hymn",
+      "count": 1
+    },
+    {
+      "name": "Bloodfire Expert",
+      "count": 1
+    },
+    {
+      "name": "Bloodwater Entity",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Brute Force",
+      "count": 1
+    },
+    {
+      "name": "Chilling Trap",
+      "count": 1
+    },
+    {
+      "name": "Clairvoyance",
+      "count": 1
+    },
+    {
+      "name": "Cliffgate",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Fervent",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Mindful",
+      "count": 1
+    },
+    {
+      "name": "Diminish",
+      "count": 1
+    },
+    {
+      "name": "Disrupt",
+      "count": 1
+    },
+    {
+      "name": "Dive Down",
+      "count": 1
+    },
+    {
+      "name": "Dwarven Mine",
+      "count": 1
+    },
+    {
+      "name": "Dynacharge",
+      "count": 1
+    },
+    {
+      "name": "Electrickery",
+      "count": 1
+    },
+    {
+      "name": "Fiery Impulse",
+      "count": 1
+    },
+    {
+      "name": "Firebrand Archer",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Ghitu Amplifier",
+      "count": 1
+    },
+    {
+      "name": "Goblin Electromancer",
+      "count": 1
+    },
+    {
+      "name": "Goblin Wizardry",
+      "count": 1
+    },
+    {
+      "name": "Heap Gate",
+      "count": 1
+    },
+    {
+      "name": "Highland Lake",
+      "count": 1
+    },
+    {
+      "name": "Impulse",
+      "count": 1
+    },
+    {
+      "name": "Infiltrate",
+      "count": 1
+    },
+    {
+      "name": "Iron Myr",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 6
+    },
+    {
+      "name": "Izzet Boilerworks",
+      "count": 1
+    },
+    {
+      "name": "Izzet Charm",
+      "count": 1
+    },
+    {
+      "name": "Izzet Chronarch",
+      "count": 1
+    },
+    {
+      "name": "Izzet Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Izzet Locket",
+      "count": 1
+    },
+    {
+      "name": "Izzet Signet",
+      "count": 1
+    },
+    {
+      "name": "Jeskai Elder",
+      "count": 1
+    },
+    {
+      "name": "Jeskai Sage",
+      "count": 1
+    },
+    {
+      "name": "Jeskai Windscout",
+      "count": 1
+    },
+    {
+      "name": "Jhessian Thief",
+      "count": 1
+    },
+    {
+      "name": "Kessig Flamebreather",
+      "count": 1
+    },
+    {
+      "name": "Kiln Fiend",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Lightning Visionary",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Looming Spires",
+      "count": 1
+    },
+    {
+      "name": "Mistral Singer",
+      "count": 1
+    },
+    {
+      "name": "Mizzium Skin",
+      "count": 1
+    },
+    {
+      "name": "Molten Tributary",
+      "count": 1
+    },
+    {
+      "name": "Monastery Swiftspear",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 7
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Niblis of Dusk",
+      "count": 1
+    },
+    {
+      "name": "Nimble-Blade Khenra",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Otherworldly Outburst",
+      "count": 1
+    },
+    {
+      "name": "Prismari Campus",
+      "count": 1
+    },
+    {
+      "name": "Remote Isle",
+      "count": 1
+    },
+    {
+      "name": "Rescue",
+      "count": 1
+    },
+    {
+      "name": "Samut's Sprint",
+      "count": 1
+    },
+    {
+      "name": "Sanguinary Mage",
+      "count": 1
+    },
+    {
+      "name": "Sea Gate",
+      "count": 1
+    },
+    {
+      "name": "Silver Myr",
+      "count": 1
+    },
+    {
+      "name": "Silverbluff Bridge",
+      "count": 1
+    },
+    {
+      "name": "Smelt",
+      "count": 1
+    },
+    {
+      "name": "Smoldering Crater",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Spellweaver Eternal",
+      "count": 1
+    },
+    {
+      "name": "Swiftwater Cliffs",
+      "count": 1
+    },
+    {
+      "name": "Teetering Peaks",
+      "count": 1
+    },
+    {
+      "name": "Temur Battle Rage",
+      "count": 1
+    },
+    {
+      "name": "The Autonomous Furnace",
+      "count": 1
+    },
+    {
+      "name": "The Surgical Bay",
+      "count": 1
+    },
+    {
+      "name": "Thorned Moloch",
+      "count": 1
+    },
+    {
+      "name": "Thriving Bluff",
+      "count": 1
+    },
+    {
+      "name": "Thriving Isle",
+      "count": 1
+    },
+    {
+      "name": "Trumpet Blast",
+      "count": 1
+    },
+    {
+      "name": "Umara Entangler",
+      "count": 1
+    },
+    {
+      "name": "Vedalken Blademaster",
+      "count": 1
+    },
+    {
+      "name": "Volatile Fjord",
+      "count": 1
+    },
+    {
+      "name": "Warlord's Fury",
+      "count": 1
+    },
+    {
+      "name": "Wing Commando",
+      "count": 1
+    },
+    {
+      "name": "Winged Words",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Balmor, Battlemage Captain",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Budget",
+    "Flying",
+    "Prowess",
+    "Spellslinger",
+    "Wizards",
+    "by Dorkness_Unleashed"
+  ],
+  "hash": "6b06a4ab45fb92e3",
+  "viewCount": 3489,
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 32,
+      "R": 28
+    },
+    "sourceCounts": {
+      "R": 21,
+      "U": 18
+    },
+    "landCount": 37,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 7
+      },
+      {
+        "name": "Island",
+        "count": 6
+      },
+      {
+        "name": "Cliffgate",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 88,
+      "totalCardCount": 88,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Izzet Chronarch"
+}

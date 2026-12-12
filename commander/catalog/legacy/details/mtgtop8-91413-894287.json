@@ -1,0 +1,222 @@
+{
+  "id": "mtgtop8-91413-894287",
+  "format": "legacy",
+  "name": "Ux Tron",
+  "archetype": "Ux Tron",
+  "colors": [
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Consign to Memory",
+    "Dismember",
+    "Disruptor Flute",
+    "Eldrazi Confluence",
+    "Emrakul, the Promised End",
+    "Ensnaring Bridge",
+    "Expedition Map",
+    "Extinguisher Battleship",
+    "Force of Negation",
+    "Force of Will",
+    "Giant's Boulder",
+    "Grafdigger's Cage",
+    "Grim Monolith",
+    "Island",
+    "Karn, the Great Creator",
+    "Kozilek's Command",
+    "Mycosynth Lattice",
+    "Petrified Hamlet",
+    "Phyrexian Metamorph",
+    "Planar Nexus",
+    "Sink into Stupor",
+    "Stock Up",
+    "Surgical Extraction",
+    "The One Ring",
+    "Tormod's Crypt",
+    "Torpor Orb",
+    "Ugin, Eye of the Storms",
+    "Urza's Mine",
+    "Urza's Power Plant",
+    "Urza's Tower"
+  ],
+  "event": "Reality Fracture Booster Box Contest @ Osu (Japan)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91413&d=894287&f=LE",
+  "mainboard": [
+    {
+      "name": "Eldrazi Confluence",
+      "count": 2
+    },
+    {
+      "name": "Emrakul, the Promised End",
+      "count": 1
+    },
+    {
+      "name": "Expedition Map",
+      "count": 3
+    },
+    {
+      "name": "Force of Negation",
+      "count": 4
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Giant's Boulder",
+      "count": 2
+    },
+    {
+      "name": "Grim Monolith",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Karn, the Great Creator",
+      "count": 4
+    },
+    {
+      "name": "Kozilek's Command",
+      "count": 4
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 4
+    },
+    {
+      "name": "Planar Nexus",
+      "count": 4
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 3
+    },
+    {
+      "name": "Stock Up",
+      "count": 4
+    },
+    {
+      "name": "The One Ring",
+      "count": 4
+    },
+    {
+      "name": "Ugin, Eye of the Storms",
+      "count": 2
+    },
+    {
+      "name": "Urza's Mine",
+      "count": 3
+    },
+    {
+      "name": "Urza's Power Plant",
+      "count": 3
+    },
+    {
+      "name": "Urza's Tower",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Dismember",
+      "count": 2
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 1
+    },
+    {
+      "name": "Eldrazi Confluence",
+      "count": 1
+    },
+    {
+      "name": "Ensnaring Bridge",
+      "count": 1
+    },
+    {
+      "name": "Extinguisher Battleship",
+      "count": 1
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 1
+    },
+    {
+      "name": "Mycosynth Lattice",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Metamorph",
+      "count": 1
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 2
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    },
+    {
+      "name": "Torpor Orb",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "2a4da788cb9d7073",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "C": 12,
+      "U": 26
+    },
+    "sourceCounts": {
+      "U": 2,
+      "C": 14
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Petrified Hamlet",
+        "count": 4
+      },
+      {
+        "name": "Planar Nexus",
+        "count": 4
+      },
+      {
+        "name": "Urza's Tower",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Emrakul, the Promised End"
+}

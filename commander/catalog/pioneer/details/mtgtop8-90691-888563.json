@@ -1,0 +1,264 @@
+{
+  "id": "mtgtop8-90691-888563",
+  "format": "pioneer",
+  "name": "4c Bring to Light",
+  "archetype": "4c Bring to Light",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrupt Decay",
+    "Avengers Disassembled",
+    "Badgermole Cub",
+    "Blood Crypt",
+    "Bring to Light",
+    "Cascading Cataracts",
+    "Cleansing Wildfire",
+    "Culling Ritual",
+    "Darksteel Citadel",
+    "Deadly Cover-Up",
+    "Duress",
+    "Emeritus of Abundance",
+    "Fable of the Mirror-Breaker",
+    "Fatal Push",
+    "Forest",
+    "Go Blank",
+    "Go for the Throat",
+    "Invoke Despair",
+    "Island",
+    "Maelstrom Pulse",
+    "Mountain",
+    "Overgrown Tomb",
+    "Professor Dellian Fel",
+    "Restless Cottage",
+    "Rootbound Crag",
+    "Shiko, Paragon of the Way",
+    "Starting Town",
+    "Swamp",
+    "Thor, God of Thunder",
+    "Thoughtseize",
+    "Unlicensed Hearse",
+    "Valki, God of Lies",
+    "Ziatora's Proving Ground"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 6,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90691&d=888563&f=PI",
+  "mainboard": [
+    {
+      "name": "Avengers Disassembled",
+      "count": 1
+    },
+    {
+      "name": "Badgermole Cub",
+      "count": 4
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 2
+    },
+    {
+      "name": "Bring to Light",
+      "count": 4
+    },
+    {
+      "name": "Cascading Cataracts",
+      "count": 4
+    },
+    {
+      "name": "Cleansing Wildfire",
+      "count": 4
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 3
+    },
+    {
+      "name": "Deadly Cover-Up",
+      "count": 1
+    },
+    {
+      "name": "Emeritus of Abundance",
+      "count": 1
+    },
+    {
+      "name": "Fable of the Mirror-Breaker",
+      "count": 4
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Invoke Despair",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 1
+    },
+    {
+      "name": "Professor Dellian Fel",
+      "count": 3
+    },
+    {
+      "name": "Restless Cottage",
+      "count": 2
+    },
+    {
+      "name": "Rootbound Crag",
+      "count": 2
+    },
+    {
+      "name": "Shiko, Paragon of the Way",
+      "count": 1
+    },
+    {
+      "name": "Starting Town",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Thor, God of Thunder",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Valki, God of Lies",
+      "count": 1
+    },
+    {
+      "name": "Ziatora's Proving Ground",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrupt Decay",
+      "count": 1
+    },
+    {
+      "name": "Avengers Disassembled",
+      "count": 2
+    },
+    {
+      "name": "Culling Ritual",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 1
+    },
+    {
+      "name": "Emeritus of Abundance",
+      "count": 1
+    },
+    {
+      "name": "Go Blank",
+      "count": 2
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 2
+    },
+    {
+      "name": "Invoke Despair",
+      "count": 1
+    },
+    {
+      "name": "Maelstrom Pulse",
+      "count": 1
+    },
+    {
+      "name": "Unlicensed Hearse",
+      "count": 2
+    },
+    {
+      "name": "Valki, God of Lies",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "20acb6306f30ea09",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 13,
+      "G": 13,
+      "U": 5,
+      "B": 18,
+      "W": 1
+    },
+    "sourceCounts": {
+      "B": 6,
+      "R": 5,
+      "C": 3,
+      "G": 6,
+      "U": 1
+    },
+    "landCount": 26,
+    "predominantColors": [
+      "B",
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Cascading Cataracts",
+        "count": 4
+      },
+      {
+        "name": "Starting Town",
+        "count": 4
+      },
+      {
+        "name": "Ziatora's Proving Ground",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 26,
+      "totalCardCount": 26,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Bring to Light"
+}

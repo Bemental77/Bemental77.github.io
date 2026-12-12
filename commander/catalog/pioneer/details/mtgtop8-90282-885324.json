@@ -1,0 +1,212 @@
+{
+  "id": "mtgtop8-90282-885324",
+  "format": "pioneer",
+  "name": "Azorius Tempo",
+  "archetype": "Azorius Tempo",
+  "colors": [
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aang, Swift Savior",
+    "Adarkar Wastes",
+    "Clarion Conqueror",
+    "Curious Farm Animals",
+    "Daydream",
+    "Deafening Silence",
+    "Eiganjo, Seat of the Empire",
+    "Erode",
+    "Floodfarm Verge",
+    "Giant Killer",
+    "Gran-Gran",
+    "Hallowed Fountain",
+    "Ledger Shredder",
+    "March of Otherworldly Light",
+    "Mockingbird",
+    "Momo, Friendly Flier",
+    "No More Lies",
+    "Nurturing Pixie",
+    "Otawara, Soaring City",
+    "Plains",
+    "Practiced Offense",
+    "Quantum Riddler",
+    "Rest in Peace",
+    "Seachrome Coast",
+    "Seam Rip",
+    "Sheltered by Ghosts",
+    "Springleaf Drum",
+    "Starfield Shepherd"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 8,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90282&d=885324&f=PI",
+  "mainboard": [
+    {
+      "name": "Aang, Swift Savior",
+      "count": 2
+    },
+    {
+      "name": "Adarkar Wastes",
+      "count": 3
+    },
+    {
+      "name": "Daydream",
+      "count": 4
+    },
+    {
+      "name": "Eiganjo, Seat of the Empire",
+      "count": 1
+    },
+    {
+      "name": "Erode",
+      "count": 2
+    },
+    {
+      "name": "Floodfarm Verge",
+      "count": 4
+    },
+    {
+      "name": "Giant Killer",
+      "count": 1
+    },
+    {
+      "name": "Gran-Gran",
+      "count": 1
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 4
+    },
+    {
+      "name": "Ledger Shredder",
+      "count": 4
+    },
+    {
+      "name": "March of Otherworldly Light",
+      "count": 2
+    },
+    {
+      "name": "Mockingbird",
+      "count": 1
+    },
+    {
+      "name": "Momo, Friendly Flier",
+      "count": 4
+    },
+    {
+      "name": "Nurturing Pixie",
+      "count": 1
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 4
+    },
+    {
+      "name": "Practiced Offense",
+      "count": 3
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 4
+    },
+    {
+      "name": "Seachrome Coast",
+      "count": 4
+    },
+    {
+      "name": "Seam Rip",
+      "count": 2
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 4
+    },
+    {
+      "name": "Starfield Shepherd",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Clarion Conqueror",
+      "count": 2
+    },
+    {
+      "name": "Curious Farm Animals",
+      "count": 1
+    },
+    {
+      "name": "Deafening Silence",
+      "count": 2
+    },
+    {
+      "name": "No More Lies",
+      "count": 3
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 3
+    },
+    {
+      "name": "Seam Rip",
+      "count": 2
+    },
+    {
+      "name": "Sheltered by Ghosts",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "6dc15a0564c5e959",
+  "manaProfile": {
+    "colors": [
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 30,
+      "U": 16
+    },
+    "sourceCounts": {
+      "W": 17,
+      "U": 13
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Floodfarm Verge",
+        "count": 4
+      },
+      {
+        "name": "Hallowed Fountain",
+        "count": 4
+      },
+      {
+        "name": "Plains",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Quantum Riddler"
+}

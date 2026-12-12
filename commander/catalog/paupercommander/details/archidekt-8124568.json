@@ -1,0 +1,442 @@
+{
+  "id": "archidekt-8124568",
+  "format": "paupercommander",
+  "name": "Jasmine: Look, But Don't Touch [Pauper EDH]",
+  "archetype": "Jasmine: Look, But Don't Touch [Pauper EDH]",
+  "colors": [
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abundant Harvest",
+    "Adventurous Impulse",
+    "Alpine Grizzly",
+    "Ancient Brontodon",
+    "Apostle's Blessing",
+    "Aspect of Hydra",
+    "Broodhunter Wurm",
+    "Canopy Gorger",
+    "Caustic Caterpillar",
+    "Chaplain's Blessing",
+    "Command Tower",
+    "Commander's Sphere",
+    "Cultivate",
+    "Dance of the Tumbleweeds",
+    "Devilthorn Fox",
+    "Elvish Aberration",
+    "Explore",
+    "Family Reunion",
+    "Forest",
+    "Garruk's Gorehorn",
+    "Giant Growth",
+    "Gift of Paradise",
+    "Gift of the Viper",
+    "Gods Willing",
+    "Grizzled Outrider",
+    "Heritage Reclamation",
+    "Hidden Courtyard",
+    "Hidden Nursery",
+    "Holy Day",
+    "Horrid Vigor",
+    "Jasmine Boreal of the Seven",
+    "Jibbirik Omnivore",
+    "Jump Scare",
+    "Kodama's Reach",
+    "Kyoshi Warrior Guard",
+    "Leaping Ambush",
+    "Lull",
+    "Mana Geode",
+    "Moss Diamond",
+    "Murasa Brute",
+    "Naturalize",
+    "Noxious Newt",
+    "Nyxborn Colossus",
+    "Orazca Frillback",
+    "Ordinary Bear",
+    "Oreskos Swiftclaw",
+    "Panther Warriors",
+    "Petrify",
+    "Plains",
+    "Primordial Wurm",
+    "Ram Through",
+    "Rampant Growth",
+    "Raptor Companion",
+    "Razorfield Thresher",
+    "Reclaim the Wastes",
+    "Revitalize",
+    "Rumbling Baloth",
+    "Sakura-Tribe Elder",
+    "Savai Sabertooth",
+    "Savannah Lions",
+    "Scaled Wurm",
+    "Selesnya Guildgate",
+    "Selesnya Sanctuary",
+    "Snakeskin Veil",
+    "Spore Frog",
+    "Stormplain Detainment",
+    "Swell of Growth",
+    "Swordwise Centaur",
+    "Thriving Grove",
+    "Thriving Heath",
+    "Titanic Growth",
+    "Trapped in the Screen",
+    "Tusked Colossodon",
+    "Vines of the Recluse"
+  ],
+  "event": "Archidekt",
+  "date": "2026-09-08",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/8124568",
+  "mainboard": [
+    {
+      "name": "Abundant Harvest",
+      "count": 1
+    },
+    {
+      "name": "Adventurous Impulse",
+      "count": 1
+    },
+    {
+      "name": "Alpine Grizzly",
+      "count": 1
+    },
+    {
+      "name": "Ancient Brontodon",
+      "count": 1
+    },
+    {
+      "name": "Apostle's Blessing",
+      "count": 1
+    },
+    {
+      "name": "Aspect of Hydra",
+      "count": 1
+    },
+    {
+      "name": "Broodhunter Wurm",
+      "count": 1
+    },
+    {
+      "name": "Canopy Gorger",
+      "count": 1
+    },
+    {
+      "name": "Caustic Caterpillar",
+      "count": 1
+    },
+    {
+      "name": "Chaplain's Blessing",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Dance of the Tumbleweeds",
+      "count": 1
+    },
+    {
+      "name": "Devilthorn Fox",
+      "count": 1
+    },
+    {
+      "name": "Elvish Aberration",
+      "count": 1
+    },
+    {
+      "name": "Explore",
+      "count": 1
+    },
+    {
+      "name": "Family Reunion",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 18
+    },
+    {
+      "name": "Garruk's Gorehorn",
+      "count": 1
+    },
+    {
+      "name": "Giant Growth",
+      "count": 1
+    },
+    {
+      "name": "Gift of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Gift of the Viper",
+      "count": 1
+    },
+    {
+      "name": "Gods Willing",
+      "count": 1
+    },
+    {
+      "name": "Grizzled Outrider",
+      "count": 1
+    },
+    {
+      "name": "Heritage Reclamation",
+      "count": 1
+    },
+    {
+      "name": "Hidden Courtyard",
+      "count": 1
+    },
+    {
+      "name": "Hidden Nursery",
+      "count": 1
+    },
+    {
+      "name": "Holy Day",
+      "count": 1
+    },
+    {
+      "name": "Horrid Vigor",
+      "count": 1
+    },
+    {
+      "name": "Jibbirik Omnivore",
+      "count": 1
+    },
+    {
+      "name": "Jump Scare",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Kyoshi Warrior Guard",
+      "count": 1
+    },
+    {
+      "name": "Leaping Ambush",
+      "count": 1
+    },
+    {
+      "name": "Lull",
+      "count": 1
+    },
+    {
+      "name": "Mana Geode",
+      "count": 1
+    },
+    {
+      "name": "Moss Diamond",
+      "count": 1
+    },
+    {
+      "name": "Murasa Brute",
+      "count": 1
+    },
+    {
+      "name": "Naturalize",
+      "count": 1
+    },
+    {
+      "name": "Noxious Newt",
+      "count": 1
+    },
+    {
+      "name": "Nyxborn Colossus",
+      "count": 1
+    },
+    {
+      "name": "Orazca Frillback",
+      "count": 1
+    },
+    {
+      "name": "Ordinary Bear",
+      "count": 1
+    },
+    {
+      "name": "Oreskos Swiftclaw",
+      "count": 1
+    },
+    {
+      "name": "Panther Warriors",
+      "count": 1
+    },
+    {
+      "name": "Petrify",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 10
+    },
+    {
+      "name": "Primordial Wurm",
+      "count": 1
+    },
+    {
+      "name": "Ram Through",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Raptor Companion",
+      "count": 1
+    },
+    {
+      "name": "Razorfield Thresher",
+      "count": 1
+    },
+    {
+      "name": "Reclaim the Wastes",
+      "count": 1
+    },
+    {
+      "name": "Revitalize",
+      "count": 1
+    },
+    {
+      "name": "Rumbling Baloth",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Savai Sabertooth",
+      "count": 1
+    },
+    {
+      "name": "Savannah Lions",
+      "count": 1
+    },
+    {
+      "name": "Scaled Wurm",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Spore Frog",
+      "count": 1
+    },
+    {
+      "name": "Stormplain Detainment",
+      "count": 1
+    },
+    {
+      "name": "Swell of Growth",
+      "count": 1
+    },
+    {
+      "name": "Swordwise Centaur",
+      "count": 1
+    },
+    {
+      "name": "Thriving Grove",
+      "count": 1
+    },
+    {
+      "name": "Thriving Heath",
+      "count": 1
+    },
+    {
+      "name": "Titanic Growth",
+      "count": 1
+    },
+    {
+      "name": "Trapped in the Screen",
+      "count": 1
+    },
+    {
+      "name": "Tusked Colossodon",
+      "count": 1
+    },
+    {
+      "name": "Vines of the Recluse",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Jasmine Boreal of the Seven",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Budget",
+    "Creatures",
+    "Unblockable",
+    "by MarinaPacific"
+  ],
+  "hash": "ce06542090f5e334",
+  "viewCount": 1221,
+  "manaProfile": {
+    "colors": [
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 52,
+      "W": 16
+    },
+    "sourceCounts": {
+      "G": 21,
+      "W": 13
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 18
+      },
+      {
+        "name": "Plains",
+        "count": 10
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 73,
+      "totalCardCount": 73,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ancient Brontodon"
+}

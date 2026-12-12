@@ -1,0 +1,241 @@
+{
+  "id": "mtgtop8-91240-892942",
+  "format": "standard",
+  "name": "Mardu Aggro",
+  "archetype": "Mardu Aggro",
+  "colors": [
+    "B",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Avatar's Wrath",
+    "Blazemire Verge",
+    "Blood Crypt",
+    "Bloodghast",
+    "Carnage, Crimson Chaos",
+    "Casey Jones, Vigilante",
+    "Concealed Courtyard",
+    "Cool but Rude",
+    "Deathmark",
+    "Doorkeeper Thrull",
+    "Duress",
+    "Erode",
+    "Godless Shrine",
+    "Hardened Academic",
+    "Inspiring Vantage",
+    "Inti, Seneschal of the Sun",
+    "Iron-Shield Elf",
+    "Marauding Mako",
+    "Monument to Endurance",
+    "Moonshadow",
+    "Mountain",
+    "Practiced Offense",
+    "Ral Zarek, Guest Lecturer",
+    "Requisition Raid",
+    "Requiting Hex",
+    "Sacred Foundry",
+    "Sheltered by Ghosts",
+    "Shoot the Sheriff",
+    "Starting Town",
+    "Strategic Betrayal",
+    "Swamp",
+    "Tersa Lightshatter",
+    "Voice of Victory"
+  ],
+  "event": "Champions Cup Store Qualifier @ Yokohama (Japan)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91240&d=892942&f=ST",
+  "mainboard": [
+    {
+      "name": "Blazemire Verge",
+      "count": 1
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 4
+    },
+    {
+      "name": "Bloodghast",
+      "count": 4
+    },
+    {
+      "name": "Carnage, Crimson Chaos",
+      "count": 2
+    },
+    {
+      "name": "Casey Jones, Vigilante",
+      "count": 1
+    },
+    {
+      "name": "Concealed Courtyard",
+      "count": 2
+    },
+    {
+      "name": "Cool but Rude",
+      "count": 4
+    },
+    {
+      "name": "Erode",
+      "count": 2
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 2
+    },
+    {
+      "name": "Hardened Academic",
+      "count": 4
+    },
+    {
+      "name": "Inspiring Vantage",
+      "count": 3
+    },
+    {
+      "name": "Inti, Seneschal of the Sun",
+      "count": 1
+    },
+    {
+      "name": "Iron-Shield Elf",
+      "count": 4
+    },
+    {
+      "name": "Marauding Mako",
+      "count": 4
+    },
+    {
+      "name": "Monument to Endurance",
+      "count": 1
+    },
+    {
+      "name": "Moonshadow",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Practiced Offense",
+      "count": 3
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 2
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 4
+    },
+    {
+      "name": "Starting Town",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Tersa Lightshatter",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Avatar's Wrath",
+      "count": 1
+    },
+    {
+      "name": "Deathmark",
+      "count": 1
+    },
+    {
+      "name": "Doorkeeper Thrull",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Monument to Endurance",
+      "count": 1
+    },
+    {
+      "name": "Ral Zarek, Guest Lecturer",
+      "count": 1
+    },
+    {
+      "name": "Requisition Raid",
+      "count": 1
+    },
+    {
+      "name": "Sheltered by Ghosts",
+      "count": 2
+    },
+    {
+      "name": "Shoot the Sheriff",
+      "count": 1
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 3
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "981f424ac3784b67",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 20,
+      "R": 19,
+      "W": 9
+    },
+    "sourceCounts": {
+      "B": 10,
+      "R": 13,
+      "W": 11
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Blood Crypt",
+        "count": 4
+      },
+      {
+        "name": "Sacred Foundry",
+        "count": 4
+      },
+      {
+        "name": "Starting Town",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Carnage, Crimson Chaos"
+}

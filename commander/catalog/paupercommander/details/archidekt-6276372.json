@@ -1,0 +1,504 @@
+{
+  "id": "archidekt-6276372",
+  "format": "paupercommander",
+  "name": "Never Trust an Elfball",
+  "archetype": "Never Trust an Elfball",
+  "colors": [
+    "B",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abomination of Llanowar",
+    "Arbor Elf",
+    "Barren Moor",
+    "Bojuka Bog",
+    "Boreal Druid",
+    "Command Tower",
+    "Corrupted Conviction",
+    "Costly Plunder",
+    "Crop Rotation",
+    "Darkmoss Bridge",
+    "Deadly Dispute",
+    "Devoted Druid",
+    "Dimir House Guard",
+    "Elderfang Disciple",
+    "Elves of Deep Shadow",
+    "Elvish Doomsayer",
+    "Elvish Guidance",
+    "Elvish Herder",
+    "Elvish Mystic",
+    "Elvish Visionary",
+    "Escape Tunnel",
+    "Essence Harvest",
+    "Eyeblight Massacre",
+    "Eyeblight's Ending",
+    "Fanatical Offering",
+    "Farhaven Elf",
+    "Fleetfeather Sandals",
+    "Forest",
+    "Fyndhorn Elves",
+    "Gaea's Gift",
+    "Gingerbread Cabin",
+    "Gleeful Sabotage",
+    "Golgari Rot Farm",
+    "Gravepurge",
+    "Haunted Cloak",
+    "Haunted Mire",
+    "Heart Warden",
+    "Honored Heirloom",
+    "Leaf Gilder",
+    "Llanowar Dead",
+    "Llanowar Elves",
+    "Llanowar Visionary",
+    "Lys Alana Huntmaster",
+    "Masked Vandal",
+    "Multani's Acolyte",
+    "Nasty End",
+    "Night's Whisper",
+    "Nihil Spellbomb",
+    "Opal Palace",
+    "Path of Ancestry",
+    "Priest of Titania",
+    "Quirion Elves",
+    "Quirion Ranger",
+    "Rancor",
+    "Read the Bones",
+    "Reckoner's Bargain",
+    "Reclaim",
+    "Return to Nature",
+    "Shred Memory",
+    "Sign in Blood",
+    "Snake Umbra",
+    "Snakeskin Veil",
+    "Snuff Out",
+    "Springbloom Druid",
+    "Swamp",
+    "Sylvan Ranger",
+    "Syphon Mind",
+    "Tainted Strike",
+    "Taunting Elf",
+    "Timberwatch Elf",
+    "Tranquil Thicket",
+    "Tree of Tales",
+    "Vault of Whispers",
+    "Village Rites",
+    "Vines of Vastwood",
+    "Vorrac Battlehorns",
+    "Wellwisher",
+    "Whispersilk Cloak",
+    "Wildheart Invoker",
+    "Wirewood Elf",
+    "Wirewood Herald",
+    "Wirewood Pride",
+    "Witherbloom Campus",
+    "Wood Elves",
+    "Woodland Chasm",
+    "Wrap in Vigor",
+    "Yavimaya Granger"
+  ],
+  "event": "Archidekt",
+  "date": "2024-06-14",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/6276372",
+  "mainboard": [
+    {
+      "name": "Arbor Elf",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Boreal Druid",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Corrupted Conviction",
+      "count": 1
+    },
+    {
+      "name": "Costly Plunder",
+      "count": 1
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 1
+    },
+    {
+      "name": "Darkmoss Bridge",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Devoted Druid",
+      "count": 1
+    },
+    {
+      "name": "Dimir House Guard",
+      "count": 1
+    },
+    {
+      "name": "Elderfang Disciple",
+      "count": 1
+    },
+    {
+      "name": "Elves of Deep Shadow",
+      "count": 1
+    },
+    {
+      "name": "Elvish Doomsayer",
+      "count": 1
+    },
+    {
+      "name": "Elvish Guidance",
+      "count": 1
+    },
+    {
+      "name": "Elvish Herder",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Elvish Visionary",
+      "count": 1
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Essence Harvest",
+      "count": 1
+    },
+    {
+      "name": "Eyeblight Massacre",
+      "count": 1
+    },
+    {
+      "name": "Eyeblight's Ending",
+      "count": 1
+    },
+    {
+      "name": "Fanatical Offering",
+      "count": 1
+    },
+    {
+      "name": "Farhaven Elf",
+      "count": 1
+    },
+    {
+      "name": "Fleetfeather Sandals",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 12
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Gift",
+      "count": 1
+    },
+    {
+      "name": "Gingerbread Cabin",
+      "count": 1
+    },
+    {
+      "name": "Gleeful Sabotage",
+      "count": 1
+    },
+    {
+      "name": "Golgari Rot Farm",
+      "count": 1
+    },
+    {
+      "name": "Gravepurge",
+      "count": 1
+    },
+    {
+      "name": "Haunted Cloak",
+      "count": 1
+    },
+    {
+      "name": "Haunted Mire",
+      "count": 1
+    },
+    {
+      "name": "Heart Warden",
+      "count": 1
+    },
+    {
+      "name": "Honored Heirloom",
+      "count": 1
+    },
+    {
+      "name": "Leaf Gilder",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Dead",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Visionary",
+      "count": 1
+    },
+    {
+      "name": "Lys Alana Huntmaster",
+      "count": 1
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 1
+    },
+    {
+      "name": "Multani's Acolyte",
+      "count": 1
+    },
+    {
+      "name": "Nasty End",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Priest of Titania",
+      "count": 1
+    },
+    {
+      "name": "Quirion Elves",
+      "count": 1
+    },
+    {
+      "name": "Quirion Ranger",
+      "count": 1
+    },
+    {
+      "name": "Rancor",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 1
+    },
+    {
+      "name": "Reclaim",
+      "count": 1
+    },
+    {
+      "name": "Return to Nature",
+      "count": 1
+    },
+    {
+      "name": "Shred Memory",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Springbloom Druid",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 3
+    },
+    {
+      "name": "Sylvan Ranger",
+      "count": 1
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "Tainted Strike",
+      "count": 1
+    },
+    {
+      "name": "Taunting Elf",
+      "count": 1
+    },
+    {
+      "name": "Timberwatch Elf",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Tree of Tales",
+      "count": 1
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 1
+    },
+    {
+      "name": "Vorrac Battlehorns",
+      "count": 1
+    },
+    {
+      "name": "Wellwisher",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Wildheart Invoker",
+      "count": 1
+    },
+    {
+      "name": "Wirewood Elf",
+      "count": 1
+    },
+    {
+      "name": "Wirewood Herald",
+      "count": 1
+    },
+    {
+      "name": "Wirewood Pride",
+      "count": 1
+    },
+    {
+      "name": "Witherbloom Campus",
+      "count": 1
+    },
+    {
+      "name": "Wood Elves",
+      "count": 1
+    },
+    {
+      "name": "Woodland Chasm",
+      "count": 1
+    },
+    {
+      "name": "Wrap in Vigor",
+      "count": 1
+    },
+    {
+      "name": "Yavimaya Granger",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Abomination of Llanowar",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Sphexish"
+  ],
+  "hash": "9aad73f468f56bc8",
+  "viewCount": 1185,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 45,
+      "B": 24
+    },
+    "sourceCounts": {
+      "B": 11,
+      "G": 20
+    },
+    "landCount": 30,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 12
+      },
+      {
+        "name": "Swamp",
+        "count": 3
+      },
+      {
+        "name": "Barren Moor",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 86,
+      "totalCardCount": 86,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Dimir House Guard"
+}

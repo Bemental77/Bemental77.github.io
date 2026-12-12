@@ -1,0 +1,546 @@
+{
+  "id": "archidekt-4153816",
+  "format": "paupercommander",
+  "name": "Slivers PEDH",
+  "archetype": "Slivers PEDH",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abundant Growth",
+    "Amoeboid Changeling",
+    "Amorphous Axe",
+    "Aqueous Form",
+    "Arachnoform",
+    "Arcane Signet",
+    "Armillary Sphere",
+    "Azorius Chancery",
+    "Battering Sliver",
+    "Bladeback Sliver",
+    "Blades of Velis Vel",
+    "Bloodfell Caves",
+    "Blossoming Sands",
+    "Blur Sliver",
+    "Bonder's Ornament",
+    "Bonesplitter Sliver",
+    "Boros Garrison",
+    "Cleaving Sliver",
+    "Command Tower",
+    "Commander's Sphere",
+    "Crypt Sliver",
+    "Cultivate",
+    "Dimir Aqueduct",
+    "Dismal Backwater",
+    "Distant Melody",
+    "Evolution Charm",
+    "Evolving Wilds",
+    "Explore",
+    "Fellwar Stone",
+    "Forest",
+    "Frantic Search",
+    "Frenzy Sliver",
+    "Fusion Elemental",
+    "Gemhide Sliver",
+    "Golgari Rot Farm",
+    "Groundshaker Sliver",
+    "Growth Spiral",
+    "Gruul Turf",
+    "Harrow",
+    "Heart Sliver",
+    "Horned Sliver",
+    "Island",
+    "Izzet Boilerworks",
+    "Jungle Hollow",
+    "Kodama's Reach",
+    "Lancer Sliver",
+    "Lymph Sliver",
+    "Mana Geode",
+    "Mesmeric Sliver",
+    "Mountain",
+    "Muscle Sliver",
+    "Night's Whisper",
+    "Orzhov Basilica",
+    "Plains",
+    "Ponder",
+    "Predatory Sliver",
+    "Preordain",
+    "Quick Sliver",
+    "Rakdos Carnarium",
+    "Rancor",
+    "Reflex Sliver",
+    "Rugged Highlands",
+    "Scarscale Ritual",
+    "Scoured Barrens",
+    "Selesnya Sanctuary",
+    "Sentinel Sliver",
+    "Shadow Sliver",
+    "Shields of Velis Vel",
+    "Sidewinder Sliver",
+    "Sign in Blood",
+    "Simic Growth Chamber",
+    "Sinew Sliver",
+    "Spinneret Sliver",
+    "Spitting Sliver",
+    "Steady Progress",
+    "Striking Sliver",
+    "Swamp",
+    "Swiftwater Cliffs",
+    "Synchronous Sliver",
+    "Tainted Strike",
+    "Talon Sliver",
+    "Terramorphic Expanse",
+    "Theft of Dreams",
+    "Thornwood Falls",
+    "Tranquil Cove",
+    "Treetop Bracers",
+    "Two-Headed Sliver",
+    "Virulent Sliver",
+    "Volatile Claws",
+    "Watcher Sliver",
+    "Wilt",
+    "Wind-Scarred Crag",
+    "Winged Sliver"
+  ],
+  "event": "Archidekt",
+  "date": "2023-05-12",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4153816",
+  "mainboard": [
+    {
+      "name": "Abundant Growth",
+      "count": 1
+    },
+    {
+      "name": "Amoeboid Changeling",
+      "count": 1
+    },
+    {
+      "name": "Amorphous Axe",
+      "count": 1
+    },
+    {
+      "name": "Aqueous Form",
+      "count": 1
+    },
+    {
+      "name": "Arachnoform",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Armillary Sphere",
+      "count": 1
+    },
+    {
+      "name": "Azorius Chancery",
+      "count": 1
+    },
+    {
+      "name": "Battering Sliver",
+      "count": 1
+    },
+    {
+      "name": "Bladeback Sliver",
+      "count": 1
+    },
+    {
+      "name": "Blades of Velis Vel",
+      "count": 1
+    },
+    {
+      "name": "Bloodfell Caves",
+      "count": 1
+    },
+    {
+      "name": "Blossoming Sands",
+      "count": 1
+    },
+    {
+      "name": "Blur Sliver",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Bonesplitter Sliver",
+      "count": 1
+    },
+    {
+      "name": "Boros Garrison",
+      "count": 1
+    },
+    {
+      "name": "Cleaving Sliver",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Crypt Sliver",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Dimir Aqueduct",
+      "count": 1
+    },
+    {
+      "name": "Dismal Backwater",
+      "count": 1
+    },
+    {
+      "name": "Distant Melody",
+      "count": 1
+    },
+    {
+      "name": "Evolution Charm",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Explore",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 6
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Frenzy Sliver",
+      "count": 1
+    },
+    {
+      "name": "Gemhide Sliver",
+      "count": 1
+    },
+    {
+      "name": "Golgari Rot Farm",
+      "count": 1
+    },
+    {
+      "name": "Groundshaker Sliver",
+      "count": 1
+    },
+    {
+      "name": "Growth Spiral",
+      "count": 1
+    },
+    {
+      "name": "Gruul Turf",
+      "count": 1
+    },
+    {
+      "name": "Harrow",
+      "count": 1
+    },
+    {
+      "name": "Heart Sliver",
+      "count": 1
+    },
+    {
+      "name": "Horned Sliver",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 3
+    },
+    {
+      "name": "Izzet Boilerworks",
+      "count": 1
+    },
+    {
+      "name": "Jungle Hollow",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Lancer Sliver",
+      "count": 1
+    },
+    {
+      "name": "Lymph Sliver",
+      "count": 1
+    },
+    {
+      "name": "Mana Geode",
+      "count": 1
+    },
+    {
+      "name": "Mesmeric Sliver",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Muscle Sliver",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Basilica",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Predatory Sliver",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Quick Sliver",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Carnarium",
+      "count": 1
+    },
+    {
+      "name": "Rancor",
+      "count": 1
+    },
+    {
+      "name": "Reflex Sliver",
+      "count": 1
+    },
+    {
+      "name": "Rugged Highlands",
+      "count": 1
+    },
+    {
+      "name": "Scarscale Ritual",
+      "count": 1
+    },
+    {
+      "name": "Scoured Barrens",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Sentinel Sliver",
+      "count": 1
+    },
+    {
+      "name": "Shadow Sliver",
+      "count": 1
+    },
+    {
+      "name": "Shields of Velis Vel",
+      "count": 1
+    },
+    {
+      "name": "Sidewinder Sliver",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Simic Growth Chamber",
+      "count": 1
+    },
+    {
+      "name": "Sinew Sliver",
+      "count": 1
+    },
+    {
+      "name": "Spinneret Sliver",
+      "count": 1
+    },
+    {
+      "name": "Spitting Sliver",
+      "count": 1
+    },
+    {
+      "name": "Steady Progress",
+      "count": 1
+    },
+    {
+      "name": "Striking Sliver",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Swiftwater Cliffs",
+      "count": 1
+    },
+    {
+      "name": "Synchronous Sliver",
+      "count": 1
+    },
+    {
+      "name": "Tainted Strike",
+      "count": 1
+    },
+    {
+      "name": "Talon Sliver",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Theft of Dreams",
+      "count": 1
+    },
+    {
+      "name": "Thornwood Falls",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Cove",
+      "count": 1
+    },
+    {
+      "name": "Treetop Bracers",
+      "count": 1
+    },
+    {
+      "name": "Two-Headed Sliver",
+      "count": 1
+    },
+    {
+      "name": "Virulent Sliver",
+      "count": 1
+    },
+    {
+      "name": "Volatile Claws",
+      "count": 1
+    },
+    {
+      "name": "Watcher Sliver",
+      "count": 1
+    },
+    {
+      "name": "Wilt",
+      "count": 1
+    },
+    {
+      "name": "Wind-Scarred Crag",
+      "count": 1
+    },
+    {
+      "name": "Winged Sliver",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Fusion Elemental",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by grgbarrie"
+  ],
+  "hash": "85881da38bc74a7c",
+  "viewCount": 1763,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 20,
+      "U": 14,
+      "R": 10,
+      "B": 8,
+      "W": 8
+    },
+    "sourceCounts": {
+      "U": 11,
+      "W": 9,
+      "B": 9,
+      "R": 9,
+      "G": 14
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 6
+      },
+      {
+        "name": "Island",
+        "count": 3
+      },
+      {
+        "name": "Azorius Chancery",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 92,
+      "totalCardCount": 92,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Groundshaker Sliver"
+}

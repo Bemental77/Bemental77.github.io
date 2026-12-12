@@ -1,0 +1,220 @@
+{
+  "id": "mtgtop8-91557-895257",
+  "format": "pauper",
+  "name": "Urzatron",
+  "archetype": "Urzatron",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Stirrings",
+    "Barrels of Blasting Jelly",
+    "Bojuka Bog",
+    "Bonder's Ornament",
+    "Boulderbranch Golem",
+    "Bramble Wurm",
+    "Breath Weapon",
+    "Call Damage Control",
+    "Candy Trail",
+    "Conduit Pylons",
+    "Crop Rotation",
+    "Expedition Map",
+    "Fiery Cannonade",
+    "Forest",
+    "Generous Ent",
+    "Giant's Boulder",
+    "Kaervek's Torch",
+    "Maelstrom Colossus",
+    "Monstrous Emergence",
+    "Pinnacle Kill-Ship",
+    "Pulse of Murasa",
+    "Relic of Progenitus",
+    "Rooftop Percher",
+    "Unfathomable Truths",
+    "Urza's Mine",
+    "Urza's Power Plant",
+    "Urza's Tower",
+    "Whispersilk Cloak",
+    "Wooded Ridgeline"
+  ],
+  "event": "Israel Nationals 2026 @ Freak (Tel Aviv, Israel)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91557&d=895257&f=PAU",
+  "mainboard": [
+    {
+      "name": "Ancient Stirrings",
+      "count": 4
+    },
+    {
+      "name": "Barrels of Blasting Jelly",
+      "count": 2
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 2
+    },
+    {
+      "name": "Boulderbranch Golem",
+      "count": 2
+    },
+    {
+      "name": "Bramble Wurm",
+      "count": 4
+    },
+    {
+      "name": "Breath Weapon",
+      "count": 1
+    },
+    {
+      "name": "Candy Trail",
+      "count": 1
+    },
+    {
+      "name": "Conduit Pylons",
+      "count": 2
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 3
+    },
+    {
+      "name": "Expedition Map",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 2
+    },
+    {
+      "name": "Generous Ent",
+      "count": 2
+    },
+    {
+      "name": "Giant's Boulder",
+      "count": 4
+    },
+    {
+      "name": "Maelstrom Colossus",
+      "count": 4
+    },
+    {
+      "name": "Pinnacle Kill-Ship",
+      "count": 4
+    },
+    {
+      "name": "Rooftop Percher",
+      "count": 2
+    },
+    {
+      "name": "Unfathomable Truths",
+      "count": 3
+    },
+    {
+      "name": "Urza's Mine",
+      "count": 4
+    },
+    {
+      "name": "Urza's Power Plant",
+      "count": 4
+    },
+    {
+      "name": "Urza's Tower",
+      "count": 4
+    },
+    {
+      "name": "Wooded Ridgeline",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Call Damage Control",
+      "count": 2
+    },
+    {
+      "name": "Fiery Cannonade",
+      "count": 3
+    },
+    {
+      "name": "Kaervek's Torch",
+      "count": 1
+    },
+    {
+      "name": "Monstrous Emergence",
+      "count": 3
+    },
+    {
+      "name": "Pulse of Murasa",
+      "count": 2
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 3
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "53ca2d9a34b7199b",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 13,
+      "R": 1,
+      "U": 3
+    },
+    "sourceCounts": {
+      "B": 1,
+      "G": 3,
+      "C": 12,
+      "R": 1
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Urza's Mine",
+        "count": 4
+      },
+      {
+        "name": "Urza's Power Plant",
+        "count": 4
+      },
+      {
+        "name": "Urza's Tower",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Maelstrom Colossus"
+}

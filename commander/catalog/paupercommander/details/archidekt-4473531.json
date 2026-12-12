@@ -1,0 +1,432 @@
+{
+  "id": "archidekt-4473531",
+  "format": "paupercommander",
+  "name": "Firja Reanimator",
+  "archetype": "Firja Reanimator",
+  "colors": [
+    "B",
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Alabaster Host Intercessor",
+    "Arcane Signet",
+    "Ash Barrens",
+    "Bloodthrone Vampire",
+    "Breath of Life",
+    "Cast Down",
+    "Cathar Commando",
+    "Charcoal Diamond",
+    "Command Tower",
+    "Crashing Drawbridge",
+    "Dark Ritual",
+    "Dread Return",
+    "Dusk Legion Zealot",
+    "Eagles of the North",
+    "Ecstatic Awakener",
+    "Ephemerate",
+    "Evolving Wilds",
+    "Exhume",
+    "Falkenrath Noble",
+    "Fellwar Stone",
+    "Firja, Judge of Valor",
+    "First-Sphere Gargantua",
+    "Gloomfang Mauler",
+    "Go for the Throat",
+    "Gods Willing",
+    "Goldmire Bridge",
+    "Gravedigger",
+    "Gray Merchant of Asphodel",
+    "Hezrou",
+    "Injector Crocodile",
+    "Inspiring Overseer",
+    "Kor Cartographer",
+    "Late to Dinner",
+    "Legion Vanguard",
+    "Lotleth Giant",
+    "Marble Diamond",
+    "Mistmoon Griffin",
+    "Mournwhelk",
+    "Night's Whisper",
+    "Orzhov Signet",
+    "Path of Ancestry",
+    "Phyrexian Gargantua",
+    "Phyrexian Rager",
+    "Pilgrim's Eye",
+    "Priest of Ancient Lore",
+    "Read the Bones",
+    "Resurrection",
+    "Roving Harper",
+    "Rowan's Grim Search",
+    "Scoured Barrens",
+    "Scouting Hawk",
+    "Search Party Captain",
+    "Sign in Blood",
+    "Skirge Familiar",
+    "Skittering Surveyor",
+    "Snow-Covered Plains",
+    "Snow-Covered Swamp",
+    "Spirited Companion",
+    "Sunlit Marsh",
+    "Syphon Mind",
+    "Terramorphic Expanse",
+    "Thorn of the Black Rose",
+    "Thraben Inspector",
+    "Tortured Existence",
+    "Tragic Slip",
+    "Troll of Khazad-dûm",
+    "Twisted Abomination",
+    "Ulamog's Crusher",
+    "Undertaker",
+    "Unearth",
+    "Viscera Seer",
+    "Wayfarer's Bauble"
+  ],
+  "event": "Archidekt",
+  "date": "2024-12-17",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4473531",
+  "mainboard": [
+    {
+      "name": "Alabaster Host Intercessor",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Bloodthrone Vampire",
+      "count": 1
+    },
+    {
+      "name": "Breath of Life",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Cathar Commando",
+      "count": 1
+    },
+    {
+      "name": "Charcoal Diamond",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Crashing Drawbridge",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Dread Return",
+      "count": 1
+    },
+    {
+      "name": "Dusk Legion Zealot",
+      "count": 1
+    },
+    {
+      "name": "Eagles of the North",
+      "count": 1
+    },
+    {
+      "name": "Ecstatic Awakener",
+      "count": 1
+    },
+    {
+      "name": "Ephemerate",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Exhume",
+      "count": 1
+    },
+    {
+      "name": "Falkenrath Noble",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "First-Sphere Gargantua",
+      "count": 1
+    },
+    {
+      "name": "Gloomfang Mauler",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Gods Willing",
+      "count": 1
+    },
+    {
+      "name": "Goldmire Bridge",
+      "count": 1
+    },
+    {
+      "name": "Gravedigger",
+      "count": 1
+    },
+    {
+      "name": "Gray Merchant of Asphodel",
+      "count": 1
+    },
+    {
+      "name": "Hezrou",
+      "count": 1
+    },
+    {
+      "name": "Injector Crocodile",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Overseer",
+      "count": 1
+    },
+    {
+      "name": "Kor Cartographer",
+      "count": 1
+    },
+    {
+      "name": "Late to Dinner",
+      "count": 1
+    },
+    {
+      "name": "Legion Vanguard",
+      "count": 1
+    },
+    {
+      "name": "Lotleth Giant",
+      "count": 1
+    },
+    {
+      "name": "Marble Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mistmoon Griffin",
+      "count": 1
+    },
+    {
+      "name": "Mournwhelk",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Signet",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Gargantua",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Rager",
+      "count": 1
+    },
+    {
+      "name": "Pilgrim's Eye",
+      "count": 1
+    },
+    {
+      "name": "Priest of Ancient Lore",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Resurrection",
+      "count": 1
+    },
+    {
+      "name": "Roving Harper",
+      "count": 1
+    },
+    {
+      "name": "Rowan's Grim Search",
+      "count": 1
+    },
+    {
+      "name": "Scoured Barrens",
+      "count": 1
+    },
+    {
+      "name": "Scouting Hawk",
+      "count": 1
+    },
+    {
+      "name": "Search Party Captain",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Skirge Familiar",
+      "count": 1
+    },
+    {
+      "name": "Skittering Surveyor",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Plains",
+      "count": 14
+    },
+    {
+      "name": "Snow-Covered Swamp",
+      "count": 16
+    },
+    {
+      "name": "Spirited Companion",
+      "count": 1
+    },
+    {
+      "name": "Sunlit Marsh",
+      "count": 1
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 1
+    },
+    {
+      "name": "Tortured Existence",
+      "count": 1
+    },
+    {
+      "name": "Tragic Slip",
+      "count": 1
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 1
+    },
+    {
+      "name": "Twisted Abomination",
+      "count": 1
+    },
+    {
+      "name": "Ulamog's Crusher",
+      "count": 1
+    },
+    {
+      "name": "Undertaker",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Viscera Seer",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Firja, Judge of Valor",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by RickAmundson"
+  ],
+  "hash": "ee2fa4166e3d8f57",
+  "viewCount": 5018,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 18,
+      "B": 43
+    },
+    "sourceCounts": {
+      "C": 1,
+      "B": 19,
+      "W": 17
+    },
+    "landCount": 38,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Swamp",
+        "count": 16
+      },
+      {
+        "name": "Snow-Covered Plains",
+        "count": 14
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 71,
+      "totalCardCount": 71,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ulamog's Crusher"
+}

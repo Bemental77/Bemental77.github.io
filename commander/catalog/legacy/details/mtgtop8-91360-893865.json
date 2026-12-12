@@ -1,0 +1,245 @@
+{
+  "id": "mtgtop8-91360-893865",
+  "format": "legacy",
+  "name": "Bw Death & Taxes",
+  "archetype": "Bw Death & Taxes",
+  "colors": [
+    "B",
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aether Vial",
+    "Boggart Trawler",
+    "Cloak and Dagger, Entwined",
+    "Containment Priest",
+    "Deafening Silence",
+    "Disruptor Flute",
+    "Erode",
+    "Faerie Macabre",
+    "Flickerwisp",
+    "Flooded Strand",
+    "Grafdigger's Cage",
+    "Karakas",
+    "Loran of the Third Path",
+    "Marsh Flats",
+    "Orcish Bowmasters",
+    "Overlord of the Balemurk",
+    "Path to Exile",
+    "Phelia, Exuberant Shepherd",
+    "Plains",
+    "Prismatic Vista",
+    "Recruiter of the Guard",
+    "Samwise the Stouthearted",
+    "Scrubland",
+    "Shadowy Backstreet",
+    "Skyclave Apparition",
+    "Solitude",
+    "Surgical Extraction",
+    "Swamp",
+    "Swords to Plowshares",
+    "Thoughtseize",
+    "Wasteland",
+    "White Orchid Phantom",
+    "Witch Enchanter",
+    "Wrath of the Skies"
+  ],
+  "event": "1° Tappa Tigullio League 2026/27 @ Bocciofila Comunale Chiavarese (Italy)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91360&d=893865&f=LE",
+  "mainboard": [
+    {
+      "name": "Aether Vial",
+      "count": 4
+    },
+    {
+      "name": "Boggart Trawler",
+      "count": 1
+    },
+    {
+      "name": "Cloak and Dagger, Entwined",
+      "count": 1
+    },
+    {
+      "name": "Flickerwisp",
+      "count": 2
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Karakas",
+      "count": 2
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 4
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 2
+    },
+    {
+      "name": "Overlord of the Balemurk",
+      "count": 3
+    },
+    {
+      "name": "Phelia, Exuberant Shepherd",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 3
+    },
+    {
+      "name": "Prismatic Vista",
+      "count": 1
+    },
+    {
+      "name": "Recruiter of the Guard",
+      "count": 3
+    },
+    {
+      "name": "Samwise the Stouthearted",
+      "count": 2
+    },
+    {
+      "name": "Scrubland",
+      "count": 2
+    },
+    {
+      "name": "Shadowy Backstreet",
+      "count": 1
+    },
+    {
+      "name": "Skyclave Apparition",
+      "count": 2
+    },
+    {
+      "name": "Solitude",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 4
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    },
+    {
+      "name": "White Orchid Phantom",
+      "count": 3
+    },
+    {
+      "name": "Witch Enchanter",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Containment Priest",
+      "count": 1
+    },
+    {
+      "name": "Deafening Silence",
+      "count": 3
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 2
+    },
+    {
+      "name": "Erode",
+      "count": 1
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 1
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 1
+    },
+    {
+      "name": "Loran of the Third Path",
+      "count": 1
+    },
+    {
+      "name": "Path to Exile",
+      "count": 1
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 1
+    },
+    {
+      "name": "White Orchid Phantom",
+      "count": 1
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "ae0edd866f3c2235",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 14,
+      "W": 38
+    },
+    "sourceCounts": {
+      "W": 8,
+      "B": 4,
+      "C": 4
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Marsh Flats",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      },
+      {
+        "name": "Plains",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Solitude"
+}

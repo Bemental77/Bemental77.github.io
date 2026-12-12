@@ -1,0 +1,209 @@
+{
+  "id": "mtgtop8-91361-893868",
+  "format": "pauper",
+  "name": "Turbo Fog",
+  "archetype": "Turbo Fog",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Accumulated Knowledge",
+    "Arcane Denial",
+    "Behold the Multiverse",
+    "Blue Elemental Blast",
+    "Bojuka Bog",
+    "Counterspell",
+    "Dispel",
+    "Embrace the Paradox",
+    "Fog",
+    "Forest",
+    "Growth Spiral",
+    "Heritage Reclamation",
+    "Hydroblast",
+    "Island",
+    "Lórien Revealed",
+    "Moment's Peace",
+    "Murmuring Mystic",
+    "Paradox Gardens",
+    "Preordain",
+    "Radiant Fountain",
+    "Relic of Progenitus",
+    "Simic Growth Chamber",
+    "Stream of Thought",
+    "Tangle",
+    "Tangled Islet",
+    "Thornwood Falls",
+    "Weather the Storm"
+  ],
+  "event": "Liga Granada Otoño 3ª Jornada @ War Lotus (Granada, Spain)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91361&d=893868&f=PAU",
+  "mainboard": [
+    {
+      "name": "Accumulated Knowledge",
+      "count": 4
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 4
+    },
+    {
+      "name": "Behold the Multiverse",
+      "count": 3
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 2
+    },
+    {
+      "name": "Embrace the Paradox",
+      "count": 2
+    },
+    {
+      "name": "Fog",
+      "count": 2
+    },
+    {
+      "name": "Forest",
+      "count": 2
+    },
+    {
+      "name": "Growth Spiral",
+      "count": 4
+    },
+    {
+      "name": "Heritage Reclamation",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 5
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 4
+    },
+    {
+      "name": "Moment's Peace",
+      "count": 4
+    },
+    {
+      "name": "Paradox Gardens",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 3
+    },
+    {
+      "name": "Radiant Fountain",
+      "count": 1
+    },
+    {
+      "name": "Simic Growth Chamber",
+      "count": 4
+    },
+    {
+      "name": "Stream of Thought",
+      "count": 2
+    },
+    {
+      "name": "Tangle",
+      "count": 2
+    },
+    {
+      "name": "Tangled Islet",
+      "count": 1
+    },
+    {
+      "name": "Thornwood Falls",
+      "count": 4
+    },
+    {
+      "name": "Weather the Storm",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Blue Elemental Blast",
+      "count": 4
+    },
+    {
+      "name": "Counterspell",
+      "count": 2
+    },
+    {
+      "name": "Dispel",
+      "count": 3
+    },
+    {
+      "name": "Hydroblast",
+      "count": 1
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 3
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "0c89503747d5747c",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 30,
+      "G": 20
+    },
+    "sourceCounts": {
+      "B": 2,
+      "G": 12,
+      "U": 15,
+      "C": 1
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 5
+      },
+      {
+        "name": "Simic Growth Chamber",
+        "count": 4
+      },
+      {
+        "name": "Thornwood Falls",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lórien Revealed"
+}

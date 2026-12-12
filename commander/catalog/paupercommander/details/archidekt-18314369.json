@@ -1,0 +1,442 @@
+{
+  "id": "archidekt-18314369",
+  "format": "paupercommander",
+  "name": "Splice Splice — PDH",
+  "archetype": "Splice Splice — PDH",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Airship Engine Room",
+    "Arcane Signet",
+    "Baron, Airship Kingdom",
+    "Barrel Down Sokenzan",
+    "Brainstorm",
+    "Clout of the Dominus",
+    "Consider",
+    "Consuming Vortex",
+    "Counterspell",
+    "Crack the Earth",
+    "Crushing Pain",
+    "Cyclops Superconductor",
+    "Dampen Thought",
+    "Decanter of Endless Water",
+    "Delver of Secrets",
+    "Desperate Ritual",
+    "Erebor Flamesmith",
+    "Eroded Canyon",
+    "Eye of Nowhere",
+    "Faithless Looting",
+    "Fire",
+    "Firebrand Archer",
+    "First Volley",
+    "Gitaxian Probe",
+    "Glacial Ray",
+    "Goblin Electromancer",
+    "Guttersnipe",
+    "Halimar Depths",
+    "Ideas Unbound",
+    "Into the Fray",
+    "Ire of Kaminari",
+    "Island",
+    "Izzet Boilerworks",
+    "Izzet Charm",
+    "Izzet Signet",
+    "Kessig Flamebreather",
+    "Kiln Fiend",
+    "Lava Spike",
+    "Library of Leng",
+    "Lifted by Clouds",
+    "Lightning Bolt",
+    "Melek, Izzet Paragon",
+    "Mountain",
+    "Murmuring Mystic",
+    "Murmurs from Beyond",
+    "Nivix Cyclops",
+    "Opt",
+    "Path of Anger's Flame",
+    "Peer Through Depths",
+    "Petals of Insight",
+    "Ponder",
+    "Portent",
+    "Preordain",
+    "Prismari Campus",
+    "Psychic Puppetry",
+    "Reach Through Mists",
+    "Serum Visions",
+    "Sift Through Sands",
+    "Sleight of Hand",
+    "Spell Pierce",
+    "Spiraling Embers",
+    "Swiftwater Cliffs",
+    "Teach by Example",
+    "Tempest Angler",
+    "Thermo-Alchemist",
+    "Thought Vessel",
+    "Tocasia's Dig Site",
+    "Toils of Night and Day",
+    "Torrent of Stone",
+    "Unearthly Blizzard",
+    "Unnatural Speed",
+    "Unruly Catapult",
+    "Veil of Secrecy",
+    "Volatile Fjord"
+  ],
+  "event": "Archidekt",
+  "date": "2025-12-23",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/18314369",
+  "mainboard": [
+    {
+      "name": "Airship Engine Room",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Baron, Airship Kingdom",
+      "count": 1
+    },
+    {
+      "name": "Barrel Down Sokenzan",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Clout of the Dominus",
+      "count": 1
+    },
+    {
+      "name": "Consider",
+      "count": 1
+    },
+    {
+      "name": "Consuming Vortex",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Crack the Earth",
+      "count": 1
+    },
+    {
+      "name": "Crushing Pain",
+      "count": 1
+    },
+    {
+      "name": "Cyclops Superconductor",
+      "count": 1
+    },
+    {
+      "name": "Dampen Thought",
+      "count": 1
+    },
+    {
+      "name": "Decanter of Endless Water",
+      "count": 1
+    },
+    {
+      "name": "Delver of Secrets",
+      "count": 1
+    },
+    {
+      "name": "Desperate Ritual",
+      "count": 1
+    },
+    {
+      "name": "Erebor Flamesmith",
+      "count": 1
+    },
+    {
+      "name": "Eroded Canyon",
+      "count": 1
+    },
+    {
+      "name": "Eye of Nowhere",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Fire",
+      "count": 1
+    },
+    {
+      "name": "Firebrand Archer",
+      "count": 1
+    },
+    {
+      "name": "First Volley",
+      "count": 1
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Glacial Ray",
+      "count": 1
+    },
+    {
+      "name": "Goblin Electromancer",
+      "count": 1
+    },
+    {
+      "name": "Guttersnipe",
+      "count": 1
+    },
+    {
+      "name": "Halimar Depths",
+      "count": 1
+    },
+    {
+      "name": "Ideas Unbound",
+      "count": 1
+    },
+    {
+      "name": "Into the Fray",
+      "count": 1
+    },
+    {
+      "name": "Ire of Kaminari",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 14
+    },
+    {
+      "name": "Izzet Boilerworks",
+      "count": 1
+    },
+    {
+      "name": "Izzet Charm",
+      "count": 1
+    },
+    {
+      "name": "Izzet Signet",
+      "count": 1
+    },
+    {
+      "name": "Kessig Flamebreather",
+      "count": 1
+    },
+    {
+      "name": "Kiln Fiend",
+      "count": 1
+    },
+    {
+      "name": "Lava Spike",
+      "count": 1
+    },
+    {
+      "name": "Library of Leng",
+      "count": 1
+    },
+    {
+      "name": "Lifted by Clouds",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 14
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 1
+    },
+    {
+      "name": "Murmurs from Beyond",
+      "count": 1
+    },
+    {
+      "name": "Nivix Cyclops",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 1
+    },
+    {
+      "name": "Path of Anger's Flame",
+      "count": 1
+    },
+    {
+      "name": "Peer Through Depths",
+      "count": 1
+    },
+    {
+      "name": "Petals of Insight",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Portent",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Prismari Campus",
+      "count": 1
+    },
+    {
+      "name": "Psychic Puppetry",
+      "count": 1
+    },
+    {
+      "name": "Reach Through Mists",
+      "count": 1
+    },
+    {
+      "name": "Serum Visions",
+      "count": 1
+    },
+    {
+      "name": "Sift Through Sands",
+      "count": 1
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Spiraling Embers",
+      "count": 1
+    },
+    {
+      "name": "Swiftwater Cliffs",
+      "count": 1
+    },
+    {
+      "name": "Teach by Example",
+      "count": 1
+    },
+    {
+      "name": "Tempest Angler",
+      "count": 1
+    },
+    {
+      "name": "Thermo-Alchemist",
+      "count": 1
+    },
+    {
+      "name": "Thought Vessel",
+      "count": 1
+    },
+    {
+      "name": "Tocasia's Dig Site",
+      "count": 1
+    },
+    {
+      "name": "Toils of Night and Day",
+      "count": 1
+    },
+    {
+      "name": "Torrent of Stone",
+      "count": 1
+    },
+    {
+      "name": "Unearthly Blizzard",
+      "count": 1
+    },
+    {
+      "name": "Unnatural Speed",
+      "count": 1
+    },
+    {
+      "name": "Unruly Catapult",
+      "count": 1
+    },
+    {
+      "name": "Veil of Secrecy",
+      "count": 1
+    },
+    {
+      "name": "Volatile Fjord",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Melek, Izzet Paragon",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by r333w"
+  ],
+  "hash": "3283f82aa74a41f9",
+  "viewCount": 1655,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 33,
+      "U": 40
+    },
+    "sourceCounts": {
+      "R": 21,
+      "U": 22,
+      "C": 1
+    },
+    "landCount": 37,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 14
+      },
+      {
+        "name": "Mountain",
+        "count": 14
+      },
+      {
+        "name": "Airship Engine Room",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 73,
+      "totalCardCount": 73,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Petals of Insight"
+}

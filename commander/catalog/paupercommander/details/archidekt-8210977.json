@@ -1,0 +1,483 @@
+{
+  "id": "archidekt-8210977",
+  "format": "paupercommander",
+  "name": "Rock Scissors Pauper",
+  "archetype": "Rock Scissors Pauper",
+  "colors": [
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Arcane Signet",
+    "Ashnod's Altar",
+    "Assault Strobe",
+    "Bloody Betrayal",
+    "Buccaneer's Bravado",
+    "Cabaretti Courtyard",
+    "Cave of Temptation",
+    "Claws of Valakut",
+    "Cloak of the Bat",
+    "Cosmotronic Wave",
+    "Crack the Earth",
+    "Crimson Kobolds",
+    "Crookshank Kobolds",
+    "Dargo, the Shipwrecker",
+    "Dead",
+    "Desperate Ritual",
+    "Downhill Charge",
+    "Dragon Breath",
+    "Dwarven Mine",
+    "Escape Tunnel",
+    "Evolving Wilds",
+    "Explorer's Scope",
+    "Generator Servant",
+    "Gilded Pinions",
+    "Glimpse the Impossible",
+    "Goblin Chirurgeon",
+    "Granite Grip",
+    "Great Furnace",
+    "Grixis Panorama",
+    "Hijack",
+    "Impulsive Pilferer",
+    "Infernal Plunge",
+    "Jund Panorama",
+    "Kobolds of Kher Keep",
+    "Kuldotha Rebirth",
+    "Lightning Bolt",
+    "Lotus Petal",
+    "Maestros Theater",
+    "Mark of Mutiny",
+    "Mind Stone",
+    "Mountain",
+    "Mycosynth Wellspring",
+    "Naya Panorama",
+    "Opal Palace",
+    "Ornithopter",
+    "Phyrexian Walker",
+    "Price of Loyalty",
+    "Prized Statue",
+    "Pyretic Ritual",
+    "Quicksand",
+    "Raking Claws",
+    "Reckless Fireweaver",
+    "Rite of Flame",
+    "Riveteers Overlook",
+    "Sandstone Needle",
+    "Scaretiller",
+    "Seething Song",
+    "Shield Sphere",
+    "Shiny Impetus",
+    "Shire Terrace",
+    "Simian Spirit Guide",
+    "Skirk Prospector",
+    "Soul's Fire",
+    "Spitebellows",
+    "Springleaf Drum",
+    "Sticky Fingers",
+    "Tavern Brawler",
+    "Temur Battle Rage",
+    "Terminal Moraine",
+    "Terramorphic Expanse",
+    "Thunderclap",
+    "Ticket Booth",
+    "Toggo, Goblin Weaponsmith",
+    "Traitorous Blood",
+    "Vibrant Cityscape",
+    "Voldaren Epicure",
+    "Warped Landscape",
+    "Wayfarer's Bauble",
+    "Whispersilk Cloak",
+    "Wrangle",
+    "Zektar Shrine Expedition"
+  ],
+  "event": "Archidekt",
+  "date": "2026-08-26",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/8210977",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ashnod's Altar",
+      "count": 1
+    },
+    {
+      "name": "Assault Strobe",
+      "count": 1
+    },
+    {
+      "name": "Bloody Betrayal",
+      "count": 1
+    },
+    {
+      "name": "Buccaneer's Bravado",
+      "count": 1
+    },
+    {
+      "name": "Cabaretti Courtyard",
+      "count": 1
+    },
+    {
+      "name": "Cave of Temptation",
+      "count": 1
+    },
+    {
+      "name": "Claws of Valakut",
+      "count": 1
+    },
+    {
+      "name": "Cloak of the Bat",
+      "count": 1
+    },
+    {
+      "name": "Cosmotronic Wave",
+      "count": 1
+    },
+    {
+      "name": "Crack the Earth",
+      "count": 1
+    },
+    {
+      "name": "Crimson Kobolds",
+      "count": 1
+    },
+    {
+      "name": "Crookshank Kobolds",
+      "count": 1
+    },
+    {
+      "name": "Dead",
+      "count": 1
+    },
+    {
+      "name": "Desperate Ritual",
+      "count": 1
+    },
+    {
+      "name": "Downhill Charge",
+      "count": 1
+    },
+    {
+      "name": "Dragon Breath",
+      "count": 1
+    },
+    {
+      "name": "Dwarven Mine",
+      "count": 1
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Explorer's Scope",
+      "count": 1
+    },
+    {
+      "name": "Generator Servant",
+      "count": 1
+    },
+    {
+      "name": "Gilded Pinions",
+      "count": 1
+    },
+    {
+      "name": "Glimpse the Impossible",
+      "count": 1
+    },
+    {
+      "name": "Goblin Chirurgeon",
+      "count": 1
+    },
+    {
+      "name": "Granite Grip",
+      "count": 1
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "Grixis Panorama",
+      "count": 1
+    },
+    {
+      "name": "Hijack",
+      "count": 1
+    },
+    {
+      "name": "Impulsive Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Infernal Plunge",
+      "count": 1
+    },
+    {
+      "name": "Jund Panorama",
+      "count": 1
+    },
+    {
+      "name": "Kobolds of Kher Keep",
+      "count": 1
+    },
+    {
+      "name": "Kuldotha Rebirth",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Maestros Theater",
+      "count": 1
+    },
+    {
+      "name": "Mark of Mutiny",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 19
+    },
+    {
+      "name": "Mycosynth Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Naya Panorama",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Walker",
+      "count": 1
+    },
+    {
+      "name": "Price of Loyalty",
+      "count": 1
+    },
+    {
+      "name": "Prized Statue",
+      "count": 1
+    },
+    {
+      "name": "Pyretic Ritual",
+      "count": 1
+    },
+    {
+      "name": "Quicksand",
+      "count": 1
+    },
+    {
+      "name": "Raking Claws",
+      "count": 1
+    },
+    {
+      "name": "Reckless Fireweaver",
+      "count": 1
+    },
+    {
+      "name": "Rite of Flame",
+      "count": 1
+    },
+    {
+      "name": "Riveteers Overlook",
+      "count": 1
+    },
+    {
+      "name": "Sandstone Needle",
+      "count": 1
+    },
+    {
+      "name": "Scaretiller",
+      "count": 1
+    },
+    {
+      "name": "Seething Song",
+      "count": 1
+    },
+    {
+      "name": "Shield Sphere",
+      "count": 1
+    },
+    {
+      "name": "Shiny Impetus",
+      "count": 1
+    },
+    {
+      "name": "Shire Terrace",
+      "count": 1
+    },
+    {
+      "name": "Simian Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Skirk Prospector",
+      "count": 1
+    },
+    {
+      "name": "Soul's Fire",
+      "count": 1
+    },
+    {
+      "name": "Spitebellows",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Sticky Fingers",
+      "count": 1
+    },
+    {
+      "name": "Tavern Brawler",
+      "count": 1
+    },
+    {
+      "name": "Temur Battle Rage",
+      "count": 1
+    },
+    {
+      "name": "Terminal Moraine",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thunderclap",
+      "count": 1
+    },
+    {
+      "name": "Ticket Booth",
+      "count": 1
+    },
+    {
+      "name": "Traitorous Blood",
+      "count": 1
+    },
+    {
+      "name": "Vibrant Cityscape",
+      "count": 1
+    },
+    {
+      "name": "Voldaren Epicure",
+      "count": 1
+    },
+    {
+      "name": "Warped Landscape",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Wrangle",
+      "count": 1
+    },
+    {
+      "name": "Zektar Shrine Expedition",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Dargo, the Shipwrecker",
+      "count": 1
+    },
+    {
+      "name": "Toggo, Goblin Weaponsmith",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Landfall",
+    "Sacrifice",
+    "Theft",
+    "Tokens",
+    "Voltron",
+    "by AlexRed"
+  ],
+  "hash": "0bd47e9c37017162",
+  "viewCount": 1492,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 47
+    },
+    "sourceCounts": {
+      "R": 22,
+      "C": 7
+    },
+    "landCount": 38,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 19
+      },
+      {
+        "name": "Cabaretti Courtyard",
+        "count": 1
+      },
+      {
+        "name": "Cave of Temptation",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 80,
+      "totalCardCount": 80,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Spitebellows"
+}

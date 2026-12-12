@@ -1,0 +1,238 @@
+{
+  "id": "mtgtop8-91677-896268",
+  "format": "modern",
+  "name": "Scepter Chant",
+  "archetype": "Scepter Chant",
+  "colors": [
+    "C",
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Breeding Pool",
+    "Consign to Memory",
+    "Day's Undoing",
+    "Erode",
+    "Flooded Strand",
+    "Force of Negation",
+    "Geier Reach Sanitarium",
+    "Hall of Storm Giants",
+    "Hallowed Fountain",
+    "Hedge Maze",
+    "High Noon",
+    "Island",
+    "Isochron Scepter",
+    "Lush Portico",
+    "Meticulous Archive",
+    "Misty Rainforest",
+    "Monumental Henge",
+    "Mystical Dispute",
+    "Narset, Parter of Veils",
+    "Orim's Chant",
+    "Otawara, Soaring City",
+    "Plains",
+    "Planar Genesis",
+    "Sanctum Prelate",
+    "Silence",
+    "Sink into Stupor",
+    "Solitude",
+    "Stock Up",
+    "Teferi, Time Raveler",
+    "Temple Garden",
+    "The Mind Stone",
+    "Windswept Heath",
+    "Wrath of the Skies"
+  ],
+  "event": "Ottawa 2026-27 Round 1 Regional Championship - F2FTour @ Gatineau (Québec)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91677&d=896268&f=MO",
+  "mainboard": [
+    {
+      "name": "Breeding Pool",
+      "count": 1
+    },
+    {
+      "name": "Day's Undoing",
+      "count": 3
+    },
+    {
+      "name": "Erode",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Geier Reach Sanitarium",
+      "count": 1
+    },
+    {
+      "name": "Hall of Storm Giants",
+      "count": 1
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 1
+    },
+    {
+      "name": "Hedge Maze",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Isochron Scepter",
+      "count": 1
+    },
+    {
+      "name": "Lush Portico",
+      "count": 1
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 3
+    },
+    {
+      "name": "Monumental Henge",
+      "count": 1
+    },
+    {
+      "name": "Narset, Parter of Veils",
+      "count": 4
+    },
+    {
+      "name": "Orim's Chant",
+      "count": 4
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Planar Genesis",
+      "count": 4
+    },
+    {
+      "name": "Silence",
+      "count": 3
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 2
+    },
+    {
+      "name": "Solitude",
+      "count": 4
+    },
+    {
+      "name": "Stock Up",
+      "count": 2
+    },
+    {
+      "name": "Teferi, Time Raveler",
+      "count": 4
+    },
+    {
+      "name": "Temple Garden",
+      "count": 1
+    },
+    {
+      "name": "The Mind Stone",
+      "count": 2
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 3
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 4
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "High Noon",
+      "count": 4
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 3
+    },
+    {
+      "name": "Sanctum Prelate",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "fa119b3290a03a7c",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 25,
+      "W": 28,
+      "G": 4
+    },
+    "sourceCounts": {
+      "G": 4,
+      "U": 8,
+      "C": 1,
+      "W": 6
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Misty Rainforest",
+        "count": 3
+      },
+      {
+        "name": "Windswept Heath",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 28,
+      "totalCardCount": 28,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Solitude"
+}

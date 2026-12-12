@@ -1,0 +1,583 @@
+{
+  "id": "mtgtop8-90867-890086",
+  "format": "commander",
+  "name": "Kenrith, the Returned King",
+  "archetype": "Kenrith, the Returned King",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Animate Dead",
+    "Arcane Signet",
+    "Argothian Elder",
+    "Arid Mesa",
+    "Ashnod's Altar",
+    "Atraxa, Grand Unifier",
+    "Biomancer's Familiar",
+    "Birds of Paradise",
+    "Black Market Connections",
+    "Blind Obedience",
+    "Bloodstained Mire",
+    "Bloom Tender",
+    "Bojuka Bog",
+    "Boseiju, Who Endures",
+    "Breeding Pool",
+    "Burnt Offering",
+    "Cabal Coffers",
+    "Cavern of Souls",
+    "Chromatic Orrery",
+    "City of Brass",
+    "Command Tower",
+    "Commandeer",
+    "Composite Golem",
+    "Crystal Vein",
+    "Culling Ritual",
+    "Culling the Weak",
+    "Dark Ritual",
+    "Deadly Rollick",
+    "Deathrite Shaman",
+    "Deflecting Swat",
+    "Delighted Halfling",
+    "Dina's Guidance",
+    "Entomb",
+    "Esper Sentinel",
+    "Fellwar Stone",
+    "Flooded Strand",
+    "Force of Negation",
+    "Generous Patron",
+    "Godless Shrine",
+    "Hallowed Fountain",
+    "Hoarding Broodlord",
+    "Ignoble Hierarch",
+    "Kenrith, the Returned King",
+    "King T'Challa",
+    "Ley Weaver",
+    "Lotho, Corrupt Shirriff",
+    "Lotus Petal",
+    "Mana Confluence",
+    "Marsh Flats",
+    "Maze of Ith",
+    "Mental Misstep",
+    "Mindbreak Trap",
+    "Misdirection",
+    "Mistrise Village",
+    "Misty Rainforest",
+    "Mockingbird",
+    "Mox Opal",
+    "Mystic Remora",
+    "Necromancy",
+    "Otawara, Soaring City",
+    "Overgrown Tomb",
+    "Pact of Negation",
+    "Peregrine Drake",
+    "Phantasmal Image",
+    "Phyrexian Metamorph",
+    "Polluted Delta",
+    "Ragavan, Nimble Pilferer",
+    "Reanimate",
+    "Rhystic Study",
+    "Sacrifice",
+    "Sanctum Weaver",
+    "Saw in Half",
+    "Shifting Woodland",
+    "Silence",
+    "Smothering Tithe",
+    "Snuff Out",
+    "Sol Ring",
+    "Sowing Mycospawn",
+    "Stomping Ground",
+    "Strix Serenade",
+    "Submerge",
+    "Swan Song",
+    "Sylvan Library",
+    "Temple Garden",
+    "The Meathook Massacre",
+    "The One Ring",
+    "Toxic Deluge",
+    "Training Grounds",
+    "Trouble in Pairs",
+    "Unmarked Grave",
+    "Urborg, Tomb of Yawgmoth",
+    "Utopia Sprawl",
+    "Verdant Catacombs",
+    "Voice of Victory",
+    "Watery Grave",
+    "Wild Growth",
+    "Windswept Heath",
+    "Wooded Foothills",
+    "Yavimaya, Cradle of Growth",
+    "Zirda, the Dawnwaker"
+  ],
+  "event": "Commander Wars VI @ Shiny Secrets (Tijuana, Baja California, Mexico)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90867&d=890086&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Animate Dead",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Argothian Elder",
+      "count": 1
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 1
+    },
+    {
+      "name": "Ashnod's Altar",
+      "count": 1
+    },
+    {
+      "name": "Atraxa, Grand Unifier",
+      "count": 1
+    },
+    {
+      "name": "Biomancer's Familiar",
+      "count": 1
+    },
+    {
+      "name": "Birds of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Black Market Connections",
+      "count": 1
+    },
+    {
+      "name": "Blind Obedience",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 1
+    },
+    {
+      "name": "Bloom Tender",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 1
+    },
+    {
+      "name": "Burnt Offering",
+      "count": 1
+    },
+    {
+      "name": "Cabal Coffers",
+      "count": 1
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Chromatic Orrery",
+      "count": 1
+    },
+    {
+      "name": "City of Brass",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commandeer",
+      "count": 1
+    },
+    {
+      "name": "Composite Golem",
+      "count": 1
+    },
+    {
+      "name": "Crystal Vein",
+      "count": 1
+    },
+    {
+      "name": "Culling Ritual",
+      "count": 1
+    },
+    {
+      "name": "Culling the Weak",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Deadly Rollick",
+      "count": 1
+    },
+    {
+      "name": "Deathrite Shaman",
+      "count": 1
+    },
+    {
+      "name": "Deflecting Swat",
+      "count": 1
+    },
+    {
+      "name": "Delighted Halfling",
+      "count": 1
+    },
+    {
+      "name": "Dina's Guidance",
+      "count": 1
+    },
+    {
+      "name": "Entomb",
+      "count": 1
+    },
+    {
+      "name": "Esper Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Generous Patron",
+      "count": 1
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 1
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 1
+    },
+    {
+      "name": "Hoarding Broodlord",
+      "count": 1
+    },
+    {
+      "name": "Ignoble Hierarch",
+      "count": 1
+    },
+    {
+      "name": "King T'Challa",
+      "count": 1
+    },
+    {
+      "name": "Ley Weaver",
+      "count": 1
+    },
+    {
+      "name": "Lotho, Corrupt Shirriff",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mana Confluence",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Maze of Ith",
+      "count": 1
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 1
+    },
+    {
+      "name": "Misdirection",
+      "count": 1
+    },
+    {
+      "name": "Mistrise Village",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Mockingbird",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 1
+    },
+    {
+      "name": "Mystic Remora",
+      "count": 1
+    },
+    {
+      "name": "Necromancy",
+      "count": 1
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 1
+    },
+    {
+      "name": "Pact of Negation",
+      "count": 1
+    },
+    {
+      "name": "Peregrine Drake",
+      "count": 1
+    },
+    {
+      "name": "Phantasmal Image",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Metamorph",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Ragavan, Nimble Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Reanimate",
+      "count": 1
+    },
+    {
+      "name": "Rhystic Study",
+      "count": 1
+    },
+    {
+      "name": "Sacrifice",
+      "count": 1
+    },
+    {
+      "name": "Sanctum Weaver",
+      "count": 1
+    },
+    {
+      "name": "Saw in Half",
+      "count": 1
+    },
+    {
+      "name": "Shifting Woodland",
+      "count": 1
+    },
+    {
+      "name": "Silence",
+      "count": 1
+    },
+    {
+      "name": "Smothering Tithe",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Sowing Mycospawn",
+      "count": 1
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 1
+    },
+    {
+      "name": "Strix Serenade",
+      "count": 1
+    },
+    {
+      "name": "Submerge",
+      "count": 1
+    },
+    {
+      "name": "Swan Song",
+      "count": 1
+    },
+    {
+      "name": "Sylvan Library",
+      "count": 1
+    },
+    {
+      "name": "Temple Garden",
+      "count": 1
+    },
+    {
+      "name": "The Meathook Massacre",
+      "count": 1
+    },
+    {
+      "name": "The One Ring",
+      "count": 1
+    },
+    {
+      "name": "Toxic Deluge",
+      "count": 1
+    },
+    {
+      "name": "Training Grounds",
+      "count": 1
+    },
+    {
+      "name": "Trouble in Pairs",
+      "count": 1
+    },
+    {
+      "name": "Unmarked Grave",
+      "count": 1
+    },
+    {
+      "name": "Urborg, Tomb of Yawgmoth",
+      "count": 1
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 1
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 1
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 1
+    },
+    {
+      "name": "Watery Grave",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 1
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 1
+    },
+    {
+      "name": "Yavimaya, Cradle of Growth",
+      "count": 1
+    },
+    {
+      "name": "Zirda, the Dawnwaker",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Kenrith, the Returned King",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "a04d3e74f0cbadca",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 24,
+      "G": 17,
+      "W": 12,
+      "U": 22,
+      "R": 4
+    },
+    "sourceCounts": {
+      "B": 6,
+      "G": 7,
+      "U": 5,
+      "C": 1,
+      "W": 3,
+      "R": 1
+    },
+    "landCount": 30,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Arid Mesa",
+        "count": 1
+      },
+      {
+        "name": "Bloodstained Mire",
+        "count": 1
+      },
+      {
+        "name": "Bojuka Bog",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 99,
+      "totalCardCount": 99,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Hoarding Broodlord"
+}

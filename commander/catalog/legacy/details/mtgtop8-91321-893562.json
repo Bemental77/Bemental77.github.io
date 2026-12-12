@@ -1,0 +1,220 @@
+{
+  "id": "mtgtop8-91321-893562",
+  "format": "legacy",
+  "name": "Omni",
+  "archetype": "Omni",
+  "colors": [
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aetherflux Reservoir",
+    "Ancestral Statue",
+    "Ancient Tomb",
+    "Brainstorm",
+    "Breeding Pool",
+    "Consign to Memory",
+    "Emrakul, the Aeons Torn",
+    "Flooded Strand",
+    "Force of Will",
+    "Haywire Mite",
+    "Hedge Maze",
+    "Island",
+    "Karn, the Great Creator",
+    "Lotus Petal",
+    "Mistrise Village",
+    "Misty Rainforest",
+    "Nulldrifter",
+    "Omniscience",
+    "Phyrexian Metamorph",
+    "Pithing Needle",
+    "Polluted Delta",
+    "Ponder",
+    "Repulsor Bots",
+    "Show and Tell",
+    "Stock Up",
+    "Tamiyo, Inquisitive Student",
+    "Tormod's Crypt",
+    "Torpor Orb",
+    "Ugin's Labyrinth",
+    "Veil of Summer"
+  ],
+  "event": "The 203rd Legacy at Home @ Massan's Anything Broadcasting Station (Tokyo, Japan)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91321&d=893562&f=LE",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 1
+    },
+    {
+      "name": "Emrakul, the Aeons Torn",
+      "count": 4
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 2
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Hedge Maze",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Karn, the Great Creator",
+      "count": 2
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 2
+    },
+    {
+      "name": "Mistrise Village",
+      "count": 2
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Nulldrifter",
+      "count": 4
+    },
+    {
+      "name": "Omniscience",
+      "count": 4
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 3
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Show and Tell",
+      "count": 4
+    },
+    {
+      "name": "Stock Up",
+      "count": 4
+    },
+    {
+      "name": "Tamiyo, Inquisitive Student",
+      "count": 4
+    },
+    {
+      "name": "Ugin's Labyrinth",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Aetherflux Reservoir",
+      "count": 1
+    },
+    {
+      "name": "Ancestral Statue",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Haywire Mite",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Metamorph",
+      "count": 1
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Repulsor Bots",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    },
+    {
+      "name": "Torpor Orb",
+      "count": 4
+    },
+    {
+      "name": "Veil of Summer",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "1d17623ad13c6c63",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 40
+    },
+    "sourceCounts": {
+      "C": 8,
+      "G": 2,
+      "U": 6
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "Ugin's Labyrinth",
+        "count": 4
+      },
+      {
+        "name": "Polluted Delta",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Emrakul, the Aeons Torn"
+}

@@ -1,0 +1,209 @@
+{
+  "id": "mtgtop8-90853-889965",
+  "format": "standard",
+  "name": "Dimir Aggro",
+  "archetype": "Dimir Aggro",
+  "colors": [
+    "B",
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Boomerang Basics",
+    "Cecil, Dark Knight",
+    "Disdainful Stroke",
+    "Duress",
+    "Flashfreeze",
+    "Floodpits Drowner",
+    "Gloomlake Verge",
+    "Grim Bauble",
+    "Hidden Lair",
+    "Island",
+    "Justice, Vance Astrovik",
+    "Kaito, Bane of Nightmares",
+    "Kaito, Cunning Infiltrator",
+    "Loki, God of Mischief",
+    "Nowhere to Run",
+    "Restless Reef",
+    "Soulstone Sanctuary",
+    "Spyglass Siren",
+    "Strategic Betrayal",
+    "Swamp",
+    "The Wondrous Wasp",
+    "Tinybones Joins Up",
+    "Tishana's Tidebinder",
+    "Wan Shi Tong, Librarian",
+    "Watery Grave",
+    "We Say Thee Nay!"
+  ],
+  "event": "MTGO Challenge 16",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90853&d=889965&f=ST",
+  "mainboard": [
+    {
+      "name": "Boomerang Basics",
+      "count": 4
+    },
+    {
+      "name": "Cecil, Dark Knight",
+      "count": 2
+    },
+    {
+      "name": "Floodpits Drowner",
+      "count": 4
+    },
+    {
+      "name": "Gloomlake Verge",
+      "count": 4
+    },
+    {
+      "name": "Grim Bauble",
+      "count": 2
+    },
+    {
+      "name": "Hidden Lair",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 4
+    },
+    {
+      "name": "Justice, Vance Astrovik",
+      "count": 2
+    },
+    {
+      "name": "Kaito, Bane of Nightmares",
+      "count": 4
+    },
+    {
+      "name": "Loki, God of Mischief",
+      "count": 4
+    },
+    {
+      "name": "Nowhere to Run",
+      "count": 4
+    },
+    {
+      "name": "Restless Reef",
+      "count": 2
+    },
+    {
+      "name": "Soulstone Sanctuary",
+      "count": 2
+    },
+    {
+      "name": "Spyglass Siren",
+      "count": 1
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 5
+    },
+    {
+      "name": "The Wondrous Wasp",
+      "count": 2
+    },
+    {
+      "name": "Tinybones Joins Up",
+      "count": 3
+    },
+    {
+      "name": "Watery Grave",
+      "count": 4
+    },
+    {
+      "name": "We Say Thee Nay!",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Disdainful Stroke",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 2
+    },
+    {
+      "name": "Grim Bauble",
+      "count": 2
+    },
+    {
+      "name": "Kaito, Cunning Infiltrator",
+      "count": 1
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 2
+    },
+    {
+      "name": "Tishana's Tidebinder",
+      "count": 2
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "98de0400644263a1",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 24,
+      "B": 17
+    },
+    "sourceCounts": {
+      "B": 15,
+      "U": 14,
+      "C": 2
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 5
+      },
+      {
+        "name": "Gloomlake Verge",
+        "count": 4
+      },
+      {
+        "name": "Island",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Kaito, Bane of Nightmares"
+}

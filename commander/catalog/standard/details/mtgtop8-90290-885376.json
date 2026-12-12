@@ -1,0 +1,259 @@
+{
+  "id": "mtgtop8-90290-885376",
+  "format": "standard",
+  "name": "Superior Reanimator",
+  "archetype": "Superior Reanimator",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-major-events"
+  ],
+  "cardNames": [
+    "Ardyn, the Usurper",
+    "Bitter Triumph",
+    "Breeding Pool",
+    "Bringer of the Last Gift",
+    "Cavern of Souls",
+    "Deceit",
+    "Deep-Cavern Bat",
+    "Dredger's Insight",
+    "Elegy Acolyte",
+    "Emeritus of Ideation",
+    "Esper Origins",
+    "Formidable Speaker",
+    "Gloomlake Verge",
+    "Imodane's Recruiter",
+    "Island",
+    "Jadzi, Steward of Fate",
+    "Kaito, Bane of Nightmares",
+    "M.O.D.O.K.",
+    "Myojin of Night's Reach",
+    "Oblivious Bookworm",
+    "Overgrown Tomb",
+    "Overlord of the Balemurk",
+    "Requiting Hex",
+    "Spider-Sense",
+    "Starting Town",
+    "Strategic Betrayal",
+    "Superior Spider-Man",
+    "Swamp",
+    "Town Greeter",
+    "Undercity Sewers",
+    "Underground Mortuary",
+    "Vicious Rivalry",
+    "Wastewood Verge",
+    "Watery Grave",
+    "Wistfulness"
+  ],
+  "event": "BIG MAGIC Open Vol.15 - Champions Cup Premium Qualifier @ Tokyo (Japan)",
+  "date": "2026-08-31",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90290&d=885376&f=ST",
+  "mainboard": [
+    {
+      "name": "Ardyn, the Usurper",
+      "count": 2
+    },
+    {
+      "name": "Bitter Triumph",
+      "count": 3
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 2
+    },
+    {
+      "name": "Bringer of the Last Gift",
+      "count": 4
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 4
+    },
+    {
+      "name": "Deceit",
+      "count": 4
+    },
+    {
+      "name": "Dredger's Insight",
+      "count": 1
+    },
+    {
+      "name": "Esper Origins",
+      "count": 2
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 2
+    },
+    {
+      "name": "Gloomlake Verge",
+      "count": 2
+    },
+    {
+      "name": "Imodane's Recruiter",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Jadzi, Steward of Fate",
+      "count": 1
+    },
+    {
+      "name": "Oblivious Bookworm",
+      "count": 4
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 3
+    },
+    {
+      "name": "Overlord of the Balemurk",
+      "count": 3
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 2
+    },
+    {
+      "name": "Starting Town",
+      "count": 2
+    },
+    {
+      "name": "Superior Spider-Man",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Town Greeter",
+      "count": 2
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Underground Mortuary",
+      "count": 2
+    },
+    {
+      "name": "Wastewood Verge",
+      "count": 3
+    },
+    {
+      "name": "Watery Grave",
+      "count": 3
+    },
+    {
+      "name": "Wistfulness",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Deep-Cavern Bat",
+      "count": 2
+    },
+    {
+      "name": "Elegy Acolyte",
+      "count": 1
+    },
+    {
+      "name": "Emeritus of Ideation",
+      "count": 1
+    },
+    {
+      "name": "Kaito, Bane of Nightmares",
+      "count": 2
+    },
+    {
+      "name": "M.O.D.O.K.",
+      "count": 1
+    },
+    {
+      "name": "Myojin of Night's Reach",
+      "count": 1
+    },
+    {
+      "name": "Spider-Sense",
+      "count": 2
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 2
+    },
+    {
+      "name": "Vicious Rivalry",
+      "count": 2
+    },
+    {
+      "name": "Wistfulness",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "29bbfdf647da2a51",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 37,
+      "U": 20,
+      "G": 13,
+      "R": 1,
+      "W": 1
+    },
+    "sourceCounts": {
+      "G": 10,
+      "U": 9,
+      "B": 15
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Cavern of Souls",
+        "count": 4
+      },
+      {
+        "name": "Overgrown Tomb",
+        "count": 3
+      },
+      {
+        "name": "Wastewood Verge",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 26,
+      "totalCardCount": 26,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Bringer of the Last Gift"
+}

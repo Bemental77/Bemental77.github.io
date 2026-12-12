@@ -1,0 +1,441 @@
+{
+  "id": "archidekt-5948366",
+  "format": "paupercommander",
+  "name": "Pauper Esior/Keleth (Permission Controltron)",
+  "archetype": "Pauper Esior/Keleth (Permission Controltron)",
+  "colors": [
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aether Spellbomb",
+    "Apostle's Blessing",
+    "Aqueous Form",
+    "Arcane Denial",
+    "Benevolent Blessing",
+    "Benevolent Bodyguard",
+    "Blacksmith's Skill",
+    "Blessed Breath",
+    "Blink of an Eye",
+    "Brainstorm",
+    "Brokers Hideout",
+    "Command Tower",
+    "Confound",
+    "Consider",
+    "Counterspell",
+    "Curse of Chains",
+    "Depart the Realm",
+    "Disenchant",
+    "Disperse",
+    "Dive Down",
+    "Dog Umbra",
+    "Emerge Unscathed",
+    "Esior, Wardwing Familiar",
+    "Flaming Fist",
+    "Frogify",
+    "Gitaxian Probe",
+    "Gods Willing",
+    "Hindering Light",
+    "Into the Roil",
+    "Island",
+    "Journey to Nowhere",
+    "Kasmina's Transmutation",
+    "Keleth, Sunmane Familiar",
+    "Lofty Denial",
+    "Lonely Sandbar",
+    "Loran's Escape",
+    "Magic Damper",
+    "Memory Lapse",
+    "Mizzium Skin",
+    "Mystic Sanctuary",
+    "Negate",
+    "Obscura Storefront",
+    "Opal Palace",
+    "Oppressive Rays",
+    "Opt",
+    "Path to Redemption",
+    "Petrify",
+    "Plains",
+    "Ponder",
+    "Preordain",
+    "Relic of Progenitus",
+    "Reprobation",
+    "Seal of Removal",
+    "Secluded Steppe",
+    "Serum Visions",
+    "Shelter",
+    "Shore Up",
+    "Skybridge Towers",
+    "Snap",
+    "Spider-Man No More",
+    "Stasis Field",
+    "Stern Dismissal",
+    "Think Twice",
+    "Trapped in the Tower",
+    "Treasure Cruise",
+    "Unable to Scream",
+    "Unsummon",
+    "Utter Insignificance",
+    "Vapor Snag",
+    "Whoosh!",
+    "Winged Words",
+    "Witness Protection",
+    "You Come to a River",
+    "You See a Guard Approach"
+  ],
+  "event": "Archidekt",
+  "date": "2026-05-15",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5948366",
+  "mainboard": [
+    {
+      "name": "Aether Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Apostle's Blessing",
+      "count": 1
+    },
+    {
+      "name": "Aqueous Form",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Benevolent Blessing",
+      "count": 1
+    },
+    {
+      "name": "Benevolent Bodyguard",
+      "count": 1
+    },
+    {
+      "name": "Blacksmith's Skill",
+      "count": 1
+    },
+    {
+      "name": "Blessed Breath",
+      "count": 1
+    },
+    {
+      "name": "Blink of an Eye",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Brokers Hideout",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Confound",
+      "count": 1
+    },
+    {
+      "name": "Consider",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Curse of Chains",
+      "count": 1
+    },
+    {
+      "name": "Depart the Realm",
+      "count": 1
+    },
+    {
+      "name": "Disenchant",
+      "count": 1
+    },
+    {
+      "name": "Disperse",
+      "count": 1
+    },
+    {
+      "name": "Dive Down",
+      "count": 1
+    },
+    {
+      "name": "Dog Umbra",
+      "count": 1
+    },
+    {
+      "name": "Emerge Unscathed",
+      "count": 1
+    },
+    {
+      "name": "Flaming Fist",
+      "count": 1
+    },
+    {
+      "name": "Frogify",
+      "count": 1
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Gods Willing",
+      "count": 1
+    },
+    {
+      "name": "Hindering Light",
+      "count": 1
+    },
+    {
+      "name": "Into the Roil",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 18
+    },
+    {
+      "name": "Journey to Nowhere",
+      "count": 1
+    },
+    {
+      "name": "Kasmina's Transmutation",
+      "count": 1
+    },
+    {
+      "name": "Lofty Denial",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Loran's Escape",
+      "count": 1
+    },
+    {
+      "name": "Magic Damper",
+      "count": 1
+    },
+    {
+      "name": "Memory Lapse",
+      "count": 1
+    },
+    {
+      "name": "Mizzium Skin",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Obscura Storefront",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Oppressive Rays",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 1
+    },
+    {
+      "name": "Path to Redemption",
+      "count": 1
+    },
+    {
+      "name": "Petrify",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 10
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 1
+    },
+    {
+      "name": "Reprobation",
+      "count": 1
+    },
+    {
+      "name": "Seal of Removal",
+      "count": 1
+    },
+    {
+      "name": "Secluded Steppe",
+      "count": 1
+    },
+    {
+      "name": "Serum Visions",
+      "count": 1
+    },
+    {
+      "name": "Shelter",
+      "count": 1
+    },
+    {
+      "name": "Shore Up",
+      "count": 1
+    },
+    {
+      "name": "Skybridge Towers",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Spider-Man No More",
+      "count": 1
+    },
+    {
+      "name": "Stasis Field",
+      "count": 1
+    },
+    {
+      "name": "Stern Dismissal",
+      "count": 1
+    },
+    {
+      "name": "Think Twice",
+      "count": 1
+    },
+    {
+      "name": "Trapped in the Tower",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Unable to Scream",
+      "count": 1
+    },
+    {
+      "name": "Unsummon",
+      "count": 1
+    },
+    {
+      "name": "Utter Insignificance",
+      "count": 1
+    },
+    {
+      "name": "Vapor Snag",
+      "count": 1
+    },
+    {
+      "name": "Whoosh!",
+      "count": 1
+    },
+    {
+      "name": "Winged Words",
+      "count": 1
+    },
+    {
+      "name": "Witness Protection",
+      "count": 1
+    },
+    {
+      "name": "You Come to a River",
+      "count": 1
+    },
+    {
+      "name": "You See a Guard Approach",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Esior, Wardwing Familiar",
+      "count": 1
+    },
+    {
+      "name": "Keleth, Sunmane Familiar",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Control",
+    "Voltron",
+    "by Lodusrex"
+  ],
+  "hash": "f7ac6504d4e0bbda",
+  "viewCount": 1187,
+  "manaProfile": {
+    "colors": [
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 20,
+      "U": 43
+    },
+    "sourceCounts": {
+      "U": 21,
+      "W": 12
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 18
+      },
+      {
+        "name": "Plains",
+        "count": 10
+      },
+      {
+        "name": "Brokers Hideout",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 72,
+      "totalCardCount": 72,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

@@ -1,0 +1,220 @@
+{
+  "id": "mtgtop8-88600-872536",
+  "format": "vintage",
+  "name": "Mono black Aggro",
+  "archetype": "Mono black Aggro",
+  "colors": [
+    "B",
+    "C"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Black Lotus",
+    "Boggart Trawler",
+    "Dark Ritual",
+    "Dauthi Voidwalker",
+    "Demonic Consultation",
+    "Demonic Tutor",
+    "Fatal Push",
+    "Fell the Profane",
+    "Force of Despair",
+    "Grafdigger's Cage",
+    "Grief",
+    "Long Goodbye",
+    "Mai, Scornful Striker",
+    "Marsh Flats",
+    "Mox Jet",
+    "Null Rod",
+    "Orcish Bowmasters",
+    "Polluted Delta",
+    "Reanimate",
+    "Stillmoon Cavalier",
+    "Strip Mine",
+    "Swamp",
+    "Thoughtseize",
+    "Troll of Khazad-dûm",
+    "Verdant Catacombs",
+    "Vexing Bauble",
+    "Void Mirror",
+    "Wasteland",
+    "Yixlid Jailer"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=88600&d=872536&f=VI",
+  "mainboard": [
+    {
+      "name": "Black Lotus",
+      "count": 1
+    },
+    {
+      "name": "Boggart Trawler",
+      "count": 4
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 4
+    },
+    {
+      "name": "Dauthi Voidwalker",
+      "count": 4
+    },
+    {
+      "name": "Demonic Consultation",
+      "count": 1
+    },
+    {
+      "name": "Demonic Tutor",
+      "count": 1
+    },
+    {
+      "name": "Fatal Push",
+      "count": 3
+    },
+    {
+      "name": "Fell the Profane",
+      "count": 1
+    },
+    {
+      "name": "Grief",
+      "count": 4
+    },
+    {
+      "name": "Mai, Scornful Striker",
+      "count": 4
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Mox Jet",
+      "count": 1
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 4
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Reanimate",
+      "count": 4
+    },
+    {
+      "name": "Strip Mine",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 5
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 4
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    },
+    {
+      "name": "Void Mirror",
+      "count": 2
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Fatal Push",
+      "count": 1
+    },
+    {
+      "name": "Force of Despair",
+      "count": 2
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 4
+    },
+    {
+      "name": "Long Goodbye",
+      "count": 1
+    },
+    {
+      "name": "Null Rod",
+      "count": 2
+    },
+    {
+      "name": "Stillmoon Cavalier",
+      "count": 3
+    },
+    {
+      "name": "Yixlid Jailer",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "d6b841602fe20a6c",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C"
+    ],
+    "pipCounts": {
+      "B": 51
+    },
+    "sourceCounts": {
+      "C": 5,
+      "B": 5
+    },
+    "landCount": 13,
+    "predominantColors": [
+      "C",
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 5
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      },
+      {
+        "name": "Marsh Flats",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [
+        "Black Lotus",
+        "Mox Jet"
+      ],
+      "complete": false
+    }
+  },
+  "artCard": "Troll of Khazad-dûm"
+}

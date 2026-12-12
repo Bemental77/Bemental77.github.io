@@ -1,0 +1,180 @@
+{
+  "id": "mtgtop8-90010-883216",
+  "format": "pioneer",
+  "name": "Red Deck Wins",
+  "archetype": "Red Deck Wins",
+  "colors": [
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Bonecrusher Giant",
+    "Burst Lightning",
+    "Den of the Bugbear",
+    "Emberheart Challenger",
+    "Flowstone Infusion",
+    "Kumano Faces Kakkazan",
+    "Magebane Lizard",
+    "Monastery Swiftspear",
+    "Monstrous Rage",
+    "Mountain",
+    "Mutavault",
+    "Pyroclasm",
+    "Ramunap Ruins",
+    "Reckless Rage",
+    "Redcap Melee",
+    "Rockface Village",
+    "Scorching Shot",
+    "Screaming Nemesis",
+    "Sokenzan, Crucible of Defiance",
+    "Soul-Scar Mage",
+    "Sunspine Lynx",
+    "Urabrask's Forge",
+    "Weathered Runestone"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 13,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90010&d=883216&f=PI",
+  "mainboard": [
+    {
+      "name": "Bonecrusher Giant",
+      "count": 4
+    },
+    {
+      "name": "Burst Lightning",
+      "count": 4
+    },
+    {
+      "name": "Den of the Bugbear",
+      "count": 2
+    },
+    {
+      "name": "Emberheart Challenger",
+      "count": 4
+    },
+    {
+      "name": "Kumano Faces Kakkazan",
+      "count": 4
+    },
+    {
+      "name": "Monastery Swiftspear",
+      "count": 4
+    },
+    {
+      "name": "Monstrous Rage",
+      "count": 2
+    },
+    {
+      "name": "Mountain",
+      "count": 12
+    },
+    {
+      "name": "Mutavault",
+      "count": 4
+    },
+    {
+      "name": "Ramunap Ruins",
+      "count": 3
+    },
+    {
+      "name": "Reckless Rage",
+      "count": 3
+    },
+    {
+      "name": "Rockface Village",
+      "count": 1
+    },
+    {
+      "name": "Screaming Nemesis",
+      "count": 4
+    },
+    {
+      "name": "Sokenzan, Crucible of Defiance",
+      "count": 1
+    },
+    {
+      "name": "Soul-Scar Mage",
+      "count": 4
+    },
+    {
+      "name": "Sunspine Lynx",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Flowstone Infusion",
+      "count": 1
+    },
+    {
+      "name": "Magebane Lizard",
+      "count": 4
+    },
+    {
+      "name": "Pyroclasm",
+      "count": 2
+    },
+    {
+      "name": "Redcap Melee",
+      "count": 2
+    },
+    {
+      "name": "Scorching Shot",
+      "count": 2
+    },
+    {
+      "name": "Urabrask's Forge",
+      "count": 1
+    },
+    {
+      "name": "Weathered Runestone",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "de99d21271bfebc4",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 45
+    },
+    "sourceCounts": {
+      "R": 19,
+      "C": 8
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 12
+      },
+      {
+        "name": "Mutavault",
+        "count": 4
+      },
+      {
+        "name": "Ramunap Ruins",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 16,
+      "totalCardCount": 16,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Sunspine Lynx"
+}

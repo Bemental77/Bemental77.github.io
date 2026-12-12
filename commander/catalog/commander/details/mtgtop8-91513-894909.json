@@ -1,0 +1,571 @@
+{
+  "id": "mtgtop8-91513-894909",
+  "format": "commander",
+  "name": "Witherbloom, the Balancer",
+  "archetype": "Witherbloom, the Balancer",
+  "colors": [
+    "B",
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrupt Decay",
+    "Allosaurus Shepherd",
+    "Ancient Tomb",
+    "Arasta of the Endless Web",
+    "Arbor Elf",
+    "Badgermole Cub",
+    "Bayou",
+    "Behold the Beyond",
+    "Beseech the Mirror",
+    "Beseech the Queen",
+    "Birds of Paradise",
+    "Bitterbloom Bearer",
+    "Bloodstained Mire",
+    "Boseiju, Who Endures",
+    "Braids, Arisen Nightmare",
+    "Cabal Ritual",
+    "Chatterfang, Squirrel General",
+    "Chord of Calling",
+    "Chrome Mox",
+    "City of Brass",
+    "City of Traitors",
+    "Collector Ouphe",
+    "Command Tower",
+    "Crop Rotation",
+    "Culling the Weak",
+    "Dark Petition",
+    "Dark Ritual",
+    "Delighted Halfling",
+    "Demonic Tutor",
+    "Dismember",
+    "Dryad Arbor",
+    "Earthcraft",
+    "Elves of Deep Shadow",
+    "Elvish Mystic",
+    "Elvish Spirit Guide",
+    "Emergence Zone",
+    "Endurance",
+    "Enduring Vitality",
+    "Finale of Devastation",
+    "Force of Vigor",
+    "Forest",
+    "Fyndhorn Elves",
+    "Gaea's Cradle",
+    "Gemstone Caverns",
+    "Green Sun's Zenith",
+    "Hoarding Broodlord",
+    "Imperial Seal",
+    "Increasing Ambition",
+    "Last March of the Ents",
+    "Legolas's Quick Reflexes",
+    "Life / Death",
+    "Lively Dirge",
+    "Llanowar Elves",
+    "Llanowar Wastes",
+    "Lotus Petal",
+    "Mana Confluence",
+    "Mana Vault",
+    "Marionette Apprentice",
+    "Marsh Flats",
+    "Misty Rainforest",
+    "Mox Diamond",
+    "Nature's Rhythm",
+    "Noxious Revival",
+    "Opposition Agent",
+    "Orcish Bowmasters",
+    "Overgrown Tomb",
+    "Phyrexian Tower",
+    "Pia, Aether Ascetic",
+    "Polluted Delta",
+    "Priest of Titania",
+    "Sacrifice",
+    "Sanctum Weaver",
+    "Saw in Half",
+    "Shamanic Revelation",
+    "Shang-Chi, Master of Kung Fu",
+    "Sol Ring",
+    "Springheart Nantuko",
+    "Sprout Swarm",
+    "Starting Town",
+    "Stinging Study",
+    "Summoner's Pact",
+    "Swamp",
+    "Sylvan Library",
+    "Talon Gates of Madara",
+    "Tooth and Nail",
+    "Torment of Hailfire",
+    "Transpose",
+    "Underground Mortuary",
+    "Undergrowth Stadium",
+    "Utopia Sprawl",
+    "Vampiric Tutor",
+    "Veil of Summer",
+    "Verdant Catacombs",
+    "Wandering Archaic",
+    "Warren Soultrader",
+    "Wild Growth",
+    "Windswept Heath",
+    "Witherbloom, the Balancer",
+    "Wooded Foothills",
+    "Yawgmoth, Thran Physician"
+  ],
+  "event": "Wasted Youth CEDH Skirmish at the Subsidiary office @ Eternal Universe Games (Hobbs, NM)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91513&d=894909&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Abrupt Decay",
+      "count": 1
+    },
+    {
+      "name": "Allosaurus Shepherd",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Arasta of the Endless Web",
+      "count": 1
+    },
+    {
+      "name": "Arbor Elf",
+      "count": 1
+    },
+    {
+      "name": "Badgermole Cub",
+      "count": 1
+    },
+    {
+      "name": "Bayou",
+      "count": 1
+    },
+    {
+      "name": "Behold the Beyond",
+      "count": 1
+    },
+    {
+      "name": "Beseech the Mirror",
+      "count": 1
+    },
+    {
+      "name": "Beseech the Queen",
+      "count": 1
+    },
+    {
+      "name": "Birds of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Bitterbloom Bearer",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 1
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Braids, Arisen Nightmare",
+      "count": 1
+    },
+    {
+      "name": "Cabal Ritual",
+      "count": 1
+    },
+    {
+      "name": "Chatterfang, Squirrel General",
+      "count": 1
+    },
+    {
+      "name": "Chord of Calling",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "City of Brass",
+      "count": 1
+    },
+    {
+      "name": "City of Traitors",
+      "count": 1
+    },
+    {
+      "name": "Collector Ouphe",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 1
+    },
+    {
+      "name": "Culling the Weak",
+      "count": 1
+    },
+    {
+      "name": "Dark Petition",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Delighted Halfling",
+      "count": 1
+    },
+    {
+      "name": "Demonic Tutor",
+      "count": 1
+    },
+    {
+      "name": "Dismember",
+      "count": 1
+    },
+    {
+      "name": "Dryad Arbor",
+      "count": 1
+    },
+    {
+      "name": "Earthcraft",
+      "count": 1
+    },
+    {
+      "name": "Elves of Deep Shadow",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Elvish Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Emergence Zone",
+      "count": 1
+    },
+    {
+      "name": "Endurance",
+      "count": 1
+    },
+    {
+      "name": "Enduring Vitality",
+      "count": 1
+    },
+    {
+      "name": "Finale of Devastation",
+      "count": 1
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Cradle",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Green Sun's Zenith",
+      "count": 1
+    },
+    {
+      "name": "Hoarding Broodlord",
+      "count": 1
+    },
+    {
+      "name": "Imperial Seal",
+      "count": 1
+    },
+    {
+      "name": "Increasing Ambition",
+      "count": 1
+    },
+    {
+      "name": "Last March of the Ents",
+      "count": 1
+    },
+    {
+      "name": "Legolas's Quick Reflexes",
+      "count": 1
+    },
+    {
+      "name": "Life / Death",
+      "count": 1
+    },
+    {
+      "name": "Lively Dirge",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Wastes",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mana Confluence",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Marionette Apprentice",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 1
+    },
+    {
+      "name": "Nature's Rhythm",
+      "count": 1
+    },
+    {
+      "name": "Noxious Revival",
+      "count": 1
+    },
+    {
+      "name": "Opposition Agent",
+      "count": 1
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 1
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Tower",
+      "count": 1
+    },
+    {
+      "name": "Pia, Aether Ascetic",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Priest of Titania",
+      "count": 1
+    },
+    {
+      "name": "Sacrifice",
+      "count": 1
+    },
+    {
+      "name": "Sanctum Weaver",
+      "count": 1
+    },
+    {
+      "name": "Saw in Half",
+      "count": 1
+    },
+    {
+      "name": "Shamanic Revelation",
+      "count": 1
+    },
+    {
+      "name": "Shang-Chi, Master of Kung Fu",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Springheart Nantuko",
+      "count": 1
+    },
+    {
+      "name": "Sprout Swarm",
+      "count": 1
+    },
+    {
+      "name": "Starting Town",
+      "count": 1
+    },
+    {
+      "name": "Stinging Study",
+      "count": 1
+    },
+    {
+      "name": "Summoner's Pact",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Sylvan Library",
+      "count": 1
+    },
+    {
+      "name": "Talon Gates of Madara",
+      "count": 1
+    },
+    {
+      "name": "Tooth and Nail",
+      "count": 1
+    },
+    {
+      "name": "Torment of Hailfire",
+      "count": 1
+    },
+    {
+      "name": "Transpose",
+      "count": 1
+    },
+    {
+      "name": "Underground Mortuary",
+      "count": 1
+    },
+    {
+      "name": "Undergrowth Stadium",
+      "count": 1
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 1
+    },
+    {
+      "name": "Vampiric Tutor",
+      "count": 1
+    },
+    {
+      "name": "Veil of Summer",
+      "count": 1
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 1
+    },
+    {
+      "name": "Wandering Archaic",
+      "count": 1
+    },
+    {
+      "name": "Warren Soultrader",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 1
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 1
+    },
+    {
+      "name": "Yawgmoth, Thran Physician",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Witherbloom, the Balancer",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "23b0f5d83ba2a633",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "B": 41,
+      "G": 50
+    },
+    "sourceCounts": {
+      "C": 4,
+      "B": 6,
+      "G": 8
+    },
+    "landCount": 27,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 1
+      },
+      {
+        "name": "Bayou",
+        "count": 1
+      },
+      {
+        "name": "Bloodstained Mire",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-card-artifact+local-scryfall-bulk",
+      "resolvedCardCount": 99,
+      "totalCardCount": 99,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Hoarding Broodlord"
+}

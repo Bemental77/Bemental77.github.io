@@ -1,0 +1,458 @@
+{
+  "id": "archidekt-5066725",
+  "format": "paupercommander",
+  "name": "Baby Torture",
+  "archetype": "Baby Torture",
+  "colors": [
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Accorder's Shield",
+    "Arcane Signet",
+    "Arcane Teachings",
+    "Barge In",
+    "Big Score",
+    "Bravado",
+    "Bronze Walrus",
+    "Cathar's Shield",
+    "Cave of Temptation",
+    "Champion of the Flame",
+    "Cloudpiercer",
+    "Coalhauler Swine",
+    "Coalition Warbrute",
+    "Darksteel Citadel",
+    "Desert of the Fervent",
+    "Dual Shot",
+    "Dwarven Mine",
+    "Explosive Entry",
+    "Fire Whip",
+    "First Day of Class",
+    "Forge of Heroes",
+    "Fountain of Ichor",
+    "Frilled Deathspitter",
+    "Frogmite",
+    "Geistflame",
+    "Generator Servant",
+    "Grapeshot",
+    "Great Furnace",
+    "Gut Shot",
+    "Honed Khopesh",
+    "Impact Tremors",
+    "Inventor's Goggles",
+    "Iron Myr",
+    "Kaervek's Torch",
+    "Lava Burst",
+    "Lava Dart",
+    "Lavamancer's Skill",
+    "Leather Armor",
+    "Leonin Scimitar",
+    "Letter of Acceptance",
+    "Looming Spires",
+    "Make Mischief",
+    "Manakin",
+    "Mind Stone",
+    "Mogg Fanatic",
+    "Mountain",
+    "Myr Adapter",
+    "Myr Enforcer",
+    "Opaline Unicorn",
+    "Pirate's Pillage",
+    "Quicksand",
+    "Raptor Hatchling",
+    "Redcap Raiders",
+    "Rile",
+    "Riot Gear",
+    "Rubblebelt Maaka",
+    "Scale of Chiss-Goria",
+    "Seize the Spoils",
+    "Slagwurm Armor",
+    "Smoldering Crater",
+    "Sojourner's Companion",
+    "Soul's Fire",
+    "Spark Jolt",
+    "Sparring Construct",
+    "Spidersilk Net",
+    "Spikeshot Goblin",
+    "Sun-Crowned Hunters",
+    "The Autonomous Furnace",
+    "Thrash of Raptors",
+    "Thrill of Possibility",
+    "Tremor",
+    "Unexpected Windfall",
+    "Utility Knife",
+    "Vanguard's Shield",
+    "Vulshok Battlegear",
+    "Vulshok Morningstar",
+    "Vulshok Sorcerer",
+    "Yamabushi's Storm"
+  ],
+  "event": "Archidekt",
+  "date": "2025-08-03",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5066725",
+  "mainboard": [
+    {
+      "name": "Accorder's Shield",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Arcane Teachings",
+      "count": 1
+    },
+    {
+      "name": "Barge In",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Bravado",
+      "count": 1
+    },
+    {
+      "name": "Bronze Walrus",
+      "count": 1
+    },
+    {
+      "name": "Cathar's Shield",
+      "count": 1
+    },
+    {
+      "name": "Cave of Temptation",
+      "count": 1
+    },
+    {
+      "name": "Champion of the Flame",
+      "count": 1
+    },
+    {
+      "name": "Cloudpiercer",
+      "count": 1
+    },
+    {
+      "name": "Coalhauler Swine",
+      "count": 1
+    },
+    {
+      "name": "Coalition Warbrute",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Fervent",
+      "count": 1
+    },
+    {
+      "name": "Dual Shot",
+      "count": 1
+    },
+    {
+      "name": "Dwarven Mine",
+      "count": 1
+    },
+    {
+      "name": "Explosive Entry",
+      "count": 1
+    },
+    {
+      "name": "Fire Whip",
+      "count": 1
+    },
+    {
+      "name": "First Day of Class",
+      "count": 1
+    },
+    {
+      "name": "Forge of Heroes",
+      "count": 1
+    },
+    {
+      "name": "Fountain of Ichor",
+      "count": 1
+    },
+    {
+      "name": "Frilled Deathspitter",
+      "count": 1
+    },
+    {
+      "name": "Frogmite",
+      "count": 1
+    },
+    {
+      "name": "Geistflame",
+      "count": 1
+    },
+    {
+      "name": "Generator Servant",
+      "count": 1
+    },
+    {
+      "name": "Grapeshot",
+      "count": 1
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "Gut Shot",
+      "count": 1
+    },
+    {
+      "name": "Honed Khopesh",
+      "count": 1
+    },
+    {
+      "name": "Impact Tremors",
+      "count": 1
+    },
+    {
+      "name": "Inventor's Goggles",
+      "count": 1
+    },
+    {
+      "name": "Iron Myr",
+      "count": 1
+    },
+    {
+      "name": "Kaervek's Torch",
+      "count": 1
+    },
+    {
+      "name": "Lava Burst",
+      "count": 1
+    },
+    {
+      "name": "Lava Dart",
+      "count": 1
+    },
+    {
+      "name": "Lavamancer's Skill",
+      "count": 1
+    },
+    {
+      "name": "Leather Armor",
+      "count": 1
+    },
+    {
+      "name": "Leonin Scimitar",
+      "count": 1
+    },
+    {
+      "name": "Letter of Acceptance",
+      "count": 1
+    },
+    {
+      "name": "Looming Spires",
+      "count": 1
+    },
+    {
+      "name": "Make Mischief",
+      "count": 1
+    },
+    {
+      "name": "Manakin",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mogg Fanatic",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 23
+    },
+    {
+      "name": "Myr Adapter",
+      "count": 1
+    },
+    {
+      "name": "Myr Enforcer",
+      "count": 1
+    },
+    {
+      "name": "Opaline Unicorn",
+      "count": 1
+    },
+    {
+      "name": "Pirate's Pillage",
+      "count": 1
+    },
+    {
+      "name": "Quicksand",
+      "count": 1
+    },
+    {
+      "name": "Redcap Raiders",
+      "count": 1
+    },
+    {
+      "name": "Rile",
+      "count": 1
+    },
+    {
+      "name": "Riot Gear",
+      "count": 1
+    },
+    {
+      "name": "Rubblebelt Maaka",
+      "count": 1
+    },
+    {
+      "name": "Scale of Chiss-Goria",
+      "count": 1
+    },
+    {
+      "name": "Seize the Spoils",
+      "count": 1
+    },
+    {
+      "name": "Slagwurm Armor",
+      "count": 1
+    },
+    {
+      "name": "Smoldering Crater",
+      "count": 1
+    },
+    {
+      "name": "Sojourner's Companion",
+      "count": 1
+    },
+    {
+      "name": "Soul's Fire",
+      "count": 1
+    },
+    {
+      "name": "Spark Jolt",
+      "count": 1
+    },
+    {
+      "name": "Sparring Construct",
+      "count": 1
+    },
+    {
+      "name": "Spidersilk Net",
+      "count": 1
+    },
+    {
+      "name": "Spikeshot Goblin",
+      "count": 1
+    },
+    {
+      "name": "Sun-Crowned Hunters",
+      "count": 1
+    },
+    {
+      "name": "The Autonomous Furnace",
+      "count": 1
+    },
+    {
+      "name": "Thrash of Raptors",
+      "count": 1
+    },
+    {
+      "name": "Thrill of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Tremor",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Utility Knife",
+      "count": 1
+    },
+    {
+      "name": "Vanguard's Shield",
+      "count": 1
+    },
+    {
+      "name": "Vulshok Battlegear",
+      "count": 1
+    },
+    {
+      "name": "Vulshok Morningstar",
+      "count": 1
+    },
+    {
+      "name": "Vulshok Sorcerer",
+      "count": 1
+    },
+    {
+      "name": "Yamabushi's Storm",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Raptor Hatchling",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by A1SteakSauce1862"
+  ],
+  "hash": "ede52a6819af00b3",
+  "viewCount": 1199,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 43
+    },
+    "sourceCounts": {
+      "C": 3,
+      "R": 29
+    },
+    "landCount": 33,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 23
+      },
+      {
+        "name": "Cave of Temptation",
+        "count": 1
+      },
+      {
+        "name": "Darksteel Citadel",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 77,
+      "totalCardCount": 77,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Myr Enforcer"
+}

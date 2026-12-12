@@ -1,0 +1,167 @@
+{
+  "id": "mtgtop8-91584-895461",
+  "format": "pauper",
+  "name": "Bruno Bomfim",
+  "archetype": "Bruno Bomfim",
+  "colors": [
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Burning-Tree Emissary",
+    "Cast into the Fire",
+    "Clockwork Percussionist",
+    "End the Festivities",
+    "Experimental Synthesizer",
+    "Galvanic Blast",
+    "Goblin Bushwhacker",
+    "Goblin Tomb Raider",
+    "Gorilla Shaman",
+    "Great Furnace",
+    "Lightning Bolt",
+    "Mountain",
+    "Pyroblast",
+    "Rally at the Hornburg",
+    "Red Elemental Blast",
+    "Smash to Smithereens",
+    "Suplex",
+    "Tectonic Hazard",
+    "Voldaren Epicure",
+    "Wrenn's Resolve"
+  ],
+  "event": "Etapa 13 | Liga CoP @ Cards of Paradise (Rio de Janeiro, Brazil)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91584&d=895461&f=PAU",
+  "mainboard": [
+    {
+      "name": "Burning-Tree Emissary",
+      "count": 4
+    },
+    {
+      "name": "Clockwork Percussionist",
+      "count": 4
+    },
+    {
+      "name": "End the Festivities",
+      "count": 1
+    },
+    {
+      "name": "Experimental Synthesizer",
+      "count": 3
+    },
+    {
+      "name": "Galvanic Blast",
+      "count": 4
+    },
+    {
+      "name": "Goblin Bushwhacker",
+      "count": 4
+    },
+    {
+      "name": "Goblin Tomb Raider",
+      "count": 4
+    },
+    {
+      "name": "Gorilla Shaman",
+      "count": 1
+    },
+    {
+      "name": "Great Furnace",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 13
+    },
+    {
+      "name": "Rally at the Hornburg",
+      "count": 4
+    },
+    {
+      "name": "Suplex",
+      "count": 2
+    },
+    {
+      "name": "Voldaren Epicure",
+      "count": 4
+    },
+    {
+      "name": "Wrenn's Resolve",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Cast into the Fire",
+      "count": 3
+    },
+    {
+      "name": "Gorilla Shaman",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 4
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Smash to Smithereens",
+      "count": 3
+    },
+    {
+      "name": "Tectonic Hazard",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "758ac1ab32bd3ee0",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 47,
+      "G": 8
+    },
+    "sourceCounts": {
+      "R": 17
+    },
+    "landCount": 17,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 13
+      },
+      {
+        "name": "Great Furnace",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 15,
+      "totalCardCount": 15,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Burning-Tree Emissary"
+}

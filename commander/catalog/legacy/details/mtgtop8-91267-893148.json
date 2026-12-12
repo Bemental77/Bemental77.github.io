@@ -1,0 +1,239 @@
+{
+  "id": "mtgtop8-91267-893148",
+  "format": "legacy",
+  "name": "Pox",
+  "archetype": "Pox",
+  "colors": [
+    "B",
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Barrowgoyf",
+    "Bayou",
+    "Bloodstained Mire",
+    "Boseiju, Who Endures",
+    "Carpet of Flowers",
+    "Disruptor Flute",
+    "Eumidian Hatchery",
+    "Fatal Push",
+    "Ghost Quarter",
+    "Hogaak, Arisen Necropolis",
+    "Inquisition of Kozilek",
+    "Leyline of the Void",
+    "Life from the Loam",
+    "Marsh Flats",
+    "Massacre",
+    "Nihil Spellbomb",
+    "Null Rod",
+    "Orcish Bowmasters",
+    "Pithing Needle",
+    "Polluted Delta",
+    "Sheoldred's Edict",
+    "Sinkhole",
+    "Skateboard",
+    "Smallpox",
+    "Swamp",
+    "Thoughtseize",
+    "Toxic Deluge",
+    "Underground Mortuary",
+    "Urza's Saga",
+    "Verdant Catacombs",
+    "Wasteland",
+    "Witherbloom Command"
+  ],
+  "event": "MtGones league #7 Day 4 @ Card'Era (Lyon, France)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91267&d=893148&f=LE",
+  "mainboard": [
+    {
+      "name": "Barrowgoyf",
+      "count": 2
+    },
+    {
+      "name": "Bayou",
+      "count": 3
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 2
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 2
+    },
+    {
+      "name": "Eumidian Hatchery",
+      "count": 4
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Ghost Quarter",
+      "count": 2
+    },
+    {
+      "name": "Hogaak, Arisen Necropolis",
+      "count": 2
+    },
+    {
+      "name": "Inquisition of Kozilek",
+      "count": 1
+    },
+    {
+      "name": "Life from the Loam",
+      "count": 3
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 2
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 4
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Sheoldred's Edict",
+      "count": 1
+    },
+    {
+      "name": "Sinkhole",
+      "count": 3
+    },
+    {
+      "name": "Skateboard",
+      "count": 1
+    },
+    {
+      "name": "Smallpox",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Underground Mortuary",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 4
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 1
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    },
+    {
+      "name": "Witherbloom Command",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Carpet of Flowers",
+      "count": 2
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 3
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 4
+    },
+    {
+      "name": "Massacre",
+      "count": 1
+    },
+    {
+      "name": "Null Rod",
+      "count": 2
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Sheoldred's Edict",
+      "count": 1
+    },
+    {
+      "name": "Toxic Deluge",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "5c524929399ef112",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "B": 36,
+      "G": 9
+    },
+    "sourceCounts": {
+      "B": 9,
+      "G": 6,
+      "C": 10
+    },
+    "landCount": 27,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Eumidian Hatchery",
+        "count": 4
+      },
+      {
+        "name": "Urza's Saga",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 26,
+      "totalCardCount": 26,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Hogaak, Arisen Necropolis"
+}

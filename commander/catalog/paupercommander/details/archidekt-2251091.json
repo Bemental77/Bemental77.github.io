@@ -1,0 +1,469 @@
+{
+  "id": "archidekt-2251091",
+  "format": "paupercommander",
+  "name": "Very Fungable Tokens",
+  "archetype": "Very Fungable Tokens",
+  "colors": [
+    "B",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Altar's Reap",
+    "Barren Moor",
+    "Bender's Waterskin",
+    "Blighted Burgeoning",
+    "Bojuka Bog",
+    "Candy Grapple",
+    "Command Tower",
+    "Corrupted Conviction",
+    "Costly Plunder",
+    "Crop Rotation",
+    "Crypt Rats",
+    "Dawn's Reflection",
+    "Deadly Dispute",
+    "Deathbloom Thallid",
+    "Deathspore Thallid",
+    "Dread Return",
+    "Druid's Deliverance",
+    "Eaten Alive",
+    "Falkenrath Noble",
+    "Feed the Swarm",
+    "Fertile Ground",
+    "Fog",
+    "Forest",
+    "Glittering Frost",
+    "Golgari Rot Farm",
+    "Haunted Mire",
+    "Khalni Garden",
+    "Krosan Restorer",
+    "Lampad of Death's Vigil",
+    "Lull",
+    "Market Festival",
+    "Mirkwood Bats",
+    "Mortuary Mire",
+    "Nadier's Nightblade",
+    "Night Soil",
+    "Oubliette",
+    "Overgrown Armasaur",
+    "Overgrowth",
+    "Path of Ancestry",
+    "Pestilence",
+    "Phyresis",
+    "Polluted Mire",
+    "Portent Tracker",
+    "Read the Bones",
+    "Reckoner's Bargain",
+    "Reclaim",
+    "Return to Nature",
+    "Rowan's Grim Search",
+    "Saproling Migration",
+    "Savage Thallid",
+    "Scatter the Seeds",
+    "Slimefoot, the Stowaway",
+    "Slippery Karst",
+    "Snake Umbra",
+    "Spore Cloud",
+    "Sporemound",
+    "Sporoloth Ancient",
+    "Sprout Swarm",
+    "Swamp",
+    "Syphon Mind",
+    "Tainted Strike",
+    "Thallid",
+    "Thallid Devourer",
+    "Thallid Germinator",
+    "Thallid Shell-Dweller",
+    "Tranquil Thicket",
+    "Undercellar Myconid",
+    "Unearth",
+    "Urban Burgeoning",
+    "Utopia Sprawl",
+    "Vayne's Treachery",
+    "Verdant Haven",
+    "Village Rites",
+    "Vitaspore Thallid",
+    "Voyaging Satyr",
+    "Wild Growth",
+    "Wilt",
+    "Witch's Cottage",
+    "Woodland Chasm",
+    "Yavimaya Sapherd"
+  ],
+  "event": "Archidekt",
+  "date": "2026-03-04",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/2251091",
+  "mainboard": [
+    {
+      "name": "Altar's Reap",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Bender's Waterskin",
+      "count": 1
+    },
+    {
+      "name": "Blighted Burgeoning",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Candy Grapple",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Corrupted Conviction",
+      "count": 1
+    },
+    {
+      "name": "Costly Plunder",
+      "count": 1
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 1
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 1
+    },
+    {
+      "name": "Dawn's Reflection",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Deathbloom Thallid",
+      "count": 1
+    },
+    {
+      "name": "Deathspore Thallid",
+      "count": 1
+    },
+    {
+      "name": "Dread Return",
+      "count": 1
+    },
+    {
+      "name": "Druid's Deliverance",
+      "count": 1
+    },
+    {
+      "name": "Eaten Alive",
+      "count": 1
+    },
+    {
+      "name": "Falkenrath Noble",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Fertile Ground",
+      "count": 1
+    },
+    {
+      "name": "Fog",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 14
+    },
+    {
+      "name": "Glittering Frost",
+      "count": 1
+    },
+    {
+      "name": "Golgari Rot Farm",
+      "count": 1
+    },
+    {
+      "name": "Haunted Mire",
+      "count": 1
+    },
+    {
+      "name": "Khalni Garden",
+      "count": 1
+    },
+    {
+      "name": "Krosan Restorer",
+      "count": 1
+    },
+    {
+      "name": "Lampad of Death's Vigil",
+      "count": 1
+    },
+    {
+      "name": "Lull",
+      "count": 1
+    },
+    {
+      "name": "Market Festival",
+      "count": 1
+    },
+    {
+      "name": "Mirkwood Bats",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Nadier's Nightblade",
+      "count": 1
+    },
+    {
+      "name": "Night Soil",
+      "count": 1
+    },
+    {
+      "name": "Oubliette",
+      "count": 1
+    },
+    {
+      "name": "Overgrown Armasaur",
+      "count": 1
+    },
+    {
+      "name": "Overgrowth",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Phyresis",
+      "count": 1
+    },
+    {
+      "name": "Polluted Mire",
+      "count": 1
+    },
+    {
+      "name": "Portent Tracker",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 1
+    },
+    {
+      "name": "Reclaim",
+      "count": 1
+    },
+    {
+      "name": "Return to Nature",
+      "count": 1
+    },
+    {
+      "name": "Rowan's Grim Search",
+      "count": 1
+    },
+    {
+      "name": "Saproling Migration",
+      "count": 1
+    },
+    {
+      "name": "Savage Thallid",
+      "count": 1
+    },
+    {
+      "name": "Scatter the Seeds",
+      "count": 1
+    },
+    {
+      "name": "Slippery Karst",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Spore Cloud",
+      "count": 1
+    },
+    {
+      "name": "Sporemound",
+      "count": 1
+    },
+    {
+      "name": "Sporoloth Ancient",
+      "count": 1
+    },
+    {
+      "name": "Sprout Swarm",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 8
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "Tainted Strike",
+      "count": 1
+    },
+    {
+      "name": "Thallid",
+      "count": 1
+    },
+    {
+      "name": "Thallid Devourer",
+      "count": 1
+    },
+    {
+      "name": "Thallid Germinator",
+      "count": 1
+    },
+    {
+      "name": "Thallid Shell-Dweller",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Undercellar Myconid",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Urban Burgeoning",
+      "count": 1
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 1
+    },
+    {
+      "name": "Vayne's Treachery",
+      "count": 1
+    },
+    {
+      "name": "Verdant Haven",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Vitaspore Thallid",
+      "count": 1
+    },
+    {
+      "name": "Voyaging Satyr",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    },
+    {
+      "name": "Wilt",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    },
+    {
+      "name": "Woodland Chasm",
+      "count": 1
+    },
+    {
+      "name": "Yavimaya Sapherd",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Slimefoot, the Stowaway",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by MamaHazel"
+  ],
+  "hash": "b2346a7545cfd262",
+  "viewCount": 1631,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G"
+    ],
+    "pipCounts": {
+      "B": 29,
+      "G": 45
+    },
+    "sourceCounts": {
+      "B": 16,
+      "G": 20
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 14
+      },
+      {
+        "name": "Swamp",
+        "count": 8
+      },
+      {
+        "name": "Barren Moor",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 79,
+      "totalCardCount": 79,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Overgrown Armasaur"
+}

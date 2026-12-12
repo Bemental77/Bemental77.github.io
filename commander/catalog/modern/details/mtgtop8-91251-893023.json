@@ -1,0 +1,224 @@
+{
+  "id": "mtgtop8-91251-893023",
+  "format": "modern",
+  "name": "Boros Energy",
+  "archetype": "Boros Energy",
+  "colors": [
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ajani, Nacatl Pariah",
+    "Arena of Glory",
+    "Arid Mesa",
+    "Celestial Purge",
+    "Clarion Conqueror",
+    "Dalkovan Encampment",
+    "Elegant Parlor",
+    "Flooded Strand",
+    "Galvanic Discharge",
+    "Goblin Bombardment",
+    "Guide of Souls",
+    "High Noon",
+    "Mana Tithe",
+    "Marsh Flats",
+    "Mountain",
+    "Obsidian Charmaw",
+    "Ocelot Pride",
+    "Orim's Chant",
+    "Plains",
+    "Ragavan, Nimble Pilferer",
+    "Ranger-Captain of Eos",
+    "Rest in Peace",
+    "Sacred Foundry",
+    "Sanctifier en-Vec",
+    "Seasoned Pyromancer",
+    "Static Prison",
+    "Surgical Extraction",
+    "Thraben Charm",
+    "Voice of Victory",
+    "Wear / Tear",
+    "Wrath of the Skies"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91251&d=893023&f=MO",
+  "mainboard": [
+    {
+      "name": "Ajani, Nacatl Pariah",
+      "count": 4
+    },
+    {
+      "name": "Arena of Glory",
+      "count": 2
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 4
+    },
+    {
+      "name": "Dalkovan Encampment",
+      "count": 1
+    },
+    {
+      "name": "Elegant Parlor",
+      "count": 2
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Galvanic Discharge",
+      "count": 4
+    },
+    {
+      "name": "Goblin Bombardment",
+      "count": 3
+    },
+    {
+      "name": "Guide of Souls",
+      "count": 4
+    },
+    {
+      "name": "Mana Tithe",
+      "count": 2
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Ocelot Pride",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Ragavan, Nimble Pilferer",
+      "count": 4
+    },
+    {
+      "name": "Ranger-Captain of Eos",
+      "count": 2
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 2
+    },
+    {
+      "name": "Seasoned Pyromancer",
+      "count": 4
+    },
+    {
+      "name": "Static Prison",
+      "count": 1
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 2
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Celestial Purge",
+      "count": 1
+    },
+    {
+      "name": "Clarion Conqueror",
+      "count": 1
+    },
+    {
+      "name": "High Noon",
+      "count": 1
+    },
+    {
+      "name": "Obsidian Charmaw",
+      "count": 4
+    },
+    {
+      "name": "Orim's Chant",
+      "count": 1
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 1
+    },
+    {
+      "name": "Sanctifier en-Vec",
+      "count": 1
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 1
+    },
+    {
+      "name": "Wear / Tear",
+      "count": 2
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "348d367f54ad7a46",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 25,
+      "R": 19
+    },
+    "sourceCounts": {
+      "R": 7,
+      "W": 7
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "R",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Arid Mesa",
+        "count": 4
+      },
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Marsh Flats",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Seasoned Pyromancer"
+}

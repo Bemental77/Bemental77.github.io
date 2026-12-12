@@ -1,0 +1,158 @@
+{
+  "id": "mtgtop8-91654-896037",
+  "format": "pauper",
+  "name": "Weenie White",
+  "archetype": "Weenie White",
+  "colors": [
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events",
+    "last-major-events"
+  ],
+  "cardNames": [
+    "Ancient Den",
+    "Dispatch",
+    "Dust to Dust",
+    "Elite Interceptor",
+    "Emerge Unscathed",
+    "Leonardo, Big Brother",
+    "Martyr's Soul",
+    "Novice Inspector",
+    "Obsidian Acolyte",
+    "Ornithopter",
+    "Peach Garden Oath",
+    "Phyrexian Walker",
+    "Plains",
+    "Ramosian Rally",
+    "Salt Road Packbeast",
+    "Search Party Captain",
+    "Spider-Man, Web-Slinger",
+    "Thraben Charm",
+    "Thraben Inspector"
+  ],
+  "event": "Radioatog 2026 @ Rovereto (Italy)",
+  "date": "2026-10-04",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91654&d=896037&f=PAU",
+  "mainboard": [
+    {
+      "name": "Ancient Den",
+      "count": 4
+    },
+    {
+      "name": "Dispatch",
+      "count": 4
+    },
+    {
+      "name": "Elite Interceptor",
+      "count": 1
+    },
+    {
+      "name": "Leonardo, Big Brother",
+      "count": 4
+    },
+    {
+      "name": "Martyr's Soul",
+      "count": 4
+    },
+    {
+      "name": "Novice Inspector",
+      "count": 4
+    },
+    {
+      "name": "Ornithopter",
+      "count": 4
+    },
+    {
+      "name": "Phyrexian Walker",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 14
+    },
+    {
+      "name": "Ramosian Rally",
+      "count": 4
+    },
+    {
+      "name": "Salt Road Packbeast",
+      "count": 4
+    },
+    {
+      "name": "Search Party Captain",
+      "count": 3
+    },
+    {
+      "name": "Spider-Man, Web-Slinger",
+      "count": 2
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dust to Dust",
+      "count": 4
+    },
+    {
+      "name": "Emerge Unscathed",
+      "count": 2
+    },
+    {
+      "name": "Obsidian Acolyte",
+      "count": 2
+    },
+    {
+      "name": "Peach Garden Oath",
+      "count": 3
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "1c1d1ba9e1709bbc",
+  "manaProfile": {
+    "colors": [
+      "W"
+    ],
+    "pipCounts": {
+      "W": 35
+    },
+    "sourceCounts": {
+      "W": 18
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 14
+      },
+      {
+        "name": "Ancient Den",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 14,
+      "totalCardCount": 14,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Salt Road Packbeast"
+}

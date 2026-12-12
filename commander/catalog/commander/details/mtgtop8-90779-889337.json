@@ -1,0 +1,575 @@
+{
+  "id": "mtgtop8-90779-889337",
+  "format": "commander",
+  "name": "Tivit, Seller of Secrets",
+  "archetype": "Tivit, Seller of Secrets",
+  "colors": [
+    "B",
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Tomb",
+    "Arcane Signet",
+    "Azorius Signet",
+    "Black Market Connections",
+    "Bloodstained Mire",
+    "Borne Upon a Wind",
+    "Cavern of Souls",
+    "Chrome Mox",
+    "City of Brass",
+    "Command Tower",
+    "Copy Artifact",
+    "Cyclonic Rift",
+    "Dark Ritual",
+    "Demonic Tutor",
+    "Dimir Signet",
+    "Dispel",
+    "Displacer Kitten",
+    "Enlightened Tutor",
+    "Esper Sentinel",
+    "Expedition Map",
+    "Faerie Mastermind",
+    "Fellwar Stone",
+    "Fierce Guardianship",
+    "Flooded Strand",
+    "Flusterstorm",
+    "Fomori Vault",
+    "Force of Negation",
+    "Force of Will",
+    "Gemstone Caverns",
+    "Gilded Drake",
+    "Godless Shrine",
+    "Great Hall of the Citadel",
+    "Grim Monolith",
+    "Hallowed Fountain",
+    "Imperial Seal",
+    "Lim-Dûl's Vault",
+    "Lotho, Corrupt Shirriff",
+    "Lotus Petal",
+    "Mana Confluence",
+    "Mana Drain",
+    "Mana Vault",
+    "Manifold Key",
+    "Marsh Flats",
+    "Mental Misstep",
+    "Minamo, School at Water's Edge",
+    "Mindbreak Trap",
+    "Mister Fantastic, Reed Richards",
+    "Misty Rainforest",
+    "Mockingbird",
+    "Mox Diamond",
+    "Mox Opal",
+    "Mystic Remora",
+    "Mystical Tutor",
+    "Orcish Bowmasters",
+    "Orim's Chant",
+    "Otawara, Soaring City",
+    "Pact of Negation",
+    "Phyrexian Metamorph",
+    "Polluted Delta",
+    "Ranger-Captain of Eos",
+    "Rhystic Study",
+    "Scalding Tarn",
+    "Scrubland",
+    "Sea of Clouds",
+    "Sevinne's Reclamation",
+    "Silence",
+    "Sink into Stupor",
+    "Skycloud Expanse",
+    "Smothering Tithe",
+    "Snuff Out",
+    "Sol Ring",
+    "Staff of Compleation",
+    "Stock Up",
+    "Swan Song",
+    "Swords to Plowshares",
+    "Tainted Pact",
+    "Talon Gates of Madara",
+    "Tataru Taru",
+    "Teferi, Time Raveler",
+    "Tezzeret, Cruel Captain",
+    "Thassa's Oracle",
+    "The One Ring",
+    "Time Sieve",
+    "Timetwister",
+    "Tivit, Seller of Secrets",
+    "Touch the Spirit Realm",
+    "Toxic Deluge",
+    "Transmute Artifact",
+    "Trickbind",
+    "Tundra",
+    "Underground Sea",
+    "Urza's Saga",
+    "Urza, Lord High Artificer",
+    "Vampiric Tutor",
+    "Verdant Catacombs",
+    "Voltaic Key",
+    "Watery Grave",
+    "Whir of Invention",
+    "Windswept Heath",
+    "Wishclaw Talisman"
+  ],
+  "event": "\"Emperor of Commander\" Tournament 13th Season @ TC (Osaka, Japan)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90779&d=889337&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Azorius Signet",
+      "count": 1
+    },
+    {
+      "name": "Black Market Connections",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 1
+    },
+    {
+      "name": "Borne Upon a Wind",
+      "count": 1
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "City of Brass",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Copy Artifact",
+      "count": 1
+    },
+    {
+      "name": "Cyclonic Rift",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Demonic Tutor",
+      "count": 1
+    },
+    {
+      "name": "Dimir Signet",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Displacer Kitten",
+      "count": 1
+    },
+    {
+      "name": "Enlightened Tutor",
+      "count": 1
+    },
+    {
+      "name": "Esper Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Expedition Map",
+      "count": 1
+    },
+    {
+      "name": "Faerie Mastermind",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Fierce Guardianship",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 1
+    },
+    {
+      "name": "Fomori Vault",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Gilded Drake",
+      "count": 1
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 1
+    },
+    {
+      "name": "Great Hall of the Citadel",
+      "count": 1
+    },
+    {
+      "name": "Grim Monolith",
+      "count": 1
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 1
+    },
+    {
+      "name": "Imperial Seal",
+      "count": 1
+    },
+    {
+      "name": "Lim-Dûl's Vault",
+      "count": 1
+    },
+    {
+      "name": "Lotho, Corrupt Shirriff",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mana Confluence",
+      "count": 1
+    },
+    {
+      "name": "Mana Drain",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Manifold Key",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Minamo, School at Water's Edge",
+      "count": 1
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 1
+    },
+    {
+      "name": "Mister Fantastic, Reed Richards",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Mockingbird",
+      "count": 1
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 1
+    },
+    {
+      "name": "Mystic Remora",
+      "count": 1
+    },
+    {
+      "name": "Mystical Tutor",
+      "count": 1
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 1
+    },
+    {
+      "name": "Orim's Chant",
+      "count": 1
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Pact of Negation",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Metamorph",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Ranger-Captain of Eos",
+      "count": 1
+    },
+    {
+      "name": "Rhystic Study",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Scrubland",
+      "count": 1
+    },
+    {
+      "name": "Sea of Clouds",
+      "count": 1
+    },
+    {
+      "name": "Sevinne's Reclamation",
+      "count": 1
+    },
+    {
+      "name": "Silence",
+      "count": 1
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 1
+    },
+    {
+      "name": "Skycloud Expanse",
+      "count": 1
+    },
+    {
+      "name": "Smothering Tithe",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Staff of Compleation",
+      "count": 1
+    },
+    {
+      "name": "Stock Up",
+      "count": 1
+    },
+    {
+      "name": "Swan Song",
+      "count": 1
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 1
+    },
+    {
+      "name": "Tainted Pact",
+      "count": 1
+    },
+    {
+      "name": "Talon Gates of Madara",
+      "count": 1
+    },
+    {
+      "name": "Tataru Taru",
+      "count": 1
+    },
+    {
+      "name": "Teferi, Time Raveler",
+      "count": 1
+    },
+    {
+      "name": "Tezzeret, Cruel Captain",
+      "count": 1
+    },
+    {
+      "name": "Thassa's Oracle",
+      "count": 1
+    },
+    {
+      "name": "The One Ring",
+      "count": 1
+    },
+    {
+      "name": "Time Sieve",
+      "count": 1
+    },
+    {
+      "name": "Timetwister",
+      "count": 1
+    },
+    {
+      "name": "Touch the Spirit Realm",
+      "count": 1
+    },
+    {
+      "name": "Toxic Deluge",
+      "count": 1
+    },
+    {
+      "name": "Transmute Artifact",
+      "count": 1
+    },
+    {
+      "name": "Trickbind",
+      "count": 1
+    },
+    {
+      "name": "Tundra",
+      "count": 1
+    },
+    {
+      "name": "Underground Sea",
+      "count": 1
+    },
+    {
+      "name": "Urza, Lord High Artificer",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Vampiric Tutor",
+      "count": 1
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 1
+    },
+    {
+      "name": "Voltaic Key",
+      "count": 1
+    },
+    {
+      "name": "Watery Grave",
+      "count": 1
+    },
+    {
+      "name": "Whir of Invention",
+      "count": 1
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 1
+    },
+    {
+      "name": "Wishclaw Talisman",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Tivit, Seller of Secrets",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "3ace1cc85534cb29",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 13,
+      "U": 42,
+      "W": 13
+    },
+    "sourceCounts": {
+      "C": 3,
+      "B": 4,
+      "W": 6,
+      "U": 8
+    },
+    "landCount": 28,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 1
+      },
+      {
+        "name": "Bloodstained Mire",
+        "count": 1
+      },
+      {
+        "name": "Cavern of Souls",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 99,
+      "totalCardCount": 99,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Force of Will"
+}

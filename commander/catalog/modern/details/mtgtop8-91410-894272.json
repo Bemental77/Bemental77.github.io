@@ -1,0 +1,231 @@
+{
+  "id": "mtgtop8-91410-894272",
+  "format": "modern",
+  "name": "Pinnacle Affinity",
+  "archetype": "Pinnacle Affinity",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Blood Moon",
+    "Claws of Gix",
+    "Consign to Memory",
+    "Damping Sphere",
+    "Emry, Lurker of the Loch",
+    "Engineered Explosives",
+    "Fiery Islet",
+    "Galvanic Blast",
+    "Hurkyl's Recall",
+    "Island",
+    "Kappa Cannoneer",
+    "Metallic Rebuke",
+    "Mishra's Bauble",
+    "Mox Opal",
+    "Mystical Dispute",
+    "Pinnacle Emissary",
+    "Pithing Needle",
+    "Preordain",
+    "Shadowspear",
+    "Shivan Reef",
+    "Sink into Stupor",
+    "Skateboard",
+    "Spirebluff Canal",
+    "Steam Vents",
+    "Strix Serenade",
+    "The Stone Brain",
+    "Tormod's Crypt",
+    "Urza's Saga",
+    "Vexing Bauble",
+    "Weapons Manufacturing",
+    "Welding Jar",
+    "Whipflare"
+  ],
+  "event": "MTGO Challenge 16",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91410&d=894272&f=MO",
+  "mainboard": [
+    {
+      "name": "Claws of Gix",
+      "count": 3
+    },
+    {
+      "name": "Engineered Explosives",
+      "count": 4
+    },
+    {
+      "name": "Fiery Islet",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Kappa Cannoneer",
+      "count": 4
+    },
+    {
+      "name": "Metallic Rebuke",
+      "count": 3
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 4
+    },
+    {
+      "name": "Mox Opal",
+      "count": 4
+    },
+    {
+      "name": "Pinnacle Emissary",
+      "count": 4
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 4
+    },
+    {
+      "name": "Shadowspear",
+      "count": 1
+    },
+    {
+      "name": "Shivan Reef",
+      "count": 2
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 1
+    },
+    {
+      "name": "Skateboard",
+      "count": 1
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 4
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 4
+    },
+    {
+      "name": "Weapons Manufacturing",
+      "count": 4
+    },
+    {
+      "name": "Welding Jar",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Blood Moon",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Damping Sphere",
+      "count": 1
+    },
+    {
+      "name": "Emry, Lurker of the Loch",
+      "count": 2
+    },
+    {
+      "name": "Galvanic Blast",
+      "count": 2
+    },
+    {
+      "name": "Hurkyl's Recall",
+      "count": 1
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 1
+    },
+    {
+      "name": "Strix Serenade",
+      "count": 1
+    },
+    {
+      "name": "The Stone Brain",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    },
+    {
+      "name": "Whipflare",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "d8d0c1365c72d868",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 17,
+      "R": 8
+    },
+    "sourceCounts": {
+      "R": 9,
+      "U": 11,
+      "C": 4
+    },
+    "landCount": 17,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Fiery Islet",
+        "count": 4
+      },
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      },
+      {
+        "name": "Urza's Saga",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Kappa Cannoneer"
+}

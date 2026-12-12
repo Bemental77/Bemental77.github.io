@@ -1,0 +1,211 @@
+{
+  "id": "mtgtop8-91363-893879",
+  "format": "pauper",
+  "name": "BG Fog Gates",
+  "archetype": "BG Fog Gates",
+  "colors": [
+    "B",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Black Dragon Gate",
+    "Blue Elemental Blast",
+    "Bojuka Bog",
+    "Campfire",
+    "Crypt Rats",
+    "Eviscerator's Insight",
+    "Faerie Macabre",
+    "Fanatical Offering",
+    "Fog",
+    "Forest",
+    "Golgari Rot Farm",
+    "Heap Gate",
+    "Hydroblast",
+    "Ichor Wellspring",
+    "Khalni Garden",
+    "Lembas",
+    "Liquify",
+    "Manor Gate",
+    "Moment's Peace",
+    "Murmuring Mystic",
+    "Nihil Spellbomb",
+    "Pyroblast",
+    "Respite",
+    "Stream of Thought",
+    "Swamp",
+    "Tangle",
+    "Toxin Analysis",
+    "Weather the Storm"
+  ],
+  "event": "Central Liga Gaucha 2026 - Etapa 8 - KOGi Entertainment  @ Nerdz Cards (Porto Alegre, Brazil)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91363&d=893879&f=PAU",
+  "mainboard": [
+    {
+      "name": "Black Dragon Gate",
+      "count": 4
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 2
+    },
+    {
+      "name": "Campfire",
+      "count": 2
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 3
+    },
+    {
+      "name": "Eviscerator's Insight",
+      "count": 4
+    },
+    {
+      "name": "Fanatical Offering",
+      "count": 4
+    },
+    {
+      "name": "Fog",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Golgari Rot Farm",
+      "count": 1
+    },
+    {
+      "name": "Heap Gate",
+      "count": 4
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 4
+    },
+    {
+      "name": "Khalni Garden",
+      "count": 4
+    },
+    {
+      "name": "Lembas",
+      "count": 4
+    },
+    {
+      "name": "Manor Gate",
+      "count": 2
+    },
+    {
+      "name": "Moment's Peace",
+      "count": 4
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 3
+    },
+    {
+      "name": "Respite",
+      "count": 1
+    },
+    {
+      "name": "Stream of Thought",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 4
+    },
+    {
+      "name": "Tangle",
+      "count": 3
+    },
+    {
+      "name": "Toxin Analysis",
+      "count": 1
+    },
+    {
+      "name": "Weather the Storm",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Blue Elemental Blast",
+      "count": 4
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 3
+    },
+    {
+      "name": "Hydroblast",
+      "count": 2
+    },
+    {
+      "name": "Liquify",
+      "count": 1
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 2
+    },
+    {
+      "name": "Pyroblast",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "3832977cf9eb44a8",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 12,
+      "G": 13,
+      "U": 1
+    },
+    "sourceCounts": {
+      "B": 7,
+      "G": 6
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Black Dragon Gate",
+        "count": 4
+      },
+      {
+        "name": "Heap Gate",
+        "count": 4
+      },
+      {
+        "name": "Khalni Garden",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Crypt Rats"
+}

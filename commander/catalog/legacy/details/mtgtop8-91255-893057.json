@@ -1,0 +1,245 @@
+{
+  "id": "mtgtop8-91255-893057",
+  "format": "legacy",
+  "name": "Sneak Show",
+  "archetype": "Sneak Show",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Ancient Tomb",
+    "Atraxa, Grand Unifier",
+    "Blood Moon",
+    "Brainstorm",
+    "Brotherhood's End",
+    "City of Traitors",
+    "Consign to Memory",
+    "Defense Grid",
+    "Emrakul, the Aeons Torn",
+    "Faerie Macabre",
+    "Flooded Strand",
+    "Flusterstorm",
+    "Force of Will",
+    "Grafdigger's Cage",
+    "Island",
+    "Lotus Petal",
+    "Lórien Revealed",
+    "Mistrise Village",
+    "Misty Rainforest",
+    "Omniscience",
+    "Otawara, Soaring City",
+    "Polluted Delta",
+    "Ponder",
+    "Raph & Mikey, Troublemakers",
+    "Scalding Tarn",
+    "Show and Tell",
+    "Sink into Stupor",
+    "Sneak Attack",
+    "Spell Pierce",
+    "Stock Up",
+    "Thundering Falls",
+    "Volcanic Island"
+  ],
+  "event": "MTGO Challenge 16",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91255&d=893057&f=LE",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 3
+    },
+    {
+      "name": "Atraxa, Grand Unifier",
+      "count": 4
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "City of Traitors",
+      "count": 2
+    },
+    {
+      "name": "Emrakul, the Aeons Torn",
+      "count": 3
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Mistrise Village",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Raph & Mikey, Troublemakers",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 4
+    },
+    {
+      "name": "Show and Tell",
+      "count": 4
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 1
+    },
+    {
+      "name": "Sneak Attack",
+      "count": 4
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Stock Up",
+      "count": 4
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Blood Moon",
+      "count": 3
+    },
+    {
+      "name": "Brotherhood's End",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Defense Grid",
+      "count": 3
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 2
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 2
+    },
+    {
+      "name": "Omniscience",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "88fa08a90f866bb6",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 6,
+      "W": 4,
+      "U": 35,
+      "B": 4,
+      "R": 6
+    },
+    "sourceCounts": {
+      "C": 5,
+      "U": 7,
+      "R": 4
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Scalding Tarn",
+        "count": 4
+      },
+      {
+        "name": "Ancient Tomb",
+        "count": 3
+      },
+      {
+        "name": "Volcanic Island",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 25,
+      "totalCardCount": 25,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Emrakul, the Aeons Torn"
+}

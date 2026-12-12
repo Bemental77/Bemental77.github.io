@@ -1,0 +1,412 @@
+{
+  "id": "archidekt-4528330",
+  "format": "paupercommander",
+  "name": "Deathrattle",
+  "archetype": "Deathrattle",
+  "colors": [
+    "B"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Altar's Reap",
+    "Arcane Signet",
+    "Bake into a Pie",
+    "Barren Moor",
+    "Blood Pet",
+    "Bloodthrone Vampire",
+    "Bone Picker",
+    "Bone Shards",
+    "Bone Splinters",
+    "Bubbling Muck",
+    "Cabal Ritual",
+    "Carrion Feeder",
+    "Changeling Outcast",
+    "Corrupted Conviction",
+    "Crypt Rats",
+    "Culling the Weak",
+    "Dark Ritual",
+    "Deadly Dispute",
+    "Death-Rattle Oni",
+    "Defile",
+    "Dire Fleet Hoarder",
+    "Disentomb",
+    "Driver of the Dead",
+    "Dry Spell",
+    "Echoing Return",
+    "Evincar's Justice",
+    "Executioner's Capsule",
+    "Feed the Swarm",
+    "Font of Return",
+    "Gangrenous Zombies",
+    "Gixian Infiltrator",
+    "Gleaming Barrier",
+    "Grim Bounty",
+    "Hunt for Specimens",
+    "Innocent Blood",
+    "Lotus Petal",
+    "Morbid Plunder",
+    "Mortician Beetle",
+    "Mortuary Mire",
+    "Nested Shambler",
+    "Night's Whisper",
+    "Novice Occultist",
+    "Offalsnout",
+    "Omen of the Dead",
+    "Ornithopter",
+    "Persistent Specimen",
+    "Pestilence",
+    "Phyresis",
+    "Psychotic Haze",
+    "Putrid Goblin",
+    "Rancid Earth",
+    "Rite of Consumption",
+    "Sanitarium Skeleton",
+    "Serrated Scorpion",
+    "Shambling Ghast",
+    "Sign in Blood",
+    "Skulltap",
+    "Snow-Covered Swamp",
+    "Songs of the Damned",
+    "Supernatural Stamina",
+    "Syphon Mind",
+    "Tainted Strike",
+    "Tragic Slip",
+    "Undying Malice",
+    "Unearth",
+    "Village Rites",
+    "Viscera Seer",
+    "Wail of the Nim",
+    "Warteye Witch"
+  ],
+  "event": "Archidekt",
+  "date": "2023-05-12",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4528330",
+  "mainboard": [
+    {
+      "name": "Altar's Reap",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Bake into a Pie",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Blood Pet",
+      "count": 1
+    },
+    {
+      "name": "Bloodthrone Vampire",
+      "count": 1
+    },
+    {
+      "name": "Bone Picker",
+      "count": 1
+    },
+    {
+      "name": "Bone Shards",
+      "count": 1
+    },
+    {
+      "name": "Bone Splinters",
+      "count": 1
+    },
+    {
+      "name": "Bubbling Muck",
+      "count": 1
+    },
+    {
+      "name": "Cabal Ritual",
+      "count": 1
+    },
+    {
+      "name": "Carrion Feeder",
+      "count": 1
+    },
+    {
+      "name": "Changeling Outcast",
+      "count": 1
+    },
+    {
+      "name": "Corrupted Conviction",
+      "count": 1
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 1
+    },
+    {
+      "name": "Culling the Weak",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Defile",
+      "count": 1
+    },
+    {
+      "name": "Dire Fleet Hoarder",
+      "count": 1
+    },
+    {
+      "name": "Disentomb",
+      "count": 1
+    },
+    {
+      "name": "Driver of the Dead",
+      "count": 1
+    },
+    {
+      "name": "Dry Spell",
+      "count": 1
+    },
+    {
+      "name": "Echoing Return",
+      "count": 1
+    },
+    {
+      "name": "Evincar's Justice",
+      "count": 1
+    },
+    {
+      "name": "Executioner's Capsule",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Font of Return",
+      "count": 1
+    },
+    {
+      "name": "Gangrenous Zombies",
+      "count": 1
+    },
+    {
+      "name": "Gixian Infiltrator",
+      "count": 1
+    },
+    {
+      "name": "Gleaming Barrier",
+      "count": 1
+    },
+    {
+      "name": "Grim Bounty",
+      "count": 1
+    },
+    {
+      "name": "Hunt for Specimens",
+      "count": 1
+    },
+    {
+      "name": "Innocent Blood",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Morbid Plunder",
+      "count": 1
+    },
+    {
+      "name": "Mortician Beetle",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Nested Shambler",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Novice Occultist",
+      "count": 1
+    },
+    {
+      "name": "Offalsnout",
+      "count": 1
+    },
+    {
+      "name": "Omen of the Dead",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter",
+      "count": 1
+    },
+    {
+      "name": "Persistent Specimen",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Phyresis",
+      "count": 1
+    },
+    {
+      "name": "Psychotic Haze",
+      "count": 1
+    },
+    {
+      "name": "Putrid Goblin",
+      "count": 1
+    },
+    {
+      "name": "Rancid Earth",
+      "count": 1
+    },
+    {
+      "name": "Rite of Consumption",
+      "count": 1
+    },
+    {
+      "name": "Sanitarium Skeleton",
+      "count": 1
+    },
+    {
+      "name": "Serrated Scorpion",
+      "count": 1
+    },
+    {
+      "name": "Shambling Ghast",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Skulltap",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Swamp",
+      "count": 32
+    },
+    {
+      "name": "Songs of the Damned",
+      "count": 1
+    },
+    {
+      "name": "Supernatural Stamina",
+      "count": 1
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "Tainted Strike",
+      "count": 1
+    },
+    {
+      "name": "Tragic Slip",
+      "count": 1
+    },
+    {
+      "name": "Undying Malice",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Viscera Seer",
+      "count": 1
+    },
+    {
+      "name": "Wail of the Nim",
+      "count": 1
+    },
+    {
+      "name": "Warteye Witch",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Death-Rattle Oni",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by V0iDMAX"
+  ],
+  "hash": "9608e8918547a053",
+  "viewCount": 1036,
+  "manaProfile": {
+    "colors": [
+      "B"
+    ],
+    "pipCounts": {
+      "B": 70
+    },
+    "sourceCounts": {
+      "B": 34
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Swamp",
+        "count": 32
+      },
+      {
+        "name": "Barren Moor",
+        "count": 1
+      },
+      {
+        "name": "Mortuary Mire",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 68,
+      "totalCardCount": 68,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Bake into a Pie"
+}

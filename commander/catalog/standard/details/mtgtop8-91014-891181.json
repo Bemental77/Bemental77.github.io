@@ -1,0 +1,214 @@
+{
+  "id": "mtgtop8-91014-891181",
+  "format": "standard",
+  "name": "Bant Airbending",
+  "archetype": "Bant Airbending",
+  "colors": [
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aang, Swift Savior",
+    "Aang, at the Crossroads",
+    "Airbender Ascension",
+    "Appa, Steadfast Guardian",
+    "Aven Interrupter",
+    "Bovine Intervention",
+    "Bramble Familiar",
+    "Breeding Pool",
+    "Cavern of Souls",
+    "Crystal Barricade",
+    "Doc Aurlock, Grizzled Genius",
+    "Floodfarm Verge",
+    "Hallowed Fountain",
+    "Hushwood Verge",
+    "Interdimensional Web Watch",
+    "Jennifer Walters",
+    "Llanowar Elves",
+    "Michelangelo's Technique",
+    "Negate",
+    "Plains",
+    "Rest in Peace",
+    "Seam Rip",
+    "Spider Manifestation",
+    "Starting Town",
+    "Surrak, Elusive Hunter",
+    "Temple Garden",
+    "The Mind Stone"
+  ],
+  "event": "2-slot RCQ @ Dungeon's Gate (Ankeny, IA)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91014&d=891181&f=ST",
+  "mainboard": [
+    {
+      "name": "Aang, at the Crossroads",
+      "count": 2
+    },
+    {
+      "name": "Aang, Swift Savior",
+      "count": 4
+    },
+    {
+      "name": "Airbender Ascension",
+      "count": 1
+    },
+    {
+      "name": "Appa, Steadfast Guardian",
+      "count": 4
+    },
+    {
+      "name": "Bramble Familiar",
+      "count": 4
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 4
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Doc Aurlock, Grizzled Genius",
+      "count": 4
+    },
+    {
+      "name": "Floodfarm Verge",
+      "count": 3
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 3
+    },
+    {
+      "name": "Hushwood Verge",
+      "count": 4
+    },
+    {
+      "name": "Interdimensional Web Watch",
+      "count": 4
+    },
+    {
+      "name": "Jennifer Walters",
+      "count": 2
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 4
+    },
+    {
+      "name": "Michelangelo's Technique",
+      "count": 3
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Spider Manifestation",
+      "count": 3
+    },
+    {
+      "name": "Starting Town",
+      "count": 4
+    },
+    {
+      "name": "Temple Garden",
+      "count": 4
+    },
+    {
+      "name": "The Mind Stone",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Aven Interrupter",
+      "count": 1
+    },
+    {
+      "name": "Bovine Intervention",
+      "count": 2
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Crystal Barricade",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 2
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 3
+    },
+    {
+      "name": "Seam Rip",
+      "count": 3
+    },
+    {
+      "name": "Surrak, Elusive Hunter",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "b3e96dd9ffbb382f",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 28,
+      "W": 18,
+      "U": 10,
+      "R": 3
+    },
+    "sourceCounts": {
+      "G": 12,
+      "U": 10,
+      "W": 15
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Breeding Pool",
+        "count": 4
+      },
+      {
+        "name": "Hushwood Verge",
+        "count": 4
+      },
+      {
+        "name": "Starting Town",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Michelangelo's Technique"
+}

@@ -1,0 +1,234 @@
+{
+  "id": "mtgtop8-91382-894027",
+  "format": "modern",
+  "name": "Dimir Control",
+  "archetype": "Dimir Control",
+  "colors": [
+    "B",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Bloodstained Mire",
+    "Break the Ice",
+    "Consider",
+    "Consign to Memory",
+    "Counterspell",
+    "Darkslick Shores",
+    "Drown in the Loch",
+    "Engineered Explosives",
+    "Fatal Push",
+    "Flooded Strand",
+    "Force of Negation",
+    "Gloomlake Verge",
+    "Harbinger of the Seas",
+    "Island",
+    "Kaito, Bane of Nightmares",
+    "Murktide Regent",
+    "Mystical Dispute",
+    "Nihil Spellbomb",
+    "Orcish Bowmasters",
+    "Otawara, Soaring City",
+    "Polluted Delta",
+    "Psychic Frog",
+    "Sheoldred's Edict",
+    "Sink into Stupor",
+    "Spell Snare",
+    "Subtlety",
+    "Swamp",
+    "Tamiyo, Inquisitive Student",
+    "Thoughtseize",
+    "Toxic Deluge",
+    "Undercity Sewers",
+    "Watery Grave"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 6,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91382&d=894027&f=MO",
+  "mainboard": [
+    {
+      "name": "Bloodstained Mire",
+      "count": 2
+    },
+    {
+      "name": "Consider",
+      "count": 3
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Counterspell",
+      "count": 3
+    },
+    {
+      "name": "Darkslick Shores",
+      "count": 1
+    },
+    {
+      "name": "Drown in the Loch",
+      "count": 1
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 2
+    },
+    {
+      "name": "Force of Negation",
+      "count": 3
+    },
+    {
+      "name": "Gloomlake Verge",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Kaito, Bane of Nightmares",
+      "count": 1
+    },
+    {
+      "name": "Murktide Regent",
+      "count": 2
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 3
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 4
+    },
+    {
+      "name": "Psychic Frog",
+      "count": 4
+    },
+    {
+      "name": "Sheoldred's Edict",
+      "count": 1
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 1
+    },
+    {
+      "name": "Spell Snare",
+      "count": 3
+    },
+    {
+      "name": "Subtlety",
+      "count": 3
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo, Inquisitive Student",
+      "count": 3
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 2
+    },
+    {
+      "name": "Watery Grave",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Break the Ice",
+      "count": 3
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Engineered Explosives",
+      "count": 2
+    },
+    {
+      "name": "Harbinger of the Seas",
+      "count": 2
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 3
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 2
+    },
+    {
+      "name": "Toxic Deluge",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "0ed09a454673dc16",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 41,
+      "B": 18
+    },
+    "sourceCounts": {
+      "B": 8,
+      "U": 10
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Polluted Delta",
+        "count": 4
+      },
+      {
+        "name": "Watery Grave",
+        "count": 3
+      },
+      {
+        "name": "Bloodstained Mire",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 26,
+      "totalCardCount": 26,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Murktide Regent"
+}

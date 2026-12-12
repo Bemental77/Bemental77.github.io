@@ -1,0 +1,394 @@
+{
+  "id": "archidekt-4524894",
+  "format": "paupercommander",
+  "name": "Marsh Crocodile White Border PDH",
+  "archetype": "Marsh Crocodile White Border PDH",
+  "colors": [
+    "B",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Apprentice Wizard",
+    "Aven Fisher",
+    "Blood Pet",
+    "Blue Elemental Blast",
+    "Bone Harvest",
+    "Bonesplitter",
+    "Brainstorm",
+    "Cackling Fiend",
+    "Counsel of the Soratami",
+    "Counterspell",
+    "Crippling Fatigue",
+    "Cuombajj Witches",
+    "Curfew",
+    "Dark Banishing",
+    "Death Denied",
+    "Death Stroke",
+    "Diabolic Edict",
+    "Dimir Infiltrator",
+    "Disruptive Student",
+    "Extinguish",
+    "Festering Goblin",
+    "Flash Counter",
+    "Flight of Fancy",
+    "Force Spike",
+    "Ghostly Visit",
+    "Gravedigger",
+    "Hand of Death",
+    "Hymn to Tourach",
+    "Impulse",
+    "Inspiration",
+    "Island",
+    "Krovikan Sorcerer",
+    "Leonin Bola",
+    "Maggot Carrier",
+    "Man-o'-War",
+    "Mana Leak",
+    "Marsh Crocodile",
+    "Merchant of Secrets",
+    "Mistblade Shinobi",
+    "Nausea",
+    "Ninja of the Deep Hours",
+    "Okiba-Gang Shinobi",
+    "Polluted Mire",
+    "Portent",
+    "Prodigal Sorcerer",
+    "Raise Dead",
+    "Remote Isle",
+    "Remove Soul",
+    "Return to Battle",
+    "Sage Owl",
+    "Sift",
+    "Skullsnatcher",
+    "Sleight of Hand",
+    "Soratami Rainshaper",
+    "Swamp",
+    "Terramorphic Expanse",
+    "Terror",
+    "Tormod's Crypt",
+    "Touch of Brilliance",
+    "Unnerve",
+    "Unsummon",
+    "Vesper Ghoul",
+    "Wall of Shadows",
+    "Wayfarer's Bauble",
+    "Wizard Replica"
+  ],
+  "event": "Archidekt",
+  "date": "2023-05-11",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4524894",
+  "mainboard": [
+    {
+      "name": "Apprentice Wizard",
+      "count": 1
+    },
+    {
+      "name": "Aven Fisher",
+      "count": 1
+    },
+    {
+      "name": "Blood Pet",
+      "count": 1
+    },
+    {
+      "name": "Blue Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Bone Harvest",
+      "count": 1
+    },
+    {
+      "name": "Bonesplitter",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Cackling Fiend",
+      "count": 1
+    },
+    {
+      "name": "Counsel of the Soratami",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Crippling Fatigue",
+      "count": 1
+    },
+    {
+      "name": "Cuombajj Witches",
+      "count": 1
+    },
+    {
+      "name": "Curfew",
+      "count": 1
+    },
+    {
+      "name": "Dark Banishing",
+      "count": 1
+    },
+    {
+      "name": "Death Denied",
+      "count": 1
+    },
+    {
+      "name": "Death Stroke",
+      "count": 1
+    },
+    {
+      "name": "Diabolic Edict",
+      "count": 1
+    },
+    {
+      "name": "Dimir Infiltrator",
+      "count": 1
+    },
+    {
+      "name": "Disruptive Student",
+      "count": 1
+    },
+    {
+      "name": "Extinguish",
+      "count": 1
+    },
+    {
+      "name": "Festering Goblin",
+      "count": 1
+    },
+    {
+      "name": "Flash Counter",
+      "count": 1
+    },
+    {
+      "name": "Flight of Fancy",
+      "count": 1
+    },
+    {
+      "name": "Force Spike",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Visit",
+      "count": 1
+    },
+    {
+      "name": "Gravedigger",
+      "count": 1
+    },
+    {
+      "name": "Hand of Death",
+      "count": 1
+    },
+    {
+      "name": "Hymn to Tourach",
+      "count": 1
+    },
+    {
+      "name": "Impulse",
+      "count": 1
+    },
+    {
+      "name": "Inspiration",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 18
+    },
+    {
+      "name": "Krovikan Sorcerer",
+      "count": 1
+    },
+    {
+      "name": "Leonin Bola",
+      "count": 1
+    },
+    {
+      "name": "Maggot Carrier",
+      "count": 1
+    },
+    {
+      "name": "Man-o'-War",
+      "count": 1
+    },
+    {
+      "name": "Mana Leak",
+      "count": 1
+    },
+    {
+      "name": "Merchant of Secrets",
+      "count": 1
+    },
+    {
+      "name": "Mistblade Shinobi",
+      "count": 1
+    },
+    {
+      "name": "Nausea",
+      "count": 1
+    },
+    {
+      "name": "Ninja of the Deep Hours",
+      "count": 1
+    },
+    {
+      "name": "Okiba-Gang Shinobi",
+      "count": 1
+    },
+    {
+      "name": "Polluted Mire",
+      "count": 1
+    },
+    {
+      "name": "Portent",
+      "count": 1
+    },
+    {
+      "name": "Prodigal Sorcerer",
+      "count": 1
+    },
+    {
+      "name": "Raise Dead",
+      "count": 1
+    },
+    {
+      "name": "Remote Isle",
+      "count": 1
+    },
+    {
+      "name": "Remove Soul",
+      "count": 1
+    },
+    {
+      "name": "Return to Battle",
+      "count": 1
+    },
+    {
+      "name": "Sage Owl",
+      "count": 1
+    },
+    {
+      "name": "Sift",
+      "count": 1
+    },
+    {
+      "name": "Skullsnatcher",
+      "count": 1
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 1
+    },
+    {
+      "name": "Soratami Rainshaper",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 19
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Terror",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    },
+    {
+      "name": "Touch of Brilliance",
+      "count": 1
+    },
+    {
+      "name": "Unnerve",
+      "count": 1
+    },
+    {
+      "name": "Unsummon",
+      "count": 1
+    },
+    {
+      "name": "Vesper Ghoul",
+      "count": 1
+    },
+    {
+      "name": "Wall of Shadows",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Wizard Replica",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Marsh Crocodile",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by pinkgoldwhale"
+  ],
+  "hash": "ffcb61a0a60eeb9b",
+  "viewCount": 996,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 32,
+      "B": 33
+    },
+    "sourceCounts": {
+      "U": 19,
+      "B": 20
+    },
+    "landCount": 40,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 19
+      },
+      {
+        "name": "Island",
+        "count": 18
+      },
+      {
+        "name": "Polluted Mire",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 64,
+      "totalCardCount": 64,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Okiba-Gang Shinobi"
+}

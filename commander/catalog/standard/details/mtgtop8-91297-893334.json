@@ -1,0 +1,174 @@
+{
+  "id": "mtgtop8-91297-893334",
+  "format": "standard",
+  "name": "Mono Black Aggro",
+  "archetype": "Mono Black Aggro",
+  "colors": [
+    "B",
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Bitter Triumph",
+    "Cecil, Dark Knight",
+    "Corpses of the Lost",
+    "Desolation Prowler",
+    "Dissection Practice",
+    "Duress",
+    "Elegy Acolyte",
+    "Forsaken Miner",
+    "Gollum, Riddle Master",
+    "Iridescent Vinelasher",
+    "Nighthowl Pursuer",
+    "Realm of Koh",
+    "Requiting Hex",
+    "Soul-Guide Lantern",
+    "Soulstone Sanctuary",
+    "Strategic Betrayal",
+    "Sunset Saboteur",
+    "Swamp",
+    "Timeline Culler"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91297&d=893334&f=ST",
+  "mainboard": [
+    {
+      "name": "Bitter Triumph",
+      "count": 3
+    },
+    {
+      "name": "Cecil, Dark Knight",
+      "count": 2
+    },
+    {
+      "name": "Corpses of the Lost",
+      "count": 4
+    },
+    {
+      "name": "Desolation Prowler",
+      "count": 4
+    },
+    {
+      "name": "Dissection Practice",
+      "count": 4
+    },
+    {
+      "name": "Forsaken Miner",
+      "count": 4
+    },
+    {
+      "name": "Gollum, Riddle Master",
+      "count": 3
+    },
+    {
+      "name": "Iridescent Vinelasher",
+      "count": 2
+    },
+    {
+      "name": "Nighthowl Pursuer",
+      "count": 4
+    },
+    {
+      "name": "Realm of Koh",
+      "count": 2
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 2
+    },
+    {
+      "name": "Soulstone Sanctuary",
+      "count": 2
+    },
+    {
+      "name": "Sunset Saboteur",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 18
+    },
+    {
+      "name": "Timeline Culler",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Bitter Triumph",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 4
+    },
+    {
+      "name": "Elegy Acolyte",
+      "count": 2
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 2
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "89ff47b5d9cfae2d",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 40
+    },
+    "sourceCounts": {
+      "B": 20,
+      "C": 2
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 18
+      },
+      {
+        "name": "Realm of Koh",
+        "count": 2
+      },
+      {
+        "name": "Soulstone Sanctuary",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 15,
+      "totalCardCount": 15,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Corpses of the Lost"
+}

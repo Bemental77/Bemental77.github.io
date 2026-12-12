@@ -1,0 +1,447 @@
+{
+  "id": "archidekt-4137441",
+  "format": "paupercommander",
+  "name": "Sailors' Bane - Competitive PDH",
+  "archetype": "Sailors' Bane - Competitive PDH",
+  "colors": [
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Arcane Denial",
+    "Arcane Flight",
+    "Augur of Bolas",
+    "Blink of an Eye",
+    "Boomerang",
+    "Brainstorm",
+    "Careful Study",
+    "Cartouche of Knowledge",
+    "Command Performance",
+    "Compelling Argument",
+    "Consider",
+    "Counterspell",
+    "Curate",
+    "Daze",
+    "Deep Analysis",
+    "Deprive",
+    "Dispel",
+    "Dispersal Shield",
+    "Disrupt",
+    "Distortion Strike",
+    "Dive Down",
+    "Echoing Truth",
+    "Flash Counter",
+    "Force Away",
+    "Foresight",
+    "Frantic Search",
+    "Gitaxian Probe",
+    "Gush",
+    "Hard Evidence",
+    "Haunted Cloak",
+    "Hieroglyphic Illumination",
+    "Intervene",
+    "Into the Roil",
+    "Island",
+    "Logic Knot",
+    "Lonely Sandbar",
+    "Lose Focus",
+    "Mana Leak",
+    "Maximize Altitude",
+    "Memory Lapse",
+    "Mental Note",
+    "Merchant Scroll",
+    "Merfolk Secretkeeper",
+    "Miscalculation",
+    "Mizzium Skin",
+    "Muddle the Mixture",
+    "Mystic Sanctuary",
+    "Negate",
+    "One With the Wind",
+    "Opal Palace",
+    "Opt",
+    "Otherworldly Gaze",
+    "Ponder",
+    "Portent",
+    "Preordain",
+    "Prohibit",
+    "Sailors' Bane",
+    "Sapphire Charm",
+    "Serpentine Curve",
+    "Serum Visions",
+    "Shadow Rift",
+    "Sleight of Hand",
+    "Slip Through Space",
+    "Spectral Flight",
+    "Spell Pierce",
+    "Spell Rupture",
+    "Strategic Planning",
+    "Think Twice",
+    "Thought Scour",
+    "Tolarian Terror",
+    "Tolarian Winds",
+    "Treasure Cruise",
+    "Veil of Secrecy",
+    "Winds of Rebuke",
+    "You Come to a River",
+    "You See a Guard Approach"
+  ],
+  "event": "Archidekt",
+  "date": "2023-03-09",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4137441",
+  "mainboard": [
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Flight",
+      "count": 1
+    },
+    {
+      "name": "Augur of Bolas",
+      "count": 1
+    },
+    {
+      "name": "Blink of an Eye",
+      "count": 1
+    },
+    {
+      "name": "Boomerang",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Careful Study",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Knowledge",
+      "count": 1
+    },
+    {
+      "name": "Command Performance",
+      "count": 1
+    },
+    {
+      "name": "Compelling Argument",
+      "count": 1
+    },
+    {
+      "name": "Consider",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Curate",
+      "count": 1
+    },
+    {
+      "name": "Daze",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Deprive",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Dispersal Shield",
+      "count": 1
+    },
+    {
+      "name": "Disrupt",
+      "count": 1
+    },
+    {
+      "name": "Distortion Strike",
+      "count": 1
+    },
+    {
+      "name": "Dive Down",
+      "count": 1
+    },
+    {
+      "name": "Echoing Truth",
+      "count": 1
+    },
+    {
+      "name": "Flash Counter",
+      "count": 1
+    },
+    {
+      "name": "Force Away",
+      "count": 1
+    },
+    {
+      "name": "Foresight",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Gush",
+      "count": 1
+    },
+    {
+      "name": "Hard Evidence",
+      "count": 1
+    },
+    {
+      "name": "Haunted Cloak",
+      "count": 1
+    },
+    {
+      "name": "Hieroglyphic Illumination",
+      "count": 1
+    },
+    {
+      "name": "Intervene",
+      "count": 1
+    },
+    {
+      "name": "Into the Roil",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 25
+    },
+    {
+      "name": "Logic Knot",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Lose Focus",
+      "count": 1
+    },
+    {
+      "name": "Mana Leak",
+      "count": 1
+    },
+    {
+      "name": "Maximize Altitude",
+      "count": 1
+    },
+    {
+      "name": "Memory Lapse",
+      "count": 1
+    },
+    {
+      "name": "Mental Note",
+      "count": 1
+    },
+    {
+      "name": "Merchant Scroll",
+      "count": 1
+    },
+    {
+      "name": "Merfolk Secretkeeper",
+      "count": 1
+    },
+    {
+      "name": "Miscalculation",
+      "count": 1
+    },
+    {
+      "name": "Mizzium Skin",
+      "count": 1
+    },
+    {
+      "name": "Muddle the Mixture",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "One With the Wind",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 1
+    },
+    {
+      "name": "Otherworldly Gaze",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Portent",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Prohibit",
+      "count": 1
+    },
+    {
+      "name": "Sapphire Charm",
+      "count": 1
+    },
+    {
+      "name": "Serpentine Curve",
+      "count": 1
+    },
+    {
+      "name": "Serum Visions",
+      "count": 1
+    },
+    {
+      "name": "Shadow Rift",
+      "count": 1
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 1
+    },
+    {
+      "name": "Slip Through Space",
+      "count": 1
+    },
+    {
+      "name": "Spectral Flight",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Spell Rupture",
+      "count": 1
+    },
+    {
+      "name": "Strategic Planning",
+      "count": 1
+    },
+    {
+      "name": "Think Twice",
+      "count": 1
+    },
+    {
+      "name": "Thought Scour",
+      "count": 1
+    },
+    {
+      "name": "Tolarian Terror",
+      "count": 1
+    },
+    {
+      "name": "Tolarian Winds",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Veil of Secrecy",
+      "count": 1
+    },
+    {
+      "name": "Winds of Rebuke",
+      "count": 1
+    },
+    {
+      "name": "You Come to a River",
+      "count": 1
+    },
+    {
+      "name": "You See a Guard Approach",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Sailors' Bane",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by tolariancommunitycollege"
+  ],
+  "hash": "64e0bae4121b2dae",
+  "viewCount": 16664,
+  "manaProfile": {
+    "colors": [
+      "U"
+    ],
+    "pipCounts": {
+      "U": 76
+    },
+    "sourceCounts": {
+      "U": 27
+    },
+    "landCount": 28,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 25
+      },
+      {
+        "name": "Lonely Sandbar",
+        "count": 1
+      },
+      {
+        "name": "Mystic Sanctuary",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 75,
+      "totalCardCount": 75,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

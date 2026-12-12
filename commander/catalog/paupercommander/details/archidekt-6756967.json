@@ -1,0 +1,471 @@
+{
+  "id": "archidekt-6756967",
+  "format": "paupercommander",
+  "name": "Anax, Hardened in the Forge - Pauper EDH",
+  "archetype": "Anax, Hardened in the Forge - Pauper EDH",
+  "colors": [
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ahn-Crop Invader",
+    "Altar of the Pantheon",
+    "Anax, Hardened in the Forge",
+    "Arc Runner",
+    "Arcane Signet",
+    "Arcane Spyglass",
+    "Betrothed of Fire",
+    "Big Score",
+    "Blood Aspirant",
+    "Blood Frenzy",
+    "Bloodpyre Elemental",
+    "Bloody Betrayal",
+    "Catalyst Elemental",
+    "Claws of Valakut",
+    "Commander's Sphere",
+    "Crack the Earth",
+    "Crystal Grotto",
+    "Dangerous Wager",
+    "Dark-Dweller Oracle",
+    "Desert of the Fervent",
+    "Dragon Mantle",
+    "Dwarven Mine",
+    "Emberwilde Augur",
+    "Escape Tunnel",
+    "Etali's Favor",
+    "Fanatical Firebrand",
+    "Fiery Conclusion",
+    "Forgotten Cave",
+    "Goblin War Drums",
+    "Granite Grip",
+    "Hidden Volcano",
+    "Highway Robbery",
+    "Hissing Iguanar",
+    "Impact Tremors",
+    "Improvised Club",
+    "Ingot Chewer",
+    "Inner-Flame Acolyte",
+    "Iron Myr",
+    "Kuldotha Ringleader",
+    "Looming Spires",
+    "Mark of Mutiny",
+    "Mind Stone",
+    "Mogg Bombers",
+    "Mogg Fanatic",
+    "Mountain",
+    "Orcish Oriflamme",
+    "Pillardrop Warden",
+    "Pirate's Pillage",
+    "Price of Loyalty",
+    "Radiant Fountain",
+    "Raid Bombardment",
+    "Reckless Abandon",
+    "Reckless Barbarian",
+    "Reckless Lackey",
+    "Reckless Reveler",
+    "Ruinous Gremlin",
+    "Seismic Monstrosaur",
+    "Seize the Spoils",
+    "Shackles of Treachery",
+    "Shatter the Source",
+    "Shrapnel Slinger",
+    "Sibling Rivalry",
+    "Smoldering Crater",
+    "Smoldering Spires",
+    "Soul's Fire",
+    "Spitebellows",
+    "Tavern Brawler",
+    "The Shattered States Era",
+    "Thermopod",
+    "Thrill of Possibility",
+    "Torch Fiend",
+    "Traitorous Blood",
+    "Tuktuk Rubblefort",
+    "Unexpected Windfall",
+    "Viashino Sandsprinter",
+    "Warehouse Thief",
+    "Witty Roastmaster",
+    "Wrangle",
+    "Wrenn's Resolve"
+  ],
+  "event": "Archidekt",
+  "date": "2025-10-28",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/6756967",
+  "mainboard": [
+    {
+      "name": "Ahn-Crop Invader",
+      "count": 1
+    },
+    {
+      "name": "Altar of the Pantheon",
+      "count": 1
+    },
+    {
+      "name": "Arc Runner",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Arcane Spyglass",
+      "count": 1
+    },
+    {
+      "name": "Betrothed of Fire",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Blood Aspirant",
+      "count": 1
+    },
+    {
+      "name": "Blood Frenzy",
+      "count": 1
+    },
+    {
+      "name": "Bloodpyre Elemental",
+      "count": 1
+    },
+    {
+      "name": "Bloody Betrayal",
+      "count": 1
+    },
+    {
+      "name": "Catalyst Elemental",
+      "count": 1
+    },
+    {
+      "name": "Claws of Valakut",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Crack the Earth",
+      "count": 1
+    },
+    {
+      "name": "Crystal Grotto",
+      "count": 1
+    },
+    {
+      "name": "Dangerous Wager",
+      "count": 1
+    },
+    {
+      "name": "Dark-Dweller Oracle",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Fervent",
+      "count": 1
+    },
+    {
+      "name": "Dragon Mantle",
+      "count": 1
+    },
+    {
+      "name": "Dwarven Mine",
+      "count": 1
+    },
+    {
+      "name": "Emberwilde Augur",
+      "count": 1
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Etali's Favor",
+      "count": 1
+    },
+    {
+      "name": "Fanatical Firebrand",
+      "count": 1
+    },
+    {
+      "name": "Fiery Conclusion",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Goblin War Drums",
+      "count": 1
+    },
+    {
+      "name": "Granite Grip",
+      "count": 1
+    },
+    {
+      "name": "Hidden Volcano",
+      "count": 1
+    },
+    {
+      "name": "Highway Robbery",
+      "count": 1
+    },
+    {
+      "name": "Hissing Iguanar",
+      "count": 1
+    },
+    {
+      "name": "Impact Tremors",
+      "count": 1
+    },
+    {
+      "name": "Improvised Club",
+      "count": 1
+    },
+    {
+      "name": "Ingot Chewer",
+      "count": 1
+    },
+    {
+      "name": "Inner-Flame Acolyte",
+      "count": 1
+    },
+    {
+      "name": "Iron Myr",
+      "count": 1
+    },
+    {
+      "name": "Kuldotha Ringleader",
+      "count": 1
+    },
+    {
+      "name": "Looming Spires",
+      "count": 1
+    },
+    {
+      "name": "Mark of Mutiny",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mogg Bombers",
+      "count": 1
+    },
+    {
+      "name": "Mogg Fanatic",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 22
+    },
+    {
+      "name": "Orcish Oriflamme",
+      "count": 1
+    },
+    {
+      "name": "Pillardrop Warden",
+      "count": 1
+    },
+    {
+      "name": "Pirate's Pillage",
+      "count": 1
+    },
+    {
+      "name": "Price of Loyalty",
+      "count": 1
+    },
+    {
+      "name": "Radiant Fountain",
+      "count": 1
+    },
+    {
+      "name": "Raid Bombardment",
+      "count": 1
+    },
+    {
+      "name": "Reckless Abandon",
+      "count": 1
+    },
+    {
+      "name": "Reckless Barbarian",
+      "count": 1
+    },
+    {
+      "name": "Reckless Lackey",
+      "count": 1
+    },
+    {
+      "name": "Reckless Reveler",
+      "count": 1
+    },
+    {
+      "name": "Ruinous Gremlin",
+      "count": 1
+    },
+    {
+      "name": "Seismic Monstrosaur",
+      "count": 1
+    },
+    {
+      "name": "Seize the Spoils",
+      "count": 1
+    },
+    {
+      "name": "Shackles of Treachery",
+      "count": 1
+    },
+    {
+      "name": "Shatter the Source",
+      "count": 1
+    },
+    {
+      "name": "Shrapnel Slinger",
+      "count": 1
+    },
+    {
+      "name": "Sibling Rivalry",
+      "count": 1
+    },
+    {
+      "name": "Smoldering Crater",
+      "count": 1
+    },
+    {
+      "name": "Smoldering Spires",
+      "count": 1
+    },
+    {
+      "name": "Soul's Fire",
+      "count": 1
+    },
+    {
+      "name": "Spitebellows",
+      "count": 1
+    },
+    {
+      "name": "Tavern Brawler",
+      "count": 1
+    },
+    {
+      "name": "The Shattered States Era",
+      "count": 1
+    },
+    {
+      "name": "Thermopod",
+      "count": 1
+    },
+    {
+      "name": "Thrill of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Torch Fiend",
+      "count": 1
+    },
+    {
+      "name": "Traitorous Blood",
+      "count": 1
+    },
+    {
+      "name": "Tuktuk Rubblefort",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Viashino Sandsprinter",
+      "count": 1
+    },
+    {
+      "name": "Warehouse Thief",
+      "count": 1
+    },
+    {
+      "name": "Witty Roastmaster",
+      "count": 1
+    },
+    {
+      "name": "Wrangle",
+      "count": 1
+    },
+    {
+      "name": "Wrenn's Resolve",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Anax, Hardened in the Forge",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Budget",
+    "Burn",
+    "Fling",
+    "Gods",
+    "Haste",
+    "Sacrifice",
+    "Satyrs",
+    "Tokens",
+    "by WelldyBoss"
+  ],
+  "hash": "77e29ad5035fac46",
+  "viewCount": 1875,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 67
+    },
+    "sourceCounts": {
+      "R": 29,
+      "C": 1
+    },
+    "landCount": 32,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 22
+      },
+      {
+        "name": "Crystal Grotto",
+        "count": 1
+      },
+      {
+        "name": "Desert of the Fervent",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 78,
+      "totalCardCount": 78,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Seismic Monstrosaur"
+}

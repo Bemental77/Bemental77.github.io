@@ -1,0 +1,163 @@
+{
+  "id": "mtgtop8-91556-895238",
+  "format": "pauper",
+  "name": "Mono Black Aggro",
+  "archetype": "Mono Black Aggro",
+  "colors": [
+    "B"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Accursed Marauder",
+    "Bloodthrone Vampire",
+    "Carrion Feeder",
+    "Corrupted Conviction",
+    "Dark Ritual",
+    "Drown in Sorrow",
+    "Infestation Sage",
+    "Mesmeric Fiend",
+    "Mortician Beetle",
+    "Nested Shambler",
+    "Nezumi Linkbreaker",
+    "Reaping the Graves",
+    "Rite of Consumption",
+    "Rotten Reunion",
+    "Shambling Ghast",
+    "Supernatural Stamina",
+    "Swamp",
+    "Sylvok Lifestaff",
+    "Tragic Slip",
+    "Vampiric Link",
+    "Village Rites"
+  ],
+  "event": "Br(i)anza League #11 (Season 9) @ Playtime (Monza, italy)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91556&d=895238&f=PAU",
+  "mainboard": [
+    {
+      "name": "Accursed Marauder",
+      "count": 3
+    },
+    {
+      "name": "Bloodthrone Vampire",
+      "count": 3
+    },
+    {
+      "name": "Carrion Feeder",
+      "count": 4
+    },
+    {
+      "name": "Corrupted Conviction",
+      "count": 2
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 2
+    },
+    {
+      "name": "Infestation Sage",
+      "count": 4
+    },
+    {
+      "name": "Mortician Beetle",
+      "count": 4
+    },
+    {
+      "name": "Nested Shambler",
+      "count": 4
+    },
+    {
+      "name": "Nezumi Linkbreaker",
+      "count": 4
+    },
+    {
+      "name": "Reaping the Graves",
+      "count": 2
+    },
+    {
+      "name": "Rite of Consumption",
+      "count": 2
+    },
+    {
+      "name": "Shambling Ghast",
+      "count": 2
+    },
+    {
+      "name": "Supernatural Stamina",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 16
+    },
+    {
+      "name": "Village Rites",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Drown in Sorrow",
+      "count": 2
+    },
+    {
+      "name": "Mesmeric Fiend",
+      "count": 4
+    },
+    {
+      "name": "Rotten Reunion",
+      "count": 3
+    },
+    {
+      "name": "Sylvok Lifestaff",
+      "count": 1
+    },
+    {
+      "name": "Tragic Slip",
+      "count": 3
+    },
+    {
+      "name": "Vampiric Link",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "de1c48ae91a3a33a",
+  "manaProfile": {
+    "colors": [
+      "B"
+    ],
+    "pipCounts": {
+      "B": 44
+    },
+    "sourceCounts": {
+      "B": 16
+    },
+    "landCount": 16,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 16
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 15,
+      "totalCardCount": 15,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Reaping the Graves"
+}

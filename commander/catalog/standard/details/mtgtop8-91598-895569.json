@@ -1,0 +1,309 @@
+{
+  "id": "mtgtop8-91598-895569",
+  "format": "standard",
+  "name": "4c Ctrl",
+  "archetype": "4c Ctrl",
+  "colors": [
+    "B",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Ancient Vendetta",
+    "Blood Crypt",
+    "Consult the Star Charts",
+    "Cori Mountain Monastery",
+    "Day of Judgment",
+    "Deadly Cover-Up",
+    "Deserted Beach",
+    "Emeritus of Ideation",
+    "Fire Magic",
+    "Firebending Lesson",
+    "Flashback",
+    "Flashfreeze",
+    "Get Lost",
+    "Gloomlake Verge",
+    "Godless Shrine",
+    "Great Hall of the Biblioplex",
+    "Hallowed Fountain",
+    "Inevitable Defeat",
+    "Island",
+    "Jeskai Revelation",
+    "Lightning Helix",
+    "Mathemagics",
+    "Mistrise Village",
+    "No More Lies",
+    "North Wind Avatar",
+    "Outrageous Robbery",
+    "Petrified Hamlet",
+    "Plains",
+    "Plunder the Trollshaws",
+    "Prismari Charm",
+    "Raucous Theater",
+    "Return the Favor",
+    "Sacred Foundry",
+    "Sear",
+    "Shattered Sanctum",
+    "Steam Vents",
+    "Stock Up",
+    "Stormcarved Coast",
+    "Strategic Betrayal",
+    "Sunbillow Verge",
+    "Sundown Pass",
+    "Tablet of Discovery",
+    "Thor, God of Thunder",
+    "Three Steps Ahead",
+    "Together as One"
+  ],
+  "event": "Regional Qualifier @ Posada del Hechicero (Valdivia, Chile)",
+  "date": "2026-10-03",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91598&d=895569&f=ST",
+  "mainboard": [
+    {
+      "name": "Blood Crypt",
+      "count": 1
+    },
+    {
+      "name": "Consult the Star Charts",
+      "count": 3
+    },
+    {
+      "name": "Cori Mountain Monastery",
+      "count": 1
+    },
+    {
+      "name": "Day of Judgment",
+      "count": 2
+    },
+    {
+      "name": "Deserted Beach",
+      "count": 1
+    },
+    {
+      "name": "Fire Magic",
+      "count": 1
+    },
+    {
+      "name": "Firebending Lesson",
+      "count": 2
+    },
+    {
+      "name": "Flashback",
+      "count": 2
+    },
+    {
+      "name": "Gloomlake Verge",
+      "count": 2
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 2
+    },
+    {
+      "name": "Great Hall of the Biblioplex",
+      "count": 4
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 2
+    },
+    {
+      "name": "Inevitable Defeat",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Jeskai Revelation",
+      "count": 4
+    },
+    {
+      "name": "Lightning Helix",
+      "count": 1
+    },
+    {
+      "name": "Mistrise Village",
+      "count": 1
+    },
+    {
+      "name": "No More Lies",
+      "count": 2
+    },
+    {
+      "name": "North Wind Avatar",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Plunder the Trollshaws",
+      "count": 1
+    },
+    {
+      "name": "Prismari Charm",
+      "count": 1
+    },
+    {
+      "name": "Raucous Theater",
+      "count": 1
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 2
+    },
+    {
+      "name": "Sear",
+      "count": 1
+    },
+    {
+      "name": "Shattered Sanctum",
+      "count": 1
+    },
+    {
+      "name": "Steam Vents",
+      "count": 3
+    },
+    {
+      "name": "Stock Up",
+      "count": 3
+    },
+    {
+      "name": "Stormcarved Coast",
+      "count": 1
+    },
+    {
+      "name": "Sunbillow Verge",
+      "count": 1
+    },
+    {
+      "name": "Sundown Pass",
+      "count": 1
+    },
+    {
+      "name": "Tablet of Discovery",
+      "count": 4
+    },
+    {
+      "name": "Three Steps Ahead",
+      "count": 1
+    },
+    {
+      "name": "Together as One",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ancient Vendetta",
+      "count": 1
+    },
+    {
+      "name": "Deadly Cover-Up",
+      "count": 1
+    },
+    {
+      "name": "Emeritus of Ideation",
+      "count": 1
+    },
+    {
+      "name": "Fire Magic",
+      "count": 1
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 2
+    },
+    {
+      "name": "Get Lost",
+      "count": 2
+    },
+    {
+      "name": "Mathemagics",
+      "count": 1
+    },
+    {
+      "name": "Outrageous Robbery",
+      "count": 1
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 1
+    },
+    {
+      "name": "Return the Favor",
+      "count": 1
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 2
+    },
+    {
+      "name": "Thor, God of Thunder",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "bde5c48cbb552458",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 17,
+      "W": 15,
+      "R": 21,
+      "B": 4
+    },
+    "sourceCounts": {
+      "B": 7,
+      "R": 11,
+      "U": 11,
+      "W": 11
+    },
+    "landCount": 26,
+    "predominantColors": [
+      "R",
+      "U",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Great Hall of the Biblioplex",
+        "count": 4
+      },
+      {
+        "name": "Steam Vents",
+        "count": 3
+      },
+      {
+        "name": "Gloomlake Verge",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 34,
+      "totalCardCount": 34,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Jeskai Revelation"
+}

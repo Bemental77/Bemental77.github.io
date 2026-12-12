@@ -1,0 +1,399 @@
+{
+  "id": "archidekt-9865491",
+  "format": "paupercommander",
+  "name": "Merry Mass Mayhem",
+  "archetype": "Merry Mass Mayhem",
+  "colors": [
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Ancestors' Aid",
+    "Ancestral Anger",
+    "Arcane Signet",
+    "Beamtown Beatstick",
+    "Big Score",
+    "Blazing Crescendo",
+    "Blisterspit Gremlin",
+    "Cinder Pyromancer",
+    "Cleon, Merry Champion",
+    "Crimson Wisps",
+    "Crown of Flames",
+    "Desperate Ritual",
+    "Dragon Mantle",
+    "Electric Revelation",
+    "Erebor Flamesmith",
+    "Etali's Favor",
+    "Expedite",
+    "Fire Diamond",
+    "Firebrand Archer",
+    "Fists of Flame",
+    "Flame Jab",
+    "Flick a Coin",
+    "Galvanic Discharge",
+    "Geistflame",
+    "Gilded Ghoda",
+    "Goldhound",
+    "Grab the Prize",
+    "Gut Shot",
+    "Guttersnipe",
+    "Highway Robbery",
+    "Impulsive Pilferer",
+    "Kessig Flamebreather",
+    "Kindlespark Duo",
+    "Lava Dart",
+    "Lightning Bolt",
+    "Mana Geyser",
+    "Mark of Fury",
+    "Maximize Velocity",
+    "Messenger's Speed",
+    "Might of the Meek",
+    "Mine Collapse",
+    "Mountain",
+    "Mysidian Elder",
+    "Pirate's Pillage",
+    "Prophetic Ravings",
+    "Pyretic Ritual",
+    "Reckless Charge",
+    "Reckless Lackey",
+    "Renegade Tactics",
+    "Rile",
+    "Rite of Flame",
+    "Rubble Rouser",
+    "Satyr's Cunning",
+    "Sazacap's Brew",
+    "Seething Song",
+    "Siege Smash",
+    "Skirk Prospector",
+    "Springleaf Drum",
+    "Sticky Fingers",
+    "Stun",
+    "Sudden Breakthrough",
+    "Thermo-Alchemist",
+    "Tilonalli's Crown",
+    "Unexpected Windfall",
+    "Unruly Catapult",
+    "Voldaren Epicure",
+    "Witch's Mark",
+    "You've Been Caught Stealing"
+  ],
+  "event": "Archidekt",
+  "date": "2026-04-22",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/9865491",
+  "mainboard": [
+    {
+      "name": "Ancestors' Aid",
+      "count": 1
+    },
+    {
+      "name": "Ancestral Anger",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Beamtown Beatstick",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Blazing Crescendo",
+      "count": 1
+    },
+    {
+      "name": "Blisterspit Gremlin",
+      "count": 1
+    },
+    {
+      "name": "Cinder Pyromancer",
+      "count": 1
+    },
+    {
+      "name": "Crimson Wisps",
+      "count": 1
+    },
+    {
+      "name": "Crown of Flames",
+      "count": 1
+    },
+    {
+      "name": "Desperate Ritual",
+      "count": 1
+    },
+    {
+      "name": "Dragon Mantle",
+      "count": 1
+    },
+    {
+      "name": "Electric Revelation",
+      "count": 1
+    },
+    {
+      "name": "Erebor Flamesmith",
+      "count": 1
+    },
+    {
+      "name": "Etali's Favor",
+      "count": 1
+    },
+    {
+      "name": "Expedite",
+      "count": 1
+    },
+    {
+      "name": "Fire Diamond",
+      "count": 1
+    },
+    {
+      "name": "Firebrand Archer",
+      "count": 1
+    },
+    {
+      "name": "Fists of Flame",
+      "count": 1
+    },
+    {
+      "name": "Flame Jab",
+      "count": 1
+    },
+    {
+      "name": "Flick a Coin",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Discharge",
+      "count": 1
+    },
+    {
+      "name": "Geistflame",
+      "count": 1
+    },
+    {
+      "name": "Gilded Ghoda",
+      "count": 1
+    },
+    {
+      "name": "Goldhound",
+      "count": 1
+    },
+    {
+      "name": "Grab the Prize",
+      "count": 1
+    },
+    {
+      "name": "Gut Shot",
+      "count": 1
+    },
+    {
+      "name": "Guttersnipe",
+      "count": 1
+    },
+    {
+      "name": "Highway Robbery",
+      "count": 1
+    },
+    {
+      "name": "Impulsive Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Kessig Flamebreather",
+      "count": 1
+    },
+    {
+      "name": "Kindlespark Duo",
+      "count": 1
+    },
+    {
+      "name": "Lava Dart",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Mana Geyser",
+      "count": 1
+    },
+    {
+      "name": "Mark of Fury",
+      "count": 1
+    },
+    {
+      "name": "Maximize Velocity",
+      "count": 1
+    },
+    {
+      "name": "Messenger's Speed",
+      "count": 1
+    },
+    {
+      "name": "Might of the Meek",
+      "count": 1
+    },
+    {
+      "name": "Mine Collapse",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 33
+    },
+    {
+      "name": "Mysidian Elder",
+      "count": 1
+    },
+    {
+      "name": "Pirate's Pillage",
+      "count": 1
+    },
+    {
+      "name": "Prophetic Ravings",
+      "count": 1
+    },
+    {
+      "name": "Pyretic Ritual",
+      "count": 1
+    },
+    {
+      "name": "Reckless Charge",
+      "count": 1
+    },
+    {
+      "name": "Reckless Lackey",
+      "count": 1
+    },
+    {
+      "name": "Renegade Tactics",
+      "count": 1
+    },
+    {
+      "name": "Rile",
+      "count": 1
+    },
+    {
+      "name": "Rite of Flame",
+      "count": 1
+    },
+    {
+      "name": "Rubble Rouser",
+      "count": 1
+    },
+    {
+      "name": "Satyr's Cunning",
+      "count": 1
+    },
+    {
+      "name": "Sazacap's Brew",
+      "count": 1
+    },
+    {
+      "name": "Seething Song",
+      "count": 1
+    },
+    {
+      "name": "Siege Smash",
+      "count": 1
+    },
+    {
+      "name": "Skirk Prospector",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Sticky Fingers",
+      "count": 1
+    },
+    {
+      "name": "Stun",
+      "count": 1
+    },
+    {
+      "name": "Sudden Breakthrough",
+      "count": 1
+    },
+    {
+      "name": "Thermo-Alchemist",
+      "count": 1
+    },
+    {
+      "name": "Tilonalli's Crown",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Unruly Catapult",
+      "count": 1
+    },
+    {
+      "name": "Voldaren Epicure",
+      "count": 1
+    },
+    {
+      "name": "Witch's Mark",
+      "count": 1
+    },
+    {
+      "name": "You've Been Caught Stealing",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Cleon, Merry Champion",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Djlyko"
+  ],
+  "hash": "23bb8438c6afdbf3",
+  "viewCount": 1077,
+  "manaProfile": {
+    "colors": [
+      "R"
+    ],
+    "pipCounts": {
+      "R": 65
+    },
+    "sourceCounts": {
+      "R": 33
+    },
+    "landCount": 33,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 33
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 67,
+      "totalCardCount": 67,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Mana Geyser"
+}

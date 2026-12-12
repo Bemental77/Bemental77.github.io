@@ -1,0 +1,575 @@
+{
+  "id": "mtgtop8-90867-890089",
+  "format": "commander",
+  "name": "Yoshimaru + Thrasios",
+  "archetype": "Yoshimaru + Thrasios",
+  "colors": [
+    "C",
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arcane Signet",
+    "Archdruid's Charm",
+    "Avacyn's Pilgrim",
+    "Badgermole Cub",
+    "Biomancer's Familiar",
+    "Birds of Paradise",
+    "Bloom Tender",
+    "Borne Upon a Wind",
+    "Boseiju, Who Endures",
+    "Bountiful Promenade",
+    "Breeding Pool",
+    "Brightglass Gearhulk",
+    "Brigid, Clachan's Heart",
+    "Chord of Calling",
+    "Cloud of Faeries",
+    "Command Tower",
+    "Cryptolith Rite",
+    "Delighted Halfling",
+    "Derevi, Empyrial Tactician",
+    "Devoted Druid",
+    "Elvish Spirit Guide",
+    "Emerald Charm",
+    "Emergence Zone",
+    "Emiel the Blessed",
+    "Enduring Vitality",
+    "Esper Sentinel",
+    "Eternal Witness",
+    "Expedition Map",
+    "Fellwar Stone",
+    "Finale of Devastation",
+    "Flooded Strand",
+    "Force of Negation",
+    "Force of Vigor",
+    "Forest",
+    "Formidable Speaker",
+    "Gaea's Cradle",
+    "Gemstone Caverns",
+    "Gleaming Splendor",
+    "Green Sun's Zenith",
+    "Hallowed Fountain",
+    "Hengegate Pathway",
+    "Hidden Strings",
+    "High Fae Trickster",
+    "Hydroelectric Specimen",
+    "Into the Flood Maw",
+    "Jennifer Walters",
+    "Kinnan, Bonder Prodigy",
+    "Kutzil, Malamet Exemplar",
+    "Lotus Petal",
+    "Machine God's Effigy",
+    "Magus of the Candelabra",
+    "Mana Confluence",
+    "Minamo, School at Water's Edge",
+    "Mindbreak Trap",
+    "Misdirection",
+    "Misty Rainforest",
+    "Mockingbird",
+    "Mox Amber",
+    "Mox Opal",
+    "Mystic Remora",
+    "Nature's Chosen",
+    "Nature's Rhythm",
+    "Noble Hierarch",
+    "Oboro Breezecaller",
+    "Otawara, Soaring City",
+    "Pact of Negation",
+    "Rejuvenating Springs",
+    "Rhystic Study",
+    "Sea of Clouds",
+    "Seedborn Muse",
+    "Sevinne's Reclamation",
+    "Shang-Chi, Master of Kung Fu",
+    "Shifting Woodland",
+    "Silence",
+    "Sink into Stupor",
+    "Snap",
+    "Sol Ring",
+    "Sowing Mycospawn",
+    "Springheart Nantuko",
+    "Springleaf Drum",
+    "Starting Town",
+    "Stone-Seeder Hierophant",
+    "Swan Song",
+    "Swords to Plowshares",
+    "Sylvan Scrying",
+    "Talon Gates of Madara",
+    "Temple Garden",
+    "The Cabbage Merchant",
+    "The Queen of Dale",
+    "Thrasios, Triton Hero",
+    "Training Grounds",
+    "Tropical Island",
+    "Verdant Catacombs",
+    "Voice of Victory",
+    "Voyaging Satyr",
+    "Walking Ballista",
+    "Wild Growth",
+    "Windswept Heath",
+    "Yavimaya Coast",
+    "Yoshimaru, Ever Faithful"
+  ],
+  "event": "Commander Wars VI @ Shiny Secrets (Tijuana, Baja California, Mexico)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90867&d=890089&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archdruid's Charm",
+      "count": 1
+    },
+    {
+      "name": "Avacyn's Pilgrim",
+      "count": 1
+    },
+    {
+      "name": "Badgermole Cub",
+      "count": 1
+    },
+    {
+      "name": "Biomancer's Familiar",
+      "count": 1
+    },
+    {
+      "name": "Birds of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Bloom Tender",
+      "count": 1
+    },
+    {
+      "name": "Borne Upon a Wind",
+      "count": 1
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Bountiful Promenade",
+      "count": 1
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 1
+    },
+    {
+      "name": "Brightglass Gearhulk",
+      "count": 1
+    },
+    {
+      "name": "Brigid, Clachan's Heart",
+      "count": 1
+    },
+    {
+      "name": "Chord of Calling",
+      "count": 1
+    },
+    {
+      "name": "Cloud of Faeries",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Cryptolith Rite",
+      "count": 1
+    },
+    {
+      "name": "Delighted Halfling",
+      "count": 1
+    },
+    {
+      "name": "Derevi, Empyrial Tactician",
+      "count": 1
+    },
+    {
+      "name": "Devoted Druid",
+      "count": 1
+    },
+    {
+      "name": "Elvish Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Emerald Charm",
+      "count": 1
+    },
+    {
+      "name": "Emergence Zone",
+      "count": 1
+    },
+    {
+      "name": "Emiel the Blessed",
+      "count": 1
+    },
+    {
+      "name": "Enduring Vitality",
+      "count": 1
+    },
+    {
+      "name": "Esper Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Eternal Witness",
+      "count": 1
+    },
+    {
+      "name": "Expedition Map",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Finale of Devastation",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Cradle",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Gleaming Splendor",
+      "count": 1
+    },
+    {
+      "name": "Green Sun's Zenith",
+      "count": 1
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 1
+    },
+    {
+      "name": "Hengegate Pathway",
+      "count": 1
+    },
+    {
+      "name": "Hidden Strings",
+      "count": 1
+    },
+    {
+      "name": "High Fae Trickster",
+      "count": 1
+    },
+    {
+      "name": "Hydroelectric Specimen",
+      "count": 1
+    },
+    {
+      "name": "Into the Flood Maw",
+      "count": 1
+    },
+    {
+      "name": "Jennifer Walters",
+      "count": 1
+    },
+    {
+      "name": "Kinnan, Bonder Prodigy",
+      "count": 1
+    },
+    {
+      "name": "Kutzil, Malamet Exemplar",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Machine God's Effigy",
+      "count": 1
+    },
+    {
+      "name": "Magus of the Candelabra",
+      "count": 1
+    },
+    {
+      "name": "Mana Confluence",
+      "count": 1
+    },
+    {
+      "name": "Minamo, School at Water's Edge",
+      "count": 1
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 1
+    },
+    {
+      "name": "Misdirection",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Mockingbird",
+      "count": 1
+    },
+    {
+      "name": "Mox Amber",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 1
+    },
+    {
+      "name": "Mystic Remora",
+      "count": 1
+    },
+    {
+      "name": "Nature's Chosen",
+      "count": 1
+    },
+    {
+      "name": "Nature's Rhythm",
+      "count": 1
+    },
+    {
+      "name": "Noble Hierarch",
+      "count": 1
+    },
+    {
+      "name": "Oboro Breezecaller",
+      "count": 1
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Pact of Negation",
+      "count": 1
+    },
+    {
+      "name": "Rejuvenating Springs",
+      "count": 1
+    },
+    {
+      "name": "Rhystic Study",
+      "count": 1
+    },
+    {
+      "name": "Sea of Clouds",
+      "count": 1
+    },
+    {
+      "name": "Seedborn Muse",
+      "count": 1
+    },
+    {
+      "name": "Sevinne's Reclamation",
+      "count": 1
+    },
+    {
+      "name": "Shang-Chi, Master of Kung Fu",
+      "count": 1
+    },
+    {
+      "name": "Shifting Woodland",
+      "count": 1
+    },
+    {
+      "name": "Silence",
+      "count": 1
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Sowing Mycospawn",
+      "count": 1
+    },
+    {
+      "name": "Springheart Nantuko",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Starting Town",
+      "count": 1
+    },
+    {
+      "name": "Stone-Seeder Hierophant",
+      "count": 1
+    },
+    {
+      "name": "Swan Song",
+      "count": 1
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 1
+    },
+    {
+      "name": "Sylvan Scrying",
+      "count": 1
+    },
+    {
+      "name": "Talon Gates of Madara",
+      "count": 1
+    },
+    {
+      "name": "Temple Garden",
+      "count": 1
+    },
+    {
+      "name": "The Cabbage Merchant",
+      "count": 1
+    },
+    {
+      "name": "The Queen of Dale",
+      "count": 1
+    },
+    {
+      "name": "Training Grounds",
+      "count": 1
+    },
+    {
+      "name": "Tropical Island",
+      "count": 1
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 1
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 1
+    },
+    {
+      "name": "Voyaging Satyr",
+      "count": 1
+    },
+    {
+      "name": "Walking Ballista",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 1
+    },
+    {
+      "name": "Yavimaya Coast",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Thrasios, Triton Hero",
+      "count": 1
+    },
+    {
+      "name": "Yoshimaru, Ever Faithful",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "ae79cab50729e038",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 47,
+      "U": 24,
+      "W": 15
+    },
+    "sourceCounts": {
+      "G": 9,
+      "W": 5,
+      "U": 8,
+      "C": 1
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Boseiju, Who Endures",
+        "count": 1
+      },
+      {
+        "name": "Bountiful Promenade",
+        "count": 1
+      },
+      {
+        "name": "Breeding Pool",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 98,
+      "totalCardCount": 98,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Misdirection"
+}

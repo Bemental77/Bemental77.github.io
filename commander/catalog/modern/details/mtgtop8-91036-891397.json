@@ -1,0 +1,213 @@
+{
+  "id": "mtgtop8-91036-891397",
+  "format": "modern",
+  "name": "Cosmogoyf",
+  "archetype": "Cosmogoyf",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-major-events"
+  ],
+  "cardNames": [
+    "Blackcleave Cliffs",
+    "Blooming Marsh",
+    "Boseiju, Who Endures",
+    "Cavern of Souls",
+    "Chancellor of the Dross",
+    "Copperline Gorge",
+    "Cosmogoyf",
+    "Darkbore Pathway",
+    "Devourer of Destiny",
+    "Forest",
+    "Gemstone Caverns",
+    "Gemstone Mine",
+    "Inquisition of Kozilek",
+    "Mountain",
+    "Natural State",
+    "Plunge into Darkness",
+    "Providence",
+    "Serum Powder",
+    "Sickening Shoal",
+    "Specter's Shriek",
+    "Spoils of the Vault",
+    "Summoner's Pact",
+    "Swamp",
+    "Temur Battle Rage",
+    "Thud",
+    "Veil of Summer",
+    "Vexing Bauble"
+  ],
+  "event": "MTGO RC Qualifier",
+  "date": "2026-09-19",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91036&d=891397&f=MO",
+  "mainboard": [
+    {
+      "name": "Blackcleave Cliffs",
+      "count": 4
+    },
+    {
+      "name": "Blooming Marsh",
+      "count": 4
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Chancellor of the Dross",
+      "count": 4
+    },
+    {
+      "name": "Copperline Gorge",
+      "count": 4
+    },
+    {
+      "name": "Cosmogoyf",
+      "count": 4
+    },
+    {
+      "name": "Darkbore Pathway",
+      "count": 1
+    },
+    {
+      "name": "Devourer of Destiny",
+      "count": 4
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 4
+    },
+    {
+      "name": "Gemstone Mine",
+      "count": 4
+    },
+    {
+      "name": "Inquisition of Kozilek",
+      "count": 4
+    },
+    {
+      "name": "Plunge into Darkness",
+      "count": 4
+    },
+    {
+      "name": "Providence",
+      "count": 1
+    },
+    {
+      "name": "Serum Powder",
+      "count": 4
+    },
+    {
+      "name": "Specter's Shriek",
+      "count": 2
+    },
+    {
+      "name": "Spoils of the Vault",
+      "count": 4
+    },
+    {
+      "name": "Summoner's Pact",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Temur Battle Rage",
+      "count": 1
+    },
+    {
+      "name": "Thud",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Natural State",
+      "count": 2
+    },
+    {
+      "name": "Sickening Shoal",
+      "count": 4
+    },
+    {
+      "name": "Veil of Summer",
+      "count": 4
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "013bebb9d8775d7e",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 30,
+      "G": 4,
+      "C": 8,
+      "W": 2,
+      "R": 5
+    },
+    "sourceCounts": {
+      "B": 10,
+      "R": 8,
+      "G": 9
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Blackcleave Cliffs",
+        "count": 4
+      },
+      {
+        "name": "Blooming Marsh",
+        "count": 4
+      },
+      {
+        "name": "Copperline Gorge",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Chancellor of the Dross"
+}

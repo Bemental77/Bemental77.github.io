@@ -1,0 +1,227 @@
+{
+  "id": "mtgtop8-90427-886363",
+  "format": "pioneer",
+  "name": "Selesnya Company",
+  "archetype": "Selesnya Company",
+  "colors": [
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Anafenza, Unyielding Lineage",
+    "Arachne, Psionic Weaver",
+    "Archon of Emeria",
+    "Aven Interrupter",
+    "Branchloft Pathway",
+    "Brushland",
+    "Collected Company",
+    "Damping Sphere",
+    "Destroy Evil",
+    "Eiganjo, Seat of the Empire",
+    "Elvish Mystic",
+    "Enduring Innocence",
+    "Forest",
+    "Kellan, Daring Traveler",
+    "Knight of Autumn",
+    "Knockout Blow",
+    "Llanowar Elves",
+    "Plains",
+    "Political Triumph",
+    "Razorverge Thicket",
+    "Rest in Peace",
+    "Settle the Wreckage",
+    "Sheltered by Ghosts",
+    "Skyclave Apparition",
+    "Surrak, Elusive Hunter",
+    "Temple Garden",
+    "Thalia, Guardian of Thraben",
+    "Tyvar, the Pummeler",
+    "Voice of Resurgence",
+    "Wedding Announcement",
+    "Werefox Bodyguard"
+  ],
+  "event": "1º Etapa - Liga Praia 2026.2 @ Caverna Do Dragão (Recife, Brazil)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90427&d=886363&f=PI",
+  "mainboard": [
+    {
+      "name": "Arachne, Psionic Weaver",
+      "count": 1
+    },
+    {
+      "name": "Archon of Emeria",
+      "count": 4
+    },
+    {
+      "name": "Aven Interrupter",
+      "count": 4
+    },
+    {
+      "name": "Branchloft Pathway",
+      "count": 4
+    },
+    {
+      "name": "Brushland",
+      "count": 4
+    },
+    {
+      "name": "Collected Company",
+      "count": 4
+    },
+    {
+      "name": "Eiganjo, Seat of the Empire",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 4
+    },
+    {
+      "name": "Enduring Innocence",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Kellan, Daring Traveler",
+      "count": 2
+    },
+    {
+      "name": "Knight of Autumn",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 3
+    },
+    {
+      "name": "Razorverge Thicket",
+      "count": 4
+    },
+    {
+      "name": "Skyclave Apparition",
+      "count": 4
+    },
+    {
+      "name": "Temple Garden",
+      "count": 4
+    },
+    {
+      "name": "Thalia, Guardian of Thraben",
+      "count": 3
+    },
+    {
+      "name": "Tyvar, the Pummeler",
+      "count": 1
+    },
+    {
+      "name": "Voice of Resurgence",
+      "count": 1
+    },
+    {
+      "name": "Werefox Bodyguard",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Anafenza, Unyielding Lineage",
+      "count": 1
+    },
+    {
+      "name": "Damping Sphere",
+      "count": 1
+    },
+    {
+      "name": "Destroy Evil",
+      "count": 2
+    },
+    {
+      "name": "Knockout Blow",
+      "count": 1
+    },
+    {
+      "name": "Political Triumph",
+      "count": 1
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 2
+    },
+    {
+      "name": "Settle the Wreckage",
+      "count": 1
+    },
+    {
+      "name": "Sheltered by Ghosts",
+      "count": 1
+    },
+    {
+      "name": "Surrak, Elusive Hunter",
+      "count": 2
+    },
+    {
+      "name": "Wedding Announcement",
+      "count": 2
+    },
+    {
+      "name": "Werefox Bodyguard",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "bba068a398243a9e",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 40,
+      "G": 18
+    },
+    "sourceCounts": {
+      "G": 13,
+      "W": 16
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Branchloft Pathway",
+        "count": 4
+      },
+      {
+        "name": "Brushland",
+        "count": 4
+      },
+      {
+        "name": "Razorverge Thicket",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Collected Company"
+}

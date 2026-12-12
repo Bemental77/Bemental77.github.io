@@ -1,0 +1,227 @@
+{
+  "id": "mtgtop8-91557-895246",
+  "format": "pauper",
+  "name": "Esper Ephemerate",
+  "archetype": "Esper Ephemerate",
+  "colors": [
+    "B",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Den",
+    "Annul",
+    "Archaeomancer",
+    "Arms of Hadar",
+    "Baleful Strix",
+    "Bender's Waterskin",
+    "Contaminated Aquifer",
+    "Counterspell",
+    "Cut Down",
+    "Dispatch",
+    "Dispel",
+    "Duress",
+    "Envelop",
+    "Ephemerate",
+    "Giant's Boulder",
+    "Hydroblast",
+    "Idyllic Beachfront",
+    "Island",
+    "Lórien Revealed",
+    "Mistvault Bridge",
+    "Mulldrifter",
+    "Murmuring Mystic",
+    "Nihil Spellbomb",
+    "Plains",
+    "Preordain",
+    "Razortide Bridge",
+    "Refurbished Familiar",
+    "Seat of the Synod",
+    "Suffocating Fumes",
+    "Swamp",
+    "Vault of Whispers"
+  ],
+  "event": "Israel Nationals 2026 @ Freak (Tel Aviv, Israel)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91557&d=895246&f=PAU",
+  "mainboard": [
+    {
+      "name": "Ancient Den",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 3
+    },
+    {
+      "name": "Baleful Strix",
+      "count": 4
+    },
+    {
+      "name": "Bender's Waterskin",
+      "count": 3
+    },
+    {
+      "name": "Contaminated Aquifer",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 4
+    },
+    {
+      "name": "Cut Down",
+      "count": 2
+    },
+    {
+      "name": "Dispatch",
+      "count": 4
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Ephemerate",
+      "count": 4
+    },
+    {
+      "name": "Giant's Boulder",
+      "count": 2
+    },
+    {
+      "name": "Idyllic Beachfront",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 4
+    },
+    {
+      "name": "Mistvault Bridge",
+      "count": 4
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 3
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 2
+    },
+    {
+      "name": "Razortide Bridge",
+      "count": 3
+    },
+    {
+      "name": "Refurbished Familiar",
+      "count": 3
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 3
+    },
+    {
+      "name": "Suffocating Fumes",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 3
+    },
+    {
+      "name": "Arms of Hadar",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Envelop",
+      "count": 2
+    },
+    {
+      "name": "Hydroblast",
+      "count": 4
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "86ada19d3b73fd68",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 33,
+      "B": 10,
+      "W": 8
+    },
+    "sourceCounts": {
+      "W": 6,
+      "B": 8,
+      "U": 14
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mistvault Bridge",
+        "count": 4
+      },
+      {
+        "name": "Razortide Bridge",
+        "count": 3
+      },
+      {
+        "name": "Seat of the Synod",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 25,
+      "totalCardCount": 25,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lórien Revealed"
+}

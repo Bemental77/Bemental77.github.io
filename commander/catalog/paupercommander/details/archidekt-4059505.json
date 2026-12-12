@@ -1,0 +1,497 @@
+{
+  "id": "archidekt-4059505",
+  "format": "paupercommander",
+  "name": "Hallar Pauper Kicker",
+  "archetype": "Hallar Pauper Kicker",
+  "colors": [
+    "C",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Ancient Animus",
+    "Arbor Armament",
+    "Arcane Signet",
+    "Ash Barrens",
+    "Bonder's Ornament",
+    "Burst Lightning",
+    "Burst of Strength",
+    "Cave of Temptation",
+    "Citanul Woodreaders",
+    "Colossal Growth",
+    "Command Tower",
+    "Cosmotronic Wave",
+    "Courage in Crisis",
+    "Crimson Fleet Commodore",
+    "Crown-Hunter Hireling",
+    "Cultivate",
+    "Deepwood Denizen",
+    "Entourage of Trest",
+    "Everflowing Chalice",
+    "Evolving Wilds",
+    "Farseek",
+    "Ferocity",
+    "Forced Adaptation",
+    "Forest",
+    "Forge of Heroes",
+    "Forgotten Cave",
+    "Gaea's Gift",
+    "Ghitu Chronicler",
+    "Goblin Anarchomancer",
+    "Goblin Bushwhacker",
+    "Grow from the Ashes",
+    "Gruul Guildgate",
+    "Gruul Turf",
+    "Hallar, the Firefletcher",
+    "Harrow",
+    "Highland Forest",
+    "Hunt the Weak",
+    "Kavu Primarch",
+    "Keldon Overseer",
+    "Kodama's Reach",
+    "Master Chef",
+    "Mold Shambler",
+    "Mountain",
+    "Mutant's Prey",
+    "Nature's Lore",
+    "New Horizons",
+    "Opal Palace",
+    "Oran-Rief Recluse",
+    "Overload",
+    "Path of Ancestry",
+    "Pincer Spider",
+    "Predatory Hunger",
+    "Primal Growth",
+    "Rabid Bite",
+    "Racers' Ring",
+    "Ram Through",
+    "Rampant Growth",
+    "Ranger's Guile",
+    "Return to Nature",
+    "Rolling Thunder",
+    "Rugged Highlands",
+    "Savage Offensive",
+    "Scaretiller",
+    "Scorching Lava",
+    "Shivan Fire",
+    "Skitter of Lizards",
+    "Slippery Karst",
+    "Smoldering Crater",
+    "Snake Umbra",
+    "Snakeskin Veil",
+    "Soul's Might",
+    "Staunch Throneguard",
+    "Tamiyo's Safekeeping",
+    "Terramorphic Expanse",
+    "Three Visits",
+    "Thrill of Possibility",
+    "Tocasia's Dig Site",
+    "Torch Slinger",
+    "Tormenting Voice",
+    "Tranquil Thicket",
+    "Village Elder",
+    "Vines of Vastwood",
+    "Withstand Death",
+    "Wooded Ridgeline"
+  ],
+  "event": "Archidekt",
+  "date": "2023-02-27",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4059505",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Ancient Animus",
+      "count": 1
+    },
+    {
+      "name": "Arbor Armament",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Burst Lightning",
+      "count": 1
+    },
+    {
+      "name": "Burst of Strength",
+      "count": 1
+    },
+    {
+      "name": "Cave of Temptation",
+      "count": 1
+    },
+    {
+      "name": "Citanul Woodreaders",
+      "count": 1
+    },
+    {
+      "name": "Colossal Growth",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Cosmotronic Wave",
+      "count": 1
+    },
+    {
+      "name": "Courage in Crisis",
+      "count": 1
+    },
+    {
+      "name": "Crimson Fleet Commodore",
+      "count": 1
+    },
+    {
+      "name": "Crown-Hunter Hireling",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Deepwood Denizen",
+      "count": 1
+    },
+    {
+      "name": "Entourage of Trest",
+      "count": 1
+    },
+    {
+      "name": "Everflowing Chalice",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Farseek",
+      "count": 1
+    },
+    {
+      "name": "Ferocity",
+      "count": 1
+    },
+    {
+      "name": "Forced Adaptation",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 12
+    },
+    {
+      "name": "Forge of Heroes",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Gift",
+      "count": 1
+    },
+    {
+      "name": "Ghitu Chronicler",
+      "count": 1
+    },
+    {
+      "name": "Goblin Anarchomancer",
+      "count": 1
+    },
+    {
+      "name": "Goblin Bushwhacker",
+      "count": 1
+    },
+    {
+      "name": "Grow from the Ashes",
+      "count": 1
+    },
+    {
+      "name": "Gruul Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Gruul Turf",
+      "count": 1
+    },
+    {
+      "name": "Harrow",
+      "count": 1
+    },
+    {
+      "name": "Highland Forest",
+      "count": 1
+    },
+    {
+      "name": "Hunt the Weak",
+      "count": 1
+    },
+    {
+      "name": "Kavu Primarch",
+      "count": 1
+    },
+    {
+      "name": "Keldon Overseer",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Master Chef",
+      "count": 1
+    },
+    {
+      "name": "Mold Shambler",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 5
+    },
+    {
+      "name": "Mutant's Prey",
+      "count": 1
+    },
+    {
+      "name": "Nature's Lore",
+      "count": 1
+    },
+    {
+      "name": "New Horizons",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Oran-Rief Recluse",
+      "count": 1
+    },
+    {
+      "name": "Overload",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Pincer Spider",
+      "count": 1
+    },
+    {
+      "name": "Predatory Hunger",
+      "count": 1
+    },
+    {
+      "name": "Primal Growth",
+      "count": 1
+    },
+    {
+      "name": "Rabid Bite",
+      "count": 1
+    },
+    {
+      "name": "Racers' Ring",
+      "count": 1
+    },
+    {
+      "name": "Ram Through",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Ranger's Guile",
+      "count": 1
+    },
+    {
+      "name": "Return to Nature",
+      "count": 1
+    },
+    {
+      "name": "Rolling Thunder",
+      "count": 1
+    },
+    {
+      "name": "Rugged Highlands",
+      "count": 1
+    },
+    {
+      "name": "Savage Offensive",
+      "count": 1
+    },
+    {
+      "name": "Scaretiller",
+      "count": 1
+    },
+    {
+      "name": "Scorching Lava",
+      "count": 1
+    },
+    {
+      "name": "Shivan Fire",
+      "count": 1
+    },
+    {
+      "name": "Skitter of Lizards",
+      "count": 1
+    },
+    {
+      "name": "Slippery Karst",
+      "count": 1
+    },
+    {
+      "name": "Smoldering Crater",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Soul's Might",
+      "count": 1
+    },
+    {
+      "name": "Staunch Throneguard",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Three Visits",
+      "count": 1
+    },
+    {
+      "name": "Thrill of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Tocasia's Dig Site",
+      "count": 1
+    },
+    {
+      "name": "Torch Slinger",
+      "count": 1
+    },
+    {
+      "name": "Tormenting Voice",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Village Elder",
+      "count": 1
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 1
+    },
+    {
+      "name": "Withstand Death",
+      "count": 1
+    },
+    {
+      "name": "Wooded Ridgeline",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Hallar, the Firefletcher",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Istarkano"
+  ],
+  "hash": "36717074883f9528",
+  "viewCount": 1648,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 19,
+      "G": 41
+    },
+    "sourceCounts": {
+      "C": 3,
+      "G": 20,
+      "R": 13
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 12
+      },
+      {
+        "name": "Mountain",
+        "count": 5
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 84,
+      "totalCardCount": 84,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Crown-Hunter Hireling"
+}

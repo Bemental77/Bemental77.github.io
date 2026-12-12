@@ -1,0 +1,507 @@
+{
+  "id": "archidekt-4501930",
+  "format": "paupercommander",
+  "name": "Pauper Commander: Tura",
+  "archetype": "Pauper Commander: Tura",
+  "colors": [
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aerial Boost",
+    "Aeronaut Cavalry",
+    "Aethertow",
+    "Air Marshal",
+    "Akrasan Squire",
+    "Ampryn Tactician",
+    "Arcane Signet",
+    "Argivian Phalanx",
+    "Ash Barrens",
+    "Aven Squire",
+    "Azorius Guildgate",
+    "Azorius Signet",
+    "Ballyrush Banneret",
+    "Basilica Guards",
+    "Basilisk Gate",
+    "Brainstorm",
+    "Brokers Hideout",
+    "Cancel",
+    "Captain's Call",
+    "Cenn's Enlistment",
+    "Citadel Gate",
+    "Command Tower",
+    "Commander's Sphere",
+    "Conclave Phalanx",
+    "Coordinated Barrage",
+    "Counterspell",
+    "Crown of Ascension",
+    "Crown of Awe",
+    "Daysquad Marshal",
+    "Distant Melody",
+    "Ephemeral Shields",
+    "Esper Panorama",
+    "Essence Scatter",
+    "Evolving Wilds",
+    "Flaming Fist",
+    "Gateway Plaza",
+    "Gempalm Avenger",
+    "Ghastly Discovery",
+    "Glacial Floodplain",
+    "Grassland Crusader",
+    "Grip of Amnesia",
+    "Heap Gate",
+    "Hindering Light",
+    "Island",
+    "Join the Ranks",
+    "Kithkin Zephyrnaut",
+    "Lofty Denial",
+    "Lonely Sandbar",
+    "Make Disappear",
+    "Meeting of Minds",
+    "Metathran Soldier",
+    "Mind Stone",
+    "Mine Excavation",
+    "Negate",
+    "Of One Mind",
+    "Omen of the Sun",
+    "Opal Caryatid",
+    "Path of Ancestry",
+    "Piety Charm",
+    "Plains",
+    "Raise the Alarm",
+    "Recruit the Worthy",
+    "Recruitment Drive",
+    "Rewind",
+    "Sea Gate",
+    "Search Party Captain",
+    "Secluded Steppe",
+    "See Beyond",
+    "Statute of Denial",
+    "Survivors' Encampment",
+    "Sworn Companions",
+    "Terramorphic Expanse",
+    "Thriving Heath",
+    "Thriving Isle",
+    "Tranquil Cove",
+    "Tura Kennerüd, Skyknight",
+    "Unified Strike",
+    "Unwind",
+    "Veteran Armorsmith",
+    "Veteran Swordsmith",
+    "Veteran's Powerblade",
+    "War Falcon",
+    "Weight of Conscience",
+    "Winged Words",
+    "Wyrm's Crossing Patrol",
+    "You're Confronted by Robbers"
+  ],
+  "event": "Archidekt",
+  "date": "2023-10-27",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4501930",
+  "mainboard": [
+    {
+      "name": "Aerial Boost",
+      "count": 1
+    },
+    {
+      "name": "Aeronaut Cavalry",
+      "count": 1
+    },
+    {
+      "name": "Aethertow",
+      "count": 1
+    },
+    {
+      "name": "Air Marshal",
+      "count": 1
+    },
+    {
+      "name": "Akrasan Squire",
+      "count": 1
+    },
+    {
+      "name": "Ampryn Tactician",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Argivian Phalanx",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Aven Squire",
+      "count": 1
+    },
+    {
+      "name": "Azorius Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Azorius Signet",
+      "count": 1
+    },
+    {
+      "name": "Ballyrush Banneret",
+      "count": 1
+    },
+    {
+      "name": "Basilica Guards",
+      "count": 1
+    },
+    {
+      "name": "Basilisk Gate",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Brokers Hideout",
+      "count": 1
+    },
+    {
+      "name": "Cancel",
+      "count": 1
+    },
+    {
+      "name": "Captain's Call",
+      "count": 1
+    },
+    {
+      "name": "Cenn's Enlistment",
+      "count": 1
+    },
+    {
+      "name": "Citadel Gate",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Conclave Phalanx",
+      "count": 1
+    },
+    {
+      "name": "Coordinated Barrage",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Crown of Ascension",
+      "count": 1
+    },
+    {
+      "name": "Crown of Awe",
+      "count": 1
+    },
+    {
+      "name": "Daysquad Marshal",
+      "count": 1
+    },
+    {
+      "name": "Distant Melody",
+      "count": 1
+    },
+    {
+      "name": "Ephemeral Shields",
+      "count": 1
+    },
+    {
+      "name": "Esper Panorama",
+      "count": 1
+    },
+    {
+      "name": "Essence Scatter",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Flaming Fist",
+      "count": 1
+    },
+    {
+      "name": "Gateway Plaza",
+      "count": 1
+    },
+    {
+      "name": "Gempalm Avenger",
+      "count": 1
+    },
+    {
+      "name": "Ghastly Discovery",
+      "count": 1
+    },
+    {
+      "name": "Glacial Floodplain",
+      "count": 1
+    },
+    {
+      "name": "Grassland Crusader",
+      "count": 1
+    },
+    {
+      "name": "Grip of Amnesia",
+      "count": 1
+    },
+    {
+      "name": "Heap Gate",
+      "count": 1
+    },
+    {
+      "name": "Hindering Light",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 8
+    },
+    {
+      "name": "Join the Ranks",
+      "count": 1
+    },
+    {
+      "name": "Kithkin Zephyrnaut",
+      "count": 1
+    },
+    {
+      "name": "Lofty Denial",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Make Disappear",
+      "count": 1
+    },
+    {
+      "name": "Meeting of Minds",
+      "count": 1
+    },
+    {
+      "name": "Metathran Soldier",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mine Excavation",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Of One Mind",
+      "count": 1
+    },
+    {
+      "name": "Omen of the Sun",
+      "count": 1
+    },
+    {
+      "name": "Opal Caryatid",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Piety Charm",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 8
+    },
+    {
+      "name": "Raise the Alarm",
+      "count": 1
+    },
+    {
+      "name": "Recruit the Worthy",
+      "count": 1
+    },
+    {
+      "name": "Recruitment Drive",
+      "count": 1
+    },
+    {
+      "name": "Rewind",
+      "count": 1
+    },
+    {
+      "name": "Sea Gate",
+      "count": 1
+    },
+    {
+      "name": "Search Party Captain",
+      "count": 1
+    },
+    {
+      "name": "Secluded Steppe",
+      "count": 1
+    },
+    {
+      "name": "See Beyond",
+      "count": 1
+    },
+    {
+      "name": "Statute of Denial",
+      "count": 1
+    },
+    {
+      "name": "Survivors' Encampment",
+      "count": 1
+    },
+    {
+      "name": "Sworn Companions",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thriving Heath",
+      "count": 1
+    },
+    {
+      "name": "Thriving Isle",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Cove",
+      "count": 1
+    },
+    {
+      "name": "Unified Strike",
+      "count": 1
+    },
+    {
+      "name": "Unwind",
+      "count": 1
+    },
+    {
+      "name": "Veteran Armorsmith",
+      "count": 1
+    },
+    {
+      "name": "Veteran Swordsmith",
+      "count": 1
+    },
+    {
+      "name": "Veteran's Powerblade",
+      "count": 1
+    },
+    {
+      "name": "War Falcon",
+      "count": 1
+    },
+    {
+      "name": "Weight of Conscience",
+      "count": 1
+    },
+    {
+      "name": "Winged Words",
+      "count": 1
+    },
+    {
+      "name": "Wyrm's Crossing Patrol",
+      "count": 1
+    },
+    {
+      "name": "You're Confronted by Robbers",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Tura Kennerüd, Skyknight",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Budget",
+    "Soldiers",
+    "Spellslinger",
+    "Tokens",
+    "by Dorkness_Unleashed"
+  ],
+  "hash": "fef94a0e0810caef",
+  "viewCount": 950,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 40,
+      "U": 26
+    },
+    "sourceCounts": {
+      "C": 3,
+      "U": 12,
+      "W": 12
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "U",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 8
+      },
+      {
+        "name": "Plains",
+        "count": 8
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 85,
+      "totalCardCount": 85,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Argivian Phalanx"
+}

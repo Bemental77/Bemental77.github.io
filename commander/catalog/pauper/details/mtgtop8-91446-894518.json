@@ -1,0 +1,222 @@
+{
+  "id": "mtgtop8-91446-894518",
+  "format": "pauper",
+  "name": "Boros Aggro",
+  "archetype": "Boros Aggro",
+  "colors": [
+    "B",
+    "C",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Den",
+    "Boros Garrison",
+    "Cleansing Wildfire",
+    "Dawnbringer Cleric",
+    "Dispatch",
+    "Galvanic Blast",
+    "Glint Hawk",
+    "Gorilla Shaman",
+    "Great Furnace",
+    "Journey to Nowhere",
+    "Kabira Crossroads",
+    "Kor Skyfisher",
+    "Lembas",
+    "Light of Hope",
+    "Lightning Bolt",
+    "Mountain",
+    "Plains",
+    "Prismatic Strands",
+    "Pursue the Past",
+    "Radiant Fountain",
+    "Ragged Short Spear",
+    "Red Elemental Blast",
+    "Relic of Progenitus",
+    "Return to Dust",
+    "Rustvale Bridge",
+    "Sneaky Snacker",
+    "Thraben Inspector",
+    "Vulshok Sorcerer",
+    "Wind-Scarred Crag"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91446&d=894518&f=PAU",
+  "mainboard": [
+    {
+      "name": "Ancient Den",
+      "count": 1
+    },
+    {
+      "name": "Boros Garrison",
+      "count": 1
+    },
+    {
+      "name": "Cleansing Wildfire",
+      "count": 3
+    },
+    {
+      "name": "Dispatch",
+      "count": 3
+    },
+    {
+      "name": "Galvanic Blast",
+      "count": 1
+    },
+    {
+      "name": "Glint Hawk",
+      "count": 4
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "Journey to Nowhere",
+      "count": 1
+    },
+    {
+      "name": "Kabira Crossroads",
+      "count": 3
+    },
+    {
+      "name": "Kor Skyfisher",
+      "count": 4
+    },
+    {
+      "name": "Lembas",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 4
+    },
+    {
+      "name": "Prismatic Strands",
+      "count": 1
+    },
+    {
+      "name": "Pursue the Past",
+      "count": 2
+    },
+    {
+      "name": "Radiant Fountain",
+      "count": 2
+    },
+    {
+      "name": "Ragged Short Spear",
+      "count": 4
+    },
+    {
+      "name": "Rustvale Bridge",
+      "count": 4
+    },
+    {
+      "name": "Sneaky Snacker",
+      "count": 4
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 4
+    },
+    {
+      "name": "Wind-Scarred Crag",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dawnbringer Cleric",
+      "count": 2
+    },
+    {
+      "name": "Gorilla Shaman",
+      "count": 4
+    },
+    {
+      "name": "Light of Hope",
+      "count": 1
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 3
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 1
+    },
+    {
+      "name": "Return to Dust",
+      "count": 1
+    },
+    {
+      "name": "Vulshok Sorcerer",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "061e101a3e1ebce9",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 14,
+      "W": 19,
+      "U": 4,
+      "B": 4
+    },
+    "sourceCounts": {
+      "W": 14,
+      "R": 11,
+      "C": 2
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 4
+      },
+      {
+        "name": "Plains",
+        "count": 4
+      },
+      {
+        "name": "Rustvale Bridge",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Prismatic Strands"
+}

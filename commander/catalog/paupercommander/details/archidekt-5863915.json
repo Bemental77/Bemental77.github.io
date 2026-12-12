@@ -1,0 +1,449 @@
+{
+  "id": "archidekt-5863915",
+  "format": "paupercommander",
+  "name": "Kutzil",
+  "archetype": "Kutzil",
+  "colors": [
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ainok Bond-Kin",
+    "Aven Skirmisher",
+    "Battle Screech",
+    "Blossoming Sands",
+    "Brass Knuckles",
+    "Broken Wings",
+    "Captivating Cave",
+    "Charge",
+    "Colossal Dreadmaw",
+    "Command Tower",
+    "Commune with Nature",
+    "Crystal Grotto",
+    "Deathbloom Gardener",
+    "Destroy Evil",
+    "Disenchant",
+    "Elven Farsight",
+    "Ent's Fury",
+    "Esquire of the King",
+    "Explore",
+    "Farseek",
+    "Fertile Thicket",
+    "Fierce Empath",
+    "Fog of War",
+    "Forest",
+    "Gavony Silversmith",
+    "Generous Gift",
+    "Gift of Paradise",
+    "Goldvein Pick",
+    "Haze of Pollen",
+    "Healer's Hawk",
+    "Inspired Charge",
+    "Inspiring Overseer",
+    "Ironpaw Aspirant",
+    "Ironshell Beetle",
+    "Jewel Thief",
+    "Jukai Preserver",
+    "Knighted Myr",
+    "Kutzil, Malamet Exemplar",
+    "Leaf Gilder",
+    "Lembas",
+    "Llanowar Scout",
+    "Loran's Escape",
+    "Malamet Veteran",
+    "Miner's Guidewing",
+    "Most Wanted",
+    "Nissa's Pilgrimage",
+    "Now for Wrath, Now for Ruin!",
+    "Opal Palace",
+    "Ornithopter",
+    "Over the Edge",
+    "Painted Bluffs",
+    "Palace Sentinels",
+    "Parhelion Patrol",
+    "Petrify",
+    "Plains",
+    "Prying Blade",
+    "Recommission",
+    "Rust Goliath",
+    "Selesnya Guildgate",
+    "Shelter",
+    "Siege Wurm",
+    "Sigiled Sentinel",
+    "Skyshroud Claim",
+    "Social Climber",
+    "Speakeasy Server",
+    "Spectral Grasp",
+    "Sunblade Angel",
+    "Supply Runners",
+    "Take Heart",
+    "Thought Vessel",
+    "Thraben Inspector",
+    "Ulamog's Crusher",
+    "Urban Utopia",
+    "Walk with the Ancestors",
+    "Warded Battlements",
+    "Westfold Rider"
+  ],
+  "event": "Archidekt",
+  "date": "2023-11-15",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5863915",
+  "mainboard": [
+    {
+      "name": "Ainok Bond-Kin",
+      "count": 1
+    },
+    {
+      "name": "Aven Skirmisher",
+      "count": 1
+    },
+    {
+      "name": "Battle Screech",
+      "count": 1
+    },
+    {
+      "name": "Blossoming Sands",
+      "count": 1
+    },
+    {
+      "name": "Brass Knuckles",
+      "count": 1
+    },
+    {
+      "name": "Broken Wings",
+      "count": 1
+    },
+    {
+      "name": "Captivating Cave",
+      "count": 1
+    },
+    {
+      "name": "Charge",
+      "count": 1
+    },
+    {
+      "name": "Colossal Dreadmaw",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commune with Nature",
+      "count": 1
+    },
+    {
+      "name": "Crystal Grotto",
+      "count": 1
+    },
+    {
+      "name": "Deathbloom Gardener",
+      "count": 1
+    },
+    {
+      "name": "Destroy Evil",
+      "count": 1
+    },
+    {
+      "name": "Disenchant",
+      "count": 1
+    },
+    {
+      "name": "Elven Farsight",
+      "count": 1
+    },
+    {
+      "name": "Ent's Fury",
+      "count": 1
+    },
+    {
+      "name": "Esquire of the King",
+      "count": 1
+    },
+    {
+      "name": "Explore",
+      "count": 1
+    },
+    {
+      "name": "Farseek",
+      "count": 1
+    },
+    {
+      "name": "Fertile Thicket",
+      "count": 1
+    },
+    {
+      "name": "Fierce Empath",
+      "count": 1
+    },
+    {
+      "name": "Fog of War",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 13
+    },
+    {
+      "name": "Gavony Silversmith",
+      "count": 1
+    },
+    {
+      "name": "Generous Gift",
+      "count": 1
+    },
+    {
+      "name": "Gift of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Haze of Pollen",
+      "count": 1
+    },
+    {
+      "name": "Healer's Hawk",
+      "count": 1
+    },
+    {
+      "name": "Inspired Charge",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Overseer",
+      "count": 1
+    },
+    {
+      "name": "Ironpaw Aspirant",
+      "count": 1
+    },
+    {
+      "name": "Ironshell Beetle",
+      "count": 1
+    },
+    {
+      "name": "Jewel Thief",
+      "count": 1
+    },
+    {
+      "name": "Jukai Preserver",
+      "count": 1
+    },
+    {
+      "name": "Knighted Myr",
+      "count": 1
+    },
+    {
+      "name": "Leaf Gilder",
+      "count": 1
+    },
+    {
+      "name": "Lembas",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Scout",
+      "count": 1
+    },
+    {
+      "name": "Loran's Escape",
+      "count": 1
+    },
+    {
+      "name": "Malamet Veteran",
+      "count": 1
+    },
+    {
+      "name": "Miner's Guidewing",
+      "count": 1
+    },
+    {
+      "name": "Most Wanted",
+      "count": 1
+    },
+    {
+      "name": "Nissa's Pilgrimage",
+      "count": 1
+    },
+    {
+      "name": "Now for Wrath, Now for Ruin!",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter",
+      "count": 1
+    },
+    {
+      "name": "Over the Edge",
+      "count": 1
+    },
+    {
+      "name": "Painted Bluffs",
+      "count": 1
+    },
+    {
+      "name": "Palace Sentinels",
+      "count": 1
+    },
+    {
+      "name": "Parhelion Patrol",
+      "count": 1
+    },
+    {
+      "name": "Petrify",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 13
+    },
+    {
+      "name": "Prying Blade",
+      "count": 1
+    },
+    {
+      "name": "Recommission",
+      "count": 1
+    },
+    {
+      "name": "Rust Goliath",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Shelter",
+      "count": 1
+    },
+    {
+      "name": "Siege Wurm",
+      "count": 1
+    },
+    {
+      "name": "Sigiled Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Skyshroud Claim",
+      "count": 1
+    },
+    {
+      "name": "Social Climber",
+      "count": 1
+    },
+    {
+      "name": "Speakeasy Server",
+      "count": 1
+    },
+    {
+      "name": "Spectral Grasp",
+      "count": 1
+    },
+    {
+      "name": "Sunblade Angel",
+      "count": 1
+    },
+    {
+      "name": "Supply Runners",
+      "count": 1
+    },
+    {
+      "name": "Take Heart",
+      "count": 1
+    },
+    {
+      "name": "Thought Vessel",
+      "count": 1
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 1
+    },
+    {
+      "name": "Ulamog's Crusher",
+      "count": 1
+    },
+    {
+      "name": "Urban Utopia",
+      "count": 1
+    },
+    {
+      "name": "Walk with the Ancestors",
+      "count": 1
+    },
+    {
+      "name": "Warded Battlements",
+      "count": 1
+    },
+    {
+      "name": "Westfold Rider",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Kutzil, Malamet Exemplar",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Fortyonehertz"
+  ],
+  "hash": "557c5ce82e2d59fa",
+  "viewCount": 3490,
+  "manaProfile": {
+    "colors": [
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 33,
+      "G": 28
+    },
+    "sourceCounts": {
+      "G": 16,
+      "W": 15
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 13
+      },
+      {
+        "name": "Plains",
+        "count": 13
+      },
+      {
+        "name": "Blossoming Sands",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 75,
+      "totalCardCount": 75,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Rust Goliath"
+}

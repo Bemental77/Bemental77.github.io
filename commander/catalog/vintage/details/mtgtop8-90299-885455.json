@@ -1,0 +1,295 @@
+{
+  "id": "mtgtop8-90299-885455",
+  "format": "vintage",
+  "name": "Oath of Druids",
+  "archetype": "Oath of Druids",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrupt Decay",
+    "Ancestral Recall",
+    "Ancient Tomb",
+    "Atraxa, Grand Unifier",
+    "Black Lotus",
+    "Boseiju, Who Endures",
+    "Brainstorm",
+    "Consign to Memory",
+    "Demonic Tutor",
+    "Flash",
+    "Flusterstorm",
+    "Forbidden Orchard",
+    "Force of Negation",
+    "Force of Vigor",
+    "Force of Will",
+    "Gaea's Blessing",
+    "Gitaxian Probe",
+    "Island",
+    "Mental Misstep",
+    "Mindbreak Trap",
+    "Misty Rainforest",
+    "Mox Emerald",
+    "Mox Jet",
+    "Mox Pearl",
+    "Mox Ruby",
+    "Mox Sapphire",
+    "Null Rod",
+    "Oath of Druids",
+    "Oko, Thief of Crowns",
+    "Polluted Delta",
+    "Scalding Tarn",
+    "Show and Tell",
+    "Soul-Guide Lantern",
+    "Spell Pierce",
+    "Thoughtseize",
+    "Time Walk",
+    "Tropical Island",
+    "Underground Sea",
+    "Vampiric Tutor",
+    "Veil of Summer"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 12,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90299&d=885455&f=VI",
+  "mainboard": [
+    {
+      "name": "Ancestral Recall",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Atraxa, Grand Unifier",
+      "count": 4
+    },
+    {
+      "name": "Black Lotus",
+      "count": 1
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 3
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Demonic Tutor",
+      "count": 1
+    },
+    {
+      "name": "Flash",
+      "count": 1
+    },
+    {
+      "name": "Forbidden Orchard",
+      "count": 4
+    },
+    {
+      "name": "Force of Negation",
+      "count": 4
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Gaea's Blessing",
+      "count": 1
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 3
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Mox Emerald",
+      "count": 1
+    },
+    {
+      "name": "Mox Jet",
+      "count": 1
+    },
+    {
+      "name": "Mox Pearl",
+      "count": 1
+    },
+    {
+      "name": "Mox Ruby",
+      "count": 1
+    },
+    {
+      "name": "Mox Sapphire",
+      "count": 1
+    },
+    {
+      "name": "Null Rod",
+      "count": 2
+    },
+    {
+      "name": "Oath of Druids",
+      "count": 4
+    },
+    {
+      "name": "Oko, Thief of Crowns",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Show and Tell",
+      "count": 3
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 1
+    },
+    {
+      "name": "Time Walk",
+      "count": 1
+    },
+    {
+      "name": "Tropical Island",
+      "count": 3
+    },
+    {
+      "name": "Underground Sea",
+      "count": 2
+    },
+    {
+      "name": "Vampiric Tutor",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrupt Decay",
+      "count": 3
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 1
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 1
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 3
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 1
+    },
+    {
+      "name": "Null Rod",
+      "count": 1
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 4
+    },
+    {
+      "name": "Veil of Summer",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "908314763b5f1e66",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 10,
+      "W": 4,
+      "U": 35,
+      "B": 7
+    },
+    "sourceCounts": {
+      "C": 1,
+      "G": 6,
+      "U": 6,
+      "B": 2
+    },
+    "landCount": 17,
+    "predominantColors": [
+      "G",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forbidden Orchard",
+        "count": 4
+      },
+      {
+        "name": "Boseiju, Who Endures",
+        "count": 3
+      },
+      {
+        "name": "Tropical Island",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 25,
+      "totalCardCount": 34,
+      "unresolvedCardNames": [
+        "Ancestral Recall",
+        "Black Lotus",
+        "Flash",
+        "Mox Emerald",
+        "Mox Jet",
+        "Mox Pearl",
+        "Mox Ruby",
+        "Mox Sapphire",
+        "Time Walk"
+      ],
+      "complete": false
+    }
+  },
+  "artCard": "Atraxa, Grand Unifier"
+}

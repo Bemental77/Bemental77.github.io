@@ -1,0 +1,256 @@
+{
+  "id": "mtgtop8-90798-889477",
+  "format": "pioneer",
+  "name": "UR Aggro",
+  "archetype": "UR Aggro",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Agatha's Soul Cauldron",
+    "Agna Qel'a",
+    "Anger of the Gods",
+    "Annul",
+    "Ashiok, Dream Render",
+    "Brazen Borrower",
+    "Disdainful Stroke",
+    "Fear of Missing Out",
+    "Fire Magic",
+    "Gandalf, Goblins' Bane",
+    "Into the Flood Maw",
+    "Island",
+    "Jadzi, Steward of Fate",
+    "Kid Loki",
+    "Lightning Axe",
+    "Marauding Mako",
+    "Mountain",
+    "Mutavault",
+    "Mystical Dispute",
+    "Otawara, Soaring City",
+    "Proft's Eidetic Memory",
+    "Quantum Riddler",
+    "Ral, Crackling Wit",
+    "Rending Volley",
+    "Riverglide Pathway",
+    "Riverpyre Verge",
+    "Sokenzan, Crucible of Defiance",
+    "Spell Pierce",
+    "Spell Snare",
+    "Spirebluff Canal",
+    "Steam Vents",
+    "Torch the Tower",
+    "Unable to Scream",
+    "Vivi Ornitier",
+    "Voldaren Thrillseeker",
+    "Winternight Stories"
+  ],
+  "event": "Online 26th @ Pioneer Spark!!",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90798&d=889477&f=PI",
+  "mainboard": [
+    {
+      "name": "Agatha's Soul Cauldron",
+      "count": 4
+    },
+    {
+      "name": "Agna Qel'a",
+      "count": 1
+    },
+    {
+      "name": "Fear of Missing Out",
+      "count": 4
+    },
+    {
+      "name": "Gandalf, Goblins' Bane",
+      "count": 1
+    },
+    {
+      "name": "Into the Flood Maw",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 3
+    },
+    {
+      "name": "Jadzi, Steward of Fate",
+      "count": 3
+    },
+    {
+      "name": "Kid Loki",
+      "count": 2
+    },
+    {
+      "name": "Lightning Axe",
+      "count": 1
+    },
+    {
+      "name": "Marauding Mako",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 2
+    },
+    {
+      "name": "Mutavault",
+      "count": 1
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Proft's Eidetic Memory",
+      "count": 4
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 2
+    },
+    {
+      "name": "Riverglide Pathway",
+      "count": 3
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 2
+    },
+    {
+      "name": "Sokenzan, Crucible of Defiance",
+      "count": 1
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Torch the Tower",
+      "count": 2
+    },
+    {
+      "name": "Vivi Ornitier",
+      "count": 4
+    },
+    {
+      "name": "Voldaren Thrillseeker",
+      "count": 1
+    },
+    {
+      "name": "Winternight Stories",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Anger of the Gods",
+      "count": 1
+    },
+    {
+      "name": "Annul",
+      "count": 2
+    },
+    {
+      "name": "Ashiok, Dream Render",
+      "count": 1
+    },
+    {
+      "name": "Brazen Borrower",
+      "count": 1
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Fire Magic",
+      "count": 1
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 1
+    },
+    {
+      "name": "Ral, Crackling Wit",
+      "count": 1
+    },
+    {
+      "name": "Rending Volley",
+      "count": 2
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Spell Snare",
+      "count": 1
+    },
+    {
+      "name": "Unable to Scream",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "b04606e20903ec17",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 18,
+      "U": 26
+    },
+    "sourceCounts": {
+      "U": 18,
+      "R": 16,
+      "C": 1
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      },
+      {
+        "name": "Steam Vents",
+        "count": 4
+      },
+      {
+        "name": "Island",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Quantum Riddler"
+}

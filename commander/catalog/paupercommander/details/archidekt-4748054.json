@@ -1,0 +1,492 @@
+{
+  "id": "archidekt-4748054",
+  "format": "paupercommander",
+  "name": "Entertain the enterprise",
+  "archetype": "Entertain the enterprise",
+  "colors": [
+    "B",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aarakocra Sneak",
+    "Aether Spellbomb",
+    "Anoint with Affliction",
+    "Arcane Signet",
+    "Audacious Thief",
+    "Augury Owl",
+    "Azure Fleet Admiral",
+    "Basilica Screecher",
+    "Bojuka Bog",
+    "Cavern Harpy",
+    "Chain Devil",
+    "Cloudfin Raptor",
+    "Cloudkin Seer",
+    "Command Tower",
+    "Contaminated Aquifer",
+    "Cranial Plating",
+    "Crypt Rats",
+    "Curfew",
+    "Debt to the Kami",
+    "Defile",
+    "Dimir Aqueduct",
+    "Dimir Infiltrator",
+    "Dimir Signet",
+    "Everflowing Chalice",
+    "Evolving Wilds",
+    "Faerie Seer",
+    "Fates' Reversal",
+    "Feed the Swarm",
+    "Fellwar Stone",
+    "Fleshbag Marauder",
+    "Ghastly Gloomhunter",
+    "Gluttonous Slug",
+    "Go for the Throat",
+    "Grasp of Darkness",
+    "Gray Merchant of Asphodel",
+    "Ice Tunnel",
+    "Imprisoned in the Moon",
+    "Island",
+    "Jhessian Thief",
+    "Keep Watch",
+    "Latchkey Faerie",
+    "Looter il-Kor",
+    "Maestros Theater",
+    "Mist-Cloaked Herald",
+    "Mistvault Bridge",
+    "Moon-Circuit Hacker",
+    "Moonblade Shinobi",
+    "Mortuary Mire",
+    "Mukotai Ambusher",
+    "Ninja of the Deep Hours",
+    "Obscura Storefront",
+    "Okiba Reckoner Raid",
+    "Opal Palace",
+    "Oubliette",
+    "Path of Ancestry",
+    "Precipitous Drop",
+    "Rilsa Rael, Kingpin",
+    "Rotten Reunion",
+    "Sea Gate Oracle",
+    "Secret Door",
+    "Shortcut Seeker",
+    "Slither Blade",
+    "Slum Reaper",
+    "Staunch Throneguard",
+    "Stronghold Confessor",
+    "Study Hall",
+    "Swamp",
+    "Terramorphic Expanse",
+    "The Dross Pits",
+    "The Surgical Bay",
+    "Thorn of the Black Rose",
+    "Thrummingbird",
+    "Trailblazer's Torch",
+    "Trinket Mage",
+    "Triton Shorestalker",
+    "Underdark Explorer",
+    "Vault Skirge",
+    "Vicious Battlerager",
+    "Victim of Night",
+    "Viridian Longbow",
+    "Vraska's Fall",
+    "Waterfront District",
+    "Witch's Cottage",
+    "Yuan-Ti Fang-Blade"
+  ],
+  "event": "Archidekt",
+  "date": "2026-02-06",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4748054",
+  "mainboard": [
+    {
+      "name": "Aarakocra Sneak",
+      "count": 1
+    },
+    {
+      "name": "Aether Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Anoint with Affliction",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Audacious Thief",
+      "count": 1
+    },
+    {
+      "name": "Augury Owl",
+      "count": 1
+    },
+    {
+      "name": "Azure Fleet Admiral",
+      "count": 1
+    },
+    {
+      "name": "Basilica Screecher",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Cavern Harpy",
+      "count": 1
+    },
+    {
+      "name": "Chain Devil",
+      "count": 1
+    },
+    {
+      "name": "Cloudfin Raptor",
+      "count": 1
+    },
+    {
+      "name": "Cloudkin Seer",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Contaminated Aquifer",
+      "count": 1
+    },
+    {
+      "name": "Cranial Plating",
+      "count": 1
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 1
+    },
+    {
+      "name": "Curfew",
+      "count": 1
+    },
+    {
+      "name": "Debt to the Kami",
+      "count": 1
+    },
+    {
+      "name": "Defile",
+      "count": 1
+    },
+    {
+      "name": "Dimir Aqueduct",
+      "count": 1
+    },
+    {
+      "name": "Dimir Infiltrator",
+      "count": 1
+    },
+    {
+      "name": "Dimir Signet",
+      "count": 1
+    },
+    {
+      "name": "Everflowing Chalice",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Faerie Seer",
+      "count": 1
+    },
+    {
+      "name": "Fates' Reversal",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Fleshbag Marauder",
+      "count": 1
+    },
+    {
+      "name": "Ghastly Gloomhunter",
+      "count": 1
+    },
+    {
+      "name": "Gluttonous Slug",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Grasp of Darkness",
+      "count": 1
+    },
+    {
+      "name": "Gray Merchant of Asphodel",
+      "count": 1
+    },
+    {
+      "name": "Ice Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Imprisoned in the Moon",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 9
+    },
+    {
+      "name": "Jhessian Thief",
+      "count": 1
+    },
+    {
+      "name": "Keep Watch",
+      "count": 1
+    },
+    {
+      "name": "Latchkey Faerie",
+      "count": 1
+    },
+    {
+      "name": "Looter il-Kor",
+      "count": 1
+    },
+    {
+      "name": "Maestros Theater",
+      "count": 1
+    },
+    {
+      "name": "Mist-Cloaked Herald",
+      "count": 1
+    },
+    {
+      "name": "Mistvault Bridge",
+      "count": 1
+    },
+    {
+      "name": "Moon-Circuit Hacker",
+      "count": 1
+    },
+    {
+      "name": "Moonblade Shinobi",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Mukotai Ambusher",
+      "count": 1
+    },
+    {
+      "name": "Ninja of the Deep Hours",
+      "count": 1
+    },
+    {
+      "name": "Obscura Storefront",
+      "count": 1
+    },
+    {
+      "name": "Okiba Reckoner Raid",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Oubliette",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Precipitous Drop",
+      "count": 1
+    },
+    {
+      "name": "Rotten Reunion",
+      "count": 1
+    },
+    {
+      "name": "Sea Gate Oracle",
+      "count": 1
+    },
+    {
+      "name": "Secret Door",
+      "count": 1
+    },
+    {
+      "name": "Shortcut Seeker",
+      "count": 1
+    },
+    {
+      "name": "Slither Blade",
+      "count": 1
+    },
+    {
+      "name": "Slum Reaper",
+      "count": 1
+    },
+    {
+      "name": "Staunch Throneguard",
+      "count": 1
+    },
+    {
+      "name": "Stronghold Confessor",
+      "count": 1
+    },
+    {
+      "name": "Study Hall",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 9
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "The Dross Pits",
+      "count": 1
+    },
+    {
+      "name": "The Surgical Bay",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    },
+    {
+      "name": "Thrummingbird",
+      "count": 1
+    },
+    {
+      "name": "Trailblazer's Torch",
+      "count": 1
+    },
+    {
+      "name": "Trinket Mage",
+      "count": 1
+    },
+    {
+      "name": "Triton Shorestalker",
+      "count": 1
+    },
+    {
+      "name": "Underdark Explorer",
+      "count": 1
+    },
+    {
+      "name": "Vault Skirge",
+      "count": 1
+    },
+    {
+      "name": "Vicious Battlerager",
+      "count": 1
+    },
+    {
+      "name": "Victim of Night",
+      "count": 1
+    },
+    {
+      "name": "Viridian Longbow",
+      "count": 1
+    },
+    {
+      "name": "Vraska's Fall",
+      "count": 1
+    },
+    {
+      "name": "Waterfront District",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    },
+    {
+      "name": "Yuan-Ti Fang-Blade",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Rilsa Rael, Kingpin",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Aggro",
+    "Competitive PDH",
+    "Dungeon",
+    "by McPwn"
+  ],
+  "hash": "0965d2dbb407a6aa",
+  "viewCount": 950,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 25,
+      "B": 35
+    },
+    "sourceCounts": {
+      "B": 18,
+      "U": 15
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 9
+      },
+      {
+        "name": "Swamp",
+        "count": 9
+      },
+      {
+        "name": "Bojuka Bog",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 83,
+      "totalCardCount": 83,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Gray Merchant of Asphodel"
+}

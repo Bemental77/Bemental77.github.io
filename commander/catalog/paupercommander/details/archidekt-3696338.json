@@ -1,0 +1,494 @@
+{
+  "id": "archidekt-3696338",
+  "format": "paupercommander",
+  "name": "Hellkite Hatchling: The Menace of Jund",
+  "archetype": "Hellkite Hatchling: The Menace of Jund",
+  "colors": [
+    "C",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arbor Elf",
+    "Ash Barrens",
+    "Balduvian Rage",
+    "Bannerhide Krushok",
+    "Bitter Reunion",
+    "Blazing Crescendo",
+    "Cabaretti Courtyard",
+    "Carnelian Orb of Dragonkind",
+    "Claws of Valakut",
+    "Cloudpiercer",
+    "Command Tower",
+    "Conduit Pylons",
+    "Crimson Fleet Commodore",
+    "Dark-Dweller Oracle",
+    "Demand Answers",
+    "Dragon Fodder",
+    "Dragon Mantle",
+    "Dwarven Mine",
+    "Eldrazi Repurposer",
+    "Elvish Visionary",
+    "Ent's Fury",
+    "Evolving Wilds",
+    "Feral Prowler",
+    "Forest",
+    "Gaea's Gift",
+    "Gleaming Barrier",
+    "Glimpse the Impossible",
+    "Goblin Anarchomancer",
+    "Goblin Instigator",
+    "Goblin Picker",
+    "Groundswell",
+    "Gruul Turf",
+    "Haste Magic",
+    "Hellkite Hatchling",
+    "Hidden Grotto",
+    "Highland Forest",
+    "Highway Robbery",
+    "Hordeling Outburst",
+    "Jade Orb of Dragonkind",
+    "Khalni Garden",
+    "Lightning Talons",
+    "Llanowar Elves",
+    "Llanowar Visionary",
+    "Looming Spires",
+    "Madcap Skills",
+    "Mogg War Marshal",
+    "Mountain",
+    "Nest Invader",
+    "Oliphaunt",
+    "Origin of Metalbending",
+    "Over the Edge",
+    "Patron of the Arts",
+    "Phytoburst",
+    "Placid Rottentail",
+    "Primal Druid",
+    "Psychotic Fury",
+    "Rally at the Hornburg",
+    "Ram Through",
+    "Reckless Charge",
+    "Return from the Wilds",
+    "Riveteers Overlook",
+    "Rubblebelt Maverick",
+    "Runes of the Deus",
+    "Saproling Migration",
+    "Sazacap's Brew",
+    "Scorchwalker",
+    "Screaming Fury",
+    "Snake Umbra",
+    "Snakeskin Veil",
+    "Soul's Might",
+    "Spider Umbra",
+    "Studious First-Year",
+    "Swirling Sandstorm",
+    "Tavern Brawler",
+    "Teetering Peaks",
+    "Terramorphic Expanse",
+    "The Hunter Maze",
+    "Titanic Growth",
+    "Tocasia's Dig Site",
+    "Vines of Vastwood",
+    "Wild Ride",
+    "Wooded Ridgeline",
+    "Yavimaya Elder",
+    "Zhur-Taa Swine"
+  ],
+  "event": "Archidekt",
+  "date": "2026-10-07",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/3696338",
+  "mainboard": [
+    {
+      "name": "Arbor Elf",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Balduvian Rage",
+      "count": 1
+    },
+    {
+      "name": "Bannerhide Krushok",
+      "count": 1
+    },
+    {
+      "name": "Bitter Reunion",
+      "count": 1
+    },
+    {
+      "name": "Blazing Crescendo",
+      "count": 1
+    },
+    {
+      "name": "Cabaretti Courtyard",
+      "count": 1
+    },
+    {
+      "name": "Carnelian Orb of Dragonkind",
+      "count": 1
+    },
+    {
+      "name": "Claws of Valakut",
+      "count": 1
+    },
+    {
+      "name": "Cloudpiercer",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Conduit Pylons",
+      "count": 1
+    },
+    {
+      "name": "Crimson Fleet Commodore",
+      "count": 1
+    },
+    {
+      "name": "Dark-Dweller Oracle",
+      "count": 1
+    },
+    {
+      "name": "Demand Answers",
+      "count": 1
+    },
+    {
+      "name": "Dragon Fodder",
+      "count": 1
+    },
+    {
+      "name": "Dragon Mantle",
+      "count": 1
+    },
+    {
+      "name": "Dwarven Mine",
+      "count": 1
+    },
+    {
+      "name": "Eldrazi Repurposer",
+      "count": 1
+    },
+    {
+      "name": "Elvish Visionary",
+      "count": 1
+    },
+    {
+      "name": "Ent's Fury",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Feral Prowler",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 7
+    },
+    {
+      "name": "Gaea's Gift",
+      "count": 1
+    },
+    {
+      "name": "Gleaming Barrier",
+      "count": 1
+    },
+    {
+      "name": "Glimpse the Impossible",
+      "count": 1
+    },
+    {
+      "name": "Goblin Anarchomancer",
+      "count": 1
+    },
+    {
+      "name": "Goblin Instigator",
+      "count": 1
+    },
+    {
+      "name": "Goblin Picker",
+      "count": 1
+    },
+    {
+      "name": "Groundswell",
+      "count": 1
+    },
+    {
+      "name": "Gruul Turf",
+      "count": 1
+    },
+    {
+      "name": "Haste Magic",
+      "count": 1
+    },
+    {
+      "name": "Hidden Grotto",
+      "count": 1
+    },
+    {
+      "name": "Highland Forest",
+      "count": 1
+    },
+    {
+      "name": "Highway Robbery",
+      "count": 1
+    },
+    {
+      "name": "Hordeling Outburst",
+      "count": 1
+    },
+    {
+      "name": "Jade Orb of Dragonkind",
+      "count": 1
+    },
+    {
+      "name": "Khalni Garden",
+      "count": 1
+    },
+    {
+      "name": "Lightning Talons",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Visionary",
+      "count": 1
+    },
+    {
+      "name": "Looming Spires",
+      "count": 1
+    },
+    {
+      "name": "Madcap Skills",
+      "count": 1
+    },
+    {
+      "name": "Mogg War Marshal",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 11
+    },
+    {
+      "name": "Nest Invader",
+      "count": 1
+    },
+    {
+      "name": "Oliphaunt",
+      "count": 1
+    },
+    {
+      "name": "Origin of Metalbending",
+      "count": 1
+    },
+    {
+      "name": "Over the Edge",
+      "count": 1
+    },
+    {
+      "name": "Patron of the Arts",
+      "count": 1
+    },
+    {
+      "name": "Phytoburst",
+      "count": 1
+    },
+    {
+      "name": "Placid Rottentail",
+      "count": 1
+    },
+    {
+      "name": "Primal Druid",
+      "count": 1
+    },
+    {
+      "name": "Psychotic Fury",
+      "count": 1
+    },
+    {
+      "name": "Rally at the Hornburg",
+      "count": 1
+    },
+    {
+      "name": "Ram Through",
+      "count": 1
+    },
+    {
+      "name": "Reckless Charge",
+      "count": 1
+    },
+    {
+      "name": "Return from the Wilds",
+      "count": 1
+    },
+    {
+      "name": "Riveteers Overlook",
+      "count": 1
+    },
+    {
+      "name": "Rubblebelt Maverick",
+      "count": 1
+    },
+    {
+      "name": "Runes of the Deus",
+      "count": 1
+    },
+    {
+      "name": "Saproling Migration",
+      "count": 1
+    },
+    {
+      "name": "Sazacap's Brew",
+      "count": 1
+    },
+    {
+      "name": "Scorchwalker",
+      "count": 1
+    },
+    {
+      "name": "Screaming Fury",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Soul's Might",
+      "count": 1
+    },
+    {
+      "name": "Spider Umbra",
+      "count": 1
+    },
+    {
+      "name": "Studious First-Year",
+      "count": 1
+    },
+    {
+      "name": "Swirling Sandstorm",
+      "count": 1
+    },
+    {
+      "name": "Tavern Brawler",
+      "count": 1
+    },
+    {
+      "name": "Teetering Peaks",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "The Hunter Maze",
+      "count": 1
+    },
+    {
+      "name": "Titanic Growth",
+      "count": 1
+    },
+    {
+      "name": "Tocasia's Dig Site",
+      "count": 1
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 1
+    },
+    {
+      "name": "Wild Ride",
+      "count": 1
+    },
+    {
+      "name": "Wooded Ridgeline",
+      "count": 1
+    },
+    {
+      "name": "Yavimaya Elder",
+      "count": 1
+    },
+    {
+      "name": "Zhur-Taa Swine",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Hellkite Hatchling",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Aggro",
+    "Voltron",
+    "by WHY_RIV3R"
+  ],
+  "hash": "6bd6db8cb583bbc0",
+  "viewCount": 2296,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "G": 34,
+      "R": 36
+    },
+    "sourceCounts": {
+      "C": 2,
+      "R": 17,
+      "G": 12
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 11
+      },
+      {
+        "name": "Forest",
+        "count": 7
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 83,
+      "totalCardCount": 83,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Oliphaunt"
+}

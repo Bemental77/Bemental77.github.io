@@ -1,0 +1,432 @@
+{
+  "id": "archidekt-5100695",
+  "format": "paupercommander",
+  "name": "Gonti Lord of Luxory - Pauper Commander (PDH Deck)",
+  "archetype": "Gonti Lord of Luxory - Pauper Commander (PDH Deck)",
+  "colors": [
+    "B"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Abyssal Gatekeeper",
+    "Accursed Marauder",
+    "Arcane Signet",
+    "Barren Moor",
+    "Blood Fountain",
+    "Blood Seeker",
+    "Bojuka Bog",
+    "Bubbling Muck",
+    "Cabal Ritual",
+    "Cadaver Imp",
+    "Chain Devil",
+    "Chainer's Edict",
+    "Charcoal Diamond",
+    "Crypt Rats",
+    "Culling the Weak",
+    "Dark Ritual",
+    "Darkness",
+    "Deadly Dispute",
+    "Defile",
+    "Demon's Disciple",
+    "Dimir House Guard",
+    "Dread Return",
+    "Drown in Sorrow",
+    "Dusk Legion Zealot",
+    "Exhume",
+    "Faceless Butcher",
+    "Faerie Macabre",
+    "Falkenrath Noble",
+    "Feed the Swarm",
+    "Feign Death",
+    "Fellwar Stone",
+    "Fleshbag Marauder",
+    "Fungal Fortitude",
+    "Go for the Throat",
+    "Gonti, Lord of Luxury",
+    "Gray Merchant of Asphodel",
+    "Guildsworn Prowler",
+    "Gurmag Angler",
+    "Haunt of the Dead Marshes",
+    "Kaya's Ghostform",
+    "Lotus Petal",
+    "Mind Stone",
+    "Mortuary Mire",
+    "Nasty End",
+    "Night's Whisper",
+    "Nihil Spellbomb",
+    "Not Dead After All",
+    "Oubliette",
+    "Peat Bog",
+    "Pestilence",
+    "Phyrexian Rager",
+    "Raven of Fell Omens",
+    "Sign in Blood",
+    "Snuff Out",
+    "Soldevi Adnate",
+    "Stinkweed Imp",
+    "Street Wraith",
+    "Supernatural Stamina",
+    "Swamp",
+    "Thorn of the Black Rose",
+    "Tithing Blade",
+    "Tortured Existence",
+    "Tragic Slip",
+    "Troll of Khazad-dûm",
+    "Underdark Explorer",
+    "Undertaker",
+    "Undying Evil",
+    "Undying Malice",
+    "Vault of Whispers",
+    "Vicious Battlerager",
+    "Village Rites",
+    "Vulturous Aven",
+    "Witch's Cottage"
+  ],
+  "event": "Archidekt",
+  "date": "2024-07-26",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5100695",
+  "mainboard": [
+    {
+      "name": "Abyssal Gatekeeper",
+      "count": 1
+    },
+    {
+      "name": "Accursed Marauder",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 1
+    },
+    {
+      "name": "Blood Seeker",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bubbling Muck",
+      "count": 1
+    },
+    {
+      "name": "Cabal Ritual",
+      "count": 1
+    },
+    {
+      "name": "Cadaver Imp",
+      "count": 1
+    },
+    {
+      "name": "Chain Devil",
+      "count": 1
+    },
+    {
+      "name": "Chainer's Edict",
+      "count": 1
+    },
+    {
+      "name": "Charcoal Diamond",
+      "count": 1
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 1
+    },
+    {
+      "name": "Culling the Weak",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Darkness",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Defile",
+      "count": 1
+    },
+    {
+      "name": "Demon's Disciple",
+      "count": 1
+    },
+    {
+      "name": "Dimir House Guard",
+      "count": 1
+    },
+    {
+      "name": "Dread Return",
+      "count": 1
+    },
+    {
+      "name": "Drown in Sorrow",
+      "count": 1
+    },
+    {
+      "name": "Dusk Legion Zealot",
+      "count": 1
+    },
+    {
+      "name": "Exhume",
+      "count": 1
+    },
+    {
+      "name": "Faceless Butcher",
+      "count": 1
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 1
+    },
+    {
+      "name": "Falkenrath Noble",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Feign Death",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Fleshbag Marauder",
+      "count": 1
+    },
+    {
+      "name": "Fungal Fortitude",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Gray Merchant of Asphodel",
+      "count": 1
+    },
+    {
+      "name": "Guildsworn Prowler",
+      "count": 1
+    },
+    {
+      "name": "Gurmag Angler",
+      "count": 1
+    },
+    {
+      "name": "Haunt of the Dead Marshes",
+      "count": 1
+    },
+    {
+      "name": "Kaya's Ghostform",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Nasty End",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Not Dead After All",
+      "count": 1
+    },
+    {
+      "name": "Oubliette",
+      "count": 1
+    },
+    {
+      "name": "Peat Bog",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Rager",
+      "count": 1
+    },
+    {
+      "name": "Raven of Fell Omens",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Soldevi Adnate",
+      "count": 1
+    },
+    {
+      "name": "Stinkweed Imp",
+      "count": 1
+    },
+    {
+      "name": "Street Wraith",
+      "count": 1
+    },
+    {
+      "name": "Supernatural Stamina",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 28
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    },
+    {
+      "name": "Tithing Blade",
+      "count": 1
+    },
+    {
+      "name": "Tortured Existence",
+      "count": 1
+    },
+    {
+      "name": "Tragic Slip",
+      "count": 1
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 1
+    },
+    {
+      "name": "Underdark Explorer",
+      "count": 1
+    },
+    {
+      "name": "Undertaker",
+      "count": 1
+    },
+    {
+      "name": "Undying Evil",
+      "count": 1
+    },
+    {
+      "name": "Undying Malice",
+      "count": 1
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 1
+    },
+    {
+      "name": "Vicious Battlerager",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Vulturous Aven",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Gonti, Lord of Luxury",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by resmustang"
+  ],
+  "hash": "89a5ad52882e797b",
+  "viewCount": 3311,
+  "manaProfile": {
+    "colors": [
+      "B"
+    ],
+    "pipCounts": {
+      "B": 69
+    },
+    "sourceCounts": {
+      "B": 34
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 28
+      },
+      {
+        "name": "Barren Moor",
+        "count": 1
+      },
+      {
+        "name": "Bojuka Bog",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 72,
+      "totalCardCount": 72,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Gurmag Angler"
+}

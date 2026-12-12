@@ -1,0 +1,221 @@
+{
+  "id": "mtgtop8-91555-895233",
+  "format": "pauper",
+  "name": "Jund Wildfire",
+  "archetype": "Jund Wildfire",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Grudge",
+    "Breath Weapon",
+    "Cast Down",
+    "Cleansing Wildfire",
+    "Drossforge Bridge",
+    "Duress",
+    "Eviscerator's Insight",
+    "Faerie Macabre",
+    "Fanatical Offering",
+    "Forest",
+    "Gixian Infiltrator",
+    "Ichor Wellspring",
+    "Krark-Clan Shaman",
+    "Lembas",
+    "Makeshift Munitions",
+    "Mountain",
+    "Nihil Spellbomb",
+    "Pulse of Murasa",
+    "Pyroblast",
+    "Refurbished Familiar",
+    "Slagwoods Bridge",
+    "Swamp",
+    "Terminate",
+    "Toxin Analysis",
+    "Troublemaker Ouphe",
+    "Twisted Landscape",
+    "Vault of Whispers",
+    "Weather the Storm",
+    "Writhing Chrysalis"
+  ],
+  "event": "Rally the Peasants - Semanal @ Fantasy Store (Uberlândia, Brazil)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91555&d=895233&f=PAU",
+  "mainboard": [
+    {
+      "name": "Cast Down",
+      "count": 4
+    },
+    {
+      "name": "Cleansing Wildfire",
+      "count": 4
+    },
+    {
+      "name": "Drossforge Bridge",
+      "count": 4
+    },
+    {
+      "name": "Eviscerator's Insight",
+      "count": 2
+    },
+    {
+      "name": "Fanatical Offering",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 2
+    },
+    {
+      "name": "Gixian Infiltrator",
+      "count": 2
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 4
+    },
+    {
+      "name": "Krark-Clan Shaman",
+      "count": 3
+    },
+    {
+      "name": "Lembas",
+      "count": 2
+    },
+    {
+      "name": "Makeshift Munitions",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 3
+    },
+    {
+      "name": "Pulse of Murasa",
+      "count": 1
+    },
+    {
+      "name": "Refurbished Familiar",
+      "count": 4
+    },
+    {
+      "name": "Slagwoods Bridge",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 3
+    },
+    {
+      "name": "Toxin Analysis",
+      "count": 2
+    },
+    {
+      "name": "Twisted Landscape",
+      "count": 4
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 2
+    },
+    {
+      "name": "Writhing Chrysalis",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ancient Grudge",
+      "count": 1
+    },
+    {
+      "name": "Breath Weapon",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 3
+    },
+    {
+      "name": "Terminate",
+      "count": 1
+    },
+    {
+      "name": "Troublemaker Ouphe",
+      "count": 2
+    },
+    {
+      "name": "Weather the Storm",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "70817b487ffc3046",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "B": 18,
+      "R": 12,
+      "G": 5
+    },
+    "sourceCounts": {
+      "B": 9,
+      "R": 9,
+      "G": 6,
+      "C": 4
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "B",
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Drossforge Bridge",
+        "count": 4
+      },
+      {
+        "name": "Slagwoods Bridge",
+        "count": 4
+      },
+      {
+        "name": "Twisted Landscape",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Refurbished Familiar"
+}

@@ -1,0 +1,156 @@
+{
+  "id": "mtgtop8-91363-893891",
+  "format": "pauper",
+  "name": "Red Deck Wins",
+  "archetype": "Red Deck Wins",
+  "colors": [
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Burning-Tree Emissary",
+    "Cast into the Fire",
+    "Clockwork Percussionist",
+    "End the Festivities",
+    "Flaring Pain",
+    "Galvanic Blast",
+    "Gingerbrute",
+    "Goblin Bushwhacker",
+    "Goblin Tomb Raider",
+    "Great Furnace",
+    "Inventor's Axe",
+    "Lightning Bolt",
+    "Mountain",
+    "Pyroblast",
+    "Rally at the Hornburg",
+    "Raze",
+    "Reckless Impulse",
+    "Relic of Progenitus",
+    "Voldaren Epicure"
+  ],
+  "event": "Central Liga Gaucha 2026 - Etapa 8 - KOGi Entertainment  @ Nerdz Cards (Porto Alegre, Brazil)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91363&d=893891&f=PAU",
+  "mainboard": [
+    {
+      "name": "Burning-Tree Emissary",
+      "count": 4
+    },
+    {
+      "name": "Clockwork Percussionist",
+      "count": 4
+    },
+    {
+      "name": "Galvanic Blast",
+      "count": 4
+    },
+    {
+      "name": "Gingerbrute",
+      "count": 3
+    },
+    {
+      "name": "Goblin Bushwhacker",
+      "count": 4
+    },
+    {
+      "name": "Goblin Tomb Raider",
+      "count": 4
+    },
+    {
+      "name": "Great Furnace",
+      "count": 4
+    },
+    {
+      "name": "Inventor's Axe",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 14
+    },
+    {
+      "name": "Rally at the Hornburg",
+      "count": 4
+    },
+    {
+      "name": "Reckless Impulse",
+      "count": 3
+    },
+    {
+      "name": "Voldaren Epicure",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Cast into the Fire",
+      "count": 3
+    },
+    {
+      "name": "End the Festivities",
+      "count": 2
+    },
+    {
+      "name": "Flaring Pain",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 4
+    },
+    {
+      "name": "Raze",
+      "count": 2
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "3a77bb4c5e77bec7",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 43,
+      "G": 8
+    },
+    "sourceCounts": {
+      "R": 18
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 14
+      },
+      {
+        "name": "Great Furnace",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 13,
+      "totalCardCount": 13,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Burning-Tree Emissary"
+}

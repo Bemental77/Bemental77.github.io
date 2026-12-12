@@ -1,0 +1,252 @@
+{
+  "id": "mtgtop8-84470-841802",
+  "format": "pioneer",
+  "name": "Lotus Field",
+  "archetype": "Lotus Field",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrupt Decay",
+    "Arboreal Grazer",
+    "Atraxa, Grand Unifier",
+    "Bala Ged Recovery",
+    "Blooming Marsh",
+    "Boseiju, Who Endures",
+    "Culling Ritual",
+    "Emergent Ultimatum",
+    "Fatal Push",
+    "Forest",
+    "Formidable Speaker",
+    "Grand Abolisher",
+    "Hidden Strings",
+    "Lier, Disciple of the Drowned",
+    "Llanowar Wastes",
+    "Lotus Field",
+    "Nezahal, Primal Tide",
+    "Omniscience",
+    "Otawara, Soaring City",
+    "Overgrown Tomb",
+    "Peer into the Abyss",
+    "Pore Over the Pages",
+    "Sylvan Scrying",
+    "Tear Asunder",
+    "Temple of Malady",
+    "Thespian's Stage",
+    "Thoughtseize",
+    "Ultima",
+    "Vibrance",
+    "Vizier of Tumbling Sands",
+    "Voyaging Satyr",
+    "Zacama, Primal Calamity",
+    "Zagoth Triome"
+  ],
+  "event": "The 21st God of Pioneer Tournament @ TC (Tokyo, Japan)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=84470&d=841802&f=PI",
+  "mainboard": [
+    {
+      "name": "Arboreal Grazer",
+      "count": 4
+    },
+    {
+      "name": "Atraxa, Grand Unifier",
+      "count": 1
+    },
+    {
+      "name": "Bala Ged Recovery",
+      "count": 2
+    },
+    {
+      "name": "Blooming Marsh",
+      "count": 4
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 2
+    },
+    {
+      "name": "Emergent Ultimatum",
+      "count": 4
+    },
+    {
+      "name": "Fatal Push",
+      "count": 3
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 1
+    },
+    {
+      "name": "Hidden Strings",
+      "count": 4
+    },
+    {
+      "name": "Lier, Disciple of the Drowned",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Wastes",
+      "count": 2
+    },
+    {
+      "name": "Lotus Field",
+      "count": 4
+    },
+    {
+      "name": "Omniscience",
+      "count": 1
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 2
+    },
+    {
+      "name": "Peer into the Abyss",
+      "count": 1
+    },
+    {
+      "name": "Pore Over the Pages",
+      "count": 4
+    },
+    {
+      "name": "Sylvan Scrying",
+      "count": 3
+    },
+    {
+      "name": "Temple of Malady",
+      "count": 2
+    },
+    {
+      "name": "Thespian's Stage",
+      "count": 4
+    },
+    {
+      "name": "Vibrance",
+      "count": 4
+    },
+    {
+      "name": "Vizier of Tumbling Sands",
+      "count": 4
+    },
+    {
+      "name": "Zagoth Triome",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrupt Decay",
+      "count": 1
+    },
+    {
+      "name": "Atraxa, Grand Unifier",
+      "count": 1
+    },
+    {
+      "name": "Culling Ritual",
+      "count": 4
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 2
+    },
+    {
+      "name": "Grand Abolisher",
+      "count": 1
+    },
+    {
+      "name": "Nezahal, Primal Tide",
+      "count": 1
+    },
+    {
+      "name": "Tear Asunder",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 1
+    },
+    {
+      "name": "Ultima",
+      "count": 1
+    },
+    {
+      "name": "Voyaging Satyr",
+      "count": 1
+    },
+    {
+      "name": "Zacama, Primal Calamity",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "f789493be9beaaf0",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 31,
+      "W": 1,
+      "U": 30,
+      "B": 15,
+      "R": 8
+    },
+    "sourceCounts": {
+      "B": 8,
+      "G": 11,
+      "U": 1,
+      "C": 4
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Blooming Marsh",
+        "count": 4
+      },
+      {
+        "name": "Lotus Field",
+        "count": 4
+      },
+      {
+        "name": "Thespian's Stage",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Omniscience"
+}

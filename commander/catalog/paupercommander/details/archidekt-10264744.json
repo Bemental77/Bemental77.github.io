@@ -1,0 +1,433 @@
+{
+  "id": "archidekt-10264744",
+  "format": "paupercommander",
+  "name": "Whisper Mill",
+  "archetype": "Whisper Mill",
+  "colors": [
+    "B",
+    "C"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Another Chance",
+    "Bojuka Bog",
+    "Breathe Your Last",
+    "Carrion Grub",
+    "Clay Revenant",
+    "Conduit Pylons",
+    "Corrupted Conviction",
+    "Crow of Dark Tidings",
+    "Crushing Disappointment",
+    "Crypt Rats",
+    "Deathcap Marionette",
+    "Debtors' Transport",
+    "Desert of the Glorified",
+    "Diregraf Horde",
+    "Dread Drone",
+    "Dread Return",
+    "Dusk Legion Zealot",
+    "Eerie Soultender",
+    "Eldrazi Devastator",
+    "Excavated Wall",
+    "Eyeblight Cullers",
+    "Feed the Swarm",
+    "Feign Death",
+    "Filigree Familiar",
+    "Fungal Fortitude",
+    "Gloomfang Mauler",
+    "Gorging Vulture",
+    "Grasp of Darkness",
+    "Gray Merchant of Asphodel",
+    "Gray Slaad",
+    "Hand of Emrakul",
+    "Horror of the Broken Lands",
+    "Kaya's Ghostform",
+    "Koma's Faithful",
+    "Lazotep Reaver",
+    "Lotleth Giant",
+    "Lurching Rotbeast",
+    "Maalfeld Twins",
+    "Mindwrack Harpy",
+    "Mire Triton",
+    "Morgue Thrull",
+    "Mortuary Mire",
+    "Nihil Spellbomb",
+    "Not Dead After All",
+    "Oubliette",
+    "Pestilence",
+    "Phyrexian Gargantua",
+    "Putrid Imp",
+    "Rampaging Spiketail",
+    "Read the Bones",
+    "Refurbished Familiar",
+    "Retrofitted Transmogrant",
+    "Screaming Phantom",
+    "Shambling Ghast",
+    "Shriekhorn",
+    "Skittering Surveyor",
+    "Soul-Shackled Zombie",
+    "Spectral Snatcher",
+    "Street Wraith",
+    "Swamp",
+    "Terror",
+    "Tocasia's Dig Site",
+    "Troll of Khazad-dûm",
+    "Ulamog's Crusher",
+    "Unearth",
+    "Vault Plunderer",
+    "Village Rites",
+    "Voracious Vermin",
+    "Wailing Ghoul",
+    "Whisper, Blood Liturgist",
+    "Windgrace Acolyte",
+    "Witch's Cottage",
+    "Writhing Necromass"
+  ],
+  "event": "Archidekt",
+  "date": "2025-10-16",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/10264744",
+  "mainboard": [
+    {
+      "name": "Another Chance",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Breathe Your Last",
+      "count": 1
+    },
+    {
+      "name": "Carrion Grub",
+      "count": 1
+    },
+    {
+      "name": "Clay Revenant",
+      "count": 1
+    },
+    {
+      "name": "Conduit Pylons",
+      "count": 1
+    },
+    {
+      "name": "Corrupted Conviction",
+      "count": 1
+    },
+    {
+      "name": "Crow of Dark Tidings",
+      "count": 1
+    },
+    {
+      "name": "Crushing Disappointment",
+      "count": 1
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 1
+    },
+    {
+      "name": "Deathcap Marionette",
+      "count": 1
+    },
+    {
+      "name": "Debtors' Transport",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Glorified",
+      "count": 1
+    },
+    {
+      "name": "Diregraf Horde",
+      "count": 1
+    },
+    {
+      "name": "Dread Drone",
+      "count": 1
+    },
+    {
+      "name": "Dread Return",
+      "count": 1
+    },
+    {
+      "name": "Dusk Legion Zealot",
+      "count": 1
+    },
+    {
+      "name": "Eerie Soultender",
+      "count": 1
+    },
+    {
+      "name": "Eldrazi Devastator",
+      "count": 1
+    },
+    {
+      "name": "Excavated Wall",
+      "count": 1
+    },
+    {
+      "name": "Eyeblight Cullers",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Feign Death",
+      "count": 1
+    },
+    {
+      "name": "Filigree Familiar",
+      "count": 1
+    },
+    {
+      "name": "Fungal Fortitude",
+      "count": 1
+    },
+    {
+      "name": "Gloomfang Mauler",
+      "count": 1
+    },
+    {
+      "name": "Gorging Vulture",
+      "count": 1
+    },
+    {
+      "name": "Grasp of Darkness",
+      "count": 1
+    },
+    {
+      "name": "Gray Merchant of Asphodel",
+      "count": 1
+    },
+    {
+      "name": "Gray Slaad",
+      "count": 1
+    },
+    {
+      "name": "Hand of Emrakul",
+      "count": 1
+    },
+    {
+      "name": "Horror of the Broken Lands",
+      "count": 1
+    },
+    {
+      "name": "Kaya's Ghostform",
+      "count": 1
+    },
+    {
+      "name": "Koma's Faithful",
+      "count": 1
+    },
+    {
+      "name": "Lazotep Reaver",
+      "count": 1
+    },
+    {
+      "name": "Lotleth Giant",
+      "count": 1
+    },
+    {
+      "name": "Lurching Rotbeast",
+      "count": 1
+    },
+    {
+      "name": "Maalfeld Twins",
+      "count": 1
+    },
+    {
+      "name": "Mindwrack Harpy",
+      "count": 1
+    },
+    {
+      "name": "Mire Triton",
+      "count": 1
+    },
+    {
+      "name": "Morgue Thrull",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Not Dead After All",
+      "count": 1
+    },
+    {
+      "name": "Oubliette",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Gargantua",
+      "count": 1
+    },
+    {
+      "name": "Putrid Imp",
+      "count": 1
+    },
+    {
+      "name": "Rampaging Spiketail",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Refurbished Familiar",
+      "count": 1
+    },
+    {
+      "name": "Retrofitted Transmogrant",
+      "count": 1
+    },
+    {
+      "name": "Screaming Phantom",
+      "count": 1
+    },
+    {
+      "name": "Shambling Ghast",
+      "count": 1
+    },
+    {
+      "name": "Shriekhorn",
+      "count": 1
+    },
+    {
+      "name": "Skittering Surveyor",
+      "count": 1
+    },
+    {
+      "name": "Soul-Shackled Zombie",
+      "count": 1
+    },
+    {
+      "name": "Spectral Snatcher",
+      "count": 1
+    },
+    {
+      "name": "Street Wraith",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 28
+    },
+    {
+      "name": "Terror",
+      "count": 1
+    },
+    {
+      "name": "Tocasia's Dig Site",
+      "count": 1
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 1
+    },
+    {
+      "name": "Ulamog's Crusher",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Vault Plunderer",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Voracious Vermin",
+      "count": 1
+    },
+    {
+      "name": "Wailing Ghoul",
+      "count": 1
+    },
+    {
+      "name": "Windgrace Acolyte",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    },
+    {
+      "name": "Writhing Necromass",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Whisper, Blood Liturgist",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Smylo"
+  ],
+  "hash": "df677e3896a442c6",
+  "viewCount": 1051,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C"
+    ],
+    "pipCounts": {
+      "B": 68
+    },
+    "sourceCounts": {
+      "B": 32,
+      "C": 1
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 28
+      },
+      {
+        "name": "Bojuka Bog",
+        "count": 1
+      },
+      {
+        "name": "Conduit Pylons",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 72,
+      "totalCardCount": 72,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Hand of Emrakul"
+}

@@ -1,0 +1,439 @@
+{
+  "id": "archidekt-4983391",
+  "format": "paupercommander",
+  "name": "Imperious Perfect PDH",
+  "archetype": "Imperious Perfect PDH",
+  "colors": [
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Adventurous Impulse",
+    "Arbor Elf",
+    "Broken Bond",
+    "Chorus of Might",
+    "Civic Wayfinder",
+    "Cloakwood Swarmkeeper",
+    "Commune with Nature",
+    "Commune with the Gods",
+    "Copperhorn Scout",
+    "Crushing Vines",
+    "Druid's Deliverance",
+    "Druidic Ritual",
+    "Elderleaf Mentor",
+    "Eldrazi Devastator",
+    "Elvish Guidance",
+    "Elvish Lyrist",
+    "Elvish Mystic",
+    "Elvish Pioneer",
+    "Elvish Skysweeper",
+    "Elvish Visionary",
+    "Entourage of Trest",
+    "Essence Filter",
+    "Essence Warden",
+    "Evolution Charm",
+    "Explore",
+    "Fierce Empath",
+    "Fin-Clade Fugitives",
+    "Forest",
+    "Fyndhorn Elves",
+    "Haunted Fengraf",
+    "Hunter's Ambush",
+    "Imperious Perfect",
+    "Ivy Lane Denizen",
+    "Journey of Discovery",
+    "Krosan Tusker",
+    "Llanowar Elves",
+    "Llanowar Empath",
+    "Llanowar Visionary",
+    "Lys Alana Bowmaster",
+    "Lys Alana Huntmaster",
+    "Might of the Masses",
+    "Mind Stone",
+    "Mulch",
+    "Path of Ancestry",
+    "Prey Upon",
+    "Priest of Titania",
+    "Rampant Growth",
+    "Relic of Progenitus",
+    "Revive the Shire",
+    "Roots",
+    "Roots of Wisdom",
+    "Scour from Existence",
+    "Shaman of Spring",
+    "Slippery Karst",
+    "Spire Tracer",
+    "Sundering Vitae",
+    "Sylvan Ranger",
+    "Taunting Elf",
+    "Thornweald Archer",
+    "Thundersteel Colossus",
+    "Timberwatch Elf",
+    "Tranquil Thicket",
+    "Ulamog's Crusher",
+    "Utopia Sprawl",
+    "Viridian Emissary",
+    "Viridian Joiner",
+    "Wellwisher",
+    "Wildheart Invoker",
+    "Wildwood Escort",
+    "Wirewood Herald",
+    "Wood Elves",
+    "You Find a Cursed Idol",
+    "You Meet in a Tavern"
+  ],
+  "event": "Archidekt",
+  "date": "2025-10-31",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4983391",
+  "mainboard": [
+    {
+      "name": "Adventurous Impulse",
+      "count": 1
+    },
+    {
+      "name": "Arbor Elf",
+      "count": 1
+    },
+    {
+      "name": "Broken Bond",
+      "count": 1
+    },
+    {
+      "name": "Chorus of Might",
+      "count": 1
+    },
+    {
+      "name": "Civic Wayfinder",
+      "count": 1
+    },
+    {
+      "name": "Cloakwood Swarmkeeper",
+      "count": 1
+    },
+    {
+      "name": "Commune with Nature",
+      "count": 1
+    },
+    {
+      "name": "Commune with the Gods",
+      "count": 1
+    },
+    {
+      "name": "Copperhorn Scout",
+      "count": 1
+    },
+    {
+      "name": "Crushing Vines",
+      "count": 1
+    },
+    {
+      "name": "Druid's Deliverance",
+      "count": 1
+    },
+    {
+      "name": "Druidic Ritual",
+      "count": 1
+    },
+    {
+      "name": "Elderleaf Mentor",
+      "count": 1
+    },
+    {
+      "name": "Eldrazi Devastator",
+      "count": 1
+    },
+    {
+      "name": "Elvish Guidance",
+      "count": 1
+    },
+    {
+      "name": "Elvish Lyrist",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Elvish Pioneer",
+      "count": 1
+    },
+    {
+      "name": "Elvish Skysweeper",
+      "count": 1
+    },
+    {
+      "name": "Elvish Visionary",
+      "count": 1
+    },
+    {
+      "name": "Entourage of Trest",
+      "count": 1
+    },
+    {
+      "name": "Essence Filter",
+      "count": 1
+    },
+    {
+      "name": "Essence Warden",
+      "count": 1
+    },
+    {
+      "name": "Evolution Charm",
+      "count": 1
+    },
+    {
+      "name": "Explore",
+      "count": 1
+    },
+    {
+      "name": "Fierce Empath",
+      "count": 1
+    },
+    {
+      "name": "Fin-Clade Fugitives",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 28
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Hunter's Ambush",
+      "count": 1
+    },
+    {
+      "name": "Ivy Lane Denizen",
+      "count": 1
+    },
+    {
+      "name": "Journey of Discovery",
+      "count": 1
+    },
+    {
+      "name": "Krosan Tusker",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Empath",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Visionary",
+      "count": 1
+    },
+    {
+      "name": "Lys Alana Bowmaster",
+      "count": 1
+    },
+    {
+      "name": "Lys Alana Huntmaster",
+      "count": 1
+    },
+    {
+      "name": "Might of the Masses",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mulch",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Prey Upon",
+      "count": 1
+    },
+    {
+      "name": "Priest of Titania",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 1
+    },
+    {
+      "name": "Revive the Shire",
+      "count": 1
+    },
+    {
+      "name": "Roots",
+      "count": 1
+    },
+    {
+      "name": "Roots of Wisdom",
+      "count": 1
+    },
+    {
+      "name": "Scour from Existence",
+      "count": 1
+    },
+    {
+      "name": "Shaman of Spring",
+      "count": 1
+    },
+    {
+      "name": "Slippery Karst",
+      "count": 1
+    },
+    {
+      "name": "Spire Tracer",
+      "count": 1
+    },
+    {
+      "name": "Sundering Vitae",
+      "count": 1
+    },
+    {
+      "name": "Sylvan Ranger",
+      "count": 1
+    },
+    {
+      "name": "Taunting Elf",
+      "count": 1
+    },
+    {
+      "name": "Thornweald Archer",
+      "count": 1
+    },
+    {
+      "name": "Thundersteel Colossus",
+      "count": 1
+    },
+    {
+      "name": "Timberwatch Elf",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Ulamog's Crusher",
+      "count": 1
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 1
+    },
+    {
+      "name": "Viridian Emissary",
+      "count": 1
+    },
+    {
+      "name": "Viridian Joiner",
+      "count": 1
+    },
+    {
+      "name": "Wellwisher",
+      "count": 1
+    },
+    {
+      "name": "Wildheart Invoker",
+      "count": 1
+    },
+    {
+      "name": "Wildwood Escort",
+      "count": 1
+    },
+    {
+      "name": "Wirewood Herald",
+      "count": 1
+    },
+    {
+      "name": "Wood Elves",
+      "count": 1
+    },
+    {
+      "name": "You Find a Cursed Idol",
+      "count": 1
+    },
+    {
+      "name": "You Meet in a Tavern",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Imperious Perfect",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Anthems",
+    "Big Mana",
+    "Budget",
+    "Elves",
+    "Ramp",
+    "Weenies",
+    "by dig_dude"
+  ],
+  "hash": "8425a13073a63a8d",
+  "viewCount": 1097,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 66
+    },
+    "sourceCounts": {
+      "G": 30,
+      "C": 1
+    },
+    "landCount": 32,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 28
+      },
+      {
+        "name": "Haunted Fengraf",
+        "count": 1
+      },
+      {
+        "name": "Path of Ancestry",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 72,
+      "totalCardCount": 72,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Eldrazi Devastator"
+}

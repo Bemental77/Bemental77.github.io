@@ -1,0 +1,457 @@
+{
+  "id": "archidekt-4880205",
+  "format": "paupercommander",
+  "name": "Ramirez, Pillager",
+  "archetype": "Ramirez, Pillager",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arcane Denial",
+    "Arcane Signet",
+    "Ash Barrens",
+    "Azure Fleet Admiral",
+    "Bigfin Bouncer",
+    "Bonder's Ornament",
+    "Breathe Your Last",
+    "Burdened Aerialist",
+    "Candlekeep Sage",
+    "Cartouche of Knowledge",
+    "Changeling Outcast",
+    "Cliffhaven Kitesail",
+    "Cloud Pirates",
+    "Command Tower",
+    "Conduit Pylons",
+    "Contaminated Aquifer",
+    "Counterspell",
+    "Crown of Ascension",
+    "Crystal Grotto",
+    "Darkness",
+    "Deadeye Rig-Hauler",
+    "Deadly Dispute",
+    "Dimir Aqueduct",
+    "Dire Fleet Hoarder",
+    "Distant Melody",
+    "Everflowing Chalice",
+    "Feed the Swarm",
+    "Fellwar Stone",
+    "Fleetfeather Sandals",
+    "Ghostly Changeling",
+    "Gilded Pinions",
+    "Go for the Throat",
+    "Goggles of Night",
+    "Goldvein Pick",
+    "Greedy Freebooter",
+    "Island",
+    "Kitesail Corsair",
+    "Kitesail Skirmisher",
+    "Lórien Revealed",
+    "March of the Drowned",
+    "Marching Duodrone",
+    "Mistform Dreamer",
+    "Mistform Seaswift",
+    "Mistwalker",
+    "Moonglove Changeling",
+    "Mothdust Changeling",
+    "Network Terminal",
+    "Oaken Siren",
+    "Opal Palace",
+    "Path of Ancestry",
+    "Pirate Hat",
+    "Portent",
+    "Prismatic Lens",
+    "Prosperous Pirates",
+    "Prying Blade",
+    "Raise the Draugr",
+    "Ramirez DePietro",
+    "Ramirez DePietro, Pillager",
+    "Ray of Command",
+    "Rishadan Airship",
+    "Sailor of Means",
+    "Seat of the Synod",
+    "Shipwreck Looter",
+    "Siren Lookout",
+    "Siren's Ruse",
+    "Skeletal Changeling",
+    "Swamp",
+    "Talas Air Ship",
+    "Talas Explorer",
+    "Talas Lookout",
+    "Talas Scout",
+    "Thieves' Tools",
+    "Trove Tracker",
+    "Utter Insignificance",
+    "Vault of Whispers",
+    "Venomous Changeling",
+    "Waylaying Pirates"
+  ],
+  "event": "Archidekt",
+  "date": "2026-01-28",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4880205",
+  "mainboard": [
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Azure Fleet Admiral",
+      "count": 1
+    },
+    {
+      "name": "Bigfin Bouncer",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Breathe Your Last",
+      "count": 1
+    },
+    {
+      "name": "Burdened Aerialist",
+      "count": 1
+    },
+    {
+      "name": "Candlekeep Sage",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Knowledge",
+      "count": 1
+    },
+    {
+      "name": "Changeling Outcast",
+      "count": 1
+    },
+    {
+      "name": "Cliffhaven Kitesail",
+      "count": 1
+    },
+    {
+      "name": "Cloud Pirates",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Conduit Pylons",
+      "count": 1
+    },
+    {
+      "name": "Contaminated Aquifer",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Crown of Ascension",
+      "count": 1
+    },
+    {
+      "name": "Crystal Grotto",
+      "count": 1
+    },
+    {
+      "name": "Darkness",
+      "count": 1
+    },
+    {
+      "name": "Deadeye Rig-Hauler",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Dimir Aqueduct",
+      "count": 1
+    },
+    {
+      "name": "Dire Fleet Hoarder",
+      "count": 1
+    },
+    {
+      "name": "Distant Melody",
+      "count": 1
+    },
+    {
+      "name": "Everflowing Chalice",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Fleetfeather Sandals",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Changeling",
+      "count": 1
+    },
+    {
+      "name": "Gilded Pinions",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Goggles of Night",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Greedy Freebooter",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 14
+    },
+    {
+      "name": "Kitesail Corsair",
+      "count": 1
+    },
+    {
+      "name": "Kitesail Skirmisher",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "March of the Drowned",
+      "count": 1
+    },
+    {
+      "name": "Marching Duodrone",
+      "count": 1
+    },
+    {
+      "name": "Mistform Dreamer",
+      "count": 1
+    },
+    {
+      "name": "Mistform Seaswift",
+      "count": 1
+    },
+    {
+      "name": "Mistwalker",
+      "count": 1
+    },
+    {
+      "name": "Moonglove Changeling",
+      "count": 1
+    },
+    {
+      "name": "Mothdust Changeling",
+      "count": 1
+    },
+    {
+      "name": "Network Terminal",
+      "count": 1
+    },
+    {
+      "name": "Oaken Siren",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Pirate Hat",
+      "count": 1
+    },
+    {
+      "name": "Portent",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Lens",
+      "count": 1
+    },
+    {
+      "name": "Prosperous Pirates",
+      "count": 1
+    },
+    {
+      "name": "Prying Blade",
+      "count": 1
+    },
+    {
+      "name": "Raise the Draugr",
+      "count": 1
+    },
+    {
+      "name": "Ramirez DePietro",
+      "count": 1
+    },
+    {
+      "name": "Ray of Command",
+      "count": 1
+    },
+    {
+      "name": "Rishadan Airship",
+      "count": 1
+    },
+    {
+      "name": "Sailor of Means",
+      "count": 1
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 1
+    },
+    {
+      "name": "Shipwreck Looter",
+      "count": 1
+    },
+    {
+      "name": "Siren Lookout",
+      "count": 1
+    },
+    {
+      "name": "Siren's Ruse",
+      "count": 1
+    },
+    {
+      "name": "Skeletal Changeling",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 11
+    },
+    {
+      "name": "Talas Air Ship",
+      "count": 1
+    },
+    {
+      "name": "Talas Explorer",
+      "count": 1
+    },
+    {
+      "name": "Talas Lookout",
+      "count": 1
+    },
+    {
+      "name": "Talas Scout",
+      "count": 1
+    },
+    {
+      "name": "Thieves' Tools",
+      "count": 1
+    },
+    {
+      "name": "Trove Tracker",
+      "count": 1
+    },
+    {
+      "name": "Utter Insignificance",
+      "count": 1
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 1
+    },
+    {
+      "name": "Venomous Changeling",
+      "count": 1
+    },
+    {
+      "name": "Waylaying Pirates",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Ramirez DePietro, Pillager",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by HiveCryptid"
+  ],
+  "hash": "ba9bb2836de46584",
+  "viewCount": 1134,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 40,
+      "B": 18
+    },
+    "sourceCounts": {
+      "C": 1,
+      "B": 14,
+      "U": 17
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 14
+      },
+      {
+        "name": "Swamp",
+        "count": 11
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 76,
+      "totalCardCount": 76,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ramirez DePietro"
+}

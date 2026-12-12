@@ -1,0 +1,495 @@
+{
+  "id": "archidekt-4621840",
+  "format": "paupercommander",
+  "name": "Cormela cPDH",
+  "archetype": "Cormela cPDH",
+  "colors": [
+    "B",
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Arcane Signet",
+    "Ash Barrens",
+    "Ashnod's Altar",
+    "Blink of an Eye",
+    "Blood Pact",
+    "Brainstorm",
+    "Cast Down",
+    "Command Tower",
+    "Contaminated Aquifer",
+    "Cormela, Glamour Thief",
+    "Counterspell",
+    "Dark Ritual",
+    "Daze",
+    "Debt to the Kami",
+    "Demon's Due",
+    "Demonic Gifts",
+    "Deprive",
+    "Dimir Aqueduct",
+    "Dimir Infiltrator",
+    "Dimir Signet",
+    "Dispel",
+    "Drift of Phantasms",
+    "Empty the Warrens",
+    "Evolving Wilds",
+    "Feed the Swarm",
+    "Fellwar Stone",
+    "Foil",
+    "Frantic Search",
+    "Geothermal Bog",
+    "Gitaxian Probe",
+    "Go for the Throat",
+    "Goblin Electromancer",
+    "Grapeshot",
+    "Ice Tunnel",
+    "Impact Tremors",
+    "Impulse",
+    "Intervene",
+    "Into the Roil",
+    "Island",
+    "Izzet Boilerworks",
+    "Izzet Charm",
+    "Izzet Signet",
+    "Lightning Bolt",
+    "Lotus Petal",
+    "Maestros Theater",
+    "Memory Lapse",
+    "Merchant Scroll",
+    "Molten Tributary",
+    "Mountain",
+    "Muddle the Mixture",
+    "Mystic Sanctuary",
+    "Mystical Teachings",
+    "Naiad of Hidden Coves",
+    "Negate",
+    "Nightscape Familiar",
+    "Nihil Spellbomb",
+    "Opt",
+    "Ornithopter of Paradise",
+    "Path of Ancestry",
+    "Perplex",
+    "Ponder",
+    "Preordain",
+    "Rakdos Carnarium",
+    "Rakdos Signet",
+    "Resculpt",
+    "Shred Memory",
+    "Simian Spirit Guide",
+    "Snapback",
+    "Spell Pierce",
+    "Sulfurous Mire",
+    "Swamp",
+    "Temporal Fissure",
+    "Terminate",
+    "Terramorphic Expanse",
+    "Thermopod",
+    "Tormod's Crypt",
+    "Treasure Cruise",
+    "Unwind",
+    "Volatile Fjord",
+    "Wayfarer's Bauble",
+    "Whispers of the Muse",
+    "You Find the Villains' Lair"
+  ],
+  "event": "Archidekt",
+  "date": "2023-05-29",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4621840",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Ashnod's Altar",
+      "count": 1
+    },
+    {
+      "name": "Blink of an Eye",
+      "count": 1
+    },
+    {
+      "name": "Blood Pact",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Contaminated Aquifer",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Daze",
+      "count": 1
+    },
+    {
+      "name": "Debt to the Kami",
+      "count": 1
+    },
+    {
+      "name": "Demon's Due",
+      "count": 1
+    },
+    {
+      "name": "Demonic Gifts",
+      "count": 1
+    },
+    {
+      "name": "Deprive",
+      "count": 1
+    },
+    {
+      "name": "Dimir Aqueduct",
+      "count": 1
+    },
+    {
+      "name": "Dimir Infiltrator",
+      "count": 1
+    },
+    {
+      "name": "Dimir Signet",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 1
+    },
+    {
+      "name": "Empty the Warrens",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Foil",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Geothermal Bog",
+      "count": 1
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Goblin Electromancer",
+      "count": 1
+    },
+    {
+      "name": "Grapeshot",
+      "count": 1
+    },
+    {
+      "name": "Ice Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Impact Tremors",
+      "count": 1
+    },
+    {
+      "name": "Impulse",
+      "count": 1
+    },
+    {
+      "name": "Intervene",
+      "count": 1
+    },
+    {
+      "name": "Into the Roil",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 12
+    },
+    {
+      "name": "Izzet Boilerworks",
+      "count": 1
+    },
+    {
+      "name": "Izzet Charm",
+      "count": 1
+    },
+    {
+      "name": "Izzet Signet",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Maestros Theater",
+      "count": 1
+    },
+    {
+      "name": "Memory Lapse",
+      "count": 1
+    },
+    {
+      "name": "Merchant Scroll",
+      "count": 1
+    },
+    {
+      "name": "Molten Tributary",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 4
+    },
+    {
+      "name": "Muddle the Mixture",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Mystical Teachings",
+      "count": 1
+    },
+    {
+      "name": "Naiad of Hidden Coves",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Nightscape Familiar",
+      "count": 1
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Perplex",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Carnarium",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Signet",
+      "count": 1
+    },
+    {
+      "name": "Resculpt",
+      "count": 1
+    },
+    {
+      "name": "Shred Memory",
+      "count": 1
+    },
+    {
+      "name": "Simian Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Snapback",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Sulfurous Mire",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 4
+    },
+    {
+      "name": "Temporal Fissure",
+      "count": 1
+    },
+    {
+      "name": "Terminate",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thermopod",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Unwind",
+      "count": 1
+    },
+    {
+      "name": "Volatile Fjord",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Whispers of the Muse",
+      "count": 1
+    },
+    {
+      "name": "You Find the Villains' Lair",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Cormela, Glamour Thief",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Big Mana",
+    "Combo",
+    "Spellslinger",
+    "Storm",
+    "by BDH_Commander"
+  ],
+  "hash": "c889aad49979a31f",
+  "viewCount": 1322,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 10,
+      "U": 39,
+      "B": 13
+    },
+    "sourceCounts": {
+      "C": 1,
+      "B": 10,
+      "U": 19,
+      "R": 10
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 12
+      },
+      {
+        "name": "Mountain",
+        "count": 4
+      },
+      {
+        "name": "Swamp",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 82,
+      "totalCardCount": 82,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

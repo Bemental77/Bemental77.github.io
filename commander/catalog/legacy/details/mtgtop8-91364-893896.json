@@ -1,0 +1,246 @@
+{
+  "id": "mtgtop8-91364-893896",
+  "format": "legacy",
+  "name": "Painter",
+  "archetype": "Painter",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Agatha's Soul Cauldron",
+    "Ancient Tomb",
+    "Arena of Glory",
+    "Blood Moon",
+    "Damping Sphere",
+    "Disruptor Flute",
+    "Ensnaring Bridge",
+    "Fable of the Mirror-Breaker",
+    "Fury",
+    "Goblin Engineer",
+    "Goblin Welder",
+    "Great Furnace",
+    "Grindstone",
+    "Legion Extruder",
+    "Leyline of the Void",
+    "Lotus Petal",
+    "Magus of the Moon",
+    "Melded Moxite",
+    "Mindbreak Trap",
+    "Mountain",
+    "Mox Opal",
+    "Painter's Servant",
+    "Phyrexian Dragon Engine",
+    "Pithing Needle",
+    "Pyroblast",
+    "Red Elemental Blast",
+    "Scalding Tarn",
+    "Sewer-veillance Cam",
+    "Simian Spirit Guide",
+    "Skateboard",
+    "Soul-Guide Lantern",
+    "Thundering Falls",
+    "Urza's Saga",
+    "Volcanic Island"
+  ],
+  "event": "8ª Etapa LML 2026 @ Vault of Cards (Belo Horizonte, Brazil)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91364&d=893896&f=LE",
+  "mainboard": [
+    {
+      "name": "Agatha's Soul Cauldron",
+      "count": 2
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Arena of Glory",
+      "count": 1
+    },
+    {
+      "name": "Ensnaring Bridge",
+      "count": 1
+    },
+    {
+      "name": "Fable of the Mirror-Breaker",
+      "count": 4
+    },
+    {
+      "name": "Goblin Engineer",
+      "count": 4
+    },
+    {
+      "name": "Goblin Welder",
+      "count": 4
+    },
+    {
+      "name": "Great Furnace",
+      "count": 3
+    },
+    {
+      "name": "Grindstone",
+      "count": 2
+    },
+    {
+      "name": "Legion Extruder",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 2
+    },
+    {
+      "name": "Melded Moxite",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 4
+    },
+    {
+      "name": "Mox Opal",
+      "count": 1
+    },
+    {
+      "name": "Painter's Servant",
+      "count": 4
+    },
+    {
+      "name": "Phyrexian Dragon Engine",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 2
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 2
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 3
+    },
+    {
+      "name": "Sewer-veillance Cam",
+      "count": 2
+    },
+    {
+      "name": "Simian Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Skateboard",
+      "count": 1
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 4
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 2
+    },
+    {
+      "name": "Blood Moon",
+      "count": 2
+    },
+    {
+      "name": "Damping Sphere",
+      "count": 1
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 2
+    },
+    {
+      "name": "Fury",
+      "count": 1
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 4
+    },
+    {
+      "name": "Magus of the Moon",
+      "count": 1
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 1
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "0435f2e93042b881",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 22,
+      "U": 2
+    },
+    "sourceCounts": {
+      "C": 8,
+      "R": 10,
+      "U": 2
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "Mountain",
+        "count": 4
+      },
+      {
+        "name": "Urza's Saga",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 26,
+      "totalCardCount": 26,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Fable of the Mirror-Breaker"
+}

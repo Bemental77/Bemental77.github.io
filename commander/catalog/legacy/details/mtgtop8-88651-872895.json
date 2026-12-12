@@ -1,0 +1,191 @@
+{
+  "id": "mtgtop8-88651-872895",
+  "format": "legacy",
+  "name": "Eldrazi (eldrazi Aggro)",
+  "archetype": "Eldrazi (eldrazi Aggro)",
+  "colors": [
+    "C",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Tomb",
+    "Cavern of Souls",
+    "Chalice of the Void",
+    "City of Traitors",
+    "Devourer of Destiny",
+    "Dismember",
+    "Disruptor Flute",
+    "Eldrazi Linebreaker",
+    "Eldrazi Temple",
+    "Eye of Ugin",
+    "Faerie Macabre",
+    "Glaring Fleshraker",
+    "It That Heralds the End",
+    "Kozilek's Command",
+    "Lotus Petal",
+    "Mindbreak Trap",
+    "Null Rod",
+    "Reality Smasher",
+    "Secluded Courtyard",
+    "Thorn of Amethyst",
+    "Thought-Knot Seer",
+    "Warping Wail",
+    "Wasteland",
+    "Wastescape Battlemage"
+  ],
+  "event": "Finale CdF Legacy 2026 @ CMN (Caen, France)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=88651&d=872895&f=LE",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 4
+    },
+    {
+      "name": "Chalice of the Void",
+      "count": 4
+    },
+    {
+      "name": "City of Traitors",
+      "count": 2
+    },
+    {
+      "name": "Devourer of Destiny",
+      "count": 2
+    },
+    {
+      "name": "Eldrazi Linebreaker",
+      "count": 4
+    },
+    {
+      "name": "Eldrazi Temple",
+      "count": 4
+    },
+    {
+      "name": "Eye of Ugin",
+      "count": 3
+    },
+    {
+      "name": "Glaring Fleshraker",
+      "count": 4
+    },
+    {
+      "name": "It That Heralds the End",
+      "count": 1
+    },
+    {
+      "name": "Kozilek's Command",
+      "count": 4
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Reality Smasher",
+      "count": 2
+    },
+    {
+      "name": "Secluded Courtyard",
+      "count": 3
+    },
+    {
+      "name": "Thorn of Amethyst",
+      "count": 3
+    },
+    {
+      "name": "Thought-Knot Seer",
+      "count": 4
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    },
+    {
+      "name": "Wastescape Battlemage",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dismember",
+      "count": 2
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 3
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 3
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 3
+    },
+    {
+      "name": "Null Rod",
+      "count": 2
+    },
+    {
+      "name": "Warping Wail",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "eae5760c78db3239",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "C": 31,
+      "R": 4
+    },
+    "sourceCounts": {
+      "C": 14
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "Cavern of Souls",
+        "count": 4
+      },
+      {
+        "name": "Eldrazi Temple",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Devourer of Destiny"
+}

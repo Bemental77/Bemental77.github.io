@@ -1,0 +1,483 @@
+{
+  "id": "archidekt-4955646",
+  "format": "paupercommander",
+  "name": "Balmor, The Behemoth",
+  "archetype": "Balmor, The Behemoth",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abandon Attachments",
+    "Assault Strobe",
+    "Balmor, Battlemage Captain",
+    "Bloodwater Entity",
+    "Brainstorm",
+    "Burning Prophet",
+    "Cave of Temptation",
+    "Clout of the Dominus",
+    "Command Tower",
+    "Conduit Pylons",
+    "Counterspell",
+    "Crimson Wisps",
+    "Cryptic Serpent",
+    "Crystal Grotto",
+    "Daze",
+    "Disrupt",
+    "Distortion Strike",
+    "Dragon Breath",
+    "Dwarven Forge-Chanter",
+    "Echoing Truth",
+    "Elusive Spellfist",
+    "Erebor Flamesmith",
+    "Escape Tunnel",
+    "Evolving Wilds",
+    "Fade Away",
+    "Faithless Looting",
+    "Fiery Impulse",
+    "Firebrand Archer",
+    "Forge of Heroes",
+    "Forgotten Cave",
+    "Ghitu Amplifier",
+    "Grab the Prize",
+    "Gush",
+    "Guttersnipe",
+    "Hidden Grotto",
+    "Highway Robbery",
+    "Hookblade Veteran",
+    "Impact Tremors",
+    "Island",
+    "Izzet Charm",
+    "Jeskai Elder",
+    "Jeskai Sage",
+    "Jhessian Thief",
+    "Kessig Flamebreather",
+    "Kiln Fiend",
+    "Lightning Bolt",
+    "Lórien Revealed",
+    "Magic Damper",
+    "Magmakin Artillerist",
+    "Martyr of Ashes",
+    "Massive Raid",
+    "Maximize Velocity",
+    "Mirrorshell Crab",
+    "Mizzium Skin",
+    "Molten Tributary",
+    "Monastery Swiftspear",
+    "Mountain",
+    "Murmuring Mystic",
+    "Mystic Sanctuary",
+    "Negate",
+    "Octopus Form",
+    "Opal Palace",
+    "Peculiar Lighthouse",
+    "Ponder",
+    "Preordain",
+    "Prismari Campus",
+    "Reckless Charge",
+    "Sapphire Charm",
+    "Serpentine Curve",
+    "Shadow Rift",
+    "Shore Up",
+    "Slip Through Space",
+    "Spell Pierce",
+    "Spelleater Wolverine",
+    "Spellgorger Weird",
+    "Spellweaver Eternal",
+    "Sulfurous Blast",
+    "Tolarian Terror",
+    "Unable to Scream",
+    "Unstable Experiment",
+    "Volatile Fjord",
+    "Wee Dragonauts"
+  ],
+  "event": "Archidekt",
+  "date": "2026-04-12",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4955646",
+  "mainboard": [
+    {
+      "name": "Abandon Attachments",
+      "count": 1
+    },
+    {
+      "name": "Assault Strobe",
+      "count": 1
+    },
+    {
+      "name": "Bloodwater Entity",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Burning Prophet",
+      "count": 1
+    },
+    {
+      "name": "Cave of Temptation",
+      "count": 1
+    },
+    {
+      "name": "Clout of the Dominus",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Conduit Pylons",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Crimson Wisps",
+      "count": 1
+    },
+    {
+      "name": "Cryptic Serpent",
+      "count": 1
+    },
+    {
+      "name": "Crystal Grotto",
+      "count": 1
+    },
+    {
+      "name": "Daze",
+      "count": 1
+    },
+    {
+      "name": "Disrupt",
+      "count": 1
+    },
+    {
+      "name": "Distortion Strike",
+      "count": 1
+    },
+    {
+      "name": "Dragon Breath",
+      "count": 1
+    },
+    {
+      "name": "Dwarven Forge-Chanter",
+      "count": 1
+    },
+    {
+      "name": "Echoing Truth",
+      "count": 1
+    },
+    {
+      "name": "Elusive Spellfist",
+      "count": 1
+    },
+    {
+      "name": "Erebor Flamesmith",
+      "count": 1
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Fade Away",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Fiery Impulse",
+      "count": 1
+    },
+    {
+      "name": "Firebrand Archer",
+      "count": 1
+    },
+    {
+      "name": "Forge of Heroes",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Ghitu Amplifier",
+      "count": 1
+    },
+    {
+      "name": "Grab the Prize",
+      "count": 1
+    },
+    {
+      "name": "Gush",
+      "count": 1
+    },
+    {
+      "name": "Guttersnipe",
+      "count": 1
+    },
+    {
+      "name": "Hidden Grotto",
+      "count": 1
+    },
+    {
+      "name": "Highway Robbery",
+      "count": 1
+    },
+    {
+      "name": "Hookblade Veteran",
+      "count": 1
+    },
+    {
+      "name": "Impact Tremors",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 10
+    },
+    {
+      "name": "Izzet Charm",
+      "count": 1
+    },
+    {
+      "name": "Jeskai Elder",
+      "count": 1
+    },
+    {
+      "name": "Jeskai Sage",
+      "count": 1
+    },
+    {
+      "name": "Jhessian Thief",
+      "count": 1
+    },
+    {
+      "name": "Kessig Flamebreather",
+      "count": 1
+    },
+    {
+      "name": "Kiln Fiend",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Magic Damper",
+      "count": 1
+    },
+    {
+      "name": "Magmakin Artillerist",
+      "count": 1
+    },
+    {
+      "name": "Martyr of Ashes",
+      "count": 1
+    },
+    {
+      "name": "Massive Raid",
+      "count": 1
+    },
+    {
+      "name": "Maximize Velocity",
+      "count": 1
+    },
+    {
+      "name": "Mirrorshell Crab",
+      "count": 1
+    },
+    {
+      "name": "Mizzium Skin",
+      "count": 1
+    },
+    {
+      "name": "Molten Tributary",
+      "count": 1
+    },
+    {
+      "name": "Monastery Swiftspear",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 10
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Octopus Form",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Peculiar Lighthouse",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Prismari Campus",
+      "count": 1
+    },
+    {
+      "name": "Reckless Charge",
+      "count": 1
+    },
+    {
+      "name": "Sapphire Charm",
+      "count": 1
+    },
+    {
+      "name": "Serpentine Curve",
+      "count": 1
+    },
+    {
+      "name": "Shadow Rift",
+      "count": 1
+    },
+    {
+      "name": "Shore Up",
+      "count": 1
+    },
+    {
+      "name": "Slip Through Space",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Spelleater Wolverine",
+      "count": 1
+    },
+    {
+      "name": "Spellgorger Weird",
+      "count": 1
+    },
+    {
+      "name": "Spellweaver Eternal",
+      "count": 1
+    },
+    {
+      "name": "Sulfurous Blast",
+      "count": 1
+    },
+    {
+      "name": "Tolarian Terror",
+      "count": 1
+    },
+    {
+      "name": "Unable to Scream",
+      "count": 1
+    },
+    {
+      "name": "Unstable Experiment",
+      "count": 1
+    },
+    {
+      "name": "Volatile Fjord",
+      "count": 1
+    },
+    {
+      "name": "Wee Dragonauts",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Balmor, Battlemage Captain",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by MrFrankenLerch"
+  ],
+  "hash": "0e953ad501dc0952",
+  "viewCount": 1133,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 42,
+      "R": 33
+    },
+    "sourceCounts": {
+      "C": 1,
+      "R": 15,
+      "U": 15
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "R",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 10
+      },
+      {
+        "name": "Mountain",
+        "count": 10
+      },
+      {
+        "name": "Cave of Temptation",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 81,
+      "totalCardCount": 81,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Cryptic Serpent"
+}

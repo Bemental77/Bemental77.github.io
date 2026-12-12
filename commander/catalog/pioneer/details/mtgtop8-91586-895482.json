@@ -1,0 +1,212 @@
+{
+  "id": "mtgtop8-91586-895482",
+  "format": "pioneer",
+  "name": "UR Aggro",
+  "archetype": "UR Aggro",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Academic Dispute",
+    "Accumulate Wisdom",
+    "Boomerang Basics",
+    "Burst Lightning",
+    "Emberheart Challenger",
+    "Firebending Lesson",
+    "Flow State",
+    "Iroh's Demonstration",
+    "Island",
+    "It'll Quench Ya!",
+    "Monastery Swiftspear",
+    "Mountain",
+    "Octopus Form",
+    "Ral, Crackling Wit",
+    "Reckless Rage",
+    "Rending Volley",
+    "Riverglide Pathway",
+    "Riverpyre Verge",
+    "Scorching Shot",
+    "Screaming Nemesis",
+    "Shivan Reef",
+    "Sleight of Hand",
+    "Soul-Scar Mage",
+    "Spell Pierce",
+    "Spider-Sense",
+    "Spirebluff Canal",
+    "Steam Vents",
+    "Stormchaser's Talent"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "2026-10-01",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91586&d=895482&f=PI",
+  "mainboard": [
+    {
+      "name": "Academic Dispute",
+      "count": 4
+    },
+    {
+      "name": "Boomerang Basics",
+      "count": 3
+    },
+    {
+      "name": "Burst Lightning",
+      "count": 3
+    },
+    {
+      "name": "Emberheart Challenger",
+      "count": 4
+    },
+    {
+      "name": "Flow State",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Monastery Swiftspear",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 3
+    },
+    {
+      "name": "Reckless Rage",
+      "count": 4
+    },
+    {
+      "name": "Riverglide Pathway",
+      "count": 1
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 4
+    },
+    {
+      "name": "Screaming Nemesis",
+      "count": 2
+    },
+    {
+      "name": "Shivan Reef",
+      "count": 3
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 4
+    },
+    {
+      "name": "Soul-Scar Mage",
+      "count": 4
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Stormchaser's Talent",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Accumulate Wisdom",
+      "count": 1
+    },
+    {
+      "name": "Boomerang Basics",
+      "count": 1
+    },
+    {
+      "name": "Firebending Lesson",
+      "count": 1
+    },
+    {
+      "name": "Iroh's Demonstration",
+      "count": 1
+    },
+    {
+      "name": "It'll Quench Ya!",
+      "count": 1
+    },
+    {
+      "name": "Octopus Form",
+      "count": 1
+    },
+    {
+      "name": "Ral, Crackling Wit",
+      "count": 2
+    },
+    {
+      "name": "Rending Volley",
+      "count": 1
+    },
+    {
+      "name": "Scorching Shot",
+      "count": 2
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 3
+    },
+    {
+      "name": "Spider-Sense",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "47c07cd5a85914cb",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 25,
+      "U": 15
+    },
+    "sourceCounts": {
+      "U": 14,
+      "R": 16
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Riverpyre Verge",
+        "count": 4
+      },
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      },
+      {
+        "name": "Steam Vents",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Screaming Nemesis"
+}

@@ -1,0 +1,179 @@
+{
+  "id": "mtgtop8-91680-896336",
+  "format": "pauper",
+  "name": "Rakdos Aggro",
+  "archetype": "Rakdos Aggro",
+  "colors": [
+    "B",
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Alms of the Vein",
+    "Contaminated Ground",
+    "Faithless Looting",
+    "Fanged Flames",
+    "Fiery Temper",
+    "Grab the Prize",
+    "Jagged Barrens",
+    "Kitchen Imp",
+    "Lightning Bolt",
+    "Mountain",
+    "Nihil Spellbomb",
+    "Razortrap Gorge",
+    "Seething Landscape",
+    "Smash to Smithereens",
+    "Sneaky Snacker",
+    "Stormshriek Feral",
+    "Swamp",
+    "Tectonic Hazard",
+    "Unholy Heat",
+    "Vampire's Kiss",
+    "Voldaren Epicure"
+  ],
+  "event": "Royale 311 - Play Point",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91680&d=896336&f=PAU",
+  "mainboard": [
+    {
+      "name": "Alms of the Vein",
+      "count": 4
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 3
+    },
+    {
+      "name": "Fiery Temper",
+      "count": 4
+    },
+    {
+      "name": "Grab the Prize",
+      "count": 4
+    },
+    {
+      "name": "Jagged Barrens",
+      "count": 4
+    },
+    {
+      "name": "Kitchen Imp",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 8
+    },
+    {
+      "name": "Razortrap Gorge",
+      "count": 2
+    },
+    {
+      "name": "Seething Landscape",
+      "count": 1
+    },
+    {
+      "name": "Sneaky Snacker",
+      "count": 4
+    },
+    {
+      "name": "Stormshriek Feral",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 4
+    },
+    {
+      "name": "Unholy Heat",
+      "count": 2
+    },
+    {
+      "name": "Vampire's Kiss",
+      "count": 4
+    },
+    {
+      "name": "Voldaren Epicure",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Contaminated Ground",
+      "count": 4
+    },
+    {
+      "name": "Fanged Flames",
+      "count": 3
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 3
+    },
+    {
+      "name": "Smash to Smithereens",
+      "count": 2
+    },
+    {
+      "name": "Tectonic Hazard",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "14e09a382339e838",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 16,
+      "R": 33,
+      "U": 4
+    },
+    "sourceCounts": {
+      "B": 10,
+      "R": 14,
+      "C": 1
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 8
+      },
+      {
+        "name": "Jagged Barrens",
+        "count": 4
+      },
+      {
+        "name": "Swamp",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 16,
+      "totalCardCount": 16,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Stormshriek Feral"
+}

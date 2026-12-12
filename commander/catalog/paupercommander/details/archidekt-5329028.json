@@ -1,0 +1,465 @@
+{
+  "id": "archidekt-5329028",
+  "format": "paupercommander",
+  "name": "GRETA HUUUNGRY",
+  "archetype": "GRETA HUUUNGRY",
+  "colors": [
+    "B",
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arcane Signet",
+    "Armory of Iroas",
+    "Bake into a Pie",
+    "Blinding Fog",
+    "Blood Researcher",
+    "Bloodbriar",
+    "Bojuka Bog",
+    "Brandywine Farmer",
+    "Candy Grapple",
+    "Candy Trail",
+    "Cauldron Familiar",
+    "Cirith Ungol Patrol",
+    "Cloakwood Swarmkeeper",
+    "Command Tower",
+    "Commander's Sphere",
+    "Curious Pair",
+    "Deadly Dispute",
+    "Duskshell Crawler",
+    "Ent's Fury",
+    "Fairgrounds Trumpeter",
+    "Fanatical Offering",
+    "Feed the Cauldron",
+    "Fierce Witchstalker",
+    "Foreboding Fruit",
+    "Forest",
+    "Gaea's Gift",
+    "Generous Ent",
+    "Giant's Skewer",
+    "Gingerbread Cabin",
+    "Gingerbrute",
+    "Gixian Infiltrator",
+    "Golden Egg",
+    "Greta, Sweettooth Scourge",
+    "Hagra Constrictor",
+    "Hamlet Glutton",
+    "Hollow Scavenger",
+    "Ichor Shade",
+    "Iron Apprentice",
+    "Ivy Lane Denizen",
+    "Khalni Garden",
+    "Lembas",
+    "Many Partings",
+    "Masked Vandal",
+    "Master Chef",
+    "Mintstrosity",
+    "Mirkwood Bats",
+    "Nadier's Nightblade",
+    "Nature's Claim",
+    "Nature's Lore",
+    "Orchard Strider",
+    "Ornithopter of Paradise",
+    "Path of Ancestry",
+    "Phantom Tiger",
+    "Predatory Hunger",
+    "Pridemalkin",
+    "Reckoner's Bargain",
+    "Return from the Wilds",
+    "Revive the Shire",
+    "Rowan's Grim Search",
+    "Sakura-Tribe Elder",
+    "Scream Puff",
+    "Shelob's Ambush",
+    "Shire Terrace",
+    "Skybeast Tracker",
+    "Skyblinder Staff",
+    "Smell Fear",
+    "Snake Umbra",
+    "Springbloom Druid",
+    "Swamp",
+    "Sweettooth Witch",
+    "Tamiyo's Safekeeping",
+    "Tempting Witch",
+    "The Dross Pits",
+    "The Hunter Maze",
+    "Tuskguard Captain",
+    "Vegetation Abomination",
+    "Witch's Cottage",
+    "Woodland Chasm"
+  ],
+  "event": "Archidekt",
+  "date": "2026-09-12",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5329028",
+  "mainboard": [
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Armory of Iroas",
+      "count": 1
+    },
+    {
+      "name": "Bake into a Pie",
+      "count": 1
+    },
+    {
+      "name": "Blinding Fog",
+      "count": 1
+    },
+    {
+      "name": "Blood Researcher",
+      "count": 1
+    },
+    {
+      "name": "Bloodbriar",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Brandywine Farmer",
+      "count": 1
+    },
+    {
+      "name": "Candy Grapple",
+      "count": 1
+    },
+    {
+      "name": "Candy Trail",
+      "count": 1
+    },
+    {
+      "name": "Cauldron Familiar",
+      "count": 1
+    },
+    {
+      "name": "Cirith Ungol Patrol",
+      "count": 1
+    },
+    {
+      "name": "Cloakwood Swarmkeeper",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Curious Pair",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Duskshell Crawler",
+      "count": 1
+    },
+    {
+      "name": "Ent's Fury",
+      "count": 1
+    },
+    {
+      "name": "Fairgrounds Trumpeter",
+      "count": 1
+    },
+    {
+      "name": "Fanatical Offering",
+      "count": 1
+    },
+    {
+      "name": "Feed the Cauldron",
+      "count": 1
+    },
+    {
+      "name": "Fierce Witchstalker",
+      "count": 1
+    },
+    {
+      "name": "Foreboding Fruit",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 14
+    },
+    {
+      "name": "Gaea's Gift",
+      "count": 1
+    },
+    {
+      "name": "Generous Ent",
+      "count": 1
+    },
+    {
+      "name": "Giant's Skewer",
+      "count": 1
+    },
+    {
+      "name": "Gingerbread Cabin",
+      "count": 1
+    },
+    {
+      "name": "Gingerbrute",
+      "count": 1
+    },
+    {
+      "name": "Gixian Infiltrator",
+      "count": 1
+    },
+    {
+      "name": "Golden Egg",
+      "count": 1
+    },
+    {
+      "name": "Hagra Constrictor",
+      "count": 1
+    },
+    {
+      "name": "Hamlet Glutton",
+      "count": 1
+    },
+    {
+      "name": "Hollow Scavenger",
+      "count": 1
+    },
+    {
+      "name": "Ichor Shade",
+      "count": 1
+    },
+    {
+      "name": "Iron Apprentice",
+      "count": 1
+    },
+    {
+      "name": "Ivy Lane Denizen",
+      "count": 1
+    },
+    {
+      "name": "Khalni Garden",
+      "count": 1
+    },
+    {
+      "name": "Lembas",
+      "count": 1
+    },
+    {
+      "name": "Many Partings",
+      "count": 1
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 1
+    },
+    {
+      "name": "Master Chef",
+      "count": 1
+    },
+    {
+      "name": "Mintstrosity",
+      "count": 1
+    },
+    {
+      "name": "Mirkwood Bats",
+      "count": 1
+    },
+    {
+      "name": "Nadier's Nightblade",
+      "count": 1
+    },
+    {
+      "name": "Nature's Claim",
+      "count": 1
+    },
+    {
+      "name": "Nature's Lore",
+      "count": 1
+    },
+    {
+      "name": "Orchard Strider",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Phantom Tiger",
+      "count": 1
+    },
+    {
+      "name": "Predatory Hunger",
+      "count": 1
+    },
+    {
+      "name": "Pridemalkin",
+      "count": 1
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 1
+    },
+    {
+      "name": "Return from the Wilds",
+      "count": 1
+    },
+    {
+      "name": "Revive the Shire",
+      "count": 1
+    },
+    {
+      "name": "Rowan's Grim Search",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Scream Puff",
+      "count": 1
+    },
+    {
+      "name": "Shelob's Ambush",
+      "count": 1
+    },
+    {
+      "name": "Shire Terrace",
+      "count": 1
+    },
+    {
+      "name": "Skybeast Tracker",
+      "count": 1
+    },
+    {
+      "name": "Skyblinder Staff",
+      "count": 1
+    },
+    {
+      "name": "Smell Fear",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Springbloom Druid",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 10
+    },
+    {
+      "name": "Sweettooth Witch",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Tempting Witch",
+      "count": 1
+    },
+    {
+      "name": "The Dross Pits",
+      "count": 1
+    },
+    {
+      "name": "The Hunter Maze",
+      "count": 1
+    },
+    {
+      "name": "Tuskguard Captain",
+      "count": 1
+    },
+    {
+      "name": "Vegetation Abomination",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    },
+    {
+      "name": "Woodland Chasm",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Greta, Sweettooth Scourge",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "+1/+1 Counters",
+    "Budget",
+    "Food",
+    "by strongtoaster"
+  ],
+  "hash": "86e31968a9b54886",
+  "viewCount": 2359,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "B": 23,
+      "G": 39
+    },
+    "sourceCounts": {
+      "B": 14,
+      "G": 18,
+      "C": 1
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 14
+      },
+      {
+        "name": "Swamp",
+        "count": 10
+      },
+      {
+        "name": "Bojuka Bog",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 77,
+      "totalCardCount": 77,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Hamlet Glutton"
+}

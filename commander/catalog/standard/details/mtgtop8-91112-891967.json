@@ -1,0 +1,285 @@
+{
+  "id": "mtgtop8-91112-891967",
+  "format": "standard",
+  "name": "4/5C Control",
+  "archetype": "4/5C Control",
+  "colors": [
+    "B",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Vendetta",
+    "Consult the Star Charts",
+    "Cori Mountain Monastery",
+    "Day of Judgment",
+    "Disdainful Stroke",
+    "Emeritus of Ideation",
+    "Firebending Lesson",
+    "Flashback",
+    "Flashfreeze",
+    "Gloomlake Verge",
+    "Godless Shrine",
+    "Great Hall of the Biblioplex",
+    "Hallowed Fountain",
+    "Inevitable Defeat",
+    "Island",
+    "Jeskai Revelation",
+    "Lightning Helix",
+    "Meticulous Archive",
+    "Mistrise Village",
+    "Multiversal Passage",
+    "Negate",
+    "No More Lies",
+    "Outrageous Robbery",
+    "Petrified Hamlet",
+    "Plains",
+    "Riverchurn Monument",
+    "Sacred Foundry",
+    "Sear",
+    "Settle the Wreckage",
+    "Shattered Sanctum",
+    "Spell Snare",
+    "Steam Vents",
+    "Stock Up",
+    "Stormcarved Coast",
+    "Strategic Betrayal",
+    "Sunbillow Verge",
+    "Sundown Pass",
+    "Tablet of Discovery",
+    "Together as One",
+    "Wan Shi Tong, Librarian"
+  ],
+  "event": "RCQ @ Unbound Games (Colorado Springs, CO)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91112&d=891967&f=ST",
+  "mainboard": [
+    {
+      "name": "Consult the Star Charts",
+      "count": 2
+    },
+    {
+      "name": "Cori Mountain Monastery",
+      "count": 1
+    },
+    {
+      "name": "Day of Judgment",
+      "count": 2
+    },
+    {
+      "name": "Firebending Lesson",
+      "count": 2
+    },
+    {
+      "name": "Flashback",
+      "count": 2
+    },
+    {
+      "name": "Gloomlake Verge",
+      "count": 2
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 1
+    },
+    {
+      "name": "Great Hall of the Biblioplex",
+      "count": 4
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 2
+    },
+    {
+      "name": "Inevitable Defeat",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Jeskai Revelation",
+      "count": 4
+    },
+    {
+      "name": "Lightning Helix",
+      "count": 1
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 1
+    },
+    {
+      "name": "Mistrise Village",
+      "count": 1
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "No More Lies",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 3
+    },
+    {
+      "name": "Sear",
+      "count": 2
+    },
+    {
+      "name": "Shattered Sanctum",
+      "count": 2
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Stock Up",
+      "count": 4
+    },
+    {
+      "name": "Stormcarved Coast",
+      "count": 1
+    },
+    {
+      "name": "Sunbillow Verge",
+      "count": 1
+    },
+    {
+      "name": "Sundown Pass",
+      "count": 1
+    },
+    {
+      "name": "Tablet of Discovery",
+      "count": 4
+    },
+    {
+      "name": "Together as One",
+      "count": 2
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ancient Vendetta",
+      "count": 1
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Emeritus of Ideation",
+      "count": 2
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 2
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Outrageous Robbery",
+      "count": 1
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 1
+    },
+    {
+      "name": "Riverchurn Monument",
+      "count": 1
+    },
+    {
+      "name": "Settle the Wreckage",
+      "count": 1
+    },
+    {
+      "name": "Spell Snare",
+      "count": 1
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 2
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "b9bdd42472e3adfa",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 15,
+      "W": 15,
+      "R": 19,
+      "B": 4
+    },
+    "sourceCounts": {
+      "R": 11,
+      "B": 5,
+      "U": 12,
+      "W": 12
+    },
+    "landCount": 27,
+    "predominantColors": [
+      "U",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Great Hall of the Biblioplex",
+        "count": 4
+      },
+      {
+        "name": "Steam Vents",
+        "count": 4
+      },
+      {
+        "name": "Sacred Foundry",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 30,
+      "totalCardCount": 30,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Jeskai Revelation"
+}

@@ -1,0 +1,477 @@
+{
+  "id": "archidekt-8385608",
+  "format": "paupercommander",
+  "name": "Lazav, familiar stranger",
+  "archetype": "Lazav, familiar stranger",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abjure",
+    "Aqueous Form",
+    "Arcane Signet",
+    "Blighted Agent",
+    "Blightspeaker",
+    "Bojuka Bog",
+    "Brainstorm",
+    "Cathartic Adept",
+    "Cephalid Looter",
+    "Changeling Outcast",
+    "Cloak of Mists",
+    "Command Tower",
+    "Conduit Pylons",
+    "Consider",
+    "Contaminated Aquifer",
+    "Counterspell",
+    "Daze",
+    "Depth Charge Colossus",
+    "Dimir Aqueduct",
+    "Dimir Guildgate",
+    "Dimir Signet",
+    "Dismal Backwater",
+    "Doom Blade",
+    "Dragonborn Looter",
+    "Eldrazi Devastator",
+    "Elgaud Shieldmate",
+    "Facet Reader",
+    "Feed the Swarm",
+    "Foil",
+    "Forge of Heroes",
+    "Glasses of Urza",
+    "Gloomfang Mauler",
+    "Go for the Throat",
+    "Hand of Emrakul",
+    "Invisibility",
+    "Island",
+    "Jace's Erasure",
+    "Lazav, Familiar Stranger",
+    "Looter il-Kor",
+    "Lotleth Giant",
+    "Lurking Informant",
+    "Marauding Brinefang",
+    "Memory Lapse",
+    "Merfolk Looter",
+    "Merrow Bonegnawer",
+    "Mistvault Bridge",
+    "Mystic Sanctuary",
+    "Negate",
+    "Persistent Petitioners",
+    "Ponder",
+    "Preordain",
+    "Raven of Fell Omens",
+    "Raven's Crime",
+    "Reckless Scholar",
+    "Relic of Progenitus",
+    "Rewind",
+    "Screeching Sliver",
+    "Serum Visions",
+    "Snap",
+    "Snapback",
+    "Soured Springs",
+    "Spined Megalodon",
+    "Street Wraith",
+    "Striped Riverwinder",
+    "Submerged Boneyard",
+    "Swamp",
+    "Tainted Strike",
+    "Thought Courier",
+    "Thought Scour",
+    "Thriving Isle",
+    "Tidal Terror",
+    "Tragic Slip",
+    "Treasure Cruise",
+    "Troll of Khazad-dûm",
+    "Ulamog's Crusher",
+    "Vendetta",
+    "Walking Atlas",
+    "Wayfarer's Bauble",
+    "Wedding Invitation",
+    "Whispersilk Cloak",
+    "Witness Protection"
+  ],
+  "event": "Archidekt",
+  "date": "2024-08-06",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/8385608",
+  "mainboard": [
+    {
+      "name": "Abjure",
+      "count": 1
+    },
+    {
+      "name": "Aqueous Form",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Blighted Agent",
+      "count": 1
+    },
+    {
+      "name": "Blightspeaker",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Cathartic Adept",
+      "count": 1
+    },
+    {
+      "name": "Cephalid Looter",
+      "count": 1
+    },
+    {
+      "name": "Changeling Outcast",
+      "count": 1
+    },
+    {
+      "name": "Cloak of Mists",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Conduit Pylons",
+      "count": 1
+    },
+    {
+      "name": "Consider",
+      "count": 1
+    },
+    {
+      "name": "Contaminated Aquifer",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Daze",
+      "count": 1
+    },
+    {
+      "name": "Depth Charge Colossus",
+      "count": 1
+    },
+    {
+      "name": "Dimir Aqueduct",
+      "count": 1
+    },
+    {
+      "name": "Dimir Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Dimir Signet",
+      "count": 1
+    },
+    {
+      "name": "Dismal Backwater",
+      "count": 1
+    },
+    {
+      "name": "Doom Blade",
+      "count": 1
+    },
+    {
+      "name": "Dragonborn Looter",
+      "count": 1
+    },
+    {
+      "name": "Eldrazi Devastator",
+      "count": 1
+    },
+    {
+      "name": "Elgaud Shieldmate",
+      "count": 1
+    },
+    {
+      "name": "Facet Reader",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Foil",
+      "count": 1
+    },
+    {
+      "name": "Forge of Heroes",
+      "count": 1
+    },
+    {
+      "name": "Glasses of Urza",
+      "count": 1
+    },
+    {
+      "name": "Gloomfang Mauler",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Hand of Emrakul",
+      "count": 1
+    },
+    {
+      "name": "Invisibility",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 12
+    },
+    {
+      "name": "Jace's Erasure",
+      "count": 1
+    },
+    {
+      "name": "Looter il-Kor",
+      "count": 1
+    },
+    {
+      "name": "Lotleth Giant",
+      "count": 1
+    },
+    {
+      "name": "Lurking Informant",
+      "count": 1
+    },
+    {
+      "name": "Marauding Brinefang",
+      "count": 1
+    },
+    {
+      "name": "Memory Lapse",
+      "count": 1
+    },
+    {
+      "name": "Merfolk Looter",
+      "count": 1
+    },
+    {
+      "name": "Merrow Bonegnawer",
+      "count": 1
+    },
+    {
+      "name": "Mistvault Bridge",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Persistent Petitioners",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Raven of Fell Omens",
+      "count": 1
+    },
+    {
+      "name": "Raven's Crime",
+      "count": 1
+    },
+    {
+      "name": "Reckless Scholar",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 1
+    },
+    {
+      "name": "Rewind",
+      "count": 1
+    },
+    {
+      "name": "Screeching Sliver",
+      "count": 1
+    },
+    {
+      "name": "Serum Visions",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Snapback",
+      "count": 1
+    },
+    {
+      "name": "Soured Springs",
+      "count": 1
+    },
+    {
+      "name": "Spined Megalodon",
+      "count": 1
+    },
+    {
+      "name": "Street Wraith",
+      "count": 1
+    },
+    {
+      "name": "Striped Riverwinder",
+      "count": 1
+    },
+    {
+      "name": "Submerged Boneyard",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 9
+    },
+    {
+      "name": "Tainted Strike",
+      "count": 1
+    },
+    {
+      "name": "Thought Courier",
+      "count": 1
+    },
+    {
+      "name": "Thought Scour",
+      "count": 1
+    },
+    {
+      "name": "Thriving Isle",
+      "count": 1
+    },
+    {
+      "name": "Tidal Terror",
+      "count": 1
+    },
+    {
+      "name": "Tragic Slip",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 1
+    },
+    {
+      "name": "Ulamog's Crusher",
+      "count": 1
+    },
+    {
+      "name": "Vendetta",
+      "count": 1
+    },
+    {
+      "name": "Walking Atlas",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Wedding Invitation",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Witness Protection",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Lazav, Familiar Stranger",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by ciropbotelho"
+  ],
+  "hash": "ff74fd4cb06d8ca1",
+  "viewCount": 1254,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 45,
+      "B": 18
+    },
+    "sourceCounts": {
+      "B": 17,
+      "U": 20,
+      "C": 1
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 12
+      },
+      {
+        "name": "Swamp",
+        "count": 9
+      },
+      {
+        "name": "Bojuka Bog",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 80,
+      "totalCardCount": 80,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Depth Charge Colossus"
+}

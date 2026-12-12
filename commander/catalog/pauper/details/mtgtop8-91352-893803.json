@@ -1,0 +1,193 @@
+{
+  "id": "mtgtop8-91352-893803",
+  "format": "pauper",
+  "name": "Balustrade Spy",
+  "archetype": "Balustrade Spy",
+  "colors": [
+    "B",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Avenging Hunter",
+    "Balustrade Spy",
+    "Dread Return",
+    "Elves of Deep Shadow",
+    "Faerie Macabre",
+    "Forest",
+    "Gatecreeper Vine",
+    "Generous Ent",
+    "Guerrilla Gorilla",
+    "Healer of the Glade",
+    "Land Grant",
+    "Lead the Stampede",
+    "Lotleth Giant",
+    "Lotus Petal",
+    "Masked Vandal",
+    "Mesmeric Fiend",
+    "Nylea's Disciple",
+    "Nyxborn Hydra",
+    "Overgrown Battlement",
+    "Sagu Wildling",
+    "Saruli Caretaker",
+    "Swamp",
+    "Troll of Khazad-dûm",
+    "Wall of Roots",
+    "Winding Way"
+  ],
+  "event": "Finale Lega Vicenza 7° Season @ SideQuest (Vicenza, Italy)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91352&d=893803&f=PAU",
+  "mainboard": [
+    {
+      "name": "Avenging Hunter",
+      "count": 1
+    },
+    {
+      "name": "Balustrade Spy",
+      "count": 4
+    },
+    {
+      "name": "Dread Return",
+      "count": 2
+    },
+    {
+      "name": "Elves of Deep Shadow",
+      "count": 2
+    },
+    {
+      "name": "Forest",
+      "count": 3
+    },
+    {
+      "name": "Gatecreeper Vine",
+      "count": 3
+    },
+    {
+      "name": "Generous Ent",
+      "count": 4
+    },
+    {
+      "name": "Land Grant",
+      "count": 4
+    },
+    {
+      "name": "Lead the Stampede",
+      "count": 4
+    },
+    {
+      "name": "Lotleth Giant",
+      "count": 2
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 2
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 4
+    },
+    {
+      "name": "Mesmeric Fiend",
+      "count": 2
+    },
+    {
+      "name": "Nyxborn Hydra",
+      "count": 2
+    },
+    {
+      "name": "Overgrown Battlement",
+      "count": 4
+    },
+    {
+      "name": "Sagu Wildling",
+      "count": 4
+    },
+    {
+      "name": "Saruli Caretaker",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 1
+    },
+    {
+      "name": "Wall of Roots",
+      "count": 3
+    },
+    {
+      "name": "Winding Way",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Faerie Macabre",
+      "count": 4
+    },
+    {
+      "name": "Guerrilla Gorilla",
+      "count": 3
+    },
+    {
+      "name": "Healer of the Glade",
+      "count": 3
+    },
+    {
+      "name": "Mesmeric Fiend",
+      "count": 2
+    },
+    {
+      "name": "Nylea's Disciple",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "1752a992cb039a81",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 47,
+      "B": 13
+    },
+    "sourceCounts": {
+      "G": 3,
+      "B": 1
+    },
+    "landCount": 4,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 3
+      },
+      {
+        "name": "Swamp",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lotleth Giant"
+}

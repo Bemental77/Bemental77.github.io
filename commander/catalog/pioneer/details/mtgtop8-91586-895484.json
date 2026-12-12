@@ -1,0 +1,223 @@
+{
+  "id": "mtgtop8-91586-895484",
+  "format": "pioneer",
+  "name": "UR Aggro",
+  "archetype": "UR Aggro",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Academic Dispute",
+    "Boomerang Basics",
+    "Emberheart Challenger",
+    "Essence Burn",
+    "Fiery Impulse",
+    "Firebending Lesson",
+    "Flow State",
+    "Into the Flood Maw",
+    "Iroh's Demonstration",
+    "Island",
+    "It'll Quench Ya!",
+    "Monastery Swiftspear",
+    "Mountain",
+    "Octopus Form",
+    "Pompous Battlemage",
+    "Price of Freedom",
+    "Quantum Riddler",
+    "Ral, Crackling Wit",
+    "Reckless Rage",
+    "Riverglide Pathway",
+    "Riverpyre Verge",
+    "Shivan Reef",
+    "Sleight of Hand",
+    "Soul-Scar Mage",
+    "Spell Pierce",
+    "Spirebluff Canal",
+    "Steam Vents",
+    "Stormchaser's Talent",
+    "The Theorist, Jace Beleren"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "2026-10-01",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91586&d=895484&f=PI",
+  "mainboard": [
+    {
+      "name": "Academic Dispute",
+      "count": 4
+    },
+    {
+      "name": "Boomerang Basics",
+      "count": 3
+    },
+    {
+      "name": "Emberheart Challenger",
+      "count": 1
+    },
+    {
+      "name": "Fiery Impulse",
+      "count": 4
+    },
+    {
+      "name": "Flow State",
+      "count": 4
+    },
+    {
+      "name": "Into the Flood Maw",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 3
+    },
+    {
+      "name": "Monastery Swiftspear",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Pompous Battlemage",
+      "count": 4
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 3
+    },
+    {
+      "name": "Reckless Rage",
+      "count": 1
+    },
+    {
+      "name": "Riverglide Pathway",
+      "count": 2
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 3
+    },
+    {
+      "name": "Shivan Reef",
+      "count": 3
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 4
+    },
+    {
+      "name": "Soul-Scar Mage",
+      "count": 2
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Stormchaser's Talent",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Boomerang Basics",
+      "count": 1
+    },
+    {
+      "name": "Essence Burn",
+      "count": 2
+    },
+    {
+      "name": "Firebending Lesson",
+      "count": 1
+    },
+    {
+      "name": "Iroh's Demonstration",
+      "count": 1
+    },
+    {
+      "name": "It'll Quench Ya!",
+      "count": 1
+    },
+    {
+      "name": "Octopus Form",
+      "count": 1
+    },
+    {
+      "name": "Price of Freedom",
+      "count": 1
+    },
+    {
+      "name": "Ral, Crackling Wit",
+      "count": 1
+    },
+    {
+      "name": "Reckless Rage",
+      "count": 2
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 3
+    },
+    {
+      "name": "The Theorist, Jace Beleren",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "1fab14e2ec364557",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 24,
+      "U": 23
+    },
+    "sourceCounts": {
+      "U": 16,
+      "R": 14
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      },
+      {
+        "name": "Steam Vents",
+        "count": 4
+      },
+      {
+        "name": "Island",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Quantum Riddler"
+}

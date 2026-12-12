@@ -1,0 +1,179 @@
+{
+  "id": "mtgtop8-65463-695146",
+  "format": "pioneer",
+  "name": "Mono Blue Aggro",
+  "archetype": "Mono Blue Aggro",
+  "colors": [
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Basilisk Collar",
+    "Castle Vantress",
+    "Hall of Storm Giants",
+    "Harrier Strix",
+    "Hypnotic Grifter",
+    "Island",
+    "Monument to Endurance",
+    "Mystical Dispute",
+    "Nykthos, Shrine to Nyx",
+    "Omen Hawker",
+    "Otawara, Soaring City",
+    "Proft's Eidetic Memory",
+    "Sea Gate Restoration",
+    "Shadowspear",
+    "Spectral Sailor",
+    "Spell Pierce",
+    "The Enigma Jewel",
+    "The Reality Chip",
+    "The Stone Brain",
+    "Training Grounds",
+    "Unable to Scream",
+    "Unlicensed Hearse",
+    "Witness Protection"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=65463&d=695146&f=PI",
+  "mainboard": [
+    {
+      "name": "Castle Vantress",
+      "count": 2
+    },
+    {
+      "name": "Hall of Storm Giants",
+      "count": 2
+    },
+    {
+      "name": "Harrier Strix",
+      "count": 4
+    },
+    {
+      "name": "Hypnotic Grifter",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 12
+    },
+    {
+      "name": "Monument to Endurance",
+      "count": 2
+    },
+    {
+      "name": "Nykthos, Shrine to Nyx",
+      "count": 4
+    },
+    {
+      "name": "Omen Hawker",
+      "count": 4
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 2
+    },
+    {
+      "name": "Proft's Eidetic Memory",
+      "count": 4
+    },
+    {
+      "name": "Sea Gate Restoration",
+      "count": 1
+    },
+    {
+      "name": "Spectral Sailor",
+      "count": 4
+    },
+    {
+      "name": "The Enigma Jewel",
+      "count": 4
+    },
+    {
+      "name": "The Reality Chip",
+      "count": 1
+    },
+    {
+      "name": "Training Grounds",
+      "count": 4
+    },
+    {
+      "name": "Unable to Scream",
+      "count": 2
+    },
+    {
+      "name": "Witness Protection",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Basilisk Collar",
+      "count": 2
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 2
+    },
+    {
+      "name": "Shadowspear",
+      "count": 2
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "The Stone Brain",
+      "count": 4
+    },
+    {
+      "name": "Unlicensed Hearse",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "e2a519d21ffb287d",
+  "manaProfile": {
+    "colors": [
+      "U"
+    ],
+    "pipCounts": {
+      "U": 38
+    },
+    "sourceCounts": {
+      "U": 18
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 12
+      },
+      {
+        "name": "Nykthos, Shrine to Nyx",
+        "count": 4
+      },
+      {
+        "name": "Castle Vantress",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Sea Gate Restoration"
+}

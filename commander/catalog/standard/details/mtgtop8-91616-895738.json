@@ -1,0 +1,188 @@
+{
+  "id": "mtgtop8-91616-895738",
+  "format": "standard",
+  "name": "Mono Black Aggro",
+  "archetype": "Mono Black Aggro",
+  "colors": [
+    "B",
+    "C"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events",
+    "mono-color"
+  ],
+  "cardNames": [
+    "Corpses of the Lost",
+    "Dark Knight's Greatsword",
+    "Day of Black Sun",
+    "Deep-Cavern Bat",
+    "Desolation Prowler",
+    "Dissection Practice",
+    "Duress",
+    "Elegy Acolyte",
+    "Forsaken Miner",
+    "Gollum, Riddle Master",
+    "Iridescent Vinelasher",
+    "Karn, Argent Defender",
+    "Mai, Scornful Striker",
+    "Nighthowl Pursuer",
+    "Realm of Koh",
+    "Requiting Hex",
+    "Shoot the Sheriff",
+    "Soulstone Sanctuary",
+    "Strategic Betrayal",
+    "Sunset Saboteur",
+    "Swamp",
+    "Vraska's Final Mercy"
+  ],
+  "event": "2-Slot RCQ - Free-Entry @ Millennium Games (Rochester, NY)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91616&d=895738&f=ST",
+  "mainboard": [
+    {
+      "name": "Corpses of the Lost",
+      "count": 4
+    },
+    {
+      "name": "Dark Knight's Greatsword",
+      "count": 1
+    },
+    {
+      "name": "Desolation Prowler",
+      "count": 4
+    },
+    {
+      "name": "Dissection Practice",
+      "count": 4
+    },
+    {
+      "name": "Elegy Acolyte",
+      "count": 1
+    },
+    {
+      "name": "Forsaken Miner",
+      "count": 4
+    },
+    {
+      "name": "Gollum, Riddle Master",
+      "count": 3
+    },
+    {
+      "name": "Iridescent Vinelasher",
+      "count": 4
+    },
+    {
+      "name": "Nighthowl Pursuer",
+      "count": 4
+    },
+    {
+      "name": "Realm of Koh",
+      "count": 3
+    },
+    {
+      "name": "Shoot the Sheriff",
+      "count": 3
+    },
+    {
+      "name": "Soulstone Sanctuary",
+      "count": 3
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 1
+    },
+    {
+      "name": "Sunset Saboteur",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 16
+    },
+    {
+      "name": "Vraska's Final Mercy",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Day of Black Sun",
+      "count": 1
+    },
+    {
+      "name": "Deep-Cavern Bat",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Elegy Acolyte",
+      "count": 1
+    },
+    {
+      "name": "Karn, Argent Defender",
+      "count": 2
+    },
+    {
+      "name": "Mai, Scornful Striker",
+      "count": 2
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 2
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "a7423e483fe99e4d",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C"
+    ],
+    "pipCounts": {
+      "B": 40
+    },
+    "sourceCounts": {
+      "B": 19,
+      "C": 3
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 16
+      },
+      {
+        "name": "Realm of Koh",
+        "count": 3
+      },
+      {
+        "name": "Soulstone Sanctuary",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 16,
+      "totalCardCount": 16,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Elegy Acolyte"
+}

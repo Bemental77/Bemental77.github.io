@@ -1,0 +1,218 @@
+{
+  "id": "mtgtop8-91677-896261",
+  "format": "modern",
+  "name": "Boros Aggro",
+  "archetype": "Boros Aggro",
+  "colors": [
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ajani, Nacatl Pariah",
+    "Arena of Glory",
+    "Arid Mesa",
+    "Blood Moon",
+    "Celestial Purge",
+    "Clarion Conqueror",
+    "Dalkovan Encampment",
+    "Elegant Parlor",
+    "Flooded Strand",
+    "Galvanic Discharge",
+    "Goblin Bombardment",
+    "Guide of Souls",
+    "Haliya, Guided by Light",
+    "High Noon",
+    "Lightning Bolt",
+    "Marsh Flats",
+    "Mountain",
+    "Obsidian Charmaw",
+    "Ocelot Pride",
+    "Plains",
+    "Ragavan, Nimble Pilferer",
+    "Sacred Foundry",
+    "Seasoned Pyromancer",
+    "Surgical Extraction",
+    "Thraben Charm",
+    "Vexing Bauble",
+    "Voice of Victory",
+    "Wear / Tear",
+    "Wrath of the Skies"
+  ],
+  "event": "Ottawa 2026-27 Round 1 Regional Championship - F2FTour @ Gatineau (Québec)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91677&d=896261&f=MO",
+  "mainboard": [
+    {
+      "name": "Ajani, Nacatl Pariah",
+      "count": 4
+    },
+    {
+      "name": "Arena of Glory",
+      "count": 2
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 4
+    },
+    {
+      "name": "Blood Moon",
+      "count": 1
+    },
+    {
+      "name": "Dalkovan Encampment",
+      "count": 1
+    },
+    {
+      "name": "Elegant Parlor",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Galvanic Discharge",
+      "count": 4
+    },
+    {
+      "name": "Goblin Bombardment",
+      "count": 4
+    },
+    {
+      "name": "Guide of Souls",
+      "count": 4
+    },
+    {
+      "name": "Haliya, Guided by Light",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 3
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Ocelot Pride",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Ragavan, Nimble Pilferer",
+      "count": 4
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 3
+    },
+    {
+      "name": "Seasoned Pyromancer",
+      "count": 4
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 1
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Blood Moon",
+      "count": 1
+    },
+    {
+      "name": "Celestial Purge",
+      "count": 1
+    },
+    {
+      "name": "Clarion Conqueror",
+      "count": 1
+    },
+    {
+      "name": "High Noon",
+      "count": 2
+    },
+    {
+      "name": "Obsidian Charmaw",
+      "count": 3
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 2
+    },
+    {
+      "name": "Wear / Tear",
+      "count": 2
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "5196b228aed1e52c",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 18,
+      "R": 24
+    },
+    "sourceCounts": {
+      "R": 7,
+      "W": 7
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "R",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Arid Mesa",
+        "count": 4
+      },
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Marsh Flats",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Seasoned Pyromancer"
+}

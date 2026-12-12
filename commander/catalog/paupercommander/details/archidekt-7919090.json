@@ -1,0 +1,421 @@
+{
+  "id": "archidekt-7919090",
+  "format": "paupercommander",
+  "name": "¢ [2] The Sure-Dragon - Izzet",
+  "archetype": "¢ [2] The Sure-Dragon - Izzet",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abandon the Post",
+    "Abrade",
+    "Ancestors' Aid",
+    "Anticipate",
+    "Arcane Signet",
+    "Beamtown Beatstick",
+    "Blazing Crescendo",
+    "Brainstorm",
+    "Coming In Hot",
+    "Command Tower",
+    "Counterspell",
+    "Cryptic Spires",
+    "Curate",
+    "Darksteel Pendant",
+    "Daze",
+    "Deep Analysis",
+    "Deliberate",
+    "Distortion Strike",
+    "Dive Down",
+    "Dust Corona",
+    "Eel Umbra",
+    "Eroded Canyon",
+    "Etali's Favor",
+    "Experimental Augury",
+    "Eye of Malcator",
+    "Eyes of Gitaxias",
+    "Faithless Looting",
+    "Forbidden Friendship",
+    "Freeze in Place",
+    "Hidden Grotto",
+    "Inordinate Rage",
+    "Island",
+    "Izzet Guildgate",
+    "Keep Safe",
+    "Kindled Heroism",
+    "Lofty Denial",
+    "Miscalculation",
+    "Mishra's Domination",
+    "Moment of Truth",
+    "Mountain",
+    "Opal Palace",
+    "Opt",
+    "Otherworldly Gaze",
+    "Ponder",
+    "Preordain",
+    "Prismari Campus",
+    "Quick Draw",
+    "Raking Claws",
+    "Raze the Effigy",
+    "Reckless Charge",
+    "Relic's Roar",
+    "Secrets of the Key",
+    "Serpentine Ambush",
+    "Shore Up",
+    "Sleight of Hand",
+    "Slip Through Space",
+    "Spell Pierce",
+    "Sprite Dragon",
+    "Startling Development",
+    "Swiftwater Cliffs",
+    "Temur Battle Rage",
+    "Thought Vessel",
+    "Thrill of Possibility",
+    "Urza's Rebuff",
+    "Vapor Snag",
+    "Water Wings",
+    "Weakstone's Subjugation",
+    "Whirling Strike",
+    "Witness Protection",
+    "Zhalfirin Shapecraft"
+  ],
+  "event": "Archidekt",
+  "date": "2026-06-16",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/7919090",
+  "mainboard": [
+    {
+      "name": "Abandon the Post",
+      "count": 1
+    },
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Ancestors' Aid",
+      "count": 1
+    },
+    {
+      "name": "Anticipate",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Beamtown Beatstick",
+      "count": 1
+    },
+    {
+      "name": "Blazing Crescendo",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Coming In Hot",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Cryptic Spires",
+      "count": 1
+    },
+    {
+      "name": "Curate",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Pendant",
+      "count": 1
+    },
+    {
+      "name": "Daze",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Deliberate",
+      "count": 1
+    },
+    {
+      "name": "Distortion Strike",
+      "count": 1
+    },
+    {
+      "name": "Dive Down",
+      "count": 1
+    },
+    {
+      "name": "Dust Corona",
+      "count": 1
+    },
+    {
+      "name": "Eel Umbra",
+      "count": 1
+    },
+    {
+      "name": "Eroded Canyon",
+      "count": 1
+    },
+    {
+      "name": "Etali's Favor",
+      "count": 1
+    },
+    {
+      "name": "Experimental Augury",
+      "count": 1
+    },
+    {
+      "name": "Eye of Malcator",
+      "count": 1
+    },
+    {
+      "name": "Eyes of Gitaxias",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Forbidden Friendship",
+      "count": 1
+    },
+    {
+      "name": "Freeze in Place",
+      "count": 1
+    },
+    {
+      "name": "Hidden Grotto",
+      "count": 1
+    },
+    {
+      "name": "Inordinate Rage",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 16
+    },
+    {
+      "name": "Izzet Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Keep Safe",
+      "count": 1
+    },
+    {
+      "name": "Kindled Heroism",
+      "count": 1
+    },
+    {
+      "name": "Lofty Denial",
+      "count": 1
+    },
+    {
+      "name": "Miscalculation",
+      "count": 1
+    },
+    {
+      "name": "Mishra's Domination",
+      "count": 1
+    },
+    {
+      "name": "Moment of Truth",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 16
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 1
+    },
+    {
+      "name": "Otherworldly Gaze",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Prismari Campus",
+      "count": 1
+    },
+    {
+      "name": "Quick Draw",
+      "count": 1
+    },
+    {
+      "name": "Raking Claws",
+      "count": 1
+    },
+    {
+      "name": "Raze the Effigy",
+      "count": 1
+    },
+    {
+      "name": "Reckless Charge",
+      "count": 1
+    },
+    {
+      "name": "Relic's Roar",
+      "count": 1
+    },
+    {
+      "name": "Secrets of the Key",
+      "count": 1
+    },
+    {
+      "name": "Serpentine Ambush",
+      "count": 1
+    },
+    {
+      "name": "Shore Up",
+      "count": 1
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 1
+    },
+    {
+      "name": "Slip Through Space",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Startling Development",
+      "count": 1
+    },
+    {
+      "name": "Swiftwater Cliffs",
+      "count": 1
+    },
+    {
+      "name": "Temur Battle Rage",
+      "count": 1
+    },
+    {
+      "name": "Thought Vessel",
+      "count": 1
+    },
+    {
+      "name": "Thrill of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Urza's Rebuff",
+      "count": 1
+    },
+    {
+      "name": "Vapor Snag",
+      "count": 1
+    },
+    {
+      "name": "Water Wings",
+      "count": 1
+    },
+    {
+      "name": "Weakstone's Subjugation",
+      "count": 1
+    },
+    {
+      "name": "Whirling Strike",
+      "count": 1
+    },
+    {
+      "name": "Witness Protection",
+      "count": 1
+    },
+    {
+      "name": "Zhalfirin Shapecraft",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Sprite Dragon",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Creatureless",
+    "by Vertigo"
+  ],
+  "hash": "bdff34d902ce99d3",
+  "viewCount": 1220,
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 20,
+      "U": 38
+    },
+    "sourceCounts": {
+      "R": 20,
+      "U": 20
+    },
+    "landCount": 40,
+    "predominantColors": [
+      "R",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 16
+      },
+      {
+        "name": "Mountain",
+        "count": 16
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 69,
+      "totalCardCount": 69,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Deep Analysis"
+}

@@ -1,0 +1,222 @@
+{
+  "id": "mtgtop8-91624-895798",
+  "format": "pauper",
+  "name": "Dimir Faeries",
+  "archetype": "Dimir Faeries",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-major-events"
+  ],
+  "cardNames": [
+    "Annul",
+    "Arms of Hadar",
+    "Augur of Bolas",
+    "Baleful Strix",
+    "Blue Elemental Blast",
+    "Bojuka Bog",
+    "Brainstorm",
+    "Cast Down",
+    "Contaminated Aquifer",
+    "Contaminated Landscape",
+    "Counterspell",
+    "Cut Down",
+    "Dispel",
+    "Envelop",
+    "Extract a Confession",
+    "Faerie Seer",
+    "Hydroblast",
+    "Island",
+    "Lórien Revealed",
+    "Moon-Circuit Hacker",
+    "Mukotai Ambusher",
+    "Murmuring Mystic",
+    "Ninja of the Deep Hours",
+    "Relic of Progenitus",
+    "Snuff Out",
+    "Spellstutter Sprite",
+    "Steel Sabotage",
+    "Swamp",
+    "Thorn of the Black Rose"
+  ],
+  "event": "PauperNATION - the 300 @ Lyon (France)",
+  "date": "2026-10-04",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91624&d=895798&f=PAU",
+  "mainboard": [
+    {
+      "name": "Arms of Hadar",
+      "count": 1
+    },
+    {
+      "name": "Augur of Bolas",
+      "count": 2
+    },
+    {
+      "name": "Baleful Strix",
+      "count": 4
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Cast Down",
+      "count": 2
+    },
+    {
+      "name": "Contaminated Aquifer",
+      "count": 4
+    },
+    {
+      "name": "Contaminated Landscape",
+      "count": 2
+    },
+    {
+      "name": "Counterspell",
+      "count": 4
+    },
+    {
+      "name": "Cut Down",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 2
+    },
+    {
+      "name": "Extract a Confession",
+      "count": 1
+    },
+    {
+      "name": "Faerie Seer",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 10
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 4
+    },
+    {
+      "name": "Moon-Circuit Hacker",
+      "count": 1
+    },
+    {
+      "name": "Mukotai Ambusher",
+      "count": 1
+    },
+    {
+      "name": "Ninja of the Deep Hours",
+      "count": 2
+    },
+    {
+      "name": "Snuff Out",
+      "count": 4
+    },
+    {
+      "name": "Spellstutter Sprite",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 3
+    },
+    {
+      "name": "Arms of Hadar",
+      "count": 1
+    },
+    {
+      "name": "Blue Elemental Blast",
+      "count": 2
+    },
+    {
+      "name": "Envelop",
+      "count": 1
+    },
+    {
+      "name": "Hydroblast",
+      "count": 3
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 2
+    },
+    {
+      "name": "Steel Sabotage",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "4e5699771712b5e4",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 16,
+      "U": 38
+    },
+    "sourceCounts": {
+      "B": 6,
+      "U": 14,
+      "C": 2
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 10
+      },
+      {
+        "name": "Contaminated Aquifer",
+        "count": 4
+      },
+      {
+        "name": "Contaminated Landscape",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lórien Revealed"
+}

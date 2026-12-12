@@ -1,0 +1,543 @@
+{
+  "id": "mtgtop8-90867-890098",
+  "format": "commander",
+  "name": "Doctor Doom, King of Latveria",
+  "archetype": "Doctor Doom, King of Latveria",
+  "colors": [
+    "B",
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "An Offer You Can't Refuse",
+    "Animate Dead",
+    "Arcane Signet",
+    "Arid Mesa",
+    "Black Market Connections",
+    "Blasphemous Act",
+    "Blazemire Verge",
+    "Blood Crypt",
+    "Blood for the Blood God!",
+    "Bloodstained Mire",
+    "Bojuka Bog",
+    "Bone Miser",
+    "Brallin, Skyshark Rider",
+    "Chameleon, Master of Disguise",
+    "Change of Plans",
+    "Command Tower",
+    "Construct a Cosmic Cube",
+    "Crucible of Worlds",
+    "Cryptcaller Chariot",
+    "Curiosity",
+    "Currency Converter",
+    "Dark Fortress",
+    "Dark Ritual",
+    "Demand Answers",
+    "Demonic Tutor",
+    "Doctor Doom, King of Latveria",
+    "Dread Return",
+    "Drowned Catacomb",
+    "Entomb",
+    "Exotic Orchard",
+    "Fabled Passage",
+    "Faithless Looting",
+    "Fellwar Stone",
+    "Frantic Search",
+    "Geier Reach Sanitarium",
+    "Glint-Horn Buccaneer",
+    "Gloomlake Verge",
+    "Gogo, Mysterious Mime",
+    "Green Goblin, Nemesis",
+    "Green Goblin, Revenant",
+    "Imperial Recruiter",
+    "Infernal Grasp",
+    "Irma, Part-Time Mutant",
+    "Island",
+    "Kang, Temporal Tyrant",
+    "Leader, Super-Genius",
+    "Ledger Shredder",
+    "Lotus Petal",
+    "Luxury Suite",
+    "Magmakin Artillerist",
+    "Malcolm, Alluring Scoundrel",
+    "Mana Drain",
+    "Matzalantli, the Great Door",
+    "Mindbreak Trap",
+    "Misty Rainforest",
+    "Monument to Endurance",
+    "Mountain",
+    "Mystic Remora",
+    "Norman Osborn",
+    "Opposition Agent",
+    "Polluted Delta",
+    "Psychic Frog",
+    "Reanimate",
+    "Red Ghost, Intangible Genius",
+    "Rhystic Study",
+    "Riverpyre Verge",
+    "Saw in Half",
+    "Shadow of the Goblin",
+    "Shivan Reef",
+    "Simian Spirit Guide",
+    "Sink into Stupor",
+    "Skirge Familiar",
+    "Snuff Out",
+    "Sol Ring",
+    "Spark Double",
+    "Steam Vents",
+    "Sulfur Falls",
+    "Surly Badgersaur",
+    "Swamp",
+    "Swan Song",
+    "Talisman of Creativity",
+    "Talisman of Dominance",
+    "Talisman of Indulgence",
+    "Toxic Deluge",
+    "Typhoid Mary, Fractured",
+    "Underground River",
+    "Unexpected Windfall",
+    "Unstable Experiment",
+    "Verdant Catacombs",
+    "Victimize",
+    "Wan Shi Tong, Librarian",
+    "Watery Grave",
+    "Windfall",
+    "Wooded Foothills"
+  ],
+  "event": "Commander Wars VI @ Shiny Secrets (Tijuana, Baja California, Mexico)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90867&d=890098&f=cEDH",
+  "mainboard": [
+    {
+      "name": "An Offer You Can't Refuse",
+      "count": 1
+    },
+    {
+      "name": "Animate Dead",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 1
+    },
+    {
+      "name": "Black Market Connections",
+      "count": 1
+    },
+    {
+      "name": "Blasphemous Act",
+      "count": 1
+    },
+    {
+      "name": "Blazemire Verge",
+      "count": 1
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 1
+    },
+    {
+      "name": "Blood for the Blood God!",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bone Miser",
+      "count": 1
+    },
+    {
+      "name": "Brallin, Skyshark Rider",
+      "count": 1
+    },
+    {
+      "name": "Chameleon, Master of Disguise",
+      "count": 1
+    },
+    {
+      "name": "Change of Plans",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Construct a Cosmic Cube",
+      "count": 1
+    },
+    {
+      "name": "Crucible of Worlds",
+      "count": 1
+    },
+    {
+      "name": "Cryptcaller Chariot",
+      "count": 1
+    },
+    {
+      "name": "Curiosity",
+      "count": 1
+    },
+    {
+      "name": "Currency Converter",
+      "count": 1
+    },
+    {
+      "name": "Dark Fortress",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Demand Answers",
+      "count": 1
+    },
+    {
+      "name": "Demonic Tutor",
+      "count": 1
+    },
+    {
+      "name": "Dread Return",
+      "count": 1
+    },
+    {
+      "name": "Drowned Catacomb",
+      "count": 1
+    },
+    {
+      "name": "Entomb",
+      "count": 1
+    },
+    {
+      "name": "Exotic Orchard",
+      "count": 1
+    },
+    {
+      "name": "Fabled Passage",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Geier Reach Sanitarium",
+      "count": 1
+    },
+    {
+      "name": "Glint-Horn Buccaneer",
+      "count": 1
+    },
+    {
+      "name": "Gloomlake Verge",
+      "count": 1
+    },
+    {
+      "name": "Gogo, Mysterious Mime",
+      "count": 1
+    },
+    {
+      "name": "Green Goblin, Nemesis",
+      "count": 1
+    },
+    {
+      "name": "Green Goblin, Revenant",
+      "count": 1
+    },
+    {
+      "name": "Imperial Recruiter",
+      "count": 1
+    },
+    {
+      "name": "Infernal Grasp",
+      "count": 1
+    },
+    {
+      "name": "Irma, Part-Time Mutant",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 3
+    },
+    {
+      "name": "Kang, Temporal Tyrant",
+      "count": 1
+    },
+    {
+      "name": "Leader, Super-Genius",
+      "count": 1
+    },
+    {
+      "name": "Ledger Shredder",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Luxury Suite",
+      "count": 1
+    },
+    {
+      "name": "Magmakin Artillerist",
+      "count": 1
+    },
+    {
+      "name": "Malcolm, Alluring Scoundrel",
+      "count": 1
+    },
+    {
+      "name": "Mana Drain",
+      "count": 1
+    },
+    {
+      "name": "Matzalantli, the Great Door",
+      "count": 1
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Monument to Endurance",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 3
+    },
+    {
+      "name": "Mystic Remora",
+      "count": 1
+    },
+    {
+      "name": "Norman Osborn",
+      "count": 1
+    },
+    {
+      "name": "Opposition Agent",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Psychic Frog",
+      "count": 1
+    },
+    {
+      "name": "Reanimate",
+      "count": 1
+    },
+    {
+      "name": "Red Ghost, Intangible Genius",
+      "count": 1
+    },
+    {
+      "name": "Rhystic Study",
+      "count": 1
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 1
+    },
+    {
+      "name": "Saw in Half",
+      "count": 1
+    },
+    {
+      "name": "Shadow of the Goblin",
+      "count": 1
+    },
+    {
+      "name": "Shivan Reef",
+      "count": 1
+    },
+    {
+      "name": "Simian Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 1
+    },
+    {
+      "name": "Skirge Familiar",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Spark Double",
+      "count": 1
+    },
+    {
+      "name": "Steam Vents",
+      "count": 1
+    },
+    {
+      "name": "Sulfur Falls",
+      "count": 1
+    },
+    {
+      "name": "Surly Badgersaur",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 3
+    },
+    {
+      "name": "Swan Song",
+      "count": 1
+    },
+    {
+      "name": "Talisman of Creativity",
+      "count": 1
+    },
+    {
+      "name": "Talisman of Dominance",
+      "count": 1
+    },
+    {
+      "name": "Talisman of Indulgence",
+      "count": 1
+    },
+    {
+      "name": "Toxic Deluge",
+      "count": 1
+    },
+    {
+      "name": "Typhoid Mary, Fractured",
+      "count": 1
+    },
+    {
+      "name": "Underground River",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Unstable Experiment",
+      "count": 1
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 1
+    },
+    {
+      "name": "Victimize",
+      "count": 1
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 1
+    },
+    {
+      "name": "Watery Grave",
+      "count": 1
+    },
+    {
+      "name": "Windfall",
+      "count": 1
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Doctor Doom, King of Latveria",
+      "count": 1
+    }
+  ],
+  "tags": [],
+  "hash": "51ab6d34b6f8518d",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 28,
+      "B": 25,
+      "R": 19
+    },
+    "sourceCounts": {
+      "B": 10,
+      "R": 9,
+      "U": 9,
+      "C": 1
+    },
+    "landCount": 32,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 3
+      },
+      {
+        "name": "Mountain",
+        "count": 3
+      },
+      {
+        "name": "Swamp",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 93,
+      "totalCardCount": 93,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Blood for the Blood God!"
+}

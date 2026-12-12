@@ -1,0 +1,226 @@
+{
+  "id": "mtgtop8-91386-894065",
+  "format": "legacy",
+  "name": "Aluren",
+  "archetype": "Aluren",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Acererak the Archlich",
+    "Aluren",
+    "Ancient Tomb",
+    "Atraxa, Grand Unifier",
+    "Boseiju, Who Endures",
+    "Brainstorm",
+    "Carpet of Flowers",
+    "City of Traitors",
+    "Consign to Memory",
+    "Defense Grid",
+    "Faerie Macabre",
+    "Flooded Strand",
+    "Force of Vigor",
+    "Force of Will",
+    "Forest",
+    "Formidable Speaker",
+    "Harbinger of the Seas",
+    "Hedge Maze",
+    "Island",
+    "Lotus Petal",
+    "Misty Rainforest",
+    "Omniscience",
+    "Pithing Needle",
+    "Polluted Delta",
+    "Ponder",
+    "Show and Tell",
+    "Stock Up",
+    "Tropical Island",
+    "Veil of Summer"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 8,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91386&d=894065&f=LE",
+  "mainboard": [
+    {
+      "name": "Acererak the Archlich",
+      "count": 3
+    },
+    {
+      "name": "Aluren",
+      "count": 4
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Atraxa, Grand Unifier",
+      "count": 4
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "City of Traitors",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 2
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 1
+    },
+    {
+      "name": "Hedge Maze",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 4
+    },
+    {
+      "name": "Omniscience",
+      "count": 2
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Show and Tell",
+      "count": 4
+    },
+    {
+      "name": "Stock Up",
+      "count": 4
+    },
+    {
+      "name": "Tropical Island",
+      "count": 3
+    },
+    {
+      "name": "Veil of Summer",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Carpet of Flowers",
+      "count": 3
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Defense Grid",
+      "count": 1
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 2
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 1
+    },
+    {
+      "name": "Harbinger of the Seas",
+      "count": 2
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Veil of Summer",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "b9a1b0375f5c395f",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 7,
+      "G": 15,
+      "W": 4,
+      "U": 34
+    },
+    "sourceCounts": {
+      "C": 5,
+      "G": 8,
+      "U": 6
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "Misty Rainforest",
+        "count": 4
+      },
+      {
+        "name": "Tropical Island",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Omniscience"
+}

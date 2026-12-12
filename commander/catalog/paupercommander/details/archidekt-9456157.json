@@ -1,0 +1,434 @@
+{
+  "id": "archidekt-9456157",
+  "format": "paupercommander",
+  "name": "Uncommanders - Bogled",
+  "archetype": "Uncommanders - Bogled",
+  "colors": [
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancestral Mask",
+    "Aqueous Form",
+    "Arcane Signet",
+    "Artful Dodge",
+    "Awesome Presence",
+    "Blight Mamba",
+    "Blighted Agent",
+    "Blightwidow",
+    "Bonesplitter",
+    "Cloak of Mists",
+    "Contentious Plan",
+    "Counterspell",
+    "Crystal Carapace",
+    "Cultivate",
+    "Cystbearer",
+    "Edge of Autumn",
+    "Eel Umbra",
+    "Elephant Guide",
+    "Evolution Witness",
+    "Evolving Wilds",
+    "Experimental Augury",
+    "Favor of the Overbeing",
+    "Fertile Ground",
+    "Forced Adaptation",
+    "Forest",
+    "Fuel for the Cause",
+    "Gaea's Gift",
+    "Giant Growth",
+    "Gift of the Viper",
+    "Gladecover Scout",
+    "Glistener Elf",
+    "Hardened-Scale Armor",
+    "Harrow",
+    "Ichorclaw Myr",
+    "Infiltrator's Magemark",
+    "Invigorate",
+    "Invisibility",
+    "Island",
+    "Jungleborn Pioneer",
+    "Kodama's Reach",
+    "Negate",
+    "Oakenform",
+    "Predatory Hunger",
+    "Protective Bubble",
+    "Ram Through",
+    "Rampant Growth",
+    "Rancor",
+    "Ranger's Guile",
+    "Rot Wolf",
+    "Rousing Read",
+    "Sacred Wolf",
+    "Saiba Cryptomancer",
+    "Shielding Plax",
+    "Silhana Ledgewalker",
+    "Simic Growth Chamber",
+    "Simic Signet",
+    "Slippery Bogle",
+    "Smell Fear",
+    "Snake Umbra",
+    "Snakeskin Veil",
+    "Spell Pierce",
+    "Starlit Mantle",
+    "Steady Progress",
+    "Tamiyo's Safekeeping",
+    "Thirsting Roots",
+    "Thrummingbird",
+    "Treetop Bracers",
+    "Tricks of the Trade",
+    "Trygon Prime",
+    "Unsummon",
+    "Urban Daggertooth",
+    "Vapor Snag",
+    "You Come to a River"
+  ],
+  "event": "Archidekt",
+  "date": "2024-10-03",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/9456157",
+  "mainboard": [
+    {
+      "name": "Ancestral Mask",
+      "count": 1
+    },
+    {
+      "name": "Aqueous Form",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Artful Dodge",
+      "count": 1
+    },
+    {
+      "name": "Awesome Presence",
+      "count": 1
+    },
+    {
+      "name": "Blight Mamba",
+      "count": 1
+    },
+    {
+      "name": "Blighted Agent",
+      "count": 1
+    },
+    {
+      "name": "Blightwidow",
+      "count": 1
+    },
+    {
+      "name": "Bonesplitter",
+      "count": 1
+    },
+    {
+      "name": "Cloak of Mists",
+      "count": 1
+    },
+    {
+      "name": "Contentious Plan",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Crystal Carapace",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Cystbearer",
+      "count": 1
+    },
+    {
+      "name": "Edge of Autumn",
+      "count": 1
+    },
+    {
+      "name": "Eel Umbra",
+      "count": 1
+    },
+    {
+      "name": "Elephant Guide",
+      "count": 1
+    },
+    {
+      "name": "Evolution Witness",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Experimental Augury",
+      "count": 1
+    },
+    {
+      "name": "Favor of the Overbeing",
+      "count": 1
+    },
+    {
+      "name": "Fertile Ground",
+      "count": 1
+    },
+    {
+      "name": "Forced Adaptation",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 14
+    },
+    {
+      "name": "Fuel for the Cause",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Gift",
+      "count": 1
+    },
+    {
+      "name": "Giant Growth",
+      "count": 1
+    },
+    {
+      "name": "Gift of the Viper",
+      "count": 1
+    },
+    {
+      "name": "Gladecover Scout",
+      "count": 1
+    },
+    {
+      "name": "Glistener Elf",
+      "count": 1
+    },
+    {
+      "name": "Hardened-Scale Armor",
+      "count": 1
+    },
+    {
+      "name": "Harrow",
+      "count": 1
+    },
+    {
+      "name": "Ichorclaw Myr",
+      "count": 1
+    },
+    {
+      "name": "Infiltrator's Magemark",
+      "count": 1
+    },
+    {
+      "name": "Invigorate",
+      "count": 1
+    },
+    {
+      "name": "Invisibility",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 15
+    },
+    {
+      "name": "Jungleborn Pioneer",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Oakenform",
+      "count": 1
+    },
+    {
+      "name": "Predatory Hunger",
+      "count": 1
+    },
+    {
+      "name": "Protective Bubble",
+      "count": 1
+    },
+    {
+      "name": "Ram Through",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Rancor",
+      "count": 1
+    },
+    {
+      "name": "Ranger's Guile",
+      "count": 1
+    },
+    {
+      "name": "Rot Wolf",
+      "count": 1
+    },
+    {
+      "name": "Rousing Read",
+      "count": 1
+    },
+    {
+      "name": "Sacred Wolf",
+      "count": 1
+    },
+    {
+      "name": "Saiba Cryptomancer",
+      "count": 1
+    },
+    {
+      "name": "Shielding Plax",
+      "count": 1
+    },
+    {
+      "name": "Silhana Ledgewalker",
+      "count": 1
+    },
+    {
+      "name": "Simic Growth Chamber",
+      "count": 1
+    },
+    {
+      "name": "Simic Signet",
+      "count": 1
+    },
+    {
+      "name": "Slippery Bogle",
+      "count": 1
+    },
+    {
+      "name": "Smell Fear",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Starlit Mantle",
+      "count": 1
+    },
+    {
+      "name": "Steady Progress",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Thirsting Roots",
+      "count": 1
+    },
+    {
+      "name": "Thrummingbird",
+      "count": 1
+    },
+    {
+      "name": "Treetop Bracers",
+      "count": 1
+    },
+    {
+      "name": "Tricks of the Trade",
+      "count": 1
+    },
+    {
+      "name": "Unsummon",
+      "count": 1
+    },
+    {
+      "name": "Urban Daggertooth",
+      "count": 1
+    },
+    {
+      "name": "Vapor Snag",
+      "count": 1
+    },
+    {
+      "name": "You Come to a River",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Trygon Prime",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Kjeldur"
+  ],
+  "hash": "1102929c85ece95d",
+  "viewCount": 1001,
+  "manaProfile": {
+    "colors": [
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 41,
+      "U": 30
+    },
+    "sourceCounts": {
+      "G": 15,
+      "U": 16
+    },
+    "landCount": 31,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 15
+      },
+      {
+        "name": "Forest",
+        "count": 14
+      },
+      {
+        "name": "Evolving Wilds",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 72,
+      "totalCardCount": 72,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Blightwidow"
+}

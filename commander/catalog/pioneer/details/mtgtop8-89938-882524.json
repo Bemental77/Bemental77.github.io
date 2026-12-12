@@ -1,0 +1,205 @@
+{
+  "id": "mtgtop8-89938-882524",
+  "format": "pioneer",
+  "name": "Rakdos Midrange",
+  "archetype": "Rakdos Midrange",
+  "colors": [
+    "B",
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Anoint with Affliction",
+    "Archfiend of the Dross",
+    "Blackcleave Cliffs",
+    "Blazemire Verge",
+    "Blightstep Pathway",
+    "Blood Crypt",
+    "Bloodtithe Harvester",
+    "Day of Black Sun",
+    "Duress",
+    "Fable of the Mirror-Breaker",
+    "Fatal Push",
+    "Fear of Missing Out",
+    "Go for the Throat",
+    "Hidetsugu Consumes All",
+    "Invoke Despair",
+    "Mountain",
+    "Mutavault",
+    "Ray of Enfeeblement",
+    "Sheoldred, the Apocalypse",
+    "Swamp",
+    "Takenuma, Abandoned Mire",
+    "Thoughtseize",
+    "Torch the Tower",
+    "Unholy Annex / Ritual Chamber",
+    "Urborg, Tomb of Yawgmoth"
+  ],
+  "event": "Weekend Event @ Spellseeker (Kyiv, Ukraine)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89938&d=882524&f=PI",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 2
+    },
+    {
+      "name": "Archfiend of the Dross",
+      "count": 2
+    },
+    {
+      "name": "Blackcleave Cliffs",
+      "count": 4
+    },
+    {
+      "name": "Blazemire Verge",
+      "count": 3
+    },
+    {
+      "name": "Blightstep Pathway",
+      "count": 4
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 4
+    },
+    {
+      "name": "Bloodtithe Harvester",
+      "count": 4
+    },
+    {
+      "name": "Fable of the Mirror-Breaker",
+      "count": 4
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Fear of Missing Out",
+      "count": 4
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 2
+    },
+    {
+      "name": "Mountain",
+      "count": 2
+    },
+    {
+      "name": "Mutavault",
+      "count": 4
+    },
+    {
+      "name": "Sheoldred, the Apocalypse",
+      "count": 3
+    },
+    {
+      "name": "Swamp",
+      "count": 2
+    },
+    {
+      "name": "Takenuma, Abandoned Mire",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Torch the Tower",
+      "count": 2
+    },
+    {
+      "name": "Unholy Annex / Ritual Chamber",
+      "count": 4
+    },
+    {
+      "name": "Urborg, Tomb of Yawgmoth",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 2
+    },
+    {
+      "name": "Anoint with Affliction",
+      "count": 1
+    },
+    {
+      "name": "Day of Black Sun",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Hidetsugu Consumes All",
+      "count": 4
+    },
+    {
+      "name": "Invoke Despair",
+      "count": 2
+    },
+    {
+      "name": "Ray of Enfeeblement",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "cc21e0b8837f0585",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 16,
+      "B": 36
+    },
+    "sourceCounts": {
+      "B": 19,
+      "R": 17,
+      "C": 4
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Blackcleave Cliffs",
+        "count": 4
+      },
+      {
+        "name": "Blightstep Pathway",
+        "count": 4
+      },
+      {
+        "name": "Blood Crypt",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-card-artifact+local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Sheoldred, the Apocalypse"
+}

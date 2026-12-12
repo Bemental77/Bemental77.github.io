@@ -1,0 +1,447 @@
+{
+  "id": "archidekt-4189654",
+  "format": "paupercommander",
+  "name": "Kardur, Doomscourge PEDH",
+  "archetype": "Kardur, Doomscourge PEDH",
+  "colors": [
+    "B",
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Arcane Signet",
+    "Ardent Elementalist",
+    "Ash Barrens",
+    "Ashnod's Intervention",
+    "Barbarian Guides",
+    "Barren Moor",
+    "Bloodfire Infusion",
+    "Body Dropper",
+    "Bone Shards",
+    "Breath Weapon",
+    "Breath of Malfegor",
+    "Bushmeat Poacher",
+    "Cadaver Imp",
+    "Carrion Feeder",
+    "Command Tower",
+    "Commander's Sphere",
+    "Costly Plunder",
+    "Crimson Fleet Commodore",
+    "Crown-Hunter Hireling",
+    "Deadly Dispute",
+    "Death Denied",
+    "Dig Up the Body",
+    "Disturbed Burial",
+    "Drossforge Bridge",
+    "Dusk Legion Zealot",
+    "Faithless Looting",
+    "Falkenrath Noble",
+    "Feed the Swarm",
+    "Feign Death",
+    "Fellwar Stone",
+    "Fiery Cannonade",
+    "Fleshbag Marauder",
+    "Fling",
+    "Forgotten Cave",
+    "Genasi Enforcers",
+    "Geothermal Bog",
+    "Goblin Racketeer",
+    "Gravedigger",
+    "Grim Harvest",
+    "Hissing Iguanar",
+    "Honored Heirloom",
+    "Impulsive Pilferer",
+    "Insufferable Balladeer",
+    "Kardur, Doomscourge",
+    "Kaya's Ghostform",
+    "Lava Zombie",
+    "Lightning Bolt",
+    "Mind Stone",
+    "Mold Folk",
+    "Mountain",
+    "Parasitic Impetus",
+    "Path of Ancestry",
+    "Persistent Specimen",
+    "Rakdos Signet",
+    "Read the Bones",
+    "Reckoner's Bargain",
+    "Revolutionist",
+    "Shiny Impetus",
+    "Sign in Blood",
+    "Staunch Throneguard",
+    "Sulfurous Mire",
+    "Supernatural Stamina",
+    "Swamp",
+    "Syphon Mind",
+    "Terminate",
+    "Thorn of the Black Rose",
+    "Tiamat's Fanatics",
+    "Tramway Station",
+    "Undying Evil",
+    "Undying Malice",
+    "Veinfire Borderpost",
+    "Village Rites",
+    "Witch's Cottage",
+    "Witty Roastmaster"
+  ],
+  "event": "Archidekt",
+  "date": "2023-03-20",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4189654",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ardent Elementalist",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Ashnod's Intervention",
+      "count": 1
+    },
+    {
+      "name": "Barbarian Guides",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Bloodfire Infusion",
+      "count": 1
+    },
+    {
+      "name": "Body Dropper",
+      "count": 1
+    },
+    {
+      "name": "Bone Shards",
+      "count": 1
+    },
+    {
+      "name": "Breath of Malfegor",
+      "count": 1
+    },
+    {
+      "name": "Breath Weapon",
+      "count": 1
+    },
+    {
+      "name": "Bushmeat Poacher",
+      "count": 1
+    },
+    {
+      "name": "Cadaver Imp",
+      "count": 1
+    },
+    {
+      "name": "Carrion Feeder",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Costly Plunder",
+      "count": 1
+    },
+    {
+      "name": "Crimson Fleet Commodore",
+      "count": 1
+    },
+    {
+      "name": "Crown-Hunter Hireling",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Death Denied",
+      "count": 1
+    },
+    {
+      "name": "Dig Up the Body",
+      "count": 1
+    },
+    {
+      "name": "Disturbed Burial",
+      "count": 1
+    },
+    {
+      "name": "Drossforge Bridge",
+      "count": 1
+    },
+    {
+      "name": "Dusk Legion Zealot",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Falkenrath Noble",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Feign Death",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Fiery Cannonade",
+      "count": 1
+    },
+    {
+      "name": "Fleshbag Marauder",
+      "count": 1
+    },
+    {
+      "name": "Fling",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Genasi Enforcers",
+      "count": 1
+    },
+    {
+      "name": "Geothermal Bog",
+      "count": 1
+    },
+    {
+      "name": "Goblin Racketeer",
+      "count": 1
+    },
+    {
+      "name": "Gravedigger",
+      "count": 1
+    },
+    {
+      "name": "Grim Harvest",
+      "count": 1
+    },
+    {
+      "name": "Hissing Iguanar",
+      "count": 1
+    },
+    {
+      "name": "Honored Heirloom",
+      "count": 1
+    },
+    {
+      "name": "Impulsive Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Insufferable Balladeer",
+      "count": 1
+    },
+    {
+      "name": "Kaya's Ghostform",
+      "count": 1
+    },
+    {
+      "name": "Lava Zombie",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mold Folk",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 13
+    },
+    {
+      "name": "Parasitic Impetus",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Persistent Specimen",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Signet",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 1
+    },
+    {
+      "name": "Revolutionist",
+      "count": 1
+    },
+    {
+      "name": "Shiny Impetus",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Staunch Throneguard",
+      "count": 1
+    },
+    {
+      "name": "Sulfurous Mire",
+      "count": 1
+    },
+    {
+      "name": "Supernatural Stamina",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 14
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "Terminate",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    },
+    {
+      "name": "Tiamat's Fanatics",
+      "count": 1
+    },
+    {
+      "name": "Tramway Station",
+      "count": 1
+    },
+    {
+      "name": "Undying Evil",
+      "count": 1
+    },
+    {
+      "name": "Undying Malice",
+      "count": 1
+    },
+    {
+      "name": "Veinfire Borderpost",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    },
+    {
+      "name": "Witty Roastmaster",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Kardur, Doomscourge",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by FreckledFemme"
+  ],
+  "hash": "81c1ed6823927faf",
+  "viewCount": 1286,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 25,
+      "B": 38
+    },
+    "sourceCounts": {
+      "C": 1,
+      "B": 20,
+      "R": 18
+    },
+    "landCount": 37,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 14
+      },
+      {
+        "name": "Mountain",
+        "count": 13
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 74,
+      "totalCardCount": 74,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Revolutionist"
+}

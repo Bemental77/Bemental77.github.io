@@ -1,0 +1,225 @@
+{
+  "id": "mtgtop8-91585-895471",
+  "format": "pauper",
+  "name": "Affinity",
+  "archetype": "Affinity",
+  "colors": [
+    "B",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Baleful Strix",
+    "Blood Fountain",
+    "Cast Down",
+    "Contaminated Aquifer",
+    "Counterspell",
+    "Cryogen Relic",
+    "Crypt Rats",
+    "Cut Down",
+    "Drossforge Bridge",
+    "Drown in Sorrow",
+    "Duress",
+    "Extract a Confession",
+    "Giant's Boulder",
+    "Grim Bauble",
+    "Hydroblast",
+    "Island",
+    "Lórien Revealed",
+    "Mistvault Bridge",
+    "Nihil Spellbomb",
+    "Pactdoll Terror",
+    "Reckoner's Bargain",
+    "Refurbished Familiar",
+    "Relic of Progenitus",
+    "Seat of the Synod",
+    "Sewer-veillance Cam",
+    "Silverbluff Bridge",
+    "Thoughtcast",
+    "Trinket Mage",
+    "Vandalblast",
+    "Vault of Whispers"
+  ],
+  "event": "Lega Novara Tappa n. 5 - Eternal Season @ La Nova Gilda (Novara, Italy)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91585&d=895471&f=PAU",
+  "mainboard": [
+    {
+      "name": "Baleful Strix",
+      "count": 4
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 4
+    },
+    {
+      "name": "Contaminated Aquifer",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 3
+    },
+    {
+      "name": "Cryogen Relic",
+      "count": 4
+    },
+    {
+      "name": "Cut Down",
+      "count": 1
+    },
+    {
+      "name": "Drossforge Bridge",
+      "count": 2
+    },
+    {
+      "name": "Giant's Boulder",
+      "count": 1
+    },
+    {
+      "name": "Grim Bauble",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 2
+    },
+    {
+      "name": "Mistvault Bridge",
+      "count": 4
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 2
+    },
+    {
+      "name": "Pactdoll Terror",
+      "count": 4
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 3
+    },
+    {
+      "name": "Refurbished Familiar",
+      "count": 4
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 4
+    },
+    {
+      "name": "Sewer-veillance Cam",
+      "count": 1
+    },
+    {
+      "name": "Silverbluff Bridge",
+      "count": 2
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 4
+    },
+    {
+      "name": "Trinket Mage",
+      "count": 2
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 1
+    },
+    {
+      "name": "Drown in Sorrow",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Extract a Confession",
+      "count": 2
+    },
+    {
+      "name": "Hydroblast",
+      "count": 4
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 1
+    },
+    {
+      "name": "Vandalblast",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "2fd18be4f887f2d9",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 25,
+      "B": 22
+    },
+    "sourceCounts": {
+      "B": 11,
+      "U": 13,
+      "R": 4
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mistvault Bridge",
+        "count": 4
+      },
+      {
+        "name": "Seat of the Synod",
+        "count": 4
+      },
+      {
+        "name": "Vault of Whispers",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Thoughtcast"
+}

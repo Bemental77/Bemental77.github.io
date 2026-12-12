@@ -1,0 +1,452 @@
+{
+  "id": "archidekt-4760797",
+  "format": "paupercommander",
+  "name": "PDH Slimefoot saprolings",
+  "archetype": "PDH Slimefoot saprolings",
+  "colors": [
+    "B",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Altar's Reap",
+    "Arcane Signet",
+    "Blinding Fog",
+    "Blood Pact",
+    "Bloodbriar",
+    "Bombadil's Song",
+    "Bone Splinters",
+    "Bramble Elemental",
+    "Carnivorous Canopy",
+    "Command Tower",
+    "Commander's Sphere",
+    "Copper Longlegs",
+    "Corrupted Conviction",
+    "Costly Plunder",
+    "Courage in Crisis",
+    "Crushing Disappointment",
+    "Crypt Lurker",
+    "Cultivate",
+    "Dark Ritual",
+    "Darkmoss Bridge",
+    "Darksteel Ingot",
+    "Dawn's Reflection",
+    "Deathbloom Thallid",
+    "Deathspore Thallid",
+    "Dreg Recycler",
+    "Eaten Alive",
+    "Fertile Ground",
+    "Fists of Ironwood",
+    "Forest",
+    "Foul Orchard",
+    "Fungal Infection",
+    "Golgari Cluestone",
+    "Golgari Locket",
+    "Golgari Rot Farm",
+    "Golgari Rotwurm",
+    "Golgari Signet",
+    "Grim Affliction",
+    "Gruesome Fate",
+    "Gulping Scraptrap",
+    "Haunted Mire",
+    "Infectious Inquiry",
+    "Jungle Hollow",
+    "Merciless Resolve",
+    "Mirkwood Bats",
+    "Mortician Beetle",
+    "Myconid Spore Tender",
+    "Night Soil",
+    "Overgrown Armasaur",
+    "Phyresis",
+    "Ranger's Guile",
+    "Return to Nature",
+    "Rhizome Lurcher",
+    "Saproling Migration",
+    "Savage Thallid",
+    "Scatter the Seeds",
+    "Slimefoot, the Stowaway",
+    "Spore Crawler",
+    "Sporemound",
+    "Sporoloth Ancient",
+    "Sprout",
+    "Swamp",
+    "Thallid",
+    "Thallid Devourer",
+    "Thallid Germinator",
+    "Thallid Omnivore",
+    "Thallid Shell-Dweller",
+    "Thirsting Roots",
+    "Thorn Thallid",
+    "Troll of Khazad-dûm",
+    "Tukatongue Thallid",
+    "Undercellar Myconid",
+    "Village Rites",
+    "Viscera Seer",
+    "Vitaspore Thallid",
+    "Whisper of the Dross",
+    "Yavimaya Sapherd"
+  ],
+  "event": "Archidekt",
+  "date": "2024-05-18",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4760797",
+  "mainboard": [
+    {
+      "name": "Altar's Reap",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Blinding Fog",
+      "count": 1
+    },
+    {
+      "name": "Blood Pact",
+      "count": 1
+    },
+    {
+      "name": "Bloodbriar",
+      "count": 1
+    },
+    {
+      "name": "Bombadil's Song",
+      "count": 1
+    },
+    {
+      "name": "Bone Splinters",
+      "count": 1
+    },
+    {
+      "name": "Bramble Elemental",
+      "count": 1
+    },
+    {
+      "name": "Carnivorous Canopy",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Copper Longlegs",
+      "count": 1
+    },
+    {
+      "name": "Corrupted Conviction",
+      "count": 1
+    },
+    {
+      "name": "Costly Plunder",
+      "count": 1
+    },
+    {
+      "name": "Courage in Crisis",
+      "count": 1
+    },
+    {
+      "name": "Crushing Disappointment",
+      "count": 1
+    },
+    {
+      "name": "Crypt Lurker",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Darkmoss Bridge",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Ingot",
+      "count": 1
+    },
+    {
+      "name": "Dawn's Reflection",
+      "count": 1
+    },
+    {
+      "name": "Deathbloom Thallid",
+      "count": 1
+    },
+    {
+      "name": "Deathspore Thallid",
+      "count": 1
+    },
+    {
+      "name": "Dreg Recycler",
+      "count": 1
+    },
+    {
+      "name": "Eaten Alive",
+      "count": 1
+    },
+    {
+      "name": "Fertile Ground",
+      "count": 1
+    },
+    {
+      "name": "Fists of Ironwood",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 19
+    },
+    {
+      "name": "Foul Orchard",
+      "count": 1
+    },
+    {
+      "name": "Fungal Infection",
+      "count": 1
+    },
+    {
+      "name": "Golgari Cluestone",
+      "count": 1
+    },
+    {
+      "name": "Golgari Locket",
+      "count": 1
+    },
+    {
+      "name": "Golgari Rot Farm",
+      "count": 1
+    },
+    {
+      "name": "Golgari Rotwurm",
+      "count": 1
+    },
+    {
+      "name": "Golgari Signet",
+      "count": 1
+    },
+    {
+      "name": "Grim Affliction",
+      "count": 1
+    },
+    {
+      "name": "Gruesome Fate",
+      "count": 1
+    },
+    {
+      "name": "Gulping Scraptrap",
+      "count": 1
+    },
+    {
+      "name": "Haunted Mire",
+      "count": 1
+    },
+    {
+      "name": "Infectious Inquiry",
+      "count": 1
+    },
+    {
+      "name": "Jungle Hollow",
+      "count": 1
+    },
+    {
+      "name": "Merciless Resolve",
+      "count": 1
+    },
+    {
+      "name": "Mirkwood Bats",
+      "count": 1
+    },
+    {
+      "name": "Mortician Beetle",
+      "count": 1
+    },
+    {
+      "name": "Myconid Spore Tender",
+      "count": 1
+    },
+    {
+      "name": "Night Soil",
+      "count": 1
+    },
+    {
+      "name": "Overgrown Armasaur",
+      "count": 1
+    },
+    {
+      "name": "Phyresis",
+      "count": 1
+    },
+    {
+      "name": "Ranger's Guile",
+      "count": 1
+    },
+    {
+      "name": "Return to Nature",
+      "count": 1
+    },
+    {
+      "name": "Rhizome Lurcher",
+      "count": 1
+    },
+    {
+      "name": "Saproling Migration",
+      "count": 1
+    },
+    {
+      "name": "Savage Thallid",
+      "count": 1
+    },
+    {
+      "name": "Scatter the Seeds",
+      "count": 1
+    },
+    {
+      "name": "Spore Crawler",
+      "count": 1
+    },
+    {
+      "name": "Sporemound",
+      "count": 1
+    },
+    {
+      "name": "Sporoloth Ancient",
+      "count": 1
+    },
+    {
+      "name": "Sprout",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 7
+    },
+    {
+      "name": "Thallid",
+      "count": 1
+    },
+    {
+      "name": "Thallid Devourer",
+      "count": 1
+    },
+    {
+      "name": "Thallid Germinator",
+      "count": 1
+    },
+    {
+      "name": "Thallid Omnivore",
+      "count": 1
+    },
+    {
+      "name": "Thallid Shell-Dweller",
+      "count": 1
+    },
+    {
+      "name": "Thirsting Roots",
+      "count": 1
+    },
+    {
+      "name": "Thorn Thallid",
+      "count": 1
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 1
+    },
+    {
+      "name": "Tukatongue Thallid",
+      "count": 1
+    },
+    {
+      "name": "Undercellar Myconid",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Viscera Seer",
+      "count": 1
+    },
+    {
+      "name": "Vitaspore Thallid",
+      "count": 1
+    },
+    {
+      "name": "Whisper of the Dross",
+      "count": 1
+    },
+    {
+      "name": "Yavimaya Sapherd",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Slimefoot, the Stowaway",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Budget",
+    "Competitive PDH",
+    "Saprolings",
+    "by WaddleDee_45"
+  ],
+  "hash": "7b8790400bd24653",
+  "viewCount": 1760,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G"
+    ],
+    "pipCounts": {
+      "B": 28,
+      "G": 44
+    },
+    "sourceCounts": {
+      "B": 12,
+      "G": 24
+    },
+    "landCount": 32,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 19
+      },
+      {
+        "name": "Swamp",
+        "count": 7
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 75,
+      "totalCardCount": 75,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Troll of Khazad-dûm"
+}

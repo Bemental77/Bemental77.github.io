@@ -1,0 +1,158 @@
+{
+  "id": "mtgtop8-83293-832833",
+  "format": "standard",
+  "name": "Mono Blue Control",
+  "archetype": "Mono Blue Control",
+  "colors": [
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Aetherize",
+    "Annul",
+    "Bounce Off",
+    "Consult the Star Charts",
+    "Eddymurk Crab",
+    "Eluge, the Shoreless Sea",
+    "Get Out",
+    "Glen Elendra's Answer",
+    "Hydro-Man, Fluid Felon",
+    "Island",
+    "Opt",
+    "Sleight of Hand",
+    "Soul-Guide Lantern",
+    "Spell Snare",
+    "Spider-Sense",
+    "Sunderflock",
+    "The Legend of Kuruk",
+    "Three Steps Ahead",
+    "Unsummon",
+    "Winternight Stories"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=83293&d=832833&f=ST",
+  "mainboard": [
+    {
+      "name": "Bounce Off",
+      "count": 4
+    },
+    {
+      "name": "Consult the Star Charts",
+      "count": 4
+    },
+    {
+      "name": "Eddymurk Crab",
+      "count": 4
+    },
+    {
+      "name": "Eluge, the Shoreless Sea",
+      "count": 3
+    },
+    {
+      "name": "Get Out",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 20
+    },
+    {
+      "name": "Opt",
+      "count": 4
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 4
+    },
+    {
+      "name": "Sunderflock",
+      "count": 4
+    },
+    {
+      "name": "Three Steps Ahead",
+      "count": 3
+    },
+    {
+      "name": "Unsummon",
+      "count": 2
+    },
+    {
+      "name": "Winternight Stories",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Aetherize",
+      "count": 2
+    },
+    {
+      "name": "Annul",
+      "count": 2
+    },
+    {
+      "name": "Glen Elendra's Answer",
+      "count": 2
+    },
+    {
+      "name": "Hydro-Man, Fluid Felon",
+      "count": 2
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    },
+    {
+      "name": "Spell Snare",
+      "count": 1
+    },
+    {
+      "name": "Spider-Sense",
+      "count": 2
+    },
+    {
+      "name": "The Legend of Kuruk",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "b59dbe51aaf96fc4",
+  "manaProfile": {
+    "colors": [
+      "U"
+    ],
+    "pipCounts": {
+      "U": 58
+    },
+    "sourceCounts": {
+      "U": 20
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 20
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 12,
+      "totalCardCount": 12,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Sunderflock"
+}

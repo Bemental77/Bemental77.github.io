@@ -1,0 +1,249 @@
+{
+  "id": "mtgtop8-91111-891955",
+  "format": "standard",
+  "name": "Izzet Opus",
+  "archetype": "Izzet Opus",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Ashling's Command",
+    "Avengers Disassembled",
+    "Burst Lightning",
+    "Colorstorm Stallion",
+    "Disdainful Stroke",
+    "Firebending Lesson",
+    "Flashfreeze",
+    "Ghost Vacuum",
+    "Ill-Timed Explosion",
+    "Improvisation Capstone",
+    "Into the Flood Maw",
+    "Island",
+    "Lindblum, Industrial Regency",
+    "Mathemagics",
+    "Mountain",
+    "Multiversal Passage",
+    "Petrified Hamlet",
+    "Prismari Charm",
+    "Ral, Crackling Wit",
+    "Rapturous Moment",
+    "Riverpyre Verge",
+    "Sanar, Unfinished Genius",
+    "Slagstorm",
+    "Soul-Guide Lantern",
+    "Spell Pierce",
+    "Spirebluff Canal",
+    "Steam Vents",
+    "Stock Up",
+    "Stormcarved Coast",
+    "Tablet of Discovery",
+    "Thor, God of Thunder",
+    "Three Steps Ahead",
+    "Traumatic Critique"
+  ],
+  "event": "The Hobbit Seasonal @ OTABAPA (Lviv, Ukraine)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91111&d=891955&f=ST",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Ashling's Command",
+      "count": 4
+    },
+    {
+      "name": "Avengers Disassembled",
+      "count": 1
+    },
+    {
+      "name": "Burst Lightning",
+      "count": 2
+    },
+    {
+      "name": "Colorstorm Stallion",
+      "count": 4
+    },
+    {
+      "name": "Firebending Lesson",
+      "count": 3
+    },
+    {
+      "name": "Ill-Timed Explosion",
+      "count": 1
+    },
+    {
+      "name": "Improvisation Capstone",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 3
+    },
+    {
+      "name": "Lindblum, Industrial Regency",
+      "count": 1
+    },
+    {
+      "name": "Mathemagics",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 3
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 1
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 1
+    },
+    {
+      "name": "Prismari Charm",
+      "count": 1
+    },
+    {
+      "name": "Rapturous Moment",
+      "count": 1
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 4
+    },
+    {
+      "name": "Sanar, Unfinished Genius",
+      "count": 3
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Stock Up",
+      "count": 4
+    },
+    {
+      "name": "Stormcarved Coast",
+      "count": 4
+    },
+    {
+      "name": "Tablet of Discovery",
+      "count": 4
+    },
+    {
+      "name": "Thor, God of Thunder",
+      "count": 2
+    },
+    {
+      "name": "Traumatic Critique",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 2
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 2
+    },
+    {
+      "name": "Ill-Timed Explosion",
+      "count": 1
+    },
+    {
+      "name": "Into the Flood Maw",
+      "count": 1
+    },
+    {
+      "name": "Ral, Crackling Wit",
+      "count": 2
+    },
+    {
+      "name": "Slagstorm",
+      "count": 2
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Three Steps Ahead",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "4b7664e63e2f8ad9",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 40,
+      "U": 25
+    },
+    "sourceCounts": {
+      "U": 19,
+      "R": 20,
+      "C": 1
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Riverpyre Verge",
+        "count": 4
+      },
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      },
+      {
+        "name": "Steam Vents",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 25,
+      "totalCardCount": 25,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Improvisation Capstone"
+}

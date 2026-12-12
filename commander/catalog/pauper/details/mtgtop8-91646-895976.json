@@ -1,0 +1,229 @@
+{
+  "id": "mtgtop8-91646-895976",
+  "format": "pauper",
+  "name": "BG Fog Gates",
+  "archetype": "BG Fog Gates",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Basilisk Gate",
+    "Black Dragon Gate",
+    "Blue Elemental Blast",
+    "Bojuka Bog",
+    "Campfire",
+    "Crypt Rats",
+    "Darkness",
+    "Drown in Sorrow",
+    "Duress",
+    "Eviscerator's Insight",
+    "Faerie Macabre",
+    "Fanatical Offering",
+    "Forest",
+    "Golgari Rot Farm",
+    "Heap Gate",
+    "Heritage Reclamation",
+    "Hydroblast",
+    "Ichor Wellspring",
+    "Khalni Garden",
+    "Lembas",
+    "Manor Gate",
+    "Moment's Peace",
+    "Murmuring Mystic",
+    "Nihil Spellbomb",
+    "Pilfer",
+    "Reckoner's Bargain",
+    "Stream of Thought",
+    "Swamp",
+    "Tangle",
+    "Toxin Analysis",
+    "Weather the Storm"
+  ],
+  "event": "6a Tappa Lega Capua Road to winter geddon @ Fumetteria MagicoMix (Capua, Italy)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91646&d=895976&f=PAU",
+  "mainboard": [
+    {
+      "name": "Basilisk Gate",
+      "count": 1
+    },
+    {
+      "name": "Black Dragon Gate",
+      "count": 3
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 2
+    },
+    {
+      "name": "Campfire",
+      "count": 2
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 3
+    },
+    {
+      "name": "Darkness",
+      "count": 2
+    },
+    {
+      "name": "Eviscerator's Insight",
+      "count": 4
+    },
+    {
+      "name": "Fanatical Offering",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Golgari Rot Farm",
+      "count": 1
+    },
+    {
+      "name": "Heap Gate",
+      "count": 4
+    },
+    {
+      "name": "Heritage Reclamation",
+      "count": 2
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 4
+    },
+    {
+      "name": "Khalni Garden",
+      "count": 4
+    },
+    {
+      "name": "Lembas",
+      "count": 4
+    },
+    {
+      "name": "Manor Gate",
+      "count": 3
+    },
+    {
+      "name": "Moment's Peace",
+      "count": 4
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 2
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 2
+    },
+    {
+      "name": "Stream of Thought",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 4
+    },
+    {
+      "name": "Tangle",
+      "count": 3
+    },
+    {
+      "name": "Toxin Analysis",
+      "count": 1
+    },
+    {
+      "name": "Weather the Storm",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Blue Elemental Blast",
+      "count": 4
+    },
+    {
+      "name": "Drown in Sorrow",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 2
+    },
+    {
+      "name": "Hydroblast",
+      "count": 2
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 2
+    },
+    {
+      "name": "Pilfer",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "8bd96952403a1fe0",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 16,
+      "G": 13,
+      "U": 1
+    },
+    "sourceCounts": {
+      "C": 1,
+      "B": 7,
+      "G": 6
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Heap Gate",
+        "count": 4
+      },
+      {
+        "name": "Khalni Garden",
+        "count": 4
+      },
+      {
+        "name": "Swamp",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Crypt Rats"
+}

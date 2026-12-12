@@ -1,0 +1,215 @@
+{
+  "id": "mtgtop8-91335-893681",
+  "format": "modern",
+  "name": "Reanimator",
+  "archetype": "Reanimator",
+  "colors": [
+    "B",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abhorrent Oculus",
+    "Archon of Cruelty",
+    "Blood Crypt",
+    "Bloodstained Mire",
+    "Consign to Memory",
+    "Damping Sphere",
+    "Emperor of Bones",
+    "Faithless Looting",
+    "Fatal Push",
+    "Meltdown",
+    "Mystical Dispute",
+    "Persist",
+    "Polluted Delta",
+    "Psychic Frog",
+    "Pyroclasm",
+    "Raucous Theater",
+    "Scalding Tarn",
+    "Snow-Covered Island",
+    "Snow-Covered Swamp",
+    "Spell Pierce",
+    "Spell Snare",
+    "Steam Vents",
+    "Thought Scour",
+    "Thoughtseize",
+    "Thundering Falls",
+    "Undercity Sewers",
+    "Unearth",
+    "Vexing Bauble",
+    "Watery Grave"
+  ],
+  "event": "MTGO Challenge 64",
+  "date": "",
+  "placement": 13,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91335&d=893681&f=MO",
+  "mainboard": [
+    {
+      "name": "Abhorrent Oculus",
+      "count": 4
+    },
+    {
+      "name": "Archon of Cruelty",
+      "count": 4
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 4
+    },
+    {
+      "name": "Emperor of Bones",
+      "count": 3
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 4
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Persist",
+      "count": 4
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 4
+    },
+    {
+      "name": "Psychic Frog",
+      "count": 4
+    },
+    {
+      "name": "Raucous Theater",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Swamp",
+      "count": 2
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Steam Vents",
+      "count": 1
+    },
+    {
+      "name": "Thought Scour",
+      "count": 4
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 4
+    },
+    {
+      "name": "Watery Grave",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 4
+    },
+    {
+      "name": "Damping Sphere",
+      "count": 2
+    },
+    {
+      "name": "Meltdown",
+      "count": 2
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 1
+    },
+    {
+      "name": "Pyroclasm",
+      "count": 2
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "92d028132001c8f7",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 14,
+      "B": 31,
+      "R": 4
+    },
+    "sourceCounts": {
+      "B": 7,
+      "R": 4,
+      "U": 6
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Bloodstained Mire",
+        "count": 4
+      },
+      {
+        "name": "Polluted Delta",
+        "count": 4
+      },
+      {
+        "name": "Snow-Covered Swamp",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Archon of Cruelty"
+}

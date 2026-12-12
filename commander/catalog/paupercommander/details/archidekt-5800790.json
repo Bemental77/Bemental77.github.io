@@ -1,0 +1,567 @@
+{
+  "id": "archidekt-5800790",
+  "format": "paupercommander",
+  "name": "5 Color Affinity PEDH",
+  "archetype": "5 Color Affinity PEDH",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Aether Spellbomb",
+    "All That Glitters",
+    "Alpine Meadow",
+    "Ancient Den",
+    "Arcane Denial",
+    "Arcane Signet",
+    "Arctic Treeline",
+    "Artificer's Assistant",
+    "Atog",
+    "Azorius Signet",
+    "Boros Signet",
+    "Cabal Paladin",
+    "Command Tower",
+    "Concussive Bolt",
+    "Counterspell",
+    "Cranial Plating",
+    "Darkmoss Bridge",
+    "Darksteel Citadel",
+    "Dimir Infiltrator",
+    "Dimir Signet",
+    "Disciple of the Vault",
+    "Drossforge Bridge",
+    "Fangren Marauder",
+    "Farseek",
+    "Fling",
+    "Forest",
+    "Galvanic Blast",
+    "Gearseeker Serpent",
+    "Glacial Floodplain",
+    "Go for the Throat",
+    "Goldmire Bridge",
+    "Golgari Signet",
+    "Gravitic Punch",
+    "Great Furnace",
+    "Gruul Signet",
+    "Highland Forest",
+    "Ice Tunnel",
+    "Ingenious Artillerist",
+    "Island",
+    "Izzet Signet",
+    "Krark-Clan Shaman",
+    "Krark-Clan Stoker",
+    "Lens Flare",
+    "Leonin Elder",
+    "Machinate",
+    "Metallic Rebuke",
+    "Mistvault Bridge",
+    "Mountain",
+    "Muddle the Mixture",
+    "Myr Enforcer",
+    "Myr Retriever",
+    "Nature's Lore",
+    "Nihil Spellbomb",
+    "Nim Shrieker",
+    "Orcish Vandal",
+    "Orim's Thunder",
+    "Orzhov Signet",
+    "Override",
+    "Plains",
+    "Rakdos Signet",
+    "Razortide Bridge",
+    "Reckless Fireweaver",
+    "Renowned Weaponsmith",
+    "Rimewood Falls",
+    "Rite of Consumption",
+    "Rustvale Bridge",
+    "Sage of Lat-Nam",
+    "Salivating Gremlins",
+    "Seat of the Synod",
+    "Selesnya Signet",
+    "Shred Memory",
+    "Silverbluff Bridge",
+    "Simic Signet",
+    "Skyswimmer Koi",
+    "Slagwoods Bridge",
+    "Snowfield Sinkhole",
+    "Sojourner's Companion",
+    "Somber Hoverguard",
+    "Soul's Fire",
+    "Steelfin Whale",
+    "Stoic Rebuttal",
+    "Sulfurous Mire",
+    "Swamp",
+    "Tanglepool Bridge",
+    "Terminate",
+    "Thornglint Bridge",
+    "Thoughtcast",
+    "Three Visits",
+    "Transguild Courier",
+    "Tree of Tales",
+    "Vault of Whispers",
+    "Vedalken Engineer",
+    "Volatile Fjord",
+    "Welding Sparks",
+    "Woodland Chasm"
+  ],
+  "event": "Archidekt",
+  "date": "2023-11-05",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5800790",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Aether Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "All That Glitters",
+      "count": 1
+    },
+    {
+      "name": "Alpine Meadow",
+      "count": 1
+    },
+    {
+      "name": "Ancient Den",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Arctic Treeline",
+      "count": 1
+    },
+    {
+      "name": "Artificer's Assistant",
+      "count": 1
+    },
+    {
+      "name": "Atog",
+      "count": 1
+    },
+    {
+      "name": "Azorius Signet",
+      "count": 1
+    },
+    {
+      "name": "Boros Signet",
+      "count": 1
+    },
+    {
+      "name": "Cabal Paladin",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Concussive Bolt",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Cranial Plating",
+      "count": 1
+    },
+    {
+      "name": "Darkmoss Bridge",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Dimir Infiltrator",
+      "count": 1
+    },
+    {
+      "name": "Dimir Signet",
+      "count": 1
+    },
+    {
+      "name": "Disciple of the Vault",
+      "count": 1
+    },
+    {
+      "name": "Drossforge Bridge",
+      "count": 1
+    },
+    {
+      "name": "Fangren Marauder",
+      "count": 1
+    },
+    {
+      "name": "Farseek",
+      "count": 1
+    },
+    {
+      "name": "Fling",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 2
+    },
+    {
+      "name": "Galvanic Blast",
+      "count": 1
+    },
+    {
+      "name": "Gearseeker Serpent",
+      "count": 1
+    },
+    {
+      "name": "Glacial Floodplain",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Goldmire Bridge",
+      "count": 1
+    },
+    {
+      "name": "Golgari Signet",
+      "count": 1
+    },
+    {
+      "name": "Gravitic Punch",
+      "count": 1
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "Gruul Signet",
+      "count": 1
+    },
+    {
+      "name": "Highland Forest",
+      "count": 1
+    },
+    {
+      "name": "Ice Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Ingenious Artillerist",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Izzet Signet",
+      "count": 1
+    },
+    {
+      "name": "Krark-Clan Shaman",
+      "count": 1
+    },
+    {
+      "name": "Krark-Clan Stoker",
+      "count": 1
+    },
+    {
+      "name": "Lens Flare",
+      "count": 1
+    },
+    {
+      "name": "Leonin Elder",
+      "count": 1
+    },
+    {
+      "name": "Machinate",
+      "count": 1
+    },
+    {
+      "name": "Metallic Rebuke",
+      "count": 1
+    },
+    {
+      "name": "Mistvault Bridge",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 2
+    },
+    {
+      "name": "Muddle the Mixture",
+      "count": 1
+    },
+    {
+      "name": "Myr Enforcer",
+      "count": 1
+    },
+    {
+      "name": "Myr Retriever",
+      "count": 1
+    },
+    {
+      "name": "Nature's Lore",
+      "count": 1
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Nim Shrieker",
+      "count": 1
+    },
+    {
+      "name": "Orcish Vandal",
+      "count": 1
+    },
+    {
+      "name": "Orim's Thunder",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Signet",
+      "count": 1
+    },
+    {
+      "name": "Override",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Signet",
+      "count": 1
+    },
+    {
+      "name": "Razortide Bridge",
+      "count": 1
+    },
+    {
+      "name": "Reckless Fireweaver",
+      "count": 1
+    },
+    {
+      "name": "Renowned Weaponsmith",
+      "count": 1
+    },
+    {
+      "name": "Rimewood Falls",
+      "count": 1
+    },
+    {
+      "name": "Rite of Consumption",
+      "count": 1
+    },
+    {
+      "name": "Rustvale Bridge",
+      "count": 1
+    },
+    {
+      "name": "Sage of Lat-Nam",
+      "count": 1
+    },
+    {
+      "name": "Salivating Gremlins",
+      "count": 1
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Signet",
+      "count": 1
+    },
+    {
+      "name": "Shred Memory",
+      "count": 1
+    },
+    {
+      "name": "Silverbluff Bridge",
+      "count": 1
+    },
+    {
+      "name": "Simic Signet",
+      "count": 1
+    },
+    {
+      "name": "Skyswimmer Koi",
+      "count": 1
+    },
+    {
+      "name": "Slagwoods Bridge",
+      "count": 1
+    },
+    {
+      "name": "Snowfield Sinkhole",
+      "count": 1
+    },
+    {
+      "name": "Sojourner's Companion",
+      "count": 1
+    },
+    {
+      "name": "Somber Hoverguard",
+      "count": 1
+    },
+    {
+      "name": "Soul's Fire",
+      "count": 1
+    },
+    {
+      "name": "Steelfin Whale",
+      "count": 1
+    },
+    {
+      "name": "Stoic Rebuttal",
+      "count": 1
+    },
+    {
+      "name": "Sulfurous Mire",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 2
+    },
+    {
+      "name": "Tanglepool Bridge",
+      "count": 1
+    },
+    {
+      "name": "Terminate",
+      "count": 1
+    },
+    {
+      "name": "Thornglint Bridge",
+      "count": 1
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 1
+    },
+    {
+      "name": "Three Visits",
+      "count": 1
+    },
+    {
+      "name": "Tree of Tales",
+      "count": 1
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 1
+    },
+    {
+      "name": "Vedalken Engineer",
+      "count": 1
+    },
+    {
+      "name": "Volatile Fjord",
+      "count": 1
+    },
+    {
+      "name": "Welding Sparks",
+      "count": 1
+    },
+    {
+      "name": "Woodland Chasm",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Transguild Courier",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by SanguineSandman"
+  ],
+  "hash": "74eda4f155b7288b",
+  "viewCount": 973,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 16,
+      "W": 4,
+      "U": 22,
+      "B": 8,
+      "G": 4
+    },
+    "sourceCounts": {
+      "R": 11,
+      "W": 10,
+      "G": 11,
+      "B": 11,
+      "C": 1,
+      "U": 11
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "R",
+      "G",
+      "B",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 2
+      },
+      {
+        "name": "Island",
+        "count": 2
+      },
+      {
+        "name": "Mountain",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 95,
+      "totalCardCount": 95,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Gearseeker Serpent"
+}

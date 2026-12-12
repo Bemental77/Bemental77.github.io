@@ -1,0 +1,209 @@
+{
+  "id": "mtgtop8-91354-893821",
+  "format": "pauper",
+  "name": "Naya Gates",
+  "archetype": "Naya Gates",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Armadillo Cloak",
+    "Basilisk Gate",
+    "Bitter Reunion",
+    "Breath Weapon",
+    "Call Damage Control",
+    "Citadel Gate",
+    "Cliffgate",
+    "Dust to Dust",
+    "Forest",
+    "Guardian of the Guildpact",
+    "Journey to Nowhere",
+    "Malevolent Rumble",
+    "Manor Gate",
+    "Mountain",
+    "Outlaw Medic",
+    "Plains",
+    "Prismatic Strands",
+    "Pursue the Past",
+    "Pyroblast",
+    "Ragged Short Spear",
+    "Sacred Cat",
+    "Sneaky Snacker",
+    "Tamiyo's Safekeeping",
+    "Thraben Charm",
+    "Vandalblast",
+    "Writhing Chrysalis"
+  ],
+  "event": "TheSideralWolf - tournament series: #4 @ La Casa dei Giochi (Milan, Italy)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91354&d=893821&f=PAU",
+  "mainboard": [
+    {
+      "name": "Armadillo Cloak",
+      "count": 3
+    },
+    {
+      "name": "Basilisk Gate",
+      "count": 4
+    },
+    {
+      "name": "Bitter Reunion",
+      "count": 2
+    },
+    {
+      "name": "Call Damage Control",
+      "count": 1
+    },
+    {
+      "name": "Citadel Gate",
+      "count": 4
+    },
+    {
+      "name": "Cliffgate",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Journey to Nowhere",
+      "count": 3
+    },
+    {
+      "name": "Malevolent Rumble",
+      "count": 4
+    },
+    {
+      "name": "Manor Gate",
+      "count": 2
+    },
+    {
+      "name": "Mountain",
+      "count": 2
+    },
+    {
+      "name": "Outlaw Medic",
+      "count": 3
+    },
+    {
+      "name": "Plains",
+      "count": 3
+    },
+    {
+      "name": "Prismatic Strands",
+      "count": 3
+    },
+    {
+      "name": "Pursue the Past",
+      "count": 4
+    },
+    {
+      "name": "Ragged Short Spear",
+      "count": 2
+    },
+    {
+      "name": "Sacred Cat",
+      "count": 4
+    },
+    {
+      "name": "Sneaky Snacker",
+      "count": 4
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 3
+    },
+    {
+      "name": "Writhing Chrysalis",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Breath Weapon",
+      "count": 3
+    },
+    {
+      "name": "Dust to Dust",
+      "count": 2
+    },
+    {
+      "name": "Guardian of the Guildpact",
+      "count": 2
+    },
+    {
+      "name": "Pyroblast",
+      "count": 3
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 3
+    },
+    {
+      "name": "Vandalblast",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "9d7275f1f77f0331",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 12,
+      "W": 23,
+      "R": 12,
+      "U": 4,
+      "B": 4
+    },
+    "sourceCounts": {
+      "C": 4,
+      "G": 1,
+      "R": 2,
+      "W": 3
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Basilisk Gate",
+        "count": 4
+      },
+      {
+        "name": "Citadel Gate",
+        "count": 4
+      },
+      {
+        "name": "Cliffgate",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Writhing Chrysalis"
+}

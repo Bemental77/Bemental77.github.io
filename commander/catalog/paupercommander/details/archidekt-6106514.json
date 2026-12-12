@@ -1,0 +1,484 @@
+{
+  "id": "archidekt-6106514",
+  "format": "paupercommander",
+  "name": "Queen Allenal Pauper EDH",
+  "archetype": "Queen Allenal Pauper EDH",
+  "colors": [
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arcane Signet",
+    "Arctic Treeline",
+    "Argivian Cavalier",
+    "Attended Knight",
+    "Avacyn's Pilgrim",
+    "Battle Screech",
+    "Botanical Plaza",
+    "Brokers Hideout",
+    "Cabaretti Courtyard",
+    "Careful Cultivation",
+    "Chatterstorm",
+    "Cloakwood Swarmkeeper",
+    "Command Tower",
+    "Commander's Sphere",
+    "Cultivate",
+    "Destroy Evil",
+    "Devoted Druid",
+    "Doomed Traveler",
+    "Druid's Deliverance",
+    "Elgaud Inquisitor",
+    "Elvish Mystic",
+    "Essence Warden",
+    "Evolving Wilds",
+    "Explore",
+    "Eyeless Watcher",
+    "Farseek",
+    "Fists of Ironwood",
+    "Forest",
+    "Fyndhorn Elves",
+    "Gallant Cavalry",
+    "Garrison Cat",
+    "Gather the Townsfolk",
+    "Growth Spasm",
+    "Irregular Cohort",
+    "Ivy Lane Denizen",
+    "Jungleborn Pioneer",
+    "Khalni Garden",
+    "Kodama's Reach",
+    "Kozilek's Predator",
+    "Lieutenants of the Guard",
+    "Llanowar Elves",
+    "Master Chef",
+    "Maul Splicer",
+    "Midnight Guard",
+    "Nature's Lore",
+    "Nest Invader",
+    "Night Soil",
+    "Omen of the Sun",
+    "Overgrown Armasaur",
+    "Pegasus Guardian",
+    "Penumbra Spider",
+    "Plains",
+    "Presence of Gond",
+    "Priest of Titania",
+    "Queen Allenal of Ruadach",
+    "Radiant Grove",
+    "Raise the Alarm",
+    "Rampant Growth",
+    "Recruit the Worthy",
+    "Return to Nature",
+    "Rootborn Defenses",
+    "Sakura-Tribe Elder",
+    "Selesnya Evangel",
+    "Selesnya Guildgate",
+    "Selesnya Sanctuary",
+    "Selesnya Signet",
+    "Skyshroud Claim",
+    "Soul Warden",
+    "Soul of Migration",
+    "Sporemound",
+    "Sprout Swarm",
+    "Sundering Growth",
+    "Tamiyo's Safekeeping",
+    "Thallid",
+    "Thornglint Bridge",
+    "Thriving Grove",
+    "Thriving Heath",
+    "Undercellar Myconid",
+    "Valorous Steed",
+    "Wild Growth",
+    "You Meet in a Tavern",
+    "You're Confronted by Robbers",
+    "Your Temple Is Under Attack"
+  ],
+  "event": "Archidekt",
+  "date": "2023-12-14",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/6106514",
+  "mainboard": [
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Arctic Treeline",
+      "count": 1
+    },
+    {
+      "name": "Argivian Cavalier",
+      "count": 1
+    },
+    {
+      "name": "Attended Knight",
+      "count": 1
+    },
+    {
+      "name": "Avacyn's Pilgrim",
+      "count": 1
+    },
+    {
+      "name": "Battle Screech",
+      "count": 1
+    },
+    {
+      "name": "Botanical Plaza",
+      "count": 1
+    },
+    {
+      "name": "Brokers Hideout",
+      "count": 1
+    },
+    {
+      "name": "Cabaretti Courtyard",
+      "count": 1
+    },
+    {
+      "name": "Careful Cultivation",
+      "count": 1
+    },
+    {
+      "name": "Chatterstorm",
+      "count": 1
+    },
+    {
+      "name": "Cloakwood Swarmkeeper",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Destroy Evil",
+      "count": 1
+    },
+    {
+      "name": "Devoted Druid",
+      "count": 1
+    },
+    {
+      "name": "Doomed Traveler",
+      "count": 1
+    },
+    {
+      "name": "Druid's Deliverance",
+      "count": 1
+    },
+    {
+      "name": "Elgaud Inquisitor",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Essence Warden",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Explore",
+      "count": 1
+    },
+    {
+      "name": "Eyeless Watcher",
+      "count": 1
+    },
+    {
+      "name": "Farseek",
+      "count": 1
+    },
+    {
+      "name": "Fists of Ironwood",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 12
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 1
+    },
+    {
+      "name": "Gallant Cavalry",
+      "count": 1
+    },
+    {
+      "name": "Garrison Cat",
+      "count": 1
+    },
+    {
+      "name": "Gather the Townsfolk",
+      "count": 1
+    },
+    {
+      "name": "Growth Spasm",
+      "count": 1
+    },
+    {
+      "name": "Irregular Cohort",
+      "count": 1
+    },
+    {
+      "name": "Ivy Lane Denizen",
+      "count": 1
+    },
+    {
+      "name": "Jungleborn Pioneer",
+      "count": 1
+    },
+    {
+      "name": "Khalni Garden",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Kozilek's Predator",
+      "count": 1
+    },
+    {
+      "name": "Lieutenants of the Guard",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Master Chef",
+      "count": 1
+    },
+    {
+      "name": "Maul Splicer",
+      "count": 1
+    },
+    {
+      "name": "Midnight Guard",
+      "count": 1
+    },
+    {
+      "name": "Nature's Lore",
+      "count": 1
+    },
+    {
+      "name": "Nest Invader",
+      "count": 1
+    },
+    {
+      "name": "Night Soil",
+      "count": 1
+    },
+    {
+      "name": "Omen of the Sun",
+      "count": 1
+    },
+    {
+      "name": "Overgrown Armasaur",
+      "count": 1
+    },
+    {
+      "name": "Pegasus Guardian",
+      "count": 1
+    },
+    {
+      "name": "Penumbra Spider",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 7
+    },
+    {
+      "name": "Presence of Gond",
+      "count": 1
+    },
+    {
+      "name": "Priest of Titania",
+      "count": 1
+    },
+    {
+      "name": "Radiant Grove",
+      "count": 1
+    },
+    {
+      "name": "Raise the Alarm",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Recruit the Worthy",
+      "count": 1
+    },
+    {
+      "name": "Return to Nature",
+      "count": 1
+    },
+    {
+      "name": "Rootborn Defenses",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Evangel",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Signet",
+      "count": 1
+    },
+    {
+      "name": "Skyshroud Claim",
+      "count": 1
+    },
+    {
+      "name": "Soul of Migration",
+      "count": 1
+    },
+    {
+      "name": "Soul Warden",
+      "count": 1
+    },
+    {
+      "name": "Sporemound",
+      "count": 1
+    },
+    {
+      "name": "Sprout Swarm",
+      "count": 1
+    },
+    {
+      "name": "Sundering Growth",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Thallid",
+      "count": 1
+    },
+    {
+      "name": "Thornglint Bridge",
+      "count": 1
+    },
+    {
+      "name": "Thriving Grove",
+      "count": 1
+    },
+    {
+      "name": "Thriving Heath",
+      "count": 1
+    },
+    {
+      "name": "Undercellar Myconid",
+      "count": 1
+    },
+    {
+      "name": "Valorous Steed",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    },
+    {
+      "name": "You Meet in a Tavern",
+      "count": 1
+    },
+    {
+      "name": "You're Confronted by Robbers",
+      "count": 1
+    },
+    {
+      "name": "Your Temple Is Under Attack",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Queen Allenal of Ruadach",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by alkal"
+  ],
+  "hash": "b063a3082c009dfb",
+  "viewCount": 1088,
+  "manaProfile": {
+    "colors": [
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 29,
+      "G": 48
+    },
+    "sourceCounts": {
+      "G": 19,
+      "W": 13
+    },
+    "landCount": 32,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 12
+      },
+      {
+        "name": "Plains",
+        "count": 7
+      },
+      {
+        "name": "Arctic Treeline",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 82,
+      "totalCardCount": 82,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Maul Splicer"
+}

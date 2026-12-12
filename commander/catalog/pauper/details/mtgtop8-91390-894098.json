@@ -1,0 +1,199 @@
+{
+  "id": "mtgtop8-91390-894098",
+  "format": "pauper",
+  "name": "Balustrade Spy",
+  "archetype": "Balustrade Spy",
+  "colors": [
+    "B",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Acorn Harvest",
+    "Avenging Hunter",
+    "Balustrade Spy",
+    "Dread Return",
+    "Elves of Deep Shadow",
+    "Faerie Macabre",
+    "Flaring Pain",
+    "Forest",
+    "Fume Spitter",
+    "Gatecreeper Vine",
+    "Generous Ent",
+    "Land Grant",
+    "Lead the Stampede",
+    "Lotleth Giant",
+    "Masked Vandal",
+    "Mesmeric Fiend",
+    "Nylea's Disciple",
+    "Overgrown Battlement",
+    "Quirion Ranger",
+    "Sagu Wildling",
+    "Saruli Caretaker",
+    "Swamp",
+    "Undergrowth Leopard",
+    "Wall of Roots",
+    "Winding Way",
+    "Wooded Ridgeline",
+    "Writhing Chrysalis"
+  ],
+  "event": "Bugbugan sa Endstep #1 @ Endstep",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91390&d=894098&f=PAU",
+  "mainboard": [
+    {
+      "name": "Avenging Hunter",
+      "count": 2
+    },
+    {
+      "name": "Balustrade Spy",
+      "count": 4
+    },
+    {
+      "name": "Dread Return",
+      "count": 2
+    },
+    {
+      "name": "Elves of Deep Shadow",
+      "count": 2
+    },
+    {
+      "name": "Forest",
+      "count": 3
+    },
+    {
+      "name": "Gatecreeper Vine",
+      "count": 3
+    },
+    {
+      "name": "Generous Ent",
+      "count": 4
+    },
+    {
+      "name": "Land Grant",
+      "count": 4
+    },
+    {
+      "name": "Lead the Stampede",
+      "count": 4
+    },
+    {
+      "name": "Lotleth Giant",
+      "count": 2
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 4
+    },
+    {
+      "name": "Mesmeric Fiend",
+      "count": 4
+    },
+    {
+      "name": "Overgrown Battlement",
+      "count": 4
+    },
+    {
+      "name": "Quirion Ranger",
+      "count": 2
+    },
+    {
+      "name": "Sagu Wildling",
+      "count": 4
+    },
+    {
+      "name": "Saruli Caretaker",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Wall of Roots",
+      "count": 3
+    },
+    {
+      "name": "Winding Way",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Acorn Harvest",
+      "count": 1
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 1
+    },
+    {
+      "name": "Flaring Pain",
+      "count": 1
+    },
+    {
+      "name": "Fume Spitter",
+      "count": 2
+    },
+    {
+      "name": "Nylea's Disciple",
+      "count": 3
+    },
+    {
+      "name": "Undergrowth Leopard",
+      "count": 2
+    },
+    {
+      "name": "Wooded Ridgeline",
+      "count": 1
+    },
+    {
+      "name": "Writhing Chrysalis",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "6108b556bfa204f6",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 48,
+      "B": 14
+    },
+    "sourceCounts": {
+      "G": 3,
+      "B": 1
+    },
+    "landCount": 4,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 3
+      },
+      {
+        "name": "Swamp",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lotleth Giant"
+}

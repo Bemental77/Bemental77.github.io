@@ -1,0 +1,219 @@
+{
+  "id": "mtgtop8-91626-895806",
+  "format": "pauper",
+  "name": "Golgari Gardens",
+  "archetype": "Golgari Gardens",
+  "colors": [
+    "B",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Accursed Marauder",
+    "Avenging Hunter",
+    "Blood Fountain",
+    "Bojuka Bog",
+    "Campfire",
+    "Cast Down",
+    "Crypt Rats",
+    "Defile",
+    "Deglamer",
+    "Drown in Sorrow",
+    "Duress",
+    "Eviscerator's Insight",
+    "Fanatical Offering",
+    "Fungal Infection",
+    "Haunted Mire",
+    "Ichor Wellspring",
+    "Khalni Garden",
+    "Lembas",
+    "Nihil Spellbomb",
+    "Reckoner's Bargain",
+    "Snuff Out",
+    "Spinning Darkness",
+    "Swamp",
+    "Thorn of the Black Rose",
+    "Tithing Blade",
+    "Troll of Khazad-dûm",
+    "Troublemaker Ouphe",
+    "Weather the Storm",
+    "Witch's Cottage"
+  ],
+  "event": "Mensuel CMN (Caen) @ Maison de Quartier Saint-Paul (Caen, France)",
+  "date": "2026-10-04",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91626&d=895806&f=PAU",
+  "mainboard": [
+    {
+      "name": "Accursed Marauder",
+      "count": 1
+    },
+    {
+      "name": "Avenging Hunter",
+      "count": 2
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 2
+    },
+    {
+      "name": "Campfire",
+      "count": 2
+    },
+    {
+      "name": "Cast Down",
+      "count": 4
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 3
+    },
+    {
+      "name": "Defile",
+      "count": 3
+    },
+    {
+      "name": "Eviscerator's Insight",
+      "count": 3
+    },
+    {
+      "name": "Fanatical Offering",
+      "count": 3
+    },
+    {
+      "name": "Fungal Infection",
+      "count": 2
+    },
+    {
+      "name": "Haunted Mire",
+      "count": 1
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Khalni Garden",
+      "count": 4
+    },
+    {
+      "name": "Lembas",
+      "count": 3
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 2
+    },
+    {
+      "name": "Snuff Out",
+      "count": 2
+    },
+    {
+      "name": "Spinning Darkness",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 10
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 2
+    },
+    {
+      "name": "Tithing Blade",
+      "count": 2
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 3
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Deglamer",
+      "count": 1
+    },
+    {
+      "name": "Drown in Sorrow",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Troublemaker Ouphe",
+      "count": 4
+    },
+    {
+      "name": "Weather the Storm",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "febf77d8e7648619",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G"
+    ],
+    "pipCounts": {
+      "B": 35,
+      "G": 2
+    },
+    "sourceCounts": {
+      "B": 14,
+      "G": 5
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 10
+      },
+      {
+        "name": "Khalni Garden",
+        "count": 4
+      },
+      {
+        "name": "Bojuka Bog",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Troll of Khazad-dûm"
+}

@@ -1,0 +1,211 @@
+{
+  "id": "mtgtop8-91187-892598",
+  "format": "legacy",
+  "name": "Mystic Forge",
+  "archetype": "Mystic Forge",
+  "colors": [
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Tomb",
+    "Argentum Masticore",
+    "Basalt Monolith",
+    "Candy Trail",
+    "City of Traitors",
+    "Defense Grid",
+    "Dismember",
+    "Disruptor Flute",
+    "Eye of Ugin",
+    "Faerie Macabre",
+    "Glaring Fleshraker",
+    "Grim Monolith",
+    "Karn, the Great Creator",
+    "Kozilek's Command",
+    "Lotus Petal",
+    "Manifold Key",
+    "Mindbreak Trap",
+    "Mishra's Research Desk",
+    "Mountain",
+    "Mox Opal",
+    "Mystic Forge",
+    "Paradox Engine",
+    "Petrified Hamlet",
+    "Pithing Needle",
+    "The One Ring",
+    "Tormod's Crypt",
+    "Ugin, Eye of the Storms",
+    "Urza's Saga",
+    "Voltaic Key"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 4,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91187&d=892598&f=LE",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Basalt Monolith",
+      "count": 3
+    },
+    {
+      "name": "Candy Trail",
+      "count": 1
+    },
+    {
+      "name": "City of Traitors",
+      "count": 4
+    },
+    {
+      "name": "Eye of Ugin",
+      "count": 2
+    },
+    {
+      "name": "Glaring Fleshraker",
+      "count": 4
+    },
+    {
+      "name": "Grim Monolith",
+      "count": 4
+    },
+    {
+      "name": "Kozilek's Command",
+      "count": 4
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Manifold Key",
+      "count": 4
+    },
+    {
+      "name": "Mishra's Research Desk",
+      "count": 2
+    },
+    {
+      "name": "Mox Opal",
+      "count": 4
+    },
+    {
+      "name": "Mystic Forge",
+      "count": 4
+    },
+    {
+      "name": "Paradox Engine",
+      "count": 2
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 4
+    },
+    {
+      "name": "The One Ring",
+      "count": 4
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 3
+    },
+    {
+      "name": "Voltaic Key",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Argentum Masticore",
+      "count": 2
+    },
+    {
+      "name": "Defense Grid",
+      "count": 2
+    },
+    {
+      "name": "Dismember",
+      "count": 1
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 1
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 1
+    },
+    {
+      "name": "Karn, the Great Creator",
+      "count": 2
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    },
+    {
+      "name": "Ugin, Eye of the Storms",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "861435d6ee3d5be2",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "C": 12
+    },
+    "sourceCounts": {
+      "C": 15
+    },
+    "landCount": 17,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "City of Traitors",
+        "count": 4
+      },
+      {
+        "name": "Petrified Hamlet",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Paradox Engine"
+}

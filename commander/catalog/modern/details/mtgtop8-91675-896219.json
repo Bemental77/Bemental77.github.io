@@ -1,0 +1,228 @@
+{
+  "id": "mtgtop8-91675-896219",
+  "format": "modern",
+  "name": "Broodscale Bloodchief",
+  "archetype": "Broodscale Bloodchief",
+  "colors": [
+    "B",
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "All Is Dust",
+    "Ancient Stirrings",
+    "Basking Broodscale",
+    "Blade of the Bloodchief",
+    "Boseiju, Who Endures",
+    "Cavern of Souls",
+    "Devourer of Destiny",
+    "Dismember",
+    "Eldrazi Temple",
+    "Emrakul, the Promised End",
+    "Forest",
+    "Formidable Speaker",
+    "Gemstone Caverns",
+    "Grafdigger's Cage",
+    "Haywire Mite",
+    "Kozilek's Command",
+    "Malevolent Rumble",
+    "Nature's Claim",
+    "Pithing Needle",
+    "Shifting Woodland",
+    "Sire of Seven Deaths",
+    "Soul-Guide Lantern",
+    "Sowing Mycospawn",
+    "Springleaf Drum",
+    "Talisman of Resilience",
+    "Thief of Existence",
+    "Thought-Knot Seer",
+    "Trinisphere",
+    "Ugin's Labyrinth",
+    "Urza's Saga",
+    "Vexing Bauble"
+  ],
+  "event": "Champions Cup Final @ BIG MAGIC (Yokohama, Japan)",
+  "date": "",
+  "placement": 33,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91675&d=896219&f=MO",
+  "mainboard": [
+    {
+      "name": "Ancient Stirrings",
+      "count": 4
+    },
+    {
+      "name": "Basking Broodscale",
+      "count": 4
+    },
+    {
+      "name": "Blade of the Bloodchief",
+      "count": 2
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 2
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Devourer of Destiny",
+      "count": 2
+    },
+    {
+      "name": "Dismember",
+      "count": 2
+    },
+    {
+      "name": "Eldrazi Temple",
+      "count": 4
+    },
+    {
+      "name": "Emrakul, the Promised End",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 5
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 2
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Haywire Mite",
+      "count": 1
+    },
+    {
+      "name": "Kozilek's Command",
+      "count": 4
+    },
+    {
+      "name": "Malevolent Rumble",
+      "count": 4
+    },
+    {
+      "name": "Shifting Woodland",
+      "count": 1
+    },
+    {
+      "name": "Sire of Seven Deaths",
+      "count": 1
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    },
+    {
+      "name": "Sowing Mycospawn",
+      "count": 4
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Talisman of Resilience",
+      "count": 1
+    },
+    {
+      "name": "Ugin's Labyrinth",
+      "count": 4
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 4
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "All Is Dust",
+      "count": 1
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 2
+    },
+    {
+      "name": "Nature's Claim",
+      "count": 2
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Thief of Existence",
+      "count": 1
+    },
+    {
+      "name": "Thought-Knot Seer",
+      "count": 3
+    },
+    {
+      "name": "Trinisphere",
+      "count": 3
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "1f0b92424afbf46e",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 18,
+      "C": 12,
+      "B": 4
+    },
+    "sourceCounts": {
+      "G": 8,
+      "C": 12
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 5
+      },
+      {
+        "name": "Eldrazi Temple",
+        "count": 4
+      },
+      {
+        "name": "Ugin's Labyrinth",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Emrakul, the Promised End"
+}

@@ -1,0 +1,161 @@
+{
+  "id": "mtgtop8-91680-896332",
+  "format": "pauper",
+  "name": "Weenie White",
+  "archetype": "Weenie White",
+  "colors": [
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Dust to Dust",
+    "Elite Interceptor",
+    "Fortress Kin-Guard",
+    "Hallow",
+    "Halo Hopper",
+    "Holy Light",
+    "Journey to Nowhere",
+    "Leonardo, Big Brother",
+    "Martyr of Sands",
+    "Martyr's Soul",
+    "Novice Inspector",
+    "Ornithopter",
+    "Plains",
+    "Prismatic Strands",
+    "Ramosian Rally",
+    "Revoke Existence",
+    "Salt Road Packbeast",
+    "Search Party Captain",
+    "Spider-Man, Web-Slinger",
+    "Steadfast Unicorn",
+    "Thraben Inspector"
+  ],
+  "event": "Royale 311 - Play Point",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91680&d=896332&f=PAU",
+  "mainboard": [
+    {
+      "name": "Elite Interceptor",
+      "count": 2
+    },
+    {
+      "name": "Fortress Kin-Guard",
+      "count": 3
+    },
+    {
+      "name": "Halo Hopper",
+      "count": 4
+    },
+    {
+      "name": "Leonardo, Big Brother",
+      "count": 4
+    },
+    {
+      "name": "Martyr's Soul",
+      "count": 4
+    },
+    {
+      "name": "Novice Inspector",
+      "count": 3
+    },
+    {
+      "name": "Ornithopter",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 18
+    },
+    {
+      "name": "Prismatic Strands",
+      "count": 2
+    },
+    {
+      "name": "Ramosian Rally",
+      "count": 1
+    },
+    {
+      "name": "Salt Road Packbeast",
+      "count": 4
+    },
+    {
+      "name": "Search Party Captain",
+      "count": 4
+    },
+    {
+      "name": "Spider-Man, Web-Slinger",
+      "count": 2
+    },
+    {
+      "name": "Steadfast Unicorn",
+      "count": 1
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dust to Dust",
+      "count": 4
+    },
+    {
+      "name": "Hallow",
+      "count": 2
+    },
+    {
+      "name": "Holy Light",
+      "count": 2
+    },
+    {
+      "name": "Journey to Nowhere",
+      "count": 2
+    },
+    {
+      "name": "Martyr of Sands",
+      "count": 3
+    },
+    {
+      "name": "Revoke Existence",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "7e1e967feed096c7",
+  "manaProfile": {
+    "colors": [
+      "W"
+    ],
+    "pipCounts": {
+      "W": 36
+    },
+    "sourceCounts": {
+      "W": 18
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 18
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 15,
+      "totalCardCount": 15,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Salt Road Packbeast"
+}

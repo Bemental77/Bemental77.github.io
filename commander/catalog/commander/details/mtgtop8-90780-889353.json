@@ -1,0 +1,553 @@
+{
+  "id": "mtgtop8-90780-889353",
+  "format": "commander",
+  "name": "Rograkh, Son of Rohgahh",
+  "archetype": "Rograkh, Son of Rohgahh",
+  "colors": [
+    "B",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrupt Decay",
+    "Agadeem's Awakening",
+    "Animate Dead",
+    "Arcane Signet",
+    "Bala Ged Recovery",
+    "Balustrade Spy",
+    "Beseech the Mirror",
+    "Birds of Paradise",
+    "Blightsteel Colossus",
+    "Bloodsoaked Insight",
+    "Boggart Trawler",
+    "Bridge from Below",
+    "Bridgeworks Battle",
+    "Cabal Ritual",
+    "Cabal Therapy",
+    "Chancellor of the Tangle",
+    "Chrome Mox",
+    "Culling the Weak",
+    "Dance of the Dead",
+    "Dark Ritual",
+    "Deadly Rollick",
+    "Deathrite Shaman",
+    "Deflecting Swat",
+    "Demonic Tutor",
+    "Destroy the Evidence",
+    "Devoted Druid",
+    "Diabolic Intent",
+    "Diregraf Rebirth",
+    "Disciple of Freyalise",
+    "Dread Return",
+    "Elves of Deep Shadow",
+    "Elvish Spirit Guide",
+    "Entomb",
+    "Faithless Looting",
+    "Fell the Profane",
+    "Fellwar Stone",
+    "Final Fortune",
+    "Finale of Devastation",
+    "Flare of Duplication",
+    "Gamble",
+    "Gene Pollinator",
+    "Goblin Charbelcher",
+    "Gravecrawler",
+    "Grim Monolith",
+    "Guild Artisan",
+    "Hagra Mauling",
+    "Hermit Druid",
+    "Hexing Squelcher",
+    "Hogaak, Arisen Necropolis",
+    "Ignoble Hierarch",
+    "Imperial Seal",
+    "Infernal Plunge",
+    "Jack-o'-Lantern",
+    "Jeska's Will",
+    "Life / Death",
+    "Lion's Eye Diamond",
+    "Lively Dirge",
+    "Lotus Petal",
+    "Malakir Rebirth",
+    "Mana Vault",
+    "Molten Gatekeeper",
+    "Morselhoarder",
+    "Mox Amber",
+    "Mox Opal",
+    "Necromancy",
+    "Necrotic Ooze",
+    "Paradise Mantle",
+    "Pinnacle Monk",
+    "Poxwalkers",
+    "Reanimate",
+    "Red Elemental Blast",
+    "Revitalizing Repast",
+    "Reyhan, Last of the Abzan",
+    "Rite of Flame",
+    "Rograkh, Son of Rohgahh",
+    "Shallow Grave",
+    "Shatterskull Smashing",
+    "Shenanigans",
+    "Simian Spirit Guide",
+    "Sol Ring",
+    "Springleaf Drum",
+    "Stump Stomp",
+    "Summoner's Pact",
+    "Sundering Eruption",
+    "Sylvan Tutor",
+    "Talisman of Indulgence",
+    "Talisman of Resilience",
+    "Tinder Wall",
+    "Turn the Earth",
+    "Turntimber Symbiosis",
+    "Undercity Informer",
+    "Unmarked Grave",
+    "Valakut Awakening",
+    "Vampiric Tutor",
+    "Veil of Summer",
+    "Walking Ballista",
+    "Warren Soultrader",
+    "Wild Cantor",
+    "Wishclaw Talisman",
+    "Worldly Tutor"
+  ],
+  "event": "5k Commander @ SCG CON Baltimore",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90780&d=889353&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Abrupt Decay",
+      "count": 1
+    },
+    {
+      "name": "Agadeem's Awakening",
+      "count": 1
+    },
+    {
+      "name": "Animate Dead",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Bala Ged Recovery",
+      "count": 1
+    },
+    {
+      "name": "Balustrade Spy",
+      "count": 1
+    },
+    {
+      "name": "Beseech the Mirror",
+      "count": 1
+    },
+    {
+      "name": "Birds of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Blightsteel Colossus",
+      "count": 1
+    },
+    {
+      "name": "Bloodsoaked Insight",
+      "count": 1
+    },
+    {
+      "name": "Boggart Trawler",
+      "count": 1
+    },
+    {
+      "name": "Bridge from Below",
+      "count": 1
+    },
+    {
+      "name": "Bridgeworks Battle",
+      "count": 1
+    },
+    {
+      "name": "Cabal Ritual",
+      "count": 1
+    },
+    {
+      "name": "Cabal Therapy",
+      "count": 1
+    },
+    {
+      "name": "Chancellor of the Tangle",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "Culling the Weak",
+      "count": 1
+    },
+    {
+      "name": "Dance of the Dead",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Deadly Rollick",
+      "count": 1
+    },
+    {
+      "name": "Deathrite Shaman",
+      "count": 1
+    },
+    {
+      "name": "Deflecting Swat",
+      "count": 1
+    },
+    {
+      "name": "Demonic Tutor",
+      "count": 1
+    },
+    {
+      "name": "Destroy the Evidence",
+      "count": 1
+    },
+    {
+      "name": "Devoted Druid",
+      "count": 1
+    },
+    {
+      "name": "Diabolic Intent",
+      "count": 1
+    },
+    {
+      "name": "Diregraf Rebirth",
+      "count": 1
+    },
+    {
+      "name": "Disciple of Freyalise",
+      "count": 1
+    },
+    {
+      "name": "Dread Return",
+      "count": 1
+    },
+    {
+      "name": "Elves of Deep Shadow",
+      "count": 1
+    },
+    {
+      "name": "Elvish Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Entomb",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Fell the Profane",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Final Fortune",
+      "count": 1
+    },
+    {
+      "name": "Finale of Devastation",
+      "count": 1
+    },
+    {
+      "name": "Flare of Duplication",
+      "count": 1
+    },
+    {
+      "name": "Gamble",
+      "count": 1
+    },
+    {
+      "name": "Gene Pollinator",
+      "count": 1
+    },
+    {
+      "name": "Goblin Charbelcher",
+      "count": 1
+    },
+    {
+      "name": "Gravecrawler",
+      "count": 1
+    },
+    {
+      "name": "Grim Monolith",
+      "count": 1
+    },
+    {
+      "name": "Guild Artisan",
+      "count": 1
+    },
+    {
+      "name": "Hagra Mauling",
+      "count": 1
+    },
+    {
+      "name": "Hermit Druid",
+      "count": 1
+    },
+    {
+      "name": "Hexing Squelcher",
+      "count": 1
+    },
+    {
+      "name": "Hogaak, Arisen Necropolis",
+      "count": 1
+    },
+    {
+      "name": "Ignoble Hierarch",
+      "count": 1
+    },
+    {
+      "name": "Imperial Seal",
+      "count": 1
+    },
+    {
+      "name": "Infernal Plunge",
+      "count": 1
+    },
+    {
+      "name": "Jack-o'-Lantern",
+      "count": 1
+    },
+    {
+      "name": "Jeska's Will",
+      "count": 1
+    },
+    {
+      "name": "Life / Death",
+      "count": 1
+    },
+    {
+      "name": "Lion's Eye Diamond",
+      "count": 1
+    },
+    {
+      "name": "Lively Dirge",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Malakir Rebirth",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Molten Gatekeeper",
+      "count": 1
+    },
+    {
+      "name": "Morselhoarder",
+      "count": 1
+    },
+    {
+      "name": "Mox Amber",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 1
+    },
+    {
+      "name": "Necromancy",
+      "count": 1
+    },
+    {
+      "name": "Necrotic Ooze",
+      "count": 1
+    },
+    {
+      "name": "Paradise Mantle",
+      "count": 1
+    },
+    {
+      "name": "Pinnacle Monk",
+      "count": 1
+    },
+    {
+      "name": "Poxwalkers",
+      "count": 1
+    },
+    {
+      "name": "Reanimate",
+      "count": 1
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Revitalizing Repast",
+      "count": 1
+    },
+    {
+      "name": "Reyhan, Last of the Abzan",
+      "count": 1
+    },
+    {
+      "name": "Rite of Flame",
+      "count": 1
+    },
+    {
+      "name": "Shallow Grave",
+      "count": 1
+    },
+    {
+      "name": "Shatterskull Smashing",
+      "count": 1
+    },
+    {
+      "name": "Shenanigans",
+      "count": 1
+    },
+    {
+      "name": "Simian Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Stump Stomp",
+      "count": 1
+    },
+    {
+      "name": "Summoner's Pact",
+      "count": 1
+    },
+    {
+      "name": "Sundering Eruption",
+      "count": 1
+    },
+    {
+      "name": "Sylvan Tutor",
+      "count": 1
+    },
+    {
+      "name": "Talisman of Indulgence",
+      "count": 1
+    },
+    {
+      "name": "Talisman of Resilience",
+      "count": 1
+    },
+    {
+      "name": "Tinder Wall",
+      "count": 1
+    },
+    {
+      "name": "Turn the Earth",
+      "count": 1
+    },
+    {
+      "name": "Turntimber Symbiosis",
+      "count": 1
+    },
+    {
+      "name": "Undercity Informer",
+      "count": 1
+    },
+    {
+      "name": "Unmarked Grave",
+      "count": 1
+    },
+    {
+      "name": "Valakut Awakening",
+      "count": 1
+    },
+    {
+      "name": "Vampiric Tutor",
+      "count": 1
+    },
+    {
+      "name": "Veil of Summer",
+      "count": 1
+    },
+    {
+      "name": "Walking Ballista",
+      "count": 1
+    },
+    {
+      "name": "Warren Soultrader",
+      "count": 1
+    },
+    {
+      "name": "Wild Cantor",
+      "count": 1
+    },
+    {
+      "name": "Wishclaw Talisman",
+      "count": 1
+    },
+    {
+      "name": "Worldly Tutor",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Rograkh, Son of Rohgahh",
+      "count": 1
+    }
+  ],
+  "tags": [],
+  "hash": "c555e021dbcede1d",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "B": 53,
+      "G": 37,
+      "R": 28
+    },
+    "sourceCounts": {},
+    "landCount": 0,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [],
+    "metadataCoverage": {
+      "source": "local-card-artifact+local-scryfall-bulk",
+      "resolvedCardCount": 99,
+      "totalCardCount": 99,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Blightsteel Colossus"
+}

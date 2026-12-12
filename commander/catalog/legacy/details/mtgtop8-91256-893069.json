@@ -1,0 +1,219 @@
+{
+  "id": "mtgtop8-91256-893069",
+  "format": "legacy",
+  "name": "UWx Control",
+  "archetype": "UWx Control",
+  "colors": [
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Back to Basics",
+    "Blood Moon",
+    "Brainstorm",
+    "Consign to Memory",
+    "Flooded Strand",
+    "Flow State",
+    "Force of Negation",
+    "Force of Will",
+    "Forth Eorlingas!",
+    "Island",
+    "Lavinia, Azorius Renegade",
+    "Mountain",
+    "Narset, Parter of Veils",
+    "Plains",
+    "Ponder",
+    "Prismatic Ending",
+    "Prismatic Vista",
+    "Pyroblast",
+    "Scalding Tarn",
+    "Soul-Guide Lantern",
+    "Supreme Verdict",
+    "Surgical Extraction",
+    "Swords to Plowshares",
+    "Tamiyo, Inquisitive Student",
+    "Teferi, Time Raveler",
+    "Triumph of Saint Katherine",
+    "Tundra",
+    "Volcanic Island",
+    "Wrath of the Skies"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91256&d=893069&f=LE",
+  "mainboard": [
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Flow State",
+      "count": 4
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Forth Eorlingas!",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 5
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Narset, Parter of Veils",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Prismatic Ending",
+      "count": 3
+    },
+    {
+      "name": "Prismatic Vista",
+      "count": 4
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 2
+    },
+    {
+      "name": "Supreme Verdict",
+      "count": 2
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 4
+    },
+    {
+      "name": "Tamiyo, Inquisitive Student",
+      "count": 4
+    },
+    {
+      "name": "Teferi, Time Raveler",
+      "count": 3
+    },
+    {
+      "name": "Tundra",
+      "count": 1
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Back to Basics",
+      "count": 1
+    },
+    {
+      "name": "Blood Moon",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Lavinia, Azorius Renegade",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 2
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 2
+    },
+    {
+      "name": "Triumph of Saint Katherine",
+      "count": 2
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "6ad9b030ca658388",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 41,
+      "R": 2,
+      "W": 16
+    },
+    "sourceCounts": {
+      "U": 7,
+      "R": 2,
+      "W": 3
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 5
+      },
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Prismatic Vista",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Force of Will"
+}

@@ -1,0 +1,573 @@
+{
+  "id": "mtgtop8-90005-883127",
+  "format": "commander",
+  "name": "Dargo + Tymna",
+  "archetype": "Dargo + Tymna",
+  "colors": [
+    "B",
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ad Nauseam",
+    "Altar of Dementia",
+    "Altar of the Wretched",
+    "Ancient Tomb",
+    "Arcane Signet",
+    "Arid Mesa",
+    "Badlands",
+    "Beseech the Mirror",
+    "Birgi, God of Storytelling",
+    "Blood Crypt",
+    "Bloodstained Mire",
+    "Bolas's Citadel",
+    "Burnt Offering",
+    "Cabal Ritual",
+    "Cavern of Souls",
+    "Chrome Mox",
+    "City of Brass",
+    "City of Traitors",
+    "Command Tower",
+    "Culling the Weak",
+    "Cursed Mirror",
+    "Dargo, the Shipwrecker",
+    "Dark Ritual",
+    "Deadpool, Trading Card",
+    "Deflecting Swat",
+    "Demonic Tutor",
+    "Diabolic Intent",
+    "Emergence Zone",
+    "Enlightened Tutor",
+    "Esper Sentinel",
+    "Exotic Orchard",
+    "Final Fortune",
+    "Flamescroll Celebrant",
+    "Gamble",
+    "Gemstone Caverns",
+    "Goblin Bombardment",
+    "Goblin Engineer",
+    "Godless Shrine",
+    "Grand Abolisher",
+    "Greedy Freebooter",
+    "Hexing Squelcher",
+    "Hope of Ghirapur",
+    "Imperial Recruiter",
+    "Imperial Seal",
+    "Impulsive Pilferer",
+    "Infernal Plunge",
+    "Lion's Eye Diamond",
+    "Lively Dirge",
+    "Lotho, Corrupt Shirriff",
+    "Lotus Petal",
+    "Magda, Brazen Outlaw",
+    "Mana Confluence",
+    "Mana Vault",
+    "Mardu Devotee",
+    "Marsh Flats",
+    "Memnite",
+    "Mox Amber",
+    "Mox Diamond",
+    "Mox Opal",
+    "Necropotence",
+    "Ominous Harvest",
+    "Peer into the Abyss",
+    "Phyrexian Tower",
+    "Plateau",
+    "Polluted Delta",
+    "Praetor's Grasp",
+    "Prized Statue",
+    "Professional Face-Breaker",
+    "Pyroblast",
+    "Ragavan, Nimble Pilferer",
+    "Rakdos, the Muscle",
+    "Ranger-Captain of Eos",
+    "Reanimate",
+    "Redirect Lightning",
+    "Relic of Legends",
+    "Rite of Flame",
+    "Ruthless Technomancer",
+    "Sacred Foundry",
+    "Sacrifice",
+    "Scalding Tarn",
+    "Scrubland",
+    "Sevinne's Reclamation",
+    "Silence",
+    "Simian Spirit Guide",
+    "Sol Ring",
+    "Soul Partition",
+    "Starting Town",
+    "Static Prison",
+    "Tainted Pact",
+    "Tataru Taru",
+    "The Queen of Dale",
+    "Tymna the Weaver",
+    "Underworld Breach",
+    "Vampiric Tutor",
+    "Verdant Catacombs",
+    "Vexing Bauble",
+    "Voice of Victory",
+    "Warren Soultrader",
+    "Wishclaw Talisman",
+    "Wooded Foothills"
+  ],
+  "event": "Breach the Bay 2 cEDH 25K - Merlion Games @ San Mateo Convention Center (San Mateo, CA)",
+  "date": "",
+  "placement": 33,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90005&d=883127&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Ad Nauseam",
+      "count": 1
+    },
+    {
+      "name": "Altar of Dementia",
+      "count": 1
+    },
+    {
+      "name": "Altar of the Wretched",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 1
+    },
+    {
+      "name": "Badlands",
+      "count": 1
+    },
+    {
+      "name": "Beseech the Mirror",
+      "count": 1
+    },
+    {
+      "name": "Birgi, God of Storytelling",
+      "count": 1
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 1
+    },
+    {
+      "name": "Bolas's Citadel",
+      "count": 1
+    },
+    {
+      "name": "Burnt Offering",
+      "count": 1
+    },
+    {
+      "name": "Cabal Ritual",
+      "count": 1
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "City of Brass",
+      "count": 1
+    },
+    {
+      "name": "City of Traitors",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Culling the Weak",
+      "count": 1
+    },
+    {
+      "name": "Cursed Mirror",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Deadpool, Trading Card",
+      "count": 1
+    },
+    {
+      "name": "Deflecting Swat",
+      "count": 1
+    },
+    {
+      "name": "Demonic Tutor",
+      "count": 1
+    },
+    {
+      "name": "Diabolic Intent",
+      "count": 1
+    },
+    {
+      "name": "Emergence Zone",
+      "count": 1
+    },
+    {
+      "name": "Enlightened Tutor",
+      "count": 1
+    },
+    {
+      "name": "Esper Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Exotic Orchard",
+      "count": 1
+    },
+    {
+      "name": "Final Fortune",
+      "count": 1
+    },
+    {
+      "name": "Flamescroll Celebrant",
+      "count": 1
+    },
+    {
+      "name": "Gamble",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Goblin Bombardment",
+      "count": 1
+    },
+    {
+      "name": "Goblin Engineer",
+      "count": 1
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 1
+    },
+    {
+      "name": "Grand Abolisher",
+      "count": 1
+    },
+    {
+      "name": "Greedy Freebooter",
+      "count": 1
+    },
+    {
+      "name": "Hexing Squelcher",
+      "count": 1
+    },
+    {
+      "name": "Hope of Ghirapur",
+      "count": 1
+    },
+    {
+      "name": "Imperial Recruiter",
+      "count": 1
+    },
+    {
+      "name": "Imperial Seal",
+      "count": 1
+    },
+    {
+      "name": "Impulsive Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Infernal Plunge",
+      "count": 1
+    },
+    {
+      "name": "Lion's Eye Diamond",
+      "count": 1
+    },
+    {
+      "name": "Lively Dirge",
+      "count": 1
+    },
+    {
+      "name": "Lotho, Corrupt Shirriff",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Magda, Brazen Outlaw",
+      "count": 1
+    },
+    {
+      "name": "Mana Confluence",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Mardu Devotee",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Memnite",
+      "count": 1
+    },
+    {
+      "name": "Mox Amber",
+      "count": 1
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 1
+    },
+    {
+      "name": "Necropotence",
+      "count": 1
+    },
+    {
+      "name": "Ominous Harvest",
+      "count": 1
+    },
+    {
+      "name": "Peer into the Abyss",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Tower",
+      "count": 1
+    },
+    {
+      "name": "Plateau",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Praetor's Grasp",
+      "count": 1
+    },
+    {
+      "name": "Prized Statue",
+      "count": 1
+    },
+    {
+      "name": "Professional Face-Breaker",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 1
+    },
+    {
+      "name": "Ragavan, Nimble Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Rakdos, the Muscle",
+      "count": 1
+    },
+    {
+      "name": "Ranger-Captain of Eos",
+      "count": 1
+    },
+    {
+      "name": "Reanimate",
+      "count": 1
+    },
+    {
+      "name": "Redirect Lightning",
+      "count": 1
+    },
+    {
+      "name": "Relic of Legends",
+      "count": 1
+    },
+    {
+      "name": "Rite of Flame",
+      "count": 1
+    },
+    {
+      "name": "Ruthless Technomancer",
+      "count": 1
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 1
+    },
+    {
+      "name": "Sacrifice",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Scrubland",
+      "count": 1
+    },
+    {
+      "name": "Sevinne's Reclamation",
+      "count": 1
+    },
+    {
+      "name": "Silence",
+      "count": 1
+    },
+    {
+      "name": "Simian Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Soul Partition",
+      "count": 1
+    },
+    {
+      "name": "Starting Town",
+      "count": 1
+    },
+    {
+      "name": "Static Prison",
+      "count": 1
+    },
+    {
+      "name": "Tainted Pact",
+      "count": 1
+    },
+    {
+      "name": "Tataru Taru",
+      "count": 1
+    },
+    {
+      "name": "The Queen of Dale",
+      "count": 1
+    },
+    {
+      "name": "Underworld Breach",
+      "count": 1
+    },
+    {
+      "name": "Vampiric Tutor",
+      "count": 1
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 1
+    },
+    {
+      "name": "Warren Soultrader",
+      "count": 1
+    },
+    {
+      "name": "Wishclaw Talisman",
+      "count": 1
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Dargo, the Shipwrecker",
+      "count": 1
+    },
+    {
+      "name": "Tymna the Weaver",
+      "count": 1
+    }
+  ],
+  "tags": [],
+  "hash": "4c7aa553788b44a5",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 38,
+      "R": 23,
+      "W": 15
+    },
+    "sourceCounts": {
+      "C": 4,
+      "B": 5,
+      "R": 4,
+      "W": 4
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 1
+      },
+      {
+        "name": "Arid Mesa",
+        "count": 1
+      },
+      {
+        "name": "Badlands",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 98,
+      "totalCardCount": 98,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Peer into the Abyss"
+}

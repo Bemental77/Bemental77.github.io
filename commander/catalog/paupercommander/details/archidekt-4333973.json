@@ -1,0 +1,467 @@
+{
+  "id": "archidekt-4333973",
+  "format": "paupercommander",
+  "name": "Beware of the Faerie - PDH",
+  "archetype": "Beware of the Faerie - PDH",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Academy Wall",
+    "Arcane Signet",
+    "Balustrade Spy",
+    "Barrier of Bones",
+    "Blur",
+    "Bojuka Bog",
+    "Candlekeep Sage",
+    "Cathartic Adept",
+    "Chain Devil",
+    "Charcoal Diamond",
+    "Coastal Bulwark",
+    "Command Tower",
+    "Compelling Argument",
+    "Contaminated Aquifer",
+    "Crypt Incursion",
+    "Curse of the Bloody Tome",
+    "Deal Gone Bad",
+    "Didn't Say Please",
+    "Dimir Aqueduct",
+    "Dimir Signet",
+    "Diregraf Scavenger",
+    "Displace",
+    "Disturbing Conversion",
+    "Doorkeeper",
+    "Drift of Phantasms",
+    "Drowner Initiate",
+    "Ephara's Dispersal",
+    "Eye Collector",
+    "Feed the Swarm",
+    "First-Sphere Gargantua",
+    "Ghostly Flicker",
+    "Ghoulcaller's Bell",
+    "Glacial Grasp",
+    "Grisly Spectacle",
+    "Guardian Idol",
+    "Halo Forager",
+    "Halo-Charged Skaab",
+    "Honored Heirloom",
+    "Ice Tunnel",
+    "Iceberg Cancrix",
+    "Jace's Erasure",
+    "Larder Zombie",
+    "Lonely Sandbar",
+    "Mind Sculpt",
+    "Mind Stone",
+    "Mindwrack Harpy",
+    "Mistblade Shinobi",
+    "Mistvault Bridge",
+    "Mnemonic Wall",
+    "Moonsnare Specialist",
+    "Mortuary Mire",
+    "Mystic Sanctuary",
+    "Network Terminal",
+    "Ninja of the Deep Hours",
+    "Path of Ancestry",
+    "Planar Incision",
+    "Psychic Strike",
+    "Rotten Reunion",
+    "Run Away Together",
+    "Sage's Row Denizen",
+    "Scrapwork Rager",
+    "Shield-Wall Sentinel",
+    "Siren's Ruse",
+    "Skullsnatcher",
+    "Sky Diamond",
+    "Snow-Covered Island",
+    "Snow-Covered Swamp",
+    "Stern Lesson",
+    "Syphon Mind",
+    "Tenured Oilcaster",
+    "Thought Collapse",
+    "Thought Scour",
+    "Tocasia's Dig Site",
+    "Unseal the Necropolis",
+    "Vessel of Endless Rest",
+    "Vicious Rumors",
+    "Waterfront District",
+    "Winds of Rebuke",
+    "Witch's Cottage"
+  ],
+  "event": "Archidekt",
+  "date": "2023-04-11",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4333973",
+  "mainboard": [
+    {
+      "name": "Academy Wall",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Balustrade Spy",
+      "count": 1
+    },
+    {
+      "name": "Barrier of Bones",
+      "count": 1
+    },
+    {
+      "name": "Blur",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Candlekeep Sage",
+      "count": 1
+    },
+    {
+      "name": "Cathartic Adept",
+      "count": 1
+    },
+    {
+      "name": "Chain Devil",
+      "count": 1
+    },
+    {
+      "name": "Charcoal Diamond",
+      "count": 1
+    },
+    {
+      "name": "Coastal Bulwark",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Compelling Argument",
+      "count": 1
+    },
+    {
+      "name": "Contaminated Aquifer",
+      "count": 1
+    },
+    {
+      "name": "Crypt Incursion",
+      "count": 1
+    },
+    {
+      "name": "Curse of the Bloody Tome",
+      "count": 1
+    },
+    {
+      "name": "Deal Gone Bad",
+      "count": 1
+    },
+    {
+      "name": "Didn't Say Please",
+      "count": 1
+    },
+    {
+      "name": "Dimir Aqueduct",
+      "count": 1
+    },
+    {
+      "name": "Dimir Signet",
+      "count": 1
+    },
+    {
+      "name": "Diregraf Scavenger",
+      "count": 1
+    },
+    {
+      "name": "Displace",
+      "count": 1
+    },
+    {
+      "name": "Disturbing Conversion",
+      "count": 1
+    },
+    {
+      "name": "Doorkeeper",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 1
+    },
+    {
+      "name": "Drowner Initiate",
+      "count": 1
+    },
+    {
+      "name": "Ephara's Dispersal",
+      "count": 1
+    },
+    {
+      "name": "Eye Collector",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "First-Sphere Gargantua",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Ghoulcaller's Bell",
+      "count": 1
+    },
+    {
+      "name": "Glacial Grasp",
+      "count": 1
+    },
+    {
+      "name": "Grisly Spectacle",
+      "count": 1
+    },
+    {
+      "name": "Guardian Idol",
+      "count": 1
+    },
+    {
+      "name": "Halo-Charged Skaab",
+      "count": 1
+    },
+    {
+      "name": "Honored Heirloom",
+      "count": 1
+    },
+    {
+      "name": "Ice Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Iceberg Cancrix",
+      "count": 1
+    },
+    {
+      "name": "Jace's Erasure",
+      "count": 1
+    },
+    {
+      "name": "Larder Zombie",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Mind Sculpt",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mindwrack Harpy",
+      "count": 1
+    },
+    {
+      "name": "Mistblade Shinobi",
+      "count": 1
+    },
+    {
+      "name": "Mistvault Bridge",
+      "count": 1
+    },
+    {
+      "name": "Mnemonic Wall",
+      "count": 1
+    },
+    {
+      "name": "Moonsnare Specialist",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Network Terminal",
+      "count": 1
+    },
+    {
+      "name": "Ninja of the Deep Hours",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Planar Incision",
+      "count": 1
+    },
+    {
+      "name": "Psychic Strike",
+      "count": 1
+    },
+    {
+      "name": "Rotten Reunion",
+      "count": 1
+    },
+    {
+      "name": "Run Away Together",
+      "count": 1
+    },
+    {
+      "name": "Sage's Row Denizen",
+      "count": 1
+    },
+    {
+      "name": "Scrapwork Rager",
+      "count": 1
+    },
+    {
+      "name": "Shield-Wall Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Siren's Ruse",
+      "count": 1
+    },
+    {
+      "name": "Skullsnatcher",
+      "count": 1
+    },
+    {
+      "name": "Sky Diamond",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 18
+    },
+    {
+      "name": "Snow-Covered Swamp",
+      "count": 5
+    },
+    {
+      "name": "Stern Lesson",
+      "count": 1
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "Tenured Oilcaster",
+      "count": 1
+    },
+    {
+      "name": "Thought Collapse",
+      "count": 1
+    },
+    {
+      "name": "Thought Scour",
+      "count": 1
+    },
+    {
+      "name": "Tocasia's Dig Site",
+      "count": 1
+    },
+    {
+      "name": "Unseal the Necropolis",
+      "count": 1
+    },
+    {
+      "name": "Vessel of Endless Rest",
+      "count": 1
+    },
+    {
+      "name": "Vicious Rumors",
+      "count": 1
+    },
+    {
+      "name": "Waterfront District",
+      "count": 1
+    },
+    {
+      "name": "Winds of Rebuke",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Halo Forager",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by yuhos"
+  ],
+  "hash": "16c7218f0d46075b",
+  "viewCount": 1054,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 35,
+      "B": 20
+    },
+    "sourceCounts": {
+      "B": 13,
+      "U": 25,
+      "C": 1
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Island",
+        "count": 18
+      },
+      {
+        "name": "Snow-Covered Swamp",
+        "count": 5
+      },
+      {
+        "name": "Bojuka Bog",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 78,
+      "totalCardCount": 78,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "First-Sphere Gargantua"
+}

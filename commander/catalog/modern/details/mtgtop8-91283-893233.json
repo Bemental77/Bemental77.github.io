@@ -1,0 +1,209 @@
+{
+  "id": "mtgtop8-91283-893233",
+  "format": "modern",
+  "name": "Hollow One",
+  "archetype": "Hollow One",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Blazing Rootwalla",
+    "Bloodstained Mire",
+    "Burning Inquiry",
+    "Curse of Shaken Faith",
+    "Detective's Phoenix",
+    "Elegant Parlor",
+    "Enter the Avatar State",
+    "Faerie Macabre",
+    "Faithless Looting",
+    "Fire Magic",
+    "Hardened Academic",
+    "Hollow One",
+    "Lorehold Charm",
+    "Marauding Mako",
+    "Mountain",
+    "Oliphaunt",
+    "Ox of Agonas",
+    "Practiced Offense",
+    "Prismatic Ending",
+    "Rough / Tumble",
+    "Sacred Foundry",
+    "Street Wraith",
+    "Thraben Charm",
+    "Vengevine",
+    "Vexing Bauble",
+    "Wear / Tear",
+    "Wooded Foothills"
+  ],
+  "event": "10,000 Points Cup @ Kichijoji (Japan)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91283&d=893233&f=MO",
+  "mainboard": [
+    {
+      "name": "Blazing Rootwalla",
+      "count": 4
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 4
+    },
+    {
+      "name": "Burning Inquiry",
+      "count": 4
+    },
+    {
+      "name": "Detective's Phoenix",
+      "count": 4
+    },
+    {
+      "name": "Elegant Parlor",
+      "count": 1
+    },
+    {
+      "name": "Enter the Avatar State",
+      "count": 2
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 4
+    },
+    {
+      "name": "Hardened Academic",
+      "count": 4
+    },
+    {
+      "name": "Hollow One",
+      "count": 4
+    },
+    {
+      "name": "Lorehold Charm",
+      "count": 1
+    },
+    {
+      "name": "Marauding Mako",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 5
+    },
+    {
+      "name": "Oliphaunt",
+      "count": 1
+    },
+    {
+      "name": "Ox of Agonas",
+      "count": 1
+    },
+    {
+      "name": "Practiced Offense",
+      "count": 2
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 3
+    },
+    {
+      "name": "Street Wraith",
+      "count": 4
+    },
+    {
+      "name": "Vengevine",
+      "count": 4
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Curse of Shaken Faith",
+      "count": 2
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 2
+    },
+    {
+      "name": "Fire Magic",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Ending",
+      "count": 2
+    },
+    {
+      "name": "Rough / Tumble",
+      "count": 2
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 2
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 2
+    },
+    {
+      "name": "Wear / Tear",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "d31e54f41143d90b",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 28,
+      "W": 9,
+      "B": 8,
+      "G": 8
+    },
+    "sourceCounts": {
+      "R": 9,
+      "W": 4
+    },
+    "landCount": 17,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 5
+      },
+      {
+        "name": "Bloodstained Mire",
+        "count": 4
+      },
+      {
+        "name": "Wooded Foothills",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Oliphaunt"
+}

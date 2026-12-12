@@ -1,0 +1,212 @@
+{
+  "id": "mtgtop8-91079-891701",
+  "format": "standard",
+  "name": "Dimir Aggro",
+  "archetype": "Dimir Aggro",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Bitter Triumph",
+    "Day of Black Sun",
+    "Disdainful Stroke",
+    "Dream Beavers",
+    "Duress",
+    "Enduring Curiosity",
+    "Flashfreeze",
+    "Floodpits Drowner",
+    "Gloomlake Verge",
+    "Island",
+    "Kaito, Bane of Nightmares",
+    "Multiversal Passage",
+    "Qarsi Revenant",
+    "Requiting Hex",
+    "Restless Reef",
+    "Shoot the Sheriff",
+    "Soulstone Sanctuary",
+    "Spell Pierce",
+    "Spell Snare",
+    "Spyglass Siren",
+    "Stab",
+    "Strategic Betrayal",
+    "Swamp",
+    "The Wondrous Wasp",
+    "Tishana's Tidebinder",
+    "Wan Shi Tong, Librarian",
+    "Watery Grave",
+    "We Say Thee Nay!"
+  ],
+  "event": "RCQ @ Il Labirinto (Bollate, Milan)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91079&d=891701&f=ST",
+  "mainboard": [
+    {
+      "name": "Bitter Triumph",
+      "count": 2
+    },
+    {
+      "name": "Dream Beavers",
+      "count": 4
+    },
+    {
+      "name": "Enduring Curiosity",
+      "count": 4
+    },
+    {
+      "name": "Floodpits Drowner",
+      "count": 4
+    },
+    {
+      "name": "Gloomlake Verge",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 3
+    },
+    {
+      "name": "Kaito, Bane of Nightmares",
+      "count": 4
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 4
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 3
+    },
+    {
+      "name": "Restless Reef",
+      "count": 2
+    },
+    {
+      "name": "Shoot the Sheriff",
+      "count": 2
+    },
+    {
+      "name": "Soulstone Sanctuary",
+      "count": 3
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Spell Snare",
+      "count": 1
+    },
+    {
+      "name": "Spyglass Siren",
+      "count": 4
+    },
+    {
+      "name": "Stab",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 3
+    },
+    {
+      "name": "The Wondrous Wasp",
+      "count": 2
+    },
+    {
+      "name": "Tishana's Tidebinder",
+      "count": 2
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 1
+    },
+    {
+      "name": "Watery Grave",
+      "count": 4
+    },
+    {
+      "name": "We Say Thee Nay!",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Day of Black Sun",
+      "count": 2
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 4
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 1
+    },
+    {
+      "name": "Qarsi Revenant",
+      "count": 2
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "641c248343d02182",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 16,
+      "U": 30
+    },
+    "sourceCounts": {
+      "B": 13,
+      "U": 13,
+      "C": 3
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "B",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Gloomlake Verge",
+        "count": 4
+      },
+      {
+        "name": "Multiversal Passage",
+        "count": 4
+      },
+      {
+        "name": "Watery Grave",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Enduring Curiosity"
+}

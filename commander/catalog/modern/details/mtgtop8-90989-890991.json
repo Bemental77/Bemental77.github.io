@@ -1,0 +1,210 @@
+{
+  "id": "mtgtop8-90989-890991",
+  "format": "modern",
+  "name": "Boros Ponza",
+  "archetype": "Boros Ponza",
+  "colors": [
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Avengers Disassembled",
+    "Castle Ardenvale",
+    "Chandra, Awakened Inferno",
+    "Cleansing Wildfire",
+    "Cori Mountain Monastery",
+    "Demolition Field",
+    "Erode",
+    "Field of Ruin",
+    "Galvanic Discharge",
+    "High Noon",
+    "Mountain",
+    "Path to Exile",
+    "Plains",
+    "Price of Freedom",
+    "Relic of Progenitus",
+    "Rest in Peace",
+    "Sacred Foundry",
+    "Solitude",
+    "Sunken Citadel",
+    "Surgical Extraction",
+    "The Legend of Roku",
+    "Vexing Bauble",
+    "Wear / Tear",
+    "Wrath of God",
+    "Wrath of the Skies"
+  ],
+  "event": "MTGO Challenge 64",
+  "date": "2026-09-17",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90989&d=890991&f=MO",
+  "mainboard": [
+    {
+      "name": "Avengers Disassembled",
+      "count": 3
+    },
+    {
+      "name": "Castle Ardenvale",
+      "count": 1
+    },
+    {
+      "name": "Cleansing Wildfire",
+      "count": 4
+    },
+    {
+      "name": "Cori Mountain Monastery",
+      "count": 4
+    },
+    {
+      "name": "Demolition Field",
+      "count": 3
+    },
+    {
+      "name": "Erode",
+      "count": 4
+    },
+    {
+      "name": "Field of Ruin",
+      "count": 4
+    },
+    {
+      "name": "Galvanic Discharge",
+      "count": 4
+    },
+    {
+      "name": "High Noon",
+      "count": 2
+    },
+    {
+      "name": "Mountain",
+      "count": 2
+    },
+    {
+      "name": "Path to Exile",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 4
+    },
+    {
+      "name": "Price of Freedom",
+      "count": 4
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 2
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 3
+    },
+    {
+      "name": "Solitude",
+      "count": 4
+    },
+    {
+      "name": "Sunken Citadel",
+      "count": 4
+    },
+    {
+      "name": "The Legend of Roku",
+      "count": 1
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Avengers Disassembled",
+      "count": 1
+    },
+    {
+      "name": "Chandra, Awakened Inferno",
+      "count": 1
+    },
+    {
+      "name": "High Noon",
+      "count": 2
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 2
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 2
+    },
+    {
+      "name": "The Legend of Roku",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 2
+    },
+    {
+      "name": "Wear / Tear",
+      "count": 2
+    },
+    {
+      "name": "Wrath of God",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "7ad648eee5057745",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 20,
+      "W": 24
+    },
+    "sourceCounts": {
+      "W": 8,
+      "R": 9,
+      "C": 7
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Cori Mountain Monastery",
+        "count": 4
+      },
+      {
+        "name": "Field of Ruin",
+        "count": 4
+      },
+      {
+        "name": "Plains",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Solitude"
+}

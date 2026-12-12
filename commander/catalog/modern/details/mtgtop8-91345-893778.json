@@ -1,0 +1,218 @@
+{
+  "id": "mtgtop8-91345-893778",
+  "format": "modern",
+  "name": "Death's Shadow",
+  "archetype": "Death's Shadow",
+  "colors": [
+    "B",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Blood Crypt",
+    "Bloodstained Mire",
+    "Consign to Memory",
+    "Damping Matrix",
+    "Damping Sphere",
+    "Death's Shadow",
+    "Detective's Phoenix",
+    "Dragon's Rage Channeler",
+    "Faerie Macabre",
+    "Fear of Missing Out",
+    "Force of Despair",
+    "Lightning Bolt",
+    "Meltdown",
+    "Mishra's Bauble",
+    "Moonshadow",
+    "Mountain",
+    "Nethergoyf",
+    "Polluted Delta",
+    "Pyroclasm",
+    "Raucous Theater",
+    "Scalding Tarn",
+    "Shoot the Sheriff",
+    "Steam Vents",
+    "Street Wraith",
+    "Stubborn Denial",
+    "Swamp",
+    "Thoughtseize",
+    "Unholy Heat",
+    "Watery Grave"
+  ],
+  "event": "The 6th Dream King @ Chiba (Japan)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91345&d=893778&f=MO",
+  "mainboard": [
+    {
+      "name": "Blood Crypt",
+      "count": 4
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 4
+    },
+    {
+      "name": "Death's Shadow",
+      "count": 4
+    },
+    {
+      "name": "Detective's Phoenix",
+      "count": 2
+    },
+    {
+      "name": "Dragon's Rage Channeler",
+      "count": 4
+    },
+    {
+      "name": "Fear of Missing Out",
+      "count": 3
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 2
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 4
+    },
+    {
+      "name": "Moonshadow",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Nethergoyf",
+      "count": 4
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 3
+    },
+    {
+      "name": "Raucous Theater",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 2
+    },
+    {
+      "name": "Shoot the Sheriff",
+      "count": 1
+    },
+    {
+      "name": "Steam Vents",
+      "count": 1
+    },
+    {
+      "name": "Street Wraith",
+      "count": 4
+    },
+    {
+      "name": "Stubborn Denial",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Unholy Heat",
+      "count": 2
+    },
+    {
+      "name": "Watery Grave",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 4
+    },
+    {
+      "name": "Damping Matrix",
+      "count": 1
+    },
+    {
+      "name": "Damping Sphere",
+      "count": 2
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 2
+    },
+    {
+      "name": "Force of Despair",
+      "count": 2
+    },
+    {
+      "name": "Meltdown",
+      "count": 2
+    },
+    {
+      "name": "Pyroclasm",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "d00bd37c94938e1e",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 25,
+      "R": 13,
+      "U": 4
+    },
+    "sourceCounts": {
+      "B": 7,
+      "R": 7,
+      "U": 2
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "B",
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Blood Crypt",
+        "count": 4
+      },
+      {
+        "name": "Bloodstained Mire",
+        "count": 4
+      },
+      {
+        "name": "Polluted Delta",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Street Wraith"
+}

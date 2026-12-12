@@ -1,0 +1,235 @@
+{
+  "id": "mtgtop8-91688-896405",
+  "format": "modern",
+  "name": "4/5c Aggro",
+  "archetype": "4/5c Aggro",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Arid Mesa",
+    "Blood Crypt",
+    "Breeding Pool",
+    "Consign to Memory",
+    "Damping Sphere",
+    "Fatal Push",
+    "Flooded Strand",
+    "Godless Shrine",
+    "Hallowed Fountain",
+    "Indatha Triome",
+    "Leyline Binding",
+    "Leyline of the Guildpact",
+    "Meticulous Archive",
+    "Mystical Dispute",
+    "Obsidian Charmaw",
+    "Plains",
+    "Polluted Delta",
+    "Practiced Offense",
+    "Psychic Frog",
+    "Quantum Riddler",
+    "Ragavan, Nimble Pilferer",
+    "Scion of Draco",
+    "Spell Snare",
+    "Steam Vents",
+    "Stubborn Denial",
+    "Temple Garden",
+    "Territorial Kavu",
+    "Thundering Falls",
+    "Wear / Tear",
+    "Wrath of the Skies"
+  ],
+  "event": "$2k RCQ @ Game Grid (Lehi, UT)",
+  "date": "2026-10-04",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91688&d=896405&f=MO",
+  "mainboard": [
+    {
+      "name": "Arid Mesa",
+      "count": 4
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 1
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 1
+    },
+    {
+      "name": "Fatal Push",
+      "count": 3
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 1
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 1
+    },
+    {
+      "name": "Indatha Triome",
+      "count": 1
+    },
+    {
+      "name": "Leyline Binding",
+      "count": 4
+    },
+    {
+      "name": "Leyline of the Guildpact",
+      "count": 4
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 4
+    },
+    {
+      "name": "Practiced Offense",
+      "count": 2
+    },
+    {
+      "name": "Psychic Frog",
+      "count": 4
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 3
+    },
+    {
+      "name": "Ragavan, Nimble Pilferer",
+      "count": 4
+    },
+    {
+      "name": "Scion of Draco",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 1
+    },
+    {
+      "name": "Stubborn Denial",
+      "count": 4
+    },
+    {
+      "name": "Temple Garden",
+      "count": 1
+    },
+    {
+      "name": "Territorial Kavu",
+      "count": 4
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 4
+    },
+    {
+      "name": "Damping Sphere",
+      "count": 2
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 2
+    },
+    {
+      "name": "Obsidian Charmaw",
+      "count": 2
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "Wear / Tear",
+      "count": 2
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "98f54d1182758359",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 11,
+      "W": 14,
+      "G": 20,
+      "U": 18,
+      "R": 12
+    },
+    "sourceCounts": {
+      "B": 2,
+      "R": 3,
+      "G": 2,
+      "U": 5,
+      "W": 5
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "U",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Arid Mesa",
+        "count": 4
+      },
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Polluted Delta",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Scion of Draco"
+}

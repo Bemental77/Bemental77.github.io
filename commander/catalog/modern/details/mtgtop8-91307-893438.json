@@ -1,0 +1,244 @@
+{
+  "id": "mtgtop8-91307-893438",
+  "format": "modern",
+  "name": "Scepter Chant",
+  "archetype": "Scepter Chant",
+  "colors": [
+    "C",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Arid Mesa",
+    "Ashiok, Dream Render",
+    "Consign to Memory",
+    "Consult the Star Charts",
+    "Counterspell",
+    "Day's Undoing",
+    "Flooded Strand",
+    "Floodfarm Verge",
+    "Galvanic Discharge",
+    "Geier Reach Sanitarium",
+    "Hall of Storm Giants",
+    "Hallowed Fountain",
+    "High Noon",
+    "Island",
+    "Isochron Scepter",
+    "Lórien Revealed",
+    "Meticulous Archive",
+    "Monumental Henge",
+    "Mystical Dispute",
+    "Narset, Parter of Veils",
+    "Orim's Chant",
+    "Plains",
+    "Prismatic Ending",
+    "Sacred Foundry",
+    "Scalding Tarn",
+    "Solitude",
+    "Spell Snare",
+    "Steam Vents",
+    "Supreme Verdict",
+    "Teferi, Time Raveler",
+    "Test of Talents",
+    "Thundering Falls",
+    "Wrath of the Skies"
+  ],
+  "event": "MTGO Challenge 64",
+  "date": "2026-09-26",
+  "placement": 10,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91307&d=893438&f=MO",
+  "mainboard": [
+    {
+      "name": "Arid Mesa",
+      "count": 3
+    },
+    {
+      "name": "Consult the Star Charts",
+      "count": 4
+    },
+    {
+      "name": "Counterspell",
+      "count": 4
+    },
+    {
+      "name": "Day's Undoing",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Floodfarm Verge",
+      "count": 2
+    },
+    {
+      "name": "Galvanic Discharge",
+      "count": 4
+    },
+    {
+      "name": "Geier Reach Sanitarium",
+      "count": 1
+    },
+    {
+      "name": "Hall of Storm Giants",
+      "count": 1
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Isochron Scepter",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 2
+    },
+    {
+      "name": "Monumental Henge",
+      "count": 1
+    },
+    {
+      "name": "Narset, Parter of Veils",
+      "count": 3
+    },
+    {
+      "name": "Orim's Chant",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Prismatic Ending",
+      "count": 1
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 2
+    },
+    {
+      "name": "Solitude",
+      "count": 4
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "Steam Vents",
+      "count": 1
+    },
+    {
+      "name": "Supreme Verdict",
+      "count": 1
+    },
+    {
+      "name": "Teferi, Time Raveler",
+      "count": 2
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ashiok, Dream Render",
+      "count": 2
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 4
+    },
+    {
+      "name": "High Noon",
+      "count": 2
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 4
+    },
+    {
+      "name": "Supreme Verdict",
+      "count": 1
+    },
+    {
+      "name": "Test of Talents",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "7f7d0b141af08c73",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 26,
+      "R": 4,
+      "W": 25
+    },
+    "sourceCounts": {
+      "U": 10,
+      "W": 9,
+      "C": 1,
+      "R": 3
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Arid Mesa",
+        "count": 3
+      },
+      {
+        "name": "Floodfarm Verge",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 28,
+      "totalCardCount": 28,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Solitude"
+}

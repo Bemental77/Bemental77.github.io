@@ -1,0 +1,199 @@
+{
+  "id": "mtgtop8-90480-886762",
+  "format": "pioneer",
+  "name": "Spirit Aggro",
+  "archetype": "Spirit Aggro",
+  "colors": [
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Adarkar Wastes",
+    "Brazen Borrower",
+    "Curious Obsession",
+    "Destroy Evil",
+    "Disdainful Stroke",
+    "Eiganjo, Seat of the Empire",
+    "Enduring Curiosity",
+    "Geistlight Snare",
+    "Hallowed Fountain",
+    "Hengegate Pathway",
+    "Island",
+    "Katilda, Dawnhart Martyr",
+    "Mausoleum Wanderer",
+    "Mutavault",
+    "Otawara, Soaring City",
+    "Portable Hole",
+    "Rattlechains",
+    "Rest in Peace",
+    "Seachrome Coast",
+    "Seam Rip",
+    "Sheltered by Ghosts",
+    "Skyclave Apparition",
+    "Spectral Sailor",
+    "Spell Queller",
+    "Supreme Phantom",
+    "The Wandering Emperor"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 15,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90480&d=886762&f=PI",
+  "mainboard": [
+    {
+      "name": "Adarkar Wastes",
+      "count": 4
+    },
+    {
+      "name": "Brazen Borrower",
+      "count": 2
+    },
+    {
+      "name": "Curious Obsession",
+      "count": 3
+    },
+    {
+      "name": "Eiganjo, Seat of the Empire",
+      "count": 1
+    },
+    {
+      "name": "Enduring Curiosity",
+      "count": 2
+    },
+    {
+      "name": "Geistlight Snare",
+      "count": 4
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 4
+    },
+    {
+      "name": "Hengegate Pathway",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 3
+    },
+    {
+      "name": "Mausoleum Wanderer",
+      "count": 4
+    },
+    {
+      "name": "Mutavault",
+      "count": 2
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Rattlechains",
+      "count": 4
+    },
+    {
+      "name": "Seachrome Coast",
+      "count": 4
+    },
+    {
+      "name": "Seam Rip",
+      "count": 4
+    },
+    {
+      "name": "Sheltered by Ghosts",
+      "count": 2
+    },
+    {
+      "name": "Spectral Sailor",
+      "count": 4
+    },
+    {
+      "name": "Spell Queller",
+      "count": 4
+    },
+    {
+      "name": "Supreme Phantom",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Destroy Evil",
+      "count": 3
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 2
+    },
+    {
+      "name": "Katilda, Dawnhart Martyr",
+      "count": 2
+    },
+    {
+      "name": "Portable Hole",
+      "count": 2
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 3
+    },
+    {
+      "name": "Skyclave Apparition",
+      "count": 2
+    },
+    {
+      "name": "The Wandering Emperor",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "edb420a9287d01de",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 37,
+      "W": 10
+    },
+    "sourceCounts": {
+      "W": 13,
+      "U": 16,
+      "C": 2
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Adarkar Wastes",
+        "count": 4
+      },
+      {
+        "name": "Hallowed Fountain",
+        "count": 4
+      },
+      {
+        "name": "Hengegate Pathway",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Enduring Curiosity"
+}

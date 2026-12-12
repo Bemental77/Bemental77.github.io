@@ -1,0 +1,394 @@
+{
+  "id": "archidekt-12986622",
+  "format": "paupercommander",
+  "name": "Pauper Commander - Shantotto, the Radical Lady",
+  "archetype": "Pauper Commander - Shantotto, the Radical Lady",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Apprentice Wizard",
+    "Arcane Denial",
+    "Arcane Signet",
+    "Artful Dodge",
+    "Assault Strobe",
+    "Behold the Multiverse",
+    "Big Score",
+    "Brainstorm",
+    "Brass Knuckles",
+    "Choking Tethers",
+    "Command Tower",
+    "Counterspell",
+    "Daring Discovery",
+    "Deep Analysis",
+    "Distortion Strike",
+    "Empty the Warrens",
+    "Everflowing Chalice",
+    "Faithless Looting",
+    "Fellwar Stone",
+    "Firemind Vessel",
+    "Fling",
+    "Foil",
+    "Frantic Firebolt",
+    "Frantic Search",
+    "Goblin Electromancer",
+    "Goblin War Party",
+    "Guttersnipe",
+    "Hazardous Blast",
+    "Hulldrifter",
+    "Into the Roil",
+    "Island",
+    "Izzet Charm",
+    "Izzet Signet",
+    "Kiln Fiend",
+    "Lightning Bolt",
+    "Lórien Revealed",
+    "Mana Geyser",
+    "Mind Stone",
+    "Mizzium Skin",
+    "Mocking Sprite",
+    "Mountain",
+    "Murmuring Mystic",
+    "Negate",
+    "Neurok Stealthsuit",
+    "Nivix Cyclops",
+    "Pirate's Pillage",
+    "Psychotic Fury",
+    "Raking Claws",
+    "Resculpt",
+    "Rewind",
+    "Shadow Rift",
+    "Shantotto, Tactician Magician",
+    "Siege Smash",
+    "Sisay's Ring",
+    "Tamiyo's Epiphany",
+    "Teach by Example",
+    "Temporal Fissure",
+    "Temur Battle Rage",
+    "Thought Vessel",
+    "Treason of Isengard",
+    "Treasure Cruise",
+    "Trip Up",
+    "Unexpected Windfall",
+    "Unfathomable Truths"
+  ],
+  "event": "Archidekt",
+  "date": "2025-05-08",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/12986622",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Apprentice Wizard",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Artful Dodge",
+      "count": 1
+    },
+    {
+      "name": "Assault Strobe",
+      "count": 1
+    },
+    {
+      "name": "Behold the Multiverse",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Brass Knuckles",
+      "count": 1
+    },
+    {
+      "name": "Choking Tethers",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Daring Discovery",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Distortion Strike",
+      "count": 1
+    },
+    {
+      "name": "Empty the Warrens",
+      "count": 1
+    },
+    {
+      "name": "Everflowing Chalice",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Firemind Vessel",
+      "count": 1
+    },
+    {
+      "name": "Fling",
+      "count": 1
+    },
+    {
+      "name": "Foil",
+      "count": 1
+    },
+    {
+      "name": "Frantic Firebolt",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Goblin Electromancer",
+      "count": 1
+    },
+    {
+      "name": "Goblin War Party",
+      "count": 1
+    },
+    {
+      "name": "Guttersnipe",
+      "count": 1
+    },
+    {
+      "name": "Hazardous Blast",
+      "count": 1
+    },
+    {
+      "name": "Hulldrifter",
+      "count": 1
+    },
+    {
+      "name": "Into the Roil",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 19
+    },
+    {
+      "name": "Izzet Charm",
+      "count": 1
+    },
+    {
+      "name": "Izzet Signet",
+      "count": 1
+    },
+    {
+      "name": "Kiln Fiend",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Mana Geyser",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mizzium Skin",
+      "count": 1
+    },
+    {
+      "name": "Mocking Sprite",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 18
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Neurok Stealthsuit",
+      "count": 1
+    },
+    {
+      "name": "Nivix Cyclops",
+      "count": 1
+    },
+    {
+      "name": "Pirate's Pillage",
+      "count": 1
+    },
+    {
+      "name": "Psychotic Fury",
+      "count": 1
+    },
+    {
+      "name": "Raking Claws",
+      "count": 1
+    },
+    {
+      "name": "Resculpt",
+      "count": 1
+    },
+    {
+      "name": "Rewind",
+      "count": 1
+    },
+    {
+      "name": "Shadow Rift",
+      "count": 1
+    },
+    {
+      "name": "Siege Smash",
+      "count": 1
+    },
+    {
+      "name": "Sisay's Ring",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Epiphany",
+      "count": 1
+    },
+    {
+      "name": "Teach by Example",
+      "count": 1
+    },
+    {
+      "name": "Temporal Fissure",
+      "count": 1
+    },
+    {
+      "name": "Temur Battle Rage",
+      "count": 1
+    },
+    {
+      "name": "Thought Vessel",
+      "count": 1
+    },
+    {
+      "name": "Treason of Isengard",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Trip Up",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Unfathomable Truths",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Shantotto, Tactician Magician",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Kjeldur"
+  ],
+  "hash": "72db983ac70cbd74",
+  "viewCount": 1218,
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 27,
+      "U": 38
+    },
+    "sourceCounts": {
+      "U": 19,
+      "R": 18
+    },
+    "landCount": 38,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 19
+      },
+      {
+        "name": "Mountain",
+        "count": 18
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 64,
+      "totalCardCount": 64,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

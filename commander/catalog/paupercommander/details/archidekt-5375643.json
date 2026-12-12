@@ -1,0 +1,458 @@
+{
+  "id": "archidekt-5375643",
+  "format": "paupercommander",
+  "name": "Aryel, Knight of Windgrace (Pauper)",
+  "archetype": "Aryel, Knight of Windgrace (Pauper)",
+  "colors": [
+    "B",
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arcane Signet",
+    "Ardenvale Tactician",
+    "Argivian Cavalier",
+    "Aryel, Knight of Windgrace",
+    "Attended Knight",
+    "Benalish Cavalry",
+    "Besotted Knight",
+    "Bojuka Bog",
+    "Bonder's Ornament",
+    "Breathless Knight",
+    "Burst of Energy",
+    "Cadaverous Knight",
+    "Call the Cavalry",
+    "Call to Glory",
+    "Cho-Manno's Blessing",
+    "Clarion Cathars",
+    "Cloud Crusader",
+    "Dauthi Mercenary",
+    "Death Denied",
+    "Defender of Law",
+    "Disenchant",
+    "Djeru's Resolve",
+    "Doom Blade",
+    "Dross Skullbomb",
+    "Escape from Orthanc",
+    "Ethereal Haze",
+    "Fell Horseman",
+    "Femeref Knight",
+    "Gallant Cavalry",
+    "Gaze of Justice",
+    "Go for the Throat",
+    "Goldmire Bridge",
+    "Hopeful Vigil",
+    "Idyllic Grange",
+    "Kemba's Skyguard",
+    "Kjeldoran Skyknight",
+    "Knight Luminary",
+    "Knight of Sursi",
+    "Knight of Valor",
+    "Knight of the New Coalition",
+    "Leonin Skyhunter",
+    "Light the Way",
+    "Mind Stone",
+    "Mortuary Mire",
+    "Night's Whisper",
+    "Order of the Ebon Hand",
+    "Orzhov Signet",
+    "Oubliette",
+    "Paladin of the Bloodstained",
+    "Parhelion Patrol",
+    "Pentarch Ward",
+    "Plains",
+    "Prismatic Lens",
+    "Prismatic Strands",
+    "Raise the Draugr",
+    "Return from Extinction",
+    "Scurrilous Sentry",
+    "Shadow Rider",
+    "Shire Terrace",
+    "Skyhunter Patrol",
+    "Skyhunter Prowler",
+    "Skyhunter Skirmisher",
+    "Smitten Swordmaster",
+    "Snowfield Sinkhole",
+    "Soltari Lancer",
+    "Star Compass",
+    "Sunlit Marsh",
+    "Swamp",
+    "The Fair Basilica",
+    "Vanish into Eternity",
+    "Veteran's Reflexes",
+    "Village Bell-Ringer",
+    "Warped Landscape",
+    "Wings of the Cosmos",
+    "Witch's Cauldron",
+    "Your Temple Is Under Attack",
+    "Zhalfirin Knight"
+  ],
+  "event": "Archidekt",
+  "date": "2025-12-01",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5375643",
+  "mainboard": [
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ardenvale Tactician",
+      "count": 1
+    },
+    {
+      "name": "Argivian Cavalier",
+      "count": 1
+    },
+    {
+      "name": "Attended Knight",
+      "count": 1
+    },
+    {
+      "name": "Benalish Cavalry",
+      "count": 1
+    },
+    {
+      "name": "Besotted Knight",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Breathless Knight",
+      "count": 1
+    },
+    {
+      "name": "Burst of Energy",
+      "count": 1
+    },
+    {
+      "name": "Cadaverous Knight",
+      "count": 1
+    },
+    {
+      "name": "Call the Cavalry",
+      "count": 1
+    },
+    {
+      "name": "Call to Glory",
+      "count": 1
+    },
+    {
+      "name": "Cho-Manno's Blessing",
+      "count": 1
+    },
+    {
+      "name": "Clarion Cathars",
+      "count": 1
+    },
+    {
+      "name": "Cloud Crusader",
+      "count": 1
+    },
+    {
+      "name": "Dauthi Mercenary",
+      "count": 1
+    },
+    {
+      "name": "Death Denied",
+      "count": 1
+    },
+    {
+      "name": "Defender of Law",
+      "count": 1
+    },
+    {
+      "name": "Disenchant",
+      "count": 1
+    },
+    {
+      "name": "Djeru's Resolve",
+      "count": 1
+    },
+    {
+      "name": "Doom Blade",
+      "count": 1
+    },
+    {
+      "name": "Dross Skullbomb",
+      "count": 1
+    },
+    {
+      "name": "Escape from Orthanc",
+      "count": 1
+    },
+    {
+      "name": "Ethereal Haze",
+      "count": 1
+    },
+    {
+      "name": "Fell Horseman",
+      "count": 1
+    },
+    {
+      "name": "Femeref Knight",
+      "count": 1
+    },
+    {
+      "name": "Gallant Cavalry",
+      "count": 1
+    },
+    {
+      "name": "Gaze of Justice",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Goldmire Bridge",
+      "count": 1
+    },
+    {
+      "name": "Hopeful Vigil",
+      "count": 1
+    },
+    {
+      "name": "Idyllic Grange",
+      "count": 1
+    },
+    {
+      "name": "Kemba's Skyguard",
+      "count": 1
+    },
+    {
+      "name": "Kjeldoran Skyknight",
+      "count": 1
+    },
+    {
+      "name": "Knight Luminary",
+      "count": 1
+    },
+    {
+      "name": "Knight of Sursi",
+      "count": 1
+    },
+    {
+      "name": "Knight of the New Coalition",
+      "count": 1
+    },
+    {
+      "name": "Knight of Valor",
+      "count": 1
+    },
+    {
+      "name": "Leonin Skyhunter",
+      "count": 1
+    },
+    {
+      "name": "Light the Way",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Order of the Ebon Hand",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Signet",
+      "count": 1
+    },
+    {
+      "name": "Oubliette",
+      "count": 1
+    },
+    {
+      "name": "Paladin of the Bloodstained",
+      "count": 1
+    },
+    {
+      "name": "Parhelion Patrol",
+      "count": 1
+    },
+    {
+      "name": "Pentarch Ward",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 19
+    },
+    {
+      "name": "Prismatic Lens",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Strands",
+      "count": 1
+    },
+    {
+      "name": "Raise the Draugr",
+      "count": 1
+    },
+    {
+      "name": "Return from Extinction",
+      "count": 1
+    },
+    {
+      "name": "Scurrilous Sentry",
+      "count": 1
+    },
+    {
+      "name": "Shadow Rider",
+      "count": 1
+    },
+    {
+      "name": "Shire Terrace",
+      "count": 1
+    },
+    {
+      "name": "Skyhunter Patrol",
+      "count": 1
+    },
+    {
+      "name": "Skyhunter Prowler",
+      "count": 1
+    },
+    {
+      "name": "Skyhunter Skirmisher",
+      "count": 1
+    },
+    {
+      "name": "Smitten Swordmaster",
+      "count": 1
+    },
+    {
+      "name": "Snowfield Sinkhole",
+      "count": 1
+    },
+    {
+      "name": "Soltari Lancer",
+      "count": 1
+    },
+    {
+      "name": "Star Compass",
+      "count": 1
+    },
+    {
+      "name": "Sunlit Marsh",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 6
+    },
+    {
+      "name": "The Fair Basilica",
+      "count": 1
+    },
+    {
+      "name": "Vanish into Eternity",
+      "count": 1
+    },
+    {
+      "name": "Veteran's Reflexes",
+      "count": 1
+    },
+    {
+      "name": "Village Bell-Ringer",
+      "count": 1
+    },
+    {
+      "name": "Warped Landscape",
+      "count": 1
+    },
+    {
+      "name": "Wings of the Cosmos",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cauldron",
+      "count": 1
+    },
+    {
+      "name": "Your Temple Is Under Attack",
+      "count": 1
+    },
+    {
+      "name": "Zhalfirin Knight",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Aryel, Knight of Windgrace",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Knights",
+    "by finalwolf"
+  ],
+  "hash": "c7ad31860dcd0b53",
+  "viewCount": 1163,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 52,
+      "B": 22
+    },
+    "sourceCounts": {
+      "B": 11,
+      "W": 24,
+      "C": 2
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 19
+      },
+      {
+        "name": "Swamp",
+        "count": 6
+      },
+      {
+        "name": "Bojuka Bog",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 76,
+      "totalCardCount": 76,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Besotted Knight"
+}

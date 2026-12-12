@@ -1,0 +1,242 @@
+{
+  "id": "mtgtop8-91118-892025",
+  "format": "legacy",
+  "name": "TES",
+  "archetype": "TES",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ad Nauseam",
+    "Beseech the Mirror",
+    "Boseiju, Who Endures",
+    "Burning Wish",
+    "Chrome Mox",
+    "City of Traitors",
+    "Consign / Oblivion",
+    "Dark Ritual",
+    "Debt to the Deathless",
+    "Duress",
+    "Echo of Eons",
+    "Gaea's Will",
+    "Giant's Boulder",
+    "Grafdigger's Cage",
+    "Haywire Mite",
+    "Hexing Squelcher",
+    "Infernal Tutor",
+    "Lion's Eye Diamond",
+    "Lotus Petal",
+    "Mox Opal",
+    "Peer into the Abyss",
+    "Skateboard",
+    "Song of Creation",
+    "Spire of Industry",
+    "Surgical Extraction",
+    "Talon Gates of Madara",
+    "Tendrils of Agony",
+    "Thoughtseize",
+    "Urza's Saga",
+    "Vault of Whispers",
+    "Veil of Summer",
+    "Wishclaw Talisman"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 13,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91118&d=892025&f=LE",
+  "mainboard": [
+    {
+      "name": "Ad Nauseam",
+      "count": 1
+    },
+    {
+      "name": "Beseech the Mirror",
+      "count": 2
+    },
+    {
+      "name": "Burning Wish",
+      "count": 2
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 4
+    },
+    {
+      "name": "City of Traitors",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 4
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Gaea's Will",
+      "count": 1
+    },
+    {
+      "name": "Giant's Boulder",
+      "count": 4
+    },
+    {
+      "name": "Infernal Tutor",
+      "count": 4
+    },
+    {
+      "name": "Lion's Eye Diamond",
+      "count": 4
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Mox Opal",
+      "count": 4
+    },
+    {
+      "name": "Skateboard",
+      "count": 1
+    },
+    {
+      "name": "Song of Creation",
+      "count": 1
+    },
+    {
+      "name": "Spire of Industry",
+      "count": 3
+    },
+    {
+      "name": "Tendrils of Agony",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 4
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 4
+    },
+    {
+      "name": "Veil of Summer",
+      "count": 2
+    },
+    {
+      "name": "Wishclaw Talisman",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Beseech the Mirror",
+      "count": 1
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 2
+    },
+    {
+      "name": "Consign / Oblivion",
+      "count": 1
+    },
+    {
+      "name": "Debt to the Deathless",
+      "count": 1
+    },
+    {
+      "name": "Echo of Eons",
+      "count": 1
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 1
+    },
+    {
+      "name": "Haywire Mite",
+      "count": 1
+    },
+    {
+      "name": "Hexing Squelcher",
+      "count": 1
+    },
+    {
+      "name": "Peer into the Abyss",
+      "count": 1
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 2
+    },
+    {
+      "name": "Talon Gates of Madara",
+      "count": 2
+    },
+    {
+      "name": "Tendrils of Agony",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "3492a5b1fa1f66fc",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 27,
+      "R": 3,
+      "G": 3,
+      "U": 1
+    },
+    "sourceCounts": {
+      "C": 5,
+      "B": 4
+    },
+    "landCount": 12,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Urza's Saga",
+        "count": 4
+      },
+      {
+        "name": "Vault of Whispers",
+        "count": 4
+      },
+      {
+        "name": "Spire of Industry",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ad Nauseam"
+}

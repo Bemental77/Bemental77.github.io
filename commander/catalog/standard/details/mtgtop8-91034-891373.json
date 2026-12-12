@@ -1,0 +1,207 @@
+{
+  "id": "mtgtop8-91034-891373",
+  "format": "standard",
+  "name": "Rakdos Aggro",
+  "archetype": "Rakdos Aggro",
+  "colors": [
+    "B",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Bitter Triumph",
+    "Blazemire Verge",
+    "Blood Crypt",
+    "Boggart Cursecrafter",
+    "Boggart Mischief",
+    "Bolg's Company",
+    "Burnout Bashtronaut",
+    "Cavern of Souls",
+    "Champion of the Weird",
+    "Chomping Changeling",
+    "Duress",
+    "Eclipsed Realms",
+    "Grub's Command",
+    "Grub, Storied Matriarch",
+    "Howlsquad Heavy",
+    "Mountain",
+    "Mudbutton Cursetosser",
+    "Multiversal Passage",
+    "Requiting Hex",
+    "Restless Vents",
+    "Secluded Courtyard",
+    "Strategic Betrayal",
+    "Swamp",
+    "Taster of Wares",
+    "The Great Goblin",
+    "Torpor Orb"
+  ],
+  "event": "RCQ @ Games of Concord (Concord, CA)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91034&d=891373&f=ST",
+  "mainboard": [
+    {
+      "name": "Bitter Triumph",
+      "count": 1
+    },
+    {
+      "name": "Blazemire Verge",
+      "count": 4
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 4
+    },
+    {
+      "name": "Boggart Cursecrafter",
+      "count": 4
+    },
+    {
+      "name": "Boggart Mischief",
+      "count": 4
+    },
+    {
+      "name": "Bolg's Company",
+      "count": 4
+    },
+    {
+      "name": "Burnout Bashtronaut",
+      "count": 4
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 4
+    },
+    {
+      "name": "Champion of the Weird",
+      "count": 3
+    },
+    {
+      "name": "Eclipsed Realms",
+      "count": 4
+    },
+    {
+      "name": "Grub, Storied Matriarch",
+      "count": 1
+    },
+    {
+      "name": "Grub's Command",
+      "count": 4
+    },
+    {
+      "name": "Howlsquad Heavy",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 2
+    },
+    {
+      "name": "Mudbutton Cursetosser",
+      "count": 4
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 1
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 2
+    },
+    {
+      "name": "Restless Vents",
+      "count": 1
+    },
+    {
+      "name": "Secluded Courtyard",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 2
+    },
+    {
+      "name": "The Great Goblin",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Bitter Triumph",
+      "count": 2
+    },
+    {
+      "name": "Chomping Changeling",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 1
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 2
+    },
+    {
+      "name": "Taster of Wares",
+      "count": 3
+    },
+    {
+      "name": "Torpor Orb",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "4d59cb3a01ce1b3f",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R"
+    ],
+    "pipCounts": {
+      "B": 31,
+      "R": 24
+    },
+    "sourceCounts": {
+      "B": 11,
+      "R": 11
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "B",
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Blazemire Verge",
+        "count": 4
+      },
+      {
+        "name": "Blood Crypt",
+        "count": 4
+      },
+      {
+        "name": "Cavern of Souls",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Grub's Command"
+}

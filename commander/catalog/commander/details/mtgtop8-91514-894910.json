@@ -1,0 +1,575 @@
+{
+  "id": "mtgtop8-91514-894910",
+  "format": "commander",
+  "name": "Rograkh + Thrasios",
+  "archetype": "Rograkh + Thrasios",
+  "colors": [
+    "C",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arcane Signet",
+    "Arid Mesa",
+    "Badgermole Cub",
+    "Biomancer's Familiar",
+    "Birds of Paradise",
+    "Blazing Firesinger",
+    "Borne Upon a Wind",
+    "Boseiju, Who Endures",
+    "Breeding Pool",
+    "Candelabra of Tawnos",
+    "Chord of Calling",
+    "Chrome Mox",
+    "Clever Impersonator",
+    "Cloud of Faeries",
+    "Command Tower",
+    "Copy Enchantment",
+    "Croaking Counterpart",
+    "Crop Rotation",
+    "Cryptolith Rite",
+    "Deflecting Swat",
+    "Delighted Halfling",
+    "Deserted Temple",
+    "Displacer Kitten",
+    "Dryad Arbor",
+    "Elvish Spirit Guide",
+    "Emergence Zone",
+    "Enduring Vitality",
+    "Eternal Witness",
+    "Expedition Map",
+    "Faerie Mastermind",
+    "Fellwar Stone",
+    "Fierce Guardianship",
+    "Finale of Devastation",
+    "Flash Photography",
+    "Flesh Duplicate",
+    "Flooded Strand",
+    "Force of Negation",
+    "Force of Will",
+    "Formidable Speaker",
+    "Gaea's Cradle",
+    "Gamble",
+    "Gemstone Caverns",
+    "Gene Pollinator",
+    "Glasspool Mimic",
+    "Green Sun's Zenith",
+    "Growing Rites of Itlimoc",
+    "Hidden Strings",
+    "High Fae Trickster",
+    "Hullbreaker Horror",
+    "Into the Flood Maw",
+    "Invasion of Ikoria",
+    "Jeska's Will",
+    "Legolas's Quick Reflexes",
+    "Lotus Petal",
+    "Magus of the Candelabra",
+    "Mana Confluence",
+    "Mana Vault",
+    "Mental Misstep",
+    "Minamo, School at Water's Edge",
+    "Mindbreak Trap",
+    "Mistrise Village",
+    "Mockingbird",
+    "Mox Amber",
+    "Mystic Remora",
+    "Nature's Rhythm",
+    "Oboro Breezecaller",
+    "Otawara, Soaring City",
+    "Pact of Negation",
+    "Peerless Recycling",
+    "Peregrine Drake",
+    "Phantasmal Image",
+    "Phyrexian Metamorph",
+    "Polluted Delta",
+    "Rhystic Study",
+    "Rograkh, Son of Rohgahh",
+    "Scalding Tarn",
+    "Seedborn Muse",
+    "Shang-Chi, Master of Kung Fu",
+    "Shifting Woodland",
+    "Sink into Stupor",
+    "Snap",
+    "Sol Ring",
+    "Song of Creation",
+    "Sowing Mycospawn",
+    "Spellseeker",
+    "Springheart Nantuko",
+    "Springleaf Drum",
+    "Stomping Ground",
+    "Swan Song",
+    "Sylvan Scrying",
+    "Taiga",
+    "Talon Gates of Madara",
+    "Thrasios, Triton Hero",
+    "Training Grounds",
+    "Tropical Island",
+    "Urza's Saga",
+    "Vibrance",
+    "Volcanic Island",
+    "Wooded Foothills",
+    "Worldly Tutor"
+  ],
+  "event": "Win-A-Dual cEDH Tournament @ The Branson Dragon Game Store (Branson, MO)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91514&d=894910&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 1
+    },
+    {
+      "name": "Badgermole Cub",
+      "count": 1
+    },
+    {
+      "name": "Biomancer's Familiar",
+      "count": 1
+    },
+    {
+      "name": "Birds of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Blazing Firesinger",
+      "count": 1
+    },
+    {
+      "name": "Borne Upon a Wind",
+      "count": 1
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 1
+    },
+    {
+      "name": "Candelabra of Tawnos",
+      "count": 1
+    },
+    {
+      "name": "Chord of Calling",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "Clever Impersonator",
+      "count": 1
+    },
+    {
+      "name": "Cloud of Faeries",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Copy Enchantment",
+      "count": 1
+    },
+    {
+      "name": "Croaking Counterpart",
+      "count": 1
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 1
+    },
+    {
+      "name": "Cryptolith Rite",
+      "count": 1
+    },
+    {
+      "name": "Deflecting Swat",
+      "count": 1
+    },
+    {
+      "name": "Delighted Halfling",
+      "count": 1
+    },
+    {
+      "name": "Deserted Temple",
+      "count": 1
+    },
+    {
+      "name": "Displacer Kitten",
+      "count": 1
+    },
+    {
+      "name": "Dryad Arbor",
+      "count": 1
+    },
+    {
+      "name": "Elvish Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Emergence Zone",
+      "count": 1
+    },
+    {
+      "name": "Enduring Vitality",
+      "count": 1
+    },
+    {
+      "name": "Eternal Witness",
+      "count": 1
+    },
+    {
+      "name": "Expedition Map",
+      "count": 1
+    },
+    {
+      "name": "Faerie Mastermind",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Fierce Guardianship",
+      "count": 1
+    },
+    {
+      "name": "Finale of Devastation",
+      "count": 1
+    },
+    {
+      "name": "Flash Photography",
+      "count": 1
+    },
+    {
+      "name": "Flesh Duplicate",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 1
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Cradle",
+      "count": 1
+    },
+    {
+      "name": "Gamble",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Gene Pollinator",
+      "count": 1
+    },
+    {
+      "name": "Glasspool Mimic",
+      "count": 1
+    },
+    {
+      "name": "Green Sun's Zenith",
+      "count": 1
+    },
+    {
+      "name": "Growing Rites of Itlimoc",
+      "count": 1
+    },
+    {
+      "name": "Hidden Strings",
+      "count": 1
+    },
+    {
+      "name": "High Fae Trickster",
+      "count": 1
+    },
+    {
+      "name": "Hullbreaker Horror",
+      "count": 1
+    },
+    {
+      "name": "Into the Flood Maw",
+      "count": 1
+    },
+    {
+      "name": "Invasion of Ikoria",
+      "count": 1
+    },
+    {
+      "name": "Jeska's Will",
+      "count": 1
+    },
+    {
+      "name": "Legolas's Quick Reflexes",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Magus of the Candelabra",
+      "count": 1
+    },
+    {
+      "name": "Mana Confluence",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Minamo, School at Water's Edge",
+      "count": 1
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 1
+    },
+    {
+      "name": "Mistrise Village",
+      "count": 1
+    },
+    {
+      "name": "Mockingbird",
+      "count": 1
+    },
+    {
+      "name": "Mox Amber",
+      "count": 1
+    },
+    {
+      "name": "Mystic Remora",
+      "count": 1
+    },
+    {
+      "name": "Nature's Rhythm",
+      "count": 1
+    },
+    {
+      "name": "Oboro Breezecaller",
+      "count": 1
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Pact of Negation",
+      "count": 1
+    },
+    {
+      "name": "Peerless Recycling",
+      "count": 1
+    },
+    {
+      "name": "Peregrine Drake",
+      "count": 1
+    },
+    {
+      "name": "Phantasmal Image",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Metamorph",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Rhystic Study",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Seedborn Muse",
+      "count": 1
+    },
+    {
+      "name": "Shang-Chi, Master of Kung Fu",
+      "count": 1
+    },
+    {
+      "name": "Shifting Woodland",
+      "count": 1
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Song of Creation",
+      "count": 1
+    },
+    {
+      "name": "Sowing Mycospawn",
+      "count": 1
+    },
+    {
+      "name": "Spellseeker",
+      "count": 1
+    },
+    {
+      "name": "Springheart Nantuko",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 1
+    },
+    {
+      "name": "Swan Song",
+      "count": 1
+    },
+    {
+      "name": "Sylvan Scrying",
+      "count": 1
+    },
+    {
+      "name": "Taiga",
+      "count": 1
+    },
+    {
+      "name": "Talon Gates of Madara",
+      "count": 1
+    },
+    {
+      "name": "Training Grounds",
+      "count": 1
+    },
+    {
+      "name": "Tropical Island",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Vibrance",
+      "count": 1
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 1
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 1
+    },
+    {
+      "name": "Worldly Tutor",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Rograkh, Son of Rohgahh",
+      "count": 1
+    },
+    {
+      "name": "Thrasios, Triton Hero",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "08390d392c258eef",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 38,
+      "U": 41,
+      "R": 8
+    },
+    "sourceCounts": {
+      "G": 8,
+      "U": 6,
+      "C": 3,
+      "R": 3
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Arid Mesa",
+        "count": 1
+      },
+      {
+        "name": "Boseiju, Who Endures",
+        "count": 1
+      },
+      {
+        "name": "Breeding Pool",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 98,
+      "totalCardCount": 98,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Hullbreaker Horror"
+}

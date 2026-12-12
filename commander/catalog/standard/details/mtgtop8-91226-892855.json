@@ -1,0 +1,234 @@
+{
+  "id": "mtgtop8-91226-892855",
+  "format": "standard",
+  "name": "Jeskai Tablet",
+  "archetype": "Jeskai Tablet",
+  "colors": [
+    "C",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abandon Attachments",
+    "Accumulate Wisdom",
+    "Avengers Disassembled",
+    "Combustion Technique",
+    "Consult the Star Charts",
+    "Demolition Field",
+    "Disdainful Stroke",
+    "Emeritus of Ideation",
+    "Fire Magic",
+    "Firebending Lesson",
+    "Flashback",
+    "Flashfreeze",
+    "Great Hall of the Biblioplex",
+    "Hallowed Fountain",
+    "Ill-Timed Explosion",
+    "Improvisation Capstone",
+    "Island",
+    "It'll Quench Ya!",
+    "Jeskai Revelation",
+    "Mountain",
+    "Negate",
+    "Plains",
+    "Price of Freedom",
+    "Ral, Crackling Wit",
+    "Riverpyre Verge",
+    "Spirebluff Canal",
+    "Steam Vents",
+    "Stock Up",
+    "Tablet of Discovery",
+    "Thor, God of Thunder",
+    "Wan Shi Tong, Librarian"
+  ],
+  "event": "RCQ @ RyuLand (Bern, Switzerland)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91226&d=892855&f=ST",
+  "mainboard": [
+    {
+      "name": "Abandon Attachments",
+      "count": 4
+    },
+    {
+      "name": "Accumulate Wisdom",
+      "count": 4
+    },
+    {
+      "name": "Avengers Disassembled",
+      "count": 3
+    },
+    {
+      "name": "Combustion Technique",
+      "count": 4
+    },
+    {
+      "name": "Demolition Field",
+      "count": 2
+    },
+    {
+      "name": "Firebending Lesson",
+      "count": 4
+    },
+    {
+      "name": "Flashback",
+      "count": 1
+    },
+    {
+      "name": "Great Hall of the Biblioplex",
+      "count": 4
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 2
+    },
+    {
+      "name": "Improvisation Capstone",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "It'll Quench Ya!",
+      "count": 2
+    },
+    {
+      "name": "Jeskai Revelation",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Price of Freedom",
+      "count": 2
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 3
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Stock Up",
+      "count": 2
+    },
+    {
+      "name": "Tablet of Discovery",
+      "count": 4
+    },
+    {
+      "name": "Thor, God of Thunder",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consult the Star Charts",
+      "count": 1
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Emeritus of Ideation",
+      "count": 1
+    },
+    {
+      "name": "Fire Magic",
+      "count": 1
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 3
+    },
+    {
+      "name": "Ill-Timed Explosion",
+      "count": 2
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Price of Freedom",
+      "count": 2
+    },
+    {
+      "name": "Ral, Crackling Wit",
+      "count": 2
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "8afb80cbde62f2b4",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 16,
+      "R": 35,
+      "W": 4
+    },
+    "sourceCounts": {
+      "C": 2,
+      "U": 15,
+      "W": 3,
+      "R": 12
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Great Hall of the Biblioplex",
+        "count": 4
+      },
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      },
+      {
+        "name": "Steam Vents",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Jeskai Revelation"
+}

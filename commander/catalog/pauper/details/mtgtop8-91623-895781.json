@@ -1,0 +1,155 @@
+{
+  "id": "mtgtop8-91623-895781",
+  "format": "pauper",
+  "name": "Mono-red Aggro",
+  "archetype": "Mono-red Aggro",
+  "colors": [
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-major-events"
+  ],
+  "cardNames": [
+    "Burning-Tree Emissary",
+    "Cast into the Fire",
+    "Clockwork Percussionist",
+    "End the Festivities",
+    "Flaring Pain",
+    "Galvanic Blast",
+    "Gingerbrute",
+    "Goblin Bushwhacker",
+    "Goblin Tomb Raider",
+    "Great Furnace",
+    "Inventor's Axe",
+    "Lightning Bolt",
+    "Mountain",
+    "Pyroblast",
+    "Rally at the Hornburg",
+    "Raze",
+    "Reckless Impulse",
+    "Voldaren Epicure"
+  ],
+  "event": "Common Island 2  A Tournament @ Leipzig (Germany)",
+  "date": "2026-10-03",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91623&d=895781&f=PAU",
+  "mainboard": [
+    {
+      "name": "Burning-Tree Emissary",
+      "count": 4
+    },
+    {
+      "name": "Clockwork Percussionist",
+      "count": 4
+    },
+    {
+      "name": "Galvanic Blast",
+      "count": 4
+    },
+    {
+      "name": "Gingerbrute",
+      "count": 3
+    },
+    {
+      "name": "Goblin Bushwhacker",
+      "count": 4
+    },
+    {
+      "name": "Goblin Tomb Raider",
+      "count": 4
+    },
+    {
+      "name": "Great Furnace",
+      "count": 4
+    },
+    {
+      "name": "Inventor's Axe",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 14
+    },
+    {
+      "name": "Rally at the Hornburg",
+      "count": 4
+    },
+    {
+      "name": "Reckless Impulse",
+      "count": 3
+    },
+    {
+      "name": "Voldaren Epicure",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Cast into the Fire",
+      "count": 3
+    },
+    {
+      "name": "End the Festivities",
+      "count": 3
+    },
+    {
+      "name": "Flaring Pain",
+      "count": 2
+    },
+    {
+      "name": "Pyroblast",
+      "count": 4
+    },
+    {
+      "name": "Raze",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "ad1d16b7b949d4a8",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 43,
+      "G": 8
+    },
+    "sourceCounts": {
+      "R": 18
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 14
+      },
+      {
+        "name": "Great Furnace",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 13,
+      "totalCardCount": 13,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Burning-Tree Emissary"
+}

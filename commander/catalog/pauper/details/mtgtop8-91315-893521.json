@@ -1,0 +1,232 @@
+{
+  "id": "mtgtop8-91315-893521",
+  "format": "pauper",
+  "name": "Esper Ephemerate",
+  "archetype": "Esper Ephemerate",
+  "colors": [
+    "B",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Den",
+    "Annul",
+    "Archaeomancer",
+    "Arms of Hadar",
+    "Baleful Strix",
+    "Bender's Waterskin",
+    "Blue Elemental Blast",
+    "Cast Down",
+    "Counterspell",
+    "Cut Down",
+    "Dispatch",
+    "Dispel",
+    "Duress",
+    "Ephemerate",
+    "Glacial Floodplain",
+    "Hydroblast",
+    "Ice Tunnel",
+    "Island",
+    "Lórien Revealed",
+    "Mistvault Bridge",
+    "Mulldrifter",
+    "Murmuring Mystic",
+    "Nihil Spellbomb",
+    "Plains",
+    "Preordain",
+    "Razortide Bridge",
+    "Refurbished Familiar",
+    "Seat of the Synod",
+    "Swamp",
+    "Thraben Charm",
+    "Union of the Third Path",
+    "Vault of Whispers"
+  ],
+  "event": "APS Autumn Tournament @ Magic Mansion (Wolfsburg, Germany)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91315&d=893521&f=PAU",
+  "mainboard": [
+    {
+      "name": "Ancient Den",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 3
+    },
+    {
+      "name": "Baleful Strix",
+      "count": 4
+    },
+    {
+      "name": "Bender's Waterskin",
+      "count": 3
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 4
+    },
+    {
+      "name": "Cut Down",
+      "count": 2
+    },
+    {
+      "name": "Dispatch",
+      "count": 4
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Ephemerate",
+      "count": 3
+    },
+    {
+      "name": "Glacial Floodplain",
+      "count": 1
+    },
+    {
+      "name": "Ice Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 4
+    },
+    {
+      "name": "Mistvault Bridge",
+      "count": 4
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 4
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 4
+    },
+    {
+      "name": "Razortide Bridge",
+      "count": 3
+    },
+    {
+      "name": "Refurbished Familiar",
+      "count": 2
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 3
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Union of the Third Path",
+      "count": 1
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 2
+    },
+    {
+      "name": "Arms of Hadar",
+      "count": 2
+    },
+    {
+      "name": "Blue Elemental Blast",
+      "count": 3
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Hydroblast",
+      "count": 2
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 2
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "4de1ed52691d61df",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 36,
+      "B": 9,
+      "W": 8
+    },
+    "sourceCounts": {
+      "W": 6,
+      "U": 14,
+      "B": 8
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mistvault Bridge",
+        "count": 4
+      },
+      {
+        "name": "Razortide Bridge",
+        "count": 3
+      },
+      {
+        "name": "Seat of the Synod",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 25,
+      "totalCardCount": 25,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lórien Revealed"
+}

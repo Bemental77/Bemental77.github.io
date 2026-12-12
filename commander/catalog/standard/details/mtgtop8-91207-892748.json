@@ -1,0 +1,195 @@
+{
+  "id": "mtgtop8-91207-892748",
+  "format": "standard",
+  "name": "Dimir Aggro",
+  "archetype": "Dimir Aggro",
+  "colors": [
+    "B",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Cecil, Dark Knight",
+    "Dream Beavers",
+    "Enduring Curiosity",
+    "Flashfreeze",
+    "Ghost Vacuum",
+    "Gloomlake Verge",
+    "Hidden Lair",
+    "Island",
+    "Kaito, Bane of Nightmares",
+    "Negate",
+    "Nowhere to Run",
+    "Requiting Hex",
+    "Restless Reef",
+    "Shoot the Sheriff",
+    "Spectral Sailor",
+    "Spell Pierce",
+    "Spell Snare",
+    "Spyglass Siren",
+    "Strategic Betrayal",
+    "Swamp",
+    "The Wondrous Wasp",
+    "Wan Shi Tong, Librarian",
+    "Watery Grave",
+    "We Say Thee Nay!"
+  ],
+  "event": "Champions Cup Store Qualifier @ Tokyo (Japan)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91207&d=892748&f=ST",
+  "mainboard": [
+    {
+      "name": "Cecil, Dark Knight",
+      "count": 2
+    },
+    {
+      "name": "Dream Beavers",
+      "count": 4
+    },
+    {
+      "name": "Enduring Curiosity",
+      "count": 4
+    },
+    {
+      "name": "Gloomlake Verge",
+      "count": 4
+    },
+    {
+      "name": "Hidden Lair",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 5
+    },
+    {
+      "name": "Kaito, Bane of Nightmares",
+      "count": 4
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 3
+    },
+    {
+      "name": "Restless Reef",
+      "count": 3
+    },
+    {
+      "name": "Shoot the Sheriff",
+      "count": 3
+    },
+    {
+      "name": "Spectral Sailor",
+      "count": 4
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "Spyglass Siren",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 5
+    },
+    {
+      "name": "The Wondrous Wasp",
+      "count": 2
+    },
+    {
+      "name": "Watery Grave",
+      "count": 4
+    },
+    {
+      "name": "We Say Thee Nay!",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Flashfreeze",
+      "count": 2
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 2
+    },
+    {
+      "name": "Negate",
+      "count": 2
+    },
+    {
+      "name": "Nowhere to Run",
+      "count": 2
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 2
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "4a81b39f654feac4",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 16,
+      "U": 28
+    },
+    "sourceCounts": {
+      "B": 16,
+      "U": 16
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "B",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 5
+      },
+      {
+        "name": "Swamp",
+        "count": 5
+      },
+      {
+        "name": "Gloomlake Verge",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Enduring Curiosity"
+}

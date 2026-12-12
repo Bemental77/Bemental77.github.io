@@ -1,0 +1,572 @@
+{
+  "id": "mtgtop8-91521-894946",
+  "format": "commander",
+  "name": "Sami, Wildcat Captain",
+  "archetype": "Sami, Wildcat Captain",
+  "colors": [
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aetherflux Reservoir",
+    "Ancestral Statue",
+    "Ancient Den",
+    "Ancient Tomb",
+    "Arcane Signet",
+    "Archivist of Oghma",
+    "Arid Mesa",
+    "Battlefield Forge",
+    "Birgi, God of Storytelling",
+    "Chimil, the Inner Sun",
+    "Chrome Mox",
+    "City of Traitors",
+    "Command Tower",
+    "Commune with Lava",
+    "Coveted Jewel",
+    "Defense Grid",
+    "Deflecting Swat",
+    "Devastating Onslaught",
+    "Disruptor Flute",
+    "Elegant Parlor",
+    "Emergence Zone",
+    "Enlightened Tutor",
+    "Esper Sentinel",
+    "Everflowing Chalice",
+    "Fomori Vault",
+    "Gamble",
+    "Gemstone Caverns",
+    "Gleaming Splendor",
+    "God-Pharaoh's Statue",
+    "Great Furnace",
+    "Grim Monolith",
+    "Grinding Station",
+    "Hex Magic",
+    "Hexing Squelcher",
+    "Ignite the Future",
+    "Imposing Grandeur",
+    "Inspired Tinkering",
+    "Interdimensional Web Watch",
+    "Inventors' Fair",
+    "Jeska's Will",
+    "Kozilek's Command",
+    "Liberator, Urza's Battlethopter",
+    "Lotus Petal",
+    "Magda, Brazen Outlaw",
+    "Mana Vault",
+    "Manifold Key",
+    "Memory Jar",
+    "Mishra's Workshop",
+    "Moonsilver Key",
+    "Mox Opal",
+    "Mystic Forge",
+    "Orim's Chant",
+    "Phial of Galadriel",
+    "Pinnacle Monk",
+    "Plateau",
+    "Pyroblast",
+    "Ragavan, Nimble Pilferer",
+    "Red Elemental Blast",
+    "Redirect Lightning",
+    "Rite of Flame",
+    "Ruby Medallion",
+    "Sacred Foundry",
+    "Sami, Wildcat Captain",
+    "Sandstone Needle",
+    "Sandstone Oracle",
+    "Scalding Tarn",
+    "Sculpting Steel",
+    "Searing Touch",
+    "Seething Song",
+    "Sensei's Divining Top",
+    "Silence",
+    "Simian Spirit Guide",
+    "Smothering Tithe",
+    "Snort",
+    "Sol Ring",
+    "Spectator Seating",
+    "Spine of Ish Sah",
+    "Spire of Industry",
+    "Staff of Compleation",
+    "Starting Town",
+    "Sunbaked Canyon",
+    "Talisman of Conviction",
+    "Tezzeret, Cruel Captain",
+    "The Endstone",
+    "The One Ring",
+    "The Vision and Scarlet Witch",
+    "Treasonous Ogre",
+    "Treasure Vault",
+    "Ugin, Eye of the Storms",
+    "Underworld Breach",
+    "Urza's Saga",
+    "Vedalken Orrery",
+    "Voltaic Key",
+    "Wandering Archaic",
+    "Weftstalker Ardent",
+    "Wheel of Fortune",
+    "Wiccan, Young Avenger",
+    "Will of the Jeskai",
+    "Zenith Festival",
+    "________ Goblin"
+  ],
+  "event": "Commander Invitational Qualifier - Land, Go Events @ The Side Deck Gaming Café (Columbia, SC)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91521&d=894946&f=cEDH",
+  "mainboard": [
+    {
+      "name": "________ Goblin",
+      "count": 1
+    },
+    {
+      "name": "Aetherflux Reservoir",
+      "count": 1
+    },
+    {
+      "name": "Ancestral Statue",
+      "count": 1
+    },
+    {
+      "name": "Ancient Den",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archivist of Oghma",
+      "count": 1
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 1
+    },
+    {
+      "name": "Battlefield Forge",
+      "count": 1
+    },
+    {
+      "name": "Birgi, God of Storytelling",
+      "count": 1
+    },
+    {
+      "name": "Chimil, the Inner Sun",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "City of Traitors",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commune with Lava",
+      "count": 1
+    },
+    {
+      "name": "Coveted Jewel",
+      "count": 1
+    },
+    {
+      "name": "Defense Grid",
+      "count": 1
+    },
+    {
+      "name": "Deflecting Swat",
+      "count": 1
+    },
+    {
+      "name": "Devastating Onslaught",
+      "count": 1
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 1
+    },
+    {
+      "name": "Elegant Parlor",
+      "count": 1
+    },
+    {
+      "name": "Emergence Zone",
+      "count": 1
+    },
+    {
+      "name": "Enlightened Tutor",
+      "count": 1
+    },
+    {
+      "name": "Esper Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Everflowing Chalice",
+      "count": 1
+    },
+    {
+      "name": "Fomori Vault",
+      "count": 1
+    },
+    {
+      "name": "Gamble",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Gleaming Splendor",
+      "count": 1
+    },
+    {
+      "name": "God-Pharaoh's Statue",
+      "count": 1
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "Grim Monolith",
+      "count": 1
+    },
+    {
+      "name": "Grinding Station",
+      "count": 1
+    },
+    {
+      "name": "Hex Magic",
+      "count": 1
+    },
+    {
+      "name": "Hexing Squelcher",
+      "count": 1
+    },
+    {
+      "name": "Ignite the Future",
+      "count": 1
+    },
+    {
+      "name": "Imposing Grandeur",
+      "count": 1
+    },
+    {
+      "name": "Inspired Tinkering",
+      "count": 1
+    },
+    {
+      "name": "Interdimensional Web Watch",
+      "count": 1
+    },
+    {
+      "name": "Inventors' Fair",
+      "count": 1
+    },
+    {
+      "name": "Jeska's Will",
+      "count": 1
+    },
+    {
+      "name": "Kozilek's Command",
+      "count": 1
+    },
+    {
+      "name": "Liberator, Urza's Battlethopter",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Magda, Brazen Outlaw",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Manifold Key",
+      "count": 1
+    },
+    {
+      "name": "Memory Jar",
+      "count": 1
+    },
+    {
+      "name": "Mishra's Workshop",
+      "count": 1
+    },
+    {
+      "name": "Moonsilver Key",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 1
+    },
+    {
+      "name": "Mystic Forge",
+      "count": 1
+    },
+    {
+      "name": "Orim's Chant",
+      "count": 1
+    },
+    {
+      "name": "Phial of Galadriel",
+      "count": 1
+    },
+    {
+      "name": "Pinnacle Monk",
+      "count": 1
+    },
+    {
+      "name": "Plateau",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 1
+    },
+    {
+      "name": "Ragavan, Nimble Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Redirect Lightning",
+      "count": 1
+    },
+    {
+      "name": "Rite of Flame",
+      "count": 1
+    },
+    {
+      "name": "Ruby Medallion",
+      "count": 1
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 1
+    },
+    {
+      "name": "Sandstone Needle",
+      "count": 1
+    },
+    {
+      "name": "Sandstone Oracle",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Sculpting Steel",
+      "count": 1
+    },
+    {
+      "name": "Searing Touch",
+      "count": 1
+    },
+    {
+      "name": "Seething Song",
+      "count": 1
+    },
+    {
+      "name": "Sensei's Divining Top",
+      "count": 1
+    },
+    {
+      "name": "Silence",
+      "count": 1
+    },
+    {
+      "name": "Simian Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Smothering Tithe",
+      "count": 1
+    },
+    {
+      "name": "Snort",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Spectator Seating",
+      "count": 1
+    },
+    {
+      "name": "Spine of Ish Sah",
+      "count": 1
+    },
+    {
+      "name": "Spire of Industry",
+      "count": 1
+    },
+    {
+      "name": "Staff of Compleation",
+      "count": 1
+    },
+    {
+      "name": "Starting Town",
+      "count": 1
+    },
+    {
+      "name": "Sunbaked Canyon",
+      "count": 1
+    },
+    {
+      "name": "Talisman of Conviction",
+      "count": 1
+    },
+    {
+      "name": "Tezzeret, Cruel Captain",
+      "count": 1
+    },
+    {
+      "name": "The Endstone",
+      "count": 1
+    },
+    {
+      "name": "The One Ring",
+      "count": 1
+    },
+    {
+      "name": "The Vision and Scarlet Witch",
+      "count": 1
+    },
+    {
+      "name": "Treasonous Ogre",
+      "count": 1
+    },
+    {
+      "name": "Treasure Vault",
+      "count": 1
+    },
+    {
+      "name": "Ugin, Eye of the Storms",
+      "count": 1
+    },
+    {
+      "name": "Underworld Breach",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Vedalken Orrery",
+      "count": 1
+    },
+    {
+      "name": "Voltaic Key",
+      "count": 1
+    },
+    {
+      "name": "Wandering Archaic",
+      "count": 1
+    },
+    {
+      "name": "Weftstalker Ardent",
+      "count": 1
+    },
+    {
+      "name": "Wheel of Fortune",
+      "count": 1
+    },
+    {
+      "name": "Wiccan, Young Avenger",
+      "count": 1
+    },
+    {
+      "name": "Will of the Jeskai",
+      "count": 1
+    },
+    {
+      "name": "Zenith Festival",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Sami, Wildcat Captain",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "1e6fb974e8f1169d",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 35,
+      "W": 7,
+      "C": 2
+    },
+    "sourceCounts": {
+      "W": 6,
+      "C": 8,
+      "R": 7
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Den",
+        "count": 1
+      },
+      {
+        "name": "Ancient Tomb",
+        "count": 1
+      },
+      {
+        "name": "Arid Mesa",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-card-artifact+local-scryfall-bulk",
+      "resolvedCardCount": 99,
+      "totalCardCount": 99,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Sandstone Oracle"
+}

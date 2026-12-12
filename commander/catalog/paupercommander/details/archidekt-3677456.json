@@ -1,0 +1,478 @@
+{
+  "id": "archidekt-3677456",
+  "format": "paupercommander",
+  "name": "Imoti PDH",
+  "archetype": "Imoti PDH",
+  "colors": [
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aether Spellbomb",
+    "Aethersnipe",
+    "Annoyed Altisaur",
+    "Arcane Signet",
+    "Ash Barrens",
+    "Bonder's Ornament",
+    "Broken Fall",
+    "Coiling Oracle",
+    "Command Tower",
+    "Commander's Sphere",
+    "Conduit Pylons",
+    "Darksteel Citadel",
+    "Elgaud Shieldmate",
+    "Elvish Aberration",
+    "Etherium Spinner",
+    "Eureka Moment",
+    "Explore",
+    "Fellwar Stone",
+    "Fierce Empath",
+    "Flood the Engine",
+    "Forest",
+    "Frantic Search",
+    "Gearseeker Serpent",
+    "Generous Ent",
+    "Greater Tanuki",
+    "Growth Spiral",
+    "Hidden Grotto",
+    "Hooting Mandrills",
+    "Imoti, Celebrant of Bounty",
+    "Into Thin Air",
+    "Island",
+    "It of the Horrid Swarm",
+    "Krosan Drover",
+    "Llanowar Visionary",
+    "Lonely Sandbar",
+    "Lórien Revealed",
+    "Maelstrom Colossus",
+    "Mechanozoa",
+    "Mind Stone",
+    "Mirrorshell Crab",
+    "Moldering Gym",
+    "Myr Enforcer",
+    "Mystic Sanctuary",
+    "Natural Reclamation",
+    "Neurok Stealthsuit",
+    "Orchard Strider",
+    "Ornithopter of Paradise",
+    "Owlbear",
+    "Prismatic Lens",
+    "Quandrix Campus",
+    "Quicksilver Behemoth",
+    "Rush of Knowledge",
+    "Seal of Removal",
+    "Seat of the Synod",
+    "Siege Wurm",
+    "Simic Growth Chamber",
+    "Simic Signet",
+    "Sky Diamond",
+    "Slavering Branchsnapper",
+    "Snapping Voidcraw",
+    "Sojourner's Companion",
+    "Somber Hoverguard",
+    "Soul Read",
+    "Steelfin Whale",
+    "Sword Coast Serpent",
+    "Tangled Islet",
+    "Tanglepool Bridge",
+    "Temporal Fissure",
+    "Thunderhead Squadron",
+    "Tidal Terror",
+    "Timberland Ancient",
+    "Topiary Panther",
+    "Tranquil Thicket",
+    "Treasure Cruise",
+    "Tree of Tales",
+    "Utter Insignificance",
+    "Waterfront Bouncer",
+    "Wickerbough Elder",
+    "Will-Forged Golem",
+    "Wretched Gryff",
+    "You Find the Villains' Lair"
+  ],
+  "event": "Archidekt",
+  "date": "2025-12-27",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/3677456",
+  "mainboard": [
+    {
+      "name": "Aether Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Aethersnipe",
+      "count": 1
+    },
+    {
+      "name": "Annoyed Altisaur",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Broken Fall",
+      "count": 1
+    },
+    {
+      "name": "Coiling Oracle",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Conduit Pylons",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Elgaud Shieldmate",
+      "count": 1
+    },
+    {
+      "name": "Elvish Aberration",
+      "count": 1
+    },
+    {
+      "name": "Etherium Spinner",
+      "count": 1
+    },
+    {
+      "name": "Eureka Moment",
+      "count": 1
+    },
+    {
+      "name": "Explore",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Fierce Empath",
+      "count": 1
+    },
+    {
+      "name": "Flood the Engine",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 11
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Gearseeker Serpent",
+      "count": 1
+    },
+    {
+      "name": "Generous Ent",
+      "count": 1
+    },
+    {
+      "name": "Greater Tanuki",
+      "count": 1
+    },
+    {
+      "name": "Growth Spiral",
+      "count": 1
+    },
+    {
+      "name": "Hidden Grotto",
+      "count": 1
+    },
+    {
+      "name": "Hooting Mandrills",
+      "count": 1
+    },
+    {
+      "name": "Into Thin Air",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 10
+    },
+    {
+      "name": "It of the Horrid Swarm",
+      "count": 1
+    },
+    {
+      "name": "Krosan Drover",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Visionary",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Maelstrom Colossus",
+      "count": 1
+    },
+    {
+      "name": "Mechanozoa",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mirrorshell Crab",
+      "count": 1
+    },
+    {
+      "name": "Moldering Gym",
+      "count": 1
+    },
+    {
+      "name": "Myr Enforcer",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Natural Reclamation",
+      "count": 1
+    },
+    {
+      "name": "Neurok Stealthsuit",
+      "count": 1
+    },
+    {
+      "name": "Orchard Strider",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Owlbear",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Lens",
+      "count": 1
+    },
+    {
+      "name": "Quandrix Campus",
+      "count": 1
+    },
+    {
+      "name": "Quicksilver Behemoth",
+      "count": 1
+    },
+    {
+      "name": "Rush of Knowledge",
+      "count": 1
+    },
+    {
+      "name": "Seal of Removal",
+      "count": 1
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 1
+    },
+    {
+      "name": "Siege Wurm",
+      "count": 1
+    },
+    {
+      "name": "Simic Growth Chamber",
+      "count": 1
+    },
+    {
+      "name": "Simic Signet",
+      "count": 1
+    },
+    {
+      "name": "Sky Diamond",
+      "count": 1
+    },
+    {
+      "name": "Slavering Branchsnapper",
+      "count": 1
+    },
+    {
+      "name": "Snapping Voidcraw",
+      "count": 1
+    },
+    {
+      "name": "Sojourner's Companion",
+      "count": 1
+    },
+    {
+      "name": "Somber Hoverguard",
+      "count": 1
+    },
+    {
+      "name": "Soul Read",
+      "count": 1
+    },
+    {
+      "name": "Steelfin Whale",
+      "count": 1
+    },
+    {
+      "name": "Sword Coast Serpent",
+      "count": 1
+    },
+    {
+      "name": "Tangled Islet",
+      "count": 1
+    },
+    {
+      "name": "Tanglepool Bridge",
+      "count": 1
+    },
+    {
+      "name": "Temporal Fissure",
+      "count": 1
+    },
+    {
+      "name": "Thunderhead Squadron",
+      "count": 1
+    },
+    {
+      "name": "Tidal Terror",
+      "count": 1
+    },
+    {
+      "name": "Timberland Ancient",
+      "count": 1
+    },
+    {
+      "name": "Topiary Panther",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Tree of Tales",
+      "count": 1
+    },
+    {
+      "name": "Utter Insignificance",
+      "count": 1
+    },
+    {
+      "name": "Waterfront Bouncer",
+      "count": 1
+    },
+    {
+      "name": "Wickerbough Elder",
+      "count": 1
+    },
+    {
+      "name": "Will-Forged Golem",
+      "count": 1
+    },
+    {
+      "name": "Wretched Gryff",
+      "count": 1
+    },
+    {
+      "name": "You Find the Villains' Lair",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Imoti, Celebrant of Bounty",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by nat_content"
+  ],
+  "hash": "56181124eed9d37b",
+  "viewCount": 1881,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 36,
+      "G": 32
+    },
+    "sourceCounts": {
+      "C": 2,
+      "G": 17,
+      "U": 17
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "G",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 11
+      },
+      {
+        "name": "Island",
+        "count": 10
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 80,
+      "totalCardCount": 80,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "It of the Horrid Swarm"
+}

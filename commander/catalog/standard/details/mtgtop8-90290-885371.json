@@ -1,0 +1,187 @@
+{
+  "id": "mtgtop8-90290-885371",
+  "format": "standard",
+  "name": "Boros Aggro",
+  "archetype": "Boros Aggro",
+  "colors": [
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-major-events"
+  ],
+  "cardNames": [
+    "Belladonna Took",
+    "Bilbo's Gambit",
+    "Dalkovan Encampment",
+    "Elspeth, Storm Slayer",
+    "Fountainport",
+    "Frontline Rush",
+    "Get Lost",
+    "Hop to It",
+    "Inspiring Vantage",
+    "Lorehold Charm",
+    "Mountain",
+    "Political Triumph",
+    "Pyrrhic Strike",
+    "Rest in Peace",
+    "Sacred Foundry",
+    "Song of Totentanz",
+    "Stadium Headliner",
+    "Sunbillow Verge",
+    "The Last Ronin's Technique",
+    "Torch the Tower",
+    "Voice of Victory",
+    "Warleader's Call"
+  ],
+  "event": "BIG MAGIC Open Vol.15 - Champions Cup Premium Qualifier @ Tokyo (Japan)",
+  "date": "2026-08-31",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90290&d=885371&f=ST",
+  "mainboard": [
+    {
+      "name": "Belladonna Took",
+      "count": 4
+    },
+    {
+      "name": "Dalkovan Encampment",
+      "count": 3
+    },
+    {
+      "name": "Fountainport",
+      "count": 2
+    },
+    {
+      "name": "Frontline Rush",
+      "count": 4
+    },
+    {
+      "name": "Hop to It",
+      "count": 2
+    },
+    {
+      "name": "Inspiring Vantage",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 6
+    },
+    {
+      "name": "Political Triumph",
+      "count": 4
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 4
+    },
+    {
+      "name": "Song of Totentanz",
+      "count": 4
+    },
+    {
+      "name": "Stadium Headliner",
+      "count": 4
+    },
+    {
+      "name": "Sunbillow Verge",
+      "count": 4
+    },
+    {
+      "name": "The Last Ronin's Technique",
+      "count": 4
+    },
+    {
+      "name": "Torch the Tower",
+      "count": 3
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 4
+    },
+    {
+      "name": "Warleader's Call",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Bilbo's Gambit",
+      "count": 3
+    },
+    {
+      "name": "Elspeth, Storm Slayer",
+      "count": 2
+    },
+    {
+      "name": "Get Lost",
+      "count": 2
+    },
+    {
+      "name": "Lorehold Charm",
+      "count": 2
+    },
+    {
+      "name": "Pyrrhic Strike",
+      "count": 3
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 2
+    },
+    {
+      "name": "Torch the Tower",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "6b698ca640f354e2",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 26,
+      "R": 19
+    },
+    "sourceCounts": {
+      "W": 15,
+      "C": 2,
+      "R": 18
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 6
+      },
+      {
+        "name": "Inspiring Vantage",
+        "count": 4
+      },
+      {
+        "name": "Sacred Foundry",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 16,
+      "totalCardCount": 16,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "The Last Ronin's Technique"
+}

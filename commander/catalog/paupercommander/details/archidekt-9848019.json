@@ -1,0 +1,433 @@
+{
+  "id": "archidekt-9848019",
+  "format": "paupercommander",
+  "name": "Jalira jalira",
+  "archetype": "Jalira jalira",
+  "colors": [
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Accomplished Automaton",
+    "Aethersnipe",
+    "Apprentice Wizard",
+    "Arcane Denial",
+    "Bonder's Ornament",
+    "Brainstorm",
+    "Callous Dismissal",
+    "Clever Conjurer",
+    "Cloak of the Bat",
+    "Commander's Sphere",
+    "Conduit Pylons",
+    "Counterspell",
+    "Cradle of the Accursed",
+    "Deceive the Messenger",
+    "Deep Analysis",
+    "Drownyard Lurker",
+    "Eldrazi Devastator",
+    "Everflowing Chalice",
+    "Flayer Husk",
+    "Flip the Switch",
+    "Flood of Recollection",
+    "Fountain of Ichor",
+    "Goliath Sphinx",
+    "Guardian Idol",
+    "Halimar Depths",
+    "Hand of Emrakul",
+    "Hard Evidence",
+    "Haunted Cloak",
+    "Haunted Fengraf",
+    "Hidden Cataract",
+    "Hidden Grotto",
+    "Into the Fae Court",
+    "Island",
+    "Jalira, Master Polymorphist",
+    "Lantern of Revealing",
+    "Lórien Revealed",
+    "Marauding Brinefang",
+    "Mind Stone",
+    "Mirrorshell Crab",
+    "Mulldrifter",
+    "Myr Retriever",
+    "Mystic Sanctuary",
+    "Negate",
+    "Neurok Stealthsuit",
+    "Nimblewright Schematic",
+    "Ojutai's Summons",
+    "Opt",
+    "Peregrine Drake",
+    "Ravenform",
+    "Ray of Command",
+    "Revenge of the Drowned",
+    "Rewind",
+    "Secrets of the Golden City",
+    "See Beyond",
+    "Sickleslicer",
+    "Sky Diamond",
+    "Spined Megalodon",
+    "Startle",
+    "Striped Riverwinder",
+    "Study Hall",
+    "Sword Coast Serpent",
+    "The Surgical Bay",
+    "Tidal Terror",
+    "Treason of Isengard",
+    "Treasure Cruise",
+    "Ulamog's Crusher",
+    "Unfathomable Truths",
+    "Unstable Obelisk",
+    "Unwind",
+    "Wayfarer's Bauble",
+    "Whispersilk Cloak",
+    "Witness Protection",
+    "Workshop Assistant"
+  ],
+  "event": "Archidekt",
+  "date": "2025-03-22",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/9848019",
+  "mainboard": [
+    {
+      "name": "Accomplished Automaton",
+      "count": 1
+    },
+    {
+      "name": "Aethersnipe",
+      "count": 1
+    },
+    {
+      "name": "Apprentice Wizard",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Callous Dismissal",
+      "count": 1
+    },
+    {
+      "name": "Clever Conjurer",
+      "count": 1
+    },
+    {
+      "name": "Cloak of the Bat",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Conduit Pylons",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Cradle of the Accursed",
+      "count": 1
+    },
+    {
+      "name": "Deceive the Messenger",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Drownyard Lurker",
+      "count": 1
+    },
+    {
+      "name": "Eldrazi Devastator",
+      "count": 1
+    },
+    {
+      "name": "Everflowing Chalice",
+      "count": 1
+    },
+    {
+      "name": "Flayer Husk",
+      "count": 1
+    },
+    {
+      "name": "Flip the Switch",
+      "count": 1
+    },
+    {
+      "name": "Flood of Recollection",
+      "count": 1
+    },
+    {
+      "name": "Fountain of Ichor",
+      "count": 1
+    },
+    {
+      "name": "Goliath Sphinx",
+      "count": 1
+    },
+    {
+      "name": "Guardian Idol",
+      "count": 1
+    },
+    {
+      "name": "Halimar Depths",
+      "count": 1
+    },
+    {
+      "name": "Hand of Emrakul",
+      "count": 1
+    },
+    {
+      "name": "Hard Evidence",
+      "count": 1
+    },
+    {
+      "name": "Haunted Cloak",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Hidden Cataract",
+      "count": 1
+    },
+    {
+      "name": "Hidden Grotto",
+      "count": 1
+    },
+    {
+      "name": "Into the Fae Court",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 28
+    },
+    {
+      "name": "Lantern of Revealing",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Marauding Brinefang",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mirrorshell Crab",
+      "count": 1
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 1
+    },
+    {
+      "name": "Myr Retriever",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Neurok Stealthsuit",
+      "count": 1
+    },
+    {
+      "name": "Nimblewright Schematic",
+      "count": 1
+    },
+    {
+      "name": "Ojutai's Summons",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 1
+    },
+    {
+      "name": "Peregrine Drake",
+      "count": 1
+    },
+    {
+      "name": "Ravenform",
+      "count": 1
+    },
+    {
+      "name": "Ray of Command",
+      "count": 1
+    },
+    {
+      "name": "Revenge of the Drowned",
+      "count": 1
+    },
+    {
+      "name": "Rewind",
+      "count": 1
+    },
+    {
+      "name": "Secrets of the Golden City",
+      "count": 1
+    },
+    {
+      "name": "See Beyond",
+      "count": 1
+    },
+    {
+      "name": "Sickleslicer",
+      "count": 1
+    },
+    {
+      "name": "Sky Diamond",
+      "count": 1
+    },
+    {
+      "name": "Spined Megalodon",
+      "count": 1
+    },
+    {
+      "name": "Startle",
+      "count": 1
+    },
+    {
+      "name": "Striped Riverwinder",
+      "count": 1
+    },
+    {
+      "name": "Study Hall",
+      "count": 1
+    },
+    {
+      "name": "Sword Coast Serpent",
+      "count": 1
+    },
+    {
+      "name": "The Surgical Bay",
+      "count": 1
+    },
+    {
+      "name": "Tidal Terror",
+      "count": 1
+    },
+    {
+      "name": "Treason of Isengard",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Ulamog's Crusher",
+      "count": 1
+    },
+    {
+      "name": "Unfathomable Truths",
+      "count": 1
+    },
+    {
+      "name": "Unstable Obelisk",
+      "count": 1
+    },
+    {
+      "name": "Unwind",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Witness Protection",
+      "count": 1
+    },
+    {
+      "name": "Workshop Assistant",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Jalira, Master Polymorphist",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by henbeeman"
+  ],
+  "hash": "70ea616c063a10e4",
+  "viewCount": 986,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 53
+    },
+    "sourceCounts": {
+      "C": 2,
+      "U": 32
+    },
+    "landCount": 37,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 28
+      },
+      {
+        "name": "Conduit Pylons",
+        "count": 1
+      },
+      {
+        "name": "Cradle of the Accursed",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 72,
+      "totalCardCount": 72,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Hand of Emrakul"
+}

@@ -1,0 +1,582 @@
+{
+  "id": "mtgtop8-90005-883091",
+  "format": "commander",
+  "name": "Super-Skrull",
+  "archetype": "Super-Skrull",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Tomb",
+    "Archivist of Oghma",
+    "Arid Mesa",
+    "Badlands",
+    "Bayou",
+    "Beseech the Mirror",
+    "Birds of Paradise",
+    "Bloodstained Mire",
+    "Borne Upon a Wind",
+    "Boseiju, Who Endures",
+    "Brain Freeze",
+    "Chord of Calling",
+    "Chrome Mox",
+    "City of Brass",
+    "City of Traitors",
+    "Clever Impersonator",
+    "Command Tower",
+    "Commandeer",
+    "Copy Enchantment",
+    "Crop Rotation",
+    "Dark Ritual",
+    "Deathrite Shaman",
+    "Demonic Tutor",
+    "Elvish Spirit Guide",
+    "Emergence Zone",
+    "Enlightened Tutor",
+    "Esper Sentinel",
+    "Exotic Orchard",
+    "Flamescroll Celebrant",
+    "Flash Photography",
+    "Flooded Strand",
+    "Flusterstorm",
+    "Force of Negation",
+    "Force of Will",
+    "Gemstone Caverns",
+    "Gleaming Splendor",
+    "Green Sun's Zenith",
+    "High Fae Trickster",
+    "Hunting Grounds",
+    "Imperial Seal",
+    "Kinnan, Bonder Prodigy",
+    "Lim-Dûl's Vault",
+    "Lotho, Corrupt Shirriff",
+    "Lotus Petal",
+    "Mana Confluence",
+    "Mana Vault",
+    "Marsh Flats",
+    "Mental Misstep",
+    "Mindbreak Trap",
+    "Mirrormade",
+    "Misdirection",
+    "Misty Rainforest",
+    "Mockingbird",
+    "Monologue Tax",
+    "Mox Diamond",
+    "Mystic Remora",
+    "Mystical Tutor",
+    "Noble Hierarch",
+    "Noxious Revival",
+    "Orcish Bowmasters",
+    "Orim's Chant",
+    "Otawara, Soaring City",
+    "Pact of Negation",
+    "Permission Denied",
+    "Polluted Delta",
+    "Pyroblast",
+    "Ranger-Captain of Eos",
+    "Red Elemental Blast",
+    "Redirect Lightning",
+    "Rhystic Study",
+    "Rite of Flame",
+    "Scalding Tarn",
+    "Scheming Symmetry",
+    "Scrubland",
+    "Silence",
+    "Simian Spirit Guide",
+    "Smothering Tithe",
+    "Smuggler's Share",
+    "Sol Ring",
+    "Starting Town",
+    "Summoner's Pact",
+    "Super-Skrull",
+    "Swan Song",
+    "Tarnished Citadel",
+    "Tataru Taru",
+    "Teferi, Mage of Zhalfir",
+    "The Cabbage Merchant",
+    "Tinder Wall",
+    "Tropical Island",
+    "Tundra",
+    "Underground Sea",
+    "Underworld Breach",
+    "Valley Floodcaller",
+    "Vampiric Tutor",
+    "Veil of Summer",
+    "Verdant Catacombs",
+    "Wan Shi Tong, Librarian",
+    "Windswept Heath",
+    "Worldly Tutor",
+    "Zirda, the Dawnwaker"
+  ],
+  "event": "Breach the Bay 2 cEDH 25K - Merlion Games @ San Mateo Convention Center (San Mateo, CA)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90005&d=883091&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Archivist of Oghma",
+      "count": 1
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 1
+    },
+    {
+      "name": "Badlands",
+      "count": 1
+    },
+    {
+      "name": "Bayou",
+      "count": 1
+    },
+    {
+      "name": "Beseech the Mirror",
+      "count": 1
+    },
+    {
+      "name": "Birds of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 1
+    },
+    {
+      "name": "Borne Upon a Wind",
+      "count": 1
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Brain Freeze",
+      "count": 1
+    },
+    {
+      "name": "Chord of Calling",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "City of Brass",
+      "count": 1
+    },
+    {
+      "name": "City of Traitors",
+      "count": 1
+    },
+    {
+      "name": "Clever Impersonator",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commandeer",
+      "count": 1
+    },
+    {
+      "name": "Copy Enchantment",
+      "count": 1
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Deathrite Shaman",
+      "count": 1
+    },
+    {
+      "name": "Demonic Tutor",
+      "count": 1
+    },
+    {
+      "name": "Elvish Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Emergence Zone",
+      "count": 1
+    },
+    {
+      "name": "Enlightened Tutor",
+      "count": 1
+    },
+    {
+      "name": "Esper Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Exotic Orchard",
+      "count": 1
+    },
+    {
+      "name": "Flamescroll Celebrant",
+      "count": 1
+    },
+    {
+      "name": "Flash Photography",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Gleaming Splendor",
+      "count": 1
+    },
+    {
+      "name": "Green Sun's Zenith",
+      "count": 1
+    },
+    {
+      "name": "High Fae Trickster",
+      "count": 1
+    },
+    {
+      "name": "Hunting Grounds",
+      "count": 1
+    },
+    {
+      "name": "Imperial Seal",
+      "count": 1
+    },
+    {
+      "name": "Kinnan, Bonder Prodigy",
+      "count": 1
+    },
+    {
+      "name": "Lim-Dûl's Vault",
+      "count": 1
+    },
+    {
+      "name": "Lotho, Corrupt Shirriff",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mana Confluence",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 1
+    },
+    {
+      "name": "Mirrormade",
+      "count": 1
+    },
+    {
+      "name": "Misdirection",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Mockingbird",
+      "count": 1
+    },
+    {
+      "name": "Monologue Tax",
+      "count": 1
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mystic Remora",
+      "count": 1
+    },
+    {
+      "name": "Mystical Tutor",
+      "count": 1
+    },
+    {
+      "name": "Noble Hierarch",
+      "count": 1
+    },
+    {
+      "name": "Noxious Revival",
+      "count": 1
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 1
+    },
+    {
+      "name": "Orim's Chant",
+      "count": 1
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Pact of Negation",
+      "count": 1
+    },
+    {
+      "name": "Permission Denied",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 1
+    },
+    {
+      "name": "Ranger-Captain of Eos",
+      "count": 1
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Redirect Lightning",
+      "count": 1
+    },
+    {
+      "name": "Rhystic Study",
+      "count": 1
+    },
+    {
+      "name": "Rite of Flame",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Scheming Symmetry",
+      "count": 1
+    },
+    {
+      "name": "Scrubland",
+      "count": 1
+    },
+    {
+      "name": "Silence",
+      "count": 1
+    },
+    {
+      "name": "Simian Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Smothering Tithe",
+      "count": 1
+    },
+    {
+      "name": "Smuggler's Share",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Starting Town",
+      "count": 1
+    },
+    {
+      "name": "Summoner's Pact",
+      "count": 1
+    },
+    {
+      "name": "Swan Song",
+      "count": 1
+    },
+    {
+      "name": "Tarnished Citadel",
+      "count": 1
+    },
+    {
+      "name": "Tataru Taru",
+      "count": 1
+    },
+    {
+      "name": "Teferi, Mage of Zhalfir",
+      "count": 1
+    },
+    {
+      "name": "The Cabbage Merchant",
+      "count": 1
+    },
+    {
+      "name": "Tinder Wall",
+      "count": 1
+    },
+    {
+      "name": "Tropical Island",
+      "count": 1
+    },
+    {
+      "name": "Tundra",
+      "count": 1
+    },
+    {
+      "name": "Underground Sea",
+      "count": 1
+    },
+    {
+      "name": "Underworld Breach",
+      "count": 1
+    },
+    {
+      "name": "Valley Floodcaller",
+      "count": 1
+    },
+    {
+      "name": "Vampiric Tutor",
+      "count": 1
+    },
+    {
+      "name": "Veil of Summer",
+      "count": 1
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 1
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 1
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 1
+    },
+    {
+      "name": "Worldly Tutor",
+      "count": 1
+    },
+    {
+      "name": "Zirda, the Dawnwaker",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Super-Skrull",
+      "count": 1
+    }
+  ],
+  "tags": [],
+  "hash": "191da125ae96ebb2",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 17,
+      "B": 12,
+      "G": 16,
+      "U": 36,
+      "R": 9
+    },
+    "sourceCounts": {
+      "C": 3,
+      "B": 4,
+      "R": 1,
+      "G": 3,
+      "U": 4,
+      "W": 2
+    },
+    "landCount": 27,
+    "predominantColors": [
+      "B",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 1
+      },
+      {
+        "name": "Arid Mesa",
+        "count": 1
+      },
+      {
+        "name": "Badlands",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 99,
+      "totalCardCount": 99,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Commandeer"
+}

@@ -1,0 +1,471 @@
+{
+  "id": "archidekt-12000718",
+  "format": "paupercommander",
+  "name": "[PDH] Boros Equipments",
+  "archetype": "[PDH] Boros Equipments",
+  "colors": [
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Amorphous Axe",
+    "Arcane Signet",
+    "Ardenn, Intrepid Archaeologist",
+    "Armory of Iroas",
+    "Blacksmith's Skill",
+    "Bladed Pinions",
+    "Bladegraft Aspirant",
+    "Blight Sickle",
+    "Bone Saw",
+    "Boots of Speed",
+    "Boros Garrison",
+    "Boros Guildgate",
+    "Boros Signet",
+    "Brass Knuckles",
+    "Burning Curiosity",
+    "Champion of the Flame",
+    "Cloak of the Bat",
+    "Command Tower",
+    "Commander's Sphere",
+    "Darksteel Axe",
+    "Dead",
+    "Deconstruction Hammer",
+    "Delver's Torch",
+    "Electric Revelation",
+    "Executioner's Hood",
+    "Explorer's Scope",
+    "Fire Diamond",
+    "Flaming Fist",
+    "Fling",
+    "Forgotten Cave",
+    "Foundry Helix",
+    "Foundry Inspector",
+    "Galvanic Blast",
+    "Galvanic Relay",
+    "Gimli's Axe",
+    "Glimpse the Impossible",
+    "Goblin Gaveleer",
+    "Goldvein Pick",
+    "Golem-Skin Gauntlets",
+    "Greataxe",
+    "Greatsword of Tyr",
+    "Haunted Cloak",
+    "Hedgewitch's Mask",
+    "Hunter's Blowgun",
+    "Kazuul's Toll Collector",
+    "Kitesail",
+    "Kor Halberd",
+    "Lens Flare",
+    "Magmatic Sinkhole",
+    "Marble Diamond",
+    "Mind Stone",
+    "Mine Collapse",
+    "Mountain",
+    "Myr Adapter",
+    "Plains",
+    "Quick-Draw Dagger",
+    "Ragged Short Spear",
+    "Reckless Impulse",
+    "Red Mage's Rapier",
+    "Rograkh, Son of Rohgahh",
+    "Rustvale Bridge",
+    "Sacred Peaks",
+    "Secluded Steppe",
+    "Seize the Spoils",
+    "Sejiri Steppe",
+    "Sun-Blessed Peak",
+    "Teetering Peaks",
+    "Temur Battle Rage",
+    "Thought Vessel",
+    "Thriving Heath",
+    "Trailblazer's Torch",
+    "Vision of Love",
+    "Vorrac Battlehorns",
+    "Vulshok Battlegear",
+    "Warrior's Sword",
+    "Wayfarer's Bauble",
+    "Welding Sparks",
+    "Wind-Scarred Crag",
+    "Wrenn's Resolve"
+  ],
+  "event": "Archidekt",
+  "date": "2026-09-17",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/12000718",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Amorphous Axe",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Armory of Iroas",
+      "count": 1
+    },
+    {
+      "name": "Blacksmith's Skill",
+      "count": 1
+    },
+    {
+      "name": "Bladed Pinions",
+      "count": 1
+    },
+    {
+      "name": "Bladegraft Aspirant",
+      "count": 1
+    },
+    {
+      "name": "Blight Sickle",
+      "count": 1
+    },
+    {
+      "name": "Bone Saw",
+      "count": 1
+    },
+    {
+      "name": "Boots of Speed",
+      "count": 1
+    },
+    {
+      "name": "Boros Garrison",
+      "count": 1
+    },
+    {
+      "name": "Boros Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Boros Signet",
+      "count": 1
+    },
+    {
+      "name": "Brass Knuckles",
+      "count": 1
+    },
+    {
+      "name": "Burning Curiosity",
+      "count": 1
+    },
+    {
+      "name": "Champion of the Flame",
+      "count": 1
+    },
+    {
+      "name": "Cloak of the Bat",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Axe",
+      "count": 1
+    },
+    {
+      "name": "Dead",
+      "count": 1
+    },
+    {
+      "name": "Deconstruction Hammer",
+      "count": 1
+    },
+    {
+      "name": "Delver's Torch",
+      "count": 1
+    },
+    {
+      "name": "Electric Revelation",
+      "count": 1
+    },
+    {
+      "name": "Executioner's Hood",
+      "count": 1
+    },
+    {
+      "name": "Explorer's Scope",
+      "count": 1
+    },
+    {
+      "name": "Fire Diamond",
+      "count": 1
+    },
+    {
+      "name": "Flaming Fist",
+      "count": 1
+    },
+    {
+      "name": "Fling",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Foundry Helix",
+      "count": 1
+    },
+    {
+      "name": "Foundry Inspector",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Blast",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Relay",
+      "count": 1
+    },
+    {
+      "name": "Gimli's Axe",
+      "count": 1
+    },
+    {
+      "name": "Glimpse the Impossible",
+      "count": 1
+    },
+    {
+      "name": "Goblin Gaveleer",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Golem-Skin Gauntlets",
+      "count": 1
+    },
+    {
+      "name": "Greataxe",
+      "count": 1
+    },
+    {
+      "name": "Greatsword of Tyr",
+      "count": 1
+    },
+    {
+      "name": "Haunted Cloak",
+      "count": 1
+    },
+    {
+      "name": "Hedgewitch's Mask",
+      "count": 1
+    },
+    {
+      "name": "Hunter's Blowgun",
+      "count": 1
+    },
+    {
+      "name": "Kazuul's Toll Collector",
+      "count": 1
+    },
+    {
+      "name": "Kitesail",
+      "count": 1
+    },
+    {
+      "name": "Kor Halberd",
+      "count": 1
+    },
+    {
+      "name": "Lens Flare",
+      "count": 1
+    },
+    {
+      "name": "Magmatic Sinkhole",
+      "count": 1
+    },
+    {
+      "name": "Marble Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mine Collapse",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 21
+    },
+    {
+      "name": "Myr Adapter",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Quick-Draw Dagger",
+      "count": 1
+    },
+    {
+      "name": "Ragged Short Spear",
+      "count": 1
+    },
+    {
+      "name": "Reckless Impulse",
+      "count": 1
+    },
+    {
+      "name": "Red Mage's Rapier",
+      "count": 1
+    },
+    {
+      "name": "Rustvale Bridge",
+      "count": 1
+    },
+    {
+      "name": "Sacred Peaks",
+      "count": 1
+    },
+    {
+      "name": "Secluded Steppe",
+      "count": 1
+    },
+    {
+      "name": "Seize the Spoils",
+      "count": 1
+    },
+    {
+      "name": "Sejiri Steppe",
+      "count": 1
+    },
+    {
+      "name": "Sun-Blessed Peak",
+      "count": 1
+    },
+    {
+      "name": "Teetering Peaks",
+      "count": 1
+    },
+    {
+      "name": "Temur Battle Rage",
+      "count": 1
+    },
+    {
+      "name": "Thought Vessel",
+      "count": 1
+    },
+    {
+      "name": "Thriving Heath",
+      "count": 1
+    },
+    {
+      "name": "Trailblazer's Torch",
+      "count": 1
+    },
+    {
+      "name": "Vision of Love",
+      "count": 1
+    },
+    {
+      "name": "Vorrac Battlehorns",
+      "count": 1
+    },
+    {
+      "name": "Vulshok Battlegear",
+      "count": 1
+    },
+    {
+      "name": "Warrior's Sword",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Welding Sparks",
+      "count": 1
+    },
+    {
+      "name": "Wind-Scarred Crag",
+      "count": 1
+    },
+    {
+      "name": "Wrenn's Resolve",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Ardenn, Intrepid Archaeologist",
+      "count": 1
+    },
+    {
+      "name": "Rograkh, Son of Rohgahh",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Equipment",
+    "Voltron",
+    "by Mastermind"
+  ],
+  "hash": "50a7dcac3dbe6472",
+  "viewCount": 1058,
+  "manaProfile": {
+    "colors": [
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 27,
+      "W": 9
+    },
+    "sourceCounts": {
+      "R": 29,
+      "W": 9
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 21
+      },
+      {
+        "name": "Boros Garrison",
+        "count": 1
+      },
+      {
+        "name": "Boros Guildgate",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 78,
+      "totalCardCount": 78,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Magmatic Sinkhole"
+}

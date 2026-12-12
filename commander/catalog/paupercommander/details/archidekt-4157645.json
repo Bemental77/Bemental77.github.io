@@ -1,0 +1,388 @@
+{
+  "id": "archidekt-4157645",
+  "format": "paupercommander",
+  "name": "Sailors' Bane",
+  "archetype": "Sailors' Bane",
+  "colors": [
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Alchemist's Retrieval",
+    "Annul",
+    "Aqueous Form",
+    "Arcane Flight",
+    "Arcane Signet",
+    "Artful Dodge",
+    "Blink of an Eye",
+    "Boing!",
+    "Boomerang",
+    "Brainstorm",
+    "Cartouche of Knowledge",
+    "Cave of Temptation",
+    "Cloak of Mists",
+    "Commander's Sphere",
+    "Counsel of the Soratami",
+    "Counterspell",
+    "Cradle of Safety",
+    "Curate",
+    "Deep Analysis",
+    "Defy Gravity",
+    "Distortion Strike",
+    "Dream Twist",
+    "Fleeting Distraction",
+    "Frantic Search",
+    "Ghostly Wings",
+    "Hedron Crawler",
+    "Hieroglyphic Illumination",
+    "High Tide",
+    "Into the Roil",
+    "Invisibility",
+    "Island",
+    "Jump",
+    "Just the Wind",
+    "Karfell Harbinger",
+    "Machine Over Matter",
+    "Mana Leak",
+    "Maximize Altitude",
+    "Mind Stone",
+    "Negate",
+    "Opt",
+    "Passwall Adept",
+    "Peek",
+    "Piracy Charm",
+    "Preordain",
+    "Reach Through Mists",
+    "Rousing Read",
+    "Sailors' Bane",
+    "Security Bypass",
+    "Serum Visions",
+    "Shore Up",
+    "Sift",
+    "Slip Through Space",
+    "Soul Barrier",
+    "Spell Pierce",
+    "Star Compass",
+    "Stealth Mission",
+    "Stratus Walk",
+    "Thermal Flux",
+    "Thought Scour",
+    "Tolarian Terror",
+    "Tome Scour",
+    "Unblinking Observer",
+    "Vault Skyward",
+    "Volshe Tideturner",
+    "Wayfarer's Bauble"
+  ],
+  "event": "Archidekt",
+  "date": "2023-04-03",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4157645",
+  "mainboard": [
+    {
+      "name": "Alchemist's Retrieval",
+      "count": 1
+    },
+    {
+      "name": "Annul",
+      "count": 1
+    },
+    {
+      "name": "Aqueous Form",
+      "count": 1
+    },
+    {
+      "name": "Arcane Flight",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Artful Dodge",
+      "count": 1
+    },
+    {
+      "name": "Blink of an Eye",
+      "count": 1
+    },
+    {
+      "name": "Boing!",
+      "count": 1
+    },
+    {
+      "name": "Boomerang",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Knowledge",
+      "count": 1
+    },
+    {
+      "name": "Cave of Temptation",
+      "count": 1
+    },
+    {
+      "name": "Cloak of Mists",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Counsel of the Soratami",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Cradle of Safety",
+      "count": 1
+    },
+    {
+      "name": "Curate",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Defy Gravity",
+      "count": 1
+    },
+    {
+      "name": "Distortion Strike",
+      "count": 1
+    },
+    {
+      "name": "Dream Twist",
+      "count": 1
+    },
+    {
+      "name": "Fleeting Distraction",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Wings",
+      "count": 1
+    },
+    {
+      "name": "Hedron Crawler",
+      "count": 1
+    },
+    {
+      "name": "Hieroglyphic Illumination",
+      "count": 1
+    },
+    {
+      "name": "High Tide",
+      "count": 1
+    },
+    {
+      "name": "Into the Roil",
+      "count": 1
+    },
+    {
+      "name": "Invisibility",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 36
+    },
+    {
+      "name": "Jump",
+      "count": 1
+    },
+    {
+      "name": "Just the Wind",
+      "count": 1
+    },
+    {
+      "name": "Karfell Harbinger",
+      "count": 1
+    },
+    {
+      "name": "Machine Over Matter",
+      "count": 1
+    },
+    {
+      "name": "Mana Leak",
+      "count": 1
+    },
+    {
+      "name": "Maximize Altitude",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 1
+    },
+    {
+      "name": "Passwall Adept",
+      "count": 1
+    },
+    {
+      "name": "Peek",
+      "count": 1
+    },
+    {
+      "name": "Piracy Charm",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Reach Through Mists",
+      "count": 1
+    },
+    {
+      "name": "Rousing Read",
+      "count": 1
+    },
+    {
+      "name": "Security Bypass",
+      "count": 1
+    },
+    {
+      "name": "Serum Visions",
+      "count": 1
+    },
+    {
+      "name": "Shore Up",
+      "count": 1
+    },
+    {
+      "name": "Sift",
+      "count": 1
+    },
+    {
+      "name": "Slip Through Space",
+      "count": 1
+    },
+    {
+      "name": "Soul Barrier",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Star Compass",
+      "count": 1
+    },
+    {
+      "name": "Stealth Mission",
+      "count": 1
+    },
+    {
+      "name": "Stratus Walk",
+      "count": 1
+    },
+    {
+      "name": "Thermal Flux",
+      "count": 1
+    },
+    {
+      "name": "Thought Scour",
+      "count": 1
+    },
+    {
+      "name": "Tolarian Terror",
+      "count": 1
+    },
+    {
+      "name": "Tome Scour",
+      "count": 1
+    },
+    {
+      "name": "Unblinking Observer",
+      "count": 1
+    },
+    {
+      "name": "Vault Skyward",
+      "count": 1
+    },
+    {
+      "name": "Volshe Tideturner",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Sailors' Bane",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Riveteersbuilder"
+  ],
+  "hash": "7ce5fa1db0a9f783",
+  "viewCount": 1173,
+  "manaProfile": {
+    "colors": [
+      "U"
+    ],
+    "pipCounts": {
+      "U": 59
+    },
+    "sourceCounts": {
+      "U": 36
+    },
+    "landCount": 37,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 36
+      },
+      {
+        "name": "Cave of Temptation",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 64,
+      "totalCardCount": 64,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Tolarian Terror"
+}

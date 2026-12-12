@@ -1,0 +1,211 @@
+{
+  "id": "mtgtop8-91632-895858",
+  "format": "legacy",
+  "name": "Trini Tron",
+  "archetype": "Trini Tron",
+  "colors": [
+    "C"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Ancient Tomb",
+    "City of Traitors",
+    "Dismember",
+    "Disruptor Flute",
+    "Eldrazi Confluence",
+    "Emrakul, the Aeons Torn",
+    "Ensnaring Bridge",
+    "Extinguisher Battleship",
+    "Giant's Boulder",
+    "Grim Monolith",
+    "Karn, the Great Creator",
+    "Kozilek's Command",
+    "Leyline of the Void",
+    "Liquimetal Coating",
+    "Manifold Key",
+    "Mindbreak Trap",
+    "Mycosynth Lattice",
+    "Perilous Snare",
+    "Petrified Hamlet",
+    "Pithing Needle",
+    "Planar Nexus",
+    "The One Ring",
+    "Tormod's Crypt",
+    "Trinisphere",
+    "Ugin, Eye of the Storms",
+    "Urza's Saga",
+    "Urza's Tower",
+    "Urza's Workshop",
+    "Voltaic Key"
+  ],
+  "event": "Monthly @ Zum Waschbären (Ulm, Germany)",
+  "date": "2026-10-04",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91632&d=895858&f=LE",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "City of Traitors",
+      "count": 1
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 2
+    },
+    {
+      "name": "Eldrazi Confluence",
+      "count": 2
+    },
+    {
+      "name": "Emrakul, the Aeons Torn",
+      "count": 1
+    },
+    {
+      "name": "Giant's Boulder",
+      "count": 3
+    },
+    {
+      "name": "Grim Monolith",
+      "count": 4
+    },
+    {
+      "name": "Karn, the Great Creator",
+      "count": 4
+    },
+    {
+      "name": "Kozilek's Command",
+      "count": 4
+    },
+    {
+      "name": "Manifold Key",
+      "count": 3
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 4
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Planar Nexus",
+      "count": 4
+    },
+    {
+      "name": "The One Ring",
+      "count": 4
+    },
+    {
+      "name": "Trinisphere",
+      "count": 4
+    },
+    {
+      "name": "Ugin, Eye of the Storms",
+      "count": 4
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 3
+    },
+    {
+      "name": "Urza's Tower",
+      "count": 4
+    },
+    {
+      "name": "Urza's Workshop",
+      "count": 3
+    },
+    {
+      "name": "Voltaic Key",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dismember",
+      "count": 3
+    },
+    {
+      "name": "Ensnaring Bridge",
+      "count": 1
+    },
+    {
+      "name": "Extinguisher Battleship",
+      "count": 1
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 3
+    },
+    {
+      "name": "Liquimetal Coating",
+      "count": 1
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 3
+    },
+    {
+      "name": "Mycosynth Lattice",
+      "count": 1
+    },
+    {
+      "name": "Perilous Snare",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "e6daeaf5b3c2935f",
+  "manaProfile": {
+    "colors": [
+      "C"
+    ],
+    "pipCounts": {
+      "C": 12
+    },
+    "sourceCounts": {
+      "C": 19
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "Petrified Hamlet",
+        "count": 4
+      },
+      {
+        "name": "Planar Nexus",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Emrakul, the Aeons Torn"
+}

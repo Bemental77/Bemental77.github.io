@@ -1,0 +1,205 @@
+{
+  "id": "mtgtop8-91558-895272",
+  "format": "pauper",
+  "name": "Esper Affinity",
+  "archetype": "Esper Affinity",
+  "colors": [
+    "B",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Den",
+    "Arms of Hadar",
+    "Baleful Strix",
+    "Blood Fountain",
+    "Cryogen Relic",
+    "Dispatch",
+    "Duress",
+    "Dust to Dust",
+    "Envelop",
+    "Fanatical Offering",
+    "Giant's Boulder",
+    "Goldmire Bridge",
+    "Hydroblast",
+    "Mistvault Bridge",
+    "Moon-Circuit Hacker",
+    "Myr Enforcer",
+    "Nihil Spellbomb",
+    "Razortide Bridge",
+    "Reckoner's Bargain",
+    "Refurbished Familiar",
+    "Revoke Existence",
+    "Seat of the Synod",
+    "Swamp",
+    "Thoughtcast",
+    "Thraben Charm",
+    "Utrom Monitor",
+    "Vault of Whispers"
+  ],
+  "event": "Bristol League: Autumn '26 - Stage 6 @ Shredenhams (Bristol, United Kingdom)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91558&d=895272&f=PAU",
+  "mainboard": [
+    {
+      "name": "Ancient Den",
+      "count": 2
+    },
+    {
+      "name": "Baleful Strix",
+      "count": 4
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 2
+    },
+    {
+      "name": "Cryogen Relic",
+      "count": 4
+    },
+    {
+      "name": "Dispatch",
+      "count": 4
+    },
+    {
+      "name": "Fanatical Offering",
+      "count": 1
+    },
+    {
+      "name": "Giant's Boulder",
+      "count": 3
+    },
+    {
+      "name": "Goldmire Bridge",
+      "count": 2
+    },
+    {
+      "name": "Mistvault Bridge",
+      "count": 4
+    },
+    {
+      "name": "Moon-Circuit Hacker",
+      "count": 1
+    },
+    {
+      "name": "Myr Enforcer",
+      "count": 4
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 2
+    },
+    {
+      "name": "Razortide Bridge",
+      "count": 3
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 4
+    },
+    {
+      "name": "Refurbished Familiar",
+      "count": 4
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 3
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 4
+    },
+    {
+      "name": "Utrom Monitor",
+      "count": 4
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Arms of Hadar",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Dust to Dust",
+      "count": 1
+    },
+    {
+      "name": "Envelop",
+      "count": 2
+    },
+    {
+      "name": "Hydroblast",
+      "count": 4
+    },
+    {
+      "name": "Revoke Existence",
+      "count": 2
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "ea5cfebfe5449878",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 17,
+      "B": 15,
+      "W": 4
+    },
+    "sourceCounts": {
+      "W": 7,
+      "B": 11,
+      "U": 10
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mistvault Bridge",
+        "count": 4
+      },
+      {
+        "name": "Vault of Whispers",
+        "count": 4
+      },
+      {
+        "name": "Razortide Bridge",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Myr Enforcer"
+}

@@ -1,0 +1,248 @@
+{
+  "id": "mtgtop8-91321-893565",
+  "format": "legacy",
+  "name": "Nic Fit",
+  "archetype": "Nic Fit",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Alpha Deathclaw",
+    "Arid Mesa",
+    "Badlands",
+    "Collector Ouphe",
+    "Commercial District",
+    "Dryad of the Ilysian Grove",
+    "Endurance",
+    "Exploration",
+    "Field of the Dead",
+    "Flare of Cultivation",
+    "Force of Vigor",
+    "Forest",
+    "Fury",
+    "Green Sun's Zenith",
+    "Hexhaven Invigorator",
+    "Icetill Explorer",
+    "Lightning Bolt",
+    "Marwyn, the Preserver",
+    "Mindbreak Trap",
+    "Mine Collapse",
+    "Mountain",
+    "Primeval Titan",
+    "Prismatic Omen",
+    "Pyroblast",
+    "Snow-Covered Mountain",
+    "Stomping Ground",
+    "Sylvan Library",
+    "Taiga",
+    "Valakut, the Molten Pinnacle",
+    "Veil of Summer",
+    "Verdant Catacombs",
+    "Veteran Explorer",
+    "Vivien, Monsters' Advocate",
+    "Wooded Foothills"
+  ],
+  "event": "The 203rd Legacy at Home @ Massan's Anything Broadcasting Station (Tokyo, Japan)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91321&d=893565&f=LE",
+  "mainboard": [
+    {
+      "name": "Arid Mesa",
+      "count": 1
+    },
+    {
+      "name": "Badlands",
+      "count": 1
+    },
+    {
+      "name": "Commercial District",
+      "count": 1
+    },
+    {
+      "name": "Dryad of the Ilysian Grove",
+      "count": 2
+    },
+    {
+      "name": "Exploration",
+      "count": 2
+    },
+    {
+      "name": "Field of the Dead",
+      "count": 1
+    },
+    {
+      "name": "Flare of Cultivation",
+      "count": 3
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Fury",
+      "count": 3
+    },
+    {
+      "name": "Green Sun's Zenith",
+      "count": 4
+    },
+    {
+      "name": "Hexhaven Invigorator",
+      "count": 2
+    },
+    {
+      "name": "Icetill Explorer",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 3
+    },
+    {
+      "name": "Marwyn, the Preserver",
+      "count": 1
+    },
+    {
+      "name": "Mine Collapse",
+      "count": 3
+    },
+    {
+      "name": "Mountain",
+      "count": 5
+    },
+    {
+      "name": "Primeval Titan",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Omen",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Mountain",
+      "count": 1
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 4
+    },
+    {
+      "name": "Sylvan Library",
+      "count": 1
+    },
+    {
+      "name": "Taiga",
+      "count": 1
+    },
+    {
+      "name": "Valakut, the Molten Pinnacle",
+      "count": 3
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 4
+    },
+    {
+      "name": "Veteran Explorer",
+      "count": 4
+    },
+    {
+      "name": "Vivien, Monsters' Advocate",
+      "count": 2
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Alpha Deathclaw",
+      "count": 2
+    },
+    {
+      "name": "Collector Ouphe",
+      "count": 1
+    },
+    {
+      "name": "Endurance",
+      "count": 3
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 2
+    },
+    {
+      "name": "Fury",
+      "count": 1
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 2
+    },
+    {
+      "name": "Pyroblast",
+      "count": 2
+    },
+    {
+      "name": "Veil of Summer",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "0e2184a4df27060a",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "G": 37,
+      "R": 12
+    },
+    "sourceCounts": {
+      "B": 1,
+      "R": 16,
+      "G": 7,
+      "C": 1
+    },
+    "landCount": 27,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 5
+      },
+      {
+        "name": "Stomping Ground",
+        "count": 4
+      },
+      {
+        "name": "Verdant Catacombs",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 27,
+      "totalCardCount": 27,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Primeval Titan"
+}

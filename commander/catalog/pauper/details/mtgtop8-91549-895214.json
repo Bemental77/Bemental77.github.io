@@ -1,0 +1,230 @@
+{
+  "id": "mtgtop8-91549-895214",
+  "format": "pauper",
+  "name": "Dimir Control",
+  "archetype": "Dimir Control",
+  "colors": [
+    "B",
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abandon Attachments",
+    "Abjure",
+    "Arms of Hadar",
+    "Baleful Strix",
+    "Brainstorm",
+    "Cast Down",
+    "Contaminated Aquifer",
+    "Counterspell",
+    "Cut Down",
+    "Envelop",
+    "Gurmag Angler",
+    "Hydroblast",
+    "Ice Tunnel",
+    "Island",
+    "Lórien Revealed",
+    "Molten Tributary",
+    "Murmuring Mystic",
+    "Nihil Spellbomb",
+    "Plunder the Trollshaws",
+    "Seething Landscape",
+    "Sneaky Snacker",
+    "Snuff Out",
+    "Soul-Guide Lantern",
+    "Spell Pierce",
+    "Steel Sabotage",
+    "Suffocating Fumes",
+    "Swamp",
+    "The Modern Age",
+    "Thorn of the Black Rose",
+    "Unexpected Fangs",
+    "Vandalblast"
+  ],
+  "event": "3° Tappa Lega Narni @ The Player Inn Ludopub (Narni Scalo, Italy)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91549&d=895214&f=PAU",
+  "mainboard": [
+    {
+      "name": "Abandon Attachments",
+      "count": 3
+    },
+    {
+      "name": "Abjure",
+      "count": 1
+    },
+    {
+      "name": "Baleful Strix",
+      "count": 4
+    },
+    {
+      "name": "Brainstorm",
+      "count": 2
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Contaminated Aquifer",
+      "count": 4
+    },
+    {
+      "name": "Counterspell",
+      "count": 4
+    },
+    {
+      "name": "Cut Down",
+      "count": 3
+    },
+    {
+      "name": "Gurmag Angler",
+      "count": 1
+    },
+    {
+      "name": "Ice Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 10
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 4
+    },
+    {
+      "name": "Molten Tributary",
+      "count": 1
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 1
+    },
+    {
+      "name": "Plunder the Trollshaws",
+      "count": 2
+    },
+    {
+      "name": "Seething Landscape",
+      "count": 2
+    },
+    {
+      "name": "Sneaky Snacker",
+      "count": 4
+    },
+    {
+      "name": "Snuff Out",
+      "count": 3
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "The Modern Age",
+      "count": 4
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Arms of Hadar",
+      "count": 1
+    },
+    {
+      "name": "Envelop",
+      "count": 1
+    },
+    {
+      "name": "Hydroblast",
+      "count": 4
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    },
+    {
+      "name": "Steel Sabotage",
+      "count": 2
+    },
+    {
+      "name": "Suffocating Fumes",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Fangs",
+      "count": 1
+    },
+    {
+      "name": "Vandalblast",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "a8424bb2a664889f",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 39,
+      "R": 3,
+      "B": 18
+    },
+    "sourceCounts": {
+      "B": 6,
+      "U": 16,
+      "R": 1,
+      "C": 2
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 10
+      },
+      {
+        "name": "Contaminated Aquifer",
+        "count": 4
+      },
+      {
+        "name": "Seething Landscape",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Gurmag Angler"
+}

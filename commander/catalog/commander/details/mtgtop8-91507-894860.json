@@ -1,0 +1,575 @@
+{
+  "id": "mtgtop8-91507-894860",
+  "format": "commander",
+  "name": "Tayam, Luminous Enigma",
+  "archetype": "Tayam, Luminous Enigma",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Agatha's Soul Cauldron",
+    "Ancient Tomb",
+    "Archon of Emeria",
+    "Arid Mesa",
+    "Aura of Silence",
+    "Avacyn's Pilgrim",
+    "Aven Interrupter",
+    "Aven Mindcensor",
+    "Badgermole Cub",
+    "Bartolomé del Presidio",
+    "Basking Broodscale",
+    "Bayou",
+    "Birds of Paradise",
+    "Bloodstained Mire",
+    "Bloom Tender",
+    "Boseiju, Who Endures",
+    "Breena, the Demagogue",
+    "Carrion Feeder",
+    "Cavern of Souls",
+    "Centaur Garden",
+    "Chains of Mephistopheles",
+    "Chord of Calling",
+    "City of Brass",
+    "Collector Ouphe",
+    "Command Tower",
+    "Crop Rotation",
+    "Cryptolith Rite",
+    "Dawnhand Dissident",
+    "Deafening Silence",
+    "Delighted Halfling",
+    "Devoted Druid",
+    "Disruptor Flute",
+    "Drannith Magistrate",
+    "Dryad Arbor",
+    "Eidolon of Rhetoric",
+    "Elves of Deep Shadow",
+    "Elvish Mystic",
+    "Enduring Vitality",
+    "Ethersworn Canonist",
+    "Expedition Map",
+    "Faeburrow Elder",
+    "Flooded Strand",
+    "Forest",
+    "Formidable Speaker",
+    "Gaea's Cradle",
+    "Gavony Township",
+    "Gemstone Caverns",
+    "Godless Shrine",
+    "Hashep Oasis",
+    "Hermit Druid",
+    "Icatian Moneychanger",
+    "Incubation Druid",
+    "Knight of the Reliquary",
+    "Lazotep Quarry",
+    "Lion's Eye Diamond",
+    "Mana Confluence",
+    "Marsh Flats",
+    "Marvin, Murderous Mimic",
+    "Misty Rainforest",
+    "Nature's Rhythm",
+    "Null Rod",
+    "Opposition Agent",
+    "Orcish Bowmasters",
+    "Overgrown Tomb",
+    "Phyrexian Censor",
+    "Phyrexian Tower",
+    "Plains",
+    "Pulsemage Advocate",
+    "Quirion Ranger",
+    "Ranger-Captain of Eos",
+    "Recruiter of the Guard",
+    "Rishkar, Peema Renegade",
+    "Rosie Cotton of South Lane",
+    "Savannah",
+    "Scrubland",
+    "Shang-Chi, Master of Kung Fu",
+    "Shifting Woodland",
+    "Sol Ring",
+    "Solitude",
+    "Stony Silence",
+    "Strangleroot Geist",
+    "Survival of the Fittest",
+    "Sylvan Safekeeper",
+    "Talon Gates of Madara",
+    "Tayam, Luminous Enigma",
+    "Temple Garden",
+    "The Cabbage Merchant",
+    "Thousand-Year Elixir",
+    "Touch the Spirit Realm",
+    "Tyvar, Jubilant Brawler",
+    "Vampiric Tutor",
+    "Verdant Catacombs",
+    "Wall of Roots",
+    "Warden of the Grove",
+    "Weathered Wayfarer",
+    "White Plume Adventurer",
+    "Windswept Heath",
+    "Wooded Foothills",
+    "Yavimaya, Cradle of Growth",
+    "Young Wolf"
+  ],
+  "event": "Win-A-Dual September @ One Drop Game Shop (Wichita, KS)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91507&d=894860&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Agatha's Soul Cauldron",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Archon of Emeria",
+      "count": 1
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 1
+    },
+    {
+      "name": "Aura of Silence",
+      "count": 1
+    },
+    {
+      "name": "Avacyn's Pilgrim",
+      "count": 1
+    },
+    {
+      "name": "Aven Interrupter",
+      "count": 1
+    },
+    {
+      "name": "Aven Mindcensor",
+      "count": 1
+    },
+    {
+      "name": "Badgermole Cub",
+      "count": 1
+    },
+    {
+      "name": "Bartolomé del Presidio",
+      "count": 1
+    },
+    {
+      "name": "Basking Broodscale",
+      "count": 1
+    },
+    {
+      "name": "Bayou",
+      "count": 1
+    },
+    {
+      "name": "Birds of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 1
+    },
+    {
+      "name": "Bloom Tender",
+      "count": 1
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Breena, the Demagogue",
+      "count": 1
+    },
+    {
+      "name": "Carrion Feeder",
+      "count": 1
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Centaur Garden",
+      "count": 1
+    },
+    {
+      "name": "Chains of Mephistopheles",
+      "count": 1
+    },
+    {
+      "name": "Chord of Calling",
+      "count": 1
+    },
+    {
+      "name": "City of Brass",
+      "count": 1
+    },
+    {
+      "name": "Collector Ouphe",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 1
+    },
+    {
+      "name": "Cryptolith Rite",
+      "count": 1
+    },
+    {
+      "name": "Dawnhand Dissident",
+      "count": 1
+    },
+    {
+      "name": "Deafening Silence",
+      "count": 1
+    },
+    {
+      "name": "Delighted Halfling",
+      "count": 1
+    },
+    {
+      "name": "Devoted Druid",
+      "count": 1
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 1
+    },
+    {
+      "name": "Drannith Magistrate",
+      "count": 1
+    },
+    {
+      "name": "Dryad Arbor",
+      "count": 1
+    },
+    {
+      "name": "Eidolon of Rhetoric",
+      "count": 1
+    },
+    {
+      "name": "Elves of Deep Shadow",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Enduring Vitality",
+      "count": 1
+    },
+    {
+      "name": "Ethersworn Canonist",
+      "count": 1
+    },
+    {
+      "name": "Expedition Map",
+      "count": 1
+    },
+    {
+      "name": "Faeburrow Elder",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Cradle",
+      "count": 1
+    },
+    {
+      "name": "Gavony Township",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 1
+    },
+    {
+      "name": "Hashep Oasis",
+      "count": 1
+    },
+    {
+      "name": "Hermit Druid",
+      "count": 1
+    },
+    {
+      "name": "Icatian Moneychanger",
+      "count": 1
+    },
+    {
+      "name": "Incubation Druid",
+      "count": 1
+    },
+    {
+      "name": "Knight of the Reliquary",
+      "count": 1
+    },
+    {
+      "name": "Lazotep Quarry",
+      "count": 1
+    },
+    {
+      "name": "Lion's Eye Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mana Confluence",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Marvin, Murderous Mimic",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Nature's Rhythm",
+      "count": 1
+    },
+    {
+      "name": "Null Rod",
+      "count": 1
+    },
+    {
+      "name": "Opposition Agent",
+      "count": 1
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 1
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Censor",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Tower",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Pulsemage Advocate",
+      "count": 1
+    },
+    {
+      "name": "Quirion Ranger",
+      "count": 1
+    },
+    {
+      "name": "Ranger-Captain of Eos",
+      "count": 1
+    },
+    {
+      "name": "Recruiter of the Guard",
+      "count": 1
+    },
+    {
+      "name": "Rishkar, Peema Renegade",
+      "count": 1
+    },
+    {
+      "name": "Rosie Cotton of South Lane",
+      "count": 1
+    },
+    {
+      "name": "Savannah",
+      "count": 1
+    },
+    {
+      "name": "Scrubland",
+      "count": 1
+    },
+    {
+      "name": "Shang-Chi, Master of Kung Fu",
+      "count": 1
+    },
+    {
+      "name": "Shifting Woodland",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Solitude",
+      "count": 1
+    },
+    {
+      "name": "Stony Silence",
+      "count": 1
+    },
+    {
+      "name": "Strangleroot Geist",
+      "count": 1
+    },
+    {
+      "name": "Survival of the Fittest",
+      "count": 1
+    },
+    {
+      "name": "Sylvan Safekeeper",
+      "count": 1
+    },
+    {
+      "name": "Talon Gates of Madara",
+      "count": 1
+    },
+    {
+      "name": "Temple Garden",
+      "count": 1
+    },
+    {
+      "name": "The Cabbage Merchant",
+      "count": 1
+    },
+    {
+      "name": "Thousand-Year Elixir",
+      "count": 1
+    },
+    {
+      "name": "Touch the Spirit Realm",
+      "count": 1
+    },
+    {
+      "name": "Tyvar, Jubilant Brawler",
+      "count": 1
+    },
+    {
+      "name": "Vampiric Tutor",
+      "count": 1
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 1
+    },
+    {
+      "name": "Wall of Roots",
+      "count": 1
+    },
+    {
+      "name": "Warden of the Grove",
+      "count": 1
+    },
+    {
+      "name": "Weathered Wayfarer",
+      "count": 1
+    },
+    {
+      "name": "White Plume Adventurer",
+      "count": 1
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 1
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 1
+    },
+    {
+      "name": "Yavimaya, Cradle of Growth",
+      "count": 1
+    },
+    {
+      "name": "Young Wolf",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Tayam, Luminous Enigma",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "19bdb1f08593c108",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 27,
+      "G": 36,
+      "B": 9
+    },
+    "sourceCounts": {
+      "C": 4,
+      "B": 5,
+      "G": 12,
+      "W": 5
+    },
+    "landCount": 33,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 1
+      },
+      {
+        "name": "Arid Mesa",
+        "count": 1
+      },
+      {
+        "name": "Bayou",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 99,
+      "totalCardCount": 99,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Solitude"
+}

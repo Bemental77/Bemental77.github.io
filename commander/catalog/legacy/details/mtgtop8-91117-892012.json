@@ -1,0 +1,221 @@
+{
+  "id": "mtgtop8-91117-892012",
+  "format": "legacy",
+  "name": "Karn Forge",
+  "archetype": "Karn Forge",
+  "colors": [
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aang's Iceberg",
+    "Ancient Tomb",
+    "Basalt Monolith",
+    "City of Traitors",
+    "Defense Grid",
+    "Disruptor Flute",
+    "Ensnaring Bridge",
+    "Glaring Fleshraker",
+    "Grim Monolith",
+    "Karakas",
+    "Karn, the Great Creator",
+    "Kozilek's Command",
+    "Liquimetal Coating",
+    "Lotus Petal",
+    "Manifold Key",
+    "Mishra's Research Desk",
+    "Mox Opal",
+    "Mycosynth Lattice",
+    "Mystic Forge",
+    "Paradox Engine",
+    "Perilous Snare",
+    "Petrified Hamlet",
+    "Planar Nexus",
+    "Portable Hole",
+    "Tezzeret, Cruel Captain",
+    "The One Ring",
+    "Tormod's Crypt",
+    "Trinisphere",
+    "Urza's Saga",
+    "Urza's Tower",
+    "Voltaic Key"
+  ],
+  "event": "Series @ Bottrop (Germany)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91117&d=892012&f=LE",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Basalt Monolith",
+      "count": 1
+    },
+    {
+      "name": "City of Traitors",
+      "count": 3
+    },
+    {
+      "name": "Defense Grid",
+      "count": 3
+    },
+    {
+      "name": "Glaring Fleshraker",
+      "count": 4
+    },
+    {
+      "name": "Grim Monolith",
+      "count": 4
+    },
+    {
+      "name": "Karn, the Great Creator",
+      "count": 4
+    },
+    {
+      "name": "Kozilek's Command",
+      "count": 4
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Manifold Key",
+      "count": 4
+    },
+    {
+      "name": "Mishra's Research Desk",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 1
+    },
+    {
+      "name": "Mystic Forge",
+      "count": 3
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 3
+    },
+    {
+      "name": "Planar Nexus",
+      "count": 4
+    },
+    {
+      "name": "Tezzeret, Cruel Captain",
+      "count": 1
+    },
+    {
+      "name": "The One Ring",
+      "count": 4
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 2
+    },
+    {
+      "name": "Urza's Tower",
+      "count": 4
+    },
+    {
+      "name": "Voltaic Key",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Aang's Iceberg",
+      "count": 2
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 4
+    },
+    {
+      "name": "Ensnaring Bridge",
+      "count": 1
+    },
+    {
+      "name": "Karakas",
+      "count": 1
+    },
+    {
+      "name": "Liquimetal Coating",
+      "count": 1
+    },
+    {
+      "name": "Mycosynth Lattice",
+      "count": 1
+    },
+    {
+      "name": "Paradox Engine",
+      "count": 1
+    },
+    {
+      "name": "Perilous Snare",
+      "count": 1
+    },
+    {
+      "name": "Portable Hole",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    },
+    {
+      "name": "Trinisphere",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "fed068bac38cfd17",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "C": 12
+    },
+    "sourceCounts": {
+      "C": 16
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "Planar Nexus",
+        "count": 4
+      },
+      {
+        "name": "Urza's Tower",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Karn, the Great Creator"
+}

@@ -1,0 +1,221 @@
+{
+  "id": "mtgtop8-91458-894584",
+  "format": "pauper",
+  "name": "5c Glintblade",
+  "archetype": "5c Glintblade",
+  "colors": [
+    "B",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Den",
+    "Arms of Hadar",
+    "Baleful Strix",
+    "Cryogen Relic",
+    "Dispatch",
+    "Dispel",
+    "Envelop",
+    "Giant's Boulder",
+    "Glint Hawk",
+    "Hydroblast",
+    "Island",
+    "Kor Skyfisher",
+    "Krark-Clan Shaman",
+    "Makeshift Munitions",
+    "Moon-Circuit Hacker",
+    "Ornithopter",
+    "Plains",
+    "Pyroblast",
+    "Refurbished Familiar",
+    "Seat of the Synod",
+    "Springleaf Drum",
+    "Temporal Intervention",
+    "Thoughtcast",
+    "Thraben Charm",
+    "Tithing Blade",
+    "Troublemaker Ouphe",
+    "Vandalblast",
+    "Vault of Whispers",
+    "Weather the Storm"
+  ],
+  "event": "League Kraków S1E11 @ Morigal (Kraków, Poland)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91458&d=894584&f=PAU",
+  "mainboard": [
+    {
+      "name": "Ancient Den",
+      "count": 4
+    },
+    {
+      "name": "Baleful Strix",
+      "count": 3
+    },
+    {
+      "name": "Cryogen Relic",
+      "count": 3
+    },
+    {
+      "name": "Dispatch",
+      "count": 4
+    },
+    {
+      "name": "Giant's Boulder",
+      "count": 4
+    },
+    {
+      "name": "Glint Hawk",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Kor Skyfisher",
+      "count": 4
+    },
+    {
+      "name": "Krark-Clan Shaman",
+      "count": 1
+    },
+    {
+      "name": "Makeshift Munitions",
+      "count": 1
+    },
+    {
+      "name": "Moon-Circuit Hacker",
+      "count": 4
+    },
+    {
+      "name": "Ornithopter",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Refurbished Familiar",
+      "count": 3
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 4
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 4
+    },
+    {
+      "name": "Temporal Intervention",
+      "count": 2
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 3
+    },
+    {
+      "name": "Tithing Blade",
+      "count": 2
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Arms of Hadar",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Envelop",
+      "count": 3
+    },
+    {
+      "name": "Hydroblast",
+      "count": 3
+    },
+    {
+      "name": "Pyroblast",
+      "count": 3
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 1
+    },
+    {
+      "name": "Troublemaker Ouphe",
+      "count": 1
+    },
+    {
+      "name": "Vandalblast",
+      "count": 1
+    },
+    {
+      "name": "Weather the Storm",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "c37c4a8d09cf3e99",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 13,
+      "B": 10,
+      "W": 12,
+      "R": 2
+    },
+    "sourceCounts": {
+      "W": 5,
+      "U": 5,
+      "B": 4
+    },
+    "landCount": 14,
+    "predominantColors": [
+      "W",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Den",
+        "count": 4
+      },
+      {
+        "name": "Seat of the Synod",
+        "count": 4
+      },
+      {
+        "name": "Vault of Whispers",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Thoughtcast"
+}

@@ -1,0 +1,571 @@
+{
+  "id": "mtgtop8-90006-883161",
+  "format": "commander",
+  "name": "Ob Nixilis, Captive Kingpin",
+  "archetype": "Ob Nixilis, Captive Kingpin",
+  "colors": [
+    "B",
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-major-events"
+  ],
+  "cardNames": [
+    "Agatha's Soul Cauldron",
+    "Alicia Masters, Skilled Sculptor",
+    "Ancient Tomb",
+    "Arcane Signet",
+    "Arid Mesa",
+    "Avalanche of Sector 7",
+    "Badlands",
+    "Beseech the Mirror",
+    "Birgi, God of Storytelling",
+    "Black Mage's Rod",
+    "Blazemire Verge",
+    "Blood Crypt",
+    "Bloodstained Mire",
+    "Cabal Ritual",
+    "Casey Jones, Back Alley Brute",
+    "Chrome Mox",
+    "City of Brass",
+    "City of Traitors",
+    "Command Tower",
+    "Coruscation Mage",
+    "Culling the Weak",
+    "Dark Ritual",
+    "Deadly Rollick",
+    "Deflecting Swat",
+    "Demonic Tutor",
+    "Desperate Ritual",
+    "Dismember",
+    "Emergence Zone",
+    "Entomb",
+    "Final Fortune",
+    "Flare of Duplication",
+    "Flashback",
+    "Gamble",
+    "Gemstone Caverns",
+    "Gemstone Mine",
+    "Goblin Engineer",
+    "Goryo's Vengeance",
+    "Great Furnace",
+    "Grim Monolith",
+    "Gut Shot",
+    "Imperial Seal",
+    "Jeska's Will",
+    "Kederekt Parasite",
+    "Kessig Flamebreather",
+    "Lightning Greaves",
+    "Lion's Eye Diamond",
+    "Lively Dirge",
+    "Lotus Petal",
+    "Luxury Suite",
+    "Mana Confluence",
+    "Mana Vault",
+    "Manifold Key",
+    "Marsh Flats",
+    "Molten Duplication",
+    "Mount Doom",
+    "Mountain",
+    "Mox Amber",
+    "Mox Diamond",
+    "Mox Opal",
+    "Ob Nixilis, Captive Kingpin",
+    "Opposition Agent",
+    "Orcish Bowmasters",
+    "Party Thrasher",
+    "Polluted Delta",
+    "Prosper, Tome-Bound",
+    "Pyretic Ritual",
+    "Pyroblast",
+    "Ragavan, Nimble Pilferer",
+    "Razorkin Needlehead",
+    "Red Elemental Blast",
+    "Redirect Lightning",
+    "Rite of Flame",
+    "Ruby Medallion",
+    "Scalding Tarn",
+    "Scrawling Crawler",
+    "Seething Song",
+    "Sensei's Divining Top",
+    "Shadow of the Goblin",
+    "Siege Smash",
+    "Simian Spirit Guide",
+    "Slaughter Pact",
+    "Snuff Out",
+    "Sol Ring",
+    "Strike It Rich",
+    "Sulfurous Springs",
+    "Swamp",
+    "Tainted Pact",
+    "Talisman of Indulgence",
+    "The Last Agni Kai",
+    "Tibalt's Trickery",
+    "Underworld Breach",
+    "Unstable Amulet",
+    "Untimely Malfunction",
+    "Vampiric Tutor",
+    "Vexing Bauble",
+    "Vivi's Persistence",
+    "Voltaic Key",
+    "Walking Ballista",
+    "Wheel of Fortune",
+    "Wooded Foothills"
+  ],
+  "event": "Breach the Bay 2 Redemption Event - Merlion Games @ San Mateo Convention Center (San Mateo, CA)",
+  "date": "2026-08-23",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90006&d=883161&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Agatha's Soul Cauldron",
+      "count": 1
+    },
+    {
+      "name": "Alicia Masters, Skilled Sculptor",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 1
+    },
+    {
+      "name": "Avalanche of Sector 7",
+      "count": 1
+    },
+    {
+      "name": "Badlands",
+      "count": 1
+    },
+    {
+      "name": "Beseech the Mirror",
+      "count": 1
+    },
+    {
+      "name": "Birgi, God of Storytelling",
+      "count": 1
+    },
+    {
+      "name": "Black Mage's Rod",
+      "count": 1
+    },
+    {
+      "name": "Blazemire Verge",
+      "count": 1
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 1
+    },
+    {
+      "name": "Cabal Ritual",
+      "count": 1
+    },
+    {
+      "name": "Casey Jones, Back Alley Brute",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "City of Brass",
+      "count": 1
+    },
+    {
+      "name": "City of Traitors",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Coruscation Mage",
+      "count": 1
+    },
+    {
+      "name": "Culling the Weak",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Deadly Rollick",
+      "count": 1
+    },
+    {
+      "name": "Deflecting Swat",
+      "count": 1
+    },
+    {
+      "name": "Demonic Tutor",
+      "count": 1
+    },
+    {
+      "name": "Desperate Ritual",
+      "count": 1
+    },
+    {
+      "name": "Dismember",
+      "count": 1
+    },
+    {
+      "name": "Emergence Zone",
+      "count": 1
+    },
+    {
+      "name": "Entomb",
+      "count": 1
+    },
+    {
+      "name": "Final Fortune",
+      "count": 1
+    },
+    {
+      "name": "Flare of Duplication",
+      "count": 1
+    },
+    {
+      "name": "Flashback",
+      "count": 1
+    },
+    {
+      "name": "Gamble",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Mine",
+      "count": 1
+    },
+    {
+      "name": "Goblin Engineer",
+      "count": 1
+    },
+    {
+      "name": "Goryo's Vengeance",
+      "count": 1
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "Grim Monolith",
+      "count": 1
+    },
+    {
+      "name": "Gut Shot",
+      "count": 1
+    },
+    {
+      "name": "Imperial Seal",
+      "count": 1
+    },
+    {
+      "name": "Jeska's Will",
+      "count": 1
+    },
+    {
+      "name": "Kederekt Parasite",
+      "count": 1
+    },
+    {
+      "name": "Kessig Flamebreather",
+      "count": 1
+    },
+    {
+      "name": "Lightning Greaves",
+      "count": 1
+    },
+    {
+      "name": "Lion's Eye Diamond",
+      "count": 1
+    },
+    {
+      "name": "Lively Dirge",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Luxury Suite",
+      "count": 1
+    },
+    {
+      "name": "Mana Confluence",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Manifold Key",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Molten Duplication",
+      "count": 1
+    },
+    {
+      "name": "Mount Doom",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Mox Amber",
+      "count": 1
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 1
+    },
+    {
+      "name": "Opposition Agent",
+      "count": 1
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 1
+    },
+    {
+      "name": "Party Thrasher",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Prosper, Tome-Bound",
+      "count": 1
+    },
+    {
+      "name": "Pyretic Ritual",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 1
+    },
+    {
+      "name": "Ragavan, Nimble Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Razorkin Needlehead",
+      "count": 1
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Redirect Lightning",
+      "count": 1
+    },
+    {
+      "name": "Rite of Flame",
+      "count": 1
+    },
+    {
+      "name": "Ruby Medallion",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Scrawling Crawler",
+      "count": 1
+    },
+    {
+      "name": "Seething Song",
+      "count": 1
+    },
+    {
+      "name": "Sensei's Divining Top",
+      "count": 1
+    },
+    {
+      "name": "Shadow of the Goblin",
+      "count": 1
+    },
+    {
+      "name": "Siege Smash",
+      "count": 1
+    },
+    {
+      "name": "Simian Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Slaughter Pact",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Strike It Rich",
+      "count": 1
+    },
+    {
+      "name": "Sulfurous Springs",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Tainted Pact",
+      "count": 1
+    },
+    {
+      "name": "Talisman of Indulgence",
+      "count": 1
+    },
+    {
+      "name": "The Last Agni Kai",
+      "count": 1
+    },
+    {
+      "name": "Tibalt's Trickery",
+      "count": 1
+    },
+    {
+      "name": "Underworld Breach",
+      "count": 1
+    },
+    {
+      "name": "Unstable Amulet",
+      "count": 1
+    },
+    {
+      "name": "Untimely Malfunction",
+      "count": 1
+    },
+    {
+      "name": "Vampiric Tutor",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    },
+    {
+      "name": "Vivi's Persistence",
+      "count": 1
+    },
+    {
+      "name": "Voltaic Key",
+      "count": 1
+    },
+    {
+      "name": "Walking Ballista",
+      "count": 1
+    },
+    {
+      "name": "Wheel of Fortune",
+      "count": 1
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Ob Nixilis, Captive Kingpin",
+      "count": 1
+    }
+  ],
+  "tags": [],
+  "hash": "b63b8eb2ad5ebe80",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 40,
+      "B": 22
+    },
+    "sourceCounts": {
+      "C": 3,
+      "B": 6,
+      "R": 7
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 1
+      },
+      {
+        "name": "Arid Mesa",
+        "count": 1
+      },
+      {
+        "name": "Badlands",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 99,
+      "totalCardCount": 99,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Beseech the Mirror"
+}

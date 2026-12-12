@@ -1,0 +1,153 @@
+{
+  "id": "archidekt-6911755",
+  "format": "paupercommander",
+  "name": "Avalanche",
+  "archetype": "Avalanche",
+  "colors": [
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Adventuring Gear",
+    "Arcane Signet",
+    "Avalanche Caller",
+    "Commander's Sphere",
+    "Crown of Ascension",
+    "Deep Freeze",
+    "Distant Melody",
+    "Dreadwaters",
+    "Explorer's Scope",
+    "Mordenkainen's Polymorph",
+    "Rush of Ice",
+    "Scaretiller",
+    "Skygames",
+    "Snap",
+    "Snow-Covered Island",
+    "Wayfarer's Bauble",
+    "Wind Zendikon",
+    "Winter's Rest"
+  ],
+  "event": "Archidekt",
+  "date": "2026-01-18",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/6911755",
+  "mainboard": [
+    {
+      "name": "Adventuring Gear",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Crown of Ascension",
+      "count": 1
+    },
+    {
+      "name": "Deep Freeze",
+      "count": 1
+    },
+    {
+      "name": "Distant Melody",
+      "count": 1
+    },
+    {
+      "name": "Dreadwaters",
+      "count": 1
+    },
+    {
+      "name": "Explorer's Scope",
+      "count": 1
+    },
+    {
+      "name": "Mordenkainen's Polymorph",
+      "count": 1
+    },
+    {
+      "name": "Rush of Ice",
+      "count": 1
+    },
+    {
+      "name": "Scaretiller",
+      "count": 1
+    },
+    {
+      "name": "Skygames",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 83
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Wind Zendikon",
+      "count": 1
+    },
+    {
+      "name": "Winter's Rest",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Avalanche Caller",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Jank",
+    "Land Animation",
+    "Mill",
+    "Snow",
+    "by NineWizard"
+  ],
+  "hash": "477b9b02426bf185",
+  "viewCount": 945,
+  "manaProfile": {
+    "colors": [
+      "U"
+    ],
+    "pipCounts": {
+      "U": 10
+    },
+    "sourceCounts": {
+      "U": 83
+    },
+    "landCount": 83,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Island",
+        "count": 83
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Distant Melody"
+}

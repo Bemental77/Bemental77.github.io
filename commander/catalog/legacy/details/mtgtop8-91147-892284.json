@@ -1,0 +1,221 @@
+{
+  "id": "mtgtop8-91147-892284",
+  "format": "legacy",
+  "name": "Grixis Tempo",
+  "archetype": "Grixis Tempo",
+  "colors": [
+    "B",
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Badlands",
+    "Bilbo, Thief in the Night",
+    "Bloodstained Mire",
+    "Brainstorm",
+    "Brazen Borrower",
+    "Cabal Therapy",
+    "Consign to Memory",
+    "Cori-Steel Cutter",
+    "Dragon's Rage Channeler",
+    "Dread of Night",
+    "Flow State",
+    "Force of Will",
+    "Lightning Bolt",
+    "Mishra's Bauble",
+    "Molten Collapse",
+    "Moonshadow",
+    "Orcish Bowmasters",
+    "Polluted Delta",
+    "Ponder",
+    "Pyroblast",
+    "Scalding Tarn",
+    "Snuff Out",
+    "Surgical Extraction",
+    "Thoughtseize",
+    "Undercity Sewers",
+    "Underground Sea",
+    "Urza's Bauble",
+    "Volcanic Island",
+    "Wasteland"
+  ],
+  "event": "Gones Fire 2026 - Sunday Event @ Brindas (France)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91147&d=892284&f=LE",
+  "mainboard": [
+    {
+      "name": "Badlands",
+      "count": 2
+    },
+    {
+      "name": "Bilbo, Thief in the Night",
+      "count": 3
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 3
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Cori-Steel Cutter",
+      "count": 3
+    },
+    {
+      "name": "Dragon's Rage Channeler",
+      "count": 4
+    },
+    {
+      "name": "Flow State",
+      "count": 3
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 2
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 3
+    },
+    {
+      "name": "Moonshadow",
+      "count": 4
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 3
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 3
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 3
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Underground Sea",
+      "count": 2
+    },
+    {
+      "name": "Urza's Bauble",
+      "count": 3
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 2
+    },
+    {
+      "name": "Wasteland",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Brazen Borrower",
+      "count": 2
+    },
+    {
+      "name": "Cabal Therapy",
+      "count": 2
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Dread of Night",
+      "count": 1
+    },
+    {
+      "name": "Molten Collapse",
+      "count": 1
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 4
+    },
+    {
+      "name": "Pyroblast",
+      "count": 1
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "07b52c05844ccf49",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 22,
+      "R": 9,
+      "B": 8
+    },
+    "sourceCounts": {
+      "B": 5,
+      "R": 4,
+      "U": 5,
+      "C": 3
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "B",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Bloodstained Mire",
+        "count": 3
+      },
+      {
+        "name": "Polluted Delta",
+        "count": 3
+      },
+      {
+        "name": "Scalding Tarn",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Force of Will"
+}

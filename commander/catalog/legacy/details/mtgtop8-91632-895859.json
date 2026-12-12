@@ -1,0 +1,238 @@
+{
+  "id": "mtgtop8-91632-895859",
+  "format": "legacy",
+  "name": "Aluren Omnishow",
+  "archetype": "Aluren Omnishow",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Acererak the Archlich",
+    "Aluren",
+    "Ancient Tomb",
+    "Atraxa, Grand Unifier",
+    "Boseiju, Who Endures",
+    "Brainstorm",
+    "Carpet of Flowers",
+    "City of Traitors",
+    "Consign to Memory",
+    "Flooded Strand",
+    "Force of Negation",
+    "Force of Vigor",
+    "Force of Will",
+    "Forest",
+    "Grafdigger's Cage",
+    "Hedge Maze",
+    "Hydroblast",
+    "Island",
+    "Lotus Petal",
+    "Misty Rainforest",
+    "Nature's Claim",
+    "Omniscience",
+    "Pithing Needle",
+    "Polluted Delta",
+    "Ponder",
+    "Ravenous Trap",
+    "Scalding Tarn",
+    "Show and Tell",
+    "Stock Up",
+    "Tropical Island",
+    "Veil of Summer"
+  ],
+  "event": "Monthly @ Zum Waschbären (Ulm, Germany)",
+  "date": "2026-10-04",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91632&d=895859&f=LE",
+  "mainboard": [
+    {
+      "name": "Acererak the Archlich",
+      "count": 4
+    },
+    {
+      "name": "Aluren",
+      "count": 4
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Atraxa, Grand Unifier",
+      "count": 4
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "City of Traitors",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Hedge Maze",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 4
+    },
+    {
+      "name": "Omniscience",
+      "count": 2
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Show and Tell",
+      "count": 4
+    },
+    {
+      "name": "Stock Up",
+      "count": 4
+    },
+    {
+      "name": "Tropical Island",
+      "count": 3
+    },
+    {
+      "name": "Veil of Summer",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Carpet of Flowers",
+      "count": 3
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 1
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 1
+    },
+    {
+      "name": "Hydroblast",
+      "count": 2
+    },
+    {
+      "name": "Nature's Claim",
+      "count": 1
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Ravenous Trap",
+      "count": 1
+    },
+    {
+      "name": "Veil of Summer",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "06fee0e308280312",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 8,
+      "G": 14,
+      "W": 4,
+      "U": 34
+    },
+    "sourceCounts": {
+      "C": 5,
+      "G": 7,
+      "U": 6
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "Misty Rainforest",
+        "count": 4
+      },
+      {
+        "name": "Tropical Island",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Omniscience"
+}

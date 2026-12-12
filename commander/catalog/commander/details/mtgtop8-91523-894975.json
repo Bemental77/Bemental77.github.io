@@ -1,0 +1,572 @@
+{
+  "id": "mtgtop8-91523-894975",
+  "format": "commander",
+  "name": "Derevi, Empyrial Tactician",
+  "archetype": "Derevi, Empyrial Tactician",
+  "colors": [
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "An Offer You Can't Refuse",
+    "Angel's Grace",
+    "Arbor Elf",
+    "Arcane Signet",
+    "Archivist of Oghma",
+    "Archon of Emeria",
+    "Badgermole Cub",
+    "Birds of Paradise",
+    "Birthing Pod",
+    "Birthing Ritual",
+    "Blind Obedience",
+    "Bloom Tender",
+    "Boseiju, Who Endures",
+    "Bountiful Promenade",
+    "Breeding Pool",
+    "Cavern of Souls",
+    "Chromatic Orrery",
+    "Chrome Mox",
+    "City of Brass",
+    "Command Tower",
+    "Crop Rotation",
+    "Cyclonic Rift",
+    "Deafening Silence",
+    "Defense of the Heart",
+    "Delighted Halfling",
+    "Delney, Streetwise Lookout",
+    "Derevi, Empyrial Tactician",
+    "Dispel",
+    "Eladamri's Call",
+    "Eldrazi Displacer",
+    "Eldritch Evolution",
+    "Elesh Norn, Mother of Machines",
+    "Emiel the Blessed",
+    "Enduring Vitality",
+    "Enlightened Tutor",
+    "Ephemerate",
+    "Esper Sentinel",
+    "Eternal Witness",
+    "Faeburrow Elder",
+    "Faerie Mastermind",
+    "Fierce Guardianship",
+    "Finale of Devastation",
+    "Flesh Duplicate",
+    "Flooded Strand",
+    "Flusterstorm",
+    "Force of Negation",
+    "Force of Will",
+    "Formidable Speaker",
+    "Gaea's Cradle",
+    "Gilded Drake",
+    "Grand Abolisher",
+    "Grand Arbiter Augustin IV",
+    "Hallowed Fountain",
+    "Kinnan, Bonder Prodigy",
+    "Linvala, Keeper of Silence",
+    "Mana Confluence",
+    "Mana Vault",
+    "Marsh Flats",
+    "Minamo, School at Water's Edge",
+    "Mindbreak Trap",
+    "Mistrise Village",
+    "Misty Rainforest",
+    "Mystic Remora",
+    "Nature's Rhythm",
+    "Neoform",
+    "Noble Hierarch",
+    "Otawara, Soaring City",
+    "Path to Exile",
+    "Phyrexian Metamorph",
+    "Preston, the Vanisher",
+    "Rejuvenating Springs",
+    "Rhystic Study",
+    "Savannah",
+    "Scheming Fence",
+    "Shifting Woodland",
+    "Silence",
+    "Sol Ring",
+    "Spara's Headquarters",
+    "Spellseeker",
+    "Starting Town",
+    "Swan Song",
+    "Swords to Plowshares",
+    "Talon Gates of Madara",
+    "Temple Garden",
+    "The One Ring",
+    "Transit Mage",
+    "Tropical Island",
+    "Tundra",
+    "Utopia Sprawl",
+    "Veil of Summer",
+    "Verdant Catacombs",
+    "Voice of Victory",
+    "Volatile Stormdrake",
+    "Wan Shi Tong, Librarian",
+    "Wargate",
+    "White Plume Adventurer",
+    "Wild Growth",
+    "Windswept Heath",
+    "Wooded Foothills",
+    "Worldly Tutor"
+  ],
+  "event": "19th cEDH $3k @ Paragon Gaming (Wood River, IL)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91523&d=894975&f=cEDH",
+  "mainboard": [
+    {
+      "name": "An Offer You Can't Refuse",
+      "count": 1
+    },
+    {
+      "name": "Angel's Grace",
+      "count": 1
+    },
+    {
+      "name": "Arbor Elf",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archivist of Oghma",
+      "count": 1
+    },
+    {
+      "name": "Archon of Emeria",
+      "count": 1
+    },
+    {
+      "name": "Badgermole Cub",
+      "count": 1
+    },
+    {
+      "name": "Birds of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Birthing Pod",
+      "count": 1
+    },
+    {
+      "name": "Birthing Ritual",
+      "count": 1
+    },
+    {
+      "name": "Blind Obedience",
+      "count": 1
+    },
+    {
+      "name": "Bloom Tender",
+      "count": 1
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Bountiful Promenade",
+      "count": 1
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 1
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Chromatic Orrery",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "City of Brass",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 1
+    },
+    {
+      "name": "Cyclonic Rift",
+      "count": 1
+    },
+    {
+      "name": "Deafening Silence",
+      "count": 1
+    },
+    {
+      "name": "Defense of the Heart",
+      "count": 1
+    },
+    {
+      "name": "Delighted Halfling",
+      "count": 1
+    },
+    {
+      "name": "Delney, Streetwise Lookout",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Eladamri's Call",
+      "count": 1
+    },
+    {
+      "name": "Eldrazi Displacer",
+      "count": 1
+    },
+    {
+      "name": "Eldritch Evolution",
+      "count": 1
+    },
+    {
+      "name": "Elesh Norn, Mother of Machines",
+      "count": 1
+    },
+    {
+      "name": "Emiel the Blessed",
+      "count": 1
+    },
+    {
+      "name": "Enduring Vitality",
+      "count": 1
+    },
+    {
+      "name": "Enlightened Tutor",
+      "count": 1
+    },
+    {
+      "name": "Ephemerate",
+      "count": 1
+    },
+    {
+      "name": "Esper Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Eternal Witness",
+      "count": 1
+    },
+    {
+      "name": "Faeburrow Elder",
+      "count": 1
+    },
+    {
+      "name": "Faerie Mastermind",
+      "count": 1
+    },
+    {
+      "name": "Fierce Guardianship",
+      "count": 1
+    },
+    {
+      "name": "Finale of Devastation",
+      "count": 1
+    },
+    {
+      "name": "Flesh Duplicate",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 1
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Cradle",
+      "count": 1
+    },
+    {
+      "name": "Gilded Drake",
+      "count": 1
+    },
+    {
+      "name": "Grand Abolisher",
+      "count": 1
+    },
+    {
+      "name": "Grand Arbiter Augustin IV",
+      "count": 1
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 1
+    },
+    {
+      "name": "Kinnan, Bonder Prodigy",
+      "count": 1
+    },
+    {
+      "name": "Linvala, Keeper of Silence",
+      "count": 1
+    },
+    {
+      "name": "Mana Confluence",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Minamo, School at Water's Edge",
+      "count": 1
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 1
+    },
+    {
+      "name": "Mistrise Village",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Mystic Remora",
+      "count": 1
+    },
+    {
+      "name": "Nature's Rhythm",
+      "count": 1
+    },
+    {
+      "name": "Neoform",
+      "count": 1
+    },
+    {
+      "name": "Noble Hierarch",
+      "count": 1
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Path to Exile",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Metamorph",
+      "count": 1
+    },
+    {
+      "name": "Preston, the Vanisher",
+      "count": 1
+    },
+    {
+      "name": "Rejuvenating Springs",
+      "count": 1
+    },
+    {
+      "name": "Rhystic Study",
+      "count": 1
+    },
+    {
+      "name": "Savannah",
+      "count": 1
+    },
+    {
+      "name": "Scheming Fence",
+      "count": 1
+    },
+    {
+      "name": "Shifting Woodland",
+      "count": 1
+    },
+    {
+      "name": "Silence",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Spara's Headquarters",
+      "count": 1
+    },
+    {
+      "name": "Spellseeker",
+      "count": 1
+    },
+    {
+      "name": "Starting Town",
+      "count": 1
+    },
+    {
+      "name": "Swan Song",
+      "count": 1
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 1
+    },
+    {
+      "name": "Talon Gates of Madara",
+      "count": 1
+    },
+    {
+      "name": "Temple Garden",
+      "count": 1
+    },
+    {
+      "name": "The One Ring",
+      "count": 1
+    },
+    {
+      "name": "Transit Mage",
+      "count": 1
+    },
+    {
+      "name": "Tropical Island",
+      "count": 1
+    },
+    {
+      "name": "Tundra",
+      "count": 1
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 1
+    },
+    {
+      "name": "Veil of Summer",
+      "count": 1
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 1
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 1
+    },
+    {
+      "name": "Volatile Stormdrake",
+      "count": 1
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 1
+    },
+    {
+      "name": "Wargate",
+      "count": 1
+    },
+    {
+      "name": "White Plume Adventurer",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 1
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 1
+    },
+    {
+      "name": "Worldly Tutor",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Derevi, Empyrial Tactician",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "a0bfa9028da4e6b3",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 29,
+      "W": 28,
+      "G": 30
+    },
+    "sourceCounts": {
+      "G": 9,
+      "W": 5,
+      "U": 8
+    },
+    "landCount": 27,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Boseiju, Who Endures",
+        "count": 1
+      },
+      {
+        "name": "Bountiful Promenade",
+        "count": 1
+      },
+      {
+        "name": "Breeding Pool",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 99,
+      "totalCardCount": 99,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Chromatic Orrery"
+}

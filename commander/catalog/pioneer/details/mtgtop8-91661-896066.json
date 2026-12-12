@@ -1,0 +1,280 @@
+{
+  "id": "mtgtop8-91661-896066",
+  "format": "pioneer",
+  "name": "Enigmatic Incarnation",
+  "archetype": "Enigmatic Incarnation",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Angel of Serenity",
+    "Archon of Emeria",
+    "Atraxa, Grand Unifier",
+    "Beza, the Bounding Spring",
+    "Dovin's Veto",
+    "Elesh Norn, Mother of Machines",
+    "Enigmatic Incarnation",
+    "Erode",
+    "Fable of the Mirror-Breaker",
+    "Forest",
+    "Get Lost",
+    "Glasspool Mimic",
+    "Hallowed Fountain",
+    "Herald of Eternal Dawn",
+    "High Noon",
+    "Hushwood Verge",
+    "Ketria Triome",
+    "Knockout Blow",
+    "Leyline Binding",
+    "March of Otherworldly Light",
+    "Moon-Blessed Cleric",
+    "Overlord of the Boilerbilges",
+    "Overlord of the Hauntwoods",
+    "Pinnacle Starcage",
+    "Plains",
+    "Raffine's Tower",
+    "Raugrin Triome",
+    "Rest in Peace",
+    "Ruric Thar, the Unbowed",
+    "Sacred Foundry",
+    "Skyclave Apparition",
+    "Stomping Ground",
+    "Summon: Leviathan",
+    "Sunpetal Grove",
+    "Temple Garden",
+    "Thought Distortion",
+    "Up the Beanstalk",
+    "Zagoth Triome",
+    "Ziatora's Proving Ground"
+  ],
+  "event": "Revival RCQ @ Game Grid (UT)",
+  "date": "2026-10-02",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91661&d=896066&f=PI",
+  "mainboard": [
+    {
+      "name": "Angel of Serenity",
+      "count": 1
+    },
+    {
+      "name": "Atraxa, Grand Unifier",
+      "count": 1
+    },
+    {
+      "name": "Beza, the Bounding Spring",
+      "count": 1
+    },
+    {
+      "name": "Enigmatic Incarnation",
+      "count": 4
+    },
+    {
+      "name": "Erode",
+      "count": 2
+    },
+    {
+      "name": "Fable of the Mirror-Breaker",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Get Lost",
+      "count": 1
+    },
+    {
+      "name": "Glasspool Mimic",
+      "count": 1
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 2
+    },
+    {
+      "name": "High Noon",
+      "count": 2
+    },
+    {
+      "name": "Hushwood Verge",
+      "count": 1
+    },
+    {
+      "name": "Ketria Triome",
+      "count": 4
+    },
+    {
+      "name": "Leyline Binding",
+      "count": 4
+    },
+    {
+      "name": "March of Otherworldly Light",
+      "count": 1
+    },
+    {
+      "name": "Moon-Blessed Cleric",
+      "count": 1
+    },
+    {
+      "name": "Overlord of the Boilerbilges",
+      "count": 1
+    },
+    {
+      "name": "Overlord of the Hauntwoods",
+      "count": 4
+    },
+    {
+      "name": "Pinnacle Starcage",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Raffine's Tower",
+      "count": 1
+    },
+    {
+      "name": "Raugrin Triome",
+      "count": 1
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 3
+    },
+    {
+      "name": "Skyclave Apparition",
+      "count": 1
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 1
+    },
+    {
+      "name": "Summon: Leviathan",
+      "count": 1
+    },
+    {
+      "name": "Sunpetal Grove",
+      "count": 4
+    },
+    {
+      "name": "Temple Garden",
+      "count": 3
+    },
+    {
+      "name": "Up the Beanstalk",
+      "count": 4
+    },
+    {
+      "name": "Zagoth Triome",
+      "count": 1
+    },
+    {
+      "name": "Ziatora's Proving Ground",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Archon of Emeria",
+      "count": 1
+    },
+    {
+      "name": "Dovin's Veto",
+      "count": 3
+    },
+    {
+      "name": "Elesh Norn, Mother of Machines",
+      "count": 1
+    },
+    {
+      "name": "Herald of Eternal Dawn",
+      "count": 1
+    },
+    {
+      "name": "High Noon",
+      "count": 1
+    },
+    {
+      "name": "Knockout Blow",
+      "count": 3
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 3
+    },
+    {
+      "name": "Ruric Thar, the Unbowed",
+      "count": 1
+    },
+    {
+      "name": "Thought Distortion",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "3c9944388ec204a1",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 21,
+      "G": 17,
+      "U": 8,
+      "B": 1,
+      "R": 6
+    },
+    "sourceCounts": {
+      "G": 10,
+      "U": 2,
+      "W": 14,
+      "R": 4
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ketria Triome",
+        "count": 4
+      },
+      {
+        "name": "Sunpetal Grove",
+        "count": 4
+      },
+      {
+        "name": "Sacred Foundry",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 31,
+      "totalCardCount": 31,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Angel of Serenity"
+}

@@ -1,0 +1,508 @@
+{
+  "id": "archidekt-2960319",
+  "format": "paupercommander",
+  "name": "Juri, Master of the Revue",
+  "archetype": "Juri, Master of the Revue",
+  "colors": [
+    "B",
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Act of Treason",
+    "Akki Ember-Keeper",
+    "Altar's Reap",
+    "Arcane Signet",
+    "Artillerize",
+    "Big Score",
+    "Bloodfell Caves",
+    "Bloodflow Connoisseur",
+    "Body Dropper",
+    "Bogardan Dragonheart",
+    "Bone Splinters",
+    "Bushmeat Poacher",
+    "Carrion Feeder",
+    "Cave of Temptation",
+    "Clay Revenant",
+    "Command Tower",
+    "Commander's Sphere",
+    "Corrupted Conviction",
+    "Costly Plunder",
+    "Cradle of the Accursed",
+    "Dark-Dweller Oracle",
+    "Deadly Dispute",
+    "Destructive Digger",
+    "Diregraf Horde",
+    "Dross Skullbomb",
+    "Dwarven Mine",
+    "Eaten Alive",
+    "Ecstatic Awakener",
+    "Emrakul's Hatcher",
+    "Essence Feed",
+    "Essence Harvest",
+    "Evolving Wilds",
+    "Exhibition Magician",
+    "Fiery Conclusion",
+    "Fling",
+    "Gixian Infiltrator",
+    "Goatnap",
+    "Goblin War Party",
+    "Gravitic Punch",
+    "Grixis Panorama",
+    "Heartfire",
+    "Hijack",
+    "Hobblefiend",
+    "Hordeling Outburst",
+    "Impulsive Pilferer",
+    "Jund Panorama",
+    "Juri, Master of the Revue",
+    "Kathari Bomber",
+    "Kuldotha Rebirth",
+    "Maalfeld Twins",
+    "Maestros Theater",
+    "Makeshift Munitions",
+    "Mark of Mutiny",
+    "Mind Stone",
+    "Molten Birth",
+    "Mortician Beetle",
+    "Mortuary Mire",
+    "Mountain",
+    "Mutual Destruction",
+    "Opal Palace",
+    "Persistent Specimen",
+    "Rakdos Carnarium",
+    "Rakdos Cluestone",
+    "Rakdos Guildgate",
+    "Rakdos Signet",
+    "Reckoner's Bargain",
+    "Rite of Consumption",
+    "Riveteers Overlook",
+    "Sanitarium Skeleton",
+    "Shackles of Treachery",
+    "Shrapnel Slinger",
+    "Skewer the Critics",
+    "Skulltap",
+    "Soul's Fire",
+    "Soulreaper of Mogis",
+    "Spark Reaper",
+    "Sticky Fingers",
+    "Sulfurous Mire",
+    "Swamp",
+    "Terminate",
+    "Terramorphic Expanse",
+    "The Autonomous Furnace",
+    "The Dross Pits",
+    "Traitorous Blood",
+    "Tramway Station",
+    "Village Rites",
+    "Witch's Cottage"
+  ],
+  "event": "Archidekt",
+  "date": "2024-05-31",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/2960319",
+  "mainboard": [
+    {
+      "name": "Act of Treason",
+      "count": 1
+    },
+    {
+      "name": "Akki Ember-Keeper",
+      "count": 1
+    },
+    {
+      "name": "Altar's Reap",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Artillerize",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Bloodfell Caves",
+      "count": 1
+    },
+    {
+      "name": "Bloodflow Connoisseur",
+      "count": 1
+    },
+    {
+      "name": "Body Dropper",
+      "count": 1
+    },
+    {
+      "name": "Bogardan Dragonheart",
+      "count": 1
+    },
+    {
+      "name": "Bone Splinters",
+      "count": 1
+    },
+    {
+      "name": "Bushmeat Poacher",
+      "count": 1
+    },
+    {
+      "name": "Carrion Feeder",
+      "count": 1
+    },
+    {
+      "name": "Cave of Temptation",
+      "count": 1
+    },
+    {
+      "name": "Clay Revenant",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Corrupted Conviction",
+      "count": 1
+    },
+    {
+      "name": "Costly Plunder",
+      "count": 1
+    },
+    {
+      "name": "Cradle of the Accursed",
+      "count": 1
+    },
+    {
+      "name": "Dark-Dweller Oracle",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Destructive Digger",
+      "count": 1
+    },
+    {
+      "name": "Diregraf Horde",
+      "count": 1
+    },
+    {
+      "name": "Dross Skullbomb",
+      "count": 1
+    },
+    {
+      "name": "Dwarven Mine",
+      "count": 1
+    },
+    {
+      "name": "Eaten Alive",
+      "count": 1
+    },
+    {
+      "name": "Ecstatic Awakener",
+      "count": 1
+    },
+    {
+      "name": "Emrakul's Hatcher",
+      "count": 1
+    },
+    {
+      "name": "Essence Feed",
+      "count": 1
+    },
+    {
+      "name": "Essence Harvest",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Exhibition Magician",
+      "count": 1
+    },
+    {
+      "name": "Fiery Conclusion",
+      "count": 1
+    },
+    {
+      "name": "Fling",
+      "count": 1
+    },
+    {
+      "name": "Gixian Infiltrator",
+      "count": 1
+    },
+    {
+      "name": "Goatnap",
+      "count": 1
+    },
+    {
+      "name": "Goblin War Party",
+      "count": 1
+    },
+    {
+      "name": "Gravitic Punch",
+      "count": 1
+    },
+    {
+      "name": "Grixis Panorama",
+      "count": 1
+    },
+    {
+      "name": "Heartfire",
+      "count": 1
+    },
+    {
+      "name": "Hijack",
+      "count": 1
+    },
+    {
+      "name": "Hobblefiend",
+      "count": 1
+    },
+    {
+      "name": "Hordeling Outburst",
+      "count": 1
+    },
+    {
+      "name": "Impulsive Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Jund Panorama",
+      "count": 1
+    },
+    {
+      "name": "Kathari Bomber",
+      "count": 1
+    },
+    {
+      "name": "Kuldotha Rebirth",
+      "count": 1
+    },
+    {
+      "name": "Maalfeld Twins",
+      "count": 1
+    },
+    {
+      "name": "Maestros Theater",
+      "count": 1
+    },
+    {
+      "name": "Makeshift Munitions",
+      "count": 1
+    },
+    {
+      "name": "Mark of Mutiny",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Molten Birth",
+      "count": 1
+    },
+    {
+      "name": "Mortician Beetle",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 8
+    },
+    {
+      "name": "Mutual Destruction",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Persistent Specimen",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Carnarium",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Cluestone",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Signet",
+      "count": 1
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 1
+    },
+    {
+      "name": "Rite of Consumption",
+      "count": 1
+    },
+    {
+      "name": "Riveteers Overlook",
+      "count": 1
+    },
+    {
+      "name": "Sanitarium Skeleton",
+      "count": 1
+    },
+    {
+      "name": "Shackles of Treachery",
+      "count": 1
+    },
+    {
+      "name": "Shrapnel Slinger",
+      "count": 1
+    },
+    {
+      "name": "Skewer the Critics",
+      "count": 1
+    },
+    {
+      "name": "Skulltap",
+      "count": 1
+    },
+    {
+      "name": "Soul's Fire",
+      "count": 1
+    },
+    {
+      "name": "Soulreaper of Mogis",
+      "count": 1
+    },
+    {
+      "name": "Spark Reaper",
+      "count": 1
+    },
+    {
+      "name": "Sticky Fingers",
+      "count": 1
+    },
+    {
+      "name": "Sulfurous Mire",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 7
+    },
+    {
+      "name": "Terminate",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "The Autonomous Furnace",
+      "count": 1
+    },
+    {
+      "name": "The Dross Pits",
+      "count": 1
+    },
+    {
+      "name": "Traitorous Blood",
+      "count": 1
+    },
+    {
+      "name": "Tramway Station",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Juri, Master of the Revue",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by InstaMix"
+  ],
+  "hash": "2e48583ca213cd24",
+  "viewCount": 4535,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 36,
+      "B": 28
+    },
+    "sourceCounts": {
+      "B": 15,
+      "R": 15,
+      "C": 3
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "B",
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 8
+      },
+      {
+        "name": "Swamp",
+        "count": 7
+      },
+      {
+        "name": "Bloodfell Caves",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 86,
+      "totalCardCount": 86,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Essence Feed"
+}

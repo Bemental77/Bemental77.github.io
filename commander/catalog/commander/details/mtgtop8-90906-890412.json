@@ -1,0 +1,575 @@
+{
+  "id": "mtgtop8-90906-890412",
+  "format": "commander",
+  "name": "Elsha of the Infinite",
+  "archetype": "Elsha of the Infinite",
+  "colors": [
+    "C",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Alchemist's Retrieval",
+    "An Offer You Can't Refuse",
+    "Ancestral Knowledge",
+    "Ancient Tomb",
+    "Apple of Eden, Isu Relic",
+    "Arcane Signet",
+    "Arid Mesa",
+    "Ashling, Rekindled",
+    "Bender's Waterskin",
+    "Birgi, God of Storytelling",
+    "Borne Upon a Wind",
+    "Brain Freeze",
+    "Brainstorm",
+    "Cavern of Souls",
+    "Chrome Mox",
+    "City of Brass",
+    "Command Tower",
+    "Counterbalance",
+    "Deflecting Swat",
+    "Elsha of the Infinite",
+    "Enlightened Tutor",
+    "Esper Sentinel",
+    "Exotic Orchard",
+    "Fellwar Stone",
+    "Fierce Guardianship",
+    "Fiery Islet",
+    "Final Fortune",
+    "Flooded Strand",
+    "Flusterstorm",
+    "Forbidden Orchard",
+    "Force of Negation",
+    "Force of Will",
+    "Gamble",
+    "Gemstone Caverns",
+    "Gifts Ungiven",
+    "Grand Abolisher",
+    "Grapeshot",
+    "Helm of Awakening",
+    "Horizon of Progress",
+    "Intuition",
+    "Jace, Wielder of Mysteries",
+    "King T'Challa",
+    "Leyline Dowser",
+    "Lion's Eye Diamond",
+    "Lotus Petal",
+    "Mana Confluence",
+    "Mana Drain",
+    "Mana Vault",
+    "Marsh Flats",
+    "Mental Misstep",
+    "Meticulous Archive",
+    "Mindbreak Trap",
+    "Mishra's Workshop",
+    "Mistrise Village",
+    "Misty Rainforest",
+    "Mox Amber",
+    "Mox Diamond",
+    "Mox Opal",
+    "Mystic Remora",
+    "Mystical Tutor",
+    "Otawara, Soaring City",
+    "Pact of Negation",
+    "Phelia, Exuberant Shepherd",
+    "Plateau",
+    "Polluted Delta",
+    "Pyroblast",
+    "Pyroclasm",
+    "Redirect Lightning",
+    "Rhystic Study",
+    "Sacred Foundry",
+    "Scalding Tarn",
+    "Sensei's Divining Top",
+    "Sevinne's Reclamation",
+    "Silence",
+    "Smothering Tithe",
+    "Sol Ring",
+    "Spire of Industry",
+    "Staff of Compleation",
+    "Steam Vents",
+    "Sunbaked Canyon",
+    "Swan Song",
+    "Swords to Plowshares",
+    "Talisman of Conviction",
+    "Talisman of Creativity",
+    "Talisman of Progress",
+    "Tataru Taru",
+    "Teferi, Time Raveler",
+    "The One Ring",
+    "Thought Lash",
+    "Thought Scour",
+    "Tundra",
+    "Underworld Breach",
+    "Unexpectedly Absent",
+    "Urza's Saga",
+    "Valeria Richards, Precocious",
+    "Volcanic Island",
+    "Voltaic Key",
+    "Wan Shi Tong, Librarian",
+    "Wheel of Fortune",
+    "Windswept Heath"
+  ],
+  "event": "Singles competition Commander @ Okayama (Japan)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90906&d=890412&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Alchemist's Retrieval",
+      "count": 1
+    },
+    {
+      "name": "An Offer You Can't Refuse",
+      "count": 1
+    },
+    {
+      "name": "Ancestral Knowledge",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Apple of Eden, Isu Relic",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 1
+    },
+    {
+      "name": "Ashling, Rekindled",
+      "count": 1
+    },
+    {
+      "name": "Bender's Waterskin",
+      "count": 1
+    },
+    {
+      "name": "Birgi, God of Storytelling",
+      "count": 1
+    },
+    {
+      "name": "Borne Upon a Wind",
+      "count": 1
+    },
+    {
+      "name": "Brain Freeze",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "City of Brass",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Counterbalance",
+      "count": 1
+    },
+    {
+      "name": "Deflecting Swat",
+      "count": 1
+    },
+    {
+      "name": "Enlightened Tutor",
+      "count": 1
+    },
+    {
+      "name": "Esper Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Exotic Orchard",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Fierce Guardianship",
+      "count": 1
+    },
+    {
+      "name": "Fiery Islet",
+      "count": 1
+    },
+    {
+      "name": "Final Fortune",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 1
+    },
+    {
+      "name": "Forbidden Orchard",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 1
+    },
+    {
+      "name": "Gamble",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Gifts Ungiven",
+      "count": 1
+    },
+    {
+      "name": "Grand Abolisher",
+      "count": 1
+    },
+    {
+      "name": "Grapeshot",
+      "count": 1
+    },
+    {
+      "name": "Helm of Awakening",
+      "count": 1
+    },
+    {
+      "name": "Horizon of Progress",
+      "count": 1
+    },
+    {
+      "name": "Intuition",
+      "count": 1
+    },
+    {
+      "name": "Jace, Wielder of Mysteries",
+      "count": 1
+    },
+    {
+      "name": "King T'Challa",
+      "count": 1
+    },
+    {
+      "name": "Leyline Dowser",
+      "count": 1
+    },
+    {
+      "name": "Lion's Eye Diamond",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mana Confluence",
+      "count": 1
+    },
+    {
+      "name": "Mana Drain",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 1
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 1
+    },
+    {
+      "name": "Mishra's Workshop",
+      "count": 1
+    },
+    {
+      "name": "Mistrise Village",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Mox Amber",
+      "count": 1
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 1
+    },
+    {
+      "name": "Mystic Remora",
+      "count": 1
+    },
+    {
+      "name": "Mystical Tutor",
+      "count": 1
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Pact of Negation",
+      "count": 1
+    },
+    {
+      "name": "Phelia, Exuberant Shepherd",
+      "count": 1
+    },
+    {
+      "name": "Plateau",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 1
+    },
+    {
+      "name": "Pyroclasm",
+      "count": 1
+    },
+    {
+      "name": "Redirect Lightning",
+      "count": 1
+    },
+    {
+      "name": "Rhystic Study",
+      "count": 1
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Sensei's Divining Top",
+      "count": 1
+    },
+    {
+      "name": "Sevinne's Reclamation",
+      "count": 1
+    },
+    {
+      "name": "Silence",
+      "count": 1
+    },
+    {
+      "name": "Smothering Tithe",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Spire of Industry",
+      "count": 1
+    },
+    {
+      "name": "Staff of Compleation",
+      "count": 1
+    },
+    {
+      "name": "Steam Vents",
+      "count": 1
+    },
+    {
+      "name": "Sunbaked Canyon",
+      "count": 1
+    },
+    {
+      "name": "Swan Song",
+      "count": 1
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 1
+    },
+    {
+      "name": "Talisman of Conviction",
+      "count": 1
+    },
+    {
+      "name": "Talisman of Creativity",
+      "count": 1
+    },
+    {
+      "name": "Talisman of Progress",
+      "count": 1
+    },
+    {
+      "name": "Tataru Taru",
+      "count": 1
+    },
+    {
+      "name": "Teferi, Time Raveler",
+      "count": 1
+    },
+    {
+      "name": "The One Ring",
+      "count": 1
+    },
+    {
+      "name": "Thought Lash",
+      "count": 1
+    },
+    {
+      "name": "Thought Scour",
+      "count": 1
+    },
+    {
+      "name": "Tundra",
+      "count": 1
+    },
+    {
+      "name": "Underworld Breach",
+      "count": 1
+    },
+    {
+      "name": "Unexpectedly Absent",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Valeria Richards, Precocious",
+      "count": 1
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 1
+    },
+    {
+      "name": "Voltaic Key",
+      "count": 1
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 1
+    },
+    {
+      "name": "Wheel of Fortune",
+      "count": 1
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Elsha of the Infinite",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "9d69d06c5651d9ba",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 36,
+      "R": 12,
+      "W": 14
+    },
+    "sourceCounts": {
+      "C": 3,
+      "R": 6,
+      "U": 7,
+      "W": 5
+    },
+    "landCount": 29,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 1
+      },
+      {
+        "name": "Arid Mesa",
+        "count": 1
+      },
+      {
+        "name": "Cavern of Souls",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 99,
+      "totalCardCount": 99,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Force of Will"
+}

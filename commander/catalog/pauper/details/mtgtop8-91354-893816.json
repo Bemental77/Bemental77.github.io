@@ -1,0 +1,213 @@
+{
+  "id": "mtgtop8-91354-893816",
+  "format": "pauper",
+  "name": "Urzatron",
+  "archetype": "Urzatron",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Barrels of Blasting Jelly",
+    "Bojuka Bog",
+    "Bonder's Ornament",
+    "Bramble Wurm",
+    "Breath Weapon",
+    "Candy Trail",
+    "Cast Down",
+    "Conduit Pylons",
+    "Crop Rotation",
+    "Cryogen Relic",
+    "Expedition Map",
+    "Forest",
+    "Ghostly Flicker",
+    "Giant's Boulder",
+    "Hydroblast",
+    "Island",
+    "Kaervek's Torch",
+    "Lembas",
+    "Moment's Peace",
+    "Mulldrifter",
+    "Mysidian Elder",
+    "Soul-Guide Lantern",
+    "Suplex",
+    "Urza's Mine",
+    "Urza's Power Plant",
+    "Urza's Tower",
+    "Vandalblast"
+  ],
+  "event": "TheSideralWolf - tournament series: #4 @ La Casa dei Giochi (Milan, Italy)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91354&d=893816&f=PAU",
+  "mainboard": [
+    {
+      "name": "Barrels of Blasting Jelly",
+      "count": 3
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 2
+    },
+    {
+      "name": "Bramble Wurm",
+      "count": 4
+    },
+    {
+      "name": "Candy Trail",
+      "count": 3
+    },
+    {
+      "name": "Cast Down",
+      "count": 4
+    },
+    {
+      "name": "Conduit Pylons",
+      "count": 2
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 2
+    },
+    {
+      "name": "Cryogen Relic",
+      "count": 3
+    },
+    {
+      "name": "Expedition Map",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 4
+    },
+    {
+      "name": "Giant's Boulder",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Kaervek's Torch",
+      "count": 1
+    },
+    {
+      "name": "Lembas",
+      "count": 3
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 3
+    },
+    {
+      "name": "Mysidian Elder",
+      "count": 3
+    },
+    {
+      "name": "Urza's Mine",
+      "count": 4
+    },
+    {
+      "name": "Urza's Power Plant",
+      "count": 4
+    },
+    {
+      "name": "Urza's Tower",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Breath Weapon",
+      "count": 3
+    },
+    {
+      "name": "Hydroblast",
+      "count": 3
+    },
+    {
+      "name": "Moment's Peace",
+      "count": 3
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    },
+    {
+      "name": "Suplex",
+      "count": 3
+    },
+    {
+      "name": "Vandalblast",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "aac17403340a07c7",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 6,
+      "B": 4,
+      "U": 10,
+      "R": 4
+    },
+    "sourceCounts": {
+      "B": 1,
+      "G": 1,
+      "U": 1,
+      "C": 12
+    },
+    "landCount": 17,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Urza's Mine",
+        "count": 4
+      },
+      {
+        "name": "Urza's Power Plant",
+        "count": 4
+      },
+      {
+        "name": "Urza's Tower",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Bramble Wurm"
+}

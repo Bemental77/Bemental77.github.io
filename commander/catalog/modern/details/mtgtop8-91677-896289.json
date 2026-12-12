@@ -1,0 +1,267 @@
+{
+  "id": "mtgtop8-91677-896289",
+  "format": "modern",
+  "name": "Amulet Titan",
+  "archetype": "Amulet Titan",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Amulet of Vigor",
+    "Arboreal Grazer",
+    "Bojuka Bog",
+    "Boseiju, Who Endures",
+    "Crumbling Vestige",
+    "Cultivator Colossus",
+    "Dismember",
+    "Dryad of the Ilysian Grove",
+    "Echoing Deeps",
+    "Elder Gargaroth",
+    "Endurance",
+    "Forest",
+    "Golgari Rot Farm",
+    "Grafdigger's Cage",
+    "Green Sun's Zenith",
+    "Gruul Turf",
+    "Hanweir Battlements",
+    "Icetill Explorer",
+    "Keen-Eyed Curator",
+    "Malevolent Rumble",
+    "Mirrorpool",
+    "Otawara, Soaring City",
+    "Primeval Titan",
+    "Pyroclasm",
+    "Roiling Canopy",
+    "Scapeshift",
+    "Simic Growth Chamber",
+    "Six",
+    "Spelunking",
+    "Summoner's Pact",
+    "Tolaria West",
+    "Trinisphere",
+    "Urza's Saga",
+    "Valakut, the Molten Pinnacle",
+    "Vesuva",
+    "Vexing Bauble",
+    "Yavimaya, Cradle of Growth"
+  ],
+  "event": "Ottawa 2026-27 Round 1 Regional Championship - F2FTour @ Gatineau (Québec)",
+  "date": "",
+  "placement": 33,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91677&d=896289&f=MO",
+  "mainboard": [
+    {
+      "name": "Amulet of Vigor",
+      "count": 4
+    },
+    {
+      "name": "Arboreal Grazer",
+      "count": 4
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 3
+    },
+    {
+      "name": "Crumbling Vestige",
+      "count": 3
+    },
+    {
+      "name": "Cultivator Colossus",
+      "count": 1
+    },
+    {
+      "name": "Dryad of the Ilysian Grove",
+      "count": 2
+    },
+    {
+      "name": "Echoing Deeps",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 3
+    },
+    {
+      "name": "Golgari Rot Farm",
+      "count": 2
+    },
+    {
+      "name": "Green Sun's Zenith",
+      "count": 2
+    },
+    {
+      "name": "Gruul Turf",
+      "count": 4
+    },
+    {
+      "name": "Hanweir Battlements",
+      "count": 1
+    },
+    {
+      "name": "Icetill Explorer",
+      "count": 1
+    },
+    {
+      "name": "Malevolent Rumble",
+      "count": 2
+    },
+    {
+      "name": "Mirrorpool",
+      "count": 1
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Primeval Titan",
+      "count": 4
+    },
+    {
+      "name": "Roiling Canopy",
+      "count": 2
+    },
+    {
+      "name": "Scapeshift",
+      "count": 2
+    },
+    {
+      "name": "Simic Growth Chamber",
+      "count": 2
+    },
+    {
+      "name": "Spelunking",
+      "count": 4
+    },
+    {
+      "name": "Summoner's Pact",
+      "count": 2
+    },
+    {
+      "name": "Tolaria West",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 4
+    },
+    {
+      "name": "Valakut, the Molten Pinnacle",
+      "count": 1
+    },
+    {
+      "name": "Vesuva",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    },
+    {
+      "name": "Yavimaya, Cradle of Growth",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Dismember",
+      "count": 3
+    },
+    {
+      "name": "Elder Gargaroth",
+      "count": 1
+    },
+    {
+      "name": "Endurance",
+      "count": 1
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 1
+    },
+    {
+      "name": "Keen-Eyed Curator",
+      "count": 1
+    },
+    {
+      "name": "Pyroclasm",
+      "count": 2
+    },
+    {
+      "name": "Six",
+      "count": 1
+    },
+    {
+      "name": "Trinisphere",
+      "count": 2
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "b678b3cc636db732",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 31
+    },
+    "sourceCounts": {
+      "G": 17,
+      "C": 7,
+      "B": 2,
+      "R": 5,
+      "U": 4
+    },
+    "landCount": 31,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Gruul Turf",
+        "count": 4
+      },
+      {
+        "name": "Urza's Saga",
+        "count": 4
+      },
+      {
+        "name": "Boseiju, Who Endures",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 28,
+      "totalCardCount": 28,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Cultivator Colossus"
+}

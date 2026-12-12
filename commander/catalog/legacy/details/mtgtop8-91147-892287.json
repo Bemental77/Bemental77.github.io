@@ -1,0 +1,281 @@
+{
+  "id": "mtgtop8-91147-892287",
+  "format": "legacy",
+  "name": "Jeskai Wizards",
+  "archetype": "Jeskai Wizards",
+  "colors": [
+    "C",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arid Mesa",
+    "Blue Elemental Blast",
+    "Brainstorm",
+    "Consign to Memory",
+    "Dress Down",
+    "Flame of Anor",
+    "Flooded Strand",
+    "Flow State",
+    "Force of Negation",
+    "Force of Will",
+    "Forth Eorlingas!",
+    "Hydroblast",
+    "Island",
+    "Karakas",
+    "Lórien Revealed",
+    "Magus of the Moon",
+    "Meddling Mage",
+    "Meticulous Archive",
+    "Murktide Regent",
+    "Mystic Sanctuary",
+    "Plains",
+    "Plateau",
+    "Ponder",
+    "Prismatic Ending",
+    "Pyroblast",
+    "Pyroclasm",
+    "Relic of Progenitus",
+    "Scalding Tarn",
+    "Snapcaster Mage",
+    "Spell Pierce",
+    "Spell Snare",
+    "Stifle",
+    "Stony Silence",
+    "Swords to Plowshares",
+    "Tamiyo, Inquisitive Student",
+    "Thundertrap Trainer",
+    "Tundra",
+    "Volcanic Island",
+    "Wasteland",
+    "Wrath of the Skies"
+  ],
+  "event": "Gones Fire 2026 - Sunday Event @ Brindas (France)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91147&d=892287&f=LE",
+  "mainboard": [
+    {
+      "name": "Arid Mesa",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Flame of Anor",
+      "count": 3
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Flow State",
+      "count": 2
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Forth Eorlingas!",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Karakas",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 1
+    },
+    {
+      "name": "Murktide Regent",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Plateau",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Prismatic Ending",
+      "count": 2
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 4
+    },
+    {
+      "name": "Snapcaster Mage",
+      "count": 2
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "Stifle",
+      "count": 1
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 4
+    },
+    {
+      "name": "Tamiyo, Inquisitive Student",
+      "count": 4
+    },
+    {
+      "name": "Thundertrap Trainer",
+      "count": 2
+    },
+    {
+      "name": "Tundra",
+      "count": 2
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 2
+    },
+    {
+      "name": "Wasteland",
+      "count": 1
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Blue Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Dress Down",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Hydroblast",
+      "count": 1
+    },
+    {
+      "name": "Magus of the Moon",
+      "count": 1
+    },
+    {
+      "name": "Meddling Mage",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 2
+    },
+    {
+      "name": "Pyroclasm",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 1
+    },
+    {
+      "name": "Stony Silence",
+      "count": 1
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "f54d5637648f272d",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 37,
+      "R": 4,
+      "W": 9
+    },
+    "sourceCounts": {
+      "U": 8,
+      "W": 6,
+      "R": 3,
+      "C": 1
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Scalding Tarn",
+        "count": 4
+      },
+      {
+        "name": "Island",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 29,
+      "totalCardCount": 29,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Murktide Regent"
+}

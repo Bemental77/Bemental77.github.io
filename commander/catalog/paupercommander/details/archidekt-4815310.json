@@ -1,0 +1,459 @@
+{
+  "id": "archidekt-4815310",
+  "format": "paupercommander",
+  "name": "Wilson, Agent of the Shadow Theives",
+  "archetype": "Wilson, Agent of the Shadow Theives",
+  "colors": [
+    "B",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Agent of the Shadow Thieves",
+    "Ancient Animus",
+    "Arcane Signet",
+    "Barren Moor",
+    "Basking Broodscale",
+    "Blessing of Leeches",
+    "Blood Pact",
+    "Bojuka Bog",
+    "Bonder's Ornament",
+    "Captivating Cave",
+    "Cave of Temptation",
+    "Ceremonial Knife",
+    "Command Tower",
+    "Cruel Truths",
+    "Crypt Rats",
+    "Cultivate",
+    "Deadly Dispute",
+    "Deepwood Denizen",
+    "Demon's Due",
+    "Entourage of Trest",
+    "Escape Tunnel",
+    "Eternal Thirst",
+    "Eviscerator's Insight",
+    "Evolution Witness",
+    "Evolving Wilds",
+    "Feign Death",
+    "Fetid Gargantua",
+    "Forced Adaptation",
+    "Forest",
+    "Gaea's Gift",
+    "Go for the Throat",
+    "Golgari Signet",
+    "Haunted Mire",
+    "Heaped Harvest",
+    "Heritage Reclamation",
+    "Kodama's Reach",
+    "Lignify",
+    "Lotus Petal",
+    "Mind Stone",
+    "Nature's Lore",
+    "Nested Shambler",
+    "Network Terminal",
+    "Night's Whisper",
+    "Oblivion's Hunger",
+    "Opal Palace",
+    "Oubliette",
+    "Pestilence",
+    "Polluted Mire",
+    "Predatory Hunger",
+    "Ram Through",
+    "Rampant Growth",
+    "Read the Bones",
+    "Reclaim",
+    "Rowan's Grim Search",
+    "Sadistic Glee",
+    "Sakura-Tribe Elder",
+    "Sign in Blood",
+    "Slippery Karst",
+    "Snake Umbra",
+    "Snakeskin Veil",
+    "Snuff Out",
+    "Succumb to Temptation",
+    "Swamp",
+    "Tamiyo's Safekeeping",
+    "Terramorphic Expanse",
+    "Thorn of the Black Rose",
+    "Three Visits",
+    "Tranquil Thicket",
+    "Undying Malice",
+    "Unexpected Fangs",
+    "Utopia Sprawl",
+    "Vampiric Link",
+    "Vines of Vastwood",
+    "Viridian Longbow",
+    "Wayfarer's Bauble",
+    "Wild Growth",
+    "Wilson, Refined Grizzly",
+    "Woodland Chasm"
+  ],
+  "event": "Archidekt",
+  "date": "2026-03-06",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4815310",
+  "mainboard": [
+    {
+      "name": "Ancient Animus",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Basking Broodscale",
+      "count": 1
+    },
+    {
+      "name": "Blessing of Leeches",
+      "count": 1
+    },
+    {
+      "name": "Blood Pact",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Captivating Cave",
+      "count": 1
+    },
+    {
+      "name": "Cave of Temptation",
+      "count": 1
+    },
+    {
+      "name": "Ceremonial Knife",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Cruel Truths",
+      "count": 1
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Deepwood Denizen",
+      "count": 1
+    },
+    {
+      "name": "Demon's Due",
+      "count": 1
+    },
+    {
+      "name": "Entourage of Trest",
+      "count": 1
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Eternal Thirst",
+      "count": 1
+    },
+    {
+      "name": "Eviscerator's Insight",
+      "count": 1
+    },
+    {
+      "name": "Evolution Witness",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Feign Death",
+      "count": 1
+    },
+    {
+      "name": "Fetid Gargantua",
+      "count": 1
+    },
+    {
+      "name": "Forced Adaptation",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 13
+    },
+    {
+      "name": "Gaea's Gift",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Golgari Signet",
+      "count": 1
+    },
+    {
+      "name": "Haunted Mire",
+      "count": 1
+    },
+    {
+      "name": "Heaped Harvest",
+      "count": 1
+    },
+    {
+      "name": "Heritage Reclamation",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Lignify",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Nature's Lore",
+      "count": 1
+    },
+    {
+      "name": "Nested Shambler",
+      "count": 1
+    },
+    {
+      "name": "Network Terminal",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Oblivion's Hunger",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Oubliette",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Polluted Mire",
+      "count": 1
+    },
+    {
+      "name": "Predatory Hunger",
+      "count": 1
+    },
+    {
+      "name": "Ram Through",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Reclaim",
+      "count": 1
+    },
+    {
+      "name": "Rowan's Grim Search",
+      "count": 1
+    },
+    {
+      "name": "Sadistic Glee",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Slippery Karst",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Succumb to Temptation",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 11
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    },
+    {
+      "name": "Three Visits",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Undying Malice",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Fangs",
+      "count": 1
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 1
+    },
+    {
+      "name": "Vampiric Link",
+      "count": 1
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 1
+    },
+    {
+      "name": "Viridian Longbow",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    },
+    {
+      "name": "Woodland Chasm",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Agent of the Shadow Thieves",
+      "count": 1
+    },
+    {
+      "name": "Wilson, Refined Grizzly",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Faribo"
+  ],
+  "hash": "3321e46b52f56f6b",
+  "viewCount": 1042,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 25,
+      "B": 30
+    },
+    "sourceCounts": {
+      "B": 16,
+      "G": 17
+    },
+    "landCount": 38,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 13
+      },
+      {
+        "name": "Swamp",
+        "count": 11
+      },
+      {
+        "name": "Barren Moor",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 76,
+      "totalCardCount": 76,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Entourage of Trest"
+}

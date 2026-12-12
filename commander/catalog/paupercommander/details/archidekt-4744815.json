@@ -1,0 +1,488 @@
+{
+  "id": "archidekt-4744815",
+  "format": "paupercommander",
+  "name": "Pauper EDH Walls Combo",
+  "archetype": "Pauper EDH Walls Combo",
+  "colors": [
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Academy Wall",
+    "Ancient Grudge",
+    "Arcane Signet",
+    "Arcum's Astrolabe",
+    "Axebane Guardian",
+    "Azure Fleet Admiral",
+    "Bear's Companion",
+    "Command Tower",
+    "Condescend",
+    "Consider",
+    "Counterspell",
+    "Crashing Drawbridge",
+    "Cultivate",
+    "Drift of Phantasms",
+    "Electrickery",
+    "Elvish Mystic",
+    "Fall from Favor",
+    "Fertile Ground",
+    "Floriferous Vinewall",
+    "Fog",
+    "Freed from the Real",
+    "Galvanic Alchemist",
+    "Gatecreeper Vine",
+    "Gitaxian Probe",
+    "Gruul Guildgate",
+    "Gruul Turf",
+    "Highland Forest",
+    "Holdout Settlement",
+    "Impulse",
+    "Into the North",
+    "Izzet Boilerworks",
+    "Izzet Guildgate",
+    "Jewel Thief",
+    "Krosan Tusker",
+    "Larder Zombie",
+    "Lead the Stampede",
+    "Lifespark Spellbomb",
+    "Lightning Bolt",
+    "Llanowar Elves",
+    "Lotus Petal",
+    "Meeting of Minds",
+    "Mirrorshell Crab",
+    "Mnemonic Wall",
+    "Molten Tributary",
+    "Multani's Decree",
+    "Nature's Lore",
+    "Nylea's Disciple",
+    "Opt",
+    "Orochi Leafcaller",
+    "Overgrown Battlement",
+    "Pause for Reflection",
+    "Peel from Reality",
+    "Ponder",
+    "Preordain",
+    "Prismari Campus",
+    "Pyroblast",
+    "Quandrix Campus",
+    "Quirion Ranger",
+    "Rampant Growth",
+    "Red Elemental Blast",
+    "Repository Skaab",
+    "Respite",
+    "Rimewood Falls",
+    "Saruli Caretaker",
+    "Secret Door",
+    "Shield-Wall Sentinel",
+    "Simic Growth Chamber",
+    "Simic Guildgate",
+    "Skred",
+    "Snow-Covered Forest",
+    "Snow-Covered Island",
+    "Snow-Covered Mountain",
+    "Sundering Vitae",
+    "Tamiyo's Safekeeping",
+    "Tangled Islet",
+    "Tuktuk Rubblefort",
+    "Valakut Invoker",
+    "Viridian Longbow",
+    "Vivien's Grizzly",
+    "Volatile Fjord",
+    "Wall of Roots",
+    "Wooded Ridgeline",
+    "Wrap in Vigor"
+  ],
+  "event": "Archidekt",
+  "date": "2023-09-25",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4744815",
+  "mainboard": [
+    {
+      "name": "Academy Wall",
+      "count": 1
+    },
+    {
+      "name": "Ancient Grudge",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Arcum's Astrolabe",
+      "count": 1
+    },
+    {
+      "name": "Axebane Guardian",
+      "count": 1
+    },
+    {
+      "name": "Azure Fleet Admiral",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Condescend",
+      "count": 1
+    },
+    {
+      "name": "Consider",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Crashing Drawbridge",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 1
+    },
+    {
+      "name": "Electrickery",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Fall from Favor",
+      "count": 1
+    },
+    {
+      "name": "Fertile Ground",
+      "count": 1
+    },
+    {
+      "name": "Floriferous Vinewall",
+      "count": 1
+    },
+    {
+      "name": "Fog",
+      "count": 1
+    },
+    {
+      "name": "Freed from the Real",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Alchemist",
+      "count": 1
+    },
+    {
+      "name": "Gatecreeper Vine",
+      "count": 1
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Gruul Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Gruul Turf",
+      "count": 1
+    },
+    {
+      "name": "Highland Forest",
+      "count": 1
+    },
+    {
+      "name": "Holdout Settlement",
+      "count": 1
+    },
+    {
+      "name": "Impulse",
+      "count": 1
+    },
+    {
+      "name": "Into the North",
+      "count": 1
+    },
+    {
+      "name": "Izzet Boilerworks",
+      "count": 1
+    },
+    {
+      "name": "Izzet Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Jewel Thief",
+      "count": 1
+    },
+    {
+      "name": "Krosan Tusker",
+      "count": 1
+    },
+    {
+      "name": "Larder Zombie",
+      "count": 1
+    },
+    {
+      "name": "Lead the Stampede",
+      "count": 1
+    },
+    {
+      "name": "Lifespark Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Meeting of Minds",
+      "count": 1
+    },
+    {
+      "name": "Mirrorshell Crab",
+      "count": 1
+    },
+    {
+      "name": "Mnemonic Wall",
+      "count": 1
+    },
+    {
+      "name": "Molten Tributary",
+      "count": 1
+    },
+    {
+      "name": "Multani's Decree",
+      "count": 1
+    },
+    {
+      "name": "Nature's Lore",
+      "count": 1
+    },
+    {
+      "name": "Nylea's Disciple",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 1
+    },
+    {
+      "name": "Orochi Leafcaller",
+      "count": 1
+    },
+    {
+      "name": "Overgrown Battlement",
+      "count": 1
+    },
+    {
+      "name": "Pause for Reflection",
+      "count": 1
+    },
+    {
+      "name": "Peel from Reality",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Prismari Campus",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 1
+    },
+    {
+      "name": "Quandrix Campus",
+      "count": 1
+    },
+    {
+      "name": "Quirion Ranger",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Repository Skaab",
+      "count": 1
+    },
+    {
+      "name": "Respite",
+      "count": 1
+    },
+    {
+      "name": "Rimewood Falls",
+      "count": 1
+    },
+    {
+      "name": "Saruli Caretaker",
+      "count": 1
+    },
+    {
+      "name": "Secret Door",
+      "count": 1
+    },
+    {
+      "name": "Shield-Wall Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Simic Growth Chamber",
+      "count": 1
+    },
+    {
+      "name": "Simic Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Skred",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Forest",
+      "count": 9
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 7
+    },
+    {
+      "name": "Snow-Covered Mountain",
+      "count": 4
+    },
+    {
+      "name": "Sundering Vitae",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Tangled Islet",
+      "count": 1
+    },
+    {
+      "name": "Tuktuk Rubblefort",
+      "count": 1
+    },
+    {
+      "name": "Valakut Invoker",
+      "count": 1
+    },
+    {
+      "name": "Viridian Longbow",
+      "count": 1
+    },
+    {
+      "name": "Vivien's Grizzly",
+      "count": 1
+    },
+    {
+      "name": "Volatile Fjord",
+      "count": 1
+    },
+    {
+      "name": "Wall of Roots",
+      "count": 1
+    },
+    {
+      "name": "Wooded Ridgeline",
+      "count": 1
+    },
+    {
+      "name": "Wrap in Vigor",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Bear's Companion",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Statue"
+  ],
+  "hash": "dfe65a0a5dd7bec9",
+  "viewCount": 1430,
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 23,
+      "R": 8,
+      "G": 29
+    },
+    "sourceCounts": {
+      "G": 18,
+      "R": 13,
+      "U": 17
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Forest",
+        "count": 9
+      },
+      {
+        "name": "Snow-Covered Island",
+        "count": 7
+      },
+      {
+        "name": "Snow-Covered Mountain",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 82,
+      "totalCardCount": 82,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Krosan Tusker"
+}

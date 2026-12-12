@@ -1,0 +1,281 @@
+{
+  "id": "mtgtop8-91564-895296",
+  "format": "pioneer",
+  "name": "",
+  "archetype": "",
+  "colors": [
+    "B",
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Beseech the Mirror",
+    "Blackcleave Cliffs",
+    "Blazemire Verge",
+    "Bleachbone Verge",
+    "Blood Crypt",
+    "Concealed Courtyard",
+    "Day of Judgment",
+    "Demonic Pact",
+    "Doom Foretold",
+    "Duress",
+    "Eiganjo, Seat of the Empire",
+    "Fatal Push",
+    "Go Blank",
+    "Godless Shrine",
+    "Greed's Gambit",
+    "Harmless Offering",
+    "Hopeless Nightmare",
+    "Iroh, Tea Master",
+    "Ketramose, the New Dawn",
+    "Leyline of Sanctity",
+    "Momentum Breaker",
+    "Mountain",
+    "Mutavault",
+    "Nowhere to Run",
+    "Nurturing Pixie",
+    "Ob Nixilis, the Adversary",
+    "Plains",
+    "Rest in Peace",
+    "Rite of Oblivion",
+    "Shattered Sanctum",
+    "Sheoldred, the Apocalypse",
+    "Sunpearl Kirin",
+    "Swamp",
+    "Takenuma, Abandoned Mire",
+    "Temporary Lockdown",
+    "The Soul Stone",
+    "Thoughtseize",
+    "Torch the Tower",
+    "Treacherous Blessing",
+    "Urborg, Tomb of Yawgmoth"
+  ],
+  "event": "The Rogue Corner - October '26",
+  "date": "",
+  "placement": null,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91564&d=895296&f=PI",
+  "mainboard": [
+    {
+      "name": "Beseech the Mirror",
+      "count": 4
+    },
+    {
+      "name": "Blackcleave Cliffs",
+      "count": 3
+    },
+    {
+      "name": "Blazemire Verge",
+      "count": 3
+    },
+    {
+      "name": "Bleachbone Verge",
+      "count": 4
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 4
+    },
+    {
+      "name": "Concealed Courtyard",
+      "count": 4
+    },
+    {
+      "name": "Day of Judgment",
+      "count": 1
+    },
+    {
+      "name": "Demonic Pact",
+      "count": 1
+    },
+    {
+      "name": "Doom Foretold",
+      "count": 2
+    },
+    {
+      "name": "Eiganjo, Seat of the Empire",
+      "count": 1
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 4
+    },
+    {
+      "name": "Greed's Gambit",
+      "count": 2
+    },
+    {
+      "name": "Harmless Offering",
+      "count": 1
+    },
+    {
+      "name": "Hopeless Nightmare",
+      "count": 4
+    },
+    {
+      "name": "Iroh, Tea Master",
+      "count": 2
+    },
+    {
+      "name": "Momentum Breaker",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Mutavault",
+      "count": 1
+    },
+    {
+      "name": "Nowhere to Run",
+      "count": 2
+    },
+    {
+      "name": "Nurturing Pixie",
+      "count": 4
+    },
+    {
+      "name": "Ob Nixilis, the Adversary",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 1
+    },
+    {
+      "name": "Rite of Oblivion",
+      "count": 2
+    },
+    {
+      "name": "Shattered Sanctum",
+      "count": 1
+    },
+    {
+      "name": "Sheoldred, the Apocalypse",
+      "count": 1
+    },
+    {
+      "name": "Sunpearl Kirin",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 2
+    },
+    {
+      "name": "Takenuma, Abandoned Mire",
+      "count": 1
+    },
+    {
+      "name": "Temporary Lockdown",
+      "count": 2
+    },
+    {
+      "name": "The Soul Stone",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Torch the Tower",
+      "count": 2
+    },
+    {
+      "name": "Treacherous Blessing",
+      "count": 4
+    },
+    {
+      "name": "Urborg, Tomb of Yawgmoth",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Fatal Push",
+      "count": 3
+    },
+    {
+      "name": "Go Blank",
+      "count": 2
+    },
+    {
+      "name": "Ketramose, the New Dawn",
+      "count": 1
+    },
+    {
+      "name": "Leyline of Sanctity",
+      "count": 1
+    },
+    {
+      "name": "Ob Nixilis, the Adversary",
+      "count": 1
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "91a702523aa6adbb",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 42,
+      "W": 21,
+      "R": 6
+    },
+    "sourceCounts": {
+      "B": 27,
+      "R": 11,
+      "W": 15,
+      "C": 1
+    },
+    "landCount": 31,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Bleachbone Verge",
+        "count": 4
+      },
+      {
+        "name": "Blood Crypt",
+        "count": 4
+      },
+      {
+        "name": "Concealed Courtyard",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 35,
+      "totalCardCount": 35,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Beseech the Mirror"
+}

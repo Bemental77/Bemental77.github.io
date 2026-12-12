@@ -1,0 +1,483 @@
+{
+  "id": "archidekt-16885894",
+  "format": "paupercommander",
+  "name": "That one blue deck",
+  "archetype": "That one blue deck",
+  "colors": [
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aarakocra Sneak",
+    "Arcane Denial",
+    "Azure Fleet Admiral",
+    "Basilisk Gate",
+    "Blighted Agent",
+    "Blink of an Eye",
+    "Blossombind",
+    "Blur",
+    "Bonesplitter",
+    "Canal Courier",
+    "Cave of Temptation",
+    "Ceremonial Knife",
+    "Combat Tutorial",
+    "Counterspell",
+    "Cradle of the Accursed",
+    "Cryoshatter",
+    "Curfew",
+    "Darksteel Axe",
+    "Desert of the Mindful",
+    "Dispersal Shield",
+    "Displace",
+    "Distant Melody",
+    "Escape Artist",
+    "Everflowing Chalice",
+    "Exclude",
+    "Explorer's Scope",
+    "Fall from Favor",
+    "Feywild Caretaker",
+    "Forge of Heroes",
+    "Frogify",
+    "Ghostly Flicker",
+    "Glimmerburst",
+    "Goggles of Night",
+    "Goldvein Pick",
+    "Greataxe",
+    "Haunted Fengraf",
+    "Heap Gate",
+    "Honored Heirloom",
+    "Infiltrator il-Kor",
+    "Into the Roil",
+    "Island",
+    "Kasmina's Transmutation",
+    "Lantern of Revealing",
+    "Lembas",
+    "Lofty Denial",
+    "Lonely Sandbar",
+    "Looter il-Kor",
+    "Lórien Revealed",
+    "Marauder's Axe",
+    "Meeting of Minds",
+    "Mind Spiral",
+    "Mirrorshell Crab",
+    "Mist-Cloaked Herald",
+    "Mocking Sprite",
+    "Mystic Sanctuary",
+    "Negate",
+    "Neurok Invisimancer",
+    "Opal Palace",
+    "Ophidian Eye",
+    "Planar Incision",
+    "Ponder",
+    "Prying Blade",
+    "Psychic Impetus",
+    "Remote Isle",
+    "Run Away Together",
+    "Secrets of the Golden City",
+    "Sigil of Sleep",
+    "Slither Blade",
+    "Stasis Field",
+    "Staunch Throneguard",
+    "Study Hall",
+    "Sword Coast Serpent",
+    "Tandem Lookout",
+    "Teferi's Time Twist",
+    "The Surgical Bay",
+    "Tidal Terror",
+    "Tocasia's Dig Site",
+    "Torch Gauntlet",
+    "Triton Shorestalker",
+    "Vanquisher's Axe",
+    "Winged Words",
+    "Witness Protection",
+    "Wu Scout"
+  ],
+  "event": "Archidekt",
+  "date": "2026-02-20",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/16885894",
+  "mainboard": [
+    {
+      "name": "Aarakocra Sneak",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Azure Fleet Admiral",
+      "count": 1
+    },
+    {
+      "name": "Basilisk Gate",
+      "count": 1
+    },
+    {
+      "name": "Blighted Agent",
+      "count": 1
+    },
+    {
+      "name": "Blink of an Eye",
+      "count": 1
+    },
+    {
+      "name": "Blossombind",
+      "count": 1
+    },
+    {
+      "name": "Blur",
+      "count": 1
+    },
+    {
+      "name": "Bonesplitter",
+      "count": 1
+    },
+    {
+      "name": "Canal Courier",
+      "count": 1
+    },
+    {
+      "name": "Cave of Temptation",
+      "count": 1
+    },
+    {
+      "name": "Ceremonial Knife",
+      "count": 1
+    },
+    {
+      "name": "Combat Tutorial",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Cradle of the Accursed",
+      "count": 1
+    },
+    {
+      "name": "Cryoshatter",
+      "count": 1
+    },
+    {
+      "name": "Curfew",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Axe",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Mindful",
+      "count": 1
+    },
+    {
+      "name": "Dispersal Shield",
+      "count": 1
+    },
+    {
+      "name": "Displace",
+      "count": 1
+    },
+    {
+      "name": "Distant Melody",
+      "count": 1
+    },
+    {
+      "name": "Escape Artist",
+      "count": 1
+    },
+    {
+      "name": "Everflowing Chalice",
+      "count": 1
+    },
+    {
+      "name": "Exclude",
+      "count": 1
+    },
+    {
+      "name": "Explorer's Scope",
+      "count": 1
+    },
+    {
+      "name": "Fall from Favor",
+      "count": 1
+    },
+    {
+      "name": "Forge of Heroes",
+      "count": 1
+    },
+    {
+      "name": "Frogify",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Glimmerburst",
+      "count": 1
+    },
+    {
+      "name": "Goggles of Night",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Greataxe",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Heap Gate",
+      "count": 1
+    },
+    {
+      "name": "Honored Heirloom",
+      "count": 1
+    },
+    {
+      "name": "Infiltrator il-Kor",
+      "count": 1
+    },
+    {
+      "name": "Into the Roil",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 18
+    },
+    {
+      "name": "Kasmina's Transmutation",
+      "count": 1
+    },
+    {
+      "name": "Lantern of Revealing",
+      "count": 1
+    },
+    {
+      "name": "Lembas",
+      "count": 1
+    },
+    {
+      "name": "Lofty Denial",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Looter il-Kor",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Marauder's Axe",
+      "count": 1
+    },
+    {
+      "name": "Meeting of Minds",
+      "count": 1
+    },
+    {
+      "name": "Mind Spiral",
+      "count": 1
+    },
+    {
+      "name": "Mirrorshell Crab",
+      "count": 1
+    },
+    {
+      "name": "Mist-Cloaked Herald",
+      "count": 1
+    },
+    {
+      "name": "Mocking Sprite",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Neurok Invisimancer",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Ophidian Eye",
+      "count": 1
+    },
+    {
+      "name": "Planar Incision",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Prying Blade",
+      "count": 1
+    },
+    {
+      "name": "Psychic Impetus",
+      "count": 1
+    },
+    {
+      "name": "Remote Isle",
+      "count": 1
+    },
+    {
+      "name": "Run Away Together",
+      "count": 1
+    },
+    {
+      "name": "Secrets of the Golden City",
+      "count": 1
+    },
+    {
+      "name": "Sigil of Sleep",
+      "count": 1
+    },
+    {
+      "name": "Slither Blade",
+      "count": 1
+    },
+    {
+      "name": "Stasis Field",
+      "count": 1
+    },
+    {
+      "name": "Staunch Throneguard",
+      "count": 1
+    },
+    {
+      "name": "Study Hall",
+      "count": 1
+    },
+    {
+      "name": "Sword Coast Serpent",
+      "count": 1
+    },
+    {
+      "name": "Tandem Lookout",
+      "count": 1
+    },
+    {
+      "name": "Teferi's Time Twist",
+      "count": 1
+    },
+    {
+      "name": "The Surgical Bay",
+      "count": 1
+    },
+    {
+      "name": "Tidal Terror",
+      "count": 1
+    },
+    {
+      "name": "Tocasia's Dig Site",
+      "count": 1
+    },
+    {
+      "name": "Torch Gauntlet",
+      "count": 1
+    },
+    {
+      "name": "Triton Shorestalker",
+      "count": 1
+    },
+    {
+      "name": "Vanquisher's Axe",
+      "count": 1
+    },
+    {
+      "name": "Winged Words",
+      "count": 1
+    },
+    {
+      "name": "Witness Protection",
+      "count": 1
+    },
+    {
+      "name": "Wu Scout",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Feywild Caretaker",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by XanderMalkavian"
+  ],
+  "hash": "53778b205fc1332a",
+  "viewCount": 1001,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 60
+    },
+    "sourceCounts": {
+      "C": 5,
+      "U": 23
+    },
+    "landCount": 32,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 18
+      },
+      {
+        "name": "Basilisk Gate",
+        "count": 1
+      },
+      {
+        "name": "Cave of Temptation",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 82,
+      "totalCardCount": 82,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Mirrorshell Crab"
+}

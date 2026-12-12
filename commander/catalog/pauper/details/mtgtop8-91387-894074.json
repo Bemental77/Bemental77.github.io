@@ -1,0 +1,173 @@
+{
+  "id": "mtgtop8-91387-894074",
+  "format": "pauper",
+  "name": "UR Aggro",
+  "archetype": "UR Aggro",
+  "colors": [
+    "B",
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Annul",
+    "Deep Analysis",
+    "Electrickery",
+    "Faithless Looting",
+    "Fiery Temper",
+    "Fireblast",
+    "Grab the Prize",
+    "Guttersnipe",
+    "Highway Robbery",
+    "Hydroblast",
+    "Island",
+    "Kessig Flamebreather",
+    "Lava Dart",
+    "Lightning Bolt",
+    "Mountain",
+    "Pyroblast",
+    "Seething Landscape",
+    "Sneaky Snacker",
+    "Volatile Fjord"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91387&d=894074&f=PAU",
+  "mainboard": [
+    {
+      "name": "Deep Analysis",
+      "count": 2
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 3
+    },
+    {
+      "name": "Fiery Temper",
+      "count": 3
+    },
+    {
+      "name": "Fireblast",
+      "count": 4
+    },
+    {
+      "name": "Grab the Prize",
+      "count": 4
+    },
+    {
+      "name": "Guttersnipe",
+      "count": 4
+    },
+    {
+      "name": "Highway Robbery",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Kessig Flamebreather",
+      "count": 4
+    },
+    {
+      "name": "Lava Dart",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 11
+    },
+    {
+      "name": "Seething Landscape",
+      "count": 4
+    },
+    {
+      "name": "Sneaky Snacker",
+      "count": 4
+    },
+    {
+      "name": "Volatile Fjord",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 4
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Electrickery",
+      "count": 2
+    },
+    {
+      "name": "Hydroblast",
+      "count": 4
+    },
+    {
+      "name": "Pyroblast",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "3ca0d83ce039fca7",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 6,
+      "R": 41,
+      "B": 4
+    },
+    "sourceCounts": {
+      "U": 5,
+      "R": 15,
+      "C": 4
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 11
+      },
+      {
+        "name": "Seething Landscape",
+        "count": 4
+      },
+      {
+        "name": "Volatile Fjord",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 15,
+      "totalCardCount": 15,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Fireblast"
+}

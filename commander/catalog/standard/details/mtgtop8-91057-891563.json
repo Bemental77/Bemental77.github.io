@@ -1,0 +1,239 @@
+{
+  "id": "mtgtop8-91057-891563",
+  "format": "standard",
+  "name": "Sultai Control",
+  "archetype": "Sultai Control",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Annul",
+    "Braided Net",
+    "Consult the Star Charts",
+    "Deadly Cover-Up",
+    "Deathcap Glade",
+    "Dreamroot Cascade",
+    "Duress",
+    "Elixir",
+    "Essence Scatter",
+    "Flashfreeze",
+    "Gloomlake Verge",
+    "Great Hall of the Biblioplex",
+    "Heartless Act",
+    "Island",
+    "Negate",
+    "Nowhere to Run",
+    "Overgrown Tomb",
+    "Petrified Hamlet",
+    "Rakshasa's Bargain",
+    "Requiting Hex",
+    "Shoot the Sheriff",
+    "Stock Up",
+    "Strategic Betrayal",
+    "Swamp",
+    "Three Steps Ahead",
+    "Undercity Sewers",
+    "Urgent Necropsy",
+    "Wan Shi Tong, Librarian",
+    "Watery Grave",
+    "Willowrush Verge"
+  ],
+  "event": "The 35th God of Standard Tournament @ TC (Tokyo, Japan)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91057&d=891563&f=ST",
+  "mainboard": [
+    {
+      "name": "Consult the Star Charts",
+      "count": 4
+    },
+    {
+      "name": "Deadly Cover-Up",
+      "count": 4
+    },
+    {
+      "name": "Deathcap Glade",
+      "count": 1
+    },
+    {
+      "name": "Dreamroot Cascade",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Elixir",
+      "count": 1
+    },
+    {
+      "name": "Essence Scatter",
+      "count": 1
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 1
+    },
+    {
+      "name": "Gloomlake Verge",
+      "count": 3
+    },
+    {
+      "name": "Great Hall of the Biblioplex",
+      "count": 4
+    },
+    {
+      "name": "Heartless Act",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 2
+    },
+    {
+      "name": "Nowhere to Run",
+      "count": 1
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 1
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 2
+    },
+    {
+      "name": "Rakshasa's Bargain",
+      "count": 4
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 4
+    },
+    {
+      "name": "Shoot the Sheriff",
+      "count": 2
+    },
+    {
+      "name": "Stock Up",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 2
+    },
+    {
+      "name": "Three Steps Ahead",
+      "count": 2
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 4
+    },
+    {
+      "name": "Urgent Necropsy",
+      "count": 3
+    },
+    {
+      "name": "Watery Grave",
+      "count": 4
+    },
+    {
+      "name": "Willowrush Verge",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 1
+    },
+    {
+      "name": "Braided Net",
+      "count": 3
+    },
+    {
+      "name": "Duress",
+      "count": 1
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 3
+    },
+    {
+      "name": "Shoot the Sheriff",
+      "count": 2
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 2
+    },
+    {
+      "name": "Urgent Necropsy",
+      "count": 1
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "3ab8b418d353fa21",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 15,
+      "B": 26,
+      "G": 7
+    },
+    "sourceCounts": {
+      "B": 15,
+      "G": 6,
+      "U": 16,
+      "C": 2
+    },
+    "landCount": 26,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Great Hall of the Biblioplex",
+        "count": 4
+      },
+      {
+        "name": "Undercity Sewers",
+        "count": 4
+      },
+      {
+        "name": "Watery Grave",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 26,
+      "totalCardCount": 26,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Rakshasa's Bargain"
+}

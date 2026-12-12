@@ -1,0 +1,209 @@
+{
+  "id": "mtgtop8-91141-892214",
+  "format": "standard",
+  "name": "Izzet Spellementals",
+  "archetype": "Izzet Spellementals",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Avengers Disassembled",
+    "Broadside Barrage",
+    "Burst Lightning",
+    "Colorstorm Stallion",
+    "Disdainful Stroke",
+    "Eddymurk Crab",
+    "Flashfreeze",
+    "Get Out",
+    "Hearth Elemental",
+    "Impractical Joke",
+    "Island",
+    "Multiversal Passage",
+    "Negate",
+    "Opt",
+    "Prismari Charm",
+    "Return the Favor",
+    "Riverpyre Verge",
+    "Sleight of Hand",
+    "Soul-Guide Lantern",
+    "Spell Pierce",
+    "Spell Snare",
+    "Spirebluff Canal",
+    "Steam Vents",
+    "Sunderflock",
+    "Traumatic Critique",
+    "Wan Shi Tong, Librarian",
+    "Winternight Stories"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "2026-09-21",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91141&d=892214&f=ST",
+  "mainboard": [
+    {
+      "name": "Burst Lightning",
+      "count": 3
+    },
+    {
+      "name": "Eddymurk Crab",
+      "count": 4
+    },
+    {
+      "name": "Get Out",
+      "count": 2
+    },
+    {
+      "name": "Hearth Elemental",
+      "count": 4
+    },
+    {
+      "name": "Impractical Joke",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 6
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 2
+    },
+    {
+      "name": "Opt",
+      "count": 4
+    },
+    {
+      "name": "Prismari Charm",
+      "count": 4
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 4
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 4
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Sunderflock",
+      "count": 4
+    },
+    {
+      "name": "Traumatic Critique",
+      "count": 3
+    },
+    {
+      "name": "Winternight Stories",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Avengers Disassembled",
+      "count": 2
+    },
+    {
+      "name": "Broadside Barrage",
+      "count": 1
+    },
+    {
+      "name": "Colorstorm Stallion",
+      "count": 3
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 1
+    },
+    {
+      "name": "Get Out",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Return the Favor",
+      "count": 1
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "1acb79ef804edc63",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 20,
+      "U": 41
+    },
+    "sourceCounts": {
+      "U": 18,
+      "R": 12
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 6
+      },
+      {
+        "name": "Riverpyre Verge",
+        "count": 4
+      },
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Sunderflock"
+}

@@ -1,0 +1,435 @@
+{
+  "id": "archidekt-3908234",
+  "format": "paupercommander",
+  "name": "Tim the Enchanter",
+  "archetype": "Tim the Enchanter",
+  "colors": [
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Apathy",
+    "Aura Finesse",
+    "Betrayal",
+    "Chronic Flooding",
+    "Clever Conjurer",
+    "Compulsive Research",
+    "Contempt",
+    "Counterspell",
+    "Creature Bond",
+    "Crypsis",
+    "Deep Freeze",
+    "Desert of the Mindful",
+    "Eel Umbra",
+    "Enchantment Alteration",
+    "Encrust",
+    "Erosion",
+    "Errant Minion",
+    "Fall from Favor",
+    "False Demise",
+    "Flood of Recollection",
+    "Freed from the Real",
+    "Frogify",
+    "Galvanic Alchemist",
+    "Halimar Depths",
+    "Hermetic Study",
+    "Hidden Strings",
+    "High Tide",
+    "Horseshoe Crab",
+    "Hubris",
+    "Ichthyomorphosis",
+    "Island",
+    "Jace's Erasure",
+    "Kasmina's Transmutation",
+    "Lonely Sandbar",
+    "Looter il-Kor",
+    "Lost in Thought",
+    "Monastery Loremaster",
+    "Mystic Sanctuary",
+    "Nimbleclaw Adept",
+    "Numbing Dose",
+    "Obsessive Search",
+    "Ophidian Eye",
+    "Power Leak",
+    "Power Taint",
+    "Prodigal Sorcerer",
+    "Psionic Gift",
+    "Psychic Impetus",
+    "Psychic Puppetry",
+    "Psychic Venom",
+    "Ravenform",
+    "Refocus",
+    "Remote Isle",
+    "Resculpt",
+    "Saltwater Stalwart",
+    "Shore Up",
+    "Shrine Steward",
+    "Sigil of Sleep",
+    "Slow Motion",
+    "Soul Barrier",
+    "Tandem Lookout",
+    "Teardrop Kami",
+    "Thassa's Devourer",
+    "Thieving Otter",
+    "Thirst for Meaning",
+    "Thornwind Faeries",
+    "Tidal Bore",
+    "Tidewater Minion",
+    "Toils of Night and Day",
+    "Twiddle",
+    "Vanishing",
+    "Viridian Longbow",
+    "Witness Protection",
+    "Zuran Spellcaster"
+  ],
+  "event": "Archidekt",
+  "date": "2024-08-01",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/3908234",
+  "mainboard": [
+    {
+      "name": "Apathy",
+      "count": 1
+    },
+    {
+      "name": "Aura Finesse",
+      "count": 1
+    },
+    {
+      "name": "Betrayal",
+      "count": 1
+    },
+    {
+      "name": "Chronic Flooding",
+      "count": 1
+    },
+    {
+      "name": "Clever Conjurer",
+      "count": 1
+    },
+    {
+      "name": "Compulsive Research",
+      "count": 1
+    },
+    {
+      "name": "Contempt",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Creature Bond",
+      "count": 1
+    },
+    {
+      "name": "Crypsis",
+      "count": 1
+    },
+    {
+      "name": "Deep Freeze",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Mindful",
+      "count": 1
+    },
+    {
+      "name": "Eel Umbra",
+      "count": 1
+    },
+    {
+      "name": "Enchantment Alteration",
+      "count": 1
+    },
+    {
+      "name": "Encrust",
+      "count": 1
+    },
+    {
+      "name": "Erosion",
+      "count": 1
+    },
+    {
+      "name": "Errant Minion",
+      "count": 1
+    },
+    {
+      "name": "Fall from Favor",
+      "count": 1
+    },
+    {
+      "name": "False Demise",
+      "count": 1
+    },
+    {
+      "name": "Flood of Recollection",
+      "count": 1
+    },
+    {
+      "name": "Freed from the Real",
+      "count": 1
+    },
+    {
+      "name": "Frogify",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Alchemist",
+      "count": 1
+    },
+    {
+      "name": "Halimar Depths",
+      "count": 1
+    },
+    {
+      "name": "Hermetic Study",
+      "count": 1
+    },
+    {
+      "name": "Hidden Strings",
+      "count": 1
+    },
+    {
+      "name": "High Tide",
+      "count": 1
+    },
+    {
+      "name": "Horseshoe Crab",
+      "count": 1
+    },
+    {
+      "name": "Hubris",
+      "count": 1
+    },
+    {
+      "name": "Ichthyomorphosis",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 28
+    },
+    {
+      "name": "Jace's Erasure",
+      "count": 1
+    },
+    {
+      "name": "Kasmina's Transmutation",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Looter il-Kor",
+      "count": 1
+    },
+    {
+      "name": "Lost in Thought",
+      "count": 1
+    },
+    {
+      "name": "Monastery Loremaster",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Nimbleclaw Adept",
+      "count": 1
+    },
+    {
+      "name": "Numbing Dose",
+      "count": 1
+    },
+    {
+      "name": "Obsessive Search",
+      "count": 1
+    },
+    {
+      "name": "Ophidian Eye",
+      "count": 1
+    },
+    {
+      "name": "Power Leak",
+      "count": 1
+    },
+    {
+      "name": "Power Taint",
+      "count": 1
+    },
+    {
+      "name": "Psionic Gift",
+      "count": 1
+    },
+    {
+      "name": "Psychic Impetus",
+      "count": 1
+    },
+    {
+      "name": "Psychic Puppetry",
+      "count": 1
+    },
+    {
+      "name": "Psychic Venom",
+      "count": 1
+    },
+    {
+      "name": "Ravenform",
+      "count": 1
+    },
+    {
+      "name": "Refocus",
+      "count": 1
+    },
+    {
+      "name": "Remote Isle",
+      "count": 1
+    },
+    {
+      "name": "Resculpt",
+      "count": 1
+    },
+    {
+      "name": "Saltwater Stalwart",
+      "count": 1
+    },
+    {
+      "name": "Shore Up",
+      "count": 1
+    },
+    {
+      "name": "Shrine Steward",
+      "count": 1
+    },
+    {
+      "name": "Sigil of Sleep",
+      "count": 1
+    },
+    {
+      "name": "Slow Motion",
+      "count": 1
+    },
+    {
+      "name": "Soul Barrier",
+      "count": 1
+    },
+    {
+      "name": "Tandem Lookout",
+      "count": 1
+    },
+    {
+      "name": "Teardrop Kami",
+      "count": 1
+    },
+    {
+      "name": "Thassa's Devourer",
+      "count": 1
+    },
+    {
+      "name": "Thieving Otter",
+      "count": 1
+    },
+    {
+      "name": "Thirst for Meaning",
+      "count": 1
+    },
+    {
+      "name": "Thornwind Faeries",
+      "count": 1
+    },
+    {
+      "name": "Tidal Bore",
+      "count": 1
+    },
+    {
+      "name": "Tidewater Minion",
+      "count": 1
+    },
+    {
+      "name": "Toils of Night and Day",
+      "count": 1
+    },
+    {
+      "name": "Twiddle",
+      "count": 1
+    },
+    {
+      "name": "Vanishing",
+      "count": 1
+    },
+    {
+      "name": "Viridian Longbow",
+      "count": 1
+    },
+    {
+      "name": "Witness Protection",
+      "count": 1
+    },
+    {
+      "name": "Zuran Spellcaster",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Prodigal Sorcerer",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Auras",
+    "Pingers",
+    "Tap/Untap",
+    "by VoteNixon2016"
+  ],
+  "hash": "411f18323e60953f",
+  "viewCount": 1364,
+  "manaProfile": {
+    "colors": [
+      "U"
+    ],
+    "pipCounts": {
+      "U": 72
+    },
+    "sourceCounts": {
+      "U": 33
+    },
+    "landCount": 33,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 28
+      },
+      {
+        "name": "Desert of the Mindful",
+        "count": 1
+      },
+      {
+        "name": "Halimar Depths",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 72,
+      "totalCardCount": 72,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Numbing Dose"
+}

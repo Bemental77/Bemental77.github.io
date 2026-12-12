@@ -1,0 +1,196 @@
+{
+  "id": "mtgtop8-91298-893351",
+  "format": "standard",
+  "name": "Dimir Control",
+  "archetype": "Dimir Control",
+  "colors": [
+    "B",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Absolute Virtue",
+    "Bender's Waterskin",
+    "Bitter Triumph",
+    "Bleachbone Verge",
+    "Cavern of Souls",
+    "Cruelclaw's Heist",
+    "Day of Black Sun",
+    "Deadly Cover-Up",
+    "Deceit",
+    "Disdainful Stroke",
+    "Duress",
+    "Emeritus of Ideation",
+    "Flashfreeze",
+    "Gloomlake Verge",
+    "Quantum Riddler",
+    "Requiting Hex",
+    "Restless Reef",
+    "Spell Snare",
+    "Strategic Betrayal",
+    "Superior Spider-Man",
+    "Swamp",
+    "Watery Grave",
+    "Winternight Stories"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "2026-09-26",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91298&d=893351&f=ST",
+  "mainboard": [
+    {
+      "name": "Bender's Waterskin",
+      "count": 2
+    },
+    {
+      "name": "Bitter Triumph",
+      "count": 2
+    },
+    {
+      "name": "Bleachbone Verge",
+      "count": 2
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 4
+    },
+    {
+      "name": "Deadly Cover-Up",
+      "count": 2
+    },
+    {
+      "name": "Deceit",
+      "count": 4
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Emeritus of Ideation",
+      "count": 4
+    },
+    {
+      "name": "Gloomlake Verge",
+      "count": 4
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 2
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 4
+    },
+    {
+      "name": "Restless Reef",
+      "count": 4
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 3
+    },
+    {
+      "name": "Superior Spider-Man",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 7
+    },
+    {
+      "name": "Watery Grave",
+      "count": 4
+    },
+    {
+      "name": "Winternight Stories",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Absolute Virtue",
+      "count": 3
+    },
+    {
+      "name": "Bitter Triumph",
+      "count": 1
+    },
+    {
+      "name": "Cruelclaw's Heist",
+      "count": 3
+    },
+    {
+      "name": "Day of Black Sun",
+      "count": 2
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "194576612294e190",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 27,
+      "U": 34
+    },
+    "sourceCounts": {
+      "B": 21,
+      "W": 2,
+      "U": 12
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 7
+      },
+      {
+        "name": "Cavern of Souls",
+        "count": 4
+      },
+      {
+        "name": "Gloomlake Verge",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Deceit"
+}

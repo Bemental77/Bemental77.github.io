@@ -1,0 +1,187 @@
+{
+  "id": "mtgtop8-80213-809826",
+  "format": "standard",
+  "name": "Mono-blue Tempo",
+  "archetype": "Mono-blue Tempo",
+  "colors": [
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Aetherize",
+    "Agna Qel'a",
+    "Amazing Acrobatics",
+    "Annul",
+    "Boomerang Basics",
+    "Eddymurk Crab",
+    "Enduring Curiosity",
+    "Get Out",
+    "Horned Loch-Whale",
+    "Hydro-Man, Fluid Felon",
+    "Into the Flood Maw",
+    "Island",
+    "Long River's Pull",
+    "Marang River Regent",
+    "Negate",
+    "Opt",
+    "Shore Up",
+    "Sleight of Hand",
+    "Soul-Guide Lantern",
+    "Spell Pierce",
+    "Stormchaser's Talent",
+    "Sunderflock",
+    "Tempest Djinn",
+    "Unable to Scream",
+    "Unsummon"
+  ],
+  "event": "Store Championship @ Top Deck Games and Hobbies (Cagayan de Oro City, Philippines)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=80213&d=809826&f=ST",
+  "mainboard": [
+    {
+      "name": "Agna Qel'a",
+      "count": 1
+    },
+    {
+      "name": "Amazing Acrobatics",
+      "count": 2
+    },
+    {
+      "name": "Boomerang Basics",
+      "count": 4
+    },
+    {
+      "name": "Eddymurk Crab",
+      "count": 4
+    },
+    {
+      "name": "Enduring Curiosity",
+      "count": 2
+    },
+    {
+      "name": "Horned Loch-Whale",
+      "count": 1
+    },
+    {
+      "name": "Hydro-Man, Fluid Felon",
+      "count": 2
+    },
+    {
+      "name": "Into the Flood Maw",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 19
+    },
+    {
+      "name": "Long River's Pull",
+      "count": 4
+    },
+    {
+      "name": "Marang River Regent",
+      "count": 2
+    },
+    {
+      "name": "Opt",
+      "count": 4
+    },
+    {
+      "name": "Shore Up",
+      "count": 2
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 4
+    },
+    {
+      "name": "Stormchaser's Talent",
+      "count": 4
+    },
+    {
+      "name": "Tempest Djinn",
+      "count": 2
+    },
+    {
+      "name": "Unsummon",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Aetherize",
+      "count": 1
+    },
+    {
+      "name": "Annul",
+      "count": 2
+    },
+    {
+      "name": "Get Out",
+      "count": 2
+    },
+    {
+      "name": "Negate",
+      "count": 2
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 3
+    },
+    {
+      "name": "Sunderflock",
+      "count": 1
+    },
+    {
+      "name": "Unable to Scream",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "821d41e966fbd8ab",
+  "manaProfile": {
+    "colors": [
+      "U"
+    ],
+    "pipCounts": {
+      "U": 62
+    },
+    "sourceCounts": {
+      "U": 20
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 19
+      },
+      {
+        "name": "Agna Qel'a",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Eddymurk Crab"
+}

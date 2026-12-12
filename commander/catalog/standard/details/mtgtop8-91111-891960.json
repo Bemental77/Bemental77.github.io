@@ -1,0 +1,232 @@
+{
+  "id": "mtgtop8-91111-891960",
+  "format": "standard",
+  "name": "Bant Airbending",
+  "archetype": "Bant Airbending",
+  "colors": [
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aang, Swift Savior",
+    "Aang, at the Crossroads",
+    "Airbender Ascension",
+    "Appa, Steadfast Guardian",
+    "Avatar's Wrath",
+    "Aven Interrupter",
+    "Bramble Familiar",
+    "Breeding Pool",
+    "Cavern of Souls",
+    "Doc Aurlock, Grizzled Genius",
+    "Elspeth, Storm Slayer",
+    "Erode",
+    "Floodfarm Verge",
+    "Forest",
+    "Formidable Speaker",
+    "Great Divide Guide",
+    "Hallowed Fountain",
+    "Hushwood Verge",
+    "Interdimensional Web Watch",
+    "Island",
+    "Jennifer Walters",
+    "Kutzil's Flanker",
+    "Llanowar Elves",
+    "Michelangelo's Technique",
+    "Plains",
+    "Quantum Riddler",
+    "Rest in Peace",
+    "Seam Rip",
+    "Spider-Sense",
+    "Starting Town",
+    "Temple Garden",
+    "Wistfulness"
+  ],
+  "event": "The Hobbit Seasonal @ OTABAPA (Lviv, Ukraine)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91111&d=891960&f=ST",
+  "mainboard": [
+    {
+      "name": "Aang, at the Crossroads",
+      "count": 2
+    },
+    {
+      "name": "Aang, Swift Savior",
+      "count": 4
+    },
+    {
+      "name": "Airbender Ascension",
+      "count": 2
+    },
+    {
+      "name": "Appa, Steadfast Guardian",
+      "count": 4
+    },
+    {
+      "name": "Bramble Familiar",
+      "count": 4
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 4
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Doc Aurlock, Grizzled Genius",
+      "count": 4
+    },
+    {
+      "name": "Floodfarm Verge",
+      "count": 3
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 2
+    },
+    {
+      "name": "Great Divide Guide",
+      "count": 2
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 3
+    },
+    {
+      "name": "Hushwood Verge",
+      "count": 3
+    },
+    {
+      "name": "Interdimensional Web Watch",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Jennifer Walters",
+      "count": 2
+    },
+    {
+      "name": "Kutzil's Flanker",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 4
+    },
+    {
+      "name": "Michelangelo's Technique",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Starting Town",
+      "count": 3
+    },
+    {
+      "name": "Temple Garden",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Avatar's Wrath",
+      "count": 2
+    },
+    {
+      "name": "Aven Interrupter",
+      "count": 2
+    },
+    {
+      "name": "Elspeth, Storm Slayer",
+      "count": 1
+    },
+    {
+      "name": "Erode",
+      "count": 1
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 2
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 2
+    },
+    {
+      "name": "Seam Rip",
+      "count": 2
+    },
+    {
+      "name": "Spider-Sense",
+      "count": 2
+    },
+    {
+      "name": "Wistfulness",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "7e509734aa0ad760",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 28,
+      "W": 19,
+      "U": 10
+    },
+    "sourceCounts": {
+      "G": 12,
+      "U": 11,
+      "W": 14
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Breeding Pool",
+        "count": 4
+      },
+      {
+        "name": "Temple Garden",
+        "count": 4
+      },
+      {
+        "name": "Floodfarm Verge",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Aang, at the Crossroads"
+}

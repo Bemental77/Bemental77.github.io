@@ -1,0 +1,474 @@
+{
+  "id": "archidekt-4727081",
+  "format": "paupercommander",
+  "name": "Azorius flyers",
+  "archetype": "Azorius flyers",
+  "colors": [
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aerial Assault",
+    "Akroan Skyguard",
+    "All That Glitters",
+    "Angelic Intervention",
+    "Anticipate",
+    "Aqueous Form",
+    "Arcane Signet",
+    "Augury Owl",
+    "Azorius Guildgate",
+    "Azorius Signet",
+    "Battlefield Promotion",
+    "Battlefield Raptor",
+    "Behold the Multiverse",
+    "Brokers Hideout",
+    "Chrome Courier",
+    "Cloudfin Raptor",
+    "Cloudkin Seer",
+    "Command Tower",
+    "Commander's Sphere",
+    "Counterspell",
+    "Cradle of Safety",
+    "Crashing Drawbridge",
+    "Dawnbringer Cleric",
+    "Didn't Say Please",
+    "Disenchant",
+    "Eel Umbra",
+    "Ephemerate",
+    "Evolving Wilds",
+    "Faerie Seer",
+    "Frost Trickster",
+    "Ghostly Flicker",
+    "Glacial Floodplain",
+    "Glaring Aegis",
+    "Goggles of Night",
+    "Gold Pan",
+    "Goldvein Pick",
+    "Gust of Wind",
+    "Holy Cow",
+    "Hyena Umbra",
+    "Idyllic Beachfront",
+    "Idyllic Grange",
+    "Impaler Shrike",
+    "Inspiring Overseer",
+    "Island",
+    "Kasmina's Transmutation",
+    "Keep Watch",
+    "Lifecreed Duo",
+    "Lofty Denial",
+    "Mammoth Umbra",
+    "Mistral Singer",
+    "Moonfolk Puzzlemaker",
+    "Mystic Sanctuary",
+    "Opt",
+    "Ornithopter of Paradise",
+    "Path of Ancestry",
+    "Plains",
+    "Ponder",
+    "Preordain",
+    "Ravenform",
+    "Razortide Bridge",
+    "Robe of Mirrors",
+    "Sage Owl",
+    "Scouting Hawk",
+    "Skybridge Towers",
+    "Slith Ascendant",
+    "Snap",
+    "Spell Pierce",
+    "Spire Golem",
+    "Teferi's Time Twist",
+    "Terramorphic Expanse",
+    "The Modern Age",
+    "Thriving Isle",
+    "Thunder Drake",
+    "Tome Raider",
+    "Tranquil Cove",
+    "Warden of Evos Isle",
+    "Watcher of the Spheres",
+    "Water Wings",
+    "Wing Commando",
+    "Winged Words",
+    "You Find the Villains' Lair"
+  ],
+  "event": "Archidekt",
+  "date": "2025-02-09",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4727081",
+  "mainboard": [
+    {
+      "name": "Aerial Assault",
+      "count": 1
+    },
+    {
+      "name": "Akroan Skyguard",
+      "count": 1
+    },
+    {
+      "name": "All That Glitters",
+      "count": 1
+    },
+    {
+      "name": "Angelic Intervention",
+      "count": 1
+    },
+    {
+      "name": "Anticipate",
+      "count": 1
+    },
+    {
+      "name": "Aqueous Form",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Augury Owl",
+      "count": 1
+    },
+    {
+      "name": "Azorius Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Azorius Signet",
+      "count": 1
+    },
+    {
+      "name": "Battlefield Promotion",
+      "count": 1
+    },
+    {
+      "name": "Battlefield Raptor",
+      "count": 1
+    },
+    {
+      "name": "Behold the Multiverse",
+      "count": 1
+    },
+    {
+      "name": "Brokers Hideout",
+      "count": 1
+    },
+    {
+      "name": "Chrome Courier",
+      "count": 1
+    },
+    {
+      "name": "Cloudfin Raptor",
+      "count": 1
+    },
+    {
+      "name": "Cloudkin Seer",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Cradle of Safety",
+      "count": 1
+    },
+    {
+      "name": "Crashing Drawbridge",
+      "count": 1
+    },
+    {
+      "name": "Dawnbringer Cleric",
+      "count": 1
+    },
+    {
+      "name": "Didn't Say Please",
+      "count": 1
+    },
+    {
+      "name": "Disenchant",
+      "count": 1
+    },
+    {
+      "name": "Eel Umbra",
+      "count": 1
+    },
+    {
+      "name": "Ephemerate",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Faerie Seer",
+      "count": 1
+    },
+    {
+      "name": "Frost Trickster",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Glacial Floodplain",
+      "count": 1
+    },
+    {
+      "name": "Glaring Aegis",
+      "count": 1
+    },
+    {
+      "name": "Goggles of Night",
+      "count": 1
+    },
+    {
+      "name": "Gold Pan",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Gust of Wind",
+      "count": 1
+    },
+    {
+      "name": "Holy Cow",
+      "count": 1
+    },
+    {
+      "name": "Hyena Umbra",
+      "count": 1
+    },
+    {
+      "name": "Idyllic Beachfront",
+      "count": 1
+    },
+    {
+      "name": "Idyllic Grange",
+      "count": 1
+    },
+    {
+      "name": "Impaler Shrike",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Overseer",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 13
+    },
+    {
+      "name": "Kasmina's Transmutation",
+      "count": 1
+    },
+    {
+      "name": "Keep Watch",
+      "count": 1
+    },
+    {
+      "name": "Lifecreed Duo",
+      "count": 1
+    },
+    {
+      "name": "Lofty Denial",
+      "count": 1
+    },
+    {
+      "name": "Mammoth Umbra",
+      "count": 1
+    },
+    {
+      "name": "Mistral Singer",
+      "count": 1
+    },
+    {
+      "name": "Moonfolk Puzzlemaker",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 8
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Ravenform",
+      "count": 1
+    },
+    {
+      "name": "Razortide Bridge",
+      "count": 1
+    },
+    {
+      "name": "Robe of Mirrors",
+      "count": 1
+    },
+    {
+      "name": "Sage Owl",
+      "count": 1
+    },
+    {
+      "name": "Scouting Hawk",
+      "count": 1
+    },
+    {
+      "name": "Skybridge Towers",
+      "count": 1
+    },
+    {
+      "name": "Slith Ascendant",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Spire Golem",
+      "count": 1
+    },
+    {
+      "name": "Teferi's Time Twist",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "The Modern Age",
+      "count": 1
+    },
+    {
+      "name": "Thriving Isle",
+      "count": 1
+    },
+    {
+      "name": "Thunder Drake",
+      "count": 1
+    },
+    {
+      "name": "Tome Raider",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Cove",
+      "count": 1
+    },
+    {
+      "name": "Warden of Evos Isle",
+      "count": 1
+    },
+    {
+      "name": "Water Wings",
+      "count": 1
+    },
+    {
+      "name": "Wing Commando",
+      "count": 1
+    },
+    {
+      "name": "Winged Words",
+      "count": 1
+    },
+    {
+      "name": "You Find the Villains' Lair",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Watcher of the Spheres",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Nocturnash"
+  ],
+  "hash": "8563c5630e51601f",
+  "viewCount": 2140,
+  "manaProfile": {
+    "colors": [
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 19,
+      "U": 43
+    },
+    "sourceCounts": {
+      "U": 20,
+      "W": 15
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 13
+      },
+      {
+        "name": "Plains",
+        "count": 8
+      },
+      {
+        "name": "Azorius Guildgate",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 80,
+      "totalCardCount": 80,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Spire Golem"
+}

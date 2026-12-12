@@ -1,0 +1,230 @@
+{
+  "id": "mtgtop8-91413-894294",
+  "format": "legacy",
+  "name": "Reanimator",
+  "archetype": "Reanimator",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Animate Dead",
+    "Archon of Cruelty",
+    "Atraxa, Grand Unifier",
+    "Badlands",
+    "Bloodstained Mire",
+    "Cabal Therapy",
+    "Collective Brutality",
+    "Dark Ritual",
+    "Extrapolate the Impossible",
+    "Faithless Looting",
+    "Griselbrand",
+    "Harvester of Misery",
+    "Hexing Squelcher",
+    "Lotus Petal",
+    "Path of Peril",
+    "Polluted Delta",
+    "Raph & Mikey, Troublemakers",
+    "Raucous Theater",
+    "Reanimate",
+    "Samut, Tyrant of Naktamun",
+    "Shallow Grave",
+    "Show and Tell",
+    "Swamp",
+    "Thoughtseize",
+    "Underground Sea",
+    "Unmask",
+    "Valgavoth, Terror Eater"
+  ],
+  "event": "Reality Fracture Booster Box Contest @ Osu (Japan)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91413&d=894294&f=LE",
+  "mainboard": [
+    {
+      "name": "Animate Dead",
+      "count": 3
+    },
+    {
+      "name": "Archon of Cruelty",
+      "count": 1
+    },
+    {
+      "name": "Atraxa, Grand Unifier",
+      "count": 3
+    },
+    {
+      "name": "Badlands",
+      "count": 2
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 4
+    },
+    {
+      "name": "Cabal Therapy",
+      "count": 3
+    },
+    {
+      "name": "Collective Brutality",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 4
+    },
+    {
+      "name": "Extrapolate the Impossible",
+      "count": 2
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 3
+    },
+    {
+      "name": "Griselbrand",
+      "count": 4
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 3
+    },
+    {
+      "name": "Raph & Mikey, Troublemakers",
+      "count": 2
+    },
+    {
+      "name": "Raucous Theater",
+      "count": 1
+    },
+    {
+      "name": "Reanimate",
+      "count": 4
+    },
+    {
+      "name": "Shallow Grave",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 2
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Underground Sea",
+      "count": 2
+    },
+    {
+      "name": "Unmask",
+      "count": 4
+    },
+    {
+      "name": "Valgavoth, Terror Eater",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Animate Dead",
+      "count": 1
+    },
+    {
+      "name": "Cabal Therapy",
+      "count": 1
+    },
+    {
+      "name": "Collective Brutality",
+      "count": 1
+    },
+    {
+      "name": "Harvester of Misery",
+      "count": 2
+    },
+    {
+      "name": "Hexing Squelcher",
+      "count": 2
+    },
+    {
+      "name": "Path of Peril",
+      "count": 1
+    },
+    {
+      "name": "Samut, Tyrant of Naktamun",
+      "count": 2
+    },
+    {
+      "name": "Show and Tell",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "df03700c07d1559e",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 53,
+      "G": 7,
+      "W": 3,
+      "U": 3,
+      "R": 7
+    },
+    "sourceCounts": {
+      "B": 7,
+      "R": 3,
+      "U": 2
+    },
+    "landCount": 14,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Bloodstained Mire",
+        "count": 4
+      },
+      {
+        "name": "Polluted Delta",
+        "count": 3
+      },
+      {
+        "name": "Badlands",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Valgavoth, Terror Eater"
+}

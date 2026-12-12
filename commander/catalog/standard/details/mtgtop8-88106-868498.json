@@ -1,0 +1,224 @@
+{
+  "id": "mtgtop8-88106-868498",
+  "format": "standard",
+  "name": "Naya Delirium",
+  "archetype": "Naya Delirium",
+  "colors": [
+    "G",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Break Out",
+    "Burst Lightning",
+    "Bushwhack",
+    "Dawn's Truce",
+    "Esper Origins",
+    "Fear of Missing Out",
+    "Forest",
+    "Hushwood Verge",
+    "Impractical Joke",
+    "Keen-Eyed Curator",
+    "Leatherhead, Swamp Stalker",
+    "Mountain",
+    "Multiversal Passage",
+    "Overprotect",
+    "Patchwork Beastie",
+    "Plains",
+    "Practiced Offense",
+    "Pyroclasm",
+    "Rapid Rescue",
+    "Royal Treatment",
+    "Scrapshooter",
+    "Sheltered by Ghosts",
+    "Snakeskin Veil",
+    "Soul-Guide Lantern",
+    "Starting Town",
+    "Stomping Ground",
+    "Temple Garden",
+    "Thornspire Verge",
+    "Violent Urge",
+    "Wildfire Wickerfolk"
+  ],
+  "event": "MTGO Showcase Challenge",
+  "date": "",
+  "placement": 12,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=88106&d=868498&f=ST",
+  "mainboard": [
+    {
+      "name": "Break Out",
+      "count": 4
+    },
+    {
+      "name": "Burst Lightning",
+      "count": 3
+    },
+    {
+      "name": "Bushwhack",
+      "count": 2
+    },
+    {
+      "name": "Esper Origins",
+      "count": 1
+    },
+    {
+      "name": "Fear of Missing Out",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Hushwood Verge",
+      "count": 3
+    },
+    {
+      "name": "Keen-Eyed Curator",
+      "count": 4
+    },
+    {
+      "name": "Leatherhead, Swamp Stalker",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 1
+    },
+    {
+      "name": "Overprotect",
+      "count": 1
+    },
+    {
+      "name": "Patchwork Beastie",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Practiced Offense",
+      "count": 4
+    },
+    {
+      "name": "Rapid Rescue",
+      "count": 4
+    },
+    {
+      "name": "Royal Treatment",
+      "count": 1
+    },
+    {
+      "name": "Starting Town",
+      "count": 4
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 4
+    },
+    {
+      "name": "Temple Garden",
+      "count": 2
+    },
+    {
+      "name": "Thornspire Verge",
+      "count": 4
+    },
+    {
+      "name": "Violent Urge",
+      "count": 2
+    },
+    {
+      "name": "Wildfire Wickerfolk",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dawn's Truce",
+      "count": 1
+    },
+    {
+      "name": "Impractical Joke",
+      "count": 1
+    },
+    {
+      "name": "Leatherhead, Swamp Stalker",
+      "count": 1
+    },
+    {
+      "name": "Pyroclasm",
+      "count": 3
+    },
+    {
+      "name": "Scrapshooter",
+      "count": 2
+    },
+    {
+      "name": "Sheltered by Ghosts",
+      "count": 3
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 3
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "55a532f783adb53e",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 17,
+      "G": 31,
+      "W": 4
+    },
+    "sourceCounts": {
+      "G": 14,
+      "W": 6,
+      "R": 9
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Starting Town",
+        "count": 4
+      },
+      {
+        "name": "Stomping Ground",
+        "count": 4
+      },
+      {
+        "name": "Thornspire Verge",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Leatherhead, Swamp Stalker"
+}

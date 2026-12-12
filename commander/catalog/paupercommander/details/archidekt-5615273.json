@@ -1,0 +1,484 @@
+{
+  "id": "archidekt-5615273",
+  "format": "paupercommander",
+  "name": "Eutropia the Twice-Favored - Auras",
+  "archetype": "Eutropia the Twice-Favored - Auras",
+  "colors": [
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancestral Mask",
+    "Aqueous Form",
+    "Arbor Elf",
+    "Arcane Denial",
+    "Ash Barrens",
+    "Aura Gnarlid",
+    "Azure Fleet Admiral",
+    "Bramble Elemental",
+    "Cartouche of Knowledge",
+    "Coiling Oracle",
+    "Command Tower",
+    "Deep Analysis",
+    "Desert",
+    "Echoing Truth",
+    "Eel Umbra",
+    "Eutropia the Twice-Favored",
+    "Fade Away",
+    "Fall from Favor",
+    "Favor of the Overbeing",
+    "Fertile Ground",
+    "Fists of Ironwood",
+    "Flight of Fancy",
+    "Gladecover Scout",
+    "Glorious Decay",
+    "Gnarlback Rhino",
+    "Heritage Reclamation",
+    "Infiltrator's Magemark",
+    "Into the North",
+    "Jhessian Thief",
+    "Khalni Garden",
+    "Kruphix's Insight",
+    "Lakeside Shack",
+    "Library Larcenist",
+    "Lonely Sandbar",
+    "Lórien Revealed",
+    "Nature's Lore",
+    "Omen of the Sea",
+    "Oona's Grace",
+    "Ophidian Eye",
+    "Overgrowth",
+    "Paradox Gardens",
+    "Path of Ancestry",
+    "Pick Your Poison",
+    "Ponder",
+    "Portent Tracker",
+    "Predatory Hunger",
+    "Preordain",
+    "Psychic Impetus",
+    "Quandrix Campus",
+    "Rancor",
+    "Rime Tender",
+    "Rimewood Falls",
+    "Rousing Read",
+    "Run Away Together",
+    "Saiba Cryptomancer",
+    "Sculptor of Winter",
+    "Seal of Primordium",
+    "Seal of Removal",
+    "Season of Renewal",
+    "Security Bypass",
+    "Setessan Training",
+    "Shielding Plax",
+    "Sigil of Sleep",
+    "Silhana Ledgewalker",
+    "Simic Growth Chamber",
+    "Slippery Bogle",
+    "Snake Umbra",
+    "Snow-Covered Forest",
+    "Snow-Covered Island",
+    "Stratus Walk",
+    "Tangled Islet",
+    "The Hunter Maze",
+    "The Surgical Bay",
+    "Three Visits",
+    "Tranquil Thicket",
+    "Unable to Scream",
+    "Utopia Sprawl",
+    "Voyaging Satyr",
+    "Warbriar Blessing",
+    "Wild Growth",
+    "Witness Protection",
+    "Yavimaya Enchantress"
+  ],
+  "event": "Archidekt",
+  "date": "2026-10-03",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5615273",
+  "mainboard": [
+    {
+      "name": "Ancestral Mask",
+      "count": 1
+    },
+    {
+      "name": "Aqueous Form",
+      "count": 1
+    },
+    {
+      "name": "Arbor Elf",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Aura Gnarlid",
+      "count": 1
+    },
+    {
+      "name": "Azure Fleet Admiral",
+      "count": 1
+    },
+    {
+      "name": "Bramble Elemental",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Knowledge",
+      "count": 1
+    },
+    {
+      "name": "Coiling Oracle",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Desert",
+      "count": 1
+    },
+    {
+      "name": "Echoing Truth",
+      "count": 1
+    },
+    {
+      "name": "Eel Umbra",
+      "count": 1
+    },
+    {
+      "name": "Fade Away",
+      "count": 1
+    },
+    {
+      "name": "Fall from Favor",
+      "count": 1
+    },
+    {
+      "name": "Favor of the Overbeing",
+      "count": 1
+    },
+    {
+      "name": "Fertile Ground",
+      "count": 1
+    },
+    {
+      "name": "Fists of Ironwood",
+      "count": 1
+    },
+    {
+      "name": "Flight of Fancy",
+      "count": 1
+    },
+    {
+      "name": "Gladecover Scout",
+      "count": 1
+    },
+    {
+      "name": "Glorious Decay",
+      "count": 1
+    },
+    {
+      "name": "Gnarlback Rhino",
+      "count": 1
+    },
+    {
+      "name": "Heritage Reclamation",
+      "count": 1
+    },
+    {
+      "name": "Infiltrator's Magemark",
+      "count": 1
+    },
+    {
+      "name": "Into the North",
+      "count": 1
+    },
+    {
+      "name": "Jhessian Thief",
+      "count": 1
+    },
+    {
+      "name": "Khalni Garden",
+      "count": 1
+    },
+    {
+      "name": "Kruphix's Insight",
+      "count": 1
+    },
+    {
+      "name": "Lakeside Shack",
+      "count": 1
+    },
+    {
+      "name": "Library Larcenist",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Nature's Lore",
+      "count": 1
+    },
+    {
+      "name": "Omen of the Sea",
+      "count": 1
+    },
+    {
+      "name": "Oona's Grace",
+      "count": 1
+    },
+    {
+      "name": "Ophidian Eye",
+      "count": 1
+    },
+    {
+      "name": "Overgrowth",
+      "count": 1
+    },
+    {
+      "name": "Paradox Gardens",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Pick Your Poison",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Portent Tracker",
+      "count": 1
+    },
+    {
+      "name": "Predatory Hunger",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Psychic Impetus",
+      "count": 1
+    },
+    {
+      "name": "Quandrix Campus",
+      "count": 1
+    },
+    {
+      "name": "Rancor",
+      "count": 1
+    },
+    {
+      "name": "Rime Tender",
+      "count": 1
+    },
+    {
+      "name": "Rimewood Falls",
+      "count": 1
+    },
+    {
+      "name": "Rousing Read",
+      "count": 1
+    },
+    {
+      "name": "Run Away Together",
+      "count": 1
+    },
+    {
+      "name": "Saiba Cryptomancer",
+      "count": 1
+    },
+    {
+      "name": "Sculptor of Winter",
+      "count": 1
+    },
+    {
+      "name": "Seal of Primordium",
+      "count": 1
+    },
+    {
+      "name": "Seal of Removal",
+      "count": 1
+    },
+    {
+      "name": "Season of Renewal",
+      "count": 1
+    },
+    {
+      "name": "Security Bypass",
+      "count": 1
+    },
+    {
+      "name": "Setessan Training",
+      "count": 1
+    },
+    {
+      "name": "Shielding Plax",
+      "count": 1
+    },
+    {
+      "name": "Sigil of Sleep",
+      "count": 1
+    },
+    {
+      "name": "Silhana Ledgewalker",
+      "count": 1
+    },
+    {
+      "name": "Simic Growth Chamber",
+      "count": 1
+    },
+    {
+      "name": "Slippery Bogle",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Forest",
+      "count": 12
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 8
+    },
+    {
+      "name": "Stratus Walk",
+      "count": 1
+    },
+    {
+      "name": "Tangled Islet",
+      "count": 1
+    },
+    {
+      "name": "The Hunter Maze",
+      "count": 1
+    },
+    {
+      "name": "The Surgical Bay",
+      "count": 1
+    },
+    {
+      "name": "Three Visits",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Unable to Scream",
+      "count": 1
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 1
+    },
+    {
+      "name": "Voyaging Satyr",
+      "count": 1
+    },
+    {
+      "name": "Warbriar Blessing",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    },
+    {
+      "name": "Witness Protection",
+      "count": 1
+    },
+    {
+      "name": "Yavimaya Enchantress",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Eutropia the Twice-Favored",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Auras",
+    "Enchantments",
+    "by TomWdecks"
+  ],
+  "hash": "66e9464661ed6251",
+  "viewCount": 1989,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 37,
+      "U": 34
+    },
+    "sourceCounts": {
+      "C": 2,
+      "G": 21,
+      "U": 16
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Forest",
+        "count": 12
+      },
+      {
+        "name": "Snow-Covered Island",
+        "count": 8
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 81,
+      "totalCardCount": 81,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Bramble Elemental"
+}

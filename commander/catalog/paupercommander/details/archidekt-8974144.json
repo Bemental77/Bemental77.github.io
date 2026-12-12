@@ -1,0 +1,494 @@
+{
+  "id": "archidekt-8974144",
+  "format": "paupercommander",
+  "name": "[PDH] Dimir Assassins",
+  "archetype": "[PDH] Dimir Assassins",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abnormal Endurance",
+    "Agate-Blade Assassin",
+    "Anoint with Affliction",
+    "Anticipate",
+    "Arcane Signet",
+    "Armory of Iroas",
+    "Avishkar Raceway",
+    "Bile-Vial Boggart",
+    "Blood Pact",
+    "Briarblade Adept",
+    "Cabal Ritual",
+    "Cackling Slasher",
+    "Cast Down",
+    "Command Tower",
+    "Conduit Pylons",
+    "Consult the Necrosages",
+    "Cruel Alliance",
+    "Dark Ritual",
+    "Darkblade Agent",
+    "Dead Revels",
+    "Deep Analysis",
+    "Dimir Aqueduct",
+    "Dimir Guildgate",
+    "Dimir Signet",
+    "Dismal Backwater",
+    "Doom Blade",
+    "Evolving Wilds",
+    "Explorer's Scope",
+    "Eyeblight Assassin",
+    "Fake Your Own Death",
+    "Feed the Swarm",
+    "Final-Sting Faerie",
+    "Footbottom Feast",
+    "Ghastly Demise",
+    "Gixian Skullflayer",
+    "Go for the Throat",
+    "Goggles of Night",
+    "Goldvein Pick",
+    "Guildsworn Prowler",
+    "Helm of the Ghastlord",
+    "Hermetic Study",
+    "Hired Poisoner",
+    "Hooded Assassin",
+    "Hookblade Veteran",
+    "Hullcarver",
+    "Ice Tunnel",
+    "Island",
+    "Keep Watch",
+    "Lonely Sandbar",
+    "Lurking Deadeye",
+    "Lydia Frye",
+    "Merciless Harlequin",
+    "Midnight Assassin",
+    "Mistvault Bridge",
+    "Mistwalker",
+    "Mob",
+    "Moonglove Changeling",
+    "Mothdust Changeling",
+    "Murder",
+    "Notion Rain",
+    "Opal Palace",
+    "Orzhov Euthanist",
+    "Overwhelming Remorse",
+    "Path of Ancestry",
+    "Pirate Hat",
+    "Repeat Offender",
+    "Return from Extinction",
+    "Return to Action",
+    "Rooftop Assassin",
+    "Serpent's Pass",
+    "Sinister Hideout",
+    "Snow-Covered Swamp",
+    "Soaring Seacliff",
+    "Soured Springs",
+    "Stingblade Assassin",
+    "Swamp",
+    "Thorn of the Black Rose",
+    "Thrill-Kill Assassin",
+    "Tocasia's Dig Site",
+    "Victim of Night",
+    "Viridian Longbow",
+    "Vraska's Finisher",
+    "Weed-Pruner Poplar",
+    "Widow's Bite"
+  ],
+  "event": "Archidekt",
+  "date": "2026-07-19",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/8974144",
+  "mainboard": [
+    {
+      "name": "Abnormal Endurance",
+      "count": 1
+    },
+    {
+      "name": "Agate-Blade Assassin",
+      "count": 1
+    },
+    {
+      "name": "Anoint with Affliction",
+      "count": 1
+    },
+    {
+      "name": "Anticipate",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Armory of Iroas",
+      "count": 1
+    },
+    {
+      "name": "Avishkar Raceway",
+      "count": 1
+    },
+    {
+      "name": "Bile-Vial Boggart",
+      "count": 1
+    },
+    {
+      "name": "Blood Pact",
+      "count": 1
+    },
+    {
+      "name": "Briarblade Adept",
+      "count": 1
+    },
+    {
+      "name": "Cabal Ritual",
+      "count": 1
+    },
+    {
+      "name": "Cackling Slasher",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Conduit Pylons",
+      "count": 1
+    },
+    {
+      "name": "Consult the Necrosages",
+      "count": 1
+    },
+    {
+      "name": "Cruel Alliance",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Darkblade Agent",
+      "count": 1
+    },
+    {
+      "name": "Dead Revels",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Dimir Aqueduct",
+      "count": 1
+    },
+    {
+      "name": "Dimir Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Dimir Signet",
+      "count": 1
+    },
+    {
+      "name": "Dismal Backwater",
+      "count": 1
+    },
+    {
+      "name": "Doom Blade",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Explorer's Scope",
+      "count": 1
+    },
+    {
+      "name": "Eyeblight Assassin",
+      "count": 1
+    },
+    {
+      "name": "Fake Your Own Death",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Final-Sting Faerie",
+      "count": 1
+    },
+    {
+      "name": "Footbottom Feast",
+      "count": 1
+    },
+    {
+      "name": "Ghastly Demise",
+      "count": 1
+    },
+    {
+      "name": "Gixian Skullflayer",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Goggles of Night",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Guildsworn Prowler",
+      "count": 1
+    },
+    {
+      "name": "Helm of the Ghastlord",
+      "count": 1
+    },
+    {
+      "name": "Hermetic Study",
+      "count": 1
+    },
+    {
+      "name": "Hired Poisoner",
+      "count": 1
+    },
+    {
+      "name": "Hooded Assassin",
+      "count": 1
+    },
+    {
+      "name": "Hookblade Veteran",
+      "count": 1
+    },
+    {
+      "name": "Hullcarver",
+      "count": 1
+    },
+    {
+      "name": "Ice Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Keep Watch",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Lurking Deadeye",
+      "count": 1
+    },
+    {
+      "name": "Merciless Harlequin",
+      "count": 1
+    },
+    {
+      "name": "Midnight Assassin",
+      "count": 1
+    },
+    {
+      "name": "Mistvault Bridge",
+      "count": 1
+    },
+    {
+      "name": "Mistwalker",
+      "count": 1
+    },
+    {
+      "name": "Mob",
+      "count": 1
+    },
+    {
+      "name": "Moonglove Changeling",
+      "count": 1
+    },
+    {
+      "name": "Mothdust Changeling",
+      "count": 1
+    },
+    {
+      "name": "Murder",
+      "count": 1
+    },
+    {
+      "name": "Notion Rain",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Euthanist",
+      "count": 1
+    },
+    {
+      "name": "Overwhelming Remorse",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Pirate Hat",
+      "count": 1
+    },
+    {
+      "name": "Repeat Offender",
+      "count": 1
+    },
+    {
+      "name": "Return from Extinction",
+      "count": 1
+    },
+    {
+      "name": "Return to Action",
+      "count": 1
+    },
+    {
+      "name": "Rooftop Assassin",
+      "count": 1
+    },
+    {
+      "name": "Serpent's Pass",
+      "count": 1
+    },
+    {
+      "name": "Sinister Hideout",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Swamp",
+      "count": 8
+    },
+    {
+      "name": "Soaring Seacliff",
+      "count": 1
+    },
+    {
+      "name": "Soured Springs",
+      "count": 1
+    },
+    {
+      "name": "Stingblade Assassin",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 10
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    },
+    {
+      "name": "Thrill-Kill Assassin",
+      "count": 1
+    },
+    {
+      "name": "Tocasia's Dig Site",
+      "count": 1
+    },
+    {
+      "name": "Victim of Night",
+      "count": 1
+    },
+    {
+      "name": "Viridian Longbow",
+      "count": 1
+    },
+    {
+      "name": "Vraska's Finisher",
+      "count": 1
+    },
+    {
+      "name": "Weed-Pruner Poplar",
+      "count": 1
+    },
+    {
+      "name": "Widow's Bite",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Lydia Frye",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Assassins",
+    "Budget",
+    "by Mastermind"
+  ],
+  "hash": "09e0fbedfce14956",
+  "viewCount": 1160,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 50,
+      "U": 13
+    },
+    "sourceCounts": {
+      "C": 2,
+      "B": 26,
+      "U": 11
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 10
+      },
+      {
+        "name": "Snow-Covered Swamp",
+        "count": 8
+      },
+      {
+        "name": "Avishkar Raceway",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 83,
+      "totalCardCount": 83,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Briarblade Adept"
+}

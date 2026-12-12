@@ -1,0 +1,424 @@
+{
+  "id": "archidekt-6322909",
+  "format": "paupercommander",
+  "name": "touch of death",
+  "archetype": "touch of death",
+  "colors": [
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Ambush Viper",
+    "Ankle Biter",
+    "Arbor Elf",
+    "Bite Down",
+    "Branchblight Stalker",
+    "Broken Bond",
+    "Carnivorous Canopy",
+    "Charge Through",
+    "Cliffhaven Kitesail",
+    "Cosmic Hunger",
+    "Daggerback Basilisk",
+    "Duskshell Crawler",
+    "Elvish Visionary",
+    "Escape Tunnel",
+    "Evolution Charm",
+    "Fang of Shigeki",
+    "Forest",
+    "Fyndhorn Elves",
+    "Fynn, the Fangbearer",
+    "Gift of the Viper",
+    "Gingerbread Cabin",
+    "Harrow",
+    "Horrific Assault",
+    "Ichorspit Basilisk",
+    "Ivy Elemental",
+    "Jewel-Eyed Cobra",
+    "Kodama's Reach",
+    "Lace with Moonglove",
+    "Larger Than Life",
+    "Llanowar Elves",
+    "Masked Vandal",
+    "Master's Rebuke",
+    "Nature's Claim",
+    "Nature's Lore",
+    "Outmuscle",
+    "Owlbear",
+    "Poison Dart Frog",
+    "Poison the Blade",
+    "Rabid Bite",
+    "Ram Through",
+    "Rampant Growth",
+    "Rancor",
+    "Rot Wolf",
+    "Sakura-Tribe Elder",
+    "Scale the Heights",
+    "Sedge Scorpion",
+    "Serpent-Blade Assailant",
+    "Setessan Training",
+    "Smell Fear",
+    "Snakeskin Veil",
+    "Springbloom Druid",
+    "Staggering Size",
+    "Sudden Spinnerets",
+    "Survivors' Bond",
+    "Tajuru Blightblade",
+    "Tamiyo's Safekeeping",
+    "Tangle",
+    "Taunting Elf",
+    "Thirsting Roots",
+    "Thornweald Archer",
+    "Three Visits",
+    "Toxic Scorpion",
+    "Tranquil Thicket",
+    "Tyrranax Atrocity",
+    "Urban Daggertooth",
+    "Utopia Sprawl",
+    "Viridian Betrayers",
+    "Viridian Longbow",
+    "Virulent Sliver",
+    "Wild Growth",
+    "Wildsize"
+  ],
+  "event": "Archidekt",
+  "date": "2026-10-11",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/6322909",
+  "mainboard": [
+    {
+      "name": "Ambush Viper",
+      "count": 1
+    },
+    {
+      "name": "Ankle Biter",
+      "count": 1
+    },
+    {
+      "name": "Arbor Elf",
+      "count": 1
+    },
+    {
+      "name": "Bite Down",
+      "count": 1
+    },
+    {
+      "name": "Branchblight Stalker",
+      "count": 1
+    },
+    {
+      "name": "Broken Bond",
+      "count": 1
+    },
+    {
+      "name": "Carnivorous Canopy",
+      "count": 1
+    },
+    {
+      "name": "Charge Through",
+      "count": 1
+    },
+    {
+      "name": "Cliffhaven Kitesail",
+      "count": 1
+    },
+    {
+      "name": "Cosmic Hunger",
+      "count": 1
+    },
+    {
+      "name": "Daggerback Basilisk",
+      "count": 1
+    },
+    {
+      "name": "Duskshell Crawler",
+      "count": 1
+    },
+    {
+      "name": "Elvish Visionary",
+      "count": 1
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Evolution Charm",
+      "count": 1
+    },
+    {
+      "name": "Fang of Shigeki",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 30
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 1
+    },
+    {
+      "name": "Gift of the Viper",
+      "count": 1
+    },
+    {
+      "name": "Gingerbread Cabin",
+      "count": 1
+    },
+    {
+      "name": "Harrow",
+      "count": 1
+    },
+    {
+      "name": "Horrific Assault",
+      "count": 1
+    },
+    {
+      "name": "Ichorspit Basilisk",
+      "count": 1
+    },
+    {
+      "name": "Ivy Elemental",
+      "count": 1
+    },
+    {
+      "name": "Jewel-Eyed Cobra",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Lace with Moonglove",
+      "count": 1
+    },
+    {
+      "name": "Larger Than Life",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 1
+    },
+    {
+      "name": "Master's Rebuke",
+      "count": 1
+    },
+    {
+      "name": "Nature's Claim",
+      "count": 1
+    },
+    {
+      "name": "Nature's Lore",
+      "count": 1
+    },
+    {
+      "name": "Outmuscle",
+      "count": 1
+    },
+    {
+      "name": "Owlbear",
+      "count": 1
+    },
+    {
+      "name": "Poison Dart Frog",
+      "count": 1
+    },
+    {
+      "name": "Poison the Blade",
+      "count": 1
+    },
+    {
+      "name": "Rabid Bite",
+      "count": 1
+    },
+    {
+      "name": "Ram Through",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Rancor",
+      "count": 1
+    },
+    {
+      "name": "Rot Wolf",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Scale the Heights",
+      "count": 1
+    },
+    {
+      "name": "Sedge Scorpion",
+      "count": 1
+    },
+    {
+      "name": "Serpent-Blade Assailant",
+      "count": 1
+    },
+    {
+      "name": "Setessan Training",
+      "count": 1
+    },
+    {
+      "name": "Smell Fear",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Springbloom Druid",
+      "count": 1
+    },
+    {
+      "name": "Staggering Size",
+      "count": 1
+    },
+    {
+      "name": "Sudden Spinnerets",
+      "count": 1
+    },
+    {
+      "name": "Survivors' Bond",
+      "count": 1
+    },
+    {
+      "name": "Tajuru Blightblade",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Tangle",
+      "count": 1
+    },
+    {
+      "name": "Taunting Elf",
+      "count": 1
+    },
+    {
+      "name": "Thirsting Roots",
+      "count": 1
+    },
+    {
+      "name": "Thornweald Archer",
+      "count": 1
+    },
+    {
+      "name": "Three Visits",
+      "count": 1
+    },
+    {
+      "name": "Toxic Scorpion",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Tyrranax Atrocity",
+      "count": 1
+    },
+    {
+      "name": "Urban Daggertooth",
+      "count": 1
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 1
+    },
+    {
+      "name": "Viridian Betrayers",
+      "count": 1
+    },
+    {
+      "name": "Viridian Longbow",
+      "count": 1
+    },
+    {
+      "name": "Virulent Sliver",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    },
+    {
+      "name": "Wildsize",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Fynn, the Fangbearer",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Deathtouch",
+    "Infect",
+    "by schnuppepuppe"
+  ],
+  "hash": "b44380eabb32a14e",
+  "viewCount": 1195,
+  "manaProfile": {
+    "colors": [
+      "G"
+    ],
+    "pipCounts": {
+      "G": 68
+    },
+    "sourceCounts": {
+      "G": 32
+    },
+    "landCount": 33,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 30
+      },
+      {
+        "name": "Escape Tunnel",
+        "count": 1
+      },
+      {
+        "name": "Gingerbread Cabin",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 70,
+      "totalCardCount": 70,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Owlbear"
+}

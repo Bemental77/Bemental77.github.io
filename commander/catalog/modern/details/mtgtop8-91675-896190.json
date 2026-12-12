@@ -1,0 +1,199 @@
+{
+  "id": "mtgtop8-91675-896190",
+  "format": "modern",
+  "name": "UR Aggro",
+  "archetype": "UR Aggro",
+  "colors": [
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-major-events"
+  ],
+  "cardNames": [
+    "Arid Mesa",
+    "Bloodstained Mire",
+    "Consign to Memory",
+    "Cori-Steel Cutter",
+    "Dragon's Rage Channeler",
+    "Expressive Iteration",
+    "Heritage Reclamation",
+    "Lava Dart",
+    "Lightning Bolt",
+    "Mishra's Bauble",
+    "Mountain",
+    "Mutagenic Growth",
+    "Obsidian Charmaw",
+    "Pompous Battlemage",
+    "Preordain",
+    "Scalding Tarn",
+    "Slickshot Show-Off",
+    "Spell Snare",
+    "Steam Vents",
+    "Stomping Ground",
+    "Surgical Extraction",
+    "Thundering Falls",
+    "Unholy Heat",
+    "Violent Urge",
+    "Wooded Foothills"
+  ],
+  "event": "Champions Cup Final @ BIG MAGIC (Yokohama, Japan)",
+  "date": "2026-10-03",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91675&d=896190&f=MO",
+  "mainboard": [
+    {
+      "name": "Arid Mesa",
+      "count": 2
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 3
+    },
+    {
+      "name": "Cori-Steel Cutter",
+      "count": 4
+    },
+    {
+      "name": "Dragon's Rage Channeler",
+      "count": 4
+    },
+    {
+      "name": "Expressive Iteration",
+      "count": 4
+    },
+    {
+      "name": "Lava Dart",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 3
+    },
+    {
+      "name": "Mutagenic Growth",
+      "count": 4
+    },
+    {
+      "name": "Pompous Battlemage",
+      "count": 4
+    },
+    {
+      "name": "Preordain",
+      "count": 4
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 3
+    },
+    {
+      "name": "Slickshot Show-Off",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 3
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 1
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Violent Urge",
+      "count": 2
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Heritage Reclamation",
+      "count": 2
+    },
+    {
+      "name": "Obsidian Charmaw",
+      "count": 2
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 2
+    },
+    {
+      "name": "Unholy Heat",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "51c8d99dc1cb5721",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 34,
+      "U": 8,
+      "G": 4
+    },
+    "sourceCounts": {
+      "R": 8,
+      "U": 4,
+      "G": 1
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Bloodstained Mire",
+        "count": 3
+      },
+      {
+        "name": "Mountain",
+        "count": 3
+      },
+      {
+        "name": "Scalding Tarn",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Cori-Steel Cutter"
+}

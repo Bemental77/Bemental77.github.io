@@ -1,0 +1,585 @@
+{
+  "id": "mtgtop8-90006-883148",
+  "format": "commander",
+  "name": "Nick Fury, Agent of S.H.I.E.L.D.",
+  "archetype": "Nick Fury, Agent of S.H.I.E.L.D.",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-major-events"
+  ],
+  "cardNames": [
+    "Ad Nauseam",
+    "An Offer You Can't Refuse",
+    "Ancient Tomb",
+    "Arcane Signet",
+    "Badlands",
+    "Bayou",
+    "Beseech the Mirror",
+    "Birds of Paradise",
+    "Blood Pet",
+    "Bloodstained Mire",
+    "Borne Upon a Wind",
+    "Brain Freeze",
+    "Cabal Ritual",
+    "Chain of Vapor",
+    "Chancellor of the Tangle",
+    "Chrome Mox",
+    "City of Brass",
+    "City of Traitors",
+    "Command Tower",
+    "Crimson Kobolds",
+    "Crop Rotation",
+    "Culling the Weak",
+    "Dark Ritual",
+    "Demonic Consultation",
+    "Demonic Tutor",
+    "Desperate Ritual",
+    "Diabolic Intent",
+    "Elvish Spirit Guide",
+    "Emerald Charm",
+    "Emergence Zone",
+    "Enlightened Tutor",
+    "Final Fortune",
+    "Flare of Duplication",
+    "Forbidden Orchard",
+    "Gamble",
+    "Gemstone Caverns",
+    "Gemstone Mine",
+    "Gitaxian Probe",
+    "Goldhound",
+    "Grabby Giant",
+    "Grim Monolith",
+    "Grinding Station",
+    "High Fae Trickster",
+    "Imperial Seal",
+    "Infernal Plunge",
+    "Jeska's Will",
+    "Kobolds of Kher Keep",
+    "Last Chance",
+    "Leyline of Anticipation",
+    "Lion's Eye Diamond",
+    "Lotus Petal",
+    "Mana Confluence",
+    "Mana Vault",
+    "Manamorphose",
+    "Marsh Flats",
+    "Memnite",
+    "Mental Misstep",
+    "Mox Amber",
+    "Mox Diamond",
+    "Mox Opal",
+    "Mystical Tutor",
+    "Necrodominance",
+    "Necrologia",
+    "Necropotence",
+    "Nick Fury, Agent of S.H.I.E.L.D.",
+    "Noxious Revival",
+    "Open the Omenpaths",
+    "Pact of Negation",
+    "Peat Bog",
+    "Phyrexian Tower",
+    "Plateau",
+    "Polluted Delta",
+    "Pyretic Ritual",
+    "Quicksilver, Brash Blur",
+    "Ragavan, Nimble Pilferer",
+    "Rain of Filth",
+    "Rite of Flame",
+    "Rograkh, Son of Rohgahh",
+    "Scheming Symmetry",
+    "Scrubland",
+    "Seething Song",
+    "Simian Spirit Guide",
+    "Sol Ring",
+    "Starting Town",
+    "Strike It Rich",
+    "Summoner's Pact",
+    "Tainted Pact",
+    "Thassa's Oracle",
+    "Tinder Wall",
+    "Underground Sea",
+    "Underworld Breach",
+    "Valley Floodcaller",
+    "Vampiric Tutor",
+    "Verdant Catacombs",
+    "Volcanic Island",
+    "Warrior's Oath",
+    "Wheel of Fortune",
+    "Wild Cantor",
+    "Wishclaw Talisman",
+    "Young Red Dragon"
+  ],
+  "event": "Breach the Bay 2 Redemption Event - Merlion Games @ San Mateo Convention Center (San Mateo, CA)",
+  "date": "2026-08-23",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90006&d=883148&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Ad Nauseam",
+      "count": 1
+    },
+    {
+      "name": "An Offer You Can't Refuse",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Badlands",
+      "count": 1
+    },
+    {
+      "name": "Bayou",
+      "count": 1
+    },
+    {
+      "name": "Beseech the Mirror",
+      "count": 1
+    },
+    {
+      "name": "Birds of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Blood Pet",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 1
+    },
+    {
+      "name": "Borne Upon a Wind",
+      "count": 1
+    },
+    {
+      "name": "Brain Freeze",
+      "count": 1
+    },
+    {
+      "name": "Cabal Ritual",
+      "count": 1
+    },
+    {
+      "name": "Chain of Vapor",
+      "count": 1
+    },
+    {
+      "name": "Chancellor of the Tangle",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "City of Brass",
+      "count": 1
+    },
+    {
+      "name": "City of Traitors",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Crimson Kobolds",
+      "count": 1
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 1
+    },
+    {
+      "name": "Culling the Weak",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Demonic Consultation",
+      "count": 1
+    },
+    {
+      "name": "Demonic Tutor",
+      "count": 1
+    },
+    {
+      "name": "Desperate Ritual",
+      "count": 1
+    },
+    {
+      "name": "Diabolic Intent",
+      "count": 1
+    },
+    {
+      "name": "Elvish Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Emerald Charm",
+      "count": 1
+    },
+    {
+      "name": "Emergence Zone",
+      "count": 1
+    },
+    {
+      "name": "Enlightened Tutor",
+      "count": 1
+    },
+    {
+      "name": "Final Fortune",
+      "count": 1
+    },
+    {
+      "name": "Flare of Duplication",
+      "count": 1
+    },
+    {
+      "name": "Forbidden Orchard",
+      "count": 1
+    },
+    {
+      "name": "Gamble",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Mine",
+      "count": 1
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Goldhound",
+      "count": 1
+    },
+    {
+      "name": "Grabby Giant",
+      "count": 1
+    },
+    {
+      "name": "Grim Monolith",
+      "count": 1
+    },
+    {
+      "name": "Grinding Station",
+      "count": 1
+    },
+    {
+      "name": "High Fae Trickster",
+      "count": 1
+    },
+    {
+      "name": "Imperial Seal",
+      "count": 1
+    },
+    {
+      "name": "Infernal Plunge",
+      "count": 1
+    },
+    {
+      "name": "Jeska's Will",
+      "count": 1
+    },
+    {
+      "name": "Kobolds of Kher Keep",
+      "count": 1
+    },
+    {
+      "name": "Last Chance",
+      "count": 1
+    },
+    {
+      "name": "Leyline of Anticipation",
+      "count": 1
+    },
+    {
+      "name": "Lion's Eye Diamond",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mana Confluence",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Manamorphose",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Memnite",
+      "count": 1
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Mox Amber",
+      "count": 1
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 1
+    },
+    {
+      "name": "Mystical Tutor",
+      "count": 1
+    },
+    {
+      "name": "Necrodominance",
+      "count": 1
+    },
+    {
+      "name": "Necrologia",
+      "count": 1
+    },
+    {
+      "name": "Necropotence",
+      "count": 1
+    },
+    {
+      "name": "Noxious Revival",
+      "count": 1
+    },
+    {
+      "name": "Open the Omenpaths",
+      "count": 1
+    },
+    {
+      "name": "Pact of Negation",
+      "count": 1
+    },
+    {
+      "name": "Peat Bog",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Tower",
+      "count": 1
+    },
+    {
+      "name": "Plateau",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Pyretic Ritual",
+      "count": 1
+    },
+    {
+      "name": "Quicksilver, Brash Blur",
+      "count": 1
+    },
+    {
+      "name": "Ragavan, Nimble Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Rain of Filth",
+      "count": 1
+    },
+    {
+      "name": "Rite of Flame",
+      "count": 1
+    },
+    {
+      "name": "Rograkh, Son of Rohgahh",
+      "count": 1
+    },
+    {
+      "name": "Scheming Symmetry",
+      "count": 1
+    },
+    {
+      "name": "Scrubland",
+      "count": 1
+    },
+    {
+      "name": "Seething Song",
+      "count": 1
+    },
+    {
+      "name": "Simian Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Starting Town",
+      "count": 1
+    },
+    {
+      "name": "Strike It Rich",
+      "count": 1
+    },
+    {
+      "name": "Summoner's Pact",
+      "count": 1
+    },
+    {
+      "name": "Tainted Pact",
+      "count": 1
+    },
+    {
+      "name": "Thassa's Oracle",
+      "count": 1
+    },
+    {
+      "name": "Tinder Wall",
+      "count": 1
+    },
+    {
+      "name": "Underground Sea",
+      "count": 1
+    },
+    {
+      "name": "Underworld Breach",
+      "count": 1
+    },
+    {
+      "name": "Valley Floodcaller",
+      "count": 1
+    },
+    {
+      "name": "Vampiric Tutor",
+      "count": 1
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 1
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 1
+    },
+    {
+      "name": "Warrior's Oath",
+      "count": 1
+    },
+    {
+      "name": "Wheel of Fortune",
+      "count": 1
+    },
+    {
+      "name": "Wild Cantor",
+      "count": 1
+    },
+    {
+      "name": "Wishclaw Talisman",
+      "count": 1
+    },
+    {
+      "name": "Young Red Dragon",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Nick Fury, Agent of S.H.I.E.L.D.",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "bbeb061491b466d2",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 26,
+      "U": 13,
+      "G": 11,
+      "R": 29,
+      "W": 1
+    },
+    "sourceCounts": {
+      "C": 4,
+      "B": 6,
+      "R": 3,
+      "G": 1,
+      "W": 2,
+      "U": 2
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 1
+      },
+      {
+        "name": "Badlands",
+        "count": 1
+      },
+      {
+        "name": "Bayou",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 99,
+      "totalCardCount": 99,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Chancellor of the Tangle"
+}

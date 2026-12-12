@@ -1,0 +1,185 @@
+{
+  "id": "mtgtop8-91624-895794",
+  "format": "pauper",
+  "name": "Mono Black Sacrifice",
+  "archetype": "Mono Black Sacrifice",
+  "colors": [
+    "B",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events",
+    "last-major-events",
+    "mono-color"
+  ],
+  "cardNames": [
+    "Accursed Marauder",
+    "Apostle's Blessing",
+    "Barren Moor",
+    "Bloodthrone Vampire",
+    "Carrion Feeder",
+    "Drown in Sorrow",
+    "Infestation Sage",
+    "Mesmeric Fiend",
+    "Mortician Beetle",
+    "Nested Shambler",
+    "Nezumi Linkbreaker",
+    "Nihil Spellbomb",
+    "Rite of Consumption",
+    "Rotten Reunion",
+    "Shambling Ghast",
+    "Snuff Out",
+    "Spinning Darkness",
+    "Supernatural Stamina",
+    "Swamp",
+    "Tragic Slip",
+    "Unearth",
+    "Vampiric Link"
+  ],
+  "event": "PauperNATION - the 300 @ Lyon (France)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91624&d=895794&f=PAU",
+  "mainboard": [
+    {
+      "name": "Accursed Marauder",
+      "count": 2
+    },
+    {
+      "name": "Apostle's Blessing",
+      "count": 2
+    },
+    {
+      "name": "Barren Moor",
+      "count": 2
+    },
+    {
+      "name": "Bloodthrone Vampire",
+      "count": 4
+    },
+    {
+      "name": "Carrion Feeder",
+      "count": 4
+    },
+    {
+      "name": "Infestation Sage",
+      "count": 4
+    },
+    {
+      "name": "Mesmeric Fiend",
+      "count": 2
+    },
+    {
+      "name": "Mortician Beetle",
+      "count": 4
+    },
+    {
+      "name": "Nested Shambler",
+      "count": 4
+    },
+    {
+      "name": "Nezumi Linkbreaker",
+      "count": 4
+    },
+    {
+      "name": "Rite of Consumption",
+      "count": 2
+    },
+    {
+      "name": "Shambling Ghast",
+      "count": 4
+    },
+    {
+      "name": "Supernatural Stamina",
+      "count": 3
+    },
+    {
+      "name": "Swamp",
+      "count": 15
+    },
+    {
+      "name": "Unearth",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Accursed Marauder",
+      "count": 1
+    },
+    {
+      "name": "Drown in Sorrow",
+      "count": 2
+    },
+    {
+      "name": "Mesmeric Fiend",
+      "count": 1
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Rotten Reunion",
+      "count": 2
+    },
+    {
+      "name": "Snuff Out",
+      "count": 2
+    },
+    {
+      "name": "Spinning Darkness",
+      "count": 2
+    },
+    {
+      "name": "Tragic Slip",
+      "count": 2
+    },
+    {
+      "name": "Vampiric Link",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "135e117e1115e193",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 41,
+      "W": 2
+    },
+    "sourceCounts": {
+      "B": 17
+    },
+    "landCount": 17,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 15
+      },
+      {
+        "name": "Barren Moor",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 15,
+      "totalCardCount": 15,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Bloodthrone Vampire"
+}

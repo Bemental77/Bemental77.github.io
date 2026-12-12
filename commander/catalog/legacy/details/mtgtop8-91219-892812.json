@@ -1,0 +1,250 @@
+{
+  "id": "mtgtop8-91219-892812",
+  "format": "legacy",
+  "name": "Bello Beans",
+  "archetype": "Bello Beans",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Bayou",
+    "Bello, Bard of the Brambles",
+    "Brainstorm",
+    "Carpet of Flowers",
+    "Consign to Memory",
+    "Flooded Strand",
+    "Force of Negation",
+    "Force of Will",
+    "Forth Eorlingas!",
+    "Geist of Saint Traft",
+    "Lavinia, Azorius Renegade",
+    "Leyline Binding",
+    "Leyline of the Guildpact",
+    "Meticulous Archive",
+    "Misty Rainforest",
+    "Ponder",
+    "Pyroblast",
+    "Quantum Riddler",
+    "Rest in Peace",
+    "Savannah",
+    "Scion of Draco",
+    "Scrubland",
+    "Snow-Covered Island",
+    "Snow-Covered Plains",
+    "Stony Silence",
+    "Swords to Plowshares",
+    "Taiga",
+    "Tropical Island",
+    "Tundra",
+    "Underground Sea",
+    "Up the Beanstalk",
+    "Volcanic Island",
+    "Wrath of the Skies",
+    "Xander's Lounge"
+  ],
+  "event": "Haarlem Night 39 @ Spellenhuis (Haarlem, Netherlands)",
+  "date": "",
+  "placement": 7,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91219&d=892812&f=LE",
+  "mainboard": [
+    {
+      "name": "Bayou",
+      "count": 1
+    },
+    {
+      "name": "Bello, Bard of the Brambles",
+      "count": 2
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Geist of Saint Traft",
+      "count": 1
+    },
+    {
+      "name": "Leyline Binding",
+      "count": 4
+    },
+    {
+      "name": "Leyline of the Guildpact",
+      "count": 4
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 4
+    },
+    {
+      "name": "Ponder",
+      "count": 3
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 4
+    },
+    {
+      "name": "Savannah",
+      "count": 1
+    },
+    {
+      "name": "Scion of Draco",
+      "count": 4
+    },
+    {
+      "name": "Scrubland",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Plains",
+      "count": 1
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 4
+    },
+    {
+      "name": "Taiga",
+      "count": 1
+    },
+    {
+      "name": "Tropical Island",
+      "count": 1
+    },
+    {
+      "name": "Tundra",
+      "count": 1
+    },
+    {
+      "name": "Underground Sea",
+      "count": 1
+    },
+    {
+      "name": "Up the Beanstalk",
+      "count": 4
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 1
+    },
+    {
+      "name": "Xander's Lounge",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Carpet of Flowers",
+      "count": 2
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Forth Eorlingas!",
+      "count": 1
+    },
+    {
+      "name": "Lavinia, Azorius Renegade",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 2
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 2
+    },
+    {
+      "name": "Stony Silence",
+      "count": 1
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "4cf139c306e8f66b",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 6,
+      "G": 22,
+      "U": 32,
+      "W": 13,
+      "B": 4
+    },
+    "sourceCounts": {
+      "B": 3,
+      "G": 4,
+      "U": 6,
+      "W": 5,
+      "R": 2
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Misty Rainforest",
+        "count": 4
+      },
+      {
+        "name": "Bayou",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 26,
+      "totalCardCount": 26,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Scion of Draco"
+}

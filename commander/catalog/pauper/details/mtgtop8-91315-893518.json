@@ -1,0 +1,211 @@
+{
+  "id": "mtgtop8-91315-893518",
+  "format": "pauper",
+  "name": "4c Affinity",
+  "archetype": "4c Affinity",
+  "colors": [
+    "B",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Den",
+    "Blood Fountain",
+    "Breath Weapon",
+    "Cryogen Relic",
+    "Drossforge Bridge",
+    "Extract a Confession",
+    "Galvanic Blast",
+    "Giant's Boulder",
+    "Glint Hawk",
+    "Great Furnace",
+    "Hydroblast",
+    "Krark-Clan Shaman",
+    "Makeshift Munitions",
+    "Mistvault Bridge",
+    "Myr Enforcer",
+    "Nihil Spellbomb",
+    "Pyroblast",
+    "Razortide Bridge",
+    "Reckoner's Bargain",
+    "Refurbished Familiar",
+    "Seat of the Synod",
+    "Thoughtcast",
+    "Tithing Blade",
+    "Utrom Monitor",
+    "Vandalblast",
+    "Vault of Whispers"
+  ],
+  "event": "APS Autumn Tournament @ Magic Mansion (Wolfsburg, Germany)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91315&d=893518&f=PAU",
+  "mainboard": [
+    {
+      "name": "Ancient Den",
+      "count": 3
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 2
+    },
+    {
+      "name": "Cryogen Relic",
+      "count": 4
+    },
+    {
+      "name": "Drossforge Bridge",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Blast",
+      "count": 4
+    },
+    {
+      "name": "Giant's Boulder",
+      "count": 4
+    },
+    {
+      "name": "Glint Hawk",
+      "count": 4
+    },
+    {
+      "name": "Great Furnace",
+      "count": 3
+    },
+    {
+      "name": "Makeshift Munitions",
+      "count": 1
+    },
+    {
+      "name": "Mistvault Bridge",
+      "count": 3
+    },
+    {
+      "name": "Myr Enforcer",
+      "count": 4
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 2
+    },
+    {
+      "name": "Razortide Bridge",
+      "count": 1
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 4
+    },
+    {
+      "name": "Refurbished Familiar",
+      "count": 4
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 4
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 4
+    },
+    {
+      "name": "Tithing Blade",
+      "count": 1
+    },
+    {
+      "name": "Utrom Monitor",
+      "count": 3
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Breath Weapon",
+      "count": 1
+    },
+    {
+      "name": "Extract a Confession",
+      "count": 2
+    },
+    {
+      "name": "Hydroblast",
+      "count": 4
+    },
+    {
+      "name": "Krark-Clan Shaman",
+      "count": 2
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 4
+    },
+    {
+      "name": "Vandalblast",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "381c4b8c147999b9",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 11,
+      "U": 11,
+      "R": 5,
+      "W": 4
+    },
+    "sourceCounts": {
+      "W": 4,
+      "B": 8,
+      "R": 4,
+      "U": 8
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "B",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Seat of the Synod",
+        "count": 4
+      },
+      {
+        "name": "Vault of Whispers",
+        "count": 4
+      },
+      {
+        "name": "Ancient Den",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Myr Enforcer"
+}

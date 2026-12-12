@@ -1,0 +1,417 @@
+{
+  "id": "archidekt-7008704",
+  "format": "paupercommander",
+  "name": "Zada, PDH",
+  "archetype": "Zada, PDH",
+  "colors": [
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Accelerate",
+    "Antagonize",
+    "Assault Strobe",
+    "Balduvian Rage",
+    "Barge In",
+    "Blindblast",
+    "Boiling Blood",
+    "Brute Strength",
+    "Crimson Kobolds",
+    "Crimson Wisps",
+    "Crookshank Kobolds",
+    "Daring Discovery",
+    "Desert of the Fervent",
+    "Downhill Charge",
+    "Dragon Fodder",
+    "Dwarven Mine",
+    "Emrakul's Hatcher",
+    "Enthusiastic Study",
+    "Faithless Looting",
+    "Felonious Rage",
+    "Fists of Flame",
+    "Flick a Coin",
+    "Forbidden Friendship",
+    "Forgotten Cave",
+    "Ghirapur Gearcrafter",
+    "Goblin Champion",
+    "Goblin Chirurgeon",
+    "Goblin Matron",
+    "Goblin War Party",
+    "Goblin Wizardry",
+    "Gravitic Punch",
+    "Infernal Plunge",
+    "Infuriate",
+    "Kick in the Door",
+    "Kiln Fiend",
+    "Krenko's Command",
+    "Lightning Bolt",
+    "Make Mischief",
+    "Mana Geyser",
+    "Molten Birth",
+    "Mountain",
+    "Ornithopter",
+    "Ornithopter of Paradise",
+    "Otherworldly Outburst",
+    "Panic",
+    "Phyrexian Walker",
+    "Pyretic Ritual",
+    "Raking Claws",
+    "Ral's Reinforcements",
+    "Rally at the Hornburg",
+    "Raze the Effigy",
+    "Reckless Charge",
+    "Run Amok",
+    "Samut's Sprint",
+    "Sandstone Needle",
+    "Simian Spirit Guide",
+    "Skirk Prospector",
+    "Smoldering Crater",
+    "Soul's Fire",
+    "Spawning Breath",
+    "Springleaf Drum",
+    "Stolen Vitality",
+    "Stun",
+    "Sudden Breakthrough",
+    "Temur Battle Rage",
+    "The Chase Is On",
+    "Titan's Strength",
+    "Whirling Strike",
+    "Witch's Mark",
+    "Zada, Hedron Grinder"
+  ],
+  "event": "Archidekt",
+  "date": "2024-03-24",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/7008704",
+  "mainboard": [
+    {
+      "name": "Accelerate",
+      "count": 1
+    },
+    {
+      "name": "Antagonize",
+      "count": 1
+    },
+    {
+      "name": "Assault Strobe",
+      "count": 1
+    },
+    {
+      "name": "Balduvian Rage",
+      "count": 1
+    },
+    {
+      "name": "Barge In",
+      "count": 1
+    },
+    {
+      "name": "Blindblast",
+      "count": 1
+    },
+    {
+      "name": "Boiling Blood",
+      "count": 1
+    },
+    {
+      "name": "Brute Strength",
+      "count": 1
+    },
+    {
+      "name": "Crimson Kobolds",
+      "count": 1
+    },
+    {
+      "name": "Crimson Wisps",
+      "count": 1
+    },
+    {
+      "name": "Crookshank Kobolds",
+      "count": 1
+    },
+    {
+      "name": "Daring Discovery",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Fervent",
+      "count": 1
+    },
+    {
+      "name": "Downhill Charge",
+      "count": 1
+    },
+    {
+      "name": "Dragon Fodder",
+      "count": 1
+    },
+    {
+      "name": "Dwarven Mine",
+      "count": 1
+    },
+    {
+      "name": "Emrakul's Hatcher",
+      "count": 1
+    },
+    {
+      "name": "Enthusiastic Study",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Felonious Rage",
+      "count": 1
+    },
+    {
+      "name": "Fists of Flame",
+      "count": 1
+    },
+    {
+      "name": "Flick a Coin",
+      "count": 1
+    },
+    {
+      "name": "Forbidden Friendship",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Ghirapur Gearcrafter",
+      "count": 1
+    },
+    {
+      "name": "Goblin Champion",
+      "count": 1
+    },
+    {
+      "name": "Goblin Chirurgeon",
+      "count": 1
+    },
+    {
+      "name": "Goblin Matron",
+      "count": 1
+    },
+    {
+      "name": "Goblin War Party",
+      "count": 1
+    },
+    {
+      "name": "Goblin Wizardry",
+      "count": 1
+    },
+    {
+      "name": "Gravitic Punch",
+      "count": 1
+    },
+    {
+      "name": "Infernal Plunge",
+      "count": 1
+    },
+    {
+      "name": "Infuriate",
+      "count": 1
+    },
+    {
+      "name": "Kick in the Door",
+      "count": 1
+    },
+    {
+      "name": "Kiln Fiend",
+      "count": 1
+    },
+    {
+      "name": "Krenko's Command",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Make Mischief",
+      "count": 1
+    },
+    {
+      "name": "Mana Geyser",
+      "count": 1
+    },
+    {
+      "name": "Molten Birth",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 31
+    },
+    {
+      "name": "Ornithopter",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Otherworldly Outburst",
+      "count": 1
+    },
+    {
+      "name": "Panic",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Walker",
+      "count": 1
+    },
+    {
+      "name": "Pyretic Ritual",
+      "count": 1
+    },
+    {
+      "name": "Raking Claws",
+      "count": 1
+    },
+    {
+      "name": "Ral's Reinforcements",
+      "count": 1
+    },
+    {
+      "name": "Rally at the Hornburg",
+      "count": 1
+    },
+    {
+      "name": "Raze the Effigy",
+      "count": 1
+    },
+    {
+      "name": "Reckless Charge",
+      "count": 1
+    },
+    {
+      "name": "Run Amok",
+      "count": 1
+    },
+    {
+      "name": "Samut's Sprint",
+      "count": 1
+    },
+    {
+      "name": "Sandstone Needle",
+      "count": 1
+    },
+    {
+      "name": "Simian Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Skirk Prospector",
+      "count": 1
+    },
+    {
+      "name": "Smoldering Crater",
+      "count": 1
+    },
+    {
+      "name": "Soul's Fire",
+      "count": 1
+    },
+    {
+      "name": "Spawning Breath",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Stolen Vitality",
+      "count": 1
+    },
+    {
+      "name": "Stun",
+      "count": 1
+    },
+    {
+      "name": "Sudden Breakthrough",
+      "count": 1
+    },
+    {
+      "name": "Temur Battle Rage",
+      "count": 1
+    },
+    {
+      "name": "The Chase Is On",
+      "count": 1
+    },
+    {
+      "name": "Titan's Strength",
+      "count": 1
+    },
+    {
+      "name": "Whirling Strike",
+      "count": 1
+    },
+    {
+      "name": "Witch's Mark",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Zada, Hedron Grinder",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by chicopollo"
+  ],
+  "hash": "50cdc5609d25ce17",
+  "viewCount": 1090,
+  "manaProfile": {
+    "colors": [
+      "R"
+    ],
+    "pipCounts": {
+      "R": 59
+    },
+    "sourceCounts": {
+      "R": 36
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 31
+      },
+      {
+        "name": "Desert of the Fervent",
+        "count": 1
+      },
+      {
+        "name": "Dwarven Mine",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 69,
+      "totalCardCount": 69,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Daring Discovery"
+}

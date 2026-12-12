@@ -1,0 +1,460 @@
+{
+  "id": "archidekt-5118139",
+  "format": "paupercommander",
+  "name": "[PDH] Gut, Token Soul Leader",
+  "archetype": "[PDH] Gut, Token Soul Leader",
+  "colors": [
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Abraded Bluffs",
+    "Act of Treason",
+    "Answered Prayers",
+    "Barrage of Boulders",
+    "Belligerent Guest",
+    "Bloody Betrayal",
+    "Boros Signet",
+    "Charge of the Mites",
+    "Commander's Sphere",
+    "Conduit Pylons",
+    "Cosmotronic Wave",
+    "Crash Through",
+    "Crawling Chorus",
+    "Crystal Grotto",
+    "Doomed Traveler",
+    "Drifting Meadow",
+    "Escape Tunnel",
+    "Family Reunion",
+    "Filigree Familiar",
+    "Fire Diamond",
+    "Flayer Husk",
+    "Forgotten Cave",
+    "Fortifying Provisions",
+    "Gather the Townsfolk",
+    "Gnawing Crescendo",
+    "Goldvein Pick",
+    "Gut, True Soul Zealot",
+    "Harried Spearguard",
+    "Hazardous Blast",
+    "Holy Cow",
+    "Ichor Wellspring",
+    "Impulsive Pilferer",
+    "Inspiring Leader",
+    "Krenko's Command",
+    "Lembas",
+    "Marble Diamond",
+    "Martial Impetus",
+    "Master's Call",
+    "Mind Stone",
+    "Mogg War Marshal",
+    "Mountain",
+    "Mycosynth Wellspring",
+    "Nimblewright Schematic",
+    "Novice Inspector",
+    "Opal Palace",
+    "Pack's Betrayal",
+    "Panicked Altisaur",
+    "Patron of the Arts",
+    "Pegasus Guardian",
+    "Plains",
+    "Planar Disruption",
+    "Prized Statue",
+    "Promising Vein",
+    "Raise the Alarm",
+    "Ral's Reinforcements",
+    "Rapacious Dragon",
+    "Ratcatcher Trainee",
+    "Recommission",
+    "Repel the Vile",
+    "Return Triumphant",
+    "Rootborn Defenses",
+    "Secluded Steppe",
+    "Seething Song",
+    "Settle Beyond Reality",
+    "Shackles of Treachery",
+    "Shiny Impetus",
+    "Smoldering Crater",
+    "Sunder the Gateway",
+    "Sylvok Lifestaff",
+    "Tentative Connection",
+    "The Shattered States Era",
+    "Thraben Inspector",
+    "Thrill of Possibility",
+    "Tinker's Tote",
+    "You're Confronted by Robbers"
+  ],
+  "event": "Archidekt",
+  "date": "2024-06-11",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5118139",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Abraded Bluffs",
+      "count": 1
+    },
+    {
+      "name": "Act of Treason",
+      "count": 1
+    },
+    {
+      "name": "Answered Prayers",
+      "count": 1
+    },
+    {
+      "name": "Barrage of Boulders",
+      "count": 1
+    },
+    {
+      "name": "Belligerent Guest",
+      "count": 1
+    },
+    {
+      "name": "Bloody Betrayal",
+      "count": 1
+    },
+    {
+      "name": "Boros Signet",
+      "count": 1
+    },
+    {
+      "name": "Charge of the Mites",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Conduit Pylons",
+      "count": 1
+    },
+    {
+      "name": "Cosmotronic Wave",
+      "count": 1
+    },
+    {
+      "name": "Crash Through",
+      "count": 1
+    },
+    {
+      "name": "Crawling Chorus",
+      "count": 1
+    },
+    {
+      "name": "Crystal Grotto",
+      "count": 1
+    },
+    {
+      "name": "Doomed Traveler",
+      "count": 1
+    },
+    {
+      "name": "Drifting Meadow",
+      "count": 1
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Family Reunion",
+      "count": 1
+    },
+    {
+      "name": "Filigree Familiar",
+      "count": 1
+    },
+    {
+      "name": "Fire Diamond",
+      "count": 1
+    },
+    {
+      "name": "Flayer Husk",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Fortifying Provisions",
+      "count": 1
+    },
+    {
+      "name": "Gather the Townsfolk",
+      "count": 1
+    },
+    {
+      "name": "Gnawing Crescendo",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Harried Spearguard",
+      "count": 1
+    },
+    {
+      "name": "Hazardous Blast",
+      "count": 1
+    },
+    {
+      "name": "Holy Cow",
+      "count": 1
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Impulsive Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Krenko's Command",
+      "count": 1
+    },
+    {
+      "name": "Lembas",
+      "count": 1
+    },
+    {
+      "name": "Marble Diamond",
+      "count": 1
+    },
+    {
+      "name": "Martial Impetus",
+      "count": 1
+    },
+    {
+      "name": "Master's Call",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mogg War Marshal",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 13
+    },
+    {
+      "name": "Mycosynth Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Nimblewright Schematic",
+      "count": 1
+    },
+    {
+      "name": "Novice Inspector",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Pack's Betrayal",
+      "count": 1
+    },
+    {
+      "name": "Panicked Altisaur",
+      "count": 1
+    },
+    {
+      "name": "Patron of the Arts",
+      "count": 1
+    },
+    {
+      "name": "Pegasus Guardian",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 13
+    },
+    {
+      "name": "Planar Disruption",
+      "count": 1
+    },
+    {
+      "name": "Prized Statue",
+      "count": 1
+    },
+    {
+      "name": "Promising Vein",
+      "count": 1
+    },
+    {
+      "name": "Raise the Alarm",
+      "count": 1
+    },
+    {
+      "name": "Ral's Reinforcements",
+      "count": 1
+    },
+    {
+      "name": "Rapacious Dragon",
+      "count": 1
+    },
+    {
+      "name": "Ratcatcher Trainee",
+      "count": 1
+    },
+    {
+      "name": "Recommission",
+      "count": 1
+    },
+    {
+      "name": "Repel the Vile",
+      "count": 1
+    },
+    {
+      "name": "Return Triumphant",
+      "count": 1
+    },
+    {
+      "name": "Rootborn Defenses",
+      "count": 1
+    },
+    {
+      "name": "Secluded Steppe",
+      "count": 1
+    },
+    {
+      "name": "Seething Song",
+      "count": 1
+    },
+    {
+      "name": "Settle Beyond Reality",
+      "count": 1
+    },
+    {
+      "name": "Shackles of Treachery",
+      "count": 1
+    },
+    {
+      "name": "Shiny Impetus",
+      "count": 1
+    },
+    {
+      "name": "Smoldering Crater",
+      "count": 1
+    },
+    {
+      "name": "Sunder the Gateway",
+      "count": 1
+    },
+    {
+      "name": "Sylvok Lifestaff",
+      "count": 1
+    },
+    {
+      "name": "Tentative Connection",
+      "count": 1
+    },
+    {
+      "name": "The Shattered States Era",
+      "count": 1
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 1
+    },
+    {
+      "name": "Thrill of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Tinker's Tote",
+      "count": 1
+    },
+    {
+      "name": "You're Confronted by Robbers",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Gut, True Soul Zealot",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Leader",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Aggro",
+    "Anthems",
+    "Budget",
+    "Casual",
+    "Sacrifice",
+    "Theft",
+    "Tokens",
+    "by Equivocat"
+  ],
+  "hash": "83c1fcf6aad3fc50",
+  "viewCount": 1297,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 26,
+      "W": 25
+    },
+    "sourceCounts": {
+      "R": 16,
+      "W": 16,
+      "C": 1
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "R",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 13
+      },
+      {
+        "name": "Plains",
+        "count": 13
+      },
+      {
+        "name": "Abraded Bluffs",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 74,
+      "totalCardCount": 74,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Pegasus Guardian"
+}

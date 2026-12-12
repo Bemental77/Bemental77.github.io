@@ -1,0 +1,211 @@
+{
+  "id": "mtgtop8-91111-891961",
+  "format": "standard",
+  "name": "Izzet Spelementals",
+  "archetype": "Izzet Spelementals",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Annul",
+    "Broadside Barrage",
+    "Burst Lightning",
+    "Colorstorm Stallion",
+    "Disdainful Stroke",
+    "Eddymurk Crab",
+    "Flashfreeze",
+    "Get Out",
+    "Hearth Elemental",
+    "Hydro-Man, Fluid Felon",
+    "Impractical Joke",
+    "Island",
+    "Multiversal Passage",
+    "Opt",
+    "Prismari Charm",
+    "Ral, Crackling Wit",
+    "Riverpyre Verge",
+    "Sleight of Hand",
+    "Spell Pierce",
+    "Spell Snare",
+    "Spirebluff Canal",
+    "Steam Vents",
+    "Stormcarved Coast",
+    "Sunderflock",
+    "Traumatic Critique",
+    "Wan Shi Tong, Librarian",
+    "Winternight Stories"
+  ],
+  "event": "The Hobbit Seasonal @ OTABAPA (Lviv, Ukraine)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91111&d=891961&f=ST",
+  "mainboard": [
+    {
+      "name": "Burst Lightning",
+      "count": 3
+    },
+    {
+      "name": "Eddymurk Crab",
+      "count": 4
+    },
+    {
+      "name": "Get Out",
+      "count": 2
+    },
+    {
+      "name": "Hearth Elemental",
+      "count": 4
+    },
+    {
+      "name": "Impractical Joke",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 6
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 4
+    },
+    {
+      "name": "Prismari Charm",
+      "count": 4
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 4
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 4
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Stormcarved Coast",
+      "count": 1
+    },
+    {
+      "name": "Sunderflock",
+      "count": 4
+    },
+    {
+      "name": "Traumatic Critique",
+      "count": 4
+    },
+    {
+      "name": "Winternight Stories",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 1
+    },
+    {
+      "name": "Broadside Barrage",
+      "count": 1
+    },
+    {
+      "name": "Colorstorm Stallion",
+      "count": 4
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 2
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 1
+    },
+    {
+      "name": "Hydro-Man, Fluid Felon",
+      "count": 2
+    },
+    {
+      "name": "Impractical Joke",
+      "count": 1
+    },
+    {
+      "name": "Ral, Crackling Wit",
+      "count": 1
+    },
+    {
+      "name": "Spell Snare",
+      "count": 1
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "591e5fecc620f152",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 20,
+      "U": 42
+    },
+    "sourceCounts": {
+      "U": 19,
+      "R": 13
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 6
+      },
+      {
+        "name": "Riverpyre Verge",
+        "count": 4
+      },
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Sunderflock"
+}

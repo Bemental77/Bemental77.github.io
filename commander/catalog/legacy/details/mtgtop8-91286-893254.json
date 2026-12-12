@@ -1,0 +1,239 @@
+{
+  "id": "mtgtop8-91286-893254",
+  "format": "legacy",
+  "name": "Engineer Welder Cam",
+  "archetype": "Engineer Welder Cam",
+  "colors": [
+    "C",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Agatha's Soul Cauldron",
+    "Aphetto Alchemist",
+    "Consign to Memory",
+    "Damping Sphere",
+    "Daze",
+    "Emry, Lurker of the Loch",
+    "Ensnaring Bridge",
+    "Flooded Strand",
+    "Goblin Engineer",
+    "Goblin Welder",
+    "Hawkeye's Bow",
+    "Hidden Footblade",
+    "Island",
+    "Legion Extruder",
+    "Lightning Bolt",
+    "Lotus Petal",
+    "Melded Moxite",
+    "Mindbreak Trap",
+    "Mishra's Bauble",
+    "Mox Opal",
+    "Pithing Needle",
+    "Polluted Delta",
+    "Pyroblast",
+    "Seat of the Synod",
+    "Sewer-veillance Cam",
+    "Skateboard",
+    "Soul-Guide Lantern",
+    "Thundering Falls",
+    "Tundra",
+    "Urza's Saga",
+    "Volcanic Island",
+    "Wear / Tear"
+  ],
+  "event": "Mont Weekly Event @ Mont CardShop (Campinas, Brazil)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91286&d=893254&f=LE",
+  "mainboard": [
+    {
+      "name": "Agatha's Soul Cauldron",
+      "count": 1
+    },
+    {
+      "name": "Aphetto Alchemist",
+      "count": 4
+    },
+    {
+      "name": "Daze",
+      "count": 3
+    },
+    {
+      "name": "Emry, Lurker of the Loch",
+      "count": 4
+    },
+    {
+      "name": "Ensnaring Bridge",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 3
+    },
+    {
+      "name": "Goblin Engineer",
+      "count": 4
+    },
+    {
+      "name": "Goblin Welder",
+      "count": 4
+    },
+    {
+      "name": "Hawkeye's Bow",
+      "count": 3
+    },
+    {
+      "name": "Hidden Footblade",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Legion Extruder",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Melded Moxite",
+      "count": 1
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 4
+    },
+    {
+      "name": "Mox Opal",
+      "count": 3
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 2
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 1
+    },
+    {
+      "name": "Sewer-veillance Cam",
+      "count": 4
+    },
+    {
+      "name": "Skateboard",
+      "count": 1
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Tundra",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 4
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 3
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Damping Sphere",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 2
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 2
+    },
+    {
+      "name": "Pyroblast",
+      "count": 1
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    },
+    {
+      "name": "Wear / Tear",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "252663bdb880cd53",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 15,
+      "R": 14
+    },
+    "sourceCounts": {
+      "U": 7,
+      "R": 4,
+      "W": 1,
+      "C": 4
+    },
+    "landCount": 16,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Urza's Saga",
+        "count": 4
+      },
+      {
+        "name": "Flooded Strand",
+        "count": 3
+      },
+      {
+        "name": "Volcanic Island",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 25,
+      "totalCardCount": 25,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Emry, Lurker of the Loch"
+}

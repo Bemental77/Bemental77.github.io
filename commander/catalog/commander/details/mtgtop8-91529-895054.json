@@ -1,0 +1,570 @@
+{
+  "id": "mtgtop8-91529-895054",
+  "format": "commander",
+  "name": "Flubs, the Fool",
+  "archetype": "Flubs, the Fool",
+  "colors": [
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arid Mesa",
+    "Birgi, God of Storytelling",
+    "Bloodstained Mire",
+    "Boseiju, Who Endures",
+    "Brain Freeze",
+    "Breakthrough",
+    "Breeding Pool",
+    "Chain of Vapor",
+    "Chord of Calling",
+    "Chrome Mox",
+    "City of Brass",
+    "Cloud of Faeries",
+    "Command Tower",
+    "Crimson Kobolds",
+    "Crookshank Kobolds",
+    "Crop Rotation",
+    "Delighted Halfling",
+    "Dragon's Rage Channeler",
+    "Earthcraft",
+    "Eldritch Evolution",
+    "Emerald Charm",
+    "Engineered Explosives",
+    "Eruth, Tormented Prophet",
+    "Exploration",
+    "Faithless Looting",
+    "Finale of Devastation",
+    "Flooded Strand",
+    "Flubs, the Fool",
+    "Food Chain",
+    "Forest",
+    "Gaea's Cradle",
+    "Gamble",
+    "Gemstone Caverns",
+    "Gustha's Scepter",
+    "Gut Shot",
+    "Hexing Squelcher",
+    "Hidden Strings",
+    "Island",
+    "Jeska's Will",
+    "Jeweled Amulet",
+    "Kobolds of Kher Keep",
+    "Land Grant",
+    "Lion's Eye Diamond",
+    "Lodestone Bauble",
+    "Lotus Cobra",
+    "Lotus Petal",
+    "Mana Confluence",
+    "Mana Vault",
+    "Manabond",
+    "Memnite",
+    "Memory's Journey",
+    "Mishra's Bauble",
+    "Mistrise Village",
+    "Misty Rainforest",
+    "Mountain",
+    "Mox Amber",
+    "Mox Diamond",
+    "Mox Opal",
+    "Mystical Tutor",
+    "Nature's Rhythm",
+    "Noxious Revival",
+    "Orcish Lumberjack",
+    "Ornithopter",
+    "Paradise Mantle",
+    "Phyrexian Walker",
+    "Polluted Delta",
+    "Rite of Flame",
+    "Rograkh, Son of Rohgahh",
+    "Scalding Tarn",
+    "Shield Sphere",
+    "Shifting Woodland",
+    "Six",
+    "Skirk Prospector",
+    "Snap",
+    "Sol Ring",
+    "Song of Creation",
+    "Springleaf Drum",
+    "Squee, the Immortal",
+    "Step Through",
+    "Stomping Ground",
+    "Strike It Rich",
+    "Summer Bloom",
+    "Survival of the Fittest",
+    "Sylvan Tutor",
+    "Taiga",
+    "Thassa's Oracle",
+    "Tinder Wall",
+    "Tormod's Crypt",
+    "Tropical Island",
+    "Underworld Breach",
+    "Urza's Bauble",
+    "Utopia Sprawl",
+    "Verdant Catacombs",
+    "Volcanic Island",
+    "Walking Ballista",
+    "Wild Cantor",
+    "Wild Growth",
+    "Windswept Heath",
+    "Wooded Foothills",
+    "Worldly Tutor"
+  ],
+  "event": "SeaEDH 25 - Summer Send Off @ Laughing Dragon MTG (Issaquah, WA)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91529&d=895054&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Arid Mesa",
+      "count": 1
+    },
+    {
+      "name": "Birgi, God of Storytelling",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 1
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Brain Freeze",
+      "count": 1
+    },
+    {
+      "name": "Breakthrough",
+      "count": 1
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 1
+    },
+    {
+      "name": "Chain of Vapor",
+      "count": 1
+    },
+    {
+      "name": "Chord of Calling",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "City of Brass",
+      "count": 1
+    },
+    {
+      "name": "Cloud of Faeries",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Crimson Kobolds",
+      "count": 1
+    },
+    {
+      "name": "Crookshank Kobolds",
+      "count": 1
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 1
+    },
+    {
+      "name": "Delighted Halfling",
+      "count": 1
+    },
+    {
+      "name": "Dragon's Rage Channeler",
+      "count": 1
+    },
+    {
+      "name": "Earthcraft",
+      "count": 1
+    },
+    {
+      "name": "Eldritch Evolution",
+      "count": 1
+    },
+    {
+      "name": "Emerald Charm",
+      "count": 1
+    },
+    {
+      "name": "Engineered Explosives",
+      "count": 1
+    },
+    {
+      "name": "Eruth, Tormented Prophet",
+      "count": 1
+    },
+    {
+      "name": "Exploration",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Finale of Devastation",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Food Chain",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Cradle",
+      "count": 1
+    },
+    {
+      "name": "Gamble",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Gustha's Scepter",
+      "count": 1
+    },
+    {
+      "name": "Gut Shot",
+      "count": 1
+    },
+    {
+      "name": "Hexing Squelcher",
+      "count": 1
+    },
+    {
+      "name": "Hidden Strings",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Jeska's Will",
+      "count": 1
+    },
+    {
+      "name": "Jeweled Amulet",
+      "count": 1
+    },
+    {
+      "name": "Kobolds of Kher Keep",
+      "count": 1
+    },
+    {
+      "name": "Land Grant",
+      "count": 1
+    },
+    {
+      "name": "Lion's Eye Diamond",
+      "count": 1
+    },
+    {
+      "name": "Lodestone Bauble",
+      "count": 1
+    },
+    {
+      "name": "Lotus Cobra",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mana Confluence",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Manabond",
+      "count": 1
+    },
+    {
+      "name": "Memnite",
+      "count": 1
+    },
+    {
+      "name": "Memory's Journey",
+      "count": 1
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Mistrise Village",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Mox Amber",
+      "count": 1
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 1
+    },
+    {
+      "name": "Mystical Tutor",
+      "count": 1
+    },
+    {
+      "name": "Nature's Rhythm",
+      "count": 1
+    },
+    {
+      "name": "Noxious Revival",
+      "count": 1
+    },
+    {
+      "name": "Orcish Lumberjack",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter",
+      "count": 1
+    },
+    {
+      "name": "Paradise Mantle",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Walker",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Rite of Flame",
+      "count": 1
+    },
+    {
+      "name": "Rograkh, Son of Rohgahh",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Shield Sphere",
+      "count": 1
+    },
+    {
+      "name": "Shifting Woodland",
+      "count": 1
+    },
+    {
+      "name": "Six",
+      "count": 1
+    },
+    {
+      "name": "Skirk Prospector",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Song of Creation",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Squee, the Immortal",
+      "count": 1
+    },
+    {
+      "name": "Step Through",
+      "count": 1
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 1
+    },
+    {
+      "name": "Strike It Rich",
+      "count": 1
+    },
+    {
+      "name": "Summer Bloom",
+      "count": 1
+    },
+    {
+      "name": "Survival of the Fittest",
+      "count": 1
+    },
+    {
+      "name": "Sylvan Tutor",
+      "count": 1
+    },
+    {
+      "name": "Taiga",
+      "count": 1
+    },
+    {
+      "name": "Thassa's Oracle",
+      "count": 1
+    },
+    {
+      "name": "Tinder Wall",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    },
+    {
+      "name": "Tropical Island",
+      "count": 1
+    },
+    {
+      "name": "Underworld Breach",
+      "count": 1
+    },
+    {
+      "name": "Urza's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 1
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 1
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 1
+    },
+    {
+      "name": "Walking Ballista",
+      "count": 1
+    },
+    {
+      "name": "Wild Cantor",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 1
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 1
+    },
+    {
+      "name": "Worldly Tutor",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Flubs, the Fool",
+      "count": 1
+    }
+  ],
+  "tags": [],
+  "hash": "44e26b986c76933c",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 17,
+      "U": 14,
+      "G": 29
+    },
+    "sourceCounts": {
+      "G": 8,
+      "U": 5,
+      "R": 4
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Arid Mesa",
+        "count": 1
+      },
+      {
+        "name": "Bloodstained Mire",
+        "count": 1
+      },
+      {
+        "name": "Boseiju, Who Endures",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 99,
+      "totalCardCount": 99,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Step Through"
+}

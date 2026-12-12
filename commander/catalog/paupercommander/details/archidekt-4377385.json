@@ -1,0 +1,499 @@
+{
+  "id": "archidekt-4377385",
+  "format": "paupercommander",
+  "name": "Pauper Commander: Adeliz",
+  "archetype": "Pauper Commander: Adeliz",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Academy Wall",
+    "Adeliz, the Cinder Wind",
+    "Arcane Signet",
+    "Archaeomancer",
+    "Aspirant's Ascent",
+    "Augur of Bolas",
+    "Aven Wind Mage",
+    "Brute Force",
+    "Built to Smash",
+    "Bull Rush",
+    "Burning Prophet",
+    "Cephalid Pathmage",
+    "Chilling Trap",
+    "Cliffgate",
+    "Cloudkin Seer",
+    "Coming In Hot",
+    "Command Tower",
+    "Commander's Sphere",
+    "Crafty Pathmage",
+    "Daring Escape",
+    "Delver of Secrets",
+    "Disrupt",
+    "Disruptive Pitmage",
+    "Disruptive Student",
+    "Dive Down",
+    "Dizzy Spell",
+    "Dwarven Forge-Chanter",
+    "End the Festivities",
+    "Exhibition Magician",
+    "Faerie Seer",
+    "Forgotten Cave",
+    "Forked Bolt",
+    "Ghitu Amplifier",
+    "Ghitu Journeymage",
+    "Ghitu Lavarunner",
+    "Goblin Electromancer",
+    "Goblin Wizardry",
+    "Grapeshot",
+    "Ground Rift",
+    "Heap Gate",
+    "Highland Lake",
+    "Ichor Synthesizer",
+    "Information Dealer",
+    "Ink Dissolver",
+    "Island",
+    "Ixidor's Will",
+    "Izzet Guildgate",
+    "Lonely Sandbar",
+    "Maximize Altitude",
+    "Maximize Velocity",
+    "Meeting of Minds",
+    "Molten Tributary",
+    "Mountain",
+    "Mystic Sanctuary",
+    "Neurok Invisimancer",
+    "Ogre Savant",
+    "Path of Ancestry",
+    "Pathmaker Initiate",
+    "Peer Through Depths",
+    "Prismari Campus",
+    "Reckless Charge",
+    "Sage of Epityr",
+    "Sanguinary Mage",
+    "Sea Gate",
+    "Seize the Spoils",
+    "Silverbluff Bridge",
+    "Step Through",
+    "Stonybrook Banneret",
+    "Stream of Unconsciousness",
+    "Survivors' Encampment",
+    "Swiftwater Cliffs",
+    "Teach by Example",
+    "The Autonomous Furnace",
+    "The Surgical Bay",
+    "Thriving Bluff",
+    "Thriving Isle",
+    "Unblinking Observer",
+    "Unexpected Windfall",
+    "Unruly Catapult",
+    "Vedalken Aethermage",
+    "Vodalian Arcanist",
+    "Volatile Fjord",
+    "Volshe Tideturner",
+    "Wee Dragonauts",
+    "You've Been Caught Stealing"
+  ],
+  "event": "Archidekt",
+  "date": "2023-10-23",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4377385",
+  "mainboard": [
+    {
+      "name": "Academy Wall",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Aspirant's Ascent",
+      "count": 1
+    },
+    {
+      "name": "Augur of Bolas",
+      "count": 1
+    },
+    {
+      "name": "Aven Wind Mage",
+      "count": 1
+    },
+    {
+      "name": "Brute Force",
+      "count": 1
+    },
+    {
+      "name": "Built to Smash",
+      "count": 1
+    },
+    {
+      "name": "Bull Rush",
+      "count": 1
+    },
+    {
+      "name": "Burning Prophet",
+      "count": 1
+    },
+    {
+      "name": "Cephalid Pathmage",
+      "count": 1
+    },
+    {
+      "name": "Chilling Trap",
+      "count": 1
+    },
+    {
+      "name": "Cliffgate",
+      "count": 1
+    },
+    {
+      "name": "Cloudkin Seer",
+      "count": 1
+    },
+    {
+      "name": "Coming In Hot",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Crafty Pathmage",
+      "count": 1
+    },
+    {
+      "name": "Daring Escape",
+      "count": 1
+    },
+    {
+      "name": "Delver of Secrets",
+      "count": 1
+    },
+    {
+      "name": "Disrupt",
+      "count": 1
+    },
+    {
+      "name": "Disruptive Pitmage",
+      "count": 1
+    },
+    {
+      "name": "Disruptive Student",
+      "count": 1
+    },
+    {
+      "name": "Dive Down",
+      "count": 1
+    },
+    {
+      "name": "Dizzy Spell",
+      "count": 1
+    },
+    {
+      "name": "Dwarven Forge-Chanter",
+      "count": 1
+    },
+    {
+      "name": "End the Festivities",
+      "count": 1
+    },
+    {
+      "name": "Exhibition Magician",
+      "count": 1
+    },
+    {
+      "name": "Faerie Seer",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Forked Bolt",
+      "count": 1
+    },
+    {
+      "name": "Ghitu Amplifier",
+      "count": 1
+    },
+    {
+      "name": "Ghitu Journeymage",
+      "count": 1
+    },
+    {
+      "name": "Ghitu Lavarunner",
+      "count": 1
+    },
+    {
+      "name": "Goblin Electromancer",
+      "count": 1
+    },
+    {
+      "name": "Goblin Wizardry",
+      "count": 1
+    },
+    {
+      "name": "Grapeshot",
+      "count": 1
+    },
+    {
+      "name": "Ground Rift",
+      "count": 1
+    },
+    {
+      "name": "Heap Gate",
+      "count": 1
+    },
+    {
+      "name": "Highland Lake",
+      "count": 1
+    },
+    {
+      "name": "Ichor Synthesizer",
+      "count": 1
+    },
+    {
+      "name": "Information Dealer",
+      "count": 1
+    },
+    {
+      "name": "Ink Dissolver",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 9
+    },
+    {
+      "name": "Ixidor's Will",
+      "count": 1
+    },
+    {
+      "name": "Izzet Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Maximize Altitude",
+      "count": 1
+    },
+    {
+      "name": "Maximize Velocity",
+      "count": 1
+    },
+    {
+      "name": "Meeting of Minds",
+      "count": 1
+    },
+    {
+      "name": "Molten Tributary",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 8
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Neurok Invisimancer",
+      "count": 1
+    },
+    {
+      "name": "Ogre Savant",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Pathmaker Initiate",
+      "count": 1
+    },
+    {
+      "name": "Peer Through Depths",
+      "count": 1
+    },
+    {
+      "name": "Prismari Campus",
+      "count": 1
+    },
+    {
+      "name": "Reckless Charge",
+      "count": 1
+    },
+    {
+      "name": "Sage of Epityr",
+      "count": 1
+    },
+    {
+      "name": "Sanguinary Mage",
+      "count": 1
+    },
+    {
+      "name": "Sea Gate",
+      "count": 1
+    },
+    {
+      "name": "Seize the Spoils",
+      "count": 1
+    },
+    {
+      "name": "Silverbluff Bridge",
+      "count": 1
+    },
+    {
+      "name": "Step Through",
+      "count": 1
+    },
+    {
+      "name": "Stonybrook Banneret",
+      "count": 1
+    },
+    {
+      "name": "Stream of Unconsciousness",
+      "count": 1
+    },
+    {
+      "name": "Survivors' Encampment",
+      "count": 1
+    },
+    {
+      "name": "Swiftwater Cliffs",
+      "count": 1
+    },
+    {
+      "name": "Teach by Example",
+      "count": 1
+    },
+    {
+      "name": "The Autonomous Furnace",
+      "count": 1
+    },
+    {
+      "name": "The Surgical Bay",
+      "count": 1
+    },
+    {
+      "name": "Thriving Bluff",
+      "count": 1
+    },
+    {
+      "name": "Thriving Isle",
+      "count": 1
+    },
+    {
+      "name": "Unblinking Observer",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Unruly Catapult",
+      "count": 1
+    },
+    {
+      "name": "Vedalken Aethermage",
+      "count": 1
+    },
+    {
+      "name": "Vodalian Arcanist",
+      "count": 1
+    },
+    {
+      "name": "Volatile Fjord",
+      "count": 1
+    },
+    {
+      "name": "Volshe Tideturner",
+      "count": 1
+    },
+    {
+      "name": "Wee Dragonauts",
+      "count": 1
+    },
+    {
+      "name": "You've Been Caught Stealing",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Adeliz, the Cinder Wind",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Aggro",
+    "Budget",
+    "Burn",
+    "Spellslinger",
+    "Wizards",
+    "by Dorkness_Unleashed"
+  ],
+  "hash": "02801f17d2475bc8",
+  "viewCount": 1332,
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 39,
+      "R": 30
+    },
+    "sourceCounts": {
+      "R": 17,
+      "U": 19
+    },
+    "landCount": 37,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 9
+      },
+      {
+        "name": "Mountain",
+        "count": 8
+      },
+      {
+        "name": "Cliffgate",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 84,
+      "totalCardCount": 84,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ogre Savant"
+}

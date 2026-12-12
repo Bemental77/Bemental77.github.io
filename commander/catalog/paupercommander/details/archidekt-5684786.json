@@ -1,0 +1,482 @@
+{
+  "id": "archidekt-5684786",
+  "format": "paupercommander",
+  "name": "Vohar PEDH",
+  "archetype": "Vohar PEDH",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arcane Signet",
+    "Archaeomancer",
+    "Ash Barrens",
+    "Ashes to Ashes",
+    "Behold the Multiverse",
+    "Beluna's Gatekeeper",
+    "Brainstorm",
+    "Candlekeep Sage",
+    "Capsize",
+    "Careful Study",
+    "Command Tower",
+    "Consider",
+    "Contaminated Aquifer",
+    "Cryptic Serpent",
+    "Daze",
+    "Decanter of Endless Water",
+    "Delver of Secrets",
+    "Depth Charge Colossus",
+    "Dimir Aqueduct",
+    "Dimir House Guard",
+    "Dimir Signet",
+    "Doom Blade",
+    "Drown in Sorrow",
+    "Echoing Truth",
+    "Evolving Wilds",
+    "Fade Away",
+    "Feed the Swarm",
+    "Fleshbag Marauder",
+    "Flux",
+    "Frantic Search",
+    "Freed from the Real",
+    "Ghostly Flicker",
+    "Go for the Throat",
+    "Gurmag Angler",
+    "Gush",
+    "Hermetic Study",
+    "Ice Tunnel",
+    "Impulse",
+    "Infernal Idol",
+    "Intervene",
+    "Island",
+    "Logic Knot",
+    "Maestros Theater",
+    "Marauding Blight-Priest",
+    "Memory Lapse",
+    "Merchant Scroll",
+    "Mistvault Bridge",
+    "Mnemonic Wall",
+    "Negate",
+    "Night's Whisper",
+    "Nihil Spellbomb",
+    "Obscura Storefront",
+    "Obsessive Search",
+    "Opt",
+    "Ornithopter of Paradise",
+    "Ponder",
+    "Resculpt",
+    "Rewind",
+    "Scarscale Ritual",
+    "Seat of the Synod",
+    "Shatter the Oath",
+    "Shire Terrace",
+    "Sleight of Hand",
+    "Snap",
+    "Spell Pierce",
+    "Step Through",
+    "Street Wraith",
+    "Swamp",
+    "Terramorphic Expanse",
+    "Think Twice",
+    "Tocasia's Dig Site",
+    "Tolarian Terror",
+    "Treasure Cruise",
+    "Troll of Khazad-dûm",
+    "Twitch",
+    "Vanquish the Weak",
+    "Vault of Whispers",
+    "Vohar, Vodalian Desecrator",
+    "Waterfront District",
+    "Wayfarer's Bauble",
+    "Whispers of the Muse",
+    "Witch's Cottage"
+  ],
+  "event": "Archidekt",
+  "date": "2024-08-06",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5684786",
+  "mainboard": [
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Ashes to Ashes",
+      "count": 1
+    },
+    {
+      "name": "Behold the Multiverse",
+      "count": 1
+    },
+    {
+      "name": "Beluna's Gatekeeper",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Candlekeep Sage",
+      "count": 1
+    },
+    {
+      "name": "Capsize",
+      "count": 1
+    },
+    {
+      "name": "Careful Study",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Consider",
+      "count": 1
+    },
+    {
+      "name": "Contaminated Aquifer",
+      "count": 1
+    },
+    {
+      "name": "Cryptic Serpent",
+      "count": 1
+    },
+    {
+      "name": "Daze",
+      "count": 1
+    },
+    {
+      "name": "Decanter of Endless Water",
+      "count": 1
+    },
+    {
+      "name": "Delver of Secrets",
+      "count": 1
+    },
+    {
+      "name": "Depth Charge Colossus",
+      "count": 1
+    },
+    {
+      "name": "Dimir Aqueduct",
+      "count": 1
+    },
+    {
+      "name": "Dimir House Guard",
+      "count": 1
+    },
+    {
+      "name": "Dimir Signet",
+      "count": 1
+    },
+    {
+      "name": "Doom Blade",
+      "count": 1
+    },
+    {
+      "name": "Drown in Sorrow",
+      "count": 1
+    },
+    {
+      "name": "Echoing Truth",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Fade Away",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Fleshbag Marauder",
+      "count": 1
+    },
+    {
+      "name": "Flux",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Freed from the Real",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Gurmag Angler",
+      "count": 1
+    },
+    {
+      "name": "Gush",
+      "count": 1
+    },
+    {
+      "name": "Hermetic Study",
+      "count": 1
+    },
+    {
+      "name": "Ice Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Impulse",
+      "count": 1
+    },
+    {
+      "name": "Infernal Idol",
+      "count": 1
+    },
+    {
+      "name": "Intervene",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 16
+    },
+    {
+      "name": "Logic Knot",
+      "count": 1
+    },
+    {
+      "name": "Maestros Theater",
+      "count": 1
+    },
+    {
+      "name": "Marauding Blight-Priest",
+      "count": 1
+    },
+    {
+      "name": "Memory Lapse",
+      "count": 1
+    },
+    {
+      "name": "Merchant Scroll",
+      "count": 1
+    },
+    {
+      "name": "Mistvault Bridge",
+      "count": 1
+    },
+    {
+      "name": "Mnemonic Wall",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Obscura Storefront",
+      "count": 1
+    },
+    {
+      "name": "Obsessive Search",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Resculpt",
+      "count": 1
+    },
+    {
+      "name": "Rewind",
+      "count": 1
+    },
+    {
+      "name": "Scarscale Ritual",
+      "count": 1
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 1
+    },
+    {
+      "name": "Shatter the Oath",
+      "count": 1
+    },
+    {
+      "name": "Shire Terrace",
+      "count": 1
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Step Through",
+      "count": 1
+    },
+    {
+      "name": "Street Wraith",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 4
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Think Twice",
+      "count": 1
+    },
+    {
+      "name": "Tocasia's Dig Site",
+      "count": 1
+    },
+    {
+      "name": "Tolarian Terror",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 1
+    },
+    {
+      "name": "Twitch",
+      "count": 1
+    },
+    {
+      "name": "Vanquish the Weak",
+      "count": 1
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 1
+    },
+    {
+      "name": "Waterfront District",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Whispers of the Muse",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Vohar, Vodalian Desecrator",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by abominablefry"
+  ],
+  "hash": "a622035880baa648",
+  "viewCount": 1116,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 48,
+      "B": 19
+    },
+    "sourceCounts": {
+      "C": 3,
+      "B": 11,
+      "U": 22
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 16
+      },
+      {
+        "name": "Swamp",
+        "count": 4
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 81,
+      "totalCardCount": 81,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Depth Charge Colossus"
+}

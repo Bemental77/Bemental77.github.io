@@ -1,0 +1,179 @@
+{
+  "id": "mtgtop8-91285-893250",
+  "format": "legacy",
+  "name": "Turbo Necro",
+  "archetype": "Turbo Necro",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Barrowgoyf",
+    "Beseech the Mirror",
+    "Borne Upon a Wind",
+    "Cabal Ritual",
+    "Chrome Mox",
+    "Dark Ritual",
+    "Dauthi Voidwalker",
+    "Duress",
+    "Elvish Spirit Guide",
+    "Gemstone Mine",
+    "Lotus Petal",
+    "Manamorphose",
+    "Necrodominance",
+    "Nethergoyf",
+    "Pact of Negation",
+    "Sheoldred, the Apocalypse",
+    "Simian Spirit Guide",
+    "Summoner's Pact",
+    "Tendrils of Agony",
+    "Valakut Awakening",
+    "Vault of Whispers",
+    "Wild Cantor"
+  ],
+  "event": "Quarta \"Road to Valhalla\" League @ Checkpoint (Gallarate, Italy)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91285&d=893250&f=LE",
+  "mainboard": [
+    {
+      "name": "Beseech the Mirror",
+      "count": 4
+    },
+    {
+      "name": "Borne Upon a Wind",
+      "count": 4
+    },
+    {
+      "name": "Cabal Ritual",
+      "count": 4
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 4
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 4
+    },
+    {
+      "name": "Elvish Spirit Guide",
+      "count": 4
+    },
+    {
+      "name": "Gemstone Mine",
+      "count": 4
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Manamorphose",
+      "count": 4
+    },
+    {
+      "name": "Necrodominance",
+      "count": 4
+    },
+    {
+      "name": "Pact of Negation",
+      "count": 4
+    },
+    {
+      "name": "Simian Spirit Guide",
+      "count": 4
+    },
+    {
+      "name": "Summoner's Pact",
+      "count": 4
+    },
+    {
+      "name": "Tendrils of Agony",
+      "count": 1
+    },
+    {
+      "name": "Valakut Awakening",
+      "count": 2
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 4
+    },
+    {
+      "name": "Wild Cantor",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Barrowgoyf",
+      "count": 4
+    },
+    {
+      "name": "Dauthi Voidwalker",
+      "count": 4
+    },
+    {
+      "name": "Duress",
+      "count": 4
+    },
+    {
+      "name": "Nethergoyf",
+      "count": 2
+    },
+    {
+      "name": "Sheoldred, the Apocalypse",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "69662a68bcbcb725",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 34,
+      "U": 4,
+      "G": 9,
+      "R": 11
+    },
+    "sourceCounts": {
+      "B": 4
+    },
+    "landCount": 8,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Gemstone Mine",
+        "count": 4
+      },
+      {
+        "name": "Vault of Whispers",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Beseech the Mirror"
+}

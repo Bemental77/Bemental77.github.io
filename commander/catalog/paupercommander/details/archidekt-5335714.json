@@ -1,0 +1,480 @@
+{
+  "id": "archidekt-5335714",
+  "format": "paupercommander",
+  "name": "Red/Blue Top Deck Pauper Commander",
+  "archetype": "Red/Blue Top Deck Pauper Commander",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Anticognition",
+    "Aquatic Alchemist",
+    "Arcane Signet",
+    "Aven Wind Mage",
+    "Biblioplex Assistant",
+    "Blazing Volley",
+    "Bloodwater Entity",
+    "Bolt of Keranos",
+    "Brainstorm",
+    "Burning Prophet",
+    "Chain to Memory",
+    "Coming In Hot",
+    "Command Tower",
+    "Commander's Sphere",
+    "Crystal Grotto",
+    "Daring Escape",
+    "Dwarven Mine",
+    "Empty the Warrens",
+    "Erebor Flamesmith",
+    "Essence Backlash",
+    "Festival Crasher",
+    "Fire Urchin",
+    "Firemind Vessel",
+    "Ghitu Amplifier",
+    "Goblin Electromancer",
+    "Grapeshot",
+    "Guttersnipe",
+    "Halo-Charged Skaab",
+    "Haunting Figment",
+    "Island",
+    "Izzet Boilerworks",
+    "Izzet Charm",
+    "Izzet Cluestone",
+    "Izzet Guildgate",
+    "Izzet Locket",
+    "Jaya's Greeting",
+    "Karfell Harbinger",
+    "Kiln Fiend",
+    "Kindled Heroism",
+    "Leap of Flame",
+    "Leapfrog",
+    "Letter of Acceptance",
+    "Meldweb Curator",
+    "Melek, Izzet Paragon",
+    "Mocking Sprite",
+    "Molten Tributary",
+    "Mountain",
+    "Murmuring Mystic",
+    "Mystic Sanctuary",
+    "Nivix Cyclops",
+    "Oggyar Battle-Seer",
+    "Opt",
+    "Otherworldly Gaze",
+    "Pelargir Survivor",
+    "Piston-Fist Cyclops",
+    "Preordain",
+    "Prescient Chimera",
+    "Prismari Campus",
+    "Prismari Pledgemage",
+    "Pyre Hound",
+    "Riddle of Lightning",
+    "Scattershot",
+    "Scouring Sands",
+    "Serum Visions",
+    "Silverbluff Bridge",
+    "Spark Jolt",
+    "Storm Strike",
+    "Swiftwater Cliffs",
+    "Telling Time",
+    "Temporal Fissure",
+    "Terramorphic Expanse",
+    "The Autonomous Furnace",
+    "The Surgical Bay",
+    "Thermo-Alchemist",
+    "Timely Interference",
+    "Titan's Strength",
+    "Treason of Isengard",
+    "Unblinking Observer",
+    "Unruly Catapult",
+    "Volatile Fjord",
+    "Volshe Tideturner",
+    "Wee Dragonauts"
+  ],
+  "event": "Archidekt",
+  "date": "2023-10-18",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5335714",
+  "mainboard": [
+    {
+      "name": "Anticognition",
+      "count": 1
+    },
+    {
+      "name": "Aquatic Alchemist",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Aven Wind Mage",
+      "count": 1
+    },
+    {
+      "name": "Biblioplex Assistant",
+      "count": 1
+    },
+    {
+      "name": "Blazing Volley",
+      "count": 1
+    },
+    {
+      "name": "Bloodwater Entity",
+      "count": 1
+    },
+    {
+      "name": "Bolt of Keranos",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Burning Prophet",
+      "count": 1
+    },
+    {
+      "name": "Chain to Memory",
+      "count": 1
+    },
+    {
+      "name": "Coming In Hot",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Crystal Grotto",
+      "count": 1
+    },
+    {
+      "name": "Daring Escape",
+      "count": 1
+    },
+    {
+      "name": "Dwarven Mine",
+      "count": 1
+    },
+    {
+      "name": "Empty the Warrens",
+      "count": 1
+    },
+    {
+      "name": "Erebor Flamesmith",
+      "count": 1
+    },
+    {
+      "name": "Essence Backlash",
+      "count": 1
+    },
+    {
+      "name": "Festival Crasher",
+      "count": 1
+    },
+    {
+      "name": "Fire Urchin",
+      "count": 1
+    },
+    {
+      "name": "Firemind Vessel",
+      "count": 1
+    },
+    {
+      "name": "Ghitu Amplifier",
+      "count": 1
+    },
+    {
+      "name": "Goblin Electromancer",
+      "count": 1
+    },
+    {
+      "name": "Grapeshot",
+      "count": 1
+    },
+    {
+      "name": "Guttersnipe",
+      "count": 1
+    },
+    {
+      "name": "Halo-Charged Skaab",
+      "count": 1
+    },
+    {
+      "name": "Haunting Figment",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 10
+    },
+    {
+      "name": "Izzet Boilerworks",
+      "count": 1
+    },
+    {
+      "name": "Izzet Charm",
+      "count": 1
+    },
+    {
+      "name": "Izzet Cluestone",
+      "count": 1
+    },
+    {
+      "name": "Izzet Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Izzet Locket",
+      "count": 1
+    },
+    {
+      "name": "Jaya's Greeting",
+      "count": 1
+    },
+    {
+      "name": "Karfell Harbinger",
+      "count": 1
+    },
+    {
+      "name": "Kiln Fiend",
+      "count": 1
+    },
+    {
+      "name": "Kindled Heroism",
+      "count": 1
+    },
+    {
+      "name": "Leap of Flame",
+      "count": 1
+    },
+    {
+      "name": "Leapfrog",
+      "count": 1
+    },
+    {
+      "name": "Letter of Acceptance",
+      "count": 1
+    },
+    {
+      "name": "Meldweb Curator",
+      "count": 1
+    },
+    {
+      "name": "Mocking Sprite",
+      "count": 1
+    },
+    {
+      "name": "Molten Tributary",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 10
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Nivix Cyclops",
+      "count": 1
+    },
+    {
+      "name": "Oggyar Battle-Seer",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 1
+    },
+    {
+      "name": "Otherworldly Gaze",
+      "count": 1
+    },
+    {
+      "name": "Pelargir Survivor",
+      "count": 1
+    },
+    {
+      "name": "Piston-Fist Cyclops",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Prescient Chimera",
+      "count": 1
+    },
+    {
+      "name": "Prismari Campus",
+      "count": 1
+    },
+    {
+      "name": "Prismari Pledgemage",
+      "count": 1
+    },
+    {
+      "name": "Pyre Hound",
+      "count": 1
+    },
+    {
+      "name": "Riddle of Lightning",
+      "count": 1
+    },
+    {
+      "name": "Scattershot",
+      "count": 1
+    },
+    {
+      "name": "Scouring Sands",
+      "count": 1
+    },
+    {
+      "name": "Serum Visions",
+      "count": 1
+    },
+    {
+      "name": "Silverbluff Bridge",
+      "count": 1
+    },
+    {
+      "name": "Spark Jolt",
+      "count": 1
+    },
+    {
+      "name": "Storm Strike",
+      "count": 1
+    },
+    {
+      "name": "Swiftwater Cliffs",
+      "count": 1
+    },
+    {
+      "name": "Telling Time",
+      "count": 1
+    },
+    {
+      "name": "Temporal Fissure",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "The Autonomous Furnace",
+      "count": 1
+    },
+    {
+      "name": "The Surgical Bay",
+      "count": 1
+    },
+    {
+      "name": "Thermo-Alchemist",
+      "count": 1
+    },
+    {
+      "name": "Timely Interference",
+      "count": 1
+    },
+    {
+      "name": "Titan's Strength",
+      "count": 1
+    },
+    {
+      "name": "Treason of Isengard",
+      "count": 1
+    },
+    {
+      "name": "Unblinking Observer",
+      "count": 1
+    },
+    {
+      "name": "Unruly Catapult",
+      "count": 1
+    },
+    {
+      "name": "Volatile Fjord",
+      "count": 1
+    },
+    {
+      "name": "Volshe Tideturner",
+      "count": 1
+    },
+    {
+      "name": "Wee Dragonauts",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Melek, Izzet Paragon",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by AuraDrak"
+  ],
+  "hash": "d53d9f892e01f481",
+  "viewCount": 2306,
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 38,
+      "R": 38
+    },
+    "sourceCounts": {
+      "R": 19,
+      "U": 19
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "R",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 10
+      },
+      {
+        "name": "Mountain",
+        "count": 10
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 81,
+      "totalCardCount": 81,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Halo-Charged Skaab"
+}

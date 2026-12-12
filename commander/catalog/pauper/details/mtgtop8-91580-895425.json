@@ -1,0 +1,216 @@
+{
+  "id": "mtgtop8-91580-895425",
+  "format": "pauper",
+  "name": "Dimir Control",
+  "archetype": "Dimir Control",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Annul",
+    "Arms of Hadar",
+    "Baleful Strix",
+    "Blue Elemental Blast",
+    "Bojuka Bog",
+    "Brainstorm",
+    "Campfire",
+    "Cast Down",
+    "Contaminated Aquifer",
+    "Counterspell",
+    "Cut Down",
+    "Dimir Aqueduct",
+    "Dispel",
+    "Envelop",
+    "Extract a Confession",
+    "Hydroblast",
+    "Ice Tunnel",
+    "Island",
+    "Lórien Revealed",
+    "Murmuring Mystic",
+    "Plunder the Trollshaws",
+    "Preordain",
+    "Relic of Progenitus",
+    "Seething Landscape",
+    "Snuff Out",
+    "Spell Pierce",
+    "Suffocating Fumes",
+    "Swamp",
+    "Thorn of the Black Rose"
+  ],
+  "event": "Lega Vercelli @ BSA (Vercelli, Italy)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91580&d=895425&f=PAU",
+  "mainboard": [
+    {
+      "name": "Baleful Strix",
+      "count": 4
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 2
+    },
+    {
+      "name": "Campfire",
+      "count": 2
+    },
+    {
+      "name": "Cast Down",
+      "count": 2
+    },
+    {
+      "name": "Contaminated Aquifer",
+      "count": 4
+    },
+    {
+      "name": "Counterspell",
+      "count": 4
+    },
+    {
+      "name": "Cut Down",
+      "count": 3
+    },
+    {
+      "name": "Dimir Aqueduct",
+      "count": 1
+    },
+    {
+      "name": "Extract a Confession",
+      "count": 1
+    },
+    {
+      "name": "Ice Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 9
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 4
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 3
+    },
+    {
+      "name": "Plunder the Trollshaws",
+      "count": 3
+    },
+    {
+      "name": "Preordain",
+      "count": 4
+    },
+    {
+      "name": "Seething Landscape",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 4
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 3
+    },
+    {
+      "name": "Suffocating Fumes",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 4
+    },
+    {
+      "name": "Arms of Hadar",
+      "count": 2
+    },
+    {
+      "name": "Blue Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Envelop",
+      "count": 1
+    },
+    {
+      "name": "Hydroblast",
+      "count": 4
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "bfa7b8ed04323f72",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 35,
+      "B": 17
+    },
+    "sourceCounts": {
+      "B": 8,
+      "U": 15,
+      "C": 1
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 9
+      },
+      {
+        "name": "Contaminated Aquifer",
+        "count": 4
+      },
+      {
+        "name": "Bojuka Bog",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lórien Revealed"
+}

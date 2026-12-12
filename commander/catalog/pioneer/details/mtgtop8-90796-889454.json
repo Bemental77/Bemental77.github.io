@@ -1,0 +1,223 @@
+{
+  "id": "mtgtop8-90796-889454",
+  "format": "pioneer",
+  "name": "UR Aggro",
+  "archetype": "UR Aggro",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abandon Attachments",
+    "Academic Dispute",
+    "Accumulate Wisdom",
+    "Agatha's Soul Cauldron",
+    "Ashiok, Dream Render",
+    "Boomerang Basics",
+    "Change the Equation",
+    "Combustion Technique",
+    "Divide by Zero",
+    "Fear of Missing Out",
+    "Firebending Lesson",
+    "First Day of Class",
+    "Iroh's Demonstration",
+    "Island",
+    "It'll Quench Ya!",
+    "Jadzi, Steward of Fate",
+    "Lightning Axe",
+    "Mountain",
+    "Octopus Form",
+    "Otawara, Soaring City",
+    "Proft's Eidetic Memory",
+    "Quantum Riddler",
+    "Riverglide Pathway",
+    "Riverpyre Verge",
+    "Spirebluff Canal",
+    "Steam Vents",
+    "Stormchaser's Talent",
+    "Vivi Ornitier",
+    "Winternight Stories"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90796&d=889454&f=PI",
+  "mainboard": [
+    {
+      "name": "Academic Dispute",
+      "count": 4
+    },
+    {
+      "name": "Agatha's Soul Cauldron",
+      "count": 4
+    },
+    {
+      "name": "Boomerang Basics",
+      "count": 3
+    },
+    {
+      "name": "Fear of Missing Out",
+      "count": 4
+    },
+    {
+      "name": "Firebending Lesson",
+      "count": 2
+    },
+    {
+      "name": "First Day of Class",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 3
+    },
+    {
+      "name": "Jadzi, Steward of Fate",
+      "count": 2
+    },
+    {
+      "name": "Lightning Axe",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Proft's Eidetic Memory",
+      "count": 4
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 2
+    },
+    {
+      "name": "Riverglide Pathway",
+      "count": 4
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 4
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Stormchaser's Talent",
+      "count": 4
+    },
+    {
+      "name": "Vivi Ornitier",
+      "count": 4
+    },
+    {
+      "name": "Winternight Stories",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abandon Attachments",
+      "count": 1
+    },
+    {
+      "name": "Accumulate Wisdom",
+      "count": 1
+    },
+    {
+      "name": "Ashiok, Dream Render",
+      "count": 1
+    },
+    {
+      "name": "Boomerang Basics",
+      "count": 1
+    },
+    {
+      "name": "Change the Equation",
+      "count": 2
+    },
+    {
+      "name": "Combustion Technique",
+      "count": 1
+    },
+    {
+      "name": "Divide by Zero",
+      "count": 2
+    },
+    {
+      "name": "Firebending Lesson",
+      "count": 1
+    },
+    {
+      "name": "Iroh's Demonstration",
+      "count": 1
+    },
+    {
+      "name": "It'll Quench Ya!",
+      "count": 1
+    },
+    {
+      "name": "Octopus Form",
+      "count": 1
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "db41cd0d9a57ec46",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 16,
+      "U": 27
+    },
+    "sourceCounts": {
+      "U": 20,
+      "R": 17
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Riverglide Pathway",
+        "count": 4
+      },
+      {
+        "name": "Riverpyre Verge",
+        "count": 4
+      },
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Quantum Riddler"
+}

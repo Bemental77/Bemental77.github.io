@@ -1,0 +1,153 @@
+{
+  "id": "mtgtop8-91623-895789",
+  "format": "pauper",
+  "name": "Mono-red Pinger Burn",
+  "archetype": "Mono-red Pinger Burn",
+  "colors": [
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Cast into the Fire",
+    "Clockwork Percussionist",
+    "Electrickery",
+    "Experimental Synthesizer",
+    "Galvanic Blast",
+    "Goblin Tomb Raider",
+    "Great Furnace",
+    "Hawkeye's Bow",
+    "Kessig Flamebreather",
+    "Lava Dart",
+    "Lightning Bolt",
+    "Mountain",
+    "Pyroblast",
+    "Reckless Impulse",
+    "Relic of Progenitus",
+    "Suplex",
+    "Thermo-Alchemist",
+    "Voldaren Epicure",
+    "Wrenn's Resolve"
+  ],
+  "event": "Common Island 2  A Tournament @ Leipzig (Germany)",
+  "date": "",
+  "placement": 13,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91623&d=895789&f=PAU",
+  "mainboard": [
+    {
+      "name": "Clockwork Percussionist",
+      "count": 4
+    },
+    {
+      "name": "Experimental Synthesizer",
+      "count": 2
+    },
+    {
+      "name": "Galvanic Blast",
+      "count": 4
+    },
+    {
+      "name": "Goblin Tomb Raider",
+      "count": 4
+    },
+    {
+      "name": "Great Furnace",
+      "count": 4
+    },
+    {
+      "name": "Hawkeye's Bow",
+      "count": 2
+    },
+    {
+      "name": "Kessig Flamebreather",
+      "count": 4
+    },
+    {
+      "name": "Lava Dart",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 14
+    },
+    {
+      "name": "Reckless Impulse",
+      "count": 4
+    },
+    {
+      "name": "Thermo-Alchemist",
+      "count": 2
+    },
+    {
+      "name": "Voldaren Epicure",
+      "count": 4
+    },
+    {
+      "name": "Wrenn's Resolve",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Cast into the Fire",
+      "count": 2
+    },
+    {
+      "name": "Electrickery",
+      "count": 2
+    },
+    {
+      "name": "Pyroblast",
+      "count": 4
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 3
+    },
+    {
+      "name": "Suplex",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "3df09296eb1f6d51",
+  "manaProfile": {
+    "colors": [
+      "R"
+    ],
+    "pipCounts": {
+      "R": 42
+    },
+    "sourceCounts": {
+      "R": 18
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 14
+      },
+      {
+        "name": "Great Furnace",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 14,
+      "totalCardCount": 14,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Kessig Flamebreather"
+}

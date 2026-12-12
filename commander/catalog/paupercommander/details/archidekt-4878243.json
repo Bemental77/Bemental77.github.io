@@ -1,0 +1,403 @@
+{
+  "id": "archidekt-4878243",
+  "format": "paupercommander",
+  "name": "Bill the Pauper Pony",
+  "archetype": "Bill the Pauper Pony",
+  "colors": [
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Accorder's Shield",
+    "Acrobatic Maneuver",
+    "Affa Protector",
+    "Ageless Guardian",
+    "Arcane Signet",
+    "Armor of Faith",
+    "Aura Blast",
+    "Aven Flock",
+    "Bartered Cow",
+    "Bill the Pony",
+    "Bonder's Ornament",
+    "Capashen Templar",
+    "Cathar's Shield",
+    "Cloudshift",
+    "Coalition Honor Guard",
+    "Colorful Feiyi Sparrow",
+    "Conclave's Blessing",
+    "Conviction",
+    "Daybreak Chaplain",
+    "Decanter of Endless Water",
+    "Disenchant",
+    "Dutiful Servants",
+    "Eastfarthing Farmer",
+    "Eland Umbra",
+    "Ephemerate",
+    "Flicker of Fate",
+    "Fortifying Provisions",
+    "Giant Ox",
+    "Gift of Granite",
+    "Glaring Aegis",
+    "Glory Bearers",
+    "Griffin Sentinel",
+    "Holy Armor",
+    "Honor Guard",
+    "Honored Heirloom",
+    "Inquisitor's Ox",
+    "Ironclad Krovod",
+    "Kithkin Billyrider",
+    "Lagonna-Band Trailblazer",
+    "Lantern of Revealing",
+    "Late to Dinner",
+    "Leave No Trace",
+    "Locthwain Gargoyle",
+    "Looming Altisaur",
+    "Loxodon Wayfarer",
+    "Makindi Aeronaut",
+    "Maned Serval",
+    "Marble Diamond",
+    "Marble Gargoyle",
+    "Now for Wrath, Now for Ruin!",
+    "Palace Guard",
+    "Palace Sentinels",
+    "Plains",
+    "Scrollshift",
+    "Second Breakfast",
+    "Skyhunter Prowler",
+    "Slagwurm Armor",
+    "Spidersilk Net",
+    "Standing Troops",
+    "Staunch Throneguard",
+    "Tasseled Dromedary",
+    "The Fair Basilica",
+    "Wayfarer's Bauble",
+    "Wispmare",
+    "Yoked Ox",
+    "Yotian Medic",
+    "Yotian Soldier",
+    "Your Temple Is Under Attack"
+  ],
+  "event": "Archidekt",
+  "date": "2024-12-15",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4878243",
+  "mainboard": [
+    {
+      "name": "Accorder's Shield",
+      "count": 1
+    },
+    {
+      "name": "Acrobatic Maneuver",
+      "count": 1
+    },
+    {
+      "name": "Affa Protector",
+      "count": 1
+    },
+    {
+      "name": "Ageless Guardian",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Armor of Faith",
+      "count": 1
+    },
+    {
+      "name": "Aura Blast",
+      "count": 1
+    },
+    {
+      "name": "Aven Flock",
+      "count": 1
+    },
+    {
+      "name": "Bartered Cow",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Capashen Templar",
+      "count": 1
+    },
+    {
+      "name": "Cathar's Shield",
+      "count": 1
+    },
+    {
+      "name": "Cloudshift",
+      "count": 1
+    },
+    {
+      "name": "Coalition Honor Guard",
+      "count": 1
+    },
+    {
+      "name": "Colorful Feiyi Sparrow",
+      "count": 1
+    },
+    {
+      "name": "Conclave's Blessing",
+      "count": 1
+    },
+    {
+      "name": "Conviction",
+      "count": 1
+    },
+    {
+      "name": "Daybreak Chaplain",
+      "count": 1
+    },
+    {
+      "name": "Decanter of Endless Water",
+      "count": 1
+    },
+    {
+      "name": "Disenchant",
+      "count": 1
+    },
+    {
+      "name": "Dutiful Servants",
+      "count": 1
+    },
+    {
+      "name": "Eastfarthing Farmer",
+      "count": 1
+    },
+    {
+      "name": "Eland Umbra",
+      "count": 1
+    },
+    {
+      "name": "Ephemerate",
+      "count": 1
+    },
+    {
+      "name": "Flicker of Fate",
+      "count": 1
+    },
+    {
+      "name": "Fortifying Provisions",
+      "count": 1
+    },
+    {
+      "name": "Giant Ox",
+      "count": 1
+    },
+    {
+      "name": "Gift of Granite",
+      "count": 1
+    },
+    {
+      "name": "Glaring Aegis",
+      "count": 1
+    },
+    {
+      "name": "Glory Bearers",
+      "count": 1
+    },
+    {
+      "name": "Griffin Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Holy Armor",
+      "count": 1
+    },
+    {
+      "name": "Honor Guard",
+      "count": 1
+    },
+    {
+      "name": "Honored Heirloom",
+      "count": 1
+    },
+    {
+      "name": "Inquisitor's Ox",
+      "count": 1
+    },
+    {
+      "name": "Ironclad Krovod",
+      "count": 1
+    },
+    {
+      "name": "Kithkin Billyrider",
+      "count": 1
+    },
+    {
+      "name": "Lagonna-Band Trailblazer",
+      "count": 1
+    },
+    {
+      "name": "Lantern of Revealing",
+      "count": 1
+    },
+    {
+      "name": "Late to Dinner",
+      "count": 1
+    },
+    {
+      "name": "Leave No Trace",
+      "count": 1
+    },
+    {
+      "name": "Locthwain Gargoyle",
+      "count": 1
+    },
+    {
+      "name": "Looming Altisaur",
+      "count": 1
+    },
+    {
+      "name": "Loxodon Wayfarer",
+      "count": 1
+    },
+    {
+      "name": "Makindi Aeronaut",
+      "count": 1
+    },
+    {
+      "name": "Maned Serval",
+      "count": 1
+    },
+    {
+      "name": "Marble Diamond",
+      "count": 1
+    },
+    {
+      "name": "Marble Gargoyle",
+      "count": 1
+    },
+    {
+      "name": "Now for Wrath, Now for Ruin!",
+      "count": 1
+    },
+    {
+      "name": "Palace Guard",
+      "count": 1
+    },
+    {
+      "name": "Palace Sentinels",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 33
+    },
+    {
+      "name": "Scrollshift",
+      "count": 1
+    },
+    {
+      "name": "Second Breakfast",
+      "count": 1
+    },
+    {
+      "name": "Skyhunter Prowler",
+      "count": 1
+    },
+    {
+      "name": "Slagwurm Armor",
+      "count": 1
+    },
+    {
+      "name": "Spidersilk Net",
+      "count": 1
+    },
+    {
+      "name": "Standing Troops",
+      "count": 1
+    },
+    {
+      "name": "Staunch Throneguard",
+      "count": 1
+    },
+    {
+      "name": "Tasseled Dromedary",
+      "count": 1
+    },
+    {
+      "name": "The Fair Basilica",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Wispmare",
+      "count": 1
+    },
+    {
+      "name": "Yoked Ox",
+      "count": 1
+    },
+    {
+      "name": "Yotian Medic",
+      "count": 1
+    },
+    {
+      "name": "Yotian Soldier",
+      "count": 1
+    },
+    {
+      "name": "Your Temple Is Under Attack",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Bill the Pony",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Selucian"
+  ],
+  "hash": "dcc8d108b82e8a45",
+  "viewCount": 3660,
+  "manaProfile": {
+    "colors": [
+      "W"
+    ],
+    "pipCounts": {
+      "W": 51
+    },
+    "sourceCounts": {
+      "W": 34
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 33
+      },
+      {
+        "name": "The Fair Basilica",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 67,
+      "totalCardCount": 67,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Aven Flock"
+}

@@ -1,0 +1,209 @@
+{
+  "id": "mtgtop8-89904-882249",
+  "format": "legacy",
+  "name": "Affinity Stompy",
+  "archetype": "Affinity Stompy",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aether Spellbomb",
+    "Ancient Tomb",
+    "Chalice of the Void",
+    "Dismember",
+    "Disruptor Flute",
+    "Emry, Lurker of the Loch",
+    "Force of Negation",
+    "Force of Will",
+    "Harbinger of the Seas",
+    "Island",
+    "Kappa Cannoneer",
+    "Loki, God of Mischief",
+    "Lotus Petal",
+    "Metallic Rebuke",
+    "Mishra's Bauble",
+    "Mox Opal",
+    "Patchwork Automaton",
+    "Pinnacle Emissary",
+    "Pithing Needle",
+    "Seat of the Synod",
+    "Shadowspear",
+    "Sink into Stupor",
+    "Skateboard",
+    "Thoughtcast",
+    "Tormod's Crypt",
+    "Urza's Bauble",
+    "Urza's Saga"
+  ],
+  "event": "Bay Area Eternal 4K Open @ Breach the Bay 2 (San Mateo, CA)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89904&d=882249&f=LE",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Emry, Lurker of the Loch",
+      "count": 4
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Kappa Cannoneer",
+      "count": 2
+    },
+    {
+      "name": "Loki, God of Mischief",
+      "count": 3
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 4
+    },
+    {
+      "name": "Mox Opal",
+      "count": 4
+    },
+    {
+      "name": "Patchwork Automaton",
+      "count": 4
+    },
+    {
+      "name": "Pinnacle Emissary",
+      "count": 4
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 4
+    },
+    {
+      "name": "Shadowspear",
+      "count": 1
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 4
+    },
+    {
+      "name": "Skateboard",
+      "count": 1
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 3
+    },
+    {
+      "name": "Urza's Bauble",
+      "count": 4
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Aether Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Chalice of the Void",
+      "count": 2
+    },
+    {
+      "name": "Dismember",
+      "count": 2
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Harbinger of the Seas",
+      "count": 2
+    },
+    {
+      "name": "Kappa Cannoneer",
+      "count": 1
+    },
+    {
+      "name": "Metallic Rebuke",
+      "count": 2
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "e8ed2546f41089b0",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 32,
+      "R": 4
+    },
+    "sourceCounts": {
+      "C": 8,
+      "U": 5
+    },
+    "landCount": 13,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "Seat of the Synod",
+        "count": 4
+      },
+      {
+        "name": "Urza's Saga",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Kappa Cannoneer"
+}

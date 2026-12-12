@@ -1,0 +1,171 @@
+{
+  "id": "mtgtop8-89765-881251",
+  "format": "pioneer",
+  "name": "Red Deck Wins",
+  "archetype": "Red Deck Wins",
+  "colors": [
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Burst Lightning",
+    "Den of the Bugbear",
+    "Emberheart Challenger",
+    "Flowstone Infusion",
+    "Kumano Faces Kakkazan",
+    "Magebane Lizard",
+    "Monastery Swiftspear",
+    "Monstrous Rage",
+    "Mountain",
+    "Mutavault",
+    "Pyroclasm",
+    "Ramunap Ruins",
+    "Reckless Rage",
+    "Scorching Shot",
+    "Screaming Nemesis",
+    "Sokenzan, Crucible of Defiance",
+    "Soul-Scar Mage",
+    "Sunspine Lynx",
+    "The Legend of Roku",
+    "Weathered Runestone"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89765&d=881251&f=PI",
+  "mainboard": [
+    {
+      "name": "Burst Lightning",
+      "count": 4
+    },
+    {
+      "name": "Den of the Bugbear",
+      "count": 1
+    },
+    {
+      "name": "Emberheart Challenger",
+      "count": 4
+    },
+    {
+      "name": "Flowstone Infusion",
+      "count": 3
+    },
+    {
+      "name": "Kumano Faces Kakkazan",
+      "count": 4
+    },
+    {
+      "name": "Monastery Swiftspear",
+      "count": 4
+    },
+    {
+      "name": "Monstrous Rage",
+      "count": 3
+    },
+    {
+      "name": "Mountain",
+      "count": 15
+    },
+    {
+      "name": "Mutavault",
+      "count": 4
+    },
+    {
+      "name": "Ramunap Ruins",
+      "count": 2
+    },
+    {
+      "name": "Reckless Rage",
+      "count": 4
+    },
+    {
+      "name": "Screaming Nemesis",
+      "count": 4
+    },
+    {
+      "name": "Sokenzan, Crucible of Defiance",
+      "count": 1
+    },
+    {
+      "name": "Soul-Scar Mage",
+      "count": 4
+    },
+    {
+      "name": "Sunspine Lynx",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Magebane Lizard",
+      "count": 4
+    },
+    {
+      "name": "Pyroclasm",
+      "count": 3
+    },
+    {
+      "name": "Scorching Shot",
+      "count": 2
+    },
+    {
+      "name": "Sunspine Lynx",
+      "count": 1
+    },
+    {
+      "name": "The Legend of Roku",
+      "count": 2
+    },
+    {
+      "name": "Weathered Runestone",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "864e94b333ad9ab5",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 40
+    },
+    "sourceCounts": {
+      "R": 19,
+      "C": 6
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 15
+      },
+      {
+        "name": "Mutavault",
+        "count": 4
+      },
+      {
+        "name": "Ramunap Ruins",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 15,
+      "totalCardCount": 15,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Sunspine Lynx"
+}

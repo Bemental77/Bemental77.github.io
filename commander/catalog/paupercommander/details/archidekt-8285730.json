@@ -1,0 +1,413 @@
+{
+  "id": "archidekt-8285730",
+  "format": "paupercommander",
+  "name": "Alexios Pauper",
+  "archetype": "Alexios Pauper",
+  "colors": [
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Abrade",
+    "Adventuring Gear",
+    "Aeronaut's Wings",
+    "Alexios, Deimos of Kosmos",
+    "Arcane Signet",
+    "Armory of Iroas",
+    "Barbed Batterfist",
+    "Beamtown Beatstick",
+    "Big Score",
+    "Bladed Pinions",
+    "Bladegraft Aspirant",
+    "Blight Sickle",
+    "Brass Knuckles",
+    "Bravado",
+    "Cathartic Reunion",
+    "Cave Sense",
+    "Claws of Valakut",
+    "Cloak of the Bat",
+    "Cobbled Wings",
+    "Commander's Sphere",
+    "Crashing Drawbridge",
+    "Darksteel Axe",
+    "Destructive Tampering",
+    "Dueling Rapier",
+    "Dust Corona",
+    "Echoing Ruin",
+    "Errantry",
+    "Executioner's Hood",
+    "Expedite",
+    "Fellwar Stone",
+    "Filigree Familiar",
+    "Firebrand Archer",
+    "Flaming Sword",
+    "Foundry Inspector",
+    "Frenzied Rage",
+    "Giant Spectacle",
+    "Gimli's Axe",
+    "Gold Pan",
+    "Golem-Skin Gauntlets",
+    "Gorilla War Cry",
+    "Granite Grip",
+    "Headsplitter",
+    "Ichor Wellspring",
+    "Ingenious Artillerist",
+    "Insolent Neonate",
+    "Iron Myr",
+    "Javelin of Lightning",
+    "Kamahl's Desire",
+    "Kessig Flamebreather",
+    "Latulla's Orders",
+    "Madcap Skills",
+    "Mind Stone",
+    "Mountain",
+    "Needle Drop",
+    "Ornithopter of Paradise",
+    "Quarrel's End",
+    "Reckless Air Strike",
+    "Renegade Tactics",
+    "Sandstone Needle",
+    "Scavenged Blade",
+    "Shredded Sails",
+    "Sparring Collar",
+    "Thought Vessel",
+    "Trailblazer's Torch",
+    "Utility Knife",
+    "Volcanic Strength",
+    "Vorrac Battlehorns",
+    "Warlord's Fury",
+    "Whispersilk Cloak",
+    "Wild Guess"
+  ],
+  "event": "Archidekt",
+  "date": "2024-08-17",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/8285730",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Adventuring Gear",
+      "count": 1
+    },
+    {
+      "name": "Aeronaut's Wings",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Armory of Iroas",
+      "count": 1
+    },
+    {
+      "name": "Barbed Batterfist",
+      "count": 1
+    },
+    {
+      "name": "Beamtown Beatstick",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Bladed Pinions",
+      "count": 1
+    },
+    {
+      "name": "Bladegraft Aspirant",
+      "count": 1
+    },
+    {
+      "name": "Blight Sickle",
+      "count": 1
+    },
+    {
+      "name": "Brass Knuckles",
+      "count": 1
+    },
+    {
+      "name": "Bravado",
+      "count": 1
+    },
+    {
+      "name": "Cathartic Reunion",
+      "count": 1
+    },
+    {
+      "name": "Cave Sense",
+      "count": 1
+    },
+    {
+      "name": "Claws of Valakut",
+      "count": 1
+    },
+    {
+      "name": "Cloak of the Bat",
+      "count": 1
+    },
+    {
+      "name": "Cobbled Wings",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Crashing Drawbridge",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Axe",
+      "count": 1
+    },
+    {
+      "name": "Destructive Tampering",
+      "count": 1
+    },
+    {
+      "name": "Dueling Rapier",
+      "count": 1
+    },
+    {
+      "name": "Dust Corona",
+      "count": 1
+    },
+    {
+      "name": "Echoing Ruin",
+      "count": 1
+    },
+    {
+      "name": "Errantry",
+      "count": 1
+    },
+    {
+      "name": "Executioner's Hood",
+      "count": 1
+    },
+    {
+      "name": "Expedite",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Filigree Familiar",
+      "count": 1
+    },
+    {
+      "name": "Firebrand Archer",
+      "count": 1
+    },
+    {
+      "name": "Flaming Sword",
+      "count": 1
+    },
+    {
+      "name": "Foundry Inspector",
+      "count": 1
+    },
+    {
+      "name": "Frenzied Rage",
+      "count": 1
+    },
+    {
+      "name": "Giant Spectacle",
+      "count": 1
+    },
+    {
+      "name": "Gimli's Axe",
+      "count": 1
+    },
+    {
+      "name": "Gold Pan",
+      "count": 1
+    },
+    {
+      "name": "Golem-Skin Gauntlets",
+      "count": 1
+    },
+    {
+      "name": "Gorilla War Cry",
+      "count": 1
+    },
+    {
+      "name": "Granite Grip",
+      "count": 1
+    },
+    {
+      "name": "Headsplitter",
+      "count": 1
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Ingenious Artillerist",
+      "count": 1
+    },
+    {
+      "name": "Insolent Neonate",
+      "count": 1
+    },
+    {
+      "name": "Iron Myr",
+      "count": 1
+    },
+    {
+      "name": "Javelin of Lightning",
+      "count": 1
+    },
+    {
+      "name": "Kamahl's Desire",
+      "count": 1
+    },
+    {
+      "name": "Kessig Flamebreather",
+      "count": 1
+    },
+    {
+      "name": "Latulla's Orders",
+      "count": 1
+    },
+    {
+      "name": "Madcap Skills",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 31
+    },
+    {
+      "name": "Needle Drop",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Quarrel's End",
+      "count": 1
+    },
+    {
+      "name": "Reckless Air Strike",
+      "count": 1
+    },
+    {
+      "name": "Renegade Tactics",
+      "count": 1
+    },
+    {
+      "name": "Sandstone Needle",
+      "count": 1
+    },
+    {
+      "name": "Scavenged Blade",
+      "count": 1
+    },
+    {
+      "name": "Shredded Sails",
+      "count": 1
+    },
+    {
+      "name": "Sparring Collar",
+      "count": 1
+    },
+    {
+      "name": "Thought Vessel",
+      "count": 1
+    },
+    {
+      "name": "Trailblazer's Torch",
+      "count": 1
+    },
+    {
+      "name": "Utility Knife",
+      "count": 1
+    },
+    {
+      "name": "Volcanic Strength",
+      "count": 1
+    },
+    {
+      "name": "Vorrac Battlehorns",
+      "count": 1
+    },
+    {
+      "name": "Warlord's Fury",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Wild Guess",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Alexios, Deimos of Kosmos",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Burnacles"
+  ],
+  "hash": "b7e8ed23fc6d3a5e",
+  "viewCount": 1046,
+  "manaProfile": {
+    "colors": [
+      "R"
+    ],
+    "pipCounts": {
+      "R": 41
+    },
+    "sourceCounts": {
+      "R": 32
+    },
+    "landCount": 32,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 31
+      },
+      {
+        "name": "Sandstone Needle",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 69,
+      "totalCardCount": 69,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Big Score"
+}

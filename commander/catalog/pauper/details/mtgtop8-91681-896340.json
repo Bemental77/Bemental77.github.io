@@ -1,0 +1,211 @@
+{
+  "id": "mtgtop8-91681-896340",
+  "format": "pauper",
+  "name": "Dimir Control",
+  "archetype": "Dimir Control",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Annul",
+    "Arms of Hadar",
+    "Baleful Strix",
+    "Bojuka Bog",
+    "Brainstorm",
+    "Campfire",
+    "Cast Down",
+    "Contaminated Aquifer",
+    "Counterspell",
+    "Cut Down",
+    "Dimir Aqueduct",
+    "Dispel",
+    "Duress",
+    "Envelop",
+    "Extract a Confession",
+    "Foreboding Landscape",
+    "Island",
+    "Lórien Revealed",
+    "Mortuary Mire",
+    "Murmuring Mystic",
+    "Plunder the Trollshaws",
+    "Preordain",
+    "Relic of Progenitus",
+    "Snuff Out",
+    "Spell Pierce",
+    "Steel Sabotage",
+    "Swamp",
+    "Thorn of the Black Rose"
+  ],
+  "event": "League Finals @ FriendZone Lounge (Aveiro, Portugal)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91681&d=896340&f=PAU",
+  "mainboard": [
+    {
+      "name": "Baleful Strix",
+      "count": 4
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 2
+    },
+    {
+      "name": "Campfire",
+      "count": 2
+    },
+    {
+      "name": "Cast Down",
+      "count": 3
+    },
+    {
+      "name": "Contaminated Aquifer",
+      "count": 4
+    },
+    {
+      "name": "Counterspell",
+      "count": 4
+    },
+    {
+      "name": "Cut Down",
+      "count": 3
+    },
+    {
+      "name": "Dimir Aqueduct",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 2
+    },
+    {
+      "name": "Extract a Confession",
+      "count": 1
+    },
+    {
+      "name": "Foreboding Landscape",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 9
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 4
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 3
+    },
+    {
+      "name": "Plunder the Trollshaws",
+      "count": 3
+    },
+    {
+      "name": "Preordain",
+      "count": 4
+    },
+    {
+      "name": "Snuff Out",
+      "count": 3
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 4
+    },
+    {
+      "name": "Arms of Hadar",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Envelop",
+      "count": 2
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 2
+    },
+    {
+      "name": "Steel Sabotage",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "bb2e4b48c7749921",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 36,
+      "B": 16
+    },
+    "sourceCounts": {
+      "B": 8,
+      "U": 14,
+      "C": 1
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 9
+      },
+      {
+        "name": "Contaminated Aquifer",
+        "count": 4
+      },
+      {
+        "name": "Bojuka Bog",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lórien Revealed"
+}

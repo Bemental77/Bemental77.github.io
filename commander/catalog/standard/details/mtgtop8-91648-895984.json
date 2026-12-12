@@ -1,0 +1,241 @@
+{
+  "id": "mtgtop8-91648-895984",
+  "format": "standard",
+  "name": "UW Artifact Control",
+  "archetype": "UW Artifact Control",
+  "colors": [
+    "C",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Agna Qel'a",
+    "Astelli Reclaimer",
+    "Authority of the Consuls",
+    "Braided Net",
+    "Castle Doom",
+    "Clay-Fired Bricks",
+    "Cryogen Relic",
+    "Dauntless Scrapbot",
+    "Erode",
+    "Floodfarm Verge",
+    "Fomori Vault",
+    "Hallowed Fountain",
+    "Island",
+    "Meticulous Archive",
+    "Perilous Snare",
+    "Pinnacle Starcage",
+    "Plains",
+    "Repurposing Bay",
+    "Requisition Raid",
+    "Rest in Peace",
+    "Sacred Foundry",
+    "Settle the Wreckage",
+    "Simulacrum Synthesizer",
+    "Split Up",
+    "Spring-Loaded Sawblades",
+    "Steam Vents",
+    "The Fire Crystal",
+    "The Mind Stone",
+    "Torpor Orb",
+    "United Battlefront",
+    "Voice of Victory",
+    "White Auracite"
+  ],
+  "event": "Get Your Deck Out RCQ @ Firestorm Games (Cardiff, UK)",
+  "date": "2026-10-03",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91648&d=895984&f=ST",
+  "mainboard": [
+    {
+      "name": "Agna Qel'a",
+      "count": 1
+    },
+    {
+      "name": "Authority of the Consuls",
+      "count": 2
+    },
+    {
+      "name": "Braided Net",
+      "count": 1
+    },
+    {
+      "name": "Castle Doom",
+      "count": 3
+    },
+    {
+      "name": "Clay-Fired Bricks",
+      "count": 4
+    },
+    {
+      "name": "Cryogen Relic",
+      "count": 3
+    },
+    {
+      "name": "Dauntless Scrapbot",
+      "count": 1
+    },
+    {
+      "name": "Floodfarm Verge",
+      "count": 4
+    },
+    {
+      "name": "Fomori Vault",
+      "count": 1
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 2
+    },
+    {
+      "name": "Perilous Snare",
+      "count": 4
+    },
+    {
+      "name": "Pinnacle Starcage",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 5
+    },
+    {
+      "name": "Repurposing Bay",
+      "count": 4
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 1
+    },
+    {
+      "name": "Simulacrum Synthesizer",
+      "count": 4
+    },
+    {
+      "name": "Split Up",
+      "count": 1
+    },
+    {
+      "name": "Spring-Loaded Sawblades",
+      "count": 3
+    },
+    {
+      "name": "Steam Vents",
+      "count": 1
+    },
+    {
+      "name": "The Fire Crystal",
+      "count": 1
+    },
+    {
+      "name": "The Mind Stone",
+      "count": 2
+    },
+    {
+      "name": "United Battlefront",
+      "count": 4
+    },
+    {
+      "name": "White Auracite",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Astelli Reclaimer",
+      "count": 1
+    },
+    {
+      "name": "Authority of the Consuls",
+      "count": 1
+    },
+    {
+      "name": "Erode",
+      "count": 2
+    },
+    {
+      "name": "Requisition Raid",
+      "count": 2
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 3
+    },
+    {
+      "name": "Settle the Wreckage",
+      "count": 1
+    },
+    {
+      "name": "Torpor Orb",
+      "count": 2
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "de43d4144ebd0c5b",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 27,
+      "U": 12,
+      "R": 2
+    },
+    "sourceCounts": {
+      "U": 13,
+      "W": 15,
+      "C": 1,
+      "R": 2
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 5
+      },
+      {
+        "name": "Floodfarm Verge",
+        "count": 4
+      },
+      {
+        "name": "Castle Doom",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 25,
+      "totalCardCount": 25,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "United Battlefront"
+}

@@ -1,0 +1,573 @@
+{
+  "id": "mtgtop8-91511-894897",
+  "format": "commander",
+  "name": "Tasigur, the Golden Fang",
+  "archetype": "Tasigur, the Golden Fang",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "An Offer You Can't Refuse",
+    "Ancient Tomb",
+    "Arbor Elf",
+    "Bayou",
+    "Beseech the Mirror",
+    "Birds of Paradise",
+    "Bloodstained Mire",
+    "Borne Upon a Wind",
+    "Boseiju, Who Endures",
+    "Breeding Pool",
+    "Cabal Ritual",
+    "Chrome Mox",
+    "City of Brass",
+    "Command Tower",
+    "Crop Rotation",
+    "Culling Ritual",
+    "Culling the Weak",
+    "Dark Ritual",
+    "Deadly Rollick",
+    "Deathrite Shaman",
+    "Demonic Consultation",
+    "Demonic Tutor",
+    "Devoted Druid",
+    "Diabolic Intent",
+    "Eldritch Evolution",
+    "Elves of Deep Shadow",
+    "Elvish Mystic",
+    "Elvish Spirit Guide",
+    "Emergence Zone",
+    "Endurance",
+    "Eternal Witness",
+    "Fierce Guardianship",
+    "Flooded Strand",
+    "Force of Negation",
+    "Force of Vigor",
+    "Force of Will",
+    "Forest",
+    "Fyndhorn Elves",
+    "Gaea's Cradle",
+    "Gemstone Caverns",
+    "Gilded Drake",
+    "Hazel's Brewmaster",
+    "Hoarding Broodlord",
+    "Imperial Seal",
+    "Llanowar Elves",
+    "Lotus Petal",
+    "Machine God's Effigy",
+    "Mana Confluence",
+    "Mana Vault",
+    "Marsh Flats",
+    "Mental Misstep",
+    "Mindbreak Trap",
+    "Misty Rainforest",
+    "Mox Diamond",
+    "Mystic Remora",
+    "Mystical Tutor",
+    "Necropotence",
+    "Neoform",
+    "Nezahal, Primal Tide",
+    "Otawara, Soaring City",
+    "Overgrown Tomb",
+    "Pact of Negation",
+    "Polluted Delta",
+    "Pollywog Prodigy",
+    "Prismatic Vista",
+    "Rain of Filth",
+    "Reanimate",
+    "Rhystic Study",
+    "Sacrifice",
+    "Saw in Half",
+    "Scalding Tarn",
+    "Scholar of the Lost Trove",
+    "Six",
+    "Snapback",
+    "Sol Ring",
+    "Spellseeker",
+    "Starting Town",
+    "Steal Enchantment",
+    "Subtlety",
+    "Survival of the Fittest",
+    "Swan Song",
+    "Tainted Pact",
+    "Talon Gates of Madara",
+    "Tasigur, the Golden Fang",
+    "Thassa's Oracle",
+    "The Cabbage Merchant",
+    "Tropical Island",
+    "Underground Sea",
+    "Undergrowth Stadium",
+    "Valley Floodcaller",
+    "Vampiric Tutor",
+    "Veil of Summer",
+    "Verdant Catacombs",
+    "Volatile Stormdrake",
+    "Wan Shi Tong, Librarian",
+    "Watery Grave",
+    "Windswept Heath",
+    "Wooded Foothills",
+    "Worldly Tutor",
+    "Yawgmoth's Will"
+  ],
+  "event": "Gem State CEDH: Anime ID @ The Mystic & The Mage x All About Games (Caldwell, ID)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91511&d=894897&f=cEDH",
+  "mainboard": [
+    {
+      "name": "An Offer You Can't Refuse",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Arbor Elf",
+      "count": 1
+    },
+    {
+      "name": "Bayou",
+      "count": 1
+    },
+    {
+      "name": "Beseech the Mirror",
+      "count": 1
+    },
+    {
+      "name": "Birds of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 1
+    },
+    {
+      "name": "Borne Upon a Wind",
+      "count": 1
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 1
+    },
+    {
+      "name": "Cabal Ritual",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "City of Brass",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 1
+    },
+    {
+      "name": "Culling Ritual",
+      "count": 1
+    },
+    {
+      "name": "Culling the Weak",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Deadly Rollick",
+      "count": 1
+    },
+    {
+      "name": "Deathrite Shaman",
+      "count": 1
+    },
+    {
+      "name": "Demonic Consultation",
+      "count": 1
+    },
+    {
+      "name": "Demonic Tutor",
+      "count": 1
+    },
+    {
+      "name": "Devoted Druid",
+      "count": 1
+    },
+    {
+      "name": "Diabolic Intent",
+      "count": 1
+    },
+    {
+      "name": "Eldritch Evolution",
+      "count": 1
+    },
+    {
+      "name": "Elves of Deep Shadow",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Elvish Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Emergence Zone",
+      "count": 1
+    },
+    {
+      "name": "Endurance",
+      "count": 1
+    },
+    {
+      "name": "Eternal Witness",
+      "count": 1
+    },
+    {
+      "name": "Fierce Guardianship",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Cradle",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Gilded Drake",
+      "count": 1
+    },
+    {
+      "name": "Hazel's Brewmaster",
+      "count": 1
+    },
+    {
+      "name": "Hoarding Broodlord",
+      "count": 1
+    },
+    {
+      "name": "Imperial Seal",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Machine God's Effigy",
+      "count": 1
+    },
+    {
+      "name": "Mana Confluence",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mystic Remora",
+      "count": 1
+    },
+    {
+      "name": "Mystical Tutor",
+      "count": 1
+    },
+    {
+      "name": "Necropotence",
+      "count": 1
+    },
+    {
+      "name": "Neoform",
+      "count": 1
+    },
+    {
+      "name": "Nezahal, Primal Tide",
+      "count": 1
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 1
+    },
+    {
+      "name": "Pact of Negation",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Pollywog Prodigy",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Vista",
+      "count": 1
+    },
+    {
+      "name": "Rain of Filth",
+      "count": 1
+    },
+    {
+      "name": "Reanimate",
+      "count": 1
+    },
+    {
+      "name": "Rhystic Study",
+      "count": 1
+    },
+    {
+      "name": "Sacrifice",
+      "count": 1
+    },
+    {
+      "name": "Saw in Half",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Scholar of the Lost Trove",
+      "count": 1
+    },
+    {
+      "name": "Six",
+      "count": 1
+    },
+    {
+      "name": "Snapback",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Spellseeker",
+      "count": 1
+    },
+    {
+      "name": "Starting Town",
+      "count": 1
+    },
+    {
+      "name": "Steal Enchantment",
+      "count": 1
+    },
+    {
+      "name": "Subtlety",
+      "count": 1
+    },
+    {
+      "name": "Survival of the Fittest",
+      "count": 1
+    },
+    {
+      "name": "Swan Song",
+      "count": 1
+    },
+    {
+      "name": "Tainted Pact",
+      "count": 1
+    },
+    {
+      "name": "Talon Gates of Madara",
+      "count": 1
+    },
+    {
+      "name": "Thassa's Oracle",
+      "count": 1
+    },
+    {
+      "name": "The Cabbage Merchant",
+      "count": 1
+    },
+    {
+      "name": "Tropical Island",
+      "count": 1
+    },
+    {
+      "name": "Underground Sea",
+      "count": 1
+    },
+    {
+      "name": "Undergrowth Stadium",
+      "count": 1
+    },
+    {
+      "name": "Valley Floodcaller",
+      "count": 1
+    },
+    {
+      "name": "Vampiric Tutor",
+      "count": 1
+    },
+    {
+      "name": "Veil of Summer",
+      "count": 1
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 1
+    },
+    {
+      "name": "Volatile Stormdrake",
+      "count": 1
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 1
+    },
+    {
+      "name": "Watery Grave",
+      "count": 1
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 1
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 1
+    },
+    {
+      "name": "Worldly Tutor",
+      "count": 1
+    },
+    {
+      "name": "Yawgmoth's Will",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Tasigur, the Golden Fang",
+      "count": 1
+    }
+  ],
+  "tags": [],
+  "hash": "51e92a75a7f99938",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 33,
+      "G": 25,
+      "B": 27
+    },
+    "sourceCounts": {
+      "C": 2,
+      "B": 5,
+      "G": 8,
+      "U": 5
+    },
+    "landCount": 29,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 1
+      },
+      {
+        "name": "Bayou",
+        "count": 1
+      },
+      {
+        "name": "Bloodstained Mire",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 99,
+      "totalCardCount": 99,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Hoarding Broodlord"
+}

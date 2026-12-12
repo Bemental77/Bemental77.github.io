@@ -1,0 +1,194 @@
+{
+  "id": "mtgtop8-91015-891185",
+  "format": "standard",
+  "name": "Azorius Momo",
+  "archetype": "Azorius Momo",
+  "colors": [
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abandoned Air Temple",
+    "Avatar's Wrath",
+    "Clarion Conqueror",
+    "Dawn's Truce",
+    "Daydream",
+    "Disdainful Stroke",
+    "Erode",
+    "Floodfarm Verge",
+    "Get Lost",
+    "Gleaming Bastion",
+    "Hallowed Fountain",
+    "Momo, Friendly Flier",
+    "Nurturing Pixie",
+    "Plains",
+    "Practiced Offense",
+    "Quantum Riddler",
+    "Rest in Peace",
+    "Sage of the Skies",
+    "Seam Rip",
+    "Spider-Sense",
+    "Springleaf Drum",
+    "Starfield Shepherd",
+    "Steamcore Scholar",
+    "Wan Shi Tong, Librarian"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 15,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91015&d=891185&f=ST",
+  "mainboard": [
+    {
+      "name": "Abandoned Air Temple",
+      "count": 2
+    },
+    {
+      "name": "Clarion Conqueror",
+      "count": 3
+    },
+    {
+      "name": "Daydream",
+      "count": 4
+    },
+    {
+      "name": "Erode",
+      "count": 1
+    },
+    {
+      "name": "Floodfarm Verge",
+      "count": 4
+    },
+    {
+      "name": "Gleaming Bastion",
+      "count": 4
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 4
+    },
+    {
+      "name": "Momo, Friendly Flier",
+      "count": 4
+    },
+    {
+      "name": "Nurturing Pixie",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 7
+    },
+    {
+      "name": "Practiced Offense",
+      "count": 4
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 4
+    },
+    {
+      "name": "Sage of the Skies",
+      "count": 4
+    },
+    {
+      "name": "Seam Rip",
+      "count": 2
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 3
+    },
+    {
+      "name": "Starfield Shepherd",
+      "count": 4
+    },
+    {
+      "name": "Steamcore Scholar",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Avatar's Wrath",
+      "count": 1
+    },
+    {
+      "name": "Clarion Conqueror",
+      "count": 1
+    },
+    {
+      "name": "Dawn's Truce",
+      "count": 1
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Get Lost",
+      "count": 2
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 3
+    },
+    {
+      "name": "Seam Rip",
+      "count": 2
+    },
+    {
+      "name": "Spider-Sense",
+      "count": 2
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "bfdbcdbce5b82ca0",
+  "manaProfile": {
+    "colors": [
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 32,
+      "U": 12
+    },
+    "sourceCounts": {
+      "W": 17,
+      "U": 8
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 7
+      },
+      {
+        "name": "Floodfarm Verge",
+        "count": 4
+      },
+      {
+        "name": "Gleaming Bastion",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Quantum Riddler"
+}

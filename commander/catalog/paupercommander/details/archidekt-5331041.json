@@ -1,0 +1,479 @@
+{
+  "id": "archidekt-5331041",
+  "format": "paupercommander",
+  "name": "[Pauper CEDH] Neva roleplay game night",
+  "archetype": "[Pauper CEDH] Neva roleplay game night",
+  "colors": [
+    "B",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Acrobatic Maneuver",
+    "All That Glitters",
+    "Angelic Gift",
+    "Angelic Renewal",
+    "Archon's Glory",
+    "Aura Blast",
+    "Auramancer",
+    "Benevolent Blessing",
+    "Besotted Knight",
+    "Bojuka Bog",
+    "Break the Spell",
+    "Candletrap",
+    "Candy Grapple",
+    "Cartouche of Solidarity",
+    "Charmed Clothier",
+    "Cloudshift",
+    "Coils of the Medusa",
+    "Command Tower",
+    "Compulsory Rest",
+    "Conceited Witch",
+    "Cooped Up",
+    "Crystal Grotto",
+    "Doomed Traveler",
+    "Ephemerate",
+    "Eriette's Whisper",
+    "Ethereal Armor",
+    "Evolving Wilds",
+    "Final Payment",
+    "Flicker of Fate",
+    "Forsaken Sanctuary",
+    "Generous Gift",
+    "Grim Guardian",
+    "Hold for Ransom",
+    "Hopeful Vigil",
+    "Hopeless Nightmare",
+    "Hyena Umbra",
+    "Inspiring Overseer",
+    "Kaya's Ghostform",
+    "Kellan's Lightblades",
+    "Kithkin Armor",
+    "Lingering Death",
+    "Lunarch Mantle",
+    "Mine Excavation",
+    "Minimus Containment",
+    "Monk Idealist",
+    "Neva, Stalked by Nightmares",
+    "Night's Whisper",
+    "Not Dead After All",
+    "Obscura Storefront",
+    "Omen of the Dead",
+    "Opal Palace",
+    "Orzhov Guildgate",
+    "Plains",
+    "Protective Parents",
+    "Raffine's Informant",
+    "Return Triumphant",
+    "Rowan's Grim Search",
+    "Savior of the Sleeping",
+    "Scrollshift",
+    "Seal of Cleansing",
+    "Seal of Doom",
+    "Segovian Angel",
+    "Shatter the Oath",
+    "Sign in Blood",
+    "Slumbering Keepguard",
+    "Snowfield Sinkhole",
+    "Spirited Companion",
+    "Starnheim Courser",
+    "Sunlit Marsh",
+    "Swamp",
+    "Terramorphic Expanse",
+    "Thriving Heath",
+    "Thriving Moor",
+    "Thrull Retainer",
+    "Transcendent Envoy",
+    "Unassuming Sage",
+    "Unearth",
+    "Vessel of Ephemera",
+    "Ward of Lights",
+    "Warehouse Tabby",
+    "Wicked Visitor",
+    "Witch's Cottage"
+  ],
+  "event": "Archidekt",
+  "date": "2024-11-15",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5331041",
+  "mainboard": [
+    {
+      "name": "Acrobatic Maneuver",
+      "count": 1
+    },
+    {
+      "name": "All That Glitters",
+      "count": 1
+    },
+    {
+      "name": "Angelic Gift",
+      "count": 1
+    },
+    {
+      "name": "Angelic Renewal",
+      "count": 1
+    },
+    {
+      "name": "Archon's Glory",
+      "count": 1
+    },
+    {
+      "name": "Aura Blast",
+      "count": 1
+    },
+    {
+      "name": "Auramancer",
+      "count": 1
+    },
+    {
+      "name": "Benevolent Blessing",
+      "count": 1
+    },
+    {
+      "name": "Besotted Knight",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Break the Spell",
+      "count": 1
+    },
+    {
+      "name": "Candletrap",
+      "count": 1
+    },
+    {
+      "name": "Candy Grapple",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Solidarity",
+      "count": 1
+    },
+    {
+      "name": "Charmed Clothier",
+      "count": 1
+    },
+    {
+      "name": "Cloudshift",
+      "count": 1
+    },
+    {
+      "name": "Coils of the Medusa",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Compulsory Rest",
+      "count": 1
+    },
+    {
+      "name": "Conceited Witch",
+      "count": 1
+    },
+    {
+      "name": "Cooped Up",
+      "count": 1
+    },
+    {
+      "name": "Crystal Grotto",
+      "count": 1
+    },
+    {
+      "name": "Doomed Traveler",
+      "count": 1
+    },
+    {
+      "name": "Ephemerate",
+      "count": 1
+    },
+    {
+      "name": "Eriette's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Ethereal Armor",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Final Payment",
+      "count": 1
+    },
+    {
+      "name": "Flicker of Fate",
+      "count": 1
+    },
+    {
+      "name": "Forsaken Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Generous Gift",
+      "count": 1
+    },
+    {
+      "name": "Grim Guardian",
+      "count": 1
+    },
+    {
+      "name": "Hold for Ransom",
+      "count": 1
+    },
+    {
+      "name": "Hopeful Vigil",
+      "count": 1
+    },
+    {
+      "name": "Hopeless Nightmare",
+      "count": 1
+    },
+    {
+      "name": "Hyena Umbra",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Overseer",
+      "count": 1
+    },
+    {
+      "name": "Kaya's Ghostform",
+      "count": 1
+    },
+    {
+      "name": "Kellan's Lightblades",
+      "count": 1
+    },
+    {
+      "name": "Kithkin Armor",
+      "count": 1
+    },
+    {
+      "name": "Lingering Death",
+      "count": 1
+    },
+    {
+      "name": "Lunarch Mantle",
+      "count": 1
+    },
+    {
+      "name": "Mine Excavation",
+      "count": 1
+    },
+    {
+      "name": "Minimus Containment",
+      "count": 1
+    },
+    {
+      "name": "Monk Idealist",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Not Dead After All",
+      "count": 1
+    },
+    {
+      "name": "Obscura Storefront",
+      "count": 1
+    },
+    {
+      "name": "Omen of the Dead",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 14
+    },
+    {
+      "name": "Protective Parents",
+      "count": 1
+    },
+    {
+      "name": "Raffine's Informant",
+      "count": 1
+    },
+    {
+      "name": "Return Triumphant",
+      "count": 1
+    },
+    {
+      "name": "Rowan's Grim Search",
+      "count": 1
+    },
+    {
+      "name": "Savior of the Sleeping",
+      "count": 1
+    },
+    {
+      "name": "Scrollshift",
+      "count": 1
+    },
+    {
+      "name": "Seal of Cleansing",
+      "count": 1
+    },
+    {
+      "name": "Seal of Doom",
+      "count": 1
+    },
+    {
+      "name": "Segovian Angel",
+      "count": 1
+    },
+    {
+      "name": "Shatter the Oath",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Slumbering Keepguard",
+      "count": 1
+    },
+    {
+      "name": "Snowfield Sinkhole",
+      "count": 1
+    },
+    {
+      "name": "Spirited Companion",
+      "count": 1
+    },
+    {
+      "name": "Starnheim Courser",
+      "count": 1
+    },
+    {
+      "name": "Sunlit Marsh",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 6
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thriving Heath",
+      "count": 1
+    },
+    {
+      "name": "Thriving Moor",
+      "count": 1
+    },
+    {
+      "name": "Thrull Retainer",
+      "count": 1
+    },
+    {
+      "name": "Transcendent Envoy",
+      "count": 1
+    },
+    {
+      "name": "Unassuming Sage",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Vessel of Ephemera",
+      "count": 1
+    },
+    {
+      "name": "Ward of Lights",
+      "count": 1
+    },
+    {
+      "name": "Warehouse Tabby",
+      "count": 1
+    },
+    {
+      "name": "Wicked Visitor",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Neva, Stalked by Nightmares",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by LeWhiteHat"
+  ],
+  "hash": "7208472b00d9c096",
+  "viewCount": 1278,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 48,
+      "B": 23
+    },
+    "sourceCounts": {
+      "B": 12,
+      "W": 18
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 14
+      },
+      {
+        "name": "Swamp",
+        "count": 6
+      },
+      {
+        "name": "Bojuka Bog",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 81,
+      "totalCardCount": 81,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Charmed Clothier"
+}

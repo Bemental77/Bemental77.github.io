@@ -1,0 +1,179 @@
+{
+  "id": "mtgtop8-91558-895264",
+  "format": "pauper",
+  "name": "Weenie White",
+  "archetype": "Weenie White",
+  "colors": [
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Battle Screech",
+    "Dust to Dust",
+    "Eagles of the North",
+    "Elite Interceptor",
+    "Field Surgeon",
+    "Guardians' Pledge",
+    "Hallow",
+    "Holy Light",
+    "Idyllic Grange",
+    "Journey to Nowhere",
+    "Kor Skyfisher",
+    "Leonardo, Big Brother",
+    "Lone Missionary",
+    "Lunarch Veteran",
+    "Militia Bugler",
+    "Novice Inspector",
+    "Plains",
+    "Prismatic Strands",
+    "Raffine's Informant",
+    "Return to Dust",
+    "Spider-Man, Web-Slinger",
+    "Standard Bearer",
+    "Thraben Charm",
+    "Thraben Inspector"
+  ],
+  "event": "Bristol League: Autumn '26 - Stage 6 @ Shredenhams (Bristol, United Kingdom)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91558&d=895264&f=PAU",
+  "mainboard": [
+    {
+      "name": "Battle Screech",
+      "count": 4
+    },
+    {
+      "name": "Dust to Dust",
+      "count": 3
+    },
+    {
+      "name": "Eagles of the North",
+      "count": 1
+    },
+    {
+      "name": "Elite Interceptor",
+      "count": 1
+    },
+    {
+      "name": "Field Surgeon",
+      "count": 1
+    },
+    {
+      "name": "Guardians' Pledge",
+      "count": 2
+    },
+    {
+      "name": "Hallow",
+      "count": 1
+    },
+    {
+      "name": "Holy Light",
+      "count": 2
+    },
+    {
+      "name": "Idyllic Grange",
+      "count": 1
+    },
+    {
+      "name": "Journey to Nowhere",
+      "count": 2
+    },
+    {
+      "name": "Kor Skyfisher",
+      "count": 4
+    },
+    {
+      "name": "Leonardo, Big Brother",
+      "count": 3
+    },
+    {
+      "name": "Lone Missionary",
+      "count": 2
+    },
+    {
+      "name": "Lunarch Veteran",
+      "count": 4
+    },
+    {
+      "name": "Militia Bugler",
+      "count": 2
+    },
+    {
+      "name": "Novice Inspector",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 17
+    },
+    {
+      "name": "Prismatic Strands",
+      "count": 3
+    },
+    {
+      "name": "Raffine's Informant",
+      "count": 4
+    },
+    {
+      "name": "Return to Dust",
+      "count": 3
+    },
+    {
+      "name": "Spider-Man, Web-Slinger",
+      "count": 1
+    },
+    {
+      "name": "Standard Bearer",
+      "count": 2
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 4
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 4
+    }
+  ],
+  "sideboard": [],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "31d07ecd9e4dc994",
+  "manaProfile": {
+    "colors": [
+      "W"
+    ],
+    "pipCounts": {
+      "W": 70
+    },
+    "sourceCounts": {
+      "W": 18
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 17
+      },
+      {
+        "name": "Idyllic Grange",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Eagles of the North"
+}

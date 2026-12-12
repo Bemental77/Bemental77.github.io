@@ -1,0 +1,259 @@
+{
+  "id": "mtgtop8-89764-881241",
+  "format": "pioneer",
+  "name": "UW Control",
+  "archetype": "UW Control",
+  "colors": [
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Beza, the Bounding Spring",
+    "Castle Ardenvale",
+    "Change the Equation",
+    "Consult the Star Charts",
+    "Deserted Beach",
+    "Dovin's Veto",
+    "Eiganjo, Seat of the Empire",
+    "Emeritus of Ideation",
+    "Farewell",
+    "Field of Ruin",
+    "Fountainport",
+    "Get Lost",
+    "Glacial Fortress",
+    "Hall of Storm Giants",
+    "Hallowed Fountain",
+    "Hengegate Pathway",
+    "High Noon",
+    "Irrigated Farmland",
+    "Island",
+    "Jwari Disruption",
+    "Kutzil's Flanker",
+    "March of Otherworldly Light",
+    "Memory Deluge",
+    "Meticulous Archive",
+    "Narset, Parter of Veils",
+    "No More Lies",
+    "Omen of the Sea",
+    "Otawara, Soaring City",
+    "Plains",
+    "Rest in Peace",
+    "Restless Anchorage",
+    "Spell Snare",
+    "Supreme Verdict",
+    "Teferi, Hero of Dominaria",
+    "Temporary Lockdown",
+    "The Wandering Emperor"
+  ],
+  "event": "Jaffer's The Hobbit Mosh Pit @ Jaffer's Arena Amphitheatre",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89764&d=881241&f=PI",
+  "mainboard": [
+    {
+      "name": "Castle Ardenvale",
+      "count": 1
+    },
+    {
+      "name": "Change the Equation",
+      "count": 2
+    },
+    {
+      "name": "Consult the Star Charts",
+      "count": 3
+    },
+    {
+      "name": "Deserted Beach",
+      "count": 2
+    },
+    {
+      "name": "Dovin's Veto",
+      "count": 4
+    },
+    {
+      "name": "Eiganjo, Seat of the Empire",
+      "count": 1
+    },
+    {
+      "name": "Emeritus of Ideation",
+      "count": 1
+    },
+    {
+      "name": "Farewell",
+      "count": 1
+    },
+    {
+      "name": "Field of Ruin",
+      "count": 4
+    },
+    {
+      "name": "Fountainport",
+      "count": 1
+    },
+    {
+      "name": "Get Lost",
+      "count": 3
+    },
+    {
+      "name": "Glacial Fortress",
+      "count": 2
+    },
+    {
+      "name": "Hall of Storm Giants",
+      "count": 2
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 4
+    },
+    {
+      "name": "Hengegate Pathway",
+      "count": 4
+    },
+    {
+      "name": "Irrigated Farmland",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 3
+    },
+    {
+      "name": "Jwari Disruption",
+      "count": 2
+    },
+    {
+      "name": "March of Otherworldly Light",
+      "count": 4
+    },
+    {
+      "name": "Memory Deluge",
+      "count": 2
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 3
+    },
+    {
+      "name": "No More Lies",
+      "count": 4
+    },
+    {
+      "name": "Omen of the Sea",
+      "count": 3
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Restless Anchorage",
+      "count": 3
+    },
+    {
+      "name": "Spell Snare",
+      "count": 3
+    },
+    {
+      "name": "Supreme Verdict",
+      "count": 3
+    },
+    {
+      "name": "Teferi, Hero of Dominaria",
+      "count": 2
+    },
+    {
+      "name": "Temporary Lockdown",
+      "count": 4
+    },
+    {
+      "name": "The Wandering Emperor",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Beza, the Bounding Spring",
+      "count": 3
+    },
+    {
+      "name": "Emeritus of Ideation",
+      "count": 1
+    },
+    {
+      "name": "Get Lost",
+      "count": 1
+    },
+    {
+      "name": "High Noon",
+      "count": 3
+    },
+    {
+      "name": "Kutzil's Flanker",
+      "count": 2
+    },
+    {
+      "name": "Narset, Parter of Veils",
+      "count": 2
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "aa2e4223ab8f6e28",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 33,
+      "W": 41
+    },
+    "sourceCounts": {
+      "W": 24,
+      "U": 26,
+      "C": 5
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Field of Ruin",
+        "count": 4
+      },
+      {
+        "name": "Hallowed Fountain",
+        "count": 4
+      },
+      {
+        "name": "Hengegate Pathway",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 31,
+      "totalCardCount": 31,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Farewell"
+}

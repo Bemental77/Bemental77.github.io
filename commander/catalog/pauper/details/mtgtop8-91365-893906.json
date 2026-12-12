@@ -1,0 +1,198 @@
+{
+  "id": "mtgtop8-91365-893906",
+  "format": "pauper",
+  "name": "Esper Affinity",
+  "archetype": "Esper Affinity",
+  "colors": [
+    "B",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Den",
+    "Archaeomancer",
+    "Baleful Strix",
+    "Blood Fountain",
+    "Cryogen Relic",
+    "Dispatch",
+    "Drown in Sorrow",
+    "Dust to Dust",
+    "Ephemerate",
+    "Extract a Confession",
+    "Faerie Macabre",
+    "Giant's Boulder",
+    "Glint Hawk",
+    "Goldmire Bridge",
+    "Hydroblast",
+    "Island",
+    "Mistvault Bridge",
+    "Myr Enforcer",
+    "Nihil Spellbomb",
+    "Razortide Bridge",
+    "Reckoner's Bargain",
+    "Refurbished Familiar",
+    "Seat of the Synod",
+    "Thoughtcast",
+    "Vault of Whispers"
+  ],
+  "event": "Porcheddon @ TradingChiappaGames (Roma, italy)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91365&d=893906&f=PAU",
+  "mainboard": [
+    {
+      "name": "Ancient Den",
+      "count": 3
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 2
+    },
+    {
+      "name": "Baleful Strix",
+      "count": 4
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 2
+    },
+    {
+      "name": "Cryogen Relic",
+      "count": 4
+    },
+    {
+      "name": "Dispatch",
+      "count": 4
+    },
+    {
+      "name": "Ephemerate",
+      "count": 3
+    },
+    {
+      "name": "Giant's Boulder",
+      "count": 3
+    },
+    {
+      "name": "Glint Hawk",
+      "count": 4
+    },
+    {
+      "name": "Goldmire Bridge",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Mistvault Bridge",
+      "count": 3
+    },
+    {
+      "name": "Myr Enforcer",
+      "count": 4
+    },
+    {
+      "name": "Razortide Bridge",
+      "count": 3
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 2
+    },
+    {
+      "name": "Refurbished Familiar",
+      "count": 4
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 3
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 4
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Drown in Sorrow",
+      "count": 2
+    },
+    {
+      "name": "Dust to Dust",
+      "count": 4
+    },
+    {
+      "name": "Extract a Confession",
+      "count": 2
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 2
+    },
+    {
+      "name": "Hydroblast",
+      "count": 4
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "0d402a9dde42ce76",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 16,
+      "B": 12,
+      "W": 11
+    },
+    "sourceCounts": {
+      "W": 9,
+      "B": 10,
+      "U": 10
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "B",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Vault of Whispers",
+        "count": 4
+      },
+      {
+        "name": "Ancient Den",
+        "count": 3
+      },
+      {
+        "name": "Goldmire Bridge",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Myr Enforcer"
+}

@@ -1,0 +1,216 @@
+{
+  "id": "mtgtop8-91079-891707",
+  "format": "standard",
+  "name": "Boros Aggro",
+  "archetype": "Boros Aggro",
+  "colors": [
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Basilisk Collar",
+    "Bilbo's Gambit",
+    "Callous Sell-Sword",
+    "Chainsaw",
+    "Cloud, Midgar Mercenary",
+    "Dragonfire Blade",
+    "Dwalin, Weaponmaster",
+    "Dwarven Mauler",
+    "Dáin's Company",
+    "Giott, King of the Dwarves",
+    "Inspiring Vantage",
+    "Kíli the Resourceful",
+    "Lavaspur Boots",
+    "Leyline Axe",
+    "Mabel, Heir to Cragflame",
+    "Mountain",
+    "Plains",
+    "Raubahn, Bull of Ala Mhigo",
+    "Rest in Peace",
+    "Restoration Magic",
+    "Sacred Foundry",
+    "Seam Rip",
+    "Shattered Acolyte",
+    "Sheltered by Ghosts",
+    "Skateboard",
+    "Sunbillow Verge",
+    "The Lonely Mountain",
+    "Thorin, Mountain-king"
+  ],
+  "event": "RCQ @ Il Labirinto (Bollate, Milan)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91079&d=891707&f=ST",
+  "mainboard": [
+    {
+      "name": "Basilisk Collar",
+      "count": 1
+    },
+    {
+      "name": "Chainsaw",
+      "count": 3
+    },
+    {
+      "name": "Cloud, Midgar Mercenary",
+      "count": 3
+    },
+    {
+      "name": "Dáin's Company",
+      "count": 3
+    },
+    {
+      "name": "Dragonfire Blade",
+      "count": 4
+    },
+    {
+      "name": "Dwalin, Weaponmaster",
+      "count": 2
+    },
+    {
+      "name": "Dwarven Mauler",
+      "count": 4
+    },
+    {
+      "name": "Giott, King of the Dwarves",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Vantage",
+      "count": 4
+    },
+    {
+      "name": "Kíli the Resourceful",
+      "count": 4
+    },
+    {
+      "name": "Lavaspur Boots",
+      "count": 3
+    },
+    {
+      "name": "Leyline Axe",
+      "count": 4
+    },
+    {
+      "name": "Mabel, Heir to Cragflame",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 4
+    },
+    {
+      "name": "Raubahn, Bull of Ala Mhigo",
+      "count": 1
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 4
+    },
+    {
+      "name": "Skateboard",
+      "count": 1
+    },
+    {
+      "name": "Sunbillow Verge",
+      "count": 4
+    },
+    {
+      "name": "The Lonely Mountain",
+      "count": 2
+    },
+    {
+      "name": "Thorin, Mountain-king",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Bilbo's Gambit",
+      "count": 2
+    },
+    {
+      "name": "Callous Sell-Sword",
+      "count": 2
+    },
+    {
+      "name": "Chainsaw",
+      "count": 1
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 2
+    },
+    {
+      "name": "Restoration Magic",
+      "count": 2
+    },
+    {
+      "name": "Seam Rip",
+      "count": 2
+    },
+    {
+      "name": "Shattered Acolyte",
+      "count": 1
+    },
+    {
+      "name": "Sheltered by Ghosts",
+      "count": 2
+    },
+    {
+      "name": "Thorin, Mountain-king",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "2d8b0d46f0b1ccf2",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 18,
+      "W": 17
+    },
+    "sourceCounts": {
+      "R": 18,
+      "W": 16
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Inspiring Vantage",
+        "count": 4
+      },
+      {
+        "name": "Mountain",
+        "count": 4
+      },
+      {
+        "name": "Plains",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Leyline Axe"
+}

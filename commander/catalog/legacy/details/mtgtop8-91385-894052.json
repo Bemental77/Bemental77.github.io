@@ -1,0 +1,185 @@
+{
+  "id": "mtgtop8-91385-894052",
+  "format": "legacy",
+  "name": "Eldrazi Aggro",
+  "archetype": "Eldrazi Aggro",
+  "colors": [
+    "C",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abundant Countryside",
+    "All Is Dust",
+    "Ancient Tomb",
+    "Broadside Bombardiers",
+    "Cavern of Souls",
+    "Chalice of the Void",
+    "Disruptor Flute",
+    "Eldrazi Confluence",
+    "Eldrazi Linebreaker",
+    "Eldrazi Temple",
+    "Eye of Ugin",
+    "Glaring Fleshraker",
+    "It That Heralds the End",
+    "Kozilek's Command",
+    "Leyline of the Void",
+    "Lotus Petal",
+    "Mindbreak Trap",
+    "Mountain",
+    "Null Rod",
+    "Reality Smasher",
+    "Thought-Knot Seer",
+    "Wasteland",
+    "Wastescape Battlemage"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 10,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91385&d=894052&f=LE",
+  "mainboard": [
+    {
+      "name": "Abundant Countryside",
+      "count": 4
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Broadside Bombardiers",
+      "count": 2
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 4
+    },
+    {
+      "name": "Chalice of the Void",
+      "count": 4
+    },
+    {
+      "name": "Eldrazi Linebreaker",
+      "count": 4
+    },
+    {
+      "name": "Eldrazi Temple",
+      "count": 4
+    },
+    {
+      "name": "Eye of Ugin",
+      "count": 3
+    },
+    {
+      "name": "Glaring Fleshraker",
+      "count": 4
+    },
+    {
+      "name": "It That Heralds the End",
+      "count": 3
+    },
+    {
+      "name": "Kozilek's Command",
+      "count": 4
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Reality Smasher",
+      "count": 3
+    },
+    {
+      "name": "Thought-Knot Seer",
+      "count": 4
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    },
+    {
+      "name": "Wastescape Battlemage",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "All Is Dust",
+      "count": 1
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 4
+    },
+    {
+      "name": "Eldrazi Confluence",
+      "count": 2
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 4
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 2
+    },
+    {
+      "name": "Null Rod",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "e69a4f02800c1129",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 6,
+      "C": 30
+    },
+    "sourceCounts": {
+      "C": 12,
+      "R": 1
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Abundant Countryside",
+        "count": 4
+      },
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "Cavern of Souls",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Reality Smasher"
+}

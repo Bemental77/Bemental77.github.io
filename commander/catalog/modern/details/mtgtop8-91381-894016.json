@@ -1,0 +1,264 @@
+{
+  "id": "mtgtop8-91381-894016",
+  "format": "modern",
+  "name": "Scepter Chant",
+  "archetype": "Scepter Chant",
+  "colors": [
+    "C",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arid Mesa",
+    "Ashiok, Dream Render",
+    "Beza, the Bounding Spring",
+    "Consign to Memory",
+    "Consult the Star Charts",
+    "Day's Undoing",
+    "Erode",
+    "Flooded Strand",
+    "Floodfarm Verge",
+    "Force of Negation",
+    "Geier Reach Sanitarium",
+    "Hallowed Fountain",
+    "High Noon",
+    "Island",
+    "Isochron Scepter",
+    "Jace, the Mind Sculptor",
+    "March of Otherworldly Light",
+    "Meticulous Archive",
+    "Monumental Henge",
+    "Mystic Gate",
+    "Mystical Dispute",
+    "Narset, Parter of Veils",
+    "Orim's Chant",
+    "Otawara, Soaring City",
+    "Plains",
+    "Polluted Delta",
+    "Prismatic Ending",
+    "Silence",
+    "Sink into Stupor",
+    "Solitude",
+    "Spell Snare",
+    "Supreme Verdict",
+    "Surgical Extraction",
+    "Teferi, Time Raveler",
+    "Thundering Falls",
+    "Wrath of the Skies"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 10,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91381&d=894016&f=MO",
+  "mainboard": [
+    {
+      "name": "Arid Mesa",
+      "count": 3
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 1
+    },
+    {
+      "name": "Consult the Star Charts",
+      "count": 2
+    },
+    {
+      "name": "Day's Undoing",
+      "count": 3
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Floodfarm Verge",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Geier Reach Sanitarium",
+      "count": 1
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Isochron Scepter",
+      "count": 1
+    },
+    {
+      "name": "Jace, the Mind Sculptor",
+      "count": 1
+    },
+    {
+      "name": "March of Otherworldly Light",
+      "count": 1
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 2
+    },
+    {
+      "name": "Monumental Henge",
+      "count": 1
+    },
+    {
+      "name": "Mystic Gate",
+      "count": 1
+    },
+    {
+      "name": "Narset, Parter of Veils",
+      "count": 4
+    },
+    {
+      "name": "Orim's Chant",
+      "count": 4
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Ending",
+      "count": 2
+    },
+    {
+      "name": "Silence",
+      "count": 2
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 2
+    },
+    {
+      "name": "Solitude",
+      "count": 4
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "Supreme Verdict",
+      "count": 2
+    },
+    {
+      "name": "Teferi, Time Raveler",
+      "count": 4
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ashiok, Dream Render",
+      "count": 1
+    },
+    {
+      "name": "Beza, the Bounding Spring",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Erode",
+      "count": 1
+    },
+    {
+      "name": "High Noon",
+      "count": 3
+    },
+    {
+      "name": "Isochron Scepter",
+      "count": 1
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 3
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 1
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "808e48648192d4c0",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 30,
+      "W": 29
+    },
+    "sourceCounts": {
+      "U": 9,
+      "W": 8,
+      "C": 1,
+      "R": 1
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Arid Mesa",
+        "count": 3
+      },
+      {
+        "name": "Hallowed Fountain",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 30,
+      "totalCardCount": 30,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Solitude"
+}

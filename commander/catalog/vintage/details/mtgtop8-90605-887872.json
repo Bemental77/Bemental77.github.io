@@ -1,0 +1,246 @@
+{
+  "id": "mtgtop8-90605-887872",
+  "format": "vintage",
+  "name": "Eldrazi Aggro",
+  "archetype": "Eldrazi Aggro",
+  "colors": [
+    "C",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Tomb",
+    "Black Lotus",
+    "Bojuka Bog",
+    "Cavern of Souls",
+    "Chalice of the Void",
+    "Dismember",
+    "Eldrazi Linebreaker",
+    "Eldrazi Temple",
+    "Eye of Ugin",
+    "Glaring Fleshraker",
+    "Grafdigger's Cage",
+    "Karakas",
+    "Karn, the Great Creator",
+    "Kozilek's Command",
+    "Maze of Ith",
+    "Mindbreak Trap",
+    "Mox Emerald",
+    "Mox Ruby",
+    "Mox Sapphire",
+    "Null Rod",
+    "Pithing Needle",
+    "Secluded Courtyard",
+    "Sol Ring",
+    "Sowing Mycospawn",
+    "Strip Mine",
+    "The Tabernacle at Pendrell Vale",
+    "Thorn of Amethyst",
+    "Thought-Knot Seer",
+    "Trinisphere",
+    "Urza's Saga",
+    "Vexing Bauble",
+    "Wasteland",
+    "Wastescape Battlemage",
+    "Yavimaya, Cradle of Growth"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 14,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90605&d=887872&f=VI",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Black Lotus",
+      "count": 1
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 4
+    },
+    {
+      "name": "Chalice of the Void",
+      "count": 1
+    },
+    {
+      "name": "Eldrazi Linebreaker",
+      "count": 4
+    },
+    {
+      "name": "Eldrazi Temple",
+      "count": 4
+    },
+    {
+      "name": "Eye of Ugin",
+      "count": 2
+    },
+    {
+      "name": "Glaring Fleshraker",
+      "count": 4
+    },
+    {
+      "name": "Karn, the Great Creator",
+      "count": 1
+    },
+    {
+      "name": "Kozilek's Command",
+      "count": 4
+    },
+    {
+      "name": "Mox Emerald",
+      "count": 1
+    },
+    {
+      "name": "Mox Ruby",
+      "count": 1
+    },
+    {
+      "name": "Mox Sapphire",
+      "count": 1
+    },
+    {
+      "name": "Null Rod",
+      "count": 4
+    },
+    {
+      "name": "Secluded Courtyard",
+      "count": 3
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Sowing Mycospawn",
+      "count": 4
+    },
+    {
+      "name": "Strip Mine",
+      "count": 1
+    },
+    {
+      "name": "Thorn of Amethyst",
+      "count": 1
+    },
+    {
+      "name": "Thought-Knot Seer",
+      "count": 3
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    },
+    {
+      "name": "Wastescape Battlemage",
+      "count": 4
+    },
+    {
+      "name": "Yavimaya, Cradle of Growth",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Dismember",
+      "count": 2
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 4
+    },
+    {
+      "name": "Karakas",
+      "count": 1
+    },
+    {
+      "name": "Maze of Ith",
+      "count": 1
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 2
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 2
+    },
+    {
+      "name": "The Tabernacle at Pendrell Vale",
+      "count": 1
+    },
+    {
+      "name": "Trinisphere",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "ebab47697bda5a4f",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "C": 23,
+      "R": 4,
+      "G": 4
+    },
+    "sourceCounts": {
+      "C": 14,
+      "G": 1
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "Cavern of Souls",
+        "count": 4
+      },
+      {
+        "name": "Eldrazi Temple",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 25,
+      "unresolvedCardNames": [
+        "Black Lotus",
+        "Mox Emerald",
+        "Mox Ruby",
+        "Mox Sapphire"
+      ],
+      "complete": false
+    }
+  },
+  "artCard": "Sowing Mycospawn"
+}

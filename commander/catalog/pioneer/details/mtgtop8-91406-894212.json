@@ -1,0 +1,215 @@
+{
+  "id": "mtgtop8-91406-894212",
+  "format": "pioneer",
+  "name": "Arclight Phoenix",
+  "archetype": "Arclight Phoenix",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Abrade",
+    "Arclight Phoenix",
+    "Artist's Talent",
+    "Ashiok, Dream Render",
+    "Brazen Borrower",
+    "Consider",
+    "Crackling Drake",
+    "Disdainful Stroke",
+    "Fiery Impulse",
+    "Galvanic Iteration",
+    "Into the Flood Maw",
+    "Island",
+    "Lightning Axe",
+    "Negate",
+    "Opt",
+    "Otawara, Soaring City",
+    "Picklock Prankster",
+    "Prismari Command",
+    "Proft's Eidetic Memory",
+    "Redcap Melee",
+    "Riverglide Pathway",
+    "Sleight of Hand",
+    "Spell Pierce",
+    "Spirebluff Canal",
+    "Steam Vents",
+    "Stormcarved Coast",
+    "Temporal Trespass",
+    "Third Path Iconoclast",
+    "Treasure Cruise"
+  ],
+  "event": "Event @ Yaroslavl MTG (Russia)",
+  "date": "2026-09-26",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91406&d=894212&f=PI",
+  "mainboard": [
+    {
+      "name": "Arclight Phoenix",
+      "count": 4
+    },
+    {
+      "name": "Artist's Talent",
+      "count": 4
+    },
+    {
+      "name": "Consider",
+      "count": 4
+    },
+    {
+      "name": "Fiery Impulse",
+      "count": 4
+    },
+    {
+      "name": "Galvanic Iteration",
+      "count": 1
+    },
+    {
+      "name": "Into the Flood Maw",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 4
+    },
+    {
+      "name": "Lightning Axe",
+      "count": 3
+    },
+    {
+      "name": "Opt",
+      "count": 4
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Picklock Prankster",
+      "count": 4
+    },
+    {
+      "name": "Prismari Command",
+      "count": 1
+    },
+    {
+      "name": "Proft's Eidetic Memory",
+      "count": 1
+    },
+    {
+      "name": "Riverglide Pathway",
+      "count": 4
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 4
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Stormcarved Coast",
+      "count": 1
+    },
+    {
+      "name": "Temporal Trespass",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Ashiok, Dream Render",
+      "count": 1
+    },
+    {
+      "name": "Brazen Borrower",
+      "count": 2
+    },
+    {
+      "name": "Crackling Drake",
+      "count": 2
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Redcap Melee",
+      "count": 3
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Third Path Iconoclast",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "1f4ff26b12911543",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 17,
+      "U": 33
+    },
+    "sourceCounts": {
+      "U": 18,
+      "R": 13
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 4
+      },
+      {
+        "name": "Riverglide Pathway",
+        "count": 4
+      },
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Temporal Trespass"
+}

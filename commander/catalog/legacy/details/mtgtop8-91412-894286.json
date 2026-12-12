@@ -1,0 +1,239 @@
+{
+  "id": "mtgtop8-91412-894286",
+  "format": "legacy",
+  "name": "Domain Beanstalk",
+  "archetype": "Domain Beanstalk",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Bello, Bard of the Brambles",
+    "Brainstorm",
+    "Broadside Bombardiers",
+    "Carpet of Flowers",
+    "Consign to Memory",
+    "Containment Priest",
+    "Flooded Strand",
+    "Force of Negation",
+    "Force of Will",
+    "Hedge Maze",
+    "Hydroblast",
+    "Island",
+    "Lavinia, Azorius Renegade",
+    "Leyline Binding",
+    "Leyline of the Guildpact",
+    "Misty Rainforest",
+    "Plains",
+    "Plateau",
+    "Ponder",
+    "Pyroblast",
+    "Quantum Riddler",
+    "Savannah",
+    "Scion of Draco",
+    "Surgical Extraction",
+    "Swords to Plowshares",
+    "Taiga",
+    "Tropical Island",
+    "Tundra",
+    "Up the Beanstalk",
+    "Volcanic Island",
+    "Wrath of the Skies",
+    "Xander's Lounge"
+  ],
+  "event": "Weekly @ Najáda (Prague, Czech Republic)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91412&d=894286&f=LE",
+  "mainboard": [
+    {
+      "name": "Bello, Bard of the Brambles",
+      "count": 3
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Broadside Bombardiers",
+      "count": 2
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Hedge Maze",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Leyline Binding",
+      "count": 4
+    },
+    {
+      "name": "Leyline of the Guildpact",
+      "count": 4
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Plateau",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 3
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 4
+    },
+    {
+      "name": "Savannah",
+      "count": 1
+    },
+    {
+      "name": "Scion of Draco",
+      "count": 4
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 4
+    },
+    {
+      "name": "Taiga",
+      "count": 1
+    },
+    {
+      "name": "Tropical Island",
+      "count": 1
+    },
+    {
+      "name": "Tundra",
+      "count": 2
+    },
+    {
+      "name": "Up the Beanstalk",
+      "count": 4
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 1
+    },
+    {
+      "name": "Xander's Lounge",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Carpet of Flowers",
+      "count": 2
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Containment Priest",
+      "count": 2
+    },
+    {
+      "name": "Hydroblast",
+      "count": 2
+    },
+    {
+      "name": "Lavinia, Azorius Renegade",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 2
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 1
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "edd78d97c1391ba7",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 9,
+      "G": 23,
+      "U": 29,
+      "W": 12,
+      "B": 4
+    },
+    "sourceCounts": {
+      "G": 4,
+      "U": 6,
+      "W": 5,
+      "R": 3
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Misty Rainforest",
+        "count": 4
+      },
+      {
+        "name": "Tundra",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Scion of Draco"
+}

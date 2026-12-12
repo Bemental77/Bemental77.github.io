@@ -1,0 +1,205 @@
+{
+  "id": "mtgtop8-91426-894359",
+  "format": "pauper",
+  "name": "BG Fog Gates",
+  "archetype": "BG Fog Gates",
+  "colors": [
+    "B",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Black Dragon Gate",
+    "Blue Elemental Blast",
+    "Bojuka Bog",
+    "Campfire",
+    "Cast Down",
+    "Crypt Rats",
+    "Eviscerator's Insight",
+    "Fanatical Offering",
+    "Fog",
+    "Forest",
+    "Heap Gate",
+    "Hydroblast",
+    "Ichor Wellspring",
+    "Khalni Garden",
+    "Lembas",
+    "Manor Gate",
+    "Moment's Peace",
+    "Murmuring Mystic",
+    "Nihil Spellbomb",
+    "Pyroblast",
+    "Respite",
+    "Stream of Thought",
+    "Swamp",
+    "Tangle",
+    "Toxin Analysis",
+    "Weather the Storm"
+  ],
+  "event": "Lega Genova - Autumn Season @ Arcadia (Genova, Italy)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91426&d=894359&f=PAU",
+  "mainboard": [
+    {
+      "name": "Black Dragon Gate",
+      "count": 4
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Campfire",
+      "count": 1
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 3
+    },
+    {
+      "name": "Eviscerator's Insight",
+      "count": 4
+    },
+    {
+      "name": "Fanatical Offering",
+      "count": 4
+    },
+    {
+      "name": "Fog",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Heap Gate",
+      "count": 4
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 4
+    },
+    {
+      "name": "Khalni Garden",
+      "count": 4
+    },
+    {
+      "name": "Lembas",
+      "count": 4
+    },
+    {
+      "name": "Manor Gate",
+      "count": 2
+    },
+    {
+      "name": "Moment's Peace",
+      "count": 4
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 3
+    },
+    {
+      "name": "Respite",
+      "count": 1
+    },
+    {
+      "name": "Stream of Thought",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 5
+    },
+    {
+      "name": "Tangle",
+      "count": 3
+    },
+    {
+      "name": "Toxin Analysis",
+      "count": 1
+    },
+    {
+      "name": "Weather the Storm",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Blue Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 4
+    },
+    {
+      "name": "Hydroblast",
+      "count": 4
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 2
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "884f5e49bfb85304",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 12,
+      "G": 13,
+      "U": 2
+    },
+    "sourceCounts": {
+      "B": 6,
+      "G": 5
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 5
+      },
+      {
+        "name": "Black Dragon Gate",
+        "count": 4
+      },
+      {
+        "name": "Heap Gate",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Crypt Rats"
+}

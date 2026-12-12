@@ -1,0 +1,226 @@
+{
+  "id": "mtgtop8-91586-895481",
+  "format": "pioneer",
+  "name": "Arclight Phoenix",
+  "archetype": "Arclight Phoenix",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Abrade",
+    "Arclight Phoenix",
+    "Artist's Talent",
+    "Boomerang Basics",
+    "Brazen Borrower",
+    "Chandra's Defeat",
+    "Consider",
+    "Disdainful Stroke",
+    "Fiery Impulse",
+    "Flashfreeze",
+    "Into the Flood Maw",
+    "Island",
+    "Lightning Axe",
+    "Mystical Dispute",
+    "Opt",
+    "Otawara, Soaring City",
+    "Picklock Prankster",
+    "Proft's Eidetic Memory",
+    "Pyroclasm",
+    "Riverglide Pathway",
+    "Riverpyre Verge",
+    "Shivan Reef",
+    "Sleight of Hand",
+    "Spell Pierce",
+    "Spirebluff Canal",
+    "Steam Vents",
+    "Stormcarved Coast",
+    "Stormchaser's Talent",
+    "Torch the Tower",
+    "Treasure Cruise"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "2026-10-01",
+  "placement": 13,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91586&d=895481&f=PI",
+  "mainboard": [
+    {
+      "name": "Arclight Phoenix",
+      "count": 4
+    },
+    {
+      "name": "Artist's Talent",
+      "count": 4
+    },
+    {
+      "name": "Consider",
+      "count": 4
+    },
+    {
+      "name": "Fiery Impulse",
+      "count": 4
+    },
+    {
+      "name": "Into the Flood Maw",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 3
+    },
+    {
+      "name": "Lightning Axe",
+      "count": 3
+    },
+    {
+      "name": "Opt",
+      "count": 4
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Picklock Prankster",
+      "count": 4
+    },
+    {
+      "name": "Proft's Eidetic Memory",
+      "count": 1
+    },
+    {
+      "name": "Riverglide Pathway",
+      "count": 4
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 1
+    },
+    {
+      "name": "Shivan Reef",
+      "count": 1
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 4
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Stormcarved Coast",
+      "count": 1
+    },
+    {
+      "name": "Torch the Tower",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Boomerang Basics",
+      "count": 2
+    },
+    {
+      "name": "Brazen Borrower",
+      "count": 1
+    },
+    {
+      "name": "Chandra's Defeat",
+      "count": 1
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 1
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 2
+    },
+    {
+      "name": "Proft's Eidetic Memory",
+      "count": 1
+    },
+    {
+      "name": "Pyroclasm",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Stormchaser's Talent",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "ee9ff5bf8e1fe66d",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 16,
+      "U": 29
+    },
+    "sourceCounts": {
+      "U": 18,
+      "R": 14
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Riverglide Pathway",
+        "count": 4
+      },
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      },
+      {
+        "name": "Steam Vents",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

@@ -1,0 +1,196 @@
+{
+  "id": "mtgtop8-91055-891546",
+  "format": "standard",
+  "name": "Boros Goblins",
+  "archetype": "Boros Goblins",
+  "colors": [
+    "B",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abandoned Air Temple",
+    "Burnout Bashtronaut",
+    "Burst Lightning",
+    "Case of the Crimson Pulse",
+    "Cavern of Souls",
+    "Dawn's Truce",
+    "Erode",
+    "Greasewrench Goblin",
+    "Hexing Squelcher",
+    "Howlsquad Heavy",
+    "Inspiring Vantage",
+    "Krenko, Mob Boss",
+    "Mountain",
+    "Plains",
+    "Practiced Offense",
+    "Rest in Peace",
+    "Restless Bivouac",
+    "Sacred Foundry",
+    "Seam Rip",
+    "Sear",
+    "Searslicer Goblin",
+    "Soul-Guide Lantern",
+    "Stadium Headliner",
+    "Starting Town",
+    "The Great Goblin"
+  ],
+  "event": "RCQ @ Gamers' Haunt (Asheville, NC)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91055&d=891546&f=ST",
+  "mainboard": [
+    {
+      "name": "Abandoned Air Temple",
+      "count": 1
+    },
+    {
+      "name": "Burnout Bashtronaut",
+      "count": 4
+    },
+    {
+      "name": "Burst Lightning",
+      "count": 4
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 4
+    },
+    {
+      "name": "Greasewrench Goblin",
+      "count": 3
+    },
+    {
+      "name": "Hexing Squelcher",
+      "count": 4
+    },
+    {
+      "name": "Howlsquad Heavy",
+      "count": 4
+    },
+    {
+      "name": "Inspiring Vantage",
+      "count": 4
+    },
+    {
+      "name": "Krenko, Mob Boss",
+      "count": 2
+    },
+    {
+      "name": "Mountain",
+      "count": 6
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Practiced Offense",
+      "count": 4
+    },
+    {
+      "name": "Restless Bivouac",
+      "count": 1
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 4
+    },
+    {
+      "name": "Searslicer Goblin",
+      "count": 4
+    },
+    {
+      "name": "Stadium Headliner",
+      "count": 4
+    },
+    {
+      "name": "Starting Town",
+      "count": 2
+    },
+    {
+      "name": "The Great Goblin",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Case of the Crimson Pulse",
+      "count": 2
+    },
+    {
+      "name": "Dawn's Truce",
+      "count": 4
+    },
+    {
+      "name": "Erode",
+      "count": 1
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 2
+    },
+    {
+      "name": "Seam Rip",
+      "count": 3
+    },
+    {
+      "name": "Sear",
+      "count": 2
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "7ffaf0a91bd92636",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 39,
+      "W": 4,
+      "B": 8
+    },
+    "sourceCounts": {
+      "W": 11,
+      "R": 15
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 6
+      },
+      {
+        "name": "Cavern of Souls",
+        "count": 4
+      },
+      {
+        "name": "Inspiring Vantage",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Krenko, Mob Boss"
+}

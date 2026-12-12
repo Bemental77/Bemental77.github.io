@@ -1,0 +1,426 @@
+{
+  "id": "archidekt-4645773",
+  "format": "paupercommander",
+  "name": "Pauper Commander: Happy Little Trees",
+  "archetype": "Pauper Commander: Happy Little Trees",
+  "colors": [
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Altar of the Pantheon",
+    "Ambassador Oak",
+    "Arbor Elf",
+    "Arcane Signet",
+    "Ash Barrens",
+    "Aspect of Hydra",
+    "Battlewand Oak",
+    "Bog-Strider Ash",
+    "Bosk Banneret",
+    "Cartouche of Strength",
+    "Citanul Woodreaders",
+    "Cloudcrown Oak",
+    "Command Tower",
+    "Commander's Sphere",
+    "Crabapple Cohort",
+    "Crown of Vigor",
+    "Cultivate",
+    "Dawn's Reflection",
+    "Dragon Fangs",
+    "Epic Confrontation",
+    "Everbark Shaman",
+    "Evolving Wilds",
+    "Explore",
+    "Fistful of Force",
+    "Fists of Ironwood",
+    "Forest",
+    "Fyndhorn Elves",
+    "Gaea's Bounty",
+    "Generous Ent",
+    "Giant Growth",
+    "Gnarled Sage",
+    "Grow from the Ashes",
+    "Llanowar Druid",
+    "Llanowar Elves",
+    "Lull",
+    "Magnigoth Sentry",
+    "Mammoth Growth",
+    "Masked Vandal",
+    "Master Chef",
+    "Nissa's Pilgrimage",
+    "Nylea's Forerunner",
+    "Nylea's Huntmaster",
+    "Oakgnarl Warrior",
+    "Orchard Strider",
+    "Outmuscle",
+    "Path of Ancestry",
+    "Pounce",
+    "Prizefight",
+    "Quickbeam, Upstart Ent",
+    "Rampant Growth",
+    "Ranger's Path",
+    "Reclaim the Wastes",
+    "Redwood Treefolk",
+    "Reins of the Vinesteed",
+    "Rootgrapple",
+    "Scarwood Treefolk",
+    "Setessan Training",
+    "Shire Terrace",
+    "Swell of Growth",
+    "Talons of Wildwood",
+    "Tilling Treefolk",
+    "Timberland Ancient",
+    "Track Down",
+    "Tranquil Thicket",
+    "Treefolk Umbra",
+    "Tuinvale Treefolk",
+    "Vines of Vastwood",
+    "Wickerbough Elder",
+    "Wild Growth",
+    "Wood Elves",
+    "Yavimaya Scion"
+  ],
+  "event": "Archidekt",
+  "date": "2023-10-23",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4645773",
+  "mainboard": [
+    {
+      "name": "Altar of the Pantheon",
+      "count": 1
+    },
+    {
+      "name": "Ambassador Oak",
+      "count": 1
+    },
+    {
+      "name": "Arbor Elf",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Aspect of Hydra",
+      "count": 1
+    },
+    {
+      "name": "Battlewand Oak",
+      "count": 1
+    },
+    {
+      "name": "Bog-Strider Ash",
+      "count": 1
+    },
+    {
+      "name": "Bosk Banneret",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Strength",
+      "count": 1
+    },
+    {
+      "name": "Citanul Woodreaders",
+      "count": 1
+    },
+    {
+      "name": "Cloudcrown Oak",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Crabapple Cohort",
+      "count": 1
+    },
+    {
+      "name": "Crown of Vigor",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Dawn's Reflection",
+      "count": 1
+    },
+    {
+      "name": "Dragon Fangs",
+      "count": 1
+    },
+    {
+      "name": "Epic Confrontation",
+      "count": 1
+    },
+    {
+      "name": "Everbark Shaman",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Explore",
+      "count": 1
+    },
+    {
+      "name": "Fistful of Force",
+      "count": 1
+    },
+    {
+      "name": "Fists of Ironwood",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 30
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Bounty",
+      "count": 1
+    },
+    {
+      "name": "Generous Ent",
+      "count": 1
+    },
+    {
+      "name": "Giant Growth",
+      "count": 1
+    },
+    {
+      "name": "Gnarled Sage",
+      "count": 1
+    },
+    {
+      "name": "Grow from the Ashes",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Druid",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Lull",
+      "count": 1
+    },
+    {
+      "name": "Magnigoth Sentry",
+      "count": 1
+    },
+    {
+      "name": "Mammoth Growth",
+      "count": 1
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 1
+    },
+    {
+      "name": "Master Chef",
+      "count": 1
+    },
+    {
+      "name": "Nissa's Pilgrimage",
+      "count": 1
+    },
+    {
+      "name": "Nylea's Forerunner",
+      "count": 1
+    },
+    {
+      "name": "Nylea's Huntmaster",
+      "count": 1
+    },
+    {
+      "name": "Oakgnarl Warrior",
+      "count": 1
+    },
+    {
+      "name": "Orchard Strider",
+      "count": 1
+    },
+    {
+      "name": "Outmuscle",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Pounce",
+      "count": 1
+    },
+    {
+      "name": "Prizefight",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Ranger's Path",
+      "count": 1
+    },
+    {
+      "name": "Reclaim the Wastes",
+      "count": 1
+    },
+    {
+      "name": "Redwood Treefolk",
+      "count": 1
+    },
+    {
+      "name": "Reins of the Vinesteed",
+      "count": 1
+    },
+    {
+      "name": "Rootgrapple",
+      "count": 1
+    },
+    {
+      "name": "Scarwood Treefolk",
+      "count": 1
+    },
+    {
+      "name": "Setessan Training",
+      "count": 1
+    },
+    {
+      "name": "Shire Terrace",
+      "count": 1
+    },
+    {
+      "name": "Swell of Growth",
+      "count": 1
+    },
+    {
+      "name": "Talons of Wildwood",
+      "count": 1
+    },
+    {
+      "name": "Tilling Treefolk",
+      "count": 1
+    },
+    {
+      "name": "Timberland Ancient",
+      "count": 1
+    },
+    {
+      "name": "Track Down",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Treefolk Umbra",
+      "count": 1
+    },
+    {
+      "name": "Tuinvale Treefolk",
+      "count": 1
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 1
+    },
+    {
+      "name": "Wickerbough Elder",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    },
+    {
+      "name": "Wood Elves",
+      "count": 1
+    },
+    {
+      "name": "Yavimaya Scion",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Quickbeam, Upstart Ent",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Budget",
+    "Toughness Matters",
+    "Treefolk",
+    "by Dorkness_Unleashed"
+  ],
+  "hash": "c1d98424f44ed477",
+  "viewCount": 1493,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 66
+    },
+    "sourceCounts": {
+      "C": 2,
+      "G": 31
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 30
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 70,
+      "totalCardCount": 70,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Oakgnarl Warrior"
+}

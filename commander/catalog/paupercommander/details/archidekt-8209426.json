@@ -1,0 +1,437 @@
+{
+  "id": "archidekt-8209426",
+  "format": "paupercommander",
+  "name": "Fynn, the fangbearer Paupers EDH",
+  "archetype": "Fynn, the fangbearer Paupers EDH",
+  "colors": [
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Ambush Viper",
+    "Arcane Signet",
+    "Bite Down",
+    "Bladed Pinions",
+    "Blight Mamba",
+    "Blightwidow",
+    "Bonder's Ornament",
+    "Carnivorous Canopy",
+    "Cartouche of Strength",
+    "Cave of Temptation",
+    "Clear Shot",
+    "Contagious Vorrac",
+    "Copper Longlegs",
+    "Courage in Crisis",
+    "Cystbearer",
+    "Deadly Recluse",
+    "Death-Hood Cobra",
+    "Desert of the Indomitable",
+    "Elvish Mystic",
+    "Evolution Charm",
+    "Explorer's Scope",
+    "Fang of Shigeki",
+    "Forest",
+    "Fyndhorn Elves",
+    "Fynn, the Fangbearer",
+    "Gaea's Gift",
+    "Glistener Elf",
+    "Hoarding Recluse",
+    "Horned Helm",
+    "Ichorclaw Myr",
+    "Ichorspit Basilisk",
+    "Kraul Stinger",
+    "Llanowar Elves",
+    "Master Chef",
+    "Master's Rebuke",
+    "Migratory Greathorn",
+    "Moss Viper",
+    "Natural Reclamation",
+    "Nature's Claim",
+    "Nightshade Peddler",
+    "Nylea's Forerunner",
+    "Pharika's Disciple",
+    "Plague Nurse",
+    "Pollenbright Druid",
+    "Predatory Hunger",
+    "Provoke",
+    "Pygmy Kavu",
+    "Ram Through",
+    "Rancor",
+    "Return to Nature",
+    "Rot Wolf",
+    "Sabertooth Cobra",
+    "Scrounging Bandar",
+    "Sedge Scorpion",
+    "Slippery Karst",
+    "Smell Fear",
+    "Snake Umbra",
+    "Tajuru Blightblade",
+    "Tamiyo's Safekeeping",
+    "Thirsting Roots",
+    "Thornweald Archer",
+    "Toxic Scorpion",
+    "Tranquil Thicket",
+    "Tyrranax Atrocity",
+    "Urban Daggertooth",
+    "Vines of Vastwood",
+    "Viridian Longbow",
+    "Vorrac Battlehorns",
+    "Whispersilk Cloak",
+    "Wild Growth",
+    "Wings of Hubris",
+    "Wrap in Vigor",
+    "Yavimaya Elder"
+  ],
+  "event": "Archidekt",
+  "date": "2025-12-18",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/8209426",
+  "mainboard": [
+    {
+      "name": "Ambush Viper",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Bite Down",
+      "count": 1
+    },
+    {
+      "name": "Bladed Pinions",
+      "count": 1
+    },
+    {
+      "name": "Blight Mamba",
+      "count": 1
+    },
+    {
+      "name": "Blightwidow",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Carnivorous Canopy",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Strength",
+      "count": 1
+    },
+    {
+      "name": "Cave of Temptation",
+      "count": 1
+    },
+    {
+      "name": "Clear Shot",
+      "count": 1
+    },
+    {
+      "name": "Contagious Vorrac",
+      "count": 1
+    },
+    {
+      "name": "Copper Longlegs",
+      "count": 1
+    },
+    {
+      "name": "Courage in Crisis",
+      "count": 1
+    },
+    {
+      "name": "Cystbearer",
+      "count": 1
+    },
+    {
+      "name": "Deadly Recluse",
+      "count": 1
+    },
+    {
+      "name": "Death-Hood Cobra",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Indomitable",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Evolution Charm",
+      "count": 1
+    },
+    {
+      "name": "Explorer's Scope",
+      "count": 1
+    },
+    {
+      "name": "Fang of Shigeki",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 28
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Gift",
+      "count": 1
+    },
+    {
+      "name": "Glistener Elf",
+      "count": 1
+    },
+    {
+      "name": "Hoarding Recluse",
+      "count": 1
+    },
+    {
+      "name": "Horned Helm",
+      "count": 1
+    },
+    {
+      "name": "Ichorclaw Myr",
+      "count": 1
+    },
+    {
+      "name": "Ichorspit Basilisk",
+      "count": 1
+    },
+    {
+      "name": "Kraul Stinger",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Master Chef",
+      "count": 1
+    },
+    {
+      "name": "Master's Rebuke",
+      "count": 1
+    },
+    {
+      "name": "Migratory Greathorn",
+      "count": 1
+    },
+    {
+      "name": "Moss Viper",
+      "count": 1
+    },
+    {
+      "name": "Natural Reclamation",
+      "count": 1
+    },
+    {
+      "name": "Nature's Claim",
+      "count": 1
+    },
+    {
+      "name": "Nightshade Peddler",
+      "count": 1
+    },
+    {
+      "name": "Nylea's Forerunner",
+      "count": 1
+    },
+    {
+      "name": "Pharika's Disciple",
+      "count": 1
+    },
+    {
+      "name": "Plague Nurse",
+      "count": 1
+    },
+    {
+      "name": "Pollenbright Druid",
+      "count": 1
+    },
+    {
+      "name": "Predatory Hunger",
+      "count": 1
+    },
+    {
+      "name": "Provoke",
+      "count": 1
+    },
+    {
+      "name": "Pygmy Kavu",
+      "count": 1
+    },
+    {
+      "name": "Ram Through",
+      "count": 1
+    },
+    {
+      "name": "Rancor",
+      "count": 1
+    },
+    {
+      "name": "Return to Nature",
+      "count": 1
+    },
+    {
+      "name": "Rot Wolf",
+      "count": 1
+    },
+    {
+      "name": "Sabertooth Cobra",
+      "count": 1
+    },
+    {
+      "name": "Scrounging Bandar",
+      "count": 1
+    },
+    {
+      "name": "Sedge Scorpion",
+      "count": 1
+    },
+    {
+      "name": "Slippery Karst",
+      "count": 1
+    },
+    {
+      "name": "Smell Fear",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Tajuru Blightblade",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Thirsting Roots",
+      "count": 1
+    },
+    {
+      "name": "Thornweald Archer",
+      "count": 1
+    },
+    {
+      "name": "Toxic Scorpion",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Tyrranax Atrocity",
+      "count": 1
+    },
+    {
+      "name": "Urban Daggertooth",
+      "count": 1
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 1
+    },
+    {
+      "name": "Viridian Longbow",
+      "count": 1
+    },
+    {
+      "name": "Vorrac Battlehorns",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    },
+    {
+      "name": "Wings of Hubris",
+      "count": 1
+    },
+    {
+      "name": "Wrap in Vigor",
+      "count": 1
+    },
+    {
+      "name": "Yavimaya Elder",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Fynn, the Fangbearer",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Budget",
+    "Deathtouch",
+    "Forced Combat",
+    "Infect",
+    "Unblockable",
+    "by DarkPredator674"
+  ],
+  "hash": "3c4f24fcf384bdde",
+  "viewCount": 1023,
+  "manaProfile": {
+    "colors": [
+      "G"
+    ],
+    "pipCounts": {
+      "G": 60
+    },
+    "sourceCounts": {
+      "G": 31
+    },
+    "landCount": 32,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 28
+      },
+      {
+        "name": "Cave of Temptation",
+        "count": 1
+      },
+      {
+        "name": "Desert of the Indomitable",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 72,
+      "totalCardCount": 72,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Natural Reclamation"
+}

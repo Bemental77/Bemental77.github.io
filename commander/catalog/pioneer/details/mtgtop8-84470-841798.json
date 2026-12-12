@@ -1,0 +1,253 @@
+{
+  "id": "mtgtop8-84470-841798",
+  "format": "pioneer",
+  "name": "5c Legends Aggro",
+  "archetype": "5c Legends Aggro",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aang, Swift Savior",
+    "Arachne, Psionic Weaver",
+    "Aunt May",
+    "Cavern of Souls",
+    "Cecil, Dark Knight",
+    "Darkslick Shores",
+    "Eiganjo, Seat of the Empire",
+    "Elesh Norn, Mother of Machines",
+    "Ertai Resurrected",
+    "Extraction Specialist",
+    "Gran-Gran",
+    "Haliya, Guided by Light",
+    "Honest Rutstein",
+    "Inti, Seneschal of the Sun",
+    "Jhoira, Weatherlight Captain",
+    "Jirina, Dauntless General",
+    "Kaito, Bane of Nightmares",
+    "Kambal, Consul of Allocation",
+    "Loran of the Third Path",
+    "Mai, Scornful Striker",
+    "Mana Confluence",
+    "Mox Amber",
+    "Otawara, Soaring City",
+    "Plaza of Heroes",
+    "Relic of Legends",
+    "Rona, Herald of Invasion",
+    "Seachrome Coast",
+    "Secluded Courtyard",
+    "Silk, Web Weaver",
+    "Soul-Guide Lantern",
+    "Starting Town",
+    "Takenuma, Abandoned Mire",
+    "Thalia, Guardian of Thraben",
+    "Watery Grave",
+    "Zack Fair"
+  ],
+  "event": "The 21st God of Pioneer Tournament @ TC (Tokyo, Japan)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=84470&d=841798&f=PI",
+  "mainboard": [
+    {
+      "name": "Aang, Swift Savior",
+      "count": 2
+    },
+    {
+      "name": "Arachne, Psionic Weaver",
+      "count": 4
+    },
+    {
+      "name": "Aunt May",
+      "count": 1
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 4
+    },
+    {
+      "name": "Cecil, Dark Knight",
+      "count": 3
+    },
+    {
+      "name": "Darkslick Shores",
+      "count": 2
+    },
+    {
+      "name": "Eiganjo, Seat of the Empire",
+      "count": 1
+    },
+    {
+      "name": "Gran-Gran",
+      "count": 4
+    },
+    {
+      "name": "Haliya, Guided by Light",
+      "count": 1
+    },
+    {
+      "name": "Honest Rutstein",
+      "count": 3
+    },
+    {
+      "name": "Inti, Seneschal of the Sun",
+      "count": 3
+    },
+    {
+      "name": "Jhoira, Weatherlight Captain",
+      "count": 1
+    },
+    {
+      "name": "Jirina, Dauntless General",
+      "count": 3
+    },
+    {
+      "name": "Mana Confluence",
+      "count": 1
+    },
+    {
+      "name": "Mox Amber",
+      "count": 3
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Plaza of Heroes",
+      "count": 4
+    },
+    {
+      "name": "Relic of Legends",
+      "count": 4
+    },
+    {
+      "name": "Rona, Herald of Invasion",
+      "count": 4
+    },
+    {
+      "name": "Seachrome Coast",
+      "count": 1
+    },
+    {
+      "name": "Secluded Courtyard",
+      "count": 3
+    },
+    {
+      "name": "Silk, Web Weaver",
+      "count": 1
+    },
+    {
+      "name": "Starting Town",
+      "count": 3
+    },
+    {
+      "name": "Takenuma, Abandoned Mire",
+      "count": 1
+    },
+    {
+      "name": "Watery Grave",
+      "count": 1
+    },
+    {
+      "name": "Zack Fair",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Elesh Norn, Mother of Machines",
+      "count": 1
+    },
+    {
+      "name": "Ertai Resurrected",
+      "count": 2
+    },
+    {
+      "name": "Extraction Specialist",
+      "count": 2
+    },
+    {
+      "name": "Kaito, Bane of Nightmares",
+      "count": 2
+    },
+    {
+      "name": "Kambal, Consul of Allocation",
+      "count": 1
+    },
+    {
+      "name": "Loran of the Third Path",
+      "count": 2
+    },
+    {
+      "name": "Mai, Scornful Striker",
+      "count": 1
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    },
+    {
+      "name": "Thalia, Guardian of Thraben",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "7cc3545a2ba5e9af",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 13,
+      "U": 11,
+      "B": 9,
+      "G": 4,
+      "R": 4
+    },
+    "sourceCounts": {
+      "B": 4,
+      "U": 5,
+      "W": 2
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Cavern of Souls",
+        "count": 4
+      },
+      {
+        "name": "Plaza of Heroes",
+        "count": 4
+      },
+      {
+        "name": "Secluded Courtyard",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 26,
+      "totalCardCount": 26,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Jhoira, Weatherlight Captain"
+}

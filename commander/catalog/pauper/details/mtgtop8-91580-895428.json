@@ -1,0 +1,175 @@
+{
+  "id": "mtgtop8-91580-895428",
+  "format": "pauper",
+  "name": "Mono Black Aggro",
+  "archetype": "Mono Black Aggro",
+  "colors": [
+    "B",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Accursed Marauder",
+    "Bloodthrone Vampire",
+    "Blue Elemental Blast",
+    "Carrion Feeder",
+    "Dispel",
+    "Duress",
+    "Flaring Pain",
+    "Fling",
+    "Greedy Freebooter",
+    "Ingot Chewer",
+    "Mask of Law and Grace",
+    "Mesmeric Fiend",
+    "Mortician Beetle",
+    "Nested Shambler",
+    "Nezumi Linkbreaker",
+    "Rotten Reunion",
+    "Shambling Ghast",
+    "Snuff Out",
+    "Supernatural Stamina",
+    "Swamp",
+    "Unearth",
+    "Village Rites"
+  ],
+  "event": "Lega Vercelli @ BSA (Vercelli, Italy)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91580&d=895428&f=PAU",
+  "mainboard": [
+    {
+      "name": "Accursed Marauder",
+      "count": 2
+    },
+    {
+      "name": "Bloodthrone Vampire",
+      "count": 3
+    },
+    {
+      "name": "Carrion Feeder",
+      "count": 4
+    },
+    {
+      "name": "Fling",
+      "count": 1
+    },
+    {
+      "name": "Greedy Freebooter",
+      "count": 4
+    },
+    {
+      "name": "Mesmeric Fiend",
+      "count": 2
+    },
+    {
+      "name": "Mortician Beetle",
+      "count": 4
+    },
+    {
+      "name": "Nested Shambler",
+      "count": 4
+    },
+    {
+      "name": "Nezumi Linkbreaker",
+      "count": 4
+    },
+    {
+      "name": "Rotten Reunion",
+      "count": 1
+    },
+    {
+      "name": "Shambling Ghast",
+      "count": 4
+    },
+    {
+      "name": "Supernatural Stamina",
+      "count": 3
+    },
+    {
+      "name": "Swamp",
+      "count": 17
+    },
+    {
+      "name": "Unearth",
+      "count": 3
+    },
+    {
+      "name": "Village Rites",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Blue Elemental Blast",
+      "count": 3
+    },
+    {
+      "name": "Dispel",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 1
+    },
+    {
+      "name": "Flaring Pain",
+      "count": 1
+    },
+    {
+      "name": "Fling",
+      "count": 1
+    },
+    {
+      "name": "Ingot Chewer",
+      "count": 3
+    },
+    {
+      "name": "Mask of Law and Grace",
+      "count": 2
+    },
+    {
+      "name": "Snuff Out",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "f581705467f0da4d",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R"
+    ],
+    "pipCounts": {
+      "B": 42,
+      "R": 1
+    },
+    "sourceCounts": {
+      "B": 17
+    },
+    "landCount": 17,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 17
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 15,
+      "totalCardCount": 15,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Bloodthrone Vampire"
+}

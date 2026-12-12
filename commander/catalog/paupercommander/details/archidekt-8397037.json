@@ -1,0 +1,513 @@
+{
+  "id": "archidekt-8397037",
+  "format": "paupercommander",
+  "name": "Yeast Infection (pEDH)",
+  "archetype": "Yeast Infection (pEDH)",
+  "colors": [
+    "B",
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Accursed Marauder",
+    "Akawalli, the Seething Tower",
+    "Arcane Signet",
+    "Armory of Iroas",
+    "Ash Barrens",
+    "Barren Moor",
+    "Basilisk Gate",
+    "Black Dragon Gate",
+    "Bleed Dry",
+    "Blood Curdle",
+    "Blood Fountain",
+    "Blood Pact",
+    "Brass Knuckles",
+    "Brokers Hideout",
+    "Bumbleflower's Sharepot",
+    "Cabaretti Courtyard",
+    "Cavern Whisperer",
+    "Chain Devil",
+    "Coils of the Medusa",
+    "Command Tower",
+    "Commander's Sphere",
+    "Crystal Carapace",
+    "Dawntreader Elk",
+    "Demon's Disciple",
+    "Diresight",
+    "Dredging Claw",
+    "Dross Skullbomb",
+    "Drown in Sorrow",
+    "Escape Tunnel",
+    "Evolving Wilds",
+    "Executioner's Capsule",
+    "Fleshbag Marauder",
+    "Font of Fertility",
+    "Forest",
+    "Fountainport Bell",
+    "Gatecreeper Vine",
+    "Gateway Plaza",
+    "Generous Ent",
+    "Gloomfang Mauler",
+    "Golgari Cluestone",
+    "Golgari Guildgate",
+    "Hagra Constrictor",
+    "Harrow",
+    "Haunted Mire",
+    "Heap Gate",
+    "Heaped Harvest",
+    "Join the Dead",
+    "Khalni Heart Expedition",
+    "Krosan Tusker",
+    "Maestros Theater",
+    "Malamet Veteran",
+    "Manor Gate",
+    "Mind Stone",
+    "Mire's Grasp",
+    "Moriok Replica",
+    "Navigation Orb",
+    "Night's Whisper",
+    "Ob Nixilis's Cruelty",
+    "Obscura Storefront",
+    "Patriarch's Desire",
+    "Pointed Discussion",
+    "Polluted Mire",
+    "Quag Sickness",
+    "Read the Bones",
+    "Riveteers Overlook",
+    "Rowan's Grim Search",
+    "Sakura-Tribe Elder",
+    "Seal of Doom",
+    "Seal of Primordium",
+    "Shambling Shell",
+    "Sign in Blood",
+    "Slippery Karst",
+    "Slum Reaper",
+    "Spore Frog",
+    "Springbloom Druid",
+    "Succumb to Temptation",
+    "Swamp",
+    "Terramorphic Expanse",
+    "Timberland Ancient",
+    "Tranquil Thicket",
+    "Troll of Khazad-dûm",
+    "Untamed Hunger",
+    "Voracious Varmint",
+    "Walk with the Ancestors",
+    "Wayfarer's Bauble",
+    "Woodland Chasm",
+    "World-Weary",
+    "Yavimaya Elder"
+  ],
+  "event": "Archidekt",
+  "date": "2024-09-08",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/8397037",
+  "mainboard": [
+    {
+      "name": "Accursed Marauder",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Armory of Iroas",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Basilisk Gate",
+      "count": 1
+    },
+    {
+      "name": "Black Dragon Gate",
+      "count": 1
+    },
+    {
+      "name": "Bleed Dry",
+      "count": 1
+    },
+    {
+      "name": "Blood Curdle",
+      "count": 1
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 1
+    },
+    {
+      "name": "Blood Pact",
+      "count": 1
+    },
+    {
+      "name": "Brass Knuckles",
+      "count": 1
+    },
+    {
+      "name": "Brokers Hideout",
+      "count": 1
+    },
+    {
+      "name": "Bumbleflower's Sharepot",
+      "count": 1
+    },
+    {
+      "name": "Cabaretti Courtyard",
+      "count": 1
+    },
+    {
+      "name": "Cavern Whisperer",
+      "count": 1
+    },
+    {
+      "name": "Chain Devil",
+      "count": 1
+    },
+    {
+      "name": "Coils of the Medusa",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Crystal Carapace",
+      "count": 1
+    },
+    {
+      "name": "Dawntreader Elk",
+      "count": 1
+    },
+    {
+      "name": "Demon's Disciple",
+      "count": 1
+    },
+    {
+      "name": "Diresight",
+      "count": 1
+    },
+    {
+      "name": "Dredging Claw",
+      "count": 1
+    },
+    {
+      "name": "Dross Skullbomb",
+      "count": 1
+    },
+    {
+      "name": "Drown in Sorrow",
+      "count": 1
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Executioner's Capsule",
+      "count": 1
+    },
+    {
+      "name": "Fleshbag Marauder",
+      "count": 1
+    },
+    {
+      "name": "Font of Fertility",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 6
+    },
+    {
+      "name": "Fountainport Bell",
+      "count": 1
+    },
+    {
+      "name": "Gatecreeper Vine",
+      "count": 1
+    },
+    {
+      "name": "Gateway Plaza",
+      "count": 1
+    },
+    {
+      "name": "Generous Ent",
+      "count": 1
+    },
+    {
+      "name": "Gloomfang Mauler",
+      "count": 1
+    },
+    {
+      "name": "Golgari Cluestone",
+      "count": 1
+    },
+    {
+      "name": "Golgari Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Hagra Constrictor",
+      "count": 1
+    },
+    {
+      "name": "Harrow",
+      "count": 1
+    },
+    {
+      "name": "Haunted Mire",
+      "count": 1
+    },
+    {
+      "name": "Heap Gate",
+      "count": 1
+    },
+    {
+      "name": "Heaped Harvest",
+      "count": 1
+    },
+    {
+      "name": "Join the Dead",
+      "count": 1
+    },
+    {
+      "name": "Khalni Heart Expedition",
+      "count": 1
+    },
+    {
+      "name": "Krosan Tusker",
+      "count": 1
+    },
+    {
+      "name": "Maestros Theater",
+      "count": 1
+    },
+    {
+      "name": "Malamet Veteran",
+      "count": 1
+    },
+    {
+      "name": "Manor Gate",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mire's Grasp",
+      "count": 1
+    },
+    {
+      "name": "Moriok Replica",
+      "count": 1
+    },
+    {
+      "name": "Navigation Orb",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Ob Nixilis's Cruelty",
+      "count": 1
+    },
+    {
+      "name": "Obscura Storefront",
+      "count": 1
+    },
+    {
+      "name": "Patriarch's Desire",
+      "count": 1
+    },
+    {
+      "name": "Pointed Discussion",
+      "count": 1
+    },
+    {
+      "name": "Polluted Mire",
+      "count": 1
+    },
+    {
+      "name": "Quag Sickness",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Riveteers Overlook",
+      "count": 1
+    },
+    {
+      "name": "Rowan's Grim Search",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Seal of Doom",
+      "count": 1
+    },
+    {
+      "name": "Seal of Primordium",
+      "count": 1
+    },
+    {
+      "name": "Shambling Shell",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Slippery Karst",
+      "count": 1
+    },
+    {
+      "name": "Slum Reaper",
+      "count": 1
+    },
+    {
+      "name": "Spore Frog",
+      "count": 1
+    },
+    {
+      "name": "Springbloom Druid",
+      "count": 1
+    },
+    {
+      "name": "Succumb to Temptation",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 8
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Timberland Ancient",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 1
+    },
+    {
+      "name": "Untamed Hunger",
+      "count": 1
+    },
+    {
+      "name": "Voracious Varmint",
+      "count": 1
+    },
+    {
+      "name": "Walk with the Ancestors",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Woodland Chasm",
+      "count": 1
+    },
+    {
+      "name": "World-Weary",
+      "count": 1
+    },
+    {
+      "name": "Yavimaya Elder",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Akawalli, the Seething Tower",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Voltron",
+    "by HouseMFD"
+  ],
+  "hash": "aec17f6b98fb5966",
+  "viewCount": 1126,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "B": 39,
+      "G": 22
+    },
+    "sourceCounts": {
+      "C": 2,
+      "B": 13,
+      "G": 11
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 8
+      },
+      {
+        "name": "Forest",
+        "count": 6
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 87,
+      "totalCardCount": 87,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Gloomfang Mauler"
+}

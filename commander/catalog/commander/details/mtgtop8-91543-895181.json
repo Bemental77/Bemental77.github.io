@@ -1,0 +1,566 @@
+{
+  "id": "mtgtop8-91543-895181",
+  "format": "commander",
+  "name": "Zhulodok, Void Gorger",
+  "archetype": "Zhulodok, Void Gorger",
+  "colors": [
+    "C"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Abstergo Entertainment",
+    "All Is Dust",
+    "Ancient Tomb",
+    "Bag End Banquet",
+    "Basalt Monolith",
+    "Bygone Colossus",
+    "Candelabra of Tawnos",
+    "Cavern of Souls",
+    "Chalice of the Void",
+    "Chimil, the Inner Sun",
+    "Chromatic Orrery",
+    "Chrome Dome",
+    "City of Traitors",
+    "Clock of Omens",
+    "Coveted Jewel",
+    "Crystal Vein",
+    "Cursed Totem",
+    "Darksteel Citadel",
+    "Darksteel Monolith",
+    "Deserted Temple",
+    "Devourer of Destiny",
+    "Disruptor Flute",
+    "Echoes of Eternity",
+    "Eldrazi Confluence",
+    "Eldrazi Temple",
+    "Emrakul, the Promised End",
+    "Excalibur, Sword of Eden",
+    "Expedition Map",
+    "Eye of Ugin",
+    "Fomori Vault",
+    "Forsaken Monument",
+    "Geier Reach Sanitarium",
+    "Gemstone Caverns",
+    "Glaring Fleshraker",
+    "Grafdigger's Cage",
+    "Grim Monolith",
+    "Hedron Archive",
+    "Honor-Worn Shaku",
+    "Ingenuity Engine",
+    "Inspiring Statuary",
+    "Inventors' Fair",
+    "Karn, the Great Creator",
+    "Kozilek's Command",
+    "Kozilek, Butcher of Truth",
+    "Kozilek, the Great Distortion",
+    "Krark-Clan Ironworks",
+    "Kuldotha Forgemaster",
+    "Liberator, Urza's Battlethopter",
+    "Lightning Greaves",
+    "Liquimetal Torque",
+    "Mana Vault",
+    "Manifold Key",
+    "Memory Jar",
+    "Metalwork Colossus",
+    "Metalworker",
+    "Mishra's Workshop",
+    "Moonsilver Key",
+    "Myr Enforcer",
+    "Mystic Forge",
+    "Nexus of Becoming",
+    "Not of This World",
+    "Petrified Hamlet",
+    "Planar Nexus",
+    "Rings of Brighthearth",
+    "Sanctum of Ugin",
+    "Scorched Ruins",
+    "Sculpting Steel",
+    "Sensei's Divining Top",
+    "Skittering Cicada",
+    "Sojourner's Companion",
+    "Sol Ring",
+    "Spine of Ish Sah",
+    "Staff of Compleation",
+    "Talon Gates of Madara",
+    "Tezzeret, Cruel Captain",
+    "The Endstone",
+    "The Eternity Elevator",
+    "The Mightstone and Weakstone",
+    "The Mycosynth Gardens",
+    "The One Ring",
+    "Thespian's Stage",
+    "Thran Dynamo",
+    "Treasure Vault",
+    "Ugin's Labyrinth",
+    "Ugin, Eye of the Storms",
+    "Ugin, the Spirit Dragon",
+    "Ulamog, the Ceaseless Hunger",
+    "Ultima, Origin of Oblivion",
+    "Unwinding Clock",
+    "Urza's Cave",
+    "Urza's Mine",
+    "Urza's Power Plant",
+    "Urza's Saga",
+    "Urza's Tower",
+    "Urza's Workshop",
+    "Void Winnower",
+    "Voltaic Key",
+    "Wandering Archaic",
+    "Weathered Runestone",
+    "Zhulodok, Void Gorger"
+  ],
+  "event": "NJcEDH Low-Stakes @ Gilded Raven Games (Somerset, NJ)",
+  "date": "2026-09-20",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91543&d=895181&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Abstergo Entertainment",
+      "count": 1
+    },
+    {
+      "name": "All Is Dust",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Bag End Banquet",
+      "count": 1
+    },
+    {
+      "name": "Basalt Monolith",
+      "count": 1
+    },
+    {
+      "name": "Bygone Colossus",
+      "count": 1
+    },
+    {
+      "name": "Candelabra of Tawnos",
+      "count": 1
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Chalice of the Void",
+      "count": 1
+    },
+    {
+      "name": "Chimil, the Inner Sun",
+      "count": 1
+    },
+    {
+      "name": "Chromatic Orrery",
+      "count": 1
+    },
+    {
+      "name": "Chrome Dome",
+      "count": 1
+    },
+    {
+      "name": "City of Traitors",
+      "count": 1
+    },
+    {
+      "name": "Clock of Omens",
+      "count": 1
+    },
+    {
+      "name": "Coveted Jewel",
+      "count": 1
+    },
+    {
+      "name": "Crystal Vein",
+      "count": 1
+    },
+    {
+      "name": "Cursed Totem",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Monolith",
+      "count": 1
+    },
+    {
+      "name": "Deserted Temple",
+      "count": 1
+    },
+    {
+      "name": "Devourer of Destiny",
+      "count": 1
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 1
+    },
+    {
+      "name": "Echoes of Eternity",
+      "count": 1
+    },
+    {
+      "name": "Eldrazi Confluence",
+      "count": 1
+    },
+    {
+      "name": "Eldrazi Temple",
+      "count": 1
+    },
+    {
+      "name": "Emrakul, the Promised End",
+      "count": 1
+    },
+    {
+      "name": "Excalibur, Sword of Eden",
+      "count": 1
+    },
+    {
+      "name": "Expedition Map",
+      "count": 1
+    },
+    {
+      "name": "Eye of Ugin",
+      "count": 1
+    },
+    {
+      "name": "Fomori Vault",
+      "count": 1
+    },
+    {
+      "name": "Forsaken Monument",
+      "count": 1
+    },
+    {
+      "name": "Geier Reach Sanitarium",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Glaring Fleshraker",
+      "count": 1
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 1
+    },
+    {
+      "name": "Grim Monolith",
+      "count": 1
+    },
+    {
+      "name": "Hedron Archive",
+      "count": 1
+    },
+    {
+      "name": "Honor-Worn Shaku",
+      "count": 1
+    },
+    {
+      "name": "Ingenuity Engine",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Statuary",
+      "count": 1
+    },
+    {
+      "name": "Inventors' Fair",
+      "count": 1
+    },
+    {
+      "name": "Karn, the Great Creator",
+      "count": 1
+    },
+    {
+      "name": "Kozilek, Butcher of Truth",
+      "count": 1
+    },
+    {
+      "name": "Kozilek, the Great Distortion",
+      "count": 1
+    },
+    {
+      "name": "Kozilek's Command",
+      "count": 1
+    },
+    {
+      "name": "Krark-Clan Ironworks",
+      "count": 1
+    },
+    {
+      "name": "Kuldotha Forgemaster",
+      "count": 1
+    },
+    {
+      "name": "Liberator, Urza's Battlethopter",
+      "count": 1
+    },
+    {
+      "name": "Lightning Greaves",
+      "count": 1
+    },
+    {
+      "name": "Liquimetal Torque",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Manifold Key",
+      "count": 1
+    },
+    {
+      "name": "Memory Jar",
+      "count": 1
+    },
+    {
+      "name": "Metalwork Colossus",
+      "count": 1
+    },
+    {
+      "name": "Metalworker",
+      "count": 1
+    },
+    {
+      "name": "Mishra's Workshop",
+      "count": 1
+    },
+    {
+      "name": "Moonsilver Key",
+      "count": 1
+    },
+    {
+      "name": "Myr Enforcer",
+      "count": 1
+    },
+    {
+      "name": "Mystic Forge",
+      "count": 1
+    },
+    {
+      "name": "Nexus of Becoming",
+      "count": 1
+    },
+    {
+      "name": "Not of This World",
+      "count": 1
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 1
+    },
+    {
+      "name": "Planar Nexus",
+      "count": 1
+    },
+    {
+      "name": "Rings of Brighthearth",
+      "count": 1
+    },
+    {
+      "name": "Sanctum of Ugin",
+      "count": 1
+    },
+    {
+      "name": "Scorched Ruins",
+      "count": 1
+    },
+    {
+      "name": "Sculpting Steel",
+      "count": 1
+    },
+    {
+      "name": "Sensei's Divining Top",
+      "count": 1
+    },
+    {
+      "name": "Skittering Cicada",
+      "count": 1
+    },
+    {
+      "name": "Sojourner's Companion",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Spine of Ish Sah",
+      "count": 1
+    },
+    {
+      "name": "Staff of Compleation",
+      "count": 1
+    },
+    {
+      "name": "Talon Gates of Madara",
+      "count": 1
+    },
+    {
+      "name": "Tezzeret, Cruel Captain",
+      "count": 1
+    },
+    {
+      "name": "The Endstone",
+      "count": 1
+    },
+    {
+      "name": "The Eternity Elevator",
+      "count": 1
+    },
+    {
+      "name": "The Mightstone and Weakstone",
+      "count": 1
+    },
+    {
+      "name": "The Mycosynth Gardens",
+      "count": 1
+    },
+    {
+      "name": "The One Ring",
+      "count": 1
+    },
+    {
+      "name": "Thespian's Stage",
+      "count": 1
+    },
+    {
+      "name": "Thran Dynamo",
+      "count": 1
+    },
+    {
+      "name": "Treasure Vault",
+      "count": 1
+    },
+    {
+      "name": "Ugin, Eye of the Storms",
+      "count": 1
+    },
+    {
+      "name": "Ugin, the Spirit Dragon",
+      "count": 1
+    },
+    {
+      "name": "Ugin's Labyrinth",
+      "count": 1
+    },
+    {
+      "name": "Ulamog, the Ceaseless Hunger",
+      "count": 1
+    },
+    {
+      "name": "Ultima, Origin of Oblivion",
+      "count": 1
+    },
+    {
+      "name": "Unwinding Clock",
+      "count": 1
+    },
+    {
+      "name": "Urza's Cave",
+      "count": 1
+    },
+    {
+      "name": "Urza's Mine",
+      "count": 1
+    },
+    {
+      "name": "Urza's Power Plant",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Urza's Tower",
+      "count": 1
+    },
+    {
+      "name": "Urza's Workshop",
+      "count": 1
+    },
+    {
+      "name": "Void Winnower",
+      "count": 1
+    },
+    {
+      "name": "Voltaic Key",
+      "count": 1
+    },
+    {
+      "name": "Wandering Archaic",
+      "count": 1
+    },
+    {
+      "name": "Weathered Runestone",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Zhulodok, Void Gorger",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "79333c538c555461",
+  "manaProfile": {
+    "colors": [
+      "C"
+    ],
+    "pipCounts": {
+      "C": 12
+    },
+    "sourceCounts": {
+      "C": 22
+    },
+    "landCount": 29,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Abstergo Entertainment",
+        "count": 1
+      },
+      {
+        "name": "Ancient Tomb",
+        "count": 1
+      },
+      {
+        "name": "Cavern of Souls",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 99,
+      "totalCardCount": 99,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Emrakul, the Promised End"
+}

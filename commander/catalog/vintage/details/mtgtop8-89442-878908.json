@@ -1,0 +1,252 @@
+{
+  "id": "mtgtop8-89442-878908",
+  "format": "vintage",
+  "name": "Fastbond",
+  "archetype": "Fastbond",
+  "colors": [
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Tomb",
+    "Bazaar of Baghdad",
+    "Black Lotus",
+    "Bojuka Bog",
+    "Boseiju, Who Endures",
+    "Crop Rotation",
+    "Crucible of Worlds",
+    "Dark Depths",
+    "Dismember",
+    "Disruptor Flute",
+    "Exploration",
+    "Fastbond",
+    "Force of Vigor",
+    "Forest",
+    "Glacial Chasm",
+    "Grafdigger's Cage",
+    "Life from the Loam",
+    "Maze of Ith",
+    "Mindbreak Trap",
+    "Mishra's Workshop",
+    "Mox Emerald",
+    "Null Rod",
+    "Once Upon a Time",
+    "Perennial Behemoth",
+    "Riftstone Portal",
+    "Strip Mine",
+    "The Tabernacle at Pendrell Vale",
+    "Thespian's Stage",
+    "Trinisphere",
+    "Urza's Saga",
+    "Vexing Bauble",
+    "Void Mirror",
+    "Wasteland",
+    "Waterlogged Grove",
+    "Yavimaya, Cradle of Growth"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89442&d=878908&f=VI",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Bazaar of Baghdad",
+      "count": 2
+    },
+    {
+      "name": "Black Lotus",
+      "count": 1
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 3
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 4
+    },
+    {
+      "name": "Crucible of Worlds",
+      "count": 4
+    },
+    {
+      "name": "Dark Depths",
+      "count": 1
+    },
+    {
+      "name": "Exploration",
+      "count": 1
+    },
+    {
+      "name": "Fastbond",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Glacial Chasm",
+      "count": 1
+    },
+    {
+      "name": "Life from the Loam",
+      "count": 1
+    },
+    {
+      "name": "Maze of Ith",
+      "count": 1
+    },
+    {
+      "name": "Mishra's Workshop",
+      "count": 4
+    },
+    {
+      "name": "Mox Emerald",
+      "count": 1
+    },
+    {
+      "name": "Null Rod",
+      "count": 3
+    },
+    {
+      "name": "Once Upon a Time",
+      "count": 4
+    },
+    {
+      "name": "Perennial Behemoth",
+      "count": 2
+    },
+    {
+      "name": "Riftstone Portal",
+      "count": 1
+    },
+    {
+      "name": "Strip Mine",
+      "count": 1
+    },
+    {
+      "name": "The Tabernacle at Pendrell Vale",
+      "count": 1
+    },
+    {
+      "name": "Thespian's Stage",
+      "count": 2
+    },
+    {
+      "name": "Trinisphere",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    },
+    {
+      "name": "Void Mirror",
+      "count": 2
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    },
+    {
+      "name": "Waterlogged Grove",
+      "count": 3
+    },
+    {
+      "name": "Yavimaya, Cradle of Growth",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Dismember",
+      "count": 2
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 1
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 4
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 2
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 3
+    },
+    {
+      "name": "Null Rod",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "54bbf42b4bab2a64",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 14
+    },
+    "sourceCounts": {
+      "C": 13,
+      "G": 11,
+      "U": 3
+    },
+    "landCount": 31,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mishra's Workshop",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      },
+      {
+        "name": "Yavimaya, Cradle of Growth",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 27,
+      "totalCardCount": 29,
+      "unresolvedCardNames": [
+        "Black Lotus",
+        "Mox Emerald"
+      ],
+      "complete": false
+    }
+  },
+  "artCard": "Perennial Behemoth"
+}

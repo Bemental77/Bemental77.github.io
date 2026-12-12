@@ -1,0 +1,220 @@
+{
+  "id": "mtgtop8-91558-895267",
+  "format": "pauper",
+  "name": "Urzatron",
+  "archetype": "Urzatron",
+  "colors": [
+    "B",
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Grudge",
+    "Ashnod's Altar",
+    "Blood Fountain",
+    "Bojuka Bog",
+    "Candy Trail",
+    "Cast Down",
+    "Chromatic Star",
+    "Conduit Pylons",
+    "Crop Rotation",
+    "Eviscerator's Insight",
+    "Expedition Map",
+    "Fangren Marauder",
+    "Fiery Cannonade",
+    "Forest",
+    "Giant's Boulder",
+    "Golem Foundry",
+    "Malevolent Rumble",
+    "Moment's Peace",
+    "Myr Kinsmith",
+    "Myr Retriever",
+    "Nihil Spellbomb",
+    "Pactdoll Terror",
+    "Prophetic Prism",
+    "Red Elemental Blast",
+    "Swamp",
+    "Urza's Mine",
+    "Urza's Power Plant",
+    "Urza's Tower",
+    "Weather the Storm"
+  ],
+  "event": "Bristol League: Autumn '26 - Stage 6 @ Shredenhams (Bristol, United Kingdom)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91558&d=895267&f=PAU",
+  "mainboard": [
+    {
+      "name": "Ashnod's Altar",
+      "count": 2
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 2
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Candy Trail",
+      "count": 3
+    },
+    {
+      "name": "Chromatic Star",
+      "count": 3
+    },
+    {
+      "name": "Conduit Pylons",
+      "count": 2
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 1
+    },
+    {
+      "name": "Eviscerator's Insight",
+      "count": 4
+    },
+    {
+      "name": "Expedition Map",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Giant's Boulder",
+      "count": 4
+    },
+    {
+      "name": "Golem Foundry",
+      "count": 2
+    },
+    {
+      "name": "Malevolent Rumble",
+      "count": 3
+    },
+    {
+      "name": "Myr Kinsmith",
+      "count": 2
+    },
+    {
+      "name": "Myr Retriever",
+      "count": 4
+    },
+    {
+      "name": "Pactdoll Terror",
+      "count": 2
+    },
+    {
+      "name": "Prophetic Prism",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 2
+    },
+    {
+      "name": "Urza's Mine",
+      "count": 4
+    },
+    {
+      "name": "Urza's Power Plant",
+      "count": 4
+    },
+    {
+      "name": "Urza's Tower",
+      "count": 4
+    },
+    {
+      "name": "Weather the Storm",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ancient Grudge",
+      "count": 2
+    },
+    {
+      "name": "Cast Down",
+      "count": 2
+    },
+    {
+      "name": "Fangren Marauder",
+      "count": 2
+    },
+    {
+      "name": "Fiery Cannonade",
+      "count": 2
+    },
+    {
+      "name": "Moment's Peace",
+      "count": 2
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 2
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 2
+    },
+    {
+      "name": "Weather the Storm",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "ff76d557fb61dfd2",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "B": 8,
+      "G": 6
+    },
+    "sourceCounts": {
+      "B": 3,
+      "G": 1,
+      "C": 12
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Urza's Mine",
+        "count": 4
+      },
+      {
+        "name": "Urza's Power Plant",
+        "count": 4
+      },
+      {
+        "name": "Urza's Tower",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Myr Kinsmith"
+}

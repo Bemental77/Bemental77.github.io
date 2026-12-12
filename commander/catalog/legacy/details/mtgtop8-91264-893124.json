@@ -1,0 +1,260 @@
+{
+  "id": "mtgtop8-91264-893124",
+  "format": "legacy",
+  "name": "Sneak&show",
+  "archetype": "Sneak&show",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Ancient Tomb",
+    "Archon of Cruelty",
+    "Atraxa, Grand Unifier",
+    "Brainstorm",
+    "Brotherhood's End",
+    "City of Traitors",
+    "Consign to Memory",
+    "Daze",
+    "Disruptor Flute",
+    "Emrakul, the Aeons Torn",
+    "Engineered Explosives",
+    "Faerie Macabre",
+    "Flooded Strand",
+    "Flusterstorm",
+    "Force of Will",
+    "Hexing Squelcher",
+    "Island",
+    "Lotus Petal",
+    "Magus of the Moon",
+    "Mistrise Village",
+    "Misty Rainforest",
+    "Mountain",
+    "Omniscience",
+    "Ponder",
+    "Prismari Charm",
+    "Pyroclasm",
+    "Red Elemental Blast",
+    "Scalding Tarn",
+    "Show and Tell",
+    "Simian Spirit Guide",
+    "Sneak Attack",
+    "Stock Up",
+    "Surgical Extraction",
+    "Thundering Falls",
+    "Volcanic Island"
+  ],
+  "event": "Catalan League Sept26 @ Barcelona",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91264&d=893124&f=LE",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Archon of Cruelty",
+      "count": 1
+    },
+    {
+      "name": "Atraxa, Grand Unifier",
+      "count": 4
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "City of Traitors",
+      "count": 1
+    },
+    {
+      "name": "Daze",
+      "count": 2
+    },
+    {
+      "name": "Emrakul, the Aeons Torn",
+      "count": 3
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Mistrise Village",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Omniscience",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Prismari Charm",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 4
+    },
+    {
+      "name": "Show and Tell",
+      "count": 4
+    },
+    {
+      "name": "Simian Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Sneak Attack",
+      "count": 4
+    },
+    {
+      "name": "Stock Up",
+      "count": 3
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Brotherhood's End",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 1
+    },
+    {
+      "name": "Engineered Explosives",
+      "count": 1
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 1
+    },
+    {
+      "name": "Hexing Squelcher",
+      "count": 4
+    },
+    {
+      "name": "Magus of the Moon",
+      "count": 1
+    },
+    {
+      "name": "Pyroclasm",
+      "count": 1
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "169801bd3561de71",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 6,
+      "G": 4,
+      "W": 4,
+      "U": 34,
+      "R": 6
+    },
+    "sourceCounts": {
+      "C": 5,
+      "U": 7,
+      "R": 5
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "Scalding Tarn",
+        "count": 4
+      },
+      {
+        "name": "Volcanic Island",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 25,
+      "totalCardCount": 25,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Emrakul, the Aeons Torn"
+}

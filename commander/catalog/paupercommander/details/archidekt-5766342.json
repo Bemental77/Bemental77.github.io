@@ -1,0 +1,477 @@
+{
+  "id": "archidekt-5766342",
+  "format": "paupercommander",
+  "name": "Kardur stax  PEDH",
+  "archetype": "Kardur stax  PEDH",
+  "colors": [
+    "B",
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abnormal Endurance",
+    "Abrade",
+    "Arcane Signet",
+    "Ardent Elementalist",
+    "Ash Barrens",
+    "Ashes to Ashes",
+    "Barren Moor",
+    "Bloodfell Caves",
+    "Breath Weapon",
+    "Bushmeat Poacher",
+    "Charcoal Diamond",
+    "Cinder Barrens",
+    "Cirith Ungol Patrol",
+    "Command Tower",
+    "Corrupted Conviction",
+    "Crimson Fleet Commodore",
+    "Crypt Rats",
+    "Dark Ritual",
+    "Darkness",
+    "Deadly Dispute",
+    "Demonic Gifts",
+    "Dimir House Guard",
+    "Doom Blade",
+    "Drossforge Bridge",
+    "Faithless Looting",
+    "Fake Your Own Death",
+    "Feed the Swarm",
+    "Feign Death",
+    "Fellwar Stone",
+    "Fiery Cannonade",
+    "Fire Diamond",
+    "Flame Slash",
+    "Forgotten Cave",
+    "Fractured Powerstone",
+    "Fungal Fortitude",
+    "Geothermal Bog",
+    "Go for the Throat",
+    "Guardian Idol",
+    "Infernal Idol",
+    "Kardur, Doomscourge",
+    "Kaya's Ghostform",
+    "Lightning Bolt",
+    "Marauding Blight-Priest",
+    "Mortuary Mire",
+    "Mountain",
+    "Nasty End",
+    "Night's Whisper",
+    "Not Dead After All",
+    "Oliphaunt",
+    "Ornithopter of Paradise",
+    "Oubliette",
+    "Prismatic Lens",
+    "Pyroblast",
+    "Rakdos Carnarium",
+    "Rakdos Guildgate",
+    "Red Elemental Blast",
+    "Return to Action",
+    "Sign in Blood",
+    "Soldevi Adnate",
+    "Star Compass",
+    "Stirring Bard",
+    "Sulfurous Blast",
+    "Sulfurous Mire",
+    "Supernatural Stamina",
+    "Swamp",
+    "Swirling Sandstorm",
+    "Syphon Mind",
+    "Terminate",
+    "Thorn of the Black Rose",
+    "Tramway Station",
+    "Troll of Khazad-dûm",
+    "Underdark Explorer",
+    "Undying Evil",
+    "Undying Malice",
+    "Vicious Battlerager",
+    "Victim of Night",
+    "Village Rites",
+    "Viscera Seer",
+    "Wayfarer's Bauble",
+    "Witch's Cauldron",
+    "Witch's Cottage"
+  ],
+  "event": "Archidekt",
+  "date": "2023-12-26",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5766342",
+  "mainboard": [
+    {
+      "name": "Abnormal Endurance",
+      "count": 1
+    },
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ardent Elementalist",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Ashes to Ashes",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Bloodfell Caves",
+      "count": 1
+    },
+    {
+      "name": "Breath Weapon",
+      "count": 1
+    },
+    {
+      "name": "Bushmeat Poacher",
+      "count": 1
+    },
+    {
+      "name": "Charcoal Diamond",
+      "count": 1
+    },
+    {
+      "name": "Cinder Barrens",
+      "count": 1
+    },
+    {
+      "name": "Cirith Ungol Patrol",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Corrupted Conviction",
+      "count": 1
+    },
+    {
+      "name": "Crimson Fleet Commodore",
+      "count": 1
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Darkness",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Demonic Gifts",
+      "count": 1
+    },
+    {
+      "name": "Dimir House Guard",
+      "count": 1
+    },
+    {
+      "name": "Doom Blade",
+      "count": 1
+    },
+    {
+      "name": "Drossforge Bridge",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Fake Your Own Death",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Feign Death",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Fiery Cannonade",
+      "count": 1
+    },
+    {
+      "name": "Fire Diamond",
+      "count": 1
+    },
+    {
+      "name": "Flame Slash",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Fractured Powerstone",
+      "count": 1
+    },
+    {
+      "name": "Fungal Fortitude",
+      "count": 1
+    },
+    {
+      "name": "Geothermal Bog",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Guardian Idol",
+      "count": 1
+    },
+    {
+      "name": "Infernal Idol",
+      "count": 1
+    },
+    {
+      "name": "Kaya's Ghostform",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Marauding Blight-Priest",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 8
+    },
+    {
+      "name": "Nasty End",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Not Dead After All",
+      "count": 1
+    },
+    {
+      "name": "Oliphaunt",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Oubliette",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Lens",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Carnarium",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Return to Action",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Soldevi Adnate",
+      "count": 1
+    },
+    {
+      "name": "Star Compass",
+      "count": 1
+    },
+    {
+      "name": "Stirring Bard",
+      "count": 1
+    },
+    {
+      "name": "Sulfurous Blast",
+      "count": 1
+    },
+    {
+      "name": "Sulfurous Mire",
+      "count": 1
+    },
+    {
+      "name": "Supernatural Stamina",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 13
+    },
+    {
+      "name": "Swirling Sandstorm",
+      "count": 1
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "Terminate",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    },
+    {
+      "name": "Tramway Station",
+      "count": 1
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 1
+    },
+    {
+      "name": "Underdark Explorer",
+      "count": 1
+    },
+    {
+      "name": "Undying Evil",
+      "count": 1
+    },
+    {
+      "name": "Undying Malice",
+      "count": 1
+    },
+    {
+      "name": "Vicious Battlerager",
+      "count": 1
+    },
+    {
+      "name": "Victim of Night",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Viscera Seer",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cauldron",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Kardur, Doomscourge",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Blobby"
+  ],
+  "hash": "cdccb36ca17f7401",
+  "viewCount": 1514,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "B": 43,
+      "R": 16
+    },
+    "sourceCounts": {
+      "C": 1,
+      "B": 24,
+      "R": 17
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 13
+      },
+      {
+        "name": "Mountain",
+        "count": 8
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 80,
+      "totalCardCount": 80,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Oliphaunt"
+}

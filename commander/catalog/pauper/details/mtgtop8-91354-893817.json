@@ -1,0 +1,198 @@
+{
+  "id": "mtgtop8-91354-893817",
+  "format": "pauper",
+  "name": "Walls Combo",
+  "archetype": "Walls Combo",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Avenging Hunter",
+    "Axebane Guardian",
+    "Beastrider Vanguard",
+    "Bramble Wurm",
+    "Drift of Phantasms",
+    "Faerie Macabre",
+    "Forest",
+    "Freed from the Real",
+    "Galvanic Alchemist",
+    "Generous Ent",
+    "Gorilla Shaman",
+    "Lead the Stampede",
+    "Llanowar Elves",
+    "Masked Vandal",
+    "Orochi Leafcaller",
+    "Overgrown Battlement",
+    "Quirion Ranger",
+    "Reaping the Graves",
+    "Sagu Wildling",
+    "Saruli Caretaker",
+    "Secret Door",
+    "Shield-Wall Sentinel",
+    "Spore Frog",
+    "Tinder Wall",
+    "Tuktuk Rubblefort",
+    "Valakut Invoker",
+    "Winding Way"
+  ],
+  "event": "TheSideralWolf - tournament series: #4 @ La Casa dei Giochi (Milan, Italy)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91354&d=893817&f=PAU",
+  "mainboard": [
+    {
+      "name": "Axebane Guardian",
+      "count": 4
+    },
+    {
+      "name": "Beastrider Vanguard",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 3
+    },
+    {
+      "name": "Forest",
+      "count": 11
+    },
+    {
+      "name": "Freed from the Real",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Alchemist",
+      "count": 1
+    },
+    {
+      "name": "Generous Ent",
+      "count": 4
+    },
+    {
+      "name": "Lead the Stampede",
+      "count": 4
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 2
+    },
+    {
+      "name": "Orochi Leafcaller",
+      "count": 2
+    },
+    {
+      "name": "Overgrown Battlement",
+      "count": 4
+    },
+    {
+      "name": "Quirion Ranger",
+      "count": 4
+    },
+    {
+      "name": "Reaping the Graves",
+      "count": 1
+    },
+    {
+      "name": "Sagu Wildling",
+      "count": 2
+    },
+    {
+      "name": "Saruli Caretaker",
+      "count": 4
+    },
+    {
+      "name": "Secret Door",
+      "count": 1
+    },
+    {
+      "name": "Shield-Wall Sentinel",
+      "count": 3
+    },
+    {
+      "name": "Tinder Wall",
+      "count": 2
+    },
+    {
+      "name": "Tuktuk Rubblefort",
+      "count": 1
+    },
+    {
+      "name": "Valakut Invoker",
+      "count": 1
+    },
+    {
+      "name": "Winding Way",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Avenging Hunter",
+      "count": 3
+    },
+    {
+      "name": "Bramble Wurm",
+      "count": 4
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 2
+    },
+    {
+      "name": "Gorilla Shaman",
+      "count": 1
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 3
+    },
+    {
+      "name": "Spore Frog",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "cc9365753b0d8017",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 39,
+      "U": 6,
+      "B": 1,
+      "R": 2
+    },
+    "sourceCounts": {
+      "G": 11
+    },
+    "landCount": 11,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 11
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Generous Ent"
+}

@@ -1,0 +1,192 @@
+{
+  "id": "mtgtop8-90627-888026",
+  "format": "pioneer",
+  "name": "Ug Elves",
+  "archetype": "Ug Elves",
+  "colors": [
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ba Sing Se",
+    "Bushwhack",
+    "Cantankerous Keepers",
+    "Cavern of Souls",
+    "Collected Company",
+    "Craterhoof Behemoth",
+    "Dwynen's Elite",
+    "Elrond, Moon-Reader",
+    "Elven Passage",
+    "Elvish Archdruid",
+    "Elvish Mystic",
+    "Forest",
+    "Formidable Speaker",
+    "Heritage Reclamation",
+    "Imperious Perfect",
+    "Island",
+    "Llanowar Elves",
+    "Selfless Safewright",
+    "Sentinel of Lost Lore",
+    "Soul-Guide Lantern",
+    "Spell Pierce",
+    "Tyvar, the Pummeler",
+    "Virulent Emissary",
+    "Woodland Weavemaster"
+  ],
+  "event": "Weekly Event @ Redraft Store (Katowice, Poland)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90627&d=888026&f=PI",
+  "mainboard": [
+    {
+      "name": "Ba Sing Se",
+      "count": 1
+    },
+    {
+      "name": "Cantankerous Keepers",
+      "count": 4
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 4
+    },
+    {
+      "name": "Collected Company",
+      "count": 4
+    },
+    {
+      "name": "Craterhoof Behemoth",
+      "count": 1
+    },
+    {
+      "name": "Dwynen's Elite",
+      "count": 3
+    },
+    {
+      "name": "Elrond, Moon-Reader",
+      "count": 2
+    },
+    {
+      "name": "Elven Passage",
+      "count": 3
+    },
+    {
+      "name": "Elvish Archdruid",
+      "count": 4
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 12
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 2
+    },
+    {
+      "name": "Imperious Perfect",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 4
+    },
+    {
+      "name": "Selfless Safewright",
+      "count": 2
+    },
+    {
+      "name": "Tyvar, the Pummeler",
+      "count": 2
+    },
+    {
+      "name": "Woodland Weavemaster",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Bushwhack",
+      "count": 2
+    },
+    {
+      "name": "Heritage Reclamation",
+      "count": 2
+    },
+    {
+      "name": "Selfless Safewright",
+      "count": 1
+    },
+    {
+      "name": "Sentinel of Lost Lore",
+      "count": 1
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 3
+    },
+    {
+      "name": "Virulent Emissary",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "8d1dc7e346b39b1c",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 47,
+      "U": 2
+    },
+    "sourceCounts": {
+      "G": 13,
+      "U": 1
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 12
+      },
+      {
+        "name": "Cavern of Souls",
+        "count": 4
+      },
+      {
+        "name": "Elven Passage",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Craterhoof Behemoth"
+}

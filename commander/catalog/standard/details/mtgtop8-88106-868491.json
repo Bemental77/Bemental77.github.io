@@ -1,0 +1,219 @@
+{
+  "id": "mtgtop8-88106-868491",
+  "format": "standard",
+  "name": "Izzet Prowess",
+  "archetype": "Izzet Prowess",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Annul",
+    "Boomerang Basics",
+    "Broadside Barrage",
+    "Burst Lightning",
+    "Colorstorm Stallion",
+    "Drake Hatcher",
+    "Eddymurk Crab",
+    "Flow State",
+    "Get Out",
+    "Impractical Joke",
+    "Into the Flood Maw",
+    "Island",
+    "Multiversal Passage",
+    "Negate",
+    "Opt",
+    "Pyroclasm",
+    "Ral, Crackling Wit",
+    "Riverpyre Verge",
+    "Roaring Furnace / Steaming Sauna",
+    "Sear",
+    "Slagstorm",
+    "Sleight of Hand",
+    "Slickshot Show-Off",
+    "Soul-Guide Lantern",
+    "Spell Pierce",
+    "Spirebluff Canal",
+    "Steam Vents",
+    "Stormchaser's Talent",
+    "Vibrant Outburst"
+  ],
+  "event": "MTGO Showcase Challenge",
+  "date": "",
+  "placement": 10,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=88106&d=868491&f=ST",
+  "mainboard": [
+    {
+      "name": "Boomerang Basics",
+      "count": 4
+    },
+    {
+      "name": "Burst Lightning",
+      "count": 4
+    },
+    {
+      "name": "Colorstorm Stallion",
+      "count": 2
+    },
+    {
+      "name": "Drake Hatcher",
+      "count": 1
+    },
+    {
+      "name": "Eddymurk Crab",
+      "count": 3
+    },
+    {
+      "name": "Flow State",
+      "count": 4
+    },
+    {
+      "name": "Impractical Joke",
+      "count": 1
+    },
+    {
+      "name": "Into the Flood Maw",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 7
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 2
+    },
+    {
+      "name": "Opt",
+      "count": 4
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 4
+    },
+    {
+      "name": "Roaring Furnace / Steaming Sauna",
+      "count": 1
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 4
+    },
+    {
+      "name": "Slickshot Show-Off",
+      "count": 4
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Stormchaser's Talent",
+      "count": 4
+    },
+    {
+      "name": "Vibrant Outburst",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 1
+    },
+    {
+      "name": "Broadside Barrage",
+      "count": 1
+    },
+    {
+      "name": "Eddymurk Crab",
+      "count": 1
+    },
+    {
+      "name": "Get Out",
+      "count": 2
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Pyroclasm",
+      "count": 1
+    },
+    {
+      "name": "Ral, Crackling Wit",
+      "count": 2
+    },
+    {
+      "name": "Sear",
+      "count": 1
+    },
+    {
+      "name": "Slagstorm",
+      "count": 1
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "8c79036ac0e9dbd0",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 34,
+      "R": 13
+    },
+    "sourceCounts": {
+      "U": 19,
+      "R": 12
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 7
+      },
+      {
+        "name": "Riverpyre Verge",
+        "count": 4
+      },
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-card-artifact+local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Eddymurk Crab"
+}

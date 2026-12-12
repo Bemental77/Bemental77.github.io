@@ -1,0 +1,220 @@
+{
+  "id": "mtgtop8-90795-889442",
+  "format": "pioneer",
+  "name": "UW Lotus Control",
+  "archetype": "UW Lotus Control",
+  "colors": [
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Castle Ardenvale",
+    "Chandra, Awakened Inferno",
+    "Defabricate",
+    "Discontinuity",
+    "Dovin's Veto",
+    "Dream Trawler",
+    "Eiganjo, Seat of the Empire",
+    "Farewell",
+    "Fountainport",
+    "Get Lost",
+    "Hall of Storm Giants",
+    "Hallowed Fountain",
+    "Hengegate Pathway",
+    "High Noon",
+    "Impulse",
+    "Island",
+    "Leyline of Sanctity",
+    "Lotus Field",
+    "March of Otherworldly Light",
+    "Memory Deluge",
+    "Otawara, Soaring City",
+    "Pinnacle Starcage",
+    "Plains",
+    "Rest in Peace",
+    "Shark Typhoon",
+    "Strict Proctor",
+    "Teferi, Hero of Dominaria",
+    "Temple of Enlightenment",
+    "Thespian's Stage"
+  ],
+  "event": "Event @ Club Another World (Minsk, Belarus)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90795&d=889442&f=PI",
+  "mainboard": [
+    {
+      "name": "Castle Ardenvale",
+      "count": 1
+    },
+    {
+      "name": "Defabricate",
+      "count": 1
+    },
+    {
+      "name": "Discontinuity",
+      "count": 3
+    },
+    {
+      "name": "Dream Trawler",
+      "count": 2
+    },
+    {
+      "name": "Eiganjo, Seat of the Empire",
+      "count": 1
+    },
+    {
+      "name": "Farewell",
+      "count": 3
+    },
+    {
+      "name": "Fountainport",
+      "count": 1
+    },
+    {
+      "name": "Get Lost",
+      "count": 3
+    },
+    {
+      "name": "Hall of Storm Giants",
+      "count": 1
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 4
+    },
+    {
+      "name": "Hengegate Pathway",
+      "count": 4
+    },
+    {
+      "name": "Impulse",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Lotus Field",
+      "count": 4
+    },
+    {
+      "name": "March of Otherworldly Light",
+      "count": 3
+    },
+    {
+      "name": "Memory Deluge",
+      "count": 3
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Pinnacle Starcage",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Shark Typhoon",
+      "count": 3
+    },
+    {
+      "name": "Strict Proctor",
+      "count": 4
+    },
+    {
+      "name": "Teferi, Hero of Dominaria",
+      "count": 3
+    },
+    {
+      "name": "Temple of Enlightenment",
+      "count": 4
+    },
+    {
+      "name": "Thespian's Stage",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Chandra, Awakened Inferno",
+      "count": 1
+    },
+    {
+      "name": "Dovin's Veto",
+      "count": 3
+    },
+    {
+      "name": "High Noon",
+      "count": 3
+    },
+    {
+      "name": "Leyline of Sanctity",
+      "count": 4
+    },
+    {
+      "name": "Pinnacle Starcage",
+      "count": 1
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "24dccae4a56ea4b2",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 29,
+      "W": 27
+    },
+    "sourceCounts": {
+      "W": 16,
+      "C": 4,
+      "U": 15
+    },
+    "landCount": 27,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Hallowed Fountain",
+        "count": 4
+      },
+      {
+        "name": "Hengegate Pathway",
+        "count": 4
+      },
+      {
+        "name": "Lotus Field",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Discontinuity"
+}

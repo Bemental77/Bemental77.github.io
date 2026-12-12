@@ -1,0 +1,221 @@
+{
+  "id": "mtgtop8-91413-894290",
+  "format": "legacy",
+  "name": "Boros Aggro",
+  "archetype": "Boros Aggro",
+  "colors": [
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ajani, Nacatl Pariah",
+    "Amped Raptor",
+    "Angel's Grace",
+    "Arid Mesa",
+    "Deafening Silence",
+    "Disruptor Flute",
+    "Elegant Parlor",
+    "Enlightened Confidant",
+    "Goblin Bombardment",
+    "Guide of Souls",
+    "Karakas",
+    "Lazotep Quarry",
+    "Marsh Flats",
+    "Ocelot Pride",
+    "Phlage, Titan of Fire's Fury",
+    "Plateau",
+    "Price of Progress",
+    "Pyroblast",
+    "Samut, Hazoret's Champion",
+    "Sand Scout",
+    "Snow-Covered Mountain",
+    "Snow-Covered Plains",
+    "Static Prison",
+    "Sunbaked Canyon",
+    "Surgical Extraction",
+    "Swords to Plowshares",
+    "Voice of Victory",
+    "Wasteland",
+    "Windswept Heath",
+    "Wrath of the Skies"
+  ],
+  "event": "Reality Fracture Booster Box Contest @ Osu (Japan)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91413&d=894290&f=LE",
+  "mainboard": [
+    {
+      "name": "Ajani, Nacatl Pariah",
+      "count": 4
+    },
+    {
+      "name": "Amped Raptor",
+      "count": 4
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 4
+    },
+    {
+      "name": "Elegant Parlor",
+      "count": 1
+    },
+    {
+      "name": "Enlightened Confidant",
+      "count": 2
+    },
+    {
+      "name": "Goblin Bombardment",
+      "count": 3
+    },
+    {
+      "name": "Guide of Souls",
+      "count": 4
+    },
+    {
+      "name": "Karakas",
+      "count": 2
+    },
+    {
+      "name": "Lazotep Quarry",
+      "count": 2
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 2
+    },
+    {
+      "name": "Ocelot Pride",
+      "count": 4
+    },
+    {
+      "name": "Phlage, Titan of Fire's Fury",
+      "count": 1
+    },
+    {
+      "name": "Plateau",
+      "count": 2
+    },
+    {
+      "name": "Samut, Hazoret's Champion",
+      "count": 2
+    },
+    {
+      "name": "Sand Scout",
+      "count": 2
+    },
+    {
+      "name": "Snow-Covered Mountain",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Plains",
+      "count": 2
+    },
+    {
+      "name": "Static Prison",
+      "count": 2
+    },
+    {
+      "name": "Sunbaked Canyon",
+      "count": 2
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 4
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 4
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Angel's Grace",
+      "count": 2
+    },
+    {
+      "name": "Deafening Silence",
+      "count": 3
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 2
+    },
+    {
+      "name": "Price of Progress",
+      "count": 2
+    },
+    {
+      "name": "Pyroblast",
+      "count": 2
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 2
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "7e750c31bf6a9e63",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 27,
+      "R": 10
+    },
+    "sourceCounts": {
+      "R": 6,
+      "W": 9,
+      "C": 4
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Arid Mesa",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      },
+      {
+        "name": "Karakas",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Phlage, Titan of Fire's Fury"
+}

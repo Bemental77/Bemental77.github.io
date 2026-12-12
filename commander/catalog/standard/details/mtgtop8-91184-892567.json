@@ -1,0 +1,212 @@
+{
+  "id": "mtgtop8-91184-892567",
+  "format": "standard",
+  "name": "UW Control",
+  "archetype": "UW Control",
+  "colors": [
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Annul",
+    "Captain Marvel, Earth's Protector",
+    "Clarion Conqueror",
+    "Consult the Star Charts",
+    "Day of Judgment",
+    "Disdainful Stroke",
+    "Emeritus of Ideation",
+    "Erode",
+    "Flashfreeze",
+    "Floodfarm Verge",
+    "Get Lost",
+    "Hallowed Fountain",
+    "Island",
+    "Meticulous Archive",
+    "Negate",
+    "No More Lies",
+    "Petrified Hamlet",
+    "Pinnacle Starcage",
+    "Plains",
+    "Rest in Peace",
+    "Riverchurn Monument",
+    "Seam Rip",
+    "Spell Snare",
+    "Stock Up",
+    "Temple of Enlightenment",
+    "Three Steps Ahead",
+    "Wan Shi Tong, Librarian"
+  ],
+  "event": "MTGO Challenge 16",
+  "date": "2026-09-23",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91184&d=892567&f=ST",
+  "mainboard": [
+    {
+      "name": "Consult the Star Charts",
+      "count": 4
+    },
+    {
+      "name": "Day of Judgment",
+      "count": 3
+    },
+    {
+      "name": "Emeritus of Ideation",
+      "count": 2
+    },
+    {
+      "name": "Erode",
+      "count": 2
+    },
+    {
+      "name": "Floodfarm Verge",
+      "count": 4
+    },
+    {
+      "name": "Get Lost",
+      "count": 4
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 5
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 4
+    },
+    {
+      "name": "No More Lies",
+      "count": 4
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 4
+    },
+    {
+      "name": "Pinnacle Starcage",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 4
+    },
+    {
+      "name": "Riverchurn Monument",
+      "count": 1
+    },
+    {
+      "name": "Seam Rip",
+      "count": 4
+    },
+    {
+      "name": "Stock Up",
+      "count": 4
+    },
+    {
+      "name": "Temple of Enlightenment",
+      "count": 2
+    },
+    {
+      "name": "Three Steps Ahead",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 1
+    },
+    {
+      "name": "Captain Marvel, Earth's Protector",
+      "count": 2
+    },
+    {
+      "name": "Clarion Conqueror",
+      "count": 2
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Erode",
+      "count": 1
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 2
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 2
+    },
+    {
+      "name": "Spell Snare",
+      "count": 1
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "78246ae5fafe3270",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 22,
+      "W": 24
+    },
+    "sourceCounts": {
+      "U": 19,
+      "W": 18,
+      "C": 4
+    },
+    "landCount": 27,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 5
+      },
+      {
+        "name": "Floodfarm Verge",
+        "count": 4
+      },
+      {
+        "name": "Hallowed Fountain",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Emeritus of Ideation"
+}

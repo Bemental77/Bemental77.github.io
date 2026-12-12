@@ -1,0 +1,482 @@
+{
+  "id": "archidekt-3760368",
+  "format": "paupercommander",
+  "name": "Imoti, Celebrant of Bounty Pauper EDH (pEDH)",
+  "archetype": "Imoti, Celebrant of Bounty Pauper EDH (pEDH)",
+  "colors": [
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aethersnipe",
+    "Annoyed Altisaur",
+    "Arbor Elf",
+    "Ash Barrens",
+    "Azure Fleet Admiral",
+    "Bant Panorama",
+    "Brainstorm",
+    "Broken Fall",
+    "Canal Courier",
+    "Coiling Oracle",
+    "Command Tower",
+    "Commander's Sphere",
+    "Cultivate",
+    "Devoted Druid",
+    "Dread Linnorm",
+    "Elvish Aberration",
+    "Elvish Mystic",
+    "Errant Ephemeron",
+    "Evolving Wilds",
+    "Explore",
+    "Fierce Empath",
+    "Flight of Fancy",
+    "Forceful Denial",
+    "Forest",
+    "Fyndhorn Elves",
+    "Gaea's Touch",
+    "Greater Sandwurm",
+    "Growth Spiral",
+    "Halimar Depths",
+    "Hand of Emrakul",
+    "Haunted Fengraf",
+    "Ilysian Caryatid",
+    "Imoti, Celebrant of Bounty",
+    "Island",
+    "Krosan Drover",
+    "Llanowar Visionary",
+    "Lonely Sandbar",
+    "Maelstrom Colossus",
+    "Mirrorshell Crab",
+    "Mulldrifter",
+    "Murasa Behemoth",
+    "Mystic Sanctuary",
+    "Natural Reclamation",
+    "Nimbleclaw Adept",
+    "Ponder",
+    "Priest of Titania",
+    "Quandrix Campus",
+    "Quicksand",
+    "Ram Through",
+    "Rampant Growth",
+    "Ravenform",
+    "Resculpt",
+    "Rimewood Falls",
+    "Run Ashore",
+    "Rush of Knowledge",
+    "Sakura-Tribe Elder",
+    "Scour from Existence",
+    "Shoreline Ranger",
+    "Simic Growth Chamber",
+    "Simic Guildgate",
+    "Soul Read",
+    "Spectral Hunt-Caller",
+    "Spidersilk Armor",
+    "Spire Golem",
+    "Spore Frog",
+    "Tangle Golem",
+    "Tangled Islet",
+    "Tanglepool Bridge",
+    "Terramorphic Expanse",
+    "Thornwood Falls",
+    "Three Visits",
+    "Thundering Tanadon",
+    "Tolarian Terror",
+    "Tranquil Thicket",
+    "Treasure Cruise",
+    "Ulamog's Crusher",
+    "Utopia Sprawl",
+    "Vines of Vastwood",
+    "Wellwisher",
+    "Whispersilk Cloak",
+    "Wildheart Invoker",
+    "Wretched Gryff"
+  ],
+  "event": "Archidekt",
+  "date": "2025-04-17",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/3760368",
+  "mainboard": [
+    {
+      "name": "Aethersnipe",
+      "count": 1
+    },
+    {
+      "name": "Annoyed Altisaur",
+      "count": 1
+    },
+    {
+      "name": "Arbor Elf",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Azure Fleet Admiral",
+      "count": 1
+    },
+    {
+      "name": "Bant Panorama",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Broken Fall",
+      "count": 1
+    },
+    {
+      "name": "Canal Courier",
+      "count": 1
+    },
+    {
+      "name": "Coiling Oracle",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Devoted Druid",
+      "count": 1
+    },
+    {
+      "name": "Dread Linnorm",
+      "count": 1
+    },
+    {
+      "name": "Elvish Aberration",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Errant Ephemeron",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Explore",
+      "count": 1
+    },
+    {
+      "name": "Fierce Empath",
+      "count": 1
+    },
+    {
+      "name": "Flight of Fancy",
+      "count": 1
+    },
+    {
+      "name": "Forceful Denial",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 12
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Touch",
+      "count": 1
+    },
+    {
+      "name": "Greater Sandwurm",
+      "count": 1
+    },
+    {
+      "name": "Growth Spiral",
+      "count": 1
+    },
+    {
+      "name": "Halimar Depths",
+      "count": 1
+    },
+    {
+      "name": "Hand of Emrakul",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Ilysian Caryatid",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 8
+    },
+    {
+      "name": "Krosan Drover",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Visionary",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Maelstrom Colossus",
+      "count": 1
+    },
+    {
+      "name": "Mirrorshell Crab",
+      "count": 1
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 1
+    },
+    {
+      "name": "Murasa Behemoth",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Natural Reclamation",
+      "count": 1
+    },
+    {
+      "name": "Nimbleclaw Adept",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Priest of Titania",
+      "count": 1
+    },
+    {
+      "name": "Quandrix Campus",
+      "count": 1
+    },
+    {
+      "name": "Quicksand",
+      "count": 1
+    },
+    {
+      "name": "Ram Through",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Ravenform",
+      "count": 1
+    },
+    {
+      "name": "Resculpt",
+      "count": 1
+    },
+    {
+      "name": "Rimewood Falls",
+      "count": 1
+    },
+    {
+      "name": "Run Ashore",
+      "count": 1
+    },
+    {
+      "name": "Rush of Knowledge",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Scour from Existence",
+      "count": 1
+    },
+    {
+      "name": "Shoreline Ranger",
+      "count": 1
+    },
+    {
+      "name": "Simic Growth Chamber",
+      "count": 1
+    },
+    {
+      "name": "Simic Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Soul Read",
+      "count": 1
+    },
+    {
+      "name": "Spectral Hunt-Caller",
+      "count": 1
+    },
+    {
+      "name": "Spidersilk Armor",
+      "count": 1
+    },
+    {
+      "name": "Spire Golem",
+      "count": 1
+    },
+    {
+      "name": "Spore Frog",
+      "count": 1
+    },
+    {
+      "name": "Tangle Golem",
+      "count": 1
+    },
+    {
+      "name": "Tangled Islet",
+      "count": 1
+    },
+    {
+      "name": "Tanglepool Bridge",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thornwood Falls",
+      "count": 1
+    },
+    {
+      "name": "Three Visits",
+      "count": 1
+    },
+    {
+      "name": "Thundering Tanadon",
+      "count": 1
+    },
+    {
+      "name": "Tolarian Terror",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Ulamog's Crusher",
+      "count": 1
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 1
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 1
+    },
+    {
+      "name": "Wellwisher",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Wildheart Invoker",
+      "count": 1
+    },
+    {
+      "name": "Wretched Gryff",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Imoti, Celebrant of Bounty",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by mnuk90"
+  ],
+  "hash": "87c53285f24c5edf",
+  "viewCount": 1258,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 24,
+      "G": 40
+    },
+    "sourceCounts": {
+      "C": 4,
+      "G": 20,
+      "U": 18
+    },
+    "landCount": 38,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 12
+      },
+      {
+        "name": "Island",
+        "count": 8
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 81,
+      "totalCardCount": 81,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Hand of Emrakul"
+}

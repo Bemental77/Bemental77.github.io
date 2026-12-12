@@ -1,0 +1,212 @@
+{
+  "id": "mtgtop8-91220-892820",
+  "format": "legacy",
+  "name": "Oops, All Spells!",
+  "archetype": "Oops, All Spells!",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Agadeem's Awakening",
+    "Balustrade Spy",
+    "Boggart Trawler",
+    "Bridge from Below",
+    "Cabal Ritual",
+    "Cabal Therapy",
+    "Chrome Mox",
+    "Dark Ritual",
+    "Destroy the Evidence",
+    "Disciple of Freyalise",
+    "Disruptive Stormbrood",
+    "Dread Return",
+    "Elvish Spirit Guide",
+    "Fell the Profane",
+    "Force of Vigor",
+    "Foundation Breaker",
+    "Jack-o'-Lantern",
+    "Leyline of Sanctity",
+    "Lively Dirge",
+    "Lotus Petal",
+    "Memory's Journey",
+    "Narcomoeba",
+    "Pact of Negation",
+    "Poxwalkers",
+    "Reanimate",
+    "Simian Spirit Guide",
+    "Summoner's Pact",
+    "Thassa's Oracle",
+    "Thoughtseize",
+    "Wild Cantor"
+  ],
+  "event": "Charlotte League Season 3 Week 12 @ Parker Banner Kent Wayne (Cornelius, NC)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91220&d=892820&f=LE",
+  "mainboard": [
+    {
+      "name": "Agadeem's Awakening",
+      "count": 2
+    },
+    {
+      "name": "Balustrade Spy",
+      "count": 4
+    },
+    {
+      "name": "Boggart Trawler",
+      "count": 4
+    },
+    {
+      "name": "Bridge from Below",
+      "count": 1
+    },
+    {
+      "name": "Cabal Ritual",
+      "count": 4
+    },
+    {
+      "name": "Cabal Therapy",
+      "count": 2
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 3
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 4
+    },
+    {
+      "name": "Destroy the Evidence",
+      "count": 2
+    },
+    {
+      "name": "Disciple of Freyalise",
+      "count": 1
+    },
+    {
+      "name": "Dread Return",
+      "count": 1
+    },
+    {
+      "name": "Elvish Spirit Guide",
+      "count": 4
+    },
+    {
+      "name": "Fell the Profane",
+      "count": 1
+    },
+    {
+      "name": "Jack-o'-Lantern",
+      "count": 1
+    },
+    {
+      "name": "Lively Dirge",
+      "count": 3
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Memory's Journey",
+      "count": 1
+    },
+    {
+      "name": "Narcomoeba",
+      "count": 3
+    },
+    {
+      "name": "Pact of Negation",
+      "count": 4
+    },
+    {
+      "name": "Poxwalkers",
+      "count": 1
+    },
+    {
+      "name": "Reanimate",
+      "count": 1
+    },
+    {
+      "name": "Simian Spirit Guide",
+      "count": 4
+    },
+    {
+      "name": "Summoner's Pact",
+      "count": 4
+    },
+    {
+      "name": "Thassa's Oracle",
+      "count": 1
+    },
+    {
+      "name": "Wild Cantor",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Disciple of Freyalise",
+      "count": 2
+    },
+    {
+      "name": "Disruptive Stormbrood",
+      "count": 1
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 4
+    },
+    {
+      "name": "Foundation Breaker",
+      "count": 1
+    },
+    {
+      "name": "Leyline of Sanctity",
+      "count": 4
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "52960ac9a50ed712",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 38,
+      "G": 8,
+      "U": 6,
+      "R": 5
+    },
+    "sourceCounts": {},
+    "landCount": 0,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 25,
+      "totalCardCount": 25,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Disciple of Freyalise"
+}

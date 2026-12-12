@@ -1,0 +1,505 @@
+{
+  "id": "mtgtop8-89166-876730",
+  "format": "commander",
+  "name": "Yawgmoth, Thran Physician",
+  "archetype": "Yawgmoth, Thran Physician",
+  "colors": [
+    "B",
+    "C"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Tomb",
+    "Arcane Signet",
+    "Blast Zone",
+    "Blight Mound",
+    "Blood Artist",
+    "Bridge from Below",
+    "Butcher Ghoul",
+    "Cabal Ritual",
+    "Carnival of Souls",
+    "Cavern of Souls",
+    "Chrome Mox",
+    "City of Traitors",
+    "Clown Car",
+    "Culling the Weak",
+    "Dark Ritual",
+    "Dauthi Voidwalker",
+    "Deathgreeter",
+    "Deepwood Legate",
+    "Demonic Tutor",
+    "Dismember",
+    "Entomb",
+    "Evernight Shade",
+    "Forsaken Miner",
+    "Gemstone Caverns",
+    "Genesis Chamber",
+    "Geralf's Messenger",
+    "Golgari Thug",
+    "Greedy Freebooter",
+    "Grief",
+    "Hancock, Ghoulish Mayor",
+    "Imperial Seal",
+    "Infestation Sage",
+    "Jet Medallion",
+    "K'rrik, Son of Yawgmoth",
+    "Lake of the Dead",
+    "Lion's Eye Diamond",
+    "Lotus Petal",
+    "Mana Vault",
+    "Markov Baron",
+    "Master of Dark Rites",
+    "Memnite",
+    "Mox Amber",
+    "Mox Diamond",
+    "Mox Opal",
+    "Myr Moonvessel",
+    "Nest of Scarabs",
+    "Nested Shambler",
+    "Nether Traitor",
+    "Nezumi Linkbreaker",
+    "Nine-Lives Familiar",
+    "Nykthos, Shrine to Nyx",
+    "Ophiomancer",
+    "Orcish Bowmasters",
+    "Ornithopter",
+    "Pawn of Ulamog",
+    "Phyrexian Altar",
+    "Phyrexian Tower",
+    "Phyrexian Walker",
+    "Pitiless Plunderer",
+    "Postmortem Lunge",
+    "Priest of Gix",
+    "Reanimate",
+    "Sacrifice",
+    "Sephiroth, Fabled SOLDIER",
+    "Shambling Ghast",
+    "Sheoldred, the Apocalypse",
+    "Shield Sphere",
+    "Sifter of Skulls",
+    "Sol Ring",
+    "Songs of the Damned",
+    "Springleaf Drum",
+    "Susurian Voidborn",
+    "Swamp",
+    "Talon Gates of Madara",
+    "Tezzeret, Cruel Captain",
+    "Treacherous Pit-Dweller",
+    "Unearth",
+    "Unmarked Grave",
+    "Urborg, Tomb of Yawgmoth",
+    "Urza's Saga",
+    "Vampiric Tutor",
+    "Vault of Whispers",
+    "Vengeful Bloodwitch",
+    "Vexing Bauble",
+    "Warren Soultrader",
+    "Wriggling Grub",
+    "Yawgmoth, Thran Physician",
+    "Zulaport Cutthroat"
+  ],
+  "event": "$20,000 cEDH Invitational Qualifier #3 @ Charlies Collectible Show (Houston, TX)",
+  "date": "",
+  "placement": 17,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89166&d=876730&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Blast Zone",
+      "count": 1
+    },
+    {
+      "name": "Blight Mound",
+      "count": 1
+    },
+    {
+      "name": "Blood Artist",
+      "count": 1
+    },
+    {
+      "name": "Bridge from Below",
+      "count": 1
+    },
+    {
+      "name": "Butcher Ghoul",
+      "count": 1
+    },
+    {
+      "name": "Cabal Ritual",
+      "count": 1
+    },
+    {
+      "name": "Carnival of Souls",
+      "count": 1
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "City of Traitors",
+      "count": 1
+    },
+    {
+      "name": "Clown Car",
+      "count": 1
+    },
+    {
+      "name": "Culling the Weak",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Dauthi Voidwalker",
+      "count": 1
+    },
+    {
+      "name": "Deathgreeter",
+      "count": 1
+    },
+    {
+      "name": "Deepwood Legate",
+      "count": 1
+    },
+    {
+      "name": "Demonic Tutor",
+      "count": 1
+    },
+    {
+      "name": "Dismember",
+      "count": 1
+    },
+    {
+      "name": "Entomb",
+      "count": 1
+    },
+    {
+      "name": "Evernight Shade",
+      "count": 1
+    },
+    {
+      "name": "Forsaken Miner",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Genesis Chamber",
+      "count": 1
+    },
+    {
+      "name": "Geralf's Messenger",
+      "count": 1
+    },
+    {
+      "name": "Golgari Thug",
+      "count": 1
+    },
+    {
+      "name": "Greedy Freebooter",
+      "count": 1
+    },
+    {
+      "name": "Grief",
+      "count": 1
+    },
+    {
+      "name": "Hancock, Ghoulish Mayor",
+      "count": 1
+    },
+    {
+      "name": "Imperial Seal",
+      "count": 1
+    },
+    {
+      "name": "Infestation Sage",
+      "count": 1
+    },
+    {
+      "name": "Jet Medallion",
+      "count": 1
+    },
+    {
+      "name": "K'rrik, Son of Yawgmoth",
+      "count": 1
+    },
+    {
+      "name": "Lake of the Dead",
+      "count": 1
+    },
+    {
+      "name": "Lion's Eye Diamond",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Markov Baron",
+      "count": 1
+    },
+    {
+      "name": "Master of Dark Rites",
+      "count": 1
+    },
+    {
+      "name": "Memnite",
+      "count": 1
+    },
+    {
+      "name": "Mox Amber",
+      "count": 1
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 1
+    },
+    {
+      "name": "Myr Moonvessel",
+      "count": 1
+    },
+    {
+      "name": "Nest of Scarabs",
+      "count": 1
+    },
+    {
+      "name": "Nested Shambler",
+      "count": 1
+    },
+    {
+      "name": "Nether Traitor",
+      "count": 1
+    },
+    {
+      "name": "Nezumi Linkbreaker",
+      "count": 1
+    },
+    {
+      "name": "Nine-Lives Familiar",
+      "count": 1
+    },
+    {
+      "name": "Nykthos, Shrine to Nyx",
+      "count": 1
+    },
+    {
+      "name": "Ophiomancer",
+      "count": 1
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter",
+      "count": 1
+    },
+    {
+      "name": "Pawn of Ulamog",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Altar",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Tower",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Walker",
+      "count": 1
+    },
+    {
+      "name": "Pitiless Plunderer",
+      "count": 1
+    },
+    {
+      "name": "Postmortem Lunge",
+      "count": 1
+    },
+    {
+      "name": "Priest of Gix",
+      "count": 1
+    },
+    {
+      "name": "Reanimate",
+      "count": 1
+    },
+    {
+      "name": "Sacrifice",
+      "count": 1
+    },
+    {
+      "name": "Sephiroth, Fabled SOLDIER",
+      "count": 1
+    },
+    {
+      "name": "Shambling Ghast",
+      "count": 1
+    },
+    {
+      "name": "Sheoldred, the Apocalypse",
+      "count": 1
+    },
+    {
+      "name": "Shield Sphere",
+      "count": 1
+    },
+    {
+      "name": "Sifter of Skulls",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Songs of the Damned",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Susurian Voidborn",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 13
+    },
+    {
+      "name": "Talon Gates of Madara",
+      "count": 1
+    },
+    {
+      "name": "Tezzeret, Cruel Captain",
+      "count": 1
+    },
+    {
+      "name": "Treacherous Pit-Dweller",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Unmarked Grave",
+      "count": 1
+    },
+    {
+      "name": "Urborg, Tomb of Yawgmoth",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Vampiric Tutor",
+      "count": 1
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 1
+    },
+    {
+      "name": "Vengeful Bloodwitch",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    },
+    {
+      "name": "Warren Soultrader",
+      "count": 1
+    },
+    {
+      "name": "Wriggling Grub",
+      "count": 1
+    },
+    {
+      "name": "Zulaport Cutthroat",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Yawgmoth, Thran Physician",
+      "count": 1
+    }
+  ],
+  "tags": [],
+  "hash": "a634a048d0544072",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C"
+    ],
+    "pipCounts": {
+      "B": 67
+    },
+    "sourceCounts": {
+      "C": 5,
+      "B": 17
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 13
+      },
+      {
+        "name": "Ancient Tomb",
+        "count": 1
+      },
+      {
+        "name": "Blast Zone",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 87,
+      "totalCardCount": 87,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "K'rrik, Son of Yawgmoth"
+}

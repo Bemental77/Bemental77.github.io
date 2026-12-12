@@ -1,0 +1,227 @@
+{
+  "id": "mtgtop8-91033-891368",
+  "format": "standard",
+  "name": "Boros Dragons",
+  "archetype": "Boros Dragons",
+  "colors": [
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Bonehoard Dracosaur",
+    "Burst Lightning",
+    "Cavern of Souls",
+    "Clarion Conqueror",
+    "Cori Mountain Monastery",
+    "Dawn's Truce",
+    "Desolation of Smaug",
+    "Doorkeeper Thrull",
+    "Dragonhawk, Fate's Tempest",
+    "Fire Magic",
+    "Get Lost",
+    "High Noon",
+    "Inspiring Vantage",
+    "Maelstrom of the Spirit Dragon",
+    "Magmatic Hellkite",
+    "Momo, Friendly Flier",
+    "Mountain",
+    "Multiversal Passage",
+    "Nova Hellkite",
+    "Plains",
+    "Practiced Offense",
+    "Rest in Peace",
+    "Sacred Foundry",
+    "Sarkhan, Dragon Ascendant",
+    "Seam Rip",
+    "Smaug the Magnificent",
+    "Sunbillow Verge",
+    "Sundown Pass",
+    "The Legend of Roku",
+    "Twinmaw Stormbrood",
+    "Voice of Victory"
+  ],
+  "event": "RCQ @ Over the Board (Rossville, IN)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91033&d=891368&f=ST",
+  "mainboard": [
+    {
+      "name": "Burst Lightning",
+      "count": 3
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 2
+    },
+    {
+      "name": "Clarion Conqueror",
+      "count": 4
+    },
+    {
+      "name": "Cori Mountain Monastery",
+      "count": 1
+    },
+    {
+      "name": "Dragonhawk, Fate's Tempest",
+      "count": 1
+    },
+    {
+      "name": "Get Lost",
+      "count": 2
+    },
+    {
+      "name": "Inspiring Vantage",
+      "count": 4
+    },
+    {
+      "name": "Maelstrom of the Spirit Dragon",
+      "count": 3
+    },
+    {
+      "name": "Magmatic Hellkite",
+      "count": 4
+    },
+    {
+      "name": "Momo, Friendly Flier",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 3
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 1
+    },
+    {
+      "name": "Nova Hellkite",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Practiced Offense",
+      "count": 1
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 4
+    },
+    {
+      "name": "Sarkhan, Dragon Ascendant",
+      "count": 4
+    },
+    {
+      "name": "Smaug the Magnificent",
+      "count": 3
+    },
+    {
+      "name": "Sunbillow Verge",
+      "count": 4
+    },
+    {
+      "name": "Sundown Pass",
+      "count": 1
+    },
+    {
+      "name": "Twinmaw Stormbrood",
+      "count": 2
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Bonehoard Dracosaur",
+      "count": 1
+    },
+    {
+      "name": "Dawn's Truce",
+      "count": 2
+    },
+    {
+      "name": "Desolation of Smaug",
+      "count": 1
+    },
+    {
+      "name": "Doorkeeper Thrull",
+      "count": 2
+    },
+    {
+      "name": "Fire Magic",
+      "count": 1
+    },
+    {
+      "name": "Get Lost",
+      "count": 1
+    },
+    {
+      "name": "High Noon",
+      "count": 1
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 3
+    },
+    {
+      "name": "Seam Rip",
+      "count": 2
+    },
+    {
+      "name": "The Legend of Roku",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "885843e865a1bcf1",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 33,
+      "W": 17
+    },
+    "sourceCounts": {
+      "R": 17,
+      "W": 14
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Inspiring Vantage",
+        "count": 4
+      },
+      {
+        "name": "Sacred Foundry",
+        "count": 4
+      },
+      {
+        "name": "Sunbillow Verge",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Twinmaw Stormbrood"
+}

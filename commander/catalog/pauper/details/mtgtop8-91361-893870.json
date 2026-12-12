@@ -1,0 +1,216 @@
+{
+  "id": "mtgtop8-91361-893870",
+  "format": "pauper",
+  "name": "Grixis Affinity",
+  "archetype": "Grixis Affinity",
+  "colors": [
+    "B",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Black Mage's Rod",
+    "Blood Fountain",
+    "Blue Elemental Blast",
+    "Cast into the Fire",
+    "Drossforge Bridge",
+    "Extract a Confession",
+    "Fanatical Offering",
+    "Galvanic Blast",
+    "Great Furnace",
+    "Hydroblast",
+    "Ichor Wellspring",
+    "Krark-Clan Shaman",
+    "Makeshift Munitions",
+    "Mistvault Bridge",
+    "Myr Enforcer",
+    "Nihil Spellbomb",
+    "Pyroblast",
+    "Reckoner's Bargain",
+    "Red Elemental Blast",
+    "Refurbished Familiar",
+    "Seat of the Synod",
+    "Sewer-veillance Cam",
+    "Silverbluff Bridge",
+    "Swamp",
+    "Thoughtcast",
+    "Toxin Analysis",
+    "Unexpected Fangs",
+    "Vault of Whispers"
+  ],
+  "event": "Liga Granada Otoño 3ª Jornada @ War Lotus (Granada, Spain)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91361&d=893870&f=PAU",
+  "mainboard": [
+    {
+      "name": "Black Mage's Rod",
+      "count": 2
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 3
+    },
+    {
+      "name": "Drossforge Bridge",
+      "count": 4
+    },
+    {
+      "name": "Fanatical Offering",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Blast",
+      "count": 4
+    },
+    {
+      "name": "Great Furnace",
+      "count": 3
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 4
+    },
+    {
+      "name": "Krark-Clan Shaman",
+      "count": 3
+    },
+    {
+      "name": "Makeshift Munitions",
+      "count": 1
+    },
+    {
+      "name": "Mistvault Bridge",
+      "count": 4
+    },
+    {
+      "name": "Myr Enforcer",
+      "count": 4
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 3
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 4
+    },
+    {
+      "name": "Refurbished Familiar",
+      "count": 4
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 3
+    },
+    {
+      "name": "Sewer-veillance Cam",
+      "count": 1
+    },
+    {
+      "name": "Silverbluff Bridge",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 4
+    },
+    {
+      "name": "Toxin Analysis",
+      "count": 2
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Blue Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Cast into the Fire",
+      "count": 2
+    },
+    {
+      "name": "Extract a Confession",
+      "count": 1
+    },
+    {
+      "name": "Hydroblast",
+      "count": 4
+    },
+    {
+      "name": "Krark-Clan Shaman",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 4
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Fangs",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "41d91981b3f13fa6",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 16,
+      "R": 8,
+      "U": 5
+    },
+    "sourceCounts": {
+      "B": 12,
+      "R": 9,
+      "U": 9
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Drossforge Bridge",
+        "count": 4
+      },
+      {
+        "name": "Mistvault Bridge",
+        "count": 4
+      },
+      {
+        "name": "Great Furnace",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Myr Enforcer"
+}

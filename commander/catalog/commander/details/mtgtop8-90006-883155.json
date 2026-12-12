@@ -1,0 +1,542 @@
+{
+  "id": "mtgtop8-90006-883155",
+  "format": "commander",
+  "name": "Arcum Dagsson",
+  "archetype": "Arcum Dagsson",
+  "colors": [
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-major-events"
+  ],
+  "cardNames": [
+    "Academy Ruins",
+    "Agatha's Soul Cauldron",
+    "Ancient Tomb",
+    "Arcum Dagsson",
+    "Blinkmoth Nexus",
+    "Cavern of Souls",
+    "Chromatic Orrery",
+    "Chrome Mox",
+    "City of Traitors",
+    "Clock of Omens",
+    "Codex Shredder",
+    "Commandeer",
+    "Corridor Monitor",
+    "Crashing Drawbridge",
+    "Crystal Vein",
+    "Damping Sphere",
+    "Daze",
+    "Dramatic Reversal",
+    "Encroaching Mycosynth",
+    "Faerie Mastermind",
+    "Fierce Guardianship",
+    "Filigree Sages",
+    "Flooded Strand",
+    "Flusterstorm",
+    "Force of Negation",
+    "Force of Will",
+    "Gemstone Caverns",
+    "Gerrard's Hourglass Pendant",
+    "God-Pharaoh's Statue",
+    "Grafdigger's Cage",
+    "Grim Monolith",
+    "H.E.R.B.I.E., Lovable Robot",
+    "Hall of the Bandit Lord",
+    "Hangarback Walker",
+    "Inkmoth Nexus",
+    "Into the Flood Maw",
+    "Invasion Submersible",
+    "Inventors' Fair",
+    "Island",
+    "Krark-Clan Ironworks",
+    "Lavaspur Boots",
+    "Liberator, Urza's Battlethopter",
+    "Lotus Petal",
+    "Machine God's Effigy",
+    "Mana Vault",
+    "Marvin, Murderous Mimic",
+    "Memnite",
+    "Mental Misstep",
+    "Metalworker",
+    "Minamo, School at Water's Edge",
+    "Mind Over Matter",
+    "Mindbreak Trap",
+    "Mirrormade",
+    "Misdirection",
+    "Mishra's Factory",
+    "Mishra's Workshop",
+    "Misty Rainforest",
+    "Mox Diamond",
+    "Mox Opal",
+    "Myr Convert",
+    "Mystic Remora",
+    "Nexus of Becoming",
+    "Night Scythe",
+    "Omen Machine",
+    "Ornithopter",
+    "Ornithopter of Paradise",
+    "Otawara, Soaring City",
+    "Pact of Negation",
+    "Page, Loose Leaf",
+    "Phyrexian Walker",
+    "Polluted Delta",
+    "Portal to Phyrexia",
+    "Rhystic Study",
+    "Rings of Brighthearth",
+    "Scalding Tarn",
+    "Sculpting Steel",
+    "Seat of the Synod",
+    "Sewer-veillance Cam",
+    "Shield Sphere",
+    "Silver Myr",
+    "Simulacrum Synthesizer",
+    "Sink into Stupor",
+    "Skateboard",
+    "Snapback",
+    "Sol Ring",
+    "Spellskite",
+    "Springleaf Drum",
+    "Swan Song",
+    "The One Ring",
+    "Thousand-Year Elixir",
+    "Tomb Trawler",
+    "Transmute Artifact",
+    "Urza's Saga",
+    "Voltaic Key",
+    "Voltaic Servant"
+  ],
+  "event": "Breach the Bay 2 Redemption Event - Merlion Games @ San Mateo Convention Center (San Mateo, CA)",
+  "date": "2026-08-23",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90006&d=883155&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Academy Ruins",
+      "count": 1
+    },
+    {
+      "name": "Agatha's Soul Cauldron",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Blinkmoth Nexus",
+      "count": 1
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Chromatic Orrery",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "City of Traitors",
+      "count": 1
+    },
+    {
+      "name": "Clock of Omens",
+      "count": 1
+    },
+    {
+      "name": "Codex Shredder",
+      "count": 1
+    },
+    {
+      "name": "Commandeer",
+      "count": 1
+    },
+    {
+      "name": "Corridor Monitor",
+      "count": 1
+    },
+    {
+      "name": "Crashing Drawbridge",
+      "count": 1
+    },
+    {
+      "name": "Crystal Vein",
+      "count": 1
+    },
+    {
+      "name": "Damping Sphere",
+      "count": 1
+    },
+    {
+      "name": "Daze",
+      "count": 1
+    },
+    {
+      "name": "Dramatic Reversal",
+      "count": 1
+    },
+    {
+      "name": "Encroaching Mycosynth",
+      "count": 1
+    },
+    {
+      "name": "Faerie Mastermind",
+      "count": 1
+    },
+    {
+      "name": "Fierce Guardianship",
+      "count": 1
+    },
+    {
+      "name": "Filigree Sages",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Gerrard's Hourglass Pendant",
+      "count": 1
+    },
+    {
+      "name": "God-Pharaoh's Statue",
+      "count": 1
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 1
+    },
+    {
+      "name": "Grim Monolith",
+      "count": 1
+    },
+    {
+      "name": "H.E.R.B.I.E., Lovable Robot",
+      "count": 1
+    },
+    {
+      "name": "Hall of the Bandit Lord",
+      "count": 1
+    },
+    {
+      "name": "Hangarback Walker",
+      "count": 1
+    },
+    {
+      "name": "Inkmoth Nexus",
+      "count": 1
+    },
+    {
+      "name": "Into the Flood Maw",
+      "count": 1
+    },
+    {
+      "name": "Invasion Submersible",
+      "count": 1
+    },
+    {
+      "name": "Inventors' Fair",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 6
+    },
+    {
+      "name": "Krark-Clan Ironworks",
+      "count": 1
+    },
+    {
+      "name": "Lavaspur Boots",
+      "count": 1
+    },
+    {
+      "name": "Liberator, Urza's Battlethopter",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Machine God's Effigy",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Marvin, Murderous Mimic",
+      "count": 1
+    },
+    {
+      "name": "Memnite",
+      "count": 1
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Metalworker",
+      "count": 1
+    },
+    {
+      "name": "Minamo, School at Water's Edge",
+      "count": 1
+    },
+    {
+      "name": "Mind Over Matter",
+      "count": 1
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 1
+    },
+    {
+      "name": "Mirrormade",
+      "count": 1
+    },
+    {
+      "name": "Misdirection",
+      "count": 1
+    },
+    {
+      "name": "Mishra's Factory",
+      "count": 1
+    },
+    {
+      "name": "Mishra's Workshop",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 1
+    },
+    {
+      "name": "Myr Convert",
+      "count": 1
+    },
+    {
+      "name": "Mystic Remora",
+      "count": 1
+    },
+    {
+      "name": "Nexus of Becoming",
+      "count": 1
+    },
+    {
+      "name": "Night Scythe",
+      "count": 1
+    },
+    {
+      "name": "Omen Machine",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Pact of Negation",
+      "count": 1
+    },
+    {
+      "name": "Page, Loose Leaf",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Walker",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Portal to Phyrexia",
+      "count": 1
+    },
+    {
+      "name": "Rhystic Study",
+      "count": 1
+    },
+    {
+      "name": "Rings of Brighthearth",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Sculpting Steel",
+      "count": 1
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 1
+    },
+    {
+      "name": "Sewer-veillance Cam",
+      "count": 1
+    },
+    {
+      "name": "Shield Sphere",
+      "count": 1
+    },
+    {
+      "name": "Silver Myr",
+      "count": 1
+    },
+    {
+      "name": "Simulacrum Synthesizer",
+      "count": 1
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 1
+    },
+    {
+      "name": "Skateboard",
+      "count": 1
+    },
+    {
+      "name": "Snapback",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Spellskite",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Swan Song",
+      "count": 1
+    },
+    {
+      "name": "The One Ring",
+      "count": 1
+    },
+    {
+      "name": "Thousand-Year Elixir",
+      "count": 1
+    },
+    {
+      "name": "Tomb Trawler",
+      "count": 1
+    },
+    {
+      "name": "Transmute Artifact",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Voltaic Key",
+      "count": 1
+    },
+    {
+      "name": "Voltaic Servant",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Arcum Dagsson",
+      "count": 1
+    }
+  ],
+  "tags": [],
+  "hash": "784bfa4c65e2de29",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 37
+    },
+    "sourceCounts": {
+      "C": 11,
+      "U": 9
+    },
+    "landCount": 26,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 6
+      },
+      {
+        "name": "Academy Ruins",
+        "count": 1
+      },
+      {
+        "name": "Ancient Tomb",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 94,
+      "totalCardCount": 94,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Portal to Phyrexia"
+}

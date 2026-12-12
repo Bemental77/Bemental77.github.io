@@ -1,0 +1,215 @@
+{
+  "id": "mtgtop8-91365-893905",
+  "format": "pauper",
+  "name": "Golgari Pestilence",
+  "archetype": "Golgari Pestilence",
+  "colors": [
+    "B",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Bojuka Bog",
+    "Bonder's Ornament",
+    "Campfire",
+    "Cast Down",
+    "Cauldron Familiar",
+    "Drown in Sorrow",
+    "Eviscerator's Insight",
+    "Fanatical Offering",
+    "Golgari Rot Farm",
+    "Haunted Mire",
+    "Heaped Harvest",
+    "Heritage Reclamation",
+    "Ichor Wellspring",
+    "Khalni Garden",
+    "Lembas",
+    "Moment's Peace",
+    "Nihil Spellbomb",
+    "Nutrient Block",
+    "Pestilence",
+    "Reckoner's Bargain",
+    "Snuff Out",
+    "Swamp",
+    "Tithing Blade",
+    "Tragic Slip",
+    "Troll of Khazad-dûm",
+    "Troublemaker Ouphe",
+    "Weather the Storm"
+  ],
+  "event": "Porcheddon @ TradingChiappaGames (Roma, italy)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91365&d=893905&f=PAU",
+  "mainboard": [
+    {
+      "name": "Bojuka Bog",
+      "count": 2
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Campfire",
+      "count": 3
+    },
+    {
+      "name": "Cast Down",
+      "count": 4
+    },
+    {
+      "name": "Cauldron Familiar",
+      "count": 3
+    },
+    {
+      "name": "Eviscerator's Insight",
+      "count": 2
+    },
+    {
+      "name": "Fanatical Offering",
+      "count": 4
+    },
+    {
+      "name": "Golgari Rot Farm",
+      "count": 2
+    },
+    {
+      "name": "Haunted Mire",
+      "count": 1
+    },
+    {
+      "name": "Heaped Harvest",
+      "count": 1
+    },
+    {
+      "name": "Heritage Reclamation",
+      "count": 1
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 2
+    },
+    {
+      "name": "Khalni Garden",
+      "count": 4
+    },
+    {
+      "name": "Lembas",
+      "count": 4
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 2
+    },
+    {
+      "name": "Nutrient Block",
+      "count": 4
+    },
+    {
+      "name": "Pestilence",
+      "count": 3
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 9
+    },
+    {
+      "name": "Tithing Blade",
+      "count": 2
+    },
+    {
+      "name": "Tragic Slip",
+      "count": 1
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Drown in Sorrow",
+      "count": 2
+    },
+    {
+      "name": "Moment's Peace",
+      "count": 2
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Tragic Slip",
+      "count": 2
+    },
+    {
+      "name": "Troublemaker Ouphe",
+      "count": 3
+    },
+    {
+      "name": "Weather the Storm",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "2b7ab54d2a41ad74",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G"
+    ],
+    "pipCounts": {
+      "B": 27,
+      "G": 2
+    },
+    "sourceCounts": {
+      "B": 14,
+      "G": 7
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 9
+      },
+      {
+        "name": "Khalni Garden",
+        "count": 4
+      },
+      {
+        "name": "Bojuka Bog",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Troll of Khazad-dûm"
+}

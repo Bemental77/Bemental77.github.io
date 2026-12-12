@@ -1,0 +1,262 @@
+{
+  "id": "mtgtop8-91340-893742",
+  "format": "vintage",
+  "name": "Fleshraker MUD",
+  "archetype": "Fleshraker MUD",
+  "colors": [
+    "C"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Tomb",
+    "Argentum Masticore",
+    "Black Lotus",
+    "Chalice of the Void",
+    "City of Traitors",
+    "Defense Grid",
+    "Dismember",
+    "Glaring Fleshraker",
+    "Grafdigger's Cage",
+    "Grim Monolith",
+    "Inventors' Fair",
+    "Karn, the Great Creator",
+    "Mana Crypt",
+    "Mana Vault",
+    "Manifold Key",
+    "Mindbreak Trap",
+    "Mishra's Workshop",
+    "Mox Emerald",
+    "Mox Jet",
+    "Mox Opal",
+    "Mox Pearl",
+    "Mox Ruby",
+    "Mox Sapphire",
+    "Mycosynth Lattice",
+    "Mystic Forge",
+    "Pithing Needle",
+    "Portable Hole",
+    "Scrawling Crawler",
+    "Sensei's Divining Top",
+    "Sol Ring",
+    "Talon Gates of Madara",
+    "Tezzeret, Cruel Captain",
+    "The Fantasticar",
+    "The One Ring",
+    "Time Vault",
+    "Tolarian Academy",
+    "Urza's Saga",
+    "Vexing Bauble"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 12,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91340&d=893742&f=VI",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Black Lotus",
+      "count": 1
+    },
+    {
+      "name": "Chalice of the Void",
+      "count": 1
+    },
+    {
+      "name": "City of Traitors",
+      "count": 1
+    },
+    {
+      "name": "Glaring Fleshraker",
+      "count": 4
+    },
+    {
+      "name": "Grim Monolith",
+      "count": 4
+    },
+    {
+      "name": "Inventors' Fair",
+      "count": 1
+    },
+    {
+      "name": "Karn, the Great Creator",
+      "count": 1
+    },
+    {
+      "name": "Mana Crypt",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Manifold Key",
+      "count": 3
+    },
+    {
+      "name": "Mishra's Workshop",
+      "count": 4
+    },
+    {
+      "name": "Mox Emerald",
+      "count": 1
+    },
+    {
+      "name": "Mox Jet",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 2
+    },
+    {
+      "name": "Mox Pearl",
+      "count": 1
+    },
+    {
+      "name": "Mox Ruby",
+      "count": 1
+    },
+    {
+      "name": "Mox Sapphire",
+      "count": 1
+    },
+    {
+      "name": "Mystic Forge",
+      "count": 1
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Scrawling Crawler",
+      "count": 4
+    },
+    {
+      "name": "Sensei's Divining Top",
+      "count": 4
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Talon Gates of Madara",
+      "count": 3
+    },
+    {
+      "name": "Tezzeret, Cruel Captain",
+      "count": 4
+    },
+    {
+      "name": "The Fantasticar",
+      "count": 1
+    },
+    {
+      "name": "The One Ring",
+      "count": 4
+    },
+    {
+      "name": "Time Vault",
+      "count": 1
+    },
+    {
+      "name": "Tolarian Academy",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Argentum Masticore",
+      "count": 2
+    },
+    {
+      "name": "Defense Grid",
+      "count": 3
+    },
+    {
+      "name": "Dismember",
+      "count": 2
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 2
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 3
+    },
+    {
+      "name": "Mycosynth Lattice",
+      "count": 1
+    },
+    {
+      "name": "Portable Hole",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "2e610e7a3c5fa8b9",
+  "manaProfile": {
+    "colors": [
+      "C"
+    ],
+    "pipCounts": {
+      "C": 4
+    },
+    "sourceCounts": {
+      "C": 11
+    },
+    "landCount": 14,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "Mishra's Workshop",
+        "count": 4
+      },
+      {
+        "name": "Talon Gates of Madara",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 31,
+      "unresolvedCardNames": [
+        "Black Lotus",
+        "Mana Crypt",
+        "Mox Emerald",
+        "Mox Jet",
+        "Mox Pearl",
+        "Mox Ruby",
+        "Mox Sapphire",
+        "Time Vault",
+        "Tolarian Academy"
+      ],
+      "complete": false
+    }
+  },
+  "artCard": "The One Ring"
+}

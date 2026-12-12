@@ -1,0 +1,213 @@
+{
+  "id": "mtgtop8-90279-885303",
+  "format": "vintage",
+  "name": "Initiative Hatebear",
+  "archetype": "Initiative Hatebear",
+  "colors": [
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Tomb",
+    "Anointed Peacekeeper",
+    "Archon of Absolution",
+    "Archon of Emeria",
+    "Black Lotus",
+    "Cavern of Souls",
+    "Chancellor of the Annex",
+    "Chrome Mox",
+    "Clarion Conqueror",
+    "Containment Priest",
+    "Karakas",
+    "Leyline of the Void",
+    "Mana Crypt",
+    "Mox Emerald",
+    "Mox Jet",
+    "Mox Pearl",
+    "Mox Ruby",
+    "Mox Sapphire",
+    "Null Rod",
+    "Plains",
+    "Seasoned Dungeoneer",
+    "Strip Mine",
+    "Swords to Plowshares",
+    "Vexing Bauble",
+    "Void Mirror",
+    "Wasteland",
+    "White Plume Adventurer",
+    "Witch Enchanter"
+  ],
+  "event": "MTGO Challenge 16",
+  "date": "",
+  "placement": 13,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90279&d=885303&f=VI",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Anointed Peacekeeper",
+      "count": 4
+    },
+    {
+      "name": "Archon of Emeria",
+      "count": 4
+    },
+    {
+      "name": "Black Lotus",
+      "count": 1
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 4
+    },
+    {
+      "name": "Chancellor of the Annex",
+      "count": 4
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 4
+    },
+    {
+      "name": "Clarion Conqueror",
+      "count": 4
+    },
+    {
+      "name": "Karakas",
+      "count": 1
+    },
+    {
+      "name": "Mana Crypt",
+      "count": 1
+    },
+    {
+      "name": "Mox Emerald",
+      "count": 1
+    },
+    {
+      "name": "Mox Jet",
+      "count": 1
+    },
+    {
+      "name": "Mox Pearl",
+      "count": 1
+    },
+    {
+      "name": "Mox Ruby",
+      "count": 1
+    },
+    {
+      "name": "Mox Sapphire",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Seasoned Dungeoneer",
+      "count": 4
+    },
+    {
+      "name": "Strip Mine",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    },
+    {
+      "name": "Void Mirror",
+      "count": 4
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    },
+    {
+      "name": "White Plume Adventurer",
+      "count": 4
+    },
+    {
+      "name": "Witch Enchanter",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Archon of Absolution",
+      "count": 3
+    },
+    {
+      "name": "Containment Priest",
+      "count": 3
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 4
+    },
+    {
+      "name": "Null Rod",
+      "count": 2
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "733f9711099b53c0",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 36
+    },
+    "sourceCounts": {
+      "C": 9,
+      "W": 3
+    },
+    "landCount": 16,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "Cavern of Souls",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 16,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [
+        "Black Lotus",
+        "Mana Crypt",
+        "Mox Emerald",
+        "Mox Jet",
+        "Mox Pearl",
+        "Mox Ruby",
+        "Mox Sapphire"
+      ],
+      "complete": false
+    }
+  },
+  "artCard": "Chancellor of the Annex"
+}

@@ -1,0 +1,483 @@
+{
+  "id": "archidekt-19131684",
+  "format": "paupercommander",
+  "name": "Twinflame Elementals (PEDH)",
+  "archetype": "Twinflame Elementals (PEDH)",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Aethersnipe",
+    "Air-Cult Elemental",
+    "Akoum Hellhound",
+    "Aquatic Alchemist",
+    "Arcane Signet",
+    "Ash Barrens",
+    "Ashmouth Hound",
+    "Bloodwater Entity",
+    "Bogardan Firefiend",
+    "Brighthearth Banneret",
+    "Caterwauling Boggart",
+    "Chain Lightning",
+    "Chandra's Embercat",
+    "Changeling Wayfinder",
+    "Chillbringer",
+    "Cinder Pyromancer",
+    "Cloudkin Seer",
+    "Clutch of Currents",
+    "Coal Stoker",
+    "Command Tower",
+    "Cosi's Ravager",
+    "Crown of Ascension",
+    "Distant Melody",
+    "Dive Down",
+    "Earth-Cult Elemental",
+    "Enraged Flamecaster",
+    "Eroded Canyon",
+    "Escape Tunnel",
+    "Evolving Wilds",
+    "Fire",
+    "Flamekin Gildweaver",
+    "Frost Lynx",
+    "Galvanic Discharge",
+    "Genasi Enforcers",
+    "Generator Servant",
+    "Goretusk Firebeast",
+    "Ice Flan",
+    "Icewind Elemental",
+    "Igneous Elemental",
+    "Incinerate",
+    "Ingot Chewer",
+    "Inner-Flame Acolyte",
+    "Island",
+    "Izzet Boilerworks",
+    "Izzet Guildgate",
+    "Kiln Fiend",
+    "Kulrath Mystic",
+    "Lightning Bolt",
+    "Littjara Kinseekers",
+    "Living Lightning",
+    "Mizzium Skin",
+    "Molten Tributary",
+    "Mountain",
+    "Mulldrifter",
+    "Octopus Form",
+    "Path of Ancestry",
+    "Peculiar Lighthouse",
+    "Prismari Campus",
+    "Pyre Hound",
+    "Pyroceratops",
+    "Rooftop Percher",
+    "Scaldkin",
+    "Shore Up",
+    "Silverbluff Bridge",
+    "Smokebraider",
+    "Snap",
+    "Spitebellows",
+    "Sticky Fingers",
+    "Stratosoarer",
+    "Summit Sentinel",
+    "Swiftwater Cliffs",
+    "Terramorphic Expanse",
+    "Thunder Drake",
+    "Twinflame Travelers",
+    "Valakut Predator",
+    "Volatile Fjord",
+    "Warped Landscape",
+    "Wave-Wing Elemental",
+    "Wildfire Elemental",
+    "Willow-Wind",
+    "Zephyr Winder"
+  ],
+  "event": "Archidekt",
+  "date": "2026-02-03",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/19131684",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Aethersnipe",
+      "count": 1
+    },
+    {
+      "name": "Air-Cult Elemental",
+      "count": 1
+    },
+    {
+      "name": "Akoum Hellhound",
+      "count": 1
+    },
+    {
+      "name": "Aquatic Alchemist",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Ashmouth Hound",
+      "count": 1
+    },
+    {
+      "name": "Bloodwater Entity",
+      "count": 1
+    },
+    {
+      "name": "Bogardan Firefiend",
+      "count": 1
+    },
+    {
+      "name": "Brighthearth Banneret",
+      "count": 1
+    },
+    {
+      "name": "Caterwauling Boggart",
+      "count": 1
+    },
+    {
+      "name": "Chain Lightning",
+      "count": 1
+    },
+    {
+      "name": "Chandra's Embercat",
+      "count": 1
+    },
+    {
+      "name": "Changeling Wayfinder",
+      "count": 1
+    },
+    {
+      "name": "Chillbringer",
+      "count": 1
+    },
+    {
+      "name": "Cinder Pyromancer",
+      "count": 1
+    },
+    {
+      "name": "Cloudkin Seer",
+      "count": 1
+    },
+    {
+      "name": "Clutch of Currents",
+      "count": 1
+    },
+    {
+      "name": "Coal Stoker",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Cosi's Ravager",
+      "count": 1
+    },
+    {
+      "name": "Crown of Ascension",
+      "count": 1
+    },
+    {
+      "name": "Distant Melody",
+      "count": 1
+    },
+    {
+      "name": "Dive Down",
+      "count": 1
+    },
+    {
+      "name": "Earth-Cult Elemental",
+      "count": 1
+    },
+    {
+      "name": "Enraged Flamecaster",
+      "count": 1
+    },
+    {
+      "name": "Eroded Canyon",
+      "count": 1
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Fire",
+      "count": 1
+    },
+    {
+      "name": "Flamekin Gildweaver",
+      "count": 1
+    },
+    {
+      "name": "Frost Lynx",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Discharge",
+      "count": 1
+    },
+    {
+      "name": "Genasi Enforcers",
+      "count": 1
+    },
+    {
+      "name": "Generator Servant",
+      "count": 1
+    },
+    {
+      "name": "Goretusk Firebeast",
+      "count": 1
+    },
+    {
+      "name": "Ice Flan",
+      "count": 1
+    },
+    {
+      "name": "Icewind Elemental",
+      "count": 1
+    },
+    {
+      "name": "Igneous Elemental",
+      "count": 1
+    },
+    {
+      "name": "Incinerate",
+      "count": 1
+    },
+    {
+      "name": "Ingot Chewer",
+      "count": 1
+    },
+    {
+      "name": "Inner-Flame Acolyte",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 10
+    },
+    {
+      "name": "Izzet Boilerworks",
+      "count": 1
+    },
+    {
+      "name": "Izzet Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Kiln Fiend",
+      "count": 1
+    },
+    {
+      "name": "Kulrath Mystic",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Littjara Kinseekers",
+      "count": 1
+    },
+    {
+      "name": "Living Lightning",
+      "count": 1
+    },
+    {
+      "name": "Mizzium Skin",
+      "count": 1
+    },
+    {
+      "name": "Molten Tributary",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 10
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 1
+    },
+    {
+      "name": "Octopus Form",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Peculiar Lighthouse",
+      "count": 1
+    },
+    {
+      "name": "Prismari Campus",
+      "count": 1
+    },
+    {
+      "name": "Pyre Hound",
+      "count": 1
+    },
+    {
+      "name": "Pyroceratops",
+      "count": 1
+    },
+    {
+      "name": "Rooftop Percher",
+      "count": 1
+    },
+    {
+      "name": "Scaldkin",
+      "count": 1
+    },
+    {
+      "name": "Shore Up",
+      "count": 1
+    },
+    {
+      "name": "Silverbluff Bridge",
+      "count": 1
+    },
+    {
+      "name": "Smokebraider",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Spitebellows",
+      "count": 1
+    },
+    {
+      "name": "Sticky Fingers",
+      "count": 1
+    },
+    {
+      "name": "Stratosoarer",
+      "count": 1
+    },
+    {
+      "name": "Summit Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Swiftwater Cliffs",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thunder Drake",
+      "count": 1
+    },
+    {
+      "name": "Valakut Predator",
+      "count": 1
+    },
+    {
+      "name": "Volatile Fjord",
+      "count": 1
+    },
+    {
+      "name": "Warped Landscape",
+      "count": 1
+    },
+    {
+      "name": "Wave-Wing Elemental",
+      "count": 1
+    },
+    {
+      "name": "Wildfire Elemental",
+      "count": 1
+    },
+    {
+      "name": "Willow-Wind",
+      "count": 1
+    },
+    {
+      "name": "Zephyr Winder",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Twinflame Travelers",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by TheWynner"
+  ],
+  "hash": "7f15f8724eb159fa",
+  "viewCount": 1071,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 38,
+      "U": 31
+    },
+    "sourceCounts": {
+      "C": 2,
+      "R": 19,
+      "U": 19
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "R",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 10
+      },
+      {
+        "name": "Mountain",
+        "count": 10
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 81,
+      "totalCardCount": 81,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Aethersnipe"
+}

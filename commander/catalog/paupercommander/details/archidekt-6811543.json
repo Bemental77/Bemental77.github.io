@@ -1,0 +1,470 @@
+{
+  "id": "archidekt-6811543",
+  "format": "paupercommander",
+  "name": "Copy of - Naya Colors Gloryscale PauComChal",
+  "archetype": "Copy of - Naya Colors Gloryscale PauComChal",
+  "colors": [
+    "G",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Boros Cluestone",
+    "Boros Guildgate",
+    "Boros Locket",
+    "Burning-Tree Emissary",
+    "Captured by Lagacs",
+    "Command Tower",
+    "Commander's Sphere",
+    "Duergar Assailant",
+    "Dwarven Mine",
+    "Eagles of the North",
+    "Elvish Hexhunter",
+    "Firemind Vessel",
+    "Forest",
+    "Foundry Helix",
+    "Generous Gift",
+    "Gerrard's Command",
+    "Gingerbread Cabin",
+    "Gloryscale Viashino",
+    "Goblin Anarchomancer",
+    "Ground Assault",
+    "Gruul Cluestone",
+    "Gruul Guildgate",
+    "Gruul Locket",
+    "Hammer Dropper",
+    "Honored Heirloom",
+    "Idyllic Grange",
+    "Introduction to Prophecy",
+    "Jack-o'-Lantern",
+    "Lorehold Pledgemage",
+    "Make Your Mark",
+    "Maze Behemoth",
+    "Maze Rusher",
+    "Maze Sentinel",
+    "Mind Stone",
+    "Mountain",
+    "Navigation Orb",
+    "Naya Hushblade",
+    "Naya Sojourners",
+    "Oliphaunt",
+    "Pale Recluse",
+    "Plains",
+    "Radiant Grove",
+    "Rakeclaw Gargantuan",
+    "Rakish Revelers",
+    "Rally the Righteous",
+    "Raven's Run Dragoon",
+    "Relic Sloth",
+    "Rhox Brute",
+    "Rip-Clan Crasher",
+    "Rosemane Centaur",
+    "Rubble Slinger",
+    "Rubblebelt Runner",
+    "Sacred Peaks",
+    "Safehold Duo",
+    "Safehold Elite",
+    "Sagittars' Volley",
+    "Scab-Clan Mauler",
+    "Scour from Existence",
+    "Scuzzback Scrapper",
+    "Selesnya Cluestone",
+    "Selesnya Guildgate",
+    "Selesnya Locket",
+    "Shattering Blow",
+    "Sigil Blessing",
+    "Sigil of the Nayan Gods",
+    "Spare Supplies",
+    "Sumala Woodshaper",
+    "Tattermunge Duo",
+    "Tenth District Legionnaire",
+    "The Autonomous Furnace",
+    "The Fair Basilica",
+    "The Hunter Maze",
+    "Valley Rannet",
+    "Vernadi Shieldmate",
+    "War Flare",
+    "Warlord's Fury",
+    "Wild Cantor",
+    "Wojek Halberdiers",
+    "Wooded Ridgeline"
+  ],
+  "event": "Archidekt",
+  "date": "2024-07-13",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/6811543",
+  "mainboard": [
+    {
+      "name": "Boros Cluestone",
+      "count": 1
+    },
+    {
+      "name": "Boros Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Boros Locket",
+      "count": 1
+    },
+    {
+      "name": "Burning-Tree Emissary",
+      "count": 1
+    },
+    {
+      "name": "Captured by Lagacs",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Duergar Assailant",
+      "count": 1
+    },
+    {
+      "name": "Dwarven Mine",
+      "count": 1
+    },
+    {
+      "name": "Eagles of the North",
+      "count": 1
+    },
+    {
+      "name": "Elvish Hexhunter",
+      "count": 1
+    },
+    {
+      "name": "Firemind Vessel",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 8
+    },
+    {
+      "name": "Foundry Helix",
+      "count": 1
+    },
+    {
+      "name": "Generous Gift",
+      "count": 1
+    },
+    {
+      "name": "Gerrard's Command",
+      "count": 1
+    },
+    {
+      "name": "Gingerbread Cabin",
+      "count": 1
+    },
+    {
+      "name": "Goblin Anarchomancer",
+      "count": 1
+    },
+    {
+      "name": "Ground Assault",
+      "count": 1
+    },
+    {
+      "name": "Gruul Cluestone",
+      "count": 1
+    },
+    {
+      "name": "Gruul Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Gruul Locket",
+      "count": 1
+    },
+    {
+      "name": "Hammer Dropper",
+      "count": 1
+    },
+    {
+      "name": "Honored Heirloom",
+      "count": 1
+    },
+    {
+      "name": "Idyllic Grange",
+      "count": 1
+    },
+    {
+      "name": "Introduction to Prophecy",
+      "count": 1
+    },
+    {
+      "name": "Jack-o'-Lantern",
+      "count": 1
+    },
+    {
+      "name": "Lorehold Pledgemage",
+      "count": 1
+    },
+    {
+      "name": "Make Your Mark",
+      "count": 1
+    },
+    {
+      "name": "Maze Behemoth",
+      "count": 1
+    },
+    {
+      "name": "Maze Rusher",
+      "count": 1
+    },
+    {
+      "name": "Maze Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 8
+    },
+    {
+      "name": "Navigation Orb",
+      "count": 1
+    },
+    {
+      "name": "Naya Hushblade",
+      "count": 1
+    },
+    {
+      "name": "Naya Sojourners",
+      "count": 1
+    },
+    {
+      "name": "Oliphaunt",
+      "count": 1
+    },
+    {
+      "name": "Pale Recluse",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 8
+    },
+    {
+      "name": "Radiant Grove",
+      "count": 1
+    },
+    {
+      "name": "Rakeclaw Gargantuan",
+      "count": 1
+    },
+    {
+      "name": "Rakish Revelers",
+      "count": 1
+    },
+    {
+      "name": "Rally the Righteous",
+      "count": 1
+    },
+    {
+      "name": "Raven's Run Dragoon",
+      "count": 1
+    },
+    {
+      "name": "Relic Sloth",
+      "count": 1
+    },
+    {
+      "name": "Rhox Brute",
+      "count": 1
+    },
+    {
+      "name": "Rip-Clan Crasher",
+      "count": 1
+    },
+    {
+      "name": "Rosemane Centaur",
+      "count": 1
+    },
+    {
+      "name": "Rubble Slinger",
+      "count": 1
+    },
+    {
+      "name": "Rubblebelt Runner",
+      "count": 1
+    },
+    {
+      "name": "Sacred Peaks",
+      "count": 1
+    },
+    {
+      "name": "Safehold Duo",
+      "count": 1
+    },
+    {
+      "name": "Safehold Elite",
+      "count": 1
+    },
+    {
+      "name": "Sagittars' Volley",
+      "count": 1
+    },
+    {
+      "name": "Scab-Clan Mauler",
+      "count": 1
+    },
+    {
+      "name": "Scour from Existence",
+      "count": 1
+    },
+    {
+      "name": "Scuzzback Scrapper",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Cluestone",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Locket",
+      "count": 1
+    },
+    {
+      "name": "Shattering Blow",
+      "count": 1
+    },
+    {
+      "name": "Sigil Blessing",
+      "count": 1
+    },
+    {
+      "name": "Sigil of the Nayan Gods",
+      "count": 1
+    },
+    {
+      "name": "Spare Supplies",
+      "count": 1
+    },
+    {
+      "name": "Sumala Woodshaper",
+      "count": 1
+    },
+    {
+      "name": "Tattermunge Duo",
+      "count": 1
+    },
+    {
+      "name": "Tenth District Legionnaire",
+      "count": 1
+    },
+    {
+      "name": "The Autonomous Furnace",
+      "count": 1
+    },
+    {
+      "name": "The Fair Basilica",
+      "count": 1
+    },
+    {
+      "name": "The Hunter Maze",
+      "count": 1
+    },
+    {
+      "name": "Valley Rannet",
+      "count": 1
+    },
+    {
+      "name": "Vernadi Shieldmate",
+      "count": 1
+    },
+    {
+      "name": "War Flare",
+      "count": 1
+    },
+    {
+      "name": "Warlord's Fury",
+      "count": 1
+    },
+    {
+      "name": "Wild Cantor",
+      "count": 1
+    },
+    {
+      "name": "Wojek Halberdiers",
+      "count": 1
+    },
+    {
+      "name": "Wooded Ridgeline",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Gloryscale Viashino",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by AuraDrak"
+  ],
+  "hash": "0852e4c49d5cb10d",
+  "viewCount": 1146,
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 32,
+      "G": 32,
+      "W": 32
+    },
+    "sourceCounts": {
+      "R": 14,
+      "W": 14,
+      "G": 14
+    },
+    "landCount": 37,
+    "predominantColors": [
+      "R",
+      "W",
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 8
+      },
+      {
+        "name": "Mountain",
+        "count": 8
+      },
+      {
+        "name": "Plains",
+        "count": 8
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 78,
+      "totalCardCount": 78,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Scour from Existence"
+}

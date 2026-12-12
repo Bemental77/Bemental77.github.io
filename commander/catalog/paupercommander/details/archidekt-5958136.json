@@ -1,0 +1,459 @@
+{
+  "id": "archidekt-5958136",
+  "format": "paupercommander",
+  "name": "Kutzil,  Malamet Exemplar",
+  "archetype": "Kutzil,  Malamet Exemplar",
+  "colors": [
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aeronaut's Wings",
+    "All That Glitters",
+    "Angelic Intervention",
+    "Basri's Acolyte",
+    "Battlefield Raptor",
+    "Blessed Hippogriff",
+    "Bond Beetle",
+    "Botanical Plaza",
+    "Break Ties",
+    "Captured by Lagacs",
+    "Cartouche of Solidarity",
+    "Cathar Commando",
+    "Celebrity Fencer",
+    "Command Tower",
+    "Cultivate",
+    "Destroy Evil",
+    "Dread Linnorm",
+    "Duskshell Crawler",
+    "Elven Farsight",
+    "Emerge Unscathed",
+    "Enduring Bondwarden",
+    "Faerie Guidemother",
+    "Farseek",
+    "Flaming Fist",
+    "Forest",
+    "Gaea's Gift",
+    "Goldvein Pick",
+    "Greatsword of Tyr",
+    "Healer's Hawk",
+    "Heliod's Pilgrim",
+    "Hunter's Blowgun",
+    "Hyena Umbra",
+    "Inspiring Overseer",
+    "Ironpaw Aspirant",
+    "Jewel Thief",
+    "Kithkin Billyrider",
+    "Kodama's Reach",
+    "Kor Halberd",
+    "Kutzil, Malamet Exemplar",
+    "Lembas",
+    "Mage Duel",
+    "Make Your Move",
+    "Malamet Veteran",
+    "Martial Impetus",
+    "Master Chef",
+    "Miner's Guidewing",
+    "Nature's Lore",
+    "Now for Wrath, Now for Ruin!",
+    "Ornithopter",
+    "Over the Edge",
+    "Palace Sentinels",
+    "Parish-Blade Trainee",
+    "Path of Ancestry",
+    "Plains",
+    "Pollenbright Druid",
+    "Pridemalkin",
+    "Raffine's Informant",
+    "Rampant Growth",
+    "Rancor",
+    "Raven Wings",
+    "Scrounging Bandar",
+    "Secluded Steppe",
+    "Sentinel's Eyes",
+    "Servant of the Scale",
+    "Setessan Training",
+    "Snakeskin Veil",
+    "Spirited Companion",
+    "Star Pupil",
+    "Sunder the Gateway",
+    "Territorial Scythecat",
+    "Thornglint Bridge",
+    "Thriving Grove",
+    "Thriving Heath",
+    "Timberland Guide",
+    "Topiary Panther",
+    "Tranquil Thicket",
+    "Wanderer's Strike",
+    "White Auracite"
+  ],
+  "event": "Archidekt",
+  "date": "2026-07-25",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5958136",
+  "mainboard": [
+    {
+      "name": "Aeronaut's Wings",
+      "count": 1
+    },
+    {
+      "name": "All That Glitters",
+      "count": 1
+    },
+    {
+      "name": "Angelic Intervention",
+      "count": 1
+    },
+    {
+      "name": "Basri's Acolyte",
+      "count": 1
+    },
+    {
+      "name": "Battlefield Raptor",
+      "count": 1
+    },
+    {
+      "name": "Blessed Hippogriff",
+      "count": 1
+    },
+    {
+      "name": "Bond Beetle",
+      "count": 1
+    },
+    {
+      "name": "Botanical Plaza",
+      "count": 1
+    },
+    {
+      "name": "Break Ties",
+      "count": 1
+    },
+    {
+      "name": "Captured by Lagacs",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Solidarity",
+      "count": 1
+    },
+    {
+      "name": "Cathar Commando",
+      "count": 1
+    },
+    {
+      "name": "Celebrity Fencer",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Destroy Evil",
+      "count": 1
+    },
+    {
+      "name": "Dread Linnorm",
+      "count": 1
+    },
+    {
+      "name": "Duskshell Crawler",
+      "count": 1
+    },
+    {
+      "name": "Elven Farsight",
+      "count": 1
+    },
+    {
+      "name": "Emerge Unscathed",
+      "count": 1
+    },
+    {
+      "name": "Enduring Bondwarden",
+      "count": 1
+    },
+    {
+      "name": "Faerie Guidemother",
+      "count": 1
+    },
+    {
+      "name": "Farseek",
+      "count": 1
+    },
+    {
+      "name": "Flaming Fist",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 10
+    },
+    {
+      "name": "Gaea's Gift",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Greatsword of Tyr",
+      "count": 1
+    },
+    {
+      "name": "Healer's Hawk",
+      "count": 1
+    },
+    {
+      "name": "Heliod's Pilgrim",
+      "count": 1
+    },
+    {
+      "name": "Hunter's Blowgun",
+      "count": 1
+    },
+    {
+      "name": "Hyena Umbra",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Overseer",
+      "count": 1
+    },
+    {
+      "name": "Ironpaw Aspirant",
+      "count": 1
+    },
+    {
+      "name": "Jewel Thief",
+      "count": 1
+    },
+    {
+      "name": "Kithkin Billyrider",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Kor Halberd",
+      "count": 1
+    },
+    {
+      "name": "Lembas",
+      "count": 1
+    },
+    {
+      "name": "Mage Duel",
+      "count": 1
+    },
+    {
+      "name": "Make Your Move",
+      "count": 1
+    },
+    {
+      "name": "Malamet Veteran",
+      "count": 1
+    },
+    {
+      "name": "Martial Impetus",
+      "count": 1
+    },
+    {
+      "name": "Master Chef",
+      "count": 1
+    },
+    {
+      "name": "Miner's Guidewing",
+      "count": 1
+    },
+    {
+      "name": "Nature's Lore",
+      "count": 1
+    },
+    {
+      "name": "Now for Wrath, Now for Ruin!",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter",
+      "count": 1
+    },
+    {
+      "name": "Over the Edge",
+      "count": 1
+    },
+    {
+      "name": "Palace Sentinels",
+      "count": 1
+    },
+    {
+      "name": "Parish-Blade Trainee",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 14
+    },
+    {
+      "name": "Pollenbright Druid",
+      "count": 1
+    },
+    {
+      "name": "Pridemalkin",
+      "count": 1
+    },
+    {
+      "name": "Raffine's Informant",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Rancor",
+      "count": 1
+    },
+    {
+      "name": "Raven Wings",
+      "count": 1
+    },
+    {
+      "name": "Scrounging Bandar",
+      "count": 1
+    },
+    {
+      "name": "Secluded Steppe",
+      "count": 1
+    },
+    {
+      "name": "Sentinel's Eyes",
+      "count": 1
+    },
+    {
+      "name": "Servant of the Scale",
+      "count": 1
+    },
+    {
+      "name": "Setessan Training",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Spirited Companion",
+      "count": 1
+    },
+    {
+      "name": "Star Pupil",
+      "count": 1
+    },
+    {
+      "name": "Sunder the Gateway",
+      "count": 1
+    },
+    {
+      "name": "Territorial Scythecat",
+      "count": 1
+    },
+    {
+      "name": "Thornglint Bridge",
+      "count": 1
+    },
+    {
+      "name": "Thriving Grove",
+      "count": 1
+    },
+    {
+      "name": "Thriving Heath",
+      "count": 1
+    },
+    {
+      "name": "Timberland Guide",
+      "count": 1
+    },
+    {
+      "name": "Topiary Panther",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Wanderer's Strike",
+      "count": 1
+    },
+    {
+      "name": "White Auracite",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Kutzil, Malamet Exemplar",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Cyriax117"
+  ],
+  "hash": "e708b276b3a2222b",
+  "viewCount": 6138,
+  "manaProfile": {
+    "colors": [
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 40,
+      "G": 28
+    },
+    "sourceCounts": {
+      "G": 13,
+      "W": 17
+    },
+    "landCount": 32,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 14
+      },
+      {
+        "name": "Forest",
+        "count": 10
+      },
+      {
+        "name": "Botanical Plaza",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 77,
+      "totalCardCount": 77,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Dread Linnorm"
+}

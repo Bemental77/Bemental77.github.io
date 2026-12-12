@@ -1,0 +1,198 @@
+{
+  "id": "mtgtop8-91354-893815",
+  "format": "pauper",
+  "name": "Dimir Control",
+  "archetype": "Dimir Control",
+  "colors": [
+    "B",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Annul",
+    "Arms of Hadar",
+    "Baleful Strix",
+    "Blood Fountain",
+    "Blue Elemental Blast",
+    "Cast Down",
+    "Cogwork Wrestler",
+    "Contaminated Aquifer",
+    "Counterspell",
+    "Cut Down",
+    "Faerie Seer",
+    "Hydroblast",
+    "Island",
+    "Lórien Revealed",
+    "Mistvault Bridge",
+    "Moon-Circuit Hacker",
+    "Mukotai Ambusher",
+    "Nihil Spellbomb",
+    "Ninja of the Deep Hours",
+    "Refurbished Familiar",
+    "Seat of the Synod",
+    "Sewer-veillance Cam",
+    "Snuff Out",
+    "Spellstutter Sprite",
+    "Thorn of the Black Rose",
+    "Vault of Whispers"
+  ],
+  "event": "TheSideralWolf - tournament series: #4 @ La Casa dei Giochi (Milan, Italy)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91354&d=893815&f=PAU",
+  "mainboard": [
+    {
+      "name": "Baleful Strix",
+      "count": 4
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 2
+    },
+    {
+      "name": "Cast Down",
+      "count": 3
+    },
+    {
+      "name": "Cogwork Wrestler",
+      "count": 2
+    },
+    {
+      "name": "Contaminated Aquifer",
+      "count": 3
+    },
+    {
+      "name": "Counterspell",
+      "count": 4
+    },
+    {
+      "name": "Cut Down",
+      "count": 2
+    },
+    {
+      "name": "Faerie Seer",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 3
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 4
+    },
+    {
+      "name": "Mistvault Bridge",
+      "count": 4
+    },
+    {
+      "name": "Moon-Circuit Hacker",
+      "count": 4
+    },
+    {
+      "name": "Mukotai Ambusher",
+      "count": 1
+    },
+    {
+      "name": "Ninja of the Deep Hours",
+      "count": 3
+    },
+    {
+      "name": "Refurbished Familiar",
+      "count": 4
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 4
+    },
+    {
+      "name": "Sewer-veillance Cam",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 2
+    },
+    {
+      "name": "Spellstutter Sprite",
+      "count": 3
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 4
+    },
+    {
+      "name": "Arms of Hadar",
+      "count": 2
+    },
+    {
+      "name": "Blue Elemental Blast",
+      "count": 2
+    },
+    {
+      "name": "Hydroblast",
+      "count": 4
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 2
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "627c9d386c527b1c",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 36,
+      "B": 18
+    },
+    "sourceCounts": {
+      "B": 11,
+      "U": 14
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mistvault Bridge",
+        "count": 4
+      },
+      {
+        "name": "Seat of the Synod",
+        "count": 4
+      },
+      {
+        "name": "Vault of Whispers",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lórien Revealed"
+}

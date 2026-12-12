@@ -1,0 +1,206 @@
+{
+  "id": "mtgtop8-91341-893753",
+  "format": "legacy",
+  "name": "Artifacts Blue",
+  "archetype": "Artifacts Blue",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Tomb",
+    "Chaos Defiler",
+    "Commandeer",
+    "Dismember",
+    "Disruptor Flute",
+    "Emry, Lurker of the Loch",
+    "Force of Will",
+    "Haywire Mite",
+    "Island",
+    "Kappa Cannoneer",
+    "Lotus Petal",
+    "Memory Guardian",
+    "Mishra's Bauble",
+    "Mox Opal",
+    "Patchwork Automaton",
+    "Pinnacle Emissary",
+    "Pithing Needle",
+    "Seat of the Synod",
+    "Sink into Stupor",
+    "Skateboard",
+    "Sudden Demise",
+    "Thought Monitor",
+    "Thoughtcast",
+    "Tormod's Crypt",
+    "Urza's Bauble",
+    "Urza's Saga",
+    "Volcanic Island"
+  ],
+  "event": "MTGO Challenge 16",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91341&d=893753&f=LE",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Emry, Lurker of the Loch",
+      "count": 4
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Kappa Cannoneer",
+      "count": 4
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Memory Guardian",
+      "count": 3
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 4
+    },
+    {
+      "name": "Mox Opal",
+      "count": 4
+    },
+    {
+      "name": "Patchwork Automaton",
+      "count": 4
+    },
+    {
+      "name": "Pinnacle Emissary",
+      "count": 4
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 4
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 3
+    },
+    {
+      "name": "Skateboard",
+      "count": 1
+    },
+    {
+      "name": "Thought Monitor",
+      "count": 2
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 1
+    },
+    {
+      "name": "Urza's Bauble",
+      "count": 4
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 4
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Chaos Defiler",
+      "count": 1
+    },
+    {
+      "name": "Commandeer",
+      "count": 4
+    },
+    {
+      "name": "Dismember",
+      "count": 1
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 2
+    },
+    {
+      "name": "Haywire Mite",
+      "count": 1
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Sudden Demise",
+      "count": 3
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "48d8e7d4bbe68515",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 32,
+      "R": 4
+    },
+    "sourceCounts": {
+      "C": 8,
+      "U": 6,
+      "R": 1
+    },
+    "landCount": 14,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "Seat of the Synod",
+        "count": 4
+      },
+      {
+        "name": "Urza's Saga",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Thought Monitor"
+}

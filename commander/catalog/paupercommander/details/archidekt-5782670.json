@@ -1,0 +1,450 @@
+{
+  "id": "archidekt-5782670",
+  "format": "paupercommander",
+  "name": "Colorless Pauper",
+  "archetype": "Colorless Pauper",
+  "colors": [
+    "C"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Accorder's Shield",
+    "Adventuring Gear",
+    "Alchemist's Vial",
+    "Arcane Signet",
+    "Arcbound Bruiser",
+    "Arcbound Crusher",
+    "Arcbound Hybrid",
+    "Arcbound Stinger",
+    "Arcbound Worker",
+    "Armory of Iroas",
+    "Bladed Pinions",
+    "Bonded Construct",
+    "Bonesplitter",
+    "Bottle Golems",
+    "Bronze Walrus",
+    "Campfire",
+    "Campus Guide",
+    "Cathar's Shield",
+    "Cave of Temptation",
+    "Chromatic Sphere",
+    "Chromatic Star",
+    "Cliffhaven Kitesail",
+    "Commander's Sphere",
+    "Crashing Drawbridge",
+    "Crystal Grotto",
+    "Darksteel Citadel",
+    "Dune Mover",
+    "Eldrazi Devastator",
+    "Environmental Sciences",
+    "Excavated Wall",
+    "Expanded Anatomy",
+    "Explorer's Scope",
+    "Farfinder",
+    "Forge of Heroes",
+    "Foundry Inspector",
+    "Gingerbrute",
+    "Golem Foundry",
+    "Haunted Fengraf",
+    "Ichor Wellspring",
+    "Introduction to Annihilation",
+    "Introduction to Prophecy",
+    "Iron Apprentice",
+    "Iron Bully",
+    "Jawbone Skulkin",
+    "Kozilek's Channeler",
+    "Lightning-Core Excavator",
+    "Locthwain Gargoyle",
+    "Maelstrom Colossus",
+    "Manakin",
+    "Marut",
+    "Myr Enforcer",
+    "Myr Kinsmith",
+    "Myr Retriever",
+    "Myr Scrapling",
+    "Opal Palace",
+    "Ornithopter",
+    "Ornithopter of Paradise",
+    "Pardic Wanderer",
+    "Phyrexian Archivist",
+    "Pilgrim's Eye",
+    "Prophet of the Peak",
+    "Prying Blade",
+    "Quicksand",
+    "Radiant Fountain",
+    "Ruin Processor",
+    "Scour from Existence",
+    "Skittering Surveyor",
+    "Sparring Construct",
+    "Sunscorched Desert",
+    "Ulamog's Crusher",
+    "Urza's Mine",
+    "Urza's Power Plant",
+    "Urza's Tower",
+    "Walking Atlas",
+    "Wastes",
+    "Whispersilk Cloak",
+    "Workshop Assistant"
+  ],
+  "event": "Archidekt",
+  "date": "2025-01-24",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5782670",
+  "mainboard": [
+    {
+      "name": "Accorder's Shield",
+      "count": 1
+    },
+    {
+      "name": "Adventuring Gear",
+      "count": 1
+    },
+    {
+      "name": "Alchemist's Vial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Arcbound Bruiser",
+      "count": 1
+    },
+    {
+      "name": "Arcbound Hybrid",
+      "count": 1
+    },
+    {
+      "name": "Arcbound Stinger",
+      "count": 1
+    },
+    {
+      "name": "Arcbound Worker",
+      "count": 1
+    },
+    {
+      "name": "Armory of Iroas",
+      "count": 1
+    },
+    {
+      "name": "Bladed Pinions",
+      "count": 1
+    },
+    {
+      "name": "Bonded Construct",
+      "count": 1
+    },
+    {
+      "name": "Bonesplitter",
+      "count": 1
+    },
+    {
+      "name": "Bottle Golems",
+      "count": 1
+    },
+    {
+      "name": "Bronze Walrus",
+      "count": 1
+    },
+    {
+      "name": "Campfire",
+      "count": 1
+    },
+    {
+      "name": "Campus Guide",
+      "count": 1
+    },
+    {
+      "name": "Cathar's Shield",
+      "count": 1
+    },
+    {
+      "name": "Cave of Temptation",
+      "count": 1
+    },
+    {
+      "name": "Chromatic Sphere",
+      "count": 1
+    },
+    {
+      "name": "Chromatic Star",
+      "count": 1
+    },
+    {
+      "name": "Cliffhaven Kitesail",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Crashing Drawbridge",
+      "count": 1
+    },
+    {
+      "name": "Crystal Grotto",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Dune Mover",
+      "count": 1
+    },
+    {
+      "name": "Eldrazi Devastator",
+      "count": 1
+    },
+    {
+      "name": "Environmental Sciences",
+      "count": 1
+    },
+    {
+      "name": "Excavated Wall",
+      "count": 1
+    },
+    {
+      "name": "Expanded Anatomy",
+      "count": 1
+    },
+    {
+      "name": "Explorer's Scope",
+      "count": 1
+    },
+    {
+      "name": "Farfinder",
+      "count": 1
+    },
+    {
+      "name": "Forge of Heroes",
+      "count": 1
+    },
+    {
+      "name": "Foundry Inspector",
+      "count": 1
+    },
+    {
+      "name": "Gingerbrute",
+      "count": 1
+    },
+    {
+      "name": "Golem Foundry",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Introduction to Annihilation",
+      "count": 1
+    },
+    {
+      "name": "Introduction to Prophecy",
+      "count": 1
+    },
+    {
+      "name": "Iron Apprentice",
+      "count": 1
+    },
+    {
+      "name": "Iron Bully",
+      "count": 1
+    },
+    {
+      "name": "Jawbone Skulkin",
+      "count": 1
+    },
+    {
+      "name": "Kozilek's Channeler",
+      "count": 1
+    },
+    {
+      "name": "Lightning-Core Excavator",
+      "count": 1
+    },
+    {
+      "name": "Locthwain Gargoyle",
+      "count": 1
+    },
+    {
+      "name": "Maelstrom Colossus",
+      "count": 1
+    },
+    {
+      "name": "Manakin",
+      "count": 1
+    },
+    {
+      "name": "Marut",
+      "count": 1
+    },
+    {
+      "name": "Myr Enforcer",
+      "count": 1
+    },
+    {
+      "name": "Myr Kinsmith",
+      "count": 1
+    },
+    {
+      "name": "Myr Retriever",
+      "count": 1
+    },
+    {
+      "name": "Myr Scrapling",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Pardic Wanderer",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Archivist",
+      "count": 1
+    },
+    {
+      "name": "Pilgrim's Eye",
+      "count": 1
+    },
+    {
+      "name": "Prophet of the Peak",
+      "count": 1
+    },
+    {
+      "name": "Prying Blade",
+      "count": 1
+    },
+    {
+      "name": "Quicksand",
+      "count": 1
+    },
+    {
+      "name": "Radiant Fountain",
+      "count": 1
+    },
+    {
+      "name": "Ruin Processor",
+      "count": 1
+    },
+    {
+      "name": "Scour from Existence",
+      "count": 1
+    },
+    {
+      "name": "Skittering Surveyor",
+      "count": 1
+    },
+    {
+      "name": "Sparring Construct",
+      "count": 1
+    },
+    {
+      "name": "Sunscorched Desert",
+      "count": 1
+    },
+    {
+      "name": "Ulamog's Crusher",
+      "count": 1
+    },
+    {
+      "name": "Urza's Mine",
+      "count": 1
+    },
+    {
+      "name": "Urza's Power Plant",
+      "count": 1
+    },
+    {
+      "name": "Urza's Tower",
+      "count": 1
+    },
+    {
+      "name": "Walking Atlas",
+      "count": 1
+    },
+    {
+      "name": "Wastes",
+      "count": 24
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Workshop Assistant",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Arcbound Crusher",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Khrow"
+  ],
+  "hash": "59be4247da8b07e3",
+  "viewCount": 1817,
+  "manaProfile": {
+    "colors": [
+      "C"
+    ],
+    "pipCounts": {},
+    "sourceCounts": {
+      "C": 33
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Wastes",
+        "count": 24
+      },
+      {
+        "name": "Cave of Temptation",
+        "count": 1
+      },
+      {
+        "name": "Crystal Grotto",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 76,
+      "totalCardCount": 76,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Eldrazi Devastator"
+}

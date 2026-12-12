@@ -1,0 +1,192 @@
+{
+  "id": "mtgtop8-88106-868494",
+  "format": "standard",
+  "name": "Izzet Lesson",
+  "archetype": "Izzet Lesson",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abandon Attachments",
+    "Accumulate Wisdom",
+    "Colorstorm Stallion",
+    "Combustion Technique",
+    "Firebending Lesson",
+    "Gran-Gran",
+    "Iroh's Demonstration",
+    "Island",
+    "It'll Quench Ya!",
+    "Mathemagics",
+    "Mountain",
+    "Pit of Offerings",
+    "Price of Freedom",
+    "Riverpyre Verge",
+    "Spell Pierce",
+    "Spell Snare",
+    "Spirebluff Canal",
+    "Splatter Technique",
+    "Steam Vents",
+    "Tablet of Discovery",
+    "Thor, God of Thunder",
+    "Three Steps Ahead"
+  ],
+  "event": "MTGO Showcase Challenge",
+  "date": "",
+  "placement": 15,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=88106&d=868494&f=ST",
+  "mainboard": [
+    {
+      "name": "Abandon Attachments",
+      "count": 4
+    },
+    {
+      "name": "Accumulate Wisdom",
+      "count": 4
+    },
+    {
+      "name": "Combustion Technique",
+      "count": 4
+    },
+    {
+      "name": "Firebending Lesson",
+      "count": 4
+    },
+    {
+      "name": "Gran-Gran",
+      "count": 4
+    },
+    {
+      "name": "Iroh's Demonstration",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 7
+    },
+    {
+      "name": "It'll Quench Ya!",
+      "count": 4
+    },
+    {
+      "name": "Mathemagics",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 3
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 4
+    },
+    {
+      "name": "Spell Snare",
+      "count": 1
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Splatter Technique",
+      "count": 2
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Tablet of Discovery",
+      "count": 4
+    },
+    {
+      "name": "Thor, God of Thunder",
+      "count": 2
+    },
+    {
+      "name": "Three Steps Ahead",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Colorstorm Stallion",
+      "count": 3
+    },
+    {
+      "name": "Mathemagics",
+      "count": 1
+    },
+    {
+      "name": "Pit of Offerings",
+      "count": 2
+    },
+    {
+      "name": "Price of Freedom",
+      "count": 4
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Spell Snare",
+      "count": 1
+    },
+    {
+      "name": "Thor, God of Thunder",
+      "count": 1
+    },
+    {
+      "name": "Three Steps Ahead",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "6a25352baf6757fa",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 25,
+      "R": 26
+    },
+    "sourceCounts": {
+      "U": 19,
+      "R": 15
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 7
+      },
+      {
+        "name": "Riverpyre Verge",
+        "count": 4
+      },
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Splatter Technique"
+}

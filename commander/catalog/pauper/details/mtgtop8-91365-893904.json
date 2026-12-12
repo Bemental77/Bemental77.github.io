@@ -1,0 +1,159 @@
+{
+  "id": "mtgtop8-91365-893904",
+  "format": "pauper",
+  "name": "Gruul Aggro",
+  "archetype": "Gruul Aggro",
+  "colors": [
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arbor Elf",
+    "Avenging Hunter",
+    "Bannerhide Krushok",
+    "Eldrazi Repurposer",
+    "Evolution Witness",
+    "Forest",
+    "Jewel Thief",
+    "Malevolent Rumble",
+    "Mountain",
+    "Nylea's Disciple",
+    "Nyxborn Hydra",
+    "Ram Through",
+    "Shinen of Life's Roar",
+    "Troublemaker Ouphe",
+    "Utopia Sprawl",
+    "Vines of Vastwood",
+    "Wild Growth",
+    "Winding Way",
+    "Writhing Chrysalis"
+  ],
+  "event": "Porcheddon @ TradingChiappaGames (Roma, italy)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91365&d=893904&f=PAU",
+  "mainboard": [
+    {
+      "name": "Arbor Elf",
+      "count": 4
+    },
+    {
+      "name": "Avenging Hunter",
+      "count": 4
+    },
+    {
+      "name": "Bannerhide Krushok",
+      "count": 4
+    },
+    {
+      "name": "Eldrazi Repurposer",
+      "count": 4
+    },
+    {
+      "name": "Evolution Witness",
+      "count": 2
+    },
+    {
+      "name": "Forest",
+      "count": 15
+    },
+    {
+      "name": "Jewel Thief",
+      "count": 4
+    },
+    {
+      "name": "Malevolent Rumble",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 2
+    },
+    {
+      "name": "Nyxborn Hydra",
+      "count": 4
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 4
+    },
+    {
+      "name": "Wild Growth",
+      "count": 3
+    },
+    {
+      "name": "Winding Way",
+      "count": 2
+    },
+    {
+      "name": "Writhing Chrysalis",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Nylea's Disciple",
+      "count": 2
+    },
+    {
+      "name": "Ram Through",
+      "count": 4
+    },
+    {
+      "name": "Shinen of Life's Roar",
+      "count": 3
+    },
+    {
+      "name": "Troublemaker Ouphe",
+      "count": 3
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "aa83c2032ee26b66",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "G": 43,
+      "R": 4
+    },
+    "sourceCounts": {
+      "G": 15,
+      "R": 2
+    },
+    "landCount": 17,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 15
+      },
+      {
+        "name": "Mountain",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 14,
+      "totalCardCount": 14,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Avenging Hunter"
+}

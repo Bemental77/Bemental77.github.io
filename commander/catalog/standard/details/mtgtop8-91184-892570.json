@@ -1,0 +1,213 @@
+{
+  "id": "mtgtop8-91184-892570",
+  "format": "standard",
+  "name": "Izzet Spellementals",
+  "archetype": "Izzet Spellementals",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Broadside Barrage",
+    "Burst Lightning",
+    "Colorstorm Stallion",
+    "Disdainful Stroke",
+    "Eddymurk Crab",
+    "Flashfreeze",
+    "Flow State",
+    "Get Out",
+    "Hearth Elemental",
+    "Hydro-Man, Fluid Felon",
+    "Ill-Timed Explosion",
+    "Impractical Joke",
+    "Island",
+    "Multiversal Passage",
+    "Opt",
+    "Prismari Charm",
+    "Ral, Crackling Wit",
+    "Riverpyre Verge",
+    "Sleight of Hand",
+    "Spell Pierce",
+    "Spell Snare",
+    "Spirebluff Canal",
+    "Steam Vents",
+    "Sunderflock",
+    "Sunspine Lynx",
+    "Traumatic Critique",
+    "Winternight Stories"
+  ],
+  "event": "MTGO Challenge 16",
+  "date": "2026-09-23",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91184&d=892570&f=ST",
+  "mainboard": [
+    {
+      "name": "Burst Lightning",
+      "count": 2
+    },
+    {
+      "name": "Eddymurk Crab",
+      "count": 4
+    },
+    {
+      "name": "Flow State",
+      "count": 1
+    },
+    {
+      "name": "Get Out",
+      "count": 2
+    },
+    {
+      "name": "Hearth Elemental",
+      "count": 4
+    },
+    {
+      "name": "Impractical Joke",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 6
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 2
+    },
+    {
+      "name": "Opt",
+      "count": 4
+    },
+    {
+      "name": "Prismari Charm",
+      "count": 4
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 4
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 4
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Sunderflock",
+      "count": 4
+    },
+    {
+      "name": "Traumatic Critique",
+      "count": 3
+    },
+    {
+      "name": "Winternight Stories",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Broadside Barrage",
+      "count": 2
+    },
+    {
+      "name": "Colorstorm Stallion",
+      "count": 3
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 2
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 1
+    },
+    {
+      "name": "Hydro-Man, Fluid Felon",
+      "count": 2
+    },
+    {
+      "name": "Ill-Timed Explosion",
+      "count": 1
+    },
+    {
+      "name": "Ral, Crackling Wit",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Spell Snare",
+      "count": 1
+    },
+    {
+      "name": "Sunspine Lynx",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "58cade796c7046dd",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 20,
+      "U": 41
+    },
+    "sourceCounts": {
+      "U": 18,
+      "R": 12
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 6
+      },
+      {
+        "name": "Riverpyre Verge",
+        "count": 4
+      },
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Sunderflock"
+}

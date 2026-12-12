@@ -1,0 +1,206 @@
+{
+  "id": "mtgtop8-90070-883699",
+  "format": "pioneer",
+  "name": "Orzhov Aggro",
+  "archetype": "Orzhov Aggro",
+  "colors": [
+    "B",
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Archfiend of the Dross",
+    "Archon of Emeria",
+    "Brightclimb Pathway",
+    "Castle Locthwain",
+    "Clarion Conqueror",
+    "Concealed Courtyard",
+    "Doorkeeper Thrull",
+    "Farewell",
+    "Fatal Push",
+    "Godless Shrine",
+    "Graveyard Trespasser",
+    "Hallowed Moonlight",
+    "Invoke Despair",
+    "Mutavault",
+    "Pest Control",
+    "Plains",
+    "Renounce the Guilds",
+    "Rest in Peace",
+    "Shattered Sanctum",
+    "Sheoldred, the Apocalypse",
+    "Swamp",
+    "Takenuma, Abandoned Mire",
+    "The Sentry, Golden Guardian",
+    "Thoughtseize",
+    "Unholy Annex / Ritual Chamber",
+    "Urborg, Tomb of Yawgmoth",
+    "Vanishing Verse"
+  ],
+  "event": "Summer Sun's Zenith Qualifier @ TC (Tokyo, Japan)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90070&d=883699&f=PI",
+  "mainboard": [
+    {
+      "name": "Archfiend of the Dross",
+      "count": 3
+    },
+    {
+      "name": "Brightclimb Pathway",
+      "count": 3
+    },
+    {
+      "name": "Castle Locthwain",
+      "count": 1
+    },
+    {
+      "name": "Clarion Conqueror",
+      "count": 4
+    },
+    {
+      "name": "Concealed Courtyard",
+      "count": 4
+    },
+    {
+      "name": "Doorkeeper Thrull",
+      "count": 4
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 4
+    },
+    {
+      "name": "Graveyard Trespasser",
+      "count": 4
+    },
+    {
+      "name": "Mutavault",
+      "count": 4
+    },
+    {
+      "name": "Pest Control",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Shattered Sanctum",
+      "count": 4
+    },
+    {
+      "name": "Sheoldred, the Apocalypse",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 2
+    },
+    {
+      "name": "Takenuma, Abandoned Mire",
+      "count": 1
+    },
+    {
+      "name": "The Sentry, Golden Guardian",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Unholy Annex / Ritual Chamber",
+      "count": 4
+    },
+    {
+      "name": "Urborg, Tomb of Yawgmoth",
+      "count": 1
+    },
+    {
+      "name": "Vanishing Verse",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Archon of Emeria",
+      "count": 4
+    },
+    {
+      "name": "Farewell",
+      "count": 1
+    },
+    {
+      "name": "Hallowed Moonlight",
+      "count": 4
+    },
+    {
+      "name": "Invoke Despair",
+      "count": 2
+    },
+    {
+      "name": "Renounce the Guilds",
+      "count": 2
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "44f0f009e62bf8d5",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 39,
+      "W": 14
+    },
+    "sourceCounts": {
+      "B": 20,
+      "W": 16,
+      "C": 4
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Concealed Courtyard",
+        "count": 4
+      },
+      {
+        "name": "Godless Shrine",
+        "count": 4
+      },
+      {
+        "name": "Mutavault",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-card-artifact+local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Archfiend of the Dross"
+}

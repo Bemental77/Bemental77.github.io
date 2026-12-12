@@ -1,0 +1,240 @@
+{
+  "id": "mtgtop8-90379-886050",
+  "format": "pioneer",
+  "name": "Rb Goblins",
+  "archetype": "Rb Goblins",
+  "colors": [
+    "B",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Agatha's Soul Cauldron",
+    "Battle Cry Goblin",
+    "Blackcleave Cliffs",
+    "Blood Crypt",
+    "Boggart Cursecrafter",
+    "Cacophony Scamp",
+    "Call of the Death-Dweller",
+    "Cavern of Souls",
+    "Champion of the Weird",
+    "Conspicuous Snoop",
+    "Damping Sphere",
+    "Den of the Bugbear",
+    "Eclipsed Realms",
+    "Fable of the Mirror-Breaker",
+    "Goblin Chainwhirler",
+    "Goblin Trashmaster",
+    "Grub, Storied Matriarch",
+    "Haunted Ridge",
+    "Howlsquad Heavy",
+    "Krenko's Buzzcrusher",
+    "Krenko, Mob Boss",
+    "Leyline of the Void",
+    "Masked Vandal",
+    "Mountain",
+    "Nameless Inversion",
+    "Raucous Theater",
+    "Rundvelt Hordemaster",
+    "Skirk Prospector",
+    "Stomping Ground",
+    "Swamp",
+    "Taster of Wares",
+    "Thoughtseize",
+    "Untimely Malfunction"
+  ],
+  "event": "Weekly Event @ Redraft Store (Katowice, Poland)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90379&d=886050&f=PI",
+  "mainboard": [
+    {
+      "name": "Agatha's Soul Cauldron",
+      "count": 1
+    },
+    {
+      "name": "Battle Cry Goblin",
+      "count": 4
+    },
+    {
+      "name": "Blackcleave Cliffs",
+      "count": 4
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 4
+    },
+    {
+      "name": "Boggart Cursecrafter",
+      "count": 3
+    },
+    {
+      "name": "Cacophony Scamp",
+      "count": 4
+    },
+    {
+      "name": "Call of the Death-Dweller",
+      "count": 2
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 4
+    },
+    {
+      "name": "Champion of the Weird",
+      "count": 1
+    },
+    {
+      "name": "Conspicuous Snoop",
+      "count": 4
+    },
+    {
+      "name": "Den of the Bugbear",
+      "count": 2
+    },
+    {
+      "name": "Eclipsed Realms",
+      "count": 1
+    },
+    {
+      "name": "Fable of the Mirror-Breaker",
+      "count": 3
+    },
+    {
+      "name": "Goblin Chainwhirler",
+      "count": 4
+    },
+    {
+      "name": "Grub, Storied Matriarch",
+      "count": 1
+    },
+    {
+      "name": "Haunted Ridge",
+      "count": 1
+    },
+    {
+      "name": "Howlsquad Heavy",
+      "count": 1
+    },
+    {
+      "name": "Krenko, Mob Boss",
+      "count": 2
+    },
+    {
+      "name": "Mountain",
+      "count": 3
+    },
+    {
+      "name": "Raucous Theater",
+      "count": 1
+    },
+    {
+      "name": "Rundvelt Hordemaster",
+      "count": 4
+    },
+    {
+      "name": "Skirk Prospector",
+      "count": 4
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Taster of Wares",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Damping Sphere",
+      "count": 1
+    },
+    {
+      "name": "Goblin Trashmaster",
+      "count": 1
+    },
+    {
+      "name": "Krenko's Buzzcrusher",
+      "count": 1
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 3
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 1
+    },
+    {
+      "name": "Nameless Inversion",
+      "count": 3
+    },
+    {
+      "name": "Taster of Wares",
+      "count": 2
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 2
+    },
+    {
+      "name": "Untimely Malfunction",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "443ab2ed47b8e7cc",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 47,
+      "B": 8
+    },
+    "sourceCounts": {
+      "B": 11,
+      "R": 16,
+      "G": 1
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Blackcleave Cliffs",
+        "count": 4
+      },
+      {
+        "name": "Blood Crypt",
+        "count": 4
+      },
+      {
+        "name": "Cavern of Souls",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 25,
+      "totalCardCount": 25,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Krenko, Mob Boss"
+}

@@ -1,0 +1,452 @@
+{
+  "id": "archidekt-4313332",
+  "format": "paupercommander",
+  "name": "Cormella",
+  "archetype": "Cormella",
+  "colors": [
+    "B",
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arcane Denial",
+    "Arcane Signet",
+    "Archaeomancer",
+    "Ardent Elementalist",
+    "Ash Barrens",
+    "Ashnod's Altar",
+    "Big Score",
+    "Brainstorm",
+    "Breath Weapon",
+    "Capsize",
+    "Cast Down",
+    "Command Tower",
+    "Cormela, Glamour Thief",
+    "Counterspell",
+    "Crypt Rats",
+    "Deadly Dispute",
+    "Demonic Gifts",
+    "Dimir Infiltrator",
+    "Dimir Signet",
+    "Dispel",
+    "Dizzy Spell",
+    "Drift of Phantasms",
+    "Echoing Truth",
+    "Energy Refractor",
+    "Evolving Wilds",
+    "Exhume",
+    "Faithless Looting",
+    "Feed the Swarm",
+    "Fiery Cannonade",
+    "Fireball",
+    "Firebrand Archer",
+    "Foil",
+    "Frantic Search",
+    "Ghostly Flicker",
+    "Gitaxian Probe",
+    "Go for the Throat",
+    "Great Furnace",
+    "Impulse",
+    "Island",
+    "Izzet Signet",
+    "Kessig Flamebreather",
+    "Maestros Theater",
+    "Mana Leak",
+    "Merchant Scroll",
+    "Mountain",
+    "Muddle the Mixture",
+    "Negate",
+    "Oubliette",
+    "Peregrine Drake",
+    "Perplex",
+    "Ponder",
+    "Preordain",
+    "Rakdos Signet",
+    "Reckoner's Bargain",
+    "Refocus",
+    "Rolling Thunder",
+    "Seat of the Synod",
+    "Shred Memory",
+    "Sign in Blood",
+    "Smash to Dust",
+    "Snuff Out",
+    "Spell Pierce",
+    "Swamp",
+    "Terminate",
+    "Terramorphic Expanse",
+    "Thermo-Alchemist",
+    "Thermopod",
+    "Treasure Cruise",
+    "Trespasser's Curse",
+    "Unexpected Windfall",
+    "Vault of Whispers",
+    "Village Rites",
+    "Viscera Seer",
+    "Whispers of the Muse",
+    "Witness Protection"
+  ],
+  "event": "Archidekt",
+  "date": "2023-04-09",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4313332",
+  "mainboard": [
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Ardent Elementalist",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Ashnod's Altar",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Breath Weapon",
+      "count": 1
+    },
+    {
+      "name": "Capsize",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Demonic Gifts",
+      "count": 1
+    },
+    {
+      "name": "Dimir Infiltrator",
+      "count": 1
+    },
+    {
+      "name": "Dimir Signet",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Dizzy Spell",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 1
+    },
+    {
+      "name": "Echoing Truth",
+      "count": 1
+    },
+    {
+      "name": "Energy Refractor",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Exhume",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Fiery Cannonade",
+      "count": 1
+    },
+    {
+      "name": "Fireball",
+      "count": 1
+    },
+    {
+      "name": "Firebrand Archer",
+      "count": 1
+    },
+    {
+      "name": "Foil",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "Impulse",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 10
+    },
+    {
+      "name": "Izzet Signet",
+      "count": 1
+    },
+    {
+      "name": "Kessig Flamebreather",
+      "count": 1
+    },
+    {
+      "name": "Maestros Theater",
+      "count": 1
+    },
+    {
+      "name": "Mana Leak",
+      "count": 1
+    },
+    {
+      "name": "Merchant Scroll",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 8
+    },
+    {
+      "name": "Muddle the Mixture",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Oubliette",
+      "count": 1
+    },
+    {
+      "name": "Peregrine Drake",
+      "count": 1
+    },
+    {
+      "name": "Perplex",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Signet",
+      "count": 1
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 1
+    },
+    {
+      "name": "Refocus",
+      "count": 1
+    },
+    {
+      "name": "Rolling Thunder",
+      "count": 1
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 1
+    },
+    {
+      "name": "Shred Memory",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Smash to Dust",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 10
+    },
+    {
+      "name": "Terminate",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thermo-Alchemist",
+      "count": 1
+    },
+    {
+      "name": "Thermopod",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Trespasser's Curse",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Viscera Seer",
+      "count": 1
+    },
+    {
+      "name": "Whispers of the Muse",
+      "count": 1
+    },
+    {
+      "name": "Witness Protection",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Cormela, Glamour Thief",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by baconmaster95"
+  ],
+  "hash": "3d20cc86a29b1480",
+  "viewCount": 1113,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 33,
+      "R": 16,
+      "B": 20
+    },
+    "sourceCounts": {
+      "C": 1,
+      "R": 9,
+      "U": 11,
+      "B": 11
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "U",
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 10
+      },
+      {
+        "name": "Swamp",
+        "count": 10
+      },
+      {
+        "name": "Mountain",
+        "count": 8
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 74,
+      "totalCardCount": 74,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

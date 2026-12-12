@@ -1,0 +1,215 @@
+{
+  "id": "mtgtop8-91286-893255",
+  "format": "legacy",
+  "name": "Mardu Aggro",
+  "archetype": "Mardu Aggro",
+  "colors": [
+    "B",
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ajani, Nacatl Pariah",
+    "Amped Raptor",
+    "Arid Mesa",
+    "Badlands",
+    "Cabal Therapy",
+    "Containment Priest",
+    "Deafening Silence",
+    "Elegant Parlor",
+    "Goblin Bombardment",
+    "Guide of Souls",
+    "Hexing Squelcher",
+    "Karakas",
+    "Leyline of the Void",
+    "March of Otherworldly Light",
+    "Marsh Flats",
+    "Null Rod",
+    "Ocelot Pride",
+    "Orcish Bowmasters",
+    "Phlage, Titan of Fire's Fury",
+    "Plains",
+    "Plateau",
+    "Red Elemental Blast",
+    "Scrubland",
+    "Shadowy Backstreet",
+    "Swords to Plowshares",
+    "Thoughtseize",
+    "Voice of Victory",
+    "Wasteland"
+  ],
+  "event": "Mont Weekly Event @ Mont CardShop (Campinas, Brazil)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91286&d=893255&f=LE",
+  "mainboard": [
+    {
+      "name": "Ajani, Nacatl Pariah",
+      "count": 4
+    },
+    {
+      "name": "Amped Raptor",
+      "count": 4
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 4
+    },
+    {
+      "name": "Badlands",
+      "count": 1
+    },
+    {
+      "name": "Cabal Therapy",
+      "count": 3
+    },
+    {
+      "name": "Elegant Parlor",
+      "count": 1
+    },
+    {
+      "name": "Goblin Bombardment",
+      "count": 2
+    },
+    {
+      "name": "Guide of Souls",
+      "count": 4
+    },
+    {
+      "name": "Hexing Squelcher",
+      "count": 3
+    },
+    {
+      "name": "Karakas",
+      "count": 2
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 4
+    },
+    {
+      "name": "Ocelot Pride",
+      "count": 4
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 3
+    },
+    {
+      "name": "Phlage, Titan of Fire's Fury",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Plateau",
+      "count": 2
+    },
+    {
+      "name": "Scrubland",
+      "count": 2
+    },
+    {
+      "name": "Shadowy Backstreet",
+      "count": 1
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 4
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 3
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 3
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Containment Priest",
+      "count": 2
+    },
+    {
+      "name": "Deafening Silence",
+      "count": 3
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 4
+    },
+    {
+      "name": "March of Otherworldly Light",
+      "count": 2
+    },
+    {
+      "name": "Null Rod",
+      "count": 2
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "c17717705aea2626",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 20,
+      "R": 10,
+      "B": 9
+    },
+    "sourceCounts": {
+      "B": 4,
+      "R": 4,
+      "W": 9,
+      "C": 4
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Arid Mesa",
+        "count": 4
+      },
+      {
+        "name": "Marsh Flats",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Phlage, Titan of Fire's Fury"
+}

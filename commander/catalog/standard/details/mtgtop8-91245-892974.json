@@ -1,0 +1,207 @@
+{
+  "id": "mtgtop8-91245-892974",
+  "format": "standard",
+  "name": "Temur Aggro",
+  "archetype": "Temur Aggro",
+  "colors": [
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Botanical Sanctum",
+    "Breeding Pool",
+    "Cactusfolk Sureshot",
+    "Devastating Onslaught",
+    "Forest",
+    "Ill-Timed Explosion",
+    "Interdimensional Web Watch",
+    "Into the Flood Maw",
+    "Island",
+    "Leatherhead, Swamp Stalker",
+    "Llanowar Elves",
+    "Lumbering Worldwagon",
+    "Marang River Regent",
+    "Michelangelo's Technique",
+    "Mountain",
+    "Obliterating Bolt",
+    "Outcaster Trailblazer",
+    "Quantum Riddler",
+    "Riverpyre Verge",
+    "Soul-Guide Lantern",
+    "Spider Manifestation",
+    "Spider-Sense",
+    "Starting Town",
+    "Stomping Ground",
+    "Surrak, Elusive Hunter",
+    "Temur Battlecrier",
+    "Willowrush Verge"
+  ],
+  "event": "RCQ @ Ítaca (Madrid, Spain)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91245&d=892974&f=ST",
+  "mainboard": [
+    {
+      "name": "Botanical Sanctum",
+      "count": 3
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 4
+    },
+    {
+      "name": "Cactusfolk Sureshot",
+      "count": 2
+    },
+    {
+      "name": "Devastating Onslaught",
+      "count": 2
+    },
+    {
+      "name": "Forest",
+      "count": 3
+    },
+    {
+      "name": "Interdimensional Web Watch",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 4
+    },
+    {
+      "name": "Lumbering Worldwagon",
+      "count": 4
+    },
+    {
+      "name": "Marang River Regent",
+      "count": 2
+    },
+    {
+      "name": "Michelangelo's Technique",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 2
+    },
+    {
+      "name": "Outcaster Trailblazer",
+      "count": 4
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 4
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 1
+    },
+    {
+      "name": "Spider Manifestation",
+      "count": 4
+    },
+    {
+      "name": "Starting Town",
+      "count": 2
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 4
+    },
+    {
+      "name": "Temur Battlecrier",
+      "count": 4
+    },
+    {
+      "name": "Willowrush Verge",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ill-Timed Explosion",
+      "count": 2
+    },
+    {
+      "name": "Into the Flood Maw",
+      "count": 3
+    },
+    {
+      "name": "Leatherhead, Swamp Stalker",
+      "count": 2
+    },
+    {
+      "name": "Obliterating Bolt",
+      "count": 2
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    },
+    {
+      "name": "Spider-Sense",
+      "count": 2
+    },
+    {
+      "name": "Surrak, Elusive Hunter",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "b405968404cecc6a",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 12,
+      "G": 26,
+      "U": 16
+    },
+    "sourceCounts": {
+      "G": 15,
+      "U": 11,
+      "R": 7
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Breeding Pool",
+        "count": 4
+      },
+      {
+        "name": "Stomping Ground",
+        "count": 4
+      },
+      {
+        "name": "Botanical Sanctum",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Marang River Regent"
+}

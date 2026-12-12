@@ -1,0 +1,224 @@
+{
+  "id": "mtgtop8-89899-882211",
+  "format": "pioneer",
+  "name": "Omniscience",
+  "archetype": "Omniscience",
+  "colors": [
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abuelo's Awakening",
+    "Adarkar Wastes",
+    "Confounding Riddle",
+    "Consider",
+    "Consult the Star Charts",
+    "Deserted Beach",
+    "Founding the Third Path",
+    "Get Lost",
+    "Hallowed Fountain",
+    "Hengegate Pathway",
+    "Island",
+    "Marang River Regent",
+    "Meticulous Archive",
+    "Mistrise Village",
+    "Mystical Dispute",
+    "Narset, Parter of Veils",
+    "No More Lies",
+    "Omniscience",
+    "Overlord of the Floodpits",
+    "Overlord of the Mistmoors",
+    "Plains",
+    "Roiling Dragonstorm",
+    "Sea Gate Restoration",
+    "Seachrome Coast",
+    "Shark Typhoon",
+    "Soul-Guide Lantern",
+    "Supreme Verdict",
+    "Surge of Salvation",
+    "Temporary Lockdown",
+    "The Wandering Emperor",
+    "Voice of Victory"
+  ],
+  "event": "ONLINE 25th @ Pioneer Spark",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89899&d=882211&f=PI",
+  "mainboard": [
+    {
+      "name": "Abuelo's Awakening",
+      "count": 4
+    },
+    {
+      "name": "Adarkar Wastes",
+      "count": 2
+    },
+    {
+      "name": "Confounding Riddle",
+      "count": 2
+    },
+    {
+      "name": "Consider",
+      "count": 4
+    },
+    {
+      "name": "Consult the Star Charts",
+      "count": 2
+    },
+    {
+      "name": "Deserted Beach",
+      "count": 4
+    },
+    {
+      "name": "Founding the Third Path",
+      "count": 1
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 3
+    },
+    {
+      "name": "Hengegate Pathway",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Marang River Regent",
+      "count": 4
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 2
+    },
+    {
+      "name": "Mistrise Village",
+      "count": 1
+    },
+    {
+      "name": "Narset, Parter of Veils",
+      "count": 2
+    },
+    {
+      "name": "No More Lies",
+      "count": 4
+    },
+    {
+      "name": "Omniscience",
+      "count": 4
+    },
+    {
+      "name": "Overlord of the Floodpits",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Roiling Dragonstorm",
+      "count": 3
+    },
+    {
+      "name": "Sea Gate Restoration",
+      "count": 4
+    },
+    {
+      "name": "Seachrome Coast",
+      "count": 2
+    },
+    {
+      "name": "Surge of Salvation",
+      "count": 1
+    },
+    {
+      "name": "Temporary Lockdown",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Get Lost",
+      "count": 2
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 2
+    },
+    {
+      "name": "Overlord of the Mistmoors",
+      "count": 3
+    },
+    {
+      "name": "Shark Typhoon",
+      "count": 2
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    },
+    {
+      "name": "Supreme Verdict",
+      "count": 1
+    },
+    {
+      "name": "The Wandering Emperor",
+      "count": 1
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "1ed9a119179c4afa",
+  "manaProfile": {
+    "colors": [
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 13,
+      "U": 56
+    },
+    "sourceCounts": {
+      "U": 17,
+      "W": 17
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "U",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Deserted Beach",
+        "count": 4
+      },
+      {
+        "name": "Hengegate Pathway",
+        "count": 4
+      },
+      {
+        "name": "Hallowed Fountain",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Omniscience"
+}

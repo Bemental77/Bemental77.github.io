@@ -1,0 +1,460 @@
+{
+  "id": "archidekt-4558392",
+  "format": "paupercommander",
+  "name": "PDH Izzet Tokens",
+  "archetype": "PDH Izzet Tokens",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aether Spellbomb",
+    "Arcane Denial",
+    "Arcane Signet",
+    "Betrothed of Fire",
+    "Blink of an Eye",
+    "Brainstorm",
+    "Circuits Act",
+    "Command Tower",
+    "Compulsive Research",
+    "Consider",
+    "Counterspell",
+    "Curfew",
+    "Deep Analysis",
+    "Distant Melody",
+    "Dive Down",
+    "Dragon Fodder",
+    "Faithless Looting",
+    "Fellwar Stone",
+    "Firebrand Archer",
+    "First Day of Class",
+    "Flame Slash",
+    "Forbidden Friendship",
+    "Forgotten Cave",
+    "Frantic Search",
+    "Galvanic Blast",
+    "Goblin Gathering",
+    "Goblin War Party",
+    "Great Furnace",
+    "Hard Evidence",
+    "Hordeling Outburst",
+    "Impact Tremors",
+    "Ingenious Artillerist",
+    "Into the Roil",
+    "Island",
+    "Izzet Boilerworks",
+    "Izzet Signet",
+    "Kessig Flamebreather",
+    "Krenko's Command",
+    "Kuldotha Rebirth",
+    "Lightning Bolt",
+    "Lonely Sandbar",
+    "Maestros Theater",
+    "Makeshift Munitions",
+    "Mishra's Onslaught",
+    "Mizzium Skin",
+    "Mob Justice",
+    "Molten Birth",
+    "Moonsnare Prototype",
+    "Mountain",
+    "Negate",
+    "Network Terminal",
+    "Neurok Stealthsuit",
+    "Nimblewright Schematic",
+    "Of One Mind",
+    "Pack Attack",
+    "Path of Ancestry",
+    "Perilous Research",
+    "Ponder",
+    "Preordain",
+    "Raid Bombardment",
+    "Reckless Fireweaver",
+    "Satyr's Cunning",
+    "Seat of the Synod",
+    "Serum Visions",
+    "Shared Discovery",
+    "Silverbluff Bridge",
+    "Sleight of Hand",
+    "Snap",
+    "Spawning Breath",
+    "Springleaf Drum",
+    "Startle",
+    "Swiftwater Cliffs",
+    "Thermo-Alchemist",
+    "Third Path Iconoclast",
+    "Thoughtcast",
+    "Treasure Cruise",
+    "Weapon Surge",
+    "Witty Roastmaster"
+  ],
+  "event": "Archidekt",
+  "date": "2023-05-17",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4558392",
+  "mainboard": [
+    {
+      "name": "Aether Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Betrothed of Fire",
+      "count": 1
+    },
+    {
+      "name": "Blink of an Eye",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Circuits Act",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Compulsive Research",
+      "count": 1
+    },
+    {
+      "name": "Consider",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Curfew",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Distant Melody",
+      "count": 1
+    },
+    {
+      "name": "Dive Down",
+      "count": 1
+    },
+    {
+      "name": "Dragon Fodder",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Firebrand Archer",
+      "count": 1
+    },
+    {
+      "name": "First Day of Class",
+      "count": 1
+    },
+    {
+      "name": "Flame Slash",
+      "count": 1
+    },
+    {
+      "name": "Forbidden Friendship",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Blast",
+      "count": 1
+    },
+    {
+      "name": "Goblin Gathering",
+      "count": 1
+    },
+    {
+      "name": "Goblin War Party",
+      "count": 1
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "Hard Evidence",
+      "count": 1
+    },
+    {
+      "name": "Hordeling Outburst",
+      "count": 1
+    },
+    {
+      "name": "Impact Tremors",
+      "count": 1
+    },
+    {
+      "name": "Ingenious Artillerist",
+      "count": 1
+    },
+    {
+      "name": "Into the Roil",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 12
+    },
+    {
+      "name": "Izzet Boilerworks",
+      "count": 1
+    },
+    {
+      "name": "Izzet Signet",
+      "count": 1
+    },
+    {
+      "name": "Kessig Flamebreather",
+      "count": 1
+    },
+    {
+      "name": "Krenko's Command",
+      "count": 1
+    },
+    {
+      "name": "Kuldotha Rebirth",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Maestros Theater",
+      "count": 1
+    },
+    {
+      "name": "Makeshift Munitions",
+      "count": 1
+    },
+    {
+      "name": "Mishra's Onslaught",
+      "count": 1
+    },
+    {
+      "name": "Mizzium Skin",
+      "count": 1
+    },
+    {
+      "name": "Mob Justice",
+      "count": 1
+    },
+    {
+      "name": "Molten Birth",
+      "count": 1
+    },
+    {
+      "name": "Moonsnare Prototype",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 12
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Network Terminal",
+      "count": 1
+    },
+    {
+      "name": "Neurok Stealthsuit",
+      "count": 1
+    },
+    {
+      "name": "Nimblewright Schematic",
+      "count": 1
+    },
+    {
+      "name": "Of One Mind",
+      "count": 1
+    },
+    {
+      "name": "Pack Attack",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Perilous Research",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Raid Bombardment",
+      "count": 1
+    },
+    {
+      "name": "Reckless Fireweaver",
+      "count": 1
+    },
+    {
+      "name": "Satyr's Cunning",
+      "count": 1
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 1
+    },
+    {
+      "name": "Serum Visions",
+      "count": 1
+    },
+    {
+      "name": "Shared Discovery",
+      "count": 1
+    },
+    {
+      "name": "Silverbluff Bridge",
+      "count": 1
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Spawning Breath",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Startle",
+      "count": 1
+    },
+    {
+      "name": "Swiftwater Cliffs",
+      "count": 1
+    },
+    {
+      "name": "Thermo-Alchemist",
+      "count": 1
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Weapon Surge",
+      "count": 1
+    },
+    {
+      "name": "Witty Roastmaster",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Third Path Iconoclast",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by tolariancommunitycollege"
+  ],
+  "hash": "2e4aa637c596cf26",
+  "viewCount": 21383,
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 28,
+      "R": 32
+    },
+    "sourceCounts": {
+      "R": 17,
+      "U": 17
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "R",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 12
+      },
+      {
+        "name": "Mountain",
+        "count": 12
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 77,
+      "totalCardCount": 77,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

@@ -1,0 +1,211 @@
+{
+  "id": "mtgtop8-91425-894350",
+  "format": "pauper",
+  "name": "Dimir Control",
+  "archetype": "Dimir Control",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Agony Warp",
+    "Annul",
+    "Arms of Hadar",
+    "Augur of Bolas",
+    "Baleful Strix",
+    "Blue Elemental Blast",
+    "Bojuka Bog",
+    "Brainstorm",
+    "Cast Down",
+    "Counterspell",
+    "Cut Down",
+    "Dispel",
+    "Extract a Confession",
+    "Faerie Seer",
+    "Foreboding Landscape",
+    "Hydroblast",
+    "Ice Tunnel",
+    "Island",
+    "Lórien Revealed",
+    "Moon-Circuit Hacker",
+    "Mukotai Ambusher",
+    "Ninja of the Deep Hours",
+    "Relic of Progenitus",
+    "Snuff Out",
+    "Spellstutter Sprite",
+    "Suffocating Fumes",
+    "Swamp",
+    "Thorn of the Black Rose"
+  ],
+  "event": "MTGO Challenge 16",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91425&d=894350&f=PAU",
+  "mainboard": [
+    {
+      "name": "Agony Warp",
+      "count": 1
+    },
+    {
+      "name": "Augur of Bolas",
+      "count": 2
+    },
+    {
+      "name": "Baleful Strix",
+      "count": 4
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Cast Down",
+      "count": 2
+    },
+    {
+      "name": "Counterspell",
+      "count": 4
+    },
+    {
+      "name": "Cut Down",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 2
+    },
+    {
+      "name": "Faerie Seer",
+      "count": 3
+    },
+    {
+      "name": "Foreboding Landscape",
+      "count": 2
+    },
+    {
+      "name": "Ice Tunnel",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 10
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 4
+    },
+    {
+      "name": "Moon-Circuit Hacker",
+      "count": 1
+    },
+    {
+      "name": "Mukotai Ambusher",
+      "count": 1
+    },
+    {
+      "name": "Ninja of the Deep Hours",
+      "count": 2
+    },
+    {
+      "name": "Snuff Out",
+      "count": 4
+    },
+    {
+      "name": "Spellstutter Sprite",
+      "count": 4
+    },
+    {
+      "name": "Suffocating Fumes",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 4
+    },
+    {
+      "name": "Arms of Hadar",
+      "count": 2
+    },
+    {
+      "name": "Blue Elemental Blast",
+      "count": 2
+    },
+    {
+      "name": "Extract a Confession",
+      "count": 1
+    },
+    {
+      "name": "Hydroblast",
+      "count": 4
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "c4d48fc97a0aa7a1",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 39,
+      "B": 16
+    },
+    "sourceCounts": {
+      "B": 6,
+      "C": 2,
+      "U": 14
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 10
+      },
+      {
+        "name": "Ice Tunnel",
+        "count": 4
+      },
+      {
+        "name": "Foreboding Landscape",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lórien Revealed"
+}

@@ -1,0 +1,148 @@
+{
+  "id": "mtgtop8-91652-896010",
+  "format": "pauper",
+  "name": "Mono Blue Terror",
+  "archetype": "Mono Blue Terror",
+  "colors": [
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Annul",
+    "Artful Dodge",
+    "Brainstorm",
+    "Counterspell",
+    "Cryptic Serpent",
+    "Deem Inferior",
+    "Dispel",
+    "Gut Shot",
+    "Hydroblast",
+    "Island",
+    "Lórien Revealed",
+    "Mental Note",
+    "Ponder",
+    "Preordain",
+    "Sleep of the Dead",
+    "Spreading Seas",
+    "Thought Scour",
+    "Tolarian Terror"
+  ],
+  "event": "Stilyok x Koncekhod @ Endstep",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91652&d=896010&f=PAU",
+  "mainboard": [
+    {
+      "name": "Artful Dodge",
+      "count": 2
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Counterspell",
+      "count": 4
+    },
+    {
+      "name": "Cryptic Serpent",
+      "count": 4
+    },
+    {
+      "name": "Deem Inferior",
+      "count": 2
+    },
+    {
+      "name": "Dispel",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 14
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 4
+    },
+    {
+      "name": "Mental Note",
+      "count": 4
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Preordain",
+      "count": 4
+    },
+    {
+      "name": "Sleep of the Dead",
+      "count": 2
+    },
+    {
+      "name": "Thought Scour",
+      "count": 4
+    },
+    {
+      "name": "Tolarian Terror",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 4
+    },
+    {
+      "name": "Gut Shot",
+      "count": 4
+    },
+    {
+      "name": "Hydroblast",
+      "count": 4
+    },
+    {
+      "name": "Spreading Seas",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "75ebb76ef47709a4",
+  "manaProfile": {
+    "colors": [
+      "U"
+    ],
+    "pipCounts": {
+      "U": 58
+    },
+    "sourceCounts": {
+      "U": 14
+    },
+    "landCount": 14,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 14
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 14,
+      "totalCardCount": 14,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Cryptic Serpent"
+}

@@ -1,0 +1,213 @@
+{
+  "id": "mtgtop8-91310-893462",
+  "format": "legacy",
+  "name": "Sneak Show",
+  "archetype": "Sneak Show",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Ancient Tomb",
+    "Atraxa, Grand Unifier",
+    "Brainstorm",
+    "Brotherhood's End",
+    "City of Traitors",
+    "Consign to Memory",
+    "Emrakul, the Aeons Torn",
+    "Force of Will",
+    "Hexing Squelcher",
+    "Island",
+    "Lotus Petal",
+    "Magus of the Moon",
+    "Misty Rainforest",
+    "Mountain",
+    "Ponder",
+    "Prismari Charm",
+    "Pyroblast",
+    "Pyroclasm",
+    "Raph & Mikey, Troublemakers",
+    "Scalding Tarn",
+    "Show and Tell",
+    "Sneak Attack",
+    "Spell Pierce",
+    "Stock Up",
+    "Thundering Falls",
+    "Volcanic Island"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 16,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91310&d=893462&f=LE",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Atraxa, Grand Unifier",
+      "count": 4
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "City of Traitors",
+      "count": 1
+    },
+    {
+      "name": "Emrakul, the Aeons Torn",
+      "count": 3
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 3
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Prismari Charm",
+      "count": 1
+    },
+    {
+      "name": "Raph & Mikey, Troublemakers",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 4
+    },
+    {
+      "name": "Show and Tell",
+      "count": 4
+    },
+    {
+      "name": "Sneak Attack",
+      "count": 4
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 3
+    },
+    {
+      "name": "Stock Up",
+      "count": 4
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Brotherhood's End",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Hexing Squelcher",
+      "count": 3
+    },
+    {
+      "name": "Magus of the Moon",
+      "count": 3
+    },
+    {
+      "name": "Pyroblast",
+      "count": 3
+    },
+    {
+      "name": "Pyroclasm",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "b19769f7dd9d30d7",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 6,
+      "W": 4,
+      "U": 32,
+      "B": 4,
+      "R": 7
+    },
+    "sourceCounts": {
+      "C": 5,
+      "U": 7,
+      "R": 6
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "Scalding Tarn",
+        "count": 4
+      },
+      {
+        "name": "Volcanic Island",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Emrakul, the Aeons Torn"
+}

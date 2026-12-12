@@ -1,0 +1,392 @@
+{
+  "id": "archidekt-4430327",
+  "format": "paupercommander",
+  "name": "Tallowisp Spirit Auras BABY ZUR",
+  "archetype": "Tallowisp Spirit Auras BABY ZUR",
+  "colors": [
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Angelic Curator",
+    "Angelic Gift",
+    "Angelic Page",
+    "Armor of Faith",
+    "Asha's Favor",
+    "Benevolent Blessing",
+    "Blessed Breath",
+    "Cartouche of Solidarity",
+    "Cho-Manno's Blessing",
+    "Chosen by Heliod",
+    "Custodi Squire",
+    "Detainment Spell",
+    "Drogskol Infantry",
+    "Eland Umbra",
+    "Ethereal Armor",
+    "Ethereal Haze",
+    "Flickering Spirit",
+    "Ghostly Sentinel",
+    "Guard Duty",
+    "Guardian's Magemark",
+    "Harsh Deceiver",
+    "Heron-Blessed Geist",
+    "Hobble",
+    "Holy Armor",
+    "Hopeful Eidolon",
+    "Hundred-Talon Strike",
+    "Hyena Umbra",
+    "Kami of False Hope",
+    "Kami of the Painted Road",
+    "Kindly Ancestor",
+    "Kithkin Armor",
+    "Lantern Kami",
+    "Lashknife",
+    "Lunarch Veteran",
+    "Mammoth Umbra",
+    "Mourning Patrol",
+    "Nurturing Presence",
+    "Otherworldly Journey",
+    "Pacifism",
+    "Pentarch Ward",
+    "Pilgrim of the Ages",
+    "Plains",
+    "Plow Through Reito",
+    "Quiet Purity",
+    "Reprobation",
+    "Revered Dead",
+    "Ritual of Steel",
+    "Samite Blessing",
+    "Sentinel's Eyes",
+    "Shinen of Stars' Light",
+    "Solid Footing",
+    "Soul-Strike Technique",
+    "Spectral Gateguards",
+    "Spirit Link",
+    "Spiritual Visit",
+    "Squire's Devotion",
+    "Sun Clasp",
+    "Supernatural Rescue",
+    "Tallowisp",
+    "Terashi's Cry",
+    "Terashi's Grasp",
+    "Torii Watchward",
+    "Triclopean Sight",
+    "Valor of the Worthy",
+    "Voiceless Spirit",
+    "Waxmane Baku"
+  ],
+  "event": "Archidekt",
+  "date": "2023-04-28",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4430327",
+  "mainboard": [
+    {
+      "name": "Angelic Curator",
+      "count": 1
+    },
+    {
+      "name": "Angelic Gift",
+      "count": 1
+    },
+    {
+      "name": "Angelic Page",
+      "count": 1
+    },
+    {
+      "name": "Armor of Faith",
+      "count": 1
+    },
+    {
+      "name": "Asha's Favor",
+      "count": 1
+    },
+    {
+      "name": "Benevolent Blessing",
+      "count": 1
+    },
+    {
+      "name": "Blessed Breath",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Solidarity",
+      "count": 1
+    },
+    {
+      "name": "Cho-Manno's Blessing",
+      "count": 1
+    },
+    {
+      "name": "Chosen by Heliod",
+      "count": 1
+    },
+    {
+      "name": "Custodi Squire",
+      "count": 1
+    },
+    {
+      "name": "Detainment Spell",
+      "count": 1
+    },
+    {
+      "name": "Drogskol Infantry",
+      "count": 1
+    },
+    {
+      "name": "Eland Umbra",
+      "count": 1
+    },
+    {
+      "name": "Ethereal Armor",
+      "count": 1
+    },
+    {
+      "name": "Ethereal Haze",
+      "count": 1
+    },
+    {
+      "name": "Flickering Spirit",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Guard Duty",
+      "count": 1
+    },
+    {
+      "name": "Guardian's Magemark",
+      "count": 1
+    },
+    {
+      "name": "Harsh Deceiver",
+      "count": 1
+    },
+    {
+      "name": "Heron-Blessed Geist",
+      "count": 1
+    },
+    {
+      "name": "Hobble",
+      "count": 1
+    },
+    {
+      "name": "Holy Armor",
+      "count": 1
+    },
+    {
+      "name": "Hopeful Eidolon",
+      "count": 1
+    },
+    {
+      "name": "Hundred-Talon Strike",
+      "count": 1
+    },
+    {
+      "name": "Hyena Umbra",
+      "count": 1
+    },
+    {
+      "name": "Kami of False Hope",
+      "count": 1
+    },
+    {
+      "name": "Kami of the Painted Road",
+      "count": 1
+    },
+    {
+      "name": "Kindly Ancestor",
+      "count": 1
+    },
+    {
+      "name": "Kithkin Armor",
+      "count": 1
+    },
+    {
+      "name": "Lantern Kami",
+      "count": 1
+    },
+    {
+      "name": "Lashknife",
+      "count": 1
+    },
+    {
+      "name": "Lunarch Veteran",
+      "count": 1
+    },
+    {
+      "name": "Mammoth Umbra",
+      "count": 1
+    },
+    {
+      "name": "Mourning Patrol",
+      "count": 1
+    },
+    {
+      "name": "Nurturing Presence",
+      "count": 1
+    },
+    {
+      "name": "Otherworldly Journey",
+      "count": 1
+    },
+    {
+      "name": "Pacifism",
+      "count": 1
+    },
+    {
+      "name": "Pentarch Ward",
+      "count": 1
+    },
+    {
+      "name": "Pilgrim of the Ages",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 35
+    },
+    {
+      "name": "Plow Through Reito",
+      "count": 1
+    },
+    {
+      "name": "Quiet Purity",
+      "count": 1
+    },
+    {
+      "name": "Reprobation",
+      "count": 1
+    },
+    {
+      "name": "Revered Dead",
+      "count": 1
+    },
+    {
+      "name": "Ritual of Steel",
+      "count": 1
+    },
+    {
+      "name": "Samite Blessing",
+      "count": 1
+    },
+    {
+      "name": "Sentinel's Eyes",
+      "count": 1
+    },
+    {
+      "name": "Shinen of Stars' Light",
+      "count": 1
+    },
+    {
+      "name": "Solid Footing",
+      "count": 1
+    },
+    {
+      "name": "Soul-Strike Technique",
+      "count": 1
+    },
+    {
+      "name": "Spectral Gateguards",
+      "count": 1
+    },
+    {
+      "name": "Spirit Link",
+      "count": 1
+    },
+    {
+      "name": "Spiritual Visit",
+      "count": 1
+    },
+    {
+      "name": "Squire's Devotion",
+      "count": 1
+    },
+    {
+      "name": "Sun Clasp",
+      "count": 1
+    },
+    {
+      "name": "Supernatural Rescue",
+      "count": 1
+    },
+    {
+      "name": "Terashi's Cry",
+      "count": 1
+    },
+    {
+      "name": "Terashi's Grasp",
+      "count": 1
+    },
+    {
+      "name": "Torii Watchward",
+      "count": 1
+    },
+    {
+      "name": "Triclopean Sight",
+      "count": 1
+    },
+    {
+      "name": "Valor of the Worthy",
+      "count": 1
+    },
+    {
+      "name": "Voiceless Spirit",
+      "count": 1
+    },
+    {
+      "name": "Waxmane Baku",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Tallowisp",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Budget",
+    "Competitive PDH",
+    "Spirits",
+    "by Mulperto"
+  ],
+  "hash": "83fc578faf816ab8",
+  "viewCount": 1328,
+  "manaProfile": {
+    "colors": [
+      "W"
+    ],
+    "pipCounts": {
+      "W": 65
+    },
+    "sourceCounts": {
+      "W": 35
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 35
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 65,
+      "totalCardCount": 65,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Custodi Squire"
+}

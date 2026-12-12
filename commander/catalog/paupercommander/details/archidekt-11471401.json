@@ -1,0 +1,449 @@
+{
+  "id": "archidekt-11471401",
+  "format": "paupercommander",
+  "name": "Honest Rutstein - PDH Combo",
+  "archetype": "Honest Rutstein - PDH Combo",
+  "colors": [
+    "B",
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Accursed Marauder",
+    "Ash Barrens",
+    "Ashnod's Altar",
+    "Basking Broodscale",
+    "Bloodrite Invoker",
+    "Brainspoil",
+    "Cache Grab",
+    "Carrion Feeder",
+    "Circle of the Land Druid",
+    "Command Tower",
+    "Corrupted Conviction",
+    "Crossroads Candleguide",
+    "Darkmoss Bridge",
+    "Deadly Dispute",
+    "Desperate Bloodseeker",
+    "Dimir House Guard",
+    "Disciple of the Vault",
+    "Elves of Deep Shadow",
+    "Elvish Mystic",
+    "Energy Refractor",
+    "Essence Warden",
+    "Eviscerator's Insight",
+    "Evolution Witness",
+    "Falkenrath Noble",
+    "Fanatical Offering",
+    "Feed the Swarm",
+    "Forest",
+    "Fyndhorn Elves",
+    "Gaea's Gift",
+    "Gnaw to the Bone",
+    "Grapple with the Past",
+    "Haunted Mire",
+    "Honest Rutstein",
+    "Iron Apprentice",
+    "Lampad of Death's Vigil",
+    "Legion Vanguard",
+    "Llanowar Elves",
+    "Malevolent Rumble",
+    "Masked Vandal",
+    "Mire Triton",
+    "Myr Kinsmith",
+    "Myr Retriever",
+    "Myr Scrapling",
+    "Nadier's Nightblade",
+    "Nasty End",
+    "Night's Whisper",
+    "Reckoner's Bargain",
+    "Return to Nature",
+    "Revive the Shire",
+    "Roots of Wisdom",
+    "Rubblebelt Maverick",
+    "Sadistic Glee",
+    "Satyr Wayfinder",
+    "Shred Memory",
+    "Shrine Steward",
+    "Sign in Blood",
+    "Snakeskin Veil",
+    "Snarling Gorehound",
+    "Snuff Out",
+    "Spark Reaper",
+    "Sparring Construct",
+    "Swamp",
+    "Thoughtpicker Witch",
+    "Tragic Slip",
+    "Tree of Tales",
+    "Troll of Khazad-dûm",
+    "Urborg Repossession",
+    "Vault of Whispers",
+    "Village Rites",
+    "Viscera Seer",
+    "Voracious Varmint",
+    "Wirewood Herald",
+    "Woodland Chasm",
+    "Workshop Assistant",
+    "Wreckage Wickerfolk"
+  ],
+  "event": "Archidekt",
+  "date": "2025-08-26",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/11471401",
+  "mainboard": [
+    {
+      "name": "Accursed Marauder",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Ashnod's Altar",
+      "count": 1
+    },
+    {
+      "name": "Basking Broodscale",
+      "count": 1
+    },
+    {
+      "name": "Bloodrite Invoker",
+      "count": 1
+    },
+    {
+      "name": "Brainspoil",
+      "count": 1
+    },
+    {
+      "name": "Cache Grab",
+      "count": 1
+    },
+    {
+      "name": "Carrion Feeder",
+      "count": 1
+    },
+    {
+      "name": "Circle of the Land Druid",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Corrupted Conviction",
+      "count": 1
+    },
+    {
+      "name": "Crossroads Candleguide",
+      "count": 1
+    },
+    {
+      "name": "Darkmoss Bridge",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Desperate Bloodseeker",
+      "count": 1
+    },
+    {
+      "name": "Dimir House Guard",
+      "count": 1
+    },
+    {
+      "name": "Disciple of the Vault",
+      "count": 1
+    },
+    {
+      "name": "Elves of Deep Shadow",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Energy Refractor",
+      "count": 1
+    },
+    {
+      "name": "Essence Warden",
+      "count": 1
+    },
+    {
+      "name": "Eviscerator's Insight",
+      "count": 1
+    },
+    {
+      "name": "Evolution Witness",
+      "count": 1
+    },
+    {
+      "name": "Falkenrath Noble",
+      "count": 1
+    },
+    {
+      "name": "Fanatical Offering",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 12
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Gift",
+      "count": 1
+    },
+    {
+      "name": "Gnaw to the Bone",
+      "count": 1
+    },
+    {
+      "name": "Grapple with the Past",
+      "count": 1
+    },
+    {
+      "name": "Haunted Mire",
+      "count": 1
+    },
+    {
+      "name": "Iron Apprentice",
+      "count": 1
+    },
+    {
+      "name": "Lampad of Death's Vigil",
+      "count": 1
+    },
+    {
+      "name": "Legion Vanguard",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Malevolent Rumble",
+      "count": 1
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 1
+    },
+    {
+      "name": "Mire Triton",
+      "count": 1
+    },
+    {
+      "name": "Myr Kinsmith",
+      "count": 1
+    },
+    {
+      "name": "Myr Retriever",
+      "count": 1
+    },
+    {
+      "name": "Myr Scrapling",
+      "count": 1
+    },
+    {
+      "name": "Nadier's Nightblade",
+      "count": 1
+    },
+    {
+      "name": "Nasty End",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 1
+    },
+    {
+      "name": "Return to Nature",
+      "count": 1
+    },
+    {
+      "name": "Revive the Shire",
+      "count": 1
+    },
+    {
+      "name": "Roots of Wisdom",
+      "count": 1
+    },
+    {
+      "name": "Rubblebelt Maverick",
+      "count": 1
+    },
+    {
+      "name": "Sadistic Glee",
+      "count": 1
+    },
+    {
+      "name": "Satyr Wayfinder",
+      "count": 1
+    },
+    {
+      "name": "Shred Memory",
+      "count": 1
+    },
+    {
+      "name": "Shrine Steward",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Snarling Gorehound",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Spark Reaper",
+      "count": 1
+    },
+    {
+      "name": "Sparring Construct",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 15
+    },
+    {
+      "name": "Thoughtpicker Witch",
+      "count": 1
+    },
+    {
+      "name": "Tragic Slip",
+      "count": 1
+    },
+    {
+      "name": "Tree of Tales",
+      "count": 1
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 1
+    },
+    {
+      "name": "Urborg Repossession",
+      "count": 1
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Viscera Seer",
+      "count": 1
+    },
+    {
+      "name": "Voracious Varmint",
+      "count": 1
+    },
+    {
+      "name": "Wirewood Herald",
+      "count": 1
+    },
+    {
+      "name": "Woodland Chasm",
+      "count": 1
+    },
+    {
+      "name": "Workshop Assistant",
+      "count": 1
+    },
+    {
+      "name": "Wreckage Wickerfolk",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Honest Rutstein",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Combo",
+    "Competitive PDH",
+    "by DipJD2016"
+  ],
+  "hash": "33b25b6e1620c518",
+  "viewCount": 1298,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "B": 35,
+      "G": 22
+    },
+    "sourceCounts": {
+      "C": 1,
+      "B": 19,
+      "G": 16
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 15
+      },
+      {
+        "name": "Forest",
+        "count": 12
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 74,
+      "totalCardCount": 74,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Troll of Khazad-dûm"
+}

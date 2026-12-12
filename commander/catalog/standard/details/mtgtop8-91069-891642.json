@@ -1,0 +1,219 @@
+{
+  "id": "mtgtop8-91069-891642",
+  "format": "standard",
+  "name": "Allies",
+  "archetype": "Allies",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aang, Swift Savior",
+    "Aang, at the Crossroads",
+    "Allies at Last",
+    "Boiling Rock Rioter",
+    "Breeding Pool",
+    "Cavern of Souls",
+    "Celestial Reunion",
+    "Earth King's Lieutenant",
+    "Earth Kingdom Protectors",
+    "Earthen Ally",
+    "Forest",
+    "Ghost Vacuum",
+    "Great Divide Guide",
+    "Hakoda, Selfless Commander",
+    "Hushwood Verge",
+    "Jasmine Dragon Tea Shop",
+    "Katara, the Fearless",
+    "Mai, Scornful Striker",
+    "Origin of Metalbending",
+    "Requisition Raid",
+    "Rest in Peace",
+    "Secluded Courtyard",
+    "Sheltered by Ghosts",
+    "South Pole Voyager",
+    "Temple Garden",
+    "Winnowing"
+  ],
+  "event": "RCQ @ Fischer's of Will (?, ?)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91069&d=891642&f=ST",
+  "mainboard": [
+    {
+      "name": "Aang, at the Crossroads",
+      "count": 1
+    },
+    {
+      "name": "Aang, Swift Savior",
+      "count": 4
+    },
+    {
+      "name": "Allies at Last",
+      "count": 3
+    },
+    {
+      "name": "Boiling Rock Rioter",
+      "count": 2
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 4
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 4
+    },
+    {
+      "name": "Celestial Reunion",
+      "count": 2
+    },
+    {
+      "name": "Earth King's Lieutenant",
+      "count": 4
+    },
+    {
+      "name": "Earth Kingdom Protectors",
+      "count": 4
+    },
+    {
+      "name": "Earthen Ally",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Great Divide Guide",
+      "count": 4
+    },
+    {
+      "name": "Hakoda, Selfless Commander",
+      "count": 2
+    },
+    {
+      "name": "Hushwood Verge",
+      "count": 2
+    },
+    {
+      "name": "Jasmine Dragon Tea Shop",
+      "count": 4
+    },
+    {
+      "name": "Katara, the Fearless",
+      "count": 2
+    },
+    {
+      "name": "Mai, Scornful Striker",
+      "count": 2
+    },
+    {
+      "name": "Secluded Courtyard",
+      "count": 3
+    },
+    {
+      "name": "South Pole Voyager",
+      "count": 4
+    },
+    {
+      "name": "Temple Garden",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Allies at Last",
+      "count": 1
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 2
+    },
+    {
+      "name": "Hakoda, Selfless Commander",
+      "count": 1
+    },
+    {
+      "name": "Mai, Scornful Striker",
+      "count": 1
+    },
+    {
+      "name": "Origin of Metalbending",
+      "count": 2
+    },
+    {
+      "name": "Requisition Raid",
+      "count": 2
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 2
+    },
+    {
+      "name": "Sheltered by Ghosts",
+      "count": 2
+    },
+    {
+      "name": "Winnowing",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "3e9cc4255c68445b",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 20,
+      "W": 21,
+      "U": 7,
+      "B": 4
+    },
+    "sourceCounts": {
+      "G": 11,
+      "U": 4,
+      "W": 6
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Breeding Pool",
+        "count": 4
+      },
+      {
+        "name": "Cavern of Souls",
+        "count": 4
+      },
+      {
+        "name": "Jasmine Dragon Tea Shop",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Aang, at the Crossroads"
+}

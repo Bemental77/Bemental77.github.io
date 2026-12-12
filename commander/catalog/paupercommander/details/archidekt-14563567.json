@@ -1,0 +1,506 @@
+{
+  "id": "archidekt-14563567",
+  "format": "paupercommander",
+  "name": "Haha, Sliver Car",
+  "archetype": "Haha, Sliver Car",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Akki War Paint",
+    "Amoeboid Changeling",
+    "Amorphous Axe",
+    "Arachnoform",
+    "Arcane Signet",
+    "Ash Barrens",
+    "Basal Sliver",
+    "Battering Sliver",
+    "Behind the Mask",
+    "Blades of Velis Vel",
+    "Blur Sliver",
+    "Bonesplitter Sliver",
+    "Bounce Off",
+    "Bountiful Landscape",
+    "Brainstorm",
+    "Changeling Sentinel",
+    "Cleaving Sliver",
+    "Clot Sliver",
+    "Command Tower",
+    "Contaminated Landscape",
+    "Crypt Sliver",
+    "Cultivate",
+    "Deadly Dispute",
+    "Deceptive Landscape",
+    "Distant Melody",
+    "Evolution Charm",
+    "Evolving Wilds",
+    "Foreboding Landscape",
+    "Forest",
+    "Frenzy Sliver",
+    "Gemhide Sliver",
+    "Grafted Growth",
+    "Guardian Gladewalker",
+    "Guidelight Matrix",
+    "Heart Sliver",
+    "Heritage Reclamation",
+    "Hive Stirrings",
+    "Homing Sliver",
+    "Island",
+    "Kodama's Reach",
+    "Lancer Sliver",
+    "Lightwheel Enhancements",
+    "Littjara Kinseekers",
+    "Lymph Sliver",
+    "Majestic Metamorphosis",
+    "Marshals' Pathcruiser",
+    "Masked Vandal",
+    "Mesmeric Sliver",
+    "Mountain",
+    "Muscle Sliver",
+    "Negate",
+    "Pack's Disdain",
+    "Perilous Landscape",
+    "Plains",
+    "Relic's Roar",
+    "Return from Extinction",
+    "Return to Nature",
+    "Run Over",
+    "Runed Stalactite",
+    "Seething Landscape",
+    "Sentinel Sliver",
+    "Shattered Landscape",
+    "Sheltering Landscape",
+    "Shields of Velis Vel",
+    "Sidewinder Sliver",
+    "Silken Strength",
+    "Sinew Sliver",
+    "Spinneret Sliver",
+    "Spitting Sliver",
+    "Striking Sliver",
+    "Suit Up",
+    "Swamp",
+    "Synchronous Sliver",
+    "Talon Sliver",
+    "Temur Battle Rage",
+    "Thraben Charm",
+    "Tranquil Landscape",
+    "Twisted Landscape",
+    "Two-Headed Sliver",
+    "Volatile Claws",
+    "Watcher Sliver",
+    "Winged Sliver",
+    "Wings of Velis Vel",
+    "Woodland Changeling"
+  ],
+  "event": "Archidekt",
+  "date": "2025-08-15",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/14563567",
+  "mainboard": [
+    {
+      "name": "Akki War Paint",
+      "count": 1
+    },
+    {
+      "name": "Amoeboid Changeling",
+      "count": 1
+    },
+    {
+      "name": "Amorphous Axe",
+      "count": 1
+    },
+    {
+      "name": "Arachnoform",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Basal Sliver",
+      "count": 1
+    },
+    {
+      "name": "Battering Sliver",
+      "count": 1
+    },
+    {
+      "name": "Behind the Mask",
+      "count": 1
+    },
+    {
+      "name": "Blades of Velis Vel",
+      "count": 1
+    },
+    {
+      "name": "Blur Sliver",
+      "count": 1
+    },
+    {
+      "name": "Bonesplitter Sliver",
+      "count": 1
+    },
+    {
+      "name": "Bounce Off",
+      "count": 1
+    },
+    {
+      "name": "Bountiful Landscape",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Changeling Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Cleaving Sliver",
+      "count": 1
+    },
+    {
+      "name": "Clot Sliver",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Contaminated Landscape",
+      "count": 1
+    },
+    {
+      "name": "Crypt Sliver",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Deceptive Landscape",
+      "count": 1
+    },
+    {
+      "name": "Distant Melody",
+      "count": 1
+    },
+    {
+      "name": "Evolution Charm",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Foreboding Landscape",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 6
+    },
+    {
+      "name": "Frenzy Sliver",
+      "count": 1
+    },
+    {
+      "name": "Gemhide Sliver",
+      "count": 1
+    },
+    {
+      "name": "Grafted Growth",
+      "count": 1
+    },
+    {
+      "name": "Guardian Gladewalker",
+      "count": 1
+    },
+    {
+      "name": "Guidelight Matrix",
+      "count": 1
+    },
+    {
+      "name": "Heart Sliver",
+      "count": 1
+    },
+    {
+      "name": "Heritage Reclamation",
+      "count": 1
+    },
+    {
+      "name": "Hive Stirrings",
+      "count": 1
+    },
+    {
+      "name": "Homing Sliver",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 4
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Lancer Sliver",
+      "count": 1
+    },
+    {
+      "name": "Lightwheel Enhancements",
+      "count": 1
+    },
+    {
+      "name": "Littjara Kinseekers",
+      "count": 1
+    },
+    {
+      "name": "Lymph Sliver",
+      "count": 1
+    },
+    {
+      "name": "Majestic Metamorphosis",
+      "count": 1
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 1
+    },
+    {
+      "name": "Mesmeric Sliver",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 4
+    },
+    {
+      "name": "Muscle Sliver",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Pack's Disdain",
+      "count": 1
+    },
+    {
+      "name": "Perilous Landscape",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 4
+    },
+    {
+      "name": "Relic's Roar",
+      "count": 1
+    },
+    {
+      "name": "Return from Extinction",
+      "count": 1
+    },
+    {
+      "name": "Return to Nature",
+      "count": 1
+    },
+    {
+      "name": "Run Over",
+      "count": 1
+    },
+    {
+      "name": "Runed Stalactite",
+      "count": 1
+    },
+    {
+      "name": "Seething Landscape",
+      "count": 1
+    },
+    {
+      "name": "Sentinel Sliver",
+      "count": 1
+    },
+    {
+      "name": "Shattered Landscape",
+      "count": 1
+    },
+    {
+      "name": "Sheltering Landscape",
+      "count": 1
+    },
+    {
+      "name": "Shields of Velis Vel",
+      "count": 1
+    },
+    {
+      "name": "Sidewinder Sliver",
+      "count": 1
+    },
+    {
+      "name": "Silken Strength",
+      "count": 1
+    },
+    {
+      "name": "Sinew Sliver",
+      "count": 1
+    },
+    {
+      "name": "Spinneret Sliver",
+      "count": 1
+    },
+    {
+      "name": "Spitting Sliver",
+      "count": 1
+    },
+    {
+      "name": "Striking Sliver",
+      "count": 1
+    },
+    {
+      "name": "Suit Up",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 3
+    },
+    {
+      "name": "Synchronous Sliver",
+      "count": 1
+    },
+    {
+      "name": "Talon Sliver",
+      "count": 1
+    },
+    {
+      "name": "Temur Battle Rage",
+      "count": 1
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Landscape",
+      "count": 1
+    },
+    {
+      "name": "Twisted Landscape",
+      "count": 1
+    },
+    {
+      "name": "Two-Headed Sliver",
+      "count": 1
+    },
+    {
+      "name": "Volatile Claws",
+      "count": 1
+    },
+    {
+      "name": "Watcher Sliver",
+      "count": 1
+    },
+    {
+      "name": "Winged Sliver",
+      "count": 1
+    },
+    {
+      "name": "Wings of Velis Vel",
+      "count": 1
+    },
+    {
+      "name": "Woodland Changeling",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Marshals' Pathcruiser",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Slivers",
+    "Type Hack",
+    "by MrZora"
+  ],
+  "hash": "22cfff82a0d1e245",
+  "viewCount": 1695,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 12,
+      "U": 14,
+      "G": 15,
+      "B": 8,
+      "W": 12
+    },
+    "sourceCounts": {
+      "C": 11,
+      "G": 6,
+      "U": 4,
+      "R": 4,
+      "W": 4,
+      "B": 3
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 6
+      },
+      {
+        "name": "Island",
+        "count": 4
+      },
+      {
+        "name": "Mountain",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 83,
+      "totalCardCount": 83,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Battering Sliver"
+}

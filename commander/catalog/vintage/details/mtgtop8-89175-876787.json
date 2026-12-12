@@ -1,0 +1,238 @@
+{
+  "id": "mtgtop8-89175-876787",
+  "format": "vintage",
+  "name": "Lands Fastbond",
+  "archetype": "Lands Fastbond",
+  "colors": [
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Stirrings",
+    "Ancient Tomb",
+    "Black Lotus",
+    "Bojuka Bog",
+    "Boseiju, Who Endures",
+    "Crop Rotation",
+    "Crucible of Worlds",
+    "Dark Depths",
+    "Dismember",
+    "Disruptor Flute",
+    "Exploration",
+    "Fastbond",
+    "Force of Vigor",
+    "Forest",
+    "Glacial Chasm",
+    "Grafdigger's Cage",
+    "Maze of Ith",
+    "Mindbreak Trap",
+    "Mishra's Workshop",
+    "Mox Emerald",
+    "Null Rod",
+    "Once Upon a Time",
+    "Perennial Behemoth",
+    "Strip Mine",
+    "The Tabernacle at Pendrell Vale",
+    "Thespian's Stage",
+    "Trinisphere",
+    "Urza's Saga",
+    "Vexing Bauble",
+    "Void Mirror",
+    "Wasteland",
+    "Waterlogged Grove",
+    "Yavimaya, Cradle of Growth"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89175&d=876787&f=VI",
+  "mainboard": [
+    {
+      "name": "Ancient Stirrings",
+      "count": 2
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Black Lotus",
+      "count": 1
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 3
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 4
+    },
+    {
+      "name": "Crucible of Worlds",
+      "count": 4
+    },
+    {
+      "name": "Dark Depths",
+      "count": 1
+    },
+    {
+      "name": "Exploration",
+      "count": 2
+    },
+    {
+      "name": "Fastbond",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Glacial Chasm",
+      "count": 1
+    },
+    {
+      "name": "Maze of Ith",
+      "count": 1
+    },
+    {
+      "name": "Mishra's Workshop",
+      "count": 4
+    },
+    {
+      "name": "Mox Emerald",
+      "count": 1
+    },
+    {
+      "name": "Null Rod",
+      "count": 4
+    },
+    {
+      "name": "Once Upon a Time",
+      "count": 4
+    },
+    {
+      "name": "Perennial Behemoth",
+      "count": 2
+    },
+    {
+      "name": "Strip Mine",
+      "count": 1
+    },
+    {
+      "name": "The Tabernacle at Pendrell Vale",
+      "count": 1
+    },
+    {
+      "name": "Thespian's Stage",
+      "count": 2
+    },
+    {
+      "name": "Trinisphere",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    },
+    {
+      "name": "Void Mirror",
+      "count": 1
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    },
+    {
+      "name": "Waterlogged Grove",
+      "count": 4
+    },
+    {
+      "name": "Yavimaya, Cradle of Growth",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Dismember",
+      "count": 2
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 2
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 4
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 1
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "be013216921c1e32",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 16
+    },
+    "sourceCounts": {
+      "C": 13,
+      "G": 12,
+      "U": 4
+    },
+    "landCount": 29,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mishra's Workshop",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      },
+      {
+        "name": "Waterlogged Grove",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 25,
+      "totalCardCount": 27,
+      "unresolvedCardNames": [
+        "Black Lotus",
+        "Mox Emerald"
+      ],
+      "complete": false
+    }
+  },
+  "artCard": "Perennial Behemoth"
+}

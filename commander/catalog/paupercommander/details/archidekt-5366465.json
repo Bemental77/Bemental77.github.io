@@ -1,0 +1,447 @@
+{
+  "id": "archidekt-5366465",
+  "format": "paupercommander",
+  "name": "Pauper Golem Artifact Git Big",
+  "archetype": "Pauper Golem Artifact Git Big",
+  "colors": [
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Akki Scrapchomper",
+    "Arcbound Bruiser",
+    "Beamtown Beatstick",
+    "Bladegraft Aspirant",
+    "Blighted Burgeoning",
+    "Bottle Golems",
+    "Boulderbranch Golem",
+    "Brave the Wilds",
+    "Campus Guide",
+    "Ceremonial Knife",
+    "Charge Through",
+    "Cliffhaven Kitesail",
+    "Commander's Sphere",
+    "Cosmic Hunger",
+    "Dune Mover",
+    "Evolving Wilds",
+    "Executioner's Hood",
+    "Explore",
+    "Explosive Entry",
+    "Fellwar Stone",
+    "Fog of War",
+    "Forest",
+    "Foundry Inspector",
+    "Furnace Skullbomb",
+    "Gilded Pinions",
+    "Gingerbread Cabin",
+    "Gingerbrute",
+    "Goldvein Pick",
+    "Golem Foundry",
+    "Grapple with the Past",
+    "Guardian Idol",
+    "Hidden Nursery",
+    "Hidden Volcano",
+    "Ich-Tekik, Salvage Splicer",
+    "Iron Bully",
+    "Lifespark Spellbomb",
+    "Luminescent Rain",
+    "Makeshift Munitions",
+    "Many Partings",
+    "Marauding Dreadship",
+    "Maul Splicer",
+    "Mobile Garrison",
+    "Molten Gatekeeper",
+    "Mountain",
+    "Opal Palace",
+    "Poison the Blade",
+    "Ranger's Longbow",
+    "Raven Wings",
+    "Reckless Fireweaver",
+    "Red Herring",
+    "Respite",
+    "Revive the Shire",
+    "Root Out",
+    "Root Snare",
+    "Rugged Highlands",
+    "Rusted Relic",
+    "Rusted Slasher",
+    "Shrapnel Slinger",
+    "Skyshaper",
+    "Smell Fear",
+    "Spare Supplies",
+    "Tangle Golem",
+    "Terramorphic Expanse",
+    "Thundersteel Colossus",
+    "Toggo, Goblin Weaponsmith",
+    "Tormod's Crypt",
+    "Tormod's Cryptkeeper",
+    "Volatile Wanderglyph",
+    "Volt Charge",
+    "Voltage Surge",
+    "Walk with the Ancestors",
+    "Wanderer's Twig",
+    "Wayfarer's Bauble",
+    "Welding Jar",
+    "Wild Growth"
+  ],
+  "event": "Archidekt",
+  "date": "2024-10-16",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5366465",
+  "mainboard": [
+    {
+      "name": "Akki Scrapchomper",
+      "count": 1
+    },
+    {
+      "name": "Arcbound Bruiser",
+      "count": 1
+    },
+    {
+      "name": "Beamtown Beatstick",
+      "count": 1
+    },
+    {
+      "name": "Bladegraft Aspirant",
+      "count": 1
+    },
+    {
+      "name": "Blighted Burgeoning",
+      "count": 1
+    },
+    {
+      "name": "Bottle Golems",
+      "count": 1
+    },
+    {
+      "name": "Boulderbranch Golem",
+      "count": 1
+    },
+    {
+      "name": "Brave the Wilds",
+      "count": 1
+    },
+    {
+      "name": "Campus Guide",
+      "count": 1
+    },
+    {
+      "name": "Ceremonial Knife",
+      "count": 1
+    },
+    {
+      "name": "Charge Through",
+      "count": 1
+    },
+    {
+      "name": "Cliffhaven Kitesail",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Cosmic Hunger",
+      "count": 1
+    },
+    {
+      "name": "Dune Mover",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Executioner's Hood",
+      "count": 1
+    },
+    {
+      "name": "Explore",
+      "count": 1
+    },
+    {
+      "name": "Explosive Entry",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Fog of War",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 15
+    },
+    {
+      "name": "Foundry Inspector",
+      "count": 1
+    },
+    {
+      "name": "Furnace Skullbomb",
+      "count": 1
+    },
+    {
+      "name": "Gilded Pinions",
+      "count": 1
+    },
+    {
+      "name": "Gingerbread Cabin",
+      "count": 1
+    },
+    {
+      "name": "Gingerbrute",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Golem Foundry",
+      "count": 1
+    },
+    {
+      "name": "Grapple with the Past",
+      "count": 1
+    },
+    {
+      "name": "Guardian Idol",
+      "count": 1
+    },
+    {
+      "name": "Hidden Nursery",
+      "count": 1
+    },
+    {
+      "name": "Hidden Volcano",
+      "count": 1
+    },
+    {
+      "name": "Iron Bully",
+      "count": 1
+    },
+    {
+      "name": "Lifespark Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Luminescent Rain",
+      "count": 1
+    },
+    {
+      "name": "Makeshift Munitions",
+      "count": 1
+    },
+    {
+      "name": "Many Partings",
+      "count": 1
+    },
+    {
+      "name": "Marauding Dreadship",
+      "count": 1
+    },
+    {
+      "name": "Maul Splicer",
+      "count": 1
+    },
+    {
+      "name": "Mobile Garrison",
+      "count": 1
+    },
+    {
+      "name": "Molten Gatekeeper",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 12
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Poison the Blade",
+      "count": 1
+    },
+    {
+      "name": "Ranger's Longbow",
+      "count": 1
+    },
+    {
+      "name": "Raven Wings",
+      "count": 1
+    },
+    {
+      "name": "Reckless Fireweaver",
+      "count": 1
+    },
+    {
+      "name": "Red Herring",
+      "count": 1
+    },
+    {
+      "name": "Respite",
+      "count": 1
+    },
+    {
+      "name": "Revive the Shire",
+      "count": 1
+    },
+    {
+      "name": "Root Out",
+      "count": 1
+    },
+    {
+      "name": "Root Snare",
+      "count": 1
+    },
+    {
+      "name": "Rugged Highlands",
+      "count": 1
+    },
+    {
+      "name": "Rusted Relic",
+      "count": 1
+    },
+    {
+      "name": "Rusted Slasher",
+      "count": 1
+    },
+    {
+      "name": "Shrapnel Slinger",
+      "count": 1
+    },
+    {
+      "name": "Skyshaper",
+      "count": 1
+    },
+    {
+      "name": "Smell Fear",
+      "count": 1
+    },
+    {
+      "name": "Spare Supplies",
+      "count": 1
+    },
+    {
+      "name": "Tangle Golem",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thundersteel Colossus",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Cryptkeeper",
+      "count": 1
+    },
+    {
+      "name": "Volatile Wanderglyph",
+      "count": 1
+    },
+    {
+      "name": "Volt Charge",
+      "count": 1
+    },
+    {
+      "name": "Voltage Surge",
+      "count": 1
+    },
+    {
+      "name": "Walk with the Ancestors",
+      "count": 1
+    },
+    {
+      "name": "Wanderer's Twig",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Welding Jar",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Ich-Tekik, Salvage Splicer",
+      "count": 1
+    },
+    {
+      "name": "Toggo, Goblin Weaponsmith",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Artifacts",
+    "Budget",
+    "Golems",
+    "by AnyaTimeNow"
+  ],
+  "hash": "f67249d2acfff0b1",
+  "viewCount": 1215,
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 13,
+      "G": 19
+    },
+    "sourceCounts": {
+      "G": 18,
+      "R": 14
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 15
+      },
+      {
+        "name": "Mountain",
+        "count": 12
+      },
+      {
+        "name": "Evolving Wilds",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 73,
+      "totalCardCount": 73,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Boulderbranch Golem"
+}

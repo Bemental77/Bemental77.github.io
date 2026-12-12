@@ -1,0 +1,206 @@
+{
+  "id": "mtgtop8-91150-892325",
+  "format": "legacy",
+  "name": "Reanimator",
+  "archetype": "Reanimator",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Animate Dead",
+    "Atraxa, Grand Unifier",
+    "Bayou",
+    "Bloodstained Mire",
+    "Borborygmos Enraged",
+    "Cabal Therapy",
+    "Chain of Smog",
+    "Dark Ritual",
+    "Goryo's Vengeance",
+    "Griselbrand",
+    "Koma, World-Eater",
+    "Lotus Petal",
+    "Marsh Flats",
+    "Polluted Delta",
+    "Putrid Imp",
+    "Reanimate",
+    "Show and Tell",
+    "Stitcher's Supplier",
+    "Swamp",
+    "Thoughtseize",
+    "Undercity Sewers",
+    "Underground Mortuary",
+    "Underground Sea",
+    "Unmask",
+    "Verdant Catacombs",
+    "Witherbloom Apprentice"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 16,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91150&d=892325&f=LE",
+  "mainboard": [
+    {
+      "name": "Animate Dead",
+      "count": 4
+    },
+    {
+      "name": "Atraxa, Grand Unifier",
+      "count": 4
+    },
+    {
+      "name": "Bayou",
+      "count": 2
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 2
+    },
+    {
+      "name": "Borborygmos Enraged",
+      "count": 1
+    },
+    {
+      "name": "Cabal Therapy",
+      "count": 4
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 4
+    },
+    {
+      "name": "Goryo's Vengeance",
+      "count": 4
+    },
+    {
+      "name": "Griselbrand",
+      "count": 4
+    },
+    {
+      "name": "Koma, World-Eater",
+      "count": 2
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 2
+    },
+    {
+      "name": "Putrid Imp",
+      "count": 4
+    },
+    {
+      "name": "Reanimate",
+      "count": 4
+    },
+    {
+      "name": "Stitcher's Supplier",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 2
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Underground Mortuary",
+      "count": 1
+    },
+    {
+      "name": "Underground Sea",
+      "count": 1
+    },
+    {
+      "name": "Unmask",
+      "count": 4
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Chain of Smog",
+      "count": 4
+    },
+    {
+      "name": "Show and Tell",
+      "count": 4
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 3
+    },
+    {
+      "name": "Witherbloom Apprentice",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "37326b19c0c765c8",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 52,
+      "G": 10,
+      "W": 4,
+      "U": 8,
+      "R": 2
+    },
+    "sourceCounts": {
+      "B": 7,
+      "G": 3,
+      "U": 2
+    },
+    "landCount": 14,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Bayou",
+        "count": 2
+      },
+      {
+        "name": "Bloodstained Mire",
+        "count": 2
+      },
+      {
+        "name": "Polluted Delta",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Griselbrand"
+}

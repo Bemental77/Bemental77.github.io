@@ -1,0 +1,163 @@
+{
+  "id": "mtgtop8-89801-881511",
+  "format": "pioneer",
+  "name": "Obosh Burn",
+  "archetype": "Obosh Burn",
+  "colors": [
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Boltwave",
+    "Bonecrusher Giant",
+    "Ghitu Lavarunner",
+    "Kumano Faces Kakkazan",
+    "Light Up the Stage",
+    "Monastery Swiftspear",
+    "Mountain",
+    "Pyroclasm",
+    "Rampaging Ferocidon",
+    "Ramunap Ruins",
+    "Redcap Melee",
+    "Rending Volley",
+    "Scorching Shot",
+    "Scytheclaw Raptor",
+    "Searing Blood",
+    "Skewer the Critics",
+    "Soul-Guide Lantern",
+    "Soul-Scar Mage",
+    "Spikefield Hazard",
+    "Wizard's Lightning"
+  ],
+  "event": "Weekly Event @ Redraft Store (Katowice, Poland)",
+  "date": "",
+  "placement": 4,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89801&d=881511&f=PI",
+  "mainboard": [
+    {
+      "name": "Boltwave",
+      "count": 4
+    },
+    {
+      "name": "Bonecrusher Giant",
+      "count": 4
+    },
+    {
+      "name": "Ghitu Lavarunner",
+      "count": 4
+    },
+    {
+      "name": "Kumano Faces Kakkazan",
+      "count": 4
+    },
+    {
+      "name": "Light Up the Stage",
+      "count": 4
+    },
+    {
+      "name": "Monastery Swiftspear",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 15
+    },
+    {
+      "name": "Ramunap Ruins",
+      "count": 4
+    },
+    {
+      "name": "Searing Blood",
+      "count": 4
+    },
+    {
+      "name": "Skewer the Critics",
+      "count": 4
+    },
+    {
+      "name": "Soul-Scar Mage",
+      "count": 4
+    },
+    {
+      "name": "Spikefield Hazard",
+      "count": 1
+    },
+    {
+      "name": "Wizard's Lightning",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Pyroclasm",
+      "count": 2
+    },
+    {
+      "name": "Rampaging Ferocidon",
+      "count": 2
+    },
+    {
+      "name": "Redcap Melee",
+      "count": 2
+    },
+    {
+      "name": "Rending Volley",
+      "count": 3
+    },
+    {
+      "name": "Scorching Shot",
+      "count": 2
+    },
+    {
+      "name": "Scytheclaw Raptor",
+      "count": 2
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "54da2239c5ac68ac",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 49
+    },
+    "sourceCounts": {
+      "R": 19,
+      "C": 4
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 15
+      },
+      {
+        "name": "Ramunap Ruins",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 13,
+      "totalCardCount": 13,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Bonecrusher Giant"
+}

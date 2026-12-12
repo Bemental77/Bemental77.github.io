@@ -1,0 +1,569 @@
+{
+  "id": "mtgtop8-89166-876723",
+  "format": "commander",
+  "name": "Lotho, Corrupt Shirriff",
+  "archetype": "Lotho, Corrupt Shirriff",
+  "colors": [
+    "B",
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abstruse Appropriation",
+    "Academy Manufactor",
+    "Aetherflux Reservoir",
+    "Agatha's Soul Cauldron",
+    "Ancient Den",
+    "Ancient Tomb",
+    "Angel's Grace",
+    "Animate Dead",
+    "Arcane Signet",
+    "Asmodeus the Archfiend",
+    "Bennie Bracks, Zoologist",
+    "Beseech the Mirror",
+    "Blind Obedience",
+    "Bloodstained Mire",
+    "Bloodthirsty Conqueror",
+    "Bolas's Citadel",
+    "Brightclimb Pathway",
+    "Buried Alive",
+    "Cabal Ritual",
+    "Caves of Koilos",
+    "Chrome Mox",
+    "Command Tower",
+    "Culling the Weak",
+    "Dark Deal",
+    "Dark Ritual",
+    "Dauthi Voidwalker",
+    "Deadly Rollick",
+    "Delney, Streetwise Lookout",
+    "Demonic Consultation",
+    "Demonic Tutor",
+    "Diabolic Intent",
+    "Doctor Doom, Unrivaled",
+    "Eiganjo Castle",
+    "Emergence Zone",
+    "Enlightened Tutor",
+    "Entomb",
+    "Esper Sentinel",
+    "Flooded Strand",
+    "Gemstone Caverns",
+    "Godless Shrine",
+    "Grand Abolisher",
+    "Grim Tutor",
+    "Heliod, Sun-Crowned",
+    "Illumination",
+    "Imp's Mischief",
+    "Kambal, Profiteering Mayor",
+    "Krark-Clan Ironworks",
+    "Lion's Eye Diamond",
+    "Lotho, Corrupt Shirriff",
+    "Lotus Petal",
+    "Mai, Scornful Striker",
+    "Mana Tithe",
+    "Mana Vault",
+    "Marsh Flats",
+    "Mondrak, Glory Dominus",
+    "Mox Amber",
+    "Mox Diamond",
+    "Mox Opal",
+    "Necromancy",
+    "Necropotence",
+    "Necrotic Ooze",
+    "Nuka-Cola Vending Machine",
+    "Ocelot Pride",
+    "Opposition Agent",
+    "Orcish Bowmasters",
+    "Orim's Chant",
+    "Phyrexian Tower",
+    "Plains",
+    "Plaza of Heroes",
+    "Polluted Delta",
+    "Praetor's Grasp",
+    "Rain of Filth",
+    "Reanimate",
+    "Scrubland",
+    "Shilgengar, Sire of Famine",
+    "Shizo, Death's Storehouse",
+    "Silence",
+    "Silent Clearing",
+    "Skirge Familiar",
+    "Skittering Cicada",
+    "Smothering Tithe",
+    "Sol Ring",
+    "Springleaf Drum",
+    "Stridehangar Automaton",
+    "Swamp",
+    "Swords to Plowshares",
+    "Tainted Pact",
+    "Talisman of Hierarchy",
+    "Tezzeret, Cruel Captain",
+    "The One Ring",
+    "Urza's Saga",
+    "Vampiric Tutor",
+    "Vault of Whispers",
+    "Vexing Bauble",
+    "Vito, Thorn of the Dusk Rose",
+    "Walking Ballista",
+    "Wandering Archaic",
+    "Wasteland",
+    "Windswept Heath",
+    "Yawgmoth's Will"
+  ],
+  "event": "$20,000 cEDH Invitational Qualifier #3 @ Charlies Collectible Show (Houston, TX)",
+  "date": "",
+  "placement": 17,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89166&d=876723&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Abstruse Appropriation",
+      "count": 1
+    },
+    {
+      "name": "Academy Manufactor",
+      "count": 1
+    },
+    {
+      "name": "Aetherflux Reservoir",
+      "count": 1
+    },
+    {
+      "name": "Agatha's Soul Cauldron",
+      "count": 1
+    },
+    {
+      "name": "Ancient Den",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Angel's Grace",
+      "count": 1
+    },
+    {
+      "name": "Animate Dead",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Asmodeus the Archfiend",
+      "count": 1
+    },
+    {
+      "name": "Bennie Bracks, Zoologist",
+      "count": 1
+    },
+    {
+      "name": "Beseech the Mirror",
+      "count": 1
+    },
+    {
+      "name": "Blind Obedience",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 1
+    },
+    {
+      "name": "Bloodthirsty Conqueror",
+      "count": 1
+    },
+    {
+      "name": "Bolas's Citadel",
+      "count": 1
+    },
+    {
+      "name": "Brightclimb Pathway",
+      "count": 1
+    },
+    {
+      "name": "Buried Alive",
+      "count": 1
+    },
+    {
+      "name": "Cabal Ritual",
+      "count": 1
+    },
+    {
+      "name": "Caves of Koilos",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Culling the Weak",
+      "count": 1
+    },
+    {
+      "name": "Dark Deal",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Dauthi Voidwalker",
+      "count": 1
+    },
+    {
+      "name": "Deadly Rollick",
+      "count": 1
+    },
+    {
+      "name": "Delney, Streetwise Lookout",
+      "count": 1
+    },
+    {
+      "name": "Demonic Consultation",
+      "count": 1
+    },
+    {
+      "name": "Demonic Tutor",
+      "count": 1
+    },
+    {
+      "name": "Diabolic Intent",
+      "count": 1
+    },
+    {
+      "name": "Doctor Doom, Unrivaled",
+      "count": 1
+    },
+    {
+      "name": "Eiganjo Castle",
+      "count": 1
+    },
+    {
+      "name": "Emergence Zone",
+      "count": 1
+    },
+    {
+      "name": "Enlightened Tutor",
+      "count": 1
+    },
+    {
+      "name": "Entomb",
+      "count": 1
+    },
+    {
+      "name": "Esper Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 1
+    },
+    {
+      "name": "Grand Abolisher",
+      "count": 1
+    },
+    {
+      "name": "Grim Tutor",
+      "count": 1
+    },
+    {
+      "name": "Heliod, Sun-Crowned",
+      "count": 1
+    },
+    {
+      "name": "Illumination",
+      "count": 1
+    },
+    {
+      "name": "Imp's Mischief",
+      "count": 1
+    },
+    {
+      "name": "Kambal, Profiteering Mayor",
+      "count": 1
+    },
+    {
+      "name": "Krark-Clan Ironworks",
+      "count": 1
+    },
+    {
+      "name": "Lion's Eye Diamond",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mai, Scornful Striker",
+      "count": 1
+    },
+    {
+      "name": "Mana Tithe",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Mondrak, Glory Dominus",
+      "count": 1
+    },
+    {
+      "name": "Mox Amber",
+      "count": 1
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 1
+    },
+    {
+      "name": "Necromancy",
+      "count": 1
+    },
+    {
+      "name": "Necropotence",
+      "count": 1
+    },
+    {
+      "name": "Necrotic Ooze",
+      "count": 1
+    },
+    {
+      "name": "Nuka-Cola Vending Machine",
+      "count": 1
+    },
+    {
+      "name": "Ocelot Pride",
+      "count": 1
+    },
+    {
+      "name": "Opposition Agent",
+      "count": 1
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 1
+    },
+    {
+      "name": "Orim's Chant",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Tower",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Plaza of Heroes",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Praetor's Grasp",
+      "count": 1
+    },
+    {
+      "name": "Rain of Filth",
+      "count": 1
+    },
+    {
+      "name": "Reanimate",
+      "count": 1
+    },
+    {
+      "name": "Scrubland",
+      "count": 1
+    },
+    {
+      "name": "Shilgengar, Sire of Famine",
+      "count": 1
+    },
+    {
+      "name": "Shizo, Death's Storehouse",
+      "count": 1
+    },
+    {
+      "name": "Silence",
+      "count": 1
+    },
+    {
+      "name": "Silent Clearing",
+      "count": 1
+    },
+    {
+      "name": "Skirge Familiar",
+      "count": 1
+    },
+    {
+      "name": "Skittering Cicada",
+      "count": 1
+    },
+    {
+      "name": "Smothering Tithe",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Stridehangar Automaton",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 1
+    },
+    {
+      "name": "Tainted Pact",
+      "count": 1
+    },
+    {
+      "name": "Talisman of Hierarchy",
+      "count": 1
+    },
+    {
+      "name": "Tezzeret, Cruel Captain",
+      "count": 1
+    },
+    {
+      "name": "The One Ring",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Vampiric Tutor",
+      "count": 1
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    },
+    {
+      "name": "Vito, Thorn of the Dusk Rose",
+      "count": 1
+    },
+    {
+      "name": "Walking Ballista",
+      "count": 1
+    },
+    {
+      "name": "Wandering Archaic",
+      "count": 1
+    },
+    {
+      "name": "Wasteland",
+      "count": 1
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 1
+    },
+    {
+      "name": "Yawgmoth's Will",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Lotho, Corrupt Shirriff",
+      "count": 1
+    }
+  ],
+  "tags": [],
+  "hash": "8386d3917db940f6",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 21,
+      "B": 50
+    },
+    "sourceCounts": {
+      "W": 7,
+      "C": 5,
+      "B": 8
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Den",
+        "count": 1
+      },
+      {
+        "name": "Ancient Tomb",
+        "count": 1
+      },
+      {
+        "name": "Bloodstained Mire",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 99,
+      "totalCardCount": 99,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Asmodeus the Archfiend"
+}

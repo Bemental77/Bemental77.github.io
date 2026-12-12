@@ -1,0 +1,253 @@
+{
+  "id": "mtgtop8-91070-891649",
+  "format": "standard",
+  "name": "UW Control",
+  "archetype": "UW Control",
+  "colors": [
+    "C",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Astelli Reclaimer",
+    "Braided Net",
+    "Candy Trail",
+    "Castle Doom",
+    "Clay-Fired Bricks",
+    "Cryogen Relic",
+    "Floodfarm Verge",
+    "Ghost Vacuum",
+    "Hallowed Fountain",
+    "Hide on the Ceiling",
+    "Island",
+    "Meticulous Archive",
+    "Negate",
+    "Perilous Snare",
+    "Petrified Hamlet",
+    "Pinnacle Starcage",
+    "Plains",
+    "Repurposing Bay",
+    "Rest in Peace",
+    "Seam Rip",
+    "Simulacrum Synthesizer",
+    "Split Up",
+    "Spring-Loaded Sawblades",
+    "Starting Town",
+    "Stock Up",
+    "The Fire Crystal",
+    "The Irencrag",
+    "The Mind Stone",
+    "Thousand Moons Smithy",
+    "Thrór's Map",
+    "Torpor Orb",
+    "Unidentified Hovership",
+    "United Battlefront",
+    "Uthros, Titanic Godcore"
+  ],
+  "event": "Champions Cup Premium Qualifier @ TC (Osaka, Japan)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91070&d=891649&f=ST",
+  "mainboard": [
+    {
+      "name": "Braided Net",
+      "count": 2
+    },
+    {
+      "name": "Candy Trail",
+      "count": 1
+    },
+    {
+      "name": "Castle Doom",
+      "count": 4
+    },
+    {
+      "name": "Clay-Fired Bricks",
+      "count": 4
+    },
+    {
+      "name": "Cryogen Relic",
+      "count": 4
+    },
+    {
+      "name": "Floodfarm Verge",
+      "count": 4
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 1
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 1
+    },
+    {
+      "name": "Perilous Snare",
+      "count": 4
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 1
+    },
+    {
+      "name": "Pinnacle Starcage",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 3
+    },
+    {
+      "name": "Repurposing Bay",
+      "count": 3
+    },
+    {
+      "name": "Simulacrum Synthesizer",
+      "count": 4
+    },
+    {
+      "name": "Spring-Loaded Sawblades",
+      "count": 2
+    },
+    {
+      "name": "Starting Town",
+      "count": 4
+    },
+    {
+      "name": "The Fire Crystal",
+      "count": 1
+    },
+    {
+      "name": "The Irencrag",
+      "count": 1
+    },
+    {
+      "name": "The Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Thrór's Map",
+      "count": 1
+    },
+    {
+      "name": "Unidentified Hovership",
+      "count": 1
+    },
+    {
+      "name": "United Battlefront",
+      "count": 4
+    },
+    {
+      "name": "Uthros, Titanic Godcore",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Astelli Reclaimer",
+      "count": 1
+    },
+    {
+      "name": "Hide on the Ceiling",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 2
+    },
+    {
+      "name": "Pinnacle Starcage",
+      "count": 1
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 1
+    },
+    {
+      "name": "Seam Rip",
+      "count": 2
+    },
+    {
+      "name": "Split Up",
+      "count": 2
+    },
+    {
+      "name": "Spring-Loaded Sawblades",
+      "count": 1
+    },
+    {
+      "name": "Stock Up",
+      "count": 1
+    },
+    {
+      "name": "Thousand Moons Smithy",
+      "count": 1
+    },
+    {
+      "name": "Torpor Orb",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "f71d91af5a8eed62",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 13,
+      "W": 21,
+      "R": 2
+    },
+    "sourceCounts": {
+      "U": 12,
+      "W": 12,
+      "C": 1
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "U",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Castle Doom",
+        "count": 4
+      },
+      {
+        "name": "Floodfarm Verge",
+        "count": 4
+      },
+      {
+        "name": "Hallowed Fountain",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 25,
+      "totalCardCount": 25,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "United Battlefront"
+}

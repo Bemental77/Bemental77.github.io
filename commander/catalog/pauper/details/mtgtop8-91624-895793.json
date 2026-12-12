@@ -1,0 +1,160 @@
+{
+  "id": "mtgtop8-91624-895793",
+  "format": "pauper",
+  "name": "Red Madness",
+  "archetype": "Red Madness",
+  "colors": [
+    "B",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events",
+    "last-major-events"
+  ],
+  "cardNames": [
+    "Campfire",
+    "Cast into the Fire",
+    "Faithless Looting",
+    "Fiery Temper",
+    "Fireblast",
+    "Grab the Prize",
+    "Guttersnipe",
+    "Highway Robbery",
+    "Kessig Flamebreather",
+    "Lava Dart",
+    "Lightning Bolt",
+    "Melded Moxite",
+    "Mountain",
+    "Pyroblast",
+    "Red Elemental Blast",
+    "Relic of Progenitus",
+    "Smash to Smithereens",
+    "Sneaky Snacker",
+    "Twinned Vision"
+  ],
+  "event": "PauperNATION - the 300 @ Lyon (France)",
+  "date": "2026-10-04",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91624&d=895793&f=PAU",
+  "mainboard": [
+    {
+      "name": "Faithless Looting",
+      "count": 3
+    },
+    {
+      "name": "Fiery Temper",
+      "count": 4
+    },
+    {
+      "name": "Fireblast",
+      "count": 4
+    },
+    {
+      "name": "Grab the Prize",
+      "count": 4
+    },
+    {
+      "name": "Guttersnipe",
+      "count": 4
+    },
+    {
+      "name": "Highway Robbery",
+      "count": 4
+    },
+    {
+      "name": "Kessig Flamebreather",
+      "count": 4
+    },
+    {
+      "name": "Lava Dart",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Melded Moxite",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 19
+    },
+    {
+      "name": "Sneaky Snacker",
+      "count": 4
+    },
+    {
+      "name": "Twinned Vision",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Campfire",
+      "count": 2
+    },
+    {
+      "name": "Cast into the Fire",
+      "count": 2
+    },
+    {
+      "name": "Pyroblast",
+      "count": 4
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 2
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 3
+    },
+    {
+      "name": "Smash to Smithereens",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "40cb07947ceb020b",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 45,
+      "U": 5,
+      "B": 4
+    },
+    "sourceCounts": {
+      "R": 19
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 19
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 13,
+      "totalCardCount": 13,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Fireblast"
+}

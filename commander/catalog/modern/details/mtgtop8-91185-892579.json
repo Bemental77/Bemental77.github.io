@@ -1,0 +1,214 @@
+{
+  "id": "mtgtop8-91185-892579",
+  "format": "modern",
+  "name": "Cosmogoyf",
+  "archetype": "Cosmogoyf",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Aloe Alchemist",
+    "Blackcleave Cliffs",
+    "Blightstep Pathway",
+    "Blooming Marsh",
+    "Boseiju, Who Endures",
+    "Cavern of Souls",
+    "Chancellor of the Annex",
+    "Chancellor of the Dross",
+    "Copperline Gorge",
+    "Cosmogoyf",
+    "Darkbore Pathway",
+    "Devourer of Destiny",
+    "Ego Drain",
+    "Fling",
+    "Forest",
+    "Gemstone Caverns",
+    "Gemstone Mine",
+    "Nature's Claim",
+    "Pact of Negation",
+    "Plunge into Darkness",
+    "Serum Powder",
+    "Sorin, Imperious Bloodlord",
+    "Spoils of the Vault",
+    "Summoner's Pact",
+    "Swamp",
+    "Thud",
+    "Veil of Summer"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "2026-09-23",
+  "placement": 10,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91185&d=892579&f=MO",
+  "mainboard": [
+    {
+      "name": "Aloe Alchemist",
+      "count": 1
+    },
+    {
+      "name": "Blackcleave Cliffs",
+      "count": 4
+    },
+    {
+      "name": "Blightstep Pathway",
+      "count": 1
+    },
+    {
+      "name": "Blooming Marsh",
+      "count": 4
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 2
+    },
+    {
+      "name": "Chancellor of the Dross",
+      "count": 3
+    },
+    {
+      "name": "Copperline Gorge",
+      "count": 2
+    },
+    {
+      "name": "Cosmogoyf",
+      "count": 4
+    },
+    {
+      "name": "Darkbore Pathway",
+      "count": 1
+    },
+    {
+      "name": "Devourer of Destiny",
+      "count": 4
+    },
+    {
+      "name": "Ego Drain",
+      "count": 4
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 4
+    },
+    {
+      "name": "Gemstone Mine",
+      "count": 4
+    },
+    {
+      "name": "Pact of Negation",
+      "count": 2
+    },
+    {
+      "name": "Plunge into Darkness",
+      "count": 4
+    },
+    {
+      "name": "Serum Powder",
+      "count": 4
+    },
+    {
+      "name": "Spoils of the Vault",
+      "count": 4
+    },
+    {
+      "name": "Summoner's Pact",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Thud",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Chancellor of the Annex",
+      "count": 4
+    },
+    {
+      "name": "Chancellor of the Dross",
+      "count": 1
+    },
+    {
+      "name": "Fling",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Nature's Claim",
+      "count": 2
+    },
+    {
+      "name": "Sorin, Imperious Bloodlord",
+      "count": 4
+    },
+    {
+      "name": "Veil of Summer",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "f350bd1ad2f86869",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 5,
+      "B": 25,
+      "C": 8,
+      "R": 4
+    },
+    "sourceCounts": {
+      "B": 11,
+      "R": 7,
+      "G": 8
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Blackcleave Cliffs",
+        "count": 4
+      },
+      {
+        "name": "Blooming Marsh",
+        "count": 4
+      },
+      {
+        "name": "Gemstone Caverns",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Devourer of Destiny"
+}

@@ -1,0 +1,390 @@
+{
+  "id": "archidekt-4689800",
+  "format": "paupercommander",
+  "name": "Extreme budget 3.0",
+  "archetype": "Extreme budget 3.0",
+  "colors": [
+    "B"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Accursed Spirit",
+    "Aeronaut's Wings",
+    "Amorphous Axe",
+    "Arrogant Poet",
+    "Aspect of Lamprey",
+    "Bitter Revelation",
+    "Bladebrand",
+    "Blood Beckoning",
+    "Bloodcrazed Socialite",
+    "Bonepicker Skirge",
+    "Charity Extractor",
+    "Child of Night",
+    "Cogwork Archivist",
+    "Corpse Churn",
+    "Cutthroat il-Dal",
+    "Dark Bargain",
+    "Debilitating Injury",
+    "Dhund Operative",
+    "Essence Infusion",
+    "Exquisite Huntmaster",
+    "Failed Conversion",
+    "Festergloom",
+    "Ghastly Demise",
+    "Ghoulcaller's Accomplice",
+    "Gibbering Barricade",
+    "Girder Goons",
+    "Grisly Ritual",
+    "Henge Walker",
+    "Herald of Hadar",
+    "Ichor Shade",
+    "Ichor Slick",
+    "Infernal Pet",
+    "Kaito's Pursuit",
+    "Kill-Zone Acrobat",
+    "Last Gasp",
+    "Leech Fanatic",
+    "Lethal Exploit",
+    "Loathsome Curator",
+    "Masked Blackguard",
+    "Meteorite",
+    "Mind Rot",
+    "Mindstab",
+    "No Way Out",
+    "Rage-Scarred Berserker",
+    "Ragged Recluse",
+    "Rathi Trapper",
+    "Ravenous Gigamole",
+    "Revel Ruiner",
+    "Salvaged Manaworker",
+    "Scavenging Harpy",
+    "Skull Raid",
+    "Spare Dagger",
+    "Subtle Strike",
+    "Swamp",
+    "Tar Snare",
+    "Tattered Apparition",
+    "Temple Thief",
+    "Ticket Turbotubes",
+    "Tormod's Cryptkeeper",
+    "Tragic Fall",
+    "Trespasser il-Vec",
+    "Twisted Embrace",
+    "Tymaret, Chosen from Death",
+    "Undercity's Embrace",
+    "Universal Solvent",
+    "Vanquish the Weak"
+  ],
+  "event": "Archidekt",
+  "date": "2026-10-08",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4689800",
+  "mainboard": [
+    {
+      "name": "Accursed Spirit",
+      "count": 1
+    },
+    {
+      "name": "Aeronaut's Wings",
+      "count": 1
+    },
+    {
+      "name": "Amorphous Axe",
+      "count": 1
+    },
+    {
+      "name": "Arrogant Poet",
+      "count": 1
+    },
+    {
+      "name": "Aspect of Lamprey",
+      "count": 1
+    },
+    {
+      "name": "Bitter Revelation",
+      "count": 1
+    },
+    {
+      "name": "Bladebrand",
+      "count": 1
+    },
+    {
+      "name": "Blood Beckoning",
+      "count": 1
+    },
+    {
+      "name": "Bloodcrazed Socialite",
+      "count": 1
+    },
+    {
+      "name": "Bonepicker Skirge",
+      "count": 1
+    },
+    {
+      "name": "Charity Extractor",
+      "count": 1
+    },
+    {
+      "name": "Child of Night",
+      "count": 1
+    },
+    {
+      "name": "Cogwork Archivist",
+      "count": 1
+    },
+    {
+      "name": "Corpse Churn",
+      "count": 1
+    },
+    {
+      "name": "Cutthroat il-Dal",
+      "count": 1
+    },
+    {
+      "name": "Dark Bargain",
+      "count": 1
+    },
+    {
+      "name": "Debilitating Injury",
+      "count": 1
+    },
+    {
+      "name": "Dhund Operative",
+      "count": 1
+    },
+    {
+      "name": "Essence Infusion",
+      "count": 1
+    },
+    {
+      "name": "Exquisite Huntmaster",
+      "count": 1
+    },
+    {
+      "name": "Failed Conversion",
+      "count": 1
+    },
+    {
+      "name": "Festergloom",
+      "count": 1
+    },
+    {
+      "name": "Ghastly Demise",
+      "count": 1
+    },
+    {
+      "name": "Ghoulcaller's Accomplice",
+      "count": 1
+    },
+    {
+      "name": "Gibbering Barricade",
+      "count": 1
+    },
+    {
+      "name": "Girder Goons",
+      "count": 1
+    },
+    {
+      "name": "Grisly Ritual",
+      "count": 1
+    },
+    {
+      "name": "Henge Walker",
+      "count": 1
+    },
+    {
+      "name": "Herald of Hadar",
+      "count": 1
+    },
+    {
+      "name": "Ichor Shade",
+      "count": 1
+    },
+    {
+      "name": "Ichor Slick",
+      "count": 1
+    },
+    {
+      "name": "Infernal Pet",
+      "count": 1
+    },
+    {
+      "name": "Kaito's Pursuit",
+      "count": 1
+    },
+    {
+      "name": "Kill-Zone Acrobat",
+      "count": 1
+    },
+    {
+      "name": "Last Gasp",
+      "count": 1
+    },
+    {
+      "name": "Leech Fanatic",
+      "count": 1
+    },
+    {
+      "name": "Lethal Exploit",
+      "count": 1
+    },
+    {
+      "name": "Loathsome Curator",
+      "count": 1
+    },
+    {
+      "name": "Masked Blackguard",
+      "count": 1
+    },
+    {
+      "name": "Meteorite",
+      "count": 1
+    },
+    {
+      "name": "Mind Rot",
+      "count": 1
+    },
+    {
+      "name": "Mindstab",
+      "count": 1
+    },
+    {
+      "name": "No Way Out",
+      "count": 1
+    },
+    {
+      "name": "Rage-Scarred Berserker",
+      "count": 1
+    },
+    {
+      "name": "Ragged Recluse",
+      "count": 1
+    },
+    {
+      "name": "Rathi Trapper",
+      "count": 1
+    },
+    {
+      "name": "Ravenous Gigamole",
+      "count": 1
+    },
+    {
+      "name": "Revel Ruiner",
+      "count": 1
+    },
+    {
+      "name": "Salvaged Manaworker",
+      "count": 1
+    },
+    {
+      "name": "Scavenging Harpy",
+      "count": 1
+    },
+    {
+      "name": "Skull Raid",
+      "count": 1
+    },
+    {
+      "name": "Spare Dagger",
+      "count": 1
+    },
+    {
+      "name": "Subtle Strike",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 35
+    },
+    {
+      "name": "Tar Snare",
+      "count": 1
+    },
+    {
+      "name": "Tattered Apparition",
+      "count": 1
+    },
+    {
+      "name": "Temple Thief",
+      "count": 1
+    },
+    {
+      "name": "Ticket Turbotubes",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Cryptkeeper",
+      "count": 1
+    },
+    {
+      "name": "Tragic Fall",
+      "count": 1
+    },
+    {
+      "name": "Trespasser il-Vec",
+      "count": 1
+    },
+    {
+      "name": "Twisted Embrace",
+      "count": 1
+    },
+    {
+      "name": "Undercity's Embrace",
+      "count": 1
+    },
+    {
+      "name": "Universal Solvent",
+      "count": 1
+    },
+    {
+      "name": "Vanquish the Weak",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Tymaret, Chosen from Death",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Budget",
+    "by GlitchHunter"
+  ],
+  "hash": "298f52d25e1bbcca",
+  "viewCount": 1429,
+  "manaProfile": {
+    "colors": [
+      "B"
+    ],
+    "pipCounts": {
+      "B": 55
+    },
+    "sourceCounts": {
+      "B": 35
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 35
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 65,
+      "totalCardCount": 65,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Cogwork Archivist"
+}

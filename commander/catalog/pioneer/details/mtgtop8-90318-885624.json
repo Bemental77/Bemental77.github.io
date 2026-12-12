@@ -1,0 +1,230 @@
+{
+  "id": "mtgtop8-90318-885624",
+  "format": "pioneer",
+  "name": "Jeskai Control",
+  "archetype": "Jeskai Control",
+  "colors": [
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abandon Attachments",
+    "Accumulate Wisdom",
+    "Airbender's Reversal",
+    "Avengers Disassembled",
+    "Change the Equation",
+    "Combustion Technique",
+    "Disdainful Stroke",
+    "Divide by Zero",
+    "Firebending Lesson",
+    "Ghost Vacuum",
+    "Gran-Gran",
+    "Great Hall of the Biblioplex",
+    "Hallowed Fountain",
+    "Improvisation Capstone",
+    "Island",
+    "It'll Quench Ya!",
+    "Jeskai Revelation",
+    "Negate",
+    "Price of Freedom",
+    "Ral, Crackling Wit",
+    "Riverpyre Verge",
+    "Sacred Foundry",
+    "Sokka's Haiku",
+    "Spirebluff Canal",
+    "Steam Vents",
+    "Stormcarved Coast",
+    "Sundown Pass",
+    "Tablet of Discovery",
+    "Thor, God of Thunder",
+    "Three Steps Ahead"
+  ],
+  "event": "MTGO Showcase Challenge",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90318&d=885624&f=PI",
+  "mainboard": [
+    {
+      "name": "Abandon Attachments",
+      "count": 3
+    },
+    {
+      "name": "Accumulate Wisdom",
+      "count": 3
+    },
+    {
+      "name": "Combustion Technique",
+      "count": 3
+    },
+    {
+      "name": "Divide by Zero",
+      "count": 4
+    },
+    {
+      "name": "Firebending Lesson",
+      "count": 4
+    },
+    {
+      "name": "Gran-Gran",
+      "count": 4
+    },
+    {
+      "name": "Great Hall of the Biblioplex",
+      "count": 2
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "It'll Quench Ya!",
+      "count": 4
+    },
+    {
+      "name": "Jeskai Revelation",
+      "count": 4
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 4
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 2
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Stormcarved Coast",
+      "count": 1
+    },
+    {
+      "name": "Sundown Pass",
+      "count": 1
+    },
+    {
+      "name": "Tablet of Discovery",
+      "count": 4
+    },
+    {
+      "name": "Thor, God of Thunder",
+      "count": 2
+    },
+    {
+      "name": "Three Steps Ahead",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Accumulate Wisdom",
+      "count": 1
+    },
+    {
+      "name": "Airbender's Reversal",
+      "count": 1
+    },
+    {
+      "name": "Avengers Disassembled",
+      "count": 2
+    },
+    {
+      "name": "Change the Equation",
+      "count": 1
+    },
+    {
+      "name": "Combustion Technique",
+      "count": 1
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 2
+    },
+    {
+      "name": "Improvisation Capstone",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Price of Freedom",
+      "count": 1
+    },
+    {
+      "name": "Ral, Crackling Wit",
+      "count": 2
+    },
+    {
+      "name": "Sokka's Haiku",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "d5d97bd02fe1115c",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 23,
+      "R": 22,
+      "W": 4
+    },
+    "sourceCounts": {
+      "U": 19,
+      "W": 7,
+      "R": 16
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Hallowed Fountain",
+        "count": 4
+      },
+      {
+        "name": "Riverpyre Verge",
+        "count": 4
+      },
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Jeskai Revelation"
+}

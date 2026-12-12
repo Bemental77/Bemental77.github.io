@@ -1,0 +1,478 @@
+{
+  "id": "archidekt-4284849",
+  "format": "paupercommander",
+  "name": "Raff, Weatherlight Stalwart",
+  "archetype": "Raff, Weatherlight Stalwart",
+  "colors": [
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arcane Denial",
+    "Arcane Signet",
+    "Archaeomancer",
+    "Ash Barrens",
+    "Azorius Guildgate",
+    "Azorius Signet",
+    "Behold the Multiverse",
+    "Brainstorm",
+    "Capsize",
+    "Captain's Call",
+    "Cloud of Faeries",
+    "Command Tower",
+    "Commander's Sphere",
+    "Counterspell",
+    "Crib Swap",
+    "Dawnbringer Cleric",
+    "Decanter of Endless Water",
+    "Deep Analysis",
+    "Desert of the True",
+    "Devout Witness",
+    "Displace",
+    "Dramatic Reversal",
+    "Drift of Phantasms",
+    "Evolving Wilds",
+    "Ghostly Flicker",
+    "Gitaxian Probe",
+    "Hard Evidence",
+    "High Tide",
+    "Hindering Light",
+    "Icatian Crier",
+    "Idyllic Beachfront",
+    "Impulse",
+    "Into the Roil",
+    "Island",
+    "Journey to Nowhere",
+    "Kor Cartographer",
+    "Lonely Sandbar",
+    "Man-o'-War",
+    "Mana Leak",
+    "Mind Stone",
+    "Mnemonic Wall",
+    "Momentary Blink",
+    "Moonfolk Puzzlemaker",
+    "Negate",
+    "Oblivion Ring",
+    "Peel from Reality",
+    "Peregrine Drake",
+    "Plains",
+    "Ponder",
+    "Preordain",
+    "Prismatic Lens",
+    "Quicksand",
+    "Raff, Weatherlight Stalwart",
+    "Raise the Alarm",
+    "Rambunctious Mutt",
+    "Ravenform",
+    "Razortide Bridge",
+    "Recruit the Worthy",
+    "Rewind",
+    "Salvager of Secrets",
+    "Scaretiller",
+    "Sea Gate Oracle",
+    "Secluded Steppe",
+    "Seller of Songbirds",
+    "Serum Visions",
+    "Skybridge Towers",
+    "Snap",
+    "Spell Pierce",
+    "Spirited Companion",
+    "Step Through",
+    "Stonybrook Schoolmaster",
+    "Suture Priest",
+    "Terramorphic Expanse",
+    "Thought Vessel",
+    "Thraben Inspector",
+    "Thriving Heath",
+    "Thriving Isle",
+    "Tranquil Cove",
+    "Treasure Cruise",
+    "Wayfarer's Bauble",
+    "Witness Protection"
+  ],
+  "event": "Archidekt",
+  "date": "2023-07-15",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4284849",
+  "mainboard": [
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Azorius Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Azorius Signet",
+      "count": 1
+    },
+    {
+      "name": "Behold the Multiverse",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Capsize",
+      "count": 1
+    },
+    {
+      "name": "Captain's Call",
+      "count": 1
+    },
+    {
+      "name": "Cloud of Faeries",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Crib Swap",
+      "count": 1
+    },
+    {
+      "name": "Dawnbringer Cleric",
+      "count": 1
+    },
+    {
+      "name": "Decanter of Endless Water",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Desert of the True",
+      "count": 1
+    },
+    {
+      "name": "Devout Witness",
+      "count": 1
+    },
+    {
+      "name": "Displace",
+      "count": 1
+    },
+    {
+      "name": "Dramatic Reversal",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Hard Evidence",
+      "count": 1
+    },
+    {
+      "name": "High Tide",
+      "count": 1
+    },
+    {
+      "name": "Hindering Light",
+      "count": 1
+    },
+    {
+      "name": "Icatian Crier",
+      "count": 1
+    },
+    {
+      "name": "Idyllic Beachfront",
+      "count": 1
+    },
+    {
+      "name": "Impulse",
+      "count": 1
+    },
+    {
+      "name": "Into the Roil",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 11
+    },
+    {
+      "name": "Journey to Nowhere",
+      "count": 1
+    },
+    {
+      "name": "Kor Cartographer",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Man-o'-War",
+      "count": 1
+    },
+    {
+      "name": "Mana Leak",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mnemonic Wall",
+      "count": 1
+    },
+    {
+      "name": "Momentary Blink",
+      "count": 1
+    },
+    {
+      "name": "Moonfolk Puzzlemaker",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Oblivion Ring",
+      "count": 1
+    },
+    {
+      "name": "Peel from Reality",
+      "count": 1
+    },
+    {
+      "name": "Peregrine Drake",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 10
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Lens",
+      "count": 1
+    },
+    {
+      "name": "Quicksand",
+      "count": 1
+    },
+    {
+      "name": "Raise the Alarm",
+      "count": 1
+    },
+    {
+      "name": "Rambunctious Mutt",
+      "count": 1
+    },
+    {
+      "name": "Ravenform",
+      "count": 1
+    },
+    {
+      "name": "Razortide Bridge",
+      "count": 1
+    },
+    {
+      "name": "Recruit the Worthy",
+      "count": 1
+    },
+    {
+      "name": "Rewind",
+      "count": 1
+    },
+    {
+      "name": "Salvager of Secrets",
+      "count": 1
+    },
+    {
+      "name": "Scaretiller",
+      "count": 1
+    },
+    {
+      "name": "Sea Gate Oracle",
+      "count": 1
+    },
+    {
+      "name": "Secluded Steppe",
+      "count": 1
+    },
+    {
+      "name": "Seller of Songbirds",
+      "count": 1
+    },
+    {
+      "name": "Serum Visions",
+      "count": 1
+    },
+    {
+      "name": "Skybridge Towers",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Spirited Companion",
+      "count": 1
+    },
+    {
+      "name": "Step Through",
+      "count": 1
+    },
+    {
+      "name": "Stonybrook Schoolmaster",
+      "count": 1
+    },
+    {
+      "name": "Suture Priest",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thought Vessel",
+      "count": 1
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 1
+    },
+    {
+      "name": "Thriving Heath",
+      "count": 1
+    },
+    {
+      "name": "Thriving Isle",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Cove",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Witness Protection",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Raff, Weatherlight Stalwart",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Altezio"
+  ],
+  "hash": "c6b5afe012fdec82",
+  "viewCount": 1225,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 43,
+      "W": 19
+    },
+    "sourceCounts": {
+      "C": 2,
+      "U": 17,
+      "W": 17
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "U",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 11
+      },
+      {
+        "name": "Plains",
+        "count": 10
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 80,
+      "totalCardCount": 80,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

@@ -1,0 +1,205 @@
+{
+  "id": "mtgtop8-91310-893457",
+  "format": "legacy",
+  "name": "Cloudpost / Tron Ramp",
+  "archetype": "Cloudpost / Tron Ramp",
+  "colors": [
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Barrowgoyf",
+    "Boseiju, Who Endures",
+    "Cityscape Leveler",
+    "Cloudpost",
+    "Disruptor Flute",
+    "Eldrazi Confluence",
+    "Erode",
+    "Force of Negation",
+    "Force of Will",
+    "Giant's Boulder",
+    "Glimmerpost",
+    "Invasion Submersible",
+    "Island",
+    "Karn, the Great Creator",
+    "Kozilek's Command",
+    "Mjölnir, Hammer of Thor",
+    "Mycosynth Lattice",
+    "Petrified Hamlet",
+    "Planar Nexus",
+    "Portent of Calamity",
+    "Sink into Stupor",
+    "Stock Up",
+    "The One Ring",
+    "Tormod's Crypt",
+    "Trinisphere",
+    "Ugin, Eye of the Storms",
+    "Urza's Tower"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 10,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91310&d=893457&f=LE",
+  "mainboard": [
+    {
+      "name": "Cityscape Leveler",
+      "count": 1
+    },
+    {
+      "name": "Cloudpost",
+      "count": 4
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 2
+    },
+    {
+      "name": "Eldrazi Confluence",
+      "count": 2
+    },
+    {
+      "name": "Force of Negation",
+      "count": 3
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Giant's Boulder",
+      "count": 4
+    },
+    {
+      "name": "Glimmerpost",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Karn, the Great Creator",
+      "count": 4
+    },
+    {
+      "name": "Kozilek's Command",
+      "count": 4
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 4
+    },
+    {
+      "name": "Planar Nexus",
+      "count": 4
+    },
+    {
+      "name": "Portent of Calamity",
+      "count": 3
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 3
+    },
+    {
+      "name": "Stock Up",
+      "count": 4
+    },
+    {
+      "name": "The One Ring",
+      "count": 3
+    },
+    {
+      "name": "Ugin, Eye of the Storms",
+      "count": 2
+    },
+    {
+      "name": "Urza's Tower",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Barrowgoyf",
+      "count": 3
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 2
+    },
+    {
+      "name": "Erode",
+      "count": 2
+    },
+    {
+      "name": "Invasion Submersible",
+      "count": 1
+    },
+    {
+      "name": "Mjölnir, Hammer of Thor",
+      "count": 1
+    },
+    {
+      "name": "Mycosynth Lattice",
+      "count": 1
+    },
+    {
+      "name": "The One Ring",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    },
+    {
+      "name": "Trinisphere",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "dd1310f7ba129bd2",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "C": 12,
+      "U": 27
+    },
+    "sourceCounts": {
+      "C": 16,
+      "U": 1
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Cloudpost",
+        "count": 4
+      },
+      {
+        "name": "Glimmerpost",
+        "count": 4
+      },
+      {
+        "name": "Petrified Hamlet",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Cityscape Leveler"
+}

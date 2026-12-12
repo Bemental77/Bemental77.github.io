@@ -1,0 +1,434 @@
+{
+  "id": "archidekt-10199267",
+  "format": "paupercommander",
+  "name": "BATtery with a Batly Weapon",
+  "archetype": "BATtery with a Batly Weapon",
+  "colors": [
+    "B",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ahriman",
+    "Angelic Purge",
+    "Arcane Signet",
+    "Ashnod's Altar",
+    "Barren Moor",
+    "Blessing of Leeches",
+    "Campfire",
+    "Charcoal Diamond",
+    "Command Tower",
+    "Corrupted Conviction",
+    "Creeping Bloodsucker",
+    "Dark Privilege",
+    "Deadly Dispute",
+    "Deathgreeter",
+    "Drifting Meadow",
+    "Epicure of Blood",
+    "Eviscerator's Insight",
+    "Falkenrath Noble",
+    "Fanatical Devotion",
+    "Final Payment",
+    "Forsake the Worldly",
+    "Foul-Tongue Shriek",
+    "Generous Gift",
+    "Gibbering Barricade",
+    "Goldvein Pick",
+    "Great Fierce Bee",
+    "Greedy Freebooter",
+    "Gruesome Fate",
+    "Harsh Sustenance",
+    "Hinterland Sanctifier",
+    "Hoard Robber",
+    "Lampad of Death's Vigil",
+    "Leonin Elder",
+    "Lunarch Veteran",
+    "MACH-1, Swooping Scoundrel",
+    "Make Your Move",
+    "Marauding Blight-Priest",
+    "Marble Diamond",
+    "Mine Worker",
+    "Mirkwood Bats",
+    "Nadier's Nightblade",
+    "Night Market Lookout",
+    "Nocturnal Hunger",
+    "Orzhov Basilica",
+    "Orzhov Signet",
+    "Plains",
+    "Polluted Mire",
+    "Pristine Talisman",
+    "Prying Blade",
+    "Regal Bloodlord",
+    "Scholar of Athreos",
+    "Scoured Barrens",
+    "Secluded Steppe",
+    "Shambling Ghast",
+    "Skeletal Grimace",
+    "Soul Channeling",
+    "Soul Warden",
+    "Soul's Attendant",
+    "Soulmender",
+    "Soulreaper of Mogis",
+    "Spark Reaper",
+    "Suture Priest",
+    "Swamp",
+    "Swarm Culler",
+    "Syphon Mind",
+    "Tanglebloom",
+    "Vault Skirge",
+    "Vermin Gorger",
+    "Village Rites",
+    "Viscera Seer",
+    "Vulturous Aven",
+    "Witch's Cauldron",
+    "Zhentarim Bandit"
+  ],
+  "event": "Archidekt",
+  "date": "2026-09-19",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/10199267",
+  "mainboard": [
+    {
+      "name": "Ahriman",
+      "count": 1
+    },
+    {
+      "name": "Angelic Purge",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ashnod's Altar",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Blessing of Leeches",
+      "count": 1
+    },
+    {
+      "name": "Campfire",
+      "count": 1
+    },
+    {
+      "name": "Charcoal Diamond",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Corrupted Conviction",
+      "count": 1
+    },
+    {
+      "name": "Creeping Bloodsucker",
+      "count": 1
+    },
+    {
+      "name": "Dark Privilege",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Deathgreeter",
+      "count": 1
+    },
+    {
+      "name": "Drifting Meadow",
+      "count": 1
+    },
+    {
+      "name": "Epicure of Blood",
+      "count": 1
+    },
+    {
+      "name": "Eviscerator's Insight",
+      "count": 1
+    },
+    {
+      "name": "Falkenrath Noble",
+      "count": 1
+    },
+    {
+      "name": "Fanatical Devotion",
+      "count": 1
+    },
+    {
+      "name": "Final Payment",
+      "count": 1
+    },
+    {
+      "name": "Forsake the Worldly",
+      "count": 1
+    },
+    {
+      "name": "Foul-Tongue Shriek",
+      "count": 1
+    },
+    {
+      "name": "Generous Gift",
+      "count": 1
+    },
+    {
+      "name": "Gibbering Barricade",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Great Fierce Bee",
+      "count": 1
+    },
+    {
+      "name": "Greedy Freebooter",
+      "count": 1
+    },
+    {
+      "name": "Gruesome Fate",
+      "count": 1
+    },
+    {
+      "name": "Harsh Sustenance",
+      "count": 1
+    },
+    {
+      "name": "Hinterland Sanctifier",
+      "count": 1
+    },
+    {
+      "name": "Hoard Robber",
+      "count": 1
+    },
+    {
+      "name": "Lampad of Death's Vigil",
+      "count": 1
+    },
+    {
+      "name": "Leonin Elder",
+      "count": 1
+    },
+    {
+      "name": "Lunarch Veteran",
+      "count": 1
+    },
+    {
+      "name": "MACH-1, Swooping Scoundrel",
+      "count": 1
+    },
+    {
+      "name": "Make Your Move",
+      "count": 1
+    },
+    {
+      "name": "Marauding Blight-Priest",
+      "count": 1
+    },
+    {
+      "name": "Marble Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mine Worker",
+      "count": 1
+    },
+    {
+      "name": "Mirkwood Bats",
+      "count": 1
+    },
+    {
+      "name": "Nadier's Nightblade",
+      "count": 1
+    },
+    {
+      "name": "Night Market Lookout",
+      "count": 1
+    },
+    {
+      "name": "Nocturnal Hunger",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Basilica",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Signet",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 15
+    },
+    {
+      "name": "Polluted Mire",
+      "count": 1
+    },
+    {
+      "name": "Pristine Talisman",
+      "count": 1
+    },
+    {
+      "name": "Prying Blade",
+      "count": 1
+    },
+    {
+      "name": "Scholar of Athreos",
+      "count": 1
+    },
+    {
+      "name": "Scoured Barrens",
+      "count": 1
+    },
+    {
+      "name": "Secluded Steppe",
+      "count": 1
+    },
+    {
+      "name": "Shambling Ghast",
+      "count": 1
+    },
+    {
+      "name": "Skeletal Grimace",
+      "count": 1
+    },
+    {
+      "name": "Soul Channeling",
+      "count": 1
+    },
+    {
+      "name": "Soul Warden",
+      "count": 1
+    },
+    {
+      "name": "Soul's Attendant",
+      "count": 1
+    },
+    {
+      "name": "Soulmender",
+      "count": 1
+    },
+    {
+      "name": "Soulreaper of Mogis",
+      "count": 1
+    },
+    {
+      "name": "Spark Reaper",
+      "count": 1
+    },
+    {
+      "name": "Suture Priest",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 14
+    },
+    {
+      "name": "Swarm Culler",
+      "count": 1
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "Tanglebloom",
+      "count": 1
+    },
+    {
+      "name": "Vault Skirge",
+      "count": 1
+    },
+    {
+      "name": "Vermin Gorger",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Viscera Seer",
+      "count": 1
+    },
+    {
+      "name": "Vulturous Aven",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cauldron",
+      "count": 1
+    },
+    {
+      "name": "Zhentarim Bandit",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Regal Bloodlord",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Djlyko"
+  ],
+  "hash": "4c89e85235fcc2ee",
+  "viewCount": 1051,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 39,
+      "W": 15
+    },
+    "sourceCounts": {
+      "B": 18,
+      "W": 19
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 15
+      },
+      {
+        "name": "Swamp",
+        "count": 14
+      },
+      {
+        "name": "Barren Moor",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 72,
+      "totalCardCount": 72,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Epicure of Blood"
+}

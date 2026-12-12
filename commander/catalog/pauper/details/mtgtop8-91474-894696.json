@@ -1,0 +1,184 @@
+{
+  "id": "mtgtop8-91474-894696",
+  "format": "pauper",
+  "name": "Weenie White",
+  "archetype": "Weenie White",
+  "colors": [
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Den",
+    "Ardent Recruit",
+    "Dispatch",
+    "Dust to Dust",
+    "Elite Interceptor",
+    "Ethereal Haze",
+    "Festival of Trokin",
+    "Hallow",
+    "Kor Skyfisher",
+    "Leonardo, Big Brother",
+    "Martyr's Soul",
+    "Novice Inspector",
+    "Ornithopter",
+    "Phyrexian Walker",
+    "Plains",
+    "Ramosian Rally",
+    "Relic of Progenitus",
+    "Salt Road Packbeast",
+    "Spider-Man, Web-Slinger",
+    "Springleaf Drum",
+    "Survivors' Encampment",
+    "Thraben Charm",
+    "Thraben Inspector",
+    "Ultimate Alliance"
+  ],
+  "event": "Mont Weekly Event @ Mont CardShop (Campinas, Brazil)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91474&d=894696&f=PAU",
+  "mainboard": [
+    {
+      "name": "Ancient Den",
+      "count": 4
+    },
+    {
+      "name": "Ardent Recruit",
+      "count": 1
+    },
+    {
+      "name": "Dispatch",
+      "count": 4
+    },
+    {
+      "name": "Elite Interceptor",
+      "count": 2
+    },
+    {
+      "name": "Kor Skyfisher",
+      "count": 2
+    },
+    {
+      "name": "Leonardo, Big Brother",
+      "count": 4
+    },
+    {
+      "name": "Martyr's Soul",
+      "count": 2
+    },
+    {
+      "name": "Novice Inspector",
+      "count": 4
+    },
+    {
+      "name": "Ornithopter",
+      "count": 4
+    },
+    {
+      "name": "Phyrexian Walker",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 10
+    },
+    {
+      "name": "Ramosian Rally",
+      "count": 3
+    },
+    {
+      "name": "Salt Road Packbeast",
+      "count": 4
+    },
+    {
+      "name": "Spider-Man, Web-Slinger",
+      "count": 3
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 4
+    },
+    {
+      "name": "Survivors' Encampment",
+      "count": 1
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dust to Dust",
+      "count": 3
+    },
+    {
+      "name": "Ethereal Haze",
+      "count": 2
+    },
+    {
+      "name": "Festival of Trokin",
+      "count": 3
+    },
+    {
+      "name": "Hallow",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 2
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 3
+    },
+    {
+      "name": "Ultimate Alliance",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "fac918e8a69aef06",
+  "manaProfile": {
+    "colors": [
+      "W"
+    ],
+    "pipCounts": {
+      "W": 35
+    },
+    "sourceCounts": {
+      "W": 14
+    },
+    "landCount": 15,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 10
+      },
+      {
+        "name": "Ancient Den",
+        "count": 4
+      },
+      {
+        "name": "Survivors' Encampment",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Salt Road Packbeast"
+}

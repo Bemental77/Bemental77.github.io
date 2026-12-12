@@ -1,0 +1,178 @@
+{
+  "id": "mtgtop8-91456-894570",
+  "format": "pauper",
+  "name": "Affinity",
+  "archetype": "Affinity",
+  "colors": [
+    "B",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Den",
+    "Dispatch",
+    "Dry Spell",
+    "Dust to Dust",
+    "Frogmite",
+    "Goldmire Bridge",
+    "Hydroblast",
+    "Leonardo, Big Brother",
+    "Metallic Rebuke",
+    "Mistvault Bridge",
+    "Moon-Circuit Hacker",
+    "Myr Enforcer",
+    "Novice Inspector",
+    "Razortide Bridge",
+    "Refurbished Familiar",
+    "Seat of the Synod",
+    "Springleaf Drum",
+    "Thoughtcast",
+    "Thraben Inspector",
+    "Utrom Monitor",
+    "Vault of Whispers"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91456&d=894570&f=PAU",
+  "mainboard": [
+    {
+      "name": "Ancient Den",
+      "count": 4
+    },
+    {
+      "name": "Dispatch",
+      "count": 4
+    },
+    {
+      "name": "Frogmite",
+      "count": 4
+    },
+    {
+      "name": "Goldmire Bridge",
+      "count": 2
+    },
+    {
+      "name": "Leonardo, Big Brother",
+      "count": 3
+    },
+    {
+      "name": "Mistvault Bridge",
+      "count": 2
+    },
+    {
+      "name": "Moon-Circuit Hacker",
+      "count": 4
+    },
+    {
+      "name": "Myr Enforcer",
+      "count": 4
+    },
+    {
+      "name": "Novice Inspector",
+      "count": 4
+    },
+    {
+      "name": "Razortide Bridge",
+      "count": 4
+    },
+    {
+      "name": "Refurbished Familiar",
+      "count": 4
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 4
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 4
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 4
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 4
+    },
+    {
+      "name": "Utrom Monitor",
+      "count": 4
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dry Spell",
+      "count": 3
+    },
+    {
+      "name": "Dust to Dust",
+      "count": 4
+    },
+    {
+      "name": "Hydroblast",
+      "count": 4
+    },
+    {
+      "name": "Metallic Rebuke",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "3c8dfc21a872a33c",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 15,
+      "U": 12,
+      "B": 4
+    },
+    "sourceCounts": {
+      "W": 10,
+      "B": 5,
+      "U": 10
+    },
+    "landCount": 17,
+    "predominantColors": [
+      "W",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Den",
+        "count": 4
+      },
+      {
+        "name": "Razortide Bridge",
+        "count": 4
+      },
+      {
+        "name": "Seat of the Synod",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Myr Enforcer"
+}

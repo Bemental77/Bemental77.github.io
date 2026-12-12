@@ -1,0 +1,463 @@
+{
+  "id": "archidekt-4540045",
+  "format": "paupercommander",
+  "name": "Pauper Commander: Whisper",
+  "archetype": "Pauper Commander: Whisper",
+  "colors": [
+    "B",
+    "C"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arcane Signet",
+    "Ash Barrens",
+    "Barren Moor",
+    "Black Cat",
+    "Blood Beckoning",
+    "Blood Fountain",
+    "Blood Servitor",
+    "Bojuka Bog",
+    "Bone Shards",
+    "Call to the Netherworld",
+    "Cauldron Familiar",
+    "Caustic Hound",
+    "Command Tower",
+    "Commander's Sphere",
+    "Corpse Churn",
+    "Death Denied",
+    "Deathbloom Thallid",
+    "Deathcurse Ogre",
+    "Debtors' Transport",
+    "Demonic Vigor",
+    "Desperate Farmer",
+    "Dig Up the Body",
+    "Dire Fleet Hoarder",
+    "Discordant Piper",
+    "Disentomb",
+    "Doomed Dissenter",
+    "Driver of the Dead",
+    "Dross Skullbomb",
+    "Dutiful Attendant",
+    "Eldrazi Devastator",
+    "Elvish Doomsayer",
+    "Emergency Weld",
+    "Etched Familiar",
+    "Evolving Wilds",
+    "Fake Your Own Death",
+    "Falkenrath Noble",
+    "Feign Death",
+    "Filigree Familiar",
+    "First-Sphere Gargantua",
+    "Font of Return",
+    "Gavony Unhallowed",
+    "Gleaming Barrier",
+    "Gloom Sower",
+    "Gloomfang Mauler",
+    "Grim Discovery",
+    "Grixis Slavedriver",
+    "Guul Draz Mucklord",
+    "Haunted Fengraf",
+    "Lurching Rotbeast",
+    "Maalfeld Twins",
+    "Macabre Waltz",
+    "Morbid Plunder",
+    "Mortuary Mire",
+    "Mournwhelk",
+    "Omen of the Dead",
+    "Path of Ancestry",
+    "Persistent Specimen",
+    "Pit Keeper",
+    "Raise Dead",
+    "Rank Officer",
+    "Rise Again",
+    "Sanitarium Skeleton",
+    "Soul Stair Expedition",
+    "Summon Undead",
+    "Swamp",
+    "Terminal Moraine",
+    "Terramorphic Expanse",
+    "Tocasia's Dig Site",
+    "Ulamog's Crusher",
+    "Unearth",
+    "Unmake the Graves",
+    "Vampire's Kiss",
+    "Viscera Dragger",
+    "Wander in Death",
+    "Warped Landscape",
+    "Whisper, Blood Liturgist",
+    "Witch's Cottage",
+    "Writhing Necromass"
+  ],
+  "event": "Archidekt",
+  "date": "2023-10-27",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4540045",
+  "mainboard": [
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Black Cat",
+      "count": 1
+    },
+    {
+      "name": "Blood Beckoning",
+      "count": 1
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 1
+    },
+    {
+      "name": "Blood Servitor",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bone Shards",
+      "count": 1
+    },
+    {
+      "name": "Call to the Netherworld",
+      "count": 1
+    },
+    {
+      "name": "Cauldron Familiar",
+      "count": 1
+    },
+    {
+      "name": "Caustic Hound",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Corpse Churn",
+      "count": 1
+    },
+    {
+      "name": "Death Denied",
+      "count": 1
+    },
+    {
+      "name": "Deathbloom Thallid",
+      "count": 1
+    },
+    {
+      "name": "Deathcurse Ogre",
+      "count": 1
+    },
+    {
+      "name": "Debtors' Transport",
+      "count": 1
+    },
+    {
+      "name": "Demonic Vigor",
+      "count": 1
+    },
+    {
+      "name": "Desperate Farmer",
+      "count": 1
+    },
+    {
+      "name": "Dig Up the Body",
+      "count": 1
+    },
+    {
+      "name": "Dire Fleet Hoarder",
+      "count": 1
+    },
+    {
+      "name": "Discordant Piper",
+      "count": 1
+    },
+    {
+      "name": "Disentomb",
+      "count": 1
+    },
+    {
+      "name": "Doomed Dissenter",
+      "count": 1
+    },
+    {
+      "name": "Driver of the Dead",
+      "count": 1
+    },
+    {
+      "name": "Dross Skullbomb",
+      "count": 1
+    },
+    {
+      "name": "Dutiful Attendant",
+      "count": 1
+    },
+    {
+      "name": "Eldrazi Devastator",
+      "count": 1
+    },
+    {
+      "name": "Elvish Doomsayer",
+      "count": 1
+    },
+    {
+      "name": "Emergency Weld",
+      "count": 1
+    },
+    {
+      "name": "Etched Familiar",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Fake Your Own Death",
+      "count": 1
+    },
+    {
+      "name": "Falkenrath Noble",
+      "count": 1
+    },
+    {
+      "name": "Feign Death",
+      "count": 1
+    },
+    {
+      "name": "Filigree Familiar",
+      "count": 1
+    },
+    {
+      "name": "First-Sphere Gargantua",
+      "count": 1
+    },
+    {
+      "name": "Font of Return",
+      "count": 1
+    },
+    {
+      "name": "Gavony Unhallowed",
+      "count": 1
+    },
+    {
+      "name": "Gleaming Barrier",
+      "count": 1
+    },
+    {
+      "name": "Gloom Sower",
+      "count": 1
+    },
+    {
+      "name": "Gloomfang Mauler",
+      "count": 1
+    },
+    {
+      "name": "Grim Discovery",
+      "count": 1
+    },
+    {
+      "name": "Grixis Slavedriver",
+      "count": 1
+    },
+    {
+      "name": "Guul Draz Mucklord",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Lurching Rotbeast",
+      "count": 1
+    },
+    {
+      "name": "Maalfeld Twins",
+      "count": 1
+    },
+    {
+      "name": "Macabre Waltz",
+      "count": 1
+    },
+    {
+      "name": "Morbid Plunder",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Mournwhelk",
+      "count": 1
+    },
+    {
+      "name": "Omen of the Dead",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Persistent Specimen",
+      "count": 1
+    },
+    {
+      "name": "Pit Keeper",
+      "count": 1
+    },
+    {
+      "name": "Raise Dead",
+      "count": 1
+    },
+    {
+      "name": "Rank Officer",
+      "count": 1
+    },
+    {
+      "name": "Rise Again",
+      "count": 1
+    },
+    {
+      "name": "Sanitarium Skeleton",
+      "count": 1
+    },
+    {
+      "name": "Soul Stair Expedition",
+      "count": 1
+    },
+    {
+      "name": "Summon Undead",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 23
+    },
+    {
+      "name": "Terminal Moraine",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Tocasia's Dig Site",
+      "count": 1
+    },
+    {
+      "name": "Ulamog's Crusher",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Unmake the Graves",
+      "count": 1
+    },
+    {
+      "name": "Vampire's Kiss",
+      "count": 1
+    },
+    {
+      "name": "Viscera Dragger",
+      "count": 1
+    },
+    {
+      "name": "Wander in Death",
+      "count": 1
+    },
+    {
+      "name": "Warped Landscape",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    },
+    {
+      "name": "Writhing Necromass",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Whisper, Blood Liturgist",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Aristocrats",
+    "Budget",
+    "Creatures",
+    "Reanimator",
+    "Tokens",
+    "by Dorkness_Unleashed"
+  ],
+  "hash": "17b23ecf0d352157",
+  "viewCount": 1210,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C"
+    ],
+    "pipCounts": {
+      "B": 60
+    },
+    "sourceCounts": {
+      "C": 5,
+      "B": 27
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 23
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      },
+      {
+        "name": "Barren Moor",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 77,
+      "totalCardCount": 77,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Eldrazi Devastator"
+}

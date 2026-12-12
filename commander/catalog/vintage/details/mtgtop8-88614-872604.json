@@ -1,0 +1,262 @@
+{
+  "id": "mtgtop8-88614-872604",
+  "format": "vintage",
+  "name": "Hatebear",
+  "archetype": "Hatebear",
+  "colors": [
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Tomb",
+    "Anointed Peacekeeper",
+    "Archon of Absolution",
+    "Archon of Emeria",
+    "Auron, Venerated Guardian",
+    "Black Lotus",
+    "Cavern of Souls",
+    "Chancellor of the Annex",
+    "Chrome Mox",
+    "Clarion Conqueror",
+    "Containment Priest",
+    "Crucible of Worlds",
+    "Eiganjo, Seat of the Empire",
+    "Grafdigger's Cage",
+    "Karakas",
+    "Karn, the Great Creator",
+    "Lotus Petal",
+    "Mana Crypt",
+    "Mox Emerald",
+    "Mox Jet",
+    "Mox Pearl",
+    "Mox Ruby",
+    "Mox Sapphire",
+    "Mycosynth Lattice",
+    "Plains",
+    "Spider-Woman, Stunning Savior",
+    "Strip Mine",
+    "Swords to Plowshares",
+    "Thalia, Heretic Cathar",
+    "The Tabernacle at Pendrell Vale",
+    "Trinisphere",
+    "Vexing Bauble",
+    "Void Mirror",
+    "Wasteland",
+    "White Plume Adventurer",
+    "Witch Enchanter"
+  ],
+  "event": "Emperor of Vintage Pre-event @ TC (Osaka, Japan)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=88614&d=872604&f=VI",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Anointed Peacekeeper",
+      "count": 3
+    },
+    {
+      "name": "Archon of Emeria",
+      "count": 4
+    },
+    {
+      "name": "Black Lotus",
+      "count": 1
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 4
+    },
+    {
+      "name": "Chancellor of the Annex",
+      "count": 4
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 4
+    },
+    {
+      "name": "Clarion Conqueror",
+      "count": 4
+    },
+    {
+      "name": "Eiganjo, Seat of the Empire",
+      "count": 1
+    },
+    {
+      "name": "Karakas",
+      "count": 1
+    },
+    {
+      "name": "Karn, the Great Creator",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mana Crypt",
+      "count": 1
+    },
+    {
+      "name": "Mox Emerald",
+      "count": 1
+    },
+    {
+      "name": "Mox Jet",
+      "count": 1
+    },
+    {
+      "name": "Mox Pearl",
+      "count": 1
+    },
+    {
+      "name": "Mox Ruby",
+      "count": 1
+    },
+    {
+      "name": "Mox Sapphire",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Spider-Woman, Stunning Savior",
+      "count": 1
+    },
+    {
+      "name": "Strip Mine",
+      "count": 1
+    },
+    {
+      "name": "Thalia, Heretic Cathar",
+      "count": 1
+    },
+    {
+      "name": "Trinisphere",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    },
+    {
+      "name": "Void Mirror",
+      "count": 3
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    },
+    {
+      "name": "White Plume Adventurer",
+      "count": 4
+    },
+    {
+      "name": "Witch Enchanter",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Archon of Absolution",
+      "count": 2
+    },
+    {
+      "name": "Auron, Venerated Guardian",
+      "count": 1
+    },
+    {
+      "name": "Containment Priest",
+      "count": 3
+    },
+    {
+      "name": "Crucible of Worlds",
+      "count": 1
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 2
+    },
+    {
+      "name": "Mycosynth Lattice",
+      "count": 1
+    },
+    {
+      "name": "Spider-Woman, Stunning Savior",
+      "count": 1
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 3
+    },
+    {
+      "name": "The Tabernacle at Pendrell Vale",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "166182e3238a138b",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 33,
+      "U": 1
+    },
+    "sourceCounts": {
+      "C": 9,
+      "W": 4
+    },
+    "landCount": 17,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "Cavern of Souls",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 28,
+      "unresolvedCardNames": [
+        "Black Lotus",
+        "Mana Crypt",
+        "Mox Emerald",
+        "Mox Jet",
+        "Mox Pearl",
+        "Mox Ruby",
+        "Mox Sapphire"
+      ],
+      "complete": false
+    }
+  },
+  "artCard": "Chancellor of the Annex"
+}

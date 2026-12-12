@@ -1,0 +1,189 @@
+{
+  "id": "mtgtop8-91033-891370",
+  "format": "standard",
+  "name": "Mono B Aggro",
+  "archetype": "Mono B Aggro",
+  "colors": [
+    "B",
+    "C"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Ancient Vendetta",
+    "Archenemy's Charm",
+    "Bitter Triumph",
+    "Case of the Stashed Skeleton",
+    "Corpses of the Lost",
+    "Dark Confidant",
+    "Dark Knight's Greatsword",
+    "Deadly Cover-Up",
+    "Desolation Prowler",
+    "Duress",
+    "Forsaken Miner",
+    "Gollum, Riddle Master",
+    "Intimidation Tactics",
+    "Nighthowl Pursuer",
+    "Nowhere to Run",
+    "Requiting Hex",
+    "Shoot the Sheriff",
+    "Soulstone Sanctuary",
+    "Strategic Betrayal",
+    "Sunset Saboteur",
+    "Swamp",
+    "Torpor Orb",
+    "Unstoppable Slasher",
+    "Withering Torment"
+  ],
+  "event": "RCQ @ Over the Board (Rossville, IN)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91033&d=891370&f=ST",
+  "mainboard": [
+    {
+      "name": "Archenemy's Charm",
+      "count": 1
+    },
+    {
+      "name": "Case of the Stashed Skeleton",
+      "count": 4
+    },
+    {
+      "name": "Corpses of the Lost",
+      "count": 4
+    },
+    {
+      "name": "Dark Confidant",
+      "count": 4
+    },
+    {
+      "name": "Dark Knight's Greatsword",
+      "count": 1
+    },
+    {
+      "name": "Desolation Prowler",
+      "count": 4
+    },
+    {
+      "name": "Forsaken Miner",
+      "count": 4
+    },
+    {
+      "name": "Gollum, Riddle Master",
+      "count": 3
+    },
+    {
+      "name": "Nighthowl Pursuer",
+      "count": 4
+    },
+    {
+      "name": "Shoot the Sheriff",
+      "count": 2
+    },
+    {
+      "name": "Soulstone Sanctuary",
+      "count": 2
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 1
+    },
+    {
+      "name": "Sunset Saboteur",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 20
+    },
+    {
+      "name": "Unstoppable Slasher",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ancient Vendetta",
+      "count": 2
+    },
+    {
+      "name": "Bitter Triumph",
+      "count": 1
+    },
+    {
+      "name": "Deadly Cover-Up",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Intimidation Tactics",
+      "count": 2
+    },
+    {
+      "name": "Nowhere to Run",
+      "count": 1
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 2
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 1
+    },
+    {
+      "name": "Torpor Orb",
+      "count": 2
+    },
+    {
+      "name": "Withering Torment",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "9ff79e899d6a9cfa",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C"
+    ],
+    "pipCounts": {
+      "B": 40
+    },
+    "sourceCounts": {
+      "C": 2,
+      "B": 20
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 20
+      },
+      {
+        "name": "Soulstone Sanctuary",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 15,
+      "totalCardCount": 15,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Corpses of the Lost"
+}

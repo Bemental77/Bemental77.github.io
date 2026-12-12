@@ -1,0 +1,429 @@
+{
+  "id": "archidekt-2597676",
+  "format": "paupercommander",
+  "name": "Tatyova, Benthic Druid",
+  "archetype": "Tatyova, Benthic Druid",
+  "colors": [
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arcane Denial",
+    "Archaeomancer",
+    "Blink of an Eye",
+    "Brainstorm",
+    "Capsize",
+    "Command Tower",
+    "Compulsive Research",
+    "Counterspell",
+    "Crop Rotation",
+    "Cultivate",
+    "Deep Analysis",
+    "Deep Freeze",
+    "Deprive",
+    "Dispel",
+    "Dizzy Spell",
+    "Drift of Phantasms",
+    "Evolving Wilds",
+    "Expedition Map",
+    "Explore",
+    "Farseek",
+    "Flash Counter",
+    "Forest",
+    "Frantic Search",
+    "Ghostly Flicker",
+    "Gitaxian Probe",
+    "Growth Spiral",
+    "Gush",
+    "Halimar Depths",
+    "Harrow",
+    "High Tide",
+    "Impulse",
+    "Into the Roil",
+    "Island",
+    "Kasmina's Transmutation",
+    "Kodama's Reach",
+    "Lignify",
+    "Llanowar Scout",
+    "Lose Focus",
+    "Mana Leak",
+    "Memory Lapse",
+    "Merchant Scroll",
+    "Mnemonic Wall",
+    "Moment's Peace",
+    "Muddle the Mixture",
+    "Mystic Sanctuary",
+    "Nature's Lore",
+    "Negate",
+    "Oboro Breezecaller",
+    "Peregrine Drake",
+    "Ponder",
+    "Preordain",
+    "Rampant Growth",
+    "Return to Nature",
+    "Rimewood Falls",
+    "Sakura-Tribe Scout",
+    "Salvager of Secrets",
+    "Scaled Herbalist",
+    "Shoreline Ranger",
+    "Simic Growth Chamber",
+    "Skyshroud Ranger",
+    "Sleight of Hand",
+    "Spoils of Victory",
+    "Tamiyo's Compleation",
+    "Tatyova, Benthic Druid",
+    "Terramorphic Expanse",
+    "Three Visits",
+    "Tidal Bore",
+    "Tormod's Crypt",
+    "Tragic Lesson",
+    "Treasure Cruise",
+    "Walking Atlas",
+    "Whispers of the Muse"
+  ],
+  "event": "Archidekt",
+  "date": "2022-05-18",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/2597676",
+  "mainboard": [
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Blink of an Eye",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Capsize",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Compulsive Research",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Deep Freeze",
+      "count": 1
+    },
+    {
+      "name": "Deprive",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Dizzy Spell",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Expedition Map",
+      "count": 1
+    },
+    {
+      "name": "Explore",
+      "count": 1
+    },
+    {
+      "name": "Farseek",
+      "count": 1
+    },
+    {
+      "name": "Flash Counter",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 12
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Growth Spiral",
+      "count": 1
+    },
+    {
+      "name": "Gush",
+      "count": 1
+    },
+    {
+      "name": "Halimar Depths",
+      "count": 1
+    },
+    {
+      "name": "Harrow",
+      "count": 1
+    },
+    {
+      "name": "High Tide",
+      "count": 1
+    },
+    {
+      "name": "Impulse",
+      "count": 1
+    },
+    {
+      "name": "Into the Roil",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 18
+    },
+    {
+      "name": "Kasmina's Transmutation",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Lignify",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Scout",
+      "count": 1
+    },
+    {
+      "name": "Lose Focus",
+      "count": 1
+    },
+    {
+      "name": "Mana Leak",
+      "count": 1
+    },
+    {
+      "name": "Memory Lapse",
+      "count": 1
+    },
+    {
+      "name": "Merchant Scroll",
+      "count": 1
+    },
+    {
+      "name": "Mnemonic Wall",
+      "count": 1
+    },
+    {
+      "name": "Moment's Peace",
+      "count": 1
+    },
+    {
+      "name": "Muddle the Mixture",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Nature's Lore",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Oboro Breezecaller",
+      "count": 1
+    },
+    {
+      "name": "Peregrine Drake",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Return to Nature",
+      "count": 1
+    },
+    {
+      "name": "Rimewood Falls",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Scout",
+      "count": 1
+    },
+    {
+      "name": "Salvager of Secrets",
+      "count": 1
+    },
+    {
+      "name": "Scaled Herbalist",
+      "count": 1
+    },
+    {
+      "name": "Shoreline Ranger",
+      "count": 1
+    },
+    {
+      "name": "Simic Growth Chamber",
+      "count": 1
+    },
+    {
+      "name": "Skyshroud Ranger",
+      "count": 1
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 1
+    },
+    {
+      "name": "Spoils of Victory",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Compleation",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Three Visits",
+      "count": 1
+    },
+    {
+      "name": "Tidal Bore",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    },
+    {
+      "name": "Tragic Lesson",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Walking Atlas",
+      "count": 1
+    },
+    {
+      "name": "Whispers of the Muse",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Tatyova, Benthic Druid",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Zambayoshi"
+  ],
+  "hash": "92e4300dc739d4c4",
+  "viewCount": 1787,
+  "manaProfile": {
+    "colors": [
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 48,
+      "G": 18
+    },
+    "sourceCounts": {
+      "G": 14,
+      "U": 22
+    },
+    "landCount": 37,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 18
+      },
+      {
+        "name": "Forest",
+        "count": 12
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 71,
+      "totalCardCount": 71,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

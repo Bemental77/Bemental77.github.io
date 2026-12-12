@@ -1,0 +1,260 @@
+{
+  "id": "mtgtop8-91226-892856",
+  "format": "standard",
+  "name": "4/5C Control",
+  "archetype": "4/5C Control",
+  "colors": [
+    "B",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Blood Crypt",
+    "Burst Lightning",
+    "Consult the Star Charts",
+    "Deadly Cover-Up",
+    "Disdainful Stroke",
+    "Dispelling Exhale",
+    "Duress",
+    "Fire Magic",
+    "Flashback",
+    "Flashfreeze",
+    "Ghost Vacuum",
+    "Godless Shrine",
+    "Great Hall of the Biblioplex",
+    "Hallowed Fountain",
+    "Inevitable Defeat",
+    "Island",
+    "Jeskai Revelation",
+    "Mountain",
+    "Negate",
+    "Petrified Hamlet",
+    "Riverpyre Verge",
+    "Sacred Foundry",
+    "Shattered Sanctum",
+    "Shiko, Paragon of the Way",
+    "Shoot the Sheriff",
+    "Spell Pierce",
+    "Steam Vents",
+    "Stock Up",
+    "Strategic Betrayal",
+    "Sundown Pass",
+    "Tablet of Discovery",
+    "Thundering Falls",
+    "Together as One",
+    "Undercity Sewers",
+    "Watery Grave"
+  ],
+  "event": "RCQ @ RyuLand (Bern, Switzerland)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91226&d=892856&f=ST",
+  "mainboard": [
+    {
+      "name": "Blood Crypt",
+      "count": 3
+    },
+    {
+      "name": "Burst Lightning",
+      "count": 4
+    },
+    {
+      "name": "Consult the Star Charts",
+      "count": 2
+    },
+    {
+      "name": "Deadly Cover-Up",
+      "count": 2
+    },
+    {
+      "name": "Dispelling Exhale",
+      "count": 3
+    },
+    {
+      "name": "Flashback",
+      "count": 2
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 1
+    },
+    {
+      "name": "Great Hall of the Biblioplex",
+      "count": 4
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 1
+    },
+    {
+      "name": "Inevitable Defeat",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Jeskai Revelation",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 4
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 1
+    },
+    {
+      "name": "Shattered Sanctum",
+      "count": 2
+    },
+    {
+      "name": "Shiko, Paragon of the Way",
+      "count": 3
+    },
+    {
+      "name": "Steam Vents",
+      "count": 2
+    },
+    {
+      "name": "Stock Up",
+      "count": 4
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 2
+    },
+    {
+      "name": "Sundown Pass",
+      "count": 2
+    },
+    {
+      "name": "Tablet of Discovery",
+      "count": 4
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Together as One",
+      "count": 1
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Watery Grave",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Fire Magic",
+      "count": 1
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 2
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 1
+    },
+    {
+      "name": "Shoot the Sheriff",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "59841e23df15ac51",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 20,
+      "U": 16,
+      "B": 9,
+      "W": 10
+    },
+    "sourceCounts": {
+      "B": 9,
+      "R": 14,
+      "W": 7,
+      "U": 12
+    },
+    "landCount": 26,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Great Hall of the Biblioplex",
+        "count": 4
+      },
+      {
+        "name": "Riverpyre Verge",
+        "count": 4
+      },
+      {
+        "name": "Blood Crypt",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 26,
+      "totalCardCount": 26,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Jeskai Revelation"
+}

@@ -1,0 +1,189 @@
+{
+  "id": "mtgtop8-90044-883440",
+  "format": "pioneer",
+  "name": "Mono-black Midrange",
+  "archetype": "Mono-black Midrange",
+  "colors": [
+    "B",
+    "C"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Blade of the Oni",
+    "Castle Locthwain",
+    "Cut Down",
+    "Deadly Cover-Up",
+    "Dreams of Steel and Oil",
+    "Fatal Push",
+    "Geier Reach Sanitarium",
+    "Gifted Aetherborn",
+    "Go Blank",
+    "Go for the Throat",
+    "Graveyard Trespasser",
+    "Invoke Despair",
+    "Leyline of the Void",
+    "Mutavault",
+    "Preacher of the Schism",
+    "Qarsi Revenant",
+    "Scheming Silvertongue",
+    "Sheoldred's Edict",
+    "Sheoldred, the Apocalypse",
+    "Swamp",
+    "Takenuma, Abandoned Mire",
+    "Thoughtseize",
+    "Unholy Annex / Ritual Chamber",
+    "Witch's Vengeance"
+  ],
+  "event": "Weekly Event @ Redraft Store (Katowice, Poland)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90044&d=883440&f=PI",
+  "mainboard": [
+    {
+      "name": "Blade of the Oni",
+      "count": 4
+    },
+    {
+      "name": "Castle Locthwain",
+      "count": 2
+    },
+    {
+      "name": "Cut Down",
+      "count": 1
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Geier Reach Sanitarium",
+      "count": 1
+    },
+    {
+      "name": "Gifted Aetherborn",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Graveyard Trespasser",
+      "count": 2
+    },
+    {
+      "name": "Mutavault",
+      "count": 4
+    },
+    {
+      "name": "Preacher of the Schism",
+      "count": 2
+    },
+    {
+      "name": "Qarsi Revenant",
+      "count": 2
+    },
+    {
+      "name": "Scheming Silvertongue",
+      "count": 4
+    },
+    {
+      "name": "Sheoldred, the Apocalypse",
+      "count": 3
+    },
+    {
+      "name": "Sheoldred's Edict",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 16
+    },
+    {
+      "name": "Takenuma, Abandoned Mire",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Unholy Annex / Ritual Chamber",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Deadly Cover-Up",
+      "count": 2
+    },
+    {
+      "name": "Dreams of Steel and Oil",
+      "count": 2
+    },
+    {
+      "name": "Go Blank",
+      "count": 1
+    },
+    {
+      "name": "Invoke Despair",
+      "count": 3
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 4
+    },
+    {
+      "name": "Witch's Vengeance",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "6d18f21cd92a8fdb",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C"
+    ],
+    "pipCounts": {
+      "B": 58
+    },
+    "sourceCounts": {
+      "B": 19,
+      "C": 5
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 16
+      },
+      {
+        "name": "Mutavault",
+        "count": 4
+      },
+      {
+        "name": "Castle Locthwain",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-card-artifact+local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Sheoldred, the Apocalypse"
+}

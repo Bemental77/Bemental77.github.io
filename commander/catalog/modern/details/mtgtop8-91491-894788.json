@@ -1,0 +1,183 @@
+{
+  "id": "mtgtop8-91491-894788",
+  "format": "modern",
+  "name": "Merfolk",
+  "archetype": "Merfolk",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aether Vial",
+    "Cavern of Souls",
+    "Consign to Memory",
+    "Fiery Islet",
+    "Flare of Denial",
+    "Force of Negation",
+    "Grafdigger's Cage",
+    "Harbinger of the Seas",
+    "Island",
+    "Lord of Atlantis",
+    "Master of the Pearl Trident",
+    "Mutavault",
+    "Otawara, Soaring City",
+    "Silvergill Adept",
+    "Sink into Stupor",
+    "Stern Scolding",
+    "Subtlety",
+    "Svyelun of Sea and Sky",
+    "Tide Shaper",
+    "Tishana's Tidebinder",
+    "Vodalian Hexcatcher"
+  ],
+  "event": "Reality Fracture Booster Box Tournament @ Osu (Japan)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91491&d=894788&f=MO",
+  "mainboard": [
+    {
+      "name": "Aether Vial",
+      "count": 4
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 3
+    },
+    {
+      "name": "Fiery Islet",
+      "count": 2
+    },
+    {
+      "name": "Flare of Denial",
+      "count": 2
+    },
+    {
+      "name": "Force of Negation",
+      "count": 4
+    },
+    {
+      "name": "Harbinger of the Seas",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 7
+    },
+    {
+      "name": "Lord of Atlantis",
+      "count": 4
+    },
+    {
+      "name": "Master of the Pearl Trident",
+      "count": 4
+    },
+    {
+      "name": "Mutavault",
+      "count": 2
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 2
+    },
+    {
+      "name": "Silvergill Adept",
+      "count": 4
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 4
+    },
+    {
+      "name": "Svyelun of Sea and Sky",
+      "count": 3
+    },
+    {
+      "name": "Tide Shaper",
+      "count": 4
+    },
+    {
+      "name": "Tishana's Tidebinder",
+      "count": 3
+    },
+    {
+      "name": "Vodalian Hexcatcher",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 4
+    },
+    {
+      "name": "Flare of Denial",
+      "count": 2
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 2
+    },
+    {
+      "name": "Stern Scolding",
+      "count": 4
+    },
+    {
+      "name": "Subtlety",
+      "count": 2
+    },
+    {
+      "name": "Tishana's Tidebinder",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "5fc31decc8e69ba3",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 65
+    },
+    "sourceCounts": {
+      "R": 2,
+      "U": 11,
+      "C": 2
+    },
+    "landCount": 16,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 7
+      },
+      {
+        "name": "Cavern of Souls",
+        "count": 3
+      },
+      {
+        "name": "Fiery Islet",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Force of Negation"
+}

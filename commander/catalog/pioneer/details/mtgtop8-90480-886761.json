@@ -1,0 +1,237 @@
+{
+  "id": "mtgtop8-90480-886761",
+  "format": "pioneer",
+  "name": "UR Aggro",
+  "archetype": "UR Aggro",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Aether Gust",
+    "Agatha's Soul Cauldron",
+    "Annul",
+    "Ashiok, Dream Render",
+    "Change the Equation",
+    "Fable of the Mirror-Breaker",
+    "Fear of Missing Out",
+    "Into the Flood Maw",
+    "Island",
+    "Jadzi, Steward of Fate",
+    "Lightning Axe",
+    "Marauding Mako",
+    "Mountain",
+    "Mystical Dispute",
+    "Otawara, Soaring City",
+    "Proft's Eidetic Memory",
+    "Quantum Riddler",
+    "Ral, Crackling Wit",
+    "Redcap Melee",
+    "Riverglide Pathway",
+    "Riverpyre Verge",
+    "Sokenzan, Crucible of Defiance",
+    "Spell Pierce",
+    "Spirebluff Canal",
+    "Steam Vents",
+    "Stormcarved Coast",
+    "Sweltering Suns",
+    "Torch the Tower",
+    "Vivi Ornitier",
+    "Voldaren Thrillseeker",
+    "Winternight Stories"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90480&d=886761&f=PI",
+  "mainboard": [
+    {
+      "name": "Agatha's Soul Cauldron",
+      "count": 4
+    },
+    {
+      "name": "Fear of Missing Out",
+      "count": 4
+    },
+    {
+      "name": "Into the Flood Maw",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Jadzi, Steward of Fate",
+      "count": 2
+    },
+    {
+      "name": "Lightning Axe",
+      "count": 2
+    },
+    {
+      "name": "Marauding Mako",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 2
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Proft's Eidetic Memory",
+      "count": 4
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 3
+    },
+    {
+      "name": "Riverglide Pathway",
+      "count": 4
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 3
+    },
+    {
+      "name": "Sokenzan, Crucible of Defiance",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Stormcarved Coast",
+      "count": 1
+    },
+    {
+      "name": "Torch the Tower",
+      "count": 2
+    },
+    {
+      "name": "Vivi Ornitier",
+      "count": 4
+    },
+    {
+      "name": "Voldaren Thrillseeker",
+      "count": 1
+    },
+    {
+      "name": "Winternight Stories",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 2
+    },
+    {
+      "name": "Aether Gust",
+      "count": 1
+    },
+    {
+      "name": "Annul",
+      "count": 1
+    },
+    {
+      "name": "Ashiok, Dream Render",
+      "count": 1
+    },
+    {
+      "name": "Change the Equation",
+      "count": 1
+    },
+    {
+      "name": "Fable of the Mirror-Breaker",
+      "count": 1
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 2
+    },
+    {
+      "name": "Ral, Crackling Wit",
+      "count": 1
+    },
+    {
+      "name": "Redcap Melee",
+      "count": 2
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Sweltering Suns",
+      "count": 1
+    },
+    {
+      "name": "Torch the Tower",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "a1314be58a83ceed",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 17,
+      "U": 26
+    },
+    "sourceCounts": {
+      "U": 19,
+      "R": 19
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "U",
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Riverglide Pathway",
+        "count": 4
+      },
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      },
+      {
+        "name": "Steam Vents",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Quantum Riddler"
+}

@@ -1,0 +1,263 @@
+{
+  "id": "mtgtop8-89921-882396",
+  "format": "legacy",
+  "name": "Storm",
+  "archetype": "Storm",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-major-events"
+  ],
+  "cardNames": [
+    "Ad Nauseam",
+    "Badlands",
+    "Beseech the Mirror",
+    "Bone Shards",
+    "Burning Wish",
+    "Cabal Ritual",
+    "Cabal Therapy",
+    "Candy Trail",
+    "Chrome Mox",
+    "City of Traitors",
+    "Dark Ritual",
+    "Debt to the Deathless",
+    "Duress",
+    "Echo of Eons",
+    "Feed the Swarm",
+    "Gaea's Will",
+    "Grafdigger's Cage",
+    "Haywire Mite",
+    "Infernal Tutor",
+    "Lion's Eye Diamond",
+    "Lotus Petal",
+    "Mishra's Bauble",
+    "Molten Collapse",
+    "Mox Opal",
+    "Necrodominance",
+    "Peer into the Abyss",
+    "Polluted Delta",
+    "Skateboard",
+    "Surge Node",
+    "Swamp",
+    "Talon Gates of Madara",
+    "Tendrils of Agony",
+    "Thoughtseize",
+    "Urza's Saga",
+    "Vault of Whispers",
+    "Wishclaw Talisman"
+  ],
+  "event": "Buffalo Chicken Dip Open 5 Main Event @ The Warp Gate (Columbus, OH)",
+  "date": "2026-08-22",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89921&d=882396&f=LE",
+  "mainboard": [
+    {
+      "name": "Ad Nauseam",
+      "count": 1
+    },
+    {
+      "name": "Badlands",
+      "count": 1
+    },
+    {
+      "name": "Beseech the Mirror",
+      "count": 2
+    },
+    {
+      "name": "Burning Wish",
+      "count": 1
+    },
+    {
+      "name": "Cabal Ritual",
+      "count": 1
+    },
+    {
+      "name": "Candy Trail",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 4
+    },
+    {
+      "name": "City of Traitors",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 4
+    },
+    {
+      "name": "Duress",
+      "count": 4
+    },
+    {
+      "name": "Gaea's Will",
+      "count": 1
+    },
+    {
+      "name": "Infernal Tutor",
+      "count": 4
+    },
+    {
+      "name": "Lion's Eye Diamond",
+      "count": 4
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 2
+    },
+    {
+      "name": "Mox Opal",
+      "count": 4
+    },
+    {
+      "name": "Necrodominance",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Skateboard",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Tendrils of Agony",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 4
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 4
+    },
+    {
+      "name": "Wishclaw Talisman",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Beseech the Mirror",
+      "count": 1
+    },
+    {
+      "name": "Bone Shards",
+      "count": 1
+    },
+    {
+      "name": "Cabal Therapy",
+      "count": 2
+    },
+    {
+      "name": "Debt to the Deathless",
+      "count": 1
+    },
+    {
+      "name": "Echo of Eons",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 1
+    },
+    {
+      "name": "Haywire Mite",
+      "count": 1
+    },
+    {
+      "name": "Molten Collapse",
+      "count": 1
+    },
+    {
+      "name": "Peer into the Abyss",
+      "count": 1
+    },
+    {
+      "name": "Surge Node",
+      "count": 1
+    },
+    {
+      "name": "Talon Gates of Madara",
+      "count": 2
+    },
+    {
+      "name": "Tendrils of Agony",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "d2aa985c2e1cccb9",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "B": 34,
+      "R": 1
+    },
+    "sourceCounts": {
+      "B": 6,
+      "R": 1,
+      "C": 5
+    },
+    "landCount": 12,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Urza's Saga",
+        "count": 4
+      },
+      {
+        "name": "Vault of Whispers",
+        "count": 4
+      },
+      {
+        "name": "Badlands",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 25,
+      "totalCardCount": 25,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ad Nauseam"
+}

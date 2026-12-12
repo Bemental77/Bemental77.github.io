@@ -1,0 +1,203 @@
+{
+  "id": "mtgtop8-91575-895380",
+  "format": "pauper",
+  "name": "Tireless Tribe",
+  "archetype": "Tireless Tribe",
+  "colors": [
+    "B",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abandon Attachments",
+    "Aurora Eidolon",
+    "Bitter Reunion",
+    "Cast into the Fire",
+    "Escape Tunnel",
+    "Fields of Strife",
+    "Fling",
+    "Inside Out",
+    "Lightning Bolt",
+    "Loran's Escape",
+    "Magmakin Artillerist",
+    "Mountain",
+    "Plains",
+    "Prismatic Strands",
+    "Pursue the Past",
+    "Pyroblast",
+    "Red Elemental Blast",
+    "Sandstorm Eidolon",
+    "Siege Smash",
+    "Sneaky Snacker",
+    "Thraben Charm",
+    "Thrilling Discovery",
+    "Tireless Tribe",
+    "Vandalblast",
+    "Wind-Scarred Crag"
+  ],
+  "event": "LPMilano V Autumn 2026 @ UESM (Milano, Italy)",
+  "date": "",
+  "placement": 8,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91575&d=895380&f=PAU",
+  "mainboard": [
+    {
+      "name": "Abandon Attachments",
+      "count": 3
+    },
+    {
+      "name": "Aurora Eidolon",
+      "count": 4
+    },
+    {
+      "name": "Bitter Reunion",
+      "count": 1
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 4
+    },
+    {
+      "name": "Fields of Strife",
+      "count": 1
+    },
+    {
+      "name": "Fling",
+      "count": 1
+    },
+    {
+      "name": "Inside Out",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Loran's Escape",
+      "count": 3
+    },
+    {
+      "name": "Magmakin Artillerist",
+      "count": 2
+    },
+    {
+      "name": "Mountain",
+      "count": 5
+    },
+    {
+      "name": "Plains",
+      "count": 6
+    },
+    {
+      "name": "Pursue the Past",
+      "count": 4
+    },
+    {
+      "name": "Sandstorm Eidolon",
+      "count": 2
+    },
+    {
+      "name": "Sneaky Snacker",
+      "count": 4
+    },
+    {
+      "name": "Thrilling Discovery",
+      "count": 4
+    },
+    {
+      "name": "Tireless Tribe",
+      "count": 4
+    },
+    {
+      "name": "Wind-Scarred Crag",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Cast into the Fire",
+      "count": 2
+    },
+    {
+      "name": "Loran's Escape",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Strands",
+      "count": 2
+    },
+    {
+      "name": "Pyroblast",
+      "count": 1
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 4
+    },
+    {
+      "name": "Siege Smash",
+      "count": 1
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 2
+    },
+    {
+      "name": "Vandalblast",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "45d24da29b1c9317",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 11,
+      "R": 25,
+      "W": 19,
+      "B": 4
+    },
+    "sourceCounts": {
+      "R": 10,
+      "W": 11
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 6
+      },
+      {
+        "name": "Mountain",
+        "count": 5
+      },
+      {
+        "name": "Escape Tunnel",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Aurora Eidolon"
+}

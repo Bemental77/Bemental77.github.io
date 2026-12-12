@@ -1,0 +1,530 @@
+{
+  "id": "mtgtop8-91509-894874",
+  "format": "commander",
+  "name": "Magda, Brazen Outlaw",
+  "archetype": "Magda, Brazen Outlaw",
+  "colors": [
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Tomb",
+    "Ashnod's Transmogrant",
+    "Axgard Cavalry",
+    "Barkform Harvester",
+    "Battered Golem",
+    "Bloodfire Dwarf",
+    "Careening Mine Cart",
+    "Cavern of Souls",
+    "Chrome Mox",
+    "Clock of Omens",
+    "Clown Car",
+    "Command Beacon",
+    "Damping Sphere",
+    "Deflecting Swat",
+    "Delayed Blast Fireball",
+    "Dwarven Armorer",
+    "Dwarven Bloodboiler",
+    "Dwarven Grunt",
+    "Dwarven Mauler",
+    "Dwarven Scorcher",
+    "Dwarven Trader",
+    "Enslaved Dwarf",
+    "Firdoch Core",
+    "Flare of Duplication",
+    "Flywheel Racer",
+    "Fomori Vault",
+    "Galvanic Blast",
+    "Gemstone Caverns",
+    "Gimli of the Glittering Caves",
+    "God-Pharaoh's Statue",
+    "Gogo, Mysterious Mime",
+    "Grafdigger's Cage",
+    "Great Furnace",
+    "Guild Artisan",
+    "HULK SMASH!",
+    "High-Speed Hoverbike",
+    "Holdout Settlement",
+    "Jeska's Will",
+    "Kavaron, Memorial World",
+    "Knuckles the Echidna",
+    "Liberated Dwarf",
+    "Lifecraft Engine",
+    "Lightning Bolt",
+    "Liquimetal Torque",
+    "Lotus Petal",
+    "Magda, Brazen Outlaw",
+    "Magda, the Hoardmaster",
+    "Magus of the Moon",
+    "Mana Vault",
+    "Maskwood Nexus",
+    "Metallic Mimic",
+    "Mountain",
+    "Mox Amber",
+    "Mox Opal",
+    "Mutavault",
+    "Peter Parker's Camera",
+    "Plundering Barbarian",
+    "Portal to Phyrexia",
+    "Professional Face-Breaker",
+    "Pyrokinesis",
+    "Ragavan, Nimble Pilferer",
+    "Reckless Fireweaver",
+    "Red Elemental Blast",
+    "Redirect Lightning",
+    "Return the Favor",
+    "Roaming Throne",
+    "Sculpting Steel",
+    "Shatterskull Smashing",
+    "Siege Smash",
+    "Smuggler's Copter",
+    "Sokenzan, Crucible of Defiance",
+    "Sol Ring",
+    "Soulless Jailer",
+    "Spark Mage",
+    "Springleaf Drum",
+    "Sundering Eruption",
+    "Survivors' Encampment",
+    "Talon Gates of Madara",
+    "Tangle Wire",
+    "Tezzeret, Cruel Captain",
+    "The One Ring",
+    "Tibalt's Trickery",
+    "Torpor Orb",
+    "Treasure Vault",
+    "Trinisphere",
+    "Universal Automaton",
+    "Unlicensed Hearse",
+    "Untimely Malfunction",
+    "Urza's Saga",
+    "Vexing Bauble",
+    "Volatile Fault",
+    "Xorn",
+    "Zoyowa's Justice"
+  ],
+  "event": "Cardart Monthly September: Mox Diamond - Bay Area cEDH @ CardArt (Sunnyvale, CA)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91509&d=894874&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Ashnod's Transmogrant",
+      "count": 1
+    },
+    {
+      "name": "Axgard Cavalry",
+      "count": 1
+    },
+    {
+      "name": "Barkform Harvester",
+      "count": 1
+    },
+    {
+      "name": "Battered Golem",
+      "count": 1
+    },
+    {
+      "name": "Bloodfire Dwarf",
+      "count": 1
+    },
+    {
+      "name": "Careening Mine Cart",
+      "count": 1
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "Clock of Omens",
+      "count": 1
+    },
+    {
+      "name": "Clown Car",
+      "count": 1
+    },
+    {
+      "name": "Command Beacon",
+      "count": 1
+    },
+    {
+      "name": "Damping Sphere",
+      "count": 1
+    },
+    {
+      "name": "Deflecting Swat",
+      "count": 1
+    },
+    {
+      "name": "Delayed Blast Fireball",
+      "count": 1
+    },
+    {
+      "name": "Dwarven Armorer",
+      "count": 1
+    },
+    {
+      "name": "Dwarven Bloodboiler",
+      "count": 1
+    },
+    {
+      "name": "Dwarven Grunt",
+      "count": 1
+    },
+    {
+      "name": "Dwarven Mauler",
+      "count": 1
+    },
+    {
+      "name": "Dwarven Scorcher",
+      "count": 1
+    },
+    {
+      "name": "Dwarven Trader",
+      "count": 1
+    },
+    {
+      "name": "Enslaved Dwarf",
+      "count": 1
+    },
+    {
+      "name": "Firdoch Core",
+      "count": 1
+    },
+    {
+      "name": "Flare of Duplication",
+      "count": 1
+    },
+    {
+      "name": "Flywheel Racer",
+      "count": 1
+    },
+    {
+      "name": "Fomori Vault",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Blast",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Gimli of the Glittering Caves",
+      "count": 1
+    },
+    {
+      "name": "God-Pharaoh's Statue",
+      "count": 1
+    },
+    {
+      "name": "Gogo, Mysterious Mime",
+      "count": 1
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 1
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "Guild Artisan",
+      "count": 1
+    },
+    {
+      "name": "High-Speed Hoverbike",
+      "count": 1
+    },
+    {
+      "name": "Holdout Settlement",
+      "count": 1
+    },
+    {
+      "name": "HULK SMASH!",
+      "count": 1
+    },
+    {
+      "name": "Jeska's Will",
+      "count": 1
+    },
+    {
+      "name": "Kavaron, Memorial World",
+      "count": 1
+    },
+    {
+      "name": "Knuckles the Echidna",
+      "count": 1
+    },
+    {
+      "name": "Liberated Dwarf",
+      "count": 1
+    },
+    {
+      "name": "Lifecraft Engine",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Liquimetal Torque",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Magda, the Hoardmaster",
+      "count": 1
+    },
+    {
+      "name": "Magus of the Moon",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Maskwood Nexus",
+      "count": 1
+    },
+    {
+      "name": "Metallic Mimic",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 8
+    },
+    {
+      "name": "Mox Amber",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 1
+    },
+    {
+      "name": "Mutavault",
+      "count": 1
+    },
+    {
+      "name": "Peter Parker's Camera",
+      "count": 1
+    },
+    {
+      "name": "Plundering Barbarian",
+      "count": 1
+    },
+    {
+      "name": "Portal to Phyrexia",
+      "count": 1
+    },
+    {
+      "name": "Professional Face-Breaker",
+      "count": 1
+    },
+    {
+      "name": "Pyrokinesis",
+      "count": 1
+    },
+    {
+      "name": "Ragavan, Nimble Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Reckless Fireweaver",
+      "count": 1
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Redirect Lightning",
+      "count": 1
+    },
+    {
+      "name": "Return the Favor",
+      "count": 1
+    },
+    {
+      "name": "Roaming Throne",
+      "count": 1
+    },
+    {
+      "name": "Sculpting Steel",
+      "count": 1
+    },
+    {
+      "name": "Shatterskull Smashing",
+      "count": 1
+    },
+    {
+      "name": "Siege Smash",
+      "count": 1
+    },
+    {
+      "name": "Smuggler's Copter",
+      "count": 1
+    },
+    {
+      "name": "Sokenzan, Crucible of Defiance",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Soulless Jailer",
+      "count": 1
+    },
+    {
+      "name": "Spark Mage",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Sundering Eruption",
+      "count": 1
+    },
+    {
+      "name": "Survivors' Encampment",
+      "count": 1
+    },
+    {
+      "name": "Talon Gates of Madara",
+      "count": 1
+    },
+    {
+      "name": "Tangle Wire",
+      "count": 1
+    },
+    {
+      "name": "Tezzeret, Cruel Captain",
+      "count": 1
+    },
+    {
+      "name": "The One Ring",
+      "count": 1
+    },
+    {
+      "name": "Tibalt's Trickery",
+      "count": 1
+    },
+    {
+      "name": "Torpor Orb",
+      "count": 1
+    },
+    {
+      "name": "Treasure Vault",
+      "count": 1
+    },
+    {
+      "name": "Trinisphere",
+      "count": 1
+    },
+    {
+      "name": "Universal Automaton",
+      "count": 1
+    },
+    {
+      "name": "Unlicensed Hearse",
+      "count": 1
+    },
+    {
+      "name": "Untimely Malfunction",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    },
+    {
+      "name": "Volatile Fault",
+      "count": 1
+    },
+    {
+      "name": "Xorn",
+      "count": 1
+    },
+    {
+      "name": "Zoyowa's Justice",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Magda, Brazen Outlaw",
+      "count": 1
+    }
+  ],
+  "tags": [],
+  "hash": "0114e21835e4d7df",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 47
+    },
+    "sourceCounts": {
+      "C": 7,
+      "R": 11
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 8
+      },
+      {
+        "name": "Ancient Tomb",
+        "count": 1
+      },
+      {
+        "name": "Cavern of Souls",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 92,
+      "totalCardCount": 92,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Portal to Phyrexia"
+}

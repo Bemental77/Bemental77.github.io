@@ -1,0 +1,176 @@
+{
+  "id": "mtgtop8-91140-892200",
+  "format": "pioneer",
+  "name": "Boros Control",
+  "archetype": "Boros Control",
+  "colors": [
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Authority of the Consuls",
+    "Avengers Disassembled",
+    "Beza, the Bounding Spring",
+    "Chandra, Awakened Inferno",
+    "Cleansing Wildfire",
+    "Cori Mountain Monastery",
+    "Day of Judgment",
+    "Demolition Field",
+    "Emergency Eject",
+    "Erode",
+    "Field of Ruin",
+    "Get Lost",
+    "High Noon",
+    "Mountain",
+    "Plains",
+    "Price of Freedom",
+    "Rest in Peace",
+    "Sacred Foundry",
+    "Sunken Citadel",
+    "The Legend of Roku",
+    "Wear / Tear"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "2026-09-21",
+  "placement": 10,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91140&d=892200&f=PI",
+  "mainboard": [
+    {
+      "name": "Avengers Disassembled",
+      "count": 4
+    },
+    {
+      "name": "Cleansing Wildfire",
+      "count": 4
+    },
+    {
+      "name": "Cori Mountain Monastery",
+      "count": 4
+    },
+    {
+      "name": "Day of Judgment",
+      "count": 3
+    },
+    {
+      "name": "Demolition Field",
+      "count": 4
+    },
+    {
+      "name": "Emergency Eject",
+      "count": 4
+    },
+    {
+      "name": "Erode",
+      "count": 4
+    },
+    {
+      "name": "Field of Ruin",
+      "count": 4
+    },
+    {
+      "name": "Get Lost",
+      "count": 4
+    },
+    {
+      "name": "High Noon",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 4
+    },
+    {
+      "name": "Price of Freedom",
+      "count": 4
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 4
+    },
+    {
+      "name": "Sunken Citadel",
+      "count": 4
+    },
+    {
+      "name": "The Legend of Roku",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Authority of the Consuls",
+      "count": 3
+    },
+    {
+      "name": "Beza, the Bounding Spring",
+      "count": 3
+    },
+    {
+      "name": "Chandra, Awakened Inferno",
+      "count": 2
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 4
+    },
+    {
+      "name": "Wear / Tear",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "e90e0ab44f9d2605",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 24,
+      "W": 22
+    },
+    "sourceCounts": {
+      "R": 10,
+      "C": 8,
+      "W": 8
+    },
+    "landCount": 26,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Cori Mountain Monastery",
+        "count": 4
+      },
+      {
+        "name": "Demolition Field",
+        "count": 4
+      },
+      {
+        "name": "Field of Ruin",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 16,
+      "totalCardCount": 16,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "The Legend of Roku"
+}

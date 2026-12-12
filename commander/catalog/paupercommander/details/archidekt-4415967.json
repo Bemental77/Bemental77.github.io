@@ -1,0 +1,511 @@
+{
+  "id": "archidekt-4415967",
+  "format": "paupercommander",
+  "name": "Pauper Commander: Rilsa Rael",
+  "archetype": "Pauper Commander: Rilsa Rael",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aarakocra Sneak",
+    "Alesha's Vanguard",
+    "Anvilwrought Raptor",
+    "Arcane Signet",
+    "Bar the Gate",
+    "Barren Moor",
+    "Benthic Infiltrator",
+    "Black Dragon Gate",
+    "Bladed Bracers",
+    "Blur",
+    "Bojuka Bog",
+    "Brainstorm",
+    "Calculated Dismissal",
+    "Canal Courier",
+    "Changeling Outcast",
+    "Coiled Tinviper",
+    "Command Tower",
+    "Commander's Sphere",
+    "Contaminated Aquifer",
+    "Deathcult Rogue",
+    "Dimir Cluestone",
+    "Dimir Guildgate",
+    "Dimir Infiltrator",
+    "Dimir Signet",
+    "Disdainful Stroke",
+    "Dismal Backwater",
+    "Displace",
+    "Divination",
+    "Essence Scatter",
+    "Evolving Wilds",
+    "Fall from Favor",
+    "Frogtosser Banneret",
+    "Ghastly Discovery",
+    "Ghostly Flicker",
+    "Gray Harbor Merfolk",
+    "Grip of Amnesia",
+    "Heap Gate",
+    "Heartless Pillage",
+    "Huddle Up",
+    "Ice Tunnel",
+    "Island",
+    "Jousting Lance",
+    "Kaito's Pursuit",
+    "Kami of Restless Shadows",
+    "Keep Safe",
+    "Latchkey Faerie",
+    "Lonely Sandbar",
+    "Mana Leak",
+    "Midnight Charm",
+    "Mistvault Bridge",
+    "Morsel Theft",
+    "Negate",
+    "Of One Mind",
+    "Order of the Ebon Hand",
+    "Path of Ancestry",
+    "Perplex",
+    "Phantom Ninja",
+    "Pirate's Prize",
+    "Planar Incision",
+    "Precipitous Drop",
+    "Quicksand",
+    "Read the Bones",
+    "Reckless Imp",
+    "Recover",
+    "Rilsa Rael, Kingpin",
+    "Secret Door",
+    "Shortcut Seeker",
+    "Siren's Ruse",
+    "Slither Blade",
+    "Snapback",
+    "Soaring Seacliff",
+    "Staunch Throneguard",
+    "Submerged Boneyard",
+    "Swamp",
+    "Teferi's Time Twist",
+    "The Dross Pits",
+    "The Surgical Bay",
+    "Thorn of the Black Rose",
+    "Thriving Isle",
+    "Thriving Moor",
+    "Tormented Soul",
+    "Trailblazer's Torch",
+    "Triton Shorestalker",
+    "Underdark Explorer",
+    "Vicious Battlerager",
+    "Waterfront District",
+    "Yuan-Ti Fang-Blade"
+  ],
+  "event": "Archidekt",
+  "date": "2023-10-23",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4415967",
+  "mainboard": [
+    {
+      "name": "Aarakocra Sneak",
+      "count": 1
+    },
+    {
+      "name": "Alesha's Vanguard",
+      "count": 1
+    },
+    {
+      "name": "Anvilwrought Raptor",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Bar the Gate",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Benthic Infiltrator",
+      "count": 1
+    },
+    {
+      "name": "Black Dragon Gate",
+      "count": 1
+    },
+    {
+      "name": "Bladed Bracers",
+      "count": 1
+    },
+    {
+      "name": "Blur",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Calculated Dismissal",
+      "count": 1
+    },
+    {
+      "name": "Canal Courier",
+      "count": 1
+    },
+    {
+      "name": "Changeling Outcast",
+      "count": 1
+    },
+    {
+      "name": "Coiled Tinviper",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Contaminated Aquifer",
+      "count": 1
+    },
+    {
+      "name": "Deathcult Rogue",
+      "count": 1
+    },
+    {
+      "name": "Dimir Cluestone",
+      "count": 1
+    },
+    {
+      "name": "Dimir Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Dimir Infiltrator",
+      "count": 1
+    },
+    {
+      "name": "Dimir Signet",
+      "count": 1
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Dismal Backwater",
+      "count": 1
+    },
+    {
+      "name": "Displace",
+      "count": 1
+    },
+    {
+      "name": "Divination",
+      "count": 1
+    },
+    {
+      "name": "Essence Scatter",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Fall from Favor",
+      "count": 1
+    },
+    {
+      "name": "Frogtosser Banneret",
+      "count": 1
+    },
+    {
+      "name": "Ghastly Discovery",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Gray Harbor Merfolk",
+      "count": 1
+    },
+    {
+      "name": "Grip of Amnesia",
+      "count": 1
+    },
+    {
+      "name": "Heap Gate",
+      "count": 1
+    },
+    {
+      "name": "Heartless Pillage",
+      "count": 1
+    },
+    {
+      "name": "Huddle Up",
+      "count": 1
+    },
+    {
+      "name": "Ice Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 9
+    },
+    {
+      "name": "Jousting Lance",
+      "count": 1
+    },
+    {
+      "name": "Kaito's Pursuit",
+      "count": 1
+    },
+    {
+      "name": "Kami of Restless Shadows",
+      "count": 1
+    },
+    {
+      "name": "Keep Safe",
+      "count": 1
+    },
+    {
+      "name": "Latchkey Faerie",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Mana Leak",
+      "count": 1
+    },
+    {
+      "name": "Midnight Charm",
+      "count": 1
+    },
+    {
+      "name": "Mistvault Bridge",
+      "count": 1
+    },
+    {
+      "name": "Morsel Theft",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Of One Mind",
+      "count": 1
+    },
+    {
+      "name": "Order of the Ebon Hand",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Perplex",
+      "count": 1
+    },
+    {
+      "name": "Phantom Ninja",
+      "count": 1
+    },
+    {
+      "name": "Pirate's Prize",
+      "count": 1
+    },
+    {
+      "name": "Planar Incision",
+      "count": 1
+    },
+    {
+      "name": "Precipitous Drop",
+      "count": 1
+    },
+    {
+      "name": "Quicksand",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Reckless Imp",
+      "count": 1
+    },
+    {
+      "name": "Recover",
+      "count": 1
+    },
+    {
+      "name": "Secret Door",
+      "count": 1
+    },
+    {
+      "name": "Shortcut Seeker",
+      "count": 1
+    },
+    {
+      "name": "Siren's Ruse",
+      "count": 1
+    },
+    {
+      "name": "Slither Blade",
+      "count": 1
+    },
+    {
+      "name": "Snapback",
+      "count": 1
+    },
+    {
+      "name": "Soaring Seacliff",
+      "count": 1
+    },
+    {
+      "name": "Staunch Throneguard",
+      "count": 1
+    },
+    {
+      "name": "Submerged Boneyard",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 6
+    },
+    {
+      "name": "Teferi's Time Twist",
+      "count": 1
+    },
+    {
+      "name": "The Dross Pits",
+      "count": 1
+    },
+    {
+      "name": "The Surgical Bay",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    },
+    {
+      "name": "Thriving Isle",
+      "count": 1
+    },
+    {
+      "name": "Thriving Moor",
+      "count": 1
+    },
+    {
+      "name": "Tormented Soul",
+      "count": 1
+    },
+    {
+      "name": "Trailblazer's Torch",
+      "count": 1
+    },
+    {
+      "name": "Triton Shorestalker",
+      "count": 1
+    },
+    {
+      "name": "Underdark Explorer",
+      "count": 1
+    },
+    {
+      "name": "Vicious Battlerager",
+      "count": 1
+    },
+    {
+      "name": "Waterfront District",
+      "count": 1
+    },
+    {
+      "name": "Yuan-Ti Fang-Blade",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Rilsa Rael, Kingpin",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Budget",
+    "Dungeon",
+    "Rogues",
+    "Unblockable",
+    "by Dorkness_Unleashed"
+  ],
+  "hash": "8dd3b15f68b78558",
+  "viewCount": 1793,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 37,
+      "B": 24
+    },
+    "sourceCounts": {
+      "B": 16,
+      "U": 19,
+      "C": 1
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 9
+      },
+      {
+        "name": "Swamp",
+        "count": 6
+      },
+      {
+        "name": "Barren Moor",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 86,
+      "totalCardCount": 86,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Canal Courier"
+}

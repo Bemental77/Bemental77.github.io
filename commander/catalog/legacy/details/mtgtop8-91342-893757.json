@@ -1,0 +1,246 @@
+{
+  "id": "mtgtop8-91342-893757",
+  "format": "legacy",
+  "name": "Lands",
+  "archetype": "Lands",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Tomb",
+    "Bojuka Bog",
+    "Boseiju, Who Endures",
+    "Crop Rotation",
+    "Damping Sphere",
+    "Dark Depths",
+    "Dismember",
+    "Disruptor Flute",
+    "Drop of Honey",
+    "Endurance",
+    "Expedition Map",
+    "Exploration",
+    "Force of Vigor",
+    "Forest",
+    "Ghost Quarter",
+    "Grafdigger's Cage",
+    "Haywire Mite",
+    "Icetill Explorer",
+    "Karakas",
+    "Life from the Loam",
+    "Malevolent Rumble",
+    "Maze of Ith",
+    "Mox Diamond",
+    "Otawara, Soaring City",
+    "Pithing Needle",
+    "Shifting Woodland",
+    "Skateboard",
+    "Snow-Covered Forest",
+    "Sphere of Resistance",
+    "The Tabernacle at Pendrell Vale",
+    "Thespian's Stage",
+    "Urza's Saga",
+    "Wasteland",
+    "Yavimaya, Cradle of Growth"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91342&d=893757&f=LE",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 2
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 2
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 4
+    },
+    {
+      "name": "Dark Depths",
+      "count": 3
+    },
+    {
+      "name": "Expedition Map",
+      "count": 1
+    },
+    {
+      "name": "Exploration",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Ghost Quarter",
+      "count": 2
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 1
+    },
+    {
+      "name": "Karakas",
+      "count": 1
+    },
+    {
+      "name": "Life from the Loam",
+      "count": 4
+    },
+    {
+      "name": "Malevolent Rumble",
+      "count": 4
+    },
+    {
+      "name": "Maze of Ith",
+      "count": 2
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 4
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Shifting Woodland",
+      "count": 1
+    },
+    {
+      "name": "Skateboard",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Forest",
+      "count": 1
+    },
+    {
+      "name": "Sphere of Resistance",
+      "count": 4
+    },
+    {
+      "name": "The Tabernacle at Pendrell Vale",
+      "count": 1
+    },
+    {
+      "name": "Thespian's Stage",
+      "count": 3
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 4
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    },
+    {
+      "name": "Yavimaya, Cradle of Growth",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Damping Sphere",
+      "count": 1
+    },
+    {
+      "name": "Dismember",
+      "count": 2
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 3
+    },
+    {
+      "name": "Drop of Honey",
+      "count": 1
+    },
+    {
+      "name": "Endurance",
+      "count": 3
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 2
+    },
+    {
+      "name": "Haywire Mite",
+      "count": 1
+    },
+    {
+      "name": "Icetill Explorer",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "75aac77fe4cb8d1d",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 16
+    },
+    "sourceCounts": {
+      "C": 15,
+      "B": 1,
+      "G": 9,
+      "W": 1,
+      "U": 1
+    },
+    "landCount": 33,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Urza's Saga",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      },
+      {
+        "name": "Yavimaya, Cradle of Growth",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 26,
+      "totalCardCount": 26,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Life from the Loam"
+}

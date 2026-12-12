@@ -1,0 +1,456 @@
+{
+  "id": "archidekt-9028316",
+  "format": "paupercommander",
+  "name": "pEDH Blink",
+  "archetype": "pEDH Blink",
+  "colors": [
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Acrobatic Maneuver",
+    "Alabaster Host Intercessor",
+    "Angelic Gift",
+    "Aqueous Form",
+    "Arcane Signet",
+    "Argivian Cavalier",
+    "Ash Barrens",
+    "Aven Riftwatcher",
+    "Aviation Pioneer",
+    "Azorius Signet",
+    "Banishing Light",
+    "Basilica Shepherd",
+    "Brainstorm",
+    "City Pigeon",
+    "Cloud of Faeries",
+    "Cloudshift",
+    "Command Tower",
+    "Commander's Sphere",
+    "Crystal Grotto",
+    "Dragoon's Wyvern",
+    "Evolving Wilds",
+    "Faerie Seer",
+    "Flicker of Fate",
+    "Frantic Search",
+    "Ghostly Flicker",
+    "Helpful Hunter",
+    "Holy Cow",
+    "Ice Flan",
+    "Impassioned Orator",
+    "Inside Source",
+    "Inspired Inventor",
+    "Inspiring Overseer",
+    "Island",
+    "Justiciar's Portal",
+    "Kindly Customer",
+    "Lifecreed Duo",
+    "Lonely Arroyo",
+    "Lórien Revealed",
+    "Marble Diamond",
+    "Mind Stone",
+    "Momentary Blink",
+    "Night Market",
+    "Novice Inspector",
+    "Opal Palace",
+    "Opt",
+    "Peregrine Drake",
+    "Pilgrim of the Ages",
+    "Pilgrim's Eye",
+    "Plains",
+    "Planar Incision",
+    "Preening Champion",
+    "Preordain",
+    "Rambunctious Mutt",
+    "River Herald Scout",
+    "Scrollshift",
+    "Settle Beyond Reality",
+    "Sky Diamond",
+    "Skybridge Towers",
+    "Skyskipper Duo",
+    "Snap",
+    "Soulherder",
+    "Spirited Companion",
+    "Steel of the Godhead",
+    "Stormplain Detainment",
+    "Suture Priest",
+    "Terramorphic Expanse",
+    "Ticket Tortoise",
+    "Tome Raider",
+    "Tranquil Cove",
+    "Trapped in the Screen",
+    "Tunnel Surveyor",
+    "Vanish into Eternity",
+    "Village Bell-Ringer",
+    "Wayfarer's Bauble",
+    "Wingspan Stride",
+    "Wormfang Drake"
+  ],
+  "event": "Archidekt",
+  "date": "2026-01-05",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/9028316",
+  "mainboard": [
+    {
+      "name": "Acrobatic Maneuver",
+      "count": 1
+    },
+    {
+      "name": "Alabaster Host Intercessor",
+      "count": 1
+    },
+    {
+      "name": "Angelic Gift",
+      "count": 1
+    },
+    {
+      "name": "Aqueous Form",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Argivian Cavalier",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Aven Riftwatcher",
+      "count": 1
+    },
+    {
+      "name": "Aviation Pioneer",
+      "count": 1
+    },
+    {
+      "name": "Azorius Signet",
+      "count": 1
+    },
+    {
+      "name": "Banishing Light",
+      "count": 1
+    },
+    {
+      "name": "Basilica Shepherd",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "City Pigeon",
+      "count": 1
+    },
+    {
+      "name": "Cloud of Faeries",
+      "count": 1
+    },
+    {
+      "name": "Cloudshift",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Crystal Grotto",
+      "count": 1
+    },
+    {
+      "name": "Dragoon's Wyvern",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Faerie Seer",
+      "count": 1
+    },
+    {
+      "name": "Flicker of Fate",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Helpful Hunter",
+      "count": 1
+    },
+    {
+      "name": "Holy Cow",
+      "count": 1
+    },
+    {
+      "name": "Ice Flan",
+      "count": 1
+    },
+    {
+      "name": "Impassioned Orator",
+      "count": 1
+    },
+    {
+      "name": "Inside Source",
+      "count": 1
+    },
+    {
+      "name": "Inspired Inventor",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Overseer",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 9
+    },
+    {
+      "name": "Justiciar's Portal",
+      "count": 1
+    },
+    {
+      "name": "Kindly Customer",
+      "count": 1
+    },
+    {
+      "name": "Lifecreed Duo",
+      "count": 1
+    },
+    {
+      "name": "Lonely Arroyo",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Marble Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Momentary Blink",
+      "count": 1
+    },
+    {
+      "name": "Night Market",
+      "count": 1
+    },
+    {
+      "name": "Novice Inspector",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 1
+    },
+    {
+      "name": "Peregrine Drake",
+      "count": 1
+    },
+    {
+      "name": "Pilgrim of the Ages",
+      "count": 1
+    },
+    {
+      "name": "Pilgrim's Eye",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 17
+    },
+    {
+      "name": "Planar Incision",
+      "count": 1
+    },
+    {
+      "name": "Preening Champion",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Rambunctious Mutt",
+      "count": 1
+    },
+    {
+      "name": "River Herald Scout",
+      "count": 1
+    },
+    {
+      "name": "Scrollshift",
+      "count": 1
+    },
+    {
+      "name": "Settle Beyond Reality",
+      "count": 1
+    },
+    {
+      "name": "Sky Diamond",
+      "count": 1
+    },
+    {
+      "name": "Skybridge Towers",
+      "count": 1
+    },
+    {
+      "name": "Skyskipper Duo",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Spirited Companion",
+      "count": 1
+    },
+    {
+      "name": "Steel of the Godhead",
+      "count": 1
+    },
+    {
+      "name": "Stormplain Detainment",
+      "count": 1
+    },
+    {
+      "name": "Suture Priest",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Ticket Tortoise",
+      "count": 1
+    },
+    {
+      "name": "Tome Raider",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Cove",
+      "count": 1
+    },
+    {
+      "name": "Trapped in the Screen",
+      "count": 1
+    },
+    {
+      "name": "Tunnel Surveyor",
+      "count": 1
+    },
+    {
+      "name": "Vanish into Eternity",
+      "count": 1
+    },
+    {
+      "name": "Village Bell-Ringer",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Wingspan Stride",
+      "count": 1
+    },
+    {
+      "name": "Wormfang Drake",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Soulherder",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Blink",
+    "Competitive PDH",
+    "ETB Effects",
+    "Voltron",
+    "by jeesos"
+  ],
+  "hash": "41b3155fbfd48902",
+  "viewCount": 1281,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 34,
+      "U": 25
+    },
+    "sourceCounts": {
+      "C": 1,
+      "U": 12,
+      "W": 20
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 17
+      },
+      {
+        "name": "Island",
+        "count": 9
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 75,
+      "totalCardCount": 75,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Alabaster Host Intercessor"
+}

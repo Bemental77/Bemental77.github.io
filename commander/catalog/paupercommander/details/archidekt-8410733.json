@@ -1,0 +1,503 @@
+{
+  "id": "archidekt-8410733",
+  "format": "paupercommander",
+  "name": "Eldrazi Pauper EDH",
+  "archetype": "Eldrazi Pauper EDH",
+  "colors": [
+    "C",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Stirrings",
+    "Arcane Signet",
+    "Ash Barrens",
+    "Basking Broodscale",
+    "Bequeathal",
+    "Big Score",
+    "Blisterpod",
+    "Blood Frenzy",
+    "Breath Weapon",
+    "Call the Scions",
+    "Cast into the Fire",
+    "Command Tower",
+    "Commander's Sphere",
+    "Conduit Pylons",
+    "Crumbling Vestige",
+    "Crystal Grotto",
+    "Darksteel Citadel",
+    "Dragon Breath",
+    "Dragon Fangs",
+    "Dragon Mantle",
+    "Eldrazi Aggressor",
+    "Eldrazi Devastator",
+    "Eldrazi Repurposer",
+    "Everflowing Chalice",
+    "Eyeless Watcher",
+    "Faithless Looting",
+    "Fanged Flames",
+    "Fellwar Stone",
+    "Fiery Cannonade",
+    "Forest",
+    "Glimpse the Impossible",
+    "Growth Spasm",
+    "Gruul Signet",
+    "Gruul Turf",
+    "Harrow",
+    "Hidden Nursery",
+    "Hidden Volcano",
+    "Highway Robbery",
+    "Holdout Settlement",
+    "Horrific Assault",
+    "Impact Tremors",
+    "Jund Panorama",
+    "Kodama's Reach",
+    "Kozilek's Channeler",
+    "Kozilek's Predator",
+    "Kozilek's Sentinel",
+    "Lignify",
+    "Malevolent Rumble",
+    "Maw of Kozilek",
+    "Mind Stone",
+    "Mountain",
+    "Naya Panorama",
+    "Nest Invader",
+    "Nettle Drone",
+    "Opal Palace",
+    "Path of Ancestry",
+    "Pick Your Poison",
+    "Promising Vein",
+    "Ram Through",
+    "Rampant Growth",
+    "Rapacious One",
+    "Return to Nature",
+    "Rugged Highlands",
+    "Scion Summoner",
+    "Shire Terrace",
+    "Smell Fear",
+    "Stalking Drone",
+    "Sticky Fingers",
+    "Thought Vessel",
+    "Thrill of Possibility",
+    "Titans' Vanguard",
+    "Tocasia's Dig Site",
+    "Tormenting Voice",
+    "Touch of the Void",
+    "Ulamog's Crusher",
+    "Unnatural Aggression",
+    "Utopia Sprawl",
+    "Vestige of Emrakul",
+    "Voidpouncer",
+    "Warden of Geometries",
+    "Warped Tusker",
+    "Wastes",
+    "Wild Growth",
+    "Witch's Mark",
+    "Wooded Ridgeline",
+    "Writhing Chrysalis"
+  ],
+  "event": "Archidekt",
+  "date": "2024-07-15",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/8410733",
+  "mainboard": [
+    {
+      "name": "Ancient Stirrings",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Basking Broodscale",
+      "count": 1
+    },
+    {
+      "name": "Bequeathal",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Blisterpod",
+      "count": 1
+    },
+    {
+      "name": "Blood Frenzy",
+      "count": 1
+    },
+    {
+      "name": "Breath Weapon",
+      "count": 1
+    },
+    {
+      "name": "Call the Scions",
+      "count": 1
+    },
+    {
+      "name": "Cast into the Fire",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Conduit Pylons",
+      "count": 1
+    },
+    {
+      "name": "Crumbling Vestige",
+      "count": 1
+    },
+    {
+      "name": "Crystal Grotto",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Dragon Breath",
+      "count": 1
+    },
+    {
+      "name": "Dragon Fangs",
+      "count": 1
+    },
+    {
+      "name": "Dragon Mantle",
+      "count": 1
+    },
+    {
+      "name": "Eldrazi Aggressor",
+      "count": 1
+    },
+    {
+      "name": "Eldrazi Devastator",
+      "count": 1
+    },
+    {
+      "name": "Eldrazi Repurposer",
+      "count": 1
+    },
+    {
+      "name": "Everflowing Chalice",
+      "count": 1
+    },
+    {
+      "name": "Eyeless Watcher",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Fanged Flames",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Fiery Cannonade",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 8
+    },
+    {
+      "name": "Glimpse the Impossible",
+      "count": 1
+    },
+    {
+      "name": "Growth Spasm",
+      "count": 1
+    },
+    {
+      "name": "Gruul Signet",
+      "count": 1
+    },
+    {
+      "name": "Gruul Turf",
+      "count": 1
+    },
+    {
+      "name": "Harrow",
+      "count": 1
+    },
+    {
+      "name": "Hidden Nursery",
+      "count": 1
+    },
+    {
+      "name": "Hidden Volcano",
+      "count": 1
+    },
+    {
+      "name": "Highway Robbery",
+      "count": 1
+    },
+    {
+      "name": "Holdout Settlement",
+      "count": 1
+    },
+    {
+      "name": "Horrific Assault",
+      "count": 1
+    },
+    {
+      "name": "Impact Tremors",
+      "count": 1
+    },
+    {
+      "name": "Jund Panorama",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Kozilek's Channeler",
+      "count": 1
+    },
+    {
+      "name": "Kozilek's Predator",
+      "count": 1
+    },
+    {
+      "name": "Kozilek's Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Lignify",
+      "count": 1
+    },
+    {
+      "name": "Malevolent Rumble",
+      "count": 1
+    },
+    {
+      "name": "Maw of Kozilek",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 8
+    },
+    {
+      "name": "Naya Panorama",
+      "count": 1
+    },
+    {
+      "name": "Nest Invader",
+      "count": 1
+    },
+    {
+      "name": "Nettle Drone",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Pick Your Poison",
+      "count": 1
+    },
+    {
+      "name": "Promising Vein",
+      "count": 1
+    },
+    {
+      "name": "Ram Through",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Rapacious One",
+      "count": 1
+    },
+    {
+      "name": "Return to Nature",
+      "count": 1
+    },
+    {
+      "name": "Rugged Highlands",
+      "count": 1
+    },
+    {
+      "name": "Scion Summoner",
+      "count": 1
+    },
+    {
+      "name": "Shire Terrace",
+      "count": 1
+    },
+    {
+      "name": "Smell Fear",
+      "count": 1
+    },
+    {
+      "name": "Stalking Drone",
+      "count": 1
+    },
+    {
+      "name": "Sticky Fingers",
+      "count": 1
+    },
+    {
+      "name": "Thought Vessel",
+      "count": 1
+    },
+    {
+      "name": "Thrill of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Tocasia's Dig Site",
+      "count": 1
+    },
+    {
+      "name": "Tormenting Voice",
+      "count": 1
+    },
+    {
+      "name": "Touch of the Void",
+      "count": 1
+    },
+    {
+      "name": "Ulamog's Crusher",
+      "count": 1
+    },
+    {
+      "name": "Unnatural Aggression",
+      "count": 1
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 1
+    },
+    {
+      "name": "Vestige of Emrakul",
+      "count": 1
+    },
+    {
+      "name": "Voidpouncer",
+      "count": 1
+    },
+    {
+      "name": "Warden of Geometries",
+      "count": 1
+    },
+    {
+      "name": "Warped Tusker",
+      "count": 1
+    },
+    {
+      "name": "Wastes",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    },
+    {
+      "name": "Witch's Mark",
+      "count": 1
+    },
+    {
+      "name": "Wooded Ridgeline",
+      "count": 1
+    },
+    {
+      "name": "Writhing Chrysalis",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Titans' Vanguard",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by wjclayto"
+  ],
+  "hash": "54277b110f2a3e58",
+  "viewCount": 1596,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "G": 27,
+      "R": 25
+    },
+    "sourceCounts": {
+      "C": 8,
+      "G": 12,
+      "R": 12
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "G",
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 8
+      },
+      {
+        "name": "Mountain",
+        "count": 8
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 85,
+      "totalCardCount": 85,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Eldrazi Devastator"
+}

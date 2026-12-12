@@ -1,0 +1,164 @@
+{
+  "id": "mtgtop8-91151-892329",
+  "format": "legacy",
+  "name": "Necrodom Cellsarspawn",
+  "archetype": "Necrodom Cellsarspawn",
+  "colors": [
+    "B"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Cellarspawn",
+    "Boggart Trawler",
+    "Dark Ritual",
+    "Decorum Dissertation",
+    "Fell the Profane",
+    "Harvester of Misery",
+    "Leyline of the Void",
+    "Lotus Petal",
+    "March of Wretched Sorrow",
+    "Necrodominance",
+    "Palantír of Orthanc",
+    "Shadow of Mortality",
+    "Sheoldred's Edict",
+    "Sheoldred, the Apocalypse",
+    "Sickening Shoal",
+    "Soul Spike",
+    "Swamp",
+    "The One Ring",
+    "Thoughtseize",
+    "Unmask"
+  ],
+  "event": "Weekly @ Zulus (Bothell, WA)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91151&d=892329&f=LE",
+  "mainboard": [
+    {
+      "name": "Ancient Cellarspawn",
+      "count": 4
+    },
+    {
+      "name": "Boggart Trawler",
+      "count": 4
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 4
+    },
+    {
+      "name": "Fell the Profane",
+      "count": 4
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "March of Wretched Sorrow",
+      "count": 2
+    },
+    {
+      "name": "Necrodominance",
+      "count": 4
+    },
+    {
+      "name": "Shadow of Mortality",
+      "count": 3
+    },
+    {
+      "name": "Sickening Shoal",
+      "count": 4
+    },
+    {
+      "name": "Soul Spike",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 11
+    },
+    {
+      "name": "The One Ring",
+      "count": 4
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Unmask",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Decorum Dissertation",
+      "count": 1
+    },
+    {
+      "name": "Harvester of Misery",
+      "count": 3
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 4
+    },
+    {
+      "name": "March of Wretched Sorrow",
+      "count": 2
+    },
+    {
+      "name": "Palantír of Orthanc",
+      "count": 1
+    },
+    {
+      "name": "Shadow of Mortality",
+      "count": 1
+    },
+    {
+      "name": "Sheoldred, the Apocalypse",
+      "count": 1
+    },
+    {
+      "name": "Sheoldred's Edict",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "1d0d33c82fbc64c1",
+  "manaProfile": {
+    "colors": [
+      "B"
+    ],
+    "pipCounts": {
+      "B": 68
+    },
+    "sourceCounts": {
+      "B": 11
+    },
+    "landCount": 11,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 11
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 14,
+      "totalCardCount": 14,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Shadow of Mortality"
+}

@@ -1,0 +1,244 @@
+{
+  "id": "mtgtop8-90920-890510",
+  "format": "standard",
+  "name": "Naya Aggro",
+  "archetype": "Naya Aggro",
+  "colors": [
+    "G",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Balustrade Wurm",
+    "Boros Charm",
+    "Break Out",
+    "Chandra, Spark Hunter",
+    "Chomping Changeling",
+    "Edge Rover",
+    "Erode",
+    "Fear of Missing Out",
+    "Fire Magic",
+    "Forest",
+    "Hardened Academic",
+    "Hushwood Verge",
+    "Impractical Joke",
+    "Inspiring Vantage",
+    "Inti, Seneschal of the Sun",
+    "Keen-Eyed Curator",
+    "Leatherhead, Swamp Stalker",
+    "Mountain",
+    "Overprotect",
+    "Patchwork Beastie",
+    "Practiced Offense",
+    "Pyroclasm",
+    "Rapid Rescue",
+    "Royal Treatment",
+    "Ruinous Rampage",
+    "Sacred Foundry",
+    "Starting Town",
+    "Stomping Ground",
+    "Temple Garden",
+    "Tersa Lightshatter",
+    "Thornspire Verge",
+    "Violent Urge",
+    "Wildfire Wickerfolk"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 10,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90920&d=890510&f=ST",
+  "mainboard": [
+    {
+      "name": "Balustrade Wurm",
+      "count": 1
+    },
+    {
+      "name": "Break Out",
+      "count": 4
+    },
+    {
+      "name": "Edge Rover",
+      "count": 1
+    },
+    {
+      "name": "Fear of Missing Out",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 2
+    },
+    {
+      "name": "Hardened Academic",
+      "count": 4
+    },
+    {
+      "name": "Hushwood Verge",
+      "count": 2
+    },
+    {
+      "name": "Inspiring Vantage",
+      "count": 2
+    },
+    {
+      "name": "Inti, Seneschal of the Sun",
+      "count": 2
+    },
+    {
+      "name": "Keen-Eyed Curator",
+      "count": 2
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Overprotect",
+      "count": 2
+    },
+    {
+      "name": "Patchwork Beastie",
+      "count": 4
+    },
+    {
+      "name": "Practiced Offense",
+      "count": 3
+    },
+    {
+      "name": "Rapid Rescue",
+      "count": 4
+    },
+    {
+      "name": "Royal Treatment",
+      "count": 1
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 1
+    },
+    {
+      "name": "Starting Town",
+      "count": 2
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 3
+    },
+    {
+      "name": "Temple Garden",
+      "count": 4
+    },
+    {
+      "name": "Tersa Lightshatter",
+      "count": 2
+    },
+    {
+      "name": "Thornspire Verge",
+      "count": 4
+    },
+    {
+      "name": "Violent Urge",
+      "count": 1
+    },
+    {
+      "name": "Wildfire Wickerfolk",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Balustrade Wurm",
+      "count": 1
+    },
+    {
+      "name": "Boros Charm",
+      "count": 3
+    },
+    {
+      "name": "Chandra, Spark Hunter",
+      "count": 1
+    },
+    {
+      "name": "Chomping Changeling",
+      "count": 2
+    },
+    {
+      "name": "Erode",
+      "count": 1
+    },
+    {
+      "name": "Fire Magic",
+      "count": 1
+    },
+    {
+      "name": "Impractical Joke",
+      "count": 1
+    },
+    {
+      "name": "Leatherhead, Swamp Stalker",
+      "count": 1
+    },
+    {
+      "name": "Pyroclasm",
+      "count": 1
+    },
+    {
+      "name": "Ruinous Rampage",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "7c303568e05cf863",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 26,
+      "R": 21,
+      "W": 7
+    },
+    "sourceCounts": {
+      "G": 15,
+      "W": 9,
+      "R": 11
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Temple Garden",
+        "count": 4
+      },
+      {
+        "name": "Thornspire Verge",
+        "count": 4
+      },
+      {
+        "name": "Stomping Ground",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Balustrade Wurm"
+}

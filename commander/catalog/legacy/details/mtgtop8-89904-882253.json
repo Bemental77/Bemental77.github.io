@@ -1,0 +1,236 @@
+{
+  "id": "mtgtop8-89904-882253",
+  "format": "legacy",
+  "name": "Jeskai Stoneblade",
+  "archetype": "Jeskai Stoneblade",
+  "colors": [
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Back to Basics",
+    "Batterskull",
+    "Brainstorm",
+    "Consign to Memory",
+    "Counterbalance",
+    "Cryptic Coat",
+    "Dress Down",
+    "Fire Magic",
+    "Flooded Strand",
+    "Force of Will",
+    "Hydroblast",
+    "Island",
+    "Jace, the Mind Sculptor",
+    "Kaldra Compleat",
+    "Lavinia, Azorius Renegade",
+    "Meltdown",
+    "Mountain",
+    "Narset, Parter of Veils",
+    "Plains",
+    "Ponder",
+    "Prismatic Ending",
+    "Prismatic Vista",
+    "Pyroblast",
+    "Red Elemental Blast",
+    "Scalding Tarn",
+    "Snapcaster Mage",
+    "Spell Pierce",
+    "Stoneforge Mystic",
+    "Surgical Extraction",
+    "Swords to Plowshares",
+    "Teferi, Time Raveler",
+    "Tundra",
+    "Volcanic Island"
+  ],
+  "event": "Bay Area Eternal 4K Open @ Breach the Bay 2 (San Mateo, CA)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89904&d=882253&f=LE",
+  "mainboard": [
+    {
+      "name": "Batterskull",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Counterbalance",
+      "count": 1
+    },
+    {
+      "name": "Cryptic Coat",
+      "count": 1
+    },
+    {
+      "name": "Dress Down",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 6
+    },
+    {
+      "name": "Jace, the Mind Sculptor",
+      "count": 3
+    },
+    {
+      "name": "Kaldra Compleat",
+      "count": 1
+    },
+    {
+      "name": "Lavinia, Azorius Renegade",
+      "count": 2
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Narset, Parter of Veils",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Prismatic Ending",
+      "count": 3
+    },
+    {
+      "name": "Prismatic Vista",
+      "count": 4
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Snapcaster Mage",
+      "count": 3
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Stoneforge Mystic",
+      "count": 4
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 4
+    },
+    {
+      "name": "Teferi, Time Raveler",
+      "count": 2
+    },
+    {
+      "name": "Tundra",
+      "count": 1
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Back to Basics",
+      "count": 2
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 4
+    },
+    {
+      "name": "Fire Magic",
+      "count": 2
+    },
+    {
+      "name": "Hydroblast",
+      "count": 1
+    },
+    {
+      "name": "Meltdown",
+      "count": 2
+    },
+    {
+      "name": "Pyroblast",
+      "count": 2
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "96e3312a76d38aa4",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 36,
+      "W": 15
+    },
+    "sourceCounts": {
+      "U": 8,
+      "R": 2,
+      "W": 3
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 6
+      },
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Prismatic Vista",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 25,
+      "totalCardCount": 25,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Kaldra Compleat"
+}

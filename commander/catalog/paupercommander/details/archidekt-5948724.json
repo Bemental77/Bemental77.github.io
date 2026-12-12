@@ -1,0 +1,431 @@
+{
+  "id": "archidekt-5948724",
+  "format": "paupercommander",
+  "name": "Pauper Kardur, DoomScouRGe (Draw, Sac, Recur, Goad)",
+  "archetype": "Pauper Kardur, DoomScouRGe (Draw, Sac, Recur, Goad)",
+  "colors": [
+    "B",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abnormal Endurance",
+    "Arcane Signet",
+    "Ashnod's Altar",
+    "Ashnod's Intervention",
+    "Barren Moor",
+    "Bojuka Bog",
+    "Bone Shards",
+    "Burnt Offering",
+    "Cabal Ritual",
+    "Carrion Feeder",
+    "Charcoal Diamond",
+    "Collateral Damage",
+    "Command Tower",
+    "Corrupted Conviction",
+    "Crawl from the Cellar",
+    "Culling the Weak",
+    "Dark Ritual",
+    "Deadly Dispute",
+    "Deadly Precision",
+    "Demand Answers",
+    "Demonic Gifts",
+    "Eaten Alive",
+    "Everflowing Chalice",
+    "Eviscerator's Insight",
+    "Faithless Looting",
+    "Fake Your Own Death",
+    "Feign Death",
+    "Fellwar Stone",
+    "Fire Diamond",
+    "Fireblade Artist",
+    "Fling",
+    "Forgotten Cave",
+    "Fractured Powerstone",
+    "Fungal Fortitude",
+    "Guardian Idol",
+    "Heartfire",
+    "Improvised Club",
+    "Infernal Plunge",
+    "Innocent Blood",
+    "Kardur, Doomscourge",
+    "Kaya's Ghostform",
+    "Makeshift Munitions",
+    "Mind Stone",
+    "Mountain",
+    "Nasty End",
+    "Night's Whisper",
+    "Not Dead After All",
+    "Omen of the Dead",
+    "Prismatic Lens",
+    "Pyretic Ritual",
+    "Rakdos Signet",
+    "Reckless Abandon",
+    "Reckless Impulse",
+    "Reckoner's Bargain",
+    "Relic of Progenitus",
+    "Return to Action",
+    "Rite of Flame",
+    "Shade's Form",
+    "Sign in Blood",
+    "Soldevi Adnate",
+    "Star Compass",
+    "Supernatural Stamina",
+    "Swamp",
+    "Thought Vessel",
+    "Tramway Station",
+    "Undying Evil",
+    "Undying Malice",
+    "Vermin Gorger",
+    "Village Rites",
+    "Viscera Seer",
+    "Worthy Cost",
+    "Wrenn's Resolve"
+  ],
+  "event": "Archidekt",
+  "date": "2026-09-27",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5948724",
+  "mainboard": [
+    {
+      "name": "Abnormal Endurance",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ashnod's Altar",
+      "count": 1
+    },
+    {
+      "name": "Ashnod's Intervention",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bone Shards",
+      "count": 1
+    },
+    {
+      "name": "Burnt Offering",
+      "count": 1
+    },
+    {
+      "name": "Cabal Ritual",
+      "count": 1
+    },
+    {
+      "name": "Carrion Feeder",
+      "count": 1
+    },
+    {
+      "name": "Charcoal Diamond",
+      "count": 1
+    },
+    {
+      "name": "Collateral Damage",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Corrupted Conviction",
+      "count": 1
+    },
+    {
+      "name": "Crawl from the Cellar",
+      "count": 1
+    },
+    {
+      "name": "Culling the Weak",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Deadly Precision",
+      "count": 1
+    },
+    {
+      "name": "Demand Answers",
+      "count": 1
+    },
+    {
+      "name": "Demonic Gifts",
+      "count": 1
+    },
+    {
+      "name": "Eaten Alive",
+      "count": 1
+    },
+    {
+      "name": "Everflowing Chalice",
+      "count": 1
+    },
+    {
+      "name": "Eviscerator's Insight",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Fake Your Own Death",
+      "count": 1
+    },
+    {
+      "name": "Feign Death",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Fire Diamond",
+      "count": 1
+    },
+    {
+      "name": "Fireblade Artist",
+      "count": 1
+    },
+    {
+      "name": "Fling",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Fractured Powerstone",
+      "count": 1
+    },
+    {
+      "name": "Fungal Fortitude",
+      "count": 1
+    },
+    {
+      "name": "Guardian Idol",
+      "count": 1
+    },
+    {
+      "name": "Heartfire",
+      "count": 1
+    },
+    {
+      "name": "Improvised Club",
+      "count": 1
+    },
+    {
+      "name": "Infernal Plunge",
+      "count": 1
+    },
+    {
+      "name": "Innocent Blood",
+      "count": 1
+    },
+    {
+      "name": "Kaya's Ghostform",
+      "count": 1
+    },
+    {
+      "name": "Makeshift Munitions",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 10
+    },
+    {
+      "name": "Nasty End",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Not Dead After All",
+      "count": 1
+    },
+    {
+      "name": "Omen of the Dead",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Lens",
+      "count": 1
+    },
+    {
+      "name": "Pyretic Ritual",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Signet",
+      "count": 1
+    },
+    {
+      "name": "Reckless Abandon",
+      "count": 1
+    },
+    {
+      "name": "Reckless Impulse",
+      "count": 1
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 1
+    },
+    {
+      "name": "Return to Action",
+      "count": 1
+    },
+    {
+      "name": "Rite of Flame",
+      "count": 1
+    },
+    {
+      "name": "Shade's Form",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Soldevi Adnate",
+      "count": 1
+    },
+    {
+      "name": "Star Compass",
+      "count": 1
+    },
+    {
+      "name": "Supernatural Stamina",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 20
+    },
+    {
+      "name": "Thought Vessel",
+      "count": 1
+    },
+    {
+      "name": "Tramway Station",
+      "count": 1
+    },
+    {
+      "name": "Undying Evil",
+      "count": 1
+    },
+    {
+      "name": "Undying Malice",
+      "count": 1
+    },
+    {
+      "name": "Vermin Gorger",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Viscera Seer",
+      "count": 1
+    },
+    {
+      "name": "Worthy Cost",
+      "count": 1
+    },
+    {
+      "name": "Wrenn's Resolve",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Kardur, Doomscourge",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Forced Combat",
+    "Sacrifice",
+    "by Lodusrex"
+  ],
+  "hash": "f7f3669411e28950",
+  "viewCount": 1918,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R"
+    ],
+    "pipCounts": {
+      "B": 39,
+      "R": 14
+    },
+    "sourceCounts": {
+      "B": 23,
+      "R": 12
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 20
+      },
+      {
+        "name": "Mountain",
+        "count": 10
+      },
+      {
+        "name": "Barren Moor",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 71,
+      "totalCardCount": 71,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ashnod's Altar"
+}

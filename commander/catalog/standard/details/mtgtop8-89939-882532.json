@@ -1,0 +1,199 @@
+{
+  "id": "mtgtop8-89939-882532",
+  "format": "standard",
+  "name": "Boros Aggro",
+  "archetype": "Boros Aggro",
+  "colors": [
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Burst Lightning",
+    "Cavern of Souls",
+    "Dragonhawk, Fate's Tempest",
+    "Elspeth, Storm Slayer",
+    "Erode",
+    "Fountainport",
+    "Inspiring Vantage",
+    "Lightning Helix",
+    "Maelstrom of the Spirit Dragon",
+    "Magda, the Hoardmaster",
+    "Magmatic Hellkite",
+    "Momo, Friendly Flier",
+    "Monica Rambeau",
+    "Mountain",
+    "Multiversal Passage",
+    "Nova Hellkite",
+    "Plains",
+    "Rest in Peace",
+    "Sacred Foundry",
+    "Sarkhan, Dragon Ascendant",
+    "Seam Rip",
+    "Sheltered by Ghosts",
+    "Smaug the Magnificent",
+    "Sunbillow Verge",
+    "Twinmaw Stormbrood",
+    "Voice of Victory"
+  ],
+  "event": "MTGO Showcase Challenge",
+  "date": "",
+  "placement": 13,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89939&d=882532&f=ST",
+  "mainboard": [
+    {
+      "name": "Burst Lightning",
+      "count": 4
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 2
+    },
+    {
+      "name": "Dragonhawk, Fate's Tempest",
+      "count": 1
+    },
+    {
+      "name": "Fountainport",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Vantage",
+      "count": 4
+    },
+    {
+      "name": "Lightning Helix",
+      "count": 4
+    },
+    {
+      "name": "Maelstrom of the Spirit Dragon",
+      "count": 2
+    },
+    {
+      "name": "Magda, the Hoardmaster",
+      "count": 3
+    },
+    {
+      "name": "Magmatic Hellkite",
+      "count": 4
+    },
+    {
+      "name": "Momo, Friendly Flier",
+      "count": 4
+    },
+    {
+      "name": "Monica Rambeau",
+      "count": 2
+    },
+    {
+      "name": "Mountain",
+      "count": 2
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 4
+    },
+    {
+      "name": "Nova Hellkite",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 4
+    },
+    {
+      "name": "Sarkhan, Dragon Ascendant",
+      "count": 4
+    },
+    {
+      "name": "Smaug the Magnificent",
+      "count": 4
+    },
+    {
+      "name": "Sunbillow Verge",
+      "count": 4
+    },
+    {
+      "name": "Twinmaw Stormbrood",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Elspeth, Storm Slayer",
+      "count": 2
+    },
+    {
+      "name": "Erode",
+      "count": 2
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 3
+    },
+    {
+      "name": "Seam Rip",
+      "count": 3
+    },
+    {
+      "name": "Sheltered by Ghosts",
+      "count": 1
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "832dd564b4baff0e",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 43,
+      "W": 12
+    },
+    "sourceCounts": {
+      "C": 1,
+      "R": 14,
+      "W": 13
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Inspiring Vantage",
+        "count": 4
+      },
+      {
+        "name": "Multiversal Passage",
+        "count": 4
+      },
+      {
+        "name": "Sacred Foundry",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Twinmaw Stormbrood"
+}

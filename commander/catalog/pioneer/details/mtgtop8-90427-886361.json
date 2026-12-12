@@ -1,0 +1,245 @@
+{
+  "id": "mtgtop8-90427-886361",
+  "format": "pioneer",
+  "name": "Orzhov Monument",
+  "archetype": "Orzhov Monument",
+  "colors": [
+    "B",
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Bitter Triumph",
+    "Caves of Koilos",
+    "Concealed Courtyard",
+    "Cryptcaller Chariot",
+    "Damping Sphere",
+    "Deafening Silence",
+    "Duress",
+    "Eiganjo, Seat of the Empire",
+    "Emptiness",
+    "Fatal Push",
+    "Fleeting Spirit",
+    "Geier Reach Sanitarium",
+    "Godless Shrine",
+    "Grafdigger's Cage",
+    "Greasefang, Okiba Boss",
+    "Guardian of New Benalia",
+    "Hive of the Eye Tyrant",
+    "Lively Dirge",
+    "Loran of the Third Path",
+    "Monument to Endurance",
+    "Necromentia",
+    "Parhelion II",
+    "Pest Control",
+    "Plains",
+    "Ral Zarek, Guest Lecturer",
+    "Seasoned Hallowblade",
+    "Shadowy Backstreet",
+    "Swamp",
+    "Takenuma, Abandoned Mire",
+    "The Mycosynth Gardens",
+    "Thoughtseize",
+    "Unlicensed Hearse",
+    "Urborg, Tomb of Yawgmoth",
+    "Vanishing Verse"
+  ],
+  "event": "1º Etapa - Liga Praia 2026.2 @ Caverna Do Dragão (Recife, Brazil)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90427&d=886361&f=PI",
+  "mainboard": [
+    {
+      "name": "Caves of Koilos",
+      "count": 3
+    },
+    {
+      "name": "Concealed Courtyard",
+      "count": 4
+    },
+    {
+      "name": "Cryptcaller Chariot",
+      "count": 1
+    },
+    {
+      "name": "Eiganjo, Seat of the Empire",
+      "count": 1
+    },
+    {
+      "name": "Emptiness",
+      "count": 1
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Fleeting Spirit",
+      "count": 3
+    },
+    {
+      "name": "Geier Reach Sanitarium",
+      "count": 1
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 4
+    },
+    {
+      "name": "Greasefang, Okiba Boss",
+      "count": 4
+    },
+    {
+      "name": "Guardian of New Benalia",
+      "count": 4
+    },
+    {
+      "name": "Hive of the Eye Tyrant",
+      "count": 1
+    },
+    {
+      "name": "Lively Dirge",
+      "count": 1
+    },
+    {
+      "name": "Monument to Endurance",
+      "count": 4
+    },
+    {
+      "name": "Parhelion II",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Ral Zarek, Guest Lecturer",
+      "count": 1
+    },
+    {
+      "name": "Seasoned Hallowblade",
+      "count": 4
+    },
+    {
+      "name": "Shadowy Backstreet",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Takenuma, Abandoned Mire",
+      "count": 1
+    },
+    {
+      "name": "The Mycosynth Gardens",
+      "count": 4
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Urborg, Tomb of Yawgmoth",
+      "count": 1
+    },
+    {
+      "name": "Vanishing Verse",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Bitter Triumph",
+      "count": 2
+    },
+    {
+      "name": "Damping Sphere",
+      "count": 1
+    },
+    {
+      "name": "Deafening Silence",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 1
+    },
+    {
+      "name": "Loran of the Third Path",
+      "count": 1
+    },
+    {
+      "name": "Necromentia",
+      "count": 2
+    },
+    {
+      "name": "Pest Control",
+      "count": 1
+    },
+    {
+      "name": "Unlicensed Hearse",
+      "count": 2
+    },
+    {
+      "name": "Vanishing Verse",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "dfacc414a646fb9d",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 20,
+      "W": 27
+    },
+    "sourceCounts": {
+      "B": 13,
+      "W": 11,
+      "C": 1
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Concealed Courtyard",
+        "count": 4
+      },
+      {
+        "name": "Godless Shrine",
+        "count": 4
+      },
+      {
+        "name": "The Mycosynth Gardens",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 25,
+      "totalCardCount": 25,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Parhelion II"
+}

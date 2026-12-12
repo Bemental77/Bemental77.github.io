@@ -1,0 +1,199 @@
+{
+  "id": "mtgtop8-91646-895978",
+  "format": "pauper",
+  "name": "Esper Affinity",
+  "archetype": "Esper Affinity",
+  "colors": [
+    "B",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Den",
+    "Baleful Strix",
+    "Blood Fountain",
+    "Blue Elemental Blast",
+    "Cryogen Relic",
+    "Dispatch",
+    "Dust to Dust",
+    "Giant's Boulder",
+    "Glint Hawk",
+    "Goldmire Bridge",
+    "Metallic Rebuke",
+    "Mistvault Bridge",
+    "Myr Enforcer",
+    "Nihil Spellbomb",
+    "Plains",
+    "Razortide Bridge",
+    "Reckoner's Bargain",
+    "Refurbished Familiar",
+    "Seat of the Synod",
+    "Swamp",
+    "Thoughtcast",
+    "Thraben Charm",
+    "Tithing Blade",
+    "Utrom Monitor",
+    "Vault of Whispers"
+  ],
+  "event": "6a Tappa Lega Capua Road to winter geddon @ Fumetteria MagicoMix (Capua, Italy)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91646&d=895978&f=PAU",
+  "mainboard": [
+    {
+      "name": "Ancient Den",
+      "count": 2
+    },
+    {
+      "name": "Baleful Strix",
+      "count": 3
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 2
+    },
+    {
+      "name": "Cryogen Relic",
+      "count": 3
+    },
+    {
+      "name": "Dispatch",
+      "count": 4
+    },
+    {
+      "name": "Giant's Boulder",
+      "count": 3
+    },
+    {
+      "name": "Glint Hawk",
+      "count": 4
+    },
+    {
+      "name": "Goldmire Bridge",
+      "count": 3
+    },
+    {
+      "name": "Mistvault Bridge",
+      "count": 4
+    },
+    {
+      "name": "Myr Enforcer",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Razortide Bridge",
+      "count": 4
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 4
+    },
+    {
+      "name": "Refurbished Familiar",
+      "count": 4
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 4
+    },
+    {
+      "name": "Tithing Blade",
+      "count": 3
+    },
+    {
+      "name": "Utrom Monitor",
+      "count": 3
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Blue Elemental Blast",
+      "count": 4
+    },
+    {
+      "name": "Dust to Dust",
+      "count": 3
+    },
+    {
+      "name": "Metallic Rebuke",
+      "count": 3
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 3
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "c8a8c6dab417f0be",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 13,
+      "B": 16,
+      "W": 8
+    },
+    "sourceCounts": {
+      "W": 10,
+      "B": 10,
+      "U": 10
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "W",
+      "B",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mistvault Bridge",
+        "count": 4
+      },
+      {
+        "name": "Razortide Bridge",
+        "count": 4
+      },
+      {
+        "name": "Goldmire Bridge",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Myr Enforcer"
+}

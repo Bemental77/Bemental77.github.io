@@ -1,0 +1,427 @@
+{
+  "id": "archidekt-5157675",
+  "format": "paupercommander",
+  "name": "Rhinormous",
+  "archetype": "Rhinormous",
+  "colors": [
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Airtight Alibi",
+    "Ancestral Mask",
+    "Arbor Elf",
+    "Bite Down",
+    "Boreal Druid",
+    "Brass Knuckles",
+    "Burrog Barrage",
+    "Burst of Strength",
+    "Captivating Cave",
+    "Cave of Temptation",
+    "Cosmic Hunger",
+    "Crystal Carapace",
+    "Desert of the Indomitable",
+    "Devoted Druid",
+    "Diplomatic Relations",
+    "Dread Linnorm",
+    "Elvish Mystic",
+    "Fertile Ground",
+    "Forced Adaptation",
+    "Forest",
+    "Fyndhorn Elves",
+    "Gaea's Gift",
+    "Gaea's Touch",
+    "Gift of the Viper",
+    "Gnarlback Rhino",
+    "Howl of the Hunt",
+    "Hunger of the Howlpack",
+    "Ilysian Caryatid",
+    "Lace with Moonglove",
+    "Llanowar Elves",
+    "Master's Rebuke",
+    "Mortal's Resolve",
+    "Nature's Embrace",
+    "New Horizons",
+    "Outmuscle",
+    "Overgrowth",
+    "Piercing Exhale",
+    "Poison the Blade",
+    "Portent Tracker",
+    "Predator's Rapport",
+    "Predatory Hunger",
+    "Prey's Vengeance",
+    "Quarrel",
+    "Ram Through",
+    "Ranger's Guile",
+    "Reach for the Sky",
+    "Run Over",
+    "Savage Silhouette",
+    "Scale the Heights",
+    "Sculptor of Winter",
+    "Seedling Charm",
+    "Serpent Skin",
+    "Sheltering Word",
+    "Slippery Karst",
+    "Snake Umbra",
+    "Snakeskin Veil",
+    "Soul's Might",
+    "Spider Umbra",
+    "Stony Strength",
+    "Sudden Spinnerets",
+    "Tamiyo's Safekeeping",
+    "The Hunter Maze",
+    "Tranquil Thicket",
+    "Treefolk Umbra",
+    "Trollhide",
+    "Utopia Sprawl",
+    "Vines of Vastwood",
+    "Voyaging Satyr",
+    "Whip Silk",
+    "Whisperer of the Wilds",
+    "Wild Growth",
+    "Withstand Death"
+  ],
+  "event": "Archidekt",
+  "date": "2026-08-28",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5157675",
+  "mainboard": [
+    {
+      "name": "Airtight Alibi",
+      "count": 1
+    },
+    {
+      "name": "Ancestral Mask",
+      "count": 1
+    },
+    {
+      "name": "Arbor Elf",
+      "count": 1
+    },
+    {
+      "name": "Bite Down",
+      "count": 1
+    },
+    {
+      "name": "Boreal Druid",
+      "count": 1
+    },
+    {
+      "name": "Brass Knuckles",
+      "count": 1
+    },
+    {
+      "name": "Burrog Barrage",
+      "count": 1
+    },
+    {
+      "name": "Burst of Strength",
+      "count": 1
+    },
+    {
+      "name": "Captivating Cave",
+      "count": 1
+    },
+    {
+      "name": "Cave of Temptation",
+      "count": 1
+    },
+    {
+      "name": "Cosmic Hunger",
+      "count": 1
+    },
+    {
+      "name": "Crystal Carapace",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Indomitable",
+      "count": 1
+    },
+    {
+      "name": "Devoted Druid",
+      "count": 1
+    },
+    {
+      "name": "Diplomatic Relations",
+      "count": 1
+    },
+    {
+      "name": "Dread Linnorm",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Fertile Ground",
+      "count": 1
+    },
+    {
+      "name": "Forced Adaptation",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 29
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Gift",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Touch",
+      "count": 1
+    },
+    {
+      "name": "Gift of the Viper",
+      "count": 1
+    },
+    {
+      "name": "Howl of the Hunt",
+      "count": 1
+    },
+    {
+      "name": "Hunger of the Howlpack",
+      "count": 1
+    },
+    {
+      "name": "Ilysian Caryatid",
+      "count": 1
+    },
+    {
+      "name": "Lace with Moonglove",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Master's Rebuke",
+      "count": 1
+    },
+    {
+      "name": "Mortal's Resolve",
+      "count": 1
+    },
+    {
+      "name": "Nature's Embrace",
+      "count": 1
+    },
+    {
+      "name": "New Horizons",
+      "count": 1
+    },
+    {
+      "name": "Outmuscle",
+      "count": 1
+    },
+    {
+      "name": "Overgrowth",
+      "count": 1
+    },
+    {
+      "name": "Piercing Exhale",
+      "count": 1
+    },
+    {
+      "name": "Poison the Blade",
+      "count": 1
+    },
+    {
+      "name": "Portent Tracker",
+      "count": 1
+    },
+    {
+      "name": "Predator's Rapport",
+      "count": 1
+    },
+    {
+      "name": "Predatory Hunger",
+      "count": 1
+    },
+    {
+      "name": "Prey's Vengeance",
+      "count": 1
+    },
+    {
+      "name": "Quarrel",
+      "count": 1
+    },
+    {
+      "name": "Ram Through",
+      "count": 1
+    },
+    {
+      "name": "Ranger's Guile",
+      "count": 1
+    },
+    {
+      "name": "Reach for the Sky",
+      "count": 1
+    },
+    {
+      "name": "Run Over",
+      "count": 1
+    },
+    {
+      "name": "Savage Silhouette",
+      "count": 1
+    },
+    {
+      "name": "Scale the Heights",
+      "count": 1
+    },
+    {
+      "name": "Sculptor of Winter",
+      "count": 1
+    },
+    {
+      "name": "Seedling Charm",
+      "count": 1
+    },
+    {
+      "name": "Serpent Skin",
+      "count": 1
+    },
+    {
+      "name": "Sheltering Word",
+      "count": 1
+    },
+    {
+      "name": "Slippery Karst",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Soul's Might",
+      "count": 1
+    },
+    {
+      "name": "Spider Umbra",
+      "count": 1
+    },
+    {
+      "name": "Stony Strength",
+      "count": 1
+    },
+    {
+      "name": "Sudden Spinnerets",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "The Hunter Maze",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Treefolk Umbra",
+      "count": 1
+    },
+    {
+      "name": "Trollhide",
+      "count": 1
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 1
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 1
+    },
+    {
+      "name": "Voyaging Satyr",
+      "count": 1
+    },
+    {
+      "name": "Whip Silk",
+      "count": 1
+    },
+    {
+      "name": "Whisperer of the Wilds",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    },
+    {
+      "name": "Withstand Death",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Gnarlback Rhino",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Djlyko"
+  ],
+  "hash": "1795954a015d96fe",
+  "viewCount": 1267,
+  "manaProfile": {
+    "colors": [
+      "G"
+    ],
+    "pipCounts": {
+      "G": 65
+    },
+    "sourceCounts": {
+      "G": 33
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 29
+      },
+      {
+        "name": "Captivating Cave",
+        "count": 1
+      },
+      {
+        "name": "Cave of Temptation",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 71,
+      "totalCardCount": 71,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Dread Linnorm"
+}

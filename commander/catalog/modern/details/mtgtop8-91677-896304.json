@@ -1,0 +1,244 @@
+{
+  "id": "mtgtop8-91677-896304",
+  "format": "modern",
+  "name": "Allosaurus Combo",
+  "archetype": "Allosaurus Combo",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abhorrent Oculus",
+    "Allosaurus Rider",
+    "Atraxa, Grand Unifier",
+    "Boseiju, Who Endures",
+    "Breeding Pool",
+    "Bridgeworks Battle",
+    "Consign to Memory",
+    "Disciple of Freyalise",
+    "Eldritch Evolution",
+    "Elesh Norn, Grand Cenobite",
+    "Endurance",
+    "Fanatic of Rhonas",
+    "Flooded Strand",
+    "Force of Vigor",
+    "Generous Ent",
+    "Ghalta, Stampede Tyrant",
+    "Griselbrand",
+    "Hedge Maze",
+    "Hooting Mandrills",
+    "Misty Rainforest",
+    "Mystical Dispute",
+    "Nature's Claim",
+    "Neoform",
+    "Pact of Negation",
+    "Planar Genesis",
+    "Polluted Delta",
+    "Scalding Tarn",
+    "Snow-Covered Forest",
+    "Snow-Covered Island",
+    "Summoner's Pact",
+    "Ureni, the Song Unending",
+    "Veil of Summer",
+    "Xenagos, God of Revels"
+  ],
+  "event": "Ottawa 2026-27 Round 1 Regional Championship - F2FTour @ Gatineau (Québec)",
+  "date": "",
+  "placement": 33,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91677&d=896304&f=MO",
+  "mainboard": [
+    {
+      "name": "Allosaurus Rider",
+      "count": 4
+    },
+    {
+      "name": "Atraxa, Grand Unifier",
+      "count": 1
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 2
+    },
+    {
+      "name": "Bridgeworks Battle",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 4
+    },
+    {
+      "name": "Disciple of Freyalise",
+      "count": 2
+    },
+    {
+      "name": "Eldritch Evolution",
+      "count": 4
+    },
+    {
+      "name": "Endurance",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Generous Ent",
+      "count": 1
+    },
+    {
+      "name": "Ghalta, Stampede Tyrant",
+      "count": 2
+    },
+    {
+      "name": "Griselbrand",
+      "count": 1
+    },
+    {
+      "name": "Hedge Maze",
+      "count": 3
+    },
+    {
+      "name": "Hooting Mandrills",
+      "count": 2
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 4
+    },
+    {
+      "name": "Neoform",
+      "count": 4
+    },
+    {
+      "name": "Pact of Negation",
+      "count": 3
+    },
+    {
+      "name": "Planar Genesis",
+      "count": 4
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 2
+    },
+    {
+      "name": "Snow-Covered Forest",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 1
+    },
+    {
+      "name": "Summoner's Pact",
+      "count": 4
+    },
+    {
+      "name": "Ureni, the Song Unending",
+      "count": 1
+    },
+    {
+      "name": "Veil of Summer",
+      "count": 4
+    },
+    {
+      "name": "Xenagos, God of Revels",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abhorrent Oculus",
+      "count": 1
+    },
+    {
+      "name": "Elesh Norn, Grand Cenobite",
+      "count": 1
+    },
+    {
+      "name": "Endurance",
+      "count": 1
+    },
+    {
+      "name": "Fanatic of Rhonas",
+      "count": 4
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 1
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 3
+    },
+    {
+      "name": "Nature's Claim",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "35f37be66208d9cc",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 49,
+      "W": 1,
+      "U": 14,
+      "B": 5,
+      "R": 2
+    },
+    "sourceCounts": {
+      "G": 7,
+      "U": 6
+    },
+    "landCount": 16,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Misty Rainforest",
+        "count": 4
+      },
+      {
+        "name": "Hedge Maze",
+        "count": 3
+      },
+      {
+        "name": "Breeding Pool",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 27,
+      "totalCardCount": 27,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ghalta, Stampede Tyrant"
+}

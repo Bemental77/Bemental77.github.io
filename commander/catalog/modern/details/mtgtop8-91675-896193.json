@@ -1,0 +1,200 @@
+{
+  "id": "mtgtop8-91675-896193",
+  "format": "modern",
+  "name": "Cosmogoyf",
+  "archetype": "Cosmogoyf",
+  "colors": [
+    "B",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-major-events"
+  ],
+  "cardNames": [
+    "Aloe Alchemist",
+    "Blackcleave Cliffs",
+    "Blooming Marsh",
+    "Cavern of Souls",
+    "Chancellor of the Dross",
+    "Copperline Gorge",
+    "Cosmogoyf",
+    "Darkbore Pathway",
+    "Devourer of Destiny",
+    "Gemstone Caverns",
+    "Gemstone Mine",
+    "Inquisition of Kozilek",
+    "Pact of Negation",
+    "Plunge into Darkness",
+    "Serum Powder",
+    "Sorin, Imperious Bloodlord",
+    "Specter's Shriek",
+    "Spoils of the Vault",
+    "Summoner's Pact",
+    "Swamp",
+    "Thud",
+    "Veil of Summer",
+    "Vexing Bauble"
+  ],
+  "event": "Champions Cup Final @ BIG MAGIC (Yokohama, Japan)",
+  "date": "2026-10-03",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91675&d=896193&f=MO",
+  "mainboard": [
+    {
+      "name": "Aloe Alchemist",
+      "count": 1
+    },
+    {
+      "name": "Blackcleave Cliffs",
+      "count": 4
+    },
+    {
+      "name": "Blooming Marsh",
+      "count": 4
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Chancellor of the Dross",
+      "count": 3
+    },
+    {
+      "name": "Copperline Gorge",
+      "count": 3
+    },
+    {
+      "name": "Cosmogoyf",
+      "count": 4
+    },
+    {
+      "name": "Darkbore Pathway",
+      "count": 3
+    },
+    {
+      "name": "Devourer of Destiny",
+      "count": 4
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 4
+    },
+    {
+      "name": "Gemstone Mine",
+      "count": 4
+    },
+    {
+      "name": "Inquisition of Kozilek",
+      "count": 2
+    },
+    {
+      "name": "Plunge into Darkness",
+      "count": 4
+    },
+    {
+      "name": "Serum Powder",
+      "count": 4
+    },
+    {
+      "name": "Specter's Shriek",
+      "count": 4
+    },
+    {
+      "name": "Spoils of the Vault",
+      "count": 4
+    },
+    {
+      "name": "Summoner's Pact",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Thud",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Cavern of Souls",
+      "count": 2
+    },
+    {
+      "name": "Chancellor of the Dross",
+      "count": 1
+    },
+    {
+      "name": "Darkbore Pathway",
+      "count": 1
+    },
+    {
+      "name": "Pact of Negation",
+      "count": 3
+    },
+    {
+      "name": "Sorin, Imperious Bloodlord",
+      "count": 4
+    },
+    {
+      "name": "Veil of Summer",
+      "count": 3
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "4387d88d26440884",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "G": 5,
+      "B": 27,
+      "C": 8,
+      "R": 4
+    },
+    "sourceCounts": {
+      "B": 12,
+      "R": 7,
+      "G": 10
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Blackcleave Cliffs",
+        "count": 4
+      },
+      {
+        "name": "Blooming Marsh",
+        "count": 4
+      },
+      {
+        "name": "Gemstone Caverns",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Devourer of Destiny"
+}

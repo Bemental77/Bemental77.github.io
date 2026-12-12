@@ -1,0 +1,186 @@
+{
+  "id": "mtgtop8-91473-894687",
+  "format": "pauper",
+  "name": "Rakdos Aggro",
+  "archetype": "Rakdos Aggro",
+  "colors": [
+    "B",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Alms of the Vein",
+    "Breath Weapon",
+    "Cast into the Fire",
+    "Duress",
+    "Electrickery",
+    "End the Festivities",
+    "Extract a Confession",
+    "Faithless Looting",
+    "Fiery Temper",
+    "Fireblast",
+    "Geothermal Bog",
+    "Grab the Prize",
+    "Highway Robbery",
+    "Jagged Barrens",
+    "Lightning Bolt",
+    "Mountain",
+    "Nihil Spellbomb",
+    "Sneaky Snacker",
+    "Swamp",
+    "Tectonic Hazard",
+    "Thermo-Alchemist",
+    "Vampire's Kiss",
+    "Voldaren Epicure"
+  ],
+  "event": "LP Messina Tappa 3 Autumn 2026 @ Games Academy (Messina, Italy)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91473&d=894687&f=PAU",
+  "mainboard": [
+    {
+      "name": "Alms of the Vein",
+      "count": 4
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 4
+    },
+    {
+      "name": "Fiery Temper",
+      "count": 4
+    },
+    {
+      "name": "Fireblast",
+      "count": 2
+    },
+    {
+      "name": "Geothermal Bog",
+      "count": 3
+    },
+    {
+      "name": "Grab the Prize",
+      "count": 4
+    },
+    {
+      "name": "Highway Robbery",
+      "count": 4
+    },
+    {
+      "name": "Jagged Barrens",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 8
+    },
+    {
+      "name": "Sneaky Snacker",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 4
+    },
+    {
+      "name": "Thermo-Alchemist",
+      "count": 3
+    },
+    {
+      "name": "Vampire's Kiss",
+      "count": 4
+    },
+    {
+      "name": "Voldaren Epicure",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Breath Weapon",
+      "count": 1
+    },
+    {
+      "name": "Cast into the Fire",
+      "count": 4
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Electrickery",
+      "count": 1
+    },
+    {
+      "name": "End the Festivities",
+      "count": 1
+    },
+    {
+      "name": "Extract a Confession",
+      "count": 3
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 2
+    },
+    {
+      "name": "Tectonic Hazard",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "2aea880d595fe816",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 12,
+      "R": 35,
+      "U": 4
+    },
+    "sourceCounts": {
+      "B": 11,
+      "R": 15
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 8
+      },
+      {
+        "name": "Jagged Barrens",
+        "count": 4
+      },
+      {
+        "name": "Swamp",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 15,
+      "totalCardCount": 15,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Fireblast"
+}

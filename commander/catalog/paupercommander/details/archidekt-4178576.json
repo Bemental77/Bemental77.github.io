@@ -1,0 +1,452 @@
+{
+  "id": "archidekt-4178576",
+  "format": "paupercommander",
+  "name": "Safana//Dungeon Delver",
+  "archetype": "Safana//Dungeon Delver",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aarakocra Sneak",
+    "Abjure",
+    "Abstruse Interference",
+    "Aether Spellbomb",
+    "Alchemist's Vial",
+    "Altar's Reap",
+    "Apprentice Wizard",
+    "Aqueous Form",
+    "Arcane Signet",
+    "Archaeomancer",
+    "Astrolabe",
+    "Azure Fleet Admiral",
+    "Bar the Gate",
+    "Barrier of Bones",
+    "Battlefly Swarm",
+    "Betrayal",
+    "Blood Pet",
+    "Blur",
+    "Brainspoil",
+    "Brainstorm",
+    "Clattering Skeletons",
+    "Command Tower",
+    "Counterspell",
+    "Deadly Dispute",
+    "Death Denied",
+    "Desert",
+    "Didn't Say Please",
+    "Dimir Aqueduct",
+    "Dimir Signet",
+    "Dispel",
+    "Displace",
+    "Disrupt",
+    "Dissolve",
+    "Dungeon Delver",
+    "Elusive Spellfist",
+    "Fates' Reversal",
+    "Fellwar Stone",
+    "Flash Counter",
+    "Ghostly Flicker",
+    "Goggles of Night",
+    "Gray Harbor Merfolk",
+    "Grim Bounty",
+    "Haunted Fengraf",
+    "Hoard Robber",
+    "Holdout Settlement",
+    "Howl from Beyond",
+    "Island",
+    "Mind Stone",
+    "Mnemonic Wall",
+    "Mystic Sanctuary",
+    "Night's Whisper",
+    "Peregrine Drake",
+    "Ponder",
+    "Precipitous Drop",
+    "Preordain",
+    "Radiant Fountain",
+    "Recover",
+    "Retraction Helix",
+    "Safana, Calimport Cutthroat",
+    "Sea Gate Oracle",
+    "Secret Door",
+    "Shortcut Seeker",
+    "Soulknife Spy",
+    "Spidersilk Net",
+    "Springleaf Drum",
+    "Star Compass",
+    "Swamp",
+    "Thorn of the Black Rose",
+    "Thought Vessel",
+    "Trailblazer's Torch",
+    "Underdark Explorer",
+    "Vicious Battlerager",
+    "Yuan-Ti Fang-Blade",
+    "Zephyr Scribe",
+    "Zhentarim Bandit",
+    "Zombie Ogre"
+  ],
+  "event": "Archidekt",
+  "date": "2023-05-23",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4178576",
+  "mainboard": [
+    {
+      "name": "Aarakocra Sneak",
+      "count": 1
+    },
+    {
+      "name": "Abjure",
+      "count": 1
+    },
+    {
+      "name": "Abstruse Interference",
+      "count": 1
+    },
+    {
+      "name": "Aether Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Alchemist's Vial",
+      "count": 1
+    },
+    {
+      "name": "Altar's Reap",
+      "count": 1
+    },
+    {
+      "name": "Apprentice Wizard",
+      "count": 1
+    },
+    {
+      "name": "Aqueous Form",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Astrolabe",
+      "count": 1
+    },
+    {
+      "name": "Azure Fleet Admiral",
+      "count": 1
+    },
+    {
+      "name": "Bar the Gate",
+      "count": 1
+    },
+    {
+      "name": "Barrier of Bones",
+      "count": 1
+    },
+    {
+      "name": "Battlefly Swarm",
+      "count": 1
+    },
+    {
+      "name": "Betrayal",
+      "count": 1
+    },
+    {
+      "name": "Blood Pet",
+      "count": 1
+    },
+    {
+      "name": "Blur",
+      "count": 1
+    },
+    {
+      "name": "Brainspoil",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Clattering Skeletons",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Death Denied",
+      "count": 1
+    },
+    {
+      "name": "Desert",
+      "count": 1
+    },
+    {
+      "name": "Didn't Say Please",
+      "count": 1
+    },
+    {
+      "name": "Dimir Aqueduct",
+      "count": 1
+    },
+    {
+      "name": "Dimir Signet",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Displace",
+      "count": 1
+    },
+    {
+      "name": "Disrupt",
+      "count": 1
+    },
+    {
+      "name": "Dissolve",
+      "count": 1
+    },
+    {
+      "name": "Elusive Spellfist",
+      "count": 1
+    },
+    {
+      "name": "Fates' Reversal",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Flash Counter",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Goggles of Night",
+      "count": 1
+    },
+    {
+      "name": "Gray Harbor Merfolk",
+      "count": 1
+    },
+    {
+      "name": "Grim Bounty",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Hoard Robber",
+      "count": 1
+    },
+    {
+      "name": "Holdout Settlement",
+      "count": 1
+    },
+    {
+      "name": "Howl from Beyond",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 15
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mnemonic Wall",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Peregrine Drake",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Precipitous Drop",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Radiant Fountain",
+      "count": 1
+    },
+    {
+      "name": "Recover",
+      "count": 1
+    },
+    {
+      "name": "Retraction Helix",
+      "count": 1
+    },
+    {
+      "name": "Sea Gate Oracle",
+      "count": 1
+    },
+    {
+      "name": "Secret Door",
+      "count": 1
+    },
+    {
+      "name": "Shortcut Seeker",
+      "count": 1
+    },
+    {
+      "name": "Soulknife Spy",
+      "count": 1
+    },
+    {
+      "name": "Spidersilk Net",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Star Compass",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 11
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    },
+    {
+      "name": "Thought Vessel",
+      "count": 1
+    },
+    {
+      "name": "Trailblazer's Torch",
+      "count": 1
+    },
+    {
+      "name": "Underdark Explorer",
+      "count": 1
+    },
+    {
+      "name": "Vicious Battlerager",
+      "count": 1
+    },
+    {
+      "name": "Yuan-Ti Fang-Blade",
+      "count": 1
+    },
+    {
+      "name": "Zephyr Scribe",
+      "count": 1
+    },
+    {
+      "name": "Zhentarim Bandit",
+      "count": 1
+    },
+    {
+      "name": "Zombie Ogre",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Dungeon Delver",
+      "count": 1
+    },
+    {
+      "name": "Safana, Calimport Cutthroat",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by DireWolf"
+  ],
+  "hash": "7583155a2db2a6d8",
+  "viewCount": 1352,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 37,
+      "B": 25
+    },
+    "sourceCounts": {
+      "C": 3,
+      "B": 12,
+      "U": 17
+    },
+    "landCount": 33,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 15
+      },
+      {
+        "name": "Swamp",
+        "count": 11
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 74,
+      "totalCardCount": 74,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Brainspoil"
+}

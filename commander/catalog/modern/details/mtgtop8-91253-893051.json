@@ -1,0 +1,245 @@
+{
+  "id": "mtgtop8-91253-893051",
+  "format": "modern",
+  "name": "4/5c Birthing Ritual Value",
+  "archetype": "4/5c Birthing Ritual Value",
+  "colors": [
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Aang, Swift Savior",
+    "Acidic Slime",
+    "Arid Mesa",
+    "Birthing Ritual",
+    "Breeding Pool",
+    "Endurance",
+    "Flooded Strand",
+    "Force of Negation",
+    "Forest",
+    "Foundation Breaker",
+    "Hallowed Fountain",
+    "Hedge Maze",
+    "Indatha Triome",
+    "Island",
+    "Leyline Binding",
+    "Meticulous Archive",
+    "Misty Rainforest",
+    "Obsidian Charmaw",
+    "Omnath, Locus of Creation",
+    "Plains",
+    "Quantum Riddler",
+    "Rough / Tumble",
+    "Sacred Foundry",
+    "Shardless Agent",
+    "Solitude",
+    "Steam Vents",
+    "Stomping Ground",
+    "Subtlety",
+    "Temple Garden",
+    "Windswept Heath",
+    "Witch Enchanter"
+  ],
+  "event": "MTGO League",
+  "date": "2026-09-25",
+  "placement": 6,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91253&d=893051&f=MO",
+  "mainboard": [
+    {
+      "name": "Aang, Swift Savior",
+      "count": 2
+    },
+    {
+      "name": "Acidic Slime",
+      "count": 2
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 1
+    },
+    {
+      "name": "Birthing Ritual",
+      "count": 4
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 1
+    },
+    {
+      "name": "Endurance",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Force of Negation",
+      "count": 3
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 1
+    },
+    {
+      "name": "Hedge Maze",
+      "count": 1
+    },
+    {
+      "name": "Indatha Triome",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Leyline Binding",
+      "count": 4
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 4
+    },
+    {
+      "name": "Omnath, Locus of Creation",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 4
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 1
+    },
+    {
+      "name": "Shardless Agent",
+      "count": 4
+    },
+    {
+      "name": "Solitude",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 1
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 1
+    },
+    {
+      "name": "Subtlety",
+      "count": 4
+    },
+    {
+      "name": "Temple Garden",
+      "count": 1
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 1
+    },
+    {
+      "name": "Witch Enchanter",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Acidic Slime",
+      "count": 1
+    },
+    {
+      "name": "Endurance",
+      "count": 3
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Foundation Breaker",
+      "count": 3
+    },
+    {
+      "name": "Obsidian Charmaw",
+      "count": 4
+    },
+    {
+      "name": "Rough / Tumble",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "0c6cbc7ebf256199",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 20,
+      "U": 32,
+      "G": 18,
+      "R": 4
+    },
+    "sourceCounts": {
+      "G": 5,
+      "U": 6,
+      "W": 5,
+      "R": 3
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Misty Rainforest",
+        "count": 4
+      },
+      {
+        "name": "Arid Mesa",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 28,
+      "totalCardCount": 28,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Leyline Binding"
+}

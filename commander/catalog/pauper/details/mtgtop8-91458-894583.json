@@ -1,0 +1,228 @@
+{
+  "id": "mtgtop8-91458-894583",
+  "format": "pauper",
+  "name": "Boros Moxite",
+  "archetype": "Boros Moxite",
+  "colors": [
+    "B",
+    "C",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Adventurer's Inn",
+    "Ancient Den",
+    "Bojuka Bog",
+    "Boros Garrison",
+    "Dispatch",
+    "Dust to Dust",
+    "Faerie Macabre",
+    "Galvanic Blast",
+    "Glint Hawk",
+    "Great Furnace",
+    "Greatsword of Tyr",
+    "Kor Skyfisher",
+    "Lightning Bolt",
+    "Melded Moxite",
+    "Mountain",
+    "Navigator's Compass",
+    "Novice Inspector",
+    "Plains",
+    "Prismatic Strands",
+    "Pursue the Past",
+    "Pyroblast",
+    "Ragged Short Spear",
+    "Rally the Peasants",
+    "Return to Dust",
+    "Rustvale Bridge",
+    "Shattered Landscape",
+    "Sneaky Snacker",
+    "Soul-Guide Lantern",
+    "Vandalblast"
+  ],
+  "event": "League Kraków S1E11 @ Morigal (Kraków, Poland)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91458&d=894583&f=PAU",
+  "mainboard": [
+    {
+      "name": "Adventurer's Inn",
+      "count": 1
+    },
+    {
+      "name": "Ancient Den",
+      "count": 2
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Boros Garrison",
+      "count": 1
+    },
+    {
+      "name": "Dispatch",
+      "count": 4
+    },
+    {
+      "name": "Galvanic Blast",
+      "count": 4
+    },
+    {
+      "name": "Glint Hawk",
+      "count": 4
+    },
+    {
+      "name": "Great Furnace",
+      "count": 2
+    },
+    {
+      "name": "Greatsword of Tyr",
+      "count": 1
+    },
+    {
+      "name": "Kor Skyfisher",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Melded Moxite",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 3
+    },
+    {
+      "name": "Novice Inspector",
+      "count": 3
+    },
+    {
+      "name": "Plains",
+      "count": 3
+    },
+    {
+      "name": "Prismatic Strands",
+      "count": 1
+    },
+    {
+      "name": "Pursue the Past",
+      "count": 2
+    },
+    {
+      "name": "Ragged Short Spear",
+      "count": 3
+    },
+    {
+      "name": "Rally the Peasants",
+      "count": 1
+    },
+    {
+      "name": "Rustvale Bridge",
+      "count": 4
+    },
+    {
+      "name": "Shattered Landscape",
+      "count": 2
+    },
+    {
+      "name": "Sneaky Snacker",
+      "count": 4
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dust to Dust",
+      "count": 2
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 2
+    },
+    {
+      "name": "Navigator's Compass",
+      "count": 4
+    },
+    {
+      "name": "Prismatic Strands",
+      "count": 2
+    },
+    {
+      "name": "Pyroblast",
+      "count": 2
+    },
+    {
+      "name": "Return to Dust",
+      "count": 2
+    },
+    {
+      "name": "Vandalblast",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "bc01191d318c2a75",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 20,
+      "R": 17,
+      "U": 4,
+      "B": 4
+    },
+    "sourceCounts": {
+      "C": 3,
+      "W": 10,
+      "B": 1,
+      "R": 10
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "W",
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Rustvale Bridge",
+        "count": 4
+      },
+      {
+        "name": "Mountain",
+        "count": 3
+      },
+      {
+        "name": "Plains",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Prismatic Strands"
+}

@@ -1,0 +1,182 @@
+{
+  "id": "mtgtop8-91626-895807",
+  "format": "pauper",
+  "name": "Rakdos Madness",
+  "archetype": "Rakdos Madness",
+  "colors": [
+    "B",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Alms of the Vein",
+    "Dark Withering",
+    "Duress",
+    "End the Festivities",
+    "Extract a Confession",
+    "Faithless Looting",
+    "Fiery Temper",
+    "Grab the Prize",
+    "Highway Robbery",
+    "Jagged Barrens",
+    "Kitchen Imp",
+    "Lightning Bolt",
+    "Mountain",
+    "Nihil Spellbomb",
+    "Rakdos Carnarium",
+    "Red Elemental Blast",
+    "Smash to Smithereens",
+    "Sneaky Snacker",
+    "Swamp",
+    "Vampire's Kiss",
+    "Voldaren Epicure"
+  ],
+  "event": "Mensuel CMN (Caen) @ Maison de Quartier Saint-Paul (Caen, France)",
+  "date": "2026-10-04",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91626&d=895807&f=PAU",
+  "mainboard": [
+    {
+      "name": "Alms of the Vein",
+      "count": 4
+    },
+    {
+      "name": "Duress",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 4
+    },
+    {
+      "name": "Fiery Temper",
+      "count": 4
+    },
+    {
+      "name": "Grab the Prize",
+      "count": 4
+    },
+    {
+      "name": "Highway Robbery",
+      "count": 4
+    },
+    {
+      "name": "Jagged Barrens",
+      "count": 4
+    },
+    {
+      "name": "Kitchen Imp",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 9
+    },
+    {
+      "name": "Rakdos Carnarium",
+      "count": 2
+    },
+    {
+      "name": "Sneaky Snacker",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 4
+    },
+    {
+      "name": "Vampire's Kiss",
+      "count": 4
+    },
+    {
+      "name": "Voldaren Epicure",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dark Withering",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "End the Festivities",
+      "count": 2
+    },
+    {
+      "name": "Extract a Confession",
+      "count": 2
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 2
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 2
+    },
+    {
+      "name": "Smash to Smithereens",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "f1afe7d24775ad7c",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 17,
+      "R": 28,
+      "U": 4
+    },
+    "sourceCounts": {
+      "B": 10,
+      "R": 15
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 9
+      },
+      {
+        "name": "Jagged Barrens",
+        "count": 4
+      },
+      {
+        "name": "Swamp",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 15,
+      "totalCardCount": 15,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Kitchen Imp"
+}

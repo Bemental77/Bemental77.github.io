@@ -1,0 +1,462 @@
+{
+  "id": "archidekt-9814733",
+  "format": "paupercommander",
+  "name": "Halana & Falthis: Attuned Prowlers",
+  "archetype": "Halana & Falthis: Attuned Prowlers",
+  "colors": [
+    "B",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ambush Viper",
+    "Ancestral Mask",
+    "Aspect of Gorgon",
+    "Attercop",
+    "Barren Moor",
+    "Beastmaster's Magemark",
+    "Bone Picker",
+    "Cartouche of Strength",
+    "Command Tower",
+    "Conduit Pylons",
+    "Cultivate",
+    "Deadly Dispute",
+    "Deadly Recluse",
+    "Derelict Attic",
+    "Diresight",
+    "Equestrian Skill",
+    "Eternal Thirst",
+    "Falthis, Shadowcat Familiar",
+    "Fang of Shigeki",
+    "Feign Death",
+    "Ferocity of the Hunt",
+    "Fists of Ironwood",
+    "Font of Fertility",
+    "Forest",
+    "Frantic Strength",
+    "Fungal Fortitude",
+    "Gnarlback Rhino",
+    "Golgari Rot Farm",
+    "Greater Tanuki",
+    "Halana, Kessig Ranger",
+    "Haunted Mire",
+    "Hidden Grotto",
+    "Infuse with Vitality",
+    "Join the Dead",
+    "Kaya's Ghostform",
+    "Khalni Heart Expedition",
+    "Kodama's Reach",
+    "Moldervine Cloak",
+    "Nasty End",
+    "Necromancer's Magemark",
+    "Night Soil",
+    "Nightshade Dryad",
+    "Not Dead After All",
+    "Noxious Newt",
+    "Nyxborn Hydra",
+    "Over the Edge",
+    "Path of Ancestry",
+    "Predatory Hunger",
+    "Ram Through",
+    "Rancor",
+    "Read the Bones",
+    "Recover",
+    "Return to Nature",
+    "Sadistic Glee",
+    "Sakura-Tribe Elder",
+    "Scion of Halaster",
+    "Season of Renewal",
+    "Setessan Training",
+    "Snake Umbra",
+    "Strangled Cemetery",
+    "Swamp",
+    "Syphon Mind",
+    "Talons of Wildwood",
+    "Thorn of the Black Rose",
+    "Thriving Moor",
+    "Tragic Slip",
+    "Tranquil Thicket",
+    "Treefolk Umbra",
+    "Troll of Khazad-dûm",
+    "Undying Malice",
+    "Unearth",
+    "Unholy Indenture",
+    "Urborg Repossession",
+    "Warbriar Blessing",
+    "Wilt",
+    "Witch's Cottage",
+    "Woodland Chasm",
+    "Wose Pathfinder"
+  ],
+  "event": "Archidekt",
+  "date": "2026-10-07",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/9814733",
+  "mainboard": [
+    {
+      "name": "Ambush Viper",
+      "count": 1
+    },
+    {
+      "name": "Ancestral Mask",
+      "count": 1
+    },
+    {
+      "name": "Aspect of Gorgon",
+      "count": 1
+    },
+    {
+      "name": "Attercop",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Beastmaster's Magemark",
+      "count": 1
+    },
+    {
+      "name": "Bone Picker",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Strength",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Conduit Pylons",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Deadly Recluse",
+      "count": 1
+    },
+    {
+      "name": "Derelict Attic",
+      "count": 1
+    },
+    {
+      "name": "Diresight",
+      "count": 1
+    },
+    {
+      "name": "Equestrian Skill",
+      "count": 1
+    },
+    {
+      "name": "Eternal Thirst",
+      "count": 1
+    },
+    {
+      "name": "Fang of Shigeki",
+      "count": 1
+    },
+    {
+      "name": "Feign Death",
+      "count": 1
+    },
+    {
+      "name": "Ferocity of the Hunt",
+      "count": 1
+    },
+    {
+      "name": "Fists of Ironwood",
+      "count": 1
+    },
+    {
+      "name": "Font of Fertility",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 14
+    },
+    {
+      "name": "Frantic Strength",
+      "count": 1
+    },
+    {
+      "name": "Fungal Fortitude",
+      "count": 1
+    },
+    {
+      "name": "Gnarlback Rhino",
+      "count": 1
+    },
+    {
+      "name": "Golgari Rot Farm",
+      "count": 1
+    },
+    {
+      "name": "Greater Tanuki",
+      "count": 1
+    },
+    {
+      "name": "Haunted Mire",
+      "count": 1
+    },
+    {
+      "name": "Hidden Grotto",
+      "count": 1
+    },
+    {
+      "name": "Infuse with Vitality",
+      "count": 1
+    },
+    {
+      "name": "Join the Dead",
+      "count": 1
+    },
+    {
+      "name": "Kaya's Ghostform",
+      "count": 1
+    },
+    {
+      "name": "Khalni Heart Expedition",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Moldervine Cloak",
+      "count": 1
+    },
+    {
+      "name": "Nasty End",
+      "count": 1
+    },
+    {
+      "name": "Necromancer's Magemark",
+      "count": 1
+    },
+    {
+      "name": "Night Soil",
+      "count": 1
+    },
+    {
+      "name": "Nightshade Dryad",
+      "count": 1
+    },
+    {
+      "name": "Not Dead After All",
+      "count": 1
+    },
+    {
+      "name": "Noxious Newt",
+      "count": 1
+    },
+    {
+      "name": "Nyxborn Hydra",
+      "count": 1
+    },
+    {
+      "name": "Over the Edge",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Predatory Hunger",
+      "count": 1
+    },
+    {
+      "name": "Ram Through",
+      "count": 1
+    },
+    {
+      "name": "Rancor",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Recover",
+      "count": 1
+    },
+    {
+      "name": "Return to Nature",
+      "count": 1
+    },
+    {
+      "name": "Sadistic Glee",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Scion of Halaster",
+      "count": 1
+    },
+    {
+      "name": "Season of Renewal",
+      "count": 1
+    },
+    {
+      "name": "Setessan Training",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Strangled Cemetery",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 10
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "Talons of Wildwood",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    },
+    {
+      "name": "Thriving Moor",
+      "count": 1
+    },
+    {
+      "name": "Tragic Slip",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Treefolk Umbra",
+      "count": 1
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 1
+    },
+    {
+      "name": "Undying Malice",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Unholy Indenture",
+      "count": 1
+    },
+    {
+      "name": "Urborg Repossession",
+      "count": 1
+    },
+    {
+      "name": "Warbriar Blessing",
+      "count": 1
+    },
+    {
+      "name": "Wilt",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    },
+    {
+      "name": "Woodland Chasm",
+      "count": 1
+    },
+    {
+      "name": "Wose Pathfinder",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Falthis, Shadowcat Familiar",
+      "count": 1
+    },
+    {
+      "name": "Halana, Kessig Ranger",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Auras",
+    "Fight",
+    "Midrange",
+    "by WHY_RIV3R"
+  ],
+  "hash": "7ce892ec655c5ed7",
+  "viewCount": 981,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 40,
+      "B": 29
+    },
+    "sourceCounts": {
+      "B": 16,
+      "G": 19
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 14
+      },
+      {
+        "name": "Swamp",
+        "count": 10
+      },
+      {
+        "name": "Barren Moor",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 76,
+      "totalCardCount": 76,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Greater Tanuki"
+}

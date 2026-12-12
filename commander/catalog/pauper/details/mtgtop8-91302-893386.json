@@ -1,0 +1,225 @@
+{
+  "id": "mtgtop8-91302-893386",
+  "format": "pauper",
+  "name": "Snow Jeskai Ephemerate",
+  "archetype": "Snow Jeskai Ephemerate",
+  "colors": [
+    "C",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Annul",
+    "Archaeomancer",
+    "Augur of Bolas",
+    "Bender's Waterskin",
+    "Brainstorm",
+    "Breath Weapon",
+    "Counterspell",
+    "Crypt Incursion",
+    "Dispel",
+    "Envelop",
+    "Ephemerate",
+    "Ethereal Haze",
+    "Glacial Floodplain",
+    "Hydroblast",
+    "Loyal Sentry",
+    "Lórien Revealed",
+    "Mulldrifter",
+    "Murmuring Mystic",
+    "Perilous Landscape",
+    "Preordain",
+    "Pyroblast",
+    "Return to Dust",
+    "Ride's End",
+    "Skred",
+    "Snow-Covered Island",
+    "Snow-Covered Mountain",
+    "Snow-Covered Plains",
+    "Union of the Third Path",
+    "Vandalblast",
+    "Volatile Fjord"
+  ],
+  "event": "MTGO Challenge 16",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91302&d=893386&f=PAU",
+  "mainboard": [
+    {
+      "name": "Archaeomancer",
+      "count": 3
+    },
+    {
+      "name": "Augur of Bolas",
+      "count": 4
+    },
+    {
+      "name": "Bender's Waterskin",
+      "count": 3
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 4
+    },
+    {
+      "name": "Dispel",
+      "count": 2
+    },
+    {
+      "name": "Ephemerate",
+      "count": 4
+    },
+    {
+      "name": "Ethereal Haze",
+      "count": 1
+    },
+    {
+      "name": "Glacial Floodplain",
+      "count": 2
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 4
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 4
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 2
+    },
+    {
+      "name": "Perilous Landscape",
+      "count": 4
+    },
+    {
+      "name": "Preordain",
+      "count": 3
+    },
+    {
+      "name": "Ride's End",
+      "count": 1
+    },
+    {
+      "name": "Skred",
+      "count": 4
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 8
+    },
+    {
+      "name": "Snow-Covered Mountain",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Plains",
+      "count": 2
+    },
+    {
+      "name": "Union of the Third Path",
+      "count": 1
+    },
+    {
+      "name": "Volatile Fjord",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 1
+    },
+    {
+      "name": "Breath Weapon",
+      "count": 1
+    },
+    {
+      "name": "Crypt Incursion",
+      "count": 1
+    },
+    {
+      "name": "Envelop",
+      "count": 1
+    },
+    {
+      "name": "Hydroblast",
+      "count": 4
+    },
+    {
+      "name": "Loyal Sentry",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 4
+    },
+    {
+      "name": "Return to Dust",
+      "count": 1
+    },
+    {
+      "name": "Vandalblast",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "3c640984df0fff43",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 38,
+      "W": 7,
+      "R": 4
+    },
+    "sourceCounts": {
+      "U": 12,
+      "W": 4,
+      "C": 4,
+      "R": 3
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Island",
+        "count": 8
+      },
+      {
+        "name": "Perilous Landscape",
+        "count": 4
+      },
+      {
+        "name": "Glacial Floodplain",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lórien Revealed"
+}

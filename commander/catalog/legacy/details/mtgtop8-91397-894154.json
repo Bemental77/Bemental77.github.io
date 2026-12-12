@@ -1,0 +1,225 @@
+{
+  "id": "mtgtop8-91397-894154",
+  "format": "legacy",
+  "name": "Esper Vial",
+  "archetype": "Esper Vial",
+  "colors": [
+    "B",
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aang, Swift Savior",
+    "Abhorrent Oculus",
+    "Aether Vial",
+    "Baleful Strix",
+    "Brainstorm",
+    "Consign to Memory",
+    "Deafening Silence",
+    "Disruptor Flute",
+    "Flooded Strand",
+    "Force of Negation",
+    "Force of Will",
+    "Gilded Drake",
+    "Island",
+    "Karakas",
+    "Loran of the Third Path",
+    "Massacre",
+    "Meticulous Archive",
+    "Orcish Bowmasters",
+    "Phelia, Exuberant Shepherd",
+    "Plains",
+    "Polluted Delta",
+    "Prismatic Ending",
+    "Scrubland",
+    "Swamp",
+    "Swords to Plowshares",
+    "Teferi, Time Raveler",
+    "Tundra",
+    "Underground Sea",
+    "Venser, Shaper Savant",
+    "Wasteland"
+  ],
+  "event": "Win a pin's @ Saint-Malo (France)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91397&d=894154&f=LE",
+  "mainboard": [
+    {
+      "name": "Aang, Swift Savior",
+      "count": 3
+    },
+    {
+      "name": "Abhorrent Oculus",
+      "count": 2
+    },
+    {
+      "name": "Aether Vial",
+      "count": 4
+    },
+    {
+      "name": "Baleful Strix",
+      "count": 3
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 3
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Gilded Drake",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Karakas",
+      "count": 3
+    },
+    {
+      "name": "Loran of the Third Path",
+      "count": 1
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 1
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 3
+    },
+    {
+      "name": "Phelia, Exuberant Shepherd",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 3
+    },
+    {
+      "name": "Scrubland",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 4
+    },
+    {
+      "name": "Teferi, Time Raveler",
+      "count": 3
+    },
+    {
+      "name": "Tundra",
+      "count": 1
+    },
+    {
+      "name": "Underground Sea",
+      "count": 1
+    },
+    {
+      "name": "Venser, Shaper Savant",
+      "count": 1
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 4
+    },
+    {
+      "name": "Deafening Silence",
+      "count": 4
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Massacre",
+      "count": 2
+    },
+    {
+      "name": "Prismatic Ending",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "cfbe737fb4fd458d",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 15,
+      "U": 28,
+      "B": 6
+    },
+    "sourceCounts": {
+      "U": 5,
+      "W": 7,
+      "B": 3,
+      "C": 4
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Wasteland",
+        "count": 4
+      },
+      {
+        "name": "Flooded Strand",
+        "count": 3
+      },
+      {
+        "name": "Karakas",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Force of Will"
+}

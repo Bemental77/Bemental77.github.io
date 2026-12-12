@@ -1,0 +1,204 @@
+{
+  "id": "mtgtop8-91502-894842",
+  "format": "pauper",
+  "name": "Careful Pili-Pala",
+  "archetype": "Careful Pili-Pala",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Grudge",
+    "Basilisk Gate",
+    "Bitter Reunion",
+    "Careful Cultivation",
+    "Citadel Gate",
+    "Cliffgate",
+    "End the Festivities",
+    "Flaring Pain",
+    "Guardian of the Guildpact",
+    "Hawkeye's Bow",
+    "Journey to Nowhere",
+    "Malevolent Rumble",
+    "Manor Gate",
+    "Melded Moxite",
+    "Mountain",
+    "Outlaw Medic",
+    "Pili-Pala",
+    "Plains",
+    "Prismatic Strands",
+    "Pursue the Past",
+    "Red Elemental Blast",
+    "Sacred Cat",
+    "Sneaky Snacker",
+    "Thraben Charm"
+  ],
+  "event": "LP Reggio Emilia - Spring 2026 - Tappa 08 @ Playtime (Reggio Emilia, Italy)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91502&d=894842&f=PAU",
+  "mainboard": [
+    {
+      "name": "Basilisk Gate",
+      "count": 4
+    },
+    {
+      "name": "Bitter Reunion",
+      "count": 1
+    },
+    {
+      "name": "Careful Cultivation",
+      "count": 3
+    },
+    {
+      "name": "Citadel Gate",
+      "count": 4
+    },
+    {
+      "name": "Cliffgate",
+      "count": 4
+    },
+    {
+      "name": "Hawkeye's Bow",
+      "count": 3
+    },
+    {
+      "name": "Malevolent Rumble",
+      "count": 4
+    },
+    {
+      "name": "Manor Gate",
+      "count": 4
+    },
+    {
+      "name": "Melded Moxite",
+      "count": 3
+    },
+    {
+      "name": "Mountain",
+      "count": 2
+    },
+    {
+      "name": "Outlaw Medic",
+      "count": 4
+    },
+    {
+      "name": "Pili-Pala",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 3
+    },
+    {
+      "name": "Prismatic Strands",
+      "count": 2
+    },
+    {
+      "name": "Pursue the Past",
+      "count": 4
+    },
+    {
+      "name": "Sacred Cat",
+      "count": 4
+    },
+    {
+      "name": "Sneaky Snacker",
+      "count": 4
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ancient Grudge",
+      "count": 3
+    },
+    {
+      "name": "End the Festivities",
+      "count": 3
+    },
+    {
+      "name": "Flaring Pain",
+      "count": 1
+    },
+    {
+      "name": "Guardian of the Guildpact",
+      "count": 2
+    },
+    {
+      "name": "Journey to Nowhere",
+      "count": 2
+    },
+    {
+      "name": "Prismatic Strands",
+      "count": 1
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "2e0a49f6fc990da0",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 11,
+      "G": 7,
+      "W": 17,
+      "U": 4,
+      "B": 4
+    },
+    "sourceCounts": {
+      "C": 4,
+      "R": 2,
+      "W": 3
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Basilisk Gate",
+        "count": 4
+      },
+      {
+        "name": "Citadel Gate",
+        "count": 4
+      },
+      {
+        "name": "Cliffgate",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Careful Cultivation"
+}

@@ -1,0 +1,489 @@
+{
+  "id": "archidekt-11087323",
+  "format": "paupercommander",
+  "name": "Third Path Iconoclast",
+  "archetype": "Third Path Iconoclast",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abandon Attachments",
+    "Arcane Denial",
+    "Arcane Signet",
+    "Brainstorm",
+    "Clout of the Dominus",
+    "Command Tower",
+    "Confound",
+    "Consider",
+    "Contact Other Plane",
+    "Counterspell",
+    "Demand Answers",
+    "Diplomatic Immunity",
+    "Distant Melody",
+    "Dynacharge",
+    "Eroded Canyon",
+    "Escape Tunnel",
+    "Evolving Wilds",
+    "Fellwar Stone",
+    "Fire Diamond",
+    "Firebrand Archer",
+    "Foresee",
+    "Frogify",
+    "Gitaxian Probe",
+    "Glimpse the Impossible",
+    "Goblin Electromancer",
+    "Goblin Surprise",
+    "Great Furnace",
+    "How to Start a Riot",
+    "Impact Tremors",
+    "Island",
+    "Izzet Boilerworks",
+    "Izzet Signet",
+    "Kasmina's Transmutation",
+    "Keep Watch",
+    "Kessig Flamebreather",
+    "Lightning Bolt",
+    "Maestros Theater",
+    "Massive Raid",
+    "Meeting of Minds",
+    "Mind Stone",
+    "Mob Justice",
+    "Mocking Sprite",
+    "Molten Gatekeeper",
+    "Molten Tributary",
+    "Mountain",
+    "Negate",
+    "Of One Mind",
+    "Opt",
+    "Outnumber",
+    "Path of Ancestry",
+    "Peculiar Lighthouse",
+    "Perilous Research",
+    "Ponder",
+    "Preordain",
+    "Prismari Campus",
+    "Reckless Fireweaver",
+    "Reverse Engineer",
+    "Seat of the Synod",
+    "Serum Visions",
+    "Shared Discovery",
+    "Silverbluff Bridge",
+    "Sky Diamond",
+    "Sleight of Hand",
+    "Snap",
+    "Spectacle Summit",
+    "Springleaf Drum",
+    "Staggershock",
+    "Stasis Field",
+    "Stoic Rebuttal",
+    "Tamiyo's Epiphany",
+    "Tectonic Hazard",
+    "Terramorphic Expanse",
+    "Theft of Dreams",
+    "Think Twice",
+    "Third Path Iconoclast",
+    "Thoughtcast",
+    "Train of Thought",
+    "Treasure Cruise",
+    "Unable to Scream",
+    "Unexplained Vision",
+    "Unfathomable Truths",
+    "Utter Insignificance",
+    "Volatile Fjord",
+    "Witness Protection"
+  ],
+  "event": "Archidekt",
+  "date": "2026-05-05",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/11087323",
+  "mainboard": [
+    {
+      "name": "Abandon Attachments",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Clout of the Dominus",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Confound",
+      "count": 1
+    },
+    {
+      "name": "Consider",
+      "count": 1
+    },
+    {
+      "name": "Contact Other Plane",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Demand Answers",
+      "count": 1
+    },
+    {
+      "name": "Diplomatic Immunity",
+      "count": 1
+    },
+    {
+      "name": "Distant Melody",
+      "count": 1
+    },
+    {
+      "name": "Dynacharge",
+      "count": 1
+    },
+    {
+      "name": "Eroded Canyon",
+      "count": 1
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Fire Diamond",
+      "count": 1
+    },
+    {
+      "name": "Firebrand Archer",
+      "count": 1
+    },
+    {
+      "name": "Foresee",
+      "count": 1
+    },
+    {
+      "name": "Frogify",
+      "count": 1
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Glimpse the Impossible",
+      "count": 1
+    },
+    {
+      "name": "Goblin Electromancer",
+      "count": 1
+    },
+    {
+      "name": "Goblin Surprise",
+      "count": 1
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "How to Start a Riot",
+      "count": 1
+    },
+    {
+      "name": "Impact Tremors",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 12
+    },
+    {
+      "name": "Izzet Boilerworks",
+      "count": 1
+    },
+    {
+      "name": "Izzet Signet",
+      "count": 1
+    },
+    {
+      "name": "Kasmina's Transmutation",
+      "count": 1
+    },
+    {
+      "name": "Keep Watch",
+      "count": 1
+    },
+    {
+      "name": "Kessig Flamebreather",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Maestros Theater",
+      "count": 1
+    },
+    {
+      "name": "Massive Raid",
+      "count": 1
+    },
+    {
+      "name": "Meeting of Minds",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mob Justice",
+      "count": 1
+    },
+    {
+      "name": "Mocking Sprite",
+      "count": 1
+    },
+    {
+      "name": "Molten Gatekeeper",
+      "count": 1
+    },
+    {
+      "name": "Molten Tributary",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 6
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Of One Mind",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 1
+    },
+    {
+      "name": "Outnumber",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Peculiar Lighthouse",
+      "count": 1
+    },
+    {
+      "name": "Perilous Research",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Prismari Campus",
+      "count": 1
+    },
+    {
+      "name": "Reckless Fireweaver",
+      "count": 1
+    },
+    {
+      "name": "Reverse Engineer",
+      "count": 1
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 1
+    },
+    {
+      "name": "Serum Visions",
+      "count": 1
+    },
+    {
+      "name": "Shared Discovery",
+      "count": 1
+    },
+    {
+      "name": "Silverbluff Bridge",
+      "count": 1
+    },
+    {
+      "name": "Sky Diamond",
+      "count": 1
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Spectacle Summit",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Staggershock",
+      "count": 1
+    },
+    {
+      "name": "Stasis Field",
+      "count": 1
+    },
+    {
+      "name": "Stoic Rebuttal",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Epiphany",
+      "count": 1
+    },
+    {
+      "name": "Tectonic Hazard",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Theft of Dreams",
+      "count": 1
+    },
+    {
+      "name": "Think Twice",
+      "count": 1
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 1
+    },
+    {
+      "name": "Train of Thought",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Unable to Scream",
+      "count": 1
+    },
+    {
+      "name": "Unexplained Vision",
+      "count": 1
+    },
+    {
+      "name": "Unfathomable Truths",
+      "count": 1
+    },
+    {
+      "name": "Utter Insignificance",
+      "count": 1
+    },
+    {
+      "name": "Volatile Fjord",
+      "count": 1
+    },
+    {
+      "name": "Witness Protection",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Third Path Iconoclast",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by VengefulViking"
+  ],
+  "hash": "24e04ed51608c529",
+  "viewCount": 1320,
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 45,
+      "R": 20
+    },
+    "sourceCounts": {
+      "R": 15,
+      "U": 21
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 12
+      },
+      {
+        "name": "Mountain",
+        "count": 6
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 83,
+      "totalCardCount": 83,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

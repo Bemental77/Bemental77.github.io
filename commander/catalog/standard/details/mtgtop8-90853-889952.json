@@ -1,0 +1,174 @@
+{
+  "id": "mtgtop8-90853-889952",
+  "format": "standard",
+  "name": "UR Aggro",
+  "archetype": "UR Aggro",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Burst Lightning",
+    "Channeled Dragonfire",
+    "Colorstorm Stallion",
+    "Greasewrench Goblin",
+    "Hexing Squelcher",
+    "Hired Claw",
+    "Magebane Lizard",
+    "Mountain",
+    "Nova Hellkite",
+    "Riverpyre Verge",
+    "Scalding Viper",
+    "Sear",
+    "Smaug the Magnificent",
+    "Soul-Guide Lantern",
+    "Soulstone Sanctuary",
+    "Spell Pierce",
+    "Spirebluff Canal",
+    "Steam Vents",
+    "Stormcarved Coast",
+    "Sunspine Lynx",
+    "Vibrant Outburst"
+  ],
+  "event": "MTGO Challenge 16",
+  "date": "",
+  "placement": 15,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90853&d=889952&f=ST",
+  "mainboard": [
+    {
+      "name": "Burst Lightning",
+      "count": 4
+    },
+    {
+      "name": "Channeled Dragonfire",
+      "count": 2
+    },
+    {
+      "name": "Colorstorm Stallion",
+      "count": 4
+    },
+    {
+      "name": "Greasewrench Goblin",
+      "count": 4
+    },
+    {
+      "name": "Hexing Squelcher",
+      "count": 4
+    },
+    {
+      "name": "Hired Claw",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 7
+    },
+    {
+      "name": "Nova Hellkite",
+      "count": 4
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 4
+    },
+    {
+      "name": "Scalding Viper",
+      "count": 4
+    },
+    {
+      "name": "Smaug the Magnificent",
+      "count": 2
+    },
+    {
+      "name": "Soulstone Sanctuary",
+      "count": 3
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Stormcarved Coast",
+      "count": 2
+    },
+    {
+      "name": "Vibrant Outburst",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Magebane Lizard",
+      "count": 3
+    },
+    {
+      "name": "Sear",
+      "count": 3
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 3
+    },
+    {
+      "name": "Sunspine Lynx",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "93d5c428f06c5d70",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 42,
+      "U": 12
+    },
+    "sourceCounts": {
+      "R": 21,
+      "U": 14,
+      "C": 3
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 7
+      },
+      {
+        "name": "Riverpyre Verge",
+        "count": 4
+      },
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 16,
+      "totalCardCount": 16,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Nova Hellkite"
+}

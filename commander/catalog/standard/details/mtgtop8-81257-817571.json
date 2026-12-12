@@ -1,0 +1,176 @@
+{
+  "id": "mtgtop8-81257-817571",
+  "format": "standard",
+  "name": "Mono White Control",
+  "archetype": "Mono White Control",
+  "colors": [
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Abandoned Air Temple",
+    "Ajani, Outland Chaperone",
+    "Astelli Reclaimer",
+    "Battle Menu",
+    "Caretaker's Talent",
+    "Carrot Cake",
+    "Demolition Field",
+    "Elspeth, Storm Slayer",
+    "Fountainport",
+    "Get Lost",
+    "Plains",
+    "Pyrrhic Strike",
+    "Sage of the Skies",
+    "Seam Rip",
+    "Soul-Guide Lantern",
+    "Stroke of Midnight",
+    "Sunken Citadel",
+    "Ultima",
+    "Winnowing"
+  ],
+  "event": "TMNT 1x Box Tournament @ TC (Osaka, Japan)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=81257&d=817571&f=ST",
+  "mainboard": [
+    {
+      "name": "Abandoned Air Temple",
+      "count": 3
+    },
+    {
+      "name": "Ajani, Outland Chaperone",
+      "count": 4
+    },
+    {
+      "name": "Astelli Reclaimer",
+      "count": 3
+    },
+    {
+      "name": "Battle Menu",
+      "count": 4
+    },
+    {
+      "name": "Caretaker's Talent",
+      "count": 4
+    },
+    {
+      "name": "Carrot Cake",
+      "count": 4
+    },
+    {
+      "name": "Demolition Field",
+      "count": 4
+    },
+    {
+      "name": "Elspeth, Storm Slayer",
+      "count": 4
+    },
+    {
+      "name": "Fountainport",
+      "count": 4
+    },
+    {
+      "name": "Get Lost",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 11
+    },
+    {
+      "name": "Pyrrhic Strike",
+      "count": 2
+    },
+    {
+      "name": "Seam Rip",
+      "count": 3
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    },
+    {
+      "name": "Sunken Citadel",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Pyrrhic Strike",
+      "count": 2
+    },
+    {
+      "name": "Sage of the Skies",
+      "count": 4
+    },
+    {
+      "name": "Seam Rip",
+      "count": 1
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    },
+    {
+      "name": "Stroke of Midnight",
+      "count": 2
+    },
+    {
+      "name": "Ultima",
+      "count": 2
+    },
+    {
+      "name": "Winnowing",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "76b4707ed1a90708",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 43
+    },
+    "sourceCounts": {
+      "W": 14,
+      "C": 8
+    },
+    "landCount": 26,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 11
+      },
+      {
+        "name": "Demolition Field",
+        "count": 4
+      },
+      {
+        "name": "Fountainport",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 15,
+      "totalCardCount": 15,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Elspeth, Storm Slayer"
+}

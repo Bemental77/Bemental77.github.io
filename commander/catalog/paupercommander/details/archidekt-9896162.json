@@ -1,0 +1,468 @@
+{
+  "id": "archidekt-9896162",
+  "format": "paupercommander",
+  "name": "Cynette, Jelly Drover",
+  "archetype": "Cynette, Jelly Drover",
+  "colors": [
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Aarakocra Sneak",
+    "Advanced Stitchwing",
+    "Arcane Denial",
+    "Arcane Signet",
+    "Augury Raven",
+    "Blur",
+    "Brainstorm",
+    "Buzz Bots",
+    "Campfire",
+    "Capsize",
+    "Captivating Cave",
+    "Cave of Temptation",
+    "Cloud of Faeries",
+    "Cloudfin Raptor",
+    "Conduit Pylons",
+    "Counterspell",
+    "Crystal Grotto",
+    "Cynette, Jelly Drover",
+    "Deep Analysis",
+    "Desert of the Mindful",
+    "Displace",
+    "Eldrazi Skyspawner",
+    "Escape Tunnel",
+    "Essence Flux",
+    "Faerie Seer",
+    "Fountainport Bell",
+    "Frantic Search",
+    "Ghostly Flicker",
+    "Glimmerbell",
+    "Goldvein Pick",
+    "Harrier Strix",
+    "Haunted Cloak",
+    "Hidden Cataract",
+    "Hidden Grotto",
+    "High Tide",
+    "Imprisoned in the Moon",
+    "Into the Roil",
+    "Island",
+    "Lofty Denial",
+    "Lonely Sandbar",
+    "Lórien Revealed",
+    "Messenger Jays",
+    "Mind Stone",
+    "Mocking Sprite",
+    "Mulldrifter",
+    "Murmuring Mystic",
+    "Muse Drake",
+    "Mystic Sanctuary",
+    "Negate",
+    "Of One Mind",
+    "Opt",
+    "Ornithopter of Paradise",
+    "Peregrine Drake",
+    "Pestermite",
+    "Phantom Interference",
+    "Planar Incision",
+    "Ponder",
+    "Potioner's Trove",
+    "Preordain",
+    "Prescient Chimera",
+    "Prying Blade",
+    "Ravenform",
+    "Remote Isle",
+    "Retro-Mutation",
+    "Run Away Together",
+    "Siren's Ruse",
+    "Sky Diamond",
+    "Snap",
+    "Spaceshift",
+    "Spellstutter Sprite",
+    "Stitched Drake",
+    "Stockman, Mad Fly-entist",
+    "Stormbound Geist",
+    "Teferi's Time Twist",
+    "Thornwind Faeries",
+    "Thought Vessel",
+    "Thunder Drake",
+    "Warden of Evos Isle",
+    "Wayfarer's Bauble",
+    "Winged Words"
+  ],
+  "event": "Archidekt",
+  "date": "2026-08-21",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/9896162",
+  "mainboard": [
+    {
+      "name": "Aarakocra Sneak",
+      "count": 1
+    },
+    {
+      "name": "Advanced Stitchwing",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Augury Raven",
+      "count": 1
+    },
+    {
+      "name": "Blur",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Buzz Bots",
+      "count": 1
+    },
+    {
+      "name": "Campfire",
+      "count": 1
+    },
+    {
+      "name": "Capsize",
+      "count": 1
+    },
+    {
+      "name": "Captivating Cave",
+      "count": 1
+    },
+    {
+      "name": "Cave of Temptation",
+      "count": 1
+    },
+    {
+      "name": "Cloud of Faeries",
+      "count": 1
+    },
+    {
+      "name": "Cloudfin Raptor",
+      "count": 1
+    },
+    {
+      "name": "Conduit Pylons",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Crystal Grotto",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Mindful",
+      "count": 1
+    },
+    {
+      "name": "Displace",
+      "count": 1
+    },
+    {
+      "name": "Eldrazi Skyspawner",
+      "count": 1
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Essence Flux",
+      "count": 1
+    },
+    {
+      "name": "Faerie Seer",
+      "count": 1
+    },
+    {
+      "name": "Fountainport Bell",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Glimmerbell",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Harrier Strix",
+      "count": 1
+    },
+    {
+      "name": "Haunted Cloak",
+      "count": 1
+    },
+    {
+      "name": "Hidden Cataract",
+      "count": 1
+    },
+    {
+      "name": "Hidden Grotto",
+      "count": 1
+    },
+    {
+      "name": "High Tide",
+      "count": 1
+    },
+    {
+      "name": "Imprisoned in the Moon",
+      "count": 1
+    },
+    {
+      "name": "Into the Roil",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 21
+    },
+    {
+      "name": "Lofty Denial",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Messenger Jays",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mocking Sprite",
+      "count": 1
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 1
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 1
+    },
+    {
+      "name": "Muse Drake",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Of One Mind",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Peregrine Drake",
+      "count": 1
+    },
+    {
+      "name": "Pestermite",
+      "count": 1
+    },
+    {
+      "name": "Phantom Interference",
+      "count": 1
+    },
+    {
+      "name": "Planar Incision",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Potioner's Trove",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Prescient Chimera",
+      "count": 1
+    },
+    {
+      "name": "Prying Blade",
+      "count": 1
+    },
+    {
+      "name": "Ravenform",
+      "count": 1
+    },
+    {
+      "name": "Remote Isle",
+      "count": 1
+    },
+    {
+      "name": "Retro-Mutation",
+      "count": 1
+    },
+    {
+      "name": "Run Away Together",
+      "count": 1
+    },
+    {
+      "name": "Siren's Ruse",
+      "count": 1
+    },
+    {
+      "name": "Sky Diamond",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Spaceshift",
+      "count": 1
+    },
+    {
+      "name": "Spellstutter Sprite",
+      "count": 1
+    },
+    {
+      "name": "Stitched Drake",
+      "count": 1
+    },
+    {
+      "name": "Stockman, Mad Fly-entist",
+      "count": 1
+    },
+    {
+      "name": "Stormbound Geist",
+      "count": 1
+    },
+    {
+      "name": "Teferi's Time Twist",
+      "count": 1
+    },
+    {
+      "name": "Thornwind Faeries",
+      "count": 1
+    },
+    {
+      "name": "Thought Vessel",
+      "count": 1
+    },
+    {
+      "name": "Thunder Drake",
+      "count": 1
+    },
+    {
+      "name": "Warden of Evos Isle",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Winged Words",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Cynette, Jelly Drover",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Blink",
+    "by marin04"
+  ],
+  "hash": "4a1708ae49813b41",
+  "viewCount": 1592,
+  "manaProfile": {
+    "colors": [
+      "U"
+    ],
+    "pipCounts": {
+      "U": 63
+    },
+    "sourceCounts": {
+      "U": 26
+    },
+    "landCount": 32,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 21
+      },
+      {
+        "name": "Captivating Cave",
+        "count": 1
+      },
+      {
+        "name": "Cave of Temptation",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 79,
+      "totalCardCount": 79,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Advanced Stitchwing"
+}

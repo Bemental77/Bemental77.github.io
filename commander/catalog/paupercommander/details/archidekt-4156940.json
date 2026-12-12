@@ -1,0 +1,447 @@
+{
+  "id": "archidekt-4156940",
+  "format": "paupercommander",
+  "name": "pEDH - Azorius Artifacts",
+  "archetype": "pEDH - Azorius Artifacts",
+  "colors": [
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aether Spellbomb",
+    "Aethersnipe",
+    "Ancient Den",
+    "Archaeomender",
+    "Armguard Familiar",
+    "Artificer's Assistant",
+    "Azorius Chancery",
+    "Azorius Guildgate",
+    "Azorius Signet",
+    "Brainstorm",
+    "Bronze Walrus",
+    "Chrome Courier",
+    "Clowning Around",
+    "Command Tower",
+    "Crashing Drawbridge",
+    "Darksteel Citadel",
+    "Depths of Desire",
+    "Destroy Evil",
+    "Disempower",
+    "Dispeller's Capsule",
+    "Dream Cache",
+    "Etherium Sculptor",
+    "Etherium Spinner",
+    "Ethersworn Shieldmage",
+    "Ethersworn Sphinx",
+    "Faerie Mechanist",
+    "Fellwar Stone",
+    "Fieldmist Borderpost",
+    "Foundry Inspector",
+    "Geistwave",
+    "Gilded Pinions",
+    "Glassdust Hulk",
+    "Gold Myr",
+    "Golem Foundry",
+    "Hard Evidence",
+    "Island",
+    "Late to Dinner",
+    "Maelstrom Colossus",
+    "Malcator's Watcher",
+    "Marching Duodrone",
+    "Mind Stone",
+    "Minimus Containment",
+    "Mirrorshell Crab",
+    "Moonsnare Prototype",
+    "Myr Retriever",
+    "Ornithopter of Paradise",
+    "Pirate's Prize",
+    "Plains",
+    "Prismatic Lens",
+    "Razortide Bridge",
+    "Relic of Progenitus",
+    "Resculpt",
+    "Rush of Knowledge",
+    "Sanctum Gargoyle",
+    "Seal of Removal",
+    "Seat of the Synod",
+    "Serum Visions",
+    "Silver Myr",
+    "Sisay's Ring",
+    "Skyscanner",
+    "Snap",
+    "Sojourner's Companion",
+    "Stern Lesson",
+    "Survive the Night",
+    "Syphon Essence",
+    "Telling Time",
+    "Thoughtcast",
+    "Thraben Inspector",
+    "Tranquil Cove",
+    "Trinket Mage",
+    "Unstable Obelisk",
+    "Vedalken Engineer",
+    "Weakstone's Subjugation",
+    "Wizard Replica",
+    "Workshop Assistant"
+  ],
+  "event": "Archidekt",
+  "date": "2023-03-16",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4156940",
+  "mainboard": [
+    {
+      "name": "Aether Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Aethersnipe",
+      "count": 1
+    },
+    {
+      "name": "Ancient Den",
+      "count": 1
+    },
+    {
+      "name": "Archaeomender",
+      "count": 1
+    },
+    {
+      "name": "Armguard Familiar",
+      "count": 1
+    },
+    {
+      "name": "Artificer's Assistant",
+      "count": 1
+    },
+    {
+      "name": "Azorius Chancery",
+      "count": 1
+    },
+    {
+      "name": "Azorius Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Azorius Signet",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Bronze Walrus",
+      "count": 1
+    },
+    {
+      "name": "Chrome Courier",
+      "count": 1
+    },
+    {
+      "name": "Clowning Around",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Crashing Drawbridge",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Depths of Desire",
+      "count": 1
+    },
+    {
+      "name": "Destroy Evil",
+      "count": 1
+    },
+    {
+      "name": "Disempower",
+      "count": 1
+    },
+    {
+      "name": "Dispeller's Capsule",
+      "count": 1
+    },
+    {
+      "name": "Dream Cache",
+      "count": 1
+    },
+    {
+      "name": "Etherium Sculptor",
+      "count": 1
+    },
+    {
+      "name": "Etherium Spinner",
+      "count": 1
+    },
+    {
+      "name": "Ethersworn Shieldmage",
+      "count": 1
+    },
+    {
+      "name": "Faerie Mechanist",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Fieldmist Borderpost",
+      "count": 1
+    },
+    {
+      "name": "Foundry Inspector",
+      "count": 1
+    },
+    {
+      "name": "Geistwave",
+      "count": 1
+    },
+    {
+      "name": "Gilded Pinions",
+      "count": 1
+    },
+    {
+      "name": "Glassdust Hulk",
+      "count": 1
+    },
+    {
+      "name": "Gold Myr",
+      "count": 1
+    },
+    {
+      "name": "Golem Foundry",
+      "count": 1
+    },
+    {
+      "name": "Hard Evidence",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 17
+    },
+    {
+      "name": "Late to Dinner",
+      "count": 1
+    },
+    {
+      "name": "Maelstrom Colossus",
+      "count": 1
+    },
+    {
+      "name": "Malcator's Watcher",
+      "count": 1
+    },
+    {
+      "name": "Marching Duodrone",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Minimus Containment",
+      "count": 1
+    },
+    {
+      "name": "Mirrorshell Crab",
+      "count": 1
+    },
+    {
+      "name": "Moonsnare Prototype",
+      "count": 1
+    },
+    {
+      "name": "Myr Retriever",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Pirate's Prize",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 10
+    },
+    {
+      "name": "Prismatic Lens",
+      "count": 1
+    },
+    {
+      "name": "Razortide Bridge",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 1
+    },
+    {
+      "name": "Resculpt",
+      "count": 1
+    },
+    {
+      "name": "Rush of Knowledge",
+      "count": 1
+    },
+    {
+      "name": "Sanctum Gargoyle",
+      "count": 1
+    },
+    {
+      "name": "Seal of Removal",
+      "count": 1
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 1
+    },
+    {
+      "name": "Serum Visions",
+      "count": 1
+    },
+    {
+      "name": "Silver Myr",
+      "count": 1
+    },
+    {
+      "name": "Sisay's Ring",
+      "count": 1
+    },
+    {
+      "name": "Skyscanner",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Sojourner's Companion",
+      "count": 1
+    },
+    {
+      "name": "Stern Lesson",
+      "count": 1
+    },
+    {
+      "name": "Survive the Night",
+      "count": 1
+    },
+    {
+      "name": "Syphon Essence",
+      "count": 1
+    },
+    {
+      "name": "Telling Time",
+      "count": 1
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 1
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Cove",
+      "count": 1
+    },
+    {
+      "name": "Trinket Mage",
+      "count": 1
+    },
+    {
+      "name": "Unstable Obelisk",
+      "count": 1
+    },
+    {
+      "name": "Vedalken Engineer",
+      "count": 1
+    },
+    {
+      "name": "Weakstone's Subjugation",
+      "count": 1
+    },
+    {
+      "name": "Wizard Replica",
+      "count": 1
+    },
+    {
+      "name": "Workshop Assistant",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Ethersworn Sphinx",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by D-World"
+  ],
+  "hash": "31fc867e8fa3072d",
+  "viewCount": 1166,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 33,
+      "W": 13
+    },
+    "sourceCounts": {
+      "W": 15,
+      "U": 22,
+      "C": 1
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 17
+      },
+      {
+        "name": "Plains",
+        "count": 10
+      },
+      {
+        "name": "Ancient Den",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 74,
+      "totalCardCount": 74,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Maelstrom Colossus"
+}

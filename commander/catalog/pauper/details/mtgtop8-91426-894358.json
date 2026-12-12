@@ -1,0 +1,210 @@
+{
+  "id": "mtgtop8-91426-894358",
+  "format": "pauper",
+  "name": "Snow Jeskai Ephemerate",
+  "archetype": "Snow Jeskai Ephemerate",
+  "colors": [
+    "C",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Archaeomancer",
+    "Augur of Bolas",
+    "Behold the Multiverse",
+    "Bender's Waterskin",
+    "Breath Weapon",
+    "Counterspell",
+    "Dispel",
+    "Envelop",
+    "Ephemerate",
+    "Glacial Floodplain",
+    "Hydroblast",
+    "Lórien Revealed",
+    "Mulldrifter",
+    "Murmuring Mystic",
+    "Perilous Landscape",
+    "Preordain",
+    "Pyroblast",
+    "Ride's End",
+    "Skred",
+    "Snow-Covered Island",
+    "Snow-Covered Mountain",
+    "Snow-Covered Plains",
+    "Stonehorn Dignitary",
+    "Suplex",
+    "Union of the Third Path",
+    "Vandalblast",
+    "Volatile Fjord"
+  ],
+  "event": "Lega Genova - Autumn Season @ Arcadia (Genova, Italy)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91426&d=894358&f=PAU",
+  "mainboard": [
+    {
+      "name": "Archaeomancer",
+      "count": 2
+    },
+    {
+      "name": "Augur of Bolas",
+      "count": 4
+    },
+    {
+      "name": "Behold the Multiverse",
+      "count": 1
+    },
+    {
+      "name": "Bender's Waterskin",
+      "count": 3
+    },
+    {
+      "name": "Counterspell",
+      "count": 4
+    },
+    {
+      "name": "Dispel",
+      "count": 2
+    },
+    {
+      "name": "Ephemerate",
+      "count": 3
+    },
+    {
+      "name": "Glacial Floodplain",
+      "count": 2
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 4
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 3
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 2
+    },
+    {
+      "name": "Perilous Landscape",
+      "count": 4
+    },
+    {
+      "name": "Preordain",
+      "count": 4
+    },
+    {
+      "name": "Ride's End",
+      "count": 2
+    },
+    {
+      "name": "Skred",
+      "count": 4
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 7
+    },
+    {
+      "name": "Snow-Covered Mountain",
+      "count": 2
+    },
+    {
+      "name": "Snow-Covered Plains",
+      "count": 2
+    },
+    {
+      "name": "Suplex",
+      "count": 1
+    },
+    {
+      "name": "Union of the Third Path",
+      "count": 2
+    },
+    {
+      "name": "Volatile Fjord",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Breath Weapon",
+      "count": 2
+    },
+    {
+      "name": "Envelop",
+      "count": 2
+    },
+    {
+      "name": "Hydroblast",
+      "count": 3
+    },
+    {
+      "name": "Pyroblast",
+      "count": 3
+    },
+    {
+      "name": "Stonehorn Dignitary",
+      "count": 2
+    },
+    {
+      "name": "Vandalblast",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "b2a64bde8cd86961",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 36,
+      "W": 7,
+      "R": 5
+    },
+    "sourceCounts": {
+      "U": 11,
+      "W": 4,
+      "C": 4,
+      "R": 4
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Island",
+        "count": 7
+      },
+      {
+        "name": "Perilous Landscape",
+        "count": 4
+      },
+      {
+        "name": "Glacial Floodplain",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lórien Revealed"
+}

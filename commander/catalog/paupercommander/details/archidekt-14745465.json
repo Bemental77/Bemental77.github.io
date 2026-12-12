@@ -1,0 +1,454 @@
+{
+  "id": "archidekt-14745465",
+  "format": "paupercommander",
+  "name": "SP//dr, Piloted by Peni - Counters, Equipment, and Auras",
+  "archetype": "SP//dr, Piloted by Peni - Counters, Equipment, and Auras",
+  "colors": [
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aeronaut's Wings",
+    "Ainok Bond-Kin",
+    "Akroan Skyguard",
+    "All That Glitters",
+    "Amass the Components",
+    "Angelic Edict",
+    "Angelic Gift",
+    "Angelic Intervention",
+    "Aqueous Form",
+    "Arcane Flight",
+    "Aven Surveyor",
+    "Azorius Chancery",
+    "Azorius Guildgate",
+    "Azorius Signet",
+    "Backup Agent",
+    "Basri's Acolyte",
+    "Battlefield Improvisation",
+    "Bewitching Leechcraft",
+    "Bladed Pinions",
+    "Brainstorm",
+    "Cancel",
+    "Cartouche of Knowledge",
+    "Cartouche of Solidarity",
+    "Celebrity Fencer",
+    "Ceremonial Knife",
+    "Citadel Gate",
+    "Cloak of Mists",
+    "Cloudbound Moogle",
+    "Codespell Cleric",
+    "Combat Tutorial",
+    "Compulsive Research",
+    "Deep Analysis",
+    "Eel Umbra",
+    "Encrust",
+    "Expanded Anatomy",
+    "Explorer's Scope",
+    "Felidar Savior",
+    "Fleetfeather Sandals",
+    "Fleeting Flight",
+    "Frantic Search",
+    "Gavony Silversmith",
+    "Gilded Pinions",
+    "Gold Pan",
+    "Goldvein Pick",
+    "Greatsword of Tyr",
+    "Haunted Cloak",
+    "Helium Squirter",
+    "Hyena Umbra",
+    "Idyllic Beachfront",
+    "Into the Roil",
+    "Iona's Judgment",
+    "Island",
+    "Journey to Nowhere",
+    "Kitesail Apprentice",
+    "Knighted Myr",
+    "Lonely Sandbar",
+    "Mandibular Kite",
+    "Mind Stone",
+    "Mulldrifter",
+    "Neurok Stealthsuit",
+    "Ocular Halo",
+    "Opal Palace",
+    "Paladin's Arms",
+    "Plains",
+    "Prying Blade",
+    "Rewind",
+    "SP//dr, Piloted by Peni",
+    "Sea Gate",
+    "Secluded Steppe",
+    "Sisay's Ring",
+    "Skybridge Towers",
+    "Squad Captain",
+    "Terramorphic Expanse",
+    "Thriving Heath",
+    "Thriving Isle",
+    "Wayfarer's Bauble",
+    "Whispersilk Cloak"
+  ],
+  "event": "Archidekt",
+  "date": "2025-07-24",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/14745465",
+  "mainboard": [
+    {
+      "name": "Aeronaut's Wings",
+      "count": 1
+    },
+    {
+      "name": "Ainok Bond-Kin",
+      "count": 1
+    },
+    {
+      "name": "Akroan Skyguard",
+      "count": 1
+    },
+    {
+      "name": "All That Glitters",
+      "count": 1
+    },
+    {
+      "name": "Amass the Components",
+      "count": 1
+    },
+    {
+      "name": "Angelic Edict",
+      "count": 1
+    },
+    {
+      "name": "Angelic Gift",
+      "count": 1
+    },
+    {
+      "name": "Angelic Intervention",
+      "count": 1
+    },
+    {
+      "name": "Aqueous Form",
+      "count": 1
+    },
+    {
+      "name": "Arcane Flight",
+      "count": 1
+    },
+    {
+      "name": "Aven Surveyor",
+      "count": 1
+    },
+    {
+      "name": "Azorius Chancery",
+      "count": 1
+    },
+    {
+      "name": "Azorius Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Azorius Signet",
+      "count": 1
+    },
+    {
+      "name": "Backup Agent",
+      "count": 1
+    },
+    {
+      "name": "Basri's Acolyte",
+      "count": 1
+    },
+    {
+      "name": "Battlefield Improvisation",
+      "count": 1
+    },
+    {
+      "name": "Bewitching Leechcraft",
+      "count": 1
+    },
+    {
+      "name": "Bladed Pinions",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Cancel",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Knowledge",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Solidarity",
+      "count": 1
+    },
+    {
+      "name": "Celebrity Fencer",
+      "count": 1
+    },
+    {
+      "name": "Ceremonial Knife",
+      "count": 1
+    },
+    {
+      "name": "Citadel Gate",
+      "count": 1
+    },
+    {
+      "name": "Cloak of Mists",
+      "count": 1
+    },
+    {
+      "name": "Cloudbound Moogle",
+      "count": 1
+    },
+    {
+      "name": "Codespell Cleric",
+      "count": 1
+    },
+    {
+      "name": "Combat Tutorial",
+      "count": 1
+    },
+    {
+      "name": "Compulsive Research",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Eel Umbra",
+      "count": 1
+    },
+    {
+      "name": "Encrust",
+      "count": 1
+    },
+    {
+      "name": "Expanded Anatomy",
+      "count": 1
+    },
+    {
+      "name": "Explorer's Scope",
+      "count": 1
+    },
+    {
+      "name": "Felidar Savior",
+      "count": 1
+    },
+    {
+      "name": "Fleetfeather Sandals",
+      "count": 1
+    },
+    {
+      "name": "Fleeting Flight",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Gavony Silversmith",
+      "count": 1
+    },
+    {
+      "name": "Gilded Pinions",
+      "count": 1
+    },
+    {
+      "name": "Gold Pan",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Greatsword of Tyr",
+      "count": 1
+    },
+    {
+      "name": "Haunted Cloak",
+      "count": 1
+    },
+    {
+      "name": "Helium Squirter",
+      "count": 1
+    },
+    {
+      "name": "Hyena Umbra",
+      "count": 1
+    },
+    {
+      "name": "Idyllic Beachfront",
+      "count": 1
+    },
+    {
+      "name": "Into the Roil",
+      "count": 1
+    },
+    {
+      "name": "Iona's Judgment",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 11
+    },
+    {
+      "name": "Journey to Nowhere",
+      "count": 1
+    },
+    {
+      "name": "Kitesail Apprentice",
+      "count": 1
+    },
+    {
+      "name": "Knighted Myr",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Mandibular Kite",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 1
+    },
+    {
+      "name": "Neurok Stealthsuit",
+      "count": 1
+    },
+    {
+      "name": "Ocular Halo",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Paladin's Arms",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 14
+    },
+    {
+      "name": "Prying Blade",
+      "count": 1
+    },
+    {
+      "name": "Rewind",
+      "count": 1
+    },
+    {
+      "name": "Sea Gate",
+      "count": 1
+    },
+    {
+      "name": "Secluded Steppe",
+      "count": 1
+    },
+    {
+      "name": "Sisay's Ring",
+      "count": 1
+    },
+    {
+      "name": "Skybridge Towers",
+      "count": 1
+    },
+    {
+      "name": "Squad Captain",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thriving Heath",
+      "count": 1
+    },
+    {
+      "name": "Thriving Isle",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "SP//dr, Piloted by Peni",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by GeneralOfPaper"
+  ],
+  "hash": "de59509c71145056",
+  "viewCount": 1190,
+  "manaProfile": {
+    "colors": [
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 27,
+      "U": 24
+    },
+    "sourceCounts": {
+      "U": 16,
+      "W": 19
+    },
+    "landCount": 37,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 14
+      },
+      {
+        "name": "Island",
+        "count": 11
+      },
+      {
+        "name": "Azorius Chancery",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 76,
+      "totalCardCount": 76,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Angelic Edict"
+}

@@ -1,0 +1,447 @@
+{
+  "id": "archidekt-3758028",
+  "format": "paupercommander",
+  "name": "Battery Bearer PDH",
+  "archetype": "Battery Bearer PDH",
+  "colors": [
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Accomplished Automaton",
+    "Acorn Harvest",
+    "Aether Spellbomb",
+    "Aradara Express",
+    "Arcane Denial",
+    "Arcane Signet",
+    "Archaeomender",
+    "Ash Barrens",
+    "Augur of Bolas",
+    "Aviation Pioneer",
+    "Azure Fleet Admiral",
+    "Battery Bearer",
+    "Boulderbranch Golem",
+    "Brainstorm",
+    "Brokers Hideout",
+    "Call the Scions",
+    "Chardalyn Dragon",
+    "Chatter of the Squirrel",
+    "Chatterstorm",
+    "Chromatic Star",
+    "Cloud of Faeries",
+    "Command Tower",
+    "Compulsive Research",
+    "Coral Barrier",
+    "Counterspell",
+    "Crashing Drawbridge",
+    "Cultivate",
+    "Depth Charge Colossus",
+    "Eldrazi Skyspawner",
+    "Etherium Sculptor",
+    "Etherium Spinner",
+    "Evolving Wilds",
+    "Expedition Map",
+    "Fall from Favor",
+    "Forest",
+    "Foundry Inspector",
+    "Golden Egg",
+    "Golem Foundry",
+    "Horizon Spellbomb",
+    "Island",
+    "Kenku Artificer",
+    "Kodama's Reach",
+    "Lead the Stampede",
+    "Lembas",
+    "Lumengrid Gargoyle",
+    "Maelstrom Colossus",
+    "Mind Stone",
+    "Mirran Spy",
+    "Mirrorshell Crab",
+    "Myr Enforcer",
+    "Myr Retriever",
+    "Opt",
+    "Pardic Wanderer",
+    "Prophet of the Peak",
+    "Prophetic Prism",
+    "Pulse of Murasa",
+    "Quandrix Campus",
+    "Razorfield Rhino",
+    "Silver Raven",
+    "Simic Growth Chamber",
+    "Simic Guildgate",
+    "Simic Signet",
+    "Skyswimmer Koi",
+    "Sleight of Hand",
+    "Sojourner's Companion",
+    "Spire Golem",
+    "Staunch Throneguard",
+    "Steelfin Whale",
+    "Tangle Golem",
+    "Tanglepool Bridge",
+    "Terramorphic Expanse",
+    "Thornwood Falls",
+    "Thundering Tanadon",
+    "Thundersteel Colossus",
+    "Woodland Stream"
+  ],
+  "event": "Archidekt",
+  "date": "2024-01-13",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/3758028",
+  "mainboard": [
+    {
+      "name": "Accomplished Automaton",
+      "count": 1
+    },
+    {
+      "name": "Acorn Harvest",
+      "count": 1
+    },
+    {
+      "name": "Aether Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Aradara Express",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archaeomender",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Augur of Bolas",
+      "count": 1
+    },
+    {
+      "name": "Aviation Pioneer",
+      "count": 1
+    },
+    {
+      "name": "Azure Fleet Admiral",
+      "count": 1
+    },
+    {
+      "name": "Boulderbranch Golem",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Brokers Hideout",
+      "count": 1
+    },
+    {
+      "name": "Call the Scions",
+      "count": 1
+    },
+    {
+      "name": "Chardalyn Dragon",
+      "count": 1
+    },
+    {
+      "name": "Chatter of the Squirrel",
+      "count": 1
+    },
+    {
+      "name": "Chatterstorm",
+      "count": 1
+    },
+    {
+      "name": "Chromatic Star",
+      "count": 1
+    },
+    {
+      "name": "Cloud of Faeries",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Compulsive Research",
+      "count": 1
+    },
+    {
+      "name": "Coral Barrier",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Crashing Drawbridge",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Depth Charge Colossus",
+      "count": 1
+    },
+    {
+      "name": "Eldrazi Skyspawner",
+      "count": 1
+    },
+    {
+      "name": "Etherium Sculptor",
+      "count": 1
+    },
+    {
+      "name": "Etherium Spinner",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Expedition Map",
+      "count": 1
+    },
+    {
+      "name": "Fall from Favor",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 13
+    },
+    {
+      "name": "Foundry Inspector",
+      "count": 1
+    },
+    {
+      "name": "Golden Egg",
+      "count": 1
+    },
+    {
+      "name": "Golem Foundry",
+      "count": 1
+    },
+    {
+      "name": "Horizon Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 14
+    },
+    {
+      "name": "Kenku Artificer",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Lead the Stampede",
+      "count": 1
+    },
+    {
+      "name": "Lembas",
+      "count": 1
+    },
+    {
+      "name": "Lumengrid Gargoyle",
+      "count": 1
+    },
+    {
+      "name": "Maelstrom Colossus",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mirran Spy",
+      "count": 1
+    },
+    {
+      "name": "Mirrorshell Crab",
+      "count": 1
+    },
+    {
+      "name": "Myr Enforcer",
+      "count": 1
+    },
+    {
+      "name": "Myr Retriever",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 1
+    },
+    {
+      "name": "Pardic Wanderer",
+      "count": 1
+    },
+    {
+      "name": "Prophet of the Peak",
+      "count": 1
+    },
+    {
+      "name": "Prophetic Prism",
+      "count": 1
+    },
+    {
+      "name": "Pulse of Murasa",
+      "count": 1
+    },
+    {
+      "name": "Quandrix Campus",
+      "count": 1
+    },
+    {
+      "name": "Razorfield Rhino",
+      "count": 1
+    },
+    {
+      "name": "Silver Raven",
+      "count": 1
+    },
+    {
+      "name": "Simic Growth Chamber",
+      "count": 1
+    },
+    {
+      "name": "Simic Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Simic Signet",
+      "count": 1
+    },
+    {
+      "name": "Skyswimmer Koi",
+      "count": 1
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 1
+    },
+    {
+      "name": "Sojourner's Companion",
+      "count": 1
+    },
+    {
+      "name": "Spire Golem",
+      "count": 1
+    },
+    {
+      "name": "Staunch Throneguard",
+      "count": 1
+    },
+    {
+      "name": "Steelfin Whale",
+      "count": 1
+    },
+    {
+      "name": "Tangle Golem",
+      "count": 1
+    },
+    {
+      "name": "Tanglepool Bridge",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thornwood Falls",
+      "count": 1
+    },
+    {
+      "name": "Thundering Tanadon",
+      "count": 1
+    },
+    {
+      "name": "Thundersteel Colossus",
+      "count": 1
+    },
+    {
+      "name": "Woodland Stream",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Battery Bearer",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by SwankyFlea"
+  ],
+  "hash": "23ff3eb0a0e8203b",
+  "viewCount": 1079,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 10,
+      "U": 24
+    },
+    "sourceCounts": {
+      "C": 1,
+      "G": 19,
+      "U": 20
+    },
+    "landCount": 38,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 14
+      },
+      {
+        "name": "Forest",
+        "count": 13
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 74,
+      "totalCardCount": 74,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Depth Charge Colossus"
+}

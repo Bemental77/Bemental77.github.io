@@ -1,0 +1,314 @@
+{
+  "id": "mtgtop8-89768-881276",
+  "format": "vintage",
+  "name": "Reanimator",
+  "archetype": "Reanimator",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrupt Decay",
+    "Ancestral Recall",
+    "Animate Dead",
+    "Archon of Cruelty",
+    "Atraxa, Grand Unifier",
+    "Barrowgoyf",
+    "Bayou",
+    "Black Lotus",
+    "Bloodstained Mire",
+    "Brainstorm",
+    "Collector Ouphe",
+    "Consign to Memory",
+    "Demonic Consultation",
+    "Demonic Tutor",
+    "Emperor of Bones",
+    "Entomb",
+    "Fatal Push",
+    "Force of Negation",
+    "Force of Will",
+    "Herald of Eternal Dawn",
+    "Into the Flood Maw",
+    "Long Goodbye",
+    "Lotus Petal",
+    "Marsh Flats",
+    "Mental Misstep",
+    "Mindbreak Trap",
+    "Misdirection",
+    "Mistrise Village",
+    "Mox Jet",
+    "Mox Sapphire",
+    "Null Rod",
+    "Orcish Bowmasters",
+    "Pithing Needle",
+    "Psychic Frog",
+    "Reanimate",
+    "Show and Tell",
+    "Sink into Stupor",
+    "Strip Mine",
+    "Swamp",
+    "Time Walk",
+    "Undercity Sewers",
+    "Underground Mortuary",
+    "Underground Sea",
+    "Vampiric Tutor",
+    "Verdant Catacombs"
+  ],
+  "event": "Valley Forge 2026 - $5k @ Excalibur Events (King of Prussia, PA)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89768&d=881276&f=VI",
+  "mainboard": [
+    {
+      "name": "Ancestral Recall",
+      "count": 1
+    },
+    {
+      "name": "Animate Dead",
+      "count": 1
+    },
+    {
+      "name": "Archon of Cruelty",
+      "count": 1
+    },
+    {
+      "name": "Atraxa, Grand Unifier",
+      "count": 2
+    },
+    {
+      "name": "Bayou",
+      "count": 1
+    },
+    {
+      "name": "Black Lotus",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 2
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Collector Ouphe",
+      "count": 1
+    },
+    {
+      "name": "Demonic Consultation",
+      "count": 1
+    },
+    {
+      "name": "Demonic Tutor",
+      "count": 1
+    },
+    {
+      "name": "Emperor of Bones",
+      "count": 1
+    },
+    {
+      "name": "Entomb",
+      "count": 4
+    },
+    {
+      "name": "Force of Negation",
+      "count": 3
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Long Goodbye",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 2
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 3
+    },
+    {
+      "name": "Misdirection",
+      "count": 1
+    },
+    {
+      "name": "Mistrise Village",
+      "count": 3
+    },
+    {
+      "name": "Mox Jet",
+      "count": 1
+    },
+    {
+      "name": "Mox Sapphire",
+      "count": 1
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 1
+    },
+    {
+      "name": "Psychic Frog",
+      "count": 4
+    },
+    {
+      "name": "Reanimate",
+      "count": 4
+    },
+    {
+      "name": "Show and Tell",
+      "count": 1
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 1
+    },
+    {
+      "name": "Strip Mine",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Time Walk",
+      "count": 1
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Underground Mortuary",
+      "count": 1
+    },
+    {
+      "name": "Underground Sea",
+      "count": 2
+    },
+    {
+      "name": "Vampiric Tutor",
+      "count": 1
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrupt Decay",
+      "count": 2
+    },
+    {
+      "name": "Barrowgoyf",
+      "count": 2
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 1
+    },
+    {
+      "name": "Fatal Push",
+      "count": 2
+    },
+    {
+      "name": "Herald of Eternal Dawn",
+      "count": 1
+    },
+    {
+      "name": "Into the Flood Maw",
+      "count": 2
+    },
+    {
+      "name": "Null Rod",
+      "count": 1
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 2
+    },
+    {
+      "name": "Show and Tell",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "a120b6c40794df9e",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 23,
+      "G": 3,
+      "W": 2,
+      "U": 33
+    },
+    "sourceCounts": {
+      "B": 6,
+      "G": 2,
+      "U": 6,
+      "C": 1
+    },
+    "landCount": 16,
+    "predominantColors": [
+      "B",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mistrise Village",
+        "count": 3
+      },
+      {
+        "name": "Bloodstained Mire",
+        "count": 2
+      },
+      {
+        "name": "Marsh Flats",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 32,
+      "totalCardCount": 37,
+      "unresolvedCardNames": [
+        "Ancestral Recall",
+        "Black Lotus",
+        "Mox Jet",
+        "Mox Sapphire",
+        "Time Walk"
+      ],
+      "complete": false
+    }
+  },
+  "artCard": "Archon of Cruelty"
+}

@@ -1,0 +1,223 @@
+{
+  "id": "mtgtop8-91406-894214",
+  "format": "pioneer",
+  "name": "Izzet Control",
+  "archetype": "Izzet Control",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Abandon Attachments",
+    "Academic Dispute",
+    "Accumulate Wisdom",
+    "Annul",
+    "Boomerang Basics",
+    "Combustion Technique",
+    "Consider",
+    "Firebending Lesson",
+    "Iroh's Demonstration",
+    "Island",
+    "It'll Quench Ya!",
+    "Kitsa, Otterball Elite",
+    "Mountain",
+    "Mutavault",
+    "Octopus Form",
+    "Price of Freedom",
+    "Retraction Helix",
+    "Shadowspear",
+    "Soul-Guide Lantern",
+    "Spirebluff Canal",
+    "Steam Vents",
+    "Storm's Wrath",
+    "Stormchaser's Talent",
+    "This Town Ain't Big Enough",
+    "Unable to Scream",
+    "Valley Floodcaller"
+  ],
+  "event": "Event @ Yaroslavl MTG (Russia)",
+  "date": "2026-09-26",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91406&d=894214&f=PI",
+  "mainboard": [
+    {
+      "name": "Abandon Attachments",
+      "count": 2
+    },
+    {
+      "name": "Academic Dispute",
+      "count": 4
+    },
+    {
+      "name": "Accumulate Wisdom",
+      "count": 3
+    },
+    {
+      "name": "Boomerang Basics",
+      "count": 3
+    },
+    {
+      "name": "Combustion Technique",
+      "count": 3
+    },
+    {
+      "name": "Consider",
+      "count": 3
+    },
+    {
+      "name": "Firebending Lesson",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 7
+    },
+    {
+      "name": "It'll Quench Ya!",
+      "count": 2
+    },
+    {
+      "name": "Kitsa, Otterball Elite",
+      "count": 3
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Mutavault",
+      "count": 2
+    },
+    {
+      "name": "Octopus Form",
+      "count": 1
+    },
+    {
+      "name": "Retraction Helix",
+      "count": 3
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Stormchaser's Talent",
+      "count": 4
+    },
+    {
+      "name": "This Town Ain't Big Enough",
+      "count": 4
+    },
+    {
+      "name": "Valley Floodcaller",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Accumulate Wisdom",
+      "count": 1
+    },
+    {
+      "name": "Annul",
+      "count": 2
+    },
+    {
+      "name": "Boomerang Basics",
+      "count": 1
+    },
+    {
+      "name": "Combustion Technique",
+      "count": 1
+    },
+    {
+      "name": "Iroh's Demonstration",
+      "count": 1
+    },
+    {
+      "name": "It'll Quench Ya!",
+      "count": 1
+    },
+    {
+      "name": "Octopus Form",
+      "count": 1
+    },
+    {
+      "name": "Price of Freedom",
+      "count": 1
+    },
+    {
+      "name": "Shadowspear",
+      "count": 1
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    },
+    {
+      "name": "Storm's Wrath",
+      "count": 1
+    },
+    {
+      "name": "Unable to Scream",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "b7f69e422ac11d59",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 32,
+      "R": 12
+    },
+    "sourceCounts": {
+      "U": 15,
+      "R": 9,
+      "C": 2
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 7
+      },
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      },
+      {
+        "name": "Steam Vents",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "This Town Ain't Big Enough"
+}

@@ -1,0 +1,224 @@
+{
+  "id": "mtgtop8-91390-894099",
+  "format": "pauper",
+  "name": "Dimir Control",
+  "archetype": "Dimir Control",
+  "colors": [
+    "B",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Annul",
+    "Baleful Strix",
+    "Blood Fountain",
+    "Blue Elemental Blast",
+    "Bojuka Bog",
+    "Cast Down",
+    "Contaminated Aquifer",
+    "Counterspell",
+    "Cut Down",
+    "Dispel",
+    "Faerie Seer",
+    "Island",
+    "Lórien Revealed",
+    "Mistvault Bridge",
+    "Moon-Circuit Hacker",
+    "Mukotai Ambusher",
+    "Nihil Spellbomb",
+    "Ninja of the Deep Hours",
+    "Refurbished Familiar",
+    "Relic of Progenitus",
+    "Seat of the Synod",
+    "Snuff Out",
+    "Spellstutter Sprite",
+    "Spreading Seas",
+    "Suffocating Fumes",
+    "Swamp",
+    "Thorn of the Black Rose",
+    "Tithing Blade",
+    "Trinket Mage",
+    "Vault of Whispers",
+    "Viridian Longbow"
+  ],
+  "event": "Bugbugan sa Endstep #1 @ Endstep",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91390&d=894099&f=PAU",
+  "mainboard": [
+    {
+      "name": "Baleful Strix",
+      "count": 4
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 3
+    },
+    {
+      "name": "Contaminated Aquifer",
+      "count": 2
+    },
+    {
+      "name": "Counterspell",
+      "count": 4
+    },
+    {
+      "name": "Faerie Seer",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 4
+    },
+    {
+      "name": "Mistvault Bridge",
+      "count": 4
+    },
+    {
+      "name": "Moon-Circuit Hacker",
+      "count": 3
+    },
+    {
+      "name": "Mukotai Ambusher",
+      "count": 2
+    },
+    {
+      "name": "Ninja of the Deep Hours",
+      "count": 4
+    },
+    {
+      "name": "Refurbished Familiar",
+      "count": 4
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 4
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Spellstutter Sprite",
+      "count": 2
+    },
+    {
+      "name": "Suffocating Fumes",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 2
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    },
+    {
+      "name": "Tithing Blade",
+      "count": 1
+    },
+    {
+      "name": "Trinket Mage",
+      "count": 1
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 3
+    },
+    {
+      "name": "Viridian Longbow",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 2
+    },
+    {
+      "name": "Blue Elemental Blast",
+      "count": 4
+    },
+    {
+      "name": "Cut Down",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 2
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 1
+    },
+    {
+      "name": "Spreading Seas",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "6a556bbc2fe0ed76",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 33,
+      "B": 19
+    },
+    "sourceCounts": {
+      "B": 12,
+      "U": 12
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "B",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mistvault Bridge",
+        "count": 4
+      },
+      {
+        "name": "Seat of the Synod",
+        "count": 4
+      },
+      {
+        "name": "Vault of Whispers",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lórien Revealed"
+}

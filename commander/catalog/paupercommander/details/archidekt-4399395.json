@@ -1,0 +1,587 @@
+{
+  "id": "archidekt-4399395",
+  "format": "paupercommander",
+  "name": "Pauper-5 Color Combo",
+  "archetype": "Pauper-5 Color Combo",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aethersnipe",
+    "Aqueous Form",
+    "Arcane Denial",
+    "Armadillo Cloak",
+    "Ash Barrens",
+    "Auramancer",
+    "Azorius Chancery",
+    "Azorius Guildgate",
+    "Basilisk Gate",
+    "Benalish Sleeper",
+    "Black Dragon Gate",
+    "Blacksmith's Skill",
+    "Bojuka Bog",
+    "Bonder's Ornament",
+    "Boros Guildgate",
+    "Capsize",
+    "Cast Down",
+    "Cave of Temptation",
+    "Citadel Gate",
+    "Cliffgate",
+    "Crib Swap",
+    "Crop Rotation",
+    "Custodi Squire",
+    "Dimir Guildgate",
+    "Dragon Fangs",
+    "Drift of Phantasms",
+    "Feldon's Cane",
+    "Fierce Empath",
+    "Fiery Cannonade",
+    "Fireball",
+    "Fleshbag Marauder",
+    "Forbidden Alchemy",
+    "Forest",
+    "Freed from the Real",
+    "Gateway Plaza",
+    "Gladecover Scout",
+    "Golgari Guildgate",
+    "Gorilla Shaman",
+    "Grim Harvest",
+    "Gruul Guildgate",
+    "Halimar Depths",
+    "Haunted Cloak",
+    "Heap Gate",
+    "Heliod's Pilgrim",
+    "Island",
+    "Izzet Guildgate",
+    "Jace's Phantasm",
+    "Khalni Garden",
+    "Krosan Restorer",
+    "Lifespark Spellbomb",
+    "Lignify",
+    "Manor Gate",
+    "Maul Splicer",
+    "Midnight Guard",
+    "Molten Monstrosity",
+    "Monk Idealist",
+    "Mountain",
+    "Mystical Teachings",
+    "New Horizons",
+    "Oona's Grace",
+    "Opal Palace",
+    "Ornithopter of Paradise",
+    "Orzhov Guildgate",
+    "Paragon of the Amesha",
+    "Path to the Festival",
+    "Perplex",
+    "Plains",
+    "Presence of Gond",
+    "Quiet Disrepair",
+    "Rakdos Guildgate",
+    "Rancor",
+    "Relic of Progenitus",
+    "Rupture Spire",
+    "Sea Gate",
+    "Sejiri Steppe",
+    "Selesnya Guildgate",
+    "Selesnya Sanctuary",
+    "Shattered Seraph",
+    "Shattering Pulse",
+    "Simic Growth Chamber",
+    "Skyline Cascade",
+    "Slippery Bogle",
+    "Soul of Migration",
+    "Spring Cleaning",
+    "Springleaf Drum",
+    "Striped Riverwinder",
+    "Study Hall",
+    "Swamp",
+    "Sylvok Lifestaff",
+    "Syphon Mind",
+    "Temporal Isolation",
+    "Totem-Guide Hartebeest",
+    "Transguild Promenade",
+    "Trinket Mage",
+    "Trusty Retriever",
+    "Unearth",
+    "Urborg Repossession",
+    "Wavesifter",
+    "Whispersilk Cloak",
+    "Winged Coatl"
+  ],
+  "event": "Archidekt",
+  "date": "2023-04-22",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4399395",
+  "mainboard": [
+    {
+      "name": "Aethersnipe",
+      "count": 1
+    },
+    {
+      "name": "Aqueous Form",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Armadillo Cloak",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Auramancer",
+      "count": 1
+    },
+    {
+      "name": "Azorius Chancery",
+      "count": 1
+    },
+    {
+      "name": "Azorius Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Basilisk Gate",
+      "count": 1
+    },
+    {
+      "name": "Benalish Sleeper",
+      "count": 1
+    },
+    {
+      "name": "Black Dragon Gate",
+      "count": 1
+    },
+    {
+      "name": "Blacksmith's Skill",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Boros Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Capsize",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Cave of Temptation",
+      "count": 1
+    },
+    {
+      "name": "Citadel Gate",
+      "count": 1
+    },
+    {
+      "name": "Cliffgate",
+      "count": 1
+    },
+    {
+      "name": "Crib Swap",
+      "count": 1
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 1
+    },
+    {
+      "name": "Custodi Squire",
+      "count": 1
+    },
+    {
+      "name": "Dimir Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Dragon Fangs",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 1
+    },
+    {
+      "name": "Feldon's Cane",
+      "count": 1
+    },
+    {
+      "name": "Fierce Empath",
+      "count": 1
+    },
+    {
+      "name": "Fiery Cannonade",
+      "count": 1
+    },
+    {
+      "name": "Fireball",
+      "count": 1
+    },
+    {
+      "name": "Fleshbag Marauder",
+      "count": 1
+    },
+    {
+      "name": "Forbidden Alchemy",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Freed from the Real",
+      "count": 1
+    },
+    {
+      "name": "Gateway Plaza",
+      "count": 1
+    },
+    {
+      "name": "Gladecover Scout",
+      "count": 1
+    },
+    {
+      "name": "Golgari Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Gorilla Shaman",
+      "count": 1
+    },
+    {
+      "name": "Grim Harvest",
+      "count": 1
+    },
+    {
+      "name": "Gruul Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Halimar Depths",
+      "count": 1
+    },
+    {
+      "name": "Haunted Cloak",
+      "count": 1
+    },
+    {
+      "name": "Heap Gate",
+      "count": 1
+    },
+    {
+      "name": "Heliod's Pilgrim",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Izzet Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Jace's Phantasm",
+      "count": 1
+    },
+    {
+      "name": "Khalni Garden",
+      "count": 1
+    },
+    {
+      "name": "Krosan Restorer",
+      "count": 1
+    },
+    {
+      "name": "Lifespark Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Lignify",
+      "count": 1
+    },
+    {
+      "name": "Manor Gate",
+      "count": 1
+    },
+    {
+      "name": "Maul Splicer",
+      "count": 1
+    },
+    {
+      "name": "Midnight Guard",
+      "count": 1
+    },
+    {
+      "name": "Molten Monstrosity",
+      "count": 1
+    },
+    {
+      "name": "Monk Idealist",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Mystical Teachings",
+      "count": 1
+    },
+    {
+      "name": "New Horizons",
+      "count": 1
+    },
+    {
+      "name": "Oona's Grace",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Path to the Festival",
+      "count": 1
+    },
+    {
+      "name": "Perplex",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Presence of Gond",
+      "count": 1
+    },
+    {
+      "name": "Quiet Disrepair",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Rancor",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 1
+    },
+    {
+      "name": "Rupture Spire",
+      "count": 1
+    },
+    {
+      "name": "Sea Gate",
+      "count": 1
+    },
+    {
+      "name": "Sejiri Steppe",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Shattered Seraph",
+      "count": 1
+    },
+    {
+      "name": "Shattering Pulse",
+      "count": 1
+    },
+    {
+      "name": "Simic Growth Chamber",
+      "count": 1
+    },
+    {
+      "name": "Skyline Cascade",
+      "count": 1
+    },
+    {
+      "name": "Slippery Bogle",
+      "count": 1
+    },
+    {
+      "name": "Soul of Migration",
+      "count": 1
+    },
+    {
+      "name": "Spring Cleaning",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Striped Riverwinder",
+      "count": 1
+    },
+    {
+      "name": "Study Hall",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Sylvok Lifestaff",
+      "count": 1
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "Temporal Isolation",
+      "count": 1
+    },
+    {
+      "name": "Totem-Guide Hartebeest",
+      "count": 1
+    },
+    {
+      "name": "Transguild Promenade",
+      "count": 1
+    },
+    {
+      "name": "Trinket Mage",
+      "count": 1
+    },
+    {
+      "name": "Trusty Retriever",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Urborg Repossession",
+      "count": 1
+    },
+    {
+      "name": "Wavesifter",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Winged Coatl",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Paragon of the Amesha",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Combo",
+    "Competitive PDH",
+    "by CMPunk420"
+  ],
+  "hash": "7d33101288675441",
+  "viewCount": 2660,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 18,
+      "G": 17,
+      "W": 15,
+      "B": 8,
+      "R": 5
+    },
+    "sourceCounts": {
+      "C": 2,
+      "U": 8,
+      "W": 8,
+      "B": 6,
+      "R": 5,
+      "G": 7
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "U",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      },
+      {
+        "name": "Azorius Chancery",
+        "count": 1
+      },
+      {
+        "name": "Azorius Guildgate",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 99,
+      "totalCardCount": 99,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Molten Monstrosity"
+}

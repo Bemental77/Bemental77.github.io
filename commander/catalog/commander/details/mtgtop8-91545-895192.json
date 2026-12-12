@@ -1,0 +1,464 @@
+{
+  "id": "mtgtop8-91545-895192",
+  "format": "commander",
+  "name": "T'Challa, the Black Panther",
+  "archetype": "T'Challa, the Black Panther",
+  "colors": [
+    "C",
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Adaptive Omnitool",
+    "Aettir and Priwen",
+    "Ancestral Communion",
+    "Arcane Signet",
+    "Armory Automaton",
+    "Bast, Panther Goddess",
+    "Beast Within",
+    "Birds of Paradise",
+    "Black Panther, Most Dangerous",
+    "Blackblade Reforged",
+    "Bountiful Promenade",
+    "Buster Sword",
+    "Canopy Vista",
+    "Captain Mar-Vell, Space-Born",
+    "Command Tower",
+    "Cosmic Cube",
+    "Dawnsire, Sunstar Dreadnought",
+    "Dispatch",
+    "Doom's Time Platform",
+    "Dora Milaje Elite",
+    "Drannith Magistrate",
+    "Everett K. Ross, Hapless Attaché",
+    "Evolving Wilds",
+    "Excalibur, Sword of Eden",
+    "Forest",
+    "Fortified Village",
+    "Generous Gift",
+    "Gilded Lotus",
+    "Hammer of Nazahn",
+    "Hatut Zeraze Strike Force",
+    "Heart-Shaped Herb",
+    "Helm of the Host",
+    "Kimoyo Beads",
+    "King Solomon's Frogs",
+    "Knowledge Pool",
+    "Martial Coup",
+    "Meteor Golem",
+    "Midnight Angel Armor",
+    "Nature's Lore",
+    "Omen Machine",
+    "Overgrown Farmland",
+    "Overwhelming Stampede",
+    "Panther Habit",
+    "Panther Robot",
+    "Peggy Carter, Secret Agent",
+    "Plains",
+    "Razorverge Thicket",
+    "Reconnaissance",
+    "Restoration Seminar",
+    "S.H.I.E.L.D. Spy Kit",
+    "Scattered Groves",
+    "Scavenger Grounds",
+    "Seedborn Muse",
+    "Shuri's Fabricator",
+    "Sol Ring",
+    "Solemn Simulacrum",
+    "Storm, Queen of Wakanda",
+    "Sungrass Prairie",
+    "Sunpetal Grove",
+    "Super-Soldier Serum",
+    "Sword of the Animist",
+    "T'Challa, the Black Panther",
+    "Terramorphic Expanse",
+    "The Great Mound",
+    "The Sentry, Golden Guardian",
+    "The Ten Rings",
+    "The Vision",
+    "Thran Dynamo",
+    "Throne of the High City",
+    "Timely Ward",
+    "Trading Post",
+    "Uba Mask",
+    "Valorous Stance",
+    "Vanquish the Horde",
+    "Vibranium Strike Gauntlets",
+    "Wakanda Forever!",
+    "Whispersilk Cloak",
+    "Yuriko, Blade of the Mighty"
+  ],
+  "event": "MTG Bracket 3 win-a-Smothering Tithe @ Corbin Cards and Games (Corbin, KY)",
+  "date": "2026-09-26",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91545&d=895192&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Adaptive Omnitool",
+      "count": 1
+    },
+    {
+      "name": "Aettir and Priwen",
+      "count": 1
+    },
+    {
+      "name": "Ancestral Communion",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Armory Automaton",
+      "count": 1
+    },
+    {
+      "name": "Bast, Panther Goddess",
+      "count": 1
+    },
+    {
+      "name": "Beast Within",
+      "count": 1
+    },
+    {
+      "name": "Birds of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Black Panther, Most Dangerous",
+      "count": 1
+    },
+    {
+      "name": "Blackblade Reforged",
+      "count": 1
+    },
+    {
+      "name": "Bountiful Promenade",
+      "count": 1
+    },
+    {
+      "name": "Buster Sword",
+      "count": 1
+    },
+    {
+      "name": "Canopy Vista",
+      "count": 1
+    },
+    {
+      "name": "Captain Mar-Vell, Space-Born",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Cosmic Cube",
+      "count": 1
+    },
+    {
+      "name": "Dawnsire, Sunstar Dreadnought",
+      "count": 1
+    },
+    {
+      "name": "Dispatch",
+      "count": 1
+    },
+    {
+      "name": "Doom's Time Platform",
+      "count": 1
+    },
+    {
+      "name": "Dora Milaje Elite",
+      "count": 1
+    },
+    {
+      "name": "Drannith Magistrate",
+      "count": 1
+    },
+    {
+      "name": "Everett K. Ross, Hapless Attaché",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Excalibur, Sword of Eden",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 12
+    },
+    {
+      "name": "Fortified Village",
+      "count": 1
+    },
+    {
+      "name": "Generous Gift",
+      "count": 1
+    },
+    {
+      "name": "Gilded Lotus",
+      "count": 1
+    },
+    {
+      "name": "Hammer of Nazahn",
+      "count": 1
+    },
+    {
+      "name": "Hatut Zeraze Strike Force",
+      "count": 1
+    },
+    {
+      "name": "Heart-Shaped Herb",
+      "count": 1
+    },
+    {
+      "name": "Helm of the Host",
+      "count": 1
+    },
+    {
+      "name": "Kimoyo Beads",
+      "count": 1
+    },
+    {
+      "name": "King Solomon's Frogs",
+      "count": 1
+    },
+    {
+      "name": "Knowledge Pool",
+      "count": 1
+    },
+    {
+      "name": "Martial Coup",
+      "count": 1
+    },
+    {
+      "name": "Meteor Golem",
+      "count": 1
+    },
+    {
+      "name": "Midnight Angel Armor",
+      "count": 1
+    },
+    {
+      "name": "Nature's Lore",
+      "count": 1
+    },
+    {
+      "name": "Omen Machine",
+      "count": 1
+    },
+    {
+      "name": "Overgrown Farmland",
+      "count": 1
+    },
+    {
+      "name": "Overwhelming Stampede",
+      "count": 1
+    },
+    {
+      "name": "Panther Habit",
+      "count": 1
+    },
+    {
+      "name": "Panther Robot",
+      "count": 1
+    },
+    {
+      "name": "Peggy Carter, Secret Agent",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 12
+    },
+    {
+      "name": "Razorverge Thicket",
+      "count": 1
+    },
+    {
+      "name": "Reconnaissance",
+      "count": 1
+    },
+    {
+      "name": "Restoration Seminar",
+      "count": 1
+    },
+    {
+      "name": "S.H.I.E.L.D. Spy Kit",
+      "count": 1
+    },
+    {
+      "name": "Scattered Groves",
+      "count": 1
+    },
+    {
+      "name": "Scavenger Grounds",
+      "count": 1
+    },
+    {
+      "name": "Seedborn Muse",
+      "count": 1
+    },
+    {
+      "name": "Shuri's Fabricator",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Solemn Simulacrum",
+      "count": 1
+    },
+    {
+      "name": "Storm, Queen of Wakanda",
+      "count": 1
+    },
+    {
+      "name": "Sungrass Prairie",
+      "count": 1
+    },
+    {
+      "name": "Sunpetal Grove",
+      "count": 1
+    },
+    {
+      "name": "Super-Soldier Serum",
+      "count": 1
+    },
+    {
+      "name": "Sword of the Animist",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "The Great Mound",
+      "count": 1
+    },
+    {
+      "name": "The Sentry, Golden Guardian",
+      "count": 1
+    },
+    {
+      "name": "The Ten Rings",
+      "count": 1
+    },
+    {
+      "name": "The Vision",
+      "count": 1
+    },
+    {
+      "name": "Thran Dynamo",
+      "count": 1
+    },
+    {
+      "name": "Throne of the High City",
+      "count": 1
+    },
+    {
+      "name": "Timely Ward",
+      "count": 1
+    },
+    {
+      "name": "Trading Post",
+      "count": 1
+    },
+    {
+      "name": "Uba Mask",
+      "count": 1
+    },
+    {
+      "name": "Valorous Stance",
+      "count": 1
+    },
+    {
+      "name": "Vanquish the Horde",
+      "count": 1
+    },
+    {
+      "name": "Vibranium Strike Gauntlets",
+      "count": 1
+    },
+    {
+      "name": "Wakanda Forever!",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Yuriko, Blade of the Mighty",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "T'Challa, the Black Panther",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "5aa9659038762462",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 12,
+      "W": 27
+    },
+    "sourceCounts": {
+      "G": 20,
+      "W": 20,
+      "C": 3
+    },
+    "landCount": 38,
+    "predominantColors": [
+      "G",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 12
+      },
+      {
+        "name": "Plains",
+        "count": 12
+      },
+      {
+        "name": "Bountiful Promenade",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 77,
+      "totalCardCount": 77,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Excalibur, Sword of Eden"
+}

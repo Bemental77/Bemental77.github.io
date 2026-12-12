@@ -1,0 +1,211 @@
+{
+  "id": "mtgtop8-91315-893517",
+  "format": "pauper",
+  "name": "Grixis Affinity",
+  "archetype": "Grixis Affinity",
+  "colors": [
+    "B",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Blood Fountain",
+    "Blue Elemental Blast",
+    "Drossforge Bridge",
+    "Envelop",
+    "Extract a Confession",
+    "Galvanic Blast",
+    "Great Furnace",
+    "Ichor Wellspring",
+    "Kenku Artificer",
+    "Krark-Clan Shaman",
+    "Makeshift Munitions",
+    "Mistvault Bridge",
+    "Mountain",
+    "Myr Enforcer",
+    "Negate",
+    "Nihil Spellbomb",
+    "Pyroblast",
+    "Reckoner's Bargain",
+    "Refurbished Familiar",
+    "Seat of the Synod",
+    "Silverbluff Bridge",
+    "Thoughtcast",
+    "Torch the Tower",
+    "Toxin Analysis",
+    "Utrom Monitor",
+    "Vandalblast",
+    "Vault of Whispers"
+  ],
+  "event": "APS Autumn Tournament @ Magic Mansion (Wolfsburg, Germany)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91315&d=893517&f=PAU",
+  "mainboard": [
+    {
+      "name": "Blood Fountain",
+      "count": 2
+    },
+    {
+      "name": "Drossforge Bridge",
+      "count": 4
+    },
+    {
+      "name": "Galvanic Blast",
+      "count": 4
+    },
+    {
+      "name": "Great Furnace",
+      "count": 2
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 4
+    },
+    {
+      "name": "Kenku Artificer",
+      "count": 1
+    },
+    {
+      "name": "Krark-Clan Shaman",
+      "count": 3
+    },
+    {
+      "name": "Makeshift Munitions",
+      "count": 1
+    },
+    {
+      "name": "Mistvault Bridge",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Myr Enforcer",
+      "count": 4
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 3
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 4
+    },
+    {
+      "name": "Refurbished Familiar",
+      "count": 4
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 2
+    },
+    {
+      "name": "Silverbluff Bridge",
+      "count": 3
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 4
+    },
+    {
+      "name": "Torch the Tower",
+      "count": 2
+    },
+    {
+      "name": "Toxin Analysis",
+      "count": 2
+    },
+    {
+      "name": "Utrom Monitor",
+      "count": 3
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Blue Elemental Blast",
+      "count": 4
+    },
+    {
+      "name": "Envelop",
+      "count": 1
+    },
+    {
+      "name": "Extract a Confession",
+      "count": 2
+    },
+    {
+      "name": "Krark-Clan Shaman",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 4
+    },
+    {
+      "name": "Vandalblast",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "9ad16bc0fb2df011",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 12,
+      "R": 10,
+      "U": 8
+    },
+    "sourceCounts": {
+      "B": 11,
+      "R": 10,
+      "U": 9
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Drossforge Bridge",
+        "count": 4
+      },
+      {
+        "name": "Mistvault Bridge",
+        "count": 4
+      },
+      {
+        "name": "Silverbluff Bridge",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Myr Enforcer"
+}

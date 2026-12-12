@@ -1,0 +1,239 @@
+{
+  "id": "mtgtop8-90427-886368",
+  "format": "pioneer",
+  "name": "Selesnya Cage",
+  "archetype": "Selesnya Cage",
+  "colors": [
+    "C",
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aven Interrupter",
+    "Badgermole Cub",
+    "Basilisk Collar",
+    "Boseiju, Who Endures",
+    "Branchloft Pathway",
+    "Brightglass Gearhulk",
+    "Brushland",
+    "Clarion Conqueror",
+    "Eiganjo, Seat of the Empire",
+    "Elesh Norn, Mother of Machines",
+    "Elvish Mystic",
+    "Enduring Innocence",
+    "Germination Practicum",
+    "Ghost Vacuum",
+    "Gideon, Ally of Zendikar",
+    "Haywire Mite",
+    "Llanowar Elves",
+    "Meltstrider's Resolve",
+    "Ouroboroid",
+    "Overlord of the Mistmoors",
+    "Pawpatch Recruit",
+    "Phoenix Down",
+    "Plains",
+    "Practiced Offense",
+    "Radagast of Rhosgobel",
+    "Razorverge Thicket",
+    "Seam Rip",
+    "Shefet Dunes",
+    "Skyclave Apparition",
+    "Surge of Salvation",
+    "Temple Garden",
+    "Valgavoth's Lair"
+  ],
+  "event": "1º Etapa - Liga Praia 2026.2 @ Caverna Do Dragão (Recife, Brazil)",
+  "date": "",
+  "placement": 8,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90427&d=886368&f=PI",
+  "mainboard": [
+    {
+      "name": "Badgermole Cub",
+      "count": 4
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Branchloft Pathway",
+      "count": 4
+    },
+    {
+      "name": "Brightglass Gearhulk",
+      "count": 4
+    },
+    {
+      "name": "Brushland",
+      "count": 4
+    },
+    {
+      "name": "Eiganjo, Seat of the Empire",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 3
+    },
+    {
+      "name": "Enduring Innocence",
+      "count": 4
+    },
+    {
+      "name": "Haywire Mite",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 3
+    },
+    {
+      "name": "Meltstrider's Resolve",
+      "count": 2
+    },
+    {
+      "name": "Ouroboroid",
+      "count": 2
+    },
+    {
+      "name": "Overlord of the Mistmoors",
+      "count": 2
+    },
+    {
+      "name": "Pawpatch Recruit",
+      "count": 1
+    },
+    {
+      "name": "Phoenix Down",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Practiced Offense",
+      "count": 4
+    },
+    {
+      "name": "Radagast of Rhosgobel",
+      "count": 2
+    },
+    {
+      "name": "Razorverge Thicket",
+      "count": 4
+    },
+    {
+      "name": "Seam Rip",
+      "count": 2
+    },
+    {
+      "name": "Shefet Dunes",
+      "count": 1
+    },
+    {
+      "name": "Skyclave Apparition",
+      "count": 4
+    },
+    {
+      "name": "Temple Garden",
+      "count": 4
+    },
+    {
+      "name": "Valgavoth's Lair",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Aven Interrupter",
+      "count": 3
+    },
+    {
+      "name": "Basilisk Collar",
+      "count": 1
+    },
+    {
+      "name": "Clarion Conqueror",
+      "count": 2
+    },
+    {
+      "name": "Elesh Norn, Mother of Machines",
+      "count": 1
+    },
+    {
+      "name": "Germination Practicum",
+      "count": 1
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 1
+    },
+    {
+      "name": "Gideon, Ally of Zendikar",
+      "count": 2
+    },
+    {
+      "name": "Haywire Mite",
+      "count": 1
+    },
+    {
+      "name": "Seam Rip",
+      "count": 1
+    },
+    {
+      "name": "Surge of Salvation",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "2b10847028814e3c",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 29,
+      "W": 35
+    },
+    "sourceCounts": {
+      "G": 13,
+      "W": 16,
+      "C": 1
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Branchloft Pathway",
+        "count": 4
+      },
+      {
+        "name": "Brushland",
+        "count": 4
+      },
+      {
+        "name": "Razorverge Thicket",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Overlord of the Mistmoors"
+}

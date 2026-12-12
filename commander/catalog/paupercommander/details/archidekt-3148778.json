@@ -1,0 +1,265 @@
+{
+  "id": "archidekt-3148778",
+  "format": "paupercommander",
+  "name": "CTD4",
+  "archetype": "CTD4",
+  "colors": [
+    "B",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Anticognition",
+    "Arcane Denial",
+    "Arcane Signet",
+    "Behold the Multiverse",
+    "Bone to Ash",
+    "Borrowing 100,000 Arrows",
+    "Brainstorm",
+    "Calculated Dismissal",
+    "Cancel",
+    "Clear the Mind",
+    "Commander's Sphere",
+    "Compulsive Research",
+    "Condescend",
+    "Contact Other Plane",
+    "Counsel of the Soratami",
+    "Countermand",
+    "Courier's Capsule",
+    "Crushing Disappointment",
+    "Deal Gone Bad",
+    "Didn't Say Please",
+    "Dimir Cluestone",
+    "Dimir Locket",
+    "Dimir Signet",
+    "Disdainful Stroke",
+    "Dissolve",
+    "Drowner Initiate",
+    "Echoing Return",
+    "Exclude",
+    "Fusion Elemental",
+    "Grisly Spectacle",
+    "Island",
+    "Mind Sculpt",
+    "Mulldrifter",
+    "Persistent Petitioners",
+    "Psychic Strike",
+    "Stream of Thought",
+    "Swamp",
+    "Thought Collapse",
+    "Thought Scour",
+    "Treasure Cruise"
+  ],
+  "event": "Archidekt",
+  "date": "2022-08-24",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/3148778",
+  "mainboard": [
+    {
+      "name": "Anticognition",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Behold the Multiverse",
+      "count": 1
+    },
+    {
+      "name": "Bone to Ash",
+      "count": 1
+    },
+    {
+      "name": "Borrowing 100,000 Arrows",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Calculated Dismissal",
+      "count": 1
+    },
+    {
+      "name": "Cancel",
+      "count": 1
+    },
+    {
+      "name": "Clear the Mind",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Compulsive Research",
+      "count": 1
+    },
+    {
+      "name": "Condescend",
+      "count": 1
+    },
+    {
+      "name": "Contact Other Plane",
+      "count": 1
+    },
+    {
+      "name": "Counsel of the Soratami",
+      "count": 1
+    },
+    {
+      "name": "Countermand",
+      "count": 1
+    },
+    {
+      "name": "Courier's Capsule",
+      "count": 1
+    },
+    {
+      "name": "Crushing Disappointment",
+      "count": 1
+    },
+    {
+      "name": "Deal Gone Bad",
+      "count": 1
+    },
+    {
+      "name": "Didn't Say Please",
+      "count": 1
+    },
+    {
+      "name": "Dimir Cluestone",
+      "count": 1
+    },
+    {
+      "name": "Dimir Locket",
+      "count": 1
+    },
+    {
+      "name": "Dimir Signet",
+      "count": 1
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Dissolve",
+      "count": 1
+    },
+    {
+      "name": "Drowner Initiate",
+      "count": 1
+    },
+    {
+      "name": "Echoing Return",
+      "count": 1
+    },
+    {
+      "name": "Exclude",
+      "count": 1
+    },
+    {
+      "name": "Grisly Spectacle",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 25
+    },
+    {
+      "name": "Mind Sculpt",
+      "count": 1
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 1
+    },
+    {
+      "name": "Persistent Petitioners",
+      "count": 28
+    },
+    {
+      "name": "Psychic Strike",
+      "count": 1
+    },
+    {
+      "name": "Stream of Thought",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 10
+    },
+    {
+      "name": "Thought Collapse",
+      "count": 1
+    },
+    {
+      "name": "Thought Scour",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Fusion Elemental",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by catman1132000"
+  ],
+  "hash": "a396fd7fc92c7f3b",
+  "viewCount": 1202,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 61,
+      "B": 6
+    },
+    "sourceCounts": {
+      "U": 25,
+      "B": 10
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 25
+      },
+      {
+        "name": "Swamp",
+        "count": 10
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 39,
+      "totalCardCount": 39,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

@@ -1,0 +1,208 @@
+{
+  "id": "mtgtop8-89772-881307",
+  "format": "pioneer",
+  "name": "Selesnya Aggro",
+  "archetype": "Selesnya Aggro",
+  "colors": [
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abandoned Air Temple",
+    "Anointed Peacekeeper",
+    "Archon of Emeria",
+    "Aven Interrupter",
+    "Boseiju, Who Endures",
+    "Brushland",
+    "Brutal Cathar",
+    "Cathar Commando",
+    "Collected Company",
+    "Eiganjo, Seat of the Empire",
+    "Elite Spellbinder",
+    "Elvish Mystic",
+    "Enduring Innocence",
+    "Forest",
+    "Get Lost",
+    "Hushwood Verge",
+    "Kellan, Daring Traveler",
+    "Kutzil's Flanker",
+    "Llanowar Elves",
+    "March of Otherworldly Light",
+    "Plains",
+    "Razorverge Thicket",
+    "Rest in Peace",
+    "Seam Rip",
+    "Skyclave Apparition",
+    "Temple Garden",
+    "Thalia, Guardian of Thraben",
+    "Werefox Bodyguard"
+  ],
+  "event": "Yaroslavl Event @ Yaroslavl MTG (Russia)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89772&d=881307&f=PI",
+  "mainboard": [
+    {
+      "name": "Abandoned Air Temple",
+      "count": 1
+    },
+    {
+      "name": "Anointed Peacekeeper",
+      "count": 3
+    },
+    {
+      "name": "Archon of Emeria",
+      "count": 4
+    },
+    {
+      "name": "Aven Interrupter",
+      "count": 4
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Brushland",
+      "count": 4
+    },
+    {
+      "name": "Collected Company",
+      "count": 4
+    },
+    {
+      "name": "Eiganjo, Seat of the Empire",
+      "count": 1
+    },
+    {
+      "name": "Elite Spellbinder",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 4
+    },
+    {
+      "name": "Enduring Innocence",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Hushwood Verge",
+      "count": 3
+    },
+    {
+      "name": "Kellan, Daring Traveler",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 3
+    },
+    {
+      "name": "Razorverge Thicket",
+      "count": 4
+    },
+    {
+      "name": "Skyclave Apparition",
+      "count": 4
+    },
+    {
+      "name": "Temple Garden",
+      "count": 3
+    },
+    {
+      "name": "Thalia, Guardian of Thraben",
+      "count": 3
+    },
+    {
+      "name": "Werefox Bodyguard",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Brutal Cathar",
+      "count": 2
+    },
+    {
+      "name": "Cathar Commando",
+      "count": 2
+    },
+    {
+      "name": "Get Lost",
+      "count": 2
+    },
+    {
+      "name": "Kutzil's Flanker",
+      "count": 2
+    },
+    {
+      "name": "March of Otherworldly Light",
+      "count": 1
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 3
+    },
+    {
+      "name": "Seam Rip",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "f83691c931421bd5",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 42,
+      "G": 13
+    },
+    "sourceCounts": {
+      "W": 15,
+      "G": 12
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Brushland",
+        "count": 4
+      },
+      {
+        "name": "Razorverge Thicket",
+        "count": 4
+      },
+      {
+        "name": "Hushwood Verge",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Collected Company"
+}

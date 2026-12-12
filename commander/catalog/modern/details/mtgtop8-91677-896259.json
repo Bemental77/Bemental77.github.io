@@ -1,0 +1,231 @@
+{
+  "id": "mtgtop8-91677-896259",
+  "format": "modern",
+  "name": "Ruby Storm",
+  "archetype": "Ruby Storm",
+  "colors": [
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arid Mesa",
+    "Artist's Talent",
+    "Bloodstained Mire",
+    "Brotherhood's End",
+    "Commercial District",
+    "Desperate Ritual",
+    "Elegant Parlor",
+    "Empty the Warrens",
+    "Gemstone Caverns",
+    "Grapeshot",
+    "Hex Magic",
+    "Manamorphose",
+    "Mountain",
+    "Orim's Chant",
+    "Past in Flames",
+    "Prismatic Ending",
+    "Pyretic Ritual",
+    "Ral, Monsoon Mage",
+    "Reckless Impulse",
+    "Ruby Medallion",
+    "Sacred Foundry",
+    "Scalding Tarn",
+    "Sunbaked Canyon",
+    "Twinned Vision",
+    "Valakut Awakening",
+    "Wear / Tear",
+    "Wish",
+    "Wooded Foothills",
+    "Wrenn's Resolve"
+  ],
+  "event": "Ottawa 2026-27 Round 1 Regional Championship - F2FTour @ Gatineau (Québec)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91677&d=896259&f=MO",
+  "mainboard": [
+    {
+      "name": "Arid Mesa",
+      "count": 3
+    },
+    {
+      "name": "Artist's Talent",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 3
+    },
+    {
+      "name": "Commercial District",
+      "count": 1
+    },
+    {
+      "name": "Desperate Ritual",
+      "count": 4
+    },
+    {
+      "name": "Elegant Parlor",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Grapeshot",
+      "count": 1
+    },
+    {
+      "name": "Hex Magic",
+      "count": 4
+    },
+    {
+      "name": "Manamorphose",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 4
+    },
+    {
+      "name": "Past in Flames",
+      "count": 3
+    },
+    {
+      "name": "Pyretic Ritual",
+      "count": 4
+    },
+    {
+      "name": "Ral, Monsoon Mage",
+      "count": 4
+    },
+    {
+      "name": "Reckless Impulse",
+      "count": 3
+    },
+    {
+      "name": "Ruby Medallion",
+      "count": 4
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 2
+    },
+    {
+      "name": "Sunbaked Canyon",
+      "count": 1
+    },
+    {
+      "name": "Twinned Vision",
+      "count": 2
+    },
+    {
+      "name": "Valakut Awakening",
+      "count": 2
+    },
+    {
+      "name": "Wish",
+      "count": 2
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 1
+    },
+    {
+      "name": "Wrenn's Resolve",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Brotherhood's End",
+      "count": 2
+    },
+    {
+      "name": "Empty the Warrens",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Grapeshot",
+      "count": 1
+    },
+    {
+      "name": "Orim's Chant",
+      "count": 3
+    },
+    {
+      "name": "Past in Flames",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Ending",
+      "count": 3
+    },
+    {
+      "name": "Wear / Tear",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "d3f00d1494fb7e7d",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 38,
+      "G": 4,
+      "U": 2
+    },
+    "sourceCounts": {
+      "G": 1,
+      "R": 8,
+      "W": 3
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 4
+      },
+      {
+        "name": "Arid Mesa",
+        "count": 3
+      },
+      {
+        "name": "Bloodstained Mire",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Past in Flames"
+}

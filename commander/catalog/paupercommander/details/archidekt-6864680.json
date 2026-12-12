@@ -1,0 +1,484 @@
+{
+  "id": "archidekt-6864680",
+  "format": "paupercommander",
+  "name": "Ojeez, It's Oji",
+  "archetype": "Ojeez, It's Oji",
+  "colors": [
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Acrobatic Maneuver",
+    "Arcane Signet",
+    "Archaeomancer",
+    "Aviation Pioneer",
+    "Azorius Chancery",
+    "Azorius Guildgate",
+    "Basilisk Gate",
+    "Behold the Multiverse",
+    "Blur",
+    "Bonder's Ornament",
+    "Borrowing 100,000 Arrows",
+    "Burdened Aerialist",
+    "Candlekeep Sage",
+    "Citadel Gate",
+    "Cloudshift",
+    "Command Tower",
+    "Commander's Sphere",
+    "Court Street Denizen",
+    "Dawnbringer Cleric",
+    "Dawnfeather Eagle",
+    "Decanter of Endless Water",
+    "Disciple of the Sun",
+    "Disdainful Stroke",
+    "Displace",
+    "Echoing Truth",
+    "Ephemerate",
+    "Faerie Seer",
+    "Flicker of Fate",
+    "Frantic Search",
+    "Frost Trickster",
+    "Gallant Cavalry",
+    "Ghostly Flicker",
+    "Glacial Floodplain",
+    "Goggles of Night",
+    "Heap Gate",
+    "Icewind Stalwart",
+    "Idyllic Beachfront",
+    "Inspiring Overseer",
+    "Island",
+    "Justiciar's Portal",
+    "Keep Watch",
+    "Kor Cartographer",
+    "Kor Skyfisher",
+    "Leonin Snarecaster",
+    "Looter il-Kor",
+    "Marble Diamond",
+    "Mind Stone",
+    "Momentary Blink",
+    "Moon-Circuit Hacker",
+    "Mulldrifter",
+    "Mystic Sanctuary",
+    "Navigation Orb",
+    "Ninja of the Deep Hours",
+    "Oblivion Ring",
+    "Oji, the Exquisite Blade",
+    "Otherworldly Journey",
+    "Path of Ancestry",
+    "Pegasus Guardian",
+    "Pilgrim of the Ages",
+    "Plains",
+    "Planar Incision",
+    "Ravenform",
+    "Razortide Bridge",
+    "Resculpt",
+    "Sandsteppe Outcast",
+    "Scouting Hawk",
+    "Sea Gate",
+    "Secrets of the Golden City",
+    "Seller of Songbirds",
+    "Siren's Ruse",
+    "Sky Diamond",
+    "Skybridge Towers",
+    "Somnomancer",
+    "Spell Pierce",
+    "Spirited Companion",
+    "Steadfast Unicorn",
+    "Teferi's Time Twist",
+    "Treasure Cruise",
+    "Turn to Mist",
+    "Valorous Steed",
+    "Wayfarer's Bauble",
+    "Whitemane Lion"
+  ],
+  "event": "Archidekt",
+  "date": "2024-02-27",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/6864680",
+  "mainboard": [
+    {
+      "name": "Acrobatic Maneuver",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Aviation Pioneer",
+      "count": 1
+    },
+    {
+      "name": "Azorius Chancery",
+      "count": 1
+    },
+    {
+      "name": "Azorius Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Basilisk Gate",
+      "count": 1
+    },
+    {
+      "name": "Behold the Multiverse",
+      "count": 1
+    },
+    {
+      "name": "Blur",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Borrowing 100,000 Arrows",
+      "count": 1
+    },
+    {
+      "name": "Burdened Aerialist",
+      "count": 1
+    },
+    {
+      "name": "Candlekeep Sage",
+      "count": 1
+    },
+    {
+      "name": "Citadel Gate",
+      "count": 1
+    },
+    {
+      "name": "Cloudshift",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Court Street Denizen",
+      "count": 1
+    },
+    {
+      "name": "Dawnbringer Cleric",
+      "count": 1
+    },
+    {
+      "name": "Dawnfeather Eagle",
+      "count": 1
+    },
+    {
+      "name": "Decanter of Endless Water",
+      "count": 1
+    },
+    {
+      "name": "Disciple of the Sun",
+      "count": 1
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Displace",
+      "count": 1
+    },
+    {
+      "name": "Echoing Truth",
+      "count": 1
+    },
+    {
+      "name": "Ephemerate",
+      "count": 1
+    },
+    {
+      "name": "Faerie Seer",
+      "count": 1
+    },
+    {
+      "name": "Flicker of Fate",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Frost Trickster",
+      "count": 1
+    },
+    {
+      "name": "Gallant Cavalry",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Glacial Floodplain",
+      "count": 1
+    },
+    {
+      "name": "Goggles of Night",
+      "count": 1
+    },
+    {
+      "name": "Heap Gate",
+      "count": 1
+    },
+    {
+      "name": "Icewind Stalwart",
+      "count": 1
+    },
+    {
+      "name": "Idyllic Beachfront",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Overseer",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 11
+    },
+    {
+      "name": "Justiciar's Portal",
+      "count": 1
+    },
+    {
+      "name": "Keep Watch",
+      "count": 1
+    },
+    {
+      "name": "Kor Cartographer",
+      "count": 1
+    },
+    {
+      "name": "Kor Skyfisher",
+      "count": 1
+    },
+    {
+      "name": "Leonin Snarecaster",
+      "count": 1
+    },
+    {
+      "name": "Looter il-Kor",
+      "count": 1
+    },
+    {
+      "name": "Marble Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Momentary Blink",
+      "count": 1
+    },
+    {
+      "name": "Moon-Circuit Hacker",
+      "count": 1
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Navigation Orb",
+      "count": 1
+    },
+    {
+      "name": "Ninja of the Deep Hours",
+      "count": 1
+    },
+    {
+      "name": "Oblivion Ring",
+      "count": 1
+    },
+    {
+      "name": "Otherworldly Journey",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Pegasus Guardian",
+      "count": 1
+    },
+    {
+      "name": "Pilgrim of the Ages",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 9
+    },
+    {
+      "name": "Planar Incision",
+      "count": 1
+    },
+    {
+      "name": "Ravenform",
+      "count": 1
+    },
+    {
+      "name": "Razortide Bridge",
+      "count": 1
+    },
+    {
+      "name": "Resculpt",
+      "count": 1
+    },
+    {
+      "name": "Sandsteppe Outcast",
+      "count": 1
+    },
+    {
+      "name": "Scouting Hawk",
+      "count": 1
+    },
+    {
+      "name": "Sea Gate",
+      "count": 1
+    },
+    {
+      "name": "Secrets of the Golden City",
+      "count": 1
+    },
+    {
+      "name": "Seller of Songbirds",
+      "count": 1
+    },
+    {
+      "name": "Siren's Ruse",
+      "count": 1
+    },
+    {
+      "name": "Sky Diamond",
+      "count": 1
+    },
+    {
+      "name": "Skybridge Towers",
+      "count": 1
+    },
+    {
+      "name": "Somnomancer",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Spirited Companion",
+      "count": 1
+    },
+    {
+      "name": "Steadfast Unicorn",
+      "count": 1
+    },
+    {
+      "name": "Teferi's Time Twist",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Turn to Mist",
+      "count": 1
+    },
+    {
+      "name": "Valorous Steed",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Whitemane Lion",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Oji, the Exquisite Blade",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Blink",
+    "ETB Effects",
+    "by CodyFops"
+  ],
+  "hash": "243ca2e43a7405c4",
+  "viewCount": 1106,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 30,
+      "U": 32
+    },
+    "sourceCounts": {
+      "U": 18,
+      "W": 15,
+      "C": 1
+    },
+    "landCount": 33,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 11
+      },
+      {
+        "name": "Plains",
+        "count": 9
+      },
+      {
+        "name": "Azorius Chancery",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 81,
+      "totalCardCount": 81,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

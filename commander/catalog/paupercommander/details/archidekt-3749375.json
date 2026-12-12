@@ -1,0 +1,458 @@
+{
+  "id": "archidekt-3749375",
+  "format": "paupercommander",
+  "name": "So Sorry, Sosuke",
+  "archetype": "So Sorry, Sosuke",
+  "colors": [
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Amorphous Axe",
+    "Annoyed Altisaur",
+    "Arachnoform",
+    "Arbor Elf",
+    "Avoid Fate",
+    "Bite Down",
+    "Blight Mamba",
+    "Brown Ouphe",
+    "Calming Verse",
+    "Cavern Stomper",
+    "Commune with Nature",
+    "Commune with Spirits",
+    "Corpse Cur",
+    "Courage in Crisis",
+    "Crown of Vigor",
+    "Cultivate",
+    "Desert of the Indomitable",
+    "Dread Linnorm",
+    "Elvish Mystic",
+    "Fertile Thicket",
+    "Fierce Empath",
+    "Forest",
+    "Gaea's Gift",
+    "Gaea's Protector",
+    "Game-Trail Changeling",
+    "Geist Trappers",
+    "Gingerbread Cabin",
+    "Glistener Elf",
+    "Greater Tanuki",
+    "Hidden Nursery",
+    "Horned Sliver",
+    "Jewel-Eyed Cobra",
+    "Khalni Garden",
+    "Krosan Vorine",
+    "Llanowar Elves",
+    "Luminescent Rain",
+    "Malamet Brawler",
+    "Marsh Viper",
+    "Master's Rebuke",
+    "Matsu-Tribe Decoy",
+    "Mind Stone",
+    "Moment's Peace",
+    "Natural Reclamation",
+    "Nessian Asp",
+    "Opal Palace",
+    "Path of Ancestry",
+    "Poison Dart Frog",
+    "Pollenbright Druid",
+    "Quicksand",
+    "Reins of the Vinesteed",
+    "Return to Nature",
+    "Rot Wolf",
+    "Runed Stalactite",
+    "Sabertooth Cobra",
+    "Sakura-Tribe Scout",
+    "Smell Fear",
+    "Snake of the Golden Grove",
+    "Sosuke, Son of Seshiro",
+    "Spinneret Sliver",
+    "Spore Frog",
+    "Stalking Tiger",
+    "Study Hall",
+    "Tales of Master Seshiro",
+    "Tamiyo's Safekeeping",
+    "Tangle",
+    "Tel-Jilad Fallen",
+    "Tranquil Thicket",
+    "Turntimber Grove",
+    "Ulamog's Crusher",
+    "Urban Daggertooth",
+    "Vines of Vastwood",
+    "Virulent Sliver",
+    "Vitalize",
+    "Webweaver Changeling",
+    "Winding Way",
+    "Winnower Patrol",
+    "Wrecking Beast"
+  ],
+  "event": "Archidekt",
+  "date": "2023-11-27",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/3749375",
+  "mainboard": [
+    {
+      "name": "Amorphous Axe",
+      "count": 1
+    },
+    {
+      "name": "Annoyed Altisaur",
+      "count": 1
+    },
+    {
+      "name": "Arachnoform",
+      "count": 1
+    },
+    {
+      "name": "Arbor Elf",
+      "count": 1
+    },
+    {
+      "name": "Avoid Fate",
+      "count": 1
+    },
+    {
+      "name": "Bite Down",
+      "count": 1
+    },
+    {
+      "name": "Blight Mamba",
+      "count": 1
+    },
+    {
+      "name": "Brown Ouphe",
+      "count": 1
+    },
+    {
+      "name": "Calming Verse",
+      "count": 1
+    },
+    {
+      "name": "Cavern Stomper",
+      "count": 1
+    },
+    {
+      "name": "Commune with Nature",
+      "count": 1
+    },
+    {
+      "name": "Commune with Spirits",
+      "count": 1
+    },
+    {
+      "name": "Corpse Cur",
+      "count": 1
+    },
+    {
+      "name": "Courage in Crisis",
+      "count": 1
+    },
+    {
+      "name": "Crown of Vigor",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Indomitable",
+      "count": 1
+    },
+    {
+      "name": "Dread Linnorm",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Fertile Thicket",
+      "count": 1
+    },
+    {
+      "name": "Fierce Empath",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 24
+    },
+    {
+      "name": "Gaea's Gift",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Protector",
+      "count": 1
+    },
+    {
+      "name": "Game-Trail Changeling",
+      "count": 1
+    },
+    {
+      "name": "Geist Trappers",
+      "count": 1
+    },
+    {
+      "name": "Gingerbread Cabin",
+      "count": 1
+    },
+    {
+      "name": "Glistener Elf",
+      "count": 1
+    },
+    {
+      "name": "Greater Tanuki",
+      "count": 1
+    },
+    {
+      "name": "Hidden Nursery",
+      "count": 1
+    },
+    {
+      "name": "Horned Sliver",
+      "count": 1
+    },
+    {
+      "name": "Jewel-Eyed Cobra",
+      "count": 1
+    },
+    {
+      "name": "Khalni Garden",
+      "count": 1
+    },
+    {
+      "name": "Krosan Vorine",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Luminescent Rain",
+      "count": 1
+    },
+    {
+      "name": "Malamet Brawler",
+      "count": 1
+    },
+    {
+      "name": "Marsh Viper",
+      "count": 1
+    },
+    {
+      "name": "Master's Rebuke",
+      "count": 1
+    },
+    {
+      "name": "Matsu-Tribe Decoy",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Moment's Peace",
+      "count": 1
+    },
+    {
+      "name": "Natural Reclamation",
+      "count": 1
+    },
+    {
+      "name": "Nessian Asp",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Poison Dart Frog",
+      "count": 1
+    },
+    {
+      "name": "Pollenbright Druid",
+      "count": 1
+    },
+    {
+      "name": "Quicksand",
+      "count": 1
+    },
+    {
+      "name": "Reins of the Vinesteed",
+      "count": 1
+    },
+    {
+      "name": "Return to Nature",
+      "count": 1
+    },
+    {
+      "name": "Rot Wolf",
+      "count": 1
+    },
+    {
+      "name": "Runed Stalactite",
+      "count": 1
+    },
+    {
+      "name": "Sabertooth Cobra",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Scout",
+      "count": 1
+    },
+    {
+      "name": "Smell Fear",
+      "count": 1
+    },
+    {
+      "name": "Snake of the Golden Grove",
+      "count": 1
+    },
+    {
+      "name": "Spinneret Sliver",
+      "count": 1
+    },
+    {
+      "name": "Spore Frog",
+      "count": 1
+    },
+    {
+      "name": "Stalking Tiger",
+      "count": 1
+    },
+    {
+      "name": "Study Hall",
+      "count": 1
+    },
+    {
+      "name": "Tales of Master Seshiro",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Tangle",
+      "count": 1
+    },
+    {
+      "name": "Tel-Jilad Fallen",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Turntimber Grove",
+      "count": 1
+    },
+    {
+      "name": "Ulamog's Crusher",
+      "count": 1
+    },
+    {
+      "name": "Urban Daggertooth",
+      "count": 1
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 1
+    },
+    {
+      "name": "Virulent Sliver",
+      "count": 1
+    },
+    {
+      "name": "Vitalize",
+      "count": 1
+    },
+    {
+      "name": "Webweaver Changeling",
+      "count": 1
+    },
+    {
+      "name": "Winding Way",
+      "count": 1
+    },
+    {
+      "name": "Winnower Patrol",
+      "count": 1
+    },
+    {
+      "name": "Wrecking Beast",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Sosuke, Son of Seshiro",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Changelings",
+    "Infect",
+    "Slivers",
+    "Snakes",
+    "Warriors",
+    "by OceanExplorer"
+  ],
+  "hash": "83ab201ca1b83a19",
+  "viewCount": 1027,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 68
+    },
+    "sourceCounts": {
+      "G": 31,
+      "C": 1
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 24
+      },
+      {
+        "name": "Desert of the Indomitable",
+        "count": 1
+      },
+      {
+        "name": "Fertile Thicket",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 76,
+      "totalCardCount": 76,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ulamog's Crusher"
+}

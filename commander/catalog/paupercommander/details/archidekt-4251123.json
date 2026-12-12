@@ -1,0 +1,451 @@
+{
+  "id": "archidekt-4251123",
+  "format": "paupercommander",
+  "name": "Bloodboil Sorcerer - Give Me the Blood Lord",
+  "archetype": "Bloodboil Sorcerer - Give Me the Blood Lord",
+  "colors": [
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Ardent Elementalist",
+    "Artillerize",
+    "Basilisk Gate",
+    "Beamtown Beatstick",
+    "Big Score",
+    "Bloodboil Sorcerer",
+    "Bloody Betrayal",
+    "Bonder's Ornament",
+    "Breath Weapon",
+    "Ceremonial Knife",
+    "Chromatic Star",
+    "Cliffgate",
+    "Coronation of Chaos",
+    "Crimson Fleet Commodore",
+    "Darksteel Citadel",
+    "Desert of the Fervent",
+    "Dwarven Mine",
+    "Electric Revelation",
+    "Experimental Synthesizer",
+    "Falkenrath Celebrants",
+    "Fang Dragon",
+    "Fiery Cannonade",
+    "Fireball",
+    "Forgotten Cave",
+    "Galvanic Blast",
+    "Ghirapur Gearcrafter",
+    "Goblin War Party",
+    "Goldvein Pick",
+    "Great Furnace",
+    "Haunted Fengraf",
+    "Heap Gate",
+    "Hijack",
+    "Hoarding Ogre",
+    "Honored Heirloom",
+    "Ichor Wellspring",
+    "Impulsive Pilferer",
+    "Ingenious Artillerist",
+    "Iron Myr",
+    "Kick in the Door",
+    "Kuldotha Rebirth",
+    "Lightning Bolt",
+    "Makeshift Munitions",
+    "Marching Duodrone",
+    "Mark of Mutiny",
+    "Marut",
+    "Mind Stone",
+    "Mountain",
+    "Mycosynth Wellspring",
+    "Myr Retriever",
+    "Navigation Orb",
+    "Network Terminal",
+    "Nimblewright Schematic",
+    "Orcish Vandal",
+    "Ornithopter of Paradise",
+    "Pirate's Pillage",
+    "Prized Statue",
+    "Rapacious Dragon",
+    "Reckless Fireweaver",
+    "Revolutionist",
+    "Rolling Thunder",
+    "Seize the Spoils",
+    "Shackles of Treachery",
+    "Shiny Impetus",
+    "Skyscanner",
+    "Smoldering Crater",
+    "Smoldering Spires",
+    "Spare Supplies",
+    "Staunch Throneguard",
+    "Sticky Fingers",
+    "Study Hall",
+    "Traitorous Blood",
+    "Unexpected Windfall",
+    "Workshop Assistant",
+    "Wrangle",
+    "Young Red Dragon"
+  ],
+  "event": "Archidekt",
+  "date": "2023-07-08",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4251123",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Ardent Elementalist",
+      "count": 1
+    },
+    {
+      "name": "Artillerize",
+      "count": 1
+    },
+    {
+      "name": "Basilisk Gate",
+      "count": 1
+    },
+    {
+      "name": "Beamtown Beatstick",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Bloody Betrayal",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Breath Weapon",
+      "count": 1
+    },
+    {
+      "name": "Ceremonial Knife",
+      "count": 1
+    },
+    {
+      "name": "Chromatic Star",
+      "count": 1
+    },
+    {
+      "name": "Cliffgate",
+      "count": 1
+    },
+    {
+      "name": "Coronation of Chaos",
+      "count": 1
+    },
+    {
+      "name": "Crimson Fleet Commodore",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Fervent",
+      "count": 1
+    },
+    {
+      "name": "Dwarven Mine",
+      "count": 1
+    },
+    {
+      "name": "Electric Revelation",
+      "count": 1
+    },
+    {
+      "name": "Experimental Synthesizer",
+      "count": 1
+    },
+    {
+      "name": "Falkenrath Celebrants",
+      "count": 1
+    },
+    {
+      "name": "Fang Dragon",
+      "count": 1
+    },
+    {
+      "name": "Fiery Cannonade",
+      "count": 1
+    },
+    {
+      "name": "Fireball",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Blast",
+      "count": 1
+    },
+    {
+      "name": "Ghirapur Gearcrafter",
+      "count": 1
+    },
+    {
+      "name": "Goblin War Party",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Heap Gate",
+      "count": 1
+    },
+    {
+      "name": "Hijack",
+      "count": 1
+    },
+    {
+      "name": "Hoarding Ogre",
+      "count": 1
+    },
+    {
+      "name": "Honored Heirloom",
+      "count": 1
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Impulsive Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Ingenious Artillerist",
+      "count": 1
+    },
+    {
+      "name": "Iron Myr",
+      "count": 1
+    },
+    {
+      "name": "Kick in the Door",
+      "count": 1
+    },
+    {
+      "name": "Kuldotha Rebirth",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Makeshift Munitions",
+      "count": 1
+    },
+    {
+      "name": "Marching Duodrone",
+      "count": 1
+    },
+    {
+      "name": "Mark of Mutiny",
+      "count": 1
+    },
+    {
+      "name": "Marut",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 25
+    },
+    {
+      "name": "Mycosynth Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Myr Retriever",
+      "count": 1
+    },
+    {
+      "name": "Navigation Orb",
+      "count": 1
+    },
+    {
+      "name": "Network Terminal",
+      "count": 1
+    },
+    {
+      "name": "Nimblewright Schematic",
+      "count": 1
+    },
+    {
+      "name": "Orcish Vandal",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Pirate's Pillage",
+      "count": 1
+    },
+    {
+      "name": "Prized Statue",
+      "count": 1
+    },
+    {
+      "name": "Rapacious Dragon",
+      "count": 1
+    },
+    {
+      "name": "Reckless Fireweaver",
+      "count": 1
+    },
+    {
+      "name": "Revolutionist",
+      "count": 1
+    },
+    {
+      "name": "Rolling Thunder",
+      "count": 1
+    },
+    {
+      "name": "Seize the Spoils",
+      "count": 1
+    },
+    {
+      "name": "Shackles of Treachery",
+      "count": 1
+    },
+    {
+      "name": "Shiny Impetus",
+      "count": 1
+    },
+    {
+      "name": "Skyscanner",
+      "count": 1
+    },
+    {
+      "name": "Smoldering Crater",
+      "count": 1
+    },
+    {
+      "name": "Smoldering Spires",
+      "count": 1
+    },
+    {
+      "name": "Spare Supplies",
+      "count": 1
+    },
+    {
+      "name": "Staunch Throneguard",
+      "count": 1
+    },
+    {
+      "name": "Sticky Fingers",
+      "count": 1
+    },
+    {
+      "name": "Study Hall",
+      "count": 1
+    },
+    {
+      "name": "Traitorous Blood",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Workshop Assistant",
+      "count": 1
+    },
+    {
+      "name": "Wrangle",
+      "count": 1
+    },
+    {
+      "name": "Young Red Dragon",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Bloodboil Sorcerer",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Artifacts",
+    "Dungeon",
+    "Forced Combat",
+    "by LegendaryCreature-Andy"
+  ],
+  "hash": "cc5b6408c2c6336a",
+  "viewCount": 1366,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 48
+    },
+    "sourceCounts": {
+      "C": 3,
+      "R": 31
+    },
+    "landCount": 37,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 25
+      },
+      {
+        "name": "Basilisk Gate",
+        "count": 1
+      },
+      {
+        "name": "Cliffgate",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 75,
+      "totalCardCount": 75,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Marut"
+}

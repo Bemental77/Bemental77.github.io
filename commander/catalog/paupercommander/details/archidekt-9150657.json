@@ -1,0 +1,494 @@
+{
+  "id": "archidekt-9150657",
+  "format": "paupercommander",
+  "name": "Arabella, abandoned doll - Pauper",
+  "archetype": "Arabella, abandoned doll - Pauper",
+  "colors": [
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arabella, Abandoned Doll",
+    "Arcane Signet",
+    "Ash Barrens",
+    "Battle Screech",
+    "Benevolent Bodyguard",
+    "Big Score",
+    "Blacksmith's Skill",
+    "Blessed Hippogriff",
+    "Boros Garrison",
+    "Boros Locket",
+    "Chains of Custody",
+    "Charge of the Mites",
+    "Clockwork Percussionist",
+    "Cloudshift",
+    "Clowning Around",
+    "Command Tower",
+    "Commander's Sphere",
+    "Dangerous Wager",
+    "Dawn Charm",
+    "Deserter's Disciple",
+    "Dragon Fodder",
+    "Dwarven Mine",
+    "Empty the Warrens",
+    "Ephemerate",
+    "Escape Tunnel",
+    "Felidar Cub",
+    "Forgotten Cave",
+    "Genasi Enforcers",
+    "Generator Servant",
+    "Generous Gift",
+    "Glimpse the Impossible",
+    "Goblin Chirurgeon",
+    "Goblin Instigator",
+    "Goblin Motivator",
+    "Goblin Smuggler",
+    "Goblin Tunneler",
+    "Gold Myr",
+    "Guttersnipe",
+    "Hardened Escort",
+    "Helpful Hunter",
+    "Highway Robbery",
+    "Hordeling Outburst",
+    "Impact Tremors",
+    "Impulsive Pilferer",
+    "Iron Myr",
+    "Kami of False Hope",
+    "Krenko's Command",
+    "Lifelink",
+    "Loran's Escape",
+    "Manakin",
+    "Mind Stone",
+    "Molten Gatekeeper",
+    "Mountain",
+    "Ornithopter of Paradise",
+    "Outnumber",
+    "Pathmaker Initiate",
+    "Phyrexian Walker",
+    "Plains",
+    "Ragged Playmate",
+    "Raid Bombardment",
+    "Rally at the Hornburg",
+    "Reckless Barbarian",
+    "Reckless Impulse",
+    "Rootborn Defenses",
+    "Secluded Steppe",
+    "Sejiri Steppe",
+    "Slip On the Ring",
+    "Smoldering Spires",
+    "Sneaking Guide",
+    "Spirited Companion",
+    "Squire's Devotion",
+    "Take Up the Shield",
+    "The Autonomous Furnace",
+    "The Fair Basilica",
+    "Thraben Charm",
+    "Torch Fiend",
+    "Trapped in the Screen",
+    "Tuktuk Rubblefort",
+    "Unexpected Windfall",
+    "Unruly Catapult",
+    "Wrenn's Resolve",
+    "Wyrm's Crossing Patrol",
+    "Your Temple Is Under Attack"
+  ],
+  "event": "Archidekt",
+  "date": "2026-06-20",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/9150657",
+  "mainboard": [
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Battle Screech",
+      "count": 1
+    },
+    {
+      "name": "Benevolent Bodyguard",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Blacksmith's Skill",
+      "count": 1
+    },
+    {
+      "name": "Blessed Hippogriff",
+      "count": 1
+    },
+    {
+      "name": "Boros Garrison",
+      "count": 1
+    },
+    {
+      "name": "Boros Locket",
+      "count": 1
+    },
+    {
+      "name": "Chains of Custody",
+      "count": 1
+    },
+    {
+      "name": "Charge of the Mites",
+      "count": 1
+    },
+    {
+      "name": "Clockwork Percussionist",
+      "count": 1
+    },
+    {
+      "name": "Cloudshift",
+      "count": 1
+    },
+    {
+      "name": "Clowning Around",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Dangerous Wager",
+      "count": 1
+    },
+    {
+      "name": "Dawn Charm",
+      "count": 1
+    },
+    {
+      "name": "Deserter's Disciple",
+      "count": 1
+    },
+    {
+      "name": "Dragon Fodder",
+      "count": 1
+    },
+    {
+      "name": "Dwarven Mine",
+      "count": 1
+    },
+    {
+      "name": "Empty the Warrens",
+      "count": 1
+    },
+    {
+      "name": "Ephemerate",
+      "count": 1
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Felidar Cub",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Genasi Enforcers",
+      "count": 1
+    },
+    {
+      "name": "Generator Servant",
+      "count": 1
+    },
+    {
+      "name": "Generous Gift",
+      "count": 1
+    },
+    {
+      "name": "Glimpse the Impossible",
+      "count": 1
+    },
+    {
+      "name": "Goblin Chirurgeon",
+      "count": 1
+    },
+    {
+      "name": "Goblin Instigator",
+      "count": 1
+    },
+    {
+      "name": "Goblin Motivator",
+      "count": 1
+    },
+    {
+      "name": "Goblin Smuggler",
+      "count": 1
+    },
+    {
+      "name": "Goblin Tunneler",
+      "count": 1
+    },
+    {
+      "name": "Gold Myr",
+      "count": 1
+    },
+    {
+      "name": "Guttersnipe",
+      "count": 1
+    },
+    {
+      "name": "Hardened Escort",
+      "count": 1
+    },
+    {
+      "name": "Helpful Hunter",
+      "count": 1
+    },
+    {
+      "name": "Highway Robbery",
+      "count": 1
+    },
+    {
+      "name": "Hordeling Outburst",
+      "count": 1
+    },
+    {
+      "name": "Impact Tremors",
+      "count": 1
+    },
+    {
+      "name": "Impulsive Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Iron Myr",
+      "count": 1
+    },
+    {
+      "name": "Kami of False Hope",
+      "count": 1
+    },
+    {
+      "name": "Krenko's Command",
+      "count": 1
+    },
+    {
+      "name": "Lifelink",
+      "count": 1
+    },
+    {
+      "name": "Loran's Escape",
+      "count": 1
+    },
+    {
+      "name": "Manakin",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Molten Gatekeeper",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 10
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Outnumber",
+      "count": 1
+    },
+    {
+      "name": "Pathmaker Initiate",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Walker",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 9
+    },
+    {
+      "name": "Ragged Playmate",
+      "count": 1
+    },
+    {
+      "name": "Raid Bombardment",
+      "count": 1
+    },
+    {
+      "name": "Rally at the Hornburg",
+      "count": 1
+    },
+    {
+      "name": "Reckless Barbarian",
+      "count": 1
+    },
+    {
+      "name": "Reckless Impulse",
+      "count": 1
+    },
+    {
+      "name": "Rootborn Defenses",
+      "count": 1
+    },
+    {
+      "name": "Secluded Steppe",
+      "count": 1
+    },
+    {
+      "name": "Sejiri Steppe",
+      "count": 1
+    },
+    {
+      "name": "Slip On the Ring",
+      "count": 1
+    },
+    {
+      "name": "Smoldering Spires",
+      "count": 1
+    },
+    {
+      "name": "Sneaking Guide",
+      "count": 1
+    },
+    {
+      "name": "Spirited Companion",
+      "count": 1
+    },
+    {
+      "name": "Squire's Devotion",
+      "count": 1
+    },
+    {
+      "name": "Take Up the Shield",
+      "count": 1
+    },
+    {
+      "name": "The Autonomous Furnace",
+      "count": 1
+    },
+    {
+      "name": "The Fair Basilica",
+      "count": 1
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 1
+    },
+    {
+      "name": "Torch Fiend",
+      "count": 1
+    },
+    {
+      "name": "Trapped in the Screen",
+      "count": 1
+    },
+    {
+      "name": "Tuktuk Rubblefort",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Unruly Catapult",
+      "count": 1
+    },
+    {
+      "name": "Wrenn's Resolve",
+      "count": 1
+    },
+    {
+      "name": "Wyrm's Crossing Patrol",
+      "count": 1
+    },
+    {
+      "name": "Your Temple Is Under Attack",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Arabella, Abandoned Doll",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Aggro",
+    "Attack Triggers",
+    "Competitive PDH",
+    "Lifegain",
+    "Skulk",
+    "Tiny Leaders",
+    "Unblockable",
+    "by WelldyBoss"
+  ],
+  "hash": "dcb608b9eeba4a2a",
+  "viewCount": 5605,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 28,
+      "R": 36
+    },
+    "sourceCounts": {
+      "C": 1,
+      "R": 15,
+      "W": 13
+    },
+    "landCount": 30,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 10
+      },
+      {
+        "name": "Plains",
+        "count": 9
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 82,
+      "totalCardCount": 82,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Battle Screech"
+}

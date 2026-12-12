@@ -1,0 +1,236 @@
+{
+  "id": "mtgtop8-88055-868060",
+  "format": "standard",
+  "name": "Sultai Control",
+  "archetype": "Sultai Control",
+  "colors": [
+    "B",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Cornucopia",
+    "Ancient Vendetta",
+    "Bitter Triumph",
+    "Blooming Marsh",
+    "Deadly Cover-Up",
+    "Deathcap Glade",
+    "Deceit",
+    "Dreamroot Cascade",
+    "Duress",
+    "Emeritus of Ideation",
+    "Glarb, Calamity's Augur",
+    "Gloomlake Verge",
+    "Island",
+    "Oildeep Gearhulk",
+    "Overgrown Tomb",
+    "Qarsi Revenant",
+    "Rakshasa's Bargain",
+    "Requiting Hex",
+    "Restless Reef",
+    "Shoot the Sheriff",
+    "Stock Up",
+    "Strategic Betrayal",
+    "Superior Spider-Man",
+    "Swamp",
+    "Undercity Sewers",
+    "Urgent Necropsy",
+    "Wan Shi Tong, Librarian",
+    "Watery Grave",
+    "Wistfulness",
+    "Withering Curse"
+  ],
+  "event": "Spectacular 100K @ Club Central Hurstville (Sydney, Australia)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=88055&d=868060&f=ST",
+  "mainboard": [
+    {
+      "name": "Ancient Cornucopia",
+      "count": 2
+    },
+    {
+      "name": "Bitter Triumph",
+      "count": 2
+    },
+    {
+      "name": "Blooming Marsh",
+      "count": 2
+    },
+    {
+      "name": "Deadly Cover-Up",
+      "count": 3
+    },
+    {
+      "name": "Deathcap Glade",
+      "count": 2
+    },
+    {
+      "name": "Deceit",
+      "count": 4
+    },
+    {
+      "name": "Dreamroot Cascade",
+      "count": 2
+    },
+    {
+      "name": "Emeritus of Ideation",
+      "count": 1
+    },
+    {
+      "name": "Glarb, Calamity's Augur",
+      "count": 2
+    },
+    {
+      "name": "Gloomlake Verge",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Oildeep Gearhulk",
+      "count": 1
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 4
+    },
+    {
+      "name": "Qarsi Revenant",
+      "count": 1
+    },
+    {
+      "name": "Rakshasa's Bargain",
+      "count": 4
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 4
+    },
+    {
+      "name": "Restless Reef",
+      "count": 4
+    },
+    {
+      "name": "Shoot the Sheriff",
+      "count": 1
+    },
+    {
+      "name": "Stock Up",
+      "count": 2
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 2
+    },
+    {
+      "name": "Superior Spider-Man",
+      "count": 3
+    },
+    {
+      "name": "Swamp",
+      "count": 2
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Watery Grave",
+      "count": 4
+    },
+    {
+      "name": "Wistfulness",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ancient Vendetta",
+      "count": 1
+    },
+    {
+      "name": "Deadly Cover-Up",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 4
+    },
+    {
+      "name": "Emeritus of Ideation",
+      "count": 1
+    },
+    {
+      "name": "Oildeep Gearhulk",
+      "count": 2
+    },
+    {
+      "name": "Qarsi Revenant",
+      "count": 2
+    },
+    {
+      "name": "Urgent Necropsy",
+      "count": 1
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 1
+    },
+    {
+      "name": "Withering Curse",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "8505973ffa90859e",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 12,
+      "B": 36,
+      "U": 28
+    },
+    "sourceCounts": {
+      "B": 23,
+      "G": 10,
+      "U": 16
+    },
+    "landCount": 26,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Gloomlake Verge",
+        "count": 4
+      },
+      {
+        "name": "Overgrown Tomb",
+        "count": 4
+      },
+      {
+        "name": "Restless Reef",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 25,
+      "totalCardCount": 25,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Deceit"
+}

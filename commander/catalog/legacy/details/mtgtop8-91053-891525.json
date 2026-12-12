@@ -1,0 +1,238 @@
+{
+  "id": "mtgtop8-91053-891525",
+  "format": "legacy",
+  "name": "Artifacts Blue",
+  "archetype": "Artifacts Blue",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aetherflux Reservoir",
+    "Ancient Tomb",
+    "Consign to Memory",
+    "Dismember",
+    "Emry, Lurker of the Loch",
+    "Flame of Anor",
+    "Flusterstorm",
+    "Force of Negation",
+    "Force of Will",
+    "Grafdigger's Cage",
+    "Grim Monolith",
+    "Haywire Mite",
+    "Hydroblast",
+    "Island",
+    "Lotus Petal",
+    "Manifold Key",
+    "Mishra's Bauble",
+    "Mox Opal",
+    "Paradox Engine",
+    "Paradoxical Outcome",
+    "Petrified Hamlet",
+    "Pithing Needle",
+    "Pyrite Spellbomb",
+    "Pyroblast",
+    "Seat of the Synod",
+    "Sink into Stupor",
+    "Skateboard",
+    "Soul-Guide Lantern",
+    "The One Ring",
+    "Thoughtcast",
+    "Thundertrap Trainer",
+    "Urza's Bauble",
+    "Urza's Saga"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91053&d=891525&f=LE",
+  "mainboard": [
+    {
+      "name": "Aetherflux Reservoir",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 3
+    },
+    {
+      "name": "Emry, Lurker of the Loch",
+      "count": 4
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Grim Monolith",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Manifold Key",
+      "count": 1
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 4
+    },
+    {
+      "name": "Mox Opal",
+      "count": 4
+    },
+    {
+      "name": "Paradox Engine",
+      "count": 1
+    },
+    {
+      "name": "Paradoxical Outcome",
+      "count": 3
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 3
+    },
+    {
+      "name": "Pyrite Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 4
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 1
+    },
+    {
+      "name": "Skateboard",
+      "count": 1
+    },
+    {
+      "name": "The One Ring",
+      "count": 3
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 4
+    },
+    {
+      "name": "Thundertrap Trainer",
+      "count": 2
+    },
+    {
+      "name": "Urza's Bauble",
+      "count": 3
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Dismember",
+      "count": 1
+    },
+    {
+      "name": "Flame of Anor",
+      "count": 1
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 1
+    },
+    {
+      "name": "Haywire Mite",
+      "count": 1
+    },
+    {
+      "name": "Hydroblast",
+      "count": 1
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Pyrite Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 1
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "72815544bcb5b49f",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 23
+    },
+    "sourceCounts": {
+      "C": 10,
+      "U": 5
+    },
+    "landCount": 15,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Seat of the Synod",
+        "count": 4
+      },
+      {
+        "name": "Urza's Saga",
+        "count": 4
+      },
+      {
+        "name": "Ancient Tomb",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Force of Will"
+}

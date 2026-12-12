@@ -1,0 +1,189 @@
+{
+  "id": "mtgtop8-91677-896273",
+  "format": "modern",
+  "name": "UR Cutter Prowess",
+  "archetype": "UR Cutter Prowess",
+  "colors": [
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arid Mesa",
+    "Bloodstained Mire",
+    "Consign to Memory",
+    "Cori-Steel Cutter",
+    "Dragon's Rage Channeler",
+    "Expressive Iteration",
+    "Fiery Islet",
+    "Into the Flood Maw",
+    "Lava Dart",
+    "Lightning Bolt",
+    "Mishra's Bauble",
+    "Monastery Swiftspear",
+    "Mountain",
+    "Mutagenic Growth",
+    "Pompous Battlemage",
+    "Preordain",
+    "Prismari Charm",
+    "Slickshot Show-Off",
+    "Spell Pierce",
+    "Spell Snare",
+    "Steam Vents",
+    "Thundering Falls",
+    "Unholy Heat",
+    "Wooded Foothills"
+  ],
+  "event": "Ottawa 2026-27 Round 1 Regional Championship - F2FTour @ Gatineau (Québec)",
+  "date": "",
+  "placement": 17,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91677&d=896273&f=MO",
+  "mainboard": [
+    {
+      "name": "Arid Mesa",
+      "count": 3
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 3
+    },
+    {
+      "name": "Cori-Steel Cutter",
+      "count": 4
+    },
+    {
+      "name": "Dragon's Rage Channeler",
+      "count": 4
+    },
+    {
+      "name": "Expressive Iteration",
+      "count": 4
+    },
+    {
+      "name": "Fiery Islet",
+      "count": 2
+    },
+    {
+      "name": "Lava Dart",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 4
+    },
+    {
+      "name": "Monastery Swiftspear",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 3
+    },
+    {
+      "name": "Mutagenic Growth",
+      "count": 4
+    },
+    {
+      "name": "Pompous Battlemage",
+      "count": 4
+    },
+    {
+      "name": "Preordain",
+      "count": 4
+    },
+    {
+      "name": "Slickshot Show-Off",
+      "count": 2
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 4
+    },
+    {
+      "name": "Into the Flood Maw",
+      "count": 2
+    },
+    {
+      "name": "Prismari Charm",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "Unholy Heat",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "9adaaff1f1197dfa",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 34,
+      "U": 8,
+      "G": 4
+    },
+    "sourceCounts": {
+      "R": 10,
+      "U": 7
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Steam Vents",
+        "count": 4
+      },
+      {
+        "name": "Arid Mesa",
+        "count": 3
+      },
+      {
+        "name": "Bloodstained Mire",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Cori-Steel Cutter"
+}

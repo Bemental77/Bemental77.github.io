@@ -1,0 +1,223 @@
+{
+  "id": "mtgtop8-91198-892703",
+  "format": "modern",
+  "name": "Instant Reanimator",
+  "archetype": "Instant Reanimator",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Atraxa, Grand Unifier",
+    "Blood Crypt",
+    "Blood Moon",
+    "Bloodstained Mire",
+    "Collective Brutality",
+    "Damnation",
+    "Dauthi Voidwalker",
+    "Emperor of Bones",
+    "Faithless Looting",
+    "Footsteps of the Goryo",
+    "Force of Vigor",
+    "Ghalta, Stampede Tyrant",
+    "Goryo's Vengeance",
+    "Griselbrand",
+    "Ilharg, the Raze-Boar",
+    "Koma, World-Eater",
+    "Marsh Flats",
+    "Meltdown",
+    "Polluted Delta",
+    "Raph & Mikey, Troublemakers",
+    "Raucous Theater",
+    "Redirect Lightning",
+    "Swamp",
+    "Talisman of Indulgence",
+    "Thoughtseize",
+    "Through the Breach",
+    "Untimely Malfunction",
+    "Verdant Catacombs"
+  ],
+  "event": "Reality Fracture Box Giveaway @ TC (Osaka, Japan)",
+  "date": "2026-09-23",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91198&d=892703&f=MO",
+  "mainboard": [
+    {
+      "name": "Atraxa, Grand Unifier",
+      "count": 4
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 3
+    },
+    {
+      "name": "Blood Moon",
+      "count": 3
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 4
+    },
+    {
+      "name": "Collective Brutality",
+      "count": 2
+    },
+    {
+      "name": "Damnation",
+      "count": 1
+    },
+    {
+      "name": "Emperor of Bones",
+      "count": 4
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 4
+    },
+    {
+      "name": "Footsteps of the Goryo",
+      "count": 3
+    },
+    {
+      "name": "Ghalta, Stampede Tyrant",
+      "count": 1
+    },
+    {
+      "name": "Goryo's Vengeance",
+      "count": 4
+    },
+    {
+      "name": "Griselbrand",
+      "count": 2
+    },
+    {
+      "name": "Koma, World-Eater",
+      "count": 3
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 4
+    },
+    {
+      "name": "Raph & Mikey, Troublemakers",
+      "count": 2
+    },
+    {
+      "name": "Raucous Theater",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 2
+    },
+    {
+      "name": "Talisman of Indulgence",
+      "count": 3
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Damnation",
+      "count": 1
+    },
+    {
+      "name": "Dauthi Voidwalker",
+      "count": 2
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 3
+    },
+    {
+      "name": "Ilharg, the Raze-Boar",
+      "count": 2
+    },
+    {
+      "name": "Meltdown",
+      "count": 2
+    },
+    {
+      "name": "Redirect Lightning",
+      "count": 1
+    },
+    {
+      "name": "Through the Breach",
+      "count": 3
+    },
+    {
+      "name": "Untimely Malfunction",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "6672fbcc20a43c8d",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 17,
+      "W": 4,
+      "U": 10,
+      "B": 31,
+      "R": 11
+    },
+    "sourceCounts": {
+      "B": 7,
+      "R": 5
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Bloodstained Mire",
+        "count": 4
+      },
+      {
+        "name": "Polluted Delta",
+        "count": 4
+      },
+      {
+        "name": "Verdant Catacombs",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Griselbrand"
+}

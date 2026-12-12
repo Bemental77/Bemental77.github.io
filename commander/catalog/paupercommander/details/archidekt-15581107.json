@@ -1,0 +1,500 @@
+{
+  "id": "archidekt-15581107",
+  "format": "paupercommander",
+  "name": "Mm'menon, Uthros Exile - Defender Aggro",
+  "archetype": "Mm'menon, Uthros Exile - Defender Aggro",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Academy Wall",
+    "Arcane Denial",
+    "Arcane Signet",
+    "Ash Barrens",
+    "Awaken the Inferno",
+    "Backstreet Bruiser",
+    "Battle Rampart",
+    "Big Score",
+    "Blur",
+    "Brimstone Trebuchet",
+    "Coastal Bulwark",
+    "Combat Tutorial",
+    "Command Tower",
+    "Crashing Drawbridge",
+    "Deep Analysis",
+    "Desert",
+    "Drift of Phantasms",
+    "Echoing Truth",
+    "Expedition Lookout",
+    "Fade Away",
+    "Fellwar Stone",
+    "Forgotten Cave",
+    "Gleaming Barrier",
+    "Great Furnace",
+    "Guardians of Oboro",
+    "Haunted Fengraf",
+    "Hydraulic Helper",
+    "Island",
+    "Izzet Boilerworks",
+    "Izzet Signet",
+    "Karsus Depthguard",
+    "Lightning Bolt",
+    "Lobber Crew",
+    "Lonely Sandbar",
+    "Lórien Revealed",
+    "Mechan Shieldmate",
+    "Mm'menon, Uthros Exile",
+    "Mnemonic Wall",
+    "Molten Tributary",
+    "Mountain",
+    "Mystic Sanctuary",
+    "Night Market",
+    "Nivix Cyclops",
+    "Oona's Grace",
+    "Ophidian Eye",
+    "Peculiar Lighthouse",
+    "Pirate's Prize",
+    "Piston-Fist Cyclops",
+    "Plunder the Trollshaws",
+    "Ponder",
+    "Preordain",
+    "Prismari Campus",
+    "Prismari Pledgemage",
+    "Quicksilver Dagger",
+    "Run Away Together",
+    "Seat of the Synod",
+    "Secret Door",
+    "Secrets of the Golden City",
+    "Seize the Spoils",
+    "Shield-Wall Sentinel",
+    "Shipwreck Sentry",
+    "Silverbluff Bridge",
+    "Skyclave Sentinel",
+    "Spear Spewer",
+    "Spectacle Summit",
+    "Spire Serpent",
+    "Stirring Bard",
+    "Surveillance Phantasm",
+    "Tandem Lookout",
+    "The Autonomous Furnace",
+    "The Surgical Bay",
+    "Thermo-Alchemist",
+    "Thoughtcast",
+    "Ticket Tortoise",
+    "Treasure Cruise",
+    "Tuktuk Rubblefort",
+    "Unexpected Windfall",
+    "Unruly Catapult",
+    "Vandalblast",
+    "Vent Sentinel",
+    "Volatile Fjord",
+    "Wall of Runes",
+    "Wayfarer's Bauble",
+    "You've Been Caught Stealing"
+  ],
+  "event": "Archidekt",
+  "date": "2026-10-04",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/15581107",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Academy Wall",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Awaken the Inferno",
+      "count": 1
+    },
+    {
+      "name": "Backstreet Bruiser",
+      "count": 1
+    },
+    {
+      "name": "Battle Rampart",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Blur",
+      "count": 1
+    },
+    {
+      "name": "Brimstone Trebuchet",
+      "count": 1
+    },
+    {
+      "name": "Coastal Bulwark",
+      "count": 1
+    },
+    {
+      "name": "Combat Tutorial",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Crashing Drawbridge",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Desert",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 1
+    },
+    {
+      "name": "Echoing Truth",
+      "count": 1
+    },
+    {
+      "name": "Expedition Lookout",
+      "count": 1
+    },
+    {
+      "name": "Fade Away",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Gleaming Barrier",
+      "count": 1
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "Guardians of Oboro",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Hydraulic Helper",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 10
+    },
+    {
+      "name": "Izzet Boilerworks",
+      "count": 1
+    },
+    {
+      "name": "Izzet Signet",
+      "count": 1
+    },
+    {
+      "name": "Karsus Depthguard",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Lobber Crew",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Mechan Shieldmate",
+      "count": 1
+    },
+    {
+      "name": "Mnemonic Wall",
+      "count": 1
+    },
+    {
+      "name": "Molten Tributary",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 7
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Night Market",
+      "count": 1
+    },
+    {
+      "name": "Nivix Cyclops",
+      "count": 1
+    },
+    {
+      "name": "Oona's Grace",
+      "count": 1
+    },
+    {
+      "name": "Ophidian Eye",
+      "count": 1
+    },
+    {
+      "name": "Peculiar Lighthouse",
+      "count": 1
+    },
+    {
+      "name": "Pirate's Prize",
+      "count": 1
+    },
+    {
+      "name": "Piston-Fist Cyclops",
+      "count": 1
+    },
+    {
+      "name": "Plunder the Trollshaws",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Prismari Campus",
+      "count": 1
+    },
+    {
+      "name": "Prismari Pledgemage",
+      "count": 1
+    },
+    {
+      "name": "Quicksilver Dagger",
+      "count": 1
+    },
+    {
+      "name": "Run Away Together",
+      "count": 1
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 1
+    },
+    {
+      "name": "Secret Door",
+      "count": 1
+    },
+    {
+      "name": "Secrets of the Golden City",
+      "count": 1
+    },
+    {
+      "name": "Seize the Spoils",
+      "count": 1
+    },
+    {
+      "name": "Shield-Wall Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Shipwreck Sentry",
+      "count": 1
+    },
+    {
+      "name": "Silverbluff Bridge",
+      "count": 1
+    },
+    {
+      "name": "Skyclave Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Spear Spewer",
+      "count": 1
+    },
+    {
+      "name": "Spectacle Summit",
+      "count": 1
+    },
+    {
+      "name": "Spire Serpent",
+      "count": 1
+    },
+    {
+      "name": "Stirring Bard",
+      "count": 1
+    },
+    {
+      "name": "Surveillance Phantasm",
+      "count": 1
+    },
+    {
+      "name": "Tandem Lookout",
+      "count": 1
+    },
+    {
+      "name": "The Autonomous Furnace",
+      "count": 1
+    },
+    {
+      "name": "The Surgical Bay",
+      "count": 1
+    },
+    {
+      "name": "Thermo-Alchemist",
+      "count": 1
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 1
+    },
+    {
+      "name": "Ticket Tortoise",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Tuktuk Rubblefort",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Unruly Catapult",
+      "count": 1
+    },
+    {
+      "name": "Vandalblast",
+      "count": 1
+    },
+    {
+      "name": "Vent Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Volatile Fjord",
+      "count": 1
+    },
+    {
+      "name": "Wall of Runes",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "You've Been Caught Stealing",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Mm'menon, Uthros Exile",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Defenders",
+    "Pingers",
+    "Stompy",
+    "by TomWdecks"
+  ],
+  "hash": "149c44d05a7a6c96",
+  "viewCount": 1316,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 25,
+      "U": 39
+    },
+    "sourceCounts": {
+      "C": 3,
+      "R": 17,
+      "U": 21
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 10
+      },
+      {
+        "name": "Mountain",
+        "count": 7
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 84,
+      "totalCardCount": 84,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

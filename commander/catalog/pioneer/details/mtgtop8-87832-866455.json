@@ -1,0 +1,213 @@
+{
+  "id": "mtgtop8-87832-866455",
+  "format": "pioneer",
+  "name": "Mono Black Aggro",
+  "archetype": "Mono Black Aggro",
+  "colors": [
+    "B"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Agadeem's Awakening",
+    "Baron Helmut Zemo",
+    "Castle Locthwain",
+    "Cut Down",
+    "Duress",
+    "Extinction Event",
+    "Fatal Push",
+    "Gifted Aetherborn",
+    "Gray Merchant of Asphodel",
+    "Hive of the Eye Tyrant",
+    "Hoarding Broodlord",
+    "Invoke Despair",
+    "Leyline of the Void",
+    "Liliana, the Last Hope",
+    "Nykthos, Shrine to Nyx",
+    "Overlord of the Balemurk",
+    "Path of Peril",
+    "Phyrexian Obliterator",
+    "Qarsi Revenant",
+    "Sheoldred, the Apocalypse",
+    "Sorin the Mirthless",
+    "Sunken Citadel",
+    "Swamp",
+    "Takenuma, Abandoned Mire",
+    "The Meathook Massacre",
+    "Thoughtseize",
+    "Tymaret, Chosen from Death",
+    "Urborg, Tomb of Yawgmoth",
+    "Valgavoth, Terror Eater"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 13,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=87832&d=866455&f=PI",
+  "mainboard": [
+    {
+      "name": "Agadeem's Awakening",
+      "count": 3
+    },
+    {
+      "name": "Baron Helmut Zemo",
+      "count": 4
+    },
+    {
+      "name": "Castle Locthwain",
+      "count": 2
+    },
+    {
+      "name": "Cut Down",
+      "count": 2
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Gifted Aetherborn",
+      "count": 4
+    },
+    {
+      "name": "Gray Merchant of Asphodel",
+      "count": 2
+    },
+    {
+      "name": "Hive of the Eye Tyrant",
+      "count": 1
+    },
+    {
+      "name": "Hoarding Broodlord",
+      "count": 1
+    },
+    {
+      "name": "Invoke Despair",
+      "count": 3
+    },
+    {
+      "name": "Liliana, the Last Hope",
+      "count": 1
+    },
+    {
+      "name": "Nykthos, Shrine to Nyx",
+      "count": 4
+    },
+    {
+      "name": "Overlord of the Balemurk",
+      "count": 4
+    },
+    {
+      "name": "Sheoldred, the Apocalypse",
+      "count": 2
+    },
+    {
+      "name": "Sunken Citadel",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 9
+    },
+    {
+      "name": "Takenuma, Abandoned Mire",
+      "count": 1
+    },
+    {
+      "name": "The Meathook Massacre",
+      "count": 2
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Tymaret, Chosen from Death",
+      "count": 2
+    },
+    {
+      "name": "Urborg, Tomb of Yawgmoth",
+      "count": 2
+    },
+    {
+      "name": "Valgavoth, Terror Eater",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Extinction Event",
+      "count": 1
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 4
+    },
+    {
+      "name": "Liliana, the Last Hope",
+      "count": 1
+    },
+    {
+      "name": "Path of Peril",
+      "count": 2
+    },
+    {
+      "name": "Phyrexian Obliterator",
+      "count": 2
+    },
+    {
+      "name": "Qarsi Revenant",
+      "count": 2
+    },
+    {
+      "name": "Sorin the Mirthless",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "227ca7789875efd9",
+  "manaProfile": {
+    "colors": [
+      "B"
+    ],
+    "pipCounts": {
+      "B": 83
+    },
+    "sourceCounts": {
+      "B": 15
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 9
+      },
+      {
+        "name": "Nykthos, Shrine to Nyx",
+        "count": 4
+      },
+      {
+        "name": "Castle Locthwain",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Valgavoth, Terror Eater"
+}

@@ -1,0 +1,526 @@
+{
+  "id": "archidekt-12029016",
+  "format": "paupercommander",
+  "name": "Bone-Cairn PEDH",
+  "archetype": "Bone-Cairn PEDH",
+  "colors": [
+    "B",
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Abraded Bluffs",
+    "Advance Scout",
+    "Altar's Reap",
+    "Anointer Priest",
+    "Arcane Signet",
+    "Blessed Hippogriff",
+    "Blood Aspirant",
+    "Bloodfell Caves",
+    "Bloodflow Connoisseur",
+    "Body Dropper",
+    "Bone-Cairn Butcher",
+    "Boros Signet",
+    "Bound by Moonsilver",
+    "Carrion Feeder",
+    "Cathar Commando",
+    "Command Tower",
+    "Corrupted Conviction",
+    "Costly Plunder",
+    "Dark Privilege",
+    "Dark-Dweller Oracle",
+    "Deadly Dispute",
+    "Dread Return",
+    "Dreg Recycler",
+    "Drossforge Bridge",
+    "Drown in Sorrow",
+    "Everflowing Chalice",
+    "Eviscerator's Insight",
+    "Evolving Wilds",
+    "Falkenrath Noble",
+    "Fanatical Offering",
+    "Feed the Swarm",
+    "Forlorn Flats",
+    "Genasi Enforcers",
+    "Geothermal Bog",
+    "Guardian Idol",
+    "Hinterland Sanctifier",
+    "Hunted Witness",
+    "Jagged Barrens",
+    "Legion Vanguard",
+    "Makeshift Munitions",
+    "Mind Stone",
+    "Ministrant of Obligation",
+    "Moan of the Unhallowed",
+    "Mold Folk",
+    "Mordor Muster",
+    "Mountain",
+    "Nadier's Nightblade",
+    "Nightblade Brigade",
+    "Not Dead After All",
+    "Orzhov Basilica",
+    "Orzhov Signet",
+    "Path of Ancestry",
+    "Plains",
+    "Quick-Draw Katana",
+    "Raise the Alarm",
+    "Rakdos Carnarium",
+    "Rakdos Signet",
+    "Raucous Carnival",
+    "Rowan's Grim Search",
+    "Rustvale Bridge",
+    "Sacred Peaks",
+    "Scoured Barrens",
+    "Shattered Landscape",
+    "Shock Brigade",
+    "Skulltap",
+    "Snarling Gorehound",
+    "Spark Reaper",
+    "Sunder the Gateway",
+    "Sunlit Marsh",
+    "Swamp",
+    "Sworn Companions",
+    "Tabaxi Toucaneers",
+    "Terramorphic Expanse",
+    "Thraben Charm",
+    "Thriving Bluff",
+    "Thriving Heath",
+    "Thriving Moor",
+    "Tiamat's Fanatics",
+    "Tragic Slip",
+    "Tramway Station",
+    "Undercity Scrounger",
+    "Undying Malice",
+    "Village Rites",
+    "Viscera Seer",
+    "Voracious Vermin",
+    "Warded Battlements",
+    "Wind-Scarred Crag",
+    "Witch's Cauldron",
+    "Wyrm's Crossing Patrol"
+  ],
+  "event": "Archidekt",
+  "date": "2025-04-06",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/12029016",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Abraded Bluffs",
+      "count": 1
+    },
+    {
+      "name": "Advance Scout",
+      "count": 1
+    },
+    {
+      "name": "Altar's Reap",
+      "count": 1
+    },
+    {
+      "name": "Anointer Priest",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Blessed Hippogriff",
+      "count": 1
+    },
+    {
+      "name": "Blood Aspirant",
+      "count": 1
+    },
+    {
+      "name": "Bloodfell Caves",
+      "count": 1
+    },
+    {
+      "name": "Bloodflow Connoisseur",
+      "count": 1
+    },
+    {
+      "name": "Body Dropper",
+      "count": 1
+    },
+    {
+      "name": "Boros Signet",
+      "count": 1
+    },
+    {
+      "name": "Bound by Moonsilver",
+      "count": 1
+    },
+    {
+      "name": "Carrion Feeder",
+      "count": 1
+    },
+    {
+      "name": "Cathar Commando",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Corrupted Conviction",
+      "count": 1
+    },
+    {
+      "name": "Costly Plunder",
+      "count": 1
+    },
+    {
+      "name": "Dark Privilege",
+      "count": 1
+    },
+    {
+      "name": "Dark-Dweller Oracle",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Dread Return",
+      "count": 1
+    },
+    {
+      "name": "Dreg Recycler",
+      "count": 1
+    },
+    {
+      "name": "Drossforge Bridge",
+      "count": 1
+    },
+    {
+      "name": "Drown in Sorrow",
+      "count": 1
+    },
+    {
+      "name": "Everflowing Chalice",
+      "count": 1
+    },
+    {
+      "name": "Eviscerator's Insight",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Falkenrath Noble",
+      "count": 1
+    },
+    {
+      "name": "Fanatical Offering",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Forlorn Flats",
+      "count": 1
+    },
+    {
+      "name": "Genasi Enforcers",
+      "count": 1
+    },
+    {
+      "name": "Geothermal Bog",
+      "count": 1
+    },
+    {
+      "name": "Guardian Idol",
+      "count": 1
+    },
+    {
+      "name": "Hinterland Sanctifier",
+      "count": 1
+    },
+    {
+      "name": "Hunted Witness",
+      "count": 1
+    },
+    {
+      "name": "Jagged Barrens",
+      "count": 1
+    },
+    {
+      "name": "Legion Vanguard",
+      "count": 1
+    },
+    {
+      "name": "Makeshift Munitions",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Ministrant of Obligation",
+      "count": 1
+    },
+    {
+      "name": "Moan of the Unhallowed",
+      "count": 1
+    },
+    {
+      "name": "Mold Folk",
+      "count": 1
+    },
+    {
+      "name": "Mordor Muster",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 2
+    },
+    {
+      "name": "Nadier's Nightblade",
+      "count": 1
+    },
+    {
+      "name": "Nightblade Brigade",
+      "count": 1
+    },
+    {
+      "name": "Not Dead After All",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Basilica",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Signet",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 5
+    },
+    {
+      "name": "Quick-Draw Katana",
+      "count": 1
+    },
+    {
+      "name": "Raise the Alarm",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Carnarium",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Signet",
+      "count": 1
+    },
+    {
+      "name": "Raucous Carnival",
+      "count": 1
+    },
+    {
+      "name": "Rowan's Grim Search",
+      "count": 1
+    },
+    {
+      "name": "Rustvale Bridge",
+      "count": 1
+    },
+    {
+      "name": "Sacred Peaks",
+      "count": 1
+    },
+    {
+      "name": "Scoured Barrens",
+      "count": 1
+    },
+    {
+      "name": "Shattered Landscape",
+      "count": 1
+    },
+    {
+      "name": "Shock Brigade",
+      "count": 1
+    },
+    {
+      "name": "Skulltap",
+      "count": 1
+    },
+    {
+      "name": "Snarling Gorehound",
+      "count": 1
+    },
+    {
+      "name": "Spark Reaper",
+      "count": 1
+    },
+    {
+      "name": "Sunder the Gateway",
+      "count": 1
+    },
+    {
+      "name": "Sunlit Marsh",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 6
+    },
+    {
+      "name": "Sworn Companions",
+      "count": 1
+    },
+    {
+      "name": "Tabaxi Toucaneers",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 1
+    },
+    {
+      "name": "Thriving Bluff",
+      "count": 1
+    },
+    {
+      "name": "Thriving Heath",
+      "count": 1
+    },
+    {
+      "name": "Thriving Moor",
+      "count": 1
+    },
+    {
+      "name": "Tiamat's Fanatics",
+      "count": 1
+    },
+    {
+      "name": "Tragic Slip",
+      "count": 1
+    },
+    {
+      "name": "Tramway Station",
+      "count": 1
+    },
+    {
+      "name": "Undercity Scrounger",
+      "count": 1
+    },
+    {
+      "name": "Undying Malice",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Viscera Seer",
+      "count": 1
+    },
+    {
+      "name": "Voracious Vermin",
+      "count": 1
+    },
+    {
+      "name": "Warded Battlements",
+      "count": 1
+    },
+    {
+      "name": "Wind-Scarred Crag",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cauldron",
+      "count": 1
+    },
+    {
+      "name": "Wyrm's Crossing Patrol",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Bone-Cairn Butcher",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by ClockworkCrow"
+  ],
+  "hash": "e0056cb744dbe295",
+  "viewCount": 1432,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 8,
+      "W": 16,
+      "B": 36
+    },
+    "sourceCounts": {
+      "R": 13,
+      "W": 14,
+      "B": 16,
+      "C": 1
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 6
+      },
+      {
+        "name": "Plains",
+        "count": 5
+      },
+      {
+        "name": "Mountain",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 89,
+      "totalCardCount": 89,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Tabaxi Toucaneers"
+}

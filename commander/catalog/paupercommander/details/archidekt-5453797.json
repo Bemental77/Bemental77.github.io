@@ -1,0 +1,462 @@
+{
+  "id": "archidekt-5453797",
+  "format": "paupercommander",
+  "name": "[PDH] Rocco - Slivers au Gratin",
+  "archetype": "[PDH] Rocco - Slivers au Gratin",
+  "colors": [
+    "C",
+    "G",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Abundant Harvest",
+    "Afterlife",
+    "Atraxa's Fall",
+    "Bant Panorama",
+    "Battering Sliver",
+    "Bitter Reunion",
+    "Blacksmith's Skill",
+    "Blossoming Sands",
+    "Blur Sliver",
+    "Bonesplitter Sliver",
+    "Brass Knuckles",
+    "Cabaretti Courtyard",
+    "Cleaving Sliver",
+    "Command Tower",
+    "Commander's Sphere",
+    "Coronation of Chaos",
+    "Crown of Awe",
+    "Crown of Fury",
+    "Cut Short",
+    "Defend the Campus",
+    "Faithless Looting",
+    "Fellwar Stone",
+    "Fertile Ground",
+    "Fertilid's Favor",
+    "Festival",
+    "Forest",
+    "Gemhide Sliver",
+    "Gruul Signet",
+    "Haunted Fengraf",
+    "Hazardous Blast",
+    "Hive Stirrings",
+    "Hunter Sliver",
+    "Impostor of the Sixth Pride",
+    "Irregular Cohort",
+    "Lancer Sliver",
+    "Late to Dinner",
+    "Lull",
+    "Lymph Sliver",
+    "Martial Impetus",
+    "Metallic Sliver",
+    "Mountain",
+    "Orim's Thunder",
+    "Pack Attack",
+    "Path to the Festival",
+    "Plains",
+    "Planar Disruption",
+    "Plated Sliver",
+    "Poultice Sliver",
+    "Quick Sliver",
+    "Recommission",
+    "Reflex Sliver",
+    "Reprobation",
+    "Rocco, Cabaretti Caterer",
+    "Rootborn Defenses",
+    "Rugged Highlands",
+    "Sandstorm",
+    "Sentinel Sliver",
+    "Shiny Impetus",
+    "Sidewinder Sliver",
+    "Sinew Sliver",
+    "Skyshroud Claim",
+    "Sliver Construct",
+    "Spinneret Sliver",
+    "Striking Sliver",
+    "Study Hall",
+    "Talon Sliver",
+    "Tamiyo's Safekeeping",
+    "Thirsting Roots",
+    "Thrill of Possibility",
+    "Two-Headed Sliver",
+    "Virulent Sliver",
+    "Watcher Sliver",
+    "Wild Growth",
+    "Wind-Scarred Crag",
+    "Witch's Mark"
+  ],
+  "event": "Archidekt",
+  "date": "2024-03-30",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5453797",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Abundant Harvest",
+      "count": 1
+    },
+    {
+      "name": "Afterlife",
+      "count": 1
+    },
+    {
+      "name": "Atraxa's Fall",
+      "count": 1
+    },
+    {
+      "name": "Bant Panorama",
+      "count": 1
+    },
+    {
+      "name": "Battering Sliver",
+      "count": 1
+    },
+    {
+      "name": "Bitter Reunion",
+      "count": 1
+    },
+    {
+      "name": "Blacksmith's Skill",
+      "count": 1
+    },
+    {
+      "name": "Blossoming Sands",
+      "count": 1
+    },
+    {
+      "name": "Blur Sliver",
+      "count": 1
+    },
+    {
+      "name": "Bonesplitter Sliver",
+      "count": 1
+    },
+    {
+      "name": "Brass Knuckles",
+      "count": 1
+    },
+    {
+      "name": "Cabaretti Courtyard",
+      "count": 1
+    },
+    {
+      "name": "Cleaving Sliver",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Coronation of Chaos",
+      "count": 1
+    },
+    {
+      "name": "Crown of Awe",
+      "count": 1
+    },
+    {
+      "name": "Crown of Fury",
+      "count": 1
+    },
+    {
+      "name": "Cut Short",
+      "count": 1
+    },
+    {
+      "name": "Defend the Campus",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Fertile Ground",
+      "count": 1
+    },
+    {
+      "name": "Fertilid's Favor",
+      "count": 1
+    },
+    {
+      "name": "Festival",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 9
+    },
+    {
+      "name": "Gemhide Sliver",
+      "count": 1
+    },
+    {
+      "name": "Gruul Signet",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Hazardous Blast",
+      "count": 1
+    },
+    {
+      "name": "Hive Stirrings",
+      "count": 1
+    },
+    {
+      "name": "Hunter Sliver",
+      "count": 1
+    },
+    {
+      "name": "Impostor of the Sixth Pride",
+      "count": 1
+    },
+    {
+      "name": "Irregular Cohort",
+      "count": 1
+    },
+    {
+      "name": "Lancer Sliver",
+      "count": 1
+    },
+    {
+      "name": "Late to Dinner",
+      "count": 1
+    },
+    {
+      "name": "Lull",
+      "count": 1
+    },
+    {
+      "name": "Lymph Sliver",
+      "count": 1
+    },
+    {
+      "name": "Martial Impetus",
+      "count": 1
+    },
+    {
+      "name": "Metallic Sliver",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 9
+    },
+    {
+      "name": "Orim's Thunder",
+      "count": 1
+    },
+    {
+      "name": "Pack Attack",
+      "count": 1
+    },
+    {
+      "name": "Path to the Festival",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 9
+    },
+    {
+      "name": "Planar Disruption",
+      "count": 1
+    },
+    {
+      "name": "Plated Sliver",
+      "count": 1
+    },
+    {
+      "name": "Poultice Sliver",
+      "count": 1
+    },
+    {
+      "name": "Quick Sliver",
+      "count": 1
+    },
+    {
+      "name": "Recommission",
+      "count": 1
+    },
+    {
+      "name": "Reflex Sliver",
+      "count": 1
+    },
+    {
+      "name": "Reprobation",
+      "count": 1
+    },
+    {
+      "name": "Rootborn Defenses",
+      "count": 1
+    },
+    {
+      "name": "Rugged Highlands",
+      "count": 1
+    },
+    {
+      "name": "Sandstorm",
+      "count": 1
+    },
+    {
+      "name": "Sentinel Sliver",
+      "count": 1
+    },
+    {
+      "name": "Shiny Impetus",
+      "count": 1
+    },
+    {
+      "name": "Sidewinder Sliver",
+      "count": 1
+    },
+    {
+      "name": "Sinew Sliver",
+      "count": 1
+    },
+    {
+      "name": "Skyshroud Claim",
+      "count": 1
+    },
+    {
+      "name": "Sliver Construct",
+      "count": 1
+    },
+    {
+      "name": "Spinneret Sliver",
+      "count": 1
+    },
+    {
+      "name": "Striking Sliver",
+      "count": 1
+    },
+    {
+      "name": "Study Hall",
+      "count": 1
+    },
+    {
+      "name": "Talon Sliver",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Thirsting Roots",
+      "count": 1
+    },
+    {
+      "name": "Thrill of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Two-Headed Sliver",
+      "count": 1
+    },
+    {
+      "name": "Virulent Sliver",
+      "count": 1
+    },
+    {
+      "name": "Watcher Sliver",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    },
+    {
+      "name": "Wind-Scarred Crag",
+      "count": 1
+    },
+    {
+      "name": "Witch's Mark",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Rocco, Cabaretti Caterer",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Aggro",
+    "Budget",
+    "Casual",
+    "Slivers",
+    "by Equivocat"
+  ],
+  "hash": "98440181f711c893",
+  "viewCount": 1227,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 17,
+      "G": 16,
+      "W": 26
+    },
+    "sourceCounts": {
+      "C": 2,
+      "G": 11,
+      "W": 11,
+      "R": 11
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "G",
+      "W",
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 9
+      },
+      {
+        "name": "Mountain",
+        "count": 9
+      },
+      {
+        "name": "Plains",
+        "count": 9
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 75,
+      "totalCardCount": 75,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Battering Sliver"
+}

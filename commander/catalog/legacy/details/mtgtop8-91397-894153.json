@@ -1,0 +1,243 @@
+{
+  "id": "mtgtop8-91397-894153",
+  "format": "legacy",
+  "name": "Lands",
+  "archetype": "Lands",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Tomb",
+    "Bojuka Bog",
+    "Boseiju, Who Endures",
+    "Choke",
+    "Crop Rotation",
+    "Damping Sphere",
+    "Dark Depths",
+    "Dismember",
+    "Disruptor Flute",
+    "Endurance",
+    "Expedition Map",
+    "Exploration",
+    "Force of Vigor",
+    "Forest",
+    "Ghost Quarter",
+    "Grafdigger's Cage",
+    "Karakas",
+    "Life from the Loam",
+    "Malevolent Rumble",
+    "Maze of Ith",
+    "Mox Diamond",
+    "Once Upon a Time",
+    "Otawara, Soaring City",
+    "Pithing Needle",
+    "Sejiri Steppe",
+    "Skateboard",
+    "The Tabernacle at Pendrell Vale",
+    "Thespian's Stage",
+    "Urza's Saga",
+    "Wasteland",
+    "Yavimaya, Cradle of Growth"
+  ],
+  "event": "Win a pin's @ Saint-Malo (France)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91397&d=894153&f=LE",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 3
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 4
+    },
+    {
+      "name": "Dark Depths",
+      "count": 4
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 3
+    },
+    {
+      "name": "Expedition Map",
+      "count": 1
+    },
+    {
+      "name": "Exploration",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Ghost Quarter",
+      "count": 1
+    },
+    {
+      "name": "Karakas",
+      "count": 1
+    },
+    {
+      "name": "Life from the Loam",
+      "count": 4
+    },
+    {
+      "name": "Malevolent Rumble",
+      "count": 4
+    },
+    {
+      "name": "Maze of Ith",
+      "count": 1
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 4
+    },
+    {
+      "name": "Once Upon a Time",
+      "count": 3
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Sejiri Steppe",
+      "count": 1
+    },
+    {
+      "name": "Skateboard",
+      "count": 1
+    },
+    {
+      "name": "The Tabernacle at Pendrell Vale",
+      "count": 1
+    },
+    {
+      "name": "Thespian's Stage",
+      "count": 4
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 4
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    },
+    {
+      "name": "Yavimaya, Cradle of Growth",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Choke",
+      "count": 3
+    },
+    {
+      "name": "Damping Sphere",
+      "count": 2
+    },
+    {
+      "name": "Dismember",
+      "count": 1
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 1
+    },
+    {
+      "name": "Endurance",
+      "count": 2
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 3
+    },
+    {
+      "name": "Ghost Quarter",
+      "count": 1
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 1
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "060f66ef5541699f",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 19
+    },
+    "sourceCounts": {
+      "C": 14,
+      "B": 1,
+      "G": 8,
+      "W": 2,
+      "U": 1
+    },
+    "landCount": 32,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Dark Depths",
+        "count": 4
+      },
+      {
+        "name": "Thespian's Stage",
+        "count": 4
+      },
+      {
+        "name": "Urza's Saga",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 25,
+      "totalCardCount": 25,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Life from the Loam"
+}

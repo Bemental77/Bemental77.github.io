@@ -1,0 +1,506 @@
+{
+  "id": "archidekt-8012952",
+  "format": "paupercommander",
+  "name": "Don't Blink (Pauper)",
+  "archetype": "Don't Blink (Pauper)",
+  "colors": [
+    "C",
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abundant Harvest",
+    "Acrobatic Maneuver",
+    "Ancient Den",
+    "Angelic Renewal",
+    "Arcane Signet",
+    "Archaeomancer",
+    "Arctic Treeline",
+    "Ash Barrens",
+    "Azorius Signet",
+    "Blur",
+    "Boulderbranch Golem",
+    "Brokers Hideout",
+    "Candlekeep Sage",
+    "Cloudshift",
+    "Coiling Oracle",
+    "Command Tower",
+    "Counterspell",
+    "Crashing Drawbridge",
+    "Depth Charge Colossus",
+    "Displace",
+    "Elvish Visionary",
+    "Ephemerate",
+    "Essence Flux",
+    "Evolving Wilds",
+    "Expedition Map",
+    "Farhaven Elf",
+    "Farseek",
+    "Fierce Empath",
+    "Flicker of Fate",
+    "Flood of Recollection",
+    "Forest",
+    "Ghostly Flicker",
+    "Glacial Floodplain",
+    "Idyllic Beachfront",
+    "Into the North",
+    "Iron Giant",
+    "Island",
+    "Lagrella, the Magpie",
+    "Lórien Revealed",
+    "Mana Leak",
+    "Master Chef",
+    "Mnemonic Wall",
+    "Momentary Blink",
+    "Murk Strider",
+    "Mystic Sanctuary",
+    "Nature's Lore",
+    "Negate",
+    "Oracle of Dust",
+    "Plains",
+    "Planar Incision",
+    "Pond Prophet",
+    "Quick Study",
+    "Radiant Grove",
+    "Resculpt",
+    "Rewind",
+    "Rimewood Falls",
+    "Ruin Processor",
+    "Rust Goliath",
+    "Salvager of Secrets",
+    "Scrollshift",
+    "Seal of Cleansing",
+    "Seal of Primordium",
+    "Selesnya Signet",
+    "Settle Beyond Reality",
+    "Shipwreck Dowser",
+    "Simic Signet",
+    "Siren's Ruse",
+    "Skittering Surveyor",
+    "Slip On the Ring",
+    "Spara's Adjudicators",
+    "Spirited Companion",
+    "Step Through",
+    "Suture Priest",
+    "Tangled Islet",
+    "Terramorphic Expanse",
+    "The Fair Basilica",
+    "The Hunter Maze",
+    "The Surgical Bay",
+    "Tranquil Landscape",
+    "Traveler's Amulet",
+    "Tree of Tales",
+    "Vedalken Aethermage",
+    "Wayfarer's Bauble",
+    "Witching Well",
+    "Wood Elves",
+    "World Map"
+  ],
+  "event": "Archidekt",
+  "date": "2025-06-28",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/8012952",
+  "mainboard": [
+    {
+      "name": "Abundant Harvest",
+      "count": 1
+    },
+    {
+      "name": "Acrobatic Maneuver",
+      "count": 1
+    },
+    {
+      "name": "Ancient Den",
+      "count": 1
+    },
+    {
+      "name": "Angelic Renewal",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Arctic Treeline",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Azorius Signet",
+      "count": 1
+    },
+    {
+      "name": "Blur",
+      "count": 1
+    },
+    {
+      "name": "Boulderbranch Golem",
+      "count": 1
+    },
+    {
+      "name": "Brokers Hideout",
+      "count": 1
+    },
+    {
+      "name": "Candlekeep Sage",
+      "count": 1
+    },
+    {
+      "name": "Cloudshift",
+      "count": 1
+    },
+    {
+      "name": "Coiling Oracle",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Crashing Drawbridge",
+      "count": 1
+    },
+    {
+      "name": "Depth Charge Colossus",
+      "count": 1
+    },
+    {
+      "name": "Displace",
+      "count": 1
+    },
+    {
+      "name": "Elvish Visionary",
+      "count": 1
+    },
+    {
+      "name": "Ephemerate",
+      "count": 1
+    },
+    {
+      "name": "Essence Flux",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Expedition Map",
+      "count": 1
+    },
+    {
+      "name": "Farhaven Elf",
+      "count": 1
+    },
+    {
+      "name": "Farseek",
+      "count": 1
+    },
+    {
+      "name": "Fierce Empath",
+      "count": 1
+    },
+    {
+      "name": "Flicker of Fate",
+      "count": 1
+    },
+    {
+      "name": "Flood of Recollection",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 3
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Glacial Floodplain",
+      "count": 1
+    },
+    {
+      "name": "Idyllic Beachfront",
+      "count": 1
+    },
+    {
+      "name": "Into the North",
+      "count": 1
+    },
+    {
+      "name": "Iron Giant",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 9
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Mana Leak",
+      "count": 1
+    },
+    {
+      "name": "Master Chef",
+      "count": 1
+    },
+    {
+      "name": "Mnemonic Wall",
+      "count": 1
+    },
+    {
+      "name": "Momentary Blink",
+      "count": 1
+    },
+    {
+      "name": "Murk Strider",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Nature's Lore",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Oracle of Dust",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 5
+    },
+    {
+      "name": "Planar Incision",
+      "count": 1
+    },
+    {
+      "name": "Pond Prophet",
+      "count": 1
+    },
+    {
+      "name": "Quick Study",
+      "count": 1
+    },
+    {
+      "name": "Radiant Grove",
+      "count": 1
+    },
+    {
+      "name": "Resculpt",
+      "count": 1
+    },
+    {
+      "name": "Rewind",
+      "count": 1
+    },
+    {
+      "name": "Rimewood Falls",
+      "count": 1
+    },
+    {
+      "name": "Ruin Processor",
+      "count": 1
+    },
+    {
+      "name": "Rust Goliath",
+      "count": 1
+    },
+    {
+      "name": "Salvager of Secrets",
+      "count": 1
+    },
+    {
+      "name": "Scrollshift",
+      "count": 1
+    },
+    {
+      "name": "Seal of Cleansing",
+      "count": 1
+    },
+    {
+      "name": "Seal of Primordium",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Signet",
+      "count": 1
+    },
+    {
+      "name": "Settle Beyond Reality",
+      "count": 1
+    },
+    {
+      "name": "Shipwreck Dowser",
+      "count": 1
+    },
+    {
+      "name": "Simic Signet",
+      "count": 1
+    },
+    {
+      "name": "Siren's Ruse",
+      "count": 1
+    },
+    {
+      "name": "Skittering Surveyor",
+      "count": 1
+    },
+    {
+      "name": "Slip On the Ring",
+      "count": 1
+    },
+    {
+      "name": "Spara's Adjudicators",
+      "count": 1
+    },
+    {
+      "name": "Spirited Companion",
+      "count": 1
+    },
+    {
+      "name": "Step Through",
+      "count": 1
+    },
+    {
+      "name": "Suture Priest",
+      "count": 1
+    },
+    {
+      "name": "Tangled Islet",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "The Fair Basilica",
+      "count": 1
+    },
+    {
+      "name": "The Hunter Maze",
+      "count": 1
+    },
+    {
+      "name": "The Surgical Bay",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Landscape",
+      "count": 1
+    },
+    {
+      "name": "Traveler's Amulet",
+      "count": 1
+    },
+    {
+      "name": "Tree of Tales",
+      "count": 1
+    },
+    {
+      "name": "Vedalken Aethermage",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Witching Well",
+      "count": 1
+    },
+    {
+      "name": "Wood Elves",
+      "count": 1
+    },
+    {
+      "name": "World Map",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Lagrella, the Magpie",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by HexDot"
+  ],
+  "hash": "6c373aad9ee7e3b9",
+  "viewCount": 1193,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 14,
+      "W": 13,
+      "U": 36
+    },
+    "sourceCounts": {
+      "W": 11,
+      "G": 9,
+      "C": 2,
+      "U": 15
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 9
+      },
+      {
+        "name": "Plains",
+        "count": 5
+      },
+      {
+        "name": "Forest",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 85,
+      "totalCardCount": 85,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Rust Goliath"
+}

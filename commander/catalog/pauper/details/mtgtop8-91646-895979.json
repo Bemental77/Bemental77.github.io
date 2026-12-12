@@ -1,0 +1,214 @@
+{
+  "id": "mtgtop8-91646-895979",
+  "format": "pauper",
+  "name": "Jund Wildfire",
+  "archetype": "Jund Wildfire",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Grudge",
+    "Blood Fountain",
+    "Breath Weapon",
+    "Cast Down",
+    "Cleansing Wildfire",
+    "Drossforge Bridge",
+    "Duress",
+    "Eviscerator's Insight",
+    "Fanatical Offering",
+    "Forest",
+    "Gixian Infiltrator",
+    "Ichor Wellspring",
+    "Krark-Clan Shaman",
+    "Lembas",
+    "Makeshift Munitions",
+    "Mountain",
+    "Nihil Spellbomb",
+    "Red Elemental Blast",
+    "Refurbished Familiar",
+    "Slagwoods Bridge",
+    "Swamp",
+    "Toxin Analysis",
+    "Troublemaker Ouphe",
+    "Twisted Landscape",
+    "Vault of Whispers",
+    "Weather the Storm",
+    "Writhing Chrysalis"
+  ],
+  "event": "6a Tappa Lega Capua Road to winter geddon @ Fumetteria MagicoMix (Capua, Italy)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91646&d=895979&f=PAU",
+  "mainboard": [
+    {
+      "name": "Blood Fountain",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 4
+    },
+    {
+      "name": "Cleansing Wildfire",
+      "count": 4
+    },
+    {
+      "name": "Drossforge Bridge",
+      "count": 4
+    },
+    {
+      "name": "Eviscerator's Insight",
+      "count": 2
+    },
+    {
+      "name": "Fanatical Offering",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 2
+    },
+    {
+      "name": "Gixian Infiltrator",
+      "count": 3
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 4
+    },
+    {
+      "name": "Krark-Clan Shaman",
+      "count": 3
+    },
+    {
+      "name": "Lembas",
+      "count": 3
+    },
+    {
+      "name": "Makeshift Munitions",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 2
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 2
+    },
+    {
+      "name": "Refurbished Familiar",
+      "count": 4
+    },
+    {
+      "name": "Slagwoods Bridge",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 2
+    },
+    {
+      "name": "Troublemaker Ouphe",
+      "count": 1
+    },
+    {
+      "name": "Twisted Landscape",
+      "count": 4
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 2
+    },
+    {
+      "name": "Writhing Chrysalis",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ancient Grudge",
+      "count": 2
+    },
+    {
+      "name": "Breath Weapon",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 2
+    },
+    {
+      "name": "Toxin Analysis",
+      "count": 2
+    },
+    {
+      "name": "Troublemaker Ouphe",
+      "count": 2
+    },
+    {
+      "name": "Weather the Storm",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "22e38d35316bda2c",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "B": 18,
+      "R": 12,
+      "G": 5
+    },
+    "sourceCounts": {
+      "B": 8,
+      "R": 10,
+      "G": 6,
+      "C": 4
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Drossforge Bridge",
+        "count": 4
+      },
+      {
+        "name": "Slagwoods Bridge",
+        "count": 4
+      },
+      {
+        "name": "Twisted Landscape",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Refurbished Familiar"
+}

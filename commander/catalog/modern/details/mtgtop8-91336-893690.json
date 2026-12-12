@@ -1,0 +1,275 @@
+{
+  "id": "mtgtop8-91336-893690",
+  "format": "modern",
+  "name": "Devoted Combo",
+  "archetype": "Devoted Combo",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrupt Decay",
+    "Atraxa, Grand Unifier",
+    "Badgermole Cub",
+    "Beastrider Vanguard",
+    "Birds of Paradise",
+    "Boseiju, Who Endures",
+    "Chalice of the Void",
+    "Craterhoof Behemoth",
+    "Delighted Halfling",
+    "Devoted Druid",
+    "Dryad Arbor",
+    "Endurance",
+    "Fiend Artisan",
+    "Forest",
+    "Green Sun's Zenith",
+    "Guerrilla Gorilla",
+    "Haywire Mite",
+    "Killmonger, Scourge of Wakanda",
+    "Kraul Harpooner",
+    "Leyline of Abundance",
+    "Luxior, Giada's Gift",
+    "Misty Rainforest",
+    "Nature's Rhythm",
+    "Nurturing Peatland",
+    "Overgrown Tomb",
+    "Reclamation Sage",
+    "Shang-Chi, Master of Kung Fu",
+    "Temple Garden",
+    "Thoughtseize",
+    "Tyvar, Jubilant Brawler",
+    "Tyvar, the Pummeler",
+    "Underground Mortuary",
+    "Urza's Saga",
+    "Verdant Catacombs",
+    "Vexing Bauble",
+    "Viridian Longbow",
+    "Vizier of Remedies",
+    "Windswept Heath",
+    "Wooded Foothills"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 10,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91336&d=893690&f=MO",
+  "mainboard": [
+    {
+      "name": "Atraxa, Grand Unifier",
+      "count": 1
+    },
+    {
+      "name": "Badgermole Cub",
+      "count": 4
+    },
+    {
+      "name": "Beastrider Vanguard",
+      "count": 1
+    },
+    {
+      "name": "Birds of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 2
+    },
+    {
+      "name": "Craterhoof Behemoth",
+      "count": 1
+    },
+    {
+      "name": "Delighted Halfling",
+      "count": 4
+    },
+    {
+      "name": "Devoted Druid",
+      "count": 4
+    },
+    {
+      "name": "Dryad Arbor",
+      "count": 2
+    },
+    {
+      "name": "Fiend Artisan",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 2
+    },
+    {
+      "name": "Green Sun's Zenith",
+      "count": 4
+    },
+    {
+      "name": "Leyline of Abundance",
+      "count": 4
+    },
+    {
+      "name": "Luxior, Giada's Gift",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 2
+    },
+    {
+      "name": "Nature's Rhythm",
+      "count": 4
+    },
+    {
+      "name": "Nurturing Peatland",
+      "count": 1
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 1
+    },
+    {
+      "name": "Shang-Chi, Master of Kung Fu",
+      "count": 1
+    },
+    {
+      "name": "Temple Garden",
+      "count": 1
+    },
+    {
+      "name": "Tyvar, Jubilant Brawler",
+      "count": 4
+    },
+    {
+      "name": "Tyvar, the Pummeler",
+      "count": 1
+    },
+    {
+      "name": "Underground Mortuary",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 3
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 2
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    },
+    {
+      "name": "Viridian Longbow",
+      "count": 1
+    },
+    {
+      "name": "Vizier of Remedies",
+      "count": 1
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 2
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrupt Decay",
+      "count": 2
+    },
+    {
+      "name": "Chalice of the Void",
+      "count": 2
+    },
+    {
+      "name": "Endurance",
+      "count": 2
+    },
+    {
+      "name": "Guerrilla Gorilla",
+      "count": 1
+    },
+    {
+      "name": "Haywire Mite",
+      "count": 1
+    },
+    {
+      "name": "Killmonger, Scourge of Wakanda",
+      "count": 2
+    },
+    {
+      "name": "Kraul Harpooner",
+      "count": 1
+    },
+    {
+      "name": "Reclamation Sage",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 2
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "3b453deb9f737032",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 47,
+      "W": 2,
+      "U": 1,
+      "B": 7
+    },
+    "sourceCounts": {
+      "G": 10,
+      "B": 3,
+      "W": 1,
+      "C": 3
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Urza's Saga",
+        "count": 3
+      },
+      {
+        "name": "Boseiju, Who Endures",
+        "count": 2
+      },
+      {
+        "name": "Dryad Arbor",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 30,
+      "totalCardCount": 30,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Craterhoof Behemoth"
+}

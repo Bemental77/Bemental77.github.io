@@ -1,0 +1,264 @@
+{
+  "id": "mtgtop8-91496-894819",
+  "format": "modern",
+  "name": "4/5c Control",
+  "archetype": "4/5c Control",
+  "colors": [
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arid Mesa",
+    "Boseiju, Who Endures",
+    "Breeding Pool",
+    "Carnivorous Cultivator",
+    "Consign to Memory",
+    "Containment Priest",
+    "Delighted Halfling",
+    "Elegant Parlor",
+    "Emeritus of Abundance",
+    "Endurance",
+    "Eternal Witness",
+    "Flooded Strand",
+    "Forest",
+    "Galvanic Discharge",
+    "Green Sun's Zenith",
+    "Hedge Maze",
+    "Leyline Binding",
+    "Mystical Dispute",
+    "Omnath, Locus of Creation",
+    "Orim's Chant",
+    "Plains",
+    "Prismatic Ending",
+    "Quantum Riddler",
+    "Sacred Foundry",
+    "Solitude",
+    "Spell Snare",
+    "Steam Vents",
+    "Stock Up",
+    "Teferi, Time Raveler",
+    "Temple Garden",
+    "Tranquil Thicket",
+    "Windswept Heath",
+    "Wooded Foothills",
+    "Wrath of the Skies",
+    "Wrenn and Six",
+    "Zagoth Triome"
+  ],
+  "event": "Reality Fracture Booster Box Tournament @ Nagoya (Japan)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91496&d=894819&f=MO",
+  "mainboard": [
+    {
+      "name": "Arid Mesa",
+      "count": 1
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 1
+    },
+    {
+      "name": "Carnivorous Cultivator",
+      "count": 1
+    },
+    {
+      "name": "Delighted Halfling",
+      "count": 1
+    },
+    {
+      "name": "Elegant Parlor",
+      "count": 1
+    },
+    {
+      "name": "Emeritus of Abundance",
+      "count": 1
+    },
+    {
+      "name": "Eternal Witness",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Discharge",
+      "count": 3
+    },
+    {
+      "name": "Green Sun's Zenith",
+      "count": 2
+    },
+    {
+      "name": "Hedge Maze",
+      "count": 1
+    },
+    {
+      "name": "Leyline Binding",
+      "count": 4
+    },
+    {
+      "name": "Omnath, Locus of Creation",
+      "count": 3
+    },
+    {
+      "name": "Orim's Chant",
+      "count": 3
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Ending",
+      "count": 1
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 2
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 1
+    },
+    {
+      "name": "Solitude",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 1
+    },
+    {
+      "name": "Stock Up",
+      "count": 3
+    },
+    {
+      "name": "Teferi, Time Raveler",
+      "count": 2
+    },
+    {
+      "name": "Temple Garden",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 4
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 3
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 3
+    },
+    {
+      "name": "Wrenn and Six",
+      "count": 4
+    },
+    {
+      "name": "Zagoth Triome",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 4
+    },
+    {
+      "name": "Containment Priest",
+      "count": 1
+    },
+    {
+      "name": "Endurance",
+      "count": 2
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 3
+    },
+    {
+      "name": "Spell Snare",
+      "count": 3
+    },
+    {
+      "name": "Teferi, Time Raveler",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "60fb6acae01f43c8",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 16,
+      "R": 10,
+      "W": 27,
+      "U": 12
+    },
+    "sourceCounts": {
+      "G": 6,
+      "U": 3,
+      "R": 3,
+      "W": 4
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Windswept Heath",
+        "count": 4
+      },
+      {
+        "name": "Wooded Foothills",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 31,
+      "totalCardCount": 31,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Leyline Binding"
+}

@@ -1,0 +1,217 @@
+{
+  "id": "mtgtop8-91409-894250",
+  "format": "modern",
+  "name": "Golgari Necrodominance",
+  "archetype": "Golgari Necrodominance",
+  "colors": [
+    "B",
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Assassin's Trophy",
+    "Bloodstained Mire",
+    "Blooming Marsh",
+    "Boggart Trawler",
+    "Break the Ice",
+    "Castle Locthwain",
+    "Culling Ritual",
+    "Dauthi Voidwalker",
+    "Disruptor Flute",
+    "Fatal Push",
+    "Fell the Profane",
+    "Force of Despair",
+    "Inquisition of Kozilek",
+    "March of Wretched Sorrow",
+    "Marsh Flats",
+    "Necrodominance",
+    "Orcish Bowmasters",
+    "Overgrown Tomb",
+    "Professor Dellian Fel",
+    "Sheoldred's Edict",
+    "Sheoldred, the Apocalypse",
+    "Sorin of House Markov",
+    "Soul Spike",
+    "Surgical Extraction",
+    "Swamp",
+    "Thoughtseize",
+    "Underground Mortuary",
+    "Verdant Catacombs",
+    "Witherbloom Charm"
+  ],
+  "event": "MTGO Challenge 96",
+  "date": "",
+  "placement": 15,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91409&d=894250&f=MO",
+  "mainboard": [
+    {
+      "name": "Bloodstained Mire",
+      "count": 3
+    },
+    {
+      "name": "Blooming Marsh",
+      "count": 2
+    },
+    {
+      "name": "Boggart Trawler",
+      "count": 4
+    },
+    {
+      "name": "Castle Locthwain",
+      "count": 1
+    },
+    {
+      "name": "Dauthi Voidwalker",
+      "count": 2
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Fell the Profane",
+      "count": 2
+    },
+    {
+      "name": "Force of Despair",
+      "count": 2
+    },
+    {
+      "name": "March of Wretched Sorrow",
+      "count": 3
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 2
+    },
+    {
+      "name": "Necrodominance",
+      "count": 4
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 4
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 1
+    },
+    {
+      "name": "Professor Dellian Fel",
+      "count": 2
+    },
+    {
+      "name": "Sheoldred, the Apocalypse",
+      "count": 2
+    },
+    {
+      "name": "Sheoldred's Edict",
+      "count": 1
+    },
+    {
+      "name": "Sorin of House Markov",
+      "count": 1
+    },
+    {
+      "name": "Soul Spike",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 5
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Underground Mortuary",
+      "count": 2
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 2
+    },
+    {
+      "name": "Witherbloom Charm",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Assassin's Trophy",
+      "count": 1
+    },
+    {
+      "name": "Break the Ice",
+      "count": 4
+    },
+    {
+      "name": "Culling Ritual",
+      "count": 2
+    },
+    {
+      "name": "Dauthi Voidwalker",
+      "count": 2
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 2
+    },
+    {
+      "name": "Inquisition of Kozilek",
+      "count": 2
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "97c287c81b2e0dc4",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 62,
+      "G": 5
+    },
+    "sourceCounts": {
+      "B": 11,
+      "G": 5
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 5
+      },
+      {
+        "name": "Bloodstained Mire",
+        "count": 3
+      },
+      {
+        "name": "Blooming Marsh",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Soul Spike"
+}

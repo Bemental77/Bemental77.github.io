@@ -1,0 +1,499 @@
+{
+  "id": "archidekt-4325108",
+  "format": "paupercommander",
+  "name": "Pauper Commander: Brinelin/Gilanra",
+  "archetype": "Pauper Commander: Brinelin/Gilanra",
+  "colors": [
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Accelerated Mutation",
+    "Ancient Brontodon",
+    "Annoyed Altisaur",
+    "Arcane Signet",
+    "Archway Commons",
+    "Bant Panorama",
+    "Boulderbranch Golem",
+    "Brambleweft Behemoth",
+    "Brinelin, the Moon Kraken",
+    "Canal Courier",
+    "Charging Binox",
+    "Colossal Dreadmaw",
+    "Command Tower",
+    "Commander's Sphere",
+    "Crash of Rhinos",
+    "Cytospawn Shambler",
+    "Decanter of Endless Water",
+    "Dispersal Shield",
+    "Dragon Fangs",
+    "Dragon Wings",
+    "Durkwood Baloth",
+    "Duskdale Wurm",
+    "Eldrazi Devastator",
+    "Elvish Aberration",
+    "Fierce Empath",
+    "Fistful of Force",
+    "Floodwaters",
+    "Forest",
+    "Gateway Plaza",
+    "Gilanra, Caller of Wirewood",
+    "Greater Sandwurm",
+    "Greater Tanuki",
+    "Heap Gate",
+    "Honored Heirloom",
+    "Hooting Mandrills",
+    "Horncaller's Chant",
+    "Humble Naturalist",
+    "Humbler of Mortals",
+    "Ilysian Caryatid",
+    "Island",
+    "Kazandu Stomper",
+    "Krosan Drover",
+    "Krosan Tusker",
+    "Letter of Acceptance",
+    "Maelstrom Colossus",
+    "Mana Geode",
+    "Manalith",
+    "Manor Gate",
+    "Naga Vitalist",
+    "Nyxborn Colossus",
+    "Oceanus Dragon",
+    "Prizefight",
+    "Prying Blade",
+    "Quandrix Campus",
+    "Quirion Elves",
+    "Quirion Explorer",
+    "Rampaging Hippo",
+    "Read the Tides",
+    "Rimewood Falls",
+    "Rupture Spire",
+    "Rush of Knowledge",
+    "Rust Goliath",
+    "Sea Gate",
+    "Simic Cluestone",
+    "Simic Guildgate",
+    "Simic Signet",
+    "Skyscythe Engulfer",
+    "Spring Cleaning",
+    "Sylvok Explorer",
+    "Tangled Islet",
+    "Tanglepool Bridge",
+    "The Hunter Maze",
+    "The Surgical Bay",
+    "Thornwood Falls",
+    "Thriving Grove",
+    "Thriving Isle",
+    "Thundering Tanadon",
+    "Transguild Promenade",
+    "Trapjaw Kelpie",
+    "Treasure Cruise",
+    "Ulamog's Crusher",
+    "Whirlpool Whelm",
+    "Will of the Naga",
+    "Woodland Stream",
+    "Yavimaya Wurm"
+  ],
+  "event": "Archidekt",
+  "date": "2023-10-23",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4325108",
+  "mainboard": [
+    {
+      "name": "Accelerated Mutation",
+      "count": 1
+    },
+    {
+      "name": "Ancient Brontodon",
+      "count": 1
+    },
+    {
+      "name": "Annoyed Altisaur",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archway Commons",
+      "count": 1
+    },
+    {
+      "name": "Bant Panorama",
+      "count": 1
+    },
+    {
+      "name": "Boulderbranch Golem",
+      "count": 1
+    },
+    {
+      "name": "Brambleweft Behemoth",
+      "count": 1
+    },
+    {
+      "name": "Canal Courier",
+      "count": 1
+    },
+    {
+      "name": "Charging Binox",
+      "count": 1
+    },
+    {
+      "name": "Colossal Dreadmaw",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Crash of Rhinos",
+      "count": 1
+    },
+    {
+      "name": "Cytospawn Shambler",
+      "count": 1
+    },
+    {
+      "name": "Decanter of Endless Water",
+      "count": 1
+    },
+    {
+      "name": "Dispersal Shield",
+      "count": 1
+    },
+    {
+      "name": "Dragon Fangs",
+      "count": 1
+    },
+    {
+      "name": "Dragon Wings",
+      "count": 1
+    },
+    {
+      "name": "Durkwood Baloth",
+      "count": 1
+    },
+    {
+      "name": "Duskdale Wurm",
+      "count": 1
+    },
+    {
+      "name": "Eldrazi Devastator",
+      "count": 1
+    },
+    {
+      "name": "Elvish Aberration",
+      "count": 1
+    },
+    {
+      "name": "Fierce Empath",
+      "count": 1
+    },
+    {
+      "name": "Fistful of Force",
+      "count": 1
+    },
+    {
+      "name": "Floodwaters",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 8
+    },
+    {
+      "name": "Gateway Plaza",
+      "count": 1
+    },
+    {
+      "name": "Greater Sandwurm",
+      "count": 1
+    },
+    {
+      "name": "Greater Tanuki",
+      "count": 1
+    },
+    {
+      "name": "Heap Gate",
+      "count": 1
+    },
+    {
+      "name": "Honored Heirloom",
+      "count": 1
+    },
+    {
+      "name": "Hooting Mandrills",
+      "count": 1
+    },
+    {
+      "name": "Horncaller's Chant",
+      "count": 1
+    },
+    {
+      "name": "Humble Naturalist",
+      "count": 1
+    },
+    {
+      "name": "Humbler of Mortals",
+      "count": 1
+    },
+    {
+      "name": "Ilysian Caryatid",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 9
+    },
+    {
+      "name": "Kazandu Stomper",
+      "count": 1
+    },
+    {
+      "name": "Krosan Drover",
+      "count": 1
+    },
+    {
+      "name": "Krosan Tusker",
+      "count": 1
+    },
+    {
+      "name": "Letter of Acceptance",
+      "count": 1
+    },
+    {
+      "name": "Maelstrom Colossus",
+      "count": 1
+    },
+    {
+      "name": "Mana Geode",
+      "count": 1
+    },
+    {
+      "name": "Manalith",
+      "count": 1
+    },
+    {
+      "name": "Manor Gate",
+      "count": 1
+    },
+    {
+      "name": "Naga Vitalist",
+      "count": 1
+    },
+    {
+      "name": "Nyxborn Colossus",
+      "count": 1
+    },
+    {
+      "name": "Oceanus Dragon",
+      "count": 1
+    },
+    {
+      "name": "Prizefight",
+      "count": 1
+    },
+    {
+      "name": "Prying Blade",
+      "count": 1
+    },
+    {
+      "name": "Quandrix Campus",
+      "count": 1
+    },
+    {
+      "name": "Quirion Elves",
+      "count": 1
+    },
+    {
+      "name": "Quirion Explorer",
+      "count": 1
+    },
+    {
+      "name": "Rampaging Hippo",
+      "count": 1
+    },
+    {
+      "name": "Read the Tides",
+      "count": 1
+    },
+    {
+      "name": "Rimewood Falls",
+      "count": 1
+    },
+    {
+      "name": "Rupture Spire",
+      "count": 1
+    },
+    {
+      "name": "Rush of Knowledge",
+      "count": 1
+    },
+    {
+      "name": "Rust Goliath",
+      "count": 1
+    },
+    {
+      "name": "Sea Gate",
+      "count": 1
+    },
+    {
+      "name": "Simic Cluestone",
+      "count": 1
+    },
+    {
+      "name": "Simic Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Simic Signet",
+      "count": 1
+    },
+    {
+      "name": "Skyscythe Engulfer",
+      "count": 1
+    },
+    {
+      "name": "Spring Cleaning",
+      "count": 1
+    },
+    {
+      "name": "Sylvok Explorer",
+      "count": 1
+    },
+    {
+      "name": "Tangled Islet",
+      "count": 1
+    },
+    {
+      "name": "Tanglepool Bridge",
+      "count": 1
+    },
+    {
+      "name": "The Hunter Maze",
+      "count": 1
+    },
+    {
+      "name": "The Surgical Bay",
+      "count": 1
+    },
+    {
+      "name": "Thornwood Falls",
+      "count": 1
+    },
+    {
+      "name": "Thriving Grove",
+      "count": 1
+    },
+    {
+      "name": "Thriving Isle",
+      "count": 1
+    },
+    {
+      "name": "Thundering Tanadon",
+      "count": 1
+    },
+    {
+      "name": "Transguild Promenade",
+      "count": 1
+    },
+    {
+      "name": "Trapjaw Kelpie",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Ulamog's Crusher",
+      "count": 1
+    },
+    {
+      "name": "Whirlpool Whelm",
+      "count": 1
+    },
+    {
+      "name": "Will of the Naga",
+      "count": 1
+    },
+    {
+      "name": "Woodland Stream",
+      "count": 1
+    },
+    {
+      "name": "Yavimaya Wurm",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Brinelin, the Moon Kraken",
+      "count": 1
+    },
+    {
+      "name": "Gilanra, Caller of Wirewood",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Big Mana",
+    "Budget",
+    "by Dorkness_Unleashed"
+  ],
+  "hash": "a4ce037d51e392cd",
+  "viewCount": 1030,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 54,
+      "U": 15
+    },
+    "sourceCounts": {
+      "C": 1,
+      "G": 16,
+      "U": 17
+    },
+    "landCount": 37,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 9
+      },
+      {
+        "name": "Forest",
+        "count": 8
+      },
+      {
+        "name": "Archway Commons",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 83,
+      "totalCardCount": 83,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Rust Goliath"
+}

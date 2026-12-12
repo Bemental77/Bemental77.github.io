@@ -1,0 +1,303 @@
+{
+  "id": "mtgtop8-90993-891023",
+  "format": "standard",
+  "name": "Sultai Control",
+  "archetype": "Sultai Control",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Ancient Cornucopia",
+    "Ancient Vendetta",
+    "Arcane Omens",
+    "Armaggon, Future Shark",
+    "Bitter Triumph",
+    "Blazemire Verge",
+    "Bleachbone Verge",
+    "Breeding Pool",
+    "Deadly Cover-Up",
+    "Deathcap Glade",
+    "Deceit",
+    "Duress",
+    "Emeritus of Abundance",
+    "Firdoch Core",
+    "Gloomlake Verge",
+    "Great Hall of the Biblioplex",
+    "Hedge Maze",
+    "Hostile Investigator",
+    "Inside Information",
+    "Intimidation Tactics",
+    "Maelstrom Pulse",
+    "Morlun, Devourer of Spiders",
+    "Oko, Lorwyn Liege",
+    "Outrageous Robbery",
+    "Overgrown Tomb",
+    "Professor Dellian Fel",
+    "Qarsi Revenant",
+    "Requiting Hex",
+    "Restless Cottage",
+    "Shoot the Sheriff",
+    "Strategic Betrayal",
+    "Super-Skrull",
+    "Swamp",
+    "The Coming of Galactus",
+    "The Rise of Sozin",
+    "The Soul Stone",
+    "Together as One",
+    "Underground Mortuary",
+    "Unholy Annex / Ritual Chamber",
+    "Vicious Rivalry",
+    "Wastewood Verge",
+    "Watery Grave",
+    "Withering Curse"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "2026-09-18",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90993&d=891023&f=ST",
+  "mainboard": [
+    {
+      "name": "Ancient Cornucopia",
+      "count": 1
+    },
+    {
+      "name": "Bitter Triumph",
+      "count": 2
+    },
+    {
+      "name": "Blazemire Verge",
+      "count": 3
+    },
+    {
+      "name": "Bleachbone Verge",
+      "count": 1
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 1
+    },
+    {
+      "name": "Deadly Cover-Up",
+      "count": 2
+    },
+    {
+      "name": "Deathcap Glade",
+      "count": 1
+    },
+    {
+      "name": "Deceit",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Emeritus of Abundance",
+      "count": 1
+    },
+    {
+      "name": "Firdoch Core",
+      "count": 4
+    },
+    {
+      "name": "Gloomlake Verge",
+      "count": 2
+    },
+    {
+      "name": "Great Hall of the Biblioplex",
+      "count": 2
+    },
+    {
+      "name": "Hedge Maze",
+      "count": 1
+    },
+    {
+      "name": "Inside Information",
+      "count": 1
+    },
+    {
+      "name": "Maelstrom Pulse",
+      "count": 1
+    },
+    {
+      "name": "Morlun, Devourer of Spiders",
+      "count": 1
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 3
+    },
+    {
+      "name": "Professor Dellian Fel",
+      "count": 2
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 2
+    },
+    {
+      "name": "Restless Cottage",
+      "count": 2
+    },
+    {
+      "name": "Shoot the Sheriff",
+      "count": 2
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 1
+    },
+    {
+      "name": "Super-Skrull",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 2
+    },
+    {
+      "name": "The Rise of Sozin",
+      "count": 1
+    },
+    {
+      "name": "The Soul Stone",
+      "count": 1
+    },
+    {
+      "name": "Together as One",
+      "count": 4
+    },
+    {
+      "name": "Underground Mortuary",
+      "count": 1
+    },
+    {
+      "name": "Unholy Annex / Ritual Chamber",
+      "count": 4
+    },
+    {
+      "name": "Wastewood Verge",
+      "count": 3
+    },
+    {
+      "name": "Watery Grave",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ancient Vendetta",
+      "count": 1
+    },
+    {
+      "name": "Arcane Omens",
+      "count": 1
+    },
+    {
+      "name": "Armaggon, Future Shark",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 1
+    },
+    {
+      "name": "Hostile Investigator",
+      "count": 1
+    },
+    {
+      "name": "Intimidation Tactics",
+      "count": 2
+    },
+    {
+      "name": "Oko, Lorwyn Liege",
+      "count": 1
+    },
+    {
+      "name": "Outrageous Robbery",
+      "count": 1
+    },
+    {
+      "name": "Qarsi Revenant",
+      "count": 2
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 1
+    },
+    {
+      "name": "The Coming of Galactus",
+      "count": 1
+    },
+    {
+      "name": "Vicious Rivalry",
+      "count": 1
+    },
+    {
+      "name": "Withering Curse",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "08ca35149c2c7e0e",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 6,
+      "B": 41,
+      "U": 2
+    },
+    "sourceCounts": {
+      "B": 21,
+      "R": 3,
+      "W": 1,
+      "G": 12,
+      "U": 7
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Blazemire Verge",
+        "count": 3
+      },
+      {
+        "name": "Overgrown Tomb",
+        "count": 3
+      },
+      {
+        "name": "Wastewood Verge",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-card-artifact+local-scryfall-bulk",
+      "resolvedCardCount": 32,
+      "totalCardCount": 32,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Together as One"
+}

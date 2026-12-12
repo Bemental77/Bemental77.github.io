@@ -1,0 +1,427 @@
+{
+  "id": "archidekt-9369135",
+  "format": "paupercommander",
+  "name": "Pauper General Marhault Elsdragon (Infect Aggro)",
+  "archetype": "Pauper General Marhault Elsdragon (Infect Aggro)",
+  "colors": [
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Alluring Scent",
+    "Arbor Elf",
+    "Arcane Signet",
+    "Barge In",
+    "Blight Mamba",
+    "Blightwidow",
+    "Branchblight Stalker",
+    "Carnivorous Canopy",
+    "Command Tower",
+    "Compelled Duel",
+    "Corpse Cur",
+    "Crested Craghorn",
+    "Cystbearer",
+    "Elvish Mystic",
+    "Elvish Visionary",
+    "Fanatical Strength",
+    "Forest",
+    "Forgotten Cave",
+    "Fyndhorn Elves",
+    "Gaea's Gift",
+    "Gaea's Protector",
+    "General Marhault Elsdragon",
+    "Glistener Elf",
+    "Goblin Anarchomancer",
+    "Goblin Grappler",
+    "Groundswell",
+    "Gruul Signet",
+    "Heart Warden",
+    "Horrid Vigor",
+    "Hunt Down",
+    "Hunter Sliver",
+    "Ichorclaw Myr",
+    "Ichorspit Basilisk",
+    "Invigorate",
+    "Krosan Vorine",
+    "Llanowar Elves",
+    "Llanowar Visionary",
+    "Massive Might",
+    "Mountain",
+    "Nath's Elite",
+    "Ogre Menial",
+    "Phyrexian Digester",
+    "Predator's Strike",
+    "Prized Unicorn",
+    "Provoke",
+    "Racers' Ring",
+    "Raking Claws",
+    "Rancor",
+    "Ranger's Guile",
+    "Razor Swine",
+    "Rot Wolf",
+    "Rugged Highlands",
+    "Run Amok",
+    "Rush of Adrenaline",
+    "Sabertooth Cobra",
+    "Sakura-Tribe Elder",
+    "Shinen of Life's Roar",
+    "Siege Smash",
+    "Snakeskin Veil",
+    "Spider Manifestation",
+    "Staggering Size",
+    "Stolen Vitality",
+    "Tamiyo's Safekeeping",
+    "Taunting Elf",
+    "Tel-Jilad Fallen",
+    "Temur Battle Rage",
+    "Tranquil Thicket",
+    "Tyrranax Atrocity",
+    "Urban Daggertooth",
+    "Vines of Vastwood",
+    "Whirling Strike"
+  ],
+  "event": "Archidekt",
+  "date": "2025-12-16",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/9369135",
+  "mainboard": [
+    {
+      "name": "Alluring Scent",
+      "count": 1
+    },
+    {
+      "name": "Arbor Elf",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Barge In",
+      "count": 1
+    },
+    {
+      "name": "Blight Mamba",
+      "count": 1
+    },
+    {
+      "name": "Blightwidow",
+      "count": 1
+    },
+    {
+      "name": "Branchblight Stalker",
+      "count": 1
+    },
+    {
+      "name": "Carnivorous Canopy",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Compelled Duel",
+      "count": 1
+    },
+    {
+      "name": "Corpse Cur",
+      "count": 1
+    },
+    {
+      "name": "Crested Craghorn",
+      "count": 1
+    },
+    {
+      "name": "Cystbearer",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Elvish Visionary",
+      "count": 1
+    },
+    {
+      "name": "Fanatical Strength",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 19
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Gift",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Protector",
+      "count": 1
+    },
+    {
+      "name": "Glistener Elf",
+      "count": 1
+    },
+    {
+      "name": "Goblin Anarchomancer",
+      "count": 1
+    },
+    {
+      "name": "Goblin Grappler",
+      "count": 1
+    },
+    {
+      "name": "Groundswell",
+      "count": 1
+    },
+    {
+      "name": "Gruul Signet",
+      "count": 1
+    },
+    {
+      "name": "Heart Warden",
+      "count": 1
+    },
+    {
+      "name": "Horrid Vigor",
+      "count": 1
+    },
+    {
+      "name": "Hunt Down",
+      "count": 1
+    },
+    {
+      "name": "Hunter Sliver",
+      "count": 1
+    },
+    {
+      "name": "Ichorclaw Myr",
+      "count": 1
+    },
+    {
+      "name": "Ichorspit Basilisk",
+      "count": 1
+    },
+    {
+      "name": "Invigorate",
+      "count": 1
+    },
+    {
+      "name": "Krosan Vorine",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Visionary",
+      "count": 1
+    },
+    {
+      "name": "Massive Might",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 12
+    },
+    {
+      "name": "Nath's Elite",
+      "count": 1
+    },
+    {
+      "name": "Ogre Menial",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Digester",
+      "count": 1
+    },
+    {
+      "name": "Predator's Strike",
+      "count": 1
+    },
+    {
+      "name": "Prized Unicorn",
+      "count": 1
+    },
+    {
+      "name": "Provoke",
+      "count": 1
+    },
+    {
+      "name": "Racers' Ring",
+      "count": 1
+    },
+    {
+      "name": "Raking Claws",
+      "count": 1
+    },
+    {
+      "name": "Rancor",
+      "count": 1
+    },
+    {
+      "name": "Ranger's Guile",
+      "count": 1
+    },
+    {
+      "name": "Razor Swine",
+      "count": 1
+    },
+    {
+      "name": "Rot Wolf",
+      "count": 1
+    },
+    {
+      "name": "Rugged Highlands",
+      "count": 1
+    },
+    {
+      "name": "Run Amok",
+      "count": 1
+    },
+    {
+      "name": "Rush of Adrenaline",
+      "count": 1
+    },
+    {
+      "name": "Sabertooth Cobra",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Shinen of Life's Roar",
+      "count": 1
+    },
+    {
+      "name": "Siege Smash",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Spider Manifestation",
+      "count": 1
+    },
+    {
+      "name": "Staggering Size",
+      "count": 1
+    },
+    {
+      "name": "Stolen Vitality",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Taunting Elf",
+      "count": 1
+    },
+    {
+      "name": "Tel-Jilad Fallen",
+      "count": 1
+    },
+    {
+      "name": "Temur Battle Rage",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Tyrranax Atrocity",
+      "count": 1
+    },
+    {
+      "name": "Urban Daggertooth",
+      "count": 1
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 1
+    },
+    {
+      "name": "Whirling Strike",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "General Marhault Elsdragon",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Forced Combat",
+    "Infect",
+    "Lure",
+    "by Lodusrex"
+  ],
+  "hash": "793c75d888fb7dc7",
+  "viewCount": 1000,
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "G": 49,
+      "R": 15
+    },
+    "sourceCounts": {
+      "G": 22,
+      "R": 15
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 19
+      },
+      {
+        "name": "Mountain",
+        "count": 12
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 70,
+      "totalCardCount": 70,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Crested Craghorn"
+}

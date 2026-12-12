@@ -1,0 +1,227 @@
+{
+  "id": "mtgtop8-91493-894799",
+  "format": "modern",
+  "name": "Pinnacle Affinity",
+  "archetype": "Pinnacle Affinity",
+  "colors": [
+    "C",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aether Spellbomb",
+    "Consign to Memory",
+    "Darksteel Citadel",
+    "Emry, Lurker of the Loch",
+    "Force of Negation",
+    "Ghirapur Aether Grid",
+    "Glimmervoid",
+    "Haywire Mite",
+    "Kappa Cannoneer",
+    "Krang, Master Mind",
+    "Lavaspur Boots",
+    "Memnite",
+    "Metallic Rebuke",
+    "Mishra's Bauble",
+    "Mox Opal",
+    "Ornithopter",
+    "Otawara, Soaring City",
+    "Pinnacle Emissary",
+    "Pithing Needle",
+    "Relic of Progenitus",
+    "Shadowspear",
+    "Silverbluff Bridge",
+    "Sink into Stupor",
+    "Snow-Covered Island",
+    "Soul-Guide Lantern",
+    "Springleaf Drum",
+    "Thought Monitor",
+    "Tormod's Crypt",
+    "Urza's Saga",
+    "Welding Jar"
+  ],
+  "event": "Emperor of Modern Pre-event @ TC (Osaka, Japan)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91493&d=894799&f=MO",
+  "mainboard": [
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Emry, Lurker of the Loch",
+      "count": 3
+    },
+    {
+      "name": "Glimmervoid",
+      "count": 2
+    },
+    {
+      "name": "Haywire Mite",
+      "count": 1
+    },
+    {
+      "name": "Kappa Cannoneer",
+      "count": 4
+    },
+    {
+      "name": "Krang, Master Mind",
+      "count": 1
+    },
+    {
+      "name": "Lavaspur Boots",
+      "count": 1
+    },
+    {
+      "name": "Memnite",
+      "count": 1
+    },
+    {
+      "name": "Metallic Rebuke",
+      "count": 3
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 4
+    },
+    {
+      "name": "Mox Opal",
+      "count": 4
+    },
+    {
+      "name": "Ornithopter",
+      "count": 4
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Pinnacle Emissary",
+      "count": 4
+    },
+    {
+      "name": "Shadowspear",
+      "count": 1
+    },
+    {
+      "name": "Silverbluff Bridge",
+      "count": 4
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 2
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 4
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 4
+    },
+    {
+      "name": "Thought Monitor",
+      "count": 4
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 4
+    },
+    {
+      "name": "Welding Jar",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Aether Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 4
+    },
+    {
+      "name": "Force of Negation",
+      "count": 3
+    },
+    {
+      "name": "Ghirapur Aether Grid",
+      "count": 2
+    },
+    {
+      "name": "Haywire Mite",
+      "count": 2
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "951d07fde9064e50",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 24,
+      "R": 4
+    },
+    "sourceCounts": {
+      "C": 5,
+      "U": 9,
+      "R": 4
+    },
+    "landCount": 16,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Silverbluff Bridge",
+        "count": 4
+      },
+      {
+        "name": "Snow-Covered Island",
+        "count": 4
+      },
+      {
+        "name": "Urza's Saga",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Krang, Master Mind"
+}

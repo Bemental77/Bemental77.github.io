@@ -1,0 +1,207 @@
+{
+  "id": "mtgtop8-91343-893769",
+  "format": "pauper",
+  "name": "Esper Affinity",
+  "archetype": "Esper Affinity",
+  "colors": [
+    "B",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Den",
+    "Annul",
+    "Baleful Strix",
+    "Blood Fountain",
+    "Bojuka Bog",
+    "Cryogen Relic",
+    "Dispatch",
+    "Duress",
+    "Dust to Dust",
+    "Glint Hawk",
+    "Goldmire Bridge",
+    "Grim Bauble",
+    "Hydroblast",
+    "Kor Skyfisher",
+    "Mistvault Bridge",
+    "Myr Enforcer",
+    "Navigator's Compass",
+    "Nihil Spellbomb",
+    "Razortide Bridge",
+    "Refurbished Familiar",
+    "Revoke Existence",
+    "Seat of the Synod",
+    "Suffocating Fumes",
+    "Thoughtcast",
+    "Thraben Charm",
+    "Tithing Blade",
+    "Vault of Whispers"
+  ],
+  "event": "Sundy Tournament #1 @ Endstep",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91343&d=893769&f=PAU",
+  "mainboard": [
+    {
+      "name": "Ancient Den",
+      "count": 3
+    },
+    {
+      "name": "Baleful Strix",
+      "count": 3
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Cryogen Relic",
+      "count": 4
+    },
+    {
+      "name": "Dispatch",
+      "count": 4
+    },
+    {
+      "name": "Glint Hawk",
+      "count": 4
+    },
+    {
+      "name": "Goldmire Bridge",
+      "count": 3
+    },
+    {
+      "name": "Grim Bauble",
+      "count": 2
+    },
+    {
+      "name": "Kor Skyfisher",
+      "count": 4
+    },
+    {
+      "name": "Mistvault Bridge",
+      "count": 4
+    },
+    {
+      "name": "Myr Enforcer",
+      "count": 2
+    },
+    {
+      "name": "Navigator's Compass",
+      "count": 3
+    },
+    {
+      "name": "Razortide Bridge",
+      "count": 3
+    },
+    {
+      "name": "Refurbished Familiar",
+      "count": 4
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 3
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 4
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 2
+    },
+    {
+      "name": "Tithing Blade",
+      "count": 3
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Dust to Dust",
+      "count": 3
+    },
+    {
+      "name": "Hydroblast",
+      "count": 4
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 2
+    },
+    {
+      "name": "Revoke Existence",
+      "count": 1
+    },
+    {
+      "name": "Suffocating Fumes",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "a610a966fc33f204",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 11,
+      "B": 13,
+      "W": 14
+    },
+    "sourceCounts": {
+      "W": 9,
+      "B": 11,
+      "U": 10
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mistvault Bridge",
+        "count": 4
+      },
+      {
+        "name": "Ancient Den",
+        "count": 3
+      },
+      {
+        "name": "Goldmire Bridge",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Myr Enforcer"
+}

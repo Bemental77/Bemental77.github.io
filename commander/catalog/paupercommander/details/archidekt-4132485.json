@@ -1,0 +1,482 @@
+{
+  "id": "archidekt-4132485",
+  "format": "paupercommander",
+  "name": "Minthara ctrl",
+  "archetype": "Minthara ctrl",
+  "colors": [
+    "B",
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arcane Signet",
+    "Armillary Sphere",
+    "Baleful Beholder",
+    "Basilisk Gate",
+    "Benevolent Bodyguard",
+    "Black Dragon Gate",
+    "Blightbelly Rat",
+    "Blood Curdle",
+    "Blood Fountain",
+    "Blood Pact",
+    "Bojuka Bog",
+    "Bottle Golems",
+    "Candletrap",
+    "Cathar Commando",
+    "Citadel Gate",
+    "Command Tower",
+    "Cradle of the Accursed",
+    "Crypt Rats",
+    "Deadly Dispute",
+    "Death Denied",
+    "Dispeller's Capsule",
+    "Esper Panorama",
+    "Everflowing Chalice",
+    "Executioner's Capsule",
+    "Fanatical Devotion",
+    "Final Payment",
+    "Foreboding Fruit",
+    "Fortifying Provisions",
+    "Gingerbrute",
+    "Guardian Naga",
+    "Gustrider Exuberant",
+    "Healer's Hawk",
+    "Heap Gate",
+    "Honored Heirloom",
+    "Infernal Idol",
+    "Kor Cartographer",
+    "Late to Dinner",
+    "Magnifying Glass",
+    "Martyr for the Cause",
+    "Mind Stone",
+    "Minthara, Merciless Soul",
+    "Navigation Orb",
+    "Nested Shambler",
+    "Night's Whisper",
+    "Nihil Spellbomb",
+    "Omen of the Sun",
+    "Orzhov Basilica",
+    "Orzhov Guildgate",
+    "Orzhov Locket",
+    "Orzhov Signet",
+    "Pegasus Guardian",
+    "Pestilence",
+    "Pointed Discussion",
+    "Priest of the Haunted Edge",
+    "Read the Bones",
+    "Recommission",
+    "Recruit the Worthy",
+    "Return to Action",
+    "Rotten Reunion",
+    "Safe Passage",
+    "Saltskitter",
+    "Salvage Scout",
+    "Seal of Cleansing",
+    "Seal of Doom",
+    "Silverquill Campus",
+    "Snow-Covered Plains",
+    "Snow-Covered Swamp",
+    "Snowfield Sinkhole",
+    "Soul of Migration",
+    "Spare Supplies",
+    "Sunlit Marsh",
+    "Syphon Mind",
+    "Take Up the Shield",
+    "The Dross Pits",
+    "The Fair Basilica",
+    "Undercity Scrounger",
+    "Unmake",
+    "Unstable Obelisk",
+    "Vanish into Eternity",
+    "Vault Skirge",
+    "Wayfarer's Bauble",
+    "Zhentarim Bandit"
+  ],
+  "event": "Archidekt",
+  "date": "2023-03-12",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4132485",
+  "mainboard": [
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Armillary Sphere",
+      "count": 1
+    },
+    {
+      "name": "Baleful Beholder",
+      "count": 1
+    },
+    {
+      "name": "Basilisk Gate",
+      "count": 1
+    },
+    {
+      "name": "Benevolent Bodyguard",
+      "count": 1
+    },
+    {
+      "name": "Black Dragon Gate",
+      "count": 1
+    },
+    {
+      "name": "Blightbelly Rat",
+      "count": 1
+    },
+    {
+      "name": "Blood Curdle",
+      "count": 1
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 1
+    },
+    {
+      "name": "Blood Pact",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bottle Golems",
+      "count": 1
+    },
+    {
+      "name": "Candletrap",
+      "count": 1
+    },
+    {
+      "name": "Cathar Commando",
+      "count": 1
+    },
+    {
+      "name": "Citadel Gate",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Cradle of the Accursed",
+      "count": 1
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Death Denied",
+      "count": 1
+    },
+    {
+      "name": "Dispeller's Capsule",
+      "count": 1
+    },
+    {
+      "name": "Esper Panorama",
+      "count": 1
+    },
+    {
+      "name": "Everflowing Chalice",
+      "count": 1
+    },
+    {
+      "name": "Executioner's Capsule",
+      "count": 1
+    },
+    {
+      "name": "Fanatical Devotion",
+      "count": 1
+    },
+    {
+      "name": "Final Payment",
+      "count": 1
+    },
+    {
+      "name": "Foreboding Fruit",
+      "count": 1
+    },
+    {
+      "name": "Fortifying Provisions",
+      "count": 1
+    },
+    {
+      "name": "Gingerbrute",
+      "count": 1
+    },
+    {
+      "name": "Guardian Naga",
+      "count": 1
+    },
+    {
+      "name": "Gustrider Exuberant",
+      "count": 1
+    },
+    {
+      "name": "Healer's Hawk",
+      "count": 1
+    },
+    {
+      "name": "Heap Gate",
+      "count": 1
+    },
+    {
+      "name": "Honored Heirloom",
+      "count": 1
+    },
+    {
+      "name": "Infernal Idol",
+      "count": 1
+    },
+    {
+      "name": "Kor Cartographer",
+      "count": 1
+    },
+    {
+      "name": "Late to Dinner",
+      "count": 1
+    },
+    {
+      "name": "Magnifying Glass",
+      "count": 1
+    },
+    {
+      "name": "Martyr for the Cause",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Navigation Orb",
+      "count": 1
+    },
+    {
+      "name": "Nested Shambler",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Omen of the Sun",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Basilica",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Locket",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Signet",
+      "count": 1
+    },
+    {
+      "name": "Pegasus Guardian",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Pointed Discussion",
+      "count": 1
+    },
+    {
+      "name": "Priest of the Haunted Edge",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Recommission",
+      "count": 1
+    },
+    {
+      "name": "Recruit the Worthy",
+      "count": 1
+    },
+    {
+      "name": "Return to Action",
+      "count": 1
+    },
+    {
+      "name": "Rotten Reunion",
+      "count": 1
+    },
+    {
+      "name": "Safe Passage",
+      "count": 1
+    },
+    {
+      "name": "Saltskitter",
+      "count": 1
+    },
+    {
+      "name": "Salvage Scout",
+      "count": 1
+    },
+    {
+      "name": "Seal of Cleansing",
+      "count": 1
+    },
+    {
+      "name": "Seal of Doom",
+      "count": 1
+    },
+    {
+      "name": "Silverquill Campus",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Plains",
+      "count": 12
+    },
+    {
+      "name": "Snow-Covered Swamp",
+      "count": 8
+    },
+    {
+      "name": "Snowfield Sinkhole",
+      "count": 1
+    },
+    {
+      "name": "Soul of Migration",
+      "count": 1
+    },
+    {
+      "name": "Spare Supplies",
+      "count": 1
+    },
+    {
+      "name": "Sunlit Marsh",
+      "count": 1
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "Take Up the Shield",
+      "count": 1
+    },
+    {
+      "name": "The Dross Pits",
+      "count": 1
+    },
+    {
+      "name": "The Fair Basilica",
+      "count": 1
+    },
+    {
+      "name": "Undercity Scrounger",
+      "count": 1
+    },
+    {
+      "name": "Unmake",
+      "count": 1
+    },
+    {
+      "name": "Unstable Obelisk",
+      "count": 1
+    },
+    {
+      "name": "Vanish into Eternity",
+      "count": 1
+    },
+    {
+      "name": "Vault Skirge",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Zhentarim Bandit",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Minthara, Merciless Soul",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by WhoTheHell"
+  ],
+  "hash": "b8add192cf03c95d",
+  "viewCount": 984,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 30,
+      "W": 31
+    },
+    "sourceCounts": {
+      "C": 3,
+      "B": 15,
+      "W": 18
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Plains",
+        "count": 12
+      },
+      {
+        "name": "Snow-Covered Swamp",
+        "count": 8
+      },
+      {
+        "name": "Basilisk Gate",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 81,
+      "totalCardCount": 81,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Guardian Naga"
+}

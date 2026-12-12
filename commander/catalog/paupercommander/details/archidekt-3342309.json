@@ -1,0 +1,463 @@
+{
+  "id": "archidekt-3342309",
+  "format": "paupercommander",
+  "name": "Vizkopa Guildmage (Pauper Commander)",
+  "archetype": "Vizkopa Guildmage (Pauper Commander)",
+  "colors": [
+    "B",
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Den",
+    "Arcane Signet",
+    "Ash Barrens",
+    "Ashnod's Intervention",
+    "Basilica Guards",
+    "Basilica Screecher",
+    "Blessing of Leeches",
+    "Blood Tithe",
+    "Brainspoil",
+    "Celestial Unicorn",
+    "Chaplain's Blessing",
+    "Children of Korlis",
+    "Command Tower",
+    "Commander's Sphere",
+    "Congregate",
+    "Creeping Bloodsucker",
+    "Crypt Incursion",
+    "Crypt Rats",
+    "Deepwood Ghoul",
+    "Demon's Due",
+    "Dimir House Guard",
+    "Feed the Swarm",
+    "Final Payment",
+    "Font of Vigor",
+    "Go for the Throat",
+    "Gods Willing",
+    "Gold Myr",
+    "Golden Urn",
+    "Goldmire Bridge",
+    "Gray Merchant of Asphodel",
+    "Harsh Sustenance",
+    "Healing Hands",
+    "Heliod's Pilgrim",
+    "Heron of Hope",
+    "Kaya's Ghostform",
+    "Kingpin's Pet",
+    "Leaden Myr",
+    "Light of Hope",
+    "Loran's Escape",
+    "Marauding Blight-Priest",
+    "Martyr of Sands",
+    "Meditation Puzzle",
+    "Night's Whisper",
+    "Oblivion Ring",
+    "Opal Palace",
+    "Orazca Relic",
+    "Orzhov Basilica",
+    "Orzhov Cluestone",
+    "Orzhov Signet",
+    "Oubliette",
+    "Path of Ancestry",
+    "Plains",
+    "Potion of Healing",
+    "Pristine Talisman",
+    "Radiant Fountain",
+    "Read the Bones",
+    "Rest for the Weary",
+    "Return to Action",
+    "Revitalize",
+    "Ritual of Rejuvenation",
+    "Scoured Barrens",
+    "Shelter",
+    "Shred Memory",
+    "Sign in Blood",
+    "Silverquill Campus",
+    "Soul Channeling",
+    "Spirit Link",
+    "Sunspring Expedition",
+    "Survival Cache",
+    "Swamp",
+    "Syndic of Tithes",
+    "Syphon Mind",
+    "Tithe Drinker",
+    "Vampiric Link",
+    "Vault of Whispers",
+    "Vizkopa Guildmage",
+    "War Report",
+    "Whispersilk Cloak"
+  ],
+  "event": "Archidekt",
+  "date": "2023-02-02",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/3342309",
+  "mainboard": [
+    {
+      "name": "Ancient Den",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Ashnod's Intervention",
+      "count": 1
+    },
+    {
+      "name": "Basilica Guards",
+      "count": 1
+    },
+    {
+      "name": "Basilica Screecher",
+      "count": 1
+    },
+    {
+      "name": "Blessing of Leeches",
+      "count": 1
+    },
+    {
+      "name": "Blood Tithe",
+      "count": 1
+    },
+    {
+      "name": "Brainspoil",
+      "count": 1
+    },
+    {
+      "name": "Celestial Unicorn",
+      "count": 1
+    },
+    {
+      "name": "Chaplain's Blessing",
+      "count": 1
+    },
+    {
+      "name": "Children of Korlis",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Congregate",
+      "count": 1
+    },
+    {
+      "name": "Creeping Bloodsucker",
+      "count": 1
+    },
+    {
+      "name": "Crypt Incursion",
+      "count": 1
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 1
+    },
+    {
+      "name": "Deepwood Ghoul",
+      "count": 1
+    },
+    {
+      "name": "Demon's Due",
+      "count": 1
+    },
+    {
+      "name": "Dimir House Guard",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Final Payment",
+      "count": 1
+    },
+    {
+      "name": "Font of Vigor",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Gods Willing",
+      "count": 1
+    },
+    {
+      "name": "Gold Myr",
+      "count": 1
+    },
+    {
+      "name": "Golden Urn",
+      "count": 1
+    },
+    {
+      "name": "Goldmire Bridge",
+      "count": 1
+    },
+    {
+      "name": "Gray Merchant of Asphodel",
+      "count": 1
+    },
+    {
+      "name": "Harsh Sustenance",
+      "count": 1
+    },
+    {
+      "name": "Healing Hands",
+      "count": 1
+    },
+    {
+      "name": "Heliod's Pilgrim",
+      "count": 1
+    },
+    {
+      "name": "Heron of Hope",
+      "count": 1
+    },
+    {
+      "name": "Kaya's Ghostform",
+      "count": 1
+    },
+    {
+      "name": "Kingpin's Pet",
+      "count": 1
+    },
+    {
+      "name": "Leaden Myr",
+      "count": 1
+    },
+    {
+      "name": "Light of Hope",
+      "count": 1
+    },
+    {
+      "name": "Loran's Escape",
+      "count": 1
+    },
+    {
+      "name": "Marauding Blight-Priest",
+      "count": 1
+    },
+    {
+      "name": "Martyr of Sands",
+      "count": 1
+    },
+    {
+      "name": "Meditation Puzzle",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Oblivion Ring",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Orazca Relic",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Basilica",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Cluestone",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Signet",
+      "count": 1
+    },
+    {
+      "name": "Oubliette",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 12
+    },
+    {
+      "name": "Potion of Healing",
+      "count": 1
+    },
+    {
+      "name": "Pristine Talisman",
+      "count": 1
+    },
+    {
+      "name": "Radiant Fountain",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Rest for the Weary",
+      "count": 1
+    },
+    {
+      "name": "Return to Action",
+      "count": 1
+    },
+    {
+      "name": "Revitalize",
+      "count": 1
+    },
+    {
+      "name": "Ritual of Rejuvenation",
+      "count": 1
+    },
+    {
+      "name": "Scoured Barrens",
+      "count": 1
+    },
+    {
+      "name": "Shelter",
+      "count": 1
+    },
+    {
+      "name": "Shred Memory",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Silverquill Campus",
+      "count": 1
+    },
+    {
+      "name": "Soul Channeling",
+      "count": 1
+    },
+    {
+      "name": "Spirit Link",
+      "count": 1
+    },
+    {
+      "name": "Sunspring Expedition",
+      "count": 1
+    },
+    {
+      "name": "Survival Cache",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 12
+    },
+    {
+      "name": "Syndic of Tithes",
+      "count": 1
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "Tithe Drinker",
+      "count": 1
+    },
+    {
+      "name": "Vampiric Link",
+      "count": 1
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 1
+    },
+    {
+      "name": "War Report",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Vizkopa Guildmage",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Dylan_Adams"
+  ],
+  "hash": "875478fc6750d366",
+  "viewCount": 1813,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 33,
+      "W": 30
+    },
+    "sourceCounts": {
+      "W": 17,
+      "C": 2,
+      "B": 17
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "W",
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 12
+      },
+      {
+        "name": "Swamp",
+        "count": 12
+      },
+      {
+        "name": "Ancient Den",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 77,
+      "totalCardCount": 77,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Brainspoil"
+}

@@ -1,0 +1,258 @@
+{
+  "id": "mtgtop8-91546-895198",
+  "format": "legacy",
+  "name": "Cradle Control",
+  "archetype": "Cradle Control",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrupt Decay",
+    "Alpha Deathclaw",
+    "Atraxa, Grand Unifier",
+    "Ba Sing Se",
+    "Badgermole Cub",
+    "Bayou",
+    "Birds of Paradise",
+    "Bojuka Bog",
+    "Collector Ouphe",
+    "Craterhoof Behemoth",
+    "Dryad Arbor",
+    "Endurance",
+    "Force of Vigor",
+    "Forest",
+    "Gaddock Teeg",
+    "Gaea's Cradle",
+    "Green Sun's Zenith",
+    "Grist, the Hunger Tide",
+    "Ignoble Hierarch",
+    "Keen-Eyed Curator",
+    "Misty Rainforest",
+    "Mole Man, Moloid Master",
+    "Natural Order",
+    "Once Upon a Time",
+    "Snuff Out",
+    "Springheart Nantuko",
+    "Sylvan Safekeeper",
+    "Talon Gates of Madara",
+    "Thoughtseize",
+    "Underground Mortuary",
+    "Veil of Summer",
+    "Verdant Catacombs",
+    "Wasteland",
+    "Wight of the Reliquary",
+    "Windswept Heath"
+  ],
+  "event": "39100 League - tappa 2 @ Sherwood Open Spaces (Bolzano, Italy",
+  "date": "",
+  "placement": 6,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91546&d=895198&f=LE",
+  "mainboard": [
+    {
+      "name": "Atraxa, Grand Unifier",
+      "count": 1
+    },
+    {
+      "name": "Ba Sing Se",
+      "count": 1
+    },
+    {
+      "name": "Badgermole Cub",
+      "count": 4
+    },
+    {
+      "name": "Bayou",
+      "count": 2
+    },
+    {
+      "name": "Birds of Paradise",
+      "count": 3
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Craterhoof Behemoth",
+      "count": 1
+    },
+    {
+      "name": "Dryad Arbor",
+      "count": 1
+    },
+    {
+      "name": "Endurance",
+      "count": 3
+    },
+    {
+      "name": "Forest",
+      "count": 2
+    },
+    {
+      "name": "Gaea's Cradle",
+      "count": 3
+    },
+    {
+      "name": "Green Sun's Zenith",
+      "count": 4
+    },
+    {
+      "name": "Grist, the Hunger Tide",
+      "count": 1
+    },
+    {
+      "name": "Ignoble Hierarch",
+      "count": 4
+    },
+    {
+      "name": "Keen-Eyed Curator",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 2
+    },
+    {
+      "name": "Mole Man, Moloid Master",
+      "count": 1
+    },
+    {
+      "name": "Natural Order",
+      "count": 3
+    },
+    {
+      "name": "Once Upon a Time",
+      "count": 3
+    },
+    {
+      "name": "Springheart Nantuko",
+      "count": 3
+    },
+    {
+      "name": "Sylvan Safekeeper",
+      "count": 1
+    },
+    {
+      "name": "Talon Gates of Madara",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 1
+    },
+    {
+      "name": "Underground Mortuary",
+      "count": 1
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 4
+    },
+    {
+      "name": "Wasteland",
+      "count": 3
+    },
+    {
+      "name": "Wight of the Reliquary",
+      "count": 4
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrupt Decay",
+      "count": 2
+    },
+    {
+      "name": "Alpha Deathclaw",
+      "count": 1
+    },
+    {
+      "name": "Collector Ouphe",
+      "count": 1
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 3
+    },
+    {
+      "name": "Gaddock Teeg",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 3
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 3
+    },
+    {
+      "name": "Veil of Summer",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "8261a7ea12627e92",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 46,
+      "W": 1,
+      "U": 1,
+      "B": 7
+    },
+    "sourceCounts": {
+      "G": 10,
+      "B": 4,
+      "C": 3
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Verdant Catacombs",
+        "count": 4
+      },
+      {
+        "name": "Gaea's Cradle",
+        "count": 3
+      },
+      {
+        "name": "Wasteland",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 28,
+      "totalCardCount": 28,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Craterhoof Behemoth"
+}

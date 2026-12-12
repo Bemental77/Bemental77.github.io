@@ -1,0 +1,508 @@
+{
+  "id": "mtgtop8-90867-890093",
+  "format": "commander",
+  "name": "Haldan + Pako",
+  "archetype": "Haldan + Pako",
+  "colors": [
+    "C",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aggravated Assault",
+    "An Offer You Can't Refuse",
+    "Ancient Copper Dragon",
+    "Arcane Denial",
+    "Arcane Signet",
+    "Birds of Paradise",
+    "Blasphemous Act",
+    "Bolt Bend",
+    "Breeding Pool",
+    "Cavern-Hoard Dragon",
+    "Command Tower",
+    "Commercial District",
+    "Consecrated Sphinx",
+    "Cultivate",
+    "Defense of the Heart",
+    "Deflecting Swat",
+    "Displacer Kitten",
+    "Embercleave",
+    "Emeritus of Ideation",
+    "Etali, Primal Conqueror",
+    "Eternal Witness",
+    "Expressive Iteration",
+    "Farseek",
+    "Fellwar Stone",
+    "Finale of Devastation",
+    "Flare of Cultivation",
+    "Force of Negation",
+    "Forest",
+    "Grove of the Burnwillows",
+    "Haldan, Avid Arcanist",
+    "Hedge Maze",
+    "Herd Heirloom",
+    "Hullbreaker Horror",
+    "Island",
+    "Jeska's Will",
+    "Ketria Triome",
+    "Knuckles the Echidna",
+    "Kodama's Reach",
+    "Last March of the Ents",
+    "Lightning Bolt",
+    "Lightning Greaves",
+    "Llanowar Elves",
+    "Lotus Petal",
+    "Mana Drain",
+    "Mountain",
+    "Mystic Remora",
+    "Nature's Lore",
+    "Omniscience",
+    "Pact of Negation",
+    "Pako, Arcane Retriever",
+    "Phyrexian Metamorph",
+    "Ponder",
+    "Preordain",
+    "Prismari, the Inspiration",
+    "Pyretic Ritual",
+    "Pyroblast",
+    "Rhystic Study",
+    "Roaming Throne",
+    "Scalding Tarn",
+    "Selvala's Stampede",
+    "Serum Visions",
+    "Shadowspear",
+    "Sneak Attack",
+    "Sol Ring",
+    "Sphere Grid",
+    "Steam Vents",
+    "Stifle",
+    "Stock Up",
+    "Stomping Ground",
+    "Swan Song",
+    "Sylvan Tutor",
+    "Temporal Trespass",
+    "Terrasymbiosis",
+    "The Great Henge",
+    "The Last Agni Kai",
+    "The Reaver Cleaver",
+    "Thornspire Verge",
+    "Thought Vessel",
+    "Thundering Falls",
+    "Treasonous Ogre",
+    "Urza's Saga",
+    "Utopia Sprawl",
+    "Visions of Beyond",
+    "Wild Growth",
+    "Windfall",
+    "Winternight Stories",
+    "Wooded Foothills"
+  ],
+  "event": "Commander Wars VI @ Shiny Secrets (Tijuana, Baja California, Mexico)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90867&d=890093&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Aggravated Assault",
+      "count": 1
+    },
+    {
+      "name": "An Offer You Can't Refuse",
+      "count": 1
+    },
+    {
+      "name": "Ancient Copper Dragon",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Birds of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Blasphemous Act",
+      "count": 1
+    },
+    {
+      "name": "Bolt Bend",
+      "count": 1
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 1
+    },
+    {
+      "name": "Cavern-Hoard Dragon",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commercial District",
+      "count": 1
+    },
+    {
+      "name": "Consecrated Sphinx",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Defense of the Heart",
+      "count": 1
+    },
+    {
+      "name": "Deflecting Swat",
+      "count": 1
+    },
+    {
+      "name": "Displacer Kitten",
+      "count": 1
+    },
+    {
+      "name": "Embercleave",
+      "count": 1
+    },
+    {
+      "name": "Emeritus of Ideation",
+      "count": 1
+    },
+    {
+      "name": "Etali, Primal Conqueror",
+      "count": 1
+    },
+    {
+      "name": "Eternal Witness",
+      "count": 1
+    },
+    {
+      "name": "Expressive Iteration",
+      "count": 1
+    },
+    {
+      "name": "Farseek",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Finale of Devastation",
+      "count": 1
+    },
+    {
+      "name": "Flare of Cultivation",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 6
+    },
+    {
+      "name": "Grove of the Burnwillows",
+      "count": 1
+    },
+    {
+      "name": "Hedge Maze",
+      "count": 1
+    },
+    {
+      "name": "Herd Heirloom",
+      "count": 1
+    },
+    {
+      "name": "Hullbreaker Horror",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 5
+    },
+    {
+      "name": "Jeska's Will",
+      "count": 1
+    },
+    {
+      "name": "Ketria Triome",
+      "count": 1
+    },
+    {
+      "name": "Knuckles the Echidna",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Last March of the Ents",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Lightning Greaves",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mana Drain",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 5
+    },
+    {
+      "name": "Mystic Remora",
+      "count": 1
+    },
+    {
+      "name": "Nature's Lore",
+      "count": 1
+    },
+    {
+      "name": "Omniscience",
+      "count": 1
+    },
+    {
+      "name": "Pact of Negation",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Metamorph",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Prismari, the Inspiration",
+      "count": 1
+    },
+    {
+      "name": "Pyretic Ritual",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 1
+    },
+    {
+      "name": "Rhystic Study",
+      "count": 1
+    },
+    {
+      "name": "Roaming Throne",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Selvala's Stampede",
+      "count": 1
+    },
+    {
+      "name": "Serum Visions",
+      "count": 1
+    },
+    {
+      "name": "Shadowspear",
+      "count": 1
+    },
+    {
+      "name": "Sneak Attack",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Sphere Grid",
+      "count": 1
+    },
+    {
+      "name": "Steam Vents",
+      "count": 1
+    },
+    {
+      "name": "Stifle",
+      "count": 1
+    },
+    {
+      "name": "Stock Up",
+      "count": 1
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 1
+    },
+    {
+      "name": "Swan Song",
+      "count": 1
+    },
+    {
+      "name": "Sylvan Tutor",
+      "count": 1
+    },
+    {
+      "name": "Temporal Trespass",
+      "count": 1
+    },
+    {
+      "name": "Terrasymbiosis",
+      "count": 1
+    },
+    {
+      "name": "The Great Henge",
+      "count": 1
+    },
+    {
+      "name": "The Last Agni Kai",
+      "count": 1
+    },
+    {
+      "name": "The Reaver Cleaver",
+      "count": 1
+    },
+    {
+      "name": "Thornspire Verge",
+      "count": 1
+    },
+    {
+      "name": "Thought Vessel",
+      "count": 1
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Treasonous Ogre",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 1
+    },
+    {
+      "name": "Visions of Beyond",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    },
+    {
+      "name": "Windfall",
+      "count": 1
+    },
+    {
+      "name": "Winternight Stories",
+      "count": 1
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Haldan, Avid Arcanist",
+      "count": 1
+    },
+    {
+      "name": "Pako, Arcane Retriever",
+      "count": 1
+    }
+  ],
+  "tags": [],
+  "hash": "f141d4827646d19a",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 24,
+      "U": 34,
+      "G": 25
+    },
+    "sourceCounts": {
+      "G": 11,
+      "U": 9,
+      "R": 10,
+      "C": 1
+    },
+    "landCount": 29,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 6
+      },
+      {
+        "name": "Island",
+        "count": 5
+      },
+      {
+        "name": "Mountain",
+        "count": 5
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 85,
+      "totalCardCount": 85,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Temporal Trespass"
+}

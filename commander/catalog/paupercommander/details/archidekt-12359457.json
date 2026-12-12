@@ -1,0 +1,453 @@
+{
+  "id": "archidekt-12359457",
+  "format": "paupercommander",
+  "name": "Caparocti Pauper EDH",
+  "archetype": "Caparocti Pauper EDH",
+  "colors": [
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Alloy Myr",
+    "Ancestral Blade",
+    "Apostle's Blessing",
+    "Arcane Signet",
+    "Arrest",
+    "Attentive Sunscribe",
+    "Battle Rampart",
+    "Bladegraft Aspirant",
+    "Boros Cluestone",
+    "Boros Guildgate",
+    "Brokers Hideout",
+    "Cabaretti Courtyard",
+    "Caparocti Sunborn",
+    "Cathar Commando",
+    "Cliffhaven Kitesail",
+    "Command Tower",
+    "Compass Gnome",
+    "Cooped Up",
+    "Copper Carapace",
+    "Crown of Awe",
+    "Darksteel Citadel",
+    "Deconstruction Hammer",
+    "Dinotomaton",
+    "Etali's Favor",
+    "Everflowing Chalice",
+    "Expedition Map",
+    "Fire of Orthanc",
+    "Fountainport Bell",
+    "Gimli's Axe",
+    "Glimmerlight",
+    "Goblin War Paint",
+    "Guildscorn Ward",
+    "Hardened Escort",
+    "Hidden Courtyard",
+    "Hidden Volcano",
+    "Hotfoot Gnome",
+    "Hunter's Blowgun",
+    "Ichor Wellspring",
+    "Idol of the Deep King",
+    "Kami of Ancient Law",
+    "Keening Apparition",
+    "Kill Shot",
+    "Kitesail",
+    "Maestros Theater",
+    "Mirage Mesa",
+    "Most Valuable Slayer",
+    "Mountain",
+    "Oasis Gardener",
+    "Obscura Storefront",
+    "Opaline Unicorn",
+    "Oteclan Landmark",
+    "Panicked Altisaur",
+    "Plains",
+    "Planar Disruption",
+    "Prophetic Prism",
+    "Public Thoroughfare",
+    "Quick-Draw Katana",
+    "Raucous Carnival",
+    "Runaway Boulder",
+    "Rustvale Bridge",
+    "Safe Passage",
+    "Sickleslicer",
+    "Sisters of the Flame",
+    "Skyblinder Staff",
+    "Starnheim Courser",
+    "Starting Column",
+    "Sunshot Militia",
+    "Terashi's Grasp",
+    "Terramorphic Expanse",
+    "Tinker's Tote",
+    "Traveler's Amulet",
+    "Voyager Quickwelder",
+    "Vulshok Splitter",
+    "Wayfarer's Bauble",
+    "Wind-Scarred Crag"
+  ],
+  "event": "Archidekt",
+  "date": "2025-04-07",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/12359457",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Alloy Myr",
+      "count": 1
+    },
+    {
+      "name": "Ancestral Blade",
+      "count": 1
+    },
+    {
+      "name": "Apostle's Blessing",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Arrest",
+      "count": 1
+    },
+    {
+      "name": "Attentive Sunscribe",
+      "count": 1
+    },
+    {
+      "name": "Battle Rampart",
+      "count": 1
+    },
+    {
+      "name": "Bladegraft Aspirant",
+      "count": 1
+    },
+    {
+      "name": "Boros Cluestone",
+      "count": 1
+    },
+    {
+      "name": "Boros Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Brokers Hideout",
+      "count": 1
+    },
+    {
+      "name": "Cabaretti Courtyard",
+      "count": 1
+    },
+    {
+      "name": "Cathar Commando",
+      "count": 1
+    },
+    {
+      "name": "Cliffhaven Kitesail",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Compass Gnome",
+      "count": 1
+    },
+    {
+      "name": "Cooped Up",
+      "count": 1
+    },
+    {
+      "name": "Copper Carapace",
+      "count": 1
+    },
+    {
+      "name": "Crown of Awe",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Deconstruction Hammer",
+      "count": 1
+    },
+    {
+      "name": "Dinotomaton",
+      "count": 1
+    },
+    {
+      "name": "Etali's Favor",
+      "count": 1
+    },
+    {
+      "name": "Everflowing Chalice",
+      "count": 1
+    },
+    {
+      "name": "Expedition Map",
+      "count": 1
+    },
+    {
+      "name": "Fire of Orthanc",
+      "count": 1
+    },
+    {
+      "name": "Fountainport Bell",
+      "count": 1
+    },
+    {
+      "name": "Gimli's Axe",
+      "count": 1
+    },
+    {
+      "name": "Glimmerlight",
+      "count": 1
+    },
+    {
+      "name": "Goblin War Paint",
+      "count": 1
+    },
+    {
+      "name": "Guildscorn Ward",
+      "count": 1
+    },
+    {
+      "name": "Hardened Escort",
+      "count": 1
+    },
+    {
+      "name": "Hidden Courtyard",
+      "count": 1
+    },
+    {
+      "name": "Hidden Volcano",
+      "count": 1
+    },
+    {
+      "name": "Hotfoot Gnome",
+      "count": 1
+    },
+    {
+      "name": "Hunter's Blowgun",
+      "count": 1
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Idol of the Deep King",
+      "count": 1
+    },
+    {
+      "name": "Kami of Ancient Law",
+      "count": 1
+    },
+    {
+      "name": "Keening Apparition",
+      "count": 1
+    },
+    {
+      "name": "Kill Shot",
+      "count": 1
+    },
+    {
+      "name": "Kitesail",
+      "count": 1
+    },
+    {
+      "name": "Maestros Theater",
+      "count": 1
+    },
+    {
+      "name": "Mirage Mesa",
+      "count": 1
+    },
+    {
+      "name": "Most Valuable Slayer",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 13
+    },
+    {
+      "name": "Oasis Gardener",
+      "count": 1
+    },
+    {
+      "name": "Obscura Storefront",
+      "count": 1
+    },
+    {
+      "name": "Opaline Unicorn",
+      "count": 1
+    },
+    {
+      "name": "Oteclan Landmark",
+      "count": 1
+    },
+    {
+      "name": "Panicked Altisaur",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 13
+    },
+    {
+      "name": "Planar Disruption",
+      "count": 1
+    },
+    {
+      "name": "Prophetic Prism",
+      "count": 1
+    },
+    {
+      "name": "Public Thoroughfare",
+      "count": 1
+    },
+    {
+      "name": "Quick-Draw Katana",
+      "count": 1
+    },
+    {
+      "name": "Raucous Carnival",
+      "count": 1
+    },
+    {
+      "name": "Runaway Boulder",
+      "count": 1
+    },
+    {
+      "name": "Rustvale Bridge",
+      "count": 1
+    },
+    {
+      "name": "Safe Passage",
+      "count": 1
+    },
+    {
+      "name": "Sickleslicer",
+      "count": 1
+    },
+    {
+      "name": "Sisters of the Flame",
+      "count": 1
+    },
+    {
+      "name": "Skyblinder Staff",
+      "count": 1
+    },
+    {
+      "name": "Starnheim Courser",
+      "count": 1
+    },
+    {
+      "name": "Starting Column",
+      "count": 1
+    },
+    {
+      "name": "Sunshot Militia",
+      "count": 1
+    },
+    {
+      "name": "Terashi's Grasp",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Tinker's Tote",
+      "count": 1
+    },
+    {
+      "name": "Traveler's Amulet",
+      "count": 1
+    },
+    {
+      "name": "Voyager Quickwelder",
+      "count": 1
+    },
+    {
+      "name": "Vulshok Splitter",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Wind-Scarred Crag",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Caparocti Sunborn",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Theotherbagel"
+  ],
+  "hash": "238b2afa761fe97c",
+  "viewCount": 2187,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 16,
+      "W": 20
+    },
+    "sourceCounts": {
+      "R": 18,
+      "W": 18,
+      "C": 1
+    },
+    "landCount": 41,
+    "predominantColors": [
+      "R",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 13
+      },
+      {
+        "name": "Plains",
+        "count": 13
+      },
+      {
+        "name": "Boros Guildgate",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 75,
+      "totalCardCount": 75,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Runaway Boulder"
+}

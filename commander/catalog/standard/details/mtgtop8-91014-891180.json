@@ -1,0 +1,255 @@
+{
+  "id": "mtgtop8-91014-891180",
+  "format": "standard",
+  "name": "Jeskai Black Control",
+  "archetype": "Jeskai Black Control",
+  "colors": [
+    "B",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Vendetta",
+    "Avengers Disassembled",
+    "Bleachbone Verge",
+    "Blood Crypt",
+    "Consult the Star Charts",
+    "Day of Black Sun",
+    "Deadly Cover-Up",
+    "Disdainful Stroke",
+    "Duress",
+    "Firebending Lesson",
+    "Flashback",
+    "Flashfreeze",
+    "Great Hall of the Biblioplex",
+    "Inevitable Defeat",
+    "Island",
+    "Jeskai Revelation",
+    "Nowhere to Run",
+    "Outrageous Robbery",
+    "Petrified Hamlet",
+    "Plains",
+    "Rest in Peace",
+    "Riverchurn Monument",
+    "Riverpyre Verge",
+    "Sacred Foundry",
+    "Sear",
+    "Shattered Sanctum",
+    "Shoot the Sheriff",
+    "Starting Town",
+    "Steam Vents",
+    "Stock Up",
+    "Swamp",
+    "Tablet of Discovery",
+    "Thor, God of Thunder",
+    "Together as One",
+    "Undercity Sewers"
+  ],
+  "event": "2-slot RCQ @ Dungeon's Gate (Ankeny, IA)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91014&d=891180&f=ST",
+  "mainboard": [
+    {
+      "name": "Bleachbone Verge",
+      "count": 3
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 4
+    },
+    {
+      "name": "Consult the Star Charts",
+      "count": 2
+    },
+    {
+      "name": "Deadly Cover-Up",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Firebending Lesson",
+      "count": 3
+    },
+    {
+      "name": "Flashback",
+      "count": 2
+    },
+    {
+      "name": "Great Hall of the Biblioplex",
+      "count": 4
+    },
+    {
+      "name": "Inevitable Defeat",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Jeskai Revelation",
+      "count": 4
+    },
+    {
+      "name": "Nowhere to Run",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 3
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 2
+    },
+    {
+      "name": "Sear",
+      "count": 2
+    },
+    {
+      "name": "Shattered Sanctum",
+      "count": 2
+    },
+    {
+      "name": "Shoot the Sheriff",
+      "count": 2
+    },
+    {
+      "name": "Starting Town",
+      "count": 2
+    },
+    {
+      "name": "Steam Vents",
+      "count": 1
+    },
+    {
+      "name": "Stock Up",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Tablet of Discovery",
+      "count": 4
+    },
+    {
+      "name": "Together as One",
+      "count": 2
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ancient Vendetta",
+      "count": 1
+    },
+    {
+      "name": "Avengers Disassembled",
+      "count": 1
+    },
+    {
+      "name": "Day of Black Sun",
+      "count": 1
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 2
+    },
+    {
+      "name": "Outrageous Robbery",
+      "count": 1
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 1
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 2
+    },
+    {
+      "name": "Riverchurn Monument",
+      "count": 1
+    },
+    {
+      "name": "Thor, God of Thunder",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "b8e4f9baa4a9ffa4",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 10,
+      "B": 13,
+      "R": 18,
+      "W": 7
+    },
+    "sourceCounts": {
+      "B": 12,
+      "W": 8,
+      "R": 10,
+      "U": 7
+    },
+    "landCount": 26,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Blood Crypt",
+        "count": 4
+      },
+      {
+        "name": "Great Hall of the Biblioplex",
+        "count": 4
+      },
+      {
+        "name": "Bleachbone Verge",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 25,
+      "totalCardCount": 25,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Jeskai Revelation"
+}

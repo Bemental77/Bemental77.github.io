@@ -1,0 +1,230 @@
+{
+  "id": "mtgtop8-90188-884532",
+  "format": "pioneer",
+  "name": "Izzet Control",
+  "archetype": "Izzet Control",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Annul",
+    "Ashiok, Dream Render",
+    "Brotherhood's End",
+    "Change the Equation",
+    "Consider",
+    "Crackling Drake",
+    "Disdainful Stroke",
+    "Eddymurk Crab",
+    "Fiery Impulse",
+    "Get Out",
+    "Hearth Elemental",
+    "Island",
+    "Lightning Axe",
+    "Mystical Dispute",
+    "Negate",
+    "Opt",
+    "Otawara, Soaring City",
+    "Prismari Charm",
+    "Reckoner Bankbuster",
+    "Riverglide Pathway",
+    "Riverpyre Verge",
+    "Shivan Reef",
+    "Sleight of Hand",
+    "Spell Snare",
+    "Spirebluff Canal",
+    "Steam Vents",
+    "Stubborn Denial",
+    "Sunderflock",
+    "Traumatic Critique",
+    "Unlicensed Hearse",
+    "Winternight Stories"
+  ],
+  "event": "Summer Sun's Zenith @ TC (Tokyo, Japan)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90188&d=884532&f=PI",
+  "mainboard": [
+    {
+      "name": "Consider",
+      "count": 4
+    },
+    {
+      "name": "Eddymurk Crab",
+      "count": 4
+    },
+    {
+      "name": "Fiery Impulse",
+      "count": 4
+    },
+    {
+      "name": "Get Out",
+      "count": 1
+    },
+    {
+      "name": "Hearth Elemental",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 4
+    },
+    {
+      "name": "Lightning Axe",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 4
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Prismari Charm",
+      "count": 4
+    },
+    {
+      "name": "Riverglide Pathway",
+      "count": 2
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 2
+    },
+    {
+      "name": "Shivan Reef",
+      "count": 2
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 2
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Stubborn Denial",
+      "count": 3
+    },
+    {
+      "name": "Sunderflock",
+      "count": 4
+    },
+    {
+      "name": "Traumatic Critique",
+      "count": 3
+    },
+    {
+      "name": "Winternight Stories",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Annul",
+      "count": 1
+    },
+    {
+      "name": "Ashiok, Dream Render",
+      "count": 1
+    },
+    {
+      "name": "Brotherhood's End",
+      "count": 1
+    },
+    {
+      "name": "Change the Equation",
+      "count": 2
+    },
+    {
+      "name": "Crackling Drake",
+      "count": 2
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 2
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Reckoner Bankbuster",
+      "count": 1
+    },
+    {
+      "name": "Spell Snare",
+      "count": 1
+    },
+    {
+      "name": "Unlicensed Hearse",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "da8daae20f5d84ba",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 41,
+      "R": 20
+    },
+    "sourceCounts": {
+      "U": 17,
+      "R": 12
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 4
+      },
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      },
+      {
+        "name": "Steam Vents",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Sunderflock"
+}

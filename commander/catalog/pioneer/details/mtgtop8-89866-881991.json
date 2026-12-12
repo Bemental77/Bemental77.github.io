@@ -1,0 +1,219 @@
+{
+  "id": "mtgtop8-89866-881991",
+  "format": "pioneer",
+  "name": "UW Control",
+  "archetype": "UW Control",
+  "colors": [
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aang, Swift Savior",
+    "Agna Qel'a",
+    "Beza, the Bounding Spring",
+    "Brazen Borrower",
+    "Castle Vantress",
+    "Change the Equation",
+    "Deserted Beach",
+    "Dovin's Veto",
+    "Eiganjo, Seat of the Empire",
+    "Emeritus of Ideation",
+    "Glen Elendra Guardian",
+    "Hallowed Fountain",
+    "Hengegate Pathway",
+    "Island",
+    "Knockout Blow",
+    "Mystical Dispute",
+    "No More Lies",
+    "Otawara, Soaring City",
+    "Petrified Hamlet",
+    "Plains",
+    "Plunder the Trollshaws",
+    "Pyrrhic Strike",
+    "Refute",
+    "Rest in Peace",
+    "Restless Anchorage",
+    "Supreme Verdict",
+    "Teferi, Hero of Dominaria",
+    "Temporary Lockdown",
+    "The Wandering Emperor",
+    "Three Steps Ahead"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 10,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89866&d=881991&f=PI",
+  "mainboard": [
+    {
+      "name": "Agna Qel'a",
+      "count": 1
+    },
+    {
+      "name": "Brazen Borrower",
+      "count": 2
+    },
+    {
+      "name": "Castle Vantress",
+      "count": 1
+    },
+    {
+      "name": "Change the Equation",
+      "count": 4
+    },
+    {
+      "name": "Deserted Beach",
+      "count": 4
+    },
+    {
+      "name": "Dovin's Veto",
+      "count": 1
+    },
+    {
+      "name": "Eiganjo, Seat of the Empire",
+      "count": 1
+    },
+    {
+      "name": "Emeritus of Ideation",
+      "count": 2
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 4
+    },
+    {
+      "name": "Hengegate Pathway",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "No More Lies",
+      "count": 4
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Plunder the Trollshaws",
+      "count": 3
+    },
+    {
+      "name": "Refute",
+      "count": 2
+    },
+    {
+      "name": "Restless Anchorage",
+      "count": 4
+    },
+    {
+      "name": "Supreme Verdict",
+      "count": 3
+    },
+    {
+      "name": "Teferi, Hero of Dominaria",
+      "count": 3
+    },
+    {
+      "name": "Temporary Lockdown",
+      "count": 3
+    },
+    {
+      "name": "The Wandering Emperor",
+      "count": 3
+    },
+    {
+      "name": "Three Steps Ahead",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Aang, Swift Savior",
+      "count": 1
+    },
+    {
+      "name": "Beza, the Bounding Spring",
+      "count": 1
+    },
+    {
+      "name": "Glen Elendra Guardian",
+      "count": 3
+    },
+    {
+      "name": "Knockout Blow",
+      "count": 3
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 3
+    },
+    {
+      "name": "Pyrrhic Strike",
+      "count": 2
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "c9a0b977662acf37",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 38,
+      "W": 26
+    },
+    "sourceCounts": {
+      "U": 21,
+      "W": 19,
+      "C": 2
+    },
+    "landCount": 26,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Deserted Beach",
+        "count": 4
+      },
+      {
+        "name": "Hallowed Fountain",
+        "count": 4
+      },
+      {
+        "name": "Hengegate Pathway",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Teferi, Hero of Dominaria"
+}

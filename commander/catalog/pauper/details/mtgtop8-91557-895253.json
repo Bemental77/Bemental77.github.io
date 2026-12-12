@@ -1,0 +1,201 @@
+{
+  "id": "mtgtop8-91557-895253",
+  "format": "pauper",
+  "name": "RG Ruby Storm",
+  "archetype": "RG Ruby Storm",
+  "colors": [
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abandon Attachments",
+    "Big Score",
+    "Crossover Collaboration",
+    "Desperate Ritual",
+    "Firebending Lesson",
+    "First Day of Class",
+    "Flaring Pain",
+    "Geothermal Crevice",
+    "Glimpse the Impossible",
+    "Goblin Anarchomancer",
+    "Gruul Turf",
+    "Hickory Woodlot",
+    "It'll Quench Ya!",
+    "Laughing Mad",
+    "Manamorphose",
+    "Mountain",
+    "Origin of Metalbending",
+    "Pyroblast",
+    "Reckless Impulse",
+    "Red Elemental Blast",
+    "Sandstone Needle",
+    "Seething Song",
+    "Seize the Storm",
+    "Thornscape Familiar",
+    "Waterbending Lesson",
+    "Weather the Storm",
+    "Wrenn's Resolve"
+  ],
+  "event": "Israel Nationals 2026 @ Freak (Tel Aviv, Israel)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91557&d=895253&f=PAU",
+  "mainboard": [
+    {
+      "name": "Big Score",
+      "count": 4
+    },
+    {
+      "name": "Crossover Collaboration",
+      "count": 1
+    },
+    {
+      "name": "Desperate Ritual",
+      "count": 4
+    },
+    {
+      "name": "First Day of Class",
+      "count": 3
+    },
+    {
+      "name": "Geothermal Crevice",
+      "count": 4
+    },
+    {
+      "name": "Glimpse the Impossible",
+      "count": 4
+    },
+    {
+      "name": "Goblin Anarchomancer",
+      "count": 4
+    },
+    {
+      "name": "Hickory Woodlot",
+      "count": 4
+    },
+    {
+      "name": "Laughing Mad",
+      "count": 3
+    },
+    {
+      "name": "Manamorphose",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 5
+    },
+    {
+      "name": "Reckless Impulse",
+      "count": 4
+    },
+    {
+      "name": "Sandstone Needle",
+      "count": 4
+    },
+    {
+      "name": "Seething Song",
+      "count": 4
+    },
+    {
+      "name": "Seize the Storm",
+      "count": 2
+    },
+    {
+      "name": "Thornscape Familiar",
+      "count": 4
+    },
+    {
+      "name": "Wrenn's Resolve",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abandon Attachments",
+      "count": 1
+    },
+    {
+      "name": "Firebending Lesson",
+      "count": 1
+    },
+    {
+      "name": "Flaring Pain",
+      "count": 1
+    },
+    {
+      "name": "Gruul Turf",
+      "count": 1
+    },
+    {
+      "name": "It'll Quench Ya!",
+      "count": 1
+    },
+    {
+      "name": "Origin of Metalbending",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 3
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 3
+    },
+    {
+      "name": "Waterbending Lesson",
+      "count": 1
+    },
+    {
+      "name": "Weather the Storm",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "0e8c479f9cc5fda7",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 39,
+      "G": 12
+    },
+    "sourceCounts": {
+      "G": 4,
+      "R": 9
+    },
+    "landCount": 17,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 5
+      },
+      {
+        "name": "Geothermal Crevice",
+        "count": 4
+      },
+      {
+        "name": "Hickory Woodlot",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Seize the Storm"
+}

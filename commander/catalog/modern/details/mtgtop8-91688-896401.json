@@ -1,0 +1,270 @@
+{
+  "id": "mtgtop8-91688-896401",
+  "format": "modern",
+  "name": "4/5c Birthing Ritual Value",
+  "archetype": "4/5c Birthing Ritual Value",
+  "colors": [
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Acidic Slime",
+    "Arid Mesa",
+    "Birthing Ritual",
+    "Breeding Pool",
+    "Clarion Conqueror",
+    "Collector Ouphe",
+    "Elesh Norn, Mother of Machines",
+    "Endurance",
+    "Flooded Strand",
+    "Force of Negation",
+    "Force of Vigor",
+    "Forest",
+    "Hallowed Fountain",
+    "Hedge Maze",
+    "High Noon",
+    "Indatha Triome",
+    "Island",
+    "Leyline Binding",
+    "Misty Rainforest",
+    "Obsidian Charmaw",
+    "Omnath, Locus of Creation",
+    "Plains",
+    "Quantum Riddler",
+    "Rough / Tumble",
+    "Sacred Foundry",
+    "Shardless Agent",
+    "Solitude",
+    "Sphinx of False Conclusions",
+    "Steam Vents",
+    "Stomping Ground",
+    "Subtlety",
+    "Temple Garden",
+    "Thundering Falls",
+    "Windswept Heath",
+    "Witch Enchanter",
+    "Wooded Foothills"
+  ],
+  "event": "$2k RCQ @ Game Grid (Lehi, UT)",
+  "date": "2026-10-04",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91688&d=896401&f=MO",
+  "mainboard": [
+    {
+      "name": "Acidic Slime",
+      "count": 2
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 2
+    },
+    {
+      "name": "Birthing Ritual",
+      "count": 4
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 1
+    },
+    {
+      "name": "Clarion Conqueror",
+      "count": 1
+    },
+    {
+      "name": "Elesh Norn, Mother of Machines",
+      "count": 1
+    },
+    {
+      "name": "Endurance",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 1
+    },
+    {
+      "name": "Hedge Maze",
+      "count": 1
+    },
+    {
+      "name": "Indatha Triome",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Leyline Binding",
+      "count": 4
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 2
+    },
+    {
+      "name": "Omnath, Locus of Creation",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 4
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 1
+    },
+    {
+      "name": "Shardless Agent",
+      "count": 4
+    },
+    {
+      "name": "Solitude",
+      "count": 4
+    },
+    {
+      "name": "Sphinx of False Conclusions",
+      "count": 1
+    },
+    {
+      "name": "Steam Vents",
+      "count": 1
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 1
+    },
+    {
+      "name": "Subtlety",
+      "count": 4
+    },
+    {
+      "name": "Temple Garden",
+      "count": 1
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 1
+    },
+    {
+      "name": "Witch Enchanter",
+      "count": 2
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Clarion Conqueror",
+      "count": 1
+    },
+    {
+      "name": "Collector Ouphe",
+      "count": 1
+    },
+    {
+      "name": "Endurance",
+      "count": 2
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 1
+    },
+    {
+      "name": "High Noon",
+      "count": 1
+    },
+    {
+      "name": "Obsidian Charmaw",
+      "count": 4
+    },
+    {
+      "name": "Rough / Tumble",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "d5663e8437427edc",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 18,
+      "W": 20,
+      "U": 30,
+      "R": 4
+    },
+    "sourceCounts": {
+      "G": 5,
+      "U": 6,
+      "W": 4,
+      "R": 4
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Arid Mesa",
+        "count": 2
+      },
+      {
+        "name": "Misty Rainforest",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 31,
+      "totalCardCount": 31,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Leyline Binding"
+}

@@ -1,0 +1,439 @@
+{
+  "id": "mtgtop8-90867-890094",
+  "format": "commander",
+  "name": "Ellivere of the Wild Court",
+  "archetype": "Ellivere of the Wild Court",
+  "colors": [
+    "C",
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ajani's Chosen",
+    "Ancestral Mask",
+    "Angelic Destiny",
+    "Arcane Signet",
+    "Archon of Sun's Grace",
+    "Aura Shards",
+    "Austere Command",
+    "Avacyn, Angel of Hope",
+    "Bear Umbra",
+    "Bow of Nylea",
+    "Canopy Vista",
+    "Captain Marvel, Shooting Star",
+    "Castle Ardenvale",
+    "Command Tower",
+    "Crystalline Armor",
+    "Danitha Capashen, Paragon",
+    "Darksteel Mutation",
+    "Defense of the Heart",
+    "Eidolon of Astral Winds",
+    "Eidolon of Blossoms",
+    "Ellivere of the Wild Court",
+    "Enchantress's Presence",
+    "Erode",
+    "Felidar Retreat",
+    "Flare of Fortitude",
+    "Forest",
+    "Fortified Village",
+    "Garruk's Uprising",
+    "Generous Gift",
+    "Giant Inheritance",
+    "Gylwain, Casting Director",
+    "Hall of Heliod's Generosity",
+    "Hallowed Haunting",
+    "Holy Mantle",
+    "Indomitable Might",
+    "Jennifer Walters",
+    "Jukai Naturalist",
+    "Kenrith's Transformation",
+    "Kor Spiritdancer",
+    "Mantle of the Ancients",
+    "Moon-Blessed Cleric",
+    "Myriad Landscape",
+    "Ondu Spiritdancer",
+    "Paradise Druid",
+    "Plains",
+    "Pollenbright Wings",
+    "Privileged Position",
+    "Restoration Seminar",
+    "Retether",
+    "Sage's Reverie",
+    "Sanctum Weaver",
+    "Setessan Champion",
+    "Shalai, Voice of Plenty",
+    "Sheltered by Ghosts",
+    "Siona, Captain of the Pyleas",
+    "Smothering Tithe",
+    "Sol Ring",
+    "Songbirds' Blessing",
+    "Sphere of Safety",
+    "Stroke of Midnight",
+    "Swiftfoot Boots",
+    "Swords to Plowshares",
+    "Tanglespan Lookout",
+    "Temple of Plenty",
+    "Timber Paladin",
+    "Timely Ward",
+    "Transcendent Envoy",
+    "Triumph of the Hordes",
+    "Umbra Mystic",
+    "Unfinished Business",
+    "Unquestioned Authority",
+    "Verdant Embrace",
+    "Voice of Victory",
+    "Winds of Rath"
+  ],
+  "event": "Commander Wars VI @ Shiny Secrets (Tijuana, Baja California, Mexico)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90867&d=890094&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Ajani's Chosen",
+      "count": 1
+    },
+    {
+      "name": "Ancestral Mask",
+      "count": 1
+    },
+    {
+      "name": "Angelic Destiny",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archon of Sun's Grace",
+      "count": 1
+    },
+    {
+      "name": "Aura Shards",
+      "count": 1
+    },
+    {
+      "name": "Austere Command",
+      "count": 1
+    },
+    {
+      "name": "Avacyn, Angel of Hope",
+      "count": 1
+    },
+    {
+      "name": "Bear Umbra",
+      "count": 1
+    },
+    {
+      "name": "Bow of Nylea",
+      "count": 1
+    },
+    {
+      "name": "Canopy Vista",
+      "count": 1
+    },
+    {
+      "name": "Captain Marvel, Shooting Star",
+      "count": 1
+    },
+    {
+      "name": "Castle Ardenvale",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Crystalline Armor",
+      "count": 1
+    },
+    {
+      "name": "Danitha Capashen, Paragon",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Mutation",
+      "count": 1
+    },
+    {
+      "name": "Defense of the Heart",
+      "count": 1
+    },
+    {
+      "name": "Eidolon of Astral Winds",
+      "count": 1
+    },
+    {
+      "name": "Eidolon of Blossoms",
+      "count": 1
+    },
+    {
+      "name": "Enchantress's Presence",
+      "count": 1
+    },
+    {
+      "name": "Erode",
+      "count": 1
+    },
+    {
+      "name": "Felidar Retreat",
+      "count": 1
+    },
+    {
+      "name": "Flare of Fortitude",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 14
+    },
+    {
+      "name": "Fortified Village",
+      "count": 1
+    },
+    {
+      "name": "Garruk's Uprising",
+      "count": 1
+    },
+    {
+      "name": "Generous Gift",
+      "count": 1
+    },
+    {
+      "name": "Giant Inheritance",
+      "count": 1
+    },
+    {
+      "name": "Gylwain, Casting Director",
+      "count": 1
+    },
+    {
+      "name": "Hall of Heliod's Generosity",
+      "count": 1
+    },
+    {
+      "name": "Hallowed Haunting",
+      "count": 1
+    },
+    {
+      "name": "Holy Mantle",
+      "count": 1
+    },
+    {
+      "name": "Indomitable Might",
+      "count": 1
+    },
+    {
+      "name": "Jennifer Walters",
+      "count": 1
+    },
+    {
+      "name": "Jukai Naturalist",
+      "count": 1
+    },
+    {
+      "name": "Kenrith's Transformation",
+      "count": 1
+    },
+    {
+      "name": "Kor Spiritdancer",
+      "count": 1
+    },
+    {
+      "name": "Mantle of the Ancients",
+      "count": 1
+    },
+    {
+      "name": "Moon-Blessed Cleric",
+      "count": 1
+    },
+    {
+      "name": "Myriad Landscape",
+      "count": 1
+    },
+    {
+      "name": "Ondu Spiritdancer",
+      "count": 1
+    },
+    {
+      "name": "Paradise Druid",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 14
+    },
+    {
+      "name": "Pollenbright Wings",
+      "count": 1
+    },
+    {
+      "name": "Privileged Position",
+      "count": 1
+    },
+    {
+      "name": "Restoration Seminar",
+      "count": 1
+    },
+    {
+      "name": "Retether",
+      "count": 1
+    },
+    {
+      "name": "Sage's Reverie",
+      "count": 1
+    },
+    {
+      "name": "Sanctum Weaver",
+      "count": 1
+    },
+    {
+      "name": "Setessan Champion",
+      "count": 1
+    },
+    {
+      "name": "Shalai, Voice of Plenty",
+      "count": 1
+    },
+    {
+      "name": "Sheltered by Ghosts",
+      "count": 1
+    },
+    {
+      "name": "Siona, Captain of the Pyleas",
+      "count": 1
+    },
+    {
+      "name": "Smothering Tithe",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Songbirds' Blessing",
+      "count": 1
+    },
+    {
+      "name": "Sphere of Safety",
+      "count": 1
+    },
+    {
+      "name": "Stroke of Midnight",
+      "count": 1
+    },
+    {
+      "name": "Swiftfoot Boots",
+      "count": 1
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 1
+    },
+    {
+      "name": "Tanglespan Lookout",
+      "count": 1
+    },
+    {
+      "name": "Temple of Plenty",
+      "count": 1
+    },
+    {
+      "name": "Timber Paladin",
+      "count": 1
+    },
+    {
+      "name": "Timely Ward",
+      "count": 1
+    },
+    {
+      "name": "Transcendent Envoy",
+      "count": 1
+    },
+    {
+      "name": "Triumph of the Hordes",
+      "count": 1
+    },
+    {
+      "name": "Umbra Mystic",
+      "count": 1
+    },
+    {
+      "name": "Unfinished Business",
+      "count": 1
+    },
+    {
+      "name": "Unquestioned Authority",
+      "count": 1
+    },
+    {
+      "name": "Verdant Embrace",
+      "count": 1
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 1
+    },
+    {
+      "name": "Winds of Rath",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Ellivere of the Wild Court",
+      "count": 1
+    }
+  ],
+  "tags": [],
+  "hash": "ff9f834ebd7e8004",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 59,
+      "G": 31
+    },
+    "sourceCounts": {
+      "G": 17,
+      "W": 18,
+      "C": 2
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 14
+      },
+      {
+        "name": "Plains",
+        "count": 14
+      },
+      {
+        "name": "Canopy Vista",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 73,
+      "totalCardCount": 73,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Avacyn, Angel of Hope"
+}

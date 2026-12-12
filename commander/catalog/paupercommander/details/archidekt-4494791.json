@@ -1,0 +1,482 @@
+{
+  "id": "archidekt-4494791",
+  "format": "paupercommander",
+  "name": "Pauper Commander: Kagha",
+  "archetype": "Pauper Commander: Kagha",
+  "colors": [
+    "B",
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arcane Signet",
+    "Ash Barrens",
+    "Atrocious Experiment",
+    "Barren Moor",
+    "Barrier of Bones",
+    "Black Dragon Gate",
+    "Blanchwood Prowler",
+    "Bojuka Bog",
+    "Cartouche of Strength",
+    "Circle of the Land Druid",
+    "Colossal Badger",
+    "Command Tower",
+    "Commander's Sphere",
+    "Corpse Churn",
+    "Dig Up the Body",
+    "Dross Skullbomb",
+    "Drown in Filth",
+    "Druidic Ritual",
+    "Eccentric Farmer",
+    "Evolving Wilds",
+    "Excavation Mole",
+    "Executioner's Capsule",
+    "Eye Collector",
+    "Fists of Ironwood",
+    "Forest",
+    "Funeral Rites",
+    "Ghoulcaller's Bell",
+    "Glowspore Shaman",
+    "Golgari Brownscale",
+    "Golgari Guildgate",
+    "Golgari Signet",
+    "Grapple with the Past",
+    "Gray Slaad",
+    "Greater Mossdog",
+    "Groundskeeper",
+    "Haunted Cloak",
+    "Haunted Fengraf",
+    "Horizon Spellbomb",
+    "Jousting Lance",
+    "Jungle Hollow",
+    "Kagha, Shadow Archdruid",
+    "Koma's Faithful",
+    "Manor Gate",
+    "Maze Skullbomb",
+    "Midnight Charm",
+    "Mindwrack Harpy",
+    "Moldervine Cloak",
+    "Moldgraf Millipede",
+    "Necromancer's Assistant",
+    "Necromantic Thirst",
+    "Nihil Spellbomb",
+    "Nylea's Forerunner",
+    "Path of Ancestry",
+    "Primal Frenzy",
+    "Rancor",
+    "Ravenous Gigamole",
+    "Roots of Wisdom",
+    "Scion of Halaster",
+    "Seal of Doom",
+    "Seal of Primordium",
+    "Seal of Strength",
+    "Seed of Hope",
+    "Setessan Training",
+    "Shambling Shell",
+    "Sinister Starfish",
+    "Skola Grovedancer",
+    "Summon Undead",
+    "Swamp",
+    "Talons of Wildwood",
+    "Terramorphic Expanse",
+    "Thriving Grove",
+    "Thriving Moor",
+    "Tocasia's Dig Site",
+    "Tranquil Thicket",
+    "Venomous Hierophant",
+    "Vorrac Battlehorns",
+    "Wailing Ghoul",
+    "Wary Thespian",
+    "Wasteful Harvest",
+    "Windgrace Acolyte",
+    "Woodland Chasm"
+  ],
+  "event": "Archidekt",
+  "date": "2023-10-27",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4494791",
+  "mainboard": [
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Atrocious Experiment",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Barrier of Bones",
+      "count": 1
+    },
+    {
+      "name": "Black Dragon Gate",
+      "count": 1
+    },
+    {
+      "name": "Blanchwood Prowler",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Strength",
+      "count": 1
+    },
+    {
+      "name": "Circle of the Land Druid",
+      "count": 1
+    },
+    {
+      "name": "Colossal Badger",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Corpse Churn",
+      "count": 1
+    },
+    {
+      "name": "Dig Up the Body",
+      "count": 1
+    },
+    {
+      "name": "Dross Skullbomb",
+      "count": 1
+    },
+    {
+      "name": "Drown in Filth",
+      "count": 1
+    },
+    {
+      "name": "Druidic Ritual",
+      "count": 1
+    },
+    {
+      "name": "Eccentric Farmer",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Excavation Mole",
+      "count": 1
+    },
+    {
+      "name": "Executioner's Capsule",
+      "count": 1
+    },
+    {
+      "name": "Eye Collector",
+      "count": 1
+    },
+    {
+      "name": "Fists of Ironwood",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 11
+    },
+    {
+      "name": "Funeral Rites",
+      "count": 1
+    },
+    {
+      "name": "Ghoulcaller's Bell",
+      "count": 1
+    },
+    {
+      "name": "Glowspore Shaman",
+      "count": 1
+    },
+    {
+      "name": "Golgari Brownscale",
+      "count": 1
+    },
+    {
+      "name": "Golgari Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Golgari Signet",
+      "count": 1
+    },
+    {
+      "name": "Grapple with the Past",
+      "count": 1
+    },
+    {
+      "name": "Gray Slaad",
+      "count": 1
+    },
+    {
+      "name": "Greater Mossdog",
+      "count": 1
+    },
+    {
+      "name": "Groundskeeper",
+      "count": 1
+    },
+    {
+      "name": "Haunted Cloak",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Horizon Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Jousting Lance",
+      "count": 1
+    },
+    {
+      "name": "Jungle Hollow",
+      "count": 1
+    },
+    {
+      "name": "Koma's Faithful",
+      "count": 1
+    },
+    {
+      "name": "Manor Gate",
+      "count": 1
+    },
+    {
+      "name": "Maze Skullbomb",
+      "count": 1
+    },
+    {
+      "name": "Midnight Charm",
+      "count": 1
+    },
+    {
+      "name": "Mindwrack Harpy",
+      "count": 1
+    },
+    {
+      "name": "Moldervine Cloak",
+      "count": 1
+    },
+    {
+      "name": "Moldgraf Millipede",
+      "count": 1
+    },
+    {
+      "name": "Necromancer's Assistant",
+      "count": 1
+    },
+    {
+      "name": "Necromantic Thirst",
+      "count": 1
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Nylea's Forerunner",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Primal Frenzy",
+      "count": 1
+    },
+    {
+      "name": "Rancor",
+      "count": 1
+    },
+    {
+      "name": "Ravenous Gigamole",
+      "count": 1
+    },
+    {
+      "name": "Roots of Wisdom",
+      "count": 1
+    },
+    {
+      "name": "Scion of Halaster",
+      "count": 1
+    },
+    {
+      "name": "Seal of Doom",
+      "count": 1
+    },
+    {
+      "name": "Seal of Primordium",
+      "count": 1
+    },
+    {
+      "name": "Seal of Strength",
+      "count": 1
+    },
+    {
+      "name": "Seed of Hope",
+      "count": 1
+    },
+    {
+      "name": "Setessan Training",
+      "count": 1
+    },
+    {
+      "name": "Shambling Shell",
+      "count": 1
+    },
+    {
+      "name": "Sinister Starfish",
+      "count": 1
+    },
+    {
+      "name": "Skola Grovedancer",
+      "count": 1
+    },
+    {
+      "name": "Summon Undead",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 10
+    },
+    {
+      "name": "Talons of Wildwood",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thriving Grove",
+      "count": 1
+    },
+    {
+      "name": "Thriving Moor",
+      "count": 1
+    },
+    {
+      "name": "Tocasia's Dig Site",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Venomous Hierophant",
+      "count": 1
+    },
+    {
+      "name": "Vorrac Battlehorns",
+      "count": 1
+    },
+    {
+      "name": "Wailing Ghoul",
+      "count": 1
+    },
+    {
+      "name": "Wary Thespian",
+      "count": 1
+    },
+    {
+      "name": "Wasteful Harvest",
+      "count": 1
+    },
+    {
+      "name": "Windgrace Acolyte",
+      "count": 1
+    },
+    {
+      "name": "Woodland Chasm",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Kagha, Shadow Archdruid",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Budget",
+    "Deathtouch",
+    "Reanimator",
+    "Self-Mill",
+    "by Dorkness_Unleashed"
+  ],
+  "hash": "07e8206c5a741000",
+  "viewCount": 1904,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "B": 26,
+      "G": 31
+    },
+    "sourceCounts": {
+      "C": 3,
+      "B": 15,
+      "G": 15
+    },
+    "landCount": 38,
+    "predominantColors": [
+      "B",
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 11
+      },
+      {
+        "name": "Swamp",
+        "count": 10
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 80,
+      "totalCardCount": 80,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Colossal Badger"
+}

@@ -1,0 +1,209 @@
+{
+  "id": "mtgtop8-91633-895864",
+  "format": "legacy",
+  "name": "Death And Taxes",
+  "archetype": "Death And Taxes",
+  "colors": [
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Aether Vial",
+    "Containment Priest",
+    "Council's Judgment",
+    "Deafening Silence",
+    "Disruptor Flute",
+    "Eiganjo, Seat of the Empire",
+    "Faerie Macabre",
+    "Flagstones of Trokair",
+    "Flickerwisp",
+    "Grafdigger's Cage",
+    "Karakas",
+    "Lion Sash",
+    "Meteor Sword",
+    "Mindbreak Trap",
+    "Phelia, Exuberant Shepherd",
+    "Plains",
+    "Pre-War Formalwear",
+    "Recruiter of the Guard",
+    "Skyclave Apparition",
+    "Solitude",
+    "Stoneforge Mystic",
+    "Surgical Extraction",
+    "Swords to Plowshares",
+    "Umezawa's Jitte",
+    "Wasteland",
+    "White Orchid Phantom",
+    "Witch Enchanter",
+    "Wrath of the Skies"
+  ],
+  "event": "Mensuel CMN (Caen) @ Maison de Quartier Saint-Paul (Caen, France)",
+  "date": "2026-10-04",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91633&d=895864&f=LE",
+  "mainboard": [
+    {
+      "name": "Aether Vial",
+      "count": 4
+    },
+    {
+      "name": "Eiganjo, Seat of the Empire",
+      "count": 2
+    },
+    {
+      "name": "Flagstones of Trokair",
+      "count": 2
+    },
+    {
+      "name": "Flickerwisp",
+      "count": 4
+    },
+    {
+      "name": "Karakas",
+      "count": 3
+    },
+    {
+      "name": "Lion Sash",
+      "count": 1
+    },
+    {
+      "name": "Meteor Sword",
+      "count": 1
+    },
+    {
+      "name": "Phelia, Exuberant Shepherd",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 8
+    },
+    {
+      "name": "Pre-War Formalwear",
+      "count": 1
+    },
+    {
+      "name": "Recruiter of the Guard",
+      "count": 2
+    },
+    {
+      "name": "Skyclave Apparition",
+      "count": 3
+    },
+    {
+      "name": "Solitude",
+      "count": 4
+    },
+    {
+      "name": "Stoneforge Mystic",
+      "count": 4
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 4
+    },
+    {
+      "name": "Umezawa's Jitte",
+      "count": 1
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    },
+    {
+      "name": "White Orchid Phantom",
+      "count": 4
+    },
+    {
+      "name": "Witch Enchanter",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Containment Priest",
+      "count": 2
+    },
+    {
+      "name": "Council's Judgment",
+      "count": 2
+    },
+    {
+      "name": "Deafening Silence",
+      "count": 2
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 2
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 2
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 1
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 1
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 1
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "d3b193abfd2970ba",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 50
+    },
+    "sourceCounts": {
+      "W": 15,
+      "C": 4
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 8
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      },
+      {
+        "name": "Karakas",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Meteor Sword"
+}

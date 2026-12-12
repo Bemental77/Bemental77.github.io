@@ -1,0 +1,206 @@
+{
+  "id": "mtgtop8-89772-881311",
+  "format": "pioneer",
+  "name": "Devotion to Green",
+  "archetype": "Devotion to Green",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Boseiju, Who Endures",
+    "Castle Garenbrig",
+    "Cavalier of Thorns",
+    "Cityscape Leveler",
+    "Elvish Mystic",
+    "Forest",
+    "Invasion of Ixalan",
+    "Kiora, Behemoth Beckoner",
+    "Lair of the Hydra",
+    "Leyline of the Guildpact",
+    "Llanowar Elves",
+    "Monstrous Emergence",
+    "Nykthos, Shrine to Nyx",
+    "Nylea's Disciple",
+    "Oath of Nissa",
+    "Obstinate Baloth",
+    "Old-Growth Troll",
+    "Outcaster Trailblazer",
+    "Pick Your Poison",
+    "Storm the Festival",
+    "Sunken Citadel",
+    "The Stone Brain",
+    "Tranquil Frillback",
+    "Turntimber Symbiosis",
+    "Ulvenwald Oddity",
+    "Unlicensed Hearse"
+  ],
+  "event": "Yaroslavl Event @ Yaroslavl MTG (Russia)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89772&d=881311&f=PI",
+  "mainboard": [
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 2
+    },
+    {
+      "name": "Castle Garenbrig",
+      "count": 1
+    },
+    {
+      "name": "Cavalier of Thorns",
+      "count": 4
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 9
+    },
+    {
+      "name": "Invasion of Ixalan",
+      "count": 1
+    },
+    {
+      "name": "Kiora, Behemoth Beckoner",
+      "count": 4
+    },
+    {
+      "name": "Lair of the Hydra",
+      "count": 2
+    },
+    {
+      "name": "Leyline of the Guildpact",
+      "count": 4
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 4
+    },
+    {
+      "name": "Nykthos, Shrine to Nyx",
+      "count": 4
+    },
+    {
+      "name": "Oath of Nissa",
+      "count": 3
+    },
+    {
+      "name": "Old-Growth Troll",
+      "count": 4
+    },
+    {
+      "name": "Outcaster Trailblazer",
+      "count": 4
+    },
+    {
+      "name": "Storm the Festival",
+      "count": 4
+    },
+    {
+      "name": "Sunken Citadel",
+      "count": 3
+    },
+    {
+      "name": "Turntimber Symbiosis",
+      "count": 1
+    },
+    {
+      "name": "Ulvenwald Oddity",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Cityscape Leveler",
+      "count": 1
+    },
+    {
+      "name": "Monstrous Emergence",
+      "count": 3
+    },
+    {
+      "name": "Nylea's Disciple",
+      "count": 2
+    },
+    {
+      "name": "Obstinate Baloth",
+      "count": 2
+    },
+    {
+      "name": "Pick Your Poison",
+      "count": 2
+    },
+    {
+      "name": "The Stone Brain",
+      "count": 2
+    },
+    {
+      "name": "Tranquil Frillback",
+      "count": 1
+    },
+    {
+      "name": "Unlicensed Hearse",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "a1a7e0cd343cb6dd",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 79,
+      "U": 8,
+      "W": 4,
+      "B": 4,
+      "R": 4
+    },
+    "sourceCounts": {
+      "G": 14
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 9
+      },
+      {
+        "name": "Nykthos, Shrine to Nyx",
+        "count": 4
+      },
+      {
+        "name": "Sunken Citadel",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Turntimber Symbiosis"
+}

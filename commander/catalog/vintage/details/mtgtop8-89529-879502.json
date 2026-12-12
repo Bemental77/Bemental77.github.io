@@ -1,0 +1,192 @@
+{
+  "id": "mtgtop8-89529-879502",
+  "format": "vintage",
+  "name": "Dredge",
+  "archetype": "Dredge",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Bazaar of Baghdad",
+    "Chalice of the Void",
+    "Creeping Chill",
+    "Force of Negation",
+    "Force of Vigor",
+    "Force of Will",
+    "Golgari Grave-Troll",
+    "Golgari Thug",
+    "Grief",
+    "Hollow One",
+    "Ichorid",
+    "Leyline of the Void",
+    "Mental Misstep",
+    "Mindbreak Trap",
+    "Narcomoeba",
+    "Noxious Revival",
+    "Prized Amalgam",
+    "Serum Powder",
+    "Shambling Shell",
+    "Sickening Shoal",
+    "Silversmote Ghoul",
+    "Stinkweed Imp",
+    "Strip Mine",
+    "Wasteland"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89529&d=879502&f=VI",
+  "mainboard": [
+    {
+      "name": "Bazaar of Baghdad",
+      "count": 4
+    },
+    {
+      "name": "Chalice of the Void",
+      "count": 1
+    },
+    {
+      "name": "Creeping Chill",
+      "count": 4
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Golgari Grave-Troll",
+      "count": 1
+    },
+    {
+      "name": "Golgari Thug",
+      "count": 4
+    },
+    {
+      "name": "Grief",
+      "count": 4
+    },
+    {
+      "name": "Hollow One",
+      "count": 4
+    },
+    {
+      "name": "Ichorid",
+      "count": 4
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Narcomoeba",
+      "count": 4
+    },
+    {
+      "name": "Noxious Revival",
+      "count": 4
+    },
+    {
+      "name": "Prized Amalgam",
+      "count": 4
+    },
+    {
+      "name": "Serum Powder",
+      "count": 4
+    },
+    {
+      "name": "Shambling Shell",
+      "count": 4
+    },
+    {
+      "name": "Silversmote Ghoul",
+      "count": 2
+    },
+    {
+      "name": "Stinkweed Imp",
+      "count": 4
+    },
+    {
+      "name": "Strip Mine",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 4
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 4
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 1
+    },
+    {
+      "name": "Sickening Shoal",
+      "count": 3
+    },
+    {
+      "name": "Wasteland",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "133b7672fd9abf6a",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 34,
+      "U": 21,
+      "G": 9
+    },
+    "sourceCounts": {
+      "C": 1
+    },
+    "landCount": 5,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Bazaar of Baghdad",
+        "count": 4
+      },
+      {
+        "name": "Strip Mine",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Force of Will"
+}

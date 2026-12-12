@@ -1,0 +1,442 @@
+{
+  "id": "archidekt-5948438",
+  "format": "paupercommander",
+  "name": "Pauper Abomination of Llanowar (Elfball Voltron)",
+  "archetype": "Pauper Abomination of Llanowar (Elfball Voltron)",
+  "colors": [
+    "B",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abomination of Llanowar",
+    "Altar's Reap",
+    "Arbor Elf",
+    "Birchlore Rangers",
+    "Bone Shards",
+    "Boreal Druid",
+    "Command Tower",
+    "Corrupted Conviction",
+    "Costly Plunder",
+    "Deadly Dispute",
+    "Deglamer",
+    "Doom Blade",
+    "Druid of the Cowl",
+    "Elderfang Disciple",
+    "Elves of Deep Shadow",
+    "Elvish Aberration",
+    "Elvish Branchbender",
+    "Elvish Doomsayer",
+    "Elvish Eulogist",
+    "Elvish Herder",
+    "Elvish Mystic",
+    "Elvish Vanguard",
+    "Elvish Visionary",
+    "Essence Warden",
+    "Evincar's Justice",
+    "Eviscerator's Insight",
+    "Eyeblight Massacre",
+    "Eyeblight's Ending",
+    "Fanatical Offering",
+    "Farhaven Elf",
+    "Feed the Swarm",
+    "Forest",
+    "Fyndhorn Elves",
+    "Gaea's Gift",
+    "Glowspore Shaman",
+    "Greenseeker",
+    "Haunted Mire",
+    "Heart Warden",
+    "Llanowar Dead",
+    "Llanowar Elves",
+    "Llanowar Visionary",
+    "Lys Alana Huntmaster",
+    "Lys Alana Informant",
+    "Multani's Acolyte",
+    "Nasty End",
+    "Naturalize",
+    "Nature's Claim",
+    "Night's Whisper",
+    "Priest of Titania",
+    "Quirion Elves",
+    "Rancor",
+    "Reckoner's Bargain",
+    "Return to Nature",
+    "Sign in Blood",
+    "Swamp",
+    "Sylvan Ranger",
+    "Tajuru Blightblade",
+    "Taunting Elf",
+    "Thornweald Archer",
+    "Timberwatch Elf",
+    "Tragic Slip",
+    "Victim of Night",
+    "Village Rites",
+    "Viridian Emissary",
+    "Vorrac Battlehorns",
+    "Weatherseed Elf",
+    "Wellwisher",
+    "Wirewood Elf",
+    "Wirewood Guardian",
+    "Wirewood Herald",
+    "Witch's Cauldron",
+    "Witherbloom Campus",
+    "Wood Elves",
+    "Woodland Chasm"
+  ],
+  "event": "Archidekt",
+  "date": "2026-02-28",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5948438",
+  "mainboard": [
+    {
+      "name": "Altar's Reap",
+      "count": 1
+    },
+    {
+      "name": "Arbor Elf",
+      "count": 1
+    },
+    {
+      "name": "Birchlore Rangers",
+      "count": 1
+    },
+    {
+      "name": "Bone Shards",
+      "count": 1
+    },
+    {
+      "name": "Boreal Druid",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Corrupted Conviction",
+      "count": 1
+    },
+    {
+      "name": "Costly Plunder",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Deglamer",
+      "count": 1
+    },
+    {
+      "name": "Doom Blade",
+      "count": 1
+    },
+    {
+      "name": "Druid of the Cowl",
+      "count": 1
+    },
+    {
+      "name": "Elderfang Disciple",
+      "count": 1
+    },
+    {
+      "name": "Elves of Deep Shadow",
+      "count": 1
+    },
+    {
+      "name": "Elvish Aberration",
+      "count": 1
+    },
+    {
+      "name": "Elvish Branchbender",
+      "count": 1
+    },
+    {
+      "name": "Elvish Doomsayer",
+      "count": 1
+    },
+    {
+      "name": "Elvish Eulogist",
+      "count": 1
+    },
+    {
+      "name": "Elvish Herder",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Elvish Vanguard",
+      "count": 1
+    },
+    {
+      "name": "Elvish Visionary",
+      "count": 1
+    },
+    {
+      "name": "Essence Warden",
+      "count": 1
+    },
+    {
+      "name": "Evincar's Justice",
+      "count": 1
+    },
+    {
+      "name": "Eviscerator's Insight",
+      "count": 1
+    },
+    {
+      "name": "Eyeblight Massacre",
+      "count": 1
+    },
+    {
+      "name": "Eyeblight's Ending",
+      "count": 1
+    },
+    {
+      "name": "Fanatical Offering",
+      "count": 1
+    },
+    {
+      "name": "Farhaven Elf",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 16
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Gift",
+      "count": 1
+    },
+    {
+      "name": "Glowspore Shaman",
+      "count": 1
+    },
+    {
+      "name": "Greenseeker",
+      "count": 1
+    },
+    {
+      "name": "Haunted Mire",
+      "count": 1
+    },
+    {
+      "name": "Heart Warden",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Dead",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Visionary",
+      "count": 1
+    },
+    {
+      "name": "Lys Alana Huntmaster",
+      "count": 1
+    },
+    {
+      "name": "Lys Alana Informant",
+      "count": 1
+    },
+    {
+      "name": "Multani's Acolyte",
+      "count": 1
+    },
+    {
+      "name": "Nasty End",
+      "count": 1
+    },
+    {
+      "name": "Naturalize",
+      "count": 1
+    },
+    {
+      "name": "Nature's Claim",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Priest of Titania",
+      "count": 1
+    },
+    {
+      "name": "Quirion Elves",
+      "count": 1
+    },
+    {
+      "name": "Rancor",
+      "count": 1
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 1
+    },
+    {
+      "name": "Return to Nature",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 12
+    },
+    {
+      "name": "Sylvan Ranger",
+      "count": 1
+    },
+    {
+      "name": "Tajuru Blightblade",
+      "count": 1
+    },
+    {
+      "name": "Taunting Elf",
+      "count": 1
+    },
+    {
+      "name": "Thornweald Archer",
+      "count": 1
+    },
+    {
+      "name": "Timberwatch Elf",
+      "count": 1
+    },
+    {
+      "name": "Tragic Slip",
+      "count": 1
+    },
+    {
+      "name": "Victim of Night",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Viridian Emissary",
+      "count": 1
+    },
+    {
+      "name": "Vorrac Battlehorns",
+      "count": 1
+    },
+    {
+      "name": "Weatherseed Elf",
+      "count": 1
+    },
+    {
+      "name": "Wellwisher",
+      "count": 1
+    },
+    {
+      "name": "Wirewood Elf",
+      "count": 1
+    },
+    {
+      "name": "Wirewood Guardian",
+      "count": 1
+    },
+    {
+      "name": "Wirewood Herald",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cauldron",
+      "count": 1
+    },
+    {
+      "name": "Witherbloom Campus",
+      "count": 1
+    },
+    {
+      "name": "Wood Elves",
+      "count": 1
+    },
+    {
+      "name": "Woodland Chasm",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Abomination of Llanowar",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Aristocrats",
+    "Elves",
+    "Voltron",
+    "by Lodusrex"
+  ],
+  "hash": "0add80430cfd4b09",
+  "viewCount": 1645,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G"
+    ],
+    "pipCounts": {
+      "B": 28,
+      "G": 47
+    },
+    "sourceCounts": {
+      "G": 19,
+      "B": 15
+    },
+    "landCount": 32,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 16
+      },
+      {
+        "name": "Swamp",
+        "count": 12
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 73,
+      "totalCardCount": 73,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Wirewood Guardian"
+}

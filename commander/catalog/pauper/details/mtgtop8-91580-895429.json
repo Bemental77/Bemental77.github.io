@@ -1,0 +1,219 @@
+{
+  "id": "mtgtop8-91580-895429",
+  "format": "pauper",
+  "name": "Urzatron",
+  "archetype": "Urzatron",
+  "colors": [
+    "B",
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Grudge",
+    "Ashnod's Altar",
+    "Blood Fountain",
+    "Bramble Wurm",
+    "Candy Trail",
+    "Chromatic Star",
+    "Conduit Pylons",
+    "Energy Refractor",
+    "Eviscerator's Insight",
+    "Expedition Map",
+    "Fangren Marauder",
+    "Forest",
+    "Giant's Boulder",
+    "Golem Foundry",
+    "Haunted Fengraf",
+    "Malevolent Rumble",
+    "Moment's Peace",
+    "Myr Kinsmith",
+    "Myr Retriever",
+    "Pactdoll Terror",
+    "Pilfer",
+    "Prophetic Prism",
+    "Swamp",
+    "Urza's Mine",
+    "Urza's Power Plant",
+    "Urza's Tower",
+    "Vandalblast",
+    "Weather the Storm"
+  ],
+  "event": "Lega Vercelli @ BSA (Vercelli, Italy)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91580&d=895429&f=PAU",
+  "mainboard": [
+    {
+      "name": "Ashnod's Altar",
+      "count": 3
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 1
+    },
+    {
+      "name": "Candy Trail",
+      "count": 4
+    },
+    {
+      "name": "Chromatic Star",
+      "count": 2
+    },
+    {
+      "name": "Conduit Pylons",
+      "count": 2
+    },
+    {
+      "name": "Energy Refractor",
+      "count": 1
+    },
+    {
+      "name": "Eviscerator's Insight",
+      "count": 4
+    },
+    {
+      "name": "Expedition Map",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Giant's Boulder",
+      "count": 4
+    },
+    {
+      "name": "Golem Foundry",
+      "count": 3
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Malevolent Rumble",
+      "count": 4
+    },
+    {
+      "name": "Myr Kinsmith",
+      "count": 1
+    },
+    {
+      "name": "Myr Retriever",
+      "count": 4
+    },
+    {
+      "name": "Pactdoll Terror",
+      "count": 2
+    },
+    {
+      "name": "Prophetic Prism",
+      "count": 3
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Urza's Mine",
+      "count": 4
+    },
+    {
+      "name": "Urza's Power Plant",
+      "count": 4
+    },
+    {
+      "name": "Urza's Tower",
+      "count": 4
+    },
+    {
+      "name": "Weather the Storm",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ancient Grudge",
+      "count": 2
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 1
+    },
+    {
+      "name": "Bramble Wurm",
+      "count": 3
+    },
+    {
+      "name": "Fangren Marauder",
+      "count": 1
+    },
+    {
+      "name": "Moment's Peace",
+      "count": 3
+    },
+    {
+      "name": "Pilfer",
+      "count": 3
+    },
+    {
+      "name": "Vandalblast",
+      "count": 1
+    },
+    {
+      "name": "Weather the Storm",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "2069a3fb470601bf",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "B": 7,
+      "G": 7
+    },
+    "sourceCounts": {
+      "G": 1,
+      "C": 13,
+      "B": 1
+    },
+    "landCount": 17,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Urza's Mine",
+        "count": 4
+      },
+      {
+        "name": "Urza's Power Plant",
+        "count": 4
+      },
+      {
+        "name": "Urza's Tower",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Pactdoll Terror"
+}

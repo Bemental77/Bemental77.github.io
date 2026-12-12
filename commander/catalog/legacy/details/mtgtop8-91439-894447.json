@@ -1,0 +1,262 @@
+{
+  "id": "mtgtop8-91439-894447",
+  "format": "legacy",
+  "name": "5c Saga Storm",
+  "archetype": "5c Saga Storm",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Badlands",
+    "Barrowgoyf",
+    "Beseech the Mirror",
+    "Boomerang Basics",
+    "Boseiju, Who Endures",
+    "Burning Wish",
+    "Chrome Mox",
+    "Dark Ritual",
+    "Echo of Eons",
+    "Echoing Truth",
+    "Empty the Warrens",
+    "Gaea's Will",
+    "Gamble",
+    "Gemstone Mine",
+    "Giant's Boulder",
+    "Haywire Mite",
+    "Hexing Squelcher",
+    "Lion's Eye Diamond",
+    "Lotus Petal",
+    "Mox Opal",
+    "Opposition Agent",
+    "Orcish Bowmasters",
+    "Orim's Chant",
+    "Peer into the Abyss",
+    "Runehorn Hellkite",
+    "Sheoldred, the Apocalypse",
+    "Skateboard",
+    "Song of Creation",
+    "Spire of Industry",
+    "Tendrils of Agony",
+    "Thoughtseize",
+    "Toxic Deluge",
+    "Urza's Saga",
+    "Vault of Whispers"
+  ],
+  "event": "Der Kartenladen:Weekly Event @ MagicBuden (Harburg, Germany)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91439&d=894447&f=LE",
+  "mainboard": [
+    {
+      "name": "Badlands",
+      "count": 1
+    },
+    {
+      "name": "Beseech the Mirror",
+      "count": 3
+    },
+    {
+      "name": "Burning Wish",
+      "count": 4
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 3
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 4
+    },
+    {
+      "name": "Echo of Eons",
+      "count": 3
+    },
+    {
+      "name": "Gaea's Will",
+      "count": 1
+    },
+    {
+      "name": "Gamble",
+      "count": 4
+    },
+    {
+      "name": "Gemstone Mine",
+      "count": 3
+    },
+    {
+      "name": "Giant's Boulder",
+      "count": 2
+    },
+    {
+      "name": "Hexing Squelcher",
+      "count": 3
+    },
+    {
+      "name": "Lion's Eye Diamond",
+      "count": 4
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Mox Opal",
+      "count": 3
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 2
+    },
+    {
+      "name": "Orim's Chant",
+      "count": 3
+    },
+    {
+      "name": "Runehorn Hellkite",
+      "count": 1
+    },
+    {
+      "name": "Sheoldred, the Apocalypse",
+      "count": 1
+    },
+    {
+      "name": "Skateboard",
+      "count": 1
+    },
+    {
+      "name": "Song of Creation",
+      "count": 1
+    },
+    {
+      "name": "Spire of Industry",
+      "count": 3
+    },
+    {
+      "name": "Tendrils of Agony",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 4
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Barrowgoyf",
+      "count": 2
+    },
+    {
+      "name": "Beseech the Mirror",
+      "count": 1
+    },
+    {
+      "name": "Boomerang Basics",
+      "count": 2
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Echo of Eons",
+      "count": 1
+    },
+    {
+      "name": "Echoing Truth",
+      "count": 1
+    },
+    {
+      "name": "Empty the Warrens",
+      "count": 1
+    },
+    {
+      "name": "Haywire Mite",
+      "count": 1
+    },
+    {
+      "name": "Opposition Agent",
+      "count": 1
+    },
+    {
+      "name": "Peer into the Abyss",
+      "count": 1
+    },
+    {
+      "name": "Tendrils of Agony",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 1
+    },
+    {
+      "name": "Toxic Deluge",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "241420087104c194",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 19,
+      "R": 13,
+      "U": 7,
+      "W": 3,
+      "G": 1
+    },
+    "sourceCounts": {
+      "B": 2,
+      "R": 1,
+      "C": 4
+    },
+    "landCount": 12,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Urza's Saga",
+        "count": 4
+      },
+      {
+        "name": "Gemstone Mine",
+        "count": 3
+      },
+      {
+        "name": "Spire of Industry",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Echo of Eons"
+}

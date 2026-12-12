@@ -1,0 +1,188 @@
+{
+  "id": "mtgtop8-91363-893886",
+  "format": "pauper",
+  "name": "Naya Gates",
+  "archetype": "Naya Gates",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Basilisk Gate",
+    "Breath Weapon",
+    "Citadel Gate",
+    "Cliffgate",
+    "Dust to Dust",
+    "Guardian of the Guildpact",
+    "Journey to Nowhere",
+    "Lightning Bolt",
+    "Malevolent Rumble",
+    "Manor Gate",
+    "Melded Moxite",
+    "Mountain",
+    "Outlaw Medic",
+    "Plains",
+    "Prismatic Strands",
+    "Pursue the Past",
+    "Red Elemental Blast",
+    "Sacred Cat",
+    "Sneaky Snacker",
+    "Tamiyo's Safekeeping",
+    "Thraben Charm",
+    "Writhing Chrysalis"
+  ],
+  "event": "Central Liga Gaucha 2026 - Etapa 8 - KOGi Entertainment  @ Nerdz Cards (Porto Alegre, Brazil)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91363&d=893886&f=PAU",
+  "mainboard": [
+    {
+      "name": "Basilisk Gate",
+      "count": 4
+    },
+    {
+      "name": "Citadel Gate",
+      "count": 4
+    },
+    {
+      "name": "Cliffgate",
+      "count": 4
+    },
+    {
+      "name": "Journey to Nowhere",
+      "count": 2
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 3
+    },
+    {
+      "name": "Malevolent Rumble",
+      "count": 4
+    },
+    {
+      "name": "Manor Gate",
+      "count": 2
+    },
+    {
+      "name": "Melded Moxite",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 3
+    },
+    {
+      "name": "Outlaw Medic",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 3
+    },
+    {
+      "name": "Prismatic Strands",
+      "count": 4
+    },
+    {
+      "name": "Pursue the Past",
+      "count": 4
+    },
+    {
+      "name": "Sacred Cat",
+      "count": 4
+    },
+    {
+      "name": "Sneaky Snacker",
+      "count": 4
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 3
+    },
+    {
+      "name": "Writhing Chrysalis",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Breath Weapon",
+      "count": 3
+    },
+    {
+      "name": "Dust to Dust",
+      "count": 3
+    },
+    {
+      "name": "Guardian of the Guildpact",
+      "count": 2
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 4
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "22c2f8125b27ab69",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 21,
+      "R": 15,
+      "G": 8,
+      "U": 4,
+      "B": 4
+    },
+    "sourceCounts": {
+      "C": 4,
+      "R": 3,
+      "W": 3
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Basilisk Gate",
+        "count": 4
+      },
+      {
+        "name": "Citadel Gate",
+        "count": 4
+      },
+      {
+        "name": "Cliffgate",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Writhing Chrysalis"
+}

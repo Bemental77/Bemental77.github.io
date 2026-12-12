@@ -1,0 +1,211 @@
+{
+  "id": "mtgtop8-91192-892658",
+  "format": "standard",
+  "name": "UW Control",
+  "archetype": "UW Control",
+  "colors": [
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Agna Qel'a",
+    "Beza, the Bounding Spring",
+    "Captain Marvel, Earth's Protector",
+    "Clarion Conqueror",
+    "Consult the Star Charts",
+    "Day of Judgment",
+    "Elspeth, Storm Slayer",
+    "Erode",
+    "Flashfreeze",
+    "Floodfarm Verge",
+    "Fountainport",
+    "Get Lost",
+    "Hallowed Fountain",
+    "Island",
+    "Meticulous Archive",
+    "Negate",
+    "No More Lies",
+    "Petrified Hamlet",
+    "Pinnacle Starcage",
+    "Plains",
+    "Rest in Peace",
+    "Restless Anchorage",
+    "Seam Rip",
+    "Settle the Wreckage",
+    "Stock Up",
+    "Temple of Enlightenment",
+    "Three Steps Ahead",
+    "Wan Shi Tong, Librarian"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 4,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91192&d=892658&f=ST",
+  "mainboard": [
+    {
+      "name": "Agna Qel'a",
+      "count": 1
+    },
+    {
+      "name": "Captain Marvel, Earth's Protector",
+      "count": 2
+    },
+    {
+      "name": "Consult the Star Charts",
+      "count": 4
+    },
+    {
+      "name": "Day of Judgment",
+      "count": 3
+    },
+    {
+      "name": "Erode",
+      "count": 2
+    },
+    {
+      "name": "Floodfarm Verge",
+      "count": 4
+    },
+    {
+      "name": "Fountainport",
+      "count": 2
+    },
+    {
+      "name": "Get Lost",
+      "count": 4
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 4
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "No More Lies",
+      "count": 3
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 3
+    },
+    {
+      "name": "Plains",
+      "count": 4
+    },
+    {
+      "name": "Restless Anchorage",
+      "count": 1
+    },
+    {
+      "name": "Seam Rip",
+      "count": 4
+    },
+    {
+      "name": "Settle the Wreckage",
+      "count": 1
+    },
+    {
+      "name": "Stock Up",
+      "count": 4
+    },
+    {
+      "name": "Temple of Enlightenment",
+      "count": 2
+    },
+    {
+      "name": "Three Steps Ahead",
+      "count": 3
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Beza, the Bounding Spring",
+      "count": 2
+    },
+    {
+      "name": "Clarion Conqueror",
+      "count": 4
+    },
+    {
+      "name": "Elspeth, Storm Slayer",
+      "count": 2
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 3
+    },
+    {
+      "name": "Pinnacle Starcage",
+      "count": 2
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "1e0ad77a9ddc9508",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 25,
+      "U": 19
+    },
+    "sourceCounts": {
+      "U": 18,
+      "W": 19,
+      "C": 5
+    },
+    "landCount": 27,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Floodfarm Verge",
+        "count": 4
+      },
+      {
+        "name": "Hallowed Fountain",
+        "count": 4
+      },
+      {
+        "name": "Meticulous Archive",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Captain Marvel, Earth's Protector"
+}

@@ -1,0 +1,155 @@
+{
+  "id": "mtgtop8-91054-891535",
+  "format": "standard",
+  "name": "Weenie White",
+  "archetype": "Weenie White",
+  "colors": [
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abandoned Air Temple",
+    "Arachne, Psionic Weaver",
+    "Avatar's Wrath",
+    "Cheeky House-Mouse",
+    "Cosmogrand Zenith",
+    "Curious Farm Animals",
+    "Dust Animus",
+    "Momo, Friendly Flier",
+    "Nurturing Pixie",
+    "Plains",
+    "Practiced Offense",
+    "Rest in Peace",
+    "Sage of the Skies",
+    "Seam Rip",
+    "Sheltered by Ghosts",
+    "Skyseer's Chariot",
+    "Springleaf Drum",
+    "Starfield Shepherd",
+    "Zack Fair"
+  ],
+  "event": "Champions Cup Store Qualifier @ Omiya (Japan)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91054&d=891535&f=ST",
+  "mainboard": [
+    {
+      "name": "Abandoned Air Temple",
+      "count": 4
+    },
+    {
+      "name": "Cheeky House-Mouse",
+      "count": 3
+    },
+    {
+      "name": "Cosmogrand Zenith",
+      "count": 4
+    },
+    {
+      "name": "Dust Animus",
+      "count": 4
+    },
+    {
+      "name": "Momo, Friendly Flier",
+      "count": 4
+    },
+    {
+      "name": "Nurturing Pixie",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 17
+    },
+    {
+      "name": "Practiced Offense",
+      "count": 4
+    },
+    {
+      "name": "Sage of the Skies",
+      "count": 4
+    },
+    {
+      "name": "Seam Rip",
+      "count": 3
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 4
+    },
+    {
+      "name": "Starfield Shepherd",
+      "count": 4
+    },
+    {
+      "name": "Zack Fair",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Arachne, Psionic Weaver",
+      "count": 3
+    },
+    {
+      "name": "Avatar's Wrath",
+      "count": 2
+    },
+    {
+      "name": "Curious Farm Animals",
+      "count": 1
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 3
+    },
+    {
+      "name": "Sheltered by Ghosts",
+      "count": 3
+    },
+    {
+      "name": "Skyseer's Chariot",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "e67f108579b6c762",
+  "manaProfile": {
+    "colors": [
+      "W"
+    ],
+    "pipCounts": {
+      "W": 42
+    },
+    "sourceCounts": {
+      "W": 21
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 17
+      },
+      {
+        "name": "Abandoned Air Temple",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 13,
+      "totalCardCount": 13,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Starfield Shepherd"
+}

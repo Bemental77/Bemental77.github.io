@@ -1,0 +1,207 @@
+{
+  "id": "mtgtop8-90324-885679",
+  "format": "pioneer",
+  "name": "Izzet Control",
+  "archetype": "Izzet Control",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abandon Attachments",
+    "Abrade",
+    "Accumulate Wisdom",
+    "Anger of the Gods",
+    "Avengers Disassembled",
+    "Combustion Technique",
+    "Divide by Zero",
+    "Firebending Lesson",
+    "Flashfreeze",
+    "Ghost Vacuum",
+    "Gran-Gran",
+    "Improvisation Capstone",
+    "Iroh's Demonstration",
+    "Island",
+    "It'll Quench Ya!",
+    "Price of Freedom",
+    "Quantum Riddler",
+    "Ral, Crackling Wit",
+    "Riverglide Pathway",
+    "Riverpyre Verge",
+    "Shivan Reef",
+    "Spirebluff Canal",
+    "Steam Vents",
+    "Stock Up",
+    "Tablet of Discovery",
+    "Thor, God of Thunder",
+    "Unable to Scream"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90324&d=885679&f=PI",
+  "mainboard": [
+    {
+      "name": "Abandon Attachments",
+      "count": 4
+    },
+    {
+      "name": "Accumulate Wisdom",
+      "count": 3
+    },
+    {
+      "name": "Combustion Technique",
+      "count": 4
+    },
+    {
+      "name": "Divide by Zero",
+      "count": 4
+    },
+    {
+      "name": "Firebending Lesson",
+      "count": 4
+    },
+    {
+      "name": "Gran-Gran",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 4
+    },
+    {
+      "name": "It'll Quench Ya!",
+      "count": 4
+    },
+    {
+      "name": "Ral, Crackling Wit",
+      "count": 2
+    },
+    {
+      "name": "Riverglide Pathway",
+      "count": 4
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 4
+    },
+    {
+      "name": "Shivan Reef",
+      "count": 3
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Stock Up",
+      "count": 1
+    },
+    {
+      "name": "Tablet of Discovery",
+      "count": 4
+    },
+    {
+      "name": "Thor, God of Thunder",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Accumulate Wisdom",
+      "count": 1
+    },
+    {
+      "name": "Anger of the Gods",
+      "count": 1
+    },
+    {
+      "name": "Avengers Disassembled",
+      "count": 2
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 1
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 2
+    },
+    {
+      "name": "Improvisation Capstone",
+      "count": 1
+    },
+    {
+      "name": "Iroh's Demonstration",
+      "count": 1
+    },
+    {
+      "name": "Price of Freedom",
+      "count": 1
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 2
+    },
+    {
+      "name": "Unable to Scream",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "2f7032455412413d",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 22,
+      "R": 24
+    },
+    "sourceCounts": {
+      "U": 20,
+      "R": 16
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 4
+      },
+      {
+        "name": "Riverglide Pathway",
+        "count": 4
+      },
+      {
+        "name": "Riverpyre Verge",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Thor, God of Thunder"
+}

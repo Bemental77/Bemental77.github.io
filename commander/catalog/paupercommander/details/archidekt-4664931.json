@@ -1,0 +1,472 @@
+{
+  "id": "archidekt-4664931",
+  "format": "paupercommander",
+  "name": "Ghost of Ramirez DePietro // Tormod, the Desecrator",
+  "archetype": "Ghost of Ramirez DePietro // Tormod, the Desecrator",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Agony Warp",
+    "Arcane Denial",
+    "Arcane Signet",
+    "Archaeomancer",
+    "Ash Barrens",
+    "Barren Moor",
+    "Bojuka Bog",
+    "Brainspoil",
+    "Brainstorm",
+    "Brine Shaman",
+    "Cloud of Faeries",
+    "Command Tower",
+    "Compulsive Research",
+    "Consider",
+    "Corpse Churn",
+    "Counterspell",
+    "Deep Analysis",
+    "Deep Freeze",
+    "Deprive",
+    "Deranged Assistant",
+    "Dimir Aqueduct",
+    "Dimir Infiltrator",
+    "Dimir Signet",
+    "Dispel",
+    "Dispersal Shield",
+    "Dizzy Spell",
+    "Drift of Phantasms",
+    "Echoing Truth",
+    "Everflowing Chalice",
+    "Evolving Wilds",
+    "Executioner's Capsule",
+    "Faerie Macabre",
+    "Feed the Swarm",
+    "Fellwar Stone",
+    "Forbidden Alchemy",
+    "Gempalm Polluter",
+    "Ghost of Ramirez DePietro",
+    "Ghostly Flicker",
+    "Gitaxian Probe",
+    "Honored Heirloom",
+    "Ice Tunnel",
+    "Innocent Blood",
+    "Into the Roil",
+    "Island",
+    "Logic Knot",
+    "Lonely Sandbar",
+    "Merrow Bonegnawer",
+    "Mind Stone",
+    "Muddle the Mixture",
+    "Mystic Sanctuary",
+    "Mystical Teachings",
+    "Negate",
+    "Nightscape Familiar",
+    "Oubliette",
+    "Path of Ancestry",
+    "Peregrine Drake",
+    "Perplex",
+    "Ponder",
+    "Preordain",
+    "Reaping the Graves",
+    "Relic of Progenitus",
+    "Salvager of Secrets",
+    "Shepherd of Rot",
+    "Shred Memory",
+    "Snuff Out",
+    "Star Compass",
+    "Stinkweed Imp",
+    "Strategic Planning",
+    "Street Wraith",
+    "Swamp",
+    "Terramorphic Expanse",
+    "Thought Vessel",
+    "Tormod, the Desecrator",
+    "Tortured Existence",
+    "Treasure Cruise",
+    "Trinket Mage",
+    "Vault of Whispers",
+    "Vendetta"
+  ],
+  "event": "Archidekt",
+  "date": "2026-05-17",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4664931",
+  "mainboard": [
+    {
+      "name": "Agony Warp",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Brainspoil",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Brine Shaman",
+      "count": 1
+    },
+    {
+      "name": "Cloud of Faeries",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Compulsive Research",
+      "count": 1
+    },
+    {
+      "name": "Consider",
+      "count": 1
+    },
+    {
+      "name": "Corpse Churn",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Deep Freeze",
+      "count": 1
+    },
+    {
+      "name": "Deprive",
+      "count": 1
+    },
+    {
+      "name": "Deranged Assistant",
+      "count": 1
+    },
+    {
+      "name": "Dimir Aqueduct",
+      "count": 1
+    },
+    {
+      "name": "Dimir Infiltrator",
+      "count": 1
+    },
+    {
+      "name": "Dimir Signet",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Dispersal Shield",
+      "count": 1
+    },
+    {
+      "name": "Dizzy Spell",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 1
+    },
+    {
+      "name": "Echoing Truth",
+      "count": 1
+    },
+    {
+      "name": "Everflowing Chalice",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Executioner's Capsule",
+      "count": 1
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Forbidden Alchemy",
+      "count": 1
+    },
+    {
+      "name": "Gempalm Polluter",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Honored Heirloom",
+      "count": 1
+    },
+    {
+      "name": "Ice Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Innocent Blood",
+      "count": 1
+    },
+    {
+      "name": "Into the Roil",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 14
+    },
+    {
+      "name": "Logic Knot",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Merrow Bonegnawer",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Muddle the Mixture",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Mystical Teachings",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Nightscape Familiar",
+      "count": 1
+    },
+    {
+      "name": "Oubliette",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Peregrine Drake",
+      "count": 1
+    },
+    {
+      "name": "Perplex",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Reaping the Graves",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 1
+    },
+    {
+      "name": "Salvager of Secrets",
+      "count": 1
+    },
+    {
+      "name": "Shepherd of Rot",
+      "count": 1
+    },
+    {
+      "name": "Shred Memory",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Star Compass",
+      "count": 1
+    },
+    {
+      "name": "Stinkweed Imp",
+      "count": 1
+    },
+    {
+      "name": "Strategic Planning",
+      "count": 1
+    },
+    {
+      "name": "Street Wraith",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 10
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thought Vessel",
+      "count": 1
+    },
+    {
+      "name": "Tortured Existence",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Trinket Mage",
+      "count": 1
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 1
+    },
+    {
+      "name": "Vendetta",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Ghost of Ramirez DePietro",
+      "count": 1
+    },
+    {
+      "name": "Tormod, the Desecrator",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Combo",
+    "Competitive PDH",
+    "Counterspells",
+    "Cycling",
+    "Discard",
+    "Graveyard",
+    "Self-Mill",
+    "Tempo",
+    "Unblockable",
+    "Zombies",
+    "by Jokerino"
+  ],
+  "hash": "382aeceda88bc9a6",
+  "viewCount": 1061,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 40,
+      "B": 26
+    },
+    "sourceCounts": {
+      "C": 1,
+      "B": 15,
+      "U": 18
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 14
+      },
+      {
+        "name": "Swamp",
+        "count": 10
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 76,
+      "totalCardCount": 76,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

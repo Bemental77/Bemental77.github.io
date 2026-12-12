@@ -1,0 +1,274 @@
+{
+  "id": "mtgtop8-91662-896069",
+  "format": "legacy",
+  "name": "Ur Cam",
+  "archetype": "Ur Cam",
+  "colors": [
+    "C",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Agatha's Soul Cauldron",
+    "Arena of Glory",
+    "Arid Mesa",
+    "Bloodstained Mire",
+    "Chromatic Star",
+    "Consign to Memory",
+    "Damping Sphere",
+    "Disruptor Flute",
+    "Emry, Lurker of the Loch",
+    "Flusterstorm",
+    "Goblin Engineer",
+    "Goblin Welder",
+    "Great Furnace",
+    "Haywire Mite",
+    "Legion Extruder",
+    "Lightning Bolt",
+    "Lion's Eye Diamond",
+    "Loki, God of Mischief",
+    "Lotus Petal",
+    "Mishra's Bauble",
+    "Mountain",
+    "Mox Opal",
+    "Phyrexian Dragon Engine",
+    "Pinnacle Emissary",
+    "Pithing Needle",
+    "Plateau",
+    "Portable Hole",
+    "Scalding Tarn",
+    "Seat of the Synod",
+    "Sewer-veillance Cam",
+    "Skateboard",
+    "Spell Pierce",
+    "Tormod's Crypt",
+    "Torpor Orb",
+    "Twinshot Sniper",
+    "Urza's Bauble",
+    "Urza's Saga",
+    "Volcanic Island",
+    "Wooded Foothills"
+  ],
+  "event": "Five Elements Magic (ELMQ) @ Apeldoorn (Netherlands)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91662&d=896069&f=LE",
+  "mainboard": [
+    {
+      "name": "Agatha's Soul Cauldron",
+      "count": 1
+    },
+    {
+      "name": "Arena of Glory",
+      "count": 1
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 2
+    },
+    {
+      "name": "Chromatic Star",
+      "count": 1
+    },
+    {
+      "name": "Emry, Lurker of the Loch",
+      "count": 4
+    },
+    {
+      "name": "Goblin Engineer",
+      "count": 4
+    },
+    {
+      "name": "Goblin Welder",
+      "count": 4
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "Legion Extruder",
+      "count": 1
+    },
+    {
+      "name": "Lion's Eye Diamond",
+      "count": 1
+    },
+    {
+      "name": "Loki, God of Mischief",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 4
+    },
+    {
+      "name": "Phyrexian Dragon Engine",
+      "count": 1
+    },
+    {
+      "name": "Pinnacle Emissary",
+      "count": 4
+    },
+    {
+      "name": "Plateau",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 1
+    },
+    {
+      "name": "Sewer-veillance Cam",
+      "count": 4
+    },
+    {
+      "name": "Skateboard",
+      "count": 1
+    },
+    {
+      "name": "Urza's Bauble",
+      "count": 3
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 4
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 4
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Damping Sphere",
+      "count": 1
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 1
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 1
+    },
+    {
+      "name": "Haywire Mite",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Portable Hole",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    },
+    {
+      "name": "Torpor Orb",
+      "count": 1
+    },
+    {
+      "name": "Twinshot Sniper",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "fecfb65358ede6c4",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 13,
+      "R": 13
+    },
+    "sourceCounts": {
+      "R": 8,
+      "W": 1,
+      "U": 5,
+      "C": 4
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Urza's Saga",
+        "count": 4
+      },
+      {
+        "name": "Volcanic Island",
+        "count": 4
+      },
+      {
+        "name": "Bloodstained Mire",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 27,
+      "totalCardCount": 27,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Emry, Lurker of the Loch"
+}

@@ -1,0 +1,182 @@
+{
+  "id": "mtgtop8-90318-885629",
+  "format": "pioneer",
+  "name": "Weenie White",
+  "archetype": "Weenie White",
+  "colors": [
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Adeline, Resplendent Cathar",
+    "Aven Interrupter",
+    "Basri, Tomorrow's Champion",
+    "Brave the Elements",
+    "Cavern of Souls",
+    "Containment Priest",
+    "Coppercoat Vanguard",
+    "Dauntless Bodyguard",
+    "Eiganjo, Seat of the Empire",
+    "Erode",
+    "Extraction Specialist",
+    "Kytheon, Hero of Akros",
+    "Mox Amber",
+    "Mutavault",
+    "Plains",
+    "Scout for Survivors",
+    "Seam Rip",
+    "Split Up",
+    "Thalia's Lieutenant",
+    "Thalia, Guardian of Thraben",
+    "The Queen of Dale",
+    "Unlicensed Hearse",
+    "Zack Fair"
+  ],
+  "event": "MTGO Showcase Challenge",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90318&d=885629&f=PI",
+  "mainboard": [
+    {
+      "name": "Adeline, Resplendent Cathar",
+      "count": 4
+    },
+    {
+      "name": "Basri, Tomorrow's Champion",
+      "count": 2
+    },
+    {
+      "name": "Brave the Elements",
+      "count": 1
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 4
+    },
+    {
+      "name": "Coppercoat Vanguard",
+      "count": 3
+    },
+    {
+      "name": "Dauntless Bodyguard",
+      "count": 4
+    },
+    {
+      "name": "Eiganjo, Seat of the Empire",
+      "count": 3
+    },
+    {
+      "name": "Erode",
+      "count": 3
+    },
+    {
+      "name": "Extraction Specialist",
+      "count": 3
+    },
+    {
+      "name": "Kytheon, Hero of Akros",
+      "count": 3
+    },
+    {
+      "name": "Mox Amber",
+      "count": 4
+    },
+    {
+      "name": "Mutavault",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 8
+    },
+    {
+      "name": "Thalia, Guardian of Thraben",
+      "count": 4
+    },
+    {
+      "name": "Thalia's Lieutenant",
+      "count": 4
+    },
+    {
+      "name": "The Queen of Dale",
+      "count": 3
+    },
+    {
+      "name": "Zack Fair",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Aven Interrupter",
+      "count": 3
+    },
+    {
+      "name": "Containment Priest",
+      "count": 2
+    },
+    {
+      "name": "Scout for Survivors",
+      "count": 3
+    },
+    {
+      "name": "Seam Rip",
+      "count": 3
+    },
+    {
+      "name": "Split Up",
+      "count": 2
+    },
+    {
+      "name": "Unlicensed Hearse",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "3a04e08f6881109c",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 41
+    },
+    "sourceCounts": {
+      "W": 11,
+      "C": 4
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 8
+      },
+      {
+        "name": "Cavern of Souls",
+        "count": 4
+      },
+      {
+        "name": "Mutavault",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Adeline, Resplendent Cathar"
+}

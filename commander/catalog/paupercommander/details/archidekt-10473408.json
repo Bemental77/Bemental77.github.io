@@ -1,0 +1,457 @@
+{
+  "id": "archidekt-10473408",
+  "format": "paupercommander",
+  "name": "Eldrazi",
+  "archetype": "Eldrazi",
+  "colors": [
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abundant Harvest",
+    "Arcane Denial",
+    "Ash Barrens",
+    "Basking Broodscale",
+    "Betrayal",
+    "Blinding Drone",
+    "Blisterpod",
+    "Brainstorm",
+    "Bushwhack",
+    "Command Tower",
+    "Commune with Nature",
+    "Compulsive Research",
+    "Conduit Pylons",
+    "Consider",
+    "Crumbling Vestige",
+    "Dirgur Island Dragon",
+    "Don't Make a Sound",
+    "Dragon Wings",
+    "Drift of Phantasms",
+    "Drownyard Lurker",
+    "Eldrazi Devastator",
+    "Eldrazi Skyspawner",
+    "Enter the Enigma",
+    "Fade Away",
+    "Fierce Empath",
+    "Focus the Mind",
+    "Forest",
+    "Fowl Strike",
+    "Frantic Search",
+    "Grow from the Ashes",
+    "Growth Spiral",
+    "Hand of Emrakul",
+    "Harrow",
+    "Hidden Grotto",
+    "Impulse",
+    "Island",
+    "Kodama's Reach",
+    "Kozilek's Channeler",
+    "Kozilek's Pathfinder",
+    "Kozilek's Predator",
+    "Lonely Sandbar",
+    "Lose Focus",
+    "Magnify",
+    "Malevolent Rumble",
+    "Mana Leak",
+    "Meditation Pools",
+    "Mind Stone",
+    "Negate",
+    "Nest Invader",
+    "Opal Palace",
+    "Over the Edge",
+    "Path of Ancestry",
+    "Petrifying Meddler",
+    "Ponder",
+    "Prismatic Lens",
+    "Quick Study",
+    "Radiant Fountain",
+    "Radical Idea",
+    "Reasonable Doubt",
+    "Ringing Strike Mastery",
+    "Ruin Processor",
+    "Rumble Arena",
+    "Scaled Herbalist",
+    "Scatter Ray",
+    "Scion Summoner",
+    "Scour All Possibilities",
+    "Snap",
+    "Snapping Voidcraw",
+    "Spell Pierce",
+    "Stall Out",
+    "Surgical Skullbomb",
+    "Tranquil Thicket",
+    "Ulamog's Crusher",
+    "Unsummon",
+    "Warped Tusker",
+    "Wastescape Battlemage",
+    "Wretched Gryff"
+  ],
+  "event": "Archidekt",
+  "date": "2026-09-07",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/10473408",
+  "mainboard": [
+    {
+      "name": "Abundant Harvest",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Basking Broodscale",
+      "count": 1
+    },
+    {
+      "name": "Betrayal",
+      "count": 1
+    },
+    {
+      "name": "Blinding Drone",
+      "count": 1
+    },
+    {
+      "name": "Blisterpod",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Bushwhack",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commune with Nature",
+      "count": 1
+    },
+    {
+      "name": "Compulsive Research",
+      "count": 1
+    },
+    {
+      "name": "Conduit Pylons",
+      "count": 1
+    },
+    {
+      "name": "Consider",
+      "count": 1
+    },
+    {
+      "name": "Crumbling Vestige",
+      "count": 1
+    },
+    {
+      "name": "Dirgur Island Dragon",
+      "count": 1
+    },
+    {
+      "name": "Don't Make a Sound",
+      "count": 1
+    },
+    {
+      "name": "Dragon Wings",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 1
+    },
+    {
+      "name": "Drownyard Lurker",
+      "count": 1
+    },
+    {
+      "name": "Eldrazi Devastator",
+      "count": 1
+    },
+    {
+      "name": "Eldrazi Skyspawner",
+      "count": 1
+    },
+    {
+      "name": "Enter the Enigma",
+      "count": 1
+    },
+    {
+      "name": "Fade Away",
+      "count": 1
+    },
+    {
+      "name": "Fierce Empath",
+      "count": 1
+    },
+    {
+      "name": "Focus the Mind",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 10
+    },
+    {
+      "name": "Fowl Strike",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Grow from the Ashes",
+      "count": 1
+    },
+    {
+      "name": "Growth Spiral",
+      "count": 1
+    },
+    {
+      "name": "Hand of Emrakul",
+      "count": 1
+    },
+    {
+      "name": "Harrow",
+      "count": 1
+    },
+    {
+      "name": "Hidden Grotto",
+      "count": 1
+    },
+    {
+      "name": "Impulse",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 15
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Kozilek's Channeler",
+      "count": 1
+    },
+    {
+      "name": "Kozilek's Pathfinder",
+      "count": 1
+    },
+    {
+      "name": "Kozilek's Predator",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Lose Focus",
+      "count": 1
+    },
+    {
+      "name": "Magnify",
+      "count": 1
+    },
+    {
+      "name": "Malevolent Rumble",
+      "count": 1
+    },
+    {
+      "name": "Mana Leak",
+      "count": 1
+    },
+    {
+      "name": "Meditation Pools",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Nest Invader",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Over the Edge",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Petrifying Meddler",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Lens",
+      "count": 1
+    },
+    {
+      "name": "Quick Study",
+      "count": 1
+    },
+    {
+      "name": "Radiant Fountain",
+      "count": 1
+    },
+    {
+      "name": "Radical Idea",
+      "count": 1
+    },
+    {
+      "name": "Reasonable Doubt",
+      "count": 1
+    },
+    {
+      "name": "Ringing Strike Mastery",
+      "count": 1
+    },
+    {
+      "name": "Ruin Processor",
+      "count": 1
+    },
+    {
+      "name": "Rumble Arena",
+      "count": 1
+    },
+    {
+      "name": "Scaled Herbalist",
+      "count": 1
+    },
+    {
+      "name": "Scatter Ray",
+      "count": 1
+    },
+    {
+      "name": "Scion Summoner",
+      "count": 1
+    },
+    {
+      "name": "Scour All Possibilities",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Snapping Voidcraw",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Stall Out",
+      "count": 1
+    },
+    {
+      "name": "Surgical Skullbomb",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Ulamog's Crusher",
+      "count": 1
+    },
+    {
+      "name": "Unsummon",
+      "count": 1
+    },
+    {
+      "name": "Warped Tusker",
+      "count": 1
+    },
+    {
+      "name": "Wretched Gryff",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Wastescape Battlemage",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Tourach"
+  ],
+  "hash": "c97329b476d85dd5",
+  "viewCount": 1816,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 19,
+      "U": 34
+    },
+    "sourceCounts": {
+      "C": 2,
+      "G": 12,
+      "U": 17
+    },
+    "landCount": 37,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 15
+      },
+      {
+        "name": "Forest",
+        "count": 10
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 76,
+      "totalCardCount": 76,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Hand of Emrakul"
+}

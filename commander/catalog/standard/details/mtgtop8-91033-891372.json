@@ -1,0 +1,227 @@
+{
+  "id": "mtgtop8-91033-891372",
+  "format": "standard",
+  "name": "Uw Control",
+  "archetype": "Uw Control",
+  "colors": [
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ajani, Outland Chaperone",
+    "Beza, the Bounding Spring",
+    "Cathar Commando",
+    "Consult the Star Charts",
+    "Day of Judgment",
+    "Demolition Field",
+    "Disdainful Stroke",
+    "Disenchant",
+    "Elspeth, Storm Slayer",
+    "Enduring Curiosity",
+    "Erode",
+    "Flashfreeze",
+    "Floodfarm Verge",
+    "Fountainport",
+    "Get Lost",
+    "Hallowed Fountain",
+    "Island",
+    "Marang River Regent",
+    "Negate",
+    "No More Lies",
+    "Overlord of the Mistmoors",
+    "Petrified Hamlet",
+    "Plains",
+    "Rest in Peace",
+    "Restless Anchorage",
+    "Riverchurn Monument",
+    "Spell Snare",
+    "Stock Up",
+    "Sunken Citadel",
+    "Three Steps Ahead",
+    "Wan Shi Tong, Librarian"
+  ],
+  "event": "RCQ @ Over the Board (Rossville, IN)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91033&d=891372&f=ST",
+  "mainboard": [
+    {
+      "name": "Ajani, Outland Chaperone",
+      "count": 1
+    },
+    {
+      "name": "Cathar Commando",
+      "count": 1
+    },
+    {
+      "name": "Consult the Star Charts",
+      "count": 4
+    },
+    {
+      "name": "Day of Judgment",
+      "count": 4
+    },
+    {
+      "name": "Demolition Field",
+      "count": 3
+    },
+    {
+      "name": "Elspeth, Storm Slayer",
+      "count": 2
+    },
+    {
+      "name": "Erode",
+      "count": 2
+    },
+    {
+      "name": "Floodfarm Verge",
+      "count": 4
+    },
+    {
+      "name": "Fountainport",
+      "count": 2
+    },
+    {
+      "name": "Get Lost",
+      "count": 4
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 4
+    },
+    {
+      "name": "Marang River Regent",
+      "count": 1
+    },
+    {
+      "name": "No More Lies",
+      "count": 4
+    },
+    {
+      "name": "Overlord of the Mistmoors",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 4
+    },
+    {
+      "name": "Restless Anchorage",
+      "count": 3
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "Stock Up",
+      "count": 3
+    },
+    {
+      "name": "Sunken Citadel",
+      "count": 2
+    },
+    {
+      "name": "Three Steps Ahead",
+      "count": 3
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Beza, the Bounding Spring",
+      "count": 2
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Disenchant",
+      "count": 1
+    },
+    {
+      "name": "Enduring Curiosity",
+      "count": 2
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 2
+    },
+    {
+      "name": "Negate",
+      "count": 2
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 1
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 2
+    },
+    {
+      "name": "Riverchurn Monument",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "3015a56427564478",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 29,
+      "U": 20
+    },
+    "sourceCounts": {
+      "C": 5,
+      "U": 15,
+      "W": 15
+    },
+    "landCount": 26,
+    "predominantColors": [
+      "U",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Floodfarm Verge",
+        "count": 4
+      },
+      {
+        "name": "Hallowed Fountain",
+        "count": 4
+      },
+      {
+        "name": "Island",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Overlord of the Mistmoors"
+}

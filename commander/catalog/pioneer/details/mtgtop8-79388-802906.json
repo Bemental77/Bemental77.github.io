@@ -1,0 +1,194 @@
+{
+  "id": "mtgtop8-79388-802906",
+  "format": "pioneer",
+  "name": "Devotion to Blue",
+  "archetype": "Devotion to Blue",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Aetherize",
+    "Annul",
+    "Brazen Borrower",
+    "Cunning Nightbonder",
+    "Disdainful Stroke",
+    "Enduring Curiosity",
+    "Expedition Map",
+    "Field of Ruin",
+    "Hall of Storm Giants",
+    "Hullbreaker Horror",
+    "Island",
+    "Kiora, Behemoth Beckoner",
+    "Mystical Dispute",
+    "Narset, Parter of Veils",
+    "Nykthos, Shrine to Nyx",
+    "Omen of the Sea",
+    "Otawara, Soaring City",
+    "Spell Pierce",
+    "The Unagi of Kyoshi Island",
+    "Three Steps Ahead",
+    "Unable to Scream",
+    "Unlicensed Hearse",
+    "Wan Shi Tong, Librarian"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 4,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=79388&d=802906&f=PI",
+  "mainboard": [
+    {
+      "name": "Brazen Borrower",
+      "count": 2
+    },
+    {
+      "name": "Cunning Nightbonder",
+      "count": 4
+    },
+    {
+      "name": "Enduring Curiosity",
+      "count": 3
+    },
+    {
+      "name": "Expedition Map",
+      "count": 2
+    },
+    {
+      "name": "Field of Ruin",
+      "count": 2
+    },
+    {
+      "name": "Hall of Storm Giants",
+      "count": 2
+    },
+    {
+      "name": "Hullbreaker Horror",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 16
+    },
+    {
+      "name": "Kiora, Behemoth Beckoner",
+      "count": 2
+    },
+    {
+      "name": "Nykthos, Shrine to Nyx",
+      "count": 3
+    },
+    {
+      "name": "Omen of the Sea",
+      "count": 4
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 4
+    },
+    {
+      "name": "The Unagi of Kyoshi Island",
+      "count": 3
+    },
+    {
+      "name": "Three Steps Ahead",
+      "count": 2
+    },
+    {
+      "name": "Unable to Scream",
+      "count": 4
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Aetherize",
+      "count": 2
+    },
+    {
+      "name": "Annul",
+      "count": 2
+    },
+    {
+      "name": "Brazen Borrower",
+      "count": 2
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 2
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 3
+    },
+    {
+      "name": "Narset, Parter of Veils",
+      "count": 2
+    },
+    {
+      "name": "Unlicensed Hearse",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "509b1782972e2168",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 54,
+      "B": 8,
+      "G": 2
+    },
+    "sourceCounts": {
+      "C": 2,
+      "U": 19
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 16
+      },
+      {
+        "name": "Nykthos, Shrine to Nyx",
+        "count": 3
+      },
+      {
+        "name": "Field of Ruin",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Hullbreaker Horror"
+}

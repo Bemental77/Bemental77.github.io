@@ -1,0 +1,479 @@
+{
+  "id": "archidekt-6027003",
+  "format": "paupercommander",
+  "name": "UB Commander - Baleful Strix",
+  "archetype": "UB Commander - Baleful Strix",
+  "colors": [
+    "B",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Accursed Marauder",
+    "Agony Warp",
+    "Arcane Signet",
+    "Archaeomancer",
+    "Baleful Strix",
+    "Barren Moor",
+    "Bojuka Bog",
+    "Bonebind Orator",
+    "Campfire",
+    "Candlekeep Sage",
+    "Capsize",
+    "Cast Down",
+    "Cavern Harpy",
+    "Chain Devil",
+    "Cloud of Faeries",
+    "Command Tower",
+    "Consider",
+    "Contaminated Aquifer",
+    "Counterspell",
+    "Cranial Plating",
+    "Curfew",
+    "Daze",
+    "Debt to the Kami",
+    "Deep Analysis",
+    "Dimir Aqueduct",
+    "Diresight",
+    "Displace",
+    "Exclude",
+    "Extract a Confession",
+    "Fade Away",
+    "Feed the Swarm",
+    "Fleshbag Marauder",
+    "Frantic Search",
+    "Ghostly Flicker",
+    "Glorious Gale",
+    "Go for the Throat",
+    "Goggles of Night",
+    "Hermetic Study",
+    "High Tide",
+    "Hopeless Nightmare",
+    "Ice Tunnel",
+    "Innocent Blood",
+    "Island",
+    "Liliana's Specter",
+    "Lonely Sandbar",
+    "Mistvault Bridge",
+    "Mnemonic Wall",
+    "Moment of Truth",
+    "Moon-Circuit Hacker",
+    "Moonblade Shinobi",
+    "Mortuary Mire",
+    "Mukotai Ambusher",
+    "Mystic Sanctuary",
+    "Network Disruptor",
+    "Nightscape Familiar",
+    "Ninja of the Deep Hours",
+    "Not Dead After All",
+    "Okiba-Gang Shinobi",
+    "Path of Ancestry",
+    "Peregrine Drake",
+    "Psionic Gift",
+    "Ravenform",
+    "Refurbished Familiar",
+    "Relic of Progenitus",
+    "Run Away Together",
+    "Scurrilous Sentry",
+    "Seat of the Synod",
+    "Silver Raven",
+    "Snap",
+    "Soul Manipulation",
+    "Spire Golem",
+    "Swamp",
+    "Tasigur's Cruelty",
+    "Tithing Blade",
+    "Tortured Existence",
+    "Treasure Cruise",
+    "Vault Skirge",
+    "Vault of Whispers",
+    "Vicious Rumors",
+    "Viridian Longbow",
+    "Viscera Seer",
+    "Vraska's Fall"
+  ],
+  "event": "Archidekt",
+  "date": "2024-12-07",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/6027003",
+  "mainboard": [
+    {
+      "name": "Accursed Marauder",
+      "count": 1
+    },
+    {
+      "name": "Agony Warp",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bonebind Orator",
+      "count": 1
+    },
+    {
+      "name": "Campfire",
+      "count": 1
+    },
+    {
+      "name": "Candlekeep Sage",
+      "count": 1
+    },
+    {
+      "name": "Capsize",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Cavern Harpy",
+      "count": 1
+    },
+    {
+      "name": "Chain Devil",
+      "count": 1
+    },
+    {
+      "name": "Cloud of Faeries",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Consider",
+      "count": 1
+    },
+    {
+      "name": "Contaminated Aquifer",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Cranial Plating",
+      "count": 1
+    },
+    {
+      "name": "Curfew",
+      "count": 1
+    },
+    {
+      "name": "Daze",
+      "count": 1
+    },
+    {
+      "name": "Debt to the Kami",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Dimir Aqueduct",
+      "count": 1
+    },
+    {
+      "name": "Diresight",
+      "count": 1
+    },
+    {
+      "name": "Displace",
+      "count": 1
+    },
+    {
+      "name": "Exclude",
+      "count": 1
+    },
+    {
+      "name": "Extract a Confession",
+      "count": 1
+    },
+    {
+      "name": "Fade Away",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Fleshbag Marauder",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Glorious Gale",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Goggles of Night",
+      "count": 1
+    },
+    {
+      "name": "Hermetic Study",
+      "count": 1
+    },
+    {
+      "name": "High Tide",
+      "count": 1
+    },
+    {
+      "name": "Hopeless Nightmare",
+      "count": 1
+    },
+    {
+      "name": "Ice Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Innocent Blood",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 15
+    },
+    {
+      "name": "Liliana's Specter",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Mistvault Bridge",
+      "count": 1
+    },
+    {
+      "name": "Mnemonic Wall",
+      "count": 1
+    },
+    {
+      "name": "Moment of Truth",
+      "count": 1
+    },
+    {
+      "name": "Moon-Circuit Hacker",
+      "count": 1
+    },
+    {
+      "name": "Moonblade Shinobi",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Mukotai Ambusher",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Network Disruptor",
+      "count": 1
+    },
+    {
+      "name": "Nightscape Familiar",
+      "count": 1
+    },
+    {
+      "name": "Ninja of the Deep Hours",
+      "count": 1
+    },
+    {
+      "name": "Not Dead After All",
+      "count": 1
+    },
+    {
+      "name": "Okiba-Gang Shinobi",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Peregrine Drake",
+      "count": 1
+    },
+    {
+      "name": "Psionic Gift",
+      "count": 1
+    },
+    {
+      "name": "Ravenform",
+      "count": 1
+    },
+    {
+      "name": "Refurbished Familiar",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 1
+    },
+    {
+      "name": "Run Away Together",
+      "count": 1
+    },
+    {
+      "name": "Scurrilous Sentry",
+      "count": 1
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 1
+    },
+    {
+      "name": "Silver Raven",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Soul Manipulation",
+      "count": 1
+    },
+    {
+      "name": "Spire Golem",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 5
+    },
+    {
+      "name": "Tasigur's Cruelty",
+      "count": 1
+    },
+    {
+      "name": "Tithing Blade",
+      "count": 1
+    },
+    {
+      "name": "Tortured Existence",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 1
+    },
+    {
+      "name": "Vault Skirge",
+      "count": 1
+    },
+    {
+      "name": "Vicious Rumors",
+      "count": 1
+    },
+    {
+      "name": "Viridian Longbow",
+      "count": 1
+    },
+    {
+      "name": "Viscera Seer",
+      "count": 1
+    },
+    {
+      "name": "Vraska's Fall",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Baleful Strix",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Dulb"
+  ],
+  "hash": "ae0e8412119592ab",
+  "viewCount": 1805,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 31,
+      "U": 37
+    },
+    "sourceCounts": {
+      "B": 13,
+      "U": 22
+    },
+    "landCount": 33,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 15
+      },
+      {
+        "name": "Swamp",
+        "count": 5
+      },
+      {
+        "name": "Barren Moor",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 81,
+      "totalCardCount": 81,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

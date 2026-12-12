@@ -1,0 +1,235 @@
+{
+  "id": "mtgtop8-90011-883229",
+  "format": "pioneer",
+  "name": "Archfiend Alteration",
+  "archetype": "Archfiend Alteration",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Archfiend of the Dross",
+    "Bitter Triumph",
+    "Black Widow, Super Spy",
+    "Change the Equation",
+    "Clearwater Pathway",
+    "Darkslick Shores",
+    "Day of Black Sun",
+    "Duress",
+    "Emeritus of Ideation",
+    "Fatal Push",
+    "Go Blank",
+    "Go for the Throat",
+    "Gollum, Riddle Master",
+    "Graveyard Trespasser",
+    "Hive of the Eye Tyrant",
+    "Island",
+    "Kaito, Bane of Nightmares",
+    "Metamorphic Alteration",
+    "Mutavault",
+    "Mystical Dispute",
+    "Otawara, Soaring City",
+    "Requiting Hex",
+    "Shipwreck Marsh",
+    "Swamp",
+    "Takenuma, Abandoned Mire",
+    "Tale's End",
+    "Thoughtseize",
+    "Underground River",
+    "Unholy Annex / Ritual Chamber",
+    "Unlicensed Hearse",
+    "Urborg, Tomb of Yawgmoth",
+    "Watery Grave"
+  ],
+  "event": "Summer Sun's Zenith Qualifier @ TC (Tokyo, Japan)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90011&d=883229&f=PI",
+  "mainboard": [
+    {
+      "name": "Archfiend of the Dross",
+      "count": 4
+    },
+    {
+      "name": "Bitter Triumph",
+      "count": 2
+    },
+    {
+      "name": "Black Widow, Super Spy",
+      "count": 3
+    },
+    {
+      "name": "Change the Equation",
+      "count": 2
+    },
+    {
+      "name": "Clearwater Pathway",
+      "count": 2
+    },
+    {
+      "name": "Darkslick Shores",
+      "count": 4
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 2
+    },
+    {
+      "name": "Gollum, Riddle Master",
+      "count": 3
+    },
+    {
+      "name": "Graveyard Trespasser",
+      "count": 2
+    },
+    {
+      "name": "Hive of the Eye Tyrant",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Metamorphic Alteration",
+      "count": 3
+    },
+    {
+      "name": "Mutavault",
+      "count": 4
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Shipwreck Marsh",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 2
+    },
+    {
+      "name": "Takenuma, Abandoned Mire",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Underground River",
+      "count": 2
+    },
+    {
+      "name": "Unholy Annex / Ritual Chamber",
+      "count": 4
+    },
+    {
+      "name": "Urborg, Tomb of Yawgmoth",
+      "count": 1
+    },
+    {
+      "name": "Watery Grave",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Change the Equation",
+      "count": 1
+    },
+    {
+      "name": "Day of Black Sun",
+      "count": 2
+    },
+    {
+      "name": "Emeritus of Ideation",
+      "count": 2
+    },
+    {
+      "name": "Go Blank",
+      "count": 2
+    },
+    {
+      "name": "Kaito, Bane of Nightmares",
+      "count": 2
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 2
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 1
+    },
+    {
+      "name": "Tale's End",
+      "count": 1
+    },
+    {
+      "name": "Unlicensed Hearse",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "1ee73b7fdf39ebca",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 42,
+      "U": 5
+    },
+    "sourceCounts": {
+      "B": 16,
+      "U": 14,
+      "C": 4
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Darkslick Shores",
+        "count": 4
+      },
+      {
+        "name": "Mutavault",
+        "count": 4
+      },
+      {
+        "name": "Watery Grave",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-card-artifact+local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Archfiend of the Dross"
+}

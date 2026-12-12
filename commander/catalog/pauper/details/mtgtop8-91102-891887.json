@@ -1,0 +1,165 @@
+{
+  "id": "mtgtop8-91102-891887",
+  "format": "pauper",
+  "name": "Mono Green Stompy",
+  "archetype": "Mono Green Stompy",
+  "colors": [
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Bayou Groff",
+    "Burning-Tree Emissary",
+    "Bushwhack",
+    "Elvish Mystic",
+    "Ferocious Werefox",
+    "Forest",
+    "Generous Ent",
+    "Heritage Reclamation",
+    "Hunger of the Howlpack",
+    "Jewel Thief",
+    "Khalni Garden",
+    "Nature's Claim",
+    "Nest Invader",
+    "Nyxborn Hydra",
+    "Ram Through",
+    "Relic of Progenitus",
+    "Tangle",
+    "Vines of Vastwood",
+    "Winding Way",
+    "Young Wolf"
+  ],
+  "event": "Povo League 3 @ Nexus Hub (Randburg, South Africa)",
+  "date": "",
+  "placement": 7,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91102&d=891887&f=PAU",
+  "mainboard": [
+    {
+      "name": "Bayou Groff",
+      "count": 4
+    },
+    {
+      "name": "Burning-Tree Emissary",
+      "count": 4
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 4
+    },
+    {
+      "name": "Ferocious Werefox",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 18
+    },
+    {
+      "name": "Generous Ent",
+      "count": 1
+    },
+    {
+      "name": "Hunger of the Howlpack",
+      "count": 2
+    },
+    {
+      "name": "Jewel Thief",
+      "count": 4
+    },
+    {
+      "name": "Khalni Garden",
+      "count": 1
+    },
+    {
+      "name": "Nest Invader",
+      "count": 4
+    },
+    {
+      "name": "Nyxborn Hydra",
+      "count": 4
+    },
+    {
+      "name": "Ram Through",
+      "count": 3
+    },
+    {
+      "name": "Winding Way",
+      "count": 4
+    },
+    {
+      "name": "Young Wolf",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Bushwhack",
+      "count": 3
+    },
+    {
+      "name": "Heritage Reclamation",
+      "count": 2
+    },
+    {
+      "name": "Nature's Claim",
+      "count": 2
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 2
+    },
+    {
+      "name": "Tangle",
+      "count": 2
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "6490bb1d30bf8747",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "G": 50,
+      "R": 8
+    },
+    "sourceCounts": {
+      "G": 19
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 18
+      },
+      {
+        "name": "Khalni Garden",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 14,
+      "totalCardCount": 14,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Generous Ent"
+}

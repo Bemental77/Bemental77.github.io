@@ -1,0 +1,196 @@
+{
+  "id": "mtgtop8-91245-892981",
+  "format": "standard",
+  "name": "Azorius Aggro",
+  "archetype": "Azorius Aggro",
+  "colors": [
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aang, Swift Savior",
+    "Abandoned Air Temple",
+    "Cathar Commando",
+    "Charming Prince",
+    "Disdainful Stroke",
+    "Dour Port-Mage",
+    "Floodfarm Verge",
+    "Hallowed Fountain",
+    "Hide on the Ceiling",
+    "High Noon",
+    "Island",
+    "Kutzil's Flanker",
+    "Meticulous Archive",
+    "Parting Gust",
+    "Pinnacle Starcage",
+    "Plains",
+    "Quantum Riddler",
+    "Rest in Peace",
+    "Restless Anchorage",
+    "Settle the Wreckage",
+    "Skycoach Conductor",
+    "Sunbillow Verge",
+    "The Wondrous Wasp",
+    "Tishana's Tidebinder",
+    "Werefox Bodyguard"
+  ],
+  "event": "RCQ @ Ítaca (Madrid, Spain)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91245&d=892981&f=ST",
+  "mainboard": [
+    {
+      "name": "Aang, Swift Savior",
+      "count": 2
+    },
+    {
+      "name": "Abandoned Air Temple",
+      "count": 1
+    },
+    {
+      "name": "Charming Prince",
+      "count": 4
+    },
+    {
+      "name": "Dour Port-Mage",
+      "count": 4
+    },
+    {
+      "name": "Floodfarm Verge",
+      "count": 4
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 4
+    },
+    {
+      "name": "Hide on the Ceiling",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 5
+    },
+    {
+      "name": "Kutzil's Flanker",
+      "count": 4
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 2
+    },
+    {
+      "name": "Parting Gust",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 3
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 2
+    },
+    {
+      "name": "Restless Anchorage",
+      "count": 2
+    },
+    {
+      "name": "Skycoach Conductor",
+      "count": 4
+    },
+    {
+      "name": "Sunbillow Verge",
+      "count": 2
+    },
+    {
+      "name": "The Wondrous Wasp",
+      "count": 1
+    },
+    {
+      "name": "Tishana's Tidebinder",
+      "count": 4
+    },
+    {
+      "name": "Werefox Bodyguard",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Cathar Commando",
+      "count": 4
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 3
+    },
+    {
+      "name": "High Noon",
+      "count": 2
+    },
+    {
+      "name": "Pinnacle Starcage",
+      "count": 2
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 3
+    },
+    {
+      "name": "Settle the Wreckage",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "65130c605532d740",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 26,
+      "U": 27
+    },
+    "sourceCounts": {
+      "W": 18,
+      "U": 17,
+      "R": 2
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 5
+      },
+      {
+        "name": "Floodfarm Verge",
+        "count": 4
+      },
+      {
+        "name": "Hallowed Fountain",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Quantum Riddler"
+}

@@ -1,0 +1,261 @@
+{
+  "id": "mtgtop8-91090-891792",
+  "format": "legacy",
+  "name": "Loki's Affinity For Mischief",
+  "archetype": "Loki's Affinity For Mischief",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Agatha's Soul Cauldron",
+    "Arena of Glory",
+    "Blood Moon",
+    "Bloodstained Mire",
+    "Consign to Memory",
+    "Damping Sphere",
+    "Disruptor Flute",
+    "Emry, Lurker of the Loch",
+    "Ensnaring Bridge",
+    "Goblin Engineer",
+    "Goblin Welder",
+    "Great Furnace",
+    "Haywire Mite",
+    "Island",
+    "Kappa Cannoneer",
+    "Legion Extruder",
+    "Lightning Bolt",
+    "Loki, God of Mischief",
+    "Lotus Petal",
+    "Mishra's Bauble",
+    "Mountain",
+    "Mox Opal",
+    "Phyrexian Dragon Engine",
+    "Pinnacle Emissary",
+    "Pithing Needle",
+    "Scalding Tarn",
+    "Seat of the Synod",
+    "Sewer-veillance Cam",
+    "Skateboard",
+    "Swan Song",
+    "Thundering Falls",
+    "Torpor Orb",
+    "Twinshot Sniper",
+    "Urza's Bauble",
+    "Urza's Saga",
+    "Volcanic Island",
+    "Wooded Foothills"
+  ],
+  "event": "BLL 26-27 - Tappa 3 @ Planet Fun (Rovato, Italy)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91090&d=891792&f=LE",
+  "mainboard": [
+    {
+      "name": "Agatha's Soul Cauldron",
+      "count": 1
+    },
+    {
+      "name": "Arena of Glory",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 1
+    },
+    {
+      "name": "Emry, Lurker of the Loch",
+      "count": 4
+    },
+    {
+      "name": "Ensnaring Bridge",
+      "count": 1
+    },
+    {
+      "name": "Goblin Engineer",
+      "count": 4
+    },
+    {
+      "name": "Goblin Welder",
+      "count": 4
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Kappa Cannoneer",
+      "count": 1
+    },
+    {
+      "name": "Legion Extruder",
+      "count": 1
+    },
+    {
+      "name": "Loki, God of Mischief",
+      "count": 3
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 4
+    },
+    {
+      "name": "Phyrexian Dragon Engine",
+      "count": 1
+    },
+    {
+      "name": "Pinnacle Emissary",
+      "count": 2
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 3
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 1
+    },
+    {
+      "name": "Sewer-veillance Cam",
+      "count": 4
+    },
+    {
+      "name": "Skateboard",
+      "count": 1
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Urza's Bauble",
+      "count": 2
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 4
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 3
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Blood Moon",
+      "count": 2
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Damping Sphere",
+      "count": 1
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 2
+    },
+    {
+      "name": "Haywire Mite",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 2
+    },
+    {
+      "name": "Swan Song",
+      "count": 2
+    },
+    {
+      "name": "Torpor Orb",
+      "count": 1
+    },
+    {
+      "name": "Twinshot Sniper",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "2188692737da2e37",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 14,
+      "R": 11
+    },
+    "sourceCounts": {
+      "R": 7,
+      "U": 6,
+      "C": 4
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Urza's Saga",
+        "count": 4
+      },
+      {
+        "name": "Scalding Tarn",
+        "count": 3
+      },
+      {
+        "name": "Volcanic Island",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 28,
+      "totalCardCount": 28,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Kappa Cannoneer"
+}

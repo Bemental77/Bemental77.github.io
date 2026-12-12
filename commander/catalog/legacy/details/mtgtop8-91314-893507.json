@@ -1,0 +1,245 @@
+{
+  "id": "mtgtop8-91314-893507",
+  "format": "legacy",
+  "name": "Sneak Show",
+  "archetype": "Sneak Show",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Ancient Tomb",
+    "Atraxa, Grand Unifier",
+    "Brainstorm",
+    "Brotherhood's End",
+    "City of Traitors",
+    "Consign to Memory",
+    "Daze",
+    "Emrakul, the Aeons Torn",
+    "Flusterstorm",
+    "Force of Will",
+    "Fury",
+    "Ghost Vacuum",
+    "Griselbrand",
+    "Hexing Squelcher",
+    "Hullbreacher",
+    "Island",
+    "Lotus Petal",
+    "Magus of the Moon",
+    "Mistrise Village",
+    "Misty Rainforest",
+    "Mountain",
+    "Omniscience",
+    "Ponder",
+    "Prismari Charm",
+    "Scalding Tarn",
+    "Show and Tell",
+    "Simian Spirit Guide",
+    "Sneak Attack",
+    "Stock Up",
+    "Surgical Extraction",
+    "Thundering Falls",
+    "Volcanic Island"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91314&d=893507&f=LE",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 3
+    },
+    {
+      "name": "Atraxa, Grand Unifier",
+      "count": 4
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "City of Traitors",
+      "count": 2
+    },
+    {
+      "name": "Daze",
+      "count": 1
+    },
+    {
+      "name": "Emrakul, the Aeons Torn",
+      "count": 3
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 2
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Griselbrand",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Mistrise Village",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 2
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Omniscience",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Prismari Charm",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 4
+    },
+    {
+      "name": "Show and Tell",
+      "count": 4
+    },
+    {
+      "name": "Simian Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Sneak Attack",
+      "count": 4
+    },
+    {
+      "name": "Stock Up",
+      "count": 3
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 2
+    },
+    {
+      "name": "Brotherhood's End",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Fury",
+      "count": 1
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 2
+    },
+    {
+      "name": "Hexing Squelcher",
+      "count": 3
+    },
+    {
+      "name": "Hullbreacher",
+      "count": 1
+    },
+    {
+      "name": "Magus of the Moon",
+      "count": 2
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "8851827f33469c1c",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 4,
+      "W": 4,
+      "U": 34,
+      "B": 8,
+      "R": 6
+    },
+    "sourceCounts": {
+      "C": 5,
+      "U": 7,
+      "R": 5
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Scalding Tarn",
+        "count": 4
+      },
+      {
+        "name": "Ancient Tomb",
+        "count": 3
+      },
+      {
+        "name": "Volcanic Island",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Emrakul, the Aeons Torn"
+}

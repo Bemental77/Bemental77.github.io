@@ -1,0 +1,452 @@
+{
+  "id": "archidekt-9137913",
+  "format": "paupercommander",
+  "name": "pEDH Spellslinger Weenies",
+  "archetype": "pEDH Spellslinger Weenies",
+  "colors": [
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abraded Bluffs",
+    "Ancient Den",
+    "Arabella, Abandoned Doll",
+    "Battle Screech",
+    "Benevolent Bodyguard",
+    "Bitter Reunion",
+    "Brood Birthing",
+    "Charge of the Mites",
+    "Circuits Act",
+    "Clowning Around",
+    "Command Tower",
+    "Crashing Drawbridge",
+    "Crib Swap",
+    "Dark-Dweller Oracle",
+    "Darksteel Citadel",
+    "Dragon Fodder",
+    "Dwarven Mine",
+    "Empty the Warrens",
+    "Erebor Flamesmith",
+    "Firebrand Archer",
+    "Forbidden Friendship",
+    "Gather the Townsfolk",
+    "Genasi Enforcers",
+    "Generous Gift",
+    "Glimpse the Impossible",
+    "Gnawing Crescendo",
+    "Goblin Chirurgeon",
+    "Goblin Smuggler",
+    "Goblin Tunneler",
+    "Gold Myr",
+    "Grab the Prize",
+    "Great Furnace",
+    "Guttersnipe",
+    "Hissing Iguanar",
+    "Hordeling Outburst",
+    "Impact Tremors",
+    "Inspiring Overseer",
+    "Inviolability",
+    "Iron Myr",
+    "Kessig Flamebreather",
+    "Krenko's Command",
+    "Kuldotha Rebirth",
+    "Manakin",
+    "Massive Raid",
+    "Mob Justice",
+    "Molten Gatekeeper",
+    "Mountain",
+    "Ornithopter of Paradise",
+    "Outnumber",
+    "Pathmaker Initiate",
+    "Plains",
+    "Priest of Ancient Lore",
+    "Ragged Playmate",
+    "Raid Bombardment",
+    "Raise the Alarm",
+    "Ral's Reinforcements",
+    "Rally at the Hornburg",
+    "Reckless Impulse",
+    "Recruit the Worthy",
+    "Rootborn Defenses",
+    "Rousing of Souls",
+    "Rustvale Bridge",
+    "Satyr's Cunning",
+    "Slip On the Ring",
+    "Spirited Companion",
+    "Suture Priest",
+    "Thermo-Alchemist",
+    "Thraben Charm",
+    "Triplicate Spirits",
+    "Tuktuk Rubblefort",
+    "Unruly Catapult",
+    "Whispersilk Cloak",
+    "Wind-Scarred Crag",
+    "Witty Roastmaster",
+    "Wyrm's Crossing Patrol",
+    "Your Temple Is Under Attack"
+  ],
+  "event": "Archidekt",
+  "date": "2024-10-01",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/9137913",
+  "mainboard": [
+    {
+      "name": "Abraded Bluffs",
+      "count": 1
+    },
+    {
+      "name": "Ancient Den",
+      "count": 1
+    },
+    {
+      "name": "Battle Screech",
+      "count": 1
+    },
+    {
+      "name": "Benevolent Bodyguard",
+      "count": 1
+    },
+    {
+      "name": "Bitter Reunion",
+      "count": 1
+    },
+    {
+      "name": "Brood Birthing",
+      "count": 1
+    },
+    {
+      "name": "Charge of the Mites",
+      "count": 1
+    },
+    {
+      "name": "Circuits Act",
+      "count": 1
+    },
+    {
+      "name": "Clowning Around",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Crashing Drawbridge",
+      "count": 1
+    },
+    {
+      "name": "Crib Swap",
+      "count": 1
+    },
+    {
+      "name": "Dark-Dweller Oracle",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Dragon Fodder",
+      "count": 1
+    },
+    {
+      "name": "Dwarven Mine",
+      "count": 1
+    },
+    {
+      "name": "Empty the Warrens",
+      "count": 1
+    },
+    {
+      "name": "Erebor Flamesmith",
+      "count": 1
+    },
+    {
+      "name": "Firebrand Archer",
+      "count": 1
+    },
+    {
+      "name": "Forbidden Friendship",
+      "count": 1
+    },
+    {
+      "name": "Gather the Townsfolk",
+      "count": 1
+    },
+    {
+      "name": "Genasi Enforcers",
+      "count": 1
+    },
+    {
+      "name": "Generous Gift",
+      "count": 1
+    },
+    {
+      "name": "Glimpse the Impossible",
+      "count": 1
+    },
+    {
+      "name": "Gnawing Crescendo",
+      "count": 1
+    },
+    {
+      "name": "Goblin Chirurgeon",
+      "count": 1
+    },
+    {
+      "name": "Goblin Smuggler",
+      "count": 1
+    },
+    {
+      "name": "Goblin Tunneler",
+      "count": 1
+    },
+    {
+      "name": "Gold Myr",
+      "count": 1
+    },
+    {
+      "name": "Grab the Prize",
+      "count": 1
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "Guttersnipe",
+      "count": 1
+    },
+    {
+      "name": "Hissing Iguanar",
+      "count": 1
+    },
+    {
+      "name": "Hordeling Outburst",
+      "count": 1
+    },
+    {
+      "name": "Impact Tremors",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Overseer",
+      "count": 1
+    },
+    {
+      "name": "Inviolability",
+      "count": 1
+    },
+    {
+      "name": "Iron Myr",
+      "count": 1
+    },
+    {
+      "name": "Kessig Flamebreather",
+      "count": 1
+    },
+    {
+      "name": "Krenko's Command",
+      "count": 1
+    },
+    {
+      "name": "Kuldotha Rebirth",
+      "count": 1
+    },
+    {
+      "name": "Manakin",
+      "count": 1
+    },
+    {
+      "name": "Massive Raid",
+      "count": 1
+    },
+    {
+      "name": "Mob Justice",
+      "count": 1
+    },
+    {
+      "name": "Molten Gatekeeper",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 14
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Outnumber",
+      "count": 1
+    },
+    {
+      "name": "Pathmaker Initiate",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 12
+    },
+    {
+      "name": "Priest of Ancient Lore",
+      "count": 1
+    },
+    {
+      "name": "Ragged Playmate",
+      "count": 1
+    },
+    {
+      "name": "Raid Bombardment",
+      "count": 1
+    },
+    {
+      "name": "Raise the Alarm",
+      "count": 1
+    },
+    {
+      "name": "Ral's Reinforcements",
+      "count": 1
+    },
+    {
+      "name": "Rally at the Hornburg",
+      "count": 1
+    },
+    {
+      "name": "Reckless Impulse",
+      "count": 1
+    },
+    {
+      "name": "Recruit the Worthy",
+      "count": 1
+    },
+    {
+      "name": "Rootborn Defenses",
+      "count": 1
+    },
+    {
+      "name": "Rousing of Souls",
+      "count": 1
+    },
+    {
+      "name": "Rustvale Bridge",
+      "count": 1
+    },
+    {
+      "name": "Satyr's Cunning",
+      "count": 1
+    },
+    {
+      "name": "Slip On the Ring",
+      "count": 1
+    },
+    {
+      "name": "Spirited Companion",
+      "count": 1
+    },
+    {
+      "name": "Suture Priest",
+      "count": 1
+    },
+    {
+      "name": "Thermo-Alchemist",
+      "count": 1
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 1
+    },
+    {
+      "name": "Triplicate Spirits",
+      "count": 1
+    },
+    {
+      "name": "Tuktuk Rubblefort",
+      "count": 1
+    },
+    {
+      "name": "Unruly Catapult",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Wind-Scarred Crag",
+      "count": 1
+    },
+    {
+      "name": "Witty Roastmaster",
+      "count": 1
+    },
+    {
+      "name": "Wyrm's Crossing Patrol",
+      "count": 1
+    },
+    {
+      "name": "Your Temple Is Under Attack",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Arabella, Abandoned Doll",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by TazriOP"
+  ],
+  "hash": "5179a42a57303280",
+  "viewCount": 2651,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 23,
+      "R": 40
+    },
+    "sourceCounts": {
+      "R": 19,
+      "W": 16,
+      "C": 1
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 14
+      },
+      {
+        "name": "Plains",
+        "count": 12
+      },
+      {
+        "name": "Abraded Bluffs",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 75,
+      "totalCardCount": 75,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Triplicate Spirits"
+}

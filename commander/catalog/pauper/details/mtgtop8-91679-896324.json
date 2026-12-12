@@ -1,0 +1,214 @@
+{
+  "id": "mtgtop8-91679-896324",
+  "format": "pauper",
+  "name": "Sneaky Gates",
+  "archetype": "Sneaky Gates",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Basilisk Gate",
+    "Breath Weapon",
+    "Call Damage Control",
+    "Citadel Gate",
+    "Cliffgate",
+    "Dust to Dust",
+    "Electrickery",
+    "Faithless Looting",
+    "Flaring Pain",
+    "Guardian of the Guildpact",
+    "Journey to Nowhere",
+    "Lunarch Veteran",
+    "Malevolent Rumble",
+    "Manor Gate",
+    "Melded Moxite",
+    "Mountain",
+    "Outlaw Medic",
+    "Plains",
+    "Prismatic Strands",
+    "Pursue the Past",
+    "Pyroblast",
+    "Sacred Cat",
+    "Sneaky Snacker",
+    "Stormshriek Feral",
+    "Thraben Charm"
+  ],
+  "event": "PauperNATION @ Lyon (France)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91679&d=896324&f=PAU",
+  "mainboard": [
+    {
+      "name": "Basilisk Gate",
+      "count": 4
+    },
+    {
+      "name": "Call Damage Control",
+      "count": 1
+    },
+    {
+      "name": "Citadel Gate",
+      "count": 4
+    },
+    {
+      "name": "Cliffgate",
+      "count": 4
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 4
+    },
+    {
+      "name": "Journey to Nowhere",
+      "count": 3
+    },
+    {
+      "name": "Lunarch Veteran",
+      "count": 3
+    },
+    {
+      "name": "Malevolent Rumble",
+      "count": 4
+    },
+    {
+      "name": "Manor Gate",
+      "count": 2
+    },
+    {
+      "name": "Melded Moxite",
+      "count": 2
+    },
+    {
+      "name": "Mountain",
+      "count": 3
+    },
+    {
+      "name": "Outlaw Medic",
+      "count": 3
+    },
+    {
+      "name": "Plains",
+      "count": 4
+    },
+    {
+      "name": "Prismatic Strands",
+      "count": 4
+    },
+    {
+      "name": "Pursue the Past",
+      "count": 4
+    },
+    {
+      "name": "Sacred Cat",
+      "count": 4
+    },
+    {
+      "name": "Sneaky Snacker",
+      "count": 4
+    },
+    {
+      "name": "Stormshriek Feral",
+      "count": 1
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Breath Weapon",
+      "count": 2
+    },
+    {
+      "name": "Call Damage Control",
+      "count": 1
+    },
+    {
+      "name": "Dust to Dust",
+      "count": 3
+    },
+    {
+      "name": "Electrickery",
+      "count": 2
+    },
+    {
+      "name": "Flaring Pain",
+      "count": 1
+    },
+    {
+      "name": "Guardian of the Guildpact",
+      "count": 2
+    },
+    {
+      "name": "Pyroblast",
+      "count": 2
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "c9b4c02fd3d055e7",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 5,
+      "R": 12,
+      "W": 23,
+      "U": 4,
+      "B": 4
+    },
+    "sourceCounts": {
+      "C": 4,
+      "R": 3,
+      "W": 4
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "C",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Basilisk Gate",
+        "count": 4
+      },
+      {
+        "name": "Citadel Gate",
+        "count": 4
+      },
+      {
+        "name": "Cliffgate",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Stormshriek Feral"
+}

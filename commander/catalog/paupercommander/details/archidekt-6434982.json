@@ -1,0 +1,379 @@
+{
+  "id": "archidekt-6434982",
+  "format": "paupercommander",
+  "name": "Mono Green Turbo Fog!",
+  "archetype": "Mono Green Turbo Fog!",
+  "colors": [
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Arboreal Grazer",
+    "Arcane Signet",
+    "Beneath the Sands",
+    "Blunt the Assault",
+    "Broken Bond",
+    "Caravan Vigil",
+    "Commencement of Festivities",
+    "Crowned Ceratok",
+    "Cultivate",
+    "Dawntreader Elk",
+    "Defend the Hearth",
+    "Diligent Farmhand",
+    "Druid of the Emerald Grove",
+    "Duskshell Crawler",
+    "Edge of Autumn",
+    "Elven Farsight",
+    "Elvish Rejuvenator",
+    "Elvish Visionary",
+    "Explore",
+    "Far Wanderings",
+    "Farhaven Elf",
+    "Fertilid",
+    "Fertilid's Favor",
+    "Fog",
+    "Forest",
+    "Greater Tanuki",
+    "Grow from the Ashes",
+    "Harrow",
+    "Haze Frog",
+    "Haze of Pollen",
+    "Khalni Heart Expedition",
+    "Kodama's Reach",
+    "Llanowar Scout",
+    "Llanowar Visionary",
+    "Longshot Squad",
+    "Lull",
+    "Masked Vandal",
+    "Moment's Peace",
+    "Natural Connection",
+    "Nylea's Forerunner",
+    "Omen of the Hunt",
+    "Owlbear",
+    "Path to the Festival",
+    "Pause for Reflection",
+    "Pridemalkin",
+    "Rampant Growth",
+    "Respite",
+    "Root Snare",
+    "Sakura-Tribe Elder",
+    "Search for Tomorrow",
+    "Skyscanner",
+    "Snake Umbra",
+    "Spore Frog",
+    "Springbloom Druid",
+    "Tendril of the Mycotyrant",
+    "Territorial Scythecat",
+    "Tuskguard Captain",
+    "Ulamog's Crusher",
+    "Utopia Sprawl",
+    "Wayfarer's Bauble",
+    "Whispersilk Cloak",
+    "Wild Growth",
+    "Wood Elves",
+    "Yavimaya Elder"
+  ],
+  "event": "Archidekt",
+  "date": "2024-01-16",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/6434982",
+  "mainboard": [
+    {
+      "name": "Arboreal Grazer",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Beneath the Sands",
+      "count": 1
+    },
+    {
+      "name": "Blunt the Assault",
+      "count": 1
+    },
+    {
+      "name": "Broken Bond",
+      "count": 1
+    },
+    {
+      "name": "Caravan Vigil",
+      "count": 1
+    },
+    {
+      "name": "Commencement of Festivities",
+      "count": 1
+    },
+    {
+      "name": "Crowned Ceratok",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Dawntreader Elk",
+      "count": 1
+    },
+    {
+      "name": "Defend the Hearth",
+      "count": 1
+    },
+    {
+      "name": "Diligent Farmhand",
+      "count": 1
+    },
+    {
+      "name": "Druid of the Emerald Grove",
+      "count": 1
+    },
+    {
+      "name": "Duskshell Crawler",
+      "count": 1
+    },
+    {
+      "name": "Edge of Autumn",
+      "count": 1
+    },
+    {
+      "name": "Elven Farsight",
+      "count": 1
+    },
+    {
+      "name": "Elvish Rejuvenator",
+      "count": 1
+    },
+    {
+      "name": "Elvish Visionary",
+      "count": 1
+    },
+    {
+      "name": "Explore",
+      "count": 1
+    },
+    {
+      "name": "Far Wanderings",
+      "count": 1
+    },
+    {
+      "name": "Farhaven Elf",
+      "count": 1
+    },
+    {
+      "name": "Fertilid",
+      "count": 1
+    },
+    {
+      "name": "Fertilid's Favor",
+      "count": 1
+    },
+    {
+      "name": "Fog",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 37
+    },
+    {
+      "name": "Greater Tanuki",
+      "count": 1
+    },
+    {
+      "name": "Grow from the Ashes",
+      "count": 1
+    },
+    {
+      "name": "Harrow",
+      "count": 1
+    },
+    {
+      "name": "Haze Frog",
+      "count": 1
+    },
+    {
+      "name": "Haze of Pollen",
+      "count": 1
+    },
+    {
+      "name": "Khalni Heart Expedition",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Scout",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Visionary",
+      "count": 1
+    },
+    {
+      "name": "Longshot Squad",
+      "count": 1
+    },
+    {
+      "name": "Lull",
+      "count": 1
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 1
+    },
+    {
+      "name": "Moment's Peace",
+      "count": 1
+    },
+    {
+      "name": "Natural Connection",
+      "count": 1
+    },
+    {
+      "name": "Nylea's Forerunner",
+      "count": 1
+    },
+    {
+      "name": "Omen of the Hunt",
+      "count": 1
+    },
+    {
+      "name": "Owlbear",
+      "count": 1
+    },
+    {
+      "name": "Path to the Festival",
+      "count": 1
+    },
+    {
+      "name": "Pause for Reflection",
+      "count": 1
+    },
+    {
+      "name": "Pridemalkin",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Respite",
+      "count": 1
+    },
+    {
+      "name": "Root Snare",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Search for Tomorrow",
+      "count": 1
+    },
+    {
+      "name": "Skyscanner",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Spore Frog",
+      "count": 1
+    },
+    {
+      "name": "Springbloom Druid",
+      "count": 1
+    },
+    {
+      "name": "Territorial Scythecat",
+      "count": 1
+    },
+    {
+      "name": "Tuskguard Captain",
+      "count": 1
+    },
+    {
+      "name": "Ulamog's Crusher",
+      "count": 1
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    },
+    {
+      "name": "Wood Elves",
+      "count": 1
+    },
+    {
+      "name": "Yavimaya Elder",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Tendril of the Mycotyrant",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by BathroomBrewsMTG"
+  ],
+  "hash": "49be9cfb11237da3",
+  "viewCount": 1587,
+  "manaProfile": {
+    "colors": [
+      "G"
+    ],
+    "pipCounts": {
+      "G": 61
+    },
+    "sourceCounts": {
+      "G": 37
+    },
+    "landCount": 37,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 37
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 63,
+      "totalCardCount": 63,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ulamog's Crusher"
+}

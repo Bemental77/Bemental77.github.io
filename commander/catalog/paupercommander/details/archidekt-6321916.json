@@ -1,0 +1,425 @@
+{
+  "id": "archidekt-6321916",
+  "format": "paupercommander",
+  "name": "I saw the sun",
+  "archetype": "I saw the sun",
+  "colors": [
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Acrobatic Maneuver",
+    "Altar of the Pantheon",
+    "Angelic Gift",
+    "Anointer Priest",
+    "Answered Prayers",
+    "Auramancer",
+    "Basilica Shepherd",
+    "Beskir Shieldmate",
+    "Captain's Call",
+    "Celestial Unicorn",
+    "Charge of the Mites",
+    "Cho-Manno's Blessing",
+    "Cloudshift",
+    "Crib Swap",
+    "Dawnbringer Cleric",
+    "Daxos, Blessed by the Sun",
+    "Daysquad Marshal",
+    "Disenchant",
+    "Doomed Traveler",
+    "Dreadful Apathy",
+    "Ephemerate",
+    "Flaming Fist Officer",
+    "Flicker of Fate",
+    "Generous Gift",
+    "Healer's Hawk",
+    "Helpful Hunter",
+    "Hinterland Sanctifier",
+    "Holy Day",
+    "Hunted Witness",
+    "Hyena Umbra",
+    "Impassioned Orator",
+    "Inspiring Overseer",
+    "Kabira Crossroads",
+    "Kor Cartographer",
+    "Kor Celebrant",
+    "Kor Skyfisher",
+    "Light of Hope",
+    "Lunarch Veteran",
+    "Mana Tithe",
+    "Marble Diamond",
+    "Nahiri's Binding",
+    "Ninth Bridge Patrol",
+    "Omen of the Sun",
+    "Pacifism",
+    "Pegasus Guardian",
+    "Plains",
+    "Priest of Ancient Lore",
+    "Pristine Talisman",
+    "Radiant Fountain",
+    "Rambunctious Mutt",
+    "Razor Golem",
+    "Recruit the Worthy",
+    "Recruitment Drive",
+    "Recumbent Bliss",
+    "Reprobation",
+    "Revitalize",
+    "Revoke Privileges",
+    "Sandstone Bridge",
+    "Settle Beyond Reality",
+    "Shelter",
+    "Soul Warden",
+    "Soul's Attendant",
+    "Soul-Strike Technique",
+    "Spirited Companion",
+    "Survival Cache",
+    "Suture Priest",
+    "The Fair Basilica",
+    "Tinker's Tote",
+    "Trapped in the Tower",
+    "Valor of the Worthy",
+    "You're Confronted by Robbers"
+  ],
+  "event": "Archidekt",
+  "date": "2025-10-04",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/6321916",
+  "mainboard": [
+    {
+      "name": "Acrobatic Maneuver",
+      "count": 1
+    },
+    {
+      "name": "Altar of the Pantheon",
+      "count": 1
+    },
+    {
+      "name": "Angelic Gift",
+      "count": 1
+    },
+    {
+      "name": "Anointer Priest",
+      "count": 1
+    },
+    {
+      "name": "Answered Prayers",
+      "count": 1
+    },
+    {
+      "name": "Auramancer",
+      "count": 1
+    },
+    {
+      "name": "Basilica Shepherd",
+      "count": 1
+    },
+    {
+      "name": "Beskir Shieldmate",
+      "count": 1
+    },
+    {
+      "name": "Captain's Call",
+      "count": 1
+    },
+    {
+      "name": "Celestial Unicorn",
+      "count": 1
+    },
+    {
+      "name": "Charge of the Mites",
+      "count": 1
+    },
+    {
+      "name": "Cho-Manno's Blessing",
+      "count": 1
+    },
+    {
+      "name": "Cloudshift",
+      "count": 1
+    },
+    {
+      "name": "Crib Swap",
+      "count": 1
+    },
+    {
+      "name": "Dawnbringer Cleric",
+      "count": 1
+    },
+    {
+      "name": "Daysquad Marshal",
+      "count": 1
+    },
+    {
+      "name": "Disenchant",
+      "count": 1
+    },
+    {
+      "name": "Doomed Traveler",
+      "count": 1
+    },
+    {
+      "name": "Dreadful Apathy",
+      "count": 1
+    },
+    {
+      "name": "Ephemerate",
+      "count": 1
+    },
+    {
+      "name": "Flaming Fist Officer",
+      "count": 1
+    },
+    {
+      "name": "Flicker of Fate",
+      "count": 1
+    },
+    {
+      "name": "Generous Gift",
+      "count": 1
+    },
+    {
+      "name": "Healer's Hawk",
+      "count": 1
+    },
+    {
+      "name": "Helpful Hunter",
+      "count": 1
+    },
+    {
+      "name": "Hinterland Sanctifier",
+      "count": 1
+    },
+    {
+      "name": "Holy Day",
+      "count": 1
+    },
+    {
+      "name": "Hunted Witness",
+      "count": 1
+    },
+    {
+      "name": "Hyena Umbra",
+      "count": 1
+    },
+    {
+      "name": "Impassioned Orator",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Overseer",
+      "count": 1
+    },
+    {
+      "name": "Kabira Crossroads",
+      "count": 1
+    },
+    {
+      "name": "Kor Cartographer",
+      "count": 1
+    },
+    {
+      "name": "Kor Celebrant",
+      "count": 1
+    },
+    {
+      "name": "Kor Skyfisher",
+      "count": 1
+    },
+    {
+      "name": "Light of Hope",
+      "count": 1
+    },
+    {
+      "name": "Lunarch Veteran",
+      "count": 1
+    },
+    {
+      "name": "Mana Tithe",
+      "count": 1
+    },
+    {
+      "name": "Marble Diamond",
+      "count": 1
+    },
+    {
+      "name": "Nahiri's Binding",
+      "count": 1
+    },
+    {
+      "name": "Ninth Bridge Patrol",
+      "count": 1
+    },
+    {
+      "name": "Omen of the Sun",
+      "count": 1
+    },
+    {
+      "name": "Pacifism",
+      "count": 1
+    },
+    {
+      "name": "Pegasus Guardian",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 30
+    },
+    {
+      "name": "Priest of Ancient Lore",
+      "count": 1
+    },
+    {
+      "name": "Pristine Talisman",
+      "count": 1
+    },
+    {
+      "name": "Radiant Fountain",
+      "count": 1
+    },
+    {
+      "name": "Rambunctious Mutt",
+      "count": 1
+    },
+    {
+      "name": "Razor Golem",
+      "count": 1
+    },
+    {
+      "name": "Recruit the Worthy",
+      "count": 1
+    },
+    {
+      "name": "Recruitment Drive",
+      "count": 1
+    },
+    {
+      "name": "Recumbent Bliss",
+      "count": 1
+    },
+    {
+      "name": "Reprobation",
+      "count": 1
+    },
+    {
+      "name": "Revitalize",
+      "count": 1
+    },
+    {
+      "name": "Revoke Privileges",
+      "count": 1
+    },
+    {
+      "name": "Sandstone Bridge",
+      "count": 1
+    },
+    {
+      "name": "Settle Beyond Reality",
+      "count": 1
+    },
+    {
+      "name": "Shelter",
+      "count": 1
+    },
+    {
+      "name": "Soul Warden",
+      "count": 1
+    },
+    {
+      "name": "Soul-Strike Technique",
+      "count": 1
+    },
+    {
+      "name": "Soul's Attendant",
+      "count": 1
+    },
+    {
+      "name": "Spirited Companion",
+      "count": 1
+    },
+    {
+      "name": "Survival Cache",
+      "count": 1
+    },
+    {
+      "name": "Suture Priest",
+      "count": 1
+    },
+    {
+      "name": "The Fair Basilica",
+      "count": 1
+    },
+    {
+      "name": "Tinker's Tote",
+      "count": 1
+    },
+    {
+      "name": "Trapped in the Tower",
+      "count": 1
+    },
+    {
+      "name": "Valor of the Worthy",
+      "count": 1
+    },
+    {
+      "name": "You're Confronted by Robbers",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Daxos, Blessed by the Sun",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Lifegain",
+    "Tokens",
+    "by schnuppepuppe"
+  ],
+  "hash": "9f67e8288b8ee844",
+  "viewCount": 980,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 67
+    },
+    "sourceCounts": {
+      "W": 33,
+      "C": 1
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 30
+      },
+      {
+        "name": "Kabira Crossroads",
+        "count": 1
+      },
+      {
+        "name": "Radiant Fountain",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 70,
+      "totalCardCount": 70,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Pegasus Guardian"
+}

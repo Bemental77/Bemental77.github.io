@@ -1,0 +1,473 @@
+{
+  "id": "archidekt-4165829",
+  "format": "paupercommander",
+  "name": "Angel of Vitality PEDH",
+  "archetype": "Angel of Vitality PEDH",
+  "colors": [
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Acrobatic Maneuver",
+    "Ajani's Mantra",
+    "Amorphous Axe",
+    "Angel of Mercy",
+    "Angel of Vitality",
+    "Answered Prayers",
+    "Arcbound Mouser",
+    "Awe Strike",
+    "Bartered Cow",
+    "Blessed Wine",
+    "Celestial Unicorn",
+    "Chaplain's Blessing",
+    "Children of Korlis",
+    "Congregate",
+    "Darksteel Axe",
+    "Dawnbringer Cleric",
+    "Dawning Angel",
+    "Dazzling Reflection",
+    "Deadly Riposte",
+    "Desert of the True",
+    "Divine Offering",
+    "Doomskar Oracle",
+    "Drifting Meadow",
+    "Dwarven Priest",
+    "Elgaud Inquisitor",
+    "Environmental Sciences",
+    "Exile",
+    "Faith's Fetters",
+    "Filigree Familiar",
+    "Gingerbrute",
+    "Gleam of Resistance",
+    "Healer's Hawk",
+    "Healing Hands",
+    "Heron of Hope",
+    "Idyllic Grange",
+    "Impassioned Orator",
+    "Implement of Improvement",
+    "Inspiring Overseer",
+    "Kabira Crossroads",
+    "Kor Celebrant",
+    "Leonin Elder",
+    "Light of Hope",
+    "Lunarch Veteran",
+    "Mana Tithe",
+    "Narrow Escape",
+    "Obscura Storefront",
+    "Omen of the Sun",
+    "Paladin of the Bloodstained",
+    "Pegasus Guardian",
+    "Pious Interdiction",
+    "Pious Warrior",
+    "Plains",
+    "Priest of Ancient Lore",
+    "Pristine Talisman",
+    "Radiant Fountain",
+    "Recumbent Bliss",
+    "Renewed Faith",
+    "Rest for the Weary",
+    "Revitalize",
+    "Reviving Dose",
+    "Ritual of Rejuvenation",
+    "Scroll of Avacyn",
+    "Secluded Steppe",
+    "Second Thoughts",
+    "Seraph Sanctuary",
+    "Seraph of Dawn",
+    "Shepherd of Heroes",
+    "Soul Warden",
+    "Soul's Attendant",
+    "Soul's Grace",
+    "Student of Ojutai",
+    "Study Hall",
+    "Sun's Bounty",
+    "Sunbeam Spellbomb",
+    "Sunblade Samurai",
+    "Suture Priest",
+    "The Fair Basilica",
+    "Triumphant Surge",
+    "Union of the Third Path",
+    "War Report",
+    "Whispersilk Cloak"
+  ],
+  "event": "Archidekt",
+  "date": "2023-03-16",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4165829",
+  "mainboard": [
+    {
+      "name": "Acrobatic Maneuver",
+      "count": 1
+    },
+    {
+      "name": "Ajani's Mantra",
+      "count": 1
+    },
+    {
+      "name": "Amorphous Axe",
+      "count": 1
+    },
+    {
+      "name": "Angel of Mercy",
+      "count": 1
+    },
+    {
+      "name": "Answered Prayers",
+      "count": 1
+    },
+    {
+      "name": "Arcbound Mouser",
+      "count": 1
+    },
+    {
+      "name": "Awe Strike",
+      "count": 1
+    },
+    {
+      "name": "Bartered Cow",
+      "count": 1
+    },
+    {
+      "name": "Blessed Wine",
+      "count": 1
+    },
+    {
+      "name": "Celestial Unicorn",
+      "count": 1
+    },
+    {
+      "name": "Chaplain's Blessing",
+      "count": 1
+    },
+    {
+      "name": "Children of Korlis",
+      "count": 1
+    },
+    {
+      "name": "Congregate",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Axe",
+      "count": 1
+    },
+    {
+      "name": "Dawnbringer Cleric",
+      "count": 1
+    },
+    {
+      "name": "Dawning Angel",
+      "count": 1
+    },
+    {
+      "name": "Dazzling Reflection",
+      "count": 1
+    },
+    {
+      "name": "Deadly Riposte",
+      "count": 1
+    },
+    {
+      "name": "Desert of the True",
+      "count": 1
+    },
+    {
+      "name": "Divine Offering",
+      "count": 1
+    },
+    {
+      "name": "Doomskar Oracle",
+      "count": 1
+    },
+    {
+      "name": "Drifting Meadow",
+      "count": 1
+    },
+    {
+      "name": "Dwarven Priest",
+      "count": 1
+    },
+    {
+      "name": "Elgaud Inquisitor",
+      "count": 1
+    },
+    {
+      "name": "Environmental Sciences",
+      "count": 1
+    },
+    {
+      "name": "Exile",
+      "count": 1
+    },
+    {
+      "name": "Faith's Fetters",
+      "count": 1
+    },
+    {
+      "name": "Filigree Familiar",
+      "count": 1
+    },
+    {
+      "name": "Gingerbrute",
+      "count": 1
+    },
+    {
+      "name": "Gleam of Resistance",
+      "count": 1
+    },
+    {
+      "name": "Healer's Hawk",
+      "count": 1
+    },
+    {
+      "name": "Healing Hands",
+      "count": 1
+    },
+    {
+      "name": "Heron of Hope",
+      "count": 1
+    },
+    {
+      "name": "Idyllic Grange",
+      "count": 1
+    },
+    {
+      "name": "Impassioned Orator",
+      "count": 1
+    },
+    {
+      "name": "Implement of Improvement",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Overseer",
+      "count": 1
+    },
+    {
+      "name": "Kabira Crossroads",
+      "count": 1
+    },
+    {
+      "name": "Kor Celebrant",
+      "count": 1
+    },
+    {
+      "name": "Leonin Elder",
+      "count": 1
+    },
+    {
+      "name": "Light of Hope",
+      "count": 1
+    },
+    {
+      "name": "Lunarch Veteran",
+      "count": 1
+    },
+    {
+      "name": "Mana Tithe",
+      "count": 1
+    },
+    {
+      "name": "Narrow Escape",
+      "count": 1
+    },
+    {
+      "name": "Obscura Storefront",
+      "count": 1
+    },
+    {
+      "name": "Omen of the Sun",
+      "count": 1
+    },
+    {
+      "name": "Paladin of the Bloodstained",
+      "count": 1
+    },
+    {
+      "name": "Pegasus Guardian",
+      "count": 1
+    },
+    {
+      "name": "Pious Interdiction",
+      "count": 1
+    },
+    {
+      "name": "Pious Warrior",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 20
+    },
+    {
+      "name": "Priest of Ancient Lore",
+      "count": 1
+    },
+    {
+      "name": "Pristine Talisman",
+      "count": 1
+    },
+    {
+      "name": "Radiant Fountain",
+      "count": 1
+    },
+    {
+      "name": "Recumbent Bliss",
+      "count": 1
+    },
+    {
+      "name": "Renewed Faith",
+      "count": 1
+    },
+    {
+      "name": "Rest for the Weary",
+      "count": 1
+    },
+    {
+      "name": "Revitalize",
+      "count": 1
+    },
+    {
+      "name": "Reviving Dose",
+      "count": 1
+    },
+    {
+      "name": "Ritual of Rejuvenation",
+      "count": 1
+    },
+    {
+      "name": "Scroll of Avacyn",
+      "count": 1
+    },
+    {
+      "name": "Secluded Steppe",
+      "count": 1
+    },
+    {
+      "name": "Second Thoughts",
+      "count": 1
+    },
+    {
+      "name": "Seraph of Dawn",
+      "count": 1
+    },
+    {
+      "name": "Seraph Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Shepherd of Heroes",
+      "count": 1
+    },
+    {
+      "name": "Soul Warden",
+      "count": 1
+    },
+    {
+      "name": "Soul's Attendant",
+      "count": 1
+    },
+    {
+      "name": "Soul's Grace",
+      "count": 1
+    },
+    {
+      "name": "Student of Ojutai",
+      "count": 1
+    },
+    {
+      "name": "Study Hall",
+      "count": 1
+    },
+    {
+      "name": "Sun's Bounty",
+      "count": 1
+    },
+    {
+      "name": "Sunbeam Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Sunblade Samurai",
+      "count": 1
+    },
+    {
+      "name": "Suture Priest",
+      "count": 1
+    },
+    {
+      "name": "The Fair Basilica",
+      "count": 1
+    },
+    {
+      "name": "Triumphant Surge",
+      "count": 1
+    },
+    {
+      "name": "Union of the Third Path",
+      "count": 1
+    },
+    {
+      "name": "War Report",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Angel of Vitality",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Mulperto"
+  ],
+  "hash": "503b6b95e6a7f3a2",
+  "viewCount": 2027,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 62
+    },
+    "sourceCounts": {
+      "W": 26,
+      "C": 2
+    },
+    "landCount": 30,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 20
+      },
+      {
+        "name": "Desert of the True",
+        "count": 1
+      },
+      {
+        "name": "Drifting Meadow",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 80,
+      "totalCardCount": 80,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Pegasus Guardian"
+}

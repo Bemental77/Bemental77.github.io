@@ -1,0 +1,227 @@
+{
+  "id": "mtgtop8-91396-894145",
+  "format": "modern",
+  "name": "Tron",
+  "archetype": "Tron",
+  "colors": [
+    "B",
+    "C"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "All Is Dust",
+    "Chalice of the Void",
+    "Cityscape Leveler",
+    "Devourer of Destiny",
+    "Dismember",
+    "Disruptor Flute",
+    "Eldrazi Temple",
+    "Engineered Explosives",
+    "Ensnaring Bridge",
+    "Expedition Map",
+    "Glaring Fleshraker",
+    "Karn, the Great Creator",
+    "Kozilek's Command",
+    "Liquimetal Coating",
+    "Mind Stone",
+    "Relic of Progenitus",
+    "Sire of Seven Deaths",
+    "Swamp",
+    "Thought-Knot Seer",
+    "Tormod's Crypt",
+    "Torpor Orb",
+    "Trinisphere",
+    "Ugin's Labyrinth",
+    "Ugin, Eye of the Storms",
+    "Ulamog, the Ceaseless Hunger",
+    "Urza's Mine",
+    "Urza's Power Plant",
+    "Urza's Tower",
+    "Vexing Bauble",
+    "Walking Ballista",
+    "Warping Wail"
+  ],
+  "event": "Urza Series @ Mages d'Urza (Eysines, France)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91396&d=894145&f=MO",
+  "mainboard": [
+    {
+      "name": "All Is Dust",
+      "count": 1
+    },
+    {
+      "name": "Chalice of the Void",
+      "count": 2
+    },
+    {
+      "name": "Devourer of Destiny",
+      "count": 4
+    },
+    {
+      "name": "Dismember",
+      "count": 2
+    },
+    {
+      "name": "Eldrazi Temple",
+      "count": 4
+    },
+    {
+      "name": "Expedition Map",
+      "count": 4
+    },
+    {
+      "name": "Glaring Fleshraker",
+      "count": 4
+    },
+    {
+      "name": "Karn, the Great Creator",
+      "count": 4
+    },
+    {
+      "name": "Kozilek's Command",
+      "count": 4
+    },
+    {
+      "name": "Mind Stone",
+      "count": 3
+    },
+    {
+      "name": "Sire of Seven Deaths",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 2
+    },
+    {
+      "name": "Thought-Knot Seer",
+      "count": 4
+    },
+    {
+      "name": "Ugin, Eye of the Storms",
+      "count": 3
+    },
+    {
+      "name": "Ugin's Labyrinth",
+      "count": 4
+    },
+    {
+      "name": "Ulamog, the Ceaseless Hunger",
+      "count": 1
+    },
+    {
+      "name": "Urza's Mine",
+      "count": 4
+    },
+    {
+      "name": "Urza's Power Plant",
+      "count": 4
+    },
+    {
+      "name": "Urza's Tower",
+      "count": 4
+    },
+    {
+      "name": "Warping Wail",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Chalice of the Void",
+      "count": 1
+    },
+    {
+      "name": "Cityscape Leveler",
+      "count": 1
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 3
+    },
+    {
+      "name": "Engineered Explosives",
+      "count": 1
+    },
+    {
+      "name": "Ensnaring Bridge",
+      "count": 1
+    },
+    {
+      "name": "Liquimetal Coating",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    },
+    {
+      "name": "Torpor Orb",
+      "count": 1
+    },
+    {
+      "name": "Trinisphere",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 2
+    },
+    {
+      "name": "Walking Ballista",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "c3951620030c5ba8",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C"
+    ],
+    "pipCounts": {
+      "C": 25,
+      "B": 4
+    },
+    "sourceCounts": {
+      "C": 20,
+      "B": 2
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Eldrazi Temple",
+        "count": 4
+      },
+      {
+        "name": "Ugin's Labyrinth",
+        "count": 4
+      },
+      {
+        "name": "Urza's Mine",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ulamog, the Ceaseless Hunger"
+}

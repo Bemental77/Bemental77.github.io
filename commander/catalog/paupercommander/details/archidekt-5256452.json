@@ -1,0 +1,454 @@
+{
+  "id": "archidekt-5256452",
+  "format": "paupercommander",
+  "name": "Obyra, Dreaming Duelist",
+  "archetype": "Obyra, Dreaming Duelist",
+  "colors": [
+    "B",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aether Spellbomb",
+    "Arcane Denial",
+    "Arcane Signet",
+    "Ashenmoor Cohort",
+    "Barrow Naughty",
+    "Blitz Leech",
+    "Bojuka Bog",
+    "Bone Splinters",
+    "Briarberry Cohort",
+    "Charcoal Diamond",
+    "Cloud Sprite",
+    "Cloud of Faeries",
+    "Command Tower",
+    "Consider",
+    "Counterspell",
+    "Dark Ritual",
+    "Deathgreeter",
+    "Deep Analysis",
+    "Dewdrop Spy",
+    "Dimir Aqueduct",
+    "Dimir Signet",
+    "Diregraf Scavenger",
+    "Disentomb",
+    "Distant Melody",
+    "Dramatic Reversal",
+    "Dread Return",
+    "Dream Thief",
+    "Dreamspoiler Witches",
+    "Drown in Sorrow",
+    "Eye Collector",
+    "Faerie Duelist",
+    "Faerie Invaders",
+    "Faerie Macabre",
+    "Faerie Seer",
+    "Fell Horseman",
+    "Fellwar Stone",
+    "Final-Sting Faerie",
+    "Flitting Guerrilla",
+    "Flood of Recollection",
+    "Frantic Search",
+    "Island",
+    "Keep Watch",
+    "Latchkey Faerie",
+    "Looter il-Kor",
+    "Mind Stone",
+    "Mob",
+    "Mocking Sprite",
+    "Mortuary Mire",
+    "Murder",
+    "Negate",
+    "Nightshade Stinger",
+    "Obyra's Attendants",
+    "Obyra, Dreaming Duelist",
+    "Oona's Gatewarden",
+    "Opt",
+    "Path of Ancestry",
+    "Pestermite",
+    "Repulse",
+    "Run Away Together",
+    "Sentinels of Glen Elendra",
+    "Sky Diamond",
+    "Snap",
+    "Spellstutter Sprite",
+    "Stingblade Assassin",
+    "Swamp",
+    "Terramorphic Expanse",
+    "Thieving Sprite",
+    "Thorn of the Black Rose",
+    "Thriving Isle",
+    "Thriving Moor",
+    "Tome Raider",
+    "Tragic Slip",
+    "Trespasser's Curse",
+    "Village Rites",
+    "Wayfarer's Bauble",
+    "Winter Eladrin",
+    "Witch's Cottage"
+  ],
+  "event": "Archidekt",
+  "date": "2023-11-18",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5256452",
+  "mainboard": [
+    {
+      "name": "Aether Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ashenmoor Cohort",
+      "count": 1
+    },
+    {
+      "name": "Barrow Naughty",
+      "count": 1
+    },
+    {
+      "name": "Blitz Leech",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bone Splinters",
+      "count": 1
+    },
+    {
+      "name": "Briarberry Cohort",
+      "count": 1
+    },
+    {
+      "name": "Charcoal Diamond",
+      "count": 1
+    },
+    {
+      "name": "Cloud of Faeries",
+      "count": 1
+    },
+    {
+      "name": "Cloud Sprite",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Consider",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Deathgreeter",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Dewdrop Spy",
+      "count": 1
+    },
+    {
+      "name": "Dimir Aqueduct",
+      "count": 1
+    },
+    {
+      "name": "Dimir Signet",
+      "count": 1
+    },
+    {
+      "name": "Diregraf Scavenger",
+      "count": 1
+    },
+    {
+      "name": "Disentomb",
+      "count": 1
+    },
+    {
+      "name": "Distant Melody",
+      "count": 1
+    },
+    {
+      "name": "Dramatic Reversal",
+      "count": 1
+    },
+    {
+      "name": "Dread Return",
+      "count": 1
+    },
+    {
+      "name": "Dream Thief",
+      "count": 1
+    },
+    {
+      "name": "Dreamspoiler Witches",
+      "count": 1
+    },
+    {
+      "name": "Drown in Sorrow",
+      "count": 1
+    },
+    {
+      "name": "Eye Collector",
+      "count": 1
+    },
+    {
+      "name": "Faerie Duelist",
+      "count": 1
+    },
+    {
+      "name": "Faerie Invaders",
+      "count": 1
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 1
+    },
+    {
+      "name": "Faerie Seer",
+      "count": 1
+    },
+    {
+      "name": "Fell Horseman",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Final-Sting Faerie",
+      "count": 1
+    },
+    {
+      "name": "Flitting Guerrilla",
+      "count": 1
+    },
+    {
+      "name": "Flood of Recollection",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 16
+    },
+    {
+      "name": "Keep Watch",
+      "count": 1
+    },
+    {
+      "name": "Latchkey Faerie",
+      "count": 1
+    },
+    {
+      "name": "Looter il-Kor",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mob",
+      "count": 1
+    },
+    {
+      "name": "Mocking Sprite",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Murder",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Nightshade Stinger",
+      "count": 1
+    },
+    {
+      "name": "Obyra's Attendants",
+      "count": 1
+    },
+    {
+      "name": "Oona's Gatewarden",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Pestermite",
+      "count": 1
+    },
+    {
+      "name": "Repulse",
+      "count": 1
+    },
+    {
+      "name": "Run Away Together",
+      "count": 1
+    },
+    {
+      "name": "Sentinels of Glen Elendra",
+      "count": 1
+    },
+    {
+      "name": "Sky Diamond",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Spellstutter Sprite",
+      "count": 1
+    },
+    {
+      "name": "Stingblade Assassin",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 9
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thieving Sprite",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    },
+    {
+      "name": "Thriving Isle",
+      "count": 1
+    },
+    {
+      "name": "Thriving Moor",
+      "count": 1
+    },
+    {
+      "name": "Tome Raider",
+      "count": 1
+    },
+    {
+      "name": "Tragic Slip",
+      "count": 1
+    },
+    {
+      "name": "Trespasser's Curse",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Winter Eladrin",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Obyra, Dreaming Duelist",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Noebi-1994"
+  ],
+  "hash": "50d0bf32df5ebbfe",
+  "viewCount": 2524,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 36,
+      "B": 31
+    },
+    "sourceCounts": {
+      "B": 13,
+      "U": 17
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 16
+      },
+      {
+        "name": "Swamp",
+        "count": 9
+      },
+      {
+        "name": "Bojuka Bog",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 76,
+      "totalCardCount": 76,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ashenmoor Cohort"
+}

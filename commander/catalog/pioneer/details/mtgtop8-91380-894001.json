@@ -1,0 +1,206 @@
+{
+  "id": "mtgtop8-91380-894001",
+  "format": "pioneer",
+  "name": "Boros Aggro",
+  "archetype": "Boros Aggro",
+  "colors": [
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Battlefield Forge",
+    "Cosmogrand Zenith",
+    "Eiganjo, Seat of the Empire",
+    "Gleeful Demolition",
+    "Inspiring Vantage",
+    "Invasion of Gobakhan",
+    "Knight-Errant of Eos",
+    "Magebane Lizard",
+    "Mountain",
+    "Needleverge Pathway",
+    "Novice Inspector",
+    "Ornithopter",
+    "Plains",
+    "Portable Hole",
+    "Practiced Offense",
+    "Rest in Peace",
+    "Sacred Foundry",
+    "Shefet Dunes",
+    "Sheltered by Ghosts",
+    "Sokenzan, Crucible of Defiance",
+    "Thraben Inspector",
+    "Torch the Tower",
+    "Venerated Loxodon",
+    "Voldaren Epicure",
+    "Warden of the Inner Sky"
+  ],
+  "event": "MTGO League",
+  "date": "2026-09-28",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91380&d=894001&f=PI",
+  "mainboard": [
+    {
+      "name": "Battlefield Forge",
+      "count": 4
+    },
+    {
+      "name": "Cosmogrand Zenith",
+      "count": 3
+    },
+    {
+      "name": "Eiganjo, Seat of the Empire",
+      "count": 1
+    },
+    {
+      "name": "Gleeful Demolition",
+      "count": 4
+    },
+    {
+      "name": "Inspiring Vantage",
+      "count": 4
+    },
+    {
+      "name": "Knight-Errant of Eos",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Needleverge Pathway",
+      "count": 4
+    },
+    {
+      "name": "Novice Inspector",
+      "count": 4
+    },
+    {
+      "name": "Ornithopter",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Practiced Offense",
+      "count": 3
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 4
+    },
+    {
+      "name": "Shefet Dunes",
+      "count": 1
+    },
+    {
+      "name": "Sheltered by Ghosts",
+      "count": 2
+    },
+    {
+      "name": "Sokenzan, Crucible of Defiance",
+      "count": 1
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 4
+    },
+    {
+      "name": "Venerated Loxodon",
+      "count": 3
+    },
+    {
+      "name": "Voldaren Epicure",
+      "count": 4
+    },
+    {
+      "name": "Warden of the Inner Sky",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Cosmogrand Zenith",
+      "count": 1
+    },
+    {
+      "name": "Invasion of Gobakhan",
+      "count": 2
+    },
+    {
+      "name": "Magebane Lizard",
+      "count": 3
+    },
+    {
+      "name": "Portable Hole",
+      "count": 3
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 2
+    },
+    {
+      "name": "Sheltered by Ghosts",
+      "count": 2
+    },
+    {
+      "name": "Torch the Tower",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "a4db66e3faff65bd",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 27,
+      "R": 8
+    },
+    "sourceCounts": {
+      "W": 15,
+      "R": 14,
+      "C": 1
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Battlefield Forge",
+        "count": 4
+      },
+      {
+        "name": "Inspiring Vantage",
+        "count": 4
+      },
+      {
+        "name": "Needleverge Pathway",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Knight-Errant of Eos"
+}

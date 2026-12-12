@@ -1,0 +1,176 @@
+{
+  "id": "mtgtop8-91349-893792",
+  "format": "standard",
+  "name": "Mono Green Aggro",
+  "archetype": "Mono Green Aggro",
+  "colors": [
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Ambitious Augmenter",
+    "Ba Sing Se",
+    "Dragon Sniper",
+    "Forest",
+    "Frenzied Baloth",
+    "Ghost Vacuum",
+    "Hard-Hitting Question",
+    "Innkeeper's Talent",
+    "Keen-Eyed Curator",
+    "Leatherhead, Swamp Stalker",
+    "Meltstrider's Resolve",
+    "Mold Adder",
+    "Origin of Metalbending",
+    "Overprotect",
+    "Pawpatch Recruit",
+    "Primal Might",
+    "Royal Treatment",
+    "Scrapshooter",
+    "Surrak, Elusive Hunter",
+    "The Ooze",
+    "Torpor Orb",
+    "Vivien Reid"
+  ],
+  "event": "Store Championship @ Club Portal (Kharkiv, Ukrain)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91349&d=893792&f=ST",
+  "mainboard": [
+    {
+      "name": "Ambitious Augmenter",
+      "count": 4
+    },
+    {
+      "name": "Ba Sing Se",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 18
+    },
+    {
+      "name": "Frenzied Baloth",
+      "count": 4
+    },
+    {
+      "name": "Innkeeper's Talent",
+      "count": 2
+    },
+    {
+      "name": "Keen-Eyed Curator",
+      "count": 4
+    },
+    {
+      "name": "Leatherhead, Swamp Stalker",
+      "count": 2
+    },
+    {
+      "name": "Meltstrider's Resolve",
+      "count": 2
+    },
+    {
+      "name": "Mold Adder",
+      "count": 2
+    },
+    {
+      "name": "Overprotect",
+      "count": 4
+    },
+    {
+      "name": "Pawpatch Recruit",
+      "count": 4
+    },
+    {
+      "name": "Primal Might",
+      "count": 2
+    },
+    {
+      "name": "Royal Treatment",
+      "count": 2
+    },
+    {
+      "name": "Scrapshooter",
+      "count": 3
+    },
+    {
+      "name": "Surrak, Elusive Hunter",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dragon Sniper",
+      "count": 2
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 2
+    },
+    {
+      "name": "Hard-Hitting Question",
+      "count": 2
+    },
+    {
+      "name": "Meltstrider's Resolve",
+      "count": 2
+    },
+    {
+      "name": "Origin of Metalbending",
+      "count": 2
+    },
+    {
+      "name": "The Ooze",
+      "count": 1
+    },
+    {
+      "name": "Torpor Orb",
+      "count": 2
+    },
+    {
+      "name": "Vivien Reid",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "90e55bab777fc989",
+  "manaProfile": {
+    "colors": [
+      "G"
+    ],
+    "pipCounts": {
+      "G": 51
+    },
+    "sourceCounts": {
+      "G": 22
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 18
+      },
+      {
+        "name": "Ba Sing Se",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 15,
+      "totalCardCount": 15,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Leatherhead, Swamp Stalker"
+}

@@ -1,0 +1,165 @@
+{
+  "id": "mtgtop8-91584-895460",
+  "format": "pauper",
+  "name": "White Weenie",
+  "archetype": "White Weenie",
+  "colors": [
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Battle Screech",
+    "Destroy Evil",
+    "Dust to Dust",
+    "Greatsword of Tyr",
+    "Guardians' Pledge",
+    "Holy Light",
+    "Idyllic Grange",
+    "Journey to Nowhere",
+    "Kor Skyfisher",
+    "Leonardo, Big Brother",
+    "Lunarch Veteran",
+    "Martyr of Sands",
+    "Novice Inspector",
+    "Plains",
+    "Prismatic Strands",
+    "Raffine's Informant",
+    "Ramosian Rally",
+    "Spider-Man, Web-Slinger",
+    "Standard Bearer",
+    "Thraben Charm",
+    "Thraben Inspector"
+  ],
+  "event": "Etapa 13 | Liga CoP @ Cards of Paradise (Rio de Janeiro, Brazil)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91584&d=895460&f=PAU",
+  "mainboard": [
+    {
+      "name": "Battle Screech",
+      "count": 4
+    },
+    {
+      "name": "Greatsword of Tyr",
+      "count": 2
+    },
+    {
+      "name": "Guardians' Pledge",
+      "count": 2
+    },
+    {
+      "name": "Idyllic Grange",
+      "count": 3
+    },
+    {
+      "name": "Kor Skyfisher",
+      "count": 4
+    },
+    {
+      "name": "Leonardo, Big Brother",
+      "count": 3
+    },
+    {
+      "name": "Lunarch Veteran",
+      "count": 4
+    },
+    {
+      "name": "Novice Inspector",
+      "count": 3
+    },
+    {
+      "name": "Plains",
+      "count": 16
+    },
+    {
+      "name": "Prismatic Strands",
+      "count": 4
+    },
+    {
+      "name": "Raffine's Informant",
+      "count": 4
+    },
+    {
+      "name": "Ramosian Rally",
+      "count": 1
+    },
+    {
+      "name": "Spider-Man, Web-Slinger",
+      "count": 2
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 4
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Destroy Evil",
+      "count": 1
+    },
+    {
+      "name": "Dust to Dust",
+      "count": 4
+    },
+    {
+      "name": "Holy Light",
+      "count": 2
+    },
+    {
+      "name": "Journey to Nowhere",
+      "count": 2
+    },
+    {
+      "name": "Martyr of Sands",
+      "count": 4
+    },
+    {
+      "name": "Standard Bearer",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "6659333cce5569fc",
+  "manaProfile": {
+    "colors": [
+      "W"
+    ],
+    "pipCounts": {
+      "W": 47
+    },
+    "sourceCounts": {
+      "W": 19
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 16
+      },
+      {
+        "name": "Idyllic Grange",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 15,
+      "totalCardCount": 15,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Battle Screech"
+}

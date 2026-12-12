@@ -1,0 +1,472 @@
+{
+  "id": "archidekt-8253925",
+  "format": "paupercommander",
+  "name": "Assassins Creed PDH",
+  "archetype": "Assassins Creed PDH",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aether Spellbomb",
+    "Arcane Denial",
+    "Arcane Signet",
+    "Arcum's Astrolabe",
+    "Battered Golem",
+    "Beamtown Beatstick",
+    "Bonder's Ornament",
+    "Brackish Blunder",
+    "Breath Weapon",
+    "Ceremonial Knife",
+    "Command Tower",
+    "Conduit Pylons",
+    "Confound",
+    "Counterspell",
+    "Crystal Grotto",
+    "Darksteel Citadel",
+    "Depths of Desire",
+    "Dispel",
+    "Disruption Protocol",
+    "Dizzy Spell",
+    "Dramatic Reversal",
+    "Drift of Phantasms",
+    "Excavation Explosion",
+    "Fellwar Stone",
+    "Fiery Cannonade",
+    "Fire Diamond",
+    "Firebrand Archer",
+    "Forgotten Cave",
+    "Fractured Powerstone",
+    "Gitaxian Probe",
+    "Goggles of Night",
+    "Goldvein Pick",
+    "Great Furnace",
+    "Guardian Idol",
+    "Ingenious Artillerist",
+    "Izzet Boilerworks",
+    "Izzet Signet",
+    "Keep Safe",
+    "Kessig Flamebreather",
+    "Leather Armor",
+    "Lonely Sandbar",
+    "Lórien Revealed",
+    "Mind Stone",
+    "Moonsnare Prototype",
+    "Muddle the Mixture",
+    "Murmuring Mystic",
+    "Negate",
+    "Ophidian Eye",
+    "Path of Ancestry",
+    "Ponder",
+    "Preordain",
+    "Prismari Campus",
+    "Prismatic Lens",
+    "Prying Blade",
+    "Reckless Fireweaver",
+    "Relic of Progenitus",
+    "Reverse Engineer",
+    "Seat of the Synod",
+    "Serum Visions",
+    "Shao Jun",
+    "Shiny Impetus",
+    "Sigil of Sleep",
+    "Silverbluff Bridge",
+    "Sky Diamond",
+    "Snow-Covered Island",
+    "Snow-Covered Mountain",
+    "Sojourner's Companion",
+    "Star Compass",
+    "Sticky Fingers",
+    "Stoic Rebuttal",
+    "Sulfurous Blast",
+    "Syphon Essence",
+    "Tandem Lookout",
+    "Thought Vessel",
+    "Thoughtcast",
+    "Treasure Cruise",
+    "Volatile Fjord",
+    "Volatile Wanderglyph",
+    "Voltaic Servant",
+    "You've Been Caught Stealing"
+  ],
+  "event": "Archidekt",
+  "date": "2024-07-05",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/8253925",
+  "mainboard": [
+    {
+      "name": "Aether Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Arcum's Astrolabe",
+      "count": 1
+    },
+    {
+      "name": "Battered Golem",
+      "count": 1
+    },
+    {
+      "name": "Beamtown Beatstick",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Brackish Blunder",
+      "count": 1
+    },
+    {
+      "name": "Breath Weapon",
+      "count": 1
+    },
+    {
+      "name": "Ceremonial Knife",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Conduit Pylons",
+      "count": 1
+    },
+    {
+      "name": "Confound",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Crystal Grotto",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Depths of Desire",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Disruption Protocol",
+      "count": 1
+    },
+    {
+      "name": "Dizzy Spell",
+      "count": 1
+    },
+    {
+      "name": "Dramatic Reversal",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 1
+    },
+    {
+      "name": "Excavation Explosion",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Fiery Cannonade",
+      "count": 1
+    },
+    {
+      "name": "Fire Diamond",
+      "count": 1
+    },
+    {
+      "name": "Firebrand Archer",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Fractured Powerstone",
+      "count": 1
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Goggles of Night",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "Guardian Idol",
+      "count": 1
+    },
+    {
+      "name": "Ingenious Artillerist",
+      "count": 1
+    },
+    {
+      "name": "Izzet Boilerworks",
+      "count": 1
+    },
+    {
+      "name": "Izzet Signet",
+      "count": 1
+    },
+    {
+      "name": "Keep Safe",
+      "count": 1
+    },
+    {
+      "name": "Kessig Flamebreather",
+      "count": 1
+    },
+    {
+      "name": "Leather Armor",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Moonsnare Prototype",
+      "count": 1
+    },
+    {
+      "name": "Muddle the Mixture",
+      "count": 1
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Ophidian Eye",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Prismari Campus",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Lens",
+      "count": 1
+    },
+    {
+      "name": "Prying Blade",
+      "count": 1
+    },
+    {
+      "name": "Reckless Fireweaver",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 1
+    },
+    {
+      "name": "Reverse Engineer",
+      "count": 1
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 1
+    },
+    {
+      "name": "Serum Visions",
+      "count": 1
+    },
+    {
+      "name": "Shiny Impetus",
+      "count": 1
+    },
+    {
+      "name": "Sigil of Sleep",
+      "count": 1
+    },
+    {
+      "name": "Silverbluff Bridge",
+      "count": 1
+    },
+    {
+      "name": "Sky Diamond",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 14
+    },
+    {
+      "name": "Snow-Covered Mountain",
+      "count": 8
+    },
+    {
+      "name": "Sojourner's Companion",
+      "count": 1
+    },
+    {
+      "name": "Star Compass",
+      "count": 1
+    },
+    {
+      "name": "Sticky Fingers",
+      "count": 1
+    },
+    {
+      "name": "Stoic Rebuttal",
+      "count": 1
+    },
+    {
+      "name": "Sulfurous Blast",
+      "count": 1
+    },
+    {
+      "name": "Syphon Essence",
+      "count": 1
+    },
+    {
+      "name": "Tandem Lookout",
+      "count": 1
+    },
+    {
+      "name": "Thought Vessel",
+      "count": 1
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Volatile Fjord",
+      "count": 1
+    },
+    {
+      "name": "Volatile Wanderglyph",
+      "count": 1
+    },
+    {
+      "name": "Voltaic Servant",
+      "count": 1
+    },
+    {
+      "name": "You've Been Caught Stealing",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Shao Jun",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by DailyToast"
+  ],
+  "hash": "278b3c17f23f805a",
+  "viewCount": 1092,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 35,
+      "R": 14
+    },
+    "sourceCounts": {
+      "C": 1,
+      "R": 14,
+      "U": 20
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Island",
+        "count": 14
+      },
+      {
+        "name": "Snow-Covered Mountain",
+        "count": 8
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 79,
+      "totalCardCount": 79,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

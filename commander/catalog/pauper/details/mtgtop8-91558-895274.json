@@ -1,0 +1,197 @@
+{
+  "id": "mtgtop8-91558-895274",
+  "format": "pauper",
+  "name": "Aura Hexproof",
+  "archetype": "Aura Hexproof",
+  "colors": [
+    "C",
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abundant Growth",
+    "Ancestral Mask",
+    "Armadillo Cloak",
+    "Ethereal Armor",
+    "Flaring Pain",
+    "Forest",
+    "Gladecover Scout",
+    "Heliod's Pilgrim",
+    "Hyena Umbra",
+    "Lifelink",
+    "Malevolent Rumble",
+    "Nyxborn Hydra",
+    "Plains",
+    "Ram Through",
+    "Rancor",
+    "Scattershot Archer",
+    "Sentinel's Eyes",
+    "Sheltering Landscape",
+    "Silhana Ledgewalker",
+    "Slippery Bogle",
+    "Spirit Link",
+    "Standard Bearer",
+    "Tamiyo's Safekeeping",
+    "Thraben Charm",
+    "Utopia Sprawl"
+  ],
+  "event": "Bristol League: Autumn '26 - Stage 6 @ Shredenhams (Bristol, United Kingdom)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91558&d=895274&f=PAU",
+  "mainboard": [
+    {
+      "name": "Abundant Growth",
+      "count": 4
+    },
+    {
+      "name": "Ancestral Mask",
+      "count": 3
+    },
+    {
+      "name": "Armadillo Cloak",
+      "count": 4
+    },
+    {
+      "name": "Ethereal Armor",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 11
+    },
+    {
+      "name": "Gladecover Scout",
+      "count": 3
+    },
+    {
+      "name": "Heliod's Pilgrim",
+      "count": 2
+    },
+    {
+      "name": "Hyena Umbra",
+      "count": 1
+    },
+    {
+      "name": "Lifelink",
+      "count": 1
+    },
+    {
+      "name": "Malevolent Rumble",
+      "count": 4
+    },
+    {
+      "name": "Nyxborn Hydra",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 3
+    },
+    {
+      "name": "Rancor",
+      "count": 3
+    },
+    {
+      "name": "Sentinel's Eyes",
+      "count": 2
+    },
+    {
+      "name": "Sheltering Landscape",
+      "count": 3
+    },
+    {
+      "name": "Silhana Ledgewalker",
+      "count": 3
+    },
+    {
+      "name": "Slippery Bogle",
+      "count": 4
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Flaring Pain",
+      "count": 2
+    },
+    {
+      "name": "Ram Through",
+      "count": 2
+    },
+    {
+      "name": "Scattershot Archer",
+      "count": 2
+    },
+    {
+      "name": "Spirit Link",
+      "count": 1
+    },
+    {
+      "name": "Standard Bearer",
+      "count": 2
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 3
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "16714a4b6bbd5c39",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 33,
+      "W": 14,
+      "U": 4
+    },
+    "sourceCounts": {
+      "G": 11,
+      "W": 3,
+      "C": 3
+    },
+    "landCount": 17,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 11
+      },
+      {
+        "name": "Plains",
+        "count": 3
+      },
+      {
+        "name": "Sheltering Landscape",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Armadillo Cloak"
+}

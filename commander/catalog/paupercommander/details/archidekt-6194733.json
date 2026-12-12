@@ -1,0 +1,423 @@
+{
+  "id": "archidekt-6194733",
+  "format": "paupercommander",
+  "name": "slippery zombies",
+  "archetype": "slippery zombies",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Altar's Reap",
+    "Arcane Signet",
+    "Archaeomancer",
+    "Armory of Iroas",
+    "Aven Eternal",
+    "Blightbelly Rat",
+    "Blur",
+    "Bushmeat Poacher",
+    "Callous Dismissal",
+    "Carrion Feeder",
+    "Charcoal Diamond",
+    "Clockspinning",
+    "Contentious Plan",
+    "Corrupted Conviction",
+    "Costly Plunder",
+    "Cradle of the Accursed",
+    "Crawl from the Cellar",
+    "Crush Dissent",
+    "Deadly Dispute",
+    "Diregraf Horde",
+    "Displace",
+    "Doomed Dissenter",
+    "Ecologist's Terrarium",
+    "Experimental Augury",
+    "Falcon Abomination",
+    "Festering Mummy",
+    "Flip the Switch",
+    "Fuel for the Cause",
+    "Gavony Unhallowed",
+    "Ghostly Flicker",
+    "Ghoulcaller's Accomplice",
+    "Gleaming Overseer",
+    "Grim Affliction",
+    "Guildpact Informant",
+    "Herald of the Dreadhorde",
+    "Hobbling Zombie",
+    "Island",
+    "Larder Zombie",
+    "Lazotep Reaver",
+    "Maalfeld Twins",
+    "Mesmerizing Dose",
+    "Mind Stone",
+    "Mnemonic Wall",
+    "Moan of the Unhallowed",
+    "Mold Folk",
+    "Myr Scrapling",
+    "No Way Out",
+    "Novice Dissector",
+    "Planar Incision",
+    "Professor's Warning",
+    "Rank Officer",
+    "Reap the Seagraf",
+    "Relentless Advance",
+    "Rotten Reunion",
+    "Salvager of Secrets",
+    "Shamble Back",
+    "Shared Discovery",
+    "Siege Zombie",
+    "Sky Diamond",
+    "Spread the Sickness",
+    "Startle",
+    "Steady Progress",
+    "Swamp",
+    "Teferi's Time Twist",
+    "Thought Vessel",
+    "Thrummingbird",
+    "Toll of the Invasion",
+    "Vile Rebirth",
+    "Vivisurgeon's Insight",
+    "Whisper of the Dross"
+  ],
+  "event": "Archidekt",
+  "date": "2023-12-23",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/6194733",
+  "mainboard": [
+    {
+      "name": "Altar's Reap",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Armory of Iroas",
+      "count": 1
+    },
+    {
+      "name": "Aven Eternal",
+      "count": 1
+    },
+    {
+      "name": "Blightbelly Rat",
+      "count": 1
+    },
+    {
+      "name": "Blur",
+      "count": 1
+    },
+    {
+      "name": "Bushmeat Poacher",
+      "count": 1
+    },
+    {
+      "name": "Callous Dismissal",
+      "count": 1
+    },
+    {
+      "name": "Carrion Feeder",
+      "count": 1
+    },
+    {
+      "name": "Charcoal Diamond",
+      "count": 1
+    },
+    {
+      "name": "Clockspinning",
+      "count": 1
+    },
+    {
+      "name": "Contentious Plan",
+      "count": 1
+    },
+    {
+      "name": "Corrupted Conviction",
+      "count": 1
+    },
+    {
+      "name": "Costly Plunder",
+      "count": 1
+    },
+    {
+      "name": "Cradle of the Accursed",
+      "count": 1
+    },
+    {
+      "name": "Crawl from the Cellar",
+      "count": 1
+    },
+    {
+      "name": "Crush Dissent",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Diregraf Horde",
+      "count": 1
+    },
+    {
+      "name": "Displace",
+      "count": 1
+    },
+    {
+      "name": "Doomed Dissenter",
+      "count": 1
+    },
+    {
+      "name": "Ecologist's Terrarium",
+      "count": 1
+    },
+    {
+      "name": "Experimental Augury",
+      "count": 1
+    },
+    {
+      "name": "Falcon Abomination",
+      "count": 1
+    },
+    {
+      "name": "Festering Mummy",
+      "count": 1
+    },
+    {
+      "name": "Flip the Switch",
+      "count": 1
+    },
+    {
+      "name": "Fuel for the Cause",
+      "count": 1
+    },
+    {
+      "name": "Gavony Unhallowed",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Ghoulcaller's Accomplice",
+      "count": 1
+    },
+    {
+      "name": "Grim Affliction",
+      "count": 1
+    },
+    {
+      "name": "Guildpact Informant",
+      "count": 1
+    },
+    {
+      "name": "Herald of the Dreadhorde",
+      "count": 1
+    },
+    {
+      "name": "Hobbling Zombie",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 16
+    },
+    {
+      "name": "Larder Zombie",
+      "count": 1
+    },
+    {
+      "name": "Lazotep Reaver",
+      "count": 1
+    },
+    {
+      "name": "Maalfeld Twins",
+      "count": 1
+    },
+    {
+      "name": "Mesmerizing Dose",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mnemonic Wall",
+      "count": 1
+    },
+    {
+      "name": "Moan of the Unhallowed",
+      "count": 1
+    },
+    {
+      "name": "Mold Folk",
+      "count": 1
+    },
+    {
+      "name": "Myr Scrapling",
+      "count": 1
+    },
+    {
+      "name": "No Way Out",
+      "count": 1
+    },
+    {
+      "name": "Novice Dissector",
+      "count": 1
+    },
+    {
+      "name": "Planar Incision",
+      "count": 1
+    },
+    {
+      "name": "Professor's Warning",
+      "count": 1
+    },
+    {
+      "name": "Rank Officer",
+      "count": 1
+    },
+    {
+      "name": "Reap the Seagraf",
+      "count": 1
+    },
+    {
+      "name": "Relentless Advance",
+      "count": 1
+    },
+    {
+      "name": "Rotten Reunion",
+      "count": 1
+    },
+    {
+      "name": "Salvager of Secrets",
+      "count": 1
+    },
+    {
+      "name": "Shamble Back",
+      "count": 1
+    },
+    {
+      "name": "Shared Discovery",
+      "count": 1
+    },
+    {
+      "name": "Siege Zombie",
+      "count": 1
+    },
+    {
+      "name": "Sky Diamond",
+      "count": 1
+    },
+    {
+      "name": "Spread the Sickness",
+      "count": 1
+    },
+    {
+      "name": "Startle",
+      "count": 1
+    },
+    {
+      "name": "Steady Progress",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 16
+    },
+    {
+      "name": "Teferi's Time Twist",
+      "count": 1
+    },
+    {
+      "name": "Thought Vessel",
+      "count": 1
+    },
+    {
+      "name": "Thrummingbird",
+      "count": 1
+    },
+    {
+      "name": "Toll of the Invasion",
+      "count": 1
+    },
+    {
+      "name": "Vile Rebirth",
+      "count": 1
+    },
+    {
+      "name": "Vivisurgeon's Insight",
+      "count": 1
+    },
+    {
+      "name": "Whisper of the Dross",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Gleaming Overseer",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Clubs"
+  ],
+  "hash": "cfe5da15ccffc679",
+  "viewCount": 1322,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 33,
+      "U": 31
+    },
+    "sourceCounts": {
+      "C": 1,
+      "U": 16,
+      "B": 16
+    },
+    "landCount": 33,
+    "predominantColors": [
+      "U",
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 16
+      },
+      {
+        "name": "Swamp",
+        "count": 16
+      },
+      {
+        "name": "Cradle of the Accursed",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 69,
+      "totalCardCount": 69,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Maalfeld Twins"
+}

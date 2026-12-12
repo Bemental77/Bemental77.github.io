@@ -1,0 +1,230 @@
+{
+  "id": "mtgtop8-91332-893645",
+  "format": "pauper",
+  "name": "Snow Jeskai Ephemerate",
+  "archetype": "Snow Jeskai Ephemerate",
+  "colors": [
+    "C",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Annul",
+    "Archaeomancer",
+    "Augur of Bolas",
+    "Brainstorm",
+    "Breath Weapon",
+    "Campfire",
+    "Cleansing Wildfire",
+    "Counterspell",
+    "Dawnbringer Cleric",
+    "Destroy Evil",
+    "Dispel",
+    "Dust to Dust",
+    "Ephemerate",
+    "Essence Scatter",
+    "Glacial Floodplain",
+    "Hydroblast",
+    "Lórien Revealed",
+    "Mulldrifter",
+    "Murmuring Mystic",
+    "Perilous Landscape",
+    "Pyroblast",
+    "Red Elemental Blast",
+    "Relic of Progenitus",
+    "Rustvale Bridge",
+    "Silverbluff Bridge",
+    "Skred",
+    "Snow-Covered Island",
+    "Snow-Covered Mountain",
+    "Snow-Covered Plains",
+    "Thraben Charm",
+    "Volatile Fjord"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91332&d=893645&f=PAU",
+  "mainboard": [
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Augur of Bolas",
+      "count": 3
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Campfire",
+      "count": 2
+    },
+    {
+      "name": "Cleansing Wildfire",
+      "count": 4
+    },
+    {
+      "name": "Counterspell",
+      "count": 4
+    },
+    {
+      "name": "Dawnbringer Cleric",
+      "count": 1
+    },
+    {
+      "name": "Destroy Evil",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 2
+    },
+    {
+      "name": "Ephemerate",
+      "count": 3
+    },
+    {
+      "name": "Essence Scatter",
+      "count": 2
+    },
+    {
+      "name": "Glacial Floodplain",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 4
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 3
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 2
+    },
+    {
+      "name": "Perilous Landscape",
+      "count": 1
+    },
+    {
+      "name": "Rustvale Bridge",
+      "count": 4
+    },
+    {
+      "name": "Silverbluff Bridge",
+      "count": 4
+    },
+    {
+      "name": "Skred",
+      "count": 4
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 6
+    },
+    {
+      "name": "Snow-Covered Mountain",
+      "count": 2
+    },
+    {
+      "name": "Snow-Covered Plains",
+      "count": 1
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 1
+    },
+    {
+      "name": "Volatile Fjord",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 2
+    },
+    {
+      "name": "Breath Weapon",
+      "count": 2
+    },
+    {
+      "name": "Dust to Dust",
+      "count": 3
+    },
+    {
+      "name": "Hydroblast",
+      "count": 3
+    },
+    {
+      "name": "Pyroblast",
+      "count": 2
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "db96977463c288c9",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 34,
+      "R": 8,
+      "W": 6
+    },
+    "sourceCounts": {
+      "U": 12,
+      "W": 6,
+      "C": 1,
+      "R": 11
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Island",
+        "count": 6
+      },
+      {
+        "name": "Rustvale Bridge",
+        "count": 4
+      },
+      {
+        "name": "Silverbluff Bridge",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lórien Revealed"
+}

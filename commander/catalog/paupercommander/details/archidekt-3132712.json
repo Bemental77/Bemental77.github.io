@@ -1,0 +1,512 @@
+{
+  "id": "archidekt-3132712",
+  "format": "paupercommander",
+  "name": "Gruul Hell",
+  "archetype": "Gruul Hell",
+  "colors": [
+    "C",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Akki Scrapchomper",
+    "Ancient Grudge",
+    "Arcum's Astrolabe",
+    "Ash Barrens",
+    "Ashnod's Altar",
+    "Beamtown Beatstick",
+    "Belligerent Guest",
+    "Bequeathal",
+    "Big Score",
+    "Brokers Hideout",
+    "Cabaretti Courtyard",
+    "Chromatic Star",
+    "Crop Rotation",
+    "Dark-Dweller Oracle",
+    "Darksteel Citadel",
+    "Desert of the Fervent",
+    "Desert of the Indomitable",
+    "Destructive Digger",
+    "Erinis, Gloom Stalker",
+    "Evolving Wilds",
+    "Expedition Map",
+    "Experimental Synthesizer",
+    "Faithless Looting",
+    "Falkenrath Celebrants",
+    "Fierce Witchstalker",
+    "Forgotten Cave",
+    "Glittermonger",
+    "Goblin Matron",
+    "Great Furnace",
+    "Harrow",
+    "Haunted Fengraf",
+    "Hissing Iguanar",
+    "Horizon Spellbomb",
+    "Hull Breach",
+    "Ichor Wellspring",
+    "Impact Tremors",
+    "Implement of Combustion",
+    "Implement of Ferocity",
+    "Impulsive Pilferer",
+    "Khalni Garden",
+    "Krosan Restorer",
+    "Maestros Theater",
+    "Mogg War Marshal",
+    "Murasa Behemoth",
+    "Nature's Claim",
+    "Night Soil",
+    "Nimblewright Schematic",
+    "Orchard Strider",
+    "Orcish Lumberjack",
+    "Panic Spellbomb",
+    "Patron of the Arts",
+    "Pirate's Pillage",
+    "Plundering Barbarian",
+    "Prized Statue",
+    "Prophetic Prism",
+    "Racers' Ring",
+    "Rancor",
+    "Ranger's Guile",
+    "Reckless Impulse",
+    "Rending Vines",
+    "Riveteers Overlook",
+    "Seize the Spoils",
+    "Slagwoods Bridge",
+    "Slippery Karst",
+    "Smoldering Crater",
+    "Snake Umbra",
+    "Snakeskin Veil",
+    "Snow-Covered Forest",
+    "Snow-Covered Mountain",
+    "Spitfire Lagac",
+    "Sporemound",
+    "Springbloom Druid",
+    "Sticky Fingers",
+    "Street Urchin",
+    "Tamiyo's Safekeeping",
+    "Tavern Brawler",
+    "Terramorphic Expanse",
+    "Terrarion",
+    "The Autonomous Furnace",
+    "The Hunter Maze",
+    "Tranquil Thicket",
+    "Tree of Tales",
+    "Unexpected Windfall",
+    "Vines of Vastwood",
+    "Voldaren Epicure",
+    "Witty Roastmaster",
+    "Wrenn's Resolve",
+    "Zhur-Taa Druid"
+  ],
+  "event": "Archidekt",
+  "date": "2024-05-13",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/3132712",
+  "mainboard": [
+    {
+      "name": "Akki Scrapchomper",
+      "count": 1
+    },
+    {
+      "name": "Ancient Grudge",
+      "count": 1
+    },
+    {
+      "name": "Arcum's Astrolabe",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Ashnod's Altar",
+      "count": 1
+    },
+    {
+      "name": "Beamtown Beatstick",
+      "count": 1
+    },
+    {
+      "name": "Belligerent Guest",
+      "count": 1
+    },
+    {
+      "name": "Bequeathal",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Brokers Hideout",
+      "count": 1
+    },
+    {
+      "name": "Cabaretti Courtyard",
+      "count": 1
+    },
+    {
+      "name": "Chromatic Star",
+      "count": 1
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 1
+    },
+    {
+      "name": "Dark-Dweller Oracle",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Fervent",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Indomitable",
+      "count": 1
+    },
+    {
+      "name": "Destructive Digger",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Expedition Map",
+      "count": 1
+    },
+    {
+      "name": "Experimental Synthesizer",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Falkenrath Celebrants",
+      "count": 1
+    },
+    {
+      "name": "Fierce Witchstalker",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Glittermonger",
+      "count": 1
+    },
+    {
+      "name": "Goblin Matron",
+      "count": 1
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "Harrow",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Hissing Iguanar",
+      "count": 1
+    },
+    {
+      "name": "Horizon Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Hull Breach",
+      "count": 1
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Impact Tremors",
+      "count": 1
+    },
+    {
+      "name": "Implement of Combustion",
+      "count": 1
+    },
+    {
+      "name": "Implement of Ferocity",
+      "count": 1
+    },
+    {
+      "name": "Impulsive Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Khalni Garden",
+      "count": 1
+    },
+    {
+      "name": "Krosan Restorer",
+      "count": 1
+    },
+    {
+      "name": "Maestros Theater",
+      "count": 1
+    },
+    {
+      "name": "Mogg War Marshal",
+      "count": 1
+    },
+    {
+      "name": "Murasa Behemoth",
+      "count": 1
+    },
+    {
+      "name": "Nature's Claim",
+      "count": 1
+    },
+    {
+      "name": "Night Soil",
+      "count": 1
+    },
+    {
+      "name": "Nimblewright Schematic",
+      "count": 1
+    },
+    {
+      "name": "Orchard Strider",
+      "count": 1
+    },
+    {
+      "name": "Orcish Lumberjack",
+      "count": 1
+    },
+    {
+      "name": "Panic Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Patron of the Arts",
+      "count": 1
+    },
+    {
+      "name": "Pirate's Pillage",
+      "count": 1
+    },
+    {
+      "name": "Plundering Barbarian",
+      "count": 1
+    },
+    {
+      "name": "Prized Statue",
+      "count": 1
+    },
+    {
+      "name": "Prophetic Prism",
+      "count": 1
+    },
+    {
+      "name": "Racers' Ring",
+      "count": 1
+    },
+    {
+      "name": "Rancor",
+      "count": 1
+    },
+    {
+      "name": "Ranger's Guile",
+      "count": 1
+    },
+    {
+      "name": "Reckless Impulse",
+      "count": 1
+    },
+    {
+      "name": "Rending Vines",
+      "count": 1
+    },
+    {
+      "name": "Riveteers Overlook",
+      "count": 1
+    },
+    {
+      "name": "Seize the Spoils",
+      "count": 1
+    },
+    {
+      "name": "Slagwoods Bridge",
+      "count": 1
+    },
+    {
+      "name": "Slippery Karst",
+      "count": 1
+    },
+    {
+      "name": "Smoldering Crater",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Forest",
+      "count": 7
+    },
+    {
+      "name": "Snow-Covered Mountain",
+      "count": 7
+    },
+    {
+      "name": "Spitfire Lagac",
+      "count": 1
+    },
+    {
+      "name": "Sporemound",
+      "count": 1
+    },
+    {
+      "name": "Springbloom Druid",
+      "count": 1
+    },
+    {
+      "name": "Sticky Fingers",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Tavern Brawler",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Terrarion",
+      "count": 1
+    },
+    {
+      "name": "The Autonomous Furnace",
+      "count": 1
+    },
+    {
+      "name": "The Hunter Maze",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Tree of Tales",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 1
+    },
+    {
+      "name": "Voldaren Epicure",
+      "count": 1
+    },
+    {
+      "name": "Witty Roastmaster",
+      "count": 1
+    },
+    {
+      "name": "Wrenn's Resolve",
+      "count": 1
+    },
+    {
+      "name": "Zhur-Taa Druid",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Erinis, Gloom Stalker",
+      "count": 1
+    },
+    {
+      "name": "Street Urchin",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by ComradeYuronk"
+  ],
+  "hash": "1ecfd86994465068",
+  "viewCount": 1355,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 31,
+      "G": 27
+    },
+    "sourceCounts": {
+      "C": 3,
+      "R": 14,
+      "G": 15
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Forest",
+        "count": 7
+      },
+      {
+        "name": "Snow-Covered Mountain",
+        "count": 7
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 86,
+      "totalCardCount": 86,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Murasa Behemoth"
+}

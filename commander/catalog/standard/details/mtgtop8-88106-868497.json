@@ -1,0 +1,217 @@
+{
+  "id": "mtgtop8-88106-868497",
+  "format": "standard",
+  "name": "Izzet Prowess",
+  "archetype": "Izzet Prowess",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Boomerang Basics",
+    "Bounce Off",
+    "Broadside Barrage",
+    "Burst Lightning",
+    "Colorstorm Stallion",
+    "Eddymurk Crab",
+    "Flashfreeze",
+    "Flow State",
+    "Get Out",
+    "Ghost Vacuum",
+    "Impractical Joke",
+    "Island",
+    "Multiversal Passage",
+    "Opt",
+    "Ral, Crackling Wit",
+    "Riverpyre Verge",
+    "Roaring Furnace / Steaming Sauna",
+    "Sear",
+    "Slagstorm",
+    "Sleight of Hand",
+    "Slickshot Show-Off",
+    "Soul-Guide Lantern",
+    "Spell Pierce",
+    "Spirebluff Canal",
+    "Steam Vents",
+    "Stormchaser's Talent",
+    "Vibrant Outburst"
+  ],
+  "event": "MTGO Showcase Challenge",
+  "date": "",
+  "placement": 16,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=88106&d=868497&f=ST",
+  "mainboard": [
+    {
+      "name": "Boomerang Basics",
+      "count": 4
+    },
+    {
+      "name": "Bounce Off",
+      "count": 1
+    },
+    {
+      "name": "Burst Lightning",
+      "count": 4
+    },
+    {
+      "name": "Colorstorm Stallion",
+      "count": 3
+    },
+    {
+      "name": "Eddymurk Crab",
+      "count": 2
+    },
+    {
+      "name": "Flow State",
+      "count": 4
+    },
+    {
+      "name": "Impractical Joke",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 7
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 2
+    },
+    {
+      "name": "Opt",
+      "count": 4
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 4
+    },
+    {
+      "name": "Roaring Furnace / Steaming Sauna",
+      "count": 1
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 4
+    },
+    {
+      "name": "Slickshot Show-Off",
+      "count": 4
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Stormchaser's Talent",
+      "count": 4
+    },
+    {
+      "name": "Vibrant Outburst",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Broadside Barrage",
+      "count": 1
+    },
+    {
+      "name": "Colorstorm Stallion",
+      "count": 1
+    },
+    {
+      "name": "Eddymurk Crab",
+      "count": 2
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 1
+    },
+    {
+      "name": "Get Out",
+      "count": 1
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 1
+    },
+    {
+      "name": "Ral, Crackling Wit",
+      "count": 2
+    },
+    {
+      "name": "Roaring Furnace / Steaming Sauna",
+      "count": 1
+    },
+    {
+      "name": "Sear",
+      "count": 1
+    },
+    {
+      "name": "Slagstorm",
+      "count": 2
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "45b4821743478873",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 33,
+      "R": 14
+    },
+    "sourceCounts": {
+      "U": 19,
+      "R": 12
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 7
+      },
+      {
+        "name": "Riverpyre Verge",
+        "count": 4
+      },
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-card-artifact+local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Eddymurk Crab"
+}

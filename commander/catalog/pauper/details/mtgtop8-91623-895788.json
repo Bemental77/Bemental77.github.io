@@ -1,0 +1,198 @@
+{
+  "id": "mtgtop8-91623-895788",
+  "format": "pauper",
+  "name": "Golgari Altar Tron",
+  "archetype": "Golgari Altar Tron",
+  "colors": [
+    "B",
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Grudge",
+    "Ancient Stirrings",
+    "Ashnod's Altar",
+    "Blood Fountain",
+    "Breath Weapon",
+    "Candy Trail",
+    "Chromatic Star",
+    "Conduit Pylons",
+    "Eviscerator's Insight",
+    "Expedition Map",
+    "Forest",
+    "Giant's Boulder",
+    "Golem Foundry",
+    "Haunted Fengraf",
+    "Malevolent Rumble",
+    "Moment's Peace",
+    "Myr Kinsmith",
+    "Myr Retriever",
+    "Nihil Spellbomb",
+    "Prophetic Prism",
+    "Red Elemental Blast",
+    "Urza's Mine",
+    "Urza's Power Plant",
+    "Urza's Tower",
+    "Weather the Storm",
+    "Workshop Assistant"
+  ],
+  "event": "Common Island 2  A Tournament @ Leipzig (Germany)",
+  "date": "",
+  "placement": 12,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91623&d=895788&f=PAU",
+  "mainboard": [
+    {
+      "name": "Ancient Stirrings",
+      "count": 4
+    },
+    {
+      "name": "Ashnod's Altar",
+      "count": 3
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 1
+    },
+    {
+      "name": "Candy Trail",
+      "count": 3
+    },
+    {
+      "name": "Chromatic Star",
+      "count": 4
+    },
+    {
+      "name": "Conduit Pylons",
+      "count": 1
+    },
+    {
+      "name": "Eviscerator's Insight",
+      "count": 2
+    },
+    {
+      "name": "Expedition Map",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 2
+    },
+    {
+      "name": "Giant's Boulder",
+      "count": 4
+    },
+    {
+      "name": "Golem Foundry",
+      "count": 3
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Malevolent Rumble",
+      "count": 4
+    },
+    {
+      "name": "Myr Kinsmith",
+      "count": 1
+    },
+    {
+      "name": "Myr Retriever",
+      "count": 4
+    },
+    {
+      "name": "Prophetic Prism",
+      "count": 2
+    },
+    {
+      "name": "Urza's Mine",
+      "count": 4
+    },
+    {
+      "name": "Urza's Power Plant",
+      "count": 4
+    },
+    {
+      "name": "Urza's Tower",
+      "count": 4
+    },
+    {
+      "name": "Weather the Storm",
+      "count": 3
+    },
+    {
+      "name": "Workshop Assistant",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ancient Grudge",
+      "count": 2
+    },
+    {
+      "name": "Breath Weapon",
+      "count": 3
+    },
+    {
+      "name": "Moment's Peace",
+      "count": 3
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 3
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "a769d948a00fa0f4",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 11,
+      "B": 3
+    },
+    "sourceCounts": {
+      "G": 2,
+      "C": 13
+    },
+    "landCount": 16,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Urza's Mine",
+        "count": 4
+      },
+      {
+        "name": "Urza's Power Plant",
+        "count": 4
+      },
+      {
+        "name": "Urza's Tower",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Myr Kinsmith"
+}

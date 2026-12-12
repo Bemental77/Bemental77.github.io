@@ -1,0 +1,434 @@
+{
+  "id": "archidekt-4111699",
+  "format": "paupercommander",
+  "name": "Slimefoot (Pauper EDH)",
+  "archetype": "Slimefoot (Pauper EDH)",
+  "colors": [
+    "B",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Altar's Reap",
+    "Attune with Aether",
+    "Beneath the Sands",
+    "Blinding Fog",
+    "Bloodbriar",
+    "Blossom Dryad",
+    "Bone Splinters",
+    "Broken Bond",
+    "Cast Down",
+    "Contract Killing",
+    "Costly Plunder",
+    "Death Wind",
+    "Deathbloom Thallid",
+    "Defiant Salvager",
+    "Desert of the Glorified",
+    "Desert of the Indomitable",
+    "Druid of the Cowl",
+    "Eaten Alive",
+    "Epicure of Blood",
+    "Evolving Wilds",
+    "Fertile Thicket",
+    "Forest",
+    "Foul Orchard",
+    "Fungal Infection",
+    "Gavony Unhallowed",
+    "Gift of Paradise",
+    "Golgari Guildgate",
+    "Golgari Locket",
+    "Grasp of Darkness",
+    "Grow from the Ashes",
+    "Gruesome Fate",
+    "Hedron Crawler",
+    "Hierophant's Chalice",
+    "Jungle Hollow",
+    "Kozilek's Channeler",
+    "Launch Party",
+    "Leaf Gilder",
+    "Leafkin Druid",
+    "Lifespring Druid",
+    "Llanowar Elves",
+    "Llanowar Scout",
+    "Manalith",
+    "Mephitic Vapors",
+    "Merciless Resolve",
+    "Mortuary Mire",
+    "Murder",
+    "Naga Vitalist",
+    "Nantuko Husk",
+    "Natural Connection",
+    "New Horizons",
+    "Nissa's Pilgrimage",
+    "Orazca Relic",
+    "Overgrown Armasaur",
+    "Primal Druid",
+    "Pulse of Murasa",
+    "Rampant Growth",
+    "Renegade Map",
+    "Saproling Migration",
+    "Seer's Lantern",
+    "Severed Strands",
+    "Sheltered Aerie",
+    "Slimefoot, the Stowaway",
+    "Swamp",
+    "Thallid Omnivore",
+    "Traveler's Amulet",
+    "Ulvenwald Captive",
+    "Undercity Uprising",
+    "Vicious Offering",
+    "Voracious Null",
+    "Warden of Geometries",
+    "Wild Wanderer",
+    "Woodcutter's Grit",
+    "Yavimaya Sapherd"
+  ],
+  "event": "Archidekt",
+  "date": "2023-04-30",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4111699",
+  "mainboard": [
+    {
+      "name": "Altar's Reap",
+      "count": 1
+    },
+    {
+      "name": "Attune with Aether",
+      "count": 1
+    },
+    {
+      "name": "Beneath the Sands",
+      "count": 1
+    },
+    {
+      "name": "Blinding Fog",
+      "count": 1
+    },
+    {
+      "name": "Bloodbriar",
+      "count": 1
+    },
+    {
+      "name": "Blossom Dryad",
+      "count": 1
+    },
+    {
+      "name": "Bone Splinters",
+      "count": 1
+    },
+    {
+      "name": "Broken Bond",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Contract Killing",
+      "count": 1
+    },
+    {
+      "name": "Costly Plunder",
+      "count": 1
+    },
+    {
+      "name": "Death Wind",
+      "count": 1
+    },
+    {
+      "name": "Deathbloom Thallid",
+      "count": 1
+    },
+    {
+      "name": "Defiant Salvager",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Glorified",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Indomitable",
+      "count": 1
+    },
+    {
+      "name": "Druid of the Cowl",
+      "count": 1
+    },
+    {
+      "name": "Eaten Alive",
+      "count": 1
+    },
+    {
+      "name": "Epicure of Blood",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Fertile Thicket",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 14
+    },
+    {
+      "name": "Foul Orchard",
+      "count": 1
+    },
+    {
+      "name": "Fungal Infection",
+      "count": 1
+    },
+    {
+      "name": "Gavony Unhallowed",
+      "count": 1
+    },
+    {
+      "name": "Gift of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Golgari Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Golgari Locket",
+      "count": 1
+    },
+    {
+      "name": "Grasp of Darkness",
+      "count": 1
+    },
+    {
+      "name": "Grow from the Ashes",
+      "count": 1
+    },
+    {
+      "name": "Gruesome Fate",
+      "count": 1
+    },
+    {
+      "name": "Hedron Crawler",
+      "count": 1
+    },
+    {
+      "name": "Hierophant's Chalice",
+      "count": 1
+    },
+    {
+      "name": "Jungle Hollow",
+      "count": 1
+    },
+    {
+      "name": "Kozilek's Channeler",
+      "count": 1
+    },
+    {
+      "name": "Launch Party",
+      "count": 1
+    },
+    {
+      "name": "Leaf Gilder",
+      "count": 1
+    },
+    {
+      "name": "Leafkin Druid",
+      "count": 1
+    },
+    {
+      "name": "Lifespring Druid",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Scout",
+      "count": 1
+    },
+    {
+      "name": "Manalith",
+      "count": 1
+    },
+    {
+      "name": "Mephitic Vapors",
+      "count": 1
+    },
+    {
+      "name": "Merciless Resolve",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Murder",
+      "count": 1
+    },
+    {
+      "name": "Naga Vitalist",
+      "count": 1
+    },
+    {
+      "name": "Nantuko Husk",
+      "count": 1
+    },
+    {
+      "name": "Natural Connection",
+      "count": 1
+    },
+    {
+      "name": "New Horizons",
+      "count": 1
+    },
+    {
+      "name": "Nissa's Pilgrimage",
+      "count": 1
+    },
+    {
+      "name": "Orazca Relic",
+      "count": 1
+    },
+    {
+      "name": "Overgrown Armasaur",
+      "count": 1
+    },
+    {
+      "name": "Primal Druid",
+      "count": 1
+    },
+    {
+      "name": "Pulse of Murasa",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Renegade Map",
+      "count": 1
+    },
+    {
+      "name": "Saproling Migration",
+      "count": 1
+    },
+    {
+      "name": "Seer's Lantern",
+      "count": 1
+    },
+    {
+      "name": "Severed Strands",
+      "count": 1
+    },
+    {
+      "name": "Sheltered Aerie",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 15
+    },
+    {
+      "name": "Thallid Omnivore",
+      "count": 1
+    },
+    {
+      "name": "Traveler's Amulet",
+      "count": 1
+    },
+    {
+      "name": "Ulvenwald Captive",
+      "count": 1
+    },
+    {
+      "name": "Undercity Uprising",
+      "count": 1
+    },
+    {
+      "name": "Vicious Offering",
+      "count": 1
+    },
+    {
+      "name": "Voracious Null",
+      "count": 1
+    },
+    {
+      "name": "Warden of Geometries",
+      "count": 1
+    },
+    {
+      "name": "Wild Wanderer",
+      "count": 1
+    },
+    {
+      "name": "Woodcutter's Grit",
+      "count": 1
+    },
+    {
+      "name": "Yavimaya Sapherd",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Slimefoot, the Stowaway",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by LokiGoC"
+  ],
+  "hash": "15e147f92d472855",
+  "viewCount": 1582,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G"
+    ],
+    "pipCounts": {
+      "B": 27,
+      "G": 30
+    },
+    "sourceCounts": {
+      "B": 20,
+      "G": 19
+    },
+    "landCount": 37,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 15
+      },
+      {
+        "name": "Forest",
+        "count": 14
+      },
+      {
+        "name": "Desert of the Glorified",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 72,
+      "totalCardCount": 72,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Contract Killing"
+}

@@ -1,0 +1,232 @@
+{
+  "id": "mtgtop8-91496-894817",
+  "format": "modern",
+  "name": "Yawgmoth",
+  "archetype": "Yawgmoth",
+  "colors": [
+    "B",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Agatha's Soul Cauldron",
+    "Arasta of the Endless Web",
+    "Ashiok, Dream Render",
+    "Badgermole Cub",
+    "Boseiju, Who Endures",
+    "Delighted Halfling",
+    "Dredger's Insight",
+    "Dryad Arbor",
+    "Endurance",
+    "Fatal Push",
+    "Force of Vigor",
+    "Forest",
+    "Formidable Speaker",
+    "Green Sun's Zenith",
+    "Grist, the Hunger Tide",
+    "Guerrilla Gorilla",
+    "Malevolent Rumble",
+    "Misty Rainforest",
+    "Orcish Bowmasters",
+    "Overgrown Tomb",
+    "Scavenging Ooze",
+    "Spore Frog",
+    "Spymaster's Vault",
+    "Strangleroot Geist",
+    "Swamp",
+    "Thoughtseize",
+    "Underground Mortuary",
+    "Verdant Catacombs",
+    "Vexing Bauble",
+    "Walking Ballista",
+    "Yawgmoth, Thran Physician",
+    "Young Wolf"
+  ],
+  "event": "Reality Fracture Booster Box Tournament @ Nagoya (Japan)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91496&d=894817&f=MO",
+  "mainboard": [
+    {
+      "name": "Agatha's Soul Cauldron",
+      "count": 4
+    },
+    {
+      "name": "Badgermole Cub",
+      "count": 4
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 2
+    },
+    {
+      "name": "Delighted Halfling",
+      "count": 4
+    },
+    {
+      "name": "Dredger's Insight",
+      "count": 3
+    },
+    {
+      "name": "Dryad Arbor",
+      "count": 1
+    },
+    {
+      "name": "Endurance",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 2
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 1
+    },
+    {
+      "name": "Green Sun's Zenith",
+      "count": 3
+    },
+    {
+      "name": "Grist, the Hunger Tide",
+      "count": 2
+    },
+    {
+      "name": "Malevolent Rumble",
+      "count": 4
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 3
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 3
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 3
+    },
+    {
+      "name": "Spymaster's Vault",
+      "count": 3
+    },
+    {
+      "name": "Strangleroot Geist",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Underground Mortuary",
+      "count": 1
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 4
+    },
+    {
+      "name": "Walking Ballista",
+      "count": 3
+    },
+    {
+      "name": "Yawgmoth, Thran Physician",
+      "count": 4
+    },
+    {
+      "name": "Young Wolf",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Arasta of the Endless Web",
+      "count": 1
+    },
+    {
+      "name": "Ashiok, Dream Render",
+      "count": 1
+    },
+    {
+      "name": "Endurance",
+      "count": 1
+    },
+    {
+      "name": "Fatal Push",
+      "count": 3
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 2
+    },
+    {
+      "name": "Guerrilla Gorilla",
+      "count": 1
+    },
+    {
+      "name": "Scavenging Ooze",
+      "count": 1
+    },
+    {
+      "name": "Spore Frog",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 2
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "356905e92bc051fc",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 28,
+      "B": 13
+    },
+    "sourceCounts": {
+      "G": 9,
+      "B": 8
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Verdant Catacombs",
+        "count": 4
+      },
+      {
+        "name": "Misty Rainforest",
+        "count": 3
+      },
+      {
+        "name": "Overgrown Tomb",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Yawgmoth, Thran Physician"
+}

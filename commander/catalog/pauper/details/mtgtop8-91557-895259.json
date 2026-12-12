@@ -1,0 +1,241 @@
+{
+  "id": "mtgtop8-91557-895259",
+  "format": "pauper",
+  "name": "Affinity",
+  "archetype": "Affinity",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Grudge",
+    "Ash Barrens",
+    "Avenging Hunter",
+    "Baleful Strix",
+    "Blood Fountain",
+    "Breath Weapon",
+    "Cast into the Fire",
+    "Cleansing Wildfire",
+    "Cryogen Relic",
+    "Dispatch",
+    "Drossforge Bridge",
+    "Forest",
+    "Galvanic Blast",
+    "Giant's Boulder",
+    "Glint Hawk",
+    "Island",
+    "Krark-Clan Shaman",
+    "Mountain",
+    "Nihil Spellbomb",
+    "Plains",
+    "Pulse of Murasa",
+    "Pyroblast",
+    "Red Elemental Blast",
+    "Refurbished Familiar",
+    "Rustvale Bridge",
+    "Silverbluff Bridge",
+    "Slagwoods Bridge",
+    "Swamp",
+    "Thoughtcast",
+    "Toxin Analysis",
+    "Weather the Storm",
+    "Writhing Chrysalis"
+  ],
+  "event": "Israel Nationals 2026 @ Freak (Tel Aviv, Israel)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91557&d=895259&f=PAU",
+  "mainboard": [
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Avenging Hunter",
+      "count": 1
+    },
+    {
+      "name": "Baleful Strix",
+      "count": 4
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 1
+    },
+    {
+      "name": "Cleansing Wildfire",
+      "count": 4
+    },
+    {
+      "name": "Cryogen Relic",
+      "count": 4
+    },
+    {
+      "name": "Dispatch",
+      "count": 4
+    },
+    {
+      "name": "Drossforge Bridge",
+      "count": 3
+    },
+    {
+      "name": "Forest",
+      "count": 2
+    },
+    {
+      "name": "Galvanic Blast",
+      "count": 2
+    },
+    {
+      "name": "Giant's Boulder",
+      "count": 4
+    },
+    {
+      "name": "Glint Hawk",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Mountain",
+      "count": 2
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Pulse of Murasa",
+      "count": 1
+    },
+    {
+      "name": "Refurbished Familiar",
+      "count": 4
+    },
+    {
+      "name": "Rustvale Bridge",
+      "count": 2
+    },
+    {
+      "name": "Silverbluff Bridge",
+      "count": 3
+    },
+    {
+      "name": "Slagwoods Bridge",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 2
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 3
+    },
+    {
+      "name": "Writhing Chrysalis",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ancient Grudge",
+      "count": 1
+    },
+    {
+      "name": "Breath Weapon",
+      "count": 2
+    },
+    {
+      "name": "Cast into the Fire",
+      "count": 1
+    },
+    {
+      "name": "Krark-Clan Shaman",
+      "count": 3
+    },
+    {
+      "name": "Pyroblast",
+      "count": 2
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Toxin Analysis",
+      "count": 2
+    },
+    {
+      "name": "Weather the Storm",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "1fa58c2df89bb573",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 6,
+      "U": 11,
+      "B": 9,
+      "R": 10,
+      "W": 6
+    },
+    "sourceCounts": {
+      "C": 1,
+      "B": 5,
+      "R": 12,
+      "G": 4,
+      "U": 5,
+      "W": 3
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Drossforge Bridge",
+        "count": 3
+      },
+      {
+        "name": "Silverbluff Bridge",
+        "count": 3
+      },
+      {
+        "name": "Forest",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Thoughtcast"
+}

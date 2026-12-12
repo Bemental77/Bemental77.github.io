@@ -1,0 +1,168 @@
+{
+  "id": "mtgtop8-87745-865824",
+  "format": "standard",
+  "name": "Mono Blue Control",
+  "archetype": "Mono Blue Control",
+  "colors": [
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Annul",
+    "Boomerang Basics",
+    "Disdainful Stroke",
+    "Eddymurk Crab",
+    "Flow State",
+    "Get Out",
+    "Hydro-Man, Fluid Felon",
+    "Into the Flood Maw",
+    "Island",
+    "Namor the Sub-Mariner",
+    "Opt",
+    "Otterball Antics",
+    "Sleight of Hand",
+    "Soul-Guide Lantern",
+    "Spell Pierce",
+    "Spell Snare",
+    "Spider-Sense",
+    "Stock Up",
+    "Stormchaser's Talent",
+    "Tempest Djinn",
+    "The Ooze",
+    "Unable to Scream"
+  ],
+  "event": "The Last Sun 2026 Qualifier @ Sendai (Japan)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=87745&d=865824&f=ST",
+  "mainboard": [
+    {
+      "name": "Boomerang Basics",
+      "count": 4
+    },
+    {
+      "name": "Eddymurk Crab",
+      "count": 4
+    },
+    {
+      "name": "Flow State",
+      "count": 4
+    },
+    {
+      "name": "Get Out",
+      "count": 2
+    },
+    {
+      "name": "Into the Flood Maw",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 21
+    },
+    {
+      "name": "Namor the Sub-Mariner",
+      "count": 3
+    },
+    {
+      "name": "Opt",
+      "count": 4
+    },
+    {
+      "name": "Otterball Antics",
+      "count": 2
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 4
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "Stormchaser's Talent",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 2
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Hydro-Man, Fluid Felon",
+      "count": 1
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    },
+    {
+      "name": "Spider-Sense",
+      "count": 1
+    },
+    {
+      "name": "Stock Up",
+      "count": 1
+    },
+    {
+      "name": "Tempest Djinn",
+      "count": 4
+    },
+    {
+      "name": "The Ooze",
+      "count": 1
+    },
+    {
+      "name": "Unable to Scream",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "6e60772e27e6c0c0",
+  "manaProfile": {
+    "colors": [
+      "U"
+    ],
+    "pipCounts": {
+      "U": 48
+    },
+    "sourceCounts": {
+      "U": 21
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 21
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 13,
+      "totalCardCount": 13,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Eddymurk Crab"
+}

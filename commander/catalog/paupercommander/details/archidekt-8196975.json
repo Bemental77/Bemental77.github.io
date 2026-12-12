@@ -1,0 +1,423 @@
+{
+  "id": "archidekt-8196975",
+  "format": "paupercommander",
+  "name": "i'd tap that (and then untap that & put a +1/+1 counter on that; this ability only triggers once per turn)",
+  "archetype": "i'd tap that (and then untap that & put a +1/+1 counter on that; this ability only triggers once per turn)",
+  "colors": [
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Arbor Elf",
+    "Beast-Kin Ranger",
+    "Birchlore Rangers",
+    "Boreal Druid",
+    "Broken Bond",
+    "Broken Wings",
+    "Bushwhack",
+    "Carnivorous Canopy",
+    "Chorus of Might",
+    "Citanul Stalwart",
+    "Deepwood Denizen",
+    "Desert of the Indomitable",
+    "Dionus, Elvish Archdruid",
+    "Druid of the Cowl",
+    "Dwynen's Elite",
+    "Elfsworn Giant",
+    "Elvish Aberration",
+    "Elvish Branchbender",
+    "Elvish Guidance",
+    "Elvish Herder",
+    "Elvish Lyrist",
+    "Elvish Mystic",
+    "Elvish Pioneer",
+    "Elvish Vanguard",
+    "Elvish Visionary",
+    "Essence Warden",
+    "Evolution Witness",
+    "Farhaven Elf",
+    "Forest",
+    "Fyndhorn Elves",
+    "Giant Growth",
+    "Gingerbread Cabin",
+    "Ivy Lane Denizen",
+    "Jaspera Sentinel",
+    "Lead the Stampede",
+    "Leaf Gilder",
+    "Llanowar Elves",
+    "Llanowar Scout",
+    "Llanowar Visionary",
+    "Lothlórien Lookout",
+    "Lotus Petal",
+    "Lys Alana Huntmaster",
+    "Might of the Masses",
+    "Naturalize",
+    "Norwood Archers",
+    "Norwood Riders",
+    "Path of Ancestry",
+    "Pick Your Poison",
+    "Pollenbright Druid",
+    "Presence of Gond",
+    "Priest of Titania",
+    "Quirion Elves",
+    "Quirion Trailblazer",
+    "Reclaim",
+    "Regenerate",
+    "Return to Nature",
+    "Scattershot Archer",
+    "Slippery Karst",
+    "Snakeskin Veil",
+    "Spidersilk Armor",
+    "Sylvan Ranger",
+    "Taunting Elf",
+    "Timberwatch Elf",
+    "Tranquil Thicket",
+    "Ulamog's Crusher",
+    "Wellwisher",
+    "Wildheart Invoker",
+    "Winnower Patrol",
+    "Wirewood Elf",
+    "Wood Elves",
+    "Wrap in Vigor"
+  ],
+  "event": "Archidekt",
+  "date": "2025-08-06",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/8196975",
+  "mainboard": [
+    {
+      "name": "Arbor Elf",
+      "count": 1
+    },
+    {
+      "name": "Beast-Kin Ranger",
+      "count": 1
+    },
+    {
+      "name": "Birchlore Rangers",
+      "count": 1
+    },
+    {
+      "name": "Boreal Druid",
+      "count": 1
+    },
+    {
+      "name": "Broken Bond",
+      "count": 1
+    },
+    {
+      "name": "Broken Wings",
+      "count": 1
+    },
+    {
+      "name": "Bushwhack",
+      "count": 1
+    },
+    {
+      "name": "Carnivorous Canopy",
+      "count": 1
+    },
+    {
+      "name": "Chorus of Might",
+      "count": 1
+    },
+    {
+      "name": "Citanul Stalwart",
+      "count": 1
+    },
+    {
+      "name": "Deepwood Denizen",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Indomitable",
+      "count": 1
+    },
+    {
+      "name": "Druid of the Cowl",
+      "count": 1
+    },
+    {
+      "name": "Dwynen's Elite",
+      "count": 1
+    },
+    {
+      "name": "Elfsworn Giant",
+      "count": 1
+    },
+    {
+      "name": "Elvish Aberration",
+      "count": 1
+    },
+    {
+      "name": "Elvish Branchbender",
+      "count": 1
+    },
+    {
+      "name": "Elvish Guidance",
+      "count": 1
+    },
+    {
+      "name": "Elvish Herder",
+      "count": 1
+    },
+    {
+      "name": "Elvish Lyrist",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Elvish Pioneer",
+      "count": 1
+    },
+    {
+      "name": "Elvish Vanguard",
+      "count": 1
+    },
+    {
+      "name": "Elvish Visionary",
+      "count": 1
+    },
+    {
+      "name": "Essence Warden",
+      "count": 1
+    },
+    {
+      "name": "Evolution Witness",
+      "count": 1
+    },
+    {
+      "name": "Farhaven Elf",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 30
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 1
+    },
+    {
+      "name": "Giant Growth",
+      "count": 1
+    },
+    {
+      "name": "Gingerbread Cabin",
+      "count": 1
+    },
+    {
+      "name": "Ivy Lane Denizen",
+      "count": 1
+    },
+    {
+      "name": "Jaspera Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Lead the Stampede",
+      "count": 1
+    },
+    {
+      "name": "Leaf Gilder",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Scout",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Visionary",
+      "count": 1
+    },
+    {
+      "name": "Lothlórien Lookout",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Lys Alana Huntmaster",
+      "count": 1
+    },
+    {
+      "name": "Might of the Masses",
+      "count": 1
+    },
+    {
+      "name": "Naturalize",
+      "count": 1
+    },
+    {
+      "name": "Norwood Archers",
+      "count": 1
+    },
+    {
+      "name": "Norwood Riders",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Pick Your Poison",
+      "count": 1
+    },
+    {
+      "name": "Pollenbright Druid",
+      "count": 1
+    },
+    {
+      "name": "Presence of Gond",
+      "count": 1
+    },
+    {
+      "name": "Priest of Titania",
+      "count": 1
+    },
+    {
+      "name": "Quirion Elves",
+      "count": 1
+    },
+    {
+      "name": "Quirion Trailblazer",
+      "count": 1
+    },
+    {
+      "name": "Reclaim",
+      "count": 1
+    },
+    {
+      "name": "Regenerate",
+      "count": 1
+    },
+    {
+      "name": "Return to Nature",
+      "count": 1
+    },
+    {
+      "name": "Scattershot Archer",
+      "count": 1
+    },
+    {
+      "name": "Slippery Karst",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Spidersilk Armor",
+      "count": 1
+    },
+    {
+      "name": "Sylvan Ranger",
+      "count": 1
+    },
+    {
+      "name": "Taunting Elf",
+      "count": 1
+    },
+    {
+      "name": "Timberwatch Elf",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Ulamog's Crusher",
+      "count": 1
+    },
+    {
+      "name": "Wellwisher",
+      "count": 1
+    },
+    {
+      "name": "Wildheart Invoker",
+      "count": 1
+    },
+    {
+      "name": "Winnower Patrol",
+      "count": 1
+    },
+    {
+      "name": "Wirewood Elf",
+      "count": 1
+    },
+    {
+      "name": "Wood Elves",
+      "count": 1
+    },
+    {
+      "name": "Wrap in Vigor",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Dionus, Elvish Archdruid",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Elves",
+    "by foxelfprincess"
+  ],
+  "hash": "c309e5c7fe0169f0",
+  "viewCount": 1074,
+  "manaProfile": {
+    "colors": [
+      "G"
+    ],
+    "pipCounts": {
+      "G": 65
+    },
+    "sourceCounts": {
+      "G": 34
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 30
+      },
+      {
+        "name": "Desert of the Indomitable",
+        "count": 1
+      },
+      {
+        "name": "Gingerbread Cabin",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 70,
+      "totalCardCount": 70,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ulamog's Crusher"
+}

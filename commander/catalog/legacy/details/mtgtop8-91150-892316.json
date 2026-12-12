@@ -1,0 +1,195 @@
+{
+  "id": "mtgtop8-91150-892316",
+  "format": "legacy",
+  "name": "Dragon Stompy",
+  "archetype": "Dragon Stompy",
+  "colors": [
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Tomb",
+    "Blood Moon",
+    "Broadside Bombardiers",
+    "Chalice of the Void",
+    "Chrome Mox",
+    "City of Traitors",
+    "Disruptor Flute",
+    "Eldrazi Confluence",
+    "Ensnaring Bridge",
+    "Fable of the Mirror-Breaker",
+    "Fiery Confluence",
+    "Fury",
+    "Karn, the Great Creator",
+    "Liquimetal Coating",
+    "Magus of the Moon",
+    "Mountain",
+    "Mycosynth Lattice",
+    "Perilous Snare",
+    "Pyrogoyf",
+    "Shatterskull Smashing",
+    "Simian Spirit Guide",
+    "Sundering Eruption",
+    "The One Ring",
+    "Tormod's Crypt"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91150&d=892316&f=LE",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Blood Moon",
+      "count": 4
+    },
+    {
+      "name": "Broadside Bombardiers",
+      "count": 4
+    },
+    {
+      "name": "Chalice of the Void",
+      "count": 4
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 4
+    },
+    {
+      "name": "City of Traitors",
+      "count": 4
+    },
+    {
+      "name": "Fable of the Mirror-Breaker",
+      "count": 4
+    },
+    {
+      "name": "Fury",
+      "count": 4
+    },
+    {
+      "name": "Karn, the Great Creator",
+      "count": 4
+    },
+    {
+      "name": "Magus of the Moon",
+      "count": 2
+    },
+    {
+      "name": "Mountain",
+      "count": 4
+    },
+    {
+      "name": "Pyrogoyf",
+      "count": 2
+    },
+    {
+      "name": "Shatterskull Smashing",
+      "count": 4
+    },
+    {
+      "name": "Simian Spirit Guide",
+      "count": 4
+    },
+    {
+      "name": "Sundering Eruption",
+      "count": 4
+    },
+    {
+      "name": "The One Ring",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Disruptor Flute",
+      "count": 3
+    },
+    {
+      "name": "Eldrazi Confluence",
+      "count": 2
+    },
+    {
+      "name": "Ensnaring Bridge",
+      "count": 1
+    },
+    {
+      "name": "Fiery Confluence",
+      "count": 2
+    },
+    {
+      "name": "Liquimetal Coating",
+      "count": 1
+    },
+    {
+      "name": "Magus of the Moon",
+      "count": 1
+    },
+    {
+      "name": "Mycosynth Lattice",
+      "count": 1
+    },
+    {
+      "name": "Perilous Snare",
+      "count": 1
+    },
+    {
+      "name": "Pyrogoyf",
+      "count": 2
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "bb9072dbeeface8e",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 40
+    },
+    "sourceCounts": {
+      "C": 8,
+      "R": 4
+    },
+    "landCount": 12,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "City of Traitors",
+        "count": 4
+      },
+      {
+        "name": "Mountain",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 16,
+      "totalCardCount": 16,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Fury"
+}

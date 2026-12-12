@@ -1,0 +1,444 @@
+{
+  "id": "archidekt-5115058",
+  "format": "paupercommander",
+  "name": "[BUILT] Cunning Nightbonder PDH",
+  "archetype": "[BUILT] Cunning Nightbonder PDH",
+  "colors": [
+    "B",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aarakocra Sneak",
+    "Alexi's Cloak",
+    "Ambush Gigapede",
+    "Azure Fleet Admiral",
+    "Behold the Multiverse",
+    "Bladed Battle-Fan",
+    "Blitz Leech",
+    "Breaching Hippocamp",
+    "Burrog Befuddler",
+    "Cast Down",
+    "Chrome Prowler",
+    "Cloaked Siren",
+    "Contaminated Aquifer",
+    "Counterspell",
+    "Cradle of Safety",
+    "Crookclaw Transmuter",
+    "Crypt Incursion",
+    "Cunning Nightbonder",
+    "Daring Thunder-Thief",
+    "Demon's Due",
+    "Dewdrop Spy",
+    "Dimir Aqueduct",
+    "Dimir Guildgate",
+    "Dismal Backwater",
+    "Echoing Decay",
+    "Eel Umbra",
+    "Exclude",
+    "Faerie Duelist",
+    "Faerie Invaders",
+    "Fall from Favor",
+    "Fungal Fortitude",
+    "Go for the Throat",
+    "Grey Havens Navigator",
+    "Hieroglyphic Illumination",
+    "Hired Blade",
+    "Ice Tunnel",
+    "Island",
+    "Jarl of the Forsaken",
+    "Koilos Roc",
+    "Living Tempest",
+    "Lurking Deadeye",
+    "Masked Blackguard",
+    "Meeting of Minds",
+    "Mistvault Bridge",
+    "Mystical Teachings",
+    "Nephalia Seakite",
+    "Nimana Skydancer",
+    "Omen of the Dead",
+    "Omen of the Sea",
+    "Ophidian Eye",
+    "Pestermite",
+    "Quick Study",
+    "Rooftop Assassin",
+    "Saiba Cryptomancer",
+    "Scion of Stygia",
+    "Sentinels of Glen Elendra",
+    "Soul Read",
+    "Soured Springs",
+    "Spellstutter Sprite",
+    "Spire Monitor",
+    "Starlit Mantle",
+    "Stingblade Assassin",
+    "Stormrider Spirit",
+    "Stunning Strike",
+    "Swamp",
+    "Tamiyo's Compleation",
+    "Think Twice",
+    "Thorn of the Black Rose",
+    "Undersea Invader",
+    "Utter Insignificance",
+    "Vexing Gull",
+    "Vicious Battlerager",
+    "Waterfront District",
+    "Whisper Agent",
+    "Wind Strider"
+  ],
+  "event": "Archidekt",
+  "date": "2025-03-24",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5115058",
+  "mainboard": [
+    {
+      "name": "Aarakocra Sneak",
+      "count": 1
+    },
+    {
+      "name": "Alexi's Cloak",
+      "count": 1
+    },
+    {
+      "name": "Ambush Gigapede",
+      "count": 1
+    },
+    {
+      "name": "Azure Fleet Admiral",
+      "count": 1
+    },
+    {
+      "name": "Behold the Multiverse",
+      "count": 1
+    },
+    {
+      "name": "Bladed Battle-Fan",
+      "count": 1
+    },
+    {
+      "name": "Blitz Leech",
+      "count": 1
+    },
+    {
+      "name": "Breaching Hippocamp",
+      "count": 1
+    },
+    {
+      "name": "Burrog Befuddler",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Chrome Prowler",
+      "count": 1
+    },
+    {
+      "name": "Cloaked Siren",
+      "count": 1
+    },
+    {
+      "name": "Contaminated Aquifer",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Cradle of Safety",
+      "count": 1
+    },
+    {
+      "name": "Crookclaw Transmuter",
+      "count": 1
+    },
+    {
+      "name": "Crypt Incursion",
+      "count": 1
+    },
+    {
+      "name": "Daring Thunder-Thief",
+      "count": 1
+    },
+    {
+      "name": "Demon's Due",
+      "count": 1
+    },
+    {
+      "name": "Dewdrop Spy",
+      "count": 1
+    },
+    {
+      "name": "Dimir Aqueduct",
+      "count": 1
+    },
+    {
+      "name": "Dimir Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Dismal Backwater",
+      "count": 1
+    },
+    {
+      "name": "Echoing Decay",
+      "count": 1
+    },
+    {
+      "name": "Eel Umbra",
+      "count": 1
+    },
+    {
+      "name": "Exclude",
+      "count": 1
+    },
+    {
+      "name": "Faerie Duelist",
+      "count": 1
+    },
+    {
+      "name": "Faerie Invaders",
+      "count": 1
+    },
+    {
+      "name": "Fall from Favor",
+      "count": 1
+    },
+    {
+      "name": "Fungal Fortitude",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Grey Havens Navigator",
+      "count": 1
+    },
+    {
+      "name": "Hieroglyphic Illumination",
+      "count": 1
+    },
+    {
+      "name": "Hired Blade",
+      "count": 1
+    },
+    {
+      "name": "Ice Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 20
+    },
+    {
+      "name": "Jarl of the Forsaken",
+      "count": 1
+    },
+    {
+      "name": "Koilos Roc",
+      "count": 1
+    },
+    {
+      "name": "Living Tempest",
+      "count": 1
+    },
+    {
+      "name": "Lurking Deadeye",
+      "count": 1
+    },
+    {
+      "name": "Masked Blackguard",
+      "count": 1
+    },
+    {
+      "name": "Meeting of Minds",
+      "count": 1
+    },
+    {
+      "name": "Mistvault Bridge",
+      "count": 1
+    },
+    {
+      "name": "Mystical Teachings",
+      "count": 1
+    },
+    {
+      "name": "Nephalia Seakite",
+      "count": 1
+    },
+    {
+      "name": "Nimana Skydancer",
+      "count": 1
+    },
+    {
+      "name": "Omen of the Dead",
+      "count": 1
+    },
+    {
+      "name": "Omen of the Sea",
+      "count": 1
+    },
+    {
+      "name": "Ophidian Eye",
+      "count": 1
+    },
+    {
+      "name": "Pestermite",
+      "count": 1
+    },
+    {
+      "name": "Quick Study",
+      "count": 1
+    },
+    {
+      "name": "Rooftop Assassin",
+      "count": 1
+    },
+    {
+      "name": "Saiba Cryptomancer",
+      "count": 1
+    },
+    {
+      "name": "Scion of Stygia",
+      "count": 1
+    },
+    {
+      "name": "Sentinels of Glen Elendra",
+      "count": 1
+    },
+    {
+      "name": "Soul Read",
+      "count": 1
+    },
+    {
+      "name": "Soured Springs",
+      "count": 1
+    },
+    {
+      "name": "Spellstutter Sprite",
+      "count": 1
+    },
+    {
+      "name": "Spire Monitor",
+      "count": 1
+    },
+    {
+      "name": "Starlit Mantle",
+      "count": 1
+    },
+    {
+      "name": "Stingblade Assassin",
+      "count": 1
+    },
+    {
+      "name": "Stormrider Spirit",
+      "count": 1
+    },
+    {
+      "name": "Stunning Strike",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 7
+    },
+    {
+      "name": "Tamiyo's Compleation",
+      "count": 1
+    },
+    {
+      "name": "Think Twice",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    },
+    {
+      "name": "Undersea Invader",
+      "count": 1
+    },
+    {
+      "name": "Utter Insignificance",
+      "count": 1
+    },
+    {
+      "name": "Vexing Gull",
+      "count": 1
+    },
+    {
+      "name": "Vicious Battlerager",
+      "count": 1
+    },
+    {
+      "name": "Waterfront District",
+      "count": 1
+    },
+    {
+      "name": "Whisper Agent",
+      "count": 1
+    },
+    {
+      "name": "Wind Strider",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Cunning Nightbonder",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Squillem"
+  ],
+  "hash": "ff4339cfe568028b",
+  "viewCount": 1080,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 49,
+      "B": 22
+    },
+    "sourceCounts": {
+      "B": 15,
+      "U": 28
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 20
+      },
+      {
+        "name": "Swamp",
+        "count": 7
+      },
+      {
+        "name": "Contaminated Aquifer",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 74,
+      "totalCardCount": 74,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ambush Gigapede"
+}

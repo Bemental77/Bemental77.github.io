@@ -1,0 +1,215 @@
+{
+  "id": "mtgtop8-89764-881242",
+  "format": "pioneer",
+  "name": "Jund Sacrifice",
+  "archetype": "Jund Sacrifice",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Bitter Triumph",
+    "Blackcleave Cliffs",
+    "Blazemire Verge",
+    "Blightstep Pathway",
+    "Blood Crypt",
+    "Bloodtithe Harvester",
+    "Cauldron Familiar",
+    "Claim the Firstborn",
+    "Deadly Dispute",
+    "Den of the Bugbear",
+    "Fable of the Mirror-Breaker",
+    "Fatal Push",
+    "Fountainport",
+    "Mayhem Devil",
+    "Ob Nixilis, the Adversary",
+    "Overgrown Tomb",
+    "Path of Peril",
+    "Scavenger's Talent",
+    "Snow-Covered Swamp",
+    "Sokenzan, Crucible of Defiance",
+    "Takenuma, Abandoned Mire",
+    "The Legend of Roku",
+    "The Meathook Massacre",
+    "Thoughtseize",
+    "Unlicensed Hearse",
+    "Witch's Oven",
+    "Ygra, Eater of All"
+  ],
+  "event": "Jaffer's The Hobbit Mosh Pit @ Jaffer's Arena Amphitheatre",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89764&d=881242&f=PI",
+  "mainboard": [
+    {
+      "name": "Blackcleave Cliffs",
+      "count": 3
+    },
+    {
+      "name": "Blazemire Verge",
+      "count": 2
+    },
+    {
+      "name": "Blightstep Pathway",
+      "count": 4
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 4
+    },
+    {
+      "name": "Bloodtithe Harvester",
+      "count": 4
+    },
+    {
+      "name": "Cauldron Familiar",
+      "count": 4
+    },
+    {
+      "name": "Claim the Firstborn",
+      "count": 2
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 4
+    },
+    {
+      "name": "Den of the Bugbear",
+      "count": 1
+    },
+    {
+      "name": "Fable of the Mirror-Breaker",
+      "count": 4
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Fountainport",
+      "count": 1
+    },
+    {
+      "name": "Mayhem Devil",
+      "count": 4
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 3
+    },
+    {
+      "name": "Scavenger's Talent",
+      "count": 4
+    },
+    {
+      "name": "Snow-Covered Swamp",
+      "count": 2
+    },
+    {
+      "name": "Sokenzan, Crucible of Defiance",
+      "count": 1
+    },
+    {
+      "name": "Takenuma, Abandoned Mire",
+      "count": 1
+    },
+    {
+      "name": "The Meathook Massacre",
+      "count": 1
+    },
+    {
+      "name": "Witch's Oven",
+      "count": 4
+    },
+    {
+      "name": "Ygra, Eater of All",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 2
+    },
+    {
+      "name": "Bitter Triumph",
+      "count": 1
+    },
+    {
+      "name": "Ob Nixilis, the Adversary",
+      "count": 2
+    },
+    {
+      "name": "Path of Peril",
+      "count": 2
+    },
+    {
+      "name": "The Legend of Roku",
+      "count": 3
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 3
+    },
+    {
+      "name": "Unlicensed Hearse",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "9926b378b4027f78",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "B": 29,
+      "R": 14,
+      "G": 3
+    },
+    "sourceCounts": {
+      "B": 19,
+      "R": 15,
+      "C": 1,
+      "G": 3
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Blightstep Pathway",
+        "count": 4
+      },
+      {
+        "name": "Blood Crypt",
+        "count": 4
+      },
+      {
+        "name": "Blackcleave Cliffs",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ygra, Eater of All"
+}

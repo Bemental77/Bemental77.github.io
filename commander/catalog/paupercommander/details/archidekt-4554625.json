@@ -1,0 +1,429 @@
+{
+  "id": "archidekt-4554625",
+  "format": "paupercommander",
+  "name": "Replication Specialist Artifacts AKA \"Gadzooks!\"",
+  "archetype": "Replication Specialist Artifacts AKA \"Gadzooks!\"",
+  "colors": [
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aether Spellbomb",
+    "Aether Tradewinds",
+    "Ancestral Statue",
+    "Arcane Signet",
+    "Archaeomender",
+    "Basilisk Gate",
+    "Blur",
+    "Bonder's Ornament",
+    "Commander's Sphere",
+    "Counterspell",
+    "Courier's Capsule",
+    "Darksteel Citadel",
+    "Decanter of Endless Water",
+    "Depth Charge Colossus",
+    "Dramatic Reversal",
+    "Dutiful Replicator",
+    "Ecologist's Terrarium",
+    "Energy Tap",
+    "Etherium Sculptor",
+    "Etherium Spinner",
+    "Expedition Map",
+    "Filigree Familiar",
+    "Foundry Inspector",
+    "Golem Foundry",
+    "Guardians of Koilos",
+    "Heap Gate",
+    "Honored Heirloom",
+    "Howling Golem",
+    "Ichor Wellspring",
+    "Island",
+    "Kenku Artificer",
+    "Machinate",
+    "Magnifying Glass",
+    "Mana Geode",
+    "Marching Duodrone",
+    "Mind Stone",
+    "Mirrorshell Crab",
+    "Moonfolk Puzzlemaker",
+    "Moonsnare Prototype",
+    "Mycosynth Wellspring",
+    "Myr Enforcer",
+    "Myr Retriever",
+    "Mystic Sanctuary",
+    "Neurok Stealthsuit",
+    "Oboro Breezecaller",
+    "Opal Palace",
+    "Orazca Relic",
+    "Ornithopter of Paradise",
+    "Planar Incision",
+    "Powerstone Shard",
+    "Prismatic Lens",
+    "Replication Specialist",
+    "Resculpt",
+    "Scaretiller",
+    "Seat of the Synod",
+    "Secrets of the Golden City",
+    "Sky Diamond",
+    "Skyswimmer Koi",
+    "Sojourner's Companion",
+    "Spire Golem",
+    "Sword Coast Serpent",
+    "Teferi's Time Twist",
+    "Third Path Savant",
+    "Thoughtcast",
+    "Trailblazer's Torch",
+    "Treasure Cruise",
+    "Ur-Golem's Eye",
+    "Urza's Mine",
+    "Urza's Power Plant",
+    "Urza's Tower",
+    "Whispersilk Cloak",
+    "Witching Well"
+  ],
+  "event": "Archidekt",
+  "date": "2023-07-07",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4554625",
+  "mainboard": [
+    {
+      "name": "Aether Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Aether Tradewinds",
+      "count": 1
+    },
+    {
+      "name": "Ancestral Statue",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archaeomender",
+      "count": 1
+    },
+    {
+      "name": "Basilisk Gate",
+      "count": 1
+    },
+    {
+      "name": "Blur",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Courier's Capsule",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Decanter of Endless Water",
+      "count": 1
+    },
+    {
+      "name": "Depth Charge Colossus",
+      "count": 1
+    },
+    {
+      "name": "Dramatic Reversal",
+      "count": 1
+    },
+    {
+      "name": "Dutiful Replicator",
+      "count": 1
+    },
+    {
+      "name": "Ecologist's Terrarium",
+      "count": 1
+    },
+    {
+      "name": "Energy Tap",
+      "count": 1
+    },
+    {
+      "name": "Etherium Sculptor",
+      "count": 1
+    },
+    {
+      "name": "Etherium Spinner",
+      "count": 1
+    },
+    {
+      "name": "Expedition Map",
+      "count": 1
+    },
+    {
+      "name": "Filigree Familiar",
+      "count": 1
+    },
+    {
+      "name": "Foundry Inspector",
+      "count": 1
+    },
+    {
+      "name": "Golem Foundry",
+      "count": 1
+    },
+    {
+      "name": "Guardians of Koilos",
+      "count": 1
+    },
+    {
+      "name": "Heap Gate",
+      "count": 1
+    },
+    {
+      "name": "Honored Heirloom",
+      "count": 1
+    },
+    {
+      "name": "Howling Golem",
+      "count": 1
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 29
+    },
+    {
+      "name": "Kenku Artificer",
+      "count": 1
+    },
+    {
+      "name": "Machinate",
+      "count": 1
+    },
+    {
+      "name": "Magnifying Glass",
+      "count": 1
+    },
+    {
+      "name": "Mana Geode",
+      "count": 1
+    },
+    {
+      "name": "Marching Duodrone",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mirrorshell Crab",
+      "count": 1
+    },
+    {
+      "name": "Moonfolk Puzzlemaker",
+      "count": 1
+    },
+    {
+      "name": "Moonsnare Prototype",
+      "count": 1
+    },
+    {
+      "name": "Mycosynth Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Myr Enforcer",
+      "count": 1
+    },
+    {
+      "name": "Myr Retriever",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Neurok Stealthsuit",
+      "count": 1
+    },
+    {
+      "name": "Oboro Breezecaller",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Orazca Relic",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Planar Incision",
+      "count": 1
+    },
+    {
+      "name": "Powerstone Shard",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Lens",
+      "count": 1
+    },
+    {
+      "name": "Resculpt",
+      "count": 1
+    },
+    {
+      "name": "Scaretiller",
+      "count": 1
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 1
+    },
+    {
+      "name": "Secrets of the Golden City",
+      "count": 1
+    },
+    {
+      "name": "Sky Diamond",
+      "count": 1
+    },
+    {
+      "name": "Skyswimmer Koi",
+      "count": 1
+    },
+    {
+      "name": "Sojourner's Companion",
+      "count": 1
+    },
+    {
+      "name": "Spire Golem",
+      "count": 1
+    },
+    {
+      "name": "Sword Coast Serpent",
+      "count": 1
+    },
+    {
+      "name": "Teferi's Time Twist",
+      "count": 1
+    },
+    {
+      "name": "Third Path Savant",
+      "count": 1
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 1
+    },
+    {
+      "name": "Trailblazer's Torch",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Ur-Golem's Eye",
+      "count": 1
+    },
+    {
+      "name": "Urza's Mine",
+      "count": 1
+    },
+    {
+      "name": "Urza's Power Plant",
+      "count": 1
+    },
+    {
+      "name": "Urza's Tower",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Witching Well",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Replication Specialist",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Clones",
+    "by Spoon13"
+  ],
+  "hash": "cbf565bb21aaa6f5",
+  "viewCount": 1053,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 31
+    },
+    "sourceCounts": {
+      "C": 5,
+      "U": 31
+    },
+    "landCount": 38,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 29
+      },
+      {
+        "name": "Basilisk Gate",
+        "count": 1
+      },
+      {
+        "name": "Darksteel Citadel",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 71,
+      "totalCardCount": 71,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Depth Charge Colossus"
+}

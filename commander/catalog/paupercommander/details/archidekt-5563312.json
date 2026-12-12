@@ -1,0 +1,477 @@
+{
+  "id": "archidekt-5563312",
+  "format": "paupercommander",
+  "name": "BW Life Gain",
+  "archetype": "BW Life Gain",
+  "colors": [
+    "B",
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Anoint with Affliction",
+    "Arcane Signet",
+    "Basilica Guards",
+    "Basilica Screecher",
+    "Black Dragon Gate",
+    "Candy Trail",
+    "Cast Down",
+    "Cathar Commando",
+    "Celestial Unicorn",
+    "Citadel Gate",
+    "Cloudshift",
+    "Command Tower",
+    "Corrupted Conviction",
+    "Creeping Bloodsucker",
+    "Crib Swap",
+    "Dawnbringer Cleric",
+    "Deadly Dispute",
+    "Deathgreeter",
+    "Ephemerate",
+    "Epicure of Blood",
+    "Evolving Wilds",
+    "Feed the Serpent",
+    "Feed the Swarm",
+    "Fellwar Stone",
+    "Filigree Familiar",
+    "Flicker of Fate",
+    "Generous Gift",
+    "Go for the Throat",
+    "Goldmire Bridge",
+    "Gray Merchant of Asphodel",
+    "Healer's Hawk",
+    "Ill-Gotten Inheritance",
+    "Impassioned Orator",
+    "Inspiring Overseer",
+    "Kaya's Ghostform",
+    "Kingpin's Pet",
+    "Kor Cartographer",
+    "Kor Celebrant",
+    "Lunarch Veteran",
+    "Marauding Blight-Priest",
+    "Mind Stone",
+    "Night's Whisper",
+    "Orzhov Basilica",
+    "Orzhov Cluestone",
+    "Orzhov Signet",
+    "Path of Ancestry",
+    "Phyrexian Gargantua",
+    "Phyrexian Rager",
+    "Pilgrim's Eye",
+    "Plains",
+    "Priest of Ancient Lore",
+    "Read the Bones",
+    "Shire Terrace",
+    "Sign in Blood",
+    "Skyscanner",
+    "Snowfield Sinkhole",
+    "Soul Warden",
+    "Soul's Attendant",
+    "Spirited Companion",
+    "Sunlit Marsh",
+    "Suture Priest",
+    "Swamp",
+    "Syndic of Tithes",
+    "Syndicate Enforcer",
+    "Syphon Mind",
+    "Terramorphic Expanse",
+    "The Dross Pits",
+    "The Fair Basilica",
+    "Thought Vessel",
+    "Thraben Inspector",
+    "Thriving Heath",
+    "Thriving Moor",
+    "Tithe Drinker",
+    "Unearth",
+    "Village Bell-Ringer",
+    "Village Rites",
+    "Vizkopa Guildmage",
+    "Walking Atlas",
+    "Wayfarer's Bauble",
+    "Whitemane Lion",
+    "Witch's Cottage"
+  ],
+  "event": "Archidekt",
+  "date": "2023-10-06",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5563312",
+  "mainboard": [
+    {
+      "name": "Anoint with Affliction",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Basilica Guards",
+      "count": 1
+    },
+    {
+      "name": "Basilica Screecher",
+      "count": 1
+    },
+    {
+      "name": "Black Dragon Gate",
+      "count": 1
+    },
+    {
+      "name": "Candy Trail",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Cathar Commando",
+      "count": 1
+    },
+    {
+      "name": "Celestial Unicorn",
+      "count": 1
+    },
+    {
+      "name": "Citadel Gate",
+      "count": 1
+    },
+    {
+      "name": "Cloudshift",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Corrupted Conviction",
+      "count": 1
+    },
+    {
+      "name": "Creeping Bloodsucker",
+      "count": 1
+    },
+    {
+      "name": "Crib Swap",
+      "count": 1
+    },
+    {
+      "name": "Dawnbringer Cleric",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Deathgreeter",
+      "count": 1
+    },
+    {
+      "name": "Ephemerate",
+      "count": 1
+    },
+    {
+      "name": "Epicure of Blood",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Feed the Serpent",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Filigree Familiar",
+      "count": 1
+    },
+    {
+      "name": "Flicker of Fate",
+      "count": 1
+    },
+    {
+      "name": "Generous Gift",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Goldmire Bridge",
+      "count": 1
+    },
+    {
+      "name": "Gray Merchant of Asphodel",
+      "count": 1
+    },
+    {
+      "name": "Healer's Hawk",
+      "count": 1
+    },
+    {
+      "name": "Ill-Gotten Inheritance",
+      "count": 1
+    },
+    {
+      "name": "Impassioned Orator",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Overseer",
+      "count": 1
+    },
+    {
+      "name": "Kaya's Ghostform",
+      "count": 1
+    },
+    {
+      "name": "Kingpin's Pet",
+      "count": 1
+    },
+    {
+      "name": "Kor Cartographer",
+      "count": 1
+    },
+    {
+      "name": "Kor Celebrant",
+      "count": 1
+    },
+    {
+      "name": "Lunarch Veteran",
+      "count": 1
+    },
+    {
+      "name": "Marauding Blight-Priest",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Basilica",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Cluestone",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Signet",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Gargantua",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Rager",
+      "count": 1
+    },
+    {
+      "name": "Pilgrim's Eye",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 10
+    },
+    {
+      "name": "Priest of Ancient Lore",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Shire Terrace",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Skyscanner",
+      "count": 1
+    },
+    {
+      "name": "Snowfield Sinkhole",
+      "count": 1
+    },
+    {
+      "name": "Soul Warden",
+      "count": 1
+    },
+    {
+      "name": "Soul's Attendant",
+      "count": 1
+    },
+    {
+      "name": "Spirited Companion",
+      "count": 1
+    },
+    {
+      "name": "Sunlit Marsh",
+      "count": 1
+    },
+    {
+      "name": "Suture Priest",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 11
+    },
+    {
+      "name": "Syndic of Tithes",
+      "count": 1
+    },
+    {
+      "name": "Syndicate Enforcer",
+      "count": 1
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "The Dross Pits",
+      "count": 1
+    },
+    {
+      "name": "The Fair Basilica",
+      "count": 1
+    },
+    {
+      "name": "Thought Vessel",
+      "count": 1
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 1
+    },
+    {
+      "name": "Thriving Heath",
+      "count": 1
+    },
+    {
+      "name": "Thriving Moor",
+      "count": 1
+    },
+    {
+      "name": "Tithe Drinker",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Village Bell-Ringer",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Walking Atlas",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Whitemane Lion",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Vizkopa Guildmage",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by BathroomBrewsMTG"
+  ],
+  "hash": "9248a1b731380967",
+  "viewCount": 1976,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 30,
+      "W": 26
+    },
+    "sourceCounts": {
+      "B": 17,
+      "W": 15,
+      "C": 1
+    },
+    "landCount": 37,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 11
+      },
+      {
+        "name": "Plains",
+        "count": 10
+      },
+      {
+        "name": "Black Dragon Gate",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 80,
+      "totalCardCount": 80,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Phyrexian Gargantua"
+}

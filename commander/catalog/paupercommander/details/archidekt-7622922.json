@@ -1,0 +1,430 @@
+{
+  "id": "archidekt-7622922",
+  "format": "paupercommander",
+  "name": "Uncommanders - Rising Remains",
+  "archetype": "Uncommanders - Rising Remains",
+  "colors": [
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Arbor Elf",
+    "Arcane Signet",
+    "Ashnod's Altar",
+    "Big Score",
+    "Bitter Reunion",
+    "Blisterpod",
+    "Broken Bond",
+    "Burning-Tree Emissary",
+    "Cathartic Reunion",
+    "Circle of the Land Druid",
+    "Cloakwood Hermit",
+    "Command Tower",
+    "Crashing Drawbridge",
+    "Crawling Infestation",
+    "Demand Answers",
+    "Elvish Mystic",
+    "End the Festivities",
+    "Evolution Charm",
+    "Faithless Looting",
+    "Fellwar Stone",
+    "Forest",
+    "Forgotten Cave",
+    "Fyndhorn Elves",
+    "Gilt-Leaf Ambush",
+    "Goblin Anarchomancer",
+    "Goblin Bushwhacker",
+    "Goblin War Party",
+    "Grapple with the Past",
+    "Great Furnace",
+    "Grim Initiate",
+    "Gruul Signet",
+    "Gruul Turf",
+    "Gut, True Soul Zealot",
+    "Hull Breach",
+    "Ichor Wellspring",
+    "Impact Tremors",
+    "Impulsive Pilferer",
+    "Iron Apprentice",
+    "Llanowar Elves",
+    "Masked Vandal",
+    "Massive Raid",
+    "Master Chef",
+    "Mogg War Marshal",
+    "Mountain",
+    "Mycosynth Wellspring",
+    "Nature's Claim",
+    "Ornithopter",
+    "Outnumber",
+    "Poison Dart Frog",
+    "Ram Through",
+    "Rapacious One",
+    "Reckless Impulse",
+    "Revive the Shire",
+    "Sakura-Tribe Elder",
+    "Satyr Wayfinder",
+    "Scaretiller",
+    "Shock",
+    "Slagwoods Bridge",
+    "Spidersilk Armor",
+    "Spore Frog",
+    "Springleaf Drum",
+    "Thrill of Possibility",
+    "Tinder Wall",
+    "Tormenting Voice",
+    "Tranquil Thicket",
+    "Tree of Tales",
+    "Tukatongue Thallid",
+    "Violent Outburst",
+    "Vorrac Battlehorns",
+    "Wild Cantor",
+    "Witty Roastmaster"
+  ],
+  "event": "Archidekt",
+  "date": "2024-05-11",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/7622922",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Arbor Elf",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ashnod's Altar",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Bitter Reunion",
+      "count": 1
+    },
+    {
+      "name": "Blisterpod",
+      "count": 1
+    },
+    {
+      "name": "Broken Bond",
+      "count": 1
+    },
+    {
+      "name": "Burning-Tree Emissary",
+      "count": 1
+    },
+    {
+      "name": "Cathartic Reunion",
+      "count": 1
+    },
+    {
+      "name": "Circle of the Land Druid",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Crashing Drawbridge",
+      "count": 1
+    },
+    {
+      "name": "Crawling Infestation",
+      "count": 1
+    },
+    {
+      "name": "Demand Answers",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "End the Festivities",
+      "count": 1
+    },
+    {
+      "name": "Evolution Charm",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 15
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 1
+    },
+    {
+      "name": "Gilt-Leaf Ambush",
+      "count": 1
+    },
+    {
+      "name": "Goblin Anarchomancer",
+      "count": 1
+    },
+    {
+      "name": "Goblin Bushwhacker",
+      "count": 1
+    },
+    {
+      "name": "Goblin War Party",
+      "count": 1
+    },
+    {
+      "name": "Grapple with the Past",
+      "count": 1
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "Grim Initiate",
+      "count": 1
+    },
+    {
+      "name": "Gruul Signet",
+      "count": 1
+    },
+    {
+      "name": "Gruul Turf",
+      "count": 1
+    },
+    {
+      "name": "Hull Breach",
+      "count": 1
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Impact Tremors",
+      "count": 1
+    },
+    {
+      "name": "Impulsive Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Iron Apprentice",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 1
+    },
+    {
+      "name": "Massive Raid",
+      "count": 1
+    },
+    {
+      "name": "Master Chef",
+      "count": 1
+    },
+    {
+      "name": "Mogg War Marshal",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 15
+    },
+    {
+      "name": "Mycosynth Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Nature's Claim",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter",
+      "count": 1
+    },
+    {
+      "name": "Outnumber",
+      "count": 1
+    },
+    {
+      "name": "Poison Dart Frog",
+      "count": 1
+    },
+    {
+      "name": "Ram Through",
+      "count": 1
+    },
+    {
+      "name": "Rapacious One",
+      "count": 1
+    },
+    {
+      "name": "Reckless Impulse",
+      "count": 1
+    },
+    {
+      "name": "Revive the Shire",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Satyr Wayfinder",
+      "count": 1
+    },
+    {
+      "name": "Scaretiller",
+      "count": 1
+    },
+    {
+      "name": "Shock",
+      "count": 1
+    },
+    {
+      "name": "Slagwoods Bridge",
+      "count": 1
+    },
+    {
+      "name": "Spidersilk Armor",
+      "count": 1
+    },
+    {
+      "name": "Spore Frog",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Thrill of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Tinder Wall",
+      "count": 1
+    },
+    {
+      "name": "Tormenting Voice",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Tree of Tales",
+      "count": 1
+    },
+    {
+      "name": "Tukatongue Thallid",
+      "count": 1
+    },
+    {
+      "name": "Violent Outburst",
+      "count": 1
+    },
+    {
+      "name": "Vorrac Battlehorns",
+      "count": 1
+    },
+    {
+      "name": "Wild Cantor",
+      "count": 1
+    },
+    {
+      "name": "Witty Roastmaster",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Cloakwood Hermit",
+      "count": 1
+    },
+    {
+      "name": "Gut, True Soul Zealot",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Kjeldur"
+  ],
+  "hash": "e37509a798e46a6f",
+  "viewCount": 1296,
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 28,
+      "G": 29
+    },
+    "sourceCounts": {
+      "G": 19,
+      "R": 19
+    },
+    "landCount": 37,
+    "predominantColors": [
+      "G",
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 15
+      },
+      {
+        "name": "Mountain",
+        "count": 15
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 70,
+      "totalCardCount": 70,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Rapacious One"
+}

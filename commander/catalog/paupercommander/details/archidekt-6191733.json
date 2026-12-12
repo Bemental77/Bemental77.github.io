@@ -1,0 +1,476 @@
+{
+  "id": "archidekt-6191733",
+  "format": "paupercommander",
+  "name": "Souldherder v2",
+  "archetype": "Souldherder v2",
+  "colors": [
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aarakocra Sneak",
+    "Aboshan's Desire",
+    "Arcane Denial",
+    "Arcane Signet",
+    "Archaeomancer",
+    "Ash Barrens",
+    "Aven Eternal",
+    "Aviation Pioneer",
+    "Azorius Chancery",
+    "Benevolent Blessing",
+    "Candletrap",
+    "Chains of Custody",
+    "Cho-Manno's Blessing",
+    "Cloud of Faeries",
+    "Cloudkin Seer",
+    "Command Tower",
+    "Counterspell",
+    "Countless Gears Renegade",
+    "Crystal Grotto",
+    "Dawnbringer Cleric",
+    "Diplomatic Immunity",
+    "Displace",
+    "Eldrazi Skyspawner",
+    "Enlightened Maniac",
+    "Ephemerate",
+    "Evolving Wilds",
+    "Expedition Map",
+    "Faerie Seer",
+    "Flicker of Fate",
+    "Ghostly Flicker",
+    "Glacial Floodplain",
+    "Heliod's Pilgrim",
+    "Icewind Stalwart",
+    "Idyllic Beachfront",
+    "Inspiring Overseer",
+    "Island",
+    "Jeering Homunculus",
+    "Journey to Nowhere",
+    "Kor Cartographer",
+    "Lone Missionary",
+    "Lonely Sandbar",
+    "Man-o'-War",
+    "Mask of Law and Grace",
+    "Mind Stone",
+    "Mnemonic Wall",
+    "Momentary Blink",
+    "Mulldrifter",
+    "Mystic Sanctuary",
+    "Neurok Stealthsuit",
+    "Obscura Storefront",
+    "Ornithopter of Paradise",
+    "Pegasus Guardian",
+    "Peregrine Drake",
+    "Plains",
+    "Planar Incision",
+    "Pondering Mage",
+    "Priest of Ancient Lore",
+    "Protective Bubble",
+    "Ravenform",
+    "Roving Harper",
+    "Scouting Hawk",
+    "Sea Gate Oracle",
+    "Secluded Steppe",
+    "Seller of Songbirds",
+    "Shield of Duty and Reason",
+    "Shrine Steward",
+    "Soulherder",
+    "Spirited Companion",
+    "Stonehorn Dignitary",
+    "Sunscape Familiar",
+    "Sunscorched Desert",
+    "Teferi's Time Twist",
+    "Terramorphic Expanse",
+    "Totem-Guide Hartebeest",
+    "Turn to Mist",
+    "Valorous Steed",
+    "Veil of Secrecy",
+    "Wayfarer's Bauble",
+    "Whispersilk Cloak",
+    "Winter Eladrin"
+  ],
+  "event": "Archidekt",
+  "date": "2024-01-28",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/6191733",
+  "mainboard": [
+    {
+      "name": "Aarakocra Sneak",
+      "count": 1
+    },
+    {
+      "name": "Aboshan's Desire",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Aven Eternal",
+      "count": 1
+    },
+    {
+      "name": "Aviation Pioneer",
+      "count": 1
+    },
+    {
+      "name": "Azorius Chancery",
+      "count": 1
+    },
+    {
+      "name": "Benevolent Blessing",
+      "count": 1
+    },
+    {
+      "name": "Candletrap",
+      "count": 1
+    },
+    {
+      "name": "Chains of Custody",
+      "count": 1
+    },
+    {
+      "name": "Cho-Manno's Blessing",
+      "count": 1
+    },
+    {
+      "name": "Cloud of Faeries",
+      "count": 1
+    },
+    {
+      "name": "Cloudkin Seer",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Countless Gears Renegade",
+      "count": 1
+    },
+    {
+      "name": "Crystal Grotto",
+      "count": 1
+    },
+    {
+      "name": "Dawnbringer Cleric",
+      "count": 1
+    },
+    {
+      "name": "Diplomatic Immunity",
+      "count": 1
+    },
+    {
+      "name": "Displace",
+      "count": 1
+    },
+    {
+      "name": "Eldrazi Skyspawner",
+      "count": 1
+    },
+    {
+      "name": "Enlightened Maniac",
+      "count": 1
+    },
+    {
+      "name": "Ephemerate",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Expedition Map",
+      "count": 1
+    },
+    {
+      "name": "Faerie Seer",
+      "count": 1
+    },
+    {
+      "name": "Flicker of Fate",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Glacial Floodplain",
+      "count": 1
+    },
+    {
+      "name": "Heliod's Pilgrim",
+      "count": 1
+    },
+    {
+      "name": "Icewind Stalwart",
+      "count": 1
+    },
+    {
+      "name": "Idyllic Beachfront",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Overseer",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 11
+    },
+    {
+      "name": "Jeering Homunculus",
+      "count": 1
+    },
+    {
+      "name": "Journey to Nowhere",
+      "count": 1
+    },
+    {
+      "name": "Kor Cartographer",
+      "count": 1
+    },
+    {
+      "name": "Lone Missionary",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Man-o'-War",
+      "count": 1
+    },
+    {
+      "name": "Mask of Law and Grace",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mnemonic Wall",
+      "count": 1
+    },
+    {
+      "name": "Momentary Blink",
+      "count": 1
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Neurok Stealthsuit",
+      "count": 1
+    },
+    {
+      "name": "Obscura Storefront",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Pegasus Guardian",
+      "count": 1
+    },
+    {
+      "name": "Peregrine Drake",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 11
+    },
+    {
+      "name": "Planar Incision",
+      "count": 1
+    },
+    {
+      "name": "Pondering Mage",
+      "count": 1
+    },
+    {
+      "name": "Priest of Ancient Lore",
+      "count": 1
+    },
+    {
+      "name": "Protective Bubble",
+      "count": 1
+    },
+    {
+      "name": "Ravenform",
+      "count": 1
+    },
+    {
+      "name": "Roving Harper",
+      "count": 1
+    },
+    {
+      "name": "Scouting Hawk",
+      "count": 1
+    },
+    {
+      "name": "Sea Gate Oracle",
+      "count": 1
+    },
+    {
+      "name": "Secluded Steppe",
+      "count": 1
+    },
+    {
+      "name": "Seller of Songbirds",
+      "count": 1
+    },
+    {
+      "name": "Shield of Duty and Reason",
+      "count": 1
+    },
+    {
+      "name": "Shrine Steward",
+      "count": 1
+    },
+    {
+      "name": "Spirited Companion",
+      "count": 1
+    },
+    {
+      "name": "Stonehorn Dignitary",
+      "count": 1
+    },
+    {
+      "name": "Sunscape Familiar",
+      "count": 1
+    },
+    {
+      "name": "Sunscorched Desert",
+      "count": 1
+    },
+    {
+      "name": "Teferi's Time Twist",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Totem-Guide Hartebeest",
+      "count": 1
+    },
+    {
+      "name": "Turn to Mist",
+      "count": 1
+    },
+    {
+      "name": "Valorous Steed",
+      "count": 1
+    },
+    {
+      "name": "Veil of Secrecy",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Winter Eladrin",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Soulherder",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Blink",
+    "Budget",
+    "ETB Effects",
+    "Tokens",
+    "by fjr"
+  ],
+  "hash": "90dcc4387331bc42",
+  "viewCount": 1007,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 32,
+      "W": 30
+    },
+    "sourceCounts": {
+      "C": 2,
+      "U": 16,
+      "W": 15
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 11
+      },
+      {
+        "name": "Plains",
+        "count": 11
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 79,
+      "totalCardCount": 79,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Pegasus Guardian"
+}

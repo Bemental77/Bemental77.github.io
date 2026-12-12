@@ -1,0 +1,569 @@
+{
+  "id": "archidekt-3954079",
+  "format": "paupercommander",
+  "name": "Baneslayer Control Pauper",
+  "archetype": "Baneslayer Control Pauper",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aarakocra Sneak",
+    "Arcane Signet",
+    "Archaeomancer",
+    "Arcum's Astrolabe",
+    "Ardent Elementalist",
+    "Avenging Hunter",
+    "Azorius Guildgate",
+    "Basilisk Gate",
+    "Black Dragon Gate",
+    "Blur",
+    "Bojuka Bog",
+    "Bonder's Ornament",
+    "Brainstorm",
+    "Breath Weapon",
+    "Breath of Malfegor",
+    "Brilliant Spectrum",
+    "Cast into the Fire",
+    "Citadel Gate",
+    "Clear the Mind",
+    "Cliffgate",
+    "Command Tower",
+    "Crumbling Vestige",
+    "Crypt Rats",
+    "Cultivate",
+    "Custodi Squire",
+    "Dark Ritual",
+    "Destroy Evil",
+    "Dimir Guildgate",
+    "Displace",
+    "Dread Return",
+    "Ephemerate",
+    "Evincar's Justice",
+    "Evolving Wilds",
+    "Fall from Favor",
+    "Fallaji Archaeologist",
+    "Farseek",
+    "Fellwar Stone",
+    "Flame Rift",
+    "Gatecreeper Vine",
+    "Ghostly Flicker",
+    "Golgari Guildgate",
+    "Goliath Paladin",
+    "Heap Gate",
+    "Highland Forest",
+    "Ice Tunnel",
+    "Infuse with Vitality",
+    "Into the North",
+    "Kodama's Reach",
+    "Lórien Revealed",
+    "Mana Geyser",
+    "Manor Gate",
+    "Meria's Outrider",
+    "Mnemonic Wall",
+    "Momentary Blink",
+    "Mulldrifter",
+    "Navigation Orb",
+    "Neurok Stealthsuit",
+    "Of One Mind",
+    "Opal Lake Gatekeepers",
+    "Orzhov Guildgate",
+    "Paragon of the Amesha",
+    "Path of Ancestry",
+    "Pestilence",
+    "Ponder",
+    "Pondering Mage",
+    "Preordain",
+    "Pristine Talisman",
+    "Prophetic Prism",
+    "Protective Sphere",
+    "Radiant Fountain",
+    "Rakdos Guildgate",
+    "Rimewood Falls",
+    "Rolling Thunder",
+    "Saruli Gatekeepers",
+    "Sea Gate",
+    "Sea Gate Oracle",
+    "Selesnya Guildgate",
+    "Shipwreck Dowser",
+    "Simic Guildgate",
+    "Snap",
+    "Snow-Covered Forest",
+    "Snow-Covered Island",
+    "Snow-Covered Mountain",
+    "Snow-Covered Plains",
+    "Snow-Covered Swamp",
+    "Stirring Bard",
+    "Stonehorn Dignitary",
+    "Teferi's Time Twist",
+    "Terminate",
+    "Terramorphic Expanse",
+    "The Modern Age",
+    "Trace of Abundance",
+    "Tyrant's Choice",
+    "Vicious Battlerager",
+    "Voda Sea Scavenger",
+    "Wood Elves",
+    "Woodland Chasm"
+  ],
+  "event": "Archidekt",
+  "date": "2024-04-02",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/3954079",
+  "mainboard": [
+    {
+      "name": "Aarakocra Sneak",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Arcum's Astrolabe",
+      "count": 1
+    },
+    {
+      "name": "Ardent Elementalist",
+      "count": 1
+    },
+    {
+      "name": "Avenging Hunter",
+      "count": 1
+    },
+    {
+      "name": "Azorius Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Basilisk Gate",
+      "count": 1
+    },
+    {
+      "name": "Black Dragon Gate",
+      "count": 1
+    },
+    {
+      "name": "Blur",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Breath of Malfegor",
+      "count": 1
+    },
+    {
+      "name": "Breath Weapon",
+      "count": 1
+    },
+    {
+      "name": "Brilliant Spectrum",
+      "count": 1
+    },
+    {
+      "name": "Cast into the Fire",
+      "count": 1
+    },
+    {
+      "name": "Citadel Gate",
+      "count": 1
+    },
+    {
+      "name": "Clear the Mind",
+      "count": 1
+    },
+    {
+      "name": "Cliffgate",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Crumbling Vestige",
+      "count": 1
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Custodi Squire",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Destroy Evil",
+      "count": 1
+    },
+    {
+      "name": "Dimir Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Displace",
+      "count": 1
+    },
+    {
+      "name": "Dread Return",
+      "count": 1
+    },
+    {
+      "name": "Ephemerate",
+      "count": 1
+    },
+    {
+      "name": "Evincar's Justice",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Fall from Favor",
+      "count": 1
+    },
+    {
+      "name": "Fallaji Archaeologist",
+      "count": 1
+    },
+    {
+      "name": "Farseek",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Flame Rift",
+      "count": 1
+    },
+    {
+      "name": "Gatecreeper Vine",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Golgari Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Goliath Paladin",
+      "count": 1
+    },
+    {
+      "name": "Heap Gate",
+      "count": 1
+    },
+    {
+      "name": "Highland Forest",
+      "count": 1
+    },
+    {
+      "name": "Ice Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Infuse with Vitality",
+      "count": 1
+    },
+    {
+      "name": "Into the North",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Mana Geyser",
+      "count": 1
+    },
+    {
+      "name": "Manor Gate",
+      "count": 1
+    },
+    {
+      "name": "Meria's Outrider",
+      "count": 1
+    },
+    {
+      "name": "Mnemonic Wall",
+      "count": 1
+    },
+    {
+      "name": "Momentary Blink",
+      "count": 1
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 1
+    },
+    {
+      "name": "Navigation Orb",
+      "count": 1
+    },
+    {
+      "name": "Neurok Stealthsuit",
+      "count": 1
+    },
+    {
+      "name": "Of One Mind",
+      "count": 1
+    },
+    {
+      "name": "Opal Lake Gatekeepers",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Pondering Mage",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Pristine Talisman",
+      "count": 1
+    },
+    {
+      "name": "Prophetic Prism",
+      "count": 1
+    },
+    {
+      "name": "Protective Sphere",
+      "count": 1
+    },
+    {
+      "name": "Radiant Fountain",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Rimewood Falls",
+      "count": 1
+    },
+    {
+      "name": "Rolling Thunder",
+      "count": 1
+    },
+    {
+      "name": "Saruli Gatekeepers",
+      "count": 1
+    },
+    {
+      "name": "Sea Gate",
+      "count": 1
+    },
+    {
+      "name": "Sea Gate Oracle",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Shipwreck Dowser",
+      "count": 1
+    },
+    {
+      "name": "Simic Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Forest",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 2
+    },
+    {
+      "name": "Snow-Covered Mountain",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Plains",
+      "count": 2
+    },
+    {
+      "name": "Snow-Covered Swamp",
+      "count": 2
+    },
+    {
+      "name": "Stirring Bard",
+      "count": 1
+    },
+    {
+      "name": "Stonehorn Dignitary",
+      "count": 1
+    },
+    {
+      "name": "Teferi's Time Twist",
+      "count": 1
+    },
+    {
+      "name": "Terminate",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "The Modern Age",
+      "count": 1
+    },
+    {
+      "name": "Trace of Abundance",
+      "count": 1
+    },
+    {
+      "name": "Tyrant's Choice",
+      "count": 1
+    },
+    {
+      "name": "Vicious Battlerager",
+      "count": 1
+    },
+    {
+      "name": "Voda Sea Scavenger",
+      "count": 1
+    },
+    {
+      "name": "Wood Elves",
+      "count": 1
+    },
+    {
+      "name": "Woodland Chasm",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Paragon of the Amesha",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Greatness-at-any-cost"
+  ],
+  "hash": "7511602f3c58588d",
+  "viewCount": 1008,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 28,
+      "R": 13,
+      "G": 10,
+      "B": 13,
+      "W": 8
+    },
+    "sourceCounts": {
+      "U": 7,
+      "W": 5,
+      "C": 2,
+      "B": 9,
+      "G": 7,
+      "R": 3
+    },
+    "landCount": 33,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Island",
+        "count": 2
+      },
+      {
+        "name": "Snow-Covered Plains",
+        "count": 2
+      },
+      {
+        "name": "Snow-Covered Swamp",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 96,
+      "totalCardCount": 96,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Avenging Hunter"
+}

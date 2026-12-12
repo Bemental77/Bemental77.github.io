@@ -1,0 +1,210 @@
+{
+  "id": "mtgtop8-91557-895251",
+  "format": "pauper",
+  "name": "Walls Combo",
+  "archetype": "Walls Combo",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Axebane Guardian",
+    "Beastrider Vanguard",
+    "Crimson Acolyte",
+    "Drift of Phantasms",
+    "Faerie Macabre",
+    "Forest",
+    "Freed from the Real",
+    "Galvanic Alchemist",
+    "Generous Ent",
+    "Gorilla Shaman",
+    "Lead the Stampede",
+    "Masked Vandal",
+    "Mirrorshell Crab",
+    "Obsidian Acolyte",
+    "Orochi Leafcaller",
+    "Overgrown Battlement",
+    "Quirion Ranger",
+    "Reaping the Graves",
+    "Sagu Wildling",
+    "Saruli Caretaker",
+    "Scattershot Archer",
+    "Secret Door",
+    "Shield-Wall Sentinel",
+    "Spore Frog",
+    "Tinder Wall",
+    "Tuktuk Rubblefort",
+    "Valakut Invoker",
+    "Wall of Roots",
+    "Winding Way"
+  ],
+  "event": "Israel Nationals 2026 @ Freak (Tel Aviv, Israel)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91557&d=895251&f=PAU",
+  "mainboard": [
+    {
+      "name": "Axebane Guardian",
+      "count": 4
+    },
+    {
+      "name": "Beastrider Vanguard",
+      "count": 2
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 12
+    },
+    {
+      "name": "Freed from the Real",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Alchemist",
+      "count": 1
+    },
+    {
+      "name": "Generous Ent",
+      "count": 3
+    },
+    {
+      "name": "Lead the Stampede",
+      "count": 4
+    },
+    {
+      "name": "Orochi Leafcaller",
+      "count": 2
+    },
+    {
+      "name": "Overgrown Battlement",
+      "count": 4
+    },
+    {
+      "name": "Quirion Ranger",
+      "count": 4
+    },
+    {
+      "name": "Reaping the Graves",
+      "count": 1
+    },
+    {
+      "name": "Sagu Wildling",
+      "count": 2
+    },
+    {
+      "name": "Saruli Caretaker",
+      "count": 4
+    },
+    {
+      "name": "Secret Door",
+      "count": 1
+    },
+    {
+      "name": "Shield-Wall Sentinel",
+      "count": 2
+    },
+    {
+      "name": "Tinder Wall",
+      "count": 1
+    },
+    {
+      "name": "Tuktuk Rubblefort",
+      "count": 1
+    },
+    {
+      "name": "Valakut Invoker",
+      "count": 1
+    },
+    {
+      "name": "Wall of Roots",
+      "count": 2
+    },
+    {
+      "name": "Winding Way",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Crimson Acolyte",
+      "count": 1
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 2
+    },
+    {
+      "name": "Gorilla Shaman",
+      "count": 2
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 3
+    },
+    {
+      "name": "Mirrorshell Crab",
+      "count": 1
+    },
+    {
+      "name": "Obsidian Acolyte",
+      "count": 2
+    },
+    {
+      "name": "Scattershot Archer",
+      "count": 2
+    },
+    {
+      "name": "Spore Frog",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "a8363fde4f5941c3",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 38,
+      "U": 7,
+      "B": 1,
+      "R": 2
+    },
+    "sourceCounts": {
+      "G": 12
+    },
+    "landCount": 12,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 12
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Generous Ent"
+}

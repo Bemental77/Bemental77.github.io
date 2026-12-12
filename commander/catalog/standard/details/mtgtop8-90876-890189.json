@@ -1,0 +1,196 @@
+{
+  "id": "mtgtop8-90876-890189",
+  "format": "standard",
+  "name": "Superior Doomsday",
+  "archetype": "Superior Doomsday",
+  "colors": [
+    "B",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Archenemy's Charm",
+    "Bitter Triumph",
+    "Day of Black Sun",
+    "Deadly Cover-Up",
+    "Deceit",
+    "Doomsday Excruciator",
+    "Duress",
+    "Emeritus of Ideation",
+    "Flashfreeze",
+    "Gloomlake Verge",
+    "Hidden Lair",
+    "M.O.D.O.K.",
+    "Malcolm, Alluring Scoundrel",
+    "Preacher of the Schism",
+    "Requiting Hex",
+    "Restless Reef",
+    "Stock Up",
+    "Strategic Betrayal",
+    "Superior Spider-Man",
+    "Swamp",
+    "Undercity Sewers",
+    "Wan Shi Tong, Librarian",
+    "Watery Grave",
+    "Winternight Stories"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90876&d=890189&f=ST",
+  "mainboard": [
+    {
+      "name": "Archenemy's Charm",
+      "count": 2
+    },
+    {
+      "name": "Bitter Triumph",
+      "count": 4
+    },
+    {
+      "name": "Deadly Cover-Up",
+      "count": 2
+    },
+    {
+      "name": "Deceit",
+      "count": 4
+    },
+    {
+      "name": "Doomsday Excruciator",
+      "count": 3
+    },
+    {
+      "name": "Duress",
+      "count": 4
+    },
+    {
+      "name": "Emeritus of Ideation",
+      "count": 2
+    },
+    {
+      "name": "Gloomlake Verge",
+      "count": 4
+    },
+    {
+      "name": "Hidden Lair",
+      "count": 2
+    },
+    {
+      "name": "M.O.D.O.K.",
+      "count": 1
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 3
+    },
+    {
+      "name": "Restless Reef",
+      "count": 4
+    },
+    {
+      "name": "Stock Up",
+      "count": 3
+    },
+    {
+      "name": "Superior Spider-Man",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 10
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 2
+    },
+    {
+      "name": "Watery Grave",
+      "count": 4
+    },
+    {
+      "name": "Winternight Stories",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Day of Black Sun",
+      "count": 2
+    },
+    {
+      "name": "Emeritus of Ideation",
+      "count": 1
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 2
+    },
+    {
+      "name": "M.O.D.O.K.",
+      "count": 1
+    },
+    {
+      "name": "Malcolm, Alluring Scoundrel",
+      "count": 2
+    },
+    {
+      "name": "Preacher of the Schism",
+      "count": 3
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 2
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "db3cdd42bf2a9172",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 53,
+      "U": 23
+    },
+    "sourceCounts": {
+      "B": 24,
+      "U": 14
+    },
+    "landCount": 26,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 10
+      },
+      {
+        "name": "Gloomlake Verge",
+        "count": 4
+      },
+      {
+        "name": "Restless Reef",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Deceit"
+}

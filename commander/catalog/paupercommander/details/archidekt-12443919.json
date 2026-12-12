@@ -1,0 +1,486 @@
+{
+  "id": "archidekt-12443919",
+  "format": "paupercommander",
+  "name": "Commander Liara Portyr - Aggro Exile",
+  "archetype": "Commander Liara Portyr - Aggro Exile",
+  "colors": [
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Abraded Bluffs",
+    "Alpine Meadow",
+    "Arcane Signet",
+    "Ash Barrens",
+    "Beamtown Beatstick",
+    "Blessed Hippogriff",
+    "Bonder's Ornament",
+    "Boros Garrison",
+    "Boros Signet",
+    "Bridled Bighorn",
+    "Command Tower",
+    "Commander Liara Portyr",
+    "Crossover Collaboration",
+    "Dark-Dweller Oracle",
+    "Desert",
+    "Dragonback Lancer",
+    "Empty the Warrens",
+    "Everflowing Chalice",
+    "Eyes in the Skies",
+    "Fang Dragon",
+    "Fellwar Stone",
+    "Fields of Strife",
+    "Firebrand Archer",
+    "Forgotten Cave",
+    "Galvanic Relay",
+    "Genasi Enforcers",
+    "Glimpse the Impossible",
+    "Goblin War Drums",
+    "Goblin War Party",
+    "Goliath Paladin",
+    "Grabby Giant",
+    "Guardian Naga",
+    "H.E.R.B.I.E. Scout Unit",
+    "Hoarding Ogre",
+    "Impact Tremors",
+    "Impulsive Pilferer",
+    "Inspiring Overseer",
+    "Kessig Flamebreather",
+    "Kulrath Zealot",
+    "Lightning Bolt",
+    "Lorehold Campus",
+    "Make Your Move",
+    "Merchant of the Vale",
+    "Mind Stone",
+    "Molten Gatekeeper",
+    "Most Valuable Slayer",
+    "Mountain",
+    "Night Market",
+    "Ornithopter of Paradise",
+    "Path of Ancestry",
+    "Pegasus Guardian",
+    "Pilgrim's Eye",
+    "Plains",
+    "Rapacious One",
+    "Raucous Carnival",
+    "Reckless Impulse",
+    "Sacred Peaks",
+    "Scholar of Combustion",
+    "Secluded Steppe",
+    "Seize Opportunity",
+    "Shock Brigade",
+    "Skyscanner",
+    "Sticky Fingers",
+    "Stirring Bard",
+    "Strife Scholar",
+    "Tabaxi Toucaneers",
+    "The Autonomous Furnace",
+    "The Fair Basilica",
+    "Thraben Charm",
+    "Tiamat's Fanatics",
+    "Tuktuk Rubblefort",
+    "Vandalblast",
+    "Velvetwing Butterflies",
+    "Warded Battlements",
+    "Warehouse Thief",
+    "Wayfarer's Bauble",
+    "Wildfire Elemental",
+    "Witty Roastmaster",
+    "Wrenn's Resolve",
+    "You've Been Caught Stealing",
+    "Young Red Dragon"
+  ],
+  "event": "Archidekt",
+  "date": "2026-10-05",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/12443919",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Abraded Bluffs",
+      "count": 1
+    },
+    {
+      "name": "Alpine Meadow",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Beamtown Beatstick",
+      "count": 1
+    },
+    {
+      "name": "Blessed Hippogriff",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Boros Garrison",
+      "count": 1
+    },
+    {
+      "name": "Boros Signet",
+      "count": 1
+    },
+    {
+      "name": "Bridled Bighorn",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Crossover Collaboration",
+      "count": 1
+    },
+    {
+      "name": "Dark-Dweller Oracle",
+      "count": 1
+    },
+    {
+      "name": "Desert",
+      "count": 1
+    },
+    {
+      "name": "Dragonback Lancer",
+      "count": 1
+    },
+    {
+      "name": "Empty the Warrens",
+      "count": 1
+    },
+    {
+      "name": "Everflowing Chalice",
+      "count": 1
+    },
+    {
+      "name": "Eyes in the Skies",
+      "count": 1
+    },
+    {
+      "name": "Fang Dragon",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Fields of Strife",
+      "count": 1
+    },
+    {
+      "name": "Firebrand Archer",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Relay",
+      "count": 1
+    },
+    {
+      "name": "Genasi Enforcers",
+      "count": 1
+    },
+    {
+      "name": "Glimpse the Impossible",
+      "count": 1
+    },
+    {
+      "name": "Goblin War Drums",
+      "count": 1
+    },
+    {
+      "name": "Goblin War Party",
+      "count": 1
+    },
+    {
+      "name": "Goliath Paladin",
+      "count": 1
+    },
+    {
+      "name": "Grabby Giant",
+      "count": 1
+    },
+    {
+      "name": "Guardian Naga",
+      "count": 1
+    },
+    {
+      "name": "H.E.R.B.I.E. Scout Unit",
+      "count": 1
+    },
+    {
+      "name": "Hoarding Ogre",
+      "count": 1
+    },
+    {
+      "name": "Impact Tremors",
+      "count": 1
+    },
+    {
+      "name": "Impulsive Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Overseer",
+      "count": 1
+    },
+    {
+      "name": "Kessig Flamebreather",
+      "count": 1
+    },
+    {
+      "name": "Kulrath Zealot",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Lorehold Campus",
+      "count": 1
+    },
+    {
+      "name": "Make Your Move",
+      "count": 1
+    },
+    {
+      "name": "Merchant of the Vale",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Molten Gatekeeper",
+      "count": 1
+    },
+    {
+      "name": "Most Valuable Slayer",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 12
+    },
+    {
+      "name": "Night Market",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Pegasus Guardian",
+      "count": 1
+    },
+    {
+      "name": "Pilgrim's Eye",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 8
+    },
+    {
+      "name": "Rapacious One",
+      "count": 1
+    },
+    {
+      "name": "Raucous Carnival",
+      "count": 1
+    },
+    {
+      "name": "Reckless Impulse",
+      "count": 1
+    },
+    {
+      "name": "Sacred Peaks",
+      "count": 1
+    },
+    {
+      "name": "Scholar of Combustion",
+      "count": 1
+    },
+    {
+      "name": "Secluded Steppe",
+      "count": 1
+    },
+    {
+      "name": "Seize Opportunity",
+      "count": 1
+    },
+    {
+      "name": "Shock Brigade",
+      "count": 1
+    },
+    {
+      "name": "Skyscanner",
+      "count": 1
+    },
+    {
+      "name": "Sticky Fingers",
+      "count": 1
+    },
+    {
+      "name": "Stirring Bard",
+      "count": 1
+    },
+    {
+      "name": "Strife Scholar",
+      "count": 1
+    },
+    {
+      "name": "Tabaxi Toucaneers",
+      "count": 1
+    },
+    {
+      "name": "The Autonomous Furnace",
+      "count": 1
+    },
+    {
+      "name": "The Fair Basilica",
+      "count": 1
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 1
+    },
+    {
+      "name": "Tiamat's Fanatics",
+      "count": 1
+    },
+    {
+      "name": "Tuktuk Rubblefort",
+      "count": 1
+    },
+    {
+      "name": "Vandalblast",
+      "count": 1
+    },
+    {
+      "name": "Velvetwing Butterflies",
+      "count": 1
+    },
+    {
+      "name": "Warded Battlements",
+      "count": 1
+    },
+    {
+      "name": "Warehouse Thief",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Wildfire Elemental",
+      "count": 1
+    },
+    {
+      "name": "Witty Roastmaster",
+      "count": 1
+    },
+    {
+      "name": "Wrenn's Resolve",
+      "count": 1
+    },
+    {
+      "name": "You've Been Caught Stealing",
+      "count": 1
+    },
+    {
+      "name": "Young Red Dragon",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Commander Liara Portyr",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Adventures",
+    "Aggro",
+    "Exile",
+    "Tokens",
+    "by TomWdecks"
+  ],
+  "hash": "8caf847375676bb4",
+  "viewCount": 1025,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 46,
+      "W": 18
+    },
+    "sourceCounts": {
+      "R": 21,
+      "W": 17,
+      "C": 2
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 12
+      },
+      {
+        "name": "Plains",
+        "count": 8
+      },
+      {
+        "name": "Abraded Bluffs",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 81,
+      "totalCardCount": 81,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Fang Dragon"
+}

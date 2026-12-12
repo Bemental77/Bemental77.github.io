@@ -1,0 +1,413 @@
+{
+  "id": "archidekt-4137432",
+  "format": "paupercommander",
+  "name": "Flyers - Casual PDH",
+  "archetype": "Flyers - Casual PDH",
+  "colors": [
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Adamant Will",
+    "Angelic Page",
+    "Ardenvale Tactician",
+    "Aven Skirmisher",
+    "Basilica Skullbomb",
+    "Battle Screech",
+    "Battlefield Raptor",
+    "Battlewise Valor",
+    "Beacon Hawk",
+    "Beckoning Will-o'-Wisp",
+    "Blacksmith's Skill",
+    "Blessed Defiance",
+    "Brass Gnat",
+    "Carrier Pigeons",
+    "Celestial Flare",
+    "Courier Hawk",
+    "Crashing Drawbridge",
+    "Dauntless Unity",
+    "Defiant Strike",
+    "Destroy Evil",
+    "Disenchant",
+    "Duskrider Falcon",
+    "Faerie Guidemother",
+    "Feat of Resistance",
+    "Fortify",
+    "Freewind Falcon",
+    "Gods Willing",
+    "Goldenglow Moth",
+    "Healer's Hawk",
+    "Inspiring Overseer",
+    "Kitesail Scout",
+    "Lantern Kami",
+    "Loran's Escape",
+    "Loyal Pegasus",
+    "Mana Tithe",
+    "Minimus Containment",
+    "Mothrider Patrol",
+    "Ornithopter",
+    "Pilgrim's Eye",
+    "Plains",
+    "Planar Disruption",
+    "Priest of Ancient Lore",
+    "Ranger's Hawk",
+    "Regent's Authority",
+    "Remote Farm",
+    "Reprisal",
+    "Revitalize",
+    "Roterothopter",
+    "Rousing of Souls",
+    "Rustwing Falcon",
+    "Segovian Angel",
+    "Seller of Songbirds",
+    "Shinewend",
+    "Short Sword",
+    "Sky Crier",
+    "Skyhunter Skirmisher",
+    "Skyscanner",
+    "Spirited Companion",
+    "Springleaf Drum",
+    "Squall Drifter",
+    "Stave Off",
+    "Steadfast Unicorn",
+    "Suntail Hawk",
+    "Take Up the Shield",
+    "The Fair Basilica",
+    "Tocasia's Dig Site",
+    "Triplicate Spirits",
+    "Unbounded Potential",
+    "War Falcon"
+  ],
+  "event": "Archidekt",
+  "date": "2023-03-09",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4137432",
+  "mainboard": [
+    {
+      "name": "Adamant Will",
+      "count": 1
+    },
+    {
+      "name": "Angelic Page",
+      "count": 1
+    },
+    {
+      "name": "Ardenvale Tactician",
+      "count": 1
+    },
+    {
+      "name": "Aven Skirmisher",
+      "count": 1
+    },
+    {
+      "name": "Basilica Skullbomb",
+      "count": 1
+    },
+    {
+      "name": "Battle Screech",
+      "count": 1
+    },
+    {
+      "name": "Battlefield Raptor",
+      "count": 1
+    },
+    {
+      "name": "Battlewise Valor",
+      "count": 1
+    },
+    {
+      "name": "Beacon Hawk",
+      "count": 1
+    },
+    {
+      "name": "Blacksmith's Skill",
+      "count": 1
+    },
+    {
+      "name": "Blessed Defiance",
+      "count": 1
+    },
+    {
+      "name": "Brass Gnat",
+      "count": 1
+    },
+    {
+      "name": "Carrier Pigeons",
+      "count": 1
+    },
+    {
+      "name": "Celestial Flare",
+      "count": 1
+    },
+    {
+      "name": "Courier Hawk",
+      "count": 1
+    },
+    {
+      "name": "Crashing Drawbridge",
+      "count": 1
+    },
+    {
+      "name": "Dauntless Unity",
+      "count": 1
+    },
+    {
+      "name": "Defiant Strike",
+      "count": 1
+    },
+    {
+      "name": "Destroy Evil",
+      "count": 1
+    },
+    {
+      "name": "Disenchant",
+      "count": 1
+    },
+    {
+      "name": "Duskrider Falcon",
+      "count": 1
+    },
+    {
+      "name": "Faerie Guidemother",
+      "count": 1
+    },
+    {
+      "name": "Feat of Resistance",
+      "count": 1
+    },
+    {
+      "name": "Fortify",
+      "count": 1
+    },
+    {
+      "name": "Freewind Falcon",
+      "count": 1
+    },
+    {
+      "name": "Gods Willing",
+      "count": 1
+    },
+    {
+      "name": "Goldenglow Moth",
+      "count": 1
+    },
+    {
+      "name": "Healer's Hawk",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Overseer",
+      "count": 1
+    },
+    {
+      "name": "Kitesail Scout",
+      "count": 1
+    },
+    {
+      "name": "Lantern Kami",
+      "count": 1
+    },
+    {
+      "name": "Loran's Escape",
+      "count": 1
+    },
+    {
+      "name": "Loyal Pegasus",
+      "count": 1
+    },
+    {
+      "name": "Mana Tithe",
+      "count": 1
+    },
+    {
+      "name": "Minimus Containment",
+      "count": 1
+    },
+    {
+      "name": "Mothrider Patrol",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter",
+      "count": 1
+    },
+    {
+      "name": "Pilgrim's Eye",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 32
+    },
+    {
+      "name": "Planar Disruption",
+      "count": 1
+    },
+    {
+      "name": "Priest of Ancient Lore",
+      "count": 1
+    },
+    {
+      "name": "Ranger's Hawk",
+      "count": 1
+    },
+    {
+      "name": "Regent's Authority",
+      "count": 1
+    },
+    {
+      "name": "Remote Farm",
+      "count": 1
+    },
+    {
+      "name": "Reprisal",
+      "count": 1
+    },
+    {
+      "name": "Revitalize",
+      "count": 1
+    },
+    {
+      "name": "Roterothopter",
+      "count": 1
+    },
+    {
+      "name": "Rousing of Souls",
+      "count": 1
+    },
+    {
+      "name": "Rustwing Falcon",
+      "count": 1
+    },
+    {
+      "name": "Segovian Angel",
+      "count": 1
+    },
+    {
+      "name": "Seller of Songbirds",
+      "count": 1
+    },
+    {
+      "name": "Shinewend",
+      "count": 1
+    },
+    {
+      "name": "Short Sword",
+      "count": 1
+    },
+    {
+      "name": "Sky Crier",
+      "count": 1
+    },
+    {
+      "name": "Skyhunter Skirmisher",
+      "count": 1
+    },
+    {
+      "name": "Skyscanner",
+      "count": 1
+    },
+    {
+      "name": "Spirited Companion",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Squall Drifter",
+      "count": 1
+    },
+    {
+      "name": "Stave Off",
+      "count": 1
+    },
+    {
+      "name": "Steadfast Unicorn",
+      "count": 1
+    },
+    {
+      "name": "Suntail Hawk",
+      "count": 1
+    },
+    {
+      "name": "Take Up the Shield",
+      "count": 1
+    },
+    {
+      "name": "The Fair Basilica",
+      "count": 1
+    },
+    {
+      "name": "Tocasia's Dig Site",
+      "count": 1
+    },
+    {
+      "name": "Triplicate Spirits",
+      "count": 1
+    },
+    {
+      "name": "Unbounded Potential",
+      "count": 1
+    },
+    {
+      "name": "War Falcon",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Beckoning Will-o'-Wisp",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by tolariancommunitycollege"
+  ],
+  "hash": "536849e13fda6db1",
+  "viewCount": 12074,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 62
+    },
+    "sourceCounts": {
+      "W": 34,
+      "C": 1
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 32
+      },
+      {
+        "name": "Remote Farm",
+        "count": 1
+      },
+      {
+        "name": "The Fair Basilica",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 68,
+      "totalCardCount": 68,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Triplicate Spirits"
+}

@@ -1,0 +1,171 @@
+{
+  "id": "mtgtop8-91680-896339",
+  "format": "pauper",
+  "name": "Rakdos Madness Burn",
+  "archetype": "Rakdos Madness Burn",
+  "colors": [
+    "B",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Alms of the Vein",
+    "Cast into the Fire",
+    "Chain Lightning",
+    "Duress",
+    "Extract a Confession",
+    "Faithless Looting",
+    "Fiery Temper",
+    "Grab the Prize",
+    "Highway Robbery",
+    "Jagged Barrens",
+    "Kitchen Imp",
+    "Lightning Bolt",
+    "Mountain",
+    "Nihil Spellbomb",
+    "Razortrap Gorge",
+    "Sneaky Snacker",
+    "Swamp",
+    "Tectonic Hazard",
+    "Vampire's Kiss",
+    "Voldaren Epicure"
+  ],
+  "event": "Royale 311 - Play Point",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91680&d=896339&f=PAU",
+  "mainboard": [
+    {
+      "name": "Alms of the Vein",
+      "count": 4
+    },
+    {
+      "name": "Chain Lightning",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 4
+    },
+    {
+      "name": "Fiery Temper",
+      "count": 4
+    },
+    {
+      "name": "Grab the Prize",
+      "count": 4
+    },
+    {
+      "name": "Highway Robbery",
+      "count": 4
+    },
+    {
+      "name": "Jagged Barrens",
+      "count": 4
+    },
+    {
+      "name": "Kitchen Imp",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 8
+    },
+    {
+      "name": "Razortrap Gorge",
+      "count": 3
+    },
+    {
+      "name": "Sneaky Snacker",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 4
+    },
+    {
+      "name": "Vampire's Kiss",
+      "count": 4
+    },
+    {
+      "name": "Voldaren Epicure",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Cast into the Fire",
+      "count": 3
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Extract a Confession",
+      "count": 3
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 3
+    },
+    {
+      "name": "Tectonic Hazard",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "dd6acb86d6f5ff2b",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 16,
+      "R": 29,
+      "U": 4
+    },
+    "sourceCounts": {
+      "B": 11,
+      "R": 15
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 8
+      },
+      {
+        "name": "Jagged Barrens",
+        "count": 4
+      },
+      {
+        "name": "Swamp",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 15,
+      "totalCardCount": 15,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Kitchen Imp"
+}

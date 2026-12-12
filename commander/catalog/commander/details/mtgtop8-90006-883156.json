@@ -1,0 +1,487 @@
+{
+  "id": "mtgtop8-90006-883156",
+  "format": "commander",
+  "name": "Oswald Fiddlebender",
+  "archetype": "Oswald Fiddlebender",
+  "colors": [
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-major-events"
+  ],
+  "cardNames": [
+    "Agatha's Soul Cauldron",
+    "Ancient Den",
+    "Ancient Tomb",
+    "Arcane Signet",
+    "Barrels of Blasting Jelly",
+    "Basalt Monolith",
+    "Bovine Intervention",
+    "Candelabra of Tawnos",
+    "Canoptek Scarab Swarm",
+    "Chalice of the Void",
+    "Chancellor of the Annex",
+    "Chromatic Star",
+    "Chrome Mox",
+    "City of Traitors",
+    "Clock of Omens",
+    "Codex Shredder",
+    "Damping Sphere",
+    "Defense Grid",
+    "Disruptor Flute",
+    "Eiganjo, Seat of the Empire",
+    "Emeria's Call",
+    "Enlightened Tutor",
+    "Esper Sentinel",
+    "Ethersworn Canonist",
+    "Fellwar Stone",
+    "Galadriel's Dismissal",
+    "Gemstone Caverns",
+    "Giant's Boulder",
+    "Glass Casket",
+    "Glasses of Urza",
+    "Grafdigger's Cage",
+    "Grim Monolith",
+    "Illusionist's Bracers",
+    "Immovable Rod",
+    "Lavaspur Boots",
+    "Leather Armor",
+    "Lightning Greaves",
+    "Lion's Eye Diamond",
+    "Lotus Petal",
+    "Magewright's Stone",
+    "Mana Vault",
+    "Manifold Key",
+    "Marvin, Murderous Mimic",
+    "Metalworker",
+    "Mishra's Workshop",
+    "Mox Amber",
+    "Mox Diamond",
+    "Mox Opal",
+    "Mycosynth Wellspring",
+    "Myr Moonvessel",
+    "Myr Welder",
+    "Oswald Fiddlebender",
+    "Palladium Myr",
+    "Patriar's Seal",
+    "Peter Parker's Camera",
+    "Pili-Pala",
+    "Pithing Needle",
+    "Plains",
+    "Portable Hole",
+    "Prized Statue",
+    "Razorgrass Ambush",
+    "Rings of Brighthearth",
+    "Sculpting Steel",
+    "Skateboard",
+    "Skrelv, Defector Mite",
+    "Sol Ring",
+    "Soul Partition",
+    "Sphere of Resistance",
+    "Staff of Domination",
+    "Survivor's Med Kit",
+    "Swiftfoot Boots",
+    "Talon Gates of Madara",
+    "Tezzeret, Cruel Captain",
+    "The Underworld Cookbook",
+    "Thorn of Amethyst",
+    "Thousand-Year Elixir",
+    "Touch the Spirit Realm",
+    "Trinisphere",
+    "Umbral Mantle",
+    "Urza's Saga",
+    "Vexing Bauble",
+    "Voltaic Key",
+    "Voyager Staff",
+    "Witch Enchanter"
+  ],
+  "event": "Breach the Bay 2 Redemption Event - Merlion Games @ San Mateo Convention Center (San Mateo, CA)",
+  "date": "2026-08-23",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90006&d=883156&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Agatha's Soul Cauldron",
+      "count": 1
+    },
+    {
+      "name": "Ancient Den",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Barrels of Blasting Jelly",
+      "count": 1
+    },
+    {
+      "name": "Basalt Monolith",
+      "count": 1
+    },
+    {
+      "name": "Bovine Intervention",
+      "count": 1
+    },
+    {
+      "name": "Candelabra of Tawnos",
+      "count": 1
+    },
+    {
+      "name": "Canoptek Scarab Swarm",
+      "count": 1
+    },
+    {
+      "name": "Chalice of the Void",
+      "count": 1
+    },
+    {
+      "name": "Chancellor of the Annex",
+      "count": 1
+    },
+    {
+      "name": "Chromatic Star",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "City of Traitors",
+      "count": 1
+    },
+    {
+      "name": "Clock of Omens",
+      "count": 1
+    },
+    {
+      "name": "Codex Shredder",
+      "count": 1
+    },
+    {
+      "name": "Damping Sphere",
+      "count": 1
+    },
+    {
+      "name": "Defense Grid",
+      "count": 1
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 1
+    },
+    {
+      "name": "Eiganjo, Seat of the Empire",
+      "count": 1
+    },
+    {
+      "name": "Emeria's Call",
+      "count": 1
+    },
+    {
+      "name": "Enlightened Tutor",
+      "count": 1
+    },
+    {
+      "name": "Esper Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Ethersworn Canonist",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Galadriel's Dismissal",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Giant's Boulder",
+      "count": 1
+    },
+    {
+      "name": "Glass Casket",
+      "count": 1
+    },
+    {
+      "name": "Glasses of Urza",
+      "count": 1
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 1
+    },
+    {
+      "name": "Grim Monolith",
+      "count": 1
+    },
+    {
+      "name": "Illusionist's Bracers",
+      "count": 1
+    },
+    {
+      "name": "Immovable Rod",
+      "count": 1
+    },
+    {
+      "name": "Lavaspur Boots",
+      "count": 1
+    },
+    {
+      "name": "Leather Armor",
+      "count": 1
+    },
+    {
+      "name": "Lightning Greaves",
+      "count": 1
+    },
+    {
+      "name": "Lion's Eye Diamond",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Magewright's Stone",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Manifold Key",
+      "count": 1
+    },
+    {
+      "name": "Marvin, Murderous Mimic",
+      "count": 1
+    },
+    {
+      "name": "Metalworker",
+      "count": 1
+    },
+    {
+      "name": "Mishra's Workshop",
+      "count": 1
+    },
+    {
+      "name": "Mox Amber",
+      "count": 1
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 1
+    },
+    {
+      "name": "Mycosynth Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Myr Moonvessel",
+      "count": 1
+    },
+    {
+      "name": "Myr Welder",
+      "count": 1
+    },
+    {
+      "name": "Palladium Myr",
+      "count": 1
+    },
+    {
+      "name": "Patriar's Seal",
+      "count": 1
+    },
+    {
+      "name": "Peter Parker's Camera",
+      "count": 1
+    },
+    {
+      "name": "Pili-Pala",
+      "count": 1
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 17
+    },
+    {
+      "name": "Portable Hole",
+      "count": 1
+    },
+    {
+      "name": "Prized Statue",
+      "count": 1
+    },
+    {
+      "name": "Razorgrass Ambush",
+      "count": 1
+    },
+    {
+      "name": "Rings of Brighthearth",
+      "count": 1
+    },
+    {
+      "name": "Sculpting Steel",
+      "count": 1
+    },
+    {
+      "name": "Skateboard",
+      "count": 1
+    },
+    {
+      "name": "Skrelv, Defector Mite",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Soul Partition",
+      "count": 1
+    },
+    {
+      "name": "Sphere of Resistance",
+      "count": 1
+    },
+    {
+      "name": "Staff of Domination",
+      "count": 1
+    },
+    {
+      "name": "Survivor's Med Kit",
+      "count": 1
+    },
+    {
+      "name": "Swiftfoot Boots",
+      "count": 1
+    },
+    {
+      "name": "Talon Gates of Madara",
+      "count": 1
+    },
+    {
+      "name": "Tezzeret, Cruel Captain",
+      "count": 1
+    },
+    {
+      "name": "The Underworld Cookbook",
+      "count": 1
+    },
+    {
+      "name": "Thorn of Amethyst",
+      "count": 1
+    },
+    {
+      "name": "Thousand-Year Elixir",
+      "count": 1
+    },
+    {
+      "name": "Touch the Spirit Realm",
+      "count": 1
+    },
+    {
+      "name": "Trinisphere",
+      "count": 1
+    },
+    {
+      "name": "Umbral Mantle",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    },
+    {
+      "name": "Voltaic Key",
+      "count": 1
+    },
+    {
+      "name": "Voyager Staff",
+      "count": 1
+    },
+    {
+      "name": "Witch Enchanter",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Oswald Fiddlebender",
+      "count": 1
+    }
+  ],
+  "tags": [],
+  "hash": "b6c78d76b4f0b35e",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 19
+    },
+    "sourceCounts": {
+      "W": 19,
+      "C": 4
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 17
+      },
+      {
+        "name": "Ancient Den",
+        "count": 1
+      },
+      {
+        "name": "Ancient Tomb",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 83,
+      "totalCardCount": 83,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Chancellor of the Annex"
+}

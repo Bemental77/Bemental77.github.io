@@ -1,0 +1,430 @@
+{
+  "id": "archidekt-4844599",
+  "format": "paupercommander",
+  "name": "Chakram Khan",
+  "archetype": "Chakram Khan",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Banishing Knack",
+    "Behold the Multiverse",
+    "Blink of an Eye",
+    "Blisterspit Gremlin",
+    "Bonder's Ornament",
+    "Brimstone Trebuchet",
+    "Bronze Walrus",
+    "Cerulean Wisps",
+    "Chakram Retriever",
+    "Chakram Slinger",
+    "Clever Conjurer",
+    "Command Tower",
+    "Compulsive Research",
+    "Counterspell",
+    "Crypsis",
+    "Deep Analysis",
+    "Disintegrate",
+    "Dramatic Reversal",
+    "Echoing Truth",
+    "Electrickery",
+    "End the Festivities",
+    "Erebor Flamesmith",
+    "Fade Away",
+    "Firebrand Archer",
+    "Freed from the Real",
+    "Frostwielder",
+    "Infuse",
+    "Into the Roil",
+    "Iron Myr",
+    "Island",
+    "Jolt",
+    "Kessig Flamebreather",
+    "Lightning Bolt",
+    "Lobber Crew",
+    "Mountain",
+    "Nettle Drone",
+    "Of One Mind",
+    "Opaline Unicorn",
+    "Ophidian Eye",
+    "Prismari Campus",
+    "Prodigal Sorcerer",
+    "Psychic Puppetry",
+    "Quicksilver Dagger",
+    "Razorfin Hunter",
+    "Refocus",
+    "Retraction Helix",
+    "Run Away Together",
+    "Rush of Knowledge",
+    "Sawblade Scamp",
+    "Secrets of the Golden City",
+    "Shore Up",
+    "Sigil of Sleep",
+    "Silver Myr",
+    "Singing Bell Strike",
+    "Sizzle",
+    "Skewer the Critics",
+    "Spireside Infiltrator",
+    "Spitfire Lagac",
+    "Stonybrook Angler",
+    "Tandem Lookout",
+    "The Autonomous Furnace",
+    "The Surgical Bay",
+    "Thermo-Alchemist",
+    "Tidal Bore",
+    "Twiddle",
+    "Twitch",
+    "Unruly Catapult",
+    "Vault Skyward",
+    "Viridian Longbow",
+    "Vulshok Sorcerer",
+    "Zephyr Scribe",
+    "Zuran Spellcaster"
+  ],
+  "event": "Archidekt",
+  "date": "2023-12-07",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4844599",
+  "mainboard": [
+    {
+      "name": "Banishing Knack",
+      "count": 1
+    },
+    {
+      "name": "Behold the Multiverse",
+      "count": 1
+    },
+    {
+      "name": "Blink of an Eye",
+      "count": 1
+    },
+    {
+      "name": "Blisterspit Gremlin",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Brimstone Trebuchet",
+      "count": 1
+    },
+    {
+      "name": "Bronze Walrus",
+      "count": 1
+    },
+    {
+      "name": "Cerulean Wisps",
+      "count": 1
+    },
+    {
+      "name": "Clever Conjurer",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Compulsive Research",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Crypsis",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Disintegrate",
+      "count": 1
+    },
+    {
+      "name": "Dramatic Reversal",
+      "count": 1
+    },
+    {
+      "name": "Echoing Truth",
+      "count": 1
+    },
+    {
+      "name": "Electrickery",
+      "count": 1
+    },
+    {
+      "name": "End the Festivities",
+      "count": 1
+    },
+    {
+      "name": "Erebor Flamesmith",
+      "count": 1
+    },
+    {
+      "name": "Fade Away",
+      "count": 1
+    },
+    {
+      "name": "Firebrand Archer",
+      "count": 1
+    },
+    {
+      "name": "Freed from the Real",
+      "count": 1
+    },
+    {
+      "name": "Frostwielder",
+      "count": 1
+    },
+    {
+      "name": "Infuse",
+      "count": 1
+    },
+    {
+      "name": "Into the Roil",
+      "count": 1
+    },
+    {
+      "name": "Iron Myr",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 15
+    },
+    {
+      "name": "Jolt",
+      "count": 1
+    },
+    {
+      "name": "Kessig Flamebreather",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Lobber Crew",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 15
+    },
+    {
+      "name": "Nettle Drone",
+      "count": 1
+    },
+    {
+      "name": "Of One Mind",
+      "count": 1
+    },
+    {
+      "name": "Opaline Unicorn",
+      "count": 1
+    },
+    {
+      "name": "Ophidian Eye",
+      "count": 1
+    },
+    {
+      "name": "Prismari Campus",
+      "count": 1
+    },
+    {
+      "name": "Prodigal Sorcerer",
+      "count": 1
+    },
+    {
+      "name": "Psychic Puppetry",
+      "count": 1
+    },
+    {
+      "name": "Quicksilver Dagger",
+      "count": 1
+    },
+    {
+      "name": "Razorfin Hunter",
+      "count": 1
+    },
+    {
+      "name": "Refocus",
+      "count": 1
+    },
+    {
+      "name": "Retraction Helix",
+      "count": 1
+    },
+    {
+      "name": "Run Away Together",
+      "count": 1
+    },
+    {
+      "name": "Rush of Knowledge",
+      "count": 1
+    },
+    {
+      "name": "Sawblade Scamp",
+      "count": 1
+    },
+    {
+      "name": "Secrets of the Golden City",
+      "count": 1
+    },
+    {
+      "name": "Shore Up",
+      "count": 1
+    },
+    {
+      "name": "Sigil of Sleep",
+      "count": 1
+    },
+    {
+      "name": "Silver Myr",
+      "count": 1
+    },
+    {
+      "name": "Singing Bell Strike",
+      "count": 1
+    },
+    {
+      "name": "Sizzle",
+      "count": 1
+    },
+    {
+      "name": "Skewer the Critics",
+      "count": 1
+    },
+    {
+      "name": "Spireside Infiltrator",
+      "count": 1
+    },
+    {
+      "name": "Spitfire Lagac",
+      "count": 1
+    },
+    {
+      "name": "Stonybrook Angler",
+      "count": 1
+    },
+    {
+      "name": "Tandem Lookout",
+      "count": 1
+    },
+    {
+      "name": "The Autonomous Furnace",
+      "count": 1
+    },
+    {
+      "name": "The Surgical Bay",
+      "count": 1
+    },
+    {
+      "name": "Thermo-Alchemist",
+      "count": 1
+    },
+    {
+      "name": "Tidal Bore",
+      "count": 1
+    },
+    {
+      "name": "Twiddle",
+      "count": 1
+    },
+    {
+      "name": "Twitch",
+      "count": 1
+    },
+    {
+      "name": "Unruly Catapult",
+      "count": 1
+    },
+    {
+      "name": "Vault Skyward",
+      "count": 1
+    },
+    {
+      "name": "Viridian Longbow",
+      "count": 1
+    },
+    {
+      "name": "Vulshok Sorcerer",
+      "count": 1
+    },
+    {
+      "name": "Zephyr Scribe",
+      "count": 1
+    },
+    {
+      "name": "Zuran Spellcaster",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Chakram Retriever",
+      "count": 1
+    },
+    {
+      "name": "Chakram Slinger",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Ajanis_gay_pridemate"
+  ],
+  "hash": "da95bb52c0024e62",
+  "viewCount": 2933,
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 40,
+      "R": 24
+    },
+    "sourceCounts": {
+      "U": 17,
+      "R": 17
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "U",
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 15
+      },
+      {
+        "name": "Mountain",
+        "count": 15
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 70,
+      "totalCardCount": 70,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Rush of Knowledge"
+}

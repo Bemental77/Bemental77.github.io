@@ -1,0 +1,236 @@
+{
+  "id": "mtgtop8-91623-895787",
+  "format": "pauper",
+  "name": "Boros Bounce",
+  "archetype": "Boros Bounce",
+  "colors": [
+    "B",
+    "C",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Den",
+    "Boros Garrison",
+    "Cleansing Wildfire",
+    "Desert",
+    "Destroy Evil",
+    "Dispatch",
+    "Dust to Dust",
+    "Electrickery",
+    "Galvanic Blast",
+    "Glint Hawk",
+    "Great Furnace",
+    "Jolted Awake",
+    "Journey to Nowhere",
+    "Kabira Crossroads",
+    "Kor Skyfisher",
+    "Lightning Bolt",
+    "Makeshift Munitions",
+    "Melded Moxite",
+    "Mountain",
+    "Plains",
+    "Pursue the Past",
+    "Pyroblast",
+    "Ragged Short Spear",
+    "Red Elemental Blast",
+    "Return to Dust",
+    "Rustvale Bridge",
+    "Shattered Landscape",
+    "Sneaky Snacker",
+    "Soul-Guide Lantern",
+    "Thraben Charm",
+    "Thraben Inspector",
+    "Wind-Scarred Crag"
+  ],
+  "event": "Common Island 2  A Tournament @ Leipzig (Germany)",
+  "date": "",
+  "placement": 11,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91623&d=895787&f=PAU",
+  "mainboard": [
+    {
+      "name": "Ancient Den",
+      "count": 2
+    },
+    {
+      "name": "Boros Garrison",
+      "count": 1
+    },
+    {
+      "name": "Desert",
+      "count": 1
+    },
+    {
+      "name": "Dispatch",
+      "count": 3
+    },
+    {
+      "name": "Galvanic Blast",
+      "count": 4
+    },
+    {
+      "name": "Glint Hawk",
+      "count": 4
+    },
+    {
+      "name": "Great Furnace",
+      "count": 2
+    },
+    {
+      "name": "Jolted Awake",
+      "count": 1
+    },
+    {
+      "name": "Journey to Nowhere",
+      "count": 1
+    },
+    {
+      "name": "Kabira Crossroads",
+      "count": 1
+    },
+    {
+      "name": "Kor Skyfisher",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Makeshift Munitions",
+      "count": 1
+    },
+    {
+      "name": "Melded Moxite",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 3
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Pursue the Past",
+      "count": 3
+    },
+    {
+      "name": "Ragged Short Spear",
+      "count": 3
+    },
+    {
+      "name": "Rustvale Bridge",
+      "count": 4
+    },
+    {
+      "name": "Shattered Landscape",
+      "count": 1
+    },
+    {
+      "name": "Sneaky Snacker",
+      "count": 4
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 3
+    },
+    {
+      "name": "Wind-Scarred Crag",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Cleansing Wildfire",
+      "count": 3
+    },
+    {
+      "name": "Destroy Evil",
+      "count": 1
+    },
+    {
+      "name": "Dust to Dust",
+      "count": 3
+    },
+    {
+      "name": "Electrickery",
+      "count": 2
+    },
+    {
+      "name": "Pyroblast",
+      "count": 2
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Return to Dust",
+      "count": 1
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "e86fac288e4932d6",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 19,
+      "R": 19,
+      "U": 4,
+      "B": 4
+    },
+    "sourceCounts": {
+      "W": 12,
+      "R": 12,
+      "C": 2
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "W",
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Rustvale Bridge",
+        "count": 4
+      },
+      {
+        "name": "Mountain",
+        "count": 3
+      },
+      {
+        "name": "Ancient Den",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Kor Skyfisher"
+}

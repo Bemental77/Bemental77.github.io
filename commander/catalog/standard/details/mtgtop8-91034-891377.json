@@ -1,0 +1,216 @@
+{
+  "id": "mtgtop8-91034-891377",
+  "format": "standard",
+  "name": "Selesnya Aggro",
+  "archetype": "Selesnya Aggro",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Agonasaur Rex",
+    "Ambitious Augmenter",
+    "Axebane Ferox",
+    "Ba Sing Se",
+    "Forest",
+    "Frenzied Baloth",
+    "Garruk's Uprising",
+    "Ghost Vacuum",
+    "Great Divide Guide",
+    "Herd Heirloom",
+    "Heritage Reclamation",
+    "Hushwood Verge",
+    "Leatherhead, Swamp Stalker",
+    "Llanowar Elves",
+    "Meltstrider's Resolve",
+    "Multiversal Passage",
+    "Origin of Metalbending",
+    "Pawpatch Recruit",
+    "Petrified Hamlet",
+    "Pick Your Poison",
+    "Practiced Offense",
+    "Royal Treatment",
+    "Soul-Guide Lantern",
+    "Surrak, Elusive Hunter",
+    "Temple Garden",
+    "Titania, Rugged Rumbler"
+  ],
+  "event": "RCQ @ Games of Concord (Concord, CA)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91034&d=891377&f=ST",
+  "mainboard": [
+    {
+      "name": "Agonasaur Rex",
+      "count": 1
+    },
+    {
+      "name": "Ambitious Augmenter",
+      "count": 3
+    },
+    {
+      "name": "Axebane Ferox",
+      "count": 3
+    },
+    {
+      "name": "Ba Sing Se",
+      "count": 2
+    },
+    {
+      "name": "Forest",
+      "count": 9
+    },
+    {
+      "name": "Frenzied Baloth",
+      "count": 3
+    },
+    {
+      "name": "Garruk's Uprising",
+      "count": 2
+    },
+    {
+      "name": "Great Divide Guide",
+      "count": 4
+    },
+    {
+      "name": "Herd Heirloom",
+      "count": 1
+    },
+    {
+      "name": "Hushwood Verge",
+      "count": 4
+    },
+    {
+      "name": "Leatherhead, Swamp Stalker",
+      "count": 3
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 4
+    },
+    {
+      "name": "Meltstrider's Resolve",
+      "count": 2
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 3
+    },
+    {
+      "name": "Pawpatch Recruit",
+      "count": 2
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 1
+    },
+    {
+      "name": "Practiced Offense",
+      "count": 4
+    },
+    {
+      "name": "Surrak, Elusive Hunter",
+      "count": 3
+    },
+    {
+      "name": "Temple Garden",
+      "count": 4
+    },
+    {
+      "name": "Titania, Rugged Rumbler",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Garruk's Uprising",
+      "count": 2
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 1
+    },
+    {
+      "name": "Heritage Reclamation",
+      "count": 1
+    },
+    {
+      "name": "Leatherhead, Swamp Stalker",
+      "count": 1
+    },
+    {
+      "name": "Meltstrider's Resolve",
+      "count": 2
+    },
+    {
+      "name": "Origin of Metalbending",
+      "count": 1
+    },
+    {
+      "name": "Pick Your Poison",
+      "count": 2
+    },
+    {
+      "name": "Royal Treatment",
+      "count": 3
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "9de28f7d99a4d47d",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 43,
+      "W": 4,
+      "B": 2
+    },
+    "sourceCounts": {
+      "G": 19,
+      "W": 8,
+      "C": 1
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 9
+      },
+      {
+        "name": "Hushwood Verge",
+        "count": 4
+      },
+      {
+        "name": "Temple Garden",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Agonasaur Rex"
+}

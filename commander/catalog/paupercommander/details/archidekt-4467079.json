@@ -1,0 +1,441 @@
+{
+  "id": "archidekt-4467079",
+  "format": "paupercommander",
+  "name": "Pauper Commander: Tetsuko Umezawa",
+  "archetype": "Pauper Commander: Tetsuko Umezawa",
+  "colors": [
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Academy Wall",
+    "Anvilwrought Raptor",
+    "Arcane Signet",
+    "Archaeomancer",
+    "Ash Barrens",
+    "Aspirant's Ascent",
+    "Benthic Infiltrator",
+    "Blighted Agent",
+    "Bonesplitter",
+    "Burdened Aerialist",
+    "Ceremonial Knife",
+    "Chain to Memory",
+    "Cloud of Faeries",
+    "Command Tower",
+    "Constricting Tendrils",
+    "Counterspell",
+    "Crosstown Courier",
+    "Darksteel Axe",
+    "Dazzling Lights",
+    "Dispel",
+    "Dive Down",
+    "Dizzy Spell",
+    "Evolving Wilds",
+    "Faerie Seer",
+    "Fleeting Distraction",
+    "Gigadrowse",
+    "Glint",
+    "Goggles of Night",
+    "Hands of Binding",
+    "Hidden Strings",
+    "Hindering Touch",
+    "Ichorclaw Myr",
+    "Impaler Shrike",
+    "Island",
+    "Jhessian Thief",
+    "Keep Safe",
+    "Last Thoughts",
+    "Latchkey Faerie",
+    "Lonely Sandbar",
+    "Mana Leak",
+    "Mist Intruder",
+    "Mizzium Skin",
+    "Moon-Circuit Hacker",
+    "Negate",
+    "Of One Mind",
+    "Ophidian",
+    "Path of Ancestry",
+    "Phyrexian Digester",
+    "Preordain",
+    "Prying Blade",
+    "Psychic Barrier",
+    "Quench",
+    "Quicksand",
+    "Reject",
+    "Remove Soul",
+    "Sage's Row Savant",
+    "Salvage Drone",
+    "Scroll Thief",
+    "Shell Shield",
+    "Shipwreck Looter",
+    "Shore Up",
+    "Shriekgeist",
+    "Sigil of Sleep",
+    "Slither Blade",
+    "Stream of Thought",
+    "Sylvok Lifestaff",
+    "Tandem Lookout",
+    "Temporal Fissure",
+    "Terminal Moraine",
+    "Terramorphic Expanse",
+    "Tetsuko Umezawa, Fugitive",
+    "The Surgical Bay",
+    "Vanquisher's Axe",
+    "Zephyr Winder"
+  ],
+  "event": "Archidekt",
+  "date": "2023-10-30",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4467079",
+  "mainboard": [
+    {
+      "name": "Academy Wall",
+      "count": 1
+    },
+    {
+      "name": "Anvilwrought Raptor",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Aspirant's Ascent",
+      "count": 1
+    },
+    {
+      "name": "Benthic Infiltrator",
+      "count": 1
+    },
+    {
+      "name": "Blighted Agent",
+      "count": 1
+    },
+    {
+      "name": "Bonesplitter",
+      "count": 1
+    },
+    {
+      "name": "Burdened Aerialist",
+      "count": 1
+    },
+    {
+      "name": "Ceremonial Knife",
+      "count": 1
+    },
+    {
+      "name": "Chain to Memory",
+      "count": 1
+    },
+    {
+      "name": "Cloud of Faeries",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Constricting Tendrils",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Crosstown Courier",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Axe",
+      "count": 1
+    },
+    {
+      "name": "Dazzling Lights",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Dive Down",
+      "count": 1
+    },
+    {
+      "name": "Dizzy Spell",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Faerie Seer",
+      "count": 1
+    },
+    {
+      "name": "Fleeting Distraction",
+      "count": 1
+    },
+    {
+      "name": "Gigadrowse",
+      "count": 1
+    },
+    {
+      "name": "Glint",
+      "count": 1
+    },
+    {
+      "name": "Goggles of Night",
+      "count": 1
+    },
+    {
+      "name": "Hands of Binding",
+      "count": 1
+    },
+    {
+      "name": "Hidden Strings",
+      "count": 1
+    },
+    {
+      "name": "Hindering Touch",
+      "count": 1
+    },
+    {
+      "name": "Ichorclaw Myr",
+      "count": 1
+    },
+    {
+      "name": "Impaler Shrike",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 27
+    },
+    {
+      "name": "Jhessian Thief",
+      "count": 1
+    },
+    {
+      "name": "Keep Safe",
+      "count": 1
+    },
+    {
+      "name": "Last Thoughts",
+      "count": 1
+    },
+    {
+      "name": "Latchkey Faerie",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Mana Leak",
+      "count": 1
+    },
+    {
+      "name": "Mist Intruder",
+      "count": 1
+    },
+    {
+      "name": "Mizzium Skin",
+      "count": 1
+    },
+    {
+      "name": "Moon-Circuit Hacker",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Of One Mind",
+      "count": 1
+    },
+    {
+      "name": "Ophidian",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Digester",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Prying Blade",
+      "count": 1
+    },
+    {
+      "name": "Psychic Barrier",
+      "count": 1
+    },
+    {
+      "name": "Quench",
+      "count": 1
+    },
+    {
+      "name": "Quicksand",
+      "count": 1
+    },
+    {
+      "name": "Reject",
+      "count": 1
+    },
+    {
+      "name": "Remove Soul",
+      "count": 1
+    },
+    {
+      "name": "Sage's Row Savant",
+      "count": 1
+    },
+    {
+      "name": "Salvage Drone",
+      "count": 1
+    },
+    {
+      "name": "Scroll Thief",
+      "count": 1
+    },
+    {
+      "name": "Shell Shield",
+      "count": 1
+    },
+    {
+      "name": "Shipwreck Looter",
+      "count": 1
+    },
+    {
+      "name": "Shore Up",
+      "count": 1
+    },
+    {
+      "name": "Shriekgeist",
+      "count": 1
+    },
+    {
+      "name": "Sigil of Sleep",
+      "count": 1
+    },
+    {
+      "name": "Slither Blade",
+      "count": 1
+    },
+    {
+      "name": "Stream of Thought",
+      "count": 1
+    },
+    {
+      "name": "Sylvok Lifestaff",
+      "count": 1
+    },
+    {
+      "name": "Tandem Lookout",
+      "count": 1
+    },
+    {
+      "name": "Temporal Fissure",
+      "count": 1
+    },
+    {
+      "name": "Terminal Moraine",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "The Surgical Bay",
+      "count": 1
+    },
+    {
+      "name": "Vanquisher's Axe",
+      "count": 1
+    },
+    {
+      "name": "Zephyr Winder",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Tetsuko Umezawa, Fugitive",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Budget",
+    "Unblockable",
+    "Weenies",
+    "by Dorkness_Unleashed"
+  ],
+  "hash": "1e05d5190e86e936",
+  "viewCount": 1857,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 57
+    },
+    "sourceCounts": {
+      "C": 3,
+      "U": 29
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 27
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 73,
+      "totalCardCount": 73,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Temporal Fissure"
+}

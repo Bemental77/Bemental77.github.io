@@ -1,0 +1,202 @@
+{
+  "id": "mtgtop8-91652-896018",
+  "format": "pauper",
+  "name": "Orzhov Lifegain",
+  "archetype": "Orzhov Lifegain",
+  "colors": [
+    "B",
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Accursed Marauder",
+    "Bojuka Bog",
+    "Breathless Knight",
+    "Cut Down",
+    "Duress",
+    "Dust to Dust",
+    "Ferocity of the Hunt",
+    "Lunarch Veteran",
+    "Militia Bugler",
+    "Mire Triton",
+    "Nihil Spellbomb",
+    "Orzhov Basilica",
+    "Plains",
+    "Raffine's Informant",
+    "Recommission",
+    "Scoured Barrens",
+    "Shattered Acolyte",
+    "Standard Bearer",
+    "Suffocating Fumes",
+    "Surgical Precision",
+    "Swamp",
+    "Thorn of the Black Rose",
+    "Thraben Charm",
+    "Unearth",
+    "Unflinching Hortimancer"
+  ],
+  "event": "Stilyok x Koncekhod @ Endstep",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91652&d=896018&f=PAU",
+  "mainboard": [
+    {
+      "name": "Accursed Marauder",
+      "count": 2
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Breathless Knight",
+      "count": 4
+    },
+    {
+      "name": "Ferocity of the Hunt",
+      "count": 2
+    },
+    {
+      "name": "Lunarch Veteran",
+      "count": 4
+    },
+    {
+      "name": "Militia Bugler",
+      "count": 4
+    },
+    {
+      "name": "Mire Triton",
+      "count": 3
+    },
+    {
+      "name": "Orzhov Basilica",
+      "count": 3
+    },
+    {
+      "name": "Plains",
+      "count": 6
+    },
+    {
+      "name": "Raffine's Informant",
+      "count": 3
+    },
+    {
+      "name": "Recommission",
+      "count": 4
+    },
+    {
+      "name": "Scoured Barrens",
+      "count": 4
+    },
+    {
+      "name": "Shattered Acolyte",
+      "count": 2
+    },
+    {
+      "name": "Surgical Precision",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 6
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 2
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 2
+    },
+    {
+      "name": "Unearth",
+      "count": 4
+    },
+    {
+      "name": "Unflinching Hortimancer",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Accursed Marauder",
+      "count": 2
+    },
+    {
+      "name": "Cut Down",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Dust to Dust",
+      "count": 2
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 2
+    },
+    {
+      "name": "Standard Bearer",
+      "count": 2
+    },
+    {
+      "name": "Suffocating Fumes",
+      "count": 2
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "fd5819f0b30c9122",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 17,
+      "W": 27,
+      "G": 2
+    },
+    "sourceCounts": {
+      "B": 14,
+      "W": 13
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 6
+      },
+      {
+        "name": "Swamp",
+        "count": 6
+      },
+      {
+        "name": "Scoured Barrens",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Thorn of the Black Rose"
+}

@@ -1,0 +1,198 @@
+{
+  "id": "mtgtop8-84470-841797",
+  "format": "pioneer",
+  "name": "Selesnya Aggro",
+  "archetype": "Selesnya Aggro",
+  "colors": [
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abandoned Air Temple",
+    "Archon of Emeria",
+    "Aven Interrupter",
+    "Badgermole Cub",
+    "Beza, the Bounding Spring",
+    "Boseiju, Who Endures",
+    "Brushland",
+    "Collected Company",
+    "Eiganjo, Seat of the Empire",
+    "Elesh Norn, Mother of Machines",
+    "Elspeth, Storm Slayer",
+    "Elvish Mystic",
+    "Enduring Innocence",
+    "Forest",
+    "Llanowar Elves",
+    "March of Otherworldly Light",
+    "Ouroboroid",
+    "Plains",
+    "Razorverge Thicket",
+    "Seam Rip",
+    "Skyclave Apparition",
+    "Starting Town",
+    "Temple Garden",
+    "Thalia, Guardian of Thraben",
+    "The Wandering Emperor",
+    "Unlicensed Hearse"
+  ],
+  "event": "The 21st God of Pioneer Tournament @ TC (Tokyo, Japan)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=84470&d=841797&f=PI",
+  "mainboard": [
+    {
+      "name": "Abandoned Air Temple",
+      "count": 2
+    },
+    {
+      "name": "Archon of Emeria",
+      "count": 4
+    },
+    {
+      "name": "Badgermole Cub",
+      "count": 4
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Brushland",
+      "count": 4
+    },
+    {
+      "name": "Collected Company",
+      "count": 4
+    },
+    {
+      "name": "Eiganjo, Seat of the Empire",
+      "count": 1
+    },
+    {
+      "name": "Elspeth, Storm Slayer",
+      "count": 2
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 4
+    },
+    {
+      "name": "Enduring Innocence",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 4
+    },
+    {
+      "name": "Ouroboroid",
+      "count": 3
+    },
+    {
+      "name": "Plains",
+      "count": 4
+    },
+    {
+      "name": "Razorverge Thicket",
+      "count": 4
+    },
+    {
+      "name": "Skyclave Apparition",
+      "count": 4
+    },
+    {
+      "name": "Starting Town",
+      "count": 1
+    },
+    {
+      "name": "Temple Garden",
+      "count": 4
+    },
+    {
+      "name": "Thalia, Guardian of Thraben",
+      "count": 3
+    },
+    {
+      "name": "The Wandering Emperor",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Aven Interrupter",
+      "count": 4
+    },
+    {
+      "name": "Beza, the Bounding Spring",
+      "count": 3
+    },
+    {
+      "name": "Elesh Norn, Mother of Machines",
+      "count": 1
+    },
+    {
+      "name": "March of Otherworldly Light",
+      "count": 2
+    },
+    {
+      "name": "Seam Rip",
+      "count": 2
+    },
+    {
+      "name": "Unlicensed Hearse",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "74ce108739860171",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 31,
+      "G": 22
+    },
+    "sourceCounts": {
+      "W": 15,
+      "G": 10
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Brushland",
+        "count": 4
+      },
+      {
+        "name": "Plains",
+        "count": 4
+      },
+      {
+        "name": "Razorverge Thicket",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Elspeth, Storm Slayer"
+}

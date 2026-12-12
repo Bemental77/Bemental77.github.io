@@ -1,0 +1,216 @@
+{
+  "id": "mtgtop8-91310-893465",
+  "format": "legacy",
+  "name": "Reanimator",
+  "archetype": "Reanimator",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Animate Dead",
+    "Archon of Cruelty",
+    "Atraxa, Grand Unifier",
+    "Badlands",
+    "Bitter Triumph",
+    "Bloodstained Mire",
+    "Cabal Therapy",
+    "Collective Brutality",
+    "Dark Ritual",
+    "Faithless Looting",
+    "Griselbrand",
+    "Hexing Squelcher",
+    "Lotus Petal",
+    "Magus of the Moon",
+    "Marsh Flats",
+    "Polluted Delta",
+    "Raph & Mikey, Troublemakers",
+    "Raucous Theater",
+    "Reanimate",
+    "Shallow Grave",
+    "Show and Tell",
+    "Stronghold Gambit",
+    "Swamp",
+    "Thoughtseize",
+    "Undercity Sewers",
+    "Underground Sea",
+    "Unmask",
+    "Verdant Catacombs"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 14,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91310&d=893465&f=LE",
+  "mainboard": [
+    {
+      "name": "Animate Dead",
+      "count": 4
+    },
+    {
+      "name": "Archon of Cruelty",
+      "count": 3
+    },
+    {
+      "name": "Atraxa, Grand Unifier",
+      "count": 4
+    },
+    {
+      "name": "Badlands",
+      "count": 2
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 1
+    },
+    {
+      "name": "Cabal Therapy",
+      "count": 2
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 4
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 4
+    },
+    {
+      "name": "Griselbrand",
+      "count": 4
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 2
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 2
+    },
+    {
+      "name": "Raph & Mikey, Troublemakers",
+      "count": 1
+    },
+    {
+      "name": "Raucous Theater",
+      "count": 1
+    },
+    {
+      "name": "Reanimate",
+      "count": 4
+    },
+    {
+      "name": "Shallow Grave",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 2
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Underground Sea",
+      "count": 1
+    },
+    {
+      "name": "Unmask",
+      "count": 4
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Bitter Triumph",
+      "count": 2
+    },
+    {
+      "name": "Collective Brutality",
+      "count": 2
+    },
+    {
+      "name": "Hexing Squelcher",
+      "count": 3
+    },
+    {
+      "name": "Magus of the Moon",
+      "count": 1
+    },
+    {
+      "name": "Show and Tell",
+      "count": 4
+    },
+    {
+      "name": "Stronghold Gambit",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "0f97ddb7fc9d19f0",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 52,
+      "G": 6,
+      "W": 4,
+      "U": 4,
+      "R": 6
+    },
+    "sourceCounts": {
+      "B": 7,
+      "R": 3,
+      "U": 2
+    },
+    "landCount": 14,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Badlands",
+        "count": 2
+      },
+      {
+        "name": "Marsh Flats",
+        "count": 2
+      },
+      {
+        "name": "Polluted Delta",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Griselbrand"
+}

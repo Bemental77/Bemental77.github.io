@@ -1,0 +1,586 @@
+{
+  "id": "archidekt-4198059",
+  "format": "paupercommander",
+  "name": "5-color Land Enchantments Meme Pauper EDH",
+  "archetype": "5-color Land Enchantments Meme Pauper EDH",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abundant Growth",
+    "Alpine Meadow",
+    "Angelic Purge",
+    "Arctic Treeline",
+    "Auramancer",
+    "Azorius Guildgate",
+    "Bearer of Memory",
+    "Benefaction of Rhonas",
+    "Bequeathal",
+    "Betrayal",
+    "Black Dragon Gate",
+    "Boros Guildgate",
+    "Brine Giant",
+    "Captivating Unicorn",
+    "Citadel Gate",
+    "Cliffgate",
+    "Commune with Spirits",
+    "Commune with the Gods",
+    "Contaminated Ground",
+    "Corrupted Zendikon",
+    "Crackling Emergence",
+    "Crusher Zendikon",
+    "Darkmoss Bridge",
+    "Darksteel Citadel",
+    "Dimir Guildgate",
+    "Drake Familiar",
+    "Dreadbringer Lampads",
+    "Drossforge Bridge",
+    "Equinox",
+    "Final Payment",
+    "Flicker of Fate",
+    "Flutterfox",
+    "Fusion Elemental",
+    "Glacial Floodplain",
+    "Goldmire Bridge",
+    "Golgari Guildgate",
+    "Grim Guardian",
+    "Gruul Guildgate",
+    "Guardian Zendikon",
+    "Harmonious Emergence",
+    "Harvestguard Alseids",
+    "Heap Gate",
+    "Highland Forest",
+    "Hoodwink",
+    "Hostile Realm",
+    "Humbler of Mortals",
+    "Ice Tunnel",
+    "Izzet Guildgate",
+    "Karametra's Blessing",
+    "Kruphix's Insight",
+    "Lotus-Eye Mystics",
+    "Manor Gate",
+    "Mine Excavation",
+    "Mistvault Bridge",
+    "Monk Idealist",
+    "Nature's Embrace",
+    "Nexus Wardens",
+    "Nissa's Zendikon",
+    "Nylea's Presence",
+    "Oakheart Dryads",
+    "Orzhov Guildgate",
+    "Pious Wayfarer",
+    "Psychic Venom",
+    "Razortide Bridge",
+    "Regent's Authority",
+    "Remove Enchantments",
+    "Rimewood Falls",
+    "Rustvale Bridge",
+    "Sea Gate",
+    "Season of Renewal",
+    "Selesnya Guildgate",
+    "Setessan Skirmisher",
+    "Shielding Plax",
+    "Shimmerdrift Vale",
+    "Silvanus's Invoker",
+    "Silverbluff Bridge",
+    "Simic Guildgate",
+    "Slagwoods Bridge",
+    "Snow-Covered Forest",
+    "Snow-Covered Island",
+    "Snow-Covered Mountain",
+    "Snow-Covered Plains",
+    "Snow-Covered Swamp",
+    "Snowfield Sinkhole",
+    "Starnheim Courser",
+    "Steelclad Spirit",
+    "Tainted Well",
+    "Tanglepool Bridge",
+    "Thassa's Devourer",
+    "Thirst for Meaning",
+    "Thornglint Bridge",
+    "Trace of Abundance",
+    "Tragic Poet",
+    "Triton Waverider",
+    "Urban Utopia",
+    "Vastwood Zendikon",
+    "Volatile Fjord",
+    "Wind Zendikon",
+    "Woodland Chasm",
+    "Yavimaya Enchantress"
+  ],
+  "event": "Archidekt",
+  "date": "2023-03-20",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4198059",
+  "mainboard": [
+    {
+      "name": "Abundant Growth",
+      "count": 1
+    },
+    {
+      "name": "Alpine Meadow",
+      "count": 1
+    },
+    {
+      "name": "Angelic Purge",
+      "count": 1
+    },
+    {
+      "name": "Arctic Treeline",
+      "count": 1
+    },
+    {
+      "name": "Auramancer",
+      "count": 1
+    },
+    {
+      "name": "Azorius Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Bearer of Memory",
+      "count": 1
+    },
+    {
+      "name": "Benefaction of Rhonas",
+      "count": 1
+    },
+    {
+      "name": "Bequeathal",
+      "count": 1
+    },
+    {
+      "name": "Betrayal",
+      "count": 1
+    },
+    {
+      "name": "Black Dragon Gate",
+      "count": 1
+    },
+    {
+      "name": "Boros Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Brine Giant",
+      "count": 1
+    },
+    {
+      "name": "Captivating Unicorn",
+      "count": 1
+    },
+    {
+      "name": "Citadel Gate",
+      "count": 1
+    },
+    {
+      "name": "Cliffgate",
+      "count": 1
+    },
+    {
+      "name": "Commune with Spirits",
+      "count": 1
+    },
+    {
+      "name": "Commune with the Gods",
+      "count": 1
+    },
+    {
+      "name": "Contaminated Ground",
+      "count": 1
+    },
+    {
+      "name": "Corrupted Zendikon",
+      "count": 1
+    },
+    {
+      "name": "Crackling Emergence",
+      "count": 1
+    },
+    {
+      "name": "Crusher Zendikon",
+      "count": 1
+    },
+    {
+      "name": "Darkmoss Bridge",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Dimir Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Drake Familiar",
+      "count": 1
+    },
+    {
+      "name": "Dreadbringer Lampads",
+      "count": 1
+    },
+    {
+      "name": "Drossforge Bridge",
+      "count": 1
+    },
+    {
+      "name": "Equinox",
+      "count": 1
+    },
+    {
+      "name": "Final Payment",
+      "count": 1
+    },
+    {
+      "name": "Flicker of Fate",
+      "count": 1
+    },
+    {
+      "name": "Flutterfox",
+      "count": 1
+    },
+    {
+      "name": "Glacial Floodplain",
+      "count": 1
+    },
+    {
+      "name": "Goldmire Bridge",
+      "count": 1
+    },
+    {
+      "name": "Golgari Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Grim Guardian",
+      "count": 1
+    },
+    {
+      "name": "Gruul Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Guardian Zendikon",
+      "count": 1
+    },
+    {
+      "name": "Harmonious Emergence",
+      "count": 1
+    },
+    {
+      "name": "Harvestguard Alseids",
+      "count": 1
+    },
+    {
+      "name": "Heap Gate",
+      "count": 1
+    },
+    {
+      "name": "Highland Forest",
+      "count": 1
+    },
+    {
+      "name": "Hoodwink",
+      "count": 1
+    },
+    {
+      "name": "Hostile Realm",
+      "count": 1
+    },
+    {
+      "name": "Humbler of Mortals",
+      "count": 1
+    },
+    {
+      "name": "Ice Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Izzet Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Karametra's Blessing",
+      "count": 1
+    },
+    {
+      "name": "Kruphix's Insight",
+      "count": 1
+    },
+    {
+      "name": "Lotus-Eye Mystics",
+      "count": 1
+    },
+    {
+      "name": "Manor Gate",
+      "count": 1
+    },
+    {
+      "name": "Mine Excavation",
+      "count": 1
+    },
+    {
+      "name": "Mistvault Bridge",
+      "count": 1
+    },
+    {
+      "name": "Monk Idealist",
+      "count": 1
+    },
+    {
+      "name": "Nature's Embrace",
+      "count": 1
+    },
+    {
+      "name": "Nexus Wardens",
+      "count": 1
+    },
+    {
+      "name": "Nissa's Zendikon",
+      "count": 1
+    },
+    {
+      "name": "Nylea's Presence",
+      "count": 1
+    },
+    {
+      "name": "Oakheart Dryads",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Pious Wayfarer",
+      "count": 1
+    },
+    {
+      "name": "Psychic Venom",
+      "count": 1
+    },
+    {
+      "name": "Razortide Bridge",
+      "count": 1
+    },
+    {
+      "name": "Regent's Authority",
+      "count": 1
+    },
+    {
+      "name": "Remove Enchantments",
+      "count": 1
+    },
+    {
+      "name": "Rimewood Falls",
+      "count": 1
+    },
+    {
+      "name": "Rustvale Bridge",
+      "count": 1
+    },
+    {
+      "name": "Sea Gate",
+      "count": 1
+    },
+    {
+      "name": "Season of Renewal",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Setessan Skirmisher",
+      "count": 1
+    },
+    {
+      "name": "Shielding Plax",
+      "count": 1
+    },
+    {
+      "name": "Shimmerdrift Vale",
+      "count": 1
+    },
+    {
+      "name": "Silvanus's Invoker",
+      "count": 1
+    },
+    {
+      "name": "Silverbluff Bridge",
+      "count": 1
+    },
+    {
+      "name": "Simic Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Slagwoods Bridge",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Forest",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Mountain",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Plains",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Swamp",
+      "count": 1
+    },
+    {
+      "name": "Snowfield Sinkhole",
+      "count": 1
+    },
+    {
+      "name": "Starnheim Courser",
+      "count": 1
+    },
+    {
+      "name": "Steelclad Spirit",
+      "count": 1
+    },
+    {
+      "name": "Tainted Well",
+      "count": 1
+    },
+    {
+      "name": "Tanglepool Bridge",
+      "count": 1
+    },
+    {
+      "name": "Thassa's Devourer",
+      "count": 1
+    },
+    {
+      "name": "Thirst for Meaning",
+      "count": 1
+    },
+    {
+      "name": "Thornglint Bridge",
+      "count": 1
+    },
+    {
+      "name": "Trace of Abundance",
+      "count": 1
+    },
+    {
+      "name": "Tragic Poet",
+      "count": 1
+    },
+    {
+      "name": "Triton Waverider",
+      "count": 1
+    },
+    {
+      "name": "Urban Utopia",
+      "count": 1
+    },
+    {
+      "name": "Vastwood Zendikon",
+      "count": 1
+    },
+    {
+      "name": "Volatile Fjord",
+      "count": 1
+    },
+    {
+      "name": "Wind Zendikon",
+      "count": 1
+    },
+    {
+      "name": "Woodland Chasm",
+      "count": 1
+    },
+    {
+      "name": "Yavimaya Enchantress",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Fusion Elemental",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Mulperto"
+  ],
+  "hash": "6aef4b370f7dbab8",
+  "viewCount": 963,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 23,
+      "W": 19,
+      "U": 11,
+      "B": 6,
+      "R": 4
+    },
+    "sourceCounts": {
+      "R": 11,
+      "W": 13,
+      "G": 13,
+      "U": 13,
+      "B": 11,
+      "C": 1
+    },
+    "landCount": 41,
+    "predominantColors": [
+      "W",
+      "G",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Alpine Meadow",
+        "count": 1
+      },
+      {
+        "name": "Arctic Treeline",
+        "count": 1
+      },
+      {
+        "name": "Azorius Guildgate",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 99,
+      "totalCardCount": 99,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Brine Giant"
+}

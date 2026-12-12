@@ -1,0 +1,237 @@
+{
+  "id": "mtgtop8-91112-891966",
+  "format": "standard",
+  "name": "Jund Sacrifice",
+  "archetype": "Jund Sacrifice",
+  "colors": [
+    "B",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Biotech Specialist",
+    "Bitter Triumph",
+    "Blazemire Verge",
+    "Blood Crypt",
+    "Day of Black Sun",
+    "Duress",
+    "Edge Rover",
+    "Forest",
+    "Gene Pollinator",
+    "Goldvein Hydra",
+    "Greedy Freebooter",
+    "Lively Dirge",
+    "Mountain",
+    "Multiversal Passage",
+    "Mutagen Man, Living Ooze",
+    "Obsessive Pursuit",
+    "Overgrown Tomb",
+    "Pawpatch Formation",
+    "Professor Dellian Fel",
+    "Sear",
+    "Shoot the Sheriff",
+    "Starting Town",
+    "Stomping Ground",
+    "Strategic Betrayal",
+    "Swamp",
+    "The Ooze",
+    "The Sackville-Bagginses",
+    "Tragic Trajectory",
+    "Umbral Collar Zealot",
+    "Untimely Malfunction",
+    "Wastewood Verge",
+    "Withering Torment"
+  ],
+  "event": "RCQ @ Unbound Games (Colorado Springs, CO)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91112&d=891966&f=ST",
+  "mainboard": [
+    {
+      "name": "Biotech Specialist",
+      "count": 4
+    },
+    {
+      "name": "Bitter Triumph",
+      "count": 1
+    },
+    {
+      "name": "Blazemire Verge",
+      "count": 2
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 2
+    },
+    {
+      "name": "Edge Rover",
+      "count": 3
+    },
+    {
+      "name": "Forest",
+      "count": 3
+    },
+    {
+      "name": "Gene Pollinator",
+      "count": 3
+    },
+    {
+      "name": "Goldvein Hydra",
+      "count": 3
+    },
+    {
+      "name": "Greedy Freebooter",
+      "count": 4
+    },
+    {
+      "name": "Lively Dirge",
+      "count": 3
+    },
+    {
+      "name": "Mountain",
+      "count": 2
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 1
+    },
+    {
+      "name": "Mutagen Man, Living Ooze",
+      "count": 3
+    },
+    {
+      "name": "Obsessive Pursuit",
+      "count": 4
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 3
+    },
+    {
+      "name": "Shoot the Sheriff",
+      "count": 1
+    },
+    {
+      "name": "Starting Town",
+      "count": 1
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 3
+    },
+    {
+      "name": "The Ooze",
+      "count": 2
+    },
+    {
+      "name": "The Sackville-Bagginses",
+      "count": 4
+    },
+    {
+      "name": "Umbral Collar Zealot",
+      "count": 3
+    },
+    {
+      "name": "Wastewood Verge",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Day of Black Sun",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Pawpatch Formation",
+      "count": 2
+    },
+    {
+      "name": "Professor Dellian Fel",
+      "count": 1
+    },
+    {
+      "name": "Sear",
+      "count": 1
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 2
+    },
+    {
+      "name": "Tragic Trajectory",
+      "count": 2
+    },
+    {
+      "name": "Untimely Malfunction",
+      "count": 1
+    },
+    {
+      "name": "Withering Torment",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "32e3367232009ec4",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 4,
+      "G": 19,
+      "B": 20
+    },
+    "sourceCounts": {
+      "B": 13,
+      "R": 8,
+      "G": 11
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 3
+      },
+      {
+        "name": "Overgrown Tomb",
+        "count": 3
+      },
+      {
+        "name": "Swamp",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Biotech Specialist"
+}

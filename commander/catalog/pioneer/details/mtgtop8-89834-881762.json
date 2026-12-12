@@ -1,0 +1,223 @@
+{
+  "id": "mtgtop8-89834-881762",
+  "format": "pioneer",
+  "name": "Retraction Helix",
+  "archetype": "Retraction Helix",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Clearwater Pathway",
+    "Darkslick Shores",
+    "Duress",
+    "Fatal Push",
+    "Feed the Swarm",
+    "Flow State",
+    "Ghost Vacuum",
+    "Gloomlake Verge",
+    "Into the Flood Maw",
+    "Island",
+    "Magic Damper",
+    "Mox Amber",
+    "Mutavault",
+    "Mystical Dispute",
+    "Opt",
+    "Retraction Helix",
+    "Rona, Herald of Invasion",
+    "Scheming Symmetry",
+    "Sea Gate Restoration",
+    "Spell Pierce",
+    "Stock Up",
+    "Thoughtseize",
+    "Thundertrap Trainer",
+    "Tishana's Tidebinder",
+    "Underground River",
+    "Valley Floodcaller",
+    "Watery Grave",
+    "You See a Guard Approach"
+  ],
+  "event": "Summer Sun's Zenith Qualifier @ TC (Tokyo, Japan)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89834&d=881762&f=PI",
+  "mainboard": [
+    {
+      "name": "Clearwater Pathway",
+      "count": 2
+    },
+    {
+      "name": "Darkslick Shores",
+      "count": 4
+    },
+    {
+      "name": "Duress",
+      "count": 1
+    },
+    {
+      "name": "Fatal Push",
+      "count": 2
+    },
+    {
+      "name": "Flow State",
+      "count": 4
+    },
+    {
+      "name": "Gloomlake Verge",
+      "count": 2
+    },
+    {
+      "name": "Into the Flood Maw",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Mox Amber",
+      "count": 4
+    },
+    {
+      "name": "Mutavault",
+      "count": 3
+    },
+    {
+      "name": "Opt",
+      "count": 2
+    },
+    {
+      "name": "Retraction Helix",
+      "count": 4
+    },
+    {
+      "name": "Rona, Herald of Invasion",
+      "count": 4
+    },
+    {
+      "name": "Scheming Symmetry",
+      "count": 2
+    },
+    {
+      "name": "Sea Gate Restoration",
+      "count": 2
+    },
+    {
+      "name": "Stock Up",
+      "count": 2
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Thundertrap Trainer",
+      "count": 3
+    },
+    {
+      "name": "Underground River",
+      "count": 2
+    },
+    {
+      "name": "Valley Floodcaller",
+      "count": 4
+    },
+    {
+      "name": "Watery Grave",
+      "count": 4
+    },
+    {
+      "name": "You See a Guard Approach",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Duress",
+      "count": 1
+    },
+    {
+      "name": "Fatal Push",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 2
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 2
+    },
+    {
+      "name": "Into the Flood Maw",
+      "count": 2
+    },
+    {
+      "name": "Magic Damper",
+      "count": 1
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 2
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Tishana's Tidebinder",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "d29dcbe5216e0821",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 9,
+      "U": 32
+    },
+    "sourceCounts": {
+      "B": 12,
+      "U": 14,
+      "C": 3
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Darkslick Shores",
+        "count": 4
+      },
+      {
+        "name": "Watery Grave",
+        "count": 4
+      },
+      {
+        "name": "Mutavault",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Sea Gate Restoration"
+}

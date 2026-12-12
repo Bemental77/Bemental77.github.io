@@ -1,0 +1,225 @@
+{
+  "id": "mtgtop8-89939-882535",
+  "format": "standard",
+  "name": "Mardu Aggro",
+  "archetype": "Mardu Aggro",
+  "colors": [
+    "B",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Avatar's Wrath",
+    "Blood Crypt",
+    "Bloodghast",
+    "Carnage, Crimson Chaos",
+    "Casey Jones, Vigilante",
+    "Concealed Courtyard",
+    "Cool but Rude",
+    "Deathmark",
+    "Duress",
+    "Erode",
+    "Godless Shrine",
+    "Hardened Academic",
+    "Inspiring Vantage",
+    "Inti, Seneschal of the Sun",
+    "Iron-Shield Elf",
+    "Marauding Mako",
+    "Monument to Endurance",
+    "Moonshadow",
+    "Mountain",
+    "Multiversal Passage",
+    "Practiced Offense",
+    "Requiting Hex",
+    "Sacred Foundry",
+    "Shoot the Sheriff",
+    "Slagstorm",
+    "Starting Town",
+    "Strategic Betrayal",
+    "Swamp",
+    "Tersa Lightshatter",
+    "Voice of Victory"
+  ],
+  "event": "MTGO Showcase Challenge",
+  "date": "",
+  "placement": 15,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89939&d=882535&f=ST",
+  "mainboard": [
+    {
+      "name": "Blood Crypt",
+      "count": 4
+    },
+    {
+      "name": "Bloodghast",
+      "count": 4
+    },
+    {
+      "name": "Carnage, Crimson Chaos",
+      "count": 2
+    },
+    {
+      "name": "Casey Jones, Vigilante",
+      "count": 1
+    },
+    {
+      "name": "Concealed Courtyard",
+      "count": 2
+    },
+    {
+      "name": "Cool but Rude",
+      "count": 4
+    },
+    {
+      "name": "Erode",
+      "count": 2
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 2
+    },
+    {
+      "name": "Hardened Academic",
+      "count": 4
+    },
+    {
+      "name": "Inspiring Vantage",
+      "count": 2
+    },
+    {
+      "name": "Inti, Seneschal of the Sun",
+      "count": 2
+    },
+    {
+      "name": "Iron-Shield Elf",
+      "count": 4
+    },
+    {
+      "name": "Marauding Mako",
+      "count": 4
+    },
+    {
+      "name": "Moonshadow",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 2
+    },
+    {
+      "name": "Practiced Offense",
+      "count": 3
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 2
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 4
+    },
+    {
+      "name": "Starting Town",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Tersa Lightshatter",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 2
+    },
+    {
+      "name": "Avatar's Wrath",
+      "count": 1
+    },
+    {
+      "name": "Deathmark",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Monument to Endurance",
+      "count": 2
+    },
+    {
+      "name": "Shoot the Sheriff",
+      "count": 1
+    },
+    {
+      "name": "Slagstorm",
+      "count": 1
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 2
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "12532c6aeea01966",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 20,
+      "R": 20,
+      "W": 9
+    },
+    "sourceCounts": {
+      "B": 9,
+      "R": 11,
+      "W": 10
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Blood Crypt",
+        "count": 4
+      },
+      {
+        "name": "Sacred Foundry",
+        "count": 4
+      },
+      {
+        "name": "Starting Town",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Carnage, Crimson Chaos"
+}

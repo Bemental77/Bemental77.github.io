@@ -1,0 +1,448 @@
+{
+  "id": "archidekt-9055395",
+  "format": "paupercommander",
+  "name": "Uncommanders - Mad Science",
+  "archetype": "Uncommanders - Mad Science",
+  "colors": [
+    "B",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Academy Wall",
+    "Alchemist's Greeting",
+    "Alms of the Vein",
+    "Arcane Signet",
+    "Barren Moor",
+    "Big Score",
+    "Bitter Reunion",
+    "Bojuka Bog",
+    "Bone Shards",
+    "Burning Inquiry",
+    "Call to the Netherworld",
+    "Careful Study",
+    "Cathartic Reunion",
+    "Circular Logic",
+    "Clever Conjurer",
+    "Command Tower",
+    "Compulsive Research",
+    "Cormela, Glamour Thief",
+    "Counterspell",
+    "Dark Ritual",
+    "Dark Withering",
+    "Demand Answers",
+    "Dimir Signet",
+    "Diresight",
+    "Distemper of the Blood",
+    "Empty the Warrens",
+    "Erebor Flamesmith",
+    "Evolving Wilds",
+    "Faithless Looting",
+    "Feed the Swarm",
+    "Fiery Temper",
+    "Firebrand Archer",
+    "Flood of Recollection",
+    "Forgotten Cave",
+    "Frantic Search",
+    "Go for the Throat",
+    "Goblin Electromancer",
+    "Grapeshot",
+    "Guttersnipe",
+    "Hell Mongrel",
+    "Ichor Slick",
+    "Ideas Unbound",
+    "Island",
+    "Izzet Charm",
+    "Izzet Signet",
+    "Just the Wind",
+    "Kessig Flamebreather",
+    "Lonely Sandbar",
+    "Mocking Sprite",
+    "Mountain",
+    "Murderous Compulsion",
+    "Nagging Thoughts",
+    "Nightscape Familiar",
+    "Not Dead After All",
+    "Obsessive Search",
+    "Perplex",
+    "Pieces of the Puzzle",
+    "Pirate's Pillage",
+    "Psychotic Episode",
+    "Rakdos Signet",
+    "Read the Bones",
+    "Seize the Spoils",
+    "Soul Manipulation",
+    "Swamp",
+    "Terminal Agony",
+    "Terminate",
+    "Thermo-Alchemist",
+    "Thrill of Possibility",
+    "Tolarian Winds",
+    "Tormenting Voice",
+    "Undying Malice",
+    "Unexpected Windfall",
+    "Unruly Catapult",
+    "Vizier of Tumbling Sands",
+    "Wild Guess"
+  ],
+  "event": "Archidekt",
+  "date": "2024-09-04",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/9055395",
+  "mainboard": [
+    {
+      "name": "Academy Wall",
+      "count": 1
+    },
+    {
+      "name": "Alchemist's Greeting",
+      "count": 1
+    },
+    {
+      "name": "Alms of the Vein",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Bitter Reunion",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bone Shards",
+      "count": 1
+    },
+    {
+      "name": "Burning Inquiry",
+      "count": 1
+    },
+    {
+      "name": "Call to the Netherworld",
+      "count": 1
+    },
+    {
+      "name": "Careful Study",
+      "count": 1
+    },
+    {
+      "name": "Cathartic Reunion",
+      "count": 1
+    },
+    {
+      "name": "Circular Logic",
+      "count": 1
+    },
+    {
+      "name": "Clever Conjurer",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Compulsive Research",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Dark Withering",
+      "count": 1
+    },
+    {
+      "name": "Demand Answers",
+      "count": 1
+    },
+    {
+      "name": "Dimir Signet",
+      "count": 1
+    },
+    {
+      "name": "Diresight",
+      "count": 1
+    },
+    {
+      "name": "Distemper of the Blood",
+      "count": 1
+    },
+    {
+      "name": "Empty the Warrens",
+      "count": 1
+    },
+    {
+      "name": "Erebor Flamesmith",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Fiery Temper",
+      "count": 1
+    },
+    {
+      "name": "Firebrand Archer",
+      "count": 1
+    },
+    {
+      "name": "Flood of Recollection",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Goblin Electromancer",
+      "count": 1
+    },
+    {
+      "name": "Grapeshot",
+      "count": 1
+    },
+    {
+      "name": "Guttersnipe",
+      "count": 1
+    },
+    {
+      "name": "Hell Mongrel",
+      "count": 1
+    },
+    {
+      "name": "Ichor Slick",
+      "count": 1
+    },
+    {
+      "name": "Ideas Unbound",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 9
+    },
+    {
+      "name": "Izzet Charm",
+      "count": 1
+    },
+    {
+      "name": "Izzet Signet",
+      "count": 1
+    },
+    {
+      "name": "Just the Wind",
+      "count": 1
+    },
+    {
+      "name": "Kessig Flamebreather",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Mocking Sprite",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 9
+    },
+    {
+      "name": "Murderous Compulsion",
+      "count": 1
+    },
+    {
+      "name": "Nagging Thoughts",
+      "count": 1
+    },
+    {
+      "name": "Nightscape Familiar",
+      "count": 1
+    },
+    {
+      "name": "Not Dead After All",
+      "count": 1
+    },
+    {
+      "name": "Obsessive Search",
+      "count": 1
+    },
+    {
+      "name": "Perplex",
+      "count": 1
+    },
+    {
+      "name": "Pieces of the Puzzle",
+      "count": 1
+    },
+    {
+      "name": "Pirate's Pillage",
+      "count": 1
+    },
+    {
+      "name": "Psychotic Episode",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Signet",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Seize the Spoils",
+      "count": 1
+    },
+    {
+      "name": "Soul Manipulation",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 10
+    },
+    {
+      "name": "Terminal Agony",
+      "count": 1
+    },
+    {
+      "name": "Terminate",
+      "count": 1
+    },
+    {
+      "name": "Thermo-Alchemist",
+      "count": 1
+    },
+    {
+      "name": "Thrill of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Tolarian Winds",
+      "count": 1
+    },
+    {
+      "name": "Tormenting Voice",
+      "count": 1
+    },
+    {
+      "name": "Undying Malice",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Unruly Catapult",
+      "count": 1
+    },
+    {
+      "name": "Vizier of Tumbling Sands",
+      "count": 1
+    },
+    {
+      "name": "Wild Guess",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Cormela, Glamour Thief",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Kjeldur"
+  ],
+  "hash": "ac62f4cd4cd0bbf5",
+  "viewCount": 954,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 23,
+      "R": 30,
+      "B": 22
+    },
+    "sourceCounts": {
+      "B": 12,
+      "R": 10,
+      "U": 10
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 10
+      },
+      {
+        "name": "Island",
+        "count": 9
+      },
+      {
+        "name": "Mountain",
+        "count": 9
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 74,
+      "totalCardCount": 74,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Dark Withering"
+}

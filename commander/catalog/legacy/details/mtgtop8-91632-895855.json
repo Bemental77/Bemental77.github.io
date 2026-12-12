@@ -1,0 +1,193 @@
+{
+  "id": "mtgtop8-91632-895855",
+  "format": "legacy",
+  "name": "Eldrazi Stompy",
+  "archetype": "Eldrazi Stompy",
+  "colors": [
+    "C",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Abundant Countryside",
+    "Ancient Tomb",
+    "Cavern of Souls",
+    "Chalice of the Void",
+    "Dismember",
+    "Disruptor Flute",
+    "Eldrazi Confluence",
+    "Eldrazi Linebreaker",
+    "Eldrazi Temple",
+    "Eye of Ugin",
+    "Faerie Macabre",
+    "Glaring Fleshraker",
+    "It That Heralds the End",
+    "Kozilek's Command",
+    "Lotus Petal",
+    "Null Rod",
+    "Petrified Hamlet",
+    "Reality Smasher",
+    "Sire of Seven Deaths",
+    "Snow-Covered Wastes",
+    "Thought-Knot Seer",
+    "Unlicensed Hearse",
+    "Warping Wail",
+    "Wastescape Battlemage"
+  ],
+  "event": "Monthly @ Zum Waschbären (Ulm, Germany)",
+  "date": "2026-10-04",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91632&d=895855&f=LE",
+  "mainboard": [
+    {
+      "name": "Abundant Countryside",
+      "count": 4
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 4
+    },
+    {
+      "name": "Chalice of the Void",
+      "count": 4
+    },
+    {
+      "name": "Eldrazi Linebreaker",
+      "count": 4
+    },
+    {
+      "name": "Eldrazi Temple",
+      "count": 4
+    },
+    {
+      "name": "Eye of Ugin",
+      "count": 3
+    },
+    {
+      "name": "Glaring Fleshraker",
+      "count": 4
+    },
+    {
+      "name": "It That Heralds the End",
+      "count": 4
+    },
+    {
+      "name": "Kozilek's Command",
+      "count": 4
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 4
+    },
+    {
+      "name": "Reality Smasher",
+      "count": 3
+    },
+    {
+      "name": "Sire of Seven Deaths",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Wastes",
+      "count": 1
+    },
+    {
+      "name": "Thought-Knot Seer",
+      "count": 4
+    },
+    {
+      "name": "Wastescape Battlemage",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dismember",
+      "count": 2
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 4
+    },
+    {
+      "name": "Eldrazi Confluence",
+      "count": 2
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 2
+    },
+    {
+      "name": "Null Rod",
+      "count": 2
+    },
+    {
+      "name": "Unlicensed Hearse",
+      "count": 2
+    },
+    {
+      "name": "Warping Wail",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "b82184115e7f83fb",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "C": 31,
+      "R": 4
+    },
+    "sourceCounts": {
+      "C": 13
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Abundant Countryside",
+        "count": 4
+      },
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "Cavern of Souls",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Sire of Seven Deaths"
+}

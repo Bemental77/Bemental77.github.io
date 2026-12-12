@@ -1,0 +1,217 @@
+{
+  "id": "mtgtop8-91354-893818",
+  "format": "pauper",
+  "name": "Snow Jeskai Ephemerate",
+  "archetype": "Snow Jeskai Ephemerate",
+  "colors": [
+    "C",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Archaeomancer",
+    "Augur of Bolas",
+    "Behold the Multiverse",
+    "Bender's Waterskin",
+    "Blue Elemental Blast",
+    "Brainstorm",
+    "Counterspell",
+    "Destroy Evil",
+    "Dispel",
+    "Envelop",
+    "Ephemerate",
+    "Ethereal Haze",
+    "Glacial Floodplain",
+    "Goliath Paladin",
+    "Hydroblast",
+    "Lórien Revealed",
+    "Mulldrifter",
+    "Murmuring Mystic",
+    "Perilous Landscape",
+    "Red Elemental Blast",
+    "Skred",
+    "Snow-Covered Island",
+    "Snow-Covered Mountain",
+    "Snow-Covered Plains",
+    "Torch the Tower",
+    "Union of the Third Path",
+    "Vandalblast",
+    "Volatile Fjord"
+  ],
+  "event": "TheSideralWolf - tournament series: #4 @ La Casa dei Giochi (Milan, Italy)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91354&d=893818&f=PAU",
+  "mainboard": [
+    {
+      "name": "Archaeomancer",
+      "count": 2
+    },
+    {
+      "name": "Augur of Bolas",
+      "count": 4
+    },
+    {
+      "name": "Behold the Multiverse",
+      "count": 2
+    },
+    {
+      "name": "Bender's Waterskin",
+      "count": 3
+    },
+    {
+      "name": "Brainstorm",
+      "count": 3
+    },
+    {
+      "name": "Counterspell",
+      "count": 4
+    },
+    {
+      "name": "Dispel",
+      "count": 2
+    },
+    {
+      "name": "Ephemerate",
+      "count": 3
+    },
+    {
+      "name": "Ethereal Haze",
+      "count": 1
+    },
+    {
+      "name": "Glacial Floodplain",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 4
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 3
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 2
+    },
+    {
+      "name": "Perilous Landscape",
+      "count": 4
+    },
+    {
+      "name": "Skred",
+      "count": 4
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 9
+    },
+    {
+      "name": "Snow-Covered Mountain",
+      "count": 2
+    },
+    {
+      "name": "Snow-Covered Plains",
+      "count": 2
+    },
+    {
+      "name": "Torch the Tower",
+      "count": 2
+    },
+    {
+      "name": "Union of the Third Path",
+      "count": 1
+    },
+    {
+      "name": "Volatile Fjord",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Blue Elemental Blast",
+      "count": 3
+    },
+    {
+      "name": "Destroy Evil",
+      "count": 2
+    },
+    {
+      "name": "Envelop",
+      "count": 2
+    },
+    {
+      "name": "Ethereal Haze",
+      "count": 1
+    },
+    {
+      "name": "Goliath Paladin",
+      "count": 1
+    },
+    {
+      "name": "Hydroblast",
+      "count": 1
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 3
+    },
+    {
+      "name": "Vandalblast",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "1b9152970436c0cb",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 36,
+      "W": 5,
+      "R": 6
+    },
+    "sourceCounts": {
+      "U": 12,
+      "W": 3,
+      "C": 4,
+      "R": 4
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Island",
+        "count": 9
+      },
+      {
+        "name": "Perilous Landscape",
+        "count": 4
+      },
+      {
+        "name": "Snow-Covered Mountain",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lórien Revealed"
+}

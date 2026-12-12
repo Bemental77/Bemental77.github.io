@@ -1,0 +1,192 @@
+{
+  "id": "mtgtop8-84470-841800",
+  "format": "pioneer",
+  "name": "Mono Black Control",
+  "archetype": "Mono Black Control",
+  "colors": [
+    "B",
+    "C"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Archfiend of the Dross",
+    "Blade of the Oni",
+    "Castle Locthwain",
+    "Day of Black Sun",
+    "Duress",
+    "End of the Hunt",
+    "Fatal Push",
+    "Gifted Aetherborn",
+    "Go Blank",
+    "Go for the Throat",
+    "Hive of the Eye Tyrant",
+    "Invoke Despair",
+    "Liliana of the Veil",
+    "Mutavault",
+    "Ral Zarek, Guest Lecturer",
+    "Raven Eagle",
+    "Realm of Koh",
+    "Sheoldred, the Apocalypse",
+    "Swamp",
+    "The Soul Stone",
+    "Thoughtseize",
+    "Unholy Annex / Ritual Chamber",
+    "Urborg, Tomb of Yawgmoth",
+    "Virulent Plague",
+    "Weathered Runestone"
+  ],
+  "event": "The 21st God of Pioneer Tournament @ TC (Tokyo, Japan)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=84470&d=841800&f=PI",
+  "mainboard": [
+    {
+      "name": "Archfiend of the Dross",
+      "count": 4
+    },
+    {
+      "name": "Blade of the Oni",
+      "count": 2
+    },
+    {
+      "name": "Castle Locthwain",
+      "count": 3
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Gifted Aetherborn",
+      "count": 4
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 3
+    },
+    {
+      "name": "Hive of the Eye Tyrant",
+      "count": 1
+    },
+    {
+      "name": "Mutavault",
+      "count": 4
+    },
+    {
+      "name": "Raven Eagle",
+      "count": 4
+    },
+    {
+      "name": "Realm of Koh",
+      "count": 1
+    },
+    {
+      "name": "Sheoldred, the Apocalypse",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 15
+    },
+    {
+      "name": "The Soul Stone",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Unholy Annex / Ritual Chamber",
+      "count": 4
+    },
+    {
+      "name": "Urborg, Tomb of Yawgmoth",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Day of Black Sun",
+      "count": 2
+    },
+    {
+      "name": "End of the Hunt",
+      "count": 2
+    },
+    {
+      "name": "Go Blank",
+      "count": 3
+    },
+    {
+      "name": "Invoke Despair",
+      "count": 2
+    },
+    {
+      "name": "Liliana of the Veil",
+      "count": 1
+    },
+    {
+      "name": "Ral Zarek, Guest Lecturer",
+      "count": 1
+    },
+    {
+      "name": "Virulent Plague",
+      "count": 2
+    },
+    {
+      "name": "Weathered Runestone",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "6c39122baac350a5",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C"
+    ],
+    "pipCounts": {
+      "B": 53
+    },
+    "sourceCounts": {
+      "B": 21,
+      "C": 4
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 15
+      },
+      {
+        "name": "Mutavault",
+        "count": 4
+      },
+      {
+        "name": "Castle Locthwain",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-card-artifact+local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Archfiend of the Dross"
+}

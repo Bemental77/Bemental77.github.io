@@ -1,0 +1,477 @@
+{
+  "id": "archidekt-8178958",
+  "format": "paupercommander",
+  "name": "Horrid Shadowspinner PEDH",
+  "archetype": "Horrid Shadowspinner PEDH",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aqueous Form",
+    "Arcane Flight",
+    "Arcane Signet",
+    "Archaeomancer",
+    "Ash Barrens",
+    "Bonesplitter",
+    "Brainspoil",
+    "Cauldron Familiar",
+    "Ceremonial Knife",
+    "Chainflail Centipede",
+    "Cliffhaven Kitesail",
+    "Command Tower",
+    "Counterspell",
+    "Cradle of Safety",
+    "Cranial Plating",
+    "Crawl from the Cellar",
+    "Darksteel Citadel",
+    "Daze",
+    "Deem Inferior",
+    "Deep Analysis",
+    "Dihada's Ploy",
+    "Dimir Aqueduct",
+    "Dimir House Guard",
+    "Dimir Signet",
+    "Displace",
+    "Doom Blade",
+    "Dread Return",
+    "Everflowing Chalice",
+    "Feed the Swarm",
+    "Fellwar Stone",
+    "Final Vengeance",
+    "Fungal Fortitude",
+    "Ghastly Demise",
+    "Ghostly Flicker",
+    "Gray Merchant of Asphodel",
+    "Horrid Shadowspinner",
+    "Intervene",
+    "Island",
+    "Kami of Jealous Thirst",
+    "Lose Focus",
+    "Lórien Revealed",
+    "Mind Stone",
+    "Mistvault Bridge",
+    "Mulldrifter",
+    "Mystic Sanctuary",
+    "Negate",
+    "Nightscape Familiar",
+    "Omen of the Dead",
+    "One With the Wind",
+    "Opal Palace",
+    "Oubliette",
+    "Peregrine Drake",
+    "Perplex",
+    "Pestilence",
+    "Prying Blade",
+    "Quick Study",
+    "Reaping the Graves",
+    "Seat of the Synod",
+    "Secret Door",
+    "Sewer Shambler",
+    "Shipwreck Dowser",
+    "Shore Up",
+    "Snuff Out",
+    "Spell Rupture",
+    "Step Through",
+    "Strange Augmentation",
+    "Strider Harness",
+    "Sugar Rush",
+    "Swamp",
+    "Terror",
+    "Treasure Cruise",
+    "Trinket Mage",
+    "Troll of Khazad-dûm",
+    "Twisted Experiment",
+    "Utter Insignificance",
+    "Vampire Spawn",
+    "Vault of Whispers",
+    "Vedalken Aethermage",
+    "Witch's Cottage",
+    "Wither and Bloom",
+    "You Come to a River"
+  ],
+  "event": "Archidekt",
+  "date": "2024-10-24",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/8178958",
+  "mainboard": [
+    {
+      "name": "Aqueous Form",
+      "count": 1
+    },
+    {
+      "name": "Arcane Flight",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Bonesplitter",
+      "count": 1
+    },
+    {
+      "name": "Brainspoil",
+      "count": 1
+    },
+    {
+      "name": "Cauldron Familiar",
+      "count": 1
+    },
+    {
+      "name": "Ceremonial Knife",
+      "count": 1
+    },
+    {
+      "name": "Chainflail Centipede",
+      "count": 1
+    },
+    {
+      "name": "Cliffhaven Kitesail",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Cradle of Safety",
+      "count": 1
+    },
+    {
+      "name": "Cranial Plating",
+      "count": 1
+    },
+    {
+      "name": "Crawl from the Cellar",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Daze",
+      "count": 1
+    },
+    {
+      "name": "Deem Inferior",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Dihada's Ploy",
+      "count": 1
+    },
+    {
+      "name": "Dimir Aqueduct",
+      "count": 1
+    },
+    {
+      "name": "Dimir House Guard",
+      "count": 1
+    },
+    {
+      "name": "Dimir Signet",
+      "count": 1
+    },
+    {
+      "name": "Displace",
+      "count": 1
+    },
+    {
+      "name": "Doom Blade",
+      "count": 1
+    },
+    {
+      "name": "Dread Return",
+      "count": 1
+    },
+    {
+      "name": "Everflowing Chalice",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Final Vengeance",
+      "count": 1
+    },
+    {
+      "name": "Fungal Fortitude",
+      "count": 1
+    },
+    {
+      "name": "Ghastly Demise",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Gray Merchant of Asphodel",
+      "count": 1
+    },
+    {
+      "name": "Intervene",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 10
+    },
+    {
+      "name": "Kami of Jealous Thirst",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Lose Focus",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mistvault Bridge",
+      "count": 1
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Nightscape Familiar",
+      "count": 1
+    },
+    {
+      "name": "Omen of the Dead",
+      "count": 1
+    },
+    {
+      "name": "One With the Wind",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Oubliette",
+      "count": 1
+    },
+    {
+      "name": "Peregrine Drake",
+      "count": 1
+    },
+    {
+      "name": "Perplex",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Prying Blade",
+      "count": 1
+    },
+    {
+      "name": "Quick Study",
+      "count": 1
+    },
+    {
+      "name": "Reaping the Graves",
+      "count": 1
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 1
+    },
+    {
+      "name": "Secret Door",
+      "count": 1
+    },
+    {
+      "name": "Sewer Shambler",
+      "count": 1
+    },
+    {
+      "name": "Shipwreck Dowser",
+      "count": 1
+    },
+    {
+      "name": "Shore Up",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Spell Rupture",
+      "count": 1
+    },
+    {
+      "name": "Step Through",
+      "count": 1
+    },
+    {
+      "name": "Strange Augmentation",
+      "count": 1
+    },
+    {
+      "name": "Strider Harness",
+      "count": 1
+    },
+    {
+      "name": "Sugar Rush",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 11
+    },
+    {
+      "name": "Terror",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Trinket Mage",
+      "count": 1
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 1
+    },
+    {
+      "name": "Twisted Experiment",
+      "count": 1
+    },
+    {
+      "name": "Utter Insignificance",
+      "count": 1
+    },
+    {
+      "name": "Vampire Spawn",
+      "count": 1
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 1
+    },
+    {
+      "name": "Vedalken Aethermage",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    },
+    {
+      "name": "Wither and Bloom",
+      "count": 1
+    },
+    {
+      "name": "You Come to a River",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Horrid Shadowspinner",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by lincolnsch99"
+  ],
+  "hash": "43b2d28161b5404f",
+  "viewCount": 1314,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 35,
+      "B": 34
+    },
+    "sourceCounts": {
+      "C": 2,
+      "B": 15,
+      "U": 14
+    },
+    "landCount": 31,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 11
+      },
+      {
+        "name": "Island",
+        "count": 10
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 80,
+      "totalCardCount": 80,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

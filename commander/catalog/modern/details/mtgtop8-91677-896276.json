@@ -1,0 +1,211 @@
+{
+  "id": "mtgtop8-91677-896276",
+  "format": "modern",
+  "name": "Reanimator",
+  "archetype": "Reanimator",
+  "colors": [
+    "B",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abhorrent Oculus",
+    "Archon of Cruelty",
+    "Bitter Triumph",
+    "Bloodstained Mire",
+    "Cephalid Coliseum",
+    "Consign to Memory",
+    "Emperor of Bones",
+    "Engineered Explosives",
+    "Fallaji Archaeologist",
+    "Fatal Push",
+    "Flare of Denial",
+    "Force of Negation",
+    "Gran-Gran",
+    "Harbinger of the Seas",
+    "Island",
+    "Kaito, Bane of Nightmares",
+    "Marsh Flats",
+    "Mystical Dispute",
+    "Orcish Bowmasters",
+    "Persist",
+    "Polluted Delta",
+    "Psychic Frog",
+    "Swamp",
+    "Thoughtseize",
+    "Undercity Sewers",
+    "Unearth",
+    "Verdant Catacombs",
+    "Watery Grave"
+  ],
+  "event": "Ottawa 2026-27 Round 1 Regional Championship - F2FTour @ Gatineau (Québec)",
+  "date": "",
+  "placement": 17,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91677&d=896276&f=MO",
+  "mainboard": [
+    {
+      "name": "Abhorrent Oculus",
+      "count": 3
+    },
+    {
+      "name": "Archon of Cruelty",
+      "count": 4
+    },
+    {
+      "name": "Bitter Triumph",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 2
+    },
+    {
+      "name": "Cephalid Coliseum",
+      "count": 2
+    },
+    {
+      "name": "Emperor of Bones",
+      "count": 2
+    },
+    {
+      "name": "Fallaji Archaeologist",
+      "count": 4
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Flare of Denial",
+      "count": 4
+    },
+    {
+      "name": "Gran-Gran",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Persist",
+      "count": 4
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 4
+    },
+    {
+      "name": "Psychic Frog",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 3
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 3
+    },
+    {
+      "name": "Unearth",
+      "count": 2
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 1
+    },
+    {
+      "name": "Watery Grave",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Bitter Triumph",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 4
+    },
+    {
+      "name": "Engineered Explosives",
+      "count": 2
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Harbinger of the Seas",
+      "count": 2
+    },
+    {
+      "name": "Kaito, Bane of Nightmares",
+      "count": 1
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 2
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "07e83cae949f359e",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 23,
+      "B": 29
+    },
+    "sourceCounts": {
+      "U": 9,
+      "B": 9
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "U",
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Polluted Delta",
+        "count": 4
+      },
+      {
+        "name": "Swamp",
+        "count": 3
+      },
+      {
+        "name": "Undercity Sewers",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Archon of Cruelty"
+}

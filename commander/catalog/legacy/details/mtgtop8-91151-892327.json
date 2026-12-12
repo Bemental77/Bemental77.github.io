@@ -1,0 +1,218 @@
+{
+  "id": "mtgtop8-91151-892327",
+  "format": "legacy",
+  "name": "Ur Wizards",
+  "archetype": "Ur Wizards",
+  "colors": [
+    "C",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aether Spellbomb",
+    "Ancient Tomb",
+    "Consign to Memory",
+    "Disruptor Flute",
+    "Emry, Lurker of the Loch",
+    "Flame of Anor",
+    "Flusterstorm",
+    "Force of Negation",
+    "Force of Will",
+    "Galvanic Blast",
+    "Gandalf, Goblins' Bane",
+    "Island",
+    "Key to the Side-Door",
+    "Lotus Petal",
+    "Mishra's Bauble",
+    "Mox Amber",
+    "Mox Opal",
+    "Pithing Needle",
+    "Pyrite Spellbomb",
+    "Pyroblast",
+    "Seat of the Synod",
+    "Sink into Stupor",
+    "Skateboard",
+    "Tamiyo, Inquisitive Student",
+    "Tormod's Crypt",
+    "Urza's Bauble",
+    "Urza's Saga",
+    "Vivi Ornitier",
+    "Volcanic Island"
+  ],
+  "event": "Weekly @ Zulus (Bothell, WA)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91151&d=892327&f=LE",
+  "mainboard": [
+    {
+      "name": "Aether Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 2
+    },
+    {
+      "name": "Emry, Lurker of the Loch",
+      "count": 4
+    },
+    {
+      "name": "Flame of Anor",
+      "count": 3
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Galvanic Blast",
+      "count": 2
+    },
+    {
+      "name": "Gandalf, Goblins' Bane",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Key to the Side-Door",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 3
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 4
+    },
+    {
+      "name": "Mox Amber",
+      "count": 4
+    },
+    {
+      "name": "Mox Opal",
+      "count": 4
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 3
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 2
+    },
+    {
+      "name": "Skateboard",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo, Inquisitive Student",
+      "count": 4
+    },
+    {
+      "name": "Urza's Bauble",
+      "count": 4
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 4
+    },
+    {
+      "name": "Vivi Ornitier",
+      "count": 1
+    },
+    {
+      "name": "Volcanic Island",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 2
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Pyrite Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 2
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "911d5e148f01a9f0",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 24,
+      "R": 14
+    },
+    "sourceCounts": {
+      "C": 6,
+      "U": 8,
+      "R": 4
+    },
+    "landCount": 14,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Urza's Saga",
+        "count": 4
+      },
+      {
+        "name": "Volcanic Island",
+        "count": 4
+      },
+      {
+        "name": "Seat of the Synod",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Force of Will"
+}

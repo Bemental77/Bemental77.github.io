@@ -1,0 +1,189 @@
+{
+  "id": "mtgtop8-90045-883445",
+  "format": "pioneer",
+  "name": "Dredge",
+  "archetype": "Dredge",
+  "colors": [
+    "B",
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Altanak, the Thrice-Called",
+    "Assassin's Trophy",
+    "Bloodghast",
+    "Breaking / Entering",
+    "Breeding Pool",
+    "Creeping Chill",
+    "Duress",
+    "Exhibition Tidecaller",
+    "Fatal Push",
+    "Founding the Third Path",
+    "Great Hall of the Biblioplex",
+    "Island",
+    "Leyline of the Void",
+    "Mana Confluence",
+    "Narcomoeba",
+    "Otherworldly Gaze",
+    "Practiced Offense",
+    "Prized Amalgam",
+    "Quag Feast",
+    "Say Its Name",
+    "Starting Town",
+    "Watery Grave",
+    "Witherbloom Command"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 13,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90045&d=883445&f=PI",
+  "mainboard": [
+    {
+      "name": "Altanak, the Thrice-Called",
+      "count": 1
+    },
+    {
+      "name": "Bloodghast",
+      "count": 4
+    },
+    {
+      "name": "Breaking / Entering",
+      "count": 4
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 3
+    },
+    {
+      "name": "Creeping Chill",
+      "count": 4
+    },
+    {
+      "name": "Exhibition Tidecaller",
+      "count": 4
+    },
+    {
+      "name": "Founding the Third Path",
+      "count": 3
+    },
+    {
+      "name": "Great Hall of the Biblioplex",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Mana Confluence",
+      "count": 4
+    },
+    {
+      "name": "Narcomoeba",
+      "count": 4
+    },
+    {
+      "name": "Otherworldly Gaze",
+      "count": 4
+    },
+    {
+      "name": "Practiced Offense",
+      "count": 3
+    },
+    {
+      "name": "Prized Amalgam",
+      "count": 4
+    },
+    {
+      "name": "Say Its Name",
+      "count": 4
+    },
+    {
+      "name": "Starting Town",
+      "count": 3
+    },
+    {
+      "name": "Watery Grave",
+      "count": 3
+    },
+    {
+      "name": "Witherbloom Command",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Assassin's Trophy",
+      "count": 4
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Fatal Push",
+      "count": 2
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 4
+    },
+    {
+      "name": "Quag Feast",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "e960787cd1402925",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 10,
+      "B": 28,
+      "U": 23,
+      "R": 4,
+      "W": 3
+    },
+    "sourceCounts": {
+      "G": 3,
+      "U": 7,
+      "B": 3
+    },
+    "landCount": 17,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mana Confluence",
+        "count": 4
+      },
+      {
+        "name": "Breeding Pool",
+        "count": 3
+      },
+      {
+        "name": "Great Hall of the Biblioplex",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-card-artifact+local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Altanak, the Thrice-Called"
+}

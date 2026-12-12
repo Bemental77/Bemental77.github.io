@@ -1,0 +1,170 @@
+{
+  "id": "mtgtop8-91332-893643",
+  "format": "pauper",
+  "name": "Elves",
+  "archetype": "Elves",
+  "colors": [
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Avenging Hunter",
+    "Elvish Mystic",
+    "Faerie Macabre",
+    "Fyndhorn Elves",
+    "Generous Ent",
+    "Gingerbread Cabin",
+    "Land Grant",
+    "Lead the Stampede",
+    "Llanowar Elves",
+    "Masked Vandal",
+    "Mwonvuli Acid-Moss",
+    "Nylea's Disciple",
+    "Nyxborn Hydra",
+    "Priest of Titania",
+    "Quirion Ranger",
+    "Rooftop Percher",
+    "Sagu Wildling",
+    "Scattershot Archer",
+    "Snow-Covered Forest",
+    "Timberwatch Elf",
+    "Vitu-Ghazi Inspector",
+    "Winding Way"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91332&d=893643&f=PAU",
+  "mainboard": [
+    {
+      "name": "Avenging Hunter",
+      "count": 4
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 2
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 4
+    },
+    {
+      "name": "Generous Ent",
+      "count": 4
+    },
+    {
+      "name": "Gingerbread Cabin",
+      "count": 1
+    },
+    {
+      "name": "Land Grant",
+      "count": 2
+    },
+    {
+      "name": "Lead the Stampede",
+      "count": 4
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 4
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 4
+    },
+    {
+      "name": "Nyxborn Hydra",
+      "count": 4
+    },
+    {
+      "name": "Priest of Titania",
+      "count": 4
+    },
+    {
+      "name": "Quirion Ranger",
+      "count": 4
+    },
+    {
+      "name": "Sagu Wildling",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Forest",
+      "count": 10
+    },
+    {
+      "name": "Timberwatch Elf",
+      "count": 4
+    },
+    {
+      "name": "Winding Way",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Faerie Macabre",
+      "count": 2
+    },
+    {
+      "name": "Mwonvuli Acid-Moss",
+      "count": 3
+    },
+    {
+      "name": "Nylea's Disciple",
+      "count": 3
+    },
+    {
+      "name": "Rooftop Percher",
+      "count": 1
+    },
+    {
+      "name": "Scattershot Archer",
+      "count": 4
+    },
+    {
+      "name": "Vitu-Ghazi Inspector",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "708a6c3a6a11c402",
+  "manaProfile": {
+    "colors": [
+      "G"
+    ],
+    "pipCounts": {
+      "G": 50
+    },
+    "sourceCounts": {
+      "G": 11
+    },
+    "landCount": 11,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Forest",
+        "count": 10
+      },
+      {
+        "name": "Gingerbread Cabin",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 16,
+      "totalCardCount": 16,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Generous Ent"
+}

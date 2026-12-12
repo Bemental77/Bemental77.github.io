@@ -1,0 +1,225 @@
+{
+  "id": "mtgtop8-91493-894800",
+  "format": "modern",
+  "name": "UB Mill",
+  "archetype": "UB Mill",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Archive Trap",
+    "Ashiok, Dream Render",
+    "Consign to Memory",
+    "Crypt Incursion",
+    "Disruptor Flute",
+    "Ensnaring Bridge",
+    "Fatal Push",
+    "Field of Ruin",
+    "Flooded Strand",
+    "Fractured Sanity",
+    "Hedron Crab",
+    "Island",
+    "Jace, the Perfected Mind",
+    "Misty Rainforest",
+    "Mystical Dispute",
+    "Nihil Spellbomb",
+    "Oboro, Palace in the Clouds",
+    "Otawara, Soaring City",
+    "Polluted Delta",
+    "Preordain",
+    "Propaganda",
+    "Requiting Hex",
+    "Ruin Crab",
+    "Spell Snare",
+    "Surgical Extraction",
+    "Swamp",
+    "Tasha's Hideous Laughter",
+    "Undercity Sewers",
+    "Visions of Beyond",
+    "Watery Grave"
+  ],
+  "event": "Emperor of Modern Pre-event @ TC (Osaka, Japan)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91493&d=894800&f=MO",
+  "mainboard": [
+    {
+      "name": "Archive Trap",
+      "count": 4
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Field of Ruin",
+      "count": 3
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Fractured Sanity",
+      "count": 4
+    },
+    {
+      "name": "Hedron Crab",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 4
+    },
+    {
+      "name": "Jace, the Perfected Mind",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 2
+    },
+    {
+      "name": "Oboro, Palace in the Clouds",
+      "count": 1
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 4
+    },
+    {
+      "name": "Preordain",
+      "count": 3
+    },
+    {
+      "name": "Ruin Crab",
+      "count": 4
+    },
+    {
+      "name": "Spell Snare",
+      "count": 3
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Tasha's Hideous Laughter",
+      "count": 2
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 2
+    },
+    {
+      "name": "Visions of Beyond",
+      "count": 4
+    },
+    {
+      "name": "Watery Grave",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ashiok, Dream Render",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 4
+    },
+    {
+      "name": "Crypt Incursion",
+      "count": 1
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 1
+    },
+    {
+      "name": "Ensnaring Bridge",
+      "count": 1
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 2
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 2
+    },
+    {
+      "name": "Propaganda",
+      "count": 1
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 1
+    },
+    {
+      "name": "Tasha's Hideous Laughter",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "0437bbadf20a2673",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 44,
+      "B": 8
+    },
+    "sourceCounts": {
+      "C": 3,
+      "U": 9,
+      "B": 4
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Island",
+        "count": 4
+      },
+      {
+        "name": "Polluted Delta",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Archive Trap"
+}

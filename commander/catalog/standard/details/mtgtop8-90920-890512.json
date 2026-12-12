@@ -1,0 +1,207 @@
+{
+  "id": "mtgtop8-90920-890512",
+  "format": "standard",
+  "name": "Omniscience Combo",
+  "archetype": "Omniscience Combo",
+  "colors": [
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Bounce Off",
+    "Breeding Pool",
+    "Cavern of Souls",
+    "Emeritus of Ideation",
+    "Evendo, Waking Haven",
+    "Formidable Speaker",
+    "Ghost Vacuum",
+    "Ill-Timed Explosion",
+    "Into the Flood Maw",
+    "Island",
+    "Kona, Rescue Beastie",
+    "Marang River Regent",
+    "Multiversal Passage",
+    "North Wind Avatar",
+    "Omni-Changeling",
+    "Omniscience",
+    "Opt",
+    "Spell Pierce",
+    "Spell Snare",
+    "Spider-Sense",
+    "Stock Up",
+    "Terror of the Peaks",
+    "Uthros, Titanic Godcore",
+    "Voice of Victory",
+    "Willowrush Verge",
+    "Winternight Stories"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 15,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90920&d=890512&f=ST",
+  "mainboard": [
+    {
+      "name": "Bounce Off",
+      "count": 4
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 4
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 4
+    },
+    {
+      "name": "Evendo, Waking Haven",
+      "count": 4
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 4
+    },
+    {
+      "name": "Into the Flood Maw",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 3
+    },
+    {
+      "name": "Kona, Rescue Beastie",
+      "count": 4
+    },
+    {
+      "name": "Marang River Regent",
+      "count": 3
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 2
+    },
+    {
+      "name": "North Wind Avatar",
+      "count": 2
+    },
+    {
+      "name": "Omniscience",
+      "count": 4
+    },
+    {
+      "name": "Opt",
+      "count": 2
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Spell Snare",
+      "count": 3
+    },
+    {
+      "name": "Stock Up",
+      "count": 4
+    },
+    {
+      "name": "Uthros, Titanic Godcore",
+      "count": 4
+    },
+    {
+      "name": "Willowrush Verge",
+      "count": 4
+    },
+    {
+      "name": "Winternight Stories",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Emeritus of Ideation",
+      "count": 1
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 2
+    },
+    {
+      "name": "Ill-Timed Explosion",
+      "count": 1
+    },
+    {
+      "name": "Into the Flood Maw",
+      "count": 2
+    },
+    {
+      "name": "Marang River Regent",
+      "count": 1
+    },
+    {
+      "name": "Omni-Changeling",
+      "count": 1
+    },
+    {
+      "name": "Spider-Sense",
+      "count": 3
+    },
+    {
+      "name": "Terror of the Peaks",
+      "count": 1
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "dfd977e03ff71b6f",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 40,
+      "G": 8,
+      "R": 2
+    },
+    "sourceCounts": {
+      "G": 12,
+      "U": 15
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Breeding Pool",
+        "count": 4
+      },
+      {
+        "name": "Cavern of Souls",
+        "count": 4
+      },
+      {
+        "name": "Evendo, Waking Haven",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Omniscience"
+}

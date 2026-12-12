@@ -1,0 +1,503 @@
+{
+  "id": "archidekt-5339928",
+  "format": "paupercommander",
+  "name": "Green/Black Food Pauper Commander",
+  "archetype": "Green/Black Food Pauper Commander",
+  "colors": [
+    "B",
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arcane Signet",
+    "Bake into a Pie",
+    "Black Dragon Gate",
+    "Blood Fountain",
+    "Blood Researcher",
+    "Brandywine Farmer",
+    "Candy Trail",
+    "Cauldron Familiar",
+    "Charcoal Diamond",
+    "Cirith Ungol Patrol",
+    "Command Tower",
+    "Commander's Sphere",
+    "Cower in Fear",
+    "Cremate",
+    "Cultivate",
+    "Curious Pair",
+    "Darkmoss Bridge",
+    "Desecrator Hag",
+    "Dross Skullbomb",
+    "Epicure of Blood",
+    "Farseek",
+    "Feed the Cauldron",
+    "Fell the Pheasant",
+    "Fierce Witchstalker",
+    "Foreboding Fruit",
+    "Forest",
+    "Foul Orchard",
+    "Generous Ent",
+    "Giant's Skewer",
+    "Gift of the Deity",
+    "Gingerbread Cabin",
+    "Gingerbrute",
+    "Glimmer Bairn",
+    "Golden Egg",
+    "Golgari Cluestone",
+    "Golgari Guildgate",
+    "Golgari Locket",
+    "Golgari Rot Farm",
+    "Golgari Signet",
+    "Gray Merchant of Asphodel",
+    "Greta, Sweettooth Scourge",
+    "Grim Discovery",
+    "Hagra Constrictor",
+    "Hamlet Glutton",
+    "Haunted Mire",
+    "Hollow Scavenger",
+    "Insatiable Appetite",
+    "Jack-o'-Lantern",
+    "Jund Panorama",
+    "Jungle Hollow",
+    "Kalastria Nightwatch",
+    "Lembas",
+    "Letter of Acceptance",
+    "Manor Gate",
+    "Many Partings",
+    "Maraleaf Rider",
+    "Mintstrosity",
+    "Mirkwood Bats",
+    "Mirrodin Avenged",
+    "Moss Diamond",
+    "Mushroom Watchdogs",
+    "Orchard Strider",
+    "Pippin's Bravery",
+    "Return from the Wilds",
+    "Revive the Shire",
+    "Riveteers Overlook",
+    "Scream Puff",
+    "Shelob's Ambush",
+    "Skybeast Tracker",
+    "Soul Stair Expedition",
+    "Spider Food",
+    "Swamp",
+    "Sweettooth Witch",
+    "Tempting Witch",
+    "The Dross Pits",
+    "The Hunter Maze",
+    "Thriving Grove",
+    "Thriving Moor",
+    "Unearth",
+    "Vegetation Abomination",
+    "Village Rites",
+    "Witch's Cottage",
+    "Witherbloom Campus",
+    "Wolf's Quarry",
+    "Woodland Chasm",
+    "You Are Already Dead"
+  ],
+  "event": "Archidekt",
+  "date": "2023-09-10",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5339928",
+  "mainboard": [
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Bake into a Pie",
+      "count": 1
+    },
+    {
+      "name": "Black Dragon Gate",
+      "count": 1
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 1
+    },
+    {
+      "name": "Blood Researcher",
+      "count": 1
+    },
+    {
+      "name": "Brandywine Farmer",
+      "count": 1
+    },
+    {
+      "name": "Candy Trail",
+      "count": 1
+    },
+    {
+      "name": "Cauldron Familiar",
+      "count": 1
+    },
+    {
+      "name": "Charcoal Diamond",
+      "count": 1
+    },
+    {
+      "name": "Cirith Ungol Patrol",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Cower in Fear",
+      "count": 1
+    },
+    {
+      "name": "Cremate",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Curious Pair",
+      "count": 1
+    },
+    {
+      "name": "Darkmoss Bridge",
+      "count": 1
+    },
+    {
+      "name": "Desecrator Hag",
+      "count": 1
+    },
+    {
+      "name": "Dross Skullbomb",
+      "count": 1
+    },
+    {
+      "name": "Epicure of Blood",
+      "count": 1
+    },
+    {
+      "name": "Farseek",
+      "count": 1
+    },
+    {
+      "name": "Feed the Cauldron",
+      "count": 1
+    },
+    {
+      "name": "Fell the Pheasant",
+      "count": 1
+    },
+    {
+      "name": "Fierce Witchstalker",
+      "count": 1
+    },
+    {
+      "name": "Foreboding Fruit",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 8
+    },
+    {
+      "name": "Foul Orchard",
+      "count": 1
+    },
+    {
+      "name": "Generous Ent",
+      "count": 1
+    },
+    {
+      "name": "Giant's Skewer",
+      "count": 1
+    },
+    {
+      "name": "Gift of the Deity",
+      "count": 1
+    },
+    {
+      "name": "Gingerbread Cabin",
+      "count": 1
+    },
+    {
+      "name": "Gingerbrute",
+      "count": 1
+    },
+    {
+      "name": "Glimmer Bairn",
+      "count": 1
+    },
+    {
+      "name": "Golden Egg",
+      "count": 1
+    },
+    {
+      "name": "Golgari Cluestone",
+      "count": 1
+    },
+    {
+      "name": "Golgari Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Golgari Locket",
+      "count": 1
+    },
+    {
+      "name": "Golgari Rot Farm",
+      "count": 1
+    },
+    {
+      "name": "Golgari Signet",
+      "count": 1
+    },
+    {
+      "name": "Gray Merchant of Asphodel",
+      "count": 1
+    },
+    {
+      "name": "Grim Discovery",
+      "count": 1
+    },
+    {
+      "name": "Hagra Constrictor",
+      "count": 1
+    },
+    {
+      "name": "Hamlet Glutton",
+      "count": 1
+    },
+    {
+      "name": "Haunted Mire",
+      "count": 1
+    },
+    {
+      "name": "Hollow Scavenger",
+      "count": 1
+    },
+    {
+      "name": "Insatiable Appetite",
+      "count": 1
+    },
+    {
+      "name": "Jack-o'-Lantern",
+      "count": 1
+    },
+    {
+      "name": "Jund Panorama",
+      "count": 1
+    },
+    {
+      "name": "Jungle Hollow",
+      "count": 1
+    },
+    {
+      "name": "Kalastria Nightwatch",
+      "count": 1
+    },
+    {
+      "name": "Lembas",
+      "count": 1
+    },
+    {
+      "name": "Letter of Acceptance",
+      "count": 1
+    },
+    {
+      "name": "Manor Gate",
+      "count": 1
+    },
+    {
+      "name": "Many Partings",
+      "count": 1
+    },
+    {
+      "name": "Maraleaf Rider",
+      "count": 1
+    },
+    {
+      "name": "Mintstrosity",
+      "count": 1
+    },
+    {
+      "name": "Mirkwood Bats",
+      "count": 1
+    },
+    {
+      "name": "Mirrodin Avenged",
+      "count": 1
+    },
+    {
+      "name": "Moss Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mushroom Watchdogs",
+      "count": 1
+    },
+    {
+      "name": "Orchard Strider",
+      "count": 1
+    },
+    {
+      "name": "Pippin's Bravery",
+      "count": 1
+    },
+    {
+      "name": "Return from the Wilds",
+      "count": 1
+    },
+    {
+      "name": "Revive the Shire",
+      "count": 1
+    },
+    {
+      "name": "Riveteers Overlook",
+      "count": 1
+    },
+    {
+      "name": "Scream Puff",
+      "count": 1
+    },
+    {
+      "name": "Shelob's Ambush",
+      "count": 1
+    },
+    {
+      "name": "Skybeast Tracker",
+      "count": 1
+    },
+    {
+      "name": "Soul Stair Expedition",
+      "count": 1
+    },
+    {
+      "name": "Spider Food",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 8
+    },
+    {
+      "name": "Sweettooth Witch",
+      "count": 1
+    },
+    {
+      "name": "Tempting Witch",
+      "count": 1
+    },
+    {
+      "name": "The Dross Pits",
+      "count": 1
+    },
+    {
+      "name": "The Hunter Maze",
+      "count": 1
+    },
+    {
+      "name": "Thriving Grove",
+      "count": 1
+    },
+    {
+      "name": "Thriving Moor",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Vegetation Abomination",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    },
+    {
+      "name": "Witherbloom Campus",
+      "count": 1
+    },
+    {
+      "name": "Wolf's Quarry",
+      "count": 1
+    },
+    {
+      "name": "Woodland Chasm",
+      "count": 1
+    },
+    {
+      "name": "You Are Already Dead",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Greta, Sweettooth Scourge",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by AuraDrak"
+  ],
+  "hash": "7d83d0571340505c",
+  "viewCount": 2005,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "B": 32,
+      "G": 32
+    },
+    "sourceCounts": {
+      "B": 18,
+      "G": 18,
+      "C": 1
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "B",
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 8
+      },
+      {
+        "name": "Swamp",
+        "count": 8
+      },
+      {
+        "name": "Black Dragon Gate",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 85,
+      "totalCardCount": 85,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Hamlet Glutton"
+}

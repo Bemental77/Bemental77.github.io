@@ -1,0 +1,187 @@
+{
+  "id": "mtgtop8-91619-895757",
+  "format": "pauper",
+  "name": "Gruul Storm",
+  "archetype": "Gruul Storm",
+  "colors": [
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abandon Attachments",
+    "Annoyed Altisaur",
+    "Boarding Party",
+    "Crossover Collaboration",
+    "Desperate Ritual",
+    "Firebending Lesson",
+    "First Day of Class",
+    "Flaring Pain",
+    "Geothermal Crevice",
+    "Glimpse the Impossible",
+    "Goblin Anarchomancer",
+    "Gruul Turf",
+    "Hickory Woodlot",
+    "Manamorphose",
+    "Mountain",
+    "Origin of Metalbending",
+    "Reckless Impulse",
+    "Sandstone Needle",
+    "Seething Song",
+    "Seize the Storm",
+    "Thornscape Familiar",
+    "Weather the Storm",
+    "Wrenn's Resolve"
+  ],
+  "event": "LPBi Tappa 4 @ Bear's Lair (Biella, Italy)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91619&d=895757&f=PAU",
+  "mainboard": [
+    {
+      "name": "Crossover Collaboration",
+      "count": 4
+    },
+    {
+      "name": "Desperate Ritual",
+      "count": 4
+    },
+    {
+      "name": "First Day of Class",
+      "count": 3
+    },
+    {
+      "name": "Geothermal Crevice",
+      "count": 4
+    },
+    {
+      "name": "Glimpse the Impossible",
+      "count": 4
+    },
+    {
+      "name": "Goblin Anarchomancer",
+      "count": 4
+    },
+    {
+      "name": "Gruul Turf",
+      "count": 1
+    },
+    {
+      "name": "Hickory Woodlot",
+      "count": 4
+    },
+    {
+      "name": "Manamorphose",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 5
+    },
+    {
+      "name": "Reckless Impulse",
+      "count": 4
+    },
+    {
+      "name": "Sandstone Needle",
+      "count": 4
+    },
+    {
+      "name": "Seething Song",
+      "count": 4
+    },
+    {
+      "name": "Seize the Storm",
+      "count": 3
+    },
+    {
+      "name": "Thornscape Familiar",
+      "count": 4
+    },
+    {
+      "name": "Wrenn's Resolve",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abandon Attachments",
+      "count": 1
+    },
+    {
+      "name": "Annoyed Altisaur",
+      "count": 4
+    },
+    {
+      "name": "Boarding Party",
+      "count": 4
+    },
+    {
+      "name": "Firebending Lesson",
+      "count": 1
+    },
+    {
+      "name": "Flaring Pain",
+      "count": 1
+    },
+    {
+      "name": "Gruul Turf",
+      "count": 1
+    },
+    {
+      "name": "Origin of Metalbending",
+      "count": 1
+    },
+    {
+      "name": "Weather the Storm",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "53f665afeced397b",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 38,
+      "G": 12
+    },
+    "sourceCounts": {
+      "G": 5,
+      "R": 10
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 5
+      },
+      {
+        "name": "Geothermal Crevice",
+        "count": 4
+      },
+      {
+        "name": "Hickory Woodlot",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 16,
+      "totalCardCount": 16,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Seize the Storm"
+}

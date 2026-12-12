@@ -1,0 +1,222 @@
+{
+  "id": "mtgtop8-91363-893888",
+  "format": "pauper",
+  "name": "Balustrade Spy",
+  "archetype": "Balustrade Spy",
+  "colors": [
+    "B",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Acorn Harvest",
+    "Balustrade Spy",
+    "Dread Return",
+    "Elves of Deep Shadow",
+    "Faerie Macabre",
+    "Flaring Pain",
+    "Forest",
+    "Fume Spitter",
+    "Gatecreeper Vine",
+    "Generous Ent",
+    "Gorilla Shaman",
+    "Jaspera Sentinel",
+    "Land Grant",
+    "Lead the Stampede",
+    "Lotleth Giant",
+    "Lotus Petal",
+    "Masked Vandal",
+    "Mesmeric Fiend",
+    "Mountain",
+    "Old Thrush",
+    "Overgrown Battlement",
+    "Quirion Ranger",
+    "Sagu Wildling",
+    "Saruli Caretaker",
+    "Swamp",
+    "Tinder Wall",
+    "Troll of Khazad-dûm",
+    "Vitu-Ghazi Inspector",
+    "Wall of Roots",
+    "Winding Way"
+  ],
+  "event": "Central Liga Gaucha 2026 - Etapa 8 - KOGi Entertainment  @ Nerdz Cards (Porto Alegre, Brazil)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91363&d=893888&f=PAU",
+  "mainboard": [
+    {
+      "name": "Balustrade Spy",
+      "count": 4
+    },
+    {
+      "name": "Dread Return",
+      "count": 2
+    },
+    {
+      "name": "Elves of Deep Shadow",
+      "count": 2
+    },
+    {
+      "name": "Forest",
+      "count": 3
+    },
+    {
+      "name": "Gatecreeper Vine",
+      "count": 2
+    },
+    {
+      "name": "Generous Ent",
+      "count": 4
+    },
+    {
+      "name": "Jaspera Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Land Grant",
+      "count": 4
+    },
+    {
+      "name": "Lead the Stampede",
+      "count": 4
+    },
+    {
+      "name": "Lotleth Giant",
+      "count": 2
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 2
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 3
+    },
+    {
+      "name": "Mesmeric Fiend",
+      "count": 3
+    },
+    {
+      "name": "Overgrown Battlement",
+      "count": 4
+    },
+    {
+      "name": "Quirion Ranger",
+      "count": 2
+    },
+    {
+      "name": "Sagu Wildling",
+      "count": 4
+    },
+    {
+      "name": "Saruli Caretaker",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Tinder Wall",
+      "count": 1
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 1
+    },
+    {
+      "name": "Wall of Roots",
+      "count": 3
+    },
+    {
+      "name": "Winding Way",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Acorn Harvest",
+      "count": 1
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 2
+    },
+    {
+      "name": "Flaring Pain",
+      "count": 1
+    },
+    {
+      "name": "Fume Spitter",
+      "count": 1
+    },
+    {
+      "name": "Gorilla Shaman",
+      "count": 2
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 1
+    },
+    {
+      "name": "Mesmeric Fiend",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Old Thrush",
+      "count": 3
+    },
+    {
+      "name": "Vitu-Ghazi Inspector",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "31124b6f99990b01",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "B": 14,
+      "G": 46
+    },
+    "sourceCounts": {
+      "G": 3,
+      "B": 1
+    },
+    "landCount": 4,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 3
+      },
+      {
+        "name": "Swamp",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lotleth Giant"
+}

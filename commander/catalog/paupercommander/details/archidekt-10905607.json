@@ -1,0 +1,449 @@
+{
+  "id": "archidekt-10905607",
+  "format": "paupercommander",
+  "name": "Slivers but chill until they're not",
+  "archetype": "Slivers but chill until they're not",
+  "colors": [
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Amoeboid Changeling",
+    "Arcane Signet",
+    "Ash Barrens",
+    "Axebane Guardian",
+    "Barkform Harvester",
+    "Call to Heel",
+    "Candlekeep Sage",
+    "Capsize",
+    "Changeling Wayfinder",
+    "Claws of Wirewood",
+    "Command Tower",
+    "Daze",
+    "Distant Melody",
+    "Dizzy Spell",
+    "Doorkeeper",
+    "Dormant Sliver",
+    "Drift of Phantasms",
+    "Essence Flux",
+    "Explore",
+    "Farseek",
+    "Foil",
+    "Forest",
+    "Geistwave",
+    "Gemhide Sliver",
+    "Ghostly Flicker",
+    "Growth Spiral",
+    "Guardian Gladewalker",
+    "Haunted Fengraf",
+    "Island",
+    "Lonely Sandbar",
+    "Masked Vandal",
+    "Meeting of Minds",
+    "Memory Lapse",
+    "Mesmeric Sliver",
+    "Metallic Sliver",
+    "Mind Stone",
+    "Mistform Sliver",
+    "Mistwalker",
+    "Mnemonic Sliver",
+    "Mothdust Changeling",
+    "Muddle the Mixture",
+    "Muscle Sliver",
+    "Mystic Sanctuary",
+    "Overgrown Battlement",
+    "Path of Ancestry",
+    "Portcullis Vine",
+    "Predatory Sliver",
+    "Quandrix Campus",
+    "Quick Sliver",
+    "Reclaim",
+    "Reflex Sliver",
+    "Rimewood Falls",
+    "Run Away Together",
+    "Sakura-Tribe Elder",
+    "Salvage",
+    "Screeching Sliver",
+    "Shadow Sliver",
+    "Shared Discovery",
+    "Simic Growth Chamber",
+    "Simic Signet",
+    "Siren's Ruse",
+    "Sliver Construct",
+    "Snapback",
+    "Spellstutter Sprite",
+    "Spinneret Sliver",
+    "Tangled Islet",
+    "Thought Vessel",
+    "Three Tree Mascot",
+    "Tranquil Thicket",
+    "Universal Automaton",
+    "Utter Insignificance",
+    "Vedalken Aethermage",
+    "Virulent Sliver",
+    "Winged Sliver",
+    "Woodland Changeling"
+  ],
+  "event": "Archidekt",
+  "date": "2026-09-27",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/10905607",
+  "mainboard": [
+    {
+      "name": "Amoeboid Changeling",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Axebane Guardian",
+      "count": 1
+    },
+    {
+      "name": "Barkform Harvester",
+      "count": 1
+    },
+    {
+      "name": "Call to Heel",
+      "count": 1
+    },
+    {
+      "name": "Candlekeep Sage",
+      "count": 1
+    },
+    {
+      "name": "Capsize",
+      "count": 1
+    },
+    {
+      "name": "Changeling Wayfinder",
+      "count": 1
+    },
+    {
+      "name": "Claws of Wirewood",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Daze",
+      "count": 1
+    },
+    {
+      "name": "Distant Melody",
+      "count": 1
+    },
+    {
+      "name": "Dizzy Spell",
+      "count": 1
+    },
+    {
+      "name": "Doorkeeper",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 1
+    },
+    {
+      "name": "Essence Flux",
+      "count": 1
+    },
+    {
+      "name": "Explore",
+      "count": 1
+    },
+    {
+      "name": "Farseek",
+      "count": 1
+    },
+    {
+      "name": "Foil",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 12
+    },
+    {
+      "name": "Geistwave",
+      "count": 1
+    },
+    {
+      "name": "Gemhide Sliver",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Growth Spiral",
+      "count": 1
+    },
+    {
+      "name": "Guardian Gladewalker",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 15
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 1
+    },
+    {
+      "name": "Meeting of Minds",
+      "count": 1
+    },
+    {
+      "name": "Memory Lapse",
+      "count": 1
+    },
+    {
+      "name": "Mesmeric Sliver",
+      "count": 1
+    },
+    {
+      "name": "Metallic Sliver",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mistform Sliver",
+      "count": 1
+    },
+    {
+      "name": "Mistwalker",
+      "count": 1
+    },
+    {
+      "name": "Mnemonic Sliver",
+      "count": 1
+    },
+    {
+      "name": "Mothdust Changeling",
+      "count": 1
+    },
+    {
+      "name": "Muddle the Mixture",
+      "count": 1
+    },
+    {
+      "name": "Muscle Sliver",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Overgrown Battlement",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Portcullis Vine",
+      "count": 1
+    },
+    {
+      "name": "Predatory Sliver",
+      "count": 1
+    },
+    {
+      "name": "Quandrix Campus",
+      "count": 1
+    },
+    {
+      "name": "Quick Sliver",
+      "count": 1
+    },
+    {
+      "name": "Reclaim",
+      "count": 1
+    },
+    {
+      "name": "Reflex Sliver",
+      "count": 1
+    },
+    {
+      "name": "Rimewood Falls",
+      "count": 1
+    },
+    {
+      "name": "Run Away Together",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Salvage",
+      "count": 1
+    },
+    {
+      "name": "Screeching Sliver",
+      "count": 1
+    },
+    {
+      "name": "Shadow Sliver",
+      "count": 1
+    },
+    {
+      "name": "Shared Discovery",
+      "count": 1
+    },
+    {
+      "name": "Simic Growth Chamber",
+      "count": 1
+    },
+    {
+      "name": "Simic Signet",
+      "count": 1
+    },
+    {
+      "name": "Siren's Ruse",
+      "count": 1
+    },
+    {
+      "name": "Sliver Construct",
+      "count": 1
+    },
+    {
+      "name": "Snapback",
+      "count": 1
+    },
+    {
+      "name": "Spellstutter Sprite",
+      "count": 1
+    },
+    {
+      "name": "Spinneret Sliver",
+      "count": 1
+    },
+    {
+      "name": "Tangled Islet",
+      "count": 1
+    },
+    {
+      "name": "Thought Vessel",
+      "count": 1
+    },
+    {
+      "name": "Three Tree Mascot",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Universal Automaton",
+      "count": 1
+    },
+    {
+      "name": "Utter Insignificance",
+      "count": 1
+    },
+    {
+      "name": "Vedalken Aethermage",
+      "count": 1
+    },
+    {
+      "name": "Virulent Sliver",
+      "count": 1
+    },
+    {
+      "name": "Winged Sliver",
+      "count": 1
+    },
+    {
+      "name": "Woodland Changeling",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Dormant Sliver",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Defenders",
+    "Slivers",
+    "by Paleo99"
+  ],
+  "hash": "f21d0c54998dc5d3",
+  "viewCount": 1271,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 35,
+      "G": 20
+    },
+    "sourceCounts": {
+      "C": 2,
+      "G": 17,
+      "U": 21
+    },
+    "landCount": 38,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 15
+      },
+      {
+        "name": "Forest",
+        "count": 12
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 74,
+      "totalCardCount": 74,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Claws of Wirewood"
+}

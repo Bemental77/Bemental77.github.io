@@ -1,0 +1,434 @@
+{
+  "id": "archidekt-4191826",
+  "format": "paupercommander",
+  "name": "Tormod Tempo",
+  "archetype": "Tormod Tempo",
+  "colors": [
+    "B",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arcane Signet",
+    "Archaeomancer",
+    "Ashnod's Altar",
+    "Barren Moor",
+    "Blood Seeker",
+    "Bojuka Bog",
+    "Careful Study",
+    "Cast Down",
+    "Coffin Purge",
+    "Command Tower",
+    "Conjurer's Bauble",
+    "Consider",
+    "Counterspell",
+    "Countervailing Winds",
+    "Crawl from the Cellar",
+    "Crypt Rats",
+    "Dark Ritual",
+    "Deep Analysis",
+    "Deranged Assistant",
+    "Dimir Aqueduct",
+    "Dimir Signet",
+    "Dizzy Spell",
+    "Dragon Wings",
+    "Drift of Phantasms",
+    "Exhume",
+    "Faerie Macabre",
+    "Falkenrath Noble",
+    "Feed the Swarm",
+    "First-Sphere Gargantua",
+    "Frantic Search",
+    "Gempalm Polluter",
+    "Ghost of Ramirez DePietro",
+    "Grisly Survivor",
+    "Gruesome Fate",
+    "Gurmag Angler",
+    "Horror of the Broken Lands",
+    "Island",
+    "Jack-o'-Lantern",
+    "Keep Watch",
+    "Krovikan Sorcerer",
+    "Lonely Sandbar",
+    "Mage's Guile",
+    "Muddle the Mixture",
+    "Myr Retriever",
+    "Mystic Sanctuary",
+    "Negate",
+    "Oubliette",
+    "Overwhelming Remorse",
+    "Perplex",
+    "Pestilence",
+    "Ravenform",
+    "Reaping the Graves",
+    "Rise Again",
+    "Rotten Reunion",
+    "Snuff Out",
+    "Spell Pierce",
+    "Stinkweed Imp",
+    "Street Wraith",
+    "Striped Riverwinder",
+    "Suffocating Fumes",
+    "Summon Undead",
+    "Swamp",
+    "Thought Scour",
+    "Tolarian Terror",
+    "Tormod, the Desecrator",
+    "Tortured Existence",
+    "Treasure Cruise",
+    "Unearth",
+    "Vessel of Endless Rest",
+    "Wander in Death",
+    "Witch's Cottage",
+    "Witness Protection",
+    "Workshop Assistant"
+  ],
+  "event": "Archidekt",
+  "date": "2023-04-14",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4191826",
+  "mainboard": [
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Ashnod's Altar",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Blood Seeker",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Careful Study",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Coffin Purge",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Conjurer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Consider",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Countervailing Winds",
+      "count": 1
+    },
+    {
+      "name": "Crawl from the Cellar",
+      "count": 1
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Deranged Assistant",
+      "count": 1
+    },
+    {
+      "name": "Dimir Aqueduct",
+      "count": 1
+    },
+    {
+      "name": "Dimir Signet",
+      "count": 1
+    },
+    {
+      "name": "Dizzy Spell",
+      "count": 1
+    },
+    {
+      "name": "Dragon Wings",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 1
+    },
+    {
+      "name": "Exhume",
+      "count": 1
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 1
+    },
+    {
+      "name": "Falkenrath Noble",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "First-Sphere Gargantua",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Gempalm Polluter",
+      "count": 1
+    },
+    {
+      "name": "Grisly Survivor",
+      "count": 1
+    },
+    {
+      "name": "Gruesome Fate",
+      "count": 1
+    },
+    {
+      "name": "Gurmag Angler",
+      "count": 1
+    },
+    {
+      "name": "Horror of the Broken Lands",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 13
+    },
+    {
+      "name": "Jack-o'-Lantern",
+      "count": 1
+    },
+    {
+      "name": "Keep Watch",
+      "count": 1
+    },
+    {
+      "name": "Krovikan Sorcerer",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Mage's Guile",
+      "count": 1
+    },
+    {
+      "name": "Muddle the Mixture",
+      "count": 1
+    },
+    {
+      "name": "Myr Retriever",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Oubliette",
+      "count": 1
+    },
+    {
+      "name": "Overwhelming Remorse",
+      "count": 1
+    },
+    {
+      "name": "Perplex",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Ravenform",
+      "count": 1
+    },
+    {
+      "name": "Reaping the Graves",
+      "count": 1
+    },
+    {
+      "name": "Rise Again",
+      "count": 1
+    },
+    {
+      "name": "Rotten Reunion",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Stinkweed Imp",
+      "count": 1
+    },
+    {
+      "name": "Street Wraith",
+      "count": 1
+    },
+    {
+      "name": "Striped Riverwinder",
+      "count": 1
+    },
+    {
+      "name": "Suffocating Fumes",
+      "count": 1
+    },
+    {
+      "name": "Summon Undead",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 16
+    },
+    {
+      "name": "Thought Scour",
+      "count": 1
+    },
+    {
+      "name": "Tolarian Terror",
+      "count": 1
+    },
+    {
+      "name": "Tortured Existence",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Vessel of Endless Rest",
+      "count": 1
+    },
+    {
+      "name": "Wander in Death",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    },
+    {
+      "name": "Witness Protection",
+      "count": 1
+    },
+    {
+      "name": "Workshop Assistant",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Ghost of Ramirez DePietro",
+      "count": 1
+    },
+    {
+      "name": "Tormod, the Desecrator",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Kevin_Waldman"
+  ],
+  "hash": "788549820d8d2985",
+  "viewCount": 1294,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 27,
+      "B": 36
+    },
+    "sourceCounts": {
+      "B": 20,
+      "U": 16
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 16
+      },
+      {
+        "name": "Island",
+        "count": 13
+      },
+      {
+        "name": "Barren Moor",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 71,
+      "totalCardCount": 71,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

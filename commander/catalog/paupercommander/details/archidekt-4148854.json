@@ -1,0 +1,432 @@
+{
+  "id": "archidekt-4148854",
+  "format": "paupercommander",
+  "name": "PDH Sentry voltron",
+  "archetype": "PDH Sentry voltron",
+  "colors": [
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Adamant Will",
+    "Adventuring Gear",
+    "Aether Spellbomb",
+    "Amorphous Axe",
+    "Ancient Den",
+    "Annul",
+    "Anticognition",
+    "Aqueous Form",
+    "Arcane Denial",
+    "Arcbound Mouser",
+    "Arcbound Worker",
+    "Basilica Skullbomb",
+    "Blacksmith's Skill",
+    "Blessed Hippogriff",
+    "Bone Saw",
+    "Built to Last",
+    "Cancel",
+    "Cephalopod Sentry",
+    "Ceremonial Knife",
+    "Chromatic Star",
+    "Clockwork Drawbridge",
+    "Copper Carapace",
+    "Counterspell",
+    "Court Homunculus",
+    "Darksteel Axe",
+    "Darksteel Citadel",
+    "Daze",
+    "Dispeller's Capsule",
+    "Etherium Sculptor",
+    "Excavated Wall",
+    "Executioner's Hood",
+    "Explorer's Scope",
+    "Feldon's Cane",
+    "Flayer Husk",
+    "Foundry Inspector",
+    "Frogmite",
+    "Gingerbrute",
+    "Goblin Firebomb",
+    "Goggles of Night",
+    "Goldvein Pick",
+    "Golem-Skin Gauntlets",
+    "Greatsword of Tyr",
+    "Herbal Poultice",
+    "Honed Khopesh",
+    "Ichor Wellspring",
+    "Iron Apprentice",
+    "Island",
+    "Leather Armor",
+    "Lens of Clarity",
+    "Locthwain Gargoyle",
+    "Loran's Escape",
+    "Lotus Petal",
+    "Myr Enforcer",
+    "Navigator's Compass",
+    "Ornithopter",
+    "Phyrexian Walker",
+    "Plains",
+    "Protective Bubble",
+    "Prying Blade",
+    "Razortide Bridge",
+    "Seat of the Synod",
+    "Security Bypass",
+    "Skyblinder Staff",
+    "Slip Through Space",
+    "Sojourner's Companion",
+    "Steel of the Godhead",
+    "Survive the Night",
+    "Take Up the Shield",
+    "Thoughtcast",
+    "Tormod's Crypt",
+    "Tricks of the Trade",
+    "Welding Jar"
+  ],
+  "event": "Archidekt",
+  "date": "2023-07-27",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4148854",
+  "mainboard": [
+    {
+      "name": "Adamant Will",
+      "count": 1
+    },
+    {
+      "name": "Adventuring Gear",
+      "count": 1
+    },
+    {
+      "name": "Aether Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Amorphous Axe",
+      "count": 1
+    },
+    {
+      "name": "Ancient Den",
+      "count": 1
+    },
+    {
+      "name": "Annul",
+      "count": 1
+    },
+    {
+      "name": "Anticognition",
+      "count": 1
+    },
+    {
+      "name": "Aqueous Form",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcbound Mouser",
+      "count": 1
+    },
+    {
+      "name": "Arcbound Worker",
+      "count": 1
+    },
+    {
+      "name": "Basilica Skullbomb",
+      "count": 1
+    },
+    {
+      "name": "Blacksmith's Skill",
+      "count": 1
+    },
+    {
+      "name": "Blessed Hippogriff",
+      "count": 1
+    },
+    {
+      "name": "Bone Saw",
+      "count": 1
+    },
+    {
+      "name": "Built to Last",
+      "count": 1
+    },
+    {
+      "name": "Cancel",
+      "count": 1
+    },
+    {
+      "name": "Ceremonial Knife",
+      "count": 1
+    },
+    {
+      "name": "Chromatic Star",
+      "count": 1
+    },
+    {
+      "name": "Clockwork Drawbridge",
+      "count": 1
+    },
+    {
+      "name": "Copper Carapace",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Court Homunculus",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Axe",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Daze",
+      "count": 1
+    },
+    {
+      "name": "Dispeller's Capsule",
+      "count": 1
+    },
+    {
+      "name": "Etherium Sculptor",
+      "count": 1
+    },
+    {
+      "name": "Excavated Wall",
+      "count": 1
+    },
+    {
+      "name": "Executioner's Hood",
+      "count": 1
+    },
+    {
+      "name": "Explorer's Scope",
+      "count": 1
+    },
+    {
+      "name": "Feldon's Cane",
+      "count": 1
+    },
+    {
+      "name": "Flayer Husk",
+      "count": 1
+    },
+    {
+      "name": "Foundry Inspector",
+      "count": 1
+    },
+    {
+      "name": "Frogmite",
+      "count": 1
+    },
+    {
+      "name": "Gingerbrute",
+      "count": 1
+    },
+    {
+      "name": "Goblin Firebomb",
+      "count": 1
+    },
+    {
+      "name": "Goggles of Night",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Golem-Skin Gauntlets",
+      "count": 1
+    },
+    {
+      "name": "Greatsword of Tyr",
+      "count": 1
+    },
+    {
+      "name": "Herbal Poultice",
+      "count": 1
+    },
+    {
+      "name": "Honed Khopesh",
+      "count": 1
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Iron Apprentice",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 20
+    },
+    {
+      "name": "Leather Armor",
+      "count": 1
+    },
+    {
+      "name": "Lens of Clarity",
+      "count": 1
+    },
+    {
+      "name": "Locthwain Gargoyle",
+      "count": 1
+    },
+    {
+      "name": "Loran's Escape",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Myr Enforcer",
+      "count": 1
+    },
+    {
+      "name": "Navigator's Compass",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Walker",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 10
+    },
+    {
+      "name": "Protective Bubble",
+      "count": 1
+    },
+    {
+      "name": "Prying Blade",
+      "count": 1
+    },
+    {
+      "name": "Razortide Bridge",
+      "count": 1
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 1
+    },
+    {
+      "name": "Security Bypass",
+      "count": 1
+    },
+    {
+      "name": "Skyblinder Staff",
+      "count": 1
+    },
+    {
+      "name": "Slip Through Space",
+      "count": 1
+    },
+    {
+      "name": "Sojourner's Companion",
+      "count": 1
+    },
+    {
+      "name": "Steel of the Godhead",
+      "count": 1
+    },
+    {
+      "name": "Survive the Night",
+      "count": 1
+    },
+    {
+      "name": "Take Up the Shield",
+      "count": 1
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    },
+    {
+      "name": "Tricks of the Trade",
+      "count": 1
+    },
+    {
+      "name": "Welding Jar",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Cephalopod Sentry",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Bowler_Man"
+  ],
+  "hash": "050994d23afd71bd",
+  "viewCount": 974,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 14,
+      "U": 17
+    },
+    "sourceCounts": {
+      "W": 12,
+      "C": 1,
+      "U": 22
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 20
+      },
+      {
+        "name": "Plains",
+        "count": 10
+      },
+      {
+        "name": "Ancient Den",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 71,
+      "totalCardCount": 71,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Myr Enforcer"
+}

@@ -1,0 +1,169 @@
+{
+  "id": "mtgtop8-91353-893806",
+  "format": "pauper",
+  "name": "Gruul Aggro",
+  "archetype": "Gruul Aggro",
+  "colors": [
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arbor Elf",
+    "Avenging Hunter",
+    "Bannerhide Krushok",
+    "Breath Weapon",
+    "Eldrazi Repurposer",
+    "Forest",
+    "Horrific Assault",
+    "Jewel Thief",
+    "Malevolent Rumble",
+    "Mountain",
+    "Nyxborn Hydra",
+    "Oliphaunt",
+    "Ram Through",
+    "Rancor",
+    "Relic of Progenitus",
+    "Sagu Wildling",
+    "Utopia Sprawl",
+    "Vandalblast",
+    "Weather the Storm",
+    "Wild Growth",
+    "Writhing Chrysalis"
+  ],
+  "event": "Jogadores Anônimos #14-2026",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91353&d=893806&f=PAU",
+  "mainboard": [
+    {
+      "name": "Arbor Elf",
+      "count": 4
+    },
+    {
+      "name": "Avenging Hunter",
+      "count": 4
+    },
+    {
+      "name": "Bannerhide Krushok",
+      "count": 3
+    },
+    {
+      "name": "Eldrazi Repurposer",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 14
+    },
+    {
+      "name": "Jewel Thief",
+      "count": 4
+    },
+    {
+      "name": "Malevolent Rumble",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 2
+    },
+    {
+      "name": "Nyxborn Hydra",
+      "count": 3
+    },
+    {
+      "name": "Oliphaunt",
+      "count": 1
+    },
+    {
+      "name": "Ram Through",
+      "count": 4
+    },
+    {
+      "name": "Rancor",
+      "count": 1
+    },
+    {
+      "name": "Sagu Wildling",
+      "count": 1
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 4
+    },
+    {
+      "name": "Wild Growth",
+      "count": 3
+    },
+    {
+      "name": "Writhing Chrysalis",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Breath Weapon",
+      "count": 3
+    },
+    {
+      "name": "Horrific Assault",
+      "count": 3
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 3
+    },
+    {
+      "name": "Vandalblast",
+      "count": 3
+    },
+    {
+      "name": "Weather the Storm",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "933f595297bc8013",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "G": 44,
+      "R": 5
+    },
+    "sourceCounts": {
+      "G": 14,
+      "R": 2
+    },
+    "landCount": 16,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 14
+      },
+      {
+        "name": "Mountain",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 16,
+      "totalCardCount": 16,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Oliphaunt"
+}

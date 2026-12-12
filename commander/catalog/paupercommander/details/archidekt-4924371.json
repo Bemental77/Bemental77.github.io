@@ -1,0 +1,407 @@
+{
+  "id": "archidekt-4924371",
+  "format": "paupercommander",
+  "name": "TRY-gon Prime: PDH",
+  "archetype": "TRY-gon Prime: PDH",
+  "colors": [
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aarakocra Sneak",
+    "Armory of Iroas",
+    "Azure Fleet Admiral",
+    "Broken Wings",
+    "Cave of Temptation",
+    "Centaur Rootcaster",
+    "Civic Gardener",
+    "Contentious Plan",
+    "Cultivate",
+    "Deepwood Denizen",
+    "Dive Down",
+    "Explorer's Scope",
+    "Fall from Favor",
+    "Farseek",
+    "Favor of the Overbeing",
+    "Fertilid",
+    "Fertilid's Favor",
+    "Forced Adaptation",
+    "Forest",
+    "Forge of Heroes",
+    "Gaea's Gift",
+    "Goggles of Night",
+    "Goldvein Pick",
+    "Guildpact Informant",
+    "Hidden Strings",
+    "Ilysian Caryatid",
+    "Initiate's Companion",
+    "Island",
+    "Jhessian Thief",
+    "Kodama's Reach",
+    "Last Thoughts",
+    "Library Larcenist",
+    "Lifecrafter's Gift",
+    "Master Chef",
+    "Mistblade Shinobi",
+    "Mizzium Skin",
+    "Mutant's Prey",
+    "Nine-Tail White Fox",
+    "Ninja of the Deep Hours",
+    "Opal Palace",
+    "Ophidian Eye",
+    "Phase Dolphin",
+    "Pridemalkin",
+    "Prying Blade",
+    "Psychic Impetus",
+    "Rampant Growth",
+    "Saltwater Stalwart",
+    "Scroll Thief",
+    "Search for Tomorrow",
+    "Shore Up",
+    "Sigil of Sleep",
+    "Skyshroud Claim",
+    "Smell Fear",
+    "Snake Umbra",
+    "Snakeskin Veil",
+    "Soulknife Spy",
+    "Sporeback Troll",
+    "Stealer of Secrets",
+    "Tamiyo's Safekeeping",
+    "Tandem Lookout",
+    "Tangled Islet",
+    "Thieving Otter",
+    "Thrummingbird",
+    "Titanic Brawl",
+    "Trygon Prime",
+    "Vivisurgeon's Insight",
+    "Zephyr Winder"
+  ],
+  "event": "Archidekt",
+  "date": "2023-07-31",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4924371",
+  "mainboard": [
+    {
+      "name": "Aarakocra Sneak",
+      "count": 1
+    },
+    {
+      "name": "Armory of Iroas",
+      "count": 1
+    },
+    {
+      "name": "Azure Fleet Admiral",
+      "count": 1
+    },
+    {
+      "name": "Broken Wings",
+      "count": 1
+    },
+    {
+      "name": "Cave of Temptation",
+      "count": 1
+    },
+    {
+      "name": "Centaur Rootcaster",
+      "count": 1
+    },
+    {
+      "name": "Civic Gardener",
+      "count": 1
+    },
+    {
+      "name": "Contentious Plan",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Deepwood Denizen",
+      "count": 1
+    },
+    {
+      "name": "Dive Down",
+      "count": 1
+    },
+    {
+      "name": "Explorer's Scope",
+      "count": 1
+    },
+    {
+      "name": "Fall from Favor",
+      "count": 1
+    },
+    {
+      "name": "Farseek",
+      "count": 1
+    },
+    {
+      "name": "Favor of the Overbeing",
+      "count": 1
+    },
+    {
+      "name": "Fertilid",
+      "count": 1
+    },
+    {
+      "name": "Fertilid's Favor",
+      "count": 1
+    },
+    {
+      "name": "Forced Adaptation",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 19
+    },
+    {
+      "name": "Forge of Heroes",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Gift",
+      "count": 1
+    },
+    {
+      "name": "Goggles of Night",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Guildpact Informant",
+      "count": 1
+    },
+    {
+      "name": "Hidden Strings",
+      "count": 1
+    },
+    {
+      "name": "Ilysian Caryatid",
+      "count": 1
+    },
+    {
+      "name": "Initiate's Companion",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 16
+    },
+    {
+      "name": "Jhessian Thief",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Last Thoughts",
+      "count": 1
+    },
+    {
+      "name": "Library Larcenist",
+      "count": 1
+    },
+    {
+      "name": "Lifecrafter's Gift",
+      "count": 1
+    },
+    {
+      "name": "Master Chef",
+      "count": 1
+    },
+    {
+      "name": "Mistblade Shinobi",
+      "count": 1
+    },
+    {
+      "name": "Mizzium Skin",
+      "count": 1
+    },
+    {
+      "name": "Mutant's Prey",
+      "count": 1
+    },
+    {
+      "name": "Nine-Tail White Fox",
+      "count": 1
+    },
+    {
+      "name": "Ninja of the Deep Hours",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Ophidian Eye",
+      "count": 1
+    },
+    {
+      "name": "Phase Dolphin",
+      "count": 1
+    },
+    {
+      "name": "Pridemalkin",
+      "count": 1
+    },
+    {
+      "name": "Prying Blade",
+      "count": 1
+    },
+    {
+      "name": "Psychic Impetus",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Saltwater Stalwart",
+      "count": 1
+    },
+    {
+      "name": "Scroll Thief",
+      "count": 1
+    },
+    {
+      "name": "Search for Tomorrow",
+      "count": 1
+    },
+    {
+      "name": "Shore Up",
+      "count": 1
+    },
+    {
+      "name": "Sigil of Sleep",
+      "count": 1
+    },
+    {
+      "name": "Skyshroud Claim",
+      "count": 1
+    },
+    {
+      "name": "Smell Fear",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Soulknife Spy",
+      "count": 1
+    },
+    {
+      "name": "Sporeback Troll",
+      "count": 1
+    },
+    {
+      "name": "Stealer of Secrets",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Tandem Lookout",
+      "count": 1
+    },
+    {
+      "name": "Tangled Islet",
+      "count": 1
+    },
+    {
+      "name": "Thieving Otter",
+      "count": 1
+    },
+    {
+      "name": "Thrummingbird",
+      "count": 1
+    },
+    {
+      "name": "Titanic Brawl",
+      "count": 1
+    },
+    {
+      "name": "Vivisurgeon's Insight",
+      "count": 1
+    },
+    {
+      "name": "Zephyr Winder",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Trygon Prime",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Osseous"
+  ],
+  "hash": "805f9a51e3d531b4",
+  "viewCount": 1680,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 31,
+      "G": 27
+    },
+    "sourceCounts": {
+      "G": 20,
+      "C": 1,
+      "U": 17
+    },
+    "landCount": 39,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 19
+      },
+      {
+        "name": "Island",
+        "count": 16
+      },
+      {
+        "name": "Cave of Temptation",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 66,
+      "totalCardCount": 66,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Vivisurgeon's Insight"
+}

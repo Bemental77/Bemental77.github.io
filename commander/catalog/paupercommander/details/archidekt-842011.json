@@ -1,0 +1,493 @@
+{
+  "id": "archidekt-842011",
+  "format": "paupercommander",
+  "name": "Herald of Kozilek pEDH",
+  "archetype": "Herald of Kozilek pEDH",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aether Spellbomb",
+    "Alchemist's Vial",
+    "Alloy Myr",
+    "Arcane Denial",
+    "Arcane Signet",
+    "Arcum's Astrolabe",
+    "Artificer's Assistant",
+    "Banishing Knack",
+    "Battered Golem",
+    "Blisterspit Gremlin",
+    "Bloodlust Inciter",
+    "Burning Prophet",
+    "Cathartic Reunion",
+    "Chromatic Sphere",
+    "Chromatic Star",
+    "Command Tower",
+    "Commander's Sphere",
+    "Conjurer's Bauble",
+    "Counterspell",
+    "Crashing Drawbridge",
+    "Darksteel Citadel",
+    "Daze",
+    "Desert of the Fervent",
+    "Desert of the Mindful",
+    "Dizzy Spell",
+    "Drift of Phantasms",
+    "Electrickery",
+    "Etherium Sculptor",
+    "Everflowing Chalice",
+    "Firebrand Archer",
+    "Flight Spellbomb",
+    "Forgotten Cave",
+    "Foundry Inspector",
+    "Galvanic Relay",
+    "Golden Egg",
+    "Grapeshot",
+    "Great Furnace",
+    "Guild Globe",
+    "Herald of Kozilek",
+    "Ichor Wellspring",
+    "Implement of Combustion",
+    "Implement of Examination",
+    "Iron Myr",
+    "Izzet Boilerworks",
+    "Izzet Signet",
+    "Jeskai Windscout",
+    "Lightning Bolt",
+    "Lonely Sandbar",
+    "Lotus Petal",
+    "Merchant Scroll",
+    "Mind Stone",
+    "Mirran Spy",
+    "Mistral Singer",
+    "Muddle the Mixture",
+    "Nettle Drone",
+    "Ophidian Eye",
+    "Ornithopter of Paradise",
+    "Panic Spellbomb",
+    "Perilous Research",
+    "Prophetic Prism",
+    "Prophetic Ravings",
+    "Pyrite Spellbomb",
+    "Quicksilver Dagger",
+    "Reckless Fireweaver",
+    "Red Elemental Blast",
+    "Remote Isle",
+    "Resculpt",
+    "Retraction Helix",
+    "Sage of Lat-Nam",
+    "Seat of the Synod",
+    "Silver Myr",
+    "Silverbluff Bridge",
+    "Skred",
+    "Smoldering Crater",
+    "Snow-Covered Island",
+    "Snow-Covered Mountain",
+    "Spare Supplies",
+    "Steelfin Whale",
+    "Thoughtcast",
+    "Tormod's Crypt",
+    "Trinket Mage",
+    "Welding Jar",
+    "You Find the Villains' Lair",
+    "Zephyr Scribe"
+  ],
+  "event": "Archidekt",
+  "date": "2021-07-17",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/842011",
+  "mainboard": [
+    {
+      "name": "Aether Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Alchemist's Vial",
+      "count": 1
+    },
+    {
+      "name": "Alloy Myr",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Arcum's Astrolabe",
+      "count": 1
+    },
+    {
+      "name": "Artificer's Assistant",
+      "count": 1
+    },
+    {
+      "name": "Banishing Knack",
+      "count": 1
+    },
+    {
+      "name": "Battered Golem",
+      "count": 1
+    },
+    {
+      "name": "Blisterspit Gremlin",
+      "count": 1
+    },
+    {
+      "name": "Bloodlust Inciter",
+      "count": 1
+    },
+    {
+      "name": "Burning Prophet",
+      "count": 1
+    },
+    {
+      "name": "Cathartic Reunion",
+      "count": 1
+    },
+    {
+      "name": "Chromatic Sphere",
+      "count": 1
+    },
+    {
+      "name": "Chromatic Star",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Conjurer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Crashing Drawbridge",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Daze",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Fervent",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Mindful",
+      "count": 1
+    },
+    {
+      "name": "Dizzy Spell",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 1
+    },
+    {
+      "name": "Electrickery",
+      "count": 1
+    },
+    {
+      "name": "Etherium Sculptor",
+      "count": 1
+    },
+    {
+      "name": "Everflowing Chalice",
+      "count": 1
+    },
+    {
+      "name": "Firebrand Archer",
+      "count": 1
+    },
+    {
+      "name": "Flight Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Foundry Inspector",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Relay",
+      "count": 1
+    },
+    {
+      "name": "Golden Egg",
+      "count": 1
+    },
+    {
+      "name": "Grapeshot",
+      "count": 1
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "Guild Globe",
+      "count": 1
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Implement of Combustion",
+      "count": 1
+    },
+    {
+      "name": "Implement of Examination",
+      "count": 1
+    },
+    {
+      "name": "Iron Myr",
+      "count": 1
+    },
+    {
+      "name": "Izzet Boilerworks",
+      "count": 1
+    },
+    {
+      "name": "Izzet Signet",
+      "count": 1
+    },
+    {
+      "name": "Jeskai Windscout",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Merchant Scroll",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mirran Spy",
+      "count": 1
+    },
+    {
+      "name": "Mistral Singer",
+      "count": 1
+    },
+    {
+      "name": "Muddle the Mixture",
+      "count": 1
+    },
+    {
+      "name": "Nettle Drone",
+      "count": 1
+    },
+    {
+      "name": "Ophidian Eye",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Panic Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Perilous Research",
+      "count": 1
+    },
+    {
+      "name": "Prophetic Prism",
+      "count": 1
+    },
+    {
+      "name": "Prophetic Ravings",
+      "count": 1
+    },
+    {
+      "name": "Pyrite Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Quicksilver Dagger",
+      "count": 1
+    },
+    {
+      "name": "Reckless Fireweaver",
+      "count": 1
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Remote Isle",
+      "count": 1
+    },
+    {
+      "name": "Resculpt",
+      "count": 1
+    },
+    {
+      "name": "Retraction Helix",
+      "count": 1
+    },
+    {
+      "name": "Sage of Lat-Nam",
+      "count": 1
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 1
+    },
+    {
+      "name": "Silver Myr",
+      "count": 1
+    },
+    {
+      "name": "Silverbluff Bridge",
+      "count": 1
+    },
+    {
+      "name": "Skred",
+      "count": 1
+    },
+    {
+      "name": "Smoldering Crater",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 9
+    },
+    {
+      "name": "Snow-Covered Mountain",
+      "count": 9
+    },
+    {
+      "name": "Spare Supplies",
+      "count": 1
+    },
+    {
+      "name": "Steelfin Whale",
+      "count": 1
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    },
+    {
+      "name": "Trinket Mage",
+      "count": 1
+    },
+    {
+      "name": "Welding Jar",
+      "count": 1
+    },
+    {
+      "name": "You Find the Villains' Lair",
+      "count": 1
+    },
+    {
+      "name": "Zephyr Scribe",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Herald of Kozilek",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by LilGuy"
+  ],
+  "hash": "7876ea0970198c20",
+  "viewCount": 1061,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 27,
+      "R": 15
+    },
+    "sourceCounts": {
+      "C": 1,
+      "R": 15,
+      "U": 15
+    },
+    "landCount": 30,
+    "predominantColors": [
+      "R",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Island",
+        "count": 9
+      },
+      {
+        "name": "Snow-Covered Mountain",
+        "count": 9
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 83,
+      "totalCardCount": 83,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Steelfin Whale"
+}

@@ -1,0 +1,207 @@
+{
+  "id": "mtgtop8-91302-893385",
+  "format": "pauper",
+  "name": "Aura Hexproof",
+  "archetype": "Aura Hexproof",
+  "colors": [
+    "C",
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abundant Growth",
+    "Ancestral Mask",
+    "Armadillo Cloak",
+    "Ash Barrens",
+    "Cartouche of Solidarity",
+    "Ethereal Armor",
+    "Faerie Macabre",
+    "Fiery Cannonade",
+    "Flaring Pain",
+    "Forest",
+    "Gladecover Scout",
+    "Kruphix's Insight",
+    "Lifelink",
+    "Malevolent Rumble",
+    "Mask of Law and Grace",
+    "Plains",
+    "Rancor",
+    "Red Elemental Blast",
+    "Sentinel's Eyes",
+    "Silhana Ledgewalker",
+    "Slippery Bogle",
+    "Spirit Link",
+    "Standard Bearer",
+    "Thraben Charm",
+    "Utopia Sprawl",
+    "Vandalblast",
+    "Wild Growth"
+  ],
+  "event": "MTGO Challenge 16",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91302&d=893385&f=PAU",
+  "mainboard": [
+    {
+      "name": "Abundant Growth",
+      "count": 4
+    },
+    {
+      "name": "Ancestral Mask",
+      "count": 4
+    },
+    {
+      "name": "Armadillo Cloak",
+      "count": 4
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 2
+    },
+    {
+      "name": "Cartouche of Solidarity",
+      "count": 1
+    },
+    {
+      "name": "Ethereal Armor",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 12
+    },
+    {
+      "name": "Gladecover Scout",
+      "count": 4
+    },
+    {
+      "name": "Kruphix's Insight",
+      "count": 2
+    },
+    {
+      "name": "Lifelink",
+      "count": 1
+    },
+    {
+      "name": "Malevolent Rumble",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Rancor",
+      "count": 3
+    },
+    {
+      "name": "Sentinel's Eyes",
+      "count": 1
+    },
+    {
+      "name": "Silhana Ledgewalker",
+      "count": 3
+    },
+    {
+      "name": "Slippery Bogle",
+      "count": 4
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 4
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Faerie Macabre",
+      "count": 2
+    },
+    {
+      "name": "Fiery Cannonade",
+      "count": 1
+    },
+    {
+      "name": "Flaring Pain",
+      "count": 2
+    },
+    {
+      "name": "Mask of Law and Grace",
+      "count": 1
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 2
+    },
+    {
+      "name": "Spirit Link",
+      "count": 1
+    },
+    {
+      "name": "Standard Bearer",
+      "count": 2
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 2
+    },
+    {
+      "name": "Vandalblast",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "2259a87fc83269a3",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 37,
+      "W": 11,
+      "U": 4
+    },
+    "sourceCounts": {
+      "C": 2,
+      "G": 12,
+      "W": 2
+    },
+    "landCount": 16,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 12
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 2
+      },
+      {
+        "name": "Plains",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ancestral Mask"
+}

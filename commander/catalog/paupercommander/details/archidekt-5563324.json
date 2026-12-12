@@ -1,0 +1,414 @@
+{
+  "id": "archidekt-5563324",
+  "format": "paupercommander",
+  "name": "Dimir Ninjas/Rogues",
+  "archetype": "Dimir Ninjas/Rogues",
+  "colors": [
+    "B",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abjure",
+    "Aqueous Form",
+    "Arcane Denial",
+    "Arcane Signet",
+    "Azra Smokeshaper",
+    "Azure Fleet Admiral",
+    "Barren Moor",
+    "Benthic Infiltrator",
+    "Bladed Battle-Fan",
+    "Blighted Agent",
+    "Bog Initiate",
+    "Bone Saw",
+    "Bonesplitter",
+    "Brainstorm",
+    "Canal Courier",
+    "Candlekeep Sage",
+    "Ceremonial Knife",
+    "Chainflail Centipede",
+    "Changeling Outcast",
+    "Counterspell",
+    "Cranial Plating",
+    "Daze",
+    "Dimir Signet",
+    "Disdainful Stroke",
+    "Dispel",
+    "Dokuchi Shadow-Walker",
+    "Dredging Claw",
+    "Goldvein Pick",
+    "Grasp of Darkness",
+    "Helm of the Ghastlord",
+    "Inkrise Infiltrator",
+    "Island",
+    "Kaito's Pursuit",
+    "Leather Armor",
+    "Lonely Sandbar",
+    "Lórien Revealed",
+    "Memory Lapse",
+    "Mind Stone",
+    "Mist-Cloaked Herald",
+    "Mistblade Shinobi",
+    "Moon-Circuit Hacker",
+    "Moonblade Shinobi",
+    "Moonsnare Specialist",
+    "Mukotai Ambusher",
+    "Negate",
+    "Ninja of the Deep Hours",
+    "Ninja of the New Moon",
+    "Okiba-Gang Shinobi",
+    "Ophidian Eye",
+    "Phantom Ninja",
+    "Rewind",
+    "Saiba Cryptomancer",
+    "Security Bypass",
+    "Silver-Fur Master",
+    "Skullsnatcher",
+    "Slip Through Space",
+    "Slither Blade",
+    "Smoke Shroud",
+    "Stabbing Pain",
+    "Succumb to Temptation",
+    "Swamp",
+    "Tormented Soul",
+    "Tragic Slip",
+    "Trailblazer's Torch",
+    "Triton Shorestalker",
+    "Troll of Khazad-dûm",
+    "Turn Aside",
+    "Unwind",
+    "Urza's Rebuff"
+  ],
+  "event": "Archidekt",
+  "date": "2023-10-06",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5563324",
+  "mainboard": [
+    {
+      "name": "Abjure",
+      "count": 1
+    },
+    {
+      "name": "Aqueous Form",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Azra Smokeshaper",
+      "count": 1
+    },
+    {
+      "name": "Azure Fleet Admiral",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Benthic Infiltrator",
+      "count": 1
+    },
+    {
+      "name": "Bladed Battle-Fan",
+      "count": 1
+    },
+    {
+      "name": "Blighted Agent",
+      "count": 1
+    },
+    {
+      "name": "Bog Initiate",
+      "count": 1
+    },
+    {
+      "name": "Bone Saw",
+      "count": 1
+    },
+    {
+      "name": "Bonesplitter",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Canal Courier",
+      "count": 1
+    },
+    {
+      "name": "Candlekeep Sage",
+      "count": 1
+    },
+    {
+      "name": "Ceremonial Knife",
+      "count": 1
+    },
+    {
+      "name": "Chainflail Centipede",
+      "count": 1
+    },
+    {
+      "name": "Changeling Outcast",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Cranial Plating",
+      "count": 1
+    },
+    {
+      "name": "Daze",
+      "count": 1
+    },
+    {
+      "name": "Dimir Signet",
+      "count": 1
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Dokuchi Shadow-Walker",
+      "count": 1
+    },
+    {
+      "name": "Dredging Claw",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Grasp of Darkness",
+      "count": 1
+    },
+    {
+      "name": "Helm of the Ghastlord",
+      "count": 1
+    },
+    {
+      "name": "Inkrise Infiltrator",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 17
+    },
+    {
+      "name": "Kaito's Pursuit",
+      "count": 1
+    },
+    {
+      "name": "Leather Armor",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Memory Lapse",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mist-Cloaked Herald",
+      "count": 1
+    },
+    {
+      "name": "Mistblade Shinobi",
+      "count": 1
+    },
+    {
+      "name": "Moon-Circuit Hacker",
+      "count": 1
+    },
+    {
+      "name": "Moonblade Shinobi",
+      "count": 1
+    },
+    {
+      "name": "Moonsnare Specialist",
+      "count": 1
+    },
+    {
+      "name": "Mukotai Ambusher",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Ninja of the Deep Hours",
+      "count": 1
+    },
+    {
+      "name": "Ninja of the New Moon",
+      "count": 1
+    },
+    {
+      "name": "Okiba-Gang Shinobi",
+      "count": 1
+    },
+    {
+      "name": "Ophidian Eye",
+      "count": 1
+    },
+    {
+      "name": "Phantom Ninja",
+      "count": 1
+    },
+    {
+      "name": "Rewind",
+      "count": 1
+    },
+    {
+      "name": "Saiba Cryptomancer",
+      "count": 1
+    },
+    {
+      "name": "Security Bypass",
+      "count": 1
+    },
+    {
+      "name": "Skullsnatcher",
+      "count": 1
+    },
+    {
+      "name": "Slip Through Space",
+      "count": 1
+    },
+    {
+      "name": "Slither Blade",
+      "count": 1
+    },
+    {
+      "name": "Smoke Shroud",
+      "count": 1
+    },
+    {
+      "name": "Stabbing Pain",
+      "count": 1
+    },
+    {
+      "name": "Succumb to Temptation",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 16
+    },
+    {
+      "name": "Tormented Soul",
+      "count": 1
+    },
+    {
+      "name": "Tragic Slip",
+      "count": 1
+    },
+    {
+      "name": "Trailblazer's Torch",
+      "count": 1
+    },
+    {
+      "name": "Triton Shorestalker",
+      "count": 1
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 1
+    },
+    {
+      "name": "Turn Aside",
+      "count": 1
+    },
+    {
+      "name": "Unwind",
+      "count": 1
+    },
+    {
+      "name": "Urza's Rebuff",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Silver-Fur Master",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by BathroomBrewsMTG"
+  ],
+  "hash": "afaaf472f01dc894",
+  "viewCount": 2259,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 40,
+      "B": 24
+    },
+    "sourceCounts": {
+      "B": 17,
+      "U": 18
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 17
+      },
+      {
+        "name": "Swamp",
+        "count": 16
+      },
+      {
+        "name": "Barren Moor",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 68,
+      "totalCardCount": 68,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Canal Courier"
+}

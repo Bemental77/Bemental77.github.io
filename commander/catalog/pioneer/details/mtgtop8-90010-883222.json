@@ -1,0 +1,232 @@
+{
+  "id": "mtgtop8-90010-883222",
+  "format": "pioneer",
+  "name": "Greasefang Parhelion",
+  "archetype": "Greasefang Parhelion",
+  "colors": [
+    "B",
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrupt Decay",
+    "Agadeem's Awakening",
+    "Beza, the Bounding Spring",
+    "Bitter Triumph",
+    "Blooming Marsh",
+    "Boseiju, Who Endures",
+    "Cache Grab",
+    "Caves of Koilos",
+    "Collective Brutality",
+    "Concealed Courtyard",
+    "Decorum Dissertation",
+    "Emptiness",
+    "Enter the Avatar State",
+    "Esika's Chariot",
+    "Forest",
+    "Formidable Speaker",
+    "Greasefang, Okiba Boss",
+    "Multiversal Passage",
+    "Origin of Metalbending",
+    "Parhelion II",
+    "Plains",
+    "Professor Dellian Fel",
+    "Professor of Symbology",
+    "Ruinous Waterbending",
+    "Sheoldred, the Apocalypse",
+    "Swamp",
+    "Temple Garden",
+    "Thoughtseize",
+    "Thundering Broodwagon",
+    "Unlicensed Hearse",
+    "Witherbloom Command",
+    "Yathan Roadwatcher"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90010&d=883222&f=PI",
+  "mainboard": [
+    {
+      "name": "Agadeem's Awakening",
+      "count": 3
+    },
+    {
+      "name": "Bitter Triumph",
+      "count": 3
+    },
+    {
+      "name": "Blooming Marsh",
+      "count": 4
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Cache Grab",
+      "count": 3
+    },
+    {
+      "name": "Caves of Koilos",
+      "count": 1
+    },
+    {
+      "name": "Concealed Courtyard",
+      "count": 4
+    },
+    {
+      "name": "Emptiness",
+      "count": 1
+    },
+    {
+      "name": "Esika's Chariot",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 4
+    },
+    {
+      "name": "Greasefang, Okiba Boss",
+      "count": 4
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 4
+    },
+    {
+      "name": "Parhelion II",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Professor of Symbology",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Temple Garden",
+      "count": 4
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Thundering Broodwagon",
+      "count": 4
+    },
+    {
+      "name": "Yathan Roadwatcher",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrupt Decay",
+      "count": 2
+    },
+    {
+      "name": "Beza, the Bounding Spring",
+      "count": 1
+    },
+    {
+      "name": "Collective Brutality",
+      "count": 2
+    },
+    {
+      "name": "Decorum Dissertation",
+      "count": 1
+    },
+    {
+      "name": "Enter the Avatar State",
+      "count": 1
+    },
+    {
+      "name": "Origin of Metalbending",
+      "count": 1
+    },
+    {
+      "name": "Professor Dellian Fel",
+      "count": 1
+    },
+    {
+      "name": "Ruinous Waterbending",
+      "count": 1
+    },
+    {
+      "name": "Sheoldred, the Apocalypse",
+      "count": 1
+    },
+    {
+      "name": "Unlicensed Hearse",
+      "count": 2
+    },
+    {
+      "name": "Witherbloom Command",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "cb98f0c6f5d12fae",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 31,
+      "G": 20,
+      "W": 19
+    },
+    "sourceCounts": {
+      "B": 9,
+      "G": 10,
+      "W": 9
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Blooming Marsh",
+        "count": 4
+      },
+      {
+        "name": "Concealed Courtyard",
+        "count": 4
+      },
+      {
+        "name": "Multiversal Passage",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Parhelion II"
+}

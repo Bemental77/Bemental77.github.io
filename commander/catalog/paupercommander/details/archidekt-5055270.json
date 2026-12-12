@@ -1,0 +1,433 @@
+{
+  "id": "archidekt-5055270",
+  "format": "paupercommander",
+  "name": "Reyav Voltron but Pauper",
+  "archetype": "Reyav Voltron but Pauper",
+  "colors": [
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Alley Evasion",
+    "Ancestral Katana",
+    "Armory Veteran",
+    "Augur il-Vec",
+    "Battle-Rattle Shaman",
+    "Beamtown Beatstick",
+    "Bladegraft Aspirant",
+    "Boots of Speed",
+    "Call to Serve",
+    "Cartouche of Solidarity",
+    "Cathar's Shield",
+    "Cavalry Drillmaster",
+    "Crystal Slipper",
+    "Disenchant",
+    "Djeru's Resolve",
+    "Dueling Rapier",
+    "Eiganjo Exemplar",
+    "Evolving Wilds",
+    "Foundry Inspector",
+    "Giant Spectacle",
+    "Gilded Pinions",
+    "Goblin Motivator",
+    "Greataxe",
+    "Greatsword of Tyr",
+    "Hammerhand",
+    "Hedgewitch's Mask",
+    "Hero of the Games",
+    "Imperial Subduer",
+    "Kazuul's Toll Collector",
+    "Kill Shot",
+    "Kor Halberd",
+    "Leather Armor",
+    "Leonin Lightbringer",
+    "Lorehold Campus",
+    "Make Your Move",
+    "Mirran Banesplitter",
+    "Mirran Bardiche",
+    "Mothrider Patrol",
+    "Mountain",
+    "Myr Scrapling",
+    "Nightbird's Clutches",
+    "Pentarch Ward",
+    "Pious Wayfarer",
+    "Plains",
+    "Raucous Carnival",
+    "Raze the Effigy",
+    "Regent's Authority",
+    "Reyav, Master Smith",
+    "Rush of Battle",
+    "Sacred Peaks",
+    "Scourge of the Nobilis",
+    "Seven-Tail Mentor",
+    "Shock",
+    "Siege Smash",
+    "Somberwald Vigilante",
+    "Soul's Fire",
+    "Squee's Embrace",
+    "Sticky Fingers",
+    "Sunblade Samurai",
+    "Take Vengeance",
+    "Tenth District Veteran",
+    "Trailblazing Historian",
+    "Trumpet Blast",
+    "Trusty Packbeast",
+    "Trusty Retriever",
+    "Vanguard's Shield",
+    "Wanderer's Intervention",
+    "War Squeak",
+    "Wind-Scarred Crag",
+    "You Come to the Gnoll Camp",
+    "You're Ambushed on the Road"
+  ],
+  "event": "Archidekt",
+  "date": "2026-02-01",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5055270",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Alley Evasion",
+      "count": 1
+    },
+    {
+      "name": "Ancestral Katana",
+      "count": 1
+    },
+    {
+      "name": "Armory Veteran",
+      "count": 1
+    },
+    {
+      "name": "Augur il-Vec",
+      "count": 1
+    },
+    {
+      "name": "Battle-Rattle Shaman",
+      "count": 1
+    },
+    {
+      "name": "Beamtown Beatstick",
+      "count": 1
+    },
+    {
+      "name": "Bladegraft Aspirant",
+      "count": 1
+    },
+    {
+      "name": "Boots of Speed",
+      "count": 1
+    },
+    {
+      "name": "Call to Serve",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Solidarity",
+      "count": 1
+    },
+    {
+      "name": "Cathar's Shield",
+      "count": 1
+    },
+    {
+      "name": "Cavalry Drillmaster",
+      "count": 1
+    },
+    {
+      "name": "Crystal Slipper",
+      "count": 1
+    },
+    {
+      "name": "Disenchant",
+      "count": 1
+    },
+    {
+      "name": "Djeru's Resolve",
+      "count": 1
+    },
+    {
+      "name": "Dueling Rapier",
+      "count": 1
+    },
+    {
+      "name": "Eiganjo Exemplar",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Foundry Inspector",
+      "count": 1
+    },
+    {
+      "name": "Giant Spectacle",
+      "count": 1
+    },
+    {
+      "name": "Gilded Pinions",
+      "count": 1
+    },
+    {
+      "name": "Goblin Motivator",
+      "count": 1
+    },
+    {
+      "name": "Greataxe",
+      "count": 1
+    },
+    {
+      "name": "Greatsword of Tyr",
+      "count": 1
+    },
+    {
+      "name": "Hammerhand",
+      "count": 1
+    },
+    {
+      "name": "Hedgewitch's Mask",
+      "count": 1
+    },
+    {
+      "name": "Hero of the Games",
+      "count": 1
+    },
+    {
+      "name": "Imperial Subduer",
+      "count": 1
+    },
+    {
+      "name": "Kazuul's Toll Collector",
+      "count": 1
+    },
+    {
+      "name": "Kill Shot",
+      "count": 1
+    },
+    {
+      "name": "Kor Halberd",
+      "count": 1
+    },
+    {
+      "name": "Leather Armor",
+      "count": 1
+    },
+    {
+      "name": "Leonin Lightbringer",
+      "count": 1
+    },
+    {
+      "name": "Lorehold Campus",
+      "count": 1
+    },
+    {
+      "name": "Make Your Move",
+      "count": 1
+    },
+    {
+      "name": "Mirran Banesplitter",
+      "count": 1
+    },
+    {
+      "name": "Mirran Bardiche",
+      "count": 1
+    },
+    {
+      "name": "Mothrider Patrol",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 14
+    },
+    {
+      "name": "Myr Scrapling",
+      "count": 1
+    },
+    {
+      "name": "Nightbird's Clutches",
+      "count": 1
+    },
+    {
+      "name": "Pentarch Ward",
+      "count": 1
+    },
+    {
+      "name": "Pious Wayfarer",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 16
+    },
+    {
+      "name": "Raucous Carnival",
+      "count": 1
+    },
+    {
+      "name": "Raze the Effigy",
+      "count": 1
+    },
+    {
+      "name": "Regent's Authority",
+      "count": 1
+    },
+    {
+      "name": "Rush of Battle",
+      "count": 1
+    },
+    {
+      "name": "Sacred Peaks",
+      "count": 1
+    },
+    {
+      "name": "Scourge of the Nobilis",
+      "count": 1
+    },
+    {
+      "name": "Seven-Tail Mentor",
+      "count": 1
+    },
+    {
+      "name": "Shock",
+      "count": 1
+    },
+    {
+      "name": "Siege Smash",
+      "count": 1
+    },
+    {
+      "name": "Somberwald Vigilante",
+      "count": 1
+    },
+    {
+      "name": "Soul's Fire",
+      "count": 1
+    },
+    {
+      "name": "Squee's Embrace",
+      "count": 1
+    },
+    {
+      "name": "Sticky Fingers",
+      "count": 1
+    },
+    {
+      "name": "Sunblade Samurai",
+      "count": 1
+    },
+    {
+      "name": "Take Vengeance",
+      "count": 1
+    },
+    {
+      "name": "Tenth District Veteran",
+      "count": 1
+    },
+    {
+      "name": "Trailblazing Historian",
+      "count": 1
+    },
+    {
+      "name": "Trumpet Blast",
+      "count": 1
+    },
+    {
+      "name": "Trusty Packbeast",
+      "count": 1
+    },
+    {
+      "name": "Trusty Retriever",
+      "count": 1
+    },
+    {
+      "name": "Vanguard's Shield",
+      "count": 1
+    },
+    {
+      "name": "Wanderer's Intervention",
+      "count": 1
+    },
+    {
+      "name": "War Squeak",
+      "count": 1
+    },
+    {
+      "name": "Wind-Scarred Crag",
+      "count": 1
+    },
+    {
+      "name": "You Come to the Gnoll Camp",
+      "count": 1
+    },
+    {
+      "name": "You're Ambushed on the Road",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Reyav, Master Smith",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Auras",
+    "Budget",
+    "Equipment",
+    "Voltron",
+    "by KZMR13"
+  ],
+  "hash": "06528c2d390045ca",
+  "viewCount": 1292,
+  "manaProfile": {
+    "colors": [
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 27,
+      "W": 32
+    },
+    "sourceCounts": {
+      "R": 18,
+      "W": 20
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 16
+      },
+      {
+        "name": "Mountain",
+        "count": 14
+      },
+      {
+        "name": "Evolving Wilds",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 71,
+      "totalCardCount": 71,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Mirran Bardiche"
+}

@@ -1,0 +1,432 @@
+{
+  "id": "archidekt-4164771",
+  "format": "paupercommander",
+  "name": "Pauper Commander - Beasts Mono Green",
+  "archetype": "Pauper Commander - Beasts Mono Green",
+  "colors": [
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Accelerated Mutation",
+    "Advocate of the Beast",
+    "Ambuscade",
+    "Arboreal Grazer",
+    "Arcane Signet",
+    "Berserk Murlodont",
+    "Break Asunder",
+    "Broken Wings",
+    "Canopy Baloth",
+    "Cloak of the Bat",
+    "Commander's Sphere",
+    "Crashing Drawbridge",
+    "Cultivate",
+    "Dragon Fangs",
+    "Elvish Mystic",
+    "Explorer's Scope",
+    "Fertile Ground",
+    "Fierce Empath",
+    "Flourishing Strike",
+    "Forest",
+    "Gaea's Bounty",
+    "Gaea's Gift",
+    "Garruk's Companion",
+    "Giant Growth",
+    "Glowering Rogon",
+    "Gnarlid Colony",
+    "Horned Helm",
+    "Hundroog",
+    "Journey of Discovery",
+    "Kodama's Reach",
+    "Krosan Drover",
+    "Krosan Vorine",
+    "Krosan Warchief",
+    "Llanowar Elves",
+    "Mind Stone",
+    "Naturalize",
+    "Nature's Embrace",
+    "Needleshot Gourna",
+    "Nylea's Forerunner",
+    "Opal Palace",
+    "Prizefight",
+    "Rabid Bite",
+    "Rampant Growth",
+    "Rancor",
+    "Root Greevil",
+    "Shoot Down",
+    "Skyscythe Engulfer",
+    "Slippery Karst",
+    "Snakeskin Veil",
+    "Snarling Undorak",
+    "Spider Umbra",
+    "Spidersilk Armor",
+    "Spidersilk Net",
+    "Spitting Gourna",
+    "Stomper Cub",
+    "Tangletrap",
+    "Thresher Beast",
+    "Thundering Tanadon",
+    "Timbermaw Larva",
+    "Time to Feed",
+    "Titanic Bulvox",
+    "Titanic Growth",
+    "Tranquil Thicket",
+    "Tranquility",
+    "Treespring Lorian",
+    "Tyrranax",
+    "Vitality Charm",
+    "Vorrac Battlehorns",
+    "Wayfarer's Bauble",
+    "Wear Away",
+    "Wildsize",
+    "Wood Elves",
+    "Yavimaya Elder"
+  ],
+  "event": "Archidekt",
+  "date": "2023-03-14",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4164771",
+  "mainboard": [
+    {
+      "name": "Accelerated Mutation",
+      "count": 1
+    },
+    {
+      "name": "Advocate of the Beast",
+      "count": 1
+    },
+    {
+      "name": "Ambuscade",
+      "count": 1
+    },
+    {
+      "name": "Arboreal Grazer",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Berserk Murlodont",
+      "count": 1
+    },
+    {
+      "name": "Break Asunder",
+      "count": 1
+    },
+    {
+      "name": "Broken Wings",
+      "count": 1
+    },
+    {
+      "name": "Canopy Baloth",
+      "count": 1
+    },
+    {
+      "name": "Cloak of the Bat",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Crashing Drawbridge",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Dragon Fangs",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Explorer's Scope",
+      "count": 1
+    },
+    {
+      "name": "Fertile Ground",
+      "count": 1
+    },
+    {
+      "name": "Fierce Empath",
+      "count": 1
+    },
+    {
+      "name": "Flourishing Strike",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 28
+    },
+    {
+      "name": "Gaea's Bounty",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Gift",
+      "count": 1
+    },
+    {
+      "name": "Garruk's Companion",
+      "count": 1
+    },
+    {
+      "name": "Giant Growth",
+      "count": 1
+    },
+    {
+      "name": "Glowering Rogon",
+      "count": 1
+    },
+    {
+      "name": "Gnarlid Colony",
+      "count": 1
+    },
+    {
+      "name": "Horned Helm",
+      "count": 1
+    },
+    {
+      "name": "Hundroog",
+      "count": 1
+    },
+    {
+      "name": "Journey of Discovery",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Krosan Drover",
+      "count": 1
+    },
+    {
+      "name": "Krosan Vorine",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Naturalize",
+      "count": 1
+    },
+    {
+      "name": "Nature's Embrace",
+      "count": 1
+    },
+    {
+      "name": "Needleshot Gourna",
+      "count": 1
+    },
+    {
+      "name": "Nylea's Forerunner",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Prizefight",
+      "count": 1
+    },
+    {
+      "name": "Rabid Bite",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Rancor",
+      "count": 1
+    },
+    {
+      "name": "Root Greevil",
+      "count": 1
+    },
+    {
+      "name": "Shoot Down",
+      "count": 1
+    },
+    {
+      "name": "Skyscythe Engulfer",
+      "count": 1
+    },
+    {
+      "name": "Slippery Karst",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Snarling Undorak",
+      "count": 1
+    },
+    {
+      "name": "Spider Umbra",
+      "count": 1
+    },
+    {
+      "name": "Spidersilk Armor",
+      "count": 1
+    },
+    {
+      "name": "Spidersilk Net",
+      "count": 1
+    },
+    {
+      "name": "Spitting Gourna",
+      "count": 1
+    },
+    {
+      "name": "Stomper Cub",
+      "count": 1
+    },
+    {
+      "name": "Tangletrap",
+      "count": 1
+    },
+    {
+      "name": "Thresher Beast",
+      "count": 1
+    },
+    {
+      "name": "Thundering Tanadon",
+      "count": 1
+    },
+    {
+      "name": "Timbermaw Larva",
+      "count": 1
+    },
+    {
+      "name": "Time to Feed",
+      "count": 1
+    },
+    {
+      "name": "Titanic Bulvox",
+      "count": 1
+    },
+    {
+      "name": "Titanic Growth",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Tranquility",
+      "count": 1
+    },
+    {
+      "name": "Treespring Lorian",
+      "count": 1
+    },
+    {
+      "name": "Tyrranax",
+      "count": 1
+    },
+    {
+      "name": "Vitality Charm",
+      "count": 1
+    },
+    {
+      "name": "Vorrac Battlehorns",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Wear Away",
+      "count": 1
+    },
+    {
+      "name": "Wildsize",
+      "count": 1
+    },
+    {
+      "name": "Wood Elves",
+      "count": 1
+    },
+    {
+      "name": "Yavimaya Elder",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Krosan Warchief",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by inkub90"
+  ],
+  "hash": "a2a0765324f7f1d0",
+  "viewCount": 1301,
+  "manaProfile": {
+    "colors": [
+      "G"
+    ],
+    "pipCounts": {
+      "G": 71
+    },
+    "sourceCounts": {
+      "G": 30
+    },
+    "landCount": 31,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 28
+      },
+      {
+        "name": "Opal Palace",
+        "count": 1
+      },
+      {
+        "name": "Slippery Karst",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 72,
+      "totalCardCount": 72,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Titanic Bulvox"
+}

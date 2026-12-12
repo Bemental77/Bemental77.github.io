@@ -1,0 +1,274 @@
+{
+  "id": "mtgtop8-91114-891993",
+  "format": "standard",
+  "name": "Sultai Control",
+  "archetype": "Sultai Control",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Cornucopia",
+    "Bitter Triumph",
+    "Breeding Pool",
+    "Consult the Star Charts",
+    "Day of Black Sun",
+    "Deadly Cover-Up",
+    "Deathcap Glade",
+    "Dreamroot Cascade",
+    "Duress",
+    "Emeritus of Abundance",
+    "Emeritus of Ideation",
+    "Flashfreeze",
+    "Forest",
+    "Ghost Vacuum",
+    "Gloomlake Verge",
+    "Great Hall of the Biblioplex",
+    "Maelstrom Pulse",
+    "Mistrise Village",
+    "Multiversal Passage",
+    "Negate",
+    "Outrageous Robbery",
+    "Overgrown Tomb",
+    "Petrified Hamlet",
+    "Professor Dellian Fel",
+    "Quandrix Charm",
+    "Rakshasa's Bargain",
+    "Requiting Hex",
+    "Restless Cottage",
+    "Shoot the Sheriff",
+    "Strategic Betrayal",
+    "Swamp",
+    "The End",
+    "Three Steps Ahead",
+    "Together as One",
+    "Torpor Orb",
+    "Undercity Sewers",
+    "Urgent Necropsy",
+    "Watery Grave",
+    "Withering Curse"
+  ],
+  "event": "RCQ @ Torre do Papel (Natal, Brazil)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91114&d=891993&f=ST",
+  "mainboard": [
+    {
+      "name": "Ancient Cornucopia",
+      "count": 3
+    },
+    {
+      "name": "Bitter Triumph",
+      "count": 1
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 3
+    },
+    {
+      "name": "Consult the Star Charts",
+      "count": 3
+    },
+    {
+      "name": "Deadly Cover-Up",
+      "count": 3
+    },
+    {
+      "name": "Deathcap Glade",
+      "count": 3
+    },
+    {
+      "name": "Dreamroot Cascade",
+      "count": 1
+    },
+    {
+      "name": "Emeritus of Abundance",
+      "count": 2
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Gloomlake Verge",
+      "count": 3
+    },
+    {
+      "name": "Great Hall of the Biblioplex",
+      "count": 4
+    },
+    {
+      "name": "Maelstrom Pulse",
+      "count": 2
+    },
+    {
+      "name": "Mistrise Village",
+      "count": 1
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 2
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 1
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 1
+    },
+    {
+      "name": "Professor Dellian Fel",
+      "count": 3
+    },
+    {
+      "name": "Quandrix Charm",
+      "count": 1
+    },
+    {
+      "name": "Rakshasa's Bargain",
+      "count": 3
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 3
+    },
+    {
+      "name": "Restless Cottage",
+      "count": 1
+    },
+    {
+      "name": "Shoot the Sheriff",
+      "count": 2
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Three Steps Ahead",
+      "count": 3
+    },
+    {
+      "name": "Together as One",
+      "count": 2
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Urgent Necropsy",
+      "count": 1
+    },
+    {
+      "name": "Watery Grave",
+      "count": 3
+    },
+    {
+      "name": "Withering Curse",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Day of Black Sun",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Emeritus of Ideation",
+      "count": 1
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 2
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 2
+    },
+    {
+      "name": "Outrageous Robbery",
+      "count": 1
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 1
+    },
+    {
+      "name": "The End",
+      "count": 1
+    },
+    {
+      "name": "Torpor Orb",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "d7dfd770990d2576",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 17,
+      "B": 26,
+      "U": 10
+    },
+    "sourceCounts": {
+      "G": 10,
+      "U": 12,
+      "B": 13,
+      "C": 1
+    },
+    "landCount": 26,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Great Hall of the Biblioplex",
+        "count": 4
+      },
+      {
+        "name": "Breeding Pool",
+        "count": 3
+      },
+      {
+        "name": "Deathcap Glade",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 30,
+      "totalCardCount": 30,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Rakshasa's Bargain"
+}

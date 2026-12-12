@@ -1,0 +1,171 @@
+{
+  "id": "mtgtop8-91474-894697",
+  "format": "pauper",
+  "name": "Weenie White",
+  "archetype": "Weenie White",
+  "colors": [
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Den",
+    "Battle Screech",
+    "Darksteel Citadel",
+    "Dispatch",
+    "Dust to Dust",
+    "Guardians' Pledge",
+    "Holy Light",
+    "Kor Skyfisher",
+    "Leonardo, Big Brother",
+    "Lunarch Veteran",
+    "Martyr of Sands",
+    "Novice Inspector",
+    "Plains",
+    "Prismatic Strands",
+    "Raffine's Informant",
+    "Ramosian Rally",
+    "Revoke Existence",
+    "Spider-Man, Web-Slinger",
+    "Thraben Charm",
+    "Thraben Inspector"
+  ],
+  "event": "Mont Weekly Event @ Mont CardShop (Campinas, Brazil)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91474&d=894697&f=PAU",
+  "mainboard": [
+    {
+      "name": "Ancient Den",
+      "count": 4
+    },
+    {
+      "name": "Battle Screech",
+      "count": 4
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 4
+    },
+    {
+      "name": "Dispatch",
+      "count": 4
+    },
+    {
+      "name": "Guardians' Pledge",
+      "count": 3
+    },
+    {
+      "name": "Kor Skyfisher",
+      "count": 4
+    },
+    {
+      "name": "Leonardo, Big Brother",
+      "count": 3
+    },
+    {
+      "name": "Lunarch Veteran",
+      "count": 4
+    },
+    {
+      "name": "Novice Inspector",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 11
+    },
+    {
+      "name": "Prismatic Strands",
+      "count": 3
+    },
+    {
+      "name": "Raffine's Informant",
+      "count": 4
+    },
+    {
+      "name": "Spider-Man, Web-Slinger",
+      "count": 2
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 2
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dust to Dust",
+      "count": 4
+    },
+    {
+      "name": "Holy Light",
+      "count": 2
+    },
+    {
+      "name": "Martyr of Sands",
+      "count": 4
+    },
+    {
+      "name": "Ramosian Rally",
+      "count": 1
+    },
+    {
+      "name": "Revoke Existence",
+      "count": 2
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "42f181bc74cef857",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 48
+    },
+    "sourceCounts": {
+      "W": 15,
+      "C": 4
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 11
+      },
+      {
+        "name": "Ancient Den",
+        "count": 4
+      },
+      {
+        "name": "Darksteel Citadel",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 15,
+      "totalCardCount": 15,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Battle Screech"
+}

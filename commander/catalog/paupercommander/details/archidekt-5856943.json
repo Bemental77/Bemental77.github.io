@@ -1,0 +1,385 @@
+{
+  "id": "archidekt-5856943",
+  "format": "paupercommander",
+  "name": "All Will Be One With Phyrexia (Pauper Commander)",
+  "archetype": "All Will Be One With Phyrexia (Pauper Commander)",
+  "colors": [
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "+2 Mace",
+    "Aerial Boost",
+    "Ajani's Mantra",
+    "Alabaster Host Intercessor",
+    "Alabaster Host Sanctifier",
+    "All That Glitters",
+    "Angelic Gift",
+    "Angelic Intervention",
+    "Arcane Signet",
+    "Armillary Sphere",
+    "Armory of Iroas",
+    "Attentive Skywarden",
+    "Avian Changeling",
+    "Banish from Edoras",
+    "Basilica Shepherd",
+    "Basilica Skullbomb",
+    "Bladed Pinions",
+    "Boon of Safety",
+    "Candlelight Vigil",
+    "Charge of the Mites",
+    "Citizen's Arrest",
+    "Cliffhaven Kitesail",
+    "Crawling Chorus",
+    "Defang",
+    "Disenchant",
+    "Dune Mover",
+    "Environmental Sciences",
+    "Era of Enlightenment",
+    "Filigree Familiar",
+    "Flensing Raptor",
+    "Fortifying Provisions",
+    "Gilded Pinions",
+    "Haunted Cloak",
+    "Healing Hands",
+    "Holy Day",
+    "Hunter's Blowgun",
+    "Incisor Glider",
+    "Indoctrination Attendant",
+    "Infected Defector",
+    "Invoke the Divine",
+    "Irregular Cohort",
+    "Kellan's Lightblades",
+    "Leather Armor",
+    "Light of Hope",
+    "Lucky Offering",
+    "Mandible Justiciar",
+    "Myr Sire",
+    "Orthodoxy Enforcer",
+    "Perilous Myr",
+    "Phyrexian Censor",
+    "Plains",
+    "Planar Disruption",
+    "Recommission",
+    "Return Triumphant",
+    "Revitalize",
+    "Sanctify",
+    "Sinew Dancer",
+    "Spectral Grasp",
+    "Suture Priest",
+    "Take Up the Shield",
+    "Transcendent Envoy",
+    "Traveler's Amulet",
+    "Utility Knife",
+    "Wayfarer's Bauble",
+    "You Hear Something on Watch"
+  ],
+  "event": "Archidekt",
+  "date": "2023-12-10",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5856943",
+  "mainboard": [
+    {
+      "name": "+2 Mace",
+      "count": 1
+    },
+    {
+      "name": "Aerial Boost",
+      "count": 1
+    },
+    {
+      "name": "Ajani's Mantra",
+      "count": 1
+    },
+    {
+      "name": "Alabaster Host Intercessor",
+      "count": 1
+    },
+    {
+      "name": "Alabaster Host Sanctifier",
+      "count": 1
+    },
+    {
+      "name": "All That Glitters",
+      "count": 1
+    },
+    {
+      "name": "Angelic Gift",
+      "count": 1
+    },
+    {
+      "name": "Angelic Intervention",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Armillary Sphere",
+      "count": 1
+    },
+    {
+      "name": "Armory of Iroas",
+      "count": 1
+    },
+    {
+      "name": "Attentive Skywarden",
+      "count": 1
+    },
+    {
+      "name": "Avian Changeling",
+      "count": 1
+    },
+    {
+      "name": "Banish from Edoras",
+      "count": 1
+    },
+    {
+      "name": "Basilica Shepherd",
+      "count": 1
+    },
+    {
+      "name": "Basilica Skullbomb",
+      "count": 1
+    },
+    {
+      "name": "Bladed Pinions",
+      "count": 1
+    },
+    {
+      "name": "Boon of Safety",
+      "count": 1
+    },
+    {
+      "name": "Candlelight Vigil",
+      "count": 1
+    },
+    {
+      "name": "Charge of the Mites",
+      "count": 1
+    },
+    {
+      "name": "Citizen's Arrest",
+      "count": 1
+    },
+    {
+      "name": "Cliffhaven Kitesail",
+      "count": 1
+    },
+    {
+      "name": "Crawling Chorus",
+      "count": 1
+    },
+    {
+      "name": "Defang",
+      "count": 1
+    },
+    {
+      "name": "Disenchant",
+      "count": 1
+    },
+    {
+      "name": "Dune Mover",
+      "count": 1
+    },
+    {
+      "name": "Environmental Sciences",
+      "count": 1
+    },
+    {
+      "name": "Era of Enlightenment",
+      "count": 1
+    },
+    {
+      "name": "Filigree Familiar",
+      "count": 1
+    },
+    {
+      "name": "Flensing Raptor",
+      "count": 1
+    },
+    {
+      "name": "Fortifying Provisions",
+      "count": 1
+    },
+    {
+      "name": "Gilded Pinions",
+      "count": 1
+    },
+    {
+      "name": "Haunted Cloak",
+      "count": 1
+    },
+    {
+      "name": "Healing Hands",
+      "count": 1
+    },
+    {
+      "name": "Holy Day",
+      "count": 1
+    },
+    {
+      "name": "Hunter's Blowgun",
+      "count": 1
+    },
+    {
+      "name": "Incisor Glider",
+      "count": 1
+    },
+    {
+      "name": "Indoctrination Attendant",
+      "count": 1
+    },
+    {
+      "name": "Infected Defector",
+      "count": 1
+    },
+    {
+      "name": "Invoke the Divine",
+      "count": 1
+    },
+    {
+      "name": "Irregular Cohort",
+      "count": 1
+    },
+    {
+      "name": "Kellan's Lightblades",
+      "count": 1
+    },
+    {
+      "name": "Leather Armor",
+      "count": 1
+    },
+    {
+      "name": "Light of Hope",
+      "count": 1
+    },
+    {
+      "name": "Lucky Offering",
+      "count": 1
+    },
+    {
+      "name": "Mandible Justiciar",
+      "count": 1
+    },
+    {
+      "name": "Myr Sire",
+      "count": 1
+    },
+    {
+      "name": "Orthodoxy Enforcer",
+      "count": 1
+    },
+    {
+      "name": "Perilous Myr",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 36
+    },
+    {
+      "name": "Planar Disruption",
+      "count": 1
+    },
+    {
+      "name": "Recommission",
+      "count": 1
+    },
+    {
+      "name": "Return Triumphant",
+      "count": 1
+    },
+    {
+      "name": "Revitalize",
+      "count": 1
+    },
+    {
+      "name": "Sanctify",
+      "count": 1
+    },
+    {
+      "name": "Sinew Dancer",
+      "count": 1
+    },
+    {
+      "name": "Spectral Grasp",
+      "count": 1
+    },
+    {
+      "name": "Suture Priest",
+      "count": 1
+    },
+    {
+      "name": "Take Up the Shield",
+      "count": 1
+    },
+    {
+      "name": "Transcendent Envoy",
+      "count": 1
+    },
+    {
+      "name": "Traveler's Amulet",
+      "count": 1
+    },
+    {
+      "name": "Utility Knife",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "You Hear Something on Watch",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Phyrexian Censor",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Phyrexians",
+    "by PhoenixEnder"
+  ],
+  "hash": "68f24f52b60b30cc",
+  "viewCount": 1247,
+  "manaProfile": {
+    "colors": [
+      "W"
+    ],
+    "pipCounts": {
+      "W": 48
+    },
+    "sourceCounts": {
+      "W": 36
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 36
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 64,
+      "totalCardCount": 64,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Alabaster Host Intercessor"
+}

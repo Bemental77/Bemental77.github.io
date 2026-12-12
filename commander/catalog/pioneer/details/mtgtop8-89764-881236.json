@@ -1,0 +1,209 @@
+{
+  "id": "mtgtop8-89764-881236",
+  "format": "pioneer",
+  "name": "Devotion to Black",
+  "archetype": "Devotion to Black",
+  "colors": [
+    "B",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Annihilating Glare",
+    "Baron Helmut Zemo",
+    "Bloodghast",
+    "Castle Locthwain",
+    "Dai Li Indoctrination",
+    "Deadly Dispute",
+    "Decorum Dissertation",
+    "Duress",
+    "Eyetwitch",
+    "Fatal Push",
+    "Gray Merchant of Asphodel",
+    "Leyline of the Void",
+    "Nykthos, Shrine to Nyx",
+    "Origin of Metalbending",
+    "Overgrown Tomb",
+    "Overlord of the Balemurk",
+    "Ozai's Cruelty",
+    "Ral Zarek, Guest Lecturer",
+    "Ruinous Waterbending",
+    "Sheoldred, the Apocalypse",
+    "Stitcher's Supplier",
+    "Strategic Betrayal",
+    "Swamp",
+    "Takenuma, Abandoned Mire",
+    "The Meathook Massacre",
+    "The Sackville-Bagginses",
+    "Thoughtseize",
+    "Urborg, Tomb of Yawgmoth"
+  ],
+  "event": "Jaffer's The Hobbit Mosh Pit @ Jaffer's Arena Amphitheatre",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89764&d=881236&f=PI",
+  "mainboard": [
+    {
+      "name": "Annihilating Glare",
+      "count": 2
+    },
+    {
+      "name": "Baron Helmut Zemo",
+      "count": 4
+    },
+    {
+      "name": "Bloodghast",
+      "count": 4
+    },
+    {
+      "name": "Castle Locthwain",
+      "count": 3
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 2
+    },
+    {
+      "name": "Eyetwitch",
+      "count": 4
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Gray Merchant of Asphodel",
+      "count": 2
+    },
+    {
+      "name": "Nykthos, Shrine to Nyx",
+      "count": 4
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 4
+    },
+    {
+      "name": "Overlord of the Balemurk",
+      "count": 4
+    },
+    {
+      "name": "Ral Zarek, Guest Lecturer",
+      "count": 1
+    },
+    {
+      "name": "Stitcher's Supplier",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 9
+    },
+    {
+      "name": "Takenuma, Abandoned Mire",
+      "count": 1
+    },
+    {
+      "name": "The Sackville-Bagginses",
+      "count": 3
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Urborg, Tomb of Yawgmoth",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dai Li Indoctrination",
+      "count": 1
+    },
+    {
+      "name": "Decorum Dissertation",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 4
+    },
+    {
+      "name": "Origin of Metalbending",
+      "count": 1
+    },
+    {
+      "name": "Ozai's Cruelty",
+      "count": 1
+    },
+    {
+      "name": "Ruinous Waterbending",
+      "count": 1
+    },
+    {
+      "name": "Sheoldred, the Apocalypse",
+      "count": 1
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 1
+    },
+    {
+      "name": "The Meathook Massacre",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "fe8b2263e5b4ca7c",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G"
+    ],
+    "pipCounts": {
+      "B": 57
+    },
+    "sourceCounts": {
+      "B": 18,
+      "G": 4
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 9
+      },
+      {
+        "name": "Nykthos, Shrine to Nyx",
+        "count": 4
+      },
+      {
+        "name": "Overgrown Tomb",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Overlord of the Balemurk"
+}

@@ -1,0 +1,184 @@
+{
+  "id": "mtgtop8-90282-885322",
+  "format": "pioneer",
+  "name": "Retraction Helix",
+  "archetype": "Retraction Helix",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Boomerang Basics",
+    "Gran-Gran",
+    "Island",
+    "Mox Amber",
+    "Mox Jasper",
+    "Mutavault",
+    "Narset, Parter of Veils",
+    "Octopus Form",
+    "Otawara, Soaring City",
+    "Proft's Eidetic Memory",
+    "Quantum Riddler",
+    "Retraction Helix",
+    "Rona, Herald of Invasion",
+    "Sea Gate Restoration",
+    "Sewer-veillance Cam",
+    "Spell Pierce",
+    "Stock Up",
+    "Stormchaser's Talent",
+    "Thassa's Oracle",
+    "Thundertrap Trainer",
+    "Tormod's Crypt",
+    "Unable to Scream",
+    "Valley Floodcaller"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 6,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90282&d=885322&f=PI",
+  "mainboard": [
+    {
+      "name": "Boomerang Basics",
+      "count": 4
+    },
+    {
+      "name": "Gran-Gran",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 13
+    },
+    {
+      "name": "Mox Amber",
+      "count": 4
+    },
+    {
+      "name": "Mox Jasper",
+      "count": 1
+    },
+    {
+      "name": "Mutavault",
+      "count": 3
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 2
+    },
+    {
+      "name": "Proft's Eidetic Memory",
+      "count": 1
+    },
+    {
+      "name": "Retraction Helix",
+      "count": 4
+    },
+    {
+      "name": "Rona, Herald of Invasion",
+      "count": 4
+    },
+    {
+      "name": "Sea Gate Restoration",
+      "count": 3
+    },
+    {
+      "name": "Sewer-veillance Cam",
+      "count": 3
+    },
+    {
+      "name": "Stock Up",
+      "count": 4
+    },
+    {
+      "name": "Stormchaser's Talent",
+      "count": 4
+    },
+    {
+      "name": "Thassa's Oracle",
+      "count": 1
+    },
+    {
+      "name": "Thundertrap Trainer",
+      "count": 3
+    },
+    {
+      "name": "Valley Floodcaller",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Narset, Parter of Veils",
+      "count": 2
+    },
+    {
+      "name": "Octopus Form",
+      "count": 2
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 2
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 3
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 3
+    },
+    {
+      "name": "Unable to Scream",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "db16831853f57afc",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 45
+    },
+    "sourceCounts": {
+      "U": 15,
+      "C": 3
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 13
+      },
+      {
+        "name": "Mutavault",
+        "count": 3
+      },
+      {
+        "name": "Otawara, Soaring City",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Sea Gate Restoration"
+}

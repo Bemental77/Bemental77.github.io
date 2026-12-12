@@ -1,0 +1,439 @@
+{
+  "id": "archidekt-8221165",
+  "format": "paupercommander",
+  "name": "Gretchen (by Puzzlebox &  Xrlylyl) | cPDH",
+  "archetype": "Gretchen (by Puzzlebox &  Xrlylyl) | cPDH",
+  "colors": [
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aether Spellbomb",
+    "Arbor Elf",
+    "Arcane Denial",
+    "Archaeomancer",
+    "Blighted Burgeoning",
+    "Blossom Dryad",
+    "Capsize",
+    "Clever Conjurer",
+    "Command Tower",
+    "Compulsive Research",
+    "Counterspell",
+    "Dawn's Reflection",
+    "Daze",
+    "Deprive",
+    "Dispel",
+    "Dispersal Shield",
+    "Dizzy Spell",
+    "Drift of Phantasms",
+    "Echoing Truth",
+    "Fertile Ground",
+    "Freed from the Real",
+    "Galvanic Alchemist",
+    "Gift of Paradise",
+    "Glittering Frost",
+    "Grafted Growth",
+    "Gretchen Titchwillow",
+    "Gush",
+    "High Tide",
+    "Immobilizing Ink",
+    "Impulse",
+    "Juniper Order Druid",
+    "Krosan Restorer",
+    "Ley Druid",
+    "Lignify",
+    "Lórien Revealed",
+    "Market Festival",
+    "Memory Lapse",
+    "Merchant Scroll",
+    "Moment's Peace",
+    "Muddle the Mixture",
+    "Mystic Sanctuary",
+    "Neurok Stealthsuit",
+    "Oboro Breezecaller",
+    "Overgrowth",
+    "Path of Ancestry",
+    "Portent Tracker",
+    "Reclaim",
+    "Rewind",
+    "Rime Tender",
+    "Rimewood Falls",
+    "Sapphire Charm",
+    "Sculptor of Winter",
+    "Shore Up",
+    "Shrine Steward",
+    "Simic Growth Chamber",
+    "Snap",
+    "Snow-Covered Forest",
+    "Snow-Covered Island",
+    "Step Through",
+    "Stone-Seeder Hierophant",
+    "Strider Harness",
+    "Tamiyo's Safekeeping",
+    "Tangled Islet",
+    "Tragic Lesson",
+    "Unwind",
+    "Urban Burgeoning",
+    "Utopia Sprawl",
+    "Vedalken Aethermage",
+    "Verdant Haven",
+    "Vines of Vastwood",
+    "Vizier of Tumbling Sands",
+    "Voyaging Satyr",
+    "Weather the Storm",
+    "Wild Growth"
+  ],
+  "event": "Archidekt",
+  "date": "2025-07-27",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/8221165",
+  "mainboard": [
+    {
+      "name": "Aether Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Arbor Elf",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Blighted Burgeoning",
+      "count": 1
+    },
+    {
+      "name": "Blossom Dryad",
+      "count": 1
+    },
+    {
+      "name": "Capsize",
+      "count": 1
+    },
+    {
+      "name": "Clever Conjurer",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Compulsive Research",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Dawn's Reflection",
+      "count": 1
+    },
+    {
+      "name": "Daze",
+      "count": 1
+    },
+    {
+      "name": "Deprive",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Dispersal Shield",
+      "count": 1
+    },
+    {
+      "name": "Dizzy Spell",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 1
+    },
+    {
+      "name": "Echoing Truth",
+      "count": 1
+    },
+    {
+      "name": "Fertile Ground",
+      "count": 1
+    },
+    {
+      "name": "Freed from the Real",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Alchemist",
+      "count": 1
+    },
+    {
+      "name": "Gift of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Glittering Frost",
+      "count": 1
+    },
+    {
+      "name": "Grafted Growth",
+      "count": 1
+    },
+    {
+      "name": "Gush",
+      "count": 1
+    },
+    {
+      "name": "High Tide",
+      "count": 1
+    },
+    {
+      "name": "Immobilizing Ink",
+      "count": 1
+    },
+    {
+      "name": "Impulse",
+      "count": 1
+    },
+    {
+      "name": "Juniper Order Druid",
+      "count": 1
+    },
+    {
+      "name": "Krosan Restorer",
+      "count": 1
+    },
+    {
+      "name": "Ley Druid",
+      "count": 1
+    },
+    {
+      "name": "Lignify",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Market Festival",
+      "count": 1
+    },
+    {
+      "name": "Memory Lapse",
+      "count": 1
+    },
+    {
+      "name": "Merchant Scroll",
+      "count": 1
+    },
+    {
+      "name": "Moment's Peace",
+      "count": 1
+    },
+    {
+      "name": "Muddle the Mixture",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Neurok Stealthsuit",
+      "count": 1
+    },
+    {
+      "name": "Oboro Breezecaller",
+      "count": 1
+    },
+    {
+      "name": "Overgrowth",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Portent Tracker",
+      "count": 1
+    },
+    {
+      "name": "Reclaim",
+      "count": 1
+    },
+    {
+      "name": "Rewind",
+      "count": 1
+    },
+    {
+      "name": "Rime Tender",
+      "count": 1
+    },
+    {
+      "name": "Rimewood Falls",
+      "count": 1
+    },
+    {
+      "name": "Sapphire Charm",
+      "count": 1
+    },
+    {
+      "name": "Sculptor of Winter",
+      "count": 1
+    },
+    {
+      "name": "Shore Up",
+      "count": 1
+    },
+    {
+      "name": "Shrine Steward",
+      "count": 1
+    },
+    {
+      "name": "Simic Growth Chamber",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Forest",
+      "count": 14
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 14
+    },
+    {
+      "name": "Step Through",
+      "count": 1
+    },
+    {
+      "name": "Stone-Seeder Hierophant",
+      "count": 1
+    },
+    {
+      "name": "Strider Harness",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Tangled Islet",
+      "count": 1
+    },
+    {
+      "name": "Tragic Lesson",
+      "count": 1
+    },
+    {
+      "name": "Unwind",
+      "count": 1
+    },
+    {
+      "name": "Urban Burgeoning",
+      "count": 1
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 1
+    },
+    {
+      "name": "Vedalken Aethermage",
+      "count": 1
+    },
+    {
+      "name": "Verdant Haven",
+      "count": 1
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 1
+    },
+    {
+      "name": "Vizier of Tumbling Sands",
+      "count": 1
+    },
+    {
+      "name": "Voyaging Satyr",
+      "count": 1
+    },
+    {
+      "name": "Weather the Storm",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Gretchen Titchwillow",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Leun"
+  ],
+  "hash": "f451c8fc57e56051",
+  "viewCount": 2299,
+  "manaProfile": {
+    "colors": [
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 29,
+      "U": 41
+    },
+    "sourceCounts": {
+      "U": 18,
+      "G": 17
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Forest",
+        "count": 14
+      },
+      {
+        "name": "Snow-Covered Island",
+        "count": 14
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 73,
+      "totalCardCount": 73,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Gush"
+}

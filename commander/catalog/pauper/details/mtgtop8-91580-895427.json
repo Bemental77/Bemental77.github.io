@@ -1,0 +1,171 @@
+{
+  "id": "mtgtop8-91580-895427",
+  "format": "pauper",
+  "name": "Persistent Petitioners",
+  "archetype": "Persistent Petitioners",
+  "colors": [
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Deglamer",
+    "Faerie Macabre",
+    "Forecasting Fortune Teller",
+    "Forest",
+    "Generous Ent",
+    "Glistener Seer",
+    "Gnaw to the Bone",
+    "Hydroblast",
+    "Island",
+    "Malevolent Rumble",
+    "Masked Vandal",
+    "Moment's Peace",
+    "Mothdust Changeling",
+    "Nature's Claim",
+    "Persistent Petitioners",
+    "Pond Prophet",
+    "Seraph Sanctuary",
+    "Simic Growth Chamber",
+    "Tangled Islet",
+    "Winding Way"
+  ],
+  "event": "Lega Vercelli @ BSA (Vercelli, Italy)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91580&d=895427&f=PAU",
+  "mainboard": [
+    {
+      "name": "Forecasting Fortune Teller",
+      "count": 3
+    },
+    {
+      "name": "Forest",
+      "count": 3
+    },
+    {
+      "name": "Generous Ent",
+      "count": 4
+    },
+    {
+      "name": "Glistener Seer",
+      "count": 4
+    },
+    {
+      "name": "Gnaw to the Bone",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 9
+    },
+    {
+      "name": "Malevolent Rumble",
+      "count": 2
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 4
+    },
+    {
+      "name": "Mothdust Changeling",
+      "count": 4
+    },
+    {
+      "name": "Persistent Petitioners",
+      "count": 10
+    },
+    {
+      "name": "Pond Prophet",
+      "count": 4
+    },
+    {
+      "name": "Seraph Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Simic Growth Chamber",
+      "count": 2
+    },
+    {
+      "name": "Tangled Islet",
+      "count": 2
+    },
+    {
+      "name": "Winding Way",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Deglamer",
+      "count": 2
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 2
+    },
+    {
+      "name": "Hydroblast",
+      "count": 4
+    },
+    {
+      "name": "Moment's Peace",
+      "count": 4
+    },
+    {
+      "name": "Nature's Claim",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "f1e9daa0166b7bc3",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 29,
+      "G": 26
+    },
+    "sourceCounts": {
+      "G": 7,
+      "U": 13,
+      "C": 1
+    },
+    "landCount": 17,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 9
+      },
+      {
+        "name": "Forest",
+        "count": 3
+      },
+      {
+        "name": "Simic Growth Chamber",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 15,
+      "totalCardCount": 15,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Generous Ent"
+}

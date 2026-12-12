@@ -1,0 +1,385 @@
+{
+  "id": "archidekt-3129827",
+  "format": "paupercommander",
+  "name": "Ctd3",
+  "archetype": "Ctd3",
+  "colors": [
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Accelerated Mutation",
+    "Ancient Brontodon",
+    "Annoyed Altisaur",
+    "Arbor Elf",
+    "Blinding Fog",
+    "Boarding Party",
+    "Burn the Accursed",
+    "Chandra's Fury",
+    "Cinder Storm",
+    "Cinderheart Giant",
+    "Crash of Rhinos",
+    "Crashing Drawbridge",
+    "Dread Linnorm",
+    "Duskdale Wurm",
+    "Earth-Cult Elemental",
+    "Eldrazi Devastator",
+    "Elvish Aberration",
+    "Elvish Mystic",
+    "Explosive Impact",
+    "Farideh's Fireball",
+    "Fin-Clade Fugitives",
+    "Fire Diamond",
+    "Flourishing Hunter",
+    "Fog",
+    "Forest",
+    "Frost Bite",
+    "Fyndhorn Elves",
+    "Granitic Titan",
+    "Greater Sandwurm",
+    "Hand of Emrakul",
+    "Hull Breach",
+    "Ilysian Caryatid",
+    "Jungle Weaver",
+    "Lava Axe",
+    "Lava Serpent",
+    "Llanowar Elves",
+    "Maelstrom Colossus",
+    "Marut",
+    "Moss Diamond",
+    "Mountain",
+    "Natural Reclamation",
+    "Nature's Claim",
+    "Nylea's Forerunner",
+    "Oakgnarl Warrior",
+    "Pathbreaker Wurm",
+    "Punish the Enemy",
+    "Ravenous Lindwurm",
+    "Riddle of Lightning",
+    "Sakura-Tribe Elder",
+    "Sarkhan's Catharsis",
+    "Scour from Existence",
+    "Silverback Shaman",
+    "Soul's Might",
+    "Soulbright Flamekin",
+    "Sun-Crowned Hunters",
+    "Svella, Ice Shaper",
+    "Torrent of Fire",
+    "Ulamog's Crusher",
+    "Vigorspore Wurm",
+    "Vitalize",
+    "Walker of the Grove",
+    "Wildheart Invoker",
+    "Wrecking Beast"
+  ],
+  "event": "Archidekt",
+  "date": "2022-08-18",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/3129827",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Accelerated Mutation",
+      "count": 1
+    },
+    {
+      "name": "Ancient Brontodon",
+      "count": 1
+    },
+    {
+      "name": "Annoyed Altisaur",
+      "count": 1
+    },
+    {
+      "name": "Arbor Elf",
+      "count": 1
+    },
+    {
+      "name": "Blinding Fog",
+      "count": 1
+    },
+    {
+      "name": "Boarding Party",
+      "count": 1
+    },
+    {
+      "name": "Burn the Accursed",
+      "count": 1
+    },
+    {
+      "name": "Chandra's Fury",
+      "count": 1
+    },
+    {
+      "name": "Cinder Storm",
+      "count": 1
+    },
+    {
+      "name": "Cinderheart Giant",
+      "count": 1
+    },
+    {
+      "name": "Crash of Rhinos",
+      "count": 1
+    },
+    {
+      "name": "Crashing Drawbridge",
+      "count": 1
+    },
+    {
+      "name": "Dread Linnorm",
+      "count": 1
+    },
+    {
+      "name": "Duskdale Wurm",
+      "count": 1
+    },
+    {
+      "name": "Earth-Cult Elemental",
+      "count": 1
+    },
+    {
+      "name": "Eldrazi Devastator",
+      "count": 1
+    },
+    {
+      "name": "Elvish Aberration",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Explosive Impact",
+      "count": 1
+    },
+    {
+      "name": "Farideh's Fireball",
+      "count": 1
+    },
+    {
+      "name": "Fin-Clade Fugitives",
+      "count": 1
+    },
+    {
+      "name": "Fire Diamond",
+      "count": 1
+    },
+    {
+      "name": "Flourishing Hunter",
+      "count": 1
+    },
+    {
+      "name": "Fog",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 23
+    },
+    {
+      "name": "Frost Bite",
+      "count": 1
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 1
+    },
+    {
+      "name": "Granitic Titan",
+      "count": 1
+    },
+    {
+      "name": "Greater Sandwurm",
+      "count": 1
+    },
+    {
+      "name": "Hand of Emrakul",
+      "count": 1
+    },
+    {
+      "name": "Hull Breach",
+      "count": 1
+    },
+    {
+      "name": "Ilysian Caryatid",
+      "count": 1
+    },
+    {
+      "name": "Jungle Weaver",
+      "count": 1
+    },
+    {
+      "name": "Lava Axe",
+      "count": 1
+    },
+    {
+      "name": "Lava Serpent",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Maelstrom Colossus",
+      "count": 1
+    },
+    {
+      "name": "Marut",
+      "count": 1
+    },
+    {
+      "name": "Moss Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 15
+    },
+    {
+      "name": "Natural Reclamation",
+      "count": 1
+    },
+    {
+      "name": "Nature's Claim",
+      "count": 1
+    },
+    {
+      "name": "Nylea's Forerunner",
+      "count": 1
+    },
+    {
+      "name": "Oakgnarl Warrior",
+      "count": 1
+    },
+    {
+      "name": "Pathbreaker Wurm",
+      "count": 1
+    },
+    {
+      "name": "Punish the Enemy",
+      "count": 1
+    },
+    {
+      "name": "Ravenous Lindwurm",
+      "count": 1
+    },
+    {
+      "name": "Riddle of Lightning",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Sarkhan's Catharsis",
+      "count": 1
+    },
+    {
+      "name": "Scour from Existence",
+      "count": 1
+    },
+    {
+      "name": "Silverback Shaman",
+      "count": 1
+    },
+    {
+      "name": "Soul's Might",
+      "count": 1
+    },
+    {
+      "name": "Soulbright Flamekin",
+      "count": 1
+    },
+    {
+      "name": "Sun-Crowned Hunters",
+      "count": 1
+    },
+    {
+      "name": "Torrent of Fire",
+      "count": 1
+    },
+    {
+      "name": "Ulamog's Crusher",
+      "count": 1
+    },
+    {
+      "name": "Vigorspore Wurm",
+      "count": 1
+    },
+    {
+      "name": "Vitalize",
+      "count": 1
+    },
+    {
+      "name": "Walker of the Grove",
+      "count": 1
+    },
+    {
+      "name": "Wildheart Invoker",
+      "count": 1
+    },
+    {
+      "name": "Wrecking Beast",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Svella, Ice Shaper",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by catman1132000"
+  ],
+  "hash": "3495164de32cb202",
+  "viewCount": 1614,
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 27,
+      "G": 49
+    },
+    "sourceCounts": {
+      "G": 23,
+      "R": 15
+    },
+    "landCount": 38,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 23
+      },
+      {
+        "name": "Mountain",
+        "count": 15
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 63,
+      "totalCardCount": 63,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Hand of Emrakul"
+}

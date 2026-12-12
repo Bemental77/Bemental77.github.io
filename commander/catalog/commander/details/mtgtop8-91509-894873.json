@@ -1,0 +1,575 @@
+{
+  "id": "mtgtop8-91509-894873",
+  "format": "commander",
+  "name": "Dargo + Sidar Kondo of Jamuraa",
+  "archetype": "Dargo + Sidar Kondo of Jamuraa",
+  "colors": [
+    "C",
+    "G",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Academy Rector",
+    "Altar of Dementia",
+    "Ancient Den",
+    "Ancient Tomb",
+    "Arid Mesa",
+    "Avacyn's Pilgrim",
+    "Badgermole Cub",
+    "Birds of Paradise",
+    "Birgi, God of Storytelling",
+    "Bloodstained Mire",
+    "Chord of Calling",
+    "Chrome Mox",
+    "City of Brass",
+    "City of Traitors",
+    "Command Tower",
+    "Crop Rotation",
+    "Crystal Vein",
+    "Dargo, the Shipwrecker",
+    "Dark-Dweller Oracle",
+    "Dryad Arbor",
+    "Earthcraft",
+    "Eldritch Evolution",
+    "Elvish Spirit Guide",
+    "Enlightened Tutor",
+    "Esper Sentinel",
+    "Finale of Devastation",
+    "Forest",
+    "Formidable Speaker",
+    "Gaea's Cradle",
+    "Gamble",
+    "Gemstone Caverns",
+    "Gilded Goose",
+    "Goblin Bombardment",
+    "Great Furnace",
+    "Greater Good",
+    "Green Sun's Zenith",
+    "Grim Monolith",
+    "Gwenna, Eyes of Gaea",
+    "Hexing Squelcher",
+    "Hope of Ghirapur",
+    "Imperial Recruiter",
+    "Infernal Plunge",
+    "Jennifer Walters",
+    "Karmic Guide",
+    "Kiki-Jiki, Mirror Breaker",
+    "Life's Legacy",
+    "Lion's Eye Diamond",
+    "Lotus Petal",
+    "Mana Confluence",
+    "Mana Vault",
+    "Marsh Flats",
+    "Metamorphosis",
+    "Misty Rainforest",
+    "Mountain",
+    "Mox Amber",
+    "Mox Diamond",
+    "Mox Opal",
+    "Natural Order",
+    "Nature's Rhythm",
+    "Orcish Lumberjack",
+    "Orim's Chant",
+    "Pattern of Rebirth",
+    "Phyrexian Dreadnought",
+    "Plateau",
+    "Prized Statue",
+    "Protean Hulk",
+    "Pyroblast",
+    "Ragavan, Nimble Pilferer",
+    "Red Elemental Blast",
+    "Relic of Legends",
+    "Rite of Flame",
+    "Savannah",
+    "Scalding Tarn",
+    "Scorched Rusalka",
+    "Sidar Kondo of Jamuraa",
+    "Silence",
+    "Simian Spirit Guide",
+    "Skirk Prospector",
+    "Sol Ring",
+    "Spider Manifestation",
+    "Starting Town",
+    "Strike It Rich",
+    "Summoner's Pact",
+    "Sylvan Safekeeper",
+    "Taiga",
+    "The Last Agni Kai",
+    "The Queen of Dale",
+    "Tinder Wall",
+    "Torch Courier",
+    "Tree of Tales",
+    "Underworld Breach",
+    "Verdant Catacombs",
+    "Veteran Explorer",
+    "Vexing Bauble",
+    "Voice of Victory",
+    "Wild Cantor",
+    "Wild Growth",
+    "Windswept Heath",
+    "Wooded Foothills",
+    "Worldly Tutor"
+  ],
+  "event": "Cardart Monthly September: Mox Diamond - Bay Area cEDH @ CardArt (Sunnyvale, CA)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91509&d=894873&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Academy Rector",
+      "count": 1
+    },
+    {
+      "name": "Altar of Dementia",
+      "count": 1
+    },
+    {
+      "name": "Ancient Den",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 1
+    },
+    {
+      "name": "Avacyn's Pilgrim",
+      "count": 1
+    },
+    {
+      "name": "Badgermole Cub",
+      "count": 1
+    },
+    {
+      "name": "Birds of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Birgi, God of Storytelling",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 1
+    },
+    {
+      "name": "Chord of Calling",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "City of Brass",
+      "count": 1
+    },
+    {
+      "name": "City of Traitors",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 1
+    },
+    {
+      "name": "Crystal Vein",
+      "count": 1
+    },
+    {
+      "name": "Dark-Dweller Oracle",
+      "count": 1
+    },
+    {
+      "name": "Dryad Arbor",
+      "count": 1
+    },
+    {
+      "name": "Earthcraft",
+      "count": 1
+    },
+    {
+      "name": "Eldritch Evolution",
+      "count": 1
+    },
+    {
+      "name": "Elvish Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Enlightened Tutor",
+      "count": 1
+    },
+    {
+      "name": "Esper Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Finale of Devastation",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Cradle",
+      "count": 1
+    },
+    {
+      "name": "Gamble",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Gilded Goose",
+      "count": 1
+    },
+    {
+      "name": "Goblin Bombardment",
+      "count": 1
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "Greater Good",
+      "count": 1
+    },
+    {
+      "name": "Green Sun's Zenith",
+      "count": 1
+    },
+    {
+      "name": "Grim Monolith",
+      "count": 1
+    },
+    {
+      "name": "Gwenna, Eyes of Gaea",
+      "count": 1
+    },
+    {
+      "name": "Hexing Squelcher",
+      "count": 1
+    },
+    {
+      "name": "Hope of Ghirapur",
+      "count": 1
+    },
+    {
+      "name": "Imperial Recruiter",
+      "count": 1
+    },
+    {
+      "name": "Infernal Plunge",
+      "count": 1
+    },
+    {
+      "name": "Jennifer Walters",
+      "count": 1
+    },
+    {
+      "name": "Karmic Guide",
+      "count": 1
+    },
+    {
+      "name": "Kiki-Jiki, Mirror Breaker",
+      "count": 1
+    },
+    {
+      "name": "Life's Legacy",
+      "count": 1
+    },
+    {
+      "name": "Lion's Eye Diamond",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mana Confluence",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Metamorphosis",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Mox Amber",
+      "count": 1
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 1
+    },
+    {
+      "name": "Natural Order",
+      "count": 1
+    },
+    {
+      "name": "Nature's Rhythm",
+      "count": 1
+    },
+    {
+      "name": "Orcish Lumberjack",
+      "count": 1
+    },
+    {
+      "name": "Orim's Chant",
+      "count": 1
+    },
+    {
+      "name": "Pattern of Rebirth",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Dreadnought",
+      "count": 1
+    },
+    {
+      "name": "Plateau",
+      "count": 1
+    },
+    {
+      "name": "Prized Statue",
+      "count": 1
+    },
+    {
+      "name": "Protean Hulk",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 1
+    },
+    {
+      "name": "Ragavan, Nimble Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Relic of Legends",
+      "count": 1
+    },
+    {
+      "name": "Rite of Flame",
+      "count": 1
+    },
+    {
+      "name": "Savannah",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Scorched Rusalka",
+      "count": 1
+    },
+    {
+      "name": "Silence",
+      "count": 1
+    },
+    {
+      "name": "Simian Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Skirk Prospector",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Spider Manifestation",
+      "count": 1
+    },
+    {
+      "name": "Starting Town",
+      "count": 1
+    },
+    {
+      "name": "Strike It Rich",
+      "count": 1
+    },
+    {
+      "name": "Summoner's Pact",
+      "count": 1
+    },
+    {
+      "name": "Sylvan Safekeeper",
+      "count": 1
+    },
+    {
+      "name": "Taiga",
+      "count": 1
+    },
+    {
+      "name": "The Last Agni Kai",
+      "count": 1
+    },
+    {
+      "name": "The Queen of Dale",
+      "count": 1
+    },
+    {
+      "name": "Tinder Wall",
+      "count": 1
+    },
+    {
+      "name": "Torch Courier",
+      "count": 1
+    },
+    {
+      "name": "Tree of Tales",
+      "count": 1
+    },
+    {
+      "name": "Underworld Breach",
+      "count": 1
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 1
+    },
+    {
+      "name": "Veteran Explorer",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 1
+    },
+    {
+      "name": "Wild Cantor",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 1
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 1
+    },
+    {
+      "name": "Worldly Tutor",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Dargo, the Shipwrecker",
+      "count": 1
+    },
+    {
+      "name": "Sidar Kondo of Jamuraa",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "b3e0f91c58309882",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 10,
+      "G": 35,
+      "R": 24
+    },
+    "sourceCounts": {
+      "W": 3,
+      "C": 3,
+      "G": 6,
+      "R": 4
+    },
+    "landCount": 26,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Den",
+        "count": 1
+      },
+      {
+        "name": "Ancient Tomb",
+        "count": 1
+      },
+      {
+        "name": "Arid Mesa",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 98,
+      "totalCardCount": 98,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Protean Hulk"
+}

@@ -1,0 +1,234 @@
+{
+  "id": "mtgtop8-89807-881561",
+  "format": "pioneer",
+  "name": "Dimir Control",
+  "archetype": "Dimir Control",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Archfiend of the Dross",
+    "Bitter Triumph",
+    "Black Widow, Super Spy",
+    "Change the Equation",
+    "Clearwater Pathway",
+    "Darkslick Shores",
+    "Day of Black Sun",
+    "Duress",
+    "Emeritus of Ideation",
+    "Fatal Push",
+    "Go for the Throat",
+    "Gollum, Riddle Master",
+    "Graveyard Trespasser",
+    "Hive of the Eye Tyrant",
+    "Island",
+    "Kaito, Bane of Nightmares",
+    "Mutavault",
+    "Mystical Dispute",
+    "Otawara, Soaring City",
+    "Requiting Hex",
+    "Shipwreck Marsh",
+    "Soul-Guide Lantern",
+    "Swamp",
+    "Takenuma, Abandoned Mire",
+    "Tale's End",
+    "Thoughtseize",
+    "Underground River",
+    "Unholy Annex / Ritual Chamber",
+    "Unlicensed Hearse",
+    "Urborg, Tomb of Yawgmoth",
+    "Watery Grave"
+  ],
+  "event": "Summer Sun's Zenith Qualifier @ TC (Tokyo, Japan)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89807&d=881561&f=PI",
+  "mainboard": [
+    {
+      "name": "Archfiend of the Dross",
+      "count": 4
+    },
+    {
+      "name": "Bitter Triumph",
+      "count": 2
+    },
+    {
+      "name": "Black Widow, Super Spy",
+      "count": 4
+    },
+    {
+      "name": "Change the Equation",
+      "count": 2
+    },
+    {
+      "name": "Clearwater Pathway",
+      "count": 2
+    },
+    {
+      "name": "Darkslick Shores",
+      "count": 4
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Emeritus of Ideation",
+      "count": 1
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 2
+    },
+    {
+      "name": "Gollum, Riddle Master",
+      "count": 2
+    },
+    {
+      "name": "Graveyard Trespasser",
+      "count": 3
+    },
+    {
+      "name": "Hive of the Eye Tyrant",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Mutavault",
+      "count": 4
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 1
+    },
+    {
+      "name": "Shipwreck Marsh",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 2
+    },
+    {
+      "name": "Takenuma, Abandoned Mire",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Underground River",
+      "count": 3
+    },
+    {
+      "name": "Unholy Annex / Ritual Chamber",
+      "count": 4
+    },
+    {
+      "name": "Urborg, Tomb of Yawgmoth",
+      "count": 1
+    },
+    {
+      "name": "Watery Grave",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Change the Equation",
+      "count": 2
+    },
+    {
+      "name": "Day of Black Sun",
+      "count": 2
+    },
+    {
+      "name": "Emeritus of Ideation",
+      "count": 1
+    },
+    {
+      "name": "Kaito, Bane of Nightmares",
+      "count": 2
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 3
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    },
+    {
+      "name": "Tale's End",
+      "count": 1
+    },
+    {
+      "name": "Unlicensed Hearse",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "f11e3c2a41e4a3d2",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 44,
+      "U": 5
+    },
+    "sourceCounts": {
+      "B": 16,
+      "U": 13,
+      "C": 4
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Darkslick Shores",
+        "count": 4
+      },
+      {
+        "name": "Mutavault",
+        "count": 4
+      },
+      {
+        "name": "Watery Grave",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-card-artifact+local-scryfall-bulk",
+      "resolvedCardCount": 25,
+      "totalCardCount": 25,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Emeritus of Ideation"
+}

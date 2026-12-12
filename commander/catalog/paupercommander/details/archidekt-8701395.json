@@ -1,0 +1,386 @@
+{
+  "id": "archidekt-8701395",
+  "format": "paupercommander",
+  "name": "Bloomburrow Selesnya Home Guard PEDH",
+  "archetype": "Bloomburrow Selesnya Home Guard PEDH",
+  "colors": [
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Adventurous Impulse",
+    "Ankle Biter",
+    "Arachnus Web",
+    "Arrest",
+    "Bakersbane Duo",
+    "Banishing Light",
+    "Barkform Harvester",
+    "Bumbleflower's Sharepot",
+    "Burrowguard Mentor",
+    "Cache Grab",
+    "Carrot Cake",
+    "Deadly Recluse",
+    "Death-Hood Cobra",
+    "Druid of the Spade",
+    "Druidic Ritual",
+    "Escape from Orthanc",
+    "Explore",
+    "Fang of Shigeki",
+    "Fertilid's Favor",
+    "Forest",
+    "Giant Growth",
+    "Gift of Paradise",
+    "Head of the Homestead",
+    "Helica Glider",
+    "High Stride",
+    "Intrepid Rabbit",
+    "Jade Avenger",
+    "Lay of the Land",
+    "Leafkin Druid",
+    "Lifecreed Duo",
+    "Marble Diamond",
+    "Might of the Masses",
+    "Moss Diamond",
+    "Natural Obsolescence",
+    "Naturalize",
+    "Nature's Chant",
+    "Nettle Guard",
+    "Nimble Mongoose",
+    "Nylea's Presence",
+    "Pause for Reflection",
+    "Pierce the Sky",
+    "Pileated Provisioner",
+    "Placid Rottentail",
+    "Plains",
+    "Plummet",
+    "Rabbit Response",
+    "Reach for the Sky",
+    "Return to Nature",
+    "Rust-Shield Rampager",
+    "Sheltering Boughs",
+    "Sonar Strike",
+    "Stickytongue Sentinel",
+    "Sunshower Druid",
+    "Talons of Wildwood",
+    "They Went This Way",
+    "Thistledown Players",
+    "Three Tree Mascot",
+    "Three Tree Rootweaver",
+    "Thrive",
+    "Treeguard Duo",
+    "Treetop Sentries",
+    "Vengeant Earth",
+    "Warren Elder",
+    "Wax-Wane Witness"
+  ],
+  "event": "Archidekt",
+  "date": "2026-06-03",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/8701395",
+  "mainboard": [
+    {
+      "name": "Adventurous Impulse",
+      "count": 1
+    },
+    {
+      "name": "Ankle Biter",
+      "count": 1
+    },
+    {
+      "name": "Arachnus Web",
+      "count": 1
+    },
+    {
+      "name": "Arrest",
+      "count": 1
+    },
+    {
+      "name": "Bakersbane Duo",
+      "count": 1
+    },
+    {
+      "name": "Banishing Light",
+      "count": 1
+    },
+    {
+      "name": "Barkform Harvester",
+      "count": 1
+    },
+    {
+      "name": "Bumbleflower's Sharepot",
+      "count": 1
+    },
+    {
+      "name": "Cache Grab",
+      "count": 1
+    },
+    {
+      "name": "Carrot Cake",
+      "count": 1
+    },
+    {
+      "name": "Deadly Recluse",
+      "count": 1
+    },
+    {
+      "name": "Death-Hood Cobra",
+      "count": 1
+    },
+    {
+      "name": "Druid of the Spade",
+      "count": 1
+    },
+    {
+      "name": "Druidic Ritual",
+      "count": 1
+    },
+    {
+      "name": "Escape from Orthanc",
+      "count": 1
+    },
+    {
+      "name": "Explore",
+      "count": 1
+    },
+    {
+      "name": "Fang of Shigeki",
+      "count": 1
+    },
+    {
+      "name": "Fertilid's Favor",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 19
+    },
+    {
+      "name": "Giant Growth",
+      "count": 1
+    },
+    {
+      "name": "Gift of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Head of the Homestead",
+      "count": 1
+    },
+    {
+      "name": "Helica Glider",
+      "count": 1
+    },
+    {
+      "name": "High Stride",
+      "count": 1
+    },
+    {
+      "name": "Intrepid Rabbit",
+      "count": 1
+    },
+    {
+      "name": "Jade Avenger",
+      "count": 1
+    },
+    {
+      "name": "Lay of the Land",
+      "count": 1
+    },
+    {
+      "name": "Leafkin Druid",
+      "count": 1
+    },
+    {
+      "name": "Lifecreed Duo",
+      "count": 1
+    },
+    {
+      "name": "Marble Diamond",
+      "count": 1
+    },
+    {
+      "name": "Might of the Masses",
+      "count": 1
+    },
+    {
+      "name": "Moss Diamond",
+      "count": 1
+    },
+    {
+      "name": "Natural Obsolescence",
+      "count": 1
+    },
+    {
+      "name": "Naturalize",
+      "count": 1
+    },
+    {
+      "name": "Nature's Chant",
+      "count": 1
+    },
+    {
+      "name": "Nettle Guard",
+      "count": 1
+    },
+    {
+      "name": "Nimble Mongoose",
+      "count": 1
+    },
+    {
+      "name": "Nylea's Presence",
+      "count": 1
+    },
+    {
+      "name": "Pause for Reflection",
+      "count": 1
+    },
+    {
+      "name": "Pierce the Sky",
+      "count": 1
+    },
+    {
+      "name": "Pileated Provisioner",
+      "count": 1
+    },
+    {
+      "name": "Placid Rottentail",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 19
+    },
+    {
+      "name": "Plummet",
+      "count": 1
+    },
+    {
+      "name": "Rabbit Response",
+      "count": 1
+    },
+    {
+      "name": "Reach for the Sky",
+      "count": 1
+    },
+    {
+      "name": "Return to Nature",
+      "count": 1
+    },
+    {
+      "name": "Rust-Shield Rampager",
+      "count": 1
+    },
+    {
+      "name": "Sheltering Boughs",
+      "count": 1
+    },
+    {
+      "name": "Sonar Strike",
+      "count": 1
+    },
+    {
+      "name": "Stickytongue Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Sunshower Druid",
+      "count": 1
+    },
+    {
+      "name": "Talons of Wildwood",
+      "count": 1
+    },
+    {
+      "name": "They Went This Way",
+      "count": 1
+    },
+    {
+      "name": "Thistledown Players",
+      "count": 1
+    },
+    {
+      "name": "Three Tree Mascot",
+      "count": 1
+    },
+    {
+      "name": "Three Tree Rootweaver",
+      "count": 1
+    },
+    {
+      "name": "Thrive",
+      "count": 1
+    },
+    {
+      "name": "Treeguard Duo",
+      "count": 1
+    },
+    {
+      "name": "Treetop Sentries",
+      "count": 1
+    },
+    {
+      "name": "Vengeant Earth",
+      "count": 1
+    },
+    {
+      "name": "Warren Elder",
+      "count": 1
+    },
+    {
+      "name": "Wax-Wane Witness",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Burrowguard Mentor",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by CopperNickel"
+  ],
+  "hash": "a27f21fa38ab20d1",
+  "viewCount": 1032,
+  "manaProfile": {
+    "colors": [
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 43,
+      "W": 18
+    },
+    "sourceCounts": {
+      "G": 19,
+      "W": 19
+    },
+    "landCount": 38,
+    "predominantColors": [
+      "G",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 19
+      },
+      {
+        "name": "Plains",
+        "count": 19
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 63,
+      "totalCardCount": 63,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Head of the Homestead"
+}

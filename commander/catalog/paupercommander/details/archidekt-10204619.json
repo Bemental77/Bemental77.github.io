@@ -1,0 +1,418 @@
+{
+  "id": "archidekt-10204619",
+  "format": "paupercommander",
+  "name": "Kreat PDH",
+  "archetype": "Kreat PDH",
+  "colors": [
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Akki Blizzard-Herder",
+    "Akki Drillmaster",
+    "Arcane Signet",
+    "Battle Hymn",
+    "Battle-Scarred Goblin",
+    "Beetleback Chief",
+    "Big Score",
+    "Brightstone Ritual",
+    "Caterwauling Boggart",
+    "Chimney Rabble",
+    "Darksteel Citadel",
+    "Dragon Fodder",
+    "Empty the Warrens",
+    "Experimental Synthesizer",
+    "Fanatical Firebrand",
+    "Foundry Street Denizen",
+    "Furious Assault",
+    "General Kreat, the Boltbringer",
+    "Goblin Battle Jester",
+    "Goblin Bushwhacker",
+    "Goblin Caves",
+    "Goblin Chirurgeon",
+    "Goblin Gathering",
+    "Goblin General",
+    "Goblin Grenade",
+    "Goblin Instigator",
+    "Goblin Javelineer",
+    "Goblin Lookout",
+    "Goblin Matron",
+    "Goblin Motivator",
+    "Goblin Racketeer",
+    "Goblin Striker",
+    "Goblin Surprise",
+    "Goblin Tomb Raider",
+    "Goblin Vandal",
+    "Goblin War Drums",
+    "Goblin War Party",
+    "Goblin War Strike",
+    "Great Furnace",
+    "Hobgoblin Captain",
+    "Hordeling Outburst",
+    "Impact Tremors",
+    "Impulsive Pilferer",
+    "Krenko's Command",
+    "Kuldotha Rebirth",
+    "Kyren Sniper",
+    "Lightning Bolt",
+    "Mardu Scout",
+    "Massive Raid",
+    "Mob Justice",
+    "Mogg War Marshal",
+    "Molten Gatekeeper",
+    "Mountain",
+    "Outnumber",
+    "Path of Ancestry",
+    "Raging Goblin",
+    "Raid Bombardment",
+    "Reckless Lackey",
+    "Redcap Thief",
+    "Sarpadian Simulacrum",
+    "Seize the Spoils",
+    "Skirk Prospector",
+    "Skoa, Embermage",
+    "Spear Spewer",
+    "Springleaf Drum",
+    "Stadium Vendors",
+    "Subterranean Scout",
+    "Swarming Goblins",
+    "Tin Street Dodger",
+    "Torch Courier"
+  ],
+  "event": "Archidekt",
+  "date": "2024-11-23",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/10204619",
+  "mainboard": [
+    {
+      "name": "Akki Blizzard-Herder",
+      "count": 1
+    },
+    {
+      "name": "Akki Drillmaster",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Battle Hymn",
+      "count": 1
+    },
+    {
+      "name": "Battle-Scarred Goblin",
+      "count": 1
+    },
+    {
+      "name": "Beetleback Chief",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Brightstone Ritual",
+      "count": 1
+    },
+    {
+      "name": "Caterwauling Boggart",
+      "count": 1
+    },
+    {
+      "name": "Chimney Rabble",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Dragon Fodder",
+      "count": 1
+    },
+    {
+      "name": "Empty the Warrens",
+      "count": 1
+    },
+    {
+      "name": "Experimental Synthesizer",
+      "count": 1
+    },
+    {
+      "name": "Fanatical Firebrand",
+      "count": 1
+    },
+    {
+      "name": "Foundry Street Denizen",
+      "count": 1
+    },
+    {
+      "name": "Furious Assault",
+      "count": 1
+    },
+    {
+      "name": "Goblin Battle Jester",
+      "count": 1
+    },
+    {
+      "name": "Goblin Bushwhacker",
+      "count": 1
+    },
+    {
+      "name": "Goblin Caves",
+      "count": 1
+    },
+    {
+      "name": "Goblin Chirurgeon",
+      "count": 1
+    },
+    {
+      "name": "Goblin Gathering",
+      "count": 1
+    },
+    {
+      "name": "Goblin General",
+      "count": 1
+    },
+    {
+      "name": "Goblin Grenade",
+      "count": 1
+    },
+    {
+      "name": "Goblin Instigator",
+      "count": 1
+    },
+    {
+      "name": "Goblin Javelineer",
+      "count": 1
+    },
+    {
+      "name": "Goblin Lookout",
+      "count": 1
+    },
+    {
+      "name": "Goblin Matron",
+      "count": 1
+    },
+    {
+      "name": "Goblin Motivator",
+      "count": 1
+    },
+    {
+      "name": "Goblin Racketeer",
+      "count": 1
+    },
+    {
+      "name": "Goblin Striker",
+      "count": 1
+    },
+    {
+      "name": "Goblin Surprise",
+      "count": 1
+    },
+    {
+      "name": "Goblin Tomb Raider",
+      "count": 1
+    },
+    {
+      "name": "Goblin Vandal",
+      "count": 1
+    },
+    {
+      "name": "Goblin War Drums",
+      "count": 1
+    },
+    {
+      "name": "Goblin War Party",
+      "count": 1
+    },
+    {
+      "name": "Goblin War Strike",
+      "count": 1
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "Hobgoblin Captain",
+      "count": 1
+    },
+    {
+      "name": "Hordeling Outburst",
+      "count": 1
+    },
+    {
+      "name": "Impact Tremors",
+      "count": 1
+    },
+    {
+      "name": "Impulsive Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Krenko's Command",
+      "count": 1
+    },
+    {
+      "name": "Kuldotha Rebirth",
+      "count": 1
+    },
+    {
+      "name": "Kyren Sniper",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Mardu Scout",
+      "count": 1
+    },
+    {
+      "name": "Massive Raid",
+      "count": 1
+    },
+    {
+      "name": "Mob Justice",
+      "count": 1
+    },
+    {
+      "name": "Mogg War Marshal",
+      "count": 1
+    },
+    {
+      "name": "Molten Gatekeeper",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 31
+    },
+    {
+      "name": "Outnumber",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Raging Goblin",
+      "count": 1
+    },
+    {
+      "name": "Raid Bombardment",
+      "count": 1
+    },
+    {
+      "name": "Reckless Lackey",
+      "count": 1
+    },
+    {
+      "name": "Redcap Thief",
+      "count": 1
+    },
+    {
+      "name": "Sarpadian Simulacrum",
+      "count": 1
+    },
+    {
+      "name": "Seize the Spoils",
+      "count": 1
+    },
+    {
+      "name": "Skirk Prospector",
+      "count": 1
+    },
+    {
+      "name": "Skoa, Embermage",
+      "count": 1
+    },
+    {
+      "name": "Spear Spewer",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Stadium Vendors",
+      "count": 1
+    },
+    {
+      "name": "Subterranean Scout",
+      "count": 1
+    },
+    {
+      "name": "Swarming Goblins",
+      "count": 1
+    },
+    {
+      "name": "Tin Street Dodger",
+      "count": 1
+    },
+    {
+      "name": "Torch Courier",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "General Kreat, the Boltbringer",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by bane1138"
+  ],
+  "hash": "6ca27fb8fcafa330",
+  "viewCount": 956,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 70
+    },
+    "sourceCounts": {
+      "C": 1,
+      "R": 32
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 31
+      },
+      {
+        "name": "Darksteel Citadel",
+        "count": 1
+      },
+      {
+        "name": "Great Furnace",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 69,
+      "totalCardCount": 69,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Skoa, Embermage"
+}

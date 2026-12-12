@@ -1,0 +1,504 @@
+{
+  "id": "archidekt-9782896",
+  "format": "paupercommander",
+  "name": "Diggin' Up Hatchets",
+  "archetype": "Diggin' Up Hatchets",
+  "colors": [
+    "B",
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Accursed Marauder",
+    "Akawalli, the Seething Tower",
+    "Another Chance",
+    "Ash Barrens",
+    "Audacious Thief",
+    "Balamb T-Rexaur",
+    "Barren Moor",
+    "Blanchwood Prowler",
+    "Broken Fall",
+    "Broodrage Mycoid",
+    "Casting of Bones",
+    "Caustic Caterpillar",
+    "Circle of the Land Druid",
+    "Colossal Badger",
+    "Command Tower",
+    "Cradle of the Accursed",
+    "Crawl from the Cellar",
+    "Crawling Infestation",
+    "Crippling Fatigue",
+    "Crow of Dark Tidings",
+    "Daggerfang Duo",
+    "Darkmoss Bridge",
+    "Deathcap Marionette",
+    "Desert of the Glorified",
+    "Desert of the Indomitable",
+    "Diresight",
+    "Dreg Mangler",
+    "Drown in Filth",
+    "Eccentric Farmer",
+    "Elves of Deep Shadow",
+    "Evolving Wilds",
+    "Exhume",
+    "Fleshbag Marauder",
+    "Forest",
+    "Fungal Fortitude",
+    "Fyndhorn Elves",
+    "Generous Ent",
+    "Gift of the Deity",
+    "Glowspore Shaman",
+    "Golgari Brownscale",
+    "Golgari Guildgate",
+    "Golgari Rot Farm",
+    "Golgari Signet",
+    "Gray Merchant of Asphodel",
+    "Gray Slaad",
+    "Greater Mossdog",
+    "Haunted Cloak",
+    "Haunted Mire",
+    "Jungle Hollow",
+    "Malamet Veteran",
+    "Mire Triton",
+    "Moldervine Cloak",
+    "Moment's Peace",
+    "Pestilence",
+    "Rancor",
+    "Retrofitted Transmogrant",
+    "Rhizome Lurcher",
+    "Riveteers Overlook",
+    "Rubblebelt Maverick",
+    "Sakura-Tribe Elder",
+    "Satyr Wayfinder",
+    "Scion of Halaster",
+    "Screaming Phantom",
+    "Seal of Primordium",
+    "Sewer Shambler",
+    "Shambling Shell",
+    "Shard of Broken Glass",
+    "Slitherhead",
+    "Sluiceway Scorpion",
+    "Songs of the Damned",
+    "Spore Frog",
+    "Springbloom Druid",
+    "Stinkweed Imp",
+    "Street Wraith",
+    "Swamp",
+    "Terramorphic Expanse",
+    "Thorn of the Black Rose",
+    "Tithing Blade",
+    "Tranquil Thicket",
+    "Troll of Khazad-dûm",
+    "Undergrowth Scavenger",
+    "Unseal the Necropolis",
+    "Vampiric Link",
+    "Whispersilk Cloak",
+    "Woodland Chasm",
+    "Wrap in Vigor"
+  ],
+  "event": "Archidekt",
+  "date": "2026-10-10",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/9782896",
+  "mainboard": [
+    {
+      "name": "Accursed Marauder",
+      "count": 1
+    },
+    {
+      "name": "Another Chance",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Audacious Thief",
+      "count": 1
+    },
+    {
+      "name": "Balamb T-Rexaur",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Blanchwood Prowler",
+      "count": 1
+    },
+    {
+      "name": "Broken Fall",
+      "count": 1
+    },
+    {
+      "name": "Broodrage Mycoid",
+      "count": 1
+    },
+    {
+      "name": "Casting of Bones",
+      "count": 1
+    },
+    {
+      "name": "Caustic Caterpillar",
+      "count": 1
+    },
+    {
+      "name": "Circle of the Land Druid",
+      "count": 1
+    },
+    {
+      "name": "Colossal Badger",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Cradle of the Accursed",
+      "count": 1
+    },
+    {
+      "name": "Crawl from the Cellar",
+      "count": 1
+    },
+    {
+      "name": "Crawling Infestation",
+      "count": 1
+    },
+    {
+      "name": "Crippling Fatigue",
+      "count": 1
+    },
+    {
+      "name": "Crow of Dark Tidings",
+      "count": 1
+    },
+    {
+      "name": "Daggerfang Duo",
+      "count": 1
+    },
+    {
+      "name": "Darkmoss Bridge",
+      "count": 1
+    },
+    {
+      "name": "Deathcap Marionette",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Glorified",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Indomitable",
+      "count": 1
+    },
+    {
+      "name": "Diresight",
+      "count": 1
+    },
+    {
+      "name": "Dreg Mangler",
+      "count": 1
+    },
+    {
+      "name": "Drown in Filth",
+      "count": 1
+    },
+    {
+      "name": "Eccentric Farmer",
+      "count": 1
+    },
+    {
+      "name": "Elves of Deep Shadow",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Exhume",
+      "count": 1
+    },
+    {
+      "name": "Fleshbag Marauder",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 6
+    },
+    {
+      "name": "Fungal Fortitude",
+      "count": 1
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 1
+    },
+    {
+      "name": "Generous Ent",
+      "count": 1
+    },
+    {
+      "name": "Gift of the Deity",
+      "count": 1
+    },
+    {
+      "name": "Glowspore Shaman",
+      "count": 1
+    },
+    {
+      "name": "Golgari Brownscale",
+      "count": 1
+    },
+    {
+      "name": "Golgari Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Golgari Rot Farm",
+      "count": 1
+    },
+    {
+      "name": "Golgari Signet",
+      "count": 1
+    },
+    {
+      "name": "Gray Merchant of Asphodel",
+      "count": 1
+    },
+    {
+      "name": "Gray Slaad",
+      "count": 1
+    },
+    {
+      "name": "Greater Mossdog",
+      "count": 1
+    },
+    {
+      "name": "Haunted Cloak",
+      "count": 1
+    },
+    {
+      "name": "Haunted Mire",
+      "count": 1
+    },
+    {
+      "name": "Jungle Hollow",
+      "count": 1
+    },
+    {
+      "name": "Malamet Veteran",
+      "count": 1
+    },
+    {
+      "name": "Mire Triton",
+      "count": 1
+    },
+    {
+      "name": "Moldervine Cloak",
+      "count": 1
+    },
+    {
+      "name": "Moment's Peace",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Rancor",
+      "count": 1
+    },
+    {
+      "name": "Retrofitted Transmogrant",
+      "count": 1
+    },
+    {
+      "name": "Rhizome Lurcher",
+      "count": 1
+    },
+    {
+      "name": "Riveteers Overlook",
+      "count": 1
+    },
+    {
+      "name": "Rubblebelt Maverick",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Satyr Wayfinder",
+      "count": 1
+    },
+    {
+      "name": "Scion of Halaster",
+      "count": 1
+    },
+    {
+      "name": "Screaming Phantom",
+      "count": 1
+    },
+    {
+      "name": "Seal of Primordium",
+      "count": 1
+    },
+    {
+      "name": "Sewer Shambler",
+      "count": 1
+    },
+    {
+      "name": "Shambling Shell",
+      "count": 1
+    },
+    {
+      "name": "Shard of Broken Glass",
+      "count": 1
+    },
+    {
+      "name": "Slitherhead",
+      "count": 1
+    },
+    {
+      "name": "Sluiceway Scorpion",
+      "count": 1
+    },
+    {
+      "name": "Songs of the Damned",
+      "count": 1
+    },
+    {
+      "name": "Spore Frog",
+      "count": 1
+    },
+    {
+      "name": "Springbloom Druid",
+      "count": 1
+    },
+    {
+      "name": "Stinkweed Imp",
+      "count": 1
+    },
+    {
+      "name": "Street Wraith",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 10
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    },
+    {
+      "name": "Tithing Blade",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 1
+    },
+    {
+      "name": "Undergrowth Scavenger",
+      "count": 1
+    },
+    {
+      "name": "Unseal the Necropolis",
+      "count": 1
+    },
+    {
+      "name": "Vampiric Link",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Woodland Chasm",
+      "count": 1
+    },
+    {
+      "name": "Wrap in Vigor",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Akawalli, the Seething Tower",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Budget",
+    "Dredge",
+    "by Lunchbox"
+  ],
+  "hash": "3d8200c628bea451",
+  "viewCount": 1098,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "B": 43,
+      "G": 36
+    },
+    "sourceCounts": {
+      "C": 2,
+      "B": 18,
+      "G": 14
+    },
+    "landCount": 32,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 10
+      },
+      {
+        "name": "Forest",
+        "count": 6
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 85,
+      "totalCardCount": 85,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Balamb T-Rexaur"
+}

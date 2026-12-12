@@ -1,0 +1,178 @@
+{
+  "id": "mtgtop8-91274-893188",
+  "format": "pauper",
+  "name": "Mono Black Aggro",
+  "archetype": "Mono Black Aggro",
+  "colors": [
+    "B"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Accursed Marauder",
+    "Apostle's Blessing",
+    "Bloodthrone Vampire",
+    "Carrion Feeder",
+    "Dark Ritual",
+    "Drown in Sorrow",
+    "Infestation Sage",
+    "Mesmeric Fiend",
+    "Mortician Beetle",
+    "Nested Shambler",
+    "Nezumi Linkbreaker",
+    "Nihil Spellbomb",
+    "Perigee Beckoner",
+    "Reaping the Graves",
+    "Rite of Consumption",
+    "Rotten Reunion",
+    "Shambling Ghast",
+    "Snuff Out",
+    "Spinning Darkness",
+    "Supernatural Stamina",
+    "Swamp",
+    "Unearth",
+    "Vampiric Link",
+    "Village Rites"
+  ],
+  "event": "FNM Road To Lucca Eternal Weekend 2026 #5 @ LP Chambery (France)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91274&d=893188&f=PAU",
+  "mainboard": [
+    {
+      "name": "Accursed Marauder",
+      "count": 2
+    },
+    {
+      "name": "Bloodthrone Vampire",
+      "count": 4
+    },
+    {
+      "name": "Carrion Feeder",
+      "count": 4
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 3
+    },
+    {
+      "name": "Infestation Sage",
+      "count": 4
+    },
+    {
+      "name": "Mortician Beetle",
+      "count": 3
+    },
+    {
+      "name": "Nested Shambler",
+      "count": 4
+    },
+    {
+      "name": "Nezumi Linkbreaker",
+      "count": 4
+    },
+    {
+      "name": "Perigee Beckoner",
+      "count": 3
+    },
+    {
+      "name": "Reaping the Graves",
+      "count": 1
+    },
+    {
+      "name": "Rite of Consumption",
+      "count": 3
+    },
+    {
+      "name": "Shambling Ghast",
+      "count": 3
+    },
+    {
+      "name": "Supernatural Stamina",
+      "count": 3
+    },
+    {
+      "name": "Swamp",
+      "count": 15
+    },
+    {
+      "name": "Unearth",
+      "count": 2
+    },
+    {
+      "name": "Village Rites",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Apostle's Blessing",
+      "count": 1
+    },
+    {
+      "name": "Drown in Sorrow",
+      "count": 1
+    },
+    {
+      "name": "Mesmeric Fiend",
+      "count": 3
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Rotten Reunion",
+      "count": 2
+    },
+    {
+      "name": "Snuff Out",
+      "count": 3
+    },
+    {
+      "name": "Spinning Darkness",
+      "count": 2
+    },
+    {
+      "name": "Vampiric Link",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "110925ae7c47956c",
+  "manaProfile": {
+    "colors": [
+      "B"
+    ],
+    "pipCounts": {
+      "B": 45
+    },
+    "sourceCounts": {
+      "B": 15
+    },
+    "landCount": 15,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 15
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 16,
+      "totalCardCount": 16,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Perigee Beckoner"
+}

@@ -1,0 +1,179 @@
+{
+  "id": "mtgtop8-91085-891770",
+  "format": "legacy",
+  "name": "Storm",
+  "archetype": "Storm",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-major-events"
+  ],
+  "cardNames": [
+    "Beseech the Mirror",
+    "Borne Upon a Wind",
+    "Cabal Ritual",
+    "Chrome Mox",
+    "Dark Ritual",
+    "Duress",
+    "Elvish Spirit Guide",
+    "Force of Vigor",
+    "Gaea's Will",
+    "Gemstone Mine",
+    "Leyline of the Void",
+    "Lotus Petal",
+    "Manamorphose",
+    "Mindbreak Trap",
+    "Necrodominance",
+    "Pact of Negation",
+    "Simian Spirit Guide",
+    "Summoner's Pact",
+    "Tendrils of Agony",
+    "Valakut Awakening",
+    "Vault of Whispers",
+    "Wild Cantor"
+  ],
+  "event": "Gones Fire 2026 @ Brindas (France)",
+  "date": "2026-09-19",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91085&d=891770&f=LE",
+  "mainboard": [
+    {
+      "name": "Beseech the Mirror",
+      "count": 4
+    },
+    {
+      "name": "Borne Upon a Wind",
+      "count": 4
+    },
+    {
+      "name": "Cabal Ritual",
+      "count": 4
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 4
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 4
+    },
+    {
+      "name": "Elvish Spirit Guide",
+      "count": 4
+    },
+    {
+      "name": "Gaea's Will",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Mine",
+      "count": 4
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Manamorphose",
+      "count": 4
+    },
+    {
+      "name": "Necrodominance",
+      "count": 4
+    },
+    {
+      "name": "Pact of Negation",
+      "count": 4
+    },
+    {
+      "name": "Simian Spirit Guide",
+      "count": 4
+    },
+    {
+      "name": "Summoner's Pact",
+      "count": 3
+    },
+    {
+      "name": "Tendrils of Agony",
+      "count": 1
+    },
+    {
+      "name": "Valakut Awakening",
+      "count": 2
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 4
+    },
+    {
+      "name": "Wild Cantor",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Duress",
+      "count": 4
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 4
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 4
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "5a5f31e08dfef981",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 34,
+      "U": 4,
+      "G": 9,
+      "R": 11
+    },
+    "sourceCounts": {
+      "B": 4
+    },
+    "landCount": 8,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Gemstone Mine",
+        "count": 4
+      },
+      {
+        "name": "Vault of Whispers",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Beseech the Mirror"
+}

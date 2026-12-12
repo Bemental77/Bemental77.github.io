@@ -1,0 +1,233 @@
+{
+  "id": "mtgtop8-91546-895195",
+  "format": "legacy",
+  "name": "Affinity",
+  "archetype": "Affinity",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aether Spellbomb",
+    "Agatha's Soul Cauldron",
+    "Ancient Tomb",
+    "Chalice of the Void",
+    "Consign to Memory",
+    "Dismember",
+    "Emry, Lurker of the Loch",
+    "Erode",
+    "Force of Negation",
+    "Force of Will",
+    "Island",
+    "Kappa Cannoneer",
+    "Krang, Master Mind",
+    "Loki, God of Mischief",
+    "Lotus Petal",
+    "Magus of the Moon",
+    "Mishra's Bauble",
+    "Mox Opal",
+    "Pinnacle Emissary",
+    "Pithing Needle",
+    "Seat of the Synod",
+    "Shadowspear",
+    "Sheltered by Ghosts",
+    "Sink into Stupor",
+    "Skateboard",
+    "Stock Up",
+    "The Stone Brain",
+    "Tormod's Crypt",
+    "Toxic Deluge",
+    "Urza's Bauble",
+    "Urza's Saga"
+  ],
+  "event": "39100 League - tappa 2 @ Sherwood Open Spaces (Bolzano, Italy",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91546&d=895195&f=LE",
+  "mainboard": [
+    {
+      "name": "Aether Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Chalice of the Void",
+      "count": 4
+    },
+    {
+      "name": "Emry, Lurker of the Loch",
+      "count": 4
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Kappa Cannoneer",
+      "count": 4
+    },
+    {
+      "name": "Krang, Master Mind",
+      "count": 1
+    },
+    {
+      "name": "Loki, God of Mischief",
+      "count": 2
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 4
+    },
+    {
+      "name": "Mox Opal",
+      "count": 4
+    },
+    {
+      "name": "Pinnacle Emissary",
+      "count": 4
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 4
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 3
+    },
+    {
+      "name": "Skateboard",
+      "count": 1
+    },
+    {
+      "name": "Stock Up",
+      "count": 2
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    },
+    {
+      "name": "Urza's Bauble",
+      "count": 4
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Agatha's Soul Cauldron",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Dismember",
+      "count": 1
+    },
+    {
+      "name": "Erode",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Loki, God of Mischief",
+      "count": 1
+    },
+    {
+      "name": "Magus of the Moon",
+      "count": 1
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Shadowspear",
+      "count": 1
+    },
+    {
+      "name": "Sheltered by Ghosts",
+      "count": 1
+    },
+    {
+      "name": "The Stone Brain",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    },
+    {
+      "name": "Toxic Deluge",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "0e35c19330666de0",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 32,
+      "R": 4
+    },
+    "sourceCounts": {
+      "C": 8,
+      "U": 5
+    },
+    "landCount": 13,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "Seat of the Synod",
+        "count": 4
+      },
+      {
+        "name": "Urza's Saga",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Krang, Master Mind"
+}

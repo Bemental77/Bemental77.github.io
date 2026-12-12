@@ -1,0 +1,283 @@
+{
+  "id": "mtgtop8-91576-895388",
+  "format": "pauper",
+  "name": "Grixis Flicker",
+  "archetype": "Grixis Flicker",
+  "colors": [
+    "B",
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Archaeomancer",
+    "Ardent Elementalist",
+    "Baleful Strix",
+    "Bitter Reunion",
+    "Blood Fountain",
+    "Blue Elemental Blast",
+    "Bonder's Ornament",
+    "Breath Weapon",
+    "Campfire",
+    "Cast Down",
+    "Cast into the Fire",
+    "Cleansing Wildfire",
+    "Counterspell",
+    "Crypt Incursion",
+    "Dispel",
+    "Drossforge Bridge",
+    "Duress",
+    "Galvanic Blast",
+    "Ghostly Flicker",
+    "Grim Bauble",
+    "Hawkeye's Bow",
+    "Hydroblast",
+    "Ice Tunnel",
+    "Island",
+    "Lightning Bolt",
+    "Lórien Revealed",
+    "Molten Tributary",
+    "Mountain",
+    "Murmuring Mystic",
+    "Nihil Spellbomb",
+    "Pyroblast",
+    "Seething Landscape",
+    "Sewer-veillance Cam",
+    "Silverbluff Bridge",
+    "Suplex",
+    "Swamp",
+    "Thorn of the Black Rose",
+    "Tidewater Minion",
+    "Tithing Blade",
+    "Trinket Mage"
+  ],
+  "event": "Sesta Tappa \"Road to Eternal Geddon\" Lega @ Golfo di Gaeta (Italy)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91576&d=895388&f=PAU",
+  "mainboard": [
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Ardent Elementalist",
+      "count": 1
+    },
+    {
+      "name": "Baleful Strix",
+      "count": 4
+    },
+    {
+      "name": "Bitter Reunion",
+      "count": 1
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Campfire",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 3
+    },
+    {
+      "name": "Cast into the Fire",
+      "count": 1
+    },
+    {
+      "name": "Cleansing Wildfire",
+      "count": 4
+    },
+    {
+      "name": "Counterspell",
+      "count": 3
+    },
+    {
+      "name": "Crypt Incursion",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Drossforge Bridge",
+      "count": 4
+    },
+    {
+      "name": "Galvanic Blast",
+      "count": 2
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 2
+    },
+    {
+      "name": "Grim Bauble",
+      "count": 1
+    },
+    {
+      "name": "Hawkeye's Bow",
+      "count": 1
+    },
+    {
+      "name": "Ice Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 3
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 2
+    },
+    {
+      "name": "Molten Tributary",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Seething Landscape",
+      "count": 3
+    },
+    {
+      "name": "Sewer-veillance Cam",
+      "count": 2
+    },
+    {
+      "name": "Silverbluff Bridge",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 2
+    },
+    {
+      "name": "Tidewater Minion",
+      "count": 2
+    },
+    {
+      "name": "Tithing Blade",
+      "count": 2
+    },
+    {
+      "name": "Trinket Mage",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Blue Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Breath Weapon",
+      "count": 2
+    },
+    {
+      "name": "Cast into the Fire",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Hydroblast",
+      "count": 2
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 1
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 3
+    },
+    {
+      "name": "Suplex",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "fc13c851d94c14c9",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 27,
+      "R": 11,
+      "B": 12
+    },
+    "sourceCounts": {
+      "B": 7,
+      "R": 10,
+      "U": 9,
+      "C": 3
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Drossforge Bridge",
+        "count": 4
+      },
+      {
+        "name": "Silverbluff Bridge",
+        "count": 4
+      },
+      {
+        "name": "Island",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 32,
+      "totalCardCount": 32,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lórien Revealed"
+}

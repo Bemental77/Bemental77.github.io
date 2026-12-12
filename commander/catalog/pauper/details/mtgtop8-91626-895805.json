@@ -1,0 +1,197 @@
+{
+  "id": "mtgtop8-91626-895805",
+  "format": "pauper",
+  "name": "Weenie White",
+  "archetype": "Weenie White",
+  "colors": [
+    "B",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Celestial Flare",
+    "Circle of Protection: Red",
+    "Crimson Acolyte",
+    "Daybreak Chimera",
+    "Disenchant",
+    "Dust to Dust",
+    "Guardian of the Guildpact",
+    "Guardians' Pledge",
+    "Icatian Javelineers",
+    "Idyllic Grange",
+    "Judge's Familiar",
+    "Kor Skyfisher",
+    "Leonardo, Big Brother",
+    "Leonin Skyhunter",
+    "Loyal Cathar",
+    "Mana Tithe",
+    "Militia Bugler",
+    "Novice Inspector",
+    "Order of Leitbur",
+    "Plains",
+    "Spider-Man, Web-Slinger",
+    "Summon: Choco/Mog",
+    "Suture Priest",
+    "Thraben Charm",
+    "Thraben Inspector",
+    "Unmake"
+  ],
+  "event": "Mensuel CMN (Caen) @ Maison de Quartier Saint-Paul (Caen, France)",
+  "date": "2026-10-04",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91626&d=895805&f=PAU",
+  "mainboard": [
+    {
+      "name": "Celestial Flare",
+      "count": 2
+    },
+    {
+      "name": "Daybreak Chimera",
+      "count": 2
+    },
+    {
+      "name": "Guardian of the Guildpact",
+      "count": 2
+    },
+    {
+      "name": "Guardians' Pledge",
+      "count": 2
+    },
+    {
+      "name": "Icatian Javelineers",
+      "count": 4
+    },
+    {
+      "name": "Idyllic Grange",
+      "count": 2
+    },
+    {
+      "name": "Judge's Familiar",
+      "count": 4
+    },
+    {
+      "name": "Kor Skyfisher",
+      "count": 4
+    },
+    {
+      "name": "Leonardo, Big Brother",
+      "count": 1
+    },
+    {
+      "name": "Leonin Skyhunter",
+      "count": 1
+    },
+    {
+      "name": "Loyal Cathar",
+      "count": 2
+    },
+    {
+      "name": "Mana Tithe",
+      "count": 4
+    },
+    {
+      "name": "Militia Bugler",
+      "count": 1
+    },
+    {
+      "name": "Novice Inspector",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 17
+    },
+    {
+      "name": "Spider-Man, Web-Slinger",
+      "count": 1
+    },
+    {
+      "name": "Summon: Choco/Mog",
+      "count": 2
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 4
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Circle of Protection: Red",
+      "count": 1
+    },
+    {
+      "name": "Crimson Acolyte",
+      "count": 2
+    },
+    {
+      "name": "Disenchant",
+      "count": 4
+    },
+    {
+      "name": "Dust to Dust",
+      "count": 2
+    },
+    {
+      "name": "Order of Leitbur",
+      "count": 2
+    },
+    {
+      "name": "Suture Priest",
+      "count": 2
+    },
+    {
+      "name": "Unmake",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "5403ee2002fa7f84",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 50,
+      "U": 4
+    },
+    "sourceCounts": {
+      "W": 19
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 17
+      },
+      {
+        "name": "Idyllic Grange",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Daybreak Chimera"
+}

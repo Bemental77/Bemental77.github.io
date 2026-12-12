@@ -1,0 +1,466 @@
+{
+  "id": "archidekt-16680367",
+  "format": "paupercommander",
+  "name": "Sivriss, Cloaked Serpent",
+  "archetype": "Sivriss, Cloaked Serpent",
+  "colors": [
+    "B",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Accursed Marauder",
+    "Avoid Fate",
+    "Basking Broodscale",
+    "Blisterpod",
+    "Blood Pet",
+    "Cabal Ritual",
+    "Cache Grab",
+    "Cadaver Imp",
+    "Chain Devil",
+    "Chatterstorm",
+    "Cloakwood Hermit",
+    "Command Tower",
+    "Corrupted Conviction",
+    "Costly Plunder",
+    "Crypt Rats",
+    "Culling the Weak",
+    "Dark Ritual",
+    "Darkmoss Bridge",
+    "Deadly Dispute",
+    "Demon's Disciple",
+    "Dimir House Guard",
+    "Dread Return",
+    "Drey Keeper",
+    "Dusk Legion Zealot",
+    "Elvish Mystic",
+    "Elvish Visionary",
+    "Emergency Weld",
+    "Evolution Witness",
+    "Faerie Macabre",
+    "Falkenrath Noble",
+    "Fanatical Offering",
+    "Feed the Swarm",
+    "Feign Death",
+    "Fleshbag Marauder",
+    "Forest",
+    "Fountainport Bell",
+    "Gift of the Viper",
+    "Go for the Throat",
+    "Golgari Rot Farm",
+    "Gray Merchant of Asphodel",
+    "Greedy Freebooter",
+    "Haunted Mire",
+    "Llanowar Elves",
+    "Maximum Overdrive",
+    "Mephitic Draught",
+    "Metamorphosis",
+    "Mirkwood Bats",
+    "Moonglove Extractor",
+    "Nadier's Nightblade",
+    "Nasty End",
+    "Nested Shambler",
+    "Night Soil",
+    "Night's Whisper",
+    "Nihil Spellbomb",
+    "Pull from the Grave",
+    "Reckoner's Bargain",
+    "Revive the Shire",
+    "Risky Shortcut",
+    "Sadistic Glee",
+    "Sakura-Tribe Elder",
+    "Sakura-Tribe Scout",
+    "Season of Renewal",
+    "Send in the Pest",
+    "Shambling Ghast",
+    "Shred Memory",
+    "Sivriss, Nightmare Speaker",
+    "Snuff Out",
+    "Spore Frog",
+    "Springleaf Drum",
+    "Supernatural Stamina",
+    "Swamp",
+    "Tithing Blade",
+    "Tree of Tales",
+    "Troll of Khazad-dûm",
+    "Urborg Repossession",
+    "Vault of Whispers",
+    "Village Rites",
+    "Woodland Chasm",
+    "You Meet in a Tavern"
+  ],
+  "event": "Archidekt",
+  "date": "2026-08-24",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/16680367",
+  "mainboard": [
+    {
+      "name": "Accursed Marauder",
+      "count": 1
+    },
+    {
+      "name": "Avoid Fate",
+      "count": 1
+    },
+    {
+      "name": "Basking Broodscale",
+      "count": 1
+    },
+    {
+      "name": "Blisterpod",
+      "count": 1
+    },
+    {
+      "name": "Blood Pet",
+      "count": 1
+    },
+    {
+      "name": "Cabal Ritual",
+      "count": 1
+    },
+    {
+      "name": "Cache Grab",
+      "count": 1
+    },
+    {
+      "name": "Cadaver Imp",
+      "count": 1
+    },
+    {
+      "name": "Chain Devil",
+      "count": 1
+    },
+    {
+      "name": "Chatterstorm",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Corrupted Conviction",
+      "count": 1
+    },
+    {
+      "name": "Costly Plunder",
+      "count": 1
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 1
+    },
+    {
+      "name": "Culling the Weak",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Darkmoss Bridge",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Demon's Disciple",
+      "count": 1
+    },
+    {
+      "name": "Dimir House Guard",
+      "count": 1
+    },
+    {
+      "name": "Dread Return",
+      "count": 1
+    },
+    {
+      "name": "Drey Keeper",
+      "count": 1
+    },
+    {
+      "name": "Dusk Legion Zealot",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Elvish Visionary",
+      "count": 1
+    },
+    {
+      "name": "Emergency Weld",
+      "count": 1
+    },
+    {
+      "name": "Evolution Witness",
+      "count": 1
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 1
+    },
+    {
+      "name": "Falkenrath Noble",
+      "count": 1
+    },
+    {
+      "name": "Fanatical Offering",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Feign Death",
+      "count": 1
+    },
+    {
+      "name": "Fleshbag Marauder",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 8
+    },
+    {
+      "name": "Fountainport Bell",
+      "count": 1
+    },
+    {
+      "name": "Gift of the Viper",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Golgari Rot Farm",
+      "count": 1
+    },
+    {
+      "name": "Gray Merchant of Asphodel",
+      "count": 1
+    },
+    {
+      "name": "Greedy Freebooter",
+      "count": 1
+    },
+    {
+      "name": "Haunted Mire",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Maximum Overdrive",
+      "count": 1
+    },
+    {
+      "name": "Mephitic Draught",
+      "count": 1
+    },
+    {
+      "name": "Metamorphosis",
+      "count": 1
+    },
+    {
+      "name": "Mirkwood Bats",
+      "count": 1
+    },
+    {
+      "name": "Moonglove Extractor",
+      "count": 1
+    },
+    {
+      "name": "Nadier's Nightblade",
+      "count": 1
+    },
+    {
+      "name": "Nasty End",
+      "count": 1
+    },
+    {
+      "name": "Nested Shambler",
+      "count": 1
+    },
+    {
+      "name": "Night Soil",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Pull from the Grave",
+      "count": 1
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 1
+    },
+    {
+      "name": "Revive the Shire",
+      "count": 1
+    },
+    {
+      "name": "Risky Shortcut",
+      "count": 1
+    },
+    {
+      "name": "Sadistic Glee",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Scout",
+      "count": 1
+    },
+    {
+      "name": "Season of Renewal",
+      "count": 1
+    },
+    {
+      "name": "Send in the Pest",
+      "count": 1
+    },
+    {
+      "name": "Shambling Ghast",
+      "count": 1
+    },
+    {
+      "name": "Shred Memory",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Spore Frog",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Supernatural Stamina",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 15
+    },
+    {
+      "name": "Tithing Blade",
+      "count": 1
+    },
+    {
+      "name": "Tree of Tales",
+      "count": 1
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 1
+    },
+    {
+      "name": "Urborg Repossession",
+      "count": 1
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Woodland Chasm",
+      "count": 1
+    },
+    {
+      "name": "You Meet in a Tavern",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Cloakwood Hermit",
+      "count": 1
+    },
+    {
+      "name": "Sivriss, Nightmare Speaker",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Competitive PDH",
+    "Midrange",
+    "by MysticMyconid"
+  ],
+  "hash": "6f04713f1784c9a8",
+  "viewCount": 1233,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G"
+    ],
+    "pipCounts": {
+      "B": 51,
+      "G": 21
+    },
+    "sourceCounts": {
+      "B": 20,
+      "G": 13
+    },
+    "landCount": 30,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 15
+      },
+      {
+        "name": "Forest",
+        "count": 8
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 77,
+      "totalCardCount": 77,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Troll of Khazad-dûm"
+}

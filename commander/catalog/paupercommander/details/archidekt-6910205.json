@@ -1,0 +1,443 @@
+{
+  "id": "archidekt-6910205",
+  "format": "paupercommander",
+  "name": "Running With The Wolves",
+  "archetype": "Running With The Wolves",
+  "colors": [
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Adventure Awaits",
+    "Advocate of the Beast",
+    "Ambush Viper",
+    "Anara, Wolvid Familiar",
+    "Ancient Animus",
+    "Arbor Elf",
+    "Arcane Signet",
+    "Armory of Iroas",
+    "Aspect of Hydra",
+    "Avenging Hunter",
+    "Bannerhide Krushok",
+    "Bite Down",
+    "Bounding Wolf",
+    "Bristlepack Sentry",
+    "Burst of Strength",
+    "Campfire",
+    "Cave of Temptation",
+    "Colossal Dreadmaw",
+    "Commune with Nature",
+    "Cultivate",
+    "Dread Linnorm",
+    "Elven Farsight",
+    "Elvish Mystic",
+    "Equestrian Skill",
+    "Fierce Witchstalker",
+    "Flourishing Hunter",
+    "Forced Adaptation",
+    "Forest",
+    "Fyndhorn Elves",
+    "Garruk's Companion",
+    "Generous Ent",
+    "Giant Growth",
+    "Gingerbread Cabin",
+    "Gnarlid Colony",
+    "Halana, Kessig Ranger",
+    "Haunted Cloak",
+    "Haunted Fengraf",
+    "Hollow Scavenger",
+    "Howl of the Hunt",
+    "Ivy Lane Denizen",
+    "Leather Armor",
+    "Lembas",
+    "Llanowar Elves",
+    "Master Chef",
+    "Mirkwood Spider",
+    "Moment's Peace",
+    "Moss Diamond",
+    "Naturalize",
+    "Nature's Claim",
+    "Nature's Lore",
+    "Nissa's Pilgrimage",
+    "Nylea's Forerunner",
+    "Path of Ancestry",
+    "Pathbreaker Wurm",
+    "Prey Upon",
+    "Ram Through",
+    "Rampant Growth",
+    "Ranger's Guile",
+    "Return to Nature",
+    "Revive the Shire",
+    "Skyshroud Claim",
+    "Slaughterhorn",
+    "Snake Umbra",
+    "Thornweald Archer",
+    "Thwart the Enemy",
+    "Track Down",
+    "Tranquil Thicket",
+    "Vines of Vastwood",
+    "Wandering Wolf",
+    "Whispersilk Cloak",
+    "Wild Growth",
+    "Winding Way",
+    "Wirewood Savage",
+    "You Find a Cursed Idol"
+  ],
+  "event": "Archidekt",
+  "date": "2025-07-03",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/6910205",
+  "mainboard": [
+    {
+      "name": "Adventure Awaits",
+      "count": 1
+    },
+    {
+      "name": "Advocate of the Beast",
+      "count": 1
+    },
+    {
+      "name": "Ambush Viper",
+      "count": 1
+    },
+    {
+      "name": "Ancient Animus",
+      "count": 1
+    },
+    {
+      "name": "Arbor Elf",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Armory of Iroas",
+      "count": 1
+    },
+    {
+      "name": "Aspect of Hydra",
+      "count": 1
+    },
+    {
+      "name": "Avenging Hunter",
+      "count": 1
+    },
+    {
+      "name": "Bannerhide Krushok",
+      "count": 1
+    },
+    {
+      "name": "Bite Down",
+      "count": 1
+    },
+    {
+      "name": "Bounding Wolf",
+      "count": 1
+    },
+    {
+      "name": "Bristlepack Sentry",
+      "count": 1
+    },
+    {
+      "name": "Burst of Strength",
+      "count": 1
+    },
+    {
+      "name": "Campfire",
+      "count": 1
+    },
+    {
+      "name": "Cave of Temptation",
+      "count": 1
+    },
+    {
+      "name": "Colossal Dreadmaw",
+      "count": 1
+    },
+    {
+      "name": "Commune with Nature",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Dread Linnorm",
+      "count": 1
+    },
+    {
+      "name": "Elven Farsight",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Equestrian Skill",
+      "count": 1
+    },
+    {
+      "name": "Fierce Witchstalker",
+      "count": 1
+    },
+    {
+      "name": "Flourishing Hunter",
+      "count": 1
+    },
+    {
+      "name": "Forced Adaptation",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 27
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 1
+    },
+    {
+      "name": "Garruk's Companion",
+      "count": 1
+    },
+    {
+      "name": "Generous Ent",
+      "count": 1
+    },
+    {
+      "name": "Giant Growth",
+      "count": 1
+    },
+    {
+      "name": "Gingerbread Cabin",
+      "count": 1
+    },
+    {
+      "name": "Gnarlid Colony",
+      "count": 1
+    },
+    {
+      "name": "Haunted Cloak",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Hollow Scavenger",
+      "count": 1
+    },
+    {
+      "name": "Howl of the Hunt",
+      "count": 1
+    },
+    {
+      "name": "Ivy Lane Denizen",
+      "count": 1
+    },
+    {
+      "name": "Leather Armor",
+      "count": 1
+    },
+    {
+      "name": "Lembas",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Master Chef",
+      "count": 1
+    },
+    {
+      "name": "Mirkwood Spider",
+      "count": 1
+    },
+    {
+      "name": "Moment's Peace",
+      "count": 1
+    },
+    {
+      "name": "Moss Diamond",
+      "count": 1
+    },
+    {
+      "name": "Naturalize",
+      "count": 1
+    },
+    {
+      "name": "Nature's Claim",
+      "count": 1
+    },
+    {
+      "name": "Nature's Lore",
+      "count": 1
+    },
+    {
+      "name": "Nissa's Pilgrimage",
+      "count": 1
+    },
+    {
+      "name": "Nylea's Forerunner",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Pathbreaker Wurm",
+      "count": 1
+    },
+    {
+      "name": "Prey Upon",
+      "count": 1
+    },
+    {
+      "name": "Ram Through",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Ranger's Guile",
+      "count": 1
+    },
+    {
+      "name": "Return to Nature",
+      "count": 1
+    },
+    {
+      "name": "Revive the Shire",
+      "count": 1
+    },
+    {
+      "name": "Skyshroud Claim",
+      "count": 1
+    },
+    {
+      "name": "Slaughterhorn",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Thornweald Archer",
+      "count": 1
+    },
+    {
+      "name": "Thwart the Enemy",
+      "count": 1
+    },
+    {
+      "name": "Track Down",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 1
+    },
+    {
+      "name": "Wandering Wolf",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    },
+    {
+      "name": "Winding Way",
+      "count": 1
+    },
+    {
+      "name": "Wirewood Savage",
+      "count": 1
+    },
+    {
+      "name": "You Find a Cursed Idol",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Anara, Wolvid Familiar",
+      "count": 1
+    },
+    {
+      "name": "Halana, Kessig Ranger",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Beasts",
+    "Budget",
+    "Flavor",
+    "Ramp",
+    "Wolves",
+    "by fate_magician"
+  ],
+  "hash": "55d110d843258614",
+  "viewCount": 1217,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 65
+    },
+    "sourceCounts": {
+      "G": 29,
+      "C": 1
+    },
+    "landCount": 32,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 27
+      },
+      {
+        "name": "Cave of Temptation",
+        "count": 1
+      },
+      {
+        "name": "Gingerbread Cabin",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 72,
+      "totalCardCount": 72,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Dread Linnorm"
+}

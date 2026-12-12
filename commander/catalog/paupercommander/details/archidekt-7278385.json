@@ -1,0 +1,459 @@
+{
+  "id": "archidekt-7278385",
+  "format": "paupercommander",
+  "name": "(Retro Pauper) Vanilla Jasmine",
+  "archetype": "(Retro Pauper) Vanilla Jasmine",
+  "colors": [
+    "C",
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Acorn Harvest",
+    "Advance Scout",
+    "Ancestral Mask",
+    "Arrest",
+    "Ash Barrens",
+    "Aven Liberator",
+    "Balduvian Bears",
+    "Barbtooth Wurm",
+    "Bear Cub",
+    "Bequeathal",
+    "Blanchwood Treefolk",
+    "Command Tower",
+    "Congregate",
+    "Craw Wurm",
+    "Devout Witness",
+    "Drifting Meadow",
+    "Durkwood Boars",
+    "Elephant Ambush",
+    "Elephant Guide",
+    "Elvish Mystic",
+    "Elvish Ranger",
+    "Elvish Warrior",
+    "Evolving Wilds",
+    "Faith's Fetters",
+    "Fanatical Devotion",
+    "Fierce Empath",
+    "Forest",
+    "Frog Tongue",
+    "Frontline Strategist",
+    "Fyndhorn Elves",
+    "Golden Bear",
+    "Gorilla Warrior",
+    "Grizzly Bears",
+    "Haunted Fengraf",
+    "Heart Warden",
+    "Ironroot Treefolk",
+    "Jasmine Boreal of the Seven",
+    "Krosan Tusker",
+    "Llanowar Elves",
+    "Mind Stone",
+    "Moment's Peace",
+    "Moss Monster",
+    "Nantuko Vigilante",
+    "Night Soil",
+    "Ornithopter of Paradise",
+    "Panther Warriors",
+    "Path of Ancestry",
+    "Phyrexian Hulk",
+    "Plains",
+    "Plated Wurm",
+    "Predatory Hunger",
+    "Priest of Titania",
+    "Prismatic Circle",
+    "Prismatic Strands",
+    "Pygmy Kavu",
+    "Quirion Elves",
+    "Rampant Growth",
+    "Ray of Distortion",
+    "Redwood Treefolk",
+    "Righteous Aura",
+    "Righteous Charge",
+    "Rowan Treefolk",
+    "Savannah Lions",
+    "Scaled Wurm",
+    "Secluded Steppe",
+    "Shelter",
+    "Slippery Karst",
+    "Spined Wurm",
+    "Spirit Link",
+    "Sudden Strength",
+    "Titanic Bulvox",
+    "Trained Armodon",
+    "Tranquil Thicket",
+    "Trokin High Guard",
+    "Venomous Dragonfly",
+    "Wild Growth",
+    "Yavimaya Elder"
+  ],
+  "event": "Archidekt",
+  "date": "2026-08-10",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/7278385",
+  "mainboard": [
+    {
+      "name": "Acorn Harvest",
+      "count": 1
+    },
+    {
+      "name": "Advance Scout",
+      "count": 1
+    },
+    {
+      "name": "Ancestral Mask",
+      "count": 1
+    },
+    {
+      "name": "Arrest",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Aven Liberator",
+      "count": 1
+    },
+    {
+      "name": "Balduvian Bears",
+      "count": 1
+    },
+    {
+      "name": "Barbtooth Wurm",
+      "count": 1
+    },
+    {
+      "name": "Bear Cub",
+      "count": 1
+    },
+    {
+      "name": "Bequeathal",
+      "count": 1
+    },
+    {
+      "name": "Blanchwood Treefolk",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Congregate",
+      "count": 1
+    },
+    {
+      "name": "Craw Wurm",
+      "count": 1
+    },
+    {
+      "name": "Devout Witness",
+      "count": 1
+    },
+    {
+      "name": "Drifting Meadow",
+      "count": 1
+    },
+    {
+      "name": "Durkwood Boars",
+      "count": 1
+    },
+    {
+      "name": "Elephant Ambush",
+      "count": 1
+    },
+    {
+      "name": "Elephant Guide",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Elvish Ranger",
+      "count": 1
+    },
+    {
+      "name": "Elvish Warrior",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Faith's Fetters",
+      "count": 1
+    },
+    {
+      "name": "Fanatical Devotion",
+      "count": 1
+    },
+    {
+      "name": "Fierce Empath",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 13
+    },
+    {
+      "name": "Frog Tongue",
+      "count": 1
+    },
+    {
+      "name": "Frontline Strategist",
+      "count": 1
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 1
+    },
+    {
+      "name": "Golden Bear",
+      "count": 1
+    },
+    {
+      "name": "Gorilla Warrior",
+      "count": 1
+    },
+    {
+      "name": "Grizzly Bears",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Heart Warden",
+      "count": 1
+    },
+    {
+      "name": "Ironroot Treefolk",
+      "count": 1
+    },
+    {
+      "name": "Krosan Tusker",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Moment's Peace",
+      "count": 1
+    },
+    {
+      "name": "Moss Monster",
+      "count": 1
+    },
+    {
+      "name": "Nantuko Vigilante",
+      "count": 1
+    },
+    {
+      "name": "Night Soil",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Panther Warriors",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Hulk",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 12
+    },
+    {
+      "name": "Plated Wurm",
+      "count": 1
+    },
+    {
+      "name": "Predatory Hunger",
+      "count": 1
+    },
+    {
+      "name": "Priest of Titania",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Circle",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Strands",
+      "count": 1
+    },
+    {
+      "name": "Pygmy Kavu",
+      "count": 1
+    },
+    {
+      "name": "Quirion Elves",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Ray of Distortion",
+      "count": 1
+    },
+    {
+      "name": "Redwood Treefolk",
+      "count": 1
+    },
+    {
+      "name": "Righteous Aura",
+      "count": 1
+    },
+    {
+      "name": "Righteous Charge",
+      "count": 1
+    },
+    {
+      "name": "Rowan Treefolk",
+      "count": 1
+    },
+    {
+      "name": "Savannah Lions",
+      "count": 1
+    },
+    {
+      "name": "Scaled Wurm",
+      "count": 1
+    },
+    {
+      "name": "Secluded Steppe",
+      "count": 1
+    },
+    {
+      "name": "Shelter",
+      "count": 1
+    },
+    {
+      "name": "Slippery Karst",
+      "count": 1
+    },
+    {
+      "name": "Spined Wurm",
+      "count": 1
+    },
+    {
+      "name": "Spirit Link",
+      "count": 1
+    },
+    {
+      "name": "Sudden Strength",
+      "count": 1
+    },
+    {
+      "name": "Titanic Bulvox",
+      "count": 1
+    },
+    {
+      "name": "Trained Armodon",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Trokin High Guard",
+      "count": 1
+    },
+    {
+      "name": "Venomous Dragonfly",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    },
+    {
+      "name": "Yavimaya Elder",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Jasmine Boreal of the Seven",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Flavor",
+    "Old School",
+    "by DamienX207"
+  ],
+  "hash": "35893078378993bf",
+  "viewCount": 1435,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 54,
+      "W": 19
+    },
+    "sourceCounts": {
+      "C": 2,
+      "W": 14,
+      "G": 15
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 13
+      },
+      {
+        "name": "Plains",
+        "count": 12
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 76,
+      "totalCardCount": 76,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Scaled Wurm"
+}

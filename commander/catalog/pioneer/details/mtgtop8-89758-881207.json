@@ -1,0 +1,202 @@
+{
+  "id": "mtgtop8-89758-881207",
+  "format": "pioneer",
+  "name": "Boros Aggro",
+  "archetype": "Boros Aggro",
+  "colors": [
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Battlefield Forge",
+    "Burst Lightning",
+    "Cathar Commando",
+    "Cloud, Midgar Mercenary",
+    "Colossus Hammer",
+    "Dragonfire Blade",
+    "Dáin's Company",
+    "Erode",
+    "Get Lost",
+    "Inspiring Vantage",
+    "Kíli the Resourceful",
+    "Lavaspur Boots",
+    "Leyline Axe",
+    "Mox Amber",
+    "Needleverge Pathway",
+    "Plains",
+    "Rest in Peace",
+    "Sacred Foundry",
+    "Shadowspear",
+    "Sheltered by Ghosts",
+    "Sigarda's Aid",
+    "Skrelv, Defector Mite",
+    "Sram, Senior Edificer",
+    "Surge of Salvation",
+    "The Lonely Mountain"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89758&d=881207&f=PI",
+  "mainboard": [
+    {
+      "name": "Battlefield Forge",
+      "count": 4
+    },
+    {
+      "name": "Cloud, Midgar Mercenary",
+      "count": 4
+    },
+    {
+      "name": "Colossus Hammer",
+      "count": 4
+    },
+    {
+      "name": "Dáin's Company",
+      "count": 4
+    },
+    {
+      "name": "Dragonfire Blade",
+      "count": 3
+    },
+    {
+      "name": "Inspiring Vantage",
+      "count": 4
+    },
+    {
+      "name": "Kíli the Resourceful",
+      "count": 4
+    },
+    {
+      "name": "Lavaspur Boots",
+      "count": 1
+    },
+    {
+      "name": "Leyline Axe",
+      "count": 4
+    },
+    {
+      "name": "Mox Amber",
+      "count": 3
+    },
+    {
+      "name": "Needleverge Pathway",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 4
+    },
+    {
+      "name": "Shadowspear",
+      "count": 1
+    },
+    {
+      "name": "Sheltered by Ghosts",
+      "count": 1
+    },
+    {
+      "name": "Sigarda's Aid",
+      "count": 4
+    },
+    {
+      "name": "Skrelv, Defector Mite",
+      "count": 3
+    },
+    {
+      "name": "Sram, Senior Edificer",
+      "count": 4
+    },
+    {
+      "name": "The Lonely Mountain",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Burst Lightning",
+      "count": 2
+    },
+    {
+      "name": "Cathar Commando",
+      "count": 1
+    },
+    {
+      "name": "Erode",
+      "count": 2
+    },
+    {
+      "name": "Get Lost",
+      "count": 2
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 3
+    },
+    {
+      "name": "Sheltered by Ghosts",
+      "count": 2
+    },
+    {
+      "name": "Skrelv, Defector Mite",
+      "count": 1
+    },
+    {
+      "name": "Surge of Salvation",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "6805b4f695d85783",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 28,
+      "R": 4
+    },
+    "sourceCounts": {
+      "R": 14,
+      "W": 14
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "R",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Battlefield Forge",
+        "count": 4
+      },
+      {
+        "name": "Inspiring Vantage",
+        "count": 4
+      },
+      {
+        "name": "Needleverge Pathway",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Leyline Axe"
+}

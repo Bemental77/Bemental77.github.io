@@ -1,0 +1,230 @@
+{
+  "id": "mtgtop8-86190-854606",
+  "format": "modern",
+  "name": "Mono-black Necrodominance",
+  "archetype": "Mono-black Necrodominance",
+  "colors": [
+    "B",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Ashiok, Dream Render",
+    "Bloodstained Mire",
+    "Boggart Trawler",
+    "Break the Ice",
+    "Castle Locthwain",
+    "Consuming Corruption",
+    "Dauthi Voidwalker",
+    "End of the Hunt",
+    "Engineered Explosives",
+    "Fatal Push",
+    "Fell the Profane",
+    "Force of Despair",
+    "Graveyard Trespasser",
+    "Inquisition of Kozilek",
+    "March of Wretched Sorrow",
+    "Marsh Flats",
+    "Necrodominance",
+    "Necromentia",
+    "Night's Whisper",
+    "Polluted Delta",
+    "Requiting Hex",
+    "Sheoldred, the Apocalypse",
+    "Sign in Blood",
+    "Soul Spike",
+    "Swamp",
+    "Takenuma, Abandoned Mire",
+    "Thoughtseize",
+    "Troll of Khazad-dûm",
+    "Undercity Sewers",
+    "Underground Mortuary",
+    "Urborg, Tomb of Yawgmoth",
+    "Verdant Catacombs"
+  ],
+  "event": "MTGO Challenge 64",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=86190&d=854606&f=MO",
+  "mainboard": [
+    {
+      "name": "Bloodstained Mire",
+      "count": 1
+    },
+    {
+      "name": "Boggart Trawler",
+      "count": 4
+    },
+    {
+      "name": "Castle Locthwain",
+      "count": 2
+    },
+    {
+      "name": "Consuming Corruption",
+      "count": 4
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Fell the Profane",
+      "count": 4
+    },
+    {
+      "name": "Force of Despair",
+      "count": 4
+    },
+    {
+      "name": "Graveyard Trespasser",
+      "count": 4
+    },
+    {
+      "name": "Inquisition of Kozilek",
+      "count": 3
+    },
+    {
+      "name": "March of Wretched Sorrow",
+      "count": 4
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Necrodominance",
+      "count": 4
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 4
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 1
+    },
+    {
+      "name": "Sheoldred, the Apocalypse",
+      "count": 4
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 4
+    },
+    {
+      "name": "Soul Spike",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 8
+    },
+    {
+      "name": "Takenuma, Abandoned Mire",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 3
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 4
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Underground Mortuary",
+      "count": 1
+    },
+    {
+      "name": "Urborg, Tomb of Yawgmoth",
+      "count": 4
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ashiok, Dream Render",
+      "count": 2
+    },
+    {
+      "name": "Break the Ice",
+      "count": 4
+    },
+    {
+      "name": "Dauthi Voidwalker",
+      "count": 3
+    },
+    {
+      "name": "End of the Hunt",
+      "count": 1
+    },
+    {
+      "name": "Engineered Explosives",
+      "count": 3
+    },
+    {
+      "name": "Necromentia",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "d50284dc6317a28d",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 91
+    },
+    "sourceCounts": {
+      "B": 17,
+      "U": 1,
+      "G": 1
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 8
+      },
+      {
+        "name": "Urborg, Tomb of Yawgmoth",
+        "count": 4
+      },
+      {
+        "name": "Castle Locthwain",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 26,
+      "totalCardCount": 26,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Soul Spike"
+}

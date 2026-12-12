@@ -1,0 +1,190 @@
+{
+  "id": "mtgtop8-91153-892340",
+  "format": "vintage",
+  "name": "Bazaar Aggro",
+  "archetype": "Bazaar Aggro",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Atraxa, Grand Unifier",
+    "Basking Rootwalla",
+    "Bazaar of Baghdad",
+    "Blazing Rootwalla",
+    "Chalice of the Void",
+    "Force of Negation",
+    "Force of Vigor",
+    "Force of Will",
+    "Hollow One",
+    "Karakas",
+    "Master of Death",
+    "Mental Misstep",
+    "Mindbreak Trap",
+    "Poxwalkers",
+    "Pyrokinesis",
+    "Ravenous Trap",
+    "Serum Powder",
+    "Snapback",
+    "Squee, Goblin Nabob",
+    "Strip Mine",
+    "Subtlety",
+    "Vengevine",
+    "Wasteland"
+  ],
+  "event": "Emperor of Vintage Tournament 20th Season @ TC (Osaka, Japan)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91153&d=892340&f=VI",
+  "mainboard": [
+    {
+      "name": "Basking Rootwalla",
+      "count": 4
+    },
+    {
+      "name": "Bazaar of Baghdad",
+      "count": 4
+    },
+    {
+      "name": "Blazing Rootwalla",
+      "count": 4
+    },
+    {
+      "name": "Chalice of the Void",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 4
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Hollow One",
+      "count": 4
+    },
+    {
+      "name": "Master of Death",
+      "count": 4
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 4
+    },
+    {
+      "name": "Poxwalkers",
+      "count": 4
+    },
+    {
+      "name": "Serum Powder",
+      "count": 4
+    },
+    {
+      "name": "Snapback",
+      "count": 1
+    },
+    {
+      "name": "Squee, Goblin Nabob",
+      "count": 4
+    },
+    {
+      "name": "Strip Mine",
+      "count": 1
+    },
+    {
+      "name": "Subtlety",
+      "count": 4
+    },
+    {
+      "name": "Vengevine",
+      "count": 4
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Atraxa, Grand Unifier",
+      "count": 2
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 4
+    },
+    {
+      "name": "Karakas",
+      "count": 2
+    },
+    {
+      "name": "Pyrokinesis",
+      "count": 4
+    },
+    {
+      "name": "Ravenous Trap",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "b2002298e1bc1718",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 12,
+      "R": 8,
+      "U": 38,
+      "B": 8
+    },
+    "sourceCounts": {
+      "C": 5
+    },
+    "landCount": 9,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Bazaar of Baghdad",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      },
+      {
+        "name": "Strip Mine",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Force of Will"
+}

@@ -1,0 +1,258 @@
+{
+  "id": "mtgtop8-91396-894152",
+  "format": "modern",
+  "name": "4c Birthing Ritual Value",
+  "archetype": "4c Birthing Ritual Value",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Acidic Slime",
+    "Birthing Ritual",
+    "Breeding Pool",
+    "Drannith Magistrate",
+    "Elegant Parlor",
+    "Elesh Norn, Mother of Machines",
+    "Endurance",
+    "Flooded Strand",
+    "Force of Negation",
+    "Force of Vigor",
+    "Forest",
+    "Formidable Speaker",
+    "Godless Shrine",
+    "Hallowed Fountain",
+    "Hedge Maze",
+    "Island",
+    "Leyline Binding",
+    "Lush Portico",
+    "Misty Rainforest",
+    "Mystical Dispute",
+    "Omnath, Locus of Creation",
+    "Plains",
+    "Quantum Riddler",
+    "Sacred Foundry",
+    "Shardless Agent",
+    "Skyclave Apparition",
+    "Solitude",
+    "Starfield Vocalist",
+    "Steam Vents",
+    "Superior Spider-Man",
+    "Windswept Heath",
+    "Witch Enchanter",
+    "Wooded Foothills",
+    "Zagoth Triome"
+  ],
+  "event": "Urza Series @ Mages d'Urza (Eysines, France)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91396&d=894152&f=MO",
+  "mainboard": [
+    {
+      "name": "Acidic Slime",
+      "count": 1
+    },
+    {
+      "name": "Birthing Ritual",
+      "count": 4
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 1
+    },
+    {
+      "name": "Elegant Parlor",
+      "count": 1
+    },
+    {
+      "name": "Elesh Norn, Mother of Machines",
+      "count": 1
+    },
+    {
+      "name": "Endurance",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 2
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 1
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 1
+    },
+    {
+      "name": "Hedge Maze",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Leyline Binding",
+      "count": 4
+    },
+    {
+      "name": "Lush Portico",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 3
+    },
+    {
+      "name": "Omnath, Locus of Creation",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 4
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 1
+    },
+    {
+      "name": "Shardless Agent",
+      "count": 4
+    },
+    {
+      "name": "Skyclave Apparition",
+      "count": 2
+    },
+    {
+      "name": "Solitude",
+      "count": 4
+    },
+    {
+      "name": "Starfield Vocalist",
+      "count": 2
+    },
+    {
+      "name": "Steam Vents",
+      "count": 1
+    },
+    {
+      "name": "Superior Spider-Man",
+      "count": 2
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 4
+    },
+    {
+      "name": "Witch Enchanter",
+      "count": 1
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 1
+    },
+    {
+      "name": "Zagoth Triome",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Acidic Slime",
+      "count": 3
+    },
+    {
+      "name": "Drannith Magistrate",
+      "count": 2
+    },
+    {
+      "name": "Endurance",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 3
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 2
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "3b82ace56d27a4e4",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 18,
+      "W": 22,
+      "R": 4,
+      "U": 20,
+      "B": 2
+    },
+    "sourceCounts": {
+      "G": 4,
+      "U": 5,
+      "R": 3,
+      "W": 6,
+      "B": 1
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Windswept Heath",
+        "count": 4
+      },
+      {
+        "name": "Misty Rainforest",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 30,
+      "totalCardCount": 30,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Leyline Binding"
+}

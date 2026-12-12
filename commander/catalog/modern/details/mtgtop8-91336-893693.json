@@ -1,0 +1,237 @@
+{
+  "id": "mtgtop8-91336-893693",
+  "format": "modern",
+  "name": "Pinnacle Affinity",
+  "archetype": "Pinnacle Affinity",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Basim Ibn Ishaq",
+    "Blood Fountain",
+    "Consign to Memory",
+    "Cranial Plating",
+    "Damping Sphere",
+    "Darkslick Shores",
+    "Engineered Explosives",
+    "Fatal Push",
+    "Flooded Strand",
+    "Grafdigger's Cage",
+    "Kappa Cannoneer",
+    "Metallic Rebuke",
+    "Mirko Vosk, Mind Drinker",
+    "Mishra's Bauble",
+    "Mox Opal",
+    "Ornithopter",
+    "Otawara, Soaring City",
+    "Pinnacle Emissary",
+    "Pithing Needle",
+    "Polluted Delta",
+    "Scalding Tarn",
+    "Shadowspear",
+    "Skateboard",
+    "Snow-Covered Island",
+    "Steam Vents",
+    "Stone of Erech",
+    "Tamiyo, Inquisitive Student",
+    "Thoughtseize",
+    "Tormod's Crypt",
+    "Urza's Saga",
+    "Vexing Bauble",
+    "Watery Grave"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91336&d=893693&f=MO",
+  "mainboard": [
+    {
+      "name": "Basim Ibn Ishaq",
+      "count": 3
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 2
+    },
+    {
+      "name": "Cranial Plating",
+      "count": 3
+    },
+    {
+      "name": "Darkslick Shores",
+      "count": 3
+    },
+    {
+      "name": "Engineered Explosives",
+      "count": 3
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Kappa Cannoneer",
+      "count": 4
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 4
+    },
+    {
+      "name": "Mox Opal",
+      "count": 4
+    },
+    {
+      "name": "Ornithopter",
+      "count": 4
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Pinnacle Emissary",
+      "count": 4
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 2
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 2
+    },
+    {
+      "name": "Shadowspear",
+      "count": 1
+    },
+    {
+      "name": "Skateboard",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 2
+    },
+    {
+      "name": "Steam Vents",
+      "count": 1
+    },
+    {
+      "name": "Stone of Erech",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo, Inquisitive Student",
+      "count": 3
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 4
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 4
+    },
+    {
+      "name": "Watery Grave",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Damping Sphere",
+      "count": 2
+    },
+    {
+      "name": "Fatal Push",
+      "count": 3
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 1
+    },
+    {
+      "name": "Metallic Rebuke",
+      "count": 3
+    },
+    {
+      "name": "Mirko Vosk, Mind Drinker",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 2
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "cc19f3c67e1a7797",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 14,
+      "B": 5,
+      "R": 4
+    },
+    "sourceCounts": {
+      "B": 5,
+      "U": 9,
+      "R": 1,
+      "C": 4
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Urza's Saga",
+        "count": 4
+      },
+      {
+        "name": "Darkslick Shores",
+        "count": 3
+      },
+      {
+        "name": "Polluted Delta",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Kappa Cannoneer"
+}

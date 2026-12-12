@@ -1,0 +1,459 @@
+{
+  "id": "archidekt-3664116",
+  "format": "paupercommander",
+  "name": "Pauper EDH Rakdos Combo",
+  "archetype": "Pauper EDH Rakdos Combo",
+  "colors": [
+    "B",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Act of Treason",
+    "Altar's Reap",
+    "Arcane Signet",
+    "Ardent Elementalist",
+    "Ashnod's Altar",
+    "Big Score",
+    "Blazing Volley",
+    "Blood Fountain",
+    "Bloodfell Caves",
+    "Bloodfire Dwarf",
+    "Bloodflow Connoisseur",
+    "Bloody Betrayal",
+    "Bojuka Bog",
+    "Bone Shards",
+    "Bone Splinters",
+    "Carrion Feeder",
+    "Command Tower",
+    "Corpse Blockade",
+    "Costly Plunder",
+    "Dark-Dweller Oracle",
+    "Deadly Dispute",
+    "Drossforge Bridge",
+    "Duress",
+    "Eaten Alive",
+    "Empty the Warrens",
+    "Emrakul's Hatcher",
+    "End the Festivities",
+    "Eyeblight Cullers",
+    "Faithless Looting",
+    "Feed the Swarm",
+    "Fiery Cannonade",
+    "First Day of Class",
+    "Forgotten Cave",
+    "Goatnap",
+    "Goblin Matron",
+    "Great Furnace",
+    "Hijack",
+    "Hordeling Outburst",
+    "Impact Tremors",
+    "Impulsive Pilferer",
+    "Kathari Bomber",
+    "Krark-Clan Shaman",
+    "Kuldotha Rebirth",
+    "Lagomos, Hand of Hatred",
+    "Makeshift Munitions",
+    "Mark of Mutiny",
+    "Mind Stone",
+    "Mobile Garrison",
+    "Mortuary Mire",
+    "Mountain",
+    "Nihil Spellbomb",
+    "Pack's Betrayal",
+    "Price of Loyalty",
+    "Putrid Goblin",
+    "Pyroblast",
+    "Rakdos Signet",
+    "Read the Bones",
+    "Reckless Impulse",
+    "Reckoner's Bargain",
+    "Red Elemental Blast",
+    "Shred Memory",
+    "Skirk Prospector",
+    "Skulltap",
+    "Smash to Dust",
+    "Stir the Grave",
+    "Swamp",
+    "Terminate",
+    "Thatcher Revolt",
+    "Thermopod",
+    "Thrill of Possibility",
+    "Traitorous Blood",
+    "Unearth",
+    "Vault of Whispers",
+    "Village Rites",
+    "Viscera Seer",
+    "Wingrattle Scarecrow",
+    "Wrangle"
+  ],
+  "event": "Archidekt",
+  "date": "2023-01-02",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/3664116",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Act of Treason",
+      "count": 1
+    },
+    {
+      "name": "Altar's Reap",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ardent Elementalist",
+      "count": 1
+    },
+    {
+      "name": "Ashnod's Altar",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Blazing Volley",
+      "count": 1
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 1
+    },
+    {
+      "name": "Bloodfell Caves",
+      "count": 1
+    },
+    {
+      "name": "Bloodfire Dwarf",
+      "count": 1
+    },
+    {
+      "name": "Bloodflow Connoisseur",
+      "count": 1
+    },
+    {
+      "name": "Bloody Betrayal",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bone Shards",
+      "count": 1
+    },
+    {
+      "name": "Bone Splinters",
+      "count": 1
+    },
+    {
+      "name": "Carrion Feeder",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Corpse Blockade",
+      "count": 1
+    },
+    {
+      "name": "Costly Plunder",
+      "count": 1
+    },
+    {
+      "name": "Dark-Dweller Oracle",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Drossforge Bridge",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 1
+    },
+    {
+      "name": "Eaten Alive",
+      "count": 1
+    },
+    {
+      "name": "Empty the Warrens",
+      "count": 1
+    },
+    {
+      "name": "Emrakul's Hatcher",
+      "count": 1
+    },
+    {
+      "name": "End the Festivities",
+      "count": 1
+    },
+    {
+      "name": "Eyeblight Cullers",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Fiery Cannonade",
+      "count": 1
+    },
+    {
+      "name": "First Day of Class",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Goatnap",
+      "count": 1
+    },
+    {
+      "name": "Goblin Matron",
+      "count": 1
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "Hijack",
+      "count": 1
+    },
+    {
+      "name": "Hordeling Outburst",
+      "count": 1
+    },
+    {
+      "name": "Impact Tremors",
+      "count": 1
+    },
+    {
+      "name": "Impulsive Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Kathari Bomber",
+      "count": 1
+    },
+    {
+      "name": "Krark-Clan Shaman",
+      "count": 1
+    },
+    {
+      "name": "Kuldotha Rebirth",
+      "count": 1
+    },
+    {
+      "name": "Makeshift Munitions",
+      "count": 1
+    },
+    {
+      "name": "Mark of Mutiny",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mobile Garrison",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 17
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Pack's Betrayal",
+      "count": 1
+    },
+    {
+      "name": "Price of Loyalty",
+      "count": 1
+    },
+    {
+      "name": "Putrid Goblin",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Signet",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Reckless Impulse",
+      "count": 1
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 1
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Shred Memory",
+      "count": 1
+    },
+    {
+      "name": "Skirk Prospector",
+      "count": 1
+    },
+    {
+      "name": "Skulltap",
+      "count": 1
+    },
+    {
+      "name": "Smash to Dust",
+      "count": 1
+    },
+    {
+      "name": "Stir the Grave",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 7
+    },
+    {
+      "name": "Terminate",
+      "count": 1
+    },
+    {
+      "name": "Thatcher Revolt",
+      "count": 1
+    },
+    {
+      "name": "Thermopod",
+      "count": 1
+    },
+    {
+      "name": "Thrill of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Traitorous Blood",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Viscera Seer",
+      "count": 1
+    },
+    {
+      "name": "Wingrattle Scarecrow",
+      "count": 1
+    },
+    {
+      "name": "Wrangle",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Lagomos, Hand of Hatred",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by MarleyMagic"
+  ],
+  "hash": "a75151d521bb43e4",
+  "viewCount": 1418,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 41,
+      "B": 24
+    },
+    "sourceCounts": {
+      "B": 12,
+      "R": 21
+    },
+    "landCount": 32,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 17
+      },
+      {
+        "name": "Swamp",
+        "count": 7
+      },
+      {
+        "name": "Bloodfell Caves",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 77,
+      "totalCardCount": 77,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Emrakul's Hatcher"
+}

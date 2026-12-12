@@ -1,0 +1,573 @@
+{
+  "id": "mtgtop8-91524-894992",
+  "format": "commander",
+  "name": "Tayam, Luminous Enigma",
+  "archetype": "Tayam, Luminous Enigma",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abigale, Eloquent First-Year",
+    "Agatha's Soul Cauldron",
+    "Ancient Tomb",
+    "Archon of Emeria",
+    "Arid Mesa",
+    "Ashnod's Altar",
+    "Avacyn's Pilgrim",
+    "Aven Interrupter",
+    "Aven Mindcensor",
+    "Badgermole Cub",
+    "Bartolomé del Presidio",
+    "Basking Broodscale",
+    "Bayou",
+    "Birds of Paradise",
+    "Bloom Tender",
+    "Boseiju, Who Endures",
+    "Brigid, Clachan's Heart",
+    "Caller of the Claw",
+    "Carrion Feeder",
+    "Cavern of Souls",
+    "Centaur Garden",
+    "Chord of Calling",
+    "City of Brass",
+    "Collector Ouphe",
+    "Command Beacon",
+    "Command Tower",
+    "Concordant Crossroads",
+    "Crop Rotation",
+    "Cryptolith Rite",
+    "Deafening Silence",
+    "Deathrite Shaman",
+    "Delighted Halfling",
+    "Devoted Druid",
+    "Disruptor Flute",
+    "Drannith Magistrate",
+    "Earthcraft",
+    "Eidolon of Rhetoric",
+    "Elves of Deep Shadow",
+    "Enduring Vitality",
+    "Enlightened Tutor",
+    "Esper Sentinel",
+    "Ethersworn Canonist",
+    "Faeburrow Elder",
+    "Felothar, Dawn of the Abzan",
+    "Flooded Strand",
+    "Forest",
+    "Formidable Speaker",
+    "Gaea's Cradle",
+    "Gavony Township",
+    "Gemstone Caverns",
+    "Godless Shrine",
+    "Hammerhead, Maggia Boss",
+    "Hashep Oasis",
+    "Icatian Moneychanger",
+    "Incubation Druid",
+    "Lazotep Quarry",
+    "Mana Confluence",
+    "Marsh Flats",
+    "Misty Rainforest",
+    "Moonshadow",
+    "Nature's Chosen",
+    "Nature's Rhythm",
+    "Null Rod",
+    "Opposition Agent",
+    "Orcish Bowmasters",
+    "Overgrown Tomb",
+    "Patrolling Peacemaker",
+    "Phelia, Exuberant Shepherd",
+    "Phyrexian Tower",
+    "Plains",
+    "Ranger-Captain of Eos",
+    "Rishkar, Peema Renegade",
+    "Savannah",
+    "Scrubland",
+    "Seal of Primordium",
+    "Shang-Chi, Master of Kung Fu",
+    "Skyclave Apparition",
+    "Squandered Resources",
+    "Stony Silence",
+    "Strangleroot Geist",
+    "Summon: Ixion",
+    "Survival of the Fittest",
+    "Sylvan Safekeeper",
+    "Talon Gates of Madara",
+    "Tayam, Luminous Enigma",
+    "Temple Garden",
+    "The Queen of Dale",
+    "Thousand-Year Elixir",
+    "Touch the Spirit Realm",
+    "Tyvar, Jubilant Brawler",
+    "Underground Mortuary",
+    "Vampiric Tutor",
+    "Verdant Catacombs",
+    "Wall of Roots",
+    "Warden of the Grove",
+    "Weathered Wayfarer",
+    "White Plume Adventurer",
+    "Windswept Heath",
+    "Wooded Foothills",
+    "Young Wolf"
+  ],
+  "event": "The Family Jewelz: Cash on the Stack @ The Gathering Emporium (Brooklyn Park, MN)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91524&d=894992&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Abigale, Eloquent First-Year",
+      "count": 1
+    },
+    {
+      "name": "Agatha's Soul Cauldron",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Archon of Emeria",
+      "count": 1
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 1
+    },
+    {
+      "name": "Ashnod's Altar",
+      "count": 1
+    },
+    {
+      "name": "Avacyn's Pilgrim",
+      "count": 1
+    },
+    {
+      "name": "Aven Interrupter",
+      "count": 1
+    },
+    {
+      "name": "Aven Mindcensor",
+      "count": 1
+    },
+    {
+      "name": "Badgermole Cub",
+      "count": 1
+    },
+    {
+      "name": "Bartolomé del Presidio",
+      "count": 1
+    },
+    {
+      "name": "Basking Broodscale",
+      "count": 1
+    },
+    {
+      "name": "Bayou",
+      "count": 1
+    },
+    {
+      "name": "Birds of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Bloom Tender",
+      "count": 1
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Brigid, Clachan's Heart",
+      "count": 1
+    },
+    {
+      "name": "Caller of the Claw",
+      "count": 1
+    },
+    {
+      "name": "Carrion Feeder",
+      "count": 1
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Centaur Garden",
+      "count": 1
+    },
+    {
+      "name": "Chord of Calling",
+      "count": 1
+    },
+    {
+      "name": "City of Brass",
+      "count": 1
+    },
+    {
+      "name": "Collector Ouphe",
+      "count": 1
+    },
+    {
+      "name": "Command Beacon",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Concordant Crossroads",
+      "count": 1
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 1
+    },
+    {
+      "name": "Cryptolith Rite",
+      "count": 1
+    },
+    {
+      "name": "Deafening Silence",
+      "count": 1
+    },
+    {
+      "name": "Deathrite Shaman",
+      "count": 1
+    },
+    {
+      "name": "Delighted Halfling",
+      "count": 1
+    },
+    {
+      "name": "Devoted Druid",
+      "count": 1
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 1
+    },
+    {
+      "name": "Drannith Magistrate",
+      "count": 1
+    },
+    {
+      "name": "Earthcraft",
+      "count": 1
+    },
+    {
+      "name": "Eidolon of Rhetoric",
+      "count": 1
+    },
+    {
+      "name": "Elves of Deep Shadow",
+      "count": 1
+    },
+    {
+      "name": "Enduring Vitality",
+      "count": 1
+    },
+    {
+      "name": "Enlightened Tutor",
+      "count": 1
+    },
+    {
+      "name": "Esper Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Ethersworn Canonist",
+      "count": 1
+    },
+    {
+      "name": "Faeburrow Elder",
+      "count": 1
+    },
+    {
+      "name": "Felothar, Dawn of the Abzan",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Cradle",
+      "count": 1
+    },
+    {
+      "name": "Gavony Township",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 1
+    },
+    {
+      "name": "Hammerhead, Maggia Boss",
+      "count": 1
+    },
+    {
+      "name": "Hashep Oasis",
+      "count": 1
+    },
+    {
+      "name": "Icatian Moneychanger",
+      "count": 1
+    },
+    {
+      "name": "Incubation Druid",
+      "count": 1
+    },
+    {
+      "name": "Lazotep Quarry",
+      "count": 1
+    },
+    {
+      "name": "Mana Confluence",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Moonshadow",
+      "count": 1
+    },
+    {
+      "name": "Nature's Chosen",
+      "count": 1
+    },
+    {
+      "name": "Nature's Rhythm",
+      "count": 1
+    },
+    {
+      "name": "Null Rod",
+      "count": 1
+    },
+    {
+      "name": "Opposition Agent",
+      "count": 1
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 1
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 1
+    },
+    {
+      "name": "Patrolling Peacemaker",
+      "count": 1
+    },
+    {
+      "name": "Phelia, Exuberant Shepherd",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Tower",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Ranger-Captain of Eos",
+      "count": 1
+    },
+    {
+      "name": "Rishkar, Peema Renegade",
+      "count": 1
+    },
+    {
+      "name": "Savannah",
+      "count": 1
+    },
+    {
+      "name": "Scrubland",
+      "count": 1
+    },
+    {
+      "name": "Seal of Primordium",
+      "count": 1
+    },
+    {
+      "name": "Shang-Chi, Master of Kung Fu",
+      "count": 1
+    },
+    {
+      "name": "Skyclave Apparition",
+      "count": 1
+    },
+    {
+      "name": "Squandered Resources",
+      "count": 1
+    },
+    {
+      "name": "Stony Silence",
+      "count": 1
+    },
+    {
+      "name": "Strangleroot Geist",
+      "count": 1
+    },
+    {
+      "name": "Summon: Ixion",
+      "count": 1
+    },
+    {
+      "name": "Survival of the Fittest",
+      "count": 1
+    },
+    {
+      "name": "Sylvan Safekeeper",
+      "count": 1
+    },
+    {
+      "name": "Talon Gates of Madara",
+      "count": 1
+    },
+    {
+      "name": "Temple Garden",
+      "count": 1
+    },
+    {
+      "name": "The Queen of Dale",
+      "count": 1
+    },
+    {
+      "name": "Thousand-Year Elixir",
+      "count": 1
+    },
+    {
+      "name": "Touch the Spirit Realm",
+      "count": 1
+    },
+    {
+      "name": "Tyvar, Jubilant Brawler",
+      "count": 1
+    },
+    {
+      "name": "Underground Mortuary",
+      "count": 1
+    },
+    {
+      "name": "Vampiric Tutor",
+      "count": 1
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 1
+    },
+    {
+      "name": "Wall of Roots",
+      "count": 1
+    },
+    {
+      "name": "Warden of the Grove",
+      "count": 1
+    },
+    {
+      "name": "Weathered Wayfarer",
+      "count": 1
+    },
+    {
+      "name": "White Plume Adventurer",
+      "count": 1
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 1
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 1
+    },
+    {
+      "name": "Young Wolf",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Tayam, Luminous Enigma",
+      "count": 1
+    }
+  ],
+  "tags": [],
+  "hash": "255455250a33d214",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 29,
+      "B": 13,
+      "G": 39
+    },
+    "sourceCounts": {
+      "C": 5,
+      "B": 6,
+      "G": 10,
+      "W": 5
+    },
+    "landCount": 31,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 1
+      },
+      {
+        "name": "Arid Mesa",
+        "count": 1
+      },
+      {
+        "name": "Bayou",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 99,
+      "totalCardCount": 99,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Archon of Emeria"
+}

@@ -1,0 +1,395 @@
+{
+  "id": "archidekt-4209161",
+  "format": "paupercommander",
+  "name": "Kediss + Dargo | Pauper Commander",
+  "archetype": "Kediss + Dargo | Pauper Commander",
+  "colors": [
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Abrade",
+    "Accelerate",
+    "Arcane Signet",
+    "Axgard Cavalry",
+    "Big Score",
+    "Blazing Crescendo",
+    "Cathartic Reunion",
+    "Chimney Rabble",
+    "Commander's Sphere",
+    "Crimson Wisps",
+    "Dargo, the Shipwrecker",
+    "Dark-Dweller Oracle",
+    "Demon Bolt",
+    "Dragon Fodder",
+    "Electrickery",
+    "Empty the Warrens",
+    "End the Festivities",
+    "Everflowing Chalice",
+    "Expedite",
+    "Fall of the Hammer",
+    "Fire Diamond",
+    "Fling",
+    "Galvanic Relay",
+    "Generator Servant",
+    "Gleaming Barrier",
+    "Goblin Battle Jester",
+    "Goblin Chirurgeon",
+    "Goblin Instigator",
+    "Goblin Motivator",
+    "Goblin Sledder",
+    "Goblin War Strike",
+    "Goldvein Pick",
+    "Grenzo's Cutthroat",
+    "Grim Initiate",
+    "Hordeling Outburst",
+    "Ichor Wellspring",
+    "Impulsive Pilferer",
+    "Ingot Chewer",
+    "Kediss, Emberclaw Familiar",
+    "Krenko's Command",
+    "Kuldotha Rebirth",
+    "Lightning Bolt",
+    "Maximize Velocity",
+    "Mind Stone",
+    "Mogg War Marshal",
+    "Mountain",
+    "Pirate's Pillage",
+    "Raze the Effigy",
+    "Reckless Barbarian",
+    "Reckless Charge",
+    "Reckless Impulse",
+    "Seize the Spoils",
+    "Shenanigans",
+    "Skirk Prospector",
+    "Smashing Success",
+    "Soul's Fire",
+    "Stinkdrinker Daredevil",
+    "Tavern Brawler",
+    "The Autonomous Furnace",
+    "Thrill of Possibility",
+    "Torch Fiend",
+    "Tormenting Voice",
+    "Unexpected Windfall",
+    "Voldaren Epicure",
+    "Warehouse Thief",
+    "Yavimaya Steelcrusher"
+  ],
+  "event": "Archidekt",
+  "date": "2023-03-27",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4209161",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Accelerate",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Axgard Cavalry",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Blazing Crescendo",
+      "count": 1
+    },
+    {
+      "name": "Cathartic Reunion",
+      "count": 1
+    },
+    {
+      "name": "Chimney Rabble",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Crimson Wisps",
+      "count": 1
+    },
+    {
+      "name": "Dark-Dweller Oracle",
+      "count": 1
+    },
+    {
+      "name": "Demon Bolt",
+      "count": 1
+    },
+    {
+      "name": "Dragon Fodder",
+      "count": 1
+    },
+    {
+      "name": "Electrickery",
+      "count": 1
+    },
+    {
+      "name": "Empty the Warrens",
+      "count": 1
+    },
+    {
+      "name": "End the Festivities",
+      "count": 1
+    },
+    {
+      "name": "Everflowing Chalice",
+      "count": 1
+    },
+    {
+      "name": "Expedite",
+      "count": 1
+    },
+    {
+      "name": "Fall of the Hammer",
+      "count": 1
+    },
+    {
+      "name": "Fire Diamond",
+      "count": 1
+    },
+    {
+      "name": "Fling",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Relay",
+      "count": 1
+    },
+    {
+      "name": "Generator Servant",
+      "count": 1
+    },
+    {
+      "name": "Gleaming Barrier",
+      "count": 1
+    },
+    {
+      "name": "Goblin Battle Jester",
+      "count": 1
+    },
+    {
+      "name": "Goblin Chirurgeon",
+      "count": 1
+    },
+    {
+      "name": "Goblin Instigator",
+      "count": 1
+    },
+    {
+      "name": "Goblin Motivator",
+      "count": 1
+    },
+    {
+      "name": "Goblin Sledder",
+      "count": 1
+    },
+    {
+      "name": "Goblin War Strike",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Grenzo's Cutthroat",
+      "count": 1
+    },
+    {
+      "name": "Grim Initiate",
+      "count": 1
+    },
+    {
+      "name": "Hordeling Outburst",
+      "count": 1
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Impulsive Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Ingot Chewer",
+      "count": 1
+    },
+    {
+      "name": "Krenko's Command",
+      "count": 1
+    },
+    {
+      "name": "Kuldotha Rebirth",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Maximize Velocity",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mogg War Marshal",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 35
+    },
+    {
+      "name": "Pirate's Pillage",
+      "count": 1
+    },
+    {
+      "name": "Raze the Effigy",
+      "count": 1
+    },
+    {
+      "name": "Reckless Barbarian",
+      "count": 1
+    },
+    {
+      "name": "Reckless Charge",
+      "count": 1
+    },
+    {
+      "name": "Reckless Impulse",
+      "count": 1
+    },
+    {
+      "name": "Seize the Spoils",
+      "count": 1
+    },
+    {
+      "name": "Shenanigans",
+      "count": 1
+    },
+    {
+      "name": "Skirk Prospector",
+      "count": 1
+    },
+    {
+      "name": "Smashing Success",
+      "count": 1
+    },
+    {
+      "name": "Soul's Fire",
+      "count": 1
+    },
+    {
+      "name": "Stinkdrinker Daredevil",
+      "count": 1
+    },
+    {
+      "name": "Tavern Brawler",
+      "count": 1
+    },
+    {
+      "name": "The Autonomous Furnace",
+      "count": 1
+    },
+    {
+      "name": "Thrill of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Torch Fiend",
+      "count": 1
+    },
+    {
+      "name": "Tormenting Voice",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Voldaren Epicure",
+      "count": 1
+    },
+    {
+      "name": "Warehouse Thief",
+      "count": 1
+    },
+    {
+      "name": "Yavimaya Steelcrusher",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Dargo, the Shipwrecker",
+      "count": 1
+    },
+    {
+      "name": "Kediss, Emberclaw Familiar",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Aggro",
+    "Voltron",
+    "by LegendaryCreature-Kyle"
+  ],
+  "hash": "c5a2f05afd00876b",
+  "viewCount": 2058,
+  "manaProfile": {
+    "colors": [
+      "R"
+    ],
+    "pipCounts": {
+      "R": 56
+    },
+    "sourceCounts": {
+      "R": 36
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 35
+      },
+      {
+        "name": "The Autonomous Furnace",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 64,
+      "totalCardCount": 64,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ingot Chewer"
+}

@@ -1,0 +1,206 @@
+{
+  "id": "mtgtop8-91364-893900",
+  "format": "legacy",
+  "name": "Ub Show And Tell",
+  "archetype": "Ub Show And Tell",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Tomb",
+    "Archon of Cruelty",
+    "Boseiju, Who Shelters All",
+    "Brainstorm",
+    "City of Traitors",
+    "Daze",
+    "Echoing Truth",
+    "Emrakul, the Aeons Torn",
+    "Flooded Strand",
+    "Force of Will",
+    "Griselbrand",
+    "Island",
+    "Leyline of Sanctity",
+    "Lim-Dûl's Vault",
+    "Lotus Petal",
+    "Misty Rainforest",
+    "Null Rod",
+    "Omniscience",
+    "Polluted Delta",
+    "Ponder",
+    "Scalding Tarn",
+    "Show and Tell",
+    "Surgical Extraction",
+    "Thoughtseize",
+    "Undercity Sewers",
+    "Underground Sea",
+    "Vesuvan Drifter"
+  ],
+  "event": "8ª Etapa LML 2026 @ Vault of Cards (Belo Horizonte, Brazil)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91364&d=893900&f=LE",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 3
+    },
+    {
+      "name": "Archon of Cruelty",
+      "count": 2
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "City of Traitors",
+      "count": 2
+    },
+    {
+      "name": "Daze",
+      "count": 4
+    },
+    {
+      "name": "Echoing Truth",
+      "count": 1
+    },
+    {
+      "name": "Emrakul, the Aeons Torn",
+      "count": 3
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 2
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Griselbrand",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 3
+    },
+    {
+      "name": "Lim-Dûl's Vault",
+      "count": 3
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Omniscience",
+      "count": 2
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 2
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 2
+    },
+    {
+      "name": "Show and Tell",
+      "count": 4
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Underground Sea",
+      "count": 2
+    },
+    {
+      "name": "Vesuvan Drifter",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Boseiju, Who Shelters All",
+      "count": 3
+    },
+    {
+      "name": "Leyline of Sanctity",
+      "count": 3
+    },
+    {
+      "name": "Null Rod",
+      "count": 2
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 3
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "b663a5434b5f75d0",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 23,
+      "U": 38
+    },
+    "sourceCounts": {
+      "C": 5,
+      "U": 6,
+      "B": 3
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 3
+      },
+      {
+        "name": "Island",
+        "count": 3
+      },
+      {
+        "name": "City of Traitors",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Emrakul, the Aeons Torn"
+}

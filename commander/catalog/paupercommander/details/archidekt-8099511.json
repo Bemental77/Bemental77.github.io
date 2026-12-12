@@ -1,0 +1,410 @@
+{
+  "id": "archidekt-8099511",
+  "format": "paupercommander",
+  "name": "Uncommanders - Mayhem in the Streets",
+  "archetype": "Uncommanders - Mayhem in the Streets",
+  "colors": [
+    "B",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Abyssal Gatekeeper",
+    "Accursed Marauder",
+    "Akki Blizzard-Herder",
+    "Big Score",
+    "Bitter Reunion",
+    "Blood Fountain",
+    "Bone Splinters",
+    "Burnt Offering",
+    "Cathartic Reunion",
+    "Chain Devil",
+    "Commander's Sphere",
+    "Corrupted Conviction",
+    "Costly Plunder",
+    "Creeping Bloodsucker",
+    "Dark Ritual",
+    "Dark-Dweller Oracle",
+    "Deadly Dispute",
+    "Demand Answers",
+    "Demon's Disciple",
+    "Diabolic Edict",
+    "Disciple of the Vault",
+    "Emrakul's Hatcher",
+    "Evolving Wilds",
+    "Executioner's Capsule",
+    "Extract a Confession",
+    "Faithless Looting",
+    "Falkenrath Noble",
+    "Fanatical Offering",
+    "Feed the Swarm",
+    "Fleshbag Marauder",
+    "Gleaming Barrier",
+    "Glimpse the Impossible",
+    "Greedy Freebooter",
+    "Hordeling Outburst",
+    "Impulsive Pilferer",
+    "Innocent Blood",
+    "Macabre Reconstruction",
+    "Marching Duodrone",
+    "Mayhem Devil",
+    "Mind Stone",
+    "Mirkwood Bats",
+    "Mogg War Marshal",
+    "Mountain",
+    "Myrkul's Edict",
+    "Nihil Spellbomb",
+    "Patron of the Arts",
+    "Peat Bog",
+    "Pirate's Pillage",
+    "Prized Statue",
+    "Quarrel's End",
+    "Rapacious One",
+    "Reckless Impulse",
+    "Sandstone Needle",
+    "Seize the Spoils",
+    "Shambling Ghast",
+    "Shiny Impetus",
+    "Slum Reaper",
+    "Soldevi Adnate",
+    "Swamp",
+    "Tavern Scoundrel",
+    "Terminate",
+    "Terramorphic Expanse",
+    "Tithing Blade",
+    "Tremble",
+    "Tyrant's Choice",
+    "Unexpected Windfall",
+    "Village Rites"
+  ],
+  "event": "Archidekt",
+  "date": "2024-06-22",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/8099511",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Abyssal Gatekeeper",
+      "count": 1
+    },
+    {
+      "name": "Accursed Marauder",
+      "count": 1
+    },
+    {
+      "name": "Akki Blizzard-Herder",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Bitter Reunion",
+      "count": 1
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 1
+    },
+    {
+      "name": "Bone Splinters",
+      "count": 1
+    },
+    {
+      "name": "Burnt Offering",
+      "count": 1
+    },
+    {
+      "name": "Cathartic Reunion",
+      "count": 1
+    },
+    {
+      "name": "Chain Devil",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Corrupted Conviction",
+      "count": 1
+    },
+    {
+      "name": "Costly Plunder",
+      "count": 1
+    },
+    {
+      "name": "Creeping Bloodsucker",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Dark-Dweller Oracle",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Demand Answers",
+      "count": 1
+    },
+    {
+      "name": "Demon's Disciple",
+      "count": 1
+    },
+    {
+      "name": "Diabolic Edict",
+      "count": 1
+    },
+    {
+      "name": "Disciple of the Vault",
+      "count": 1
+    },
+    {
+      "name": "Emrakul's Hatcher",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Executioner's Capsule",
+      "count": 1
+    },
+    {
+      "name": "Extract a Confession",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Falkenrath Noble",
+      "count": 1
+    },
+    {
+      "name": "Fanatical Offering",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Fleshbag Marauder",
+      "count": 1
+    },
+    {
+      "name": "Gleaming Barrier",
+      "count": 1
+    },
+    {
+      "name": "Glimpse the Impossible",
+      "count": 1
+    },
+    {
+      "name": "Greedy Freebooter",
+      "count": 1
+    },
+    {
+      "name": "Hordeling Outburst",
+      "count": 1
+    },
+    {
+      "name": "Impulsive Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Innocent Blood",
+      "count": 1
+    },
+    {
+      "name": "Macabre Reconstruction",
+      "count": 1
+    },
+    {
+      "name": "Marching Duodrone",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mirkwood Bats",
+      "count": 1
+    },
+    {
+      "name": "Mogg War Marshal",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 17
+    },
+    {
+      "name": "Myrkul's Edict",
+      "count": 1
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Patron of the Arts",
+      "count": 1
+    },
+    {
+      "name": "Peat Bog",
+      "count": 1
+    },
+    {
+      "name": "Pirate's Pillage",
+      "count": 1
+    },
+    {
+      "name": "Prized Statue",
+      "count": 1
+    },
+    {
+      "name": "Quarrel's End",
+      "count": 1
+    },
+    {
+      "name": "Rapacious One",
+      "count": 1
+    },
+    {
+      "name": "Reckless Impulse",
+      "count": 1
+    },
+    {
+      "name": "Sandstone Needle",
+      "count": 1
+    },
+    {
+      "name": "Seize the Spoils",
+      "count": 1
+    },
+    {
+      "name": "Shambling Ghast",
+      "count": 1
+    },
+    {
+      "name": "Shiny Impetus",
+      "count": 1
+    },
+    {
+      "name": "Slum Reaper",
+      "count": 1
+    },
+    {
+      "name": "Soldevi Adnate",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 17
+    },
+    {
+      "name": "Tavern Scoundrel",
+      "count": 1
+    },
+    {
+      "name": "Terminate",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Tithing Blade",
+      "count": 1
+    },
+    {
+      "name": "Tremble",
+      "count": 1
+    },
+    {
+      "name": "Tyrant's Choice",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Mayhem Devil",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Kjeldur"
+  ],
+  "hash": "a51ddd6806969b98",
+  "viewCount": 1043,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 26,
+      "B": 32
+    },
+    "sourceCounts": {
+      "R": 18,
+      "B": 18
+    },
+    "landCount": 38,
+    "predominantColors": [
+      "R",
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 17
+      },
+      {
+        "name": "Swamp",
+        "count": 17
+      },
+      {
+        "name": "Evolving Wilds",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 67,
+      "totalCardCount": 67,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Rapacious One"
+}

@@ -1,0 +1,423 @@
+{
+  "id": "archidekt-4965420",
+  "format": "paupercommander",
+  "name": "Pauper EDH - Simic Scry Elves",
+  "archetype": "Pauper EDH - Simic Scry Elves",
+  "colors": [
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Anticognition",
+    "Arwen Undómiel",
+    "Arwen's Gift",
+    "Bant Panorama",
+    "Broken Wings",
+    "Bronze Walrus",
+    "Chance-Met Elves",
+    "Charge Through",
+    "Charmed Sleep",
+    "Clear the Mind",
+    "Cliffhaven Kitesail",
+    "Cloak of the Bat",
+    "Compulsive Research",
+    "Cultivate",
+    "Disdainful Stroke",
+    "Dissolve",
+    "Elven Farsight",
+    "Essence Scatter",
+    "Evolving Wilds",
+    "Explore",
+    "Forest",
+    "Galadhrim Guide",
+    "Greater Tanuki",
+    "Grey Havens Navigator",
+    "Hithlain Knots",
+    "Ichthyomorphosis",
+    "Introduction to Prophecy",
+    "Island",
+    "Isolation at Orthanc",
+    "Joraga Visionary",
+    "Knights of Dol Amroth",
+    "Lembas",
+    "Llanowar Visionary",
+    "Lothlórien Lookout",
+    "Lórien Revealed",
+    "Mana Geode",
+    "Mnemonic Sphere",
+    "Naiad of Hidden Coves",
+    "Natural Reclamation",
+    "Nimrodel Watcher",
+    "Nissa's Pilgrimage",
+    "Opt",
+    "Pelargir Survivor",
+    "Prophet of the Peak",
+    "Quandrix Campus",
+    "Rabid Bite",
+    "Rain of Revelation",
+    "Ram Through",
+    "Ravenform",
+    "Reclaim the Wastes",
+    "Revenge of the Drowned",
+    "Rosethorn Acolyte",
+    "Run Away Together",
+    "Shower of Arrows",
+    "Sigiled Starfish",
+    "Silver Raven",
+    "Smell Fear",
+    "Spell Pierce",
+    "Surrounded by Orcs",
+    "Tajuru Blightblade",
+    "Tamiyo's Compleation",
+    "The Modern Age",
+    "Thornwood Falls",
+    "Thriving Isle",
+    "Unexplained Vision",
+    "Willow-Wind",
+    "Wose Pathfinder",
+    "You Come to a River",
+    "You Find the Villains' Lair",
+    "Young Blue Dragon"
+  ],
+  "event": "Archidekt",
+  "date": "2023-07-28",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4965420",
+  "mainboard": [
+    {
+      "name": "Anticognition",
+      "count": 1
+    },
+    {
+      "name": "Arwen's Gift",
+      "count": 1
+    },
+    {
+      "name": "Bant Panorama",
+      "count": 1
+    },
+    {
+      "name": "Broken Wings",
+      "count": 1
+    },
+    {
+      "name": "Bronze Walrus",
+      "count": 1
+    },
+    {
+      "name": "Chance-Met Elves",
+      "count": 1
+    },
+    {
+      "name": "Charge Through",
+      "count": 1
+    },
+    {
+      "name": "Charmed Sleep",
+      "count": 1
+    },
+    {
+      "name": "Clear the Mind",
+      "count": 1
+    },
+    {
+      "name": "Cliffhaven Kitesail",
+      "count": 1
+    },
+    {
+      "name": "Cloak of the Bat",
+      "count": 1
+    },
+    {
+      "name": "Compulsive Research",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Dissolve",
+      "count": 1
+    },
+    {
+      "name": "Elven Farsight",
+      "count": 1
+    },
+    {
+      "name": "Essence Scatter",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Explore",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 15
+    },
+    {
+      "name": "Galadhrim Guide",
+      "count": 1
+    },
+    {
+      "name": "Greater Tanuki",
+      "count": 1
+    },
+    {
+      "name": "Grey Havens Navigator",
+      "count": 1
+    },
+    {
+      "name": "Hithlain Knots",
+      "count": 1
+    },
+    {
+      "name": "Ichthyomorphosis",
+      "count": 1
+    },
+    {
+      "name": "Introduction to Prophecy",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 17
+    },
+    {
+      "name": "Isolation at Orthanc",
+      "count": 1
+    },
+    {
+      "name": "Joraga Visionary",
+      "count": 1
+    },
+    {
+      "name": "Knights of Dol Amroth",
+      "count": 1
+    },
+    {
+      "name": "Lembas",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Visionary",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Lothlórien Lookout",
+      "count": 1
+    },
+    {
+      "name": "Mana Geode",
+      "count": 1
+    },
+    {
+      "name": "Mnemonic Sphere",
+      "count": 1
+    },
+    {
+      "name": "Naiad of Hidden Coves",
+      "count": 1
+    },
+    {
+      "name": "Natural Reclamation",
+      "count": 1
+    },
+    {
+      "name": "Nimrodel Watcher",
+      "count": 1
+    },
+    {
+      "name": "Nissa's Pilgrimage",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 1
+    },
+    {
+      "name": "Pelargir Survivor",
+      "count": 1
+    },
+    {
+      "name": "Prophet of the Peak",
+      "count": 1
+    },
+    {
+      "name": "Quandrix Campus",
+      "count": 1
+    },
+    {
+      "name": "Rabid Bite",
+      "count": 1
+    },
+    {
+      "name": "Rain of Revelation",
+      "count": 1
+    },
+    {
+      "name": "Ram Through",
+      "count": 1
+    },
+    {
+      "name": "Ravenform",
+      "count": 1
+    },
+    {
+      "name": "Reclaim the Wastes",
+      "count": 1
+    },
+    {
+      "name": "Revenge of the Drowned",
+      "count": 1
+    },
+    {
+      "name": "Rosethorn Acolyte",
+      "count": 1
+    },
+    {
+      "name": "Run Away Together",
+      "count": 1
+    },
+    {
+      "name": "Shower of Arrows",
+      "count": 1
+    },
+    {
+      "name": "Sigiled Starfish",
+      "count": 1
+    },
+    {
+      "name": "Silver Raven",
+      "count": 1
+    },
+    {
+      "name": "Smell Fear",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Surrounded by Orcs",
+      "count": 1
+    },
+    {
+      "name": "Tajuru Blightblade",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Compleation",
+      "count": 1
+    },
+    {
+      "name": "The Modern Age",
+      "count": 1
+    },
+    {
+      "name": "Thornwood Falls",
+      "count": 1
+    },
+    {
+      "name": "Thriving Isle",
+      "count": 1
+    },
+    {
+      "name": "Unexplained Vision",
+      "count": 1
+    },
+    {
+      "name": "Willow-Wind",
+      "count": 1
+    },
+    {
+      "name": "Wose Pathfinder",
+      "count": 1
+    },
+    {
+      "name": "You Come to a River",
+      "count": 1
+    },
+    {
+      "name": "You Find the Villains' Lair",
+      "count": 1
+    },
+    {
+      "name": "Young Blue Dragon",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Arwen Undómiel",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Scry",
+    "by Urashima"
+  ],
+  "hash": "f131e1388bb763ab",
+  "viewCount": 961,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 39,
+      "G": 23
+    },
+    "sourceCounts": {
+      "C": 1,
+      "G": 17,
+      "U": 19
+    },
+    "landCount": 37,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 17
+      },
+      {
+        "name": "Forest",
+        "count": 15
+      },
+      {
+        "name": "Bant Panorama",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 69,
+      "totalCardCount": 69,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Greater Tanuki"
+}

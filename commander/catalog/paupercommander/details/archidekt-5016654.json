@@ -1,0 +1,490 @@
+{
+  "id": "archidekt-5016654",
+  "format": "paupercommander",
+  "name": "Pauper Token Selesnya",
+  "archetype": "Pauper Token Selesnya",
+  "colors": [
+    "C",
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abundant Growth",
+    "Act of Heroism",
+    "Adamant Will",
+    "Aerial Maneuver",
+    "Aim High",
+    "Ainok Bond-Kin",
+    "Ainok Guide",
+    "Ajani's Sunstriker",
+    "Akroan Skyguard",
+    "Alley Evasion",
+    "Ancestral Blade",
+    "Ancient Brontodon",
+    "Angel of the Dawn",
+    "Angelic Intervention",
+    "Apex Hawks",
+    "Apostle's Blessing",
+    "Arbor Armament",
+    "Arborea Pegasus",
+    "Archway Commons",
+    "Arlinn's Wolf",
+    "Armored Wolf-Rider",
+    "Armory of Iroas",
+    "Augur il-Vec",
+    "Awe Strike",
+    "Bastion Mastodon",
+    "Beskir Shieldmate",
+    "Big Play",
+    "Bitterbow Sharpshooters",
+    "Blessed Defiance",
+    "Blisterpod",
+    "Blossoming Sands",
+    "Bone Saw",
+    "Bonesplitter",
+    "Brindle Shoat",
+    "Cadira, Caller of the Small",
+    "Cartouche of Solidarity",
+    "Cathar's Shield",
+    "Centaur Healer",
+    "Centaur Safeguard",
+    "Centaur's Herald",
+    "Cloakwood Swarmkeeper",
+    "Command Tower",
+    "Common Bond",
+    "Crash of Rhino Beetles",
+    "Darksteel Axe",
+    "Darksteel Citadel",
+    "Doomed Traveler",
+    "Druid's Deliverance",
+    "Elephant Guide",
+    "Evolution Charm",
+    "Evolving Wilds",
+    "Explorer's Scope",
+    "Fog of War",
+    "Font of Fertility",
+    "Forest",
+    "Greatsword of Tyr",
+    "Grizzled Leotau",
+    "Guardian of Vitu-Ghazi",
+    "Juniper Order Rootweaver",
+    "Kabira Crossroads",
+    "Khalni Heart Expedition",
+    "Knightly Valor",
+    "Leather Armor",
+    "Leonin Armorguard",
+    "Llanowar Knight",
+    "Medicine Runner",
+    "Nurturing Presence",
+    "Plains",
+    "Qasali Pridemage",
+    "Radiant Fountain",
+    "Radiant Grove",
+    "Safehold Elite",
+    "Sejiri Steppe",
+    "Selesnya Guildgate",
+    "Selesnya Sanctuary",
+    "Shimmerdrift Vale",
+    "Steward of Valeron",
+    "Terramorphic Expanse",
+    "Thallid Shell-Dweller",
+    "Thornglint Bridge",
+    "Turntimber Grove",
+    "Uncharted Haven",
+    "Valor of the Worthy"
+  ],
+  "event": "Archidekt",
+  "date": "2024-09-14",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5016654",
+  "mainboard": [
+    {
+      "name": "Abundant Growth",
+      "count": 1
+    },
+    {
+      "name": "Act of Heroism",
+      "count": 1
+    },
+    {
+      "name": "Adamant Will",
+      "count": 1
+    },
+    {
+      "name": "Aerial Maneuver",
+      "count": 1
+    },
+    {
+      "name": "Aim High",
+      "count": 1
+    },
+    {
+      "name": "Ainok Bond-Kin",
+      "count": 1
+    },
+    {
+      "name": "Ainok Guide",
+      "count": 1
+    },
+    {
+      "name": "Ajani's Sunstriker",
+      "count": 1
+    },
+    {
+      "name": "Akroan Skyguard",
+      "count": 1
+    },
+    {
+      "name": "Alley Evasion",
+      "count": 1
+    },
+    {
+      "name": "Ancestral Blade",
+      "count": 1
+    },
+    {
+      "name": "Ancient Brontodon",
+      "count": 1
+    },
+    {
+      "name": "Angel of the Dawn",
+      "count": 1
+    },
+    {
+      "name": "Angelic Intervention",
+      "count": 1
+    },
+    {
+      "name": "Apex Hawks",
+      "count": 1
+    },
+    {
+      "name": "Apostle's Blessing",
+      "count": 1
+    },
+    {
+      "name": "Arbor Armament",
+      "count": 1
+    },
+    {
+      "name": "Arborea Pegasus",
+      "count": 1
+    },
+    {
+      "name": "Archway Commons",
+      "count": 1
+    },
+    {
+      "name": "Arlinn's Wolf",
+      "count": 1
+    },
+    {
+      "name": "Armored Wolf-Rider",
+      "count": 1
+    },
+    {
+      "name": "Armory of Iroas",
+      "count": 1
+    },
+    {
+      "name": "Augur il-Vec",
+      "count": 1
+    },
+    {
+      "name": "Awe Strike",
+      "count": 1
+    },
+    {
+      "name": "Bastion Mastodon",
+      "count": 1
+    },
+    {
+      "name": "Beskir Shieldmate",
+      "count": 1
+    },
+    {
+      "name": "Big Play",
+      "count": 1
+    },
+    {
+      "name": "Bitterbow Sharpshooters",
+      "count": 1
+    },
+    {
+      "name": "Blessed Defiance",
+      "count": 1
+    },
+    {
+      "name": "Blisterpod",
+      "count": 1
+    },
+    {
+      "name": "Blossoming Sands",
+      "count": 1
+    },
+    {
+      "name": "Bone Saw",
+      "count": 1
+    },
+    {
+      "name": "Bonesplitter",
+      "count": 1
+    },
+    {
+      "name": "Brindle Shoat",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Solidarity",
+      "count": 1
+    },
+    {
+      "name": "Cathar's Shield",
+      "count": 1
+    },
+    {
+      "name": "Centaur Healer",
+      "count": 1
+    },
+    {
+      "name": "Centaur Safeguard",
+      "count": 1
+    },
+    {
+      "name": "Centaur's Herald",
+      "count": 1
+    },
+    {
+      "name": "Cloakwood Swarmkeeper",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Common Bond",
+      "count": 1
+    },
+    {
+      "name": "Crash of Rhino Beetles",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Axe",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Doomed Traveler",
+      "count": 1
+    },
+    {
+      "name": "Druid's Deliverance",
+      "count": 1
+    },
+    {
+      "name": "Elephant Guide",
+      "count": 1
+    },
+    {
+      "name": "Evolution Charm",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Explorer's Scope",
+      "count": 1
+    },
+    {
+      "name": "Fog of War",
+      "count": 1
+    },
+    {
+      "name": "Font of Fertility",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 9
+    },
+    {
+      "name": "Greatsword of Tyr",
+      "count": 1
+    },
+    {
+      "name": "Grizzled Leotau",
+      "count": 1
+    },
+    {
+      "name": "Guardian of Vitu-Ghazi",
+      "count": 1
+    },
+    {
+      "name": "Juniper Order Rootweaver",
+      "count": 1
+    },
+    {
+      "name": "Kabira Crossroads",
+      "count": 1
+    },
+    {
+      "name": "Khalni Heart Expedition",
+      "count": 1
+    },
+    {
+      "name": "Knightly Valor",
+      "count": 1
+    },
+    {
+      "name": "Leather Armor",
+      "count": 1
+    },
+    {
+      "name": "Leonin Armorguard",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Knight",
+      "count": 1
+    },
+    {
+      "name": "Medicine Runner",
+      "count": 1
+    },
+    {
+      "name": "Nurturing Presence",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 10
+    },
+    {
+      "name": "Qasali Pridemage",
+      "count": 1
+    },
+    {
+      "name": "Radiant Fountain",
+      "count": 1
+    },
+    {
+      "name": "Radiant Grove",
+      "count": 1
+    },
+    {
+      "name": "Safehold Elite",
+      "count": 1
+    },
+    {
+      "name": "Sejiri Steppe",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Shimmerdrift Vale",
+      "count": 1
+    },
+    {
+      "name": "Steward of Valeron",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thallid Shell-Dweller",
+      "count": 1
+    },
+    {
+      "name": "Thornglint Bridge",
+      "count": 1
+    },
+    {
+      "name": "Turntimber Grove",
+      "count": 1
+    },
+    {
+      "name": "Uncharted Haven",
+      "count": 1
+    },
+    {
+      "name": "Valor of the Worthy",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Cadira, Caller of the Small",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Budget",
+    "Casual",
+    "Tokens",
+    "by Kharselim"
+  ],
+  "hash": "44a092c658c1def6",
+  "viewCount": 986,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 33,
+      "W": 37
+    },
+    "sourceCounts": {
+      "G": 15,
+      "W": 17,
+      "C": 2
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 10
+      },
+      {
+        "name": "Forest",
+        "count": 9
+      },
+      {
+        "name": "Archway Commons",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 82,
+      "totalCardCount": 82,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ancient Brontodon"
+}

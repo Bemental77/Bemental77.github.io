@@ -1,0 +1,478 @@
+{
+  "id": "archidekt-4961934",
+  "format": "paupercommander",
+  "name": "Guttersnipe PDH",
+  "archetype": "Guttersnipe PDH",
+  "colors": [
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aftershock",
+    "Akki Scrapchomper",
+    "Alchemist's Greeting",
+    "Arcane Signet",
+    "Big Score",
+    "Bonder's Ornament",
+    "Burst Lightning",
+    "Chromatic Star",
+    "Crash Through",
+    "Desert of the Fervent",
+    "Dragon Fodder",
+    "Dwarven Mine",
+    "Electric Revelation",
+    "Electrickery",
+    "Erebor Flamesmith",
+    "Excavation Explosion",
+    "Experimental Synthesizer",
+    "Faithless Looting",
+    "Faithless Salvaging",
+    "Fang Dragon",
+    "Fiery Temper",
+    "Fire Prophecy",
+    "Firebolt",
+    "Firebrand Archer",
+    "Flame Jab",
+    "Flame Rift",
+    "Flame Slash",
+    "Flick a Coin",
+    "Forgotten Cave",
+    "Frantic Firebolt",
+    "Geistflame",
+    "Goblin Chirurgeon",
+    "Grabby Giant",
+    "Great Furnace",
+    "Guttersnipe",
+    "Haunted Fengraf",
+    "Herbal Poultice",
+    "Holdout Settlement",
+    "Honor the God-Pharaoh",
+    "Hordeling Outburst",
+    "Improvised Club",
+    "Kessig Flamebreather",
+    "Lava Dart",
+    "Lava Storm",
+    "Lightning Bolt",
+    "Makeshift Munitions",
+    "Merchant of the Vale",
+    "Mind Stone",
+    "Mountain",
+    "Network Terminal",
+    "Opal Palace",
+    "Orcish Cannonade",
+    "Path of Ancestry",
+    "Pirate's Pillage",
+    "Pyre Hound",
+    "Quarrel's End",
+    "Reckless Impulse",
+    "Renegade Tactics",
+    "Revolutionist",
+    "Satyr's Cunning",
+    "Scaretiller",
+    "Seething Anger",
+    "Seize the Spoils",
+    "Shattering Pulse",
+    "Sizzle",
+    "Smoldering Crater",
+    "Springleaf Drum",
+    "Staggershock",
+    "Study Hall",
+    "Survivors' Encampment",
+    "Swirling Sandstorm",
+    "Tavern Brawler",
+    "The Autonomous Furnace",
+    "Thermo-Alchemist",
+    "Thrill of Possibility",
+    "Tocasia's Dig Site",
+    "Unexpected Windfall",
+    "Unruly Catapult",
+    "Warehouse Thief",
+    "Warlord's Fury",
+    "Whispersilk Cloak",
+    "Wrenn's Resolve"
+  ],
+  "event": "Archidekt",
+  "date": "2023-08-26",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4961934",
+  "mainboard": [
+    {
+      "name": "Aftershock",
+      "count": 1
+    },
+    {
+      "name": "Akki Scrapchomper",
+      "count": 1
+    },
+    {
+      "name": "Alchemist's Greeting",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Burst Lightning",
+      "count": 1
+    },
+    {
+      "name": "Chromatic Star",
+      "count": 1
+    },
+    {
+      "name": "Crash Through",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Fervent",
+      "count": 1
+    },
+    {
+      "name": "Dragon Fodder",
+      "count": 1
+    },
+    {
+      "name": "Dwarven Mine",
+      "count": 1
+    },
+    {
+      "name": "Electric Revelation",
+      "count": 1
+    },
+    {
+      "name": "Electrickery",
+      "count": 1
+    },
+    {
+      "name": "Erebor Flamesmith",
+      "count": 1
+    },
+    {
+      "name": "Excavation Explosion",
+      "count": 1
+    },
+    {
+      "name": "Experimental Synthesizer",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Faithless Salvaging",
+      "count": 1
+    },
+    {
+      "name": "Fang Dragon",
+      "count": 1
+    },
+    {
+      "name": "Fiery Temper",
+      "count": 1
+    },
+    {
+      "name": "Fire Prophecy",
+      "count": 1
+    },
+    {
+      "name": "Firebolt",
+      "count": 1
+    },
+    {
+      "name": "Firebrand Archer",
+      "count": 1
+    },
+    {
+      "name": "Flame Jab",
+      "count": 1
+    },
+    {
+      "name": "Flame Rift",
+      "count": 1
+    },
+    {
+      "name": "Flame Slash",
+      "count": 1
+    },
+    {
+      "name": "Flick a Coin",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Frantic Firebolt",
+      "count": 1
+    },
+    {
+      "name": "Geistflame",
+      "count": 1
+    },
+    {
+      "name": "Goblin Chirurgeon",
+      "count": 1
+    },
+    {
+      "name": "Grabby Giant",
+      "count": 1
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Herbal Poultice",
+      "count": 1
+    },
+    {
+      "name": "Holdout Settlement",
+      "count": 1
+    },
+    {
+      "name": "Honor the God-Pharaoh",
+      "count": 1
+    },
+    {
+      "name": "Hordeling Outburst",
+      "count": 1
+    },
+    {
+      "name": "Improvised Club",
+      "count": 1
+    },
+    {
+      "name": "Kessig Flamebreather",
+      "count": 1
+    },
+    {
+      "name": "Lava Dart",
+      "count": 1
+    },
+    {
+      "name": "Lava Storm",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Makeshift Munitions",
+      "count": 1
+    },
+    {
+      "name": "Merchant of the Vale",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 19
+    },
+    {
+      "name": "Network Terminal",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Orcish Cannonade",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Pirate's Pillage",
+      "count": 1
+    },
+    {
+      "name": "Pyre Hound",
+      "count": 1
+    },
+    {
+      "name": "Quarrel's End",
+      "count": 1
+    },
+    {
+      "name": "Reckless Impulse",
+      "count": 1
+    },
+    {
+      "name": "Renegade Tactics",
+      "count": 1
+    },
+    {
+      "name": "Revolutionist",
+      "count": 1
+    },
+    {
+      "name": "Satyr's Cunning",
+      "count": 1
+    },
+    {
+      "name": "Scaretiller",
+      "count": 1
+    },
+    {
+      "name": "Seething Anger",
+      "count": 1
+    },
+    {
+      "name": "Seize the Spoils",
+      "count": 1
+    },
+    {
+      "name": "Shattering Pulse",
+      "count": 1
+    },
+    {
+      "name": "Sizzle",
+      "count": 1
+    },
+    {
+      "name": "Smoldering Crater",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Staggershock",
+      "count": 1
+    },
+    {
+      "name": "Study Hall",
+      "count": 1
+    },
+    {
+      "name": "Survivors' Encampment",
+      "count": 1
+    },
+    {
+      "name": "Swirling Sandstorm",
+      "count": 1
+    },
+    {
+      "name": "Tavern Brawler",
+      "count": 1
+    },
+    {
+      "name": "The Autonomous Furnace",
+      "count": 1
+    },
+    {
+      "name": "Thermo-Alchemist",
+      "count": 1
+    },
+    {
+      "name": "Thrill of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Tocasia's Dig Site",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Unruly Catapult",
+      "count": 1
+    },
+    {
+      "name": "Warehouse Thief",
+      "count": 1
+    },
+    {
+      "name": "Warlord's Fury",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Wrenn's Resolve",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Guttersnipe",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by nat_content"
+  ],
+  "hash": "2479f6e1ea465b92",
+  "viewCount": 2218,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 68
+    },
+    "sourceCounts": {
+      "R": 25,
+      "C": 2
+    },
+    "landCount": 32,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 19
+      },
+      {
+        "name": "Desert of the Fervent",
+        "count": 1
+      },
+      {
+        "name": "Dwarven Mine",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 81,
+      "totalCardCount": 81,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Fang Dragon"
+}

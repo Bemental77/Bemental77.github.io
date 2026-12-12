@@ -1,0 +1,412 @@
+{
+  "id": "archidekt-4279375",
+  "format": "paupercommander",
+  "name": "PDH - Syr Konrad",
+  "archetype": "PDH - Syr Konrad",
+  "colors": [
+    "B"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Another Chance",
+    "Arcane Signet",
+    "Ashes to Ashes",
+    "Atrocious Experiment",
+    "Barren Moor",
+    "Blessing of Leeches",
+    "Blood Pet",
+    "Bog Witch",
+    "Bojuka Bog",
+    "Bonder's Ornament",
+    "Bubbling Muck",
+    "Cabal Ritual",
+    "Carrion Feeder",
+    "Commander's Sphere",
+    "Crypt Incursion",
+    "Crypt Rats",
+    "Culling the Weak",
+    "Dark Ritual",
+    "Deadly Dispute",
+    "Defiant Salvager",
+    "Dimir House Guard",
+    "Dusk Legion Zealot",
+    "Eerie Soultender",
+    "Evincar's Justice",
+    "Eye Collector",
+    "Eyeblight Cullers",
+    "Faerie Macabre",
+    "Feed the Swarm",
+    "Fellwar Stone",
+    "First-Sphere Gargantua",
+    "Fleshbag Marauder",
+    "Funeral Rites",
+    "Gorging Vulture",
+    "Gray Merchant of Asphodel",
+    "Gurmag Angler",
+    "Haunting Misery",
+    "Honored Heirloom",
+    "Infectious Inquiry",
+    "Infernal Idol",
+    "Leaden Myr",
+    "Mind Stone",
+    "Mindwrack Harpy",
+    "Mortuary Mire",
+    "Night's Whisper",
+    "Nihil Spellbomb",
+    "Orzhov Euthanist",
+    "Persistent Specimen",
+    "Pestilence",
+    "Phyrexian Rager",
+    "Ravenous Gigamole",
+    "Returned Reveler",
+    "Rowan's Grim Search",
+    "Scrapwork Rager",
+    "Shambling Ghast",
+    "Sign in Blood",
+    "Snarling Gorehound",
+    "Snuff Out",
+    "Soldevi Adnate",
+    "Songs of the Damned",
+    "Stinkweed Imp",
+    "Street Wraith",
+    "Swamp",
+    "Syr Konrad, the Grim",
+    "The Dross Pits",
+    "Tortured Existence",
+    "Village Rites",
+    "Viscera Seer",
+    "Wayfarer's Bauble",
+    "Witch's Cottage"
+  ],
+  "event": "Archidekt",
+  "date": "2024-02-16",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4279375",
+  "mainboard": [
+    {
+      "name": "Another Chance",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ashes to Ashes",
+      "count": 1
+    },
+    {
+      "name": "Atrocious Experiment",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Blessing of Leeches",
+      "count": 1
+    },
+    {
+      "name": "Blood Pet",
+      "count": 1
+    },
+    {
+      "name": "Bog Witch",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Bubbling Muck",
+      "count": 1
+    },
+    {
+      "name": "Cabal Ritual",
+      "count": 1
+    },
+    {
+      "name": "Carrion Feeder",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Crypt Incursion",
+      "count": 1
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 1
+    },
+    {
+      "name": "Culling the Weak",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Defiant Salvager",
+      "count": 1
+    },
+    {
+      "name": "Dimir House Guard",
+      "count": 1
+    },
+    {
+      "name": "Dusk Legion Zealot",
+      "count": 1
+    },
+    {
+      "name": "Eerie Soultender",
+      "count": 1
+    },
+    {
+      "name": "Evincar's Justice",
+      "count": 1
+    },
+    {
+      "name": "Eye Collector",
+      "count": 1
+    },
+    {
+      "name": "Eyeblight Cullers",
+      "count": 1
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "First-Sphere Gargantua",
+      "count": 1
+    },
+    {
+      "name": "Fleshbag Marauder",
+      "count": 1
+    },
+    {
+      "name": "Funeral Rites",
+      "count": 1
+    },
+    {
+      "name": "Gorging Vulture",
+      "count": 1
+    },
+    {
+      "name": "Gray Merchant of Asphodel",
+      "count": 1
+    },
+    {
+      "name": "Gurmag Angler",
+      "count": 1
+    },
+    {
+      "name": "Haunting Misery",
+      "count": 1
+    },
+    {
+      "name": "Honored Heirloom",
+      "count": 1
+    },
+    {
+      "name": "Infectious Inquiry",
+      "count": 1
+    },
+    {
+      "name": "Infernal Idol",
+      "count": 1
+    },
+    {
+      "name": "Leaden Myr",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mindwrack Harpy",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Euthanist",
+      "count": 1
+    },
+    {
+      "name": "Persistent Specimen",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Rager",
+      "count": 1
+    },
+    {
+      "name": "Ravenous Gigamole",
+      "count": 1
+    },
+    {
+      "name": "Returned Reveler",
+      "count": 1
+    },
+    {
+      "name": "Rowan's Grim Search",
+      "count": 1
+    },
+    {
+      "name": "Scrapwork Rager",
+      "count": 1
+    },
+    {
+      "name": "Shambling Ghast",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Snarling Gorehound",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Soldevi Adnate",
+      "count": 1
+    },
+    {
+      "name": "Songs of the Damned",
+      "count": 1
+    },
+    {
+      "name": "Stinkweed Imp",
+      "count": 1
+    },
+    {
+      "name": "Street Wraith",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 32
+    },
+    {
+      "name": "The Dross Pits",
+      "count": 1
+    },
+    {
+      "name": "Tortured Existence",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Viscera Seer",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Syr Konrad, the Grim",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Qilin"
+  ],
+  "hash": "9d84b899382bd207",
+  "viewCount": 1179,
+  "manaProfile": {
+    "colors": [
+      "B"
+    ],
+    "pipCounts": {
+      "B": 60
+    },
+    "sourceCounts": {
+      "B": 37
+    },
+    "landCount": 37,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 32
+      },
+      {
+        "name": "Barren Moor",
+        "count": 1
+      },
+      {
+        "name": "Bojuka Bog",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 68,
+      "totalCardCount": 68,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Gurmag Angler"
+}

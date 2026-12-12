@@ -1,0 +1,215 @@
+{
+  "id": "mtgtop8-88106-868487",
+  "format": "standard",
+  "name": "Izzet Lesson",
+  "archetype": "Izzet Lesson",
+  "colors": [
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abandon Attachments",
+    "Accumulate Wisdom",
+    "Combustion Technique",
+    "Day of Judgment",
+    "Emeritus of Ideation",
+    "Firebending Lesson",
+    "Flashback",
+    "Flashfreeze",
+    "Ghost Vacuum",
+    "Gran-Gran",
+    "Great Hall of the Biblioplex",
+    "Hallowed Fountain",
+    "Improvisation Capstone",
+    "Iroh's Demonstration",
+    "Island",
+    "It'll Quench Ya!",
+    "Jeskai Revelation",
+    "Mistrise Village",
+    "Price of Freedom",
+    "Ral, Crackling Wit",
+    "Riverpyre Verge",
+    "Slagstorm",
+    "Spell Pierce",
+    "Spirebluff Canal",
+    "Steam Vents",
+    "Stock Up",
+    "Sundown Pass",
+    "Tablet of Discovery",
+    "Wan Shi Tong, Librarian"
+  ],
+  "event": "MTGO Showcase Challenge",
+  "date": "",
+  "placement": 13,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=88106&d=868487&f=ST",
+  "mainboard": [
+    {
+      "name": "Abandon Attachments",
+      "count": 4
+    },
+    {
+      "name": "Accumulate Wisdom",
+      "count": 4
+    },
+    {
+      "name": "Combustion Technique",
+      "count": 4
+    },
+    {
+      "name": "Firebending Lesson",
+      "count": 4
+    },
+    {
+      "name": "Flashback",
+      "count": 1
+    },
+    {
+      "name": "Gran-Gran",
+      "count": 4
+    },
+    {
+      "name": "Great Hall of the Biblioplex",
+      "count": 4
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 3
+    },
+    {
+      "name": "Improvisation Capstone",
+      "count": 1
+    },
+    {
+      "name": "Iroh's Demonstration",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "It'll Quench Ya!",
+      "count": 2
+    },
+    {
+      "name": "Jeskai Revelation",
+      "count": 4
+    },
+    {
+      "name": "Mistrise Village",
+      "count": 1
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 3
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Stock Up",
+      "count": 3
+    },
+    {
+      "name": "Sundown Pass",
+      "count": 2
+    },
+    {
+      "name": "Tablet of Discovery",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Day of Judgment",
+      "count": 2
+    },
+    {
+      "name": "Emeritus of Ideation",
+      "count": 1
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 2
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 1
+    },
+    {
+      "name": "Price of Freedom",
+      "count": 4
+    },
+    {
+      "name": "Ral, Crackling Wit",
+      "count": 1
+    },
+    {
+      "name": "Slagstorm",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "149a2f63ecb82bb8",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 21,
+      "R": 25,
+      "W": 4
+    },
+    "sourceCounts": {
+      "U": 17,
+      "W": 5,
+      "R": 13
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Great Hall of the Biblioplex",
+        "count": 4
+      },
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      },
+      {
+        "name": "Steam Vents",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Jeskai Revelation"
+}

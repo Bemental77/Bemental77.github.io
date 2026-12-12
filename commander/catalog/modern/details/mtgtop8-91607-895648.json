@@ -1,0 +1,233 @@
+{
+  "id": "mtgtop8-91607-895648",
+  "format": "modern",
+  "name": "4/5c Aggro",
+  "archetype": "4/5c Aggro",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Blood Crypt",
+    "Breeding Pool",
+    "Consign to Memory",
+    "Containment Priest",
+    "Fatal Push",
+    "Hallowed Fountain",
+    "High Noon",
+    "Leyline Binding",
+    "Leyline of the Guildpact",
+    "Lightning Bolt",
+    "Mountain",
+    "Mystical Dispute",
+    "Obsidian Charmaw",
+    "Overgrown Tomb",
+    "Polluted Delta",
+    "Practiced Offense",
+    "Psychic Frog",
+    "Quantum Riddler",
+    "Ragavan, Nimble Pilferer",
+    "Raucous Theater",
+    "Sacred Foundry",
+    "Scalding Tarn",
+    "Scion of Draco",
+    "Spara's Headquarters",
+    "Steam Vents",
+    "Stubborn Denial",
+    "Surgical Extraction",
+    "Territorial Kavu",
+    "Thoughtseize",
+    "Wear / Tear",
+    "Wooded Foothills"
+  ],
+  "event": "MTGO RC Super Qualifier",
+  "date": "",
+  "placement": 12,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91607&d=895648&f=MO",
+  "mainboard": [
+    {
+      "name": "Blood Crypt",
+      "count": 2
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 1
+    },
+    {
+      "name": "Fatal Push",
+      "count": 2
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 1
+    },
+    {
+      "name": "Leyline Binding",
+      "count": 4
+    },
+    {
+      "name": "Leyline of the Guildpact",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 2
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 4
+    },
+    {
+      "name": "Practiced Offense",
+      "count": 1
+    },
+    {
+      "name": "Psychic Frog",
+      "count": 4
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 2
+    },
+    {
+      "name": "Ragavan, Nimble Pilferer",
+      "count": 4
+    },
+    {
+      "name": "Raucous Theater",
+      "count": 1
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 4
+    },
+    {
+      "name": "Scion of Draco",
+      "count": 4
+    },
+    {
+      "name": "Spara's Headquarters",
+      "count": 1
+    },
+    {
+      "name": "Steam Vents",
+      "count": 1
+    },
+    {
+      "name": "Stubborn Denial",
+      "count": 3
+    },
+    {
+      "name": "Territorial Kavu",
+      "count": 4
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 4
+    },
+    {
+      "name": "Containment Priest",
+      "count": 2
+    },
+    {
+      "name": "High Noon",
+      "count": 2
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 1
+    },
+    {
+      "name": "Obsidian Charmaw",
+      "count": 4
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 1
+    },
+    {
+      "name": "Wear / Tear",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "5f252c91b829332f",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 14,
+      "W": 9,
+      "G": 20,
+      "U": 15,
+      "R": 14
+    },
+    "sourceCounts": {
+      "B": 4,
+      "R": 6,
+      "G": 2,
+      "U": 3,
+      "W": 2
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Polluted Delta",
+        "count": 4
+      },
+      {
+        "name": "Scalding Tarn",
+        "count": 4
+      },
+      {
+        "name": "Wooded Foothills",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Scion of Draco"
+}

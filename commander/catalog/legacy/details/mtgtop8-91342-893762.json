@@ -1,0 +1,203 @@
+{
+  "id": "mtgtop8-91342-893762",
+  "format": "legacy",
+  "name": "Painter",
+  "archetype": "Painter",
+  "colors": [
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Tomb",
+    "Arena of Glory",
+    "City of Traitors",
+    "Disruptor Flute",
+    "Ensnaring Bridge",
+    "Fable of the Mirror-Breaker",
+    "Fury",
+    "Goblin Engineer",
+    "Grafdigger's Cage",
+    "Great Furnace",
+    "Grindstone",
+    "Kozilek's Command",
+    "Lotus Petal",
+    "Mishra's Research Desk",
+    "Mountain",
+    "Mox Opal",
+    "Painter's Servant",
+    "Phyrexian Dragon Engine",
+    "Pithing Needle",
+    "Pyroblast",
+    "Pyrogoyf",
+    "Red Elemental Blast",
+    "Simian Spirit Guide",
+    "Skateboard",
+    "Soul-Guide Lantern",
+    "Untimely Malfunction",
+    "Urza's Saga"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 8,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91342&d=893762&f=LE",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Arena of Glory",
+      "count": 1
+    },
+    {
+      "name": "City of Traitors",
+      "count": 4
+    },
+    {
+      "name": "Ensnaring Bridge",
+      "count": 1
+    },
+    {
+      "name": "Fable of the Mirror-Breaker",
+      "count": 4
+    },
+    {
+      "name": "Goblin Engineer",
+      "count": 4
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "Grindstone",
+      "count": 1
+    },
+    {
+      "name": "Kozilek's Command",
+      "count": 4
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mishra's Research Desk",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 9
+    },
+    {
+      "name": "Mox Opal",
+      "count": 1
+    },
+    {
+      "name": "Painter's Servant",
+      "count": 4
+    },
+    {
+      "name": "Phyrexian Dragon Engine",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 4
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 2
+    },
+    {
+      "name": "Simian Spirit Guide",
+      "count": 4
+    },
+    {
+      "name": "Skateboard",
+      "count": 1
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Disruptor Flute",
+      "count": 4
+    },
+    {
+      "name": "Fury",
+      "count": 3
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 1
+    },
+    {
+      "name": "Pithing Needle",
+      "count": 1
+    },
+    {
+      "name": "Pyrogoyf",
+      "count": 4
+    },
+    {
+      "name": "Untimely Malfunction",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "caabf70b07955e70",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 18,
+      "C": 8
+    },
+    "sourceCounts": {
+      "C": 12,
+      "R": 11
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 9
+      },
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "City of Traitors",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Fable of the Mirror-Breaker"
+}

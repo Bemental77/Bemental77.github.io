@@ -1,0 +1,230 @@
+{
+  "id": "mtgtop8-90990-891005",
+  "format": "modern",
+  "name": "Jeskai Control",
+  "archetype": "Jeskai Control",
+  "colors": [
+    "C",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Avengers Disassembled",
+    "Celestial Purge",
+    "Chandra, Awakened Inferno",
+    "Cleansing Wildfire",
+    "Consign to Memory",
+    "Cori Mountain Monastery",
+    "Demolition Field",
+    "Erode",
+    "Field of Ruin",
+    "Flooded Strand",
+    "Galvanic Discharge",
+    "Hallowed Fountain",
+    "High Noon",
+    "Mana Leak",
+    "Mountain",
+    "Path to Exile",
+    "Plains",
+    "Price of Freedom",
+    "Rest in Peace",
+    "Sacred Foundry",
+    "Scalding Tarn",
+    "Solitude",
+    "Steam Vents",
+    "Supreme Verdict",
+    "Teferi, Hero of Dominaria",
+    "Thundering Falls",
+    "Vexing Bauble",
+    "Wear / Tear",
+    "Wrath of the Skies"
+  ],
+  "event": "MTGO League",
+  "date": "2026-09-18",
+  "placement": 8,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90990&d=891005&f=MO",
+  "mainboard": [
+    {
+      "name": "Avengers Disassembled",
+      "count": 4
+    },
+    {
+      "name": "Cleansing Wildfire",
+      "count": 4
+    },
+    {
+      "name": "Cori Mountain Monastery",
+      "count": 3
+    },
+    {
+      "name": "Demolition Field",
+      "count": 4
+    },
+    {
+      "name": "Erode",
+      "count": 4
+    },
+    {
+      "name": "Field of Ruin",
+      "count": 4
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Galvanic Discharge",
+      "count": 3
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 1
+    },
+    {
+      "name": "High Noon",
+      "count": 2
+    },
+    {
+      "name": "Mana Leak",
+      "count": 3
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Path to Exile",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 4
+    },
+    {
+      "name": "Price of Freedom",
+      "count": 3
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Solitude",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 1
+    },
+    {
+      "name": "Teferi, Hero of Dominaria",
+      "count": 1
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Celestial Purge",
+      "count": 1
+    },
+    {
+      "name": "Chandra, Awakened Inferno",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 4
+    },
+    {
+      "name": "High Noon",
+      "count": 2
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 1
+    },
+    {
+      "name": "Supreme Verdict",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 2
+    },
+    {
+      "name": "Wear / Tear",
+      "count": 1
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "86ceedd1d8c5f33b",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 18,
+      "W": 25,
+      "U": 4
+    },
+    "sourceCounts": {
+      "R": 7,
+      "C": 8,
+      "U": 3,
+      "W": 6
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Demolition Field",
+        "count": 4
+      },
+      {
+        "name": "Field of Ruin",
+        "count": 4
+      },
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Solitude"
+}

@@ -1,0 +1,522 @@
+{
+  "id": "archidekt-5854791",
+  "format": "paupercommander",
+  "name": "Zoyowa - Lava Lickin' Good",
+  "archetype": "Zoyowa - Lava Lickin' Good",
+  "colors": [
+    "B",
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Akki Scrapchomper",
+    "Arcane Signet",
+    "Barren Moor",
+    "Beamtown Beatstick",
+    "Big Score",
+    "Bitter Reunion",
+    "Blood Aspirant",
+    "Blood Seeker",
+    "Bojuka Bog",
+    "Burglar Rat",
+    "Ceremonial Knife",
+    "Cirith Ungol Patrol",
+    "Command Tower",
+    "Corrupted Conviction",
+    "Crack the Earth",
+    "Cranial Plating",
+    "Crypt Rats",
+    "Darkness",
+    "Darksteel Citadel",
+    "Deadly Dispute",
+    "Demon's Disciple",
+    "Dread Return",
+    "Driver of the Dead",
+    "Drossforge Bridge",
+    "Elderfang Disciple",
+    "Evolving Wilds",
+    "Faithless Looting",
+    "Fanatical Offering",
+    "Feed the Swarm",
+    "Feign Death",
+    "Fellwar Stone",
+    "Flame Slash",
+    "Fleshbag Marauder",
+    "Gibbering Barricade",
+    "Great Furnace",
+    "Great Hall of the Citadel",
+    "Grixis Panorama",
+    "Haunt of the Dead Marshes",
+    "Hidden Necropolis",
+    "Hidden Volcano",
+    "Impact Tremors",
+    "Impulsive Pilferer",
+    "Ingenious Artillerist",
+    "Innocent Blood",
+    "Jund Panorama",
+    "Lightning Bolt",
+    "Maestros Theater",
+    "Mind Stone",
+    "Mind Swords",
+    "Mirkwood Bats",
+    "Mountain",
+    "Nadier's Nightblade",
+    "Nezumi Informant",
+    "Nihil Spellbomb",
+    "Not Dead After All",
+    "Path of Ancestry",
+    "Persistent Specimen",
+    "Pestilence",
+    "Promising Vein",
+    "Pyroblast",
+    "Rakdos Carnarium",
+    "Rakdos Signet",
+    "Reckless Fireweaver",
+    "Red Elemental Blast",
+    "Riveteers Overlook",
+    "Serrated Scorpion",
+    "Shire Terrace",
+    "Sunshot Militia",
+    "Supernatural Stamina",
+    "Swamp",
+    "Terramorphic Expanse",
+    "The Dross Pits",
+    "Tramway Station",
+    "Tremble",
+    "Undying Evil",
+    "Undying Malice",
+    "Unearth",
+    "Unexpected Windfall",
+    "Vault of Whispers",
+    "Vendetta",
+    "Vermin Gorger",
+    "Village Rites",
+    "Virus Beetle",
+    "Viscera Seer",
+    "Wail of the Nim",
+    "Wayfarer's Bauble",
+    "Witch's Cauldron",
+    "Witch's Cottage",
+    "Zoyowa Lava-Tongue"
+  ],
+  "event": "Archidekt",
+  "date": "2023-11-18",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5854791",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Akki Scrapchomper",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Beamtown Beatstick",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Bitter Reunion",
+      "count": 1
+    },
+    {
+      "name": "Blood Aspirant",
+      "count": 1
+    },
+    {
+      "name": "Blood Seeker",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Burglar Rat",
+      "count": 1
+    },
+    {
+      "name": "Ceremonial Knife",
+      "count": 1
+    },
+    {
+      "name": "Cirith Ungol Patrol",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Corrupted Conviction",
+      "count": 1
+    },
+    {
+      "name": "Crack the Earth",
+      "count": 1
+    },
+    {
+      "name": "Cranial Plating",
+      "count": 1
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 1
+    },
+    {
+      "name": "Darkness",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Demon's Disciple",
+      "count": 1
+    },
+    {
+      "name": "Dread Return",
+      "count": 1
+    },
+    {
+      "name": "Driver of the Dead",
+      "count": 1
+    },
+    {
+      "name": "Drossforge Bridge",
+      "count": 1
+    },
+    {
+      "name": "Elderfang Disciple",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Fanatical Offering",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Feign Death",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Flame Slash",
+      "count": 1
+    },
+    {
+      "name": "Fleshbag Marauder",
+      "count": 1
+    },
+    {
+      "name": "Gibbering Barricade",
+      "count": 1
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "Great Hall of the Citadel",
+      "count": 1
+    },
+    {
+      "name": "Grixis Panorama",
+      "count": 1
+    },
+    {
+      "name": "Haunt of the Dead Marshes",
+      "count": 1
+    },
+    {
+      "name": "Hidden Necropolis",
+      "count": 1
+    },
+    {
+      "name": "Hidden Volcano",
+      "count": 1
+    },
+    {
+      "name": "Impact Tremors",
+      "count": 1
+    },
+    {
+      "name": "Impulsive Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Ingenious Artillerist",
+      "count": 1
+    },
+    {
+      "name": "Innocent Blood",
+      "count": 1
+    },
+    {
+      "name": "Jund Panorama",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Maestros Theater",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mind Swords",
+      "count": 1
+    },
+    {
+      "name": "Mirkwood Bats",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 4
+    },
+    {
+      "name": "Nadier's Nightblade",
+      "count": 1
+    },
+    {
+      "name": "Nezumi Informant",
+      "count": 1
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Not Dead After All",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Persistent Specimen",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Promising Vein",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Carnarium",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Signet",
+      "count": 1
+    },
+    {
+      "name": "Reckless Fireweaver",
+      "count": 1
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Riveteers Overlook",
+      "count": 1
+    },
+    {
+      "name": "Serrated Scorpion",
+      "count": 1
+    },
+    {
+      "name": "Shire Terrace",
+      "count": 1
+    },
+    {
+      "name": "Sunshot Militia",
+      "count": 1
+    },
+    {
+      "name": "Supernatural Stamina",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 8
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "The Dross Pits",
+      "count": 1
+    },
+    {
+      "name": "Tramway Station",
+      "count": 1
+    },
+    {
+      "name": "Tremble",
+      "count": 1
+    },
+    {
+      "name": "Undying Evil",
+      "count": 1
+    },
+    {
+      "name": "Undying Malice",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 1
+    },
+    {
+      "name": "Vendetta",
+      "count": 1
+    },
+    {
+      "name": "Vermin Gorger",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Virus Beetle",
+      "count": 1
+    },
+    {
+      "name": "Viscera Seer",
+      "count": 1
+    },
+    {
+      "name": "Wail of the Nim",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cauldron",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Zoyowa Lava-Tongue",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by darebrained"
+  ],
+  "hash": "a1a32568f7026d46",
+  "viewCount": 1711,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 20,
+      "B": 39
+    },
+    "sourceCounts": {
+      "B": 17,
+      "C": 5,
+      "R": 9
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 8
+      },
+      {
+        "name": "Mountain",
+        "count": 4
+      },
+      {
+        "name": "Barren Moor",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 89,
+      "totalCardCount": 89,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Cirith Ungol Patrol"
+}

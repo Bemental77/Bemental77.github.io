@@ -1,0 +1,274 @@
+{
+  "id": "mtgtop8-89939-882536",
+  "format": "standard",
+  "name": "4/5c Aggro",
+  "archetype": "4/5c Aggro",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aang, Swift Savior",
+    "Arachne, Psionic Weaver",
+    "Bilbo's Gambit",
+    "Captain America, Super-Soldier",
+    "Cavern of Souls",
+    "Cecil, Dark Knight",
+    "Celestial Reunion",
+    "Chomping Changeling",
+    "Cloak and Dagger, Entwined",
+    "Elektra, Daughter of the Hand",
+    "Forest",
+    "Godless Shrine",
+    "Hallowed Fountain",
+    "Honest Rutstein",
+    "Jennifer Walters",
+    "Key to the Side-Door",
+    "King T'Challa",
+    "Lightning, Army of One",
+    "Mai, Scornful Striker",
+    "Miles Morales",
+    "Oroku Saki, Shredder Rising",
+    "Overgrown Tomb",
+    "Plains",
+    "Punishing Punch",
+    "Rest in Peace",
+    "Secluded Courtyard",
+    "Sephiroth, Planet's Heir",
+    "Serah Farron",
+    "Sheltered by Ghosts",
+    "Spectacular Spider-Man",
+    "Starting Town",
+    "Super-Adaptoid",
+    "Temple Garden",
+    "The Queen of Dale",
+    "The Sentry, Golden Guardian",
+    "The Wondrous Wasp",
+    "Torpor Orb",
+    "Winnowing",
+    "Zack Fair"
+  ],
+  "event": "MTGO Showcase Challenge",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89939&d=882536&f=ST",
+  "mainboard": [
+    {
+      "name": "Aang, Swift Savior",
+      "count": 3
+    },
+    {
+      "name": "Arachne, Psionic Weaver",
+      "count": 3
+    },
+    {
+      "name": "Captain America, Super-Soldier",
+      "count": 1
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 4
+    },
+    {
+      "name": "Cecil, Dark Knight",
+      "count": 4
+    },
+    {
+      "name": "Celestial Reunion",
+      "count": 2
+    },
+    {
+      "name": "Cloak and Dagger, Entwined",
+      "count": 2
+    },
+    {
+      "name": "Elektra, Daughter of the Hand",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 2
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 2
+    },
+    {
+      "name": "Honest Rutstein",
+      "count": 1
+    },
+    {
+      "name": "Jennifer Walters",
+      "count": 2
+    },
+    {
+      "name": "Key to the Side-Door",
+      "count": 2
+    },
+    {
+      "name": "King T'Challa",
+      "count": 1
+    },
+    {
+      "name": "Lightning, Army of One",
+      "count": 1
+    },
+    {
+      "name": "Miles Morales",
+      "count": 1
+    },
+    {
+      "name": "Oroku Saki, Shredder Rising",
+      "count": 1
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Secluded Courtyard",
+      "count": 4
+    },
+    {
+      "name": "Serah Farron",
+      "count": 2
+    },
+    {
+      "name": "Spectacular Spider-Man",
+      "count": 2
+    },
+    {
+      "name": "Starting Town",
+      "count": 4
+    },
+    {
+      "name": "Super-Adaptoid",
+      "count": 1
+    },
+    {
+      "name": "Temple Garden",
+      "count": 3
+    },
+    {
+      "name": "The Queen of Dale",
+      "count": 2
+    },
+    {
+      "name": "The Wondrous Wasp",
+      "count": 3
+    },
+    {
+      "name": "Zack Fair",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Bilbo's Gambit",
+      "count": 1
+    },
+    {
+      "name": "Chomping Changeling",
+      "count": 1
+    },
+    {
+      "name": "Mai, Scornful Striker",
+      "count": 2
+    },
+    {
+      "name": "Punishing Punch",
+      "count": 2
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 2
+    },
+    {
+      "name": "Sephiroth, Planet's Heir",
+      "count": 1
+    },
+    {
+      "name": "Sheltered by Ghosts",
+      "count": 1
+    },
+    {
+      "name": "The Sentry, Golden Guardian",
+      "count": 1
+    },
+    {
+      "name": "Torpor Orb",
+      "count": 2
+    },
+    {
+      "name": "Winnowing",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "dc7cfc782109520a",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 22,
+      "U": 7,
+      "B": 10,
+      "G": 6,
+      "R": 1
+    },
+    "sourceCounts": {
+      "G": 6,
+      "B": 4,
+      "W": 8,
+      "U": 2
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Cavern of Souls",
+        "count": 4
+      },
+      {
+        "name": "Secluded Courtyard",
+        "count": 4
+      },
+      {
+        "name": "Starting Town",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 29,
+      "totalCardCount": 29,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Elektra, Daughter of the Hand"
+}

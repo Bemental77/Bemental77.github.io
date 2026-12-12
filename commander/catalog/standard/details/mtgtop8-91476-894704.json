@@ -1,0 +1,199 @@
+{
+  "id": "mtgtop8-91476-894704",
+  "format": "standard",
+  "name": "Mono Green Landfall",
+  "archetype": "Mono Green Landfall",
+  "colors": [
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Bristly Bill, Spine Sower",
+    "Bushwhack",
+    "Claim the Kingdom",
+    "Elfsworn Giant",
+    "Escape Tunnel",
+    "Evolving Wilds",
+    "Fabled Passage",
+    "Forest",
+    "Grow from the Ashes",
+    "Hard-Hitting Question",
+    "Ka-Zar of the Savage Land",
+    "Llanowar Elves",
+    "Mightform Harmonizer",
+    "Mole Man, Moloid Master",
+    "Mossborn Hydra",
+    "Ordeal of Nylea",
+    "Primeval Bounty",
+    "Rampaging Baloths",
+    "Return from the Wilds",
+    "Sapling Nursery",
+    "Sazh's Chocobo",
+    "Snakeskin Veil",
+    "Springbloom Druid",
+    "Studious First-Year",
+    "Tatyova, Benthic Druid",
+    "Tifa Lockhart",
+    "Traveling Chocobo"
+  ],
+  "event": "Standard with Friends @ ZelenogradMTG",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91476&d=894704&f=ST",
+  "mainboard": [
+    {
+      "name": "Bristly Bill, Spine Sower",
+      "count": 3
+    },
+    {
+      "name": "Bushwhack",
+      "count": 2
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 4
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Fabled Passage",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 14
+    },
+    {
+      "name": "Hard-Hitting Question",
+      "count": 3
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 4
+    },
+    {
+      "name": "Mossborn Hydra",
+      "count": 4
+    },
+    {
+      "name": "Ordeal of Nylea",
+      "count": 4
+    },
+    {
+      "name": "Sazh's Chocobo",
+      "count": 4
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 3
+    },
+    {
+      "name": "Springbloom Druid",
+      "count": 2
+    },
+    {
+      "name": "Tifa Lockhart",
+      "count": 4
+    },
+    {
+      "name": "Traveling Chocobo",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Claim the Kingdom",
+      "count": 1
+    },
+    {
+      "name": "Elfsworn Giant",
+      "count": 2
+    },
+    {
+      "name": "Grow from the Ashes",
+      "count": 1
+    },
+    {
+      "name": "Ka-Zar of the Savage Land",
+      "count": 1
+    },
+    {
+      "name": "Mightform Harmonizer",
+      "count": 1
+    },
+    {
+      "name": "Mole Man, Moloid Master",
+      "count": 2
+    },
+    {
+      "name": "Primeval Bounty",
+      "count": 1
+    },
+    {
+      "name": "Rampaging Baloths",
+      "count": 1
+    },
+    {
+      "name": "Return from the Wilds",
+      "count": 1
+    },
+    {
+      "name": "Sapling Nursery",
+      "count": 1
+    },
+    {
+      "name": "Studious First-Year",
+      "count": 1
+    },
+    {
+      "name": "Tatyova, Benthic Druid",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "08241e9401256048",
+  "manaProfile": {
+    "colors": [
+      "G"
+    ],
+    "pipCounts": {
+      "G": 37
+    },
+    "sourceCounts": {
+      "G": 14
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 14
+      },
+      {
+        "name": "Escape Tunnel",
+        "count": 4
+      },
+      {
+        "name": "Fabled Passage",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 15,
+      "totalCardCount": 15,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Mossborn Hydra"
+}

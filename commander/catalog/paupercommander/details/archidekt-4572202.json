@@ -1,0 +1,469 @@
+{
+  "id": "archidekt-4572202",
+  "format": "paupercommander",
+  "name": "PDH - Quiet As A Mouse...",
+  "archetype": "PDH - Quiet As A Mouse...",
+  "colors": [
+    "B",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aetherblade Agent",
+    "Aqueous Form",
+    "Arcane Signet",
+    "Ashes to Ashes",
+    "Audacious Thief",
+    "Azra Smokeshaper",
+    "Barren Moor",
+    "Blighted Agent",
+    "Bojuka Bog",
+    "Brainstorm",
+    "Canal Courier",
+    "Candlekeep Sage",
+    "Cavern Harpy",
+    "Changeling Outcast",
+    "Command Tower",
+    "Commander's Sphere",
+    "Contaminated Aquifer",
+    "Corpse Hauler",
+    "Curfew",
+    "Dark Ritual",
+    "Deathcult Rogue",
+    "Deep Analysis",
+    "Deny Reality",
+    "Dimir Aqueduct",
+    "Dimir Infiltrator",
+    "Dimir Signet",
+    "Dispel",
+    "Distant Melody",
+    "Dokuchi Shadow-Walker",
+    "Fade Away",
+    "Fan Favorite",
+    "Feed the Swarm",
+    "Fellwar Stone",
+    "Foil",
+    "Frogtosser Banneret",
+    "Geistwave",
+    "Ghostly Changeling",
+    "Gush",
+    "Halimar Depths",
+    "Hoard Robber",
+    "Ice Tunnel",
+    "Island",
+    "Jhessian Thief",
+    "Keymaster Rogue",
+    "Lonely Sandbar",
+    "Looter il-Kor",
+    "Lórien Revealed",
+    "Mistblade Shinobi",
+    "Moon-Circuit Hacker",
+    "Moonsnare Specialist",
+    "Mortuary Mire",
+    "Mukotai Ambusher",
+    "Mystic Sanctuary",
+    "Night's Whisper",
+    "Ninja of the Deep Hours",
+    "Ninja of the New Moon",
+    "Okiba-Gang Shinobi",
+    "Path of Ancestry",
+    "Phantom Ninja",
+    "Ponder",
+    "Raise the Draugr",
+    "Ravenform",
+    "Scion of Halaster",
+    "Shrieking Drake",
+    "Silver-Fur Master",
+    "Skullsnatcher",
+    "Slither Blade",
+    "Smoke Shroud",
+    "Snuff Out",
+    "Soaring Seacliff",
+    "Soulknife Spy",
+    "Swamp",
+    "Sword Coast Serpent",
+    "Treasure Cruise",
+    "Undercity Scrounger",
+    "Waterfront District",
+    "Whispersilk Cloak",
+    "Witch's Cottage",
+    "You Are Already Dead",
+    "You Come to a River"
+  ],
+  "event": "Archidekt",
+  "date": "2024-07-21",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4572202",
+  "mainboard": [
+    {
+      "name": "Aetherblade Agent",
+      "count": 1
+    },
+    {
+      "name": "Aqueous Form",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ashes to Ashes",
+      "count": 1
+    },
+    {
+      "name": "Audacious Thief",
+      "count": 1
+    },
+    {
+      "name": "Azra Smokeshaper",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Blighted Agent",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Canal Courier",
+      "count": 1
+    },
+    {
+      "name": "Candlekeep Sage",
+      "count": 1
+    },
+    {
+      "name": "Cavern Harpy",
+      "count": 1
+    },
+    {
+      "name": "Changeling Outcast",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Contaminated Aquifer",
+      "count": 1
+    },
+    {
+      "name": "Corpse Hauler",
+      "count": 1
+    },
+    {
+      "name": "Curfew",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Deathcult Rogue",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Deny Reality",
+      "count": 1
+    },
+    {
+      "name": "Dimir Aqueduct",
+      "count": 1
+    },
+    {
+      "name": "Dimir Infiltrator",
+      "count": 1
+    },
+    {
+      "name": "Dimir Signet",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Distant Melody",
+      "count": 1
+    },
+    {
+      "name": "Dokuchi Shadow-Walker",
+      "count": 1
+    },
+    {
+      "name": "Fade Away",
+      "count": 1
+    },
+    {
+      "name": "Fan Favorite",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Foil",
+      "count": 1
+    },
+    {
+      "name": "Frogtosser Banneret",
+      "count": 1
+    },
+    {
+      "name": "Geistwave",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Changeling",
+      "count": 1
+    },
+    {
+      "name": "Gush",
+      "count": 1
+    },
+    {
+      "name": "Halimar Depths",
+      "count": 1
+    },
+    {
+      "name": "Hoard Robber",
+      "count": 1
+    },
+    {
+      "name": "Ice Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 13
+    },
+    {
+      "name": "Jhessian Thief",
+      "count": 1
+    },
+    {
+      "name": "Keymaster Rogue",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Looter il-Kor",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Mistblade Shinobi",
+      "count": 1
+    },
+    {
+      "name": "Moon-Circuit Hacker",
+      "count": 1
+    },
+    {
+      "name": "Moonsnare Specialist",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Mukotai Ambusher",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Ninja of the Deep Hours",
+      "count": 1
+    },
+    {
+      "name": "Ninja of the New Moon",
+      "count": 1
+    },
+    {
+      "name": "Okiba-Gang Shinobi",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Phantom Ninja",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Raise the Draugr",
+      "count": 1
+    },
+    {
+      "name": "Ravenform",
+      "count": 1
+    },
+    {
+      "name": "Scion of Halaster",
+      "count": 1
+    },
+    {
+      "name": "Shrieking Drake",
+      "count": 1
+    },
+    {
+      "name": "Skullsnatcher",
+      "count": 1
+    },
+    {
+      "name": "Slither Blade",
+      "count": 1
+    },
+    {
+      "name": "Smoke Shroud",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Soaring Seacliff",
+      "count": 1
+    },
+    {
+      "name": "Soulknife Spy",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 9
+    },
+    {
+      "name": "Sword Coast Serpent",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Undercity Scrounger",
+      "count": 1
+    },
+    {
+      "name": "Waterfront District",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    },
+    {
+      "name": "You Are Already Dead",
+      "count": 1
+    },
+    {
+      "name": "You Come to a River",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Silver-Fur Master",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by TubaDooter"
+  ],
+  "hash": "5de7100c1e4da455",
+  "viewCount": 1356,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 32,
+      "U": 41
+    },
+    "sourceCounts": {
+      "B": 17,
+      "U": 21
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 13
+      },
+      {
+        "name": "Swamp",
+        "count": 9
+      },
+      {
+        "name": "Barren Moor",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 79,
+      "totalCardCount": 79,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

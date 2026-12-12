@@ -1,0 +1,470 @@
+{
+  "id": "archidekt-12537296",
+  "format": "paupercommander",
+  "name": "[PDH] Rakdos Sacrifice",
+  "archetype": "[PDH] Rakdos Sacrifice",
+  "colors": [
+    "B",
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Agent of the Iron Throne",
+    "Arcane Signet",
+    "Ash Barrens",
+    "Avishkar Raceway",
+    "Big Score",
+    "Black Mage's Rod",
+    "Blood Fountain",
+    "Bloodfell Caves",
+    "Bloody Betrayal",
+    "Boiling Rock Prison",
+    "Bojuka Bog",
+    "Bumbleflower's Sharepot",
+    "Command Tower",
+    "Cornered by Black Mages",
+    "Corrupted Conviction",
+    "Cranial Plating",
+    "Cranial Ram",
+    "Crossover Collaboration",
+    "Deadly Dispute",
+    "Decode Transmissions",
+    "Disciple of the Vault",
+    "Drossclaw",
+    "Drossforge Bridge",
+    "Emergency Weld",
+    "Experimental Synthesizer",
+    "Fake Your Own Death",
+    "Fanatical Offering",
+    "Feed the Swarm",
+    "Feign Death",
+    "Geothermal Bog",
+    "Glimpse the Impossible",
+    "Greedy Freebooter",
+    "Gut, True Soul Zealot",
+    "Ichor Wellspring",
+    "Impact Tremors",
+    "Impulsive Pilferer",
+    "Ingenious Artillerist",
+    "Kuldotha Rebirth",
+    "Lightning Bolt",
+    "Makeshift Munitions",
+    "Melded Moxite",
+    "Mephitic Draught",
+    "Mind Stone",
+    "Mirkwood Bats",
+    "Molten Gatekeeper",
+    "Mountain",
+    "Mouser Foundry",
+    "Mycosynth Wellspring",
+    "Myr Sire",
+    "Nadier's Nightblade",
+    "Nimblewright Schematic",
+    "Ominous Asylum",
+    "Pactdoll Terror",
+    "Pointed Discussion",
+    "Prized Statue",
+    "Reckless Fireweaver",
+    "Reckoner's Bargain",
+    "Refurbished Familiar",
+    "Risky Shortcut",
+    "Seize the Spoils",
+    "Shambling Ghast",
+    "Sunshot Militia",
+    "Swamp",
+    "Tentative Connection",
+    "Terminate",
+    "Tithing Blade",
+    "Tragic Slip",
+    "Tramway Station",
+    "Undercity Scrounger",
+    "Undying Malice",
+    "Unearth",
+    "Unexpected Windfall",
+    "Village Rites",
+    "Viscera Seer",
+    "Voldaren Epicure",
+    "Wedding Invitation",
+    "Witty Roastmaster",
+    "Workshop Assistant"
+  ],
+  "event": "Archidekt",
+  "date": "2026-10-12",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/12537296",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Avishkar Raceway",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Black Mage's Rod",
+      "count": 1
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 1
+    },
+    {
+      "name": "Bloodfell Caves",
+      "count": 1
+    },
+    {
+      "name": "Bloody Betrayal",
+      "count": 1
+    },
+    {
+      "name": "Boiling Rock Prison",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bumbleflower's Sharepot",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Cornered by Black Mages",
+      "count": 1
+    },
+    {
+      "name": "Corrupted Conviction",
+      "count": 1
+    },
+    {
+      "name": "Cranial Plating",
+      "count": 1
+    },
+    {
+      "name": "Cranial Ram",
+      "count": 1
+    },
+    {
+      "name": "Crossover Collaboration",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Decode Transmissions",
+      "count": 1
+    },
+    {
+      "name": "Disciple of the Vault",
+      "count": 1
+    },
+    {
+      "name": "Drossclaw",
+      "count": 1
+    },
+    {
+      "name": "Drossforge Bridge",
+      "count": 1
+    },
+    {
+      "name": "Emergency Weld",
+      "count": 1
+    },
+    {
+      "name": "Experimental Synthesizer",
+      "count": 1
+    },
+    {
+      "name": "Fake Your Own Death",
+      "count": 1
+    },
+    {
+      "name": "Fanatical Offering",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Feign Death",
+      "count": 1
+    },
+    {
+      "name": "Geothermal Bog",
+      "count": 1
+    },
+    {
+      "name": "Glimpse the Impossible",
+      "count": 1
+    },
+    {
+      "name": "Greedy Freebooter",
+      "count": 1
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Impact Tremors",
+      "count": 1
+    },
+    {
+      "name": "Impulsive Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Ingenious Artillerist",
+      "count": 1
+    },
+    {
+      "name": "Kuldotha Rebirth",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Makeshift Munitions",
+      "count": 1
+    },
+    {
+      "name": "Melded Moxite",
+      "count": 1
+    },
+    {
+      "name": "Mephitic Draught",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mirkwood Bats",
+      "count": 1
+    },
+    {
+      "name": "Molten Gatekeeper",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 9
+    },
+    {
+      "name": "Mouser Foundry",
+      "count": 1
+    },
+    {
+      "name": "Mycosynth Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Myr Sire",
+      "count": 1
+    },
+    {
+      "name": "Nadier's Nightblade",
+      "count": 1
+    },
+    {
+      "name": "Nimblewright Schematic",
+      "count": 1
+    },
+    {
+      "name": "Ominous Asylum",
+      "count": 1
+    },
+    {
+      "name": "Pactdoll Terror",
+      "count": 1
+    },
+    {
+      "name": "Pointed Discussion",
+      "count": 1
+    },
+    {
+      "name": "Prized Statue",
+      "count": 1
+    },
+    {
+      "name": "Reckless Fireweaver",
+      "count": 1
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 1
+    },
+    {
+      "name": "Refurbished Familiar",
+      "count": 1
+    },
+    {
+      "name": "Risky Shortcut",
+      "count": 1
+    },
+    {
+      "name": "Seize the Spoils",
+      "count": 1
+    },
+    {
+      "name": "Shambling Ghast",
+      "count": 1
+    },
+    {
+      "name": "Sunshot Militia",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 14
+    },
+    {
+      "name": "Tentative Connection",
+      "count": 1
+    },
+    {
+      "name": "Terminate",
+      "count": 1
+    },
+    {
+      "name": "Tithing Blade",
+      "count": 1
+    },
+    {
+      "name": "Tragic Slip",
+      "count": 1
+    },
+    {
+      "name": "Tramway Station",
+      "count": 1
+    },
+    {
+      "name": "Undercity Scrounger",
+      "count": 1
+    },
+    {
+      "name": "Undying Malice",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Viscera Seer",
+      "count": 1
+    },
+    {
+      "name": "Voldaren Epicure",
+      "count": 1
+    },
+    {
+      "name": "Wedding Invitation",
+      "count": 1
+    },
+    {
+      "name": "Witty Roastmaster",
+      "count": 1
+    },
+    {
+      "name": "Workshop Assistant",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Agent of the Iron Throne",
+      "count": 1
+    },
+    {
+      "name": "Gut, True Soul Zealot",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Aristocrats",
+    "Sacrifice",
+    "Tokens",
+    "by Mastermind"
+  ],
+  "hash": "8c17771567b3b351",
+  "viewCount": 1038,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 25,
+      "B": 33
+    },
+    "sourceCounts": {
+      "C": 2,
+      "B": 21,
+      "R": 15
+    },
+    "landCount": 33,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 14
+      },
+      {
+        "name": "Mountain",
+        "count": 9
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 77,
+      "totalCardCount": 77,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Big Score"
+}

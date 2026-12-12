@@ -1,0 +1,245 @@
+{
+  "id": "mtgtop8-88228-869541",
+  "format": "legacy",
+  "name": "Maverick",
+  "archetype": "Maverick",
+  "colors": [
+    "C",
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Badgermole Cub",
+    "Boseiju, Who Endures",
+    "Collector Ouphe",
+    "Dark Depths",
+    "Deafening Silence",
+    "Disruptor Flute",
+    "Doorkeeper Thrull",
+    "Dryad Arbor",
+    "Elvish Reclaimer",
+    "Endurance",
+    "Force of Vigor",
+    "Forest",
+    "Frenzied Baloth",
+    "Gaddock Teeg",
+    "Gaea's Cradle",
+    "Green Sun's Zenith",
+    "Icetill Explorer",
+    "Karakas",
+    "Knight of the Reliquary",
+    "Legolas's Quick Reflexes",
+    "Lush Portico",
+    "Misty Rainforest",
+    "Noble Hierarch",
+    "Once Upon a Time",
+    "Savannah",
+    "Scryb Ranger",
+    "Scythecat Cub",
+    "Swords to Plowshares",
+    "Sylvan Safekeeper",
+    "Talon Gates of Madara",
+    "Thespian's Stage",
+    "Verdant Catacombs",
+    "Wasteland",
+    "Yavimaya, Cradle of Growth"
+  ],
+  "event": "Eternal Mania II - European Legacy Masters @ Hasselt (Belgium)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=88228&d=869541&f=LE",
+  "mainboard": [
+    {
+      "name": "Badgermole Cub",
+      "count": 1
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Dark Depths",
+      "count": 1
+    },
+    {
+      "name": "Dryad Arbor",
+      "count": 1
+    },
+    {
+      "name": "Elvish Reclaimer",
+      "count": 3
+    },
+    {
+      "name": "Endurance",
+      "count": 3
+    },
+    {
+      "name": "Forest",
+      "count": 2
+    },
+    {
+      "name": "Frenzied Baloth",
+      "count": 3
+    },
+    {
+      "name": "Gaddock Teeg",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Cradle",
+      "count": 1
+    },
+    {
+      "name": "Green Sun's Zenith",
+      "count": 4
+    },
+    {
+      "name": "Icetill Explorer",
+      "count": 1
+    },
+    {
+      "name": "Karakas",
+      "count": 1
+    },
+    {
+      "name": "Knight of the Reliquary",
+      "count": 4
+    },
+    {
+      "name": "Lush Portico",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 3
+    },
+    {
+      "name": "Noble Hierarch",
+      "count": 4
+    },
+    {
+      "name": "Once Upon a Time",
+      "count": 3
+    },
+    {
+      "name": "Savannah",
+      "count": 2
+    },
+    {
+      "name": "Scryb Ranger",
+      "count": 1
+    },
+    {
+      "name": "Scythecat Cub",
+      "count": 4
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 4
+    },
+    {
+      "name": "Sylvan Safekeeper",
+      "count": 1
+    },
+    {
+      "name": "Talon Gates of Madara",
+      "count": 1
+    },
+    {
+      "name": "Thespian's Stage",
+      "count": 1
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 4
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    },
+    {
+      "name": "Yavimaya, Cradle of Growth",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Collector Ouphe",
+      "count": 1
+    },
+    {
+      "name": "Deafening Silence",
+      "count": 3
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 3
+    },
+    {
+      "name": "Doorkeeper Thrull",
+      "count": 2
+    },
+    {
+      "name": "Endurance",
+      "count": 1
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 3
+    },
+    {
+      "name": "Legolas's Quick Reflexes",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "d4be56674fbcfc41",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 40,
+      "W": 9
+    },
+    "sourceCounts": {
+      "G": 9,
+      "W": 4,
+      "C": 5
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Verdant Catacombs",
+        "count": 4
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      },
+      {
+        "name": "Misty Rainforest",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 28,
+      "totalCardCount": 28,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Icetill Explorer"
+}

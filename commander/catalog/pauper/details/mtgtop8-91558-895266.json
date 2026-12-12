@@ -1,0 +1,224 @@
+{
+  "id": "mtgtop8-91558-895266",
+  "format": "pauper",
+  "name": "Ephemerate",
+  "archetype": "Ephemerate",
+  "colors": [
+    "B",
+    "C",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abandon Attachments",
+    "Archaeomancer",
+    "Azorius Chancery",
+    "Blue Elemental Blast",
+    "Contaminated Landscape",
+    "Deep Analysis",
+    "Dust to Dust",
+    "Ephemerate",
+    "Ghostly Flicker",
+    "God-Pharaoh's Faithful",
+    "Idyllic Beachfront",
+    "Island",
+    "Last Breath",
+    "Lórien Revealed",
+    "Mortuary Mire",
+    "Mulldrifter",
+    "Murmuring Mystic",
+    "Negate",
+    "Plains",
+    "Preordain",
+    "Prismatic Strands",
+    "Prohibit",
+    "Remove Soul",
+    "Snap",
+    "Stonehorn Dignitary",
+    "Sunscape Familiar",
+    "Thraben Charm"
+  ],
+  "event": "Bristol League: Autumn '26 - Stage 6 @ Shredenhams (Bristol, United Kingdom)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91558&d=895266&f=PAU",
+  "mainboard": [
+    {
+      "name": "Abandon Attachments",
+      "count": 3
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 3
+    },
+    {
+      "name": "Azorius Chancery",
+      "count": 4
+    },
+    {
+      "name": "Contaminated Landscape",
+      "count": 3
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Ephemerate",
+      "count": 2
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 2
+    },
+    {
+      "name": "God-Pharaoh's Faithful",
+      "count": 3
+    },
+    {
+      "name": "Idyllic Beachfront",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 8
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 3
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 4
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Preordain",
+      "count": 4
+    },
+    {
+      "name": "Prismatic Strands",
+      "count": 2
+    },
+    {
+      "name": "Prohibit",
+      "count": 2
+    },
+    {
+      "name": "Snap",
+      "count": 4
+    },
+    {
+      "name": "Sunscape Familiar",
+      "count": 4
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Blue Elemental Blast",
+      "count": 4
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Dust to Dust",
+      "count": 2
+    },
+    {
+      "name": "Last Breath",
+      "count": 2
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 1
+    },
+    {
+      "name": "Remove Soul",
+      "count": 2
+    },
+    {
+      "name": "Stonehorn Dignitary",
+      "count": 2
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "9e164336440c89e1",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 35,
+      "R": 3,
+      "W": 12
+    },
+    "sourceCounts": {
+      "U": 13,
+      "W": 7,
+      "C": 3,
+      "B": 1
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 8
+      },
+      {
+        "name": "Azorius Chancery",
+        "count": 4
+      },
+      {
+        "name": "Contaminated Landscape",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Mulldrifter"
+}

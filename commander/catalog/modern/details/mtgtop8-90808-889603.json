@@ -1,0 +1,236 @@
+{
+  "id": "mtgtop8-90808-889603",
+  "format": "modern",
+  "name": "Living End",
+  "archetype": "Living End",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Breeding Pool",
+    "Clarion Conqueror",
+    "Colossal Skyturtle",
+    "Commercial District",
+    "Endurance",
+    "Force of Negation",
+    "Force of Vigor",
+    "Forest",
+    "Generous Ent",
+    "Hedge Maze",
+    "Inevitable Betrayal",
+    "Island",
+    "Living End",
+    "Misty Rainforest",
+    "Mystical Dispute",
+    "Obsidian Charmaw",
+    "Oliphaunt",
+    "Sacred Foundry",
+    "Shardless Agent",
+    "Sink into Stupor",
+    "Steam Vents",
+    "Stomping Ground",
+    "Street Wraith",
+    "Striped Riverwinder",
+    "Subtlety",
+    "Teferi, Time Raveler",
+    "Temple Garden",
+    "Thundering Falls",
+    "Valakut Awakening",
+    "Violent Outburst",
+    "Waker of Waves",
+    "Wistfulness"
+  ],
+  "event": "$uper $unday ReCQ 10:00am @ SCG CON Baltimore",
+  "date": "",
+  "placement": 17,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90808&d=889603&f=MO",
+  "mainboard": [
+    {
+      "name": "Breeding Pool",
+      "count": 1
+    },
+    {
+      "name": "Colossal Skyturtle",
+      "count": 1
+    },
+    {
+      "name": "Commercial District",
+      "count": 1
+    },
+    {
+      "name": "Endurance",
+      "count": 4
+    },
+    {
+      "name": "Force of Negation",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Generous Ent",
+      "count": 4
+    },
+    {
+      "name": "Hedge Maze",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Living End",
+      "count": 3
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 4
+    },
+    {
+      "name": "Oliphaunt",
+      "count": 3
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 1
+    },
+    {
+      "name": "Shardless Agent",
+      "count": 4
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 1
+    },
+    {
+      "name": "Steam Vents",
+      "count": 1
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 1
+    },
+    {
+      "name": "Street Wraith",
+      "count": 4
+    },
+    {
+      "name": "Striped Riverwinder",
+      "count": 3
+    },
+    {
+      "name": "Subtlety",
+      "count": 4
+    },
+    {
+      "name": "Temple Garden",
+      "count": 1
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Valakut Awakening",
+      "count": 1
+    },
+    {
+      "name": "Violent Outburst",
+      "count": 4
+    },
+    {
+      "name": "Waker of Waves",
+      "count": 2
+    },
+    {
+      "name": "Wistfulness",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Clarion Conqueror",
+      "count": 3
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 2
+    },
+    {
+      "name": "Inevitable Betrayal",
+      "count": 2
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 3
+    },
+    {
+      "name": "Obsidian Charmaw",
+      "count": 3
+    },
+    {
+      "name": "Teferi, Time Raveler",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "b4115c71d01ae413",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 30,
+      "U": 38,
+      "R": 8,
+      "B": 8
+    },
+    "sourceCounts": {
+      "G": 6,
+      "U": 5,
+      "R": 5,
+      "W": 2
+    },
+    "landCount": 14,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Misty Rainforest",
+        "count": 4
+      },
+      {
+        "name": "Breeding Pool",
+        "count": 1
+      },
+      {
+        "name": "Commercial District",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 26,
+      "totalCardCount": 26,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Striped Riverwinder"
+}

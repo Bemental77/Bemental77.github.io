@@ -1,0 +1,252 @@
+{
+  "id": "mtgtop8-91632-895856",
+  "format": "legacy",
+  "name": "Drunkenmastercontrol",
+  "archetype": "Drunkenmastercontrol",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Atraxa, Grand Unifier",
+    "Ba Sing Se",
+    "Badgermole Cub",
+    "Bayou",
+    "Birds of Paradise",
+    "Bojuka Bog",
+    "Boseiju, Who Endures",
+    "Collector Ouphe",
+    "Craterhoof Behemoth",
+    "Dismember",
+    "Dryad Arbor",
+    "Duress",
+    "Elvish Reclaimer",
+    "Endurance",
+    "Fiend Artisan",
+    "Force of Vigor",
+    "Forest",
+    "Gaddock Teeg",
+    "Gaea's Cradle",
+    "Green Sun's Zenith",
+    "Grist, the Hunger Tide",
+    "Ignoble Hierarch",
+    "Misty Rainforest",
+    "Natural Order",
+    "Once Upon a Time",
+    "Shang-Chi, Master of Kung Fu",
+    "Snuff Out",
+    "Sylvan Safekeeper",
+    "Talon Gates of Madara",
+    "Thoughtseize",
+    "Verdant Catacombs",
+    "Wight of the Reliquary",
+    "Windswept Heath",
+    "Wooded Foothills"
+  ],
+  "event": "Monthly @ Zum Waschbären (Ulm, Germany)",
+  "date": "2026-10-04",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91632&d=895856&f=LE",
+  "mainboard": [
+    {
+      "name": "Atraxa, Grand Unifier",
+      "count": 1
+    },
+    {
+      "name": "Ba Sing Se",
+      "count": 1
+    },
+    {
+      "name": "Badgermole Cub",
+      "count": 1
+    },
+    {
+      "name": "Bayou",
+      "count": 2
+    },
+    {
+      "name": "Birds of Paradise",
+      "count": 4
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Craterhoof Behemoth",
+      "count": 1
+    },
+    {
+      "name": "Dryad Arbor",
+      "count": 1
+    },
+    {
+      "name": "Elvish Reclaimer",
+      "count": 4
+    },
+    {
+      "name": "Endurance",
+      "count": 2
+    },
+    {
+      "name": "Fiend Artisan",
+      "count": 2
+    },
+    {
+      "name": "Forest",
+      "count": 2
+    },
+    {
+      "name": "Gaea's Cradle",
+      "count": 3
+    },
+    {
+      "name": "Green Sun's Zenith",
+      "count": 4
+    },
+    {
+      "name": "Grist, the Hunger Tide",
+      "count": 1
+    },
+    {
+      "name": "Ignoble Hierarch",
+      "count": 4
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 3
+    },
+    {
+      "name": "Natural Order",
+      "count": 3
+    },
+    {
+      "name": "Once Upon a Time",
+      "count": 3
+    },
+    {
+      "name": "Shang-Chi, Master of Kung Fu",
+      "count": 3
+    },
+    {
+      "name": "Sylvan Safekeeper",
+      "count": 1
+    },
+    {
+      "name": "Talon Gates of Madara",
+      "count": 2
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 2
+    },
+    {
+      "name": "Wight of the Reliquary",
+      "count": 4
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 3
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Collector Ouphe",
+      "count": 1
+    },
+    {
+      "name": "Dismember",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 1
+    },
+    {
+      "name": "Endurance",
+      "count": 1
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 3
+    },
+    {
+      "name": "Gaddock Teeg",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 3
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "d96d66d06f56ad93",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 47,
+      "W": 1,
+      "U": 1,
+      "B": 10
+    },
+    "sourceCounts": {
+      "G": 10,
+      "B": 3
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Gaea's Cradle",
+        "count": 3
+      },
+      {
+        "name": "Misty Rainforest",
+        "count": 3
+      },
+      {
+        "name": "Windswept Heath",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 27,
+      "totalCardCount": 27,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Craterhoof Behemoth"
+}

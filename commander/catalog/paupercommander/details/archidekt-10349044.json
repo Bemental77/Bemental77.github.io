@@ -1,0 +1,509 @@
+{
+  "id": "archidekt-10349044",
+  "format": "paupercommander",
+  "name": "Lilysplash Mentor - Pauper",
+  "archetype": "Lilysplash Mentor - Pauper",
+  "colors": [
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Adventure Awaits",
+    "Adventurous Impulse",
+    "Ash Barrens",
+    "Augury Owl",
+    "Benefaction of Rhonas",
+    "Brainstorm",
+    "Cloud of Faeries",
+    "Coiling Oracle",
+    "Command Tower",
+    "Commune with Beavers",
+    "Commune with Nature",
+    "Commune with the Gods",
+    "Counterspell",
+    "Dawn's Reflection",
+    "Dive Down",
+    "Elven Farsight",
+    "Elvish Visionary",
+    "Emerald Charm",
+    "Escape Tunnel",
+    "Evolving Wilds",
+    "Faerie Seer",
+    "Fertile Ground",
+    "Follow the Lumarets",
+    "Forest",
+    "Frantic Search",
+    "Frogify",
+    "Gaea's Gift",
+    "Gift of Paradise",
+    "Gilded Scuttler",
+    "Grafted Growth",
+    "Halimar Depths",
+    "Hickory Woodlot",
+    "Hidden Strings",
+    "In the Presence of Ages",
+    "Island",
+    "Kasmina's Transmutation",
+    "Lilysplash Mentor",
+    "Lonely Sandbar",
+    "Lórien Revealed",
+    "Malevolent Rumble",
+    "Man-o'-War",
+    "Market Festival",
+    "Masked Vandal",
+    "Merrow Witsniper",
+    "Muddle the Mixture",
+    "Mulldrifter",
+    "Myconid Spore Tender",
+    "Nature's Embrace",
+    "New Horizons",
+    "Overgrowth",
+    "Peregrine Drake",
+    "Pestermite",
+    "Planar Incision",
+    "Pollenbright Druid",
+    "Pond Prophet",
+    "Ponder",
+    "Pondering Mage",
+    "Prologue to Phyresis",
+    "Rustvine Cultivator",
+    "Sage's Row Denizen",
+    "Saprazzan Skerry",
+    "Scale the Heights",
+    "Secret Door",
+    "Seek the Wilds",
+    "Serum Visionary",
+    "Sheltered Aerie",
+    "Simic Growth Chamber",
+    "Snakeskin Veil",
+    "Snap",
+    "Spore Frog",
+    "Tamiyo's Safekeeping",
+    "Teferi's Time Twist",
+    "Terramorphic Expanse",
+    "The Hunter Maze",
+    "The Surgical Bay",
+    "Track Down",
+    "Tranquil Thicket",
+    "Unwind",
+    "Utopia Sprawl",
+    "Vapor Snag",
+    "Vizier of Tumbling Sands",
+    "Voyaging Satyr",
+    "Whirlpool Rider",
+    "Wild Growth",
+    "Winter Eladrin"
+  ],
+  "event": "Archidekt",
+  "date": "2026-06-21",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/10349044",
+  "mainboard": [
+    {
+      "name": "Adventure Awaits",
+      "count": 1
+    },
+    {
+      "name": "Adventurous Impulse",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Augury Owl",
+      "count": 1
+    },
+    {
+      "name": "Benefaction of Rhonas",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Cloud of Faeries",
+      "count": 1
+    },
+    {
+      "name": "Coiling Oracle",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commune with Beavers",
+      "count": 1
+    },
+    {
+      "name": "Commune with Nature",
+      "count": 1
+    },
+    {
+      "name": "Commune with the Gods",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Dawn's Reflection",
+      "count": 1
+    },
+    {
+      "name": "Dive Down",
+      "count": 1
+    },
+    {
+      "name": "Elven Farsight",
+      "count": 1
+    },
+    {
+      "name": "Elvish Visionary",
+      "count": 1
+    },
+    {
+      "name": "Emerald Charm",
+      "count": 1
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Faerie Seer",
+      "count": 1
+    },
+    {
+      "name": "Fertile Ground",
+      "count": 1
+    },
+    {
+      "name": "Follow the Lumarets",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 9
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Frogify",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Gift",
+      "count": 1
+    },
+    {
+      "name": "Gift of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Gilded Scuttler",
+      "count": 1
+    },
+    {
+      "name": "Grafted Growth",
+      "count": 1
+    },
+    {
+      "name": "Halimar Depths",
+      "count": 1
+    },
+    {
+      "name": "Hickory Woodlot",
+      "count": 1
+    },
+    {
+      "name": "Hidden Strings",
+      "count": 1
+    },
+    {
+      "name": "In the Presence of Ages",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 8
+    },
+    {
+      "name": "Kasmina's Transmutation",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Malevolent Rumble",
+      "count": 1
+    },
+    {
+      "name": "Man-o'-War",
+      "count": 1
+    },
+    {
+      "name": "Market Festival",
+      "count": 1
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 1
+    },
+    {
+      "name": "Merrow Witsniper",
+      "count": 1
+    },
+    {
+      "name": "Muddle the Mixture",
+      "count": 1
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 1
+    },
+    {
+      "name": "Myconid Spore Tender",
+      "count": 1
+    },
+    {
+      "name": "Nature's Embrace",
+      "count": 1
+    },
+    {
+      "name": "New Horizons",
+      "count": 1
+    },
+    {
+      "name": "Overgrowth",
+      "count": 1
+    },
+    {
+      "name": "Peregrine Drake",
+      "count": 1
+    },
+    {
+      "name": "Pestermite",
+      "count": 1
+    },
+    {
+      "name": "Planar Incision",
+      "count": 1
+    },
+    {
+      "name": "Pollenbright Druid",
+      "count": 1
+    },
+    {
+      "name": "Pond Prophet",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Pondering Mage",
+      "count": 1
+    },
+    {
+      "name": "Prologue to Phyresis",
+      "count": 1
+    },
+    {
+      "name": "Rustvine Cultivator",
+      "count": 1
+    },
+    {
+      "name": "Sage's Row Denizen",
+      "count": 1
+    },
+    {
+      "name": "Saprazzan Skerry",
+      "count": 1
+    },
+    {
+      "name": "Scale the Heights",
+      "count": 1
+    },
+    {
+      "name": "Secret Door",
+      "count": 1
+    },
+    {
+      "name": "Seek the Wilds",
+      "count": 1
+    },
+    {
+      "name": "Serum Visionary",
+      "count": 1
+    },
+    {
+      "name": "Sheltered Aerie",
+      "count": 1
+    },
+    {
+      "name": "Simic Growth Chamber",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Spore Frog",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Teferi's Time Twist",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "The Hunter Maze",
+      "count": 1
+    },
+    {
+      "name": "The Surgical Bay",
+      "count": 1
+    },
+    {
+      "name": "Track Down",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Unwind",
+      "count": 1
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 1
+    },
+    {
+      "name": "Vapor Snag",
+      "count": 1
+    },
+    {
+      "name": "Vizier of Tumbling Sands",
+      "count": 1
+    },
+    {
+      "name": "Voyaging Satyr",
+      "count": 1
+    },
+    {
+      "name": "Whirlpool Rider",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    },
+    {
+      "name": "Winter Eladrin",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Lilysplash Mentor",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "+1/+1 Counters",
+    "Blink",
+    "Bounce",
+    "Combo",
+    "Competitive PDH",
+    "Frogs",
+    "Infect",
+    "Mill",
+    "Proliferate",
+    "Ramp",
+    "Unblockable",
+    "by WelldyBoss"
+  ],
+  "hash": "919ca458fa902ecf",
+  "viewCount": 1874,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 38,
+      "U": 39
+    },
+    "sourceCounts": {
+      "C": 1,
+      "G": 13,
+      "U": 13
+    },
+    "landCount": 30,
+    "predominantColors": [
+      "G",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 9
+      },
+      {
+        "name": "Island",
+        "count": 8
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 84,
+      "totalCardCount": 84,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lórien Revealed"
+}

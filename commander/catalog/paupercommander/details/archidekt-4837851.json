@@ -1,0 +1,383 @@
+{
+  "id": "archidekt-4837851",
+  "format": "paupercommander",
+  "name": "Xerex Copy Machine | PDH",
+  "archetype": "Xerex Copy Machine | PDH",
+  "colors": [
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Anticipate",
+    "Arcane Signet",
+    "Azure Fleet Admiral",
+    "Behold the Multiverse",
+    "Cerulean Wisps",
+    "Clever Conjurer",
+    "Commander's Sphere",
+    "Corridor Monitor",
+    "Crypsis",
+    "Deep Analysis",
+    "Deliberate",
+    "Distant Melody",
+    "Dive Down",
+    "Dramatic Reversal",
+    "Dream's Grip",
+    "Fall from Favor",
+    "Flood of Recollection",
+    "Freed from the Real",
+    "Galvanic Alchemist",
+    "Hands of Binding",
+    "Hidden Strings",
+    "Infuse",
+    "Island",
+    "Jolt",
+    "Keep Safe",
+    "Keep Watch",
+    "Last Thoughts",
+    "Meeting of Minds",
+    "Mind Stone",
+    "Mizzium Skin",
+    "Mobile Garrison",
+    "Mystic Sanctuary",
+    "Nimbleclaw Adept",
+    "Peek",
+    "Perilous Research",
+    "Pestermite",
+    "Ponder",
+    "Portent",
+    "Preordain",
+    "Psychic Puppetry",
+    "Refocus",
+    "Scaretiller",
+    "Scour All Possibilities",
+    "Serum Visions",
+    "Shared Discovery",
+    "Shore Up",
+    "Skyshaper",
+    "Snap",
+    "Sphinx's Disciple",
+    "Sunken City",
+    "Sword Coast Serpent",
+    "Teardrop Kami",
+    "Tidal Bore",
+    "Toils of Night and Day",
+    "Treasure Cruise",
+    "Trickster Mage",
+    "Twiddle",
+    "Twitch",
+    "Unsummon",
+    "Vault Skyward",
+    "Winged Words",
+    "Xerex Strobe-Knight",
+    "You See a Guard Approach",
+    "Zephyr Winder"
+  ],
+  "event": "Archidekt",
+  "date": "2023-07-25",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4837851",
+  "mainboard": [
+    {
+      "name": "Anticipate",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Azure Fleet Admiral",
+      "count": 1
+    },
+    {
+      "name": "Behold the Multiverse",
+      "count": 1
+    },
+    {
+      "name": "Cerulean Wisps",
+      "count": 1
+    },
+    {
+      "name": "Clever Conjurer",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Corridor Monitor",
+      "count": 1
+    },
+    {
+      "name": "Crypsis",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Deliberate",
+      "count": 1
+    },
+    {
+      "name": "Distant Melody",
+      "count": 1
+    },
+    {
+      "name": "Dive Down",
+      "count": 1
+    },
+    {
+      "name": "Dramatic Reversal",
+      "count": 1
+    },
+    {
+      "name": "Dream's Grip",
+      "count": 1
+    },
+    {
+      "name": "Fall from Favor",
+      "count": 1
+    },
+    {
+      "name": "Flood of Recollection",
+      "count": 1
+    },
+    {
+      "name": "Freed from the Real",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Alchemist",
+      "count": 1
+    },
+    {
+      "name": "Hands of Binding",
+      "count": 1
+    },
+    {
+      "name": "Hidden Strings",
+      "count": 1
+    },
+    {
+      "name": "Infuse",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 37
+    },
+    {
+      "name": "Jolt",
+      "count": 1
+    },
+    {
+      "name": "Keep Safe",
+      "count": 1
+    },
+    {
+      "name": "Keep Watch",
+      "count": 1
+    },
+    {
+      "name": "Last Thoughts",
+      "count": 1
+    },
+    {
+      "name": "Meeting of Minds",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mizzium Skin",
+      "count": 1
+    },
+    {
+      "name": "Mobile Garrison",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Nimbleclaw Adept",
+      "count": 1
+    },
+    {
+      "name": "Peek",
+      "count": 1
+    },
+    {
+      "name": "Perilous Research",
+      "count": 1
+    },
+    {
+      "name": "Pestermite",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Portent",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Psychic Puppetry",
+      "count": 1
+    },
+    {
+      "name": "Refocus",
+      "count": 1
+    },
+    {
+      "name": "Scaretiller",
+      "count": 1
+    },
+    {
+      "name": "Scour All Possibilities",
+      "count": 1
+    },
+    {
+      "name": "Serum Visions",
+      "count": 1
+    },
+    {
+      "name": "Shared Discovery",
+      "count": 1
+    },
+    {
+      "name": "Shore Up",
+      "count": 1
+    },
+    {
+      "name": "Skyshaper",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Sphinx's Disciple",
+      "count": 1
+    },
+    {
+      "name": "Sunken City",
+      "count": 1
+    },
+    {
+      "name": "Sword Coast Serpent",
+      "count": 1
+    },
+    {
+      "name": "Teardrop Kami",
+      "count": 1
+    },
+    {
+      "name": "Tidal Bore",
+      "count": 1
+    },
+    {
+      "name": "Toils of Night and Day",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Trickster Mage",
+      "count": 1
+    },
+    {
+      "name": "Twiddle",
+      "count": 1
+    },
+    {
+      "name": "Twitch",
+      "count": 1
+    },
+    {
+      "name": "Unsummon",
+      "count": 1
+    },
+    {
+      "name": "Vault Skyward",
+      "count": 1
+    },
+    {
+      "name": "Winged Words",
+      "count": 1
+    },
+    {
+      "name": "You See a Guard Approach",
+      "count": 1
+    },
+    {
+      "name": "Zephyr Winder",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Xerex Strobe-Knight",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Osseous"
+  ],
+  "hash": "9bb6038275d3a9b1",
+  "viewCount": 1165,
+  "manaProfile": {
+    "colors": [
+      "U"
+    ],
+    "pipCounts": {
+      "U": 60
+    },
+    "sourceCounts": {
+      "U": 38
+    },
+    "landCount": 38,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 37
+      },
+      {
+        "name": "Mystic Sanctuary",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 63,
+      "totalCardCount": 63,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

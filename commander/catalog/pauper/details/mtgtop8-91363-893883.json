@@ -1,0 +1,164 @@
+{
+  "id": "mtgtop8-91363-893883",
+  "format": "pauper",
+  "name": "Gruul Midrange",
+  "archetype": "Gruul Midrange",
+  "colors": [
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arbor Elf",
+    "Avenging Hunter",
+    "Bannerhide Krushok",
+    "Boarding Party",
+    "Breath Weapon",
+    "Deglamer",
+    "Eldrazi Repurposer",
+    "Forest",
+    "Jewel Thief",
+    "Malevolent Rumble",
+    "Mountain",
+    "Nyxborn Hydra",
+    "Ram Through",
+    "Relic of Progenitus",
+    "Sagu Wildling",
+    "Utopia Sprawl",
+    "Vandalblast",
+    "Weather the Storm",
+    "Wild Growth",
+    "Writhing Chrysalis"
+  ],
+  "event": "Central Liga Gaucha 2026 - Etapa 8 - KOGi Entertainment  @ Nerdz Cards (Porto Alegre, Brazil)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91363&d=893883&f=PAU",
+  "mainboard": [
+    {
+      "name": "Arbor Elf",
+      "count": 4
+    },
+    {
+      "name": "Avenging Hunter",
+      "count": 4
+    },
+    {
+      "name": "Bannerhide Krushok",
+      "count": 2
+    },
+    {
+      "name": "Boarding Party",
+      "count": 4
+    },
+    {
+      "name": "Eldrazi Repurposer",
+      "count": 3
+    },
+    {
+      "name": "Forest",
+      "count": 14
+    },
+    {
+      "name": "Jewel Thief",
+      "count": 4
+    },
+    {
+      "name": "Malevolent Rumble",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 2
+    },
+    {
+      "name": "Nyxborn Hydra",
+      "count": 4
+    },
+    {
+      "name": "Ram Through",
+      "count": 3
+    },
+    {
+      "name": "Sagu Wildling",
+      "count": 1
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 4
+    },
+    {
+      "name": "Wild Growth",
+      "count": 3
+    },
+    {
+      "name": "Writhing Chrysalis",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Breath Weapon",
+      "count": 3
+    },
+    {
+      "name": "Deglamer",
+      "count": 3
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 4
+    },
+    {
+      "name": "Vandalblast",
+      "count": 1
+    },
+    {
+      "name": "Weather the Storm",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "e348557bf7ef9c00",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "G": 41,
+      "R": 8
+    },
+    "sourceCounts": {
+      "G": 14,
+      "R": 2
+    },
+    "landCount": 16,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 14
+      },
+      {
+        "name": "Mountain",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 15,
+      "totalCardCount": 15,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Boarding Party"
+}

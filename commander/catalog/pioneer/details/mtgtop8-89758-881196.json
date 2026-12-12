@@ -1,0 +1,214 @@
+{
+  "id": "mtgtop8-89758-881196",
+  "format": "pioneer",
+  "name": "Lotus Field",
+  "archetype": "Lotus Field",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrupt Decay",
+    "Aftermath Analyst",
+    "Arboreal Grazer",
+    "Arid Archway",
+    "Badgermole Cub",
+    "Boseiju, Who Endures",
+    "Castle Garenbrig",
+    "Cavern of Souls",
+    "Clarion Conqueror",
+    "Crumbling Vestige",
+    "Culling Ritual",
+    "Forest",
+    "Hedge Maze",
+    "Kaervek, the Spiteful",
+    "Lessons from Life",
+    "Lotus Field",
+    "Lumra, Bellow of the Woods",
+    "Morlun, Devourer of Spiders",
+    "Otawara, Soaring City",
+    "Port of Karfell",
+    "Scapeshift",
+    "Spelunking",
+    "Starting Town",
+    "Tear Asunder",
+    "The Wandering Minstrel",
+    "Underground Mortuary",
+    "Urban Retreat"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89758&d=881196&f=PI",
+  "mainboard": [
+    {
+      "name": "Aftermath Analyst",
+      "count": 4
+    },
+    {
+      "name": "Arboreal Grazer",
+      "count": 4
+    },
+    {
+      "name": "Arid Archway",
+      "count": 1
+    },
+    {
+      "name": "Badgermole Cub",
+      "count": 4
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Castle Garenbrig",
+      "count": 1
+    },
+    {
+      "name": "Crumbling Vestige",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 2
+    },
+    {
+      "name": "Hedge Maze",
+      "count": 4
+    },
+    {
+      "name": "Lotus Field",
+      "count": 4
+    },
+    {
+      "name": "Lumra, Bellow of the Woods",
+      "count": 4
+    },
+    {
+      "name": "Morlun, Devourer of Spiders",
+      "count": 1
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Port of Karfell",
+      "count": 4
+    },
+    {
+      "name": "Scapeshift",
+      "count": 4
+    },
+    {
+      "name": "Spelunking",
+      "count": 4
+    },
+    {
+      "name": "Starting Town",
+      "count": 4
+    },
+    {
+      "name": "The Wandering Minstrel",
+      "count": 4
+    },
+    {
+      "name": "Underground Mortuary",
+      "count": 4
+    },
+    {
+      "name": "Urban Retreat",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrupt Decay",
+      "count": 3
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Clarion Conqueror",
+      "count": 2
+    },
+    {
+      "name": "Culling Ritual",
+      "count": 4
+    },
+    {
+      "name": "Kaervek, the Spiteful",
+      "count": 1
+    },
+    {
+      "name": "Lessons from Life",
+      "count": 3
+    },
+    {
+      "name": "Tear Asunder",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "9de91c473a9594b7",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 36,
+      "B": 2,
+      "U": 4
+    },
+    "sourceCounts": {
+      "C": 1,
+      "G": 12,
+      "U": 9,
+      "B": 4
+    },
+    "landCount": 31,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Crumbling Vestige",
+        "count": 4
+      },
+      {
+        "name": "Hedge Maze",
+        "count": 4
+      },
+      {
+        "name": "Lotus Field",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lumra, Bellow of the Woods"
+}

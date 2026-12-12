@@ -1,0 +1,231 @@
+{
+  "id": "mtgtop8-91679-896327",
+  "format": "pauper",
+  "name": "Esper Ephemerate",
+  "archetype": "Esper Ephemerate",
+  "colors": [
+    "B",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "An Offer You Can't Refuse",
+    "Ancient Den",
+    "Annul",
+    "Archaeomancer",
+    "Arms of Hadar",
+    "Baleful Strix",
+    "Bender's Waterskin",
+    "Blue Elemental Blast",
+    "Cast Down",
+    "Counterspell",
+    "Cut Down",
+    "Dispatch",
+    "Ephemerate",
+    "Glacial Floodplain",
+    "Hydroblast",
+    "Ice Tunnel",
+    "Island",
+    "Lórien Revealed",
+    "Mistvault Bridge",
+    "Mulldrifter",
+    "Murmuring Mystic",
+    "Nihil Spellbomb",
+    "Plains",
+    "Preordain",
+    "Razortide Bridge",
+    "Refurbished Familiar",
+    "Seat of the Synod",
+    "Swamp",
+    "Thraben Charm",
+    "Union of the Third Path",
+    "Vault of Whispers"
+  ],
+  "event": "PauperNATION @ Lyon (France)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91679&d=896327&f=PAU",
+  "mainboard": [
+    {
+      "name": "Ancient Den",
+      "count": 1
+    },
+    {
+      "name": "Annul",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 3
+    },
+    {
+      "name": "Baleful Strix",
+      "count": 4
+    },
+    {
+      "name": "Bender's Waterskin",
+      "count": 2
+    },
+    {
+      "name": "Cast Down",
+      "count": 2
+    },
+    {
+      "name": "Counterspell",
+      "count": 4
+    },
+    {
+      "name": "Cut Down",
+      "count": 2
+    },
+    {
+      "name": "Dispatch",
+      "count": 4
+    },
+    {
+      "name": "Ephemerate",
+      "count": 3
+    },
+    {
+      "name": "Glacial Floodplain",
+      "count": 1
+    },
+    {
+      "name": "Ice Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 4
+    },
+    {
+      "name": "Mistvault Bridge",
+      "count": 4
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 3
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 4
+    },
+    {
+      "name": "Razortide Bridge",
+      "count": 3
+    },
+    {
+      "name": "Refurbished Familiar",
+      "count": 2
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 3
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Union of the Third Path",
+      "count": 1
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "An Offer You Can't Refuse",
+      "count": 2
+    },
+    {
+      "name": "Annul",
+      "count": 2
+    },
+    {
+      "name": "Arms of Hadar",
+      "count": 2
+    },
+    {
+      "name": "Blue Elemental Blast",
+      "count": 4
+    },
+    {
+      "name": "Hydroblast",
+      "count": 1
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 2
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "ada1cb4c91297fd4",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 36,
+      "B": 10,
+      "W": 8
+    },
+    "sourceCounts": {
+      "W": 6,
+      "U": 14,
+      "B": 8
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mistvault Bridge",
+        "count": 4
+      },
+      {
+        "name": "Razortide Bridge",
+        "count": 3
+      },
+      {
+        "name": "Seat of the Synod",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 25,
+      "totalCardCount": 25,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lórien Revealed"
+}

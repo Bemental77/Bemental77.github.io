@@ -1,0 +1,473 @@
+{
+  "id": "archidekt-15928437",
+  "format": "paupercommander",
+  "name": "Wraith PEDH voltron",
+  "archetype": "Wraith PEDH voltron",
+  "colors": [
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Adamant Will",
+    "Aerial Boost",
+    "Aether Spellbomb",
+    "All That Glitters",
+    "Angelic Blessing",
+    "Angelic Renewal",
+    "Arcane Signet",
+    "Auramancer",
+    "Azorius Chancery",
+    "Blacksmith's Skill",
+    "Bonds of Faith",
+    "Brainstorm",
+    "Candlelight Vigil",
+    "Cartouche of Knowledge",
+    "Command Tower",
+    "Commander's Sphere",
+    "Crumb and Get It",
+    "Cunning",
+    "Deep Analysis",
+    "Desert of the True",
+    "Desperate Lunge",
+    "Downpour",
+    "Drifting Meadow",
+    "Eel Umbra",
+    "Essence Flare",
+    "Ethereal Armor",
+    "Feeling of Dread",
+    "Fellwar Stone",
+    "Flare of Faith",
+    "Frantic Search",
+    "Glaring Aegis",
+    "Gush",
+    "Halimar Depths",
+    "Homestead Courage",
+    "Hyena Umbra",
+    "Ior Ruin Expedition",
+    "Island",
+    "Journey to Nowhere",
+    "Jump Scare",
+    "Karametra's Blessing",
+    "Knight's Pledge",
+    "Lightshield Parry",
+    "Lonely Sandbar",
+    "Loran's Escape",
+    "Lunarch Mantle",
+    "Majestic Metamorphosis",
+    "Mammoth Umbra",
+    "Mighty Leap",
+    "Mind Stone",
+    "Mordenkainen's Polymorph",
+    "Mortal Obstinacy",
+    "Negate",
+    "Opt",
+    "Path of Ancestry",
+    "Plains",
+    "Ponder",
+    "Preordain",
+    "Psychic Impetus",
+    "Rebellious Strike",
+    "Regent's Authority",
+    "Remote Isle",
+    "Secluded Steppe",
+    "Soaring Seacliff",
+    "Spectral Flight",
+    "Spell Pierce",
+    "Spirit Link",
+    "Starnheim Courser",
+    "Steel of the Godhead",
+    "The Fair Basilica",
+    "The Modern Age",
+    "The Surgical Bay",
+    "Thwip!",
+    "Tidal Surge",
+    "Transcendent Envoy",
+    "Treasure Cruise",
+    "Unstable Mutation",
+    "Wayfarer's Bauble",
+    "Wings of Velis Vel",
+    "Words of Wisdom",
+    "Wraith, Vicious Vigilante"
+  ],
+  "event": "Archidekt",
+  "date": "2026-01-15",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/15928437",
+  "mainboard": [
+    {
+      "name": "Adamant Will",
+      "count": 1
+    },
+    {
+      "name": "Aerial Boost",
+      "count": 1
+    },
+    {
+      "name": "Aether Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "All That Glitters",
+      "count": 1
+    },
+    {
+      "name": "Angelic Blessing",
+      "count": 1
+    },
+    {
+      "name": "Angelic Renewal",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Auramancer",
+      "count": 1
+    },
+    {
+      "name": "Azorius Chancery",
+      "count": 1
+    },
+    {
+      "name": "Blacksmith's Skill",
+      "count": 1
+    },
+    {
+      "name": "Bonds of Faith",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Candlelight Vigil",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Knowledge",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Crumb and Get It",
+      "count": 1
+    },
+    {
+      "name": "Cunning",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Desert of the True",
+      "count": 1
+    },
+    {
+      "name": "Desperate Lunge",
+      "count": 1
+    },
+    {
+      "name": "Downpour",
+      "count": 1
+    },
+    {
+      "name": "Drifting Meadow",
+      "count": 1
+    },
+    {
+      "name": "Eel Umbra",
+      "count": 1
+    },
+    {
+      "name": "Essence Flare",
+      "count": 1
+    },
+    {
+      "name": "Ethereal Armor",
+      "count": 1
+    },
+    {
+      "name": "Feeling of Dread",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Flare of Faith",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Glaring Aegis",
+      "count": 1
+    },
+    {
+      "name": "Gush",
+      "count": 1
+    },
+    {
+      "name": "Halimar Depths",
+      "count": 1
+    },
+    {
+      "name": "Homestead Courage",
+      "count": 1
+    },
+    {
+      "name": "Hyena Umbra",
+      "count": 1
+    },
+    {
+      "name": "Ior Ruin Expedition",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 9
+    },
+    {
+      "name": "Journey to Nowhere",
+      "count": 1
+    },
+    {
+      "name": "Jump Scare",
+      "count": 1
+    },
+    {
+      "name": "Karametra's Blessing",
+      "count": 1
+    },
+    {
+      "name": "Knight's Pledge",
+      "count": 1
+    },
+    {
+      "name": "Lightshield Parry",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Loran's Escape",
+      "count": 1
+    },
+    {
+      "name": "Lunarch Mantle",
+      "count": 1
+    },
+    {
+      "name": "Majestic Metamorphosis",
+      "count": 1
+    },
+    {
+      "name": "Mammoth Umbra",
+      "count": 1
+    },
+    {
+      "name": "Mighty Leap",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mordenkainen's Polymorph",
+      "count": 1
+    },
+    {
+      "name": "Mortal Obstinacy",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 13
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Psychic Impetus",
+      "count": 1
+    },
+    {
+      "name": "Rebellious Strike",
+      "count": 1
+    },
+    {
+      "name": "Regent's Authority",
+      "count": 1
+    },
+    {
+      "name": "Remote Isle",
+      "count": 1
+    },
+    {
+      "name": "Secluded Steppe",
+      "count": 1
+    },
+    {
+      "name": "Soaring Seacliff",
+      "count": 1
+    },
+    {
+      "name": "Spectral Flight",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Spirit Link",
+      "count": 1
+    },
+    {
+      "name": "Starnheim Courser",
+      "count": 1
+    },
+    {
+      "name": "Steel of the Godhead",
+      "count": 1
+    },
+    {
+      "name": "The Fair Basilica",
+      "count": 1
+    },
+    {
+      "name": "The Modern Age",
+      "count": 1
+    },
+    {
+      "name": "The Surgical Bay",
+      "count": 1
+    },
+    {
+      "name": "Thwip!",
+      "count": 1
+    },
+    {
+      "name": "Tidal Surge",
+      "count": 1
+    },
+    {
+      "name": "Transcendent Envoy",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Unstable Mutation",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Wings of Velis Vel",
+      "count": 1
+    },
+    {
+      "name": "Words of Wisdom",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Wraith, Vicious Vigilante",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Auras",
+    "Budget",
+    "Lure",
+    "Voltron",
+    "by Adou7x"
+  ],
+  "hash": "35610f80d4390e90",
+  "viewCount": 1010,
+  "manaProfile": {
+    "colors": [
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 34,
+      "U": 26
+    },
+    "sourceCounts": {
+      "U": 15,
+      "W": 18
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 13
+      },
+      {
+        "name": "Island",
+        "count": 9
+      },
+      {
+        "name": "Azorius Chancery",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 79,
+      "totalCardCount": 79,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

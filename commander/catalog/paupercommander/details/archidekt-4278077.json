@@ -1,0 +1,417 @@
+{
+  "id": "archidekt-4278077",
+  "format": "paupercommander",
+  "name": "Ganax + Feywild | PDH",
+  "archetype": "Ganax + Feywild | PDH",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arcane Signet",
+    "Bhaal's Invoker",
+    "Blur",
+    "Borrowing 100,000 Arrows",
+    "Breath Weapon",
+    "Candlekeep Sage",
+    "Carnelian Orb of Dragonkind",
+    "Command Tower",
+    "Commander's Sphere",
+    "Displace",
+    "Distant Melody",
+    "Draconic Lore",
+    "Dragon Egg",
+    "Dragon Hatchling",
+    "Dragon's Fire",
+    "Dragonborn Looter",
+    "Fang Dragon",
+    "Feywild Visitor",
+    "Fire-Belly Changeling",
+    "Flood of Recollection",
+    "Furnace Whelp",
+    "Ganax, Astral Hunter",
+    "Ghostly Flicker",
+    "Goggles of Night",
+    "Great Furnace",
+    "Impact Tremors",
+    "Ingenious Artillerist",
+    "Island",
+    "Izzet Boilerworks",
+    "Izzet Signet",
+    "Jaded Sell-Sword",
+    "Keep Watch",
+    "Lapis Orb of Dragonkind",
+    "Lightning Bolt",
+    "Mind Stone",
+    "Mountain",
+    "Nimbleclaw Adept",
+    "Oceanus Dragon",
+    "Ophidian Eye",
+    "Patron of the Arts",
+    "Perilous Research",
+    "Planar Incision",
+    "Pseudodragon Familiar",
+    "Radiant Fountain",
+    "Raid Bombardment",
+    "Rapacious Dragon",
+    "Ravenform",
+    "Reckless Barbarian",
+    "Reckless Fireweaver",
+    "Resculpt",
+    "Seething Song",
+    "Shiny Impetus",
+    "Silverbluff Bridge",
+    "Siren's Ruse",
+    "Sticky Fingers",
+    "Stirring Bard",
+    "Sword Coast Serpent",
+    "Tandem Lookout",
+    "Teferi's Time Twist",
+    "Thought Vessel",
+    "Thoughtcast",
+    "Tiamat's Fanatics",
+    "Treasure Cruise",
+    "Warden of Evos Isle",
+    "Wayfarer's Bauble",
+    "Winged Words",
+    "Witty Roastmaster",
+    "Young Blue Dragon",
+    "Young Red Dragon"
+  ],
+  "event": "Archidekt",
+  "date": "2023-04-24",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4278077",
+  "mainboard": [
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Bhaal's Invoker",
+      "count": 1
+    },
+    {
+      "name": "Blur",
+      "count": 1
+    },
+    {
+      "name": "Borrowing 100,000 Arrows",
+      "count": 1
+    },
+    {
+      "name": "Breath Weapon",
+      "count": 1
+    },
+    {
+      "name": "Candlekeep Sage",
+      "count": 1
+    },
+    {
+      "name": "Carnelian Orb of Dragonkind",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Displace",
+      "count": 1
+    },
+    {
+      "name": "Distant Melody",
+      "count": 1
+    },
+    {
+      "name": "Draconic Lore",
+      "count": 1
+    },
+    {
+      "name": "Dragon Egg",
+      "count": 1
+    },
+    {
+      "name": "Dragon Hatchling",
+      "count": 1
+    },
+    {
+      "name": "Dragon's Fire",
+      "count": 1
+    },
+    {
+      "name": "Dragonborn Looter",
+      "count": 1
+    },
+    {
+      "name": "Fang Dragon",
+      "count": 1
+    },
+    {
+      "name": "Fire-Belly Changeling",
+      "count": 1
+    },
+    {
+      "name": "Flood of Recollection",
+      "count": 1
+    },
+    {
+      "name": "Furnace Whelp",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Goggles of Night",
+      "count": 1
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "Impact Tremors",
+      "count": 1
+    },
+    {
+      "name": "Ingenious Artillerist",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 19
+    },
+    {
+      "name": "Izzet Boilerworks",
+      "count": 1
+    },
+    {
+      "name": "Izzet Signet",
+      "count": 1
+    },
+    {
+      "name": "Jaded Sell-Sword",
+      "count": 1
+    },
+    {
+      "name": "Keep Watch",
+      "count": 1
+    },
+    {
+      "name": "Lapis Orb of Dragonkind",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 14
+    },
+    {
+      "name": "Nimbleclaw Adept",
+      "count": 1
+    },
+    {
+      "name": "Oceanus Dragon",
+      "count": 1
+    },
+    {
+      "name": "Ophidian Eye",
+      "count": 1
+    },
+    {
+      "name": "Patron of the Arts",
+      "count": 1
+    },
+    {
+      "name": "Perilous Research",
+      "count": 1
+    },
+    {
+      "name": "Planar Incision",
+      "count": 1
+    },
+    {
+      "name": "Pseudodragon Familiar",
+      "count": 1
+    },
+    {
+      "name": "Radiant Fountain",
+      "count": 1
+    },
+    {
+      "name": "Raid Bombardment",
+      "count": 1
+    },
+    {
+      "name": "Rapacious Dragon",
+      "count": 1
+    },
+    {
+      "name": "Ravenform",
+      "count": 1
+    },
+    {
+      "name": "Reckless Barbarian",
+      "count": 1
+    },
+    {
+      "name": "Reckless Fireweaver",
+      "count": 1
+    },
+    {
+      "name": "Resculpt",
+      "count": 1
+    },
+    {
+      "name": "Seething Song",
+      "count": 1
+    },
+    {
+      "name": "Shiny Impetus",
+      "count": 1
+    },
+    {
+      "name": "Silverbluff Bridge",
+      "count": 1
+    },
+    {
+      "name": "Siren's Ruse",
+      "count": 1
+    },
+    {
+      "name": "Sticky Fingers",
+      "count": 1
+    },
+    {
+      "name": "Stirring Bard",
+      "count": 1
+    },
+    {
+      "name": "Sword Coast Serpent",
+      "count": 1
+    },
+    {
+      "name": "Tandem Lookout",
+      "count": 1
+    },
+    {
+      "name": "Teferi's Time Twist",
+      "count": 1
+    },
+    {
+      "name": "Thought Vessel",
+      "count": 1
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 1
+    },
+    {
+      "name": "Tiamat's Fanatics",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Warden of Evos Isle",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Winged Words",
+      "count": 1
+    },
+    {
+      "name": "Witty Roastmaster",
+      "count": 1
+    },
+    {
+      "name": "Young Blue Dragon",
+      "count": 1
+    },
+    {
+      "name": "Young Red Dragon",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Feywild Visitor",
+      "count": 1
+    },
+    {
+      "name": "Ganax, Astral Hunter",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Osseous"
+  ],
+  "hash": "1ddcb3e3c907f627",
+  "viewCount": 1915,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 29,
+      "U": 34
+    },
+    "sourceCounts": {
+      "R": 17,
+      "U": 21,
+      "C": 1
+    },
+    "landCount": 38,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 19
+      },
+      {
+        "name": "Mountain",
+        "count": 14
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 67,
+      "totalCardCount": 67,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

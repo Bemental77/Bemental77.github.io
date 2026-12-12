@@ -1,0 +1,402 @@
+{
+  "id": "archidekt-5712356",
+  "format": "paupercommander",
+  "name": "Jumping on the Llanowagon",
+  "archetype": "Jumping on the Llanowagon",
+  "colors": [
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Airship Crash",
+    "Arbor Elf",
+    "Basking Broodscale",
+    "Bite Down",
+    "Borderland Ranger",
+    "Champion of Dusan",
+    "Chatterstorm",
+    "Chorus of Might",
+    "Civic Wayfinder",
+    "Cloak of the Bat",
+    "Colossal Dreadmask",
+    "Copperhorn Scout",
+    "Curse of the Werefox",
+    "Drix Fatemaker",
+    "Druid of the Emerald Grove",
+    "Elvish Rejuvenator",
+    "Elvish Visionary",
+    "Eyeless Watcher",
+    "Ferocious Werefox",
+    "Fists of Ironwood",
+    "Forest",
+    "Gaea's Gift",
+    "Gatecreeper Vine",
+    "Generous Stray",
+    "Gilt-Leaf Ambush",
+    "Growth Spasm",
+    "Heritage Reclamation",
+    "Horned Helm",
+    "It of the Horrid Swarm",
+    "Ivy Lane Denizen",
+    "Khalni Garden",
+    "Kozilek's Predator",
+    "Leafkin Druid",
+    "Llanowar Augur",
+    "Llanowar Behemoth",
+    "Llanowar Elves",
+    "Llanowar Visionary",
+    "Malevolent Rumble",
+    "Nest Invader",
+    "Nissa's Pilgrimage",
+    "Origin of Metalbending",
+    "Pili-Pala",
+    "Poison the Blade",
+    "Presence of Gond",
+    "Primal Growth",
+    "Ranger's Path",
+    "Raucous Audience",
+    "Sakura-Tribe Elder",
+    "Saproling Migration",
+    "Scatter the Seeds",
+    "Scion of the Wild",
+    "Seedling Charm",
+    "Setessan Training",
+    "Sheltering Word",
+    "Shower of Arrows",
+    "Skyshroud Claim",
+    "Soul's Might",
+    "Spider-Man, Brooklyn Visionary",
+    "Sprout Swarm",
+    "Studious First-Year",
+    "Surly Farrier",
+    "Talons of Wildwood",
+    "The Hunter Maze",
+    "Thicket Crasher",
+    "Vines of Vastwood",
+    "Whisperer of the Wilds",
+    "Wood Elves"
+  ],
+  "event": "Archidekt",
+  "date": "2026-04-23",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5712356",
+  "mainboard": [
+    {
+      "name": "Airship Crash",
+      "count": 1
+    },
+    {
+      "name": "Arbor Elf",
+      "count": 1
+    },
+    {
+      "name": "Basking Broodscale",
+      "count": 1
+    },
+    {
+      "name": "Bite Down",
+      "count": 1
+    },
+    {
+      "name": "Borderland Ranger",
+      "count": 1
+    },
+    {
+      "name": "Champion of Dusan",
+      "count": 1
+    },
+    {
+      "name": "Chatterstorm",
+      "count": 1
+    },
+    {
+      "name": "Chorus of Might",
+      "count": 1
+    },
+    {
+      "name": "Civic Wayfinder",
+      "count": 1
+    },
+    {
+      "name": "Cloak of the Bat",
+      "count": 1
+    },
+    {
+      "name": "Colossal Dreadmask",
+      "count": 1
+    },
+    {
+      "name": "Copperhorn Scout",
+      "count": 1
+    },
+    {
+      "name": "Curse of the Werefox",
+      "count": 1
+    },
+    {
+      "name": "Drix Fatemaker",
+      "count": 1
+    },
+    {
+      "name": "Druid of the Emerald Grove",
+      "count": 1
+    },
+    {
+      "name": "Elvish Rejuvenator",
+      "count": 1
+    },
+    {
+      "name": "Elvish Visionary",
+      "count": 1
+    },
+    {
+      "name": "Eyeless Watcher",
+      "count": 1
+    },
+    {
+      "name": "Ferocious Werefox",
+      "count": 1
+    },
+    {
+      "name": "Fists of Ironwood",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 34
+    },
+    {
+      "name": "Gaea's Gift",
+      "count": 1
+    },
+    {
+      "name": "Gatecreeper Vine",
+      "count": 1
+    },
+    {
+      "name": "Generous Stray",
+      "count": 1
+    },
+    {
+      "name": "Gilt-Leaf Ambush",
+      "count": 1
+    },
+    {
+      "name": "Growth Spasm",
+      "count": 1
+    },
+    {
+      "name": "Heritage Reclamation",
+      "count": 1
+    },
+    {
+      "name": "Horned Helm",
+      "count": 1
+    },
+    {
+      "name": "It of the Horrid Swarm",
+      "count": 1
+    },
+    {
+      "name": "Ivy Lane Denizen",
+      "count": 1
+    },
+    {
+      "name": "Khalni Garden",
+      "count": 1
+    },
+    {
+      "name": "Kozilek's Predator",
+      "count": 1
+    },
+    {
+      "name": "Leafkin Druid",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Augur",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Visionary",
+      "count": 1
+    },
+    {
+      "name": "Malevolent Rumble",
+      "count": 1
+    },
+    {
+      "name": "Nest Invader",
+      "count": 1
+    },
+    {
+      "name": "Nissa's Pilgrimage",
+      "count": 1
+    },
+    {
+      "name": "Origin of Metalbending",
+      "count": 1
+    },
+    {
+      "name": "Pili-Pala",
+      "count": 1
+    },
+    {
+      "name": "Poison the Blade",
+      "count": 1
+    },
+    {
+      "name": "Presence of Gond",
+      "count": 1
+    },
+    {
+      "name": "Primal Growth",
+      "count": 1
+    },
+    {
+      "name": "Ranger's Path",
+      "count": 1
+    },
+    {
+      "name": "Raucous Audience",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Saproling Migration",
+      "count": 1
+    },
+    {
+      "name": "Scatter the Seeds",
+      "count": 1
+    },
+    {
+      "name": "Scion of the Wild",
+      "count": 1
+    },
+    {
+      "name": "Seedling Charm",
+      "count": 1
+    },
+    {
+      "name": "Setessan Training",
+      "count": 1
+    },
+    {
+      "name": "Sheltering Word",
+      "count": 1
+    },
+    {
+      "name": "Shower of Arrows",
+      "count": 1
+    },
+    {
+      "name": "Skyshroud Claim",
+      "count": 1
+    },
+    {
+      "name": "Soul's Might",
+      "count": 1
+    },
+    {
+      "name": "Spider-Man, Brooklyn Visionary",
+      "count": 1
+    },
+    {
+      "name": "Sprout Swarm",
+      "count": 1
+    },
+    {
+      "name": "Studious First-Year",
+      "count": 1
+    },
+    {
+      "name": "Surly Farrier",
+      "count": 1
+    },
+    {
+      "name": "Talons of Wildwood",
+      "count": 1
+    },
+    {
+      "name": "The Hunter Maze",
+      "count": 1
+    },
+    {
+      "name": "Thicket Crasher",
+      "count": 1
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 1
+    },
+    {
+      "name": "Whisperer of the Wilds",
+      "count": 1
+    },
+    {
+      "name": "Wood Elves",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Llanowar Behemoth",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by MrShinyObject"
+  ],
+  "hash": "7139fea2e0d401ef",
+  "viewCount": 972,
+  "manaProfile": {
+    "colors": [
+      "G"
+    ],
+    "pipCounts": {
+      "G": 64
+    },
+    "sourceCounts": {
+      "G": 36
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 34
+      },
+      {
+        "name": "Khalni Garden",
+        "count": 1
+      },
+      {
+        "name": "The Hunter Maze",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 66,
+      "totalCardCount": 66,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "It of the Horrid Swarm"
+}

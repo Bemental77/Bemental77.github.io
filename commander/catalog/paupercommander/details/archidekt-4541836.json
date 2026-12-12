@@ -1,0 +1,472 @@
+{
+  "id": "archidekt-4541836",
+  "format": "paupercommander",
+  "name": "Ochran Assassin - I'm gonna Assassinate em",
+  "archetype": "Ochran Assassin - I'm gonna Assassinate em",
+  "colors": [
+    "B",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abnormal Endurance",
+    "Ambuscade",
+    "Barren Moor",
+    "Blackcleave Goblin",
+    "Bladed Pinions",
+    "Blessing of Leeches",
+    "Blight Mamba",
+    "Blightbelly Rat",
+    "Blightwidow",
+    "Bonesplitter",
+    "Boon of Erebos",
+    "Branchblight Stalker",
+    "Broken Fall",
+    "Butcher's Glee",
+    "Centaur Rootcaster",
+    "Command Tower",
+    "Contagious Nim",
+    "Copper Myr",
+    "Cystbearer",
+    "Dark Bargain",
+    "Darksteel Axe",
+    "Entourage of Trest",
+    "Eternal Thirst",
+    "Evolving Wilds",
+    "Eyeblight's Ending",
+    "Flensermite",
+    "Forest",
+    "Foul Orchard",
+    "Gaze of the Gorgon",
+    "Glistener Elf",
+    "Golgari Guildgate",
+    "Golgari Locket",
+    "Golgari Rot Farm",
+    "Golgari Signet",
+    "Harrow",
+    "Ichorclaw Myr",
+    "Ichorspit Basilisk",
+    "Jousting Lance",
+    "Jungle Hollow",
+    "Leaden Myr",
+    "Lignify",
+    "Marauder's Axe",
+    "Merciless Resolve",
+    "Murder",
+    "Natural State",
+    "Night's Whisper",
+    "Ochran Assassin",
+    "Opal Palace",
+    "Path of Ancestry",
+    "Pestilent Syphoner",
+    "Phyrexian Digester",
+    "Plague Stinger",
+    "Polluted Mire",
+    "Rampant Growth",
+    "Read the Bones",
+    "Regeneration",
+    "Rend Flesh",
+    "Rot Wolf",
+    "Rush of Vitality",
+    "Sadistic Glee",
+    "Sakura-Tribe Elder",
+    "Savage Silhouette",
+    "Sheoldred's Headcleaver",
+    "Sign in Blood",
+    "Skeletal Grimace",
+    "Slippery Karst",
+    "Soul Channeling",
+    "Supernatural Stamina",
+    "Swamp",
+    "Terramorphic Expanse",
+    "Thorn of the Black Rose",
+    "Torch Gauntlet",
+    "Trailblazer's Torch",
+    "Tranquil Thicket",
+    "Trollhide",
+    "Tyrranax Atrocity",
+    "Unnatural Endurance",
+    "Victim of Night",
+    "Viridian Longbow",
+    "Vulshok Morningstar"
+  ],
+  "event": "Archidekt",
+  "date": "2023-05-17",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4541836",
+  "mainboard": [
+    {
+      "name": "Abnormal Endurance",
+      "count": 1
+    },
+    {
+      "name": "Ambuscade",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Blackcleave Goblin",
+      "count": 1
+    },
+    {
+      "name": "Bladed Pinions",
+      "count": 1
+    },
+    {
+      "name": "Blessing of Leeches",
+      "count": 1
+    },
+    {
+      "name": "Blight Mamba",
+      "count": 1
+    },
+    {
+      "name": "Blightbelly Rat",
+      "count": 1
+    },
+    {
+      "name": "Blightwidow",
+      "count": 1
+    },
+    {
+      "name": "Bonesplitter",
+      "count": 1
+    },
+    {
+      "name": "Boon of Erebos",
+      "count": 1
+    },
+    {
+      "name": "Branchblight Stalker",
+      "count": 1
+    },
+    {
+      "name": "Broken Fall",
+      "count": 1
+    },
+    {
+      "name": "Butcher's Glee",
+      "count": 1
+    },
+    {
+      "name": "Centaur Rootcaster",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Contagious Nim",
+      "count": 1
+    },
+    {
+      "name": "Copper Myr",
+      "count": 1
+    },
+    {
+      "name": "Cystbearer",
+      "count": 1
+    },
+    {
+      "name": "Dark Bargain",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Axe",
+      "count": 1
+    },
+    {
+      "name": "Entourage of Trest",
+      "count": 1
+    },
+    {
+      "name": "Eternal Thirst",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Eyeblight's Ending",
+      "count": 1
+    },
+    {
+      "name": "Flensermite",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 10
+    },
+    {
+      "name": "Foul Orchard",
+      "count": 1
+    },
+    {
+      "name": "Gaze of the Gorgon",
+      "count": 1
+    },
+    {
+      "name": "Glistener Elf",
+      "count": 1
+    },
+    {
+      "name": "Golgari Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Golgari Locket",
+      "count": 1
+    },
+    {
+      "name": "Golgari Rot Farm",
+      "count": 1
+    },
+    {
+      "name": "Golgari Signet",
+      "count": 1
+    },
+    {
+      "name": "Harrow",
+      "count": 1
+    },
+    {
+      "name": "Ichorclaw Myr",
+      "count": 1
+    },
+    {
+      "name": "Ichorspit Basilisk",
+      "count": 1
+    },
+    {
+      "name": "Jousting Lance",
+      "count": 1
+    },
+    {
+      "name": "Jungle Hollow",
+      "count": 1
+    },
+    {
+      "name": "Leaden Myr",
+      "count": 1
+    },
+    {
+      "name": "Lignify",
+      "count": 1
+    },
+    {
+      "name": "Marauder's Axe",
+      "count": 1
+    },
+    {
+      "name": "Merciless Resolve",
+      "count": 1
+    },
+    {
+      "name": "Murder",
+      "count": 1
+    },
+    {
+      "name": "Natural State",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Pestilent Syphoner",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Digester",
+      "count": 1
+    },
+    {
+      "name": "Plague Stinger",
+      "count": 1
+    },
+    {
+      "name": "Polluted Mire",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Regeneration",
+      "count": 1
+    },
+    {
+      "name": "Rend Flesh",
+      "count": 1
+    },
+    {
+      "name": "Rot Wolf",
+      "count": 1
+    },
+    {
+      "name": "Rush of Vitality",
+      "count": 1
+    },
+    {
+      "name": "Sadistic Glee",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Savage Silhouette",
+      "count": 1
+    },
+    {
+      "name": "Sheoldred's Headcleaver",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Skeletal Grimace",
+      "count": 1
+    },
+    {
+      "name": "Slippery Karst",
+      "count": 1
+    },
+    {
+      "name": "Soul Channeling",
+      "count": 1
+    },
+    {
+      "name": "Supernatural Stamina",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 12
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    },
+    {
+      "name": "Torch Gauntlet",
+      "count": 1
+    },
+    {
+      "name": "Trailblazer's Torch",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Trollhide",
+      "count": 1
+    },
+    {
+      "name": "Tyrranax Atrocity",
+      "count": 1
+    },
+    {
+      "name": "Unnatural Endurance",
+      "count": 1
+    },
+    {
+      "name": "Victim of Night",
+      "count": 1
+    },
+    {
+      "name": "Viridian Longbow",
+      "count": 1
+    },
+    {
+      "name": "Vulshok Morningstar",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Ochran Assassin",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Control",
+    "Deathtouch",
+    "Infect",
+    "by LegendaryCreature-Andy"
+  ],
+  "hash": "d1977c19047f436b",
+  "viewCount": 959,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G"
+    ],
+    "pipCounts": {
+      "B": 32,
+      "G": 22
+    },
+    "sourceCounts": {
+      "B": 18,
+      "G": 16
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 12
+      },
+      {
+        "name": "Forest",
+        "count": 10
+      },
+      {
+        "name": "Barren Moor",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 79,
+      "totalCardCount": 79,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Entourage of Trest"
+}

@@ -1,0 +1,204 @@
+{
+  "id": "mtgtop8-89032-875731",
+  "format": "standard",
+  "name": "Mono Blue Elemental",
+  "archetype": "Mono Blue Elemental",
+  "colors": [
+    "B",
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Aetherize",
+    "Agna Qel'a",
+    "Bedeck / Bedazzle",
+    "Bounce Off",
+    "Consult the Star Charts",
+    "Disdainful Stroke",
+    "Eddymurk Crab",
+    "Eluge, the Shoreless Sea",
+    "Flashfreeze",
+    "Get Out",
+    "Ghost Vacuum",
+    "Hydro-Man, Fluid Felon",
+    "Island",
+    "Namor the Sub-Mariner",
+    "Negate",
+    "Opt",
+    "Petrified Hamlet",
+    "Sleight of Hand",
+    "Soul-Guide Lantern",
+    "Spell Snare",
+    "Spider-Sense",
+    "Sunderflock",
+    "The Legend of Kuruk",
+    "Three Steps Ahead",
+    "Winternight Stories"
+  ],
+  "event": "Msh Store Champs @ Elbimagic Games & Hobbies (Laguna, Philippines)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89032&d=875731&f=ST",
+  "mainboard": [
+    {
+      "name": "Agna Qel'a",
+      "count": 1
+    },
+    {
+      "name": "Bedeck / Bedazzle",
+      "count": 1
+    },
+    {
+      "name": "Bounce Off",
+      "count": 4
+    },
+    {
+      "name": "Consult the Star Charts",
+      "count": 4
+    },
+    {
+      "name": "Eddymurk Crab",
+      "count": 4
+    },
+    {
+      "name": "Eluge, the Shoreless Sea",
+      "count": 3
+    },
+    {
+      "name": "Get Out",
+      "count": 3
+    },
+    {
+      "name": "Hydro-Man, Fluid Felon",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 17
+    },
+    {
+      "name": "Namor the Sub-Mariner",
+      "count": 3
+    },
+    {
+      "name": "Opt",
+      "count": 4
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 2
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 4
+    },
+    {
+      "name": "Spider-Sense",
+      "count": 3
+    },
+    {
+      "name": "Sunderflock",
+      "count": 2
+    },
+    {
+      "name": "Three Steps Ahead",
+      "count": 1
+    },
+    {
+      "name": "Winternight Stories",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Aetherize",
+      "count": 1
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 3
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "Sunderflock",
+      "count": 2
+    },
+    {
+      "name": "The Legend of Kuruk",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "d4d8483f6700b4f5",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 3,
+      "R": 3,
+      "U": 59
+    },
+    "sourceCounts": {
+      "U": 18,
+      "C": 2
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 17
+      },
+      {
+        "name": "Petrified Hamlet",
+        "count": 2
+      },
+      {
+        "name": "Agna Qel'a",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-card-artifact+local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Sunderflock"
+}

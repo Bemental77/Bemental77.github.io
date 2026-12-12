@@ -1,0 +1,208 @@
+{
+  "id": "archidekt-6979013",
+  "format": "paupercommander",
+  "name": "Persistent Slimes",
+  "archetype": "Persistent Slimes",
+  "colors": [
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Command Tower",
+    "Consider",
+    "Contentious Plan",
+    "Contingency Plan",
+    "Counterspell",
+    "Courage in Crisis",
+    "Cruel Witness",
+    "Cultivate",
+    "Curate",
+    "Distant Melody",
+    "Flux",
+    "Forest",
+    "Ghost of Ramirez DePietro",
+    "Growth Spiral",
+    "Island",
+    "Jace's Erasure",
+    "Kodama's Reach",
+    "Negate",
+    "Otherworldly Gaze",
+    "Persistent Petitioners",
+    "Ponder",
+    "Rampant Growth",
+    "Simic Growth Chamber",
+    "Simic Guildgate",
+    "Slime Against Humanity",
+    "Slurrk, All-Ingesting",
+    "Smell Fear"
+  ],
+  "event": "Archidekt",
+  "date": "2024-04-08",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/6979013",
+  "mainboard": [
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Consider",
+      "count": 1
+    },
+    {
+      "name": "Contentious Plan",
+      "count": 1
+    },
+    {
+      "name": "Contingency Plan",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Courage in Crisis",
+      "count": 1
+    },
+    {
+      "name": "Cruel Witness",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Curate",
+      "count": 1
+    },
+    {
+      "name": "Distant Melody",
+      "count": 1
+    },
+    {
+      "name": "Flux",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 17
+    },
+    {
+      "name": "Growth Spiral",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 16
+    },
+    {
+      "name": "Jace's Erasure",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Otherworldly Gaze",
+      "count": 1
+    },
+    {
+      "name": "Persistent Petitioners",
+      "count": 12
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Simic Growth Chamber",
+      "count": 1
+    },
+    {
+      "name": "Simic Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Slime Against Humanity",
+      "count": 32
+    },
+    {
+      "name": "Smell Fear",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Ghost of Ramirez DePietro",
+      "count": 1
+    },
+    {
+      "name": "Slurrk, All-Ingesting",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "+1/+1 Counters",
+    "Oozes",
+    "Persistent Petitioners",
+    "Slime Against Humanity",
+    "by Solarisfoil"
+  ],
+  "hash": "50d4895b22e0b5a9",
+  "viewCount": 1097,
+  "manaProfile": {
+    "colors": [
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 27,
+      "G": 38
+    },
+    "sourceCounts": {
+      "G": 19,
+      "U": 18
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 17
+      },
+      {
+        "name": "Island",
+        "count": 16
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 25,
+      "totalCardCount": 25,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Cruel Witness"
+}

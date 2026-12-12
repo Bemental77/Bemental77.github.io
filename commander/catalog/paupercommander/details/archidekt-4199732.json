@@ -1,0 +1,466 @@
+{
+  "id": "archidekt-4199732",
+  "format": "paupercommander",
+  "name": "Dollar Store Zombie Army - Tormod and Ghost - Pauper EDH",
+  "archetype": "Dollar Store Zombie Army - Tormod and Ghost - Pauper EDH",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Agony Warp",
+    "Aqueous Form",
+    "Arcane Denial",
+    "Arcane Signet",
+    "Ash Barrens",
+    "Barren Moor",
+    "Bone Shards",
+    "Brainstorm",
+    "Cast Down",
+    "Charcoal Diamond",
+    "Compulsive Research",
+    "Consider",
+    "Contaminated Aquifer",
+    "Corpse Churn",
+    "Crawl from the Cellar",
+    "Curate",
+    "Deep Freeze",
+    "Deranged Assistant",
+    "Desert of the Glorified",
+    "Desert of the Mindful",
+    "Dihada's Ploy",
+    "Dimir Infiltrator",
+    "Dimir Signet",
+    "Dirge of Dread",
+    "Dreamscape Artist",
+    "Drift of Phantasms",
+    "Echoing Truth",
+    "Executioner's Capsule",
+    "Extract a Confession",
+    "Faerie Macabre",
+    "Feed the Swarm",
+    "Fellwar Stone",
+    "Forbidden Alchemy",
+    "Frantic Search",
+    "Gempalm Polluter",
+    "Ghost of Ramirez DePietro",
+    "Go for the Throat",
+    "Honored Heirloom",
+    "Ice Tunnel",
+    "Island",
+    "Logic Knot",
+    "Lonely Sandbar",
+    "Lórien Revealed",
+    "Mental Note",
+    "Merrow Bonegnawer",
+    "Mind Stone",
+    "Mystic Sanctuary",
+    "Negate",
+    "Otherworldly Gaze",
+    "Oubliette",
+    "Perplex",
+    "Polluted Mire",
+    "Radical Idea",
+    "Ransack the Lab",
+    "Relic of Progenitus",
+    "Remote Isle",
+    "Rotten Reunion",
+    "Scion of Halaster",
+    "Security Bypass",
+    "Shepherd of Rot",
+    "Shred Memory",
+    "Sinister Starfish",
+    "Sky Diamond",
+    "Star Compass",
+    "Stinkweed Imp",
+    "Strategic Planning",
+    "Street Wraith",
+    "Swamp",
+    "Think Twice",
+    "Thought Scour",
+    "Tocasia's Dig Site",
+    "Tormod, the Desecrator",
+    "Troll of Khazad-dûm",
+    "Unauthorized Exit",
+    "Unearth",
+    "Vengeful Dead",
+    "Witch's Cottage",
+    "Witness Protection"
+  ],
+  "event": "Archidekt",
+  "date": "2026-07-07",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4199732",
+  "mainboard": [
+    {
+      "name": "Agony Warp",
+      "count": 1
+    },
+    {
+      "name": "Aqueous Form",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Bone Shards",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Charcoal Diamond",
+      "count": 1
+    },
+    {
+      "name": "Compulsive Research",
+      "count": 1
+    },
+    {
+      "name": "Consider",
+      "count": 1
+    },
+    {
+      "name": "Contaminated Aquifer",
+      "count": 1
+    },
+    {
+      "name": "Corpse Churn",
+      "count": 1
+    },
+    {
+      "name": "Crawl from the Cellar",
+      "count": 1
+    },
+    {
+      "name": "Curate",
+      "count": 1
+    },
+    {
+      "name": "Deep Freeze",
+      "count": 1
+    },
+    {
+      "name": "Deranged Assistant",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Glorified",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Mindful",
+      "count": 1
+    },
+    {
+      "name": "Dihada's Ploy",
+      "count": 1
+    },
+    {
+      "name": "Dimir Infiltrator",
+      "count": 1
+    },
+    {
+      "name": "Dimir Signet",
+      "count": 1
+    },
+    {
+      "name": "Dirge of Dread",
+      "count": 1
+    },
+    {
+      "name": "Dreamscape Artist",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 1
+    },
+    {
+      "name": "Echoing Truth",
+      "count": 1
+    },
+    {
+      "name": "Executioner's Capsule",
+      "count": 1
+    },
+    {
+      "name": "Extract a Confession",
+      "count": 1
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Forbidden Alchemy",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Gempalm Polluter",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Honored Heirloom",
+      "count": 1
+    },
+    {
+      "name": "Ice Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 13
+    },
+    {
+      "name": "Logic Knot",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Mental Note",
+      "count": 1
+    },
+    {
+      "name": "Merrow Bonegnawer",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Otherworldly Gaze",
+      "count": 1
+    },
+    {
+      "name": "Oubliette",
+      "count": 1
+    },
+    {
+      "name": "Perplex",
+      "count": 1
+    },
+    {
+      "name": "Polluted Mire",
+      "count": 1
+    },
+    {
+      "name": "Radical Idea",
+      "count": 1
+    },
+    {
+      "name": "Ransack the Lab",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 1
+    },
+    {
+      "name": "Remote Isle",
+      "count": 1
+    },
+    {
+      "name": "Rotten Reunion",
+      "count": 1
+    },
+    {
+      "name": "Scion of Halaster",
+      "count": 1
+    },
+    {
+      "name": "Security Bypass",
+      "count": 1
+    },
+    {
+      "name": "Shepherd of Rot",
+      "count": 1
+    },
+    {
+      "name": "Shred Memory",
+      "count": 1
+    },
+    {
+      "name": "Sinister Starfish",
+      "count": 1
+    },
+    {
+      "name": "Sky Diamond",
+      "count": 1
+    },
+    {
+      "name": "Star Compass",
+      "count": 1
+    },
+    {
+      "name": "Stinkweed Imp",
+      "count": 1
+    },
+    {
+      "name": "Strategic Planning",
+      "count": 1
+    },
+    {
+      "name": "Street Wraith",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 11
+    },
+    {
+      "name": "Think Twice",
+      "count": 1
+    },
+    {
+      "name": "Thought Scour",
+      "count": 1
+    },
+    {
+      "name": "Tocasia's Dig Site",
+      "count": 1
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 1
+    },
+    {
+      "name": "Unauthorized Exit",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Vengeful Dead",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    },
+    {
+      "name": "Witness Protection",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Ghost of Ramirez DePietro",
+      "count": 1
+    },
+    {
+      "name": "Tormod, the Desecrator",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Budget",
+    "Cantrips",
+    "Control",
+    "Zombies",
+    "by Kiwi_Commander"
+  ],
+  "hash": "456fba6df93ffa57",
+  "viewCount": 11077,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 31,
+      "B": 31
+    },
+    "sourceCounts": {
+      "C": 2,
+      "B": 17,
+      "U": 19
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 13
+      },
+      {
+        "name": "Swamp",
+        "count": 11
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 76,
+      "totalCardCount": 76,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Gempalm Polluter"
+}

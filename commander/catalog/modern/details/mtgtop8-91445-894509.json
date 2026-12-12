@@ -1,0 +1,205 @@
+{
+  "id": "mtgtop8-91445-894509",
+  "format": "modern",
+  "name": "UR Cutter Prowess",
+  "archetype": "UR Cutter Prowess",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Arid Mesa",
+    "Bloodstained Mire",
+    "Boomerang Basics",
+    "Consign to Memory",
+    "Cori-Steel Cutter",
+    "Dragon's Rage Channeler",
+    "Expressive Iteration",
+    "Fiery Islet",
+    "Force of Negation",
+    "Island",
+    "Lava Dart",
+    "Lightning Bolt",
+    "Meltdown",
+    "Mishra's Bauble",
+    "Monastery Swiftspear",
+    "Mountain",
+    "Obsidian Charmaw",
+    "Pompous Battlemage",
+    "Preordain",
+    "Scalding Tarn",
+    "Spell Snare",
+    "Steam Vents",
+    "Stormchaser's Talent",
+    "Thundering Falls",
+    "Tormod's Crypt",
+    "Unholy Heat",
+    "Wooded Foothills"
+  ],
+  "event": "MTGO League",
+  "date": "2026-09-30",
+  "placement": 4,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91445&d=894509&f=MO",
+  "mainboard": [
+    {
+      "name": "Arid Mesa",
+      "count": 2
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 1
+    },
+    {
+      "name": "Boomerang Basics",
+      "count": 4
+    },
+    {
+      "name": "Cori-Steel Cutter",
+      "count": 4
+    },
+    {
+      "name": "Dragon's Rage Channeler",
+      "count": 4
+    },
+    {
+      "name": "Expressive Iteration",
+      "count": 4
+    },
+    {
+      "name": "Fiery Islet",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Lava Dart",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 4
+    },
+    {
+      "name": "Monastery Swiftspear",
+      "count": 3
+    },
+    {
+      "name": "Mountain",
+      "count": 2
+    },
+    {
+      "name": "Pompous Battlemage",
+      "count": 3
+    },
+    {
+      "name": "Preordain",
+      "count": 4
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 3
+    },
+    {
+      "name": "Stormchaser's Talent",
+      "count": 4
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 4
+    },
+    {
+      "name": "Force of Negation",
+      "count": 3
+    },
+    {
+      "name": "Meltdown",
+      "count": 1
+    },
+    {
+      "name": "Obsidian Charmaw",
+      "count": 2
+    },
+    {
+      "name": "Spell Snare",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    },
+    {
+      "name": "Unholy Heat",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "8d1f27770c212997",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 16,
+      "R": 29
+    },
+    "sourceCounts": {
+      "R": 8,
+      "U": 7
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Scalding Tarn",
+        "count": 4
+      },
+      {
+        "name": "Steam Vents",
+        "count": 3
+      },
+      {
+        "name": "Arid Mesa",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Cori-Steel Cutter"
+}

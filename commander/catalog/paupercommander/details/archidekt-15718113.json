@@ -1,0 +1,522 @@
+{
+  "id": "archidekt-15718113",
+  "format": "paupercommander",
+  "name": "[TRON] Disciple of Deceit PDH (no combo)",
+  "archetype": "[TRON] Disciple of Deceit PDH (no combo)",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Academy Wall",
+    "Accorder's Shield",
+    "Aqueous Form",
+    "Arcane Denial",
+    "Arcane Signet",
+    "Borrowing 100,000 Arrows",
+    "Brainstorm",
+    "Cast Down",
+    "Cerulean Wisps",
+    "Command Bridge",
+    "Command Tower",
+    "Compulsive Research",
+    "Counterspell",
+    "Cryptic Serpent",
+    "Deep Analysis",
+    "Deprive",
+    "Desert",
+    "Dihada's Ploy",
+    "Dimir Aqueduct",
+    "Dimir Signet",
+    "Diresight",
+    "Disciple of Deceit",
+    "Dismal Backwater",
+    "Disruption Protocol",
+    "Doom Blade",
+    "Dramatic Reversal",
+    "Energy Tap",
+    "Everflowing Chalice",
+    "Evolving Wilds",
+    "Expedition Map",
+    "Fade Away",
+    "Flywheel Racer",
+    "Frantic Search",
+    "Goliath Sphinx",
+    "Gurmag Angler",
+    "Halimar Depths",
+    "Hand of Emrakul",
+    "Hidden Cataract",
+    "Hidden Necropolis",
+    "Holdout Settlement",
+    "Ice Tunnel",
+    "Iron Giant",
+    "Island",
+    "Lotus Petal",
+    "Maelstrom Colossus",
+    "Merchant Scroll",
+    "Mind Stone",
+    "Mistvault Bridge",
+    "Moonsnare Prototype",
+    "Mortuary Mire",
+    "Mystic Sanctuary",
+    "Mystical Teachings",
+    "Negate",
+    "Night Market",
+    "Night's Whisper",
+    "Obscura Storefront",
+    "Ornithopter",
+    "Oubliette",
+    "Path of Ancestry",
+    "Phyrexian Walker",
+    "Ponder",
+    "Preordain",
+    "Rewind",
+    "Ruin Processor",
+    "Run Away Together",
+    "Rush of Knowledge",
+    "Scarscale Ritual",
+    "Sign in Blood",
+    "Sky Skiff",
+    "Soured Springs",
+    "Spellweaver Duo",
+    "Springleaf Drum",
+    "Step Through",
+    "Survivors' Encampment",
+    "Swamp",
+    "Syphon Mind",
+    "Terramorphic Expanse",
+    "The Dross Pits",
+    "The Surgical Bay",
+    "Tolarian Terror",
+    "Tormod's Crypt",
+    "Treasure Cruise",
+    "Trinket Mage",
+    "Ulamog's Crusher",
+    "Urza's Mine",
+    "Urza's Power Plant",
+    "Urza's Tower",
+    "Vedalken Aethermage",
+    "Waterfront District",
+    "Wild Unraveling"
+  ],
+  "event": "Archidekt",
+  "date": "2026-02-21",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/15718113",
+  "mainboard": [
+    {
+      "name": "Academy Wall",
+      "count": 1
+    },
+    {
+      "name": "Accorder's Shield",
+      "count": 1
+    },
+    {
+      "name": "Aqueous Form",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Borrowing 100,000 Arrows",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Cerulean Wisps",
+      "count": 1
+    },
+    {
+      "name": "Command Bridge",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Compulsive Research",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Cryptic Serpent",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Deprive",
+      "count": 1
+    },
+    {
+      "name": "Desert",
+      "count": 1
+    },
+    {
+      "name": "Dihada's Ploy",
+      "count": 1
+    },
+    {
+      "name": "Dimir Aqueduct",
+      "count": 1
+    },
+    {
+      "name": "Dimir Signet",
+      "count": 1
+    },
+    {
+      "name": "Diresight",
+      "count": 1
+    },
+    {
+      "name": "Dismal Backwater",
+      "count": 1
+    },
+    {
+      "name": "Disruption Protocol",
+      "count": 1
+    },
+    {
+      "name": "Doom Blade",
+      "count": 1
+    },
+    {
+      "name": "Dramatic Reversal",
+      "count": 1
+    },
+    {
+      "name": "Energy Tap",
+      "count": 1
+    },
+    {
+      "name": "Everflowing Chalice",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Expedition Map",
+      "count": 1
+    },
+    {
+      "name": "Fade Away",
+      "count": 1
+    },
+    {
+      "name": "Flywheel Racer",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Goliath Sphinx",
+      "count": 1
+    },
+    {
+      "name": "Gurmag Angler",
+      "count": 1
+    },
+    {
+      "name": "Halimar Depths",
+      "count": 1
+    },
+    {
+      "name": "Hand of Emrakul",
+      "count": 1
+    },
+    {
+      "name": "Hidden Cataract",
+      "count": 1
+    },
+    {
+      "name": "Hidden Necropolis",
+      "count": 1
+    },
+    {
+      "name": "Holdout Settlement",
+      "count": 1
+    },
+    {
+      "name": "Ice Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Iron Giant",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 7
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Maelstrom Colossus",
+      "count": 1
+    },
+    {
+      "name": "Merchant Scroll",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mistvault Bridge",
+      "count": 1
+    },
+    {
+      "name": "Moonsnare Prototype",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Mystical Teachings",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Night Market",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Obscura Storefront",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter",
+      "count": 1
+    },
+    {
+      "name": "Oubliette",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Walker",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Rewind",
+      "count": 1
+    },
+    {
+      "name": "Ruin Processor",
+      "count": 1
+    },
+    {
+      "name": "Run Away Together",
+      "count": 1
+    },
+    {
+      "name": "Rush of Knowledge",
+      "count": 1
+    },
+    {
+      "name": "Scarscale Ritual",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Sky Skiff",
+      "count": 1
+    },
+    {
+      "name": "Soured Springs",
+      "count": 1
+    },
+    {
+      "name": "Spellweaver Duo",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Step Through",
+      "count": 1
+    },
+    {
+      "name": "Survivors' Encampment",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 5
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "The Dross Pits",
+      "count": 1
+    },
+    {
+      "name": "The Surgical Bay",
+      "count": 1
+    },
+    {
+      "name": "Tolarian Terror",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Trinket Mage",
+      "count": 1
+    },
+    {
+      "name": "Ulamog's Crusher",
+      "count": 1
+    },
+    {
+      "name": "Urza's Mine",
+      "count": 1
+    },
+    {
+      "name": "Urza's Power Plant",
+      "count": 1
+    },
+    {
+      "name": "Urza's Tower",
+      "count": 1
+    },
+    {
+      "name": "Vedalken Aethermage",
+      "count": 1
+    },
+    {
+      "name": "Waterfront District",
+      "count": 1
+    },
+    {
+      "name": "Wild Unraveling",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Disciple of Deceit",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Dogod"
+  ],
+  "hash": "0569dcbb19b67c21",
+  "viewCount": 1036,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 43,
+      "B": 12
+    },
+    "sourceCounts": {
+      "C": 4,
+      "B": 14,
+      "U": 17
+    },
+    "landCount": 38,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 7
+      },
+      {
+        "name": "Swamp",
+        "count": 5
+      },
+      {
+        "name": "Command Bridge",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 89,
+      "totalCardCount": 89,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Hand of Emrakul"
+}

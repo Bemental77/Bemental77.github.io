@@ -1,0 +1,463 @@
+{
+  "id": "archidekt-4242678",
+  "format": "paupercommander",
+  "name": "Azra Oddsmaker - PDH",
+  "archetype": "Azra Oddsmaker - PDH",
+  "colors": [
+    "B",
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Alchemist's Greeting",
+    "Alms of the Vein",
+    "Aphotic Wisps",
+    "Ash Barrens",
+    "Azra Oddsmaker",
+    "Barren Moor",
+    "Basilica Screecher",
+    "Blood Curdle",
+    "Bloodmad Vampire",
+    "Bojuka Bog",
+    "Bonesplitter",
+    "Brain Gorgers",
+    "Call to the Netherworld",
+    "Cast Down",
+    "Cathartic Reunion",
+    "Changeling Outcast",
+    "Clay Revenant",
+    "Command Tower",
+    "Dark Withering",
+    "Darksteel Axe",
+    "Death Denied",
+    "Distemper of the Blood",
+    "Drossforge Bridge",
+    "Enthusiastic Study",
+    "Faithless Looting",
+    "Fiery Temper",
+    "First-Sphere Gargantua",
+    "Forgotten Cave",
+    "Frenzied Goblin",
+    "Goblin Heelcutter",
+    "Goblin War Drums",
+    "Gorgon Recluse",
+    "Graf Rats",
+    "Grave Scrabbler",
+    "Guildsworn Prowler",
+    "Haunted Fengraf",
+    "Hell Mongrel",
+    "Horror of the Broken Lands",
+    "Ichor Slick",
+    "Igneous Pouncer",
+    "Ironhoof Boar",
+    "Kitchen Imp",
+    "Looming Spires",
+    "Midnight Scavengers",
+    "Mortuary Mire",
+    "Mountain",
+    "Murderous Compulsion",
+    "Ob Nixilis's Cruelty",
+    "Path of Ancestry",
+    "Psychotic Episode",
+    "Psychotic Haze",
+    "Ragged Recluse",
+    "Raging Redcap",
+    "Rakdos Carnarium",
+    "Raking Claws",
+    "Rathi Trapper",
+    "Read the Bones",
+    "Reckless Wurm",
+    "Renegade Freighter",
+    "Revolutionist",
+    "Scrapwork Mutt",
+    "Senseless Rage",
+    "Sewer Shambler",
+    "Skophos Reaver",
+    "Smoldering Spires",
+    "Spelleater Wolverine",
+    "Sticky Fingers",
+    "Stir the Grave",
+    "Swamp",
+    "Temur Battle Rage",
+    "Terminal Agony",
+    "Terminate",
+    "Tormented Soul",
+    "Traitorous Blood",
+    "Twins of Maurer Estate",
+    "Uncaged Fury",
+    "Unearth",
+    "Weirded Vampire"
+  ],
+  "event": "Archidekt",
+  "date": "2023-03-27",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4242678",
+  "mainboard": [
+    {
+      "name": "Alchemist's Greeting",
+      "count": 1
+    },
+    {
+      "name": "Alms of the Vein",
+      "count": 1
+    },
+    {
+      "name": "Aphotic Wisps",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Basilica Screecher",
+      "count": 1
+    },
+    {
+      "name": "Blood Curdle",
+      "count": 1
+    },
+    {
+      "name": "Bloodmad Vampire",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bonesplitter",
+      "count": 1
+    },
+    {
+      "name": "Brain Gorgers",
+      "count": 1
+    },
+    {
+      "name": "Call to the Netherworld",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Cathartic Reunion",
+      "count": 1
+    },
+    {
+      "name": "Changeling Outcast",
+      "count": 1
+    },
+    {
+      "name": "Clay Revenant",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Dark Withering",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Axe",
+      "count": 1
+    },
+    {
+      "name": "Death Denied",
+      "count": 1
+    },
+    {
+      "name": "Distemper of the Blood",
+      "count": 1
+    },
+    {
+      "name": "Drossforge Bridge",
+      "count": 1
+    },
+    {
+      "name": "Enthusiastic Study",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Fiery Temper",
+      "count": 1
+    },
+    {
+      "name": "First-Sphere Gargantua",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Frenzied Goblin",
+      "count": 1
+    },
+    {
+      "name": "Goblin Heelcutter",
+      "count": 1
+    },
+    {
+      "name": "Goblin War Drums",
+      "count": 1
+    },
+    {
+      "name": "Gorgon Recluse",
+      "count": 1
+    },
+    {
+      "name": "Graf Rats",
+      "count": 1
+    },
+    {
+      "name": "Grave Scrabbler",
+      "count": 1
+    },
+    {
+      "name": "Guildsworn Prowler",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Hell Mongrel",
+      "count": 1
+    },
+    {
+      "name": "Horror of the Broken Lands",
+      "count": 1
+    },
+    {
+      "name": "Ichor Slick",
+      "count": 1
+    },
+    {
+      "name": "Igneous Pouncer",
+      "count": 1
+    },
+    {
+      "name": "Ironhoof Boar",
+      "count": 1
+    },
+    {
+      "name": "Kitchen Imp",
+      "count": 1
+    },
+    {
+      "name": "Looming Spires",
+      "count": 1
+    },
+    {
+      "name": "Midnight Scavengers",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 12
+    },
+    {
+      "name": "Murderous Compulsion",
+      "count": 1
+    },
+    {
+      "name": "Ob Nixilis's Cruelty",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Psychotic Episode",
+      "count": 1
+    },
+    {
+      "name": "Psychotic Haze",
+      "count": 1
+    },
+    {
+      "name": "Ragged Recluse",
+      "count": 1
+    },
+    {
+      "name": "Raging Redcap",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Carnarium",
+      "count": 1
+    },
+    {
+      "name": "Raking Claws",
+      "count": 1
+    },
+    {
+      "name": "Rathi Trapper",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Reckless Wurm",
+      "count": 1
+    },
+    {
+      "name": "Renegade Freighter",
+      "count": 1
+    },
+    {
+      "name": "Revolutionist",
+      "count": 1
+    },
+    {
+      "name": "Scrapwork Mutt",
+      "count": 1
+    },
+    {
+      "name": "Senseless Rage",
+      "count": 1
+    },
+    {
+      "name": "Sewer Shambler",
+      "count": 1
+    },
+    {
+      "name": "Skophos Reaver",
+      "count": 1
+    },
+    {
+      "name": "Smoldering Spires",
+      "count": 1
+    },
+    {
+      "name": "Spelleater Wolverine",
+      "count": 1
+    },
+    {
+      "name": "Sticky Fingers",
+      "count": 1
+    },
+    {
+      "name": "Stir the Grave",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 12
+    },
+    {
+      "name": "Temur Battle Rage",
+      "count": 1
+    },
+    {
+      "name": "Terminal Agony",
+      "count": 1
+    },
+    {
+      "name": "Terminate",
+      "count": 1
+    },
+    {
+      "name": "Tormented Soul",
+      "count": 1
+    },
+    {
+      "name": "Traitorous Blood",
+      "count": 1
+    },
+    {
+      "name": "Twins of Maurer Estate",
+      "count": 1
+    },
+    {
+      "name": "Uncaged Fury",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Weirded Vampire",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Azra Oddsmaker",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by yuhos"
+  ],
+  "hash": "bf6f7b35f29e4f96",
+  "viewCount": 1031,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 28,
+      "B": 42
+    },
+    "sourceCounts": {
+      "C": 2,
+      "B": 17,
+      "R": 17
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "B",
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 12
+      },
+      {
+        "name": "Swamp",
+        "count": 12
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 77,
+      "totalCardCount": 77,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Dark Withering"
+}

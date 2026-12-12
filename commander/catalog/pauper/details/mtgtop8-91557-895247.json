@@ -1,0 +1,151 @@
+{
+  "id": "mtgtop8-91557-895247",
+  "format": "pauper",
+  "name": "Weenie White",
+  "archetype": "Weenie White",
+  "colors": [
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Dust to Dust",
+    "Elite Interceptor",
+    "Halo Hopper",
+    "Holy Light",
+    "Leonardo, Big Brother",
+    "Lunarch Veteran",
+    "Martyr's Soul",
+    "Novice Inspector",
+    "Obsidian Acolyte",
+    "Ornithopter",
+    "Phyrexian Walker",
+    "Plains",
+    "Ramosian Rally",
+    "Salt Road Packbeast",
+    "Search Party Captain",
+    "Spider-Man, Web-Slinger",
+    "Standard Bearer",
+    "Thraben Charm",
+    "Thraben Inspector"
+  ],
+  "event": "Israel Nationals 2026 @ Freak (Tel Aviv, Israel)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91557&d=895247&f=PAU",
+  "mainboard": [
+    {
+      "name": "Elite Interceptor",
+      "count": 2
+    },
+    {
+      "name": "Halo Hopper",
+      "count": 4
+    },
+    {
+      "name": "Leonardo, Big Brother",
+      "count": 4
+    },
+    {
+      "name": "Martyr's Soul",
+      "count": 4
+    },
+    {
+      "name": "Novice Inspector",
+      "count": 3
+    },
+    {
+      "name": "Ornithopter",
+      "count": 4
+    },
+    {
+      "name": "Phyrexian Walker",
+      "count": 3
+    },
+    {
+      "name": "Plains",
+      "count": 18
+    },
+    {
+      "name": "Ramosian Rally",
+      "count": 4
+    },
+    {
+      "name": "Salt Road Packbeast",
+      "count": 4
+    },
+    {
+      "name": "Search Party Captain",
+      "count": 4
+    },
+    {
+      "name": "Spider-Man, Web-Slinger",
+      "count": 2
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dust to Dust",
+      "count": 3
+    },
+    {
+      "name": "Holy Light",
+      "count": 2
+    },
+    {
+      "name": "Lunarch Veteran",
+      "count": 3
+    },
+    {
+      "name": "Obsidian Acolyte",
+      "count": 2
+    },
+    {
+      "name": "Standard Bearer",
+      "count": 2
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "0258df879716d974",
+  "manaProfile": {
+    "colors": [
+      "W"
+    ],
+    "pipCounts": {
+      "W": 33
+    },
+    "sourceCounts": {
+      "W": 18
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 18
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 13,
+      "totalCardCount": 13,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Salt Road Packbeast"
+}

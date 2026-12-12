@@ -1,0 +1,234 @@
+{
+  "id": "mtgtop8-91442-894466",
+  "format": "standard",
+  "name": "Abzan Amalia",
+  "archetype": "Abzan Amalia",
+  "colors": [
+    "B",
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Ajani Resolute",
+    "Amalia Benavides Aguirre",
+    "Bleachbone Verge",
+    "Case of the Uneaten Feast",
+    "Concealed Courtyard",
+    "Curious Farm Animals",
+    "Duress",
+    "Elspeth, Storm Slayer",
+    "Erode",
+    "Essence Channeler",
+    "Forest",
+    "Ghost Vacuum",
+    "Godless Shrine",
+    "Haliya, Guided by Light",
+    "Hinterland Sanctifier",
+    "Hushwood Verge",
+    "Liliana the Faultless",
+    "Lunar Convocation",
+    "Overgrown Tomb",
+    "Plains",
+    "Professor Dellian Fel",
+    "Pyrrhic Strike",
+    "Requisition Raid",
+    "Seam Rip",
+    "Shattered Sanctum",
+    "Starscape Cleric",
+    "Starting Town",
+    "Strategic Betrayal",
+    "Swamp",
+    "Temple Garden",
+    "Way of the Mentor",
+    "Way of the Paradox"
+  ],
+  "event": "MTGO League",
+  "date": "2026-09-30",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91442&d=894466&f=ST",
+  "mainboard": [
+    {
+      "name": "Ajani Resolute",
+      "count": 4
+    },
+    {
+      "name": "Amalia Benavides Aguirre",
+      "count": 4
+    },
+    {
+      "name": "Bleachbone Verge",
+      "count": 1
+    },
+    {
+      "name": "Case of the Uneaten Feast",
+      "count": 1
+    },
+    {
+      "name": "Concealed Courtyard",
+      "count": 2
+    },
+    {
+      "name": "Elspeth, Storm Slayer",
+      "count": 2
+    },
+    {
+      "name": "Erode",
+      "count": 3
+    },
+    {
+      "name": "Essence Channeler",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 4
+    },
+    {
+      "name": "Haliya, Guided by Light",
+      "count": 4
+    },
+    {
+      "name": "Hinterland Sanctifier",
+      "count": 4
+    },
+    {
+      "name": "Hushwood Verge",
+      "count": 1
+    },
+    {
+      "name": "Liliana the Faultless",
+      "count": 4
+    },
+    {
+      "name": "Lunar Convocation",
+      "count": 4
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 3
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Professor Dellian Fel",
+      "count": 1
+    },
+    {
+      "name": "Shattered Sanctum",
+      "count": 1
+    },
+    {
+      "name": "Starting Town",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Temple Garden",
+      "count": 4
+    },
+    {
+      "name": "Way of the Mentor",
+      "count": 1
+    },
+    {
+      "name": "Way of the Paradox",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Curious Farm Animals",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 2
+    },
+    {
+      "name": "Pyrrhic Strike",
+      "count": 2
+    },
+    {
+      "name": "Requisition Raid",
+      "count": 1
+    },
+    {
+      "name": "Seam Rip",
+      "count": 3
+    },
+    {
+      "name": "Starscape Cleric",
+      "count": 2
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "459334a32d73f6ff",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 34,
+      "B": 9,
+      "G": 5
+    },
+    "sourceCounts": {
+      "B": 12,
+      "W": 14,
+      "G": 9
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Godless Shrine",
+        "count": 4
+      },
+      {
+        "name": "Starting Town",
+        "count": 4
+      },
+      {
+        "name": "Temple Garden",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Elspeth, Storm Slayer"
+}

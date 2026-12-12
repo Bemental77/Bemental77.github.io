@@ -1,0 +1,419 @@
+{
+  "id": "archidekt-15935010",
+  "format": "paupercommander",
+  "name": "Yedora <€25: primer | morphing | landfall | land bounce | inf combo's",
+  "archetype": "Yedora <€25: primer | morphing | landfall | land bounce | inf combo's",
+  "colors": [
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Ainok Survivalist",
+    "Arbor Elf",
+    "Arboreal Grazer",
+    "Ashnod's Altar",
+    "Birchlore Rangers",
+    "Broken Bond",
+    "Brokers Hideout",
+    "Cabaretti Courtyard",
+    "Canopy Baloth",
+    "Caustic Caterpillar",
+    "Chocobo Kick",
+    "Crash of Rhino Beetles",
+    "Cryptid Inspector",
+    "Cultivate",
+    "Dance of the Tumbleweeds",
+    "Dawntreader Elk",
+    "Diligent Farmhand",
+    "Dissenter's Deliverance",
+    "Elfsworn Giant",
+    "Elvish Pioneer",
+    "Escape Tunnel",
+    "Evolving Wilds",
+    "Explore",
+    "Forest",
+    "Guardian Shield-Bearer",
+    "Harrow",
+    "Heart Warden",
+    "Heritage Reclamation",
+    "Hush",
+    "Jaddi Offshoot",
+    "Kazandu Nectarpot",
+    "Kazandu Stomper",
+    "Khalni Heart Expedition",
+    "Kin-Tree Warden",
+    "Llanowar Druid",
+    "Lull",
+    "Marker Beetles",
+    "Nantuko Vigilante",
+    "Nervous Gardener",
+    "Neverwinter Dryad",
+    "Night Soil",
+    "Nyxborn Hydra",
+    "Patron of the Wild",
+    "Primal Growth",
+    "Quirion Ranger",
+    "Relic of Progenitus",
+    "Riveteers Overlook",
+    "Sakura-Tribe Elder",
+    "Scale the Heights",
+    "Silvanus's Invoker",
+    "Snake Umbra",
+    "Spore Frog",
+    "Sporemound",
+    "Squall",
+    "Stickytongue Sentinel",
+    "Summon: Fat Chocobo",
+    "Terramorphic Expanse",
+    "Territorial Scythecat",
+    "Traproot Kami",
+    "Tunnel Tipster",
+    "Undergrowth Leopard",
+    "Vengeful Creeper",
+    "Vivien's Grizzly",
+    "Voracious Varmint",
+    "Wildheart Invoker",
+    "Wilt",
+    "Woolly Loxodon",
+    "Yavimaya Elder",
+    "Yedora, Grave Gardener"
+  ],
+  "event": "Archidekt",
+  "date": "2026-05-06",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/15935010",
+  "mainboard": [
+    {
+      "name": "Ainok Survivalist",
+      "count": 1
+    },
+    {
+      "name": "Arbor Elf",
+      "count": 1
+    },
+    {
+      "name": "Arboreal Grazer",
+      "count": 1
+    },
+    {
+      "name": "Ashnod's Altar",
+      "count": 1
+    },
+    {
+      "name": "Birchlore Rangers",
+      "count": 1
+    },
+    {
+      "name": "Broken Bond",
+      "count": 1
+    },
+    {
+      "name": "Brokers Hideout",
+      "count": 1
+    },
+    {
+      "name": "Cabaretti Courtyard",
+      "count": 1
+    },
+    {
+      "name": "Canopy Baloth",
+      "count": 1
+    },
+    {
+      "name": "Caustic Caterpillar",
+      "count": 1
+    },
+    {
+      "name": "Chocobo Kick",
+      "count": 1
+    },
+    {
+      "name": "Crash of Rhino Beetles",
+      "count": 1
+    },
+    {
+      "name": "Cryptid Inspector",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Dance of the Tumbleweeds",
+      "count": 1
+    },
+    {
+      "name": "Dawntreader Elk",
+      "count": 1
+    },
+    {
+      "name": "Diligent Farmhand",
+      "count": 1
+    },
+    {
+      "name": "Dissenter's Deliverance",
+      "count": 1
+    },
+    {
+      "name": "Elfsworn Giant",
+      "count": 1
+    },
+    {
+      "name": "Elvish Pioneer",
+      "count": 1
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Explore",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 32
+    },
+    {
+      "name": "Guardian Shield-Bearer",
+      "count": 1
+    },
+    {
+      "name": "Harrow",
+      "count": 1
+    },
+    {
+      "name": "Heart Warden",
+      "count": 1
+    },
+    {
+      "name": "Heritage Reclamation",
+      "count": 1
+    },
+    {
+      "name": "Hush",
+      "count": 1
+    },
+    {
+      "name": "Jaddi Offshoot",
+      "count": 1
+    },
+    {
+      "name": "Kazandu Nectarpot",
+      "count": 1
+    },
+    {
+      "name": "Kazandu Stomper",
+      "count": 1
+    },
+    {
+      "name": "Khalni Heart Expedition",
+      "count": 1
+    },
+    {
+      "name": "Kin-Tree Warden",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Druid",
+      "count": 1
+    },
+    {
+      "name": "Lull",
+      "count": 1
+    },
+    {
+      "name": "Marker Beetles",
+      "count": 1
+    },
+    {
+      "name": "Nantuko Vigilante",
+      "count": 1
+    },
+    {
+      "name": "Nervous Gardener",
+      "count": 1
+    },
+    {
+      "name": "Neverwinter Dryad",
+      "count": 1
+    },
+    {
+      "name": "Night Soil",
+      "count": 1
+    },
+    {
+      "name": "Nyxborn Hydra",
+      "count": 1
+    },
+    {
+      "name": "Patron of the Wild",
+      "count": 1
+    },
+    {
+      "name": "Primal Growth",
+      "count": 1
+    },
+    {
+      "name": "Quirion Ranger",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 1
+    },
+    {
+      "name": "Riveteers Overlook",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Scale the Heights",
+      "count": 1
+    },
+    {
+      "name": "Silvanus's Invoker",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Spore Frog",
+      "count": 1
+    },
+    {
+      "name": "Sporemound",
+      "count": 1
+    },
+    {
+      "name": "Squall",
+      "count": 1
+    },
+    {
+      "name": "Stickytongue Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Summon: Fat Chocobo",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Territorial Scythecat",
+      "count": 1
+    },
+    {
+      "name": "Traproot Kami",
+      "count": 1
+    },
+    {
+      "name": "Tunnel Tipster",
+      "count": 1
+    },
+    {
+      "name": "Undergrowth Leopard",
+      "count": 1
+    },
+    {
+      "name": "Vengeful Creeper",
+      "count": 1
+    },
+    {
+      "name": "Vivien's Grizzly",
+      "count": 1
+    },
+    {
+      "name": "Voracious Varmint",
+      "count": 1
+    },
+    {
+      "name": "Wildheart Invoker",
+      "count": 1
+    },
+    {
+      "name": "Wilt",
+      "count": 1
+    },
+    {
+      "name": "Woolly Loxodon",
+      "count": 1
+    },
+    {
+      "name": "Yavimaya Elder",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Yedora, Grave Gardener",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Budget",
+    "Combo",
+    "Commander Matters",
+    "Face-down",
+    "Landfall",
+    "Morph",
+    "Sacrifice",
+    "by jhepk"
+  ],
+  "hash": "9d6442472cad50b3",
+  "viewCount": 1612,
+  "manaProfile": {
+    "colors": [
+      "G"
+    ],
+    "pipCounts": {
+      "G": 66
+    },
+    "sourceCounts": {
+      "G": 32
+    },
+    "landCount": 38,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 32
+      },
+      {
+        "name": "Brokers Hideout",
+        "count": 1
+      },
+      {
+        "name": "Cabaretti Courtyard",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 68,
+      "totalCardCount": 68,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Woolly Loxodon"
+}

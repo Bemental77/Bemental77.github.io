@@ -1,0 +1,207 @@
+{
+  "id": "mtgtop8-90711-888728",
+  "format": "pioneer",
+  "name": "Rakdos Sacrifice",
+  "archetype": "Rakdos Sacrifice",
+  "colors": [
+    "B",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Academic Dispute",
+    "Blackcleave Cliffs",
+    "Blazemire Verge",
+    "Blightstep Pathway",
+    "Blood Crypt",
+    "Cauldron Familiar",
+    "Clockwork Percussionist",
+    "Deadly Dispute",
+    "Decorum Dissertation",
+    "Experimental Synthesizer",
+    "Eyetwitch",
+    "Fatal Push",
+    "Firebending Lesson",
+    "How to Start a Riot",
+    "Improvisation Capstone",
+    "Iroh's Demonstration",
+    "It'll Quench Ya!",
+    "Mountain",
+    "Oni-Cult Anvil",
+    "Origin of Metalbending",
+    "Ruinous Waterbending",
+    "Scavenger's Talent",
+    "Sulfurous Springs",
+    "Swamp",
+    "The Sackville-Bagginses",
+    "Thoughtseize",
+    "Urborg, Tomb of Yawgmoth",
+    "Witch's Oven"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 16,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90711&d=888728&f=PI",
+  "mainboard": [
+    {
+      "name": "Blackcleave Cliffs",
+      "count": 4
+    },
+    {
+      "name": "Blazemire Verge",
+      "count": 3
+    },
+    {
+      "name": "Blightstep Pathway",
+      "count": 4
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 4
+    },
+    {
+      "name": "Cauldron Familiar",
+      "count": 4
+    },
+    {
+      "name": "Clockwork Percussionist",
+      "count": 3
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 4
+    },
+    {
+      "name": "Experimental Synthesizer",
+      "count": 4
+    },
+    {
+      "name": "Eyetwitch",
+      "count": 4
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 2
+    },
+    {
+      "name": "Oni-Cult Anvil",
+      "count": 4
+    },
+    {
+      "name": "Scavenger's Talent",
+      "count": 4
+    },
+    {
+      "name": "Sulfurous Springs",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "The Sackville-Bagginses",
+      "count": 4
+    },
+    {
+      "name": "Urborg, Tomb of Yawgmoth",
+      "count": 1
+    },
+    {
+      "name": "Witch's Oven",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Academic Dispute",
+      "count": 3
+    },
+    {
+      "name": "Decorum Dissertation",
+      "count": 1
+    },
+    {
+      "name": "Firebending Lesson",
+      "count": 1
+    },
+    {
+      "name": "How to Start a Riot",
+      "count": 1
+    },
+    {
+      "name": "Improvisation Capstone",
+      "count": 1
+    },
+    {
+      "name": "Iroh's Demonstration",
+      "count": 1
+    },
+    {
+      "name": "It'll Quench Ya!",
+      "count": 1
+    },
+    {
+      "name": "Origin of Metalbending",
+      "count": 1
+    },
+    {
+      "name": "Ruinous Waterbending",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "4e2ad46579401746",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R"
+    ],
+    "pipCounts": {
+      "B": 28,
+      "R": 11
+    },
+    "sourceCounts": {
+      "B": 17,
+      "R": 17
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "B",
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Blackcleave Cliffs",
+        "count": 4
+      },
+      {
+        "name": "Blightstep Pathway",
+        "count": 4
+      },
+      {
+        "name": "Blood Crypt",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Deadly Dispute"
+}

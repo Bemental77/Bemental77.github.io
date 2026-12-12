@@ -1,0 +1,168 @@
+{
+  "id": "mtgtop8-91363-893887",
+  "format": "pauper",
+  "name": "Elves",
+  "archetype": "Elves",
+  "colors": [
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Avenging Hunter",
+    "Elvish Mystic",
+    "Faerie Macabre",
+    "Forest",
+    "Fyndhorn Elves",
+    "Generous Ent",
+    "Gingerbread Cabin",
+    "Lead the Stampede",
+    "Lignify",
+    "Llanowar Elves",
+    "Masked Vandal",
+    "Monstrous Emergence",
+    "Nyxborn Hydra",
+    "Priest of Titania",
+    "Quirion Ranger",
+    "Rooftop Percher",
+    "Sagu Wildling",
+    "Spinewoods Paladin",
+    "Timberwatch Elf",
+    "Vitu-Ghazi Inspector",
+    "Wellwisher",
+    "Winding Way"
+  ],
+  "event": "Central Liga Gaucha 2026 - Etapa 8 - KOGi Entertainment  @ Nerdz Cards (Porto Alegre, Brazil)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91363&d=893887&f=PAU",
+  "mainboard": [
+    {
+      "name": "Avenging Hunter",
+      "count": 3
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 2
+    },
+    {
+      "name": "Forest",
+      "count": 11
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 3
+    },
+    {
+      "name": "Generous Ent",
+      "count": 4
+    },
+    {
+      "name": "Gingerbread Cabin",
+      "count": 1
+    },
+    {
+      "name": "Lead the Stampede",
+      "count": 4
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 4
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 4
+    },
+    {
+      "name": "Nyxborn Hydra",
+      "count": 4
+    },
+    {
+      "name": "Priest of Titania",
+      "count": 4
+    },
+    {
+      "name": "Quirion Ranger",
+      "count": 4
+    },
+    {
+      "name": "Sagu Wildling",
+      "count": 3
+    },
+    {
+      "name": "Timberwatch Elf",
+      "count": 3
+    },
+    {
+      "name": "Wellwisher",
+      "count": 2
+    },
+    {
+      "name": "Winding Way",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Faerie Macabre",
+      "count": 2
+    },
+    {
+      "name": "Lignify",
+      "count": 3
+    },
+    {
+      "name": "Monstrous Emergence",
+      "count": 3
+    },
+    {
+      "name": "Rooftop Percher",
+      "count": 1
+    },
+    {
+      "name": "Spinewoods Paladin",
+      "count": 2
+    },
+    {
+      "name": "Vitu-Ghazi Inspector",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "3c03daac9984d523",
+  "manaProfile": {
+    "colors": [
+      "G"
+    ],
+    "pipCounts": {
+      "G": 51
+    },
+    "sourceCounts": {
+      "G": 12
+    },
+    "landCount": 12,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 11
+      },
+      {
+        "name": "Gingerbread Cabin",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 16,
+      "totalCardCount": 16,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Generous Ent"
+}

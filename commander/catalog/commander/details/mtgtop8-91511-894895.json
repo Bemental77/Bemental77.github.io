@@ -1,0 +1,559 @@
+{
+  "id": "mtgtop8-91511-894895",
+  "format": "commander",
+  "name": "Winota, Joiner of Forces",
+  "archetype": "Winota, Joiner of Forces",
+  "colors": [
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Alseid of Life's Bounty",
+    "Ancient Tomb",
+    "Angrath's Marauders",
+    "Arcane Signet",
+    "Archivist of Oghma",
+    "Archon of Emeria",
+    "Arid Mesa",
+    "Auratouched Mage",
+    "Aven Interrupter",
+    "Aven Mindcensor",
+    "Battlefield Forge",
+    "Blade Historian",
+    "Boromir, Warden of the Tower",
+    "Breath of Fury",
+    "Cathar Commando",
+    "Cavern of Souls",
+    "Charismatic Conqueror",
+    "Chrome Mox",
+    "City of Brass",
+    "City of Traitors",
+    "Clarion Conqueror",
+    "Combat Celebrant",
+    "Command Tower",
+    "Dauntless Dismantler",
+    "Deafening Silence",
+    "Deflecting Swat",
+    "Delney, Streetwise Lookout",
+    "Drannith Magistrate",
+    "Eidolon of Rhetoric",
+    "Eiganjo, Seat of the Empire",
+    "Esper Sentinel",
+    "Ethersworn Canonist",
+    "Exotic Orchard",
+    "Flooded Strand",
+    "Gemstone Caverns",
+    "Gingerbrute",
+    "Giver of Runes",
+    "Grand Abolisher",
+    "Greymond, Avacyn's Stalwart",
+    "High Noon",
+    "Howlsquad Heavy",
+    "Inspiring Vantage",
+    "Legion Warboss",
+    "Lena, Selfless Champion",
+    "Lightning, Army of One",
+    "Lotus Petal",
+    "Loyal Apprentice",
+    "Magus of the Moon",
+    "Mana Confluence",
+    "Mana Vault",
+    "Marsh Flats",
+    "Mox Diamond",
+    "Myrel, Shield of Argive",
+    "Needleverge Pathway",
+    "Ocelot Pride",
+    "Ornithopter",
+    "Phelia, Exuberant Shepherd",
+    "Phyrexian Revoker",
+    "Phyrexian Walker",
+    "Plains",
+    "Plateau",
+    "Professional Face-Breaker",
+    "Pyroblast",
+    "Ragavan, Nimble Pilferer",
+    "Ranger-Captain of Eos",
+    "Raph & Leo, Sibling Rivals",
+    "Razorgrass Ambush",
+    "Recruiter of the Guard",
+    "Redirect Lightning",
+    "Rionya, Fire Dancer",
+    "Sacred Foundry",
+    "Sanctum Prelate",
+    "Signal Pest",
+    "Silence",
+    "Simian Spirit Guide",
+    "Skrelv, Defector Mite",
+    "Skyclave Apparition",
+    "Sokenzan, Crucible of Defiance",
+    "Sol Ring",
+    "Soulless Jailer",
+    "Spectator Seating",
+    "Spirit of the Labyrinth",
+    "Starting Town",
+    "Sundering Eruption",
+    "Swords to Plowshares",
+    "Tataru Taru",
+    "Thalia, Guardian of Thraben",
+    "Thalia, Heretic Cathar",
+    "The Queen of Dale",
+    "The Wandering Rescuer",
+    "Touch the Spirit Realm",
+    "Urza's Saga",
+    "Voice of Victory",
+    "Windswept Heath",
+    "Winota, Joiner of Forces",
+    "Witch Enchanter",
+    "Wooded Foothills",
+    "Yuffie, Materia Hunter"
+  ],
+  "event": "Gem State CEDH: Anime ID @ The Mystic & The Mage x All About Games (Caldwell, ID)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91511&d=894895&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Alseid of Life's Bounty",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Angrath's Marauders",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archivist of Oghma",
+      "count": 1
+    },
+    {
+      "name": "Archon of Emeria",
+      "count": 1
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 1
+    },
+    {
+      "name": "Auratouched Mage",
+      "count": 1
+    },
+    {
+      "name": "Aven Interrupter",
+      "count": 1
+    },
+    {
+      "name": "Aven Mindcensor",
+      "count": 1
+    },
+    {
+      "name": "Battlefield Forge",
+      "count": 1
+    },
+    {
+      "name": "Blade Historian",
+      "count": 1
+    },
+    {
+      "name": "Boromir, Warden of the Tower",
+      "count": 1
+    },
+    {
+      "name": "Breath of Fury",
+      "count": 1
+    },
+    {
+      "name": "Cathar Commando",
+      "count": 1
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Charismatic Conqueror",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "City of Brass",
+      "count": 1
+    },
+    {
+      "name": "City of Traitors",
+      "count": 1
+    },
+    {
+      "name": "Clarion Conqueror",
+      "count": 1
+    },
+    {
+      "name": "Combat Celebrant",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Dauntless Dismantler",
+      "count": 1
+    },
+    {
+      "name": "Deafening Silence",
+      "count": 1
+    },
+    {
+      "name": "Deflecting Swat",
+      "count": 1
+    },
+    {
+      "name": "Delney, Streetwise Lookout",
+      "count": 1
+    },
+    {
+      "name": "Drannith Magistrate",
+      "count": 1
+    },
+    {
+      "name": "Eidolon of Rhetoric",
+      "count": 1
+    },
+    {
+      "name": "Eiganjo, Seat of the Empire",
+      "count": 1
+    },
+    {
+      "name": "Esper Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Ethersworn Canonist",
+      "count": 1
+    },
+    {
+      "name": "Exotic Orchard",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Gingerbrute",
+      "count": 1
+    },
+    {
+      "name": "Giver of Runes",
+      "count": 1
+    },
+    {
+      "name": "Grand Abolisher",
+      "count": 1
+    },
+    {
+      "name": "Greymond, Avacyn's Stalwart",
+      "count": 1
+    },
+    {
+      "name": "High Noon",
+      "count": 1
+    },
+    {
+      "name": "Howlsquad Heavy",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Vantage",
+      "count": 1
+    },
+    {
+      "name": "Legion Warboss",
+      "count": 1
+    },
+    {
+      "name": "Lena, Selfless Champion",
+      "count": 1
+    },
+    {
+      "name": "Lightning, Army of One",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Loyal Apprentice",
+      "count": 1
+    },
+    {
+      "name": "Magus of the Moon",
+      "count": 1
+    },
+    {
+      "name": "Mana Confluence",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 1
+    },
+    {
+      "name": "Myrel, Shield of Argive",
+      "count": 1
+    },
+    {
+      "name": "Needleverge Pathway",
+      "count": 1
+    },
+    {
+      "name": "Ocelot Pride",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter",
+      "count": 1
+    },
+    {
+      "name": "Phelia, Exuberant Shepherd",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Revoker",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Walker",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 3
+    },
+    {
+      "name": "Plateau",
+      "count": 1
+    },
+    {
+      "name": "Professional Face-Breaker",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 1
+    },
+    {
+      "name": "Ragavan, Nimble Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Ranger-Captain of Eos",
+      "count": 1
+    },
+    {
+      "name": "Raph & Leo, Sibling Rivals",
+      "count": 1
+    },
+    {
+      "name": "Razorgrass Ambush",
+      "count": 1
+    },
+    {
+      "name": "Recruiter of the Guard",
+      "count": 1
+    },
+    {
+      "name": "Redirect Lightning",
+      "count": 1
+    },
+    {
+      "name": "Rionya, Fire Dancer",
+      "count": 1
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 1
+    },
+    {
+      "name": "Sanctum Prelate",
+      "count": 1
+    },
+    {
+      "name": "Signal Pest",
+      "count": 1
+    },
+    {
+      "name": "Silence",
+      "count": 1
+    },
+    {
+      "name": "Simian Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Skrelv, Defector Mite",
+      "count": 1
+    },
+    {
+      "name": "Skyclave Apparition",
+      "count": 1
+    },
+    {
+      "name": "Sokenzan, Crucible of Defiance",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Soulless Jailer",
+      "count": 1
+    },
+    {
+      "name": "Spectator Seating",
+      "count": 1
+    },
+    {
+      "name": "Spirit of the Labyrinth",
+      "count": 1
+    },
+    {
+      "name": "Starting Town",
+      "count": 1
+    },
+    {
+      "name": "Sundering Eruption",
+      "count": 1
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 1
+    },
+    {
+      "name": "Tataru Taru",
+      "count": 1
+    },
+    {
+      "name": "Thalia, Guardian of Thraben",
+      "count": 1
+    },
+    {
+      "name": "Thalia, Heretic Cathar",
+      "count": 1
+    },
+    {
+      "name": "The Queen of Dale",
+      "count": 1
+    },
+    {
+      "name": "The Wandering Rescuer",
+      "count": 1
+    },
+    {
+      "name": "Touch the Spirit Realm",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 1
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 1
+    },
+    {
+      "name": "Witch Enchanter",
+      "count": 1
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 1
+    },
+    {
+      "name": "Yuffie, Materia Hunter",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Winota, Joiner of Forces",
+      "count": 1
+    }
+  ],
+  "tags": [],
+  "hash": "f51c9821bec59d31",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 57,
+      "R": 26
+    },
+    "sourceCounts": {
+      "C": 3,
+      "W": 9,
+      "R": 6
+    },
+    "landCount": 26,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 3
+      },
+      {
+        "name": "Ancient Tomb",
+        "count": 1
+      },
+      {
+        "name": "Arid Mesa",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 97,
+      "totalCardCount": 97,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Angrath's Marauders"
+}

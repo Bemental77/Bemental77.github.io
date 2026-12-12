@@ -1,0 +1,210 @@
+{
+  "id": "mtgtop8-91283-893231",
+  "format": "modern",
+  "name": "UB Mill",
+  "archetype": "UB Mill",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Archive Trap",
+    "Ashiok, Dream Render",
+    "Consign to Memory",
+    "Crypt Incursion",
+    "Ensnaring Bridge",
+    "Fatal Push",
+    "Field of Ruin",
+    "Flooded Strand",
+    "Fractured Sanity",
+    "Hedron Crab",
+    "Island",
+    "Jace, the Perfected Mind",
+    "Misty Rainforest",
+    "Mystical Dispute",
+    "Nihil Spellbomb",
+    "Oboro, Palace in the Clouds",
+    "Polluted Delta",
+    "Preordain",
+    "Propaganda",
+    "Ruin Crab",
+    "Scalding Tarn",
+    "Spell Snare",
+    "Surgical Extraction",
+    "Tasha's Hideous Laughter",
+    "Undercity Sewers",
+    "Visions of Beyond",
+    "Watery Grave"
+  ],
+  "event": "10,000 Points Cup @ Kichijoji (Japan)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91283&d=893231&f=MO",
+  "mainboard": [
+    {
+      "name": "Archive Trap",
+      "count": 4
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Field of Ruin",
+      "count": 2
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 3
+    },
+    {
+      "name": "Fractured Sanity",
+      "count": 4
+    },
+    {
+      "name": "Hedron Crab",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 4
+    },
+    {
+      "name": "Jace, the Perfected Mind",
+      "count": 2
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 3
+    },
+    {
+      "name": "Oboro, Palace in the Clouds",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 4
+    },
+    {
+      "name": "Preordain",
+      "count": 3
+    },
+    {
+      "name": "Ruin Crab",
+      "count": 4
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 3
+    },
+    {
+      "name": "Spell Snare",
+      "count": 3
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 4
+    },
+    {
+      "name": "Tasha's Hideous Laughter",
+      "count": 1
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 2
+    },
+    {
+      "name": "Visions of Beyond",
+      "count": 4
+    },
+    {
+      "name": "Watery Grave",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ashiok, Dream Render",
+      "count": 2
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 4
+    },
+    {
+      "name": "Crypt Incursion",
+      "count": 1
+    },
+    {
+      "name": "Ensnaring Bridge",
+      "count": 1
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 3
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 2
+    },
+    {
+      "name": "Propaganda",
+      "count": 1
+    },
+    {
+      "name": "Tasha's Hideous Laughter",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "e1a3fa7ad9f27db4",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 44,
+      "B": 8
+    },
+    "sourceCounts": {
+      "C": 2,
+      "U": 8,
+      "B": 3
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 4
+      },
+      {
+        "name": "Polluted Delta",
+        "count": 4
+      },
+      {
+        "name": "Flooded Strand",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Archive Trap"
+}

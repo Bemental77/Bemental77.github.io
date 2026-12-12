@@ -1,0 +1,491 @@
+{
+  "id": "archidekt-6149367",
+  "format": "paupercommander",
+  "name": "Slivers Pauper",
+  "archetype": "Slivers Pauper",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aphetto Dredging",
+    "Arcane Signet",
+    "Arms of Hadar",
+    "Avian Changeling",
+    "Basal Sliver",
+    "Battering Sliver",
+    "Blur Sliver",
+    "Bonesplitter Sliver",
+    "Changeling Outcast",
+    "Cleaving Sliver",
+    "Clot Sliver",
+    "Command Tower",
+    "Commander's Sphere",
+    "Crown of Vigor",
+    "Crypt Sliver",
+    "Crystal Grotto",
+    "Distant Melody",
+    "Echoing Truth",
+    "Enduring Sliver",
+    "Evolving Wilds",
+    "Forest",
+    "Frenzy Sliver",
+    "Gemhide Sliver",
+    "Golgari Rot Farm",
+    "Golgari Signet",
+    "Groundshaker Sliver",
+    "Gruul Signet",
+    "Gruul Turf",
+    "Hive Stirrings",
+    "Horned Sliver",
+    "Hunter Sliver",
+    "Irregular Cohort",
+    "Island",
+    "Lancer Sliver",
+    "Lymph Sliver",
+    "Metallic Sliver",
+    "Mistform Sliver",
+    "Mnemonic Sliver",
+    "Mountain",
+    "Muscle Sliver",
+    "Negate",
+    "Oblivion Ring",
+    "Orcish Oriflamme",
+    "Orzhov Basilica",
+    "Path of Ancestry",
+    "Plains",
+    "Plated Sliver",
+    "Poison Dart Frog",
+    "Poultice Sliver",
+    "Predatory Sliver",
+    "Quick Sliver",
+    "Raise the Draugr",
+    "Rampant Growth",
+    "Reflex Sliver",
+    "Return from Extinction",
+    "Runed Stalactite",
+    "Sakura-Tribe Elder",
+    "Screeching Sliver",
+    "Selesnya Guildgate",
+    "Selesnya Sanctuary",
+    "Sentinel Sliver",
+    "Sidewinder Sliver",
+    "Simic Growth Chamber",
+    "Simic Signet",
+    "Sinew Sliver",
+    "Sliver Construct",
+    "Sphinx of the Guildpact",
+    "Spinneret Sliver",
+    "Spitting Sliver",
+    "Springleaf Drum",
+    "Stormcaller's Boon",
+    "Striking Sliver",
+    "Swamp",
+    "Synchronous Sliver",
+    "Talon Sliver",
+    "Terramorphic Expanse",
+    "Treasure Cruise",
+    "Two-Headed Sliver",
+    "Universal Automaton",
+    "Venser's Sliver",
+    "Watcher Sliver",
+    "Winged Sliver"
+  ],
+  "event": "Archidekt",
+  "date": "2024-01-30",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/6149367",
+  "mainboard": [
+    {
+      "name": "Aphetto Dredging",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Arms of Hadar",
+      "count": 1
+    },
+    {
+      "name": "Avian Changeling",
+      "count": 1
+    },
+    {
+      "name": "Basal Sliver",
+      "count": 1
+    },
+    {
+      "name": "Battering Sliver",
+      "count": 1
+    },
+    {
+      "name": "Blur Sliver",
+      "count": 1
+    },
+    {
+      "name": "Bonesplitter Sliver",
+      "count": 1
+    },
+    {
+      "name": "Changeling Outcast",
+      "count": 1
+    },
+    {
+      "name": "Cleaving Sliver",
+      "count": 1
+    },
+    {
+      "name": "Clot Sliver",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Crown of Vigor",
+      "count": 1
+    },
+    {
+      "name": "Crypt Sliver",
+      "count": 1
+    },
+    {
+      "name": "Crystal Grotto",
+      "count": 1
+    },
+    {
+      "name": "Distant Melody",
+      "count": 1
+    },
+    {
+      "name": "Echoing Truth",
+      "count": 1
+    },
+    {
+      "name": "Enduring Sliver",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 6
+    },
+    {
+      "name": "Frenzy Sliver",
+      "count": 1
+    },
+    {
+      "name": "Gemhide Sliver",
+      "count": 1
+    },
+    {
+      "name": "Golgari Rot Farm",
+      "count": 1
+    },
+    {
+      "name": "Golgari Signet",
+      "count": 1
+    },
+    {
+      "name": "Groundshaker Sliver",
+      "count": 1
+    },
+    {
+      "name": "Gruul Signet",
+      "count": 1
+    },
+    {
+      "name": "Gruul Turf",
+      "count": 1
+    },
+    {
+      "name": "Hive Stirrings",
+      "count": 1
+    },
+    {
+      "name": "Horned Sliver",
+      "count": 1
+    },
+    {
+      "name": "Hunter Sliver",
+      "count": 1
+    },
+    {
+      "name": "Irregular Cohort",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 5
+    },
+    {
+      "name": "Lancer Sliver",
+      "count": 1
+    },
+    {
+      "name": "Lymph Sliver",
+      "count": 1
+    },
+    {
+      "name": "Metallic Sliver",
+      "count": 1
+    },
+    {
+      "name": "Mistform Sliver",
+      "count": 1
+    },
+    {
+      "name": "Mnemonic Sliver",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 4
+    },
+    {
+      "name": "Muscle Sliver",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Oblivion Ring",
+      "count": 1
+    },
+    {
+      "name": "Orcish Oriflamme",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Basilica",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 4
+    },
+    {
+      "name": "Plated Sliver",
+      "count": 1
+    },
+    {
+      "name": "Poison Dart Frog",
+      "count": 1
+    },
+    {
+      "name": "Poultice Sliver",
+      "count": 1
+    },
+    {
+      "name": "Predatory Sliver",
+      "count": 1
+    },
+    {
+      "name": "Quick Sliver",
+      "count": 1
+    },
+    {
+      "name": "Raise the Draugr",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Reflex Sliver",
+      "count": 1
+    },
+    {
+      "name": "Return from Extinction",
+      "count": 1
+    },
+    {
+      "name": "Runed Stalactite",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Screeching Sliver",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Sentinel Sliver",
+      "count": 1
+    },
+    {
+      "name": "Sidewinder Sliver",
+      "count": 1
+    },
+    {
+      "name": "Simic Growth Chamber",
+      "count": 1
+    },
+    {
+      "name": "Simic Signet",
+      "count": 1
+    },
+    {
+      "name": "Sinew Sliver",
+      "count": 1
+    },
+    {
+      "name": "Sliver Construct",
+      "count": 1
+    },
+    {
+      "name": "Spinneret Sliver",
+      "count": 1
+    },
+    {
+      "name": "Spitting Sliver",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Stormcaller's Boon",
+      "count": 1
+    },
+    {
+      "name": "Striking Sliver",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 4
+    },
+    {
+      "name": "Synchronous Sliver",
+      "count": 1
+    },
+    {
+      "name": "Talon Sliver",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Two-Headed Sliver",
+      "count": 1
+    },
+    {
+      "name": "Universal Automaton",
+      "count": 1
+    },
+    {
+      "name": "Venser's Sliver",
+      "count": 1
+    },
+    {
+      "name": "Watcher Sliver",
+      "count": 1
+    },
+    {
+      "name": "Winged Sliver",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Sphinx of the Guildpact",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Stux"
+  ],
+  "hash": "87245793d595f1b7",
+  "viewCount": 990,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 10,
+      "W": 16,
+      "R": 8,
+      "G": 12,
+      "U": 10
+    },
+    "sourceCounts": {
+      "G": 11,
+      "B": 6,
+      "R": 5,
+      "U": 6,
+      "W": 7
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 6
+      },
+      {
+        "name": "Island",
+        "count": 5
+      },
+      {
+        "name": "Mountain",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 81,
+      "totalCardCount": 81,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

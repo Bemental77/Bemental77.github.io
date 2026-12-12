@@ -1,0 +1,172 @@
+{
+  "id": "mtgtop8-88833-874280",
+  "format": "vintage",
+  "name": "Bazaar Aggro",
+  "archetype": "Bazaar Aggro",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Basking Rootwalla",
+    "Bazaar of Baghdad",
+    "Blazing Rootwalla",
+    "Chalice of the Void",
+    "Commandeer",
+    "Echoing Deeps",
+    "Force of Negation",
+    "Force of Vigor",
+    "Force of Will",
+    "Fury",
+    "Hollow One",
+    "Master of Death",
+    "Mental Misstep",
+    "Mindbreak Trap",
+    "Noxious Revival",
+    "Pyrokinesis",
+    "Ravenous Trap",
+    "Serum Powder",
+    "Squee, Goblin Nabob",
+    "Subtlety",
+    "Vengevine"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=88833&d=874280&f=VI",
+  "mainboard": [
+    {
+      "name": "Basking Rootwalla",
+      "count": 4
+    },
+    {
+      "name": "Bazaar of Baghdad",
+      "count": 4
+    },
+    {
+      "name": "Blazing Rootwalla",
+      "count": 4
+    },
+    {
+      "name": "Chalice of the Void",
+      "count": 1
+    },
+    {
+      "name": "Commandeer",
+      "count": 4
+    },
+    {
+      "name": "Force of Negation",
+      "count": 4
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 4
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Hollow One",
+      "count": 4
+    },
+    {
+      "name": "Master of Death",
+      "count": 4
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 4
+    },
+    {
+      "name": "Noxious Revival",
+      "count": 2
+    },
+    {
+      "name": "Serum Powder",
+      "count": 4
+    },
+    {
+      "name": "Squee, Goblin Nabob",
+      "count": 4
+    },
+    {
+      "name": "Subtlety",
+      "count": 4
+    },
+    {
+      "name": "Vengevine",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Echoing Deeps",
+      "count": 3
+    },
+    {
+      "name": "Fury",
+      "count": 4
+    },
+    {
+      "name": "Noxious Revival",
+      "count": 2
+    },
+    {
+      "name": "Pyrokinesis",
+      "count": 4
+    },
+    {
+      "name": "Ravenous Trap",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "67318c71050e868c",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 22,
+      "R": 8,
+      "U": 45,
+      "B": 4
+    },
+    "sourceCounts": {},
+    "landCount": 4,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Bazaar of Baghdad",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Commandeer"
+}

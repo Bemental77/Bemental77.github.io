@@ -1,0 +1,574 @@
+{
+  "id": "mtgtop8-90006-883162",
+  "format": "commander",
+  "name": "Sefris of the Hidden Ways",
+  "archetype": "Sefris of the Hidden Ways",
+  "colors": [
+    "B",
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aarakocra Sneak",
+    "Abhorrent Oculus",
+    "Ancient Tomb",
+    "Archon of Emeria",
+    "Arid Mesa",
+    "Benevolent Bodyguard",
+    "Blood Pet",
+    "Bloodstained Mire",
+    "Chameleon, Master of Disguise",
+    "Chrome Mox",
+    "City of Brass",
+    "Clever Impersonator",
+    "Command Tower",
+    "Dark Ritual",
+    "Deafening Silence",
+    "Deep Gnome Terramancer",
+    "Demonic Tutor",
+    "Dovin's Veto",
+    "Drana and Linvala",
+    "Eidolon of Rhetoric",
+    "Elesh Norn, Grand Cenobite",
+    "Enlightened Tutor",
+    "Entomb",
+    "Esper Sentinel",
+    "Ethereal Usher",
+    "Ethersworn Canonist",
+    "Exotic Orchard",
+    "Faerie Mastermind",
+    "Felidar Guardian",
+    "Fierce Guardianship",
+    "Flare of Denial",
+    "Flesh Duplicate",
+    "Flooded Strand",
+    "Force of Negation",
+    "Force of Will",
+    "Gemstone Caverns",
+    "Ghostly Pilferer",
+    "Gigantoplasm",
+    "Hallowed Fountain",
+    "Hydroelectric Specimen",
+    "Imperial Seal",
+    "Island",
+    "Lotho, Corrupt Shirriff",
+    "Lotus Petal",
+    "Mana Confluence",
+    "Mana Vault",
+    "Marsh Flats",
+    "Mental Misstep",
+    "Midnight Pathlighter",
+    "Misty Rainforest",
+    "Mox Diamond",
+    "Mystic Remora",
+    "Netherborn Phalanx",
+    "Opposition Agent",
+    "Orcish Bowmasters",
+    "Otawara, Soaring City",
+    "Pact of Negation",
+    "Passageway Seer",
+    "Phantasmal Image",
+    "Phyrexian Censor",
+    "Plains",
+    "Polluted Delta",
+    "Preston, the Vanisher",
+    "Psychic Frog",
+    "Putrid Imp",
+    "Radiant Solar",
+    "Ranger-Captain of Eos",
+    "Ravenloft Adventurer",
+    "Saw in Half",
+    "Scalding Tarn",
+    "Scheming Symmetry",
+    "Scrubland",
+    "Seasoned Dungeoneer",
+    "Sefris of the Hidden Ways",
+    "Shadowy Backstreet",
+    "Sol Ring",
+    "Solitude",
+    "Spellskite",
+    "Starfield Vocalist",
+    "Starting Town",
+    "Street Wraith",
+    "Stunt Double",
+    "Subtlety",
+    "Swamp",
+    "Swan Song",
+    "Takenuma, Abandoned Mire",
+    "Tarnished Citadel",
+    "Tataru Taru",
+    "The Queen of Dale",
+    "Tundra",
+    "Twilight Diviner",
+    "Underground Sea",
+    "Vampiric Tutor",
+    "Verdant Catacombs",
+    "Vicious Battlerager",
+    "Watery Grave",
+    "Waxen Shapethief",
+    "White Plume Adventurer",
+    "Windswept Heath",
+    "Witch Enchanter"
+  ],
+  "event": "Breach the Bay 2 Redemption Event - Merlion Games @ San Mateo Convention Center (San Mateo, CA)",
+  "date": "",
+  "placement": 17,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90006&d=883162&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Aarakocra Sneak",
+      "count": 1
+    },
+    {
+      "name": "Abhorrent Oculus",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Archon of Emeria",
+      "count": 1
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 1
+    },
+    {
+      "name": "Benevolent Bodyguard",
+      "count": 1
+    },
+    {
+      "name": "Blood Pet",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 1
+    },
+    {
+      "name": "Chameleon, Master of Disguise",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "City of Brass",
+      "count": 1
+    },
+    {
+      "name": "Clever Impersonator",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Deafening Silence",
+      "count": 1
+    },
+    {
+      "name": "Deep Gnome Terramancer",
+      "count": 1
+    },
+    {
+      "name": "Demonic Tutor",
+      "count": 1
+    },
+    {
+      "name": "Dovin's Veto",
+      "count": 1
+    },
+    {
+      "name": "Drana and Linvala",
+      "count": 1
+    },
+    {
+      "name": "Eidolon of Rhetoric",
+      "count": 1
+    },
+    {
+      "name": "Elesh Norn, Grand Cenobite",
+      "count": 1
+    },
+    {
+      "name": "Enlightened Tutor",
+      "count": 1
+    },
+    {
+      "name": "Entomb",
+      "count": 1
+    },
+    {
+      "name": "Esper Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Ethereal Usher",
+      "count": 1
+    },
+    {
+      "name": "Ethersworn Canonist",
+      "count": 1
+    },
+    {
+      "name": "Exotic Orchard",
+      "count": 1
+    },
+    {
+      "name": "Faerie Mastermind",
+      "count": 1
+    },
+    {
+      "name": "Felidar Guardian",
+      "count": 1
+    },
+    {
+      "name": "Fierce Guardianship",
+      "count": 1
+    },
+    {
+      "name": "Flare of Denial",
+      "count": 1
+    },
+    {
+      "name": "Flesh Duplicate",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Gigantoplasm",
+      "count": 1
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 1
+    },
+    {
+      "name": "Hydroelectric Specimen",
+      "count": 1
+    },
+    {
+      "name": "Imperial Seal",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Lotho, Corrupt Shirriff",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mana Confluence",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Midnight Pathlighter",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mystic Remora",
+      "count": 1
+    },
+    {
+      "name": "Netherborn Phalanx",
+      "count": 1
+    },
+    {
+      "name": "Opposition Agent",
+      "count": 1
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 1
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Pact of Negation",
+      "count": 1
+    },
+    {
+      "name": "Passageway Seer",
+      "count": 1
+    },
+    {
+      "name": "Phantasmal Image",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Censor",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Preston, the Vanisher",
+      "count": 1
+    },
+    {
+      "name": "Psychic Frog",
+      "count": 1
+    },
+    {
+      "name": "Putrid Imp",
+      "count": 1
+    },
+    {
+      "name": "Radiant Solar",
+      "count": 1
+    },
+    {
+      "name": "Ranger-Captain of Eos",
+      "count": 1
+    },
+    {
+      "name": "Ravenloft Adventurer",
+      "count": 1
+    },
+    {
+      "name": "Saw in Half",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Scheming Symmetry",
+      "count": 1
+    },
+    {
+      "name": "Scrubland",
+      "count": 1
+    },
+    {
+      "name": "Seasoned Dungeoneer",
+      "count": 1
+    },
+    {
+      "name": "Shadowy Backstreet",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Solitude",
+      "count": 1
+    },
+    {
+      "name": "Spellskite",
+      "count": 1
+    },
+    {
+      "name": "Starfield Vocalist",
+      "count": 1
+    },
+    {
+      "name": "Starting Town",
+      "count": 1
+    },
+    {
+      "name": "Street Wraith",
+      "count": 1
+    },
+    {
+      "name": "Stunt Double",
+      "count": 1
+    },
+    {
+      "name": "Subtlety",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Swan Song",
+      "count": 1
+    },
+    {
+      "name": "Takenuma, Abandoned Mire",
+      "count": 1
+    },
+    {
+      "name": "Tarnished Citadel",
+      "count": 1
+    },
+    {
+      "name": "Tataru Taru",
+      "count": 1
+    },
+    {
+      "name": "The Queen of Dale",
+      "count": 1
+    },
+    {
+      "name": "Tundra",
+      "count": 1
+    },
+    {
+      "name": "Twilight Diviner",
+      "count": 1
+    },
+    {
+      "name": "Underground Sea",
+      "count": 1
+    },
+    {
+      "name": "Vampiric Tutor",
+      "count": 1
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 1
+    },
+    {
+      "name": "Vicious Battlerager",
+      "count": 1
+    },
+    {
+      "name": "Watery Grave",
+      "count": 1
+    },
+    {
+      "name": "Waxen Shapethief",
+      "count": 1
+    },
+    {
+      "name": "White Plume Adventurer",
+      "count": 1
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 1
+    },
+    {
+      "name": "Witch Enchanter",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Sefris of the Hidden Ways",
+      "count": 1
+    }
+  ],
+  "tags": [],
+  "hash": "c94a77842c2f754d",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 31,
+      "W": 28,
+      "B": 21
+    },
+    "sourceCounts": {
+      "C": 1,
+      "U": 6,
+      "W": 5,
+      "B": 6
+    },
+    "landCount": 28,
+    "predominantColors": [
+      "U",
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 1
+      },
+      {
+        "name": "Arid Mesa",
+        "count": 1
+      },
+      {
+        "name": "Bloodstained Mire",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 99,
+      "totalCardCount": 99,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Elesh Norn, Grand Cenobite"
+}

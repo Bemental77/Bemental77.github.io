@@ -1,0 +1,195 @@
+{
+  "id": "mtgtop8-90602-887833",
+  "format": "pioneer",
+  "name": "Weenie White",
+  "archetype": "Weenie White",
+  "colors": [
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-major-events"
+  ],
+  "cardNames": [
+    "Adeline, Resplendent Cathar",
+    "Basri, Tomorrow's Champion",
+    "Brutal Cathar",
+    "Cavern of Souls",
+    "Coppercoat Vanguard",
+    "Dauntless Bodyguard",
+    "Eiganjo, Seat of the Empire",
+    "Erode",
+    "Get Lost",
+    "Kytheon, Hero of Akros",
+    "Morningtide's Light",
+    "Mox Amber",
+    "Mutavault",
+    "Plains",
+    "Rest in Peace",
+    "Scout for Survivors",
+    "Seam Rip",
+    "Shefet Dunes",
+    "Spectacular Spider-Man",
+    "Thalia's Lieutenant",
+    "Thalia, Guardian of Thraben",
+    "The Queen of Dale",
+    "Wedding Announcement",
+    "Zack Fair"
+  ],
+  "event": "MTGO RC Super Qualifier",
+  "date": "2026-09-06",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90602&d=887833&f=PI",
+  "mainboard": [
+    {
+      "name": "Adeline, Resplendent Cathar",
+      "count": 4
+    },
+    {
+      "name": "Basri, Tomorrow's Champion",
+      "count": 2
+    },
+    {
+      "name": "Brutal Cathar",
+      "count": 3
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 2
+    },
+    {
+      "name": "Coppercoat Vanguard",
+      "count": 3
+    },
+    {
+      "name": "Dauntless Bodyguard",
+      "count": 4
+    },
+    {
+      "name": "Eiganjo, Seat of the Empire",
+      "count": 4
+    },
+    {
+      "name": "Erode",
+      "count": 3
+    },
+    {
+      "name": "Kytheon, Hero of Akros",
+      "count": 3
+    },
+    {
+      "name": "Mox Amber",
+      "count": 4
+    },
+    {
+      "name": "Mutavault",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 8
+    },
+    {
+      "name": "Shefet Dunes",
+      "count": 1
+    },
+    {
+      "name": "Spectacular Spider-Man",
+      "count": 1
+    },
+    {
+      "name": "Thalia, Guardian of Thraben",
+      "count": 4
+    },
+    {
+      "name": "Thalia's Lieutenant",
+      "count": 4
+    },
+    {
+      "name": "The Queen of Dale",
+      "count": 3
+    },
+    {
+      "name": "Zack Fair",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Get Lost",
+      "count": 2
+    },
+    {
+      "name": "Morningtide's Light",
+      "count": 2
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 2
+    },
+    {
+      "name": "Scout for Survivors",
+      "count": 2
+    },
+    {
+      "name": "Seam Rip",
+      "count": 3
+    },
+    {
+      "name": "Spectacular Spider-Man",
+      "count": 1
+    },
+    {
+      "name": "Wedding Announcement",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "5822a3d049d28697",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 41
+    },
+    "sourceCounts": {
+      "W": 13,
+      "C": 5
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 8
+      },
+      {
+        "name": "Eiganjo, Seat of the Empire",
+        "count": 4
+      },
+      {
+        "name": "Mutavault",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Adeline, Resplendent Cathar"
+}

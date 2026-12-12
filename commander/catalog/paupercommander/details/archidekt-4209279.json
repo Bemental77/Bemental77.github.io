@@ -1,0 +1,432 @@
+{
+  "id": "archidekt-4209279",
+  "format": "paupercommander",
+  "name": "Mechanaut Pauper",
+  "archetype": "Mechanaut Pauper",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Aether Spellbomb",
+    "Arcane Denial",
+    "Arcane Signet",
+    "Archaeomender",
+    "Artificer's Epiphany",
+    "Ash Barrens",
+    "Atog",
+    "Banishing Knack",
+    "Blisterspit Gremlin",
+    "Brainstorm",
+    "Breath Weapon",
+    "Chromatic Sphere",
+    "Chromatic Star",
+    "Combat Courier",
+    "Command Tower",
+    "Commander's Sphere",
+    "Conjurer's Bauble",
+    "Counterspell",
+    "Dizzy Spell",
+    "Drift of Phantasms",
+    "Embraal Gear-Smasher",
+    "Enthusiastic Mechanaut",
+    "Etherium Sculptor",
+    "Everflowing Chalice",
+    "Expedition Map",
+    "Faerie Mechanist",
+    "Fiery Cannonade",
+    "Fire Diamond",
+    "Firebrand Archer",
+    "Flight Spellbomb",
+    "Foundry Inspector",
+    "Galvanic Blast",
+    "Galvanic Relay",
+    "Goldvein Pick",
+    "Ichor Wellspring",
+    "Implement of Examination",
+    "Ingenious Artillerist",
+    "Island",
+    "Izzet Signet",
+    "Keep Watch",
+    "Kessig Flamebreather",
+    "Lightning Bolt",
+    "Mnemonic Sphere",
+    "Mountain",
+    "Muddle the Mixture",
+    "Myr Retriever",
+    "Nettle Drone",
+    "Path of Ancestry",
+    "Ponder",
+    "Preordain",
+    "Prophetic Prism",
+    "Prying Blade",
+    "Pyrite Spellbomb",
+    "Pyroceratops",
+    "Quicksilver Dagger",
+    "Reckless Fireweaver",
+    "Relic of Progenitus",
+    "Repeal",
+    "Sage of Lat-Nam",
+    "Salivating Gremlins",
+    "Sawblade Scamp",
+    "Sky Diamond",
+    "Spare Supplies",
+    "Springleaf Drum",
+    "Surgical Skullbomb",
+    "Thoughtcast",
+    "Tormod's Crypt",
+    "Trinket Mage",
+    "Welding Jar",
+    "Witching Well",
+    "Workshop Assistant"
+  ],
+  "event": "Archidekt",
+  "date": "2023-04-21",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4209279",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Aether Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archaeomender",
+      "count": 1
+    },
+    {
+      "name": "Artificer's Epiphany",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Atog",
+      "count": 1
+    },
+    {
+      "name": "Banishing Knack",
+      "count": 1
+    },
+    {
+      "name": "Blisterspit Gremlin",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Breath Weapon",
+      "count": 1
+    },
+    {
+      "name": "Chromatic Sphere",
+      "count": 1
+    },
+    {
+      "name": "Chromatic Star",
+      "count": 1
+    },
+    {
+      "name": "Combat Courier",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Conjurer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Dizzy Spell",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 1
+    },
+    {
+      "name": "Embraal Gear-Smasher",
+      "count": 1
+    },
+    {
+      "name": "Etherium Sculptor",
+      "count": 1
+    },
+    {
+      "name": "Everflowing Chalice",
+      "count": 1
+    },
+    {
+      "name": "Expedition Map",
+      "count": 1
+    },
+    {
+      "name": "Faerie Mechanist",
+      "count": 1
+    },
+    {
+      "name": "Fiery Cannonade",
+      "count": 1
+    },
+    {
+      "name": "Fire Diamond",
+      "count": 1
+    },
+    {
+      "name": "Firebrand Archer",
+      "count": 1
+    },
+    {
+      "name": "Flight Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Foundry Inspector",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Blast",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Relay",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Implement of Examination",
+      "count": 1
+    },
+    {
+      "name": "Ingenious Artillerist",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 16
+    },
+    {
+      "name": "Izzet Signet",
+      "count": 1
+    },
+    {
+      "name": "Keep Watch",
+      "count": 1
+    },
+    {
+      "name": "Kessig Flamebreather",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Mnemonic Sphere",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 14
+    },
+    {
+      "name": "Muddle the Mixture",
+      "count": 1
+    },
+    {
+      "name": "Myr Retriever",
+      "count": 1
+    },
+    {
+      "name": "Nettle Drone",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Prophetic Prism",
+      "count": 1
+    },
+    {
+      "name": "Prying Blade",
+      "count": 1
+    },
+    {
+      "name": "Pyrite Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Pyroceratops",
+      "count": 1
+    },
+    {
+      "name": "Quicksilver Dagger",
+      "count": 1
+    },
+    {
+      "name": "Reckless Fireweaver",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 1
+    },
+    {
+      "name": "Repeal",
+      "count": 1
+    },
+    {
+      "name": "Sage of Lat-Nam",
+      "count": 1
+    },
+    {
+      "name": "Salivating Gremlins",
+      "count": 1
+    },
+    {
+      "name": "Sawblade Scamp",
+      "count": 1
+    },
+    {
+      "name": "Sky Diamond",
+      "count": 1
+    },
+    {
+      "name": "Spare Supplies",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Surgical Skullbomb",
+      "count": 1
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    },
+    {
+      "name": "Trinket Mage",
+      "count": 1
+    },
+    {
+      "name": "Welding Jar",
+      "count": 1
+    },
+    {
+      "name": "Witching Well",
+      "count": 1
+    },
+    {
+      "name": "Workshop Assistant",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Enthusiastic Mechanaut",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by CoolCat"
+  ],
+  "hash": "5360b7ffabbd7651",
+  "viewCount": 1026,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 18,
+      "U": 23
+    },
+    "sourceCounts": {
+      "C": 1,
+      "U": 16,
+      "R": 14
+    },
+    "landCount": 33,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 16
+      },
+      {
+        "name": "Mountain",
+        "count": 14
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 71,
+      "totalCardCount": 71,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Thoughtcast"
+}

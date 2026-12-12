@@ -1,0 +1,213 @@
+{
+  "id": "mtgtop8-89807-881558",
+  "format": "pioneer",
+  "name": "Mono Black Control",
+  "archetype": "Mono Black Control",
+  "colors": [
+    "B",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Agadeem's Awakening",
+    "Archenemy's Charm",
+    "Baron Helmut Zemo",
+    "Bile Blight",
+    "Bitter Triumph",
+    "Bloodletter of Aclazotz",
+    "Castle Locthwain",
+    "Deadly Cover-Up",
+    "Duress",
+    "Fatal Push",
+    "Go Blank",
+    "Invoke Despair",
+    "Languish",
+    "Leyline of the Void",
+    "Liliana of the Veil",
+    "Lluwen, Imperfect Naturalist",
+    "M.O.D.O.K.",
+    "Malakir Rebirth",
+    "Overlord of the Balemurk",
+    "Phyrexian Obliterator",
+    "Pox Plague",
+    "Ral Zarek, Guest Lecturer",
+    "Realm of Koh",
+    "Sheoldred, the Apocalypse",
+    "Swamp",
+    "Takenuma, Abandoned Mire",
+    "Tergrid, God of Fright",
+    "Thoughtseize"
+  ],
+  "event": "Summer Sun's Zenith Qualifier @ TC (Tokyo, Japan)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89807&d=881558&f=PI",
+  "mainboard": [
+    {
+      "name": "Agadeem's Awakening",
+      "count": 4
+    },
+    {
+      "name": "Archenemy's Charm",
+      "count": 2
+    },
+    {
+      "name": "Baron Helmut Zemo",
+      "count": 4
+    },
+    {
+      "name": "Bitter Triumph",
+      "count": 1
+    },
+    {
+      "name": "Bloodletter of Aclazotz",
+      "count": 2
+    },
+    {
+      "name": "Castle Locthwain",
+      "count": 3
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Invoke Despair",
+      "count": 4
+    },
+    {
+      "name": "Lluwen, Imperfect Naturalist",
+      "count": 4
+    },
+    {
+      "name": "Malakir Rebirth",
+      "count": 1
+    },
+    {
+      "name": "Overlord of the Balemurk",
+      "count": 4
+    },
+    {
+      "name": "Pox Plague",
+      "count": 2
+    },
+    {
+      "name": "Ral Zarek, Guest Lecturer",
+      "count": 1
+    },
+    {
+      "name": "Realm of Koh",
+      "count": 1
+    },
+    {
+      "name": "Sheoldred, the Apocalypse",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 14
+    },
+    {
+      "name": "Takenuma, Abandoned Mire",
+      "count": 2
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Bile Blight",
+      "count": 1
+    },
+    {
+      "name": "Bitter Triumph",
+      "count": 1
+    },
+    {
+      "name": "Deadly Cover-Up",
+      "count": 1
+    },
+    {
+      "name": "Go Blank",
+      "count": 2
+    },
+    {
+      "name": "Languish",
+      "count": 1
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 4
+    },
+    {
+      "name": "Liliana of the Veil",
+      "count": 1
+    },
+    {
+      "name": "M.O.D.O.K.",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Obliterator",
+      "count": 2
+    },
+    {
+      "name": "Tergrid, God of Fright",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "6585022cfe87ea8a",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G"
+    ],
+    "pipCounts": {
+      "B": 94,
+      "G": 8
+    },
+    "sourceCounts": {
+      "B": 20
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 14
+      },
+      {
+        "name": "Castle Locthwain",
+        "count": 3
+      },
+      {
+        "name": "Takenuma, Abandoned Mire",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Invoke Despair"
+}

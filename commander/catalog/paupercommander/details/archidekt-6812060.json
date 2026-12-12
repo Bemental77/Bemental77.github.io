@@ -1,0 +1,485 @@
+{
+  "id": "archidekt-6812060",
+  "format": "paupercommander",
+  "name": "CPDH PARCELBEAST",
+  "archetype": "CPDH PARCELBEAST",
+  "colors": [
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arbor Elf",
+    "Arcane Denial",
+    "Arcum's Astrolabe",
+    "Ash Barrens",
+    "Banishing Knack",
+    "Behold the Multiverse",
+    "Brainstorm",
+    "Brokers Hideout",
+    "Capsize",
+    "Careful Cultivation",
+    "Cerulean Wisps",
+    "Clever Conjurer",
+    "Cloud of Faeries",
+    "Command Tower",
+    "Compulsive Research",
+    "Consider",
+    "Counterspell",
+    "Dawn's Reflection",
+    "Deprive",
+    "Dispel",
+    "Dispersal Shield",
+    "Dizzy Spell",
+    "Drift of Phantasms",
+    "Escape Tunnel",
+    "Evolving Wilds",
+    "Expedition Map",
+    "Fertile Ground",
+    "Frantic Search",
+    "Freed from the Real",
+    "Generous Ent",
+    "Ghostly Flicker",
+    "Gift of Paradise",
+    "Gitaxian Probe",
+    "Glittering Frost",
+    "Halimar Depths",
+    "Horseshoe Crab",
+    "Impulse",
+    "Into the Roil",
+    "Lifespark Spellbomb",
+    "Lórien Revealed",
+    "Market Festival",
+    "Memory Lapse",
+    "Merchant Scroll",
+    "Muddle the Mixture",
+    "Mystic Sanctuary",
+    "Negate",
+    "Orochi Leafcaller",
+    "Parcelbeast",
+    "Peregrine Drake",
+    "Pick Your Poison",
+    "Pili-Pala",
+    "Ponder",
+    "Portent Tracker",
+    "Preordain",
+    "Quandrix Campus",
+    "Relic of Progenitus",
+    "Retraction Helix",
+    "Rimewood Falls",
+    "Saiba Cryptomancer",
+    "Sculptor of Winter",
+    "Shielding Plax",
+    "Shore Up",
+    "Shrine Steward",
+    "Simic Growth Chamber",
+    "Simic Ragworm",
+    "Snap",
+    "Snow-Covered Forest",
+    "Snow-Covered Island",
+    "Stasis Field",
+    "Tamiyo's Safekeeping",
+    "Tangled Islet",
+    "Tanglepool Bridge",
+    "Terramorphic Expanse",
+    "Treasure Cruise",
+    "Trinket Mage",
+    "Utopia Sprawl",
+    "Verdant Haven",
+    "Vines of Vastwood",
+    "Viridian Longbow",
+    "Vizier of Tumbling Sands",
+    "Voyaging Satyr",
+    "Wild Growth"
+  ],
+  "event": "Archidekt",
+  "date": "2024-02-22",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/6812060",
+  "mainboard": [
+    {
+      "name": "Arbor Elf",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcum's Astrolabe",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Banishing Knack",
+      "count": 1
+    },
+    {
+      "name": "Behold the Multiverse",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Brokers Hideout",
+      "count": 1
+    },
+    {
+      "name": "Capsize",
+      "count": 1
+    },
+    {
+      "name": "Careful Cultivation",
+      "count": 1
+    },
+    {
+      "name": "Cerulean Wisps",
+      "count": 1
+    },
+    {
+      "name": "Clever Conjurer",
+      "count": 1
+    },
+    {
+      "name": "Cloud of Faeries",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Compulsive Research",
+      "count": 1
+    },
+    {
+      "name": "Consider",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Dawn's Reflection",
+      "count": 1
+    },
+    {
+      "name": "Deprive",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Dispersal Shield",
+      "count": 1
+    },
+    {
+      "name": "Dizzy Spell",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 1
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Expedition Map",
+      "count": 1
+    },
+    {
+      "name": "Fertile Ground",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Freed from the Real",
+      "count": 1
+    },
+    {
+      "name": "Generous Ent",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Gift of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Glittering Frost",
+      "count": 1
+    },
+    {
+      "name": "Halimar Depths",
+      "count": 1
+    },
+    {
+      "name": "Horseshoe Crab",
+      "count": 1
+    },
+    {
+      "name": "Impulse",
+      "count": 1
+    },
+    {
+      "name": "Into the Roil",
+      "count": 1
+    },
+    {
+      "name": "Lifespark Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Market Festival",
+      "count": 1
+    },
+    {
+      "name": "Memory Lapse",
+      "count": 1
+    },
+    {
+      "name": "Merchant Scroll",
+      "count": 1
+    },
+    {
+      "name": "Muddle the Mixture",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Orochi Leafcaller",
+      "count": 1
+    },
+    {
+      "name": "Peregrine Drake",
+      "count": 1
+    },
+    {
+      "name": "Pick Your Poison",
+      "count": 1
+    },
+    {
+      "name": "Pili-Pala",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Portent Tracker",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Quandrix Campus",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 1
+    },
+    {
+      "name": "Retraction Helix",
+      "count": 1
+    },
+    {
+      "name": "Rimewood Falls",
+      "count": 1
+    },
+    {
+      "name": "Saiba Cryptomancer",
+      "count": 1
+    },
+    {
+      "name": "Sculptor of Winter",
+      "count": 1
+    },
+    {
+      "name": "Shielding Plax",
+      "count": 1
+    },
+    {
+      "name": "Shore Up",
+      "count": 1
+    },
+    {
+      "name": "Shrine Steward",
+      "count": 1
+    },
+    {
+      "name": "Simic Growth Chamber",
+      "count": 1
+    },
+    {
+      "name": "Simic Ragworm",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Forest",
+      "count": 7
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 13
+    },
+    {
+      "name": "Stasis Field",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Tangled Islet",
+      "count": 1
+    },
+    {
+      "name": "Tanglepool Bridge",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Trinket Mage",
+      "count": 1
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 1
+    },
+    {
+      "name": "Verdant Haven",
+      "count": 1
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 1
+    },
+    {
+      "name": "Viridian Longbow",
+      "count": 1
+    },
+    {
+      "name": "Vizier of Tumbling Sands",
+      "count": 1
+    },
+    {
+      "name": "Voyaging Satyr",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Parcelbeast",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Combo",
+    "Competitive PDH",
+    "Mutate",
+    "by supersam4124"
+  ],
+  "hash": "425d25cced265560",
+  "viewCount": 969,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 20,
+      "U": 45
+    },
+    "sourceCounts": {
+      "C": 1,
+      "U": 20,
+      "G": 12
+    },
+    "landCount": 33,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Island",
+        "count": 13
+      },
+      {
+        "name": "Snow-Covered Forest",
+        "count": 7
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 81,
+      "totalCardCount": 81,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

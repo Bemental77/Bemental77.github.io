@@ -1,0 +1,456 @@
+{
+  "id": "archidekt-8651686",
+  "format": "paupercommander",
+  "name": "The Sea Monsters Cometh",
+  "archetype": "The Sea Monsters Cometh",
+  "colors": [
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abjure",
+    "Aqueous Form",
+    "Arcane Signet",
+    "Ashnod's Altar",
+    "Azure Fleet Admiral",
+    "Caller of Gales",
+    "Campfire",
+    "Candlekeep Sage",
+    "Cliffhaven Kitesail",
+    "Cloak of the Bat",
+    "Conduit Pylons",
+    "Cradle of the Accursed",
+    "Crystal Grotto",
+    "Deep Freeze",
+    "Desert",
+    "Desert of the Mindful",
+    "Diminisher Witch",
+    "Distortion Strike",
+    "Dutiful Replicator",
+    "Fade Away",
+    "False Demise",
+    "Fate Foretold",
+    "Fleetfeather Sandals",
+    "Frogify",
+    "Gilded Pinions",
+    "Gurmag Drowner",
+    "Hard Evidence",
+    "Hidden Grotto",
+    "High Tide",
+    "Ice Out",
+    "Island",
+    "Jeskai Sage",
+    "Jhessian Thief",
+    "Johann's Stopgap",
+    "Lonely Sandbar",
+    "Make Disappear",
+    "Marauding Brinefang",
+    "Merfolk Thaumaturgist",
+    "Merrow Levitator",
+    "Mind Stone",
+    "Mulldrifter",
+    "Mystic Sanctuary",
+    "Passwall Adept",
+    "Perilous Research",
+    "Piracy Charm",
+    "Preordain",
+    "Pseudodragon Familiar",
+    "Quicksand",
+    "Ravenform",
+    "Reef Worm",
+    "Remote Isle",
+    "Repository Skaab",
+    "Rooftop Nuisance",
+    "Sea Hag",
+    "Sidisi's Faithful",
+    "Silver Myr",
+    "Sky Diamond",
+    "Slip Through Space",
+    "Slow Motion",
+    "Soulknife Spy",
+    "Startling Development",
+    "Stitched Assistant",
+    "Stitcher's Apprentice",
+    "Striped Riverwinder",
+    "Study Hall",
+    "Sword Coast Serpent",
+    "Talas Lookout",
+    "Thornwind Faeries",
+    "Unexplained Vision",
+    "Vivisection",
+    "Volrath's Curse",
+    "Wall of Kelp",
+    "Wayfarer's Bauble",
+    "Wedding Invitation",
+    "Wings of Hubris",
+    "Witness Protection",
+    "You Come to a River"
+  ],
+  "event": "Archidekt",
+  "date": "2024-11-22",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/8651686",
+  "mainboard": [
+    {
+      "name": "Abjure",
+      "count": 1
+    },
+    {
+      "name": "Aqueous Form",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ashnod's Altar",
+      "count": 1
+    },
+    {
+      "name": "Azure Fleet Admiral",
+      "count": 1
+    },
+    {
+      "name": "Caller of Gales",
+      "count": 1
+    },
+    {
+      "name": "Campfire",
+      "count": 1
+    },
+    {
+      "name": "Candlekeep Sage",
+      "count": 1
+    },
+    {
+      "name": "Cliffhaven Kitesail",
+      "count": 1
+    },
+    {
+      "name": "Cloak of the Bat",
+      "count": 1
+    },
+    {
+      "name": "Conduit Pylons",
+      "count": 1
+    },
+    {
+      "name": "Cradle of the Accursed",
+      "count": 1
+    },
+    {
+      "name": "Crystal Grotto",
+      "count": 1
+    },
+    {
+      "name": "Deep Freeze",
+      "count": 1
+    },
+    {
+      "name": "Desert",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Mindful",
+      "count": 1
+    },
+    {
+      "name": "Diminisher Witch",
+      "count": 1
+    },
+    {
+      "name": "Distortion Strike",
+      "count": 1
+    },
+    {
+      "name": "Dutiful Replicator",
+      "count": 1
+    },
+    {
+      "name": "Fade Away",
+      "count": 1
+    },
+    {
+      "name": "False Demise",
+      "count": 1
+    },
+    {
+      "name": "Fate Foretold",
+      "count": 1
+    },
+    {
+      "name": "Fleetfeather Sandals",
+      "count": 1
+    },
+    {
+      "name": "Frogify",
+      "count": 1
+    },
+    {
+      "name": "Gilded Pinions",
+      "count": 1
+    },
+    {
+      "name": "Gurmag Drowner",
+      "count": 1
+    },
+    {
+      "name": "Hard Evidence",
+      "count": 1
+    },
+    {
+      "name": "Hidden Grotto",
+      "count": 1
+    },
+    {
+      "name": "High Tide",
+      "count": 1
+    },
+    {
+      "name": "Ice Out",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 24
+    },
+    {
+      "name": "Jeskai Sage",
+      "count": 1
+    },
+    {
+      "name": "Jhessian Thief",
+      "count": 1
+    },
+    {
+      "name": "Johann's Stopgap",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Make Disappear",
+      "count": 1
+    },
+    {
+      "name": "Marauding Brinefang",
+      "count": 1
+    },
+    {
+      "name": "Merfolk Thaumaturgist",
+      "count": 1
+    },
+    {
+      "name": "Merrow Levitator",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Passwall Adept",
+      "count": 1
+    },
+    {
+      "name": "Perilous Research",
+      "count": 1
+    },
+    {
+      "name": "Piracy Charm",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Pseudodragon Familiar",
+      "count": 1
+    },
+    {
+      "name": "Quicksand",
+      "count": 1
+    },
+    {
+      "name": "Ravenform",
+      "count": 1
+    },
+    {
+      "name": "Remote Isle",
+      "count": 1
+    },
+    {
+      "name": "Repository Skaab",
+      "count": 1
+    },
+    {
+      "name": "Rooftop Nuisance",
+      "count": 1
+    },
+    {
+      "name": "Sea Hag",
+      "count": 1
+    },
+    {
+      "name": "Sidisi's Faithful",
+      "count": 1
+    },
+    {
+      "name": "Silver Myr",
+      "count": 1
+    },
+    {
+      "name": "Sky Diamond",
+      "count": 1
+    },
+    {
+      "name": "Slip Through Space",
+      "count": 1
+    },
+    {
+      "name": "Slow Motion",
+      "count": 1
+    },
+    {
+      "name": "Soulknife Spy",
+      "count": 1
+    },
+    {
+      "name": "Startling Development",
+      "count": 1
+    },
+    {
+      "name": "Stitched Assistant",
+      "count": 1
+    },
+    {
+      "name": "Stitcher's Apprentice",
+      "count": 1
+    },
+    {
+      "name": "Striped Riverwinder",
+      "count": 1
+    },
+    {
+      "name": "Study Hall",
+      "count": 1
+    },
+    {
+      "name": "Sword Coast Serpent",
+      "count": 1
+    },
+    {
+      "name": "Talas Lookout",
+      "count": 1
+    },
+    {
+      "name": "Thornwind Faeries",
+      "count": 1
+    },
+    {
+      "name": "Unexplained Vision",
+      "count": 1
+    },
+    {
+      "name": "Vivisection",
+      "count": 1
+    },
+    {
+      "name": "Volrath's Curse",
+      "count": 1
+    },
+    {
+      "name": "Wall of Kelp",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Wedding Invitation",
+      "count": 1
+    },
+    {
+      "name": "Wings of Hubris",
+      "count": 1
+    },
+    {
+      "name": "Witness Protection",
+      "count": 1
+    },
+    {
+      "name": "You Come to a River",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Reef Worm",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Aristocrats",
+    "Budget",
+    "Tokens",
+    "by Blitz722"
+  ],
+  "hash": "31224880ac2a76a5",
+  "viewCount": 1216,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 58
+    },
+    "sourceCounts": {
+      "C": 3,
+      "U": 28
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 24
+      },
+      {
+        "name": "Conduit Pylons",
+        "count": 1
+      },
+      {
+        "name": "Cradle of the Accursed",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 76,
+      "totalCardCount": 76,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Marauding Brinefang"
+}

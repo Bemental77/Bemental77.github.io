@@ -1,0 +1,571 @@
+{
+  "id": "mtgtop8-91511-894890",
+  "format": "commander",
+  "name": "Witherbloom, the Balancer",
+  "archetype": "Witherbloom, the Balancer",
+  "colors": [
+    "B",
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrupt Decay",
+    "Activated Sleeper",
+    "Allosaurus Shepherd",
+    "Ancient Tomb",
+    "Arasta of the Endless Web",
+    "Assassin's Trophy",
+    "Badgermole Cub",
+    "Bayou",
+    "Beledros Witherbloom",
+    "Beseech the Queen",
+    "Birds of Paradise",
+    "Black Sun's Twilight",
+    "Bloodstained Mire",
+    "Boseiju, Who Endures",
+    "Cabal Ritual",
+    "Chain of Smog",
+    "Chatterfang, Squirrel General",
+    "Chord of Calling",
+    "Chrome Mox",
+    "City of Brass",
+    "City of Traitors",
+    "Collector Ouphe",
+    "Command Tower",
+    "Corpse Dance",
+    "Crop Rotation",
+    "Culling Ritual",
+    "Culling the Weak",
+    "Dark Ritual",
+    "Dauthi Voidwalker",
+    "Deadly Rollick",
+    "Delighted Halfling",
+    "Demonic Tutor",
+    "Diabolic Intent",
+    "Dina's Guidance",
+    "Dryad Arbor",
+    "Elves of Deep Shadow",
+    "Elvish Mystic",
+    "Elvish Reclaimer",
+    "Emergence Zone",
+    "Enduring Vitality",
+    "Finale of Devastation",
+    "Forbidden Orchard",
+    "Force of Vigor",
+    "Forest",
+    "Formidable Speaker",
+    "Gaea's Cradle",
+    "Gemstone Caverns",
+    "Green Sun's Zenith",
+    "Heroic Intervention",
+    "Hoarding Broodlord",
+    "Imp's Mischief",
+    "Imperial Seal",
+    "K'rrik, Son of Yawgmoth",
+    "Krosan Grip",
+    "Last March of the Ents",
+    "Llanowar Elves",
+    "Lotus Petal",
+    "Lurking Predators",
+    "Mana Confluence",
+    "Mana Vault",
+    "Marionette Apprentice",
+    "Marsh Flats",
+    "Misty Rainforest",
+    "Nature's Rhythm",
+    "Necropotence",
+    "Noxious Revival",
+    "Opposition Agent",
+    "Orcish Bowmasters",
+    "Overgrown Tomb",
+    "Pest Infestation",
+    "Polluted Delta",
+    "Praetor's Grasp",
+    "Razaketh, the Foulblooded",
+    "Reanimate",
+    "Saw in Half",
+    "Sephiroth, Fabled SOLDIER",
+    "Shang-Chi, Master of Kung Fu",
+    "Shifting Woodland",
+    "Sol Ring",
+    "Sprout Swarm",
+    "Stinging Study",
+    "Tainted Pact",
+    "Tendershoot Dryad",
+    "The Cabbage Merchant",
+    "Torment of Hailfire",
+    "Turbulent Fen",
+    "Underground Mortuary",
+    "Vampiric Tutor",
+    "Vedalken Orrery",
+    "Veil of Summer",
+    "Verdant Catacombs",
+    "Vexing Bauble",
+    "Viscera Seer",
+    "Warren Soultrader",
+    "Windswept Heath",
+    "Witherbloom Apprentice",
+    "Witherbloom, the Balancer",
+    "Wooded Foothills",
+    "Yawgmoth's Will",
+    "Yawgmoth, Thran Physician"
+  ],
+  "event": "Gem State CEDH: Anime ID @ The Mystic & The Mage x All About Games (Caldwell, ID)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91511&d=894890&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Abrupt Decay",
+      "count": 1
+    },
+    {
+      "name": "Activated Sleeper",
+      "count": 1
+    },
+    {
+      "name": "Allosaurus Shepherd",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Arasta of the Endless Web",
+      "count": 1
+    },
+    {
+      "name": "Assassin's Trophy",
+      "count": 1
+    },
+    {
+      "name": "Badgermole Cub",
+      "count": 1
+    },
+    {
+      "name": "Bayou",
+      "count": 1
+    },
+    {
+      "name": "Beledros Witherbloom",
+      "count": 1
+    },
+    {
+      "name": "Beseech the Queen",
+      "count": 1
+    },
+    {
+      "name": "Birds of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Black Sun's Twilight",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 1
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Cabal Ritual",
+      "count": 1
+    },
+    {
+      "name": "Chain of Smog",
+      "count": 1
+    },
+    {
+      "name": "Chatterfang, Squirrel General",
+      "count": 1
+    },
+    {
+      "name": "Chord of Calling",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "City of Brass",
+      "count": 1
+    },
+    {
+      "name": "City of Traitors",
+      "count": 1
+    },
+    {
+      "name": "Collector Ouphe",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Corpse Dance",
+      "count": 1
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 1
+    },
+    {
+      "name": "Culling Ritual",
+      "count": 1
+    },
+    {
+      "name": "Culling the Weak",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Dauthi Voidwalker",
+      "count": 1
+    },
+    {
+      "name": "Deadly Rollick",
+      "count": 1
+    },
+    {
+      "name": "Delighted Halfling",
+      "count": 1
+    },
+    {
+      "name": "Demonic Tutor",
+      "count": 1
+    },
+    {
+      "name": "Diabolic Intent",
+      "count": 1
+    },
+    {
+      "name": "Dina's Guidance",
+      "count": 1
+    },
+    {
+      "name": "Dryad Arbor",
+      "count": 1
+    },
+    {
+      "name": "Elves of Deep Shadow",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Elvish Reclaimer",
+      "count": 1
+    },
+    {
+      "name": "Emergence Zone",
+      "count": 1
+    },
+    {
+      "name": "Enduring Vitality",
+      "count": 1
+    },
+    {
+      "name": "Finale of Devastation",
+      "count": 1
+    },
+    {
+      "name": "Forbidden Orchard",
+      "count": 1
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Cradle",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Green Sun's Zenith",
+      "count": 1
+    },
+    {
+      "name": "Heroic Intervention",
+      "count": 1
+    },
+    {
+      "name": "Hoarding Broodlord",
+      "count": 1
+    },
+    {
+      "name": "Imp's Mischief",
+      "count": 1
+    },
+    {
+      "name": "Imperial Seal",
+      "count": 1
+    },
+    {
+      "name": "K'rrik, Son of Yawgmoth",
+      "count": 1
+    },
+    {
+      "name": "Krosan Grip",
+      "count": 1
+    },
+    {
+      "name": "Last March of the Ents",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Lurking Predators",
+      "count": 1
+    },
+    {
+      "name": "Mana Confluence",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Marionette Apprentice",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Nature's Rhythm",
+      "count": 1
+    },
+    {
+      "name": "Necropotence",
+      "count": 1
+    },
+    {
+      "name": "Noxious Revival",
+      "count": 1
+    },
+    {
+      "name": "Opposition Agent",
+      "count": 1
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 1
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 1
+    },
+    {
+      "name": "Pest Infestation",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Praetor's Grasp",
+      "count": 1
+    },
+    {
+      "name": "Razaketh, the Foulblooded",
+      "count": 1
+    },
+    {
+      "name": "Reanimate",
+      "count": 1
+    },
+    {
+      "name": "Saw in Half",
+      "count": 1
+    },
+    {
+      "name": "Sephiroth, Fabled SOLDIER",
+      "count": 1
+    },
+    {
+      "name": "Shang-Chi, Master of Kung Fu",
+      "count": 1
+    },
+    {
+      "name": "Shifting Woodland",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Sprout Swarm",
+      "count": 1
+    },
+    {
+      "name": "Stinging Study",
+      "count": 1
+    },
+    {
+      "name": "Tainted Pact",
+      "count": 1
+    },
+    {
+      "name": "Tendershoot Dryad",
+      "count": 1
+    },
+    {
+      "name": "The Cabbage Merchant",
+      "count": 1
+    },
+    {
+      "name": "Torment of Hailfire",
+      "count": 1
+    },
+    {
+      "name": "Turbulent Fen",
+      "count": 1
+    },
+    {
+      "name": "Underground Mortuary",
+      "count": 1
+    },
+    {
+      "name": "Vampiric Tutor",
+      "count": 1
+    },
+    {
+      "name": "Vedalken Orrery",
+      "count": 1
+    },
+    {
+      "name": "Veil of Summer",
+      "count": 1
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    },
+    {
+      "name": "Viscera Seer",
+      "count": 1
+    },
+    {
+      "name": "Warren Soultrader",
+      "count": 1
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 1
+    },
+    {
+      "name": "Witherbloom Apprentice",
+      "count": 1
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 1
+    },
+    {
+      "name": "Yawgmoth, Thran Physician",
+      "count": 1
+    },
+    {
+      "name": "Yawgmoth's Will",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Witherbloom, the Balancer",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "988352acee970f0b",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "B": 53,
+      "G": 45
+    },
+    "sourceCounts": {
+      "C": 3,
+      "B": 4,
+      "G": 9
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 1
+      },
+      {
+        "name": "Bayou",
+        "count": 1
+      },
+      {
+        "name": "Bloodstained Mire",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 99,
+      "totalCardCount": 99,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Hoarding Broodlord"
+}

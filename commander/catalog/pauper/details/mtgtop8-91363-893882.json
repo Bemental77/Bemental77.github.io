@@ -1,0 +1,195 @@
+{
+  "id": "mtgtop8-91363-893882",
+  "format": "pauper",
+  "name": "UR Control",
+  "archetype": "UR Control",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Annul",
+    "Azure Fleet Admiral",
+    "Brainstorm",
+    "Breath Weapon",
+    "Campfire",
+    "Cast into the Fire",
+    "Counterspell",
+    "Crimson Fleet Commodore",
+    "Hydroblast",
+    "Lightning Bolt",
+    "Lose Focus",
+    "Lórien Revealed",
+    "Murmuring Mystic",
+    "Perilous Landscape",
+    "Ponder",
+    "Preordain",
+    "Pyroblast",
+    "Red Elemental Blast",
+    "Skred",
+    "Snow-Covered Island",
+    "Snow-Covered Mountain",
+    "Spell Pierce",
+    "Tolarian Terror",
+    "Volatile Fjord"
+  ],
+  "event": "Central Liga Gaucha 2026 - Etapa 8 - KOGi Entertainment  @ Nerdz Cards (Porto Alegre, Brazil)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91363&d=893882&f=PAU",
+  "mainboard": [
+    {
+      "name": "Azure Fleet Admiral",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Breath Weapon",
+      "count": 2
+    },
+    {
+      "name": "Cast into the Fire",
+      "count": 3
+    },
+    {
+      "name": "Counterspell",
+      "count": 4
+    },
+    {
+      "name": "Crimson Fleet Commodore",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 2
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 4
+    },
+    {
+      "name": "Lose Focus",
+      "count": 1
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 3
+    },
+    {
+      "name": "Perilous Landscape",
+      "count": 2
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Preordain",
+      "count": 2
+    },
+    {
+      "name": "Skred",
+      "count": 4
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 9
+    },
+    {
+      "name": "Snow-Covered Mountain",
+      "count": 3
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 3
+    },
+    {
+      "name": "Tolarian Terror",
+      "count": 4
+    },
+    {
+      "name": "Volatile Fjord",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 3
+    },
+    {
+      "name": "Breath Weapon",
+      "count": 1
+    },
+    {
+      "name": "Campfire",
+      "count": 3
+    },
+    {
+      "name": "Hydroblast",
+      "count": 3
+    },
+    {
+      "name": "Pyroblast",
+      "count": 4
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "9329252f832f80c3",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 38,
+      "R": 12
+    },
+    "sourceCounts": {
+      "C": 2,
+      "U": 13,
+      "R": 7
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Island",
+        "count": 9
+      },
+      {
+        "name": "Volatile Fjord",
+        "count": 4
+      },
+      {
+        "name": "Snow-Covered Mountain",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Tolarian Terror"
+}

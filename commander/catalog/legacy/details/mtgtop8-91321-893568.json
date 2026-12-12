@@ -1,0 +1,184 @@
+{
+  "id": "mtgtop8-91321-893568",
+  "format": "legacy",
+  "name": "Turbo Necro",
+  "archetype": "Turbo Necro",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Beseech the Mirror",
+    "Borne Upon a Wind",
+    "Cabal Ritual",
+    "Chancellor of the Annex",
+    "Chrome Mox",
+    "Dark Ritual",
+    "Duress",
+    "Elvish Spirit Guide",
+    "Force of Vigor",
+    "Gaea's Will",
+    "Gemstone Mine",
+    "Lotus Petal",
+    "Manamorphose",
+    "Nature's Claim",
+    "Necrodominance",
+    "Necrologia",
+    "Pact of Negation",
+    "Simian Spirit Guide",
+    "Slaughter Pact",
+    "Summoner's Pact",
+    "Tendrils of Agony",
+    "Valakut Awakening",
+    "Vault of Whispers"
+  ],
+  "event": "The 203rd Legacy at Home @ Massan's Anything Broadcasting Station (Tokyo, Japan)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91321&d=893568&f=LE",
+  "mainboard": [
+    {
+      "name": "Beseech the Mirror",
+      "count": 4
+    },
+    {
+      "name": "Borne Upon a Wind",
+      "count": 3
+    },
+    {
+      "name": "Cabal Ritual",
+      "count": 4
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 4
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 4
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Elvish Spirit Guide",
+      "count": 4
+    },
+    {
+      "name": "Gemstone Mine",
+      "count": 3
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Manamorphose",
+      "count": 4
+    },
+    {
+      "name": "Necrodominance",
+      "count": 4
+    },
+    {
+      "name": "Pact of Negation",
+      "count": 4
+    },
+    {
+      "name": "Simian Spirit Guide",
+      "count": 4
+    },
+    {
+      "name": "Summoner's Pact",
+      "count": 4
+    },
+    {
+      "name": "Tendrils of Agony",
+      "count": 1
+    },
+    {
+      "name": "Valakut Awakening",
+      "count": 3
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Chancellor of the Annex",
+      "count": 4
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 4
+    },
+    {
+      "name": "Gaea's Will",
+      "count": 1
+    },
+    {
+      "name": "Nature's Claim",
+      "count": 2
+    },
+    {
+      "name": "Necrologia",
+      "count": 2
+    },
+    {
+      "name": "Slaughter Pact",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "354f0562f7920837",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 36,
+      "U": 3,
+      "G": 8,
+      "R": 11
+    },
+    "sourceCounts": {
+      "B": 4
+    },
+    "landCount": 7,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Vault of Whispers",
+        "count": 4
+      },
+      {
+        "name": "Gemstone Mine",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Beseech the Mirror"
+}

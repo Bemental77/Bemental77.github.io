@@ -1,0 +1,290 @@
+{
+  "id": "mtgtop8-91491-894787",
+  "format": "modern",
+  "name": "Jeskai Control",
+  "archetype": "Jeskai Control",
+  "colors": [
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arena of Glory",
+    "Arid Mesa",
+    "Ashiok, Dream Render",
+    "Captain Marvel, Earth's Protector",
+    "Consign to Memory",
+    "Counterspell",
+    "Damping Sphere",
+    "Elegant Parlor",
+    "Ephemerate",
+    "Flame of Anor",
+    "Flooded Strand",
+    "Force of Negation",
+    "Galvanic Discharge",
+    "Hallowed Fountain",
+    "Island",
+    "Jace, the Mind Sculptor",
+    "Lórien Revealed",
+    "Meticulous Archive",
+    "Mystical Dispute",
+    "Obsidian Charmaw",
+    "Plains",
+    "Prismatic Ending",
+    "Quantum Riddler",
+    "Raugrin Triome",
+    "Rest in Peace",
+    "Sacred Foundry",
+    "Scalding Tarn",
+    "Sink into Stupor",
+    "Snapcaster Mage",
+    "Solitude",
+    "Spell Snare",
+    "Steam Vents",
+    "Supreme Verdict",
+    "Surgical Extraction",
+    "Teferi, Hero of Dominaria",
+    "Teferi, Time Raveler",
+    "Theorist's Sanctum",
+    "Thundering Falls",
+    "Thundertrap Trainer",
+    "Way of the Pyromancer",
+    "Wrath of the Skies"
+  ],
+  "event": "Reality Fracture Booster Box Tournament @ Osu (Japan)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91491&d=894787&f=MO",
+  "mainboard": [
+    {
+      "name": "Arena of Glory",
+      "count": 1
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 2
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Counterspell",
+      "count": 2
+    },
+    {
+      "name": "Elegant Parlor",
+      "count": 1
+    },
+    {
+      "name": "Ephemerate",
+      "count": 1
+    },
+    {
+      "name": "Flame of Anor",
+      "count": 2
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 4
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Discharge",
+      "count": 4
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Jace, the Mind Sculptor",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Prismatic Ending",
+      "count": 2
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 3
+    },
+    {
+      "name": "Raugrin Triome",
+      "count": 1
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 4
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 1
+    },
+    {
+      "name": "Snapcaster Mage",
+      "count": 2
+    },
+    {
+      "name": "Solitude",
+      "count": 3
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "Steam Vents",
+      "count": 1
+    },
+    {
+      "name": "Supreme Verdict",
+      "count": 1
+    },
+    {
+      "name": "Teferi, Hero of Dominaria",
+      "count": 1
+    },
+    {
+      "name": "Teferi, Time Raveler",
+      "count": 2
+    },
+    {
+      "name": "Theorist's Sanctum",
+      "count": 1
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Thundertrap Trainer",
+      "count": 3
+    },
+    {
+      "name": "Way of the Pyromancer",
+      "count": 2
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ashiok, Dream Render",
+      "count": 1
+    },
+    {
+      "name": "Captain Marvel, Earth's Protector",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 1
+    },
+    {
+      "name": "Damping Sphere",
+      "count": 2
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 2
+    },
+    {
+      "name": "Obsidian Charmaw",
+      "count": 3
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 1
+    },
+    {
+      "name": "Spell Snare",
+      "count": 1
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 2
+    },
+    {
+      "name": "Wrath of the Skies",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "5ebdf9f632e9dec8",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 33,
+      "W": 18,
+      "R": 8
+    },
+    "sourceCounts": {
+      "R": 5,
+      "W": 6,
+      "U": 6
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "W",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Flooded Strand",
+        "count": 4
+      },
+      {
+        "name": "Scalding Tarn",
+        "count": 4
+      },
+      {
+        "name": "Arid Mesa",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 34,
+      "totalCardCount": 34,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Quantum Riddler"
+}

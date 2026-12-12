@@ -1,0 +1,497 @@
+{
+  "id": "archidekt-4976157",
+  "format": "paupercommander",
+  "name": "Lore/Ley Weaver Pauper EDH",
+  "archetype": "Lore/Ley Weaver Pauper EDH",
+  "colors": [
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arcane Denial",
+    "Arcum's Astrolabe",
+    "Ash Barrens",
+    "Behold the Multiverse",
+    "Blink of an Eye",
+    "Brainstorm",
+    "Brokers Hideout",
+    "Cerulean Wisps",
+    "Clever Conjurer",
+    "Command Tower",
+    "Compulsive Research",
+    "Consider",
+    "Counterspell",
+    "Crop Rotation",
+    "Darksteel Citadel",
+    "Dawn's Reflection",
+    "Deprive",
+    "Dispel",
+    "Drift of Phantasms",
+    "Evolving Wilds",
+    "Expedition Map",
+    "Fertile Ground",
+    "Frantic Search",
+    "Freed from the Real",
+    "Galvanic Alchemist",
+    "Gift of Paradise",
+    "Gigadrowse",
+    "Gitaxian Probe",
+    "Glittering Frost",
+    "Hard Evidence",
+    "Impulse",
+    "Into the Roil",
+    "Krosan Restorer",
+    "Ley Weaver",
+    "Lignify",
+    "Lore Weaver",
+    "Lose Focus",
+    "Lórien Revealed",
+    "Majestic Metamorphosis",
+    "Market Festival",
+    "Memory Lapse",
+    "Merchant Scroll",
+    "Muddle the Mixture",
+    "Negate",
+    "New Horizons",
+    "Overgrowth",
+    "Path of Ancestry",
+    "Ponder",
+    "Portent Tracker",
+    "Preordain",
+    "Quandrix Campus",
+    "Rain of Revelation",
+    "Reclaim",
+    "Relic of Progenitus",
+    "Rime Tender",
+    "Rimewood Falls",
+    "Scattered Thoughts",
+    "Sculptor of Winter",
+    "Seat of the Synod",
+    "Shimmer of Possibility",
+    "Shire Terrace",
+    "Shore Up",
+    "Shrine Steward",
+    "Simic Growth Chamber",
+    "Snap",
+    "Snow-Covered Forest",
+    "Snow-Covered Island",
+    "Sojourner's Companion",
+    "Step Through",
+    "Tamiyo's Safekeeping",
+    "Tangled Islet",
+    "Tanglepool Bridge",
+    "Terramorphic Expanse",
+    "Treasure Cruise",
+    "Tree of Tales",
+    "Trinket Mage",
+    "Turn Aside",
+    "Unwind",
+    "Urban Burgeoning",
+    "Utopia Sprawl",
+    "Vedalken Aethermage",
+    "Verdant Haven",
+    "Vines of Vastwood",
+    "Voyaging Satyr",
+    "Wild Growth"
+  ],
+  "event": "Archidekt",
+  "date": "2023-07-25",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4976157",
+  "mainboard": [
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcum's Astrolabe",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Behold the Multiverse",
+      "count": 1
+    },
+    {
+      "name": "Blink of an Eye",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Brokers Hideout",
+      "count": 1
+    },
+    {
+      "name": "Cerulean Wisps",
+      "count": 1
+    },
+    {
+      "name": "Clever Conjurer",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Compulsive Research",
+      "count": 1
+    },
+    {
+      "name": "Consider",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Dawn's Reflection",
+      "count": 1
+    },
+    {
+      "name": "Deprive",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Expedition Map",
+      "count": 1
+    },
+    {
+      "name": "Fertile Ground",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Freed from the Real",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Alchemist",
+      "count": 1
+    },
+    {
+      "name": "Gift of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Gigadrowse",
+      "count": 1
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Glittering Frost",
+      "count": 1
+    },
+    {
+      "name": "Hard Evidence",
+      "count": 1
+    },
+    {
+      "name": "Impulse",
+      "count": 1
+    },
+    {
+      "name": "Into the Roil",
+      "count": 1
+    },
+    {
+      "name": "Krosan Restorer",
+      "count": 1
+    },
+    {
+      "name": "Lignify",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Lose Focus",
+      "count": 1
+    },
+    {
+      "name": "Majestic Metamorphosis",
+      "count": 1
+    },
+    {
+      "name": "Market Festival",
+      "count": 1
+    },
+    {
+      "name": "Memory Lapse",
+      "count": 1
+    },
+    {
+      "name": "Merchant Scroll",
+      "count": 1
+    },
+    {
+      "name": "Muddle the Mixture",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "New Horizons",
+      "count": 1
+    },
+    {
+      "name": "Overgrowth",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Portent Tracker",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Quandrix Campus",
+      "count": 1
+    },
+    {
+      "name": "Rain of Revelation",
+      "count": 1
+    },
+    {
+      "name": "Reclaim",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 1
+    },
+    {
+      "name": "Rime Tender",
+      "count": 1
+    },
+    {
+      "name": "Rimewood Falls",
+      "count": 1
+    },
+    {
+      "name": "Scattered Thoughts",
+      "count": 1
+    },
+    {
+      "name": "Sculptor of Winter",
+      "count": 1
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 1
+    },
+    {
+      "name": "Shimmer of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Shire Terrace",
+      "count": 1
+    },
+    {
+      "name": "Shore Up",
+      "count": 1
+    },
+    {
+      "name": "Shrine Steward",
+      "count": 1
+    },
+    {
+      "name": "Simic Growth Chamber",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Forest",
+      "count": 5
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 12
+    },
+    {
+      "name": "Sojourner's Companion",
+      "count": 1
+    },
+    {
+      "name": "Step Through",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Tangled Islet",
+      "count": 1
+    },
+    {
+      "name": "Tanglepool Bridge",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Tree of Tales",
+      "count": 1
+    },
+    {
+      "name": "Trinket Mage",
+      "count": 1
+    },
+    {
+      "name": "Turn Aside",
+      "count": 1
+    },
+    {
+      "name": "Unwind",
+      "count": 1
+    },
+    {
+      "name": "Urban Burgeoning",
+      "count": 1
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 1
+    },
+    {
+      "name": "Vedalken Aethermage",
+      "count": 1
+    },
+    {
+      "name": "Verdant Haven",
+      "count": 1
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 1
+    },
+    {
+      "name": "Voyaging Satyr",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Ley Weaver",
+      "count": 1
+    },
+    {
+      "name": "Lore Weaver",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by cateraction"
+  ],
+  "hash": "fba3134c4e8892df",
+  "viewCount": 1306,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 45,
+      "G": 21
+    },
+    "sourceCounts": {
+      "C": 3,
+      "G": 11,
+      "U": 18
+    },
+    "landCount": 32,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Island",
+        "count": 12
+      },
+      {
+        "name": "Snow-Covered Forest",
+        "count": 5
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 83,
+      "totalCardCount": 83,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

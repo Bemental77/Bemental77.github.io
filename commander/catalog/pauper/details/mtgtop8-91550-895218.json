@@ -1,0 +1,218 @@
+{
+  "id": "mtgtop8-91550-895218",
+  "format": "pauper",
+  "name": "Urzatron",
+  "archetype": "Urzatron",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Bojuka Bog",
+    "Bonder's Ornament",
+    "Bramble Wurm",
+    "Breath Weapon",
+    "Call Damage Control",
+    "Candy Trail",
+    "Cast Down",
+    "Conduit Pylons",
+    "Energy Refractor",
+    "Expedition Map",
+    "Ghostly Flicker",
+    "Giant's Boulder",
+    "Guardian Naga",
+    "Kaervek's Torch",
+    "Lembas",
+    "Mnemonic Wall",
+    "Moment's Peace",
+    "Negate",
+    "Rooftop Percher",
+    "Snow-Covered Forest",
+    "Snow-Covered Island",
+    "Snow-Covered Swamp",
+    "Stream of Thought",
+    "Tithing Blade",
+    "Urza's Mine",
+    "Urza's Power Plant",
+    "Urza's Tower",
+    "Vandalblast"
+  ],
+  "event": "TCS Wednesday Event @ The Card Shop PLT (Petaling Jaya, Malaysia)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91550&d=895218&f=PAU",
+  "mainboard": [
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 4
+    },
+    {
+      "name": "Bramble Wurm",
+      "count": 4
+    },
+    {
+      "name": "Call Damage Control",
+      "count": 2
+    },
+    {
+      "name": "Candy Trail",
+      "count": 4
+    },
+    {
+      "name": "Cast Down",
+      "count": 4
+    },
+    {
+      "name": "Conduit Pylons",
+      "count": 1
+    },
+    {
+      "name": "Energy Refractor",
+      "count": 1
+    },
+    {
+      "name": "Expedition Map",
+      "count": 4
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 4
+    },
+    {
+      "name": "Giant's Boulder",
+      "count": 4
+    },
+    {
+      "name": "Kaervek's Torch",
+      "count": 1
+    },
+    {
+      "name": "Lembas",
+      "count": 4
+    },
+    {
+      "name": "Mnemonic Wall",
+      "count": 2
+    },
+    {
+      "name": "Rooftop Percher",
+      "count": 4
+    },
+    {
+      "name": "Snow-Covered Forest",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Swamp",
+      "count": 1
+    },
+    {
+      "name": "Tithing Blade",
+      "count": 1
+    },
+    {
+      "name": "Urza's Mine",
+      "count": 4
+    },
+    {
+      "name": "Urza's Power Plant",
+      "count": 4
+    },
+    {
+      "name": "Urza's Tower",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Breath Weapon",
+      "count": 2
+    },
+    {
+      "name": "Guardian Naga",
+      "count": 2
+    },
+    {
+      "name": "Moment's Peace",
+      "count": 4
+    },
+    {
+      "name": "Negate",
+      "count": 4
+    },
+    {
+      "name": "Stream of Thought",
+      "count": 2
+    },
+    {
+      "name": "Vandalblast",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "dbc59013314fdc53",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 6,
+      "B": 5,
+      "U": 6,
+      "R": 1
+    },
+    "sourceCounts": {
+      "B": 2,
+      "G": 1,
+      "U": 1,
+      "C": 12
+    },
+    "landCount": 17,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Urza's Mine",
+        "count": 4
+      },
+      {
+        "name": "Urza's Power Plant",
+        "count": 4
+      },
+      {
+        "name": "Urza's Tower",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Bramble Wurm"
+}

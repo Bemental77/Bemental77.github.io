@@ -1,0 +1,193 @@
+{
+  "id": "mtgtop8-91147-892297",
+  "format": "legacy",
+  "name": "Mississippi River",
+  "archetype": "Mississippi River",
+  "colors": [
+    "C",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Tomb",
+    "Apex Devastator",
+    "Aurora Phoenix",
+    "Blast Zone",
+    "Boarding Party",
+    "Boseiju, Who Endures",
+    "Creative Technique",
+    "Crystal Vein",
+    "Dwarven Ruins",
+    "Emrakul, the Aeons Torn",
+    "Fury",
+    "Hickory Woodlot",
+    "Let the Galaxy Burn",
+    "Leyline of the Void",
+    "Maelstrom Wanderer",
+    "Mountain",
+    "Otawara, Soaring City",
+    "Sandstone Needle",
+    "Saprazzan Skerry",
+    "Sulfur Vent",
+    "Throes of Chaos",
+    "Tibalt's Trickery",
+    "Tinder Farm",
+    "Trumpeting Carnosaur"
+  ],
+  "event": "Gones Fire 2026 - Sunday Event @ Brindas (France)",
+  "date": "",
+  "placement": 15,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91147&d=892297&f=LE",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Apex Devastator",
+      "count": 2
+    },
+    {
+      "name": "Aurora Phoenix",
+      "count": 2
+    },
+    {
+      "name": "Boarding Party",
+      "count": 4
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 3
+    },
+    {
+      "name": "Creative Technique",
+      "count": 4
+    },
+    {
+      "name": "Crystal Vein",
+      "count": 3
+    },
+    {
+      "name": "Dwarven Ruins",
+      "count": 4
+    },
+    {
+      "name": "Emrakul, the Aeons Torn",
+      "count": 4
+    },
+    {
+      "name": "Hickory Woodlot",
+      "count": 3
+    },
+    {
+      "name": "Let the Galaxy Burn",
+      "count": 3
+    },
+    {
+      "name": "Maelstrom Wanderer",
+      "count": 3
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 3
+    },
+    {
+      "name": "Sandstone Needle",
+      "count": 4
+    },
+    {
+      "name": "Saprazzan Skerry",
+      "count": 3
+    },
+    {
+      "name": "Sulfur Vent",
+      "count": 3
+    },
+    {
+      "name": "Tinder Farm",
+      "count": 4
+    },
+    {
+      "name": "Trumpeting Carnosaur",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Blast Zone",
+      "count": 2
+    },
+    {
+      "name": "Fury",
+      "count": 4
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 4
+    },
+    {
+      "name": "Throes of Chaos",
+      "count": 3
+    },
+    {
+      "name": "Tibalt's Trickery",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "feb40a62040cf13f",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 7,
+      "R": 24,
+      "U": 3
+    },
+    "sourceCounts": {
+      "C": 7,
+      "G": 6,
+      "R": 9,
+      "U": 6
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "Dwarven Ruins",
+        "count": 4
+      },
+      {
+        "name": "Sandstone Needle",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Emrakul, the Aeons Torn"
+}

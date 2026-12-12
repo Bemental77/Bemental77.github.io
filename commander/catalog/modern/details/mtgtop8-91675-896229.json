@@ -1,0 +1,217 @@
+{
+  "id": "mtgtop8-91675-896229",
+  "format": "modern",
+  "name": "UR Aggro",
+  "archetype": "UR Aggro",
+  "colors": [
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Bloodstained Mire",
+    "Consign to Memory",
+    "Cori-Steel Cutter",
+    "Expressive Iteration",
+    "Fiery Islet",
+    "Flashback",
+    "Lava Dart",
+    "Lightning Bolt",
+    "Meltdown",
+    "Mishra's Bauble",
+    "Monastery Swiftspear",
+    "Mountain",
+    "Mutagenic Growth",
+    "Mystical Dispute",
+    "Pompous Battlemage",
+    "Preordain",
+    "Prismatic Ending",
+    "Sacred Foundry",
+    "Scalding Tarn",
+    "Slickshot Show-Off",
+    "Spell Pierce",
+    "Spell Snare",
+    "Steam Vents",
+    "Surgical Extraction",
+    "Thundering Falls",
+    "Tormod's Crypt",
+    "Unholy Heat",
+    "Wear / Tear",
+    "Wooded Foothills"
+  ],
+  "event": "Champions Cup Final @ BIG MAGIC (Yokohama, Japan)",
+  "date": "",
+  "placement": 33,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91675&d=896229&f=MO",
+  "mainboard": [
+    {
+      "name": "Bloodstained Mire",
+      "count": 2
+    },
+    {
+      "name": "Cori-Steel Cutter",
+      "count": 4
+    },
+    {
+      "name": "Expressive Iteration",
+      "count": 4
+    },
+    {
+      "name": "Fiery Islet",
+      "count": 1
+    },
+    {
+      "name": "Flashback",
+      "count": 1
+    },
+    {
+      "name": "Lava Dart",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 4
+    },
+    {
+      "name": "Monastery Swiftspear",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 2
+    },
+    {
+      "name": "Mutagenic Growth",
+      "count": 4
+    },
+    {
+      "name": "Pompous Battlemage",
+      "count": 4
+    },
+    {
+      "name": "Preordain",
+      "count": 4
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 4
+    },
+    {
+      "name": "Slickshot Show-Off",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 3
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 2
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 4
+    },
+    {
+      "name": "Meltdown",
+      "count": 1
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Ending",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 1
+    },
+    {
+      "name": "Unholy Heat",
+      "count": 2
+    },
+    {
+      "name": "Wear / Tear",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "22fd2fea29a9fc1d",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 33,
+      "U": 8,
+      "G": 4
+    },
+    "sourceCounts": {
+      "R": 9,
+      "U": 6,
+      "W": 1
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Scalding Tarn",
+        "count": 4
+      },
+      {
+        "name": "Steam Vents",
+        "count": 3
+      },
+      {
+        "name": "Wooded Foothills",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Cori-Steel Cutter"
+}

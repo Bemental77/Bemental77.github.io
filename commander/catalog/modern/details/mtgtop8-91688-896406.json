@@ -1,0 +1,270 @@
+{
+  "id": "mtgtop8-91688-896406",
+  "format": "modern",
+  "name": "Grixis Control",
+  "archetype": "Grixis Control",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Blood Crypt",
+    "Bloodstained Mire",
+    "Cling to Dust",
+    "Consign to Memory",
+    "Counterspell",
+    "Dress Down",
+    "Fatal Push",
+    "Fire Magic",
+    "Force of Negation",
+    "Hidetsugu Consumes All",
+    "Island",
+    "Kaito, Bane of Nightmares",
+    "Meltdown",
+    "Mishra's Bauble",
+    "Mystical Dispute",
+    "Polluted Delta",
+    "Preordain",
+    "Psychic Frog",
+    "Pyroclasm",
+    "Quantum Riddler",
+    "Ragavan, Nimble Pilferer",
+    "Scalding Tarn",
+    "Sink into Stupor",
+    "Spell Snare",
+    "Spirebluff Canal",
+    "Steam Vents",
+    "Stern Scolding",
+    "Strategic Betrayal",
+    "Subtlety",
+    "Swamp",
+    "Tamiyo, Inquisitive Student",
+    "Thundering Falls",
+    "Undercity Sewers",
+    "Unholy Heat",
+    "Vandalblast",
+    "Watery Grave"
+  ],
+  "event": "$2k RCQ @ Game Grid (Lehi, UT)",
+  "date": "2026-10-04",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91688&d=896406&f=MO",
+  "mainboard": [
+    {
+      "name": "Blood Crypt",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 2
+    },
+    {
+      "name": "Cling to Dust",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 3
+    },
+    {
+      "name": "Dress Down",
+      "count": 1
+    },
+    {
+      "name": "Fatal Push",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Kaito, Bane of Nightmares",
+      "count": 1
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 3
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 4
+    },
+    {
+      "name": "Preordain",
+      "count": 4
+    },
+    {
+      "name": "Psychic Frog",
+      "count": 4
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 3
+    },
+    {
+      "name": "Ragavan, Nimble Pilferer",
+      "count": 2
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 3
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 1
+    },
+    {
+      "name": "Spell Snare",
+      "count": 1
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 1
+    },
+    {
+      "name": "Steam Vents",
+      "count": 1
+    },
+    {
+      "name": "Stern Scolding",
+      "count": 1
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 1
+    },
+    {
+      "name": "Subtlety",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo, Inquisitive Student",
+      "count": 3
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Unholy Heat",
+      "count": 4
+    },
+    {
+      "name": "Watery Grave",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 4
+    },
+    {
+      "name": "Dress Down",
+      "count": 1
+    },
+    {
+      "name": "Fire Magic",
+      "count": 1
+    },
+    {
+      "name": "Hidetsugu Consumes All",
+      "count": 1
+    },
+    {
+      "name": "Kaito, Bane of Nightmares",
+      "count": 1
+    },
+    {
+      "name": "Meltdown",
+      "count": 1
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 2
+    },
+    {
+      "name": "Pyroclasm",
+      "count": 1
+    },
+    {
+      "name": "Spell Snare",
+      "count": 1
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 1
+    },
+    {
+      "name": "Vandalblast",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "d95db5993b5e5bb0",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 8,
+      "U": 45,
+      "R": 6
+    },
+    "sourceCounts": {
+      "B": 5,
+      "R": 4,
+      "U": 7
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Polluted Delta",
+        "count": 4
+      },
+      {
+        "name": "Scalding Tarn",
+        "count": 3
+      },
+      {
+        "name": "Bloodstained Mire",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 29,
+      "totalCardCount": 29,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Quantum Riddler"
+}

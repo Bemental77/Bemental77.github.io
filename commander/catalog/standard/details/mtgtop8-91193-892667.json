@@ -1,0 +1,222 @@
+{
+  "id": "mtgtop8-91193-892667",
+  "format": "standard",
+  "name": "Boros Dwarves",
+  "archetype": "Boros Dwarves",
+  "colors": [
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Basilisk Collar",
+    "Bofur, Reliable Guardian",
+    "Boros Charm",
+    "Cavern of Souls",
+    "Chainsaw",
+    "Doc Ock's Tentacles",
+    "Dragonfire Blade",
+    "Dwalin, Weaponmaster",
+    "Dwarven Mauler",
+    "Dáin's Company",
+    "Erode",
+    "Giott, King of the Dwarves",
+    "Inspiring Vantage",
+    "Kellan, the Fae-Blooded",
+    "Kíli the Resourceful",
+    "Lavaspur Boots",
+    "Leyline Axe",
+    "Mountain",
+    "Multiversal Passage",
+    "Plains",
+    "Rest in Peace",
+    "Sacred Foundry",
+    "Samurai's Katana",
+    "Shardmage's Rescue",
+    "Shattered Acolyte",
+    "Sheltered by Ghosts",
+    "Skateboard",
+    "Sunbillow Verge",
+    "The Lonely Mountain",
+    "Thorin, Mountain-king"
+  ],
+  "event": "RCQ @ Mox Boarding House (Portland, OR)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91193&d=892667&f=ST",
+  "mainboard": [
+    {
+      "name": "Basilisk Collar",
+      "count": 1
+    },
+    {
+      "name": "Boros Charm",
+      "count": 2
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 3
+    },
+    {
+      "name": "Chainsaw",
+      "count": 1
+    },
+    {
+      "name": "Dáin's Company",
+      "count": 4
+    },
+    {
+      "name": "Doc Ock's Tentacles",
+      "count": 1
+    },
+    {
+      "name": "Dragonfire Blade",
+      "count": 4
+    },
+    {
+      "name": "Dwalin, Weaponmaster",
+      "count": 2
+    },
+    {
+      "name": "Dwarven Mauler",
+      "count": 4
+    },
+    {
+      "name": "Giott, King of the Dwarves",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Vantage",
+      "count": 4
+    },
+    {
+      "name": "Kellan, the Fae-Blooded",
+      "count": 1
+    },
+    {
+      "name": "Kíli the Resourceful",
+      "count": 4
+    },
+    {
+      "name": "Lavaspur Boots",
+      "count": 3
+    },
+    {
+      "name": "Leyline Axe",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 4
+    },
+    {
+      "name": "Samurai's Katana",
+      "count": 1
+    },
+    {
+      "name": "Skateboard",
+      "count": 1
+    },
+    {
+      "name": "Sunbillow Verge",
+      "count": 4
+    },
+    {
+      "name": "The Lonely Mountain",
+      "count": 4
+    },
+    {
+      "name": "Thorin, Mountain-king",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Bofur, Reliable Guardian",
+      "count": 2
+    },
+    {
+      "name": "Chainsaw",
+      "count": 1
+    },
+    {
+      "name": "Erode",
+      "count": 2
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 4
+    },
+    {
+      "name": "Shardmage's Rescue",
+      "count": 2
+    },
+    {
+      "name": "Shattered Acolyte",
+      "count": 2
+    },
+    {
+      "name": "Sheltered by Ghosts",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "39b7882fc1565a70",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 20,
+      "W": 14
+    },
+    "sourceCounts": {
+      "R": 17,
+      "W": 13
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Inspiring Vantage",
+        "count": 4
+      },
+      {
+        "name": "Sacred Foundry",
+        "count": 4
+      },
+      {
+        "name": "Sunbillow Verge",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Leyline Axe"
+}

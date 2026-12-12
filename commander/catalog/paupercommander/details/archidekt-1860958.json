@@ -1,0 +1,440 @@
+{
+  "id": "archidekt-1860958",
+  "format": "paupercommander",
+  "name": "Hit me!",
+  "archetype": "Hit me!",
+  "colors": [
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Adamant Will",
+    "Ajani's Presence",
+    "Beaming Defiance",
+    "Benevolent Blessing",
+    "Blacksmith's Skill",
+    "Blessed Hippogriff",
+    "Brass Knuckles",
+    "Candy Trail",
+    "Ceremonial Knife",
+    "Cosmium Blast",
+    "Crossbow Infantry",
+    "D'Avenant Archer",
+    "D'Avenant Healer",
+    "Darksteel Pendant",
+    "Dawn Charm",
+    "Deadly Riposte",
+    "Death Ward",
+    "Desert",
+    "Disenchant",
+    "Divine Arrow",
+    "Dog Umbra",
+    "Dragon's Presence",
+    "Ephemeral Shields",
+    "Explorer's Scope",
+    "Family Reunion",
+    "Fear of Surveillance",
+    "Flaming Fist",
+    "Forge of Heroes",
+    "Generous Gift",
+    "Gideon's Reproach",
+    "Gideon's Sacrifice",
+    "Grapeshot Catapult",
+    "Gravel Slinger",
+    "Guilty Conscience",
+    "Haunted Cloak",
+    "Haunted Fengraf",
+    "Heavy Ballista",
+    "Howling Golem",
+    "Idyllic Grange",
+    "Impeccable Timing",
+    "Introduction to Prophecy",
+    "Iron Verdict",
+    "Kellan's Lightblades",
+    "Kjeldoran Javelineer",
+    "Lapse of Certainty",
+    "Lens Flare",
+    "Loran's Escape",
+    "Mana Tithe",
+    "Martyrdom",
+    "Opal Palace",
+    "Palace Sentinels",
+    "Piercing Light",
+    "Plains",
+    "Quicksand",
+    "Reprisal",
+    "Righteous Blow",
+    "Sandblast",
+    "Sky Crier",
+    "Skyblinder Staff",
+    "Slash of Talons",
+    "Sonar Strike",
+    "Staunch Throneguard",
+    "Stormwild Capridor",
+    "Summary Judgment",
+    "Sunscorched Desert",
+    "Survival Cache",
+    "Take Up the Shield",
+    "Thraben Charm",
+    "Vanguard Seraph",
+    "Wanderer's Intervention",
+    "You Hear Something on Watch",
+    "Your Temple Is Under Attack",
+    "Zealot il-Vec"
+  ],
+  "event": "Archidekt",
+  "date": "2025-08-31",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/1860958",
+  "mainboard": [
+    {
+      "name": "Adamant Will",
+      "count": 1
+    },
+    {
+      "name": "Ajani's Presence",
+      "count": 1
+    },
+    {
+      "name": "Beaming Defiance",
+      "count": 1
+    },
+    {
+      "name": "Benevolent Blessing",
+      "count": 1
+    },
+    {
+      "name": "Blacksmith's Skill",
+      "count": 1
+    },
+    {
+      "name": "Blessed Hippogriff",
+      "count": 1
+    },
+    {
+      "name": "Brass Knuckles",
+      "count": 1
+    },
+    {
+      "name": "Candy Trail",
+      "count": 1
+    },
+    {
+      "name": "Ceremonial Knife",
+      "count": 1
+    },
+    {
+      "name": "Cosmium Blast",
+      "count": 1
+    },
+    {
+      "name": "Crossbow Infantry",
+      "count": 1
+    },
+    {
+      "name": "D'Avenant Archer",
+      "count": 1
+    },
+    {
+      "name": "D'Avenant Healer",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Pendant",
+      "count": 1
+    },
+    {
+      "name": "Dawn Charm",
+      "count": 1
+    },
+    {
+      "name": "Deadly Riposte",
+      "count": 1
+    },
+    {
+      "name": "Death Ward",
+      "count": 1
+    },
+    {
+      "name": "Desert",
+      "count": 1
+    },
+    {
+      "name": "Disenchant",
+      "count": 1
+    },
+    {
+      "name": "Divine Arrow",
+      "count": 1
+    },
+    {
+      "name": "Dog Umbra",
+      "count": 1
+    },
+    {
+      "name": "Dragon's Presence",
+      "count": 1
+    },
+    {
+      "name": "Ephemeral Shields",
+      "count": 1
+    },
+    {
+      "name": "Explorer's Scope",
+      "count": 1
+    },
+    {
+      "name": "Family Reunion",
+      "count": 1
+    },
+    {
+      "name": "Fear of Surveillance",
+      "count": 1
+    },
+    {
+      "name": "Flaming Fist",
+      "count": 1
+    },
+    {
+      "name": "Forge of Heroes",
+      "count": 1
+    },
+    {
+      "name": "Generous Gift",
+      "count": 1
+    },
+    {
+      "name": "Gideon's Reproach",
+      "count": 1
+    },
+    {
+      "name": "Gideon's Sacrifice",
+      "count": 1
+    },
+    {
+      "name": "Grapeshot Catapult",
+      "count": 1
+    },
+    {
+      "name": "Gravel Slinger",
+      "count": 1
+    },
+    {
+      "name": "Guilty Conscience",
+      "count": 1
+    },
+    {
+      "name": "Haunted Cloak",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Heavy Ballista",
+      "count": 1
+    },
+    {
+      "name": "Howling Golem",
+      "count": 1
+    },
+    {
+      "name": "Idyllic Grange",
+      "count": 1
+    },
+    {
+      "name": "Impeccable Timing",
+      "count": 1
+    },
+    {
+      "name": "Introduction to Prophecy",
+      "count": 1
+    },
+    {
+      "name": "Iron Verdict",
+      "count": 1
+    },
+    {
+      "name": "Kellan's Lightblades",
+      "count": 1
+    },
+    {
+      "name": "Kjeldoran Javelineer",
+      "count": 1
+    },
+    {
+      "name": "Lapse of Certainty",
+      "count": 1
+    },
+    {
+      "name": "Lens Flare",
+      "count": 1
+    },
+    {
+      "name": "Loran's Escape",
+      "count": 1
+    },
+    {
+      "name": "Mana Tithe",
+      "count": 1
+    },
+    {
+      "name": "Martyrdom",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Palace Sentinels",
+      "count": 1
+    },
+    {
+      "name": "Piercing Light",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 28
+    },
+    {
+      "name": "Quicksand",
+      "count": 1
+    },
+    {
+      "name": "Reprisal",
+      "count": 1
+    },
+    {
+      "name": "Righteous Blow",
+      "count": 1
+    },
+    {
+      "name": "Sandblast",
+      "count": 1
+    },
+    {
+      "name": "Sky Crier",
+      "count": 1
+    },
+    {
+      "name": "Skyblinder Staff",
+      "count": 1
+    },
+    {
+      "name": "Slash of Talons",
+      "count": 1
+    },
+    {
+      "name": "Sonar Strike",
+      "count": 1
+    },
+    {
+      "name": "Staunch Throneguard",
+      "count": 1
+    },
+    {
+      "name": "Summary Judgment",
+      "count": 1
+    },
+    {
+      "name": "Sunscorched Desert",
+      "count": 1
+    },
+    {
+      "name": "Survival Cache",
+      "count": 1
+    },
+    {
+      "name": "Take Up the Shield",
+      "count": 1
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 1
+    },
+    {
+      "name": "Vanguard Seraph",
+      "count": 1
+    },
+    {
+      "name": "Wanderer's Intervention",
+      "count": 1
+    },
+    {
+      "name": "You Hear Something on Watch",
+      "count": 1
+    },
+    {
+      "name": "Your Temple Is Under Attack",
+      "count": 1
+    },
+    {
+      "name": "Zealot il-Vec",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Stormwild Capridor",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "+1/+1 Counters",
+    "Budget",
+    "Casual",
+    "Commander Matters",
+    "Pingers",
+    "Self-Damage",
+    "Voltron",
+    "by Jho_on"
+  ],
+  "hash": "ee7d92538e43ff82",
+  "viewCount": 1992,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 56
+    },
+    "sourceCounts": {
+      "C": 5,
+      "W": 29
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 28
+      },
+      {
+        "name": "Desert",
+        "count": 1
+      },
+      {
+        "name": "Forge of Heroes",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 72,
+      "totalCardCount": 72,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lens Flare"
+}

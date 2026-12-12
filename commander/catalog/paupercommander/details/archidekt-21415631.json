@@ -1,0 +1,454 @@
+{
+  "id": "archidekt-21415631",
+  "format": "paupercommander",
+  "name": "Definitely not a Turtle",
+  "archetype": "Definitely not a Turtle",
+  "colors": [
+    "C"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Adventuring Gear",
+    "Alchemist's Vial",
+    "Aradara Express",
+    "Armillary Sphere",
+    "Ash Barrens",
+    "Ashnod's Altar",
+    "Campus Guide",
+    "Candy Trail",
+    "Cathar's Shield",
+    "Changeling Wayfinder",
+    "Cliffhaven Kitesail",
+    "Cloak of the Bat",
+    "Cradle of the Accursed",
+    "Crumbling Vestige",
+    "Cultist's Staff",
+    "Darksteel Axe",
+    "Definitely Not a Turtle",
+    "Dramatist's Puppet",
+    "Eldrazi Devastator",
+    "Embermouth Sentinel",
+    "Filigree Crawler",
+    "Firdoch Core",
+    "Fleetfeather Sandals",
+    "Forge of Heroes",
+    "Gingerbrute",
+    "Graven Abomination",
+    "Guardian Automaton",
+    "Haunted Fengraf",
+    "Hedron Blade",
+    "Hedron Crawler",
+    "Hidden Grotto",
+    "Holdout Settlement",
+    "Iron Apprentice",
+    "Jousting Lance",
+    "Juggernaut",
+    "Keeper of the Lens",
+    "Lunatic Pandora",
+    "Luxa River Shrine",
+    "Maelstrom Colossus",
+    "Marauder's Axe",
+    "Mechanical Glider",
+    "Mind Stone",
+    "Mobile Garrison",
+    "News Helicopter",
+    "Night Market Guard",
+    "Ninja's Kunai",
+    "Painted Bluffs",
+    "Papercraft Decoy",
+    "Paragon of Modernity",
+    "Pilgrim's Eye",
+    "Prying Blade",
+    "Quick-Draw Katana",
+    "Radiant Fountain",
+    "Scaretiller",
+    "Scour from Existence",
+    "Scrap Compactor",
+    "Seer's Lantern",
+    "Shardless Outlander",
+    "Short Sword",
+    "Silver Deputy",
+    "Skittering Surveyor",
+    "Sparring Construct",
+    "Stalactite Dagger",
+    "Sunscorched Desert",
+    "Swiftgear Drake",
+    "Thought Vessel",
+    "Traveler's Amulet",
+    "Tyrant's Machine",
+    "Ulamog's Crusher",
+    "Warden of Geometries",
+    "Wastes",
+    "Whispersilk Cloak",
+    "Wings of Hubris",
+    "Workshop Assistant",
+    "World Map",
+    "Wreck Remover"
+  ],
+  "event": "Archidekt",
+  "date": "2026-04-07",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/21415631",
+  "mainboard": [
+    {
+      "name": "Adventuring Gear",
+      "count": 1
+    },
+    {
+      "name": "Alchemist's Vial",
+      "count": 1
+    },
+    {
+      "name": "Aradara Express",
+      "count": 1
+    },
+    {
+      "name": "Armillary Sphere",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Ashnod's Altar",
+      "count": 1
+    },
+    {
+      "name": "Campus Guide",
+      "count": 1
+    },
+    {
+      "name": "Candy Trail",
+      "count": 1
+    },
+    {
+      "name": "Cathar's Shield",
+      "count": 1
+    },
+    {
+      "name": "Changeling Wayfinder",
+      "count": 1
+    },
+    {
+      "name": "Cliffhaven Kitesail",
+      "count": 1
+    },
+    {
+      "name": "Cloak of the Bat",
+      "count": 1
+    },
+    {
+      "name": "Cradle of the Accursed",
+      "count": 1
+    },
+    {
+      "name": "Crumbling Vestige",
+      "count": 1
+    },
+    {
+      "name": "Cultist's Staff",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Axe",
+      "count": 1
+    },
+    {
+      "name": "Dramatist's Puppet",
+      "count": 1
+    },
+    {
+      "name": "Eldrazi Devastator",
+      "count": 1
+    },
+    {
+      "name": "Embermouth Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Filigree Crawler",
+      "count": 1
+    },
+    {
+      "name": "Firdoch Core",
+      "count": 1
+    },
+    {
+      "name": "Fleetfeather Sandals",
+      "count": 1
+    },
+    {
+      "name": "Forge of Heroes",
+      "count": 1
+    },
+    {
+      "name": "Gingerbrute",
+      "count": 1
+    },
+    {
+      "name": "Graven Abomination",
+      "count": 1
+    },
+    {
+      "name": "Guardian Automaton",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Hedron Blade",
+      "count": 1
+    },
+    {
+      "name": "Hedron Crawler",
+      "count": 1
+    },
+    {
+      "name": "Hidden Grotto",
+      "count": 1
+    },
+    {
+      "name": "Holdout Settlement",
+      "count": 1
+    },
+    {
+      "name": "Iron Apprentice",
+      "count": 1
+    },
+    {
+      "name": "Jousting Lance",
+      "count": 1
+    },
+    {
+      "name": "Juggernaut",
+      "count": 1
+    },
+    {
+      "name": "Keeper of the Lens",
+      "count": 1
+    },
+    {
+      "name": "Lunatic Pandora",
+      "count": 1
+    },
+    {
+      "name": "Luxa River Shrine",
+      "count": 1
+    },
+    {
+      "name": "Maelstrom Colossus",
+      "count": 1
+    },
+    {
+      "name": "Marauder's Axe",
+      "count": 1
+    },
+    {
+      "name": "Mechanical Glider",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mobile Garrison",
+      "count": 1
+    },
+    {
+      "name": "News Helicopter",
+      "count": 1
+    },
+    {
+      "name": "Night Market Guard",
+      "count": 1
+    },
+    {
+      "name": "Ninja's Kunai",
+      "count": 1
+    },
+    {
+      "name": "Painted Bluffs",
+      "count": 1
+    },
+    {
+      "name": "Papercraft Decoy",
+      "count": 1
+    },
+    {
+      "name": "Paragon of Modernity",
+      "count": 1
+    },
+    {
+      "name": "Pilgrim's Eye",
+      "count": 1
+    },
+    {
+      "name": "Prying Blade",
+      "count": 1
+    },
+    {
+      "name": "Quick-Draw Katana",
+      "count": 1
+    },
+    {
+      "name": "Radiant Fountain",
+      "count": 1
+    },
+    {
+      "name": "Scaretiller",
+      "count": 1
+    },
+    {
+      "name": "Scour from Existence",
+      "count": 1
+    },
+    {
+      "name": "Scrap Compactor",
+      "count": 1
+    },
+    {
+      "name": "Seer's Lantern",
+      "count": 1
+    },
+    {
+      "name": "Shardless Outlander",
+      "count": 1
+    },
+    {
+      "name": "Short Sword",
+      "count": 1
+    },
+    {
+      "name": "Silver Deputy",
+      "count": 1
+    },
+    {
+      "name": "Skittering Surveyor",
+      "count": 1
+    },
+    {
+      "name": "Sparring Construct",
+      "count": 1
+    },
+    {
+      "name": "Stalactite Dagger",
+      "count": 1
+    },
+    {
+      "name": "Sunscorched Desert",
+      "count": 1
+    },
+    {
+      "name": "Swiftgear Drake",
+      "count": 1
+    },
+    {
+      "name": "Thought Vessel",
+      "count": 1
+    },
+    {
+      "name": "Traveler's Amulet",
+      "count": 1
+    },
+    {
+      "name": "Tyrant's Machine",
+      "count": 1
+    },
+    {
+      "name": "Ulamog's Crusher",
+      "count": 1
+    },
+    {
+      "name": "Warden of Geometries",
+      "count": 1
+    },
+    {
+      "name": "Wastes",
+      "count": 25
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Wings of Hubris",
+      "count": 1
+    },
+    {
+      "name": "Workshop Assistant",
+      "count": 1
+    },
+    {
+      "name": "World Map",
+      "count": 1
+    },
+    {
+      "name": "Wreck Remover",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Definitely Not a Turtle",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Aikido",
+    "Artifacts",
+    "Draw",
+    "Equipment",
+    "Exile",
+    "Landfall",
+    "Modified Creatures",
+    "Ninjas",
+    "Self-Destruct",
+    "by ThatKingCole"
+  ],
+  "hash": "a6803a35f41e9572",
+  "viewCount": 2034,
+  "manaProfile": {
+    "colors": [
+      "C"
+    ],
+    "pipCounts": {},
+    "sourceCounts": {
+      "C": 31
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Wastes",
+        "count": 25
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      },
+      {
+        "name": "Cradle of the Accursed",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 75,
+      "totalCardCount": 75,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Eldrazi Devastator"
+}

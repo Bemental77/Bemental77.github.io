@@ -1,0 +1,225 @@
+{
+  "id": "mtgtop8-91444-894494",
+  "format": "modern",
+  "name": "Ruby Storm",
+  "archetype": "Ruby Storm",
+  "colors": [
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Arid Mesa",
+    "Artist's Talent",
+    "Bloodstained Mire",
+    "Brotherhood's End",
+    "Commercial District",
+    "Desperate Ritual",
+    "Elegant Parlor",
+    "Empty the Warrens",
+    "Gemstone Caverns",
+    "Grapeshot",
+    "Hex Magic",
+    "Manamorphose",
+    "Mountain",
+    "Orim's Chant",
+    "Past in Flames",
+    "Prismatic Ending",
+    "Pyretic Ritual",
+    "Ral, Monsoon Mage",
+    "Reckless Impulse",
+    "Ruby Medallion",
+    "Sacred Foundry",
+    "Scalding Tarn",
+    "Sunbaked Canyon",
+    "Twinned Vision",
+    "Valakut Awakening",
+    "Wear / Tear",
+    "Wish",
+    "Wooded Foothills",
+    "Wrenn's Resolve"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "2026-09-30",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91444&d=894494&f=MO",
+  "mainboard": [
+    {
+      "name": "Arid Mesa",
+      "count": 3
+    },
+    {
+      "name": "Artist's Talent",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 2
+    },
+    {
+      "name": "Commercial District",
+      "count": 1
+    },
+    {
+      "name": "Desperate Ritual",
+      "count": 4
+    },
+    {
+      "name": "Elegant Parlor",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Hex Magic",
+      "count": 4
+    },
+    {
+      "name": "Manamorphose",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 4
+    },
+    {
+      "name": "Past in Flames",
+      "count": 3
+    },
+    {
+      "name": "Pyretic Ritual",
+      "count": 4
+    },
+    {
+      "name": "Ral, Monsoon Mage",
+      "count": 4
+    },
+    {
+      "name": "Reckless Impulse",
+      "count": 4
+    },
+    {
+      "name": "Ruby Medallion",
+      "count": 4
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 2
+    },
+    {
+      "name": "Sunbaked Canyon",
+      "count": 1
+    },
+    {
+      "name": "Twinned Vision",
+      "count": 2
+    },
+    {
+      "name": "Valakut Awakening",
+      "count": 2
+    },
+    {
+      "name": "Wish",
+      "count": 2
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 2
+    },
+    {
+      "name": "Wrenn's Resolve",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Brotherhood's End",
+      "count": 1
+    },
+    {
+      "name": "Empty the Warrens",
+      "count": 1
+    },
+    {
+      "name": "Grapeshot",
+      "count": 1
+    },
+    {
+      "name": "Orim's Chant",
+      "count": 4
+    },
+    {
+      "name": "Past in Flames",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Ending",
+      "count": 4
+    },
+    {
+      "name": "Wear / Tear",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "05682810e763f545",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 38,
+      "G": 4,
+      "U": 2
+    },
+    "sourceCounts": {
+      "G": 1,
+      "R": 8,
+      "W": 3
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 4
+      },
+      {
+        "name": "Arid Mesa",
+        "count": 3
+      },
+      {
+        "name": "Bloodstained Mire",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Past in Flames"
+}

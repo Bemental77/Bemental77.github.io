@@ -1,0 +1,487 @@
+{
+  "id": "archidekt-14741381",
+  "format": "paupercommander",
+  "name": "Tannuk, Memorial Ensign",
+  "archetype": "Tannuk, Memorial Ensign",
+  "colors": [
+    "C",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Annoyed Altisaur",
+    "Avenging Hunter",
+    "Balamb T-Rexaur",
+    "Boarding Party",
+    "Bramble Wurm",
+    "Breath Weapon",
+    "Cabaretti Courtyard",
+    "Command Tower",
+    "Crimson Fleet Commodore",
+    "Crop Rotation",
+    "Cultivate",
+    "Demand Answers",
+    "Eldrazi Devastator",
+    "Elfsworn Giant",
+    "Entourage of Trest",
+    "Escape Tunnel",
+    "Evolving Wilds",
+    "Farhaven Elf",
+    "Farseek",
+    "Fiery Cannonade",
+    "Forest",
+    "Generous Ent",
+    "Glimpse the Impossible",
+    "Grazing Gladehart",
+    "Greater Tanuki",
+    "Gruul Turf",
+    "Harrow",
+    "Hickory Woodlot",
+    "Hidden Nursery",
+    "Highland Forest",
+    "Highway Robbery",
+    "Icecave Crasher",
+    "Kazandu Stomper",
+    "Khalni Garden",
+    "Khalni Heart Expedition",
+    "Kodama's Reach",
+    "Krosan Tusker",
+    "Lavafume Invoker",
+    "Lightning Bolt",
+    "Makindi Sliderunner",
+    "Mountain",
+    "Nature's Lore",
+    "Nyxborn Hydra",
+    "Oliphaunt",
+    "Promising Vein",
+    "Rampant Growth",
+    "Raze the Effigy",
+    "Reckless Impulse",
+    "Riveteers Overlook",
+    "Rolling Thunder",
+    "Rugged Highlands",
+    "Sabotender",
+    "Sagu Wildling",
+    "Sakura-Tribe Elder",
+    "Sandstone Needle",
+    "Search for Tomorrow",
+    "Seismic Monstrosaur",
+    "Shire Terrace",
+    "Siege Smash",
+    "Skyshroud Claim",
+    "Slagwoods Bridge",
+    "Slavering Branchsnapper",
+    "Smash to Dust",
+    "Spitfire Lagac",
+    "Sporemound",
+    "Springbloom Druid",
+    "Suplex",
+    "Tannuk, Memorial Ensign",
+    "Terramorphic Expanse",
+    "Territorial Scythecat",
+    "The Hunter Maze",
+    "Three Visits",
+    "Timberland Ancient",
+    "Topiary Panther",
+    "Ulamog's Crusher",
+    "Valakut Invoker",
+    "Valley Rannet",
+    "Walker of the Grove",
+    "Welder Automaton",
+    "Wood Elves",
+    "Wooded Ridgeline",
+    "Wrenn's Resolve"
+  ],
+  "event": "Archidekt",
+  "date": "2025-08-25",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/14741381",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Annoyed Altisaur",
+      "count": 1
+    },
+    {
+      "name": "Avenging Hunter",
+      "count": 1
+    },
+    {
+      "name": "Balamb T-Rexaur",
+      "count": 1
+    },
+    {
+      "name": "Boarding Party",
+      "count": 1
+    },
+    {
+      "name": "Bramble Wurm",
+      "count": 1
+    },
+    {
+      "name": "Breath Weapon",
+      "count": 1
+    },
+    {
+      "name": "Cabaretti Courtyard",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Crimson Fleet Commodore",
+      "count": 1
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Demand Answers",
+      "count": 1
+    },
+    {
+      "name": "Eldrazi Devastator",
+      "count": 1
+    },
+    {
+      "name": "Elfsworn Giant",
+      "count": 1
+    },
+    {
+      "name": "Entourage of Trest",
+      "count": 1
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Farhaven Elf",
+      "count": 1
+    },
+    {
+      "name": "Farseek",
+      "count": 1
+    },
+    {
+      "name": "Fiery Cannonade",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 12
+    },
+    {
+      "name": "Generous Ent",
+      "count": 1
+    },
+    {
+      "name": "Glimpse the Impossible",
+      "count": 1
+    },
+    {
+      "name": "Grazing Gladehart",
+      "count": 1
+    },
+    {
+      "name": "Greater Tanuki",
+      "count": 1
+    },
+    {
+      "name": "Gruul Turf",
+      "count": 1
+    },
+    {
+      "name": "Harrow",
+      "count": 1
+    },
+    {
+      "name": "Hickory Woodlot",
+      "count": 1
+    },
+    {
+      "name": "Hidden Nursery",
+      "count": 1
+    },
+    {
+      "name": "Highland Forest",
+      "count": 1
+    },
+    {
+      "name": "Highway Robbery",
+      "count": 1
+    },
+    {
+      "name": "Icecave Crasher",
+      "count": 1
+    },
+    {
+      "name": "Kazandu Stomper",
+      "count": 1
+    },
+    {
+      "name": "Khalni Garden",
+      "count": 1
+    },
+    {
+      "name": "Khalni Heart Expedition",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Krosan Tusker",
+      "count": 1
+    },
+    {
+      "name": "Lavafume Invoker",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Makindi Sliderunner",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 7
+    },
+    {
+      "name": "Nature's Lore",
+      "count": 1
+    },
+    {
+      "name": "Nyxborn Hydra",
+      "count": 1
+    },
+    {
+      "name": "Oliphaunt",
+      "count": 1
+    },
+    {
+      "name": "Promising Vein",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Raze the Effigy",
+      "count": 1
+    },
+    {
+      "name": "Reckless Impulse",
+      "count": 1
+    },
+    {
+      "name": "Riveteers Overlook",
+      "count": 1
+    },
+    {
+      "name": "Rolling Thunder",
+      "count": 1
+    },
+    {
+      "name": "Rugged Highlands",
+      "count": 1
+    },
+    {
+      "name": "Sabotender",
+      "count": 1
+    },
+    {
+      "name": "Sagu Wildling",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Sandstone Needle",
+      "count": 1
+    },
+    {
+      "name": "Search for Tomorrow",
+      "count": 1
+    },
+    {
+      "name": "Seismic Monstrosaur",
+      "count": 1
+    },
+    {
+      "name": "Shire Terrace",
+      "count": 1
+    },
+    {
+      "name": "Siege Smash",
+      "count": 1
+    },
+    {
+      "name": "Skyshroud Claim",
+      "count": 1
+    },
+    {
+      "name": "Slagwoods Bridge",
+      "count": 1
+    },
+    {
+      "name": "Slavering Branchsnapper",
+      "count": 1
+    },
+    {
+      "name": "Smash to Dust",
+      "count": 1
+    },
+    {
+      "name": "Spitfire Lagac",
+      "count": 1
+    },
+    {
+      "name": "Sporemound",
+      "count": 1
+    },
+    {
+      "name": "Springbloom Druid",
+      "count": 1
+    },
+    {
+      "name": "Suplex",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Territorial Scythecat",
+      "count": 1
+    },
+    {
+      "name": "The Hunter Maze",
+      "count": 1
+    },
+    {
+      "name": "Three Visits",
+      "count": 1
+    },
+    {
+      "name": "Timberland Ancient",
+      "count": 1
+    },
+    {
+      "name": "Topiary Panther",
+      "count": 1
+    },
+    {
+      "name": "Ulamog's Crusher",
+      "count": 1
+    },
+    {
+      "name": "Valakut Invoker",
+      "count": 1
+    },
+    {
+      "name": "Valley Rannet",
+      "count": 1
+    },
+    {
+      "name": "Walker of the Grove",
+      "count": 1
+    },
+    {
+      "name": "Welder Automaton",
+      "count": 1
+    },
+    {
+      "name": "Wood Elves",
+      "count": 1
+    },
+    {
+      "name": "Wooded Ridgeline",
+      "count": 1
+    },
+    {
+      "name": "Wrenn's Resolve",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Tannuk, Memorial Ensign",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by marielthemousecat"
+  ],
+  "hash": "c90c699a89a69a58",
+  "viewCount": 1002,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 26,
+      "G": 47
+    },
+    "sourceCounts": {
+      "G": 21,
+      "R": 13,
+      "C": 2
+    },
+    "landCount": 37,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 12
+      },
+      {
+        "name": "Mountain",
+        "count": 7
+      },
+      {
+        "name": "Cabaretti Courtyard",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 82,
+      "totalCardCount": 82,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Eldrazi Devastator"
+}

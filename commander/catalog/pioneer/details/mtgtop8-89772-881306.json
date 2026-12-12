@@ -1,0 +1,207 @@
+{
+  "id": "mtgtop8-89772-881306",
+  "format": "pioneer",
+  "name": "Greasefang Parhelion",
+  "archetype": "Greasefang Parhelion",
+  "colors": [
+    "B",
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Bleachbone Verge",
+    "Brightclimb Pathway",
+    "Concealed Courtyard",
+    "Damping Sphere",
+    "Duress",
+    "Eiganjo, Seat of the Empire",
+    "Fatal Push",
+    "Fleeting Spirit",
+    "Geier Reach Sanitarium",
+    "Godless Shrine",
+    "Greasefang, Okiba Boss",
+    "Guardian of New Benalia",
+    "High Noon",
+    "Iron-Shield Elf",
+    "Leyline of Sanctity",
+    "Leyline of the Void",
+    "Lively Dirge",
+    "Monument to Endurance",
+    "Parhelion II",
+    "Plains",
+    "Shadowy Backstreet",
+    "Sheltered by Ghosts",
+    "Swamp",
+    "The Mycosynth Gardens",
+    "Thoughtseize",
+    "Urborg, Tomb of Yawgmoth",
+    "Vanishing Verse"
+  ],
+  "event": "Yaroslavl Event @ Yaroslavl MTG (Russia)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89772&d=881306&f=PI",
+  "mainboard": [
+    {
+      "name": "Bleachbone Verge",
+      "count": 2
+    },
+    {
+      "name": "Brightclimb Pathway",
+      "count": 3
+    },
+    {
+      "name": "Concealed Courtyard",
+      "count": 4
+    },
+    {
+      "name": "Eiganjo, Seat of the Empire",
+      "count": 1
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Fleeting Spirit",
+      "count": 4
+    },
+    {
+      "name": "Geier Reach Sanitarium",
+      "count": 1
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 4
+    },
+    {
+      "name": "Greasefang, Okiba Boss",
+      "count": 4
+    },
+    {
+      "name": "Guardian of New Benalia",
+      "count": 3
+    },
+    {
+      "name": "Iron-Shield Elf",
+      "count": 4
+    },
+    {
+      "name": "Lively Dirge",
+      "count": 1
+    },
+    {
+      "name": "Monument to Endurance",
+      "count": 4
+    },
+    {
+      "name": "Parhelion II",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Shadowy Backstreet",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "The Mycosynth Gardens",
+      "count": 4
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Urborg, Tomb of Yawgmoth",
+      "count": 1
+    },
+    {
+      "name": "Vanishing Verse",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Damping Sphere",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "High Noon",
+      "count": 3
+    },
+    {
+      "name": "Leyline of Sanctity",
+      "count": 2
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 4
+    },
+    {
+      "name": "Sheltered by Ghosts",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "04503f4b7cd162cb",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 21,
+      "W": 23
+    },
+    "sourceCounts": {
+      "B": 17,
+      "W": 17,
+      "C": 1
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "B",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Concealed Courtyard",
+        "count": 4
+      },
+      {
+        "name": "Godless Shrine",
+        "count": 4
+      },
+      {
+        "name": "The Mycosynth Gardens",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Parhelion II"
+}

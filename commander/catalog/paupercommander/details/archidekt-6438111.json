@@ -1,0 +1,414 @@
+{
+  "id": "archidekt-6438111",
+  "format": "paupercommander",
+  "name": "Permafrost",
+  "archetype": "Permafrost",
+  "colors": [
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abominable Treefolk",
+    "Amass the Components",
+    "Arcane Denial",
+    "Arcane Signet",
+    "Armillary Sphere",
+    "Attune with Aether",
+    "Beanstalk Wurm",
+    "Behold the Multiverse",
+    "Beneath the Sands",
+    "Beorn, Reluctant Host",
+    "Broken Bond",
+    "Bushwhack",
+    "Cancel",
+    "Commander's Sphere",
+    "Counterspell",
+    "Cultivate",
+    "Cycle of Renewal",
+    "Deliberate",
+    "Didn't Say Please",
+    "Dream Fracture",
+    "Druid of the Emerald Grove",
+    "Eureka Moment",
+    "Explore",
+    "Far Wanderings",
+    "Fertilid",
+    "Font of Fertility",
+    "Foresee",
+    "Fountainport Bell",
+    "Greater Tanuki",
+    "Grow from the Ashes",
+    "H.E.R.B.I.E. Scout Unit",
+    "Heaped Harvest",
+    "Kodama's Reach",
+    "Krosan Tusker",
+    "Lantern of Revealing",
+    "Llanowar Scout",
+    "Many Partings",
+    "Map the Wastes",
+    "Natural Connection",
+    "Ondu Giant",
+    "Plunder the Trollshaws",
+    "Preordain",
+    "Prishe's Wanderings",
+    "Rampant Growth",
+    "Return from the Wilds",
+    "Rime Tender",
+    "Roamer's Routine",
+    "Sagu Wildling",
+    "Sakura-Tribe Elder",
+    "Scale the Heights",
+    "Scaled Herbalist",
+    "Scour All Possibilities",
+    "Sculptor of Winter",
+    "Search for Tomorrow",
+    "Skyshroud Claim",
+    "Snow-Covered Forest",
+    "Snow-Covered Island",
+    "Soul's Might",
+    "Spell Rupture",
+    "Spider-Man, Brooklyn Visionary",
+    "Springbloom Druid",
+    "Studious First-Year",
+    "Tamiyo's Epiphany",
+    "Unwind",
+    "Viridian Emissary",
+    "Wanderer's Twig",
+    "Wayfarer's Bauble",
+    "World Map"
+  ],
+  "event": "Archidekt",
+  "date": "2026-09-17",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/6438111",
+  "mainboard": [
+    {
+      "name": "Amass the Components",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Armillary Sphere",
+      "count": 1
+    },
+    {
+      "name": "Attune with Aether",
+      "count": 1
+    },
+    {
+      "name": "Beanstalk Wurm",
+      "count": 1
+    },
+    {
+      "name": "Behold the Multiverse",
+      "count": 1
+    },
+    {
+      "name": "Beneath the Sands",
+      "count": 1
+    },
+    {
+      "name": "Beorn, Reluctant Host",
+      "count": 1
+    },
+    {
+      "name": "Broken Bond",
+      "count": 1
+    },
+    {
+      "name": "Bushwhack",
+      "count": 1
+    },
+    {
+      "name": "Cancel",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Cycle of Renewal",
+      "count": 1
+    },
+    {
+      "name": "Deliberate",
+      "count": 1
+    },
+    {
+      "name": "Didn't Say Please",
+      "count": 1
+    },
+    {
+      "name": "Dream Fracture",
+      "count": 1
+    },
+    {
+      "name": "Druid of the Emerald Grove",
+      "count": 1
+    },
+    {
+      "name": "Eureka Moment",
+      "count": 1
+    },
+    {
+      "name": "Explore",
+      "count": 1
+    },
+    {
+      "name": "Far Wanderings",
+      "count": 1
+    },
+    {
+      "name": "Fertilid",
+      "count": 1
+    },
+    {
+      "name": "Font of Fertility",
+      "count": 1
+    },
+    {
+      "name": "Foresee",
+      "count": 1
+    },
+    {
+      "name": "Fountainport Bell",
+      "count": 1
+    },
+    {
+      "name": "Greater Tanuki",
+      "count": 1
+    },
+    {
+      "name": "Grow from the Ashes",
+      "count": 1
+    },
+    {
+      "name": "H.E.R.B.I.E. Scout Unit",
+      "count": 1
+    },
+    {
+      "name": "Heaped Harvest",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Krosan Tusker",
+      "count": 1
+    },
+    {
+      "name": "Lantern of Revealing",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Scout",
+      "count": 1
+    },
+    {
+      "name": "Many Partings",
+      "count": 1
+    },
+    {
+      "name": "Map the Wastes",
+      "count": 1
+    },
+    {
+      "name": "Natural Connection",
+      "count": 1
+    },
+    {
+      "name": "Ondu Giant",
+      "count": 1
+    },
+    {
+      "name": "Plunder the Trollshaws",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Prishe's Wanderings",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Return from the Wilds",
+      "count": 1
+    },
+    {
+      "name": "Rime Tender",
+      "count": 1
+    },
+    {
+      "name": "Roamer's Routine",
+      "count": 1
+    },
+    {
+      "name": "Sagu Wildling",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Scale the Heights",
+      "count": 1
+    },
+    {
+      "name": "Scaled Herbalist",
+      "count": 1
+    },
+    {
+      "name": "Scour All Possibilities",
+      "count": 1
+    },
+    {
+      "name": "Sculptor of Winter",
+      "count": 1
+    },
+    {
+      "name": "Search for Tomorrow",
+      "count": 1
+    },
+    {
+      "name": "Skyshroud Claim",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Forest",
+      "count": 17
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 17
+    },
+    {
+      "name": "Soul's Might",
+      "count": 1
+    },
+    {
+      "name": "Spell Rupture",
+      "count": 1
+    },
+    {
+      "name": "Spider-Man, Brooklyn Visionary",
+      "count": 1
+    },
+    {
+      "name": "Springbloom Druid",
+      "count": 1
+    },
+    {
+      "name": "Studious First-Year",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Epiphany",
+      "count": 1
+    },
+    {
+      "name": "Unwind",
+      "count": 1
+    },
+    {
+      "name": "Viridian Emissary",
+      "count": 1
+    },
+    {
+      "name": "Wanderer's Twig",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "World Map",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Abominable Treefolk",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Aggro",
+    "Commander Matters",
+    "Draw",
+    "Lands Matter",
+    "Ramp",
+    "Scry",
+    "Snow",
+    "Voltron",
+    "by Mackunus"
+  ],
+  "hash": "cb35d40926858a67",
+  "viewCount": 1434,
+  "manaProfile": {
+    "colors": [
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 20,
+      "G": 47
+    },
+    "sourceCounts": {
+      "G": 17,
+      "U": 17
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "G",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Forest",
+        "count": 17
+      },
+      {
+        "name": "Snow-Covered Island",
+        "count": 17
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 67,
+      "totalCardCount": 67,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Krosan Tusker"
+}

@@ -1,0 +1,241 @@
+{
+  "id": "mtgtop8-91276-893197",
+  "format": "standard",
+  "name": "Naya Aggro",
+  "archetype": "Naya Aggro",
+  "colors": [
+    "G",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Bejeweled Warg",
+    "Break Out",
+    "Burst Lightning",
+    "Bushwhack",
+    "Defend the Rider",
+    "Fear of Missing Out",
+    "Fire Magic",
+    "Forest",
+    "Hushwood Verge",
+    "Keen-Eyed Curator",
+    "Leatherhead, Swamp Stalker",
+    "Mountain",
+    "Multiversal Passage",
+    "Nova Hellkite",
+    "Overprotect",
+    "Patchwork Beastie",
+    "Pick Your Poison",
+    "Practiced Offense",
+    "Primal Might",
+    "Rapid Rescue",
+    "Royal Treatment",
+    "Sacred Foundry",
+    "Scrapshooter",
+    "Seam Rip",
+    "Sheltered by Ghosts",
+    "Soul-Guide Lantern",
+    "Starting Town",
+    "Stomping Ground",
+    "Temple Garden",
+    "Tersa Lightshatter",
+    "Thornspire Verge",
+    "Violent Urge",
+    "Wildfire Wickerfolk"
+  ],
+  "event": "Ouroboroid x2 Competitive Event @ TC (Osaka, Japan)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91276&d=893197&f=ST",
+  "mainboard": [
+    {
+      "name": "Bejeweled Warg",
+      "count": 1
+    },
+    {
+      "name": "Break Out",
+      "count": 4
+    },
+    {
+      "name": "Burst Lightning",
+      "count": 2
+    },
+    {
+      "name": "Bushwhack",
+      "count": 1
+    },
+    {
+      "name": "Fear of Missing Out",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Hushwood Verge",
+      "count": 2
+    },
+    {
+      "name": "Keen-Eyed Curator",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 1
+    },
+    {
+      "name": "Nova Hellkite",
+      "count": 2
+    },
+    {
+      "name": "Overprotect",
+      "count": 1
+    },
+    {
+      "name": "Patchwork Beastie",
+      "count": 4
+    },
+    {
+      "name": "Practiced Offense",
+      "count": 4
+    },
+    {
+      "name": "Primal Might",
+      "count": 1
+    },
+    {
+      "name": "Rapid Rescue",
+      "count": 1
+    },
+    {
+      "name": "Royal Treatment",
+      "count": 2
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 2
+    },
+    {
+      "name": "Starting Town",
+      "count": 4
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 4
+    },
+    {
+      "name": "Temple Garden",
+      "count": 3
+    },
+    {
+      "name": "Tersa Lightshatter",
+      "count": 2
+    },
+    {
+      "name": "Thornspire Verge",
+      "count": 4
+    },
+    {
+      "name": "Violent Urge",
+      "count": 1
+    },
+    {
+      "name": "Wildfire Wickerfolk",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Defend the Rider",
+      "count": 1
+    },
+    {
+      "name": "Fire Magic",
+      "count": 1
+    },
+    {
+      "name": "Leatherhead, Swamp Stalker",
+      "count": 1
+    },
+    {
+      "name": "Overprotect",
+      "count": 1
+    },
+    {
+      "name": "Pick Your Poison",
+      "count": 2
+    },
+    {
+      "name": "Scrapshooter",
+      "count": 2
+    },
+    {
+      "name": "Seam Rip",
+      "count": 2
+    },
+    {
+      "name": "Sheltered by Ghosts",
+      "count": 3
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "f315493628b1e056",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 27,
+      "R": 21,
+      "W": 4
+    },
+    "sourceCounts": {
+      "G": 14,
+      "W": 7,
+      "R": 11
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Starting Town",
+        "count": 4
+      },
+      {
+        "name": "Stomping Ground",
+        "count": 4
+      },
+      {
+        "name": "Thornspire Verge",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 25,
+      "totalCardCount": 25,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Nova Hellkite"
+}

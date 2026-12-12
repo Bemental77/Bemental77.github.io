@@ -1,0 +1,190 @@
+{
+  "id": "mtgtop8-91556-895240",
+  "format": "pauper",
+  "name": "simic Infect",
+  "archetype": "simic Infect",
+  "colors": [
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Blighted Agent",
+    "Blue Elemental Blast",
+    "Bountiful Landscape",
+    "Dispel",
+    "Distortion Strike",
+    "Embiggen",
+    "Escape Tunnel",
+    "Faerie Macabre",
+    "Forest",
+    "Glistener Elf",
+    "Groundswell",
+    "Gut Shot",
+    "Hydroblast",
+    "Ichorclaw Myr",
+    "Island",
+    "Lotus Petal",
+    "Mutagenic Growth",
+    "Rancor",
+    "Relic's Roar",
+    "Snakeskin Veil",
+    "Spell Pierce",
+    "Thirsting Roots",
+    "Vines of Vastwood"
+  ],
+  "event": "Br(i)anza League #11 (Season 9) @ Playtime (Monza, italy)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91556&d=895240&f=PAU",
+  "mainboard": [
+    {
+      "name": "Blighted Agent",
+      "count": 4
+    },
+    {
+      "name": "Bountiful Landscape",
+      "count": 2
+    },
+    {
+      "name": "Distortion Strike",
+      "count": 3
+    },
+    {
+      "name": "Embiggen",
+      "count": 4
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 6
+    },
+    {
+      "name": "Glistener Elf",
+      "count": 4
+    },
+    {
+      "name": "Groundswell",
+      "count": 4
+    },
+    {
+      "name": "Ichorclaw Myr",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Mutagenic Growth",
+      "count": 4
+    },
+    {
+      "name": "Rancor",
+      "count": 2
+    },
+    {
+      "name": "Relic's Roar",
+      "count": 3
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 4
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Thirsting Roots",
+      "count": 2
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Blue Elemental Blast",
+      "count": 2
+    },
+    {
+      "name": "Dispel",
+      "count": 2
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 3
+    },
+    {
+      "name": "Gut Shot",
+      "count": 4
+    },
+    {
+      "name": "Hydroblast",
+      "count": 2
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "05aa459964d48d35",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 12,
+      "G": 26
+    },
+    "sourceCounts": {
+      "C": 2,
+      "G": 6,
+      "U": 2
+    },
+    "landCount": 14,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 6
+      },
+      {
+        "name": "Escape Tunnel",
+        "count": 4
+      },
+      {
+        "name": "Bountiful Landscape",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Blighted Agent"
+}

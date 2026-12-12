@@ -1,0 +1,531 @@
+{
+  "id": "archidekt-6263927",
+  "format": "paupercommander",
+  "name": "Ghost/Armix PDH",
+  "archetype": "Ghost/Armix PDH",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aether Spellbomb",
+    "Agony Warp",
+    "Aqueous Form",
+    "Arcane Signet",
+    "Archaeomender",
+    "Armix, Filigree Thrasher",
+    "Ash Barrens",
+    "Barren Moor",
+    "Blood Fountain",
+    "Bojuka Bog",
+    "Brainstorm",
+    "Candlekeep Sage",
+    "Command Tower",
+    "Commander's Sphere",
+    "Counterspell",
+    "Cranial Plating",
+    "Crashing Drawbridge",
+    "Darksteel Citadel",
+    "Deadly Derision",
+    "Deep Freeze",
+    "Dimir Aqueduct",
+    "Dimir Signet",
+    "Dizzy Spell",
+    "Drift of Phantasms",
+    "Esper Panorama",
+    "Etherium Sculptor",
+    "Everflowing Chalice",
+    "Evolving Wilds",
+    "Executioner's Capsule",
+    "Fellwar Stone",
+    "Forbidden Alchemy",
+    "Foundry Inspector",
+    "Frantic Search",
+    "Ghastly Demise",
+    "Ghost of Ramirez DePietro",
+    "Goggles of Night",
+    "Ice Tunnel",
+    "Island",
+    "Lonely Sandbar",
+    "Lórien Revealed",
+    "Maestros Theater",
+    "Mind Stone",
+    "Miscalculation",
+    "Mistvault Bridge",
+    "Mnemonic Sphere",
+    "Moonsnare Prototype",
+    "Mulldrifter",
+    "Murder",
+    "Myr Retriever",
+    "Mystic Sanctuary",
+    "Neurok Stealthsuit",
+    "Nihil Spellbomb",
+    "Ornithopter of Paradise",
+    "Oubliette",
+    "Path of Ancestry",
+    "Perplex",
+    "Pilfered Plans",
+    "Ponder",
+    "Preordain",
+    "Relic of Progenitus",
+    "Seat of the Synod",
+    "Serum Visions",
+    "Shred Memory",
+    "Silver Myr",
+    "Snow-Covered Island",
+    "Snow-Covered Swamp",
+    "Sojourner's Companion",
+    "Star Compass",
+    "Stinkweed Imp",
+    "Street Wraith",
+    "Swamp",
+    "Terramorphic Expanse",
+    "The Modern Age",
+    "Thieves' Tools",
+    "Thought Vessel",
+    "Thoughtcast",
+    "Thriving Isle",
+    "Tormod's Crypt",
+    "Treasure Cruise",
+    "Trinket Mage",
+    "Unearth",
+    "Vault of Whispers",
+    "Vendetta",
+    "Vizier of Tumbling Sands",
+    "Waterfront District",
+    "Wayfarer's Bauble",
+    "Whispersilk Cloak",
+    "Witching Well",
+    "Witness Protection",
+    "Workshop Assistant",
+    "You See a Guard Approach"
+  ],
+  "event": "Archidekt",
+  "date": "2024-02-06",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/6263927",
+  "mainboard": [
+    {
+      "name": "Aether Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Agony Warp",
+      "count": 1
+    },
+    {
+      "name": "Aqueous Form",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archaeomender",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Candlekeep Sage",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Cranial Plating",
+      "count": 1
+    },
+    {
+      "name": "Crashing Drawbridge",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Deadly Derision",
+      "count": 1
+    },
+    {
+      "name": "Deep Freeze",
+      "count": 1
+    },
+    {
+      "name": "Dimir Aqueduct",
+      "count": 1
+    },
+    {
+      "name": "Dimir Signet",
+      "count": 1
+    },
+    {
+      "name": "Dizzy Spell",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 1
+    },
+    {
+      "name": "Esper Panorama",
+      "count": 1
+    },
+    {
+      "name": "Etherium Sculptor",
+      "count": 1
+    },
+    {
+      "name": "Everflowing Chalice",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Executioner's Capsule",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Forbidden Alchemy",
+      "count": 1
+    },
+    {
+      "name": "Foundry Inspector",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Ghastly Demise",
+      "count": 1
+    },
+    {
+      "name": "Goggles of Night",
+      "count": 1
+    },
+    {
+      "name": "Ice Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 7
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Maestros Theater",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Miscalculation",
+      "count": 1
+    },
+    {
+      "name": "Mistvault Bridge",
+      "count": 1
+    },
+    {
+      "name": "Mnemonic Sphere",
+      "count": 1
+    },
+    {
+      "name": "Moonsnare Prototype",
+      "count": 1
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 1
+    },
+    {
+      "name": "Murder",
+      "count": 1
+    },
+    {
+      "name": "Myr Retriever",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Neurok Stealthsuit",
+      "count": 1
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Oubliette",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Perplex",
+      "count": 1
+    },
+    {
+      "name": "Pilfered Plans",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 1
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 1
+    },
+    {
+      "name": "Serum Visions",
+      "count": 1
+    },
+    {
+      "name": "Shred Memory",
+      "count": 1
+    },
+    {
+      "name": "Silver Myr",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Swamp",
+      "count": 1
+    },
+    {
+      "name": "Sojourner's Companion",
+      "count": 1
+    },
+    {
+      "name": "Star Compass",
+      "count": 1
+    },
+    {
+      "name": "Stinkweed Imp",
+      "count": 1
+    },
+    {
+      "name": "Street Wraith",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 4
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "The Modern Age",
+      "count": 1
+    },
+    {
+      "name": "Thieves' Tools",
+      "count": 1
+    },
+    {
+      "name": "Thought Vessel",
+      "count": 1
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 1
+    },
+    {
+      "name": "Thriving Isle",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Trinket Mage",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 1
+    },
+    {
+      "name": "Vendetta",
+      "count": 1
+    },
+    {
+      "name": "Vizier of Tumbling Sands",
+      "count": 1
+    },
+    {
+      "name": "Waterfront District",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Witching Well",
+      "count": 1
+    },
+    {
+      "name": "Witness Protection",
+      "count": 1
+    },
+    {
+      "name": "Workshop Assistant",
+      "count": 1
+    },
+    {
+      "name": "You See a Guard Approach",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Armix, Filigree Thrasher",
+      "count": 1
+    },
+    {
+      "name": "Ghost of Ramirez DePietro",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Artifacts",
+    "Budget",
+    "Graveyard",
+    "Reanimator",
+    "by dig_dude"
+  ],
+  "hash": "7cd230a721d11723",
+  "viewCount": 1166,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 33,
+      "B": 19
+    },
+    "sourceCounts": {
+      "C": 3,
+      "B": 12,
+      "U": 15
+    },
+    "landCount": 32,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 7
+      },
+      {
+        "name": "Swamp",
+        "count": 4
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 89,
+      "totalCardCount": 89,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

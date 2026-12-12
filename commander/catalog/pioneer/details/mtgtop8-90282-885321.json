@@ -1,0 +1,196 @@
+{
+  "id": "mtgtop8-90282-885321",
+  "format": "pioneer",
+  "name": "Devotion to Green",
+  "archetype": "Devotion to Green",
+  "colors": [
+    "B",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Agatha's Soul Cauldron",
+    "Badgermole Cub",
+    "Boseiju, Who Endures",
+    "Castle Garenbrig",
+    "Circle of Dreams Druid",
+    "Dundoolin Weaver",
+    "Elvish Mystic",
+    "Emeritus of Abundance",
+    "Enduring Vitality",
+    "Fiend Artisan",
+    "Forest",
+    "Formidable Speaker",
+    "Insidious Fungus",
+    "Lair of the Hydra",
+    "Llanowar Elves",
+    "Nature's Rhythm",
+    "Nykthos, Shrine to Nyx",
+    "Ouroboroid",
+    "Pawpatch Formation",
+    "Shang-Chi, Master of Kung Fu",
+    "Shapers' Sanctuary",
+    "Surrak, Elusive Hunter",
+    "The Unbeatable Squirrel Girl",
+    "Tyvar's Stand",
+    "Ulvenwald Oddity"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90282&d=885321&f=PI",
+  "mainboard": [
+    {
+      "name": "Badgermole Cub",
+      "count": 4
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 2
+    },
+    {
+      "name": "Castle Garenbrig",
+      "count": 1
+    },
+    {
+      "name": "Circle of Dreams Druid",
+      "count": 1
+    },
+    {
+      "name": "Dundoolin Weaver",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 4
+    },
+    {
+      "name": "Enduring Vitality",
+      "count": 4
+    },
+    {
+      "name": "Fiend Artisan",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 15
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 4
+    },
+    {
+      "name": "Insidious Fungus",
+      "count": 1
+    },
+    {
+      "name": "Lair of the Hydra",
+      "count": 2
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 4
+    },
+    {
+      "name": "Nature's Rhythm",
+      "count": 4
+    },
+    {
+      "name": "Nykthos, Shrine to Nyx",
+      "count": 2
+    },
+    {
+      "name": "Ouroboroid",
+      "count": 1
+    },
+    {
+      "name": "Shang-Chi, Master of Kung Fu",
+      "count": 4
+    },
+    {
+      "name": "The Unbeatable Squirrel Girl",
+      "count": 1
+    },
+    {
+      "name": "Ulvenwald Oddity",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Agatha's Soul Cauldron",
+      "count": 3
+    },
+    {
+      "name": "Emeritus of Abundance",
+      "count": 1
+    },
+    {
+      "name": "Insidious Fungus",
+      "count": 1
+    },
+    {
+      "name": "Pawpatch Formation",
+      "count": 2
+    },
+    {
+      "name": "Shapers' Sanctuary",
+      "count": 4
+    },
+    {
+      "name": "Surrak, Elusive Hunter",
+      "count": 1
+    },
+    {
+      "name": "Tyvar's Stand",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "591ad462f3135b3a",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 56,
+      "B": 8
+    },
+    "sourceCounts": {
+      "G": 20
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 15
+      },
+      {
+        "name": "Boseiju, Who Endures",
+        "count": 2
+      },
+      {
+        "name": "Lair of the Hydra",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ouroboroid"
+}

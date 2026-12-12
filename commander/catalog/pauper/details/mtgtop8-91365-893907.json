@@ -1,0 +1,208 @@
+{
+  "id": "mtgtop8-91365-893907",
+  "format": "pauper",
+  "name": "Affinity",
+  "archetype": "Affinity",
+  "colors": [
+    "B",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Black Mage's Rod",
+    "Blood Fountain",
+    "Blue Elemental Blast",
+    "Bojuka Bog",
+    "Cryogen Relic",
+    "Drossforge Bridge",
+    "Duress",
+    "Eviscerator's Insight",
+    "Extract a Confession",
+    "Galvanic Blast",
+    "Gearseeker Serpent",
+    "Great Furnace",
+    "Krark-Clan Shaman",
+    "Mistvault Bridge",
+    "Myr Enforcer",
+    "Nihil Spellbomb",
+    "Reckoner's Bargain",
+    "Red Elemental Blast",
+    "Refurbished Familiar",
+    "Relic of Progenitus",
+    "Seat of the Synod",
+    "Silverbluff Bridge",
+    "Spell Pierce",
+    "Thoughtcast",
+    "Toxin Analysis",
+    "Utrom Monitor",
+    "Vault of Whispers"
+  ],
+  "event": "Porcheddon @ TradingChiappaGames (Roma, italy)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91365&d=893907&f=PAU",
+  "mainboard": [
+    {
+      "name": "Black Mage's Rod",
+      "count": 1
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 2
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Cryogen Relic",
+      "count": 4
+    },
+    {
+      "name": "Drossforge Bridge",
+      "count": 3
+    },
+    {
+      "name": "Eviscerator's Insight",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Blast",
+      "count": 4
+    },
+    {
+      "name": "Gearseeker Serpent",
+      "count": 2
+    },
+    {
+      "name": "Great Furnace",
+      "count": 2
+    },
+    {
+      "name": "Krark-Clan Shaman",
+      "count": 3
+    },
+    {
+      "name": "Mistvault Bridge",
+      "count": 4
+    },
+    {
+      "name": "Myr Enforcer",
+      "count": 3
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 2
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 4
+    },
+    {
+      "name": "Refurbished Familiar",
+      "count": 4
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 4
+    },
+    {
+      "name": "Silverbluff Bridge",
+      "count": 3
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 4
+    },
+    {
+      "name": "Toxin Analysis",
+      "count": 2
+    },
+    {
+      "name": "Utrom Monitor",
+      "count": 4
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Blue Elemental Blast",
+      "count": 4
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Extract a Confession",
+      "count": 2
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 4
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "8755203a4a605134",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 14,
+      "U": 16,
+      "R": 7
+    },
+    "sourceCounts": {
+      "B": 11,
+      "R": 8,
+      "U": 11
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "B",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mistvault Bridge",
+        "count": 4
+      },
+      {
+        "name": "Seat of the Synod",
+        "count": 4
+      },
+      {
+        "name": "Drossforge Bridge",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Myr Enforcer"
+}

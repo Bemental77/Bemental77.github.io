@@ -1,0 +1,188 @@
+{
+  "id": "mtgtop8-91079-891706",
+  "format": "standard",
+  "name": "UR Aggro",
+  "archetype": "UR Aggro",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancestral Anger",
+    "Burst Lightning",
+    "Callous Sell-Sword",
+    "Elusive Otter",
+    "Full Bore",
+    "Gandalf, Goblins' Bane",
+    "Ghost Vacuum",
+    "Great Hall of the Biblioplex",
+    "Into the Flood Maw",
+    "Island",
+    "Multiversal Passage",
+    "Opt",
+    "Riverpyre Verge",
+    "Secret Identity",
+    "Shore Up",
+    "Sleight of Hand",
+    "Slickshot Show-Off",
+    "Soul-Guide Lantern",
+    "Spell Pierce",
+    "Spirebluff Canal",
+    "Steam Vents",
+    "Wild Ride"
+  ],
+  "event": "RCQ @ Il Labirinto (Bollate, Milan)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91079&d=891706&f=ST",
+  "mainboard": [
+    {
+      "name": "Ancestral Anger",
+      "count": 4
+    },
+    {
+      "name": "Callous Sell-Sword",
+      "count": 4
+    },
+    {
+      "name": "Elusive Otter",
+      "count": 4
+    },
+    {
+      "name": "Full Bore",
+      "count": 3
+    },
+    {
+      "name": "Gandalf, Goblins' Bane",
+      "count": 4
+    },
+    {
+      "name": "Great Hall of the Biblioplex",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 3
+    },
+    {
+      "name": "Opt",
+      "count": 4
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 4
+    },
+    {
+      "name": "Secret Identity",
+      "count": 4
+    },
+    {
+      "name": "Shore Up",
+      "count": 1
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 4
+    },
+    {
+      "name": "Slickshot Show-Off",
+      "count": 4
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Wild Ride",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Burst Lightning",
+      "count": 4
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 1
+    },
+    {
+      "name": "Into the Flood Maw",
+      "count": 4
+    },
+    {
+      "name": "Shore Up",
+      "count": 1
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "75016c7fc6275e61",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 27,
+      "B": 4,
+      "U": 17,
+      "G": 4
+    },
+    "sourceCounts": {
+      "U": 13,
+      "R": 12
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Great Hall of the Biblioplex",
+        "count": 4
+      },
+      {
+        "name": "Riverpyre Verge",
+        "count": 4
+      },
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Gandalf, Goblins' Bane"
+}

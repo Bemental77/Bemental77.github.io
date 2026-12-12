@@ -1,0 +1,202 @@
+{
+  "id": "mtgtop8-91307-893433",
+  "format": "modern",
+  "name": "Dimir Necrodominance",
+  "archetype": "Dimir Necrodominance",
+  "colors": [
+    "B",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Bloodstained Mire",
+    "Boggart Trawler",
+    "Castle Locthwain",
+    "Consign to Memory",
+    "Dauthi Voidwalker",
+    "Fatal Push",
+    "Fell the Profane",
+    "Force of Despair",
+    "Inquisition of Kozilek",
+    "March of Wretched Sorrow",
+    "Marsh Flats",
+    "Necrodominance",
+    "Orcish Bowmasters",
+    "Polluted Delta",
+    "Psychic Frog",
+    "Quantum Riddler",
+    "Ratchet Bomb",
+    "Requiting Hex",
+    "Sheoldred, the Apocalypse",
+    "Soul Spike",
+    "Swamp",
+    "Thoughtseize",
+    "Undercity Sewers",
+    "Watery Grave"
+  ],
+  "event": "MTGO Challenge 64",
+  "date": "2026-09-26",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91307&d=893433&f=MO",
+  "mainboard": [
+    {
+      "name": "Bloodstained Mire",
+      "count": 4
+    },
+    {
+      "name": "Boggart Trawler",
+      "count": 4
+    },
+    {
+      "name": "Castle Locthwain",
+      "count": 1
+    },
+    {
+      "name": "Dauthi Voidwalker",
+      "count": 3
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Fell the Profane",
+      "count": 2
+    },
+    {
+      "name": "Force of Despair",
+      "count": 1
+    },
+    {
+      "name": "Inquisition of Kozilek",
+      "count": 3
+    },
+    {
+      "name": "March of Wretched Sorrow",
+      "count": 3
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 2
+    },
+    {
+      "name": "Necrodominance",
+      "count": 4
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 2
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 2
+    },
+    {
+      "name": "Psychic Frog",
+      "count": 4
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 1
+    },
+    {
+      "name": "Sheoldred, the Apocalypse",
+      "count": 3
+    },
+    {
+      "name": "Soul Spike",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 4
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Watery Grave",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 4
+    },
+    {
+      "name": "Dauthi Voidwalker",
+      "count": 1
+    },
+    {
+      "name": "Force of Despair",
+      "count": 2
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 3
+    },
+    {
+      "name": "Ratchet Bomb",
+      "count": 2
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "9848f32bdea21446",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 63,
+      "U": 4
+    },
+    "sourceCounts": {
+      "B": 10,
+      "U": 5
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Bloodstained Mire",
+        "count": 4
+      },
+      {
+        "name": "Swamp",
+        "count": 4
+      },
+      {
+        "name": "Watery Grave",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Soul Spike"
+}

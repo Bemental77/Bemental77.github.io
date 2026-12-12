@@ -1,0 +1,212 @@
+{
+  "id": "mtgtop8-90796-889456",
+  "format": "pioneer",
+  "name": "The Rock (Golgari Control)",
+  "archetype": "The Rock (Golgari Control)",
+  "colors": [
+    "B",
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrupt Decay",
+    "Badgermole Cub",
+    "Blooming Marsh",
+    "Boseiju, Who Endures",
+    "Cruelclaw's Heist",
+    "Culling Ritual",
+    "Darkbore Pathway",
+    "Duress",
+    "Fatal Push",
+    "Go Blank",
+    "Go for the Throat",
+    "Graveyard Trespasser",
+    "Invoke Despair",
+    "Llanowar Wastes",
+    "Mutavault",
+    "Nowhere to Run",
+    "Overgrown Tomb",
+    "Professor Dellian Fel",
+    "Restless Cottage",
+    "Sheoldred, the Apocalypse",
+    "Swamp",
+    "Takenuma, Abandoned Mire",
+    "Thoughtseize",
+    "Unholy Annex / Ritual Chamber",
+    "Unlicensed Hearse",
+    "Urborg, Tomb of Yawgmoth",
+    "Wastewood Verge"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 10,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90796&d=889456&f=PI",
+  "mainboard": [
+    {
+      "name": "Abrupt Decay",
+      "count": 4
+    },
+    {
+      "name": "Badgermole Cub",
+      "count": 4
+    },
+    {
+      "name": "Blooming Marsh",
+      "count": 4
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Darkbore Pathway",
+      "count": 4
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Fatal Push",
+      "count": 3
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 3
+    },
+    {
+      "name": "Graveyard Trespasser",
+      "count": 4
+    },
+    {
+      "name": "Llanowar Wastes",
+      "count": 2
+    },
+    {
+      "name": "Mutavault",
+      "count": 4
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 4
+    },
+    {
+      "name": "Professor Dellian Fel",
+      "count": 3
+    },
+    {
+      "name": "Restless Cottage",
+      "count": 1
+    },
+    {
+      "name": "Sheoldred, the Apocalypse",
+      "count": 3
+    },
+    {
+      "name": "Swamp",
+      "count": 2
+    },
+    {
+      "name": "Takenuma, Abandoned Mire",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Unholy Annex / Ritual Chamber",
+      "count": 4
+    },
+    {
+      "name": "Urborg, Tomb of Yawgmoth",
+      "count": 1
+    },
+    {
+      "name": "Wastewood Verge",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Cruelclaw's Heist",
+      "count": 2
+    },
+    {
+      "name": "Culling Ritual",
+      "count": 3
+    },
+    {
+      "name": "Duress",
+      "count": 1
+    },
+    {
+      "name": "Fatal Push",
+      "count": 1
+    },
+    {
+      "name": "Go Blank",
+      "count": 3
+    },
+    {
+      "name": "Invoke Despair",
+      "count": 2
+    },
+    {
+      "name": "Nowhere to Run",
+      "count": 1
+    },
+    {
+      "name": "Unlicensed Hearse",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "d78662abf5415152",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "B": 42,
+      "G": 11
+    },
+    "sourceCounts": {
+      "B": 18,
+      "G": 15,
+      "C": 4
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Blooming Marsh",
+        "count": 4
+      },
+      {
+        "name": "Darkbore Pathway",
+        "count": 4
+      },
+      {
+        "name": "Mutavault",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-card-artifact+local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Professor Dellian Fel"
+}

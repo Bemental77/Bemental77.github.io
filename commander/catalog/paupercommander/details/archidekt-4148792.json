@@ -1,0 +1,433 @@
+{
+  "id": "archidekt-4148792",
+  "format": "paupercommander",
+  "name": "Mono White PEDH",
+  "archetype": "Mono White PEDH",
+  "colors": [
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Acrobatic Maneuver",
+    "Adamant Will",
+    "Ancestral Blade",
+    "Arcane Signet",
+    "Ardenvale Tactician",
+    "Battlefield Promotion",
+    "Benevolent Blessing",
+    "Benevolent Bodyguard",
+    "Cathar Commando",
+    "Charismatic Vanguard",
+    "Commander's Sphere",
+    "Court Street Denizen",
+    "Dawnbringer Cleric",
+    "Deadly Riposte",
+    "Destroy Evil",
+    "Disenchant",
+    "Divine Arrow",
+    "Drifting Meadow",
+    "Explorer's Scope",
+    "Faerie Guidemother",
+    "Filigree Familiar",
+    "Flare of Faith",
+    "Gavony Dawnguard",
+    "Goldvein Pick",
+    "Goliath Paladin",
+    "Haunted Cloak",
+    "Heliod's Pilgrim",
+    "Implement of Improvement",
+    "Inspiring Overseer",
+    "Iron Verdict",
+    "Ironclad Slayer",
+    "Kabira Crossroads",
+    "Kor Celebrant",
+    "Makeshift Battalion",
+    "Marble Diamond",
+    "Martial Impetus",
+    "Midnight Guard",
+    "Military Discipline",
+    "Militia Bugler",
+    "Minimus Containment",
+    "Pegasus Guardian",
+    "Pilgrim of the Ages",
+    "Pilgrim's Eye",
+    "Plains",
+    "Prismatic Strands",
+    "Raffine's Informant",
+    "Recommission",
+    "Remote Farm",
+    "Revitalize",
+    "Roving Harper",
+    "Sandstone Bridge",
+    "Scouting Hawk",
+    "Search Party Captain",
+    "Secluded Steppe",
+    "Seeker of the Way",
+    "Seer's Lantern",
+    "Sejiri Steppe",
+    "Silverflame Squire",
+    "Skywhaler's Shot",
+    "Spirited Companion",
+    "Staunch Throneguard",
+    "Take Up the Shield",
+    "The Fair Basilica",
+    "Thraben Inspector",
+    "Tocasia's Dig Site",
+    "Topple the Statue",
+    "True-Faith Censer",
+    "Unruly Mob",
+    "Vanish into Eternity",
+    "Village Bell-Ringer",
+    "Warhorn Blast",
+    "Whitemane Lion",
+    "Your Temple Is Under Attack"
+  ],
+  "event": "Archidekt",
+  "date": "2023-03-11",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4148792",
+  "mainboard": [
+    {
+      "name": "Acrobatic Maneuver",
+      "count": 1
+    },
+    {
+      "name": "Adamant Will",
+      "count": 1
+    },
+    {
+      "name": "Ancestral Blade",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ardenvale Tactician",
+      "count": 1
+    },
+    {
+      "name": "Battlefield Promotion",
+      "count": 1
+    },
+    {
+      "name": "Benevolent Blessing",
+      "count": 1
+    },
+    {
+      "name": "Benevolent Bodyguard",
+      "count": 1
+    },
+    {
+      "name": "Cathar Commando",
+      "count": 1
+    },
+    {
+      "name": "Charismatic Vanguard",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Court Street Denizen",
+      "count": 1
+    },
+    {
+      "name": "Dawnbringer Cleric",
+      "count": 1
+    },
+    {
+      "name": "Deadly Riposte",
+      "count": 1
+    },
+    {
+      "name": "Destroy Evil",
+      "count": 1
+    },
+    {
+      "name": "Disenchant",
+      "count": 1
+    },
+    {
+      "name": "Divine Arrow",
+      "count": 1
+    },
+    {
+      "name": "Drifting Meadow",
+      "count": 1
+    },
+    {
+      "name": "Explorer's Scope",
+      "count": 1
+    },
+    {
+      "name": "Faerie Guidemother",
+      "count": 1
+    },
+    {
+      "name": "Filigree Familiar",
+      "count": 1
+    },
+    {
+      "name": "Flare of Faith",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Goliath Paladin",
+      "count": 1
+    },
+    {
+      "name": "Haunted Cloak",
+      "count": 1
+    },
+    {
+      "name": "Heliod's Pilgrim",
+      "count": 1
+    },
+    {
+      "name": "Implement of Improvement",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Overseer",
+      "count": 1
+    },
+    {
+      "name": "Iron Verdict",
+      "count": 1
+    },
+    {
+      "name": "Ironclad Slayer",
+      "count": 1
+    },
+    {
+      "name": "Kabira Crossroads",
+      "count": 1
+    },
+    {
+      "name": "Kor Celebrant",
+      "count": 1
+    },
+    {
+      "name": "Makeshift Battalion",
+      "count": 1
+    },
+    {
+      "name": "Marble Diamond",
+      "count": 1
+    },
+    {
+      "name": "Martial Impetus",
+      "count": 1
+    },
+    {
+      "name": "Midnight Guard",
+      "count": 1
+    },
+    {
+      "name": "Military Discipline",
+      "count": 1
+    },
+    {
+      "name": "Militia Bugler",
+      "count": 1
+    },
+    {
+      "name": "Minimus Containment",
+      "count": 1
+    },
+    {
+      "name": "Pegasus Guardian",
+      "count": 1
+    },
+    {
+      "name": "Pilgrim of the Ages",
+      "count": 1
+    },
+    {
+      "name": "Pilgrim's Eye",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 28
+    },
+    {
+      "name": "Prismatic Strands",
+      "count": 1
+    },
+    {
+      "name": "Raffine's Informant",
+      "count": 1
+    },
+    {
+      "name": "Recommission",
+      "count": 1
+    },
+    {
+      "name": "Remote Farm",
+      "count": 1
+    },
+    {
+      "name": "Revitalize",
+      "count": 1
+    },
+    {
+      "name": "Roving Harper",
+      "count": 1
+    },
+    {
+      "name": "Sandstone Bridge",
+      "count": 1
+    },
+    {
+      "name": "Scouting Hawk",
+      "count": 1
+    },
+    {
+      "name": "Search Party Captain",
+      "count": 1
+    },
+    {
+      "name": "Secluded Steppe",
+      "count": 1
+    },
+    {
+      "name": "Seeker of the Way",
+      "count": 1
+    },
+    {
+      "name": "Seer's Lantern",
+      "count": 1
+    },
+    {
+      "name": "Sejiri Steppe",
+      "count": 1
+    },
+    {
+      "name": "Silverflame Squire",
+      "count": 1
+    },
+    {
+      "name": "Skywhaler's Shot",
+      "count": 1
+    },
+    {
+      "name": "Spirited Companion",
+      "count": 1
+    },
+    {
+      "name": "Staunch Throneguard",
+      "count": 1
+    },
+    {
+      "name": "Take Up the Shield",
+      "count": 1
+    },
+    {
+      "name": "The Fair Basilica",
+      "count": 1
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 1
+    },
+    {
+      "name": "Tocasia's Dig Site",
+      "count": 1
+    },
+    {
+      "name": "Topple the Statue",
+      "count": 1
+    },
+    {
+      "name": "True-Faith Censer",
+      "count": 1
+    },
+    {
+      "name": "Unruly Mob",
+      "count": 1
+    },
+    {
+      "name": "Vanish into Eternity",
+      "count": 1
+    },
+    {
+      "name": "Village Bell-Ringer",
+      "count": 1
+    },
+    {
+      "name": "Warhorn Blast",
+      "count": 1
+    },
+    {
+      "name": "Whitemane Lion",
+      "count": 1
+    },
+    {
+      "name": "Your Temple Is Under Attack",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Gavony Dawnguard",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by ClockworkCrow"
+  ],
+  "hash": "68c60ec7c152dbe8",
+  "viewCount": 1928,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 56
+    },
+    "sourceCounts": {
+      "W": 35,
+      "C": 1
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 28
+      },
+      {
+        "name": "Drifting Meadow",
+        "count": 1
+      },
+      {
+        "name": "Kabira Crossroads",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 72,
+      "totalCardCount": 72,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Pegasus Guardian"
+}

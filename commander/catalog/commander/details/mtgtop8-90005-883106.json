@@ -1,0 +1,526 @@
+{
+  "id": "mtgtop8-90005-883106",
+  "format": "commander",
+  "name": "Teferi, Temporal Archmage",
+  "archetype": "Teferi, Temporal Archmage",
+  "colors": [
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "An Offer You Can't Refuse",
+    "Ancient Tomb",
+    "Apple of Eden, Isu Relic",
+    "Arcane Signet",
+    "Basalt Monolith",
+    "Capture of Jingzhou",
+    "Cephalid Coliseum",
+    "Chimil, the Inner Sun",
+    "Chromatic Orrery",
+    "Chrome Mox",
+    "Consign to Memory",
+    "Copy Artifact",
+    "Cursed Totem",
+    "Cyclonic Rift",
+    "Displacer Kitten",
+    "Dreamtide Whale",
+    "Fabricate",
+    "Faerie Mastermind",
+    "Fellwar Stone",
+    "Fierce Guardianship",
+    "Flash Photography",
+    "Flooded Strand",
+    "Flusterstorm",
+    "Force of Negation",
+    "Force of Will",
+    "Forensic Gadgeteer",
+    "Gemstone Caverns",
+    "Grafdigger's Cage",
+    "Grim Monolith",
+    "Hullbreaker Horror",
+    "Hydroelectric Specimen",
+    "Intellectual Offering",
+    "Inventors' Fair",
+    "Island",
+    "Karn's Temporal Sundering",
+    "Kozilek's Command",
+    "Liberator, Urza's Battlethopter",
+    "Lithoform Engine",
+    "Lotus Petal",
+    "Mana Drain",
+    "Mana Vault",
+    "Manifold Key",
+    "Mental Misstep",
+    "Minamo, School at Water's Edge",
+    "Mindbreak Trap",
+    "Mishra's Workshop",
+    "Misty Rainforest",
+    "Moonsilver Key",
+    "Mox Diamond",
+    "Mox Opal",
+    "Mystic Remora",
+    "Nexus of Fate",
+    "Otawara, Soaring City",
+    "Pact of Negation",
+    "Phyrexian Metamorph",
+    "Polluted Delta",
+    "Retraction Helix",
+    "Rhystic Study",
+    "Rings of Brighthearth",
+    "Savor the Moment",
+    "Scalding Tarn",
+    "Scour for Scrap",
+    "Sculpting Steel",
+    "Sea Gate Restoration",
+    "Seat of the Synod",
+    "Sensei's Divining Top",
+    "Sink into Stupor",
+    "Sol Ring",
+    "Swan Song",
+    "Talon Gates of Madara",
+    "Teferi, Temporal Archmage",
+    "Temporal Manipulation",
+    "Tezzeret the Seeker",
+    "Tezzeret, Cruel Captain",
+    "The Chain Veil",
+    "The Eternity Elevator",
+    "The One Ring",
+    "Thran Dynamo",
+    "Throne of Eldraine",
+    "Torpor Orb",
+    "Transit Mage",
+    "Transmute Artifact",
+    "Trickbind",
+    "Trinisphere",
+    "Ugin, Eye of the Storms",
+    "Urza's Saga",
+    "Urza, Lord High Artificer",
+    "Valley Floodcaller",
+    "Vexing Bauble",
+    "Voltaic Key",
+    "Wan Shi Tong, Librarian",
+    "Whir of Invention"
+  ],
+  "event": "Breach the Bay 2 cEDH 25K - Merlion Games @ San Mateo Convention Center (San Mateo, CA)",
+  "date": "",
+  "placement": 17,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90005&d=883106&f=cEDH",
+  "mainboard": [
+    {
+      "name": "An Offer You Can't Refuse",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Apple of Eden, Isu Relic",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Basalt Monolith",
+      "count": 1
+    },
+    {
+      "name": "Capture of Jingzhou",
+      "count": 1
+    },
+    {
+      "name": "Cephalid Coliseum",
+      "count": 1
+    },
+    {
+      "name": "Chimil, the Inner Sun",
+      "count": 1
+    },
+    {
+      "name": "Chromatic Orrery",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 1
+    },
+    {
+      "name": "Copy Artifact",
+      "count": 1
+    },
+    {
+      "name": "Cursed Totem",
+      "count": 1
+    },
+    {
+      "name": "Cyclonic Rift",
+      "count": 1
+    },
+    {
+      "name": "Displacer Kitten",
+      "count": 1
+    },
+    {
+      "name": "Dreamtide Whale",
+      "count": 1
+    },
+    {
+      "name": "Fabricate",
+      "count": 1
+    },
+    {
+      "name": "Faerie Mastermind",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Fierce Guardianship",
+      "count": 1
+    },
+    {
+      "name": "Flash Photography",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 1
+    },
+    {
+      "name": "Forensic Gadgeteer",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 1
+    },
+    {
+      "name": "Grim Monolith",
+      "count": 1
+    },
+    {
+      "name": "Hullbreaker Horror",
+      "count": 1
+    },
+    {
+      "name": "Hydroelectric Specimen",
+      "count": 1
+    },
+    {
+      "name": "Intellectual Offering",
+      "count": 1
+    },
+    {
+      "name": "Inventors' Fair",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 9
+    },
+    {
+      "name": "Karn's Temporal Sundering",
+      "count": 1
+    },
+    {
+      "name": "Kozilek's Command",
+      "count": 1
+    },
+    {
+      "name": "Liberator, Urza's Battlethopter",
+      "count": 1
+    },
+    {
+      "name": "Lithoform Engine",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mana Drain",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Manifold Key",
+      "count": 1
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Minamo, School at Water's Edge",
+      "count": 1
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 1
+    },
+    {
+      "name": "Mishra's Workshop",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Moonsilver Key",
+      "count": 1
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mox Opal",
+      "count": 1
+    },
+    {
+      "name": "Mystic Remora",
+      "count": 1
+    },
+    {
+      "name": "Nexus of Fate",
+      "count": 1
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Pact of Negation",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Metamorph",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Retraction Helix",
+      "count": 1
+    },
+    {
+      "name": "Rhystic Study",
+      "count": 1
+    },
+    {
+      "name": "Rings of Brighthearth",
+      "count": 1
+    },
+    {
+      "name": "Savor the Moment",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Scour for Scrap",
+      "count": 1
+    },
+    {
+      "name": "Sculpting Steel",
+      "count": 1
+    },
+    {
+      "name": "Sea Gate Restoration",
+      "count": 1
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 1
+    },
+    {
+      "name": "Sensei's Divining Top",
+      "count": 1
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Swan Song",
+      "count": 1
+    },
+    {
+      "name": "Talon Gates of Madara",
+      "count": 1
+    },
+    {
+      "name": "Temporal Manipulation",
+      "count": 1
+    },
+    {
+      "name": "Tezzeret the Seeker",
+      "count": 1
+    },
+    {
+      "name": "Tezzeret, Cruel Captain",
+      "count": 1
+    },
+    {
+      "name": "The Chain Veil",
+      "count": 1
+    },
+    {
+      "name": "The Eternity Elevator",
+      "count": 1
+    },
+    {
+      "name": "The One Ring",
+      "count": 1
+    },
+    {
+      "name": "Thran Dynamo",
+      "count": 1
+    },
+    {
+      "name": "Throne of Eldraine",
+      "count": 1
+    },
+    {
+      "name": "Torpor Orb",
+      "count": 1
+    },
+    {
+      "name": "Transit Mage",
+      "count": 1
+    },
+    {
+      "name": "Transmute Artifact",
+      "count": 1
+    },
+    {
+      "name": "Trickbind",
+      "count": 1
+    },
+    {
+      "name": "Trinisphere",
+      "count": 1
+    },
+    {
+      "name": "Ugin, Eye of the Storms",
+      "count": 1
+    },
+    {
+      "name": "Urza, Lord High Artificer",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Valley Floodcaller",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    },
+    {
+      "name": "Voltaic Key",
+      "count": 1
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 1
+    },
+    {
+      "name": "Whir of Invention",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Teferi, Temporal Archmage",
+      "count": 1
+    }
+  ],
+  "tags": [],
+  "hash": "e070f49baf2a8441",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 61,
+      "C": 2
+    },
+    "sourceCounts": {
+      "C": 4,
+      "U": 13
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 9
+      },
+      {
+        "name": "Ancient Tomb",
+        "count": 1
+      },
+      {
+        "name": "Cephalid Coliseum",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 91,
+      "totalCardCount": 91,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Chromatic Orrery"
+}

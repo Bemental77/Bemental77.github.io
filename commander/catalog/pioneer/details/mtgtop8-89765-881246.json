@@ -1,0 +1,219 @@
+{
+  "id": "mtgtop8-89765-881246",
+  "format": "pioneer",
+  "name": "Golgari Aggro",
+  "archetype": "Golgari Aggro",
+  "colors": [
+    "B",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ba Sing Se",
+    "Badgermole Cub",
+    "Blooming Marsh",
+    "Boseiju, Who Endures",
+    "Deep-Cavern Bat",
+    "Dundoolin Weaver",
+    "Elder Gargaroth",
+    "Elvish Mystic",
+    "Enduring Vitality",
+    "Fiend Artisan",
+    "Forest",
+    "Formidable Speaker",
+    "Haywire Mite",
+    "Keen-Eyed Curator",
+    "Kraul Harpooner",
+    "Lair of the Hydra",
+    "Llanowar Elves",
+    "Llanowar Wastes",
+    "Nature's Rhythm",
+    "Nykthos, Shrine to Nyx",
+    "Overgrown Tomb",
+    "Professor Dellian Fel",
+    "Setessan Petitioner",
+    "Shang-Chi, Master of Kung Fu",
+    "Surrak, Elusive Hunter",
+    "The Unbeatable Squirrel Girl",
+    "Thrun, Breaker of Silence",
+    "Tyvar, Jubilant Brawler",
+    "Ulvenwald Oddity"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 11,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89765&d=881246&f=PI",
+  "mainboard": [
+    {
+      "name": "Badgermole Cub",
+      "count": 4
+    },
+    {
+      "name": "Blooming Marsh",
+      "count": 4
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 2
+    },
+    {
+      "name": "Deep-Cavern Bat",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 4
+    },
+    {
+      "name": "Enduring Vitality",
+      "count": 4
+    },
+    {
+      "name": "Fiend Artisan",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 3
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 4
+    },
+    {
+      "name": "Keen-Eyed Curator",
+      "count": 1
+    },
+    {
+      "name": "Lair of the Hydra",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 4
+    },
+    {
+      "name": "Llanowar Wastes",
+      "count": 4
+    },
+    {
+      "name": "Nature's Rhythm",
+      "count": 4
+    },
+    {
+      "name": "Nykthos, Shrine to Nyx",
+      "count": 4
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 4
+    },
+    {
+      "name": "Shang-Chi, Master of Kung Fu",
+      "count": 4
+    },
+    {
+      "name": "The Unbeatable Squirrel Girl",
+      "count": 1
+    },
+    {
+      "name": "Tyvar, Jubilant Brawler",
+      "count": 2
+    },
+    {
+      "name": "Ulvenwald Oddity",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ba Sing Se",
+      "count": 1
+    },
+    {
+      "name": "Deep-Cavern Bat",
+      "count": 1
+    },
+    {
+      "name": "Dundoolin Weaver",
+      "count": 1
+    },
+    {
+      "name": "Elder Gargaroth",
+      "count": 1
+    },
+    {
+      "name": "Haywire Mite",
+      "count": 1
+    },
+    {
+      "name": "Keen-Eyed Curator",
+      "count": 3
+    },
+    {
+      "name": "Kraul Harpooner",
+      "count": 1
+    },
+    {
+      "name": "Professor Dellian Fel",
+      "count": 2
+    },
+    {
+      "name": "Setessan Petitioner",
+      "count": 1
+    },
+    {
+      "name": "Surrak, Elusive Hunter",
+      "count": 2
+    },
+    {
+      "name": "Thrun, Breaker of Silence",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "4b9d397fcd8da70c",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 53,
+      "B": 11
+    },
+    "sourceCounts": {
+      "B": 8,
+      "G": 14
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Blooming Marsh",
+        "count": 4
+      },
+      {
+        "name": "Llanowar Wastes",
+        "count": 4
+      },
+      {
+        "name": "Nykthos, Shrine to Nyx",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "The Unbeatable Squirrel Girl"
+}

@@ -1,0 +1,229 @@
+{
+  "id": "mtgtop8-91266-893140",
+  "format": "vintage",
+  "name": "Mono Black Scam",
+  "archetype": "Mono Black Scam",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Barrowgoyf",
+    "Black Lotus",
+    "Bloodstained Mire",
+    "Boggart Trawler",
+    "Dark Ritual",
+    "Dauthi Voidwalker",
+    "Demonic Consultation",
+    "Demonic Tutor",
+    "Disruptor Flute",
+    "Fatal Push",
+    "Fell the Profane",
+    "Grief",
+    "Leyline of the Void",
+    "Long Goodbye",
+    "Mai, Scornful Striker",
+    "Mental Misstep",
+    "Mindbreak Trap",
+    "Mox Jet",
+    "Necromentia",
+    "Null Rod",
+    "Orcish Bowmasters",
+    "Polluted Delta",
+    "Reanimate",
+    "Stillmoon Cavalier",
+    "Strip Mine",
+    "Swamp",
+    "Thoughtseize",
+    "Troll of Khazad-dûm",
+    "Verdant Catacombs",
+    "Vexing Bauble",
+    "Wasteland"
+  ],
+  "event": "Romancing the Stones 43 @ Austin (TX)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91266&d=893140&f=VI",
+  "mainboard": [
+    {
+      "name": "Barrowgoyf",
+      "count": 3
+    },
+    {
+      "name": "Black Lotus",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 1
+    },
+    {
+      "name": "Boggart Trawler",
+      "count": 4
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 4
+    },
+    {
+      "name": "Dauthi Voidwalker",
+      "count": 4
+    },
+    {
+      "name": "Demonic Consultation",
+      "count": 1
+    },
+    {
+      "name": "Demonic Tutor",
+      "count": 1
+    },
+    {
+      "name": "Fatal Push",
+      "count": 3
+    },
+    {
+      "name": "Fell the Profane",
+      "count": 1
+    },
+    {
+      "name": "Grief",
+      "count": 4
+    },
+    {
+      "name": "Mai, Scornful Striker",
+      "count": 3
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Mox Jet",
+      "count": 1
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 4
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Reanimate",
+      "count": 4
+    },
+    {
+      "name": "Strip Mine",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 5
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 4
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 2
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Disruptor Flute",
+      "count": 2
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 4
+    },
+    {
+      "name": "Long Goodbye",
+      "count": 2
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 3
+    },
+    {
+      "name": "Necromentia",
+      "count": 1
+    },
+    {
+      "name": "Null Rod",
+      "count": 1
+    },
+    {
+      "name": "Stillmoon Cavalier",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "992a2138f6d70071",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 53,
+      "U": 1
+    },
+    "sourceCounts": {
+      "C": 5,
+      "B": 5
+    },
+    "landCount": 14,
+    "predominantColors": [
+      "C",
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 5
+      },
+      {
+        "name": "Wasteland",
+        "count": 4
+      },
+      {
+        "name": "Verdant Catacombs",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [
+        "Black Lotus",
+        "Mox Jet"
+      ],
+      "complete": false
+    }
+  },
+  "artCard": "Troll of Khazad-dûm"
+}

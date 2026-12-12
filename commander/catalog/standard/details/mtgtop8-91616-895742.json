@@ -1,0 +1,195 @@
+{
+  "id": "mtgtop8-91616-895742",
+  "format": "standard",
+  "name": "Boros Dragons",
+  "archetype": "Boros Dragons",
+  "colors": [
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Boros Charm",
+    "Burst Lightning",
+    "Cavern of Souls",
+    "Clarion Conqueror",
+    "Dawn's Truce",
+    "Desolation of Smaug",
+    "Doorkeeper Thrull",
+    "Erode",
+    "Get Lost",
+    "High Noon",
+    "Maelstrom of the Spirit Dragon",
+    "Magmatic Hellkite",
+    "Momo, Friendly Flier",
+    "Mountain",
+    "Multiversal Passage",
+    "Nova Hellkite",
+    "Plains",
+    "Rest in Peace",
+    "Sacred Foundry",
+    "Sarkhan, Dragon Ascendant",
+    "Smaug the Magnificent",
+    "Stormshriek Feral",
+    "Sunbillow Verge",
+    "The Legend of Roku",
+    "Voice of Victory"
+  ],
+  "event": "2-Slot RCQ - Free-Entry @ Millennium Games (Rochester, NY)",
+  "date": "2026-10-03",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91616&d=895742&f=ST",
+  "mainboard": [
+    {
+      "name": "Boros Charm",
+      "count": 3
+    },
+    {
+      "name": "Burst Lightning",
+      "count": 3
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 4
+    },
+    {
+      "name": "Clarion Conqueror",
+      "count": 4
+    },
+    {
+      "name": "Maelstrom of the Spirit Dragon",
+      "count": 4
+    },
+    {
+      "name": "Magmatic Hellkite",
+      "count": 4
+    },
+    {
+      "name": "Momo, Friendly Flier",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 3
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 3
+    },
+    {
+      "name": "Nova Hellkite",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 4
+    },
+    {
+      "name": "Sarkhan, Dragon Ascendant",
+      "count": 4
+    },
+    {
+      "name": "Smaug the Magnificent",
+      "count": 4
+    },
+    {
+      "name": "Stormshriek Feral",
+      "count": 2
+    },
+    {
+      "name": "Sunbillow Verge",
+      "count": 4
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dawn's Truce",
+      "count": 3
+    },
+    {
+      "name": "Desolation of Smaug",
+      "count": 1
+    },
+    {
+      "name": "Doorkeeper Thrull",
+      "count": 2
+    },
+    {
+      "name": "Erode",
+      "count": 2
+    },
+    {
+      "name": "Get Lost",
+      "count": 2
+    },
+    {
+      "name": "High Noon",
+      "count": 1
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 3
+    },
+    {
+      "name": "The Legend of Roku",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "04bb4461e1548eb9",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 38,
+      "W": 15
+    },
+    "sourceCounts": {
+      "R": 11,
+      "W": 10
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Cavern of Souls",
+        "count": 4
+      },
+      {
+        "name": "Maelstrom of the Spirit Dragon",
+        "count": 4
+      },
+      {
+        "name": "Sacred Foundry",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Nova Hellkite"
+}

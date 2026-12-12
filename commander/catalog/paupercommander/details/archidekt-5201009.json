@@ -1,0 +1,510 @@
+{
+  "id": "archidekt-5201009",
+  "format": "paupercommander",
+  "name": "Mahadi - Treasure Trove",
+  "archetype": "Mahadi - Treasure Trove",
+  "colors": [
+    "B",
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Altar's Reap",
+    "Armor of Shadows",
+    "Ash Barrens",
+    "Barren Moor",
+    "Basilisk Gate",
+    "Beamtown Beatstick",
+    "Big Score",
+    "Black Dragon Gate",
+    "Body Dropper",
+    "Bojuka Bog",
+    "Chain Devil",
+    "Charcoal Diamond",
+    "Cliffgate",
+    "Commander's Sphere",
+    "Cranial Ram",
+    "Deadly Derision",
+    "Deadly Dispute",
+    "Debt to the Kami",
+    "Desert of the Glorified",
+    "Dire Fleet Hoarder",
+    "Dragon Fodder",
+    "Dread Return",
+    "Evolving Wilds",
+    "Faithless Looting",
+    "Feed the Swarm",
+    "Fire Diamond",
+    "Forgotten Cave",
+    "Gateway Plaza",
+    "Geothermal Bog",
+    "Gibbering Barricade",
+    "Gilded Pinions",
+    "Gleaming Barrier",
+    "Goldhound",
+    "Goldvein Pick",
+    "Guildsworn Prowler",
+    "Haunt of the Dead Marshes",
+    "Heap Gate",
+    "Hoard Robber",
+    "Ingenious Artillerist",
+    "Kuldotha Rebirth",
+    "Lash of the Balrog",
+    "Lightning Bolt",
+    "Maestros Theater",
+    "Mahadi, Emporium Master",
+    "Marut",
+    "Mirkwood Bats",
+    "Mold Folk",
+    "Mortuary Mire",
+    "Mountain",
+    "Murder",
+    "Nadier's Nightblade",
+    "Nasty End",
+    "Nefarious Imp",
+    "Oliphaunt",
+    "Phyrexian Vivisector",
+    "Pirate's Pillage",
+    "Plundering Barbarian",
+    "Polluted Mire",
+    "Rakdos Carnarium",
+    "Rakdos Cluestone",
+    "Rakdos Guildgate",
+    "Rakdos Locket",
+    "Rapacious Dragon",
+    "Reckless Barbarian",
+    "Reckless Fireweaver",
+    "Reckoner's Bargain",
+    "Sam's Desperate Rescue",
+    "Scream Puff",
+    "Shiny Impetus",
+    "Smashing Success",
+    "Smoldering Crater",
+    "Sticky Fingers",
+    "Stirge",
+    "Swamp",
+    "Syphon Mind",
+    "Terminate",
+    "Thieves' Tools",
+    "Thrill of Possibility",
+    "Tiamat's Fanatics",
+    "Troll of Khazad-dûm",
+    "Ulamog's Crusher",
+    "Undercity Scrounger",
+    "Unexpected Windfall",
+    "Vault Robber",
+    "Writhing Necromass",
+    "Young Red Dragon",
+    "Zhentarim Bandit"
+  ],
+  "event": "Archidekt",
+  "date": "2024-08-14",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5201009",
+  "mainboard": [
+    {
+      "name": "Altar's Reap",
+      "count": 1
+    },
+    {
+      "name": "Armor of Shadows",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Basilisk Gate",
+      "count": 1
+    },
+    {
+      "name": "Beamtown Beatstick",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Black Dragon Gate",
+      "count": 1
+    },
+    {
+      "name": "Body Dropper",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Chain Devil",
+      "count": 1
+    },
+    {
+      "name": "Charcoal Diamond",
+      "count": 1
+    },
+    {
+      "name": "Cliffgate",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Cranial Ram",
+      "count": 1
+    },
+    {
+      "name": "Deadly Derision",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Debt to the Kami",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Glorified",
+      "count": 1
+    },
+    {
+      "name": "Dire Fleet Hoarder",
+      "count": 1
+    },
+    {
+      "name": "Dragon Fodder",
+      "count": 1
+    },
+    {
+      "name": "Dread Return",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Fire Diamond",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Gateway Plaza",
+      "count": 1
+    },
+    {
+      "name": "Geothermal Bog",
+      "count": 1
+    },
+    {
+      "name": "Gibbering Barricade",
+      "count": 1
+    },
+    {
+      "name": "Gilded Pinions",
+      "count": 1
+    },
+    {
+      "name": "Gleaming Barrier",
+      "count": 1
+    },
+    {
+      "name": "Goldhound",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Guildsworn Prowler",
+      "count": 1
+    },
+    {
+      "name": "Haunt of the Dead Marshes",
+      "count": 1
+    },
+    {
+      "name": "Heap Gate",
+      "count": 1
+    },
+    {
+      "name": "Hoard Robber",
+      "count": 1
+    },
+    {
+      "name": "Ingenious Artillerist",
+      "count": 1
+    },
+    {
+      "name": "Kuldotha Rebirth",
+      "count": 1
+    },
+    {
+      "name": "Lash of the Balrog",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Maestros Theater",
+      "count": 1
+    },
+    {
+      "name": "Marut",
+      "count": 1
+    },
+    {
+      "name": "Mirkwood Bats",
+      "count": 1
+    },
+    {
+      "name": "Mold Folk",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 8
+    },
+    {
+      "name": "Murder",
+      "count": 1
+    },
+    {
+      "name": "Nadier's Nightblade",
+      "count": 1
+    },
+    {
+      "name": "Nasty End",
+      "count": 1
+    },
+    {
+      "name": "Nefarious Imp",
+      "count": 1
+    },
+    {
+      "name": "Oliphaunt",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Vivisector",
+      "count": 1
+    },
+    {
+      "name": "Pirate's Pillage",
+      "count": 1
+    },
+    {
+      "name": "Plundering Barbarian",
+      "count": 1
+    },
+    {
+      "name": "Polluted Mire",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Carnarium",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Cluestone",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Locket",
+      "count": 1
+    },
+    {
+      "name": "Rapacious Dragon",
+      "count": 1
+    },
+    {
+      "name": "Reckless Barbarian",
+      "count": 1
+    },
+    {
+      "name": "Reckless Fireweaver",
+      "count": 1
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 1
+    },
+    {
+      "name": "Sam's Desperate Rescue",
+      "count": 1
+    },
+    {
+      "name": "Scream Puff",
+      "count": 1
+    },
+    {
+      "name": "Shiny Impetus",
+      "count": 1
+    },
+    {
+      "name": "Smashing Success",
+      "count": 1
+    },
+    {
+      "name": "Smoldering Crater",
+      "count": 1
+    },
+    {
+      "name": "Sticky Fingers",
+      "count": 1
+    },
+    {
+      "name": "Stirge",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 7
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "Terminate",
+      "count": 1
+    },
+    {
+      "name": "Thieves' Tools",
+      "count": 1
+    },
+    {
+      "name": "Thrill of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Tiamat's Fanatics",
+      "count": 1
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 1
+    },
+    {
+      "name": "Ulamog's Crusher",
+      "count": 1
+    },
+    {
+      "name": "Undercity Scrounger",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Vault Robber",
+      "count": 1
+    },
+    {
+      "name": "Writhing Necromass",
+      "count": 1
+    },
+    {
+      "name": "Young Red Dragon",
+      "count": 1
+    },
+    {
+      "name": "Zhentarim Bandit",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Mahadi, Emporium Master",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Competitive PDH",
+    "Sacrifice",
+    "Treasure",
+    "by Deathstrike280"
+  ],
+  "hash": "14378c47d444e4cf",
+  "viewCount": 1208,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "B": 37,
+      "R": 27
+    },
+    "sourceCounts": {
+      "C": 2,
+      "B": 15,
+      "R": 13
+    },
+    "landCount": 33,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 8
+      },
+      {
+        "name": "Swamp",
+        "count": 7
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 86,
+      "totalCardCount": 86,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Marut"
+}

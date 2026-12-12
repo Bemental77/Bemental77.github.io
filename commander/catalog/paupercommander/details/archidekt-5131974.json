@@ -1,0 +1,462 @@
+{
+  "id": "archidekt-5131974",
+  "format": "paupercommander",
+  "name": "Spellslinger",
+  "archetype": "Spellslinger",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Accelerate",
+    "Arcane Signet",
+    "Artful Dodge",
+    "Balmor, Battlemage Captain",
+    "Bloodwater Entity",
+    "Brainstorm",
+    "Burning Prophet",
+    "Command Tower",
+    "Confound",
+    "Consider",
+    "Counterspell",
+    "Crash Through",
+    "Crimson Wisps",
+    "Cruel Witness",
+    "Dwarven Forge-Chanter",
+    "Elusive Spellfist",
+    "Expedite",
+    "Faithless Looting",
+    "Festival Crasher",
+    "Fire Urchin",
+    "Firebrand Archer",
+    "First Day of Class",
+    "Fists of Flame",
+    "Flood of Recollection",
+    "Forgotten Cave",
+    "Frantic Search",
+    "Ghitu Amplifier",
+    "Gitaxian Probe",
+    "Goblin Electromancer",
+    "Goblin Wizardry",
+    "Gut Shot",
+    "Guttersnipe",
+    "Impulse",
+    "Island",
+    "Izzet Boilerworks",
+    "Izzet Charm",
+    "Izzet Cluestone",
+    "Izzet Guildgate",
+    "Izzet Locket",
+    "Izzet Signet",
+    "Jhessian Thief",
+    "Keep Safe",
+    "Kessig Flamebreather",
+    "Kiln Fiend",
+    "Lightning Bolt",
+    "Lonely Sandbar",
+    "Lotus Path Djinn",
+    "Mind Stone",
+    "Molten Tributary",
+    "Monastery Swiftspear",
+    "Mountain",
+    "Negate",
+    "Niblis of Dusk",
+    "Nivix Cyclops",
+    "Opt",
+    "Ponder",
+    "Preordain",
+    "Prismari Campus",
+    "Pyre Hound",
+    "Pyroceratops",
+    "Renegade Tactics",
+    "Ringwarden Owl",
+    "Riverwheel Aerialists",
+    "Shadow Rift",
+    "Silverbluff Bridge",
+    "Sky Theater Strix",
+    "Sleight of Hand",
+    "Slip Through Space",
+    "Snap",
+    "Spellgorger Weird",
+    "Swiftwater Cliffs",
+    "The Autonomous Furnace",
+    "The Surgical Bay",
+    "Thermo-Alchemist",
+    "Thrill of Possibility",
+    "Treasure Cruise",
+    "Wee Dragonauts",
+    "Whispersilk Cloak"
+  ],
+  "event": "Archidekt",
+  "date": "2024-10-15",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5131974",
+  "mainboard": [
+    {
+      "name": "Accelerate",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Artful Dodge",
+      "count": 1
+    },
+    {
+      "name": "Bloodwater Entity",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Burning Prophet",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Confound",
+      "count": 1
+    },
+    {
+      "name": "Consider",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Crash Through",
+      "count": 1
+    },
+    {
+      "name": "Crimson Wisps",
+      "count": 1
+    },
+    {
+      "name": "Cruel Witness",
+      "count": 1
+    },
+    {
+      "name": "Dwarven Forge-Chanter",
+      "count": 1
+    },
+    {
+      "name": "Elusive Spellfist",
+      "count": 1
+    },
+    {
+      "name": "Expedite",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Festival Crasher",
+      "count": 1
+    },
+    {
+      "name": "Fire Urchin",
+      "count": 1
+    },
+    {
+      "name": "Firebrand Archer",
+      "count": 1
+    },
+    {
+      "name": "First Day of Class",
+      "count": 1
+    },
+    {
+      "name": "Fists of Flame",
+      "count": 1
+    },
+    {
+      "name": "Flood of Recollection",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Ghitu Amplifier",
+      "count": 1
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Goblin Electromancer",
+      "count": 1
+    },
+    {
+      "name": "Goblin Wizardry",
+      "count": 1
+    },
+    {
+      "name": "Gut Shot",
+      "count": 1
+    },
+    {
+      "name": "Guttersnipe",
+      "count": 1
+    },
+    {
+      "name": "Impulse",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 13
+    },
+    {
+      "name": "Izzet Boilerworks",
+      "count": 1
+    },
+    {
+      "name": "Izzet Charm",
+      "count": 1
+    },
+    {
+      "name": "Izzet Cluestone",
+      "count": 1
+    },
+    {
+      "name": "Izzet Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Izzet Locket",
+      "count": 1
+    },
+    {
+      "name": "Izzet Signet",
+      "count": 1
+    },
+    {
+      "name": "Jhessian Thief",
+      "count": 1
+    },
+    {
+      "name": "Keep Safe",
+      "count": 1
+    },
+    {
+      "name": "Kessig Flamebreather",
+      "count": 1
+    },
+    {
+      "name": "Kiln Fiend",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Lotus Path Djinn",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Molten Tributary",
+      "count": 1
+    },
+    {
+      "name": "Monastery Swiftspear",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 11
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Niblis of Dusk",
+      "count": 1
+    },
+    {
+      "name": "Nivix Cyclops",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Prismari Campus",
+      "count": 1
+    },
+    {
+      "name": "Pyre Hound",
+      "count": 1
+    },
+    {
+      "name": "Pyroceratops",
+      "count": 1
+    },
+    {
+      "name": "Renegade Tactics",
+      "count": 1
+    },
+    {
+      "name": "Ringwarden Owl",
+      "count": 1
+    },
+    {
+      "name": "Riverwheel Aerialists",
+      "count": 1
+    },
+    {
+      "name": "Shadow Rift",
+      "count": 1
+    },
+    {
+      "name": "Silverbluff Bridge",
+      "count": 1
+    },
+    {
+      "name": "Sky Theater Strix",
+      "count": 1
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 1
+    },
+    {
+      "name": "Slip Through Space",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Spellgorger Weird",
+      "count": 1
+    },
+    {
+      "name": "Swiftwater Cliffs",
+      "count": 1
+    },
+    {
+      "name": "The Autonomous Furnace",
+      "count": 1
+    },
+    {
+      "name": "The Surgical Bay",
+      "count": 1
+    },
+    {
+      "name": "Thermo-Alchemist",
+      "count": 1
+    },
+    {
+      "name": "Thrill of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Wee Dragonauts",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Balmor, Battlemage Captain",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Aggro",
+    "Prowess",
+    "Spellslinger",
+    "by Thanquol"
+  ],
+  "hash": "ef8cc55487cddb39",
+  "viewCount": 1009,
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 31,
+      "U": 36
+    },
+    "sourceCounts": {
+      "R": 19,
+      "U": 21
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 13
+      },
+      {
+        "name": "Mountain",
+        "count": 11
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 77,
+      "totalCardCount": 77,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

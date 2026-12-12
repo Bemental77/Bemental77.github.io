@@ -1,0 +1,191 @@
+{
+  "id": "mtgtop8-91442-894473",
+  "format": "standard",
+  "name": "Boros Tokens",
+  "archetype": "Boros Tokens",
+  "colors": [
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Belladonna Took",
+    "Bilbo's Gambit",
+    "Dalkovan Encampment",
+    "Fountainport",
+    "Frontline Rush",
+    "Inspiring Vantage",
+    "Mountain",
+    "Plains",
+    "Political Triumph",
+    "Pyrrhic Strike",
+    "Rest in Peace",
+    "Sacred Foundry",
+    "Seam Rip",
+    "Song of Totentanz",
+    "Stadium Headliner",
+    "Suki, Courageous Rescuer",
+    "Sunbillow Verge",
+    "Sunspine Lynx",
+    "The Last Ronin's Technique",
+    "Torch the Tower",
+    "Voice of Victory",
+    "Warleader's Call"
+  ],
+  "event": "MTGO League",
+  "date": "2026-09-30",
+  "placement": 8,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91442&d=894473&f=ST",
+  "mainboard": [
+    {
+      "name": "Belladonna Took",
+      "count": 4
+    },
+    {
+      "name": "Dalkovan Encampment",
+      "count": 2
+    },
+    {
+      "name": "Fountainport",
+      "count": 2
+    },
+    {
+      "name": "Frontline Rush",
+      "count": 4
+    },
+    {
+      "name": "Inspiring Vantage",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 5
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Political Triumph",
+      "count": 4
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 4
+    },
+    {
+      "name": "Seam Rip",
+      "count": 2
+    },
+    {
+      "name": "Song of Totentanz",
+      "count": 4
+    },
+    {
+      "name": "Stadium Headliner",
+      "count": 4
+    },
+    {
+      "name": "Suki, Courageous Rescuer",
+      "count": 1
+    },
+    {
+      "name": "Sunbillow Verge",
+      "count": 4
+    },
+    {
+      "name": "The Last Ronin's Technique",
+      "count": 4
+    },
+    {
+      "name": "Torch the Tower",
+      "count": 3
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 4
+    },
+    {
+      "name": "Warleader's Call",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Bilbo's Gambit",
+      "count": 3
+    },
+    {
+      "name": "Pyrrhic Strike",
+      "count": 2
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 4
+    },
+    {
+      "name": "Seam Rip",
+      "count": 2
+    },
+    {
+      "name": "Sunspine Lynx",
+      "count": 3
+    },
+    {
+      "name": "Torch the Tower",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "bec803c2c5b058e9",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 28,
+      "R": 19
+    },
+    "sourceCounts": {
+      "W": 15,
+      "C": 2,
+      "R": 17
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 5
+      },
+      {
+        "name": "Inspiring Vantage",
+        "count": 4
+      },
+      {
+        "name": "Sacred Foundry",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "The Last Ronin's Technique"
+}

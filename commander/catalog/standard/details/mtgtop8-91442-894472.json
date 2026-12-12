@@ -1,0 +1,183 @@
+{
+  "id": "mtgtop8-91442-894472",
+  "format": "standard",
+  "name": "UR Aggro",
+  "archetype": "UR Aggro",
+  "colors": [
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Ancestral Anger",
+    "Annul",
+    "Burnout Bashtronaut",
+    "Drake Hatcher",
+    "Dreadmaw's Ire",
+    "Elusive Otter",
+    "Full Bore",
+    "Hexing Squelcher",
+    "Leyline of Resonance",
+    "Mountain",
+    "Pompous Battlemage",
+    "Quantum Riddler",
+    "Riverpyre Verge",
+    "Secret Identity",
+    "Slickshot Show-Off",
+    "Spell Pierce",
+    "Spirebluff Canal",
+    "Starting Town",
+    "Steam Vents",
+    "Stingcaster Mage",
+    "Torpor Orb",
+    "Wild Ride"
+  ],
+  "event": "MTGO League",
+  "date": "2026-09-30",
+  "placement": 7,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91442&d=894472&f=ST",
+  "mainboard": [
+    {
+      "name": "Ancestral Anger",
+      "count": 4
+    },
+    {
+      "name": "Burnout Bashtronaut",
+      "count": 4
+    },
+    {
+      "name": "Drake Hatcher",
+      "count": 2
+    },
+    {
+      "name": "Elusive Otter",
+      "count": 4
+    },
+    {
+      "name": "Full Bore",
+      "count": 4
+    },
+    {
+      "name": "Leyline of Resonance",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 4
+    },
+    {
+      "name": "Pompous Battlemage",
+      "count": 4
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 4
+    },
+    {
+      "name": "Secret Identity",
+      "count": 4
+    },
+    {
+      "name": "Slickshot Show-Off",
+      "count": 4
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Starting Town",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Stingcaster Mage",
+      "count": 2
+    },
+    {
+      "name": "Wild Ride",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 1
+    },
+    {
+      "name": "Dreadmaw's Ire",
+      "count": 3
+    },
+    {
+      "name": "Hexing Squelcher",
+      "count": 2
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 4
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Torpor Orb",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "f20c0741cbdadb62",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 38,
+      "U": 10,
+      "G": 4
+    },
+    "sourceCounts": {
+      "R": 16,
+      "U": 12
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 4
+      },
+      {
+        "name": "Riverpyre Verge",
+        "count": 4
+      },
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 16,
+      "totalCardCount": 16,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Leyline of Resonance"
+}

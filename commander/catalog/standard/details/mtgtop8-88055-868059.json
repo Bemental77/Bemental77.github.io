@@ -1,0 +1,198 @@
+{
+  "id": "mtgtop8-88055-868059",
+  "format": "standard",
+  "name": "Gruul Aggro",
+  "archetype": "Gruul Aggro",
+  "colors": [
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Badgermole Cub",
+    "Botanical Sanctum",
+    "Bramble Familiar",
+    "Break Out",
+    "Breeding Pool",
+    "Craterhoof Behemoth",
+    "Explosive Prodigy",
+    "Forest",
+    "Formidable Speaker",
+    "Gene Pollinator",
+    "Glorious Decay",
+    "Guerrilla Gorilla",
+    "Llanowar Elves",
+    "Marang River Regent",
+    "Mockingbird",
+    "Multiversal Passage",
+    "Nature's Rhythm",
+    "Ouroboroid",
+    "Quantum Riddler",
+    "Sentinel of Lost Lore",
+    "Spider Manifestation",
+    "Spider-Sense",
+    "Stomping Ground",
+    "Thornspire Verge"
+  ],
+  "event": "Spectacular 100K @ Club Central Hurstville (Sydney, Australia)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=88055&d=868059&f=ST",
+  "mainboard": [
+    {
+      "name": "Badgermole Cub",
+      "count": 4
+    },
+    {
+      "name": "Botanical Sanctum",
+      "count": 4
+    },
+    {
+      "name": "Bramble Familiar",
+      "count": 2
+    },
+    {
+      "name": "Break Out",
+      "count": 4
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 4
+    },
+    {
+      "name": "Craterhoof Behemoth",
+      "count": 1
+    },
+    {
+      "name": "Explosive Prodigy",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 3
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 3
+    },
+    {
+      "name": "Gene Pollinator",
+      "count": 4
+    },
+    {
+      "name": "Guerrilla Gorilla",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 4
+    },
+    {
+      "name": "Marang River Regent",
+      "count": 1
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 4
+    },
+    {
+      "name": "Nature's Rhythm",
+      "count": 4
+    },
+    {
+      "name": "Ouroboroid",
+      "count": 2
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 2
+    },
+    {
+      "name": "Spider Manifestation",
+      "count": 4
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 4
+    },
+    {
+      "name": "Thornspire Verge",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Glorious Decay",
+      "count": 3
+    },
+    {
+      "name": "Mockingbird",
+      "count": 3
+    },
+    {
+      "name": "Ouroboroid",
+      "count": 1
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 1
+    },
+    {
+      "name": "Sentinel of Lost Lore",
+      "count": 4
+    },
+    {
+      "name": "Spider-Sense",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "ec68f3ef051b8b63",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 45,
+      "R": 9,
+      "U": 6
+    },
+    "sourceCounts": {
+      "G": 19,
+      "U": 8,
+      "R": 8
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Botanical Sanctum",
+        "count": 4
+      },
+      {
+        "name": "Breeding Pool",
+        "count": 4
+      },
+      {
+        "name": "Multiversal Passage",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Craterhoof Behemoth"
+}

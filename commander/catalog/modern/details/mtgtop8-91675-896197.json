@@ -1,0 +1,219 @@
+{
+  "id": "mtgtop8-91675-896197",
+  "format": "modern",
+  "name": "UR Cutter Prowess",
+  "archetype": "UR Cutter Prowess",
+  "colors": [
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-major-events"
+  ],
+  "cardNames": [
+    "Arid Mesa",
+    "Bloodstained Mire",
+    "Boomerang Basics",
+    "Celestial Purge",
+    "Consign to Memory",
+    "Cori-Steel Cutter",
+    "Dragon's Rage Channeler",
+    "Expressive Iteration",
+    "Fiery Islet",
+    "Lava Dart",
+    "Lightning Bolt",
+    "Mishra's Bauble",
+    "Monastery Swiftspear",
+    "Mountain",
+    "Mutagenic Growth",
+    "Mystical Dispute",
+    "Pompous Battlemage",
+    "Preordain",
+    "Sacred Foundry",
+    "Scalding Tarn",
+    "Slickshot Show-Off",
+    "Spell Snare",
+    "Steam Vents",
+    "Stormchaser's Talent",
+    "Thundering Falls",
+    "Tormod's Crypt",
+    "Unholy Heat",
+    "Wear / Tear",
+    "Wooded Foothills"
+  ],
+  "event": "Champions Cup Final @ BIG MAGIC (Yokohama, Japan)",
+  "date": "2026-10-03",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91675&d=896197&f=MO",
+  "mainboard": [
+    {
+      "name": "Arid Mesa",
+      "count": 3
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 2
+    },
+    {
+      "name": "Boomerang Basics",
+      "count": 3
+    },
+    {
+      "name": "Cori-Steel Cutter",
+      "count": 4
+    },
+    {
+      "name": "Dragon's Rage Channeler",
+      "count": 4
+    },
+    {
+      "name": "Expressive Iteration",
+      "count": 2
+    },
+    {
+      "name": "Fiery Islet",
+      "count": 1
+    },
+    {
+      "name": "Lava Dart",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Mishra's Bauble",
+      "count": 4
+    },
+    {
+      "name": "Monastery Swiftspear",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 2
+    },
+    {
+      "name": "Mutagenic Growth",
+      "count": 2
+    },
+    {
+      "name": "Pompous Battlemage",
+      "count": 2
+    },
+    {
+      "name": "Preordain",
+      "count": 4
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 3
+    },
+    {
+      "name": "Slickshot Show-Off",
+      "count": 2
+    },
+    {
+      "name": "Steam Vents",
+      "count": 3
+    },
+    {
+      "name": "Stormchaser's Talent",
+      "count": 2
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Celestial Purge",
+      "count": 2
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 4
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 1
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 2
+    },
+    {
+      "name": "Unholy Heat",
+      "count": 2
+    },
+    {
+      "name": "Wear / Tear",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "cb26c33ee583e2e9",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 11,
+      "R": 28,
+      "G": 2
+    },
+    "sourceCounts": {
+      "R": 8,
+      "U": 5,
+      "W": 1
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Arid Mesa",
+        "count": 3
+      },
+      {
+        "name": "Scalding Tarn",
+        "count": 3
+      },
+      {
+        "name": "Steam Vents",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Cori-Steel Cutter"
+}

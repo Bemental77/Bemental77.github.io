@@ -1,0 +1,469 @@
+{
+  "id": "archidekt-5964931",
+  "format": "paupercommander",
+  "name": "Bruenor Battlehammer",
+  "archetype": "Bruenor Battlehammer",
+  "colors": [
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Accorder's Shield",
+    "Ancient Den",
+    "Anvilwrought Raptor",
+    "Arcane Signet",
+    "Ardent Recruit",
+    "Armory of Iroas",
+    "Auriok Glaivemaster",
+    "Auriok Sunchaser",
+    "Beamtown Beatstick",
+    "Blacksmith's Skill",
+    "Bladed Pinions",
+    "Bladegraft Aspirant",
+    "Boots of Speed",
+    "Boros Guildgate",
+    "Boros Signet",
+    "Bruenor Battlehammer",
+    "Burning Prophet",
+    "Cathar's Shield",
+    "Cathartic Reunion",
+    "Ceremonial Knife",
+    "Champion of the Flame",
+    "Cliffhaven Kitesail",
+    "Cloak of the Bat",
+    "Command Tower",
+    "Commander's Sphere",
+    "Dwarfhold Champion",
+    "Everflowing Chalice",
+    "Evolving Wilds",
+    "Executioner's Hood",
+    "Explorer's Scope",
+    "Faithless Looting",
+    "Fire Prophecy",
+    "Fleetfeather Sandals",
+    "Forsake the Worldly",
+    "Foundry Inspector",
+    "Galvanic Blast",
+    "Goblin Gaveleer",
+    "Gods Willing",
+    "Gold Myr",
+    "Goldvein Pick",
+    "Golem-Skin Gauntlets",
+    "Greataxe",
+    "Greatsword of Tyr",
+    "Haunted Cloak",
+    "Hedgewitch's Mask",
+    "Iron Myr",
+    "Jaya's Greeting",
+    "Kitesail Apprentice",
+    "Kor Outfitter",
+    "Leather Armor",
+    "Leonin Den-Guard",
+    "Lightning Bolt",
+    "Lightning Spear",
+    "Lorehold Campus",
+    "Militant Inquisitor",
+    "Mountain",
+    "Myr Adapter",
+    "Palace Sentinels",
+    "Path of Ancestry",
+    "Plains",
+    "Prying Blade",
+    "Reprobation",
+    "Rustvale Bridge",
+    "Shelter",
+    "Skyhunter Cub",
+    "Skyscanner",
+    "Slagwurm Armor",
+    "Spirited Companion",
+    "Starnheim Courser",
+    "Sunspear Shikari",
+    "Terramorphic Expanse",
+    "Thrill of Possibility",
+    "Thriving Bluff",
+    "Unexpected Windfall",
+    "Vanguard's Shield",
+    "Vorrac Battlehorns",
+    "Vulshok Morningstar",
+    "Whispersilk Cloak",
+    "Wind-Scarred Crag"
+  ],
+  "event": "Archidekt",
+  "date": "2025-05-21",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5964931",
+  "mainboard": [
+    {
+      "name": "Accorder's Shield",
+      "count": 1
+    },
+    {
+      "name": "Ancient Den",
+      "count": 1
+    },
+    {
+      "name": "Anvilwrought Raptor",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ardent Recruit",
+      "count": 1
+    },
+    {
+      "name": "Armory of Iroas",
+      "count": 1
+    },
+    {
+      "name": "Auriok Glaivemaster",
+      "count": 1
+    },
+    {
+      "name": "Auriok Sunchaser",
+      "count": 1
+    },
+    {
+      "name": "Beamtown Beatstick",
+      "count": 1
+    },
+    {
+      "name": "Blacksmith's Skill",
+      "count": 1
+    },
+    {
+      "name": "Bladed Pinions",
+      "count": 1
+    },
+    {
+      "name": "Bladegraft Aspirant",
+      "count": 1
+    },
+    {
+      "name": "Boots of Speed",
+      "count": 1
+    },
+    {
+      "name": "Boros Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Boros Signet",
+      "count": 1
+    },
+    {
+      "name": "Burning Prophet",
+      "count": 1
+    },
+    {
+      "name": "Cathar's Shield",
+      "count": 1
+    },
+    {
+      "name": "Cathartic Reunion",
+      "count": 1
+    },
+    {
+      "name": "Ceremonial Knife",
+      "count": 1
+    },
+    {
+      "name": "Champion of the Flame",
+      "count": 1
+    },
+    {
+      "name": "Cliffhaven Kitesail",
+      "count": 1
+    },
+    {
+      "name": "Cloak of the Bat",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Dwarfhold Champion",
+      "count": 1
+    },
+    {
+      "name": "Everflowing Chalice",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Executioner's Hood",
+      "count": 1
+    },
+    {
+      "name": "Explorer's Scope",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Fire Prophecy",
+      "count": 1
+    },
+    {
+      "name": "Fleetfeather Sandals",
+      "count": 1
+    },
+    {
+      "name": "Forsake the Worldly",
+      "count": 1
+    },
+    {
+      "name": "Foundry Inspector",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Blast",
+      "count": 1
+    },
+    {
+      "name": "Goblin Gaveleer",
+      "count": 1
+    },
+    {
+      "name": "Gods Willing",
+      "count": 1
+    },
+    {
+      "name": "Gold Myr",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Golem-Skin Gauntlets",
+      "count": 1
+    },
+    {
+      "name": "Greataxe",
+      "count": 1
+    },
+    {
+      "name": "Greatsword of Tyr",
+      "count": 1
+    },
+    {
+      "name": "Haunted Cloak",
+      "count": 1
+    },
+    {
+      "name": "Hedgewitch's Mask",
+      "count": 1
+    },
+    {
+      "name": "Iron Myr",
+      "count": 1
+    },
+    {
+      "name": "Jaya's Greeting",
+      "count": 1
+    },
+    {
+      "name": "Kitesail Apprentice",
+      "count": 1
+    },
+    {
+      "name": "Kor Outfitter",
+      "count": 1
+    },
+    {
+      "name": "Leather Armor",
+      "count": 1
+    },
+    {
+      "name": "Leonin Den-Guard",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Lightning Spear",
+      "count": 1
+    },
+    {
+      "name": "Lorehold Campus",
+      "count": 1
+    },
+    {
+      "name": "Militant Inquisitor",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 11
+    },
+    {
+      "name": "Myr Adapter",
+      "count": 1
+    },
+    {
+      "name": "Palace Sentinels",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 12
+    },
+    {
+      "name": "Prying Blade",
+      "count": 1
+    },
+    {
+      "name": "Reprobation",
+      "count": 1
+    },
+    {
+      "name": "Rustvale Bridge",
+      "count": 1
+    },
+    {
+      "name": "Shelter",
+      "count": 1
+    },
+    {
+      "name": "Skyhunter Cub",
+      "count": 1
+    },
+    {
+      "name": "Skyscanner",
+      "count": 1
+    },
+    {
+      "name": "Slagwurm Armor",
+      "count": 1
+    },
+    {
+      "name": "Spirited Companion",
+      "count": 1
+    },
+    {
+      "name": "Starnheim Courser",
+      "count": 1
+    },
+    {
+      "name": "Sunspear Shikari",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thrill of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Thriving Bluff",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Vanguard's Shield",
+      "count": 1
+    },
+    {
+      "name": "Vorrac Battlehorns",
+      "count": 1
+    },
+    {
+      "name": "Vulshok Morningstar",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Wind-Scarred Crag",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Bruenor Battlehammer",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Aggro",
+    "Budget",
+    "Casual",
+    "Equipment",
+    "Power Matters",
+    "by ryguy080"
+  ],
+  "hash": "7ca530b5cd144baf",
+  "viewCount": 2345,
+  "manaProfile": {
+    "colors": [
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 21,
+      "R": 16
+    },
+    "sourceCounts": {
+      "W": 17,
+      "R": 15
+    },
+    "landCount": 33,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 12
+      },
+      {
+        "name": "Mountain",
+        "count": 11
+      },
+      {
+        "name": "Ancient Den",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 78,
+      "totalCardCount": 78,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Anvilwrought Raptor"
+}

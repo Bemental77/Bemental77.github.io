@@ -1,0 +1,241 @@
+{
+  "id": "mtgtop8-89071-875989",
+  "format": "pioneer",
+  "name": "Mono Black Control",
+  "archetype": "Mono Black Control",
+  "colors": [
+    "B",
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Bitterbloom Bearer",
+    "Castle Locthwain",
+    "Cecil, Dark Knight",
+    "Damping Sphere",
+    "Duress",
+    "End of the Hunt",
+    "Extinction Event",
+    "Fatal Push",
+    "Field of Ruin",
+    "Gifted Aetherborn",
+    "Go Blank",
+    "Go for the Throat",
+    "Graveyard Trespasser",
+    "Invoke Despair",
+    "Liliana of the Veil",
+    "Morlun, Devourer of Spiders",
+    "Mutavault",
+    "Necromentia",
+    "Preacher of the Schism",
+    "Ray of Enfeeblement",
+    "Sheoldred, the Apocalypse",
+    "Strategic Betrayal",
+    "Swamp",
+    "Takenuma, Abandoned Mire",
+    "The Meathook Massacre",
+    "The Soul Stone",
+    "Thoughtseize",
+    "Unholy Annex / Ritual Chamber",
+    "Unlicensed Hearse",
+    "Urborg, Tomb of Yawgmoth"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89071&d=875989&f=PI",
+  "mainboard": [
+    {
+      "name": "Bitterbloom Bearer",
+      "count": 2
+    },
+    {
+      "name": "Castle Locthwain",
+      "count": 3
+    },
+    {
+      "name": "Cecil, Dark Knight",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "End of the Hunt",
+      "count": 1
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Field of Ruin",
+      "count": 2
+    },
+    {
+      "name": "Gifted Aetherborn",
+      "count": 4
+    },
+    {
+      "name": "Go Blank",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Graveyard Trespasser",
+      "count": 3
+    },
+    {
+      "name": "Invoke Despair",
+      "count": 1
+    },
+    {
+      "name": "Liliana of the Veil",
+      "count": 1
+    },
+    {
+      "name": "Morlun, Devourer of Spiders",
+      "count": 1
+    },
+    {
+      "name": "Mutavault",
+      "count": 4
+    },
+    {
+      "name": "Preacher of the Schism",
+      "count": 1
+    },
+    {
+      "name": "Sheoldred, the Apocalypse",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 14
+    },
+    {
+      "name": "Takenuma, Abandoned Mire",
+      "count": 1
+    },
+    {
+      "name": "The Meathook Massacre",
+      "count": 1
+    },
+    {
+      "name": "The Soul Stone",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Unholy Annex / Ritual Chamber",
+      "count": 4
+    },
+    {
+      "name": "Urborg, Tomb of Yawgmoth",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Damping Sphere",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 1
+    },
+    {
+      "name": "End of the Hunt",
+      "count": 1
+    },
+    {
+      "name": "Extinction Event",
+      "count": 1
+    },
+    {
+      "name": "Go Blank",
+      "count": 1
+    },
+    {
+      "name": "Invoke Despair",
+      "count": 2
+    },
+    {
+      "name": "Necromentia",
+      "count": 2
+    },
+    {
+      "name": "Ray of Enfeeblement",
+      "count": 2
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 1
+    },
+    {
+      "name": "The Meathook Massacre",
+      "count": 1
+    },
+    {
+      "name": "Unlicensed Hearse",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "ba987a2223b8b131",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 57
+    },
+    "sourceCounts": {
+      "B": 19,
+      "C": 6
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 14
+      },
+      {
+        "name": "Mutavault",
+        "count": 4
+      },
+      {
+        "name": "Castle Locthwain",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-card-artifact+local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Invoke Despair"
+}

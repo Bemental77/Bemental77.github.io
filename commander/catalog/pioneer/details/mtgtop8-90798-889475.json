@@ -1,0 +1,211 @@
+{
+  "id": "mtgtop8-90798-889475",
+  "format": "pioneer",
+  "name": "Goblins",
+  "archetype": "Goblins",
+  "colors": [
+    "B",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Azog, Moria's Ruin",
+    "Blackcleave Cliffs",
+    "Blazemire Verge",
+    "Blood Crypt",
+    "Cacophony Scamp",
+    "Cavern of Souls",
+    "Celestial Reunion",
+    "Collected Company",
+    "Exuberant Fuseling",
+    "Fable of the Mirror-Breaker",
+    "Fatal Push",
+    "Goblin Instigator",
+    "Goblin-town Flunkies",
+    "Haunted Ridge",
+    "Hobgoblin Bandit Lord",
+    "Howlsquad Heavy",
+    "Legion Loyalist",
+    "Mountain",
+    "Pyroclasm",
+    "Rakdos Charm",
+    "Rundvelt Hordemaster",
+    "Sheoldred's Edict",
+    "Skirk Prospector",
+    "Stomping Ground",
+    "Taster of Wares",
+    "The Great Goblin",
+    "Thornspire Verge"
+  ],
+  "event": "Online 26th @ Pioneer Spark!!",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90798&d=889475&f=PI",
+  "mainboard": [
+    {
+      "name": "Azog, Moria's Ruin",
+      "count": 1
+    },
+    {
+      "name": "Blackcleave Cliffs",
+      "count": 4
+    },
+    {
+      "name": "Blazemire Verge",
+      "count": 3
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 3
+    },
+    {
+      "name": "Cacophony Scamp",
+      "count": 4
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 3
+    },
+    {
+      "name": "Celestial Reunion",
+      "count": 4
+    },
+    {
+      "name": "Collected Company",
+      "count": 4
+    },
+    {
+      "name": "Exuberant Fuseling",
+      "count": 1
+    },
+    {
+      "name": "Goblin Instigator",
+      "count": 4
+    },
+    {
+      "name": "Goblin-town Flunkies",
+      "count": 4
+    },
+    {
+      "name": "Haunted Ridge",
+      "count": 1
+    },
+    {
+      "name": "Howlsquad Heavy",
+      "count": 1
+    },
+    {
+      "name": "Legion Loyalist",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 3
+    },
+    {
+      "name": "Rundvelt Hordemaster",
+      "count": 4
+    },
+    {
+      "name": "Skirk Prospector",
+      "count": 4
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 3
+    },
+    {
+      "name": "Taster of Wares",
+      "count": 2
+    },
+    {
+      "name": "The Great Goblin",
+      "count": 3
+    },
+    {
+      "name": "Thornspire Verge",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Fable of the Mirror-Breaker",
+      "count": 4
+    },
+    {
+      "name": "Fatal Push",
+      "count": 3
+    },
+    {
+      "name": "Hobgoblin Bandit Lord",
+      "count": 2
+    },
+    {
+      "name": "Pyroclasm",
+      "count": 2
+    },
+    {
+      "name": "Rakdos Charm",
+      "count": 1
+    },
+    {
+      "name": "Sheoldred's Edict",
+      "count": 1
+    },
+    {
+      "name": "Taster of Wares",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "1952bcb10169d790",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "B": 9,
+      "R": 29,
+      "G": 8
+    },
+    "sourceCounts": {
+      "B": 11,
+      "R": 20,
+      "G": 6
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Blackcleave Cliffs",
+        "count": 4
+      },
+      {
+        "name": "Blazemire Verge",
+        "count": 3
+      },
+      {
+        "name": "Blood Crypt",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Collected Company"
+}

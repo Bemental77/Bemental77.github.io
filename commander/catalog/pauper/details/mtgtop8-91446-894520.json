@@ -1,0 +1,202 @@
+{
+  "id": "mtgtop8-91446-894520",
+  "format": "pauper",
+  "name": "Gruul Aggro",
+  "archetype": "Gruul Aggro",
+  "colors": [
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Annoyed Altisaur",
+    "Arbor Elf",
+    "Avenging Hunter",
+    "Boarding Party",
+    "Bonder's Ornament",
+    "Breath Weapon",
+    "Cast into the Fire",
+    "Crimson Fleet Commodore",
+    "Eldrazi Repurposer",
+    "Faerie Macabre",
+    "Generous Ent",
+    "Gorilla Shaman",
+    "Highland Forest",
+    "Mwonvuli Acid-Moss",
+    "Pyroblast",
+    "Relic of Progenitus",
+    "Sagu Wildling",
+    "Snow-Covered Forest",
+    "Snow-Covered Mountain",
+    "Structural Distortion",
+    "Suplex",
+    "Thermokarst",
+    "Utopia Sprawl",
+    "Vandalblast",
+    "Wild Growth",
+    "Writhing Chrysalis"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 7,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91446&d=894520&f=PAU",
+  "mainboard": [
+    {
+      "name": "Annoyed Altisaur",
+      "count": 3
+    },
+    {
+      "name": "Arbor Elf",
+      "count": 4
+    },
+    {
+      "name": "Avenging Hunter",
+      "count": 3
+    },
+    {
+      "name": "Boarding Party",
+      "count": 4
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Crimson Fleet Commodore",
+      "count": 1
+    },
+    {
+      "name": "Eldrazi Repurposer",
+      "count": 2
+    },
+    {
+      "name": "Generous Ent",
+      "count": 2
+    },
+    {
+      "name": "Highland Forest",
+      "count": 1
+    },
+    {
+      "name": "Mwonvuli Acid-Moss",
+      "count": 4
+    },
+    {
+      "name": "Sagu Wildling",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Forest",
+      "count": 14
+    },
+    {
+      "name": "Snow-Covered Mountain",
+      "count": 2
+    },
+    {
+      "name": "Structural Distortion",
+      "count": 2
+    },
+    {
+      "name": "Suplex",
+      "count": 1
+    },
+    {
+      "name": "Thermokarst",
+      "count": 4
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 4
+    },
+    {
+      "name": "Wild Growth",
+      "count": 3
+    },
+    {
+      "name": "Writhing Chrysalis",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Breath Weapon",
+      "count": 3
+    },
+    {
+      "name": "Cast into the Fire",
+      "count": 1
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 2
+    },
+    {
+      "name": "Gorilla Shaman",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 3
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 2
+    },
+    {
+      "name": "Suplex",
+      "count": 1
+    },
+    {
+      "name": "Vandalblast",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "71ef66034eb368cc",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "G": 46,
+      "R": 12
+    },
+    "sourceCounts": {
+      "G": 15,
+      "R": 3
+    },
+    "landCount": 17,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Forest",
+        "count": 14
+      },
+      {
+        "name": "Snow-Covered Mountain",
+        "count": 2
+      },
+      {
+        "name": "Highland Forest",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Annoyed Altisaur"
+}

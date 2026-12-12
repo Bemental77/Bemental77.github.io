@@ -1,0 +1,214 @@
+{
+  "id": "mtgtop8-90928-890579",
+  "format": "pioneer",
+  "name": "Golgari Aggro",
+  "archetype": "Golgari Aggro",
+  "colors": [
+    "B",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Augur of Autumn",
+    "Badgermole Cub",
+    "Blooming Marsh",
+    "Boseiju, Who Endures",
+    "Craterhoof Behemoth",
+    "Darkbore Pathway",
+    "Elvish Mystic",
+    "Enduring Vitality",
+    "Fatal Push",
+    "Fiend Artisan",
+    "Forest",
+    "Formidable Speaker",
+    "Haywire Mite",
+    "Keen-Eyed Curator",
+    "Kraul Harpooner",
+    "Leatherhead, Swamp Stalker",
+    "Llanowar Elves",
+    "Nature's Rhythm",
+    "Nykthos, Shrine to Nyx",
+    "Osteomancer Adept",
+    "Overgrown Tomb",
+    "Shang-Chi, Master of Kung Fu",
+    "Surrak, Elusive Hunter",
+    "The Unbeatable Squirrel Girl",
+    "Thoughtseize",
+    "Turntimber Symbiosis",
+    "Tyvar, Jubilant Brawler",
+    "Tyvar, the Pummeler"
+  ],
+  "event": "MTGO League",
+  "date": "2026-09-16",
+  "placement": 7,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90928&d=890579&f=PI",
+  "mainboard": [
+    {
+      "name": "Badgermole Cub",
+      "count": 4
+    },
+    {
+      "name": "Blooming Marsh",
+      "count": 4
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Craterhoof Behemoth",
+      "count": 1
+    },
+    {
+      "name": "Darkbore Pathway",
+      "count": 4
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 4
+    },
+    {
+      "name": "Enduring Vitality",
+      "count": 4
+    },
+    {
+      "name": "Fiend Artisan",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 4
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 2
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 4
+    },
+    {
+      "name": "Nature's Rhythm",
+      "count": 4
+    },
+    {
+      "name": "Nykthos, Shrine to Nyx",
+      "count": 3
+    },
+    {
+      "name": "Osteomancer Adept",
+      "count": 1
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 4
+    },
+    {
+      "name": "Shang-Chi, Master of Kung Fu",
+      "count": 2
+    },
+    {
+      "name": "The Unbeatable Squirrel Girl",
+      "count": 4
+    },
+    {
+      "name": "Turntimber Symbiosis",
+      "count": 2
+    },
+    {
+      "name": "Tyvar, Jubilant Brawler",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Augur of Autumn",
+      "count": 1
+    },
+    {
+      "name": "Fatal Push",
+      "count": 2
+    },
+    {
+      "name": "Haywire Mite",
+      "count": 2
+    },
+    {
+      "name": "Keen-Eyed Curator",
+      "count": 2
+    },
+    {
+      "name": "Kraul Harpooner",
+      "count": 2
+    },
+    {
+      "name": "Leatherhead, Swamp Stalker",
+      "count": 1
+    },
+    {
+      "name": "Shang-Chi, Master of Kung Fu",
+      "count": 1
+    },
+    {
+      "name": "Surrak, Elusive Hunter",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 2
+    },
+    {
+      "name": "Tyvar, the Pummeler",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "174aeec11993f9ad",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 65,
+      "B": 13
+    },
+    "sourceCounts": {
+      "B": 12,
+      "G": 17
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Blooming Marsh",
+        "count": 4
+      },
+      {
+        "name": "Darkbore Pathway",
+        "count": 4
+      },
+      {
+        "name": "Forest",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Craterhoof Behemoth"
+}

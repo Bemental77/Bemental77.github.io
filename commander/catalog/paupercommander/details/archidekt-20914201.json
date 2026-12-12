@@ -1,0 +1,398 @@
+{
+  "id": "archidekt-20914201",
+  "format": "paupercommander",
+  "name": "Sphinx",
+  "archetype": "Sphinx",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abundant Growth",
+    "All That Glitters",
+    "Ancestral Mask",
+    "Arbor Elf",
+    "Armadillo Cloak",
+    "Avacyn's Pilgrim",
+    "Big Score",
+    "Blighted Burgeoning",
+    "Brass Knuckles",
+    "Candlelight Vigil",
+    "Cartouche of Strength",
+    "Command Tower",
+    "Dawn's Reflection",
+    "Dragon Scales",
+    "Edge of the Divinity",
+    "Elves of Deep Shadow",
+    "Elvish Mystic",
+    "Eternal Thirst",
+    "Ethereal Armor",
+    "Favor of the Overbeing",
+    "Fertile Ground",
+    "Flaming Fist",
+    "Foresee",
+    "Fyndhorn Elves",
+    "Gift of Paradise",
+    "Glittering Frost",
+    "Grafted Growth",
+    "Heliod's Pilgrim",
+    "Llanowar Elves",
+    "Mammoth Umbra",
+    "Market Festival",
+    "Nature's Embrace",
+    "New Horizons",
+    "Nyxborn Hydra",
+    "Overgrowth",
+    "Pirate's Pillage",
+    "Portent Tracker",
+    "Preordain",
+    "Psychotic Fury",
+    "Read the Bones",
+    "Rime Tender",
+    "Runes of the Deus",
+    "Rush of Knowledge",
+    "Scour All Possibilities",
+    "Scourge of the Nobilis",
+    "Sculptor of Winter",
+    "Sentinel's Eyes",
+    "Sheltered Aerie",
+    "Shielding Plax",
+    "Shrine Steward",
+    "Snow-Covered Forest",
+    "Soul's Might",
+    "Sphinx of the Guildpact",
+    "Squire's Devotion",
+    "Steel of the Godhead",
+    "Syphon Mind",
+    "Tamiyo's Epiphany",
+    "Temur Battle Rage",
+    "Thirst for Meaning",
+    "Totem-Guide Hartebeest",
+    "Unexplained Vision",
+    "Utopia Sprawl",
+    "Verdant Haven",
+    "Voyaging Satyr",
+    "Wild Growth"
+  ],
+  "event": "Archidekt",
+  "date": "2026-03-26",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/20914201",
+  "mainboard": [
+    {
+      "name": "Abundant Growth",
+      "count": 1
+    },
+    {
+      "name": "All That Glitters",
+      "count": 1
+    },
+    {
+      "name": "Ancestral Mask",
+      "count": 1
+    },
+    {
+      "name": "Arbor Elf",
+      "count": 1
+    },
+    {
+      "name": "Armadillo Cloak",
+      "count": 1
+    },
+    {
+      "name": "Avacyn's Pilgrim",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Blighted Burgeoning",
+      "count": 1
+    },
+    {
+      "name": "Brass Knuckles",
+      "count": 1
+    },
+    {
+      "name": "Candlelight Vigil",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Strength",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Dawn's Reflection",
+      "count": 1
+    },
+    {
+      "name": "Dragon Scales",
+      "count": 1
+    },
+    {
+      "name": "Edge of the Divinity",
+      "count": 1
+    },
+    {
+      "name": "Elves of Deep Shadow",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Eternal Thirst",
+      "count": 1
+    },
+    {
+      "name": "Ethereal Armor",
+      "count": 1
+    },
+    {
+      "name": "Favor of the Overbeing",
+      "count": 1
+    },
+    {
+      "name": "Fertile Ground",
+      "count": 1
+    },
+    {
+      "name": "Flaming Fist",
+      "count": 1
+    },
+    {
+      "name": "Foresee",
+      "count": 1
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 1
+    },
+    {
+      "name": "Gift of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Glittering Frost",
+      "count": 1
+    },
+    {
+      "name": "Grafted Growth",
+      "count": 1
+    },
+    {
+      "name": "Heliod's Pilgrim",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Mammoth Umbra",
+      "count": 1
+    },
+    {
+      "name": "Market Festival",
+      "count": 1
+    },
+    {
+      "name": "Nature's Embrace",
+      "count": 1
+    },
+    {
+      "name": "New Horizons",
+      "count": 1
+    },
+    {
+      "name": "Nyxborn Hydra",
+      "count": 1
+    },
+    {
+      "name": "Overgrowth",
+      "count": 1
+    },
+    {
+      "name": "Pirate's Pillage",
+      "count": 1
+    },
+    {
+      "name": "Portent Tracker",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Psychotic Fury",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Rime Tender",
+      "count": 1
+    },
+    {
+      "name": "Runes of the Deus",
+      "count": 1
+    },
+    {
+      "name": "Rush of Knowledge",
+      "count": 1
+    },
+    {
+      "name": "Scour All Possibilities",
+      "count": 1
+    },
+    {
+      "name": "Scourge of the Nobilis",
+      "count": 1
+    },
+    {
+      "name": "Sculptor of Winter",
+      "count": 1
+    },
+    {
+      "name": "Sentinel's Eyes",
+      "count": 1
+    },
+    {
+      "name": "Sheltered Aerie",
+      "count": 1
+    },
+    {
+      "name": "Shielding Plax",
+      "count": 1
+    },
+    {
+      "name": "Shrine Steward",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Forest",
+      "count": 36
+    },
+    {
+      "name": "Soul's Might",
+      "count": 1
+    },
+    {
+      "name": "Squire's Devotion",
+      "count": 1
+    },
+    {
+      "name": "Steel of the Godhead",
+      "count": 1
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Epiphany",
+      "count": 1
+    },
+    {
+      "name": "Temur Battle Rage",
+      "count": 1
+    },
+    {
+      "name": "Thirst for Meaning",
+      "count": 1
+    },
+    {
+      "name": "Totem-Guide Hartebeest",
+      "count": 1
+    },
+    {
+      "name": "Unexplained Vision",
+      "count": 1
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 1
+    },
+    {
+      "name": "Verdant Haven",
+      "count": 1
+    },
+    {
+      "name": "Voyaging Satyr",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Sphinx of the Guildpact",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by kent7777777"
+  ],
+  "hash": "b9e067139bffd98b",
+  "viewCount": 2170,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 33,
+      "W": 14,
+      "R": 6,
+      "B": 4,
+      "U": 10
+    },
+    "sourceCounts": {
+      "G": 36
+    },
+    "landCount": 37,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Forest",
+        "count": 36
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 64,
+      "totalCardCount": 64,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Mammoth Umbra"
+}

@@ -1,0 +1,457 @@
+{
+  "id": "archidekt-3341761",
+  "format": "paupercommander",
+  "name": "Pauper Wilson",
+  "archetype": "Pauper Wilson",
+  "colors": [
+    "B",
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Agent of the Shadow Thieves",
+    "Airship Crash",
+    "Alchemist's Vial",
+    "Ancient Animus",
+    "Arcane Signet",
+    "Armor of Shadows",
+    "Armory of Iroas",
+    "Bladed Pinions",
+    "Blight Sickle",
+    "Cliffhaven Kitesail",
+    "Cloak of the Bat",
+    "Command Tower",
+    "Commencement of Festivities",
+    "Commune with Beavers",
+    "Cranial Plating",
+    "Darkmoss Bridge",
+    "Darkness",
+    "Darksteel Axe",
+    "Dross Skullbomb",
+    "Explore",
+    "Farseek",
+    "Feral Deathgorger",
+    "Fog",
+    "Forest",
+    "Forge of Heroes",
+    "Foul Orchard",
+    "Goldvein Pick",
+    "Golem-Skin Gauntlets",
+    "Golgari Guildgate",
+    "Golgari Rot Farm",
+    "Haunted Mire",
+    "Heritage Reclamation",
+    "Implement of Ferocity",
+    "Invigorate",
+    "Jousting Lance",
+    "Jungle Hollow",
+    "Leather Armor",
+    "Lembas",
+    "Longstalk Brawl",
+    "Lull",
+    "Master's Rebuke",
+    "Maximum Overdrive",
+    "Maze Skullbomb",
+    "Mutant's Prey",
+    "Nature's Lore",
+    "Night's Whisper",
+    "Nihil Spellbomb",
+    "Oblivion's Hunger",
+    "Offer Immortality",
+    "Opal Palace",
+    "Origin of Metalbending",
+    "Phyresis",
+    "Ram Through",
+    "Relic of Progenitus",
+    "Respite",
+    "Return to Action",
+    "Return to Nature",
+    "Risky Shortcut",
+    "Run Over",
+    "Sign in Blood",
+    "Snakeskin Veil",
+    "Snuff Out",
+    "Spore Frog",
+    "Swamp",
+    "Tamiyo's Safekeeping",
+    "Three Visits",
+    "Titanic Brawl",
+    "Trailblazer's Torch",
+    "Unexpected Fangs",
+    "Vanguard's Shield",
+    "Viridescent Wisps",
+    "Whispersilk Cloak",
+    "Wilson, Refined Grizzly",
+    "Wilt",
+    "Witherbloom Campus",
+    "Without Weakness",
+    "Woodland Chasm"
+  ],
+  "event": "Archidekt",
+  "date": "2026-01-29",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/3341761",
+  "mainboard": [
+    {
+      "name": "Airship Crash",
+      "count": 1
+    },
+    {
+      "name": "Alchemist's Vial",
+      "count": 1
+    },
+    {
+      "name": "Ancient Animus",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Armor of Shadows",
+      "count": 1
+    },
+    {
+      "name": "Armory of Iroas",
+      "count": 1
+    },
+    {
+      "name": "Bladed Pinions",
+      "count": 1
+    },
+    {
+      "name": "Blight Sickle",
+      "count": 1
+    },
+    {
+      "name": "Cliffhaven Kitesail",
+      "count": 1
+    },
+    {
+      "name": "Cloak of the Bat",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commencement of Festivities",
+      "count": 1
+    },
+    {
+      "name": "Commune with Beavers",
+      "count": 1
+    },
+    {
+      "name": "Cranial Plating",
+      "count": 1
+    },
+    {
+      "name": "Darkmoss Bridge",
+      "count": 1
+    },
+    {
+      "name": "Darkness",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Axe",
+      "count": 1
+    },
+    {
+      "name": "Dross Skullbomb",
+      "count": 1
+    },
+    {
+      "name": "Explore",
+      "count": 1
+    },
+    {
+      "name": "Farseek",
+      "count": 1
+    },
+    {
+      "name": "Feral Deathgorger",
+      "count": 1
+    },
+    {
+      "name": "Fog",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 13
+    },
+    {
+      "name": "Forge of Heroes",
+      "count": 1
+    },
+    {
+      "name": "Foul Orchard",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Golem-Skin Gauntlets",
+      "count": 1
+    },
+    {
+      "name": "Golgari Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Golgari Rot Farm",
+      "count": 1
+    },
+    {
+      "name": "Haunted Mire",
+      "count": 1
+    },
+    {
+      "name": "Heritage Reclamation",
+      "count": 1
+    },
+    {
+      "name": "Implement of Ferocity",
+      "count": 1
+    },
+    {
+      "name": "Invigorate",
+      "count": 1
+    },
+    {
+      "name": "Jousting Lance",
+      "count": 1
+    },
+    {
+      "name": "Jungle Hollow",
+      "count": 1
+    },
+    {
+      "name": "Leather Armor",
+      "count": 1
+    },
+    {
+      "name": "Lembas",
+      "count": 1
+    },
+    {
+      "name": "Longstalk Brawl",
+      "count": 1
+    },
+    {
+      "name": "Lull",
+      "count": 1
+    },
+    {
+      "name": "Master's Rebuke",
+      "count": 1
+    },
+    {
+      "name": "Maximum Overdrive",
+      "count": 1
+    },
+    {
+      "name": "Maze Skullbomb",
+      "count": 1
+    },
+    {
+      "name": "Mutant's Prey",
+      "count": 1
+    },
+    {
+      "name": "Nature's Lore",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Oblivion's Hunger",
+      "count": 1
+    },
+    {
+      "name": "Offer Immortality",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Origin of Metalbending",
+      "count": 1
+    },
+    {
+      "name": "Phyresis",
+      "count": 1
+    },
+    {
+      "name": "Ram Through",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 1
+    },
+    {
+      "name": "Respite",
+      "count": 1
+    },
+    {
+      "name": "Return to Action",
+      "count": 1
+    },
+    {
+      "name": "Return to Nature",
+      "count": 1
+    },
+    {
+      "name": "Risky Shortcut",
+      "count": 1
+    },
+    {
+      "name": "Run Over",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Spore Frog",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 12
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Three Visits",
+      "count": 1
+    },
+    {
+      "name": "Titanic Brawl",
+      "count": 1
+    },
+    {
+      "name": "Trailblazer's Torch",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Fangs",
+      "count": 1
+    },
+    {
+      "name": "Vanguard's Shield",
+      "count": 1
+    },
+    {
+      "name": "Viridescent Wisps",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Wilt",
+      "count": 1
+    },
+    {
+      "name": "Witherbloom Campus",
+      "count": 1
+    },
+    {
+      "name": "Without Weakness",
+      "count": 1
+    },
+    {
+      "name": "Woodland Chasm",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Agent of the Shadow Thieves",
+      "count": 1
+    },
+    {
+      "name": "Wilson, Refined Grizzly",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by fluffgar"
+  ],
+  "hash": "af60d7f9414ba070",
+  "viewCount": 1823,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 26,
+      "B": 16
+    },
+    "sourceCounts": {
+      "B": 20,
+      "G": 21,
+      "C": 1
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 13
+      },
+      {
+        "name": "Swamp",
+        "count": 12
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 75,
+      "totalCardCount": 75,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Feral Deathgorger"
+}

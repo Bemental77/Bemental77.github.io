@@ -1,0 +1,242 @@
+{
+  "id": "mtgtop8-91675-896224",
+  "format": "modern",
+  "name": "Sultai Birthing Ritual",
+  "archetype": "Sultai Birthing Ritual",
+  "colors": [
+    "B",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abhorrent Oculus",
+    "Abrupt Decay",
+    "Birthing Ritual",
+    "Boggart Trawler",
+    "Breeding Pool",
+    "Consign to Memory",
+    "Fallaji Archaeologist",
+    "Fatal Push",
+    "Fell the Profane",
+    "Flare of Denial",
+    "Force of Negation",
+    "Harbinger of the Seas",
+    "Hedge Maze",
+    "Island",
+    "Kaito, Bane of Nightmares",
+    "Masked Vandal",
+    "Misty Rainforest",
+    "Necromentia",
+    "Nihil Spellbomb",
+    "Orcish Bowmasters",
+    "Overgrown Tomb",
+    "Plague Engineer",
+    "Polluted Delta",
+    "Psychic Frog",
+    "Spell Snare",
+    "Swamp",
+    "Thoughtseize",
+    "Thundertrap Trainer",
+    "Undercity Sewers",
+    "Unearth",
+    "Verdant Catacombs",
+    "Watery Grave"
+  ],
+  "event": "Champions Cup Final @ BIG MAGIC (Yokohama, Japan)",
+  "date": "",
+  "placement": 33,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91675&d=896224&f=MO",
+  "mainboard": [
+    {
+      "name": "Abhorrent Oculus",
+      "count": 4
+    },
+    {
+      "name": "Birthing Ritual",
+      "count": 4
+    },
+    {
+      "name": "Boggart Trawler",
+      "count": 2
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 1
+    },
+    {
+      "name": "Fallaji Archaeologist",
+      "count": 4
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Fell the Profane",
+      "count": 2
+    },
+    {
+      "name": "Flare of Denial",
+      "count": 4
+    },
+    {
+      "name": "Force of Negation",
+      "count": 2
+    },
+    {
+      "name": "Harbinger of the Seas",
+      "count": 1
+    },
+    {
+      "name": "Hedge Maze",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Kaito, Bane of Nightmares",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 2
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 2
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 4
+    },
+    {
+      "name": "Psychic Frog",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 2
+    },
+    {
+      "name": "Thundertrap Trainer",
+      "count": 4
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 3
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 4
+    },
+    {
+      "name": "Watery Grave",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrupt Decay",
+      "count": 2
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 4
+    },
+    {
+      "name": "Harbinger of the Seas",
+      "count": 1
+    },
+    {
+      "name": "Kaito, Bane of Nightmares",
+      "count": 1
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 1
+    },
+    {
+      "name": "Necromentia",
+      "count": 2
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Plague Engineer",
+      "count": 1
+    },
+    {
+      "name": "Spell Snare",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "1d749001a1bc5e5d",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 31,
+      "G": 4,
+      "B": 22
+    },
+    "sourceCounts": {
+      "G": 3,
+      "U": 5,
+      "B": 4
+    },
+    "landCount": 17,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Polluted Delta",
+        "count": 4
+      },
+      {
+        "name": "Verdant Catacombs",
+        "count": 4
+      },
+      {
+        "name": "Misty Rainforest",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 25,
+      "totalCardCount": 25,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Fell the Profane"
+}

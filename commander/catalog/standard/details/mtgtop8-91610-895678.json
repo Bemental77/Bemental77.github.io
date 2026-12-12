@@ -1,0 +1,224 @@
+{
+  "id": "mtgtop8-91610-895678",
+  "format": "standard",
+  "name": "UW Control",
+  "archetype": "UW Control",
+  "colors": [
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Annul",
+    "Bender's Waterskin",
+    "Captain Marvel, Earth's Protector",
+    "Day of Judgment",
+    "Demolition Field",
+    "Disdainful Stroke",
+    "Emeritus of Ideation",
+    "Emeritus of Truce",
+    "Erode",
+    "Flashfreeze",
+    "Floodfarm Verge",
+    "Get Lost",
+    "Gleaming Bastion",
+    "Hallowed Fountain",
+    "Island",
+    "Meticulous Archive",
+    "Negate",
+    "No More Lies",
+    "Opt",
+    "Petrified Hamlet",
+    "Pinnacle Starcage",
+    "Plains",
+    "Rest in Peace",
+    "Seam Rip",
+    "Skycoach Waypoint",
+    "Spell Pierce",
+    "Spell Snare",
+    "The Legend of Kuruk",
+    "The Sentry, Golden Guardian",
+    "Three Steps Ahead"
+  ],
+  "event": "RCQ @ Recess Games (North Olmsted, OH)",
+  "date": "2026-10-03",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91610&d=895678&f=ST",
+  "mainboard": [
+    {
+      "name": "Bender's Waterskin",
+      "count": 4
+    },
+    {
+      "name": "Day of Judgment",
+      "count": 2
+    },
+    {
+      "name": "Demolition Field",
+      "count": 3
+    },
+    {
+      "name": "Emeritus of Ideation",
+      "count": 4
+    },
+    {
+      "name": "Emeritus of Truce",
+      "count": 4
+    },
+    {
+      "name": "Erode",
+      "count": 1
+    },
+    {
+      "name": "Floodfarm Verge",
+      "count": 4
+    },
+    {
+      "name": "Get Lost",
+      "count": 2
+    },
+    {
+      "name": "Gleaming Bastion",
+      "count": 2
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 4
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 1
+    },
+    {
+      "name": "No More Lies",
+      "count": 4
+    },
+    {
+      "name": "Opt",
+      "count": 4
+    },
+    {
+      "name": "Pinnacle Starcage",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 4
+    },
+    {
+      "name": "Seam Rip",
+      "count": 4
+    },
+    {
+      "name": "Skycoach Waypoint",
+      "count": 2
+    },
+    {
+      "name": "The Legend of Kuruk",
+      "count": 1
+    },
+    {
+      "name": "Three Steps Ahead",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 2
+    },
+    {
+      "name": "Captain Marvel, Earth's Protector",
+      "count": 1
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 2
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 2
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 1
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 2
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "The Sentry, Golden Guardian",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "85842b8e1c64d45c",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 31,
+      "U": 26
+    },
+    "sourceCounts": {
+      "C": 5,
+      "U": 13,
+      "W": 13
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "U",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Floodfarm Verge",
+        "count": 4
+      },
+      {
+        "name": "Hallowed Fountain",
+        "count": 4
+      },
+      {
+        "name": "Island",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Emeritus of Ideation"
+}

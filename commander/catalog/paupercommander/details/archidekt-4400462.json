@@ -1,0 +1,431 @@
+{
+  "id": "archidekt-4400462",
+  "format": "paupercommander",
+  "name": "Pauper Commander: Sssssachi",
+  "archetype": "Pauper Commander: Sssssachi",
+  "colors": [
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Adventure Awaits",
+    "Ainok Survivalist",
+    "Ambush Viper",
+    "Arcane Signet",
+    "Ash Barrens",
+    "Aspect of Hydra",
+    "Bamboo Grove Archer",
+    "Blight Mamba",
+    "Bosk Banneret",
+    "Cabaretti Courtyard",
+    "Charge Through",
+    "Command Tower",
+    "Commander's Sphere",
+    "Cultivate",
+    "Death-Hood Cobra",
+    "Dissenter's Deliverance",
+    "Dread Linnorm",
+    "Elvish Visionary",
+    "Explore",
+    "Fang of Shigeki",
+    "Forest",
+    "Glass Asp",
+    "Horizon Spellbomb",
+    "Hunter's Ambush",
+    "Implement of Ferocity",
+    "Invigorate",
+    "Ivy Lane Denizen",
+    "Jade Bearer",
+    "Jadecraft Artisan",
+    "Jewel-Eyed Cobra",
+    "Llanowar Augur",
+    "Llanowar Empath",
+    "Marsh Boa",
+    "Marsh Viper",
+    "Martyr of Spores",
+    "Maze Skullbomb",
+    "Moss Diamond",
+    "Moss Viper",
+    "Nessian Asp",
+    "Nissa's Pilgrimage",
+    "Nylea's Huntmaster",
+    "Oran-Rief Invoker",
+    "Orochi Leafcaller",
+    "Orochi Sustainer",
+    "Outmuscle",
+    "Path of Ancestry",
+    "Quicksand",
+    "Rampant Growth",
+    "Ranger's Path",
+    "Repopulate",
+    "Revive",
+    "Sachi, Daughter of Seshiro",
+    "Sakura-Tribe Elder",
+    "Sakura-Tribe Springcaller",
+    "Satyr Grovedancer",
+    "Scent of Ivy",
+    "Seedling Charm",
+    "Shaman of Spring",
+    "Silverback Shaman",
+    "Slime Molding",
+    "Strength in Numbers",
+    "Tangle Asp",
+    "Terramorphic Expanse",
+    "The Hunter Maze",
+    "Tranquil Thicket",
+    "Trusted Forcemage",
+    "Untamed Might",
+    "Whisperer of the Wilds",
+    "Wickerbough Elder",
+    "Wildheart Invoker",
+    "Wilt",
+    "Yeva's Forcemage"
+  ],
+  "event": "Archidekt",
+  "date": "2023-10-23",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4400462",
+  "mainboard": [
+    {
+      "name": "Adventure Awaits",
+      "count": 1
+    },
+    {
+      "name": "Ainok Survivalist",
+      "count": 1
+    },
+    {
+      "name": "Ambush Viper",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Aspect of Hydra",
+      "count": 1
+    },
+    {
+      "name": "Bamboo Grove Archer",
+      "count": 1
+    },
+    {
+      "name": "Blight Mamba",
+      "count": 1
+    },
+    {
+      "name": "Bosk Banneret",
+      "count": 1
+    },
+    {
+      "name": "Cabaretti Courtyard",
+      "count": 1
+    },
+    {
+      "name": "Charge Through",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Death-Hood Cobra",
+      "count": 1
+    },
+    {
+      "name": "Dissenter's Deliverance",
+      "count": 1
+    },
+    {
+      "name": "Dread Linnorm",
+      "count": 1
+    },
+    {
+      "name": "Elvish Visionary",
+      "count": 1
+    },
+    {
+      "name": "Explore",
+      "count": 1
+    },
+    {
+      "name": "Fang of Shigeki",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 29
+    },
+    {
+      "name": "Glass Asp",
+      "count": 1
+    },
+    {
+      "name": "Horizon Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Hunter's Ambush",
+      "count": 1
+    },
+    {
+      "name": "Implement of Ferocity",
+      "count": 1
+    },
+    {
+      "name": "Invigorate",
+      "count": 1
+    },
+    {
+      "name": "Ivy Lane Denizen",
+      "count": 1
+    },
+    {
+      "name": "Jade Bearer",
+      "count": 1
+    },
+    {
+      "name": "Jadecraft Artisan",
+      "count": 1
+    },
+    {
+      "name": "Jewel-Eyed Cobra",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Augur",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Empath",
+      "count": 1
+    },
+    {
+      "name": "Marsh Boa",
+      "count": 1
+    },
+    {
+      "name": "Marsh Viper",
+      "count": 1
+    },
+    {
+      "name": "Martyr of Spores",
+      "count": 1
+    },
+    {
+      "name": "Maze Skullbomb",
+      "count": 1
+    },
+    {
+      "name": "Moss Diamond",
+      "count": 1
+    },
+    {
+      "name": "Moss Viper",
+      "count": 1
+    },
+    {
+      "name": "Nessian Asp",
+      "count": 1
+    },
+    {
+      "name": "Nissa's Pilgrimage",
+      "count": 1
+    },
+    {
+      "name": "Nylea's Huntmaster",
+      "count": 1
+    },
+    {
+      "name": "Oran-Rief Invoker",
+      "count": 1
+    },
+    {
+      "name": "Orochi Leafcaller",
+      "count": 1
+    },
+    {
+      "name": "Orochi Sustainer",
+      "count": 1
+    },
+    {
+      "name": "Outmuscle",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Quicksand",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Ranger's Path",
+      "count": 1
+    },
+    {
+      "name": "Repopulate",
+      "count": 1
+    },
+    {
+      "name": "Revive",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Springcaller",
+      "count": 1
+    },
+    {
+      "name": "Satyr Grovedancer",
+      "count": 1
+    },
+    {
+      "name": "Scent of Ivy",
+      "count": 1
+    },
+    {
+      "name": "Seedling Charm",
+      "count": 1
+    },
+    {
+      "name": "Shaman of Spring",
+      "count": 1
+    },
+    {
+      "name": "Silverback Shaman",
+      "count": 1
+    },
+    {
+      "name": "Slime Molding",
+      "count": 1
+    },
+    {
+      "name": "Strength in Numbers",
+      "count": 1
+    },
+    {
+      "name": "Tangle Asp",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "The Hunter Maze",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Trusted Forcemage",
+      "count": 1
+    },
+    {
+      "name": "Untamed Might",
+      "count": 1
+    },
+    {
+      "name": "Whisperer of the Wilds",
+      "count": 1
+    },
+    {
+      "name": "Wickerbough Elder",
+      "count": 1
+    },
+    {
+      "name": "Wildheart Invoker",
+      "count": 1
+    },
+    {
+      "name": "Wilt",
+      "count": 1
+    },
+    {
+      "name": "Yeva's Forcemage",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Sachi, Daughter of Seshiro",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Budget",
+    "Shamans",
+    "Snakes",
+    "by Dorkness_Unleashed"
+  ],
+  "hash": "32636477bd38ae52",
+  "viewCount": 1204,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 60
+    },
+    "sourceCounts": {
+      "C": 2,
+      "G": 31
+    },
+    "landCount": 37,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 29
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      },
+      {
+        "name": "Cabaretti Courtyard",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 71,
+      "totalCardCount": 71,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Dread Linnorm"
+}

@@ -1,0 +1,217 @@
+{
+  "id": "mtgtop8-91425-894353",
+  "format": "pauper",
+  "name": "Golgari Pestilence",
+  "archetype": "Golgari Pestilence",
+  "colors": [
+    "B",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Bojuka Bog",
+    "Bonder's Ornament",
+    "Campfire",
+    "Cast Down",
+    "Cauldron Familiar",
+    "Cut Down",
+    "Diabolic Edict",
+    "Drown in Sorrow",
+    "Duress",
+    "Eviscerator's Insight",
+    "Faerie Macabre",
+    "Fanatical Offering",
+    "Golgari Rot Farm",
+    "Grapple with Death",
+    "Haunted Mire",
+    "Heritage Reclamation",
+    "Ichor Wellspring",
+    "Khalni Garden",
+    "Lembas",
+    "Moment's Peace",
+    "Nihil Spellbomb",
+    "Nutrient Block",
+    "Pestilence",
+    "Snuff Out",
+    "Swamp",
+    "Tithing Blade",
+    "Troll of Khazad-dûm",
+    "Troublemaker Ouphe",
+    "Weather the Storm"
+  ],
+  "event": "MTGO Challenge 16",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91425&d=894353&f=PAU",
+  "mainboard": [
+    {
+      "name": "Bojuka Bog",
+      "count": 2
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Campfire",
+      "count": 3
+    },
+    {
+      "name": "Cast Down",
+      "count": 2
+    },
+    {
+      "name": "Cauldron Familiar",
+      "count": 3
+    },
+    {
+      "name": "Cut Down",
+      "count": 3
+    },
+    {
+      "name": "Eviscerator's Insight",
+      "count": 3
+    },
+    {
+      "name": "Fanatical Offering",
+      "count": 4
+    },
+    {
+      "name": "Golgari Rot Farm",
+      "count": 2
+    },
+    {
+      "name": "Grapple with Death",
+      "count": 1
+    },
+    {
+      "name": "Haunted Mire",
+      "count": 1
+    },
+    {
+      "name": "Heritage Reclamation",
+      "count": 1
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 2
+    },
+    {
+      "name": "Khalni Garden",
+      "count": 4
+    },
+    {
+      "name": "Lembas",
+      "count": 4
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 2
+    },
+    {
+      "name": "Nutrient Block",
+      "count": 4
+    },
+    {
+      "name": "Pestilence",
+      "count": 3
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 9
+    },
+    {
+      "name": "Tithing Blade",
+      "count": 2
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Diabolic Edict",
+      "count": 1
+    },
+    {
+      "name": "Drown in Sorrow",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 2
+    },
+    {
+      "name": "Moment's Peace",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Troublemaker Ouphe",
+      "count": 2
+    },
+    {
+      "name": "Weather the Storm",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "d2a1d733c1770f83",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G"
+    ],
+    "pipCounts": {
+      "B": 28,
+      "G": 2
+    },
+    "sourceCounts": {
+      "B": 14,
+      "G": 7
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 9
+      },
+      {
+        "name": "Khalni Garden",
+        "count": 4
+      },
+      {
+        "name": "Bojuka Bog",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Troll of Khazad-dûm"
+}

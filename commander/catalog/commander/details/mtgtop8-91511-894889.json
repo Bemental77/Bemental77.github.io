@@ -1,0 +1,447 @@
+{
+  "id": "mtgtop8-91511-894889",
+  "format": "commander",
+  "name": "Magda, Brazen Outlaw",
+  "archetype": "Magda, Brazen Outlaw",
+  "colors": [
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Academy Manufactor",
+    "Act of Treason",
+    "Anger",
+    "Balthor the Stout",
+    "Blazing Firesinger",
+    "Bomb Squad",
+    "Captain America's Motorcycle",
+    "Chaos Warp",
+    "Choreographed Sparks",
+    "Claim the Firstborn",
+    "Clock of Omens",
+    "Conqueror's Flail",
+    "Cool but Rude",
+    "Crackle with Power",
+    "Darksteel Citadel",
+    "Descent into Avernus",
+    "Dori, Bearer of Friends",
+    "Doublecast",
+    "Dualcaster Mage",
+    "Dwarven Bloodboiler",
+    "Funeral Longboat",
+    "Fíli and Kíli, Joyous",
+    "Glimpse the Impossible",
+    "Gut Shot",
+    "Hexing Squelcher",
+    "Jeska's Will",
+    "Knuckles the Echidna",
+    "Lotus Petal",
+    "Magda, Brazen Outlaw",
+    "Magma Spray",
+    "Mana Geyser",
+    "Manifold Key",
+    "Mine Layer",
+    "Mines of Moria",
+    "Mjölnir, Hammer of Thor",
+    "Mountain",
+    "Mox Amber",
+    "Mutiny",
+    "Orcrist, Goblin-cleaver",
+    "Paradise Mantle",
+    "Pardic Miner",
+    "Planar Chaos",
+    "Powerbalance",
+    "Prized Statue",
+    "Ragavan, Nimble Pilferer",
+    "Red Elemental Blast",
+    "Redirect Lightning",
+    "Roaming Throne",
+    "Sculpting Steel",
+    "Seething Song",
+    "Seize the Spoils",
+    "Shunt",
+    "Siege Smash",
+    "Smaug the Magnificent",
+    "Sol Ring",
+    "Soul-Guide Lantern",
+    "Spark Mage",
+    "Staff of Domination",
+    "Stalactite Dagger",
+    "Strixhaven Skycoach",
+    "Sudden Shock",
+    "Sundering Eruption",
+    "The Lonely Mountain",
+    "The Misty Mountains Cold",
+    "The One Ring",
+    "Thran Dynamo",
+    "Three Tree Mascot",
+    "Unexpected Windfall",
+    "Untimely Malfunction",
+    "Urza's Saga",
+    "Vandalblast",
+    "Vexing Bauble",
+    "Voltaic Key",
+    "Walking Ballista",
+    "Warmaker Gunship"
+  ],
+  "event": "Gem State CEDH: Anime ID @ The Mystic & The Mage x All About Games (Caldwell, ID)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91511&d=894889&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Academy Manufactor",
+      "count": 1
+    },
+    {
+      "name": "Act of Treason",
+      "count": 1
+    },
+    {
+      "name": "Anger",
+      "count": 1
+    },
+    {
+      "name": "Balthor the Stout",
+      "count": 1
+    },
+    {
+      "name": "Blazing Firesinger",
+      "count": 1
+    },
+    {
+      "name": "Bomb Squad",
+      "count": 1
+    },
+    {
+      "name": "Captain America's Motorcycle",
+      "count": 1
+    },
+    {
+      "name": "Chaos Warp",
+      "count": 1
+    },
+    {
+      "name": "Choreographed Sparks",
+      "count": 1
+    },
+    {
+      "name": "Claim the Firstborn",
+      "count": 1
+    },
+    {
+      "name": "Clock of Omens",
+      "count": 1
+    },
+    {
+      "name": "Conqueror's Flail",
+      "count": 1
+    },
+    {
+      "name": "Cool but Rude",
+      "count": 1
+    },
+    {
+      "name": "Crackle with Power",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Descent into Avernus",
+      "count": 1
+    },
+    {
+      "name": "Dori, Bearer of Friends",
+      "count": 1
+    },
+    {
+      "name": "Doublecast",
+      "count": 1
+    },
+    {
+      "name": "Dualcaster Mage",
+      "count": 1
+    },
+    {
+      "name": "Dwarven Bloodboiler",
+      "count": 1
+    },
+    {
+      "name": "Fíli and Kíli, Joyous",
+      "count": 1
+    },
+    {
+      "name": "Funeral Longboat",
+      "count": 1
+    },
+    {
+      "name": "Glimpse the Impossible",
+      "count": 1
+    },
+    {
+      "name": "Gut Shot",
+      "count": 1
+    },
+    {
+      "name": "Hexing Squelcher",
+      "count": 1
+    },
+    {
+      "name": "Jeska's Will",
+      "count": 1
+    },
+    {
+      "name": "Knuckles the Echidna",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Magma Spray",
+      "count": 1
+    },
+    {
+      "name": "Mana Geyser",
+      "count": 1
+    },
+    {
+      "name": "Manifold Key",
+      "count": 1
+    },
+    {
+      "name": "Mine Layer",
+      "count": 1
+    },
+    {
+      "name": "Mines of Moria",
+      "count": 1
+    },
+    {
+      "name": "Mjölnir, Hammer of Thor",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 25
+    },
+    {
+      "name": "Mox Amber",
+      "count": 1
+    },
+    {
+      "name": "Mutiny",
+      "count": 1
+    },
+    {
+      "name": "Orcrist, Goblin-cleaver",
+      "count": 1
+    },
+    {
+      "name": "Paradise Mantle",
+      "count": 1
+    },
+    {
+      "name": "Pardic Miner",
+      "count": 1
+    },
+    {
+      "name": "Planar Chaos",
+      "count": 1
+    },
+    {
+      "name": "Powerbalance",
+      "count": 1
+    },
+    {
+      "name": "Prized Statue",
+      "count": 1
+    },
+    {
+      "name": "Ragavan, Nimble Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Redirect Lightning",
+      "count": 1
+    },
+    {
+      "name": "Roaming Throne",
+      "count": 1
+    },
+    {
+      "name": "Sculpting Steel",
+      "count": 1
+    },
+    {
+      "name": "Seething Song",
+      "count": 1
+    },
+    {
+      "name": "Seize the Spoils",
+      "count": 1
+    },
+    {
+      "name": "Shunt",
+      "count": 1
+    },
+    {
+      "name": "Siege Smash",
+      "count": 1
+    },
+    {
+      "name": "Smaug the Magnificent",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    },
+    {
+      "name": "Spark Mage",
+      "count": 1
+    },
+    {
+      "name": "Staff of Domination",
+      "count": 1
+    },
+    {
+      "name": "Stalactite Dagger",
+      "count": 1
+    },
+    {
+      "name": "Strixhaven Skycoach",
+      "count": 1
+    },
+    {
+      "name": "Sudden Shock",
+      "count": 1
+    },
+    {
+      "name": "Sundering Eruption",
+      "count": 1
+    },
+    {
+      "name": "The Lonely Mountain",
+      "count": 1
+    },
+    {
+      "name": "The Misty Mountains Cold",
+      "count": 1
+    },
+    {
+      "name": "The One Ring",
+      "count": 1
+    },
+    {
+      "name": "Thran Dynamo",
+      "count": 1
+    },
+    {
+      "name": "Three Tree Mascot",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Untimely Malfunction",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Vandalblast",
+      "count": 1
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 1
+    },
+    {
+      "name": "Voltaic Key",
+      "count": 1
+    },
+    {
+      "name": "Walking Ballista",
+      "count": 1
+    },
+    {
+      "name": "Warmaker Gunship",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Magda, Brazen Outlaw",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "2a3b6d02fc7b2b80",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 61
+    },
+    "sourceCounts": {
+      "C": 2,
+      "R": 27
+    },
+    "landCount": 29,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 25
+      },
+      {
+        "name": "Darksteel Citadel",
+        "count": 1
+      },
+      {
+        "name": "Mines of Moria",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 75,
+      "totalCardCount": 75,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Mana Geyser"
+}

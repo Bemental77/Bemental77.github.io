@@ -1,0 +1,424 @@
+{
+  "id": "archidekt-4306919",
+  "format": "paupercommander",
+  "name": "Tori D'Avenant, Fury Rider ( PDH )",
+  "archetype": "Tori D'Avenant, Fury Rider ( PDH )",
+  "colors": [
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Arcane Signet",
+    "Arcbound Tracker",
+    "Armory of Iroas",
+    "Battlefield Promotion",
+    "Benalish Lancer",
+    "Benalish Missionary",
+    "Blade Instructor",
+    "Captain's Call",
+    "Cartouche of Solidarity",
+    "Cathartic Reunion",
+    "Cloak of the Bat",
+    "Command Tower",
+    "Commander's Sphere",
+    "Destroy Evil",
+    "Dust to Dust",
+    "Ecologist's Terrarium",
+    "Elder Cathar",
+    "Evolving Wilds",
+    "Expanded Anatomy",
+    "Faithless Looting",
+    "Fellwar Stone",
+    "Fire Diamond",
+    "Goblin Assault Team",
+    "Greatsword of Tyr",
+    "Guardian of the Guildpact",
+    "Hammer Dropper",
+    "Heirs of Stromkirk",
+    "Impact Tremors",
+    "Iron Apprentice",
+    "Iron Bully",
+    "Keldon Strike Team",
+    "Lifelink",
+    "Light of Hope",
+    "Lightning Bolt",
+    "Lightning Strike",
+    "Marble Diamond",
+    "Mountain",
+    "Oblivion Ring",
+    "Parhelion Patrol",
+    "Plains",
+    "Pouncing Kavu",
+    "Prismatic Strands",
+    "Pyre Hound",
+    "Recommission",
+    "Rootborn Defenses",
+    "Scourge of the Nobilis",
+    "Silverflame Ritual",
+    "Skitter of Lizards",
+    "Skyhunter Skirmisher",
+    "Skyknight Legionnaire",
+    "Skyspear Cavalry",
+    "Smash to Dust",
+    "Smash to Smithereens",
+    "Spelleater Wolverine",
+    "Spirit Link",
+    "Springjack Knight",
+    "Squire's Devotion",
+    "Take Up the Shield",
+    "Terramorphic Expanse",
+    "Test of Faith",
+    "Thrill of Possibility",
+    "Thrilling Discovery",
+    "Thriving Bluff",
+    "Thriving Heath",
+    "Thundersong Trumpeter",
+    "Tome Shredder",
+    "Tori D'Avenant, Fury Rider",
+    "Unbounded Potential",
+    "Veteran's Powerblade",
+    "Wojek Halberdiers"
+  ],
+  "event": "Archidekt",
+  "date": "2023-06-04",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4306919",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Arcbound Tracker",
+      "count": 1
+    },
+    {
+      "name": "Armory of Iroas",
+      "count": 1
+    },
+    {
+      "name": "Battlefield Promotion",
+      "count": 1
+    },
+    {
+      "name": "Benalish Lancer",
+      "count": 1
+    },
+    {
+      "name": "Benalish Missionary",
+      "count": 1
+    },
+    {
+      "name": "Blade Instructor",
+      "count": 1
+    },
+    {
+      "name": "Captain's Call",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Solidarity",
+      "count": 1
+    },
+    {
+      "name": "Cathartic Reunion",
+      "count": 1
+    },
+    {
+      "name": "Cloak of the Bat",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Destroy Evil",
+      "count": 1
+    },
+    {
+      "name": "Dust to Dust",
+      "count": 1
+    },
+    {
+      "name": "Ecologist's Terrarium",
+      "count": 1
+    },
+    {
+      "name": "Elder Cathar",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Expanded Anatomy",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Fire Diamond",
+      "count": 1
+    },
+    {
+      "name": "Goblin Assault Team",
+      "count": 1
+    },
+    {
+      "name": "Greatsword of Tyr",
+      "count": 1
+    },
+    {
+      "name": "Guardian of the Guildpact",
+      "count": 1
+    },
+    {
+      "name": "Hammer Dropper",
+      "count": 1
+    },
+    {
+      "name": "Heirs of Stromkirk",
+      "count": 1
+    },
+    {
+      "name": "Impact Tremors",
+      "count": 1
+    },
+    {
+      "name": "Iron Apprentice",
+      "count": 1
+    },
+    {
+      "name": "Iron Bully",
+      "count": 1
+    },
+    {
+      "name": "Keldon Strike Team",
+      "count": 1
+    },
+    {
+      "name": "Lifelink",
+      "count": 1
+    },
+    {
+      "name": "Light of Hope",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Lightning Strike",
+      "count": 1
+    },
+    {
+      "name": "Marble Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 14
+    },
+    {
+      "name": "Oblivion Ring",
+      "count": 1
+    },
+    {
+      "name": "Parhelion Patrol",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 17
+    },
+    {
+      "name": "Pouncing Kavu",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Strands",
+      "count": 1
+    },
+    {
+      "name": "Pyre Hound",
+      "count": 1
+    },
+    {
+      "name": "Recommission",
+      "count": 1
+    },
+    {
+      "name": "Rootborn Defenses",
+      "count": 1
+    },
+    {
+      "name": "Scourge of the Nobilis",
+      "count": 1
+    },
+    {
+      "name": "Silverflame Ritual",
+      "count": 1
+    },
+    {
+      "name": "Skitter of Lizards",
+      "count": 1
+    },
+    {
+      "name": "Skyhunter Skirmisher",
+      "count": 1
+    },
+    {
+      "name": "Skyknight Legionnaire",
+      "count": 1
+    },
+    {
+      "name": "Skyspear Cavalry",
+      "count": 1
+    },
+    {
+      "name": "Smash to Dust",
+      "count": 1
+    },
+    {
+      "name": "Smash to Smithereens",
+      "count": 1
+    },
+    {
+      "name": "Spelleater Wolverine",
+      "count": 1
+    },
+    {
+      "name": "Spirit Link",
+      "count": 1
+    },
+    {
+      "name": "Springjack Knight",
+      "count": 1
+    },
+    {
+      "name": "Squire's Devotion",
+      "count": 1
+    },
+    {
+      "name": "Take Up the Shield",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Test of Faith",
+      "count": 1
+    },
+    {
+      "name": "Thrill of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Thrilling Discovery",
+      "count": 1
+    },
+    {
+      "name": "Thriving Bluff",
+      "count": 1
+    },
+    {
+      "name": "Thriving Heath",
+      "count": 1
+    },
+    {
+      "name": "Thundersong Trumpeter",
+      "count": 1
+    },
+    {
+      "name": "Tome Shredder",
+      "count": 1
+    },
+    {
+      "name": "Unbounded Potential",
+      "count": 1
+    },
+    {
+      "name": "Veteran's Powerblade",
+      "count": 1
+    },
+    {
+      "name": "Wojek Halberdiers",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Tori D'Avenant, Fury Rider",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Zendrith501"
+  ],
+  "hash": "5d81d850c346564b",
+  "viewCount": 1421,
+  "manaProfile": {
+    "colors": [
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 25,
+      "W": 36
+    },
+    "sourceCounts": {
+      "R": 14,
+      "W": 17
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 17
+      },
+      {
+        "name": "Mountain",
+        "count": 14
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 70,
+      "totalCardCount": 70,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Skyspear Cavalry"
+}

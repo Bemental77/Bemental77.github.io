@@ -1,0 +1,379 @@
+{
+  "id": "archidekt-5934542",
+  "format": "paupercommander",
+  "name": "Motor Goat",
+  "archetype": "Motor Goat",
+  "colors": [
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Acrobatic Maneuver",
+    "Ambush Paratrooper",
+    "Angel of the Dawn",
+    "Angelic Renewal",
+    "Arcane Signet",
+    "Battlefield Raptor",
+    "Borrowed Grace",
+    "Castle Raptors",
+    "Charge",
+    "Charismatic Vanguard",
+    "Citizen's Arrest",
+    "Court Street Denizen",
+    "Dauntless Unity",
+    "Dawnfeather Eagle",
+    "Defiant Strike",
+    "Eagles of the North",
+    "Ephemerate",
+    "Erase",
+    "Explorer's Scope",
+    "Family Reunion",
+    "Flicker of Fate",
+    "Fortify",
+    "Glorious Charge",
+    "Griffin Protector",
+    "Icewind Stalwart",
+    "Impassioned Orator",
+    "Inspired Charge",
+    "Inspiring Overseer",
+    "Inspiring Roar",
+    "Justiciar's Portal",
+    "Kor Cartographer",
+    "Light the Way",
+    "Lucky Offering",
+    "Marble Diamond",
+    "Martial Impetus",
+    "Mind Stone",
+    "Nahiri's Binding",
+    "Nurturing Presence",
+    "Otherworldly Journey",
+    "Pegasus Guardian",
+    "Plains",
+    "Priest of Ancient Lore",
+    "Remember the Fallen",
+    "Roving Harper",
+    "Rush of Battle",
+    "Scouting Hawk",
+    "Sea Gate Banneret",
+    "Skyhunter Skirmisher",
+    "Skyscanner",
+    "Slip On the Ring",
+    "Soul Warden",
+    "Soul's Attendant",
+    "Spirited Companion",
+    "Springjack Shepherd",
+    "Steadfast Unicorn",
+    "Suture Priest",
+    "Thraben Inspector",
+    "War Screecher",
+    "Warhorn Blast",
+    "Weight of Conscience",
+    "Whitemane Lion",
+    "You Hear Something on Watch",
+    "You're Ambushed on the Road",
+    "Your Temple Is Under Attack"
+  ],
+  "event": "Archidekt",
+  "date": "2023-12-11",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5934542",
+  "mainboard": [
+    {
+      "name": "Acrobatic Maneuver",
+      "count": 1
+    },
+    {
+      "name": "Ambush Paratrooper",
+      "count": 1
+    },
+    {
+      "name": "Angel of the Dawn",
+      "count": 1
+    },
+    {
+      "name": "Angelic Renewal",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Battlefield Raptor",
+      "count": 1
+    },
+    {
+      "name": "Borrowed Grace",
+      "count": 1
+    },
+    {
+      "name": "Castle Raptors",
+      "count": 1
+    },
+    {
+      "name": "Charge",
+      "count": 1
+    },
+    {
+      "name": "Charismatic Vanguard",
+      "count": 1
+    },
+    {
+      "name": "Citizen's Arrest",
+      "count": 1
+    },
+    {
+      "name": "Court Street Denizen",
+      "count": 1
+    },
+    {
+      "name": "Dauntless Unity",
+      "count": 1
+    },
+    {
+      "name": "Dawnfeather Eagle",
+      "count": 1
+    },
+    {
+      "name": "Defiant Strike",
+      "count": 1
+    },
+    {
+      "name": "Eagles of the North",
+      "count": 1
+    },
+    {
+      "name": "Ephemerate",
+      "count": 1
+    },
+    {
+      "name": "Erase",
+      "count": 1
+    },
+    {
+      "name": "Explorer's Scope",
+      "count": 1
+    },
+    {
+      "name": "Family Reunion",
+      "count": 1
+    },
+    {
+      "name": "Flicker of Fate",
+      "count": 1
+    },
+    {
+      "name": "Fortify",
+      "count": 1
+    },
+    {
+      "name": "Glorious Charge",
+      "count": 1
+    },
+    {
+      "name": "Griffin Protector",
+      "count": 1
+    },
+    {
+      "name": "Icewind Stalwart",
+      "count": 1
+    },
+    {
+      "name": "Impassioned Orator",
+      "count": 1
+    },
+    {
+      "name": "Inspired Charge",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Overseer",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Roar",
+      "count": 1
+    },
+    {
+      "name": "Justiciar's Portal",
+      "count": 1
+    },
+    {
+      "name": "Kor Cartographer",
+      "count": 1
+    },
+    {
+      "name": "Light the Way",
+      "count": 1
+    },
+    {
+      "name": "Lucky Offering",
+      "count": 1
+    },
+    {
+      "name": "Marble Diamond",
+      "count": 1
+    },
+    {
+      "name": "Martial Impetus",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Nahiri's Binding",
+      "count": 1
+    },
+    {
+      "name": "Nurturing Presence",
+      "count": 1
+    },
+    {
+      "name": "Otherworldly Journey",
+      "count": 1
+    },
+    {
+      "name": "Pegasus Guardian",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 37
+    },
+    {
+      "name": "Priest of Ancient Lore",
+      "count": 1
+    },
+    {
+      "name": "Remember the Fallen",
+      "count": 1
+    },
+    {
+      "name": "Roving Harper",
+      "count": 1
+    },
+    {
+      "name": "Rush of Battle",
+      "count": 1
+    },
+    {
+      "name": "Scouting Hawk",
+      "count": 1
+    },
+    {
+      "name": "Sea Gate Banneret",
+      "count": 1
+    },
+    {
+      "name": "Skyhunter Skirmisher",
+      "count": 1
+    },
+    {
+      "name": "Skyscanner",
+      "count": 1
+    },
+    {
+      "name": "Slip On the Ring",
+      "count": 1
+    },
+    {
+      "name": "Soul Warden",
+      "count": 1
+    },
+    {
+      "name": "Soul's Attendant",
+      "count": 1
+    },
+    {
+      "name": "Spirited Companion",
+      "count": 1
+    },
+    {
+      "name": "Steadfast Unicorn",
+      "count": 1
+    },
+    {
+      "name": "Suture Priest",
+      "count": 1
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 1
+    },
+    {
+      "name": "War Screecher",
+      "count": 1
+    },
+    {
+      "name": "Warhorn Blast",
+      "count": 1
+    },
+    {
+      "name": "Weight of Conscience",
+      "count": 1
+    },
+    {
+      "name": "Whitemane Lion",
+      "count": 1
+    },
+    {
+      "name": "You Hear Something on Watch",
+      "count": 1
+    },
+    {
+      "name": "You're Ambushed on the Road",
+      "count": 1
+    },
+    {
+      "name": "Your Temple Is Under Attack",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Springjack Shepherd",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Poor_N_Lousy"
+  ],
+  "hash": "076429d23d76de2c",
+  "viewCount": 7428,
+  "manaProfile": {
+    "colors": [
+      "W"
+    ],
+    "pipCounts": {
+      "W": 62
+    },
+    "sourceCounts": {
+      "W": 37
+    },
+    "landCount": 37,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 37
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 63,
+      "totalCardCount": 63,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Eagles of the North"
+}

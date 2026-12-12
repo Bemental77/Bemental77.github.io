@@ -1,0 +1,213 @@
+{
+  "id": "mtgtop8-91616-895735",
+  "format": "standard",
+  "name": "Abzan Sisters",
+  "archetype": "Abzan Sisters",
+  "colors": [
+    "B",
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Ajani Resolute",
+    "Amalia Benavides Aguirre",
+    "Aunt May",
+    "Avatar's Wrath",
+    "Dalkovan Encampment",
+    "Dawn's Truce",
+    "Deep-Cavern Bat",
+    "Follow the Lumarets",
+    "Forest",
+    "Germinate Recruits",
+    "Godless Shrine",
+    "Haliya, Guided by Light",
+    "Hinterland Sanctifier",
+    "Hushwood Verge",
+    "Liliana the Faultless",
+    "Multiversal Passage",
+    "Overgrown Tomb",
+    "Plains",
+    "Professor Dellian Fel",
+    "Raise the Past",
+    "Requisition Raid",
+    "Rest in Peace",
+    "Starscape Cleric",
+    "Starting Town",
+    "Temple Garden",
+    "Virulent Emissary",
+    "Voice of Victory"
+  ],
+  "event": "2-Slot RCQ - Free-Entry @ Millennium Games (Rochester, NY)",
+  "date": "2026-10-03",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91616&d=895735&f=ST",
+  "mainboard": [
+    {
+      "name": "Ajani Resolute",
+      "count": 4
+    },
+    {
+      "name": "Amalia Benavides Aguirre",
+      "count": 3
+    },
+    {
+      "name": "Aunt May",
+      "count": 2
+    },
+    {
+      "name": "Dalkovan Encampment",
+      "count": 2
+    },
+    {
+      "name": "Follow the Lumarets",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Germinate Recruits",
+      "count": 2
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 4
+    },
+    {
+      "name": "Haliya, Guided by Light",
+      "count": 4
+    },
+    {
+      "name": "Hinterland Sanctifier",
+      "count": 4
+    },
+    {
+      "name": "Hushwood Verge",
+      "count": 2
+    },
+    {
+      "name": "Liliana the Faultless",
+      "count": 3
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 2
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Raise the Past",
+      "count": 2
+    },
+    {
+      "name": "Starscape Cleric",
+      "count": 4
+    },
+    {
+      "name": "Starting Town",
+      "count": 4
+    },
+    {
+      "name": "Temple Garden",
+      "count": 4
+    },
+    {
+      "name": "Virulent Emissary",
+      "count": 4
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Avatar's Wrath",
+      "count": 2
+    },
+    {
+      "name": "Dawn's Truce",
+      "count": 2
+    },
+    {
+      "name": "Deep-Cavern Bat",
+      "count": 3
+    },
+    {
+      "name": "Professor Dellian Fel",
+      "count": 2
+    },
+    {
+      "name": "Requisition Raid",
+      "count": 2
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 2
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "c95b68b63c0b4dc9",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 28,
+      "B": 7,
+      "G": 8
+    },
+    "sourceCounts": {
+      "W": 13,
+      "G": 9,
+      "B": 6
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Godless Shrine",
+        "count": 4
+      },
+      {
+        "name": "Starting Town",
+        "count": 4
+      },
+      {
+        "name": "Temple Garden",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Raise the Past"
+}

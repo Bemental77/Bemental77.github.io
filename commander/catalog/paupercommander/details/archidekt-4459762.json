@@ -1,0 +1,479 @@
+{
+  "id": "archidekt-4459762",
+  "format": "paupercommander",
+  "name": "Khenra Paupt (1v1)",
+  "archetype": "Khenra Paupt (1v1)",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Arcane Denial",
+    "Arcane Signet",
+    "Artful Dodge",
+    "Assault Strobe",
+    "Blazing Crescendo",
+    "Brainstorm",
+    "Breath Weapon",
+    "Brute Force",
+    "Command Tower",
+    "Counterspell",
+    "Cryptic Serpent",
+    "Cryptic Spires",
+    "Dive Down",
+    "Echoing Truth",
+    "End the Festivities",
+    "Enter the Enigma",
+    "Eroded Canyon",
+    "Evolving Wilds",
+    "Faithless Looting",
+    "Fiery Cannonade",
+    "Firebrand Archer",
+    "Flame Slash",
+    "Flood of Recollection",
+    "Forgotten Cave",
+    "Frantic Search",
+    "Gitaxian Probe",
+    "Glimpse the Impossible",
+    "Grab the Prize",
+    "Gut Shot",
+    "Guttersnipe",
+    "Inaction Injunction",
+    "Infuriate",
+    "Intervene",
+    "Island",
+    "Izzet Charm",
+    "Izzet Guildgate",
+    "Kessig Flamebreather",
+    "Khenra Spellspear",
+    "Kiln Fiend",
+    "Leather Armor",
+    "Lightning Bolt",
+    "Mana Leak",
+    "Mine Collapse",
+    "Mizzium Skin",
+    "Molten Tributary",
+    "Monastery Swiftspear",
+    "Mountain",
+    "Murmuring Mystic",
+    "Path of Ancestry",
+    "Peculiar Lighthouse",
+    "Peek",
+    "Preordain",
+    "Prismari Campus",
+    "Raking Claws",
+    "Reckless Charge",
+    "Reckless Impulse",
+    "Sazacap's Brew",
+    "Seize the Secrets",
+    "Serum Visions",
+    "Shore Up",
+    "Silverbluff Bridge",
+    "Slip Through Space",
+    "Snap",
+    "Spell Pierce",
+    "Spelleater Wolverine",
+    "Swiftwater Cliffs",
+    "Teach by Example",
+    "Temur Battle Rage",
+    "Terramorphic Expanse",
+    "Thriving Bluff",
+    "Thriving Isle",
+    "Titan's Strength",
+    "Tolarian Terror",
+    "Treasure Cruise",
+    "Unable to Scream",
+    "Uncaged Fury",
+    "Unholy Heat",
+    "Vapor Snag",
+    "Witness Protection",
+    "Wrenn's Resolve",
+    "You See a Guard Approach"
+  ],
+  "event": "Archidekt",
+  "date": "2025-04-08",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4459762",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Artful Dodge",
+      "count": 1
+    },
+    {
+      "name": "Assault Strobe",
+      "count": 1
+    },
+    {
+      "name": "Blazing Crescendo",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Breath Weapon",
+      "count": 1
+    },
+    {
+      "name": "Brute Force",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Cryptic Serpent",
+      "count": 1
+    },
+    {
+      "name": "Cryptic Spires",
+      "count": 1
+    },
+    {
+      "name": "Dive Down",
+      "count": 1
+    },
+    {
+      "name": "Echoing Truth",
+      "count": 1
+    },
+    {
+      "name": "End the Festivities",
+      "count": 1
+    },
+    {
+      "name": "Enter the Enigma",
+      "count": 1
+    },
+    {
+      "name": "Eroded Canyon",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Fiery Cannonade",
+      "count": 1
+    },
+    {
+      "name": "Firebrand Archer",
+      "count": 1
+    },
+    {
+      "name": "Flame Slash",
+      "count": 1
+    },
+    {
+      "name": "Flood of Recollection",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Glimpse the Impossible",
+      "count": 1
+    },
+    {
+      "name": "Grab the Prize",
+      "count": 1
+    },
+    {
+      "name": "Gut Shot",
+      "count": 1
+    },
+    {
+      "name": "Guttersnipe",
+      "count": 1
+    },
+    {
+      "name": "Inaction Injunction",
+      "count": 1
+    },
+    {
+      "name": "Infuriate",
+      "count": 1
+    },
+    {
+      "name": "Intervene",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 10
+    },
+    {
+      "name": "Izzet Charm",
+      "count": 1
+    },
+    {
+      "name": "Izzet Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Kessig Flamebreather",
+      "count": 1
+    },
+    {
+      "name": "Kiln Fiend",
+      "count": 1
+    },
+    {
+      "name": "Leather Armor",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Mana Leak",
+      "count": 1
+    },
+    {
+      "name": "Mine Collapse",
+      "count": 1
+    },
+    {
+      "name": "Mizzium Skin",
+      "count": 1
+    },
+    {
+      "name": "Molten Tributary",
+      "count": 1
+    },
+    {
+      "name": "Monastery Swiftspear",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 10
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Peculiar Lighthouse",
+      "count": 1
+    },
+    {
+      "name": "Peek",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Prismari Campus",
+      "count": 1
+    },
+    {
+      "name": "Raking Claws",
+      "count": 1
+    },
+    {
+      "name": "Reckless Charge",
+      "count": 1
+    },
+    {
+      "name": "Reckless Impulse",
+      "count": 1
+    },
+    {
+      "name": "Sazacap's Brew",
+      "count": 1
+    },
+    {
+      "name": "Seize the Secrets",
+      "count": 1
+    },
+    {
+      "name": "Serum Visions",
+      "count": 1
+    },
+    {
+      "name": "Shore Up",
+      "count": 1
+    },
+    {
+      "name": "Silverbluff Bridge",
+      "count": 1
+    },
+    {
+      "name": "Slip Through Space",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Spelleater Wolverine",
+      "count": 1
+    },
+    {
+      "name": "Swiftwater Cliffs",
+      "count": 1
+    },
+    {
+      "name": "Teach by Example",
+      "count": 1
+    },
+    {
+      "name": "Temur Battle Rage",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thriving Bluff",
+      "count": 1
+    },
+    {
+      "name": "Thriving Isle",
+      "count": 1
+    },
+    {
+      "name": "Titan's Strength",
+      "count": 1
+    },
+    {
+      "name": "Tolarian Terror",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Unable to Scream",
+      "count": 1
+    },
+    {
+      "name": "Uncaged Fury",
+      "count": 1
+    },
+    {
+      "name": "Unholy Heat",
+      "count": 1
+    },
+    {
+      "name": "Vapor Snag",
+      "count": 1
+    },
+    {
+      "name": "Witness Protection",
+      "count": 1
+    },
+    {
+      "name": "Wrenn's Resolve",
+      "count": 1
+    },
+    {
+      "name": "You See a Guard Approach",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Khenra Spellspear",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Wegi"
+  ],
+  "hash": "c4af2a11925d2121",
+  "viewCount": 1572,
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 33,
+      "U": 36
+    },
+    "sourceCounts": {
+      "R": 18,
+      "U": 17
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 10
+      },
+      {
+        "name": "Mountain",
+        "count": 10
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 81,
+      "totalCardCount": 81,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

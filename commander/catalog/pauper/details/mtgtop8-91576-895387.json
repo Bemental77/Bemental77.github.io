@@ -1,0 +1,187 @@
+{
+  "id": "mtgtop8-91576-895387",
+  "format": "pauper",
+  "name": "Mono Green Infect",
+  "archetype": "Mono Green Infect",
+  "colors": [
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Apostle's Blessing",
+    "Blight Mamba",
+    "Bojuka Bog",
+    "Crop Rotation",
+    "Embiggen",
+    "Escape Tunnel",
+    "Forest",
+    "Glistener Elf",
+    "Go Forth",
+    "Gut Shot",
+    "Hickory Woodlot",
+    "Horrific Assault",
+    "Ichorclaw Myr",
+    "Might of Old Krosa",
+    "Mutagenic Growth",
+    "Nature's Claim",
+    "Predator's Strike",
+    "Pulse of Murasa",
+    "Rancor",
+    "Seal of Strength",
+    "Sejiri Steppe",
+    "Snakeskin Veil",
+    "Tormod's Crypt",
+    "Vines of Vastwood"
+  ],
+  "event": "Sesta Tappa \"Road to Eternal Geddon\" Lega @ Golfo di Gaeta (Italy)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91576&d=895387&f=PAU",
+  "mainboard": [
+    {
+      "name": "Apostle's Blessing",
+      "count": 1
+    },
+    {
+      "name": "Blight Mamba",
+      "count": 4
+    },
+    {
+      "name": "Embiggen",
+      "count": 4
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 9
+    },
+    {
+      "name": "Glistener Elf",
+      "count": 4
+    },
+    {
+      "name": "Go Forth",
+      "count": 4
+    },
+    {
+      "name": "Hickory Woodlot",
+      "count": 4
+    },
+    {
+      "name": "Ichorclaw Myr",
+      "count": 4
+    },
+    {
+      "name": "Might of Old Krosa",
+      "count": 4
+    },
+    {
+      "name": "Mutagenic Growth",
+      "count": 4
+    },
+    {
+      "name": "Rancor",
+      "count": 4
+    },
+    {
+      "name": "Seal of Strength",
+      "count": 4
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 4
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 2
+    },
+    {
+      "name": "Gut Shot",
+      "count": 3
+    },
+    {
+      "name": "Horrific Assault",
+      "count": 1
+    },
+    {
+      "name": "Nature's Claim",
+      "count": 4
+    },
+    {
+      "name": "Predator's Strike",
+      "count": 1
+    },
+    {
+      "name": "Pulse of Murasa",
+      "count": 1
+    },
+    {
+      "name": "Sejiri Steppe",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "36505b82a7e8f44d",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 1,
+      "G": 38
+    },
+    "sourceCounts": {
+      "G": 13
+    },
+    "landCount": 17,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 9
+      },
+      {
+        "name": "Escape Tunnel",
+        "count": 4
+      },
+      {
+        "name": "Hickory Woodlot",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 15,
+      "totalCardCount": 15,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Blight Mamba"
+}

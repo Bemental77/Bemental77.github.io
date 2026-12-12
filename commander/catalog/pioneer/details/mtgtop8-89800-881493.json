@@ -1,0 +1,214 @@
+{
+  "id": "mtgtop8-89800-881493",
+  "format": "pioneer",
+  "name": "UW Control",
+  "archetype": "UW Control",
+  "colors": [
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Beza, the Bounding Spring",
+    "Deserted Beach",
+    "Dovin's Veto",
+    "Essence Scatter",
+    "Get Lost",
+    "Get Out",
+    "Glacial Fortress",
+    "Hall of Storm Giants",
+    "Hallowed Fountain",
+    "Hengegate Pathway",
+    "Island",
+    "March of Otherworldly Light",
+    "Memory Deluge",
+    "Meticulous Archive",
+    "No More Lies",
+    "Petrified Hamlet",
+    "Plains",
+    "Plunder the Trollshaws",
+    "Quantum Riddler",
+    "Restless Anchorage",
+    "Seachrome Coast",
+    "Spectral Interference",
+    "Spell Snare",
+    "Supreme Verdict",
+    "Teferi, Hero of Dominaria",
+    "Temporary Lockdown",
+    "Three Steps Ahead"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89800&d=881493&f=PI",
+  "mainboard": [
+    {
+      "name": "Beza, the Bounding Spring",
+      "count": 2
+    },
+    {
+      "name": "Deserted Beach",
+      "count": 4
+    },
+    {
+      "name": "Dovin's Veto",
+      "count": 4
+    },
+    {
+      "name": "Essence Scatter",
+      "count": 2
+    },
+    {
+      "name": "Get Lost",
+      "count": 2
+    },
+    {
+      "name": "Get Out",
+      "count": 4
+    },
+    {
+      "name": "Glacial Fortress",
+      "count": 4
+    },
+    {
+      "name": "Hall of Storm Giants",
+      "count": 2
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 4
+    },
+    {
+      "name": "Hengegate Pathway",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "March of Otherworldly Light",
+      "count": 4
+    },
+    {
+      "name": "Memory Deluge",
+      "count": 4
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 4
+    },
+    {
+      "name": "No More Lies",
+      "count": 4
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Plunder the Trollshaws",
+      "count": 4
+    },
+    {
+      "name": "Restless Anchorage",
+      "count": 4
+    },
+    {
+      "name": "Seachrome Coast",
+      "count": 4
+    },
+    {
+      "name": "Spell Snare",
+      "count": 4
+    },
+    {
+      "name": "Supreme Verdict",
+      "count": 2
+    },
+    {
+      "name": "Teferi, Hero of Dominaria",
+      "count": 4
+    },
+    {
+      "name": "Temporary Lockdown",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Beza, the Bounding Spring",
+      "count": 2
+    },
+    {
+      "name": "Essence Scatter",
+      "count": 2
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 4
+    },
+    {
+      "name": "Spectral Interference",
+      "count": 2
+    },
+    {
+      "name": "Three Steps Ahead",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "7a808bcf30174a7f",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 34,
+      "U": 40
+    },
+    "sourceCounts": {
+      "U": 32,
+      "W": 30,
+      "C": 2
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Deserted Beach",
+        "count": 4
+      },
+      {
+        "name": "Glacial Fortress",
+        "count": 4
+      },
+      {
+        "name": "Hallowed Fountain",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Teferi, Hero of Dominaria"
+}

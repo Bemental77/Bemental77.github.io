@@ -1,0 +1,288 @@
+{
+  "id": "mtgtop8-91063-891587",
+  "format": "standard",
+  "name": "Sultai Control",
+  "archetype": "Sultai Control",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Cornucopia",
+    "Annul",
+    "Ba Sing Se",
+    "Bitter Triumph",
+    "Breeding Pool",
+    "Consult the Star Charts",
+    "Day of Black Sun",
+    "Deadly Cover-Up",
+    "Deathcap Glade",
+    "Disdainful Stroke",
+    "Dreamroot Cascade",
+    "Duress",
+    "Emeritus of Abundance",
+    "Emeritus of Ideation",
+    "Forest",
+    "Ghost Vacuum",
+    "Gloomlake Verge",
+    "Great Hall of the Biblioplex",
+    "Hedge Maze",
+    "Heritage Reclamation",
+    "Island",
+    "Maelstrom Pulse",
+    "Mistrise Village",
+    "Negate",
+    "Outrageous Robbery",
+    "Overgrown Tomb",
+    "Petrified Hamlet",
+    "Professor Dellian Fel",
+    "Quandrix Charm",
+    "Rakshasa's Bargain",
+    "Requiting Hex",
+    "Restless Cottage",
+    "Spell Pierce",
+    "Swamp",
+    "The End",
+    "The Rise of Sozin",
+    "Three Steps Ahead",
+    "Together as One",
+    "Undercity Sewers",
+    "Urgent Necropsy",
+    "Watery Grave"
+  ],
+  "event": "RCQ @ Blu's Cards & Collectables (Vilseck, Germany)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91063&d=891587&f=ST",
+  "mainboard": [
+    {
+      "name": "Ancient Cornucopia",
+      "count": 2
+    },
+    {
+      "name": "Ba Sing Se",
+      "count": 1
+    },
+    {
+      "name": "Bitter Triumph",
+      "count": 1
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 1
+    },
+    {
+      "name": "Consult the Star Charts",
+      "count": 4
+    },
+    {
+      "name": "Day of Black Sun",
+      "count": 1
+    },
+    {
+      "name": "Deadly Cover-Up",
+      "count": 3
+    },
+    {
+      "name": "Deathcap Glade",
+      "count": 2
+    },
+    {
+      "name": "Dreamroot Cascade",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 4
+    },
+    {
+      "name": "Emeritus of Abundance",
+      "count": 1
+    },
+    {
+      "name": "Emeritus of Ideation",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Gloomlake Verge",
+      "count": 3
+    },
+    {
+      "name": "Great Hall of the Biblioplex",
+      "count": 3
+    },
+    {
+      "name": "Hedge Maze",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Maelstrom Pulse",
+      "count": 2
+    },
+    {
+      "name": "Mistrise Village",
+      "count": 1
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 1
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 1
+    },
+    {
+      "name": "Professor Dellian Fel",
+      "count": 3
+    },
+    {
+      "name": "Quandrix Charm",
+      "count": 2
+    },
+    {
+      "name": "Rakshasa's Bargain",
+      "count": 2
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 4
+    },
+    {
+      "name": "Restless Cottage",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 2
+    },
+    {
+      "name": "The Rise of Sozin",
+      "count": 1
+    },
+    {
+      "name": "Three Steps Ahead",
+      "count": 2
+    },
+    {
+      "name": "Together as One",
+      "count": 1
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Watery Grave",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 2
+    },
+    {
+      "name": "Day of Black Sun",
+      "count": 1
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 2
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 1
+    },
+    {
+      "name": "Heritage Reclamation",
+      "count": 3
+    },
+    {
+      "name": "Negate",
+      "count": 2
+    },
+    {
+      "name": "Outrageous Robbery",
+      "count": 1
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 1
+    },
+    {
+      "name": "The End",
+      "count": 1
+    },
+    {
+      "name": "Urgent Necropsy",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "552a28a3a0292a7e",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 13,
+      "B": 26,
+      "U": 15
+    },
+    "sourceCounts": {
+      "G": 10,
+      "U": 13,
+      "B": 12,
+      "C": 1
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Gloomlake Verge",
+        "count": 3
+      },
+      {
+        "name": "Great Hall of the Biblioplex",
+        "count": 3
+      },
+      {
+        "name": "Deathcap Glade",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 33,
+      "totalCardCount": 33,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Rakshasa's Bargain"
+}

@@ -1,0 +1,579 @@
+{
+  "id": "mtgtop8-90006-883172",
+  "format": "commander",
+  "name": "Rocco, Cabaretti Caterer",
+  "archetype": "Rocco, Cabaretti Caterer",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-major-events"
+  ],
+  "cardNames": [
+    "Abrade",
+    "Academy Rector",
+    "Agate Instigator",
+    "Allosaurus Shepherd",
+    "Ancient Tomb",
+    "Arcane Signet",
+    "Arena Rector",
+    "Arid Mesa",
+    "Avacyn's Pilgrim",
+    "Badgermole Cub",
+    "Birds of Paradise",
+    "Bloodstained Mire",
+    "Bloom Tender",
+    "Boseiju, Who Endures",
+    "Cavern of Souls",
+    "Chord of Calling",
+    "Chrome Mox",
+    "City of Brass",
+    "Collector Ouphe",
+    "Command Tower",
+    "Crop Rotation",
+    "Deafening Silence",
+    "Delighted Halfling",
+    "Drannith Magistrate",
+    "Dryad Arbor",
+    "Eladamri's Call",
+    "Eldritch Evolution",
+    "Elvish Mystic",
+    "Elvish Spirit Guide",
+    "Endurance",
+    "Enlightened Tutor",
+    "Esper Sentinel",
+    "Faeburrow Elder",
+    "Fallaji Wayfarer",
+    "Felidar Guardian",
+    "Finale of Devastation",
+    "Flooded Strand",
+    "Food Chain",
+    "Forest",
+    "Fyndhorn Elves",
+    "Gaea's Cradle",
+    "Gandalf the White",
+    "Gemstone Caverns",
+    "Gleaming Splendor",
+    "Grand Abolisher",
+    "Greater Gargadon",
+    "Green Sun's Zenith",
+    "Grim Monolith",
+    "Haywire Mite",
+    "Hexing Squelcher",
+    "High Market",
+    "Infernal Plunge",
+    "Karmic Guide",
+    "Kiki-Jiki, Mirror Breaker",
+    "Kirol, Attentive First-Year",
+    "Lazotep Quarry",
+    "Lightning Bolt",
+    "Llanowar Elves",
+    "Lotus Petal",
+    "Mana Confluence",
+    "Mana Vault",
+    "Metamorphosis",
+    "Misty Rainforest",
+    "Mox Diamond",
+    "Nature's Rhythm",
+    "Orcish Lumberjack",
+    "Phyrexian Dreadnought",
+    "Plateau",
+    "Pyroblast",
+    "Ranger-Captain of Eos",
+    "Rocco, Cabaretti Caterer",
+    "Ruby, Daring Tracker",
+    "Sacred Foundry",
+    "Savannah",
+    "Scalding Tarn",
+    "Shatterskull Smashing",
+    "Silence",
+    "Simian Spirit Guide",
+    "Skyclave Apparition",
+    "Smothering Tithe",
+    "Sol Ring",
+    "Squee, the Immortal",
+    "Stomping Ground",
+    "Taiga",
+    "Tataru Taru",
+    "Temple Garden",
+    "The Cabbage Merchant",
+    "The Jolly Balloon Man",
+    "Tinder Wall",
+    "Treasonous Ogre",
+    "Verdant Catacombs",
+    "Village Bell-Ringer",
+    "Vivien on the Hunt",
+    "Voice of Victory",
+    "Wall of Roots",
+    "Windswept Heath",
+    "Wirewood Symbiote",
+    "Witch Enchanter",
+    "Wooded Foothills",
+    "Worldly Tutor"
+  ],
+  "event": "Breach the Bay 2 Redemption Event - Merlion Games @ San Mateo Convention Center (San Mateo, CA)",
+  "date": "2026-08-23",
+  "placement": 17,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90006&d=883172&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Academy Rector",
+      "count": 1
+    },
+    {
+      "name": "Agate Instigator",
+      "count": 1
+    },
+    {
+      "name": "Allosaurus Shepherd",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Arena Rector",
+      "count": 1
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 1
+    },
+    {
+      "name": "Avacyn's Pilgrim",
+      "count": 1
+    },
+    {
+      "name": "Badgermole Cub",
+      "count": 1
+    },
+    {
+      "name": "Birds of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 1
+    },
+    {
+      "name": "Bloom Tender",
+      "count": 1
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 1
+    },
+    {
+      "name": "Chord of Calling",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "City of Brass",
+      "count": 1
+    },
+    {
+      "name": "Collector Ouphe",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 1
+    },
+    {
+      "name": "Deafening Silence",
+      "count": 1
+    },
+    {
+      "name": "Delighted Halfling",
+      "count": 1
+    },
+    {
+      "name": "Drannith Magistrate",
+      "count": 1
+    },
+    {
+      "name": "Dryad Arbor",
+      "count": 1
+    },
+    {
+      "name": "Eladamri's Call",
+      "count": 1
+    },
+    {
+      "name": "Eldritch Evolution",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Elvish Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Endurance",
+      "count": 1
+    },
+    {
+      "name": "Enlightened Tutor",
+      "count": 1
+    },
+    {
+      "name": "Esper Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Faeburrow Elder",
+      "count": 1
+    },
+    {
+      "name": "Fallaji Wayfarer",
+      "count": 1
+    },
+    {
+      "name": "Felidar Guardian",
+      "count": 1
+    },
+    {
+      "name": "Finale of Devastation",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Food Chain",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Cradle",
+      "count": 1
+    },
+    {
+      "name": "Gandalf the White",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Gleaming Splendor",
+      "count": 1
+    },
+    {
+      "name": "Grand Abolisher",
+      "count": 1
+    },
+    {
+      "name": "Greater Gargadon",
+      "count": 1
+    },
+    {
+      "name": "Green Sun's Zenith",
+      "count": 1
+    },
+    {
+      "name": "Grim Monolith",
+      "count": 1
+    },
+    {
+      "name": "Haywire Mite",
+      "count": 1
+    },
+    {
+      "name": "Hexing Squelcher",
+      "count": 1
+    },
+    {
+      "name": "High Market",
+      "count": 1
+    },
+    {
+      "name": "Infernal Plunge",
+      "count": 1
+    },
+    {
+      "name": "Karmic Guide",
+      "count": 1
+    },
+    {
+      "name": "Kiki-Jiki, Mirror Breaker",
+      "count": 1
+    },
+    {
+      "name": "Kirol, Attentive First-Year",
+      "count": 1
+    },
+    {
+      "name": "Lazotep Quarry",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mana Confluence",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Metamorphosis",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 1
+    },
+    {
+      "name": "Nature's Rhythm",
+      "count": 1
+    },
+    {
+      "name": "Orcish Lumberjack",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Dreadnought",
+      "count": 1
+    },
+    {
+      "name": "Plateau",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 1
+    },
+    {
+      "name": "Ranger-Captain of Eos",
+      "count": 1
+    },
+    {
+      "name": "Ruby, Daring Tracker",
+      "count": 1
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 1
+    },
+    {
+      "name": "Savannah",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Shatterskull Smashing",
+      "count": 1
+    },
+    {
+      "name": "Silence",
+      "count": 1
+    },
+    {
+      "name": "Simian Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Skyclave Apparition",
+      "count": 1
+    },
+    {
+      "name": "Smothering Tithe",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Squee, the Immortal",
+      "count": 1
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 1
+    },
+    {
+      "name": "Taiga",
+      "count": 1
+    },
+    {
+      "name": "Tataru Taru",
+      "count": 1
+    },
+    {
+      "name": "Temple Garden",
+      "count": 1
+    },
+    {
+      "name": "The Cabbage Merchant",
+      "count": 1
+    },
+    {
+      "name": "The Jolly Balloon Man",
+      "count": 1
+    },
+    {
+      "name": "Tinder Wall",
+      "count": 1
+    },
+    {
+      "name": "Treasonous Ogre",
+      "count": 1
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 1
+    },
+    {
+      "name": "Village Bell-Ringer",
+      "count": 1
+    },
+    {
+      "name": "Vivien on the Hunt",
+      "count": 1
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 1
+    },
+    {
+      "name": "Wall of Roots",
+      "count": 1
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 1
+    },
+    {
+      "name": "Wirewood Symbiote",
+      "count": 1
+    },
+    {
+      "name": "Witch Enchanter",
+      "count": 1
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 1
+    },
+    {
+      "name": "Worldly Tutor",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Rocco, Cabaretti Caterer",
+      "count": 1
+    }
+  ],
+  "tags": [],
+  "hash": "a55382af1360fb56",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 21,
+      "W": 29,
+      "G": 37
+    },
+    "sourceCounts": {
+      "C": 2,
+      "G": 8,
+      "R": 4,
+      "W": 4
+    },
+    "landCount": 26,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 1
+      },
+      {
+        "name": "Arid Mesa",
+        "count": 1
+      },
+      {
+        "name": "Bloodstained Mire",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 99,
+      "totalCardCount": 99,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Greater Gargadon"
+}

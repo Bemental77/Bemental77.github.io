@@ -1,0 +1,503 @@
+{
+  "id": "archidekt-5975051",
+  "format": "paupercommander",
+  "name": "Eutropia, Twice The Savings [PDH]",
+  "archetype": "Eutropia, Twice The Savings [PDH]",
+  "colors": [
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Alchemist's Retrieval",
+    "Aqueous Form",
+    "Armillary Sphere",
+    "Bamboo Grove Archer",
+    "Bearer of Memory",
+    "Bestial Bloodline",
+    "Bottle Golems",
+    "Broken Wings",
+    "Brokers Hideout",
+    "Careful Cultivation",
+    "Carnivorous Canopy",
+    "Cartouche of Knowledge",
+    "Cartouche of Strength",
+    "Command Tower",
+    "Commander's Sphere",
+    "Crystal Carapace",
+    "Crystal Grotto",
+    "Desert of the Indomitable",
+    "Desert of the Mindful",
+    "Disdainful Stroke",
+    "Dread Linnorm",
+    "Eel Umbra",
+    "Eidolon of Philosophy",
+    "Eureka Moment",
+    "Eutropia the Twice-Favored",
+    "Evolving Wilds",
+    "Experimental Augury",
+    "Fairgrounds Trumpeter",
+    "Fang of Shigeki",
+    "Forest",
+    "Ghostly Wings",
+    "Gift of Paradise",
+    "Grafted Growth",
+    "Greater Tanuki",
+    "Growth Spiral",
+    "Hermetic Study",
+    "Hidden Cataract",
+    "Hidden Nursery",
+    "Island",
+    "Jewel Thief",
+    "Jukai Preserver",
+    "Living Lectern",
+    "Lonely Sandbar",
+    "Marauding Brinefang",
+    "Mind Stone",
+    "Moon-Circuit Hacker",
+    "Most Wanted",
+    "Naiad of Hidden Coves",
+    "Nature's Embrace",
+    "Negate",
+    "Nexus Wardens",
+    "Nurturing Bristleback",
+    "Nylea's Forerunner",
+    "Nyxborn Seaguard",
+    "Omen of the Hunt",
+    "Omen of the Sea",
+    "Poison Dart Frog",
+    "Predatory Impetus",
+    "Pridemalkin",
+    "Promising Vein",
+    "Psychic Impetus",
+    "Remote Isle",
+    "Rimewood Falls",
+    "Scale the Heights",
+    "Scaretiller",
+    "Security Bypass",
+    "Seton's Desire",
+    "Sheltering Boughs",
+    "Shielding Plax",
+    "Shore Up",
+    "Slippery Karst",
+    "Starlit Mantle",
+    "Tales of Master Seshiro",
+    "Tangled Islet",
+    "Terminal Moraine",
+    "The Hunter Maze",
+    "The Modern Age",
+    "The Surgical Bay",
+    "Thornwood Falls",
+    "Tranquil Thicket",
+    "Traveler's Amulet",
+    "Urban Daggertooth",
+    "Utopia Sprawl",
+    "Wild Growth",
+    "Winged Coatl",
+    "Witness of Tomorrows"
+  ],
+  "event": "Archidekt",
+  "date": "2024-02-15",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5975051",
+  "mainboard": [
+    {
+      "name": "Alchemist's Retrieval",
+      "count": 1
+    },
+    {
+      "name": "Aqueous Form",
+      "count": 1
+    },
+    {
+      "name": "Armillary Sphere",
+      "count": 1
+    },
+    {
+      "name": "Bamboo Grove Archer",
+      "count": 1
+    },
+    {
+      "name": "Bearer of Memory",
+      "count": 1
+    },
+    {
+      "name": "Bestial Bloodline",
+      "count": 1
+    },
+    {
+      "name": "Bottle Golems",
+      "count": 1
+    },
+    {
+      "name": "Broken Wings",
+      "count": 1
+    },
+    {
+      "name": "Brokers Hideout",
+      "count": 1
+    },
+    {
+      "name": "Careful Cultivation",
+      "count": 1
+    },
+    {
+      "name": "Carnivorous Canopy",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Knowledge",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Strength",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Crystal Carapace",
+      "count": 1
+    },
+    {
+      "name": "Crystal Grotto",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Indomitable",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Mindful",
+      "count": 1
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Dread Linnorm",
+      "count": 1
+    },
+    {
+      "name": "Eel Umbra",
+      "count": 1
+    },
+    {
+      "name": "Eidolon of Philosophy",
+      "count": 1
+    },
+    {
+      "name": "Eureka Moment",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Experimental Augury",
+      "count": 1
+    },
+    {
+      "name": "Fairgrounds Trumpeter",
+      "count": 1
+    },
+    {
+      "name": "Fang of Shigeki",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 8
+    },
+    {
+      "name": "Ghostly Wings",
+      "count": 1
+    },
+    {
+      "name": "Gift of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Grafted Growth",
+      "count": 1
+    },
+    {
+      "name": "Greater Tanuki",
+      "count": 1
+    },
+    {
+      "name": "Growth Spiral",
+      "count": 1
+    },
+    {
+      "name": "Hermetic Study",
+      "count": 1
+    },
+    {
+      "name": "Hidden Cataract",
+      "count": 1
+    },
+    {
+      "name": "Hidden Nursery",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 8
+    },
+    {
+      "name": "Jewel Thief",
+      "count": 1
+    },
+    {
+      "name": "Jukai Preserver",
+      "count": 1
+    },
+    {
+      "name": "Living Lectern",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Marauding Brinefang",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Moon-Circuit Hacker",
+      "count": 1
+    },
+    {
+      "name": "Most Wanted",
+      "count": 1
+    },
+    {
+      "name": "Naiad of Hidden Coves",
+      "count": 1
+    },
+    {
+      "name": "Nature's Embrace",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Nexus Wardens",
+      "count": 1
+    },
+    {
+      "name": "Nurturing Bristleback",
+      "count": 1
+    },
+    {
+      "name": "Nylea's Forerunner",
+      "count": 1
+    },
+    {
+      "name": "Nyxborn Seaguard",
+      "count": 1
+    },
+    {
+      "name": "Omen of the Hunt",
+      "count": 1
+    },
+    {
+      "name": "Omen of the Sea",
+      "count": 1
+    },
+    {
+      "name": "Poison Dart Frog",
+      "count": 1
+    },
+    {
+      "name": "Predatory Impetus",
+      "count": 1
+    },
+    {
+      "name": "Pridemalkin",
+      "count": 1
+    },
+    {
+      "name": "Promising Vein",
+      "count": 1
+    },
+    {
+      "name": "Psychic Impetus",
+      "count": 1
+    },
+    {
+      "name": "Remote Isle",
+      "count": 1
+    },
+    {
+      "name": "Rimewood Falls",
+      "count": 1
+    },
+    {
+      "name": "Scale the Heights",
+      "count": 1
+    },
+    {
+      "name": "Scaretiller",
+      "count": 1
+    },
+    {
+      "name": "Security Bypass",
+      "count": 1
+    },
+    {
+      "name": "Seton's Desire",
+      "count": 1
+    },
+    {
+      "name": "Sheltering Boughs",
+      "count": 1
+    },
+    {
+      "name": "Shielding Plax",
+      "count": 1
+    },
+    {
+      "name": "Shore Up",
+      "count": 1
+    },
+    {
+      "name": "Slippery Karst",
+      "count": 1
+    },
+    {
+      "name": "Starlit Mantle",
+      "count": 1
+    },
+    {
+      "name": "Tales of Master Seshiro",
+      "count": 1
+    },
+    {
+      "name": "Tangled Islet",
+      "count": 1
+    },
+    {
+      "name": "Terminal Moraine",
+      "count": 1
+    },
+    {
+      "name": "The Hunter Maze",
+      "count": 1
+    },
+    {
+      "name": "The Modern Age",
+      "count": 1
+    },
+    {
+      "name": "The Surgical Bay",
+      "count": 1
+    },
+    {
+      "name": "Thornwood Falls",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Traveler's Amulet",
+      "count": 1
+    },
+    {
+      "name": "Urban Daggertooth",
+      "count": 1
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    },
+    {
+      "name": "Winged Coatl",
+      "count": 1
+    },
+    {
+      "name": "Witness of Tomorrows",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Eutropia the Twice-Favored",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by ghostphantom42"
+  ],
+  "hash": "9fe98496dff4d24e",
+  "viewCount": 2212,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 28,
+      "G": 40
+    },
+    "sourceCounts": {
+      "G": 16,
+      "U": 16,
+      "C": 2
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "G",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 8
+      },
+      {
+        "name": "Island",
+        "count": 8
+      },
+      {
+        "name": "Brokers Hideout",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 85,
+      "totalCardCount": 85,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Dread Linnorm"
+}

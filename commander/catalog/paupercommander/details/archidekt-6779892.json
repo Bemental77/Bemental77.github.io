@@ -1,0 +1,449 @@
+{
+  "id": "archidekt-6779892",
+  "format": "paupercommander",
+  "name": "Gretchen Titswillow Pauper",
+  "archetype": "Gretchen Titswillow Pauper",
+  "colors": [
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Almighty Brushwagg",
+    "Arbor Elf",
+    "Arcane Denial",
+    "Archaeomancer",
+    "Blossom Dryad",
+    "Brainstorm",
+    "Capsize",
+    "Clever Conjurer",
+    "Command Tower",
+    "Compulsive Research",
+    "Counterspell",
+    "Crop Rotation",
+    "Cultivate",
+    "Dawn's Reflection",
+    "Deep Freeze",
+    "Deprive",
+    "Dispel",
+    "Dizzy Spell",
+    "Drift of Phantasms",
+    "Evolving Wilds",
+    "Farseek",
+    "Fertile Ground",
+    "Forest",
+    "Freed from the Real",
+    "Frogify",
+    "Ghostly Flicker",
+    "Glittering Frost",
+    "Gretchen Titchwillow",
+    "Growth Spiral",
+    "Gush",
+    "Halimar Depths",
+    "High Tide",
+    "Intervene",
+    "Island",
+    "Kasmina's Transmutation",
+    "Kodama's Reach",
+    "Krosan Restorer",
+    "Lignify",
+    "Lose Focus",
+    "Market Festival",
+    "Muddle the Mixture",
+    "Mystic Sanctuary",
+    "Nature's Claim",
+    "Negate",
+    "Oboro Breezecaller",
+    "Opt",
+    "Oran-Rief Invoker",
+    "Overgrowth",
+    "Peregrine Drake",
+    "Ponder",
+    "Portent Tracker",
+    "Preordain",
+    "Quandrix Campus",
+    "Quandrix Pledgemage",
+    "Ravenform",
+    "Reckless Scholar",
+    "Reclaim",
+    "Rimewood Falls",
+    "Sakura-Tribe Scout",
+    "Secrets of the Golden City",
+    "Serum Visions",
+    "Simic Growth Chamber",
+    "Skyshroud Ranger",
+    "Snap",
+    "Spell Pierce",
+    "Sporemound",
+    "Stone-Seeder Hierophant",
+    "Terramorphic Expanse",
+    "Territorial Scythecat",
+    "Turn Aside",
+    "Unwind",
+    "Utopia Sprawl",
+    "Verdant Haven",
+    "Vines of Vastwood",
+    "Wild Growth",
+    "Wildheart Invoker"
+  ],
+  "event": "Archidekt",
+  "date": "2024-04-12",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/6779892",
+  "mainboard": [
+    {
+      "name": "Almighty Brushwagg",
+      "count": 1
+    },
+    {
+      "name": "Arbor Elf",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Blossom Dryad",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Capsize",
+      "count": 1
+    },
+    {
+      "name": "Clever Conjurer",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Compulsive Research",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Dawn's Reflection",
+      "count": 1
+    },
+    {
+      "name": "Deep Freeze",
+      "count": 1
+    },
+    {
+      "name": "Deprive",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Dizzy Spell",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Farseek",
+      "count": 1
+    },
+    {
+      "name": "Fertile Ground",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 11
+    },
+    {
+      "name": "Freed from the Real",
+      "count": 1
+    },
+    {
+      "name": "Frogify",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Glittering Frost",
+      "count": 1
+    },
+    {
+      "name": "Growth Spiral",
+      "count": 1
+    },
+    {
+      "name": "Gush",
+      "count": 1
+    },
+    {
+      "name": "Halimar Depths",
+      "count": 1
+    },
+    {
+      "name": "High Tide",
+      "count": 1
+    },
+    {
+      "name": "Intervene",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 15
+    },
+    {
+      "name": "Kasmina's Transmutation",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Krosan Restorer",
+      "count": 1
+    },
+    {
+      "name": "Lignify",
+      "count": 1
+    },
+    {
+      "name": "Lose Focus",
+      "count": 1
+    },
+    {
+      "name": "Market Festival",
+      "count": 1
+    },
+    {
+      "name": "Muddle the Mixture",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Nature's Claim",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Oboro Breezecaller",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 1
+    },
+    {
+      "name": "Oran-Rief Invoker",
+      "count": 1
+    },
+    {
+      "name": "Overgrowth",
+      "count": 1
+    },
+    {
+      "name": "Peregrine Drake",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Portent Tracker",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Quandrix Campus",
+      "count": 1
+    },
+    {
+      "name": "Quandrix Pledgemage",
+      "count": 1
+    },
+    {
+      "name": "Ravenform",
+      "count": 1
+    },
+    {
+      "name": "Reckless Scholar",
+      "count": 1
+    },
+    {
+      "name": "Reclaim",
+      "count": 1
+    },
+    {
+      "name": "Rimewood Falls",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Scout",
+      "count": 1
+    },
+    {
+      "name": "Secrets of the Golden City",
+      "count": 1
+    },
+    {
+      "name": "Serum Visions",
+      "count": 1
+    },
+    {
+      "name": "Simic Growth Chamber",
+      "count": 1
+    },
+    {
+      "name": "Skyshroud Ranger",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Sporemound",
+      "count": 1
+    },
+    {
+      "name": "Stone-Seeder Hierophant",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Territorial Scythecat",
+      "count": 1
+    },
+    {
+      "name": "Turn Aside",
+      "count": 1
+    },
+    {
+      "name": "Unwind",
+      "count": 1
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 1
+    },
+    {
+      "name": "Verdant Haven",
+      "count": 1
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    },
+    {
+      "name": "Wildheart Invoker",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Gretchen Titchwillow",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by drmystra"
+  ],
+  "hash": "64dbf553f543c7b3",
+  "viewCount": 1896,
+  "manaProfile": {
+    "colors": [
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 34,
+      "U": 44
+    },
+    "sourceCounts": {
+      "G": 14,
+      "U": 20
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 15
+      },
+      {
+        "name": "Forest",
+        "count": 11
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 75,
+      "totalCardCount": 75,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Gush"
+}

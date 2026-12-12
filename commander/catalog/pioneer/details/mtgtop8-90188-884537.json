@@ -1,0 +1,227 @@
+{
+  "id": "mtgtop8-90188-884537",
+  "format": "pioneer",
+  "name": "Jeskai Control",
+  "archetype": "Jeskai Control",
+  "colors": [
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abandon Attachments",
+    "Abrade",
+    "Accumulate Wisdom",
+    "Annul",
+    "Ashiok, Dream Render",
+    "Change the Equation",
+    "Combustion Technique",
+    "Deserted Beach",
+    "Divide by Zero",
+    "Firebending Lesson",
+    "Fresh Start",
+    "Gran-Gran",
+    "Great Hall of the Biblioplex",
+    "Hallowed Fountain",
+    "Improvisation Capstone",
+    "Iroh's Demonstration",
+    "Island",
+    "It'll Quench Ya!",
+    "Jeskai Revelation",
+    "Negate",
+    "Pop Quiz",
+    "Riverglide Pathway",
+    "Riverpyre Verge",
+    "Soul-Guide Lantern",
+    "Spell Pierce",
+    "Spirebluff Canal",
+    "Steam Vents",
+    "Tablet of Discovery",
+    "Thor, God of Thunder"
+  ],
+  "event": "Summer Sun's Zenith @ TC (Tokyo, Japan)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90188&d=884537&f=PI",
+  "mainboard": [
+    {
+      "name": "Abandon Attachments",
+      "count": 3
+    },
+    {
+      "name": "Accumulate Wisdom",
+      "count": 3
+    },
+    {
+      "name": "Combustion Technique",
+      "count": 3
+    },
+    {
+      "name": "Deserted Beach",
+      "count": 1
+    },
+    {
+      "name": "Divide by Zero",
+      "count": 4
+    },
+    {
+      "name": "Firebending Lesson",
+      "count": 4
+    },
+    {
+      "name": "Gran-Gran",
+      "count": 4
+    },
+    {
+      "name": "Great Hall of the Biblioplex",
+      "count": 3
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 3
+    },
+    {
+      "name": "Iroh's Demonstration",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 3
+    },
+    {
+      "name": "It'll Quench Ya!",
+      "count": 2
+    },
+    {
+      "name": "Jeskai Revelation",
+      "count": 4
+    },
+    {
+      "name": "Pop Quiz",
+      "count": 2
+    },
+    {
+      "name": "Riverglide Pathway",
+      "count": 3
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Tablet of Discovery",
+      "count": 4
+    },
+    {
+      "name": "Thor, God of Thunder",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 2
+    },
+    {
+      "name": "Accumulate Wisdom",
+      "count": 1
+    },
+    {
+      "name": "Annul",
+      "count": 2
+    },
+    {
+      "name": "Ashiok, Dream Render",
+      "count": 1
+    },
+    {
+      "name": "Change the Equation",
+      "count": 2
+    },
+    {
+      "name": "Combustion Technique",
+      "count": 1
+    },
+    {
+      "name": "Fresh Start",
+      "count": 2
+    },
+    {
+      "name": "Improvisation Capstone",
+      "count": 1
+    },
+    {
+      "name": "Iroh's Demonstration",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "317cac19d99f6647",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 24,
+      "R": 23,
+      "W": 4
+    },
+    "sourceCounts": {
+      "U": 19,
+      "W": 4,
+      "R": 12
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      },
+      {
+        "name": "Steam Vents",
+        "count": 4
+      },
+      {
+        "name": "Great Hall of the Biblioplex",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Jeskai Revelation"
+}

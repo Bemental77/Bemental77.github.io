@@ -1,0 +1,235 @@
+{
+  "id": "mtgtop8-91557-895248",
+  "format": "pauper",
+  "name": "Esper Ephemerate",
+  "archetype": "Esper Ephemerate",
+  "colors": [
+    "B",
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Annul",
+    "Archaeomancer",
+    "Arms of Hadar",
+    "Augur of Bolas",
+    "Baleful Strix",
+    "Bender's Waterskin",
+    "Blue Elemental Blast",
+    "Brainstorm",
+    "Campfire",
+    "Cast Down",
+    "Contaminated Aquifer",
+    "Contaminated Landscape",
+    "Counterspell",
+    "Cut Down",
+    "Dispel",
+    "Duress",
+    "Dust to Dust",
+    "Ephemerate",
+    "Glacial Floodplain",
+    "Goliath Paladin",
+    "Hydroblast",
+    "Island",
+    "Lórien Revealed",
+    "Mulldrifter",
+    "Murmuring Mystic",
+    "Plains",
+    "Ponder",
+    "Potioner's Trove",
+    "Snuff Out",
+    "Swamp",
+    "Thraben Charm",
+    "Union of the Third Path"
+  ],
+  "event": "Israel Nationals 2026 @ Freak (Tel Aviv, Israel)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91557&d=895248&f=PAU",
+  "mainboard": [
+    {
+      "name": "Archaeomancer",
+      "count": 2
+    },
+    {
+      "name": "Augur of Bolas",
+      "count": 3
+    },
+    {
+      "name": "Baleful Strix",
+      "count": 1
+    },
+    {
+      "name": "Bender's Waterskin",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 2
+    },
+    {
+      "name": "Cast Down",
+      "count": 4
+    },
+    {
+      "name": "Contaminated Aquifer",
+      "count": 3
+    },
+    {
+      "name": "Contaminated Landscape",
+      "count": 4
+    },
+    {
+      "name": "Counterspell",
+      "count": 4
+    },
+    {
+      "name": "Cut Down",
+      "count": 2
+    },
+    {
+      "name": "Dispel",
+      "count": 2
+    },
+    {
+      "name": "Ephemerate",
+      "count": 3
+    },
+    {
+      "name": "Glacial Floodplain",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 7
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 4
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 3
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Ponder",
+      "count": 2
+    },
+    {
+      "name": "Potioner's Trove",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 2
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 1
+    },
+    {
+      "name": "Union of the Third Path",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 2
+    },
+    {
+      "name": "Arms of Hadar",
+      "count": 1
+    },
+    {
+      "name": "Blue Elemental Blast",
+      "count": 4
+    },
+    {
+      "name": "Campfire",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Dust to Dust",
+      "count": 2
+    },
+    {
+      "name": "Goliath Paladin",
+      "count": 1
+    },
+    {
+      "name": "Hydroblast",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "a6035a5fe1330cad",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 35,
+      "B": 9,
+      "W": 6
+    },
+    "sourceCounts": {
+      "B": 5,
+      "U": 11,
+      "C": 4,
+      "W": 3
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 7
+      },
+      {
+        "name": "Contaminated Landscape",
+        "count": 4
+      },
+      {
+        "name": "Contaminated Aquifer",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lórien Revealed"
+}

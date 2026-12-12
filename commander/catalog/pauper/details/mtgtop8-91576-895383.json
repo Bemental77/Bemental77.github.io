@@ -1,0 +1,213 @@
+{
+  "id": "mtgtop8-91576-895383",
+  "format": "pauper",
+  "name": "Aura Hexproof",
+  "archetype": "Aura Hexproof",
+  "colors": [
+    "C",
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abundant Growth",
+    "Ancestral Mask",
+    "Armadillo Cloak",
+    "Ash Barrens",
+    "Cartouche of Solidarity",
+    "Dispel",
+    "Electrickery",
+    "Ethereal Armor",
+    "Flaring Pain",
+    "Forest",
+    "Gladecover Scout",
+    "Kruphix's Insight",
+    "Lifelink",
+    "Malevolent Rumble",
+    "Mask of Law and Grace",
+    "Negate",
+    "Nyxborn Hydra",
+    "Plains",
+    "Ram Through",
+    "Rancor",
+    "Relic of Progenitus",
+    "Sentinel's Eyes",
+    "Silhana Ledgewalker",
+    "Slippery Bogle",
+    "Spirit Link",
+    "Standard Bearer",
+    "Utopia Sprawl"
+  ],
+  "event": "Sesta Tappa \"Road to Eternal Geddon\" Lega @ Golfo di Gaeta (Italy)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91576&d=895383&f=PAU",
+  "mainboard": [
+    {
+      "name": "Abundant Growth",
+      "count": 4
+    },
+    {
+      "name": "Ancestral Mask",
+      "count": 4
+    },
+    {
+      "name": "Armadillo Cloak",
+      "count": 4
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 2
+    },
+    {
+      "name": "Cartouche of Solidarity",
+      "count": 1
+    },
+    {
+      "name": "Ethereal Armor",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 12
+    },
+    {
+      "name": "Gladecover Scout",
+      "count": 3
+    },
+    {
+      "name": "Kruphix's Insight",
+      "count": 1
+    },
+    {
+      "name": "Lifelink",
+      "count": 1
+    },
+    {
+      "name": "Malevolent Rumble",
+      "count": 4
+    },
+    {
+      "name": "Nyxborn Hydra",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 3
+    },
+    {
+      "name": "Ram Through",
+      "count": 1
+    },
+    {
+      "name": "Rancor",
+      "count": 4
+    },
+    {
+      "name": "Silhana Ledgewalker",
+      "count": 3
+    },
+    {
+      "name": "Slippery Bogle",
+      "count": 4
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Electrickery",
+      "count": 2
+    },
+    {
+      "name": "Flaring Pain",
+      "count": 1
+    },
+    {
+      "name": "Mask of Law and Grace",
+      "count": 2
+    },
+    {
+      "name": "Negate",
+      "count": 2
+    },
+    {
+      "name": "Ram Through",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 2
+    },
+    {
+      "name": "Sentinel's Eyes",
+      "count": 1
+    },
+    {
+      "name": "Spirit Link",
+      "count": 1
+    },
+    {
+      "name": "Standard Bearer",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "ab9640a9c0ec41d0",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 37,
+      "W": 10,
+      "U": 4
+    },
+    "sourceCounts": {
+      "C": 2,
+      "G": 12,
+      "W": 3
+    },
+    "landCount": 17,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 12
+      },
+      {
+        "name": "Plains",
+        "count": 3
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ancestral Mask"
+}

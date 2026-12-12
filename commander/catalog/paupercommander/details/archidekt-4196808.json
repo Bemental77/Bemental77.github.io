@@ -1,0 +1,477 @@
+{
+  "id": "archidekt-4196808",
+  "format": "paupercommander",
+  "name": "Soulherder pEDH",
+  "archetype": "Soulherder pEDH",
+  "colors": [
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Acrobatic Maneuver",
+    "Aether Adept",
+    "Ainok Bond-Kin",
+    "Angelic Purge",
+    "Aqueous Form",
+    "Archaeomancer",
+    "Archway Commons",
+    "Augury Owl",
+    "Azorius Chancery",
+    "Azorius Signet",
+    "Backup Agent",
+    "Basilica Shepherd",
+    "Befriending the Moths",
+    "Blur",
+    "Bronze Walrus",
+    "Cave of Temptation",
+    "Celestial Regulator",
+    "Chains of Custody",
+    "Cloud of Faeries",
+    "Command Tower",
+    "Commander's Sphere",
+    "Compulsive Research",
+    "Counterspell",
+    "Decanter of Endless Water",
+    "Disciple of the Sun",
+    "Displace",
+    "Drift of Phantasms",
+    "Dutiful Replicator",
+    "Ecologist's Terrarium",
+    "Ephemerate",
+    "Era of Enlightenment",
+    "Faerie Seer",
+    "Flicker of Fate",
+    "Forge of Heroes",
+    "Frantic Search",
+    "Glacial Floodplain",
+    "Halimar Depths",
+    "Helium Squirter",
+    "Hindering Light",
+    "Icewind Stalwart",
+    "Idyllic Beachfront",
+    "Idyllic Grange",
+    "Inspiring Overseer",
+    "Iron Bully",
+    "Island",
+    "Journey to Nowhere",
+    "Kinsbaile Courier",
+    "Kiora's Dambreaker",
+    "Kor Cartographer",
+    "Lyev Skyknight",
+    "Mesmerizing Dose",
+    "Mnemonic Wall",
+    "Momentary Blink",
+    "Mulldrifter",
+    "Mystic Sanctuary",
+    "Oblivion Ring",
+    "Opal Palace",
+    "Otherworldly Journey",
+    "Pegasus Guardian",
+    "Peregrine Drake",
+    "Pilgrim's Eye",
+    "Plains",
+    "Planar Incision",
+    "Pondering Mage",
+    "Priest of Ancient Lore",
+    "Ravenform",
+    "Sailor of Means",
+    "Sea Gate Oracle",
+    "Settle Beyond Reality",
+    "Soulherder",
+    "Spirited Companion",
+    "Stealth Mission",
+    "Stonehorn Dignitary",
+    "Study Hall",
+    "Teferi's Time Twist",
+    "The Modern Age",
+    "True Love's Kiss",
+    "Trusty Retriever",
+    "Turn to Mist",
+    "Wanderer's Strike",
+    "Whispersilk Cloak"
+  ],
+  "event": "Archidekt",
+  "date": "2023-03-20",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4196808",
+  "mainboard": [
+    {
+      "name": "Acrobatic Maneuver",
+      "count": 1
+    },
+    {
+      "name": "Aether Adept",
+      "count": 1
+    },
+    {
+      "name": "Ainok Bond-Kin",
+      "count": 1
+    },
+    {
+      "name": "Angelic Purge",
+      "count": 1
+    },
+    {
+      "name": "Aqueous Form",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Archway Commons",
+      "count": 1
+    },
+    {
+      "name": "Augury Owl",
+      "count": 1
+    },
+    {
+      "name": "Azorius Chancery",
+      "count": 1
+    },
+    {
+      "name": "Azorius Signet",
+      "count": 1
+    },
+    {
+      "name": "Backup Agent",
+      "count": 1
+    },
+    {
+      "name": "Basilica Shepherd",
+      "count": 1
+    },
+    {
+      "name": "Befriending the Moths",
+      "count": 1
+    },
+    {
+      "name": "Blur",
+      "count": 1
+    },
+    {
+      "name": "Bronze Walrus",
+      "count": 1
+    },
+    {
+      "name": "Cave of Temptation",
+      "count": 1
+    },
+    {
+      "name": "Celestial Regulator",
+      "count": 1
+    },
+    {
+      "name": "Chains of Custody",
+      "count": 1
+    },
+    {
+      "name": "Cloud of Faeries",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Compulsive Research",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Decanter of Endless Water",
+      "count": 1
+    },
+    {
+      "name": "Disciple of the Sun",
+      "count": 1
+    },
+    {
+      "name": "Displace",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 1
+    },
+    {
+      "name": "Dutiful Replicator",
+      "count": 1
+    },
+    {
+      "name": "Ecologist's Terrarium",
+      "count": 1
+    },
+    {
+      "name": "Ephemerate",
+      "count": 1
+    },
+    {
+      "name": "Era of Enlightenment",
+      "count": 1
+    },
+    {
+      "name": "Faerie Seer",
+      "count": 1
+    },
+    {
+      "name": "Flicker of Fate",
+      "count": 1
+    },
+    {
+      "name": "Forge of Heroes",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Glacial Floodplain",
+      "count": 1
+    },
+    {
+      "name": "Halimar Depths",
+      "count": 1
+    },
+    {
+      "name": "Helium Squirter",
+      "count": 1
+    },
+    {
+      "name": "Hindering Light",
+      "count": 1
+    },
+    {
+      "name": "Icewind Stalwart",
+      "count": 1
+    },
+    {
+      "name": "Idyllic Beachfront",
+      "count": 1
+    },
+    {
+      "name": "Idyllic Grange",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Overseer",
+      "count": 1
+    },
+    {
+      "name": "Iron Bully",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 11
+    },
+    {
+      "name": "Journey to Nowhere",
+      "count": 1
+    },
+    {
+      "name": "Kinsbaile Courier",
+      "count": 1
+    },
+    {
+      "name": "Kiora's Dambreaker",
+      "count": 1
+    },
+    {
+      "name": "Kor Cartographer",
+      "count": 1
+    },
+    {
+      "name": "Lyev Skyknight",
+      "count": 1
+    },
+    {
+      "name": "Mesmerizing Dose",
+      "count": 1
+    },
+    {
+      "name": "Mnemonic Wall",
+      "count": 1
+    },
+    {
+      "name": "Momentary Blink",
+      "count": 1
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Oblivion Ring",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Otherworldly Journey",
+      "count": 1
+    },
+    {
+      "name": "Pegasus Guardian",
+      "count": 1
+    },
+    {
+      "name": "Peregrine Drake",
+      "count": 1
+    },
+    {
+      "name": "Pilgrim's Eye",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 10
+    },
+    {
+      "name": "Planar Incision",
+      "count": 1
+    },
+    {
+      "name": "Pondering Mage",
+      "count": 1
+    },
+    {
+      "name": "Priest of Ancient Lore",
+      "count": 1
+    },
+    {
+      "name": "Ravenform",
+      "count": 1
+    },
+    {
+      "name": "Sailor of Means",
+      "count": 1
+    },
+    {
+      "name": "Sea Gate Oracle",
+      "count": 1
+    },
+    {
+      "name": "Settle Beyond Reality",
+      "count": 1
+    },
+    {
+      "name": "Spirited Companion",
+      "count": 1
+    },
+    {
+      "name": "Stealth Mission",
+      "count": 1
+    },
+    {
+      "name": "Stonehorn Dignitary",
+      "count": 1
+    },
+    {
+      "name": "Study Hall",
+      "count": 1
+    },
+    {
+      "name": "Teferi's Time Twist",
+      "count": 1
+    },
+    {
+      "name": "The Modern Age",
+      "count": 1
+    },
+    {
+      "name": "True Love's Kiss",
+      "count": 1
+    },
+    {
+      "name": "Trusty Retriever",
+      "count": 1
+    },
+    {
+      "name": "Turn to Mist",
+      "count": 1
+    },
+    {
+      "name": "Wanderer's Strike",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Soulherder",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by sabuta"
+  ],
+  "hash": "0965a07860803bc5",
+  "viewCount": 3496,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 34,
+      "U": 35
+    },
+    "sourceCounts": {
+      "U": 16,
+      "W": 14,
+      "C": 1
+    },
+    "landCount": 33,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 11
+      },
+      {
+        "name": "Plains",
+        "count": 10
+      },
+      {
+        "name": "Archway Commons",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 80,
+      "totalCardCount": 80,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Kiora's Dambreaker"
+}

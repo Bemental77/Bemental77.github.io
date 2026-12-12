@@ -1,0 +1,227 @@
+{
+  "id": "mtgtop8-91661-896065",
+  "format": "pioneer",
+  "name": "Spirit Aggro",
+  "archetype": "Spirit Aggro",
+  "colors": [
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Adarkar Wastes",
+    "Curious Obsession",
+    "Deafening Silence",
+    "Disdainful Stroke",
+    "Dream Trawler",
+    "Enduring Curiosity",
+    "Fateful Absence",
+    "Fatehold Charm",
+    "Geistlight Snare",
+    "Glacial Fortress",
+    "Hall of Storm Giants",
+    "Hallowed Fountain",
+    "Island",
+    "Katilda, Dawnhart Martyr",
+    "Lofty Denial",
+    "Mausoleum Wanderer",
+    "Mutavault",
+    "Plains",
+    "Rattlechains",
+    "Remorseful Cleric",
+    "Rest in Peace",
+    "Seachrome Coast",
+    "Seam Rip",
+    "Shacklegeist",
+    "Skyclave Apparition",
+    "Spectral Sailor",
+    "Spell Queller",
+    "Supreme Phantom",
+    "Tocasia's Welcome",
+    "Unlicensed Hearse"
+  ],
+  "event": "Revival RCQ @ Game Grid (UT)",
+  "date": "2026-10-02",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91661&d=896065&f=PI",
+  "mainboard": [
+    {
+      "name": "Adarkar Wastes",
+      "count": 2
+    },
+    {
+      "name": "Curious Obsession",
+      "count": 4
+    },
+    {
+      "name": "Enduring Curiosity",
+      "count": 1
+    },
+    {
+      "name": "Fatehold Charm",
+      "count": 2
+    },
+    {
+      "name": "Geistlight Snare",
+      "count": 4
+    },
+    {
+      "name": "Glacial Fortress",
+      "count": 2
+    },
+    {
+      "name": "Hall of Storm Giants",
+      "count": 1
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 5
+    },
+    {
+      "name": "Katilda, Dawnhart Martyr",
+      "count": 1
+    },
+    {
+      "name": "Lofty Denial",
+      "count": 1
+    },
+    {
+      "name": "Mausoleum Wanderer",
+      "count": 4
+    },
+    {
+      "name": "Mutavault",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 3
+    },
+    {
+      "name": "Rattlechains",
+      "count": 4
+    },
+    {
+      "name": "Seachrome Coast",
+      "count": 4
+    },
+    {
+      "name": "Seam Rip",
+      "count": 4
+    },
+    {
+      "name": "Shacklegeist",
+      "count": 1
+    },
+    {
+      "name": "Spectral Sailor",
+      "count": 4
+    },
+    {
+      "name": "Spell Queller",
+      "count": 4
+    },
+    {
+      "name": "Supreme Phantom",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Deafening Silence",
+      "count": 1
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Dream Trawler",
+      "count": 1
+    },
+    {
+      "name": "Fateful Absence",
+      "count": 1
+    },
+    {
+      "name": "Katilda, Dawnhart Martyr",
+      "count": 1
+    },
+    {
+      "name": "Remorseful Cleric",
+      "count": 1
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 1
+    },
+    {
+      "name": "Skyclave Apparition",
+      "count": 3
+    },
+    {
+      "name": "Tocasia's Welcome",
+      "count": 4
+    },
+    {
+      "name": "Unlicensed Hearse",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "03230e437d8b1622",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 34,
+      "W": 12
+    },
+    "sourceCounts": {
+      "U": 16,
+      "W": 13,
+      "C": 1
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 5
+      },
+      {
+        "name": "Hallowed Fountain",
+        "count": 4
+      },
+      {
+        "name": "Seachrome Coast",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Enduring Curiosity"
+}

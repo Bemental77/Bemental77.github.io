@@ -1,0 +1,417 @@
+{
+  "id": "archidekt-4281118",
+  "format": "paupercommander",
+  "name": "Druid of the Horns Auras",
+  "archetype": "Druid of the Horns Auras",
+  "colors": [
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Abundant Growth",
+    "Advocate of the Beast",
+    "Aether Web",
+    "Ancestral Mask",
+    "Arachnoform",
+    "Armor of Thorns",
+    "Atarka Beastbreaker",
+    "Aura Gnarlid",
+    "Beastmaster's Magemark",
+    "Bequeathal",
+    "Berserk Murlodont",
+    "Blinding Fog",
+    "Bramble Elemental",
+    "Briar Shield",
+    "Carapace",
+    "Careful Cultivation",
+    "Commune with Spirits",
+    "Desert of the Indomitable",
+    "Druid of Horns",
+    "Feral Invocation",
+    "Ferocity",
+    "Fists of Ironwood",
+    "Forced Adaptation",
+    "Forest",
+    "Fortitude",
+    "Frog Tongue",
+    "Geothermal Kami",
+    "Howl of the Hunt",
+    "Humbler of Mortals",
+    "Jolrael's Favor",
+    "Karametra's Favor",
+    "Most Wanted",
+    "Nature's Embrace",
+    "Nexus Wardens",
+    "Oakheart Dryads",
+    "Predatory Hunger",
+    "Presence of Gond",
+    "Primal Cocoon",
+    "Primal Frenzy",
+    "Rancor",
+    "Rofellos's Gift",
+    "Savage Hunger",
+    "Season of Renewal",
+    "Serpent Skin",
+    "Setessan Oathsworn",
+    "Setessan Skirmisher",
+    "Setessan Training",
+    "Shadowbeast Sighting",
+    "Sheltering Boughs",
+    "Shrine Steward",
+    "Slippery Karst",
+    "Snake Umbra",
+    "Snakeskin Veil",
+    "Snarling Undorak",
+    "Spider Climb",
+    "Spider Umbra",
+    "Symbiotic Beast",
+    "Talons of Wildwood",
+    "Tamiyo's Safekeeping",
+    "The Hunter Maze",
+    "Thresher Beast",
+    "Tiger Claws",
+    "Tranquil Thicket",
+    "Treefolk Umbra",
+    "Vineweft",
+    "Vitality Charm",
+    "Warbriar Blessing",
+    "Whip Silk",
+    "Wirewood Savage",
+    "Yavimaya Enchantress"
+  ],
+  "event": "Archidekt",
+  "date": "2023-04-04",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4281118",
+  "mainboard": [
+    {
+      "name": "Abundant Growth",
+      "count": 1
+    },
+    {
+      "name": "Advocate of the Beast",
+      "count": 1
+    },
+    {
+      "name": "Aether Web",
+      "count": 1
+    },
+    {
+      "name": "Ancestral Mask",
+      "count": 1
+    },
+    {
+      "name": "Arachnoform",
+      "count": 1
+    },
+    {
+      "name": "Armor of Thorns",
+      "count": 1
+    },
+    {
+      "name": "Atarka Beastbreaker",
+      "count": 1
+    },
+    {
+      "name": "Aura Gnarlid",
+      "count": 1
+    },
+    {
+      "name": "Beastmaster's Magemark",
+      "count": 1
+    },
+    {
+      "name": "Bequeathal",
+      "count": 1
+    },
+    {
+      "name": "Berserk Murlodont",
+      "count": 1
+    },
+    {
+      "name": "Blinding Fog",
+      "count": 1
+    },
+    {
+      "name": "Bramble Elemental",
+      "count": 1
+    },
+    {
+      "name": "Briar Shield",
+      "count": 1
+    },
+    {
+      "name": "Carapace",
+      "count": 1
+    },
+    {
+      "name": "Careful Cultivation",
+      "count": 1
+    },
+    {
+      "name": "Commune with Spirits",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Indomitable",
+      "count": 1
+    },
+    {
+      "name": "Feral Invocation",
+      "count": 1
+    },
+    {
+      "name": "Ferocity",
+      "count": 1
+    },
+    {
+      "name": "Fists of Ironwood",
+      "count": 1
+    },
+    {
+      "name": "Forced Adaptation",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 31
+    },
+    {
+      "name": "Fortitude",
+      "count": 1
+    },
+    {
+      "name": "Frog Tongue",
+      "count": 1
+    },
+    {
+      "name": "Geothermal Kami",
+      "count": 1
+    },
+    {
+      "name": "Howl of the Hunt",
+      "count": 1
+    },
+    {
+      "name": "Humbler of Mortals",
+      "count": 1
+    },
+    {
+      "name": "Jolrael's Favor",
+      "count": 1
+    },
+    {
+      "name": "Karametra's Favor",
+      "count": 1
+    },
+    {
+      "name": "Most Wanted",
+      "count": 1
+    },
+    {
+      "name": "Nature's Embrace",
+      "count": 1
+    },
+    {
+      "name": "Nexus Wardens",
+      "count": 1
+    },
+    {
+      "name": "Oakheart Dryads",
+      "count": 1
+    },
+    {
+      "name": "Predatory Hunger",
+      "count": 1
+    },
+    {
+      "name": "Presence of Gond",
+      "count": 1
+    },
+    {
+      "name": "Primal Cocoon",
+      "count": 1
+    },
+    {
+      "name": "Primal Frenzy",
+      "count": 1
+    },
+    {
+      "name": "Rancor",
+      "count": 1
+    },
+    {
+      "name": "Rofellos's Gift",
+      "count": 1
+    },
+    {
+      "name": "Savage Hunger",
+      "count": 1
+    },
+    {
+      "name": "Season of Renewal",
+      "count": 1
+    },
+    {
+      "name": "Serpent Skin",
+      "count": 1
+    },
+    {
+      "name": "Setessan Oathsworn",
+      "count": 1
+    },
+    {
+      "name": "Setessan Skirmisher",
+      "count": 1
+    },
+    {
+      "name": "Setessan Training",
+      "count": 1
+    },
+    {
+      "name": "Shadowbeast Sighting",
+      "count": 1
+    },
+    {
+      "name": "Sheltering Boughs",
+      "count": 1
+    },
+    {
+      "name": "Shrine Steward",
+      "count": 1
+    },
+    {
+      "name": "Slippery Karst",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Snarling Undorak",
+      "count": 1
+    },
+    {
+      "name": "Spider Climb",
+      "count": 1
+    },
+    {
+      "name": "Spider Umbra",
+      "count": 1
+    },
+    {
+      "name": "Symbiotic Beast",
+      "count": 1
+    },
+    {
+      "name": "Talons of Wildwood",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "The Hunter Maze",
+      "count": 1
+    },
+    {
+      "name": "Thresher Beast",
+      "count": 1
+    },
+    {
+      "name": "Tiger Claws",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Treefolk Umbra",
+      "count": 1
+    },
+    {
+      "name": "Vineweft",
+      "count": 1
+    },
+    {
+      "name": "Vitality Charm",
+      "count": 1
+    },
+    {
+      "name": "Warbriar Blessing",
+      "count": 1
+    },
+    {
+      "name": "Whip Silk",
+      "count": 1
+    },
+    {
+      "name": "Wirewood Savage",
+      "count": 1
+    },
+    {
+      "name": "Yavimaya Enchantress",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Druid of Horns",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Mulperto"
+  ],
+  "hash": "8d79000038d77a93",
+  "viewCount": 1299,
+  "manaProfile": {
+    "colors": [
+      "G"
+    ],
+    "pipCounts": {
+      "G": 69
+    },
+    "sourceCounts": {
+      "G": 35
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 31
+      },
+      {
+        "name": "Desert of the Indomitable",
+        "count": 1
+      },
+      {
+        "name": "Slippery Karst",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 69,
+      "totalCardCount": 69,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Humbler of Mortals"
+}

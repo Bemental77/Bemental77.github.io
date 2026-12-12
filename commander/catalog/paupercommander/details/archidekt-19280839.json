@@ -1,0 +1,432 @@
+{
+  "id": "archidekt-19280839",
+  "format": "paupercommander",
+  "name": "Arnyn Sacrifice Aristocrat LPDH Duel (1V1)",
+  "archetype": "Arnyn Sacrifice Aristocrat LPDH Duel (1V1)",
+  "colors": [
+    "B"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Accursed Marauder",
+    "Acolyte of Aclazotz",
+    "Agate-Blade Assassin",
+    "Arms of Hadar",
+    "Arnyn, Deathbloom Botanist",
+    "Ashnod's Intervention",
+    "Basilica Screecher",
+    "Blood Seeker",
+    "Bojuka Bog",
+    "Boomerang, Blade Flinger",
+    "Carrion Feeder",
+    "Cast Down",
+    "Cauldron Familiar",
+    "Corrupted Conviction",
+    "Creeping Bloodsucker",
+    "Crypt Rats",
+    "Cut Down",
+    "Deadly Dispute",
+    "Death Denied",
+    "Deathgreeter",
+    "Defile",
+    "Demon's Disciple",
+    "Dread Return",
+    "Drown in Sorrow",
+    "Dusk Legion Zealot",
+    "Epicure of Blood",
+    "Eviscerator's Insight",
+    "Falkenrath Noble",
+    "Fanatical Offering",
+    "Fear of Lost Teeth",
+    "Feed the Swarm",
+    "Feign Death",
+    "Fleshbag Marauder",
+    "Geth's Verdict",
+    "Go for the Throat",
+    "Gray Merchant of Asphodel",
+    "Guildsworn Prowler",
+    "Ill-Gotten Inheritance",
+    "Infestation Sage",
+    "Innocent Blood",
+    "Marauding Blight-Priest",
+    "Mortuary Mire",
+    "Nezumi Linkbreaker",
+    "Nocturnal Feeder",
+    "Not Dead After All",
+    "Novice Occultist",
+    "Okiba Reckoner Raid",
+    "Pestilence",
+    "Reckoner's Bargain",
+    "Return to Action",
+    "Sanguine Syphoner",
+    "Screeching Soulbreaker",
+    "Serrated Scorpion",
+    "Shadow Alley Denizen",
+    "Shambling Ghast",
+    "Sign in Blood",
+    "Supernatural Stamina",
+    "Swamp",
+    "Symbiote Spawn",
+    "Thorn of the Black Rose",
+    "Tithing Blade",
+    "Tragic Slip",
+    "Trespasser's Curse",
+    "Troll of Khazad-dûm",
+    "Unearth",
+    "Vampire Spawn",
+    "Vault of Whispers",
+    "Vicious Battlerager",
+    "Village Rites",
+    "Viscera Seer",
+    "Witch's Cauldron",
+    "Witch's Cottage"
+  ],
+  "event": "Archidekt",
+  "date": "2026-10-05",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/19280839",
+  "mainboard": [
+    {
+      "name": "Accursed Marauder",
+      "count": 1
+    },
+    {
+      "name": "Acolyte of Aclazotz",
+      "count": 1
+    },
+    {
+      "name": "Agate-Blade Assassin",
+      "count": 1
+    },
+    {
+      "name": "Arms of Hadar",
+      "count": 1
+    },
+    {
+      "name": "Ashnod's Intervention",
+      "count": 1
+    },
+    {
+      "name": "Basilica Screecher",
+      "count": 1
+    },
+    {
+      "name": "Blood Seeker",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Boomerang, Blade Flinger",
+      "count": 1
+    },
+    {
+      "name": "Carrion Feeder",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Cauldron Familiar",
+      "count": 1
+    },
+    {
+      "name": "Corrupted Conviction",
+      "count": 1
+    },
+    {
+      "name": "Creeping Bloodsucker",
+      "count": 1
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 1
+    },
+    {
+      "name": "Cut Down",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Death Denied",
+      "count": 1
+    },
+    {
+      "name": "Deathgreeter",
+      "count": 1
+    },
+    {
+      "name": "Defile",
+      "count": 1
+    },
+    {
+      "name": "Demon's Disciple",
+      "count": 1
+    },
+    {
+      "name": "Dread Return",
+      "count": 1
+    },
+    {
+      "name": "Drown in Sorrow",
+      "count": 1
+    },
+    {
+      "name": "Dusk Legion Zealot",
+      "count": 1
+    },
+    {
+      "name": "Epicure of Blood",
+      "count": 1
+    },
+    {
+      "name": "Eviscerator's Insight",
+      "count": 1
+    },
+    {
+      "name": "Falkenrath Noble",
+      "count": 1
+    },
+    {
+      "name": "Fanatical Offering",
+      "count": 1
+    },
+    {
+      "name": "Fear of Lost Teeth",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Feign Death",
+      "count": 1
+    },
+    {
+      "name": "Fleshbag Marauder",
+      "count": 1
+    },
+    {
+      "name": "Geth's Verdict",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Gray Merchant of Asphodel",
+      "count": 1
+    },
+    {
+      "name": "Guildsworn Prowler",
+      "count": 1
+    },
+    {
+      "name": "Ill-Gotten Inheritance",
+      "count": 1
+    },
+    {
+      "name": "Infestation Sage",
+      "count": 1
+    },
+    {
+      "name": "Innocent Blood",
+      "count": 1
+    },
+    {
+      "name": "Marauding Blight-Priest",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Nezumi Linkbreaker",
+      "count": 1
+    },
+    {
+      "name": "Nocturnal Feeder",
+      "count": 1
+    },
+    {
+      "name": "Not Dead After All",
+      "count": 1
+    },
+    {
+      "name": "Novice Occultist",
+      "count": 1
+    },
+    {
+      "name": "Okiba Reckoner Raid",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 1
+    },
+    {
+      "name": "Return to Action",
+      "count": 1
+    },
+    {
+      "name": "Sanguine Syphoner",
+      "count": 1
+    },
+    {
+      "name": "Screeching Soulbreaker",
+      "count": 1
+    },
+    {
+      "name": "Serrated Scorpion",
+      "count": 1
+    },
+    {
+      "name": "Shadow Alley Denizen",
+      "count": 1
+    },
+    {
+      "name": "Shambling Ghast",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Supernatural Stamina",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 29
+    },
+    {
+      "name": "Symbiote Spawn",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    },
+    {
+      "name": "Tithing Blade",
+      "count": 1
+    },
+    {
+      "name": "Tragic Slip",
+      "count": 1
+    },
+    {
+      "name": "Trespasser's Curse",
+      "count": 1
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Vampire Spawn",
+      "count": 1
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 1
+    },
+    {
+      "name": "Vicious Battlerager",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Viscera Seer",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cauldron",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Arnyn, Deathbloom Botanist",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Aristocrats",
+    "Discard",
+    "Lifedrain",
+    "Lifegain",
+    "Sacrifice",
+    "by Torghan"
+  ],
+  "hash": "4f1e755299a80a03",
+  "viewCount": 1606,
+  "manaProfile": {
+    "colors": [
+      "B"
+    ],
+    "pipCounts": {
+      "B": 73
+    },
+    "sourceCounts": {
+      "B": 33
+    },
+    "landCount": 33,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 29
+      },
+      {
+        "name": "Bojuka Bog",
+        "count": 1
+      },
+      {
+        "name": "Mortuary Mire",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 71,
+      "totalCardCount": 71,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Troll of Khazad-dûm"
+}

@@ -1,0 +1,293 @@
+{
+  "id": "mtgtop8-90379-886049",
+  "format": "pioneer",
+  "name": "4cc",
+  "archetype": "4cc",
+  "colors": [
+    "B",
+    "C",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Beza, the Bounding Spring",
+    "Consult the Star Charts",
+    "Containment Priest",
+    "Emeritus of Ideation",
+    "Floodfarm Verge",
+    "Get Lost",
+    "Great Hall of the Biblioplex",
+    "Hallowed Fountain",
+    "Inevitable Defeat",
+    "Island",
+    "Jeskai Revelation",
+    "Leyline of Sanctity",
+    "Leyline of the Void",
+    "Lightning Helix",
+    "Magma Opus",
+    "Make Disappear",
+    "Meticulous Archive",
+    "Mistrise Village",
+    "Mountain",
+    "Mystical Dispute",
+    "Narset's Reversal",
+    "North Wind Avatar",
+    "Petrified Hamlet",
+    "Plains",
+    "Raugrin Triome",
+    "Sacred Foundry",
+    "Sage of the Skies",
+    "Sear",
+    "Shark Typhoon",
+    "Shattered Sanctum",
+    "Sheoldred's Edict",
+    "Steam Vents",
+    "Stern Lesson",
+    "Sublime Epiphany",
+    "Sunbillow Verge",
+    "Tablet of Discovery",
+    "Temporary Lockdown",
+    "Test of Talents",
+    "Thundering Falls",
+    "Torrential Gearhulk",
+    "Traumatic Critique",
+    "Undercity Sewers"
+  ],
+  "event": "Weekly Event @ Redraft Store (Katowice, Poland)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90379&d=886049&f=PI",
+  "mainboard": [
+    {
+      "name": "Consult the Star Charts",
+      "count": 2
+    },
+    {
+      "name": "Floodfarm Verge",
+      "count": 2
+    },
+    {
+      "name": "Get Lost",
+      "count": 1
+    },
+    {
+      "name": "Great Hall of the Biblioplex",
+      "count": 4
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 2
+    },
+    {
+      "name": "Inevitable Defeat",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Jeskai Revelation",
+      "count": 3
+    },
+    {
+      "name": "Lightning Helix",
+      "count": 2
+    },
+    {
+      "name": "Magma Opus",
+      "count": 3
+    },
+    {
+      "name": "Make Disappear",
+      "count": 3
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 2
+    },
+    {
+      "name": "Mistrise Village",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "North Wind Avatar",
+      "count": 1
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Raugrin Triome",
+      "count": 1
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 1
+    },
+    {
+      "name": "Sear",
+      "count": 2
+    },
+    {
+      "name": "Shattered Sanctum",
+      "count": 1
+    },
+    {
+      "name": "Sheoldred's Edict",
+      "count": 1
+    },
+    {
+      "name": "Steam Vents",
+      "count": 3
+    },
+    {
+      "name": "Stern Lesson",
+      "count": 3
+    },
+    {
+      "name": "Sublime Epiphany",
+      "count": 2
+    },
+    {
+      "name": "Sunbillow Verge",
+      "count": 2
+    },
+    {
+      "name": "Tablet of Discovery",
+      "count": 3
+    },
+    {
+      "name": "Temporary Lockdown",
+      "count": 2
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Torrential Gearhulk",
+      "count": 3
+    },
+    {
+      "name": "Traumatic Critique",
+      "count": 1
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Beza, the Bounding Spring",
+      "count": 1
+    },
+    {
+      "name": "Containment Priest",
+      "count": 2
+    },
+    {
+      "name": "Emeritus of Ideation",
+      "count": 1
+    },
+    {
+      "name": "Leyline of Sanctity",
+      "count": 1
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 4
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 1
+    },
+    {
+      "name": "Narset's Reversal",
+      "count": 1
+    },
+    {
+      "name": "Sage of the Skies",
+      "count": 1
+    },
+    {
+      "name": "Shark Typhoon",
+      "count": 1
+    },
+    {
+      "name": "Temporary Lockdown",
+      "count": 1
+    },
+    {
+      "name": "Test of Talents",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "1f7dbbc0a1a6e7b9",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 27,
+      "W": 13,
+      "R": 18,
+      "B": 4
+    },
+    "sourceCounts": {
+      "U": 14,
+      "W": 11,
+      "R": 8,
+      "C": 1,
+      "B": 2
+    },
+    "landCount": 26,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Great Hall of the Biblioplex",
+        "count": 4
+      },
+      {
+        "name": "Steam Vents",
+        "count": 3
+      },
+      {
+        "name": "Floodfarm Verge",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 32,
+      "totalCardCount": 32,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Magma Opus"
+}

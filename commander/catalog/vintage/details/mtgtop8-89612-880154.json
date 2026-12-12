@@ -1,0 +1,183 @@
+{
+  "id": "mtgtop8-89612-880154",
+  "format": "vintage",
+  "name": "Dredge",
+  "archetype": "Dredge",
+  "colors": [
+    "B",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Bazaar of Baghdad",
+    "Bridge from Below",
+    "Cabal Therapy",
+    "Chalice of the Void",
+    "Creeping Chill",
+    "Dread Return",
+    "Force of Vigor",
+    "Golgari Grave-Troll",
+    "Golgari Thug",
+    "Grief",
+    "Griselbrand",
+    "Ichorid",
+    "Leyline of the Void",
+    "Narcomoeba",
+    "Noxious Revival",
+    "Once Upon a Time",
+    "Poxwalkers",
+    "Serum Powder",
+    "Shambling Shell",
+    "Sickening Shoal",
+    "Stinkweed Imp",
+    "Strip Mine",
+    "Thassa's Oracle",
+    "Unmask",
+    "Wasteland"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 12,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89612&d=880154&f=VI",
+  "mainboard": [
+    {
+      "name": "Bazaar of Baghdad",
+      "count": 4
+    },
+    {
+      "name": "Bridge from Below",
+      "count": 3
+    },
+    {
+      "name": "Cabal Therapy",
+      "count": 4
+    },
+    {
+      "name": "Creeping Chill",
+      "count": 4
+    },
+    {
+      "name": "Dread Return",
+      "count": 2
+    },
+    {
+      "name": "Golgari Grave-Troll",
+      "count": 1
+    },
+    {
+      "name": "Golgari Thug",
+      "count": 3
+    },
+    {
+      "name": "Grief",
+      "count": 4
+    },
+    {
+      "name": "Griselbrand",
+      "count": 1
+    },
+    {
+      "name": "Ichorid",
+      "count": 3
+    },
+    {
+      "name": "Narcomoeba",
+      "count": 4
+    },
+    {
+      "name": "Noxious Revival",
+      "count": 4
+    },
+    {
+      "name": "Once Upon a Time",
+      "count": 4
+    },
+    {
+      "name": "Poxwalkers",
+      "count": 2
+    },
+    {
+      "name": "Serum Powder",
+      "count": 4
+    },
+    {
+      "name": "Shambling Shell",
+      "count": 4
+    },
+    {
+      "name": "Stinkweed Imp",
+      "count": 4
+    },
+    {
+      "name": "Thassa's Oracle",
+      "count": 1
+    },
+    {
+      "name": "Unmask",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Chalice of the Void",
+      "count": 1
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 4
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 4
+    },
+    {
+      "name": "Sickening Shoal",
+      "count": 4
+    },
+    {
+      "name": "Strip Mine",
+      "count": 1
+    },
+    {
+      "name": "Wasteland",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "303415749b33b358",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 53,
+      "G": 13,
+      "U": 6
+    },
+    "sourceCounts": {},
+    "landCount": 4,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Bazaar of Baghdad",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 19,
+      "totalCardCount": 19,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Griselbrand"
+}

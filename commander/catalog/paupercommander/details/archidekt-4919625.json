@@ -1,0 +1,494 @@
+{
+  "id": "archidekt-4919625",
+  "format": "paupercommander",
+  "name": "gilanra & dargo pauper",
+  "archetype": "gilanra & dargo pauper",
+  "colors": [
+    "C",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Annoyed Altisaur",
+    "Arcane Signet",
+    "Avenging Hunter",
+    "Big Score",
+    "Bite Down",
+    "Bite Down on Crime",
+    "Bitter Reunion",
+    "Boulderbranch Golem",
+    "Command Tower",
+    "Cultivate",
+    "Dargo, the Shipwrecker",
+    "Darksteel Citadel",
+    "Demand Answers",
+    "Dread Linnorm",
+    "Elvish Visionary",
+    "Fall of the Hammer",
+    "Farseek",
+    "Fierce Empath",
+    "Forest",
+    "Forgotten Cave",
+    "Furnace Host Charger",
+    "Gaea's Gift",
+    "Generator Servant",
+    "Generous Ent",
+    "Gilanra, Caller of Wirewood",
+    "Gingerbread Cabin",
+    "Goblin Anarchomancer",
+    "Great Furnace",
+    "Greater Sandwurm",
+    "Greater Tanuki",
+    "Ground Assault",
+    "Gruul Guildgate",
+    "Gruul Signet",
+    "Hamlet Glutton",
+    "Highland Forest",
+    "Hooting Mandrills",
+    "Hull Breach",
+    "Jewel Thief",
+    "Lava Serpent",
+    "Lignify",
+    "Llanowar Visionary",
+    "Maelstrom Colossus",
+    "Many Partings",
+    "Mind Stone",
+    "Molten Monstrosity",
+    "Mountain",
+    "Nature's Claim",
+    "Nature's Lore",
+    "Oliphaunt",
+    "Orchard Strider",
+    "Path of Ancestry",
+    "Patron of the Arts",
+    "Plundering Barbarian",
+    "Prizefight",
+    "Racers' Ring",
+    "Ram Through",
+    "Rampaging Hippo",
+    "Rampant Growth",
+    "Rancor",
+    "Revive the Shire",
+    "Rugged Highlands",
+    "Rust Goliath",
+    "Sakura-Tribe Elder",
+    "Seismic Monstrosaur",
+    "Seize the Spoils",
+    "Shiny Impetus",
+    "Skybeast Tracker",
+    "Slagwoods Bridge",
+    "Stirring Bard",
+    "Tamiyo's Safekeeping",
+    "They Went This Way",
+    "Three Visits",
+    "Thrill of Possibility",
+    "Thundering Tanadon",
+    "Timber Gorge",
+    "Timberland Ancient",
+    "Topiary Panther",
+    "Tranquil Thicket",
+    "Tree of Tales",
+    "Ulamog's Crusher",
+    "Walker of the Grove",
+    "Wildwood Escort",
+    "Wooded Ridgeline"
+  ],
+  "event": "Archidekt",
+  "date": "2025-11-06",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4919625",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Annoyed Altisaur",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Avenging Hunter",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Bite Down",
+      "count": 1
+    },
+    {
+      "name": "Bite Down on Crime",
+      "count": 1
+    },
+    {
+      "name": "Bitter Reunion",
+      "count": 1
+    },
+    {
+      "name": "Boulderbranch Golem",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Demand Answers",
+      "count": 1
+    },
+    {
+      "name": "Dread Linnorm",
+      "count": 1
+    },
+    {
+      "name": "Elvish Visionary",
+      "count": 1
+    },
+    {
+      "name": "Fall of the Hammer",
+      "count": 1
+    },
+    {
+      "name": "Farseek",
+      "count": 1
+    },
+    {
+      "name": "Fierce Empath",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 15
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Furnace Host Charger",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Gift",
+      "count": 1
+    },
+    {
+      "name": "Generator Servant",
+      "count": 1
+    },
+    {
+      "name": "Generous Ent",
+      "count": 1
+    },
+    {
+      "name": "Gingerbread Cabin",
+      "count": 1
+    },
+    {
+      "name": "Goblin Anarchomancer",
+      "count": 1
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "Greater Sandwurm",
+      "count": 1
+    },
+    {
+      "name": "Greater Tanuki",
+      "count": 1
+    },
+    {
+      "name": "Ground Assault",
+      "count": 1
+    },
+    {
+      "name": "Gruul Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Gruul Signet",
+      "count": 1
+    },
+    {
+      "name": "Hamlet Glutton",
+      "count": 1
+    },
+    {
+      "name": "Highland Forest",
+      "count": 1
+    },
+    {
+      "name": "Hooting Mandrills",
+      "count": 1
+    },
+    {
+      "name": "Hull Breach",
+      "count": 1
+    },
+    {
+      "name": "Jewel Thief",
+      "count": 1
+    },
+    {
+      "name": "Lava Serpent",
+      "count": 1
+    },
+    {
+      "name": "Lignify",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Visionary",
+      "count": 1
+    },
+    {
+      "name": "Maelstrom Colossus",
+      "count": 1
+    },
+    {
+      "name": "Many Partings",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Molten Monstrosity",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 3
+    },
+    {
+      "name": "Nature's Claim",
+      "count": 1
+    },
+    {
+      "name": "Nature's Lore",
+      "count": 1
+    },
+    {
+      "name": "Oliphaunt",
+      "count": 1
+    },
+    {
+      "name": "Orchard Strider",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Patron of the Arts",
+      "count": 1
+    },
+    {
+      "name": "Plundering Barbarian",
+      "count": 1
+    },
+    {
+      "name": "Prizefight",
+      "count": 1
+    },
+    {
+      "name": "Racers' Ring",
+      "count": 1
+    },
+    {
+      "name": "Ram Through",
+      "count": 1
+    },
+    {
+      "name": "Rampaging Hippo",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Rancor",
+      "count": 1
+    },
+    {
+      "name": "Revive the Shire",
+      "count": 1
+    },
+    {
+      "name": "Rugged Highlands",
+      "count": 1
+    },
+    {
+      "name": "Rust Goliath",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Seismic Monstrosaur",
+      "count": 1
+    },
+    {
+      "name": "Seize the Spoils",
+      "count": 1
+    },
+    {
+      "name": "Shiny Impetus",
+      "count": 1
+    },
+    {
+      "name": "Skybeast Tracker",
+      "count": 1
+    },
+    {
+      "name": "Slagwoods Bridge",
+      "count": 1
+    },
+    {
+      "name": "Stirring Bard",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "They Went This Way",
+      "count": 1
+    },
+    {
+      "name": "Three Visits",
+      "count": 1
+    },
+    {
+      "name": "Thrill of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Thundering Tanadon",
+      "count": 1
+    },
+    {
+      "name": "Timber Gorge",
+      "count": 1
+    },
+    {
+      "name": "Timberland Ancient",
+      "count": 1
+    },
+    {
+      "name": "Topiary Panther",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Tree of Tales",
+      "count": 1
+    },
+    {
+      "name": "Ulamog's Crusher",
+      "count": 1
+    },
+    {
+      "name": "Walker of the Grove",
+      "count": 1
+    },
+    {
+      "name": "Wildwood Escort",
+      "count": 1
+    },
+    {
+      "name": "Wooded Ridgeline",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Dargo, the Shipwrecker",
+      "count": 1
+    },
+    {
+      "name": "Gilanra, Caller of Wirewood",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Budget",
+    "Ramp",
+    "by garkaz"
+  ],
+  "hash": "477512c87012940d",
+  "viewCount": 1782,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 21,
+      "G": 52
+    },
+    "sourceCounts": {
+      "C": 1,
+      "G": 25,
+      "R": 12
+    },
+    "landCount": 33,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 15
+      },
+      {
+        "name": "Mountain",
+        "count": 3
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 82,
+      "totalCardCount": 82,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Rust Goliath"
+}

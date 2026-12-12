@@ -1,0 +1,268 @@
+{
+  "id": "archidekt-7457333",
+  "format": "paupercommander",
+  "name": "Uncommanders - Political Puppetry",
+  "archetype": "Uncommanders - Political Puppetry",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aqueous Form",
+    "Arcane Denial",
+    "Arcane Flight",
+    "Arcane Signet",
+    "Cloak of Mists",
+    "Commander's Sphere",
+    "Counterspell",
+    "Dark Ritual",
+    "Deadly Dispute",
+    "Deep Analysis",
+    "Desert",
+    "Dimir Signet",
+    "Escape Tunnel",
+    "Feed the Swarm",
+    "Frantic Search",
+    "Go for the Throat",
+    "Island",
+    "Jace's Erasure",
+    "Lazav, Familiar Stranger",
+    "Marauding Brinefang",
+    "Mind Stone",
+    "Murder",
+    "Negate",
+    "Night's Whisper",
+    "Persistent Petitioners",
+    "Read the Bones",
+    "Security Bypass",
+    "Sign in Blood",
+    "Succumb to Temptation",
+    "Swamp",
+    "Troll of Khazad-dûm",
+    "Unsummon",
+    "Vapor Snag",
+    "Victim of Night",
+    "Village Rites",
+    "Wight of Precinct Six",
+    "Windcaller Aven",
+    "Winds of Rebuke",
+    "Witness Protection"
+  ],
+  "event": "Archidekt",
+  "date": "2024-04-26",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/7457333",
+  "mainboard": [
+    {
+      "name": "Aqueous Form",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Flight",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Cloak of Mists",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Desert",
+      "count": 1
+    },
+    {
+      "name": "Dimir Signet",
+      "count": 1
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 18
+    },
+    {
+      "name": "Jace's Erasure",
+      "count": 1
+    },
+    {
+      "name": "Marauding Brinefang",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Murder",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Persistent Petitioners",
+      "count": 28
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Security Bypass",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Succumb to Temptation",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 18
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 1
+    },
+    {
+      "name": "Unsummon",
+      "count": 1
+    },
+    {
+      "name": "Vapor Snag",
+      "count": 1
+    },
+    {
+      "name": "Victim of Night",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Wight of Precinct Six",
+      "count": 1
+    },
+    {
+      "name": "Windcaller Aven",
+      "count": 1
+    },
+    {
+      "name": "Winds of Rebuke",
+      "count": 1
+    },
+    {
+      "name": "Witness Protection",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Lazav, Familiar Stranger",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Kjeldur"
+  ],
+  "hash": "7b33e13b386c913e",
+  "viewCount": 2117,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 47,
+      "B": 17
+    },
+    "sourceCounts": {
+      "C": 1,
+      "U": 18,
+      "B": 18
+    },
+    "landCount": 38,
+    "predominantColors": [
+      "U",
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 18
+      },
+      {
+        "name": "Swamp",
+        "count": 18
+      },
+      {
+        "name": "Desert",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 38,
+      "totalCardCount": 38,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Marauding Brinefang"
+}

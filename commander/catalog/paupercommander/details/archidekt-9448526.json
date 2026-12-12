@@ -1,0 +1,488 @@
+{
+  "id": "archidekt-9448526",
+  "format": "paupercommander",
+  "name": "Erinis Control - PDH (v.1.2)",
+  "archetype": "Erinis Control - PDH (v.1.2)",
+  "colors": [
+    "C",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Adventuring Gear",
+    "Arcane Signet",
+    "Ash Barrens",
+    "Avenging Hunter",
+    "Beamtown Beatstick",
+    "Big Score",
+    "Bloody Betrayal",
+    "Cabaretti Courtyard",
+    "Clockwork Percussionist",
+    "Command Tower",
+    "Crimson Fleet Commodore",
+    "Darksteel Citadel",
+    "Demand Answers",
+    "Eldrazi Repurposer",
+    "Elfsworn Giant",
+    "Elvish Mystic",
+    "Elvish Visionary",
+    "Emrakul's Hatcher",
+    "Entourage of Trest",
+    "Erinis, Gloom Stalker",
+    "Escape Tunnel",
+    "Evolving Wilds",
+    "Fang Dragon",
+    "Fangren Marauder",
+    "Fellwar Stone",
+    "Fierce Empath",
+    "Forest",
+    "Forgotten Cave",
+    "Fyndhorn Elves",
+    "Gaea's Gift",
+    "Genasi Enforcers",
+    "Generous Ent",
+    "Gingerbread Cabin",
+    "Glimpse the Impossible",
+    "Goblin Anarchomancer",
+    "Grabby Giant",
+    "Great Furnace",
+    "Heritage Reclamation",
+    "Highland Forest",
+    "Highway Robbery",
+    "Hull Breach",
+    "Ichor Wellspring",
+    "Impulsive Pilferer",
+    "Khalni Garden",
+    "Kozilek's Predator",
+    "Lignify",
+    "Llanowar Elves",
+    "Masked Vandal",
+    "Mountain",
+    "Murasa Behemoth",
+    "Mycosynth Wellspring",
+    "Nature's Claim",
+    "Nest Invader",
+    "Night Soil",
+    "Nimblewright Schematic",
+    "Oliphaunt",
+    "Orcish Lumberjack",
+    "Ornithopter of Paradise",
+    "Patron of the Arts",
+    "Prized Statue",
+    "Ranger's Guile",
+    "Rapacious One",
+    "Return to Nature",
+    "Riveteers Overlook",
+    "Shock Brigade",
+    "Slagwoods Bridge",
+    "Snake Umbra",
+    "Snakeskin Veil",
+    "Sporemound",
+    "Springleaf Drum",
+    "Stirring Bard",
+    "Street Urchin",
+    "Tamiyo's Safekeeping",
+    "Terramorphic Expanse",
+    "Tranquil Thicket",
+    "Tree of Tales",
+    "Troublemaker Ouphe",
+    "Undercellar Myconid",
+    "Vines of Vastwood",
+    "Voldaren Epicure",
+    "Whispersilk Cloak",
+    "Wrap in Vigor",
+    "Writhing Chrysalis"
+  ],
+  "event": "Archidekt",
+  "date": "2025-05-14",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/9448526",
+  "mainboard": [
+    {
+      "name": "Adventuring Gear",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Avenging Hunter",
+      "count": 1
+    },
+    {
+      "name": "Beamtown Beatstick",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Bloody Betrayal",
+      "count": 1
+    },
+    {
+      "name": "Cabaretti Courtyard",
+      "count": 1
+    },
+    {
+      "name": "Clockwork Percussionist",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Crimson Fleet Commodore",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Demand Answers",
+      "count": 1
+    },
+    {
+      "name": "Eldrazi Repurposer",
+      "count": 1
+    },
+    {
+      "name": "Elfsworn Giant",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Elvish Visionary",
+      "count": 1
+    },
+    {
+      "name": "Emrakul's Hatcher",
+      "count": 1
+    },
+    {
+      "name": "Entourage of Trest",
+      "count": 1
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Fang Dragon",
+      "count": 1
+    },
+    {
+      "name": "Fangren Marauder",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Fierce Empath",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 12
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Gift",
+      "count": 1
+    },
+    {
+      "name": "Genasi Enforcers",
+      "count": 1
+    },
+    {
+      "name": "Generous Ent",
+      "count": 1
+    },
+    {
+      "name": "Gingerbread Cabin",
+      "count": 1
+    },
+    {
+      "name": "Glimpse the Impossible",
+      "count": 1
+    },
+    {
+      "name": "Goblin Anarchomancer",
+      "count": 1
+    },
+    {
+      "name": "Grabby Giant",
+      "count": 1
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "Heritage Reclamation",
+      "count": 1
+    },
+    {
+      "name": "Highland Forest",
+      "count": 1
+    },
+    {
+      "name": "Highway Robbery",
+      "count": 1
+    },
+    {
+      "name": "Hull Breach",
+      "count": 1
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Impulsive Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Khalni Garden",
+      "count": 1
+    },
+    {
+      "name": "Kozilek's Predator",
+      "count": 1
+    },
+    {
+      "name": "Lignify",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 7
+    },
+    {
+      "name": "Murasa Behemoth",
+      "count": 1
+    },
+    {
+      "name": "Mycosynth Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Nature's Claim",
+      "count": 1
+    },
+    {
+      "name": "Nest Invader",
+      "count": 1
+    },
+    {
+      "name": "Night Soil",
+      "count": 1
+    },
+    {
+      "name": "Nimblewright Schematic",
+      "count": 1
+    },
+    {
+      "name": "Oliphaunt",
+      "count": 1
+    },
+    {
+      "name": "Orcish Lumberjack",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Patron of the Arts",
+      "count": 1
+    },
+    {
+      "name": "Prized Statue",
+      "count": 1
+    },
+    {
+      "name": "Ranger's Guile",
+      "count": 1
+    },
+    {
+      "name": "Rapacious One",
+      "count": 1
+    },
+    {
+      "name": "Return to Nature",
+      "count": 1
+    },
+    {
+      "name": "Riveteers Overlook",
+      "count": 1
+    },
+    {
+      "name": "Shock Brigade",
+      "count": 1
+    },
+    {
+      "name": "Slagwoods Bridge",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Sporemound",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Stirring Bard",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Tree of Tales",
+      "count": 1
+    },
+    {
+      "name": "Troublemaker Ouphe",
+      "count": 1
+    },
+    {
+      "name": "Undercellar Myconid",
+      "count": 1
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 1
+    },
+    {
+      "name": "Voldaren Epicure",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Wrap in Vigor",
+      "count": 1
+    },
+    {
+      "name": "Writhing Chrysalis",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Erinis, Gloom Stalker",
+      "count": 1
+    },
+    {
+      "name": "Street Urchin",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Control",
+    "by DipJD2016"
+  ],
+  "hash": "1bb4b907cb2cd856",
+  "viewCount": 1349,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "G": 37,
+      "R": 26
+    },
+    "sourceCounts": {
+      "C": 2,
+      "G": 18,
+      "R": 11
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 12
+      },
+      {
+        "name": "Mountain",
+        "count": 7
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 81,
+      "totalCardCount": 81,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Fang Dragon"
+}

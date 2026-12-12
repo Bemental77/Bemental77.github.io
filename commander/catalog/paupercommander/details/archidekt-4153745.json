@@ -1,0 +1,419 @@
+{
+  "id": "archidekt-4153745",
+  "format": "paupercommander",
+  "name": "LeyLore Weaver",
+  "archetype": "LeyLore Weaver",
+  "colors": [
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Almighty Brushwagg",
+    "Arbor Elf",
+    "Capsize",
+    "Commune with the Gods",
+    "Compulsive Research",
+    "Counterspell",
+    "Dawn's Reflection",
+    "Deep Analysis",
+    "Drift of Phantasms",
+    "Elvish Mystic",
+    "Elvish Visionary",
+    "Essence Scatter",
+    "Evanescent Intellect",
+    "Fertile Ground",
+    "Find the Path",
+    "Foil",
+    "Forest",
+    "Frantic Search",
+    "Freed from the Real",
+    "Frogify",
+    "Galvanic Alchemist",
+    "Gift of Paradise",
+    "Gingerbread Cabin",
+    "Gitaxian Probe",
+    "Glittering Frost",
+    "Grow from the Ashes",
+    "Growth Spiral",
+    "Impulse",
+    "Island",
+    "Kasmina's Transmutation",
+    "Keep Safe",
+    "Krosan Restorer",
+    "Ley Weaver",
+    "Lignify",
+    "Llanowar Elves",
+    "Lore Weaver",
+    "Mana Leak",
+    "Memory Lapse",
+    "Mizzium Skin",
+    "Mulldrifter",
+    "Mystic Sanctuary",
+    "New Horizons",
+    "Oasis Ritualist",
+    "Omen of the Hunt",
+    "Overgrowth",
+    "Path of Ancestry",
+    "Ponder",
+    "Preordain",
+    "Quandrix Campus",
+    "Rain of Revelation",
+    "Rampant Growth",
+    "Reclaim",
+    "Return to Nature",
+    "Rewind",
+    "Rimewood Falls",
+    "Shielding Plax",
+    "Simic Growth Chamber",
+    "Snakeskin Veil",
+    "Snap",
+    "Step Through",
+    "Tangled Islet",
+    "The Modern Age",
+    "Tidewater Minion",
+    "Treasure Cruise",
+    "Unwind",
+    "Vedalken Aethermage",
+    "Verdant Haven",
+    "Viridian Longbow",
+    "Voyaging Satyr",
+    "Wild Growth"
+  ],
+  "event": "Archidekt",
+  "date": "2023-03-12",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4153745",
+  "mainboard": [
+    {
+      "name": "Almighty Brushwagg",
+      "count": 1
+    },
+    {
+      "name": "Arbor Elf",
+      "count": 1
+    },
+    {
+      "name": "Capsize",
+      "count": 1
+    },
+    {
+      "name": "Commune with the Gods",
+      "count": 1
+    },
+    {
+      "name": "Compulsive Research",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Dawn's Reflection",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Elvish Visionary",
+      "count": 1
+    },
+    {
+      "name": "Essence Scatter",
+      "count": 1
+    },
+    {
+      "name": "Evanescent Intellect",
+      "count": 1
+    },
+    {
+      "name": "Fertile Ground",
+      "count": 1
+    },
+    {
+      "name": "Find the Path",
+      "count": 1
+    },
+    {
+      "name": "Foil",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 14
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Freed from the Real",
+      "count": 1
+    },
+    {
+      "name": "Frogify",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Alchemist",
+      "count": 1
+    },
+    {
+      "name": "Gift of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Gingerbread Cabin",
+      "count": 1
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Glittering Frost",
+      "count": 1
+    },
+    {
+      "name": "Grow from the Ashes",
+      "count": 1
+    },
+    {
+      "name": "Growth Spiral",
+      "count": 1
+    },
+    {
+      "name": "Impulse",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 18
+    },
+    {
+      "name": "Kasmina's Transmutation",
+      "count": 1
+    },
+    {
+      "name": "Keep Safe",
+      "count": 1
+    },
+    {
+      "name": "Krosan Restorer",
+      "count": 1
+    },
+    {
+      "name": "Lignify",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Mana Leak",
+      "count": 1
+    },
+    {
+      "name": "Memory Lapse",
+      "count": 1
+    },
+    {
+      "name": "Mizzium Skin",
+      "count": 1
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "New Horizons",
+      "count": 1
+    },
+    {
+      "name": "Oasis Ritualist",
+      "count": 1
+    },
+    {
+      "name": "Omen of the Hunt",
+      "count": 1
+    },
+    {
+      "name": "Overgrowth",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Quandrix Campus",
+      "count": 1
+    },
+    {
+      "name": "Rain of Revelation",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Reclaim",
+      "count": 1
+    },
+    {
+      "name": "Return to Nature",
+      "count": 1
+    },
+    {
+      "name": "Rewind",
+      "count": 1
+    },
+    {
+      "name": "Rimewood Falls",
+      "count": 1
+    },
+    {
+      "name": "Shielding Plax",
+      "count": 1
+    },
+    {
+      "name": "Simic Growth Chamber",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Step Through",
+      "count": 1
+    },
+    {
+      "name": "Tangled Islet",
+      "count": 1
+    },
+    {
+      "name": "The Modern Age",
+      "count": 1
+    },
+    {
+      "name": "Tidewater Minion",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Unwind",
+      "count": 1
+    },
+    {
+      "name": "Vedalken Aethermage",
+      "count": 1
+    },
+    {
+      "name": "Verdant Haven",
+      "count": 1
+    },
+    {
+      "name": "Viridian Longbow",
+      "count": 1
+    },
+    {
+      "name": "Voyaging Satyr",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Ley Weaver",
+      "count": 1
+    },
+    {
+      "name": "Lore Weaver",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by sal5565"
+  ],
+  "hash": "e02c453cc218da37",
+  "viewCount": 1215,
+  "manaProfile": {
+    "colors": [
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 27,
+      "U": 39
+    },
+    "sourceCounts": {
+      "G": 19,
+      "U": 23
+    },
+    "landCount": 39,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 18
+      },
+      {
+        "name": "Forest",
+        "count": 14
+      },
+      {
+        "name": "Gingerbread Cabin",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 68,
+      "totalCardCount": 68,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

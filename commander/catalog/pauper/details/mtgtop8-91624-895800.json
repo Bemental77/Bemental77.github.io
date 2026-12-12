@@ -1,0 +1,215 @@
+{
+  "id": "mtgtop8-91624-895800",
+  "format": "pauper",
+  "name": "Tireless Tribe",
+  "archetype": "Tireless Tribe",
+  "colors": [
+    "B",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-major-events"
+  ],
+  "cardNames": [
+    "Abandon Attachments",
+    "Aurora Eidolon",
+    "Bitter Reunion",
+    "Boros Garrison",
+    "Electrickery",
+    "Escape Tunnel",
+    "Flaring Pain",
+    "Fling",
+    "Inside Out",
+    "Lightning Bolt",
+    "Loran's Escape",
+    "Mountain",
+    "Obsidian Acolyte",
+    "Patient Instructor",
+    "Plains",
+    "Prismatic Strands",
+    "Pursue the Past",
+    "Red Elemental Blast",
+    "Sandstorm Eidolon",
+    "Siege Smash",
+    "Sneaky Snacker",
+    "Spirit Mascot",
+    "Thraben Charm",
+    "Thrilling Discovery",
+    "Tireless Tribe",
+    "Wind-Scarred Crag"
+  ],
+  "event": "PauperNATION - the 300 @ Lyon (France)",
+  "date": "2026-10-04",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91624&d=895800&f=PAU",
+  "mainboard": [
+    {
+      "name": "Abandon Attachments",
+      "count": 2
+    },
+    {
+      "name": "Aurora Eidolon",
+      "count": 4
+    },
+    {
+      "name": "Bitter Reunion",
+      "count": 1
+    },
+    {
+      "name": "Boros Garrison",
+      "count": 2
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 4
+    },
+    {
+      "name": "Fling",
+      "count": 1
+    },
+    {
+      "name": "Inside Out",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 3
+    },
+    {
+      "name": "Loran's Escape",
+      "count": 2
+    },
+    {
+      "name": "Mountain",
+      "count": 5
+    },
+    {
+      "name": "Patient Instructor",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 5
+    },
+    {
+      "name": "Prismatic Strands",
+      "count": 2
+    },
+    {
+      "name": "Pursue the Past",
+      "count": 4
+    },
+    {
+      "name": "Sandstorm Eidolon",
+      "count": 2
+    },
+    {
+      "name": "Sneaky Snacker",
+      "count": 4
+    },
+    {
+      "name": "Spirit Mascot",
+      "count": 2
+    },
+    {
+      "name": "Thrilling Discovery",
+      "count": 4
+    },
+    {
+      "name": "Tireless Tribe",
+      "count": 4
+    },
+    {
+      "name": "Wind-Scarred Crag",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Electrickery",
+      "count": 1
+    },
+    {
+      "name": "Flaring Pain",
+      "count": 1
+    },
+    {
+      "name": "Loran's Escape",
+      "count": 1
+    },
+    {
+      "name": "Obsidian Acolyte",
+      "count": 2
+    },
+    {
+      "name": "Prismatic Strands",
+      "count": 2
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 4
+    },
+    {
+      "name": "Siege Smash",
+      "count": 2
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "31d752e55042f821",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 11,
+      "R": 23,
+      "W": 23,
+      "B": 4
+    },
+    "sourceCounts": {
+      "R": 11,
+      "W": 11
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "R",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 5
+      },
+      {
+        "name": "Plains",
+        "count": 5
+      },
+      {
+        "name": "Escape Tunnel",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Aurora Eidolon"
+}

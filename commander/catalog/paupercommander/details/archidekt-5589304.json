@@ -1,0 +1,479 @@
+{
+  "id": "archidekt-5589304",
+  "format": "paupercommander",
+  "name": "Soulherder PEDH",
+  "archetype": "Soulherder PEDH",
+  "colors": [
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Acrobatic Maneuver",
+    "Aether Adept",
+    "Archaeomancer",
+    "Augur of Bolas",
+    "Azorius Arrester",
+    "Azorius Chancery",
+    "Blur",
+    "Candletrap",
+    "Celestial Regulator",
+    "Chains of Custody",
+    "Citizen's Arrest",
+    "Cloud of Faeries",
+    "Cloudkin Seer",
+    "Cloudshift",
+    "Command Tower",
+    "Crib Swap",
+    "Dawnbringer Cleric",
+    "Displace",
+    "Enlightened Maniac",
+    "Ephemerate",
+    "Excise",
+    "Excoriate",
+    "Expel",
+    "Faerie Seer",
+    "Farfinder",
+    "Flicker of Fate",
+    "Fogwalker",
+    "Frost Lynx",
+    "Frost Trickster",
+    "Ghostly Flicker",
+    "Halimar Depths",
+    "Icewind Stalwart",
+    "Inspiring Overseer",
+    "Island",
+    "Isolation Zone",
+    "Jeering Homunculus",
+    "Journey to Nowhere",
+    "Justiciar's Portal",
+    "Lonely Sandbar",
+    "Lyev Skyknight",
+    "Man-o'-War",
+    "Militia Bugler",
+    "Mnemonic Wall",
+    "Momentary Blink",
+    "Mulldrifter",
+    "Mystic Sanctuary",
+    "Neurok Invisimancer",
+    "Oblivion Ring",
+    "Otherworldly Journey",
+    "Peregrine Drake",
+    "Piercing Rays",
+    "Pilgrim of the Ages",
+    "Pilgrim's Eye",
+    "Plains",
+    "Planar Incision",
+    "Priest of Ancient Lore",
+    "Ravenform",
+    "Roving Harper",
+    "Sage of Epityr",
+    "Saltskitter",
+    "Scrollshift",
+    "Sea Gate Oracle",
+    "Secluded Steppe",
+    "Sejiri Steppe",
+    "Shipwreck Dowser",
+    "Siren's Ruse",
+    "Skyline Cascade",
+    "Skyscanner",
+    "Slip On the Ring",
+    "Soaring Seacliff",
+    "Soulherder",
+    "Spirited Companion",
+    "Stonehorn Dignitary",
+    "Teferi's Time Twist",
+    "Thraben Inspector",
+    "Tome Raider",
+    "Tranquil Cove",
+    "Turn to Mist",
+    "Watertrap Weaver",
+    "Weight of Conscience",
+    "Winter Eladrin",
+    "Wormfang Drake"
+  ],
+  "event": "Archidekt",
+  "date": "2024-07-19",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5589304",
+  "mainboard": [
+    {
+      "name": "Acrobatic Maneuver",
+      "count": 1
+    },
+    {
+      "name": "Aether Adept",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Augur of Bolas",
+      "count": 1
+    },
+    {
+      "name": "Azorius Arrester",
+      "count": 1
+    },
+    {
+      "name": "Azorius Chancery",
+      "count": 1
+    },
+    {
+      "name": "Blur",
+      "count": 1
+    },
+    {
+      "name": "Candletrap",
+      "count": 1
+    },
+    {
+      "name": "Celestial Regulator",
+      "count": 1
+    },
+    {
+      "name": "Chains of Custody",
+      "count": 1
+    },
+    {
+      "name": "Citizen's Arrest",
+      "count": 1
+    },
+    {
+      "name": "Cloud of Faeries",
+      "count": 1
+    },
+    {
+      "name": "Cloudkin Seer",
+      "count": 1
+    },
+    {
+      "name": "Cloudshift",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Crib Swap",
+      "count": 1
+    },
+    {
+      "name": "Dawnbringer Cleric",
+      "count": 1
+    },
+    {
+      "name": "Displace",
+      "count": 1
+    },
+    {
+      "name": "Enlightened Maniac",
+      "count": 1
+    },
+    {
+      "name": "Ephemerate",
+      "count": 1
+    },
+    {
+      "name": "Excise",
+      "count": 1
+    },
+    {
+      "name": "Excoriate",
+      "count": 1
+    },
+    {
+      "name": "Expel",
+      "count": 1
+    },
+    {
+      "name": "Faerie Seer",
+      "count": 1
+    },
+    {
+      "name": "Farfinder",
+      "count": 1
+    },
+    {
+      "name": "Flicker of Fate",
+      "count": 1
+    },
+    {
+      "name": "Fogwalker",
+      "count": 1
+    },
+    {
+      "name": "Frost Lynx",
+      "count": 1
+    },
+    {
+      "name": "Frost Trickster",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Halimar Depths",
+      "count": 1
+    },
+    {
+      "name": "Icewind Stalwart",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Overseer",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 10
+    },
+    {
+      "name": "Isolation Zone",
+      "count": 1
+    },
+    {
+      "name": "Jeering Homunculus",
+      "count": 1
+    },
+    {
+      "name": "Journey to Nowhere",
+      "count": 1
+    },
+    {
+      "name": "Justiciar's Portal",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Lyev Skyknight",
+      "count": 1
+    },
+    {
+      "name": "Man-o'-War",
+      "count": 1
+    },
+    {
+      "name": "Militia Bugler",
+      "count": 1
+    },
+    {
+      "name": "Mnemonic Wall",
+      "count": 1
+    },
+    {
+      "name": "Momentary Blink",
+      "count": 1
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Neurok Invisimancer",
+      "count": 1
+    },
+    {
+      "name": "Oblivion Ring",
+      "count": 1
+    },
+    {
+      "name": "Otherworldly Journey",
+      "count": 1
+    },
+    {
+      "name": "Peregrine Drake",
+      "count": 1
+    },
+    {
+      "name": "Piercing Rays",
+      "count": 1
+    },
+    {
+      "name": "Pilgrim of the Ages",
+      "count": 1
+    },
+    {
+      "name": "Pilgrim's Eye",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 10
+    },
+    {
+      "name": "Planar Incision",
+      "count": 1
+    },
+    {
+      "name": "Priest of Ancient Lore",
+      "count": 1
+    },
+    {
+      "name": "Ravenform",
+      "count": 1
+    },
+    {
+      "name": "Roving Harper",
+      "count": 1
+    },
+    {
+      "name": "Sage of Epityr",
+      "count": 1
+    },
+    {
+      "name": "Saltskitter",
+      "count": 1
+    },
+    {
+      "name": "Scrollshift",
+      "count": 1
+    },
+    {
+      "name": "Sea Gate Oracle",
+      "count": 1
+    },
+    {
+      "name": "Secluded Steppe",
+      "count": 1
+    },
+    {
+      "name": "Sejiri Steppe",
+      "count": 1
+    },
+    {
+      "name": "Shipwreck Dowser",
+      "count": 1
+    },
+    {
+      "name": "Siren's Ruse",
+      "count": 1
+    },
+    {
+      "name": "Skyline Cascade",
+      "count": 1
+    },
+    {
+      "name": "Skyscanner",
+      "count": 1
+    },
+    {
+      "name": "Slip On the Ring",
+      "count": 1
+    },
+    {
+      "name": "Soaring Seacliff",
+      "count": 1
+    },
+    {
+      "name": "Spirited Companion",
+      "count": 1
+    },
+    {
+      "name": "Stonehorn Dignitary",
+      "count": 1
+    },
+    {
+      "name": "Teferi's Time Twist",
+      "count": 1
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 1
+    },
+    {
+      "name": "Tome Raider",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Cove",
+      "count": 1
+    },
+    {
+      "name": "Turn to Mist",
+      "count": 1
+    },
+    {
+      "name": "Watertrap Weaver",
+      "count": 1
+    },
+    {
+      "name": "Weight of Conscience",
+      "count": 1
+    },
+    {
+      "name": "Winter Eladrin",
+      "count": 1
+    },
+    {
+      "name": "Wormfang Drake",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Soulherder",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by sparkyabel"
+  ],
+  "hash": "63ff08fe7ac8e78a",
+  "viewCount": 1058,
+  "manaProfile": {
+    "colors": [
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 38,
+      "U": 37
+    },
+    "sourceCounts": {
+      "U": 17,
+      "W": 14
+    },
+    "landCount": 30,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 10
+      },
+      {
+        "name": "Plains",
+        "count": 10
+      },
+      {
+        "name": "Azorius Chancery",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 81,
+      "totalCardCount": 81,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Mnemonic Wall"
+}

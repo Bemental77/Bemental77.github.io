@@ -1,0 +1,171 @@
+{
+  "id": "mtgtop8-91007-891123",
+  "format": "standard",
+  "name": "Red Deck Wins",
+  "archetype": "Red Deck Wins",
+  "colors": [
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Burst Lightning",
+    "Emberheart Challenger",
+    "Fiery Annihilation",
+    "Ghost Vacuum",
+    "Hexing Squelcher",
+    "Hired Claw",
+    "Kellan, Planar Trailblazer",
+    "Lightning Strike",
+    "Magebane Lizard",
+    "Mountain",
+    "Nova Hellkite",
+    "Rockface Village",
+    "Shock",
+    "Smaug the Magnificent",
+    "Soul-Guide Lantern",
+    "Soulstone Sanctuary",
+    "Sunspine Lynx",
+    "Witchstalker Frenzy",
+    "Zhao, the Moon Slayer"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91007&d=891123&f=ST",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 2
+    },
+    {
+      "name": "Burst Lightning",
+      "count": 4
+    },
+    {
+      "name": "Emberheart Challenger",
+      "count": 4
+    },
+    {
+      "name": "Hired Claw",
+      "count": 4
+    },
+    {
+      "name": "Kellan, Planar Trailblazer",
+      "count": 3
+    },
+    {
+      "name": "Lightning Strike",
+      "count": 2
+    },
+    {
+      "name": "Mountain",
+      "count": 18
+    },
+    {
+      "name": "Nova Hellkite",
+      "count": 4
+    },
+    {
+      "name": "Rockface Village",
+      "count": 3
+    },
+    {
+      "name": "Shock",
+      "count": 3
+    },
+    {
+      "name": "Smaug the Magnificent",
+      "count": 3
+    },
+    {
+      "name": "Soulstone Sanctuary",
+      "count": 4
+    },
+    {
+      "name": "Witchstalker Frenzy",
+      "count": 2
+    },
+    {
+      "name": "Zhao, the Moon Slayer",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Fiery Annihilation",
+      "count": 2
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 1
+    },
+    {
+      "name": "Hexing Squelcher",
+      "count": 2
+    },
+    {
+      "name": "Magebane Lizard",
+      "count": 2
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 3
+    },
+    {
+      "name": "Sunspine Lynx",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "7b8a609a3074c017",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 42
+    },
+    "sourceCounts": {
+      "R": 21,
+      "C": 7
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 18
+      },
+      {
+        "name": "Soulstone Sanctuary",
+        "count": 4
+      },
+      {
+        "name": "Rockface Village",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 14,
+      "totalCardCount": 14,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Nova Hellkite"
+}

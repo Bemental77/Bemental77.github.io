@@ -1,0 +1,490 @@
+{
+  "id": "mtgtop8-90867-890097",
+  "format": "commander",
+  "name": "Zada, Hedron Grinder",
+  "archetype": "Zada, Hedron Grinder",
+  "colors": [
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Academic Dispute",
+    "Accelerate",
+    "Ancestors' Aid",
+    "Ancestral Anger",
+    "Arid Archway",
+    "Ashling, Flame Dancer",
+    "Battle Hymn",
+    "Blazing Crescendo",
+    "Blinkmoth Nexus",
+    "Brightstone Ritual",
+    "Conqueror's Flail",
+    "Darksteel Citadel",
+    "Deflecting Swat",
+    "Dragon Fodder",
+    "Dreadhorde Arcanist",
+    "Dualcaster Mage",
+    "Dwarven Mine",
+    "Dwarven Ruins",
+    "Electro, Assaulting Battery",
+    "Emergence Zone",
+    "Expedite",
+    "Fabled Passage",
+    "Firebending Student",
+    "Fists of Flame",
+    "Flare of Duplication",
+    "Flick a Coin",
+    "Fountainport Bell",
+    "Frontline Heroism",
+    "Gamble",
+    "Gleeful Demolition",
+    "Glimpse the Impossible",
+    "Goblin Instigator",
+    "Goblin Matron",
+    "Great Furnace",
+    "Grinning Ignus",
+    "Haze of Rage",
+    "Imperial Recruiter",
+    "Infernal Plunge",
+    "Isochron Scepter",
+    "Kari Zev's Expertise",
+    "Kher Keep",
+    "Kick in the Door",
+    "Krark, the Thumbless",
+    "Krenko's Command",
+    "Krenko, Mob Boss",
+    "Lotus Petal",
+    "Might of the Meek",
+    "Mishra's Factory",
+    "Mizzium Mortars",
+    "Mogg War Marshal",
+    "Molten Duplication",
+    "Mountain",
+    "Mutavault",
+    "Past in Flames",
+    "Promising Vein",
+    "Renegade Map",
+    "Renegade Tactics",
+    "Ruby Medallion",
+    "Runaway Steam-Kin",
+    "Sandstone Needle",
+    "Scroll Rack",
+    "Seething Song",
+    "Shire Terrace",
+    "Simian Spirit Guide",
+    "Skirk Prospector",
+    "Sokenzan, Crucible of Defiance",
+    "Sol Ring",
+    "Springleaf Drum",
+    "Storm-Kiln Artist",
+    "Stormsplitter",
+    "Stun",
+    "Sudden Breakthrough",
+    "Sundering Eruption",
+    "Tempt with Vengeance",
+    "Tibalt's Trickery",
+    "Underworld Breach",
+    "Untimely Malfunction",
+    "Urabrask",
+    "Valakut Awakening",
+    "Valley Rally",
+    "Witch's Mark",
+    "Wrenn's Resolve",
+    "Young Pyromancer",
+    "Zada, Hedron Grinder",
+    "Zoyowa's Justice"
+  ],
+  "event": "Commander Wars VI @ Shiny Secrets (Tijuana, Baja California, Mexico)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90867&d=890097&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Academic Dispute",
+      "count": 1
+    },
+    {
+      "name": "Accelerate",
+      "count": 1
+    },
+    {
+      "name": "Ancestors' Aid",
+      "count": 1
+    },
+    {
+      "name": "Ancestral Anger",
+      "count": 1
+    },
+    {
+      "name": "Arid Archway",
+      "count": 1
+    },
+    {
+      "name": "Ashling, Flame Dancer",
+      "count": 1
+    },
+    {
+      "name": "Battle Hymn",
+      "count": 1
+    },
+    {
+      "name": "Blazing Crescendo",
+      "count": 1
+    },
+    {
+      "name": "Blinkmoth Nexus",
+      "count": 1
+    },
+    {
+      "name": "Brightstone Ritual",
+      "count": 1
+    },
+    {
+      "name": "Conqueror's Flail",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Deflecting Swat",
+      "count": 1
+    },
+    {
+      "name": "Dragon Fodder",
+      "count": 1
+    },
+    {
+      "name": "Dreadhorde Arcanist",
+      "count": 1
+    },
+    {
+      "name": "Dualcaster Mage",
+      "count": 1
+    },
+    {
+      "name": "Dwarven Mine",
+      "count": 1
+    },
+    {
+      "name": "Dwarven Ruins",
+      "count": 1
+    },
+    {
+      "name": "Electro, Assaulting Battery",
+      "count": 1
+    },
+    {
+      "name": "Emergence Zone",
+      "count": 1
+    },
+    {
+      "name": "Expedite",
+      "count": 1
+    },
+    {
+      "name": "Fabled Passage",
+      "count": 1
+    },
+    {
+      "name": "Firebending Student",
+      "count": 1
+    },
+    {
+      "name": "Fists of Flame",
+      "count": 1
+    },
+    {
+      "name": "Flare of Duplication",
+      "count": 1
+    },
+    {
+      "name": "Flick a Coin",
+      "count": 1
+    },
+    {
+      "name": "Fountainport Bell",
+      "count": 1
+    },
+    {
+      "name": "Frontline Heroism",
+      "count": 1
+    },
+    {
+      "name": "Gamble",
+      "count": 1
+    },
+    {
+      "name": "Gleeful Demolition",
+      "count": 1
+    },
+    {
+      "name": "Glimpse the Impossible",
+      "count": 1
+    },
+    {
+      "name": "Goblin Instigator",
+      "count": 1
+    },
+    {
+      "name": "Goblin Matron",
+      "count": 1
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "Grinning Ignus",
+      "count": 1
+    },
+    {
+      "name": "Haze of Rage",
+      "count": 1
+    },
+    {
+      "name": "Imperial Recruiter",
+      "count": 1
+    },
+    {
+      "name": "Infernal Plunge",
+      "count": 1
+    },
+    {
+      "name": "Isochron Scepter",
+      "count": 1
+    },
+    {
+      "name": "Kari Zev's Expertise",
+      "count": 1
+    },
+    {
+      "name": "Kher Keep",
+      "count": 1
+    },
+    {
+      "name": "Kick in the Door",
+      "count": 1
+    },
+    {
+      "name": "Krark, the Thumbless",
+      "count": 1
+    },
+    {
+      "name": "Krenko, Mob Boss",
+      "count": 1
+    },
+    {
+      "name": "Krenko's Command",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Might of the Meek",
+      "count": 1
+    },
+    {
+      "name": "Mishra's Factory",
+      "count": 1
+    },
+    {
+      "name": "Mizzium Mortars",
+      "count": 1
+    },
+    {
+      "name": "Mogg War Marshal",
+      "count": 1
+    },
+    {
+      "name": "Molten Duplication",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 16
+    },
+    {
+      "name": "Mutavault",
+      "count": 1
+    },
+    {
+      "name": "Past in Flames",
+      "count": 1
+    },
+    {
+      "name": "Promising Vein",
+      "count": 1
+    },
+    {
+      "name": "Renegade Map",
+      "count": 1
+    },
+    {
+      "name": "Renegade Tactics",
+      "count": 1
+    },
+    {
+      "name": "Ruby Medallion",
+      "count": 1
+    },
+    {
+      "name": "Runaway Steam-Kin",
+      "count": 1
+    },
+    {
+      "name": "Sandstone Needle",
+      "count": 1
+    },
+    {
+      "name": "Scroll Rack",
+      "count": 1
+    },
+    {
+      "name": "Seething Song",
+      "count": 1
+    },
+    {
+      "name": "Shire Terrace",
+      "count": 1
+    },
+    {
+      "name": "Simian Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Skirk Prospector",
+      "count": 1
+    },
+    {
+      "name": "Sokenzan, Crucible of Defiance",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Storm-Kiln Artist",
+      "count": 1
+    },
+    {
+      "name": "Stormsplitter",
+      "count": 1
+    },
+    {
+      "name": "Stun",
+      "count": 1
+    },
+    {
+      "name": "Sudden Breakthrough",
+      "count": 1
+    },
+    {
+      "name": "Sundering Eruption",
+      "count": 1
+    },
+    {
+      "name": "Tempt with Vengeance",
+      "count": 1
+    },
+    {
+      "name": "Tibalt's Trickery",
+      "count": 1
+    },
+    {
+      "name": "Underworld Breach",
+      "count": 1
+    },
+    {
+      "name": "Untimely Malfunction",
+      "count": 1
+    },
+    {
+      "name": "Urabrask",
+      "count": 1
+    },
+    {
+      "name": "Valakut Awakening",
+      "count": 1
+    },
+    {
+      "name": "Valley Rally",
+      "count": 1
+    },
+    {
+      "name": "Witch's Mark",
+      "count": 1
+    },
+    {
+      "name": "Wrenn's Resolve",
+      "count": 1
+    },
+    {
+      "name": "Young Pyromancer",
+      "count": 1
+    },
+    {
+      "name": "Zoyowa's Justice",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Zada, Hedron Grinder",
+      "count": 1
+    }
+  ],
+  "tags": [],
+  "hash": "c47e0021fca8d236",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 66
+    },
+    "sourceCounts": {
+      "C": 9,
+      "R": 21
+    },
+    "landCount": 31,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 16
+      },
+      {
+        "name": "Arid Archway",
+        "count": 1
+      },
+      {
+        "name": "Blinkmoth Nexus",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 84,
+      "totalCardCount": 84,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ashling, Flame Dancer"
+}

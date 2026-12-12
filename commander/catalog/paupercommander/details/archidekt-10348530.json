@@ -1,0 +1,390 @@
+{
+  "id": "archidekt-10348530",
+  "format": "paupercommander",
+  "name": "Pauper Commander - Neva, Stalked by Nightmares",
+  "archetype": "Pauper Commander - Neva, Stalked by Nightmares",
+  "colors": [
+    "B",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "All That Glitters",
+    "Angelic Gift",
+    "Angelic Renewal",
+    "Arcane Signet",
+    "Asha's Favor",
+    "Auramancer",
+    "Benevolent Blessing",
+    "Break the Spell",
+    "Changeling Outcast",
+    "Commander's Sphere",
+    "Dark Ritual",
+    "Deadly Dispute",
+    "Diresight",
+    "Ephemerate",
+    "Eternal Thirst",
+    "Ethereal Armor",
+    "Fear of Surveillance",
+    "Feed the Swarm",
+    "Fellwar Stone",
+    "Final Vengeance",
+    "Flicker of Fate",
+    "Fungal Fortitude",
+    "Generous Gift",
+    "Gift of Orzhova",
+    "Gingerbrute",
+    "Grim Guardian",
+    "Heliod's Pilgrim",
+    "Hopeless Nightmare",
+    "Hyena Umbra",
+    "Ironclad Slayer",
+    "Kaya's Ghostform",
+    "Lampad of Death's Vigil",
+    "Lifelink",
+    "Lunarch Mantle",
+    "Martial Impetus",
+    "Mire's Grasp",
+    "Neva, Stalked by Nightmares",
+    "Not Dead After All",
+    "Oblivion Crown",
+    "Omen of the Dead",
+    "Orzhov Signet",
+    "Parasitic Impetus",
+    "Phyresis",
+    "Plains",
+    "Protective Parents",
+    "Read the Bones",
+    "Return Triumphant",
+    "Rowan's Grim Search",
+    "Savior of the Sleeping",
+    "Seal of Cleansing",
+    "Sign in Blood",
+    "Slumbering Keepguard",
+    "Spirit Link",
+    "Spirited Companion",
+    "Starnheim Courser",
+    "Swamp",
+    "Tormented Soul",
+    "Tragic Poet",
+    "Transcendent Envoy",
+    "Unhallowed Pact",
+    "Unholy Indenture",
+    "Vampiric Link",
+    "Village Rites",
+    "Warehouse Tabby",
+    "Wicked Visitor"
+  ],
+  "event": "Archidekt",
+  "date": "2024-12-07",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/10348530",
+  "mainboard": [
+    {
+      "name": "All That Glitters",
+      "count": 1
+    },
+    {
+      "name": "Angelic Gift",
+      "count": 1
+    },
+    {
+      "name": "Angelic Renewal",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Asha's Favor",
+      "count": 1
+    },
+    {
+      "name": "Auramancer",
+      "count": 1
+    },
+    {
+      "name": "Benevolent Blessing",
+      "count": 1
+    },
+    {
+      "name": "Break the Spell",
+      "count": 1
+    },
+    {
+      "name": "Changeling Outcast",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Diresight",
+      "count": 1
+    },
+    {
+      "name": "Ephemerate",
+      "count": 1
+    },
+    {
+      "name": "Eternal Thirst",
+      "count": 1
+    },
+    {
+      "name": "Ethereal Armor",
+      "count": 1
+    },
+    {
+      "name": "Fear of Surveillance",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Final Vengeance",
+      "count": 1
+    },
+    {
+      "name": "Flicker of Fate",
+      "count": 1
+    },
+    {
+      "name": "Fungal Fortitude",
+      "count": 1
+    },
+    {
+      "name": "Generous Gift",
+      "count": 1
+    },
+    {
+      "name": "Gift of Orzhova",
+      "count": 1
+    },
+    {
+      "name": "Gingerbrute",
+      "count": 1
+    },
+    {
+      "name": "Grim Guardian",
+      "count": 1
+    },
+    {
+      "name": "Heliod's Pilgrim",
+      "count": 1
+    },
+    {
+      "name": "Hopeless Nightmare",
+      "count": 1
+    },
+    {
+      "name": "Hyena Umbra",
+      "count": 1
+    },
+    {
+      "name": "Ironclad Slayer",
+      "count": 1
+    },
+    {
+      "name": "Kaya's Ghostform",
+      "count": 1
+    },
+    {
+      "name": "Lampad of Death's Vigil",
+      "count": 1
+    },
+    {
+      "name": "Lifelink",
+      "count": 1
+    },
+    {
+      "name": "Lunarch Mantle",
+      "count": 1
+    },
+    {
+      "name": "Martial Impetus",
+      "count": 1
+    },
+    {
+      "name": "Mire's Grasp",
+      "count": 1
+    },
+    {
+      "name": "Not Dead After All",
+      "count": 1
+    },
+    {
+      "name": "Oblivion Crown",
+      "count": 1
+    },
+    {
+      "name": "Omen of the Dead",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Signet",
+      "count": 1
+    },
+    {
+      "name": "Parasitic Impetus",
+      "count": 1
+    },
+    {
+      "name": "Phyresis",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 19
+    },
+    {
+      "name": "Protective Parents",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Return Triumphant",
+      "count": 1
+    },
+    {
+      "name": "Rowan's Grim Search",
+      "count": 1
+    },
+    {
+      "name": "Savior of the Sleeping",
+      "count": 1
+    },
+    {
+      "name": "Seal of Cleansing",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Slumbering Keepguard",
+      "count": 1
+    },
+    {
+      "name": "Spirit Link",
+      "count": 1
+    },
+    {
+      "name": "Spirited Companion",
+      "count": 1
+    },
+    {
+      "name": "Starnheim Courser",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 18
+    },
+    {
+      "name": "Tormented Soul",
+      "count": 1
+    },
+    {
+      "name": "Tragic Poet",
+      "count": 1
+    },
+    {
+      "name": "Transcendent Envoy",
+      "count": 1
+    },
+    {
+      "name": "Unhallowed Pact",
+      "count": 1
+    },
+    {
+      "name": "Unholy Indenture",
+      "count": 1
+    },
+    {
+      "name": "Vampiric Link",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Warehouse Tabby",
+      "count": 1
+    },
+    {
+      "name": "Wicked Visitor",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Neva, Stalked by Nightmares",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Kjeldur"
+  ],
+  "hash": "0228a284f660c11a",
+  "viewCount": 1738,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 30,
+      "B": 31
+    },
+    "sourceCounts": {
+      "W": 19,
+      "B": 18
+    },
+    "landCount": 37,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 19
+      },
+      {
+        "name": "Swamp",
+        "count": 18
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 64,
+      "totalCardCount": 64,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Asha's Favor"
+}

@@ -1,0 +1,428 @@
+{
+  "id": "archidekt-4631257",
+  "format": "paupercommander",
+  "name": "LOTR Pauper",
+  "archetype": "LOTR Pauper",
+  "colors": [
+    "B",
+    "C"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arms of Hadar",
+    "Ash Barrens",
+    "Azra Smokeshaper",
+    "Barren Moor",
+    "Basilica Screecher",
+    "Bladed Battle-Fan",
+    "Blood Fountain",
+    "Bojuka Bog",
+    "Carrion Feeder",
+    "Cast Down",
+    "Cemetery Recruitment",
+    "Claim the Precious",
+    "Costly Plunder",
+    "Creeping Bloodsucker",
+    "Dark Ritual",
+    "Deadly Derision",
+    "Deadly Dispute",
+    "Death Denied",
+    "Defiant Salvager",
+    "Doomed Dissenter",
+    "Dreg Recycler",
+    "Durable Coilbug",
+    "Dusk Legion Zealot",
+    "Eaten Alive",
+    "Emergency Weld",
+    "Evincar's Justice",
+    "Falkenrath Noble",
+    "Feed the Swarm",
+    "Final Flourish",
+    "Foreboding Fruit",
+    "Gollum, Patient Plotter",
+    "Grasp of Darkness",
+    "Grave Scrabbler",
+    "Gray Merchant of Asphodel",
+    "Grim Bounty",
+    "Hired Hexblade",
+    "Hoard Robber",
+    "Ichor Wellspring",
+    "Ill-Gotten Inheritance",
+    "Jalum Tome",
+    "Marching Duodrone",
+    "Marut",
+    "Mind Stone",
+    "Mirkwood Bats",
+    "Mortuary Mire",
+    "Mukotai Ambusher",
+    "Mycosynth Wellspring",
+    "Nasty End",
+    "Night's Whisper",
+    "Nimblewright Schematic",
+    "Overwhelming Remorse",
+    "Parasitic Impetus",
+    "Pit Keeper",
+    "Prized Statue",
+    "Read the Bones",
+    "Sam's Desperate Rescue",
+    "Shadow Alley Denizen",
+    "Shambling Ghast",
+    "Shelob's Ambush",
+    "Shire Terrace",
+    "Sign in Blood",
+    "Skullsnatcher",
+    "Songs of the Damned",
+    "Swamp",
+    "The Black Breath",
+    "The Dross Pits",
+    "Thieves' Tools",
+    "Tortured Existence",
+    "Unearth",
+    "Uruk-hai Berserker",
+    "Viscera Seer",
+    "Witch's Cottage"
+  ],
+  "event": "Archidekt",
+  "date": "2023-07-06",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4631257",
+  "mainboard": [
+    {
+      "name": "Arms of Hadar",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Azra Smokeshaper",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Basilica Screecher",
+      "count": 1
+    },
+    {
+      "name": "Bladed Battle-Fan",
+      "count": 1
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Carrion Feeder",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Cemetery Recruitment",
+      "count": 1
+    },
+    {
+      "name": "Claim the Precious",
+      "count": 1
+    },
+    {
+      "name": "Costly Plunder",
+      "count": 1
+    },
+    {
+      "name": "Creeping Bloodsucker",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Deadly Derision",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Death Denied",
+      "count": 1
+    },
+    {
+      "name": "Defiant Salvager",
+      "count": 1
+    },
+    {
+      "name": "Doomed Dissenter",
+      "count": 1
+    },
+    {
+      "name": "Dreg Recycler",
+      "count": 1
+    },
+    {
+      "name": "Durable Coilbug",
+      "count": 1
+    },
+    {
+      "name": "Dusk Legion Zealot",
+      "count": 1
+    },
+    {
+      "name": "Eaten Alive",
+      "count": 1
+    },
+    {
+      "name": "Emergency Weld",
+      "count": 1
+    },
+    {
+      "name": "Evincar's Justice",
+      "count": 1
+    },
+    {
+      "name": "Falkenrath Noble",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Final Flourish",
+      "count": 1
+    },
+    {
+      "name": "Foreboding Fruit",
+      "count": 1
+    },
+    {
+      "name": "Grasp of Darkness",
+      "count": 1
+    },
+    {
+      "name": "Grave Scrabbler",
+      "count": 1
+    },
+    {
+      "name": "Gray Merchant of Asphodel",
+      "count": 1
+    },
+    {
+      "name": "Grim Bounty",
+      "count": 1
+    },
+    {
+      "name": "Hired Hexblade",
+      "count": 1
+    },
+    {
+      "name": "Hoard Robber",
+      "count": 1
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Ill-Gotten Inheritance",
+      "count": 1
+    },
+    {
+      "name": "Jalum Tome",
+      "count": 1
+    },
+    {
+      "name": "Marching Duodrone",
+      "count": 1
+    },
+    {
+      "name": "Marut",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mirkwood Bats",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Mukotai Ambusher",
+      "count": 1
+    },
+    {
+      "name": "Mycosynth Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Nasty End",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Nimblewright Schematic",
+      "count": 1
+    },
+    {
+      "name": "Overwhelming Remorse",
+      "count": 1
+    },
+    {
+      "name": "Parasitic Impetus",
+      "count": 1
+    },
+    {
+      "name": "Pit Keeper",
+      "count": 1
+    },
+    {
+      "name": "Prized Statue",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Sam's Desperate Rescue",
+      "count": 1
+    },
+    {
+      "name": "Shadow Alley Denizen",
+      "count": 1
+    },
+    {
+      "name": "Shambling Ghast",
+      "count": 1
+    },
+    {
+      "name": "Shelob's Ambush",
+      "count": 1
+    },
+    {
+      "name": "Shire Terrace",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Skullsnatcher",
+      "count": 1
+    },
+    {
+      "name": "Songs of the Damned",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 29
+    },
+    {
+      "name": "The Black Breath",
+      "count": 1
+    },
+    {
+      "name": "The Dross Pits",
+      "count": 1
+    },
+    {
+      "name": "Thieves' Tools",
+      "count": 1
+    },
+    {
+      "name": "Tortured Existence",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Uruk-hai Berserker",
+      "count": 1
+    },
+    {
+      "name": "Viscera Seer",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Gollum, Patient Plotter",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by KuroTheRabbit"
+  ],
+  "hash": "bbcb206e6fa09243",
+  "viewCount": 4294,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C"
+    ],
+    "pipCounts": {
+      "B": 63
+    },
+    "sourceCounts": {
+      "C": 2,
+      "B": 34
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 29
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      },
+      {
+        "name": "Barren Moor",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 71,
+      "totalCardCount": 71,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Marut"
+}

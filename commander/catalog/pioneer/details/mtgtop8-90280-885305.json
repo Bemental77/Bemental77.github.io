@@ -1,0 +1,214 @@
+{
+  "id": "mtgtop8-90280-885305",
+  "format": "pioneer",
+  "name": "Boros Aggro",
+  "archetype": "Boros Aggro",
+  "colors": [
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Abraded Bluffs",
+    "Avengers Disassembled",
+    "Burst Lightning",
+    "Cavern of Souls",
+    "Charming Scoundrel",
+    "Clarion Conqueror",
+    "Dragonhawk, Fate's Tempest",
+    "Eiganjo, Seat of the Empire",
+    "Erode",
+    "Get Lost",
+    "High Noon",
+    "Improvisation Capstone",
+    "Inspiring Vantage",
+    "Lightning Helix",
+    "Magmatic Hellkite",
+    "Momo, Friendly Flier",
+    "Mountain",
+    "Nova Hellkite",
+    "Plains",
+    "Rest in Peace",
+    "Restless Bivouac",
+    "Sacred Foundry",
+    "Sarkhan, Dragon Ascendant",
+    "Smaug the Magnificent",
+    "Sokenzan, Crucible of Defiance",
+    "Sunbillow Verge",
+    "Twinflame Tyrant",
+    "Twinmaw Stormbrood"
+  ],
+  "event": "Crew3 2026 Savior of Pioneer Qualifier #8 @ Crew3 Podcast",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90280&d=885305&f=PI",
+  "mainboard": [
+    {
+      "name": "Abraded Bluffs",
+      "count": 2
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 3
+    },
+    {
+      "name": "Charming Scoundrel",
+      "count": 4
+    },
+    {
+      "name": "Clarion Conqueror",
+      "count": 4
+    },
+    {
+      "name": "Dragonhawk, Fate's Tempest",
+      "count": 1
+    },
+    {
+      "name": "Eiganjo, Seat of the Empire",
+      "count": 1
+    },
+    {
+      "name": "Erode",
+      "count": 3
+    },
+    {
+      "name": "Get Lost",
+      "count": 3
+    },
+    {
+      "name": "Inspiring Vantage",
+      "count": 4
+    },
+    {
+      "name": "Lightning Helix",
+      "count": 4
+    },
+    {
+      "name": "Magmatic Hellkite",
+      "count": 4
+    },
+    {
+      "name": "Momo, Friendly Flier",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 2
+    },
+    {
+      "name": "Nova Hellkite",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Restless Bivouac",
+      "count": 2
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 4
+    },
+    {
+      "name": "Sarkhan, Dragon Ascendant",
+      "count": 4
+    },
+    {
+      "name": "Smaug the Magnificent",
+      "count": 2
+    },
+    {
+      "name": "Sokenzan, Crucible of Defiance",
+      "count": 1
+    },
+    {
+      "name": "Sunbillow Verge",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 2
+    },
+    {
+      "name": "Avengers Disassembled",
+      "count": 2
+    },
+    {
+      "name": "Burst Lightning",
+      "count": 2
+    },
+    {
+      "name": "High Noon",
+      "count": 2
+    },
+    {
+      "name": "Improvisation Capstone",
+      "count": 1
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 3
+    },
+    {
+      "name": "Twinflame Tyrant",
+      "count": 1
+    },
+    {
+      "name": "Twinmaw Stormbrood",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "a0029c07104138d9",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 34,
+      "W": 18
+    },
+    "sourceCounts": {
+      "R": 17,
+      "W": 17
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "R",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Inspiring Vantage",
+        "count": 4
+      },
+      {
+        "name": "Sacred Foundry",
+        "count": 4
+      },
+      {
+        "name": "Cavern of Souls",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Nova Hellkite"
+}

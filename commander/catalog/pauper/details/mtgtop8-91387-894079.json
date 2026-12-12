@@ -1,0 +1,202 @@
+{
+  "id": "mtgtop8-91387-894079",
+  "format": "pauper",
+  "name": "Ephemerate",
+  "archetype": "Ephemerate",
+  "colors": [
+    "B",
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Archaeomancer",
+    "Ash Barrens",
+    "Azorius Chancery",
+    "Deep Analysis",
+    "Dust to Dust",
+    "Ephemerate",
+    "Foil",
+    "Ghostly Flicker",
+    "God-Pharaoh's Faithful",
+    "Hydroblast",
+    "Idyllic Beachfront",
+    "Island",
+    "Last Breath",
+    "Lose Focus",
+    "Lórien Revealed",
+    "Mortuary Mire",
+    "Mulldrifter",
+    "Murmuring Mystic",
+    "Negate",
+    "Plains",
+    "Ponder",
+    "Preordain",
+    "Revoke Existence",
+    "Snap",
+    "Sunscape Familiar",
+    "The Modern Age"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 14,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91387&d=894079&f=PAU",
+  "mainboard": [
+    {
+      "name": "Archaeomancer",
+      "count": 3
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 2
+    },
+    {
+      "name": "Azorius Chancery",
+      "count": 4
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 2
+    },
+    {
+      "name": "Ephemerate",
+      "count": 3
+    },
+    {
+      "name": "Foil",
+      "count": 3
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "God-Pharaoh's Faithful",
+      "count": 4
+    },
+    {
+      "name": "Idyllic Beachfront",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 8
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 2
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 4
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Preordain",
+      "count": 4
+    },
+    {
+      "name": "Snap",
+      "count": 4
+    },
+    {
+      "name": "Sunscape Familiar",
+      "count": 4
+    },
+    {
+      "name": "The Modern Age",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dust to Dust",
+      "count": 4
+    },
+    {
+      "name": "Hydroblast",
+      "count": 4
+    },
+    {
+      "name": "Last Breath",
+      "count": 2
+    },
+    {
+      "name": "Lose Focus",
+      "count": 2
+    },
+    {
+      "name": "Negate",
+      "count": 2
+    },
+    {
+      "name": "Revoke Existence",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "3edcdfd3d5c82cdb",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 39,
+      "W": 11
+    },
+    "sourceCounts": {
+      "C": 2,
+      "U": 13,
+      "W": 7,
+      "B": 1
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 8
+      },
+      {
+        "name": "Azorius Chancery",
+        "count": 4
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Mulldrifter"
+}

@@ -1,0 +1,170 @@
+{
+  "id": "mtgtop8-80320-810567",
+  "format": "standard",
+  "name": "Mono Blue Aggro",
+  "archetype": "Mono Blue Aggro",
+  "colors": [
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Annul",
+    "Astrologian's Planisphere",
+    "Boomerang Basics",
+    "Drake Hatcher",
+    "Elusive Otter",
+    "Enter the Enigma",
+    "Floodpits Drowner",
+    "Get Out",
+    "Hydro-Man, Fluid Felon",
+    "Into the Flood Maw",
+    "Island",
+    "Opt",
+    "Secret Identity",
+    "Soul-Guide Lantern",
+    "Spell Pierce",
+    "Spell Snare",
+    "Stock Up",
+    "Stormchaser's Talent",
+    "Unable to Scream",
+    "Willowrush Verge"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=80320&d=810567&f=ST",
+  "mainboard": [
+    {
+      "name": "Astrologian's Planisphere",
+      "count": 4
+    },
+    {
+      "name": "Boomerang Basics",
+      "count": 4
+    },
+    {
+      "name": "Drake Hatcher",
+      "count": 3
+    },
+    {
+      "name": "Elusive Otter",
+      "count": 3
+    },
+    {
+      "name": "Enter the Enigma",
+      "count": 4
+    },
+    {
+      "name": "Hydro-Man, Fluid Felon",
+      "count": 2
+    },
+    {
+      "name": "Into the Flood Maw",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 16
+    },
+    {
+      "name": "Opt",
+      "count": 4
+    },
+    {
+      "name": "Secret Identity",
+      "count": 4
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Stock Up",
+      "count": 4
+    },
+    {
+      "name": "Stormchaser's Talent",
+      "count": 4
+    },
+    {
+      "name": "Willowrush Verge",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 2
+    },
+    {
+      "name": "Floodpits Drowner",
+      "count": 2
+    },
+    {
+      "name": "Get Out",
+      "count": 1
+    },
+    {
+      "name": "Into the Flood Maw",
+      "count": 2
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 4
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "Unable to Scream",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "afebc0e33183681c",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 42,
+      "G": 3
+    },
+    "sourceCounts": {
+      "U": 20,
+      "G": 4
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 16
+      },
+      {
+        "name": "Willowrush Verge",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 14,
+      "totalCardCount": 14,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Stock Up"
+}

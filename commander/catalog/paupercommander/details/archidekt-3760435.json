@@ -1,0 +1,512 @@
+{
+  "id": "archidekt-3760435",
+  "format": "paupercommander",
+  "name": "Dina Pauper Pauper EDH (pEDH)",
+  "archetype": "Dina Pauper Pauper EDH (pEDH)",
+  "colors": [
+    "B",
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Accursed Marauder",
+    "Arcane Signet",
+    "Ash Barrens",
+    "Ashes to Ashes",
+    "Bake into a Pie",
+    "Barren Moor",
+    "Basilica Screecher",
+    "Basking Broodscale",
+    "Blind Zealot",
+    "Blood Researcher",
+    "Bogwater Lumaret",
+    "Bojuka Bog",
+    "Breathe Your Last",
+    "Bushmeat Poacher",
+    "Cast Down",
+    "Cauldron Familiar",
+    "Cave of Temptation",
+    "Command Tower",
+    "Creeping Bloodsucker",
+    "Crypt Rats",
+    "Deadly Dispute",
+    "Deathgreeter",
+    "Dina, Soul Steeper",
+    "Eldrazi Repurposer",
+    "Essence Warden",
+    "Eviscerator's Insight",
+    "Evolution Charm",
+    "Evolution Witness",
+    "Explorer's Scope",
+    "Falkenrath Noble",
+    "Fetid Gargantua",
+    "Filigree Familiar",
+    "Forest",
+    "Gibbering Barricade",
+    "Gingerbread Cabin",
+    "Glimmerpost",
+    "Golgari Rot Farm",
+    "Gray Merchant of Asphodel",
+    "Growth Spasm",
+    "Haunted Mire",
+    "Heart Warden",
+    "Hidden Necropolis",
+    "Hidden Nursery",
+    "Infuse with Vitality",
+    "Ivy Lane Denizen",
+    "Jungle Hollow",
+    "Khalni Garden",
+    "Malevolent Rumble",
+    "Marauding Blight-Priest",
+    "Moment's Peace",
+    "Moriok Replica",
+    "Mortician Beetle",
+    "Multani's Decree",
+    "Natural End",
+    "Night Soil",
+    "Nihil Spellbomb",
+    "Overwhelming Remorse",
+    "Persistent Specimen",
+    "Pestilence",
+    "Pristine Talisman",
+    "Professor of Zoomancy",
+    "Quicksand",
+    "Radiant Fountain",
+    "Retrofitted Transmogrant",
+    "Riveteers Overlook",
+    "Scrapwork Rager",
+    "Seraph Sanctuary",
+    "Silumgar Scavenger",
+    "Spark Reaper",
+    "Specter of the Fens",
+    "Swamp",
+    "Sylvok Lifestaff",
+    "Syndicate Enforcer",
+    "Syphon Mind",
+    "Tamiyo's Safekeeping",
+    "Tithing Blade",
+    "Tortured Existence",
+    "Tragic Slip",
+    "Tranquil Thicket",
+    "Trespasser's Curse",
+    "Unearth",
+    "Vault Skirge",
+    "Victim of Night",
+    "Whispersilk Cloak",
+    "Witch's Cottage",
+    "Wither and Bloom",
+    "Woodland Chasm",
+    "Yavimaya Elder"
+  ],
+  "event": "Archidekt",
+  "date": "2026-06-28",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/3760435",
+  "mainboard": [
+    {
+      "name": "Accursed Marauder",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Ashes to Ashes",
+      "count": 1
+    },
+    {
+      "name": "Bake into a Pie",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Basilica Screecher",
+      "count": 1
+    },
+    {
+      "name": "Basking Broodscale",
+      "count": 1
+    },
+    {
+      "name": "Blind Zealot",
+      "count": 1
+    },
+    {
+      "name": "Blood Researcher",
+      "count": 1
+    },
+    {
+      "name": "Bogwater Lumaret",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Breathe Your Last",
+      "count": 1
+    },
+    {
+      "name": "Bushmeat Poacher",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Cauldron Familiar",
+      "count": 1
+    },
+    {
+      "name": "Cave of Temptation",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Creeping Bloodsucker",
+      "count": 1
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Deathgreeter",
+      "count": 1
+    },
+    {
+      "name": "Eldrazi Repurposer",
+      "count": 1
+    },
+    {
+      "name": "Essence Warden",
+      "count": 1
+    },
+    {
+      "name": "Eviscerator's Insight",
+      "count": 1
+    },
+    {
+      "name": "Evolution Charm",
+      "count": 1
+    },
+    {
+      "name": "Evolution Witness",
+      "count": 1
+    },
+    {
+      "name": "Explorer's Scope",
+      "count": 1
+    },
+    {
+      "name": "Falkenrath Noble",
+      "count": 1
+    },
+    {
+      "name": "Fetid Gargantua",
+      "count": 1
+    },
+    {
+      "name": "Filigree Familiar",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 6
+    },
+    {
+      "name": "Gibbering Barricade",
+      "count": 1
+    },
+    {
+      "name": "Gingerbread Cabin",
+      "count": 1
+    },
+    {
+      "name": "Glimmerpost",
+      "count": 1
+    },
+    {
+      "name": "Golgari Rot Farm",
+      "count": 1
+    },
+    {
+      "name": "Gray Merchant of Asphodel",
+      "count": 1
+    },
+    {
+      "name": "Growth Spasm",
+      "count": 1
+    },
+    {
+      "name": "Haunted Mire",
+      "count": 1
+    },
+    {
+      "name": "Heart Warden",
+      "count": 1
+    },
+    {
+      "name": "Hidden Necropolis",
+      "count": 1
+    },
+    {
+      "name": "Hidden Nursery",
+      "count": 1
+    },
+    {
+      "name": "Infuse with Vitality",
+      "count": 1
+    },
+    {
+      "name": "Ivy Lane Denizen",
+      "count": 1
+    },
+    {
+      "name": "Jungle Hollow",
+      "count": 1
+    },
+    {
+      "name": "Khalni Garden",
+      "count": 1
+    },
+    {
+      "name": "Malevolent Rumble",
+      "count": 1
+    },
+    {
+      "name": "Marauding Blight-Priest",
+      "count": 1
+    },
+    {
+      "name": "Moment's Peace",
+      "count": 1
+    },
+    {
+      "name": "Moriok Replica",
+      "count": 1
+    },
+    {
+      "name": "Mortician Beetle",
+      "count": 1
+    },
+    {
+      "name": "Multani's Decree",
+      "count": 1
+    },
+    {
+      "name": "Natural End",
+      "count": 1
+    },
+    {
+      "name": "Night Soil",
+      "count": 1
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Overwhelming Remorse",
+      "count": 1
+    },
+    {
+      "name": "Persistent Specimen",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Pristine Talisman",
+      "count": 1
+    },
+    {
+      "name": "Professor of Zoomancy",
+      "count": 1
+    },
+    {
+      "name": "Quicksand",
+      "count": 1
+    },
+    {
+      "name": "Radiant Fountain",
+      "count": 1
+    },
+    {
+      "name": "Retrofitted Transmogrant",
+      "count": 1
+    },
+    {
+      "name": "Riveteers Overlook",
+      "count": 1
+    },
+    {
+      "name": "Scrapwork Rager",
+      "count": 1
+    },
+    {
+      "name": "Seraph Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Silumgar Scavenger",
+      "count": 1
+    },
+    {
+      "name": "Spark Reaper",
+      "count": 1
+    },
+    {
+      "name": "Specter of the Fens",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 8
+    },
+    {
+      "name": "Sylvok Lifestaff",
+      "count": 1
+    },
+    {
+      "name": "Syndicate Enforcer",
+      "count": 1
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Tithing Blade",
+      "count": 1
+    },
+    {
+      "name": "Tortured Existence",
+      "count": 1
+    },
+    {
+      "name": "Tragic Slip",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Trespasser's Curse",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Vault Skirge",
+      "count": 1
+    },
+    {
+      "name": "Victim of Night",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    },
+    {
+      "name": "Wither and Bloom",
+      "count": 1
+    },
+    {
+      "name": "Woodland Chasm",
+      "count": 1
+    },
+    {
+      "name": "Yavimaya Elder",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Dina, Soul Steeper",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by mnuk90"
+  ],
+  "hash": "d039806bf9d118ce",
+  "viewCount": 989,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "B": 47,
+      "G": 21
+    },
+    "sourceCounts": {
+      "C": 5,
+      "B": 16,
+      "G": 14
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 8
+      },
+      {
+        "name": "Forest",
+        "count": 6
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 87,
+      "totalCardCount": 87,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Fetid Gargantua"
+}

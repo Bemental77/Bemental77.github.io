@@ -1,0 +1,406 @@
+{
+  "id": "archidekt-17013863",
+  "format": "paupercommander",
+  "name": "Alexios Pauper",
+  "archetype": "Alexios Pauper",
+  "colors": [
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Alexios, Deimos of Kosmos",
+    "Ancestors' Aid",
+    "Arcane Signet",
+    "Avishkar Raceway",
+    "Beamtown Beatstick",
+    "Bender's Waterskin",
+    "Big Score",
+    "Borrowed Hostility",
+    "Buried Treasure",
+    "Burning Curiosity",
+    "Burst Lightning",
+    "Ceremonial Knife",
+    "Claws of Valakut",
+    "Cliffhaven Kitesail",
+    "Crackling Cyclops",
+    "Cunning Maneuver",
+    "Dragon Mantle",
+    "Erebor Flamesmith",
+    "Explorer's Scope",
+    "Explosive Derailment",
+    "Faithless Looting",
+    "Fire Diamond",
+    "Fire-Rim Form",
+    "Forgotten Cave",
+    "Generator Servant",
+    "Glimpse the Impossible",
+    "Goldvein Pick",
+    "Haste Magic",
+    "Heightened Reflexes",
+    "Infuriate",
+    "Iron Myr",
+    "Kiln Fiend",
+    "Leather Armor",
+    "Mana Geyser",
+    "Martyr of Ashes",
+    "Mind Stone",
+    "Mountain",
+    "Oliphaunt",
+    "Ornithopter of Paradise",
+    "Prying Blade",
+    "Pyroblast",
+    "Raking Claws",
+    "Reckless Barbarian",
+    "Reckless Impulse",
+    "Reckless Ransacking",
+    "Red Mage's Rapier",
+    "Rodeo Pyromancers",
+    "Sazacap's Brew",
+    "Seething Song",
+    "Seize Opportunity",
+    "Seize the Spoils",
+    "Siege Smash",
+    "Smite the Deathless",
+    "Sower of Chaos",
+    "Sticky Fingers",
+    "Stormshriek Feral",
+    "Tavern Brawler",
+    "Temur Battle Rage",
+    "The Chase Is On",
+    "Thrill of Possibility",
+    "Titan's Strength",
+    "Tweeze",
+    "Unsubtle Mockery",
+    "Wayfarer's Bauble",
+    "Wedding Invitation",
+    "Zookeeper Mechan"
+  ],
+  "event": "Archidekt",
+  "date": "2026-08-07",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/17013863",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Ancestors' Aid",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Avishkar Raceway",
+      "count": 1
+    },
+    {
+      "name": "Beamtown Beatstick",
+      "count": 1
+    },
+    {
+      "name": "Bender's Waterskin",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Borrowed Hostility",
+      "count": 1
+    },
+    {
+      "name": "Buried Treasure",
+      "count": 1
+    },
+    {
+      "name": "Burning Curiosity",
+      "count": 1
+    },
+    {
+      "name": "Burst Lightning",
+      "count": 1
+    },
+    {
+      "name": "Ceremonial Knife",
+      "count": 1
+    },
+    {
+      "name": "Claws of Valakut",
+      "count": 1
+    },
+    {
+      "name": "Cliffhaven Kitesail",
+      "count": 1
+    },
+    {
+      "name": "Crackling Cyclops",
+      "count": 1
+    },
+    {
+      "name": "Cunning Maneuver",
+      "count": 1
+    },
+    {
+      "name": "Dragon Mantle",
+      "count": 1
+    },
+    {
+      "name": "Erebor Flamesmith",
+      "count": 1
+    },
+    {
+      "name": "Explorer's Scope",
+      "count": 1
+    },
+    {
+      "name": "Explosive Derailment",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Fire Diamond",
+      "count": 1
+    },
+    {
+      "name": "Fire-Rim Form",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Generator Servant",
+      "count": 1
+    },
+    {
+      "name": "Glimpse the Impossible",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Haste Magic",
+      "count": 1
+    },
+    {
+      "name": "Heightened Reflexes",
+      "count": 1
+    },
+    {
+      "name": "Infuriate",
+      "count": 1
+    },
+    {
+      "name": "Iron Myr",
+      "count": 1
+    },
+    {
+      "name": "Kiln Fiend",
+      "count": 1
+    },
+    {
+      "name": "Leather Armor",
+      "count": 1
+    },
+    {
+      "name": "Mana Geyser",
+      "count": 1
+    },
+    {
+      "name": "Martyr of Ashes",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 34
+    },
+    {
+      "name": "Oliphaunt",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Prying Blade",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 1
+    },
+    {
+      "name": "Raking Claws",
+      "count": 1
+    },
+    {
+      "name": "Reckless Barbarian",
+      "count": 1
+    },
+    {
+      "name": "Reckless Impulse",
+      "count": 1
+    },
+    {
+      "name": "Reckless Ransacking",
+      "count": 1
+    },
+    {
+      "name": "Red Mage's Rapier",
+      "count": 1
+    },
+    {
+      "name": "Rodeo Pyromancers",
+      "count": 1
+    },
+    {
+      "name": "Sazacap's Brew",
+      "count": 1
+    },
+    {
+      "name": "Seething Song",
+      "count": 1
+    },
+    {
+      "name": "Seize Opportunity",
+      "count": 1
+    },
+    {
+      "name": "Seize the Spoils",
+      "count": 1
+    },
+    {
+      "name": "Siege Smash",
+      "count": 1
+    },
+    {
+      "name": "Smite the Deathless",
+      "count": 1
+    },
+    {
+      "name": "Sower of Chaos",
+      "count": 1
+    },
+    {
+      "name": "Sticky Fingers",
+      "count": 1
+    },
+    {
+      "name": "Stormshriek Feral",
+      "count": 1
+    },
+    {
+      "name": "Tavern Brawler",
+      "count": 1
+    },
+    {
+      "name": "Temur Battle Rage",
+      "count": 1
+    },
+    {
+      "name": "The Chase Is On",
+      "count": 1
+    },
+    {
+      "name": "Thrill of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Titan's Strength",
+      "count": 1
+    },
+    {
+      "name": "Tweeze",
+      "count": 1
+    },
+    {
+      "name": "Unsubtle Mockery",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Wedding Invitation",
+      "count": 1
+    },
+    {
+      "name": "Zookeeper Mechan",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Alexios, Deimos of Kosmos",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Aggro",
+    "Competitive PDH",
+    "Forced Combat",
+    "by 40r35t"
+  ],
+  "hash": "a613d1fa03b7afef",
+  "viewCount": 1058,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 51
+    },
+    "sourceCounts": {
+      "C": 1,
+      "R": 35
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 34
+      },
+      {
+        "name": "Avishkar Raceway",
+        "count": 1
+      },
+      {
+        "name": "Forgotten Cave",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 66,
+      "totalCardCount": 66,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Oliphaunt"
+}

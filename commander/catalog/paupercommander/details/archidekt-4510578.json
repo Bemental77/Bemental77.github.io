@@ -1,0 +1,468 @@
+{
+  "id": "archidekt-4510578",
+  "format": "paupercommander",
+  "name": "Pauper Commander: Syr Konrad",
+  "archetype": "Pauper Commander: Syr Konrad",
+  "colors": [
+    "B",
+    "C"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abnormal Endurance",
+    "Altar's Reap",
+    "Aphetto Dredging",
+    "Arcane Signet",
+    "Ash Barrens",
+    "Ashnod's Intervention",
+    "Banewasp Affliction",
+    "Barren Moor",
+    "Bloodthrone Vampire",
+    "Bojuka Bog",
+    "Bone Shards",
+    "Bone Splinters",
+    "Butcher Ghoul",
+    "Carrier Thrall",
+    "Carrion Feeder",
+    "Caustic Hound",
+    "Command Tower",
+    "Commander's Sphere",
+    "Corpse Churn",
+    "Corrupted Conviction",
+    "Crow of Dark Tidings",
+    "Crypt Lurker",
+    "Dark Privilege",
+    "Deathbloom Thallid",
+    "Desperate Farmer",
+    "Dig Up the Body",
+    "Dimir House Guard",
+    "Dire Fleet Hoarder",
+    "Dutiful Attendant",
+    "Eaten Alive",
+    "Eerie Soultender",
+    "Elvish Doomsayer",
+    "Evolving Wilds",
+    "Eye Collector",
+    "Falkenrath Noble",
+    "Funeral Rites",
+    "Ghoulcaller's Bell",
+    "Gleaming Barrier",
+    "Gorging Vulture",
+    "Gray Merchant of Asphodel",
+    "Guildsworn Prowler",
+    "Holdout Settlement",
+    "Horrifying Revelation",
+    "Infectious Host",
+    "Koma's Faithful",
+    "Lampad of Death's Vigil",
+    "Morkrut Behemoth",
+    "Nocturnal Feeder",
+    "Novice Occultist",
+    "Path of Ancestry",
+    "Phyrexian Vivisector",
+    "Piranha Marsh",
+    "Putrid Goblin",
+    "Quicksand",
+    "Rattleblaze Scarecrow",
+    "Returned Reveler",
+    "Rot-Tide Gargantua",
+    "Runed Servitor",
+    "Scion of Halaster",
+    "Serrated Scorpion",
+    "Shambling Ghast",
+    "Shard of Broken Glass",
+    "Spark Harvest",
+    "Spirit of Malevolence",
+    "Summon Undead",
+    "Swamp",
+    "Syr Konrad, the Grim",
+    "Tattered Mummy",
+    "Terminal Moraine",
+    "Terramorphic Expanse",
+    "The Dross Pits",
+    "Unseal the Necropolis",
+    "Vicious Rumors",
+    "Village Rites",
+    "Viscera Seer",
+    "Vulturous Aven",
+    "Warped Landscape",
+    "Wingrattle Scarecrow",
+    "Witch's Cottage"
+  ],
+  "event": "Archidekt",
+  "date": "2023-10-27",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4510578",
+  "mainboard": [
+    {
+      "name": "Abnormal Endurance",
+      "count": 1
+    },
+    {
+      "name": "Altar's Reap",
+      "count": 1
+    },
+    {
+      "name": "Aphetto Dredging",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Ashnod's Intervention",
+      "count": 1
+    },
+    {
+      "name": "Banewasp Affliction",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Bloodthrone Vampire",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bone Shards",
+      "count": 1
+    },
+    {
+      "name": "Bone Splinters",
+      "count": 1
+    },
+    {
+      "name": "Butcher Ghoul",
+      "count": 1
+    },
+    {
+      "name": "Carrier Thrall",
+      "count": 1
+    },
+    {
+      "name": "Carrion Feeder",
+      "count": 1
+    },
+    {
+      "name": "Caustic Hound",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Corpse Churn",
+      "count": 1
+    },
+    {
+      "name": "Corrupted Conviction",
+      "count": 1
+    },
+    {
+      "name": "Crow of Dark Tidings",
+      "count": 1
+    },
+    {
+      "name": "Crypt Lurker",
+      "count": 1
+    },
+    {
+      "name": "Dark Privilege",
+      "count": 1
+    },
+    {
+      "name": "Deathbloom Thallid",
+      "count": 1
+    },
+    {
+      "name": "Desperate Farmer",
+      "count": 1
+    },
+    {
+      "name": "Dig Up the Body",
+      "count": 1
+    },
+    {
+      "name": "Dimir House Guard",
+      "count": 1
+    },
+    {
+      "name": "Dire Fleet Hoarder",
+      "count": 1
+    },
+    {
+      "name": "Dutiful Attendant",
+      "count": 1
+    },
+    {
+      "name": "Eaten Alive",
+      "count": 1
+    },
+    {
+      "name": "Eerie Soultender",
+      "count": 1
+    },
+    {
+      "name": "Elvish Doomsayer",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Eye Collector",
+      "count": 1
+    },
+    {
+      "name": "Falkenrath Noble",
+      "count": 1
+    },
+    {
+      "name": "Funeral Rites",
+      "count": 1
+    },
+    {
+      "name": "Ghoulcaller's Bell",
+      "count": 1
+    },
+    {
+      "name": "Gleaming Barrier",
+      "count": 1
+    },
+    {
+      "name": "Gorging Vulture",
+      "count": 1
+    },
+    {
+      "name": "Gray Merchant of Asphodel",
+      "count": 1
+    },
+    {
+      "name": "Guildsworn Prowler",
+      "count": 1
+    },
+    {
+      "name": "Holdout Settlement",
+      "count": 1
+    },
+    {
+      "name": "Horrifying Revelation",
+      "count": 1
+    },
+    {
+      "name": "Infectious Host",
+      "count": 1
+    },
+    {
+      "name": "Koma's Faithful",
+      "count": 1
+    },
+    {
+      "name": "Lampad of Death's Vigil",
+      "count": 1
+    },
+    {
+      "name": "Morkrut Behemoth",
+      "count": 1
+    },
+    {
+      "name": "Nocturnal Feeder",
+      "count": 1
+    },
+    {
+      "name": "Novice Occultist",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Vivisector",
+      "count": 1
+    },
+    {
+      "name": "Piranha Marsh",
+      "count": 1
+    },
+    {
+      "name": "Putrid Goblin",
+      "count": 1
+    },
+    {
+      "name": "Quicksand",
+      "count": 1
+    },
+    {
+      "name": "Rattleblaze Scarecrow",
+      "count": 1
+    },
+    {
+      "name": "Returned Reveler",
+      "count": 1
+    },
+    {
+      "name": "Rot-Tide Gargantua",
+      "count": 1
+    },
+    {
+      "name": "Runed Servitor",
+      "count": 1
+    },
+    {
+      "name": "Scion of Halaster",
+      "count": 1
+    },
+    {
+      "name": "Serrated Scorpion",
+      "count": 1
+    },
+    {
+      "name": "Shambling Ghast",
+      "count": 1
+    },
+    {
+      "name": "Shard of Broken Glass",
+      "count": 1
+    },
+    {
+      "name": "Spark Harvest",
+      "count": 1
+    },
+    {
+      "name": "Spirit of Malevolence",
+      "count": 1
+    },
+    {
+      "name": "Summon Undead",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 22
+    },
+    {
+      "name": "Tattered Mummy",
+      "count": 1
+    },
+    {
+      "name": "Terminal Moraine",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "The Dross Pits",
+      "count": 1
+    },
+    {
+      "name": "Unseal the Necropolis",
+      "count": 1
+    },
+    {
+      "name": "Vicious Rumors",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Viscera Seer",
+      "count": 1
+    },
+    {
+      "name": "Vulturous Aven",
+      "count": 1
+    },
+    {
+      "name": "Warped Landscape",
+      "count": 1
+    },
+    {
+      "name": "Wingrattle Scarecrow",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Syr Konrad, the Grim",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Aristocrats",
+    "Budget",
+    "Mill",
+    "Sacrifice",
+    "Self-Mill",
+    "by Dorkness_Unleashed"
+  ],
+  "hash": "2c8833470b74a4f6",
+  "viewCount": 3377,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C"
+    ],
+    "pipCounts": {
+      "B": 57
+    },
+    "sourceCounts": {
+      "C": 4,
+      "B": 27
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 22
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      },
+      {
+        "name": "Barren Moor",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 78,
+      "totalCardCount": 78,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Caustic Hound"
+}

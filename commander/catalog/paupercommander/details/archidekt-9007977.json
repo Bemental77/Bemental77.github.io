@@ -1,0 +1,392 @@
+{
+  "id": "archidekt-9007977",
+  "format": "paupercommander",
+  "name": "Mono-Blue Pauper Commander",
+  "archetype": "Mono-Blue Pauper Commander",
+  "colors": [
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Aerial Guide",
+    "Arcane Denial",
+    "Arcane Signet",
+    "Armory of Iroas",
+    "Augury Owl",
+    "Ceremonial Knife",
+    "Cloudfin Raptor",
+    "Counterspell",
+    "Crookclaw Transmuter",
+    "Disruption Protocol",
+    "Eldrazi Skyspawner",
+    "Esior, Wardwing Familiar",
+    "Explorer's Scope",
+    "Faerie Duelist",
+    "Faerie Mechanist",
+    "Faerie Seer",
+    "Filigree Attendant",
+    "Foil",
+    "Frantic Search",
+    "Frost Trickster",
+    "Geyser Drake",
+    "Goggles of Night",
+    "Goldvein Pick",
+    "Gust of Wind",
+    "Harrier Strix",
+    "Hovermyr",
+    "Impaler Shrike",
+    "Island",
+    "Jhessian Thief",
+    "Koilos Roc",
+    "Lofty Denial",
+    "Lonely Sandbar",
+    "Lumengrid Drake",
+    "Malcator's Watcher",
+    "Mist Raven",
+    "Mistblade Shinobi",
+    "Moon-Circuit Hacker",
+    "Moonblade Shinobi",
+    "Mystic Sanctuary",
+    "Ninja of the Deep Hours",
+    "Oaken Siren",
+    "Ornithopter of Paradise",
+    "Pestermite",
+    "Phantom Interference",
+    "Pirate Hat",
+    "Prying Blade",
+    "Psychic Impetus",
+    "Run Away Together",
+    "Security Bypass",
+    "Siani, Eye of the Storm",
+    "Smoke Shroud",
+    "Snap",
+    "Snaremaster Sprite",
+    "Somber Hoverguard",
+    "Spellstutter Sprite",
+    "Sphinx's Disciple",
+    "Spiketail Drakeling",
+    "Spire Golem",
+    "Stormbound Geist",
+    "The Modern Age",
+    "Thunder Drake",
+    "Warden of Evos Isle",
+    "Windcaller Aven",
+    "Winged Words",
+    "Zephyr Winder"
+  ],
+  "event": "Archidekt",
+  "date": "2024-08-30",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/9007977",
+  "mainboard": [
+    {
+      "name": "Aerial Guide",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Armory of Iroas",
+      "count": 1
+    },
+    {
+      "name": "Augury Owl",
+      "count": 1
+    },
+    {
+      "name": "Ceremonial Knife",
+      "count": 1
+    },
+    {
+      "name": "Cloudfin Raptor",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Crookclaw Transmuter",
+      "count": 1
+    },
+    {
+      "name": "Disruption Protocol",
+      "count": 1
+    },
+    {
+      "name": "Eldrazi Skyspawner",
+      "count": 1
+    },
+    {
+      "name": "Explorer's Scope",
+      "count": 1
+    },
+    {
+      "name": "Faerie Duelist",
+      "count": 1
+    },
+    {
+      "name": "Faerie Mechanist",
+      "count": 1
+    },
+    {
+      "name": "Faerie Seer",
+      "count": 1
+    },
+    {
+      "name": "Filigree Attendant",
+      "count": 1
+    },
+    {
+      "name": "Foil",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Frost Trickster",
+      "count": 1
+    },
+    {
+      "name": "Geyser Drake",
+      "count": 1
+    },
+    {
+      "name": "Goggles of Night",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Gust of Wind",
+      "count": 1
+    },
+    {
+      "name": "Harrier Strix",
+      "count": 1
+    },
+    {
+      "name": "Hovermyr",
+      "count": 1
+    },
+    {
+      "name": "Impaler Shrike",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 36
+    },
+    {
+      "name": "Jhessian Thief",
+      "count": 1
+    },
+    {
+      "name": "Koilos Roc",
+      "count": 1
+    },
+    {
+      "name": "Lofty Denial",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Lumengrid Drake",
+      "count": 1
+    },
+    {
+      "name": "Malcator's Watcher",
+      "count": 1
+    },
+    {
+      "name": "Mist Raven",
+      "count": 1
+    },
+    {
+      "name": "Mistblade Shinobi",
+      "count": 1
+    },
+    {
+      "name": "Moon-Circuit Hacker",
+      "count": 1
+    },
+    {
+      "name": "Moonblade Shinobi",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Ninja of the Deep Hours",
+      "count": 1
+    },
+    {
+      "name": "Oaken Siren",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Pestermite",
+      "count": 1
+    },
+    {
+      "name": "Phantom Interference",
+      "count": 1
+    },
+    {
+      "name": "Pirate Hat",
+      "count": 1
+    },
+    {
+      "name": "Prying Blade",
+      "count": 1
+    },
+    {
+      "name": "Psychic Impetus",
+      "count": 1
+    },
+    {
+      "name": "Run Away Together",
+      "count": 1
+    },
+    {
+      "name": "Security Bypass",
+      "count": 1
+    },
+    {
+      "name": "Smoke Shroud",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Snaremaster Sprite",
+      "count": 1
+    },
+    {
+      "name": "Somber Hoverguard",
+      "count": 1
+    },
+    {
+      "name": "Spellstutter Sprite",
+      "count": 1
+    },
+    {
+      "name": "Sphinx's Disciple",
+      "count": 1
+    },
+    {
+      "name": "Spiketail Drakeling",
+      "count": 1
+    },
+    {
+      "name": "Spire Golem",
+      "count": 1
+    },
+    {
+      "name": "Stormbound Geist",
+      "count": 1
+    },
+    {
+      "name": "The Modern Age",
+      "count": 1
+    },
+    {
+      "name": "Thunder Drake",
+      "count": 1
+    },
+    {
+      "name": "Warden of Evos Isle",
+      "count": 1
+    },
+    {
+      "name": "Windcaller Aven",
+      "count": 1
+    },
+    {
+      "name": "Winged Words",
+      "count": 1
+    },
+    {
+      "name": "Zephyr Winder",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Esior, Wardwing Familiar",
+      "count": 1
+    },
+    {
+      "name": "Siani, Eye of the Storm",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Dutchysaur"
+  ],
+  "hash": "51cae07db1c5c99e",
+  "viewCount": 1267,
+  "manaProfile": {
+    "colors": [
+      "U"
+    ],
+    "pipCounts": {
+      "U": 61
+    },
+    "sourceCounts": {
+      "U": 38
+    },
+    "landCount": 38,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 36
+      },
+      {
+        "name": "Lonely Sandbar",
+        "count": 1
+      },
+      {
+        "name": "Mystic Sanctuary",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 63,
+      "totalCardCount": 63,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Somber Hoverguard"
+}

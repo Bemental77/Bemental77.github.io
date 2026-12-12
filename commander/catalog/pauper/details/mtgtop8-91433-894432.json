@@ -1,0 +1,151 @@
+{
+  "id": "mtgtop8-91433-894432",
+  "format": "pauper",
+  "name": "Mono Blue Faeries",
+  "archetype": "Mono Blue Faeries",
+  "colors": [
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Blue Elemental Blast",
+    "Brinebarrow Intruder",
+    "Counterspell",
+    "Cryoshatter",
+    "Dispel",
+    "Envelop",
+    "Faerie Miscreant",
+    "Faerie Seer",
+    "Harrier Strix",
+    "Humbling Elder",
+    "Hydroblast",
+    "Island",
+    "Moon-Circuit Hacker",
+    "Ninja of the Deep Hours",
+    "Of One Mind",
+    "Relic of Progenitus",
+    "Sewer-veillance Cam",
+    "Spellstutter Sprite",
+    "Steel Sabotage"
+  ],
+  "event": "4.tappa Lega Autumn @ Santa Teresa di Riva (Italy)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91433&d=894432&f=PAU",
+  "mainboard": [
+    {
+      "name": "Brinebarrow Intruder",
+      "count": 2
+    },
+    {
+      "name": "Counterspell",
+      "count": 4
+    },
+    {
+      "name": "Cryoshatter",
+      "count": 4
+    },
+    {
+      "name": "Faerie Miscreant",
+      "count": 4
+    },
+    {
+      "name": "Faerie Seer",
+      "count": 4
+    },
+    {
+      "name": "Harrier Strix",
+      "count": 2
+    },
+    {
+      "name": "Humbling Elder",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 18
+    },
+    {
+      "name": "Moon-Circuit Hacker",
+      "count": 4
+    },
+    {
+      "name": "Ninja of the Deep Hours",
+      "count": 4
+    },
+    {
+      "name": "Of One Mind",
+      "count": 4
+    },
+    {
+      "name": "Sewer-veillance Cam",
+      "count": 4
+    },
+    {
+      "name": "Spellstutter Sprite",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Blue Elemental Blast",
+      "count": 3
+    },
+    {
+      "name": "Dispel",
+      "count": 2
+    },
+    {
+      "name": "Envelop",
+      "count": 2
+    },
+    {
+      "name": "Hydroblast",
+      "count": 2
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 2
+    },
+    {
+      "name": "Steel Sabotage",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "4a77e04b92354a8f",
+  "manaProfile": {
+    "colors": [
+      "U"
+    ],
+    "pipCounts": {
+      "U": 46
+    },
+    "sourceCounts": {
+      "U": 18
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 18
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 13,
+      "totalCardCount": 13,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ninja of the Deep Hours"
+}

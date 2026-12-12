@@ -1,0 +1,491 @@
+{
+  "id": "archidekt-5046140",
+  "format": "paupercommander",
+  "name": "Juri, Master of the Revue: Prince of Paupers",
+  "archetype": "Juri, Master of the Revue: Prince of Paupers",
+  "colors": [
+    "B",
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Arcane Signet",
+    "Ardent Elementalist",
+    "Beamtown Beatstick",
+    "Beetleback Chief",
+    "Betrothed of Fire",
+    "Big Score",
+    "Bitter Reunion",
+    "Blood Aspirant",
+    "Blood Fountain",
+    "Bloodfell Caves",
+    "Bloodfire Infusion",
+    "Body Dropper",
+    "Bogardan Dragonheart",
+    "Bojuka Bog",
+    "Carrion Feeder",
+    "Cast Down",
+    "Command Tower",
+    "Corrupted Conviction",
+    "Cradle of the Accursed",
+    "Deadly Dispute",
+    "Demand Answers",
+    "Dread Return",
+    "Emrakul's Hatcher",
+    "Eviscerator's Insight",
+    "Fanatical Offering",
+    "Feed the Swarm",
+    "First Day of Class",
+    "Fling",
+    "Glimpse the Impossible",
+    "Goblin Sappers",
+    "Goldhound",
+    "Goldvein Pick",
+    "Greedy Freebooter",
+    "Grixis Panorama",
+    "Haunted Fengraf",
+    "Hidden Necropolis",
+    "Hidden Volcano",
+    "Impulsive Pilferer",
+    "Involuntary Employment",
+    "Jund Panorama",
+    "Juri, Master of the Revue",
+    "Kathari Bomber",
+    "Kuldotha Rebirth",
+    "Lightning Bolt",
+    "Maestros Theater",
+    "Mirkwood Bats",
+    "Mogg War Marshal",
+    "Mortuary Mire",
+    "Mountain",
+    "Nadier's Nightblade",
+    "Nasty End",
+    "Nefarious Imp",
+    "Omen of the Dead",
+    "Phyresis",
+    "Pirate's Pillage",
+    "Promising Vein",
+    "Putrid Goblin",
+    "Rapacious One",
+    "Rite of Consumption",
+    "Riveteers Overlook",
+    "Shambling Ghast",
+    "Shiny Impetus",
+    "Shire Terrace",
+    "Shred Memory",
+    "Sticky Fingers",
+    "Swamp",
+    "Tainted Strike",
+    "Tavern Scoundrel",
+    "The Autonomous Furnace",
+    "The Dross Pits",
+    "Thermopod",
+    "Tramway Station",
+    "Undercity Scrounger",
+    "Unearth",
+    "Unexpected Windfall",
+    "Village Rites",
+    "Viscera Seer",
+    "Voldaren Epicure",
+    "Wayfarer's Bauble",
+    "Wedding Invitation",
+    "Wings of Hubris",
+    "Witch's Cauldron"
+  ],
+  "event": "Archidekt",
+  "date": "2025-02-26",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5046140",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ardent Elementalist",
+      "count": 1
+    },
+    {
+      "name": "Beamtown Beatstick",
+      "count": 1
+    },
+    {
+      "name": "Beetleback Chief",
+      "count": 1
+    },
+    {
+      "name": "Betrothed of Fire",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Bitter Reunion",
+      "count": 1
+    },
+    {
+      "name": "Blood Aspirant",
+      "count": 1
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 1
+    },
+    {
+      "name": "Bloodfell Caves",
+      "count": 1
+    },
+    {
+      "name": "Bloodfire Infusion",
+      "count": 1
+    },
+    {
+      "name": "Body Dropper",
+      "count": 1
+    },
+    {
+      "name": "Bogardan Dragonheart",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Carrion Feeder",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Corrupted Conviction",
+      "count": 1
+    },
+    {
+      "name": "Cradle of the Accursed",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Demand Answers",
+      "count": 1
+    },
+    {
+      "name": "Dread Return",
+      "count": 1
+    },
+    {
+      "name": "Emrakul's Hatcher",
+      "count": 1
+    },
+    {
+      "name": "Eviscerator's Insight",
+      "count": 1
+    },
+    {
+      "name": "Fanatical Offering",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "First Day of Class",
+      "count": 1
+    },
+    {
+      "name": "Fling",
+      "count": 1
+    },
+    {
+      "name": "Glimpse the Impossible",
+      "count": 1
+    },
+    {
+      "name": "Goblin Sappers",
+      "count": 1
+    },
+    {
+      "name": "Goldhound",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Greedy Freebooter",
+      "count": 1
+    },
+    {
+      "name": "Grixis Panorama",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Hidden Necropolis",
+      "count": 1
+    },
+    {
+      "name": "Hidden Volcano",
+      "count": 1
+    },
+    {
+      "name": "Impulsive Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Involuntary Employment",
+      "count": 1
+    },
+    {
+      "name": "Jund Panorama",
+      "count": 1
+    },
+    {
+      "name": "Kathari Bomber",
+      "count": 1
+    },
+    {
+      "name": "Kuldotha Rebirth",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Maestros Theater",
+      "count": 1
+    },
+    {
+      "name": "Mirkwood Bats",
+      "count": 1
+    },
+    {
+      "name": "Mogg War Marshal",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 10
+    },
+    {
+      "name": "Nadier's Nightblade",
+      "count": 1
+    },
+    {
+      "name": "Nasty End",
+      "count": 1
+    },
+    {
+      "name": "Nefarious Imp",
+      "count": 1
+    },
+    {
+      "name": "Omen of the Dead",
+      "count": 1
+    },
+    {
+      "name": "Phyresis",
+      "count": 1
+    },
+    {
+      "name": "Pirate's Pillage",
+      "count": 1
+    },
+    {
+      "name": "Promising Vein",
+      "count": 1
+    },
+    {
+      "name": "Putrid Goblin",
+      "count": 1
+    },
+    {
+      "name": "Rapacious One",
+      "count": 1
+    },
+    {
+      "name": "Rite of Consumption",
+      "count": 1
+    },
+    {
+      "name": "Riveteers Overlook",
+      "count": 1
+    },
+    {
+      "name": "Shambling Ghast",
+      "count": 1
+    },
+    {
+      "name": "Shiny Impetus",
+      "count": 1
+    },
+    {
+      "name": "Shire Terrace",
+      "count": 1
+    },
+    {
+      "name": "Shred Memory",
+      "count": 1
+    },
+    {
+      "name": "Sticky Fingers",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 9
+    },
+    {
+      "name": "Tainted Strike",
+      "count": 1
+    },
+    {
+      "name": "Tavern Scoundrel",
+      "count": 1
+    },
+    {
+      "name": "The Autonomous Furnace",
+      "count": 1
+    },
+    {
+      "name": "The Dross Pits",
+      "count": 1
+    },
+    {
+      "name": "Thermopod",
+      "count": 1
+    },
+    {
+      "name": "Tramway Station",
+      "count": 1
+    },
+    {
+      "name": "Undercity Scrounger",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Viscera Seer",
+      "count": 1
+    },
+    {
+      "name": "Voldaren Epicure",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Wedding Invitation",
+      "count": 1
+    },
+    {
+      "name": "Wings of Hubris",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cauldron",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Juri, Master of the Revue",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Aristocrats",
+    "Competitive PDH",
+    "Infect",
+    "Sacrifice",
+    "by iamkinoeye"
+  ],
+  "hash": "9149a0e59238623c",
+  "viewCount": 1535,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 34,
+      "B": 29
+    },
+    "sourceCounts": {
+      "B": 15,
+      "R": 14,
+      "C": 6
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 10
+      },
+      {
+        "name": "Swamp",
+        "count": 9
+      },
+      {
+        "name": "Bloodfell Caves",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 82,
+      "totalCardCount": 82,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Rapacious One"
+}

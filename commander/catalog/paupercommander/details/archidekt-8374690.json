@@ -1,0 +1,423 @@
+{
+  "id": "archidekt-8374690",
+  "format": "paupercommander",
+  "name": "Alexios,  Deimos of Kosmos —Slicer, Hired Muscle (PDH) Pauper Commander",
+  "archetype": "Alexios,  Deimos of Kosmos —Slicer, Hired Muscle (PDH) Pauper Commander",
+  "colors": [
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Act of Treason",
+    "Alexios, Deimos of Kosmos",
+    "Arcane Signet",
+    "Armory of Iroas",
+    "Assault Strobe",
+    "Beamtown Beatstick",
+    "Campfire",
+    "Chain Lightning",
+    "Claws of Valakut",
+    "Cliffhaven Kitesail",
+    "Cloak of the Bat",
+    "Coronation of Chaos",
+    "Dead",
+    "Demand Answers",
+    "Desperate Ritual",
+    "Errantry",
+    "Explorer's Scope",
+    "Faithless Looting",
+    "Fellwar Stone",
+    "Fiery Cannonade",
+    "Fire Diamond",
+    "Flame Slash",
+    "Fleetfeather Sandals",
+    "Forge of Heroes",
+    "Forgotten Cave",
+    "Galvanic Discharge",
+    "Generator Servant",
+    "Gilded Pinions",
+    "Glimpse the Impossible",
+    "Goblin Chirurgeon",
+    "Goblin Matron",
+    "Goldhound",
+    "Granite Grip",
+    "Great Furnace",
+    "Heated Debate",
+    "Infernal Plunge",
+    "Iron Myr",
+    "Leather Armor",
+    "Lightning Bolt",
+    "Lotus Petal",
+    "Mind Stone",
+    "Mountain",
+    "Ornithopter of Paradise",
+    "Panic Spellbomb",
+    "Prying Blade",
+    "Pyretic Ritual",
+    "Pyroblast",
+    "Raking Claws",
+    "Reckless Barbarian",
+    "Reckless Impulse",
+    "Red Elemental Blast",
+    "Rite of Flame",
+    "Rodeo Pyromancers",
+    "Sandstone Needle",
+    "Seething Song",
+    "Shiny Impetus",
+    "Siege Smash",
+    "Simian Spirit Guide",
+    "Skirk Prospector",
+    "Sticky Fingers",
+    "Sulfurous Blast",
+    "Temur Battle Rage",
+    "Thrill of Possibility",
+    "Uncaged Fury",
+    "Unstable Obelisk",
+    "Vessel of Volatility",
+    "Vorrac Battlehorns",
+    "Wedding Invitation",
+    "Witch's Mark",
+    "Wrenn's Resolve"
+  ],
+  "event": "Archidekt",
+  "date": "2024-07-23",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/8374690",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Act of Treason",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Armory of Iroas",
+      "count": 1
+    },
+    {
+      "name": "Assault Strobe",
+      "count": 1
+    },
+    {
+      "name": "Beamtown Beatstick",
+      "count": 1
+    },
+    {
+      "name": "Campfire",
+      "count": 1
+    },
+    {
+      "name": "Chain Lightning",
+      "count": 1
+    },
+    {
+      "name": "Claws of Valakut",
+      "count": 1
+    },
+    {
+      "name": "Cliffhaven Kitesail",
+      "count": 1
+    },
+    {
+      "name": "Cloak of the Bat",
+      "count": 1
+    },
+    {
+      "name": "Coronation of Chaos",
+      "count": 1
+    },
+    {
+      "name": "Dead",
+      "count": 1
+    },
+    {
+      "name": "Demand Answers",
+      "count": 1
+    },
+    {
+      "name": "Desperate Ritual",
+      "count": 1
+    },
+    {
+      "name": "Errantry",
+      "count": 1
+    },
+    {
+      "name": "Explorer's Scope",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Fiery Cannonade",
+      "count": 1
+    },
+    {
+      "name": "Fire Diamond",
+      "count": 1
+    },
+    {
+      "name": "Flame Slash",
+      "count": 1
+    },
+    {
+      "name": "Fleetfeather Sandals",
+      "count": 1
+    },
+    {
+      "name": "Forge of Heroes",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Discharge",
+      "count": 1
+    },
+    {
+      "name": "Generator Servant",
+      "count": 1
+    },
+    {
+      "name": "Gilded Pinions",
+      "count": 1
+    },
+    {
+      "name": "Glimpse the Impossible",
+      "count": 1
+    },
+    {
+      "name": "Goblin Chirurgeon",
+      "count": 1
+    },
+    {
+      "name": "Goblin Matron",
+      "count": 1
+    },
+    {
+      "name": "Goldhound",
+      "count": 1
+    },
+    {
+      "name": "Granite Grip",
+      "count": 1
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "Heated Debate",
+      "count": 1
+    },
+    {
+      "name": "Infernal Plunge",
+      "count": 1
+    },
+    {
+      "name": "Iron Myr",
+      "count": 1
+    },
+    {
+      "name": "Leather Armor",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 30
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Panic Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Prying Blade",
+      "count": 1
+    },
+    {
+      "name": "Pyretic Ritual",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 1
+    },
+    {
+      "name": "Raking Claws",
+      "count": 1
+    },
+    {
+      "name": "Reckless Barbarian",
+      "count": 1
+    },
+    {
+      "name": "Reckless Impulse",
+      "count": 1
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Rite of Flame",
+      "count": 1
+    },
+    {
+      "name": "Rodeo Pyromancers",
+      "count": 1
+    },
+    {
+      "name": "Sandstone Needle",
+      "count": 1
+    },
+    {
+      "name": "Seething Song",
+      "count": 1
+    },
+    {
+      "name": "Shiny Impetus",
+      "count": 1
+    },
+    {
+      "name": "Siege Smash",
+      "count": 1
+    },
+    {
+      "name": "Simian Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Skirk Prospector",
+      "count": 1
+    },
+    {
+      "name": "Sticky Fingers",
+      "count": 1
+    },
+    {
+      "name": "Sulfurous Blast",
+      "count": 1
+    },
+    {
+      "name": "Temur Battle Rage",
+      "count": 1
+    },
+    {
+      "name": "Thrill of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Uncaged Fury",
+      "count": 1
+    },
+    {
+      "name": "Unstable Obelisk",
+      "count": 1
+    },
+    {
+      "name": "Vessel of Volatility",
+      "count": 1
+    },
+    {
+      "name": "Vorrac Battlehorns",
+      "count": 1
+    },
+    {
+      "name": "Wedding Invitation",
+      "count": 1
+    },
+    {
+      "name": "Witch's Mark",
+      "count": 1
+    },
+    {
+      "name": "Wrenn's Resolve",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Alexios, Deimos of Kosmos",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by resmustang"
+  ],
+  "hash": "f9dd9ae0d37e94a0",
+  "viewCount": 1783,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 48
+    },
+    "sourceCounts": {
+      "C": 1,
+      "R": 33
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 30
+      },
+      {
+        "name": "Forge of Heroes",
+        "count": 1
+      },
+      {
+        "name": "Forgotten Cave",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 70,
+      "totalCardCount": 70,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Rodeo Pyromancers"
+}

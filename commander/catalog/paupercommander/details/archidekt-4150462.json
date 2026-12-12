@@ -1,0 +1,452 @@
+{
+  "id": "archidekt-4150462",
+  "format": "paupercommander",
+  "name": "Pauper Spider",
+  "archetype": "Pauper Spider",
+  "colors": [
+    "B",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arcane Signet",
+    "Barren Moor",
+    "Blazethorn Scarecrow",
+    "Blight Mamba",
+    "Blight Sickle",
+    "Blightwidow",
+    "Bojuka Bog",
+    "Canker Abomination",
+    "Cartouche of Ambition",
+    "Chainbreaker",
+    "Chainer's Edict",
+    "Command Tower",
+    "Commander's Sphere",
+    "Contagious Nim",
+    "Corpse Cur",
+    "Cultivate",
+    "Cystbearer",
+    "Darkness",
+    "Deadly Dispute",
+    "Death Denied",
+    "Devoted Druid",
+    "Evincar's Justice",
+    "Evolving Wilds",
+    "Festering Mummy",
+    "Flensermite",
+    "Forest",
+    "Foul Orchard",
+    "Fume Spitter",
+    "Glistener Elf",
+    "Golgari Guildgate",
+    "Grim Affliction",
+    "Haunted Mire",
+    "Ichorclaw Myr",
+    "Infectious Inquiry",
+    "Infuse with Vitality",
+    "Jungle Hollow",
+    "Juvenile Gloomwidow",
+    "Kodama's Reach",
+    "Lethal Sting",
+    "Mephitic Vapors",
+    "Naturalize",
+    "Nature's Lore",
+    "Night's Whisper",
+    "Obelisk Spider",
+    "Ornery Kudu",
+    "Outmuscle",
+    "Pestilence",
+    "Pestilent Souleater",
+    "Plague Stinger",
+    "Prizefight",
+    "Putrid Goblin",
+    "Rampant Growth",
+    "Rendclaw Trow",
+    "Return to Nature",
+    "Rot Wolf",
+    "Scourge Servant",
+    "Sickle Ripper",
+    "Sign in Blood",
+    "Smell Fear",
+    "Soulstinger",
+    "Splendid Agony",
+    "Swamp",
+    "Syphon Mind",
+    "Tainted Strike",
+    "Thirsting Roots",
+    "Thornwatch Scarecrow",
+    "Torment of Venom",
+    "Tragic Slip",
+    "Vector Asp",
+    "Viridian Longbow",
+    "Virulent Wound",
+    "Whisper of the Dross",
+    "Whispersilk Cloak",
+    "Wickerbough Elder",
+    "Wildslayer Elves",
+    "Witherbloom Campus"
+  ],
+  "event": "Archidekt",
+  "date": "2024-11-14",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4150462",
+  "mainboard": [
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Blazethorn Scarecrow",
+      "count": 1
+    },
+    {
+      "name": "Blight Mamba",
+      "count": 1
+    },
+    {
+      "name": "Blight Sickle",
+      "count": 1
+    },
+    {
+      "name": "Blightwidow",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Canker Abomination",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Ambition",
+      "count": 1
+    },
+    {
+      "name": "Chainbreaker",
+      "count": 1
+    },
+    {
+      "name": "Chainer's Edict",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Contagious Nim",
+      "count": 1
+    },
+    {
+      "name": "Corpse Cur",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Cystbearer",
+      "count": 1
+    },
+    {
+      "name": "Darkness",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Death Denied",
+      "count": 1
+    },
+    {
+      "name": "Devoted Druid",
+      "count": 1
+    },
+    {
+      "name": "Evincar's Justice",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Festering Mummy",
+      "count": 1
+    },
+    {
+      "name": "Flensermite",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 14
+    },
+    {
+      "name": "Foul Orchard",
+      "count": 1
+    },
+    {
+      "name": "Fume Spitter",
+      "count": 1
+    },
+    {
+      "name": "Glistener Elf",
+      "count": 1
+    },
+    {
+      "name": "Golgari Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Grim Affliction",
+      "count": 1
+    },
+    {
+      "name": "Haunted Mire",
+      "count": 1
+    },
+    {
+      "name": "Ichorclaw Myr",
+      "count": 1
+    },
+    {
+      "name": "Infectious Inquiry",
+      "count": 1
+    },
+    {
+      "name": "Infuse with Vitality",
+      "count": 1
+    },
+    {
+      "name": "Jungle Hollow",
+      "count": 1
+    },
+    {
+      "name": "Juvenile Gloomwidow",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Lethal Sting",
+      "count": 1
+    },
+    {
+      "name": "Mephitic Vapors",
+      "count": 1
+    },
+    {
+      "name": "Naturalize",
+      "count": 1
+    },
+    {
+      "name": "Nature's Lore",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Ornery Kudu",
+      "count": 1
+    },
+    {
+      "name": "Outmuscle",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Pestilent Souleater",
+      "count": 1
+    },
+    {
+      "name": "Plague Stinger",
+      "count": 1
+    },
+    {
+      "name": "Prizefight",
+      "count": 1
+    },
+    {
+      "name": "Putrid Goblin",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Rendclaw Trow",
+      "count": 1
+    },
+    {
+      "name": "Return to Nature",
+      "count": 1
+    },
+    {
+      "name": "Rot Wolf",
+      "count": 1
+    },
+    {
+      "name": "Scourge Servant",
+      "count": 1
+    },
+    {
+      "name": "Sickle Ripper",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Smell Fear",
+      "count": 1
+    },
+    {
+      "name": "Soulstinger",
+      "count": 1
+    },
+    {
+      "name": "Splendid Agony",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 12
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "Tainted Strike",
+      "count": 1
+    },
+    {
+      "name": "Thirsting Roots",
+      "count": 1
+    },
+    {
+      "name": "Thornwatch Scarecrow",
+      "count": 1
+    },
+    {
+      "name": "Torment of Venom",
+      "count": 1
+    },
+    {
+      "name": "Tragic Slip",
+      "count": 1
+    },
+    {
+      "name": "Vector Asp",
+      "count": 1
+    },
+    {
+      "name": "Viridian Longbow",
+      "count": 1
+    },
+    {
+      "name": "Virulent Wound",
+      "count": 1
+    },
+    {
+      "name": "Whisper of the Dross",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Wickerbough Elder",
+      "count": 1
+    },
+    {
+      "name": "Wildslayer Elves",
+      "count": 1
+    },
+    {
+      "name": "Witherbloom Campus",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Obelisk Spider",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "-1/-1 Counters",
+    "Infect",
+    "by metallicinflux"
+  ],
+  "hash": "710329a7df46f6b4",
+  "viewCount": 1548,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 25,
+      "B": 38
+    },
+    "sourceCounts": {
+      "B": 19,
+      "G": 19
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "B",
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 14
+      },
+      {
+        "name": "Swamp",
+        "count": 12
+      },
+      {
+        "name": "Barren Moor",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 75,
+      "totalCardCount": 75,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Thornwatch Scarecrow"
+}

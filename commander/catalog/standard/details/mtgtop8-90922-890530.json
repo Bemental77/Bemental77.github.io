@@ -1,0 +1,231 @@
+{
+  "id": "mtgtop8-90922-890530",
+  "format": "standard",
+  "name": "Superior Reanimator",
+  "archetype": "Superior Reanimator",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Ardyn, the Usurper",
+    "Awaken the Honored Dead",
+    "Bitter Triumph",
+    "Breeding Pool",
+    "Bringer of the Last Gift",
+    "Cavern of Souls",
+    "Day of Black Sun",
+    "Disruptive Stormbrood",
+    "Duress",
+    "Flashfreeze",
+    "Forest",
+    "Formidable Speaker",
+    "Island",
+    "Jadzi, Steward of Fate",
+    "Negate",
+    "Oblivious Bookworm",
+    "Overgrown Tomb",
+    "Overlord of the Balemurk",
+    "Rapid Rescue",
+    "Starting Town",
+    "Strategic Betrayal",
+    "Superior Spider-Man",
+    "Swamp",
+    "Terror of the Peaks",
+    "Town Greeter",
+    "Wastewood Verge",
+    "Watery Grave",
+    "Willowrush Verge",
+    "Wistfulness",
+    "Witherbloom Charm"
+  ],
+  "event": "MTGO League",
+  "date": "2026-09-16",
+  "placement": 4,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90922&d=890530&f=ST",
+  "mainboard": [
+    {
+      "name": "Ardyn, the Usurper",
+      "count": 2
+    },
+    {
+      "name": "Awaken the Honored Dead",
+      "count": 2
+    },
+    {
+      "name": "Bitter Triumph",
+      "count": 2
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 4
+    },
+    {
+      "name": "Bringer of the Last Gift",
+      "count": 4
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 3
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Jadzi, Steward of Fate",
+      "count": 1
+    },
+    {
+      "name": "Oblivious Bookworm",
+      "count": 4
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 3
+    },
+    {
+      "name": "Overlord of the Balemurk",
+      "count": 3
+    },
+    {
+      "name": "Rapid Rescue",
+      "count": 2
+    },
+    {
+      "name": "Starting Town",
+      "count": 3
+    },
+    {
+      "name": "Superior Spider-Man",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Terror of the Peaks",
+      "count": 3
+    },
+    {
+      "name": "Town Greeter",
+      "count": 4
+    },
+    {
+      "name": "Wastewood Verge",
+      "count": 3
+    },
+    {
+      "name": "Watery Grave",
+      "count": 2
+    },
+    {
+      "name": "Willowrush Verge",
+      "count": 2
+    },
+    {
+      "name": "Wistfulness",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Awaken the Honored Dead",
+      "count": 1
+    },
+    {
+      "name": "Day of Black Sun",
+      "count": 2
+    },
+    {
+      "name": "Disruptive Stormbrood",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 2
+    },
+    {
+      "name": "Negate",
+      "count": 2
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 3
+    },
+    {
+      "name": "Witherbloom Charm",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "6bd5f09a7fff159d",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 28,
+      "G": 20,
+      "U": 16,
+      "R": 6
+    },
+    "sourceCounts": {
+      "G": 13,
+      "U": 9,
+      "B": 9
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Breeding Pool",
+        "count": 4
+      },
+      {
+        "name": "Cavern of Souls",
+        "count": 3
+      },
+      {
+        "name": "Overgrown Tomb",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Bringer of the Last Gift"
+}

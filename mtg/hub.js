@@ -65,7 +65,7 @@
     { id: 'commander', engine: 'wagic', title: 'Commander, one on one', desc: 'Pick a Commander deck (100 cards, 40 life, your commander waits in the command zone) and play the computer.', ready: true, go: () => setPurpose('commander') },
     { id: 'online', engine: 'wagic', title: 'Play a friend online', desc: 'Choose your deck, get a link, send it. Your friend opens it and you play in the browser.', ready: true, go: () => setPurpose('online') },
     { id: 'editor', engine: 'wagic', title: 'Deck editor', desc: 'Build your own decks from the full card list. They are saved to your player.', ready: true, go: () => API().playLocal({ profile: cur.id, mode: 'editor' }) },
-    { id: 'commander4', engine: 'page', title: 'Commander, up to 4 players', desc: 'Free-for-all Commander with friends, up to four players, played in the browser.', ready: false, go: () => { location.href = '/commander/'; } },
+    { id: 'commander4', engine: 'page', title: 'Commander, up to 4 players', desc: 'Free-for-all Commander with friends, two to four players, on the Ironsmith table. One of you makes a lobby and sends the link.', ready: true, go: () => { location.href = '/commander/'; } },
   ];
   function renderTiles() {
     const box = $('tiles'); box.innerHTML = '';

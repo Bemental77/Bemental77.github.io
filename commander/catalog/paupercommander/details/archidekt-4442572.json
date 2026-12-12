@@ -1,0 +1,487 @@
+{
+  "id": "archidekt-4442572",
+  "format": "paupercommander",
+  "name": "Dina, Soul Steeper PEDH",
+  "archetype": "Dina, Soul Steeper PEDH",
+  "colors": [
+    "B",
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ash Barrens",
+    "Bake into a Pie",
+    "Basilica Screecher",
+    "Black Dragon Gate",
+    "Blood Researcher",
+    "Breathe Your Last",
+    "Cauldron Familiar",
+    "Chainer's Edict",
+    "Cirith Ungol Patrol",
+    "Command Tower",
+    "Creeping Bloodsucker",
+    "Cultivate",
+    "Dina, Soul Steeper",
+    "Dogged Pursuit",
+    "Elves of Deep Shadow",
+    "Epicure of Blood",
+    "Essence Warden",
+    "Evolving Wilds",
+    "Falkenrath Noble",
+    "Farhaven Elf",
+    "Farseek",
+    "Feed the Swarm",
+    "Foreboding Fruit",
+    "Forest",
+    "Ghastly Gloomhunter",
+    "Giant's Skewer",
+    "Gingerbread Cabin",
+    "Golgari Guildgate",
+    "Golgari Rot Farm",
+    "Golgari Signet",
+    "Gray Merchant of Asphodel",
+    "Grazing Gladehart",
+    "Harrow",
+    "Haunt of the Dead Marshes",
+    "Haunted Fengraf",
+    "Haunted Mire",
+    "Ill-Gotten Inheritance",
+    "Jungle Hollow",
+    "Kazandu Nectarpot",
+    "Kodama's Reach",
+    "Lembas",
+    "Llanowar Elves",
+    "Luxa River Shrine",
+    "Manor Gate",
+    "Marauding Blight-Priest",
+    "Moment of Craving",
+    "Murder",
+    "Night's Whisper",
+    "Pestilence",
+    "Pristine Talisman",
+    "Radiant Fountain",
+    "Rampant Growth",
+    "Read the Bones",
+    "Reckoner's Bargain",
+    "Revive the Shire",
+    "Sakura-Tribe Elder",
+    "Sanguine Indulgence",
+    "Sheltering Word",
+    "Sign in Blood",
+    "Snakeskin Veil",
+    "Snuff Out",
+    "Social Climber",
+    "Spark Reaper",
+    "Swamp",
+    "Tamiyo's Safekeeping",
+    "Tanglebloom",
+    "Terramorphic Expanse",
+    "Thorn of the Black Rose",
+    "Thriving Grove",
+    "Thriving Moor",
+    "Tithing Blade",
+    "Urborg Repossession",
+    "Vampire Envoy",
+    "Vampire Neonate",
+    "Vicious Rumors",
+    "Village Rites",
+    "Weather the Storm",
+    "Wellwisher",
+    "Whispersilk Cloak",
+    "Wilt",
+    "Witherbloom Campus",
+    "Witherbloom Pledgemage",
+    "Woodland Chasm"
+  ],
+  "event": "Archidekt",
+  "date": "2025-11-30",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4442572",
+  "mainboard": [
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Bake into a Pie",
+      "count": 1
+    },
+    {
+      "name": "Basilica Screecher",
+      "count": 1
+    },
+    {
+      "name": "Black Dragon Gate",
+      "count": 1
+    },
+    {
+      "name": "Blood Researcher",
+      "count": 1
+    },
+    {
+      "name": "Breathe Your Last",
+      "count": 1
+    },
+    {
+      "name": "Cauldron Familiar",
+      "count": 1
+    },
+    {
+      "name": "Chainer's Edict",
+      "count": 1
+    },
+    {
+      "name": "Cirith Ungol Patrol",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Creeping Bloodsucker",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Dogged Pursuit",
+      "count": 1
+    },
+    {
+      "name": "Elves of Deep Shadow",
+      "count": 1
+    },
+    {
+      "name": "Epicure of Blood",
+      "count": 1
+    },
+    {
+      "name": "Essence Warden",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Falkenrath Noble",
+      "count": 1
+    },
+    {
+      "name": "Farhaven Elf",
+      "count": 1
+    },
+    {
+      "name": "Farseek",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Foreboding Fruit",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 10
+    },
+    {
+      "name": "Ghastly Gloomhunter",
+      "count": 1
+    },
+    {
+      "name": "Giant's Skewer",
+      "count": 1
+    },
+    {
+      "name": "Gingerbread Cabin",
+      "count": 1
+    },
+    {
+      "name": "Golgari Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Golgari Rot Farm",
+      "count": 1
+    },
+    {
+      "name": "Golgari Signet",
+      "count": 1
+    },
+    {
+      "name": "Gray Merchant of Asphodel",
+      "count": 1
+    },
+    {
+      "name": "Grazing Gladehart",
+      "count": 1
+    },
+    {
+      "name": "Harrow",
+      "count": 1
+    },
+    {
+      "name": "Haunt of the Dead Marshes",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Haunted Mire",
+      "count": 1
+    },
+    {
+      "name": "Ill-Gotten Inheritance",
+      "count": 1
+    },
+    {
+      "name": "Jungle Hollow",
+      "count": 1
+    },
+    {
+      "name": "Kazandu Nectarpot",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Lembas",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Luxa River Shrine",
+      "count": 1
+    },
+    {
+      "name": "Manor Gate",
+      "count": 1
+    },
+    {
+      "name": "Marauding Blight-Priest",
+      "count": 1
+    },
+    {
+      "name": "Moment of Craving",
+      "count": 1
+    },
+    {
+      "name": "Murder",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Pristine Talisman",
+      "count": 1
+    },
+    {
+      "name": "Radiant Fountain",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 1
+    },
+    {
+      "name": "Revive the Shire",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Sanguine Indulgence",
+      "count": 1
+    },
+    {
+      "name": "Sheltering Word",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Social Climber",
+      "count": 1
+    },
+    {
+      "name": "Spark Reaper",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 9
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Tanglebloom",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    },
+    {
+      "name": "Thriving Grove",
+      "count": 1
+    },
+    {
+      "name": "Thriving Moor",
+      "count": 1
+    },
+    {
+      "name": "Tithing Blade",
+      "count": 1
+    },
+    {
+      "name": "Urborg Repossession",
+      "count": 1
+    },
+    {
+      "name": "Vampire Envoy",
+      "count": 1
+    },
+    {
+      "name": "Vampire Neonate",
+      "count": 1
+    },
+    {
+      "name": "Vicious Rumors",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Weather the Storm",
+      "count": 1
+    },
+    {
+      "name": "Wellwisher",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Wilt",
+      "count": 1
+    },
+    {
+      "name": "Witherbloom Campus",
+      "count": 1
+    },
+    {
+      "name": "Witherbloom Pledgemage",
+      "count": 1
+    },
+    {
+      "name": "Woodland Chasm",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Dina, Soul Steeper",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Altezio"
+  ],
+  "hash": "918dd3997bf19b0e",
+  "viewCount": 1042,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "B": 44,
+      "G": 23
+    },
+    "sourceCounts": {
+      "C": 3,
+      "G": 17,
+      "B": 15
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 10
+      },
+      {
+        "name": "Swamp",
+        "count": 9
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 82,
+      "totalCardCount": 82,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Cirith Ungol Patrol"
+}

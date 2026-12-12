@@ -1,0 +1,246 @@
+{
+  "id": "mtgtop8-91256-893066",
+  "format": "legacy",
+  "name": "Beseech the Storm",
+  "archetype": "Beseech the Storm",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Badlands",
+    "Beseech the Mirror",
+    "Bloodstained Mire",
+    "Boomerang Basics",
+    "Boseiju, Who Endures",
+    "Burning Wish",
+    "Carpet of Flowers",
+    "Chrome Mox",
+    "Dark Ritual",
+    "Echo of Eons",
+    "Empty the Warrens",
+    "Gaea's Will",
+    "Gamble",
+    "Giant's Boulder",
+    "Haywire Mite",
+    "Hexing Squelcher",
+    "Lion's Eye Diamond",
+    "Lotus Petal",
+    "Mox Opal",
+    "Peer into the Abyss",
+    "Raucous Theater",
+    "Runehorn Hellkite",
+    "Scalding Tarn",
+    "Song of Creation",
+    "Taiga",
+    "Tendrils of Agony",
+    "Thoughtseize",
+    "Underground Sea",
+    "Urza's Saga",
+    "Veil of Summer",
+    "Verdant Catacombs"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91256&d=893066&f=LE",
+  "mainboard": [
+    {
+      "name": "Badlands",
+      "count": 1
+    },
+    {
+      "name": "Beseech the Mirror",
+      "count": 3
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 1
+    },
+    {
+      "name": "Burning Wish",
+      "count": 4
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 4
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 4
+    },
+    {
+      "name": "Echo of Eons",
+      "count": 3
+    },
+    {
+      "name": "Gaea's Will",
+      "count": 1
+    },
+    {
+      "name": "Gamble",
+      "count": 4
+    },
+    {
+      "name": "Giant's Boulder",
+      "count": 4
+    },
+    {
+      "name": "Hexing Squelcher",
+      "count": 4
+    },
+    {
+      "name": "Lion's Eye Diamond",
+      "count": 4
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Mox Opal",
+      "count": 4
+    },
+    {
+      "name": "Raucous Theater",
+      "count": 1
+    },
+    {
+      "name": "Runehorn Hellkite",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Song of Creation",
+      "count": 1
+    },
+    {
+      "name": "Taiga",
+      "count": 1
+    },
+    {
+      "name": "Tendrils of Agony",
+      "count": 1
+    },
+    {
+      "name": "Underground Sea",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 4
+    },
+    {
+      "name": "Veil of Summer",
+      "count": 2
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Beseech the Mirror",
+      "count": 1
+    },
+    {
+      "name": "Boomerang Basics",
+      "count": 4
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 2
+    },
+    {
+      "name": "Carpet of Flowers",
+      "count": 2
+    },
+    {
+      "name": "Echo of Eons",
+      "count": 1
+    },
+    {
+      "name": "Empty the Warrens",
+      "count": 1
+    },
+    {
+      "name": "Haywire Mite",
+      "count": 1
+    },
+    {
+      "name": "Peer into the Abyss",
+      "count": 1
+    },
+    {
+      "name": "Tendrils of Agony",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "4085fbca6c128fbf",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 15,
+      "R": 14,
+      "U": 7,
+      "G": 3
+    },
+    "sourceCounts": {
+      "B": 3,
+      "R": 3,
+      "G": 1,
+      "U": 1,
+      "C": 4
+    },
+    "landCount": 12,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Urza's Saga",
+        "count": 4
+      },
+      {
+        "name": "Verdant Catacombs",
+        "count": 2
+      },
+      {
+        "name": "Badlands",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Echo of Eons"
+}

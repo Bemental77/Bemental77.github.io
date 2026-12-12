@@ -1,0 +1,237 @@
+{
+  "id": "mtgtop8-91111-891958",
+  "format": "standard",
+  "name": "4c Elementals",
+  "archetype": "4c Elementals",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ashling, Rekindled",
+    "Avengers Disassembled",
+    "Beza, the Bounding Spring",
+    "Bounce Off",
+    "Breeding Pool",
+    "Broadside Barrage",
+    "Burst Lightning",
+    "Cavern of Souls",
+    "Cori Mountain Monastery",
+    "Deceit",
+    "Disdainful Stroke",
+    "Flamebraider",
+    "Ill-Timed Explosion",
+    "Island",
+    "Negate",
+    "Pit of Offerings",
+    "Pyroclasm",
+    "Quantum Riddler",
+    "Roaming Throne",
+    "Sear",
+    "Secluded Courtyard",
+    "Spell Pierce",
+    "Spirebluff Canal",
+    "Starting Town",
+    "Steam Vents",
+    "Sunderflock",
+    "Thundering Falls",
+    "Vibrance",
+    "Winternight Stories",
+    "Wistfulness"
+  ],
+  "event": "The Hobbit Seasonal @ OTABAPA (Lviv, Ukraine)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91111&d=891958&f=ST",
+  "mainboard": [
+    {
+      "name": "Ashling, Rekindled",
+      "count": 4
+    },
+    {
+      "name": "Bounce Off",
+      "count": 2
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 2
+    },
+    {
+      "name": "Broadside Barrage",
+      "count": 1
+    },
+    {
+      "name": "Burst Lightning",
+      "count": 4
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 4
+    },
+    {
+      "name": "Cori Mountain Monastery",
+      "count": 1
+    },
+    {
+      "name": "Deceit",
+      "count": 3
+    },
+    {
+      "name": "Flamebraider",
+      "count": 4
+    },
+    {
+      "name": "Ill-Timed Explosion",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Pit of Offerings",
+      "count": 1
+    },
+    {
+      "name": "Roaming Throne",
+      "count": 3
+    },
+    {
+      "name": "Secluded Courtyard",
+      "count": 4
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 3
+    },
+    {
+      "name": "Starting Town",
+      "count": 3
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Sunderflock",
+      "count": 3
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Vibrance",
+      "count": 4
+    },
+    {
+      "name": "Winternight Stories",
+      "count": 2
+    },
+    {
+      "name": "Wistfulness",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Avengers Disassembled",
+      "count": 1
+    },
+    {
+      "name": "Beza, the Bounding Spring",
+      "count": 2
+    },
+    {
+      "name": "Deceit",
+      "count": 1
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 2
+    },
+    {
+      "name": "Ill-Timed Explosion",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 2
+    },
+    {
+      "name": "Pyroclasm",
+      "count": 1
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 2
+    },
+    {
+      "name": "Sear",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Sunderflock",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "fc8ca11df5a23775",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 22,
+      "U": 26,
+      "B": 6,
+      "G": 16
+    },
+    "sourceCounts": {
+      "G": 2,
+      "U": 12,
+      "R": 9
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Cavern of Souls",
+        "count": 4
+      },
+      {
+        "name": "Secluded Courtyard",
+        "count": 4
+      },
+      {
+        "name": "Steam Vents",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Sunderflock"
+}

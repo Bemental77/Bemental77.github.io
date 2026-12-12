@@ -1,0 +1,172 @@
+{
+  "id": "mtgtop8-91311-893477",
+  "format": "legacy",
+  "name": "Dragon Stompy",
+  "archetype": "Dragon Stompy",
+  "colors": [
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Tomb",
+    "Broadside Bombardiers",
+    "Caves of Chaos Adventurer",
+    "Chalice of the Void",
+    "Chrome Mox",
+    "City of Traitors",
+    "Dead / Gone",
+    "Disruptor Flute",
+    "Fable of the Mirror-Breaker",
+    "Fiery Confluence",
+    "Fury",
+    "Leyline of the Void",
+    "Magus of the Moon",
+    "Mountain",
+    "Null Rod",
+    "Pyrogoyf",
+    "Shatterskull Smashing",
+    "Simian Spirit Guide",
+    "Sundering Eruption",
+    "The One Ring",
+    "Trinisphere"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 8,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91311&d=893477&f=LE",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "Broadside Bombardiers",
+      "count": 4
+    },
+    {
+      "name": "Caves of Chaos Adventurer",
+      "count": 4
+    },
+    {
+      "name": "Chalice of the Void",
+      "count": 4
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 4
+    },
+    {
+      "name": "City of Traitors",
+      "count": 4
+    },
+    {
+      "name": "Fable of the Mirror-Breaker",
+      "count": 4
+    },
+    {
+      "name": "Fury",
+      "count": 4
+    },
+    {
+      "name": "Magus of the Moon",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 4
+    },
+    {
+      "name": "Pyrogoyf",
+      "count": 4
+    },
+    {
+      "name": "Shatterskull Smashing",
+      "count": 4
+    },
+    {
+      "name": "Simian Spirit Guide",
+      "count": 4
+    },
+    {
+      "name": "Sundering Eruption",
+      "count": 4
+    },
+    {
+      "name": "The One Ring",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dead / Gone",
+      "count": 2
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 2
+    },
+    {
+      "name": "Fiery Confluence",
+      "count": 2
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 4
+    },
+    {
+      "name": "Null Rod",
+      "count": 2
+    },
+    {
+      "name": "Trinisphere",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "1050ad68fee8c92d",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 44
+    },
+    "sourceCounts": {
+      "C": 8,
+      "R": 4
+    },
+    "landCount": 12,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "City of Traitors",
+        "count": 4
+      },
+      {
+        "name": "Mountain",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 15,
+      "totalCardCount": 15,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Fury"
+}

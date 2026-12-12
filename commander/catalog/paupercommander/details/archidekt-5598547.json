@@ -1,0 +1,472 @@
+{
+  "id": "archidekt-5598547",
+  "format": "paupercommander",
+  "name": "Gut, True Soul Zelot // Inspiring leader",
+  "archetype": "Gut, True Soul Zelot // Inspiring leader",
+  "colors": [
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancestral Blade",
+    "Anointer Priest",
+    "Arcane Signet",
+    "Barbed Batterfist",
+    "Battle Screech",
+    "Beamtown Beatstick",
+    "Boros Garrison",
+    "Bravado",
+    "Cartouche of Solidarity",
+    "Ceremonial Knife",
+    "Charge of the Mites",
+    "Chromatic Star",
+    "Circuits Act",
+    "Cliffhaven Kitesail",
+    "Clowning Around",
+    "Cobbled Wings",
+    "Commander's Sphere",
+    "Conclave's Blessing",
+    "Cradle of the Accursed",
+    "Dark-Dweller Oracle",
+    "Desperate Sentry",
+    "Doomed Traveler",
+    "Dragon Fodder",
+    "Dwarven Mine",
+    "Empty the Warrens",
+    "Emrakul's Hatcher",
+    "Experimental Synthesizer",
+    "Fire Diamond",
+    "Flayer Husk",
+    "Forbidden Friendship",
+    "Forgotten Cave",
+    "Fortifying Provisions",
+    "Gather the Townsfolk",
+    "Gideon's Sacrifice",
+    "Gnawing Crescendo",
+    "Goblin War Drums",
+    "Goblin War Party",
+    "Gut, True Soul Zealot",
+    "Haunted Fengraf",
+    "Honor the God-Pharaoh",
+    "Hordeling Outburst",
+    "Hunted Witness",
+    "Ichor Wellspring",
+    "Implement of Combustion",
+    "Implement of Improvement",
+    "Impulsive Pilferer",
+    "Inspiring Leader",
+    "Kuldotha Rebirth",
+    "Marble Diamond",
+    "Martyr of Dusk",
+    "Ministrant of Obligation",
+    "Mogg War Marshal",
+    "Molten Birth",
+    "Mountain",
+    "Mycosynth Wellspring",
+    "Myr Sire",
+    "Myrsmith",
+    "Nimblewright Schematic",
+    "Nurturing Presence",
+    "Origin Spellbomb",
+    "Palace Sentinels",
+    "Panic Spellbomb",
+    "Plains",
+    "Prismatic Lens",
+    "Prized Statue",
+    "Prying Blade",
+    "Quarrel's End",
+    "Rally at the Hornburg",
+    "Rapacious One",
+    "Recruitment Drive",
+    "Return Triumphant",
+    "Sacred Cat",
+    "Satyr's Cunning",
+    "Scrapwork Cohort",
+    "Secluded Steppe",
+    "Skyshaper",
+    "Sticky Fingers",
+    "Tabaxi Toucaneers",
+    "Terrarion",
+    "Wind-Scarred Crag"
+  ],
+  "event": "Archidekt",
+  "date": "2025-02-17",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5598547",
+  "mainboard": [
+    {
+      "name": "Ancestral Blade",
+      "count": 1
+    },
+    {
+      "name": "Anointer Priest",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Barbed Batterfist",
+      "count": 1
+    },
+    {
+      "name": "Battle Screech",
+      "count": 1
+    },
+    {
+      "name": "Beamtown Beatstick",
+      "count": 1
+    },
+    {
+      "name": "Boros Garrison",
+      "count": 1
+    },
+    {
+      "name": "Bravado",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Solidarity",
+      "count": 1
+    },
+    {
+      "name": "Ceremonial Knife",
+      "count": 1
+    },
+    {
+      "name": "Charge of the Mites",
+      "count": 1
+    },
+    {
+      "name": "Chromatic Star",
+      "count": 1
+    },
+    {
+      "name": "Circuits Act",
+      "count": 1
+    },
+    {
+      "name": "Cliffhaven Kitesail",
+      "count": 1
+    },
+    {
+      "name": "Clowning Around",
+      "count": 1
+    },
+    {
+      "name": "Cobbled Wings",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Conclave's Blessing",
+      "count": 1
+    },
+    {
+      "name": "Cradle of the Accursed",
+      "count": 1
+    },
+    {
+      "name": "Dark-Dweller Oracle",
+      "count": 1
+    },
+    {
+      "name": "Desperate Sentry",
+      "count": 1
+    },
+    {
+      "name": "Doomed Traveler",
+      "count": 1
+    },
+    {
+      "name": "Dragon Fodder",
+      "count": 1
+    },
+    {
+      "name": "Dwarven Mine",
+      "count": 1
+    },
+    {
+      "name": "Empty the Warrens",
+      "count": 1
+    },
+    {
+      "name": "Emrakul's Hatcher",
+      "count": 1
+    },
+    {
+      "name": "Experimental Synthesizer",
+      "count": 1
+    },
+    {
+      "name": "Fire Diamond",
+      "count": 1
+    },
+    {
+      "name": "Flayer Husk",
+      "count": 1
+    },
+    {
+      "name": "Forbidden Friendship",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Fortifying Provisions",
+      "count": 1
+    },
+    {
+      "name": "Gather the Townsfolk",
+      "count": 1
+    },
+    {
+      "name": "Gideon's Sacrifice",
+      "count": 1
+    },
+    {
+      "name": "Gnawing Crescendo",
+      "count": 1
+    },
+    {
+      "name": "Goblin War Drums",
+      "count": 1
+    },
+    {
+      "name": "Goblin War Party",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Honor the God-Pharaoh",
+      "count": 1
+    },
+    {
+      "name": "Hordeling Outburst",
+      "count": 1
+    },
+    {
+      "name": "Hunted Witness",
+      "count": 1
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Implement of Combustion",
+      "count": 1
+    },
+    {
+      "name": "Implement of Improvement",
+      "count": 1
+    },
+    {
+      "name": "Impulsive Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Kuldotha Rebirth",
+      "count": 1
+    },
+    {
+      "name": "Marble Diamond",
+      "count": 1
+    },
+    {
+      "name": "Martyr of Dusk",
+      "count": 1
+    },
+    {
+      "name": "Ministrant of Obligation",
+      "count": 1
+    },
+    {
+      "name": "Mogg War Marshal",
+      "count": 1
+    },
+    {
+      "name": "Molten Birth",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 11
+    },
+    {
+      "name": "Mycosynth Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Myr Sire",
+      "count": 1
+    },
+    {
+      "name": "Myrsmith",
+      "count": 1
+    },
+    {
+      "name": "Nimblewright Schematic",
+      "count": 1
+    },
+    {
+      "name": "Nurturing Presence",
+      "count": 1
+    },
+    {
+      "name": "Origin Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Palace Sentinels",
+      "count": 1
+    },
+    {
+      "name": "Panic Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 11
+    },
+    {
+      "name": "Prismatic Lens",
+      "count": 1
+    },
+    {
+      "name": "Prized Statue",
+      "count": 1
+    },
+    {
+      "name": "Prying Blade",
+      "count": 1
+    },
+    {
+      "name": "Quarrel's End",
+      "count": 1
+    },
+    {
+      "name": "Rally at the Hornburg",
+      "count": 1
+    },
+    {
+      "name": "Rapacious One",
+      "count": 1
+    },
+    {
+      "name": "Recruitment Drive",
+      "count": 1
+    },
+    {
+      "name": "Return Triumphant",
+      "count": 1
+    },
+    {
+      "name": "Sacred Cat",
+      "count": 1
+    },
+    {
+      "name": "Satyr's Cunning",
+      "count": 1
+    },
+    {
+      "name": "Scrapwork Cohort",
+      "count": 1
+    },
+    {
+      "name": "Secluded Steppe",
+      "count": 1
+    },
+    {
+      "name": "Skyshaper",
+      "count": 1
+    },
+    {
+      "name": "Sticky Fingers",
+      "count": 1
+    },
+    {
+      "name": "Tabaxi Toucaneers",
+      "count": 1
+    },
+    {
+      "name": "Terrarion",
+      "count": 1
+    },
+    {
+      "name": "Wind-Scarred Crag",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Gut, True Soul Zealot",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Leader",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by sparkyabel"
+  ],
+  "hash": "f065bb3bb0938f94",
+  "viewCount": 2498,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 23,
+      "R": 26
+    },
+    "sourceCounts": {
+      "R": 15,
+      "W": 14,
+      "C": 2
+    },
+    "landCount": 29,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 11
+      },
+      {
+        "name": "Plains",
+        "count": 11
+      },
+      {
+        "name": "Boros Garrison",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 78,
+      "totalCardCount": 78,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Rapacious One"
+}

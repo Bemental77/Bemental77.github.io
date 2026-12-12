@@ -1,0 +1,474 @@
+{
+  "id": "archidekt-13596823",
+  "format": "paupercommander",
+  "name": "pEDH Black Waltz",
+  "archetype": "pEDH Black Waltz",
+  "colors": [
+    "B",
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Aphotic Wisps",
+    "Arcane Signet",
+    "Ash Barrens",
+    "Basilisk Gate",
+    "Big Score",
+    "Black Dragon Gate",
+    "Black Mage's Rod",
+    "Black Waltz No. 3",
+    "Bloodfell Caves",
+    "Bojuka Bog",
+    "Cabal Ritual",
+    "Cliffgate",
+    "Command Tower",
+    "Commander's Sphere",
+    "Cornered by Black Mages",
+    "Creeping Bloodsucker",
+    "Dark Ritual",
+    "Darkness",
+    "Demand Answers",
+    "Doom Blade",
+    "Empty the Warrens",
+    "Erebor Flamesmith",
+    "Eternal Thirst",
+    "Eviscerator's Insight",
+    "Evolving Wilds",
+    "Faithless Looting",
+    "Feed the Swarm",
+    "Feign Death",
+    "Fellwar Stone",
+    "Firebrand Archer",
+    "Flame Rift",
+    "Glimpse the Impossible",
+    "Grab the Prize",
+    "Guttersnipe",
+    "Heap Gate",
+    "Ichor Wellspring",
+    "Kaya's Ghostform",
+    "Kessig Flamebreather",
+    "Lightning Bolt",
+    "Lotus Petal",
+    "Mana Geyser",
+    "Mind Stone",
+    "Mirkwood Bats",
+    "Mountain",
+    "Mysidian Elder",
+    "Night's Whisper",
+    "Not Dead After All",
+    "Oliphaunt",
+    "Oubliette",
+    "Path of Ancestry",
+    "Pestilence",
+    "Phyresis",
+    "Pirate's Pillage",
+    "Pyretic Ritual",
+    "Rakdos Carnarium",
+    "Rakdos Guildgate",
+    "Rakdos Signet",
+    "Rapacious Dragon",
+    "Read the Bones",
+    "Reckoner's Bargain",
+    "Renegade Tactics",
+    "Rodeo Pyromancers",
+    "Seething Song",
+    "Seize the Spoils",
+    "Shred Memory",
+    "Snuff Out",
+    "Swamp",
+    "Tainted Strike",
+    "Terminal Agony",
+    "Terminate",
+    "Thermo-Alchemist",
+    "Tramway Station",
+    "Troll of Khazad-dûm",
+    "Undying Evil",
+    "Unexpected Windfall",
+    "Unruly Catapult",
+    "Vampiric Link",
+    "Veinfire Borderpost",
+    "Wayfarer's Bauble"
+  ],
+  "event": "Archidekt",
+  "date": "2026-07-23",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/13596823",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Aphotic Wisps",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Basilisk Gate",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Black Dragon Gate",
+      "count": 1
+    },
+    {
+      "name": "Black Mage's Rod",
+      "count": 1
+    },
+    {
+      "name": "Bloodfell Caves",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Cabal Ritual",
+      "count": 1
+    },
+    {
+      "name": "Cliffgate",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Cornered by Black Mages",
+      "count": 1
+    },
+    {
+      "name": "Creeping Bloodsucker",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Darkness",
+      "count": 1
+    },
+    {
+      "name": "Demand Answers",
+      "count": 1
+    },
+    {
+      "name": "Doom Blade",
+      "count": 1
+    },
+    {
+      "name": "Empty the Warrens",
+      "count": 1
+    },
+    {
+      "name": "Erebor Flamesmith",
+      "count": 1
+    },
+    {
+      "name": "Eternal Thirst",
+      "count": 1
+    },
+    {
+      "name": "Eviscerator's Insight",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Feign Death",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Firebrand Archer",
+      "count": 1
+    },
+    {
+      "name": "Flame Rift",
+      "count": 1
+    },
+    {
+      "name": "Glimpse the Impossible",
+      "count": 1
+    },
+    {
+      "name": "Grab the Prize",
+      "count": 1
+    },
+    {
+      "name": "Guttersnipe",
+      "count": 1
+    },
+    {
+      "name": "Heap Gate",
+      "count": 1
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Kaya's Ghostform",
+      "count": 1
+    },
+    {
+      "name": "Kessig Flamebreather",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mana Geyser",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mirkwood Bats",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 11
+    },
+    {
+      "name": "Mysidian Elder",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Not Dead After All",
+      "count": 1
+    },
+    {
+      "name": "Oliphaunt",
+      "count": 1
+    },
+    {
+      "name": "Oubliette",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Phyresis",
+      "count": 1
+    },
+    {
+      "name": "Pirate's Pillage",
+      "count": 1
+    },
+    {
+      "name": "Pyretic Ritual",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Carnarium",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Signet",
+      "count": 1
+    },
+    {
+      "name": "Rapacious Dragon",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 1
+    },
+    {
+      "name": "Renegade Tactics",
+      "count": 1
+    },
+    {
+      "name": "Rodeo Pyromancers",
+      "count": 1
+    },
+    {
+      "name": "Seething Song",
+      "count": 1
+    },
+    {
+      "name": "Seize the Spoils",
+      "count": 1
+    },
+    {
+      "name": "Shred Memory",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 11
+    },
+    {
+      "name": "Tainted Strike",
+      "count": 1
+    },
+    {
+      "name": "Terminal Agony",
+      "count": 1
+    },
+    {
+      "name": "Terminate",
+      "count": 1
+    },
+    {
+      "name": "Thermo-Alchemist",
+      "count": 1
+    },
+    {
+      "name": "Tramway Station",
+      "count": 1
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 1
+    },
+    {
+      "name": "Undying Evil",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Unruly Catapult",
+      "count": 1
+    },
+    {
+      "name": "Vampiric Link",
+      "count": 1
+    },
+    {
+      "name": "Veinfire Borderpost",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Black Waltz No. 3",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Competitive PDH",
+    "Storm",
+    "by Beaster1212"
+  ],
+  "hash": "e5c33ec4b4d8bab9",
+  "viewCount": 1169,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 31,
+      "B": 33
+    },
+    "sourceCounts": {
+      "C": 2,
+      "B": 16,
+      "R": 15
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 11
+      },
+      {
+        "name": "Swamp",
+        "count": 11
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 79,
+      "totalCardCount": 79,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Oliphaunt"
+}

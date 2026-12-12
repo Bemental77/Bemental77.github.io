@@ -1,0 +1,497 @@
+{
+  "id": "archidekt-4337733",
+  "format": "paupercommander",
+  "name": "Minthara cPDH",
+  "archetype": "Minthara cPDH",
+  "colors": [
+    "B",
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Acrobatic Maneuver",
+    "Anoint with Affliction",
+    "Arcane Signet",
+    "Ash Barrens",
+    "Ashnod's Intervention",
+    "Basilisk Gate",
+    "Benevolent Bodyguard",
+    "Black Dragon Gate",
+    "Blightbelly Rat",
+    "Blood Fountain",
+    "Bojuka Bog",
+    "Bushmeat Poacher",
+    "Carrion Feeder",
+    "Cathar Commando",
+    "Citadel Gate",
+    "Command Tower",
+    "Commander's Sphere",
+    "Crawling Chorus",
+    "Dawnbringer Cleric",
+    "Deadly Dispute",
+    "Dimir House Guard",
+    "Doomed Traveler",
+    "Dusk Legion Zealot",
+    "Ephemerate",
+    "Evolving Wilds",
+    "Goldmire Bridge",
+    "Grim Affliction",
+    "Gulping Scraptrap",
+    "Haunted Fengraf",
+    "Heap Gate",
+    "Indoctrination Attendant",
+    "Infectious Inquiry",
+    "Kaya's Ghostform",
+    "Kor Skyfisher",
+    "Late to Dinner",
+    "Martyr for the Cause",
+    "Mind Stone",
+    "Minthara, Merciless Soul",
+    "Mortuary Mire",
+    "Myr Retriever",
+    "Nefarious Imp",
+    "Nested Shambler",
+    "Night's Whisper",
+    "Nihil Spellbomb",
+    "Obscura Storefront",
+    "Omen of the Dead",
+    "Omen of the Sun",
+    "Orzhov Guildgate",
+    "Orzhov Signet",
+    "Otherworldly Journey",
+    "Peat Bog",
+    "Pegasus Guardian",
+    "Phyrexian Vivisector",
+    "Plains",
+    "Pointed Discussion",
+    "Reckoner's Bargain",
+    "Recommission",
+    "Remote Farm",
+    "Return Triumphant",
+    "Sacred Cat",
+    "Settle Beyond Reality",
+    "Spirited Companion",
+    "Standard Bearer",
+    "Swamp",
+    "Tabaxi Toucaneers",
+    "Tainted Strike",
+    "Terramorphic Expanse",
+    "The Fair Basilica",
+    "Thorn of the Black Rose",
+    "Thraben Inspector",
+    "Unbounded Potential",
+    "Undercity Scrounger",
+    "Undying Malice",
+    "Unearth",
+    "Village Rites",
+    "Viscera Seer",
+    "Vraska's Fall",
+    "Wanderer's Strike",
+    "Wayfarer's Bauble",
+    "Wedding Invitation",
+    "Whisper of the Dross",
+    "Whitemane Lion",
+    "Witch's Cottage",
+    "Your Temple Is Under Attack",
+    "Zhentarim Bandit"
+  ],
+  "event": "Archidekt",
+  "date": "2023-11-04",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4337733",
+  "mainboard": [
+    {
+      "name": "Acrobatic Maneuver",
+      "count": 1
+    },
+    {
+      "name": "Anoint with Affliction",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Ashnod's Intervention",
+      "count": 1
+    },
+    {
+      "name": "Basilisk Gate",
+      "count": 1
+    },
+    {
+      "name": "Benevolent Bodyguard",
+      "count": 1
+    },
+    {
+      "name": "Black Dragon Gate",
+      "count": 1
+    },
+    {
+      "name": "Blightbelly Rat",
+      "count": 1
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bushmeat Poacher",
+      "count": 1
+    },
+    {
+      "name": "Carrion Feeder",
+      "count": 1
+    },
+    {
+      "name": "Cathar Commando",
+      "count": 1
+    },
+    {
+      "name": "Citadel Gate",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Crawling Chorus",
+      "count": 1
+    },
+    {
+      "name": "Dawnbringer Cleric",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Dimir House Guard",
+      "count": 1
+    },
+    {
+      "name": "Doomed Traveler",
+      "count": 1
+    },
+    {
+      "name": "Dusk Legion Zealot",
+      "count": 1
+    },
+    {
+      "name": "Ephemerate",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Goldmire Bridge",
+      "count": 1
+    },
+    {
+      "name": "Grim Affliction",
+      "count": 1
+    },
+    {
+      "name": "Gulping Scraptrap",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Heap Gate",
+      "count": 1
+    },
+    {
+      "name": "Indoctrination Attendant",
+      "count": 1
+    },
+    {
+      "name": "Infectious Inquiry",
+      "count": 1
+    },
+    {
+      "name": "Kaya's Ghostform",
+      "count": 1
+    },
+    {
+      "name": "Kor Skyfisher",
+      "count": 1
+    },
+    {
+      "name": "Late to Dinner",
+      "count": 1
+    },
+    {
+      "name": "Martyr for the Cause",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Myr Retriever",
+      "count": 1
+    },
+    {
+      "name": "Nefarious Imp",
+      "count": 1
+    },
+    {
+      "name": "Nested Shambler",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Obscura Storefront",
+      "count": 1
+    },
+    {
+      "name": "Omen of the Dead",
+      "count": 1
+    },
+    {
+      "name": "Omen of the Sun",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Signet",
+      "count": 1
+    },
+    {
+      "name": "Otherworldly Journey",
+      "count": 1
+    },
+    {
+      "name": "Peat Bog",
+      "count": 1
+    },
+    {
+      "name": "Pegasus Guardian",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Vivisector",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 9
+    },
+    {
+      "name": "Pointed Discussion",
+      "count": 1
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 1
+    },
+    {
+      "name": "Recommission",
+      "count": 1
+    },
+    {
+      "name": "Remote Farm",
+      "count": 1
+    },
+    {
+      "name": "Return Triumphant",
+      "count": 1
+    },
+    {
+      "name": "Sacred Cat",
+      "count": 1
+    },
+    {
+      "name": "Settle Beyond Reality",
+      "count": 1
+    },
+    {
+      "name": "Spirited Companion",
+      "count": 1
+    },
+    {
+      "name": "Standard Bearer",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 8
+    },
+    {
+      "name": "Tabaxi Toucaneers",
+      "count": 1
+    },
+    {
+      "name": "Tainted Strike",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "The Fair Basilica",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 1
+    },
+    {
+      "name": "Unbounded Potential",
+      "count": 1
+    },
+    {
+      "name": "Undercity Scrounger",
+      "count": 1
+    },
+    {
+      "name": "Undying Malice",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Viscera Seer",
+      "count": 1
+    },
+    {
+      "name": "Vraska's Fall",
+      "count": 1
+    },
+    {
+      "name": "Wanderer's Strike",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Wedding Invitation",
+      "count": 1
+    },
+    {
+      "name": "Whisper of the Dross",
+      "count": 1
+    },
+    {
+      "name": "Whitemane Lion",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    },
+    {
+      "name": "Your Temple Is Under Attack",
+      "count": 1
+    },
+    {
+      "name": "Zhentarim Bandit",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Minthara, Merciless Soul",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Wohoo"
+  ],
+  "hash": "58f995266645c5ac",
+  "viewCount": 3369,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 27,
+      "B": 30
+    },
+    "sourceCounts": {
+      "C": 3,
+      "B": 14,
+      "W": 13
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 9
+      },
+      {
+        "name": "Swamp",
+        "count": 8
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 84,
+      "totalCardCount": 84,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Pegasus Guardian"
+}

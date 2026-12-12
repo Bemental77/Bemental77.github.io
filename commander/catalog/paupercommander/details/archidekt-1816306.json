@@ -1,0 +1,469 @@
+{
+  "id": "archidekt-1816306",
+  "format": "paupercommander",
+  "name": "Cantripslinger",
+  "archetype": "Cantripslinger",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Artful Dodge",
+    "Assault Strobe",
+    "Blazing Volley",
+    "Blood Frenzy",
+    "Brainstorm",
+    "Command Tower",
+    "Consider",
+    "Contentious Plan",
+    "Crash Through",
+    "Curate",
+    "Deliberate",
+    "Desert",
+    "Dispel",
+    "Dive Down",
+    "Enter the Enigma",
+    "Expedite",
+    "Experimental Augury",
+    "Faithless Looting",
+    "Fall of the Hammer",
+    "Fists of Flame",
+    "Flame Jab",
+    "Fleeting Distraction",
+    "Fling",
+    "Hidden Strings",
+    "Impulse",
+    "Intervene",
+    "Island",
+    "Izzet Charm",
+    "Keep Safe",
+    "Leap",
+    "Lofty Denial",
+    "Memory Lapse",
+    "Mountain",
+    "Negate",
+    "Obsessive Search",
+    "Opt",
+    "Peek",
+    "Peer Through Depths",
+    "Preordain",
+    "Psychotic Fury",
+    "Quicksand",
+    "Raking Claws",
+    "Reach Through Mists",
+    "Resculpt",
+    "Run Away Together",
+    "Satyr's Cunning",
+    "Scour All Possibilities",
+    "See Beyond",
+    "Serum Visions",
+    "Shadow Rift",
+    "Shell Shield",
+    "Shenanigans",
+    "Shore Up",
+    "Sleight of Hand",
+    "Slip Through Space",
+    "Snap",
+    "Spell Rupture",
+    "Spell Stutter",
+    "Sprite Dragon",
+    "Spy Network",
+    "Startle",
+    "Stern Dismissal",
+    "Sunscorched Desert",
+    "Take the Fall",
+    "Temur Battle Rage",
+    "Thought Scour",
+    "Thrill of Possibility",
+    "Timely Interference",
+    "Treasure Cruise",
+    "Tune the Narrative",
+    "Turn Aside",
+    "Unsummon",
+    "Vapor Snag",
+    "Warlord's Fury",
+    "Winged Words",
+    "Word of Undoing",
+    "You Come to a River",
+    "You See a Guard Approach"
+  ],
+  "event": "Archidekt",
+  "date": "2025-08-31",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/1816306",
+  "mainboard": [
+    {
+      "name": "Artful Dodge",
+      "count": 1
+    },
+    {
+      "name": "Assault Strobe",
+      "count": 1
+    },
+    {
+      "name": "Blazing Volley",
+      "count": 1
+    },
+    {
+      "name": "Blood Frenzy",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Consider",
+      "count": 1
+    },
+    {
+      "name": "Contentious Plan",
+      "count": 1
+    },
+    {
+      "name": "Crash Through",
+      "count": 1
+    },
+    {
+      "name": "Curate",
+      "count": 1
+    },
+    {
+      "name": "Deliberate",
+      "count": 1
+    },
+    {
+      "name": "Desert",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Dive Down",
+      "count": 1
+    },
+    {
+      "name": "Enter the Enigma",
+      "count": 1
+    },
+    {
+      "name": "Expedite",
+      "count": 1
+    },
+    {
+      "name": "Experimental Augury",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Fall of the Hammer",
+      "count": 1
+    },
+    {
+      "name": "Fists of Flame",
+      "count": 1
+    },
+    {
+      "name": "Flame Jab",
+      "count": 1
+    },
+    {
+      "name": "Fleeting Distraction",
+      "count": 1
+    },
+    {
+      "name": "Fling",
+      "count": 1
+    },
+    {
+      "name": "Hidden Strings",
+      "count": 1
+    },
+    {
+      "name": "Impulse",
+      "count": 1
+    },
+    {
+      "name": "Intervene",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 14
+    },
+    {
+      "name": "Izzet Charm",
+      "count": 1
+    },
+    {
+      "name": "Keep Safe",
+      "count": 1
+    },
+    {
+      "name": "Leap",
+      "count": 1
+    },
+    {
+      "name": "Lofty Denial",
+      "count": 1
+    },
+    {
+      "name": "Memory Lapse",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 10
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Obsessive Search",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 1
+    },
+    {
+      "name": "Peek",
+      "count": 1
+    },
+    {
+      "name": "Peer Through Depths",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Psychotic Fury",
+      "count": 1
+    },
+    {
+      "name": "Quicksand",
+      "count": 1
+    },
+    {
+      "name": "Raking Claws",
+      "count": 1
+    },
+    {
+      "name": "Reach Through Mists",
+      "count": 1
+    },
+    {
+      "name": "Resculpt",
+      "count": 1
+    },
+    {
+      "name": "Run Away Together",
+      "count": 1
+    },
+    {
+      "name": "Satyr's Cunning",
+      "count": 1
+    },
+    {
+      "name": "Scour All Possibilities",
+      "count": 1
+    },
+    {
+      "name": "See Beyond",
+      "count": 1
+    },
+    {
+      "name": "Serum Visions",
+      "count": 1
+    },
+    {
+      "name": "Shadow Rift",
+      "count": 1
+    },
+    {
+      "name": "Shell Shield",
+      "count": 1
+    },
+    {
+      "name": "Shenanigans",
+      "count": 1
+    },
+    {
+      "name": "Shore Up",
+      "count": 1
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 1
+    },
+    {
+      "name": "Slip Through Space",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Spell Rupture",
+      "count": 1
+    },
+    {
+      "name": "Spell Stutter",
+      "count": 1
+    },
+    {
+      "name": "Spy Network",
+      "count": 1
+    },
+    {
+      "name": "Startle",
+      "count": 1
+    },
+    {
+      "name": "Stern Dismissal",
+      "count": 1
+    },
+    {
+      "name": "Sunscorched Desert",
+      "count": 1
+    },
+    {
+      "name": "Take the Fall",
+      "count": 1
+    },
+    {
+      "name": "Temur Battle Rage",
+      "count": 1
+    },
+    {
+      "name": "Thought Scour",
+      "count": 1
+    },
+    {
+      "name": "Thrill of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Timely Interference",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Tune the Narrative",
+      "count": 1
+    },
+    {
+      "name": "Turn Aside",
+      "count": 1
+    },
+    {
+      "name": "Unsummon",
+      "count": 1
+    },
+    {
+      "name": "Vapor Snag",
+      "count": 1
+    },
+    {
+      "name": "Warlord's Fury",
+      "count": 1
+    },
+    {
+      "name": "Winged Words",
+      "count": 1
+    },
+    {
+      "name": "Word of Undoing",
+      "count": 1
+    },
+    {
+      "name": "You Come to a River",
+      "count": 1
+    },
+    {
+      "name": "You See a Guard Approach",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Sprite Dragon",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "+1/+1 Counters",
+    "Budget",
+    "Cantrips",
+    "Casual",
+    "Commander Matters",
+    "Spellslinger",
+    "Voltron",
+    "by Jho_on"
+  ],
+  "hash": "9e29e777ebdfac15",
+  "viewCount": 1448,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 54,
+      "R": 18
+    },
+    "sourceCounts": {
+      "C": 3,
+      "U": 14,
+      "R": 10
+    },
+    "landCount": 28,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 14
+      },
+      {
+        "name": "Mountain",
+        "count": 10
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 77,
+      "totalCardCount": 77,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

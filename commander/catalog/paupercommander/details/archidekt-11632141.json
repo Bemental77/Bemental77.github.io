@@ -1,0 +1,446 @@
+{
+  "id": "archidekt-11632141",
+  "format": "paupercommander",
+  "name": "Good Boy <3",
+  "archetype": "Good Boy <3",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Accelerate",
+    "Arcane Denial",
+    "Arcane Signet",
+    "Arcum's Astrolabe",
+    "Ash Barrens",
+    "Assault Strobe",
+    "Big Score",
+    "Bitter Reunion",
+    "Bloodwater Entity",
+    "Burning Prophet",
+    "Cloak of Feathers",
+    "Command Tower",
+    "Cosmotronic Wave",
+    "Crimson Wisps",
+    "Dangerous Wager",
+    "Daze",
+    "Desperate Ritual",
+    "Dive Down",
+    "Enter the Enigma",
+    "Expedite",
+    "Faithless Looting",
+    "Fellwar Stone",
+    "Fire",
+    "Firebrand Archer",
+    "Fling",
+    "Frantic Search",
+    "Ghitu Amplifier",
+    "Gitaxian Probe",
+    "Goblin Electromancer",
+    "Grapeshot",
+    "Gush",
+    "Gut Shot",
+    "Guttersnipe",
+    "Hazardous Blast",
+    "High Tide",
+    "Izzet Boilerworks",
+    "Izzet Charm",
+    "Jhessian Thief",
+    "Kessig Flamebreather",
+    "Khenra Spellspear",
+    "Lava Dart",
+    "Leap",
+    "Lightning Bolt",
+    "Lotus Petal",
+    "Mizzium Skin",
+    "Molten Tributary",
+    "Monastery Swiftspear",
+    "Muddle the Mixture",
+    "Mystic Sanctuary",
+    "Pentad Prism",
+    "Ponder",
+    "Preordain",
+    "Prismari Campus",
+    "Psychotic Fury",
+    "Pyretic Ritual",
+    "Reality Ripple",
+    "Reckless Charge",
+    "Seething Song",
+    "Shadow Rift",
+    "Shore Up",
+    "Slip Through Space",
+    "Snap",
+    "Snapback",
+    "Snow-Covered Island",
+    "Snow-Covered Mountain",
+    "Soul's Fire",
+    "Sulfurous Blast",
+    "Tolarian Terror",
+    "Treasure Cruise",
+    "Unexpected Windfall",
+    "Volatile Fjord",
+    "Wayfarer's Bauble",
+    "You See a Guard Approach"
+  ],
+  "event": "Archidekt",
+  "date": "2026-05-21",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/11632141",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Accelerate",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Arcum's Astrolabe",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Assault Strobe",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Bitter Reunion",
+      "count": 1
+    },
+    {
+      "name": "Bloodwater Entity",
+      "count": 1
+    },
+    {
+      "name": "Burning Prophet",
+      "count": 1
+    },
+    {
+      "name": "Cloak of Feathers",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Cosmotronic Wave",
+      "count": 1
+    },
+    {
+      "name": "Crimson Wisps",
+      "count": 1
+    },
+    {
+      "name": "Dangerous Wager",
+      "count": 1
+    },
+    {
+      "name": "Daze",
+      "count": 1
+    },
+    {
+      "name": "Desperate Ritual",
+      "count": 1
+    },
+    {
+      "name": "Dive Down",
+      "count": 1
+    },
+    {
+      "name": "Enter the Enigma",
+      "count": 1
+    },
+    {
+      "name": "Expedite",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Fire",
+      "count": 1
+    },
+    {
+      "name": "Firebrand Archer",
+      "count": 1
+    },
+    {
+      "name": "Fling",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Ghitu Amplifier",
+      "count": 1
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Goblin Electromancer",
+      "count": 1
+    },
+    {
+      "name": "Grapeshot",
+      "count": 1
+    },
+    {
+      "name": "Gush",
+      "count": 1
+    },
+    {
+      "name": "Gut Shot",
+      "count": 1
+    },
+    {
+      "name": "Guttersnipe",
+      "count": 1
+    },
+    {
+      "name": "Hazardous Blast",
+      "count": 1
+    },
+    {
+      "name": "High Tide",
+      "count": 1
+    },
+    {
+      "name": "Izzet Boilerworks",
+      "count": 1
+    },
+    {
+      "name": "Izzet Charm",
+      "count": 1
+    },
+    {
+      "name": "Jhessian Thief",
+      "count": 1
+    },
+    {
+      "name": "Kessig Flamebreather",
+      "count": 1
+    },
+    {
+      "name": "Lava Dart",
+      "count": 1
+    },
+    {
+      "name": "Leap",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mizzium Skin",
+      "count": 1
+    },
+    {
+      "name": "Molten Tributary",
+      "count": 1
+    },
+    {
+      "name": "Monastery Swiftspear",
+      "count": 1
+    },
+    {
+      "name": "Muddle the Mixture",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Pentad Prism",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Prismari Campus",
+      "count": 1
+    },
+    {
+      "name": "Psychotic Fury",
+      "count": 1
+    },
+    {
+      "name": "Pyretic Ritual",
+      "count": 1
+    },
+    {
+      "name": "Reality Ripple",
+      "count": 1
+    },
+    {
+      "name": "Reckless Charge",
+      "count": 1
+    },
+    {
+      "name": "Seething Song",
+      "count": 1
+    },
+    {
+      "name": "Shadow Rift",
+      "count": 1
+    },
+    {
+      "name": "Shore Up",
+      "count": 1
+    },
+    {
+      "name": "Slip Through Space",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Snapback",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 14
+    },
+    {
+      "name": "Snow-Covered Mountain",
+      "count": 14
+    },
+    {
+      "name": "Soul's Fire",
+      "count": 1
+    },
+    {
+      "name": "Sulfurous Blast",
+      "count": 1
+    },
+    {
+      "name": "Tolarian Terror",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Volatile Fjord",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "You See a Guard Approach",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Khenra Spellspear",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Aggro",
+    "Cantrips",
+    "Prowess",
+    "Spellslinger",
+    "by Ilzairyn"
+  ],
+  "hash": "9fa20c071cc67be8",
+  "viewCount": 998,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 36,
+      "U": 29
+    },
+    "sourceCounts": {
+      "C": 1,
+      "R": 18,
+      "U": 19
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Island",
+        "count": 14
+      },
+      {
+        "name": "Snow-Covered Mountain",
+        "count": 14
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 73,
+      "totalCardCount": 73,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

@@ -1,0 +1,260 @@
+{
+  "id": "mtgtop8-91409-894248",
+  "format": "modern",
+  "name": "Creativity",
+  "archetype": "Creativity",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Archon of Cruelty",
+    "Arid Mesa",
+    "Blood Crypt",
+    "Bloodstained Mire",
+    "Boseiju, Who Endures",
+    "Brotherhood's End",
+    "Commercial District",
+    "Consign to Memory",
+    "Dwarven Mine",
+    "Elegant Parlor",
+    "Fable of the Mirror-Breaker",
+    "Forest",
+    "Galvanic Discharge",
+    "High Noon",
+    "Indomitable Creativity",
+    "Jetmir's Garden",
+    "Kaya's Guile",
+    "Leyline Binding",
+    "Mountain",
+    "Mystical Dispute",
+    "Pawpatch Formation",
+    "Plains",
+    "Prismatic Ending",
+    "Raph & Mikey, Troublemakers",
+    "Sacred Foundry",
+    "Scalding Tarn",
+    "Steam Vents",
+    "Stomping Ground",
+    "Surgical Extraction",
+    "Teferi, Time Raveler",
+    "Thundering Falls",
+    "Valgavoth, Terror Eater",
+    "Veil of Summer",
+    "Wooded Foothills",
+    "Wrenn and Six",
+    "Xander's Lounge"
+  ],
+  "event": "MTGO Challenge 96",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91409&d=894248&f=MO",
+  "mainboard": [
+    {
+      "name": "Archon of Cruelty",
+      "count": 1
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 4
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 2
+    },
+    {
+      "name": "Commercial District",
+      "count": 1
+    },
+    {
+      "name": "Dwarven Mine",
+      "count": 3
+    },
+    {
+      "name": "Elegant Parlor",
+      "count": 1
+    },
+    {
+      "name": "Fable of the Mirror-Breaker",
+      "count": 4
+    },
+    {
+      "name": "Galvanic Discharge",
+      "count": 4
+    },
+    {
+      "name": "High Noon",
+      "count": 2
+    },
+    {
+      "name": "Indomitable Creativity",
+      "count": 4
+    },
+    {
+      "name": "Jetmir's Garden",
+      "count": 1
+    },
+    {
+      "name": "Kaya's Guile",
+      "count": 1
+    },
+    {
+      "name": "Leyline Binding",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 2
+    },
+    {
+      "name": "Pawpatch Formation",
+      "count": 3
+    },
+    {
+      "name": "Prismatic Ending",
+      "count": 2
+    },
+    {
+      "name": "Raph & Mikey, Troublemakers",
+      "count": 1
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Steam Vents",
+      "count": 1
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 1
+    },
+    {
+      "name": "Teferi, Time Raveler",
+      "count": 4
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Valgavoth, Terror Eater",
+      "count": 1
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 4
+    },
+    {
+      "name": "Wrenn and Six",
+      "count": 4
+    },
+    {
+      "name": "Xander's Lounge",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 3
+    },
+    {
+      "name": "Brotherhood's End",
+      "count": 2
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 1
+    },
+    {
+      "name": "Veil of Summer",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "2f145c106831c86a",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 6,
+      "R": 26,
+      "W": 13,
+      "G": 9,
+      "U": 4
+    },
+    "sourceCounts": {
+      "B": 1,
+      "R": 12,
+      "G": 2,
+      "W": 2,
+      "U": 2
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Arid Mesa",
+        "count": 4
+      },
+      {
+        "name": "Wooded Foothills",
+        "count": 4
+      },
+      {
+        "name": "Dwarven Mine",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 28,
+      "totalCardCount": 28,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Valgavoth, Terror Eater"
+}

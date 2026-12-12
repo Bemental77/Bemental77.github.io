@@ -1,0 +1,179 @@
+{
+  "id": "mtgtop8-85038-845953",
+  "format": "standard",
+  "name": "Mono Blue Aggro",
+  "archetype": "Mono Blue Aggro",
+  "colors": [
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Agna Qel'a",
+    "Annul",
+    "Boomerang Basics",
+    "Elusive Otter",
+    "Enter the Enigma",
+    "Get Out",
+    "Great Hall of the Biblioplex",
+    "Into the Flood Maw",
+    "Island",
+    "Kaito, Cunning Infiltrator",
+    "Lavaspur Boots",
+    "Opt",
+    "Quantum Riddler",
+    "Soul-Guide Lantern",
+    "Spell Pierce",
+    "Spell Snare",
+    "Spider-Sense",
+    "Stormchaser's Talent",
+    "The Legend of Kuruk",
+    "Tiger-Seal",
+    "Unable to Scream",
+    "Unending Whisper"
+  ],
+  "event": "Secrets of Strixhaven Store Championship @ Sendai (Japan)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=85038&d=845953&f=ST",
+  "mainboard": [
+    {
+      "name": "Agna Qel'a",
+      "count": 1
+    },
+    {
+      "name": "Boomerang Basics",
+      "count": 4
+    },
+    {
+      "name": "Elusive Otter",
+      "count": 4
+    },
+    {
+      "name": "Enter the Enigma",
+      "count": 4
+    },
+    {
+      "name": "Great Hall of the Biblioplex",
+      "count": 4
+    },
+    {
+      "name": "Into the Flood Maw",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 15
+    },
+    {
+      "name": "Lavaspur Boots",
+      "count": 4
+    },
+    {
+      "name": "Opt",
+      "count": 4
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 4
+    },
+    {
+      "name": "Stormchaser's Talent",
+      "count": 4
+    },
+    {
+      "name": "Tiger-Seal",
+      "count": 4
+    },
+    {
+      "name": "Unending Whisper",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 2
+    },
+    {
+      "name": "Get Out",
+      "count": 1
+    },
+    {
+      "name": "Kaito, Cunning Infiltrator",
+      "count": 2
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "Spider-Sense",
+      "count": 2
+    },
+    {
+      "name": "The Legend of Kuruk",
+      "count": 1
+    },
+    {
+      "name": "Unable to Scream",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "81c005e770d137ea",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 40,
+      "G": 4
+    },
+    "sourceCounts": {
+      "U": 16
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 15
+      },
+      {
+        "name": "Great Hall of the Biblioplex",
+        "count": 4
+      },
+      {
+        "name": "Agna Qel'a",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 13,
+      "totalCardCount": 13,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Quantum Riddler"
+}

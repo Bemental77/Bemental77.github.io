@@ -1,0 +1,452 @@
+{
+  "id": "archidekt-4423499",
+  "format": "paupercommander",
+  "name": "Pauper Commander: Jalira's Magic Trick",
+  "archetype": "Pauper Commander: Jalira's Magic Trick",
+  "colors": [
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abstruse Interference",
+    "Accomplished Automaton",
+    "Arcane Signet",
+    "Ash Barrens",
+    "Assimilate Essence",
+    "Brainstorm",
+    "Callous Dismissal",
+    "Chilling Trap",
+    "Command Tower",
+    "Commander's Sphere",
+    "Crush Dissent",
+    "Decanter of Endless Water",
+    "Deep-Sea Terror",
+    "Dive Down",
+    "Dream's Grip",
+    "Eldrazi Devastator",
+    "Enlightened Maniac",
+    "Evolving Wilds",
+    "Expendable Lackey",
+    "Eyes of Gitaxias",
+    "Flayer Husk",
+    "Flip the Switch",
+    "Golem Foundry",
+    "Halimar Depths",
+    "Hard Evidence",
+    "Hexplate Golem",
+    "Hidden Strings",
+    "Honored Heirloom",
+    "Incubator Drone",
+    "Infuse",
+    "Iron League Steed",
+    "Island",
+    "Jalira, Master Polymorphist",
+    "Jolt",
+    "Lonely Sandbar",
+    "Manalith",
+    "Marut",
+    "Myr Sire",
+    "Mystic Sanctuary",
+    "Navigator's Compass",
+    "Nimblewright Schematic",
+    "Ojutai's Summons",
+    "Opt",
+    "Ornithopter of Paradise",
+    "Path of Ancestry",
+    "Prophet of the Peak",
+    "Psychic Puppetry",
+    "Quicksand",
+    "Ravenform",
+    "Refocus",
+    "Resculpt",
+    "Revenge of the Drowned",
+    "Rise of Eagles",
+    "Searchlight Companion",
+    "Shore Up",
+    "Sickleslicer",
+    "Silver Myr",
+    "Sisay's Ring",
+    "Skaab Goliath",
+    "Skinwing",
+    "Skyline Cascade",
+    "Startle",
+    "Stream of Unconsciousness",
+    "Sword Coast Serpent",
+    "Terminal Moraine",
+    "Terramorphic Expanse",
+    "The Surgical Bay",
+    "Tidal Bore",
+    "Tidal Wave",
+    "Toils of Night and Day",
+    "Tolarian Terror",
+    "Twiddle",
+    "Twitch",
+    "Ulamog's Crusher",
+    "Warped Landscape",
+    "You See a Guard Approach"
+  ],
+  "event": "Archidekt",
+  "date": "2023-10-23",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4423499",
+  "mainboard": [
+    {
+      "name": "Abstruse Interference",
+      "count": 1
+    },
+    {
+      "name": "Accomplished Automaton",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Assimilate Essence",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Callous Dismissal",
+      "count": 1
+    },
+    {
+      "name": "Chilling Trap",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Crush Dissent",
+      "count": 1
+    },
+    {
+      "name": "Decanter of Endless Water",
+      "count": 1
+    },
+    {
+      "name": "Deep-Sea Terror",
+      "count": 1
+    },
+    {
+      "name": "Dive Down",
+      "count": 1
+    },
+    {
+      "name": "Dream's Grip",
+      "count": 1
+    },
+    {
+      "name": "Eldrazi Devastator",
+      "count": 1
+    },
+    {
+      "name": "Enlightened Maniac",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Expendable Lackey",
+      "count": 1
+    },
+    {
+      "name": "Eyes of Gitaxias",
+      "count": 1
+    },
+    {
+      "name": "Flayer Husk",
+      "count": 1
+    },
+    {
+      "name": "Flip the Switch",
+      "count": 1
+    },
+    {
+      "name": "Golem Foundry",
+      "count": 1
+    },
+    {
+      "name": "Halimar Depths",
+      "count": 1
+    },
+    {
+      "name": "Hard Evidence",
+      "count": 1
+    },
+    {
+      "name": "Hexplate Golem",
+      "count": 1
+    },
+    {
+      "name": "Hidden Strings",
+      "count": 1
+    },
+    {
+      "name": "Honored Heirloom",
+      "count": 1
+    },
+    {
+      "name": "Incubator Drone",
+      "count": 1
+    },
+    {
+      "name": "Infuse",
+      "count": 1
+    },
+    {
+      "name": "Iron League Steed",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 25
+    },
+    {
+      "name": "Jolt",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Manalith",
+      "count": 1
+    },
+    {
+      "name": "Marut",
+      "count": 1
+    },
+    {
+      "name": "Myr Sire",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Navigator's Compass",
+      "count": 1
+    },
+    {
+      "name": "Nimblewright Schematic",
+      "count": 1
+    },
+    {
+      "name": "Ojutai's Summons",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Prophet of the Peak",
+      "count": 1
+    },
+    {
+      "name": "Psychic Puppetry",
+      "count": 1
+    },
+    {
+      "name": "Quicksand",
+      "count": 1
+    },
+    {
+      "name": "Ravenform",
+      "count": 1
+    },
+    {
+      "name": "Refocus",
+      "count": 1
+    },
+    {
+      "name": "Resculpt",
+      "count": 1
+    },
+    {
+      "name": "Revenge of the Drowned",
+      "count": 1
+    },
+    {
+      "name": "Rise of Eagles",
+      "count": 1
+    },
+    {
+      "name": "Searchlight Companion",
+      "count": 1
+    },
+    {
+      "name": "Shore Up",
+      "count": 1
+    },
+    {
+      "name": "Sickleslicer",
+      "count": 1
+    },
+    {
+      "name": "Silver Myr",
+      "count": 1
+    },
+    {
+      "name": "Sisay's Ring",
+      "count": 1
+    },
+    {
+      "name": "Skaab Goliath",
+      "count": 1
+    },
+    {
+      "name": "Skinwing",
+      "count": 1
+    },
+    {
+      "name": "Skyline Cascade",
+      "count": 1
+    },
+    {
+      "name": "Startle",
+      "count": 1
+    },
+    {
+      "name": "Stream of Unconsciousness",
+      "count": 1
+    },
+    {
+      "name": "Sword Coast Serpent",
+      "count": 1
+    },
+    {
+      "name": "Terminal Moraine",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "The Surgical Bay",
+      "count": 1
+    },
+    {
+      "name": "Tidal Bore",
+      "count": 1
+    },
+    {
+      "name": "Tidal Wave",
+      "count": 1
+    },
+    {
+      "name": "Toils of Night and Day",
+      "count": 1
+    },
+    {
+      "name": "Tolarian Terror",
+      "count": 1
+    },
+    {
+      "name": "Twiddle",
+      "count": 1
+    },
+    {
+      "name": "Twitch",
+      "count": 1
+    },
+    {
+      "name": "Ulamog's Crusher",
+      "count": 1
+    },
+    {
+      "name": "Warped Landscape",
+      "count": 1
+    },
+    {
+      "name": "You See a Guard Approach",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Jalira, Master Polymorphist",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Artifacts",
+    "Big Mana",
+    "Budget",
+    "Polymorph",
+    "by Dorkness_Unleashed"
+  ],
+  "hash": "a76f009bd2dc71f3",
+  "viewCount": 1094,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 43
+    },
+    "sourceCounts": {
+      "C": 4,
+      "U": 30
+    },
+    "landCount": 38,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 25
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 75,
+      "totalCardCount": 75,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Eldrazi Devastator"
+}

@@ -1,0 +1,180 @@
+{
+  "id": "mtgtop8-91652-896007",
+  "format": "pauper",
+  "name": "Izzet Skred",
+  "archetype": "Izzet Skred",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Augur of Bolas",
+    "Brainstorm",
+    "Breath Weapon",
+    "Counterspell",
+    "Crimson Fleet Commodore",
+    "Envelop",
+    "Hydroblast",
+    "Lórien Revealed",
+    "Murmuring Mystic",
+    "Perilous Landscape",
+    "Plunder the Trollshaws",
+    "Ponder",
+    "Pyroblast",
+    "Relic of Progenitus",
+    "Skred",
+    "Snow-Covered Island",
+    "Snow-Covered Mountain",
+    "Spell Pierce",
+    "Suplex",
+    "Vandalblast",
+    "Volatile Fjord"
+  ],
+  "event": "Stilyok x Koncekhod @ Endstep",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91652&d=896007&f=PAU",
+  "mainboard": [
+    {
+      "name": "Augur of Bolas",
+      "count": 4
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Breath Weapon",
+      "count": 2
+    },
+    {
+      "name": "Counterspell",
+      "count": 4
+    },
+    {
+      "name": "Crimson Fleet Commodore",
+      "count": 3
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 4
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 3
+    },
+    {
+      "name": "Perilous Landscape",
+      "count": 3
+    },
+    {
+      "name": "Plunder the Trollshaws",
+      "count": 4
+    },
+    {
+      "name": "Ponder",
+      "count": 2
+    },
+    {
+      "name": "Skred",
+      "count": 4
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 8
+    },
+    {
+      "name": "Snow-Covered Mountain",
+      "count": 3
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 4
+    },
+    {
+      "name": "Suplex",
+      "count": 4
+    },
+    {
+      "name": "Volatile Fjord",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Breath Weapon",
+      "count": 1
+    },
+    {
+      "name": "Envelop",
+      "count": 1
+    },
+    {
+      "name": "Hydroblast",
+      "count": 4
+    },
+    {
+      "name": "Pyroblast",
+      "count": 4
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 2
+    },
+    {
+      "name": "Vandalblast",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "bedc3fb2b01a24e7",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 37,
+      "R": 13
+    },
+    "sourceCounts": {
+      "C": 3,
+      "U": 12,
+      "R": 7
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Island",
+        "count": 8
+      },
+      {
+        "name": "Volatile Fjord",
+        "count": 4
+      },
+      {
+        "name": "Perilous Landscape",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 16,
+      "totalCardCount": 16,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lórien Revealed"
+}

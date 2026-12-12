@@ -1,0 +1,207 @@
+{
+  "id": "mtgtop8-91677-896308",
+  "format": "modern",
+  "name": "Hollow One",
+  "archetype": "Hollow One",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arena of Glory",
+    "Arid Mesa",
+    "Blazing Rootwalla",
+    "Bloodstained Mire",
+    "Burning Inquiry",
+    "Detective's Phoenix",
+    "Elegant Parlor",
+    "Erode",
+    "Faithless Looting",
+    "Hardened Academic",
+    "Hollow One",
+    "Lightning Bolt",
+    "Marauding Mako",
+    "Meltdown",
+    "Mountain",
+    "Obsidian Charmaw",
+    "Ox of Agonas",
+    "Practiced Offense",
+    "Prismatic Ending",
+    "Sacred Foundry",
+    "Scalding Tarn",
+    "Soul-Guide Lantern",
+    "Street Wraith",
+    "Surgical Extraction",
+    "Vengevine",
+    "Vexing Bauble",
+    "Wear / Tear"
+  ],
+  "event": "Ottawa 2026-27 Round 1 Regional Championship - F2FTour @ Gatineau (Québec)",
+  "date": "",
+  "placement": 33,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91677&d=896308&f=MO",
+  "mainboard": [
+    {
+      "name": "Arena of Glory",
+      "count": 1
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 3
+    },
+    {
+      "name": "Blazing Rootwalla",
+      "count": 4
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 3
+    },
+    {
+      "name": "Burning Inquiry",
+      "count": 4
+    },
+    {
+      "name": "Detective's Phoenix",
+      "count": 4
+    },
+    {
+      "name": "Elegant Parlor",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 4
+    },
+    {
+      "name": "Hardened Academic",
+      "count": 4
+    },
+    {
+      "name": "Hollow One",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Marauding Mako",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 2
+    },
+    {
+      "name": "Practiced Offense",
+      "count": 2
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 4
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 4
+    },
+    {
+      "name": "Street Wraith",
+      "count": 4
+    },
+    {
+      "name": "Vengevine",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Erode",
+      "count": 1
+    },
+    {
+      "name": "Meltdown",
+      "count": 2
+    },
+    {
+      "name": "Obsidian Charmaw",
+      "count": 2
+    },
+    {
+      "name": "Ox of Agonas",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Ending",
+      "count": 2
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    },
+    {
+      "name": "Surgical Extraction",
+      "count": 2
+    },
+    {
+      "name": "Vexing Bauble",
+      "count": 2
+    },
+    {
+      "name": "Wear / Tear",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "1da61b92fbdcd775",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 28,
+      "W": 6,
+      "B": 8,
+      "G": 8
+    },
+    "sourceCounts": {
+      "R": 8,
+      "W": 5
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Sacred Foundry",
+        "count": 4
+      },
+      {
+        "name": "Scalding Tarn",
+        "count": 4
+      },
+      {
+        "name": "Arid Mesa",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Hollow One"
+}

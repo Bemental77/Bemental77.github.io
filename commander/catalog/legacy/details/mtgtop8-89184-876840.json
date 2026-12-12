@@ -1,0 +1,208 @@
+{
+  "id": "mtgtop8-89184-876840",
+  "format": "legacy",
+  "name": "Helm Combo",
+  "archetype": "Helm Combo",
+  "colors": [
+    "B",
+    "C"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Agadeem's Awakening",
+    "Ancient Tomb",
+    "Barrowgoyf",
+    "Beseech the Mirror",
+    "Chalice of the Void",
+    "Chrome Mox",
+    "Dark Ritual",
+    "Dauthi Voidwalker",
+    "Disruptor Flute",
+    "Fell the Profane",
+    "Force of Despair",
+    "Helm of Obedience",
+    "Hymn to Tourach",
+    "Leyline of the Void",
+    "Liliana of the Veil",
+    "Long Goodbye",
+    "Opposition Agent",
+    "Orcish Bowmasters",
+    "Sheoldred's Edict",
+    "Sheoldred, the Apocalypse",
+    "Skateboard",
+    "Swamp",
+    "The One Ring",
+    "Thoughtseize",
+    "Urborg, Tomb of Yawgmoth",
+    "Urza's Saga",
+    "Vault of Whispers"
+  ],
+  "event": "Monthly @ Zum Waschbären (Ulm, Germany)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89184&d=876840&f=LE",
+  "mainboard": [
+    {
+      "name": "Agadeem's Awakening",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 3
+    },
+    {
+      "name": "Barrowgoyf",
+      "count": 2
+    },
+    {
+      "name": "Beseech the Mirror",
+      "count": 3
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 4
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 4
+    },
+    {
+      "name": "Dauthi Voidwalker",
+      "count": 4
+    },
+    {
+      "name": "Fell the Profane",
+      "count": 3
+    },
+    {
+      "name": "Helm of Obedience",
+      "count": 2
+    },
+    {
+      "name": "Hymn to Tourach",
+      "count": 2
+    },
+    {
+      "name": "Leyline of the Void",
+      "count": 4
+    },
+    {
+      "name": "Liliana of the Veil",
+      "count": 2
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 4
+    },
+    {
+      "name": "Sheoldred, the Apocalypse",
+      "count": 1
+    },
+    {
+      "name": "Skateboard",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 4
+    },
+    {
+      "name": "The One Ring",
+      "count": 2
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Urborg, Tomb of Yawgmoth",
+      "count": 2
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 4
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Barrowgoyf",
+      "count": 2
+    },
+    {
+      "name": "Chalice of the Void",
+      "count": 4
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 2
+    },
+    {
+      "name": "Force of Despair",
+      "count": 1
+    },
+    {
+      "name": "Long Goodbye",
+      "count": 2
+    },
+    {
+      "name": "Opposition Agent",
+      "count": 2
+    },
+    {
+      "name": "Sheoldred's Edict",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "e9bb85516c0f631b",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C"
+    ],
+    "pipCounts": {
+      "B": 58
+    },
+    "sourceCounts": {
+      "C": 7,
+      "B": 10
+    },
+    "landCount": 17,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 4
+      },
+      {
+        "name": "Urza's Saga",
+        "count": 4
+      },
+      {
+        "name": "Vault of Whispers",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Leyline of the Void"
+}

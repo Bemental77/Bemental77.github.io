@@ -1,0 +1,217 @@
+{
+  "id": "mtgtop8-91491-894784",
+  "format": "modern",
+  "name": "Cosmogoyf",
+  "archetype": "Cosmogoyf",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Blackcleave Cliffs",
+    "Blooming Marsh",
+    "Boseiju, Who Endures",
+    "Cavern of Souls",
+    "Chancellor of the Dross",
+    "Chancellor of the Tangle",
+    "Copperline Gorge",
+    "Cosmogoyf",
+    "Devourer of Destiny",
+    "Fatal Push",
+    "Forest",
+    "Gemstone Caverns",
+    "Gemstone Mine",
+    "Inquisition of Kozilek",
+    "Leyline of Sanctity",
+    "Lightning Bolt",
+    "Pact of Negation",
+    "Plunge into Darkness",
+    "Providence",
+    "Self-Destruct",
+    "Serum Powder",
+    "Sorin, Imperious Bloodlord",
+    "Specter's Shriek",
+    "Spoils of the Vault",
+    "Swamp",
+    "Thud",
+    "Veil of Summer"
+  ],
+  "event": "Reality Fracture Booster Box Tournament @ Osu (Japan)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91491&d=894784&f=MO",
+  "mainboard": [
+    {
+      "name": "Blackcleave Cliffs",
+      "count": 4
+    },
+    {
+      "name": "Blooming Marsh",
+      "count": 4
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 3
+    },
+    {
+      "name": "Chancellor of the Dross",
+      "count": 4
+    },
+    {
+      "name": "Copperline Gorge",
+      "count": 4
+    },
+    {
+      "name": "Cosmogoyf",
+      "count": 4
+    },
+    {
+      "name": "Devourer of Destiny",
+      "count": 4
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 4
+    },
+    {
+      "name": "Gemstone Mine",
+      "count": 4
+    },
+    {
+      "name": "Pact of Negation",
+      "count": 2
+    },
+    {
+      "name": "Plunge into Darkness",
+      "count": 4
+    },
+    {
+      "name": "Providence",
+      "count": 1
+    },
+    {
+      "name": "Self-Destruct",
+      "count": 1
+    },
+    {
+      "name": "Serum Powder",
+      "count": 4
+    },
+    {
+      "name": "Specter's Shriek",
+      "count": 4
+    },
+    {
+      "name": "Spoils of the Vault",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Thud",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Chancellor of the Tangle",
+      "count": 1
+    },
+    {
+      "name": "Fatal Push",
+      "count": 3
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Inquisition of Kozilek",
+      "count": 1
+    },
+    {
+      "name": "Leyline of Sanctity",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 3
+    },
+    {
+      "name": "Pact of Negation",
+      "count": 2
+    },
+    {
+      "name": "Sorin, Imperious Bloodlord",
+      "count": 1
+    },
+    {
+      "name": "Veil of Summer",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "c3096c206b5fd47e",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 28,
+      "G": 4,
+      "C": 8,
+      "W": 2,
+      "R": 5
+    },
+    "sourceCounts": {
+      "B": 9,
+      "R": 8,
+      "G": 8
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Blackcleave Cliffs",
+        "count": 4
+      },
+      {
+        "name": "Blooming Marsh",
+        "count": 4
+      },
+      {
+        "name": "Copperline Gorge",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Chancellor of the Dross"
+}

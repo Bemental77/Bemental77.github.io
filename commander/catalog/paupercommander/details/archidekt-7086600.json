@@ -1,0 +1,354 @@
+{
+  "id": "archidekt-7086600",
+  "format": "paupercommander",
+  "name": "Slime Against Humanity",
+  "archetype": "Slime Against Humanity",
+  "colors": [
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arbor Elf",
+    "Arcane Signet",
+    "Ash Barrens",
+    "Atraxa's Fall",
+    "Avoid Fate",
+    "Boreal Druid",
+    "Broken Bond",
+    "Brokers Hideout",
+    "Canopy Claws",
+    "Command Tower",
+    "Crumbling Vestige",
+    "Crystal Grotto",
+    "Desert of the Indomitable",
+    "Ent's Fury",
+    "Escape Tunnel",
+    "Evolving Wilds",
+    "Feldon's Cane",
+    "Forest",
+    "Fyndhorn Elves",
+    "Generous Ent",
+    "Gingerbread Cabin",
+    "Grafted Growth",
+    "Grapple with the Past",
+    "Hermit Druid",
+    "Hidden Nursery",
+    "Hunt the Weak",
+    "Hunter's Edge",
+    "Jund Panorama",
+    "Llanowar Elves",
+    "Longshot Squad",
+    "Moment's Peace",
+    "Mulch",
+    "Mutant's Prey",
+    "Naya Panorama",
+    "New Horizons",
+    "Path of Ancestry",
+    "Promising Vein",
+    "Ram Through",
+    "Ranger's Guile",
+    "Revive",
+    "Satyr Wayfinder",
+    "Sheltering Word",
+    "Shire Terrace",
+    "Skola Grovedancer",
+    "Slime Against Humanity",
+    "Slippery Karst",
+    "Snakeskin Veil",
+    "Tamiyo's Safekeeping",
+    "Terramorphic Expanse",
+    "Thought Vessel",
+    "Three Visits",
+    "Tranquil Thicket",
+    "Tree of Tales",
+    "Turntimber Grove",
+    "Vines of Vastwood",
+    "Vitalize",
+    "Wrap in Vigor"
+  ],
+  "event": "Archidekt",
+  "date": "2024-03-20",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/7086600",
+  "mainboard": [
+    {
+      "name": "Arbor Elf",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Atraxa's Fall",
+      "count": 1
+    },
+    {
+      "name": "Avoid Fate",
+      "count": 1
+    },
+    {
+      "name": "Boreal Druid",
+      "count": 1
+    },
+    {
+      "name": "Broken Bond",
+      "count": 1
+    },
+    {
+      "name": "Brokers Hideout",
+      "count": 1
+    },
+    {
+      "name": "Canopy Claws",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Crumbling Vestige",
+      "count": 1
+    },
+    {
+      "name": "Crystal Grotto",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Indomitable",
+      "count": 1
+    },
+    {
+      "name": "Ent's Fury",
+      "count": 1
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Feldon's Cane",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 15
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 1
+    },
+    {
+      "name": "Generous Ent",
+      "count": 1
+    },
+    {
+      "name": "Gingerbread Cabin",
+      "count": 1
+    },
+    {
+      "name": "Grafted Growth",
+      "count": 1
+    },
+    {
+      "name": "Grapple with the Past",
+      "count": 1
+    },
+    {
+      "name": "Hidden Nursery",
+      "count": 1
+    },
+    {
+      "name": "Hunt the Weak",
+      "count": 1
+    },
+    {
+      "name": "Hunter's Edge",
+      "count": 1
+    },
+    {
+      "name": "Jund Panorama",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Longshot Squad",
+      "count": 1
+    },
+    {
+      "name": "Moment's Peace",
+      "count": 1
+    },
+    {
+      "name": "Mulch",
+      "count": 1
+    },
+    {
+      "name": "Mutant's Prey",
+      "count": 1
+    },
+    {
+      "name": "Naya Panorama",
+      "count": 1
+    },
+    {
+      "name": "New Horizons",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Promising Vein",
+      "count": 1
+    },
+    {
+      "name": "Ram Through",
+      "count": 1
+    },
+    {
+      "name": "Ranger's Guile",
+      "count": 1
+    },
+    {
+      "name": "Revive",
+      "count": 1
+    },
+    {
+      "name": "Satyr Wayfinder",
+      "count": 1
+    },
+    {
+      "name": "Sheltering Word",
+      "count": 1
+    },
+    {
+      "name": "Shire Terrace",
+      "count": 1
+    },
+    {
+      "name": "Skola Grovedancer",
+      "count": 1
+    },
+    {
+      "name": "Slime Against Humanity",
+      "count": 30
+    },
+    {
+      "name": "Slippery Karst",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thought Vessel",
+      "count": 1
+    },
+    {
+      "name": "Three Visits",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Tree of Tales",
+      "count": 1
+    },
+    {
+      "name": "Turntimber Grove",
+      "count": 1
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 1
+    },
+    {
+      "name": "Vitalize",
+      "count": 1
+    },
+    {
+      "name": "Wrap in Vigor",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Hermit Druid",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Slime Against Humanity",
+    "by Osogladiator"
+  ],
+  "hash": "963b00e9f6b088e9",
+  "viewCount": 962,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 61
+    },
+    "sourceCounts": {
+      "C": 5,
+      "G": 22
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 15
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      },
+      {
+        "name": "Brokers Hideout",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 56,
+      "totalCardCount": 56,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Generous Ent"
+}

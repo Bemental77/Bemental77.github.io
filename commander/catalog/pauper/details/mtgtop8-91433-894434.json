@@ -1,0 +1,237 @@
+{
+  "id": "mtgtop8-91433-894434",
+  "format": "pauper",
+  "name": "Gates Soup",
+  "archetype": "Gates Soup",
+  "colors": [
+    "B",
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Baleful Strix",
+    "Basilisk Gate",
+    "Black Dragon Gate",
+    "Bonder's Ornament",
+    "Campfire",
+    "Cast Down",
+    "Citadel Gate",
+    "Cleansing Wildfire",
+    "Contaminated Aquifer",
+    "Counterspell",
+    "Cut Down",
+    "Dispel",
+    "Drown in Sorrow",
+    "Dust to Dust",
+    "Extract a Confession",
+    "Guardian of the Guildpact",
+    "Heap Gate",
+    "Hydroblast",
+    "Island",
+    "Journey to Nowhere",
+    "Lórien Revealed",
+    "Outlaw Medic",
+    "Pestilence",
+    "Preordain",
+    "Pyroblast",
+    "Relic of Progenitus",
+    "Sea Gate",
+    "Spell Pierce",
+    "Suffocating Fumes",
+    "Swamp",
+    "Thorn of the Black Rose"
+  ],
+  "event": "4.tappa Lega Autumn @ Santa Teresa di Riva (Italy)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91433&d=894434&f=PAU",
+  "mainboard": [
+    {
+      "name": "Baleful Strix",
+      "count": 4
+    },
+    {
+      "name": "Basilisk Gate",
+      "count": 4
+    },
+    {
+      "name": "Black Dragon Gate",
+      "count": 4
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Campfire",
+      "count": 3
+    },
+    {
+      "name": "Cast Down",
+      "count": 3
+    },
+    {
+      "name": "Citadel Gate",
+      "count": 3
+    },
+    {
+      "name": "Contaminated Aquifer",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 4
+    },
+    {
+      "name": "Cut Down",
+      "count": 2
+    },
+    {
+      "name": "Dispel",
+      "count": 2
+    },
+    {
+      "name": "Guardian of the Guildpact",
+      "count": 3
+    },
+    {
+      "name": "Heap Gate",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Journey to Nowhere",
+      "count": 3
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Outlaw Medic",
+      "count": 3
+    },
+    {
+      "name": "Pestilence",
+      "count": 3
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 2
+    },
+    {
+      "name": "Sea Gate",
+      "count": 4
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Suffocating Fumes",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Campfire",
+      "count": 1
+    },
+    {
+      "name": "Cleansing Wildfire",
+      "count": 2
+    },
+    {
+      "name": "Drown in Sorrow",
+      "count": 2
+    },
+    {
+      "name": "Dust to Dust",
+      "count": 3
+    },
+    {
+      "name": "Extract a Confession",
+      "count": 1
+    },
+    {
+      "name": "Hydroblast",
+      "count": 3
+    },
+    {
+      "name": "Pyroblast",
+      "count": 2
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "16722733c425c361",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 18,
+      "B": 18,
+      "W": 9
+    },
+    "sourceCounts": {
+      "C": 4,
+      "B": 2,
+      "U": 3
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Basilisk Gate",
+        "count": 4
+      },
+      {
+        "name": "Black Dragon Gate",
+        "count": 4
+      },
+      {
+        "name": "Sea Gate",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 25,
+      "totalCardCount": 25,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lórien Revealed"
+}

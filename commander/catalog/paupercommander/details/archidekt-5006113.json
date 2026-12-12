@@ -1,0 +1,307 @@
+{
+  "id": "archidekt-5006113",
+  "format": "paupercommander",
+  "name": "Wood Sage (PEDH)",
+  "archetype": "Wood Sage (PEDH)",
+  "colors": [
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arcane Signet",
+    "Ash Barrens",
+    "Avenging Hunter",
+    "Capsize",
+    "Coiling Oracle",
+    "Command Tower",
+    "Crop Rotation",
+    "Cultivate",
+    "Deep Analysis",
+    "Desynchronize",
+    "Dramatic Reversal",
+    "Druid's Deliverance",
+    "Elven Farsight",
+    "Entourage of Trest",
+    "Eureka Moment",
+    "Evolving Wilds",
+    "Exclude",
+    "Explore",
+    "Fog of War",
+    "Forest",
+    "Into the Roil",
+    "Island",
+    "Kodama's Reach",
+    "Mana Geode",
+    "Mana Leak",
+    "Moment's Peace",
+    "Moss Diamond",
+    "Mystic Sanctuary",
+    "Negate",
+    "Persistent Petitioners",
+    "Ravenform",
+    "Rimewood Falls",
+    "Secrets of the Key",
+    "Simic Growth Chamber",
+    "Simic Guildgate",
+    "Simic Locket",
+    "Simic Signet",
+    "Sky Diamond",
+    "Snakeform",
+    "Snap",
+    "Stream of Thought",
+    "Tanglepool Bridge",
+    "Think Twice",
+    "Vitalize",
+    "Wavesifter",
+    "Wood Sage",
+    "Woodland Stream"
+  ],
+  "event": "Archidekt",
+  "date": "2024-06-21",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5006113",
+  "mainboard": [
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Avenging Hunter",
+      "count": 1
+    },
+    {
+      "name": "Capsize",
+      "count": 1
+    },
+    {
+      "name": "Coiling Oracle",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Desynchronize",
+      "count": 1
+    },
+    {
+      "name": "Dramatic Reversal",
+      "count": 1
+    },
+    {
+      "name": "Druid's Deliverance",
+      "count": 1
+    },
+    {
+      "name": "Elven Farsight",
+      "count": 1
+    },
+    {
+      "name": "Entourage of Trest",
+      "count": 1
+    },
+    {
+      "name": "Eureka Moment",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Exclude",
+      "count": 1
+    },
+    {
+      "name": "Explore",
+      "count": 1
+    },
+    {
+      "name": "Fog of War",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 9
+    },
+    {
+      "name": "Into the Roil",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 12
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Mana Geode",
+      "count": 1
+    },
+    {
+      "name": "Mana Leak",
+      "count": 1
+    },
+    {
+      "name": "Moment's Peace",
+      "count": 1
+    },
+    {
+      "name": "Moss Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Persistent Petitioners",
+      "count": 35
+    },
+    {
+      "name": "Ravenform",
+      "count": 1
+    },
+    {
+      "name": "Rimewood Falls",
+      "count": 1
+    },
+    {
+      "name": "Secrets of the Key",
+      "count": 1
+    },
+    {
+      "name": "Simic Growth Chamber",
+      "count": 1
+    },
+    {
+      "name": "Simic Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Simic Locket",
+      "count": 1
+    },
+    {
+      "name": "Simic Signet",
+      "count": 1
+    },
+    {
+      "name": "Sky Diamond",
+      "count": 1
+    },
+    {
+      "name": "Snakeform",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Stream of Thought",
+      "count": 1
+    },
+    {
+      "name": "Tanglepool Bridge",
+      "count": 1
+    },
+    {
+      "name": "Think Twice",
+      "count": 1
+    },
+    {
+      "name": "Vitalize",
+      "count": 1
+    },
+    {
+      "name": "Wavesifter",
+      "count": 1
+    },
+    {
+      "name": "Woodland Stream",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Wood Sage",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Wedgi"
+  ],
+  "hash": "c6d76e924e6bfe28",
+  "viewCount": 1051,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 15,
+      "U": 53
+    },
+    "sourceCounts": {
+      "C": 1,
+      "G": 14,
+      "U": 18
+    },
+    "landCount": 30,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 12
+      },
+      {
+        "name": "Forest",
+        "count": 9
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 46,
+      "totalCardCount": 46,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Avenging Hunter"
+}

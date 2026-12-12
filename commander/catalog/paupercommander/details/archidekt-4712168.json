@@ -1,0 +1,541 @@
+{
+  "id": "archidekt-4712168",
+  "format": "paupercommander",
+  "name": "Pauper Commander: Woolly Thoctar",
+  "archetype": "Pauper Commander: Woolly Thoctar",
+  "colors": [
+    "C",
+    "G",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Advocate of the Beast",
+    "Ambitious Assault",
+    "Arcane Signet",
+    "Armadillo Cloak",
+    "Aura Gnarlid",
+    "Auramancer",
+    "Benevolent Blessing",
+    "Berserk Murlodont",
+    "Bitter Reunion",
+    "Bloodstoke Howler",
+    "Blossoming Sands",
+    "Boros Guildgate",
+    "Boros Signet",
+    "Botanical Plaza",
+    "Breath of Life",
+    "Cabaretti Initiate",
+    "Citadel Gate",
+    "Cliffgate",
+    "Command Tower",
+    "Commander's Sphere",
+    "Crown of Awe",
+    "Crown of Fury",
+    "Crown of Vigor",
+    "Druid of the Anima",
+    "Eland Umbra",
+    "Fertile Ground",
+    "Forest",
+    "Forgotten Cave",
+    "Glowering Rogon",
+    "Gruul Guildgate",
+    "Gruul Signet",
+    "Guardian Gladewalker",
+    "Heliod's Pilgrim",
+    "Humble Naturalist",
+    "Hyena Umbra",
+    "Ilysian Caryatid",
+    "Kami's Flare",
+    "Late to Dinner",
+    "Lorehold Campus",
+    "Mana Geode",
+    "Manalith",
+    "Manor Gate",
+    "Masked Vandal",
+    "Messenger's Speed",
+    "Mine Excavation",
+    "Mountain",
+    "Naya Hushblade",
+    "Naya Panorama",
+    "Naya Sojourners",
+    "Nylea's Forerunner",
+    "Obelisk of Naya",
+    "Ornithopter of Paradise",
+    "Path of Ancestry",
+    "Plains",
+    "Racers' Ring",
+    "Radiant Grove",
+    "Rakeclaw Gargantuan",
+    "Rakish Revelers",
+    "Recommission",
+    "Resounding Roar",
+    "Resurrection",
+    "Rugged Highlands",
+    "Runes of the Deus",
+    "Rustvale Bridge",
+    "Scourge of the Nobilis",
+    "Selesnya Guildgate",
+    "Shimmering Grotto",
+    "Shrine Steward",
+    "Skirk Outrider",
+    "Skyshroud Elf",
+    "Snake Umbra",
+    "Spider Umbra",
+    "Spurred Wolverine",
+    "Sticky Fingers",
+    "Thrill of Possibility",
+    "Thriving Bluff",
+    "Thriving Grove",
+    "Thriving Heath",
+    "Tinder Farm",
+    "Tormenting Voice",
+    "Totem-Guide Hartebeest",
+    "Trace of Abundance",
+    "Tranquil Thicket",
+    "Transcendent Envoy",
+    "Unknown Shores",
+    "Vitality Charm",
+    "Weight of Conscience",
+    "Wind-Scarred Crag",
+    "Wirewood Savage",
+    "Woodland Changeling",
+    "Woolly Thoctar",
+    "You're Ambushed on the Road"
+  ],
+  "event": "Archidekt",
+  "date": "2023-10-03",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4712168",
+  "mainboard": [
+    {
+      "name": "Advocate of the Beast",
+      "count": 1
+    },
+    {
+      "name": "Ambitious Assault",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Armadillo Cloak",
+      "count": 1
+    },
+    {
+      "name": "Aura Gnarlid",
+      "count": 1
+    },
+    {
+      "name": "Auramancer",
+      "count": 1
+    },
+    {
+      "name": "Benevolent Blessing",
+      "count": 1
+    },
+    {
+      "name": "Berserk Murlodont",
+      "count": 1
+    },
+    {
+      "name": "Bitter Reunion",
+      "count": 1
+    },
+    {
+      "name": "Bloodstoke Howler",
+      "count": 1
+    },
+    {
+      "name": "Blossoming Sands",
+      "count": 1
+    },
+    {
+      "name": "Boros Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Boros Signet",
+      "count": 1
+    },
+    {
+      "name": "Botanical Plaza",
+      "count": 1
+    },
+    {
+      "name": "Breath of Life",
+      "count": 1
+    },
+    {
+      "name": "Cabaretti Initiate",
+      "count": 1
+    },
+    {
+      "name": "Citadel Gate",
+      "count": 1
+    },
+    {
+      "name": "Cliffgate",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Crown of Awe",
+      "count": 1
+    },
+    {
+      "name": "Crown of Fury",
+      "count": 1
+    },
+    {
+      "name": "Crown of Vigor",
+      "count": 1
+    },
+    {
+      "name": "Druid of the Anima",
+      "count": 1
+    },
+    {
+      "name": "Eland Umbra",
+      "count": 1
+    },
+    {
+      "name": "Fertile Ground",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 5
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Glowering Rogon",
+      "count": 1
+    },
+    {
+      "name": "Gruul Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Gruul Signet",
+      "count": 1
+    },
+    {
+      "name": "Guardian Gladewalker",
+      "count": 1
+    },
+    {
+      "name": "Heliod's Pilgrim",
+      "count": 1
+    },
+    {
+      "name": "Humble Naturalist",
+      "count": 1
+    },
+    {
+      "name": "Hyena Umbra",
+      "count": 1
+    },
+    {
+      "name": "Ilysian Caryatid",
+      "count": 1
+    },
+    {
+      "name": "Kami's Flare",
+      "count": 1
+    },
+    {
+      "name": "Late to Dinner",
+      "count": 1
+    },
+    {
+      "name": "Lorehold Campus",
+      "count": 1
+    },
+    {
+      "name": "Mana Geode",
+      "count": 1
+    },
+    {
+      "name": "Manalith",
+      "count": 1
+    },
+    {
+      "name": "Manor Gate",
+      "count": 1
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 1
+    },
+    {
+      "name": "Messenger's Speed",
+      "count": 1
+    },
+    {
+      "name": "Mine Excavation",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 3
+    },
+    {
+      "name": "Naya Hushblade",
+      "count": 1
+    },
+    {
+      "name": "Naya Panorama",
+      "count": 1
+    },
+    {
+      "name": "Naya Sojourners",
+      "count": 1
+    },
+    {
+      "name": "Nylea's Forerunner",
+      "count": 1
+    },
+    {
+      "name": "Obelisk of Naya",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 3
+    },
+    {
+      "name": "Racers' Ring",
+      "count": 1
+    },
+    {
+      "name": "Radiant Grove",
+      "count": 1
+    },
+    {
+      "name": "Rakeclaw Gargantuan",
+      "count": 1
+    },
+    {
+      "name": "Rakish Revelers",
+      "count": 1
+    },
+    {
+      "name": "Recommission",
+      "count": 1
+    },
+    {
+      "name": "Resounding Roar",
+      "count": 1
+    },
+    {
+      "name": "Resurrection",
+      "count": 1
+    },
+    {
+      "name": "Rugged Highlands",
+      "count": 1
+    },
+    {
+      "name": "Runes of the Deus",
+      "count": 1
+    },
+    {
+      "name": "Rustvale Bridge",
+      "count": 1
+    },
+    {
+      "name": "Scourge of the Nobilis",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Shimmering Grotto",
+      "count": 1
+    },
+    {
+      "name": "Shrine Steward",
+      "count": 1
+    },
+    {
+      "name": "Skirk Outrider",
+      "count": 1
+    },
+    {
+      "name": "Skyshroud Elf",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Spider Umbra",
+      "count": 1
+    },
+    {
+      "name": "Spurred Wolverine",
+      "count": 1
+    },
+    {
+      "name": "Sticky Fingers",
+      "count": 1
+    },
+    {
+      "name": "Thrill of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Thriving Bluff",
+      "count": 1
+    },
+    {
+      "name": "Thriving Grove",
+      "count": 1
+    },
+    {
+      "name": "Thriving Heath",
+      "count": 1
+    },
+    {
+      "name": "Tinder Farm",
+      "count": 1
+    },
+    {
+      "name": "Tormenting Voice",
+      "count": 1
+    },
+    {
+      "name": "Totem-Guide Hartebeest",
+      "count": 1
+    },
+    {
+      "name": "Trace of Abundance",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Transcendent Envoy",
+      "count": 1
+    },
+    {
+      "name": "Unknown Shores",
+      "count": 1
+    },
+    {
+      "name": "Vitality Charm",
+      "count": 1
+    },
+    {
+      "name": "Weight of Conscience",
+      "count": 1
+    },
+    {
+      "name": "Wind-Scarred Crag",
+      "count": 1
+    },
+    {
+      "name": "Wirewood Savage",
+      "count": 1
+    },
+    {
+      "name": "Woodland Changeling",
+      "count": 1
+    },
+    {
+      "name": "You're Ambushed on the Road",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Woolly Thoctar",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Auras",
+    "Beasts",
+    "Budget",
+    "Creatures",
+    "Voltron",
+    "by Dorkness_Unleashed"
+  ],
+  "hash": "e26fbed7e4f5680e",
+  "viewCount": 1699,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 27,
+      "R": 18,
+      "W": 23
+    },
+    "sourceCounts": {
+      "G": 13,
+      "W": 11,
+      "R": 11,
+      "C": 1
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 5
+      },
+      {
+        "name": "Mountain",
+        "count": 3
+      },
+      {
+        "name": "Plains",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 91,
+      "totalCardCount": 91,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Bloodstoke Howler"
+}

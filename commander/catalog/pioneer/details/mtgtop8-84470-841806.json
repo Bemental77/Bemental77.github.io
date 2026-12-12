@@ -1,0 +1,379 @@
+{
+  "id": "mtgtop8-84470-841806",
+  "format": "pioneer",
+  "name": "Niv-Mizzet Reborn",
+  "archetype": "Niv-Mizzet Reborn",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrupt Decay",
+    "Ancient Cornucopia",
+    "Beza, the Bounding Spring",
+    "Bleachbone Verge",
+    "Blood Crypt",
+    "Breeding Pool",
+    "Bring to Light",
+    "Clarion Conqueror",
+    "Culling Ritual",
+    "Deafening Clarion",
+    "Dovin's Veto",
+    "Elesh Norn, Mother of Machines",
+    "Fabled Passage",
+    "Floodfarm Verge",
+    "Hushwood Verge",
+    "Illness in the Ranks",
+    "Indatha Triome",
+    "Jetmir's Garden",
+    "Kaervek, the Spiteful",
+    "Ketria Triome",
+    "Knight of Autumn",
+    "Kolaghan's Command",
+    "Leyline Binding",
+    "Lightning Helix",
+    "Maelstrom Pulse",
+    "Niv-Mizzet Reborn",
+    "Niv-Mizzet, Supreme",
+    "North Wind Avatar",
+    "Omnath, Locus of Creation",
+    "Overgrown Tomb",
+    "Pillage the Bog",
+    "Putrefy",
+    "Raugrin Triome",
+    "Rest in Peace",
+    "Sacred Foundry",
+    "Snow-Covered Forest",
+    "Snow-Covered Island",
+    "Snow-Covered Mountain",
+    "Snow-Covered Plains",
+    "Snow-Covered Swamp",
+    "Spara's Headquarters",
+    "Stomping Ground",
+    "Sunbillow Verge",
+    "Supreme Verdict",
+    "Surrak Dragonclaw",
+    "Sylvan Caryatid",
+    "Temple Garden",
+    "Tolsimir, Friend to Wolves",
+    "Unmoored Ego",
+    "Up the Beanstalk",
+    "Valki, God of Lies",
+    "Vanishing Verse",
+    "Wastewood Verge",
+    "Watery Grave",
+    "Xander's Lounge",
+    "Zagoth Triome",
+    "Ziatora's Proving Ground"
+  ],
+  "event": "The 21st God of Pioneer Tournament @ TC (Tokyo, Japan)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=84470&d=841806&f=PI",
+  "mainboard": [
+    {
+      "name": "Abrupt Decay",
+      "count": 1
+    },
+    {
+      "name": "Ancient Cornucopia",
+      "count": 4
+    },
+    {
+      "name": "Bleachbone Verge",
+      "count": 1
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 1
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 2
+    },
+    {
+      "name": "Bring to Light",
+      "count": 4
+    },
+    {
+      "name": "Culling Ritual",
+      "count": 1
+    },
+    {
+      "name": "Deafening Clarion",
+      "count": 1
+    },
+    {
+      "name": "Elesh Norn, Mother of Machines",
+      "count": 1
+    },
+    {
+      "name": "Fabled Passage",
+      "count": 4
+    },
+    {
+      "name": "Floodfarm Verge",
+      "count": 1
+    },
+    {
+      "name": "Hushwood Verge",
+      "count": 2
+    },
+    {
+      "name": "Indatha Triome",
+      "count": 1
+    },
+    {
+      "name": "Jetmir's Garden",
+      "count": 2
+    },
+    {
+      "name": "Kaervek, the Spiteful",
+      "count": 1
+    },
+    {
+      "name": "Ketria Triome",
+      "count": 2
+    },
+    {
+      "name": "Knight of Autumn",
+      "count": 1
+    },
+    {
+      "name": "Kolaghan's Command",
+      "count": 1
+    },
+    {
+      "name": "Leyline Binding",
+      "count": 4
+    },
+    {
+      "name": "Lightning Helix",
+      "count": 3
+    },
+    {
+      "name": "Maelstrom Pulse",
+      "count": 1
+    },
+    {
+      "name": "Niv-Mizzet Reborn",
+      "count": 1
+    },
+    {
+      "name": "Niv-Mizzet, Supreme",
+      "count": 1
+    },
+    {
+      "name": "North Wind Avatar",
+      "count": 2
+    },
+    {
+      "name": "Omnath, Locus of Creation",
+      "count": 3
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 1
+    },
+    {
+      "name": "Pillage the Bog",
+      "count": 1
+    },
+    {
+      "name": "Putrefy",
+      "count": 1
+    },
+    {
+      "name": "Raugrin Triome",
+      "count": 1
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Forest",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Mountain",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Plains",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Swamp",
+      "count": 1
+    },
+    {
+      "name": "Spara's Headquarters",
+      "count": 1
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 1
+    },
+    {
+      "name": "Sunbillow Verge",
+      "count": 1
+    },
+    {
+      "name": "Supreme Verdict",
+      "count": 1
+    },
+    {
+      "name": "Sylvan Caryatid",
+      "count": 4
+    },
+    {
+      "name": "Temple Garden",
+      "count": 1
+    },
+    {
+      "name": "Tolsimir, Friend to Wolves",
+      "count": 1
+    },
+    {
+      "name": "Up the Beanstalk",
+      "count": 4
+    },
+    {
+      "name": "Valki, God of Lies",
+      "count": 1
+    },
+    {
+      "name": "Vanishing Verse",
+      "count": 2
+    },
+    {
+      "name": "Wastewood Verge",
+      "count": 1
+    },
+    {
+      "name": "Watery Grave",
+      "count": 1
+    },
+    {
+      "name": "Xander's Lounge",
+      "count": 2
+    },
+    {
+      "name": "Zagoth Triome",
+      "count": 2
+    },
+    {
+      "name": "Ziatora's Proving Ground",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrupt Decay",
+      "count": 1
+    },
+    {
+      "name": "Beza, the Bounding Spring",
+      "count": 1
+    },
+    {
+      "name": "Clarion Conqueror",
+      "count": 2
+    },
+    {
+      "name": "Culling Ritual",
+      "count": 1
+    },
+    {
+      "name": "Dovin's Veto",
+      "count": 2
+    },
+    {
+      "name": "Illness in the Ranks",
+      "count": 2
+    },
+    {
+      "name": "Kaervek, the Spiteful",
+      "count": 1
+    },
+    {
+      "name": "Niv-Mizzet Reborn",
+      "count": 1
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 1
+    },
+    {
+      "name": "Surrak Dragonclaw",
+      "count": 1
+    },
+    {
+      "name": "Unmoored Ego",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "cce192ae82c9b4d4",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 13,
+      "G": 29,
+      "U": 14,
+      "R": 12,
+      "W": 20
+    },
+    "sourceCounts": {
+      "B": 6,
+      "W": 8,
+      "R": 5,
+      "G": 9,
+      "U": 5
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Fabled Passage",
+        "count": 4
+      },
+      {
+        "name": "Breeding Pool",
+        "count": 2
+      },
+      {
+        "name": "Hushwood Verge",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 50,
+      "totalCardCount": 50,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Leyline Binding"
+}

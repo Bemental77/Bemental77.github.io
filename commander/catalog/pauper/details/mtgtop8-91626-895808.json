@@ -1,0 +1,182 @@
+{
+  "id": "mtgtop8-91626-895808",
+  "format": "pauper",
+  "name": "Persistent Petitioners",
+  "archetype": "Persistent Petitioners",
+  "colors": [
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Aerial Volley",
+    "Bellowing Crier",
+    "Deep Analysis",
+    "Dispel",
+    "Forest",
+    "Generous Ent",
+    "Gift of the Viper",
+    "Glistener Seer",
+    "Gnaw to the Bone",
+    "Island",
+    "Masked Vandal",
+    "Mothdust Changeling",
+    "Persistent Petitioners",
+    "Pond Prophet",
+    "Radiant Fountain",
+    "Sandstorm",
+    "Simic Growth Chamber",
+    "Tangled Islet",
+    "Tormod's Crypt",
+    "Unable to Scream",
+    "Winding Way"
+  ],
+  "event": "Mensuel CMN (Caen) @ Maison de Quartier Saint-Paul (Caen, France)",
+  "date": "2026-10-04",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91626&d=895808&f=PAU",
+  "mainboard": [
+    {
+      "name": "Bellowing Crier",
+      "count": 4
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 4
+    },
+    {
+      "name": "Generous Ent",
+      "count": 4
+    },
+    {
+      "name": "Glistener Seer",
+      "count": 4
+    },
+    {
+      "name": "Gnaw to the Bone",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 9
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 2
+    },
+    {
+      "name": "Mothdust Changeling",
+      "count": 4
+    },
+    {
+      "name": "Persistent Petitioners",
+      "count": 12
+    },
+    {
+      "name": "Pond Prophet",
+      "count": 4
+    },
+    {
+      "name": "Radiant Fountain",
+      "count": 2
+    },
+    {
+      "name": "Simic Growth Chamber",
+      "count": 2
+    },
+    {
+      "name": "Tangled Islet",
+      "count": 1
+    },
+    {
+      "name": "Winding Way",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Aerial Volley",
+      "count": 2
+    },
+    {
+      "name": "Dispel",
+      "count": 2
+    },
+    {
+      "name": "Gift of the Viper",
+      "count": 2
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 2
+    },
+    {
+      "name": "Sandstorm",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 4
+    },
+    {
+      "name": "Unable to Scream",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "6037e05ee83456a7",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 33,
+      "G": 21
+    },
+    "sourceCounts": {
+      "G": 7,
+      "U": 12,
+      "C": 2
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 9
+      },
+      {
+        "name": "Forest",
+        "count": 4
+      },
+      {
+        "name": "Radiant Fountain",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 15,
+      "totalCardCount": 15,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Generous Ent"
+}

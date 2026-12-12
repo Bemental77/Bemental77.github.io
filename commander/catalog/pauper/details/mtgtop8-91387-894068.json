@@ -1,0 +1,150 @@
+{
+  "id": "mtgtop8-91387-894068",
+  "format": "pauper",
+  "name": "Mono Green Aggro",
+  "archetype": "Mono Green Aggro",
+  "colors": [
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Avenging Hunter",
+    "Faerie Macabre",
+    "Forest",
+    "Fyndhorn Elves",
+    "Generous Ent",
+    "Gigantosaurus",
+    "Gingerbread Cabin",
+    "Lead the Stampede",
+    "Llanowar Elves",
+    "Masked Vandal",
+    "Monstrous Emergence",
+    "Nyxborn Hydra",
+    "Priest of Titania",
+    "Quirion Ranger",
+    "Sagu Wildling",
+    "Spinewoods Paladin",
+    "Timberwatch Elf",
+    "Winding Way"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 12,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91387&d=894068&f=PAU",
+  "mainboard": [
+    {
+      "name": "Avenging Hunter",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 12
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 4
+    },
+    {
+      "name": "Generous Ent",
+      "count": 4
+    },
+    {
+      "name": "Gigantosaurus",
+      "count": 4
+    },
+    {
+      "name": "Gingerbread Cabin",
+      "count": 1
+    },
+    {
+      "name": "Lead the Stampede",
+      "count": 4
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 4
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 4
+    },
+    {
+      "name": "Nyxborn Hydra",
+      "count": 4
+    },
+    {
+      "name": "Priest of Titania",
+      "count": 4
+    },
+    {
+      "name": "Quirion Ranger",
+      "count": 4
+    },
+    {
+      "name": "Sagu Wildling",
+      "count": 3
+    },
+    {
+      "name": "Winding Way",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Faerie Macabre",
+      "count": 3
+    },
+    {
+      "name": "Monstrous Emergence",
+      "count": 4
+    },
+    {
+      "name": "Spinewoods Paladin",
+      "count": 4
+    },
+    {
+      "name": "Timberwatch Elf",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "7b9fe8d6ddf17ec9",
+  "manaProfile": {
+    "colors": [
+      "G"
+    ],
+    "pipCounts": {
+      "G": 66
+    },
+    "sourceCounts": {
+      "G": 13
+    },
+    "landCount": 13,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 12
+      },
+      {
+        "name": "Gingerbread Cabin",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 14,
+      "totalCardCount": 14,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Generous Ent"
+}

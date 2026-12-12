@@ -1,0 +1,208 @@
+{
+  "id": "mtgtop8-90290-885374",
+  "format": "standard",
+  "name": "Selesnya Aggro",
+  "archetype": "Selesnya Aggro",
+  "colors": [
+    "G",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-major-events"
+  ],
+  "cardNames": [
+    "Abandoned Air Temple",
+    "Avatar's Wrath",
+    "Ba Sing Se",
+    "Bejeweled Warg",
+    "Bushwhack",
+    "Dawn's Truce",
+    "Doorkeeper Thrull",
+    "Elspeth, Storm Slayer",
+    "Erode",
+    "Forest",
+    "Great Divide Guide",
+    "Hushwood Verge",
+    "Jennifer Walters",
+    "Leatherhead, Swamp Stalker",
+    "Llanowar Elves",
+    "Miles Morales",
+    "Multiversal Passage",
+    "Ouroboroid",
+    "Pawpatch Recruit",
+    "Plains",
+    "Practiced Offense",
+    "Rest in Peace",
+    "Seam Rip",
+    "Sheltered by Ghosts",
+    "Spider Manifestation",
+    "Surrak, Elusive Hunter",
+    "Temple Garden"
+  ],
+  "event": "BIG MAGIC Open Vol.15 - Champions Cup Premium Qualifier @ Tokyo (Japan)",
+  "date": "2026-08-31",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90290&d=885374&f=ST",
+  "mainboard": [
+    {
+      "name": "Abandoned Air Temple",
+      "count": 3
+    },
+    {
+      "name": "Ba Sing Se",
+      "count": 1
+    },
+    {
+      "name": "Bejeweled Warg",
+      "count": 1
+    },
+    {
+      "name": "Bushwhack",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 6
+    },
+    {
+      "name": "Great Divide Guide",
+      "count": 4
+    },
+    {
+      "name": "Hushwood Verge",
+      "count": 4
+    },
+    {
+      "name": "Jennifer Walters",
+      "count": 2
+    },
+    {
+      "name": "Leatherhead, Swamp Stalker",
+      "count": 4
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 4
+    },
+    {
+      "name": "Miles Morales",
+      "count": 1
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 2
+    },
+    {
+      "name": "Ouroboroid",
+      "count": 4
+    },
+    {
+      "name": "Pawpatch Recruit",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Practiced Offense",
+      "count": 4
+    },
+    {
+      "name": "Seam Rip",
+      "count": 2
+    },
+    {
+      "name": "Spider Manifestation",
+      "count": 4
+    },
+    {
+      "name": "Surrak, Elusive Hunter",
+      "count": 3
+    },
+    {
+      "name": "Temple Garden",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Avatar's Wrath",
+      "count": 2
+    },
+    {
+      "name": "Dawn's Truce",
+      "count": 2
+    },
+    {
+      "name": "Doorkeeper Thrull",
+      "count": 2
+    },
+    {
+      "name": "Elspeth, Storm Slayer",
+      "count": 2
+    },
+    {
+      "name": "Erode",
+      "count": 2
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 3
+    },
+    {
+      "name": "Sheltered by Ghosts",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "93cb83a9cdb3a562",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 38,
+      "W": 8,
+      "R": 4
+    },
+    "sourceCounts": {
+      "W": 13,
+      "G": 15
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 6
+      },
+      {
+        "name": "Hushwood Verge",
+        "count": 4
+      },
+      {
+        "name": "Temple Garden",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Leatherhead, Swamp Stalker"
+}

@@ -1,0 +1,422 @@
+{
+  "id": "archidekt-3164539",
+  "format": "paupercommander",
+  "name": "CTD5",
+  "archetype": "CTD5",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abundant Harvest",
+    "Anticognition",
+    "Arbor Elf",
+    "Arcane Denial",
+    "Arcane Signet",
+    "Armillary Sphere",
+    "Bhaal's Invoker",
+    "Big Score",
+    "Bone to Ash",
+    "Brainstorm",
+    "Careful Cultivation",
+    "Cathartic Reunion",
+    "Consider",
+    "Courier's Capsule",
+    "Crash Through",
+    "Curate",
+    "Deliberate",
+    "Dimir Infiltrator",
+    "Dimir Locket",
+    "Dream Fracture",
+    "Drift of Phantasms",
+    "Elvish Mystic",
+    "Exclude",
+    "Explore",
+    "Faithless Looting",
+    "Fists of Flame",
+    "Forceful Denial",
+    "Forest",
+    "Frantic Search",
+    "Fusion Elemental",
+    "Fyndhorn Elves",
+    "Growth Spiral",
+    "Hagi Mob",
+    "Harrow",
+    "Impulse",
+    "Island",
+    "Izzet Charm",
+    "Izzet Locket",
+    "Kodama's Reach",
+    "Llanowar Elves",
+    "Mountain",
+    "Muddle the Mixture",
+    "Navigation Orb",
+    "Opt",
+    "Ornithopter of Paradise",
+    "Perplex",
+    "Pili-Pala",
+    "Ponder",
+    "Preordain",
+    "Rampant Growth",
+    "Renegade Tactics",
+    "Rofellos's Gift",
+    "Sakura-Tribe Elder",
+    "Scatter Arc",
+    "Season of Renewal",
+    "Serum Visions",
+    "Shred Memory",
+    "Simic Locket",
+    "Stir the Grave",
+    "Swamp",
+    "Telling Time",
+    "Temur Banner",
+    "Thrill of Possibility",
+    "Tolarian Winds",
+    "Treasure Cruise",
+    "Unearth",
+    "Unexpected Windfall",
+    "Valakut Invoker",
+    "Yavimaya Elder"
+  ],
+  "event": "Archidekt",
+  "date": "2022-08-29",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/3164539",
+  "mainboard": [
+    {
+      "name": "Abundant Harvest",
+      "count": 1
+    },
+    {
+      "name": "Anticognition",
+      "count": 1
+    },
+    {
+      "name": "Arbor Elf",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Armillary Sphere",
+      "count": 1
+    },
+    {
+      "name": "Bhaal's Invoker",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Bone to Ash",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Careful Cultivation",
+      "count": 1
+    },
+    {
+      "name": "Cathartic Reunion",
+      "count": 1
+    },
+    {
+      "name": "Consider",
+      "count": 1
+    },
+    {
+      "name": "Courier's Capsule",
+      "count": 1
+    },
+    {
+      "name": "Crash Through",
+      "count": 1
+    },
+    {
+      "name": "Curate",
+      "count": 1
+    },
+    {
+      "name": "Deliberate",
+      "count": 1
+    },
+    {
+      "name": "Dimir Infiltrator",
+      "count": 1
+    },
+    {
+      "name": "Dimir Locket",
+      "count": 1
+    },
+    {
+      "name": "Dream Fracture",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Exclude",
+      "count": 1
+    },
+    {
+      "name": "Explore",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Fists of Flame",
+      "count": 1
+    },
+    {
+      "name": "Forceful Denial",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 7
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 1
+    },
+    {
+      "name": "Growth Spiral",
+      "count": 1
+    },
+    {
+      "name": "Hagi Mob",
+      "count": 1
+    },
+    {
+      "name": "Harrow",
+      "count": 1
+    },
+    {
+      "name": "Impulse",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 14
+    },
+    {
+      "name": "Izzet Charm",
+      "count": 1
+    },
+    {
+      "name": "Izzet Locket",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 8
+    },
+    {
+      "name": "Muddle the Mixture",
+      "count": 1
+    },
+    {
+      "name": "Navigation Orb",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Perplex",
+      "count": 1
+    },
+    {
+      "name": "Pili-Pala",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Renegade Tactics",
+      "count": 1
+    },
+    {
+      "name": "Rofellos's Gift",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Scatter Arc",
+      "count": 1
+    },
+    {
+      "name": "Season of Renewal",
+      "count": 1
+    },
+    {
+      "name": "Serum Visions",
+      "count": 1
+    },
+    {
+      "name": "Shred Memory",
+      "count": 1
+    },
+    {
+      "name": "Simic Locket",
+      "count": 1
+    },
+    {
+      "name": "Stir the Grave",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 6
+    },
+    {
+      "name": "Telling Time",
+      "count": 1
+    },
+    {
+      "name": "Temur Banner",
+      "count": 1
+    },
+    {
+      "name": "Thrill of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Tolarian Winds",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Valakut Invoker",
+      "count": 1
+    },
+    {
+      "name": "Yavimaya Elder",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Fusion Elemental",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by catman1132000"
+  ],
+  "hash": "3152b766a2b0ae75",
+  "viewCount": 1687,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 16,
+      "U": 31,
+      "R": 13,
+      "B": 5
+    },
+    "sourceCounts": {
+      "G": 7,
+      "U": 14,
+      "R": 8,
+      "B": 6
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 14
+      },
+      {
+        "name": "Mountain",
+        "count": 8
+      },
+      {
+        "name": "Forest",
+        "count": 7
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 68,
+      "totalCardCount": 68,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

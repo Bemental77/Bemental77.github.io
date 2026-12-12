@@ -1,0 +1,265 @@
+{
+  "id": "mtgtop8-91661-896068",
+  "format": "pioneer",
+  "name": "Lotus Field",
+  "archetype": "Lotus Field",
+  "colors": [
+    "C",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Aftermath Analyst",
+    "Anger of the Gods",
+    "Approach of the Second Sun",
+    "Arboreal Grazer",
+    "Atraxa, Grand Unifier",
+    "Azusa, Lost but Seeking",
+    "Bala Ged Recovery",
+    "Boseiju, Who Endures",
+    "Breeding Pool",
+    "Bristling Backwoods",
+    "Echoing Deeps",
+    "Forest",
+    "Formidable Speaker",
+    "Gigantic Big Bear",
+    "Hidden Strings",
+    "Ketria Triome",
+    "Lier, Disciple of the Drowned",
+    "Lotus Field",
+    "Meditation Pools",
+    "Mirrex",
+    "Mystic Sanctuary",
+    "Peer into the Abyss",
+    "Pore Over the Pages",
+    "Port of Karfell",
+    "Questing Beast",
+    "Restless Vinestalk",
+    "Scavenger Grounds",
+    "Spelunking",
+    "Sunfall",
+    "Surtland Frostpyre",
+    "Sylvan Scrying",
+    "Thespian's Stage",
+    "Vibrance",
+    "Vizier of Tumbling Sands",
+    "Wish",
+    "Wistfulness"
+  ],
+  "event": "Revival RCQ @ Game Grid (UT)",
+  "date": "2026-10-02",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91661&d=896068&f=PI",
+  "mainboard": [
+    {
+      "name": "Aftermath Analyst",
+      "count": 1
+    },
+    {
+      "name": "Arboreal Grazer",
+      "count": 4
+    },
+    {
+      "name": "Bala Ged Recovery",
+      "count": 2
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 2
+    },
+    {
+      "name": "Bristling Backwoods",
+      "count": 1
+    },
+    {
+      "name": "Echoing Deeps",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 3
+    },
+    {
+      "name": "Hidden Strings",
+      "count": 4
+    },
+    {
+      "name": "Ketria Triome",
+      "count": 1
+    },
+    {
+      "name": "Lotus Field",
+      "count": 4
+    },
+    {
+      "name": "Meditation Pools",
+      "count": 1
+    },
+    {
+      "name": "Mirrex",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Pore Over the Pages",
+      "count": 4
+    },
+    {
+      "name": "Port of Karfell",
+      "count": 1
+    },
+    {
+      "name": "Restless Vinestalk",
+      "count": 1
+    },
+    {
+      "name": "Spelunking",
+      "count": 3
+    },
+    {
+      "name": "Surtland Frostpyre",
+      "count": 1
+    },
+    {
+      "name": "Sylvan Scrying",
+      "count": 4
+    },
+    {
+      "name": "Thespian's Stage",
+      "count": 4
+    },
+    {
+      "name": "Vibrance",
+      "count": 4
+    },
+    {
+      "name": "Vizier of Tumbling Sands",
+      "count": 4
+    },
+    {
+      "name": "Wish",
+      "count": 4
+    },
+    {
+      "name": "Wistfulness",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Aftermath Analyst",
+      "count": 1
+    },
+    {
+      "name": "Anger of the Gods",
+      "count": 3
+    },
+    {
+      "name": "Approach of the Second Sun",
+      "count": 1
+    },
+    {
+      "name": "Atraxa, Grand Unifier",
+      "count": 1
+    },
+    {
+      "name": "Azusa, Lost but Seeking",
+      "count": 1
+    },
+    {
+      "name": "Gigantic Big Bear",
+      "count": 1
+    },
+    {
+      "name": "Lier, Disciple of the Drowned",
+      "count": 1
+    },
+    {
+      "name": "Peer into the Abyss",
+      "count": 1
+    },
+    {
+      "name": "Questing Beast",
+      "count": 2
+    },
+    {
+      "name": "Scavenger Grounds",
+      "count": 1
+    },
+    {
+      "name": "Spelunking",
+      "count": 1
+    },
+    {
+      "name": "Sunfall",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "fc6bb7d771f8dca4",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 29,
+      "U": 20,
+      "R": 12
+    },
+    "sourceCounts": {
+      "G": 7,
+      "U": 6,
+      "R": 2,
+      "C": 5
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Lotus Field",
+        "count": 4
+      },
+      {
+        "name": "Thespian's Stage",
+        "count": 4
+      },
+      {
+        "name": "Breeding Pool",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 26,
+      "totalCardCount": 26,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Pore Over the Pages"
+}

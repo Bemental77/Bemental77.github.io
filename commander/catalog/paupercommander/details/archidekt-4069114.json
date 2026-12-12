@@ -1,0 +1,447 @@
+{
+  "id": "archidekt-4069114",
+  "format": "paupercommander",
+  "name": "Killian Pauper EDH",
+  "archetype": "Killian Pauper EDH",
+  "colors": [
+    "B",
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Airlift Chaplain",
+    "Akroan Skyguard",
+    "Angelic Gift",
+    "Arcane Signet",
+    "Asha's Favor",
+    "Aspect of Gorgon",
+    "Auramancer",
+    "Benevolent Blessing",
+    "Bound in Gold",
+    "Cartouche of Solidarity",
+    "Cathar Commando",
+    "Chains of Custody",
+    "Chosen by Heliod",
+    "Command Tower",
+    "Crashing Drawbridge",
+    "Disenchant",
+    "Dusk Legion Zealot",
+    "Edge of the Divinity",
+    "Empyrial Armor",
+    "Eternal Thirst",
+    "Ethereal Armor",
+    "Evincar's Justice",
+    "Evolving Wilds",
+    "Faith's Fetters",
+    "Fellwar Stone",
+    "Forge of Heroes",
+    "Gift of Orzhova",
+    "Grim Guardian",
+    "Grisly Transformation",
+    "Guardian's Magemark",
+    "Heliod's Pilgrim",
+    "Hobble",
+    "Hyena Umbra",
+    "Inspiring Overseer",
+    "Ironclad Slayer",
+    "Journey to Nowhere",
+    "Killian, Ink Duelist",
+    "Mammoth Umbra",
+    "Militia Bugler",
+    "Mind Stone",
+    "Monk Idealist",
+    "Necromancer's Magemark",
+    "Necromantic Thirst",
+    "Oblivion Ring",
+    "Ornithopter of Paradise",
+    "Orzhov Basilica",
+    "Orzhov Signet",
+    "Oubliette",
+    "Pentarch Ward",
+    "Pestilence",
+    "Phyresis",
+    "Phyrexian Rager",
+    "Pious Wayfarer",
+    "Plains",
+    "Prismatic Lens",
+    "Raffine's Informant",
+    "Scavenged Weaponry",
+    "Scoured Barrens",
+    "Scourgemark",
+    "Search Party Captain",
+    "Seekers' Squire",
+    "Silverquill Campus",
+    "Snuff Out",
+    "Soul Kiss",
+    "Soul Link",
+    "Spirited Companion",
+    "Starnheim Courser",
+    "Swamp",
+    "Syphon Mind",
+    "Terramorphic Expanse",
+    "Tragic Slip",
+    "Transcendent Envoy",
+    "Unmake",
+    "Vault Skirge",
+    "Wayfarer's Bauble"
+  ],
+  "event": "Archidekt",
+  "date": "2024-03-07",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4069114",
+  "mainboard": [
+    {
+      "name": "Airlift Chaplain",
+      "count": 1
+    },
+    {
+      "name": "Akroan Skyguard",
+      "count": 1
+    },
+    {
+      "name": "Angelic Gift",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Asha's Favor",
+      "count": 1
+    },
+    {
+      "name": "Aspect of Gorgon",
+      "count": 1
+    },
+    {
+      "name": "Auramancer",
+      "count": 1
+    },
+    {
+      "name": "Benevolent Blessing",
+      "count": 1
+    },
+    {
+      "name": "Bound in Gold",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Solidarity",
+      "count": 1
+    },
+    {
+      "name": "Cathar Commando",
+      "count": 1
+    },
+    {
+      "name": "Chains of Custody",
+      "count": 1
+    },
+    {
+      "name": "Chosen by Heliod",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Crashing Drawbridge",
+      "count": 1
+    },
+    {
+      "name": "Disenchant",
+      "count": 1
+    },
+    {
+      "name": "Dusk Legion Zealot",
+      "count": 1
+    },
+    {
+      "name": "Edge of the Divinity",
+      "count": 1
+    },
+    {
+      "name": "Empyrial Armor",
+      "count": 1
+    },
+    {
+      "name": "Eternal Thirst",
+      "count": 1
+    },
+    {
+      "name": "Ethereal Armor",
+      "count": 1
+    },
+    {
+      "name": "Evincar's Justice",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Faith's Fetters",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Forge of Heroes",
+      "count": 1
+    },
+    {
+      "name": "Gift of Orzhova",
+      "count": 1
+    },
+    {
+      "name": "Grim Guardian",
+      "count": 1
+    },
+    {
+      "name": "Grisly Transformation",
+      "count": 1
+    },
+    {
+      "name": "Guardian's Magemark",
+      "count": 1
+    },
+    {
+      "name": "Heliod's Pilgrim",
+      "count": 1
+    },
+    {
+      "name": "Hobble",
+      "count": 1
+    },
+    {
+      "name": "Hyena Umbra",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Overseer",
+      "count": 1
+    },
+    {
+      "name": "Ironclad Slayer",
+      "count": 1
+    },
+    {
+      "name": "Journey to Nowhere",
+      "count": 1
+    },
+    {
+      "name": "Mammoth Umbra",
+      "count": 1
+    },
+    {
+      "name": "Militia Bugler",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Monk Idealist",
+      "count": 1
+    },
+    {
+      "name": "Necromancer's Magemark",
+      "count": 1
+    },
+    {
+      "name": "Necromantic Thirst",
+      "count": 1
+    },
+    {
+      "name": "Oblivion Ring",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Basilica",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Signet",
+      "count": 1
+    },
+    {
+      "name": "Oubliette",
+      "count": 1
+    },
+    {
+      "name": "Pentarch Ward",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Phyresis",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Rager",
+      "count": 1
+    },
+    {
+      "name": "Pious Wayfarer",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 14
+    },
+    {
+      "name": "Prismatic Lens",
+      "count": 1
+    },
+    {
+      "name": "Raffine's Informant",
+      "count": 1
+    },
+    {
+      "name": "Scavenged Weaponry",
+      "count": 1
+    },
+    {
+      "name": "Scoured Barrens",
+      "count": 1
+    },
+    {
+      "name": "Scourgemark",
+      "count": 1
+    },
+    {
+      "name": "Search Party Captain",
+      "count": 1
+    },
+    {
+      "name": "Seekers' Squire",
+      "count": 1
+    },
+    {
+      "name": "Silverquill Campus",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Soul Kiss",
+      "count": 1
+    },
+    {
+      "name": "Soul Link",
+      "count": 1
+    },
+    {
+      "name": "Spirited Companion",
+      "count": 1
+    },
+    {
+      "name": "Starnheim Courser",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 13
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Tragic Slip",
+      "count": 1
+    },
+    {
+      "name": "Transcendent Envoy",
+      "count": 1
+    },
+    {
+      "name": "Unmake",
+      "count": 1
+    },
+    {
+      "name": "Vault Skirge",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Killian, Ink Duelist",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by RafeTheGreat"
+  ],
+  "hash": "555120941cb4ffb6",
+  "viewCount": 1254,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 41,
+      "B": 31
+    },
+    "sourceCounts": {
+      "C": 1,
+      "B": 16,
+      "W": 17
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 14
+      },
+      {
+        "name": "Swamp",
+        "count": 13
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 74,
+      "totalCardCount": 74,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Mammoth Umbra"
+}

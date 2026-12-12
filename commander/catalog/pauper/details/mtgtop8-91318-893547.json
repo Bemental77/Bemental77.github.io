@@ -1,0 +1,160 @@
+{
+  "id": "mtgtop8-91318-893547",
+  "format": "pauper",
+  "name": "Mono Blue Aggro",
+  "archetype": "Mono Blue Aggro",
+  "colors": [
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Annul",
+    "Blue Elemental Blast",
+    "Brinebarrow Intruder",
+    "Counterspell",
+    "Cryoshatter",
+    "Envelop",
+    "Faerie Miscreant",
+    "Faerie Seer",
+    "Harrier Strix",
+    "Hydroblast",
+    "Island",
+    "Moon-Circuit Hacker",
+    "Ninja of the Deep Hours",
+    "Of One Mind",
+    "Relic of Progenitus",
+    "Sewer-veillance Cam",
+    "Snap",
+    "Spellstutter Sprite",
+    "Spreading Seas",
+    "Unable to Scream"
+  ],
+  "event": "FUNtainment WanderSpezl Spezial @ FUNtainment (Munich, Germany)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91318&d=893547&f=PAU",
+  "mainboard": [
+    {
+      "name": "Brinebarrow Intruder",
+      "count": 3
+    },
+    {
+      "name": "Counterspell",
+      "count": 4
+    },
+    {
+      "name": "Cryoshatter",
+      "count": 3
+    },
+    {
+      "name": "Faerie Miscreant",
+      "count": 4
+    },
+    {
+      "name": "Faerie Seer",
+      "count": 4
+    },
+    {
+      "name": "Harrier Strix",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 19
+    },
+    {
+      "name": "Moon-Circuit Hacker",
+      "count": 4
+    },
+    {
+      "name": "Ninja of the Deep Hours",
+      "count": 4
+    },
+    {
+      "name": "Of One Mind",
+      "count": 4
+    },
+    {
+      "name": "Sewer-veillance Cam",
+      "count": 3
+    },
+    {
+      "name": "Snap",
+      "count": 2
+    },
+    {
+      "name": "Spellstutter Sprite",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 4
+    },
+    {
+      "name": "Blue Elemental Blast",
+      "count": 4
+    },
+    {
+      "name": "Cryoshatter",
+      "count": 1
+    },
+    {
+      "name": "Envelop",
+      "count": 1
+    },
+    {
+      "name": "Hydroblast",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 2
+    },
+    {
+      "name": "Spreading Seas",
+      "count": 1
+    },
+    {
+      "name": "Unable to Scream",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "8cf3d140b642ab1b",
+  "manaProfile": {
+    "colors": [
+      "U"
+    ],
+    "pipCounts": {
+      "U": 45
+    },
+    "sourceCounts": {
+      "U": 19
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 19
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 13,
+      "totalCardCount": 13,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ninja of the Deep Hours"
+}

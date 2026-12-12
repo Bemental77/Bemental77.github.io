@@ -1,0 +1,215 @@
+{
+  "id": "mtgtop8-91442-894467",
+  "format": "standard",
+  "name": "Golgari Control",
+  "archetype": "Golgari Control",
+  "colors": [
+    "B",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Ba Sing Se",
+    "Deadly Cover-Up",
+    "Deathcap Glade",
+    "Doctor Doom",
+    "Duress",
+    "Emeritus of Abundance",
+    "Environmental Scientist",
+    "Forest",
+    "Garruk, Veiled Butcher",
+    "Ghost Vacuum",
+    "Inside Information",
+    "Liliana, Dreadhorde General",
+    "Mosswood Dreadknight",
+    "Nowhere to Run",
+    "Overgrown Tomb",
+    "Professor Dellian Fel",
+    "Requiting Hex",
+    "Restless Cottage",
+    "Shoot the Sheriff",
+    "Simulacrum Shaper",
+    "Strategic Betrayal",
+    "Swamp",
+    "Terminal Criticism",
+    "Vicious Rivalry",
+    "Virtue of Persistence",
+    "Vraska, the Cutting Glare",
+    "Wastewood Verge",
+    "Witherbloom Charm"
+  ],
+  "event": "MTGO League",
+  "date": "2026-09-30",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91442&d=894467&f=ST",
+  "mainboard": [
+    {
+      "name": "Ba Sing Se",
+      "count": 2
+    },
+    {
+      "name": "Deadly Cover-Up",
+      "count": 2
+    },
+    {
+      "name": "Deathcap Glade",
+      "count": 4
+    },
+    {
+      "name": "Doctor Doom",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Emeritus of Abundance",
+      "count": 2
+    },
+    {
+      "name": "Environmental Scientist",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 2
+    },
+    {
+      "name": "Garruk, Veiled Butcher",
+      "count": 2
+    },
+    {
+      "name": "Mosswood Dreadknight",
+      "count": 1
+    },
+    {
+      "name": "Nowhere to Run",
+      "count": 2
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 4
+    },
+    {
+      "name": "Professor Dellian Fel",
+      "count": 3
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 3
+    },
+    {
+      "name": "Restless Cottage",
+      "count": 4
+    },
+    {
+      "name": "Simulacrum Shaper",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 4
+    },
+    {
+      "name": "Virtue of Persistence",
+      "count": 1
+    },
+    {
+      "name": "Vraska, the Cutting Glare",
+      "count": 4
+    },
+    {
+      "name": "Wastewood Verge",
+      "count": 4
+    },
+    {
+      "name": "Witherbloom Charm",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Duress",
+      "count": 1
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 2
+    },
+    {
+      "name": "Inside Information",
+      "count": 2
+    },
+    {
+      "name": "Liliana, Dreadhorde General",
+      "count": 1
+    },
+    {
+      "name": "Shoot the Sheriff",
+      "count": 2
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 2
+    },
+    {
+      "name": "Terminal Criticism",
+      "count": 3
+    },
+    {
+      "name": "Vicious Rivalry",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "48e63f408d103a58",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G"
+    ],
+    "pipCounts": {
+      "B": 37,
+      "G": 28
+    },
+    "sourceCounts": {
+      "G": 20,
+      "B": 20
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "G",
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Deathcap Glade",
+        "count": 4
+      },
+      {
+        "name": "Overgrown Tomb",
+        "count": 4
+      },
+      {
+        "name": "Restless Cottage",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Virtue of Persistence"
+}

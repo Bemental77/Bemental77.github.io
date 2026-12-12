@@ -1,0 +1,217 @@
+{
+  "id": "mtgtop8-91596-895564",
+  "format": "pauper",
+  "name": "Uw Familiars",
+  "archetype": "Uw Familiars",
+  "colors": [
+    "B",
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Archaeomancer",
+    "Ash Barrens",
+    "Azorius Chancery",
+    "Counterspell",
+    "Deep Analysis",
+    "Dust to Dust",
+    "Ephemerate",
+    "Ghostly Flicker",
+    "Glacial Floodplain",
+    "God-Pharaoh's Faithful",
+    "Hydroblast",
+    "Last Breath",
+    "Lose Focus",
+    "Loyal Sentry",
+    "Lórien Revealed",
+    "Mortuary Mire",
+    "Mulldrifter",
+    "Murmuring Mystic",
+    "Negate",
+    "Preordain",
+    "Prohibit",
+    "Snap",
+    "Snow-Covered Island",
+    "Snow-Covered Plains",
+    "Sunscape Familiar",
+    "The Modern Age",
+    "Thraben Charm"
+  ],
+  "event": "Weekly Event @ Mulligan TCG Shop (Hamburg, Germany)",
+  "date": "",
+  "placement": 4,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91596&d=895564&f=PAU",
+  "mainboard": [
+    {
+      "name": "Archaeomancer",
+      "count": 3
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 2
+    },
+    {
+      "name": "Azorius Chancery",
+      "count": 4
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 4
+    },
+    {
+      "name": "Ephemerate",
+      "count": 2
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Glacial Floodplain",
+      "count": 1
+    },
+    {
+      "name": "God-Pharaoh's Faithful",
+      "count": 4
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 2
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 4
+    },
+    {
+      "name": "Negate",
+      "count": 2
+    },
+    {
+      "name": "Preordain",
+      "count": 4
+    },
+    {
+      "name": "Prohibit",
+      "count": 2
+    },
+    {
+      "name": "Snap",
+      "count": 4
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 9
+    },
+    {
+      "name": "Snow-Covered Plains",
+      "count": 2
+    },
+    {
+      "name": "Sunscape Familiar",
+      "count": 4
+    },
+    {
+      "name": "The Modern Age",
+      "count": 4
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Dust to Dust",
+      "count": 3
+    },
+    {
+      "name": "Hydroblast",
+      "count": 3
+    },
+    {
+      "name": "Last Breath",
+      "count": 2
+    },
+    {
+      "name": "Lose Focus",
+      "count": 1
+    },
+    {
+      "name": "Loyal Sentry",
+      "count": 2
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "bb81d181e546cecd",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 35,
+      "W": 11
+    },
+    "sourceCounts": {
+      "C": 2,
+      "U": 14,
+      "W": 7,
+      "B": 1
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Island",
+        "count": 9
+      },
+      {
+        "name": "Azorius Chancery",
+        "count": 4
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Mulldrifter"
+}

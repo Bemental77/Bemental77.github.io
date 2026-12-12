@@ -1,0 +1,186 @@
+{
+  "id": "mtgtop8-91456-894565",
+  "format": "pauper",
+  "name": "Aura Hexproof",
+  "archetype": "Aura Hexproof",
+  "colors": [
+    "C",
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abundant Growth",
+    "Ancestral Mask",
+    "Armadillo Cloak",
+    "Basilisk Gate",
+    "Cartouche of Solidarity",
+    "Cartouche of Strength",
+    "Citadel Gate",
+    "Commune with the Gods",
+    "Ethereal Armor",
+    "Faerie Macabre",
+    "Flaring Pain",
+    "Forest",
+    "Gladecover Scout",
+    "Malevolent Rumble",
+    "Manor Gate",
+    "Mesmeric Fiend",
+    "Rancor",
+    "Sentinel's Eyes",
+    "Silhana Ledgewalker",
+    "Slippery Bogle",
+    "Spirit Link",
+    "Squire's Devotion",
+    "Standard Bearer"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 16,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91456&d=894565&f=PAU",
+  "mainboard": [
+    {
+      "name": "Abundant Growth",
+      "count": 4
+    },
+    {
+      "name": "Ancestral Mask",
+      "count": 3
+    },
+    {
+      "name": "Armadillo Cloak",
+      "count": 4
+    },
+    {
+      "name": "Basilisk Gate",
+      "count": 4
+    },
+    {
+      "name": "Cartouche of Solidarity",
+      "count": 4
+    },
+    {
+      "name": "Citadel Gate",
+      "count": 4
+    },
+    {
+      "name": "Commune with the Gods",
+      "count": 1
+    },
+    {
+      "name": "Ethereal Armor",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 7
+    },
+    {
+      "name": "Gladecover Scout",
+      "count": 4
+    },
+    {
+      "name": "Malevolent Rumble",
+      "count": 4
+    },
+    {
+      "name": "Manor Gate",
+      "count": 4
+    },
+    {
+      "name": "Rancor",
+      "count": 4
+    },
+    {
+      "name": "Sentinel's Eyes",
+      "count": 2
+    },
+    {
+      "name": "Silhana Ledgewalker",
+      "count": 2
+    },
+    {
+      "name": "Slippery Bogle",
+      "count": 4
+    },
+    {
+      "name": "Squire's Devotion",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Cartouche of Strength",
+      "count": 3
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 2
+    },
+    {
+      "name": "Flaring Pain",
+      "count": 2
+    },
+    {
+      "name": "Mesmeric Fiend",
+      "count": 3
+    },
+    {
+      "name": "Spirit Link",
+      "count": 2
+    },
+    {
+      "name": "Standard Bearer",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "40e6fb74d70d5ee5",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 30,
+      "W": 15,
+      "U": 4
+    },
+    "sourceCounts": {
+      "C": 4,
+      "G": 7
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 7
+      },
+      {
+        "name": "Basilisk Gate",
+        "count": 4
+      },
+      {
+        "name": "Citadel Gate",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Armadillo Cloak"
+}

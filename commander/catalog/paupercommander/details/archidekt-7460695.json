@@ -1,0 +1,472 @@
+{
+  "id": "archidekt-7460695",
+  "format": "paupercommander",
+  "name": "Wilson Far Traveler (duplicated from Hive Cryptid) | cPDH",
+  "archetype": "Wilson Far Traveler (duplicated from Hive Cryptid) | cPDH",
+  "colors": [
+    "C",
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "All That Glitters",
+    "Ancestral Mask",
+    "Ancient Den",
+    "Arctic Treeline",
+    "Armadillo Cloak",
+    "Ash Barrens",
+    "Benevolent Blessing",
+    "Benevolent Bodyguard",
+    "Blacksmith's Skill",
+    "Cartouche of Solidarity",
+    "Chains of Custody",
+    "Cho-Manno's Blessing",
+    "Citanul Stalwart",
+    "Command Tower",
+    "Crop Rotation",
+    "Crystal Carapace",
+    "Dawnbringer Cleric",
+    "Elvish Visionary",
+    "Ephemerate",
+    "Ethereal Armor",
+    "Evolution Witness",
+    "Far Traveler",
+    "Field Surgeon",
+    "Flaming Fist",
+    "Flicker of Fate",
+    "Flywheel Racer",
+    "Forest",
+    "Forge of Heroes",
+    "Heliod's Pilgrim",
+    "Helpful Hunter",
+    "Holdout Settlement",
+    "Inspiring Overseer",
+    "Jaspera Sentinel",
+    "Journey to Nowhere",
+    "Last Breath",
+    "Llanowar Visionary",
+    "Loam Dryad",
+    "Moldervine Cloak",
+    "Novice Inspector",
+    "Opal Palace",
+    "Overgrowth",
+    "Plains",
+    "Priest of Ancient Lore",
+    "Prismatic Strands",
+    "Qasali Pridemage",
+    "Radiant Grove",
+    "Ram Through",
+    "Reprobation",
+    "Roving Harper",
+    "Sarulf's Packmate",
+    "Saruli Caretaker",
+    "Scrollshift",
+    "Season of Renewal",
+    "Sejiri Steppe",
+    "Selesnya Sanctuary",
+    "Shrine Steward",
+    "Sigil of the Nayan Gods",
+    "Skyscanner",
+    "Snake Umbra",
+    "Soul Warden",
+    "Spirit Link",
+    "Spirited Companion",
+    "Springleaf Drum",
+    "Stave Off",
+    "Survivors' Encampment",
+    "Suture Priest",
+    "Tamiyo's Safekeeping",
+    "Temporal Isolation",
+    "Thornglint Bridge",
+    "Thraben Charm",
+    "Thraben Inspector",
+    "Totem-Guide Hartebeest",
+    "Trapped in the Screen",
+    "Tree of Tales",
+    "Utopia Sprawl",
+    "Vines of Vastwood",
+    "Ward of Lights",
+    "Wickerbough Elder",
+    "Wild Growth",
+    "Wilson, Refined Grizzly"
+  ],
+  "event": "Archidekt",
+  "date": "2025-04-14",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/7460695",
+  "mainboard": [
+    {
+      "name": "All That Glitters",
+      "count": 1
+    },
+    {
+      "name": "Ancestral Mask",
+      "count": 1
+    },
+    {
+      "name": "Ancient Den",
+      "count": 1
+    },
+    {
+      "name": "Arctic Treeline",
+      "count": 1
+    },
+    {
+      "name": "Armadillo Cloak",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Benevolent Blessing",
+      "count": 1
+    },
+    {
+      "name": "Benevolent Bodyguard",
+      "count": 1
+    },
+    {
+      "name": "Blacksmith's Skill",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Solidarity",
+      "count": 1
+    },
+    {
+      "name": "Chains of Custody",
+      "count": 1
+    },
+    {
+      "name": "Cho-Manno's Blessing",
+      "count": 1
+    },
+    {
+      "name": "Citanul Stalwart",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 1
+    },
+    {
+      "name": "Crystal Carapace",
+      "count": 1
+    },
+    {
+      "name": "Dawnbringer Cleric",
+      "count": 1
+    },
+    {
+      "name": "Elvish Visionary",
+      "count": 1
+    },
+    {
+      "name": "Ephemerate",
+      "count": 1
+    },
+    {
+      "name": "Ethereal Armor",
+      "count": 1
+    },
+    {
+      "name": "Evolution Witness",
+      "count": 1
+    },
+    {
+      "name": "Field Surgeon",
+      "count": 1
+    },
+    {
+      "name": "Flaming Fist",
+      "count": 1
+    },
+    {
+      "name": "Flicker of Fate",
+      "count": 1
+    },
+    {
+      "name": "Flywheel Racer",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 10
+    },
+    {
+      "name": "Forge of Heroes",
+      "count": 1
+    },
+    {
+      "name": "Heliod's Pilgrim",
+      "count": 1
+    },
+    {
+      "name": "Helpful Hunter",
+      "count": 1
+    },
+    {
+      "name": "Holdout Settlement",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Overseer",
+      "count": 1
+    },
+    {
+      "name": "Jaspera Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Journey to Nowhere",
+      "count": 1
+    },
+    {
+      "name": "Last Breath",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Visionary",
+      "count": 1
+    },
+    {
+      "name": "Loam Dryad",
+      "count": 1
+    },
+    {
+      "name": "Moldervine Cloak",
+      "count": 1
+    },
+    {
+      "name": "Novice Inspector",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Overgrowth",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 12
+    },
+    {
+      "name": "Priest of Ancient Lore",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Strands",
+      "count": 1
+    },
+    {
+      "name": "Qasali Pridemage",
+      "count": 1
+    },
+    {
+      "name": "Radiant Grove",
+      "count": 1
+    },
+    {
+      "name": "Ram Through",
+      "count": 1
+    },
+    {
+      "name": "Reprobation",
+      "count": 1
+    },
+    {
+      "name": "Roving Harper",
+      "count": 1
+    },
+    {
+      "name": "Sarulf's Packmate",
+      "count": 1
+    },
+    {
+      "name": "Saruli Caretaker",
+      "count": 1
+    },
+    {
+      "name": "Scrollshift",
+      "count": 1
+    },
+    {
+      "name": "Season of Renewal",
+      "count": 1
+    },
+    {
+      "name": "Sejiri Steppe",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Shrine Steward",
+      "count": 1
+    },
+    {
+      "name": "Sigil of the Nayan Gods",
+      "count": 1
+    },
+    {
+      "name": "Skyscanner",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Soul Warden",
+      "count": 1
+    },
+    {
+      "name": "Spirit Link",
+      "count": 1
+    },
+    {
+      "name": "Spirited Companion",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Stave Off",
+      "count": 1
+    },
+    {
+      "name": "Survivors' Encampment",
+      "count": 1
+    },
+    {
+      "name": "Suture Priest",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Temporal Isolation",
+      "count": 1
+    },
+    {
+      "name": "Thornglint Bridge",
+      "count": 1
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 1
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 1
+    },
+    {
+      "name": "Totem-Guide Hartebeest",
+      "count": 1
+    },
+    {
+      "name": "Trapped in the Screen",
+      "count": 1
+    },
+    {
+      "name": "Tree of Tales",
+      "count": 1
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 1
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 1
+    },
+    {
+      "name": "Ward of Lights",
+      "count": 1
+    },
+    {
+      "name": "Wickerbough Elder",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Far Traveler",
+      "count": 1
+    },
+    {
+      "name": "Wilson, Refined Grizzly",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Leun"
+  ],
+  "hash": "ab5441bc487aa8d2",
+  "viewCount": 976,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 40,
+      "G": 24
+    },
+    "sourceCounts": {
+      "W": 18,
+      "G": 15,
+      "C": 2
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 12
+      },
+      {
+        "name": "Forest",
+        "count": 10
+      },
+      {
+        "name": "Ancient Den",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 78,
+      "totalCardCount": 78,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Shrine Steward"
+}

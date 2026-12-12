@@ -1,0 +1,496 @@
+{
+  "id": "archidekt-4546987",
+  "format": "paupercommander",
+  "name": "Pauper Commander: Halsin/Feywild",
+  "archetype": "Pauper Commander: Halsin/Feywild",
+  "colors": [
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arcane Signet",
+    "Ash Barrens",
+    "Aspiring Aeronaut",
+    "Atraxa's Fall",
+    "Aviation Pioneer",
+    "Behold the Multiverse",
+    "Biomathematician",
+    "Blisterpod",
+    "Burdened Aerialist",
+    "Byway Courier",
+    "Carefree Swinemaster",
+    "Ceremonial Knife",
+    "Chatter of the Squirrel",
+    "Command Tower",
+    "Commander's Sphere",
+    "Crack Open",
+    "Curious Pair",
+    "Divination",
+    "Druid's Deliverance",
+    "Dutiful Replicator",
+    "Eureka Moment",
+    "Evolving Wilds",
+    "Expendable Lackey",
+    "Feywild Visitor",
+    "Fists of Ironwood",
+    "Forest",
+    "Frantic Search",
+    "Gaea's Gift",
+    "Ghastly Discovery",
+    "Gleaming Barrier",
+    "Glittermonger",
+    "Goldvein Pick",
+    "Growth Spasm",
+    "Halsin, Emerald Archdruid",
+    "Hard Evidence",
+    "Haunted Cloak",
+    "Heap Gate",
+    "Holdout Settlement",
+    "Horned Helm",
+    "Island",
+    "It of the Horrid Swarm",
+    "Jewel-Eyed Cobra",
+    "Jungleborn Pioneer",
+    "Khalni Garden",
+    "Kozilek's Predator",
+    "Manor Gate",
+    "Marching Duodrone",
+    "Master Chef",
+    "Maze Skullbomb",
+    "Myr Sire",
+    "Naturalize",
+    "Nylea's Forerunner",
+    "Of One Mind",
+    "Overgrown Armasaur",
+    "Path of Ancestry",
+    "Primal Frenzy",
+    "Prizefight",
+    "Prying Blade",
+    "Renowned Weaver",
+    "Saproling Migration",
+    "Scatter the Seeds",
+    "Sea Gate",
+    "Secrets of the Key",
+    "See Beyond",
+    "Setessan Training",
+    "Simic Guildgate",
+    "Sporemound",
+    "Survivors' Encampment",
+    "Talons of Wildwood",
+    "Tangled Islet",
+    "Tanglepool Bridge",
+    "Temur Runemark",
+    "Terramorphic Expanse",
+    "Thallid",
+    "Thallid Germinator",
+    "Thallid Shell-Dweller",
+    "Thornwood Falls",
+    "Thriving Grove",
+    "Thriving Isle",
+    "Tukatongue Thallid",
+    "Undercellar Myconid",
+    "Vorrac Battlehorns",
+    "Wavesifter",
+    "Winged Words"
+  ],
+  "event": "Archidekt",
+  "date": "2023-10-27",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4546987",
+  "mainboard": [
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Aspiring Aeronaut",
+      "count": 1
+    },
+    {
+      "name": "Atraxa's Fall",
+      "count": 1
+    },
+    {
+      "name": "Aviation Pioneer",
+      "count": 1
+    },
+    {
+      "name": "Behold the Multiverse",
+      "count": 1
+    },
+    {
+      "name": "Biomathematician",
+      "count": 1
+    },
+    {
+      "name": "Blisterpod",
+      "count": 1
+    },
+    {
+      "name": "Burdened Aerialist",
+      "count": 1
+    },
+    {
+      "name": "Byway Courier",
+      "count": 1
+    },
+    {
+      "name": "Carefree Swinemaster",
+      "count": 1
+    },
+    {
+      "name": "Ceremonial Knife",
+      "count": 1
+    },
+    {
+      "name": "Chatter of the Squirrel",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Crack Open",
+      "count": 1
+    },
+    {
+      "name": "Curious Pair",
+      "count": 1
+    },
+    {
+      "name": "Divination",
+      "count": 1
+    },
+    {
+      "name": "Druid's Deliverance",
+      "count": 1
+    },
+    {
+      "name": "Dutiful Replicator",
+      "count": 1
+    },
+    {
+      "name": "Eureka Moment",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Expendable Lackey",
+      "count": 1
+    },
+    {
+      "name": "Fists of Ironwood",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 12
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Gift",
+      "count": 1
+    },
+    {
+      "name": "Ghastly Discovery",
+      "count": 1
+    },
+    {
+      "name": "Gleaming Barrier",
+      "count": 1
+    },
+    {
+      "name": "Glittermonger",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Growth Spasm",
+      "count": 1
+    },
+    {
+      "name": "Hard Evidence",
+      "count": 1
+    },
+    {
+      "name": "Haunted Cloak",
+      "count": 1
+    },
+    {
+      "name": "Heap Gate",
+      "count": 1
+    },
+    {
+      "name": "Holdout Settlement",
+      "count": 1
+    },
+    {
+      "name": "Horned Helm",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 6
+    },
+    {
+      "name": "It of the Horrid Swarm",
+      "count": 1
+    },
+    {
+      "name": "Jewel-Eyed Cobra",
+      "count": 1
+    },
+    {
+      "name": "Jungleborn Pioneer",
+      "count": 1
+    },
+    {
+      "name": "Khalni Garden",
+      "count": 1
+    },
+    {
+      "name": "Kozilek's Predator",
+      "count": 1
+    },
+    {
+      "name": "Manor Gate",
+      "count": 1
+    },
+    {
+      "name": "Marching Duodrone",
+      "count": 1
+    },
+    {
+      "name": "Master Chef",
+      "count": 1
+    },
+    {
+      "name": "Maze Skullbomb",
+      "count": 1
+    },
+    {
+      "name": "Myr Sire",
+      "count": 1
+    },
+    {
+      "name": "Naturalize",
+      "count": 1
+    },
+    {
+      "name": "Nylea's Forerunner",
+      "count": 1
+    },
+    {
+      "name": "Of One Mind",
+      "count": 1
+    },
+    {
+      "name": "Overgrown Armasaur",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Primal Frenzy",
+      "count": 1
+    },
+    {
+      "name": "Prizefight",
+      "count": 1
+    },
+    {
+      "name": "Prying Blade",
+      "count": 1
+    },
+    {
+      "name": "Renowned Weaver",
+      "count": 1
+    },
+    {
+      "name": "Saproling Migration",
+      "count": 1
+    },
+    {
+      "name": "Scatter the Seeds",
+      "count": 1
+    },
+    {
+      "name": "Sea Gate",
+      "count": 1
+    },
+    {
+      "name": "Secrets of the Key",
+      "count": 1
+    },
+    {
+      "name": "See Beyond",
+      "count": 1
+    },
+    {
+      "name": "Setessan Training",
+      "count": 1
+    },
+    {
+      "name": "Simic Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Sporemound",
+      "count": 1
+    },
+    {
+      "name": "Survivors' Encampment",
+      "count": 1
+    },
+    {
+      "name": "Talons of Wildwood",
+      "count": 1
+    },
+    {
+      "name": "Tangled Islet",
+      "count": 1
+    },
+    {
+      "name": "Tanglepool Bridge",
+      "count": 1
+    },
+    {
+      "name": "Temur Runemark",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thallid",
+      "count": 1
+    },
+    {
+      "name": "Thallid Germinator",
+      "count": 1
+    },
+    {
+      "name": "Thallid Shell-Dweller",
+      "count": 1
+    },
+    {
+      "name": "Thornwood Falls",
+      "count": 1
+    },
+    {
+      "name": "Thriving Grove",
+      "count": 1
+    },
+    {
+      "name": "Thriving Isle",
+      "count": 1
+    },
+    {
+      "name": "Tukatongue Thallid",
+      "count": 1
+    },
+    {
+      "name": "Undercellar Myconid",
+      "count": 1
+    },
+    {
+      "name": "Vorrac Battlehorns",
+      "count": 1
+    },
+    {
+      "name": "Wavesifter",
+      "count": 1
+    },
+    {
+      "name": "Winged Words",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Feywild Visitor",
+      "count": 1
+    },
+    {
+      "name": "Halsin, Emerald Archdruid",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "+1/+1 Counters",
+    "Budget",
+    "Flying",
+    "Tokens",
+    "by Dorkness_Unleashed"
+  ],
+  "hash": "7e45e8a30dd6fd8c",
+  "viewCount": 1200,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 16,
+      "G": 40
+    },
+    "sourceCounts": {
+      "C": 1,
+      "G": 17,
+      "U": 10
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 12
+      },
+      {
+        "name": "Island",
+        "count": 6
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 82,
+      "totalCardCount": 82,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "It of the Horrid Swarm"
+}

@@ -1,0 +1,444 @@
+{
+  "id": "archidekt-4515793",
+  "format": "paupercommander",
+  "name": "Botanical Brawler - Duel PDH",
+  "archetype": "Botanical Brawler - Duel PDH",
+  "colors": [
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Adaptive Snapjaw",
+    "Ainok Bond-Kin",
+    "Airlift Chaplain",
+    "Ambitious Dragonborn",
+    "Angelic Intervention",
+    "Aquastrand Spider",
+    "Arcbound Mouser",
+    "Arcbound Prototype",
+    "Arctic Treeline",
+    "Axgard Braggart",
+    "Battering Krasis",
+    "Benevolent Blessing",
+    "Blossoming Sands",
+    "Botanical Brawler",
+    "Brokers Hideout",
+    "Cabaretti Courtyard",
+    "Caldaia Strongarm",
+    "Captured by Lagacs",
+    "Carnivorous Canopy",
+    "Center Soul",
+    "Codespell Cleric",
+    "Coiling Stalker",
+    "Command Tower",
+    "Courage in Crisis",
+    "Crocanura",
+    "Emerge Unscathed",
+    "Enduring Bondwarden",
+    "Evolving Wilds",
+    "Experiment One",
+    "Fairgrounds Trumpeter",
+    "Feat of Resistance",
+    "Fertilid",
+    "Forest",
+    "Gaea's Gift",
+    "Gavony Silversmith",
+    "Golden-Scale Aeronaut",
+    "Heir of the Ancient Fang",
+    "Homestead Courage",
+    "Iron Apprentice",
+    "Ivy Lane Denizen",
+    "Jukai Preserver",
+    "Kinsbaile Courier",
+    "Knighted Myr",
+    "Light the Way",
+    "Master Chef",
+    "Myr Scrapling",
+    "Now for Wrath, Now for Ruin!",
+    "Path of Ancestry",
+    "Plains",
+    "Pollenbright Druid",
+    "Pridemalkin",
+    "Prowling Felidar",
+    "Recommission",
+    "Scrounging Bandar",
+    "Selesnya Sanctuary",
+    "Servant of the Scale",
+    "Seven-Tail Mentor",
+    "Sigiled Sentinel",
+    "Slith Ascendant",
+    "Smell Fear",
+    "Snakeskin Veil",
+    "Star Pupil",
+    "Sunder the Gateway",
+    "Supply Runners",
+    "Take Up the Shield",
+    "Tales of Master Seshiro",
+    "Terramorphic Expanse",
+    "Territorial Scythecat",
+    "The Fair Basilica",
+    "The Hunter Maze",
+    "Trufflesnout",
+    "Unbounded Potential",
+    "Urban Daggertooth",
+    "Vulpikeet",
+    "Wanderer's Strike"
+  ],
+  "event": "Archidekt",
+  "date": "2023-08-19",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4515793",
+  "mainboard": [
+    {
+      "name": "Adaptive Snapjaw",
+      "count": 1
+    },
+    {
+      "name": "Ainok Bond-Kin",
+      "count": 1
+    },
+    {
+      "name": "Airlift Chaplain",
+      "count": 1
+    },
+    {
+      "name": "Ambitious Dragonborn",
+      "count": 1
+    },
+    {
+      "name": "Angelic Intervention",
+      "count": 1
+    },
+    {
+      "name": "Aquastrand Spider",
+      "count": 1
+    },
+    {
+      "name": "Arcbound Mouser",
+      "count": 1
+    },
+    {
+      "name": "Arcbound Prototype",
+      "count": 1
+    },
+    {
+      "name": "Arctic Treeline",
+      "count": 1
+    },
+    {
+      "name": "Axgard Braggart",
+      "count": 1
+    },
+    {
+      "name": "Battering Krasis",
+      "count": 1
+    },
+    {
+      "name": "Benevolent Blessing",
+      "count": 1
+    },
+    {
+      "name": "Blossoming Sands",
+      "count": 1
+    },
+    {
+      "name": "Brokers Hideout",
+      "count": 1
+    },
+    {
+      "name": "Cabaretti Courtyard",
+      "count": 1
+    },
+    {
+      "name": "Caldaia Strongarm",
+      "count": 1
+    },
+    {
+      "name": "Captured by Lagacs",
+      "count": 1
+    },
+    {
+      "name": "Carnivorous Canopy",
+      "count": 1
+    },
+    {
+      "name": "Center Soul",
+      "count": 1
+    },
+    {
+      "name": "Codespell Cleric",
+      "count": 1
+    },
+    {
+      "name": "Coiling Stalker",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Courage in Crisis",
+      "count": 1
+    },
+    {
+      "name": "Crocanura",
+      "count": 1
+    },
+    {
+      "name": "Emerge Unscathed",
+      "count": 1
+    },
+    {
+      "name": "Enduring Bondwarden",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Experiment One",
+      "count": 1
+    },
+    {
+      "name": "Fairgrounds Trumpeter",
+      "count": 1
+    },
+    {
+      "name": "Feat of Resistance",
+      "count": 1
+    },
+    {
+      "name": "Fertilid",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 13
+    },
+    {
+      "name": "Gaea's Gift",
+      "count": 1
+    },
+    {
+      "name": "Gavony Silversmith",
+      "count": 1
+    },
+    {
+      "name": "Golden-Scale Aeronaut",
+      "count": 1
+    },
+    {
+      "name": "Heir of the Ancient Fang",
+      "count": 1
+    },
+    {
+      "name": "Homestead Courage",
+      "count": 1
+    },
+    {
+      "name": "Iron Apprentice",
+      "count": 1
+    },
+    {
+      "name": "Ivy Lane Denizen",
+      "count": 1
+    },
+    {
+      "name": "Jukai Preserver",
+      "count": 1
+    },
+    {
+      "name": "Kinsbaile Courier",
+      "count": 1
+    },
+    {
+      "name": "Knighted Myr",
+      "count": 1
+    },
+    {
+      "name": "Light the Way",
+      "count": 1
+    },
+    {
+      "name": "Master Chef",
+      "count": 1
+    },
+    {
+      "name": "Myr Scrapling",
+      "count": 1
+    },
+    {
+      "name": "Now for Wrath, Now for Ruin!",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 14
+    },
+    {
+      "name": "Pollenbright Druid",
+      "count": 1
+    },
+    {
+      "name": "Pridemalkin",
+      "count": 1
+    },
+    {
+      "name": "Prowling Felidar",
+      "count": 1
+    },
+    {
+      "name": "Recommission",
+      "count": 1
+    },
+    {
+      "name": "Scrounging Bandar",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Servant of the Scale",
+      "count": 1
+    },
+    {
+      "name": "Seven-Tail Mentor",
+      "count": 1
+    },
+    {
+      "name": "Sigiled Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Slith Ascendant",
+      "count": 1
+    },
+    {
+      "name": "Smell Fear",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Star Pupil",
+      "count": 1
+    },
+    {
+      "name": "Sunder the Gateway",
+      "count": 1
+    },
+    {
+      "name": "Supply Runners",
+      "count": 1
+    },
+    {
+      "name": "Take Up the Shield",
+      "count": 1
+    },
+    {
+      "name": "Tales of Master Seshiro",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Territorial Scythecat",
+      "count": 1
+    },
+    {
+      "name": "The Fair Basilica",
+      "count": 1
+    },
+    {
+      "name": "The Hunter Maze",
+      "count": 1
+    },
+    {
+      "name": "Trufflesnout",
+      "count": 1
+    },
+    {
+      "name": "Unbounded Potential",
+      "count": 1
+    },
+    {
+      "name": "Urban Daggertooth",
+      "count": 1
+    },
+    {
+      "name": "Vulpikeet",
+      "count": 1
+    },
+    {
+      "name": "Wanderer's Strike",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Botanical Brawler",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by CubiCCL"
+  ],
+  "hash": "eb24decfe67d8f57",
+  "viewCount": 1517,
+  "manaProfile": {
+    "colors": [
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 29,
+      "W": 33
+    },
+    "sourceCounts": {
+      "G": 17,
+      "W": 18
+    },
+    "landCount": 38,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 14
+      },
+      {
+        "name": "Forest",
+        "count": 13
+      },
+      {
+        "name": "Arctic Treeline",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 74,
+      "totalCardCount": 74,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Adaptive Snapjaw"
+}

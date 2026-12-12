@@ -1,0 +1,194 @@
+{
+  "id": "mtgtop8-90324-885676",
+  "format": "pioneer",
+  "name": "The Rock",
+  "archetype": "The Rock",
+  "colors": [
+    "B",
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrupt Decay",
+    "Badgermole Cub",
+    "Bitter Triumph",
+    "Blooming Marsh",
+    "Boseiju, Who Endures",
+    "Collective Brutality",
+    "Fatal Push",
+    "Forest",
+    "Gollum, Riddle Master",
+    "Graveyard Trespasser",
+    "Invoke Despair",
+    "Llanowar Wastes",
+    "Mutavault",
+    "Overgrown Tomb",
+    "Path of Peril",
+    "Phyrexian Arena",
+    "Professor Dellian Fel",
+    "Restless Cottage",
+    "Sheoldred, the Apocalypse",
+    "Swamp",
+    "Takenuma, Abandoned Mire",
+    "Thoughtseize",
+    "Unholy Annex / Ritual Chamber",
+    "Unlicensed Hearse",
+    "Urborg, Tomb of Yawgmoth"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 13,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90324&d=885676&f=PI",
+  "mainboard": [
+    {
+      "name": "Abrupt Decay",
+      "count": 3
+    },
+    {
+      "name": "Badgermole Cub",
+      "count": 4
+    },
+    {
+      "name": "Bitter Triumph",
+      "count": 2
+    },
+    {
+      "name": "Blooming Marsh",
+      "count": 4
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Gollum, Riddle Master",
+      "count": 3
+    },
+    {
+      "name": "Graveyard Trespasser",
+      "count": 4
+    },
+    {
+      "name": "Llanowar Wastes",
+      "count": 4
+    },
+    {
+      "name": "Mutavault",
+      "count": 4
+    },
+    {
+      "name": "Overgrown Tomb",
+      "count": 4
+    },
+    {
+      "name": "Professor Dellian Fel",
+      "count": 4
+    },
+    {
+      "name": "Restless Cottage",
+      "count": 2
+    },
+    {
+      "name": "Sheoldred, the Apocalypse",
+      "count": 3
+    },
+    {
+      "name": "Swamp",
+      "count": 3
+    },
+    {
+      "name": "Takenuma, Abandoned Mire",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Unholy Annex / Ritual Chamber",
+      "count": 4
+    },
+    {
+      "name": "Urborg, Tomb of Yawgmoth",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Collective Brutality",
+      "count": 4
+    },
+    {
+      "name": "Invoke Despair",
+      "count": 3
+    },
+    {
+      "name": "Path of Peril",
+      "count": 2
+    },
+    {
+      "name": "Phyrexian Arena",
+      "count": 2
+    },
+    {
+      "name": "Unlicensed Hearse",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "476e126db1b2b277",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "B": 42,
+      "G": 11
+    },
+    "sourceCounts": {
+      "B": 15,
+      "G": 12,
+      "C": 4
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Blooming Marsh",
+        "count": 4
+      },
+      {
+        "name": "Llanowar Wastes",
+        "count": 4
+      },
+      {
+        "name": "Mutavault",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-card-artifact+local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Professor Dellian Fel"
+}

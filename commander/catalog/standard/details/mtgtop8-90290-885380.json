@@ -1,0 +1,240 @@
+{
+  "id": "mtgtop8-90290-885380",
+  "format": "standard",
+  "name": "Temur Aggro",
+  "archetype": "Temur Aggro",
+  "colors": [
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-major-events"
+  ],
+  "cardNames": [
+    "Abrade",
+    "Bolt Bend",
+    "Botanical Sanctum",
+    "Breeding Pool",
+    "Devastating Onslaught",
+    "Disdainful Stroke",
+    "Fire Magic",
+    "Forest",
+    "Formidable Speaker",
+    "Ghost Vacuum",
+    "Hex Magic",
+    "Interdimensional Web Watch",
+    "Into the Flood Maw",
+    "Island",
+    "Lake-town Mariners",
+    "Lavaleaper",
+    "Llanowar Elves",
+    "Marang River Regent",
+    "Michelangelo's Technique",
+    "Multiversal Passage",
+    "Negate",
+    "Outcaster Trailblazer",
+    "Quantum Riddler",
+    "Riverpyre Verge",
+    "Spell Pierce",
+    "Spider Manifestation",
+    "Spider-Sense",
+    "Starting Town",
+    "Stomping Ground",
+    "Stormcarved Coast",
+    "Temur Battlecrier",
+    "Willowrush Verge"
+  ],
+  "event": "BIG MAGIC Open Vol.15 - Champions Cup Premium Qualifier @ Tokyo (Japan)",
+  "date": "2026-08-31",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90290&d=885380&f=ST",
+  "mainboard": [
+    {
+      "name": "Botanical Sanctum",
+      "count": 2
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 4
+    },
+    {
+      "name": "Devastating Onslaught",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 2
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 1
+    },
+    {
+      "name": "Hex Magic",
+      "count": 1
+    },
+    {
+      "name": "Interdimensional Web Watch",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Lavaleaper",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 4
+    },
+    {
+      "name": "Marang River Regent",
+      "count": 2
+    },
+    {
+      "name": "Michelangelo's Technique",
+      "count": 4
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 2
+    },
+    {
+      "name": "Outcaster Trailblazer",
+      "count": 4
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 3
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Spider Manifestation",
+      "count": 4
+    },
+    {
+      "name": "Starting Town",
+      "count": 4
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 4
+    },
+    {
+      "name": "Stormcarved Coast",
+      "count": 1
+    },
+    {
+      "name": "Temur Battlecrier",
+      "count": 4
+    },
+    {
+      "name": "Willowrush Verge",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 2
+    },
+    {
+      "name": "Bolt Bend",
+      "count": 1
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Fire Magic",
+      "count": 2
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 2
+    },
+    {
+      "name": "Into the Flood Maw",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Lake-town Mariners",
+      "count": 1
+    },
+    {
+      "name": "Marang River Regent",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Spider-Sense",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "5589780361f43af8",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 14,
+      "G": 21,
+      "U": 16
+    },
+    "sourceCounts": {
+      "G": 13,
+      "U": 10,
+      "R": 6
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Breeding Pool",
+        "count": 4
+      },
+      {
+        "name": "Starting Town",
+        "count": 4
+      },
+      {
+        "name": "Stomping Ground",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Marang River Regent"
+}

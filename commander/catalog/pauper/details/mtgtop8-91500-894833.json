@@ -1,0 +1,155 @@
+{
+  "id": "mtgtop8-91500-894833",
+  "format": "pauper",
+  "name": "Elves",
+  "archetype": "Elves",
+  "colors": [
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Avenging Hunter",
+    "Deglamer",
+    "Forest",
+    "Fyndhorn Elves",
+    "Generous Ent",
+    "Gingerbread Cabin",
+    "Lead the Stampede",
+    "Lignify",
+    "Llanowar Elves",
+    "Masked Vandal",
+    "Monstrous Emergence",
+    "Nyxborn Hydra",
+    "Priest of Titania",
+    "Primordial Pachyderm",
+    "Quirion Ranger",
+    "Sagu Wildling",
+    "Spinewoods Paladin",
+    "Timberwatch Elf",
+    "Winding Way"
+  ],
+  "event": "Ritual de Terça @ Meeple's Club",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91500&d=894833&f=PAU",
+  "mainboard": [
+    {
+      "name": "Avenging Hunter",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 13
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 4
+    },
+    {
+      "name": "Generous Ent",
+      "count": 4
+    },
+    {
+      "name": "Gingerbread Cabin",
+      "count": 1
+    },
+    {
+      "name": "Lead the Stampede",
+      "count": 4
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 4
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 4
+    },
+    {
+      "name": "Nyxborn Hydra",
+      "count": 4
+    },
+    {
+      "name": "Priest of Titania",
+      "count": 4
+    },
+    {
+      "name": "Quirion Ranger",
+      "count": 4
+    },
+    {
+      "name": "Sagu Wildling",
+      "count": 2
+    },
+    {
+      "name": "Timberwatch Elf",
+      "count": 4
+    },
+    {
+      "name": "Winding Way",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Deglamer",
+      "count": 2
+    },
+    {
+      "name": "Lignify",
+      "count": 1
+    },
+    {
+      "name": "Monstrous Emergence",
+      "count": 4
+    },
+    {
+      "name": "Primordial Pachyderm",
+      "count": 4
+    },
+    {
+      "name": "Spinewoods Paladin",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "dbd30301135c0788",
+  "manaProfile": {
+    "colors": [
+      "G"
+    ],
+    "pipCounts": {
+      "G": 48
+    },
+    "sourceCounts": {
+      "G": 14
+    },
+    "landCount": 14,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 13
+      },
+      {
+        "name": "Gingerbread Cabin",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 14,
+      "totalCardCount": 14,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Generous Ent"
+}

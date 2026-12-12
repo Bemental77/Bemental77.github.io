@@ -1,0 +1,220 @@
+{
+  "id": "mtgtop8-91576-895385",
+  "format": "pauper",
+  "name": "Walls Combo",
+  "archetype": "Walls Combo",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Axebane Guardian",
+    "Beastrider Vanguard",
+    "Crown of Awe",
+    "Drift of Phantasms",
+    "Faerie Macabre",
+    "Forest",
+    "Freed from the Real",
+    "Galvanic Alchemist",
+    "Generous Ent",
+    "Holdout Settlement",
+    "Lead the Stampede",
+    "Masked Vandal",
+    "Nyxborn Hydra",
+    "Orochi Leafcaller",
+    "Overgrown Battlement",
+    "Pulse of Murasa",
+    "Quirion Ranger",
+    "Reaping the Graves",
+    "Sagu Wildling",
+    "Saruli Caretaker",
+    "Scattershot Archer",
+    "Scholar of Athreos",
+    "Shield-Wall Sentinel",
+    "Spore Frog",
+    "Tamiyo's Safekeeping",
+    "Tinder Wall",
+    "Tuktuk Rubblefort",
+    "Valakut Invoker",
+    "Winding Way"
+  ],
+  "event": "Sesta Tappa \"Road to Eternal Geddon\" Lega @ Golfo di Gaeta (Italy)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91576&d=895385&f=PAU",
+  "mainboard": [
+    {
+      "name": "Axebane Guardian",
+      "count": 4
+    },
+    {
+      "name": "Beastrider Vanguard",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 10
+    },
+    {
+      "name": "Freed from the Real",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Alchemist",
+      "count": 1
+    },
+    {
+      "name": "Generous Ent",
+      "count": 4
+    },
+    {
+      "name": "Holdout Settlement",
+      "count": 1
+    },
+    {
+      "name": "Lead the Stampede",
+      "count": 4
+    },
+    {
+      "name": "Nyxborn Hydra",
+      "count": 1
+    },
+    {
+      "name": "Orochi Leafcaller",
+      "count": 1
+    },
+    {
+      "name": "Overgrown Battlement",
+      "count": 4
+    },
+    {
+      "name": "Pulse of Murasa",
+      "count": 1
+    },
+    {
+      "name": "Quirion Ranger",
+      "count": 4
+    },
+    {
+      "name": "Sagu Wildling",
+      "count": 2
+    },
+    {
+      "name": "Saruli Caretaker",
+      "count": 4
+    },
+    {
+      "name": "Scholar of Athreos",
+      "count": 1
+    },
+    {
+      "name": "Shield-Wall Sentinel",
+      "count": 2
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Tinder Wall",
+      "count": 2
+    },
+    {
+      "name": "Tuktuk Rubblefort",
+      "count": 2
+    },
+    {
+      "name": "Valakut Invoker",
+      "count": 1
+    },
+    {
+      "name": "Winding Way",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Crown of Awe",
+      "count": 2
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 3
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 3
+    },
+    {
+      "name": "Reaping the Graves",
+      "count": 1
+    },
+    {
+      "name": "Scattershot Archer",
+      "count": 2
+    },
+    {
+      "name": "Spore Frog",
+      "count": 2
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "1040491f87a56809",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 39,
+      "U": 6,
+      "W": 1,
+      "R": 3
+    },
+    "sourceCounts": {
+      "G": 10
+    },
+    "landCount": 11,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 10
+      },
+      {
+        "name": "Holdout Settlement",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 23,
+      "totalCardCount": 23,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Generous Ent"
+}

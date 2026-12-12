@@ -1,0 +1,445 @@
+{
+  "id": "archidekt-9435259",
+  "format": "paupercommander",
+  "name": "Arabella",
+  "archetype": "Arabella",
+  "colors": [
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Accorder's Shield",
+    "Ancient Den",
+    "Angelic Gift",
+    "Arabella, Abandoned Doll",
+    "Battle Hymn",
+    "Big Score",
+    "Blacksmith's Skill",
+    "Captain's Call",
+    "Carrot Cake",
+    "Cartouche of Solidarity",
+    "Cathar's Shield",
+    "Clowning Around",
+    "Demand Answers",
+    "Destroy Evil",
+    "Dragon Fodder",
+    "Empty the Warrens",
+    "Forbidden Friendship",
+    "Foundry Helix",
+    "Foundry Street Denizen",
+    "Friendly Teddy",
+    "Gather the Townsfolk",
+    "Goblin Instigator",
+    "Goblin Smuggler",
+    "Goblin Tomb Raider",
+    "Goblin Tunneler",
+    "Gods Willing",
+    "Gold Myr",
+    "Guardians' Pledge",
+    "Hardened Escort",
+    "Hordeling Outburst",
+    "Impact Tremors",
+    "Implement of Combustion",
+    "Impulsive Pilferer",
+    "Inspired Charge",
+    "Inspiring Overseer",
+    "Iron Myr",
+    "Journey to Nowhere",
+    "Kor Skyfisher",
+    "Krenko's Command",
+    "Kuldotha Rebirth",
+    "Lifecreed Duo",
+    "Living Phone",
+    "Mogg War Marshal",
+    "Molten Gatekeeper",
+    "Mountain",
+    "Myr Enforcer",
+    "Novice Inspector",
+    "Ornithopter",
+    "Ornithopter of Paradise",
+    "Outlaw Medic",
+    "Pathmaker Initiate",
+    "Plains",
+    "Priest of Ancient Lore",
+    "Quarrel's End",
+    "Ragged Playmate",
+    "Raid Bombardment",
+    "Raise the Alarm",
+    "Ral's Reinforcements",
+    "Reckless Lackey",
+    "Rootborn Defenses",
+    "Sarpadian Simulacrum",
+    "Shattering Blow",
+    "Simian Spirit Guide",
+    "Soul Warden",
+    "Spidersilk Net",
+    "Spirited Companion",
+    "Suture Priest",
+    "Thraben Inspector",
+    "Thrill of Possibility",
+    "Tinker's Tote",
+    "Triplicate Spirits",
+    "Tuktuk Rubblefort",
+    "Vicious Clown",
+    "Voldaren Epicure",
+    "Witty Roastmaster"
+  ],
+  "event": "Archidekt",
+  "date": "2024-12-01",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/9435259",
+  "mainboard": [
+    {
+      "name": "Accorder's Shield",
+      "count": 1
+    },
+    {
+      "name": "Ancient Den",
+      "count": 1
+    },
+    {
+      "name": "Angelic Gift",
+      "count": 1
+    },
+    {
+      "name": "Battle Hymn",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Blacksmith's Skill",
+      "count": 1
+    },
+    {
+      "name": "Captain's Call",
+      "count": 1
+    },
+    {
+      "name": "Carrot Cake",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Solidarity",
+      "count": 1
+    },
+    {
+      "name": "Cathar's Shield",
+      "count": 1
+    },
+    {
+      "name": "Clowning Around",
+      "count": 1
+    },
+    {
+      "name": "Demand Answers",
+      "count": 1
+    },
+    {
+      "name": "Destroy Evil",
+      "count": 1
+    },
+    {
+      "name": "Dragon Fodder",
+      "count": 1
+    },
+    {
+      "name": "Empty the Warrens",
+      "count": 1
+    },
+    {
+      "name": "Forbidden Friendship",
+      "count": 1
+    },
+    {
+      "name": "Foundry Helix",
+      "count": 1
+    },
+    {
+      "name": "Foundry Street Denizen",
+      "count": 1
+    },
+    {
+      "name": "Friendly Teddy",
+      "count": 1
+    },
+    {
+      "name": "Gather the Townsfolk",
+      "count": 1
+    },
+    {
+      "name": "Goblin Instigator",
+      "count": 1
+    },
+    {
+      "name": "Goblin Smuggler",
+      "count": 1
+    },
+    {
+      "name": "Goblin Tomb Raider",
+      "count": 1
+    },
+    {
+      "name": "Goblin Tunneler",
+      "count": 1
+    },
+    {
+      "name": "Gods Willing",
+      "count": 1
+    },
+    {
+      "name": "Gold Myr",
+      "count": 1
+    },
+    {
+      "name": "Guardians' Pledge",
+      "count": 1
+    },
+    {
+      "name": "Hardened Escort",
+      "count": 1
+    },
+    {
+      "name": "Hordeling Outburst",
+      "count": 1
+    },
+    {
+      "name": "Impact Tremors",
+      "count": 1
+    },
+    {
+      "name": "Implement of Combustion",
+      "count": 1
+    },
+    {
+      "name": "Impulsive Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Inspired Charge",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Overseer",
+      "count": 1
+    },
+    {
+      "name": "Iron Myr",
+      "count": 1
+    },
+    {
+      "name": "Journey to Nowhere",
+      "count": 1
+    },
+    {
+      "name": "Kor Skyfisher",
+      "count": 1
+    },
+    {
+      "name": "Krenko's Command",
+      "count": 1
+    },
+    {
+      "name": "Kuldotha Rebirth",
+      "count": 1
+    },
+    {
+      "name": "Lifecreed Duo",
+      "count": 1
+    },
+    {
+      "name": "Living Phone",
+      "count": 1
+    },
+    {
+      "name": "Mogg War Marshal",
+      "count": 1
+    },
+    {
+      "name": "Molten Gatekeeper",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 14
+    },
+    {
+      "name": "Myr Enforcer",
+      "count": 1
+    },
+    {
+      "name": "Novice Inspector",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Outlaw Medic",
+      "count": 1
+    },
+    {
+      "name": "Pathmaker Initiate",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 13
+    },
+    {
+      "name": "Priest of Ancient Lore",
+      "count": 1
+    },
+    {
+      "name": "Quarrel's End",
+      "count": 1
+    },
+    {
+      "name": "Ragged Playmate",
+      "count": 1
+    },
+    {
+      "name": "Raid Bombardment",
+      "count": 1
+    },
+    {
+      "name": "Raise the Alarm",
+      "count": 1
+    },
+    {
+      "name": "Ral's Reinforcements",
+      "count": 1
+    },
+    {
+      "name": "Reckless Lackey",
+      "count": 1
+    },
+    {
+      "name": "Rootborn Defenses",
+      "count": 1
+    },
+    {
+      "name": "Sarpadian Simulacrum",
+      "count": 1
+    },
+    {
+      "name": "Shattering Blow",
+      "count": 1
+    },
+    {
+      "name": "Simian Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Soul Warden",
+      "count": 1
+    },
+    {
+      "name": "Spidersilk Net",
+      "count": 1
+    },
+    {
+      "name": "Spirited Companion",
+      "count": 1
+    },
+    {
+      "name": "Suture Priest",
+      "count": 1
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 1
+    },
+    {
+      "name": "Thrill of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Tinker's Tote",
+      "count": 1
+    },
+    {
+      "name": "Triplicate Spirits",
+      "count": 1
+    },
+    {
+      "name": "Tuktuk Rubblefort",
+      "count": 1
+    },
+    {
+      "name": "Vicious Clown",
+      "count": 1
+    },
+    {
+      "name": "Voldaren Epicure",
+      "count": 1
+    },
+    {
+      "name": "Witty Roastmaster",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Arabella, Abandoned Doll",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by IndoChyna"
+  ],
+  "hash": "9931e0fcb51316c5",
+  "viewCount": 2605,
+  "manaProfile": {
+    "colors": [
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 33,
+      "R": 34
+    },
+    "sourceCounts": {
+      "W": 14,
+      "R": 14
+    },
+    "landCount": 28,
+    "predominantColors": [
+      "W",
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 14
+      },
+      {
+        "name": "Plains",
+        "count": 13
+      },
+      {
+        "name": "Ancient Den",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 74,
+      "totalCardCount": 74,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Myr Enforcer"
+}

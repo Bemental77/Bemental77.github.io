@@ -1,0 +1,233 @@
+{
+  "id": "mtgtop8-91675-896242",
+  "format": "modern",
+  "name": "Through the Breach",
+  "archetype": "Through the Breach",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Cavern of Souls",
+    "Consign to Memory",
+    "Devourer of Destiny",
+    "Disruptor Flute",
+    "Eldrazi Temple",
+    "Emrakul, the Aeons Torn",
+    "Gemstone Caverns",
+    "Grafdigger's Cage",
+    "Island",
+    "Kozilek's Command",
+    "Kozilek's Return",
+    "Meltdown",
+    "Mistrise Village",
+    "Mountain",
+    "Mystical Dispute",
+    "Nulldrifter",
+    "Scalding Tarn",
+    "Sire of Seven Deaths",
+    "Spell Snare",
+    "Spider-Punk",
+    "Steam Vents",
+    "Stock Up",
+    "Talisman of Creativity",
+    "Through the Breach",
+    "Thundering Falls",
+    "Torpor Orb",
+    "Trinisphere",
+    "Ugin's Labyrinth",
+    "Ulamog, the Defiler",
+    "Unholy Heat",
+    "Yggdrasil, Rebirth Engine"
+  ],
+  "event": "Champions Cup Final @ BIG MAGIC (Yokohama, Japan)",
+  "date": "",
+  "placement": 33,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91675&d=896242&f=MO",
+  "mainboard": [
+    {
+      "name": "Cavern of Souls",
+      "count": 2
+    },
+    {
+      "name": "Devourer of Destiny",
+      "count": 3
+    },
+    {
+      "name": "Eldrazi Temple",
+      "count": 4
+    },
+    {
+      "name": "Emrakul, the Aeons Torn",
+      "count": 3
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Kozilek's Command",
+      "count": 4
+    },
+    {
+      "name": "Kozilek's Return",
+      "count": 2
+    },
+    {
+      "name": "Mistrise Village",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Nulldrifter",
+      "count": 4
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 4
+    },
+    {
+      "name": "Sire of Seven Deaths",
+      "count": 1
+    },
+    {
+      "name": "Spell Snare",
+      "count": 1
+    },
+    {
+      "name": "Steam Vents",
+      "count": 1
+    },
+    {
+      "name": "Stock Up",
+      "count": 4
+    },
+    {
+      "name": "Talisman of Creativity",
+      "count": 4
+    },
+    {
+      "name": "Through the Breach",
+      "count": 4
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 2
+    },
+    {
+      "name": "Torpor Orb",
+      "count": 1
+    },
+    {
+      "name": "Ugin's Labyrinth",
+      "count": 4
+    },
+    {
+      "name": "Ulamog, the Defiler",
+      "count": 4
+    },
+    {
+      "name": "Unholy Heat",
+      "count": 2
+    },
+    {
+      "name": "Yggdrasil, Rebirth Engine",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Consign to Memory",
+      "count": 3
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 1
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 2
+    },
+    {
+      "name": "Kozilek's Return",
+      "count": 1
+    },
+    {
+      "name": "Meltdown",
+      "count": 2
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 1
+    },
+    {
+      "name": "Sire of Seven Deaths",
+      "count": 1
+    },
+    {
+      "name": "Spider-Punk",
+      "count": 1
+    },
+    {
+      "name": "Trinisphere",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "6583edff11d926b5",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "C": 14,
+      "R": 8,
+      "U": 5
+    },
+    "sourceCounts": {
+      "C": 8,
+      "U": 5,
+      "R": 4
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Eldrazi Temple",
+        "count": 4
+      },
+      {
+        "name": "Scalding Tarn",
+        "count": 4
+      },
+      {
+        "name": "Ugin's Labyrinth",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Emrakul, the Aeons Torn"
+}

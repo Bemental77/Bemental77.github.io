@@ -1,0 +1,217 @@
+{
+  "id": "mtgtop8-90011-883227",
+  "format": "pioneer",
+  "name": "UR Ensoul",
+  "archetype": "UR Ensoul",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Bonecrusher Giant",
+    "Combat Courier",
+    "Darksteel Citadel",
+    "Disdainful Stroke",
+    "Ensoul Artifact",
+    "Fading Hope",
+    "Ghost Vacuum",
+    "Inti, Seneschal of the Sun",
+    "Island",
+    "Mountain",
+    "Mutavault",
+    "Rampaging Ferocidon",
+    "Rending Volley",
+    "Riverglide Pathway",
+    "Riverpyre Verge",
+    "Roast",
+    "Shadowspear",
+    "Shivan Reef",
+    "Shrapnel Blast",
+    "Smuggler's Copter",
+    "Spell Pierce",
+    "Spirebluff Canal",
+    "Spyglass Siren",
+    "Steam Vents",
+    "Stubborn Denial",
+    "Torch the Tower",
+    "Tormod's Crypt",
+    "Vibrant Outburst",
+    "Voldaren Epicure"
+  ],
+  "event": "Summer Sun's Zenith Qualifier @ TC (Tokyo, Japan)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90011&d=883227&f=PI",
+  "mainboard": [
+    {
+      "name": "Bonecrusher Giant",
+      "count": 4
+    },
+    {
+      "name": "Combat Courier",
+      "count": 3
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Ensoul Artifact",
+      "count": 4
+    },
+    {
+      "name": "Fading Hope",
+      "count": 2
+    },
+    {
+      "name": "Inti, Seneschal of the Sun",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Mutavault",
+      "count": 3
+    },
+    {
+      "name": "Riverglide Pathway",
+      "count": 4
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 1
+    },
+    {
+      "name": "Shivan Reef",
+      "count": 4
+    },
+    {
+      "name": "Shrapnel Blast",
+      "count": 4
+    },
+    {
+      "name": "Smuggler's Copter",
+      "count": 3
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Spyglass Siren",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Torch the Tower",
+      "count": 4
+    },
+    {
+      "name": "Vibrant Outburst",
+      "count": 2
+    },
+    {
+      "name": "Voldaren Epicure",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 2
+    },
+    {
+      "name": "Rampaging Ferocidon",
+      "count": 2
+    },
+    {
+      "name": "Rending Volley",
+      "count": 1
+    },
+    {
+      "name": "Roast",
+      "count": 2
+    },
+    {
+      "name": "Shadowspear",
+      "count": 2
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Stubborn Denial",
+      "count": 2
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "2b5a46fb6447e81d",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 25,
+      "U": 12
+    },
+    "sourceCounts": {
+      "C": 4,
+      "U": 14,
+      "R": 14
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "U",
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Riverglide Pathway",
+        "count": 4
+      },
+      {
+        "name": "Shivan Reef",
+        "count": 4
+      },
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Bonecrusher Giant"
+}

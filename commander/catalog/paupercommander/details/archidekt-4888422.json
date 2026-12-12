@@ -1,0 +1,434 @@
+{
+  "id": "archidekt-4888422",
+  "format": "paupercommander",
+  "name": "PDH Arwen",
+  "archetype": "PDH Arwen",
+  "colors": [
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Adaptive Sporesinger",
+    "Annoyed Altisaur",
+    "Anticognition",
+    "Aqueous Form",
+    "Artificer's Assistant",
+    "Arwen Undómiel",
+    "Augury Owl",
+    "Automatic Librarian",
+    "Behold the Multiverse",
+    "Bronze Walrus",
+    "Carnivorous Canopy",
+    "Caustic Caterpillar",
+    "Chance-Met Elves",
+    "Cloudreader Sphinx",
+    "Coiling Oracle",
+    "Condescend",
+    "Contact Other Plane",
+    "Crystal Grotto",
+    "Deliberate",
+    "Djinni Windseer",
+    "Duskshell Crawler",
+    "Elven Farsight",
+    "Erratic Mutation",
+    "Evolving Wilds",
+    "Faerie Seer",
+    "Forest",
+    "Galadhrim Guide",
+    "Gnarlid Colony",
+    "Grey Havens Navigator",
+    "Growth Spiral",
+    "Island",
+    "Lembas",
+    "Llanowar Empath",
+    "Lothlórien Lookout",
+    "Moonfolk Puzzlemaker",
+    "Mulldrifter",
+    "Myr Custodian",
+    "Negate",
+    "Omen of the Hunt",
+    "Omen of the Sea",
+    "Omenspeaker",
+    "Opt",
+    "Path of Ancestry",
+    "Pollenbright Druid",
+    "Preordain",
+    "Prescient Chimera",
+    "Pridemalkin",
+    "Prophet of the Peak",
+    "Quandrix Campus",
+    "Ram Through",
+    "Rampant Growth",
+    "Ravenform",
+    "Resculpt",
+    "Return to Nature",
+    "Rimewood Falls",
+    "Serum Visions",
+    "Shower of Arrows",
+    "Sigiled Starfish",
+    "Silver Raven",
+    "Simic Growth Chamber",
+    "Simic Signet",
+    "Smell Fear",
+    "Spined Megalodon",
+    "Tamiyo's Epiphany",
+    "Tangled Islet",
+    "Thirsting Roots",
+    "Thrummingbird",
+    "Track Down",
+    "Unexplained Vision",
+    "Urban Daggertooth",
+    "Willow-Wind",
+    "Witching Well",
+    "Wood Elves"
+  ],
+  "event": "Archidekt",
+  "date": "2023-07-10",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4888422",
+  "mainboard": [
+    {
+      "name": "Adaptive Sporesinger",
+      "count": 1
+    },
+    {
+      "name": "Annoyed Altisaur",
+      "count": 1
+    },
+    {
+      "name": "Anticognition",
+      "count": 1
+    },
+    {
+      "name": "Aqueous Form",
+      "count": 1
+    },
+    {
+      "name": "Artificer's Assistant",
+      "count": 1
+    },
+    {
+      "name": "Augury Owl",
+      "count": 1
+    },
+    {
+      "name": "Automatic Librarian",
+      "count": 1
+    },
+    {
+      "name": "Behold the Multiverse",
+      "count": 1
+    },
+    {
+      "name": "Bronze Walrus",
+      "count": 1
+    },
+    {
+      "name": "Carnivorous Canopy",
+      "count": 1
+    },
+    {
+      "name": "Caustic Caterpillar",
+      "count": 1
+    },
+    {
+      "name": "Chance-Met Elves",
+      "count": 1
+    },
+    {
+      "name": "Cloudreader Sphinx",
+      "count": 1
+    },
+    {
+      "name": "Coiling Oracle",
+      "count": 1
+    },
+    {
+      "name": "Condescend",
+      "count": 1
+    },
+    {
+      "name": "Contact Other Plane",
+      "count": 1
+    },
+    {
+      "name": "Crystal Grotto",
+      "count": 1
+    },
+    {
+      "name": "Deliberate",
+      "count": 1
+    },
+    {
+      "name": "Djinni Windseer",
+      "count": 1
+    },
+    {
+      "name": "Duskshell Crawler",
+      "count": 1
+    },
+    {
+      "name": "Elven Farsight",
+      "count": 1
+    },
+    {
+      "name": "Erratic Mutation",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Faerie Seer",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 14
+    },
+    {
+      "name": "Galadhrim Guide",
+      "count": 1
+    },
+    {
+      "name": "Gnarlid Colony",
+      "count": 1
+    },
+    {
+      "name": "Grey Havens Navigator",
+      "count": 1
+    },
+    {
+      "name": "Growth Spiral",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 15
+    },
+    {
+      "name": "Lembas",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Empath",
+      "count": 1
+    },
+    {
+      "name": "Lothlórien Lookout",
+      "count": 1
+    },
+    {
+      "name": "Moonfolk Puzzlemaker",
+      "count": 1
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 1
+    },
+    {
+      "name": "Myr Custodian",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Omen of the Hunt",
+      "count": 1
+    },
+    {
+      "name": "Omen of the Sea",
+      "count": 1
+    },
+    {
+      "name": "Omenspeaker",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Pollenbright Druid",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Prescient Chimera",
+      "count": 1
+    },
+    {
+      "name": "Pridemalkin",
+      "count": 1
+    },
+    {
+      "name": "Prophet of the Peak",
+      "count": 1
+    },
+    {
+      "name": "Quandrix Campus",
+      "count": 1
+    },
+    {
+      "name": "Ram Through",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Ravenform",
+      "count": 1
+    },
+    {
+      "name": "Resculpt",
+      "count": 1
+    },
+    {
+      "name": "Return to Nature",
+      "count": 1
+    },
+    {
+      "name": "Rimewood Falls",
+      "count": 1
+    },
+    {
+      "name": "Serum Visions",
+      "count": 1
+    },
+    {
+      "name": "Shower of Arrows",
+      "count": 1
+    },
+    {
+      "name": "Sigiled Starfish",
+      "count": 1
+    },
+    {
+      "name": "Silver Raven",
+      "count": 1
+    },
+    {
+      "name": "Simic Growth Chamber",
+      "count": 1
+    },
+    {
+      "name": "Simic Signet",
+      "count": 1
+    },
+    {
+      "name": "Smell Fear",
+      "count": 1
+    },
+    {
+      "name": "Spined Megalodon",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Epiphany",
+      "count": 1
+    },
+    {
+      "name": "Tangled Islet",
+      "count": 1
+    },
+    {
+      "name": "Thirsting Roots",
+      "count": 1
+    },
+    {
+      "name": "Thrummingbird",
+      "count": 1
+    },
+    {
+      "name": "Track Down",
+      "count": 1
+    },
+    {
+      "name": "Unexplained Vision",
+      "count": 1
+    },
+    {
+      "name": "Urban Daggertooth",
+      "count": 1
+    },
+    {
+      "name": "Willow-Wind",
+      "count": 1
+    },
+    {
+      "name": "Witching Well",
+      "count": 1
+    },
+    {
+      "name": "Wood Elves",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Arwen Undómiel",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by willtapply"
+  ],
+  "hash": "ff6e87c245f0ba2f",
+  "viewCount": 1318,
+  "manaProfile": {
+    "colors": [
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 27,
+      "U": 36
+    },
+    "sourceCounts": {
+      "G": 18,
+      "U": 19
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 15
+      },
+      {
+        "name": "Forest",
+        "count": 14
+      },
+      {
+        "name": "Crystal Grotto",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 72,
+      "totalCardCount": 72,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Annoyed Altisaur"
+}

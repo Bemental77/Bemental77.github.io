@@ -1,0 +1,176 @@
+{
+  "id": "mtgtop8-83498-834254",
+  "format": "standard",
+  "name": "Mono Black Control",
+  "archetype": "Mono Black Control",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Beseech the Mirror",
+    "Bitter Triumph",
+    "Corpses of the Lost",
+    "Deadly Cover-Up",
+    "Deep-Cavern Bat",
+    "Duress",
+    "Forsaken Miner",
+    "Ghost Vacuum",
+    "Intimidation Tactics",
+    "Mischievous Sneakling",
+    "Requiting Hex",
+    "Rush of Dread",
+    "Shoot the Sheriff",
+    "Soulstone Sanctuary",
+    "Stalactite Dagger",
+    "Strategic Betrayal",
+    "Swamp",
+    "Tragic Trajectory",
+    "Unholy Annex / Ritual Chamber",
+    "Unstoppable Slasher"
+  ],
+  "event": "Foundational Standard (No UB) @ SterilizedMilk Cup",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=83498&d=834254&f=ST",
+  "mainboard": [
+    {
+      "name": "Bitter Triumph",
+      "count": 1
+    },
+    {
+      "name": "Corpses of the Lost",
+      "count": 4
+    },
+    {
+      "name": "Forsaken Miner",
+      "count": 4
+    },
+    {
+      "name": "Intimidation Tactics",
+      "count": 2
+    },
+    {
+      "name": "Mischievous Sneakling",
+      "count": 4
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 4
+    },
+    {
+      "name": "Shoot the Sheriff",
+      "count": 2
+    },
+    {
+      "name": "Soulstone Sanctuary",
+      "count": 3
+    },
+    {
+      "name": "Stalactite Dagger",
+      "count": 2
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 3
+    },
+    {
+      "name": "Swamp",
+      "count": 21
+    },
+    {
+      "name": "Tragic Trajectory",
+      "count": 2
+    },
+    {
+      "name": "Unholy Annex / Ritual Chamber",
+      "count": 4
+    },
+    {
+      "name": "Unstoppable Slasher",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Beseech the Mirror",
+      "count": 1
+    },
+    {
+      "name": "Deadly Cover-Up",
+      "count": 3
+    },
+    {
+      "name": "Deep-Cavern Bat",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 2
+    },
+    {
+      "name": "Intimidation Tactics",
+      "count": 2
+    },
+    {
+      "name": "Rush of Dread",
+      "count": 1
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "6896bee169cefd1e",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 42,
+      "U": 4
+    },
+    "sourceCounts": {
+      "C": 3,
+      "B": 21
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 21
+      },
+      {
+        "name": "Soulstone Sanctuary",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-card-artifact+local-scryfall-bulk",
+      "resolvedCardCount": 14,
+      "totalCardCount": 14,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Corpses of the Lost"
+}

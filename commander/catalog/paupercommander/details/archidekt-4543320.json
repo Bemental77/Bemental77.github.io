@@ -1,0 +1,410 @@
+{
+  "id": "archidekt-4543320",
+  "format": "paupercommander",
+  "name": "Pauper Commander: Urgoros Voltron",
+  "archetype": "Pauper Commander: Urgoros Voltron",
+  "colors": [
+    "B"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Alley Grifters",
+    "Aspect of Lamprey",
+    "Bonesplitter",
+    "Bubbling Muck",
+    "Burglar Rat",
+    "Casting of Bones",
+    "Ceremonial Knife",
+    "Chainflail Centipede",
+    "Commander's Sphere",
+    "Contaminated Ground",
+    "Cranial Plating",
+    "Cruel Grimnarch",
+    "Dark Favor",
+    "Dark Ritual",
+    "Defile",
+    "Demonic Vigor",
+    "Dragon Shadow",
+    "Dredging Claw",
+    "Dross Golem",
+    "Dying Wail",
+    "Elderfang Disciple",
+    "Elvish Doomsayer",
+    "Environmental Sciences",
+    "Eternal Thirst",
+    "Evolving Wilds",
+    "Funeral Charm",
+    "Gloomfang Mauler",
+    "Goldvein Pick",
+    "Golem-Skin Gauntlets",
+    "Haunted Cloak",
+    "Infernal Scarring",
+    "Injector Crocodile",
+    "Kaya's Ghostform",
+    "Leather Armor",
+    "Liliana's Shade",
+    "Liliana's Specter",
+    "Navigation Orb",
+    "Necromancer's Magemark",
+    "Nezumi Informant",
+    "Night's Whisper",
+    "Nighthaze",
+    "Parasitic Impetus",
+    "Phyresis",
+    "Pilgrim's Eye",
+    "Pointed Discussion",
+    "Prying Blade",
+    "Quag Vampires",
+    "Read the Bones",
+    "Rouse",
+    "Scourgemark",
+    "Sewer Shambler",
+    "Shambling Ghast",
+    "Shred Memory",
+    "Sign in Blood",
+    "Sink into Takenuma",
+    "Skittering Surveyor",
+    "Skyblinder Staff",
+    "Swamp",
+    "Terramorphic Expanse",
+    "Twisted Abomination",
+    "Unhallowed Pact",
+    "Unholy Indenture",
+    "Unholy Strength",
+    "Urgoros, the Empty One",
+    "Virus Beetle",
+    "Vorrac Battlehorns",
+    "Wayfarer's Bauble",
+    "Witch's Cottage"
+  ],
+  "event": "Archidekt",
+  "date": "2023-10-23",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4543320",
+  "mainboard": [
+    {
+      "name": "Alley Grifters",
+      "count": 1
+    },
+    {
+      "name": "Aspect of Lamprey",
+      "count": 1
+    },
+    {
+      "name": "Bonesplitter",
+      "count": 1
+    },
+    {
+      "name": "Bubbling Muck",
+      "count": 1
+    },
+    {
+      "name": "Burglar Rat",
+      "count": 1
+    },
+    {
+      "name": "Casting of Bones",
+      "count": 1
+    },
+    {
+      "name": "Ceremonial Knife",
+      "count": 1
+    },
+    {
+      "name": "Chainflail Centipede",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Contaminated Ground",
+      "count": 1
+    },
+    {
+      "name": "Cranial Plating",
+      "count": 1
+    },
+    {
+      "name": "Cruel Grimnarch",
+      "count": 1
+    },
+    {
+      "name": "Dark Favor",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Defile",
+      "count": 1
+    },
+    {
+      "name": "Demonic Vigor",
+      "count": 1
+    },
+    {
+      "name": "Dragon Shadow",
+      "count": 1
+    },
+    {
+      "name": "Dredging Claw",
+      "count": 1
+    },
+    {
+      "name": "Dross Golem",
+      "count": 1
+    },
+    {
+      "name": "Dying Wail",
+      "count": 1
+    },
+    {
+      "name": "Elderfang Disciple",
+      "count": 1
+    },
+    {
+      "name": "Elvish Doomsayer",
+      "count": 1
+    },
+    {
+      "name": "Environmental Sciences",
+      "count": 1
+    },
+    {
+      "name": "Eternal Thirst",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Funeral Charm",
+      "count": 1
+    },
+    {
+      "name": "Gloomfang Mauler",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Golem-Skin Gauntlets",
+      "count": 1
+    },
+    {
+      "name": "Haunted Cloak",
+      "count": 1
+    },
+    {
+      "name": "Infernal Scarring",
+      "count": 1
+    },
+    {
+      "name": "Injector Crocodile",
+      "count": 1
+    },
+    {
+      "name": "Kaya's Ghostform",
+      "count": 1
+    },
+    {
+      "name": "Leather Armor",
+      "count": 1
+    },
+    {
+      "name": "Liliana's Shade",
+      "count": 1
+    },
+    {
+      "name": "Liliana's Specter",
+      "count": 1
+    },
+    {
+      "name": "Navigation Orb",
+      "count": 1
+    },
+    {
+      "name": "Necromancer's Magemark",
+      "count": 1
+    },
+    {
+      "name": "Nezumi Informant",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Nighthaze",
+      "count": 1
+    },
+    {
+      "name": "Parasitic Impetus",
+      "count": 1
+    },
+    {
+      "name": "Phyresis",
+      "count": 1
+    },
+    {
+      "name": "Pilgrim's Eye",
+      "count": 1
+    },
+    {
+      "name": "Pointed Discussion",
+      "count": 1
+    },
+    {
+      "name": "Prying Blade",
+      "count": 1
+    },
+    {
+      "name": "Quag Vampires",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Rouse",
+      "count": 1
+    },
+    {
+      "name": "Scourgemark",
+      "count": 1
+    },
+    {
+      "name": "Sewer Shambler",
+      "count": 1
+    },
+    {
+      "name": "Shambling Ghast",
+      "count": 1
+    },
+    {
+      "name": "Shred Memory",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Sink into Takenuma",
+      "count": 1
+    },
+    {
+      "name": "Skittering Surveyor",
+      "count": 1
+    },
+    {
+      "name": "Skyblinder Staff",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 33
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Twisted Abomination",
+      "count": 1
+    },
+    {
+      "name": "Unhallowed Pact",
+      "count": 1
+    },
+    {
+      "name": "Unholy Indenture",
+      "count": 1
+    },
+    {
+      "name": "Unholy Strength",
+      "count": 1
+    },
+    {
+      "name": "Virus Beetle",
+      "count": 1
+    },
+    {
+      "name": "Vorrac Battlehorns",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Urgoros, the Empty One",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Budget",
+    "Discard",
+    "Voltron",
+    "by Dorkness_Unleashed"
+  ],
+  "hash": "8b16f16770029ec4",
+  "viewCount": 2122,
+  "manaProfile": {
+    "colors": [
+      "B"
+    ],
+    "pipCounts": {
+      "B": 51
+    },
+    "sourceCounts": {
+      "B": 34
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 33
+      },
+      {
+        "name": "Evolving Wilds",
+        "count": 1
+      },
+      {
+        "name": "Terramorphic Expanse",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 67,
+      "totalCardCount": 67,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Gloomfang Mauler"
+}

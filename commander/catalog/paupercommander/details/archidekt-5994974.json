@@ -1,0 +1,461 @@
+{
+  "id": "archidekt-5994974",
+  "format": "paupercommander",
+  "name": "Tatyova Pauper",
+  "archetype": "Tatyova Pauper",
+  "colors": [
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arcane Denial",
+    "Archaeomancer",
+    "Bant Panorama",
+    "Brainstorm",
+    "Capsize",
+    "Command Tower",
+    "Compulsive Research",
+    "Condescend",
+    "Counterspell",
+    "Crop Rotation",
+    "Cultivate",
+    "Daggermaw Megalodon",
+    "Deep Analysis",
+    "Deprive",
+    "Dispel",
+    "Dizzy Spell",
+    "Drift of Phantasms",
+    "Evolving Wilds",
+    "Expedition Map",
+    "Explore",
+    "Far Wanderings",
+    "Farseek",
+    "Frantic Search",
+    "Ghostly Flicker",
+    "Gitaxian Probe",
+    "Growth Spiral",
+    "Gush",
+    "Harrow",
+    "High Tide",
+    "Impulse",
+    "Into the North",
+    "Into the Roil",
+    "Kodama's Reach",
+    "Lignify",
+    "Llanowar Scout",
+    "Lose Focus",
+    "Lórien Revealed",
+    "Marauding Brinefang",
+    "Memory Lapse",
+    "Merchant Scroll",
+    "Mnemonic Wall",
+    "Moment's Peace",
+    "Muddle the Mixture",
+    "Mystic Sanctuary",
+    "Nature's Lore",
+    "Negate",
+    "Peregrine Drake",
+    "Ponder",
+    "Preordain",
+    "Promising Vein",
+    "Rampant Growth",
+    "Reclaim",
+    "Relic of Progenitus",
+    "Rimewood Falls",
+    "Sakura-Tribe Scout",
+    "Scaled Herbalist",
+    "Search for Tomorrow",
+    "Seat of the Synod",
+    "Shipwreck Dowser",
+    "Shire Terrace",
+    "Simic Growth Chamber",
+    "Skyshroud Claim",
+    "Skyshroud Ranger",
+    "Snakeskin Veil",
+    "Snow-Covered Forest",
+    "Snow-Covered Island",
+    "Tamiyo's Compleation",
+    "Tangled Islet",
+    "Tatyova, Benthic Druid",
+    "Terramorphic Expanse",
+    "Three Visits",
+    "Tidal Bore",
+    "Treasure Cruise",
+    "Utopia Sprawl",
+    "Walking Atlas",
+    "Whispers of the Muse",
+    "Witness Protection"
+  ],
+  "event": "Archidekt",
+  "date": "2025-07-08",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5994974",
+  "mainboard": [
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Bant Panorama",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Capsize",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Compulsive Research",
+      "count": 1
+    },
+    {
+      "name": "Condescend",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Crop Rotation",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Daggermaw Megalodon",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Deprive",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Dizzy Spell",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Expedition Map",
+      "count": 1
+    },
+    {
+      "name": "Explore",
+      "count": 1
+    },
+    {
+      "name": "Far Wanderings",
+      "count": 1
+    },
+    {
+      "name": "Farseek",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Growth Spiral",
+      "count": 1
+    },
+    {
+      "name": "Gush",
+      "count": 1
+    },
+    {
+      "name": "Harrow",
+      "count": 1
+    },
+    {
+      "name": "High Tide",
+      "count": 1
+    },
+    {
+      "name": "Impulse",
+      "count": 1
+    },
+    {
+      "name": "Into the North",
+      "count": 1
+    },
+    {
+      "name": "Into the Roil",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Lignify",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Scout",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Lose Focus",
+      "count": 1
+    },
+    {
+      "name": "Marauding Brinefang",
+      "count": 1
+    },
+    {
+      "name": "Memory Lapse",
+      "count": 1
+    },
+    {
+      "name": "Merchant Scroll",
+      "count": 1
+    },
+    {
+      "name": "Mnemonic Wall",
+      "count": 1
+    },
+    {
+      "name": "Moment's Peace",
+      "count": 1
+    },
+    {
+      "name": "Muddle the Mixture",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Nature's Lore",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Peregrine Drake",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Promising Vein",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Reclaim",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 1
+    },
+    {
+      "name": "Rimewood Falls",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Scout",
+      "count": 1
+    },
+    {
+      "name": "Scaled Herbalist",
+      "count": 1
+    },
+    {
+      "name": "Search for Tomorrow",
+      "count": 1
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 1
+    },
+    {
+      "name": "Shipwreck Dowser",
+      "count": 1
+    },
+    {
+      "name": "Shire Terrace",
+      "count": 1
+    },
+    {
+      "name": "Simic Growth Chamber",
+      "count": 1
+    },
+    {
+      "name": "Skyshroud Claim",
+      "count": 1
+    },
+    {
+      "name": "Skyshroud Ranger",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Snow-Covered Forest",
+      "count": 8
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 17
+    },
+    {
+      "name": "Tamiyo's Compleation",
+      "count": 1
+    },
+    {
+      "name": "Tangled Islet",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Three Visits",
+      "count": 1
+    },
+    {
+      "name": "Tidal Bore",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 1
+    },
+    {
+      "name": "Walking Atlas",
+      "count": 1
+    },
+    {
+      "name": "Whispers of the Muse",
+      "count": 1
+    },
+    {
+      "name": "Witness Protection",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Tatyova, Benthic Druid",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Combo",
+    "Competitive PDH",
+    "Lands Matter",
+    "Ramp",
+    "by Shinkirou"
+  ],
+  "hash": "eb1fe0ae64441497",
+  "viewCount": 1875,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 47,
+      "G": 23
+    },
+    "sourceCounts": {
+      "C": 3,
+      "U": 22,
+      "G": 11
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Island",
+        "count": 17
+      },
+      {
+        "name": "Snow-Covered Forest",
+        "count": 8
+      },
+      {
+        "name": "Bant Panorama",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 76,
+      "totalCardCount": 76,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

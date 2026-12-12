@@ -1,0 +1,443 @@
+{
+  "id": "archidekt-3842048",
+  "format": "paupercommander",
+  "name": "Baleful Strix [Pauper]",
+  "archetype": "Baleful Strix [Pauper]",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aether Spellbomb",
+    "Baleful Strix",
+    "Bojuka Bog",
+    "Brainstorm",
+    "Capsize",
+    "Cavern Harpy",
+    "Chainer's Edict",
+    "Command Tower",
+    "Counterspell",
+    "Curfew",
+    "Dark Ritual",
+    "Daze",
+    "Deep Analysis",
+    "Diabolic Edict",
+    "Dimir Aqueduct",
+    "Dimir Cluestone",
+    "Dimir Guildgate",
+    "Dismal Backwater",
+    "Duress",
+    "Escape Routes",
+    "Evincar's Justice",
+    "Evolving Wilds",
+    "Exclude",
+    "Explorer's Scope",
+    "Faerie Trickery",
+    "Feldon's Cane",
+    "Flesh to Dust",
+    "Geth's Verdict",
+    "Gitaxian Probe",
+    "Grasp of Darkness",
+    "Gravedigger",
+    "Halimar Depths",
+    "Hand of Emrakul",
+    "Haunted Fengraf",
+    "Hymn to Tourach",
+    "Inspiration",
+    "Into the Roil",
+    "Island",
+    "Lay Bare",
+    "Lonely Sandbar",
+    "Lotus Petal",
+    "Mind Knives",
+    "Mind Rot",
+    "Mind Stone",
+    "Mnemonic Wall",
+    "Muddle the Mixture",
+    "Mulldrifter",
+    "Murder",
+    "Ninja of the Deep Hours",
+    "Opal Palace",
+    "Peel from Reality",
+    "Phyrexian Rager",
+    "Polluted Mire",
+    "Ponder",
+    "Preordain",
+    "Read the Bones",
+    "Reaping the Graves",
+    "Recoil",
+    "Rend Flesh",
+    "Repeal",
+    "Rewind",
+    "Spell Pierce",
+    "Spy Network",
+    "Stab Wound",
+    "Swamp",
+    "Syphon Mind",
+    "Terramorphic Expanse",
+    "Think Twice",
+    "Tragic Slip",
+    "Treasure Cruise",
+    "Turn Aside",
+    "Twisted Abomination",
+    "Ulamog's Crusher",
+    "Wayfarer's Bauble"
+  ],
+  "event": "Archidekt",
+  "date": "2026-02-18",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/3842048",
+  "mainboard": [
+    {
+      "name": "Aether Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Capsize",
+      "count": 1
+    },
+    {
+      "name": "Cavern Harpy",
+      "count": 1
+    },
+    {
+      "name": "Chainer's Edict",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Curfew",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Daze",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Diabolic Edict",
+      "count": 1
+    },
+    {
+      "name": "Dimir Aqueduct",
+      "count": 1
+    },
+    {
+      "name": "Dimir Cluestone",
+      "count": 1
+    },
+    {
+      "name": "Dimir Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Dismal Backwater",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 1
+    },
+    {
+      "name": "Escape Routes",
+      "count": 1
+    },
+    {
+      "name": "Evincar's Justice",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Exclude",
+      "count": 1
+    },
+    {
+      "name": "Explorer's Scope",
+      "count": 1
+    },
+    {
+      "name": "Faerie Trickery",
+      "count": 1
+    },
+    {
+      "name": "Feldon's Cane",
+      "count": 1
+    },
+    {
+      "name": "Flesh to Dust",
+      "count": 1
+    },
+    {
+      "name": "Geth's Verdict",
+      "count": 1
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Grasp of Darkness",
+      "count": 1
+    },
+    {
+      "name": "Gravedigger",
+      "count": 1
+    },
+    {
+      "name": "Halimar Depths",
+      "count": 1
+    },
+    {
+      "name": "Hand of Emrakul",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Hymn to Tourach",
+      "count": 1
+    },
+    {
+      "name": "Inspiration",
+      "count": 1
+    },
+    {
+      "name": "Into the Roil",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 14
+    },
+    {
+      "name": "Lay Bare",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mind Knives",
+      "count": 1
+    },
+    {
+      "name": "Mind Rot",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mnemonic Wall",
+      "count": 1
+    },
+    {
+      "name": "Muddle the Mixture",
+      "count": 1
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 1
+    },
+    {
+      "name": "Murder",
+      "count": 1
+    },
+    {
+      "name": "Ninja of the Deep Hours",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Peel from Reality",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Rager",
+      "count": 1
+    },
+    {
+      "name": "Polluted Mire",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Reaping the Graves",
+      "count": 1
+    },
+    {
+      "name": "Recoil",
+      "count": 1
+    },
+    {
+      "name": "Rend Flesh",
+      "count": 1
+    },
+    {
+      "name": "Repeal",
+      "count": 1
+    },
+    {
+      "name": "Rewind",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Spy Network",
+      "count": 1
+    },
+    {
+      "name": "Stab Wound",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 14
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Think Twice",
+      "count": 1
+    },
+    {
+      "name": "Tragic Slip",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Turn Aside",
+      "count": 1
+    },
+    {
+      "name": "Twisted Abomination",
+      "count": 1
+    },
+    {
+      "name": "Ulamog's Crusher",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Baleful Strix",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by TheLegacyWeapo"
+  ],
+  "hash": "f6d52447b39ba1c2",
+  "viewCount": 1693,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 35,
+      "B": 29
+    },
+    "sourceCounts": {
+      "B": 19,
+      "U": 19,
+      "C": 1
+    },
+    "landCount": 40,
+    "predominantColors": [
+      "B",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 14
+      },
+      {
+        "name": "Swamp",
+        "count": 14
+      },
+      {
+        "name": "Bojuka Bog",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 73,
+      "totalCardCount": 73,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Hand of Emrakul"
+}

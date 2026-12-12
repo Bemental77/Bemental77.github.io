@@ -1,0 +1,216 @@
+{
+  "id": "mtgtop8-91111-891957",
+  "format": "standard",
+  "name": "Boros Burn",
+  "archetype": "Boros Burn",
+  "colors": [
+    "C",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Burst Lightning",
+    "Channeled Dragonfire",
+    "Cori Mountain Monastery",
+    "Death to Our Enemies",
+    "Erode",
+    "Exorcise",
+    "Fire Magic",
+    "Gandalf, Goblins' Bane",
+    "Great Hall of the Biblioplex",
+    "Hex Magic",
+    "Highway Robbery",
+    "Improvisation Capstone",
+    "Inspiring Vantage",
+    "Lightning Helix",
+    "Lindblum, Industrial Regency",
+    "Mountain",
+    "Petrified Hamlet",
+    "Plains",
+    "Pyrrhic Strike",
+    "Quintorius Kand",
+    "Return the Favor",
+    "Sacred Foundry",
+    "Seam Rip",
+    "Soul-Guide Lantern",
+    "Sunbillow Verge",
+    "Tablet of Discovery",
+    "The Legend of Roku",
+    "Untimely Malfunction",
+    "Voice of Victory"
+  ],
+  "event": "The Hobbit Seasonal @ OTABAPA (Lviv, Ukraine)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91111&d=891957&f=ST",
+  "mainboard": [
+    {
+      "name": "Burst Lightning",
+      "count": 4
+    },
+    {
+      "name": "Channeled Dragonfire",
+      "count": 1
+    },
+    {
+      "name": "Cori Mountain Monastery",
+      "count": 1
+    },
+    {
+      "name": "Death to Our Enemies",
+      "count": 4
+    },
+    {
+      "name": "Erode",
+      "count": 2
+    },
+    {
+      "name": "Gandalf, Goblins' Bane",
+      "count": 2
+    },
+    {
+      "name": "Great Hall of the Biblioplex",
+      "count": 3
+    },
+    {
+      "name": "Hex Magic",
+      "count": 3
+    },
+    {
+      "name": "Highway Robbery",
+      "count": 4
+    },
+    {
+      "name": "Improvisation Capstone",
+      "count": 4
+    },
+    {
+      "name": "Inspiring Vantage",
+      "count": 3
+    },
+    {
+      "name": "Lightning Helix",
+      "count": 4
+    },
+    {
+      "name": "Lindblum, Industrial Regency",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 4
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Quintorius Kand",
+      "count": 3
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 4
+    },
+    {
+      "name": "Sunbillow Verge",
+      "count": 3
+    },
+    {
+      "name": "Tablet of Discovery",
+      "count": 4
+    },
+    {
+      "name": "The Legend of Roku",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Exorcise",
+      "count": 1
+    },
+    {
+      "name": "Fire Magic",
+      "count": 2
+    },
+    {
+      "name": "Pyrrhic Strike",
+      "count": 1
+    },
+    {
+      "name": "Return the Favor",
+      "count": 2
+    },
+    {
+      "name": "Seam Rip",
+      "count": 2
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 2
+    },
+    {
+      "name": "Untimely Malfunction",
+      "count": 1
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "8ad03a2223e01d5e",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 45,
+      "W": 9
+    },
+    "sourceCounts": {
+      "R": 19,
+      "W": 11,
+      "C": 1
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Lindblum, Industrial Regency",
+        "count": 4
+      },
+      {
+        "name": "Mountain",
+        "count": 4
+      },
+      {
+        "name": "Sacred Foundry",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Improvisation Capstone"
+}

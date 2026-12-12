@@ -1,0 +1,213 @@
+{
+  "id": "mtgtop8-91352-893801",
+  "format": "pauper",
+  "name": "Ephemerate",
+  "archetype": "Ephemerate",
+  "colors": [
+    "B",
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Archaeomancer",
+    "Azorius Chancery",
+    "Contaminated Landscape",
+    "Dust to Dust",
+    "Ephemerate",
+    "Ghostly Flicker",
+    "Giant's Boulder",
+    "Glacial Floodplain",
+    "Glorious Gale",
+    "God-Pharaoh's Faithful",
+    "Hydroblast",
+    "Island",
+    "Last Breath",
+    "Loyal Sentry",
+    "Lórien Revealed",
+    "Meeting of Minds",
+    "Mortuary Mire",
+    "Mulldrifter",
+    "Murmuring Mystic",
+    "Negate",
+    "Plains",
+    "Preordain",
+    "Prohibit",
+    "Sea Gate Oracle",
+    "Snap",
+    "Sunscape Familiar",
+    "Thraben Charm"
+  ],
+  "event": "Finale Lega Vicenza 7° Season @ SideQuest (Vicenza, Italy)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91352&d=893801&f=PAU",
+  "mainboard": [
+    {
+      "name": "Archaeomancer",
+      "count": 3
+    },
+    {
+      "name": "Azorius Chancery",
+      "count": 4
+    },
+    {
+      "name": "Contaminated Landscape",
+      "count": 3
+    },
+    {
+      "name": "Ephemerate",
+      "count": 2
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Giant's Boulder",
+      "count": 2
+    },
+    {
+      "name": "Glacial Floodplain",
+      "count": 1
+    },
+    {
+      "name": "God-Pharaoh's Faithful",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 8
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 3
+    },
+    {
+      "name": "Meeting of Minds",
+      "count": 3
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 3
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Preordain",
+      "count": 3
+    },
+    {
+      "name": "Prohibit",
+      "count": 3
+    },
+    {
+      "name": "Sea Gate Oracle",
+      "count": 3
+    },
+    {
+      "name": "Snap",
+      "count": 4
+    },
+    {
+      "name": "Sunscape Familiar",
+      "count": 4
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dust to Dust",
+      "count": 3
+    },
+    {
+      "name": "Glorious Gale",
+      "count": 2
+    },
+    {
+      "name": "Hydroblast",
+      "count": 4
+    },
+    {
+      "name": "Last Breath",
+      "count": 2
+    },
+    {
+      "name": "Loyal Sentry",
+      "count": 3
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "46c4546a8f247a89",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 34,
+      "W": 11
+    },
+    "sourceCounts": {
+      "U": 13,
+      "W": 7,
+      "C": 3,
+      "B": 1
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 8
+      },
+      {
+        "name": "Azorius Chancery",
+        "count": 4
+      },
+      {
+        "name": "Contaminated Landscape",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lórien Revealed"
+}

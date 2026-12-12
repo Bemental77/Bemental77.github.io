@@ -1,0 +1,434 @@
+{
+  "id": "archidekt-8671036",
+  "format": "paupercommander",
+  "name": "Hop to it!",
+  "archetype": "Hop to it!",
+  "colors": [
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aethersnipe",
+    "Arbor Elf",
+    "Arcane Denial",
+    "Archaeomancer",
+    "Argothian Opportunist",
+    "Azure Fleet Admiral",
+    "Biomathematician",
+    "Blur",
+    "Boreal Druid",
+    "Clockwork Fox",
+    "Coiling Oracle",
+    "Command Tower",
+    "Conclave Naturalists",
+    "Converter Beast",
+    "Counterspell",
+    "Displace",
+    "Elvish Mystic",
+    "Elvish Rejuvenator",
+    "Elvish Visionary",
+    "Enlightened Maniac",
+    "Entourage of Trest",
+    "Essence Flux",
+    "Eyeless Watcher",
+    "Faerie Seer",
+    "Farhaven Elf",
+    "Fierce Empath",
+    "Forest",
+    "Fyndhorn Elves",
+    "Ghostly Flicker",
+    "Gilded Scuttler",
+    "Harrier Strix",
+    "Island",
+    "Jeering Homunculus",
+    "Kozilek's Predator",
+    "Lilysplash Mentor",
+    "Llanowar Elves",
+    "Llanowar Visionary",
+    "Lose Focus",
+    "Lush Oasis",
+    "Man-o'-War",
+    "Maul Splicer",
+    "Mulldrifter",
+    "Myconid Spore Tender",
+    "Network Disruptor",
+    "Nurturing Bristleback",
+    "Nylea's Huntmaster",
+    "Oceanus Dragon",
+    "Ondu Giant",
+    "Planar Incision",
+    "Pond Prophet",
+    "Pygmy Kavu",
+    "Rimewood Falls",
+    "Rubblebelt Maverick",
+    "Rural Recruit",
+    "Sea Gate Oracle",
+    "Sea Hag",
+    "Serum Visionary",
+    "Simic Growth Chamber",
+    "Siren's Ruse",
+    "Springbloom Druid",
+    "Tajuru Beastmaster",
+    "Tangled Islet",
+    "Thornwood Falls",
+    "Treeguard Duo",
+    "Utopia Sprawl",
+    "Vedalken Dismisser",
+    "Walker of the Grove",
+    "Watertrap Weaver",
+    "Wickerbough Elder",
+    "Wild Growth",
+    "Wood Elves",
+    "Woodland Stream",
+    "Wrap in Vigor"
+  ],
+  "event": "Archidekt",
+  "date": "2025-04-25",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/8671036",
+  "mainboard": [
+    {
+      "name": "Aethersnipe",
+      "count": 1
+    },
+    {
+      "name": "Arbor Elf",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Argothian Opportunist",
+      "count": 1
+    },
+    {
+      "name": "Azure Fleet Admiral",
+      "count": 1
+    },
+    {
+      "name": "Biomathematician",
+      "count": 1
+    },
+    {
+      "name": "Blur",
+      "count": 1
+    },
+    {
+      "name": "Boreal Druid",
+      "count": 1
+    },
+    {
+      "name": "Clockwork Fox",
+      "count": 1
+    },
+    {
+      "name": "Coiling Oracle",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Conclave Naturalists",
+      "count": 1
+    },
+    {
+      "name": "Converter Beast",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Displace",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Elvish Rejuvenator",
+      "count": 1
+    },
+    {
+      "name": "Elvish Visionary",
+      "count": 1
+    },
+    {
+      "name": "Enlightened Maniac",
+      "count": 1
+    },
+    {
+      "name": "Entourage of Trest",
+      "count": 1
+    },
+    {
+      "name": "Essence Flux",
+      "count": 1
+    },
+    {
+      "name": "Eyeless Watcher",
+      "count": 1
+    },
+    {
+      "name": "Faerie Seer",
+      "count": 1
+    },
+    {
+      "name": "Farhaven Elf",
+      "count": 1
+    },
+    {
+      "name": "Fierce Empath",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 14
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Gilded Scuttler",
+      "count": 1
+    },
+    {
+      "name": "Harrier Strix",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 15
+    },
+    {
+      "name": "Jeering Homunculus",
+      "count": 1
+    },
+    {
+      "name": "Kozilek's Predator",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Visionary",
+      "count": 1
+    },
+    {
+      "name": "Lose Focus",
+      "count": 1
+    },
+    {
+      "name": "Lush Oasis",
+      "count": 1
+    },
+    {
+      "name": "Man-o'-War",
+      "count": 1
+    },
+    {
+      "name": "Maul Splicer",
+      "count": 1
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 1
+    },
+    {
+      "name": "Myconid Spore Tender",
+      "count": 1
+    },
+    {
+      "name": "Network Disruptor",
+      "count": 1
+    },
+    {
+      "name": "Nurturing Bristleback",
+      "count": 1
+    },
+    {
+      "name": "Nylea's Huntmaster",
+      "count": 1
+    },
+    {
+      "name": "Oceanus Dragon",
+      "count": 1
+    },
+    {
+      "name": "Ondu Giant",
+      "count": 1
+    },
+    {
+      "name": "Planar Incision",
+      "count": 1
+    },
+    {
+      "name": "Pond Prophet",
+      "count": 1
+    },
+    {
+      "name": "Pygmy Kavu",
+      "count": 1
+    },
+    {
+      "name": "Rimewood Falls",
+      "count": 1
+    },
+    {
+      "name": "Rubblebelt Maverick",
+      "count": 1
+    },
+    {
+      "name": "Rural Recruit",
+      "count": 1
+    },
+    {
+      "name": "Sea Gate Oracle",
+      "count": 1
+    },
+    {
+      "name": "Sea Hag",
+      "count": 1
+    },
+    {
+      "name": "Serum Visionary",
+      "count": 1
+    },
+    {
+      "name": "Simic Growth Chamber",
+      "count": 1
+    },
+    {
+      "name": "Siren's Ruse",
+      "count": 1
+    },
+    {
+      "name": "Springbloom Druid",
+      "count": 1
+    },
+    {
+      "name": "Tajuru Beastmaster",
+      "count": 1
+    },
+    {
+      "name": "Tangled Islet",
+      "count": 1
+    },
+    {
+      "name": "Thornwood Falls",
+      "count": 1
+    },
+    {
+      "name": "Treeguard Duo",
+      "count": 1
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 1
+    },
+    {
+      "name": "Vedalken Dismisser",
+      "count": 1
+    },
+    {
+      "name": "Walker of the Grove",
+      "count": 1
+    },
+    {
+      "name": "Watertrap Weaver",
+      "count": 1
+    },
+    {
+      "name": "Wickerbough Elder",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    },
+    {
+      "name": "Wood Elves",
+      "count": 1
+    },
+    {
+      "name": "Woodland Stream",
+      "count": 1
+    },
+    {
+      "name": "Wrap in Vigor",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Lilysplash Mentor",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Djlyko"
+  ],
+  "hash": "9f6cf68431b73300",
+  "viewCount": 1193,
+  "manaProfile": {
+    "colors": [
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 34,
+      "G": 39
+    },
+    "sourceCounts": {
+      "G": 20,
+      "U": 21
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 15
+      },
+      {
+        "name": "Forest",
+        "count": 14
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 72,
+      "totalCardCount": 72,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Walker of the Grove"
+}

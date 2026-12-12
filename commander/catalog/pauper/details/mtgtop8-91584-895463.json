@@ -1,0 +1,202 @@
+{
+  "id": "mtgtop8-91584-895463",
+  "format": "pauper",
+  "name": "Boros Bully",
+  "archetype": "Boros Bully",
+  "colors": [
+    "B",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Battle Screech",
+    "Boros Garrison",
+    "Dust to Dust",
+    "Electrickery",
+    "Faithless Looting",
+    "Fields of Strife",
+    "Flaring Pain",
+    "Lightning Bolt",
+    "Lunarch Veteran",
+    "Martyr of Sands",
+    "Mountain",
+    "Novice Inspector",
+    "Plains",
+    "Prismatic Strands",
+    "Pursue the Past",
+    "Pyroblast",
+    "Rally the Peasants",
+    "Red Elemental Blast",
+    "Return to Dust",
+    "Sneaky Snacker",
+    "Thraben Charm",
+    "Thraben Inspector",
+    "Thrilling Discovery",
+    "Wind-Scarred Crag"
+  ],
+  "event": "Etapa 13 | Liga CoP @ Cards of Paradise (Rio de Janeiro, Brazil)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91584&d=895463&f=PAU",
+  "mainboard": [
+    {
+      "name": "Battle Screech",
+      "count": 4
+    },
+    {
+      "name": "Boros Garrison",
+      "count": 4
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 2
+    },
+    {
+      "name": "Fields of Strife",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Lunarch Veteran",
+      "count": 3
+    },
+    {
+      "name": "Mountain",
+      "count": 3
+    },
+    {
+      "name": "Novice Inspector",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 8
+    },
+    {
+      "name": "Prismatic Strands",
+      "count": 3
+    },
+    {
+      "name": "Pursue the Past",
+      "count": 4
+    },
+    {
+      "name": "Rally the Peasants",
+      "count": 3
+    },
+    {
+      "name": "Sneaky Snacker",
+      "count": 4
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 2
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 4
+    },
+    {
+      "name": "Thrilling Discovery",
+      "count": 4
+    },
+    {
+      "name": "Wind-Scarred Crag",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dust to Dust",
+      "count": 3
+    },
+    {
+      "name": "Electrickery",
+      "count": 2
+    },
+    {
+      "name": "Flaring Pain",
+      "count": 1
+    },
+    {
+      "name": "Martyr of Sands",
+      "count": 2
+    },
+    {
+      "name": "Prismatic Strands",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 1
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 3
+    },
+    {
+      "name": "Return to Dust",
+      "count": 1
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "5a8aa6fd292c55ee",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 35,
+      "R": 14,
+      "U": 4,
+      "B": 4
+    },
+    "sourceCounts": {
+      "R": 11,
+      "W": 16
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 8
+      },
+      {
+        "name": "Boros Garrison",
+        "count": 4
+      },
+      {
+        "name": "Mountain",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Battle Screech"
+}

@@ -1,0 +1,444 @@
+{
+  "id": "mtgtop8-91545-895191",
+  "format": "commander",
+  "name": "Aesi, Tyrant of Gyre Strait",
+  "archetype": "Aesi, Tyrant of Gyre Strait",
+  "colors": [
+    "C",
+    "G",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Abundance",
+    "Aesi, Tyrant of Gyre Strait",
+    "Ant Queen",
+    "Arcane Signet",
+    "Argentum Armor",
+    "Armillary Sphere",
+    "Awaken the Woods",
+    "Blackblade Reforged",
+    "Blighted Woodland",
+    "Cancel",
+    "Canopy Gargantuan",
+    "Cavalier of Gales",
+    "Circuitous Route",
+    "Command Tower",
+    "Counterspell",
+    "Crystalline Armor",
+    "Cultivate",
+    "Cultivator Colossus",
+    "Cyclonic Rift",
+    "Decanter of Endless Water",
+    "Dreamroot Cascade",
+    "Evolving Wilds",
+    "Explosive Vegetation",
+    "Farseek",
+    "Fierce Empath",
+    "Forest",
+    "Garruk's Uprising",
+    "Goobbue Gardener",
+    "Greenhouse Propagator",
+    "Guardian Project",
+    "Hinterland Harbor",
+    "Hydroid Krasis",
+    "Ice Magic",
+    "Impervious Greatwurm",
+    "Island",
+    "Jumbo Cactuar",
+    "Kodama's Reach",
+    "Llanowar Elves",
+    "Llanowar Visionary",
+    "Loxodon Warhammer",
+    "Maraleaf Pixie",
+    "Migration Path",
+    "Moss Diamond",
+    "Multani, Yavimaya's Avatar",
+    "Nature's Lore",
+    "Negate",
+    "Nimbus Swimmer",
+    "Noxious Newt",
+    "Ouroboroid",
+    "Palladium Myr",
+    "Plague Myr",
+    "Polymorphist's Jest",
+    "Ponder",
+    "Prodigious Growth",
+    "Rampaging Brontodon",
+    "Rampant Growth",
+    "Reliquary Tower",
+    "Retreat to Kazandu",
+    "Scourge of Fleets",
+    "Scute Swarm",
+    "Shark Typhoon",
+    "Simic Ascendancy",
+    "Sky Diamond",
+    "Sol Ring",
+    "Solemn Simulacrum",
+    "Sylvan Awakening",
+    "Temple of Mystery",
+    "Terramorphic Expanse",
+    "The Astonishing Ant-Man",
+    "Topiary Stomper",
+    "Vibrant Cityscape",
+    "Vinelasher Kudzu",
+    "Wood Elves",
+    "Worldspine Wurm"
+  ],
+  "event": "MTG Bracket 3 win-a-Smothering Tithe @ Corbin Cards and Games (Corbin, KY)",
+  "date": "2026-09-26",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91545&d=895191&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Abundance",
+      "count": 1
+    },
+    {
+      "name": "Ant Queen",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Argentum Armor",
+      "count": 1
+    },
+    {
+      "name": "Armillary Sphere",
+      "count": 1
+    },
+    {
+      "name": "Awaken the Woods",
+      "count": 1
+    },
+    {
+      "name": "Blackblade Reforged",
+      "count": 1
+    },
+    {
+      "name": "Blighted Woodland",
+      "count": 1
+    },
+    {
+      "name": "Cancel",
+      "count": 1
+    },
+    {
+      "name": "Canopy Gargantuan",
+      "count": 1
+    },
+    {
+      "name": "Cavalier of Gales",
+      "count": 1
+    },
+    {
+      "name": "Circuitous Route",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Crystalline Armor",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Cultivator Colossus",
+      "count": 1
+    },
+    {
+      "name": "Cyclonic Rift",
+      "count": 1
+    },
+    {
+      "name": "Decanter of Endless Water",
+      "count": 1
+    },
+    {
+      "name": "Dreamroot Cascade",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Explosive Vegetation",
+      "count": 1
+    },
+    {
+      "name": "Farseek",
+      "count": 1
+    },
+    {
+      "name": "Fierce Empath",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 14
+    },
+    {
+      "name": "Garruk's Uprising",
+      "count": 1
+    },
+    {
+      "name": "Goobbue Gardener",
+      "count": 1
+    },
+    {
+      "name": "Greenhouse Propagator",
+      "count": 1
+    },
+    {
+      "name": "Guardian Project",
+      "count": 1
+    },
+    {
+      "name": "Hinterland Harbor",
+      "count": 1
+    },
+    {
+      "name": "Hydroid Krasis",
+      "count": 1
+    },
+    {
+      "name": "Ice Magic",
+      "count": 1
+    },
+    {
+      "name": "Impervious Greatwurm",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 14
+    },
+    {
+      "name": "Jumbo Cactuar",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Visionary",
+      "count": 1
+    },
+    {
+      "name": "Loxodon Warhammer",
+      "count": 1
+    },
+    {
+      "name": "Maraleaf Pixie",
+      "count": 1
+    },
+    {
+      "name": "Migration Path",
+      "count": 1
+    },
+    {
+      "name": "Moss Diamond",
+      "count": 1
+    },
+    {
+      "name": "Multani, Yavimaya's Avatar",
+      "count": 1
+    },
+    {
+      "name": "Nature's Lore",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Nimbus Swimmer",
+      "count": 1
+    },
+    {
+      "name": "Noxious Newt",
+      "count": 1
+    },
+    {
+      "name": "Ouroboroid",
+      "count": 1
+    },
+    {
+      "name": "Palladium Myr",
+      "count": 1
+    },
+    {
+      "name": "Plague Myr",
+      "count": 1
+    },
+    {
+      "name": "Polymorphist's Jest",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Prodigious Growth",
+      "count": 1
+    },
+    {
+      "name": "Rampaging Brontodon",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Reliquary Tower",
+      "count": 1
+    },
+    {
+      "name": "Retreat to Kazandu",
+      "count": 1
+    },
+    {
+      "name": "Scourge of Fleets",
+      "count": 1
+    },
+    {
+      "name": "Scute Swarm",
+      "count": 1
+    },
+    {
+      "name": "Shark Typhoon",
+      "count": 1
+    },
+    {
+      "name": "Simic Ascendancy",
+      "count": 1
+    },
+    {
+      "name": "Sky Diamond",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Solemn Simulacrum",
+      "count": 1
+    },
+    {
+      "name": "Sylvan Awakening",
+      "count": 1
+    },
+    {
+      "name": "Temple of Mystery",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "The Astonishing Ant-Man",
+      "count": 1
+    },
+    {
+      "name": "Topiary Stomper",
+      "count": 1
+    },
+    {
+      "name": "Vibrant Cityscape",
+      "count": 1
+    },
+    {
+      "name": "Vinelasher Kudzu",
+      "count": 1
+    },
+    {
+      "name": "Wood Elves",
+      "count": 1
+    },
+    {
+      "name": "Worldspine Wurm",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Aesi, Tyrant of Gyre Strait",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "f642795f7d6292e1",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 56,
+      "U": 21
+    },
+    "sourceCounts": {
+      "C": 2,
+      "G": 17,
+      "U": 17
+    },
+    "landCount": 37,
+    "predominantColors": [
+      "G",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 14
+      },
+      {
+        "name": "Island",
+        "count": 14
+      },
+      {
+        "name": "Blighted Woodland",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 73,
+      "totalCardCount": 73,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Worldspine Wurm"
+}

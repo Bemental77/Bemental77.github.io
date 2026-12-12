@@ -1,0 +1,232 @@
+{
+  "id": "mtgtop8-89786-881404",
+  "format": "pioneer",
+  "name": "Mono Black Waste Not",
+  "archetype": "Mono Black Waste Not",
+  "colors": [
+    "B",
+    "C"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Ashiok, Dream Render",
+    "Castle Locthwain",
+    "Cling to Dust",
+    "Damping Sphere",
+    "Day of Black Sun",
+    "Duress",
+    "Fatal Push",
+    "Field of Ruin",
+    "Geier Reach Sanitarium",
+    "Go Blank",
+    "Go for the Throat",
+    "Hive of the Eye Tyrant",
+    "Invoke Despair",
+    "Kalitas, Traitor of Ghet",
+    "Liliana of the Veil",
+    "M.O.D.O.K.",
+    "Petrified Hamlet",
+    "Rankle's Prank",
+    "Reckoner Bankbuster",
+    "Sheoldred's Edict",
+    "Sheoldred, the Apocalypse",
+    "Strategic Betrayal",
+    "Sunken Citadel",
+    "Swamp",
+    "The Meathook Massacre",
+    "The Soul Stone",
+    "Thoughtseize",
+    "Urborg, Tomb of Yawgmoth",
+    "Waste Not",
+    "Weathered Runestone",
+    "Withering Torment"
+  ],
+  "event": "single card Event @ Sendai (Japan)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89786&d=881404&f=PI",
+  "mainboard": [
+    {
+      "name": "Castle Locthwain",
+      "count": 4
+    },
+    {
+      "name": "Cling to Dust",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Field of Ruin",
+      "count": 4
+    },
+    {
+      "name": "Geier Reach Sanitarium",
+      "count": 3
+    },
+    {
+      "name": "Go Blank",
+      "count": 4
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Hive of the Eye Tyrant",
+      "count": 2
+    },
+    {
+      "name": "Liliana of the Veil",
+      "count": 3
+    },
+    {
+      "name": "M.O.D.O.K.",
+      "count": 1
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 1
+    },
+    {
+      "name": "Rankle's Prank",
+      "count": 2
+    },
+    {
+      "name": "Reckoner Bankbuster",
+      "count": 2
+    },
+    {
+      "name": "Sheoldred, the Apocalypse",
+      "count": 3
+    },
+    {
+      "name": "Sheoldred's Edict",
+      "count": 2
+    },
+    {
+      "name": "Sunken Citadel",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 9
+    },
+    {
+      "name": "The Soul Stone",
+      "count": 1
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Urborg, Tomb of Yawgmoth",
+      "count": 1
+    },
+    {
+      "name": "Waste Not",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ashiok, Dream Render",
+      "count": 1
+    },
+    {
+      "name": "Damping Sphere",
+      "count": 1
+    },
+    {
+      "name": "Day of Black Sun",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Invoke Despair",
+      "count": 3
+    },
+    {
+      "name": "Kalitas, Traitor of Ghet",
+      "count": 1
+    },
+    {
+      "name": "Reckoner Bankbuster",
+      "count": 2
+    },
+    {
+      "name": "Strategic Betrayal",
+      "count": 1
+    },
+    {
+      "name": "The Meathook Massacre",
+      "count": 1
+    },
+    {
+      "name": "Weathered Runestone",
+      "count": 1
+    },
+    {
+      "name": "Withering Torment",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "19493769261a8c0d",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C"
+    ],
+    "pipCounts": {
+      "B": 41
+    },
+    "sourceCounts": {
+      "B": 16,
+      "C": 8
+    },
+    "landCount": 26,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 9
+      },
+      {
+        "name": "Castle Locthwain",
+        "count": 4
+      },
+      {
+        "name": "Field of Ruin",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "M.O.D.O.K."
+}

@@ -1,0 +1,502 @@
+{
+  "id": "archidekt-4403318",
+  "format": "paupercommander",
+  "name": "Juri Fling",
+  "archetype": "Juri Fling",
+  "colors": [
+    "B",
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Act of Treason",
+    "Altar's Reap",
+    "Basilisk Gate",
+    "Beamtown Beatstick",
+    "Belligerent Guest",
+    "Big Score",
+    "Bitter Reunion",
+    "Black Dragon Gate",
+    "Blood Fountain",
+    "Blood Petal Celebrant",
+    "Bloodcrazed Socialite",
+    "Bloodfire Infusion",
+    "Bloodflow Connoisseur",
+    "Bloody Betrayal",
+    "Briarblade Adept",
+    "Ceremonial Knife",
+    "Cliffgate",
+    "Command Tower",
+    "Commander's Sphere",
+    "Corrupted Conviction",
+    "Costly Plunder",
+    "Deadly Dispute",
+    "Defiant Salvager",
+    "Evolving Wilds",
+    "Exquisite Huntmaster",
+    "Fake Your Own Death",
+    "Fireblast",
+    "Fling",
+    "Gateway Plaza",
+    "Girder Goons",
+    "Gixian Infiltrator",
+    "Gluttonous Guest",
+    "Goatnap",
+    "Grixis Panorama",
+    "Haunted Fengraf",
+    "Heap Gate",
+    "Heartfire",
+    "Hijack",
+    "Hoarding Ogre",
+    "Improvised Club",
+    "Impulsive Pilferer",
+    "Jund Panorama",
+    "Juri, Master of the Revue",
+    "Kathari Bomber",
+    "Maestros Theater",
+    "Makeshift Munitions",
+    "Mark of Mutiny",
+    "Martyr of Ashes",
+    "Mind Stone",
+    "Mirkwood Bats",
+    "Mountain",
+    "Navigation Orb",
+    "Opal Palace",
+    "Patron of the Arts",
+    "Pointed Discussion",
+    "Portent of Betrayal",
+    "Price of Loyalty",
+    "Rakdos Carnarium",
+    "Rakdos Cluestone",
+    "Rakdos Guildgate",
+    "Rakdos Locket",
+    "Rakdos Signet",
+    "Reckoner's Bargain",
+    "Redcap Thief",
+    "Rite of Consumption",
+    "Riveteers Overlook",
+    "Scaretiller",
+    "Seal of Doom",
+    "Seal of Fire",
+    "Shackles of Treachery",
+    "Sibling Rivalry",
+    "Soul's Fire",
+    "Sulfurous Mire",
+    "Swamp",
+    "Terminate",
+    "Terramorphic Expanse",
+    "Traitorous Blood",
+    "Traitorous Instinct",
+    "Tramway Station",
+    "Unexpected Windfall",
+    "Vampire's Kiss",
+    "Village Rites",
+    "Viscera Seer",
+    "Voldaren Epicure",
+    "Wanderer's Twig",
+    "Wayfarer's Bauble"
+  ],
+  "event": "Archidekt",
+  "date": "2023-12-12",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4403318",
+  "mainboard": [
+    {
+      "name": "Act of Treason",
+      "count": 1
+    },
+    {
+      "name": "Altar's Reap",
+      "count": 1
+    },
+    {
+      "name": "Basilisk Gate",
+      "count": 1
+    },
+    {
+      "name": "Beamtown Beatstick",
+      "count": 1
+    },
+    {
+      "name": "Belligerent Guest",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Bitter Reunion",
+      "count": 1
+    },
+    {
+      "name": "Black Dragon Gate",
+      "count": 1
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 1
+    },
+    {
+      "name": "Blood Petal Celebrant",
+      "count": 1
+    },
+    {
+      "name": "Bloodcrazed Socialite",
+      "count": 1
+    },
+    {
+      "name": "Bloodfire Infusion",
+      "count": 1
+    },
+    {
+      "name": "Bloodflow Connoisseur",
+      "count": 1
+    },
+    {
+      "name": "Bloody Betrayal",
+      "count": 1
+    },
+    {
+      "name": "Briarblade Adept",
+      "count": 1
+    },
+    {
+      "name": "Ceremonial Knife",
+      "count": 1
+    },
+    {
+      "name": "Cliffgate",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Corrupted Conviction",
+      "count": 1
+    },
+    {
+      "name": "Costly Plunder",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Defiant Salvager",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Exquisite Huntmaster",
+      "count": 1
+    },
+    {
+      "name": "Fake Your Own Death",
+      "count": 1
+    },
+    {
+      "name": "Fireblast",
+      "count": 1
+    },
+    {
+      "name": "Fling",
+      "count": 1
+    },
+    {
+      "name": "Gateway Plaza",
+      "count": 1
+    },
+    {
+      "name": "Girder Goons",
+      "count": 1
+    },
+    {
+      "name": "Gixian Infiltrator",
+      "count": 1
+    },
+    {
+      "name": "Gluttonous Guest",
+      "count": 1
+    },
+    {
+      "name": "Goatnap",
+      "count": 1
+    },
+    {
+      "name": "Grixis Panorama",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Heap Gate",
+      "count": 1
+    },
+    {
+      "name": "Heartfire",
+      "count": 1
+    },
+    {
+      "name": "Hijack",
+      "count": 1
+    },
+    {
+      "name": "Hoarding Ogre",
+      "count": 1
+    },
+    {
+      "name": "Improvised Club",
+      "count": 1
+    },
+    {
+      "name": "Impulsive Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Jund Panorama",
+      "count": 1
+    },
+    {
+      "name": "Kathari Bomber",
+      "count": 1
+    },
+    {
+      "name": "Maestros Theater",
+      "count": 1
+    },
+    {
+      "name": "Makeshift Munitions",
+      "count": 1
+    },
+    {
+      "name": "Mark of Mutiny",
+      "count": 1
+    },
+    {
+      "name": "Martyr of Ashes",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mirkwood Bats",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 9
+    },
+    {
+      "name": "Navigation Orb",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Patron of the Arts",
+      "count": 1
+    },
+    {
+      "name": "Pointed Discussion",
+      "count": 1
+    },
+    {
+      "name": "Portent of Betrayal",
+      "count": 1
+    },
+    {
+      "name": "Price of Loyalty",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Carnarium",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Cluestone",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Locket",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Signet",
+      "count": 1
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 1
+    },
+    {
+      "name": "Redcap Thief",
+      "count": 1
+    },
+    {
+      "name": "Rite of Consumption",
+      "count": 1
+    },
+    {
+      "name": "Riveteers Overlook",
+      "count": 1
+    },
+    {
+      "name": "Scaretiller",
+      "count": 1
+    },
+    {
+      "name": "Seal of Doom",
+      "count": 1
+    },
+    {
+      "name": "Seal of Fire",
+      "count": 1
+    },
+    {
+      "name": "Shackles of Treachery",
+      "count": 1
+    },
+    {
+      "name": "Sibling Rivalry",
+      "count": 1
+    },
+    {
+      "name": "Soul's Fire",
+      "count": 1
+    },
+    {
+      "name": "Sulfurous Mire",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 7
+    },
+    {
+      "name": "Terminate",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Traitorous Blood",
+      "count": 1
+    },
+    {
+      "name": "Traitorous Instinct",
+      "count": 1
+    },
+    {
+      "name": "Tramway Station",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Vampire's Kiss",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Viscera Seer",
+      "count": 1
+    },
+    {
+      "name": "Voldaren Epicure",
+      "count": 1
+    },
+    {
+      "name": "Wanderer's Twig",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Juri, Master of the Revue",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Fookenprawn"
+  ],
+  "hash": "30713cd34b9f452c",
+  "viewCount": 1135,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 37,
+      "B": 24
+    },
+    "sourceCounts": {
+      "C": 4,
+      "R": 13,
+      "B": 11
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 9
+      },
+      {
+        "name": "Swamp",
+        "count": 7
+      },
+      {
+        "name": "Basilisk Gate",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 85,
+      "totalCardCount": 85,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Fireblast"
+}

@@ -1,0 +1,504 @@
+{
+  "id": "archidekt-5110651",
+  "format": "paupercommander",
+  "name": "Rakdos sacrifice",
+  "archetype": "Rakdos sacrifice",
+  "colors": [
+    "B",
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Abyssal Gatekeeper",
+    "Accursed Marauder",
+    "Act of Treason",
+    "Ahn-Crop Invader",
+    "Arcane Signet",
+    "Ashnod's Altar",
+    "Barren Moor",
+    "Bloodfell Caves",
+    "Body Dropper",
+    "Bogardan Dragonheart",
+    "Bojuka Bog",
+    "Bushmeat Poacher",
+    "Cadaver Imp",
+    "Carrion Feeder",
+    "Cave of Temptation",
+    "Chain Devil",
+    "Cinder Barrens",
+    "Cirith Ungol Patrol",
+    "Command Tower",
+    "Cradle of the Accursed",
+    "Crypt Lurker",
+    "Dead Revels",
+    "Deadly Dispute",
+    "Death Denied",
+    "Demon's Disciple",
+    "Doomed Dissenter",
+    "Dragon Egg",
+    "Dross Skullbomb",
+    "Dusk Legion Zealot",
+    "Dwarven Mine",
+    "Eaten Alive",
+    "Ecologist's Terrarium",
+    "Eviscerator's Insight",
+    "Evolving Wilds",
+    "Fake Your Own Death",
+    "Fellwar Stone",
+    "Filigree Familiar",
+    "Fleshbag Marauder",
+    "Fling",
+    "Forgotten Cave",
+    "Geothermal Bog",
+    "Gibbering Barricade",
+    "Goblin War Party",
+    "Haunted Fengraf",
+    "Hobblefiend",
+    "Hordeling Outburst",
+    "Impulsive Pilferer",
+    "Innocent Blood",
+    "Jagged Barrens",
+    "Juri, Master of the Revue",
+    "Kathari Bomber",
+    "Makeshift Munitions",
+    "Mind Stone",
+    "Mogg War Marshal",
+    "Mortician Beetle",
+    "Mountain",
+    "Mudbutton Torchrunner",
+    "Nocturnal Feeder",
+    "Phyrexian Ghoul",
+    "Phyrexian Rager",
+    "Pyrite Spellbomb",
+    "Quicksand",
+    "Rakdos Carnarium",
+    "Rakdos Cluestone",
+    "Rakdos Guildgate",
+    "Rakdos Signet",
+    "Return to Action",
+    "Rite of Consumption",
+    "Seal of Doom",
+    "Seal of Fire",
+    "Serrated Scorpion",
+    "Skophos Warleader",
+    "Soulcage Fiend",
+    "Sulfurous Mire",
+    "Swamp",
+    "Sylvok Lifestaff",
+    "Terminate",
+    "The Autonomous Furnace",
+    "The Dross Pits",
+    "Traitorous Blood",
+    "Traitorous Instinct",
+    "Unearth",
+    "Village Rites",
+    "Vulturous Aven",
+    "Witch's Cottage"
+  ],
+  "event": "Archidekt",
+  "date": "2026-07-05",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5110651",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Abyssal Gatekeeper",
+      "count": 1
+    },
+    {
+      "name": "Accursed Marauder",
+      "count": 1
+    },
+    {
+      "name": "Act of Treason",
+      "count": 1
+    },
+    {
+      "name": "Ahn-Crop Invader",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ashnod's Altar",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Bloodfell Caves",
+      "count": 1
+    },
+    {
+      "name": "Body Dropper",
+      "count": 1
+    },
+    {
+      "name": "Bogardan Dragonheart",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bushmeat Poacher",
+      "count": 1
+    },
+    {
+      "name": "Cadaver Imp",
+      "count": 1
+    },
+    {
+      "name": "Carrion Feeder",
+      "count": 1
+    },
+    {
+      "name": "Cave of Temptation",
+      "count": 1
+    },
+    {
+      "name": "Chain Devil",
+      "count": 1
+    },
+    {
+      "name": "Cinder Barrens",
+      "count": 1
+    },
+    {
+      "name": "Cirith Ungol Patrol",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Cradle of the Accursed",
+      "count": 1
+    },
+    {
+      "name": "Crypt Lurker",
+      "count": 1
+    },
+    {
+      "name": "Dead Revels",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Death Denied",
+      "count": 1
+    },
+    {
+      "name": "Demon's Disciple",
+      "count": 1
+    },
+    {
+      "name": "Doomed Dissenter",
+      "count": 1
+    },
+    {
+      "name": "Dragon Egg",
+      "count": 1
+    },
+    {
+      "name": "Dross Skullbomb",
+      "count": 1
+    },
+    {
+      "name": "Dusk Legion Zealot",
+      "count": 1
+    },
+    {
+      "name": "Dwarven Mine",
+      "count": 1
+    },
+    {
+      "name": "Eaten Alive",
+      "count": 1
+    },
+    {
+      "name": "Ecologist's Terrarium",
+      "count": 1
+    },
+    {
+      "name": "Eviscerator's Insight",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Fake Your Own Death",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Filigree Familiar",
+      "count": 1
+    },
+    {
+      "name": "Fleshbag Marauder",
+      "count": 1
+    },
+    {
+      "name": "Fling",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Geothermal Bog",
+      "count": 1
+    },
+    {
+      "name": "Gibbering Barricade",
+      "count": 1
+    },
+    {
+      "name": "Goblin War Party",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Hobblefiend",
+      "count": 1
+    },
+    {
+      "name": "Hordeling Outburst",
+      "count": 1
+    },
+    {
+      "name": "Impulsive Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Innocent Blood",
+      "count": 1
+    },
+    {
+      "name": "Jagged Barrens",
+      "count": 1
+    },
+    {
+      "name": "Kathari Bomber",
+      "count": 1
+    },
+    {
+      "name": "Makeshift Munitions",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mogg War Marshal",
+      "count": 1
+    },
+    {
+      "name": "Mortician Beetle",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 8
+    },
+    {
+      "name": "Mudbutton Torchrunner",
+      "count": 1
+    },
+    {
+      "name": "Nocturnal Feeder",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Ghoul",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Rager",
+      "count": 1
+    },
+    {
+      "name": "Pyrite Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Quicksand",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Carnarium",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Cluestone",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Rakdos Signet",
+      "count": 1
+    },
+    {
+      "name": "Return to Action",
+      "count": 1
+    },
+    {
+      "name": "Rite of Consumption",
+      "count": 1
+    },
+    {
+      "name": "Seal of Doom",
+      "count": 1
+    },
+    {
+      "name": "Seal of Fire",
+      "count": 1
+    },
+    {
+      "name": "Serrated Scorpion",
+      "count": 1
+    },
+    {
+      "name": "Skophos Warleader",
+      "count": 1
+    },
+    {
+      "name": "Soulcage Fiend",
+      "count": 1
+    },
+    {
+      "name": "Sulfurous Mire",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 8
+    },
+    {
+      "name": "Sylvok Lifestaff",
+      "count": 1
+    },
+    {
+      "name": "Terminate",
+      "count": 1
+    },
+    {
+      "name": "The Autonomous Furnace",
+      "count": 1
+    },
+    {
+      "name": "The Dross Pits",
+      "count": 1
+    },
+    {
+      "name": "Traitorous Blood",
+      "count": 1
+    },
+    {
+      "name": "Traitorous Instinct",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Vulturous Aven",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Juri, Master of the Revue",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Sacrifice",
+    "Tokens",
+    "by Thanquol"
+  ],
+  "hash": "0c8438bebd57d2ba",
+  "viewCount": 1361,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 22,
+      "B": 38
+    },
+    "sourceCounts": {
+      "B": 19,
+      "R": 18,
+      "C": 3
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 8
+      },
+      {
+        "name": "Swamp",
+        "count": 8
+      },
+      {
+        "name": "Barren Moor",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 85,
+      "totalCardCount": 85,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Cirith Ungol Patrol"
+}

@@ -1,0 +1,225 @@
+{
+  "id": "mtgtop8-89921-882404",
+  "format": "legacy",
+  "name": "Aluren",
+  "archetype": "Aluren",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Acererak the Archlich",
+    "Aluren",
+    "Ancient Tomb",
+    "Atraxa, Grand Unifier",
+    "Blue Elemental Blast",
+    "Boseiju, Who Endures",
+    "Brainstorm",
+    "Carpet of Flowers",
+    "City of Traitors",
+    "Consign to Memory",
+    "Defense Grid",
+    "Faerie Macabre",
+    "Flooded Strand",
+    "Force of Negation",
+    "Force of Will",
+    "Forest",
+    "Hedge Maze",
+    "Hydroblast",
+    "Island",
+    "Lotus Petal",
+    "Misty Rainforest",
+    "Omniscience",
+    "Polluted Delta",
+    "Ponder",
+    "Prismatic Vista",
+    "Show and Tell",
+    "Stock Up",
+    "Tropical Island",
+    "Veil of Summer"
+  ],
+  "event": "Buffalo Chicken Dip Open 5 Main Event @ The Warp Gate (Columbus, OH)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89921&d=882404&f=LE",
+  "mainboard": [
+    {
+      "name": "Acererak the Archlich",
+      "count": 4
+    },
+    {
+      "name": "Aluren",
+      "count": 4
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 3
+    },
+    {
+      "name": "Atraxa, Grand Unifier",
+      "count": 4
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "City of Traitors",
+      "count": 2
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Hedge Maze",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 4
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 4
+    },
+    {
+      "name": "Omniscience",
+      "count": 2
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 4
+    },
+    {
+      "name": "Prismatic Vista",
+      "count": 1
+    },
+    {
+      "name": "Show and Tell",
+      "count": 4
+    },
+    {
+      "name": "Stock Up",
+      "count": 4
+    },
+    {
+      "name": "Tropical Island",
+      "count": 2
+    },
+    {
+      "name": "Veil of Summer",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Blue Elemental Blast",
+      "count": 1
+    },
+    {
+      "name": "Carpet of Flowers",
+      "count": 3
+    },
+    {
+      "name": "Consign to Memory",
+      "count": 2
+    },
+    {
+      "name": "Defense Grid",
+      "count": 3
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 3
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Hydroblast",
+      "count": 1
+    },
+    {
+      "name": "Veil of Summer",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "141a9b104e58704f",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 8,
+      "G": 14,
+      "W": 4,
+      "U": 34
+    },
+    "sourceCounts": {
+      "C": 5,
+      "G": 6,
+      "U": 6
+    },
+    "landCount": 20,
+    "predominantColors": [
+      "G",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Misty Rainforest",
+        "count": 4
+      },
+      {
+        "name": "Ancient Tomb",
+        "count": 3
+      },
+      {
+        "name": "City of Traitors",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Omniscience"
+}

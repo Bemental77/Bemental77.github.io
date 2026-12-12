@@ -1,0 +1,576 @@
+{
+  "id": "mtgtop8-91509-894867",
+  "format": "commander",
+  "name": "Hashaton, Scarab's Fist",
+  "archetype": "Hashaton, Scarab's Fist",
+  "colors": [
+    "B",
+    "C",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Adarkar Wastes",
+    "Archon of Emeria",
+    "Arid Mesa",
+    "Baleful Force",
+    "Bloodstained Mire",
+    "Bloodthorn Flail",
+    "Caves of Koilos",
+    "Chancellor of the Annex",
+    "Chrome Mox",
+    "City of Brass",
+    "Command Tower",
+    "Commandeer",
+    "Consecrated Sphinx",
+    "Contagion",
+    "Daze",
+    "Deadly Rollick",
+    "Demonic Consultation",
+    "Demonic Tutor",
+    "Disrupting Shoal",
+    "Doctor Octopus, Master Planner",
+    "Eidolon of Rhetoric",
+    "Elesh Norn, Grand Cenobite",
+    "Enlightened Tutor",
+    "Esper Sentinel",
+    "Ethersworn Canonist",
+    "Fierce Guardianship",
+    "Flooded Strand",
+    "Flusterstorm",
+    "Foil",
+    "Force of Negation",
+    "Force of Will",
+    "Gemstone Caverns",
+    "Glory",
+    "Godless Shrine",
+    "Gran-Gran",
+    "Hallowed Fountain",
+    "Hapless Researcher",
+    "Hashaton, Scarab's Fist",
+    "Hydroelectric Specimen",
+    "Imperial Seal",
+    "Jin-Gitaxias, Core Augur",
+    "Lion's Eye Diamond",
+    "Lotus Petal",
+    "M.O.D.O.K.",
+    "Mana Confluence",
+    "Marsh Flats",
+    "Mental Misstep",
+    "Mindbreak Trap",
+    "Misdirection",
+    "Misty Rainforest",
+    "Mox Amber",
+    "Mox Diamond",
+    "Multiversal Passage",
+    "Mystic Remora",
+    "Nezahal, Primal Tide",
+    "Ori, Plate Stacker",
+    "Pact of Negation",
+    "Phyrexian Censor",
+    "Polluted Delta",
+    "Pollywog Prodigy",
+    "Praetor's Grasp",
+    "Putrid Imp",
+    "Razaketh, the Foulblooded",
+    "Reanimate",
+    "Reverent Mantra",
+    "Rhystic Study",
+    "Rune-Scarred Demon",
+    "Scalding Tarn",
+    "Scheming Symmetry",
+    "Scrubland",
+    "Silent Clearing",
+    "Smirking Spelljacker",
+    "Snapback",
+    "Snuff Out",
+    "Sol Ring",
+    "Solitude",
+    "Spell Snare",
+    "Starting Town",
+    "Stern Constable",
+    "Strix Serenade",
+    "Submerge",
+    "Subtlety",
+    "Sun Titan",
+    "Tainted Pact",
+    "Tarnished Citadel",
+    "Teferi, Mage of Zhalfir",
+    "Thassa's Oracle",
+    "The Underworld Cookbook",
+    "Tireless Tribe",
+    "Tundra",
+    "Underground River",
+    "Underground Sea",
+    "Unmask",
+    "Urza's Saga",
+    "Valgavoth, Terror Eater",
+    "Vampiric Tutor",
+    "Verdant Catacombs",
+    "Vilis, Broker of Blood",
+    "Watery Grave",
+    "Windswept Heath"
+  ],
+  "event": "Cardart Monthly September: Mox Diamond - Bay Area cEDH @ CardArt (Sunnyvale, CA)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91509&d=894867&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Adarkar Wastes",
+      "count": 1
+    },
+    {
+      "name": "Archon of Emeria",
+      "count": 1
+    },
+    {
+      "name": "Arid Mesa",
+      "count": 1
+    },
+    {
+      "name": "Baleful Force",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 1
+    },
+    {
+      "name": "Bloodthorn Flail",
+      "count": 1
+    },
+    {
+      "name": "Caves of Koilos",
+      "count": 1
+    },
+    {
+      "name": "Chancellor of the Annex",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "City of Brass",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commandeer",
+      "count": 1
+    },
+    {
+      "name": "Consecrated Sphinx",
+      "count": 1
+    },
+    {
+      "name": "Contagion",
+      "count": 1
+    },
+    {
+      "name": "Daze",
+      "count": 1
+    },
+    {
+      "name": "Deadly Rollick",
+      "count": 1
+    },
+    {
+      "name": "Demonic Consultation",
+      "count": 1
+    },
+    {
+      "name": "Demonic Tutor",
+      "count": 1
+    },
+    {
+      "name": "Disrupting Shoal",
+      "count": 1
+    },
+    {
+      "name": "Doctor Octopus, Master Planner",
+      "count": 1
+    },
+    {
+      "name": "Eidolon of Rhetoric",
+      "count": 1
+    },
+    {
+      "name": "Elesh Norn, Grand Cenobite",
+      "count": 1
+    },
+    {
+      "name": "Enlightened Tutor",
+      "count": 1
+    },
+    {
+      "name": "Esper Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Ethersworn Canonist",
+      "count": 1
+    },
+    {
+      "name": "Fierce Guardianship",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 1
+    },
+    {
+      "name": "Foil",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Glory",
+      "count": 1
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 1
+    },
+    {
+      "name": "Gran-Gran",
+      "count": 1
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 1
+    },
+    {
+      "name": "Hapless Researcher",
+      "count": 1
+    },
+    {
+      "name": "Hydroelectric Specimen",
+      "count": 1
+    },
+    {
+      "name": "Imperial Seal",
+      "count": 1
+    },
+    {
+      "name": "Jin-Gitaxias, Core Augur",
+      "count": 1
+    },
+    {
+      "name": "Lion's Eye Diamond",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "M.O.D.O.K.",
+      "count": 1
+    },
+    {
+      "name": "Mana Confluence",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 1
+    },
+    {
+      "name": "Misdirection",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Mox Amber",
+      "count": 1
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 1
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 1
+    },
+    {
+      "name": "Mystic Remora",
+      "count": 1
+    },
+    {
+      "name": "Nezahal, Primal Tide",
+      "count": 1
+    },
+    {
+      "name": "Ori, Plate Stacker",
+      "count": 1
+    },
+    {
+      "name": "Pact of Negation",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Censor",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Pollywog Prodigy",
+      "count": 1
+    },
+    {
+      "name": "Praetor's Grasp",
+      "count": 1
+    },
+    {
+      "name": "Putrid Imp",
+      "count": 1
+    },
+    {
+      "name": "Razaketh, the Foulblooded",
+      "count": 1
+    },
+    {
+      "name": "Reanimate",
+      "count": 1
+    },
+    {
+      "name": "Reverent Mantra",
+      "count": 1
+    },
+    {
+      "name": "Rhystic Study",
+      "count": 1
+    },
+    {
+      "name": "Rune-Scarred Demon",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Scheming Symmetry",
+      "count": 1
+    },
+    {
+      "name": "Scrubland",
+      "count": 1
+    },
+    {
+      "name": "Silent Clearing",
+      "count": 1
+    },
+    {
+      "name": "Smirking Spelljacker",
+      "count": 1
+    },
+    {
+      "name": "Snapback",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Solitude",
+      "count": 1
+    },
+    {
+      "name": "Spell Snare",
+      "count": 1
+    },
+    {
+      "name": "Starting Town",
+      "count": 1
+    },
+    {
+      "name": "Stern Constable",
+      "count": 1
+    },
+    {
+      "name": "Strix Serenade",
+      "count": 1
+    },
+    {
+      "name": "Submerge",
+      "count": 1
+    },
+    {
+      "name": "Subtlety",
+      "count": 1
+    },
+    {
+      "name": "Sun Titan",
+      "count": 1
+    },
+    {
+      "name": "Tainted Pact",
+      "count": 1
+    },
+    {
+      "name": "Tarnished Citadel",
+      "count": 1
+    },
+    {
+      "name": "Teferi, Mage of Zhalfir",
+      "count": 1
+    },
+    {
+      "name": "Thassa's Oracle",
+      "count": 1
+    },
+    {
+      "name": "The Underworld Cookbook",
+      "count": 1
+    },
+    {
+      "name": "Tireless Tribe",
+      "count": 1
+    },
+    {
+      "name": "Tundra",
+      "count": 1
+    },
+    {
+      "name": "Underground River",
+      "count": 1
+    },
+    {
+      "name": "Underground Sea",
+      "count": 1
+    },
+    {
+      "name": "Unmask",
+      "count": 1
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Valgavoth, Terror Eater",
+      "count": 1
+    },
+    {
+      "name": "Vampiric Tutor",
+      "count": 1
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 1
+    },
+    {
+      "name": "Vilis, Broker of Blood",
+      "count": 1
+    },
+    {
+      "name": "Watery Grave",
+      "count": 1
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Hashaton, Scarab's Fist",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "b63a3520d3317893",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 22,
+      "B": 33,
+      "U": 43
+    },
+    "sourceCounts": {
+      "B": 5,
+      "W": 5,
+      "U": 4,
+      "C": 1
+    },
+    "landCount": 27,
+    "predominantColors": [
+      "B",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Adarkar Wastes",
+        "count": 1
+      },
+      {
+        "name": "Arid Mesa",
+        "count": 1
+      },
+      {
+        "name": "Bloodstained Mire",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 99,
+      "totalCardCount": 99,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Jin-Gitaxias, Core Augur"
+}

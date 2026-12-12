@@ -1,0 +1,442 @@
+{
+  "id": "archidekt-4319186",
+  "format": "paupercommander",
+  "name": "Pauper Commander: Fynn",
+  "archetype": "Pauper Commander: Fynn",
+  "colors": [
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ambush Viper",
+    "Arcane Signet",
+    "Ash Barrens",
+    "Blight Mamba",
+    "Branchblight Stalker",
+    "Bull's Strength",
+    "Caravan Vigil",
+    "Charge Through",
+    "Chorus of Might",
+    "Command Tower",
+    "Commander's Sphere",
+    "Cystbearer",
+    "Daggerback Basilisk",
+    "Deadly Recluse",
+    "Death-Hood Cobra",
+    "Deathbloom Gardener",
+    "Desert of the Indomitable",
+    "Dune Mover",
+    "Evolving Wilds",
+    "Explore",
+    "Fang of Shigeki",
+    "Field Trip",
+    "Fistful of Force",
+    "Forest",
+    "Fynn, the Fangbearer",
+    "Glistener Elf",
+    "Greater Basilisk",
+    "Grow from the Ashes",
+    "Hoarding Recluse",
+    "Ichorclaw Myr",
+    "Ichorspit Basilisk",
+    "Implement of Ferocity",
+    "Jewel-Eyed Cobra",
+    "Kessig Recluse",
+    "Kodama's Reach",
+    "Kraul Stinger",
+    "Larger Than Life",
+    "Lay of the Land",
+    "Llanowar Augur",
+    "Llanowar Visionary",
+    "Massive Might",
+    "Maze Skullbomb",
+    "Moss Viper",
+    "Narnam Cobra",
+    "Nightshade Peddler",
+    "Ornery Dilophosaur",
+    "Pestilent Wolf",
+    "Pharika's Disciple",
+    "Phyrexian Digester",
+    "Plague Nurse",
+    "Poison the Blade",
+    "Predator's Strike",
+    "Quick-Draw Dagger",
+    "Quicksand",
+    "Rot Wolf",
+    "Sedge Scorpion",
+    "Setessan Training",
+    "Slippery Karst",
+    "Spectral Hunt-Caller",
+    "Tajuru Blightblade",
+    "Terramorphic Expanse",
+    "The Hunter Maze",
+    "Thornweald Archer",
+    "Thundering Ceratok",
+    "Toxic Scorpion",
+    "Tranquil Thicket",
+    "Tread Upon",
+    "Tyrranax Atrocity",
+    "Underdark Basilisk",
+    "Unnatural Predation",
+    "Vegetation Abomination",
+    "Vitality Charm",
+    "Waxing Moon",
+    "Wildsize"
+  ],
+  "event": "Archidekt",
+  "date": "2023-05-16",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4319186",
+  "mainboard": [
+    {
+      "name": "Ambush Viper",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Blight Mamba",
+      "count": 1
+    },
+    {
+      "name": "Branchblight Stalker",
+      "count": 1
+    },
+    {
+      "name": "Bull's Strength",
+      "count": 1
+    },
+    {
+      "name": "Caravan Vigil",
+      "count": 1
+    },
+    {
+      "name": "Charge Through",
+      "count": 1
+    },
+    {
+      "name": "Chorus of Might",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Cystbearer",
+      "count": 1
+    },
+    {
+      "name": "Daggerback Basilisk",
+      "count": 1
+    },
+    {
+      "name": "Deadly Recluse",
+      "count": 1
+    },
+    {
+      "name": "Death-Hood Cobra",
+      "count": 1
+    },
+    {
+      "name": "Deathbloom Gardener",
+      "count": 1
+    },
+    {
+      "name": "Desert of the Indomitable",
+      "count": 1
+    },
+    {
+      "name": "Dune Mover",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Explore",
+      "count": 1
+    },
+    {
+      "name": "Fang of Shigeki",
+      "count": 1
+    },
+    {
+      "name": "Field Trip",
+      "count": 1
+    },
+    {
+      "name": "Fistful of Force",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 27
+    },
+    {
+      "name": "Glistener Elf",
+      "count": 1
+    },
+    {
+      "name": "Greater Basilisk",
+      "count": 1
+    },
+    {
+      "name": "Grow from the Ashes",
+      "count": 1
+    },
+    {
+      "name": "Hoarding Recluse",
+      "count": 1
+    },
+    {
+      "name": "Ichorclaw Myr",
+      "count": 1
+    },
+    {
+      "name": "Ichorspit Basilisk",
+      "count": 1
+    },
+    {
+      "name": "Implement of Ferocity",
+      "count": 1
+    },
+    {
+      "name": "Jewel-Eyed Cobra",
+      "count": 1
+    },
+    {
+      "name": "Kessig Recluse",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Kraul Stinger",
+      "count": 1
+    },
+    {
+      "name": "Larger Than Life",
+      "count": 1
+    },
+    {
+      "name": "Lay of the Land",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Augur",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Visionary",
+      "count": 1
+    },
+    {
+      "name": "Massive Might",
+      "count": 1
+    },
+    {
+      "name": "Maze Skullbomb",
+      "count": 1
+    },
+    {
+      "name": "Moss Viper",
+      "count": 1
+    },
+    {
+      "name": "Narnam Cobra",
+      "count": 1
+    },
+    {
+      "name": "Nightshade Peddler",
+      "count": 1
+    },
+    {
+      "name": "Ornery Dilophosaur",
+      "count": 1
+    },
+    {
+      "name": "Pestilent Wolf",
+      "count": 1
+    },
+    {
+      "name": "Pharika's Disciple",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Digester",
+      "count": 1
+    },
+    {
+      "name": "Plague Nurse",
+      "count": 1
+    },
+    {
+      "name": "Poison the Blade",
+      "count": 1
+    },
+    {
+      "name": "Predator's Strike",
+      "count": 1
+    },
+    {
+      "name": "Quick-Draw Dagger",
+      "count": 1
+    },
+    {
+      "name": "Quicksand",
+      "count": 1
+    },
+    {
+      "name": "Rot Wolf",
+      "count": 1
+    },
+    {
+      "name": "Sedge Scorpion",
+      "count": 1
+    },
+    {
+      "name": "Setessan Training",
+      "count": 1
+    },
+    {
+      "name": "Slippery Karst",
+      "count": 1
+    },
+    {
+      "name": "Spectral Hunt-Caller",
+      "count": 1
+    },
+    {
+      "name": "Tajuru Blightblade",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "The Hunter Maze",
+      "count": 1
+    },
+    {
+      "name": "Thornweald Archer",
+      "count": 1
+    },
+    {
+      "name": "Thundering Ceratok",
+      "count": 1
+    },
+    {
+      "name": "Toxic Scorpion",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Tread Upon",
+      "count": 1
+    },
+    {
+      "name": "Tyrranax Atrocity",
+      "count": 1
+    },
+    {
+      "name": "Underdark Basilisk",
+      "count": 1
+    },
+    {
+      "name": "Unnatural Predation",
+      "count": 1
+    },
+    {
+      "name": "Vegetation Abomination",
+      "count": 1
+    },
+    {
+      "name": "Vitality Charm",
+      "count": 1
+    },
+    {
+      "name": "Waxing Moon",
+      "count": 1
+    },
+    {
+      "name": "Wildsize",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Fynn, the Fangbearer",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Budget",
+    "Deathtouch",
+    "Infect",
+    "Proliferate",
+    "by Dorkness_Unleashed"
+  ],
+  "hash": "4b73e7b9d3e60f98",
+  "viewCount": 3784,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 57
+    },
+    "sourceCounts": {
+      "C": 2,
+      "G": 31
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 27
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 73,
+      "totalCardCount": 73,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Greater Basilisk"
+}

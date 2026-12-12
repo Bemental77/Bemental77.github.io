@@ -1,0 +1,442 @@
+{
+  "id": "archidekt-5012012",
+  "format": "paupercommander",
+  "name": "Gonti, Lord of Luxury AKA \"Retrovertigo\"",
+  "archetype": "Gonti, Lord of Luxury AKA \"Retrovertigo\"",
+  "colors": [
+    "B"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Abnormal Endurance",
+    "Arcane Signet",
+    "Archway Commons",
+    "Azra Smokeshaper",
+    "Barren Moor",
+    "Bojuka Bog",
+    "Bonder's Ornament",
+    "Bronze Walrus",
+    "Bubbling Muck",
+    "Campfire",
+    "Carrion Feeder",
+    "Cast Down",
+    "Chain Devil",
+    "Chainer's Edict",
+    "Chromatic Star",
+    "Cirith Ungol Patrol",
+    "Commander's Sphere",
+    "Corrupted Conviction",
+    "Crypt Rats",
+    "Deadly Dispute",
+    "Demon's Disciple",
+    "Demonic Gifts",
+    "Demonic Vigor",
+    "Dokuchi Shadow-Walker",
+    "Drown in Sorrow",
+    "Dusk Legion Zealot",
+    "Everflowing Chalice",
+    "Fake Your Own Death",
+    "Feed the Swarm",
+    "Feign Death",
+    "Fellwar Stone",
+    "Firemind Vessel",
+    "Fleshbag Marauder",
+    "Forever Young",
+    "Gateway Plaza",
+    "Go for the Throat",
+    "Gonti, Lord of Luxury",
+    "Gray Merchant of Asphodel",
+    "Heap Gate",
+    "Howling Golem",
+    "Kaya's Ghostform",
+    "Legion Vanguard",
+    "Maelstrom Colossus",
+    "Mana Geode",
+    "Manalith",
+    "Marching Duodrone",
+    "Mind Stone",
+    "Mukotai Ambusher",
+    "Murder",
+    "Nasty End",
+    "Ninja of the New Moon",
+    "Okiba-Gang Shinobi",
+    "Ornithopter of Paradise",
+    "Pestilence",
+    "Reckoner's Bargain",
+    "Return to Action",
+    "Sisay's Ring",
+    "Skullsnatcher",
+    "Soldevi Adnate",
+    "Supernatural Stamina",
+    "Swamp",
+    "The Dross Pits",
+    "Thorn of the Black Rose",
+    "Trailblazer's Torch",
+    "Troll of Khazad-dûm",
+    "Undying Evil",
+    "Unhallowed Pact",
+    "Unholy Indenture",
+    "Ur-Golem's Eye",
+    "Vicious Battlerager",
+    "Victim of Night",
+    "Village Rites",
+    "Viscera Seer",
+    "Witch's Cauldron",
+    "Witch's Cottage"
+  ],
+  "event": "Archidekt",
+  "date": "2023-07-26",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5012012",
+  "mainboard": [
+    {
+      "name": "Abnormal Endurance",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archway Commons",
+      "count": 1
+    },
+    {
+      "name": "Azra Smokeshaper",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Bronze Walrus",
+      "count": 1
+    },
+    {
+      "name": "Bubbling Muck",
+      "count": 1
+    },
+    {
+      "name": "Campfire",
+      "count": 1
+    },
+    {
+      "name": "Carrion Feeder",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Chain Devil",
+      "count": 1
+    },
+    {
+      "name": "Chainer's Edict",
+      "count": 1
+    },
+    {
+      "name": "Chromatic Star",
+      "count": 1
+    },
+    {
+      "name": "Cirith Ungol Patrol",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Corrupted Conviction",
+      "count": 1
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Demon's Disciple",
+      "count": 1
+    },
+    {
+      "name": "Demonic Gifts",
+      "count": 1
+    },
+    {
+      "name": "Demonic Vigor",
+      "count": 1
+    },
+    {
+      "name": "Dokuchi Shadow-Walker",
+      "count": 1
+    },
+    {
+      "name": "Drown in Sorrow",
+      "count": 1
+    },
+    {
+      "name": "Dusk Legion Zealot",
+      "count": 1
+    },
+    {
+      "name": "Everflowing Chalice",
+      "count": 1
+    },
+    {
+      "name": "Fake Your Own Death",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Feign Death",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Firemind Vessel",
+      "count": 1
+    },
+    {
+      "name": "Fleshbag Marauder",
+      "count": 1
+    },
+    {
+      "name": "Forever Young",
+      "count": 1
+    },
+    {
+      "name": "Gateway Plaza",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Gray Merchant of Asphodel",
+      "count": 1
+    },
+    {
+      "name": "Heap Gate",
+      "count": 1
+    },
+    {
+      "name": "Howling Golem",
+      "count": 1
+    },
+    {
+      "name": "Kaya's Ghostform",
+      "count": 1
+    },
+    {
+      "name": "Legion Vanguard",
+      "count": 1
+    },
+    {
+      "name": "Maelstrom Colossus",
+      "count": 1
+    },
+    {
+      "name": "Mana Geode",
+      "count": 1
+    },
+    {
+      "name": "Manalith",
+      "count": 1
+    },
+    {
+      "name": "Marching Duodrone",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mukotai Ambusher",
+      "count": 1
+    },
+    {
+      "name": "Murder",
+      "count": 1
+    },
+    {
+      "name": "Nasty End",
+      "count": 1
+    },
+    {
+      "name": "Ninja of the New Moon",
+      "count": 1
+    },
+    {
+      "name": "Okiba-Gang Shinobi",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 1
+    },
+    {
+      "name": "Return to Action",
+      "count": 1
+    },
+    {
+      "name": "Sisay's Ring",
+      "count": 1
+    },
+    {
+      "name": "Skullsnatcher",
+      "count": 1
+    },
+    {
+      "name": "Soldevi Adnate",
+      "count": 1
+    },
+    {
+      "name": "Supernatural Stamina",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 26
+    },
+    {
+      "name": "The Dross Pits",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    },
+    {
+      "name": "Trailblazer's Torch",
+      "count": 1
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 1
+    },
+    {
+      "name": "Undying Evil",
+      "count": 1
+    },
+    {
+      "name": "Unhallowed Pact",
+      "count": 1
+    },
+    {
+      "name": "Unholy Indenture",
+      "count": 1
+    },
+    {
+      "name": "Ur-Golem's Eye",
+      "count": 1
+    },
+    {
+      "name": "Vicious Battlerager",
+      "count": 1
+    },
+    {
+      "name": "Victim of Night",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Viscera Seer",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cauldron",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Gonti, Lord of Luxury",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Spoon13"
+  ],
+  "hash": "3620f9020e5a8c4a",
+  "viewCount": 1428,
+  "manaProfile": {
+    "colors": [
+      "B"
+    ],
+    "pipCounts": {
+      "B": 55
+    },
+    "sourceCounts": {
+      "B": 30
+    },
+    "landCount": 33,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 26
+      },
+      {
+        "name": "Archway Commons",
+        "count": 1
+      },
+      {
+        "name": "Barren Moor",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 74,
+      "totalCardCount": 74,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Maelstrom Colossus"
+}

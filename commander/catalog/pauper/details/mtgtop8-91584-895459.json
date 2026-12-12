@@ -1,0 +1,210 @@
+{
+  "id": "mtgtop8-91584-895459",
+  "format": "pauper",
+  "name": "Grixis Affinity",
+  "archetype": "Grixis Affinity",
+  "colors": [
+    "B",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Black Mage's Rod",
+    "Blood Fountain",
+    "Drossforge Bridge",
+    "Drown in Sorrow",
+    "Envelop",
+    "Fanatical Offering",
+    "Galvanic Blast",
+    "Gorilla Shaman",
+    "Great Furnace",
+    "Hydroblast",
+    "Ichor Wellspring",
+    "Krark-Clan Shaman",
+    "Makeshift Munitions",
+    "Mistvault Bridge",
+    "Myr Enforcer",
+    "Nihil Spellbomb",
+    "Pyroblast",
+    "Reckoner's Bargain",
+    "Refurbished Familiar",
+    "Seat of the Synod",
+    "Sewer-veillance Cam",
+    "Silverbluff Bridge",
+    "Thoughtcast",
+    "Toxin Analysis",
+    "Utrom Monitor",
+    "Vault of Whispers"
+  ],
+  "event": "Etapa 13 | Liga CoP @ Cards of Paradise (Rio de Janeiro, Brazil)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91584&d=895459&f=PAU",
+  "mainboard": [
+    {
+      "name": "Black Mage's Rod",
+      "count": 2
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 3
+    },
+    {
+      "name": "Drossforge Bridge",
+      "count": 4
+    },
+    {
+      "name": "Fanatical Offering",
+      "count": 2
+    },
+    {
+      "name": "Galvanic Blast",
+      "count": 4
+    },
+    {
+      "name": "Great Furnace",
+      "count": 2
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 4
+    },
+    {
+      "name": "Krark-Clan Shaman",
+      "count": 2
+    },
+    {
+      "name": "Makeshift Munitions",
+      "count": 1
+    },
+    {
+      "name": "Mistvault Bridge",
+      "count": 4
+    },
+    {
+      "name": "Myr Enforcer",
+      "count": 4
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 3
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 3
+    },
+    {
+      "name": "Refurbished Familiar",
+      "count": 4
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 3
+    },
+    {
+      "name": "Sewer-veillance Cam",
+      "count": 2
+    },
+    {
+      "name": "Silverbluff Bridge",
+      "count": 4
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 2
+    },
+    {
+      "name": "Toxin Analysis",
+      "count": 2
+    },
+    {
+      "name": "Utrom Monitor",
+      "count": 3
+    },
+    {
+      "name": "Vault of Whispers",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Drown in Sorrow",
+      "count": 2
+    },
+    {
+      "name": "Envelop",
+      "count": 3
+    },
+    {
+      "name": "Gorilla Shaman",
+      "count": 2
+    },
+    {
+      "name": "Hydroblast",
+      "count": 3
+    },
+    {
+      "name": "Krark-Clan Shaman",
+      "count": 1
+    },
+    {
+      "name": "Pyroblast",
+      "count": 3
+    },
+    {
+      "name": "Toxin Analysis",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "dd936f4ace1e2c04",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 16,
+      "R": 7,
+      "U": 7
+    },
+    "sourceCounts": {
+      "B": 10,
+      "R": 10,
+      "U": 11
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Drossforge Bridge",
+        "count": 4
+      },
+      {
+        "name": "Mistvault Bridge",
+        "count": 4
+      },
+      {
+        "name": "Silverbluff Bridge",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Myr Enforcer"
+}

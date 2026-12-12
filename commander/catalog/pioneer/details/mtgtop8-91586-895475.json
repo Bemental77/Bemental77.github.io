@@ -1,0 +1,249 @@
+{
+  "id": "mtgtop8-91586-895475",
+  "format": "pioneer",
+  "name": "Dimir Control",
+  "archetype": "Dimir Control",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Boomerang Basics",
+    "Change the Equation",
+    "Clearwater Pathway",
+    "Consult the Star Charts",
+    "Cryogen Relic",
+    "Darkslick Shores",
+    "Duress",
+    "Fatal Push",
+    "Geier Reach Sanitarium",
+    "Glistening Deluge",
+    "Gloomlake Verge",
+    "Graveyard Trespasser",
+    "Grim Bauble",
+    "Hall of Storm Giants",
+    "Hopeless Nightmare",
+    "Invoke Despair",
+    "Island",
+    "Momentum Breaker",
+    "Mystical Dispute",
+    "Narset, Parter of Veils",
+    "Nowhere to Run",
+    "Otawara, Soaring City",
+    "Petrified Hamlet",
+    "Sheoldred's Edict",
+    "Shipwreck Marsh",
+    "Stormchaser's Talent",
+    "Swamp",
+    "Takenuma, Abandoned Mire",
+    "This Town Ain't Big Enough",
+    "Thoughtseize",
+    "Uldaros Theorix",
+    "Underground River",
+    "Unlicensed Hearse",
+    "Urborg, Tomb of Yawgmoth",
+    "Watery Grave"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "2026-10-01",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91586&d=895475&f=PI",
+  "mainboard": [
+    {
+      "name": "Boomerang Basics",
+      "count": 4
+    },
+    {
+      "name": "Clearwater Pathway",
+      "count": 4
+    },
+    {
+      "name": "Consult the Star Charts",
+      "count": 4
+    },
+    {
+      "name": "Cryogen Relic",
+      "count": 2
+    },
+    {
+      "name": "Darkslick Shores",
+      "count": 4
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Geier Reach Sanitarium",
+      "count": 1
+    },
+    {
+      "name": "Gloomlake Verge",
+      "count": 4
+    },
+    {
+      "name": "Graveyard Trespasser",
+      "count": 4
+    },
+    {
+      "name": "Hall of Storm Giants",
+      "count": 1
+    },
+    {
+      "name": "Hopeless Nightmare",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 3
+    },
+    {
+      "name": "Momentum Breaker",
+      "count": 2
+    },
+    {
+      "name": "Narset, Parter of Veils",
+      "count": 4
+    },
+    {
+      "name": "Nowhere to Run",
+      "count": 4
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 3
+    },
+    {
+      "name": "Sheoldred's Edict",
+      "count": 2
+    },
+    {
+      "name": "Shipwreck Marsh",
+      "count": 2
+    },
+    {
+      "name": "Stormchaser's Talent",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 3
+    },
+    {
+      "name": "Takenuma, Abandoned Mire",
+      "count": 1
+    },
+    {
+      "name": "This Town Ain't Big Enough",
+      "count": 4
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Underground River",
+      "count": 2
+    },
+    {
+      "name": "Urborg, Tomb of Yawgmoth",
+      "count": 1
+    },
+    {
+      "name": "Watery Grave",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Change the Equation",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Glistening Deluge",
+      "count": 2
+    },
+    {
+      "name": "Grim Bauble",
+      "count": 2
+    },
+    {
+      "name": "Invoke Despair",
+      "count": 1
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 2
+    },
+    {
+      "name": "Uldaros Theorix",
+      "count": 1
+    },
+    {
+      "name": "Unlicensed Hearse",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "432791793cf49b98",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 26,
+      "B": 24
+    },
+    "sourceCounts": {
+      "B": 23,
+      "U": 23,
+      "C": 4
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "B",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Clearwater Pathway",
+        "count": 4
+      },
+      {
+        "name": "Darkslick Shores",
+        "count": 4
+      },
+      {
+        "name": "Gloomlake Verge",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 27,
+      "totalCardCount": 27,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "This Town Ain't Big Enough"
+}

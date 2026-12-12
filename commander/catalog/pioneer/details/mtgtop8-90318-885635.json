@@ -1,0 +1,242 @@
+{
+  "id": "mtgtop8-90318-885635",
+  "format": "pioneer",
+  "name": "Creativity",
+  "archetype": "Creativity",
+  "colors": [
+    "C",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Anger of the Gods",
+    "Consult the Star Charts",
+    "Deduce",
+    "Disdainful Stroke",
+    "Fable of the Mirror-Breaker",
+    "Fiery Impulse",
+    "Fires of Victory",
+    "Fountainport",
+    "Hullbreaker Horror",
+    "Indomitable Creativity",
+    "Jwari Disruption",
+    "Krenko's Buzzcrusher",
+    "Mountain",
+    "Narset's Reversal",
+    "Negate",
+    "Otawara, Soaring City",
+    "Prismari Command",
+    "Raph & Mikey, Troublemakers",
+    "Rending Volley",
+    "Riverglide Pathway",
+    "Riverpyre Verge",
+    "Sokenzan, Crucible of Defiance",
+    "Spell Pierce",
+    "Spirebluff Canal",
+    "Steam Vents",
+    "Stormcarved Coast",
+    "Test of Talents",
+    "The Legend of Kuruk",
+    "Three Steps Ahead",
+    "Thundering Falls",
+    "Torch the Tower",
+    "Valakut Awakening",
+    "Volcanic Spite",
+    "Worldspine Wurm"
+  ],
+  "event": "MTGO Showcase Challenge",
+  "date": "",
+  "placement": 11,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90318&d=885635&f=PI",
+  "mainboard": [
+    {
+      "name": "Consult the Star Charts",
+      "count": 4
+    },
+    {
+      "name": "Deduce",
+      "count": 4
+    },
+    {
+      "name": "Fable of the Mirror-Breaker",
+      "count": 4
+    },
+    {
+      "name": "Fiery Impulse",
+      "count": 3
+    },
+    {
+      "name": "Fires of Victory",
+      "count": 1
+    },
+    {
+      "name": "Fountainport",
+      "count": 2
+    },
+    {
+      "name": "Indomitable Creativity",
+      "count": 4
+    },
+    {
+      "name": "Jwari Disruption",
+      "count": 3
+    },
+    {
+      "name": "Mountain",
+      "count": 2
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Prismari Command",
+      "count": 4
+    },
+    {
+      "name": "Raph & Mikey, Troublemakers",
+      "count": 1
+    },
+    {
+      "name": "Riverglide Pathway",
+      "count": 4
+    },
+    {
+      "name": "Riverpyre Verge",
+      "count": 2
+    },
+    {
+      "name": "Sokenzan, Crucible of Defiance",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 4
+    },
+    {
+      "name": "Steam Vents",
+      "count": 4
+    },
+    {
+      "name": "Stormcarved Coast",
+      "count": 2
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Torch the Tower",
+      "count": 2
+    },
+    {
+      "name": "Valakut Awakening",
+      "count": 1
+    },
+    {
+      "name": "Volcanic Spite",
+      "count": 4
+    },
+    {
+      "name": "Worldspine Wurm",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Anger of the Gods",
+      "count": 2
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Hullbreaker Horror",
+      "count": 1
+    },
+    {
+      "name": "Krenko's Buzzcrusher",
+      "count": 2
+    },
+    {
+      "name": "Narset's Reversal",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Rending Volley",
+      "count": 2
+    },
+    {
+      "name": "Test of Talents",
+      "count": 1
+    },
+    {
+      "name": "The Legend of Kuruk",
+      "count": 2
+    },
+    {
+      "name": "Three Steps Ahead",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "82ee55bbf344fc20",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 16,
+      "R": 33,
+      "G": 5
+    },
+    "sourceCounts": {
+      "C": 2,
+      "R": 20,
+      "U": 18
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Riverglide Pathway",
+        "count": 4
+      },
+      {
+        "name": "Spirebluff Canal",
+        "count": 4
+      },
+      {
+        "name": "Steam Vents",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Worldspine Wurm"
+}

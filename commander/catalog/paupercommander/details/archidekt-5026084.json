@@ -1,0 +1,433 @@
+{
+  "id": "archidekt-5026084",
+  "format": "paupercommander",
+  "name": "Tough Cookie",
+  "archetype": "Tough Cookie",
+  "colors": [
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Accorder's Shield",
+    "Blighted Burgeoning",
+    "Bone Saw",
+    "Brandywine Farmer",
+    "Broken Bond",
+    "Candy Trail",
+    "Carapace Forger",
+    "Cathar's Shield",
+    "Ceremonial Knife",
+    "Commander's Sphere",
+    "Conjurer's Bauble",
+    "Converter Beast",
+    "Curious Pair",
+    "Darksteel Axe",
+    "Darksteel Citadel",
+    "Darksteel Ingot",
+    "Darksteel Pendant",
+    "Deglamer",
+    "Fell the Pheasant",
+    "Fertile Ground",
+    "Fertilid's Favor",
+    "Fierce Witchstalker",
+    "Forest",
+    "Forge of Heroes",
+    "Foundry Inspector",
+    "Frogmite",
+    "Generous Ent",
+    "Gingerbread Cabin",
+    "Gingerbrute",
+    "Golden Egg",
+    "Haunted Fengraf",
+    "Ichor Wellspring",
+    "Implement of Ferocity",
+    "Lembas",
+    "Lignify",
+    "Magnifying Glass",
+    "Many Partings",
+    "Maze Skullbomb",
+    "Mind Stone",
+    "Myr Enforcer",
+    "Myr Retriever",
+    "Nature's Claim",
+    "Network Terminal",
+    "Nimblewright Schematic",
+    "Opal Palace",
+    "Orchard Strider",
+    "Pippin's Bravery",
+    "Ranger's Guile",
+    "Reclaim",
+    "Relic of Progenitus",
+    "Return from the Wilds",
+    "Return to Nature",
+    "Revive the Shire",
+    "Root Out",
+    "Scale of Chiss-Goria",
+    "Sky Skiff",
+    "Snakeskin Veil",
+    "Sojourner's Companion",
+    "Spider Food",
+    "Spidersilk Net",
+    "Tamiyo's Safekeeping",
+    "Titanic Brawl",
+    "Tooth of Chiss-Goria",
+    "Tough Cookie",
+    "Tranquil Thicket",
+    "Tree of Tales",
+    "Vegetation Abomination",
+    "Vines of Vastwood",
+    "Weapon Rack",
+    "Welding Jar",
+    "Wild Growth",
+    "Wilt",
+    "Workshop Assistant"
+  ],
+  "event": "Archidekt",
+  "date": "2023-08-27",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5026084",
+  "mainboard": [
+    {
+      "name": "Accorder's Shield",
+      "count": 1
+    },
+    {
+      "name": "Blighted Burgeoning",
+      "count": 1
+    },
+    {
+      "name": "Bone Saw",
+      "count": 1
+    },
+    {
+      "name": "Brandywine Farmer",
+      "count": 1
+    },
+    {
+      "name": "Broken Bond",
+      "count": 1
+    },
+    {
+      "name": "Candy Trail",
+      "count": 1
+    },
+    {
+      "name": "Carapace Forger",
+      "count": 1
+    },
+    {
+      "name": "Cathar's Shield",
+      "count": 1
+    },
+    {
+      "name": "Ceremonial Knife",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Conjurer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Converter Beast",
+      "count": 1
+    },
+    {
+      "name": "Curious Pair",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Axe",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Ingot",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Pendant",
+      "count": 1
+    },
+    {
+      "name": "Deglamer",
+      "count": 1
+    },
+    {
+      "name": "Fell the Pheasant",
+      "count": 1
+    },
+    {
+      "name": "Fertile Ground",
+      "count": 1
+    },
+    {
+      "name": "Fertilid's Favor",
+      "count": 1
+    },
+    {
+      "name": "Fierce Witchstalker",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 28
+    },
+    {
+      "name": "Forge of Heroes",
+      "count": 1
+    },
+    {
+      "name": "Foundry Inspector",
+      "count": 1
+    },
+    {
+      "name": "Frogmite",
+      "count": 1
+    },
+    {
+      "name": "Generous Ent",
+      "count": 1
+    },
+    {
+      "name": "Gingerbread Cabin",
+      "count": 1
+    },
+    {
+      "name": "Gingerbrute",
+      "count": 1
+    },
+    {
+      "name": "Golden Egg",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Implement of Ferocity",
+      "count": 1
+    },
+    {
+      "name": "Lembas",
+      "count": 1
+    },
+    {
+      "name": "Lignify",
+      "count": 1
+    },
+    {
+      "name": "Magnifying Glass",
+      "count": 1
+    },
+    {
+      "name": "Many Partings",
+      "count": 1
+    },
+    {
+      "name": "Maze Skullbomb",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Myr Enforcer",
+      "count": 1
+    },
+    {
+      "name": "Myr Retriever",
+      "count": 1
+    },
+    {
+      "name": "Nature's Claim",
+      "count": 1
+    },
+    {
+      "name": "Network Terminal",
+      "count": 1
+    },
+    {
+      "name": "Nimblewright Schematic",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Orchard Strider",
+      "count": 1
+    },
+    {
+      "name": "Pippin's Bravery",
+      "count": 1
+    },
+    {
+      "name": "Ranger's Guile",
+      "count": 1
+    },
+    {
+      "name": "Reclaim",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 1
+    },
+    {
+      "name": "Return from the Wilds",
+      "count": 1
+    },
+    {
+      "name": "Return to Nature",
+      "count": 1
+    },
+    {
+      "name": "Revive the Shire",
+      "count": 1
+    },
+    {
+      "name": "Root Out",
+      "count": 1
+    },
+    {
+      "name": "Scale of Chiss-Goria",
+      "count": 1
+    },
+    {
+      "name": "Sky Skiff",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Sojourner's Companion",
+      "count": 1
+    },
+    {
+      "name": "Spider Food",
+      "count": 1
+    },
+    {
+      "name": "Spidersilk Net",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Titanic Brawl",
+      "count": 1
+    },
+    {
+      "name": "Tooth of Chiss-Goria",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Tree of Tales",
+      "count": 1
+    },
+    {
+      "name": "Vegetation Abomination",
+      "count": 1
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 1
+    },
+    {
+      "name": "Weapon Rack",
+      "count": 1
+    },
+    {
+      "name": "Welding Jar",
+      "count": 1
+    },
+    {
+      "name": "Wild Growth",
+      "count": 1
+    },
+    {
+      "name": "Wilt",
+      "count": 1
+    },
+    {
+      "name": "Workshop Assistant",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Tough Cookie",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by MrFrankenLerch"
+  ],
+  "hash": "a09f309cb95bf11e",
+  "viewCount": 998,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 34
+    },
+    "sourceCounts": {
+      "C": 3,
+      "G": 31
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 28
+      },
+      {
+        "name": "Darksteel Citadel",
+        "count": 1
+      },
+      {
+        "name": "Forge of Heroes",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 72,
+      "totalCardCount": 72,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Myr Enforcer"
+}

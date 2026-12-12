@@ -1,0 +1,192 @@
+{
+  "id": "mtgtop8-91686-896378",
+  "format": "modern",
+  "name": "Red Deck Wins",
+  "archetype": "Red Deck Wins",
+  "colors": [
+    "C",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Arena of Glory",
+    "Barbarian Ring",
+    "Bomat Courier",
+    "Bonecrusher Giant",
+    "Claim the Firstborn",
+    "Den of the Bugbear",
+    "Grim Lavamancer",
+    "Lava Dart",
+    "Lava Spike",
+    "Light Up the Stage",
+    "Lightning Bolt",
+    "Monastery Swiftspear",
+    "Monstrous Rage",
+    "Mountain",
+    "Ramunap Ruins",
+    "Reckless Impulse",
+    "Roiling Vortex",
+    "Searing Blood",
+    "Skewer the Critics",
+    "Skullcrack",
+    "Slickshot Show-Off",
+    "Smash to Dust",
+    "Soul-Scar Mage"
+  ],
+  "event": "Spark Fest Qualifier - Ruta5 @ Ruta 5 (Liberia, Costa Rica)",
+  "date": "2026-10-04",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91686&d=896378&f=MO",
+  "mainboard": [
+    {
+      "name": "Arena of Glory",
+      "count": 1
+    },
+    {
+      "name": "Barbarian Ring",
+      "count": 1
+    },
+    {
+      "name": "Bomat Courier",
+      "count": 4
+    },
+    {
+      "name": "Den of the Bugbear",
+      "count": 2
+    },
+    {
+      "name": "Lava Dart",
+      "count": 2
+    },
+    {
+      "name": "Lava Spike",
+      "count": 3
+    },
+    {
+      "name": "Light Up the Stage",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Monastery Swiftspear",
+      "count": 4
+    },
+    {
+      "name": "Monstrous Rage",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 12
+    },
+    {
+      "name": "Ramunap Ruins",
+      "count": 2
+    },
+    {
+      "name": "Searing Blood",
+      "count": 2
+    },
+    {
+      "name": "Skewer the Critics",
+      "count": 4
+    },
+    {
+      "name": "Skullcrack",
+      "count": 3
+    },
+    {
+      "name": "Slickshot Show-Off",
+      "count": 4
+    },
+    {
+      "name": "Soul-Scar Mage",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Bonecrusher Giant",
+      "count": 2
+    },
+    {
+      "name": "Claim the Firstborn",
+      "count": 2
+    },
+    {
+      "name": "Grim Lavamancer",
+      "count": 2
+    },
+    {
+      "name": "Reckless Impulse",
+      "count": 1
+    },
+    {
+      "name": "Roiling Vortex",
+      "count": 3
+    },
+    {
+      "name": "Searing Blood",
+      "count": 2
+    },
+    {
+      "name": "Skullcrack",
+      "count": 1
+    },
+    {
+      "name": "Smash to Dust",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "27278ce5c3d1e96e",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 40
+    },
+    "sourceCounts": {
+      "R": 18,
+      "C": 2
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 12
+      },
+      {
+        "name": "Den of the Bugbear",
+        "count": 2
+      },
+      {
+        "name": "Ramunap Ruins",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 17,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Light Up the Stage"
+}

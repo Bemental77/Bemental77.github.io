@@ -1,0 +1,461 @@
+{
+  "id": "archidekt-8445238",
+  "format": "paupercommander",
+  "name": "Kill them with riches (pEDH)",
+  "archetype": "Kill them with riches (pEDH)",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Ancestors' Aid",
+    "Arcane Signet",
+    "Archaeomancer",
+    "Basilisk Gate",
+    "Beamtown Beatstick",
+    "Big Score",
+    "Brazen Freebooter",
+    "Burdened Aerialist",
+    "Buried Treasure",
+    "Cliffgate",
+    "Command Tower",
+    "Darksteel Citadel",
+    "Deduce",
+    "Dizzy Spell",
+    "Dramatic Reversal",
+    "Drift of Phantasms",
+    "Drownyard Explorers",
+    "Elemental Masterpiece",
+    "Exhibition Magician",
+    "Flick a Coin",
+    "Floodhound",
+    "Gateway Plaza",
+    "Gold Pan",
+    "Goldhound",
+    "Goldvein Pick",
+    "Grabby Giant",
+    "Great Furnace",
+    "Heap Gate",
+    "Hotshot Investigators",
+    "Ichor Wellspring",
+    "Improvised Weaponry",
+    "Impulsive Pilferer",
+    "Island",
+    "Izzet Guildgate",
+    "Izzet Signet",
+    "Magnifying Glass",
+    "Mind Stone",
+    "Mine Raider",
+    "Mountain",
+    "Mycosynth Wellspring",
+    "Navigation Orb",
+    "Nimblewright Schematic",
+    "Ophidian Eye",
+    "Out Cold",
+    "Patron of the Arts",
+    "Pirate's Pillage",
+    "Pirate's Prize",
+    "Plundering Barbarian",
+    "Plundering Pirate",
+    "Press for Answers",
+    "Prized Statue",
+    "Prying Blade",
+    "Rapacious Dragon",
+    "Reckless Fireweaver",
+    "Redcap Thief",
+    "Rolling Thunder",
+    "Sailor of Means",
+    "Sea Gate",
+    "Seat of the Synod",
+    "Secrets of the Key",
+    "Seize the Spoils",
+    "Shao Jun",
+    "Shiny Impetus",
+    "Shrine Steward",
+    "Sigil of Sleep",
+    "Silverbluff Bridge",
+    "Smashing Success",
+    "Sticky Fingers",
+    "Sudden Breakthrough",
+    "Swarming of Moria",
+    "Tandem Lookout",
+    "Thought Vessel",
+    "Unexpected Windfall",
+    "Vault Robber",
+    "You've Been Caught Stealing",
+    "Young Red Dragon"
+  ],
+  "event": "Archidekt",
+  "date": "2024-08-07",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/8445238",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Ancestors' Aid",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Basilisk Gate",
+      "count": 1
+    },
+    {
+      "name": "Beamtown Beatstick",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Brazen Freebooter",
+      "count": 1
+    },
+    {
+      "name": "Burdened Aerialist",
+      "count": 1
+    },
+    {
+      "name": "Buried Treasure",
+      "count": 1
+    },
+    {
+      "name": "Cliffgate",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Citadel",
+      "count": 1
+    },
+    {
+      "name": "Deduce",
+      "count": 1
+    },
+    {
+      "name": "Dizzy Spell",
+      "count": 1
+    },
+    {
+      "name": "Dramatic Reversal",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 1
+    },
+    {
+      "name": "Drownyard Explorers",
+      "count": 1
+    },
+    {
+      "name": "Elemental Masterpiece",
+      "count": 1
+    },
+    {
+      "name": "Exhibition Magician",
+      "count": 1
+    },
+    {
+      "name": "Flick a Coin",
+      "count": 1
+    },
+    {
+      "name": "Floodhound",
+      "count": 1
+    },
+    {
+      "name": "Gateway Plaza",
+      "count": 1
+    },
+    {
+      "name": "Gold Pan",
+      "count": 1
+    },
+    {
+      "name": "Goldhound",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Grabby Giant",
+      "count": 1
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "Heap Gate",
+      "count": 1
+    },
+    {
+      "name": "Hotshot Investigators",
+      "count": 1
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Improvised Weaponry",
+      "count": 1
+    },
+    {
+      "name": "Impulsive Pilferer",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 11
+    },
+    {
+      "name": "Izzet Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Izzet Signet",
+      "count": 1
+    },
+    {
+      "name": "Magnifying Glass",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mine Raider",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 14
+    },
+    {
+      "name": "Mycosynth Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Navigation Orb",
+      "count": 1
+    },
+    {
+      "name": "Nimblewright Schematic",
+      "count": 1
+    },
+    {
+      "name": "Ophidian Eye",
+      "count": 1
+    },
+    {
+      "name": "Out Cold",
+      "count": 1
+    },
+    {
+      "name": "Patron of the Arts",
+      "count": 1
+    },
+    {
+      "name": "Pirate's Pillage",
+      "count": 1
+    },
+    {
+      "name": "Pirate's Prize",
+      "count": 1
+    },
+    {
+      "name": "Plundering Barbarian",
+      "count": 1
+    },
+    {
+      "name": "Plundering Pirate",
+      "count": 1
+    },
+    {
+      "name": "Press for Answers",
+      "count": 1
+    },
+    {
+      "name": "Prized Statue",
+      "count": 1
+    },
+    {
+      "name": "Prying Blade",
+      "count": 1
+    },
+    {
+      "name": "Rapacious Dragon",
+      "count": 1
+    },
+    {
+      "name": "Reckless Fireweaver",
+      "count": 1
+    },
+    {
+      "name": "Redcap Thief",
+      "count": 1
+    },
+    {
+      "name": "Rolling Thunder",
+      "count": 1
+    },
+    {
+      "name": "Sailor of Means",
+      "count": 1
+    },
+    {
+      "name": "Sea Gate",
+      "count": 1
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 1
+    },
+    {
+      "name": "Secrets of the Key",
+      "count": 1
+    },
+    {
+      "name": "Seize the Spoils",
+      "count": 1
+    },
+    {
+      "name": "Shiny Impetus",
+      "count": 1
+    },
+    {
+      "name": "Shrine Steward",
+      "count": 1
+    },
+    {
+      "name": "Sigil of Sleep",
+      "count": 1
+    },
+    {
+      "name": "Silverbluff Bridge",
+      "count": 1
+    },
+    {
+      "name": "Smashing Success",
+      "count": 1
+    },
+    {
+      "name": "Sticky Fingers",
+      "count": 1
+    },
+    {
+      "name": "Sudden Breakthrough",
+      "count": 1
+    },
+    {
+      "name": "Swarming of Moria",
+      "count": 1
+    },
+    {
+      "name": "Tandem Lookout",
+      "count": 1
+    },
+    {
+      "name": "Thought Vessel",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Vault Robber",
+      "count": 1
+    },
+    {
+      "name": "You've Been Caught Stealing",
+      "count": 1
+    },
+    {
+      "name": "Young Red Dragon",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Shao Jun",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Artifacts",
+    "Commander Matters",
+    "Group Slug",
+    "Treasure",
+    "by HouseMFD"
+  ],
+  "hash": "305861338ee901d1",
+  "viewCount": 1148,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 35,
+      "U": 19
+    },
+    "sourceCounts": {
+      "C": 2,
+      "R": 17,
+      "U": 14
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 14
+      },
+      {
+        "name": "Island",
+        "count": 11
+      },
+      {
+        "name": "Basilisk Gate",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 76,
+      "totalCardCount": 76,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Elemental Masterpiece"
+}

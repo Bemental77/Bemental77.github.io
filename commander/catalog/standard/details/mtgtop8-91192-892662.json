@@ -1,0 +1,208 @@
+{
+  "id": "mtgtop8-91192-892662",
+  "format": "standard",
+  "name": "Boros Dwarves",
+  "archetype": "Boros Dwarves",
+  "colors": [
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Anzrag's Rampage",
+    "Basilisk Collar",
+    "Bofur, Reliable Guardian",
+    "Cavern of Souls",
+    "Chainsaw",
+    "Dawn's Truce",
+    "Doc Ock's Tentacles",
+    "Dragonfire Blade",
+    "Dwalin, Weaponmaster",
+    "Dwarven Mauler",
+    "Dáin Ironfoot",
+    "Dáin's Company",
+    "Erode",
+    "Giott, King of the Dwarves",
+    "Inspiring Vantage",
+    "Kíli the Resourceful",
+    "Lavaspur Boots",
+    "Leyline Axe",
+    "Mabel, Heir to Cragflame",
+    "Mountain",
+    "Plains",
+    "Rest in Peace",
+    "Sacred Foundry",
+    "Shattered Acolyte",
+    "Sunbillow Verge",
+    "The Lonely Mountain",
+    "The Queen of Dale",
+    "Thorin, Mountain-king"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 8,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91192&d=892662&f=ST",
+  "mainboard": [
+    {
+      "name": "Basilisk Collar",
+      "count": 1
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 4
+    },
+    {
+      "name": "Dáin Ironfoot",
+      "count": 1
+    },
+    {
+      "name": "Dáin's Company",
+      "count": 4
+    },
+    {
+      "name": "Doc Ock's Tentacles",
+      "count": 1
+    },
+    {
+      "name": "Dragonfire Blade",
+      "count": 4
+    },
+    {
+      "name": "Dwalin, Weaponmaster",
+      "count": 3
+    },
+    {
+      "name": "Dwarven Mauler",
+      "count": 4
+    },
+    {
+      "name": "Giott, King of the Dwarves",
+      "count": 2
+    },
+    {
+      "name": "Inspiring Vantage",
+      "count": 4
+    },
+    {
+      "name": "Kíli the Resourceful",
+      "count": 4
+    },
+    {
+      "name": "Lavaspur Boots",
+      "count": 4
+    },
+    {
+      "name": "Leyline Axe",
+      "count": 4
+    },
+    {
+      "name": "Mabel, Heir to Cragflame",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 2
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 4
+    },
+    {
+      "name": "Sunbillow Verge",
+      "count": 4
+    },
+    {
+      "name": "The Lonely Mountain",
+      "count": 4
+    },
+    {
+      "name": "Thorin, Mountain-king",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Anzrag's Rampage",
+      "count": 2
+    },
+    {
+      "name": "Bofur, Reliable Guardian",
+      "count": 1
+    },
+    {
+      "name": "Chainsaw",
+      "count": 3
+    },
+    {
+      "name": "Dawn's Truce",
+      "count": 1
+    },
+    {
+      "name": "Erode",
+      "count": 3
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 3
+    },
+    {
+      "name": "Shattered Acolyte",
+      "count": 1
+    },
+    {
+      "name": "The Queen of Dale",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "ff7a5ca9d8409b34",
+  "manaProfile": {
+    "colors": [
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 19,
+      "W": 14
+    },
+    "sourceCounts": {
+      "R": 17,
+      "W": 14
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Cavern of Souls",
+        "count": 4
+      },
+      {
+        "name": "Inspiring Vantage",
+        "count": 4
+      },
+      {
+        "name": "Sacred Foundry",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Leyline Axe"
+}

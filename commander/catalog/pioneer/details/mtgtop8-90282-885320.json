@@ -1,0 +1,172 @@
+{
+  "id": "mtgtop8-90282-885320",
+  "format": "pioneer",
+  "name": "Retraction Helix",
+  "archetype": "Retraction Helix",
+  "colors": [
+    "B",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Boomerang Basics",
+    "Clearwater Pathway",
+    "Cryogen Relic",
+    "Darkslick Shores",
+    "Gloomlake Verge",
+    "Gran-Gran",
+    "Grim Bauble",
+    "Island",
+    "Mox Amber",
+    "Nowhere to Run",
+    "Retraction Helix",
+    "Rona, Herald of Invasion",
+    "Sewer-veillance Cam",
+    "Spell Pierce",
+    "Stock Up",
+    "Stormchaser's Talent",
+    "Thassa's Oracle",
+    "This Town Ain't Big Enough",
+    "Thundertrap Trainer",
+    "Valley Floodcaller",
+    "Watery Grave"
+  ],
+  "event": "MTGO League",
+  "date": "",
+  "placement": 4,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90282&d=885320&f=PI",
+  "mainboard": [
+    {
+      "name": "Boomerang Basics",
+      "count": 4
+    },
+    {
+      "name": "Clearwater Pathway",
+      "count": 4
+    },
+    {
+      "name": "Darkslick Shores",
+      "count": 4
+    },
+    {
+      "name": "Gloomlake Verge",
+      "count": 4
+    },
+    {
+      "name": "Gran-Gran",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 5
+    },
+    {
+      "name": "Mox Amber",
+      "count": 4
+    },
+    {
+      "name": "Retraction Helix",
+      "count": 4
+    },
+    {
+      "name": "Rona, Herald of Invasion",
+      "count": 4
+    },
+    {
+      "name": "Sewer-veillance Cam",
+      "count": 3
+    },
+    {
+      "name": "Stock Up",
+      "count": 4
+    },
+    {
+      "name": "Stormchaser's Talent",
+      "count": 4
+    },
+    {
+      "name": "Thassa's Oracle",
+      "count": 1
+    },
+    {
+      "name": "Thundertrap Trainer",
+      "count": 4
+    },
+    {
+      "name": "Valley Floodcaller",
+      "count": 3
+    },
+    {
+      "name": "Watery Grave",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Cryogen Relic",
+      "count": 2
+    },
+    {
+      "name": "Grim Bauble",
+      "count": 4
+    },
+    {
+      "name": "Nowhere to Run",
+      "count": 3
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "This Town Ain't Big Enough",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "cc8425a69471a426",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 36
+    },
+    "sourceCounts": {
+      "B": 16,
+      "U": 21
+    },
+    "landCount": 21,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 5
+      },
+      {
+        "name": "Clearwater Pathway",
+        "count": 4
+      },
+      {
+        "name": "Darkslick Shores",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 16,
+      "totalCardCount": 16,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Stock Up"
+}

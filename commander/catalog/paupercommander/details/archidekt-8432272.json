@@ -1,0 +1,449 @@
+{
+  "id": "archidekt-8432272",
+  "format": "paupercommander",
+  "name": "One Inch Punches",
+  "archetype": "One Inch Punches",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abjure",
+    "Augury Owl",
+    "Azure Fleet Admiral",
+    "Battlefly Swarm",
+    "Blighted Agent",
+    "Borrowing 100,000 Arrows",
+    "Cast Down",
+    "Changeling Outcast",
+    "Cloud of Faeries",
+    "Cloudfin Raptor",
+    "Command Tower",
+    "Curfew",
+    "Dark Dabbling",
+    "Dauthi Horror",
+    "Dauthi Slayer",
+    "Deprive",
+    "Desert",
+    "Dimir Aqueduct",
+    "Dimir Infiltrator",
+    "Escape Artist",
+    "Explorer's Scope",
+    "Faerie Seer",
+    "Fall from Favor",
+    "Foul-Tongue Shriek",
+    "Frantic Search",
+    "Frightcrawler",
+    "Goggles of Night",
+    "Gray Harbor Merfolk",
+    "Gruesome Fate",
+    "Harrier Strix",
+    "Hidden Strings",
+    "Ichor Synthesizer",
+    "Inkfathom Witch",
+    "Island",
+    "Jace's Phantasm",
+    "Keep Watch",
+    "Looter il-Kor",
+    "Make Disappear",
+    "Mana Leak",
+    "Metathran Soldier",
+    "Mist-Cloaked Herald",
+    "Mizzium Skin",
+    "Mystic Sanctuary",
+    "Negate",
+    "Neurok Stealthsuit",
+    "Night's Whisper",
+    "Ornithopter",
+    "Plague Stinger",
+    "Prickly Boggart",
+    "Quicksand",
+    "Razzle-Dazzler",
+    "Secrets of the Golden City",
+    "Security Bypass",
+    "Sigil of Sleep",
+    "Sky Theater Strix",
+    "Slither Blade",
+    "Snarling Gorehound",
+    "Sneaky Snacker",
+    "Spell Pierce",
+    "Spiketail Hatchling",
+    "Strix Lookout",
+    "Sunscorched Desert",
+    "Swamp",
+    "Swarm Surge",
+    "Thalakos Seer",
+    "Thalakos Sentry",
+    "Theft of Dreams",
+    "Thorn of the Black Rose",
+    "Tidehollow Strix",
+    "Tormented Soul",
+    "Triton Shorestalker",
+    "Vault Skirge",
+    "Wail of the Nim",
+    "Witch's Cottage"
+  ],
+  "event": "Archidekt",
+  "date": "2025-08-31",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/8432272",
+  "mainboard": [
+    {
+      "name": "Abjure",
+      "count": 1
+    },
+    {
+      "name": "Augury Owl",
+      "count": 1
+    },
+    {
+      "name": "Azure Fleet Admiral",
+      "count": 1
+    },
+    {
+      "name": "Battlefly Swarm",
+      "count": 1
+    },
+    {
+      "name": "Blighted Agent",
+      "count": 1
+    },
+    {
+      "name": "Borrowing 100,000 Arrows",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Changeling Outcast",
+      "count": 1
+    },
+    {
+      "name": "Cloud of Faeries",
+      "count": 1
+    },
+    {
+      "name": "Cloudfin Raptor",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Curfew",
+      "count": 1
+    },
+    {
+      "name": "Dark Dabbling",
+      "count": 1
+    },
+    {
+      "name": "Dauthi Horror",
+      "count": 1
+    },
+    {
+      "name": "Dauthi Slayer",
+      "count": 1
+    },
+    {
+      "name": "Deprive",
+      "count": 1
+    },
+    {
+      "name": "Desert",
+      "count": 1
+    },
+    {
+      "name": "Dimir Aqueduct",
+      "count": 1
+    },
+    {
+      "name": "Dimir Infiltrator",
+      "count": 1
+    },
+    {
+      "name": "Escape Artist",
+      "count": 1
+    },
+    {
+      "name": "Explorer's Scope",
+      "count": 1
+    },
+    {
+      "name": "Faerie Seer",
+      "count": 1
+    },
+    {
+      "name": "Fall from Favor",
+      "count": 1
+    },
+    {
+      "name": "Foul-Tongue Shriek",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Frightcrawler",
+      "count": 1
+    },
+    {
+      "name": "Goggles of Night",
+      "count": 1
+    },
+    {
+      "name": "Gray Harbor Merfolk",
+      "count": 1
+    },
+    {
+      "name": "Gruesome Fate",
+      "count": 1
+    },
+    {
+      "name": "Harrier Strix",
+      "count": 1
+    },
+    {
+      "name": "Hidden Strings",
+      "count": 1
+    },
+    {
+      "name": "Ichor Synthesizer",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 15
+    },
+    {
+      "name": "Jace's Phantasm",
+      "count": 1
+    },
+    {
+      "name": "Keep Watch",
+      "count": 1
+    },
+    {
+      "name": "Looter il-Kor",
+      "count": 1
+    },
+    {
+      "name": "Make Disappear",
+      "count": 1
+    },
+    {
+      "name": "Mana Leak",
+      "count": 1
+    },
+    {
+      "name": "Metathran Soldier",
+      "count": 1
+    },
+    {
+      "name": "Mist-Cloaked Herald",
+      "count": 1
+    },
+    {
+      "name": "Mizzium Skin",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Neurok Stealthsuit",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter",
+      "count": 1
+    },
+    {
+      "name": "Plague Stinger",
+      "count": 1
+    },
+    {
+      "name": "Prickly Boggart",
+      "count": 1
+    },
+    {
+      "name": "Quicksand",
+      "count": 1
+    },
+    {
+      "name": "Razzle-Dazzler",
+      "count": 1
+    },
+    {
+      "name": "Secrets of the Golden City",
+      "count": 1
+    },
+    {
+      "name": "Security Bypass",
+      "count": 1
+    },
+    {
+      "name": "Sigil of Sleep",
+      "count": 1
+    },
+    {
+      "name": "Sky Theater Strix",
+      "count": 1
+    },
+    {
+      "name": "Slither Blade",
+      "count": 1
+    },
+    {
+      "name": "Snarling Gorehound",
+      "count": 1
+    },
+    {
+      "name": "Sneaky Snacker",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Spiketail Hatchling",
+      "count": 1
+    },
+    {
+      "name": "Strix Lookout",
+      "count": 1
+    },
+    {
+      "name": "Sunscorched Desert",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 13
+    },
+    {
+      "name": "Swarm Surge",
+      "count": 1
+    },
+    {
+      "name": "Thalakos Seer",
+      "count": 1
+    },
+    {
+      "name": "Thalakos Sentry",
+      "count": 1
+    },
+    {
+      "name": "Theft of Dreams",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    },
+    {
+      "name": "Tidehollow Strix",
+      "count": 1
+    },
+    {
+      "name": "Tormented Soul",
+      "count": 1
+    },
+    {
+      "name": "Triton Shorestalker",
+      "count": 1
+    },
+    {
+      "name": "Vault Skirge",
+      "count": 1
+    },
+    {
+      "name": "Wail of the Nim",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Inkfathom Witch",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Attack Triggers",
+    "Budget",
+    "Casual",
+    "Commander Matters",
+    "Saboteurs",
+    "Unblockable",
+    "Weenies",
+    "by Jho_on"
+  ],
+  "hash": "2c9a41bedfbdaa78",
+  "viewCount": 955,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 46,
+      "B": 22
+    },
+    "sourceCounts": {
+      "C": 3,
+      "B": 15,
+      "U": 17
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 15
+      },
+      {
+        "name": "Swamp",
+        "count": 13
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 73,
+      "totalCardCount": 73,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Azure Fleet Admiral"
+}

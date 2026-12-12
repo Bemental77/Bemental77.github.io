@@ -1,0 +1,483 @@
+{
+  "id": "archidekt-4159644",
+  "format": "paupercommander",
+  "name": "Rock Pauper Scissors",
+  "archetype": "Rock Pauper Scissors",
+  "colors": [
+    "C",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Akki Scrapchomper",
+    "Arcane Signet",
+    "Barrage of Boulders",
+    "Battered Golem",
+    "Bitter Reunion",
+    "Bloodfire Infusion",
+    "Bottle Golems",
+    "Boulderbranch Golem",
+    "Campfire",
+    "Campus Guide",
+    "Clay Statue",
+    "Command Tower",
+    "Commander's Sphere",
+    "Concussive Bolt",
+    "Crack Open",
+    "Cultivate",
+    "Darksteel Pendant",
+    "Demand Answers",
+    "Demoralize",
+    "Disruptor Wanderglyph",
+    "Evolution Charm",
+    "Farseek",
+    "Fog",
+    "Forest",
+    "Forgotten Cave",
+    "Gaea's Gift",
+    "Gingerbrute",
+    "Goblin War Drums",
+    "Golem Foundry",
+    "Ground Assault",
+    "Gruul Cluestone",
+    "Gruul Turf",
+    "Guardian Idol",
+    "Hidden Nursery",
+    "Hidden Volcano",
+    "Highland Forest",
+    "Howling Golem",
+    "Hull Breach",
+    "Ich-Tekik, Salvage Splicer",
+    "Ichor Wellspring",
+    "Iron Bully",
+    "Jund Panorama",
+    "Krark-Clan Shaman",
+    "Lightning-Core Excavator",
+    "Lignify",
+    "Masked Vandal",
+    "Maul Splicer",
+    "Mind Stone",
+    "Mountain",
+    "Naya Panorama",
+    "Oxidda Golem",
+    "Pardic Wanderer",
+    "Path of Ancestry",
+    "Promising Vein",
+    "Ram Through",
+    "Rampant Growth",
+    "Reclaim",
+    "Runed Stalactite",
+    "Seize the Spoils",
+    "Sheltering Word",
+    "Shiny Impetus",
+    "Shire Terrace",
+    "Slagwoods Bridge",
+    "Snake Umbra",
+    "Sticky Fingers",
+    "Tamiyo's Safekeeping",
+    "Tangle Golem",
+    "Toggo, Goblin Weaponsmith",
+    "Tormod's Cryptkeeper",
+    "Track Down",
+    "Tranquil Thicket",
+    "Unexpected Windfall",
+    "Volatile Wanderglyph",
+    "Warped Landscape",
+    "Wayfarer's Bauble",
+    "Whispersilk Cloak",
+    "Will-Forged Golem",
+    "Wooded Ridgeline",
+    "Wrap in Vigor",
+    "Wrenn's Resolve"
+  ],
+  "event": "Archidekt",
+  "date": "2024-05-30",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4159644",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Akki Scrapchomper",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Barrage of Boulders",
+      "count": 1
+    },
+    {
+      "name": "Battered Golem",
+      "count": 1
+    },
+    {
+      "name": "Bitter Reunion",
+      "count": 1
+    },
+    {
+      "name": "Bloodfire Infusion",
+      "count": 1
+    },
+    {
+      "name": "Bottle Golems",
+      "count": 1
+    },
+    {
+      "name": "Boulderbranch Golem",
+      "count": 1
+    },
+    {
+      "name": "Campfire",
+      "count": 1
+    },
+    {
+      "name": "Campus Guide",
+      "count": 1
+    },
+    {
+      "name": "Clay Statue",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Concussive Bolt",
+      "count": 1
+    },
+    {
+      "name": "Crack Open",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Darksteel Pendant",
+      "count": 1
+    },
+    {
+      "name": "Demand Answers",
+      "count": 1
+    },
+    {
+      "name": "Demoralize",
+      "count": 1
+    },
+    {
+      "name": "Disruptor Wanderglyph",
+      "count": 1
+    },
+    {
+      "name": "Evolution Charm",
+      "count": 1
+    },
+    {
+      "name": "Farseek",
+      "count": 1
+    },
+    {
+      "name": "Fog",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 11
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Gift",
+      "count": 1
+    },
+    {
+      "name": "Gingerbrute",
+      "count": 1
+    },
+    {
+      "name": "Goblin War Drums",
+      "count": 1
+    },
+    {
+      "name": "Golem Foundry",
+      "count": 1
+    },
+    {
+      "name": "Ground Assault",
+      "count": 1
+    },
+    {
+      "name": "Gruul Cluestone",
+      "count": 1
+    },
+    {
+      "name": "Gruul Turf",
+      "count": 1
+    },
+    {
+      "name": "Guardian Idol",
+      "count": 1
+    },
+    {
+      "name": "Hidden Nursery",
+      "count": 1
+    },
+    {
+      "name": "Hidden Volcano",
+      "count": 1
+    },
+    {
+      "name": "Highland Forest",
+      "count": 1
+    },
+    {
+      "name": "Howling Golem",
+      "count": 1
+    },
+    {
+      "name": "Hull Breach",
+      "count": 1
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Iron Bully",
+      "count": 1
+    },
+    {
+      "name": "Jund Panorama",
+      "count": 1
+    },
+    {
+      "name": "Krark-Clan Shaman",
+      "count": 1
+    },
+    {
+      "name": "Lightning-Core Excavator",
+      "count": 1
+    },
+    {
+      "name": "Lignify",
+      "count": 1
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 1
+    },
+    {
+      "name": "Maul Splicer",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 10
+    },
+    {
+      "name": "Naya Panorama",
+      "count": 1
+    },
+    {
+      "name": "Oxidda Golem",
+      "count": 1
+    },
+    {
+      "name": "Pardic Wanderer",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Promising Vein",
+      "count": 1
+    },
+    {
+      "name": "Ram Through",
+      "count": 1
+    },
+    {
+      "name": "Rampant Growth",
+      "count": 1
+    },
+    {
+      "name": "Reclaim",
+      "count": 1
+    },
+    {
+      "name": "Runed Stalactite",
+      "count": 1
+    },
+    {
+      "name": "Seize the Spoils",
+      "count": 1
+    },
+    {
+      "name": "Sheltering Word",
+      "count": 1
+    },
+    {
+      "name": "Shiny Impetus",
+      "count": 1
+    },
+    {
+      "name": "Shire Terrace",
+      "count": 1
+    },
+    {
+      "name": "Slagwoods Bridge",
+      "count": 1
+    },
+    {
+      "name": "Snake Umbra",
+      "count": 1
+    },
+    {
+      "name": "Sticky Fingers",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Tangle Golem",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Cryptkeeper",
+      "count": 1
+    },
+    {
+      "name": "Track Down",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Volatile Wanderglyph",
+      "count": 1
+    },
+    {
+      "name": "Warped Landscape",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "Will-Forged Golem",
+      "count": 1
+    },
+    {
+      "name": "Wooded Ridgeline",
+      "count": 1
+    },
+    {
+      "name": "Wrap in Vigor",
+      "count": 1
+    },
+    {
+      "name": "Wrenn's Resolve",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Ich-Tekik, Salvage Splicer",
+      "count": 1
+    },
+    {
+      "name": "Toggo, Goblin Weaponsmith",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "+1/+1 Counters",
+    "Budget",
+    "Casual",
+    "Golems",
+    "Landfall",
+    "Rock",
+    "by dbvasconcelos"
+  ],
+  "hash": "85c9092b9ecac646",
+  "viewCount": 1947,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 20,
+      "G": 19
+    },
+    "sourceCounts": {
+      "G": 17,
+      "R": 16,
+      "C": 5
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 11
+      },
+      {
+        "name": "Mountain",
+        "count": 10
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 79,
+      "totalCardCount": 79,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Boulderbranch Golem"
+}

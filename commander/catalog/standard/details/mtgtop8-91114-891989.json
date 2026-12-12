@@ -1,0 +1,265 @@
+{
+  "id": "mtgtop8-91114-891989",
+  "format": "standard",
+  "name": "Iroh's Tea Shop Combo",
+  "archetype": "Iroh's Tea Shop Combo",
+  "colors": [
+    "B",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aang's Iceberg",
+    "Ancient Vendetta",
+    "Beseech the Mirror",
+    "Blazemire Verge",
+    "Bleachbone Verge",
+    "Blood Crypt",
+    "Caretaker's Talent",
+    "Case of the Stashed Skeleton",
+    "Concealed Courtyard",
+    "Day of Judgment",
+    "Demonic Pact",
+    "Down, Down to Goblin-town",
+    "Duress",
+    "Elegy Acolyte",
+    "Elspeth, Storm Slayer",
+    "Get Lost",
+    "Giant's Boulder",
+    "Godless Shrine",
+    "Greed's Gambit",
+    "Harmless Offering",
+    "Inevitable Defeat",
+    "Iroh, Tea Master",
+    "Nowhere to Run",
+    "Pinnacle Starcage",
+    "Plains",
+    "Requiting Hex",
+    "Rest in Peace",
+    "Sacred Foundry",
+    "Shattered Sanctum",
+    "Starting Town",
+    "Sunbillow Verge",
+    "Sundown Pass",
+    "Swamp",
+    "The Mountain-king's Return",
+    "The Soul Stone",
+    "Unholy Annex / Ritual Chamber",
+    "Voice of Victory"
+  ],
+  "event": "RCQ @ Torre do Papel (Natal, Brazil)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91114&d=891989&f=ST",
+  "mainboard": [
+    {
+      "name": "Aang's Iceberg",
+      "count": 1
+    },
+    {
+      "name": "Beseech the Mirror",
+      "count": 4
+    },
+    {
+      "name": "Blazemire Verge",
+      "count": 3
+    },
+    {
+      "name": "Bleachbone Verge",
+      "count": 1
+    },
+    {
+      "name": "Blood Crypt",
+      "count": 4
+    },
+    {
+      "name": "Case of the Stashed Skeleton",
+      "count": 2
+    },
+    {
+      "name": "Concealed Courtyard",
+      "count": 1
+    },
+    {
+      "name": "Day of Judgment",
+      "count": 1
+    },
+    {
+      "name": "Demonic Pact",
+      "count": 1
+    },
+    {
+      "name": "Down, Down to Goblin-town",
+      "count": 1
+    },
+    {
+      "name": "Elegy Acolyte",
+      "count": 1
+    },
+    {
+      "name": "Get Lost",
+      "count": 2
+    },
+    {
+      "name": "Giant's Boulder",
+      "count": 1
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 4
+    },
+    {
+      "name": "Greed's Gambit",
+      "count": 4
+    },
+    {
+      "name": "Harmless Offering",
+      "count": 1
+    },
+    {
+      "name": "Inevitable Defeat",
+      "count": 1
+    },
+    {
+      "name": "Iroh, Tea Master",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Requiting Hex",
+      "count": 2
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 3
+    },
+    {
+      "name": "Shattered Sanctum",
+      "count": 3
+    },
+    {
+      "name": "Starting Town",
+      "count": 2
+    },
+    {
+      "name": "Sunbillow Verge",
+      "count": 1
+    },
+    {
+      "name": "Sundown Pass",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "The Mountain-king's Return",
+      "count": 1
+    },
+    {
+      "name": "The Soul Stone",
+      "count": 1
+    },
+    {
+      "name": "Unholy Annex / Ritual Chamber",
+      "count": 3
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Ancient Vendetta",
+      "count": 1
+    },
+    {
+      "name": "Caretaker's Talent",
+      "count": 1
+    },
+    {
+      "name": "Day of Judgment",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Elspeth, Storm Slayer",
+      "count": 1
+    },
+    {
+      "name": "Get Lost",
+      "count": 1
+    },
+    {
+      "name": "Nowhere to Run",
+      "count": 2
+    },
+    {
+      "name": "Pinnacle Starcage",
+      "count": 2
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "e9ce9364f0c0440a",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 15,
+      "B": 36,
+      "R": 6
+    },
+    "sourceCounts": {
+      "B": 17,
+      "R": 12,
+      "W": 15
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Blood Crypt",
+        "count": 4
+      },
+      {
+        "name": "Godless Shrine",
+        "count": 4
+      },
+      {
+        "name": "Blazemire Verge",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-card-artifact+local-scryfall-bulk",
+      "resolvedCardCount": 30,
+      "totalCardCount": 30,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Beseech the Mirror"
+}

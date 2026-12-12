@@ -1,0 +1,155 @@
+{
+  "id": "mtgtop8-91354-893814",
+  "format": "pauper",
+  "name": "Weenie White",
+  "archetype": "Weenie White",
+  "colors": [
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Den",
+    "Dispatch",
+    "Dust to Dust",
+    "Elite Interceptor",
+    "Holy Light",
+    "Leonardo, Big Brother",
+    "Martyr's Soul",
+    "Novice Inspector",
+    "Ornithopter",
+    "Peach Garden Oath",
+    "Phyrexian Walker",
+    "Plains",
+    "Ramosian Rally",
+    "Revoke Existence",
+    "Salt Road Packbeast",
+    "Search Party Captain",
+    "Spider-Man, Web-Slinger",
+    "Thraben Charm",
+    "Thraben Inspector"
+  ],
+  "event": "TheSideralWolf - tournament series: #4 @ La Casa dei Giochi (Milan, Italy)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91354&d=893814&f=PAU",
+  "mainboard": [
+    {
+      "name": "Ancient Den",
+      "count": 4
+    },
+    {
+      "name": "Dispatch",
+      "count": 4
+    },
+    {
+      "name": "Elite Interceptor",
+      "count": 2
+    },
+    {
+      "name": "Leonardo, Big Brother",
+      "count": 4
+    },
+    {
+      "name": "Martyr's Soul",
+      "count": 4
+    },
+    {
+      "name": "Novice Inspector",
+      "count": 4
+    },
+    {
+      "name": "Ornithopter",
+      "count": 4
+    },
+    {
+      "name": "Phyrexian Walker",
+      "count": 4
+    },
+    {
+      "name": "Plains",
+      "count": 14
+    },
+    {
+      "name": "Ramosian Rally",
+      "count": 4
+    },
+    {
+      "name": "Salt Road Packbeast",
+      "count": 4
+    },
+    {
+      "name": "Search Party Captain",
+      "count": 2
+    },
+    {
+      "name": "Spider-Man, Web-Slinger",
+      "count": 2
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dust to Dust",
+      "count": 4
+    },
+    {
+      "name": "Holy Light",
+      "count": 2
+    },
+    {
+      "name": "Peach Garden Oath",
+      "count": 3
+    },
+    {
+      "name": "Revoke Existence",
+      "count": 2
+    },
+    {
+      "name": "Thraben Charm",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "ae819e12a9bb8e39",
+  "manaProfile": {
+    "colors": [
+      "W"
+    ],
+    "pipCounts": {
+      "W": 36
+    },
+    "sourceCounts": {
+      "W": 18
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 14
+      },
+      {
+        "name": "Ancient Den",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 14,
+      "totalCardCount": 14,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Salt Road Packbeast"
+}

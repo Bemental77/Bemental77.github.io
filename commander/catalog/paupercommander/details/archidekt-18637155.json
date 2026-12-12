@@ -1,0 +1,427 @@
+{
+  "id": "archidekt-18637155",
+  "format": "paupercommander",
+  "name": "Zada Hype Train LPDH Duel (1V1)",
+  "archetype": "Zada Hype Train LPDH Duel (1V1)",
+  "colors": [
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Accelerate",
+    "Ancestors' Aid",
+    "Ancestral Anger",
+    "Assault Strobe",
+    "Balduvian Rage",
+    "Battle Hymn",
+    "Beetleback Chief",
+    "Boiling Blood",
+    "Brightstone Ritual",
+    "Brute Force",
+    "Burning Prophet",
+    "Conduit Pylons",
+    "Crimson Kobolds",
+    "Crimson Wisps",
+    "Crookshank Kobolds",
+    "Crystal Grotto",
+    "Desperate Ritual",
+    "Downhill Charge",
+    "Dragon Fodder",
+    "Dwarven Mine",
+    "Empty the Warrens",
+    "Emrakul's Hatcher",
+    "Expedite",
+    "Felonious Rage",
+    "Festival Crasher",
+    "Fists of Flame",
+    "Flaring Pain",
+    "Flick a Coin",
+    "Glimpse the Impossible",
+    "Goblin Bushwhacker",
+    "Goblin Chirurgeon",
+    "Goblin Instigator",
+    "Goblin War Party",
+    "Goblin-town Flunkies",
+    "Hidden Grotto",
+    "Hordeling Outburst",
+    "Inner Fire",
+    "Iron Myr",
+    "Kick in the Door",
+    "Kiln Fiend",
+    "Kobolds of Kher Keep",
+    "Krenko's Command",
+    "Lotus Petal",
+    "Might of the Meek",
+    "Mogg War Marshal",
+    "Molten Birth",
+    "Mountain",
+    "Ornithopter",
+    "Ornithopter of Paradise",
+    "Otherworldly Outburst",
+    "Panic",
+    "Phyrexian Walker",
+    "Pyretic Ritual",
+    "Quinjet Technician",
+    "Rally at the Hornburg",
+    "Reckless Charge",
+    "Reckless Ransacking",
+    "Renegade Tactics",
+    "Seething Song",
+    "Siege Smash",
+    "Simian Spirit Guide",
+    "Skirk Prospector",
+    "Soulbright Flamekin",
+    "Springleaf Drum",
+    "Stun",
+    "Sudden Breakthrough",
+    "Temur Battle Rage",
+    "Turn Inside Out",
+    "Witch's Mark",
+    "Zada, Hedron Grinder",
+    "Zookeeper Mechan"
+  ],
+  "event": "Archidekt",
+  "date": "2026-10-08",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/18637155",
+  "mainboard": [
+    {
+      "name": "Accelerate",
+      "count": 1
+    },
+    {
+      "name": "Ancestors' Aid",
+      "count": 1
+    },
+    {
+      "name": "Ancestral Anger",
+      "count": 1
+    },
+    {
+      "name": "Assault Strobe",
+      "count": 1
+    },
+    {
+      "name": "Balduvian Rage",
+      "count": 1
+    },
+    {
+      "name": "Battle Hymn",
+      "count": 1
+    },
+    {
+      "name": "Beetleback Chief",
+      "count": 1
+    },
+    {
+      "name": "Boiling Blood",
+      "count": 1
+    },
+    {
+      "name": "Brightstone Ritual",
+      "count": 1
+    },
+    {
+      "name": "Brute Force",
+      "count": 1
+    },
+    {
+      "name": "Burning Prophet",
+      "count": 1
+    },
+    {
+      "name": "Conduit Pylons",
+      "count": 1
+    },
+    {
+      "name": "Crimson Kobolds",
+      "count": 1
+    },
+    {
+      "name": "Crimson Wisps",
+      "count": 1
+    },
+    {
+      "name": "Crookshank Kobolds",
+      "count": 1
+    },
+    {
+      "name": "Crystal Grotto",
+      "count": 1
+    },
+    {
+      "name": "Desperate Ritual",
+      "count": 1
+    },
+    {
+      "name": "Downhill Charge",
+      "count": 1
+    },
+    {
+      "name": "Dragon Fodder",
+      "count": 1
+    },
+    {
+      "name": "Dwarven Mine",
+      "count": 1
+    },
+    {
+      "name": "Empty the Warrens",
+      "count": 1
+    },
+    {
+      "name": "Emrakul's Hatcher",
+      "count": 1
+    },
+    {
+      "name": "Expedite",
+      "count": 1
+    },
+    {
+      "name": "Felonious Rage",
+      "count": 1
+    },
+    {
+      "name": "Festival Crasher",
+      "count": 1
+    },
+    {
+      "name": "Fists of Flame",
+      "count": 1
+    },
+    {
+      "name": "Flaring Pain",
+      "count": 1
+    },
+    {
+      "name": "Flick a Coin",
+      "count": 1
+    },
+    {
+      "name": "Glimpse the Impossible",
+      "count": 1
+    },
+    {
+      "name": "Goblin Bushwhacker",
+      "count": 1
+    },
+    {
+      "name": "Goblin Chirurgeon",
+      "count": 1
+    },
+    {
+      "name": "Goblin Instigator",
+      "count": 1
+    },
+    {
+      "name": "Goblin War Party",
+      "count": 1
+    },
+    {
+      "name": "Goblin-town Flunkies",
+      "count": 1
+    },
+    {
+      "name": "Hidden Grotto",
+      "count": 1
+    },
+    {
+      "name": "Hordeling Outburst",
+      "count": 1
+    },
+    {
+      "name": "Inner Fire",
+      "count": 1
+    },
+    {
+      "name": "Iron Myr",
+      "count": 1
+    },
+    {
+      "name": "Kick in the Door",
+      "count": 1
+    },
+    {
+      "name": "Kiln Fiend",
+      "count": 1
+    },
+    {
+      "name": "Kobolds of Kher Keep",
+      "count": 1
+    },
+    {
+      "name": "Krenko's Command",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Might of the Meek",
+      "count": 1
+    },
+    {
+      "name": "Mogg War Marshal",
+      "count": 1
+    },
+    {
+      "name": "Molten Birth",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 30
+    },
+    {
+      "name": "Ornithopter",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Otherworldly Outburst",
+      "count": 1
+    },
+    {
+      "name": "Panic",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Walker",
+      "count": 1
+    },
+    {
+      "name": "Pyretic Ritual",
+      "count": 1
+    },
+    {
+      "name": "Quinjet Technician",
+      "count": 1
+    },
+    {
+      "name": "Rally at the Hornburg",
+      "count": 1
+    },
+    {
+      "name": "Reckless Charge",
+      "count": 1
+    },
+    {
+      "name": "Reckless Ransacking",
+      "count": 1
+    },
+    {
+      "name": "Renegade Tactics",
+      "count": 1
+    },
+    {
+      "name": "Seething Song",
+      "count": 1
+    },
+    {
+      "name": "Siege Smash",
+      "count": 1
+    },
+    {
+      "name": "Simian Spirit Guide",
+      "count": 1
+    },
+    {
+      "name": "Skirk Prospector",
+      "count": 1
+    },
+    {
+      "name": "Soulbright Flamekin",
+      "count": 1
+    },
+    {
+      "name": "Springleaf Drum",
+      "count": 1
+    },
+    {
+      "name": "Stun",
+      "count": 1
+    },
+    {
+      "name": "Sudden Breakthrough",
+      "count": 1
+    },
+    {
+      "name": "Temur Battle Rage",
+      "count": 1
+    },
+    {
+      "name": "Turn Inside Out",
+      "count": 1
+    },
+    {
+      "name": "Witch's Mark",
+      "count": 1
+    },
+    {
+      "name": "Zookeeper Mechan",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Zada, Hedron Grinder",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Aggro",
+    "Competitive PDH",
+    "Draw",
+    "Ramp",
+    "Tokens",
+    "by Torghan"
+  ],
+  "hash": "a2e838c239f13d5d",
+  "viewCount": 1060,
+  "manaProfile": {
+    "colors": [
+      "R"
+    ],
+    "pipCounts": {
+      "R": 59
+    },
+    "sourceCounts": {
+      "R": 31
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 30
+      },
+      {
+        "name": "Conduit Pylons",
+        "count": 1
+      },
+      {
+        "name": "Crystal Grotto",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 70,
+      "totalCardCount": 70,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Emrakul's Hatcher"
+}

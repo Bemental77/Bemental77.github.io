@@ -1,0 +1,213 @@
+{
+  "id": "mtgtop8-90101-883913",
+  "format": "pioneer",
+  "name": "Cats Aggro",
+  "archetype": "Cats Aggro",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Adorned Pouncer",
+    "Agatha's Soul Cauldron",
+    "Animal Sanctuary",
+    "Arahbo, the First Fang",
+    "Boseiju, Who Endures",
+    "Cavern of Souls",
+    "Cubwarden",
+    "Damping Sphere",
+    "Dawn's Truce",
+    "Eiganjo, Seat of the Empire",
+    "Erode",
+    "Feline Sovereign",
+    "Forest",
+    "Ghost Vacuum",
+    "Kutzil's Flanker",
+    "Kutzil, Malamet Exemplar",
+    "Mana Confluence",
+    "Mutavault",
+    "Plains",
+    "Razorverge Thicket",
+    "Regal Caracal",
+    "Sacred Cat",
+    "Secluded Courtyard",
+    "Snapdax, Apex of the Hunt",
+    "Streetwise Negotiator",
+    "Temple Garden",
+    "Winnowing"
+  ],
+  "event": "Fortnightly Event @ Shredenhams (Bristol, UK)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90101&d=883913&f=PI",
+  "mainboard": [
+    {
+      "name": "Adorned Pouncer",
+      "count": 4
+    },
+    {
+      "name": "Animal Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Arahbo, the First Fang",
+      "count": 4
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 4
+    },
+    {
+      "name": "Cubwarden",
+      "count": 4
+    },
+    {
+      "name": "Eiganjo, Seat of the Empire",
+      "count": 1
+    },
+    {
+      "name": "Feline Sovereign",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Kutzil, Malamet Exemplar",
+      "count": 3
+    },
+    {
+      "name": "Mana Confluence",
+      "count": 2
+    },
+    {
+      "name": "Mutavault",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 1
+    },
+    {
+      "name": "Razorverge Thicket",
+      "count": 4
+    },
+    {
+      "name": "Regal Caracal",
+      "count": 4
+    },
+    {
+      "name": "Sacred Cat",
+      "count": 4
+    },
+    {
+      "name": "Secluded Courtyard",
+      "count": 4
+    },
+    {
+      "name": "Snapdax, Apex of the Hunt",
+      "count": 4
+    },
+    {
+      "name": "Streetwise Negotiator",
+      "count": 4
+    },
+    {
+      "name": "Temple Garden",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Agatha's Soul Cauldron",
+      "count": 1
+    },
+    {
+      "name": "Damping Sphere",
+      "count": 2
+    },
+    {
+      "name": "Dawn's Truce",
+      "count": 2
+    },
+    {
+      "name": "Erode",
+      "count": 3
+    },
+    {
+      "name": "Ghost Vacuum",
+      "count": 2
+    },
+    {
+      "name": "Kutzil's Flanker",
+      "count": 2
+    },
+    {
+      "name": "Winnowing",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "7c48c67de490ed96",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 31,
+      "G": 11,
+      "R": 4,
+      "B": 4
+    },
+    "sourceCounts": {
+      "C": 3,
+      "G": 10,
+      "W": 10
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "G",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Cavern of Souls",
+        "count": 4
+      },
+      {
+        "name": "Razorverge Thicket",
+        "count": 4
+      },
+      {
+        "name": "Secluded Courtyard",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 20,
+      "totalCardCount": 20,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Regal Caracal"
+}

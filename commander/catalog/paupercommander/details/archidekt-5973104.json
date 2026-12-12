@@ -1,0 +1,428 @@
+{
+  "id": "archidekt-5973104",
+  "format": "paupercommander",
+  "name": "Give 'em Wings",
+  "archetype": "Give 'em Wings",
+  "colors": [
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aethersnipe",
+    "Arcane Denial",
+    "Cartouche of Knowledge",
+    "Cathar's Shield",
+    "Clever Conjurer",
+    "Cliffhaven Kitesail",
+    "Cloak of Feathers",
+    "Cloak of the Bat",
+    "Counterspell",
+    "Cryptic Serpent",
+    "Crystal Grotto",
+    "Daggermaw Megalodon",
+    "Dandân",
+    "Decanter of Endless Water",
+    "Dive Down",
+    "Doc Ock's Henchmen",
+    "Drownyard Lurker",
+    "Echoing Truth",
+    "Fade Away",
+    "Fleetfeather Sandals",
+    "Flight Spellbomb",
+    "Forge of Heroes",
+    "Goggles of Night",
+    "Goldvein Pick",
+    "Haunted Cloak",
+    "Hidden Strings",
+    "High Tide",
+    "Island",
+    "Jhessian Thief",
+    "Juggernaut",
+    "Last Thoughts",
+    "Leap",
+    "Library Larcenist",
+    "Lonely Sandbar",
+    "Marauding Brinefang",
+    "Mirrorshell Crab",
+    "Moonblade Shinobi",
+    "Negate",
+    "Neurok Stealthsuit",
+    "Nimbleclaw Adept",
+    "Nine-Tail White Fox",
+    "Ninja of the Deep Hours",
+    "Opal Palace",
+    "Ophidian",
+    "Ophidian Eye",
+    "Phantasmal Dreadmaw",
+    "Prying Blade",
+    "Psychic Impetus",
+    "Run Away Together",
+    "Saltwater Stalwart",
+    "Scroll Thief",
+    "Shore Up",
+    "Skyblinder Staff",
+    "Snowmelt Stag",
+    "Soaring Seacliff",
+    "Soulknife Spy",
+    "Spined Megalodon",
+    "Stealer of Secrets",
+    "Student of Elements",
+    "Sword Coast Serpent",
+    "Tandem Lookout",
+    "Thieving Otter",
+    "Thought Vessel",
+    "Tidal Terror",
+    "Tocasia's Dig Site",
+    "Tolarian Terror",
+    "Updraft",
+    "Utter Insignificance",
+    "Vizier of Tumbling Sands",
+    "Water Wings",
+    "Windcaller Aven",
+    "Wingcrafter"
+  ],
+  "event": "Archidekt",
+  "date": "2025-09-21",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5973104",
+  "mainboard": [
+    {
+      "name": "Aethersnipe",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Cartouche of Knowledge",
+      "count": 1
+    },
+    {
+      "name": "Cathar's Shield",
+      "count": 1
+    },
+    {
+      "name": "Clever Conjurer",
+      "count": 1
+    },
+    {
+      "name": "Cliffhaven Kitesail",
+      "count": 1
+    },
+    {
+      "name": "Cloak of Feathers",
+      "count": 1
+    },
+    {
+      "name": "Cloak of the Bat",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Cryptic Serpent",
+      "count": 1
+    },
+    {
+      "name": "Crystal Grotto",
+      "count": 1
+    },
+    {
+      "name": "Daggermaw Megalodon",
+      "count": 1
+    },
+    {
+      "name": "Dandân",
+      "count": 1
+    },
+    {
+      "name": "Decanter of Endless Water",
+      "count": 1
+    },
+    {
+      "name": "Dive Down",
+      "count": 1
+    },
+    {
+      "name": "Doc Ock's Henchmen",
+      "count": 1
+    },
+    {
+      "name": "Drownyard Lurker",
+      "count": 1
+    },
+    {
+      "name": "Echoing Truth",
+      "count": 1
+    },
+    {
+      "name": "Fade Away",
+      "count": 1
+    },
+    {
+      "name": "Fleetfeather Sandals",
+      "count": 1
+    },
+    {
+      "name": "Flight Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Forge of Heroes",
+      "count": 1
+    },
+    {
+      "name": "Goggles of Night",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Haunted Cloak",
+      "count": 1
+    },
+    {
+      "name": "Hidden Strings",
+      "count": 1
+    },
+    {
+      "name": "High Tide",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 29
+    },
+    {
+      "name": "Jhessian Thief",
+      "count": 1
+    },
+    {
+      "name": "Juggernaut",
+      "count": 1
+    },
+    {
+      "name": "Last Thoughts",
+      "count": 1
+    },
+    {
+      "name": "Leap",
+      "count": 1
+    },
+    {
+      "name": "Library Larcenist",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Marauding Brinefang",
+      "count": 1
+    },
+    {
+      "name": "Mirrorshell Crab",
+      "count": 1
+    },
+    {
+      "name": "Moonblade Shinobi",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Neurok Stealthsuit",
+      "count": 1
+    },
+    {
+      "name": "Nimbleclaw Adept",
+      "count": 1
+    },
+    {
+      "name": "Nine-Tail White Fox",
+      "count": 1
+    },
+    {
+      "name": "Ninja of the Deep Hours",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Ophidian",
+      "count": 1
+    },
+    {
+      "name": "Ophidian Eye",
+      "count": 1
+    },
+    {
+      "name": "Phantasmal Dreadmaw",
+      "count": 1
+    },
+    {
+      "name": "Prying Blade",
+      "count": 1
+    },
+    {
+      "name": "Psychic Impetus",
+      "count": 1
+    },
+    {
+      "name": "Run Away Together",
+      "count": 1
+    },
+    {
+      "name": "Saltwater Stalwart",
+      "count": 1
+    },
+    {
+      "name": "Scroll Thief",
+      "count": 1
+    },
+    {
+      "name": "Shore Up",
+      "count": 1
+    },
+    {
+      "name": "Skyblinder Staff",
+      "count": 1
+    },
+    {
+      "name": "Snowmelt Stag",
+      "count": 1
+    },
+    {
+      "name": "Soaring Seacliff",
+      "count": 1
+    },
+    {
+      "name": "Soulknife Spy",
+      "count": 1
+    },
+    {
+      "name": "Spined Megalodon",
+      "count": 1
+    },
+    {
+      "name": "Stealer of Secrets",
+      "count": 1
+    },
+    {
+      "name": "Sword Coast Serpent",
+      "count": 1
+    },
+    {
+      "name": "Tandem Lookout",
+      "count": 1
+    },
+    {
+      "name": "Thieving Otter",
+      "count": 1
+    },
+    {
+      "name": "Thought Vessel",
+      "count": 1
+    },
+    {
+      "name": "Tidal Terror",
+      "count": 1
+    },
+    {
+      "name": "Tocasia's Dig Site",
+      "count": 1
+    },
+    {
+      "name": "Tolarian Terror",
+      "count": 1
+    },
+    {
+      "name": "Updraft",
+      "count": 1
+    },
+    {
+      "name": "Utter Insignificance",
+      "count": 1
+    },
+    {
+      "name": "Vizier of Tumbling Sands",
+      "count": 1
+    },
+    {
+      "name": "Water Wings",
+      "count": 1
+    },
+    {
+      "name": "Windcaller Aven",
+      "count": 1
+    },
+    {
+      "name": "Wingcrafter",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Student of Elements",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by HiveCryptid"
+  ],
+  "hash": "8ca8d9862c680b82",
+  "viewCount": 976,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 62
+    },
+    "sourceCounts": {
+      "C": 2,
+      "U": 31
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 29
+      },
+      {
+        "name": "Crystal Grotto",
+        "count": 1
+      },
+      {
+        "name": "Forge of Heroes",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 71,
+      "totalCardCount": 71,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Cryptic Serpent"
+}

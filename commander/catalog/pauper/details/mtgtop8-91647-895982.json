@@ -1,0 +1,210 @@
+{
+  "id": "mtgtop8-91647-895982",
+  "format": "pauper",
+  "name": "Walls Combo",
+  "archetype": "Walls Combo",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Axebane Guardian",
+    "Bloodrite Invoker",
+    "Crimson Acolyte",
+    "Drift of Phantasms",
+    "Faerie Macabre",
+    "Forest",
+    "Freed from the Real",
+    "Galvanic Alchemist",
+    "Generous Ent",
+    "Lead the Stampede",
+    "Mirrorshell Crab",
+    "Orochi Leafcaller",
+    "Overgrown Battlement",
+    "Pulse of Murasa",
+    "Quirion Ranger",
+    "Reaping the Graves",
+    "Relic of Progenitus",
+    "Sagu Wildling",
+    "Saruli Caretaker",
+    "Scattershot Archer",
+    "Secret Door",
+    "Shield-Wall Sentinel",
+    "Standard Bearer",
+    "Tinder Wall",
+    "Tuktuk Rubblefort",
+    "Valakut Invoker",
+    "Wall of Roots",
+    "Winding Way",
+    "Wrap in Vigor"
+  ],
+  "event": "Jogadores Anônimos #15-2026",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91647&d=895982&f=PAU",
+  "mainboard": [
+    {
+      "name": "Axebane Guardian",
+      "count": 4
+    },
+    {
+      "name": "Bloodrite Invoker",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 13
+    },
+    {
+      "name": "Freed from the Real",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Alchemist",
+      "count": 1
+    },
+    {
+      "name": "Generous Ent",
+      "count": 2
+    },
+    {
+      "name": "Lead the Stampede",
+      "count": 3
+    },
+    {
+      "name": "Orochi Leafcaller",
+      "count": 2
+    },
+    {
+      "name": "Overgrown Battlement",
+      "count": 4
+    },
+    {
+      "name": "Pulse of Murasa",
+      "count": 1
+    },
+    {
+      "name": "Quirion Ranger",
+      "count": 4
+    },
+    {
+      "name": "Reaping the Graves",
+      "count": 1
+    },
+    {
+      "name": "Sagu Wildling",
+      "count": 2
+    },
+    {
+      "name": "Saruli Caretaker",
+      "count": 4
+    },
+    {
+      "name": "Secret Door",
+      "count": 1
+    },
+    {
+      "name": "Shield-Wall Sentinel",
+      "count": 3
+    },
+    {
+      "name": "Tinder Wall",
+      "count": 1
+    },
+    {
+      "name": "Tuktuk Rubblefort",
+      "count": 1
+    },
+    {
+      "name": "Valakut Invoker",
+      "count": 1
+    },
+    {
+      "name": "Wall of Roots",
+      "count": 2
+    },
+    {
+      "name": "Winding Way",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Crimson Acolyte",
+      "count": 3
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 2
+    },
+    {
+      "name": "Mirrorshell Crab",
+      "count": 2
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 1
+    },
+    {
+      "name": "Scattershot Archer",
+      "count": 4
+    },
+    {
+      "name": "Standard Bearer",
+      "count": 2
+    },
+    {
+      "name": "Wrap in Vigor",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "dfc4b6b1a47ef537",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "G": 35,
+      "B": 2,
+      "U": 7,
+      "R": 2
+    },
+    "sourceCounts": {
+      "G": 13
+    },
+    "landCount": 13,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 13
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Generous Ent"
+}

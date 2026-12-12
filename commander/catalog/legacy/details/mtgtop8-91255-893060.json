@@ -1,0 +1,243 @@
+{
+  "id": "mtgtop8-91255-893060",
+  "format": "legacy",
+  "name": "Cradle Control",
+  "archetype": "Cradle Control",
+  "colors": [
+    "B",
+    "G",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Allosaurus Shepherd",
+    "Alpha Deathclaw",
+    "Assassin's Trophy",
+    "Atraxa, Grand Unifier",
+    "Badgermole Cub",
+    "Bayou",
+    "Boseiju, Who Endures",
+    "Collector Ouphe",
+    "Craterhoof Behemoth",
+    "Disruptor Flute",
+    "Dryad Arbor",
+    "Eladamri, Korvecdal",
+    "Elvish Mystic",
+    "Elvish Visionary",
+    "Endurance",
+    "Force of Vigor",
+    "Forest",
+    "Formidable Speaker",
+    "Fyndhorn Elves",
+    "Gaea's Cradle",
+    "Green Sun's Zenith",
+    "Grist, the Hunger Tide",
+    "Llanowar Elves",
+    "Misty Rainforest",
+    "Natural Order",
+    "Once Upon a Time",
+    "Quirion Ranger",
+    "Temur Sabertooth",
+    "Thoughtseize",
+    "Verdant Catacombs",
+    "Windswept Heath",
+    "Wirewood Symbiote",
+    "Wooded Foothills"
+  ],
+  "event": "MTGO Challenge 16",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91255&d=893060&f=LE",
+  "mainboard": [
+    {
+      "name": "Allosaurus Shepherd",
+      "count": 4
+    },
+    {
+      "name": "Atraxa, Grand Unifier",
+      "count": 1
+    },
+    {
+      "name": "Badgermole Cub",
+      "count": 4
+    },
+    {
+      "name": "Bayou",
+      "count": 2
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 2
+    },
+    {
+      "name": "Craterhoof Behemoth",
+      "count": 1
+    },
+    {
+      "name": "Dryad Arbor",
+      "count": 2
+    },
+    {
+      "name": "Eladamri, Korvecdal",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 2
+    },
+    {
+      "name": "Elvish Visionary",
+      "count": 1
+    },
+    {
+      "name": "Endurance",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 2
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 3
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 2
+    },
+    {
+      "name": "Gaea's Cradle",
+      "count": 4
+    },
+    {
+      "name": "Green Sun's Zenith",
+      "count": 4
+    },
+    {
+      "name": "Grist, the Hunger Tide",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 2
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 2
+    },
+    {
+      "name": "Natural Order",
+      "count": 3
+    },
+    {
+      "name": "Once Upon a Time",
+      "count": 3
+    },
+    {
+      "name": "Quirion Ranger",
+      "count": 3
+    },
+    {
+      "name": "Temur Sabertooth",
+      "count": 1
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 2
+    },
+    {
+      "name": "Windswept Heath",
+      "count": 1
+    },
+    {
+      "name": "Wirewood Symbiote",
+      "count": 4
+    },
+    {
+      "name": "Wooded Foothills",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Alpha Deathclaw",
+      "count": 1
+    },
+    {
+      "name": "Assassin's Trophy",
+      "count": 2
+    },
+    {
+      "name": "Collector Ouphe",
+      "count": 1
+    },
+    {
+      "name": "Disruptor Flute",
+      "count": 2
+    },
+    {
+      "name": "Endurance",
+      "count": 3
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 2
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "3a0f6b672ce52a2c",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 49,
+      "W": 1,
+      "U": 1,
+      "B": 2
+    },
+    "sourceCounts": {
+      "B": 2,
+      "G": 12
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Gaea's Cradle",
+        "count": 4
+      },
+      {
+        "name": "Bayou",
+        "count": 2
+      },
+      {
+        "name": "Boseiju, Who Endures",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 27,
+      "totalCardCount": 27,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Craterhoof Behemoth"
+}

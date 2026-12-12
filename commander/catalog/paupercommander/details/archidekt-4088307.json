@@ -1,0 +1,442 @@
+{
+  "id": "archidekt-4088307",
+  "format": "paupercommander",
+  "name": "lifegain pauper commander?",
+  "archetype": "lifegain pauper commander?",
+  "colors": [
+    "C",
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ainok Bond-Kin",
+    "Ajani's Mantra",
+    "Answered Prayers",
+    "Appetite for the Unnatural",
+    "Arctic Treeline",
+    "Armadillo Cloak",
+    "Awe Strike",
+    "Basri's Acolyte",
+    "Blossoming Sands",
+    "Cabaretti Courtyard",
+    "Celestial Unicorn",
+    "Command Tower",
+    "Courage in Crisis",
+    "Cultivate",
+    "Dawnbringer Cleric",
+    "Dazzling Reflection",
+    "Duskshell Crawler",
+    "Essence Warden",
+    "Flourishing Hunter",
+    "Forest",
+    "Gaea's Gift",
+    "Gods Willing",
+    "Grazing Gladehart",
+    "Healer's Hawk",
+    "Heron of Hope",
+    "Impassioned Orator",
+    "Invoke the Divine",
+    "Jaddi Offshoot",
+    "Kabira Crossroads",
+    "Kazandu Nectarpot",
+    "Kindly Ancestor",
+    "Kodama's Reach",
+    "Kor Celebrant",
+    "Life Goes On",
+    "Light of Hope",
+    "Loran's Escape",
+    "Lucky Offering",
+    "Marble Chalice",
+    "Nourish",
+    "Obscura Storefront",
+    "Peach Garden Oath",
+    "Pious Kitsune",
+    "Plains",
+    "Predator's Rapport",
+    "Pristine Talisman",
+    "Queen's Commission",
+    "Quiet Disrepair",
+    "Radiant Fountain",
+    "Recumbent Bliss",
+    "Scale the Heights",
+    "Seraph of Dawn",
+    "Sheltering Word",
+    "Shield of the Oversoul",
+    "Shu Farmer",
+    "Silent Attendant",
+    "Smell Fear",
+    "Social Climber",
+    "Soul Warden",
+    "Soul's Attendant",
+    "Soulmender",
+    "Speakeasy Server",
+    "Spectral Reserves",
+    "Survival Cache",
+    "Suture Priest",
+    "Sworn Companions",
+    "Take Up the Shield",
+    "Tamiyo's Safekeeping",
+    "Thirsting Roots",
+    "Traveling Minister",
+    "Trelasarra, Moon Dancer",
+    "Tuskguard Captain",
+    "Wellwisher",
+    "Whispersilk Cloak",
+    "You're Confronted by Robbers"
+  ],
+  "event": "Archidekt",
+  "date": "2023-03-25",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4088307",
+  "mainboard": [
+    {
+      "name": "Ainok Bond-Kin",
+      "count": 1
+    },
+    {
+      "name": "Ajani's Mantra",
+      "count": 1
+    },
+    {
+      "name": "Answered Prayers",
+      "count": 1
+    },
+    {
+      "name": "Appetite for the Unnatural",
+      "count": 1
+    },
+    {
+      "name": "Arctic Treeline",
+      "count": 1
+    },
+    {
+      "name": "Armadillo Cloak",
+      "count": 1
+    },
+    {
+      "name": "Awe Strike",
+      "count": 1
+    },
+    {
+      "name": "Basri's Acolyte",
+      "count": 1
+    },
+    {
+      "name": "Blossoming Sands",
+      "count": 1
+    },
+    {
+      "name": "Cabaretti Courtyard",
+      "count": 1
+    },
+    {
+      "name": "Celestial Unicorn",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Courage in Crisis",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Dawnbringer Cleric",
+      "count": 1
+    },
+    {
+      "name": "Dazzling Reflection",
+      "count": 1
+    },
+    {
+      "name": "Duskshell Crawler",
+      "count": 1
+    },
+    {
+      "name": "Essence Warden",
+      "count": 1
+    },
+    {
+      "name": "Flourishing Hunter",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 11
+    },
+    {
+      "name": "Gaea's Gift",
+      "count": 1
+    },
+    {
+      "name": "Gods Willing",
+      "count": 1
+    },
+    {
+      "name": "Grazing Gladehart",
+      "count": 1
+    },
+    {
+      "name": "Healer's Hawk",
+      "count": 1
+    },
+    {
+      "name": "Heron of Hope",
+      "count": 1
+    },
+    {
+      "name": "Impassioned Orator",
+      "count": 1
+    },
+    {
+      "name": "Invoke the Divine",
+      "count": 1
+    },
+    {
+      "name": "Jaddi Offshoot",
+      "count": 1
+    },
+    {
+      "name": "Kabira Crossroads",
+      "count": 1
+    },
+    {
+      "name": "Kazandu Nectarpot",
+      "count": 1
+    },
+    {
+      "name": "Kindly Ancestor",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Kor Celebrant",
+      "count": 1
+    },
+    {
+      "name": "Life Goes On",
+      "count": 1
+    },
+    {
+      "name": "Light of Hope",
+      "count": 1
+    },
+    {
+      "name": "Loran's Escape",
+      "count": 1
+    },
+    {
+      "name": "Lucky Offering",
+      "count": 1
+    },
+    {
+      "name": "Marble Chalice",
+      "count": 1
+    },
+    {
+      "name": "Nourish",
+      "count": 1
+    },
+    {
+      "name": "Obscura Storefront",
+      "count": 1
+    },
+    {
+      "name": "Peach Garden Oath",
+      "count": 1
+    },
+    {
+      "name": "Pious Kitsune",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 17
+    },
+    {
+      "name": "Predator's Rapport",
+      "count": 1
+    },
+    {
+      "name": "Pristine Talisman",
+      "count": 1
+    },
+    {
+      "name": "Queen's Commission",
+      "count": 1
+    },
+    {
+      "name": "Quiet Disrepair",
+      "count": 1
+    },
+    {
+      "name": "Radiant Fountain",
+      "count": 1
+    },
+    {
+      "name": "Recumbent Bliss",
+      "count": 1
+    },
+    {
+      "name": "Scale the Heights",
+      "count": 1
+    },
+    {
+      "name": "Seraph of Dawn",
+      "count": 1
+    },
+    {
+      "name": "Sheltering Word",
+      "count": 1
+    },
+    {
+      "name": "Shield of the Oversoul",
+      "count": 1
+    },
+    {
+      "name": "Shu Farmer",
+      "count": 1
+    },
+    {
+      "name": "Silent Attendant",
+      "count": 1
+    },
+    {
+      "name": "Smell Fear",
+      "count": 1
+    },
+    {
+      "name": "Social Climber",
+      "count": 1
+    },
+    {
+      "name": "Soul Warden",
+      "count": 1
+    },
+    {
+      "name": "Soul's Attendant",
+      "count": 1
+    },
+    {
+      "name": "Soulmender",
+      "count": 1
+    },
+    {
+      "name": "Speakeasy Server",
+      "count": 1
+    },
+    {
+      "name": "Spectral Reserves",
+      "count": 1
+    },
+    {
+      "name": "Survival Cache",
+      "count": 1
+    },
+    {
+      "name": "Suture Priest",
+      "count": 1
+    },
+    {
+      "name": "Sworn Companions",
+      "count": 1
+    },
+    {
+      "name": "Take Up the Shield",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Thirsting Roots",
+      "count": 1
+    },
+    {
+      "name": "Traveling Minister",
+      "count": 1
+    },
+    {
+      "name": "Tuskguard Captain",
+      "count": 1
+    },
+    {
+      "name": "Wellwisher",
+      "count": 1
+    },
+    {
+      "name": "Whispersilk Cloak",
+      "count": 1
+    },
+    {
+      "name": "You're Confronted by Robbers",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Trelasarra, Moon Dancer",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by XVII17"
+  ],
+  "hash": "d7c4128b6cb9095e",
+  "viewCount": 1141,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 42,
+      "G": 27
+    },
+    "sourceCounts": {
+      "G": 13,
+      "W": 20,
+      "C": 1
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 17
+      },
+      {
+        "name": "Forest",
+        "count": 11
+      },
+      {
+        "name": "Arctic Treeline",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 73,
+      "totalCardCount": 73,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Flourishing Hunter"
+}

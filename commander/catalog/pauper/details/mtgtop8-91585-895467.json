@@ -1,0 +1,178 @@
+{
+  "id": "mtgtop8-91585-895467",
+  "format": "pauper",
+  "name": "Gruul Land Loss",
+  "archetype": "Gruul Land Loss",
+  "colors": [
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abundant Growth",
+    "Annoyed Altisaur",
+    "Arbor Elf",
+    "Boarding Party",
+    "Breath Weapon",
+    "Cast into the Fire",
+    "Deglamer",
+    "Forest",
+    "Generous Ent",
+    "Jewel Thief",
+    "Mountain",
+    "Mwonvuli Acid-Moss",
+    "Relic of Progenitus",
+    "Stone Rain",
+    "Suplex",
+    "Temur Battle Rage",
+    "Thermokarst",
+    "Utopia Sprawl",
+    "Vandalblast",
+    "Weather the Storm",
+    "Wooded Ridgeline",
+    "Writhing Chrysalis"
+  ],
+  "event": "Lega Novara Tappa n. 5 - Eternal Season @ La Nova Gilda (Novara, Italy)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91585&d=895467&f=PAU",
+  "mainboard": [
+    {
+      "name": "Abundant Growth",
+      "count": 3
+    },
+    {
+      "name": "Annoyed Altisaur",
+      "count": 2
+    },
+    {
+      "name": "Arbor Elf",
+      "count": 4
+    },
+    {
+      "name": "Boarding Party",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 14
+    },
+    {
+      "name": "Generous Ent",
+      "count": 2
+    },
+    {
+      "name": "Jewel Thief",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 2
+    },
+    {
+      "name": "Mwonvuli Acid-Moss",
+      "count": 2
+    },
+    {
+      "name": "Stone Rain",
+      "count": 4
+    },
+    {
+      "name": "Suplex",
+      "count": 4
+    },
+    {
+      "name": "Temur Battle Rage",
+      "count": 2
+    },
+    {
+      "name": "Thermokarst",
+      "count": 4
+    },
+    {
+      "name": "Utopia Sprawl",
+      "count": 4
+    },
+    {
+      "name": "Wooded Ridgeline",
+      "count": 1
+    },
+    {
+      "name": "Writhing Chrysalis",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Breath Weapon",
+      "count": 3
+    },
+    {
+      "name": "Cast into the Fire",
+      "count": 2
+    },
+    {
+      "name": "Deglamer",
+      "count": 3
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 3
+    },
+    {
+      "name": "Vandalblast",
+      "count": 1
+    },
+    {
+      "name": "Weather the Storm",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "ff821f8c7ae68d36",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "G": 37,
+      "R": 18
+    },
+    "sourceCounts": {
+      "G": 15,
+      "R": 3
+    },
+    "landCount": 17,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 14
+      },
+      {
+        "name": "Mountain",
+        "count": 2
+      },
+      {
+        "name": "Wooded Ridgeline",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 16,
+      "totalCardCount": 16,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Annoyed Altisaur"
+}

@@ -1,0 +1,408 @@
+{
+  "id": "archidekt-3882957",
+  "format": "paupercommander",
+  "name": "Wirewood Symbiote [Pauper]",
+  "archetype": "Wirewood Symbiote [Pauper]",
+  "colors": [
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aerial Predation",
+    "Annoyed Altisaur",
+    "Arbor Elf",
+    "Avoid Fate",
+    "Boreal Druid",
+    "Charging Binox",
+    "Copperhorn Scout",
+    "Duskdale Wurm",
+    "Elvish Branchbender",
+    "Elvish Guidance",
+    "Elvish Herder",
+    "Elvish Mystic",
+    "Elvish Pioneer",
+    "Elvish Vanguard",
+    "Elvish Visionary",
+    "Elvish Warrior",
+    "Essence Warden",
+    "Evolution Charm",
+    "Farhaven Elf",
+    "Fierce Empath",
+    "Fin-Clade Fugitives",
+    "Forest",
+    "Fyndhorn Elves",
+    "Gaea's Touch",
+    "Gilt-Leaf Seer",
+    "Hand of Emrakul",
+    "Haunted Fengraf",
+    "Havenwood Wurm",
+    "Heart Warden",
+    "Ivy Lane Denizen",
+    "Lace with Moonglove",
+    "Leaf Gilder",
+    "Lignify",
+    "Llanowar Elite",
+    "Llanowar Empath",
+    "Lys Alana Bowmaster",
+    "Lys Alana Huntmaster",
+    "Mold Shambler",
+    "Multani's Acolyte",
+    "Nath's Elite",
+    "Nettle Sentinel",
+    "Opal Palace",
+    "Pathbreaker Wurm",
+    "Priest of Titania",
+    "Quicksand",
+    "Quirion Ranger",
+    "Quirion Trailblazer",
+    "Reclaim",
+    "Relic Crush",
+    "Repopulate",
+    "Scattershot Archer",
+    "Silverback Shaman",
+    "Skyshroud Claim",
+    "Slippery Karst",
+    "Stonewood Invoker",
+    "Sundering Vitae",
+    "Taunting Elf",
+    "Thornweald Archer",
+    "Timberwatch Elf",
+    "Tranquil Thicket",
+    "Ulamog's Crusher",
+    "Wellwisher",
+    "Wildheart Invoker",
+    "Wirewood Elf",
+    "Wirewood Herald",
+    "Wirewood Pride",
+    "Wirewood Symbiote",
+    "Wood Elves"
+  ],
+  "event": "Archidekt",
+  "date": "2026-02-18",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/3882957",
+  "mainboard": [
+    {
+      "name": "Aerial Predation",
+      "count": 1
+    },
+    {
+      "name": "Annoyed Altisaur",
+      "count": 1
+    },
+    {
+      "name": "Arbor Elf",
+      "count": 1
+    },
+    {
+      "name": "Avoid Fate",
+      "count": 1
+    },
+    {
+      "name": "Boreal Druid",
+      "count": 1
+    },
+    {
+      "name": "Charging Binox",
+      "count": 1
+    },
+    {
+      "name": "Copperhorn Scout",
+      "count": 1
+    },
+    {
+      "name": "Duskdale Wurm",
+      "count": 1
+    },
+    {
+      "name": "Elvish Branchbender",
+      "count": 1
+    },
+    {
+      "name": "Elvish Guidance",
+      "count": 1
+    },
+    {
+      "name": "Elvish Herder",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Elvish Pioneer",
+      "count": 1
+    },
+    {
+      "name": "Elvish Vanguard",
+      "count": 1
+    },
+    {
+      "name": "Elvish Visionary",
+      "count": 1
+    },
+    {
+      "name": "Elvish Warrior",
+      "count": 1
+    },
+    {
+      "name": "Essence Warden",
+      "count": 1
+    },
+    {
+      "name": "Evolution Charm",
+      "count": 1
+    },
+    {
+      "name": "Farhaven Elf",
+      "count": 1
+    },
+    {
+      "name": "Fierce Empath",
+      "count": 1
+    },
+    {
+      "name": "Fin-Clade Fugitives",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 33
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 1
+    },
+    {
+      "name": "Gaea's Touch",
+      "count": 1
+    },
+    {
+      "name": "Gilt-Leaf Seer",
+      "count": 1
+    },
+    {
+      "name": "Hand of Emrakul",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Havenwood Wurm",
+      "count": 1
+    },
+    {
+      "name": "Heart Warden",
+      "count": 1
+    },
+    {
+      "name": "Ivy Lane Denizen",
+      "count": 1
+    },
+    {
+      "name": "Lace with Moonglove",
+      "count": 1
+    },
+    {
+      "name": "Leaf Gilder",
+      "count": 1
+    },
+    {
+      "name": "Lignify",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elite",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Empath",
+      "count": 1
+    },
+    {
+      "name": "Lys Alana Bowmaster",
+      "count": 1
+    },
+    {
+      "name": "Lys Alana Huntmaster",
+      "count": 1
+    },
+    {
+      "name": "Mold Shambler",
+      "count": 1
+    },
+    {
+      "name": "Multani's Acolyte",
+      "count": 1
+    },
+    {
+      "name": "Nath's Elite",
+      "count": 1
+    },
+    {
+      "name": "Nettle Sentinel",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Pathbreaker Wurm",
+      "count": 1
+    },
+    {
+      "name": "Priest of Titania",
+      "count": 1
+    },
+    {
+      "name": "Quicksand",
+      "count": 1
+    },
+    {
+      "name": "Quirion Ranger",
+      "count": 1
+    },
+    {
+      "name": "Quirion Trailblazer",
+      "count": 1
+    },
+    {
+      "name": "Reclaim",
+      "count": 1
+    },
+    {
+      "name": "Relic Crush",
+      "count": 1
+    },
+    {
+      "name": "Repopulate",
+      "count": 1
+    },
+    {
+      "name": "Scattershot Archer",
+      "count": 1
+    },
+    {
+      "name": "Silverback Shaman",
+      "count": 1
+    },
+    {
+      "name": "Skyshroud Claim",
+      "count": 1
+    },
+    {
+      "name": "Slippery Karst",
+      "count": 1
+    },
+    {
+      "name": "Stonewood Invoker",
+      "count": 1
+    },
+    {
+      "name": "Sundering Vitae",
+      "count": 1
+    },
+    {
+      "name": "Taunting Elf",
+      "count": 1
+    },
+    {
+      "name": "Thornweald Archer",
+      "count": 1
+    },
+    {
+      "name": "Timberwatch Elf",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Ulamog's Crusher",
+      "count": 1
+    },
+    {
+      "name": "Wellwisher",
+      "count": 1
+    },
+    {
+      "name": "Wildheart Invoker",
+      "count": 1
+    },
+    {
+      "name": "Wirewood Elf",
+      "count": 1
+    },
+    {
+      "name": "Wirewood Herald",
+      "count": 1
+    },
+    {
+      "name": "Wirewood Pride",
+      "count": 1
+    },
+    {
+      "name": "Wood Elves",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Wirewood Symbiote",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by TheLegacyWeapo"
+  ],
+  "hash": "5290de5a54e8e6c7",
+  "viewCount": 1076,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 68
+    },
+    "sourceCounts": {
+      "G": 35,
+      "C": 2
+    },
+    "landCount": 38,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 33
+      },
+      {
+        "name": "Haunted Fengraf",
+        "count": 1
+      },
+      {
+        "name": "Opal Palace",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 67,
+      "totalCardCount": 67,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Hand of Emrakul"
+}

@@ -1,0 +1,216 @@
+{
+  "id": "mtgtop8-90636-888087",
+  "format": "pioneer",
+  "name": "Dimir Yorion",
+  "archetype": "Dimir Yorion",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Boomerang Basics",
+    "Change the Equation",
+    "Clearwater Pathway",
+    "Cryogen Relic",
+    "Darkslick Shores",
+    "Fatal Push",
+    "Fear of Isolation",
+    "Gloomlake Verge",
+    "Go Blank",
+    "Grim Bauble",
+    "Hopeless Nightmare",
+    "Invoke Despair",
+    "Island",
+    "Momentum Breaker",
+    "Narset, Parter of Veils",
+    "Nowhere to Run",
+    "Otawara, Soaring City",
+    "Petrified Hamlet",
+    "Shipwreck Marsh",
+    "Stock Up",
+    "Stormchaser's Talent",
+    "Swamp",
+    "Takenuma, Abandoned Mire",
+    "This Town Ain't Big Enough",
+    "Thoughtseize",
+    "Underground River",
+    "Unlicensed Hearse",
+    "Urborg, Tomb of Yawgmoth",
+    "Watery Grave"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90636&d=888087&f=PI",
+  "mainboard": [
+    {
+      "name": "Boomerang Basics",
+      "count": 4
+    },
+    {
+      "name": "Clearwater Pathway",
+      "count": 4
+    },
+    {
+      "name": "Cryogen Relic",
+      "count": 4
+    },
+    {
+      "name": "Darkslick Shores",
+      "count": 4
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Fear of Isolation",
+      "count": 4
+    },
+    {
+      "name": "Gloomlake Verge",
+      "count": 4
+    },
+    {
+      "name": "Hopeless Nightmare",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 2
+    },
+    {
+      "name": "Momentum Breaker",
+      "count": 4
+    },
+    {
+      "name": "Narset, Parter of Veils",
+      "count": 4
+    },
+    {
+      "name": "Nowhere to Run",
+      "count": 4
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 4
+    },
+    {
+      "name": "Shipwreck Marsh",
+      "count": 4
+    },
+    {
+      "name": "Stock Up",
+      "count": 2
+    },
+    {
+      "name": "Stormchaser's Talent",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 2
+    },
+    {
+      "name": "Takenuma, Abandoned Mire",
+      "count": 1
+    },
+    {
+      "name": "This Town Ain't Big Enough",
+      "count": 4
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Underground River",
+      "count": 2
+    },
+    {
+      "name": "Urborg, Tomb of Yawgmoth",
+      "count": 2
+    },
+    {
+      "name": "Watery Grave",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Change the Equation",
+      "count": 2
+    },
+    {
+      "name": "Go Blank",
+      "count": 2
+    },
+    {
+      "name": "Grim Bauble",
+      "count": 4
+    },
+    {
+      "name": "Invoke Despair",
+      "count": 3
+    },
+    {
+      "name": "Unlicensed Hearse",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "52c01b6e4b0324d2",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 30,
+      "B": 20
+    },
+    "sourceCounts": {
+      "B": 25,
+      "U": 23,
+      "C": 4
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Clearwater Pathway",
+        "count": 4
+      },
+      {
+        "name": "Darkslick Shores",
+        "count": 4
+      },
+      {
+        "name": "Gloomlake Verge",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "This Town Ain't Big Enough"
+}

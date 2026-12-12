@@ -1,0 +1,490 @@
+{
+  "id": "archidekt-4513482",
+  "format": "paupercommander",
+  "name": "Maverick - Watch the Birdie",
+  "archetype": "Maverick - Watch the Birdie",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aether Spellbomb",
+    "Aether Tradewinds",
+    "Alchemist's Vial",
+    "Ancestral Statue",
+    "Archaeomancer",
+    "Ardent Elementalist",
+    "Bloodtallow Candle",
+    "Burn Bright",
+    "Call to Heel",
+    "Candlekeep Sage",
+    "Command Tower",
+    "Counterspell",
+    "Curfew",
+    "Displace",
+    "Distant Melody",
+    "Drift of Phantasms",
+    "Elsewhere Flask",
+    "Etherium Spinner",
+    "Evolving Wilds",
+    "Faerie Mechanist",
+    "Forge of Heroes",
+    "Forgotten Cave",
+    "Ghostly Flicker",
+    "Goblin Firebomb",
+    "Goggles of Night",
+    "Golden Egg",
+    "Goldvein Pick",
+    "Great Furnace",
+    "Guild Globe",
+    "Havengul Skaab",
+    "Highland Lake",
+    "Hissing Iguanar",
+    "Ichor Wellspring",
+    "Impact Tremors",
+    "Ingenious Artillerist",
+    "Inventor's Goggles",
+    "Island",
+    "Izzet Boilerworks",
+    "Izzet Guildgate",
+    "Keep Watch",
+    "Keymaster Rogue",
+    "Lonely Sandbar",
+    "Massive Raid",
+    "Maverick Thopterist",
+    "Mist Raven",
+    "Mob Justice",
+    "Mountain",
+    "Of One Mind",
+    "Opal Palace",
+    "Ophidian Eye",
+    "Path of Ancestry",
+    "Peel from Reality",
+    "Pilgrim's Eye",
+    "Prophetic Prism",
+    "Prying Blade",
+    "Pyrite Spellbomb",
+    "Raid Bombardment",
+    "Reckless Fireweaver",
+    "Run Away Together",
+    "Seat of the Synod",
+    "Shrieking Drake",
+    "Silverbluff Bridge",
+    "Skyscanner",
+    "Snap",
+    "Spare Supplies",
+    "Spiked Pit Trap",
+    "Springjaw Trap",
+    "Stoic Rebuttal",
+    "Storm Sculptor",
+    "Surgical Skullbomb",
+    "Swiftwater Cliffs",
+    "Tandem Lookout",
+    "Teferi's Time Twist",
+    "Terramorphic Expanse",
+    "Thoughtcast",
+    "Tormod's Crypt",
+    "Trinket Mage",
+    "Trumpet Blast",
+    "Universal Solvent",
+    "Viridian Longbow",
+    "Volatile Claws",
+    "Withdraw",
+    "Witty Roastmaster"
+  ],
+  "event": "Archidekt",
+  "date": "2023-06-05",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4513482",
+  "mainboard": [
+    {
+      "name": "Aether Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Aether Tradewinds",
+      "count": 1
+    },
+    {
+      "name": "Alchemist's Vial",
+      "count": 1
+    },
+    {
+      "name": "Ancestral Statue",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Ardent Elementalist",
+      "count": 1
+    },
+    {
+      "name": "Bloodtallow Candle",
+      "count": 1
+    },
+    {
+      "name": "Burn Bright",
+      "count": 1
+    },
+    {
+      "name": "Call to Heel",
+      "count": 1
+    },
+    {
+      "name": "Candlekeep Sage",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Curfew",
+      "count": 1
+    },
+    {
+      "name": "Displace",
+      "count": 1
+    },
+    {
+      "name": "Distant Melody",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 1
+    },
+    {
+      "name": "Elsewhere Flask",
+      "count": 1
+    },
+    {
+      "name": "Etherium Spinner",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Faerie Mechanist",
+      "count": 1
+    },
+    {
+      "name": "Forge of Heroes",
+      "count": 1
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Goblin Firebomb",
+      "count": 1
+    },
+    {
+      "name": "Goggles of Night",
+      "count": 1
+    },
+    {
+      "name": "Golden Egg",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Great Furnace",
+      "count": 1
+    },
+    {
+      "name": "Guild Globe",
+      "count": 1
+    },
+    {
+      "name": "Havengul Skaab",
+      "count": 1
+    },
+    {
+      "name": "Highland Lake",
+      "count": 1
+    },
+    {
+      "name": "Hissing Iguanar",
+      "count": 1
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 1
+    },
+    {
+      "name": "Impact Tremors",
+      "count": 1
+    },
+    {
+      "name": "Ingenious Artillerist",
+      "count": 1
+    },
+    {
+      "name": "Inventor's Goggles",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 11
+    },
+    {
+      "name": "Izzet Boilerworks",
+      "count": 1
+    },
+    {
+      "name": "Izzet Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Keep Watch",
+      "count": 1
+    },
+    {
+      "name": "Keymaster Rogue",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Massive Raid",
+      "count": 1
+    },
+    {
+      "name": "Mist Raven",
+      "count": 1
+    },
+    {
+      "name": "Mob Justice",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 8
+    },
+    {
+      "name": "Of One Mind",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Ophidian Eye",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Peel from Reality",
+      "count": 1
+    },
+    {
+      "name": "Pilgrim's Eye",
+      "count": 1
+    },
+    {
+      "name": "Prophetic Prism",
+      "count": 1
+    },
+    {
+      "name": "Prying Blade",
+      "count": 1
+    },
+    {
+      "name": "Pyrite Spellbomb",
+      "count": 1
+    },
+    {
+      "name": "Raid Bombardment",
+      "count": 1
+    },
+    {
+      "name": "Reckless Fireweaver",
+      "count": 1
+    },
+    {
+      "name": "Run Away Together",
+      "count": 1
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 1
+    },
+    {
+      "name": "Shrieking Drake",
+      "count": 1
+    },
+    {
+      "name": "Silverbluff Bridge",
+      "count": 1
+    },
+    {
+      "name": "Skyscanner",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Spare Supplies",
+      "count": 1
+    },
+    {
+      "name": "Spiked Pit Trap",
+      "count": 1
+    },
+    {
+      "name": "Springjaw Trap",
+      "count": 1
+    },
+    {
+      "name": "Stoic Rebuttal",
+      "count": 1
+    },
+    {
+      "name": "Storm Sculptor",
+      "count": 1
+    },
+    {
+      "name": "Surgical Skullbomb",
+      "count": 1
+    },
+    {
+      "name": "Swiftwater Cliffs",
+      "count": 1
+    },
+    {
+      "name": "Tandem Lookout",
+      "count": 1
+    },
+    {
+      "name": "Teferi's Time Twist",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thoughtcast",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    },
+    {
+      "name": "Trinket Mage",
+      "count": 1
+    },
+    {
+      "name": "Trumpet Blast",
+      "count": 1
+    },
+    {
+      "name": "Universal Solvent",
+      "count": 1
+    },
+    {
+      "name": "Viridian Longbow",
+      "count": 1
+    },
+    {
+      "name": "Volatile Claws",
+      "count": 1
+    },
+    {
+      "name": "Withdraw",
+      "count": 1
+    },
+    {
+      "name": "Witty Roastmaster",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Maverick Thopterist",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Bounce",
+    "ETB Effects",
+    "Tokens",
+    "by LegendaryCreature-Andy"
+  ],
+  "hash": "2f029ea4866b372a",
+  "viewCount": 1177,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 35,
+      "R": 13
+    },
+    "sourceCounts": {
+      "C": 1,
+      "R": 15,
+      "U": 18
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 11
+      },
+      {
+        "name": "Mountain",
+        "count": 8
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 82,
+      "totalCardCount": 82,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Havengul Skaab"
+}

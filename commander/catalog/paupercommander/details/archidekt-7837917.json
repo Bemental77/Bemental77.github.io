@@ -1,0 +1,485 @@
+{
+  "id": "archidekt-7837917",
+  "format": "paupercommander",
+  "name": "Indulging Patrician PDH",
+  "archetype": "Indulging Patrician PDH",
+  "colors": [
+    "B",
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arashin Cleric",
+    "Arcane Signet",
+    "Bake into a Pie",
+    "Barren Moor",
+    "Basilica Guards",
+    "Basilica Screecher",
+    "Basri's Acolyte",
+    "Blood Tithe",
+    "Bojuka Bog",
+    "Breathless Knight",
+    "Bushmeat Poacher",
+    "Cast Down",
+    "Cathedral Sanctifier",
+    "Celestial Unicorn",
+    "Charcoal Diamond",
+    "Cirith Ungol Patrol",
+    "Command Tower",
+    "Commander's Sphere",
+    "Creeping Bloodsucker",
+    "Disciple of the Sun",
+    "Dread Return",
+    "Edge of the Divinity",
+    "Epicure of Blood",
+    "Eternal Thirst",
+    "Explorer's Scope",
+    "Falkenrath Noble",
+    "Foreboding Fruit",
+    "Ghastly Gloomhunter",
+    "Giant's Skewer",
+    "Gift of Orzhova",
+    "Gray Merchant of Asphodel",
+    "Guardian Naga",
+    "Harsh Sustenance",
+    "Healer's Hawk",
+    "Heron of Hope",
+    "Indulging Patrician",
+    "Kabira Crossroads",
+    "Kingpin's Pet",
+    "Late to Dinner",
+    "Lembas",
+    "Lucky Offering",
+    "Marauding Blight-Priest",
+    "Marble Diamond",
+    "Mind Stone",
+    "Murder",
+    "Night's Whisper",
+    "Orzhov Basilica",
+    "Orzhov Cluestone",
+    "Orzhov Locket",
+    "Orzhov Signet",
+    "Palace Sentinels",
+    "Path of Ancestry",
+    "Pestilence",
+    "Plains",
+    "Pristine Talisman",
+    "Radiant Fountain",
+    "Read the Bones",
+    "Revitalize",
+    "Rooftop Assassin",
+    "Sanctify",
+    "Scoured Barrens",
+    "Scream Puff",
+    "Secluded Steppe",
+    "Seraph Sanctuary",
+    "Seraph of Dawn",
+    "Sign in Blood",
+    "Silverquill Campus",
+    "Sky Crier",
+    "Snowfield Sinkhole",
+    "Soaring Sandwing",
+    "Soul Warden",
+    "Soul's Attendant",
+    "Starlit Soothsayer",
+    "Sunblade Angel",
+    "Sunlit Marsh",
+    "Swamp",
+    "Syndic of Tithes",
+    "Thorn of the Black Rose",
+    "Tithe Drinker",
+    "Troll of Khazad-dûm",
+    "Unmake",
+    "Village Rites"
+  ],
+  "event": "Archidekt",
+  "date": "2024-08-23",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/7837917",
+  "mainboard": [
+    {
+      "name": "Arashin Cleric",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Bake into a Pie",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Basilica Guards",
+      "count": 1
+    },
+    {
+      "name": "Basilica Screecher",
+      "count": 1
+    },
+    {
+      "name": "Basri's Acolyte",
+      "count": 1
+    },
+    {
+      "name": "Blood Tithe",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Breathless Knight",
+      "count": 1
+    },
+    {
+      "name": "Bushmeat Poacher",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Cathedral Sanctifier",
+      "count": 1
+    },
+    {
+      "name": "Celestial Unicorn",
+      "count": 1
+    },
+    {
+      "name": "Charcoal Diamond",
+      "count": 1
+    },
+    {
+      "name": "Cirith Ungol Patrol",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Creeping Bloodsucker",
+      "count": 1
+    },
+    {
+      "name": "Disciple of the Sun",
+      "count": 1
+    },
+    {
+      "name": "Dread Return",
+      "count": 1
+    },
+    {
+      "name": "Edge of the Divinity",
+      "count": 1
+    },
+    {
+      "name": "Epicure of Blood",
+      "count": 1
+    },
+    {
+      "name": "Eternal Thirst",
+      "count": 1
+    },
+    {
+      "name": "Explorer's Scope",
+      "count": 1
+    },
+    {
+      "name": "Falkenrath Noble",
+      "count": 1
+    },
+    {
+      "name": "Foreboding Fruit",
+      "count": 1
+    },
+    {
+      "name": "Ghastly Gloomhunter",
+      "count": 1
+    },
+    {
+      "name": "Giant's Skewer",
+      "count": 1
+    },
+    {
+      "name": "Gift of Orzhova",
+      "count": 1
+    },
+    {
+      "name": "Gray Merchant of Asphodel",
+      "count": 1
+    },
+    {
+      "name": "Guardian Naga",
+      "count": 1
+    },
+    {
+      "name": "Harsh Sustenance",
+      "count": 1
+    },
+    {
+      "name": "Healer's Hawk",
+      "count": 1
+    },
+    {
+      "name": "Heron of Hope",
+      "count": 1
+    },
+    {
+      "name": "Kabira Crossroads",
+      "count": 1
+    },
+    {
+      "name": "Kingpin's Pet",
+      "count": 1
+    },
+    {
+      "name": "Late to Dinner",
+      "count": 1
+    },
+    {
+      "name": "Lembas",
+      "count": 1
+    },
+    {
+      "name": "Lucky Offering",
+      "count": 1
+    },
+    {
+      "name": "Marauding Blight-Priest",
+      "count": 1
+    },
+    {
+      "name": "Marble Diamond",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Murder",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Basilica",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Cluestone",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Locket",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Signet",
+      "count": 1
+    },
+    {
+      "name": "Palace Sentinels",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Pestilence",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 10
+    },
+    {
+      "name": "Pristine Talisman",
+      "count": 1
+    },
+    {
+      "name": "Radiant Fountain",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Revitalize",
+      "count": 1
+    },
+    {
+      "name": "Rooftop Assassin",
+      "count": 1
+    },
+    {
+      "name": "Sanctify",
+      "count": 1
+    },
+    {
+      "name": "Scoured Barrens",
+      "count": 1
+    },
+    {
+      "name": "Scream Puff",
+      "count": 1
+    },
+    {
+      "name": "Secluded Steppe",
+      "count": 1
+    },
+    {
+      "name": "Seraph of Dawn",
+      "count": 1
+    },
+    {
+      "name": "Seraph Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Silverquill Campus",
+      "count": 1
+    },
+    {
+      "name": "Sky Crier",
+      "count": 1
+    },
+    {
+      "name": "Snowfield Sinkhole",
+      "count": 1
+    },
+    {
+      "name": "Soaring Sandwing",
+      "count": 1
+    },
+    {
+      "name": "Soul Warden",
+      "count": 1
+    },
+    {
+      "name": "Soul's Attendant",
+      "count": 1
+    },
+    {
+      "name": "Starlit Soothsayer",
+      "count": 1
+    },
+    {
+      "name": "Sunblade Angel",
+      "count": 1
+    },
+    {
+      "name": "Sunlit Marsh",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 10
+    },
+    {
+      "name": "Syndic of Tithes",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    },
+    {
+      "name": "Tithe Drinker",
+      "count": 1
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 1
+    },
+    {
+      "name": "Unmake",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Indulging Patrician",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Lifedrain",
+    "Lifegain",
+    "by TheWhiteGandhi"
+  ],
+  "hash": "a407580b70b106be",
+  "viewCount": 984,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 36,
+      "B": 43
+    },
+    "sourceCounts": {
+      "B": 17,
+      "W": 17,
+      "C": 2
+    },
+    "landCount": 33,
+    "predominantColors": [
+      "B",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 10
+      },
+      {
+        "name": "Swamp",
+        "count": 10
+      },
+      {
+        "name": "Barren Moor",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 81,
+      "totalCardCount": 81,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Guardian Naga"
+}

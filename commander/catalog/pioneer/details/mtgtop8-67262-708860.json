@@ -1,0 +1,174 @@
+{
+  "id": "mtgtop8-67262-708860",
+  "format": "pioneer",
+  "name": "Mono Blue Aggro",
+  "archetype": "Mono Blue Aggro",
+  "colors": [
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Annul",
+    "Blast Zone",
+    "Blue Sun's Twilight",
+    "Confounding Riddle",
+    "Consider",
+    "Delver of Secrets",
+    "Enduring Curiosity",
+    "Fading Hope",
+    "Haughty Djinn",
+    "Ipnu Rivulet",
+    "Island",
+    "Ledger Shredder",
+    "Mystical Dispute",
+    "Opt",
+    "Sea Gate Restoration",
+    "Sleight of Hand",
+    "Spell Pierce",
+    "Stern Dismissal",
+    "Stormwing Entity",
+    "Stubborn Denial",
+    "Treasure Cruise"
+  ],
+  "event": "Dragonstorm: Tarkir Pack Split Tournament @ TC (Osaka, Japan)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=67262&d=708860&f=PI",
+  "mainboard": [
+    {
+      "name": "Blast Zone",
+      "count": 2
+    },
+    {
+      "name": "Confounding Riddle",
+      "count": 2
+    },
+    {
+      "name": "Consider",
+      "count": 4
+    },
+    {
+      "name": "Delver of Secrets",
+      "count": 4
+    },
+    {
+      "name": "Enduring Curiosity",
+      "count": 3
+    },
+    {
+      "name": "Fading Hope",
+      "count": 3
+    },
+    {
+      "name": "Haughty Djinn",
+      "count": 3
+    },
+    {
+      "name": "Ipnu Rivulet",
+      "count": 3
+    },
+    {
+      "name": "Island",
+      "count": 11
+    },
+    {
+      "name": "Opt",
+      "count": 4
+    },
+    {
+      "name": "Sea Gate Restoration",
+      "count": 4
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 4
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Stormwing Entity",
+      "count": 4
+    },
+    {
+      "name": "Stubborn Denial",
+      "count": 4
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 4
+    },
+    {
+      "name": "Blue Sun's Twilight",
+      "count": 3
+    },
+    {
+      "name": "Ledger Shredder",
+      "count": 4
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 1
+    },
+    {
+      "name": "Stern Dismissal",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "e70433136139f07e",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 62
+    },
+    "sourceCounts": {
+      "C": 5,
+      "U": 14
+    },
+    "landCount": 16,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 11
+      },
+      {
+        "name": "Ipnu Rivulet",
+        "count": 3
+      },
+      {
+        "name": "Blast Zone",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 16,
+      "totalCardCount": 16,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

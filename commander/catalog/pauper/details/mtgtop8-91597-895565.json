@@ -1,0 +1,164 @@
+{
+  "id": "mtgtop8-91597-895565",
+  "format": "pauper",
+  "name": "Mono U Faeries",
+  "archetype": "Mono U Faeries",
+  "colors": [
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Annul",
+    "Blue Elemental Blast",
+    "Brinebarrow Intruder",
+    "Counterspell",
+    "Cryoshatter",
+    "Dispel",
+    "Envelop",
+    "Faerie Miscreant",
+    "Faerie Seer",
+    "Hydroblast",
+    "Island",
+    "Moon-Circuit Hacker",
+    "Ninja of the Deep Hours",
+    "Of One Mind",
+    "Relic of Progenitus",
+    "Sewer-veillance Cam",
+    "Snap",
+    "Spell Pierce",
+    "Spellstutter Sprite",
+    "Steel Sabotage"
+  ],
+  "event": "Common Play Legnica #4 @ Legnica (Poland)",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91597&d=895565&f=PAU",
+  "mainboard": [
+    {
+      "name": "Brinebarrow Intruder",
+      "count": 4
+    },
+    {
+      "name": "Counterspell",
+      "count": 4
+    },
+    {
+      "name": "Cryoshatter",
+      "count": 3
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Faerie Miscreant",
+      "count": 4
+    },
+    {
+      "name": "Faerie Seer",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 18
+    },
+    {
+      "name": "Moon-Circuit Hacker",
+      "count": 4
+    },
+    {
+      "name": "Ninja of the Deep Hours",
+      "count": 4
+    },
+    {
+      "name": "Of One Mind",
+      "count": 4
+    },
+    {
+      "name": "Sewer-veillance Cam",
+      "count": 4
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Spellstutter Sprite",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 3
+    },
+    {
+      "name": "Blue Elemental Blast",
+      "count": 2
+    },
+    {
+      "name": "Cryoshatter",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 2
+    },
+    {
+      "name": "Envelop",
+      "count": 2
+    },
+    {
+      "name": "Hydroblast",
+      "count": 3
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 1
+    },
+    {
+      "name": "Steel Sabotage",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "030e30e19f2e9027",
+  "manaProfile": {
+    "colors": [
+      "U"
+    ],
+    "pipCounts": {
+      "U": 46
+    },
+    "sourceCounts": {
+      "U": 18
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 18
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 14,
+      "totalCardCount": 14,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Ninja of the Deep Hours"
+}

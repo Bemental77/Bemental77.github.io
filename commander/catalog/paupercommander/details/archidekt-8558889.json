@@ -1,0 +1,410 @@
+{
+  "id": "archidekt-8558889",
+  "format": "paupercommander",
+  "name": "Stormcatcher Mentor Pauper",
+  "archetype": "Stormcatcher Mentor Pauper",
+  "colors": [
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Aquatic Alchemist",
+    "Arcane Denial",
+    "Arcane Signet",
+    "Artful Dodge",
+    "Big Score",
+    "Blink of an Eye",
+    "Burning Prophet",
+    "Counterspell",
+    "Crash Through",
+    "Deep Analysis",
+    "Distortion Strike",
+    "Electric Revelation",
+    "Expedition Map",
+    "Fellwar Stone",
+    "Fire Diamond",
+    "Fire Prophecy",
+    "Firebolt",
+    "Frantic Search",
+    "Glimpse the Impossible",
+    "Goblin Electromancer",
+    "High Tide",
+    "Impulse",
+    "Into the Roil",
+    "Island",
+    "Izzet Charm",
+    "Keep Safe",
+    "Kiln Fiend",
+    "Leap",
+    "Lightning Bolt",
+    "Lórien Revealed",
+    "Might of the Meek",
+    "Mocking Sprite",
+    "Mountain",
+    "Negate",
+    "Neurok Stealthsuit",
+    "Nivix Cyclops",
+    "Obsessive Search",
+    "Oliphaunt",
+    "Pearl of Wisdom",
+    "Pieces of the Puzzle",
+    "Pirate's Pillage",
+    "Pirate's Prize",
+    "Pyre Hound",
+    "Pyroceratops",
+    "Reckless Impulse",
+    "Rile",
+    "Sazacap's Brew",
+    "Searing Blaze",
+    "Seize the Spoils",
+    "Shadow Rift",
+    "Shimmer of Possibility",
+    "Sky Diamond",
+    "Slip Through Space",
+    "Snap",
+    "Spellgorger Weird",
+    "Star Compass",
+    "Stormcatch Mentor",
+    "Tempest Angler",
+    "Think Twice",
+    "Treasure Cruise",
+    "Turn Aside",
+    "Unexpected Windfall",
+    "Volcanic Spite",
+    "Wayfarer's Bauble",
+    "Wee Dragonauts",
+    "Witch's Mark",
+    "Wrenn's Resolve",
+    "You Come to a River"
+  ],
+  "event": "Archidekt",
+  "date": "2024-07-27",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/8558889",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Aquatic Alchemist",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Artful Dodge",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Blink of an Eye",
+      "count": 1
+    },
+    {
+      "name": "Burning Prophet",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Crash Through",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Distortion Strike",
+      "count": 1
+    },
+    {
+      "name": "Electric Revelation",
+      "count": 1
+    },
+    {
+      "name": "Expedition Map",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Fire Diamond",
+      "count": 1
+    },
+    {
+      "name": "Fire Prophecy",
+      "count": 1
+    },
+    {
+      "name": "Firebolt",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Glimpse the Impossible",
+      "count": 1
+    },
+    {
+      "name": "Goblin Electromancer",
+      "count": 1
+    },
+    {
+      "name": "High Tide",
+      "count": 1
+    },
+    {
+      "name": "Impulse",
+      "count": 1
+    },
+    {
+      "name": "Into the Roil",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 17
+    },
+    {
+      "name": "Izzet Charm",
+      "count": 1
+    },
+    {
+      "name": "Keep Safe",
+      "count": 1
+    },
+    {
+      "name": "Kiln Fiend",
+      "count": 1
+    },
+    {
+      "name": "Leap",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Might of the Meek",
+      "count": 1
+    },
+    {
+      "name": "Mocking Sprite",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 16
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Neurok Stealthsuit",
+      "count": 1
+    },
+    {
+      "name": "Nivix Cyclops",
+      "count": 1
+    },
+    {
+      "name": "Obsessive Search",
+      "count": 1
+    },
+    {
+      "name": "Oliphaunt",
+      "count": 1
+    },
+    {
+      "name": "Pearl of Wisdom",
+      "count": 1
+    },
+    {
+      "name": "Pieces of the Puzzle",
+      "count": 1
+    },
+    {
+      "name": "Pirate's Pillage",
+      "count": 1
+    },
+    {
+      "name": "Pirate's Prize",
+      "count": 1
+    },
+    {
+      "name": "Pyre Hound",
+      "count": 1
+    },
+    {
+      "name": "Pyroceratops",
+      "count": 1
+    },
+    {
+      "name": "Reckless Impulse",
+      "count": 1
+    },
+    {
+      "name": "Rile",
+      "count": 1
+    },
+    {
+      "name": "Sazacap's Brew",
+      "count": 1
+    },
+    {
+      "name": "Searing Blaze",
+      "count": 1
+    },
+    {
+      "name": "Seize the Spoils",
+      "count": 1
+    },
+    {
+      "name": "Shadow Rift",
+      "count": 1
+    },
+    {
+      "name": "Shimmer of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Sky Diamond",
+      "count": 1
+    },
+    {
+      "name": "Slip Through Space",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Spellgorger Weird",
+      "count": 1
+    },
+    {
+      "name": "Star Compass",
+      "count": 1
+    },
+    {
+      "name": "Tempest Angler",
+      "count": 1
+    },
+    {
+      "name": "Think Twice",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Turn Aside",
+      "count": 1
+    },
+    {
+      "name": "Unexpected Windfall",
+      "count": 1
+    },
+    {
+      "name": "Volcanic Spite",
+      "count": 1
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "count": 1
+    },
+    {
+      "name": "Wee Dragonauts",
+      "count": 1
+    },
+    {
+      "name": "Witch's Mark",
+      "count": 1
+    },
+    {
+      "name": "Wrenn's Resolve",
+      "count": 1
+    },
+    {
+      "name": "You Come to a River",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Stormcatch Mentor",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by NoeTorr"
+  ],
+  "hash": "e5e2787635f77efe",
+  "viewCount": 1332,
+  "manaProfile": {
+    "colors": [
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 33,
+      "U": 37
+    },
+    "sourceCounts": {
+      "U": 17,
+      "R": 16
+    },
+    "landCount": 33,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 17
+      },
+      {
+        "name": "Mountain",
+        "count": 16
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 68,
+      "totalCardCount": 68,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

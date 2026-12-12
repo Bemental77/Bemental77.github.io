@@ -1,0 +1,241 @@
+{
+  "id": "mtgtop8-91675-896198",
+  "format": "modern",
+  "name": "Living End",
+  "archetype": "Living End",
+  "colors": [
+    "B",
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-major-events"
+  ],
+  "cardNames": [
+    "Boseiju, Who Endures",
+    "Breeding Pool",
+    "Commercial District",
+    "Curator of Mysteries",
+    "Dismember",
+    "Endurance",
+    "Faerie Macabre",
+    "Force of Negation",
+    "Force of Vigor",
+    "Forest",
+    "Foundation Breaker",
+    "Generous Ent",
+    "Hedge Maze",
+    "Inevitable Betrayal",
+    "Island",
+    "Living End",
+    "Mistrise Village",
+    "Misty Rainforest",
+    "Mountain",
+    "Mystical Dispute",
+    "Obsidian Charmaw",
+    "Oliphaunt",
+    "Quantum Riddler",
+    "Rough / Tumble",
+    "Shardless Agent",
+    "Sink into Stupor",
+    "Steam Vents",
+    "Stomping Ground",
+    "Street Wraith",
+    "Subtlety",
+    "Thundering Falls",
+    "Violent Outburst",
+    "Wistfulness"
+  ],
+  "event": "Champions Cup Final @ BIG MAGIC (Yokohama, Japan)",
+  "date": "2026-10-03",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91675&d=896198&f=MO",
+  "mainboard": [
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 1
+    },
+    {
+      "name": "Commercial District",
+      "count": 1
+    },
+    {
+      "name": "Curator of Mysteries",
+      "count": 3
+    },
+    {
+      "name": "Endurance",
+      "count": 4
+    },
+    {
+      "name": "Force of Negation",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Generous Ent",
+      "count": 4
+    },
+    {
+      "name": "Hedge Maze",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Living End",
+      "count": 3
+    },
+    {
+      "name": "Mistrise Village",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 1
+    },
+    {
+      "name": "Oliphaunt",
+      "count": 3
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 2
+    },
+    {
+      "name": "Shardless Agent",
+      "count": 4
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 2
+    },
+    {
+      "name": "Steam Vents",
+      "count": 1
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 1
+    },
+    {
+      "name": "Street Wraith",
+      "count": 4
+    },
+    {
+      "name": "Subtlety",
+      "count": 4
+    },
+    {
+      "name": "Thundering Falls",
+      "count": 1
+    },
+    {
+      "name": "Violent Outburst",
+      "count": 4
+    },
+    {
+      "name": "Wistfulness",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Dismember",
+      "count": 2
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 1
+    },
+    {
+      "name": "Force of Vigor",
+      "count": 2
+    },
+    {
+      "name": "Foundation Breaker",
+      "count": 1
+    },
+    {
+      "name": "Inevitable Betrayal",
+      "count": 2
+    },
+    {
+      "name": "Mystical Dispute",
+      "count": 4
+    },
+    {
+      "name": "Obsidian Charmaw",
+      "count": 2
+    },
+    {
+      "name": "Rough / Tumble",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "5600516205072da6",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 42,
+      "G": 28,
+      "R": 7,
+      "B": 8
+    },
+    "sourceCounts": {
+      "G": 6,
+      "U": 6,
+      "R": 5
+    },
+    "landCount": 15,
+    "predominantColors": [
+      "G",
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Misty Rainforest",
+        "count": 4
+      },
+      {
+        "name": "Boseiju, Who Endures",
+        "count": 1
+      },
+      {
+        "name": "Breeding Pool",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 25,
+      "totalCardCount": 25,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Generous Ent"
+}

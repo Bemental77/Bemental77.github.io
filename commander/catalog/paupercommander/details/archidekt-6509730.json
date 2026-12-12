@@ -1,0 +1,254 @@
+{
+  "id": "archidekt-6509730",
+  "format": "paupercommander",
+  "name": "Slime Against Humanity PDH -- GR Version",
+  "archetype": "Slime Against Humanity PDH -- GR Version",
+  "colors": [
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ancient Grudge",
+    "Big Score",
+    "Burning Inquiry",
+    "Cathartic Reunion",
+    "Command Tower",
+    "Crimson Fleet Commodore",
+    "Echoing Courage",
+    "Experimental Synthesizer",
+    "Faithless Looting",
+    "Flame Slash",
+    "Forest",
+    "Forgotten Cave",
+    "Goblin Anarchomancer",
+    "Golgari Brownscale",
+    "Greater Mossdog",
+    "Gruul Turf",
+    "Lightning Axe",
+    "Lightning Bolt",
+    "Mad Prophet",
+    "Master Chef",
+    "Moldervine Cloak",
+    "Mountain",
+    "Pick Your Poison",
+    "Pollenbright Druid",
+    "Proud Wildbonder",
+    "Ram Through",
+    "Reckless Impulse",
+    "Rummaging Goblin",
+    "Scrapwork Mutt",
+    "Slime Against Humanity",
+    "Smell Fear",
+    "Thirsting Roots",
+    "Thrill of Possibility",
+    "Trailblazer's Torch",
+    "Tranquil Thicket",
+    "Volatile Wanderglyph",
+    "Wrenn's Resolve"
+  ],
+  "event": "Archidekt",
+  "date": "2024-01-23",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/6509730",
+  "mainboard": [
+    {
+      "name": "Ancient Grudge",
+      "count": 1
+    },
+    {
+      "name": "Big Score",
+      "count": 1
+    },
+    {
+      "name": "Burning Inquiry",
+      "count": 1
+    },
+    {
+      "name": "Cathartic Reunion",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Crimson Fleet Commodore",
+      "count": 1
+    },
+    {
+      "name": "Echoing Courage",
+      "count": 1
+    },
+    {
+      "name": "Experimental Synthesizer",
+      "count": 1
+    },
+    {
+      "name": "Faithless Looting",
+      "count": 1
+    },
+    {
+      "name": "Flame Slash",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 17
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Goblin Anarchomancer",
+      "count": 1
+    },
+    {
+      "name": "Golgari Brownscale",
+      "count": 1
+    },
+    {
+      "name": "Greater Mossdog",
+      "count": 1
+    },
+    {
+      "name": "Gruul Turf",
+      "count": 1
+    },
+    {
+      "name": "Lightning Axe",
+      "count": 1
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 1
+    },
+    {
+      "name": "Mad Prophet",
+      "count": 1
+    },
+    {
+      "name": "Master Chef",
+      "count": 1
+    },
+    {
+      "name": "Moldervine Cloak",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 14
+    },
+    {
+      "name": "Pick Your Poison",
+      "count": 1
+    },
+    {
+      "name": "Pollenbright Druid",
+      "count": 1
+    },
+    {
+      "name": "Ram Through",
+      "count": 1
+    },
+    {
+      "name": "Reckless Impulse",
+      "count": 1
+    },
+    {
+      "name": "Rummaging Goblin",
+      "count": 1
+    },
+    {
+      "name": "Scrapwork Mutt",
+      "count": 1
+    },
+    {
+      "name": "Slime Against Humanity",
+      "count": 35
+    },
+    {
+      "name": "Smell Fear",
+      "count": 1
+    },
+    {
+      "name": "Thirsting Roots",
+      "count": 1
+    },
+    {
+      "name": "Thrill of Possibility",
+      "count": 1
+    },
+    {
+      "name": "Trailblazer's Torch",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Thicket",
+      "count": 1
+    },
+    {
+      "name": "Volatile Wanderglyph",
+      "count": 1
+    },
+    {
+      "name": "Wrenn's Resolve",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Proud Wildbonder",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by petra_the_kat"
+  ],
+  "hash": "748b6e78e21029b5",
+  "viewCount": 1204,
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "R": 17,
+      "G": 47
+    },
+    "sourceCounts": {
+      "G": 19,
+      "R": 16
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 17
+      },
+      {
+        "name": "Mountain",
+        "count": 14
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 36,
+      "totalCardCount": 36,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Big Score"
+}

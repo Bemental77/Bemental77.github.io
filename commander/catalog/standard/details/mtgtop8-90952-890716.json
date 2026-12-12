@@ -1,0 +1,225 @@
+{
+  "id": "mtgtop8-90952-890716",
+  "format": "standard",
+  "name": "UW Control",
+  "archetype": "UW Control",
+  "colors": [
+    "C",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Authority of the Consuls",
+    "Braided Net",
+    "Candy Trail",
+    "Castle Doom",
+    "Cryogen Relic",
+    "Crystal Barricade",
+    "Day of Judgment",
+    "Dusk Rose Reliquary",
+    "Erode",
+    "Floodfarm Verge",
+    "Hallowed Fountain",
+    "Meticulous Archive",
+    "Negate",
+    "Perilous Snare",
+    "Petrified Hamlet",
+    "Pinnacle Starcage",
+    "Plains",
+    "Repurposing Bay",
+    "Rest in Peace",
+    "Sacred Foundry",
+    "Simulacrum Synthesizer",
+    "Spell Snare",
+    "Starting Town",
+    "The Fire Crystal",
+    "The Mind Stone",
+    "Torpor Orb",
+    "Unidentified Hovership",
+    "United Battlefront"
+  ],
+  "event": "MTGO Challenge 16",
+  "date": "2026-09-17",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90952&d=890716&f=ST",
+  "mainboard": [
+    {
+      "name": "Braided Net",
+      "count": 2
+    },
+    {
+      "name": "Candy Trail",
+      "count": 3
+    },
+    {
+      "name": "Castle Doom",
+      "count": 4
+    },
+    {
+      "name": "Cryogen Relic",
+      "count": 4
+    },
+    {
+      "name": "Dusk Rose Reliquary",
+      "count": 2
+    },
+    {
+      "name": "Floodfarm Verge",
+      "count": 4
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 4
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 4
+    },
+    {
+      "name": "Perilous Snare",
+      "count": 4
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 3
+    },
+    {
+      "name": "Pinnacle Starcage",
+      "count": 3
+    },
+    {
+      "name": "Plains",
+      "count": 3
+    },
+    {
+      "name": "Repurposing Bay",
+      "count": 3
+    },
+    {
+      "name": "Sacred Foundry",
+      "count": 1
+    },
+    {
+      "name": "Simulacrum Synthesizer",
+      "count": 4
+    },
+    {
+      "name": "Starting Town",
+      "count": 1
+    },
+    {
+      "name": "The Fire Crystal",
+      "count": 1
+    },
+    {
+      "name": "The Mind Stone",
+      "count": 4
+    },
+    {
+      "name": "Torpor Orb",
+      "count": 1
+    },
+    {
+      "name": "Unidentified Hovership",
+      "count": 1
+    },
+    {
+      "name": "United Battlefront",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Authority of the Consuls",
+      "count": 2
+    },
+    {
+      "name": "Crystal Barricade",
+      "count": 1
+    },
+    {
+      "name": "Day of Judgment",
+      "count": 3
+    },
+    {
+      "name": "Erode",
+      "count": 2
+    },
+    {
+      "name": "Negate",
+      "count": 2
+    },
+    {
+      "name": "Pinnacle Starcage",
+      "count": 1
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 1
+    },
+    {
+      "name": "Spell Snare",
+      "count": 2
+    },
+    {
+      "name": "Torpor Orb",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "ef962a56cbefc9a9",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 13,
+      "W": 22,
+      "R": 2
+    },
+    "sourceCounts": {
+      "U": 12,
+      "W": 16,
+      "C": 3,
+      "R": 1
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Castle Doom",
+        "count": 4
+      },
+      {
+        "name": "Floodfarm Verge",
+        "count": 4
+      },
+      {
+        "name": "Hallowed Fountain",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "United Battlefront"
+}

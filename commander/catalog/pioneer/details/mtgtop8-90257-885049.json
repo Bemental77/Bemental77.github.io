@@ -1,0 +1,183 @@
+{
+  "id": "mtgtop8-90257-885049",
+  "format": "pioneer",
+  "name": "Selesnya Angels",
+  "archetype": "Selesnya Angels",
+  "colors": [
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Archon of Emeria",
+    "Bishop of Wings",
+    "Brushland",
+    "Collected Company",
+    "Elspeth, Storm Slayer",
+    "Elvish Mystic",
+    "Enduring Innocence",
+    "Get Lost",
+    "Giada, Font of Hope",
+    "Hushwood Verge",
+    "Inspiring Overseer",
+    "Kayla's Reconstruction",
+    "Llanowar Elves",
+    "Metropolis Reformer",
+    "Plains",
+    "Razorverge Thicket",
+    "Resplendent Angel",
+    "Rest in Peace",
+    "Righteous Valkyrie",
+    "Seam Rip",
+    "Shapers' Sanctuary",
+    "Skyclave Apparition",
+    "Temple Garden"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90257&d=885049&f=PI",
+  "mainboard": [
+    {
+      "name": "Bishop of Wings",
+      "count": 4
+    },
+    {
+      "name": "Brushland",
+      "count": 4
+    },
+    {
+      "name": "Collected Company",
+      "count": 4
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 3
+    },
+    {
+      "name": "Enduring Innocence",
+      "count": 2
+    },
+    {
+      "name": "Giada, Font of Hope",
+      "count": 4
+    },
+    {
+      "name": "Hushwood Verge",
+      "count": 4
+    },
+    {
+      "name": "Inspiring Overseer",
+      "count": 1
+    },
+    {
+      "name": "Kayla's Reconstruction",
+      "count": 4
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 3
+    },
+    {
+      "name": "Plains",
+      "count": 7
+    },
+    {
+      "name": "Razorverge Thicket",
+      "count": 4
+    },
+    {
+      "name": "Resplendent Angel",
+      "count": 4
+    },
+    {
+      "name": "Righteous Valkyrie",
+      "count": 4
+    },
+    {
+      "name": "Skyclave Apparition",
+      "count": 4
+    },
+    {
+      "name": "Temple Garden",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Archon of Emeria",
+      "count": 2
+    },
+    {
+      "name": "Elspeth, Storm Slayer",
+      "count": 1
+    },
+    {
+      "name": "Get Lost",
+      "count": 2
+    },
+    {
+      "name": "Metropolis Reformer",
+      "count": 2
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 3
+    },
+    {
+      "name": "Seam Rip",
+      "count": 3
+    },
+    {
+      "name": "Shapers' Sanctuary",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "0e68e6bb19cb809d",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 49,
+      "G": 10
+    },
+    "sourceCounts": {
+      "G": 12,
+      "W": 19
+    },
+    "landCount": 23,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 7
+      },
+      {
+        "name": "Brushland",
+        "count": 4
+      },
+      {
+        "name": "Hushwood Verge",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 16,
+      "totalCardCount": 16,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Collected Company"
+}

@@ -1,0 +1,404 @@
+{
+  "id": "archidekt-4950721",
+  "format": "paupercommander",
+  "name": "Tormented Hero: PDH",
+  "archetype": "Tormented Hero: PDH",
+  "colors": [
+    "B",
+    "C"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abnormal Endurance",
+    "Alchemist's Gift",
+    "Aphotic Wisps",
+    "Armor of Shadows",
+    "Arms of Hadar",
+    "Ashnod's Intervention",
+    "Banewasp Affliction",
+    "Basilica Screecher",
+    "Bladebrand",
+    "Blood Pact",
+    "Blood Tithe",
+    "Bonder's Ornament",
+    "Boon of Erebos",
+    "Casting of Bones",
+    "Coat with Venom",
+    "Complete Disregard",
+    "Corrupt",
+    "Cruel Feeding",
+    "Crushing Disappointment",
+    "Dark Favor",
+    "Demon's Due",
+    "Demonic Gifts",
+    "Demonic Vigor",
+    "Disentomb",
+    "Ebony Charm",
+    "Epicure of Blood",
+    "Essence Infusion",
+    "Eternal Thirst",
+    "Fake Your Own Death",
+    "Feign Death",
+    "Fevered Strength",
+    "Grisly Transformation",
+    "Gruesome Deformity",
+    "Infernal Scarring",
+    "Kaya's Ghostform",
+    "Lash of Thorns",
+    "Marauding Blight-Priest",
+    "Midnight Charm",
+    "Mourning",
+    "Necromancer's Magemark",
+    "Night's Whisper",
+    "Nighthaze",
+    "Parasitic Impetus",
+    "Phyrexian Rager",
+    "Professor's Warning",
+    "Radiant Fountain",
+    "Read the Bones",
+    "Rouse",
+    "Rush of Vitality",
+    "Sadistic Glee",
+    "Scourgemark",
+    "Sign in Blood",
+    "Soul Channeling",
+    "Supernatural Stamina",
+    "Swamp",
+    "Tendrils of Corruption",
+    "Tormented Hero",
+    "Twisted Embrace",
+    "Undying Evil",
+    "Undying Malice",
+    "Unearth",
+    "Unhallowed Pact",
+    "Unholy Indenture",
+    "Unholy Strength",
+    "Unnatural Endurance",
+    "Vampiric Link",
+    "Vanquish the Weak",
+    "Virulent Swipe"
+  ],
+  "event": "Archidekt",
+  "date": "2024-08-10",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4950721",
+  "mainboard": [
+    {
+      "name": "Abnormal Endurance",
+      "count": 1
+    },
+    {
+      "name": "Alchemist's Gift",
+      "count": 1
+    },
+    {
+      "name": "Aphotic Wisps",
+      "count": 1
+    },
+    {
+      "name": "Armor of Shadows",
+      "count": 1
+    },
+    {
+      "name": "Arms of Hadar",
+      "count": 1
+    },
+    {
+      "name": "Ashnod's Intervention",
+      "count": 1
+    },
+    {
+      "name": "Banewasp Affliction",
+      "count": 1
+    },
+    {
+      "name": "Basilica Screecher",
+      "count": 1
+    },
+    {
+      "name": "Bladebrand",
+      "count": 1
+    },
+    {
+      "name": "Blood Pact",
+      "count": 1
+    },
+    {
+      "name": "Blood Tithe",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Boon of Erebos",
+      "count": 1
+    },
+    {
+      "name": "Casting of Bones",
+      "count": 1
+    },
+    {
+      "name": "Coat with Venom",
+      "count": 1
+    },
+    {
+      "name": "Complete Disregard",
+      "count": 1
+    },
+    {
+      "name": "Corrupt",
+      "count": 1
+    },
+    {
+      "name": "Cruel Feeding",
+      "count": 1
+    },
+    {
+      "name": "Crushing Disappointment",
+      "count": 1
+    },
+    {
+      "name": "Dark Favor",
+      "count": 1
+    },
+    {
+      "name": "Demon's Due",
+      "count": 1
+    },
+    {
+      "name": "Demonic Gifts",
+      "count": 1
+    },
+    {
+      "name": "Demonic Vigor",
+      "count": 1
+    },
+    {
+      "name": "Disentomb",
+      "count": 1
+    },
+    {
+      "name": "Ebony Charm",
+      "count": 1
+    },
+    {
+      "name": "Epicure of Blood",
+      "count": 1
+    },
+    {
+      "name": "Essence Infusion",
+      "count": 1
+    },
+    {
+      "name": "Eternal Thirst",
+      "count": 1
+    },
+    {
+      "name": "Fake Your Own Death",
+      "count": 1
+    },
+    {
+      "name": "Feign Death",
+      "count": 1
+    },
+    {
+      "name": "Fevered Strength",
+      "count": 1
+    },
+    {
+      "name": "Grisly Transformation",
+      "count": 1
+    },
+    {
+      "name": "Gruesome Deformity",
+      "count": 1
+    },
+    {
+      "name": "Infernal Scarring",
+      "count": 1
+    },
+    {
+      "name": "Kaya's Ghostform",
+      "count": 1
+    },
+    {
+      "name": "Lash of Thorns",
+      "count": 1
+    },
+    {
+      "name": "Marauding Blight-Priest",
+      "count": 1
+    },
+    {
+      "name": "Midnight Charm",
+      "count": 1
+    },
+    {
+      "name": "Mourning",
+      "count": 1
+    },
+    {
+      "name": "Necromancer's Magemark",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Nighthaze",
+      "count": 1
+    },
+    {
+      "name": "Parasitic Impetus",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Rager",
+      "count": 1
+    },
+    {
+      "name": "Professor's Warning",
+      "count": 1
+    },
+    {
+      "name": "Radiant Fountain",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Rouse",
+      "count": 1
+    },
+    {
+      "name": "Rush of Vitality",
+      "count": 1
+    },
+    {
+      "name": "Sadistic Glee",
+      "count": 1
+    },
+    {
+      "name": "Scourgemark",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Soul Channeling",
+      "count": 1
+    },
+    {
+      "name": "Supernatural Stamina",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 33
+    },
+    {
+      "name": "Tendrils of Corruption",
+      "count": 1
+    },
+    {
+      "name": "Twisted Embrace",
+      "count": 1
+    },
+    {
+      "name": "Undying Evil",
+      "count": 1
+    },
+    {
+      "name": "Undying Malice",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Unhallowed Pact",
+      "count": 1
+    },
+    {
+      "name": "Unholy Indenture",
+      "count": 1
+    },
+    {
+      "name": "Unholy Strength",
+      "count": 1
+    },
+    {
+      "name": "Unnatural Endurance",
+      "count": 1
+    },
+    {
+      "name": "Vampiric Link",
+      "count": 1
+    },
+    {
+      "name": "Vanquish the Weak",
+      "count": 1
+    },
+    {
+      "name": "Virulent Swipe",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Tormented Hero",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Osseous"
+  ],
+  "hash": "8745695f9c0a22f8",
+  "viewCount": 1953,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C"
+    ],
+    "pipCounts": {
+      "B": 66
+    },
+    "sourceCounts": {
+      "C": 1,
+      "B": 33
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 33
+      },
+      {
+        "name": "Radiant Fountain",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 67,
+      "totalCardCount": 67,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Corrupt"
+}

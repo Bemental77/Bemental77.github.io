@@ -1,0 +1,438 @@
+{
+  "id": "archidekt-7204320",
+  "format": "paupercommander",
+  "name": "Mystic Enforcer (Pauper)",
+  "archetype": "Mystic Enforcer (Pauper)",
+  "colors": [
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Airlift Chaplain",
+    "Alabaster Host Intercessor",
+    "Anurid Barkripper",
+    "Arcane Signet",
+    "Arctic Treeline",
+    "Avacyn's Pilgrim",
+    "Basking Capybara",
+    "Battlewise Aven",
+    "Brokers Hideout",
+    "Cabaretti Courtyard",
+    "Cathar Commando",
+    "Circle of the Land Druid",
+    "Command Tower",
+    "Commander's Sphere",
+    "Crawling Infestation",
+    "Eagles of the North",
+    "Evolution Charm",
+    "Evolving Wilds",
+    "Family Reunion",
+    "Far Wanderings",
+    "Flaming Fist",
+    "Flare of Faith",
+    "Forest",
+    "Gaea's Gift",
+    "Generous Ent",
+    "Generous Gift",
+    "Grapple with the Past",
+    "Kill Shot",
+    "Krosan Restorer",
+    "Late to Dinner",
+    "Loran's Escape",
+    "Mind Stone",
+    "Moldgraf Scavenger",
+    "Moment of Valor",
+    "Moment's Peace",
+    "Moorland Drifter",
+    "Mulch",
+    "Mystic Enforcer",
+    "Mystic Familiar",
+    "Mystic Visionary",
+    "Mystic Zealot",
+    "Nature's Lore",
+    "Nimble Mongoose",
+    "Nomad Decoy",
+    "Novice Inspector",
+    "Nurturing Bristleback",
+    "Opal Palace",
+    "Over the Edge",
+    "Plains",
+    "Prismatic Strands",
+    "Radiant Grove",
+    "Recommission",
+    "Return Triumphant",
+    "Revive the Shire",
+    "Rubblebelt Maverick",
+    "Safewright Quest",
+    "Sakura-Tribe Elder",
+    "Satyr Wayfinder",
+    "Seed of Hope",
+    "Shepherding Spirits",
+    "Slavering Branchsnapper",
+    "Soaring Sandwing",
+    "Springing Tiger",
+    "Swift Response",
+    "Tamiyo's Safekeeping",
+    "Tapping at the Window",
+    "Terramorphic Expanse",
+    "Thraben Inspector",
+    "Timberland Ancient",
+    "Wasteful Harvest",
+    "Werebear",
+    "Wilt",
+    "Your Temple Is Under Attack"
+  ],
+  "event": "Archidekt",
+  "date": "2025-05-22",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/7204320",
+  "mainboard": [
+    {
+      "name": "Airlift Chaplain",
+      "count": 1
+    },
+    {
+      "name": "Alabaster Host Intercessor",
+      "count": 1
+    },
+    {
+      "name": "Anurid Barkripper",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Arctic Treeline",
+      "count": 1
+    },
+    {
+      "name": "Avacyn's Pilgrim",
+      "count": 1
+    },
+    {
+      "name": "Basking Capybara",
+      "count": 1
+    },
+    {
+      "name": "Battlewise Aven",
+      "count": 1
+    },
+    {
+      "name": "Brokers Hideout",
+      "count": 1
+    },
+    {
+      "name": "Cabaretti Courtyard",
+      "count": 1
+    },
+    {
+      "name": "Cathar Commando",
+      "count": 1
+    },
+    {
+      "name": "Circle of the Land Druid",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Crawling Infestation",
+      "count": 1
+    },
+    {
+      "name": "Eagles of the North",
+      "count": 1
+    },
+    {
+      "name": "Evolution Charm",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Family Reunion",
+      "count": 1
+    },
+    {
+      "name": "Far Wanderings",
+      "count": 1
+    },
+    {
+      "name": "Flaming Fist",
+      "count": 1
+    },
+    {
+      "name": "Flare of Faith",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 17
+    },
+    {
+      "name": "Gaea's Gift",
+      "count": 1
+    },
+    {
+      "name": "Generous Ent",
+      "count": 1
+    },
+    {
+      "name": "Generous Gift",
+      "count": 1
+    },
+    {
+      "name": "Grapple with the Past",
+      "count": 1
+    },
+    {
+      "name": "Kill Shot",
+      "count": 1
+    },
+    {
+      "name": "Krosan Restorer",
+      "count": 1
+    },
+    {
+      "name": "Late to Dinner",
+      "count": 1
+    },
+    {
+      "name": "Loran's Escape",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Moldgraf Scavenger",
+      "count": 1
+    },
+    {
+      "name": "Moment of Valor",
+      "count": 1
+    },
+    {
+      "name": "Moment's Peace",
+      "count": 1
+    },
+    {
+      "name": "Moorland Drifter",
+      "count": 1
+    },
+    {
+      "name": "Mulch",
+      "count": 1
+    },
+    {
+      "name": "Mystic Familiar",
+      "count": 1
+    },
+    {
+      "name": "Mystic Visionary",
+      "count": 1
+    },
+    {
+      "name": "Mystic Zealot",
+      "count": 1
+    },
+    {
+      "name": "Nature's Lore",
+      "count": 1
+    },
+    {
+      "name": "Nimble Mongoose",
+      "count": 1
+    },
+    {
+      "name": "Nomad Decoy",
+      "count": 1
+    },
+    {
+      "name": "Novice Inspector",
+      "count": 1
+    },
+    {
+      "name": "Nurturing Bristleback",
+      "count": 1
+    },
+    {
+      "name": "Opal Palace",
+      "count": 1
+    },
+    {
+      "name": "Over the Edge",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 12
+    },
+    {
+      "name": "Prismatic Strands",
+      "count": 1
+    },
+    {
+      "name": "Radiant Grove",
+      "count": 1
+    },
+    {
+      "name": "Recommission",
+      "count": 1
+    },
+    {
+      "name": "Return Triumphant",
+      "count": 1
+    },
+    {
+      "name": "Revive the Shire",
+      "count": 1
+    },
+    {
+      "name": "Rubblebelt Maverick",
+      "count": 1
+    },
+    {
+      "name": "Safewright Quest",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Satyr Wayfinder",
+      "count": 1
+    },
+    {
+      "name": "Seed of Hope",
+      "count": 1
+    },
+    {
+      "name": "Shepherding Spirits",
+      "count": 1
+    },
+    {
+      "name": "Slavering Branchsnapper",
+      "count": 1
+    },
+    {
+      "name": "Soaring Sandwing",
+      "count": 1
+    },
+    {
+      "name": "Springing Tiger",
+      "count": 1
+    },
+    {
+      "name": "Swift Response",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Tapping at the Window",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 1
+    },
+    {
+      "name": "Timberland Ancient",
+      "count": 1
+    },
+    {
+      "name": "Wasteful Harvest",
+      "count": 1
+    },
+    {
+      "name": "Werebear",
+      "count": 1
+    },
+    {
+      "name": "Wilt",
+      "count": 1
+    },
+    {
+      "name": "Your Temple Is Under Attack",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Mystic Enforcer",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Budget",
+    "Casual",
+    "Graveyard",
+    "Self-Mill",
+    "by FograwNYAM"
+  ],
+  "hash": "534672884a725bdf",
+  "viewCount": 1177,
+  "manaProfile": {
+    "colors": [
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 30,
+      "G": 36
+    },
+    "sourceCounts": {
+      "G": 19,
+      "W": 14
+    },
+    "landCount": 37,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 17
+      },
+      {
+        "name": "Plains",
+        "count": 12
+      },
+      {
+        "name": "Arctic Treeline",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 72,
+      "totalCardCount": 72,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Nurturing Bristleback"
+}

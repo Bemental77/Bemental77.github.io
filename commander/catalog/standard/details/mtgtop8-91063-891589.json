@@ -1,0 +1,228 @@
+{
+  "id": "mtgtop8-91063-891589",
+  "format": "standard",
+  "name": "Azorius Aggro",
+  "archetype": "Azorius Aggro",
+  "colors": [
+    "C",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aang, Swift Savior",
+    "Abandoned Air Temple",
+    "Annul",
+    "Avatar's Wrath",
+    "Aven Interrupter",
+    "Bilbo's Gambit",
+    "Disdainful Stroke",
+    "Enduring Curiosity",
+    "Erode",
+    "Flashfreeze",
+    "Floodfarm Verge",
+    "Floodpits Drowner",
+    "Get Lost",
+    "Hallowed Fountain",
+    "High Noon",
+    "Island",
+    "Multiversal Passage",
+    "No More Lies",
+    "Petrified Hamlet",
+    "Plains",
+    "Pyrrhic Strike",
+    "Quantum Riddler",
+    "Rest in Peace",
+    "Restless Anchorage",
+    "Seam Rip",
+    "Skycoach Conductor",
+    "Spell Pierce",
+    "Spell Snare",
+    "Starting Town",
+    "Voice of Victory",
+    "Wan Shi Tong, Librarian"
+  ],
+  "event": "RCQ @ Blu's Cards & Collectables (Vilseck, Germany)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91063&d=891589&f=ST",
+  "mainboard": [
+    {
+      "name": "Aang, Swift Savior",
+      "count": 4
+    },
+    {
+      "name": "Abandoned Air Temple",
+      "count": 2
+    },
+    {
+      "name": "Aven Interrupter",
+      "count": 4
+    },
+    {
+      "name": "Bilbo's Gambit",
+      "count": 2
+    },
+    {
+      "name": "Enduring Curiosity",
+      "count": 2
+    },
+    {
+      "name": "Erode",
+      "count": 2
+    },
+    {
+      "name": "Floodfarm Verge",
+      "count": 4
+    },
+    {
+      "name": "Floodpits Drowner",
+      "count": 2
+    },
+    {
+      "name": "Get Lost",
+      "count": 2
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 4
+    },
+    {
+      "name": "High Noon",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 4
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 2
+    },
+    {
+      "name": "No More Lies",
+      "count": 2
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 4
+    },
+    {
+      "name": "Quantum Riddler",
+      "count": 2
+    },
+    {
+      "name": "Restless Anchorage",
+      "count": 1
+    },
+    {
+      "name": "Skycoach Conductor",
+      "count": 4
+    },
+    {
+      "name": "Spell Snare",
+      "count": 1
+    },
+    {
+      "name": "Starting Town",
+      "count": 3
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 1
+    },
+    {
+      "name": "Avatar's Wrath",
+      "count": 2
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 2
+    },
+    {
+      "name": "Flashfreeze",
+      "count": 2
+    },
+    {
+      "name": "Pyrrhic Strike",
+      "count": 1
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 2
+    },
+    {
+      "name": "Seam Rip",
+      "count": 2
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 2
+    },
+    {
+      "name": "Wan Shi Tong, Librarian",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "0cf39fa20d62eccd",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 28,
+      "U": 25
+    },
+    "sourceCounts": {
+      "W": 15,
+      "U": 13,
+      "C": 1
+    },
+    "landCount": 25,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Floodfarm Verge",
+        "count": 4
+      },
+      {
+        "name": "Hallowed Fountain",
+        "count": 4
+      },
+      {
+        "name": "Island",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Quantum Riddler"
+}

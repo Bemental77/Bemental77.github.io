@@ -1,0 +1,211 @@
+{
+  "id": "mtgtop8-90602-887835",
+  "format": "pioneer",
+  "name": "Lotus Field",
+  "archetype": "Lotus Field",
+  "colors": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrupt Decay",
+    "Aftermath Analyst",
+    "Arboreal Grazer",
+    "Arid Archway",
+    "Boseiju, Who Endures",
+    "Castle Garenbrig",
+    "Clarion Conqueror",
+    "Crumbling Vestige",
+    "Culling Ritual",
+    "Forest",
+    "Glasspool Mimic",
+    "Hedge Maze",
+    "Heritage Reclamation",
+    "Ipnu Rivulet",
+    "Lotus Field",
+    "Lumra, Bellow of the Woods",
+    "Otawara, Soaring City",
+    "Port of Karfell",
+    "Scapeshift",
+    "Spelunking",
+    "Starting Town",
+    "Stock Up",
+    "Sunken Citadel",
+    "Thassa's Oracle",
+    "The Wandering Minstrel",
+    "Thoughtseize",
+    "Underground Mortuary"
+  ],
+  "event": "MTGO RC Super Qualifier",
+  "date": "",
+  "placement": 11,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90602&d=887835&f=PI",
+  "mainboard": [
+    {
+      "name": "Aftermath Analyst",
+      "count": 3
+    },
+    {
+      "name": "Arboreal Grazer",
+      "count": 4
+    },
+    {
+      "name": "Arid Archway",
+      "count": 1
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 2
+    },
+    {
+      "name": "Castle Garenbrig",
+      "count": 2
+    },
+    {
+      "name": "Crumbling Vestige",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 2
+    },
+    {
+      "name": "Glasspool Mimic",
+      "count": 1
+    },
+    {
+      "name": "Hedge Maze",
+      "count": 2
+    },
+    {
+      "name": "Ipnu Rivulet",
+      "count": 1
+    },
+    {
+      "name": "Lotus Field",
+      "count": 4
+    },
+    {
+      "name": "Lumra, Bellow of the Woods",
+      "count": 4
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Port of Karfell",
+      "count": 4
+    },
+    {
+      "name": "Scapeshift",
+      "count": 4
+    },
+    {
+      "name": "Spelunking",
+      "count": 4
+    },
+    {
+      "name": "Starting Town",
+      "count": 4
+    },
+    {
+      "name": "Stock Up",
+      "count": 4
+    },
+    {
+      "name": "Sunken Citadel",
+      "count": 1
+    },
+    {
+      "name": "Thassa's Oracle",
+      "count": 1
+    },
+    {
+      "name": "The Wandering Minstrel",
+      "count": 4
+    },
+    {
+      "name": "Underground Mortuary",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrupt Decay",
+      "count": 3
+    },
+    {
+      "name": "Clarion Conqueror",
+      "count": 2
+    },
+    {
+      "name": "Culling Ritual",
+      "count": 4
+    },
+    {
+      "name": "Heritage Reclamation",
+      "count": 3
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 3
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "2c595cdc1b710976",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "G": 31,
+      "U": 11
+    },
+    "sourceCounts": {
+      "C": 2,
+      "G": 11,
+      "U": 8,
+      "B": 3
+    },
+    "landCount": 31,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Crumbling Vestige",
+        "count": 4
+      },
+      {
+        "name": "Lotus Field",
+        "count": 4
+      },
+      {
+        "name": "Port of Karfell",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lumra, Bellow of the Woods"
+}

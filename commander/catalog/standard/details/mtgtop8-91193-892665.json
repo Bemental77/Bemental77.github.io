@@ -1,0 +1,262 @@
+{
+  "id": "mtgtop8-91193-892665",
+  "format": "standard",
+  "name": "Uw(r) Artifacts",
+  "archetype": "Uw(r) Artifacts",
+  "colors": [
+    "C",
+    "R",
+    "U",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Authority of the Consuls",
+    "Braided Net",
+    "Candy Trail",
+    "Castle Doom",
+    "Clay-Fired Bricks",
+    "Cryogen Relic",
+    "Day of Judgment",
+    "Disdainful Stroke",
+    "Dusk Rose Reliquary",
+    "Floodfarm Verge",
+    "Hallowed Fountain",
+    "Hide on the Ceiling",
+    "Island",
+    "Meticulous Archive",
+    "Perilous Snare",
+    "Petrified Hamlet",
+    "Pinnacle Starcage",
+    "Plains",
+    "Repurposing Bay",
+    "Rest in Peace",
+    "Seam Rip",
+    "Simulacrum Synthesizer",
+    "Split Up",
+    "Spring-Loaded Sawblades",
+    "Starting Town",
+    "The Fire Crystal",
+    "The Irencrag",
+    "The Mind Stone",
+    "The Ooze",
+    "Three Steps Ahead",
+    "Thrór's Map",
+    "Torpor Orb",
+    "Unidentified Hovership",
+    "United Battlefront",
+    "Uthros, Titanic Godcore"
+  ],
+  "event": "RCQ @ Mox Boarding House (Portland, OR)",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91193&d=892665&f=ST",
+  "mainboard": [
+    {
+      "name": "Braided Net",
+      "count": 2
+    },
+    {
+      "name": "Candy Trail",
+      "count": 3
+    },
+    {
+      "name": "Castle Doom",
+      "count": 4
+    },
+    {
+      "name": "Clay-Fired Bricks",
+      "count": 2
+    },
+    {
+      "name": "Cryogen Relic",
+      "count": 4
+    },
+    {
+      "name": "Dusk Rose Reliquary",
+      "count": 4
+    },
+    {
+      "name": "Floodfarm Verge",
+      "count": 4
+    },
+    {
+      "name": "Hallowed Fountain",
+      "count": 4
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Meticulous Archive",
+      "count": 1
+    },
+    {
+      "name": "Perilous Snare",
+      "count": 4
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 1
+    },
+    {
+      "name": "Pinnacle Starcage",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 3
+    },
+    {
+      "name": "Repurposing Bay",
+      "count": 3
+    },
+    {
+      "name": "Simulacrum Synthesizer",
+      "count": 4
+    },
+    {
+      "name": "Spring-Loaded Sawblades",
+      "count": 1
+    },
+    {
+      "name": "Starting Town",
+      "count": 4
+    },
+    {
+      "name": "The Fire Crystal",
+      "count": 1
+    },
+    {
+      "name": "The Irencrag",
+      "count": 1
+    },
+    {
+      "name": "The Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Thrór's Map",
+      "count": 1
+    },
+    {
+      "name": "Torpor Orb",
+      "count": 1
+    },
+    {
+      "name": "Unidentified Hovership",
+      "count": 1
+    },
+    {
+      "name": "United Battlefront",
+      "count": 4
+    },
+    {
+      "name": "Uthros, Titanic Godcore",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Authority of the Consuls",
+      "count": 2
+    },
+    {
+      "name": "Day of Judgment",
+      "count": 1
+    },
+    {
+      "name": "Disdainful Stroke",
+      "count": 1
+    },
+    {
+      "name": "Hide on the Ceiling",
+      "count": 1
+    },
+    {
+      "name": "Pinnacle Starcage",
+      "count": 1
+    },
+    {
+      "name": "Rest in Peace",
+      "count": 1
+    },
+    {
+      "name": "Seam Rip",
+      "count": 2
+    },
+    {
+      "name": "Split Up",
+      "count": 1
+    },
+    {
+      "name": "Spring-Loaded Sawblades",
+      "count": 1
+    },
+    {
+      "name": "The Ooze",
+      "count": 1
+    },
+    {
+      "name": "Three Steps Ahead",
+      "count": 2
+    },
+    {
+      "name": "Torpor Orb",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "8d706db3f233eee7",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U",
+      "W"
+    ],
+    "pipCounts": {
+      "U": 13,
+      "W": 22,
+      "R": 2
+    },
+    "sourceCounts": {
+      "U": 12,
+      "W": 12,
+      "C": 1
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "U",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Castle Doom",
+        "count": 4
+      },
+      {
+        "name": "Floodfarm Verge",
+        "count": 4
+      },
+      {
+        "name": "Hallowed Fountain",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 26,
+      "totalCardCount": 26,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "United Battlefront"
+}

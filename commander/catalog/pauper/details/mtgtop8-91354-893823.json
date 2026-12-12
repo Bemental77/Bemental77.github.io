@@ -1,0 +1,172 @@
+{
+  "id": "mtgtop8-91354-893823",
+  "format": "pauper",
+  "name": "Red Deck Wins",
+  "archetype": "Red Deck Wins",
+  "colors": [
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Cast into the Fire",
+    "Chain Lightning",
+    "Clockwork Percussionist",
+    "Experimental Synthesizer",
+    "Fireblast",
+    "Galvanic Blast",
+    "Gingerbrute",
+    "Goblin Bushwhacker",
+    "Goblin Tomb Raider",
+    "Goldhound",
+    "Great Furnace",
+    "Inventor's Axe",
+    "Lightning Bolt",
+    "Mountain",
+    "Pyroblast",
+    "Reckless Lackey",
+    "Red Elemental Blast",
+    "Searing Blaze",
+    "Suplex",
+    "Tectonic Hazard",
+    "Voldaren Epicure",
+    "Wrenn's Resolve"
+  ],
+  "event": "TheSideralWolf - tournament series: #4 @ La Casa dei Giochi (Milan, Italy)",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91354&d=893823&f=PAU",
+  "mainboard": [
+    {
+      "name": "Chain Lightning",
+      "count": 1
+    },
+    {
+      "name": "Clockwork Percussionist",
+      "count": 4
+    },
+    {
+      "name": "Experimental Synthesizer",
+      "count": 4
+    },
+    {
+      "name": "Fireblast",
+      "count": 1
+    },
+    {
+      "name": "Galvanic Blast",
+      "count": 4
+    },
+    {
+      "name": "Gingerbrute",
+      "count": 4
+    },
+    {
+      "name": "Goblin Bushwhacker",
+      "count": 2
+    },
+    {
+      "name": "Goblin Tomb Raider",
+      "count": 4
+    },
+    {
+      "name": "Goldhound",
+      "count": 1
+    },
+    {
+      "name": "Great Furnace",
+      "count": 4
+    },
+    {
+      "name": "Inventor's Axe",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 14
+    },
+    {
+      "name": "Reckless Lackey",
+      "count": 4
+    },
+    {
+      "name": "Tectonic Hazard",
+      "count": 1
+    },
+    {
+      "name": "Voldaren Epicure",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Cast into the Fire",
+      "count": 2
+    },
+    {
+      "name": "Pyroblast",
+      "count": 2
+    },
+    {
+      "name": "Red Elemental Blast",
+      "count": 3
+    },
+    {
+      "name": "Searing Blaze",
+      "count": 2
+    },
+    {
+      "name": "Suplex",
+      "count": 2
+    },
+    {
+      "name": "Tectonic Hazard",
+      "count": 2
+    },
+    {
+      "name": "Wrenn's Resolve",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "7b2f1e9b1221995a",
+  "manaProfile": {
+    "colors": [
+      "R"
+    ],
+    "pipCounts": {
+      "R": 39
+    },
+    "sourceCounts": {
+      "R": 18
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 14
+      },
+      {
+        "name": "Great Furnace",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 16,
+      "totalCardCount": 16,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Fireblast"
+}

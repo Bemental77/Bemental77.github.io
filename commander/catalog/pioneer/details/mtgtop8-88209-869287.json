@@ -1,0 +1,174 @@
+{
+  "id": "mtgtop8-88209-869287",
+  "format": "pioneer",
+  "name": "Mono Black Aggro",
+  "archetype": "Mono Black Aggro",
+  "colors": [
+    "B",
+    "C"
+  ],
+  "mechanics": [],
+  "collections": [
+    "mono-color"
+  ],
+  "cardNames": [
+    "Bloodthirsty Conqueror",
+    "Corrupt",
+    "Damping Sphere",
+    "Deep-Cavern Bat",
+    "Demolition Field",
+    "Duress",
+    "Elegy Acolyte",
+    "End of the Hunt",
+    "Enduring Tenacity",
+    "Extinction Event",
+    "Fatal Push",
+    "Field of Ruin",
+    "Gifted Aetherborn",
+    "Go for the Throat",
+    "Graveyard Trespasser",
+    "Languish",
+    "Murderous Rider",
+    "Starscape Cleric",
+    "Swamp",
+    "Thoughtseize",
+    "Unlicensed Hearse"
+  ],
+  "event": "Online 23th @ Pioneer Spark!!",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=88209&d=869287&f=PI",
+  "mainboard": [
+    {
+      "name": "Bloodthirsty Conqueror",
+      "count": 4
+    },
+    {
+      "name": "Corrupt",
+      "count": 2
+    },
+    {
+      "name": "Deep-Cavern Bat",
+      "count": 4
+    },
+    {
+      "name": "Demolition Field",
+      "count": 1
+    },
+    {
+      "name": "Elegy Acolyte",
+      "count": 2
+    },
+    {
+      "name": "Enduring Tenacity",
+      "count": 4
+    },
+    {
+      "name": "Fatal Push",
+      "count": 4
+    },
+    {
+      "name": "Field of Ruin",
+      "count": 1
+    },
+    {
+      "name": "Gifted Aetherborn",
+      "count": 4
+    },
+    {
+      "name": "Graveyard Trespasser",
+      "count": 1
+    },
+    {
+      "name": "Murderous Rider",
+      "count": 3
+    },
+    {
+      "name": "Starscape Cleric",
+      "count": 4
+    },
+    {
+      "name": "Swamp",
+      "count": 22
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Damping Sphere",
+      "count": 2
+    },
+    {
+      "name": "Duress",
+      "count": 4
+    },
+    {
+      "name": "End of the Hunt",
+      "count": 1
+    },
+    {
+      "name": "Extinction Event",
+      "count": 2
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 2
+    },
+    {
+      "name": "Languish",
+      "count": 2
+    },
+    {
+      "name": "Unlicensed Hearse",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "3f2dcadf4f27026a",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C"
+    ],
+    "pipCounts": {
+      "B": 59
+    },
+    "sourceCounts": {
+      "C": 2,
+      "B": 22
+    },
+    "landCount": 24,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 22
+      },
+      {
+        "name": "Demolition Field",
+        "count": 1
+      },
+      {
+        "name": "Field of Ruin",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 14,
+      "totalCardCount": 14,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Corrupt"
+}

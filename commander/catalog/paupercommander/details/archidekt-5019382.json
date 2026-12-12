@@ -1,0 +1,398 @@
+{
+  "id": "archidekt-5019382",
+  "format": "paupercommander",
+  "name": "Mono-Black Zombies",
+  "archetype": "Mono-Black Zombies",
+  "colors": [
+    "B",
+    "C"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Accursed Marauder",
+    "Annihilating Glare",
+    "Another Chance",
+    "Arcane Signet",
+    "Bake into a Pie",
+    "Barren Moor",
+    "Blackcleave Goblin",
+    "Blood Fountain",
+    "Bone Shards",
+    "Bone Splinters",
+    "Breathe Your Last",
+    "Contagious Nim",
+    "Deadly Dispute",
+    "Death's Duet",
+    "Diregraf Scavenger",
+    "Discerning Taste",
+    "Extinguish the Light",
+    "Feed the Swarm",
+    "Festering Mummy",
+    "Fleshbag Marauder",
+    "Gavony Unhallowed",
+    "Gempalm Polluter",
+    "Ghoulcaller's Chant",
+    "Ghoulraiser",
+    "Go for the Throat",
+    "Gorex, the Tombshell",
+    "Gray Merchant of Asphodel",
+    "Gutless Ghoul",
+    "Haunted Fengraf",
+    "Herald of the Dreadhorde",
+    "Hobbling Zombie",
+    "Liliana's Elite",
+    "Lotleth Giant",
+    "Lurching Rotbeast",
+    "Miasmic Mummy",
+    "Mind Stone",
+    "Mindleech Ghoul",
+    "Mire Triton",
+    "Moaning Wall",
+    "Morkrut Behemoth",
+    "Murder",
+    "Necromancer's Assistant",
+    "Polluted Dead",
+    "Prismatic Lens",
+    "Raise the Draugr",
+    "Read the Bones",
+    "Return from Extinction",
+    "Rot-Tide Gargantua",
+    "Scourge Servant",
+    "Shambling Ghast",
+    "Shepherd of Rot",
+    "Siege Zombie",
+    "Spark Harvest",
+    "Spark Reaper",
+    "Swamp",
+    "Tattered Mummy",
+    "Thought Vessel",
+    "Tortured Existence",
+    "Toxic Nim",
+    "Unseal the Necropolis",
+    "Vengeful Dead",
+    "Village Rites",
+    "Viscera Dragger",
+    "Wight of Precinct Six",
+    "Witch's Cauldron",
+    "Writhing Necromass"
+  ],
+  "event": "Archidekt",
+  "date": "2026-04-08",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5019382",
+  "mainboard": [
+    {
+      "name": "Accursed Marauder",
+      "count": 1
+    },
+    {
+      "name": "Annihilating Glare",
+      "count": 1
+    },
+    {
+      "name": "Another Chance",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Bake into a Pie",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Blackcleave Goblin",
+      "count": 1
+    },
+    {
+      "name": "Blood Fountain",
+      "count": 1
+    },
+    {
+      "name": "Bone Shards",
+      "count": 1
+    },
+    {
+      "name": "Bone Splinters",
+      "count": 1
+    },
+    {
+      "name": "Breathe Your Last",
+      "count": 1
+    },
+    {
+      "name": "Contagious Nim",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Death's Duet",
+      "count": 1
+    },
+    {
+      "name": "Diregraf Scavenger",
+      "count": 1
+    },
+    {
+      "name": "Discerning Taste",
+      "count": 1
+    },
+    {
+      "name": "Extinguish the Light",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Festering Mummy",
+      "count": 1
+    },
+    {
+      "name": "Fleshbag Marauder",
+      "count": 1
+    },
+    {
+      "name": "Gavony Unhallowed",
+      "count": 1
+    },
+    {
+      "name": "Gempalm Polluter",
+      "count": 1
+    },
+    {
+      "name": "Ghoulcaller's Chant",
+      "count": 1
+    },
+    {
+      "name": "Ghoulraiser",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Gray Merchant of Asphodel",
+      "count": 1
+    },
+    {
+      "name": "Gutless Ghoul",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Herald of the Dreadhorde",
+      "count": 1
+    },
+    {
+      "name": "Hobbling Zombie",
+      "count": 1
+    },
+    {
+      "name": "Liliana's Elite",
+      "count": 1
+    },
+    {
+      "name": "Lotleth Giant",
+      "count": 1
+    },
+    {
+      "name": "Lurching Rotbeast",
+      "count": 1
+    },
+    {
+      "name": "Miasmic Mummy",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mindleech Ghoul",
+      "count": 1
+    },
+    {
+      "name": "Mire Triton",
+      "count": 1
+    },
+    {
+      "name": "Moaning Wall",
+      "count": 1
+    },
+    {
+      "name": "Morkrut Behemoth",
+      "count": 1
+    },
+    {
+      "name": "Murder",
+      "count": 1
+    },
+    {
+      "name": "Necromancer's Assistant",
+      "count": 1
+    },
+    {
+      "name": "Polluted Dead",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Lens",
+      "count": 1
+    },
+    {
+      "name": "Raise the Draugr",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Return from Extinction",
+      "count": 1
+    },
+    {
+      "name": "Rot-Tide Gargantua",
+      "count": 1
+    },
+    {
+      "name": "Scourge Servant",
+      "count": 1
+    },
+    {
+      "name": "Shambling Ghast",
+      "count": 1
+    },
+    {
+      "name": "Shepherd of Rot",
+      "count": 1
+    },
+    {
+      "name": "Siege Zombie",
+      "count": 1
+    },
+    {
+      "name": "Spark Harvest",
+      "count": 1
+    },
+    {
+      "name": "Spark Reaper",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 35
+    },
+    {
+      "name": "Tattered Mummy",
+      "count": 1
+    },
+    {
+      "name": "Thought Vessel",
+      "count": 1
+    },
+    {
+      "name": "Tortured Existence",
+      "count": 1
+    },
+    {
+      "name": "Toxic Nim",
+      "count": 1
+    },
+    {
+      "name": "Unseal the Necropolis",
+      "count": 1
+    },
+    {
+      "name": "Vengeful Dead",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Viscera Dragger",
+      "count": 1
+    },
+    {
+      "name": "Wight of Precinct Six",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cauldron",
+      "count": 1
+    },
+    {
+      "name": "Writhing Necromass",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Gorex, the Tombshell",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by RedTickBeer"
+  ],
+  "hash": "f8a7b0988f31064e",
+  "viewCount": 1536,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C"
+    ],
+    "pipCounts": {
+      "B": 66
+    },
+    "sourceCounts": {
+      "B": 36,
+      "C": 1
+    },
+    "landCount": 37,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 35
+      },
+      {
+        "name": "Barren Moor",
+        "count": 1
+      },
+      {
+        "name": "Haunted Fengraf",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 65,
+      "totalCardCount": 65,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Lotleth Giant"
+}

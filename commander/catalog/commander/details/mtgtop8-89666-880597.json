@@ -1,0 +1,569 @@
+{
+  "id": "mtgtop8-89666-880597",
+  "format": "commander",
+  "name": "Yuriko, the Tiger's Shadow",
+  "archetype": "Yuriko, the Tiger's Shadow",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Agadeem's Awakening",
+    "Ancient Tomb",
+    "Bloodstained Mire",
+    "Boggart Trawler",
+    "Brainstorm",
+    "Changeling Outcast",
+    "Chrome Mox",
+    "City of Brass",
+    "Command Tower",
+    "Commandeer",
+    "Contagion",
+    "Crippling Fear",
+    "Cursed Totem",
+    "Dark Ritual",
+    "Deadly Rollick",
+    "Demonic Consultation",
+    "Demonic Tutor",
+    "Dismember",
+    "Doomsday",
+    "Emrakul, the Promised End",
+    "Faerie Seer",
+    "Fell the Profane",
+    "Fierce Guardianship",
+    "Flare of Denial",
+    "Flare of Malice",
+    "Flooded Strand",
+    "Flusterstorm",
+    "Force of Despair",
+    "Force of Negation",
+    "Force of Will",
+    "Fourth Bridge Prowler",
+    "Gemstone Caverns",
+    "Gitaxian Probe",
+    "Grafdigger's Cage",
+    "Gran-Gran",
+    "Grief",
+    "Harrier Strix",
+    "Hydroelectric Specimen",
+    "Imperial Seal",
+    "Ingenious Infiltrator",
+    "Irma, Part-Time Mutant",
+    "Island",
+    "Kaito, Bane of Nightmares",
+    "Lim-Dûl's Vault",
+    "Lotus Petal",
+    "Mana Confluence",
+    "Mana Vault",
+    "Marsh Flats",
+    "Mausoleum Wanderer",
+    "Mental Misstep",
+    "Mindbreak Trap",
+    "Misdirection",
+    "Mistblade Shinobi",
+    "Misty Rainforest",
+    "Mockingbird",
+    "Moon-Circuit Hacker",
+    "Morphic Pool",
+    "Mothdust Changeling",
+    "Mox Amber",
+    "Mox Diamond",
+    "Multiversal Passage",
+    "Mystic Remora",
+    "Mystical Tutor",
+    "Nashi, Moon Sage's Scion",
+    "Network Disruptor",
+    "Null Rod",
+    "Opposition Agent",
+    "Orcish Bowmasters",
+    "Ornithopter",
+    "Otawara, Soaring City",
+    "Pact of Negation",
+    "Polluted Delta",
+    "Prismatic Vista",
+    "Prosperous Thief",
+    "Rhystic Study",
+    "Roaming Throne",
+    "Sakashima's Student",
+    "Scalding Tarn",
+    "Scheming Symmetry",
+    "Sea Gate Restoration",
+    "Silver-Fur Master",
+    "Sink into Stupor",
+    "Snuff Out",
+    "Sol Ring",
+    "Splinter, Hamato Yoshi",
+    "Street Wraith",
+    "Submerge",
+    "Subtlety",
+    "Swamp",
+    "Tainted Pact",
+    "Thassa's Oracle",
+    "Thousand-Faced Shadow",
+    "Undercity Sewers",
+    "Underground River",
+    "Underground Sea",
+    "Vampiric Tutor",
+    "Verdant Catacombs",
+    "Watery Grave",
+    "Wingcrafter",
+    "Yuriko, the Tiger's Shadow"
+  ],
+  "event": "3. Path to Exile National & European Qualifier @ Germany",
+  "date": "",
+  "placement": 9,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=89666&d=880597&f=cEDH",
+  "mainboard": [
+    {
+      "name": "Agadeem's Awakening",
+      "count": 1
+    },
+    {
+      "name": "Ancient Tomb",
+      "count": 1
+    },
+    {
+      "name": "Bloodstained Mire",
+      "count": 1
+    },
+    {
+      "name": "Boggart Trawler",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Changeling Outcast",
+      "count": 1
+    },
+    {
+      "name": "Chrome Mox",
+      "count": 1
+    },
+    {
+      "name": "City of Brass",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commandeer",
+      "count": 1
+    },
+    {
+      "name": "Contagion",
+      "count": 1
+    },
+    {
+      "name": "Crippling Fear",
+      "count": 1
+    },
+    {
+      "name": "Cursed Totem",
+      "count": 1
+    },
+    {
+      "name": "Dark Ritual",
+      "count": 1
+    },
+    {
+      "name": "Deadly Rollick",
+      "count": 1
+    },
+    {
+      "name": "Demonic Consultation",
+      "count": 1
+    },
+    {
+      "name": "Demonic Tutor",
+      "count": 1
+    },
+    {
+      "name": "Dismember",
+      "count": 1
+    },
+    {
+      "name": "Doomsday",
+      "count": 1
+    },
+    {
+      "name": "Emrakul, the Promised End",
+      "count": 1
+    },
+    {
+      "name": "Faerie Seer",
+      "count": 1
+    },
+    {
+      "name": "Fell the Profane",
+      "count": 1
+    },
+    {
+      "name": "Fierce Guardianship",
+      "count": 1
+    },
+    {
+      "name": "Flare of Denial",
+      "count": 1
+    },
+    {
+      "name": "Flare of Malice",
+      "count": 1
+    },
+    {
+      "name": "Flooded Strand",
+      "count": 1
+    },
+    {
+      "name": "Flusterstorm",
+      "count": 1
+    },
+    {
+      "name": "Force of Despair",
+      "count": 1
+    },
+    {
+      "name": "Force of Negation",
+      "count": 1
+    },
+    {
+      "name": "Force of Will",
+      "count": 1
+    },
+    {
+      "name": "Fourth Bridge Prowler",
+      "count": 1
+    },
+    {
+      "name": "Gemstone Caverns",
+      "count": 1
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Grafdigger's Cage",
+      "count": 1
+    },
+    {
+      "name": "Gran-Gran",
+      "count": 1
+    },
+    {
+      "name": "Grief",
+      "count": 1
+    },
+    {
+      "name": "Harrier Strix",
+      "count": 1
+    },
+    {
+      "name": "Hydroelectric Specimen",
+      "count": 1
+    },
+    {
+      "name": "Imperial Seal",
+      "count": 1
+    },
+    {
+      "name": "Ingenious Infiltrator",
+      "count": 1
+    },
+    {
+      "name": "Irma, Part-Time Mutant",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Kaito, Bane of Nightmares",
+      "count": 1
+    },
+    {
+      "name": "Lim-Dûl's Vault",
+      "count": 1
+    },
+    {
+      "name": "Lotus Petal",
+      "count": 1
+    },
+    {
+      "name": "Mana Confluence",
+      "count": 1
+    },
+    {
+      "name": "Mana Vault",
+      "count": 1
+    },
+    {
+      "name": "Marsh Flats",
+      "count": 1
+    },
+    {
+      "name": "Mausoleum Wanderer",
+      "count": 1
+    },
+    {
+      "name": "Mental Misstep",
+      "count": 1
+    },
+    {
+      "name": "Mindbreak Trap",
+      "count": 1
+    },
+    {
+      "name": "Misdirection",
+      "count": 1
+    },
+    {
+      "name": "Mistblade Shinobi",
+      "count": 1
+    },
+    {
+      "name": "Misty Rainforest",
+      "count": 1
+    },
+    {
+      "name": "Mockingbird",
+      "count": 1
+    },
+    {
+      "name": "Moon-Circuit Hacker",
+      "count": 1
+    },
+    {
+      "name": "Morphic Pool",
+      "count": 1
+    },
+    {
+      "name": "Mothdust Changeling",
+      "count": 1
+    },
+    {
+      "name": "Mox Amber",
+      "count": 1
+    },
+    {
+      "name": "Mox Diamond",
+      "count": 1
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 1
+    },
+    {
+      "name": "Mystic Remora",
+      "count": 1
+    },
+    {
+      "name": "Mystical Tutor",
+      "count": 1
+    },
+    {
+      "name": "Nashi, Moon Sage's Scion",
+      "count": 1
+    },
+    {
+      "name": "Network Disruptor",
+      "count": 1
+    },
+    {
+      "name": "Null Rod",
+      "count": 1
+    },
+    {
+      "name": "Opposition Agent",
+      "count": 1
+    },
+    {
+      "name": "Orcish Bowmasters",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter",
+      "count": 1
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "count": 1
+    },
+    {
+      "name": "Pact of Negation",
+      "count": 1
+    },
+    {
+      "name": "Polluted Delta",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Vista",
+      "count": 1
+    },
+    {
+      "name": "Prosperous Thief",
+      "count": 1
+    },
+    {
+      "name": "Rhystic Study",
+      "count": 1
+    },
+    {
+      "name": "Roaming Throne",
+      "count": 1
+    },
+    {
+      "name": "Sakashima's Student",
+      "count": 1
+    },
+    {
+      "name": "Scalding Tarn",
+      "count": 1
+    },
+    {
+      "name": "Scheming Symmetry",
+      "count": 1
+    },
+    {
+      "name": "Sea Gate Restoration",
+      "count": 1
+    },
+    {
+      "name": "Silver-Fur Master",
+      "count": 1
+    },
+    {
+      "name": "Sink into Stupor",
+      "count": 1
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Splinter, Hamato Yoshi",
+      "count": 1
+    },
+    {
+      "name": "Street Wraith",
+      "count": 1
+    },
+    {
+      "name": "Submerge",
+      "count": 1
+    },
+    {
+      "name": "Subtlety",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Tainted Pact",
+      "count": 1
+    },
+    {
+      "name": "Thassa's Oracle",
+      "count": 1
+    },
+    {
+      "name": "Thousand-Faced Shadow",
+      "count": 1
+    },
+    {
+      "name": "Undercity Sewers",
+      "count": 1
+    },
+    {
+      "name": "Underground River",
+      "count": 1
+    },
+    {
+      "name": "Underground Sea",
+      "count": 1
+    },
+    {
+      "name": "Vampiric Tutor",
+      "count": 1
+    },
+    {
+      "name": "Verdant Catacombs",
+      "count": 1
+    },
+    {
+      "name": "Watery Grave",
+      "count": 1
+    },
+    {
+      "name": "Wingcrafter",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Yuriko, the Tiger's Shadow",
+      "count": 1
+    }
+  ],
+  "tags": [],
+  "hash": "a34889f0d0b734d4",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "B": 43,
+      "U": 50
+    },
+    "sourceCounts": {
+      "C": 1,
+      "U": 6,
+      "B": 5
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 1
+      },
+      {
+        "name": "Bloodstained Mire",
+        "count": 1
+      },
+      {
+        "name": "City of Brass",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 99,
+      "totalCardCount": 99,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Emrakul, the Promised End"
+}

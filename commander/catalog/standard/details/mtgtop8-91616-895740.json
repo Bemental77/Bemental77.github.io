@@ -1,0 +1,261 @@
+{
+  "id": "mtgtop8-91616-895740",
+  "format": "standard",
+  "name": "Omniscience Combo",
+  "archetype": "Omniscience Combo",
+  "colors": [
+    "G",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Abrade",
+    "Ashling, Rekindled",
+    "Breeding Pool",
+    "Cavern of Souls",
+    "Dracogenesis",
+    "Dreamroot Cascade",
+    "Forest",
+    "Formidable Speaker",
+    "Heritage Reclamation",
+    "Ill-Timed Explosion",
+    "Impractical Joke",
+    "Into the Flood Maw",
+    "Kavaron, Memorial World",
+    "Kona, Rescue Beastie",
+    "Lost in the Maze",
+    "Marang River Regent",
+    "Multiversal Passage",
+    "North Wind Avatar",
+    "Omni-Changeling",
+    "Omniscience",
+    "Origin of Metalbending",
+    "Pyroclasm",
+    "Soul-Guide Lantern",
+    "Spell Pierce",
+    "Spider-Sense",
+    "Spirebluff Canal",
+    "Starting Town",
+    "Steam Vents",
+    "Stock Up",
+    "Stomping Ground",
+    "Terror of the Peaks",
+    "Uthros, Titanic Godcore",
+    "Voice of Victory",
+    "Winternight Stories"
+  ],
+  "event": "2-Slot RCQ - Free-Entry @ Millennium Games (Rochester, NY)",
+  "date": "2026-10-03",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91616&d=895740&f=ST",
+  "mainboard": [
+    {
+      "name": "Ashling, Rekindled",
+      "count": 4
+    },
+    {
+      "name": "Breeding Pool",
+      "count": 1
+    },
+    {
+      "name": "Cavern of Souls",
+      "count": 4
+    },
+    {
+      "name": "Dreamroot Cascade",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 1
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 4
+    },
+    {
+      "name": "Ill-Timed Explosion",
+      "count": 1
+    },
+    {
+      "name": "Impractical Joke",
+      "count": 2
+    },
+    {
+      "name": "Into the Flood Maw",
+      "count": 1
+    },
+    {
+      "name": "Kavaron, Memorial World",
+      "count": 4
+    },
+    {
+      "name": "Kona, Rescue Beastie",
+      "count": 4
+    },
+    {
+      "name": "Marang River Regent",
+      "count": 3
+    },
+    {
+      "name": "Multiversal Passage",
+      "count": 2
+    },
+    {
+      "name": "North Wind Avatar",
+      "count": 3
+    },
+    {
+      "name": "Omniscience",
+      "count": 4
+    },
+    {
+      "name": "Pyroclasm",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Spider-Sense",
+      "count": 1
+    },
+    {
+      "name": "Spirebluff Canal",
+      "count": 2
+    },
+    {
+      "name": "Starting Town",
+      "count": 3
+    },
+    {
+      "name": "Steam Vents",
+      "count": 2
+    },
+    {
+      "name": "Stock Up",
+      "count": 3
+    },
+    {
+      "name": "Stomping Ground",
+      "count": 2
+    },
+    {
+      "name": "Uthros, Titanic Godcore",
+      "count": 4
+    },
+    {
+      "name": "Winternight Stories",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrade",
+      "count": 2
+    },
+    {
+      "name": "Dracogenesis",
+      "count": 1
+    },
+    {
+      "name": "Heritage Reclamation",
+      "count": 1
+    },
+    {
+      "name": "Ill-Timed Explosion",
+      "count": 1
+    },
+    {
+      "name": "Lost in the Maze",
+      "count": 1
+    },
+    {
+      "name": "Marang River Regent",
+      "count": 1
+    },
+    {
+      "name": "Omni-Changeling",
+      "count": 1
+    },
+    {
+      "name": "Origin of Metalbending",
+      "count": 1
+    },
+    {
+      "name": "Pyroclasm",
+      "count": 1
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 1
+    },
+    {
+      "name": "Spider-Sense",
+      "count": 1
+    },
+    {
+      "name": "Terror of the Peaks",
+      "count": 1
+    },
+    {
+      "name": "Voice of Victory",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "944b9bb3201b043a",
+  "manaProfile": {
+    "colors": [
+      "G",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "R": 11,
+      "G": 8,
+      "U": 33
+    },
+    "sourceCounts": {
+      "G": 5,
+      "U": 10,
+      "R": 10
+    },
+    "landCount": 26,
+    "predominantColors": [
+      "U",
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Cavern of Souls",
+        "count": 4
+      },
+      {
+        "name": "Kavaron, Memorial World",
+        "count": 4
+      },
+      {
+        "name": "Uthros, Titanic Godcore",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 25,
+      "totalCardCount": 25,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Omniscience"
+}

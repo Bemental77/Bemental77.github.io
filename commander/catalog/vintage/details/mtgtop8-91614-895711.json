@@ -1,0 +1,176 @@
+{
+  "id": "mtgtop8-91614-895711",
+  "format": "vintage",
+  "name": "Phyrexian Dreadnought",
+  "archetype": "Phyrexian Dreadnought",
+  "colors": [
+    "C"
+  ],
+  "mechanics": [],
+  "collections": [
+    "last-20-events"
+  ],
+  "cardNames": [
+    "Ancient Tomb",
+    "City of Traitors",
+    "Crucible of Worlds",
+    "Eater of Days",
+    "Grafdigger's Cage",
+    "Karakas",
+    "Karn, Argent Defender",
+    "Mana Crypt",
+    "Mishra's Workshop",
+    "Null Rod",
+    "Patchwork Automaton",
+    "Petrified Hamlet",
+    "Phyrexian Dreadnought",
+    "Phyrexian Revoker",
+    "Scrawling Crawler",
+    "Sol Ring",
+    "Stonecoil Serpent",
+    "Strip Mine",
+    "Torpor Orb",
+    "Urborg, Tomb of Yawgmoth",
+    "Urza's Saga",
+    "Wasteland"
+  ],
+  "event": "MTGO Challenge 16",
+  "date": "2026-10-04",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91614&d=895711&f=VI",
+  "mainboard": [
+    {
+      "name": "Ancient Tomb",
+      "count": 4
+    },
+    {
+      "name": "City of Traitors",
+      "count": 4
+    },
+    {
+      "name": "Crucible of Worlds",
+      "count": 4
+    },
+    {
+      "name": "Eater of Days",
+      "count": 4
+    },
+    {
+      "name": "Karn, Argent Defender",
+      "count": 4
+    },
+    {
+      "name": "Mana Crypt",
+      "count": 1
+    },
+    {
+      "name": "Mishra's Workshop",
+      "count": 4
+    },
+    {
+      "name": "Null Rod",
+      "count": 4
+    },
+    {
+      "name": "Patchwork Automaton",
+      "count": 4
+    },
+    {
+      "name": "Phyrexian Dreadnought",
+      "count": 4
+    },
+    {
+      "name": "Phyrexian Revoker",
+      "count": 4
+    },
+    {
+      "name": "Scrawling Crawler",
+      "count": 4
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1
+    },
+    {
+      "name": "Stonecoil Serpent",
+      "count": 4
+    },
+    {
+      "name": "Strip Mine",
+      "count": 1
+    },
+    {
+      "name": "Torpor Orb",
+      "count": 4
+    },
+    {
+      "name": "Urza's Saga",
+      "count": 1
+    },
+    {
+      "name": "Wasteland",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Grafdigger's Cage",
+      "count": 4
+    },
+    {
+      "name": "Karakas",
+      "count": 3
+    },
+    {
+      "name": "Petrified Hamlet",
+      "count": 4
+    },
+    {
+      "name": "Urborg, Tomb of Yawgmoth",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "a304492cab7127a8",
+  "manaProfile": {
+    "colors": [
+      "C"
+    ],
+    "pipCounts": {},
+    "sourceCounts": {
+      "C": 18
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "C"
+    ],
+    "predominantLands": [
+      {
+        "name": "Ancient Tomb",
+        "count": 4
+      },
+      {
+        "name": "City of Traitors",
+        "count": 4
+      },
+      {
+        "name": "Mishra's Workshop",
+        "count": 4
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 17,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [
+        "Mana Crypt"
+      ],
+      "complete": false
+    }
+  },
+  "artCard": "Eater of Days"
+}

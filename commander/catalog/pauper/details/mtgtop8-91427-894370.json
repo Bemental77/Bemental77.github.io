@@ -1,0 +1,139 @@
+{
+  "id": "mtgtop8-91427-894370",
+  "format": "pauper",
+  "name": "Burn",
+  "archetype": "Burn",
+  "colors": [
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Cast into the Fire",
+    "Chain Lightning",
+    "Clockwork Percussionist",
+    "Curse of the Pierced Heart",
+    "Fireblast",
+    "Flame Rift",
+    "Lava Spike",
+    "Lightning Bolt",
+    "Mountain",
+    "Needle Drop",
+    "Rift Bolt",
+    "Searing Blaze",
+    "Skewer the Critics",
+    "Soul-Guide Lantern",
+    "Tectonic Hazard",
+    "Vandalblast",
+    "Voldaren Epicure"
+  ],
+  "event": "MTGO Challenge 32",
+  "date": "",
+  "placement": 14,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91427&d=894370&f=PAU",
+  "mainboard": [
+    {
+      "name": "Chain Lightning",
+      "count": 4
+    },
+    {
+      "name": "Clockwork Percussionist",
+      "count": 4
+    },
+    {
+      "name": "Curse of the Pierced Heart",
+      "count": 4
+    },
+    {
+      "name": "Fireblast",
+      "count": 4
+    },
+    {
+      "name": "Flame Rift",
+      "count": 2
+    },
+    {
+      "name": "Lava Spike",
+      "count": 4
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Mountain",
+      "count": 18
+    },
+    {
+      "name": "Needle Drop",
+      "count": 4
+    },
+    {
+      "name": "Rift Bolt",
+      "count": 4
+    },
+    {
+      "name": "Skewer the Critics",
+      "count": 4
+    },
+    {
+      "name": "Voldaren Epicure",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Cast into the Fire",
+      "count": 2
+    },
+    {
+      "name": "Searing Blaze",
+      "count": 3
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "count": 4
+    },
+    {
+      "name": "Tectonic Hazard",
+      "count": 2
+    },
+    {
+      "name": "Vandalblast",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [],
+  "hash": "efd169b8689f199f",
+  "manaProfile": {
+    "colors": [
+      "R"
+    ],
+    "pipCounts": {
+      "R": 46
+    },
+    "sourceCounts": {
+      "R": 18
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "R"
+    ],
+    "predominantLands": [
+      {
+        "name": "Mountain",
+        "count": 18
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 12,
+      "totalCardCount": 12,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Fireblast"
+}

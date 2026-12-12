@@ -1,0 +1,429 @@
+{
+  "id": "archidekt-3243589",
+  "format": "paupercommander",
+  "name": "Dina PAUPER",
+  "archetype": "Dina PAUPER",
+  "colors": [
+    "B",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Banehound",
+    "Blood Glutton",
+    "Blood Researcher",
+    "Boot Nipper",
+    "Child of Night",
+    "Command Tower",
+    "Commander's Sphere",
+    "Copper Myr",
+    "Creeping Bloodsucker",
+    "Crushing Disappointment",
+    "Daggerdrome Imp",
+    "Deathgreeter",
+    "Desperate Farmer",
+    "Dina, Soul Steeper",
+    "Dogged Pursuit",
+    "Druid of the Cowl",
+    "Elves of Deep Shadow",
+    "Elvish Mystic",
+    "Epicure of Blood",
+    "Essence Warden",
+    "Feed the Swarm",
+    "Filigree Familiar",
+    "Flensermite",
+    "Fleshbag Marauder",
+    "Fog",
+    "Forest",
+    "Fyndhorn Elves",
+    "Ghastly Gloomhunter",
+    "Gift of Paradise",
+    "Grazing Gladehart",
+    "Infuse with Vitality",
+    "Jungle Hollow",
+    "Kazandu Nectarpot",
+    "Koma's Faithful",
+    "Llanowar Elves",
+    "Lull",
+    "Marauding Blight-Priest",
+    "Markov Patrician",
+    "Mold Folk",
+    "Moldering Karok",
+    "Murder",
+    "Night's Whisper",
+    "Overwhelming Remorse",
+    "Pest Summoning",
+    "Pristine Talisman",
+    "Professor's Warning",
+    "Read the Bones",
+    "Reckoner's Bargain",
+    "Root Snare",
+    "Rush of Vitality",
+    "Sakura-Tribe Elder",
+    "Scrounger of Souls",
+    "Servant of Tymaret",
+    "Sign in Blood",
+    "Social Climber",
+    "Spark Harvest",
+    "Specter of the Fens",
+    "Spore Frog",
+    "Springbloom Druid",
+    "Supernatural Stamina",
+    "Swamp",
+    "Syphon Mind",
+    "Tamiyo's Safekeeping",
+    "Thirsting Shade",
+    "Tragic Slip",
+    "Vault Skirge",
+    "Vermin Gorger",
+    "Vicious Rumors",
+    "Village Rites",
+    "Wirewood Elf",
+    "Witherbloom Campus",
+    "Witherbloom Pledgemage"
+  ],
+  "event": "Archidekt",
+  "date": "2024-04-24",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/3243589",
+  "mainboard": [
+    {
+      "name": "Banehound",
+      "count": 1
+    },
+    {
+      "name": "Blood Glutton",
+      "count": 1
+    },
+    {
+      "name": "Blood Researcher",
+      "count": 1
+    },
+    {
+      "name": "Boot Nipper",
+      "count": 1
+    },
+    {
+      "name": "Child of Night",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Copper Myr",
+      "count": 1
+    },
+    {
+      "name": "Creeping Bloodsucker",
+      "count": 1
+    },
+    {
+      "name": "Crushing Disappointment",
+      "count": 1
+    },
+    {
+      "name": "Daggerdrome Imp",
+      "count": 1
+    },
+    {
+      "name": "Deathgreeter",
+      "count": 1
+    },
+    {
+      "name": "Desperate Farmer",
+      "count": 1
+    },
+    {
+      "name": "Dogged Pursuit",
+      "count": 1
+    },
+    {
+      "name": "Druid of the Cowl",
+      "count": 1
+    },
+    {
+      "name": "Elves of Deep Shadow",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 1
+    },
+    {
+      "name": "Epicure of Blood",
+      "count": 1
+    },
+    {
+      "name": "Essence Warden",
+      "count": 1
+    },
+    {
+      "name": "Feed the Swarm",
+      "count": 1
+    },
+    {
+      "name": "Filigree Familiar",
+      "count": 1
+    },
+    {
+      "name": "Flensermite",
+      "count": 1
+    },
+    {
+      "name": "Fleshbag Marauder",
+      "count": 1
+    },
+    {
+      "name": "Fog",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 12
+    },
+    {
+      "name": "Fyndhorn Elves",
+      "count": 1
+    },
+    {
+      "name": "Ghastly Gloomhunter",
+      "count": 1
+    },
+    {
+      "name": "Gift of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Grazing Gladehart",
+      "count": 1
+    },
+    {
+      "name": "Infuse with Vitality",
+      "count": 1
+    },
+    {
+      "name": "Jungle Hollow",
+      "count": 1
+    },
+    {
+      "name": "Kazandu Nectarpot",
+      "count": 1
+    },
+    {
+      "name": "Koma's Faithful",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Lull",
+      "count": 1
+    },
+    {
+      "name": "Marauding Blight-Priest",
+      "count": 1
+    },
+    {
+      "name": "Markov Patrician",
+      "count": 1
+    },
+    {
+      "name": "Mold Folk",
+      "count": 1
+    },
+    {
+      "name": "Moldering Karok",
+      "count": 1
+    },
+    {
+      "name": "Murder",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Overwhelming Remorse",
+      "count": 1
+    },
+    {
+      "name": "Pest Summoning",
+      "count": 1
+    },
+    {
+      "name": "Pristine Talisman",
+      "count": 1
+    },
+    {
+      "name": "Professor's Warning",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 1
+    },
+    {
+      "name": "Root Snare",
+      "count": 1
+    },
+    {
+      "name": "Rush of Vitality",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Scrounger of Souls",
+      "count": 1
+    },
+    {
+      "name": "Servant of Tymaret",
+      "count": 1
+    },
+    {
+      "name": "Sign in Blood",
+      "count": 1
+    },
+    {
+      "name": "Social Climber",
+      "count": 1
+    },
+    {
+      "name": "Spark Harvest",
+      "count": 1
+    },
+    {
+      "name": "Specter of the Fens",
+      "count": 1
+    },
+    {
+      "name": "Spore Frog",
+      "count": 1
+    },
+    {
+      "name": "Springbloom Druid",
+      "count": 1
+    },
+    {
+      "name": "Supernatural Stamina",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 18
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "count": 1
+    },
+    {
+      "name": "Thirsting Shade",
+      "count": 1
+    },
+    {
+      "name": "Tragic Slip",
+      "count": 1
+    },
+    {
+      "name": "Vault Skirge",
+      "count": 1
+    },
+    {
+      "name": "Vermin Gorger",
+      "count": 1
+    },
+    {
+      "name": "Vicious Rumors",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Wirewood Elf",
+      "count": 1
+    },
+    {
+      "name": "Witherbloom Campus",
+      "count": 1
+    },
+    {
+      "name": "Witherbloom Pledgemage",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Dina, Soul Steeper",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by Rentix"
+  ],
+  "hash": "1569044f3e074fcc",
+  "viewCount": 2009,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G"
+    ],
+    "pipCounts": {
+      "B": 48,
+      "G": 25
+    },
+    "sourceCounts": {
+      "G": 14,
+      "B": 20
+    },
+    "landCount": 33,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 18
+      },
+      {
+        "name": "Forest",
+        "count": 12
+      },
+      {
+        "name": "Command Tower",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 71,
+      "totalCardCount": 71,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Blood Glutton"
+}

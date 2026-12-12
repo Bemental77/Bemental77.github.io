@@ -1,0 +1,204 @@
+{
+  "id": "mtgtop8-90280-885308",
+  "format": "pioneer",
+  "name": "Devotion to Green",
+  "archetype": "Devotion to Green",
+  "colors": [
+    "B",
+    "G",
+    "R"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Ba Sing Se",
+    "Badgermole Cub",
+    "Boseiju, Who Endures",
+    "Carnage Tyrant",
+    "Collected Company",
+    "Craterhoof Behemoth",
+    "Elder Gargaroth",
+    "Elvish Mystic",
+    "Enduring Vitality",
+    "Fiend Artisan",
+    "Forest",
+    "Formidable Speaker",
+    "Haywire Mite",
+    "Keen-Eyed Curator",
+    "Lair of the Hydra",
+    "Llanowar Elves",
+    "Nature's Rhythm",
+    "Nykthos, Shrine to Nyx",
+    "Ouroboroid",
+    "Setessan Petitioner",
+    "Shang-Chi, Master of Kung Fu",
+    "Spider Manifestation",
+    "Surrak, Elusive Hunter",
+    "The Unbeatable Squirrel Girl",
+    "Vivien Reid",
+    "Warg Tactics"
+  ],
+  "event": "Crew3 2026 Savior of Pioneer Qualifier #8 @ Crew3 Podcast",
+  "date": "",
+  "placement": 3,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90280&d=885308&f=PI",
+  "mainboard": [
+    {
+      "name": "Ba Sing Se",
+      "count": 3
+    },
+    {
+      "name": "Badgermole Cub",
+      "count": 4
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 2
+    },
+    {
+      "name": "Collected Company",
+      "count": 4
+    },
+    {
+      "name": "Craterhoof Behemoth",
+      "count": 1
+    },
+    {
+      "name": "Elvish Mystic",
+      "count": 4
+    },
+    {
+      "name": "Enduring Vitality",
+      "count": 4
+    },
+    {
+      "name": "Fiend Artisan",
+      "count": 4
+    },
+    {
+      "name": "Forest",
+      "count": 12
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 4
+    },
+    {
+      "name": "Keen-Eyed Curator",
+      "count": 1
+    },
+    {
+      "name": "Lair of the Hydra",
+      "count": 2
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 4
+    },
+    {
+      "name": "Nature's Rhythm",
+      "count": 2
+    },
+    {
+      "name": "Nykthos, Shrine to Nyx",
+      "count": 3
+    },
+    {
+      "name": "Shang-Chi, Master of Kung Fu",
+      "count": 4
+    },
+    {
+      "name": "Spider Manifestation",
+      "count": 1
+    },
+    {
+      "name": "The Unbeatable Squirrel Girl",
+      "count": 1
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Carnage Tyrant",
+      "count": 1
+    },
+    {
+      "name": "Elder Gargaroth",
+      "count": 2
+    },
+    {
+      "name": "Haywire Mite",
+      "count": 1
+    },
+    {
+      "name": "Keen-Eyed Curator",
+      "count": 2
+    },
+    {
+      "name": "Ouroboroid",
+      "count": 1
+    },
+    {
+      "name": "Setessan Petitioner",
+      "count": 1
+    },
+    {
+      "name": "Surrak, Elusive Hunter",
+      "count": 3
+    },
+    {
+      "name": "Vivien Reid",
+      "count": 2
+    },
+    {
+      "name": "Warg Tactics",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "cde32a2a58173177",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "R"
+    ],
+    "pipCounts": {
+      "G": 53,
+      "B": 8,
+      "R": 1
+    },
+    "sourceCounts": {
+      "G": 19
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "G"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 12
+      },
+      {
+        "name": "Ba Sing Se",
+        "count": 3
+      },
+      {
+        "name": "Nykthos, Shrine to Nyx",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 18,
+      "totalCardCount": 18,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Craterhoof Behemoth"
+}

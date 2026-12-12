@@ -1,0 +1,462 @@
+{
+  "id": "archidekt-9564663",
+  "format": "paupercommander",
+  "name": "W/B Lifedrain",
+  "archetype": "W/B Lifedrain",
+  "colors": [
+    "B",
+    "C",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Arcane Signet",
+    "Argivian Cavalier",
+    "Ash Barrens",
+    "Basilica Guards",
+    "Basilica Screecher",
+    "Battle Screech",
+    "Bonder's Ornament",
+    "Break Ties",
+    "Call to the Feast",
+    "Captain's Call",
+    "Carrier Thrall",
+    "Charge of the Mites",
+    "Command Tower",
+    "Corrupted Conviction",
+    "Costly Plunder",
+    "Cut Short",
+    "Deadly Dispute",
+    "Disenchant",
+    "Doomed Traveler",
+    "Emergency Weld",
+    "Ephemeral Shields",
+    "Epicure of Blood",
+    "Escape Tunnel",
+    "Evolving Wilds",
+    "Fanatical Offering",
+    "Fungal Infection",
+    "Garrison Cat",
+    "Goldmire Bridge",
+    "Guildsworn Prowler",
+    "Hunted Witness",
+    "Icatian Crier",
+    "Inside Source",
+    "Kingpin's Pet",
+    "Loran's Escape",
+    "Malakir Blood-Priest",
+    "Marauding Blight-Priest",
+    "Marketwatch Phantom",
+    "Militia Bugler",
+    "Ministrant of Obligation",
+    "Mob",
+    "Not Dead After All",
+    "Novice Inspector",
+    "Obscura Storefront",
+    "Omen of the Sun",
+    "Orzhov Basilica",
+    "Orzhov Signet",
+    "Palace Sentinels",
+    "Phyrexian Rager",
+    "Plains",
+    "Priest of Ancient Lore",
+    "Queen's Commission",
+    "Raise the Alarm",
+    "Read the Bones",
+    "Reckoner's Bargain",
+    "Recommission",
+    "Scoured Barrens",
+    "Silverquill Campus",
+    "Snarling Gorehound",
+    "Snowfield Sinkhole",
+    "Soul of Migration",
+    "Sunlit Marsh",
+    "Swamp",
+    "Syndic of Tithes",
+    "Terramorphic Expanse",
+    "Thorn of the Black Rose",
+    "Thraben Inspector",
+    "Tinker's Tote",
+    "Tithe Drinker",
+    "Triplicate Spirits",
+    "Unearth",
+    "Vampire Spawn",
+    "Vermin Gorger",
+    "Vicious Offering",
+    "Village Rites",
+    "Wispdrinker Vampire",
+    "Wispmare",
+    "You're Confronted by Robbers"
+  ],
+  "event": "Archidekt",
+  "date": "2025-10-12",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/9564663",
+  "mainboard": [
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Argivian Cavalier",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Basilica Guards",
+      "count": 1
+    },
+    {
+      "name": "Basilica Screecher",
+      "count": 1
+    },
+    {
+      "name": "Battle Screech",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Break Ties",
+      "count": 1
+    },
+    {
+      "name": "Call to the Feast",
+      "count": 1
+    },
+    {
+      "name": "Captain's Call",
+      "count": 1
+    },
+    {
+      "name": "Carrier Thrall",
+      "count": 1
+    },
+    {
+      "name": "Charge of the Mites",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Corrupted Conviction",
+      "count": 1
+    },
+    {
+      "name": "Costly Plunder",
+      "count": 1
+    },
+    {
+      "name": "Cut Short",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Disenchant",
+      "count": 1
+    },
+    {
+      "name": "Doomed Traveler",
+      "count": 1
+    },
+    {
+      "name": "Emergency Weld",
+      "count": 1
+    },
+    {
+      "name": "Ephemeral Shields",
+      "count": 1
+    },
+    {
+      "name": "Epicure of Blood",
+      "count": 1
+    },
+    {
+      "name": "Escape Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Fanatical Offering",
+      "count": 1
+    },
+    {
+      "name": "Fungal Infection",
+      "count": 1
+    },
+    {
+      "name": "Garrison Cat",
+      "count": 1
+    },
+    {
+      "name": "Goldmire Bridge",
+      "count": 1
+    },
+    {
+      "name": "Guildsworn Prowler",
+      "count": 1
+    },
+    {
+      "name": "Hunted Witness",
+      "count": 1
+    },
+    {
+      "name": "Icatian Crier",
+      "count": 1
+    },
+    {
+      "name": "Inside Source",
+      "count": 1
+    },
+    {
+      "name": "Kingpin's Pet",
+      "count": 1
+    },
+    {
+      "name": "Loran's Escape",
+      "count": 1
+    },
+    {
+      "name": "Malakir Blood-Priest",
+      "count": 1
+    },
+    {
+      "name": "Marauding Blight-Priest",
+      "count": 1
+    },
+    {
+      "name": "Marketwatch Phantom",
+      "count": 1
+    },
+    {
+      "name": "Militia Bugler",
+      "count": 1
+    },
+    {
+      "name": "Ministrant of Obligation",
+      "count": 1
+    },
+    {
+      "name": "Mob",
+      "count": 1
+    },
+    {
+      "name": "Not Dead After All",
+      "count": 1
+    },
+    {
+      "name": "Novice Inspector",
+      "count": 1
+    },
+    {
+      "name": "Obscura Storefront",
+      "count": 1
+    },
+    {
+      "name": "Omen of the Sun",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Basilica",
+      "count": 1
+    },
+    {
+      "name": "Orzhov Signet",
+      "count": 1
+    },
+    {
+      "name": "Palace Sentinels",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Rager",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 14
+    },
+    {
+      "name": "Priest of Ancient Lore",
+      "count": 1
+    },
+    {
+      "name": "Queen's Commission",
+      "count": 1
+    },
+    {
+      "name": "Raise the Alarm",
+      "count": 1
+    },
+    {
+      "name": "Read the Bones",
+      "count": 1
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 1
+    },
+    {
+      "name": "Recommission",
+      "count": 1
+    },
+    {
+      "name": "Scoured Barrens",
+      "count": 1
+    },
+    {
+      "name": "Silverquill Campus",
+      "count": 1
+    },
+    {
+      "name": "Snarling Gorehound",
+      "count": 1
+    },
+    {
+      "name": "Snowfield Sinkhole",
+      "count": 1
+    },
+    {
+      "name": "Soul of Migration",
+      "count": 1
+    },
+    {
+      "name": "Sunlit Marsh",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 11
+    },
+    {
+      "name": "Syndic of Tithes",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 1
+    },
+    {
+      "name": "Tinker's Tote",
+      "count": 1
+    },
+    {
+      "name": "Tithe Drinker",
+      "count": 1
+    },
+    {
+      "name": "Triplicate Spirits",
+      "count": 1
+    },
+    {
+      "name": "Unearth",
+      "count": 1
+    },
+    {
+      "name": "Vampire Spawn",
+      "count": 1
+    },
+    {
+      "name": "Vermin Gorger",
+      "count": 1
+    },
+    {
+      "name": "Vicious Offering",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Wispmare",
+      "count": 1
+    },
+    {
+      "name": "You're Confronted by Robbers",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Wispdrinker Vampire",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Budget",
+    "Lifedrain",
+    "Lifegain",
+    "Tokens",
+    "Weenies",
+    "by pearsoc4"
+  ],
+  "hash": "c290440671ade34c",
+  "viewCount": 1010,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "W"
+    ],
+    "pipCounts": {
+      "W": 38,
+      "B": 27
+    },
+    "sourceCounts": {
+      "C": 1,
+      "B": 17,
+      "W": 20
+    },
+    "landCount": 37,
+    "predominantColors": [
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Plains",
+        "count": 14
+      },
+      {
+        "name": "Swamp",
+        "count": 11
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 76,
+      "totalCardCount": 76,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Soul of Migration"
+}

@@ -1,0 +1,478 @@
+{
+  "id": "archidekt-7109282",
+  "format": "paupercommander",
+  "name": "Ruin Crab mill",
+  "archetype": "Ruin Crab mill",
+  "colors": [
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Academy Wall",
+    "Arcane Denial",
+    "Arcane Signet",
+    "Archaeomancer",
+    "Bant Panorama",
+    "Behold the Multiverse",
+    "Blink of an Eye",
+    "Bonder's Ornament",
+    "Brainstorm",
+    "Brokers Hideout",
+    "Capsize",
+    "Consider",
+    "Counterspell",
+    "Curfew",
+    "Daze",
+    "Deep Analysis",
+    "Deprive",
+    "Dispel",
+    "Dizzy Spell",
+    "Dreamscape Artist",
+    "Drift of Phantasms",
+    "Esper Panorama",
+    "Everflowing Chalice",
+    "Evolving Wilds",
+    "Fellwar Stone",
+    "Frantic Search",
+    "Ghostly Flicker",
+    "Gitaxian Probe",
+    "Grixis Panorama",
+    "Gush",
+    "Halimar Depths",
+    "High Tide",
+    "Honored Heirloom",
+    "Impulse",
+    "Into the Roil",
+    "Island",
+    "Lantern of Revealing",
+    "Maestros Theater",
+    "Mana Leak",
+    "Memory Lapse",
+    "Mind Stone",
+    "Mnemonic Wall",
+    "Moment of Truth",
+    "Muddle the Mixture",
+    "Murmuring Mystic",
+    "Mystic Sanctuary",
+    "Negate",
+    "Network Terminal",
+    "Obscura Storefront",
+    "Opt",
+    "Peregrine Drake",
+    "Ponder",
+    "Preordain",
+    "Relic of Progenitus",
+    "Ruin Crab",
+    "Run Away Together",
+    "Sage's Row Denizen",
+    "Scaretiller",
+    "Seat of the Synod",
+    "Shipwreck Dowser",
+    "Shire Terrace",
+    "Sleight of Hand",
+    "Snap",
+    "Spell Pierce",
+    "Star Compass",
+    "Stasis Field",
+    "Step Through",
+    "Stream of Thought",
+    "Study Hall",
+    "Terminal Moraine",
+    "Terramorphic Expanse",
+    "Thought Vessel",
+    "Tocasia's Dig Site",
+    "Tormod's Crypt",
+    "Tragic Lesson",
+    "Treasure Cruise",
+    "Trinket Mage",
+    "Vedalken Aethermage",
+    "Warped Landscape",
+    "Windrider Wizard",
+    "Winds of Rebuke",
+    "Witness Protection"
+  ],
+  "event": "Archidekt",
+  "date": "2025-02-26",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/7109282",
+  "mainboard": [
+    {
+      "name": "Academy Wall",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Bant Panorama",
+      "count": 1
+    },
+    {
+      "name": "Behold the Multiverse",
+      "count": 1
+    },
+    {
+      "name": "Blink of an Eye",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 1
+    },
+    {
+      "name": "Brokers Hideout",
+      "count": 1
+    },
+    {
+      "name": "Capsize",
+      "count": 1
+    },
+    {
+      "name": "Consider",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Curfew",
+      "count": 1
+    },
+    {
+      "name": "Daze",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Deprive",
+      "count": 1
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Dizzy Spell",
+      "count": 1
+    },
+    {
+      "name": "Dreamscape Artist",
+      "count": 1
+    },
+    {
+      "name": "Drift of Phantasms",
+      "count": 1
+    },
+    {
+      "name": "Esper Panorama",
+      "count": 1
+    },
+    {
+      "name": "Everflowing Chalice",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Fellwar Stone",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Ghostly Flicker",
+      "count": 1
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Grixis Panorama",
+      "count": 1
+    },
+    {
+      "name": "Gush",
+      "count": 1
+    },
+    {
+      "name": "Halimar Depths",
+      "count": 1
+    },
+    {
+      "name": "High Tide",
+      "count": 1
+    },
+    {
+      "name": "Honored Heirloom",
+      "count": 1
+    },
+    {
+      "name": "Impulse",
+      "count": 1
+    },
+    {
+      "name": "Into the Roil",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 19
+    },
+    {
+      "name": "Lantern of Revealing",
+      "count": 1
+    },
+    {
+      "name": "Maestros Theater",
+      "count": 1
+    },
+    {
+      "name": "Mana Leak",
+      "count": 1
+    },
+    {
+      "name": "Memory Lapse",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mnemonic Wall",
+      "count": 1
+    },
+    {
+      "name": "Moment of Truth",
+      "count": 1
+    },
+    {
+      "name": "Muddle the Mixture",
+      "count": 1
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Network Terminal",
+      "count": 1
+    },
+    {
+      "name": "Obscura Storefront",
+      "count": 1
+    },
+    {
+      "name": "Opt",
+      "count": 1
+    },
+    {
+      "name": "Peregrine Drake",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 1
+    },
+    {
+      "name": "Run Away Together",
+      "count": 1
+    },
+    {
+      "name": "Sage's Row Denizen",
+      "count": 1
+    },
+    {
+      "name": "Scaretiller",
+      "count": 1
+    },
+    {
+      "name": "Seat of the Synod",
+      "count": 1
+    },
+    {
+      "name": "Shipwreck Dowser",
+      "count": 1
+    },
+    {
+      "name": "Shire Terrace",
+      "count": 1
+    },
+    {
+      "name": "Sleight of Hand",
+      "count": 1
+    },
+    {
+      "name": "Snap",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Star Compass",
+      "count": 1
+    },
+    {
+      "name": "Stasis Field",
+      "count": 1
+    },
+    {
+      "name": "Step Through",
+      "count": 1
+    },
+    {
+      "name": "Stream of Thought",
+      "count": 1
+    },
+    {
+      "name": "Study Hall",
+      "count": 1
+    },
+    {
+      "name": "Terminal Moraine",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thought Vessel",
+      "count": 1
+    },
+    {
+      "name": "Tocasia's Dig Site",
+      "count": 1
+    },
+    {
+      "name": "Tormod's Crypt",
+      "count": 1
+    },
+    {
+      "name": "Tragic Lesson",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Trinket Mage",
+      "count": 1
+    },
+    {
+      "name": "Vedalken Aethermage",
+      "count": 1
+    },
+    {
+      "name": "Warped Landscape",
+      "count": 1
+    },
+    {
+      "name": "Windrider Wizard",
+      "count": 1
+    },
+    {
+      "name": "Winds of Rebuke",
+      "count": 1
+    },
+    {
+      "name": "Witness Protection",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Ruin Crab",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by babcat1227"
+  ],
+  "hash": "cc6ae8447e3478d2",
+  "viewCount": 1358,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 58
+    },
+    "sourceCounts": {
+      "C": 7,
+      "U": 22
+    },
+    "landCount": 35,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 19
+      },
+      {
+        "name": "Bant Panorama",
+        "count": 1
+      },
+      {
+        "name": "Brokers Hideout",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 81,
+      "totalCardCount": 81,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

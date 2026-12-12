@@ -1,0 +1,457 @@
+{
+  "id": "archidekt-1831251",
+  "format": "paupercommander",
+  "name": "Shessra, Death's Whisper (Pauper)",
+  "archetype": "Shessra, Death's Whisper (Pauper)",
+  "colors": [
+    "B",
+    "C",
+    "G"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Bequeathal",
+    "Bone Picker",
+    "Caravan Vigil",
+    "Carrion Feeder",
+    "Cast Down",
+    "Caustic Caterpillar",
+    "Cirith Ungol Patrol",
+    "Dark Privilege",
+    "Dauthi Jackal",
+    "Dawntreader Elk",
+    "Deadly Dispute",
+    "Deathbloom Gardener",
+    "Deathgreeter",
+    "Diregraf Horde",
+    "Eaten Alive",
+    "Evolving Wilds",
+    "Eyeless Watcher",
+    "Feign Death",
+    "Forest",
+    "Gaea's Protector",
+    "Gaze of the Gorgon",
+    "Gift of the Deity",
+    "Gloom Sower",
+    "Golgari Guildgate",
+    "Growth Spasm",
+    "Haunted Fengraf",
+    "Heart Warden",
+    "Ichor Shade",
+    "Infuse with Vitality",
+    "Jungle Hollow",
+    "Khalni Garden",
+    "King Harald's Revenge",
+    "Kozilek's Predator",
+    "Lash of Thorns",
+    "Manticore",
+    "Mirkwood Spider",
+    "Mold Folk",
+    "Moldering Karok",
+    "Mortuary Mire",
+    "Moss Viper",
+    "Myconid Spore Tender",
+    "Nefarious Imp",
+    "Neverwinter Dryad",
+    "Pharika's Chosen",
+    "Phyrexian Vivisector",
+    "Pulse of Murasa",
+    "Radiant Fountain",
+    "Raise the Draugr",
+    "Reckoner's Bargain",
+    "Rot Wolf",
+    "Sakura-Tribe Elder",
+    "Shambling Shell",
+    "Shelob's Ambush",
+    "Shessra, Death's Whisper",
+    "Shimmerdrift Vale",
+    "Supernatural Stamina",
+    "Swamp",
+    "Terramorphic Expanse",
+    "Thorn of the Black Rose",
+    "Tragic Slip",
+    "Undercity Scrounger",
+    "Underdark Explorer",
+    "Urborg Repossession",
+    "Vermin Gorger",
+    "Vicious Battlerager",
+    "Village Rites",
+    "Virulent Swipe",
+    "Viscera Seer",
+    "Warteye Witch",
+    "Witch's Cottage",
+    "Witherbloom Campus",
+    "Woodland Chasm",
+    "Wose Pathfinder",
+    "Yavimaya Elder",
+    "You Are Already Dead",
+    "Yuan-Ti Fang-Blade",
+    "Zombie Ogre"
+  ],
+  "event": "Archidekt",
+  "date": "2024-01-29",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/1831251",
+  "mainboard": [
+    {
+      "name": "Bequeathal",
+      "count": 1
+    },
+    {
+      "name": "Bone Picker",
+      "count": 1
+    },
+    {
+      "name": "Caravan Vigil",
+      "count": 1
+    },
+    {
+      "name": "Carrion Feeder",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Caustic Caterpillar",
+      "count": 1
+    },
+    {
+      "name": "Cirith Ungol Patrol",
+      "count": 1
+    },
+    {
+      "name": "Dark Privilege",
+      "count": 1
+    },
+    {
+      "name": "Dauthi Jackal",
+      "count": 1
+    },
+    {
+      "name": "Dawntreader Elk",
+      "count": 1
+    },
+    {
+      "name": "Deadly Dispute",
+      "count": 1
+    },
+    {
+      "name": "Deathbloom Gardener",
+      "count": 1
+    },
+    {
+      "name": "Deathgreeter",
+      "count": 1
+    },
+    {
+      "name": "Diregraf Horde",
+      "count": 1
+    },
+    {
+      "name": "Eaten Alive",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Eyeless Watcher",
+      "count": 1
+    },
+    {
+      "name": "Feign Death",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 11
+    },
+    {
+      "name": "Gaea's Protector",
+      "count": 1
+    },
+    {
+      "name": "Gaze of the Gorgon",
+      "count": 1
+    },
+    {
+      "name": "Gift of the Deity",
+      "count": 1
+    },
+    {
+      "name": "Gloom Sower",
+      "count": 1
+    },
+    {
+      "name": "Golgari Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Growth Spasm",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Heart Warden",
+      "count": 1
+    },
+    {
+      "name": "Ichor Shade",
+      "count": 1
+    },
+    {
+      "name": "Infuse with Vitality",
+      "count": 1
+    },
+    {
+      "name": "Jungle Hollow",
+      "count": 1
+    },
+    {
+      "name": "Khalni Garden",
+      "count": 1
+    },
+    {
+      "name": "King Harald's Revenge",
+      "count": 1
+    },
+    {
+      "name": "Kozilek's Predator",
+      "count": 1
+    },
+    {
+      "name": "Lash of Thorns",
+      "count": 1
+    },
+    {
+      "name": "Manticore",
+      "count": 1
+    },
+    {
+      "name": "Mirkwood Spider",
+      "count": 1
+    },
+    {
+      "name": "Mold Folk",
+      "count": 1
+    },
+    {
+      "name": "Moldering Karok",
+      "count": 1
+    },
+    {
+      "name": "Mortuary Mire",
+      "count": 1
+    },
+    {
+      "name": "Moss Viper",
+      "count": 1
+    },
+    {
+      "name": "Myconid Spore Tender",
+      "count": 1
+    },
+    {
+      "name": "Nefarious Imp",
+      "count": 1
+    },
+    {
+      "name": "Neverwinter Dryad",
+      "count": 1
+    },
+    {
+      "name": "Pharika's Chosen",
+      "count": 1
+    },
+    {
+      "name": "Phyrexian Vivisector",
+      "count": 1
+    },
+    {
+      "name": "Pulse of Murasa",
+      "count": 1
+    },
+    {
+      "name": "Radiant Fountain",
+      "count": 1
+    },
+    {
+      "name": "Raise the Draugr",
+      "count": 1
+    },
+    {
+      "name": "Reckoner's Bargain",
+      "count": 1
+    },
+    {
+      "name": "Rot Wolf",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Shambling Shell",
+      "count": 1
+    },
+    {
+      "name": "Shelob's Ambush",
+      "count": 1
+    },
+    {
+      "name": "Shimmerdrift Vale",
+      "count": 1
+    },
+    {
+      "name": "Supernatural Stamina",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 14
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thorn of the Black Rose",
+      "count": 1
+    },
+    {
+      "name": "Tragic Slip",
+      "count": 1
+    },
+    {
+      "name": "Undercity Scrounger",
+      "count": 1
+    },
+    {
+      "name": "Underdark Explorer",
+      "count": 1
+    },
+    {
+      "name": "Urborg Repossession",
+      "count": 1
+    },
+    {
+      "name": "Vermin Gorger",
+      "count": 1
+    },
+    {
+      "name": "Vicious Battlerager",
+      "count": 1
+    },
+    {
+      "name": "Village Rites",
+      "count": 1
+    },
+    {
+      "name": "Virulent Swipe",
+      "count": 1
+    },
+    {
+      "name": "Viscera Seer",
+      "count": 1
+    },
+    {
+      "name": "Warteye Witch",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 1
+    },
+    {
+      "name": "Witherbloom Campus",
+      "count": 1
+    },
+    {
+      "name": "Woodland Chasm",
+      "count": 1
+    },
+    {
+      "name": "Wose Pathfinder",
+      "count": 1
+    },
+    {
+      "name": "Yavimaya Elder",
+      "count": 1
+    },
+    {
+      "name": "You Are Already Dead",
+      "count": 1
+    },
+    {
+      "name": "Yuan-Ti Fang-Blade",
+      "count": 1
+    },
+    {
+      "name": "Zombie Ogre",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Shessra, Death's Whisper",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by iamkinoeye"
+  ],
+  "hash": "2a72c1a92c2fa491",
+  "viewCount": 1658,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "G"
+    ],
+    "pipCounts": {
+      "G": 26,
+      "B": 44
+    },
+    "sourceCounts": {
+      "G": 16,
+      "B": 20,
+      "C": 2
+    },
+    "landCount": 37,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 14
+      },
+      {
+        "name": "Forest",
+        "count": 11
+      },
+      {
+        "name": "Evolving Wilds",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 76,
+      "totalCardCount": 76,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Gloom Sower"
+}

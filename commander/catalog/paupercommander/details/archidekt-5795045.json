@@ -1,0 +1,486 @@
+{
+  "id": "archidekt-5795045",
+  "format": "paupercommander",
+  "name": "Vohar, Vodalian Desecrator - Madness & Reanimator",
+  "archetype": "Vohar, Vodalian Desecrator - Madness & Reanimator",
+  "colors": [
+    "B",
+    "C",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Academy Wall",
+    "Advanced Stitchwing",
+    "Arcane Denial",
+    "Arcane Signet",
+    "Archaeomancer",
+    "Ash Barrens",
+    "Baleful Strix",
+    "Barren Moor",
+    "Bojuka Bog",
+    "Call to the Netherworld",
+    "Cast Down",
+    "Circular Logic",
+    "Command Tower",
+    "Contaminated Aquifer",
+    "Cruel Witness",
+    "Crypt Rats",
+    "Cryptic Serpent",
+    "Dark Withering",
+    "Death of a Thousand Stings",
+    "Deep Analysis",
+    "Desert",
+    "Dimir Aqueduct",
+    "Dimir Signet",
+    "Dragon Wings",
+    "Dread Return",
+    "Exhume",
+    "Extract a Confession",
+    "Fade Away",
+    "First-Sphere Gargantua",
+    "Frantic Search",
+    "Gilt-Blade Prowler",
+    "Gisa's Bidding",
+    "Go for the Throat",
+    "Goliath Sphinx",
+    "Gorgon Recluse",
+    "Grave Scrabbler",
+    "Hell Mongrel",
+    "Ice Tunnel",
+    "Ichor Slick",
+    "Island",
+    "Jace's Erasure",
+    "Just the Wind",
+    "Kitchen Imp",
+    "Lonely Sandbar",
+    "Lotleth Giant",
+    "Lórien Revealed",
+    "Merfolk Looter",
+    "Mulldrifter",
+    "Murderous Compulsion",
+    "Murky Sewer",
+    "Murmuring Mystic",
+    "Mystic Sanctuary",
+    "Nagging Thoughts",
+    "Night Market",
+    "Night's Whisper",
+    "Obsessive Search",
+    "Oona's Grace",
+    "Otherworldly Gaze",
+    "Path of Ancestry",
+    "Plunder the Trollshaws",
+    "Ponder",
+    "Preordain",
+    "Psychotic Haze",
+    "Revoke Demise",
+    "Scion of Halaster",
+    "Serpentine Curve",
+    "Shipwreck Dowser",
+    "Sinister Hideout",
+    "Spined Megalodon",
+    "Summon Undead",
+    "Swamp",
+    "Syphon Mind",
+    "The Dross Pits",
+    "The Surgical Bay",
+    "Thought Courier",
+    "Thought Vessel",
+    "Tolarian Terror",
+    "Treasure Cruise",
+    "Troll of Khazad-dûm",
+    "Ulamog's Crusher",
+    "Vohar, Vodalian Desecrator",
+    "Windrider Wizard"
+  ],
+  "event": "Archidekt",
+  "date": "2026-10-04",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5795045",
+  "mainboard": [
+    {
+      "name": "Academy Wall",
+      "count": 1
+    },
+    {
+      "name": "Advanced Stitchwing",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Archaeomancer",
+      "count": 1
+    },
+    {
+      "name": "Ash Barrens",
+      "count": 1
+    },
+    {
+      "name": "Baleful Strix",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Call to the Netherworld",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Circular Logic",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Contaminated Aquifer",
+      "count": 1
+    },
+    {
+      "name": "Cruel Witness",
+      "count": 1
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 1
+    },
+    {
+      "name": "Cryptic Serpent",
+      "count": 1
+    },
+    {
+      "name": "Dark Withering",
+      "count": 1
+    },
+    {
+      "name": "Death of a Thousand Stings",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Desert",
+      "count": 1
+    },
+    {
+      "name": "Dimir Aqueduct",
+      "count": 1
+    },
+    {
+      "name": "Dimir Signet",
+      "count": 1
+    },
+    {
+      "name": "Dragon Wings",
+      "count": 1
+    },
+    {
+      "name": "Dread Return",
+      "count": 1
+    },
+    {
+      "name": "Exhume",
+      "count": 1
+    },
+    {
+      "name": "Extract a Confession",
+      "count": 1
+    },
+    {
+      "name": "Fade Away",
+      "count": 1
+    },
+    {
+      "name": "First-Sphere Gargantua",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Gilt-Blade Prowler",
+      "count": 1
+    },
+    {
+      "name": "Gisa's Bidding",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Goliath Sphinx",
+      "count": 1
+    },
+    {
+      "name": "Gorgon Recluse",
+      "count": 1
+    },
+    {
+      "name": "Grave Scrabbler",
+      "count": 1
+    },
+    {
+      "name": "Hell Mongrel",
+      "count": 1
+    },
+    {
+      "name": "Ice Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Ichor Slick",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 12
+    },
+    {
+      "name": "Jace's Erasure",
+      "count": 1
+    },
+    {
+      "name": "Just the Wind",
+      "count": 1
+    },
+    {
+      "name": "Kitchen Imp",
+      "count": 1
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 1
+    },
+    {
+      "name": "Lotleth Giant",
+      "count": 1
+    },
+    {
+      "name": "Merfolk Looter",
+      "count": 1
+    },
+    {
+      "name": "Mulldrifter",
+      "count": 1
+    },
+    {
+      "name": "Murderous Compulsion",
+      "count": 1
+    },
+    {
+      "name": "Murky Sewer",
+      "count": 1
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Nagging Thoughts",
+      "count": 1
+    },
+    {
+      "name": "Night Market",
+      "count": 1
+    },
+    {
+      "name": "Night's Whisper",
+      "count": 1
+    },
+    {
+      "name": "Obsessive Search",
+      "count": 1
+    },
+    {
+      "name": "Oona's Grace",
+      "count": 1
+    },
+    {
+      "name": "Otherworldly Gaze",
+      "count": 1
+    },
+    {
+      "name": "Path of Ancestry",
+      "count": 1
+    },
+    {
+      "name": "Plunder the Trollshaws",
+      "count": 1
+    },
+    {
+      "name": "Ponder",
+      "count": 1
+    },
+    {
+      "name": "Preordain",
+      "count": 1
+    },
+    {
+      "name": "Psychotic Haze",
+      "count": 1
+    },
+    {
+      "name": "Revoke Demise",
+      "count": 1
+    },
+    {
+      "name": "Scion of Halaster",
+      "count": 1
+    },
+    {
+      "name": "Serpentine Curve",
+      "count": 1
+    },
+    {
+      "name": "Shipwreck Dowser",
+      "count": 1
+    },
+    {
+      "name": "Sinister Hideout",
+      "count": 1
+    },
+    {
+      "name": "Spined Megalodon",
+      "count": 1
+    },
+    {
+      "name": "Summon Undead",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 8
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "The Dross Pits",
+      "count": 1
+    },
+    {
+      "name": "The Surgical Bay",
+      "count": 1
+    },
+    {
+      "name": "Thought Courier",
+      "count": 1
+    },
+    {
+      "name": "Thought Vessel",
+      "count": 1
+    },
+    {
+      "name": "Tolarian Terror",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 1
+    },
+    {
+      "name": "Ulamog's Crusher",
+      "count": 1
+    },
+    {
+      "name": "Windrider Wizard",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Vohar, Vodalian Desecrator",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "Discard",
+    "Graveyard",
+    "Madness",
+    "Spellslinger",
+    "by TomWdecks"
+  ],
+  "hash": "b8c9dc155e20a720",
+  "viewCount": 2086,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "C",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 41,
+      "B": 33
+    },
+    "sourceCounts": {
+      "C": 2,
+      "B": 16,
+      "U": 20
+    },
+    "landCount": 36,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 12
+      },
+      {
+        "name": "Swamp",
+        "count": 8
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 81,
+      "totalCardCount": 81,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

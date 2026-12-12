@@ -1,0 +1,241 @@
+{
+  "id": "mtgtop8-90011-883224",
+  "format": "pioneer",
+  "name": "Greasefang Parhelion",
+  "archetype": "Greasefang Parhelion",
+  "colors": [
+    "B",
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrupt Decay",
+    "Beza, the Bounding Spring",
+    "Bitter Triumph",
+    "Blooming Marsh",
+    "Boseiju, Who Endures",
+    "Branchloft Pathway",
+    "Brightclimb Pathway",
+    "Brushland",
+    "Cache Grab",
+    "Collective Brutality",
+    "Concealed Courtyard",
+    "Darkbore Pathway",
+    "Decorum Dissertation",
+    "Duress",
+    "Emptiness",
+    "Enter the Avatar State",
+    "Esika's Chariot",
+    "Fatal Push",
+    "Formidable Speaker",
+    "Godless Shrine",
+    "Greasefang, Okiba Boss",
+    "Origin of Metalbending",
+    "Overlord of the Balemurk",
+    "Parhelion II",
+    "Pest Control",
+    "Professor Dellian Fel",
+    "Professor of Symbology",
+    "Starting Town",
+    "Swamp",
+    "Temple Garden",
+    "Thoughtseize",
+    "Thundering Broodwagon",
+    "Unlicensed Hearse"
+  ],
+  "event": "Summer Sun's Zenith Qualifier @ TC (Tokyo, Japan)",
+  "date": "",
+  "placement": 2,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=90011&d=883224&f=PI",
+  "mainboard": [
+    {
+      "name": "Bitter Triumph",
+      "count": 3
+    },
+    {
+      "name": "Blooming Marsh",
+      "count": 3
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "count": 1
+    },
+    {
+      "name": "Branchloft Pathway",
+      "count": 1
+    },
+    {
+      "name": "Brightclimb Pathway",
+      "count": 1
+    },
+    {
+      "name": "Brushland",
+      "count": 1
+    },
+    {
+      "name": "Cache Grab",
+      "count": 3
+    },
+    {
+      "name": "Collective Brutality",
+      "count": 1
+    },
+    {
+      "name": "Concealed Courtyard",
+      "count": 4
+    },
+    {
+      "name": "Darkbore Pathway",
+      "count": 3
+    },
+    {
+      "name": "Emptiness",
+      "count": 1
+    },
+    {
+      "name": "Esika's Chariot",
+      "count": 4
+    },
+    {
+      "name": "Fatal Push",
+      "count": 2
+    },
+    {
+      "name": "Formidable Speaker",
+      "count": 3
+    },
+    {
+      "name": "Godless Shrine",
+      "count": 1
+    },
+    {
+      "name": "Greasefang, Okiba Boss",
+      "count": 4
+    },
+    {
+      "name": "Overlord of the Balemurk",
+      "count": 2
+    },
+    {
+      "name": "Parhelion II",
+      "count": 4
+    },
+    {
+      "name": "Professor of Symbology",
+      "count": 4
+    },
+    {
+      "name": "Starting Town",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Temple Garden",
+      "count": 4
+    },
+    {
+      "name": "Thoughtseize",
+      "count": 4
+    },
+    {
+      "name": "Thundering Broodwagon",
+      "count": 3
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Abrupt Decay",
+      "count": 2
+    },
+    {
+      "name": "Beza, the Bounding Spring",
+      "count": 1
+    },
+    {
+      "name": "Decorum Dissertation",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 3
+    },
+    {
+      "name": "Enter the Avatar State",
+      "count": 1
+    },
+    {
+      "name": "Fatal Push",
+      "count": 1
+    },
+    {
+      "name": "Origin of Metalbending",
+      "count": 1
+    },
+    {
+      "name": "Pest Control",
+      "count": 2
+    },
+    {
+      "name": "Professor Dellian Fel",
+      "count": 1
+    },
+    {
+      "name": "Unlicensed Hearse",
+      "count": 2
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "f04166d6254218da",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 26,
+      "G": 16,
+      "W": 18
+    },
+    "sourceCounts": {
+      "B": 13,
+      "G": 12,
+      "W": 11
+    },
+    "landCount": 22,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Concealed Courtyard",
+        "count": 4
+      },
+      {
+        "name": "Temple Garden",
+        "count": 4
+      },
+      {
+        "name": "Blooming Marsh",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 24,
+      "totalCardCount": 24,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Parhelion II"
+}

@@ -1,0 +1,211 @@
+{
+  "id": "mtgtop8-91577-895389",
+  "format": "pauper",
+  "name": "Ur Control",
+  "archetype": "Ur Control",
+  "colors": [
+    "C",
+    "R",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Annul",
+    "Ash Barrens",
+    "Bender's Waterskin",
+    "Bonder's Ornament",
+    "Brainstorm",
+    "Breath Weapon",
+    "Campfire",
+    "Cast into the Fire",
+    "Counterspell",
+    "Crimson Fleet Commodore",
+    "Dispel",
+    "Envelop",
+    "Flaring Pain",
+    "Force Spike",
+    "Hydroblast",
+    "Lightning Bolt",
+    "Lórien Revealed",
+    "Murmuring Mystic",
+    "Perilous Landscape",
+    "Preordain",
+    "Pyroblast",
+    "Relic of Progenitus",
+    "Skred",
+    "Snow-Covered Island",
+    "Snow-Covered Mountain",
+    "Spell Pierce",
+    "Tolarian Terror",
+    "Volatile Fjord"
+  ],
+  "event": "Bugbugan sa Endstep #3 @ Endstep.cc",
+  "date": "",
+  "placement": 1,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91577&d=895389&f=PAU",
+  "mainboard": [
+    {
+      "name": "Ash Barrens",
+      "count": 3
+    },
+    {
+      "name": "Bender's Waterskin",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Brainstorm",
+      "count": 4
+    },
+    {
+      "name": "Breath Weapon",
+      "count": 2
+    },
+    {
+      "name": "Cast into the Fire",
+      "count": 2
+    },
+    {
+      "name": "Counterspell",
+      "count": 4
+    },
+    {
+      "name": "Crimson Fleet Commodore",
+      "count": 2
+    },
+    {
+      "name": "Dispel",
+      "count": 1
+    },
+    {
+      "name": "Force Spike",
+      "count": 2
+    },
+    {
+      "name": "Lightning Bolt",
+      "count": 4
+    },
+    {
+      "name": "Lórien Revealed",
+      "count": 4
+    },
+    {
+      "name": "Murmuring Mystic",
+      "count": 2
+    },
+    {
+      "name": "Perilous Landscape",
+      "count": 2
+    },
+    {
+      "name": "Preordain",
+      "count": 4
+    },
+    {
+      "name": "Skred",
+      "count": 4
+    },
+    {
+      "name": "Snow-Covered Island",
+      "count": 7
+    },
+    {
+      "name": "Snow-Covered Mountain",
+      "count": 2
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Tolarian Terror",
+      "count": 4
+    },
+    {
+      "name": "Volatile Fjord",
+      "count": 4
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Annul",
+      "count": 2
+    },
+    {
+      "name": "Campfire",
+      "count": 2
+    },
+    {
+      "name": "Envelop",
+      "count": 1
+    },
+    {
+      "name": "Flaring Pain",
+      "count": 1
+    },
+    {
+      "name": "Hydroblast",
+      "count": 4
+    },
+    {
+      "name": "Pyroblast",
+      "count": 4
+    },
+    {
+      "name": "Relic of Progenitus",
+      "count": 1
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "bd69da5c1b3a780f",
+  "manaProfile": {
+    "colors": [
+      "C",
+      "R",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 34,
+      "R": 14
+    },
+    "sourceCounts": {
+      "C": 5,
+      "U": 11,
+      "R": 6
+    },
+    "landCount": 18,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Snow-Covered Island",
+        "count": 7
+      },
+      {
+        "name": "Volatile Fjord",
+        "count": 4
+      },
+      {
+        "name": "Ash Barrens",
+        "count": 3
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 21,
+      "totalCardCount": 21,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Tolarian Terror"
+}

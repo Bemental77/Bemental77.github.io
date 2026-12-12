@@ -1,0 +1,474 @@
+{
+  "id": "archidekt-5426823",
+  "format": "paupercommander",
+  "name": "Dungeon PDH Control",
+  "archetype": "Dungeon PDH Control",
+  "colors": [
+    "B",
+    "U"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Aarakocra Sneak",
+    "Abnormal Endurance",
+    "Aqueous Form",
+    "Arcane Denial",
+    "Arcane Signet",
+    "Ashes to Ashes",
+    "Bar the Gate",
+    "Barren Moor",
+    "Blur",
+    "Bojuka Bog",
+    "Bonder's Ornament",
+    "Cast Down",
+    "Chainer's Edict",
+    "Clattering Skeletons",
+    "Command Tower",
+    "Commander's Sphere",
+    "Counterspell",
+    "Crypt Rats",
+    "Daze",
+    "Deep Analysis",
+    "Defile",
+    "Deranged Assistant",
+    "Dimir Aqueduct",
+    "Dimir House Guard",
+    "Dimir Signet",
+    "Dismal Backwater",
+    "Displace",
+    "Doom Blade",
+    "Evolving Wilds",
+    "Fall from Favor",
+    "Fates' Reversal",
+    "Feign Death",
+    "Frantic Search",
+    "Geistwave",
+    "Gitaxian Probe",
+    "Go for the Throat",
+    "Gurmag Angler",
+    "Gush",
+    "High Tide",
+    "Honored Heirloom",
+    "Ice Tunnel",
+    "Into the Roil",
+    "Island",
+    "Lonely Sandbar",
+    "Maestros Theater",
+    "Mana Leak",
+    "Memory Lapse",
+    "Mind Stone",
+    "Mystic Sanctuary",
+    "Negate",
+    "Nightscape Familiar",
+    "Not Dead After All",
+    "Obscura Storefront",
+    "Ornithopter of Paradise",
+    "Perplex",
+    "Precipitous Drop",
+    "Prismatic Lens",
+    "Rilsa Rael, Kingpin",
+    "Secret Door",
+    "Security Bypass",
+    "Shortcut Seeker",
+    "Spell Pierce",
+    "Stormscape Familiar",
+    "Supernatural Stamina",
+    "Swamp",
+    "Syphon Mind",
+    "Teferi's Time Twist",
+    "Terramorphic Expanse",
+    "Tolarian Terror",
+    "Tragic Slip",
+    "Trailblazer's Torch",
+    "Treasure Cruise",
+    "Ulamog's Crusher",
+    "Underdark Explorer",
+    "Undying Evil",
+    "Undying Malice",
+    "Vicious Battlerager",
+    "Waterfront District",
+    "Witness Protection",
+    "Yuan-Ti Fang-Blade",
+    "Zombie Ogre"
+  ],
+  "event": "Archidekt",
+  "date": "2026-05-26",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/5426823",
+  "mainboard": [
+    {
+      "name": "Aarakocra Sneak",
+      "count": 1
+    },
+    {
+      "name": "Abnormal Endurance",
+      "count": 1
+    },
+    {
+      "name": "Aqueous Form",
+      "count": 1
+    },
+    {
+      "name": "Arcane Denial",
+      "count": 1
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1
+    },
+    {
+      "name": "Ashes to Ashes",
+      "count": 1
+    },
+    {
+      "name": "Bar the Gate",
+      "count": 1
+    },
+    {
+      "name": "Barren Moor",
+      "count": 1
+    },
+    {
+      "name": "Blur",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 1
+    },
+    {
+      "name": "Bonder's Ornament",
+      "count": 1
+    },
+    {
+      "name": "Cast Down",
+      "count": 1
+    },
+    {
+      "name": "Chainer's Edict",
+      "count": 1
+    },
+    {
+      "name": "Clattering Skeletons",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Commander's Sphere",
+      "count": 1
+    },
+    {
+      "name": "Counterspell",
+      "count": 1
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 1
+    },
+    {
+      "name": "Daze",
+      "count": 1
+    },
+    {
+      "name": "Deep Analysis",
+      "count": 1
+    },
+    {
+      "name": "Defile",
+      "count": 1
+    },
+    {
+      "name": "Deranged Assistant",
+      "count": 1
+    },
+    {
+      "name": "Dimir Aqueduct",
+      "count": 1
+    },
+    {
+      "name": "Dimir House Guard",
+      "count": 1
+    },
+    {
+      "name": "Dimir Signet",
+      "count": 1
+    },
+    {
+      "name": "Dismal Backwater",
+      "count": 1
+    },
+    {
+      "name": "Displace",
+      "count": 1
+    },
+    {
+      "name": "Doom Blade",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Fall from Favor",
+      "count": 1
+    },
+    {
+      "name": "Fates' Reversal",
+      "count": 1
+    },
+    {
+      "name": "Feign Death",
+      "count": 1
+    },
+    {
+      "name": "Frantic Search",
+      "count": 1
+    },
+    {
+      "name": "Geistwave",
+      "count": 1
+    },
+    {
+      "name": "Gitaxian Probe",
+      "count": 1
+    },
+    {
+      "name": "Go for the Throat",
+      "count": 1
+    },
+    {
+      "name": "Gurmag Angler",
+      "count": 1
+    },
+    {
+      "name": "Gush",
+      "count": 1
+    },
+    {
+      "name": "High Tide",
+      "count": 1
+    },
+    {
+      "name": "Honored Heirloom",
+      "count": 1
+    },
+    {
+      "name": "Ice Tunnel",
+      "count": 1
+    },
+    {
+      "name": "Into the Roil",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 12
+    },
+    {
+      "name": "Lonely Sandbar",
+      "count": 1
+    },
+    {
+      "name": "Maestros Theater",
+      "count": 1
+    },
+    {
+      "name": "Mana Leak",
+      "count": 1
+    },
+    {
+      "name": "Memory Lapse",
+      "count": 1
+    },
+    {
+      "name": "Mind Stone",
+      "count": 1
+    },
+    {
+      "name": "Mystic Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Negate",
+      "count": 1
+    },
+    {
+      "name": "Nightscape Familiar",
+      "count": 1
+    },
+    {
+      "name": "Not Dead After All",
+      "count": 1
+    },
+    {
+      "name": "Obscura Storefront",
+      "count": 1
+    },
+    {
+      "name": "Ornithopter of Paradise",
+      "count": 1
+    },
+    {
+      "name": "Perplex",
+      "count": 1
+    },
+    {
+      "name": "Precipitous Drop",
+      "count": 1
+    },
+    {
+      "name": "Prismatic Lens",
+      "count": 1
+    },
+    {
+      "name": "Secret Door",
+      "count": 1
+    },
+    {
+      "name": "Security Bypass",
+      "count": 1
+    },
+    {
+      "name": "Shortcut Seeker",
+      "count": 1
+    },
+    {
+      "name": "Spell Pierce",
+      "count": 1
+    },
+    {
+      "name": "Stormscape Familiar",
+      "count": 1
+    },
+    {
+      "name": "Supernatural Stamina",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 9
+    },
+    {
+      "name": "Syphon Mind",
+      "count": 1
+    },
+    {
+      "name": "Teferi's Time Twist",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Tolarian Terror",
+      "count": 1
+    },
+    {
+      "name": "Tragic Slip",
+      "count": 1
+    },
+    {
+      "name": "Trailblazer's Torch",
+      "count": 1
+    },
+    {
+      "name": "Treasure Cruise",
+      "count": 1
+    },
+    {
+      "name": "Ulamog's Crusher",
+      "count": 1
+    },
+    {
+      "name": "Underdark Explorer",
+      "count": 1
+    },
+    {
+      "name": "Undying Evil",
+      "count": 1
+    },
+    {
+      "name": "Undying Malice",
+      "count": 1
+    },
+    {
+      "name": "Vicious Battlerager",
+      "count": 1
+    },
+    {
+      "name": "Waterfront District",
+      "count": 1
+    },
+    {
+      "name": "Witness Protection",
+      "count": 1
+    },
+    {
+      "name": "Yuan-Ti Fang-Blade",
+      "count": 1
+    },
+    {
+      "name": "Zombie Ogre",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Rilsa Rael, Kingpin",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by grixisgrinder"
+  ],
+  "hash": "5834149d48976961",
+  "viewCount": 1162,
+  "manaProfile": {
+    "colors": [
+      "B",
+      "U"
+    ],
+    "pipCounts": {
+      "U": 31,
+      "B": 28
+    },
+    "sourceCounts": {
+      "B": 15,
+      "U": 18
+    },
+    "landCount": 34,
+    "predominantColors": [
+      "U"
+    ],
+    "predominantLands": [
+      {
+        "name": "Island",
+        "count": 12
+      },
+      {
+        "name": "Swamp",
+        "count": 9
+      },
+      {
+        "name": "Barren Moor",
+        "count": 1
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 80,
+      "totalCardCount": 80,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Treasure Cruise"
+}

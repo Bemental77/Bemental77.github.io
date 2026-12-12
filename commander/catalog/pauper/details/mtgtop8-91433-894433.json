@@ -1,0 +1,211 @@
+{
+  "id": "mtgtop8-91433-894433",
+  "format": "pauper",
+  "name": "Gardens",
+  "archetype": "Gardens",
+  "colors": [
+    "B",
+    "G",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Accursed Marauder",
+    "Avenging Hunter",
+    "Bojuka Bog",
+    "Campfire",
+    "Cast Down",
+    "Crypt Rats",
+    "Defile",
+    "Drown in Sorrow",
+    "Duress",
+    "Eviscerator's Insight",
+    "Faerie Macabre",
+    "Fanatical Offering",
+    "Haunted Mire",
+    "Ichor Wellspring",
+    "Khalni Garden",
+    "Lembas",
+    "Nihil Spellbomb",
+    "Rancid Earth",
+    "Snuff Out",
+    "Spinning Darkness",
+    "Suffocating Fumes",
+    "Swamp",
+    "Tithing Blade",
+    "Troll of Khazad-dûm",
+    "Troublemaker Ouphe",
+    "Unmake",
+    "Weather the Storm",
+    "Witch's Cottage"
+  ],
+  "event": "4.tappa Lega Autumn @ Santa Teresa di Riva (Italy)",
+  "date": "",
+  "placement": 5,
+  "source": "mtgtop8",
+  "sourceUrl": "https://mtgtop8.com/event?e=91433&d=894433&f=PAU",
+  "mainboard": [
+    {
+      "name": "Accursed Marauder",
+      "count": 1
+    },
+    {
+      "name": "Avenging Hunter",
+      "count": 1
+    },
+    {
+      "name": "Bojuka Bog",
+      "count": 2
+    },
+    {
+      "name": "Campfire",
+      "count": 2
+    },
+    {
+      "name": "Cast Down",
+      "count": 4
+    },
+    {
+      "name": "Crypt Rats",
+      "count": 3
+    },
+    {
+      "name": "Defile",
+      "count": 3
+    },
+    {
+      "name": "Eviscerator's Insight",
+      "count": 4
+    },
+    {
+      "name": "Fanatical Offering",
+      "count": 4
+    },
+    {
+      "name": "Haunted Mire",
+      "count": 1
+    },
+    {
+      "name": "Ichor Wellspring",
+      "count": 4
+    },
+    {
+      "name": "Khalni Garden",
+      "count": 4
+    },
+    {
+      "name": "Lembas",
+      "count": 3
+    },
+    {
+      "name": "Nihil Spellbomb",
+      "count": 3
+    },
+    {
+      "name": "Snuff Out",
+      "count": 1
+    },
+    {
+      "name": "Spinning Darkness",
+      "count": 1
+    },
+    {
+      "name": "Suffocating Fumes",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 10
+    },
+    {
+      "name": "Tithing Blade",
+      "count": 2
+    },
+    {
+      "name": "Troll of Khazad-dûm",
+      "count": 3
+    },
+    {
+      "name": "Unmake",
+      "count": 1
+    },
+    {
+      "name": "Witch's Cottage",
+      "count": 2
+    }
+  ],
+  "sideboard": [
+    {
+      "name": "Drown in Sorrow",
+      "count": 1
+    },
+    {
+      "name": "Duress",
+      "count": 2
+    },
+    {
+      "name": "Faerie Macabre",
+      "count": 1
+    },
+    {
+      "name": "Rancid Earth",
+      "count": 4
+    },
+    {
+      "name": "Troublemaker Ouphe",
+      "count": 3
+    },
+    {
+      "name": "Weather the Storm",
+      "count": 4
+    }
+  ],
+  "commander": [],
+  "tags": [
+    "Top 8"
+  ],
+  "hash": "0ba10fc349e01389",
+  "manaProfile": {
+    "colors": [
+      "B",
+      "G",
+      "W"
+    ],
+    "pipCounts": {
+      "B": 31,
+      "G": 1,
+      "W": 3
+    },
+    "sourceCounts": {
+      "B": 15,
+      "G": 5
+    },
+    "landCount": 19,
+    "predominantColors": [
+      "B"
+    ],
+    "predominantLands": [
+      {
+        "name": "Swamp",
+        "count": 10
+      },
+      {
+        "name": "Khalni Garden",
+        "count": 4
+      },
+      {
+        "name": "Bojuka Bog",
+        "count": 2
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 22,
+      "totalCardCount": 22,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Troll of Khazad-dûm"
+}

@@ -1,0 +1,502 @@
+{
+  "id": "archidekt-4352920",
+  "format": "paupercommander",
+  "name": "Rocco Combo Pauper EDH",
+  "archetype": "Rocco Combo Pauper EDH",
+  "colors": [
+    "C",
+    "G",
+    "R",
+    "W"
+  ],
+  "mechanics": [],
+  "collections": [],
+  "cardNames": [
+    "Abrade",
+    "Acrobatic Maneuver",
+    "Alley Evasion",
+    "Angel of the Dawn",
+    "Bitter Reunion",
+    "Blacksmith's Skill",
+    "Boros Garrison",
+    "Boros Guildgate",
+    "Calming Verse",
+    "Cathar Commando",
+    "Cloudshift",
+    "Command Tower",
+    "Crib Swap",
+    "Cultivate",
+    "Dawn Charm",
+    "Dawnbringer Cleric",
+    "Devoted Druid",
+    "Disciple of the Sun",
+    "Drifting Meadow",
+    "Elvish Rejuvenator",
+    "Elvish Visionary",
+    "Ephemerate",
+    "Evolving Wilds",
+    "Fiery Cannonade",
+    "Flicker of Fate",
+    "Forest",
+    "Forgotten Cave",
+    "Generous Stray",
+    "Gruul Guildgate",
+    "Gruul Turf",
+    "Haunted Fengraf",
+    "Heliod's Pilgrim",
+    "Icewind Stalwart",
+    "Impact Tremors",
+    "Ivy Lane Denizen",
+    "Joraga Visionary",
+    "Justiciar's Portal",
+    "Kami of False Hope",
+    "Keldon Strike Team",
+    "Khalni Heart Expedition",
+    "Kodama's Reach",
+    "Kor Cartographer",
+    "Kor Celebrant",
+    "Light the Way",
+    "Masked Vandal",
+    "Midnight Guard",
+    "Mold Shambler",
+    "Mountain",
+    "Ondu Giant",
+    "Otherworldly Journey",
+    "Owlbear",
+    "Patrician's Scorn",
+    "Plains",
+    "Presence of Gond",
+    "Priest of Ancient Lore",
+    "Rocco, Cabaretti Caterer",
+    "Rolling Thunder",
+    "Roving Harper",
+    "Sakura-Tribe Elder",
+    "Search Party Captain",
+    "Secluded Steppe",
+    "Selesnya Guildgate",
+    "Selesnya Sanctuary",
+    "Settle Beyond Reality",
+    "Shrine Steward",
+    "Silverglade Elemental",
+    "Smoldering Crater",
+    "Soul Warden",
+    "Soul's Attendant",
+    "Spidersilk Armor",
+    "Spirited Companion",
+    "Spitfire Lagac",
+    "Spore Frog",
+    "Sporemound",
+    "Spring Cleaning",
+    "Suture Priest",
+    "Terramorphic Expanse",
+    "Thraben Inspector",
+    "Totem-Guide Hartebeest",
+    "Tuktuk Rubblefort",
+    "Vines of Vastwood",
+    "Whitemane Lion",
+    "Wood Elves",
+    "Yavimaya Elder",
+    "You're Ambushed on the Road"
+  ],
+  "event": "Archidekt",
+  "date": "2024-03-05",
+  "placement": null,
+  "source": "archidekt",
+  "sourceUrl": "https://archidekt.com/decks/4352920",
+  "mainboard": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Acrobatic Maneuver",
+      "count": 1
+    },
+    {
+      "name": "Alley Evasion",
+      "count": 1
+    },
+    {
+      "name": "Angel of the Dawn",
+      "count": 1
+    },
+    {
+      "name": "Bitter Reunion",
+      "count": 1
+    },
+    {
+      "name": "Blacksmith's Skill",
+      "count": 1
+    },
+    {
+      "name": "Boros Garrison",
+      "count": 1
+    },
+    {
+      "name": "Boros Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Calming Verse",
+      "count": 1
+    },
+    {
+      "name": "Cathar Commando",
+      "count": 1
+    },
+    {
+      "name": "Cloudshift",
+      "count": 1
+    },
+    {
+      "name": "Command Tower",
+      "count": 1
+    },
+    {
+      "name": "Crib Swap",
+      "count": 1
+    },
+    {
+      "name": "Cultivate",
+      "count": 1
+    },
+    {
+      "name": "Dawn Charm",
+      "count": 1
+    },
+    {
+      "name": "Dawnbringer Cleric",
+      "count": 1
+    },
+    {
+      "name": "Devoted Druid",
+      "count": 1
+    },
+    {
+      "name": "Disciple of the Sun",
+      "count": 1
+    },
+    {
+      "name": "Drifting Meadow",
+      "count": 1
+    },
+    {
+      "name": "Elvish Rejuvenator",
+      "count": 1
+    },
+    {
+      "name": "Elvish Visionary",
+      "count": 1
+    },
+    {
+      "name": "Ephemerate",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Fiery Cannonade",
+      "count": 1
+    },
+    {
+      "name": "Flicker of Fate",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 6
+    },
+    {
+      "name": "Forgotten Cave",
+      "count": 1
+    },
+    {
+      "name": "Generous Stray",
+      "count": 1
+    },
+    {
+      "name": "Gruul Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Gruul Turf",
+      "count": 1
+    },
+    {
+      "name": "Haunted Fengraf",
+      "count": 1
+    },
+    {
+      "name": "Heliod's Pilgrim",
+      "count": 1
+    },
+    {
+      "name": "Icewind Stalwart",
+      "count": 1
+    },
+    {
+      "name": "Impact Tremors",
+      "count": 1
+    },
+    {
+      "name": "Ivy Lane Denizen",
+      "count": 1
+    },
+    {
+      "name": "Joraga Visionary",
+      "count": 1
+    },
+    {
+      "name": "Justiciar's Portal",
+      "count": 1
+    },
+    {
+      "name": "Kami of False Hope",
+      "count": 1
+    },
+    {
+      "name": "Keldon Strike Team",
+      "count": 1
+    },
+    {
+      "name": "Khalni Heart Expedition",
+      "count": 1
+    },
+    {
+      "name": "Kodama's Reach",
+      "count": 1
+    },
+    {
+      "name": "Kor Cartographer",
+      "count": 1
+    },
+    {
+      "name": "Kor Celebrant",
+      "count": 1
+    },
+    {
+      "name": "Light the Way",
+      "count": 1
+    },
+    {
+      "name": "Masked Vandal",
+      "count": 1
+    },
+    {
+      "name": "Midnight Guard",
+      "count": 1
+    },
+    {
+      "name": "Mold Shambler",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 6
+    },
+    {
+      "name": "Ondu Giant",
+      "count": 1
+    },
+    {
+      "name": "Otherworldly Journey",
+      "count": 1
+    },
+    {
+      "name": "Owlbear",
+      "count": 1
+    },
+    {
+      "name": "Patrician's Scorn",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 6
+    },
+    {
+      "name": "Presence of Gond",
+      "count": 1
+    },
+    {
+      "name": "Priest of Ancient Lore",
+      "count": 1
+    },
+    {
+      "name": "Rolling Thunder",
+      "count": 1
+    },
+    {
+      "name": "Roving Harper",
+      "count": 1
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "count": 1
+    },
+    {
+      "name": "Search Party Captain",
+      "count": 1
+    },
+    {
+      "name": "Secluded Steppe",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Guildgate",
+      "count": 1
+    },
+    {
+      "name": "Selesnya Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Settle Beyond Reality",
+      "count": 1
+    },
+    {
+      "name": "Shrine Steward",
+      "count": 1
+    },
+    {
+      "name": "Silverglade Elemental",
+      "count": 1
+    },
+    {
+      "name": "Smoldering Crater",
+      "count": 1
+    },
+    {
+      "name": "Soul Warden",
+      "count": 1
+    },
+    {
+      "name": "Soul's Attendant",
+      "count": 1
+    },
+    {
+      "name": "Spidersilk Armor",
+      "count": 1
+    },
+    {
+      "name": "Spirited Companion",
+      "count": 1
+    },
+    {
+      "name": "Spitfire Lagac",
+      "count": 1
+    },
+    {
+      "name": "Spore Frog",
+      "count": 1
+    },
+    {
+      "name": "Sporemound",
+      "count": 1
+    },
+    {
+      "name": "Spring Cleaning",
+      "count": 1
+    },
+    {
+      "name": "Suture Priest",
+      "count": 1
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "count": 1
+    },
+    {
+      "name": "Thraben Inspector",
+      "count": 1
+    },
+    {
+      "name": "Totem-Guide Hartebeest",
+      "count": 1
+    },
+    {
+      "name": "Tuktuk Rubblefort",
+      "count": 1
+    },
+    {
+      "name": "Vines of Vastwood",
+      "count": 1
+    },
+    {
+      "name": "Whitemane Lion",
+      "count": 1
+    },
+    {
+      "name": "Wood Elves",
+      "count": 1
+    },
+    {
+      "name": "Yavimaya Elder",
+      "count": 1
+    },
+    {
+      "name": "You're Ambushed on the Road",
+      "count": 1
+    }
+  ],
+  "sideboard": [],
+  "commander": [
+    {
+      "name": "Rocco, Cabaretti Caterer",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "by HollowScream"
+  ],
+  "hash": "6c64ec1a10a1ed6e",
+  "viewCount": 2010,
+  "manaProfile": {
+    "colors": [
+      "C",
+      "G",
+      "R",
+      "W"
+    ],
+    "pipCounts": {
+      "R": 9,
+      "W": 34,
+      "G": 27
+    },
+    "sourceCounts": {
+      "R": 12,
+      "W": 12,
+      "G": 10,
+      "C": 1
+    },
+    "landCount": 32,
+    "predominantColors": [
+      "R",
+      "W"
+    ],
+    "predominantLands": [
+      {
+        "name": "Forest",
+        "count": 6
+      },
+      {
+        "name": "Mountain",
+        "count": 6
+      },
+      {
+        "name": "Plains",
+        "count": 6
+      }
+    ],
+    "metadataCoverage": {
+      "source": "local-scryfall-bulk",
+      "resolvedCardCount": 84,
+      "totalCardCount": 84,
+      "unresolvedCardNames": [],
+      "complete": true
+    }
+  },
+  "artCard": "Angel of the Dawn"
+}
