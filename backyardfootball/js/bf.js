@@ -576,18 +576,18 @@
     const r = recState(), n = r.n | 0, inv = bf.lastInvite || null, nm = (() => { try { return onlineMod.online.me.name; } catch (e) { return ''; } })();
     bf.recover = { why: String(why).slice(0, 200), kind: kind || 'engine', n, at: Date.now(), state: n < 1 ? 'reloading' : 'failed', busy: n < 1, msg: '' };
     (bf.blog = bf.blog || []).push('RECOVER ' + bf.recover.state + ' (' + bf.recover.kind + ', earlier ' + n + '): ' + bf.recover.why);
-    const retry = () => { bf.recoverReset(); const go = () => { try { location.replace(location.pathname + (inv ? '?join=' + inv.code : '')); } catch (e) { location.reload(); } }; try { bf.sess.set(Object.assign({ mode: 'online', name: nm, entered: true }, inv ? { join: inv.code, host: inv.host ? 1 : 0 } : {})); } catch (e) {} try { Promise.resolve(window.BFSave && BFSave.flush && BFSave.flush()).then(go, go); } catch (e) { go(); } setTimeout(go, 1500); };
+    const reload = () => { const go = () => { try { location.replace(location.pathname + (inv ? '?join=' + inv.code : '')); } catch (e) { location.reload(); } }; try { bf.sess.set(Object.assign({ mode: 'online', name: nm, entered: true }, inv ? { join: inv.code, host: inv.host ? 1 : 0 } : {})); } catch (e) {} try { Promise.resolve(window.BFSave && BFSave.flush && BFSave.flush()).then(go, go); } catch (e) { go(); } setTimeout(go, 1500); }, retry = () => { bf.recoverReset(); reload(); }; // retry = the RETRY button (starts the counting again); reload = the automatic one (the counter stays)
     const hideOld = () => { try { $('err').hidden = true; const d = $('starting'); if (d) d.hidden = true; const o = document.getElementById('peerleft'); if (o) o.remove(); } catch (e) {} };
     if (n < 1) {
       try { sessionStorage.setItem(RK, JSON.stringify({ n: n + 1, at: Date.now(), why: bf.recover.why })); } catch (e) {}
       bf.recover.msg = 'The game stopped. Reconnecting to your friend by itself...'; hideOld(); msg.textContent = bf.recover.msg; gate.style.display = '';
       try { bf.bridge && bf.bridge.sendPage && bf.bridge.sendPage({ cmd: 'restart', why: bf.recover.why }); } catch (e) {}
-      setTimeout(retry, 900); return true;
+      setTimeout(reload, 900); return true;
     }
     bf.recover.msg = 'The game stopped again. Press RETRY to start over.'; hideOld(); msg.textContent = 'The game stopped.'; gate.style.display = '';
     const d = document.createElement('div'); d.id = 'bfrecover'; d.className = 'peerleft'; d.setAttribute('role', 'alertdialog'); d.setAttribute('aria-label', 'The game stopped');
     const h = document.createElement('b'); h.textContent = 'The game stopped again.'; const p = document.createElement('div'); p.className = 'pl-t'; p.textContent = 'It could not reconnect by itself. Press RETRY to start the friend link over. If it keeps happening, press DEBUG LOG and send the file.';
-    const row = document.createElement('div'); row.className = 'pl-r'; const b1 = document.createElement('button'); b1.type = 'button'; b1.className = 'btn'; b1.id = 'recRetry'; b1.textContent = 'RETRY'; b1.style.fontSize = 'calc(1.6 * var(--u, 16px))'; b1.style.minHeight = '56px'; b1.style.minWidth = '180px'; b1.onclick = retry;
+    const row = document.createElement('div'); row.className = 'pl-r'; const b1 = document.createElement('button'); b1.type = 'button'; b1.className = 'btn'; b1.id = 'recRetry'; b1.textContent = 'RETRY'; b1.style.minHeight = '72px'; b1.style.minWidth = '220px'; b1.style.padding = '0 32px'; b1.onclick = retry; /* big; the font is the page's own button font */
     const b2 = document.createElement('button'); b2.type = 'button'; b2.className = 'btn'; b2.id = 'recDebug'; b2.textContent = 'DEBUG LOG'; b2.onclick = () => { try { window.BFDebug && BFDebug.download(); } catch (e) {} };
     row.append(b1, b2); d.append(h, p, row); document.body.appendChild(d); return true;
   };
