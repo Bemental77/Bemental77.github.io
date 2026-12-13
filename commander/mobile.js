@@ -26,8 +26,23 @@
   off.push(function () { mo.disconnect(); });
   defuseGate();
 
+  // ---- permanent names: the battlefield is a scaled 3D scene, so a computed 10px label is drawn ~5px. Counter-scale it to 12px on screen ----
+  function fitSceneText(row) {
+    var k = parseFloat(row.getAttribute("data-scene-scale")); if (!(k > 0)) return;
+    var sc = row.querySelector(".battlefield-scene"), z = 1;
+    if (sc) { var m = /^matrix\(([^,]+),/.exec(getComputedStyle(sc).transform || ""); if (m) z = parseFloat(m[1]) || 1; }
+    var px = Math.min(40, 12 / Math.max(0.05, k * z)).toFixed(2) + "px";
+    if (row.style.getPropertyValue("--mob-bf-text") !== px) row.style.setProperty("--mob-bf-text", px);
+  }
+  function fitAllScenes() { var r = doc.querySelectorAll("[data-scene-scale]"); for (var i = 0; i < r.length; i++) fitSceneText(r[i]); }
+  var fitQueued = false;
+  var mo2 = new MutationObserver(function () { if (fitQueued) return; fitQueued = true; requestAnimationFrame(function () { fitQueued = false; fitAllScenes(); }); });
+  mo2.observe(doc.documentElement, { attributes: true, attributeFilter: ["data-scene-scale"], subtree: true, childList: true });
+  off.push(function () { mo2.disconnect(); });
+  fitAllScenes();
+
   // ---- the card sheet -----------------------------------------------------------------------------------------------------
-  var sheet = null, lastDown = null, passNext = false;
+  var sheet = null, lastDown = null, passNext = false, openedAt = 0;
   var SKIP = /\b(target-legal|attack-candidate|blocker-candidate|attack-selected|action-link|selectable-target|decision-option)\b/;
 
   on(doc, 'pointerdown', function (e) { lastDown = { x: e.clientX, y: e.clientY, type: e.pointerType, t: Date.now() }; }, true);
@@ -92,6 +107,8 @@
       holder.appendChild(c);
     } else holder.classList.add('mob-noart');
     on(el, 'click', function (e) {
+      // the click that ends the very tap which opened the sheet lands on the sheet (it is under the finger by then): not a dismissal
+      if (Date.now() - openedAt < 500) return;
       if (e.target === el) { closeSheet(); return; }
       var b = e.target.closest && e.target.closest('button');
       if (!b) return;
@@ -108,7 +125,7 @@
         }, 60);
       }
     });
-    doc.body.appendChild(el); sheet = el;
+    doc.body.appendChild(el); sheet = el; openedAt = Date.now();
     doc.documentElement.classList.add('mob-sheet-open');
     var cl = el.querySelector('.mob-btn-close'); if (cl) cl.focus({ preventScroll: true });
   }

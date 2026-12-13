@@ -23,8 +23,18 @@
   .my-zone-action-strip-shell:has(.action-strip-decision-stack) .mana-payment-toolbar-pools{width:100%!important;display:flex;flex-wrap:wrap;gap:4px}
   .my-zone-action-strip-shell:has(.action-strip-decision-stack) .mana-payment-editor-header{width:100%!important;height:auto!important}
   .table-decision-submit-slot:empty{display:none!important}
+  /* battlefield tiles: the layout engine fits six 124px columns (+18px gaps) into 374px, i.e. 44px cards. Scale the scene up from its top-left corner;
+     the row already scrolls (overflow:auto, no scrollbar), so a wide board is a swipe away and the tap sheet shows any card in full. */
+  .battlefield-panel .battlefield-scene{transform:scale(1.3)!important;transform-origin:0 0!important}
+  /* own seat header: the name was squeezed to 16px ("A...") by the life total, H, Full control, Priority and the counts on one row */
+  .my-zone-header-meta{flex-wrap:wrap!important;row-gap:2px!important;height:auto!important;max-width:100%}
+  .my-zone-header-meta .player-identity-box{flex:1 1 100%!important;min-width:0!important}
+  .my-zone-header-meta .battlefield-name{flex:1 1 auto!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important;width:auto!important}
+  .battlefield-panel-header--merged{height:auto!important;min-height:48px}
   @layer base{
     .my-zone-action-strip-shell,.table-action-bar,.action-strip-main-region,.action-strip-command-region,.priority-inline-panel{width:100%!important;max-width:none!important}
+    /* Keep hand + Mulligan are two stacked 36px bars: the 69px strip clipped the second one in half (its contents are absolutely positioned, so only the shell height counts) */
+    .my-zone-action-strip-shell:has(.action-strip-command-region--danger){min-height:90px!important;height:90px!important}
     .mobile-hand-rail-list>.hand-card{width:100px!important;min-width:100px!important;max-width:100px!important;flex:0 0 100px!important;height:140px!important}
     .mobile-hand-rail-list{flex-direction:row!important;min-height:0!important;width:max-content!important;height:100%!important}
   }
@@ -66,3 +76,53 @@
   #ironsmith-join-bar a{padding:6px 10px!important;min-height:40px!important}
   body:has(#ironsmith-join-bar) [role="dialog"]::after{content:"";display:block;height:60px;flex:none}
 }
+
+/* ---- phone landscape: the hand is a whole-card strip (the upstream fan peeks 52px of 118px cards off the bottom edge) ---- */
+@media (max-width: 1023px) and (max-height: 540px) and (orientation: landscape) {
+  @layer base {
+    .mobile-mtga-scene{--mobile-mtga-hand-peek-height:106px!important;--mobile-battle-opponent-band-height:108px!important;--mobile-battle-self-band-height:108px!important;--mobile-footer-control-height:64px!important;--mobile-battle-card-height:70px!important;--mobile-battle-card-width:86px!important}
+    .mobile-mtga-hand-fan{clip-path:none!important;height:106px!important;}
+    .mobile-mtga-hand-fan-viewport,.mobile-mtga-hand-fan .hand-zone-viewport-mobile-fan{align-items:flex-end!important;height:100%!important}
+    .mobile-mtga-hand-fan .hand-zone-scroll-mobile-fan{overflow-x:auto!important;overflow-y:hidden!important;padding-bottom:4px!important}
+    .mobile-action-controls .mobile-phase-dock{bottom:calc(108px + env(safe-area-inset-bottom,0px))!important;left:max(132px,env(safe-area-inset-left))!important}
+    .mobile-mtga-hand-fan .hand-layout-item{flex:0 0 74px!important;width:74px!important;min-width:74px!important;max-width:74px!important;height:102px!important;min-height:102px!important;max-height:102px!important;margin-left:2px!important}
+    .mobile-mtga-hand-fan .hand-card{--card-rotate:0deg!important;--card-translate-y:0px!important;--card-translate-x:0px!important;--card-scale:1!important}
+  }
+}
+
+/* ---- legible table text: upstream draws counters, zone labels, phase names and cues at 8-11px. Nothing on the table is under 12px. ---- */
+@layer base {
+  .phase-track-step-label,.phase-track-player-name,.phase-track-priority-cue,.phase-track-turn-cue,
+  .zone-pile-label,.zone-pile-label *,
+  .mobile-mtga-hud-name,.mobile-self-library-count,.mobile-mtga-zone-pill-count,
+  .player-full-control,.player-full-control *,
+  .priority-shortcut-hint,
+  .mobile-mtga-view-toggle,.mobile-mtga-view-toggle *,
+  .topbar-opponent-chip-zone,.topbar-opponent-chip-life,.topbar-opponent-chip-zone *,.player-priority-hold,.player-priority-hold *,
+  .phase-track-stop-legend-meaning,.table-zone-action-button,.table-zone-action-button *,
+  .action-strip-current-phase,.lobby-chat-header,.lobby-chat-header *,.lobby-chat-empty,.lobby-chat-compose button,.lobby-chat-compose input,
+  [class*="text-[7px]"],[class*="text-[8px]"],[class*="text-[9px]"],[class*="text-[10px]"],[class*="text-[11px]"],[class*="text-[8.5px]"],[class*="text-[9.5px]"],[class*="text-[10.5px]"]{font-size:12px!important;line-height:1.15!important}
+}
+/* the zone piles (Deck / GY / Exile) were 29px wide, which only fits an 8px label; at 12px they need 42px */
+@layer base { .mobile-mtga-scene{--mobile-zone-pile-width:42px!important} }
+/* a 12px "Command" label is wider than its 31px pile: grow it leftwards instead of off the screen edge */
+@layer base { .player-zone-piles .zone-pile-label{left:auto!important;right:0!important;width:auto!important;text-align:right!important} }
+/* permanent names on the battlefield: mobile.js sets --mob-bf-text so the label is 12px as drawn (the scene is scaled ~0.4-0.5) */
+@layer base { .arena-permanent-name,.arena-permanent-pt,.battlefield-pt-badge,.battlefield-group-badge{font-size:var(--mob-bf-text,12px)!important} }
+/* ---- joiner / lobby on a phone: the "Try a deck" row was three 103px tiles with the names and Use buttons cut off at the right edge; one per row ---- */
+@media (max-width: 720px) {
+  .lobby-deck-picker .grid-cols-3{grid-template-columns:minmax(0,1fr)!important}
+  .lobby-deck-picker{height:auto!important;min-height:560px}
+  .lobby-deck-picker > section.flex-1{min-height:420px;overflow:visible!important}
+}
+/* desktop: 12px is the floor on a phone; on a 1920x1080 table the same labels get 13px */
+@media (min-width:1024px) and (min-height:541px){ @layer base{
+  .phase-track-step-label,.zone-pile-label,.zone-pile-label *,.priority-shortcut-hint,
+  .phase-track-stop-legend-meaning,.table-zone-action-button,.table-zone-action-button *,.player-priority-hold,.player-priority-hold *,.player-full-control,.player-full-control *{font-size:13px!important}
+} }
+/* the phase track's player legend was sized for 9-11px text: at 12px+ "Alice P1" became "Alice ..." and "TURN 1" wrapped */
+@layer base{ .phase-track-legend{width:auto!important;min-width:210px!important}
+  .phase-track-legend-player{width:auto!important;white-space:nowrap!important;gap:6px!important}
+  .phase-track-player-name,.phase-track-turn-cue,.phase-track-priority-cue{max-width:none!important;overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important;width:auto!important} }
+/* the phase name under PASS (Main I) was light grey on the yellow PASS bar */
+@layer base{ .action-strip-main-region .action-strip-current-phase{color:#3b2c06!important;opacity:1!important} }
