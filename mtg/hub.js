@@ -25,7 +25,7 @@
 
   // an invite link, or a reload of a hosted game, is remembered while the player picks who they are
   const np = q.get('np');
-  const ONLINE_COMMANDER = false;   // ON since the engine carries the command zone, the commander marking and the format over the link (wagic-wasm/PATCHES.md item 9; tests hub_online_cmd_play.mjs). Set false to hide the Commander format from the online screens.
+  const ONLINE_COMMANDER = true;   // ON since the engine carries the command zone, the commander marking and the format over the link (wagic-wasm/PATCHES.md item 9; test hub_online_cmd_play.mjs). Set false to hide the Commander format from the online screens.
   const linkFmt = ONLINE_COMMANDER && q.get('fmt') === 'commander' ? 'commander' : '';                 // the format the host chose, carried in the invite link
   const pending = np && q.get('join') === '1' ? { kind: 'join', room: np, fmt: linkFmt } : (np && q.get('host') === '1' ? { kind: 'host', room: np, fmt: linkFmt } : null);
 
