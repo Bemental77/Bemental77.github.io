@@ -283,7 +283,11 @@
   // at the largest WHOLE multiple that fits (2x, 3x, ...) with sharp pixels; below 2x (small phones) it just fits the screen.
   function fitCanvas() {
     const c = $('canvas'); if (!c) return;
-    const fsEl = document.fullscreenElement; const w = fsEl ? screen.width : window.innerWidth, h = (fsEl ? screen.height : window.innerHeight) - (fsEl ? 0 : 48);
+    const fsEl = document.fullscreenElement;
+    // a phone held sideways keeps a 128px column of controls each side (magic.html) and has no header row; otherwise 48px is left for the header
+    const side = window.matchMedia && matchMedia('(pointer:coarse) and (orientation:landscape)').matches && document.body.classList.contains('playing');
+    const stageFs = fsEl && fsEl.id === 'stage';
+    const w = stageFs ? screen.width : window.innerWidth - (side ? 256 : 0), h = stageFs ? screen.height : window.innerHeight - (side ? 0 : 48);
     // fill the window (aspect 480:272 kept); whole-number steps left black bars and a dead band on a 1920x1080 screen (1440x816 of it).
     // Hard pixels only when the scale is (nearly) a whole number, otherwise smooth so no row of pixels is twice as thick as its neighbour.
     const s = Math.min(w / 480, h / 272);

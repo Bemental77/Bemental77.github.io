@@ -34,9 +34,18 @@
     .who{display:flex;align-items:center;gap:10px}.who .pip{width:34px;height:34px;font-size:16px}
     .banner{background:#17233f;border:1px solid #2f4a86;border-radius:10px;padding:10px 14px;margin:0 0 16px}
     .form{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
-    .picks{display:flex;gap:8px}.picks button{padding:4px;border-radius:50%;border:2px solid transparent;background:none}.picks button.on{border-color:#fff}.picks .pip{width:34px;height:34px;font-size:15px}
+    .picks{display:flex;gap:8px}.picks button{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0;border-radius:50%;border:2px solid transparent;background:none}.picks button.on{border-color:#fff}.picks .pip{width:34px;height:34px;font-size:15px}
     .filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 14px}
-    .filters button.pipb{padding:3px;border-radius:50%;opacity:.45;border:2px solid transparent;background:none}.filters button.pipb.on{opacity:1;border-color:#fff}
+    .filters button.pipb{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0;border-radius:50%;opacity:.45;border:2px solid transparent;background:none}.filters button.pipb.on{opacity:1;border-color:#fff}
+    .filters button.pipb .pip{width:34px;height:34px;font-size:15px}
+    .card.player.pcard{flex-direction:column;align-items:stretch;gap:8px}
+    .pmain{display:flex;align-items:center;gap:12px;width:100%;min-width:0;background:none;border:0;padding:0;text-align:left}
+    .prow{display:flex;align-items:center;gap:12px}
+    .pmain .pip,.prow .pip{width:44px;height:44px;font-size:20px}
+    .pn{min-width:0;flex:1}.pn b{overflow-wrap:anywhere}.pn small{display:block}
+    .pact{display:flex;gap:8px;flex-wrap:wrap}.pact button{min-height:40px;padding:6px 14px;font-size:14px}
+    .pname{flex:1;min-width:0;min-height:44px}
+    .perr,.err{color:#ff9b94;font-size:14px}.perr:empty,.err:empty{display:none}
     .dk{padding:0;overflow:hidden;cursor:pointer;gap:0}
     .dk .art{height:96px;background:#10141f center/cover no-repeat}
     .dk .art{position:relative;display:flex;align-items:flex-end}.dk .artname{font-size:12px;font-weight:600;color:#0b0d12;background:rgba(255,255,255,.55);padding:2px 8px;margin:0 0 6px 8px;border-radius:6px;max-width:calc(100% - 16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -44,8 +53,13 @@
     .dk .pips{display:flex;gap:4px;margin-top:6px}
     .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px}
     .panel pre{margin:8px 0 0;max-height:220px;overflow:auto;font:13px/1.5 ui-monospace,monospace;color:#c9d3ea;white-space:pre-wrap;columns:2}
-    .bar{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:18px 0 4px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .bar{position:sticky;bottom:0;z-index:3;background:var(--bg);border-top:1px solid var(--line);margin-top:16px;padding:10px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .bar select{min-width:0;max-width:100%}
+    html{scroll-padding-bottom:150px}
+    #deckgrid{padding-bottom:16px}
+    #deckinfo{margin-top:0}#deckgrid>#deckinfo{margin:0}
     #invite{width:100%;margin:8px 0}
+    #ironDeck{width:100%;font:13px/1.45 ui-monospace,monospace;color:var(--text);background:#10141f;border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px;resize:vertical}
     #status{margin:12px 0;color:#c9d3ea;min-height:1.4em}
     .fine{color:#7a849a;font-size:12px;margin-top:18px}.fine a{color:inherit}
     .prog{margin:14px 0}.prog .ptext{color:#c9d3ea;margin-bottom:6px;font-size:13px}
@@ -64,11 +78,34 @@
     #hud button{padding:4px 12px;font-size:13px}
     body.playing #hud{display:flex} body.playing #app{display:none}
     #pad{display:none;justify-content:center;gap:6px;flex-wrap:wrap;padding:6px}
-    #pad button{min-width:56px;min-height:44px;font:600 15px system-ui,sans-serif;background:#232a3b;border:1px solid #3a4560;border-radius:8px;touch-action:manipulation}
-    @media (pointer:coarse){body.playing #pad{display:flex}}
+    #pad .dp,#pad .ap{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+    #pad button{min-width:56px;min-height:44px;font:600 15px system-ui,sans-serif;background:#232a3b;border:1px solid #3a4560;border-radius:8px;touch-action:manipulation;padding:6px 10px}
+    body[data-mode=editor] #pad .pd,body:not([data-mode=editor]) #pad .pe{display:none}
+    #rot{display:none;align-items:center;gap:10px;padding:6px 10px;background:#17233f;border-top:1px solid #2f4a86;border-bottom:1px solid #2f4a86;font-size:13px;line-height:1.3}
+    #rot span{flex:1}#rot button{min-height:40px;padding:6px 12px;font-size:13px}#rot.off{display:none!important}
+    @media (pointer:coarse){
+      body.playing #pad{display:flex}
+      #hud .keys{display:none}
+      body.playing #hud{padding:4px 8px;gap:8px;justify-content:space-between}
+      #hud button{min-height:40px;padding:6px 14px}
+    }
+    @media (pointer:coarse) and (orientation:portrait){body.playing #rot{display:flex}}
+    /* a phone held sideways: the picture takes the middle, the controls sit in the two side columns (mtg/page.js fitCanvas leaves 128px each side) */
+    @media (pointer:coarse) and (orientation:landscape){
+      body.playing{overflow:hidden}
+      body.playing #hud{position:fixed;left:0;top:0;width:128px;flex-direction:column;align-items:stretch;z-index:4;background:transparent}
+      body.playing #stage{position:fixed;left:128px;right:128px;top:0;bottom:0;align-items:center}
+      body.playing #pad{position:fixed;inset:0;display:block;padding:0;pointer-events:none}
+      #pad .dp,#pad .ap{position:fixed;bottom:6px;display:grid;gap:6px;pointer-events:auto}
+      #pad .dp{left:4px;grid-template-columns:repeat(3,40px);grid-template-rows:repeat(3,40px)}
+      #pad .dp button{min-width:0;width:40px;height:40px;min-height:0;padding:0}
+      #pad .dp [data-k=ArrowUp]{grid-area:1/2}#pad .dp [data-k=ArrowLeft]{grid-area:2/1}#pad .dp [data-k=ArrowDown]{grid-area:3/2}#pad .dp [data-k=ArrowRight]{grid-area:2/3}
+      #pad .ap{right:4px;grid-template-columns:repeat(2,58px)}
+      #pad .ap button{min-width:0;width:58px;min-height:40px;padding:4px 2px;font-size:13px}
+    }
   </style>
 </head>
-<body>
+<body data-mode="duel">
   <div id="app" class="wrap">
 
     <!-- 1. WHO IS PLAYING. Always the first screen. -->
@@ -80,6 +117,7 @@
       <div id="newform" class="panel" hidden>
         <h2>New player</h2>
         <div class="form"><input id="newname" type="text" maxlength="16" placeholder="Your name" aria-label="Your name" autocomplete="off"><div class="picks" id="picks" role="radiogroup" aria-label="Your colour"></div><button id="createBtn" class="primary" type="button">Create player</button><button id="cancelNew" type="button">Cancel</button></div>
+        <div id="newerr" class="err" role="alert"></div>
       </div>
     </section>
 
@@ -107,6 +145,30 @@
       <div id="status" role="status" aria-live="polite"></div>
     </section>
 
+    <!-- 5. THE IRONSMITH TABLE (Commander, up to 4 players): bring your deck -->
+    <section id="v-iron" class="view" hidden>
+      <div class="top"><button id="ironBack" type="button">&larr; Back</button><div><h2>Commander, up to 4 players</h2><div class="sub" style="margin:0">on the Ironsmith table, as <b id="ironName"></b></div></div></div>
+      <label for="ironDeck" style="color:var(--dim)">Your deck. Paste the decklist as text, with the commander under a Commander heading (or after a blank line, or in the sideboard).</label>
+      <textarea id="ironDeck" rows="12" spellcheck="false" autocomplete="off" placeholder="Commander&#10;1 Krenko, Mob Boss&#10;&#10;Deck&#10;1 Sol Ring&#10;1 Arcane Signet&#10;36 Mountain&#10;..."></textarea>
+      <div class="form"><input id="ironLink" type="text" placeholder="Or a Scryfall deck link, https://scryfall.com/@name/decks/..." aria-label="Deck link" autocomplete="off" style="flex:1;min-width:220px"><button id="ironFetch" type="button">Get deck from link</button></div>
+      <div id="ironStatus" role="status" aria-live="polite" style="margin:12px 0;min-height:1.4em"></div>
+      <div class="bar"><button id="ironGo" class="primary" type="button">Open the table with this deck</button><button id="ironSkip" type="button">Open the table without a deck</button></div>
+      <p class="fine">On the table: make a lobby, send the link to up to three friends, press Start. Your name and deck are filled in. Moxfield and Archidekt do not let other sites read their decks, so on those use Export, copy the text, and paste it above. Decks you save on the table stay in this browser under My Decks.</p>
+    </section>
+
+    <!-- 6. IMPORT A DECK: paste a decklist or a Scryfall link; it is saved to this player's decks (mtg/deckimport.js) -->
+    <section id="v-import" class="view" hidden>
+      <div class="top"><button id="impBack" type="button">&larr; Back</button><div><h2>Import a deck</h2><div class="sub" style="margin:0">Saved to <b id="impWho"></b>'s decks, next to the ones built in the editor.</div></div></div>
+      <label for="impText" style="color:var(--dim)">Paste the decklist as text. Moxfield, Archidekt, MTGO, Arena and Scryfall exports all work, with the commander under a Commander heading (or in the sideboard).</label>
+      <textarea id="impText" rows="12" spellcheck="false" autocomplete="off" style="width:100%;font:13px/1.45 ui-monospace,monospace;color:var(--text);background:#10141f;border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px;resize:vertical" placeholder="Commander&#10;1 Atraxa, Praetors' Voice&#10;&#10;Deck&#10;1 Sol Ring&#10;1x Arcane Signet (CMM) 400&#10;36 Forest&#10;..."></textarea>
+      <div class="form"><input id="impLink" type="text" placeholder="Or a Scryfall deck link, https://scryfall.com/@name/decks/..." aria-label="Deck link" autocomplete="off" style="flex:1;min-width:220px"><button id="impFetch" type="button">Get deck from link</button></div>
+      <div class="form"><input id="impName" type="text" maxlength="40" placeholder="Deck name (optional)" aria-label="Deck name" autocomplete="off" style="flex:1;min-width:180px"><input id="impCmd" type="text" placeholder="Commander (only if the list does not mark one)" aria-label="Commander name" autocomplete="off" style="flex:1;min-width:220px"></div>
+      <div id="impStatus" role="status" aria-live="polite" style="margin:12px 0 4px;min-height:1.4em"></div>
+      <div id="impReport" style="font-size:14px"></div>
+      <div class="bar"><button id="impGo" class="primary" type="button" disabled>Import this deck</button><button id="impPlay" type="button" hidden>Play with it</button><button id="impDecks" type="button" hidden>Open the deck editor</button></div>
+      <p class="fine">Moxfield and Archidekt do not let other websites read their decks, so for those use the site's Export, copy the text, and paste it above. Only a Scryfall deck link can be fetched directly. Names are checked against this game's own card list; a card it does not have is listed above and left out of the saved deck.</p>
+    </section>
+
     <div id="foot">
       <div id="prog" class="prog" hidden><div class="ptext"></div><div class="pbar"><i></i></div></div>
       <p class="fine">The first visit downloads the game engine (about 30 MB, 63 MB unpacked) once; your browser keeps a copy. It downloads while you choose.</p>
@@ -116,10 +178,12 @@
 
   <div id="over" hidden><div class="ptext"></div><div class="pbar"><i></i></div><pre id="diag" hidden style="color:#c9d3ea;font:12px/1.4 monospace;white-space:pre-wrap;max-width:min(640px,90vw);margin-top:18px"></pre></div>
   <div id="result" hidden><b id="resText"></b><button id="resBtn" class="primary" type="button">Back to the menu</button></div>
-  <div id="hud"><button id="leaveBtn" type="button">&larr; Leave game</button><span>Keys: <b class="k">E</b> hand &nbsp; <b class="k">Arrows</b>/<b class="k">W A S D</b> move &nbsp; <b class="k">Space</b> play / select &nbsp; <b class="k">Q</b> next phase (and &ldquo;No&rdquo; to the interrupt prompt)</span></div>
+  <div id="hud"><button id="leaveBtn" type="button">&larr; Leave game</button><span class="keys">Keys: <b class="k">E</b> hand &nbsp; <b class="k">Arrows</b>/<b class="k">W A S D</b> move &nbsp; <b class="k">Space</b> play / select &nbsp; <b class="k">Q</b> next phase (and &ldquo;No&rdquo; to the interrupt prompt)</span></div>
+  <div id="rot"><span>Turn your phone sideways for a bigger picture, or use Fullscreen.</span><button id="rotOk" type="button">Got it</button></div>
   <div id="stage" class="parked"><canvas id="canvas" width="480" height="272" tabindex="0"></canvas></div>
   <div id="pad" aria-label="On-screen controls">
-    <button data-k="KeyE">Hand</button><button data-k="ArrowLeft">&larr;</button><button data-k="ArrowUp">&uarr;</button><button data-k="ArrowDown">&darr;</button><button data-k="ArrowRight">&rarr;</button><button data-k="Space">Select</button><button data-k="KeyQ">Next</button>
+    <div class="dp"><button data-k="ArrowLeft">&larr;</button><button data-k="ArrowUp">&uarr;</button><button data-k="ArrowDown">&darr;</button><button data-k="ArrowRight">&rarr;</button></div>
+    <div class="ap"><button class="pd" data-k="KeyE">Hand</button><button data-k="Space">Select</button><button class="pd" data-k="KeyQ">Next</button><button class="pe" data-k="Enter">Menu</button><button class="pe" data-k="KeyJ">Deck / Cards</button><button class="pe" data-k="KeyK">Sell</button><button class="pe" data-k="KeyQ">Stats &lsaquo;</button><button class="pe" data-k="KeyE">Stats &rsaquo;</button></div>
   </div>
   <script>
     // the engine's Module: canvas + log. The real build (/mtg/wagic.js) needs SharedArrayBuffer, so the page is gated like gamecube.html.
@@ -132,7 +196,11 @@
   <script src="/mtg/net.js"></script>
   <script src="/mtg/scry_bridge.js"></script>
   <script src="/mtg/page.js"></script>
+  <script src="/commander/deck-import.js"></script>
   <script src="/mtg/hub.js"></script>
-  <script>(function(){var M={KeyE:[69,"e"],ArrowLeft:[37,"ArrowLeft"],ArrowUp:[38,"ArrowUp"],ArrowDown:[40,"ArrowDown"],ArrowRight:[39,"ArrowRight"],Space:[32," "],KeyQ:[81,"q"]};function fire(t,code){var m=M[code];var e=new KeyboardEvent(t,{key:m[1],code:code,bubbles:true,cancelable:true});Object.defineProperty(e,"keyCode",{get:function(){return m[0];}});Object.defineProperty(e,"which",{get:function(){return m[0];}});document.dispatchEvent(e);}document.querySelectorAll("#pad button").forEach(function(b){var c=b.getAttribute("data-k");b.addEventListener("pointerdown",function(ev){ev.preventDefault();fire("keydown",c);setTimeout(function(){fire("keyup",c);},120);});});})();</script>
+  <script src="/mtg/ironsmith.js"></script>
+  <script src="/mtg/deckimport.js"></script>
+  <script>(function(){var M={KeyE:[69,"e"],ArrowLeft:[37,"ArrowLeft"],ArrowUp:[38,"ArrowUp"],ArrowDown:[40,"ArrowDown"],ArrowRight:[39,"ArrowRight"],Space:[32," "],KeyQ:[81,"q"],KeyJ:[74,"j"],KeyK:[75,"k"],Enter:[13,"Enter"]};function fire(t,code){var m=M[code];var e=new KeyboardEvent(t,{key:m[1],code:code,bubbles:true,cancelable:true});Object.defineProperty(e,"keyCode",{get:function(){return m[0];}});Object.defineProperty(e,"which",{get:function(){return m[0];}});document.dispatchEvent(e);}document.querySelectorAll("#pad button").forEach(function(b){var c=b.getAttribute("data-k");b.addEventListener("pointerdown",function(ev){ev.preventDefault();fire("keydown",c);setTimeout(function(){fire("keyup",c);},120);});});})();</script>
+  <script>(function(){var r=document.getElementById("rot"),b=document.getElementById("rotOk");try{if(sessionStorage.getItem("mtg.rot")==="1")r.className="off";}catch(e){}b.addEventListener("click",function(){r.className="off";try{sessionStorage.setItem("mtg.rot","1");}catch(e){}});})();</script>
 </body>
 </html>

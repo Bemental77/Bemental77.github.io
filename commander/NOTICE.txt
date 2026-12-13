@@ -1,3 +1,4 @@
 Ironsmith (https://github.com/Chiplis/ironsmith), (c) 2026 Nicolas Siplis, BUSL-1.1 OR AGPL-3.0-or-later; see LICENSE.md.
-This is an unmodified copy of the static build served at https://chiplis.com/ironsmith/ (snapshot taken 2026-12-12), used here for free, non-commercial play.
+This is a copy of the static build served at https://chiplis.com/ironsmith/ (snapshot taken 2026-12-12), used here for free, non-commercial play.
 Card data and pictures load from Scryfall in the visitor browser. Not affiliated with or endorsed by Wizards of the Coast.
+Modifications to that copy (2026-12-13), all small: (1) assets/index-D-T_zLM3.js: one expression changed, new URL("./",window.location.origin) -> new URL("./",window.location.href), so the Invite Link keeps the /commander/ folder; (2) index.html: one added <script src="./deck-import.js" defer> tag; (3) new file deck-import.js (decklist reader, paste helper, Scryfall deck-link fetch, and the ?table=commander arrival from the Magic hub). The rules engine (wasm) is untouched.

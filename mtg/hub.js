@@ -20,23 +20,57 @@
   const pip = (c, txt) => '<span class="pip ' + c + '">' + (txt || (c === 'C' ? '' : c)) + '</span>';
 
   // ---- the screens ----
-  const VIEWS = ['v-profile', 'v-hub', 'v-decks', 'v-online'];
-  function view(id) { for (const v of VIEWS) $(v).hidden = v !== id; window.scrollTo(0, 0); }
+  const VIEWS = ['v-profile', 'v-hub', 'v-decks', 'v-online', 'v-iron', 'v-import'];
+  function view(id) { for (const v of VIEWS) { const e = $(v); if (e) e.hidden = v !== id; } window.scrollTo(0, 0); }
 
   // an invite link, or a reload of a hosted game, is remembered while the player picks who they are
   const np = q.get('np');
-  const ONLINE_COMMANDER = false;   // OFF: over a link the engine does not carry the commander marking (the guest sees the host's deck as lib=93 cmd=0) and the guest's own deck is replaced, then the host aborts in checkSynchro. Needs an engine change.
+  const ONLINE_COMMANDER = false;   // ON since the engine carries the command zone, the commander marking and the format over the link (wagic-wasm/PATCHES.md item 9; tests hub_online_cmd_play.mjs). Set false to hide the Commander format from the online screens.
   const linkFmt = ONLINE_COMMANDER && q.get('fmt') === 'commander' ? 'commander' : '';                 // the format the host chose, carried in the invite link
   const pending = np && q.get('join') === '1' ? { kind: 'join', room: np, fmt: linkFmt } : (np && q.get('host') === '1' ? { kind: 'host', room: np, fmt: linkFmt } : null);
 
+  let pedit = null;                                                   // the player card being renamed / deleted: { id, mode }
+  // a name must be there, and not be another player's (same letters in any case); null when fine
+  function nameProblem(raw, selfId) {
+    const n = String(raw || '').trim().slice(0, 16); if (!n) return 'Type a name.';
+    if (store.list.some((x) => x.id !== selfId && x.name.trim().toLowerCase() === n.toLowerCase())) return 'There is already a player called ' + n + '. Pick another name.';
+    return null;
+  }
+  // deleting a player also deletes the decks saved for it (its profile files in the browser's engine storage) and its Commander table deck
+  async function removePlayer(p) {
+    store.list = store.list.filter((x) => x.id !== p.id); if (store.last === p.id) store.last = ''; save();
+    try { localStorage.removeItem('mtg.ironDeck.v1.' + p.id); } catch (_e) { /* ignore */ }
+    try {
+      const db = await idbOpen(); const all = await idbAll(db); const tx = db.transaction('files', 'readwrite'), os = tx.objectStore('files');
+      for (const k of Object.keys(all)) if (k.indexOf('/Res/profiles/' + p.id + '/') === 0) os.delete(k);
+      await idbDone(tx); db.close();
+    } catch (_e) { /* nothing stored */ }
+    renderProfiles();
+  }
   function renderProfiles() {
     const box = $('players'); box.innerHTML = '';
     const list = store.list.slice().sort((a, b) => (a.id === store.last ? -1 : b.id === store.last ? 1 : 0));
     for (const p of list) {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'card player';
-      b.innerHTML = pip(p.pip, esc((p.name[0] || '?').toUpperCase())) + '<span><b>' + esc(p.name) + '</b><small>' + (p.w | 0) + ' won, ' + (p.l | 0) + ' lost</small></span>';
-      b.addEventListener('click', () => choose(p));
-      box.appendChild(b);
+      const c = document.createElement('div'); c.className = 'card player pcard'; c.dataset.id = p.id;
+      if (pedit && pedit.id === p.id && pedit.mode === 'rename') {
+        c.innerHTML = '<div class="prow">' + pip(p.pip, esc((p.name[0] || '?').toUpperCase())) + '<input type="text" class="pname" maxlength="16" aria-label="New name for ' + esc(p.name) + '" autocomplete="off"></div><div class="perr" role="alert"></div><div class="pact"><button type="button" class="primary psave">Save name</button><button type="button" class="pcancel">Cancel</button></div>';
+        const inp = c.querySelector('.pname'); inp.value = p.name;
+        const doIt = () => { const r = nameProblem(inp.value, p.id); if (r) { c.querySelector('.perr').textContent = r; inp.focus(); return; } p.name = inp.value.trim().slice(0, 16); save(); pedit = null; renderProfiles(); };
+        c.querySelector('.psave').addEventListener('click', doIt); c.querySelector('.pcancel').addEventListener('click', () => { pedit = null; renderProfiles(); });
+        inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') doIt(); else if (e.key === 'Escape') { pedit = null; renderProfiles(); } });
+        box.appendChild(c); setTimeout(() => { inp.focus(); inp.select(); }, 0); continue;
+      }
+      if (pedit && pedit.id === p.id && pedit.mode === 'delete') {
+        c.innerHTML = '<div class="prow">' + pip(p.pip, esc((p.name[0] || '?').toUpperCase())) + '<span class="pn"><b>Delete ' + esc(p.name) + '?</b><small>Its record and every deck saved for it are removed. This cannot be undone.</small></span></div><div class="pact"><button type="button" class="pdelyes" style="background:#7a2a26;border-color:#c0443c;color:#fff">Delete ' + esc(p.name) + '</button><button type="button" class="pcancel">Keep</button></div>';
+        c.querySelector('.pdelyes').addEventListener('click', () => { pedit = null; removePlayer(p); });
+        c.querySelector('.pcancel').addEventListener('click', () => { pedit = null; renderProfiles(); });
+        box.appendChild(c); continue;
+      }
+      c.innerHTML = '<button type="button" class="pmain">' + pip(p.pip, esc((p.name[0] || '?').toUpperCase())) + '<span class="pn"><b>' + esc(p.name) + '</b><small>' + (p.w | 0) + ' won, ' + (p.l | 0) + ' lost</small></span></button><div class="pact"><button type="button" class="prename">Rename</button><button type="button" class="pdel">Delete</button></div>';
+      c.querySelector('.pmain').addEventListener('click', () => choose(p));
+      c.querySelector('.prename').addEventListener('click', () => { pedit = { id: p.id, mode: 'rename' }; renderProfiles(); });
+      c.querySelector('.pdel').addEventListener('click', () => { pedit = { id: p.id, mode: 'delete' }; renderProfiles(); });
+      box.appendChild(c);
     }
     const nb = document.createElement('button'); nb.type = 'button'; nb.className = 'card player'; nb.innerHTML = '<span class="pip C" style="font-size:24px">+</span><span><b>New player</b><small>Create your own</small></span>';
     nb.addEventListener('click', () => openNew()); box.appendChild(nb);
@@ -49,7 +83,8 @@
     $('newname').focus();
   }
   function create() {
-    const name = $('newname').value.trim().slice(0, 16); if (!name) { $('newname').focus(); return; }
+    const name = $('newname').value.trim().slice(0, 16); const bad = nameProblem(name, null); $('newerr').textContent = bad || '';
+    if (bad) { $('newname').focus(); return; }
     const p = { id: slug(name), name, pip: newPip, w: 0, l: 0, deck: 0 };
     store.list.push(p); store.last = p.id; save(); $('newname').value = ''; $('newform').hidden = true; choose(p);
   }
@@ -66,8 +101,8 @@
     { id: 'solo', engine: 'wagic', title: 'Play the computer', desc: 'Pick one of the ready-made decks and play against a computer opponent.', ready: true, go: () => setPurpose('solo') },
     { id: 'commander', engine: 'wagic', title: 'Commander, one on one', desc: 'Pick a Commander deck (100 cards, 40 life, your commander waits in the command zone) and play the computer.', ready: true, go: () => setPurpose('commander') },
     { id: 'online', engine: 'wagic', title: 'Play a friend online', desc: 'Choose your deck, get a link, send it. Your friend opens it and you play in the browser.', ready: true, go: () => { onlineFmt = ''; setPurpose('online'); } },
-    { id: 'editor', engine: 'wagic', title: 'Deck editor', desc: 'Build your own decks from the full card list. They are saved to your player.', ready: true, go: () => API().playLocal({ profile: cur.id, mode: 'editor' }) },
-    { id: 'commander4', engine: 'page', title: 'Commander, up to 4 players', desc: 'Free-for-all Commander with friends, two to four players, on the Ironsmith table. One of you makes a lobby and sends the link.', ready: true, go: () => { location.href = '/commander/'; } },
+    { id: 'editor', engine: 'wagic', title: 'Deck editor', desc: 'Build your own decks from the full card list. They are saved to your player.', ready: true, go: () => { document.body.dataset.mode = 'editor'; API().playLocal({ profile: cur.id, mode: 'editor' }); } },
+    { id: 'commander4', engine: 'page', title: 'Commander, up to 4 players', desc: 'Free-for-all Commander with friends, two to four players, on the Ironsmith table. One of you makes a lobby and sends the link.', ready: true, go: () => { if (window.__mtgIron) window.__mtgIron.open(); else location.href = '/commander/'; } },
   ];
   function renderTiles() {
     const box = $('tiles'); box.innerHTML = '';
@@ -78,6 +113,7 @@
     }
   }
   window.__mtgModes = MODES;
+  window.__mtgHub = { view: view, home: () => renderHub(), cur: () => cur, save: save };      // for mtg/ironsmith.js (the Commander table's deck screen) and mtg/deckimport.js
 
   function renderHub() {
     renderTiles();
@@ -91,6 +127,7 @@
   async function loadDecks() {
     if (DECKS) return DECKS;
     try { DECKS = await (await fetch('/mtg/decks.json')).json(); } catch (_e) { DECKS = []; }
+    for (const d of DECKS) { d.cmdN = d.fmt ? 1 : 0; d.lib = d.size - d.cmdN; }     // size is commander + library for the Commander decks
     const fp = $('fpips'); fp.innerHTML = '';
     for (const c of COLS) { const b = document.createElement('button'); b.type = 'button'; b.className = 'pipb'; b.title = NAMES[c]; b.innerHTML = pip(c); b.addEventListener('click', () => { fcols.has(c) ? fcols.delete(c) : fcols.add(c); b.classList.toggle('on', fcols.has(c)); drawDecks(); }); fp.appendChild(b); }
     return DECKS;
@@ -98,21 +135,54 @@
   // The player's own decks: whatever they built in the editor is saved by page.js in IndexedDB ('wagic-userdata', one record per file of
   // /Res/profiles/<id>/). Those deckN.txt files that the hub did not write itself (it marks its own with a #HUB:1 line) are the player's.
   let MINE = [];
+  const idbOpen = () => new Promise((res, rej) => { const r = indexedDB.open('wagic-userdata', 1); r.onupgradeneeded = () => r.result.createObjectStore('files'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+  const idbAll = (db) => new Promise((res, rej) => { const o = {}; const c = db.transaction('files').objectStore('files').openCursor(); c.onsuccess = () => { const k = c.result; if (k) { o[k.key] = k.value; k.continue(); } else res(o); }; c.onerror = () => rej(c.error); });
+  const idbDone = (tx) => new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error); });
+  // The engine lists a profile's decks from deck1 upwards and stops at the first missing number, so a deck after a gap (deck10 with no deck6) is in
+  // the hub's list but not in the engine's editor. This closes the gaps: decks keep their order and move DOWN to the lowest free numbers, in one
+  // IndexedDB transaction (a move is put-new then delete-old, ascending, so a target number is always free and nothing is overwritten or lost).
+  // The hub's own deck1 (marked #HUB:1) stays where it is. Returns a map { oldSlot: newSlot } of what moved.
+  async function compactSlots(db, all, id) {
+    const re = new RegExp('^/Res/profiles/' + id + '/deck(\\d+)\\.txt$');
+    const slots = []; for (const k of Object.keys(all)) { const m = re.exec(k); if (m && all[k]) slots.push({ k, n: +m[1] }); }
+    slots.sort((a, b) => a.n - b.n);
+    const moved = {}; let next = 1; const tx = db.transaction('files', 'readwrite'), os = tx.objectStore('files');
+    for (const s of slots) {
+      if (s.n === 1 && /^#HUB:1/m.test(new TextDecoder().decode(new Uint8Array(all[s.k])))) { next = 2; continue; }
+      const t = next++; if (t === s.n) continue;
+      const nk = '/Res/profiles/' + id + '/deck' + t + '.txt';
+      os.put(all[s.k], nk); os.delete(s.k); all[nk] = all[s.k]; delete all[s.k]; moved[s.n] = t;
+    }
+    if (Object.keys(moved).length) await idbDone(tx); else { try { tx.abort(); } catch (_e) { /* nothing to do */ } }
+    return moved;
+  }
   async function loadMine() {
     MINE = [];
     try {
-      const db = await new Promise((res, rej) => { const r = indexedDB.open('wagic-userdata', 1); r.onupgradeneeded = () => r.result.createObjectStore('files'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
-      const all = await new Promise((res, rej) => { const o = {}; const c = db.transaction('files').objectStore('files').openCursor(); c.onsuccess = () => { const k = c.result; if (k) { o[k.key] = k.value; k.continue(); } else res(o); }; c.onerror = () => rej(c.error); });
+      const db = await idbOpen();
+      const all = await idbAll(db);
+      try {
+        const moved = await compactSlots(db, all, cur.id);
+        const mm = /^my(\d+)$/.exec(cur.deck || ''); if (mm && moved[mm[1]]) { cur.deck = 'my' + moved[mm[1]]; save(); }
+      } catch (_e) { /* could not renumber: the decks are still listed under their own numbers */ }
       db.close();
       const re = new RegExp('^/Res/profiles/' + cur.id + '/deck(\\d+)\\.txt$');
-      for (const k of Object.keys(all).sort()) {
+      for (const k of Object.keys(all)) {
         const m = re.exec(k); if (!m || !all[k]) continue;
         const txt = new TextDecoder().decode(new Uint8Array(all[k])); if (/^#HUB:1/m.test(txt)) continue;
-        const nm = /^#NAME:(.*)$/m.exec(txt); let n = 0; for (const ln of txt.split(/\r?\n/)) { if (!ln || ln[0] === '#') continue; const q2 = /\*\s*(\d+)\s*$/.exec(ln); n += q2 ? +q2[1] : 1; }
-        MINE.push({ n: 'my' + m[1], slot: +m[1], name: (nm && nm[1].trim()) || 'Deck ' + m[1], desc: 'Built in the deck editor.', cols: '', sig: '', size: n, cards: [], raw: txt, mine: true, fmt: /^#CMD:/m.test(txt) ? 'commander' : '' });
+        const nm = /^#NAME:(.*)$/m.exec(txt); let n = 0, cn = 0;
+        for (const ln of txt.split(/\r?\n/)) {
+          if (!ln) continue;
+          if (ln[0] !== '#') { const q2 = /\*\s*(\d+)\s*$/.exec(ln); n += q2 ? +q2[1] : 1; continue; }
+          if (/^#CMD:/.test(ln)) { const q3 = /\*\s*(\d+)\s*$/.exec(ln); cn += q3 ? +q3[1] : 1; }   // the commander counts too, as it does for the ready-made Commander decks
+        }
+        MINE.push({ n: 'my' + m[1], slot: +m[1], name: (nm && nm[1].trim()) || 'Deck ' + m[1], desc: 'Built in the deck editor.', cols: '', sig: '', size: n + cn, cmdN: cn, lib: n, cards: [], raw: txt, mine: true, fmt: cn ? 'commander' : '' });
       }
+      MINE.sort((a, b) => a.slot - b.slot);                                          // deck2 before deck10
     } catch (_e) { /* no saved decks yet */ }
   }
+  // "100 cards" is ALWAYS the commander plus the library, and says so
+  const countText = (d) => d.cmdN ? d.size + ' cards: ' + (d.cmdN === 1 ? 'commander' : d.cmdN + ' commanders') + ' + ' + d.lib + ' library' : d.size + ' cards';
   const pool = () => MINE.concat(DECKS || []);
   // Commander is played by 'commander' (against the computer) and by the online modes when the host picked the Commander format
   const isCmd = () => purpose === 'commander' || (onlineFmt === 'commander' && (purpose === 'online' || purpose === 'host' || purpose === 'join'));
@@ -162,24 +232,36 @@
     const t = document.createElement('span'); t.className = 'artname'; t.textContent = d.sig || d.name; el.appendChild(t);
   }
   function drawDecks() {
-    const s = $('dsearch').value.trim().toLowerCase(); const g = $('deckgrid'); g.innerHTML = '';
-    const cm = isCmd();
+    const s = $('dsearch').value.trim().toLowerCase(); const g = $('deckgrid'); g.after($('deckinfo')); g.innerHTML = '';   // the preview panel is taken out of the grid before it is cleared
+    const cm = isCmd(); const tiles = [];
     const list = pool().filter((d) => !!d.fmt === cm && (!s || (d.name + ' ' + d.sig).toLowerCase().includes(s)) && [...fcols].every((c) => d.cols.includes(c)));
     $('dcount').textContent = list.length + ' deck' + (list.length === 1 ? '' : 's');
     for (const d of list) {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'card dk' + (sel && sel.n === d.n ? ' sel' : '');
-      b.innerHTML = '<div class="art" data-card="' + esc(d.sig) + '"></div><div class="meta"><b>' + esc(d.name) + '</b><small>' + (d.mine ? 'Your deck' : esc(d.sig)) + ' &middot; ' + d.size + ' cards</small><div class="pips">' + (d.cols ? [...d.cols].map((c) => pip(c)).join('') : pip('C')) + '</div></div>';
-      b.addEventListener('click', () => pickDeck(d)); g.appendChild(b);
+      b.innerHTML = '<div class="art" data-card="' + esc(d.sig) + '"></div><div class="meta"><b>' + esc(d.name) + '</b><small>' + (d.mine ? 'Your deck' : esc(d.sig)) + ' &middot; ' + countText(d) + '</small><div class="pips">' + (d.cols ? [...d.cols].map((c) => pip(c)).join('') : pip('C')) + '</div></div>';
+      b.addEventListener('click', () => pickDeck(d)); g.appendChild(b); tiles.push({ d, b });
       baseArt(b.querySelector('.art'), d);                                          // a colour wash of the deck's colours + the card name, until (or instead of) the real picture
       if (!d.sig) continue; if (io) io.observe(b.querySelector('.art')); else wantArt(b.querySelector('.art'), d.sig);
     }
+    placeInfo();
   }
-  function pickDeck(d) {
+  // the preview of the picked deck sits in the grid, full width, right under the row the picked tile is in (not at the very end of the list)
+  function placeInfo() {
+    const g = $('deckgrid'), info = $('deckinfo'); if (info.hidden || !sel) return;
+    const tiles = [...g.querySelectorAll(':scope > .dk')]; const i = tiles.findIndex((t) => t.classList.contains('sel')); if (i < 0) { info.hidden = true; return; }
+    const cols = Math.max(1, getComputedStyle(g).gridTemplateColumns.split(' ').length);
+    const last = Math.min(tiles.length - 1, (Math.floor(i / cols) + 1) * cols - 1);
+    info.style.gridColumn = '1 / -1'; info.style.marginTop = '0'; g.insertBefore(info, tiles[last].nextSibling);
+  }
+  window.addEventListener('resize', () => { if ($('v-decks') && !$('v-decks').hidden) placeInfo(); });
+  function pickDeck(d, quiet) {
     sel = d; cur.deck = d.n; save();
-    $('deckinfo').hidden = false; $('dname').textContent = d.name; $('ddesc').textContent = d.desc || '';
-    $('dlist').textContent = d.mine ? d.raw.split(/\r?\n/).filter((l) => l && l[0] !== '#').join('\n') : (d.cmd ? 'Commander: ' + d.cmd + '\n\n' : '') + d.cards.map((c) => c[1] + ' ' + c[0]).join('\n');
+    const cmdNames = d.mine ? (d.raw.match(/^#CMD:.*$/gm) || []).map((l) => l.replace(/^#CMD:/, '').replace(/\s*\*\s*\d+\s*$/, '').trim()) : (d.cmd ? [d.cmd] : []);
+    $('deckinfo').hidden = false; $('dname').textContent = d.name; $('ddesc').textContent = countText(d) + (d.desc ? ' - ' + d.desc : '');
+    $('dlist').textContent = (cmdNames.length ? 'Commander: ' + cmdNames.join(' + ') + '\n\nLibrary:\n' : '') + (d.mine ? d.raw.split(/\r?\n/).filter((l) => l && l[0] !== '#').join('\n') : d.cards.map((c) => c[1] + ' ' + c[0]).join('\n'));
     $('goBtn').disabled = false; $('goBtn').textContent = (purpose === 'solo' || purpose === 'commander') ? 'Play with ' + d.name : (purpose === 'join' ? 'Join the game with ' + d.name : 'Continue with ' + d.name);
     drawDecks();
+    if (!quiet) { const info = $('deckinfo'); try { info.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (_e) { info.scrollIntoView(); } }
   }
   function setPurpose(p) {
     purpose = p; sel = null; if ((p === 'join' || p === 'host') && pending) onlineFmt = pending.fmt || '';
@@ -188,7 +270,7 @@
     $('deckTitle').textContent = p === 'solo' ? 'Choose your deck' : (isCmd() ? 'Choose your Commander deck' : 'Choose your deck for the match');
     $('deckSub').textContent = p === 'solo' ? 'Pick a ready-made deck, then who you play against.' : p === 'commander' ? 'Each deck has its commander in the command zone. Then pick who you play against.' : (p === 'join' ? (onlineFmt === 'commander' ? 'Your friend chose Commander. Pick a Commander deck, then you join the game.' : 'Your friend is waiting. Pick a deck, then you join the game.') : (onlineFmt === 'commander' ? 'Commander: each deck has its commander in the command zone, 40 life. Pick a deck, then you get a link to send.' : 'Pick a format and a deck, then you get a link to send.'));
     view('v-decks');
-    loadDecks().then(loadMine).then(() => { fillOpp(); drawDecks(); const d = pool().find((x) => x.n === cur.deck && !!x.fmt === isCmd()); if (d) pickDeck(d); });
+    loadDecks().then(loadMine).then(() => { fillOpp(); drawDecks(); const d = pool().find((x) => x.n === cur.deck && !!x.fmt === isCmd()); if (d) pickDeck(d, true); });
   }
   // the deck in the format Wagic reads for a player's deck
   const deckText = (d) => d.mine ? '#HUB:1\n' + d.raw : '#HUB:1\n#NAME:' + d.name + '\n#DESC:' + (d.desc || '').replace(/\n/g, ' ') + '\n' + (d.cmdRaw ? '#CMD:' + d.cmdRaw + '\n' : '') + d.cards.map((c) => c[0] + ' *' + c[1]).join('\n') + '\n';
@@ -222,7 +304,8 @@
 
   function init() {
     $('createBtn').addEventListener('click', create);
-    $('cancelNew').addEventListener('click', () => { $('newform').hidden = true; });
+    $('cancelNew').addEventListener('click', () => { $('newform').hidden = true; $('newerr').textContent = ''; });
+    $('newname').addEventListener('input', () => { $('newerr').textContent = ''; });
     $('newname').addEventListener('keydown', (e) => { if (e.key === 'Enter') create(); });
     $('switchBtn').addEventListener('click', () => { cur = null; renderProfiles(); view('v-profile'); });
     $('backHub').addEventListener('click', () => (pending ? view('v-profile') : renderHub()));
@@ -232,7 +315,8 @@
     $('fmt').addEventListener('change', () => { onlineFmt = $('fmt').value === 'commander' ? 'commander' : ''; setPurpose('online'); });
     $('leaveBtn').addEventListener('click', leave);
     $('resBtn').addEventListener('click', leave);
-    const fs = document.createElement('button'); fs.type = 'button'; fs.textContent = 'Fullscreen'; fs.addEventListener('click', () => { const s = $('stage'); try { document.fullscreenElement ? document.exitFullscreen() : s.requestFullscreen(); } catch (_e) { /* ignore */ } }); $('hud').appendChild(fs);
+    const fs = document.createElement('button'); fs.type = 'button'; fs.textContent = 'Fullscreen'; if (!document.fullscreenEnabled) fs.hidden = true;                  // iPhone Safari cannot fullscreen a page: no dead button
+    fs.addEventListener('click', () => { const s = matchMedia('(pointer:coarse)').matches ? document.documentElement : $('stage'); try { document.fullscreenElement ? document.exitFullscreen() : s.requestFullscreen(); } catch (_e) { /* ignore */ } }); $('hud').appendChild(fs);
     if (pending) { const b = $('invitebanner'); b.hidden = false; b.textContent = pending.kind === 'join' ? 'You have been invited to a game. Pick your player to continue.' : 'Pick your player to reopen your game.'; }
     renderProfiles(); view('v-profile');
     // test seam: ?player=Name picks (or makes) that player so a script can skip the first screen; a visitor never sees it
