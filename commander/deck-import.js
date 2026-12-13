@@ -181,10 +181,65 @@
     })();
   }, true);
 
+  // ---- /commander/?lobby=<id> opened from a bare invite link (not from the Magic hub, which adds &from=magic after the player chose a deck there) ----
+  // The table fills a joiner's deck from the browser's saved default (or a sample deck). A friend who wants to bring their own gets a way to say so:
+  // a small bar that leads to the Magic page's deck chooser, which sends them back here with the deck stored.
+  var jq = new URLSearchParams(location.search);
+  if (jq.get('lobby') && jq.get('from') !== 'magic' && jq.get('nobar') !== '1') {
+    var bar = document.createElement('div'); bar.id = 'ironsmith-join-bar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Bring your own deck');
+    bar.style.cssText = 'pointer-events:auto;position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2147483000;max-width:min(560px,calc(100vw - 20px));display:flex;align-items:center;gap:10px;background:#17233f;color:#e8ecf4;border:1px solid #2f4a86;border-radius:12px;padding:6px 6px 6px 12px;font:13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';
+    var a = document.createElement('a'); a.href = '/magic.html?cjoin=' + encodeURIComponent(jq.get('lobby')); a.textContent = 'Choose my deck';
+    a.style.cssText = 'flex:none;background:#5b8cff;color:#fff;text-decoration:none;font-weight:600;border-radius:9px;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center';
+    var x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', 'Hide this'); x.textContent = '\u00d7';
+    x.style.cssText = 'flex:none;background:none;border:0;color:#9aa4b8;font-size:24px;line-height:1;min-width:44px;min-height:44px;cursor:pointer';
+    x.addEventListener('click', function () { bar.remove(); });
+    var tx = document.createElement('span'); tx.textContent = 'Bring your own deck?'; tx.style.flex = '1';
+    bar.appendChild(tx); bar.appendChild(a); bar.appendChild(x);
+    var addBar = function () { if (document.body) document.body.appendChild(bar); else document.addEventListener('DOMContentLoaded', addBar); };
+    addBar();
+  }
+
+  // ---- /commander/?lobby=<id>&from=magic: a friend joins with the deck and name chosen on the Magic page ----
+  // The table does not pre-fill a joiner (its Your Name box says Alice and both deck boxes are empty), so this puts the stored name and deck in, the same
+  // way a paste does: main box first, then the Commander(s) box once the boxes are back (a join folds them into a read-only list when the main box changes).
+  if (jq.get('lobby') && jq.get('from') === 'magic') {
+    var jdid = { name: false, deck: false }, jtries = 0, jsets = 0;
+    var jstore = function (k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (_e) { return null; } };
+    var jvis = function (e) { return e && e.offsetParent !== null; };
+    var jtick = function () {
+      var nm = jstore('ironsmith-player-name-v1'), dd = jstore('ironsmith.defaultLobbyDeck.v1');
+      if (nm && jsets < 25) {                                                  // keep it set: the table's own state may write its default back once
+        var inp = Array.prototype.find.call(document.querySelectorAll('input'), function (x) { return jvis(x) && x.getAttribute('aria-label') === 'Your Name'; });
+        if (inp && inp.value !== String(nm)) { jsets++; Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(inp, String(nm)); inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true })); }
+        if (inp && inp.value === String(nm)) jdid.name = true;
+      }
+      if (!jdid.deck && dd && dd.deckText) {
+        var main = Array.prototype.find.call(document.querySelectorAll('textarea'), function (x) { return jvis(x) && /main deck/i.test(x.placeholder || ''); });
+        if (main && !main.value) {
+          jdid.deck = true; fill(main, dd.deckText);
+          (function putCommander() {
+            var all = document.querySelectorAll('textarea'), cmd = null;
+            for (var i = 0; i < all.length; i++) { if (/main deck/i.test(all[i].placeholder || '') || (all[i].value && all[i].value === dd.deckText)) { cmd = all[i + 1]; break; } }
+            if (cmd && /commander/i.test(cmd.placeholder || '')) { fill(cmd, dd.commanderText || ''); return; }
+            var edit = Array.prototype.find.call(document.querySelectorAll('button'), function (b) { return /^edit list$/i.test((b.innerText || '').trim()); });
+            if (edit && jtries % 5 === 0) edit.click();
+            if (++jtries < 60) setTimeout(putCommander, 100);
+          })();
+        }
+      }
+      if (jdid.name && jdid.deck && jsets > 0) setTimeout(function () { var i2 = Array.prototype.find.call(document.querySelectorAll('input'), function (x) { return x.getAttribute('aria-label') === 'Your Name'; }); if (!i2 || i2.value === String(nm)) jmo.disconnect(); }, 3000);
+    };
+    var jmo = new MutationObserver(jtick);
+    jmo.observe(document.documentElement, { childList: true, subtree: true });
+    setTimeout(function () { jmo.disconnect(); }, 90000);
+    jtick();
+  }
+
   // ---- /commander/?table=commander[&seats=2..4]: arrive from the Magic hub with the lobby open and the Commander format chosen ----
   var qp = new URLSearchParams(location.search);
-  if (qp.get('table') === 'commander') {
-    var did = { lobby: false, fmt: false, seats: false }, lastLobbyClick = 0, lastNavClick = 0;
+  if (qp.get('table') === 'commander' && !qp.get('lobby')) {                  // an invite link carries lobby=: a joiner must not be sent to the create screen
+    var did = { lobby: false, fmt: false, seats: false, tab: false, fill: false, build: false }, lastLobbyClick = 0, lastNavClick = 0, lastTabClick = 0, lastBuildClick = 0;
+    var solo = qp.get('solo') === '1';                                         // &solo=1: practise alone (the lobby's Goldfish tab) with the deck the hub stored
     var vis = function (e) { return e && e.offsetParent !== null; };
     var pick = function (sel, v) {
       var s = document.querySelector(sel);
@@ -192,6 +247,22 @@
       if (!Array.prototype.some.call(s.options, function (o) { return o.value === v; })) return false;
       if (s.value !== v) { Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set.call(s, v); s.dispatchEvent(new Event('change', { bubbles: true })); }
       return true;
+    };
+    // Goldfish: open its tab, put the player's deck in the first seat's list box, press Build lobby. The deck comes from the same storage key the lobby's own
+    // Main Deck / Commander(s) boxes are filled from (ironsmith.defaultLobbyDeck.v1), written by the Magic hub (mtg/ironsmith.js).
+    var soloTick = function () {
+      if (did.build || !did.lobby) return;
+      var now = Date.now(), tab = Array.prototype.find.call(document.querySelectorAll('button[aria-pressed]'), function (x) { return vis(x) && (x.innerText || '').trim().toLowerCase() === 'goldfish'; });
+      if (!did.tab) { if (tab && tab.getAttribute('aria-pressed') === 'true') did.tab = true; else if (tab && now - lastTabClick > 2500) { lastTabClick = now; tab.click(); } return; }
+      var ta = Array.prototype.find.call(document.querySelectorAll('textarea'), function (x) { return vis(x) && /list/i.test(x.placeholder || ''); });
+      if (!ta) return;
+      if (!did.fill) {
+        var dd = null; try { dd = JSON.parse(localStorage.getItem('ironsmith.defaultLobbyDeck.v1') || 'null'); } catch (_e) { dd = null; }
+        if (dd && dd.deckText) fill(ta, (dd.commanderText ? 'Commander\n' + dd.commanderText + '\n\n' : '') + 'Deck\n' + dd.deckText);
+        did.fill = true; return;
+      }
+      var build = Array.prototype.find.call(document.querySelectorAll('button'), function (x) { return vis(x) && /^build lobby$/i.test((x.innerText || '').trim()) && !x.disabled; });
+      if (build && now - lastBuildClick > 2500) { lastBuildClick = now; build.click(); did.build = true; }
     };
     var tick = function () {
       var kb = document.querySelector('button[aria-label^="Close keyboard"]');
@@ -207,6 +278,7 @@
           else if (!go && vis(nav) && now - lastNavClick > 5000) { lastNavClick = now; nav.click(); }
         }
       }
+      if (solo) { soloTick(); return; }
       if (!did.fmt && pick('select[aria-label=Official]', 'commander')) did.fmt = true;
       var n = qp.get('seats');
       if (did.fmt && !did.seats && (!n || pick('select[aria-label=Players]', n))) did.seats = true;

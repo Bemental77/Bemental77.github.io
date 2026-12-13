@@ -27,6 +27,7 @@
   const np = q.get('np');
   const ONLINE_COMMANDER = true;   // ON since the engine carries the command zone, the commander marking and the format over the link (wagic-wasm/PATCHES.md item 9; test hub_online_cmd_play.mjs). Set false to hide the Commander format from the online screens.
   const linkFmt = ONLINE_COMMANDER && q.get('fmt') === 'commander' ? 'commander' : '';                 // the format the host chose, carried in the invite link
+  const cjoin = q.get('cjoin') || '';                                  // /magic.html?cjoin=<table id>: a friend's Commander table to join with a deck chosen here
   const pending = np && q.get('join') === '1' ? { kind: 'join', room: np, fmt: linkFmt } : (np && q.get('host') === '1' ? { kind: 'host', room: np, fmt: linkFmt } : null);
 
   let pedit = null;                                                   // the player card being renamed / deleted: { id, mode }
@@ -91,29 +92,35 @@
   function choose(p) {
     cur = p; store.last = p.id; save();
     if (pending) { setPurpose(pending.kind === 'join' ? 'join' : 'host'); return; }
+    if (cjoin && window.__mtgIron && window.__mtgIron.open({ join: cjoin })) return;
     renderHub();
   }
 
   // ---- the modes on the home screen. Each names the ENGINE that plays it, so a new game type is one entry here. ----
   // engine 'wagic' = the engine in this page (mtg/wagic.*); engine 'page' = a separate page of this site that is opened for the player.
   // `ready: false` entries are not shown to visitors.
+  // Commander is played on the Ironsmith table (a page of this site, real text, up to 4 players); Wagic stays for the 60-card computer games, the deck
+  // editor and online 60-card play, and its one on one Commander against the computer is kept as a small "old engine" button (the Ironsmith table has
+  // no computer opponent that plays, so that is the only way to play Commander against the computer). The ids are kept: tests click #t-commander / #t-commander4.
   const MODES = [
-    { id: 'solo', engine: 'wagic', title: 'Play the computer', desc: 'Pick one of the ready-made decks and play against a computer opponent.', ready: true, go: () => setPurpose('solo') },
-    { id: 'commander', engine: 'wagic', title: 'Commander, one on one', desc: 'Pick a Commander deck (100 cards, 40 life, your commander waits in the command zone) and play the computer.', ready: true, go: () => setPurpose('commander') },
-    { id: 'online', engine: 'wagic', title: 'Play a friend online', desc: 'Choose your deck, get a link, send it. Your friend opens it and you play in the browser.', ready: true, go: () => { onlineFmt = ''; setPurpose('online'); } },
+    { id: 'commander4', engine: 'page', main: true, title: 'Commander', desc: '2 to 4 players on a table with real card text. Pick a ready-made deck, one of your own, or paste a list, then send a link to friends or practise alone.', ready: true, go: () => { if (window.__mtgIron) window.__mtgIron.open(); else location.href = '/commander/'; } },
+    { id: 'solo', engine: 'wagic', eng: true, title: 'Play the computer', desc: 'Pick one of the ready-made 60-card decks and play against a computer opponent.', ready: true, go: () => setPurpose('solo') },
+    { id: 'online', engine: 'wagic', eng: true, title: 'Play a friend online', desc: 'Choose your deck, get a link, send it. Your friend opens it and you play in the browser.', ready: true, go: () => { onlineFmt = ''; setPurpose('online'); } },
     { id: 'editor', engine: 'wagic', title: 'Deck editor', desc: 'Build your own decks from the full card list. They are saved to your player.', ready: true, go: () => { document.body.dataset.mode = 'editor'; API().playLocal({ profile: cur.id, mode: 'editor' }); } },
-    { id: 'commander4', engine: 'page', title: 'Commander, up to 4 players', desc: 'Free-for-all Commander with friends, two to four players, on the Ironsmith table. One of you makes a lobby and sends the link.', ready: true, go: () => { if (window.__mtgIron) window.__mtgIron.open(); else location.href = '/commander/'; } },
+    { id: 'commander', engine: 'wagic', old: true, title: 'Commander against the computer', desc: 'Commander one on one against the computer.', ready: true, go: () => setPurpose('commander') },
   ];
   function renderTiles() {
-    const box = $('tiles'); box.innerHTML = '';
+    const box = $('tiles'); box.innerHTML = ''; const old = $('oldrow'); if (old) { for (const b of [...old.querySelectorAll('button')]) b.remove(); old.hidden = true; }
     for (const m of MODES) {
       if (!m.ready) continue;
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'card tile'; b.id = 't-' + m.id;
-      b.innerHTML = '<b>' + esc(m.title) + '</b><span>' + esc(m.desc) + '</span>'; b.addEventListener('click', m.go); box.appendChild(b);
+      const b = document.createElement('button'); b.type = 'button'; b.id = 't-' + m.id; b.addEventListener('click', m.go);
+      if (m.old && old) { b.className = 'oldbtn'; b.textContent = m.title; b.title = 'Old engine (Wagic): small picture, the computer plays the other side'; old.appendChild(b); old.hidden = false; continue; }
+      b.className = 'card tile' + (m.main ? ' main' : '');
+      b.innerHTML = '<b>' + esc(m.title) + '</b><span>' + esc(m.desc) + '</span>' + (m.eng ? '<em class="eng">Old engine</em>' : ''); box.appendChild(b);
     }
   }
   window.__mtgModes = MODES;
-  window.__mtgHub = { view: view, home: () => renderHub(), cur: () => cur, save: save };      // for mtg/ironsmith.js (the Commander table's deck screen) and mtg/deckimport.js
+  window.__mtgHub = { view: view, home: () => renderHub(), cur: () => cur, save: save, decks: () => loadDecks(), mine: async () => { await loadMine(); return MINE; } };      // for mtg/ironsmith.js (the Commander table's deck screen) and mtg/deckimport.js
 
   function renderHub() {
     renderTiles();
@@ -317,6 +324,7 @@
     $('resBtn').addEventListener('click', leave);
     const fs = document.createElement('button'); fs.type = 'button'; fs.textContent = 'Fullscreen'; if (!document.fullscreenEnabled) fs.hidden = true;                  // iPhone Safari cannot fullscreen a page: no dead button
     fs.addEventListener('click', () => { const s = matchMedia('(pointer:coarse)').matches ? document.documentElement : $('stage'); try { document.fullscreenElement ? document.exitFullscreen() : s.requestFullscreen(); } catch (_e) { /* ignore */ } }); $('hud').appendChild(fs);
+    if (cjoin && !pending) { const b = $('invitebanner'); b.hidden = false; b.textContent = 'You have been invited to a Commander table. Pick your player, then your deck.'; }
     if (pending) { const b = $('invitebanner'); b.hidden = false; b.textContent = pending.kind === 'join' ? 'You have been invited to a game. Pick your player to continue.' : 'Pick your player to reopen your game.'; }
     renderProfiles(); view('v-profile');
     // test seam: ?player=Name picks (or makes) that player so a script can skip the first screen; a visitor never sees it
