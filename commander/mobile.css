@@ -126,3 +126,5 @@
   .phase-track-player-name,.phase-track-turn-cue,.phase-track-priority-cue{max-width:none!important;overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important;width:auto!important} }
 /* the phase name under PASS (Main I) was light grey on the yellow PASS bar */
 @layer base{ .action-strip-main-region .action-strip-current-phase{color:#3b2c06!important;opacity:1!important} }
+
+/* rev 2: redeploy after failed Pages deploy of 188983da */
