@@ -279,8 +279,11 @@
   function hostNew(room) { const hb = $('hostBtn'); if (hb) hb.disabled = true; say('Opening your game...'); start('host', room || N().makeCode(5, 'mtg')); }
 
 
-  // crisp scaling: the engine draws 480x272 (PSP size). Stretching that by a fractional factor with smoothing blurs every letter, so it is shown
-  // at the largest WHOLE multiple that fits (2x, 3x, ...) with sharp pixels; below 2x (small phones) it just fits the screen.
+  // sharp scaling: the engine lays the game out in 480x272 units (PSP size) but draws at whatever size the canvas backing store has
+  // (window.WagicSize, polled by the engine each frame -> glViewport + scale; JGE/src/SDLmain.cpp). The backing store is therefore set to the
+  // number of real device pixels the picture covers (CSS size x devicePixelRatio, at most 1920 wide), so every letter is drawn at screen
+  // resolution instead of being a 480x272 picture stretched 3-4x. An older engine build ignores WagicSize and its picture is only stretched.
+  const MAXW = 1920;
   function fitCanvas() {
     const c = $('canvas'); if (!c) return;
     const fsEl = document.fullscreenElement;
@@ -288,11 +291,14 @@
     const side = window.matchMedia && matchMedia('(pointer:coarse) and (orientation:landscape)').matches && document.body.classList.contains('playing');
     const stageFs = fsEl && fsEl.id === 'stage';
     const w = stageFs ? screen.width : window.innerWidth - (side ? 256 : 0), h = stageFs ? screen.height : window.innerHeight - (side ? 0 : 48);
-    // fill the window (aspect 480:272 kept); whole-number steps left black bars and a dead band on a 1920x1080 screen (1440x816 of it).
-    // Hard pixels only when the scale is (nearly) a whole number, otherwise smooth so no row of pixels is twice as thick as its neighbour.
+    // fill the window (aspect 480:272 kept)
     const s = Math.min(w / 480, h / 272);
-    const cw = Math.floor(480 * s), ch = Math.floor(272 * s), ir = Math.abs(s - Math.round(s)) < 0.02 ? 'pixelated' : 'auto';
-    if (c.style.width !== cw + 'px') c.style.width = cw + 'px'; if (c.style.height !== ch + 'px') c.style.height = ch + 'px'; if (c.style.imageRendering !== ir) c.style.imageRendering = ir;
+    const cw = Math.floor(480 * s), ch = Math.floor(272 * s);
+    const dpr = Math.max(1, window.devicePixelRatio || 1);
+    const bw = Math.max(480, Math.min(MAXW, Math.round(cw * dpr))), bh = Math.round(bw * 272 / 480);
+    if (c.width !== bw || c.height !== bh) { c.width = bw; c.height = bh; }
+    const z = window.WagicSize; if (!z || z.w !== bw || z.h !== bh) window.WagicSize = { w: bw, h: bh };
+    if (c.style.width !== cw + 'px') c.style.width = cw + 'px'; if (c.style.height !== ch + 'px') c.style.height = ch + 'px'; if (c.style.imageRendering !== 'auto') c.style.imageRendering = 'auto';
   }
   window.addEventListener('resize', fitCanvas); document.addEventListener('fullscreenchange', fitCanvas);
   // the engine's own video setup clears the canvas size it was given, so the fit is re-applied whenever it drifts (cheap: only writes when different)

@@ -48,7 +48,7 @@ if (ENVIRONMENT_IS_NODE) {
 
 // --pre-jses are emitted after the Module integration code, so that they can
 // refer to Module (if they choose; they can also define Module)
-// include: C:\Users\Admin\AppData\Local\Temp\tmp3dcu4zx7.js
+// include: C:\Users\Admin\AppData\Local\Temp\tmpbj22j5rs.js
 if (!Module["expectedDataFileDownloads"]) Module["expectedDataFileDownloads"] = 0;
 
 Module["expectedDataFileDownloads"]++;
@@ -67,7 +67,7 @@ Module["expectedDataFileDownloads"]++;
       // web worker
       PACKAGE_PATH = encodeURIComponent(location.pathname.substring(0, location.pathname.lastIndexOf("/")) + "/");
     }
-    var PACKAGE_NAME = "C:/Users/Admin/Dev/wagic-wasm/dist/wagic.data";
+    var PACKAGE_NAME = "C:/Users/Admin/Dev/wagic-wasm/dist_hd/wagic.data";
     var REMOTE_PACKAGE_BASE = "wagic.data";
     var REMOTE_PACKAGE_NAME = Module["locateFile"] ? Module["locateFile"](REMOTE_PACKAGE_BASE, "") : REMOTE_PACKAGE_BASE;
     var REMOTE_PACKAGE_SIZE = metadata["remote_package_size"];
@@ -515,9 +515,9 @@ Module["expectedDataFileDownloads"]++;
           // canOwn this data in the filesystem, it is a slice into the heap that will never change
           Module["FS_createDataFile"](name, null, data, true, true, true);
         }
-        Module["removeRunDependency"]("datafile_C:/Users/Admin/Dev/wagic-wasm/dist/wagic.data");
+        Module["removeRunDependency"]("datafile_C:/Users/Admin/Dev/wagic-wasm/dist_hd/wagic.data");
       }
-      Module["addRunDependency"]("datafile_C:/Users/Admin/Dev/wagic-wasm/dist/wagic.data");
+      Module["addRunDependency"]("datafile_C:/Users/Admin/Dev/wagic-wasm/dist_hd/wagic.data");
       if (!Module["preloadResults"]) Module["preloadResults"] = {};
       Module["preloadResults"][PACKAGE_NAME] = {
         fromCache: false
@@ -4573,7 +4573,7 @@ Module["expectedDataFileDownloads"]++;
   });
 }))();
 
-// end include: C:\Users\Admin\AppData\Local\Temp\tmp3dcu4zx7.js
+// end include: C:\Users\Admin\AppData\Local\Temp\tmpbj22j5rs.js
 var programArgs = [];
 
 var thisProgram = "./this.program";
@@ -7637,19 +7637,6 @@ function _SDL_GetVideoInfo() {
   return ret;
 }
 
-function _SDL_GetWindowFromID(...args) {
-  abort("missing function: SDL_GetWindowFromID");
-}
-
-_SDL_GetWindowFromID.stub = true;
-
-function _SDL_GetWindowSize(window, width, height) {
-  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(9, 0, 1, window, width, height);
-  var canvas = Browser.getCanvas();
-  if (width) (growMemViews(), HEAP32)[((width) >> 2)] = canvas.width;
-  if (height) (growMemViews(), HEAP32)[((height) >> 2)] = canvas.height;
-}
-
 const SDL_FINGERDOWN = 1792;
 
 const SDL_FINGERMOTION = 1794;
@@ -7683,7 +7670,7 @@ const SDL_VIDEORESIZE = 28673;
 const SDL_WINDOWEVENT = 512;
 
 /** @param{number} initFlags */ function _SDL_Init(initFlags) {
-  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(10, 0, 1, initFlags);
+  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(9, 0, 1, initFlags);
   SDL.startTime = Date.now();
   SDL.initFlags = initFlags;
   // capture all key events. we just keep down and up, but also capture press to prevent default actions
@@ -7725,12 +7712,12 @@ const SDL_WINDOWEVENT = 512;
 }
 
 function _SDL_PollEvent(ptr) {
-  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(11, 0, 1, ptr);
+  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(10, 0, 1, ptr);
   return SDL.pollEvent(ptr);
 }
 
 function _SDL_PushEvent(ptr) {
-  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(12, 0, 1, ptr);
+  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(11, 0, 1, ptr);
   var copy = _malloc(28);
   _memcpy(copy, ptr, 28);
   SDL.events.push(copy);
@@ -11592,7 +11579,7 @@ var UTF8ToString_cache = {};
    */ var UTF8ToString = (ptr, maxBytesToRead, ignoreNul) => {
   // Only cache full string reads (when maxBytesToRead is omitted).
   // We use `== null` here since its shorter than `=== undefined`
-  var useCache = maxBytesToRead == null && ptr >= 1024 && ptr < 179433;
+  var useCache = maxBytesToRead == null && ptr >= 1024 && ptr < 179993;
   if (useCache) {
     var rtn = UTF8ToString_cache[ptr];
     if (rtn != null) {
@@ -12704,7 +12691,7 @@ var GL = {
 };
 
 function _SDL_SetVideoMode(width, height, depth, flags) {
-  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(13, 0, 1, width, height, depth, flags);
+  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(12, 0, 1, width, height, depth, flags);
   var canvas = Browser.getCanvas();
   [ "touchstart", "touchend", "touchmove", "mousedown", "mouseup", "mousemove", "mousewheel", "wheel", "mouseout", "DOMMouseScroll" ].forEach(e => canvas.addEventListener(e, SDL.receiveEvent, true));
   // (0,0) means 'use fullscreen' in native; in Emscripten, use the current canvas size.
@@ -12738,7 +12725,7 @@ function _SDL_SetVideoMode(width, height, depth, flags) {
 }
 
 function _SDL_SetWindowFullscreen(window, fullscreen) {
-  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(14, 0, 1, window, fullscreen);
+  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(13, 0, 1, window, fullscreen);
   if (Browser.isFullscreen) {
     Browser.getCanvas().exitFullscreen();
     return 1;
@@ -12759,12 +12746,12 @@ function _SDL_SetWindowSize(...args) {
 _SDL_SetWindowSize.stub = true;
 
 function _emscripten_set_window_title(title) {
-  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(16, 0, 1, title);
+  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(15, 0, 1, title);
   return document.title = UTF8ToString(title);
 }
 
 function _SDL_WM_SetCaption(title, icon) {
-  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(15, 0, 1, title, icon);
+  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(14, 0, 1, title, icon);
   if (title) {
     _emscripten_set_window_title(title);
   }
@@ -12834,7 +12821,7 @@ var ___cxa_throw = (ptr, type, destructor) => {
 };
 
 function pthreadCreateProxied(pthread_ptr, attr, startRoutine, arg) {
-  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(17, 0, 1, pthread_ptr, attr, startRoutine, arg);
+  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(16, 0, 1, pthread_ptr, attr, startRoutine, arg);
   return ___pthread_create_js(pthread_ptr, attr, startRoutine, arg);
 }
 
@@ -15499,7 +15486,7 @@ var syscallGetVarargI = () => {
 };
 
 function ___syscall_fcntl64(fd, cmd, varargs) {
-  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(18, 0, 1, fd, cmd, varargs);
+  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(17, 0, 1, fd, cmd, varargs);
   SYSCALLS.varargs = varargs;
   try {
     var stream = SYSCALLS.getStreamFromFD(fd);
@@ -15559,7 +15546,7 @@ function ___syscall_fcntl64(fd, cmd, varargs) {
 }
 
 function ___syscall_fstat64(fd, buf) {
-  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(19, 0, 1, fd, buf);
+  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(18, 0, 1, fd, buf);
   try {
     return SYSCALLS.writeStat(buf, FS.fstat(fd));
   } catch (e) {
@@ -15577,7 +15564,7 @@ const DT_LNK = 10;
 const DT_REG = 8;
 
 function ___syscall_getdents64(fd, dirp, count) {
-  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(20, 0, 1, fd, dirp, count);
+  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(19, 0, 1, fd, dirp, count);
   try {
     var stream = SYSCALLS.getStreamFromFD(fd);
     stream.getdents ||= FS.readdir(stream.path);
@@ -15665,7 +15652,7 @@ const TIOCSPGRP = 21520;
 const TIOCSWINSZ = 21524;
 
 function ___syscall_ioctl(fd, op, varargs) {
-  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(21, 0, 1, fd, op, varargs);
+  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(20, 0, 1, fd, op, varargs);
   SYSCALLS.varargs = varargs;
   try {
     var stream = SYSCALLS.getStreamFromFD(fd);
@@ -15788,7 +15775,7 @@ function ___syscall_ioctl(fd, op, varargs) {
 }
 
 function ___syscall_lstat64(path, buf) {
-  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(22, 0, 1, path, buf);
+  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(21, 0, 1, path, buf);
   try {
     path = SYSCALLS.getStr(path);
     return SYSCALLS.writeStat(buf, FS.lstat(path));
@@ -15799,7 +15786,7 @@ function ___syscall_lstat64(path, buf) {
 }
 
 function ___syscall_mkdirat(dirfd, path, mode) {
-  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(23, 0, 1, dirfd, path, mode);
+  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(22, 0, 1, dirfd, path, mode);
   try {
     path = SYSCALLS.getStr(path);
     path = SYSCALLS.calculateAt(dirfd, path);
@@ -15819,7 +15806,7 @@ const AT_NO_AUTOMOUNT = 2048;
 const AT_SYMLINK_NOFOLLOW = 256;
 
 function ___syscall_newfstatat(dirfd, path, buf, flags) {
-  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(24, 0, 1, dirfd, path, buf, flags);
+  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(23, 0, 1, dirfd, path, buf, flags);
   try {
     path = SYSCALLS.getStr(path);
     var nofollow = flags & AT_SYMLINK_NOFOLLOW;
@@ -15834,7 +15821,7 @@ function ___syscall_newfstatat(dirfd, path, buf, flags) {
 }
 
 function ___syscall_openat(dirfd, path, flags, varargs) {
-  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(25, 0, 1, dirfd, path, flags, varargs);
+  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(24, 0, 1, dirfd, path, flags, varargs);
   SYSCALLS.varargs = varargs;
   try {
     path = SYSCALLS.getStr(path);
@@ -15851,7 +15838,7 @@ function ___syscall_openat(dirfd, path, flags, varargs) {
 }
 
 function ___syscall_renameat(olddirfd, oldpath, newdirfd, newpath) {
-  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(26, 0, 1, olddirfd, oldpath, newdirfd, newpath);
+  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(25, 0, 1, olddirfd, oldpath, newdirfd, newpath);
   try {
     oldpath = SYSCALLS.getStr(oldpath);
     newpath = SYSCALLS.getStr(newpath);
@@ -15866,7 +15853,7 @@ function ___syscall_renameat(olddirfd, oldpath, newdirfd, newpath) {
 }
 
 function ___syscall_rmdir(path) {
-  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(27, 0, 1, path);
+  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(26, 0, 1, path);
   try {
     path = SYSCALLS.getStr(path);
     FS.rmdir(path);
@@ -15878,7 +15865,7 @@ function ___syscall_rmdir(path) {
 }
 
 function ___syscall_stat64(path, buf) {
-  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(28, 0, 1, path, buf);
+  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(27, 0, 1, path, buf);
   try {
     path = SYSCALLS.getStr(path);
     return SYSCALLS.writeStat(buf, FS.stat(path));
@@ -15891,7 +15878,7 @@ function ___syscall_stat64(path, buf) {
 const AT_REMOVEDIR = 512;
 
 function ___syscall_unlinkat(dirfd, path, flags) {
-  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(29, 0, 1, dirfd, path, flags);
+  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(28, 0, 1, dirfd, path, flags);
   try {
     path = SYSCALLS.getStr(path);
     path = SYSCALLS.calculateAt(dirfd, path);
@@ -16323,7 +16310,7 @@ var getEnvStrings = () => {
 };
 
 function _environ_get(__environ, environ_buf) {
-  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(30, 0, 1, __environ, environ_buf);
+  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(29, 0, 1, __environ, environ_buf);
   var bufSize = 0;
   var envp = 0;
   for (var string of getEnvStrings()) {
@@ -16336,7 +16323,7 @@ function _environ_get(__environ, environ_buf) {
 }
 
 function _environ_sizes_get(penviron_count, penviron_buf_size) {
-  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(31, 0, 1, penviron_count, penviron_buf_size);
+  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(30, 0, 1, penviron_count, penviron_buf_size);
   var strings = getEnvStrings();
   (growMemViews(), HEAPU32)[((penviron_count) >> 2)] = strings.length;
   var bufSize = 0;
@@ -16348,7 +16335,7 @@ function _environ_sizes_get(penviron_count, penviron_buf_size) {
 }
 
 function _fd_close(fd) {
-  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(32, 0, 1, fd);
+  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(31, 0, 1, fd);
   try {
     var stream = SYSCALLS.getStreamFromFD(fd);
     FS.close(stream);
@@ -16390,7 +16377,7 @@ const EWOULDBLOCK = 6;
 };
 
 function _fd_read(fd, iov, iovcnt, pnum) {
-  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(33, 0, 1, fd, iov, iovcnt, pnum);
+  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(32, 0, 1, fd, iov, iovcnt, pnum);
   try {
     var stream = SYSCALLS.getStreamFromFD(fd);
     var num = doReadv(stream, iov, iovcnt);
@@ -16403,7 +16390,7 @@ function _fd_read(fd, iov, iovcnt, pnum) {
 }
 
 function _fd_seek(fd, offset, whence, newOffset) {
-  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(34, 0, 1, fd, offset, whence, newOffset);
+  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(33, 0, 1, fd, offset, whence, newOffset);
   offset = bigintToI53Checked(offset);
   try {
     if (isNaN(offset)) return EFBIG;
@@ -16445,7 +16432,7 @@ function _fd_seek(fd, offset, whence, newOffset) {
 };
 
 function _fd_write(fd, iov, iovcnt, pnum) {
-  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(35, 0, 1, fd, iov, iovcnt, pnum);
+  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(34, 0, 1, fd, iov, iovcnt, pnum);
   try {
     var stream = SYSCALLS.getStreamFromFD(fd);
     var num = doWritev(stream, iov, iovcnt);
@@ -17001,32 +16988,81 @@ Module["FS_createLazyFile"] = FS_createLazyFile;
 // either synchronously or asynchronously from other threads in postMessage()d
 // or internally queued events. This way a pthread in a Worker can synchronously
 // access e.g. the DOM on the main thread.
-var proxiedFunctionTable = [ exitOnMainThread, _proc_exit, _SDL_GL_SetAttribute, _SDL_GetTicks, _SDL_LockSurface, _SDL_GL_SwapBuffers, _SDL_GetError, _SDL_GetKeyName, _SDL_GetVideoInfo, _SDL_GetWindowSize, _SDL_Init, _SDL_PollEvent, _SDL_PushEvent, _SDL_SetVideoMode, _SDL_SetWindowFullscreen, _SDL_WM_SetCaption, _emscripten_set_window_title, pthreadCreateProxied, ___syscall_fcntl64, ___syscall_fstat64, ___syscall_getdents64, ___syscall_ioctl, ___syscall_lstat64, ___syscall_mkdirat, ___syscall_newfstatat, ___syscall_openat, ___syscall_renameat, ___syscall_rmdir, ___syscall_stat64, ___syscall_unlinkat, _environ_get, _environ_sizes_get, _fd_close, _fd_read, _fd_seek, _fd_write ];
+var proxiedFunctionTable = [ exitOnMainThread, _proc_exit, _SDL_GL_SetAttribute, _SDL_GetTicks, _SDL_LockSurface, _SDL_GL_SwapBuffers, _SDL_GetError, _SDL_GetKeyName, _SDL_GetVideoInfo, _SDL_Init, _SDL_PollEvent, _SDL_PushEvent, _SDL_SetVideoMode, _SDL_SetWindowFullscreen, _SDL_WM_SetCaption, _emscripten_set_window_title, pthreadCreateProxied, ___syscall_fcntl64, ___syscall_fstat64, ___syscall_getdents64, ___syscall_ioctl, ___syscall_lstat64, ___syscall_mkdirat, ___syscall_newfstatat, ___syscall_openat, ___syscall_renameat, ___syscall_rmdir, ___syscall_stat64, ___syscall_unlinkat, _environ_get, _environ_sizes_get, _fd_close, _fd_read, _fd_seek, _fd_write ];
 
 var ASM_CONSTS = {
-  181696: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role()) ? 1 : 0,
-  181780: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role()) ? 1 : 0,
-  181864: () => {
+  182256: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role()) ? 1 : 0,
+  182340: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role()) ? 1 : 0,
+  182424: () => {
+    if (window.WagicUI) {
+      window.WagicUI.state = null;
+      window.WagicUI.rev++;
+      if (typeof window.WagicUI.onState === "function") {
+        try {
+          window.WagicUI.onState(null);
+        } catch (e) {}
+      }
+    }
+  },
+  182608: () => {
     var p = (typeof WagicPlay !== "undefined") ? WagicPlay : null;
     return (p && p.useDeck === true) ? 1 : 0;
   },
-  181969: () => {
+  182713: () => {
     var p = (typeof WagicPlay !== "undefined") ? WagicPlay : null;
     return (p && p.mode === "solo") ? 1 : ((p && p.mode === "editor") ? 2 : 0);
   },
-  182106: () => {
+  182850: () => {
     var p = (typeof WagicPlay !== "undefined") ? WagicPlay : null;
     var o = p ? (p.opp | 0) : 0;
     return o > 0 ? o : 0;
   },
-  182220: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role() === "host") ? 1 : 0,
-  182313: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role() === "host") ? 1 : 0,
-  182406: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role()) ? 1 : 0,
-  182490: () => {
+  182964: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role() === "host") ? 1 : 0,
+  183057: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role() === "host") ? 1 : 0,
+  183150: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role()) ? 1 : 0,
+  183234: () => {
     var p = (typeof WagicPlay !== "undefined") ? WagicPlay : null;
     return (p && p.mode === "solo") ? 1 : ((p && p.mode === "editor") ? 2 : 0);
+  },
+  183371: () => {
+    var s = window.WagicSize;
+    return (s && s.w > 0 && s.h > 0) ? ((s.w << 16) | s.h) : 0;
+  },
+  183461: () => {
+    var s = window.WagicSize;
+    return (s && s.w > 0 && s.h > 0) ? ((s.w << 16) | s.h) : 0;
   }
 };
+
+function wagic_ui_push(json) {
+  var s = UTF8ToString(json);
+  var U = (window.WagicUI = window.WagicUI || {
+    rev: 0,
+    q: []
+  });
+  U.rev++;
+  U.json = s;
+  try {
+    U.state = JSON.parse(s);
+  } catch (e) {
+    U.err = String(e);
+  }
+  if (typeof U.onState === "function") {
+    try {
+      U.onState(U.state);
+    } catch (e) {
+      U.err = String(e);
+    }
+  }
+}
+
+function wagic_ui_next(buf, n) {
+  var U = window.WagicUI;
+  if (!U || !U.q || !U.q.length) return 0;
+  var s = String(U.q.shift());
+  stringToUTF8(s, buf, n);
+  return 1;
+}
 
 function wagic_play_rules(buf, n) {
   var p = (typeof WagicPlay !== "undefined") ? WagicPlay : null;
@@ -17103,8 +17139,6 @@ function assignWasmImports() {
     /** @export */ SDL_GetKeyName: _SDL_GetKeyName,
     /** @export */ SDL_GetTicks: _SDL_GetTicks,
     /** @export */ SDL_GetVideoInfo: _SDL_GetVideoInfo,
-    /** @export */ SDL_GetWindowFromID: _SDL_GetWindowFromID,
-    /** @export */ SDL_GetWindowSize: _SDL_GetWindowSize,
     /** @export */ SDL_Init: _SDL_Init,
     /** @export */ SDL_PollEvent: _SDL_PollEvent,
     /** @export */ SDL_PushEvent: _SDL_PushEvent,
@@ -17193,6 +17227,8 @@ function assignWasmImports() {
     /** @export */ memory: wasmMemory,
     /** @export */ wagic_art_request,
     /** @export */ wagic_play_rules,
+    /** @export */ wagic_ui_next,
+    /** @export */ wagic_ui_push,
     /** @export */ wn_recv,
     /** @export */ wn_send,
     /** @export */ wn_state
