@@ -99,15 +99,15 @@
   // ---- the modes on the home screen. Each names the ENGINE that plays it, so a new game type is one entry here. ----
   // engine 'wagic' = the engine in this page (mtg/wagic.*); engine 'page' = a separate page of this site that is opened for the player.
   // `ready: false` entries are not shown to visitors.
-  // Commander is played on the Ironsmith table (a page of this site, real text, up to 4 players); Wagic stays for the 60-card computer games, the deck
-  // editor and online 60-card play, and its one on one Commander against the computer is kept as a small "old engine" button (the Ironsmith table has
-  // no computer opponent that plays, so that is the only way to play Commander against the computer). The ids are kept: tests click #t-commander / #t-commander4.
+  // Commander with friends is played on the Ironsmith table (a page of this site, real text, up to 4 players); Ironsmith has no computer opponent that
+  // plays, so Commander against the computer is Wagic's one on one Commander on the card table (mtg/table.js), a full tile right after it (owner,
+  // 2026-12-14: "Need to be able to play commander against the computer also"). The ids are kept: tests click #t-commander / #t-commander4.
   const MODES = [
     { id: 'commander4', engine: 'page', main: true, title: 'Commander', desc: '2 to 4 players on a table with real card text. Pick a ready-made deck, one of your own, or paste a list, then send a link to friends or practise alone.', ready: true, go: () => { if (window.__mtgIron) window.__mtgIron.open(); else location.href = '/commander/'; } },
+    { id: 'commander', engine: 'wagic', main: true, title: 'Commander against the computer', desc: 'Your Commander deck - a ready-made one or one you imported - one on one against a computer Commander deck. 40 life, your commander waits in the command zone.', ready: true, go: () => setPurpose('commander') },
     { id: 'solo', engine: 'wagic', eng: true, title: 'Play the computer', desc: 'Pick one of the ready-made 60-card decks and play against a computer opponent.', ready: true, go: () => setPurpose('solo') },
     { id: 'online', engine: 'wagic', eng: true, title: 'Play a friend online', desc: 'Choose your deck, get a link, send it. Your friend opens it and you play in the browser.', ready: true, go: () => { onlineFmt = ''; setPurpose('online'); } },
     { id: 'editor', engine: 'wagic', title: 'Deck editor', desc: 'Build your own decks from the full card list. They are saved to your player.', ready: true, go: () => { document.body.dataset.mode = 'editor'; API().playLocal({ profile: cur.id, mode: 'editor' }); } },
-    { id: 'commander', engine: 'wagic', old: true, title: 'Commander against the computer', desc: 'Commander one on one against the computer.', ready: true, go: () => setPurpose('commander') },
   ];
   function renderTiles() {
     const box = $('tiles'); box.innerHTML = ''; const old = $('oldrow'); if (old) { for (const b of [...old.querySelectorAll('button')]) b.remove(); old.hidden = true; }
