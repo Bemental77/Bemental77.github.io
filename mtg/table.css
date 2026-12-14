@@ -169,6 +169,12 @@ body.dom-table:not(.tbl-classic) #tbl { display: grid; }
 #tbl .bf.d2 .chip:not(.land) .art { width: max(34px, calc(var(--u) * 2.8)); }
 #tbl .bf.d2 .chip.land { width: calc(var(--u) * 5.8); height: max(34px, calc(var(--u) * 2.5)); }
 #tbl .bf.d3 { gap: 4px; padding: 6px; }
+#tbl .bf.more::after { content: 'Scroll for more'; position: sticky; bottom: 0; flex: 0 0 auto; margin: 0 auto 0 0; order: 99; font-family: var(--mtg-name) !important; font-weight: 700; font-size: 12px; line-height: 1.6; padding: 0 8px; border-radius: 9px; background: #000c; color: var(--dim); pointer-events: none; z-index: 2; }
+/* a dense chip is 28-38px tall: three badges (CMD + ATK + TAP on an attacking commander) ran off its bottom. An attacker / blocker is tapped
+   anyway, and the commander is said again in the card's zoom, so those two give way to the rest; the badges get smaller */
+/* (at every level: on a landscape phone even the full chip had ATK + TAP stacked over its read button) */
+#tbl .bf .chip .bd i.cmd:not(:only-child), #tbl .bf .chip .bd i.atk ~ i.tp, #tbl .bf .chip .bd i.blk ~ i.tp { display: none; }
+#tbl .bf.d2 .chip .bd i, #tbl .bf.d3 .chip .bd i { font-size: 11px; line-height: 1.15; padding: 0 2px; }
 #tbl .bf.d3 .chip:not(.land) { width: calc(var(--u) * 7.6); height: max(30px, calc(var(--u) * 2.5)); }
 #tbl .bf.d3 .chip.hasctr:not(.land) { height: auto; min-height: max(30px, calc(var(--u) * 2.5)); }
 #tbl .bf.d3 .chip:not(.land) .art { width: max(34px, calc(var(--u) * 2.6)); }
@@ -253,6 +259,7 @@ body.dom-table:not(.tbl-classic) #tbl { display: grid; }
 /* chips in a list (choices, graveyard, exile): wide enough for the name and the type line; P/T and the read button follow the name, nothing overlaps */
 #tbl .zl .chip, #tbl .zl .chip.land { width: min(300px, calc(50% - var(--u) * .25)); height: 48px; }
 #tbl .zl .chip .art { width: 44px; }
+#tbl .pickbox .zl .chip, #tbl .pickbox .zl .chip.land { flex: 1 1 min(300px, calc(50% - var(--u) * .25)); width: auto; max-width: 100%; }   /* one choice: the whole row, its name whole */
 #tbl .zl .chip .pt { position: static; flex: none; margin-left: auto; border: 1px solid #3a4f47; border-radius: 6px; padding: 0 5px; font-size: 13px; line-height: 1.15; }
 #tbl .zl .chip .info { position: static; flex: none; transform: none; margin-left: auto; width: 24px; height: 24px; font-size: 12px; }
 #tbl .zl .chip .pt:not([hidden]) + .info { margin-left: 0; }
@@ -322,6 +329,13 @@ body.dom-table:not(.tbl-classic) #tbl { display: grid; }
   #tbl .bf.d1 .chip.land .art, #tbl .bf.d2 .chip.land .art, #tbl .bf.d3 .chip.land .art { width: 30px; }
   #tbl .bf.d1 .chip .pt, #tbl .bf.d2 .chip .pt, #tbl .bf.d3 .chip .pt { font-size: 13px; }
   #tbl .bf.d3 { padding: 4px 6px; gap: 4px; }
+  /* the name is what a dense chip must keep (a 140px chip left "L..." for Leonin Iconoclast once the P/T and the read button took their room):
+     a compact P/T, and at d1 / d2 the name may take two lines (the art strip stays the badges' place: TAP / CMD / SICK) */
+  #tbl .bf.d1 .chip:not(.land) .pt, #tbl .bf.d2 .chip:not(.land) .pt, #tbl .bf.d3 .chip:not(.land) .pt { font-size: 12px; padding: 0 3px; }
+  #tbl .bf.d1 .chip:not(.land) .cn, #tbl .bf.d2 .chip:not(.land) .cn { flex: 1 1 0; font-size: 12px; line-height: 1.1; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  #tbl .bf.d3 .chip:not(.land) .cn { flex: 1 1 0; font-size: 11px; line-height: 1.05; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  /* a dense line keeps its chips (the fit is decided on the widths above) but they share the line's spare room, so the names get it */
+  #tbl .bf.d1 .chip, #tbl .bf.d2 .chip, #tbl .bf.d3 .chip { flex: 1 1 auto; max-width: 230px; }
   /* the command zone chip: wide enough for a commander's name, its type / tax line under it */
   #tbl .cmdrow .chip { width: 210px; }
   /* player strip: one line - medallion, name (+ pool), counts, command zone at the right end; nothing wraps under it (a wrap pushed the battlefield down) */

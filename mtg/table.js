@@ -390,8 +390,13 @@
     R.pick.hidden = false; R.pick.textContent = '';
     const box = el('div', 'box pickbox'), need = s.tc.max >= 1000 ? 'any number' : (s.tc.n + ' of ' + s.tc.max);
     // a scry puts the top cards in the reveal zone and asks "Place on top" for them (wagic_ui.h cands "r"): say so
-    const scry = items.every((x) => x.z === 'r');
+    // ...but the reveal zone is also where a search shows its finds (Land Tax: "up to three basic lands ... into your hand"), so the scry words
+    // are used only when the source card's own rules say scry
+    const srcCard = s.tc.src ? s.players.flatMap((p) => ['bf', 'hand', 'gy', 'ex', 'cmd'].flatMap((z) => p[z] || [])).find((c) => c.n === s.tc.src) : null;
+    const scry = items.every((x) => x.z === 'r') && !!srcCard && /\bscry\b/i.test(rulesOf(srcCard));
     box.appendChild(el('h3', null, (s.tc.src ? s.tc.src + ': ' : '') + (scry ? 'choose the cards to place on top of your library' : 'choose') + ' (' + need + ')'));
+    // the cards not chosen go to the bottom: MTGScryCards::initDisplay puts what is left in the reveal zone under the library (AALibraryBottom)
+    if (scry) box.appendChild(el('div', 'sub', 'Tap a card to keep it on top. Done puts the cards you did not choose on the bottom.'));
     // one list per place; identical cards that are not chosen share one chip with a count (20 Plains in a library are one choice), a tap picks one of them
     const secs = new Map();
     for (const x of items) { const sk = x.seat + x.z; if (!secs.has(sk)) secs.set(sk, { seat: x.seat, z: x.z, list: [] }); secs.get(sk).list.push(x.c); }
@@ -737,6 +742,8 @@
     for (; lv <= DENS.length; lv++) { set(lv); if (host.clientHeight <= 0 || host.scrollHeight <= host.clientHeight + 1) break; }
     if (lv > DENS.length) set(DENS.length);
     host.dataset.fit = String(Math.min(lv, DENS.length));
+    // still more than fits at the densest level: the field scrolls (overflow-y), and a pill at its bottom edge says so, so no permanent is out of sight unannounced
+    host.classList.toggle('more', host.clientHeight > 0 && host.scrollHeight > host.clientHeight + 1);
   }
   window.addEventListener('resize', () => { if (!R) return; R.bfO._fitK = R.bfM._fitK = ''; render(); });
   // the hand scrolls sideways on a phone: when the set of glowing cards changes and none of them is in view, slide the first one into view
@@ -849,7 +856,9 @@
     if (s.tc && mine) {
       const need = s.tc.max >= 1000 ? 'any number' : (s.tc.n + ' of ' + s.tc.max), pk = pickItems().length;
       const onTable = s.players.some((p) => p.vt || p.sel || ['bf', 'cmd', 'hand'].some((z) => (p[z] || []).some((c) => c.vt || c.sel)));
-      prompt = 'Choose' + (s.tc.src ? ' for ' + B(s.tc.src) : '') + ' (' + need + '): ' + (pk && !onTable ? 'pick from the list' : (pk ? 'tap a ringed card or player, or ' + B('Show choices') : (onTable ? 'tap a ringed card or player' : 'nothing can be chosen - tap ' + B('Done') + ' or ' + B('Cancel'))));
+      // only cards in my own hand ringed (e.g. a "discard a card" made me choose): say where, not "a card or player"
+      const lp = s.players[s.loc], handOnly = onTable && !pk && lp && lp.hand.some((c) => c.vt || c.sel) && !s.players.some((p) => p.vt || p.sel || ['bf', 'cmd'].some((z) => (p[z] || []).some((c) => c.vt || c.sel)) || (p.seat !== s.loc && (p.hand || []).some((c) => c.vt || c.sel)));
+      prompt = 'Choose' + (s.tc.src ? ' for ' + B(s.tc.src) : '') + ' (' + need + '): ' + (handOnly ? 'tap a ringed card in your hand' : (pk && !onTable ? 'pick from the list' : (pk ? 'tap a ringed card or player, or ' + B('Show choices') : (onTable ? 'tap a ringed card or player' : 'nothing can be chosen - tap ' + B('Done') + ' or ' + B('Cancel')))));
       // Done needs at least one choice unless the chooser takes "any number" (as before). Enabling it at 0 when "min" is 0 was tried: in a
       // Steelshaper's Gift library search the game then stood still for ~500 harness taps on Done, so "min" 0 is not taken as "Done with nothing works"
       if (pk) acts.push(['Show choices', null, '!pick']);
