@@ -1,0 +1,33 @@
+/* mtg/mtgfonts.css - HARD RULE (owner, 2026-12-13): Magic pages use ONLY the typefaces of official Magic: The Gathering cards.
+   Beleren = card names, type lines, power/toughness -> here: names, titles, buttons, numbers, labels.
+   MPlantin = rules text -> here: every sentence (prompts, descriptions, lists). MPlantin italic = flavour text -> here: secondary notes.
+   Files are the ones already shipped in /commander/assets/ (Ironsmith snapshot). Loaded LAST by magic.html and commander/index.html so it wins. */
+@font-face { font-family: 'Beleren'; src: url(/commander/assets/Beleren2016-Bold-DepiIdNL.woff) format('woff'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'MPlantin'; src: url(/commander/assets/MPlantin-CJXvfqzv.ttf) format('truetype'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'MPlantin'; src: url(/commander/assets/MPlantin-Italic-Dk90HUkQ.ttf) format('truetype'); font-weight: 100 900; font-style: italic; font-display: swap; }
+/* faces Ironsmith's canvas card renderer asks for that are NOT in the snapshot (it would fall back to Georgia): served from the card fonts we have */
+@font-face { font-family: 'Beleren Small Caps'; src: url(/commander/assets/Beleren2016-Bold-DepiIdNL.woff) format('woff'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Matrix'; src: url(/commander/assets/Beleren2016-Bold-DepiIdNL.woff) format('woff'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Matrix Small Caps'; src: url(/commander/assets/Beleren2016-Bold-DepiIdNL.woff) format('woff'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Goudy Medieval'; src: url(/commander/assets/MPlantin-CJXvfqzv.ttf) format('truetype'); font-weight: 100 900; font-display: swap; }
+:root { --mtg-name: 'Beleren', 'MPlantin', serif; --mtg-text: 'MPlantin', 'Beleren', serif;
+  /* Ironsmith's own font variables, so its components follow the rule too */
+  --ironsmith-ui-font: 'Beleren', 'MPlantin', serif !important; --font-heading: 'Beleren', 'MPlantin', serif !important; --flat-font: 'MPlantin', 'Beleren', serif !important; --stack-font: 'MPlantin', 'Beleren', serif !important; --font-mono: 'MPlantin', 'Beleren', serif !important; }
+/* Ironsmith hard-codes Rajdhani on some counters and sets its font variable from script (inline): beat both */
+html body .battlefield-life, html body [class*="counter"], html body [class*="life"] { font-family: var(--mtg-name) !important; }
+
+/* everything is rules text unless it is a name/label (below); weight 400 everywhere so no faux-bold smears MPlantin */
+html, html body, html body *, html body *::before, html body *::after, html body input, html body textarea, html body select, html body button { font-family: var(--mtg-text) !important; }
+
+/* names, titles, controls, numbers: Beleren (it has one weight - bold - like the cards) */
+html body h1, html body h2, html body h3, html body h4, html body h5, html body h6, html body b, html body strong, html body th, html body label, html body legend, html body summary,
+html body button, html body [role="button"], html body [role="tab"], html body .btn, html body input[type="button"], html body input[type="submit"], html body select,
+html body #tbl .cn, html body #tbl .cdface .h, html body #tbl .cap .t, html body #tbl .nm, html body #tbl .life, html body #tbl .pt, html body #tbl .pt2, html body #tbl .pt3,
+html body #tbl .ms, html body #tbl .tb-phase, html body #tbl .tb-phase *, html body #tbl .steps i, html body #tbl .cnt, html body #tbl .cnt *, html body #tbl .who, html body #tbl .bd i,
+html body #tbl .ty, html body #tbl .ct, html body #tbl .ty2, html body #tbl .si, html body #tbl .sl, html body #tbl .pc, html body #tbl .card-z .info h3, html body #tbl .cts { font-family: var(--mtg-name) !important; }
+html body b, html body strong, html body h1, html body h2, html body h3, html body button { font-weight: 700; }
+
+/* rules text keeps MPlantin even inside controls that are otherwise Beleren */
+html body #tbl .cdface .tx, html body #tbl .card-z .info .rules, html body #tbl .prompt, html body #tbl .prompt *:not(b):not(.pc), html body #tbl .emp, html body #tbl .card-z .info .st { font-family: var(--mtg-text) !important; }
+html body #tbl .prompt b { font-family: var(--mtg-name) !important; }
+html body small, html body #tbl .emp { font-style: italic; }
