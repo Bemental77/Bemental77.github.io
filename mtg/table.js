@@ -81,15 +81,16 @@
     root.innerHTML = '' +
       '<div class="tb-top"><button id="tbLeave" type="button">Leave</button><div class="tb-phase"><b id="tbTurn"></b><span class="who" id="tbWho"></span><span class="steps" id="tbSteps"></span></div><button id="tbAuto" type="button" title="Skip the steps where you have nothing to do"></button><button id="tbClassic" type="button" title="Show the original game picture">Classic view</button></div>' +
       '<div class="side opp"><div class="pl opp" id="plO"></div><div class="bf" id="bfO"></div></div>' +
-      '<div class="mid" id="tbMid" hidden><div class="stack" id="tbStack"></div></div>' +
+      '<div class="mid" id="tbMid"><div class="stack" id="tbStack"></div></div>' +
       '<div class="side me"><div class="bf" id="bfM"></div><div class="pl me" id="plM"></div></div>' +
       // the dock sits right above the hand, in thumb reach on a phone: what to do next + the buttons that do it
       '<div class="dock" id="tbDock"><div class="prompt" id="tbPrompt"></div><div class="acts" id="tbActs"></div></div>' +
       '<div class="hand" id="tbHand"></div>' +
-      '<div class="mod" id="tbZoom" hidden></div><div class="mod" id="tbMenu" hidden></div><div class="mod" id="tbZone" hidden></div><div class="toast" id="tbToast" hidden></div>';
+      '<div class="mod" id="tbZoom" hidden></div><div class="mod" id="tbMenu" hidden></div><div class="mod" id="tbZone" hidden></div><div class="toast" id="tbToast" hidden></div><div class="tbBanner" id="tbBanner" aria-live="polite"></div>';
     document.body.appendChild(root);
     R = { root, turn: root.querySelector('#tbTurn'), who: root.querySelector('#tbWho'), steps: root.querySelector('#tbSteps'), plO: root.querySelector('#plO'), plM: root.querySelector('#plM'), bfO: root.querySelector('#bfO'), bfM: root.querySelector('#bfM'),
-      stack: root.querySelector('#tbStack'), mid: root.querySelector('#tbMid'), prompt: root.querySelector('#tbPrompt'), acts: root.querySelector('#tbActs'), hand: root.querySelector('#tbHand'), zoom: root.querySelector('#tbZoom'), menu: root.querySelector('#tbMenu'), zone: root.querySelector('#tbZone'), toast: root.querySelector('#tbToast') };
+      stack: root.querySelector('#tbStack'), mid: root.querySelector('#tbMid'), prompt: root.querySelector('#tbPrompt'), acts: root.querySelector('#tbActs'), hand: root.querySelector('#tbHand'), zoom: root.querySelector('#tbZoom'), menu: root.querySelector('#tbMenu'), zone: root.querySelector('#tbZone'), toast: root.querySelector('#tbToast'), banner: root.querySelector('#tbBanner') };
+    R.acts.addEventListener('click', (e) => { const b = e.target.closest('button[data-c]'); if (b && !b.disabled) send(b.dataset.c); });
     root.querySelector('#tbLeave').addEventListener('click', () => { const b = document.getElementById('leaveBtn'); if (b) b.click(); });
     root.querySelector('#tbClassic').addEventListener('click', () => { document.body.classList.toggle('tbl-classic'); root.querySelector('#tbClassic').textContent = document.body.classList.contains('tbl-classic') ? 'Table view' : 'Classic view'; });
     const ab = root.querySelector('#tbAuto'), abTxt = () => { ab.textContent = autoOn() ? 'Auto-pass on' : 'Full control'; ab.classList.toggle('on', autoOn()); };
@@ -153,7 +154,7 @@
       if (want !== e) host.insertBefore(e, want);
       prev = e;
     });
-    for (const [k, e] of old) if (!seen.has(k)) { e.remove(); old.delete(k); }
+    for (const [k, e] of old) if (!seen.has(k)) { Fx.leave(e); e.remove(); old.delete(k); }
   }
 
   // ---- zoom / zone list / menu ----
@@ -443,6 +444,55 @@
     return false;
   }
 
+  // ---- motion: every change on the table moves instead of jumping ----
+  // FLIP: positions are read before a render and after it; a card whose place changed slides from the old place (the 'translate' property, so it
+  // adds to the lift of a glowing hand card instead of replacing it). A new card fades/scales in; a card that left fades out as a ghost - and if a
+  // card of the same name arrived elsewhere in the same render (hand -> battlefield) the ghost flies there first.
+  const Fx = (function () {
+    const mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+    const EASE = 'cubic-bezier(.2,.8,.2,1)';
+    let snap = null, gone = [];
+    const off = () => mq.matches || document.hidden || !R || document.body.classList.contains('tbl-classic') || !Element.prototype.animate;
+    const hosts = () => [R.bfO, R.bfM, R.hand, R.plO, R.plM];
+    function each(fn) { for (const h of hosts()) for (const e of h.querySelectorAll('.chip, .hc')) fn(e); }
+    function pos(e) { const r = e.getBoundingClientRect(), h = e.parentElement === R.hand ? R.hand.scrollLeft : 0; return { x: r.left + h, y: r.top, r }; }
+    function before() { for (const x of gone) x.g.remove(); snap = null; gone = []; if (off()) return; snap = new Map(); each((e) => { if (e._fx) { e._fx.cancel(); e._fx = null; } }); each((e) => snap.set(e, pos(e))); }
+    function leave(e) {
+      const p = snap && snap.get(e); if (!p || p.r.width <= 0) return;
+      const g = e.cloneNode(true); g.classList.add('fx-ghost'); g.removeAttribute('data-z'); g.removeAttribute('data-seat');
+      Object.assign(g.style, { position: 'fixed', left: p.r.left + 'px', top: p.r.top + 'px', width: p.r.width + 'px', height: p.r.height + 'px', margin: '0', zIndex: 40, pointerEvents: 'none' });
+      R.root.appendChild(g); gone.push({ n: e._c && e._c.n, g, r: p.r });
+    }
+    function after() {
+      if (!snap) { for (const x of gone) x.g.remove(); gone = []; return; }
+      const fresh = [];
+      each((e) => {
+        const o = snap.get(e);
+        if (!o) { fresh.push(e); return; }
+        const p = pos(e), dx = o.x - p.x, dy = o.y - p.y;
+        if (Math.abs(dx) + Math.abs(dy) > 1) e._fx = e.animate([{ translate: dx + 'px ' + dy + 'px' }, { translate: '0px 0px' }], { duration: 320, easing: EASE });
+      });
+      for (const e of fresh) {
+        const r = e.getBoundingClientRect(), gi = gone.findIndex((x) => x.n && e._c && x.n === e._c.n);
+        if (gi >= 0 && r.width > 0) {                                       // the same card moved zones: fly the ghost onto the new card, then show it
+          const x = gone.splice(gi, 1)[0], sx = r.width / x.r.width, sy = r.height / x.r.height;
+          x.g.style.transformOrigin = '0 0';
+          x.g.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(' + (r.left - x.r.left) + 'px,' + (r.top - x.r.top) + 'px) scale(' + sx + ',' + sy + ')', opacity: .35 }], { duration: 380, easing: EASE }).onfinish = () => x.g.remove();
+          e._fx = e.animate([{ opacity: 0 }, { opacity: 0, offset: .6 }, { opacity: 1 }], { duration: 420, easing: 'ease-out' });
+        } else e._fx = e.animate([{ opacity: 0, scale: '.82' }, { opacity: 1, scale: '1' }], { duration: 280, easing: EASE });
+      }
+      for (const x of gone) x.g.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-10px) scale(.92)' }], { duration: 260, easing: 'ease-in' }).onfinish = () => x.g.remove();
+      gone = []; snap = null;
+    }
+    function pop(node, kf, ms) { if (!off() && node) node.animate(kf, { duration: ms || 260, easing: EASE }); }
+    let bannerT = 0;
+    function banner(text, cls) {
+      if (off()) return; const b = R.banner; b.textContent = text; b.className = 'tbBanner on ' + cls;
+      clearTimeout(bannerT); bannerT = setTimeout(() => { b.className = 'tbBanner ' + cls; }, 1100);
+    }
+    return { before, leave, after, pop, banner, off };
+  })();
+
   // ---- render ----
   function renderPlayer(host, p, bf) {
     if (!host._built) {
@@ -455,7 +505,13 @@
     host.dataset.seat = p.seat; for (const b of host.querySelectorAll('button.cnt')) b.dataset.seat = p.seat;
     const r = host._r, cls = (host.classList.contains('me') ? 'pl me' : 'pl opp') + (p.vt ? ' vt' : '') + (p.sel ? ' sel' : ''); if (host.className !== cls) host.className = cls;
     const nm = nameOf(p); if (r.nm.textContent !== nm) r.nm.textContent = nm;
-    r.life.textContent = p.life; r.life.className = 'life' + (p.life <= 5 ? ' low' : '');
+    if (host._life != null && host._life !== p.life) {
+      const d = p.life - host._life, f = el('span', 'lifefx ' + (d < 0 ? 'down' : 'up'), (d > 0 ? '+' : '') + d); r.life.appendChild(f); setTimeout(() => f.remove(), 1200);
+      Fx.pop(r.life, [{ scale: '1.45', color: d < 0 ? '#ff6b5e' : '#7dffa8' }, { scale: '1' }], 520);
+    }
+    host._life = p.life;
+    if (r.life.firstChild && r.life.firstChild.nodeType === 3) { if (r.life.firstChild.data !== String(p.life)) r.life.firstChild.data = String(p.life); } else r.life.insertBefore(document.createTextNode(String(p.life)), r.life.firstChild);
+    r.life.className = 'life' + (p.life <= 5 ? ' low' : '');
     r.lib.textContent = p.lib; r.hn.textContent = p.handN; r.gy.textContent = p.gyN; r.ex.textContent = p.exN;
     r.pz.hidden = !p.poison; r.po.textContent = p.poison;
     setMana(r.pool, p.pool);
@@ -485,9 +541,13 @@
   function render() {
     const s = S.s; if (!s || !R) return;
     const loc = s.players[s.loc], opp = s.players.find((p) => p.seat !== s.loc) || s.players[1 - s.loc] || loc;
+    Fx.before();
     R.root.classList.toggle('direct', directMode() && actingMe());
+    const tk = s.turn + ':' + s.cur;
+    if (R._tk !== tk) { if (R._tk != null && !s.over) Fx.banner(s.cur === s.loc ? 'Your turn' : (opp.ai ? "Computer's turn" : "Opponent's turn"), s.cur === s.loc ? 'me' : 'opp'); R._tk = tk; }
     // the engine counts from 0 (GameObserver::startGame sets turn = 0; nextPlayer() adds 1 at each end of turn), people count from 1
-    R.turn.textContent = 'Turn ' + (s.turn + 1) + '  -  ' + (PH[s.ph] || s.phn);
+    const tt = 'Turn ' + (s.turn + 1) + '  -  ' + (PH[s.ph] || s.phn);
+    if (R.turn.textContent !== tt) { R.turn.textContent = tt; Fx.pop(R.turn, [{ opacity: .35, translate: '0 3px' }, { opacity: 1, translate: '0 0' }], 220); }
     R.who.textContent = myTurn() ? 'Your turn' : (s.cur === opp.seat ? (opp.ai ? "Computer's turn" : "Opponent's turn") : ''); R.who.className = 'who ' + (myTurn() ? 'me' : 'opp');
     if (!R.steps._b) { R.steps._b = true; for (const [id, t] of STEPS) { const i = el('i', null, t); i.dataset.ph = id; R.steps.appendChild(i); } }
     for (const i of R.steps.children) i.classList.toggle('on', +i.dataset.ph === s.ph);
@@ -496,7 +556,7 @@
     syncList(R.hand, loc.hand, loc.seat, 'h', mkHand, updHand, 'h');
     revealPlayable();
     // stack
-    const sk = JSON.stringify(s.stack); R.mid.hidden = !s.stack.length; if (R.stack._k !== sk) { R.stack._k = sk; R.stack.textContent = ''; if (s.stack.length) { R.stack.appendChild(el('span', 'sl', 'Stack')); for (const it of s.stack.slice().reverse()) R.stack.appendChild(el('span', 'si', stackLabel(it))); } }
+    const sk = JSON.stringify(s.stack); R.mid.classList.toggle('on', !!s.stack.length); if (R.stack._k !== sk) { R.stack._k = sk; R.stack.textContent = ''; if (s.stack.length) { R.stack.appendChild(el('span', 'sl', 'Stack')); for (const it of s.stack.slice().reverse()) R.stack.appendChild(el('span', 'si', stackLabel(it))); } }
     // ---- next step (the dock): always say what to do now, like Arena does; the forward button is loud only when nothing else is worth doing ----
     const mine = actingMe(), my = myTurn(), phase = PH[s.ph] || s.phn || '';
     let landN = 0, spellN = 0; for (const c of loc.hand.concat(loc.cmd)) if (playState(c, loc.seat) === 'can') { if (c.k === 'l') landN++; else spellN++; }
@@ -521,8 +581,8 @@
       if (s.over) prompt = 'The game is over';
       else if (!mine) {                                                   // not our decision: say who we are waiting for and on what
         if (s.stack.length) prompt = 'Waiting for ' + oppWho + ' - ' + B(top) + ' is on the stack';
-        else if (my) prompt = 'Waiting for ' + oppWho + (s.ph === 7 ? ' to declare blockers' : '');
-        else prompt = opp.ai ? "Computer's turn (" + esc(phase) + ') - wait' : "Opponent's turn (" + esc(phase) + ') - waiting for them';
+        else if (my) prompt = s.ph === 7 ? 'Waiting for ' + oppWho + ' to declare blockers' : 'Your turn - skipping to your next decision';   // same line as auto-pass: priority flips every step
+        else prompt = (opp.ai ? "Computer's turn" : "Opponent's turn") + ' - nothing for you to do yet';   // no step name: it changed the line every step (the top bar has it)
       } else if (s.menu) prompt = 'Make a choice' + (s.menu.title ? ': ' + B(s.menu.title) : '');
       else if (respondOffer()) prompt = B(top) + ' is on the stack - respond or let it resolve';
       else if (s.mull) {
@@ -549,11 +609,22 @@
       else prompt = (my ? 'Your ' : (opp.ai ? "Computer's " : "Opponent's ")) + esc(phase) + ' - tap ' + B(lab) + ' to continue';
       acts.push([lab, 'go ' + (soft ? 'soft' : 'pri'), 'n', !mine]);
     }
-    const ad = autoTick(); if (ad) prompt = 'Passing - nothing to do in ' + esc(phase);
+    // while steps pass by themselves the line stays the same for the whole run (a new sentence every 330 ms read as flicker); the top bar shows the step
+    const ad = autoTick(); if (ad) prompt = my ? 'Your turn - skipping to your next decision' : (opp.ai ? "Computer's turn" : "Opponent's turn") + ' - nothing for you to do yet';
     const ak = JSON.stringify([prompt, acts]); if (R.acts._k !== ak) {
-      R.acts._k = ak; R.prompt.innerHTML = prompt; R.acts.textContent = '';
-      for (const [t, cls, c, dis] of acts) { const b = el('button', cls, t); b.type = 'button'; if (dis) b.disabled = true; b.addEventListener('click', () => send(c)); R.acts.appendChild(b); }
+      R.acts._k = ak;
+      if (R.prompt._p !== prompt) { R.prompt._p = prompt; R.prompt.innerHTML = prompt; Fx.pop(R.prompt, [{ opacity: 0, translate: '0 6px' }, { opacity: 1, translate: '0 0' }], 240); }
+      // the buttons are kept and updated in place (rebuilding them flashed the dock on every step); a click reads data-c
+      const bs = R.acts.children;
+      while (bs.length > acts.length) R.acts.lastChild.remove();
+      acts.forEach(([t, cls, c, dis], i) => {
+        let b = bs[i]; if (!b) { b = el('button'); b.type = 'button'; R.acts.appendChild(b); }
+        const cn = cls || ''; if (b.className !== cn) b.className = cn;
+        if (b.textContent !== t) { b.textContent = t; Fx.pop(b, [{ opacity: .4 }, { opacity: 1 }], 200); }
+        b.dataset.c = c; b.disabled = !!dis;
+      });
     }
+    Fx.after();
     renderMenu(); renderZoom(); if (S.zone) renderZone();
   }
   let raf = 0;
