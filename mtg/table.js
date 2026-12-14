@@ -161,7 +161,7 @@
     const can = z === 'm' ? playState(c, seat) === 'can' : (z === 'b' && combatReady(c, seat));
     const ctr = counterText(c);
     const haspt = c.k === 'c' && c.p != null;
-    const cls = 'chip' + (land ? ' land' : '') + (gn > 1 ? ' grp' : '') + (haspt ? ' haspt' : '') + (c.tp ? ' tapped' : '') + (c.vt ? ' vt' : '') + (c.sel ? ' sel' : '') + (atk ? ' atk' : '') + (blk ? ' blk' : '') + (ctr ? ' hasctr' : '') + (S.s && S.s.tc && mySide(S.s.loc) && actingMe() && !c.vt && !c.sel ? ' dim' : '') + (can ? ' can' : '');
+    const cls = 'chip' + (land ? ' land' : '') + (gn > 1 ? ' grp' : '') + (haspt ? ' haspt' : '') + (c.tp ? ' tapped' : '') + (c.vt ? ' vt' : '') + (c.sel ? ' sel' : '') + (atk ? ' atk' : '') + (blk ? ' blk' : '') + (ctr ? ' hasctr' : '') + (S.s && (S.s.tc || S.s.pay) && mySide(S.s.loc) && actingMe() && !c.vt && !c.sel ? ' dim' : '') + (can ? ' can' : '');
     if (e.className !== cls) e.className = cls;
     const nm = c.n || c.ty || (c.tk ? 'Token' : 'Card');                 // a nameless engine object still gets a readable label
     if (e._n.textContent !== nm) { e._n.textContent = nm; e._n.title = nm; }
@@ -266,6 +266,7 @@
   function zoomActions(c, seat, z, idx, ps) {
     const s = S.s, mine = mySide(seat), out = [], click = () => send('c ' + seat + ' ' + z + ' ' + idx);
     if (s.tc && actingMe() && (c.vt || c.sel)) { out.push({ t: c.sel ? 'Unselect' : 'Choose as target', fn: click }); return out; }
+    if (s.pay && actingMe() && c.vt) { out.push({ t: 'Pay with this', fn: click }); return out; }
     if (!mine) return out;
     if (z === 'h' || z === 'm') {
       const t = c.k === 'l' ? 'Play land' : (z === 'm' ? 'Cast commander' : 'Cast');
@@ -619,12 +620,14 @@
     } finally { S.busy = false; }
   }
   function onClick(e) {
+    const sk = e.target.closest('.si[data-k]'); if (sk) { if (S.s && S.s.tc && actingMe()) send('s ' + sk.dataset.k); return; }
     if (e.target.closest('button.info')) { const t = e.target.closest('[data-z]'); if (t && t._c) openZoom(t._c, +t.dataset.seat, t.dataset.z); return; }
     const cnt = e.target.closest('[data-zone]'); if (cnt) { openZone(+cnt.dataset.seat, cnt.dataset.zone); return; }
     const pl = !e.target.closest('[data-z]') && e.target.closest('.pl[data-seat]'); if (pl && !e.target.closest('button')) { if (S.s && S.s.tc && pl.classList.contains('vt')) send('p ' + pl.dataset.seat); return; }
     const t = e.target.closest('[data-z]'); if (!t || !t._c || !S.s) return;
     if (t._lp) { t._lp = false; return; }
     const seat = +t.dataset.seat, z = t.dataset.z, c = t._c, i = +t.dataset.i, s = S.s;
+    if (s.pay && !s.tc && actingMe() && (c.vt || (s.pay.mana && z === 'b' && mySide(seat) && manaSource(c)))) { send('c ' + seat + ' ' + z + ' ' + i); return; }
     if (t.closest('#tbPick')) { if (s.tc && actingMe() && (c.vt || c.sel)) send('c ' + seat + ' ' + z + ' ' + i); else openZoom(c, seat, z); return; }
     if (S.zone) { if (s.tc && actingMe() && (c.vt || c.sel)) send('c ' + seat + ' ' + z + ' ' + i); else openZoom(c, seat, z); return; }
     // one tap plays a glowing card ('can' is never set while a target prompt is open, so target picking below is untouched)
@@ -901,7 +904,7 @@
     revealPlayable();
     // stack
     // when the stack empties the pill keeps its last items while it fades out (clearing it first showed an empty pill for the fade)
-    const sk = JSON.stringify(s.stack); R.mid.classList.toggle('on', !!s.stack.length); if (s.stack.length && R.stack._k !== sk) { R.stack._k = sk; R.stack.textContent = ''; R.stack.appendChild(el('span', 'sl', 'Stack')); for (const it of s.stack.slice().reverse()) R.stack.appendChild(el('span', 'si', stackLabel(it))); }
+    const sk = JSON.stringify(s.stack); R.mid.classList.toggle('on', !!s.stack.length); if (s.stack.length && R.stack._k !== sk) { R.stack._k = sk; R.stack.textContent = ''; R.stack.appendChild(el('span', 'sl', 'Stack')); for (const it of s.stack.slice().reverse()) { const e = el('span', 'si' + (it.vt ? ' vt' : '') + (it.sel ? ' sel' : ''), stackLabel(it)); if (it.vt || it.sel) e.dataset.k = it.k; R.stack.appendChild(e); } }
     // ---- next step (the dock): always say what to do now, like Arena does; the forward button is loud only when nothing else is worth doing ----
     const mine = actingMe(), my = myTurn(), phase = PH[s.ph] || s.phn || '';
     let landN = 0, spellN = 0; for (const c of loc.hand.concat(loc.cmd)) if (playState(c, loc.seat) === 'can') { if (c.k === 'l') landN++; else spellN++; }
@@ -917,15 +920,24 @@
     let prompt = '', acts = [];
     if (s.tc && mine) {
       const need = s.tc.max >= 1000 ? 'any number' : (s.tc.n + ' of ' + s.tc.max), pk = pickItems().length;
-      const onTable = s.players.some((p) => p.vt || p.sel || ['bf', 'cmd', 'hand'].some((z) => (p[z] || []).some((c) => c.vt || c.sel)));
+      const onTable = s.stack.some((x) => x.vt || x.sel) || s.players.some((p) => p.vt || p.sel || ['bf', 'cmd', 'hand'].some((z) => (p[z] || []).some((c) => c.vt || c.sel)));
       // only cards in my own hand ringed (e.g. a "discard a card" made me choose): say where, not "a card or player"
+      const stackOnly = s.stack.some((x) => x.vt || x.sel) && !s.players.some((p) => p.vt || p.sel || ['bf', 'cmd', 'hand'].some((z) => (p[z] || []).some((c) => c.vt || c.sel)));
       const lp = s.players[s.loc], handOnly = onTable && !pk && lp && lp.hand.some((c) => c.vt || c.sel) && !s.players.some((p) => p.vt || p.sel || ['bf', 'cmd'].some((z) => (p[z] || []).some((c) => c.vt || c.sel)) || (p.seat !== s.loc && (p.hand || []).some((c) => c.vt || c.sel)));
-      prompt = 'Choose' + (s.tc.src ? ' for ' + B(s.tc.src) : '') + ' (' + need + '): ' + (handOnly ? 'tap a ringed card in your hand' : (pk && !onTable ? 'pick from the list' : (pk ? 'tap a ringed card or player, or ' + B('Show choices') : (onTable ? 'tap a ringed card or player' : 'nothing can be chosen - tap ' + B('Done') + ' or ' + B('Cancel')))));
+      prompt = 'Choose' + (s.tc.src ? ' for ' + B(s.tc.src) : '') + ' (' + need + '): ' + (handOnly ? 'tap a ringed card in your hand' : stackOnly ? 'tap the ringed spell on the stack' : (pk && !onTable ? 'pick from the list' : (pk ? 'tap a ringed card or player, or ' + B('Show choices') : (onTable ? 'tap a ringed card or player' : 'nothing can be chosen - tap ' + B('Done') + ' or ' + B('Cancel')))));
       // Done needs at least one choice unless the chooser takes "any number" (as before). Enabling it at 0 when "min" is 0 was tried: in a
       // Steelshaper's Gift library search the game then stood still for ~500 harness taps on Done, so "min" 0 is not taken as "Done with nothing works"
       if (pk) acts.push(['Show choices', null, '!pick']);
       acts.push(['Done', 'go pri', 'done', doneOff()]); acts.push(['Cancel', 'bad', 'cancel']);
-    } else if (s.pay && mine) { prompt = 'Pay the extra cost: tap the cards you pay with, or Cancel'; acts.push(['Cancel', 'bad', 'cancel']); }
+    } else if (s.pay && mine) {
+      // wagic_ui.h "pay": what = each cost's own name (ExtraCost::mCostRenderString), mana = a mana part paid by tapping lands; the cards that pay are "vt"
+      const P = s.pay, VERB = { 'Discard': 'discard a card', 'Discard Random': 'discard a card at random', 'Sacrifice': 'sacrifice a permanent', 'Tap Target': 'tap a permanent', 'Untap Target': 'untap a permanent', 'Exile Target': 'exile a card', 'Move to Hand': 'return a permanent to your hand', 'Move to Library': 'put a card on your library', 'Move to Graveyard': 'put a card into your graveyard', 'Choose Cards To Tap': 'tap creatures to convoke', 'Choose Artifacts to Tap': 'tap artifacts to improvise', 'Choose Cards To Exile': 'exile cards from your graveyard (delve)', 'Choose Creature to Offer': 'sacrifice a creature to offer', 'Counters': 'remove a counter', 'Life': 'pay life' };
+      const todo = (P.what || []).filter((x) => !x.ok).map((x) => VERB[x.k] || String(x.k).toLowerCase()), lp = s.players[s.loc];
+      const ringed = s.players.some((p) => ['bf', 'cmd', 'hand', 'gy', 'ex'].some((z) => (p[z] || []).some((c) => c.vt)));
+      const where = lp && lp.hand.some((c) => c.vt) && !s.players.some((p) => ['bf', 'cmd', 'gy', 'ex'].some((z) => (p[z] || []).some((c) => c.vt))) ? 'tap a ringed card in your hand' : 'tap a ringed card';
+      prompt = (P.src ? B(P.src) + ': ' : '') + 'to cast it, ' + (todo.length ? esc(todo.join(', then ')) : 'pay the cost') + (P.mana ? (todo.length ? ' and ' : ' ') + 'pay ' + esc(P.mana.toUpperCase()) + ' (tap lands)' : '') + ' - ' + (ringed ? where : (P.mana ? 'tap your lands' : 'nothing can pay it')) + ', or ' + B('Cancel');
+      acts.push(['Cancel', 'bad', 'cancel']);
+    }
     else if (s.combat && mine) { prompt = 'Combat damage: assign damage / order blockers, then tap ' + B('OK'); acts.push(['OK', 'go pri', 'cok']); }
     else {
       if (s.mull) acts.push(['Mulligan', null, 'mull']);

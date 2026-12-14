@@ -31,7 +31,7 @@ body.dom-table:not(.tbl-classic) #tbl { display: grid; }
   user-select: none; -webkit-user-select: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
 }
 /* explicit rows: the middle strip (the stack) is hidden when empty, so the others must not slide into its row */
-#tbl .tb-top { grid-row: 1; } #tbl .side.opp { grid-row: 2 / 5; grid-column: 1; } #tbl .mid { grid-row: 3; } #tbl .side.me { grid-row: 2 / 5; grid-column: 1; }
+#tbl .tb-top { grid-row: 1; } #tbl .side.opp { grid-row: 2 / 5; grid-column: 1; } #tbl .mid { grid-row: 3; grid-column: 1; } #tbl .side.me { grid-row: 2 / 5; grid-column: 1; }
 /* both halves span the play area (rows 2-4); table.js gives each the other's share as a transparent border on its inner edge, so my half's box never
    moves (only the open line between the boards does). Their empty border never takes a tap meant for the other half's cards */
 #tbl .side { pointer-events: none; } #tbl .side > * { pointer-events: auto; } #tbl .dock { grid-row: 5; } #tbl .hand { grid-row: 6; }
@@ -200,6 +200,7 @@ body.dom-table:not(.tbl-classic) #tbl { display: grid; }
   transform: translate(-50%, -50%) scale(.85); opacity: 0; transition: opacity .22s ease, transform .3s cubic-bezier(.2,.8,.2,1); }
 #tbl .mid.on .stack { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 #tbl .mid .stack .si { background: #2a2f2d; border: 1px solid #c9c2ae77; border-radius: 8px; padding: 1px calc(var(--u) * .7); font-size: max(12px, calc(var(--u) * 1)); font-weight: 600; }
+#tbl .mid .stack .si.vt, #tbl .mid .stack .si.sel { pointer-events: auto; cursor: pointer; border-color: var(--tgt); box-shadow: 0 0 0 2px var(--tgt); } #tbl .mid .stack .si.sel { background: #4a3f1c; }
 #tbl .mid .stack .sl { color: var(--dim); font-size: max(12px, calc(var(--u) * .9)); text-transform: uppercase; letter-spacing: .05em; }
 
 /* my hand: large cards; top padding leaves room for the lift + glow of a playable card (overflow would clip it otherwise) */

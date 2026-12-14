@@ -48,7 +48,7 @@ if (ENVIRONMENT_IS_NODE) {
 
 // --pre-jses are emitted after the Module integration code, so that they can
 // refer to Module (if they choose; they can also define Module)
-// include: C:\Users\Admin\AppData\Local\Temp\tmpfcr5wv5r.js
+// include: C:\Users\Admin\AppData\Local\Temp\tmpk8f9i84u.js
 if (!Module["expectedDataFileDownloads"]) Module["expectedDataFileDownloads"] = 0;
 
 Module["expectedDataFileDownloads"]++;
@@ -4573,7 +4573,7 @@ Module["expectedDataFileDownloads"]++;
   });
 }))();
 
-// end include: C:\Users\Admin\AppData\Local\Temp\tmpfcr5wv5r.js
+// end include: C:\Users\Admin\AppData\Local\Temp\tmpk8f9i84u.js
 var programArgs = [];
 
 var thisProgram = "./this.program";
@@ -11579,7 +11579,7 @@ var UTF8ToString_cache = {};
    */ var UTF8ToString = (ptr, maxBytesToRead, ignoreNul) => {
   // Only cache full string reads (when maxBytesToRead is omitted).
   // We use `== null` here since its shorter than `=== undefined`
-  var useCache = maxBytesToRead == null && ptr >= 1024 && ptr < 180473;
+  var useCache = maxBytesToRead == null && ptr >= 1024 && ptr < 180905;
   if (useCache) {
     var rtn = UTF8ToString_cache[ptr];
     if (rtn != null) {
@@ -16991,9 +16991,9 @@ Module["FS_createLazyFile"] = FS_createLazyFile;
 var proxiedFunctionTable = [ exitOnMainThread, _proc_exit, _SDL_GL_SetAttribute, _SDL_GetTicks, _SDL_LockSurface, _SDL_GL_SwapBuffers, _SDL_GetError, _SDL_GetKeyName, _SDL_GetVideoInfo, _SDL_Init, _SDL_PollEvent, _SDL_PushEvent, _SDL_SetVideoMode, _SDL_SetWindowFullscreen, _SDL_WM_SetCaption, _emscripten_set_window_title, pthreadCreateProxied, ___syscall_fcntl64, ___syscall_fstat64, ___syscall_getdents64, ___syscall_ioctl, ___syscall_lstat64, ___syscall_mkdirat, ___syscall_newfstatat, ___syscall_openat, ___syscall_renameat, ___syscall_rmdir, ___syscall_stat64, ___syscall_unlinkat, _environ_get, _environ_sizes_get, _fd_close, _fd_read, _fd_seek, _fd_write ];
 
 var ASM_CONSTS = {
-  182736: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role()) ? 1 : 0,
-  182820: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role()) ? 1 : 0,
-  182904: () => {
+  183168: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role()) ? 1 : 0,
+  183252: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role()) ? 1 : 0,
+  183336: () => {
     if (window.WagicUI) {
       window.WagicUI.state = null;
       window.WagicUI.rev++;
@@ -17004,31 +17004,31 @@ var ASM_CONSTS = {
       }
     }
   },
-  183088: () => {
+  183520: () => {
     var p = (typeof WagicPlay !== "undefined") ? WagicPlay : null;
     return (p && p.useDeck === true) ? 1 : 0;
   },
-  183193: () => {
+  183625: () => {
     var p = (typeof WagicPlay !== "undefined") ? WagicPlay : null;
     return (p && p.mode === "solo") ? 1 : ((p && p.mode === "editor") ? 2 : 0);
   },
-  183330: () => {
+  183762: () => {
     var p = (typeof WagicPlay !== "undefined") ? WagicPlay : null;
     var o = p ? (p.opp | 0) : 0;
     return o > 0 ? o : 0;
   },
-  183444: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role() === "host") ? 1 : 0,
-  183537: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role() === "host") ? 1 : 0,
-  183630: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role()) ? 1 : 0,
-  183714: () => {
+  183876: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role() === "host") ? 1 : 0,
+  183969: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role() === "host") ? 1 : 0,
+  184062: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role()) ? 1 : 0,
+  184146: () => {
     var p = (typeof WagicPlay !== "undefined") ? WagicPlay : null;
     return (p && p.mode === "solo") ? 1 : ((p && p.mode === "editor") ? 2 : 0);
   },
-  183851: () => {
+  184283: () => {
     var s = window.WagicSize;
     return (s && s.w > 0 && s.h > 0) ? ((s.w << 16) | s.h) : 0;
   },
-  183941: () => {
+  184373: () => {
     var s = window.WagicSize;
     return (s && s.w > 0 && s.h > 0) ? ((s.w << 16) | s.h) : 0;
   }
