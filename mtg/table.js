@@ -85,7 +85,8 @@
     for (const o of S.s.players) if (o.seat !== p.seat) for (const z of ['bf', 'cmd', 'gy', 'ex', 'hand']) for (const c of (o[z] || [])) if (typeof c.cdm === 'number') n = Math.max(n || 0, c.cdm);
     return n;
   }
-  function counterText(c) { return (c.ct || []).map((k) => (k.n && !/^\d+\/\d+$/.test(k.n) ? k.n : ((k.p >= 0 ? '+' : '') + k.p + '/' + (k.t >= 0 ? '+' : '') + k.t)) + (k.k > 1 ? ' x' + k.k : '')).join(', '); }
+  // a named counter reads "1 charge counter" / "3 charge counters" (a bare "charge" under the name read as part of it); P/T counters "+1/+1 x2"
+  function counterText(c) { return (c.ct || []).map((k) => (k.n && !/^\d+\/\d+$/.test(k.n) ? (k.k || 1) + ' ' + k.n + ' counter' + ((k.k || 1) > 1 ? 's' : '') : ((k.p >= 0 ? '+' : '') + k.p + '/' + (k.t >= 0 ? '+' : '') + k.t) + (k.k > 1 ? ' x' + k.k : ''))).join(', '); }
   // the choices of an open target prompt that the state shows nowhere else (engine "tc.cands": a library, another player's hidden hand)
   const candsOf = (seat, z) => ((S.s && S.s.tc && Array.isArray(S.s.tc.cands)) ? S.s.tc.cands.filter((x) => x.seat === seat && x.z === z) : []);
   const zoneOf = (p, z) => (z === 'l' || z === 'r' || (z === 'h' && !p.local && !(p.hand || []).length) ? candsOf(p.seat, z) : ({ h: p.hand, b: p.bf, g: p.gy, x: p.ex, m: p.cmd }[z] || []));
@@ -139,7 +140,7 @@
   function mkChip() {
     // the name and a group's count share one line (the count never covers the art, the TAP badge or the read button). P/T and the read button are in
     // that line too: positioned on the chip's corners in the roomy layouts, and placed after the name in the dense ones (table.css .bf.d1-d3)
-    const c = el('div', 'chip'); c.innerHTML = '<div class="art"></div><div class="nb"><div class="nl"><span class="cn"></span><b class="gn" hidden></b><div class="pt" hidden></div><button class="info" type="button" aria-label="Show card">i</button></div><div class="ct"></div></div><div class="bd"></div>';
+    const c = el('div', 'chip'); c.innerHTML = '<div class="art"><div class="bd"></div></div><div class="nb"><div class="nl"><span class="cn"></span><b class="gn" hidden></b><div class="pt" hidden></div><button class="info" type="button" aria-label="Show card">i</button></div><div class="ct"></div></div>';
     c._a = c.querySelector('.art'); c._n = c.querySelector('.cn'); c._t = c.querySelector('.ct'); c._b = c.querySelector('.bd'); c._p = c.querySelector('.pt'); c._g = c.querySelector('.gn'); return c;
   }
   // the chip's short type line: no supertypes, and no "Creature" on a creature (its P/T badge says that); the zoom shows the whole type line
@@ -175,11 +176,14 @@
     const bd = (c.cm ? 'C' : '') + (atk ? 'A' : '') + (blk ? 'B' : '') + (sick ? 'S' : '') + (c.tp ? 'T' : '') + (c.sel ? 'L' : '');
     if (e._bd !== bd) {
       e._bd = bd; e._b.textContent = '';
-      if (c.sel) e._b.appendChild(el('i', 'chosen', 'TARGET'));
-      if (c.cm && z !== 'm') e._b.appendChild(el('i', 'cmd', 'CMD'));   // in the command zone it says itself
-      if (atk) e._b.appendChild(el('i', 'atk', 'ATK'));
-      if (blk) e._b.appendChild(el('i', 'blk', 'BLK'));
-      if (c.tp) e._b.appendChild(el('i', 'tp', 'TAP')); if (sick) e._b.appendChild(el('i', 'ss', 'SICK'));
+      // in order of importance; the badges live in the art strip (never over the name or the P/T): the 2nd is .b2 (hidden on a dense chip), the rest .b3 (hidden)
+      const bs = [];
+      if (c.sel) bs.push(['chosen', '']);                                  // a drawn check mark (a word did not fit a narrow art strip)
+      if (atk) bs.push(['atk', 'ATK']); if (blk) bs.push(['blk', 'BLK']);
+      if (c.tp && !atk && !blk) bs.push(['tp', 'TAP']);                   // an attacker / blocker is tapped anyway
+      if (sick) bs.push(['ss', 'SICK']);
+      if (c.cm && z !== 'm') bs.push(['cmd', 'CMD']);                     // in the command zone it says itself
+      bs.forEach(([k, t], j) => { const b = el('i', k + (j === 1 ? ' b2' : (j > 1 ? ' b3' : '')), t); if (!t) { b.setAttribute('role', 'img'); b.setAttribute('aria-label', 'Chosen'); } e._b.appendChild(b); });
     }
     if (haspt) {
       const t = c.p + '/' + (c.t - (c.dm || 0)); e._p.hidden = false; if (e._p.textContent !== t) e._p.textContent = t;
@@ -209,11 +213,19 @@
   // acts on one real untapped land); a member that becomes a target candidate or is selected drops out as its own chip at once.
   // The key is name + tapped state, so the group keeps its element (and its FLIP motion) while lands join and leave it.
   // tokensOnly: the same for identical non-creature tokens (Treasure, Clue, Food...) in the other-permanents row.
-  function groupLands(list, tokensOnly) {
+  // Tokens (creature tokens too, row 'c'; artifact and other tokens, row 'o') group the same way when they are alike in everything the chip shows:
+  // name, P/T, damage, counters, tapped, summoning sick. A token that attacks / blocks / is a target / is chosen leaves its group like a land does.
+  function groupKey(c, row) {
+    if (c.vt || c.sel || c.at || c.bl || c.cm) return null;
+    if (row === 'l') return c.dm || (c.ct && c.ct.length) ? null : 'L' + (c.tp ? 't' : 'u') + (c.tk ? 'k' : '') + ':' + c.n;
+    if (!c.tk) return null;
+    return (row === 'c' ? 'C' : 'O') + (c.tp ? 't' : 'u') + (c.ss ? 's' : '') + ':' + c.n + ':' + (c.p != null ? c.p + '/' + c.t : '') + ':' + (c.dm || 0) + ':' + counterText(c);
+  }
+  const rowOf = (c) => (c.k === 'c' ? 'c' : (c.k === 'l' ? 'l' : 'o'));
+  function groupLands(list, row) {
     const out = [], at = new Map();
     for (const c of list) {
-      if ((tokensOnly && !c.tk) || c.vt || c.sel || c.at || c.bl || c.cm || c.dm || (c.ct && c.ct.length)) { out.push(c); continue; }
-      const k = (tokensOnly ? 'O' : 'L') + (c.tp ? 't' : 'u') + (c.tk ? 'k' : '') + ':' + c.n;
+      const k = groupKey(c, row); if (!k) { out.push(c); continue; }
       let g = at.get(k); if (!g) { g = { grpKey: k, members: [] }; at.set(k, g); out.push(g); }
       g.members.push(c);
     }
@@ -291,7 +303,8 @@
     const ps = (z === 'h' || z === 'm') ? playState(c, seat) : '';
     const acts = zoomActions(c, seat, z, f.i, ps);
     // "N alike": counted live (lands join and leave a group while the zoom is open), the same rule as the battlefield's groups
-    const alike = z === 'b' && c.k === 'l' ? S.s.players[seat].bf.filter((x) => x.k === 'l' && x.n === c.n && !!x.tp === !!c.tp).length : 1;
+    const gk0 = z === 'b' ? groupKey(c, rowOf(c)) : null;
+    const alike = gk0 ? S.s.players[seat].bf.filter((x) => groupKey(x, rowOf(x)) === gk0).length : 1;
     const key = JSON.stringify([c.u, c.n, c.tp, c.p, c.t, c.at, c.bl, c.dm, c.ct, c.ss, taxOf(c), c.cdm, !!c.vt, !!c.sel, alike, inCombat(), acts.map((a) => [a.t, !!a.fn && !a.dis, a.why || ''])]);
     if (R.zoom._k === key && !R.zoom.hidden) return; R.zoom._k = key;
     R.zoom.hidden = false; R.zoom.textContent = '';
@@ -726,26 +739,73 @@
   function renderField(host, p) {
     if (!host._rows) { host._rows = { c: el('div', 'row'), o: el('div', 'row'), l: el('div', 'row') }; host.appendChild(host._rows.c); host.appendChild(host._rows.o); host.appendChild(host._rows.l); }
     const g = { c: [], o: [], l: [] }; p.bf.forEach((c) => g[c.k === 'c' ? 'c' : (c.k === 'l' ? 'l' : 'o')].push(c));
-    g.l = groupLands(g.l); g.o = groupLands(g.o, true);
-    for (const k of ['c', 'o', 'l']) syncList(host._rows[k], g[k], p.seat, 'b', mkChip, updChip, 'b');
-    fitField(host);
+    for (const k of ['c', 'o', 'l']) syncList(host._rows[k], groupLands(g[k], k), p.seat, 'b', mkChip, updChip, 'b');
   }
   // a crowded battlefield gets denser chips instead of a scroll bar that cuts a row in half (d1: one-line chips / two per row on a phone,
-  // d2: smaller, the lands fill the line after the other permanents, d3: smallest). The lowest level whose rows all fit wins; the table's rows
-  // themselves never change size, so nothing else on the screen moves.
+  // d2: smaller, the lands fill the line after the other permanents, d3: smallest).
+  // The two halves share one height (the grid's two flexible rows). Each half is measured at every density level (the chips' wrapping depends on the
+  // width only), then the least dense pair of levels whose two heights fit together is used - so a sparse half gives its room to a crowded one instead
+  // of leaving an empty band while the other half's names shrink. The rows are then sized to what each half needs; the spare height is split between
+  // them (opp's chips sit at the top of its half, mine at the bottom of mine: the spare room is the open felt in the middle).
+  // The stack pill floats in a zero-height row, so it never changes these heights.
   const DENS = ['d1', 'd2', 'd3'];
-  function fitField(host) {
-    const k = [host._rows.c.childElementCount, host._rows.o.childElementCount, host._rows.l.childElementCount, host.querySelectorAll('.chip.hasctr').length, host.parentElement.clientWidth, host.parentElement.clientHeight, host.previousElementSibling ? host.previousElementSibling.offsetHeight : 0, host.nextElementSibling ? host.nextElementSibling.offsetHeight : 0].join(',');
-    if (host._fitK === k) return; host._fitK = k;
-    const set = (lv) => { for (let j = 0; j < DENS.length; j++) host.classList.toggle(DENS[j], j + 1 === lv); };
-    let lv = 0;
-    for (; lv <= DENS.length; lv++) { set(lv); if (host.clientHeight <= 0 || host.scrollHeight <= host.clientHeight + 1) break; }
-    if (lv > DENS.length) set(DENS.length);
-    host.dataset.fit = String(Math.min(lv, DENS.length));
-    // still more than fits at the densest level: the field scrolls (overflow-y), and a pill at its bottom edge says so, so no permanent is out of sight unannounced
-    host.classList.toggle('more', host.clientHeight > 0 && host.scrollHeight > host.clientHeight + 1);
+  const setLv = (host, lv) => { for (let j = 0; j < DENS.length; j++) host.classList.toggle(DENS[j], j + 1 === lv); host.dataset.fit = String(lv); };
+  function fieldNeed(host) {                                              // the height this battlefield's content needs at its current level
+    const cs = getComputedStyle(host), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+    let t = Infinity, b = -Infinity;
+    for (const e of host.querySelectorAll('.chip, .emp')) { const r = e.getBoundingClientRect(); if (r.height <= 0) continue; t = Math.min(t, r.top); b = Math.max(b, r.bottom); }
+    return Math.ceil(pad + (b > t ? b - t : 0));
   }
-  window.addEventListener('resize', () => { if (!R) return; R.bfO._fitK = R.bfM._fitK = ''; render(); });
+  function layoutSides() {
+    const sO = R.bfO.parentElement, sM = R.bfM.parentElement;
+    // (a chip is as wide as its text on a landscape screen: the name, count, P/T and counters are in the signature, and so is the read button of .direct)
+    const sig = (h) => [...h.querySelectorAll('.chip')].map((e) => (e._c ? e._c.u : '') + (e.classList.contains('hasctr') ? 'c' : '') + (e.classList.contains('land') ? 'l' : '') + ':' + e.textContent).join(',');
+    const k = [R.root.classList.contains('direct'), R.root.clientWidth, R.root.clientHeight, R.root.classList.contains('nohand'), R.hand.childElementCount, R.prompt.parentElement.offsetHeight, R.root.firstElementChild.offsetHeight, R.plO.offsetHeight, R.plM.offsetHeight, sig(R.bfO), sig(R.bfM)].join('|');
+    if (S.layK === k) return;
+    if (sO.offsetHeight <= 0) return;                    // hidden (Classic view): measured when the table shows again
+    S.layK = k;
+    const hosts = [R.bfO, R.bfM];
+    sO._bx = sM._bx = 0; sO.style.borderBottom = sM.style.borderTop = '';  // measured on the whole area, then shared out below
+    // a board that does not fit even at the densest level first takes height from the hand (smaller hand cards, .hand-s), then from the paddings
+    // around the halves (.tight), and only then scrolls
+    let H = 0, need = null, best = null;
+    for (const [small, tight] of [[false, false], [true, false], [true, true]]) {
+      R.root.classList.toggle('hand-s', small); R.root.classList.toggle('tight', tight);
+      H = sO.offsetHeight; need = [[], []];                                 // (both halves span the whole play area, see below)
+      hosts.forEach((h, n) => {
+        h.classList.remove('more'); h.style.overflowY = 'hidden';          // no scroll bar while measuring: it would change the width the chips wrap in
+        const fixed = h.parentElement.offsetHeight - h.offsetHeight;        // player strip, paddings, gap
+        for (let lv = 0; lv <= DENS.length; lv++) { setLv(h, lv); need[n][lv] = fixed + fieldNeed(h); }
+        h.style.overflowY = '';
+      });
+      best = null;
+      for (let a = 0; a <= 3; a++) for (let b = 0; b <= 3; b++) {
+        if (need[0][a] + need[1][b] > H - 2) continue;
+        // least dense first: the denser of the two, then the sum, then my side the less dense one (it is the side the player works with)
+        const sc = Math.max(a, b) * 100 + (a + b) * 10 + (b > a ? 1 : 0);
+        if (!best || sc < best.sc) best = { a, b, sc };
+      }
+      if (best) break;
+    }
+    const room = H - 2;
+    S.layDbg = { H, need, best, small: R.root.classList.contains('hand-s') };
+    let hO, hM;
+    if (best) { setLv(R.bfO, best.a); setLv(R.bfM, best.b); const spare = room - need[0][best.a] - need[1][best.b]; hO = need[0][best.a] + spare / 2; hM = H - hO; }
+    else {                                                                 // more than fits even at the densest level: each half scrolls, sized by its share
+      setLv(R.bfO, 3); setLv(R.bfM, 3); const nO = need[0][3], nM = need[1][3];
+      hO = Math.max(Math.min(nO, H * .3), H * nO / (nO + nM)); hM = H - hO;
+    }
+    // Both halves span the whole play area (table.css): each keeps the other's share as a transparent border on its inner edge (opp: bottom, mine:
+    // top). So my half's box - its top edge - never moves, whatever either board does, the stack pill included; only the line between the two
+    // boards moves, and that line is open felt. The grid rows (fr factors, so they keep sharing exactly what the grid leaves them) only place the
+    // stack pill on that line.
+    hM = Math.round(hM); hO = H - hM;
+    sO._bx = hM; sO.style.borderBottom = hM + 'px solid transparent'; sM._bx = hO; sM.style.borderTop = hO + 'px solid transparent';
+    R.root.style.setProperty('--ro', Math.max(1, Math.round(hO * 10)) + 'fr'); R.root.style.setProperty('--rm', Math.max(1, Math.round(hM * 10)) + 'fr');
+    // still more than fits: the field scrolls (overflow-y), and a pill at its bottom edge says so, so no permanent is out of sight unannounced
+    for (const h of hosts) h.classList.toggle('more', h.clientHeight > 0 && h.scrollHeight > h.clientHeight + 1);
+  }
+  window.addEventListener('resize', () => { if (!R) return; S.layK = ''; render(); });
   // the hand scrolls sideways on a phone: when the set of glowing cards changes and none of them is in view, slide the first one into view
   // (only on a change, so it never fights the player's own scrolling)
   function revealPlayable() {
@@ -836,6 +896,8 @@
     renderPlayer(R.plO, opp, true); renderPlayer(R.plM, loc, false);
     renderField(R.bfO, opp); renderField(R.bfM, loc);
     syncList(R.hand, loc.hand, loc.seat, 'h', mkHand, updHand, 'h');
+    // an empty hand gives its row back to the battlefields (a sideways phone kept 36% of its height for no cards)
+    R.root.classList.toggle('nohand', !loc.hand.length);
     revealPlayable();
     // stack
     // when the stack empties the pill keeps its last items while it fades out (clearing it first showed an empty pill for the fade)
@@ -916,6 +978,8 @@
         b.dataset.c = c; b.disabled = !!dis;
       });
     }
+    // the halves are sized last, once every other row (the dock's prompt and buttons too) has its height for this state
+    layoutSides();
     Fx.after();
     renderPick(); renderMenu(); renderZoom(); if (S.zone) renderZone();
   }

@@ -7,7 +7,7 @@
    COLOUR RULE - one meaning per colour, nothing else coloured:
      green  #57f08a  you can act with this (castable card, ready attacker / blocker, the count of your plays)
      red    #e5483f  attacking / danger (attack ring, damage, low life, commander damage >= 15, Cancel)
-     gold   #f3c64a  valid target (ring); solid gold + TARGET badge = chosen target
+     gold   #f3c64a  valid target (ring); solid gold + gold check badge = chosen target
      blue   #3b82f6  selected for blocking
    Buttons, names, phase, badges, borders: neutral (ivory #ece6d6 for the primary button). Mana symbols keep the card colours (they are the cards' own symbols).
    Fonts: mtg/mtgfonts.css (loaded last, !important) maps names/numbers/buttons to Beleren and every other text to MPlantin; the few classes it does not
@@ -26,12 +26,15 @@ body.dom-table:not(.tbl-classic) #tbl { display: grid; }
   --can: #57f08a; --can-glow: 0 0 0 2px #57f08a, 0 0 8px 2px #57f08aaa; --red: #e5483f; --tgt: #f3c64a; --blk: #3b82f6; --g: calc(var(--u) * .5);
   position: fixed; inset: 0; z-index: 3; background: radial-gradient(120% 100% at 50% 40%, var(--felt2), var(--felt)); color: var(--ink);
   font: max(12px, calc(var(--u) * 1.1))/1.25 var(--mtg-text, serif);
-  grid-template-rows: auto minmax(0, 1fr) auto minmax(0, 1.15fr) auto auto; grid-auto-rows: auto; grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, var(--ro, 1fr)) auto minmax(0, var(--rm, 1.15fr)) auto auto; grid-auto-rows: auto; grid-template-columns: minmax(0, 1fr);
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   user-select: none; -webkit-user-select: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
 }
 /* explicit rows: the middle strip (the stack) is hidden when empty, so the others must not slide into its row */
-#tbl .tb-top { grid-row: 1; } #tbl .side.opp { grid-row: 2; } #tbl .mid { grid-row: 3; } #tbl .side.me { grid-row: 4; } #tbl .dock { grid-row: 5; } #tbl .hand { grid-row: 6; }
+#tbl .tb-top { grid-row: 1; } #tbl .side.opp { grid-row: 2 / 5; grid-column: 1; } #tbl .mid { grid-row: 3; } #tbl .side.me { grid-row: 2 / 5; grid-column: 1; }
+/* both halves span the play area (rows 2-4); table.js gives each the other's share as a transparent border on its inner edge, so my half's box never
+   moves (only the open line between the boards does). Their empty border never takes a tap meant for the other half's cards */
+#tbl .side { pointer-events: none; } #tbl .side > * { pointer-events: auto; } #tbl .dock { grid-row: 5; } #tbl .hand { grid-row: 6; }
 
 #tbl button { font: inherit; color: inherit; background: #22322d; border: 1px solid #3a4f47; border-radius: calc(var(--u) * .6); padding: calc(var(--u) * .5) calc(var(--u) * 1); min-height: 36px; cursor: pointer; }
 #tbl button:hover { border-color: var(--neutral-hi); }
@@ -129,11 +132,13 @@ body.dom-table:not(.tbl-classic) #tbl { display: grid; }
 #tbl .chip.haspt .ct { padding-right: 3.2em; }
 #tbl .chip .pt { position: absolute; right: 0; bottom: 0; background: #0c1210e6; border-top-left-radius: 8px; padding: 0 calc(var(--u) * .5); font-weight: 800; font-size: max(13px, calc(var(--u) * 1.15)); line-height: 1.2; border-left: 1px solid #3a4f47; border-top: 1px solid #3a4f47; }
 #tbl .chip .pt.dmg { color: #ff8a80; }
-#tbl .chip .bd { position: absolute; left: 0; top: 0; display: flex; flex-wrap: wrap; gap: 1px; max-width: calc(var(--u) * 4.4); }
+#tbl .chip .art { position: relative; }
+#tbl .chip .bd { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; max-width: 100%; }
 #tbl .chip .bd i { font-style: normal; font-size: max(12px, calc(var(--u) * .7)); font-weight: 800; padding: 0 3px; background: #000b; border-radius: 0 0 5px 0; line-height: 1.25; }
 #tbl .chip .bd i.atk { background: #b3261e; } #tbl .chip .bd i.blk { background: #1d5fb3; } #tbl .chip .bd i.cmd { background: #000c; color: var(--pri); }
 #tbl .chip .bd i.ss { background: #000a; color: #b8c0bc; font-weight: 600; }
-#tbl .chip .bd i.chosen { background: var(--tgt); color: #1c1503; }
+#tbl .chip .bd i.chosen { background: var(--tgt); color: #1c1503; position: relative; width: 18px; height: 18px; padding: 0; box-sizing: border-box; }
+#tbl .chip .bd i.chosen::after { content: ''; position: absolute; left: 6px; top: 2px; width: 5px; height: 10px; border: solid #1c1503; border-width: 0 3px 3px 0; transform: rotate(45deg); }
 #tbl .chip .bd i.tp { background: #3d4a45; color: #cfd8d4; }
 #tbl .chip.tapped { opacity: .62; filter: saturate(.5); }
 /* identical lands: one chip with a count, right after the name */
@@ -153,8 +158,8 @@ body.dom-table:not(.tbl-classic) #tbl { display: grid; }
 #tbl .chip.land .info { left: auto; right: 3px; bottom: auto; top: 50%; transform: translateY(-50%); } #tbl.direct .chip.land.vt .nb, #tbl.direct .chip.land.sel .nb { padding-right: 28px; }
 #tbl .chip .ct.ctr { color: var(--ink); }
 
-/* ---- density (table.js fitField): a crowded battlefield gets smaller chips instead of a scroll that cuts a row in half. The table's grid rows never
-   change, so nothing else moves. d1: one-line chips (name + P/T; counters keep their line); d2: smaller, lands fill the line after the other
+/* ---- density (table.js layoutSides): a crowded battlefield gets smaller chips instead of a scroll that cuts a row in half. The two halves share
+   one height: table.js sizes their grid rows (--ro / --rm) to what each needs at the least dense levels that fit together. d1: one-line chips (name + P/T; counters keep their line); d2: smaller, lands fill the line after the other
    permanents; d3: smallest. In every level the P/T and the read button sit after the name on its line, so nothing overlaps. ---- */
 #tbl .bf.d1 .chip:not(.land), #tbl .bf.d2 .chip:not(.land), #tbl .bf.d3 .chip:not(.land) { height: max(38px, calc(var(--u) * 3.4)); }
 #tbl .bf.d1 .chip.hasctr:not(.land), #tbl .bf.d2 .chip.hasctr:not(.land), #tbl .bf.d3 .chip.hasctr:not(.land) { height: auto; min-height: max(38px, calc(var(--u) * 3.4)); }
@@ -169,12 +174,17 @@ body.dom-table:not(.tbl-classic) #tbl { display: grid; }
 #tbl .bf.d2 .chip:not(.land) .art { width: max(34px, calc(var(--u) * 2.8)); }
 #tbl .bf.d2 .chip.land { width: calc(var(--u) * 5.8); height: max(34px, calc(var(--u) * 2.5)); }
 #tbl .bf.d3 { gap: 4px; padding: 6px; }
-#tbl .bf.more::after { content: 'Scroll for more'; position: sticky; bottom: 0; flex: 0 0 auto; margin: 0 auto 0 0; order: 99; font-family: var(--mtg-name) !important; font-weight: 700; font-size: 12px; line-height: 1.6; padding: 0 8px; border-radius: 9px; background: #000c; color: var(--dim); pointer-events: none; z-index: 2; }
+/* the last step before a battlefield scrolls (table.js .tight): the paddings around the halves shrink */
+#tbl.tight .side { padding-top: 1px; padding-bottom: 1px; gap: 1px; } #tbl.tight .bf.d3 { padding: 2px 4px; gap: 3px; }
+#tbl .bf.more::after { content: 'Scroll for more'; position: sticky; bottom: 0; flex: 0 0 auto; margin: 0 auto 0 0; order: 99; font-family: var(--mtg-name) !important; font-weight: 700; font-size: 12px; line-height: 1.6; padding: 0 8px; margin: 0 0 0 auto !important; border-radius: 9px; background: #000c; color: var(--dim); pointer-events: none; z-index: 2; }
 /* a dense chip is 28-38px tall: three badges (CMD + ATK + TAP on an attacking commander) ran off its bottom. An attacker / blocker is tapped
    anyway, and the commander is said again in the card's zoom, so those two give way to the rest; the badges get smaller */
 /* (at every level: on a landscape phone even the full chip had ATK + TAP stacked over its read button) */
-#tbl .bf .chip .bd i.cmd:not(:only-child), #tbl .bf .chip .bd i.atk ~ i.tp, #tbl .bf .chip .bd i.blk ~ i.tp { display: none; }
 #tbl .bf.d2 .chip .bd i, #tbl .bf.d3 .chip .bd i { font-size: 11px; line-height: 1.15; padding: 0 2px; }
+/* badges never leave the art strip (they covered the P/T and the name): at most two on a chip, one on a dense chip - table.js puts them in order of
+   importance (chosen (a gold check), ATK, BLK, TAP, SICK, CMD) and marks the second .b2 and the rest .b3; the zoom says everything */
+#tbl .chip .bd i { white-space: nowrap; } #tbl .chip .bd i.b3, #tbl .bf.d2 .chip .bd i.b2, #tbl .bf.d3 .chip .bd i.b2 { display: none; }
+
 #tbl .bf.d3 .chip:not(.land) { width: calc(var(--u) * 7.6); height: max(30px, calc(var(--u) * 2.5)); }
 #tbl .bf.d3 .chip.hasctr:not(.land) { height: auto; min-height: max(30px, calc(var(--u) * 2.5)); }
 #tbl .bf.d3 .chip:not(.land) .art { width: max(34px, calc(var(--u) * 2.6)); }
@@ -195,7 +205,9 @@ body.dom-table:not(.tbl-classic) #tbl { display: grid; }
 /* my hand: large cards; top padding leaves room for the lift + glow of a playable card (overflow would clip it otherwise) */
 #tbl .hand { display: flex; gap: calc(var(--u) * .7); overflow-x: auto; overflow-y: hidden; padding: 18px max(14px, calc(var(--u) * .9)) 6px; scroll-padding-inline: max(14px, calc(var(--u) * .9)); scroll-snap-type: x proximity; overscroll-behavior-x: contain;
   background: rgba(0,0,0,.4); border-top: 1px solid var(--edge); min-height: 0; align-items: flex-start; scrollbar-width: thin; }
+#tbl.nohand .hand::before { content: 'No cards in hand'; align-self: center; color: var(--dim); font-size: 13px; line-height: 1; }
 #tbl .hand .hn { position: sticky; left: 0; color: var(--dim); font-size: max(12px, calc(var(--u) * .9)); writing-mode: vertical-rl; transform: rotate(180deg); flex: none; align-self: center; }
+#tbl.hand-s .hc { width: calc(var(--u) * 6); }
 #tbl .hc { flex: none; display: flex; flex-direction: column; width: calc(var(--u) * 7.4); cursor: pointer; position: relative; scroll-snap-align: start; transition: transform .15s ease-out, opacity .15s, filter .15s; }
 #tbl .hc .face { position: relative; width: 100%; aspect-ratio: 488 / 680; border-radius: calc(var(--u) * .6); overflow: hidden; background: #26352f; border: 2px solid #3a4f47; box-sizing: border-box; transition: box-shadow .15s, border-color .15s; }
 /* castable now: lifted + bright green glow; not castable while it is my decision: dimmed */
@@ -270,14 +282,51 @@ body.dom-table:not(.tbl-classic) #tbl { display: grid; }
 #tbl .toast { position: fixed; left: 50%; bottom: 30%; transform: translateX(-50%); background: #000d; border: 1px solid #ffffff44; border-radius: 10px; padding: 8px 16px; z-index: 60; font-size: max(14px, calc(var(--u) * 1.3)); pointer-events: none; max-width: 90vw; text-align: center; }
 #tbl .toast[hidden] { display: none; }
 
+/* ---------- landscape screens (desktop, and a sideways phone below): battlefield chips are as wide as their name needs (between a minimum and a
+   maximum), so a name is whole instead of cut to a few letters in a fixed-width chip; the density levels make them shorter and their text smaller ---------- */
+@media (orientation: landscape) {
+  #tbl .bf .chip { width: auto; min-width: calc(var(--u) * 8.5); max-width: calc(var(--u) * 22); }
+  #tbl .chip .gn { font-size: max(12px, calc(var(--u) * .72)); }
+  #tbl .bf .chip .art { width: calc(var(--u) * 3.4); }
+  #tbl .bf .chip .nb { flex: 0 1 auto; padding: 2px calc(var(--u) * .55); }
+  /* one line, the chip as wide as it needs; so only a name longer than the chip's maximum ends in an ellipsis */
+  #tbl .bf .chip .cn, #tbl .cmdrow .chip .cn { flex: 0 1 auto; min-width: 0; white-space: nowrap; display: block; }
+  /* the command zone chip follows the same rule (a fixed width showed "Brimaz, ..." with free room beside it) */
+  #tbl .cmdrow .chip { width: auto; min-width: calc(var(--u) * 9); max-width: calc(var(--u) * 18); }
+  #tbl .cmdrow .chip .art { width: calc(var(--u) * 3.4); } #tbl .cmdrow .chip .nb { flex: 0 1 auto; padding: 2px calc(var(--u) * .55); }
+  #tbl .bf .chip.land { width: auto; min-width: calc(var(--u) * 6); max-width: calc(var(--u) * 13); }
+  #tbl .bf .chip.land .art { width: max(30px, calc(var(--u) * 2.2)); }
+  #tbl .bf.d1 .chip:not(.land), #tbl .bf.d2 .chip:not(.land), #tbl .bf.d3 .chip:not(.land) { width: auto; }
+  #tbl .bf.d1 .chip:not(.land) { min-width: calc(var(--u) * 7); }
+  #tbl .bf.d2 .chip:not(.land) { min-width: calc(var(--u) * 6); } #tbl .bf.d2 .chip:not(.land) .art { width: calc(var(--u) * 2.4); }
+  #tbl .bf.d3 .chip:not(.land) { min-width: calc(var(--u) * 5.4); } #tbl .bf.d3 .chip:not(.land) .art { width: calc(var(--u) * 2.2); }
+  #tbl .bf.d2 .chip.land { width: auto; min-width: calc(var(--u) * 5); } #tbl .bf.d3 .chip.land { width: auto; min-width: calc(var(--u) * 4.4); }
+  /* a big screen's dense levels are really denser (a late Commander board is 30+ permanents a side): shorter chips, smaller text, never under 12px */
+  #tbl .bf.d1 .chip:not(.land) { height: max(38px, calc(var(--u) * 2.9)); }
+  #tbl .bf.d2 .chip:not(.land) { height: max(34px, calc(var(--u) * 2.3)); } #tbl .bf.d2 .chip.land { height: max(32px, calc(var(--u) * 2.1)); }
+  #tbl .bf.d3 .chip:not(.land) { height: max(30px, calc(var(--u) * 1.85)); } #tbl .bf.d3 .chip.land { height: max(28px, calc(var(--u) * 1.75)); }
+  #tbl .bf.d3 .chip:not(.land) .art { width: max(30px, calc(var(--u) * 1.9)); } #tbl .bf.d3 .chip.land .art { width: max(28px, calc(var(--u) * 1.7)); }
+  #tbl .bf.d2 .chip .cn { font-size: max(12px, calc(var(--u) * .85)); } #tbl .bf.d3 .chip .cn { font-size: max(12px, calc(var(--u) * .75)); }
+  #tbl .bf.d2 .chip .pt, #tbl .bf.d3 .chip .pt { font-size: max(12px, calc(var(--u) * .75)); }
+  #tbl .bf.d2 .chip .gn, #tbl .bf.d3 .chip .gn { font-size: max(12px, calc(var(--u) * .65)); }
+  #tbl .bf.d2 .chip .bd i, #tbl .bf.d3 .chip .bd i { font-size: max(11px, calc(var(--u) * .6)); }
+  #tbl .bf.d3 { gap: 4px; padding: 4px 6px; }
+}
+/* a narrower desktop: the step strip would wrap the status bar onto two lines (the phase name already says the step) */
+@media (orientation: landscape) and (max-width: 1500px) { #tbl .tb-top .steps { display: none; } }
+
 /* ---------- a phone held sideways (short): two columns. Left = opp side, stack, my side, hand (full height).
    Right (~24vw) = the status bar stacked at the top (turn/phase, Auto, Leave, Classic view), the prompt under it, the recent events in the middle,
    and the forward button + other actions at the bottom, under the right thumb. ---------- */
 @media (max-height: 460px) and (orientation: landscape) {
   /* the status bar and the dock share the right column (both span every row, the dock starts below the bar's fixed height),
      so the bar never takes height from the left column: the two battlefields split what the hand leaves evenly */
-  #tbl { --hh: 36vh; --toph: 106px; grid-template-columns: minmax(0, 1fr) clamp(180px, 24vw, 260px); grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr) var(--hh); }
-  #tbl .side.opp { grid-column: 1; grid-row: 1; } #tbl .mid { grid-column: 1; grid-row: 2; } #tbl .side.me { grid-column: 1; grid-row: 3; } #tbl .hand { grid-column: 1; grid-row: 4; }
+  #tbl { --hh: 36vh; --toph: 106px; grid-template-columns: minmax(0, 1fr) clamp(180px, 24vw, 260px); grid-template-rows: minmax(0, var(--ro, 1fr)) auto minmax(0, var(--rm, 1fr)) var(--hh); }
+  /* no cards in hand: its row shrinks to a line (table.js .nohand) and the battlefields get the height */
+  #tbl.nohand { --hh: 40px; }
+  /* a board too big for the table even at the densest level: the hand gives up some height (table.js .hand-s) */
+  #tbl.hand-s:not(.nohand) { --hh: 27vh; }
+  #tbl .side.opp { grid-column: 1; grid-row: 1 / 4; } #tbl .mid { grid-column: 1; grid-row: 2; } #tbl .side.me { grid-column: 1; grid-row: 1 / 4; } #tbl .hand { grid-column: 1; grid-row: 4; }
   /* status bar: right column, top; line one the phase, line two the Auto toggle, line three Leave + Classic view */
   #tbl .tb-top { grid-column: 2; grid-row: 1 / -1; align-self: start; box-sizing: border-box; height: var(--toph); overflow: hidden; flex-wrap: wrap; align-content: flex-start; gap: 6px 5px; padding: 6px 8px; border-bottom: 1px solid var(--edge); border-left: 2px solid var(--edge); background: rgba(0,0,0,.5); }
   #tbl .tb-top .tb-phase { order: -1; flex: 1 1 100%; justify-content: flex-start; gap: 6px; flex-wrap: nowrap; overflow: hidden; }
@@ -304,7 +353,7 @@ body.dom-table:not(.tbl-classic) #tbl { display: grid; }
   #tbl .acts button.go { order: 9; min-height: 64px; font-size: 18px; }
   /* hand: the face fills the row height (the card picture carries its name) */
   #tbl .hand { padding: 16px 12px 6px; gap: 8px; scroll-padding-inline: 12px; }
-  #tbl .hc { width: calc((var(--hh) - 24px) * .7176); }
+  #tbl .hc, #tbl.hand-s .hc { width: calc((var(--hh) - 24px) * .7176); }
   #tbl .hc.can { transform: translateY(-5px); }
   #tbl .hc .face { border-radius: 8px; }
   #tbl .hc .info { width: 22px; height: 22px; font-size: 12px; }
@@ -312,19 +361,20 @@ body.dom-table:not(.tbl-classic) #tbl { display: grid; }
   /* height is what this layout lacks: the lands do not start a line of their own here, they fill the line after the other permanents */
   #tbl .bf { padding: 7px 8px; gap: 5px; }
   #tbl .bf > .row:not(:empty) ~ .row:nth-child(3):not(:empty)::before { content: none; display: none; }
-  #tbl .chip { width: max(140px, calc(var(--u) * 12)); height: max(44px, calc(var(--u) * 4.1)); } #tbl .chip .art { width: max(38px, calc(var(--u) * 3.6)); }
+  #tbl .chip { height: max(44px, calc(var(--u) * 4.1)); } #tbl .chip .art { width: max(38px, calc(var(--u) * 3.6)); }
+  #tbl .bf .chip { min-width: 128px; max-width: 220px; } #tbl .bf .chip .art { width: 38px; }
   #tbl .chip .cn { font-size: 13px; }
   #tbl .chip .ct { font-size: 12px; }
   #tbl .chip .pt { font-size: 14px; }
-  #tbl .chip.land { width: max(116px, calc(var(--u) * 6.6)); height: 32px; }
+  #tbl .bf .chip.land { min-width: 96px; max-width: 200px; height: 32px; } #tbl .bf .chip.land .art { width: 30px; }
   /* density here (height is what this layout lacks): d1 = one-line chips, d2 / d3 = smaller */
-  #tbl .bf.d1 .chip:not(.land), #tbl .bf.d2 .chip:not(.land), #tbl .bf.d3 .chip:not(.land) { width: max(140px, calc(var(--u) * 12)); height: 34px; }
+  #tbl .bf.d1 .chip:not(.land), #tbl .bf.d2 .chip:not(.land), #tbl .bf.d3 .chip:not(.land) { min-width: 118px; height: 34px; }
   #tbl .bf.d1 .chip.hasctr:not(.land), #tbl .bf.d2 .chip.hasctr:not(.land), #tbl .bf.d3 .chip.hasctr:not(.land) { height: auto; min-height: 34px; }
   #tbl .bf.d1 .chip.land { height: 30px; }
-  #tbl .bf.d2 .chip:not(.land) { width: 128px; height: 30px; } #tbl .bf.d2 .chip.hasctr:not(.land) { min-height: 30px; }
-  #tbl .bf.d2 .chip.land { width: 104px; height: 28px; }
-  #tbl .bf.d3 .chip:not(.land) { width: 116px; height: 28px; } #tbl .bf.d3 .chip.hasctr:not(.land) { min-height: 28px; }
-  #tbl .bf.d3 .chip.land { width: 96px; height: 26px; }
+  #tbl .bf.d2 .chip:not(.land) { min-width: 108px; height: 30px; } #tbl .bf.d2 .chip.hasctr:not(.land) { min-height: 30px; }
+  #tbl .bf.d2 .chip.land { min-width: 86px; height: 28px; }
+  #tbl .bf.d3 .chip:not(.land) { min-width: 100px; height: 28px; } #tbl .bf.d3 .chip.hasctr:not(.land) { min-height: 28px; }
+  #tbl .bf.d3 .chip.land { min-width: 80px; height: 26px; }
   #tbl .bf.d1 .chip:not(.land) .art, #tbl .bf.d2 .chip:not(.land) .art, #tbl .bf.d3 .chip:not(.land) .art { width: 36px; }
   #tbl .bf.d1 .chip.land .art, #tbl .bf.d2 .chip.land .art, #tbl .bf.d3 .chip.land .art { width: 30px; }
   #tbl .bf.d1 .chip .pt, #tbl .bf.d2 .chip .pt, #tbl .bf.d3 .chip .pt { font-size: 13px; }
@@ -332,12 +382,9 @@ body.dom-table:not(.tbl-classic) #tbl { display: grid; }
   /* the name is what a dense chip must keep (a 140px chip left "L..." for Leonin Iconoclast once the P/T and the read button took their room):
      a compact P/T, and at d1 / d2 the name may take two lines (the art strip stays the badges' place: TAP / CMD / SICK) */
   #tbl .bf.d1 .chip:not(.land) .pt, #tbl .bf.d2 .chip:not(.land) .pt, #tbl .bf.d3 .chip:not(.land) .pt { font-size: 12px; padding: 0 3px; }
-  #tbl .bf.d1 .chip:not(.land) .cn, #tbl .bf.d2 .chip:not(.land) .cn { flex: 1 1 0; font-size: 12px; line-height: 1.1; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-  #tbl .bf.d3 .chip:not(.land) .cn { flex: 1 1 0; font-size: 11px; line-height: 1.05; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-  /* a dense line keeps its chips (the fit is decided on the widths above) but they share the line's spare room, so the names get it */
-  #tbl .bf.d1 .chip, #tbl .bf.d2 .chip, #tbl .bf.d3 .chip { flex: 1 1 auto; max-width: 230px; }
+  #tbl .bf.d1 .chip .cn, #tbl .bf.d2 .chip .cn, #tbl .bf.d3 .chip .cn { font-size: 12px; }
   /* the command zone chip: wide enough for a commander's name, its type / tax line under it */
-  #tbl .cmdrow .chip { width: 210px; }
+  #tbl .cmdrow .chip { min-width: 170px; max-width: 240px; } #tbl .cmdrow .chip .art { width: 38px; }
   /* player strip: one line - medallion, name (+ pool), counts, command zone at the right end; nothing wraps under it (a wrap pushed the battlefield down) */
   #tbl .pl { flex-wrap: nowrap; }
   #tbl .pl .pinfo { flex-direction: row; align-items: center; gap: 8px; flex-wrap: wrap; flex: 0 1 auto; min-width: 0; }
@@ -351,7 +398,7 @@ body.dom-table:not(.tbl-classic) #tbl { display: grid; }
 
 /* ---------- portrait (phone first, ~412px wide): status bar slim, battlefields use the height, big hand, dock right above it ---------- */
 @media (orientation: portrait) {
-  #tbl { --u: clamp(11px, 3vw, 16px); --g: max(6px, 1.6vw); grid-template-rows: auto minmax(0, .85fr) auto minmax(0, 1.15fr) auto auto; }
+  #tbl { --u: clamp(11px, 3vw, 16px); --g: max(6px, 1.6vw); grid-template-rows: auto minmax(0, var(--ro, .85fr)) auto minmax(0, var(--rm, 1.15fr)) auto auto; }
   /* status bar */
   #tbl .tb-top { gap: 6px; padding: 3px 8px; flex-wrap: nowrap; }
   #tbl .tb-top button { min-height: 30px; padding: 2px 8px; font-size: 12px; flex: none; }
@@ -395,7 +442,9 @@ body.dom-table:not(.tbl-classic) #tbl { display: grid; }
   #tbl .bf .chip.land .info { width: 24px; height: 24px; }
   /* density in portrait: d1 = two horizontal chips per row (art strip, name, type), d2 = two per row, name only, d3 = three per row; lands 3 / 3 / 4 per row */
   #tbl .side .bf.d1 .chip:not(.land), #tbl .side .bf.d2 .chip:not(.land), #tbl .side .bf.d3 .chip:not(.land) { aspect-ratio: auto; flex-direction: row; border-radius: 8px; }
-  #tbl .side .bf.d1 .chip:not(.land) { width: calc((100% - var(--g)) / 2 - .1px); height: 46px; }
+  /* (d1 keeps the type line under a name that may take two lines: the chip grows, and the chips of one line keep one height) */
+  #tbl .side .bf.d1 .chip:not(.land) { width: calc((100% - var(--g)) / 2 - .1px); height: auto; min-height: 46px; }
+  #tbl .side .bf.d1 { align-items: stretch; }
   #tbl .side .bf.d1 .chip.hasctr:not(.land) { height: auto; min-height: 46px; }
   #tbl .side .bf.d1 .chip:not(.land) .ct { display: block; }
   #tbl .side .bf.d2 .chip:not(.land) { width: calc((100% - var(--g)) / 2 - .1px); height: 36px; }
@@ -403,14 +452,19 @@ body.dom-table:not(.tbl-classic) #tbl { display: grid; }
   /* d3: still two per row (three left a creature's name at two letters), 30px, one line: the counters show only through the P/T */
   #tbl .side .bf.d3 .chip:not(.land), #tbl .side .bf.d3 .chip.hasctr:not(.land) { width: calc((100% - var(--g)) / 2 - .1px); height: 30px; min-height: 0; }
   #tbl .side .bf.d3 .chip:not(.land) .ct { display: none; }
+  /* a dense chip's name takes two lines before it would end in an ellipsis (the count, P/T and read button share its line) */
+  #tbl .side .bf.d1 .chip:not(.land) .cn, #tbl .side .bf.d2 .chip:not(.land) .cn, #tbl .side .bf.d3 .chip:not(.land) .cn { flex: 1 1 0; min-width: 0; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.05; }
   #tbl .side .bf.d1 .chip:not(.land) .art, #tbl .side .bf.d2 .chip:not(.land) .art, #tbl .side .bf.d3 .chip:not(.land) .art { width: 38px; flex: none; background-size: 340% auto; background-position: 50% 14%; }
   #tbl .side .bf.d1 .chip:not(.land) .nb, #tbl .side .bf.d2 .chip:not(.land) .nb, #tbl .side .bf.d3 .chip:not(.land) .nb { flex: 1 1 auto; padding: 2px 5px; justify-content: center; }
   #tbl .side .bf.d1 .chip:not(.land) .bd, #tbl .side .bf.d2 .chip:not(.land) .bd, #tbl .side .bf.d3 .chip:not(.land) .bd { max-width: 38px; }
   #tbl .side .bf.d1 .chip:not(.land) .info, #tbl .side .bf.d2 .chip:not(.land) .info, #tbl .side .bf.d3 .chip:not(.land) .info { width: 24px; height: 24px; font-size: 13px; }
   #tbl .side .bf.d1 .chip:not(.land) .pt, #tbl .side .bf.d2 .chip:not(.land) .pt, #tbl .side .bf.d3 .chip:not(.land) .pt { font-size: 13px; padding: 0 5px; }
+  /* lands stay three per row at every level (a generic dense width left a 72px land chip showing only its count) */
+  #tbl .side .bf.d1 .chip.land, #tbl .side .bf.d2 .chip.land, #tbl .side .bf.d3 .chip.land { width: min(calc((100% - var(--g) * 2) / 3 - .1px), 190px); }
   #tbl .side .bf.d2 .chip.land { height: 36px; }
   #tbl .side .bf.d3 .chip.land { height: 30px; }
-  #tbl .side .bf.d3 .chip.land .cn { display: block; white-space: nowrap; }
+  #tbl .side .bf .chip.land .cn { flex: 1 1 auto; min-width: min(4.5em, 100%); }
+  #tbl .side .bf.d3 .chip.land .cn { font-size: 12px; line-height: 1.02; }
   #tbl .side .bf.d3 .chip.land .art { width: 30px; }
   #tbl .chip .bd i { font-size: 12px; }
   #tbl .emp { font-size: 13px; }
@@ -425,6 +479,7 @@ body.dom-table:not(.tbl-classic) #tbl { display: grid; }
   /* hand: ~29vw cards, ~3.3 visible, snap scrolling; first card never clipped */
   #tbl .hand { gap: 2.4vw; padding: 18px max(14px, 3.5vw) 8px; scroll-padding-inline: max(14px, 3.5vw); }
   #tbl .hc { width: clamp(96px, 29vw, 150px); }
+  #tbl.hand-s .hc { width: clamp(84px, 23vw, 120px); }
   #tbl .hc .face { border-radius: 8px; }
   /* zoom: the picture on top, its actions under it, the panel exactly as wide as the picture */
   #tbl .card-z { flex-direction: column; align-items: stretch; }
@@ -444,6 +499,7 @@ body.dom-table:not(.tbl-classic) #tbl { display: grid; }
 /* desktop */
 @media (min-width: 1200px) and (min-height: 700px) {
   #tbl .hc { width: min(calc(var(--u) * 9.6), 17vh); }
+  #tbl.hand-s .hc { width: min(calc(var(--u) * 7.6), 13vh); }
   #tbl .dock { padding: calc(var(--u) * .5) calc(var(--u) * 1.2); }
   #tbl .acts button { min-height: 52px; }
 }
