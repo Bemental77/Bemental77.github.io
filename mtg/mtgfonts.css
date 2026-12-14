@@ -3,13 +3,15 @@
    MPlantin = rules text -> here: every sentence (prompts, descriptions, lists). MPlantin italic = flavour text -> here: secondary notes.
    Files are the ones already shipped in /commander/assets/ (Ironsmith snapshot). Loaded LAST by magic.html and commander/index.html so it wins. */
 @font-face { font-family: 'Beleren'; src: url(/commander/assets/Beleren2016-Bold-DepiIdNL.woff) format('woff'); font-weight: 100 900; font-style: normal; font-display: swap; }
-@font-face { font-family: 'MPlantin'; src: url(/commander/assets/MPlantin-CJXvfqzv.ttf) format('truetype'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'MPlantin'; src: url(/commander/assets/MPlantin-CJXvfqzv.ttf) format('truetype'); font-weight: 100 500; font-style: normal; font-display: swap; }
 @font-face { font-family: 'MPlantin'; src: url(/commander/assets/MPlantin-Italic-Dk90HUkQ.ttf) format('truetype'); font-weight: 100 900; font-style: italic; font-display: swap; }
-/* faces Ironsmith's canvas card renderer asks for that are NOT in the snapshot (it would fall back to Georgia): served from the card fonts we have */
-@font-face { font-family: 'Beleren Small Caps'; src: url(/commander/assets/Beleren2016-Bold-DepiIdNL.woff) format('woff'); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: 'Matrix'; src: url(/commander/assets/Beleren2016-Bold-DepiIdNL.woff) format('woff'); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: 'Matrix Small Caps'; src: url(/commander/assets/Beleren2016-Bold-DepiIdNL.woff) format('woff'); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: 'Goudy Medieval'; src: url(/commander/assets/MPlantin-CJXvfqzv.ttf) format('truetype'); font-weight: 100 900; font-display: swap; }
+/* the rest of the official card faces (fetched 2026-12-13 from the Ironsmith site into /commander/assets/, the snapshot had missed them) */
+@font-face { font-family: 'Beleren Small Caps'; src: url(/commander/assets/Beleren-SmallCaps-yvL6mU7X.ttf) format('truetype'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Matrix'; src: url(/commander/assets/Matrix-v3kCDOwV.ttf) format('truetype'); font-weight: 100 500; font-display: swap; }
+@font-face { font-family: 'Matrix'; src: url(/commander/assets/Matrix-Bold-BfkZDgmz.ttf) format('truetype'); font-weight: 600 900; font-display: swap; }
+@font-face { font-family: 'Matrix Small Caps'; src: url(/commander/assets/Matrix-BoldSmallCaps-DX-a-xx1.ttf) format('truetype'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Goudy Medieval'; src: url(/commander/assets/GoudyMedieval-C-ncb4Aq.ttf) format('truetype'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'MPlantin'; src: url(/commander/assets/Plantin-Semibold-CDvUTehK.otf) format('opentype'); font-weight: 600 900; font-style: normal; font-display: swap; }
 :root { --mtg-name: 'Beleren', 'MPlantin', serif; --mtg-text: 'MPlantin', 'Beleren', serif;
   /* Ironsmith's own font variables, so its components follow the rule too */
   --ironsmith-ui-font: 'Beleren', 'MPlantin', serif !important; --font-heading: 'Beleren', 'MPlantin', serif !important; --flat-font: 'MPlantin', 'Beleren', serif !important; --stack-font: 'MPlantin', 'Beleren', serif !important; --font-mono: 'MPlantin', 'Beleren', serif !important; }
