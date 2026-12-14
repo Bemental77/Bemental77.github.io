@@ -14,7 +14,7 @@ body.dom-table:not(.tbl-classic) #tbl { display: grid; }
 #tbl {
   --u: clamp(10px, min(1.5vw, 2.6vh), 21px);
   --felt: #0f1a17; --felt2: #14231f; --edge: #2c3d37; --me: #5b8cff; --opp: #e5483f; --ink: #eef2f7; --dim: #9fb0a8;
-  --can: #57f08a; --can-glow: 0 0 0 2px #57f08a, 0 0 14px 3px #57f08acc; --g: calc(var(--u) * .5);
+  --can: #57f08a; --can-glow: 0 0 0 2px #57f08a, 0 0 8px 2px #57f08aaa; --g: calc(var(--u) * .5);
   position: fixed; inset: 0; z-index: 3; background: radial-gradient(120% 100% at 50% 40%, var(--felt2), var(--felt)); color: var(--ink);
   font: max(12px, calc(var(--u) * 1.1))/1.25 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   grid-template-rows: auto minmax(0, 1fr) auto minmax(0, 1.15fr) auto auto; grid-auto-rows: auto; grid-template-columns: minmax(0, 1fr);
@@ -33,6 +33,9 @@ body.dom-table:not(.tbl-classic) #tbl { display: grid; }
 /* top: a slim status bar - nothing the player taps often lives here */
 #tbl .tb-top { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--u) * .8); padding: calc(var(--u) * .35) calc(var(--u) * .8); background: rgba(0,0,0,.35); border-bottom: 1px solid var(--edge); min-width: 0; }
 #tbl .tb-top button { min-height: 32px; padding: calc(var(--u) * .25) calc(var(--u) * .8); font-size: max(12px, calc(var(--u) * 1.05)); }
+/* #tbAuto: the auto-pass toggle (table.js); on = filled blue, off = outline */
+#tbl #tbAuto { flex: none; white-space: nowrap; font-weight: 700; background: transparent; border: 2px solid #5b8cff88; color: #cfdcff; }
+#tbl #tbAuto.on, #tbl #tbAuto[aria-pressed="true"] { background: #1d3a78; border-color: var(--me); color: #fff; }
 #tbl .tb-phase { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: calc(var(--u) * .8); flex-wrap: wrap; justify-content: center; }
 #tbl .tb-phase b { font-size: max(13px, calc(var(--u) * 1.35)); white-space: nowrap; }
 #tbl .tb-phase .who { padding: 1px calc(var(--u) * .8); border-radius: 999px; font-weight: 700; font-size: max(12px, calc(var(--u) * 1)); background: #29413a; white-space: nowrap; }
@@ -84,7 +87,7 @@ body.dom-table:not(.tbl-classic) #tbl { display: grid; }
 
 /* battlefield rows: creatures, then other permanents, then the lands on a line of their own
    (the .row wrappers are display:contents, so a ::before on the land row is a real flex item: a full-width line break) */
-#tbl .bf { flex: 1; min-height: 0; display: flex; flex-flow: row wrap; gap: var(--g); overflow-y: auto; overflow-x: hidden; justify-content: flex-start; align-content: flex-start; align-items: flex-start; scrollbar-width: thin; padding: 6px; }
+#tbl .bf { flex: 1; min-height: 0; display: flex; flex-flow: row wrap; gap: var(--g); overflow-y: auto; overflow-x: hidden; justify-content: flex-start; align-content: flex-start; align-items: flex-start; scrollbar-width: thin; padding: 10px; }
 #tbl .side.opp .bf { justify-content: flex-start; }
 /* my permanents sit at the bottom of my half, next to my player strip and the hand (an Arena table: your things near you, the open felt in the middle);
    'safe' keeps an overflowing field scrollable from its first row (browsers without it keep flex-start) */
@@ -114,9 +117,11 @@ body.dom-table:not(.tbl-classic) #tbl { display: grid; }
 #tbl .chip.can { border-color: var(--can); box-shadow: var(--can-glow); opacity: 1; filter: none; }
 #tbl .chip.vt { box-shadow: 0 0 0 3px #f3c64a; border-color: #f3c64a; } #tbl .chip.sel { box-shadow: 0 0 0 3px #7dffa8; border-color: #7dffa8; }
 #tbl .chip.dim { opacity: .38; }
-#tbl .chip.atk { box-shadow: 0 0 0 3px #e5483f, 0 0 12px 2px #e5483f99; } #tbl .chip.blk { box-shadow: 0 0 0 3px #3b82f6, 0 0 12px 2px #3b82f699; }
+#tbl .chip.atk { box-shadow: 0 0 0 3px #e5483f, 0 0 7px 2px #e5483f99; } #tbl .chip.blk { box-shadow: 0 0 0 3px #3b82f6, 0 0 7px 2px #3b82f699; }
 #tbl .chip .info { position: absolute; left: 2px; bottom: 2px; width: 22px; height: 22px; min-height: 0 !important; padding: 0 !important; border-radius: 50% !important; font-size: 13px; line-height: 1; background: #000a !important; border: 1px solid #ffffff55 !important; display: none; }
 #tbl.direct .chip .info { display: block; }
+/* a land chip is short: its read button sits at the right end, clear of the TAP badge (top-left) */
+#tbl .chip.land .info { left: auto; right: 3px; bottom: auto; top: 50%; transform: translateY(-50%); } #tbl.direct .chip.land .nb { padding-right: 28px; }
 #tbl .chip .cts { position: absolute; left: calc(var(--u) * 4.5); bottom: 0; font-size: max(12px, calc(var(--u) * .8)); font-weight: 800; background: #6b4ce6; padding: 0 5px; border-top-right-radius: 6px; }
 
 /* the middle strip: the stack */
@@ -126,13 +131,13 @@ body.dom-table:not(.tbl-classic) #tbl { display: grid; }
 #tbl .mid .stack .sl { color: var(--dim); font-size: max(12px, calc(var(--u) * .9)); text-transform: uppercase; letter-spacing: .05em; }
 
 /* my hand: large cards; top padding leaves room for the lift + glow of a playable card (overflow would clip it otherwise) */
-#tbl .hand { display: flex; gap: calc(var(--u) * .7); overflow-x: auto; overflow-y: hidden; padding: 14px max(14px, calc(var(--u) * .9)) 6px; scroll-padding-inline: max(14px, calc(var(--u) * .9)); scroll-snap-type: x proximity; overscroll-behavior-x: contain;
+#tbl .hand { display: flex; gap: calc(var(--u) * .7); overflow-x: auto; overflow-y: hidden; padding: 18px max(14px, calc(var(--u) * .9)) 6px; scroll-padding-inline: max(14px, calc(var(--u) * .9)); scroll-snap-type: x proximity; overscroll-behavior-x: contain;
   background: rgba(0,0,0,.4); border-top: 1px solid var(--edge); min-height: 0; align-items: flex-start; scrollbar-width: thin; }
 #tbl .hand .hn { position: sticky; left: 0; color: var(--dim); font-size: max(12px, calc(var(--u) * .9)); writing-mode: vertical-rl; transform: rotate(180deg); flex: none; align-self: center; }
 #tbl .hc { flex: none; display: flex; flex-direction: column; width: calc(var(--u) * 7.4); cursor: pointer; position: relative; scroll-snap-align: start; transition: transform .15s ease-out, opacity .15s, filter .15s; }
 #tbl .hc .face { position: relative; width: 100%; aspect-ratio: 488 / 680; border-radius: calc(var(--u) * .6); overflow: hidden; background: #26352f; border: 2px solid #3a4f47; box-sizing: border-box; transition: box-shadow .15s, border-color .15s; }
 /* castable now: lifted + bright green glow; not castable while it is my decision: dimmed */
-#tbl .hc.can { transform: translateY(-7px); }
+#tbl .hc.can { transform: translateY(-6px); }
 #tbl .hc.can .face { border-color: var(--can); box-shadow: var(--can-glow); }
 #tbl .hc.can .cap { color: #8dffb3; }
 #tbl .hc.no { opacity: .45; filter: grayscale(.75) brightness(.85); }
@@ -148,8 +153,13 @@ body.dom-table:not(.tbl-classic) #tbl { display: grid; }
 #tbl .cdface .pt2 { align-self: flex-end; font-weight: 800; font-size: max(12px, calc(var(--u) * 1)); background: #ffffffe6; border-radius: 6px; padding: 0 5px; }
 #tbl .im { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .2s; }
 #tbl .im.on { opacity: 1; }
-#tbl .hc .face .mc { position: absolute; right: 2px; top: 2px; background: #000b; border-radius: 999px; padding: 1px 2px; }
+/* mana cost top-right, where the card prints it; the read-card button sits below the name bar, so the cost keeps one line (it wraps only if wider than the card) */
+#tbl .hc .face .mc { position: absolute; right: 2px; top: 2px; max-width: calc(100% - 4px); flex-wrap: wrap; justify-content: flex-end; background: #000b; border-radius: 10px; padding: 1px 2px; z-index: 2; }
 #tbl .hc .face .mc:empty { display: none; }
+/* hand cards always carry the read-card button (a plain tap on a glowing card plays it) */
+#tbl .hc { container-type: inline-size; }
+/* the read-card button sits just under the card's name bar (a real card's name is at the top-left; the button must not cover it) */
+#tbl .hc .info { position: absolute; left: 3px; top: 16cqw; width: 26px; height: 26px; min-height: 0 !important; padding: 0 !important; border-radius: 50% !important; font-size: 14px; font-weight: 800; line-height: 1; background: #000b !important; border: 1px solid #ffffff77 !important; color: #fff; z-index: 2; }
 #tbl .hc .pt3 { position: absolute; right: 3px; bottom: 3px; background: #0c1210ee; border-radius: 6px; padding: 0 5px; font-weight: 800; font-size: max(12px, calc(var(--u) * 1)); }
 
 /* modals: card zoom, ability menu, zone list */
@@ -173,28 +183,47 @@ body.dom-table:not(.tbl-classic) #tbl { display: grid; }
 #tbl .toast { position: fixed; left: 50%; bottom: 30%; transform: translateX(-50%); background: #000d; border: 1px solid #ffffff44; border-radius: 10px; padding: 8px 16px; z-index: 6; font-size: max(14px, calc(var(--u) * 1.3)); pointer-events: none; max-width: 90vw; text-align: center; }
 #tbl .toast[hidden] { display: none; }
 
-/* ---------- a phone held sideways (short): the dock moves to a right-hand column, where the right thumb rests; the hand keeps a fixed share ---------- */
+/* ---------- a phone held sideways (short): two columns. Left = opp side, stack, my side, hand (full height).
+   Right (~24vw) = the status bar stacked at the top (turn/phase, Auto, Leave, Classic view), the prompt under it, and the
+   forward button + other actions at the bottom, under the right thumb. ---------- */
 @media (max-height: 460px) and (orientation: landscape) {
-  #tbl { --hh: 36vh; grid-template-columns: minmax(0, 1fr) clamp(150px, 22vw, 220px); grid-template-rows: auto minmax(0, 1fr) auto minmax(0, 1fr) 0 var(--hh); }
-  #tbl .tb-top { grid-column: 1 / -1; }
-  #tbl .side, #tbl .mid, #tbl .hand { grid-column: 1; }
-  #tbl .dock { grid-column: 2; grid-row: 2 / 7; contain: size; min-height: 0; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 8px; padding: 8px 8px 10px; border-top: 0; border-left: 2px solid var(--edge); background: rgba(0,0,0,.5); }
-  #tbl.acting .dock { border-left-color: #3f5fa8; }
+  /* the status bar and the dock share the right column (both span every row, the dock starts below the bar's fixed height),
+     so the bar never takes height from the left column: the two battlefields split what the hand leaves evenly */
+  #tbl { --hh: 36vh; --toph: 106px; grid-template-columns: minmax(0, 1fr) clamp(180px, 24vw, 260px); grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr) var(--hh); }
+  #tbl .side.opp { grid-column: 1; grid-row: 1; } #tbl .mid { grid-column: 1; grid-row: 2; } #tbl .side.me { grid-column: 1; grid-row: 3; } #tbl .hand { grid-column: 1; grid-row: 4; }
+  /* status bar: right column, top; line one the phase, line two the Auto toggle, line three Leave + Classic view */
+  #tbl .tb-top { grid-column: 2; grid-row: 1 / -1; align-self: start; box-sizing: border-box; height: var(--toph); overflow: hidden; flex-wrap: wrap; align-content: flex-start; gap: 6px 5px; padding: 6px 8px; border-bottom: 1px solid var(--edge); border-left: 2px solid var(--edge); background: rgba(0,0,0,.5); }
+  #tbl .tb-top .tb-phase { order: -1; flex: 1 1 100%; justify-content: flex-start; gap: 6px; flex-wrap: nowrap; overflow: hidden; }
+  #tbl .tb-phase b { font-size: 15px; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  /* the whose-turn badge would cut the phase name short in this narrow column: the phase text carries it by colour (the prompt says it in words) */
+  #tbl .tb-phase .who { display: none; }
+  #tbl.my-turn .tb-phase b { color: #9db9ff; } #tbl:not(.my-turn) .tb-phase b { color: #ff9b94; }
+  #tbl .tb-top button { order: 1; flex: 1 1 auto; min-width: 0; height: 30px; min-height: 30px; padding: 2px 5px; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #tbl .tb-top #tbAuto { order: 0; flex: 1 1 100%; }
+  #tbl .steps { display: none; }
+  /* dock: rest of the right column; prompt at the top, actions pinned to the bottom */
+  #tbl .dock { grid-column: 2; grid-row: 1 / -1; margin-top: var(--toph); contain: size; min-height: 0; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 8px; padding: 8px 8px 10px; border-top: 0; border-left: 2px solid var(--edge); background: rgba(0,0,0,.5); }
+  #tbl.acting .dock, #tbl.acting .tb-top { border-left-color: #3f5fa8; }
   #tbl.has-plays .dock { border-left-color: var(--can); background: linear-gradient(270deg, rgba(87,240,138,.14), rgba(0,0,0,.5) 80%); }
-  #tbl .prompt { flex: 0 1 auto; overflow-y: auto; font-size: 15px; }
-  #tbl .acts { flex-direction: column; flex-wrap: nowrap; margin: auto 0 0; align-items: stretch; max-width: none; }
-  #tbl .acts button { width: 100%; min-width: 0; min-height: 48px; font-size: 15px; padding: 6px 8px; }
-  #tbl .acts button.go { order: 9; min-height: 60px; }
-  #tbl .hand { padding-top: 12px; }
-  #tbl .hc { width: calc((var(--hh) - 46px) * .7176); }
+  #tbl .prompt { flex: 0 1 auto; min-height: 0; overflow-y: auto; font-size: 16px; line-height: 1.25; }
+  #tbl .acts { flex-direction: column; flex-wrap: nowrap; margin: auto 0 0; align-items: stretch; max-width: none; gap: 8px; }
+  #tbl .acts button { width: 100%; min-width: 0; min-height: 48px; font-size: 15px; padding: 6px 8px; border-radius: 12px; }
+  #tbl .acts button.go { order: 9; min-height: 64px; font-size: 18px; }
+  /* hand: the face fills the row height (no caption line: the card picture carries its name) */
+  #tbl .hand { padding: 16px 12px 6px; gap: 8px; scroll-padding-inline: 12px; }
+  #tbl .hc { width: calc((var(--hh) - 24px) * .7176); }
   #tbl .hc.can { transform: translateY(-5px); }
-  #tbl .hc .cap .t { -webkit-line-clamp: 1; }
-  #tbl .chip { height: max(40px, calc(var(--u) * 4.1)); } #tbl .chip .art { width: calc(var(--u) * 3.9); } #tbl .chip.land { height: max(38px, calc(var(--u) * 2.8)); }
+  #tbl .hc .cap { display: none; }
+  #tbl .hc .face { border-radius: 8px; }
+  #tbl .hc .face .ms { font-size: 13px; }
+  /* battlefield chips: wider, 13px names */
+  #tbl .bf { padding: 7px 8px; gap: 5px; }
+  #tbl .chip { width: max(132px, calc(var(--u) * 11)); height: max(44px, calc(var(--u) * 4.1)); } #tbl .chip .art { width: max(40px, calc(var(--u) * 3.9)); }
+  #tbl .chip .cn { font-size: 13px; }
+  #tbl .chip.land { width: max(116px, calc(var(--u) * 6.6)); height: 32px; }
   #tbl .pl .life { font-size: calc(var(--u) * 1.8); }
   #tbl .side { padding: 2px 6px; gap: 2px; } #tbl .pl { padding: 1px 8px; gap: 6px; } #tbl .cnt, #tbl button.cnt { min-height: 26px !important; align-items: center; }
-  #tbl .chip.land { width: max(116px, calc(var(--u) * 6.6)); }
   #tbl .card-z .big { height: 84vh; }
-  #tbl .steps { display: none; }
 }
 
 /* ---------- portrait (phone first, ~412px wide): status bar slim, battlefields use the height, big hand, dock right above it ---------- */
@@ -205,7 +234,9 @@ body.dom-table:not(.tbl-classic) #tbl { display: grid; }
   #tbl .tb-top button { min-height: 30px; padding: 2px 8px; font-size: 12px; flex: none; }
   #tbl .tb-phase { gap: 6px; flex-wrap: nowrap; justify-content: center; overflow: hidden; }
   #tbl .tb-phase b { font-size: 13px; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-  #tbl .tb-phase .who { font-size: 12px; }
+  /* no room for the whose-turn badge next to four items: the turn/phase text says it by colour instead (the prompt says it in words) */
+  #tbl .tb-phase .who { display: none; }
+  #tbl.my-turn .tb-phase b { color: #9db9ff; } #tbl:not(.my-turn) .tb-phase b { color: #ff9b94; }
   #tbl .steps { display: none; }
   /* player strips: compact labels */
   #tbl .side { padding: 4px 6px; gap: 4px; }
@@ -219,7 +250,7 @@ body.dom-table:not(.tbl-classic) #tbl { display: grid; }
   #tbl .cmdrow .chip .art { width: 38%; }
   #tbl .cmdrow .chip .ct { display: none; }
   /* battlefield: three creature tiles per row (~31vw), art on top, name below; lands four per row, 48px tall */
-  #tbl .bf { padding: 6px 4px; }
+  #tbl .bf { padding: 10px 9px; }
   #tbl .bf .chip:not(.land) { width: min(calc((100% - var(--g) * 2) / 3 - .1px), 190px); height: auto; aspect-ratio: 5 / 4; flex-direction: column; border-radius: 10px; }
   #tbl .side.opp .bf .chip:not(.land) { aspect-ratio: 4 / 3; }
   #tbl .bf .chip:not(.land) .art { width: auto; flex: 1 1 auto; min-height: 0; background-size: 120% auto; background-position: 50% 21%; }
@@ -231,19 +262,21 @@ body.dom-table:not(.tbl-classic) #tbl { display: grid; }
   #tbl .bf .chip:not(.land) .cts { left: 0; bottom: 0; font-size: 12px; }
   #tbl .bf .chip:not(.land) .info { left: auto; right: 3px; top: 3px; bottom: auto; width: 28px; height: 28px; font-size: 15px; }
   #tbl .bf .chip.land { width: min(calc((100% - var(--g) * 3) / 4 - .1px), 150px); height: 48px; border-radius: 8px; }
-  #tbl .bf .chip.land .art { width: 34%; background-size: 330% auto; }
+  #tbl .bf .chip.land .art { width: 26%; background-size: 330% auto; }
   #tbl .bf .chip.land .cn { font-size: 12px; }
   #tbl .bf .chip.land .info { width: 24px; height: 24px; }
   #tbl .chip .bd i { font-size: 12px; }
   #tbl .emp { font-size: 13px; }
   /* dock: prompt left (>=16px), forward button big at the right (right thumb), never narrower than half the width */
-  #tbl .dock { flex-wrap: wrap; gap: 8px 10px; padding: 8px 10px; }
-  #tbl .prompt { flex: 1 1 38%; font-size: 16px; line-height: 1.22; }
-  #tbl .acts { flex: 1 1 52%; flex-wrap: nowrap; gap: 8px; }
+  /* the prompt gets its own full-width line, clamped to 2 lines, and the dock a fixed height, so the buttons never move under the thumb between states */
+  #tbl .dock { flex-wrap: wrap; align-content: flex-start; gap: 6px 10px; padding: 7px 10px 8px; box-sizing: border-box; height: calc(16px * 1.22 * 2 + 56px + 6px + 15px + 2px); }
+  #tbl .prompt { flex: 0 0 100%; font-size: 16px; line-height: 1.22; height: calc(1.22em * 2); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  #tbl .prompt:empty { display: -webkit-box; }
+  #tbl .acts { flex: 1 1 100%; max-width: none; flex-wrap: nowrap; gap: 8px; }
   #tbl .acts button { min-height: 56px; font-size: 16px; padding: 6px 12px; flex: 0 1 auto; min-width: 0; border-radius: 12px; }
   #tbl .acts button.go { flex: 1 1 auto; min-width: 0; font-size: 17px; }
   /* hand: ~29vw cards, ~3.3 visible, snap scrolling; first card never clipped */
-  #tbl .hand { gap: 2.4vw; padding: 14px max(14px, 3.5vw) 8px; scroll-padding-inline: max(14px, 3.5vw); }
+  #tbl .hand { gap: 2.4vw; padding: 18px max(14px, 3.5vw) 8px; scroll-padding-inline: max(14px, 3.5vw); }
   #tbl .hc { width: clamp(96px, 29vw, 150px); }
   #tbl .hc .cap { font-size: 12px; }
   #tbl .hc .cap .t { -webkit-line-clamp: 1; }

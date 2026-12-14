@@ -79,7 +79,7 @@
   function build() {
     const root = el('div'); root.id = 'tbl';
     root.innerHTML = '' +
-      '<div class="tb-top"><button id="tbLeave" type="button">&larr; Leave</button><div class="tb-phase"><b id="tbTurn"></b><span class="who" id="tbWho"></span><span class="steps" id="tbSteps"></span></div><button id="tbClassic" type="button" title="Show the original game picture">Classic view</button></div>' +
+      '<div class="tb-top"><button id="tbLeave" type="button">Leave</button><div class="tb-phase"><b id="tbTurn"></b><span class="who" id="tbWho"></span><span class="steps" id="tbSteps"></span></div><button id="tbAuto" type="button" title="Skip the steps where you have nothing to do"></button><button id="tbClassic" type="button" title="Show the original game picture">Classic view</button></div>' +
       '<div class="side opp"><div class="pl opp" id="plO"></div><div class="bf" id="bfO"></div></div>' +
       '<div class="mid" id="tbMid" hidden><div class="stack" id="tbStack"></div></div>' +
       '<div class="side me"><div class="bf" id="bfM"></div><div class="pl me" id="plM"></div></div>' +
@@ -92,11 +92,14 @@
       stack: root.querySelector('#tbStack'), mid: root.querySelector('#tbMid'), prompt: root.querySelector('#tbPrompt'), acts: root.querySelector('#tbActs'), hand: root.querySelector('#tbHand'), zoom: root.querySelector('#tbZoom'), menu: root.querySelector('#tbMenu'), zone: root.querySelector('#tbZone'), toast: root.querySelector('#tbToast') };
     root.querySelector('#tbLeave').addEventListener('click', () => { const b = document.getElementById('leaveBtn'); if (b) b.click(); });
     root.querySelector('#tbClassic').addEventListener('click', () => { document.body.classList.toggle('tbl-classic'); root.querySelector('#tbClassic').textContent = document.body.classList.contains('tbl-classic') ? 'Table view' : 'Classic view'; });
+    const ab = root.querySelector('#tbAuto'), abTxt = () => { ab.textContent = autoOn() ? 'Auto-pass on' : 'Full control'; ab.classList.toggle('on', autoOn()); };
+    abTxt(); ab.addEventListener('click', () => { try { localStorage.setItem('mtg.autopass', autoOn() ? '0' : '1'); } catch (_e) { /* private mode */ } S.autoOff = !S.autoOff; abTxt(); R.acts._k = ''; render(); });
     for (const m of [R.zoom, R.zone]) m.addEventListener('click', (e) => { if (e.target === m) closeMods(); });
     root.addEventListener('click', onClick);
     root.addEventListener('contextmenu', (e) => { const t = e.target.closest('[data-z]'); if (t && t._c) { e.preventDefault(); openZoom(t._c, +t.dataset.seat, t.dataset.z); } });
     let lp = null;
-    root.addEventListener('pointerdown', (e) => { const t = e.target.closest('[data-z]'); if (!t || !t._c) return; lp = setTimeout(() => { lp = null; t._lp = true; openZoom(t._c, +t.dataset.seat, t.dataset.z); }, 520); });
+    // after a long-press Chrome on Android fires contextmenu and often no click, so the "swallow the click" flag is cleared on the next press
+    root.addEventListener('pointerdown', (e) => { const t = e.target.closest('[data-z]'); if (!t || !t._c) return; t._lp = false; if (e.target.closest('button.info')) return; lp = setTimeout(() => { lp = null; t._lp = true; openZoom(t._c, +t.dataset.seat, t.dataset.z); }, 520); });
     for (const ev of ['pointerup', 'pointercancel', 'pointermove']) root.addEventListener(ev, (e) => { if (lp && (ev !== 'pointermove' || Math.abs(e.movementX) + Math.abs(e.movementY) > 6)) { clearTimeout(lp); lp = null; } });
   }
 
@@ -127,7 +130,7 @@
     } else e._p.hidden = true;
   }
   function mkHand() {
-    const h = el('div', 'hc'); h.innerHTML = '<div class="face"><div class="cdface"><div class="h"></div><div class="ty"></div><div class="tx"></div></div><img class="im" alt=""><div class="mc"></div><div class="pt3" hidden></div></div><div class="cap"><span class="t"></span></div>';
+    const h = el('div', 'hc'); h.innerHTML = '<div class="face"><div class="cdface"><div class="h"></div><div class="ty"></div><div class="tx"></div></div><img class="im" alt=""><div class="mc"></div><div class="pt3" hidden></div></div><div class="cap"><span class="t"></span></div><button class="info" type="button" aria-label="Read card">i</button>';
     h._h = h.querySelector('.h'); h._ty = h.querySelector('.ty'); h._tx = h.querySelector('.tx'); h._im = h.querySelector('.im'); h._pt = h.querySelector('.pt3'); h._t = h.querySelector('.cap .t'); h._mc = h.querySelector('.mc'); return h;
   }
   function updHand(e, c, seat, z, i) {
@@ -274,22 +277,30 @@
   // an instant/sorcery whose text needs "target <kind>" or an Aura that says "Enchant <kind>", when no such permanent (or spell) exists. Modal spells
   // ("Choose one") and anything it cannot read are left to the engine.
   const TKIND = { creature: /creature/i, artifact: /artifact/i, enchantment: /enchantment/i, land: /land/i, planeswalker: /planeswalker/i, permanent: /./ };
+  const KINDS = 'creature|artifact|enchantment|land|planeswalker|permanent|spell|player';
   function lacksTarget(c) {
     const s = S.s; if (!s || !(c.k === 'i' || c.k === 's' || c.k === 'e')) return false;
     const tx = c.tx || ''; if (/choose (one|two|any)/i.test(tx)) return false;
-    let m;
-    if (c.k === 'e') { m = /^\s*Enchant (creature|artifact|enchantment|land|planeswalker|permanent)\b(?! card)/i.exec(tx); if (!m) return false; }
+    let m, mods = '';
+    if (c.k === 'e') { m = new RegExp('^\\s*Enchant (' + KINDS + ')\\b(?! card)([^.\\n]*)', 'i').exec(tx); if (!m) return false; }
     else {
-      m = /\btarget (?:(?:attacking|blocking|tapped|untapped|nonblack|nonwhite|nonartifact|nonland|non-\w+|white|blue|black|red|green|artifact|enchantment|creature) )*(creature|artifact|enchantment|land|planeswalker|permanent|spell)\b(?! card)([^.]*)/i.exec(tx);
+      m = /\btarget ((?:(?:attacking|blocking|tapped|untapped|nonblack|nonwhite|nonartifact|nonland|non-\w+|white|blue|black|red|green|artifact|enchantment|creature) )*)(creature|artifact|enchantment|land|planeswalker|permanent|spell)\b(?! card)([^.]*)/i.exec(tx);
       if (!m) return false;
-      if (/ or player| or planeswalker| or any target|player or/i.test(m[0])) return false;
+      mods = m[1].toLowerCase(); m = [m[0], m[2], m[3]];
+      if (/ or any target/i.test(m[0])) return false;
     }
-    const kind = m[1].toLowerCase(), rest = (m[2] || '').toLowerCase();
-    if (kind === 'spell') return !s.stack.length;
+    // "target artifact or enchantment", "creature or land", "creature, artifact, or planeswalker": every listed kind counts, not just the first
+    const kinds = [m[1].toLowerCase()]; let rest = (m[2] || '').toLowerCase(), k2;
+    const LIST = new RegExp('^(?:\\s*,\\s*(?:and\\/or\\s+|or\\s+)?|\\s+and\\/or\\s+|\\s+or\\s+)(' + KINDS + ')\\b');
+    while ((k2 = LIST.exec(rest))) { kinds.push(k2[1]); rest = rest.slice(k2[0].length); }
+    if (kinds.indexOf('player') >= 0) return false;                       // a player is always there
+    if (kinds.indexOf('spell') >= 0) return !s.stack.length && kinds.length === 1;
     const meP = s.players[s.loc], others = s.players.filter((p) => p.seat !== s.loc);
     const pools = / you control/.test(rest) && !/ you don.t control/.test(rest) ? [meP] : (/ (an opponent|you don.t) control/.test(rest) ? others : s.players);
-    const re = TKIND[kind] || /./;
-    return !pools.some((p) => p.bf.some((x) => kind === 'creature' ? x.k === 'c' : (kind === 'land' ? x.k === 'l' : re.test(x.ty || '') || (kind === 'permanent'))));
+    // combat / tap qualifiers: "target blocking creature" has no target outside combat
+    const qual = (x) => (!/\battacking\b/.test(mods) || x.at) && (!/\bblocking\b/.test(mods) || x.bl) && (!/(^|\s)tapped\b/.test(mods) || x.tp) && (!/\buntapped\b/.test(mods) || !x.tp);
+    const isKind = (x, kind) => kind === 'creature' ? x.k === 'c' : (kind === 'land' ? x.k === 'l' : (kind === 'permanent' || (TKIND[kind] || /./).test(x.ty || '')));
+    return !pools.some((p) => p.bf.some((x) => qual(x) && kinds.some((kind) => isKind(x, kind))));
   }
   function playState(c, seat) {                                          // 'can' | 'no' | '' ('' = not the local player's decision: dim nothing)
     if (!mySide(seat) || !deciding()) return '';
@@ -312,6 +323,65 @@
     if (s.ph === 7 && !myTurn()) return !c.bl;
     return false;
   }
+  // ---- auto-pass (like Arena): when the local player must act and there is nothing they can do, the step is passed for them ----
+  function autoOn() { if (S.autoOff == null) { let v = null; try { v = localStorage.getItem('mtg.autopass'); } catch (_e) { /* private mode */ } S.autoOff = v === '0'; } return !S.autoOff; }
+  // castable now; "loose" is for the respond offer, where the engine may not send "pl": an instant / flash card the lands can pay counts as castable
+  function canNow(c, loose) {
+    if (!c.pl) { if (!loose || !(c.k === 'i' || /\bflash\b/i.test(c.tx || ''))) return false; }
+    if (lacksTarget(c)) return false;
+    if (c.k === 'l' || c.af) return true;
+    const p = me(); return !!p && planTaps(p, c.m || '') !== null;
+  }
+  // an untapped permanent with an activated ability that is not just mana ("{2}, {T}: Draw a card", "Sacrifice X: ...", Equip)
+  function hasAbility(p) {
+    return p.bf.some((x) => {
+      if (x.tp) return false; const t = x.tx || ''; if (/\bEquip\b/.test(t) || /planeswalker/i.test(x.ty || '')) return true;
+      const re = /(?:^|[\n.]\s*)([^:.\n]{1,80}):\s*([^\n.]*)/g; let m;
+      while ((m = re.exec(t))) {
+        const cost = m[1], eff = m[2];
+        if (!/\{|\b(sacrifice|pay|discard|exile|remove|tap)\b/i.test(cost) || /^\s*add\b/i.test(eff)) continue;
+        if (/\{T\}/i.test(cost) && x.k === 'c' && x.ss) continue;       // a summoning-sick creature cannot use a {T} ability
+        return true;
+      }
+      return false;
+    });
+  }
+  function autoDecide() {                                                // { cmd, key } when the step should be passed for the player, else null
+    const s = S.s; if (!s || !R || !autoOn() || S.busy || s.over || s.menu || s.tc || s.pay || s.combat || s.mull || S.zoom || S.zone) return null;
+    if (document.body.classList.contains('tbl-classic')) return null;
+    const loc = s.players[s.loc]; if (!loc) return null;
+    const key = JSON.stringify([s.turn, s.ph, s.cur, s.act, s.ask, s.stack.map((it) => it.n)]), cards = loc.hand.concat(loc.cmd);
+    if (s.ask != null && s.ask === s.loc) {                                 // "respond?" offer: empty stack is autoAsk's; otherwise let it resolve if nothing answers it
+      if (!s.stack.length || cards.some((c) => canNow(c, true))) return null;
+      return { cmd: 'k ok', key };
+    }
+    if (s.act !== s.loc) return null;
+    const my = s.cur === s.loc, ready = loc.bf.some((c) => combatReady(c, loc.seat));
+    // a castable card stops only where Arena's default stops do: my main phases, a spell on the stack, and combat once creatures attack;
+    // an instant held in hand does not stop upkeep / draw / end step / the opponent's main phases
+    const fight = (s.ph === 6 || s.ph === 7) && s.players.some((p) => p.bf.some((c) => c.at));
+    if ((s.stack.length || fight || (my && (s.ph === 4 || s.ph === 10))) && cards.some((c) => canNow(c, false))) return null;
+    if (s.ph === 6 && my && (ready || loc.bf.some((c) => c.at))) return null;          // the player decides the attack
+    if (s.ph === 7 && !my && (loc.bf.some((c) => c.bl) || (ready && s.players.some((p) => p.seat !== s.loc && p.bf.some((c) => c.at))))) return null;
+    if (my && (s.ph === 4 || s.ph === 10) && hasAbility(loc)) return null;
+    return { cmd: 'n', key };
+  }
+  let autoT = 0, autoKey = '';
+  function autoTick() {                                                  // paced: the pass goes out ~330 ms after the state settles, once per state
+    const d = autoDecide();
+    if (!d) { if (autoT) { clearTimeout(autoT); autoT = 0; } autoKey = ''; return null; }
+    if (d.key === S.autoSent) {                                          // sent, and the state has not moved on: the engine dropped it (seen in the damage step) - send it again
+      if (performance.now() - (S.autoSentAt || 0) >= 1500 && !autoT) { S.autoSentAt = performance.now(); send(d.cmd); }
+      return d;
+    }
+    if (autoKey !== d.key) {
+      clearTimeout(autoT); autoKey = d.key;
+      autoT = setTimeout(() => { autoT = 0; const d2 = autoDecide(); if (d2 && d2.key === autoKey && d2.key !== S.autoSent) { S.autoSent = d2.key; S.autoSentAt = performance.now(); send(d2.cmd); } autoKey = ''; }, 330);
+    }
+    return d;
+  }
+  setInterval(() => { if (R && S.s && document.body.classList.contains('dom-table')) autoTick(); }, 300);
+  S.autoDecide = autoDecide; S.hasAbility = hasAbility;                     // read by the test harnesses
   const COLW = { W: 'white', U: 'blue', B: 'black', R: 'red', G: 'green' };
   async function answerMana(want) {
     const m = S.s.menu; if (!m) return;
@@ -340,8 +410,10 @@
         if (!findCard(seat, z, u)) return;
         if (S.s.menu || S.s.tc || S.s.pay) return;                           // the engine asks something: the prompt takes over
         if (JSON.stringify([S.s.stack.length, S.s.players[seat].hand.length, S.s.players[seat].cmd.length]) !== before) return;
+        // only a commander gets more lands after a refusal (its tax is not in c.m); any other refusal is a target / rule the page cannot see, and
+        // tapping on would burn the player's lands for nothing
         const more = S.s.players[seat].bf.map((c, i) => [c, i]).find(([c]) => c.k === 'l' && !c.tp);
-        if (!more || isLand) { toast('Cannot cast ' + f.c.n + ' now (not enough mana, or not the right time)'); return; }
+        if (!more || isLand || z !== 'm') { toast('Cannot ' + (isLand ? 'play ' : 'cast ') + f.c.n + ' now' + (isLand ? '' : ' (no legal target, or a rule blocks it)')); return; }
         send('c ' + seat + ' b ' + more[1]); await nextState(450); await sleep(140); if (S.s.menu) await answerMana('');
       }
       toast('Cannot cast ' + (f ? f.c.n : 'that') + ' now');
@@ -399,10 +471,13 @@
   // (only on a change, so it never fights the player's own scrolling)
   function revealPlayable() {
     const cans = [...R.hand.querySelectorAll('.hc.can')], key = cans.map((e) => e._c.u).join(',');
-    if (key === R.hand._canK) return; R.hand._canK = key;
-    const hr = R.hand.getBoundingClientRect(); if (hr.width <= 0) return;
-    // nothing glows any more (e.g. the land we slid to was just played and the hand got shorter, which leaves the scroll clamped mid-card): back to the start
-    if (!cans.length) { if (R.hand.scrollLeft > 0) R.hand.scrollTo({ left: 0, behavior: 'smooth' }); return; }
+    const sw = R.hand.scrollWidth; if (sw > 0) { if (R.hand._sw != null && sw < R.hand._sw) R.hand._shrank = true; R.hand._sw = sw; }
+    if (key === R.hand._canK) return;
+    const hr = R.hand.getBoundingClientRect(); if (hr.width <= 0) return;   // hidden (Classic view): keep the change for when the table shows again
+    R.hand._canK = key; const shrank = !!R.hand._shrank; R.hand._shrank = false;
+    // nothing glows any more: only when the hand got shorter (a card was just played, which leaves the scroll clamped mid-card) go back to the start;
+    // a plain hand-off of priority leaves the player's own scroll alone
+    if (!cans.length) { if (shrank && R.hand.scrollLeft > 0) R.hand.scrollTo({ left: 0, behavior: 'smooth' }); return; }
     if (cans.some((e) => { const r = e.getBoundingClientRect(); return r.left >= hr.left - 1 && r.right <= hr.right + 1; })) return;
     const pad = parseFloat(getComputedStyle(R.hand).paddingLeft) || 0;
     R.hand.scrollTo({ left: Math.max(0, R.hand.scrollLeft + cans[0].getBoundingClientRect().left - hr.left - pad), behavior: 'smooth' });
@@ -436,7 +511,7 @@
     let prompt = '', acts = [];
     if (s.tc && mine) {
       const need = s.tc.max >= 1000 ? 'any number' : (s.tc.n + ' of ' + s.tc.max);
-      prompt = 'Choose a target' + (s.tc.src ? ' for ' + B(s.tc.src) : '') + ' (' + need + ') - tap a highlighted card or player';
+      prompt = 'Choose a target' + (s.tc.src ? ' for ' + B(s.tc.src) : '') + ' (' + need + '): tap a ringed card or player';
       acts.push(['Done', 'go pri', 'done', s.tc.n < 1 && s.tc.max < 1000]); acts.push(['Cancel', 'bad', 'cancel']);
     } else if (s.pay && mine) { prompt = 'Pay the extra cost: tap the cards you pay with, or Cancel'; acts.push(['Cancel', 'bad', 'cancel']); }
     else if (s.combat && mine) { prompt = 'Combat damage: assign damage / order blockers, then tap ' + B('OK'); acts.push(['OK', 'go pri', 'cok']); }
@@ -451,27 +526,30 @@
       } else if (s.menu) prompt = 'Make a choice' + (s.menu.title ? ': ' + B(s.menu.title) : '');
       else if (respondOffer()) prompt = B(top) + ' is on the stack - respond or let it resolve';
       else if (s.mull) {
-        if (loc.hand.some((c) => c.k === 'l')) { prompt = 'Keep this hand? Play a land to keep it, or tap ' + B('Mulligan') + ' for a new hand'; soft = castN > 0; }
+        // the engine also offers it in the upkeep of the second player's first turn (wagic_ui.h: turn 1, before DRAW), when no land can be played yet
+        if (loc.hand.some((c) => c.k === 'l')) { prompt = 'Keep this hand? ' + (landN ? 'Play a land to keep it' : 'Tap ' + B(lab) + ' to keep it') + ', or ' + B('Mulligan'); soft = landN > 0; }
         else { prompt = 'No lands in this hand - tap ' + B('Mulligan') + ' for a new one'; soft = true; }   // keeping a landless hand is never the obvious tap
       }
       else if (attackStep) {
-        if (atkN) prompt = pc(atkN) + ' attacking - tap more creatures, or tap ' + B(lab);
-        else if (readyN) { prompt = 'Tap creatures to attack (' + pc(readyN) + ' ready), then ' + B(lab); soft = true; }
-        else { prompt = 'No creature can attack - tap ' + B(lab) + ' to skip combat'; soft = castN > 0; }
+        // outside a main phase an instant in hand still glows, but it does not make passing the quiet option: passing is almost always right there
+        if (atkN) prompt = pc(atkN) + ' attacking - tap more, or ' + B(lab);
+        else if (readyN) { prompt = pc(readyN) + ' ready - tap creatures to attack, then ' + B(lab); soft = true; }
+        else prompt = 'No creature can attack - ' + B(lab) + ' skips combat';
       } else if (blockStep) {
         const inc = opp.bf.filter((c) => c.at).length;
-        if (blkN) prompt = pc(blkN) + ' blocking - block with more, or tap ' + B(lab);
-        else if (readyN) { prompt = (opp.ai ? 'Computer' : 'Opponent') + ' attacks with ' + pl(inc, 'creature') + ' - tap your creature, then the attacker it blocks (' + pc(readyN) + ' can block), or tap ' + B(lab) + ' to take the damage'; soft = true; }
-        else { prompt = 'No creature can block - tap ' + B(lab) + ' to take the damage'; soft = castN > 0; }
+        if (blkN) prompt = pc(blkN) + ' blocking - block with more, or ' + B(lab);
+        else if (readyN) { prompt = pl(inc, 'attacker') + ', ' + pc(readyN) + ' can block - tap yours, then the attacker'; soft = true; }
+        else prompt = 'No creature can block - ' + B(lab) + ' takes the damage';
       } else if (s.stack.length) {
-        prompt = B(top) + ' is on the stack - ' + (spellN ? 'respond with a glowing card (' + pc(spellN) + ') or ' : '') + 'tap ' + B(lab) + ' to let it resolve'; soft = spellN > 0;
+        prompt = B(top) + ' on the stack - ' + (spellN ? 'respond (' + pc(spellN) + ') or ' : '') + B(lab) + ' lets it resolve'; soft = spellN > 0;
       } else if (my && (s.ph === 4 || s.ph === 10)) {
-        if (castN) { prompt = 'Your move: ' + (landN && spellN ? 'play a land or cast a spell' : (landN ? 'play a land' : 'cast a spell')) + ' - ' + pc(castN) + ' glowing card' + (castN === 1 ? ' is' : 's are') + ' ready'; soft = true; }
+        if (castN) { prompt = 'Your move: ' + (landN && spellN ? 'play a land or cast a spell' : (landN ? 'play a land' : 'cast a spell')) + ' - ' + pc(castN) + ' ready'; soft = true; }
         else prompt = 'Nothing else to play - tap ' + B(lab);
-      } else if (castN) { prompt = 'You can cast ' + pc(castN) + ' glowing card' + (castN === 1 ? '' : 's') + ' now, or tap ' + B(lab); soft = true; }
+      } else if (castN) prompt = pc(castN) + ' glowing card' + (castN === 1 ? '' : 's') + ' can be cast now, or tap ' + B(lab);
       else prompt = (my ? 'Your ' : (opp.ai ? "Computer's " : "Opponent's ")) + esc(phase) + ' - tap ' + B(lab) + ' to continue';
       acts.push([lab, 'go ' + (soft ? 'soft' : 'pri'), 'n', !mine]);
     }
+    const ad = autoTick(); if (ad) prompt = 'Passing - nothing to do in ' + esc(phase);
     const ak = JSON.stringify([prompt, acts]); if (R.acts._k !== ak) {
       R.acts._k = ak; R.prompt.innerHTML = prompt; R.acts.textContent = '';
       for (const [t, cls, c, dis] of acts) { const b = el('button', cls, t); b.type = 'button'; if (dis) b.disabled = true; b.addEventListener('click', () => send(c)); R.acts.appendChild(b); }
