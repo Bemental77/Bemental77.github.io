@@ -177,16 +177,34 @@
       for (const k of Object.keys(all)) {
         const m = re.exec(k); if (!m || !all[k]) continue;
         const txt = new TextDecoder().decode(new Uint8Array(all[k])); if (/^#HUB:1/m.test(txt)) continue;
-        const nm = /^#NAME:(.*)$/m.exec(txt); let n = 0, cn = 0;
-        for (const ln of txt.split(/\r?\n/)) {
-          if (!ln) continue;
+        const nm = /^#NAME:(.*)$/m.exec(txt); let n = 0, cn = 0; const cmds = [], desc = [];
+        for (const ln0 of txt.split(/\r?\n/)) {
+          const ln = ln0.trim(); if (!ln) continue;
           if (ln[0] !== '#') { const q2 = /\*\s*(\d+)\s*$/.exec(ln); n += q2 ? +q2[1] : 1; continue; }
-          if (/^#CMD:/.test(ln)) { const q3 = /\*\s*(\d+)\s*$/.exec(ln); cn += q3 ? +q3[1] : 1; }   // the commander counts too, as it does for the ready-made Commander decks
+          if (/^#CMD:/.test(ln)) {                                                     // the commander counts too, as it does for the ready-made Commander decks
+            const q3 = /\*\s*(\d+)\s*$/.exec(ln); cn += q3 ? +q3[1] : 1;
+            const c = ln.slice(5).replace(/\s*\*\s*\d+\s*$/, '').replace(/\s+\([A-Za-z0-9]{2,6}\)\s*$/, '').trim();
+            if (c && !/^\d+$/.test(c)) cmds.push(c);                                   // the deck editor saves a commander as its card number: no name to show for that
+          }
+          const dm = /^#DESC:(.*)$/.exec(ln); if (dm && dm[1].trim()) desc.push(dm[1].trim());
         }
-        MINE.push({ n: 'my' + m[1], slot: +m[1], name: (nm && nm[1].trim()) || 'Deck ' + m[1], desc: 'Built in the deck editor.', cols: '', sig: '', size: n + cn, cmdN: cn, lib: n, cards: [], raw: txt, mine: true, fmt: cn ? 'commander' : '' });
+        const ds = desc.join(' '), imported = /\bimported from\b/i.test(ds);
+        MINE.push({ n: 'my' + m[1], slot: +m[1], name: (nm && nm[1].trim()) || 'Deck ' + m[1], desc: ds || 'Built in the deck editor.', cols: '', sig: cmds[0] || '', cmd: cmds.join(' + '), cmdNames: cmds, imported, size: n + cn, cmdN: cn, lib: n, cards: [], raw: txt, mine: true, fmt: cn ? 'commander' : '' });
       }
       MINE.sort((a, b) => a.slot - b.slot);                                          // deck2 before deck10
     } catch (_e) { /* no saved decks yet */ }
+    // the colours of a Commander deck of the player's are its commanders' colours (the engine's own card list, mtg/cardnames.json, via deckimport.js):
+    // so the colour pips and the colour filter treat them like the ready-made ones
+    const cmdMine = MINE.filter((d) => d.cmdNames.length);
+    if (cmdMine.length && window.__mtgImport && window.__mtgImport.loadDB) {
+      try {
+        await window.__mtgImport.loadDB();
+        for (const d of cmdMine) {
+          let mask = 0; for (const c of d.cmdNames) { const h = window.__mtgImport.find(c); if (h) mask |= (h.k & 31); }
+          d.cols = COLS.filter((c, i) => mask & (1 << i)).join('');
+        }
+      } catch (_e) { /* the card list did not load: the decks are listed without colours */ }
+    }
   }
   // "100 cards" is ALWAYS the commander plus the library, and says so
   const countText = (d) => d.cmdN ? d.size + ' cards: ' + (d.cmdN === 1 ? 'commander' : d.cmdN + ' commanders') + ' + ' + d.lib + ' library' : d.size + ' cards';
@@ -229,7 +247,8 @@
   // the opponent list belongs to the format being played: Commander decks face Commander decks, the rest face the rest
   function fillOpp() {
     const cm = isCmd(), o = $('opp');
-    o.innerHTML = '<option value="0">Random computer deck</option>' + DECKS.filter((d) => !!d.fmt === cm).map((d) => '<option value="' + d.n + '">' + esc(d.name) + '</option>').join('');
+    // the computer plays ready-made decks only (its deck is the engine's ai/baka/deck<n>.txt); in Commander each option names the commander it plays
+    o.innerHTML = '<option value="0">' + (cm ? 'Random Commander deck' : 'Random computer deck') + '</option>' + DECKS.filter((d) => !!d.fmt === cm).map((d) => '<option value="' + d.n + '">' + esc(d.name) + (cm && d.cmd && d.name.indexOf(d.cmd) < 0 ? ' - ' + esc(d.cmd) : '') + '</option>').join('');
   }
   const COL = { W: '#e9dfb8', U: '#3b82f6', B: '#6b6180', R: '#ef4444', G: '#3f9f5f', C: '#9ca3af' };
   function baseArt(el, d) {
@@ -241,31 +260,42 @@
   function drawDecks() {
     const s = $('dsearch').value.trim().toLowerCase(); const g = $('deckgrid'); g.after($('deckinfo')); g.innerHTML = '';   // the preview panel is taken out of the grid before it is cleared
     const cm = isCmd(); const tiles = [];
-    const list = pool().filter((d) => !!d.fmt === cm && (!s || (d.name + ' ' + d.sig).toLowerCase().includes(s)) && [...fcols].every((c) => d.cols.includes(c)));
+    const list = pool().filter((d) => !!d.fmt === cm && (!s || (d.name + ' ' + d.sig + ' ' + (d.cmd || '')).toLowerCase().includes(s)) && [...fcols].every((c) => d.cols.includes(c)));
     $('dcount').textContent = list.length + ' deck' + (list.length === 1 ? '' : 's');
-    for (const d of list) {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'card dk' + (sel && sel.n === d.n ? ' sel' : '');
-      b.innerHTML = '<div class="art" data-card="' + esc(d.sig) + '"></div><div class="meta"><b>' + esc(d.name) + '</b><small>' + (d.mine ? 'Your deck' : esc(d.sig)) + ' &middot; ' + countText(d) + '</small><div class="pips">' + (d.cols ? [...d.cols].map((c) => pip(c)).join('') : pip('C')) + '</div></div>';
+    // the player's own decks come first under their own heading, each with a tag saying where it came from (imported / built in the editor);
+    // in a Commander list every tile names its commander
+    const mineN = list.filter((d) => d.mine).length, head = (t) => { const h = document.createElement('h3'); h.className = 'step dsec'; h.style.gridColumn = '1 / -1'; h.style.margin = '6px 0 0'; h.textContent = t; g.appendChild(h); };
+    list.forEach((d, i) => {
+      if (mineN && i === 0) head('Your decks (' + mineN + ')');
+      if (mineN && i === mineN) head('Ready-made decks (' + (list.length - mineN) + ')');
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'card dk' + (sel && sel.n === d.n ? ' sel' : '') + (d.mine ? ' mine' : '');
+      const tag = d.mine ? (d.imported ? 'Imported by you' : 'Built by you') : 'Ready-made';
+      const who = cm ? (d.cmd ? 'Commander: ' + esc(d.cmd) : (d.cmdN ? 'Commander deck' : '')) : (d.mine ? '' : esc(d.sig));
+      b.innerHTML = '<div class="art" data-card="' + esc(d.sig) + '"></div><div class="meta"><b>' + esc(d.name) + '</b>' +
+        '<span class="dtag" style="display:inline-block;margin:3px 0 2px;padding:1px 8px;border-radius:999px;font-size:12px;' + (d.mine ? 'background:#1d3a2a;border:1px solid #3f9f5f;color:#bff0cf' : 'background:#1c2333;border:1px solid var(--line);color:var(--dim)') + '">' + tag + '</span>' +
+        '<small style="display:block">' + (who ? who + ' &middot; ' : '') + countText(d) + '</small><div class="pips">' + (d.cols ? [...d.cols].map((c) => pip(c)).join('') : pip('C')) + '</div></div>';
       b.addEventListener('click', () => pickDeck(d)); g.appendChild(b); tiles.push({ d, b });
       baseArt(b.querySelector('.art'), d);                                          // a colour wash of the deck's colours + the card name, until (or instead of) the real picture
-      if (!d.sig) continue; if (io) io.observe(b.querySelector('.art')); else wantArt(b.querySelector('.art'), d.sig);
-    }
+      if (!d.sig) return; if (io) io.observe(b.querySelector('.art')); else wantArt(b.querySelector('.art'), d.sig);
+    });
     placeInfo();
   }
   // the preview of the picked deck sits in the grid, full width, right under the row the picked tile is in (not at the very end of the list)
   function placeInfo() {
     const g = $('deckgrid'), info = $('deckinfo'); if (info.hidden || !sel) return;
+    if (info.parentNode === g) g.after(info);                                          // measure the rows without the panel in them
     const tiles = [...g.querySelectorAll(':scope > .dk')]; const i = tiles.findIndex((t) => t.classList.contains('sel')); if (i < 0) { info.hidden = true; return; }
-    const cols = Math.max(1, getComputedStyle(g).gridTemplateColumns.split(' ').length);
-    const last = Math.min(tiles.length - 1, (Math.floor(i / cols) + 1) * cols - 1);
+    // the last tile on the picked tile's row (rows are read from the layout: the "Your decks" / "Ready-made decks" headings break the plain index maths)
+    const top = tiles[i].offsetTop; let last = i; while (last + 1 < tiles.length && tiles[last + 1].offsetTop === top) last++;
     info.style.gridColumn = '1 / -1'; info.style.marginTop = '0'; g.insertBefore(info, tiles[last].nextSibling);
   }
   window.addEventListener('resize', () => { if ($('v-decks') && !$('v-decks').hidden) placeInfo(); });
   function pickDeck(d, quiet) {
     sel = d; cur.deck = d.n; save();
-    const cmdNames = d.mine ? (d.raw.match(/^#CMD:.*$/gm) || []).map((l) => l.replace(/^#CMD:/, '').replace(/\s*\*\s*\d+\s*$/, '').trim()) : (d.cmd ? [d.cmd] : []);
-    $('deckinfo').hidden = false; $('dname').textContent = d.name; $('ddesc').textContent = countText(d) + (d.desc ? ' - ' + d.desc : '');
-    $('dlist').textContent = (cmdNames.length ? 'Commander: ' + cmdNames.join(' + ') + '\n\nLibrary:\n' : '') + (d.mine ? d.raw.split(/\r?\n/).filter((l) => l && l[0] !== '#').join('\n') : d.cards.map((c) => c[1] + ' ' + c[0]).join('\n'));
+    const cmdNames = d.mine ? d.cmdNames : (d.cmd ? [d.cmd] : []);
+    $('deckinfo').hidden = false; $('dname').textContent = d.name;
+    $('ddesc').textContent = (d.mine ? (d.imported ? 'Your deck, imported. ' : 'Your deck. ') : 'Ready-made deck. ') + countText(d) + (d.desc ? ' - ' + d.desc : '');
+    $('dlist').textContent = (cmdNames.length ? 'Commander: ' + cmdNames.join(' + ') + '\n\nLibrary:\n' : (d.cmdN ? 'Commander deck\n\nLibrary:\n' : '')) + (d.mine ? d.raw.split(/\r?\n/).filter((l) => l && l[0] !== '#').join('\n') : d.cards.map((c) => c[1] + ' ' + c[0]).join('\n'));
     $('goBtn').disabled = false; $('goBtn').textContent = (purpose === 'solo' || purpose === 'commander') ? 'Play with ' + d.name : (purpose === 'join' ? 'Join the game with ' + d.name : 'Continue with ' + d.name);
     drawDecks();
     if (!quiet) { const info = $('deckinfo'); try { info.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (_e) { info.scrollIntoView(); } }

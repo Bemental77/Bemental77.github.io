@@ -48,7 +48,7 @@ if (ENVIRONMENT_IS_NODE) {
 
 // --pre-jses are emitted after the Module integration code, so that they can
 // refer to Module (if they choose; they can also define Module)
-// include: C:\Users\Admin\AppData\Local\Temp\tmpq7ss5q01.js
+// include: C:\Users\Admin\AppData\Local\Temp\tmpqdmeqbo3.js
 if (!Module["expectedDataFileDownloads"]) Module["expectedDataFileDownloads"] = 0;
 
 Module["expectedDataFileDownloads"]++;
@@ -4573,7 +4573,7 @@ Module["expectedDataFileDownloads"]++;
   });
 }))();
 
-// end include: C:\Users\Admin\AppData\Local\Temp\tmpq7ss5q01.js
+// end include: C:\Users\Admin\AppData\Local\Temp\tmpqdmeqbo3.js
 var programArgs = [];
 
 var thisProgram = "./this.program";
@@ -11579,7 +11579,7 @@ var UTF8ToString_cache = {};
    */ var UTF8ToString = (ptr, maxBytesToRead, ignoreNul) => {
   // Only cache full string reads (when maxBytesToRead is omitted).
   // We use `== null` here since its shorter than `=== undefined`
-  var useCache = maxBytesToRead == null && ptr >= 1024 && ptr < 180009;
+  var useCache = maxBytesToRead == null && ptr >= 1024 && ptr < 180137;
   if (useCache) {
     var rtn = UTF8ToString_cache[ptr];
     if (rtn != null) {
@@ -16991,9 +16991,9 @@ Module["FS_createLazyFile"] = FS_createLazyFile;
 var proxiedFunctionTable = [ exitOnMainThread, _proc_exit, _SDL_GL_SetAttribute, _SDL_GetTicks, _SDL_LockSurface, _SDL_GL_SwapBuffers, _SDL_GetError, _SDL_GetKeyName, _SDL_GetVideoInfo, _SDL_Init, _SDL_PollEvent, _SDL_PushEvent, _SDL_SetVideoMode, _SDL_SetWindowFullscreen, _SDL_WM_SetCaption, _emscripten_set_window_title, pthreadCreateProxied, ___syscall_fcntl64, ___syscall_fstat64, ___syscall_getdents64, ___syscall_ioctl, ___syscall_lstat64, ___syscall_mkdirat, ___syscall_newfstatat, ___syscall_openat, ___syscall_renameat, ___syscall_rmdir, ___syscall_stat64, ___syscall_unlinkat, _environ_get, _environ_sizes_get, _fd_close, _fd_read, _fd_seek, _fd_write ];
 
 var ASM_CONSTS = {
-  182272: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role()) ? 1 : 0,
-  182356: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role()) ? 1 : 0,
-  182440: () => {
+  182400: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role()) ? 1 : 0,
+  182484: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role()) ? 1 : 0,
+  182568: () => {
     if (window.WagicUI) {
       window.WagicUI.state = null;
       window.WagicUI.rev++;
@@ -17004,31 +17004,31 @@ var ASM_CONSTS = {
       }
     }
   },
-  182624: () => {
+  182752: () => {
     var p = (typeof WagicPlay !== "undefined") ? WagicPlay : null;
     return (p && p.useDeck === true) ? 1 : 0;
   },
-  182729: () => {
+  182857: () => {
     var p = (typeof WagicPlay !== "undefined") ? WagicPlay : null;
     return (p && p.mode === "solo") ? 1 : ((p && p.mode === "editor") ? 2 : 0);
   },
-  182866: () => {
+  182994: () => {
     var p = (typeof WagicPlay !== "undefined") ? WagicPlay : null;
     var o = p ? (p.opp | 0) : 0;
     return o > 0 ? o : 0;
   },
-  182980: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role() === "host") ? 1 : 0,
-  183073: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role() === "host") ? 1 : 0,
-  183166: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role()) ? 1 : 0,
-  183250: () => {
+  183108: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role() === "host") ? 1 : 0,
+  183201: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role() === "host") ? 1 : 0,
+  183294: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role()) ? 1 : 0,
+  183378: () => {
     var p = (typeof WagicPlay !== "undefined") ? WagicPlay : null;
     return (p && p.mode === "solo") ? 1 : ((p && p.mode === "editor") ? 2 : 0);
   },
-  183387: () => {
+  183515: () => {
     var s = window.WagicSize;
     return (s && s.w > 0 && s.h > 0) ? ((s.w << 16) | s.h) : 0;
   },
-  183477: () => {
+  183605: () => {
     var s = window.WagicSize;
     return (s && s.w > 0 && s.h > 0) ? ((s.w << 16) | s.h) : 0;
   }
@@ -17054,6 +17054,10 @@ function wagic_ui_push(json) {
       U.err = String(e);
     }
   }
+}
+
+function wagic_ui_testing() {
+  return (window.WagicUI && window.WagicUI.test === true) ? 1 : 0;
 }
 
 function wagic_ui_next(buf, n) {
@@ -17229,6 +17233,7 @@ function assignWasmImports() {
     /** @export */ wagic_play_rules,
     /** @export */ wagic_ui_next,
     /** @export */ wagic_ui_push,
+    /** @export */ wagic_ui_testing,
     /** @export */ wn_recv,
     /** @export */ wn_send,
     /** @export */ wn_state
