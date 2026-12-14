@@ -76,7 +76,8 @@
   // each is read by its type, so neither is ever shown as the other
   const rulesOf = (c) => (typeof c.tx === 'string' ? c.tx : '');
   const taxOf = (c) => (typeof c.tx === 'number' ? c.tx : (typeof c.tax === 'number' ? c.tax : 0));
-  const rulesLines = (c) => rulesOf(c).replace(/\s+--\s+/g, '\n');   // the engine joins abilities with " -- ": one line each
+  // the engine joins abilities with " -- ": one line each. A token's text can be only the engine's note "() source: <card>": said in words
+  const rulesLines = (c) => rulesOf(c).replace(/^\s*\(\)\s*source:\s*(.+)$/i, 'Made by $1').replace(/\s+--\s+/g, '\n');
   const isCmdrGame = () => !!S.s && S.s.players.some((p) => p.cmd.length || ['bf', 'gy', 'ex', 'hand'].some((z) => (p[z] || []).some((c) => c.cm)));
   // combat damage dealt to player p by one commander (the most from any single one: 21 from ONE commander loses)
   function cmdDamageTaken(p) {
@@ -87,7 +88,7 @@
   function counterText(c) { return (c.ct || []).map((k) => (k.n && !/^\d+\/\d+$/.test(k.n) ? k.n : ((k.p >= 0 ? '+' : '') + k.p + '/' + (k.t >= 0 ? '+' : '') + k.t)) + (k.k > 1 ? ' x' + k.k : '')).join(', '); }
   // the choices of an open target prompt that the state shows nowhere else (engine "tc.cands": a library, another player's hidden hand)
   const candsOf = (seat, z) => ((S.s && S.s.tc && Array.isArray(S.s.tc.cands)) ? S.s.tc.cands.filter((x) => x.seat === seat && x.z === z) : []);
-  const zoneOf = (p, z) => (z === 'l' || (z === 'h' && !p.local && !(p.hand || []).length) ? candsOf(p.seat, z) : ({ h: p.hand, b: p.bf, g: p.gy, x: p.ex, m: p.cmd }[z] || []));
+  const zoneOf = (p, z) => (z === 'l' || z === 'r' || (z === 'h' && !p.local && !(p.hand || []).length) ? candsOf(p.seat, z) : ({ h: p.hand, b: p.bf, g: p.gy, x: p.ex, m: p.cmd }[z] || []));
 
   // ---- DOM ----
   let R = null;
@@ -371,7 +372,8 @@
   }
   // ---- the choices list: a target prompt over cards the table does not show (a library search, the other player's hand, a graveyard / exile) ----
   // Without it a search (Path to Exile's land, Rampant Growth, a tutor) left nothing to tap, Done disabled, and the engine refusing Cancel: the game stood still.
-  const ZW = { l: 'library', h: 'hand', g: 'graveyard', x: 'exile' };
+  const ZW = { l: 'library', h: 'hand', g: 'graveyard', x: 'exile', r: 'revealed cards' };
+  const doneOff = () => { const tc = S.s && S.s.tc; return !!tc && tc.max < 1000 && tc.n < Math.max(1, tc.min || 0); };
   function pickItems() {
     const s = S.s, out = []; if (!s || !s.tc || !actingMe()) return out;
     for (const x of (Array.isArray(s.tc.cands) ? s.tc.cands : [])) out.push({ c: x, seat: x.seat, z: x.z });
@@ -387,7 +389,9 @@
     if (R.pick._k === key && !R.pick.hidden) return; R.pick._k = key;
     R.pick.hidden = false; R.pick.textContent = '';
     const box = el('div', 'box pickbox'), need = s.tc.max >= 1000 ? 'any number' : (s.tc.n + ' of ' + s.tc.max);
-    box.appendChild(el('h3', null, (s.tc.src ? s.tc.src + ': choose' : 'Choose') + ' (' + need + ')'));
+    // a scry puts the top cards in the reveal zone and asks "Place on top" for them (wagic_ui.h cands "r"): say so
+    const scry = items.every((x) => x.z === 'r');
+    box.appendChild(el('h3', null, (s.tc.src ? s.tc.src + ': ' : '') + (scry ? 'choose the cards to place on top of your library' : 'choose') + ' (' + need + ')'));
     // one list per place; identical cards that are not chosen share one chip with a count (20 Plains in a library are one choice), a tap picks one of them
     const secs = new Map();
     for (const x of items) { const sk = x.seat + x.z; if (!secs.has(sk)) secs.set(sk, { seat: x.seat, z: x.z, list: [] }); secs.get(sk).list.push(x.c); }
@@ -402,7 +406,7 @@
       const zl = el('div', 'zl'); for (const c of groups) { const ch = mkChip(); updChip(ch, c, sec.seat, sec.z, c.i); zl.appendChild(ch); } box.appendChild(zl);
     }
     const bt = el('div', 'pbtns'), add = (t, cls, fn, dis) => { const b = el('button', cls, t); b.type = 'button'; b.disabled = !!dis; b.addEventListener('click', fn); bt.appendChild(b); };
-    add('Done', 'pri', () => send('done'), s.tc.max < 1000 && s.tc.n < (s.tc.min != null ? s.tc.min : 1));
+    add('Done', 'pri', () => send('done'), doneOff());
     add('Back to the table', null, () => { S.pickOff = id; R.pick.hidden = true; });
     add('Cancel', 'bad', () => send('cancel'));
     box.appendChild(bt); R.pick.appendChild(box);
@@ -846,9 +850,10 @@
       const need = s.tc.max >= 1000 ? 'any number' : (s.tc.n + ' of ' + s.tc.max), pk = pickItems().length;
       const onTable = s.players.some((p) => p.vt || p.sel || ['bf', 'cmd', 'hand'].some((z) => (p[z] || []).some((c) => c.vt || c.sel)));
       prompt = 'Choose' + (s.tc.src ? ' for ' + B(s.tc.src) : '') + ' (' + need + '): ' + (pk && !onTable ? 'pick from the list' : (pk ? 'tap a ringed card or player, or ' + B('Show choices') : (onTable ? 'tap a ringed card or player' : 'nothing can be chosen - tap ' + B('Done') + ' or ' + B('Cancel'))));
-      // Done needs the minimum the engine asks for ("min": 1 when a target is required, 0 for "up to"); an "any number" chooser is always done-able
+      // Done needs at least one choice unless the chooser takes "any number" (as before). Enabling it at 0 when "min" is 0 was tried: in a
+      // Steelshaper's Gift library search the game then stood still for ~500 harness taps on Done, so "min" 0 is not taken as "Done with nothing works"
       if (pk) acts.push(['Show choices', null, '!pick']);
-      acts.push(['Done', 'go pri', 'done', s.tc.max < 1000 && s.tc.n < (s.tc.min != null ? s.tc.min : 1)]); acts.push(['Cancel', 'bad', 'cancel']);
+      acts.push(['Done', 'go pri', 'done', doneOff()]); acts.push(['Cancel', 'bad', 'cancel']);
     } else if (s.pay && mine) { prompt = 'Pay the extra cost: tap the cards you pay with, or Cancel'; acts.push(['Cancel', 'bad', 'cancel']); }
     else if (s.combat && mine) { prompt = 'Combat damage: assign damage / order blockers, then tap ' + B('OK'); acts.push(['OK', 'go pri', 'cok']); }
     else {

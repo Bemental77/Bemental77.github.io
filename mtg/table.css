@@ -244,9 +244,22 @@ body.dom-table:not(.tbl-classic) #tbl { display: grid; }
 #tbl .zl { display: flex; flex-wrap: wrap; gap: calc(var(--u) * .5); max-width: min(900px, 96vw); }
 /* the choices list (a library search, a hidden hand): one list per place, Done / Back to the table / Cancel at the bottom */
 #tbl .pickbox { max-width: min(760px, 96vw); }
+/* its backdrop is not a control (it never closes the list): taps outside the box go through to the table, so the dock's Done / Cancel and a ringed
+   card on the battlefield still work while the list is open */
+#tbl #tbPick { pointer-events: none; } #tbl #tbPick .box { pointer-events: auto; }
 #tbl .pickbox .sub { color: var(--dim); font-size: max(13px, calc(var(--u) * 1.1)); }
 #tbl .pickbox .pbtns { display: flex; flex-wrap: wrap; gap: calc(var(--u) * .6); }
 #tbl .pickbox .pbtns button { flex: 1 1 auto; text-align: center; }
+/* chips in a list (choices, graveyard, exile): wide enough for the name and the type line; P/T and the read button follow the name, nothing overlaps */
+#tbl .zl .chip, #tbl .zl .chip.land { width: min(300px, calc(50% - var(--u) * .25)); height: 48px; }
+#tbl .zl .chip .art { width: 44px; }
+#tbl .zl .chip .pt { position: static; flex: none; margin-left: auto; border: 1px solid #3a4f47; border-radius: 6px; padding: 0 5px; font-size: 13px; line-height: 1.15; }
+#tbl .zl .chip .info { position: static; flex: none; transform: none; margin-left: auto; width: 24px; height: 24px; font-size: 12px; }
+#tbl .zl .chip .pt:not([hidden]) + .info { margin-left: 0; }
+#tbl .zl .chip .ct { padding-right: 0; }
+#tbl .box .chip .info { text-align: center; }                              /* (.box buttons are left-aligned: the "i" sat at the circle's edge) */
+#tbl .zl .chip.land .ct { display: block; }
+#tbl.direct .zl .chip.land.vt .nb, #tbl.direct .zl .chip.land.sel .nb { padding-right: calc(var(--u) * .4); }
 #tbl .toast { position: fixed; left: 50%; bottom: 30%; transform: translateX(-50%); background: #000d; border: 1px solid #ffffff44; border-radius: 10px; padding: 8px 16px; z-index: 60; font-size: max(14px, calc(var(--u) * 1.3)); pointer-events: none; max-width: 90vw; text-align: center; }
 #tbl .toast[hidden] { display: none; }
 
@@ -363,7 +376,8 @@ body.dom-table:not(.tbl-classic) #tbl { display: grid; }
   #tbl .bf .chip.land { width: min(calc((100% - var(--g) * 2) / 3 - .1px), 190px); height: 40px; border-radius: 8px; }
   #tbl .bf .chip.land .art { width: 30px; background-size: 330% auto; }
   #tbl .bf .chip.land .nb { padding: 1px 4px 1px 5px; }
-  #tbl .bf .chip.land .cn { font-size: 12px; line-height: 1.15; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  /* (flex-basis 0: as a -webkit-box the name's own width collapsed to nothing in the flex line - "Forest x5" showed only the count) */
+  #tbl .bf .chip.land .cn { flex: 1 1 0; font-size: 12px; line-height: 1.15; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
   #tbl .bf .chip.land .info { width: 24px; height: 24px; }
   /* density in portrait: d1 = two horizontal chips per row (art strip, name, type), d2 = two per row, name only, d3 = three per row; lands 3 / 3 / 4 per row */
   #tbl .side .bf.d1 .chip:not(.land), #tbl .side .bf.d2 .chip:not(.land), #tbl .side .bf.d3 .chip:not(.land) { aspect-ratio: auto; flex-direction: row; border-radius: 8px; }
@@ -372,15 +386,16 @@ body.dom-table:not(.tbl-classic) #tbl { display: grid; }
   #tbl .side .bf.d1 .chip:not(.land) .ct { display: block; }
   #tbl .side .bf.d2 .chip:not(.land) { width: calc((100% - var(--g)) / 2 - .1px); height: 36px; }
   #tbl .side .bf.d2 .chip.hasctr:not(.land) { height: auto; min-height: 36px; }
-  #tbl .side .bf.d3 .chip:not(.land) { width: calc((100% - var(--g) * 2) / 3 - .1px); height: 34px; }
-  #tbl .side .bf.d3 .chip.hasctr:not(.land) { height: auto; min-height: 34px; }
+  /* d3: still two per row (three left a creature's name at two letters), 30px, one line: the counters show only through the P/T */
+  #tbl .side .bf.d3 .chip:not(.land), #tbl .side .bf.d3 .chip.hasctr:not(.land) { width: calc((100% - var(--g)) / 2 - .1px); height: 30px; min-height: 0; }
+  #tbl .side .bf.d3 .chip:not(.land) .ct { display: none; }
   #tbl .side .bf.d1 .chip:not(.land) .art, #tbl .side .bf.d2 .chip:not(.land) .art, #tbl .side .bf.d3 .chip:not(.land) .art { width: 38px; flex: none; background-size: 340% auto; background-position: 50% 14%; }
   #tbl .side .bf.d1 .chip:not(.land) .nb, #tbl .side .bf.d2 .chip:not(.land) .nb, #tbl .side .bf.d3 .chip:not(.land) .nb { flex: 1 1 auto; padding: 2px 5px; justify-content: center; }
   #tbl .side .bf.d1 .chip:not(.land) .bd, #tbl .side .bf.d2 .chip:not(.land) .bd, #tbl .side .bf.d3 .chip:not(.land) .bd { max-width: 38px; }
   #tbl .side .bf.d1 .chip:not(.land) .info, #tbl .side .bf.d2 .chip:not(.land) .info, #tbl .side .bf.d3 .chip:not(.land) .info { width: 24px; height: 24px; font-size: 13px; }
   #tbl .side .bf.d1 .chip:not(.land) .pt, #tbl .side .bf.d2 .chip:not(.land) .pt, #tbl .side .bf.d3 .chip:not(.land) .pt { font-size: 13px; padding: 0 5px; }
   #tbl .side .bf.d2 .chip.land { height: 36px; }
-  #tbl .side .bf.d3 .chip.land { width: calc((100% - var(--g) * 3) / 4 - .1px); height: 32px; }
+  #tbl .side .bf.d3 .chip.land { height: 30px; }
   #tbl .side .bf.d3 .chip.land .cn { display: block; white-space: nowrap; }
   #tbl .side .bf.d3 .chip.land .art { width: 30px; }
   #tbl .chip .bd i { font-size: 12px; }
